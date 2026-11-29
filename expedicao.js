@@ -88,9 +88,34 @@ function expDoApp() {
   const D = pesoPreenchido(), out = {};
   D.lojas.forEach(g => { out[g.loja] = { kg: g.itens.reduce((a, i) => a + calcVals(i).liq, 0), lotes: g.itens.length, arq: 'Memória do app ' + turnoBR(), linhas: g.itens.map((i, k) => 'Lote ' + (k + 1) + ': ' + i.prod + ' — ' + f3(calcVals(i).liq) + ' kg') }; });
   let sepD = []; try { sepD = dadosSeparacao(); } catch (e) { sepD = []; }
-  sepD.forEach(g => { const o = out[g.loja] = out[g.loja] || {}; o.nU = g.U.length; o.nA = g.A.length; o.nP = g.P.length; o.colab = g.colab; });
+  sepD.forEach(g => { const o = out[g.loja] = out[g.loja] || {}; o.nU = g.U.length; o.nA = g.A.length; o.nP = g.P.length; o.colab = g.colab;
+    // textos das células, pela regra da planilha (vírgula = juntos; + = grupos diferentes)
+    if (typeof textoSep === 'function') { o.sepTxt = normLanc(textoSep(g.loja, g.U, 'u')); o.atacTxt = normLanc(textoSep(g.loja, g.A, 'u')); o.pesosTxt = normLanc(textoSep(g.loja, g.P, 'p')); } });
   return out;
 }
+/* ---------- ligação automática: Separação/Pesagem do turno → Expedição do mesmo dia ---------- */
+/** Atualiza Separador, Atacado, Pesos e KG do dia do turno. Só troca célula vazia ou que ainda tem o valor automático
+    (o que foi digitado à mão na Expedição fica). Guarda o último valor automático em dia.auto[loja]. */
+function syncExpTurno() {
+  if (!S || !S.recs || !S.recs.length || !S.turno) return 0;
+  let P; try { P = expDoApp(); } catch (e) { console.warn('Ligação Expedição:', e); return 0; }
+  const d = S.turno, dia = expDia(d, true), A = dia.auto = dia.auto || {}, lojas = new Set(Object.keys(P).concat(Object.keys(A)));
+  let n = 0;
+  lojas.forEach(l => { const p = P[l] || {}, a = A[l] = A[l] || {}, r = dia.L[l] = dia.L[l] || {};
+    const novo = { sep: p.sepTxt || '', atac: p.atacTxt || '', pesos: p.pesosTxt || '', kg: p.kg ? Math.round(p.kg * 1000) / 1000 : '' };
+    ['sep', 'atac', 'pesos'].forEach(k => { const atual = normE(r[k] || ''); if (!atual || atual === normE(a[k] || '')) { if (normE(novo[k]) !== atual) { if (novo[k]) r[k] = novo[k]; else delete r[k]; n++; } a[k] = novo[k]; } });
+    if (vaz(r.kg) || r.kg === a.kg) { if (r.kg !== novo.kg) { if (novo.kg !== '') { r.kg = novo.kg; r.lotes = p.lotes || 0; r.arqs = [p.arq]; r.nota = p.arq + '\n' + (p.linhas || []).join('\n'); } else { delete r.kg; delete r.lotes; delete r.arqs; delete r.nota; } n++; } a.kg = novo.kg; }
+    syncConfPeso(r);
+    if (!Object.keys(r).length) delete dia.L[l]; if (!Object.values(a).some(v => v !== '' && v !== undefined)) delete A[l]; });
+  if (!Object.keys(A).length) delete dia.auto;
+  return n;
+}
+/** Célula ainda ligada à Separação (valor automático). */
+function celAuto(d, l, k) { const a = ((expDia(d) || {}).auto || {})[l]; if (!a) return false; const r = expLinha(expDia(d), l); return k === 'kg' ? !vaz(r.kg) && r.kg === a.kg : !!r[k] && normE(r[k]) === normE(a[k] || ''); }
+(function () { // toda mudança no turno (Triagem, Separação, Pesagem…) atualiza a Expedição do dia
+  const m0 = mudou; let t = null;
+  mudou = function () { m0.apply(this, arguments); clearTimeout(t); t = setTimeout(() => { if (syncExpTurno()) salvar(); }, 400); };
+})();
 function lerMemoriaXml(xml) {
   const ent = s => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'");
   const texto = f => ent((f.match(/<w:t(?:\s[^>]*)?>[^<]*<\/w:t>/g) || []).map(t => t.replace(/<[^>]+>/g, '')).join('')).trim();
@@ -309,7 +334,7 @@ function telaExpDia() {
   if (!expData) { const ym = proxMes();
     return topo('Expedição do dia', 'Nenhum mês aberto ainda.') + '<div class="empty"><p style="margin:0 0 12px">Abra o mês para criar os dias de trabalho (segunda a sexta, com feriados marcados).</p><button class="bt pri" data-abrir="' + ym + '">' + ICO.cal + ' Abrir ' + esc(nomeMes(ym).toLowerCase()) + '</button></div>'; }
   const ds = diasDisponiveis(), ymD = expData.slice(0, 7), c = mesCfg(ymD), tipo = c && c.dias[expData];
-  let h = topo('Expedição do dia', esc(dataLonga(expData)) + (tipo === 'x' ? ' · dia extra' : tipo === 'f' ? ' · ' + esc(c.nomes[expData] || 'feriado') : '') + ' · turno noturno',
+  let h = topo('Expedição do dia', esc(dataLonga(expData)) + (tipo === 'x' ? ' · dia extra' : tipo === 'f' ? ' · ' + esc(c.nomes[expData] || 'feriado') : '') + ' · turno noturno' + (S.recs.length && S.turno === expData ? ' · <span class="liga">ligado à Separação e à Pesagem do turno: células com borda azul atualizam sozinhas; o que você digitar aqui fica</span>' : ''),
     '<div class="bar" style="margin:0"><select class="in" id="expDs" title="Dia">' + ds.map(d => '<option value="' + d + '"' + (d === expData ? ' selected' : '') + '>' + esc(dataLonga(d).replace('-feira', '')) + '</option>').join('') + '</select>' +
     '<button class="bt" id="expPrevD" title="Dia anterior">‹</button><button class="bt" id="expProxD" title="Próximo dia">›</button>' +
     '<button class="bt" id="expApp"' + (S.recs.length ? '' : ' disabled title="Sem turno importado na Triagem"') + '>' + ICO.down + 'Puxar do dia do app</button>' +
@@ -339,7 +364,7 @@ function atualizarDia() {
   $('expK').innerHTML = kpiStrip([['Itens separados', nf(T.itens, 0), md ? delta(T.itens, md, 'vs. média') : ''], ['Peso total', nf(T.kg, 0) + ' kg', T.lotes ? T.lotes + ' lotes' : ''], ['Lojas separadas', T.lojas + ' <small>/ ' + tot + '</small>', 'com separador'], ['Lojas conferidas', T.conf, 'conferente total'], ['Conferências', nf(X.C.reduce((a, c) => a + c.totConf, 0), 0), 'unid. + peso + total'], ['Pendências', T.pend, T.pend ? 'ver alertas' : 'nenhuma', T.pend ? 'bad' : '']]);
   $('expPills').innerHTML = '<span class="st ok">' + ok + ' ok</span>' + (T.pend ? '<span class="st bad">' + T.pend + ' com alerta</span>' : '') + (vz ? '<span class="st">' + vz + ' sem lançamento</span>' : '');
   $('expTb').innerHTML = X.L.map(x => '<tr class="' + (x.alertas.length ? 'al' : '') + (x.itens === '' && !x.kg ? ' vazia' : '') + '"><td class="lj">' + esc(x.loja) + '</td>' +
-    EXP_COLS.map(c => { const v = x.r[c[0]] || '', sel = expSel && expSel.l === x.loja && expSel.k === c[0]; return '<td><div class="cell' + (v ? '' : ' vz') + (sel ? ' sel' : '') + '" data-cl="' + esc(x.loja) + '" data-ck="' + c[0] + '" title="' + esc(v) + '">' + tagsCel(c[0], v) + '</div></td>'; }).join('') +
+    EXP_COLS.map(c => { const v = x.r[c[0]] || '', sel = expSel && expSel.l === x.loja && expSel.k === c[0], au = v && celAuto(expData, x.loja, c[0]); return '<td><div class="cell' + (v ? '' : ' vz') + (sel ? ' sel' : '') + (au ? ' au' : '') + '" data-cl="' + esc(x.loja) + '" data-ck="' + c[0] + '" title="' + esc(v) + (au ? '\n(vem da Separação do turno — atualiza sozinho)' : '') + '">' + tagsCel(c[0], v) + '</div></td>'; }).join('') +
     '<td class="n"><b>' + (x.itens === '' ? '' : x.itens) + '</b></td><td class="n"><input class="in" data-kg="' + esc(x.loja) + '" inputmode="decimal" style="width:84px" value="' + (pos(x.r.kg) ? f3(x.r.kg) : '') + '"' + (x.r.nota ? ' title="' + esc(x.r.nota) + '"' : '') + '></td>' +
     '<td>' + (x.alertas.length ? '<span class="alrt" title="' + esc(x.alertas.join('\n')) + '">●' + (x.alertas.length > 1 ? ' ' + x.alertas.length : '') + '</span>' : x.info.length ? '<span class="hint" title="' + esc(x.info.join('\n')) + '">ⓘ</span>' : '') + '</td></tr>').join('');
   $('expCol').innerHTML = tabelaColab(X.C.filter(c => c.itens || c.totConf)).replace('class="tw"', 'class="tw" style="border:0;box-shadow:none;border-radius:0 0 8px 8px"');

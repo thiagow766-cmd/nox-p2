@@ -7,7 +7,7 @@ const R = (c, cls) => ({ c, cls });   // linha com estilo: 'pz' (cinza), 'sub' (
 const FOLHAS = {
   sep: { nome: 'Folha de separação (por loja)', ori: 'l', nota: 'Uma página por loja. Embaixo: produtos de peso (pedido e caixas a descer) e o pedido do atacado (por caixa).', fazer() {
     const D = dadosSeparacao().filter(g => g.U.length || g.P.length || g.A.length); return { titulo: 'Folha de separação', blocos: D.map((g, k) => ({ pag: k > 0, loja: g.loja, titulo: 'Loja destino ' + g.loja + ' · ' + tituloLoja(g),
-      antes: ['Colaboradores que separaram: ' + (g.colab || '______________________________________________')],
+      antes: ['Separaram (unidades e atacado): ' + (equipeSep(g.loja, 'u').join(', ') || '______________________________________________')].concat(g.P.length ? ['Separaram o peso: ' + (equipeSep(g.loja, 'p').join(', ') || '______________________________________________')] : []),
       cols: ['Nº pré-transf.', 'GTIN', 'Produto', 'Pedido', 'Un/cx', 'Caixas', 'Qtde final'], w: [84, 90, 0, 70, 46, 56, 70], num: [3, 4, 5, 6],
       rows: g.U.map(x => R([x.pre, x.gtin, x.prod, nf(x.ped) + ' un', String(x.un), String(x.cx), x.fin === '' ? '—' : nf(x.fin)], x.rep ? 'pz' : ''))
         .concat(g.P.length ? [R(['Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)', '', '', '', '', '', ''], 'sub')].concat(g.P.map(x => R([x.pre, x.gtin, x.prod, x.ped, '—', x.cx == null ? '—' : String(x.cx), '—'], 'pz'))) : [])

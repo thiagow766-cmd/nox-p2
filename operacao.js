@@ -61,6 +61,21 @@ function dadosSeparacao() {
   return ordL(Object.assign({}, fora, porLoja)).map(l => { const L = porLoja[l] || [], U = L.filter(x => !x.peso && !x.atac).sort(ord), P = L.filter(x => x.peso).sort(ord), A = L.filter(x => x.atac).sort(ord);
     return { loja: l, U, P, A, X: (fora[l] || []).sort(ord), colab: (S.colab || {})[l] || '', totCx: U.reduce((t, x) => t + (typeof x.cx === 'number' ? x.cx : 0), 0), totAt: A.reduce((t, x) => t + x.cx, 0), totP: P.reduce((t, x) => t + (x.cx || 0), 0) }; });
 }
+/* ---- quem separou: equipe da loja (unidades+atacado = 'u', peso = 'p') e quem fez cada item ---- */
+const nomesSep = txt => s_(txt).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[,+;\/]/).map(x => x.replace(/[^A-Z ]/g, '').replace(/\s+/g, ' ').trim()).filter(Boolean).filter((x, k, a) => a.indexOf(x) === k);
+/** Equipe que separou a loja. Peso sem ninguém marcado = o conferente automático de PESOS (ex.: THIAGO). */
+function equipeSep(l, tipo, semPadrao) {
+  const L = nomesSep(tipo === 'p' ? (S.colabP || {})[l] : (S.colab || {})[l]);
+  if (!L.length && tipo === 'p' && !semPadrao && typeof expM === 'function') { const a = s_(expM().confAuto).trim().toUpperCase(); if (a) return [a]; }
+  return L;
+}
+/** Quem separou um item da loja (padrão: a equipe toda da loja). */
+function quemItem(l, cod, tipo) { const eq = equipeSep(l, tipo), q = ((S.sepq || {})[l] || {})[tipo + ':' + cod]; if (!q) return eq; const sel = nomesSep(q).filter(n => eq.indexOf(n) >= 0); return sel.length ? sel : eq; }
+/** Texto da célula da Expedição para uma lista de itens: itens feitos pelo mesmo grupo ficam juntos (vírgula, vale o maior); grupos diferentes com "+" (soma). */
+function textoSep(l, lista, tipo) {
+  const g = {}, ord = []; lista.forEach(x => { const q = quemItem(l, x.cod, tipo); if (!q.length) return; const k = q.join(','); if (!g[k]) { g[k] = { q, n: 0 }; ord.push(k); } g[k].n++; });
+  return ord.map(k => g[k].q.map(n => n + ' ' + g[k].n).join(', ')).join(' + ');
+}
 function tituloLoja(g) { return g.U.length + ' produto(s) · ' + nf(g.totCx) + ' cx' + (g.P.length ? ' · + ' + g.P.length + ' de peso' + (g.totP ? ' (' + nf(g.totP) + ' cx)' : '') : '') + (g.A.length ? ' · + ' + g.A.length + ' do atacado (' + nf(g.totAt) + ' cx)' : ''); }
 TELAS.separacao = function () {
   const D = dadosSeparacao();
@@ -69,12 +84,17 @@ TELAS.separacao = function () {
   if (!D.length) { $('v-separacao').innerHTML = h + semDados(S.recs.length ? 'Nenhum produto classificado como Unitário ou Peso.' : undefined); return; }
   const bt = (cod, l, volta) => '<button class="ac' + (volta ? ' on' : '') + '" data-nsep="' + esc(cod) + '" data-l="' + esc(l) + '">' + (volta ? 'Voltar a separar' : 'Não separou') + '</button>';
   D.filter(g => sepLoja === '*' || g.loja === sepLoja).forEach(g => {
-    h += '<h2>Loja ' + esc(g.loja) + ' <span class="hint">· ' + tituloLoja(g) + '</span></h2><div class="flds" style="margin-bottom:8px"><label class="f">Colaboradores que separaram<input class="in ww" data-colab="' + esc(g.loja) + '" value="' + esc(g.colab) + '" placeholder="nomes"></label></div>' +
-      '<div class="tw"><table class="lt"><thead><tr><th>Nº pré-transf.</th><th>GTIN</th><th>Produto</th><th class="n">Pedido</th><th class="n">Un/cx</th><th class="n">Caixas</th><th class="n">Qtde final</th><th></th></tr></thead><tbody>' +
-      g.U.map(x => '<tr' + (x.rep ? ' class="mx"' : '') + '><td>' + esc(x.pre) + '</td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + '</td><td class="n">' + nf(x.ped) + ' un</td><td class="n">' + esc(x.un) + '</td><td class="n"><b class="big">' + esc(x.cx) + '</b></td><td class="n">' + (x.fin === '' ? '—' : nf(x.fin)) + '</td><td>' + bt(x.cod, g.loja) + '</td></tr>').join('') +
-      (g.P.length ? '<tr class="ban"><td colspan="8">Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)</td></tr>' + g.P.map(x => '<tr><td>' + esc(x.pre) + '</td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + '</td><td class="n">' + esc(x.ped) + '</td><td class="n">—</td><td class="n"><b class="big">' + (x.cx == null ? '—' : nf(x.cx)) + '</b></td><td class="n">—</td><td>' + bt(x.cod, g.loja) + '</td></tr>').join('') : '') +
-      (g.A.length ? '<tr class="ban"><td colspan="8">Pedido do atacado — separação por caixa</td></tr>' + g.A.map(x => '<tr><td>' + esc(x.pre) + '</td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + '</td><td class="n">' + nf(x.cx) + ' cx</td><td class="n">—</td><td class="n"><b class="big">' + nf(x.cx) + '</b></td><td class="n">' + nf(x.cx) + ' cx</td><td>' + bt(x.cod, g.loja) + '</td></tr>').join('') : '') +
-      (g.X.length ? '<tr class="ban"><td colspan="8">Não separados nesta loja</td></tr>' + g.X.map(x => '<tr style="opacity:.6"><td></td><td></td><td class="w"><s>' + esc(x.prod) + '</s></td><td class="n">' + esc(x.ped) + '</td><td></td><td></td><td></td><td>' + bt(x.cod, g.loja, true) + '</td></tr>').join('') : '') + '</tbody></table></div>' +
+    const eqU = equipeSep(g.loja, 'u'), eqP = equipeSep(g.loja, 'p'), todos = typeof expM === 'function' ? expM().equipe : [];
+    const seletor = (tipo, eq, rot) => '<div class="sepeq"><span class="hint">' + rot + '</span>' + todos.map(n => '<button class="ac' + (eq.indexOf(normE(n)) >= 0 ? ' on' : '') + '" data-seq="' + tipo + '" data-l="' + esc(g.loja) + '" data-n="' + esc(normE(n)) + '">' + esc(n) + '</button>').join('') + '</div>';
+    const quem = (x, tipo) => { const eq = tipo === 'p' ? eqP : eqU; if (eq.length < 2) return '<td class="hint">' + esc(eq.join(', ')) + '</td>'; const q = quemItem(g.loja, x.cod, tipo); return '<td class="quem">' + eq.map(n => '<button class="ac' + (q.indexOf(n) >= 0 ? ' on' : '') + '" data-sqi="' + tipo + '" data-l="' + esc(g.loja) + '" data-c="' + esc(x.cod) + '" data-n="' + esc(n) + '" title="' + esc(n) + (q.indexOf(n) >= 0 ? ' separou' : ' não separou') + ' este item">' + esc(n.split(' ')[0]) + '</button>').join('') + '</td>'; };
+    h += '<h2>Loja ' + esc(g.loja) + ' <span class="hint">· ' + tituloLoja(g) + '</span></h2>' +
+      ((g.U.length || g.A.length) ? seletor('u', eqU, 'Separaram (unidades e atacado):') : '') + (g.P.length ? seletor('p', eqP, 'Separaram o peso:') : '') +
+      ((eqU.length > 1 || eqP.length > 1) ? '<p class="hint" style="margin:2px 0 6px">Em cada item, todos começam marcados (separaram juntos). Se alguém só ajudou em alguns itens, desmarque o nome nos itens que ele não fez.</p>' : '') +
+      '<div class="tw"><table class="lt"><thead><tr><th>Nº pré-transf.</th><th>GTIN</th><th>Produto</th><th class="n">Pedido</th><th class="n">Un/cx</th><th class="n">Caixas</th><th class="n">Qtde final</th><th>Quem separou</th><th></th></tr></thead><tbody>' +
+      g.U.map(x => '<tr' + (x.rep ? ' class="mx"' : '') + '><td>' + esc(x.pre) + '</td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + '</td><td class="n">' + nf(x.ped) + ' un</td><td class="n">' + esc(x.un) + '</td><td class="n"><b class="big">' + esc(x.cx) + '</b></td><td class="n">' + (x.fin === '' ? '—' : nf(x.fin)) + '</td>' + quem(x, 'u') + '<td>' + bt(x.cod, g.loja) + '</td></tr>').join('') +
+      (g.P.length ? '<tr class="ban"><td colspan="9">Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)</td></tr>' + g.P.map(x => '<tr><td>' + esc(x.pre) + '</td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + '</td><td class="n">' + esc(x.ped) + '</td><td class="n">—</td><td class="n"><b class="big">' + (x.cx == null ? '—' : nf(x.cx)) + '</b></td><td class="n">—</td>' + quem(x, 'p') + '<td>' + bt(x.cod, g.loja) + '</td></tr>').join('') : '') +
+      (g.A.length ? '<tr class="ban"><td colspan="9">Pedido do atacado — separação por caixa</td></tr>' + g.A.map(x => '<tr><td>' + esc(x.pre) + '</td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + '</td><td class="n">' + nf(x.cx) + ' cx</td><td class="n">—</td><td class="n"><b class="big">' + nf(x.cx) + '</b></td><td class="n">' + nf(x.cx) + ' cx</td>' + quem(x, 'u') + '<td>' + bt(x.cod, g.loja) + '</td></tr>').join('') : '') +
+      (g.X.length ? '<tr class="ban"><td colspan="9">Não separados nesta loja</td></tr>' + g.X.map(x => '<tr style="opacity:.6"><td></td><td></td><td class="w"><s>' + esc(x.prod) + '</s></td><td class="n">' + esc(x.ped) + '</td><td></td><td></td><td></td><td></td><td>' + bt(x.cod, g.loja, true) + '</td></tr>').join('') : '') + '</tbody></table></div>' +
       (g.U.some(x => x.rep) ? '<p class="hint">Linha destacada = produto repetido na loja: apague as pré-transferências no sistema e lance a quantidade final numa só.</p>' : '');
   });
   $('v-separacao').innerHTML = h;
@@ -84,6 +104,12 @@ $('v-separacao').addEventListener('change', e => {
   if (t.dataset.colab !== undefined) { S.colab = S.colab || {}; const v = s_(t.value).trim(); if (v) S.colab[t.dataset.colab] = v; else delete S.colab[t.dataset.colab]; mudou(); desenhar(); }
 });
 $('v-separacao').addEventListener('click', e => {
+  const se = e.target.closest('[data-seq]');
+  if (se) { const l = se.dataset.l, campo = se.dataset.seq === 'p' ? 'colabP' : 'colab'; S[campo] = S[campo] || {}; const L = se.dataset.seq === 'p' ? equipeSep(l, 'p').slice() : nomesSep(S[campo][l]), n = se.dataset.n, k = L.indexOf(n); if (k >= 0) L.splice(k, 1); else L.push(n); if (L.length) S[campo][l] = L.join(', '); else delete S[campo][l]; mudou(); desenhar(); return; }
+  const si = e.target.closest('[data-sqi]');
+  if (si) { const l = si.dataset.l, tipo = si.dataset.sqi, ch = tipo + ':' + si.dataset.c, eq = equipeSep(l, tipo); S.sepq = S.sepq || {}; const m = S.sepq[l] = S.sepq[l] || {}; let q = quemItem(l, si.dataset.c, tipo).slice(); const n = si.dataset.n, k = q.indexOf(n);
+    if (k >= 0) { if (q.length === 1) { aviso('Cada item precisa de pelo menos uma pessoa.', 'bad'); return; } q.splice(k, 1); } else q.push(n);
+    q = eq.filter(x => q.indexOf(x) >= 0); if (q.length === eq.length) delete m[ch]; else m[ch] = q.join(', '); if (!Object.keys(m).length) delete S.sepq[l]; mudou(); desenhar(); return; }
   const b = e.target.closest('[data-nsep]'); if (!b) return; const d = dec(b.dataset.nsep), l = b.dataset.l, k = d.ns.indexOf(l);
   if (k >= 0) d.ns.splice(k, 1); else d.ns.push(l); mudou(); desenhar();
 });
