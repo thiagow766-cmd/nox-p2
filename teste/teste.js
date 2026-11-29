@@ -37,6 +37,7 @@ function aplicarTurnoFalso(seed) {
   aviso('Turno falso de 30/11/2026: ' + S.recs.length + ' pré-transferências, ' + pr + ' produtos, ' + lj + ' lojas. Classifique, informe as caixas que desceram e siga o turno.');
 }
 async function prepararTeste() {
+  await window.NOX_PRONTO;
   let ok = false; try { ok = localStorage.getItem(TESTE_FLAG) === '1'; } catch (e) {}
   if (!ok) {
     try {
@@ -57,7 +58,7 @@ async function prepararTeste() {
   document.querySelector('main').prepend(b);
   b.addEventListener('click', e => {
     if (e.target.id === 'tsNovo') { janela('Gerar outro turno falso?', '<p>O turno atual desta cópia de teste é trocado por um novo sorteado (30/11/2026). Expedição, divergências e cadastros continuam.</p>', [['Gerar', 'pri', () => aplicarTurnoFalso(Date.now())], ['Cancelar', '', null]]); }
-    if (e.target.id === 'tsZerar') { janela('Recomeçar a cópia de teste?', '<p>Apaga tudo desta cópia (turno, expedição, divergências, cadastros) e prepara de novo: cadastros da planilha, novembro e um turno falso.</p>', [['Recomeçar', 'dng', () => { try { localStorage.clear(); } catch (err) {} location.reload(); }], ['Cancelar', '', null]]); }
+    if (e.target.id === 'tsZerar') { janela('Recomeçar a cópia de teste?', '<p>Apaga tudo desta cópia (turno, expedição, divergências, cadastros) e prepara de novo: cadastros da planilha, novembro e um turno falso.</p>', [['Recomeçar', 'dng', () => { try { localStorage.clear(); } catch (err) {} const q = indexedDB.deleteDatabase(DB_DADOS); q.onsuccess = q.onerror = q.onblocked = () => location.reload(); }], ['Cancelar', '', null]]); }
   });
   const st = document.createElement('style');
   st.textContent = '.teste-faixa{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));background:var(--warnSoft);color:var(--warn);border-bottom:1px solid var(--line);font-size:13px}.teste-faixa b{letter-spacing:.6px}.teste-faixa span{flex:1;min-width:200px;color:var(--ink2)}.teste-faixa .bt{height:30px}';

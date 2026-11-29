@@ -13,6 +13,7 @@ function rota() {
   desenhar();
 }
 function desenhar() {
+  if (!S || !M) return;   // ainda carregando os dados
   try { if (TELAS[telaAtual]) TELAS[telaAtual](); } catch (e) { console.error(e); aviso('Erro ao desenhar a tela: ' + e.message, 'bad'); }
   contadores();
 }

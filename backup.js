@@ -88,6 +88,7 @@ function bkAgendar() {
   _bkT = setTimeout(bkAgora, _bkUlt ? falta : 3000);
 }
 async function bkAgora() {
+  if (!S || !M) { _bkUlt = 0; bkAgendar(); return; }   // dados ainda carregando
   _bkUlt = Date.now();
   try { await bkCopiaDia(); } catch (e) { bkEstado.erro = e.message; console.warn('Cópia do dia falhou:', e); }
   await bkGravarArquivo(false);
@@ -110,14 +111,23 @@ function bkCartao() {
     (sup ? '<button class="bt pri" id="bkPasta">' + (p ? 'Trocar pasta' : 'Escolher pasta de backup') + '</button>' : '') +
     (p && bkEstado.perm !== 'granted' ? '<button class="bt pri" id="bkLiberar">Liberar a pasta</button>' : '') +
     (p ? '<button class="bt" id="bkAgora">Salvar agora</button><button class="bt" id="bkSemPasta">Desligar pasta</button>' : '<button class="bt" id="bkAgora">Fazer cópia agora</button>') + '</div>' +
-    '<h4 style="margin:14px 0 6px;font-size:13px">Cópias guardadas neste navegador</h4><div id="bkLista"><p class="hint">Carregando…</p></div></div>';
+    '<p class="hint" id="bkEsp">Calculando o espaço usado…</p><h4 style="margin:14px 0 6px;font-size:13px">Cópias guardadas neste navegador</h4><div id="bkLista"><p class="hint">Carregando…</p></div></div>';
 }
 async function bkDesenharLista() {
+  bkEspaco();
   const el = $('bkLista'); if (!el) return;
   let L = []; try { L = await bkListar(); } catch (e) { el.innerHTML = '<p class="hint">Não consegui ler as cópias: ' + esc(e.message) + '</p>'; return; }
   if (!L.length) { el.innerHTML = '<p class="hint">Ainda não há cópias. A primeira é feita alguns segundos depois de qualquer alteração.</p>'; return; }
   el.innerHTML = '<div class="tw"><table class="lt"><thead><tr><th>Quando</th><th>O quê</th><th class="n">Tamanho</th><th></th></tr></thead><tbody>' +
     L.map(c => '<tr><td>' + bkQuando(c.em) + '</td><td>' + esc(c.motivo) + '</td><td class="n">' + nf((c.tam || 0) / 1024, 0) + ' KB</td><td style="white-space:nowrap"><button class="ac" data-bkr="' + esc(c.id) + '">Restaurar</button> <button class="ac" data-bkb="' + esc(c.id) + '">Baixar</button></td></tr>').join('') + '</tbody></table></div>';
+}
+/** Espaço usado pelo app neste navegador e onde os dados ficam. */
+async function bkEspaco() {
+  const el = $('bkEsp'); if (!el) return; const mb = b => b < 1048576 ? nf(b / 1024, 0) + ' KB' : nf(b / 1048576, 1) + ' MB';
+  const dados = JSON.stringify(S).length + JSON.stringify(M).length;
+  let txt = 'Dados do app: ' + mb(dados) + ' guardados no ' + (ARMAZ === 'idb' ? 'banco do navegador (IndexedDB)' : 'armazenamento reserva (localStorage, limite de uns 5 MB — faça backups)') + '.';
+  try { if (navigator.storage && navigator.storage.estimate) { const e = await navigator.storage.estimate(); txt += ' Este site usa ' + mb(e.usage || 0) + (e.quota ? ' de ' + mb(e.quota) + ' disponíveis' : '') + ' (contando as cópias de backup e o modo sem internet).'; } } catch (err) {}
+  el.textContent = txt; el.classList.toggle('st', ARMAZ !== 'idb'); el.classList.toggle('w', ARMAZ !== 'idb');
 }
 async function bkRestaurar(id) {
   const c = await bkPegar(id); if (!c) { aviso('Cópia não encontrada.', 'bad'); return; }

@@ -1,0 +1,102 @@
+/* NOX P2 — testes automáticos das contas. Roda dentro de teste/testes.html, com dados separados (window.NOX_NS = 'testes').
+   Só exemplos inventados (o repositório é público). Cada caso compara o resultado com o valor conferido à mão. */
+'use strict';
+(async function () {
+  const lista = document.getElementById('lista'), res = document.getElementById('res'), R = [];
+  const perto = (a, b, tol) => Math.abs(Number(a) - Number(b)) <= (tol === undefined ? 0.001 : tol);
+  async function caso(nome, fn) {
+    let ok = false, det = '';
+    try { const r = await fn(); ok = r === true || (r && r.ok); det = r && r.det ? r.det : ''; if (!ok && !det) det = 'resultado: ' + JSON.stringify(r); }
+    catch (e) { ok = false; det = 'erro: ' + e.message; }
+    R.push(ok); const li = document.createElement('li'); li.className = ok ? '' : 'f';
+    li.innerHTML = '<span>' + (ok ? '✅' : '❌') + '</span><span><b></b><div class="d"></div></span>'; li.querySelector('b').textContent = nome; li.querySelector('.d').textContent = det; lista.appendChild(li);
+  }
+  const igual = (obtido, esperado) => ({ ok: JSON.stringify(obtido) === JSON.stringify(esperado), det: 'esperado ' + JSON.stringify(esperado) + ' · obtido ' + JSON.stringify(obtido) });
+
+  await window.NOX_PRONTO;
+  // começa limpo (só os dados de teste)
+  S = diaNovo(); M = cadNovo(); S.turno = '2026-11-30'; S.turnoFixo = true;
+
+  /* ---------- Expedição: regras da planilha ---------- */
+  await caso('Expedição: vírgula = mesmo grupo (vale o maior), + = grupos diferentes (soma)', () => { const c = lerCelula('KELVIN 3, JORGE 3 + KELVIN 6'); return igual([c.total, c.creditos.KELVIN, c.creditos.JORGE], [9, 9, 3]); });
+  await caso('Expedição: nome sem número e nome repetido no grupo dão alerta', () => { const a = lerCelula('THIAGO').erros, b = lerCelula('ENZO 2, ENZO 3').erros; return { ok: a.length === 1 && /SEM NÚMERO/.test(a[0]) && b.some(e => /REPETIDO/.test(e)), det: JSON.stringify([a, b]) }; });
+  await caso('Expedição: digitação padronizada ("kelvin7;jorge 3" → "KELVIN 7, JORGE 3")', () => igual(normLanc('kelvin7;jorge 3'), 'KELVIN 7, JORGE 3'));
+  await caso('Expedição: totais do dia e alertas (KG sem PESOS é alerta; loja só com peso, sem separador, é aviso)', () => {
+    const d = '2026-11-02'; expM().dias[d] = { L: { '1': { sep: 'KELVIN 5', pesos: 'THIAGO 2', kg: 100, lotes: 2 }, '2': { pesos: 'THIAGO 1', kg: 40, lotes: 1 }, '3': { sep: 'ADRIANO 4', kg: 10 } } };
+    const X = calcExp(expDia(d)), l = n => X.L.find(x => x.loja === n);
+    return { ok: X.T.itens === 12 && perto(X.T.kg, 150) && X.T.lojas === 2 && !l('1').alertas.length && !l('2').alertas.length && l('2').info.length === 1 && l('3').alertas.some(a => /KG SEM PESOS/.test(a)) && X.T.pend === 1, det: 'itens ' + X.T.itens + ' · kg ' + X.T.kg + ' · lojas ' + X.T.lojas + ' · pendências ' + X.T.pend };
+  });
+  await caso('Expedição: PESOS × lotes da memória diferentes dá alerta', () => { const d = '2026-11-03'; expM().dias[d] = { L: { '1': { sep: 'KELVIN 1', pesos: 'THIAGO 3', kg: 50, lotes: 2 } } }; const X = calcExp(expDia(d)); return { ok: X.L.find(x => x.loja === '1').alertas.some(a => /LOTE/.test(a)), det: X.L.find(x => x.loja === '1').alertas.join(' | ') }; });
+
+  /* ---------- Separação → texto da Expedição ---------- */
+  await caso('Separação: equipe e quem fez cada item viram "KELVIN 2, JORGE 2 + KELVIN 1"', () => {
+    S.colab = { '1': 'KELVIN, JORGE' }; S.sepq = { '1': { 'u:c': 'KELVIN' } };
+    return igual(textoSep('1', [{ cod: 'a' }, { cod: 'b' }, { cod: 'c' }], 'u'), 'KELVIN 2, JORGE 2 + KELVIN 1');
+  });
+  await caso('Separação: peso sem ninguém marcado usa o conferente automático (THIAGO)', () => { S.colabP = {}; return igual(equipeSep('9', 'p'), ['THIAGO']); });
+
+  /* ---------- Pesagem: líquido, fora da média, aceitar ---------- */
+  await caso('Pesagem: líquido, "fora da média" e aceitar com um clique', () => {
+    const recs = [{ pre: '900001', orig: '5', dest: '1', cod: '7702', gtin: '7702', prod: 'PATINHO TESTE KG', qPed: 100 }];
+    S = diaNovo(); S.turno = '2026-11-30'; S.turnoFixo = true; importarRecs(recs);
+    const d = dec('7702'); d.tipo = 'peso'; d.kgcx = 25; d.lay = 6; d.alt = 6; d.caixas = 4; d.tara = { forn: 'Teste', cx: 1, pcs: 5, te: 10 };
+    M.medias['7702'] = { cheia: 25 }; _cache = null;
+    const k = '900001|7702'; S.peso[k] = { H: 150, I: 4 }; _cache = null;
+    const a = linhasPeso()[0].linhas[0]; S.peso[k].ok = { em: 'x', por: 'teste' }; _cache = null; const b = linhasPeso()[0].linhas[0];
+    S.peso[k] = { H: 100, I: 4 }; _cache = null; const c = linhasPeso()[0].linhas[0];
+    // líquido = 150 − 4 × (1 + 5 × 0,010) = 145,8
+    return { ok: perto(a.N, 145.8) && a.st === 'fora' && b.st === 'aceito' && c.st === 'ok', det: 'líquido ' + a.N + ' · ' + a.st + ' → ' + b.st + ' · 100 kg/4 cx → ' + c.st };
+  });
+
+  /* ---------- Inventário ---------- */
+  await caso('Inventário: 1068 kg, 40 cx, tara 0,9, 10 peças × 15 g → 1026 kg líquidos e 25,65 kg/cx', () => { const c = calcInv({ bruto: 1068, cx: 40, taraCx: 0.9, pcs: 10, te: 15, taraPal: 0 }); return { ok: perto(c.liq, 1026) && perto(c.kgcx, 25.65), det: c.liq + ' kg · ' + c.kgcx + ' kg/cx' }; });
+  await caso('Inventário: números no jeito brasileiro ("1.068,5" e "1068.5")', () => igual([numInv('1.068,5'), numInv('1068.5'), numInv('')], [1068.5, 1068.5, '']));
+
+  /* ---------- Divergências ---------- */
+  await caso('Divergências: texto digitado vira a opção padrão ("resolvida procedente")', () => igual([canonDiv('tipo', 'nao recebido'), canonDiv('status', 'resolvida   procedente'), canonDiv('tipo', 'Troca')], ['Não recebido', 'Resolvida — procedente', 'Troca']));
+  await caso('Relatório de divergências: 28 kg reclamados, 25 aceitos, 7 na tolerância, 1,8 dia até resolver', () => {
+    const dv = (id, o) => Object.assign({ id, dRec: '2026-11-27', turno: '2026-11-26', status: 'Aberta' }, o);
+    M.div = [dv('a', { loja: '15', tipo: 'Peso', env: 500, rec: 488, status: 'Resolvida — procedente', resolvido: '2026-11-29' }), dv('b', { loja: '15', tipo: 'Peso', env: 200, rec: 197, status: 'Resolvida — improcedente', resolvido: '2026-11-28' }),
+      dv('c', { loja: '29', tipo: 'Avaria', env: 10, rec: 8, status: 'Resolvida — procedente', resolvido: '2026-11-28' }), dv('d', { loja: '29', tipo: 'Quantidade', env: 24, rec: 20, status: 'Em análise' }),
+      dv('e', { loja: '6', tipo: 'Peso', env: 300, rec: 296, status: 'Resolvida — procedente', resolvido: '2026-11-30' }), dv('f', { loja: '6', tipo: 'Não recebido', env: 6, status: 'Aguardando loja' }),
+      dv('g', { loja: '17', tipo: 'Quantidade', env: 12, rec: 12, dRec: '2026-12-01' }), dv('h', { loja: '15', tipo: 'Peso', env: 400, rec: 391, status: 'Resolvida — procedente', resolvido: '2026-12-02', dRec: '2026-11-30', turno: '2026-11-27' })];
+    const r = divRel(['2026-11-01', '2026-11-30']), T = r.T;
+    return { ok: T.n === 8 && T.resp === 7 && T.resol === 5 && T.proc === 4 && T.improc === 1 && T.foraPrazo === 1 && perto(T.kgRecl, 28) && perto(T.kgAceito, 25) && perto(T.kgTol, 7) && perto(T.unAceito, 2) && perto(r.media, 1.8),
+      det: 'n ' + T.n + ' · resp ' + T.resp + ' · resol ' + T.resol + ' · aceitas ' + T.proc + ' · kg ' + T.kgRecl + '/' + T.kgAceito + '/' + T.kgTol + ' · média ' + r.media };
+  });
+
+  /* ---------- Pallets ---------- */
+  await caso('Pallets: amarração de 1 a 60 cx/camada cabe no PBR, sem sobrepor, e alterna as camadas', () => {
+    const prob = [];
+    for (let l = 1; l <= 60; l++) { const r = amarracao(l);
+      [r.A, r.B].forEach(C => { if (C.length !== l) prob.push(l + ' qtd'); C.forEach(q => { if (q.x - q.w / 2 < -1e-6 || q.x + q.w / 2 > PBR.x + 1e-6 || q.z - q.d / 2 < -1e-6 || q.z + q.d / 2 > PBR.z + 1e-6) prob.push(l + ' borda'); });
+        for (let i = 0; i < C.length; i++) for (let j = i + 1; j < C.length; j++) { const a = C[i], b = C[j]; if (Math.abs(a.x - b.x) < (a.w + b.w) / 2 - 1e-6 && Math.abs(a.z - b.z) < (a.d + b.d) / 2 - 1e-6) prob.push(l + ' sobrepõe'); } }); }
+    const a5 = amarracao(5), a10 = amarracao(10);
+    return { ok: !prob.length && a5.amarrada && Math.round(a5.caixa[0] * 100) === 60 && Math.round(a5.caixa[1] * 100) === 40 && a10.amarrada, det: prob.length ? [...new Set(prob)].slice(0, 5).join(', ') : '5/camada = 60×40 amarrada · 10/camada amarrada' };
+  });
+
+  /* ---------- Datas ---------- */
+  await caso('Turno pela hora daqui (AAAA-MM-DD, antes das 6 h = noite anterior)', () => { const t = turnoHoje(), d = new Date(); if (d.getHours() < 6) d.setDate(d.getDate() - 1); return igual(t, d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')); });
+
+  /* ---------- Ligação Separação → Expedição ---------- */
+  await caso('Ligação: a Expedição do dia do turno recebe o Separador sozinha e respeita o que foi digitado à mão', () => {
+    S = diaNovo(); S.turno = '2026-11-30'; S.turnoFixo = true;
+    importarRecs([{ pre: '910001', orig: '5', dest: '1', cod: '111', gtin: '111', prod: 'PRODUTO A', qPed: 12 }, { pre: '910002', orig: '5', dest: '1', cod: '222', gtin: '222', prod: 'PRODUTO B', qPed: 12 }]);
+    ['111', '222'].forEach(c => { const d = dec(c); d.tipo = 'unidade'; d.uncx = 6; d.lay = 10; d.alt = 5; }); _cache = null;
+    delete expM().dias['2026-11-30'];
+    S.colab = { '1': 'ADRIANO' }; S.sepq = {}; syncExpTurno(); const a = expLinha(expDia('2026-11-30'), '1').sep;
+    gravarCel('2026-11-30', '1', 'sep', 'JORGE 2'); S.colab = { '1': 'KELVIN' }; syncExpTurno(); const b = expLinha(expDia('2026-11-30'), '1').sep;
+    return igual([a, b], ['ADRIANO 2', 'JORGE 2']);
+  });
+
+  /* ---------- Relatório e armazenamento ---------- */
+  await caso('Relatório: o PDF colorido do dia é gerado', () => { const per = { id: '2026-11-02', nome: 'Segunda-feira, 02/11/2026', datas: ['2026-11-02'] }; const doc = relatorioPdf('dia', per, null); return { ok: !!doc && doc.getNumberOfPages() >= 1, det: doc ? doc.getNumberOfPages() + ' página(s)' : 'sem PDF' }; });
+  await caso('Armazenamento: grava e lê de volta no banco do navegador (IndexedDB)', async () => { S.resp = 'Teste ' + Date.now(); salvarJa(); await _gravando; const r = await idbLer(['dia']); return { ok: ARMAZ === 'idb' && r.dia && r.dia.resp === S.resp, det: 'armazenamento: ' + ARMAZ }; });
+
+  const ok = R.filter(Boolean).length;
+  res.className = ok === R.length ? 'ok' : 'bad';
+  res.textContent = ok === R.length ? 'Tudo certo: ' + ok + ' de ' + R.length + ' testes passaram.' : (R.length - ok) + ' teste(s) falharam — ' + ok + ' de ' + R.length + ' passaram.';
+  // limpa os dados de teste
+  try { const q = indexedDB.deleteDatabase(DB_DADOS); q.onsuccess = q.onerror = q.onblocked = () => {}; } catch (e) {}
+  window.NOX_TESTES = { ok, total: R.length };
+})();

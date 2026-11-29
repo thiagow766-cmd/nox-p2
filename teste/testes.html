@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOX P2 — testes</title>
+<style>
+  :root { --bg: #F5F6F8; --pane: #fff; --ink: #111827; --mute: #6B7280; --ok: #15803D; --okSoft: #E8F5EC; --bad: #B42318; --badSoft: #FDECEA; --line: #E3E6EB; color-scheme: light }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0E1116; --pane: #151A21; --ink: #E6E9EE; --mute: #8A93A3; --ok: #4CC38A; --okSoft: #13291F; --bad: #F07167; --badSoft: #33191A; --line: #262D38; color-scheme: dark } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 Inter, system-ui, sans-serif }
+  main { max-width: 900px; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)) }
+  h1 { font-size: 20px; margin: 0 0 4px } p { color: var(--mute); margin: 0 0 16px }
+  #res { font-size: 15px; font-weight: 700; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; background: var(--pane); border: 1px solid var(--line) }
+  #res.ok { color: var(--ok); background: var(--okSoft) } #res.bad { color: var(--bad); background: var(--badSoft) }
+  ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px }
+  li { background: var(--pane); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 6px }
+  li.f { border-color: var(--bad) } li .d { color: var(--mute); font-size: 12.5px; overflow-wrap: anywhere } li.f .d { color: var(--bad) }
+  #app-oculto { display: none }
+</style>
+</head>
+<body>
+<main>
+  <h1>NOX P2 — testes das contas</h1>
+  <p>Roda o app escondido, com dados de teste separados (nunca encosta nos seus dados) e confere as contas principais. Abra depois de cada versão nova.</p>
+  <div id="res">Rodando…</div>
+  <ol id="lista"></ol>
+</main>
+<div id="app-oculto"></div>
+<script>
+'use strict';
+window.NOX_NS = 'testes';   // dados separados: noxp2-dados-testes
+(async function () {
+  const res = document.getElementById('res');
+  try {
+    // monta o corpo do app (sem os scripts) a partir do index.html, para os ids existirem
+    const html = await (await fetch('../index.html', { cache: 'no-store' })).text();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const srcs = [...doc.querySelectorAll('script[src]')].map(s => s.getAttribute('src'));
+    doc.querySelectorAll('script').forEach(s => s.remove());
+    document.getElementById('app-oculto').innerHTML = doc.body.innerHTML;
+    for (const src of srcs.concat(['teste/testes.js'])) {
+      await new Promise((ok, falha) => { const s = document.createElement('script'); s.src = /^https?:/.test(src) ? src : '../' + src; s.onload = ok; s.onerror = () => falha(new Error('não carregou ' + src)); document.body.appendChild(s); });
+    }
+  } catch (e) { res.className = 'bad'; res.textContent = 'Não consegui carregar o app: ' + e.message; }
+})();
+</script>
+</body>
+</html>

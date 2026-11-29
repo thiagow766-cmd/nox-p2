@@ -4,9 +4,9 @@
      versão mais nova do GitHub, sem precisar mexer neste arquivo.
    - Bibliotecas do cdnjs (endereço com versão, nunca mudam): usa a cópia guardada.
    - Fonte Inter (Google Fonts): usa a cópia guardada e atualiza por trás.
-   Os dados do turno e dos cadastros NÃO passam por aqui: ficam no localStorage. */
+   Os dados do turno e dos cadastros NÃO passam por aqui: ficam no IndexedDB do navegador. */
 'use strict';
-const VERSAO = 'noxp2-0.11.0';
+const VERSAO = 'noxp2-0.12.0';
 const APP = VERSAO + '-app', LIBS = 'noxp2-libs', FONTES = 'noxp2-fontes';
 const TEMPO_REDE = 3500; // ms antes de desistir da rede e usar a cópia
 

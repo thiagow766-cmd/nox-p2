@@ -1,12 +1,12 @@
 /* NOX P2 — início. */
 'use strict';
 let temaIni = 'light'; try { temaIni = localStorage.getItem('noxp2-tema') || 'light'; } catch (e) {} document.querySelectorAll('#temaSeg button').forEach(b => b.classList.toggle('on', b.dataset.t === temaIni)); document.documentElement.dataset.theme = temaIni;
-carregar();
 /* menu lateral recolhido (só ícones) — lembrado neste navegador */
 (function () { const app = document.querySelector('.app'); let mini = false; try { mini = localStorage.getItem('noxp2-menu') === 'mini'; } catch (e) {} app.classList.toggle('mini', mini);
   $('menuTog').addEventListener('click', () => { mini = !app.classList.contains('mini'); app.classList.toggle('mini', mini); try { localStorage.setItem('noxp2-menu', mini ? 'mini' : ''); } catch (e) {} window.dispatchEvent(new Event('resize')); }); })();
-if (M.resp && (!S.resp || S.resp === 'Thiago')) S.resp = M.resp;
-rota();
+// os dados vêm do banco do navegador (assíncrono): a tela só é desenhada depois
+window.NOX_PRONTO = carregar().then(() => { if (M.resp && (!S.resp || S.resp === 'Thiago')) S.resp = M.resp; rota(); })
+  .catch(e => { console.error(e); aviso('Não consegui abrir os dados do navegador: ' + e.message, 'bad'); });
 if (window.claude && claude.use) claude.use('downloads').then(x => { DL = x; }).catch(() => {});
 
 /* Modo offline (PWA): o app abre e funciona sem internet. Só roda no endereço do
@@ -15,7 +15,7 @@ if (window.claude && claude.use) claude.use('downloads').then(x => { DL = x; }).
   const net = $('net'), pronto = $('offPronto');
   const marcarRede = () => { net.hidden = navigator.onLine; };
   window.addEventListener('online', marcarRede); window.addEventListener('offline', marcarRede); marcarRede();
-  if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol) || window.claude) return;
+  if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol) || window.claude || window.NOX_NS) return;
   navigator.serviceWorker.register('sw.js').then(reg => {
     const ok = () => { pronto.textContent = ' · funciona sem internet'; };
     if (reg.active) ok();

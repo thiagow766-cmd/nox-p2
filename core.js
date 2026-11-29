@@ -3,7 +3,9 @@
 const SEM_TARA = { '7111': 1, '7139': 1 };          // peso anotado já é o líquido (Costela Suína, Coração Bovino)
 const HM_LIMITE = 0.10;                              // alerta quando a caixa muda mais de 10%
 const MAXCOL = 10;                                   // lotes por tabela na memória de cálculo
-const KEY_DIA = 'noxp2-dia-v2', KEY_CAD = 'noxp2-cad-v2';
+/* window.NOX_NS separa os dados (a página de testes usa 'testes' e nunca encosta nos dados reais). */
+const NS_ = window.NOX_NS ? '-' + window.NOX_NS : '';
+const KEY_DIA = 'noxp2-dia-v2' + NS_, KEY_CAD = 'noxp2-cad-v2' + NS_, DB_DADOS = 'noxp2-dados' + NS_;
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const s_ = v => String(v == null ? '' : v);
@@ -33,16 +35,48 @@ function cadNovo() {
   (window.SEMENTE_TARA || []).forEach(r => { const c = cod_(r[0]); (banco[c] = banco[c] || []).push({ prod: r[1], forn: r[2], cx: r[3] === null ? '' : r[3], pcs: r[4] === null ? '' : r[4], te: r[5] === null ? '' : r[5], data: r[6], lay: '', alt: '', kgcx: '' }); });
   return { mem: {}, banco: banco, pal: {}, medias: {}, hm: [], hist: [], resp: 'Thiago' };
 }
-function carregar() {
-  try { S = JSON.parse(localStorage.getItem(KEY_DIA)); } catch (e) { S = null; }
-  try { M = JSON.parse(localStorage.getItem(KEY_CAD)); } catch (e) { M = null; }
+/* ---------- onde os dados ficam: IndexedDB (centenas de MB), com o localStorage (≈5 MB) só como reserva ---------- */
+let ARMAZ = 'ls';   // 'idb' quando o IndexedDB funciona
+function idbDados() {
+  return new Promise((ok, falha) => { if (!window.indexedDB) { falha(new Error('sem IndexedDB')); return; }
+    const r = indexedDB.open(DB_DADOS, 1); r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains('kv')) r.result.createObjectStore('kv'); };
+    r.onsuccess = () => ok(r.result); r.onerror = () => falha(r.error); r.onblocked = () => falha(new Error('IndexedDB bloqueado')); });
+}
+let _db = null;
+async function idbLer(chaves) { const db = _db || (_db = await idbDados()); return new Promise((ok, falha) => { const tx = db.transaction('kv', 'readonly'), st = tx.objectStore('kv'), out = {}; chaves.forEach(k => { const q = st.get(k); q.onsuccess = () => { out[k] = q.result; }; }); tx.oncomplete = () => ok(out); tx.onerror = () => falha(tx.error); }); }
+async function idbGravar(pares) { const db = _db || (_db = await idbDados()); return new Promise((ok, falha) => { const tx = db.transaction('kv', 'readwrite'), st = tx.objectStore('kv'); Object.keys(pares).forEach(k => st.put(pares[k], k)); tx.oncomplete = () => ok(); tx.onerror = () => falha(tx.error); tx.onabort = () => falha(tx.error || new Error('gravação cancelada')); }); }
+/** Carrega o turno (S) e os cadastros (M). Na primeira vez traz os dados que estavam no localStorage para o IndexedDB. */
+async function carregar() {
+  let dia = null, cad = null, veioDoLs = false;
+  try { const r = await idbLer(['dia', 'cad']); dia = r.dia || null; cad = r.cad || null; ARMAZ = 'idb'; } catch (e) { console.warn('IndexedDB indisponível, usando localStorage:', e); ARMAZ = 'ls'; }
+  if (!dia && !cad) { try { dia = JSON.parse(localStorage.getItem(KEY_DIA)); } catch (e) { dia = null; } try { cad = JSON.parse(localStorage.getItem(KEY_CAD)); } catch (e) { cad = null; } veioDoLs = !!(dia || cad); }
+  S = dia; M = cad;
   if (!S || !Array.isArray(S.recs)) S = diaNovo();
   if (!M || !M.banco) M = cadNovo();
   ['peso', 'emp', 'fs', 'dec'].forEach(k => { if (!S[k]) S[k] = {}; });
+  if (ARMAZ === 'idb' && veioDoLs) {   // migração: grava no IndexedDB e só então libera o localStorage
+    try { await idbGravar({ dia: S, cad: M }); localStorage.removeItem(KEY_DIA); localStorage.removeItem(KEY_CAD); console.info('NOX P2: dados levados do localStorage para o IndexedDB.'); }
+    catch (e) { console.warn('Migração para o IndexedDB falhou; fica no localStorage:', e); ARMAZ = 'ls'; }
+  }
 }
-let _tSalvar = null;
+let _tSalvar = null, _gravando = Promise.resolve();
 function salvar() { clearTimeout(_tSalvar); _tSalvar = setTimeout(salvarJa, 250); }
-function salvarJa() { try { localStorage.setItem(KEY_DIA, JSON.stringify(S)); localStorage.setItem(KEY_CAD, JSON.stringify(M)); } catch (e) { aviso('Não consegui guardar no navegador: ' + e.message, 'bad'); } }
+function salvarJa() {
+  clearTimeout(_tSalvar); _tSalvar = null;
+  if (ARMAZ === 'idb') {
+    let dia, cad; try { dia = JSON.parse(JSON.stringify(S)); cad = JSON.parse(JSON.stringify(M)); } catch (e) { aviso('Não consegui preparar os dados para guardar: ' + e.message, 'bad'); return; }
+    _gravando = _gravando.then(() => idbGravar({ dia, cad })).catch(e => {
+      console.error(e);
+      try { localStorage.setItem(KEY_DIA, JSON.stringify(S)); localStorage.setItem(KEY_CAD, JSON.stringify(M)); ARMAZ = 'ls'; aviso('O banco do navegador falhou (' + e.message + '); guardei na reserva. Faça um backup em Cadastros.', 'bad'); }
+      catch (e2) { aviso('NÃO consegui guardar no navegador: ' + e2.message + '. Baixe um backup em Cadastros agora.', 'bad'); } });
+    return;
+  }
+  try { localStorage.setItem(KEY_DIA, JSON.stringify(S)); localStorage.setItem(KEY_CAD, JSON.stringify(M)); }
+  catch (e) { aviso('NÃO consegui guardar no navegador (' + e.message + '). Baixe um backup em Cadastros agora.', 'bad'); }
+}
+// ao fechar ou trocar de aba, grava o que ainda estava esperando
+window.addEventListener('pagehide', () => { if (_tSalvar) salvarJa(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && _tSalvar) salvarJa(); });
 function entrega() { const d = new Date(S.turno + 'T12:00:00'); d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10); }
 function turnoBR() { return br(S.turno); }
 function stamp() { return S.turno.replace(/-/g, ''); }
