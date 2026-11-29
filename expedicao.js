@@ -68,11 +68,12 @@ function calcExp(dia) {
     if (temP && !kg) al.push('PESOS SEM KG');
     if (!temP && kg) al.push('KG SEM PESOS (VERIFICAR)');
     if (r.lotes && temP && lidos.pesos.total !== r.lotes) al.push('PESOS: ' + lidos.pesos.total + ' ITEM(NS) x ' + r.lotes + ' LOTE(S) NA MEMÓRIA');
-    if (!normE(r.sep) && (!vazia || kg)) al.push('SEM SEPARADOR (A LOJA NÃO ENTRA EM TOTAL DE LOJAS)');
+    // Igual à planilha: loja sem SEPARADOR (só peso/FIFO) não é pendência — só fica fora do total de lojas.
+    const info = !normE(r.sep) && (!vazia || kg) ? ['Sem separador: não entra no total de lojas'] : [];
     if (itens !== '') T.itens += itens; T.kg += kg; T.lotes += r.lotes || 0; T.itPesos += lidos.pesos.total;
     if (normE(r.sep)) T.lojas++; if (normE(r.atac)) T.atac++; T.fifo += lidos.fifo.total; if (lerConf(r.cTot).length) T.conf++; if (!vazia) T.atend++;
     const alertas = [...new Set(al)]; if (alertas.length) T.pend++;
-    return { loja: l, r, itens, kg, alertas }; });
+    return { loja: l, r, itens, kg, alertas, info }; });
   const C = Object.values(col).map(c => Object.assign(c, { totConf: c.cUni + c.cPeso + c.cTot, itens: c.sep + c.atac + c.fifo + c.pesos }));
   return { L, C, T };
 }
@@ -206,6 +207,9 @@ function importarPlanilhaExp(buf) {
   if (eq.length) E.equipe = eq;
   wb.SheetNames.filter(n => /^DIA \d+$/.test(n)).forEach(n => { const v = XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: '' });
     const m = /(\d{2})\/(\d{2})\/(\d{4})/.exec(s_(v[0] && v[0][0])); if (!m) return; const d = m[3] + '-' + m[2] + '-' + m[1], dia = E.dias[d] = { L: {} }; nd++;
+    // O mês da planilha fica "aberto" no app, com cada aba DIA como dia de trabalho (assim um dia ainda vazio, como o 30, aparece para lançar).
+    const ym = d.slice(0, 7); if (!E.meses[ym]) { E.meses[ym] = mesPadrao(ym); E.meses[ym].aberto = isoHoje(); }
+    const w = new Date(d + 'T12:00:00').getDay(); E.meses[ym].dias[d] = w === 0 || w === 6 ? 'x' : 'u';
     v.slice(2, 40).forEach(r => { const l = s_(r[0]).trim(); if (!/^\d+$/.test(l)) return; const o = {};
       EXP_COLS.forEach((c, j) => { const t = s_(r[1 + j]).trim(); if (t) o[c[0]] = normLanc(t, j >= 4); });
       const kg = typeof r[10] === 'number' ? r[10] : n_(s_(r[10]).replace(/\./g, '')); if (kg > 0) o.kg = Math.round(kg * 1000) / 1000;
@@ -336,7 +340,7 @@ function atualizarDia() {
   $('expTb').innerHTML = X.L.map(x => '<tr class="' + (x.alertas.length ? 'al' : '') + (x.itens === '' && !x.kg ? ' vazia' : '') + '"><td class="lj">' + esc(x.loja) + '</td>' +
     EXP_COLS.map(c => { const v = x.r[c[0]] || '', sel = expSel && expSel.l === x.loja && expSel.k === c[0]; return '<td><div class="cell' + (v ? '' : ' vz') + (sel ? ' sel' : '') + '" data-cl="' + esc(x.loja) + '" data-ck="' + c[0] + '" title="' + esc(v) + '">' + tagsCel(c[0], v) + '</div></td>'; }).join('') +
     '<td class="n"><b>' + (x.itens === '' ? '' : x.itens) + '</b></td><td class="n"><input class="in" data-kg="' + esc(x.loja) + '" inputmode="decimal" style="width:84px" value="' + (pos(x.r.kg) ? f3(x.r.kg) : '') + '"' + (x.r.nota ? ' title="' + esc(x.r.nota) + '"' : '') + '></td>' +
-    '<td>' + (x.alertas.length ? '<span class="alrt" title="' + esc(x.alertas.join('\n')) + '">●' + (x.alertas.length > 1 ? ' ' + x.alertas.length : '') + '</span>' : '') + '</td></tr>').join('');
+    '<td>' + (x.alertas.length ? '<span class="alrt" title="' + esc(x.alertas.join('\n')) + '">●' + (x.alertas.length > 1 ? ' ' + x.alertas.length : '') + '</span>' : x.info.length ? '<span class="hint" title="' + esc(x.info.join('\n')) + '">ⓘ</span>' : '') + '</td></tr>').join('');
   $('expCol').innerHTML = tabelaColab(X.C.filter(c => c.itens || c.totConf)).replace('class="tw"', 'class="tw" style="border:0;box-shadow:none;border-radius:0 0 8px 8px"');
   if (!X.C.some(c => c.itens || c.totConf)) $('expCol').innerHTML = '<div class="bd hint">Nada lançado neste dia.</div>';
   if (!expSel) desenharPainel();

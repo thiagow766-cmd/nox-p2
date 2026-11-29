@@ -3,7 +3,7 @@
 Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triagem → Controle de Pedidos → Divergências → Inventário → Expedição. Em 27/11 o Thiago pulou para a Expedição; Divergências entrou em 28/11; Inventário entrou em 28/11 (v0.9.5).
 
 ## Expedição no app — decisões de 28/11
-- Começa em dezembro/2026. Novembro não entra (fica na planilha).
+- Começa em dezembro/2026 (oficial). Novembro entrou só para teste em 29/11: trazido da planilha CONTROLE_DE_EXPEDIÇÃO_NOVEMBRO e o dia 30/11 é lançado no app como teste.
 - O app substitui a planilha CONTROLE DE EXPEDIÇÃO; a planilha vira só cópia/relatório.
 - Só o Thiago lança (os colaboradores passam para ele) → não precisa sincronizar entre aparelhos.
 - Lançamento precisa ser mecanicamente fácil: sem digitar "NOME n"; o app monta o texto da regra (vírgula/+) sozinho.
@@ -12,7 +12,7 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
 - "Abrir mês" (a planilha mestre no app): criar dias úteis (seg–sex, com feriados e dias extras), gerar a planilha do mês como cópia para o Drive, resumo do ano.
 - Visual: mais profissional (estilo sistema corporativo, sóbrio), tema claro e escuro com botão. Prévia aprovada em 28/11: https://claude.ai/artifact/FKrCpqeDjYfWfXisYknKBX
 - "Puxar do dia do app" também preenche PESOS com "THIAGO + nº de lotes" da memória de cálculo, como em todos os dias de novembro (confirmado em 28/11; feito na v0.9.3). O nome é o do conferente automático de PESOS (Equipe e lojas). Só preenche se PESOS estiver vazio ou ainda tiver o valor automático anterior; PESOS digitado à mão não é trocado. CONF. PESO entra sozinho.
-- Manter todos os alertas da planilha na Expedição (loja sem separador, KG sem PESOS, PESOS sem KG, pesos × lotes, nome fora da equipe, nome sem número, nome repetido no grupo) (confirmado em 28/11; os 7 já estão no app — novembro deu 94 pendências).
+- Manter todos os alertas da planilha na Expedição (loja sem separador, KG sem PESOS, PESOS sem KG, pesos × lotes, nome fora da equipe, nome sem número, nome repetido no grupo) (confirmado em 28/11; os 7 já estão no app — novembro deu 94 pendências). Ajuste de 29/11: "loja sem separador" não é pendência na planilha (lojas que só receberam peso/FIFO); no app virou aviso informativo (ⓘ "não entra no total de lojas"), não conta como pendência.
 
 ## Divergências — regras (vindas do Divergencias.gs v21.2 e das conversas de 23/11 e 28/11)
 - Uma linha por NF × produto. Começa a valer em dezembro/2026.
@@ -79,6 +79,10 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
   - Folha em branco em PDF (escolhe nº de folhas e linhas; pallets numerados seguidos), PDF do inventário + resumo, planilha .xlsx (abas Inventário e Inventário — resumo), "Trazer da planilha" (lê a aba Inventário). As 3 folhas também aparecem em Folhas e PDFs.
   - "Guardar e começar outro" → Inventários guardados (abrir, PDF, planilha, excluir).
   - Conferido com o inventário de 23/11 da planilha: 78 pallets, 2.810 cx, 71.020,8 kg bruto, 2.933,747 kg tara cx+emb, 480 kg paletes, 67.607,053 kg líquido — igual à aba Inventário — resumo.
+- v0.9.6 (29/11, Claude Code), teste com novembro:
+  - CONTROLE_DE_EXPEDIÇÃO_NOVEMBRO.xlsx trazido pelo "Trazer planilha mensal antiga" (Expedição → Equipe e lojas): 21 abas DIA (02 a 30), equipe de 16 e conferente automático THIAGO. Conferido com a planilha: itens, kg e lojas iguais nos 21 dias; mês = 4.968 itens, 347.749,997 kg, 20 dias com expedição, 537 lojas, 600 conferidas; números de cada colaborador iguais à aba MÊS.
+  - Ajuste: "sem separador" virou aviso informativo (igual à planilha: dias 03, 06, 09, 16, 20 e 24 voltam a ficar sem pendências).
+  - Ajuste: trazer a planilha do mês abre o mês no app com cada aba DIA como dia de trabalho, para o dia ainda vazio (30/11) aparecer para lançar.
 - Folhas em PDF: separação, balança, tara, empilhador, empilhador pallets, resumo do dia, pesagem, não separar, memória de cálculo, resumo para nota, PDF do dia; expedição do dia e resumo do período; divergências.
 - Nome da empresa (5M) retirado da memória de cálculo e do Word (pedido do Thiago: nenhuma referência à 5M).
 - Próximos passos: planilhas direto no Google Drive (login Google na versão do GitHub). Teste da Expedição com novembro (dia 30 no app) antes de dezembro, que é o oficial.
