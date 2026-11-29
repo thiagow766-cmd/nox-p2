@@ -64,6 +64,10 @@ async function enviarArquivo(chave, nome, dados, tipo, converter) {
     try { await driveApi('PATCH', 'https://www.googleapis.com/upload/drive/v3/files/' + id + '?uploadType=multipart&fields=id', m.corpo, m.tipo); D.arq[chave] = { id, nome, em: new Date().toISOString(), plan: !!converter }; return; }
     catch (e) { if (e.expirou || (e.status !== 404 && e.status !== 403)) throw e; }   // apagado no Drive: cria de novo
   }
+  // já existe um arquivo do app com esse nome na pasta (de outro computador ou de antes)? Atualiza ele em vez de criar outro igual.
+  const q = encodeURIComponent("name='" + nome.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "' and '" + pasta + "' in parents and trashed=false");
+  const ex = await driveApi('GET', 'https://www.googleapis.com/drive/v3/files?q=' + q + '&fields=files(id,mimeType)&spaces=drive');
+  if (ex.files && ex.files[0]) { D.arq[chave] = { id: ex.files[0].id, nome, em: '', plan: !!converter }; return enviarArquivo(chave, nome, dados, tipo, converter); }
   const m = corpoMultipart({ name: nome, parents: [pasta], mimeType: converter ? PLAN_MIME : tipo }, dados, tipo);
   const f = await driveApi('POST', 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', m.corpo, m.tipo);
   D.arq[chave] = { id: f.id, nome, em: new Date().toISOString(), plan: !!converter };
