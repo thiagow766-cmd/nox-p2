@@ -100,6 +100,12 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
   - Divergência entra no período pela data do turno (sem turno, pela data da reclamação).
   - Texto para copiar com o resumo, lojas (kg aceitos), produtos e fornecedores; planilha ganhou as abas DIVERGÊNCIAS e LISTA DE DIVERGÊNCIAS.
   - Conferido à mão com 8 divergências de teste (28 kg reclamados, 25 aceitos, 7 na tolerância, 1,8 dia médio).
+- v0.10.1 (29/11), teste fictício do dia 30/11 de ponta a ponta (cadastros e novembro pelos botões, pedido de exemplo, Separação com equipes, Pesagem de 43 lotes, Memória, envio ao Controle de pedidos, conferentes, divergência pelo GTIN, Painel, Relatórios, as 13 folhas, Novo dia). Correções:
+  - Data automática do turno usava UTC: das 21 h à meia-noite dava o dia seguinte. Agora usa a hora local (antes das 6 h = turno da noite anterior).
+  - "Usar pedido de exemplo" trocava o turno escolhido à mão; agora mantém (importar PDFs já respeitava).
+  - "Repetir conferentes do dia anterior" escolhia um dia que só tinha o Conf. peso automático e não copiava nada. Agora busca o último dia com conferente de unidades ou total.
+  - Nome do backup .json com a data local.
+  - Resultado do dia 30 fictício: 157 itens, 16,1 t, 12 lojas separadas e conferidas, 0 pendências; divergência puxou produto, turno, fornecedor, enviado, quem separou (equipe de peso) e conferiu; Novo dia manteve a Expedição do dia 30, não duplicou o Controle de pedidos e fez a cópia "Antes de: Novo dia".
 - Folhas em PDF: separação, balança, tara, empilhador, empilhador pallets, resumo do dia, pesagem, não separar, memória de cálculo, resumo para nota, PDF do dia; expedição do dia e resumo do período; divergências.
 - Nome da empresa (5M) retirado da memória de cálculo e do Word (pedido do Thiago: nenhuma referência à 5M).
 - Próximos passos: planilhas direto no Google Drive (login Google na versão do GitHub). Teste da Expedição com novembro (dia 30 no app) antes de dezembro, que é o oficial. Para depois (29/11, Thiago adiou): login no app com dados criptografados — contas locais com o Thiago como administrador (cria/bloqueia logins, troca senhas, define tempo de inatividade), níveis de acesso, dados e backups criptografados com a senha (WebCrypto), chave de recuperação guardada fora do PC; um login só de tela não protege (F12 lê o navegador). Em aberto: quem terá login, o que cada um pode fazer e o tempo de inatividade padrão.

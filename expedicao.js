@@ -419,7 +419,8 @@ function lancarRapido() {
   aviso((feitas.length ? nome + ' lançado em ' + feitas.length + ' loja(s) · ' + EXP_CURTO[k] : 'Nada lançado') + (err.length ? '. Não entendi: ' + err.join(', ') : '.'), err.length ? 'bad' : undefined);
 }
 function repetirConferentes() {
-  const ds = diasDisponiveis().filter(d => d < expData && expDia(d)).reverse(), ant = ds.find(d => Object.keys(expDia(d).L).some(l => EXP_CONF.some(k => expDia(d).L[l][k])));
+  // último dia com conferente de unidades ou total (o Conf. peso automático sozinho não conta)
+  const ds = diasDisponiveis().filter(d => d < expData && expDia(d)).reverse(), ant = ds.find(d => Object.keys(expDia(d).L).some(l => expDia(d).L[l].cUni || expDia(d).L[l].cTot));
   if (!ant) { aviso('Não achei dia anterior com conferentes.', 'bad'); return; }
   const dia = expDia(expData, true), alvo = Object.keys(dia.L).length ? Object.keys(dia.L) : Object.keys(expDia(ant).L); let n = 0;
   alvo.forEach(l => { const a = expDia(ant).L[l]; if (!a) return; EXP_CONF.forEach(k => { const r = dia.L[l] || {}; if (a[k] && !r[k]) { gravarCel(expData, l, k, a[k]); n++; } }); });

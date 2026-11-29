@@ -180,7 +180,7 @@ $('resp').addEventListener('change', e => { S.resp = e.target.value.trim() || 'T
 function msgT(t, c) { $('msg').className = 'msg ' + (c || ''); $('msg').textContent = t; }
 $('exemplo').addEventListener('click', () => {
   const r = () => {
-    const resp = S.resp; S = diaNovo(); S.resp = resp;
+    const resp = S.resp, tf = S.turnoFixo ? S.turno : null; S = diaNovo(); S.resp = resp; if (tf) { S.turno = tf; S.turnoFixo = true; }
     importarRecs(AMOSTRA.map(a => ({ pre: a[0], orig: '5', dest: a[1], cod: a[2], gtin: a[3], prod: a[4], qPed: a[5] })));
     const SEED = { 801224: { tipo: 'unidade' }, 789043: { tipo: 'unidade' }, 678736: { tipo: 'unidade' }, 691093: { tipo: 'unidade' }, 974335: { tipo: 'unidade' }, 915231: { tipo: 'unidade' }, 1222732: { tipo: 'unidade' }, 1120924: { tipo: 'unidade' }, 684563: { tipo: 'unidade' },
       529433: { tipo: 'peso', kgcx: 20, lay: 7, alt: 7 }, 697892: { tipo: 'peso', kgcx: 12, lay: 8, alt: 6, tara: { forn: 'Bordon', cx: 0.8, pcs: 45, te: 6 }, sobra: 2 }, 7702: { tipo: 'peso', kgcx: 25, lay: 6, alt: 6, tara: { forn: 'Frijob', cx: 1, pcs: 5, te: 10 }, sobra: 0 }, 640058: { tipo: 'peso', kgcx: 22, lay: 6, alt: 7, tara: { forn: 'Frigotil', cx: 0.9, pcs: 9, te: 15 }, sobra: -3 } };

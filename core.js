@@ -25,7 +25,8 @@ const br = iso => { const p = s_(iso).split('-'); return p.length === 3 ? p[2] +
 /* ---------- estado ---------- */
 let S = null;   // o dia: pedidos, triagem, pesagem, conferências
 let M = null;   // cadastros que ficam: memória de produtos, banco de tara, paletização, médias, histórico
-function turnoHoje() { const d = new Date(); if (d.getHours() < 6) d.setDate(d.getDate() - 1); return d.toISOString().slice(0, 10); }
+/** Data do turno pela hora daqui (não UTC): antes das 6 h ainda é o turno da noite anterior. */
+function turnoHoje() { const d = new Date(); if (d.getHours() < 6) d.setDate(d.getDate() - 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 function diaNovo() { return { turno: turnoHoje(), turnoFixo: false, resp: (S && S.resp) || 'Thiago', recs: [], dec: {}, peso: {}, emp: {}, fs: {}, mcTs: '' }; }
 function cadNovo() {
   const banco = {};

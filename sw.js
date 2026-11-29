@@ -6,7 +6,7 @@
    - Fonte Inter (Google Fonts): usa a cópia guardada e atualiza por trás.
    Os dados do turno e dos cadastros NÃO passam por aqui: ficam no localStorage. */
 'use strict';
-const VERSAO = 'noxp2-0.10.0';
+const VERSAO = 'noxp2-0.10.1';
 const APP = VERSAO + '-app', LIBS = 'noxp2-libs', FONTES = 'noxp2-fontes';
 const TEMPO_REDE = 3500; // ms antes de desistir da rede e usar a cópia
 
