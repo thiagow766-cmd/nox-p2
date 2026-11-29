@@ -124,6 +124,8 @@ table.lt{width:100%;border-collapse:collapse;font-size:13px}
 .v4{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
 .opts{display:flex;flex-direction:column;gap:10px;background:var(--pane);border:1px solid var(--line);border-radius:8px;padding:16px;box-shadow:var(--shadow)}
 .sheetwrap{background:var(--line);border-radius:8px;padding:24px;overflow:auto}
+.sheet.vazia{width:auto!important;min-height:0!important;max-width:560px;margin:40px auto;padding:28px 32px;background:var(--pane);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:none;font-size:14px}.sheet.vazia h3{margin:0 0 8px;font-size:17px}.sheet.vazia p{margin:8px 0}
+.f[hidden]{display:none!important}
 .sheet{background:#fff;color:#111;width:794px;min-height:1123px;margin:0 auto;padding:36px 40px;font:11.5px/1.35 Inter,Arial,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.18)}
 .sheet.l{width:1123px;min-height:794px}
 .sheet .hd{display:flex;align-items:center;gap:14px;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:12px}

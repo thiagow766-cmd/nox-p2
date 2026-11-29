@@ -224,5 +224,5 @@ function importarInvXlsx(buf) {
 }
 /* Folhas também na tela "Folhas e PDFs". */
 FOLHAS.invBranco = { nome: 'Inventário — folha em branco', ori: 'l', semFiltro: true, nota: 'Para anotar na câmara: Pallet, Cód., Produto, Fornecedor, Peso bruto, Caixas e Tara do palete. Para escolher quantas folhas, use o botão na tela Inventário.', fazer() { return folhaInvBranco(1, 30); } };
-FOLHAS.inv = { nome: 'Inventário — lançado', ori: 'l', semFiltro: true, nota: 'O inventário que está na tela Inventário, pallet por pallet.', fazer() { return folhaInv(invAtual()); } };
-FOLHAS.invRes = { nome: 'Inventário — resumo', ori: 'l', semFiltro: true, nota: 'Por produto e fornecedor: pallets, caixas, bruto, taras, líquido e kg/cx.', fazer() { return folhaInvResumo(invAtual()); } };
+FOLHAS.inv = { nome: 'Inventário — lançado', ori: 'l', semFiltro: true, vazio: 'Lance os pallets na tela Inventário (menu Controle) primeiro.', nota: 'O inventário que está na tela Inventário, pallet por pallet.', fazer() { return folhaInv(invAtual()); } };
+FOLHAS.invRes = { nome: 'Inventário — resumo', ori: 'l', semFiltro: true, vazio: 'Lance os pallets na tela Inventário (menu Controle) primeiro.', nota: 'Por produto e fornecedor: pallets, caixas, bruto, taras, líquido e kg/cx.', fazer() { return folhaInvResumo(invAtual()); } };

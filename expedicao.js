@@ -201,12 +201,12 @@ function planilhaExp(sel) {
 }
 /** Traz as abas "DIA nn" da planilha mensal (download .xlsx do Google Planilhas). */
 function importarPlanilhaExp(buf) {
-  const wb = XLSX.read(buf, { type: 'array' }), E = expM(); let nd = 0, nl = 0; const eq = [];
+  const wb = XLSX.read(buf, { type: 'array' }), E = expM(); let nd = 0, nl = 0; const eq = [], datas = [];
   const cfg = wb.Sheets.CONFIG; if (cfg) { const v = XLSX.utils.sheet_to_json(cfg, { header: 1, raw: false, defval: '' });
     v.slice(1, 61).forEach(r => { const n = s_(r[0]).trim(); if (n && n !== '-' && eq.indexOf(n) < 0) eq.push(n); }); if (v[3] && s_(v[3][2]).trim()) E.confAuto = s_(v[3][2]).trim(); }
   if (eq.length) E.equipe = eq;
   wb.SheetNames.filter(n => /^DIA \d+$/.test(n)).forEach(n => { const v = XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: '' });
-    const m = /(\d{2})\/(\d{2})\/(\d{4})/.exec(s_(v[0] && v[0][0])); if (!m) return; const d = m[3] + '-' + m[2] + '-' + m[1], dia = E.dias[d] = { L: {} }; nd++;
+    const m = /(\d{2})\/(\d{2})\/(\d{4})/.exec(s_(v[0] && v[0][0])); if (!m) return; const d = m[3] + '-' + m[2] + '-' + m[1], dia = E.dias[d] = { L: {} }; nd++; datas.push(d);
     // O mês da planilha fica "aberto" no app, com cada aba DIA como dia de trabalho (assim um dia ainda vazio, como o 30, aparece para lançar).
     const ym = d.slice(0, 7); if (!E.meses[ym]) { E.meses[ym] = mesPadrao(ym); E.meses[ym].aberto = isoHoje(); }
     const w = new Date(d + 'T12:00:00').getDay(); E.meses[ym].dias[d] = w === 0 || w === 6 ? 'x' : 'u';
@@ -216,7 +216,7 @@ function importarPlanilhaExp(buf) {
       const lotes = Number(r[23]); if (lotes > 0) o.lotes = lotes;
       if (Object.keys(o).length) { dia.L[l] = o; nl++; } if (E.lojas.indexOf(l) < 0) E.lojas.push(l); }); });
   E.lojas.sort((a, b) => Number(a) - Number(b)); salvar();
-  return { nd, nl, eq: eq.length };
+  return { nd, nl, eq: eq.length, datas };
 }
 
 function escolherModo(titulo, txt, fazer) {
@@ -315,6 +315,7 @@ function telaExpDia() {
     '<button class="bt" id="expApp"' + (S.recs.length ? '' : ' disabled title="Sem turno importado na Triagem"') + '>' + ICO.down + 'Puxar do dia do app</button>' +
     '<label class="bt" for="expDocx">' + ICO.doc + 'Importar memória</label><input type="file" id="expDocx" accept=".docx" multiple hidden>' +
     '<button class="bt" id="expRep">' + ICO.rep + 'Repetir conferentes do dia anterior</button>' +
+    botaoTrazerMes('expXlD') +
     '<button class="bt pri" id="expPdf">' + ICO.pdf + 'PDF do dia</button></div>');
   h += '<div id="expK"></div>';
   h += '<div class="card" style="margin-bottom:16px"><div class="hd"><h3>Lançar por colaborador</h3><span class="sub">Quando alguém te passa várias lojas de uma vez</span></div><div class="bd"><div class="quick">' +
@@ -407,7 +408,7 @@ function telaAbrirMes() {
   const c = mesCfg(expMes), cfg = c || (window._mesRasc && window._mesRasc[expMes]) || mesPadrao(expMes), ut = Object.values(cfg.dias).filter(x => x === 'u').length, ex = Object.values(cfg.dias).filter(x => x === 'x').length, fe = Object.values(cfg.dias).filter(x => x === 'f').length;
   let h = topo('Abrir mês', 'Cria os dias de trabalho do mês. Segunda a sexta entram como dia útil e os feriados nacionais já vêm marcados. Clique num dia para mudar.',
     '<div class="bar" style="margin:0"><select class="in" id="mesSel">' + opc.map(m => '<option value="' + m + '"' + (m === expMes ? ' selected' : '') + '>' + nomeMes(m) + (mesCfg(m) ? ' · aberto' : '') + '</option>').join('') + '</select>' +
-    (c ? '<button class="bt" id="mesXls">' + ICO.xls + 'Planilha do mês (.xlsx)</button><button class="bt pri" data-irdia="' + expMes + '">Ir para os lançamentos</button>' : '<button class="bt pri" data-abrir="' + expMes + '">' + ICO.cal + 'Abrir ' + esc(nomeMes(expMes).toLowerCase()) + '</button>') + '</div>');
+    botaoTrazerMes('expXlM') + (c ? '<button class="bt" id="mesXls">' + ICO.xls + 'Planilha do mês (.xlsx)</button><button class="bt pri" data-irdia="' + expMes + '">Ir para os lançamentos</button>' : '<button class="bt pri" data-abrir="' + expMes + '">' + ICO.cal + 'Abrir ' + esc(nomeMes(expMes).toLowerCase()) + '</button>') + '</div>');
   h += kpiStrip([['Situação', c ? 'Aberto' : 'Não aberto', c && c.aberto ? 'em ' + br(c.aberto) : 'confira e clique em Abrir'], ['Dias úteis', ut, 'segunda a sexta'], ['Dias extras', ex, 'sábado/domingo trabalhado'], ['Feriados e folgas', fe, 'sem expedição'], ['Dias lançados', datasExp().filter(d => d.slice(0, 7) === expMes).length, 'com dados']]);
   const ds = diasDoMes(expMes), pad = (new Date(ds[0] + 'T12:00:00').getDay() + 6) % 7, hj = isoHoje(), lanc = new Set(datasExp());
   h += '<div class="card"><div class="hd"><h3>' + esc(nomeMes(expMes)) + '</h3><div class="r leg"><span><i style="background:var(--accSoft);border:1px solid var(--acc)"></i>Dia útil / extra</span><span><i style="background:var(--warnSoft)"></i>Feriado / folga</span><span><i style="background:var(--ok)"></i>Lançado</span></div></div><div class="bd"><div class="cal">' +
@@ -483,10 +484,19 @@ $('v-expedicao').addEventListener('change', e => {
   if (t.id === 'qkK') { expQk.k = t.value; desenhar(); return; }
   if (t.id === 'qkQ') { expQk.q = t.value.replace(/\D/g, ''); return; }
   if (t.id === 'expDocx' && t.files.length) { const fs = [...t.files]; t.value = ''; importarDocxExp(fs); return; }
-  if (t.id === 'expXl' && t.files.length) { const f = t.files[0]; t.value = '';
-    f.arrayBuffer().then(b => { if (!window.XLSX) throw new Error('sem gerador'); const r = importarPlanilhaExp(b); desenhar(); aviso(r.nd + ' dia(s) e ' + r.nl + ' linha(s) de loja trazidos' + (r.eq ? ' · equipe com ' + r.eq + ' nomes' : '') + '.'); })
-      .catch(er => aviso('Não consegui ler a planilha: ' + er.message, 'bad')); }
+  if (/^expXl/.test(t.id) && t.files.length) { const f = t.files[0]; t.value = ''; trazerMesArquivo(f); }
 });
+/** Botão "Trazer mês da planilha" (planilha CONTROLE DE EXPEDIÇÃO do mês, baixada do Drive em .xlsx). */
+function botaoTrazerMes(id) { return '<label class="bt" for="' + id + '" title="A planilha CONTROLE DE EXPEDIÇÃO de um mês (no Drive: Arquivo → Fazer download → Microsoft Excel)">' + ICO.xls + 'Trazer mês da planilha (.xlsx)</label><input type="file" id="' + id + '" accept=".xlsx" hidden>'; }
+function trazerMesArquivo(f) {
+  f.arrayBuffer().then(b => { if (!window.XLSX) throw new Error('sem gerador'); const r = importarPlanilhaExp(b);
+    if (!r.nd) { aviso('Não achei abas “DIA nn” nessa planilha. É a CONTROLE DE EXPEDIÇÃO do mês?', 'bad'); return; }
+    const ds = Object.keys(expM().dias).filter(d => r.datas.indexOf(d) >= 0).sort(), lanc = ds.filter(d => datasExp().indexOf(d) >= 0);
+    expData = ds.find(d => lanc.indexOf(d) < 0) || ds[ds.length - 1]; expMes = expData.slice(0, 7); expAba = 'dia'; expSel = null;
+    if (location.hash !== '#expedicao') location.hash = '#expedicao'; else desenhar();
+    aviso(nomeMes(expMes) + ': ' + r.nd + ' dia(s) e ' + r.nl + ' linha(s) de loja trazidos' + (r.eq ? ' · equipe com ' + r.eq + ' nomes' : '') + '. Aberto no dia ' + br(expData) + (lanc.indexOf(expData) < 0 ? ' (ainda sem lançamento)' : '') + '. Relatórios em Painel da expedição.'); })
+    .catch(er => aviso('Não consegui ler a planilha: ' + er.message, 'bad'));
+}
 $('v-expedicao').addEventListener('input', e => { if (e.target.dataset.pq !== undefined && expSel) { e.target.value = e.target.value.replace(/\D/g, ''); const cb = e.target.closest('label').querySelector('[data-pn]'); if (e.target.value && !cb.checked) { cb.checked = true; cb.closest('label').classList.add('on'); } salvarPainel(); } });
 $('v-expedicao').addEventListener('keydown', e => { if (e.target.id === 'qkT' && e.key === 'Enter') { e.preventDefault(); lancarRapido(); } if (e.target.dataset && e.target.dataset.pq !== undefined && e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
 document.addEventListener('keydown', e => {
@@ -526,7 +536,7 @@ TELAS.exppainel = function () {
   const kinds = [['dia', 'Dia'], ['semana', 'Semana'], ['mes', 'Mês'], ['ano', 'Ano']], O = opcoesPainel(ppKind);
   let h = topo('Painel da expedição', O.length ? '' : 'Ainda não há dias lançados.', '<div class="bar" style="margin:0"><span class="seg" id="ppK">' + kinds.map(k => '<button data-pk="' + k[0] + '" class="' + (ppKind === k[0] ? 'on' : '') + '">' + k[1] + '</button>').join('') + '</span>' +
     (O.length ? '<select class="in" id="ppSel">' + O.map(o => '<option value="' + o.id + '"' + (o.id === ppId ? ' selected' : '') + '>' + esc(o.nome) + '</option>').join('') + '</select>' : '') + '</div>');
-  if (!O.length) { $('v-exppainel').innerHTML = h + semDados('Lance os dias na <a href="#expedicao">Expedição</a> (abra o mês primeiro). O painel aparece aqui com ranking, conferências e evolução.'); return; }
+  if (!O.length) { $('v-exppainel').innerHTML = h + semDados('Lance os dias na <a href="#expedicao">Expedição</a> (abra o mês primeiro) ou traga um mês da planilha. O painel aparece aqui com ranking, conferências e evolução.<div class="bar" style="justify-content:center;margin-top:12px">' + botaoTrazerMes('ppXl') + '</div>'); return; }
   let i = O.findIndex(o => o.id === ppId); if (i < 0) { i = 0; ppId = O[0].id; h = h.replace('value="' + ppId + '"', 'value="' + ppId + '" selected'); }
   const per = O[i], ant = O[i + 1], A = agregarExp(per.datas), B = ant ? agregarExp(ant.datas) : null, T = A.T, nd = per.datas.length, txtAnt = ant ? 'vs. ' + (ppKind === 'dia' ? br(ant.id).slice(0, 5) : ppKind === 'mes' ? nomeMes(ant.id).split(' ')[0].slice(0, 3).toLowerCase() + '.' : ppKind === 'ano' ? ant.id : 'semana anterior') : '';
   h = h.replace('</select>', '</select><button class="bt" id="ppPdf">' + ICO.pdf + 'PDF</button>' + (ppKind !== 'dia' ? '<button class="bt" id="ppXls">' + ICO.xls + 'Planilha (.xlsx)</button>' : '') + (ppKind === 'mes' ? '<button class="bt pri" id="ppCom">' + ICO.mail + 'Comunicado do mês</button>' : ''));
@@ -561,4 +571,4 @@ $('v-exppainel').addEventListener('click', async e => {
   if (t.closest('#ppCom')) { const txt = comunicadoMes(per);
     janela('Comunicado do mês', '<textarea class="in" id="expComT" rows="16" style="width:100%;min-height:340px">' + esc(txt) + '</textarea>', [['Copiar', 'pri', () => { const v = $('expComT').value; (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => aviso('Texto copiado.')).catch(() => { $('expComT').select(); document.execCommand('copy'); aviso('Texto copiado.'); }); return false; }], ['Fechar']]); }
 });
-$('v-exppainel').addEventListener('change', e => { if (e.target.id === 'ppSel') { ppId = e.target.value; desenhar(); } });
+$('v-exppainel').addEventListener('change', e => { if (e.target.id === 'ppSel') { ppId = e.target.value; desenhar(); } if (e.target.id === 'ppXl' && e.target.files.length) { const f = e.target.files[0]; e.target.value = ''; trazerMesArquivo(f); } });

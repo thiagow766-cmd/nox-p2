@@ -83,6 +83,9 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
   - CONTROLE_DE_EXPEDIÇÃO_NOVEMBRO.xlsx trazido pelo "Trazer planilha mensal antiga" (Expedição → Equipe e lojas): 21 abas DIA (02 a 30), equipe de 16 e conferente automático THIAGO. Conferido com a planilha: itens, kg e lojas iguais nos 21 dias; mês = 4.968 itens, 347.749,997 kg, 20 dias com expedição, 537 lojas, 600 conferidas; números de cada colaborador iguais à aba MÊS.
   - Ajuste: "sem separador" virou aviso informativo (igual à planilha: dias 03, 06, 09, 16, 20 e 24 voltam a ficar sem pendências).
   - Ajuste: trazer a planilha do mês abre o mês no app com cada aba DIA como dia de trabalho, para o dia ainda vazio (30/11) aparecer para lançar.
+- v0.9.7 (29/11, Claude Code), ajustes do primeiro uso no PC:
+  - Folhas e PDFs: sem turno importado a folha ficava em branco com um aviso minúsculo (parecia travada). Agora mostra um aviso grande ("Esta folha sai do turno do dia…") com botão para a Triagem; o campo "Loja na tela" some quando não tem loja.
+  - Botão "Trazer mês da planilha (.xlsx)" visível na aba Dia da Expedição, em Abrir mês e no Painel da expedição vazio (antes só em Equipe e lojas). Depois de trazer, o app abre a Expedição no primeiro dia ainda sem lançamento (ex.: 30/11) e avisa que os relatórios estão no Painel da expedição.
 - Folhas em PDF: separação, balança, tara, empilhador, empilhador pallets, resumo do dia, pesagem, não separar, memória de cálculo, resumo para nota, PDF do dia; expedição do dia e resumo do período; divergências.
 - Nome da empresa (5M) retirado da memória de cálculo e do Word (pedido do Thiago: nenhuma referência à 5M).
 - Próximos passos: planilhas direto no Google Drive (login Google na versão do GitHub). Teste da Expedição com novembro (dia 30 no app) antes de dezembro, que é o oficial.
