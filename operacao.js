@@ -125,13 +125,13 @@ TELAS.peso = function () {
   if (!tot) { $('v-peso').innerHTML = h + semDados(S.recs.length ? 'Nenhum produto de Peso hoje (ou ainda não classificado).' : undefined); return; }
   h += kpis([[ok + ' de ' + tot, 'linhas pesadas'], [tot - ok, 'faltam pesar', tot - ok > 0], [neg, 'líquido negativo', neg > 0], [fora, 'fora de 10% da média', fora > 0],
     [fkg(LP.reduce((t, g) => t + g.linhas.reduce((a, x) => a + (vaz(x.H) ? 0 : x.N), 0), 0)), 'peso líquido do dia'], [LP.length, 'lojas']]);
-  h += '<p class="hint">Cores: amarelo = falta pesar · laranja = mais de 10% fora de caixas × média da caixa cheia · vermelho = líquido negativo. Valor em cinza tracejado = veio da Triagem (pode trocar).</p>';
+  h += '<p class="hint leg-peso"><span class="lp falta">Falta pesar</span><span class="lp fora">Fora da média (o kg por caixa passou 10% da média da caixa cheia — confira caixas e peso)</span><span class="lp neg">Líquido negativo</span> · Valor em cinza tracejado = veio da Triagem (pode trocar).</p>';
   LP.filter(g => pesoLoja === '*' || g.loja === pesoLoja).forEach(g => {
     const L = g.linhas.filter(x => !pesoSoFalta || vaz(x.H)); if (!L.length) return;
     const liq = g.linhas.reduce((a, x) => a + (vaz(x.H) ? 0 : x.N), 0);
-    h += '<h2>Loja destino ' + esc(g.loja) + ' <span class="hint">· ' + g.linhas.filter(x => !vaz(x.H)).length + '/' + g.linhas.length + ' pesadas · líquido ' + fkg(liq) + '</span></h2><div class="tw"><table class="lt"><thead><tr><th>Nº pré</th><th>Cód.</th><th>Produto</th><th class="n">Pedido</th><th>Peso bruto</th><th>Qtd cxs</th><th>Peso da cx</th><th>Peças/cx</th><th>Peso emb (kg)</th><th>Tara palete</th><th class="n">Peso líquido</th></tr></thead><tbody>' +
+    h += '<h2>Loja destino ' + esc(g.loja) + ' <span class="hint">· ' + g.linhas.filter(x => !vaz(x.H)).length + '/' + g.linhas.length + ' pesadas · líquido ' + fkg(liq) + '</span></h2><div class="tw"><table class="lt peso"><thead><tr><th>Nº pré</th><th>Cód.</th><th>Produto</th><th class="n">Pedido</th><th>Peso bruto</th><th>Qtd cxs</th><th>Peso da cx</th><th>Peças/cx</th><th>Peso emb (kg)</th><th>Tara palete</th><th class="n">Peso líquido</th><th>Situação</th><th></th></tr></thead><tbody>' +
       L.map(x => { const inp = (c, ph) => { const dg = !vaz(x.dg[c]), v = c === 'H' || c === 'M' ? x[c] : (dg ? x.dg[c] : x.padrao[c]); return '<input class="in' + (dg || c === 'H' || c === 'M' ? '' : ' sug') + '" inputmode="decimal" data-pk="' + esc(x.k) + '" data-col="' + c + '" value="' + esc(vaz(v) ? '' : String(v).replace('.', ',')) + '" placeholder="' + (ph || '') + '"' + (x.sem && c !== 'H' ? ' disabled' : '') + '>'; };
-        return '<tr class="' + (x.st === 'falta' ? 'falta' : x.st === 'neg' ? 'neg' : x.st === 'fora' ? 'fora' : '') + '"><td>' + esc(x.pre) + '</td><td>' + esc(x.cod) + '</td><td class="w">' + esc(x.prod) + (x.sem ? ' <span class="hint">(sem tara)</span>' : '') + '</td><td class="n">' + nf(x.ped) + '</td><td>' + inp('H', 'kg') + '</td><td>' + inp('I') + '</td><td>' + inp('J') + '</td><td>' + inp('K') + '</td><td>' + inp('L') + '</td><td>' + inp('M', '0') + '</td><td class="n ' + (x.st === 'neg' ? 'bd' : '') + '"><b class="big">' + (vaz(x.H) ? '—' : f3(x.N)) + '</b></td></tr>'; }).join('') + '</tbody></table></div>';
+        return '<tr class="' + (x.st === 'falta' ? 'falta' : x.st === 'neg' ? 'neg' : x.st === 'fora' ? 'fora' : '') + '"><td>' + esc(x.pre) + '</td><td>' + esc(x.cod) + '</td><td class="w">' + esc(x.prod) + (x.sem ? ' <span class="hint">(sem tara)</span>' : '') + '</td><td class="n">' + nf(x.ped) + '</td><td>' + inp('H', 'kg') + '</td><td>' + inp('I') + '</td><td>' + inp('J') + '</td><td>' + inp('K') + '</td><td>' + inp('L') + '</td><td>' + inp('M', '0') + '</td><td class="n ' + (x.st === 'neg' ? 'bd' : '') + '"><b class="big">' + (vaz(x.H) ? '—' : f3(x.N)) + '</b></td><td class="sit">' + sitPeso(x) + '</td><td><button class="ac" data-pns="' + esc(x.cod) + '" data-l="' + esc(g.loja) + '" title="Tira este produto da loja (não separou / não tinha para mandar). Volta pela Separação das lojas.">Não separou</button></td></tr>'; }).join('') + '</tbody></table></div>';
   });
   $('v-peso').innerHTML = h;
 };
@@ -146,4 +146,16 @@ $('v-peso').addEventListener('change', e => {
   mudou(); const foco = t.closest('tr') && t.closest('td').nextElementSibling ? null : null; desenhar();
   const prox = document.querySelector('[data-pk="' + CSS.escape(k) + '"][data-col="' + ({ H: 'I', I: 'M', M: 'H' }[col] || 'H') + '"]'); if (prox && col !== 'M') prox.focus();
 });
-$('v-peso').addEventListener('click', e => { if (e.target.id === 'soFalta') { pesoSoFalta = !pesoSoFalta; desenhar(); } });
+/** Texto da situação da linha da pesagem (o motivo da cor). */
+function sitPeso(x) {
+  if (x.st === 'falta') return '<span class="st w">falta pesar</span>';
+  if (x.st === 'neg') return '<span class="st bad">líquido negativo</span>';
+  if (x.st === 'fora') { const kgcx = (n_(x.H) - n_(x.M)) / n_(x.I); return '<span class="st fora" title="Bruto ÷ caixas (sem a tara do palete) comparado com a média da caixa cheia do produto">fora da média: ' + nf(kgcx, 1) + ' kg/cx × média ' + nf(x.media, 1) + '</span>'; }
+  return '<span class="st ok">ok</span>';
+}
+$('v-peso').addEventListener('click', e => {
+  if (e.target.id === 'soFalta') { pesoSoFalta = !pesoSoFalta; desenhar(); return; }
+  const b = e.target.closest('[data-pns]'); if (!b) return; const cod = b.dataset.pns, l = b.dataset.l, i = itens().find(x => x.cod === cod);
+  janela('Não separou para a loja ' + esc(l) + '?', '<p><b>' + esc(i ? i.prod : cod) + '</b> sai da loja ' + esc(l) + ' (pesagem, memória de cálculo, separação e folhas acompanham). Use quando não deu para separar ou não tinha para mandar.</p><p class="hint">Para voltar: Separação das lojas → “Não separados nesta loja” → Voltar a separar.</p>',
+    [['Tirar da loja', 'dng', () => { const d = dec(cod); if (d.ns.indexOf(l) < 0) d.ns.push(l); mudou(); desenhar(); aviso((i ? i.prod : cod) + ' tirado da loja ' + l + '.'); }], ['Cancelar', '', null]]);
+});

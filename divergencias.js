@@ -115,6 +115,7 @@ function abrirDiv(x, manter) {
   const fld = (id, rot, v, extra, cls) => '<label class="f">' + rot + '<input class="in' + (cls ? ' ' + cls : '') + '" data-df="' + id + '" value="' + esc(vaz(v) ? '' : v) + '"' + (extra || '') + '></label>';
   const html = '<div style="display:grid;gap:14px">' +
     '<div class="flds">' + fld('dRec', 'Data da reclamação', x.dRec, ' type="date"', 'w') + fld('nf', 'NF', x.nf, ' inputmode="numeric"') + fld('loja', 'Loja', x.loja, ' inputmode="numeric"') + fld('gtin', 'GTIN (código de barras)', x.gtin, ' list="dvCods" inputmode="numeric"', 'w') + '<datalist id="dvCods">' + cods.map(c => '<option value="' + esc(c[0]) + '">' + esc(c[1]) + '</option>').join('') + '</datalist>' + fld('prod', 'Produto', x.prod, '', 'ww') + fld('cod', 'Cód. interno', x.cod, ' inputmode="numeric" title="Vem sozinho pelo GTIN"') + '</div>' +
+    '<div class="puxa" id="dvPuxa"></div>' +
     '<div class="flds" style="align-items:flex-end">' + sugH('tipo', 'Tipo', x.tipo, 170) + '</div>' +
     '<div class="flds">' + fld('turno', 'Data do turno', x.turno, ' type="date"', 'w') + fld('forn', 'Fornecedor', x.forn, '', 'w') + fld('env', 'Enviado pelo CD', vaz(x.env) ? '' : String(x.env).replace('.', ','), ' inputmode="decimal"') + fld('rec', 'Recebido pela loja', vaz(x.rec) ? '' : String(x.rec).replace('.', ','), ' inputmode="decimal"') + fld('un', 'Unid.', x.un, ' style="width:70px"') + '</div>' +
     '<div class="flds" style="align-items:flex-end">' + sugH('bal', 'Balança da loja', x.bal, 130) + '<span style="width:14px"></span>' + sugH('pesou', 'Loja pesou certo?', x.pesou, 160) + '</div>' +
@@ -122,8 +123,14 @@ function abrirDiv(x, manter) {
     '<div class="flds">' + fld('link', 'Link do e-mail / foto', x.link, ' placeholder="https://…"', 'ww') + fld('obs', 'Observação', x.obs, '', 'ww') + '</div>' +
     '<div class="card" style="background:var(--pane2)"><div class="bd" id="dvPrev"></div></div></div>';
   janela((novo ? 'Nova divergência' : 'Divergência — NF ' + (x.nf || '?') + ' · loja ' + (x.loja || '?')), html, [['Salvar', 'pri', () => salvarDiv(false)]].concat(novo ? [['Salvar e lançar outro produto desta NF', '', () => salvarDiv(true)]] : [['Excluir', 'dng', () => { janela('Excluir divergência', '<p>Excluir a divergência da NF ' + esc(x.nf || '?') + ' (' + esc(x.prod || x.cod || '') + ')?</p>', [['Excluir', 'dng', () => { M.div = divM().filter(y => y.id !== x.id); salvar(); desenhar(); aviso('Divergência excluída.'); }], ['Cancelar']]); return false; }]]).concat([['Cancelar']]));
-  $('mbox').style.maxWidth = '980px'; prevDiv();
-  $('mcorpo').oninput = e => { const f = e.target.dataset.df; if (!f) return; e.target.dataset.man = '1'; lerCampo(f, e.target.value); if (DIV_LISTAS[f]) { marcarSug(f); if (f === 'tipo') trocouTipo(); } if (f === 'gtin') { resolverGtin(); puxarDiv('cod'); } if (f === 'loja' || f === 'cod' || f === 'dRec' || f === 'turno') puxarDiv(f); prevDiv(); };
+  $('mbox').style.maxWidth = '980px'; prevDiv(); desenharPuxa();
+  $('mcorpo').oninput = e => { if (e.target.id === 'pxTurno') { divEdit._pxT = e.target.value; desenharPuxa(); return; } if (e.target.id === 'pxBusca') { divEdit._pxQ = e.target.value; desenharPuxa(true); return; }
+    const f = e.target.dataset.df; if (!f) return; e.target.dataset.man = '1'; lerCampo(f, e.target.value); if (DIV_LISTAS[f]) { marcarSug(f); if (f === 'tipo') trocouTipo(); } if (f === 'gtin') { resolverGtin(); puxarDiv('cod'); } if (f === 'loja' || f === 'cod' || f === 'dRec' || f === 'turno') puxarDiv(f); prevDiv();
+    if (f === 'loja' || f === 'dRec' || f === 'turno' || f === 'gtin' || f === 'cod') { if (f === 'turno') divEdit._pxT = ''; desenharPuxa(); } };
+  $('mcorpo').addEventListener('click', e => {
+    const p = e.target.closest('[data-pxi]'); if (p) { escolherEnvio(Number(p.dataset.pxi)); return; }
+    const n = e.target.closest('[data-pxn]'); if (n) { const f = n.dataset.pxc, el = document.querySelector('[data-df="' + f + '"]'), L = nomesSep(divEdit[f]), k = L.indexOf(n.dataset.pxn); if (k >= 0) L.splice(k, 1); else L.push(n.dataset.pxn); divEdit[f] = L.join(', '); if (el) { el.value = divEdit[f]; el.dataset.man = '1'; } desenharPuxa(true); prevDiv(); }
+  });
   $('mcorpo').onchange = $('mcorpo').oninput;
   $('mcorpo').addEventListener('click', e => { const b = e.target.closest('[data-fs] button'); if (!b) return; const f = b.closest('[data-fs]').dataset.fs; divEdit[f] = divEdit[f] === b.dataset.v && f !== 'tipo' ? '' : b.dataset.v; const inp = document.querySelector('[data-df="' + f + '"]'); if (inp) inp.value = divEdit[f] || ''; marcarSug(f);
     if (f === 'tipo') trocouTipo(); prevDiv(); });
@@ -140,6 +147,38 @@ function resolverGtin() {
   if (m && m.prod) { const p = document.querySelector('[data-df="prod"]'); if (p && !p.dataset.man && !p.value) { x.prod = m.prod; p.value = m.prod; } }
 }
 /** Preenche produto, turno, fornecedor, enviado e quem separou/conferiu — só campos que você não mexeu. */
+/* ---------- "Puxar do turno": o que foi para a loja e quem separou/conferiu ---------- */
+/** Turnos que mandaram para a loja (Controle de pedidos), do mais novo para o mais velho; só até a véspera da reclamação. */
+function turnosDaLoja(loja, dRec) { const T = [...new Set(cpEnvios().filter(e => e.loja === loja && (!dRec || e.turno < dRec)).map(e => e.turno))].sort().reverse(); return T.slice(0, 12); }
+let _pxLista = [];
+function desenharPuxa(soCorpo) {
+  const box = $('dvPuxa'), x = divEdit; if (!box || !x) return;
+  if (!x.loja) { box.innerHTML = '<p class="hint">Digite a loja: aqui aparece o que foi para ela no turno e quem separou e conferiu — um clique preenche.</p>'; return; }
+  const T = turnosDaLoja(x.loja, x.dRec), turno = x._pxT || x.turno || T[0] || '';
+  if (!turno) { box.innerHTML = '<p class="hint">Nenhum envio para a loja ' + esc(x.loja) + ' no Controle de pedidos antes de ' + esc(br(x.dRec) || 'hoje') + '. Preencha à mão.</p>'; return; }
+  const q = normE(x._pxQ || ''), env = cpEnvios().filter(e => e.loja === x.loja && e.turno === turno).filter(e => !q || normE(e.prod + ' ' + e.cod + ' ' + gtinDeCod(e.cod) + ' ' + e.forn).indexOf(q) >= 0).sort((a, b) => a.prod.localeCompare(b.prod));
+  _pxLista = env;
+  const r = typeof expDia === 'function' ? expLinha(expDia(turno), x.loja) : {}, nomesDe = t => [...new Set(gruposDe(t || '').flat().map(y => y.n))];
+  const fx = (rot, nomes, campo) => nomes.length ? '<div class="pxg"><span class="hint">' + rot + '</span>' + nomes.map(n => '<button type="button" class="ac' + (nomesSep(x[campo]).indexOf(n) >= 0 ? ' on' : '') + '" data-pxn="' + esc(n) + '" data-pxc="' + campo + '">' + esc(n) + '</button>').join('') + '</div>' : '';
+  // se o turno é o de hoje, a Separação sabe quem fez cada item
+  const doItem = x.cod && S.turno === turno && typeof quemItem === 'function' ? quemItem(x.loja, x.cod, x.tipo === 'Peso' ? 'p' : 'u') : [];
+  const pessoas = fx('Separador:', nomesDe(r.sep), 'sep') + fx('Atacado:', nomesDe(r.atac), 'sep') + fx('Pesos:', nomesDe(r.pesos), 'sep') + fx('Conf. unidades:', lerConf(r.cUni), 'conf') + fx('Conf. peso:', lerConf(r.cPeso), 'conf') + fx('Conf. total:', lerConf(r.cTot), 'conf');
+  const corpo = '<div class="pxl">' + (env.length ? '<table class="lt"><thead><tr><th>Produto</th><th>GTIN</th><th>Fornecedor</th><th class="n">Enviado</th><th></th></tr></thead><tbody>' + env.map((e, k) => '<tr class="' + (x.cod === e.cod ? 'sel' : '') + '"><td class="w">' + esc(e.prod) + '</td><td>' + esc(gtinDeCod(e.cod) || e.cod) + '</td><td>' + esc(e.forn) + '</td><td class="n">' + (e.env === '' ? '—' : nf(e.env, e.un === 'kg' ? 3 : 0) + ' ' + esc(e.un)) + '</td><td><button type="button" class="ac" data-pxi="' + k + '">' + (x.cod === e.cod ? 'Escolhido' : 'Usar') + '</button></td></tr>').join('') + '</tbody></table>' : '<p class="hint">Nada encontrado nesse turno' + (q ? ' para “' + esc(x._pxQ) + '”' : '') + '.</p>') + '</div>' +
+    '<div class="pxp"><b>Quem separou e conferiu a loja ' + esc(x.loja) + ' em ' + esc(br(turno)) + '</b>' + (doItem.length ? '<p class="hint">Este produto, pela Separação do turno: ' + esc(doItem.join(', ')) + '.</p>' : '') + (pessoas || '<p class="hint">Sem lançamento na Expedição desse dia.</p>') + '<p class="hint">Clique no nome para pôr ou tirar em “Quem separou” / “Quem conferiu”.</p></div>';
+  if (soCorpo && box.querySelector('.pxc')) { box.querySelector('.pxc').innerHTML = corpo; return; }
+  box.innerHTML = '<div class="pxh"><b>Puxar do turno</b><label class="f">Turno<select class="in" id="pxTurno">' + T.concat(T.indexOf(turno) < 0 ? [turno] : []).map(t => '<option value="' + t + '"' + (t === turno ? ' selected' : '') + '>' + esc(dataLonga(t)) + '</option>').join('') + '</select></label><label class="f" style="flex:1">Procurar produto<input class="in" id="pxBusca" value="' + esc(x._pxQ || '') + '" placeholder="nome, código, GTIN ou fornecedor"></label></div><div class="pxc">' + corpo + '</div>';
+}
+/** Usar um produto da lista: preenche produto, códigos, fornecedor, enviado, unidade e turno. */
+function escolherEnvio(k) {
+  const e = _pxLista[k], x = divEdit; if (!e) return;
+  const turno = $('pxTurno') ? $('pxTurno').value : x.turno;
+  const put = (f, v) => { x[f] = v; const el = document.querySelector('[data-df="' + f + '"]'); if (el) { el.value = vaz(v) ? '' : (f === 'env' ? String(v).replace('.', ',') : v); delete el.dataset.man; } };
+  put('cod', e.cod); put('gtin', gtinDeCod(e.cod) || ''); put('prod', e.prod); put('forn', e.forn); put('env', e.env); put('turno', turno);
+  if (e.un) { put('un', e.un); x._unCp = 1; }
+  if (!x.tipo || x.tipo === 'Peso' || x.tipo === 'Quantidade') { const t = e.un === 'kg' ? 'Peso' : (x.tipo === 'Peso' ? 'Quantidade' : x.tipo); if (t && t !== x.tipo) { x.tipo = t; const el = document.querySelector('[data-df="tipo"]'); if (el) el.value = t; marcarSug('tipo'); } }
+  const q = quemExp(turno, x.loja, x.tipo); put('sep', q.sep); put('conf', q.conf);
+  x._achou = true; x._pxT = turno; desenharPuxa(); prevDiv();
+}
 function puxarDiv(origem) {
   const x = divEdit, cp = cpEnvios(), set = (f, v) => { const el = document.querySelector('[data-df="' + f + '"]'); if (!el || el.dataset.man) return; x[f] = v; el.value = vaz(v) ? '' : (f === 'env' ? String(v).replace('.', ',') : v); };
   if (x.loja && x.cod && origem !== 'tipo') { const e = acharEnvio(cp, x.loja, x.cod, x.dRec, origem === 'turno' ? x.turno : ''); x._achou = !!e;

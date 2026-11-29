@@ -2,7 +2,7 @@
    Junta Expedição (itens, toneladas, lojas, conferências, colaboradores), Divergências e Atendimento dos pedidos
    (Controle de pedidos) do período, com comparação ao período anterior. Sai em PDF, texto para copiar e planilha. */
 'use strict';
-let relK = 'dia', relId = null, relPara = 'ger', relSec = { exp: true, div: true, cp: true };
+let relK = 'dia', relId = null, relPara = 'enc', relSec = { exp: true, div: true, cp: true };
 
 /** Intervalo de datas do período (dia, semana seg–dom, mês). */
 function relIntervalo(k, id) {
@@ -115,6 +115,7 @@ function folhaRel(k, per, ant) {
       R(['Itens expedidos', nf(T.itens, 0), cmp(T.itens, B && B.T.itens, v => nf(v, 0))]), R(['Peso (t)', nf(T.kg / 1000, 2), cmp(T.kg, B && B.T.kg, v => nf(v / 1000, 2))]),
       R(['Lojas separadas', nf(T.lojas, 0), cmp(T.lojas, B && B.T.lojas, v => nf(v, 0))]), R(['Conferências', nf(T.totConf, 0), cmp(T.totConf, B && B.T.totConf, v => nf(v, 0))]),
       R(['Dias com expedição', String(per.datas.length), B ? String(ant.datas.length) : '—']), R(['Pendências', String(T.pend || 0), B ? String(B.T.pend || 0) : '—'])] });
+    if (!B) { const e = bl[bl.length - 1]; e.cols = e.cols.slice(0, 2); e.w = [0, 140]; e.num = [1]; e.rows = e.rows.map(r => R(r.c.slice(0, 2), r.cls)); } // sem período anterior, sem a coluna de comparação
     const ts = D.top('sep', 3), tp = D.top('pesos', 3), tc = D.top('totConf', 3);
     if (ts.length || tp.length || tc.length) bl.push({ titulo: 'Destaques', cols: ['Separação (itens)', 'Pesos (itens)', 'Conferência'], w: [0, 0, 0], num: [], fonte: 10, rows: [0, 1, 2].filter(i => ts[i] || tp[i] || tc[i]).map(i => R([ts[i] ? (i + 1) + 'º ' + tcase(ts[i].nome) + ' — ' + nf(ts[i].sep, 0) : '', tp[i] ? (i + 1) + 'º ' + tcase(tp[i].nome) + ' — ' + nf(tp[i].pesos, 0) : '', tc[i] ? (i + 1) + 'º ' + tcase(tc[i].nome) + ' — ' + nf(tc[i].totConf, 0) : ''])) });
     if (relPara === 'enc') {
@@ -146,7 +147,7 @@ function folhaRel(k, per, ant) {
   if (relSec.cp && D.cp.linhas) { const c = D.cp;
     bl.push({ titulo: 'Atendimento dos pedidos', cols: ['Indicador', 'Valor'], w: [0, 160], num: [1], fonte: 10, rows: [R(['Linhas de pedido (loja × produto)', nf(c.linhas, 0)])].concat(c.atendUn !== null ? [R(['Atendimento em unidades/caixas', nf(c.atendUn, 1) + '%'])] : [], c.pedKg ? [R(['Peso enviado / pedido', nf(c.envKg, 0) + ' / ' + nf(c.pedKg, 0) + ' kg'])] : [], [R(['Não enviados', String(c.naoEnv)]), R(['Parciais', String(c.parciais)]), R(['Fora do padrão', String(c.fora)])]) }); }
   if (bl.length) bl[bl.length - 1].depois = (bl[bl.length - 1].depois || []).concat(['', 'Atenciosamente,', M.resp || 'Thiago']);
-  return { titulo: tituloRel(k, per), sub: 'Expedição noturna · CDP · ' + (relPara === 'enc' ? 'versão para encarregados' : 'versão para a gerência') + ' · ' + br(D.I[0]) + (D.I[1] !== D.I[0] ? ' a ' + br(D.I[1]) : ''), blocos: bl };
+  return { titulo: tituloRel(k, per), sub: 'Expedição noturna · CDP · ' + br(D.I[0]) + (D.I[1] !== D.I[0] ? ' a ' + br(D.I[1]) : ''), blocos: bl };
 }
 function planilhaRel(k, per) {
   const D = dadosRel(k, per), wb = XLSX.utils.book_new(), T = D.T;
@@ -171,14 +172,14 @@ TELAS.relatorios = function () {
   let h = topo('Relatórios', 'Relatório do dia, da semana ou do mês para mandar à gerência e aos encarregados: expedição, divergências e atendimento dos pedidos, com comparação ao período anterior.');
   h += '<div class="bar"><span class="seg" id="rlK">' + [['dia', 'Dia'], ['semana', 'Semana'], ['mes', 'Mês']].map(k => '<button data-rk="' + k[0] + '" class="' + (relK === k[0] ? 'on' : '') + '">' + k[1] + '</button>').join('') + '</span>' +
     (O.length ? '<select class="in" id="rlSel">' + O.map(o => '<option value="' + o.id + '"' + (o.id === relId ? ' selected' : '') + '>' + esc(o.nome) + '</option>').join('') + '</select>' : '') +
-    '<span class="seg" id="rlPara"><button data-rp="ger" class="' + (relPara === 'ger' ? 'on' : '') + '">Gerência</button><button data-rp="enc" class="' + (relPara === 'enc' ? 'on' : '') + '">Encarregados</button></span>' +
     [['exp', 'Expedição'], ['div', 'Divergências'], ['cp', 'Atendimento dos pedidos']].map(s => '<label class="chk"><input type="checkbox" data-rs="' + s[0] + '"' + (relSec[s[0]] ? ' checked' : '') + '> ' + s[1] + '</label>').join('') + '</div>';
   if (!O.length) { $('v-relatorios').innerHTML = h + semDados('Ainda não há dias na Expedição. Lance os dias ou traga um mês da planilha em Expedição → Trazer mês da planilha.'); return; }
   let i = O.findIndex(o => o.id === relId); if (i < 0) { i = 0; relId = O[0].id; h = h.replace('value="' + relId + '"', 'value="' + relId + '" selected'); }
   const per = O[i], ant = O[i + 1] || null, F = folhaRel(relK, per, ant), txt = textoRel(relK, per, ant);
   h += '<div class="bar"><button class="bt pri" id="rlPdf">' + ICO.pdf + 'Baixar PDF</button><button class="bt" id="rlCopiar">Copiar texto (WhatsApp / e-mail)</button><button class="bt" id="rlXls">' + ICO.xls + 'Planilha (.xlsx)</button><span class="hint">' + (ant ? 'Comparando com: ' + esc(ant.nome.trim()) : 'Sem período anterior para comparar.') + '</span></div>';
-  h += '<div class="relg"><div class="sheetwrap"><div class="sheet rel">' + folhaHtml(F) + '</div></div><div class="card"><div class="hd"><h3>Texto para copiar</h3></div><div class="bd"><textarea class="in" id="rlTxt" rows="24" style="width:100%;font:12.5px/1.45 ui-monospace,Consolas,monospace">' + esc(txt) + '</textarea></div></div></div>';
+  h += '<div class="relg"><div class="sheetwrap" id="rlWrap"><div class="sheet pdfprev" id="rlPrev"><p class="hint" style="padding:16px">Montando o relatório…</p></div></div><div class="card"><div class="hd"><h3>Texto para copiar</h3></div><div class="bd"><textarea class="in" id="rlTxt" rows="24" style="width:100%;font:12.5px/1.45 ui-monospace,Consolas,monospace">' + esc(txt) + '</textarea></div></div></div>';
   $('v-relatorios').innerHTML = h;
+  const doc = relatorioPdf(relK, per, ant); if (doc) pdfNaTela($('rlPrev'), doc, $('rlWrap').clientWidth - 40);
 };
 /** Prévia da folha em HTML (mesmo conteúdo do PDF). */
 function folhaHtml(F) {
@@ -188,9 +189,8 @@ function folhaHtml(F) {
 $('v-relatorios').addEventListener('click', async e => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.rk) { relK = t.dataset.rk; relId = null; desenhar(); return; }
-  if (t.dataset.rp) { relPara = t.dataset.rp; desenhar(); return; }
   const O = opcoesPainel(relK), i = O.findIndex(o => o.id === relId), per = O[i], ant = O[i + 1] || null; if (!per) return;
-  if (t.id === 'rlPdf') { const doc = gerarPdf([folhaRel(relK, per, ant)], 'p'); if (doc) await baixarArquivo('RELATORIO_' + relK.toUpperCase() + '_' + s_(per.id).replace(/-/g, '') + (relPara === 'enc' ? '_ENCARREGADOS' : '_GERENCIA') + '.pdf', doc.output('arraybuffer')); return; }
+  if (t.id === 'rlPdf') { const doc = relatorioPdf(relK, per, ant); if (doc) await baixarArquivo('RELATORIO_' + relK.toUpperCase() + '_' + s_(per.id).replace(/-/g, '') + '.pdf', doc.output('arraybuffer')); return; }
   if (t.id === 'rlXls') { if (!window.XLSX) { aviso('Não consegui carregar o gerador de planilha.', 'bad'); return; } await baixarArquivo('RELATORIO_' + relK.toUpperCase() + '_' + s_(per.id).replace(/-/g, '') + '.xlsx', planilhaRel(relK, per)); return; }
   if (t.id === 'rlCopiar') { const v = $('rlTxt').value; try { await navigator.clipboard.writeText(v); aviso('Texto copiado. Cole no WhatsApp ou no e-mail.'); } catch (err) { $('rlTxt').select(); aviso('Selecionei o texto: aperte Ctrl+C para copiar.'); } return; }
 });
@@ -199,3 +199,61 @@ $('v-relatorios').addEventListener('change', e => {
   if (t.id === 'rlSel') { relId = t.value; desenhar(); return; }
   if (t.dataset.rs) { relSec[t.dataset.rs] = t.checked; desenhar(); }
 });
+
+/* ================= PDF colorido do relatório ================= */
+const RC = { navy: [15, 27, 51], azul: [31, 78, 140], ambar: [217, 149, 42], cinza: [107, 114, 128], linha: [227, 230, 235], zebra: [246, 247, 249], verde: [21, 128, 61], vermelho: [180, 35, 24], tinta: [17, 24, 39], azulClaro: [232, 239, 248] };
+/** Relatório em A4 retrato: faixa do cabeçalho, quadros de números, seções com tabelas coloridas e páginas numeradas. */
+function relatorioPdf(k, per, ant) {
+  if (!window.jspdf) { aviso('Não consegui carregar o gerador de PDF.', 'bad'); return null; }
+  const D = dadosRel(k, per), B = ant ? dadosRel(k, ant) : null, F = folhaRel(k, per, ant), T = D.T;
+  const doc = new jspdf.jsPDF({ unit: 'pt', format: 'a4' }), PW = doc.internal.pageSize.getWidth(), PH = doc.internal.pageSize.getHeight(), ML = 36, MR = 36, W = PW - ML - MR;
+  const cor = (c, tipo) => tipo === 'f' ? doc.setFillColor(c[0], c[1], c[2]) : tipo === 'd' ? doc.setDrawColor(c[0], c[1], c[2]) : doc.setTextColor(c[0], c[1], c[2]);
+  // cabeçalho (1ª página): faixa azul-escura com o nome e o período
+  cor(RC.navy, 'f'); doc.rect(0, 0, PW, 86, 'F'); cor(RC.ambar, 'f'); doc.rect(0, 86, PW, 3, 'F');
+  cor([255, 255, 255]); doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.text('NOX P2  ·  EXPEDIÇÃO NOTURNA  ·  CDP', ML, 26);
+  doc.setFontSize(18); doc.text(tituloRel(k, per), ML, 52);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10); cor([201, 210, 227]);
+  doc.text('Período: ' + br(D.I[0]) + (D.I[1] !== D.I[0] ? ' a ' + br(D.I[1]) : '') + (ant ? '   ·   comparado com ' + ant.nome.trim().replace(/^Semana de /, 'a semana de ') : '') + '   ·   ' + per.datas.length + ' dia(s) com expedição', ML, 72);
+  doc.text('Responsável: ' + (M.resp || 'Thiago'), PW - MR, 26, { align: 'right' });
+  let y = 108;
+  // quadros de números
+  const kp = [['Itens expedidos', nf(T.itens, 0), B ? [T.itens, B.T.itens] : null], ['Peso expedido', nf(T.kg / 1000, 2) + ' t', B ? [T.kg, B.T.kg] : null], ['Lojas separadas', nf(T.lojas, 0), B ? [T.lojas, B.T.lojas] : null], ['Conferências', nf(T.totConf, 0), B ? [T.totConf, B.T.totConf] : null]];
+  if (relSec.div) kp.push(['Divergências', String(D.dv.n), null, D.dv.n ? D.dv.T.proc + ' aceita(s) · ' + nf(D.dv.T.kgAceito, 1) + ' kg' : 'nenhuma']);
+  if (relSec.cp && D.cp.atendUn !== null) kp.push(['Atendimento', nf(D.cp.atendUn, 1) + '%', null, D.cp.naoEnv + ' não enviado(s) · ' + D.cp.parciais + ' parcial(is)']);
+  const gap = 8, cw = (W - gap * (kp.length - 1)) / kp.length;
+  kp.forEach((q, i) => { const x = ML + i * (cw + gap);
+    cor(RC.zebra, 'f'); cor(RC.linha, 'd'); doc.setLineWidth(0.6); doc.roundedRect(x, y, cw, 58, 4, 4, 'FD'); cor(RC.azul, 'f'); doc.rect(x, y, 3, 58, 'F');
+    cor(RC.cinza); doc.setFont('helvetica', 'bold'); doc.setFontSize(kp.length > 5 ? 6.2 : 7); doc.text(doc.splitTextToSize(q[0].toUpperCase(), cw - 14)[0], x + 10, y + 14);
+    cor(RC.tinta); doc.setFontSize(15); doc.text(q[1], x + 10, y + 34);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5);
+    if (q[2]) { const p = pct(q[2][0], q[2][1]); if (p !== null) { cor(p >= 0 ? RC.verde : RC.vermelho); doc.text((p >= 0 ? '+' : '-') + nf(Math.abs(p), 0) + '% vs. anterior', x + 10, y + 49); } }
+    else if (q[3]) { cor(RC.cinza); doc.text(doc.splitTextToSize(q[3], cw - 16)[0], x + 10, y + 49); } });
+  y += 76;
+  // seções: os mesmos quadros do relatório, com cabeçalho colorido e linhas alternadas
+  const secao = titulo => { if (y > PH - 120) { doc.addPage(); y = 48; } cor(RC.ambar, 'f'); doc.rect(ML, y, 4, 15, 'F'); cor(RC.navy); doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.text(titulo, ML + 11, y + 12); y += 22; };
+  F.blocos.forEach(b => {
+    if (!b.titulo && !b.rows.length) return;
+    if (b.pag && y > 120) { doc.addPage(); y = 48; }
+    if (b.titulo) secao(b.titulo);
+    if (b.rows.length) {
+      const cs = {}; b.w.forEach((w, j) => { if (w) cs[j] = { cellWidth: w }; if (b.num.indexOf(j) >= 0) (cs[j] = cs[j] || {}).halign = 'right'; });
+      const fs = Math.max(7, (b.fonte || 9) - 0.5);
+      doc.autoTable({ startY: y, margin: { left: ML, right: MR, top: 48, bottom: 40 }, head: [b.cols], body: b.rows.map(r => r.c.map(v => s_(v).replace(/▲/g, '+').replace(/▼/g, '-'))), theme: 'grid', columnStyles: cs, showHead: 'everyPage',
+        styles: { font: 'helvetica', fontSize: fs, cellPadding: 3.5, lineColor: RC.linha, lineWidth: 0.5, textColor: RC.tinta, overflow: 'linebreak' },
+        headStyles: { fillColor: RC.navy, textColor: [255, 255, 255], fontStyle: 'bold', fontSize: fs },
+        alternateRowStyles: { fillColor: RC.zebra },
+        didParseCell: c => { if (c.section !== 'body') return; const r = b.rows[c.row.index], v = s_(r && r.c[c.column.index]);
+          if (r && r.cls === 'tot') { c.cell.styles.fontStyle = 'bold'; c.cell.styles.fillColor = RC.azulClaro; }
+          if (r && r.cls === 'pz') c.cell.styles.textColor = RC.ambar;
+          if (/▼/.test(v)) c.cell.styles.textColor = RC.vermelho; else if (/▲/.test(v)) c.cell.styles.textColor = RC.verde; } });
+      y = doc.lastAutoTable.finalY + 16;
+    }
+    (b.depois || []).forEach(t => { if (y > PH - 50) { doc.addPage(); y = 48; } cor(RC.tinta); doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5); if (t) doc.text(t, ML, y); y += 14; });
+  });
+  // rodapé em todas as páginas
+  const n = doc.getNumberOfPages();
+  for (let p = 1; p <= n; p++) { doc.setPage(p); cor(RC.linha, 'd'); doc.setLineWidth(0.6); doc.line(ML, PH - 28, PW - MR, PH - 28); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); cor(RC.cinza);
+    doc.text('NOX P2 · ' + tituloRel(k, per) + ' · gerado em ' + new Date().toLocaleString('pt-BR'), ML, PH - 16); doc.text('Página ' + p + ' de ' + n, PW - MR, PH - 16, { align: 'right' });
+    if (p > 1) { cor(RC.navy, 'f'); doc.rect(0, 0, PW, 6, 'F'); } }
+  return doc;
+}

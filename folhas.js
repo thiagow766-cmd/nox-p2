@@ -129,15 +129,53 @@ TELAS.folhas = function () {
   const lj = lojas.length ? $('fLoja').value : '*', vazio = !F || !F.blocos.length || F.blocos.every(b => !b.rows.length);
   let blocos = F ? F.blocos : [];
   if (lojas.length && lj !== '*') { const i0 = blocos.findIndex(b => b.loja === lj); let i1 = blocos.findIndex((b, k) => k > i0 && b.loja && b.loja !== lj); if (i1 < 0) i1 = blocos.length; blocos = blocos.slice(i0, i1); }
+  // Prévia = o próprio PDF, página por página (mostra onde cada página quebra; nenhuma loja é cortada entre páginas).
+  if (!vazio && window.jspdf && window.pdfjsLib) { $('sheet').className = 'sheet pdfprev'; $('sheet').style.zoom = 1; previaPdf(Object.assign({}, F, { blocos }), $('fOri').value); return; }
   $('sheet').className = 'sheet' + ($('fOri').value === 'l' ? ' l' : '') + (vazio ? ' vazia' : '');
-  $('sheet').innerHTML = vazio ? '<h3>Nada para mostrar nesta folha ainda</h3><p>' + (FOLHAS[atual].vazio || (S.recs.length ? 'Complete a Triagem (e a Pesagem, para a memória de cálculo e o resumo).' : 'Esta folha sai do turno do dia: importe os pedidos na Triagem primeiro.')) + '</p>' + (S.recs.length || FOLHAS[atual].vazio ? '' : '<p><a class="bt pri" href="#triagem">Ir para a Triagem</a></p>') + '<p class="hint">Folhas que não dependem do turno: Inventário — folha em branco (escolha em “Folha”).</p>' :
+  $('sheet').innerHTML = vazio ?'<h3>Nada para mostrar nesta folha ainda</h3><p>' + (FOLHAS[atual].vazio || (S.recs.length ? 'Complete a Triagem (e a Pesagem, para a memória de cálculo e o resumo).' : 'Esta folha sai do turno do dia: importe os pedidos na Triagem primeiro.')) + '</p>' + (S.recs.length || FOLHAS[atual].vazio ? '' : '<p><a class="bt pri" href="#triagem">Ir para a Triagem</a></p>') + '<p class="hint">Folhas que não dependem do turno: Inventário — folha em branco (escolha em “Folha”).</p>' :
     '<div class="hd">' + (F.semMarca ? '' : svgLogo(true).replace('width="192" height="192"', 'width="42" height="42"')) + '<div><h2>' + esc(F.titulo) + '</h2><div>' + esc(F.sub || '') + '</div></div><div class="meta">' + (F.semMarca ? '' : '<b>NOX P2</b><br>') + 'Turno ' + turnoBR() + ' · Entrega ' + br(entrega()) + '<br>Responsável: ' + esc(S.resp) + '</div></div>' +
     blocos.map((b, k) => (b.pag && k > 0 ? '<hr style="border:0;border-top:2px dashed #999;margin:18px 0">' : '') + (b.grande ? '<h2 style="text-align:center;font:700 16px Space Grotesk,Arial">' + esc(b.grande) + '</h2>' : '') + (b.titulo ? '<h3>' + esc(b.titulo) + '</h3>' : '') + (b.antes || []).map(t => '<p>' + esc(t) + '</p>').join('') +
       '<table><thead><tr>' + b.cols.map(c => '<th>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' + b.rows.map(r => '<tr class="' + (r.cls || '') + '">' + (r.cls === 'sub' ? '<td colspan="' + b.cols.length + '">' + esc(r.c[0]) + '</td>' : r.c.map((v, j) => '<td' + (b.num.indexOf(j) >= 0 ? ' class="n"' : '') + (b.alto ? ' style="height:' + b.alto + 'px"' : '') + '>' + esc(v).replace(/\n/g, '<br>') + '</td>').join('')) + '</tr>').join('') + '</tbody></table>' +
       (b.depois || []).map(t => '<p style="margin:2px 0">' + esc(t) + '</p>').join('')).join('') + '<div class="ft"><span>' + (F.semMarca ? 'Prévia da folha' : 'NOX P2 · prévia da folha') + '</span><span>Assinatura: ______________________</span></div>';
   escalaFolha();
 };
-function escalaFolha() { if ($('sheet').classList.contains('vazia')) { $('sheet').style.zoom = 1; return; } const W = $('fOri').value === 'l' ? 1123 : 794, w = $('sheetwrap').clientWidth - 48, s = Math.max(0.3, Math.min(1, w / W)); $('sheet').style.zoom = s; }
+let _prevTok = 0, _prevW = 0;
+/** Mostra um PDF (jsPDF) dentro de um elemento, página por página, com "Página n de N". */
+async function pdfNaTela(box, doc, larguraMax) {
+  const tok = (box._tok = (box._tok || 0) + 1);
+  try {
+    const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(doc.output('arraybuffer')) }).promise; if (tok !== box._tok) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1), frag = document.createElement('div'); frag.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:18px';
+    for (let n = 1; n <= pdf.numPages; n++) {
+      const pg = await pdf.getPage(n); if (tok !== box._tok) return;
+      const vp1 = pg.getViewport({ scale: 1 }), larg = Math.max(300, Math.min(larguraMax, vp1.width * 1.4)), vp = pg.getViewport({ scale: larg / vp1.width * dpr }), cv = document.createElement('canvas');
+      cv.width = vp.width; cv.height = vp.height; cv.style.width = (vp.width / dpr) + 'px';
+      await pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise; if (tok !== box._tok) return;
+      const fig = document.createElement('figure'); fig.className = 'pg'; fig.appendChild(cv); const cap = document.createElement('figcaption'); cap.textContent = 'Página ' + n + ' de ' + pdf.numPages; fig.appendChild(cap); frag.appendChild(fig);
+    }
+    box.innerHTML = ''; box.appendChild(frag);
+  } catch (e) { console.error(e); if (tok === box._tok) box.innerHTML = '<p class="hint" style="padding:16px">Não consegui montar a prévia (' + esc(e.message) + '). O botão Baixar PDF continua funcionando.</p>'; }
+}
+/** Desenha o PDF da folha dentro da tela (pdf.js), com "Página n de N" em cada página. */
+async function previaPdf(F, ori) {
+  const tok = ++_prevTok, box = $('sheet');
+  box.innerHTML = '<p class="hint" style="padding:16px">Montando a prévia…</p>';
+  try {
+    const doc = gerarPdf([F], ori); if (!doc) return;
+    const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(doc.output('arraybuffer')) }).promise; if (tok !== _prevTok) return;
+    const larg = Math.max(320, Math.min($('sheetwrap').clientWidth - 40, ori === 'l' ? 1123 : 820)), dpr = Math.min(2, window.devicePixelRatio || 1), frag = document.createElement('div');
+    _prevW = $('sheetwrap').clientWidth;
+    for (let n = 1; n <= pdf.numPages; n++) {
+      const pg = await pdf.getPage(n); if (tok !== _prevTok) return;
+      const vp1 = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: larg / vp1.width * dpr }), cv = document.createElement('canvas');
+      cv.width = vp.width; cv.height = vp.height; cv.style.width = (vp.width / dpr) + 'px'; cv.style.height = (vp.height / dpr) + 'px';
+      await pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise; if (tok !== _prevTok) return;
+      const fig = document.createElement('figure'); fig.className = 'pg'; fig.appendChild(cv); const cap = document.createElement('figcaption'); cap.textContent = 'Página ' + n + ' de ' + pdf.numPages; fig.appendChild(cap); frag.appendChild(fig);
+    }
+    box.innerHTML = ''; box.appendChild(frag);
+  } catch (e) { console.error(e); if (tok === _prevTok) box.innerHTML = '<p class="hint" style="padding:16px">Não consegui montar a prévia (' + esc(e.message) + '). O botão Baixar PDF continua funcionando.</p>'; }
+}
+function escalaFolha() { if ($('sheet').classList.contains('pdfprev')) { if (Math.abs($('sheetwrap').clientWidth - _prevW) > 60 && !$('v-folhas').hidden) { clearTimeout(window._tPrev); window._tPrev = setTimeout(desenhar, 300); } return; } if ($('sheet').classList.contains('vazia')) { $('sheet').style.zoom = 1; return; } const W = $('fOri').value === 'l' ? 1123 : 794, w = $('sheetwrap').clientWidth - 48, s = Math.max(0.3, Math.min(1, w / W)); $('sheet').style.zoom = s; }
 new ResizeObserver(() => { if (!$('v-folhas').hidden) escalaFolha(); }).observe($('sheetwrap'));
 $('fTipo').addEventListener('change', () => { $('fLoja').value = ''; desenhar(); });
 $('fLoja').addEventListener('change', desenhar);

@@ -2,6 +2,9 @@
 'use strict';
 let temaIni = 'light'; try { temaIni = localStorage.getItem('noxp2-tema') || 'light'; } catch (e) {} document.querySelectorAll('#temaSeg button').forEach(b => b.classList.toggle('on', b.dataset.t === temaIni)); document.documentElement.dataset.theme = temaIni;
 carregar();
+/* menu lateral recolhido (só ícones) — lembrado neste navegador */
+(function () { const app = document.querySelector('.app'); let mini = false; try { mini = localStorage.getItem('noxp2-menu') === 'mini'; } catch (e) {} app.classList.toggle('mini', mini);
+  $('menuTog').addEventListener('click', () => { mini = !app.classList.contains('mini'); app.classList.toggle('mini', mini); try { localStorage.setItem('noxp2-menu', mini ? 'mini' : ''); } catch (e) {} window.dispatchEvent(new Event('resize')); }); })();
 if (M.resp && (!S.resp || S.resp === 'Thiago')) S.resp = M.resp;
 rota();
 if (window.claude && claude.use) claude.use('downloads').then(x => { DL = x; }).catch(() => {});
