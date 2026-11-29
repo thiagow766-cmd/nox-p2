@@ -117,6 +117,7 @@ table.lt{width:100%;border-collapse:collapse;font-size:13px}
 .sw{width:12px;height:12px;border-radius:3px;flex:none}
 .stage{position:relative;height:68vh;min-height:420px;background:radial-gradient(120% 90% at 50% 0%,var(--pane),var(--pane2));border:1px solid var(--line);border-radius:8px;overflow:hidden;touch-action:none}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.amarr{position:absolute;top:12px;right:12px;max-width:290px;display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:color-mix(in srgb,var(--pane) 92%,transparent);border:1px solid var(--line);border-radius:8px;font-size:12.5px;pointer-events:none}.amarr[hidden]{display:none}.amarr b{font-size:13px}.amarr .hint{font-size:11.5px;line-height:1.35}.amarr-c{display:flex;gap:10px}.amarr figure{margin:0;display:flex;flex-direction:column;gap:3px;align-items:center}.amarr figcaption{font-size:11px;color:var(--mute)}
 .stage .cap{position:absolute;left:14px;bottom:12px;right:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);pointer-events:none}.stage .cap b{color:var(--ink)}
 /* folhas */
 .v4{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
