@@ -1,0 +1,91 @@
+# App unificado NOX P2 — decisões (26/11 a 28/11/2026)
+
+Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triagem → Controle de Pedidos → Divergências → Inventário → Expedição. Em 27/11 o Thiago pulou para a Expedição; Divergências entrou em 28/11; Inventário fica para depois.
+
+## Expedição no app — decisões de 28/11
+- Começa em dezembro/2026. Novembro não entra (fica na planilha).
+- O app substitui a planilha CONTROLE DE EXPEDIÇÃO; a planilha vira só cópia/relatório.
+- Só o Thiago lança (os colaboradores passam para ele) → não precisa sincronizar entre aparelhos.
+- Lançamento precisa ser mecanicamente fácil: sem digitar "NOME n"; o app monta o texto da regra (vírgula/+) sozinho.
+- Regra do crédito (igual à planilha): dentro do grupo (vírgula) vale o maior número; "+" separa grupos e soma. Loja feita = linha com nome em SEPARADOR. CONF. PESO automático com o nome de CONFIG (THIAGO) quando ele aparece em PESOS.
+- Trazer para o app os relatórios, gráficos e controle de separação do PAINEL da planilha (ranking, conferências, evolução diária, por loja, semana, mês, ano).
+- "Abrir mês" (a planilha mestre no app): criar dias úteis (seg–sex, com feriados e dias extras), gerar a planilha do mês como cópia para o Drive, resumo do ano.
+- Visual: mais profissional (estilo sistema corporativo, sóbrio), tema claro e escuro com botão. Prévia aprovada em 28/11: https://claude.ai/artifact/FKrCpqeDjYfWfXisYknKBX
+- "Puxar do dia do app" também preencher PESOS com "THIAGO + nº de lotes" da memória de cálculo, como em todos os dias de novembro (pendente de confirmação — hoje não preenche PESOS).
+- Manter todos os alertas da planilha na Expedição (loja sem separador, KG sem PESOS, PESOS sem KG, pesos × lotes, nome fora da equipe, nome sem número, nome repetido no grupo) (pendente de confirmação — novembro deu 94 pendências).
+
+## Divergências — regras (vindas do Divergencias.gs v21.2 e das conversas de 23/11 e 28/11)
+- Uma linha por NF × produto. Começa a valer em dezembro/2026.
+- Tipos: Peso / Não recebido / Quantidade / Avaria.
+- Prazo: a loja recebe no dia seguinte ao turno (entrega = turno + 1 dia) e tem 48 h para reclamar por e-mail; o prazo não vale para "Não recebido". O turno vira de um dia para o outro; a data é sempre a do pedido.
+- Tolerância de 5 kg de quebra por produto de peso, por loja.
+- No CD o produto é sempre pesado na balança de chão; algumas lojas têm só balança de pescoço (campo Balança da loja: Chão/Pescoço; Loja pesou certo: Sim/Não/Pedi para repesar).
+- Aviso quando o mesmo produto e fornecedor foi mandado à mesma loja nos 10 dias anteriores (a loja pode ter estoque e repesar o lote errado).
+- Registrar link do e-mail/foto da reclamação.
+- A loja informa o produto pelo GTIN (código de barras), não pelo código interno (decisão de 28/11).
+- Nos e-mails entre lojas, "Loja 5" é o CD.
+- Campos de lista (tipo, balança, pesou, status) só como opções fixas no app; na conversa de 23/11 o pedido era "tudo digitado à mão, opções só como sugestão" (pendente de confirmação — hoje o app usa botões fixos).
+
+## Processo de construção
+- Primeiro tudo é testado num artefato (preview); depois passa para o GitHub.
+- Preview: https://claude.ai/artifact/9ZBCfn1KNDMVT2jSxKrUTm
+- v0.1 (27/11): Triagem básica, Pallets 3D, Folhas/PDF com download.
+- v0.2 (27/11): "Dividir todas as caixas" + ajustes por loja (− / +, passo, fixar cx, mandar só o pedido); ± caixas no Unitário; PDF retrato/paisagem.
+- v0.3 (27/11): Triagem completa portada da planilha v23 — Painel do dia, Triagem, Empilhador, Separação das lojas, Pesagem, Memória de cálculo + Resumo para nota (PDF e Word), Médias de caixa, Banco de tara, Paletização, Memória de produtos, Histórico de dias, backup .json e importação dos cadastros da planilha (.xlsx).
+- v0.4 (27/11): memória de cálculo sem logo e sem NOX P2; folha da balança com todas as lojas seguidas (tela e PDF); nenhuma loja cortada entre páginas; conferência de fornecedor/tara com o banco (parecido, diferente, igual a outro fornecedor); tara só entra no banco no Novo dia ou pelo botão.
+- v0.5 (27/11): Pedidos de atacado — PDF "Pedido de Compra" por caixa com as lojas definidas (grade "LJ xx"); importação reconhece Bluesoft ou atacado; tela para conferir/corrigir caixas por loja, marcar/desmarcar loja, adicionar loja, voltar ao PDF, trocar cód. interno (vem o PLU). Entram na Triagem como Unitário com Un/cx = 1 (unidade "cx").
+  - Decisão do Thiago: CD 960 e outras lojas entram normais; ele mesmo desmarca o que não for separar.
+  - Folha de separação: anexo embaixo "Pedido do atacado — separação por caixa" (como o anexo de peso).
+- v0.5.2 (27/11), separação das lojas: saíram Separação estoquista, Qtde conferida e Conferido; entrou "Colaboradores que separaram" por loja; botão "Não separou" por item; anexo de peso mostra as caixas a descer; Painel etapa 4 = lojas com colaborador anotado.
+- Importar no meio do turno SOMA ao que já existe (pré-transferência + código repetido é ignorado); triagem, pesagem e anotações ficam. Pedido de atacado reimportado substitui só aquele pedido.
+- v0.6 (27/11): Controle de pedidos (pedido × enviado) portado do ControlePedidos.gs v23.1 — envio do dia (botão, ao baixar a memória de cálculo e no Novo dia; reenviar o mesmo turno substitui), fora do padrão (≥150% ou ≤50% da média das últimas 4 vezes, mínimo 3), abas Pedido × Enviado, Ranking de lojas, Dia da semana, Atendimento, Fora do padrão, Previsão, Curva ABC, Tendência; trazer histórico da planilha CONTROLE DE PEDIDOS (.xlsx) e baixar a planilha (.xlsx). Atacado entra como tipo "Atacado (caixa)", unidade cx.
+- v0.7 (27/11): Triagem com a caixa "CAIXAS QUE DESCERAM" (Peso, Unitário e Atacado): número grande, "Pedido pede X cx", aviso (faltam / sobram / exatas), pallets e "Dividir por loja" recolhível; no Unitário/Atacado, se descer outra quantidade, divide entre as lojas (falta: proporcional; sobra: fica no CD, ou "Dividir todas as caixas"). Primeira versão da Expedição (portada do v2c, conferida com novembro: DIA 26 = 190 itens, 44.498,711 kg, 31 lojas).
+- v0.8 (28/11):
+  - Visual novo no app inteiro: barra lateral escura com ícones (Turno / Controle / Cadastros), barra superior com caminho, botão Claro/Escuro e usuário; indicadores numa faixa; tabelas densas; tema claro como padrão.
+  - Expedição refeita: aba Dia (células com as etiquetas de quem fez; clique abre o painel com a equipe — marcar, quantidade, "mesmo grupo"/"grupos separados", texto editável; conferentes com "aplicar em todas as lojas atendidas"; setas/Delete/Esc no teclado), "Lançar por colaborador" (loja:itens, itens padrão, junto/separado; conferentes por números ou "todas"), "Repetir conferentes do dia anterior", Puxar do dia do app, Importar memória .docx (somar / substituir / só vazias; o mesmo arquivo não soma duas vezes), PDF do dia, alertas no painel lateral.
+  - Abrir mês: calendário com seg–sex = útil, feriados nacionais automáticos (inclui Carnaval, Sexta-feira Santa, Corpus Christi), clique muda útil↔feriado/folga e sábado/domingo↔extra; planilha do mês (.xlsx: abas por dia, por semana, mês e CONFIG) para subir no Drive. Dezembro/2026 = 22 dias úteis (25/12 Natal).
+  - Painel da expedição (menu próprio): Dia / Semana / Mês / Ano com comparação ao período anterior, evolução (itens + toneladas), ranking de separação, conferências por colaborador (unidades/peso/total), por semana ou por mês, lojas que mais recebem, por colaborador, por loja, PDF, planilha e comunicado formal do mês (assinatura "Atenciosamente, Thiago").
+  - Equipe e lojas: equipe (16 nomes), 32 lojas, conferente automático de PESOS; "Trazer planilha mensal antiga (.xlsx)" ficou aqui.
+- v0.9 (28/11): Divergências (regras acima): produto, turno, fornecedor, enviado e unidade puxados do Controle de pedidos; quem separou/conferiu puxado da Expedição do turno (Peso → PESOS e CONF. PESO; resto → SEPARADOR/ATACADO e CONF. UNIDADES); campo mexido à mão não é sobrescrito; status (Aberta, Em análise, Aguardando loja, Resolvida — procedente/improcedente), link e observação. Lista com filtros (abertas/todas/resolvidas, tipo, loja, mês, busca), "Salvar e lançar outro produto desta NF", painel (por tipo, status, loja, produto, fornecedor, balança, quem separou e quem conferiu contados por pessoa), PDF, planilha .xlsx e "Trazer da planilha" (aba DIVERGÊNCIAS do teste de dezembro). Contador de abertas no menu.
+- v0.9.1 (28/11):
+  - Divergências pelo GTIN: campo "GTIN (código de barras)" no lugar do cód. interno; o app acha o código interno (mapa GTIN → código guardado de todo turno importado na Triagem, em M.gtin) e puxa o resto; código interno vira campo automático; GTIN aparece na lista, busca, PDF e planilha (coluna GTIN + Cód. interno no fim). Se o GTIN não for de um dia que passou pelo app, avisa para digitar.
+  - Importar e-mail da loja (.eml), por botão ou arrastando: lê loja (pelo remetente "ljNN@", ignora loja 5 = CD), NF, GTIN, tipo (avaria / não recebido / peso / quantidade pelas palavras do e-mail), data do e-mail = data da reclamação; assunto e texto vão para Link e Observação. Testado com o e-mail real "DIVERGÊNCIA CAMINHÃO DA CASA 632104" (loja 29, arroz Empório São João 2 kg, GTIN 7896086420350, Avaria).
+  - Download funciona fora do preview (baixa direto para a pasta Downloads).
+- Publicado no GitHub em 28/11: repositório thiagow766-cmd/nox-p2 (branch main, 18 arquivos na raiz), Claude com acesso de envio (app do Claude instalado no GitHub), GitHub Pages ligado em main / (raiz). Endereço no ar: https://thiagow766-cmd.github.io/nox-p2 (título "NOX P2", rodapé "v0.9.1 · dados só neste PC").
+- v0.9.2 (28/11, Claude Code), modo offline (PWA):
+  - `manifest.webmanifest` + ícones em `icons/` (lua âmbar com pallet, fundo #0F1B33; versão "maskable" para o Windows) → o Chrome mostra "Instalar app" e o NOX P2 abre em janela própria.
+  - `sw.js` (service worker): arquivos do app = busca na rede com limite de 3,5 s e, se a internet cair ou demorar, usa a cópia guardada; com internet sempre pega a versão nova do GitHub (não precisa mexer no sw.js a cada versão). Bibliotecas do cdnjs (pdf.js, three.js, jsPDF, autotable, JSZip, SheetJS) guardadas na primeira abertura e usadas da cópia. Fonte Inter guardada e atualizada por trás.
+  - Só funciona no endereço do GitHub Pages (ou localhost); no preview do artefato é ignorado.
+  - Rodapé mostra "· funciona sem internet" quando o modo offline está pronto; barra de cima mostra "Sem internet" quando a conexão cai.
+  - Pede ao navegador armazenamento persistente (os dados do localStorage não são apagados quando falta espaço).
+  - Testado no Chrome em 127.0.0.1: com o servidor desligado o app abriu, carregou as 5 bibliotecas e a fonte e montou o pedido de exemplo.
+  - Para funcionar sem internet, o app precisa ter sido aberto uma vez com internet depois da publicação.
+- Folhas em PDF: separação, balança, tara, empilhador, empilhador pallets, resumo do dia, pesagem, não separar, memória de cálculo, resumo para nota, PDF do dia; expedição do dia e resumo do período; divergências.
+- Nome da empresa (5M) retirado da memória de cálculo e do Word (pedido do Thiago: nenhuma referência à 5M).
+- Próximos passos: backup automático e planilhas direto no Google Drive (login Google na versão do GitHub), Inventário.
+- Dados do preview não vão sozinhos para o site do GitHub: levar por Cadastros → Backup (.json) e restaurar.
+- Código: repositório thiagow766-cmd/nox-p2 (index.html, app.css, seeds.js, parser.js, core.js, ui.js, triagem.js, atacado.js, operacao.js, memoria.js, cadastros.js, folhas.js, pallet3d.js, cpedidos.js, expedicao.js, divergencias.js, inicio.js, README.md; desde a v0.9.2 também sw.js, manifest.webmanifest, icons/ e claude/app_p2_decisoes.md). Ordem dos scripts: seeds, parser, core, ui, triagem, atacado, operacao, memoria, cadastros, folhas, pallet3d, cpedidos, expedicao, divergencias, inicio.
+- Dados no navegador (localStorage): noxp2-dia-v2 (S, o turno), noxp2-cad-v2 (M: cadastros, cp, exp, div, gtin…), noxp2-tema.
+
+## Nome e marca (escolhido em 26/11)
+- Nome: **NOX P2** (Nox = noite em latim). Assinatura: "EXPEDIÇÃO NOTURNA · CDP".
+- Símbolo: lua crescente âmbar com um pallet de três camadas dentro.
+- Cores do app (v0.8): lateral #0F1B33, azul de ação #1F4E8C (escuro: #5B8FD6), âmbar #D9952A/#E0A030 só para marca, pallets e toneladas; fundo claro #F5F6F8 / escuro #0E1116. Fonte: Inter.
+- Canvas com o logotipo: https://claude.ai/artifact/AjPbAzFVjXkNxdHJ5xUfoz
+
+## Formato
+- App que roda no navegador e funciona offline (PWA), instalado pelo Chrome ("Instalar app"), sem instalar programa e sem servidor próprio.
+- Hospedagem estática grátis no GitHub Pages.
+- GitHub: usuário **thiagow766-cmd**. Repositório `nox-p2` (público). Endereço: https://thiagow766-cmd.github.io/nox-p2
+- Usuário: só o Thiago, no PC do trabalho (monitor grande). Conta Google: thiagow766@gmail.com.
+- Daqui para frente o trabalho no código pode seguir no Claude Code, direto no repositório.
+
+## Dados
+- O app é o principal; as planilhas do Drive viram cópia/relatório, sincronizadas quando há internet.
+- Nenhum dado vai para o GitHub (só o código); dados ficam no PC e no Drive.
+- Internet cai às vezes, por horas → tudo precisa funcionar offline.
+- Pedidos chegam como PDF do Bluesoft (Downloads) e PDF de pedido de compra de atacado.
+
+## Folhas e PDFs (A4, preto e branco)
+- Cabeçalho: logo NOX P2 + só o nome do Thiago (memória de cálculo sem logo e sem NOX P2).
+- Nenhuma loja cortada entre páginas.

@@ -5,3 +5,20 @@ carregar();
 if (M.resp && (!S.resp || S.resp === 'Thiago')) S.resp = M.resp;
 rota();
 if (window.claude && claude.use) claude.use('downloads').then(x => { DL = x; }).catch(() => {});
+
+/* Modo offline (PWA): o app abre e funciona sem internet. Só roda no endereço do
+   GitHub Pages (ou localhost); no preview do artefato é ignorado. */
+(function () {
+  const net = $('net'), pronto = $('offPronto');
+  const marcarRede = () => { net.hidden = navigator.onLine; };
+  window.addEventListener('online', marcarRede); window.addEventListener('offline', marcarRede); marcarRede();
+  if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol) || window.claude) return;
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    const ok = () => { pronto.textContent = ' · funciona sem internet'; };
+    if (reg.active) ok();
+    navigator.serviceWorker.ready.then(ok);
+    reg.update().catch(() => {});
+  }).catch(e => console.warn('Modo offline indisponível:', e));
+  // Pede ao navegador para não apagar os dados guardados (turno, cadastros) quando faltar espaço.
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => { if (!p) navigator.storage.persist().catch(() => {}); }).catch(() => {});
+})();

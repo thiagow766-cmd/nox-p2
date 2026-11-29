@@ -4,6 +4,8 @@ Aplicativo da expedição noturna (CDP): Triagem, Pedidos de atacado, Empilhador
 
 - Roda no navegador (abra `index.html` ou o endereço do GitHub Pages).
 - Os dados ficam só no navegador do PC (faça backup em Cadastros). Nenhum dado vai para o GitHub.
-- Bibliotecas carregadas do cdnjs: pdf.js 3.11.174, three.js r128, jsPDF 2.5.1 + autotable 3.8.2, JSZip 3.10.1, SheetJS 0.18.5.
+- Funciona sem internet (PWA): depois de abrir uma vez com internet, o app abre e funciona mesmo com a conexão caída. No Chrome, use "Instalar app" (ícone na barra de endereço) para abrir em janela própria.
+- Decisões do projeto: `claude/app_p2_decisoes.md`.
+- Bibliotecas carregadas do cdnjs (guardadas pelo `sw.js` para uso sem internet): pdf.js 3.11.174, three.js r128, jsPDF 2.5.1 + autotable 3.8.2, JSZip 3.10.1, SheetJS 0.18.5.
 
 Endereço: https://thiagow766-cmd.github.io/nox-p2

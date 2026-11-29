@@ -25,6 +25,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 /* área principal */
 main{display:flex;flex-direction:column;min-width:0}
 .topbar{height:52px;display:flex;align-items:center;gap:12px;padding:0 24px;border-bottom:1px solid var(--line);background:var(--pane);position:sticky;top:0;z-index:20}
+.net{font-size:12px;font-weight:600;color:var(--warn);background:var(--warnSoft);border-radius:999px;padding:4px 10px}.net[hidden]{display:none}
 .crumb{color:var(--mute)}.crumb b{color:var(--ink);font-weight:600}.topbar .sp{flex:1}
 .who{display:flex;align-items:center;gap:8px;color:var(--ink2)}.av{width:28px;height:28px;border-radius:50%;background:var(--accSoft);color:var(--acc);display:grid;place-items:center;font-weight:700;font-size:12px}
 main>section{padding:20px 24px 60px}
