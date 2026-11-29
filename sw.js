@@ -6,7 +6,7 @@
    - Fonte Inter (Google Fonts): usa a cópia guardada e atualiza por trás.
    Os dados do turno e dos cadastros NÃO passam por aqui: ficam no IndexedDB do navegador. */
 'use strict';
-const VERSAO = 'noxp2-0.12.1';
+const VERSAO = 'noxp2-0.13.0';
 const APP = VERSAO + '-app', LIBS = 'noxp2-libs', FONTES = 'noxp2-fontes';
 const TEMPO_REDE = 3500; // ms antes de desistir da rede e usar a cópia
 
@@ -14,7 +14,7 @@ const ARQUIVOS = [
   './', 'index.html', 'app.css', 'manifest.webmanifest',
   'seeds.js', 'parser.js', 'core.js', 'ui.js', 'triagem.js', 'atacado.js', 'operacao.js',
   'memoria.js', 'cadastros.js', 'folhas.js', 'amarracao.js', 'pallet3d.js', 'cpedidos.js', 'expedicao.js',
-  'divergencias.js', 'inventario.js', 'relatorios.js', 'backup.js', 'inicio.js',
+  'divergencias.js', 'inventario.js', 'relatorios.js', 'backup.js', 'inicio.js', 'drive.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'icons/apple-touch-icon.png', 'icons/favicon-32.png'
 ];

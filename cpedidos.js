@@ -139,11 +139,15 @@ $('v-cpedidos').addEventListener('click', async e => {
   const t = e.target, a = t.closest('[data-cpa]'); if (a) { cpAba = a.dataset.cpa; desenhar(); return; }
   if (t.id === 'cpEnviar') { const r = cpEnviar(); desenhar(); aviso(r.msg, r.n ? '' : 'bad'); return; }
   if (t.id === 'cpBaixar') { if (!window.XLSX) { aviso('Não consegui carregar o gerador de planilha.', 'bad'); return; }
-    const wb = XLSX.utils.book_new(), A = cpAnalises(M.cp);
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([CP_CAB].concat(M.cp)), 'Pedido x Enviado');
-    CP_ABAS.slice(1).forEach(ab => { const x = A.R[ab[0]], v = [[x.titulo], [x.nota], []]; x.blocos.forEach(b => { if (b.titulo) v.push([b.titulo]); v.push(b.cab); b.linhas.forEach(l => v.push(l)); v.push([]); }); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(v), ab[1].slice(0, 31)); });
-    await baixarArquivo('CONTROLE_DE_PEDIDOS_' + stamp() + '.xlsx', XLSX.write(wb, { bookType: 'xlsx', type: 'array' })); }
+    await baixarArquivo('CONTROLE_DE_PEDIDOS_' + stamp() + '.xlsx', planilhaCp()); }
 });
+/** Planilha do Controle de pedidos (.xlsx): Pedido x Enviado + as abas de análise. Também vai para o Google Drive. */
+function planilhaCp() {
+  const wb = XLSX.utils.book_new(), A = cpAnalises(M.cp || []);
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([CP_CAB].concat(M.cp || [])), 'Pedido x Enviado');
+  CP_ABAS.slice(1).forEach(ab => { const x = A.R[ab[0]], v = [[x.titulo], [x.nota], []]; x.blocos.forEach(b => { if (b.titulo) v.push([b.titulo]); v.push(b.cab); b.linhas.forEach(l => v.push(l)); v.push([]); }); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(v), ab[1].slice(0, 31)); });
+  return XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+}
 $('v-cpedidos').addEventListener('change', async e => {
   const t = e.target;
   if (t.id === 'cpT') cpTurno = t.value; else if (t.id === 'cpL') cpLoja = t.value; else if (t.id === 'cpS') cpSit = t.value;

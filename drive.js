@@ -1,0 +1,152 @@
+/* NOX P2 — cópias no Google Drive (o app continua sendo o principal; o Drive guarda as planilhas e o backup).
+   Login com o Google Identity Services, permissão "drive.file": o app só vê os arquivos que ele mesmo criou.
+   Pasta "NOX P2" no Drive com: Expedição do mês, Controle de pedidos, Divergências, Inventário (como Google Planilhas)
+   e o backup do dia (.json). Só reenvia o que mudou. O acesso do Google vale ~1 hora: enquanto vale, envia sozinho;
+   depois aparece "Enviar ao Drive" na barra de cima (um clique pede o acesso de novo e envia).
+   Só funciona no endereço do GitHub Pages (é o endereço autorizado no Google Cloud). */
+'use strict';
+const DRIVE_CLIENT = '64608756044-d7b83anpdvos0okdieaj0cr2gd870jfs.apps.googleusercontent.com';
+const DRIVE_ESCOPO = 'https://www.googleapis.com/auth/drive.file';
+const DRIVE_PASTA = 'NOX P2';
+const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', PLAN_MIME = 'application/vnd.google-apps.spreadsheet';
+let drv = { token: '', expira: 0, enviando: false, erro: '', t: null, ultBackup: 0 };
+
+function driveDisponivel() { return location.hostname === 'thiagow766-cmd.github.io' && !window.claude && !window.NOX_NS; }
+function driveM() { if (!M.drive) M.drive = { ligado: false, pasta: '', arq: {}, hash: {}, ultimo: '' }; const D = M.drive; D.arq = D.arq || {}; D.hash = D.hash || {}; return D; }
+const tokenValido = () => !!drv.token && Date.now() < drv.expira;
+
+/* ---------- login (Google Identity Services) ---------- */
+let _gis = null;
+function carregarGis() {
+  if (window.google && google.accounts && google.accounts.oauth2) return Promise.resolve();
+  if (_gis) return _gis;
+  _gis = new Promise((ok, falha) => { const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = () => ok(); s.onerror = () => { _gis = null; falha(new Error('sem internet ou o Google não respondeu')); }; document.head.appendChild(s); });
+  return _gis;
+}
+/** Pede o acesso ao Google (abre a janelinha do Google). Precisa ser chamado num clique. */
+async function pedirAcessoDrive() {
+  await carregarGis();
+  return new Promise((ok, falha) => {
+    const c = google.accounts.oauth2.initTokenClient({ client_id: DRIVE_CLIENT, scope: DRIVE_ESCOPO,
+      callback: r => { if (r.error) { falha(new Error(r.error_description || r.error)); return; } drv.token = r.access_token; drv.expira = Date.now() + (Number(r.expires_in || 3600) - 60) * 1000; ok(); },
+      error_callback: e => falha(new Error(e && e.type === 'popup_closed' ? 'janela do Google fechada antes de terminar' : (e && e.type) || 'acesso não concedido')) });
+    c.requestAccessToken({ prompt: driveM().ligado ? '' : 'consent' });
+  });
+}
+
+/* ---------- chamadas ao Drive ---------- */
+async function driveApi(metodo, url, corpo, tipo) {
+  const r = await fetch(url, { method: metodo, headers: Object.assign({ Authorization: 'Bearer ' + drv.token }, tipo ? { 'Content-Type': tipo } : {}), body: corpo });
+  if (r.status === 401) { drv.token = ''; drv.expira = 0; throw Object.assign(new Error('o acesso ao Google expirou'), { expirou: true }); }
+  if (!r.ok) { let m = r.status + ''; try { const j = await r.json(); m = (j.error && j.error.message) || m; } catch (e) {} throw Object.assign(new Error(m), { status: r.status }); }
+  return r.status === 204 ? null : r.json();
+}
+/** Envio multipart (metadados + conteúdo). */
+function corpoMultipart(meta, dados, tipo) {
+  const b = 'nox' + Date.now().toString(36) + Math.random().toString(36).slice(2);
+  return { tipo: 'multipart/related; boundary=' + b, corpo: new Blob(['--' + b + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + JSON.stringify(meta) + '\r\n--' + b + '\r\nContent-Type: ' + tipo + '\r\n\r\n', dados, '\r\n--' + b + '--']) };
+}
+/** Pasta "NOX P2" (criada pelo app). */
+async function pastaDrive() {
+  const D = driveM();
+  if (D.pasta && drv.pastaOk) return D.pasta;
+  if (D.pasta) { try { const f = await driveApi('GET', 'https://www.googleapis.com/drive/v3/files/' + D.pasta + '?fields=id,trashed'); if (f && !f.trashed) { drv.pastaOk = true; return D.pasta; } } catch (e) { if (e.expirou) throw e; } }
+  const q = encodeURIComponent("name='" + DRIVE_PASTA + "' and mimeType='application/vnd.google-apps.folder' and trashed=false");
+  const l = await driveApi('GET', 'https://www.googleapis.com/drive/v3/files?q=' + q + '&fields=files(id)&spaces=drive');
+  D.pasta = l.files && l.files[0] ? l.files[0].id : (await driveApi('POST', 'https://www.googleapis.com/drive/v3/files?fields=id', JSON.stringify({ name: DRIVE_PASTA, mimeType: 'application/vnd.google-apps.folder' }), 'application/json')).id;
+  D.arq = {}; drv.pastaOk = true; return D.pasta;   // pasta nova: os arquivos serão criados de novo
+}
+/** Cria ou atualiza um arquivo do app no Drive (mesmo link sempre). converter = vira Google Planilha. */
+async function enviarArquivo(chave, nome, dados, tipo, converter) {
+  const D = driveM(), pasta = await pastaDrive(), id = D.arq[chave] && D.arq[chave].id;
+  if (id) {
+    const m = corpoMultipart(Object.assign({ name: nome }, converter ? { mimeType: PLAN_MIME } : {}), dados, tipo);
+    try { await driveApi('PATCH', 'https://www.googleapis.com/upload/drive/v3/files/' + id + '?uploadType=multipart&fields=id', m.corpo, m.tipo); D.arq[chave] = { id, nome, em: new Date().toISOString(), plan: !!converter }; return; }
+    catch (e) { if (e.expirou || (e.status !== 404 && e.status !== 403)) throw e; }   // apagado no Drive: cria de novo
+  }
+  const m = corpoMultipart({ name: nome, parents: [pasta], mimeType: converter ? PLAN_MIME : tipo }, dados, tipo);
+  const f = await driveApi('POST', 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', m.corpo, m.tipo);
+  D.arq[chave] = { id: f.id, nome, em: new Date().toISOString(), plan: !!converter };
+}
+
+/* ---------- o que vai para o Drive ---------- */
+function resumo(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return s.length + ':' + h; }
+/** Lista do que deve existir no Drive agora, com uma "impressão digital" dos dados para saber se mudou. */
+function itensDrive() {
+  const L = [], E = typeof expM === 'function' ? expM() : null;
+  if (E) { const meses = [...new Set(datasExp().map(d => d.slice(0, 7)))].sort().slice(-2);   // mês atual e o anterior
+    meses.forEach(ym => { const ds = datasExp().filter(d => d.slice(0, 7) === ym); L.push({ chave: 'exp-' + ym, nome: 'NOX P2 — Expedição ' + nomeMes(ym), plan: true, impr: resumo(JSON.stringify(ds.map(d => E.dias[d])) + JSON.stringify(E.equipe)), gerar: () => planilhaMes(ym) }); }); }
+  if ((M.cp || []).length) L.push({ chave: 'cp', nome: 'NOX P2 — Controle de pedidos', plan: true, impr: resumo(JSON.stringify(M.cp)), gerar: () => planilhaCp() });
+  if (typeof divM === 'function' && divM().length) L.push({ chave: 'div', nome: 'NOX P2 — Divergências', plan: true, impr: resumo(JSON.stringify(divM())), gerar: () => planilhaDiv() });
+  if (typeof invAtual === 'function') { const A = invAtual(); if (A.linhas.some(r => r.cod)) L.push({ chave: 'inv-' + A.data, nome: 'NOX P2 — Inventário ' + br(A.data), plan: true, impr: resumo(JSON.stringify(A)), gerar: () => planilhaInv(A) }); }
+  return L;
+}
+const pendentesDrive = () => itensDrive().filter(x => driveM().hash[x.chave] !== x.impr);
+
+/** Envia o que mudou (+ o backup do dia, no máximo a cada 30 min). */
+async function sincronizarDrive(motivo) {
+  if (!driveDisponivel() || drv.enviando || !tokenValido() || !navigator.onLine) return false;
+  if (!window.XLSX) { drv.erro = 'gerador de planilha não carregou'; return false; }
+  drv.enviando = true; drv.erro = ''; drv.pastaOk = false; atualizarDriveUI();
+  const D = driveM(); let n = 0;
+  try {
+    for (const x of pendentesDrive()) { await enviarArquivo(x.chave, x.nome, new Blob([x.gerar()], { type: XLSX_MIME }), XLSX_MIME, x.plan); D.hash[x.chave] = x.impr; n++; }
+    if (Date.now() - drv.ultBackup > 30 * 60 * 1000 || motivo === 'manual') {
+      const semDrive = Object.assign({}, M); delete semDrive.drive;
+      await enviarArquivo('backup-' + isoHoje(), 'NOX-P2_backup_' + isoHoje() + '.json', new Blob([JSON.stringify({ app: 'NOX P2', versao: 1, em: new Date().toISOString(), dia: S, cad: semDrive })], { type: 'application/json' }), 'application/json', false);
+      drv.ultBackup = Date.now(); n++;
+    }
+    D.ultimo = new Date().toISOString(); D.ligado = true;
+    salvar(); if (motivo === 'manual') aviso(n ? n + ' arquivo(s) enviados ao Google Drive.' : 'Google Drive já estava em dia.');
+    return true;
+  } catch (e) { console.error(e); drv.erro = e.message; if (motivo === 'manual' || !e.expirou) aviso('Google Drive: ' + e.message + (e.expirou ? '. Clique em “Enviar ao Drive”.' : ''), 'bad'); return false; }
+  finally { drv.enviando = false; atualizarDriveUI(); }
+}
+/** Clique: pede o acesso (se precisar) e envia. */
+async function conectarEEnviar() {
+  if (!driveDisponivel()) { aviso('O Google Drive só funciona no endereço oficial do app (thiagow766-cmd.github.io/nox-p2).', 'bad'); return; }
+  if (!navigator.onLine) { aviso('Sem internet agora. O app guarda tudo e envia ao Drive quando a internet voltar.', 'bad'); return; }
+  try { if (!tokenValido()) await pedirAcessoDrive(); driveM().ligado = true; await sincronizarDrive('manual'); }
+  catch (e) { drv.erro = e.message; aviso('Google Drive: ' + e.message, 'bad'); atualizarDriveUI(); }
+}
+function desligarDrive() {
+  try { if (drv.token && window.google && google.accounts) google.accounts.oauth2.revoke(drv.token, () => {}); } catch (e) {}
+  drv.token = ''; drv.expira = 0; const D = driveM(); D.ligado = false; salvar(); atualizarDriveUI(); desenhar(); aviso('Google Drive desligado. Os arquivos que já estão lá continuam.');
+}
+
+/* ---------- tela ---------- */
+const quandoD = iso => { if (!iso) return '—'; const d = new Date(iso); return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); };
+function driveCartao() {
+  const D = driveM(), disp = driveDisponivel(), pend = disp && D.ligado ? pendentesDrive().length : 0;
+  let st;
+  if (!disp) st = '<span class="st w">Só funciona no endereço oficial do app</span>';
+  else if (!D.ligado) st = '<span class="st">Não conectado</span>';
+  else if (drv.enviando) st = '<span class="st">Enviando…</span>';
+  else if (tokenValido()) st = '<span class="st ok">Conectado · envia sozinho</span>';
+  else st = '<span class="st w">Conectado · precisa de um clique para enviar' + (pend ? ' (' + pend + ' com mudança)' : '') + '</span>';
+  const arqs = Object.keys(D.arq).filter(k => !/^backup-/.test(k) || k === 'backup-' + isoHoje()).map(k => D.arq[k]).sort((a, b) => a.nome.localeCompare(b.nome));
+  return '<div class="card pad"><h3>Google Drive</h3><p class="hint">Cópias no seu Google Drive, numa pasta “NOX P2”: Expedição do mês, Controle de pedidos, Divergências e Inventário (como Google Planilhas, sempre no mesmo link) e o backup do dia. O app só enxerga os arquivos que ele mesmo criou. O acesso do Google vale cerca de 1 hora; depois, um clique em “Enviar ao Drive” renova.</p>' +
+    '<div class="bar" style="flex-wrap:wrap">' + st + (D.ultimo ? ' <span class="hint">último envio: ' + quandoD(D.ultimo) + '</span>' : '') + (drv.erro ? ' <span class="st bad">' + esc(drv.erro) + '</span>' : '') + '</div>' +
+    (disp ? '<div class="bar"><button class="bt pri" id="drvEnviar">' + (D.ligado ? 'Enviar ao Drive agora' : 'Conectar Google Drive') + '</button>' + (D.pasta ? '<a class="bt" href="https://drive.google.com/drive/folders/' + esc(D.pasta) + '" target="_blank" rel="noopener">Abrir a pasta no Drive</a>' : '') + (D.ligado ? '<button class="bt" id="drvDesligar">Desligar</button>' : '') + '</div>' : '') +
+    (arqs.length ? '<div class="tw"><table class="lt"><thead><tr><th>Arquivo no Drive</th><th>Enviado em</th><th></th></tr></thead><tbody>' + arqs.map(a => '<tr><td class="w">' + esc(a.nome) + '</td><td>' + quandoD(a.em) + '</td><td><a class="ac" href="' + (a.plan ? 'https://docs.google.com/spreadsheets/d/' : 'https://drive.google.com/file/d/') + esc(a.id) + '" target="_blank" rel="noopener">Abrir</a></td></tr>').join('') + '</tbody></table></div>' : '') + '</div>';
+}
+/** Botão "Enviar ao Drive" na barra de cima: aparece quando está conectado, o acesso expirou e há mudança. */
+function atualizarDriveUI() {
+  const b = $('drvPede'); if (!b || !S || !M) return; const D = driveM();
+  b.hidden = !(driveDisponivel() && D.ligado && !tokenValido() && navigator.onLine && pendentesDrive().length);
+  if (telaAtual === 'cadastros' && typeof cadAba !== 'undefined' && cadAba === 'backup' && !document.activeElement.closest('#v-cadastros input')) { const c = document.getElementById('drvCard'); if (c) c.outerHTML = '<div id="drvCard">' + driveCartao() + '</div>'; }
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.id === 'drvEnviar' || t.id === 'drvPede') { conectarEEnviar(); return; }
+  if (t.id === 'drvDesligar') { janela('Desligar o Google Drive?', '<p>O app para de enviar cópias. Os arquivos que já estão no Drive continuam lá.</p>', [['Desligar', 'dng', desligarDrive], ['Cancelar', '', null]]); }
+});
+/* ---------- ligar no app ---------- */
+(function () {
+  if (!driveDisponivel()) return;
+  // depois de cada salvamento: se o acesso vale, envia o que mudou (2 min depois); senão só mostra o botão
+  const s0 = salvarJa; salvarJa = function () { s0.apply(this, arguments); clearTimeout(drv.t); drv.t = setTimeout(() => { if (M && driveM().ligado) { if (tokenValido()) sincronizarDrive('auto'); else atualizarDriveUI(); } }, 2 * 60 * 1000); };
+  window.addEventListener('online', () => { if (M && driveM().ligado && tokenValido()) sincronizarDrive('auto'); else atualizarDriveUI(); });
+  setInterval(atualizarDriveUI, 60 * 1000);
+  if (window.NOX_PRONTO) window.NOX_PRONTO.then(atualizarDriveUI);
+})();
