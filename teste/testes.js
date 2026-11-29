@@ -91,12 +91,14 @@
 
   /* ---------- Relatório e armazenamento ---------- */
   await caso('Relatório: o PDF colorido do dia é gerado', () => { const per = { id: '2026-11-02', nome: 'Segunda-feira, 02/11/2026', datas: ['2026-11-02'] }; const doc = relatorioPdf('dia', per, null); return { ok: !!doc && doc.getNumberOfPages() >= 1, det: doc ? doc.getNumberOfPages() + ' página(s)' : 'sem PDF' }; });
+  await caso('Segurança: os testes usam bancos separados e não fazem backup', () => ({ ok: DB_DADOS === 'noxp2-dados-testes' && BK_DB === 'noxp2-backup-testes' && !bkEstado.pasta, det: DB_DADOS + ' · ' + BK_DB }));
   await caso('Armazenamento: grava e lê de volta no banco do navegador (IndexedDB)', async () => { S.resp = 'Teste ' + Date.now(); salvarJa(); await _gravando; const r = await idbLer(['dia']); return { ok: ARMAZ === 'idb' && r.dia && r.dia.resp === S.resp, det: 'armazenamento: ' + ARMAZ }; });
 
   const ok = R.filter(Boolean).length;
   res.className = ok === R.length ? 'ok' : 'bad';
   res.textContent = ok === R.length ? 'Tudo certo: ' + ok + ' de ' + R.length + ' testes passaram.' : (R.length - ok) + ' teste(s) falharam — ' + ok + ' de ' + R.length + ' passaram.';
   // limpa os dados de teste
-  try { const q = indexedDB.deleteDatabase(DB_DADOS); q.onsuccess = q.onerror = q.onblocked = () => {}; } catch (e) {}
+  try { if (_db) { _db.close(); _db = null; } } catch (e) {}
+  try { [DB_DADOS, BK_DB].forEach(n => { const q = indexedDB.deleteDatabase(n); q.onsuccess = q.onerror = q.onblocked = () => {}; }); } catch (e) {}
   window.NOX_TESTES = { ok, total: R.length };
 })();

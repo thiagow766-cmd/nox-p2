@@ -5,7 +5,7 @@
       reescrito a cada 10 min. Protege mesmo se os dados do navegador forem apagados.
    Funciona sem internet e sem instalar nada. */
 'use strict';
-const BK_DB = 'noxp2-backup', BK_INT = 10 * 60 * 1000, BK_DIAS = 30, BK_ANTES = 15;
+const BK_DB = 'noxp2-backup' + NS_, BK_INT = 10 * 60 * 1000, BK_DIAS = 30, BK_ANTES = 15;
 let _bkUlt = 0, _bkT = null, bkEstado = { pasta: null, perm: '', ultArq: '', ultCopia: '', erro: '' };
 
 function bkDb() {
@@ -64,7 +64,7 @@ async function bkLiberarPasta() {
   bkAvisoPasta(); desenhar();
 }
 async function bkGravarArquivo(avisar) {
-  const h = bkEstado.pasta; if (!h) return false;
+  const h = bkEstado.pasta; if (!h || window.NOX_NS) return false;
   try {
     bkEstado.perm = await h.queryPermission({ mode: 'readwrite' });
     if (bkEstado.perm !== 'granted') { bkAvisoPasta(); return false; }
@@ -88,6 +88,7 @@ function bkAgendar() {
   _bkT = setTimeout(bkAgora, _bkUlt ? falta : 3000);
 }
 async function bkAgora() {
+  if (window.NOX_NS) return;   // página de testes: sem backup automático
   if (!S || !M) { _bkUlt = 0; bkAgendar(); return; }   // dados ainda carregando
   _bkUlt = Date.now();
   try { await bkCopiaDia(); } catch (e) { bkEstado.erro = e.message; console.warn('Cópia do dia falhou:', e); }
