@@ -19,14 +19,7 @@ function dadosRel(k, per) {
   const I = relIntervalo(k, per.id), A = agregarExp(per.datas), T = A.T;
   const ativos = A.C.filter(c => c.itens || c.totConf);
   const top = (key, n) => ativos.filter(c => c[key]).sort((x, y) => y[key] - x[key]).slice(0, n);
-  // divergências do período (pela data do turno; sem turno, pela data da reclamação)
-  const cpE = typeof cpEnvios === 'function' ? cpEnvios() : [];
-  const DV = (M.div || []).filter(x => dentro(x.turno || x.dRec, I)).map(x => ({ x, c: calcDiv(x, cpE) }));
-  const dv = { n: DV.length, nfs: new Set(DV.map(y => y.x.nf).filter(Boolean)).size, abertas: DV.filter(y => !divResolv(y.x.status)).length,
-    proc: DV.filter(y => /PROCEDENTE/.test(normE(y.x.status)) && !/IMPROCEDENTE/.test(normE(y.x.status))).length, improc: DV.filter(y => /IMPROCEDENTE/.test(normE(y.x.status))).length,
-    porTipo: {}, kg: DV.filter(y => y.x.tipo === 'Peso' && y.c.dif !== null).reduce((a, y) => a + y.c.dif, 0), foraTol: DV.filter(y => y.x.tipo === 'Peso' && y.c.tol && y.c.tol.ok === false).length,
-    lojas: {} };
-  DV.forEach(y => { dv.porTipo[y.x.tipo || '—'] = (dv.porTipo[y.x.tipo || '—'] || 0) + 1; if (y.x.loja) dv.lojas[y.x.loja] = (dv.lojas[y.x.loja] || 0) + 1; });
+  const dv = divRel(I);
   // atendimento dos pedidos (Controle de pedidos)
   const CP = (M.cp || []).filter(r => dentro(isoDeBr(r[0]), I));
   const cp = { linhas: CP.length, completos: 0, parciais: 0, naoEnv: 0, fora: 0, pedUn: 0, envUn: 0, pedKg: 0, envKg: 0 };
@@ -36,6 +29,41 @@ function dadosRel(k, per) {
     if (un === 'KG') { cp.pedKg += ped; cp.envKg += env; } else { cp.pedUn += ped; cp.envUn += env; } });
   cp.atendUn = cp.pedUn ? Math.min(100, cp.envUn / cp.pedUn * 100) : null; cp.atendKg = cp.pedKg ? cp.envKg / cp.pedKg * 100 : null;
   return { I, A, T, ativos, top, dv, cp, lojasKg: A.porLoja.slice().sort((a, b) => b.kg - a.kg) };
+}
+/* ---------- divergências do período (pela data do turno; sem turno, pela data da reclamação) ---------- */
+const stDiv = st => { const t = normE(st || 'Aberta'); return /IMPROCEDENTE/.test(t) ? 'improc' : /PROCEDENTE/.test(t) ? 'proc' : /^RESOLVID/.test(t) ? 'resol' : /ANALISE/.test(t) ? 'analise' : /AGUARDANDO/.test(t) ? 'aguard' : t === 'ABERTA' ? 'aberta' : 'outro'; };
+/** Uma linha de contagem (para loja, produto, tipo, fornecedor, pessoa…). */
+const novoGrupo = nome => ({ nome, n: 0, nfs: new Set(), aberta: 0, resp: 0, resol: 0, proc: 0, improc: 0, foraPrazo: 0, kgRecl: 0, kgAceito: 0, kgTol: 0, unRecl: 0, unAceito: 0, dias: [], tipos: {} });
+function somaGrupo(g, y) {
+  const s = stDiv(y.x.status), d = y.c.dif, peso = y.x.tipo === 'Peso', falta = d !== null && d < 0 ? -d : 0;
+  g.n++; if (y.x.nf) g.nfs.add(y.x.nf); g.tipos[y.x.tipo || '—'] = (g.tipos[y.x.tipo || '—'] || 0) + 1;
+  if (s === 'aberta') g.aberta++; else g.resp++;
+  if (s === 'proc' || s === 'improc' || s === 'resol') { g.resol++; if (y.x.resolvido && y.x.dRec) g.dias.push(Math.max(0, diasEntre(y.x.dRec, y.x.resolvido))); }
+  if (s === 'proc') g.proc++; if (s === 'improc') g.improc++;
+  if (y.c.prazo && y.c.prazo.ok === false) g.foraPrazo++;
+  if (peso) { g.kgRecl += falta; if (s === 'proc') g.kgAceito += falta; if (falta && falta <= DIV_TOL_KG) g.kgTol += falta; }
+  else { const u = d === null ? 0 : Math.abs(d); g.unRecl += u; if (s === 'proc') g.unAceito += u; }
+}
+function divRel(I) {
+  const cpE = typeof cpEnvios === 'function' ? cpEnvios() : [];
+  const DV = (M.div || []).filter(x => dentro(x.turno || x.dRec, I)).map(x => ({ x, c: calcDiv(x, cpE) }));
+  const T = novoGrupo('TOTAL'), por = { loja: {}, prod: {}, tipo: {}, forn: {}, sep: {}, conf: {}, bal: {} };
+  const add = (mapa, chave, y) => { const k = s_(chave).trim() || '(sem informação)'; somaGrupo(mapa[k] = mapa[k] || novoGrupo(k), y); };
+  DV.forEach(y => { somaGrupo(T, y); add(por.loja, y.x.loja ? 'Loja ' + y.x.loja : '', y); add(por.prod, y.x.prod || y.x.cod, y); add(por.tipo, y.x.tipo, y); add(por.forn, y.x.forn, y);
+    if (y.x.tipo === 'Peso') add(por.bal, (y.x.bal || 'balança ?') + ' · pesou certo: ' + (y.x.pesou || '?'), y);
+    nomesSep(y.x.sep).forEach(n => add(por.sep, n, y)); nomesSep(y.x.conf).forEach(n => add(por.conf, n, y)); });
+  const lista = m => Object.values(m).sort((a, b) => b.n - a.n || b.kgAceito - a.kgAceito || a.nome.localeCompare(b.nome));
+  const media = g => g.dias.length ? g.dias.reduce((a, v) => a + v, 0) / g.dias.length : null;
+  return { DV, T, media: media(T), loja: lista(por.loja), prod: lista(por.prod), tipo: lista(por.tipo), forn: lista(por.forn), sep: lista(por.sep), conf: lista(por.conf), bal: lista(por.bal),
+    // compatível com o resto do relatório
+    n: T.n, nfs: T.nfs.size, abertas: T.aberta, proc: T.proc, improc: T.improc, porTipo: T.tipos, kg: -T.kgRecl, foraTol: DV.filter(y => y.x.tipo === 'Peso' && y.c.tol && y.c.tol.ok === false).length };
+}
+/** Colunas padrão de uma tabela de divergências agrupadas. */
+const DIVG_COLS = ['', 'Total', 'Abertas', 'Respondidas', 'Resolvidas', 'Aceitas', 'Recusadas', 'Fora 48 h', 'Kg reclamados', 'Kg aceitos', 'Kg na tolerância', 'Un aceitas'];
+const linhaDivG = g => [g.nome, String(g.n), String(g.aberta), String(g.resp), String(g.resol), String(g.proc), String(g.improc), String(g.foraPrazo), g.kgRecl ? nf(g.kgRecl, 1) : '', g.kgAceito ? nf(g.kgAceito, 1) : '', g.kgTol ? nf(g.kgTol, 1) : '', g.unAceito ? nf(g.unAceito, 0) : ''];
+function blocoDivG(titulo, primeira, L, max) {
+  const rows = L.slice(0, max || 999).map(g => R(linhaDivG(g)));
+  return { titulo, cols: [primeira].concat(DIVG_COLS.slice(1)), w: [0, 34, 40, 52, 48, 42, 46, 40, 52, 46, 52, 40], num: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], fonte: 7.5, rows };
 }
 const tcase = s => s_(s).toLowerCase().replace(/(^|\s)\S/g, x => x.toUpperCase());
 function tituloRel(k, per) { return (k === 'dia' ? 'Relatório do dia — ' : k === 'semana' ? 'Relatório da semana — ' : 'Relatório do mês — ') + per.nome.replace(/^Semana de /, ''); }
@@ -58,9 +86,15 @@ function textoRel(k, per, ant) {
   if (relSec.div) {
     const d = D.dv; L.push('*Divergências*');
     if (!d.n) L.push('• Nenhuma divergência registrada no período.');
-    else { L.push('• ' + d.n + ' registrada(s) em ' + d.nfs + ' NF(s): ' + Object.keys(d.porTipo).map(t => t + ' ' + d.porTipo[t]).join(', '));
-      L.push('• Abertas: ' + d.abertas + ' · Procedentes: ' + d.proc + ' · Improcedentes: ' + d.improc);
-      if (d.porTipo.Peso) L.push('• Peso: diferença ' + nf(d.kg, 1) + ' kg (loja − CD) · fora da tolerância: ' + d.foraTol); }
+    else { const G = d.T;
+      L.push('• ' + d.n + ' registrada(s) em ' + d.nfs + ' NF(s): ' + Object.keys(d.porTipo).map(t => t + ' ' + d.porTipo[t]).join(', '));
+      L.push('• Respondidas: ' + G.resp + ' · Abertas: ' + G.aberta + ' · Resolvidas: ' + G.resol + (d.media !== null ? ' (média ' + nf(d.media, 1) + ' dia(s))' : ''));
+      L.push('• Aceitas: ' + G.proc + ' · Recusadas: ' + G.improc + ' · Fora das 48 h: ' + G.foraPrazo);
+      if (d.porTipo.Peso) L.push('• Peso: ' + nf(G.kgRecl, 1) + ' kg reclamados · ' + nf(G.kgAceito, 1) + ' kg aceitos de quebra · ' + nf(G.kgTol, 1) + ' kg dentro da tolerância · fora da tolerância: ' + d.foraTol);
+      if (G.unAceito) L.push('• Unidades aceitas (quantidade/avaria/não recebido): ' + nf(G.unAceito, 0));
+      const tl = d.loja.slice(0, relPara === 'enc' ? 99 : 5); if (tl.length) { L.push('• Por loja: ' + tl.map(g => g.nome.replace('Loja ', 'L') + ' ' + g.n + (g.kgAceito ? ' (' + nf(g.kgAceito, 1) + ' kg aceitos)' : '')).join(' · ')); }
+      const tp = d.prod.slice(0, relPara === 'enc' ? 10 : 3); if (tp.length) L.push('• Produtos com mais divergência: ' + tp.map(g => tcase(g.nome) + ' ' + g.n).join(' · '));
+      if (relPara === 'enc' && d.forn.length) L.push('• Por fornecedor: ' + d.forn.slice(0, 8).map(g => g.nome + ' ' + g.n).join(' · ')); }
     L.push('');
   }
   if (relSec.cp && D.cp.linhas) {
@@ -89,8 +123,26 @@ function folhaRel(k, per, ant) {
       bl.push({ titulo: 'Lojas que mais receberam (peso)', cols: ['Loja', 'Itens', 'Itens de pesos', 'Peso (kg)', 'Dias'], w: [60, 0, 0, 0, 60], num: [1, 2, 3, 4], fonte: 9, rows: D.lojasKg.slice(0, 10).map(p => R(['Loja ' + p.loja, nf(p.itens, 0), nf(p.itP, 0), nf(p.kg, 1), String(p.dias)])) });
     }
   }
-  if (relSec.div) { const d = D.dv;
-    bl.push({ titulo: 'Divergências', cols: ['Indicador', 'Quantidade'], w: [0, 140], num: [1], fonte: 10, rows: d.n ? [R(['Registradas', d.n + ' em ' + d.nfs + ' NF(s)'])].concat(Object.keys(d.porTipo).map(t => R(['  ' + t, String(d.porTipo[t])])), [R(['Abertas', String(d.abertas)]), R(['Procedentes', String(d.proc)]), R(['Improcedentes', String(d.improc)])], d.porTipo.Peso ? [R(['Diferença de peso (loja − CD)', nf(d.kg, 1) + ' kg']), R(['Peso fora da tolerância', String(d.foraTol)])] : []) : [R(['Nenhuma divergência registrada no período', ''])] }); }
+  if (relSec.div) { const d = D.dv, G = d.T;
+    if (!d.n) bl.push({ titulo: 'Divergências', cols: ['Indicador', 'Quantidade'], w: [0, 140], num: [1], fonte: 10, rows: [R(['Nenhuma divergência registrada no período', ''])] });
+    else {
+      bl.push({ pag: bl.length > 0, titulo: 'Divergências — resumo', cols: ['Indicador', 'Valor'], w: [0, 160], num: [1], fonte: 10, rows: [
+        R(['Divergências registradas', nf(G.n, 0) + ' em ' + G.nfs.size + ' NF(s)']), R(['Respondidas (saíram de “Aberta”)', String(G.resp)]), R(['Ainda abertas', String(G.aberta)]),
+        R(['Resolvidas', String(G.resol) + (d.media !== null ? ' · média de ' + nf(d.media, 1) + ' dia(s) até resolver' : '')]), R(['Aceitas (procedentes)', String(G.proc) + (G.resol ? ' · ' + nf(G.proc / G.resol * 100, 0) + '% das resolvidas' : '')]), R(['Recusadas (improcedentes)', String(G.improc)]),
+        R(['Reclamadas fora das 48 h', String(G.foraPrazo)]), R(['Kg reclamados (peso)', nf(G.kgRecl, 1) + ' kg']), R(['Kg aceitos de quebra (procedentes)', nf(G.kgAceito, 1) + ' kg']), R(['Kg dentro da tolerância (até ' + DIV_TOL_KG + ' kg por produto/loja)', nf(G.kgTol, 1) + ' kg']),
+        R(['Peso fora da tolerância', String(d.foraTol)]), R(['Unidades aceitas (quantidade, avaria, não recebido)', nf(G.unAceito, 0)])] });
+      bl.push(blocoDivG('Divergências por tipo', 'Tipo', d.tipo));
+      bl.push(blocoDivG('Divergências por loja', 'Loja', d.loja));
+      bl.push(blocoDivG('Divergências por produto' + (relPara === 'ger' && d.prod.length > 15 ? ' (15 mais)' : ''), 'Produto', d.prod, relPara === 'ger' ? 15 : 999));
+      bl.push(blocoDivG('Divergências por fornecedor', 'Fornecedor', d.forn));
+      if (d.bal.length) bl.push(blocoDivG('Peso: balança da loja e repesagem', 'Balança · pesou certo', d.bal));
+      if (relPara === 'enc') {
+        if (d.sep.length) bl.push(blocoDivG('Divergências por quem separou', 'Separou', d.sep));
+        if (d.conf.length) bl.push(blocoDivG('Divergências por quem conferiu', 'Conferiu', d.conf));
+        bl.push({ pag: true, titulo: 'Lista das divergências do período', cols: ['Reclam.', 'NF', 'Loja', 'Produto', 'Tipo', 'Enviado', 'Recebido', 'Dif.', 'Prazo', 'Status', 'Separou / conferiu'], w: [44, 44, 28, 0, 52, 46, 46, 40, 40, 70, 90], num: [5, 6, 7], fonte: 7,
+          rows: d.DV.slice().sort((a, b) => s_(a.x.dRec).localeCompare(s_(b.x.dRec))).map(y => R([br(y.x.dRec).slice(0, 5), y.x.nf || '', y.x.loja || '', (y.x.prod || y.x.cod || '') + (y.x.forn ? ' (' + y.x.forn + ')' : ''), y.x.tipo || '', vaz(y.x.env) ? '' : nf(y.x.env, y.c.un === 'kg' ? 3 : 0) + ' ' + y.c.un, vaz(y.x.rec) ? '' : nf(y.x.rec, y.c.un === 'kg' ? 3 : 0), y.c.dif === null ? '' : nf(y.c.dif, y.c.un === 'kg' ? 3 : 0), y.c.prazo.ok === false ? 'fora' : y.c.prazo.ok ? 'ok' : '—', y.x.status || 'Aberta', [y.x.sep, y.x.conf].filter(Boolean).join(' / ')], stDiv(y.x.status) === 'aberta' ? 'pz' : '')) });
+      }
+    } }
   if (relSec.cp && D.cp.linhas) { const c = D.cp;
     bl.push({ titulo: 'Atendimento dos pedidos', cols: ['Indicador', 'Valor'], w: [0, 160], num: [1], fonte: 10, rows: [R(['Linhas de pedido (loja × produto)', nf(c.linhas, 0)])].concat(c.atendUn !== null ? [R(['Atendimento em unidades/caixas', nf(c.atendUn, 1) + '%'])] : [], c.pedKg ? [R(['Peso enviado / pedido', nf(c.envKg, 0) + ' / ' + nf(c.pedKg, 0) + ' kg'])] : [], [R(['Não enviados', String(c.naoEnv)]), R(['Parciais', String(c.parciais)]), R(['Fora do padrão', String(c.fora)])]) }); }
   if (bl.length) bl[bl.length - 1].depois = (bl[bl.length - 1].depois || []).concat(['', 'Atenciosamente,', M.resp || 'Thiago']);
@@ -102,6 +154,14 @@ function planilhaRel(k, per) {
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['COLABORADOR', 'SEPARADOR', 'ATACADO', 'FIFO', 'PESOS', 'CONF. UNIDADES', 'CONF. PESO', 'CONF. TOTAL', 'TOTAL CONFERÊNCIAS', 'ITENS SEPARADOS']].concat(D.ativos.map(c => [c.nome, c.sep, c.atac, c.fifo, c.pesos, c.cUni, c.cPeso, c.cTot, c.totConf, c.itens]))), 'COLABORADORES');
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['DIA', 'ITENS', 'KG', 'LOJAS', 'CONFERÊNCIAS', 'PENDÊNCIAS']].concat(D.A.porDia.map(x => [br(x.d), x.itens, Math.round(x.kg * 1000) / 1000, x.lojas, x.totConf, x.pend]))), 'POR DIA');
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['LOJA', 'ITENS', 'ITENS DE PESOS', 'KG', 'DIAS']].concat(D.A.porLoja.map(p => [p.loja, p.itens, p.itP, Math.round(p.kg * 1000) / 1000, p.dias]))), 'POR LOJA');
+  // divergências: uma aba com os quadros agrupados e outra com a lista
+  const d = D.dv, cab = DIVG_COLS.map(c => c.toUpperCase()), num = v => v === '' ? '' : n_(String(v).replace(/\./g, '').replace(',', '.'));
+  const quadro = (tit, L) => [[tit]].concat([cab.map((c, k) => k ? c : tit.replace('POR ', ''))], L.map(g => linhaDivG(g).map((v, k) => k ? num(v) : v)), [[]]);
+  const vd = [['DIVERGÊNCIAS — ' + tituloRel(k, per).toUpperCase()], [], ['Registradas', d.T.n], ['NFs', d.T.nfs.size], ['Respondidas', d.T.resp], ['Abertas', d.T.aberta], ['Resolvidas', d.T.resol], ['Dias médios até resolver', d.media === null ? '' : Math.round(d.media * 10) / 10], ['Aceitas (procedentes)', d.T.proc], ['Recusadas (improcedentes)', d.T.improc], ['Fora das 48 h', d.T.foraPrazo], ['Kg reclamados', Math.round(d.T.kgRecl * 1000) / 1000], ['Kg aceitos de quebra', Math.round(d.T.kgAceito * 1000) / 1000], ['Kg dentro da tolerância', Math.round(d.T.kgTol * 1000) / 1000], ['Unidades aceitas', d.T.unAceito], []]
+    .concat(quadro('POR TIPO', d.tipo), quadro('POR LOJA', d.loja), quadro('POR PRODUTO', d.prod), quadro('POR FORNECEDOR', d.forn), quadro('POR QUEM SEPAROU', d.sep), quadro('POR QUEM CONFERIU', d.conf), quadro('PESO: BALANÇA E REPESAGEM', d.bal));
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(vd), 'DIVERGÊNCIAS');
+  const cpE = typeof cpEnvios === 'function' ? cpEnvios() : [];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([DIV_CAB].concat(d.DV.map(y => linhaPlanDiv(y.x, cpE)))), 'LISTA DE DIVERGÊNCIAS');
   return XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
 }
 

@@ -94,6 +94,12 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
   - Divergências, Painel e Relatórios leem da Expedição, então acompanham. Testado: Separação → Expedição (texto e créditos por pessoa) → Pesagem (KG 1.974,9 e 4 lotes entraram sozinhos, alerta sumiu) → valor manual preservado → Divergências (quem separou unidade = KELVIN, JORGE; peso = THIAGO, ENZO; conferiu THIAGO) → Painel do dia.
   - Folha de separação mostra as duas equipes (ou linhas em branco para escrever).
   - Nova aba Relatórios (Controle): Dia / Semana / Mês; versão Gerência (resumo com comparação ao período anterior, destaques, divergências, atendimento dos pedidos) ou Encarregados (+ por colaborador, por dia e lojas que mais receberam); escolhe as seções. Sai em PDF (A4 retrato), texto pronto para copiar (WhatsApp/e-mail, assinatura "Atenciosamente, Thiago") e planilha .xlsx (RESUMO, COLABORADORES, POR DIA, POR LOJA).
+- v0.10.0 (29/11): Relatórios com divergências detalhadas (pedido do Thiago: "relatório bem extenso", vale a partir de dezembro, quando começa o controle de divergências):
+  - Resumo: registradas (e NFs), respondidas (saíram de "Aberta"), abertas, resolvidas e média de dias até resolver, aceitas (procedentes, % das resolvidas), recusadas (improcedentes), reclamadas fora das 48 h, kg reclamados, kg aceitos de quebra (peso procedente, falta = loja − CD < 0), kg dentro da tolerância (falta até 5 kg), peso fora da tolerância, unidades aceitas (quantidade, avaria, não recebido).
+  - Quadros com as mesmas colunas por tipo, loja, produto (Gerência: 15 mais), fornecedor, balança/repesagem; Encarregados também por quem separou, por quem conferiu e a lista de cada divergência.
+  - Divergência entra no período pela data do turno (sem turno, pela data da reclamação).
+  - Texto para copiar com o resumo, lojas (kg aceitos), produtos e fornecedores; planilha ganhou as abas DIVERGÊNCIAS e LISTA DE DIVERGÊNCIAS.
+  - Conferido à mão com 8 divergências de teste (28 kg reclamados, 25 aceitos, 7 na tolerância, 1,8 dia médio).
 - Folhas em PDF: separação, balança, tara, empilhador, empilhador pallets, resumo do dia, pesagem, não separar, memória de cálculo, resumo para nota, PDF do dia; expedição do dia e resumo do período; divergências.
 - Nome da empresa (5M) retirado da memória de cálculo e do Word (pedido do Thiago: nenhuma referência à 5M).
 - Próximos passos: planilhas direto no Google Drive (login Google na versão do GitHub). Teste da Expedição com novembro (dia 30 no app) antes de dezembro, que é o oficial.
