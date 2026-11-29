@@ -236,6 +236,7 @@ function linhasPeso() {
         media: sem ? '' : ((M.medias[cod_(r.cod)] || {}).cheia || '') };
       x.N = vaz(x.H) ? '' : sem ? n_(x.H) : n_(x.H) - n_(x.I) * (n_(x.J) + n_(x.K) * n_(x.L)) - n_(x.M);
       x.st = vaz(x.H) ? 'falta' : x.N < 0 ? 'neg' : (n_(x.I) > 0 && pos(x.media) && Math.abs(n_(x.H) - n_(x.M) - n_(x.I) * x.media) * 10 > n_(x.I) * x.media) ? 'fora' : 'ok';
+      if (x.st === 'fora' && dg.ok) x.st = 'aceito';   // fora da média, mas autorizado pelo responsável (clique na situação)
       (porLoja[r.dest] = porLoja[r.dest] || []).push(x);
     });
   });
