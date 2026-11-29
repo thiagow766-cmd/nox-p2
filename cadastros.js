@@ -1,0 +1,142 @@
+/* NOX P2 — Cadastros: banco de tara, paletização, memória de produtos, backup; médias de caixa; histórico de dias. */
+'use strict';
+let cadAba = 'banco', cadBusca = '';
+const CADABAS = [['banco', 'Banco de tara'], ['pal', 'Paletização (amarração)'], ['mem', 'Memória de produtos'], ['backup', 'Backup e importação']];
+function filtroCad(txt) { return !cadBusca || txt.toLowerCase().includes(cadBusca); }
+function cIn(attr, v, w) { return '<input class="in" ' + attr + ' value="' + esc(vaz(v) ? '' : String(v).replace(/^(-?\d+)\.(\d+)$/, '$1,$2')) + '" style="width:' + (w || 80) + 'px">'; }
+TELAS.cadastros = function () {
+  let h = topo('Cadastros', 'Ficam guardados de um dia para o outro. A Triagem usa: o que você digitou hoje → Paletização → Memória de produtos. A tara vem do Banco de tara.');
+  h += '<div class="tabs">' + CADABAS.map(a => '<button data-ca="' + a[0] + '" class="' + (cadAba === a[0] ? 'on' : '') + '">' + a[1] + '</button>').join('') + (cadAba !== 'backup' ? '<input class="in" id="cadBusca" type="search" placeholder="Buscar" value="' + esc(cadBusca) + '">' : '') + '</div>';
+  if (cadAba === 'banco') {
+    const rows = []; Object.keys(M.banco).sort((a, b) => a.localeCompare(b, 'pt', { numeric: true })).forEach(c => M.banco[c].forEach((b, k) => { if (filtroCad(c + ' ' + b.prod + ' ' + b.forn)) rows.push([c, k, b]); }));
+    h += '<div class="bar"><button class="bt" id="bNovo">Adicionar tara</button><span class="hint">' + rows.length + ' linhas · uma por produto + fornecedor. A Triagem sugere a mais recente.</span></div><div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th>Fornecedor</th><th>Tara cx (kg)</th><th>Peças/cx</th><th>Tara emb (g/pç)</th><th>Atualizado</th><th>Cx/camada</th><th>Camadas</th><th>Kg médio/cx</th><th></th></tr></thead><tbody>' +
+      rows.slice(0, 600).map(r => { const b = r[2], a = 'data-bc="' + esc(r[0]) + '" data-bk="' + r[1] + '"'; return '<tr><td>' + esc(r[0]) + '</td><td class="w">' + esc(b.prod) + '</td><td><input class="in t" list="dlForn" ' + a + ' data-bf="forn" value="' + esc(b.forn) + '"></td><td>' + cIn(a + ' data-bf="cx"', b.cx) + '</td><td>' + cIn(a + ' data-bf="pcs"', b.pcs) + '</td><td>' + cIn(a + ' data-bf="te"', b.te) + '</td><td>' + esc(b.data) + '</td><td>' + cIn(a + ' data-bf="lay"', b.lay, 64) + '</td><td>' + cIn(a + ' data-bf="alt"', b.alt, 64) + '</td><td>' + cIn(a + ' data-bf="kgcx"', b.kgcx) + '</td><td><button class="ac" data-bdel="1" ' + a + '>Apagar</button></td></tr>'; }).join('') + '</tbody></table></div>';
+  } else if (cadAba === 'pal') {
+    const ped = {}; itens().forEach(i => { ped[cod_(i.cod)] = i; });
+    const L = Object.values(M.pal).filter(x => filtroCad(x.cod + ' ' + x.prod + ' ' + x.forn)).sort((a, b) => (pos(b.lay) ? 1 : 0) - (pos(a.lay) ? 1 : 0) || s_(a.prod).localeCompare(s_(b.prod)));
+    h += '<div class="bar"><button class="bt pri" id="pArq">Carregar amarração do arquivo (RMEDP)</button><button class="bt" id="pSync">Juntar Memória + Banco + dia</button><span class="hint">' + L.length + ' produtos</span></div><div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th>Tipo</th><th>Fornecedor</th><th>Cx/camada</th><th>Camadas</th><th class="n">Cx/pallet</th><th>Kg médio/cx</th><th class="n">Kg/pallet</th><th>Un/cx</th><th class="n">Pedido hoje</th><th class="n">Caixas hoje</th><th class="n">Pallets hoje</th><th>Atualizado</th></tr></thead><tbody>' +
+      L.map(x => { const a = 'data-pc="' + esc(x.cod) + '"', P = pos(x.lay) && pos(x.alt) ? x.lay * x.alt : '', i = ped[x.cod], cxH = i && i.calc.cx != null ? i.calc.cx : '';
+        return '<tr><td>' + esc(x.cod) + '</td><td class="w">' + esc(x.prod) + '</td><td>' + esc(x.tipo === 'peso' ? 'Peso' : x.tipo === 'unidade' ? 'Unitário' : x.tipo) + '</td><td>' + esc(x.forn) + '</td><td>' + cIn(a + ' data-pf="lay"', x.lay, 64) + '</td><td>' + cIn(a + ' data-pf="alt"', x.alt, 64) + '</td><td class="n"><b>' + P + '</b></td><td>' + cIn(a + ' data-pf="kgcx"', x.kgcx) + '</td><td class="n">' + (P && pos(x.kgcx) ? nf(P * x.kgcx, 1) : '') + '</td><td>' + cIn(a + ' data-pf="uncx"', x.uncx, 64) + '</td><td class="n">' + (i ? nf(i.total) : '') + '</td><td class="n">' + (cxH === '' ? '' : nf(cxH)) + '</td><td class="n">' + (cxH !== '' && P ? Math.ceil(cxH / P) : '') + '</td><td>' + esc(x.data) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+  } else if (cadAba === 'mem') {
+    const L = Object.keys(M.mem).filter(c => filtroCad(c + ' ' + M.mem[c].prod));
+    h += '<p class="hint">O tipo (Unitário/Peso), o kg por pacote e os números de cada produto, aprendidos na Triagem. Na próxima importação o produto já vem classificado.</p><div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th>Tipo</th><th>Kg por pacote</th><th>Kg médio/cx</th><th>Cx/camada</th><th>Camadas</th><th>Un/cx</th><th></th></tr></thead><tbody>' +
+      L.map(c => { const m = M.mem[c]; return '<tr><td>' + esc(c) + '</td><td class="w">' + esc(m.prod) + '</td><td>' + esc(m.tipo === 'peso' ? 'Peso' : m.tipo === 'unidade' ? 'Unitário' : m.tipo) + '</td><td>' + esc(m.kg) + '</td><td>' + esc(m.kgcx) + '</td><td>' + esc(m.lay) + '</td><td>' + esc(m.alt) + '</td><td>' + esc(m.uncx) + '</td><td><button class="ac" data-mdel="' + esc(c) + '">Esquecer</button></td></tr>'; }).join('') + '</tbody></table></div>';
+  } else {
+    h += '<div class="grid2"><div class="card pad"><h3>Backup</h3><p class="hint">No preview os dados ficam só neste navegador. Baixe um backup de vez em quando (na versão do GitHub a cópia vai sozinha para o Drive).</p><div class="bar"><button class="bt pri" id="bkBaixar">Baixar backup (.json)</button><label class="bt" for="bkArq">Restaurar backup</label><input type="file" id="bkArq" accept=".json,application/json" hidden></div></div>' +
+      '<div class="card pad"><h3>Trazer os cadastros da planilha de Triagem</h3><p class="hint">No Google Planilhas: Arquivo → Fazer download → Microsoft Excel (.xlsx). Depois escolha o arquivo aqui. Leio as abas Banco de tara, Paletização, Memória, Médias de caixa e Histórico de médias.</p><div class="bar"><label class="bt pri" for="xlArq">Escolher a planilha (.xlsx)</label><input type="file" id="xlArq" accept=".xlsx" hidden></div></div>' +
+      '<div class="card pad"><h3>Começar do zero</h3><p class="hint">Apaga banco de tara, paletização, memória, médias e histórico deste navegador (volta o banco de tara inicial). O dia atual não é apagado.</p><button class="bt dng" id="cadZerar">Zerar cadastros</button></div></div>';
+  }
+  $('v-cadastros').innerHTML = h;
+};
+function syncPal() {
+  const add = (c, o) => { c = cod_(c); if (!c) return; const x = M.pal[c] = M.pal[c] || { cod: c, prod: '', tipo: '', forn: '', lay: '', alt: '', kgcx: '', uncx: '', data: '' }; ['prod', 'tipo', 'forn', 'lay', 'alt', 'kgcx', 'uncx'].forEach(k => { if (vaz(x[k]) && !vaz(o[k])) x[k] = o[k]; }); if (!x.data && pos(x.lay)) x.data = hojeBR(); };
+  Object.keys(M.mem).forEach(c => add(c, M.mem[c]));
+  Object.keys(M.banco).forEach(c => M.banco[c].forEach(b => { if (!vaz(b.lay) || !vaz(b.kgcx)) add(c, { prod: b.prod, forn: b.forn, lay: b.lay, alt: b.alt, kgcx: b.kgcx }); }));
+  itens().forEach(i => { if (i.tipo === 'peso' || i.tipo === 'unidade') add(i.cod, { prod: i.prod, tipo: i.tipo, lay: i.lay, alt: i.alt, kgcx: i.tipo === 'peso' ? i.kgcx : '', uncx: i.uncx }); });
+}
+function carregarArquivoAmarr(usarArq) {
+  const hoje = hojeBR(); let n = 0;
+  AMARR_ARQ.forEach(a => { const x = M.pal[a.cod] = M.pal[a.cod] || { cod: a.cod, prod: a.prod, tipo: a.tipo, forn: '', lay: '', alt: '', kgcx: '', uncx: '', data: '' }, antes = [x.lay, x.alt, x.uncx, x.kgcx].join('|');
+    if (usarArq || vaz(x.lay) || vaz(x.alt)) { x.lay = a.lay; x.alt = a.alt; } if (a.uncx !== '' && (usarArq || vaz(x.uncx))) x.uncx = a.uncx; if (a.kgcx !== '' && (usarArq || vaz(x.kgcx))) x.kgcx = a.kgcx;
+    if (!x.tipo) x.tipo = a.tipo; if (!x.prod) x.prod = a.prod; if ([x.lay, x.alt, x.uncx, x.kgcx].join('|') !== antes) { x.data = hoje; n++;
+      const d = S.dec[a.cod]; if (d) { if (!vaz(d.lay)) { d.lay = x.lay; d.alt = x.alt; } if (!vaz(d.uncx) && x.uncx !== '') d.uncx = x.uncx; }
+      const m = M.mem[a.cod]; if (m) { m.lay = x.lay; m.alt = x.alt; if (x.uncx !== '') m.uncx = x.uncx; if (x.kgcx !== '') m.kgcx = x.kgcx; } } });
+  mudou(); desenhar(); aviso(n ? n + ' produto(s) atualizados com a amarração do arquivo.' : 'Nada a mudar: a Paletização já está igual ao arquivo.');
+}
+$('v-cadastros').addEventListener('click', e => {
+  const t = e.target, ca = t.closest('[data-ca]'); if (ca) { cadAba = ca.dataset.ca; desenhar(); return; }
+  if (t.id === 'bNovo') { janela('Adicionar tara', '<div class="flds"><label class="f">Cód. interno<input class="in" id="nC"></label><label class="f">Produto<input class="in ww" id="nP"></label><label class="f">Fornecedor<input class="in w" id="nF" list="dlForn"></label><label class="f">Tara cx (kg)<input class="in" id="nX"></label><label class="f">Peças/cx<input class="in" id="nPc"></label><label class="f">Tara emb (g)<input class="in" id="nT"></label></div>',
+    [['Salvar', 'pri', () => { if (!cod_($('nC').value)) { aviso('Informe o código.', 'bad'); return false; } bancar([{ cod: $('nC').value, prod: $('nP').value, forn: $('nF').value, cx: $('nX').value, pcs: $('nPc').value, te: $('nT').value }]); mudou(); desenhar(); }], ['Cancelar', '', null]]); return; }
+  if (t.dataset.bdel) { const l = M.banco[t.dataset.bc]; l.splice(Number(t.dataset.bk), 1); if (!l.length) delete M.banco[t.dataset.bc]; mudou(); desenhar(); return; }
+  if (t.dataset.mdel) { delete M.mem[t.dataset.mdel]; mudou(); desenhar(); return; }
+  if (t.id === 'pSync') { syncPal(); mudou(); desenhar(); aviso('Paletização atualizada com Memória, Banco de tara e o dia.'); return; }
+  if (t.id === 'pArq') {
+    const conf = [], nv = v => vaz(v) ? '' : Number(v);
+    AMARR_ARQ.forEach(a => { const x = M.pal[a.cod]; if (!x) return; const d = [];
+      if (nv(x.lay) !== '' && nv(x.alt) !== '' && (nv(x.lay) !== a.lay || nv(x.alt) !== a.alt)) d.push('amarração ' + x.lay + '×' + x.alt + ' → ' + a.lay + '×' + a.alt);
+      if (a.uncx !== '' && nv(x.uncx) !== '' && nv(x.uncx) !== a.uncx) d.push('Un/cx ' + x.uncx + ' → ' + a.uncx); if (a.kgcx !== '' && nv(x.kgcx) !== '' && Math.abs(nv(x.kgcx) - a.kgcx) > 0.01) d.push('kg/cx ' + x.kgcx + ' → ' + a.kgcx);
+      if (d.length) conf.push(a.cod + ' ' + a.prod + ': ' + d.join('; ')); });
+    if (!conf.length) { carregarArquivoAmarr(true); return; }
+    janela('Carregar amarração do arquivo', '<p>' + conf.length + ' produto(s) já têm valor diferente (cadastro → arquivo):</p><ul>' + conf.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul>',
+      [['Usar o valor do arquivo', 'pri', () => carregarArquivoAmarr(true)], ['Manter o cadastro (arquivo só preenche o vazio)', '', () => carregarArquivoAmarr(false)], ['Cancelar', '', null]]); return; }
+  if (t.id === 'bkBaixar') { baixarArquivo('NOX-P2_backup_' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({ app: 'NOX P2', versao: 1, em: new Date().toISOString(), dia: S, cad: M })); return; }
+  if (t.id === 'cadZerar') { janela('Zerar cadastros?', '<p>Apaga banco de tara, paletização, memória de produtos, médias e histórico deste navegador. Não tem volta (a não ser por um backup).</p>', [['Zerar', 'dng', () => { const r = M.resp; M = cadNovo(); M.resp = r; mudou(); desenhar(); aviso('Cadastros zerados.'); }], ['Cancelar', '', null]]); return; }
+});
+$('v-cadastros').addEventListener('change', async e => {
+  const t = e.target;
+  if (t.dataset.bf) { const b = M.banco[t.dataset.bc][Number(t.dataset.bk)]; b[t.dataset.bf] = t.dataset.bf === 'forn' ? s_(t.value).trim() : numV(t.value); b.data = hojeBR(); mudou(); desenhar(); return; }
+  if (t.dataset.pf) { const x = M.pal[t.dataset.pc]; x[t.dataset.pf] = numV(t.value); x.data = hojeBR(); mudou(); desenhar(); return; }
+  if (t.id === 'bkArq' && t.files[0]) { try { const j = JSON.parse(await t.files[0].text()); if (!j.cad || !j.dia) throw new Error('arquivo não é um backup do NOX P2');
+      janela('Restaurar backup de ' + esc(new Date(j.em).toLocaleString('pt-BR')) + '?', '<p>Substitui o dia e os cadastros deste navegador pelo backup.</p>', [['Restaurar', 'pri', () => { S = j.dia; M = j.cad; mudou(); desenhar(); aviso('Backup restaurado.'); }], ['Cancelar', '', null]]); }
+    catch (err) { aviso('Não consegui ler o backup: ' + err.message, 'bad'); } t.value = ''; return; }
+  if (t.id === 'xlArq' && t.files[0]) { try { importarPlanilha(XLSX.read(await t.files[0].arrayBuffer(), { type: 'array' })); } catch (err) { aviso('Não consegui ler a planilha: ' + err.message, 'bad'); } t.value = ''; }
+});
+$('v-cadastros').addEventListener('input', e => { if (e.target.id !== 'cadBusca') return; cadBusca = e.target.value.trim().toLowerCase(); const p = e.target.selectionStart; desenhar(); const b = $('cadBusca'); b.focus(); try { b.setSelectionRange(p, p); } catch (x) {} });
+/** Lê as abas de cadastro da planilha de Triagem (.xlsx exportado do Google Planilhas). */
+function importarPlanilha(wb) {
+  const aba = n => { const k = wb.SheetNames.find(x => normForn(x) === normForn(n)); return k ? XLSX.utils.sheet_to_json(wb.Sheets[k], { header: 1, raw: true, defval: '' }) : null; };
+  const dt = v => typeof v === 'number' ? (() => { const d = XLSX.SSF.parse_date_code(v); return String(d.d).padStart(2, '0') + '/' + String(d.m).padStart(2, '0') + '/' + d.y; })() : s_(v);
+  const nv = v => vaz(v) ? '' : numV(v), res = [];
+  const bt = aba('Banco de tara'); if (bt) { const novo = {}; bt.slice(1).forEach(r => { const c = cod_(r[0]); if (!c) return; (novo[c] = novo[c] || []).push({ prod: s_(r[1]), forn: s_(r[2]), cx: nv(r[3]), pcs: nv(r[4]), te: nv(r[5]), data: dt(r[6]), lay: nv(r[7]), alt: nv(r[8]), kgcx: nv(r[9]) }); }); Object.keys(novo).forEach(c => novo[c].sort((a, b) => dnum(b.data) - dnum(a.data))); M.banco = novo; res.push(Object.keys(novo).length + ' produtos no banco de tara'); }
+  const pa = aba('Paletização'); if (pa) { const novo = {}; pa.slice(1).forEach(r => { const c = cod_(r[0]); if (!c || novo[c]) return; novo[c] = { cod: c, prod: s_(r[1]), tipo: s_(r[2]), forn: s_(r[3]), lay: nv(r[4]), alt: nv(r[5]), kgcx: nv(r[7]), uncx: nv(r[9]), data: dt(r[13]) }; }); M.pal = novo; res.push(Object.keys(novo).length + ' na paletização'); }
+  const me = aba('Memória'); if (me) { const novo = {}; me.slice(1).forEach(r => { const c = cod_(r[0]); if (!c) return; novo[c] = { prod: s_(r[1]), tipo: s_(r[2]), kg: nv(r[3]), kgcx: nv(r[4]), lay: nv(r[5]), alt: nv(r[6]), uncx: nv(r[7]) }; }); M.mem = novo; res.push(Object.keys(novo).length + ' na memória'); }
+  const mb = aba('Médias de caixa'); if (mb) { const novo = {}; mb.slice(1).forEach(r => { const c = cod_(r[0]); if (!c || !(numV(r[2]) > 0)) return; novo[c] = { prod: s_(r[1]), cheia: nv(r[2]), final: nv(r[3]), cx: nv(r[4]), data: dt(r[5]) }; }); M.medias = novo; res.push(Object.keys(novo).length + ' médias de caixa'); }
+  const hm = aba('Histórico de médias'); if (hm) { M.hm = hm.slice(1).filter(r => s_(r[1])).map(r => [dt(r[0]), cod_(r[1]), s_(r[2]), s_(r[3]), nv(r[4]), nv(r[5]), nv(r[6]), nv(r[7]), nv(r[8]), nv(r[9]), nv(r[10]), s_(r[11])]); res.push(M.hm.length + ' linhas no histórico de médias'); }
+  mudou(); desenhar();
+  aviso(res.length ? 'Importado: ' + res.join(' · ') + '.' : 'Não achei as abas de cadastro nessa planilha.', res.length ? '' : 'bad');
+}
+
+/* ---------- Médias de caixa ---------- */
+let mediaSel = '';
+TELAS.medias = function () {
+  let h = topo('Médias de caixa', 'Duas médias por caixa: líquida (só o produto; usada para saber quantas caixas descer) e caixa cheia sem palete (usada no alerta de 10% da pesagem).',
+    '<button class="bt pri" id="mAtual">Atualizar média de caixa (a partir da pesagem)</button>');
+  const cods = [...new Set(M.hm.map(r => r[1]))], nomes = {}; M.hm.forEach(r => { nomes[r[1]] = r[2]; });
+  if (!mediaSel || cods.indexOf(mediaSel) < 0) { const al = M.hm.slice().reverse().find(r => r[11]); mediaSel = al ? al[1] : (cods[0] || ''); }
+  h += '<h2>Gráfico do produto</h2>' + (cods.length ? '<label class="f">Produto<select class="in" id="mSel" style="max-width:520px">' + cods.map(c => '<option value="' + esc(c) + '"' + (c === mediaSel ? ' selected' : '') + '>' + esc(c + ' — ' + nomes[c]) + '</option>').join('') + '</select></label><div class="card pad" style="margin-top:10px"><div class="chart" id="mChart"></div><p class="hint">Linha cheia: kg líquido por caixa · tracejada: kg da caixa cheia sem palete (valores do dia de cada pesagem).</p></div>' : '<p class="hint">O histórico começa na primeira vez que você atualizar a média de caixa.</p>');
+  const L = Object.keys(M.medias);
+  h += '<h2>Médias guardadas</h2>' + (L.length ? '<div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th class="n">Kg caixa cheia (sem palete)</th><th class="n">Kg líquido/cx</th><th class="n">Caixas na última pesagem</th><th>Atualizado</th></tr></thead><tbody>' + L.map(c => { const m = M.medias[c]; return '<tr><td>' + esc(c) + '</td><td class="w">' + esc(m.prod) + '</td><td class="n">' + f3(m.cheia) + '</td><td class="n">' + f3(m.final) + '</td><td class="n">' + esc(m.cx) + '</td><td>' + esc(m.data) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="hint">Nenhuma média ainda.</p>');
+  h += '<h2>Histórico de médias</h2>' + (M.hm.length ? '<div class="tw" style="max-height:420px"><table class="lt"><thead><tr><th>Data</th><th>Cód.</th><th>Produto</th><th>Fornecedor</th><th class="n">Caixas</th><th class="n">Líquido/cx do dia</th><th class="n">Antes</th><th class="n">Var.</th><th class="n">Cx cheia do dia</th><th class="n">Antes</th><th class="n">Var.</th><th>Alerta</th></tr></thead><tbody>' +
+    M.hm.slice(-300).reverse().map(r => { const pc = v => v === '' || v == null ? '' : (v > 0 ? '+' : '') + nf(v * 100, 1) + '%'; return '<tr' + (r[11] ? ' class="neg"' : '') + '><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td class="w">' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td><td class="n">' + esc(r[4]) + '</td><td class="n">' + (r[5] === '' ? '' : f3(r[5])) + '</td><td class="n">' + (r[6] === '' ? '' : f3(r[6])) + '</td><td class="n">' + pc(r[7]) + '</td><td class="n">' + (r[8] === '' ? '' : f3(r[8])) + '</td><td class="n">' + (r[9] === '' ? '' : f3(r[9])) + '</td><td class="n">' + pc(r[10]) + '</td><td>' + esc(r[11]) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '');
+  $('v-medias').innerHTML = h;
+  if (cods.length) graficoMedias();
+};
+function graficoMedias() {
+  const box = $('mChart'); if (!box) return; const pts = M.hm.filter(r => r[1] === mediaSel).map(r => ({ d: r[0], a: Number(r[5]) || null, b: Number(r[8]) || null }));
+  const draw = () => { const W = box.clientWidth, H = box.clientHeight, pl = 52, pr = 16, pt = 14, pb = 34, vs = pts.flatMap(p => [p.a, p.b]).filter(v => v > 0);
+    if (!vs.length || W < 50) { box.innerHTML = '<span class="hint">Sem dados.</span>'; return; }
+    let lo = Math.min(...vs), hi = Math.max(...vs); if (hi - lo < 0.5) { lo -= 0.5; hi += 0.5; } const pad = (hi - lo) * 0.12; lo -= pad; hi += pad;
+    const X = k => pl + (pts.length === 1 ? (W - pl - pr) / 2 : k * (W - pl - pr) / (pts.length - 1)), Y = v => pt + (hi - v) / (hi - lo) * (H - pt - pb);
+    let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Média de caixa ao longo dos dias">';
+    for (let g = 0; g <= 4; g++) { const v = lo + (hi - lo) * g / 4, y = Y(v); s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y + '" y2="' + y + '" stroke="var(--line)"/><text x="' + (pl - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="var(--mute)">' + nf(v, 1) + '</text>'; }
+    const step = Math.max(1, Math.ceil(pts.length / Math.max(2, Math.floor((W - pl) / 80))));
+    pts.forEach((p, k) => { if (k % step === 0 || k === pts.length - 1) s += '<text x="' + X(k) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" fill="var(--mute)">' + esc(p.d.slice(0, 5)) + '</text>'; });
+    [['a', 'var(--amb)', ''], ['b', 'var(--ink)', '5 4']].forEach(q => { const ok = pts.map((p, k) => [k, p[q[0]]]).filter(x => x[1] > 0); if (!ok.length) return;
+      s += '<polyline fill="none" stroke="' + q[1] + '" stroke-width="2.5" stroke-dasharray="' + q[2] + '" points="' + ok.map(x => X(x[0]) + ',' + Y(x[1])).join(' ') + '"/>' + ok.map(x => '<circle cx="' + X(x[0]) + '" cy="' + Y(x[1]) + '" r="4" fill="' + q[1] + '"><title>' + esc(pts[x[0]].d + ': ' + f3(x[1]) + ' kg') + '</title></circle>').join(''); });
+    box.innerHTML = s + '</svg>'; };
+  if (window._roM) window._roM.disconnect(); window._roM = new ResizeObserver(draw); window._roM.observe(box);
+}
+$('v-medias').addEventListener('change', e => { if (e.target.id === 'mSel') { mediaSel = e.target.value; graficoMedias(); } });
+$('v-medias').addEventListener('click', e => {
+  if (e.target.id !== 'mAtual') return; const L = propostaMedias();
+  if (!L.length) { aviso('Nenhum item com peso bruto e quantidade de caixas na pesagem.', 'bad'); return; }
+  const pc = v => v === '' ? '—' : (v > 0 ? '+' : '') + nf(v * 100, 1) + '%', al = L.filter(p => p.alerta);
+  const html = (al.length ? '<p class="msg bad"><b>Atenção:</b> ' + al.length + ' produto(s) com caixa mudando mais de ' + Math.round(HM_LIMITE * 100) + '% (o fornecedor pode ter trocado a caixa).</p>' : '') +
+    '<div class="tw"><table class="lt"><thead><tr><th>Produto</th><th class="n">Caixas</th><th class="n">Líquido/cx hoje</th><th class="n">Guardada</th><th class="n">Var.</th><th class="n">Fica</th><th class="n">Cx cheia hoje</th><th class="n">Var.</th></tr></thead><tbody>' +
+    L.map(p => '<tr' + (p.alerta ? ' class="neg"' : '') + '><td class="w">' + esc(p.cod + ' ' + p.prod) + (p.forn ? ' <span class="hint">(' + esc(p.forn) + ')</span>' : '') + '</td><td class="n">' + p.cx + '</td><td class="n">' + f3(p.novo) + '</td><td class="n">' + (p.ant > 0 ? f3(p.ant) : '—') + '</td><td class="n">' + pc(p.varL) + '</td><td class="n"><b>' + f3(p.final) + '</b></td><td class="n">' + f3(p.cheiaNova) + '</td><td class="n">' + pc(p.varC) + '</td></tr>').join('') + '</tbody></table></div>' +
+    '<p class="hint">A nova média = média entre a guardada e a de hoje. Vale a partir dos próximos dias (a Triagem de hoje não muda).</p>';
+  const bts = [['Atualizar (média normal)', 'pri', () => { aplicarMedias(L, false); desenhar(); aviso('Média de caixa atualizada para ' + L.length + ' produto(s).'); }]];
+  if (al.length) bts.push(['Atualizar e trocar pelos valores de hoje nos ' + al.length + ' que mudaram', '', () => { aplicarMedias(L, true); desenhar(); aviso('Médias atualizadas; ' + al.length + ' trocadas pelo valor do dia.'); }]);
+  bts.push(['Cancelar', '', null]);
+  janela('Atualizar a média de caixa?', html, bts);
+});
+
+/* ---------- Histórico de dias ---------- */
+TELAS.historico = function () {
+  let h = topo('Histórico de dias', 'Um resumo de cada dia, guardado ao clicar em Novo dia.');
+  h += M.hist.length ? '<div class="tw"><table class="lt"><thead><tr><th>Turno</th><th>Guardado em</th><th class="n">Linhas de pedido</th><th class="n">Produtos</th><th class="n">Lojas</th><th class="n">Unitário</th><th class="n">Peso</th><th class="n">Não separar</th><th class="n">Sem classificar</th><th>Pesadas</th><th>Memória</th><th></th></tr></thead><tbody>' +
+    M.hist.map((d, k) => ({ d, k })).reverse().map(x => { const d = x.d; return '<tr><td>' + esc(d.turno) + '</td><td>' + esc(d.data) + '</td><td class="n">' + d.linhas + '</td><td class="n">' + d.produtos + '</td><td class="n">' + d.lojas + '</td><td class="n">' + d.uni + '</td><td class="n">' + d.peso + '</td><td class="n">' + d.nao + '</td><td class="n">' + d.sem + '</td><td>' + esc(d.pesadas) + '</td><td>' + esc(d.mc || '—') + '</td><td><button class="ac" data-hv="' + x.k + '">Ver produtos</button></td></tr>'; }).join('') + '</tbody></table></div>' : semDados('Nenhum dia guardado ainda. O resumo entra aqui quando você clica em Novo dia.');
+  $('v-historico').innerHTML = h;
+};
+$('v-historico').addEventListener('click', e => { const b = e.target.closest('[data-hv]'); if (!b) return; const d = M.hist[Number(b.dataset.hv)], P = d.ped || {};
+  janela('Turno ' + d.turno + ' — produtos', '<div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th>Tipo</th><th class="n">Lojas</th><th class="n">Pedido</th><th class="n">Caixas</th></tr></thead><tbody>' + Object.keys(P).map(c => { const p = P[c], q = Object.values(p.lojas || {}).reduce((a, b) => a + b, 0); return '<tr><td>' + esc(c) + '</td><td class="w">' + esc(p.prod) + '</td><td>' + esc(p.tipo || '—') + '</td><td class="n">' + Object.keys(p.lojas || {}).length + '</td><td class="n">' + nf(q) + '</td><td class="n">' + (p.cx == null ? '—' : nf(p.cx)) + '</td></tr>'; }).join('') + '</tbody></table></div>'); });

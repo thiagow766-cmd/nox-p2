@@ -1,0 +1,69 @@
+/* NOX P2 — tela: rotas, avisos, janelas e download. */
+'use strict';
+const TELAS = {};            // nome -> função que desenha a tela
+let telaAtual = 'painel';
+const VIEWS = ['painel', 'triagem', 'atacado', 'empilhador', 'separacao', 'peso', 'memoria', 'pallets', 'folhas', 'cpedidos', 'expedicao', 'exppainel', 'divergencias', 'cadastros', 'medias', 'historico'];
+function rota() {
+  let v = (location.hash || '#painel').slice(1); if (VIEWS.indexOf(v) < 0) v = 'painel';
+  telaAtual = v;
+  const na = document.querySelector('#nav a[data-v="' + v + '"]'), gp = na ? (function (a) { let p = a.previousElementSibling; while (p && p.tagName !== 'H4') p = p.previousElementSibling; return p ? p.textContent : ''; })(na) : '';
+  $('crumb').innerHTML = esc(gp) + ' / <b>' + esc(na ? na.textContent.replace(/\s*\d+\s*$/, '').trim() : '') + '</b>';
+  VIEWS.forEach(k => { $('v-' + k).hidden = k !== v; });
+  document.querySelectorAll('#nav a[data-v]').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+  desenhar();
+}
+function desenhar() {
+  try { if (TELAS[telaAtual]) TELAS[telaAtual](); } catch (e) { console.error(e); aviso('Erro ao desenhar a tela: ' + e.message, 'bad'); }
+  contadores();
+}
+function contadores() {
+  const T = itens(), cl = T.filter(i => !i.tipo).length, emp = T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), ok = emp.filter(i => S.emp[i.cod]).length;
+  $('nTri').textContent = cl ? cl : ''; $('nEmp').textContent = emp.length ? ok + '/' + emp.length : '';
+  const LP = linhasPeso(), pt = LP.reduce((t, g) => t + g.linhas.length, 0), po = LP.reduce((t, g) => t + g.linhas.filter(x => !vaz(x.H)).length, 0);
+  $('nPeso').textContent = pt ? po + '/' + pt : '';
+  if (typeof divBadge === 'function') divBadge();
+}
+let _tToast = null;
+function aviso(t, cls) { const el = $('toast'); el.className = 'toast ' + (cls || ''); el.textContent = t; el.hidden = false; clearTimeout(_tToast); _tToast = setTimeout(() => { el.hidden = true; }, cls === 'bad' ? 9000 : 5000); }
+/** Janela dentro da página (o navegador do artefato não deixa usar confirm/alert). botoes: [[rótulo, classe, função]] */
+function janela(titulo, html, botoes) {
+  $('mbox').innerHTML = '<h3>' + esc(titulo) + '</h3><div id="mcorpo">' + html + '</div><div class="mbtn">' + (botoes || [['Fechar', '', null]]).map((b, k) => '<button class="bt ' + (b[1] || '') + '" data-mb="' + k + '">' + esc(b[0]) + '</button>').join('') + '</div>';
+  $('modal').hidden = false;
+  $('mbox').onclick = e => { const b = e.target.closest('[data-mb]'); if (!b) return; const f = (botoes || [])[Number(b.dataset.mb)]; const r = f && f[2] ? f[2]() : undefined; if (r !== false) fecharJanela(); };
+  const p = $('mbox').querySelector('[data-mb]'); if (p) p.focus();
+}
+function fecharJanela() { $('modal').hidden = true; $('mbox').innerHTML = ''; }
+$('modal').addEventListener('click', e => { if (e.target.id === 'modal') fecharJanela(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').hidden) fecharJanela(); });
+/* download: o artefato só baixa arquivo pela permissão "downloads" do Claude */
+let DL = null;
+async function baixarArquivo(nome, dados) {
+  if (!DL && window.claude && claude.use) { try { DL = await claude.use('downloads'); } catch (e) { DL = null; } }
+  if (!DL) { try { const blob = dados instanceof Blob ? dados : new Blob([dados]), u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); aviso('Arquivo salvo: ' + nome); return true; }
+    catch (e) { aviso('Não foi possível baixar o arquivo.', 'bad'); return false; } }
+  try { await DL.save({ filename: nome, data: dados }); aviso('Arquivo salvo: ' + nome); return true; }
+  catch (err) { aviso(err && err.code === 'declined' ? 'Download cancelado.' : 'Não foi possível salvar (' + (err && err.code || 'erro') + ').', 'bad'); return false; }
+}
+/* desenho de um pallet pequeno (SVG) */
+function palSvg(lay, alt, n) {
+  const w = 10, hh = 7, W = lay * w + 6, H = alt * hh + 8; let s = '<svg width="' + W + '" height="' + H + '" aria-hidden="true"><rect x="0" y="' + (alt * hh + 2) + '" width="' + W + '" height="5" rx="1" fill="#8a5a1c"/>';
+  for (let r = 0; r < alt; r++) for (let c = 0; c < lay; c++) { const k = r * lay + c; s += '<rect x="' + (3 + c * w) + '" y="' + ((alt - 1 - r) * hh + 1) + '" width="' + (w - 1) + '" height="' + (hh - 1) + '" rx="1" fill="' + (k < n ? 'var(--amb)' : 'transparent') + '" stroke="' + (k < n ? 'none' : 'var(--line)') + '"/>'; }
+  return s + '</svg>';
+}
+function palMini(i) {
+  const c = i.calc; if (c.P == null) return '<span class="hint">Preencha amarração e camadas para ver a montagem.</span>';
+  const lay = Math.min(i.lay, 24), alt = Math.min(i.alt, 22); let h = '';
+  for (let k = 0; k < Math.min(c.n, 5); k++) h += palSvg(lay, alt, lay * alt); if (c.n > 5) h += '<b>+' + (c.n - 5) + '</b>';
+  if (c.rest) h += palSvg(lay, alt, Math.round(c.rest * lay * alt / c.P));
+  return '<div class="pals">' + h + '<small>' + esc(palTxt(c, i.lay, i.alt)) + '</small></div>';
+}
+function svgLogo(preto) {
+  const a = preto ? '#111' : 'var(--amb)', f = preto ? '#fff' : 'var(--ink)', st = preto ? ' stroke="#111" stroke-width="3"' : '';
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 96 96"><path d="M58 8a40 40 0 1 0 30 58A32 32 0 1 1 58 8z" fill="' + a + '"/><rect x="44" y="40" width="26" height="9" rx="2" fill="' + f + '"' + st + '/><rect x="44" y="51" width="26" height="9" rx="2" fill="' + f + '"' + st + '/><rect x="44" y="62" width="26" height="9" rx="2" fill="' + f + '"' + st + '/><rect x="42" y="74" width="30" height="4" fill="' + (preto ? '#111' : 'var(--mute)') + '"/></svg>';
+}
+function kpis(lst) { return '<div class="kpis">' + lst.map(k => '<div class="kpi' + (k[2] ? ' hot' : '') + '"><b>' + k[0] + '</b><span>' + esc(k[1]) + '</span></div>').join('') + '</div>'; }
+function topo(t, p, dir) { return '<div class="top"><div><h1>' + esc(t) + '</h1>' + (p ? '<p>' + p + '</p>' : '') + '</div>' + (dir || '') + '</div>'; }
+function semDados(t) { return '<div class="empty">' + (t || 'Nenhum pedido importado ainda. Vá em <a href="#triagem">Triagem</a> e importe os PDFs do Bluesoft.') + '</div>'; }
+window.addEventListener('hashchange', rota);
+function aplicarTema(n) { const r = document.documentElement; r.dataset.theme = n; try { localStorage.setItem('noxp2-tema', n); } catch (e) {} document.querySelectorAll('#temaSeg button').forEach(b => b.classList.toggle('on', b.dataset.t === n)); if (window.cena3d) cena3d.cores(); if (telaAtual === 'exppainel') desenhar(); }
+$('temaSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) aplicarTema(b.dataset.t); });

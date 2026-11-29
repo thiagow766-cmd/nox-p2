@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOX P2 — preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand">
+    <svg width="32" height="32" viewBox="0 0 96 96" aria-hidden="true"><path d="M58 8a40 40 0 1 0 30 58A32 32 0 1 1 58 8z" fill="#E0A030"/><rect x="44" y="40" width="26" height="9" rx="2" fill="#E6E9EE"/><rect x="44" y="51" width="26" height="9" rx="2" fill="#E6E9EE"/><rect x="44" y="62" width="26" height="9" rx="2" fill="#E6E9EE"/><rect x="42" y="74" width="30" height="4" fill="#7F8BA3"/></svg>
+    <b>NOX<i> P2</i></b>
+  </div>
+  <span class="tag">EXPEDIÇÃO NOTURNA · CDP</span>
+  <nav class="nav" id="nav">
+    <h4>Turno</h4>
+    <a href="#painel" data-v="painel"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/></svg> Painel do dia</a>
+    <a href="#triagem" data-v="triagem"><svg viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M10 18h4"/></svg> Triagem <em id="nTri"></em></a>
+    <a href="#atacado" data-v="atacado"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg> Pedidos de atacado</a>
+    <a href="#empilhador" data-v="empilhador"><svg viewBox="0 0 24 24"><path d="M4 20V8l8-4 8 4v12M9 20v-6h6v6"/></svg> Empilhador <em id="nEmp"></em></a>
+    <a href="#separacao" data-v="separacao"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M17 11h4M19 9v4"/></svg> Separação das lojas</a>
+    <a href="#peso" data-v="peso"><svg viewBox="0 0 24 24"><path d="M5 20h14M12 4v4M6 8h12l-2 8H8z"/></svg> Pesagem <em id="nPeso"></em></a>
+    <a href="#memoria" data-v="memoria"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></svg> Memória de cálculo</a>
+    <a href="#pallets" data-v="pallets"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg> Pallets 3D</a>
+    <a href="#folhas" data-v="folhas"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg> Folhas e PDFs</a>
+    <h4>Controle</h4>
+    <a href="#expedicao" data-v="expedicao"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7"/></svg> Expedição</a>
+    <a href="#exppainel" data-v="exppainel"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg> Painel da expedição</a>
+    <a href="#cpedidos" data-v="cpedidos"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7M18 14l3 3-3 3"/></svg> Controle de pedidos</a>
+    <a href="#divergencias" data-v="divergencias"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16h.01"/></svg> Divergências <em id="nDiv"></em></a>
+    <a class="off"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg> Inventário <em>em breve</em></a>
+    <h4>Cadastros</h4>
+    <a href="#cadastros" data-v="cadastros"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg> Banco de tara e paletização</a>
+    <a href="#medias" data-v="medias"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg> Médias de caixa</a>
+    <a href="#historico" data-v="historico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg> Histórico de dias</a>
+  </nav>
+  <button class="tog" id="tog" hidden></button>
+  <div class="foot">Prévia de teste · dados só neste navegador (backup em Cadastros)</div>
+</aside>
+<main>
+  <header class="topbar"><div class="crumb" id="crumb"></div><div class="sp"></div><div class="seg" id="temaSeg"><button data-t="light">Claro</button><button data-t="dark">Escuro</button></div><div class="who"><div class="av">TH</div>Thiago</div></header>
+  <section id="v-painel" hidden></section>
+  <section id="v-triagem" hidden>
+    <div class="top">
+      <div><h1>Triagem do turno</h1><p id="sub">Importe os PDFs do Bluesoft ou use o pedido de exemplo.</p></div>
+      <div class="turno">
+        <label class="f">Turno<input class="in" id="turno" type="date"></label>
+        <label class="f">Entrega<input class="in" id="entrega" type="text" readonly tabindex="-1" style="width:120px"></label>
+        <label class="f">Responsável<input class="in" id="resp" type="text" style="width:150px"></label>
+      </div>
+    </div>
+    <div class="bar">
+      <label class="bt pri" for="arq">Importar PDFs (Bluesoft ou atacado)</label>
+      <input type="file" id="arq" accept="application/pdf" multiple hidden>
+      <button class="bt" id="exemplo">Usar pedido de exemplo</button>
+      <button class="bt" id="novodia">Novo dia</button>
+      <span class="msg" id="msg"></span>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="card pad" id="lote" hidden></div>
+    <div class="list" id="list"></div>
+  </section>
+  <section id="v-atacado" hidden></section>
+  <section id="v-empilhador" hidden></section>
+  <section id="v-separacao" hidden></section>
+  <section id="v-peso" hidden></section>
+  <section id="v-memoria" hidden></section>
+  <section id="v-pallets" hidden>
+    <div class="top"><div><h1>Pallets do dia</h1><p>Arraste para girar, use a roda do mouse para aproximar. Cada caixa é uma caixa real da montagem.</p></div>
+      <div class="seg" id="modo3d"><button data-m="prod" class="on">Produto</button><button data-m="dia">Dia inteiro</button></div></div>
+    <div class="v3"><div class="plist" id="plist"></div>
+      <div class="stage" id="stage"><canvas id="cv"></canvas><div class="cap"><span id="cap1"></span><span id="cap2"></span></div></div></div>
+  </section>
+  <section id="v-folhas" hidden>
+    <div class="top"><div><h1>Folhas e PDFs</h1><p>A4, preto e branco, com o logo NOX P2 e o seu nome no cabeçalho.</p></div></div>
+    <div class="v4">
+      <div class="opts">
+        <label class="f">Folha<select id="fTipo"></select></label>
+        <label class="f">Orientação<select id="fOri"><option value="p">Retrato (em pé)</option><option value="l">Paisagem (deitado)</option></select></label>
+        <label class="f" id="fLojaL">Loja na tela<select id="fLoja"></select></label>
+        <button class="bt pri" id="baixar">Baixar PDF</button>
+        <button class="bt" id="baixarDia">Baixar PDF do dia (tudo)</button>
+        <span class="msg" id="fmsg"></span>
+        <p class="note" id="fnota"></p>
+      </div>
+      <div class="sheetwrap" id="sheetwrap"><div class="sheet" id="sheet"></div></div>
+    </div>
+  </section>
+  <section id="v-cpedidos" hidden></section>
+  <section id="v-expedicao" hidden></section>
+  <section id="v-exppainel" hidden></section>
+  <section id="v-divergencias" hidden></section>
+  <section id="v-cadastros" hidden></section>
+  <section id="v-medias" hidden></section>
+  <section id="v-historico" hidden></section>
+</main>
+</div>
+<div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" id="mbox"></div></div>
+<div class="toast" id="toast" hidden></div>
+<datalist id="dlForn"></datalist>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="seeds.js"></script>
+<script src="parser.js"></script>
+<script src="core.js"></script>
+<script src="ui.js"></script>
+<script src="triagem.js"></script>
+<script src="atacado.js"></script>
+<script src="operacao.js"></script>
+<script src="memoria.js"></script>
+<script src="cadastros.js"></script>
+<script src="folhas.js"></script>
+<script src="pallet3d.js"></script>
+<script src="cpedidos.js"></script>
+<script src="expedicao.js"></script>
+<script src="divergencias.js"></script>
+<script src="inicio.js"></script>
+</body>
+</html>

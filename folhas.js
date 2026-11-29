@@ -1,0 +1,156 @@
+/* NOX P2 — folhas A4 preto e branco: na tela e em PDF (jsPDF). Cabeçalho: logo NOX P2 + turno + responsável. */
+'use strict';
+let LOGO_PNG = null;
+(function () { const im = new Image(); im.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 192; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 192, 192); x.drawImage(im, 0, 0); LOGO_PNG = c.toDataURL('image/png'); } catch (e) {} }; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgLogo(true)); })();
+const R = (c, cls) => ({ c, cls });   // linha com estilo: 'pz' (cinza), 'sub' (subtítulo), 'tot' (total)
+/* ---------- montagem de cada folha ---------- */
+const FOLHAS = {
+  sep: { nome: 'Folha de separação (por loja)', ori: 'l', nota: 'Uma página por loja. Embaixo: produtos de peso (pedido e caixas a descer) e o pedido do atacado (por caixa).', fazer() {
+    const D = dadosSeparacao().filter(g => g.U.length || g.P.length || g.A.length); return { titulo: 'Folha de separação', blocos: D.map((g, k) => ({ pag: k > 0, loja: g.loja, titulo: 'Loja destino ' + g.loja + ' · ' + tituloLoja(g),
+      antes: ['Colaboradores que separaram: ' + (g.colab || '______________________________________________')],
+      cols: ['Nº pré-transf.', 'GTIN', 'Produto', 'Pedido', 'Un/cx', 'Caixas', 'Qtde final'], w: [84, 90, 0, 70, 46, 56, 70], num: [3, 4, 5, 6],
+      rows: g.U.map(x => R([x.pre, x.gtin, x.prod, nf(x.ped) + ' un', String(x.un), String(x.cx), x.fin === '' ? '—' : nf(x.fin)], x.rep ? 'pz' : ''))
+        .concat(g.P.length ? [R(['Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)', '', '', '', '', '', ''], 'sub')].concat(g.P.map(x => R([x.pre, x.gtin, x.prod, x.ped, '—', x.cx == null ? '—' : String(x.cx), '—'], 'pz'))) : [])
+        .concat(g.A.length ? [R(['Pedido do atacado — separação por caixa', '', '', '', '', '', ''], 'sub')].concat(g.A.map(x => R([x.pre, x.gtin, x.prod, nf(x.cx) + ' cx', '—', String(x.cx), nf(x.cx) + ' cx']))) : []),
+      depois: g.U.some(x => x.rep) ? ['Linha cinza = produto repetido na loja: apague as pré-transferências no sistema e lance a quantidade final numa só.'] : null })) }; } },
+  bal: { nome: 'Folha da balança (todas as lojas)', ori: 'l', semFiltro: true, nota: 'Todas as lojas seguidas; uma loja nunca fica cortada entre duas páginas.', fazer() {
+    const P = itens().filter(i => i.tipo === 'peso'), prev = {}; P.forEach(i => Object.assign(prev, caixasPrevistas(i)));
+    const porLoja = {}; S.recs.forEach(r => { const i = P.find(x => x.cod === r.cod); if (!i || !i.lojas[r.dest]) return; (porLoja[r.dest] = porLoja[r.dest] || []).push(r); });
+    return { titulo: 'Folha da balança', sub: 'Preencha na pesagem: peso bruto, quantidade de caixas e tara do palete', blocos: ordL(porLoja).map((l, k) => ({ loja: l, titulo: 'Loja destino ' + l + ' · ' + porLoja[l].length + ' item(ns)', antes: ['Colaboradores que ajudaram: ______________________________________________'],
+      cols: ['Nº pré-transf.', 'Loja', 'Cód.', 'Produto', 'Qtde pedida', 'Caixas previstas', 'Peso bruto (kg)', 'Qtd de caixas', 'Tara do palete (kg)'], w: [80, 34, 50, 0, 62, 62, 92, 76, 92], num: [4, 5], alto: 30,
+      rows: porLoja[l].sort((a, b) => a.prod < b.prod ? -1 : 1).map(r => { const pv = prev[r.pre + '|' + r.cod]; return R([r.pre, r.dest, r.cod, r.prod, nf(r.qPed), pv === undefined ? '' : String(pv), '', '', '']); }) })) }; } },
+  tara: { nome: 'Folha de tara (para preencher)', ori: 'l', nota: 'Produtos de peso com a última tara do banco como referência e uma linha em branco para anotar.', fazer() {
+    const P = itens().filter(i => i.tipo === 'peso' && !SEM_TARA[i.cod]);
+    return { titulo: 'Folha de tara', sub: 'Cx = peso da caixa (kg) · PÇ = peças por caixa · TE = tara da embalagem em gramas por peça', blocos: [{ cols: ['Cód.', 'Produto', 'Lojas (qtde pedida)', 'Última tara no banco', 'Fornecedor', 'Cx (kg)', 'PÇ / cx', 'TE (g/pç)', 'Lojas deste fornecedor'], w: [44, 150, 150, 140, 0, 46, 42, 50, 90], num: [], alto: 26,
+      rows: P.flatMap(i => [R([i.cod, i.prod, ordL(i.lojas).map(l => l + ' (' + nf(i.lojas[l], 0) + ')').join(', '), bancoDe(i).slice(0, 2).map(taraTxt).join('\n'), '', '', '', '', ''], 'pz'), R(['', '', '', '', '', '', '', '', ''])]) }] }; } },
+  emp: { nome: 'Empilhador (separação e conferência)', ori: 'l', nota: 'Quantidade a descer em caixas e montagem dos pallets, com caixa de conferido.', fazer() {
+    const T = itens(), bl = []; let tC = 0;
+    [['Unitário', T.filter(i => i.tipo === 'unidade')], ['Peso', T.filter(i => i.tipo === 'peso')]].forEach(g => { if (!g[1].length) return; let sP = 0, sC = 0;
+      const rows = g[1].map(i => { sP += i.total; sC += i.calc.cx || 0; return R([i.cod, i.prod, nf(i.total) + ' ' + unid(i), i.calc.cx == null ? '—' : nf(i.calc.cx), i.calc.cx == null ? (i.tipo === 'peso' ? 'falta caixas que desceram ou kg/cx' : 'falta Un/cx') : palTxt(i.calc, i.lay, i.alt) || 'falta amarração', S.emp[i.cod] ? 'OK' : '']); });
+      tC += sC; rows.push(R(['Subtotal ' + g[0], '', nf(sP), nf(sC), '', ''], 'tot'));
+      bl.push({ titulo: g[0], cols: ['Cód.', 'Produto', 'Pedido', 'Caixas a descer', 'Pallets (amarração)', 'Conferido'], w: [50, 0, 70, 70, 190, 60], num: [2, 3], rows }); });
+    if (bl.length) bl[bl.length - 1].depois = ['TOTAL GERAL: ' + nf(tC) + ' caixas · Conferente: ______________________'];
+    return { titulo: 'Relatório de separação e conferência', sub: 'Unitário e Peso · quantidade a descer em caixas e montagem dos pallets', blocos: bl }; } },
+  ep: { nome: 'Empilhador — pallets a descer', ori: 'l', nota: 'Só código, produto e quantidade de pallets (maior primeiro).', fazer() {
+    const T = itens().filter(i => i.tipo === 'unidade' || i.tipo === 'peso').map(i => ({ i, t: palCurto(i.calc) })).sort((a, b) => (b.t === null ? -1 : b.i.calc.cx / b.i.calc.P) - (a.t === null ? -1 : a.i.calc.cx / a.i.calc.P));
+    const ch = T.reduce((t, x) => t + (x.t === null ? 0 : x.i.calc.n), 0), inc = T.filter(x => x.t !== null && x.i.calc.rest).length;
+    return { titulo: 'Empilhador — pallets a descer', blocos: [{ cols: ['Cód.', 'Produto', 'Pallets'], w: [70, 0, 220], num: [], fonte: 12, rows: T.map(x => R([x.i.cod, x.i.prod, x.t === null ? (x.i.calc.cx == null ? 'falta caixas ou Un/cx' : 'falta amarração/altura') : x.t])).concat([R(['TOTAL', T.length + ' produtos', ch + ' pallets' + (inc ? ' + ' + inc + ' incompletos' : '')], 'tot')]) }] }; } },
+  res: { nome: 'Resumo do dia', ori: 'l', nota: 'Números por grupo e a lista do que não será separado hoje.', fazer() {
+    const T = itens(true), g = t => T.filter(i => (i.tipo || '') === t), soma = l => l.reduce((a, i) => a + i.total, 0), lj = l => new Set(l.flatMap(i => Object.keys(i.lojas))).size;
+    const kg = g('peso').reduce((a, i) => a + (pos(i.kg) ? i.total * i.kg : i.total), 0), NS = g('nao_separar');
+    const rows = [R(['UNITÁRIO — separar hoje', String(g('unidade').length), nf(soma(g('unidade'))), String(lj(g('unidade'))), '']), R(['PESO — separar hoje', String(g('peso').length), nf(soma(g('peso'))), String(lj(g('peso'))), g('peso').length ? nf(kg, 1) : '']), R(['NÃO SEPARAR HOJE', String(NS.length), nf(soma(NS)), String(lj(NS)), ''])];
+    if (g('').length) rows.push(R(['SEM CLASSIFICAR (fora das folhas)', String(g('').length), nf(soma(g(''))), String(lj(g(''))), '']));
+    rows.push(R(['Volumes a separar hoje (Unitário + Peso)', '', nf(soma(g('unidade')) + soma(g('peso'))), '', ''], 'tot'));
+    const excl = T.flatMap(i => Object.keys(i.lojasExcl).map(l => R([i.cod, i.prod, 'Loja ' + l + ' (' + nf(i.lojasExcl[l]) + ')'])));
+    return { titulo: 'Resumo do dia', sub: 'Lojas atendidas hoje: ' + new Set(T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso').flatMap(i => Object.keys(i.lojas))).size, blocos: [
+      { cols: ['Grupo', 'Produtos', 'Volumes pedidos', 'Nº lojas', 'Kg estimado'], w: [0, 70, 100, 70, 90], num: [1, 2, 3, 4], rows },
+      { titulo: 'Não separar hoje', cols: ['Cód.', 'Produto', 'Qtde pedida'], w: [70, 0, 100], num: [2], rows: NS.length ? NS.map(i => R([i.cod, i.prod, nf(i.total)])) : [R(['', 'Nenhum produto.', ''])] },
+      { titulo: 'Não separar hoje para algumas lojas', cols: ['Cód.', 'Produto', 'Loja (qtde)'], w: [70, 0, 160], num: [], rows: excl.length ? excl : [R(['', 'Nenhuma loja fora hoje.', ''])] }] }; } },
+  peso: { nome: 'Pesagem (aba Peso)', ori: 'l', nota: 'A pesagem com o que já foi digitado; líquido calculado.', fazer() {
+    return { titulo: 'Pré-transferência — peso', blocos: linhasPeso().map((g, k) => ({ titulo: 'Loja destino ' + g.loja, loja: g.loja, cols: ['Nº pré', 'Orig.', 'Dest.', 'Cód.', 'Produto', 'Qtde ped.', 'Peso bruto', 'Cxs', 'Peso cx', 'Pç/cx', 'Peso emb', 'Tara palete', 'Peso líquido'], w: [62, 32, 32, 44, 0, 52, 58, 34, 46, 38, 48, 56, 64], num: [5, 6, 7, 8, 9, 10, 11, 12], alto: 22,
+      rows: g.linhas.map(x => R([x.pre, x.orig, x.loja, x.cod, x.prod, nf(x.ped), vaz(x.H) ? '' : f3(x.H), s_(x.I), vaz(x.J) ? '' : f3(x.J), s_(x.K), vaz(x.L) ? '' : f3(x.L), vaz(x.M) ? '' : f3(x.M), vaz(x.H) ? '' : f3(x.N)])) })) }; } },
+  nao: { nome: 'Não separar hoje', ori: 'p', nota: '', fazer() { const NS = itens(true).filter(i => i.tipo === 'nao_separar'); return { titulo: 'Não separar hoje', blocos: [{ cols: ['Cód.', 'Produto', 'Qtde pedida (não separar)', 'Nº lojas'], w: [60, 0, 120, 60], num: [2, 3], rows: NS.length ? NS.map(i => R([i.cod, i.prod, nf(i.total), String(i.nLojas)])) : [R(['', 'Nenhum produto.', '', ''])] }] }; } },
+  mc: { nome: 'Memória de cálculo (por loja)', ori: 'l', nota: 'Uma loja por página, no padrão antigo. Use também a tela Memória de cálculo.', fazer() { return folhaMemorias(pesoPreenchido().lojas); } },
+  rn: { nome: 'Resumo para nota (peso líquido)', ori: 'p', nota: 'Nº da pré-transferência, produto e peso líquido, com total por loja.', fazer() { return folhaResumoNota(pesoPreenchido().lojas); } }
+};
+function folhaMemorias(lojas) {
+  const bl = [];
+  lojas.forEach((l, li) => {
+    bl.push({ pag: li > 0, loja: l.loja, grande: 'Memória de cálculo — Loja destino ' + l.loja, titulo: 'Pedido', cols: ['Nº pré-transf.', 'Produto', 'Cód. interno / GTIN', 'Qtde pedida'], w: [90, 0, 150, 80], num: [3], fonte: 8.5, alto: 14, rows: l.itens.map(i => R([i.pre, i.prod, i.cod + ' / ' + (i.gtin || i.cod), f2(i.ped)])) });
+    fatias(l.itens).forEach((fat, fi) => { const lin = linhasCalculo(fat, fi); bl.push({ titulo: fi === 0 ? 'Memória de cálculo do peso líquido' : '', cols: lin[0], w: [120].concat(fat.map(() => 0)), num: fat.map((x, k) => k + 1), rows: lin.slice(1).map((r, k) => R(r, k >= 8 ? 'tot' : '')), fonte: 8.5, alto: 14 }); });
+    bl[bl.length - 1].depois = ['Legenda:'].concat(l.itens.map((i, k) => 'Lote ' + (k + 1) + ': ' + i.prod + ' — Nº pré-transferência ' + i.pre));
+  });
+  return { titulo: 'Memória de cálculo', blocos: bl, semMarca: true, umaPagina: true };
+}
+function folhaResumoNota(lojas) {
+  return { titulo: 'Resumo para emissão de nota — peso líquido', blocos: lojas.map(l => { const t = l.itens.reduce((a, i) => a + calcVals(i).liq, 0);
+    return { titulo: 'Loja destino ' + l.loja, cols: ['Nº pré-transf.', 'Produto', 'Peso líquido (kg)'], w: [110, 0, 120], num: [2], fonte: 11, alto: 22, rows: l.itens.map(i => R([i.pre, i.prod, f3(calcVals(i).liq)])).concat([R(['TOTAL DA LOJA ' + l.loja, '', f3(t)], 'tot')]) }; }) };
+}
+/* ---------- PDF ---------- */
+function novoPdf(ori) { return new jspdf.jsPDF({ unit: 'pt', format: 'a4', orientation: ori === 'l' ? 'landscape' : 'portrait' }); }
+/** Desenha um bloco (títulos + tabela + notas) a partir de y, na escala s. Devolve o y final. */
+function blocoPdf(doc, b, y, s, PW, PH) {
+  const quebra = h => { if (y + h > PH - 36) { doc.addPage(); y = 84; } };
+  if (b.grande) { quebra(30); doc.setFont('helvetica', 'bold'); doc.setFontSize(14 * Math.max(s, 0.8)); doc.text(b.grande, PW / 2, y + 6, { align: 'center' }); y += 22 * Math.max(s, 0.8); }
+  if (b.titulo) { quebra(30); doc.setFont('helvetica', 'bold'); doc.setFontSize(11.5 * Math.max(s, 0.85)); doc.setFillColor(20); doc.rect(32, y - 1, 4, 14 * Math.max(s, 0.8), 'F'); doc.text(b.titulo, 42, y + 10 * Math.max(s, 0.8)); y += 18 * Math.max(s, 0.8); }
+  (b.antes || []).forEach(t => { quebra(20); doc.setFont('helvetica', 'normal'); doc.setFontSize(10 * Math.max(s, 0.8)); doc.text(t, 32, y + 10); y += 18 * Math.max(s, 0.8); });
+  const cs = {}; b.w.forEach((w, j) => { if (w) cs[j] = { cellWidth: w }; if (b.num.indexOf(j) >= 0) (cs[j] = cs[j] || {}).halign = 'right'; });
+  const alto = (b.alto || 18) * s, fonte = (b.fonte || 9) * Math.max(s, 0.7);
+  doc.autoTable({ startY: y, margin: { left: 32, right: 32, top: 84, bottom: 36 }, head: [b.cols], body: b.rows.map(r => r.cls === 'sub' ? [{ content: r.c[0], colSpan: b.cols.length }] : r.c), theme: 'grid', columnStyles: cs, rowPageBreak: 'avoid',
+    styles: { font: 'helvetica', fontSize: fonte, textColor: 20, lineColor: 20, lineWidth: 0.5, cellPadding: alto < 16 ? 2 : 4 * s, minCellHeight: alto, valign: 'middle', overflow: 'linebreak' }, headStyles: { fillColor: 225, textColor: 0, fontStyle: 'bold' },
+    didParseCell: h => { if (h.section !== 'body') return; const r = b.rows[h.row.index]; if (!r) return; if (r.cls === 'pz') { h.cell.styles.fillColor = 242; h.cell.styles.textColor = 85; } else if (r.cls === 'sub') { h.cell.styles.fillColor = 215; h.cell.styles.fontStyle = 'bold'; } else if (r.cls === 'tot') { h.cell.styles.fillColor = 230; h.cell.styles.fontStyle = 'bold'; } } });
+  y = doc.lastAutoTable.finalY + 8 * s;
+  (b.depois || []).forEach((t, j) => { quebra(12); doc.setFont('helvetica', j === 0 && b.depois.length > 1 ? 'bold' : 'normal'); doc.setFontSize(8.5 * Math.max(s, 0.8)); const ls = doc.splitTextToSize(t, PW - 64); doc.text(ls, 32, y + 8); y += 11 * Math.max(s, 0.75) * ls.length; });
+  return y + 10 * s;
+}
+/** Altura que um grupo de blocos ocupa (medida numa folha comprida, sem quebra de página). */
+function medirGrupo(G, s, PW) { const d = new jspdf.jsPDF({ unit: 'pt', format: [PW, 30000] }); let y = 84; G.forEach(b => { y = blocoPdf(d, b, y, s, PW, 30000); }); return y - 84; }
+function desenharFolhaPdf(doc, F, primeira, semMarca) {
+  const PW = doc.internal.pageSize.getWidth(), PH = doc.internal.pageSize.getHeight(), XR = PW - 32, util = PH - 36 - 84;
+  if (!primeira) doc.addPage();
+  const inicioPag = doc.getNumberOfPages();
+  // grupos: cada loja fica junta (a memória de uma loja = vários blocos); uma loja nunca começa no fim da página para ser cortada
+  const grupos = []; F.blocos.forEach(b => { const cur = grupos[grupos.length - 1]; if (b.loja !== undefined || !cur || cur[0].loja === undefined || b.pag) grupos.push([b]); else cur.push(b); });
+  let y = 84;
+  grupos.forEach((G, k) => {
+    let s = 1, h = medirGrupo(G, 1, PW);
+    if (F.umaPagina && h > util) { for (s = 0.95; s >= 0.5; s -= 0.05) { h = medirGrupo(G, s, PW); if (h <= util) break; } }   // memória: a loja inteira numa página
+    if (k > 0 && (G[0].pag || (y + h > PH - 36 && y > 84))) { doc.addPage(); y = 84; }
+    G.forEach(b => { y = blocoPdf(doc, b, y, s, PW, PH); });
+  });
+  for (let p = inicioPag; p <= doc.getNumberOfPages(); p++) {   // cabeçalho em todas as páginas desta folha
+    doc.setPage(p); doc.setTextColor(0);
+    const x0 = semMarca ? 32 : 76;
+    if (!semMarca && LOGO_PNG) doc.addImage(LOGO_PNG, 'PNG', 32, 26, 36, 36);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(15); doc.text(F.titulo, x0, 44);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9); if (F.sub) doc.text(F.sub, x0, 58, { maxWidth: XR - 300 });
+    doc.text((semMarca ? [] : ['NOX P2']).concat(['Turno ' + turnoBR() + ' · Entrega ' + br(entrega()), 'Responsável: ' + S.resp]), XR, 36, { align: 'right' });
+    doc.setLineWidth(1.2); doc.line(32, 70, XR, 70);
+    if (semMarca) doc.__semMarca = Object.assign(doc.__semMarca || {}, { [p]: 1 });
+  }
+}
+function numerar(doc) { const PW = doc.internal.pageSize.getWidth(), PH = doc.internal.pageSize.getHeight(), t = doc.getNumberOfPages(), sm = doc.__semMarca || {}; for (let k = 1; k <= t; k++) { doc.setPage(k); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.text((sm[k] ? 'Gerado em ' : 'NOX P2 · gerado em ') + new Date().toLocaleString('pt-BR'), 32, PH - 18); doc.text('Página ' + k + ' de ' + t, PW - 32, PH - 18, { align: 'right' }); } }
+function gerarPdf(lista, ori) {
+  if (!window.jspdf) { aviso('Não consegui carregar o gerador de PDF.', 'bad'); return null; }
+  const doc = novoPdf(ori); lista.forEach((F, k) => desenharFolhaPdf(doc, F, k === 0, !!F.semMarca)); numerar(doc); return doc;
+}
+function pdfMemorias(lojas) { return gerarPdf([folhaMemorias(lojas)], 'l'); }
+function pdfResumoNota(lojas) { return gerarPdf([folhaResumoNota(lojas)], 'p'); }
+/* ---------- tela ---------- */
+function oriFolha(k) { try { return localStorage.getItem('noxp2-ori-' + k) || FOLHAS[k].ori; } catch (e) { return FOLHAS[k].ori; } }
+TELAS.folhas = function () {
+  const sel = $('fTipo'), atual = sel.value || 'sep';
+  if (!sel.options.length) sel.innerHTML = Object.keys(FOLHAS).map(k => '<option value="' + k + '">' + esc(FOLHAS[k].nome) + '</option>').join('');
+  sel.value = atual; $('fOri').value = oriFolha(atual); $('fnota').textContent = FOLHAS[atual].nota;
+  let F = null; try { F = FOLHAS[atual].fazer(); } catch (e) { F = null; }
+  const lojas = F && !FOLHAS[atual].semFiltro ? [...new Set(F.blocos.map(b => b.loja).filter(Boolean))] : [];
+  $('fLojaL').hidden = !lojas.length;
+  if (lojas.length) { const v = $('fLoja').value; $('fLoja').innerHTML = '<option value="*">Todas</option>' + lojas.map(l => '<option value="' + esc(l) + '"' + (l === v ? ' selected' : '') + '>Loja ' + esc(l) + '</option>').join(''); $('fLoja').value = v && lojas.indexOf(v) >= 0 ? v : '*'; }
+  const lj = lojas.length ? $('fLoja').value : '*', vazio = !F || !F.blocos.length || F.blocos.every(b => !b.rows.length);
+  let blocos = F ? F.blocos : [];
+  if (lojas.length && lj !== '*') { const i0 = blocos.findIndex(b => b.loja === lj); let i1 = blocos.findIndex((b, k) => k > i0 && b.loja && b.loja !== lj); if (i1 < 0) i1 = blocos.length; blocos = blocos.slice(i0, i1); }
+  $('sheet').className = 'sheet' + ($('fOri').value === 'l' ? ' l' : '');
+  $('sheet').innerHTML = vazio ? '<p style="color:#555">Nada para mostrar ainda. ' + (S.recs.length ? 'Complete a Triagem (e a Pesagem, para memória e resumo).' : 'Importe os pedidos na Triagem.') + '</p>' :
+    '<div class="hd">' + (F.semMarca ? '' : svgLogo(true).replace('width="192" height="192"', 'width="42" height="42"')) + '<div><h2>' + esc(F.titulo) + '</h2><div>' + esc(F.sub || '') + '</div></div><div class="meta">' + (F.semMarca ? '' : '<b>NOX P2</b><br>') + 'Turno ' + turnoBR() + ' · Entrega ' + br(entrega()) + '<br>Responsável: ' + esc(S.resp) + '</div></div>' +
+    blocos.map((b, k) => (b.pag && k > 0 ? '<hr style="border:0;border-top:2px dashed #999;margin:18px 0">' : '') + (b.grande ? '<h2 style="text-align:center;font:700 16px Space Grotesk,Arial">' + esc(b.grande) + '</h2>' : '') + (b.titulo ? '<h3>' + esc(b.titulo) + '</h3>' : '') + (b.antes || []).map(t => '<p>' + esc(t) + '</p>').join('') +
+      '<table><thead><tr>' + b.cols.map(c => '<th>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' + b.rows.map(r => '<tr class="' + (r.cls || '') + '">' + (r.cls === 'sub' ? '<td colspan="' + b.cols.length + '">' + esc(r.c[0]) + '</td>' : r.c.map((v, j) => '<td' + (b.num.indexOf(j) >= 0 ? ' class="n"' : '') + (b.alto ? ' style="height:' + b.alto + 'px"' : '') + '>' + esc(v).replace(/\n/g, '<br>') + '</td>').join('')) + '</tr>').join('') + '</tbody></table>' +
+      (b.depois || []).map(t => '<p style="margin:2px 0">' + esc(t) + '</p>').join('')).join('') + '<div class="ft"><span>' + (F.semMarca ? 'Prévia da folha' : 'NOX P2 · prévia da folha') + '</span><span>Assinatura: ______________________</span></div>';
+  escalaFolha();
+};
+function escalaFolha() { const W = $('fOri').value === 'l' ? 1123 : 794, w = $('sheetwrap').clientWidth - 48, s = Math.max(0.3, Math.min(1, w / W)); $('sheet').style.zoom = s; }
+new ResizeObserver(() => { if (!$('v-folhas').hidden) escalaFolha(); }).observe($('sheetwrap'));
+$('fTipo').addEventListener('change', () => { $('fLoja').value = ''; desenhar(); });
+$('fLoja').addEventListener('change', desenhar);
+$('fOri').addEventListener('change', () => { try { localStorage.setItem('noxp2-ori-' + $('fTipo').value, $('fOri').value); } catch (e) {} desenhar(); });
+function nomeArq(base) { return base + '_' + stamp() + '.pdf'; }
+$('baixar').addEventListener('click', async () => {
+  const k = $('fTipo').value, F = FOLHAS[k].fazer(); if (!F.blocos.length || F.blocos.every(b => !b.rows.length)) { aviso('Nada para gerar ainda.', 'bad'); return; }
+  const doc = gerarPdf([F], $('fOri').value); if (!doc) return;
+  const nomes = { sep: 'FOLHA_DE_SEPARACAO', bal: 'FOLHA_DA_BALANCA', tara: 'FOLHA_DE_TARA', emp: 'EMPILHADOR', ep: 'EMPILHADOR_PALLETS', res: 'RESUMO_DO_DIA', peso: 'PESAGEM', nao: 'NAO_SEPARAR', mc: 'MEMORIA_CALCULO', rn: 'RESUMO_PARA_NOTA' };
+  if (await baixarArquivo(nomeArq(nomes[k] + ($('fOri').value === 'l' && FOLHAS[k].ori !== 'l' ? '_paisagem' : $('fOri').value === 'p' && FOLHAS[k].ori !== 'p' ? '_retrato' : '')), doc.output('arraybuffer')) && k === 'mc') { marcarMemoria(); }
+});
+$('baixarDia').addEventListener('click', async () => {
+  if (!S.recs.length) { aviso('Nada para gerar ainda.', 'bad'); return; }
+  const L = ['res', 'peso', 'emp', 'ep', 'nao'].map(k => FOLHAS[k].fazer()).filter(F => F.blocos.length && !F.blocos.every(b => !b.rows.length));
+  const doc = gerarPdf(L, 'l'); if (doc) await baixarArquivo(nomeArq('SEPARACAO_DO_DIA'), doc.output('arraybuffer'));
+});

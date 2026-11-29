@@ -1,0 +1,376 @@
+/* NOX P2 — núcleo: dados, memória do navegador e as regras da Triagem (portadas da planilha v23). */
+'use strict';
+const SEM_TARA = { '7111': 1, '7139': 1 };          // peso anotado já é o líquido (Costela Suína, Coração Bovino)
+const HM_LIMITE = 0.10;                              // alerta quando a caixa muda mais de 10%
+const MAXCOL = 10;                                   // lotes por tabela na memória de cálculo
+const KEY_DIA = 'noxp2-dia-v2', KEY_CAD = 'noxp2-cad-v2';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const s_ = v => String(v == null ? '' : v);
+const n_ = v => { const x = Number(String(v == null ? '' : v).replace(',', '.')); return isNaN(x) ? 0 : x; };
+const vaz = v => v === '' || v === null || v === undefined;
+const numV = v => { if (vaz(v)) return ''; const x = Number(String(v).replace(',', '.')); return isNaN(x) ? '' : x; };
+const pos = v => Number(v) > 0;
+const cod_ = v => { const t = s_(v).trim(); return /^0+\d/.test(t) ? t.replace(/^0+/, '') : t; };
+const nf = (n, d) => Number(n || 0).toLocaleString('pt-BR', { maximumFractionDigits: d === undefined ? 3 : d });
+const f2 = x => (Math.round(x * 1000) / 1000).toFixed(2).replace('.', ',');
+const f3 = x => (Math.round(x * 1000) / 1000).toFixed(3).replace('.', ',');
+const fkg = x => nf(x, 3) + ' kg';
+const ordL = o => Object.keys(o).sort((a, b) => Number(a) - Number(b) || (a < b ? -1 : 1));
+const normForn = s => s_(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
+const hojeBR = () => { const d = new Date(); return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear(); };
+const dnum = t => { const m = /^(\d{2})\/(\d{2})\/(\d{4})/.exec(s_(t)); return m ? Number(m[3] + m[2] + m[1]) : 0; };
+const br = iso => { const p = s_(iso).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ''; };
+
+/* ---------- estado ---------- */
+let S = null;   // o dia: pedidos, triagem, pesagem, conferências
+let M = null;   // cadastros que ficam: memória de produtos, banco de tara, paletização, médias, histórico
+function turnoHoje() { const d = new Date(); if (d.getHours() < 6) d.setDate(d.getDate() - 1); return d.toISOString().slice(0, 10); }
+function diaNovo() { return { turno: turnoHoje(), turnoFixo: false, resp: (S && S.resp) || 'Thiago', recs: [], dec: {}, peso: {}, emp: {}, fs: {}, mcTs: '' }; }
+function cadNovo() {
+  const banco = {};
+  (window.SEMENTE_TARA || []).forEach(r => { const c = cod_(r[0]); (banco[c] = banco[c] || []).push({ prod: r[1], forn: r[2], cx: r[3] === null ? '' : r[3], pcs: r[4] === null ? '' : r[4], te: r[5] === null ? '' : r[5], data: r[6], lay: '', alt: '', kgcx: '' }); });
+  return { mem: {}, banco: banco, pal: {}, medias: {}, hm: [], hist: [], resp: 'Thiago' };
+}
+function carregar() {
+  try { S = JSON.parse(localStorage.getItem(KEY_DIA)); } catch (e) { S = null; }
+  try { M = JSON.parse(localStorage.getItem(KEY_CAD)); } catch (e) { M = null; }
+  if (!S || !Array.isArray(S.recs)) S = diaNovo();
+  if (!M || !M.banco) M = cadNovo();
+  ['peso', 'emp', 'fs', 'dec'].forEach(k => { if (!S[k]) S[k] = {}; });
+}
+let _tSalvar = null;
+function salvar() { clearTimeout(_tSalvar); _tSalvar = setTimeout(salvarJa, 250); }
+function salvarJa() { try { localStorage.setItem(KEY_DIA, JSON.stringify(S)); localStorage.setItem(KEY_CAD, JSON.stringify(M)); } catch (e) { aviso('Não consegui guardar no navegador: ' + e.message, 'bad'); } }
+function entrega() { const d = new Date(S.turno + 'T12:00:00'); d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10); }
+function turnoBR() { return br(S.turno); }
+function stamp() { return S.turno.replace(/-/g, ''); }
+
+/* ---------- banco de tara ---------- */
+function codigoNoNome(prod) { const m = /(?:\bKG|\bCOD[.:]?|VACUO)\s*(\d{3,6})\b/i.exec(s_(prod)); return m ? cod_(m[1]) : ''; }
+function codigosDe(i) { const l = [cod_(i.cod)]; [i.gtin ? cod_(i.gtin) : '', codigoNoNome(i.prod)].forEach(c => { if (c && l.indexOf(c) < 0) l.push(c); }); return l; }
+function bancoDe(i) {
+  let l = []; codigosDe(i).forEach(c => { l = l.concat(M.banco[c] || []); });
+  l.sort((a, b) => dnum(b.data) - dnum(a.data));
+  const v = {}; return l.filter(b => { const k = [normForn(b.forn), b.cx, b.pcs, b.te, b.lay, b.alt].join('|'); if (v[k]) return false; v[k] = 1; return true; });
+}
+function fornecedores() { const v = {}, l = []; Object.keys(M.banco).forEach(c => M.banco[c].forEach(b => { const n = normForn(b.forn); if (n && !v[n]) { v[n] = 1; l.push(b.forn); } })); return l.sort(); }
+function taraVazia(t) { return !t || vaz(t.cx); }
+function taraTxt(b) { return (b.forn || 's/ fornecedor') + ': ' + (vaz(b.cx) ? '?' : f2(b.cx)) + ' kg · ' + (vaz(b.pcs) ? '?' : b.pcs) + ' pç · ' + (vaz(b.te) ? '?' : b.te) + ' g' + (b.lay ? ' · ' + b.lay + '×' + b.alt : '') + (b.data ? ' (' + b.data + ')' : ''); }
+/** Grava taras confirmadas (uma linha por produto + fornecedor; atualiza se já existe). */
+function bancar(lista) {
+  const hoje = hojeBR(), grafia = {};
+  Object.keys(M.banco).forEach(c => M.banco[c].forEach(b => { const n = normForn(b.forn); if (n && !grafia[n]) grafia[n] = b.forn; }));
+  const tocado = {};
+  lista.forEach(t => {
+    const c = cod_(t.cod), nf_ = normForn(t.forn), forn = nf_ ? (grafia[nf_] || s_(t.forn)) : '', l = M.banco[c] = M.banco[c] || [];
+    const vals = [numV(t.cx), numV(t.pcs), numV(t.te)].join('|'), base = c + '|' + nf_;
+    let k = l.findIndex(b => normForn(b.forn) === nf_ && [numV(b.cx), numV(b.pcs), numV(b.te)].join('|') === vals);
+    if (k < 0 && !(tocado[base] && tocado[base] !== vals)) k = l.findIndex(b => normForn(b.forn) === nf_);
+    const nova = { prod: t.prod, forn: forn, cx: numV(t.cx), pcs: numV(t.pcs), te: numV(t.te), data: hoje, lay: numV(t.lay), alt: numV(t.alt), kgcx: numV(t.kgcx) };
+    if (k < 0) l.unshift(nova); else l[k] = nova;
+    if (!tocado[base]) tocado[base] = vals;
+  });
+}
+
+/* ---------- paletização (amarração, mestre) ---------- */
+function palDe(i) { return M.pal[cod_(i.cod)] || (i.gtin ? M.pal[cod_(i.gtin)] : null) || null; }
+function palAtualizar(lista) {
+  const hoje = hojeBR();
+  lista.forEach(n => {
+    const k = cod_(n.cod); let x = M.pal[k];
+    if (!x) x = M.pal[k] = { cod: k, prod: n.prod, tipo: n.tipo, forn: s_(n.forn), lay: '', alt: '', kgcx: '', uncx: '', data: '' };
+    if (!x.forn && s_(n.forn)) x.forn = s_(n.forn);
+    ['lay', 'alt', 'kgcx', 'uncx'].forEach(c => { const v = numV(n[c]); if (v !== '' && x[c] !== v) { x[c] = v; x.data = hoje; } });
+    if (!x.tipo && n.tipo) x.tipo = n.tipo; if (!x.prod && n.prod) x.prod = n.prod;
+  });
+}
+
+/* ---------- itens do dia (equivale ao getEstado da planilha) ---------- */
+function dec(c) { const d = S.dec[c] = S.dec[c] || {}; if (!d.tara) d.tara = { forn: '', cx: '', pcs: '', te: '' }; if (!d.aj) d.aj = {}; if (!d.porLoja) d.porLoja = {}; if (!d.ns) d.ns = []; return d; }
+let _cache = null;
+function mudou() { _cache = null; salvar(); }
+/** tela=true: também os produtos com todas as lojas fora hoje (para poder voltar a separar). */
+function itens(tela) {
+  if (!_cache) _cache = montarItens();
+  return tela ? _cache : _cache.filter(i => i.nLojas > 0);
+}
+function montarItens() {
+  const by = {};
+  S.recs.forEach(r => {
+    const c = r.cod; if (!c) return;
+    const o = by[c] = by[c] || { cod: c, prod: r.prod, gtin: '', todas: {}, presT: {} };
+    if (!o.gtin) o.gtin = cod_(r.gtin);
+    o.todas[r.dest] = (o.todas[r.dest] || 0) + n_(r.qPed);
+    const pl = o.presT[r.dest] = o.presT[r.dest] || []; if (r.pre && pl.indexOf(r.pre) < 0) pl.push(r.pre);
+  });
+  const L = Object.keys(by).map(c => {
+    const o = by[c], d = dec(c), m = M.mem[c] || null, ns = d.ns || [], lojas = {}, pres = {}, excl = {};
+    Object.keys(o.todas).forEach(l => { if (ns.indexOf(l) >= 0) excl[l] = o.todas[l]; else { lojas[l] = o.todas[l]; pres[l] = o.presT[l]; } });
+    const pick = k => !vaz(d[k]) ? d[k] : (m && !vaz(m[k]) ? m[k] : '');
+    const i = { cod: c, prod: o.prod, gtin: o.gtin, todas: o.todas, lojas: lojas, pres: pres, presT: o.presT, lojasExcl: excl, ns: ns,
+      total: Object.values(lojas).reduce((a, b) => a + b, 0), nLojas: Object.keys(lojas).length,
+      tipo: d.tipo || '', kg: vaz(d.kg) ? '' : d.kg, d: d, tara: d.tara, porLoja: d.porLoja, aj: d.aj, caixas: vaz(d.caixas) ? '' : d.caixas, desc: vaz(d.desc) ? '' : d.desc,
+      kgcx: pick('kgcx'), lay: pick('lay'), alt: pick('alt'), uncx: pick('uncx'), semSug: !!d.semSug, origem: {} };
+    const p = palDe(i);   // o que foi digitado HOJE vale mais; depois a Paletização (mestre); depois a Memória
+    if (p) {
+      if ((vaz(d.lay) || vaz(d.alt)) && !vaz(p.lay) && !vaz(p.alt)) { i.lay = p.lay; i.alt = p.alt; i.origem.lay = 'pal'; }
+      if (vaz(d.uncx) && !vaz(p.uncx)) { i.uncx = p.uncx; i.origem.uncx = 'pal'; }
+      if (vaz(i.kgcx) && !vaz(p.kgcx)) { i.kgcx = p.kgcx; i.origem.kgcx = 'pal'; }
+    }
+    if (i.tipo === 'peso' && !i.semSug && taraVazia(i.tara)) {   // sugere a tara mais recente do banco
+      const b = bancoDe(i)[0];
+      if (b) { i.taraSug = { forn: b.forn, cx: b.cx, pcs: b.pcs, te: b.te }; if (vaz(i.lay) && b.lay) { i.lay = b.lay; i.alt = b.alt; } if (vaz(i.kgcx) && b.kgcx) i.kgcx = b.kgcx; }
+    }
+    i.taraEf = taraVazia(i.tara) && i.taraSug ? i.taraSug : i.tara;
+    i.calc = calc(i);
+    return i;
+  });
+  return L.sort((a, b) => b.total - a.total);
+}
+/** Ao mexer na Triagem: grava Memória, Banco de tara e Paletização (como o "Salvar" da planilha). */
+function gravarCadastros(i) {
+  const d = i.d, t = i.tipo; if (t !== 'unidade' && t !== 'peso') return;
+  M.mem[i.cod] = { prod: i.prod, tipo: t, kg: t === 'peso' ? numV(d.kg) : '', kgcx: t === 'peso' ? numV(i.kgcx) : numV(M.mem[i.cod] && M.mem[i.cod].kgcx), lay: numV(i.lay), alt: numV(i.alt), uncx: numV(i.uncx) };
+  if (!vaz(d.lay) || !vaz(d.uncx) || (t === 'peso' && !vaz(d.kgcx))) palAtualizar([{ cod: i.cod, prod: i.prod, tipo: t, forn: (d.tara || {}).forn, lay: d.lay, alt: d.alt, kgcx: t === 'peso' ? d.kgcx : '', uncx: d.uncx }]);
+}
+/** Grava no Banco de tara as taras digitadas no produto (no Novo dia ou pelo botão "Salvar no banco"). */
+function bancarItem(i) {
+  const d = i.d, t = i.tipo;
+  if (t === 'peso') {
+    const lst = [], tr = d.tara || {};
+    if (!vaz(tr.cx)) lst.push({ cod: i.cod, prod: i.prod, forn: tr.forn, cx: tr.cx, pcs: tr.pcs, te: tr.te, lay: i.lay, alt: i.alt, kgcx: i.kgcx });
+    Object.keys(d.porLoja || {}).forEach(l => { const x = d.porLoja[l] || {}, a = d.aj[l] || {}; if (!vaz(x.cx)) lst.push({ cod: i.cod, prod: i.prod, forn: x.forn, cx: x.cx, pcs: x.pcs, te: x.te, lay: vaz(a.lay) ? i.lay : a.lay, alt: vaz(a.alt) ? i.alt : a.alt, kgcx: i.kgcx }); });
+    if (lst.length) { bancar(lst); return true; }
+  }
+  return false;
+}
+
+/* ---------- regras de caixas (iguais à planilha) ---------- */
+function alocar(o) {
+  const ls = Object.keys(o.lojas), k = Number(o.kgcx) > 0 ? Number(o.kgcx) : 0, C = Math.max(0, Math.floor(Number(o.caixas) || 0)), des = {}, need = {}, cx = {}, fixo = {};
+  let precisa = 0;
+  ls.forEach(l => { const a = (o.aj && o.aj[l]) || {}; des[l] = Math.max(0, (Number(o.lojas[l]) || 0) * (Number(o.kg) > 0 ? Number(o.kg) : 1) + (Number(a.d) || 0)); cx[l] = 0;
+    fixo[l] = !vaz(a.fix) && !isNaN(Number(a.fix));
+    need[l] = fixo[l] ? Math.max(0, Math.floor(Number(a.fix))) : k ? (des[l] > 0 ? Math.max(1, Math.round(des[l] / k)) : 0) : 0; precisa += need[l]; });
+  if (!(o.aj && o.aj._tudo) && k > 0 && C > 0 && precisa <= C) { ls.forEach(l => { cx[l] = need[l]; }); return { cx, desejo: des, precisa, dif: C - precisa, difKg: (C - precisa) * k, modo: 'pedido' }; }
+  let rest = C; const livres = [];
+  ls.slice().sort((a, b) => des[b] - des[a]).forEach(l => { const a = (o.aj && o.aj[l]) || {}; if (fixo[l] || (a.ex && k)) { const g = Math.min(need[l], rest); cx[l] = g; rest -= g; } else livres.push(l); });
+  const soma = livres.reduce((t, l) => t + des[l], 0), LY = Number(o.lay) > 0 ? Math.floor(Number(o.lay)) : 0, ativos = livres.filter(l => des[l] > 0);
+  if (rest > 0 && soma > 0 && LY > 1 && o.camada !== 0 && Math.floor(rest / LY) >= ativos.length) {
+    const nCam = Math.floor(rest / LY), soltas = rest - nCam * LY; let usadas = 0;
+    const fc = ativos.map(l => { const q = nCam * des[l] / soma, f = Math.floor(q); usadas += f; cx[l] = f * LY; return { l, r: q - f }; }); fc.sort((a, b) => b.r - a.r);
+    for (let j = 0; j < nCam - usadas; j++) cx[fc[j % fc.length].l] += LY;
+    ativos.forEach(l => { if (cx[l] === 0) { const mx = ativos.slice().sort((a, b) => cx[b] - cx[a])[0]; if (cx[mx] > LY) { cx[mx] -= LY; cx[l] = LY; } } });
+    if (soltas > 0) cx[fc[0].l] += soltas;
+  } else if (rest > 0 && soma > 0) {
+    let base = 0; const fr = livres.map(l => { const q = rest * des[l] / soma, f = Math.floor(q); base += f; cx[l] = f; return { l, r: q - f }; }); fr.sort((a, b) => b.r - a.r);
+    for (let x = 0; x < rest - base; x++) cx[fr[x % fr.length].l]++;
+  }
+  const ok = k > 0 || ls.every(l => fixo[l]);
+  return { cx, desejo: des, precisa: ok ? precisa : null, dif: ok ? C - precisa : null, difKg: ok && k ? (C - precisa) * k : null, modo: 'tudo' };
+}
+function caixasUnit(i, l) { if (i._descPor && i._descPor[l] !== undefined) return i._descPor[l]; return caixasUnitBase(i, l); }
+function caixasUnitBase(i, l) { const u = Number(i.uncx); if (!(u > 0)) return null; const a = (i.aj && i.aj[l]) || {}; return Math.max(0, Math.ceil((Number(i.lojas[l]) || 0) / u) + Math.round(Number(a.c) || 0)); }
+function calc(i) {
+  const r = { falta: [], cx: null, porLoja: {}, aviso: null };
+  if (i.tipo === 'unidade') {
+    if (!pos(i.uncx)) r.falta.push('un/cx'); if (!pos(i.lay)) r.falta.push('amarração'); if (!pos(i.alt)) r.falta.push('camadas');
+    if (pos(i.uncx)) { let t = 0; const need = {}; ordL(i.lojas).forEach(l => { const c = caixasUnitBase(i, l); need[l] = c; r.porLoja[l] = c; t += c; }); r.cx = t;
+      if (pos(i.desc)) {   // caixas que desceram (indicadas por você): divide entre as lojas como no Peso
+        const a = alocar({ lojas: need, kg: 1, aj: i.aj && i.aj._tudo ? { _tudo: 1 } : {}, kgcx: 1, caixas: i.desc, lay: i.lay }); a.precisa = t; a.dif = Math.floor(i.desc) - t;
+        if (a.dif >= 0 && !(i.aj && i.aj._tudo)) { a.cx = need; a.modo = 'pedido'; }
+        i._descPor = a.cx; r.porLoja = a.cx; r.aviso = a; r.cx = Math.floor(i.desc); } }
+  } else if (i.tipo === 'peso') {
+    const t = i.taraEf || {}, sem = SEM_TARA[i.cod];
+    if (!sem) { if (vaz(t.cx)) r.falta.push('tara da caixa'); if (vaz(t.pcs)) r.falta.push('peças/cx'); if (vaz(t.te)) r.falta.push('tara embalagem'); }
+    if (!pos(i.kgcx)) r.falta.push('kg médio/cx'); if (!pos(i.caixas)) r.falta.push('caixas que desceram'); if (!pos(i.lay)) r.falta.push('amarração'); if (!pos(i.alt)) r.falta.push('camadas');
+    if (pos(i.kgcx) || pos(i.caixas)) { const a = alocar({ lojas: i.lojas, kg: i.kg, aj: i.aj, kgcx: i.kgcx, caixas: i.caixas || 0, lay: i.lay }); r.porLoja = a.cx; r.aviso = a; r.cx = pos(i.caixas) ? Math.floor(i.caixas) : a.precisa; }
+  }
+  if (r.cx != null && pos(i.lay) && pos(i.alt)) { const P = i.lay * i.alt; r.P = P; r.n = Math.floor(r.cx / P); r.rest = r.cx % P; }
+  return r;
+}
+function palTxt(c, lay, alt) { if (c.P == null) return ''; return (c.n ? c.n + (c.n === 1 ? ' pallet de ' : ' pallets de ') + c.P + ' cx' : '') + (c.rest ? (c.n ? ' + ' : '') + '1 com ' + c.rest + ' cx' : '') + (lay ? ' (' + lay + ' × ' + alt + ')' : ''); }
+function palCurto(c) { if (c.P == null) return null; if (!c.cx) return '0'; return (c.n ? c.n + (c.n === 1 ? ' pallet' : ' pallets') : '') + (c.rest ? (c.n ? ' + ' : '') + '1 pallet incompleto' : ''); }
+function unid(i) { return i.tipo === 'peso' ? (pos(i.kg) ? 'pct' : 'kg') : (i.d && i.d.atac ? 'cx' : 'un'); }
+function pesoFixo(i) { return i.tipo === 'unidade' && pos(i.kgcx); }
+function faltaCadastro(i) {
+  const f = [], semL = !pos(i.lay), semA = !pos(i.alt);
+  if (semL && semA) f.push('amarração e altura do pallet'); else if (semL) f.push('amarração'); else if (semA) f.push('altura do pallet');
+  if (i.tipo === 'unidade' && !pesoFixo(i) && !pos(i.uncx)) f.push('itens por caixa (Un/cx)');
+  if (i.tipo === 'peso' && !pos(i.kgcx)) f.push('kg médio da caixa');
+  if (!f.length) return '';
+  const t = f.length === 1 ? f[0] : f.slice(0, -1).join(', ') + ' e ' + f[f.length - 1]; return t.charAt(0).toUpperCase() + t.slice(1);
+}
+/** Divide as caixas da loja entre as pré-transferências do mesmo produto, proporcional ao pedido. */
+function dividirPorPre(i, l, tot) {
+  const out = {}, recs = S.recs.filter(r => r.cod === i.cod && r.dest === l), soma = recs.reduce((t, r) => t + n_(r.qPed), 0); let usado = 0;
+  const fr = recs.map((r, k) => { const q = soma > 0 ? tot * n_(r.qPed) / soma : (k === 0 ? tot : 0), f = Math.floor(q); usado += f; out[r.pre] = f; return { k: r.pre, r: q - f }; });
+  fr.sort((a, b) => b.r - a.r); for (let j = 0; j < tot - usado; j++) out[fr[j % fr.length].k]++;
+  return out;
+}
+/** Caixas previstas por pré-transferência (Peso): com caixas que desceram = divisão da Triagem; sem = pedido ÷ kg/cx. */
+function caixasPrevistas(i) {
+  if (i.tipo !== 'peso' || SEM_TARA[i.cod]) return {};
+  let porLoja = null;
+  if (!vaz(i.caixas)) porLoja = i.calc.aviso ? i.calc.aviso.cx : null;
+  else if (pos(i.kgcx)) { porLoja = {}; Object.keys(i.lojas).forEach(l => { const a = i.aj[l] || {}, des = Math.max(0, i.lojas[l] * (pos(i.kg) ? Number(i.kg) : 1) + (Number(a.d) || 0)), fx = !vaz(a.fix) && !isNaN(Number(a.fix)); porLoja[l] = fx ? Math.max(0, Math.floor(Number(a.fix))) : (des > 0 ? Math.max(1, Math.round(des / i.kgcx)) : 0); }); }
+  if (!porLoja) return {};
+  const out = {}; Object.keys(porLoja).forEach(l => { const p = dividirPorPre(i, l, porLoja[l]); Object.keys(p).forEach(pre => { out[pre + '|' + i.cod] = p[pre]; }); });
+  return out;
+}
+
+/* ---------- pesagem (aba Peso) ---------- */
+/** Linhas da pesagem: uma por pré-transferência de produto de Peso, agrupadas por loja. Valores padrão calculados; o digitado fica em S.peso. */
+function linhasPeso() {
+  const P = itens().filter(i => i.tipo === 'peso'), porLoja = {};
+  P.forEach(i => {
+    const prev = caixasPrevistas(i);
+    S.recs.forEach(r => {
+      if (r.cod !== i.cod || !i.lojas[r.dest]) return;
+      const k = r.pre + '|' + r.cod, sem = !!SEM_TARA[r.cod], tl = (!sem && ((i.porLoja[r.dest] && !vaz(i.porLoja[r.dest].cx)) ? i.porLoja[r.dest] : (taraVazia(i.taraEf) ? null : i.taraEf))) || null;
+      const dg = S.peso[k] || {}, padrao = { I: sem ? '' : (prev[k] === undefined ? '' : prev[k]), J: tl ? tl.cx : '', K: tl && !vaz(tl.pcs) ? tl.pcs : '', L: tl && !vaz(tl.te) ? tl.te / 1000 : '' };
+      const v = k2 => vaz(dg[k2]) ? padrao[k2] : dg[k2];
+      const x = { k, pre: r.pre, orig: r.orig, loja: r.dest, cod: r.cod, gtin: r.gtin, prod: r.prod, ped: n_(r.qPed), sem, H: vaz(dg.H) ? '' : dg.H, I: v('I'), J: v('J'), K: v('K'), L: v('L'), M: vaz(dg.M) ? '' : dg.M, padrao, dg,
+        media: sem ? '' : ((M.medias[cod_(r.cod)] || {}).cheia || '') };
+      x.N = vaz(x.H) ? '' : sem ? n_(x.H) : n_(x.H) - n_(x.I) * (n_(x.J) + n_(x.K) * n_(x.L)) - n_(x.M);
+      x.st = vaz(x.H) ? 'falta' : x.N < 0 ? 'neg' : (n_(x.I) > 0 && pos(x.media) && Math.abs(n_(x.H) - n_(x.M) - n_(x.I) * x.media) * 10 > n_(x.I) * x.media) ? 'fora' : 'ok';
+      (porLoja[r.dest] = porLoja[r.dest] || []).push(x);
+    });
+  });
+  return ordL(porLoja).map(l => ({ loja: l, linhas: porLoja[l] }));
+}
+function calcVals(i) { if (SEM_TARA[i.cod]) return { sem: true, tc: 0, te: 0, pal: 0, tt: 0, liq: i.bruto }; const tc = i.cx * i.pcx, te = i.cx * i.pcs * i.emb, tt = tc + te + i.pal; return { sem: false, tc, te, pal: i.pal, tt, liq: i.bruto - tt }; }
+/** Pesagem preenchida para a memória de cálculo: [{loja, itens:[{pre,cod,gtin,prod,ped,bruto,cx,pcx,pcs,emb,pal}]}]. */
+function pesoPreenchido() {
+  const semPeso = {}, lojas = [];
+  linhasPeso().forEach(g => { const it = []; g.linhas.forEach(x => { if (vaz(x.H)) { semPeso[g.loja] = (semPeso[g.loja] || 0) + 1; return; }
+    it.push({ pre: x.pre, cod: x.cod, gtin: x.gtin, prod: x.prod, ped: x.ped, bruto: n_(x.H), cx: n_(x.I), pcx: n_(x.J), pcs: n_(x.K), emb: n_(x.L), pal: n_(x.M) }); });
+    if (it.length) lojas.push({ loja: g.loja, itens: it }); });
+  return { lojas, semPeso };
+}
+
+/* ---------- painel ---------- */
+function painel() {
+  const T = itens(), nPre = new Set(S.recs.map(r => r.pre)).size, nL = new Set(S.recs.map(r => r.dest)).size, grp = { peso: [], unidade: [], fixo: [], nao_separar: [], vazio: [] };
+  T.forEach(i => { if (i.tipo === 'peso') grp.peso.push(i); else if (i.tipo === 'unidade') (pesoFixo(i) ? grp.fixo : grp.unidade).push(i); else if (i.tipo === 'nao_separar') grp.nao_separar.push(i); else grp.vazio.push(i); });
+  const tot = { cx: 0, cheios: 0, inc: 0 }, resumo = [];
+  [['Peso', 'peso'], ['Unitário', 'unidade'], ['Unitário · peso fixo', 'fixo'], ['Não separar', 'nao_separar'], ['Sem classificar', 'vazio']].forEach(g => {
+    const l = grp[g[1]]; let cx = 0, ch = 0, kg = 0; const temKg = g[1] === 'peso' || g[1] === 'fixo';
+    l.forEach(i => { if (g[1] === 'nao_separar' || g[1] === 'vazio') return; const c = i.calc; if (c.cx == null) { if (g[1] === 'peso') kg += i.total; return; }
+      cx += c.cx; if (c.P) { ch += c.n; if (c.rest) tot.inc++; } if (g[1] === 'peso') kg += i.total; else if (g[1] === 'fixo') kg += c.cx * Number(i.kgcx); });
+    tot.cx += cx; tot.cheios += ch; resumo.push([g[0], l.length, cx, ch, temKg ? kg : '']);
+  });
+  const cls = T.length - grp.vazio.length, LP = linhasPeso(), pTot = LP.reduce((t, g) => t + g.linhas.length, 0), pOk = LP.reduce((t, g) => t + g.linhas.filter(x => !vaz(x.H)).length, 0);
+  const empL = T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), cOk = empL.filter(i => S.emp[i.cod]).length;
+  const passos = [
+    { t: '1. Importou pedidos', ok: S.recs.length > 0, det: S.recs.length ? nPre + ' pré-transferências de ' + nL + ' lojas · ' + T.length + ' produtos' : 'nada importado', ir: 'triagem' },
+    { t: '2. Classificou', ok: T.length > 0 && cls >= T.length, and: cls > 0 && cls < T.length, det: T.length ? cls + ' de ' + T.length + ' produtos (Peso ' + grp.peso.length + ' · Unitário ' + grp.unidade.length + ' · peso fixo ' + grp.fixo.length + ' · Não separar ' + grp.nao_separar.length + ')' : '—', ir: 'triagem' },
+    { t: '3. Empilhador conferiu', ok: empL.length > 0 && cOk >= empL.length, and: cOk > 0 && cOk < empL.length, det: empL.length ? cOk + ' de ' + empL.length + ' produtos conferidos' : '—', ir: 'empilhador' },
+    { t: '4. Separação das lojas', ok: false, and: Object.keys(S.fs).length > 0, det: Object.keys(S.fs).length ? Object.keys(S.fs).length + ' linhas anotadas' : 'anote na tela Separação ou imprima a folha', ir: 'separacao' },
+    { t: '5. Pesou', ok: (pTot > 0 && pOk >= pTot) || (cls > 0 && !grp.peso.length), and: pOk > 0 && pOk < pTot, det: pTot ? pOk + ' de ' + pTot + ' linhas da pesagem' : (grp.peso.length ? '—' : 'sem produtos de peso hoje'), ir: 'peso' },
+    { t: '6. Gerou a memória', ok: !!S.mcTs, det: S.mcTs ? 'gerada em ' + S.mcTs : 'depois que a pesagem estiver completa', ir: 'memoria' }];
+  { const L = new Set(T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso').flatMap(i => Object.keys(i.lojas))), ok = [...L].filter(l => (S.colab || {})[l]).length;
+    passos[3].ok = L.size > 0 && ok >= L.size; passos[3].and = ok > 0 && ok < L.size; passos[3].det = L.size ? ok + ' de ' + L.size + ' lojas com colaborador anotado' : '—'; }
+  const alertas = [];
+  const ult = M.hm.length ? M.hm[M.hm.length - 1][0] : '', visto = {};
+  M.hm.slice().reverse().forEach(r => { if (r[0] === ult && r[11] && !visto[r[1]]) { visto[r[1]] = 1; const v = r[7] !== '' && Number(r[7]) !== 0 ? Number(r[7]) : Number(r[10]); alertas.push(['bad', 'Caixa mudou ' + (v > 0 ? '+' : '') + Math.round(v * 100) + '%', r[1] + ' ' + r[2], 'Conferir com o fornecedor; se for caixa nova, trocar a média (' + ult + ')']); } });
+  LP.forEach(g => g.linhas.forEach(x => { const q = 'Loja ' + x.loja + ' · pré ' + x.pre + ' · ' + x.cod + ' ' + x.prod;
+    if (x.st === 'neg') alertas.push(['bad', 'Peso líquido negativo', q, 'Conferir tara do palete, da caixa e da embalagem']); else if (x.st === 'fora') alertas.push(['warn', 'Peso fora de 10%', q, 'Pesar de novo ou conferir a quantidade de caixas']); }));
+  grp.peso.forEach(i => { if (vaz(i.caixas) || !pos(i.kgcx)) return; const a = alocar({ lojas: i.lojas, kg: i.kg, aj: i.aj, kgcx: i.kgcx, caixas: 0, lay: 0 }); if (a.precisa > Number(i.caixas)) alertas.push(['warn', 'Faltam ' + (a.precisa - Number(i.caixas)) + ' cx', i.cod + ' ' + i.prod, 'Desceram ' + Number(i.caixas) + ' de ' + a.precisa + ' caixas do pedido']); });
+  const pend = []; T.forEach(i => { if (i.tipo !== 'peso' && i.tipo !== 'unidade') return; const f = faltaCadastro(i); if (f) pend.push([i.cod, i.prod, i.tipo === 'peso' ? 'Peso' : pesoFixo(i) ? 'Unitário · peso fixo' : 'Unitário', f]); });
+  return { nPre, nL, nP: T.length, resumo, tot, passos, alertas, pend, grp };
+}
+
+/* ---------- médias de caixa ---------- */
+function propostaMedias() {
+  const P = {}, forn = {};
+  itens().forEach(i => { forn[cod_(i.cod)] = (i.taraEf || {}).forn || ''; });
+  pesoPreenchido().lojas.forEach(L => L.itens.forEach(i => {
+    if (SEM_TARA[i.cod] || !(i.cx > 0) || !(i.bruto > 0)) return;
+    const v = calcVals(i), p = P[cod_(i.cod)] = P[cod_(i.cod)] || { cod: cod_(i.cod), prod: i.prod, cx: 0, bruto: 0, liq: 0, pal: 0, lojas: [] };
+    p.cx += i.cx; p.bruto += i.bruto; p.liq += v.liq; p.pal += i.pal || 0; p.lojas.push({ loja: L.loja, cx: i.cx, bruto: i.bruto, liq: v.liq });
+  }));
+  const lista = Object.values(P).filter(p => p.cx > 0 && p.liq > 0);
+  lista.forEach(p => {
+    const mb = M.medias[p.cod] || {}, b = (M.banco[p.cod] || []).find(x => normForn(x.forn) === normForn(forn[p.cod]) && !vaz(x.kgcx)), mm = M.mem[p.cod];
+    p.forn = forn[p.cod];
+    p.cheiaNova = Math.round((p.bruto - p.pal) / p.cx * 1000) / 1000; p.cheiaAnt = pos(mb.cheia) ? Number(mb.cheia) : '';
+    p.cheia = p.cheiaAnt > 0 ? Math.round((p.cheiaAnt + p.cheiaNova) / 2 * 1000) / 1000 : p.cheiaNova;
+    p.novo = Math.round(p.liq / p.cx * 1000) / 1000; p.ant = b ? Number(b.kgcx) : (mm && pos(mm.kgcx) ? Number(mm.kgcx) : '');
+    p.final = p.ant > 0 ? Math.round((p.ant + p.novo) / 2 * 1000) / 1000 : p.novo;
+    p.varL = p.ant > 0 ? (p.novo - p.ant) / p.ant : ''; p.varC = p.cheiaAnt > 0 ? (p.cheiaNova - p.cheiaAnt) / p.cheiaAnt : '';
+    p.alerta = (p.varL !== '' && Math.abs(p.varL) > HM_LIMITE) || (p.varC !== '' && Math.abs(p.varC) > HM_LIMITE);
+  });
+  return lista;
+}
+function aplicarMedias(lista, trocarAlertas) {
+  const hoje = turnoBR(), real = hojeBR();
+  lista.forEach(p => {
+    if (p.alerta && trocarAlertas) { p.final = p.novo; p.cheia = p.cheiaNova; p.trocou = true; }
+    (M.banco[p.cod] || []).forEach(x => { if (normForn(x.forn) === normForn(p.forn)) { x.kgcx = p.final; x.data = real; } });
+    const mm = M.mem[p.cod] = M.mem[p.cod] || { prod: p.prod, tipo: 'peso', kg: '', kgcx: '', lay: '', alt: '', uncx: '' }; mm.kgcx = p.final;
+    palAtualizar([{ cod: p.cod, prod: p.prod, tipo: 'peso', forn: p.forn, kgcx: p.final }]);
+    M.medias[p.cod] = { prod: p.prod, cheia: p.cheia, final: p.final, cx: p.cx, data: real };
+    M.hm.push([hoje, p.cod, p.prod, p.forn || '', p.cx, p.novo, p.ant > 0 ? p.ant : '', p.varL, p.cheiaNova, p.cheiaAnt > 0 ? p.cheiaAnt : '', p.varC,
+      p.alerta ? 'caixa mudou mais de ' + Math.round(HM_LIMITE * 100) + '%' + (p.trocou ? ' — média trocada pelo valor do dia' : ' — média normal') : '']);
+  });
+  mudou();
+}
+
+/* ---------- novo dia ---------- */
+function arquivarDia() {
+  if (!S.recs.length) return;
+  const T = itens(), LP = linhasPeso(), pT = LP.reduce((t, g) => t + g.linhas.length, 0), pO = LP.reduce((t, g) => t + g.linhas.filter(x => !vaz(x.H)).length, 0);
+  const c = t => T.filter(i => i.tipo === t).length, ped = {};
+  T.forEach(i => { ped[i.cod] = { prod: i.prod, tipo: i.tipo, lojas: i.todas, ns: i.ns, cx: i.calc.cx, porLoja: i.calc.porLoja }; });
+  M.hist.push({ data: new Date().toLocaleString('pt-BR'), turno: turnoBR(), linhas: S.recs.length, produtos: T.length, lojas: new Set(S.recs.map(r => r.dest)).size, uni: c('unidade'), peso: c('peso'), nao: c('nao_separar'), sem: c(''), pesadas: pO + '/' + pT, mc: S.mcTs, ped });
+  if (M.hist.length > 400) M.hist = M.hist.slice(-400);
+}
+function lembrarGtin(recs) { M.gtin = M.gtin || {}; (recs || S.recs).forEach(r => { const g = cod_(r.gtin), c = cod_(r.cod); if (g && c && g !== c) M.gtin[g] = { cod: c, prod: s_(r.prod) }; }); }
+function novoDia() { lembrarGtin(); itens(true).forEach(bancarItem); if (S.recs.length && typeof cpEnviar === 'function') { try { cpEnviar(); } catch (e) { console.error(e); } } arquivarDia(); const r = S.resp; S = diaNovo(); S.resp = r; mudou(); salvarJa(); }
+
+/* ---------- importação ---------- */
+function importarRecs(recs) {
+  const tem = {}; S.recs.forEach(r => { tem[r.pre + '|' + r.cod] = 1; }); let n = 0, dup = 0;
+  recs.forEach(r => { const k = s_(r.pre) + '|' + s_(r.cod); if (tem[k]) { dup++; return; } tem[k] = 1;
+    S.recs.push({ pre: s_(r.pre), orig: s_(r.orig), dest: s_(r.dest), cod: s_(r.cod), gtin: s_(r.gtin), prod: s_(r.prod), qPed: n_(r.qPed) }); n++;
+    const d = dec(s_(r.cod)); if (!d.tipo && M.mem[s_(r.cod)] && M.mem[s_(r.cod)].tipo) { d.tipo = M.mem[s_(r.cod)].tipo; if (d.tipo === 'peso' && !vaz(M.mem[s_(r.cod)].kg)) d.kg = M.mem[s_(r.cod)].kg; } });
+  if (n && !S.turnoFixo) { S.turno = turnoHoje(); S.turnoFixo = true; }
+  lembrarGtin(); mudou(); return { n, dup };
+}
+
+/* ---------- conferência de fornecedor e tara com o banco ---------- */
+function parecido(a, b) {
+  a = normForn(a); b = normForn(b); if (!a || !b) return 0; if (a === b) return 1;
+  if (a.length >= 4 && b.length >= 4 && (a.indexOf(b) >= 0 || b.indexOf(a) >= 0)) return 0.9;
+  const m = a.length, n = b.length, d = []; for (let i = 0; i <= m; i++) { d[i] = [i]; } for (let j = 0; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return 1 - d[m][n] / Math.max(m, n);
+}
+/** Compara o que foi digitado (fornecedor, cx, pç, te) com o Banco de tara. Devolve avisos: {tipo:'ok'|'warn'|'info', txt, acao}. */
+function conferirTara(i, t) {
+  const out = []; if (!t || (!s_(t.forn).trim() && vaz(t.cx) && vaz(t.pcs) && vaz(t.te))) return out;
+  const forns = fornecedores(), nfT = normForn(t.forn), bl = bancoDe(i);
+  let nome = nfT ? forns.find(f => normForn(f) === nfT) : null;
+  if (nfT && !nome) {
+    const best = forns.map(f => ({ f, p: parecido(f, t.forn) })).sort((a, b) => b.p - a.p)[0];
+    if (best && best.p >= 0.7) { out.push({ tipo: 'warn', txt: 'Fornecedor “' + t.forn + '” parecido com “' + best.f + '”, que já está no banco.', acao: { act: 'usarForn', v: best.f, rot: 'Usar “' + best.f + '”' } }); nome = best.f; }
+    else out.push({ tipo: 'info', txt: 'Fornecedor novo: “' + t.forn + '” ainda não está no banco.' });
+  }
+  const dif = (a, b) => vaz(a) || vaz(b) ? false : Math.abs(Number(a) - Number(b)) > 0.0005;
+  const fmtB = b => f2(b.cx) + ' kg · ' + (vaz(b.pcs) ? '?' : b.pcs) + ' pç · ' + (vaz(b.te) ? '?' : b.te) + ' g' + (b.data ? ' (' + b.data + ')' : '');
+  const k = nome ? bl.findIndex(b => normForn(b.forn) === normForn(nome)) : -1;
+  if (k >= 0) {
+    const b = bl[k], d = [];
+    if (dif(t.cx, b.cx)) d.push('caixa ' + f2(t.cx) + ' × ' + f2(b.cx) + ' kg'); if (dif(t.pcs, b.pcs)) d.push('peças ' + t.pcs + ' × ' + b.pcs); if (dif(t.te, b.te)) d.push('embalagem ' + t.te + ' × ' + b.te + ' g');
+    const parecida = d.length && ['cx', 'pcs', 'te'].every(c => vaz(t[c]) || vaz(b[c]) || Math.abs(Number(t[c]) - Number(b[c])) <= Math.max(0.0005, Math.abs(Number(b[c])) * 0.15));
+    if (!d.length) out.push({ tipo: 'ok', txt: 'Confere com o banco: ' + b.forn + ' — ' + fmtB(b) + '.' });
+    else out.push({ tipo: 'warn', txt: (parecida ? 'Parecido, mas diferente do banco' : 'Diferente do banco') + ' (' + b.forn + ' — ' + fmtB(b) + '): ' + d.join(' · ') + '.', acao: { act: 'usarBanco', v: k, rot: 'Usar a do banco' } });
+  } else if (bl.length) {
+    const igual = bl.findIndex(b => !dif(t.cx, b.cx) && !dif(t.pcs, b.pcs) && !dif(t.te, b.te) && !vaz(t.cx) && !vaz(t.pcs) && !vaz(t.te));
+    if (igual >= 0) out.push({ tipo: 'info', txt: 'Estes valores são os mesmos de “' + bl[igual].forn + '” no banco.', acao: { act: 'usarBanco', v: igual, rot: 'Usar “' + bl[igual].forn + '”' } });
+    else out.push({ tipo: 'info', txt: 'Este produto ainda não tem tara deste fornecedor. No banco: ' + bl.slice(0, 2).map(b => b.forn + ' ' + fmtB(b)).join('; ') + '.' });
+  }
+  return out;
+}

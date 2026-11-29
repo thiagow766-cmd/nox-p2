@@ -1,0 +1,102 @@
+/* NOX P2 — Pedido de compra de atacado (PDF por caixa, com as lojas definidas): leitura, conferência e ajuste das caixas por loja. */
+'use strict';
+const CD_LOJA = '960';
+/** É o PDF de pedido de compra de atacado? (e não a pré-transferência do Bluesoft) */
+function ehAtacado(pgs) { const t = pgs.slice(0, 2).map(p => p.map(i => i.s).join(' ')).join(' '); return /Pedido de Compra/i.test(t) && /Embalagem com/i.test(t); }
+const numBR = s => Number(String(s).replace(/\./g, '').replace(',', '.'));
+/** Lê o PDF: pedido, fornecedor e, para cada produto, as caixas por loja (pela posição de cada número embaixo do "LJ xx"). */
+function extrairAtacado(pgs) {
+  const it = []; pgs.forEach((p, pi) => p.forEach(i => { const s = String(i.s || '').trim(); if (s) it.push({ s, x: i.x, y: i.y, w: i.w || 0, p: pi, g: pi * 2000 + (1000 - i.y) }); }));
+  it.sort((a, b) => a.g - b.g || a.x - b.x);
+  const txt = it.map(i => i.s).join(' ');
+  const pedido = ((/Pedido de Compra\s*-\s*N[°º]\s*(\d+)/i.exec(txt) || [])[1]) || ((/Pedido\s+(\d{5,})/.exec(txt) || [])[1]) || '';
+  const iF = it.findIndex(i => /^Fornecedor\s*:?$/i.test(i.s)), forn = iF >= 0 && it[iF + 1] ? it[iF + 1].s.replace(/^:\s*/, '') : ((/Fornecedor\s*:\s*([^:]+?)\s+Endere/i.exec(txt) || [])[1] || '');
+  const emissao = (/Data de emiss[ãa]o:\s*(\d{2}\/\d{2}\/\d{4})/i.exec(txt) || [])[1] || '';
+  const prods = [], probl = [], nomes = {};
+  const cab = it.map((i, k) => /Embalagem com/i.test(i.s) ? k : -1).filter(k => k >= 0);
+  cab.forEach((k0, n) => {
+    const h = it[k0], fimIdx = it.findIndex((i, k) => k > k0 && /^Total:\s*Qtd/i.test(i.s)), lim = n + 1 < cab.length ? cab[n + 1] : it.length, k1 = fimIdx > 0 && fimIdx < lim ? fimIdx : lim;
+    const nome = h.s.split(/\s+-\s+Embalagem com/i)[0].trim(), emb = /Embalagem com\s*([\d.,]+)\s*(\w+)/i.exec(h.s), ref = (/Ref\.?\s*Fornecedor:\s*([^|*]+)/i.exec(h.s) || [])[1], plu = (/GTIN\/PLU[^:]*:\s*(\d+)/i.exec(h.s) || [])[1];
+    const tot = fimIdx > 0 && fimIdx < lim ? numBR((/Qtd\s*([\d.]+,\d+|[\d.]+)/i.exec(it[fimIdx].s) || [])[1]) : null;
+    const bloco = it.slice(k0 + 1, k1), labels = bloco.filter(i => /^LJ\s*\d+/i.test(i.s)).map(i => ({ l: String(Number(/^LJ\s*(\d+)/i.exec(i.s)[1])), cx: i.x + i.w / 2, g: i.g, i }));
+    const g0 = labels.length ? Math.min(...labels.map(l => l.g)) : Infinity, lojas = {};
+    labels.forEach(L => { const resto = L.i.s.replace(/^LJ\s*\d+\s*/i, ''), extra = bloco.filter(i => i.g > L.g && i.g <= L.g + 16 && Math.abs(i.x + i.w / 2 - L.cx) < 22 && !/^\d/.test(i.s) && !/^LJ/i.test(i.s)).map(i => i.s);
+      if (!nomes[L.l]) nomes[L.l] = (resto + ' ' + extra.join(' ')).replace(/\s+/g, ' ').trim(); });
+    bloco.forEach(i => {
+      if (i.g <= g0 || !/^\d{1,3}(\.\d{3})*(,\d+)?$/.test(i.s)) return;
+      const cx = i.x + i.w / 2, acima = labels.filter(L => L.g < i.g && Math.abs(L.cx - cx) < 14).sort((a, b) => b.g - a.g)[0];
+      if (!acima) { probl.push('Número "' + i.s + '" de ' + nome + ' sem loja em cima — confira'); return; }
+      lojas[acima.l] = (lojas[acima.l] || 0) + numBR(i.s);
+    });
+    const soma = Object.values(lojas).reduce((a, b) => a + b, 0);
+    if (tot !== null && Math.abs(soma - tot) > 0.001) probl.push(nome + ': somei ' + nf(soma) + ' cx, o PDF diz ' + nf(tot));
+    prods.push({ prod: nome, emb: emb ? numBR(emb[1].replace('.', ',')) + ' ' + emb[2] : '', ref: ref ? ref.trim() : '', plu: plu || '', totalPdf: tot, pdf: lojas });
+  });
+  return { pedido, forn: forn.trim(), emissao, prods, nomes, problemas: probl, ok: prods.length > 0 && !probl.length };
+}
+/* ---------- guardar no dia ---------- */
+function atacImportar(r, arquivo) {
+  S.atac = S.atac || {}; S.lojasNome = Object.assign(S.lojasNome || {}, r.nomes);
+  const ja = !!S.atac[r.pedido];
+  S.atac[r.pedido] = { pedido: r.pedido, forn: r.forn, emissao: r.emissao, arquivo, cd: false, itens: r.prods.map(p => ({ cod: p.plu || p.ref || ('AT' + r.pedido), prod: p.prod, emb: p.emb, ref: p.ref, plu: p.plu, totalPdf: p.totalPdf, pdf: p.pdf, cx: Object.assign({}, p.pdf), fora: {} })) };
+  atacAplicar(r.pedido); return ja;
+}
+/** Refaz as linhas de pedido do dia a partir do que está na tela de atacado (caixas, lojas marcadas, CD). */
+function atacAplicar(ped) {
+  const A = S.atac[ped]; S.recs = S.recs.filter(r => !(r.atac && r.pre === ped));
+  A.itens.forEach(p => {
+    const d = dec(p.cod); if (!d.tipo) d.tipo = 'unidade'; if (vaz(d.uncx)) d.uncx = 1; d.atac = 1;
+    ordL(p.cx).forEach(l => { const q = n_(p.cx[l]); if (!(q > 0) || p.fora[l]) return;
+      S.recs.push({ pre: ped, orig: 'AT', dest: l, cod: p.cod, gtin: p.plu || '', prod: p.prod, qPed: q, atac: 1 }); });
+  });
+  mudou();
+}
+/* ---------- tela ---------- */
+TELAS.atacado = function () {
+  const L = Object.values(S.atac || {});
+  let h = topo('Pedidos de atacado', 'PDF de pedido de compra que vem por caixa, com as lojas definidas. O app lê as caixas de cada loja; aqui você confere, corrige e escolhe o que separar.',
+    '<div class="bar" style="margin:0"><label class="bt pri" for="atArq">Importar PDF de atacado</label><input type="file" id="atArq" accept="application/pdf" multiple hidden></div>');
+  h += '<p class="hint">O botão "Importar PDFs do Bluesoft" da Triagem também reconhece este PDF sozinho. Os produtos entram na Triagem como <b>Unitário</b> com 1 caixa = 1 do pedido.</p>';
+  if (!L.length) { $('v-atacado').innerHTML = h + semDados('Nenhum pedido de atacado importado hoje.'); return; }
+  L.forEach(A => {
+    h += '<div class="card pad" style="margin-bottom:14px"><div class="dvh" style="justify-content:space-between"><div><h2 style="margin:0">Pedido ' + esc(A.pedido) + '</h2><span class="hint">' + esc(A.forn) + (A.emissao ? ' · emissão ' + esc(A.emissao) : '') + (A.arquivo ? ' · ' + esc(A.arquivo) : '') + '</span></div>' +
+      '<div class="dvh"><button class="bt sm dng" data-at="del" data-p="' + esc(A.pedido) + '">Tirar este pedido do dia</button></div></div>';
+    A.itens.forEach((p, k) => {
+      const ls = [...new Set(Object.keys(p.pdf).concat(Object.keys(p.cx)))].sort((a, b) => Number(a) - Number(b));
+      const somaPdf = Object.values(p.pdf).reduce((a, b) => a + b, 0), somaSep = ls.reduce((t, l) => t + (p.fora[l] ? 0 : n_(p.cx[l])), 0), somaTela = ls.reduce((t, l) => t + n_(p.cx[l]), 0);
+      const okPdf = p.totalPdf == null || Math.abs(somaPdf - p.totalPdf) < 0.001, mud = ls.some(l => n_(p.cx[l]) !== n_(p.pdf[l]));
+      const a = 'data-p="' + esc(A.pedido) + '" data-k="' + k + '"';
+      h += '<h3>' + esc(p.prod) + '</h3><div class="flds"><label class="f">Cód. interno<input class="in" ' + a + ' data-af="cod" value="' + esc(p.cod) + '"></label><span class="hint">Embalagem: ' + esc(p.emb || '—') + (p.ref ? ' · ref. fornecedor ' + esc(p.ref) : '') + (p.plu ? ' · PLU ' + esc(p.plu) : '') + '</span></div>' +
+        '<p>' + (okPdf ? '<span class="st ok">Leitura confere com o total do PDF: ' + nf(somaPdf) + ' cx</span>' : '<span class="st bad">Li ' + nf(somaPdf) + ' cx, o PDF diz ' + nf(p.totalPdf) + ' — confira loja por loja</span>') +
+        (mud ? ' <span class="st w">alterado: ' + nf(somaTela) + ' cx na tela</span>' : '') + ' <b>Vai separar: ' + nf(somaSep) + ' cx</b></p>' +
+        '<div class="tw"><table class="lt"><thead><tr><th>Separar</th><th>Loja</th><th>Nome</th><th class="n">No PDF</th><th>Caixas</th><th></th></tr></thead><tbody>' +
+        ls.map(l => { const fora = !!p.fora[l], dif = n_(p.cx[l]) !== n_(p.pdf[l]), el = esc(l);
+          return '<tr class="' + (dif ? 'mx' : '') + '"' + (fora ? ' style="opacity:.5"' : '') + '><td><input type="checkbox" ' + a + ' data-al="' + el + '" data-af="sel"' + (fora ? '' : ' checked') + ' aria-label="Separar para a loja ' + el + '"></td><td>Loja ' + el + '</td><td>' + esc((S.lojasNome || {})[l] || '') + '</td><td class="n">' + (p.pdf[l] === undefined ? '—' : nf(p.pdf[l])) + '</td>' +
+            '<td><button class="pm" ' + a + ' data-al="' + el + '" data-at="m">−</button> <input class="in" inputmode="numeric" ' + a + ' data-al="' + el + '" data-af="cx" value="' + esc(vaz(p.cx[l]) ? '' : p.cx[l]) + '"> <button class="pm" ' + a + ' data-al="' + el + '" data-at="p">+</button></td><td>' + (dif ? '<button class="ac" ' + a + ' data-al="' + el + '" data-at="volta">Voltar ao PDF (' + nf(p.pdf[l] || 0) + ')</button>' : '') + '</td></tr>'; }).join('') +
+        '</tbody></table></div><div class="flds" style="margin-top:8px"><label class="f">Adicionar loja<input class="in" id="nl_' + esc(A.pedido) + '_' + k + '" inputmode="numeric" placeholder="nº"></label><label class="f">Caixas<input class="in" id="nq_' + esc(A.pedido) + '_' + k + '" inputmode="numeric"></label><button class="bt sm" ' + a + ' data-at="add">Adicionar</button><button class="bt sm" ' + a + ' data-at="tudoPdf">Voltar tudo ao PDF</button></div>';
+    });
+    h += '</div>';
+  });
+  $('v-atacado').innerHTML = h;
+};
+function atacItem(t) { const A = S.atac[t.dataset.p]; return { A, p: A && A.itens[Number(t.dataset.k)] }; }
+$('v-atacado').addEventListener('click', e => {
+  const t = e.target.closest('[data-at]'); if (!t) return; const at = t.dataset.at, { A, p } = atacItem(t);
+  if (at === 'del') { janela('Tirar o pedido ' + A.pedido + ' do dia?', '<p>As caixas deste pedido saem da Triagem e das folhas de hoje.</p>', [['Tirar', 'dng', () => { S.recs = S.recs.filter(r => !(r.atac && r.pre === A.pedido)); delete S.atac[A.pedido]; mudou(); desenhar(); }], ['Cancelar', '', null]]); return; }
+  const l = t.dataset.al;
+  if (at === 'm' || at === 'p') p.cx[l] = Math.max(0, n_(p.cx[l]) + (at === 'p' ? 1 : -1));
+  else if (at === 'volta') p.cx[l] = p.pdf[l] || 0;
+  else if (at === 'tudoPdf') { p.cx = Object.assign({}, p.pdf); p.fora = {}; }
+  else if (at === 'add') { const nl = String(Number($('nl_' + A.pedido + '_' + t.dataset.k).value)), q = numV($('nq_' + A.pedido + '_' + t.dataset.k).value);
+    if (!(Number(nl) > 0) || !(q > 0)) { aviso('Informe o número da loja e as caixas.', 'bad'); return; } p.cx[nl] = (n_(p.cx[nl]) || 0) + q; delete p.fora[nl]; }
+  atacAplicar(A.pedido); desenhar();
+});
+$('v-atacado').addEventListener('change', async e => {
+  const t = e.target;
+  if (t.id === 'atArq') { await importarArquivos([...t.files]); t.value = ''; return; }
+  if (!t.dataset.af || !t.dataset.p) return; const { A, p } = atacItem(t), l = t.dataset.al;
+  if (t.dataset.af === 'cx') { const v = numV(t.value); p.cx[l] = v === '' || v < 0 ? 0 : Math.floor(v); }
+  else if (t.dataset.af === 'sel') { if (t.checked) delete p.fora[l]; else p.fora[l] = 1; }
+  else if (t.dataset.af === 'cod') { const novo = cod_(t.value); if (!novo) { desenhar(); return; } const vel = S.dec[p.cod]; if (vel && !S.dec[novo]) S.dec[novo] = vel; p.cod = novo; }
+  atacAplicar(A.pedido); desenhar();
+});

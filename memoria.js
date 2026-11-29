@@ -1,0 +1,78 @@
+/* NOX P2 — Memória de cálculo (por loja) e Resumo para nota, na tela, em PDF e em Word. */
+'use strict';
+const ROTULOS = ['Peso Bruto', 'Qtd. de Caixas', 'Peso da Caixa', 'Tara das Caixas', 'Qtd. de Peças na Caixa', 'Peso da Embalagem', 'Tara das Embalagens', 'Tara do Palete', 'TARA TOTAL', 'PESO LÍQUIDO'];
+function fatias(l) { const o = []; for (let k = 0; k < l.length; k += MAXCOL) o.push(l.slice(k, k + MAXCOL)); return o; }
+/** Linhas da tabela de cálculo de uma fatia de lotes (texto já formatado). */
+function linhasCalculo(fat, fi) {
+  const lin = [['']].concat(ROTULOS.map(t => [t]));
+  fat.forEach((i, k) => { const v = calcVals(i), sem = v.sem;
+    lin[0].push('Lote ' + (fi * MAXCOL + k + 1)); lin[1].push(f3(i.bruto)); lin[2].push(sem ? '—' : String(i.cx)); lin[3].push(sem ? '—' : f3(i.pcx)); lin[4].push(f3(v.tc));
+    lin[5].push(sem ? '—' : String(i.pcs)); lin[6].push(sem ? '—' : f3(i.emb)); lin[7].push(f3(v.te)); lin[8].push(f3(v.pal)); lin[9].push(f3(v.tt)); lin[10].push(f3(v.liq)); });
+  return lin;
+}
+TELAS.memoria = function () {
+  const D = pesoPreenchido(), sp = Object.keys(D.semPeso);
+  let h = topo('Memória de cálculo', 'Uma memória por loja (padrão antigo: Pedido, Memória de Cálculo do Peso Líquido por lote e Legenda) e o Resumo para emissão de nota.',
+    '<div class="bar" style="margin:0"><button class="bt pri" data-mc="pdf">PDF das memórias (1 loja por página)</button><button class="bt" data-mc="nota">PDF do resumo para nota</button><button class="bt" data-mc="docx">Word (.docx)</button></div>');
+  if (!D.lojas.length) { $('v-memoria').innerHTML = h + semDados(S.recs.length ? 'Nenhum peso bruto digitado ainda. Preencha a <a href="#peso">Pesagem</a> primeiro.' : undefined); return; }
+  if (sp.length) h += '<p class="msg bad">Ainda falta pesar: ' + sp.map(l => 'Loja ' + esc(l) + ' (' + D.semPeso[l] + ')').join(', ') + '. Essas linhas ficam fora da memória.</p>';
+  if (S.mcTs) h += '<p class="hint">Memória marcada como gerada em ' + esc(S.mcTs) + '.</p>';
+  h += '<h2>Resumo para emissão de nota — peso líquido</h2><div class="grid2">' + D.lojas.map(l => { const t = l.itens.reduce((a, i) => a + calcVals(i).liq, 0);
+    return '<div class="tw"><table class="lt"><thead><tr><th colspan="3">Loja destino ' + esc(l.loja) + '</th></tr><tr><th>Nº pré-transf.</th><th>Produto</th><th class="n">Peso líquido</th></tr></thead><tbody>' + l.itens.map(i => '<tr><td>' + esc(i.pre) + '</td><td class="w">' + esc(i.prod) + '</td><td class="n">' + f3(calcVals(i).liq) + '</td></tr>').join('') + '<tr class="tot"><td>Total da loja ' + esc(l.loja) + '</td><td></td><td class="n">' + f3(t) + '</td></tr></tbody></table></div>'; }).join('') + '</div>';
+  D.lojas.forEach(l => {
+    h += '<h2>Memória de cálculo — Loja destino ' + esc(l.loja) + '</h2><div class="tw"><table class="lt"><thead><tr><th>Nº pré-transf.</th><th>Produto</th><th>Cód. interno / GTIN</th><th class="n">Qtde pedida</th></tr></thead><tbody>' + l.itens.map(i => '<tr><td>' + esc(i.pre) + '</td><td class="w">' + esc(i.prod) + '</td><td>' + esc(i.cod + ' / ' + (i.gtin || i.cod)) + '</td><td class="n">' + f2(i.ped) + '</td></tr>').join('') + '</tbody></table></div>';
+    fatias(l.itens).forEach((fat, fi) => { const lin = linhasCalculo(fat, fi);
+      h += '<div class="tw" style="margin-top:10px"><table class="lt"><thead><tr>' + lin[0].map(c => '<th class="n">' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' + lin.slice(1).map((r, k) => '<tr' + (k >= 8 ? ' class="tot"' : '') + '>' + r.map((c, j) => j ? '<td class="n">' + esc(c) + '</td>' : '<td><b>' + esc(c) + '</b></td>').join('') + '</tr>').join('') + '</tbody></table></div>'; });
+    h += '<p class="hint">' + l.itens.map((i, k) => 'Lote ' + (k + 1) + ': ' + esc(i.prod) + ' — Nº pré-transferência ' + esc(i.pre)).join('<br>') + '</p>';
+  });
+  $('v-memoria').innerHTML = h;
+};
+function marcarMemoria() { const d = new Date(); if (typeof cpEnviar === 'function') { try { cpEnviar(); } catch (e) { console.error(e); } } S.mcTs = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); mudou(); }
+$('v-memoria').addEventListener('click', async e => {
+  const b = e.target.closest('[data-mc]'); if (!b) return; const D = pesoPreenchido(); if (!D.lojas.length) { aviso('Nenhum peso bruto digitado.', 'bad'); return; }
+  const dia = stamp().slice(6, 8) + stamp().slice(4, 6) + stamp().slice(0, 4);
+  if (b.dataset.mc === 'pdf') { const doc = pdfMemorias(D.lojas); if (doc && await baixarArquivo('MEMORIA_CALCULO_' + dia + '.pdf', doc.output('arraybuffer'))) { marcarMemoria(); desenhar(); } }
+  else if (b.dataset.mc === 'nota') { const doc = pdfResumoNota(D.lojas); if (doc) await baixarArquivo('RESUMO_PARA_NOTA_' + dia + '.pdf', doc.output('arraybuffer')); }
+  else if (b.dataset.mc === 'docx') { if (!window.JSZip) { aviso('Não consegui carregar o gerador de Word.', 'bad'); return; } const blob = await montarDocx(montarDocxXml(D.lojas, turnoBR())); if (await baixarArquivo('MEMORIA_CALCULO_' + dia + '.docx', blob)) { marcarMemoria(); desenhar(); } }
+});
+/* ---------- Word (.docx) montado em XML, igual à planilha: paisagem, uma loja por página ---------- */
+function xe(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function wRun(t, o) { return '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>' + (o.b ? '<w:b/>' : '') + (o.cor ? '<w:color w:val="' + o.cor + '"/>' : '') + '<w:sz w:val="' + (o.sz || 20) + '"/></w:rPr><w:t xml:space="preserve">' + xe(t) + '</w:t></w:r>'; }
+function wPar(t, o) { o = o || {}; return '<w:p><w:pPr>' + (o.pb ? '<w:pageBreakBefore/>' : '') + '<w:spacing w:before="0" w:after="' + (o.dep === undefined ? 40 : o.dep) + '"/>' + (o.c ? '<w:jc w:val="center"/>' : '') + '</w:pPr>' + (t === '' ? '' : wRun(t, o)) + '</w:p>'; }
+function wCel(t, larg, o) { o = o || {}; return '<w:tc><w:tcPr><w:tcW w:w="' + larg + '" w:type="dxa"/>' + (o.fill ? '<w:shd w:val="clear" w:color="auto" w:fill="' + o.fill + '"/>' : '') + '<w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:spacing w:before="20" w:after="20"/><w:jc w:val="' + (o.esq ? 'left' : 'center') + '"/></w:pPr>' + (t === '' ? '' : wRun(t, o)) + '</w:p></w:tc>'; }
+function wTab(larguras, linhas, est) {
+  const tot = larguras.reduce((a, b) => a + b, 0);
+  let x = '<w:tbl><w:tblPr><w:tblW w:w="' + tot + '" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>' + ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(b => '<w:' + b + ' w:val="single" w:sz="4" w:space="0" w:color="999999"/>').join('') + '</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>' + larguras.map(w => '<w:gridCol w:w="' + w + '"/>').join('') + '</w:tblGrid>';
+  linhas.forEach((row, ri) => { x += '<w:tr><w:trPr><w:cantSplit/></w:trPr>' + row.map((t, ci) => wCel(t, larguras[ci], est(ri, ci))).join('') + '</w:tr>'; });
+  return x + '</w:tbl>';
+}
+function montarDocxXml(lojas, data) {
+  const corpo = [];
+  lojas.forEach((l, li) => {
+    corpo.push(wPar('MEMÓRIA DE CÁLCULO — LOJA DESTINO ' + l.loja, { b: 1, sz: 28, c: 1, pb: li > 0, dep: 20 }));
+    corpo.push(wPar(data + ' · Responsável: ' + S.resp, { sz: 20, c: 1, dep: 60 }));
+    corpo.push(wPar('Pedido', { b: 1, sz: 20, dep: 40 }));
+    const pl = [['N° Pré-transf.', 'Produto', 'Cód. Interno / GTIN', 'Qtde Pedida']].concat(l.itens.map(i => [i.pre, i.prod, i.cod + ' / ' + (i.gtin || i.cod), f2(i.ped).replace(',', '.')]));
+    corpo.push(wTab([1800, 7600, 2800, 1800], pl, (r, c) => ({ sz: 18, b: r === 0, cor: r === 0 ? 'FFFFFF' : '', fill: r === 0 ? '111111' : '', esq: r > 0 && c === 1 })));
+    corpo.push(wPar('', { sz: 12, dep: 60 }));
+    fatias(l.itens).forEach((fat, fi) => {
+      if (fi === 0) corpo.push(wPar('Memória de Cálculo do Peso Líquido', { b: 1, sz: 20, dep: 40 }));
+      const a0 = 2600, cw = Math.min(1800, Math.floor((14000 - a0) / fat.length)), lin = linhasCalculo(fat, fi).map(r => r.map(c => String(c).replace(',', '.')));
+      const larg = [a0]; fat.forEach(() => larg.push(cw));
+      corpo.push(wTab(larg, lin, (r, c) => ({ sz: 16, b: r === 0 || c === 0 || r >= 9, cor: r === 0 ? 'FFFFFF' : '', fill: r === 0 ? '111111' : r >= 9 ? 'D9D9D9' : '', esq: c === 0 })));
+      corpo.push(wPar('', { sz: 12, dep: 60 }));
+    });
+    corpo.push(wPar('Legenda:', { b: 1, sz: 20, dep: 40 }));
+    l.itens.forEach((i, k) => corpo.push(wPar('Lote ' + (k + 1) + ': ' + i.prod + ' — Nº Pré-transferência ' + i.pre, { sz: 16, dep: 20 })));
+  });
+  corpo.push(wPar('', { sz: 12, dep: 0 }));
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + corpo.join('') +
+    '<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr></w:body></w:document>';
+}
+async function montarDocx(xml) {
+  const H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', z = new JSZip();
+  z.file('[Content_Types].xml', H + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+  z.file('_rels/.rels', H + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  z.file('word/document.xml', xml);
+  return z.generateAsync({ type: 'blob' });
+}
