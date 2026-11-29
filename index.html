@@ -37,14 +37,14 @@
     <a href="#exppainel" data-v="exppainel"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg> Painel da expedição</a>
     <a href="#cpedidos" data-v="cpedidos"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7M18 14l3 3-3 3"/></svg> Controle de pedidos</a>
     <a href="#divergencias" data-v="divergencias"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16h.01"/></svg> Divergências <em id="nDiv"></em></a>
-    <a class="off"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg> Inventário <em>em breve</em></a>
+    <a href="#inventario" data-v="inventario"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg> Inventário</a>
     <h4>Cadastros</h4>
     <a href="#cadastros" data-v="cadastros"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg> Banco de tara e paletização</a>
     <a href="#medias" data-v="medias"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg> Médias de caixa</a>
     <a href="#historico" data-v="historico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg> Histórico de dias</a>
   </nav>
   <button class="tog" id="tog" hidden></button>
-  <div class="foot">v0.9.4 · dados só neste PC (backup em Cadastros)<span id="offPronto"></span></div>
+  <div class="foot">v0.9.5 · dados só neste PC (backup em Cadastros)<span id="offPronto"></span></div>
 </aside>
 <main>
   <header class="topbar"><div class="crumb" id="crumb"></div><div class="sp"></div><button class="bt pri" id="bkPede" hidden title="O Chrome pede para liberar a pasta de backup de novo depois de fechar">Liberar pasta de backup</button><span class="net" id="net" hidden title="O app continua funcionando. Os dados ficam salvos neste PC.">Sem internet</span><div class="seg" id="temaSeg"><button data-t="light">Claro</button><button data-t="dark">Escuro</button></div><div class="who"><div class="av">TH</div>Thiago</div></header>
@@ -100,6 +100,7 @@
   <section id="v-expedicao" hidden></section>
   <section id="v-exppainel" hidden></section>
   <section id="v-divergencias" hidden></section>
+  <section id="v-inventario" hidden></section>
   <section id="v-cadastros" hidden></section>
   <section id="v-medias" hidden></section>
   <section id="v-historico" hidden></section>
@@ -130,6 +131,7 @@
 <script src="cpedidos.js"></script>
 <script src="expedicao.js"></script>
 <script src="divergencias.js"></script>
+<script src="inventario.js"></script>
 <script src="backup.js"></script>
 <script src="inicio.js"></script>
 </body>

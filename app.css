@@ -99,6 +99,7 @@ table.lt{width:100%;border-collapse:collapse;font-size:13px}
 .lt tr.falta td{background:var(--y)}.lt tr.neg td{background:var(--badSoft)}.lt tr.fora td{background:var(--warnSoft)}
 .lt tr.tot td{font-weight:600;background:var(--pane2)}
 .lt td.ok{color:var(--ok);font-weight:600}.lt td.bd{color:var(--bad);font-weight:600}
+.lt.inv .in{text-align:left;padding:3px 6px}.lt.inv .in.nm{text-align:right}.lt.inv .in.auto{background:var(--pane2);color:var(--mute);border-style:dashed}.lt.inv td{padding:3px 4px}.lt.inv th{white-space:normal;line-height:1.25;vertical-align:bottom;padding:6px 4px;max-width:90px}
 .lt input[type=checkbox]{width:16px;height:16px;accent-color:var(--acc)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 /* painel do dia */

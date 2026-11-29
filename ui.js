@@ -2,7 +2,7 @@
 'use strict';
 const TELAS = {};            // nome -> função que desenha a tela
 let telaAtual = 'painel';
-const VIEWS = ['painel', 'triagem', 'atacado', 'empilhador', 'separacao', 'peso', 'memoria', 'pallets', 'folhas', 'cpedidos', 'expedicao', 'exppainel', 'divergencias', 'cadastros', 'medias', 'historico'];
+const VIEWS = ['painel', 'triagem', 'atacado', 'empilhador', 'separacao', 'peso', 'memoria', 'pallets', 'folhas', 'cpedidos', 'expedicao', 'exppainel', 'divergencias', 'inventario', 'cadastros', 'medias', 'historico'];
 function rota() {
   let v = (location.hash || '#painel').slice(1); if (VIEWS.indexOf(v) < 0) v = 'painel';
   telaAtual = v;

@@ -1,6 +1,6 @@
 # App unificado NOX P2 — decisões (26/11 a 28/11/2026)
 
-Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triagem → Controle de Pedidos → Divergências → Inventário → Expedição. Em 27/11 o Thiago pulou para a Expedição; Divergências entrou em 28/11; Inventário fica para depois.
+Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triagem → Controle de Pedidos → Divergências → Inventário → Expedição. Em 27/11 o Thiago pulou para a Expedição; Divergências entrou em 28/11; Inventário entrou em 28/11 (v0.9.5).
 
 ## Expedição no app — decisões de 28/11
 - Começa em dezembro/2026. Novembro não entra (fica na planilha).
@@ -71,12 +71,20 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
   - 3D: pallet PBR de madeira (blocos, travessas, tábuas), camadas pares em tom mais escuro, contorno de cada caixa (a amarração aparece de lado), pallet incompleto com a camada de cima pela metade (enche de trás para a frente).
   - Modo Produto: mostra 1 pallet cheio + o incompleto (os outros são iguais) e um quadro com a vista de cima das camadas ímpares e pares. Modo Dia inteiro: todos os pallets.
   - A testar fisicamente com o Thiago: se o desenho bate com a amarração real de cada produto. Se não bater, dá para guardar o arranjo real por produto.
+- v0.9.5 (28/11, Claude Code), Inventário do açougue (portado das abas Inventário, Inventário — resumo e Folha de inventário da planilha de Triagem; "mesma configuração da planilha, vamos ajustando"):
+  - Uma linha por pallet: digita Cód., Fornecedor, Peso bruto, Caixas e Tara do palete. Produto, Tara caixa, Peças/cx e Tara emb (g/peça) vêm dos cadastros/Banco de tara (código + fornecedor; se o produto só tem um fornecedor no banco, ele entra sozinho). Campos automáticos em cinza tracejado; mexido à mão não é trocado; apagar devolve para o automático.
+  - Peso líquido = bruto − caixas × tara caixa − caixas × peças/cx × tara emb ÷ 1000 − tara do palete. Kg líquido/cx = líquido ÷ caixas. Números aceitam "1.068,5".
+  - Enter desce para o próximo pallet; na última linha cria um pallet novo já com o mesmo produto, fornecedor e taras. Botão "Repetir" por linha.
+  - Resumo por código + fornecedor (pallets, caixas, bruto, tara caixas+emb, tara paletes, líquido, kg/cx, falta pesar) e TOTAL.
+  - Folha em branco em PDF (escolhe nº de folhas e linhas; pallets numerados seguidos), PDF do inventário + resumo, planilha .xlsx (abas Inventário e Inventário — resumo), "Trazer da planilha" (lê a aba Inventário). As 3 folhas também aparecem em Folhas e PDFs.
+  - "Guardar e começar outro" → Inventários guardados (abrir, PDF, planilha, excluir).
+  - Conferido com o inventário de 23/11 da planilha: 78 pallets, 2.810 cx, 71.020,8 kg bruto, 2.933,747 kg tara cx+emb, 480 kg paletes, 67.607,053 kg líquido — igual à aba Inventário — resumo.
 - Folhas em PDF: separação, balança, tara, empilhador, empilhador pallets, resumo do dia, pesagem, não separar, memória de cálculo, resumo para nota, PDF do dia; expedição do dia e resumo do período; divergências.
 - Nome da empresa (5M) retirado da memória de cálculo e do Word (pedido do Thiago: nenhuma referência à 5M).
-- Próximos passos: planilhas direto no Google Drive (login Google na versão do GitHub), Inventário.
+- Próximos passos: planilhas direto no Google Drive (login Google na versão do GitHub). Teste da Expedição com novembro (dia 30 no app) antes de dezembro, que é o oficial.
 - Dados do preview não vão sozinhos para o site do GitHub: levar por Cadastros → Backup (.json) e restaurar.
-- Código: repositório thiagow766-cmd/nox-p2 (index.html, app.css, seeds.js, parser.js, core.js, ui.js, triagem.js, atacado.js, operacao.js, memoria.js, cadastros.js, folhas.js, pallet3d.js, cpedidos.js, expedicao.js, divergencias.js, inicio.js, README.md; desde a v0.9.2 também sw.js, backup.js (v0.9.3), amarracao.js (v0.9.4), manifest.webmanifest, icons/ e claude/app_p2_decisoes.md). Ordem dos scripts: seeds, parser, core, ui, triagem, atacado, operacao, memoria, cadastros, folhas, amarracao, pallet3d, cpedidos, expedicao, divergencias, backup, inicio.
-- Dados no navegador (localStorage): noxp2-dia-v2 (S, o turno), noxp2-cad-v2 (M: cadastros, cp, exp, div, gtin…), noxp2-tema. Cópias de backup no IndexedDB "noxp2-backup" (copias, cfg com a pasta escolhida).
+- Código: repositório thiagow766-cmd/nox-p2 (index.html, app.css, seeds.js, parser.js, core.js, ui.js, triagem.js, atacado.js, operacao.js, memoria.js, cadastros.js, folhas.js, pallet3d.js, cpedidos.js, expedicao.js, divergencias.js, inicio.js, README.md; desde a v0.9.2 também sw.js, backup.js (v0.9.3), amarracao.js (v0.9.4), inventario.js (v0.9.5), manifest.webmanifest, icons/ e claude/app_p2_decisoes.md). Ordem dos scripts: seeds, parser, core, ui, triagem, atacado, operacao, memoria, cadastros, folhas, amarracao, pallet3d, cpedidos, expedicao, divergencias, inventario, backup, inicio.
+- Dados no navegador (localStorage): noxp2-dia-v2 (S, o turno), noxp2-cad-v2 (M: cadastros, cp, exp, div, gtin, inv…), noxp2-tema. Cópias de backup no IndexedDB "noxp2-backup" (copias, cfg com a pasta escolhida).
 
 ## Nome e marca (escolhido em 26/11)
 - Nome: **NOX P2** (Nox = noite em latim). Assinatura: "EXPEDIÇÃO NOTURNA · CDP".
