@@ -1,0 +1,154 @@
+/* NOX P2 — backup automático.
+   1) Cópias dentro do navegador (IndexedDB): uma por dia, atualizada a cada 10 min de uso (guarda 30 dias),
+      e uma "antes de…" sempre que algo grande vai mudar (Novo dia, restaurar backup, zerar cadastros).
+   2) Arquivo na pasta escolhida (ex.: Documentos ou OneDrive): NOX-P2_backup_AAAA-MM-DD.json, um por dia,
+      reescrito a cada 10 min. Protege mesmo se os dados do navegador forem apagados.
+   Funciona sem internet e sem instalar nada. */
+'use strict';
+const BK_DB = 'noxp2-backup', BK_INT = 10 * 60 * 1000, BK_DIAS = 30, BK_ANTES = 15;
+let _bkUlt = 0, _bkT = null, bkEstado = { pasta: null, perm: '', ultArq: '', ultCopia: '', erro: '' };
+
+function bkDb() {
+  return new Promise((ok, falha) => {
+    if (!window.indexedDB) { falha(new Error('sem IndexedDB')); return; }
+    const r = indexedDB.open(BK_DB, 1);
+    r.onupgradeneeded = () => { const db = r.result; if (!db.objectStoreNames.contains('copias')) db.createObjectStore('copias', { keyPath: 'id' }); if (!db.objectStoreNames.contains('cfg')) db.createObjectStore('cfg'); };
+    r.onsuccess = () => ok(r.result); r.onerror = () => falha(r.error);
+  });
+}
+async function bkTx(loja, modo, fn) { const db = await bkDb(); return new Promise((ok, falha) => { const tx = db.transaction(loja, modo), st = tx.objectStore(loja); let res; const q = fn(st); if (q) q.onsuccess = () => { res = q.result; }; tx.oncomplete = () => { db.close(); ok(res); }; tx.onerror = () => { db.close(); falha(tx.error); }; }); }
+const bkCfgGet = k => bkTx('cfg', 'readonly', st => st.get(k));
+const bkCfgSet = (k, v) => bkTx('cfg', 'readwrite', st => (v === undefined ? st.delete(k) : st.put(v, k)));
+const bkHoje = () => isoHoje();
+const bkConteudo = () => JSON.stringify({ app: 'NOX P2', versao: 1, em: new Date().toISOString(), dia: S, cad: M });
+
+/** Cópia do dia (sobrescreve a de hoje) e limpeza das antigas. */
+async function bkCopiaDia() {
+  const txt = bkConteudo(), id = 'dia-' + bkHoje();
+  await bkTx('copias', 'readwrite', st => st.put({ id, tipo: 'dia', em: new Date().toISOString(), motivo: 'Cópia automática do dia', tam: txt.length, txt }));
+  bkEstado.ultCopia = new Date().toISOString();
+  const todas = await bkListar();
+  const dias = todas.filter(c => c.tipo === 'dia'), antes = todas.filter(c => c.tipo === 'antes');
+  const apagar = dias.slice(BK_DIAS).concat(antes.slice(BK_ANTES)).map(c => c.id);
+  if (apagar.length) await bkTx('copias', 'readwrite', st => { apagar.forEach(id => st.delete(id)); });
+  return txt;
+}
+/** Cópia antes de uma mudança grande. Chamar ANTES de mexer em S/M. */
+async function copiaAntes(motivo) {
+  try { salvarJa(); const txt = bkConteudo(); await bkTx('copias', 'readwrite', st => st.put({ id: 'antes-' + Date.now(), tipo: 'antes', em: new Date().toISOString(), motivo: 'Antes de: ' + motivo, tam: txt.length, txt })); }
+  catch (e) { console.warn('Cópia antes de ' + motivo + ' falhou:', e); }
+}
+/** Lista sem o conteúdo (mais recente primeiro). */
+async function bkListar() {
+  const L = (await bkTx('copias', 'readonly', st => st.getAll())) || [];
+  return L.map(c => ({ id: c.id, tipo: c.tipo, em: c.em, motivo: c.motivo, tam: c.tam })).sort((a, b) => (a.em < b.em ? 1 : -1));
+}
+const bkPegar = id => bkTx('copias', 'readonly', st => st.get(id));
+
+/* ---------- pasta de backup (File System Access API do Chrome) ---------- */
+const bkPastaSuportada = () => typeof window.showDirectoryPicker === 'function';
+async function bkEscolherPasta() {
+  if (!bkPastaSuportada()) { aviso('Este navegador não deixa escolher pasta. Use o Chrome ou o Edge.', 'bad'); return; }
+  try {
+    const h = await window.showDirectoryPicker({ id: 'noxp2-backup', mode: 'readwrite', startIn: 'documents' });
+    await bkCfgSet('pasta', h); bkEstado.pasta = h; bkEstado.perm = 'granted';
+    await bkGravarArquivo(true); desenhar();
+  } catch (e) { if (e && e.name !== 'AbortError') aviso('Não consegui usar a pasta: ' + e.message, 'bad'); }
+}
+async function bkEsquecerPasta() { await bkCfgSet('pasta', undefined); bkEstado.pasta = null; bkEstado.perm = ''; bkEstado.ultArq = ''; desenhar(); aviso('Pasta de backup desligada.'); }
+/** O Chrome pede de novo a permissão da pasta depois de fechar; só dá para pedir com um clique. */
+async function bkLiberarPasta() {
+  const h = bkEstado.pasta; if (!h) return;
+  try { bkEstado.perm = await h.requestPermission({ mode: 'readwrite' }); } catch (e) { bkEstado.perm = 'denied'; }
+  if (bkEstado.perm === 'granted') await bkGravarArquivo(true);
+  bkAvisoPasta(); desenhar();
+}
+async function bkGravarArquivo(avisar) {
+  const h = bkEstado.pasta; if (!h) return false;
+  try {
+    bkEstado.perm = await h.queryPermission({ mode: 'readwrite' });
+    if (bkEstado.perm !== 'granted') { bkAvisoPasta(); return false; }
+    const nome = 'NOX-P2_backup_' + bkHoje() + '.json', arq = await h.getFileHandle(nome, { create: true }), w = await arq.createWritable();
+    await w.write(bkConteudo()); await w.close();
+    bkEstado.ultArq = new Date().toISOString(); bkEstado.erro = '';
+    if (avisar) aviso('Backup salvo na pasta “' + h.name + '”: ' + nome);
+    return true;
+  } catch (e) { bkEstado.erro = e.message; console.warn('Backup na pasta falhou:', e); return false; }
+}
+/** Faixa na barra de cima quando a pasta precisa ser liberada de novo. */
+function bkAvisoPasta() {
+  const b = $('bkPede'); if (!b) return;
+  b.hidden = !(bkEstado.pasta && bkEstado.perm && bkEstado.perm !== 'granted');
+}
+
+/** Roda depois de cada salvamento: no máximo a cada 10 min (e logo na primeira vez do dia). */
+function bkAgendar() {
+  clearTimeout(_bkT);
+  const falta = Math.max(0, BK_INT - (Date.now() - _bkUlt));
+  _bkT = setTimeout(bkAgora, _bkUlt ? falta : 3000);
+}
+async function bkAgora() {
+  _bkUlt = Date.now();
+  try { await bkCopiaDia(); } catch (e) { bkEstado.erro = e.message; console.warn('Cópia do dia falhou:', e); }
+  await bkGravarArquivo(false);
+  if (telaAtual === 'cadastros' && typeof cadAba !== 'undefined' && cadAba === 'backup') bkDesenharLista();
+}
+
+/* ---------- tela (aba Backup em Cadastros) ---------- */
+const bkQuando = iso => { if (!iso) return '—'; const d = new Date(iso); return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); };
+function bkCartao() {
+  const p = bkEstado.pasta, sup = bkPastaSuportada();
+  let st;
+  if (!sup) st = '<span class="st w">Este navegador não deixa gravar em pasta</span>';
+  else if (!p) st = '<span class="st w">Nenhuma pasta escolhida</span>';
+  else if (bkEstado.perm !== 'granted') st = '<span class="st w">Pasta “' + esc(p.name) + '” precisa ser liberada</span>';
+  else st = '<span class="st ok">Gravando em “' + esc(p.name) + '”</span>' + (bkEstado.ultArq ? ' <span class="hint">último arquivo: ' + bkQuando(bkEstado.ultArq) + '</span>' : '');
+  return '<div class="card pad"><h3>Backup automático</h3>' +
+    '<p class="hint">O app guarda sozinho uma cópia por dia dentro do navegador (últimos ' + BK_DIAS + ' dias) e uma cópia antes de Novo dia, restaurar ou zerar. ' +
+    'Para proteger também contra limpeza do navegador, escolha uma pasta (ex.: Documentos ou OneDrive): o arquivo <b>NOX-P2_backup_AAAA-MM-DD.json</b> é gravado lá a cada 10 minutos de uso.</p>' +
+    '<div class="bar" style="flex-wrap:wrap">' + st + '</div><div class="bar">' +
+    (sup ? '<button class="bt pri" id="bkPasta">' + (p ? 'Trocar pasta' : 'Escolher pasta de backup') + '</button>' : '') +
+    (p && bkEstado.perm !== 'granted' ? '<button class="bt pri" id="bkLiberar">Liberar a pasta</button>' : '') +
+    (p ? '<button class="bt" id="bkAgora">Salvar agora</button><button class="bt" id="bkSemPasta">Desligar pasta</button>' : '<button class="bt" id="bkAgora">Fazer cópia agora</button>') + '</div>' +
+    '<h4 style="margin:14px 0 6px;font-size:13px">Cópias guardadas neste navegador</h4><div id="bkLista"><p class="hint">Carregando…</p></div></div>';
+}
+async function bkDesenharLista() {
+  const el = $('bkLista'); if (!el) return;
+  let L = []; try { L = await bkListar(); } catch (e) { el.innerHTML = '<p class="hint">Não consegui ler as cópias: ' + esc(e.message) + '</p>'; return; }
+  if (!L.length) { el.innerHTML = '<p class="hint">Ainda não há cópias. A primeira é feita alguns segundos depois de qualquer alteração.</p>'; return; }
+  el.innerHTML = '<div class="tw"><table class="lt"><thead><tr><th>Quando</th><th>O quê</th><th class="n">Tamanho</th><th></th></tr></thead><tbody>' +
+    L.map(c => '<tr><td>' + bkQuando(c.em) + '</td><td>' + esc(c.motivo) + '</td><td class="n">' + nf((c.tam || 0) / 1024, 0) + ' KB</td><td style="white-space:nowrap"><button class="ac" data-bkr="' + esc(c.id) + '">Restaurar</button> <button class="ac" data-bkb="' + esc(c.id) + '">Baixar</button></td></tr>').join('') + '</tbody></table></div>';
+}
+async function bkRestaurar(id) {
+  const c = await bkPegar(id); if (!c) { aviso('Cópia não encontrada.', 'bad'); return; }
+  janela('Restaurar a cópia de ' + bkQuando(c.em) + '?', '<p>Substitui o dia e os cadastros deste navegador por essa cópia (' + esc(c.motivo) + ').</p><p class="hint">Antes, o app guarda uma cópia do estado atual — dá para voltar.</p>',
+    [['Restaurar', 'pri', async () => { const j = JSON.parse(c.txt); await copiaAntes('restaurar cópia de ' + bkQuando(c.em)); S = j.dia; M = j.cad; mudou(); desenhar(); aviso('Cópia restaurada.'); }], ['Cancelar', '', null]]);
+}
+
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.id === 'bkPasta') { bkEscolherPasta(); return; }
+  if (t.id === 'bkLiberar' || t.id === 'bkPede') { bkLiberarPasta(); return; }
+  if (t.id === 'bkSemPasta') { bkEsquecerPasta(); return; }
+  if (t.id === 'bkAgora') { salvarJa(); await bkAgora(); aviso(bkEstado.pasta && bkEstado.perm === 'granted' ? 'Backup salvo na pasta e no navegador.' : 'Cópia guardada no navegador.'); desenhar(); return; }
+  if (t.dataset.bkr) { bkRestaurar(t.dataset.bkr); return; }
+  if (t.dataset.bkb) { const c = await bkPegar(t.dataset.bkb); if (c) baixarArquivo('NOX-P2_backup_' + c.em.slice(0, 16).replace(/[:T]/g, '-') + '.json', c.txt); return; }
+});
+
+/* ---------- ligar no app ---------- */
+(function () {
+  // Cada salvamento agenda o backup.
+  const salvarOrig = salvarJa;
+  salvarJa = function () { salvarOrig(); bkAgendar(); };
+  // Cópia antes do Novo dia.
+  if (typeof novoDia === 'function') { const nd = novoDia; novoDia = function () { copiaAntes('Novo dia (' + turnoBR() + ')'); return nd.apply(this, arguments); }; }
+  // Pasta guardada de outra vez.
+  bkCfgGet('pasta').then(async h => {
+    if (!h) return; bkEstado.pasta = h;
+    try { bkEstado.perm = await h.queryPermission({ mode: 'readwrite' }); } catch (e) { bkEstado.perm = 'denied'; }
+    bkAvisoPasta(); if (telaAtual === 'cadastros') desenhar();
+  }).catch(() => {});
+  // Ao fechar ou trocar de janela, tenta gravar o que faltou.
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && Date.now() - _bkUlt > 60 * 1000) bkAgora(); });
+  bkAgendar();
+})();

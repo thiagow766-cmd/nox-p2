@@ -11,8 +11,8 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
 - Trazer para o app os relatórios, gráficos e controle de separação do PAINEL da planilha (ranking, conferências, evolução diária, por loja, semana, mês, ano).
 - "Abrir mês" (a planilha mestre no app): criar dias úteis (seg–sex, com feriados e dias extras), gerar a planilha do mês como cópia para o Drive, resumo do ano.
 - Visual: mais profissional (estilo sistema corporativo, sóbrio), tema claro e escuro com botão. Prévia aprovada em 28/11: https://claude.ai/artifact/FKrCpqeDjYfWfXisYknKBX
-- "Puxar do dia do app" também preencher PESOS com "THIAGO + nº de lotes" da memória de cálculo, como em todos os dias de novembro (pendente de confirmação — hoje não preenche PESOS).
-- Manter todos os alertas da planilha na Expedição (loja sem separador, KG sem PESOS, PESOS sem KG, pesos × lotes, nome fora da equipe, nome sem número, nome repetido no grupo) (pendente de confirmação — novembro deu 94 pendências).
+- "Puxar do dia do app" também preenche PESOS com "THIAGO + nº de lotes" da memória de cálculo, como em todos os dias de novembro (confirmado em 28/11; feito na v0.9.3). O nome é o do conferente automático de PESOS (Equipe e lojas). Só preenche se PESOS estiver vazio ou ainda tiver o valor automático anterior; PESOS digitado à mão não é trocado. CONF. PESO entra sozinho.
+- Manter todos os alertas da planilha na Expedição (loja sem separador, KG sem PESOS, PESOS sem KG, pesos × lotes, nome fora da equipe, nome sem número, nome repetido no grupo) (confirmado em 28/11; os 7 já estão no app — novembro deu 94 pendências).
 
 ## Divergências — regras (vindas do Divergencias.gs v21.2 e das conversas de 23/11 e 28/11)
 - Uma linha por NF × produto. Começa a valer em dezembro/2026.
@@ -24,7 +24,7 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
 - Registrar link do e-mail/foto da reclamação.
 - A loja informa o produto pelo GTIN (código de barras), não pelo código interno (decisão de 28/11).
 - Nos e-mails entre lojas, "Loja 5" é o CD.
-- Campos de lista (tipo, balança, pesou, status) só como opções fixas no app; na conversa de 23/11 o pedido era "tudo digitado à mão, opções só como sugestão" (pendente de confirmação — hoje o app usa botões fixos).
+- Campos de lista (tipo, balança, pesou, status): digitados à mão, opções só como sugestão (confirmado em 28/11; feito na v0.9.3). Campo de texto com lista de sugestões + botões que preenchem o campo. Se o texto for uma das opções (sem ligar para acento, maiúscula ou pontuação), grava na forma padrão ("resolvida procedente" → "Resolvida — procedente"); senão grava como foi digitado. Status vazio = Aberta. Tipos novos aparecem no filtro.
 
 ## Processo de construção
 - Primeiro tudo é testado num artefato (preview); depois passa para o GitHub.
@@ -60,12 +60,16 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
   - Pede ao navegador armazenamento persistente (os dados do localStorage não são apagados quando falta espaço).
   - Testado no Chrome em 127.0.0.1: com o servidor desligado o app abriu, carregou as 5 bibliotecas e a fonte e montou o pedido de exemplo.
   - Para funcionar sem internet, o app precisa ter sido aberto uma vez com internet depois da publicação.
+- v0.9.3 (28/11, Claude Code):
+  - Pendências confirmadas: PESOS no "Puxar do dia do app", alertas da Expedição, campos de lista digitáveis nas Divergências (detalhes nas seções acima).
+  - Backup automático (backup.js), sem internet e sem instalar nada: (1) cópia dentro do navegador (IndexedDB) uma por dia, atualizada a cada 10 min de uso, guarda 30 dias; (2) cópia "Antes de…" em Novo dia, restaurar backup e zerar cadastros (guarda 15); (3) opcional: pasta escolhida em Cadastros → Backup e importação (ex.: Documentos ou OneDrive) recebe NOX-P2_backup_AAAA-MM-DD.json a cada 10 min e ao trocar de janela. O Chrome pede para liberar a pasta de novo depois de fechar: aparece o botão "Liberar pasta de backup" na barra de cima. Lista de cópias com Restaurar e Baixar (restaurar também guarda uma cópia do estado atual antes).
+  - Uso no PC do trabalho: basta abrir o endereço numa aba comum do Chrome (instalar é opcional). Cada PC tem seus próprios dados; para levar de um para o outro, Backup (.json). Não usar aba anônima nem limpar os dados do site.
 - Folhas em PDF: separação, balança, tara, empilhador, empilhador pallets, resumo do dia, pesagem, não separar, memória de cálculo, resumo para nota, PDF do dia; expedição do dia e resumo do período; divergências.
 - Nome da empresa (5M) retirado da memória de cálculo e do Word (pedido do Thiago: nenhuma referência à 5M).
-- Próximos passos: backup automático e planilhas direto no Google Drive (login Google na versão do GitHub), Inventário.
+- Próximos passos: planilhas direto no Google Drive (login Google na versão do GitHub), Inventário.
 - Dados do preview não vão sozinhos para o site do GitHub: levar por Cadastros → Backup (.json) e restaurar.
-- Código: repositório thiagow766-cmd/nox-p2 (index.html, app.css, seeds.js, parser.js, core.js, ui.js, triagem.js, atacado.js, operacao.js, memoria.js, cadastros.js, folhas.js, pallet3d.js, cpedidos.js, expedicao.js, divergencias.js, inicio.js, README.md; desde a v0.9.2 também sw.js, manifest.webmanifest, icons/ e claude/app_p2_decisoes.md). Ordem dos scripts: seeds, parser, core, ui, triagem, atacado, operacao, memoria, cadastros, folhas, pallet3d, cpedidos, expedicao, divergencias, inicio.
-- Dados no navegador (localStorage): noxp2-dia-v2 (S, o turno), noxp2-cad-v2 (M: cadastros, cp, exp, div, gtin…), noxp2-tema.
+- Código: repositório thiagow766-cmd/nox-p2 (index.html, app.css, seeds.js, parser.js, core.js, ui.js, triagem.js, atacado.js, operacao.js, memoria.js, cadastros.js, folhas.js, pallet3d.js, cpedidos.js, expedicao.js, divergencias.js, inicio.js, README.md; desde a v0.9.2 também sw.js, backup.js (v0.9.3), manifest.webmanifest, icons/ e claude/app_p2_decisoes.md). Ordem dos scripts: seeds, parser, core, ui, triagem, atacado, operacao, memoria, cadastros, folhas, pallet3d, cpedidos, expedicao, divergencias, backup, inicio.
+- Dados no navegador (localStorage): noxp2-dia-v2 (S, o turno), noxp2-cad-v2 (M: cadastros, cp, exp, div, gtin…), noxp2-tema. Cópias de backup no IndexedDB "noxp2-backup" (copias, cfg com a pasta escolhida).
 
 ## Nome e marca (escolhido em 26/11)
 - Nome: **NOX P2** (Nox = noite em latim). Assinatura: "EXPEDIÇÃO NOTURNA · CDP".
