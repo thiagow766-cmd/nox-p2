@@ -108,6 +108,9 @@ function syncExpTurno() {
     syncConfPeso(r);
     if (!Object.keys(r).length) delete dia.L[l]; if (!Object.values(a).some(v => v !== '' && v !== undefined)) delete A[l]; });
   if (!Object.keys(A).length) delete dia.auto;
+  // tara dos pallets de peso por loja (conferente / média / pesei) para os relatórios
+  const rt = resumoTaraTurno();
+  if (Object.keys(rt).length) { if (JSON.stringify(dia.tara || {}) !== JSON.stringify(rt)) { dia.tara = rt; n++; } } else if (dia.tara) { delete dia.tara; n++; }
   return n;
 }
 /** Célula ainda ligada à Separação (valor automático). */

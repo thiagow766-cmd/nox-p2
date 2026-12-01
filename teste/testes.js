@@ -47,6 +47,12 @@
     // líquido = 150 − 4 × (1 + 5 × 0,010) = 145,8
     return { ok: perto(a.N, 145.8) && a.st === 'fora' && b.st === 'aceito' && c.st === 'ok', det: 'líquido ' + a.N + ' · ' + a.st + ' → ' + b.st + ' · 100 kg/4 cx → ' + c.st };
   });
+  await caso('Pesagem: tara por pallet (conferente + média azul) soma e entra no resumo da loja', () => {
+    const k = '900001|7702'; S.peso[k] = { H: 200, I: 4, pal: [{ o: 'c', kg: 22 }, { o: 'a', kg: 30 }] }; _cache = null;
+    const x = linhasPeso()[0].linhas[0], rt = resumoTaraTurno()['1'];
+    // líquido = 200 − 4 × 1,05 − 52 = 143,8
+    return { ok: perto(x.M, 52) && perto(x.N, 143.8) && rt.c === 1 && rt.a === 1 && rt.s === 0, det: 'tara ' + x.M + ' · líquido ' + x.N + ' · loja 1: ' + JSON.stringify(rt) };
+  });
 
   /* ---------- Inventário ---------- */
   await caso('Inventário: 1068 kg, 40 cx, tara 0,9, 10 peças × 15 g → 1026 kg líquidos e 25,65 kg/cx', () => { const c = calcInv({ bruto: 1068, cx: 40, taraCx: 0.9, pcs: 10, te: 15, taraPal: 0 }); return { ok: perto(c.liq, 1026) && perto(c.kgcx, 25.65), det: c.liq + ' kg · ' + c.kgcx + ' kg/cx' }; });

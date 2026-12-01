@@ -121,22 +121,27 @@ TELAS.peso = function () {
   const neg = LP.reduce((t, g) => t + g.linhas.filter(x => x.st === 'neg').length, 0), fora = LP.reduce((t, g) => t + g.linhas.filter(x => x.st === 'fora').length, 0), aceitos = LP.reduce((t, g) => t + g.linhas.filter(x => x.st === 'aceito').length, 0);
   let h = topo('Pesagem', 'Digite o peso bruto, as caixas e a tara do palete de cada pré-transferência. Líquido = Bruto − Caixas × (Peso da caixa + Peças × Peso da embalagem) − Tara do palete.',
     '<div class="bar" style="margin:0"><label class="f">Loja<select class="in" id="pesoLoja"><option value="*">Todas</option>' + LP.map(g => '<option value="' + esc(g.loja) + '"' + (pesoLoja === g.loja ? ' selected' : '') + '>Loja ' + esc(g.loja) + '</option>').join('') + '</select></label>' +
-    '<label class="f">&nbsp;<button class="bt' + (pesoSoFalta ? ' pri' : '') + '" id="soFalta">Só o que falta pesar</button></label></div>');
+    '<label class="f">&nbsp;<button class="bt' + (pesoSoFalta ? ' pri' : '') + '" id="soFalta">Só o que falta pesar</button></label>' +
+    '<label class="f" title="Tara usada quando o pallet chega sem a tara do conferente">Média pallet azul (kg)<input class="in" id="mpA" inputmode="decimal" style="width:80px" value="' + nf(mediasPal().a, 1) + '"></label>' +
+    '<label class="f" title="Pallet marrom / PBR (quebrado, mais fino)">Média pallet marrom (kg)<input class="in" id="mpM" inputmode="decimal" style="width:80px" value="' + nf(mediasPal().m, 1) + '"></label></div>');
   if (!tot) { $('v-peso').innerHTML = h + semDados(S.recs.length ? 'Nenhum produto de Peso hoje (ou ainda não classificado).' : undefined); return; }
   h += kpis([[ok + ' de ' + tot, 'linhas pesadas'], [tot - ok, 'faltam pesar', tot - ok > 0], [neg, 'líquido negativo', neg > 0], [fora, 'fora de 10% da média' + (aceitos ? ' · ' + aceitos + ' aceito(s)' : ''), fora > 0],
-    [fkg(LP.reduce((t, g) => t + g.linhas.reduce((a, x) => a + (vaz(x.H) ? 0 : x.N), 0), 0)), 'peso líquido do dia'], [LP.length, 'lojas']]);
-  h += '<p class="hint leg-peso"><span class="lp falta">Falta pesar</span><span class="lp fora">Fora da média (o kg por caixa passou 10% da média da caixa cheia — confira caixas e peso)</span><span class="lp neg">Líquido negativo</span> · Valor em cinza tracejado = veio da Triagem (pode trocar).</p>';
+    [(() => { const RT = resumoTaraTurno(), ls = Object.keys(RT); return ls.filter(l => RT[l].a || RT[l].m).length + ' de ' + ls.length; })(), 'lojas com tara por média'], [fkg(LP.reduce((t, g) => t + g.linhas.reduce((a, x) => a + (vaz(x.H) ? 0 : x.N), 0), 0)), 'peso líquido do dia'], [LP.length, 'lojas']]);
+  h += '<p class="hint leg-peso"><span class="lp falta">Falta pesar</span><span class="lp fora">Fora da média (o kg por caixa passou 10% da média da caixa cheia — confira caixas e peso)</span><span class="lp neg">Líquido negativo</span> · Valor em cinza tracejado = veio da Triagem (pode trocar).<br>Tara palete: <b>•</b> tara do conferente · <b>Az</b> / <b>Mr</b> média do pallet azul / marrom · <b>P</b> pesei eu · clique na tara para marcar os pallets.</p>';
   LP.filter(g => pesoLoja === '*' || g.loja === pesoLoja).forEach(g => {
     const L = g.linhas.filter(x => !pesoSoFalta || vaz(x.H)); if (!L.length) return;
-    const liq = g.linhas.reduce((a, x) => a + (vaz(x.H) ? 0 : x.N), 0);
-    h += '<h2>Loja destino ' + esc(g.loja) + ' <span class="hint">· ' + g.linhas.filter(x => !vaz(x.H)).length + '/' + g.linhas.length + ' pesadas · líquido ' + fkg(liq) + '</span></h2><div class="tw"><table class="lt peso"><thead><tr><th>Nº pré</th><th>Cód.</th><th>Produto</th><th class="n">Pedido</th><th>Peso bruto</th><th>Qtd cxs</th><th>Peso da cx</th><th>Peças/cx</th><th>Peso emb (kg)</th><th>Tara palete</th><th class="n">Peso líquido</th><th>Situação</th><th></th></tr></thead><tbody>' +
+    const liq = g.linhas.reduce((a, x) => a + (vaz(x.H) ? 0 : x.N), 0), rt = resumoTaraTurno()[g.loja];
+    const rtTxt = rt ? ' · pallets: ' + ['c', 'a', 'm', 'p'].filter(o => rt[o]).map(o => rt[o] + ' ' + ORIG_PAL[o].marca).join(' + ') + (rt.s ? (rt.c + rt.a + rt.m + rt.p ? ' + ' : '') + rt.s + ' sem marca' : '') : '';
+    h += '<h2>Loja destino ' + esc(g.loja) + ' <span class="hint">· ' + g.linhas.filter(x => !vaz(x.H)).length + '/' + g.linhas.length + ' pesadas · líquido ' + fkg(liq) + esc(rtTxt) + '</span></h2><div class="tw"><table class="lt peso"><thead><tr><th>Nº pré</th><th>Cód.</th><th>Produto</th><th class="n">Pedido</th><th>Peso bruto</th><th>Qtd cxs</th><th>Peso da cx</th><th>Peças/cx</th><th>Peso emb (kg)</th><th>Tara palete</th><th class="n">Peso líquido</th><th>Situação</th><th></th></tr></thead><tbody>' +
       L.map(x => { const inp = (c, ph) => { const dg = !vaz(x.dg[c]), v = c === 'H' || c === 'M' ? x[c] : (dg ? x.dg[c] : x.padrao[c]); return '<input class="in' + (dg || c === 'H' || c === 'M' ? '' : ' sug') + '" inputmode="decimal" data-pk="' + esc(x.k) + '" data-col="' + c + '" value="' + esc(vaz(v) ? '' : String(v).replace('.', ',')) + '" placeholder="' + (ph || '') + '"' + (x.sem && c !== 'H' ? ' disabled' : '') + '>'; };
-        return '<tr class="' + (x.st === 'falta' ? 'falta' : x.st === 'neg' ? 'neg' : x.st === 'fora' ? 'fora' : x.st === 'aceito' ? 'aceito' : '') + '"><td>' + esc(x.pre) + '</td><td>' + esc(x.cod) + '</td><td class="w">' + esc(x.prod) + (x.sem ? ' <span class="hint">(sem tara)</span>' : '') + '</td><td class="n">' + nf(x.ped) + '</td><td>' + inp('H', 'kg') + '</td><td>' + inp('I') + '</td><td>' + inp('J') + '</td><td>' + inp('K') + '</td><td>' + inp('L') + '</td><td>' + inp('M', '0') + '</td><td class="n ' + (x.st === 'neg' ? 'bd' : '') + '"><b class="big">' + (vaz(x.H) ? '—' : f3(x.N)) + '</b></td><td class="sit">' + sitPeso(x) + '</td><td><button class="ac" data-pns="' + esc(x.cod) + '" data-l="' + esc(g.loja) + '" title="Tira este produto da loja (não separou / não tinha para mandar). Volta pela Separação das lojas.">Não separou</button></td></tr>'; }).join('') + '</tbody></table></div>';
+        return '<tr class="' + (x.st === 'falta' ? 'falta' : x.st === 'neg' ? 'neg' : x.st === 'fora' ? 'fora' : x.st === 'aceito' ? 'aceito' : '') + '"><td>' + esc(x.pre) + '</td><td>' + esc(x.cod) + '</td><td class="w">' + esc(x.prod) + (x.sem ? ' <span class="hint">(sem tara)</span>' : '') + '</td><td class="n">' + nf(x.ped) + '</td><td>' + inp('H', 'kg') + '</td><td>' + inp('I') + '</td><td>' + inp('J') + '</td><td>' + inp('K') + '</td><td>' + inp('L') + '</td><td>' + palCel(x) + '</td><td class="n ' + (x.st === 'neg' ? 'bd' : '') + '"><b class="big">' + (vaz(x.H) ? '—' : f3(x.N)) + '</b></td><td class="sit">' + sitPeso(x) + '</td><td><button class="ac" data-pns="' + esc(x.cod) + '" data-l="' + esc(g.loja) + '" title="Tira este produto da loja (não separou / não tinha para mandar). Volta pela Separação das lojas.">Não separou</button></td></tr>'; }).join('') + '</tbody></table></div>';
   });
   $('v-peso').innerHTML = h;
 };
 $('v-peso').addEventListener('change', e => {
   const t = e.target; if (t.id === 'pesoLoja') { pesoLoja = t.value; desenhar(); return; }
+  if (t.id === 'mpA' || t.id === 'mpM') { const v = numV(t.value); if (!(v > 0)) { aviso('Média do pallet: só número maior que zero.', 'bad'); desenhar(); return; }
+    M.taraPal = Object.assign({}, M.taraPal, { [t.id === 'mpA' ? 'a' : 'm']: v }); salvar(); desenhar(); aviso('Média guardada. Vale para os próximos pallets; os já marcados ficam com o valor de quando foram marcados.'); return; }
   const k = t.dataset.pk; if (!k) return; const col = t.dataset.col, v = numV(t.value), o = S.peso[k] = S.peso[k] || {};
   if (col === 'H' && v !== '' && !(v > 0)) { aviso('Peso bruto: só número maior que zero.', 'bad'); desenhar(); return; }
   if (col === 'I' && v !== '' && (v < 0 || Math.floor(v) !== v)) { aviso('Qtd de caixas: só número inteiro.', 'bad'); desenhar(); return; }
@@ -146,6 +151,56 @@ $('v-peso').addEventListener('change', e => {
   mudou(); const foco = t.closest('tr') && t.closest('td').nextElementSibling ? null : null; desenhar();
   const prox = document.querySelector('[data-pk="' + CSS.escape(k) + '"][data-col="' + ({ H: 'I', I: 'M', M: 'H' }[col] || 'H') + '"]'); if (prox && col !== 'M') prox.focus();
 });
+/** Célula da Tara palete: total e a marca de cada pallet; clique abre os pallets. */
+function palCel(x) {
+  if (x.sem) return '<span class="hint">—</span>';
+  const a = ' data-pal="' + esc(x.k) + '" data-pk="' + esc(x.k) + '" data-col="M" title="Marcar os pallets: tara do conferente, média azul/marrom ou pesei eu"';
+  if (x.pal) return '<button type="button" class="palbt"' + a + '><b>' + nf(n_(x.M), 1) + '</b><small>' + esc(palMarcas(x.pal)) + '</small></button>';
+  if (!vaz(x.M)) return '<button type="button" class="palbt sm"' + a + '><b>' + nf(n_(x.M), 1) + '</b><small>sem marca</small></button>';
+  return '<button type="button" class="palbt vz"' + a + '>+ tara</button>';
+}
+/** Janela dos pallets da pré-transferência k. */
+function editarPal(k) {
+  const x = linhasPeso().flatMap(g => g.linhas).find(y => y.k === k); if (!x) return;
+  const o = S.peso[k] || {}, MP = mediasPal();
+  let lista = (o.pal || []).map(p => ({ o: p.o, kg: p.kg }));
+  if (!lista.length && !vaz(o.M) && n_(o.M) > 0) lista = [{ o: '', kg: n_(o.M) }];
+  const ler = () => { const L = document.querySelectorAll('#palLista [data-i]'); if (L.length) lista = Array.from(L).map(tr => ({ o: tr.querySelector('select').value, kg: numV(tr.querySelector('input').value) })); };
+  const total = () => nf(lista.reduce((a, p) => a + (vaz(p.kg) ? 0 : n_(p.kg)), 0), 1) + ' kg';
+  const linha = (p, i) => '<tr data-i="' + i + '"><td>' + (i + 1) + 'º</td><td><select class="in">' + (p.o ? '' : '<option value="" selected>— escolha a origem —</option>') + Object.keys(ORIG_PAL).map(c => '<option value="' + c + '"' + (p.o === c ? ' selected' : '') + '>' + ORIG_PAL[c].marca + ' · ' + ORIG_PAL[c].nome + '</option>').join('') + '</select></td>' +
+    '<td><input class="in" inputmode="decimal" style="width:90px" value="' + (vaz(p.kg) ? '' : String(p.kg).replace('.', ',')) + '"' + (p.o === 'a' || p.o === 'm' ? ' readonly tabindex="-1"' : '') + ' placeholder="kg"></td><td><button type="button" class="ac" data-tira="' + i + '">Tirar</button></td></tr>';
+  const pintar = foco => {
+    $('mcorpo').innerHTML = '<p><b>' + esc(x.prod) + '</b> · loja ' + esc(x.loja) + ' · pré ' + esc(x.pre) + '</p>' +
+      '<div class="bar" style="margin:0 0 8px"><button type="button" class="bt" data-add="c">+ • Tara do conferente</button><button type="button" class="bt" data-add="a">+ Az média azul (' + nf(MP.a, 0) + ' kg)</button><button type="button" class="bt" data-add="m">+ Mr média marrom (' + nf(MP.m, 0) + ' kg)</button><button type="button" class="bt" data-add="p">+ P pesei eu</button></div>' +
+      (lista.length ? '<table class="lt" id="palLista"><thead><tr><th></th><th>Origem da tara</th><th>Tara (kg)</th><th></th></tr></thead><tbody>' + lista.map(linha).join('') + '</tbody></table>' : '<p class="hint">Nenhum pallet marcado. Use os botões acima (um toque por pallet).</p>') +
+      '<p>Tara do palete (soma): <b id="palTot">' + total() + '</b></p>';
+    if (foco !== undefined) { const tr = document.querySelector('#palLista [data-i="' + foco + '"]'), inp = tr && tr.querySelector('input:not([readonly])'); if (inp) inp.focus(); }
+  };
+  const gravarPal = () => {
+    ler();
+    if (lista.some(p => !p.o)) { aviso('Escolha a origem da tara de todos os pallets.', 'bad'); return false; }
+    if (lista.some(p => !(n_(p.kg) > 0))) { aviso('Digite a tara (kg) de cada pallet do conferente ou pesado por você.', 'bad'); return false; }
+    const d = S.peso[k] = S.peso[k] || {};
+    if (lista.length) { d.pal = lista.map(p => ({ o: p.o, kg: n_(p.kg) })); d.M = somaPal(d.pal); } else { delete d.pal; d.M = ''; }
+    delete d.ok; if (Object.keys(d).every(c => vaz(d[c]))) delete S.peso[k];
+    if (!vaz(d.H) && n_(d.M) > n_(d.H)) aviso('A tara do palete está maior que o peso bruto — confira.', 'bad');
+    mudou(); desenhar();
+  };
+  janela('Pallets da pré-transferência', '', [['Salvar', 'pri', gravarPal], ['Cancelar', '', null]]);
+  pintar();
+  $('mcorpo').addEventListener('click', e => {
+    const a = e.target.closest('[data-add]'), t = e.target.closest('[data-tira]'); if (!a && !t) return;
+    ler();
+    if (a) { const c = a.dataset.add; lista.push({ o: c, kg: c === 'a' ? MP.a : c === 'm' ? MP.m : '' }); pintar(lista.length - 1); }
+    else { lista.splice(Number(t.dataset.tira), 1); pintar(); }
+  });
+  $('mcorpo').addEventListener('change', e => {
+    const sel = e.target.closest('select'); ler();
+    if (sel) { const i = Number(sel.closest('tr').dataset.i), c = sel.value; if (c === 'a' || c === 'm') lista[i].kg = MP[c]; else if (lista[i].kg === MP.a || lista[i].kg === MP.m) lista[i].kg = ''; pintar(i); return; }
+    $('palTot').textContent = total();
+  });
+  $('mcorpo').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); if (gravarPal() !== false) fecharJanela(); } });
+}
 /** Texto da situação da linha da pesagem (o motivo da cor). */
 function sitPeso(x) {
   if (x.st === 'falta') return '<span class="st w">falta pesar</span>';
@@ -157,6 +212,7 @@ function sitPeso(x) {
 }
 $('v-peso').addEventListener('click', e => {
   if (e.target.id === 'soFalta') { pesoSoFalta = !pesoSoFalta; desenhar(); return; }
+  const pb = e.target.closest('[data-pal]'); if (pb) { editarPal(pb.dataset.pal); return; }
   const ok = e.target.closest('[data-pok]');
   if (ok) { const k = ok.dataset.pok, o = S.peso[k] = S.peso[k] || {}; if (ok.dataset.des) delete o.ok; else o.ok = { em: new Date().toISOString(), por: S.resp || 'Thiago' }; mudou(); desenhar(); aviso(ok.dataset.des ? 'Aceitação desfeita: a linha volta a ficar fora da média.' : 'Aceito: esta linha vai fora da média, autorizada por você.'); return; }
   const b = e.target.closest('[data-pns]'); if (!b) return; const cod = b.dataset.pns, l = b.dataset.l, i = itens().find(x => x.cod === cod);

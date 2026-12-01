@@ -266,7 +266,8 @@ function linhasPeso() {
       const k = r.pre + '|' + r.cod, sem = !!SEM_TARA[r.cod], tl = (!sem && ((i.porLoja[r.dest] && !vaz(i.porLoja[r.dest].cx)) ? i.porLoja[r.dest] : (taraVazia(i.taraEf) ? null : i.taraEf))) || null;
       const dg = S.peso[k] || {}, padrao = { I: sem ? '' : (prev[k] === undefined ? '' : prev[k]), J: tl ? tl.cx : '', K: tl && !vaz(tl.pcs) ? tl.pcs : '', L: tl && !vaz(tl.te) ? tl.te / 1000 : '' };
       const v = k2 => vaz(dg[k2]) ? padrao[k2] : dg[k2];
-      const x = { k, pre: r.pre, orig: r.orig, loja: r.dest, cod: r.cod, gtin: r.gtin, prod: r.prod, ped: n_(r.qPed), sem, H: vaz(dg.H) ? '' : dg.H, I: v('I'), J: v('J'), K: v('K'), L: v('L'), M: vaz(dg.M) ? '' : dg.M, padrao, dg,
+      const pal = Array.isArray(dg.pal) && dg.pal.length ? dg.pal : null;
+      const x = { k, pre: r.pre, orig: r.orig, loja: r.dest, cod: r.cod, gtin: r.gtin, prod: r.prod, ped: n_(r.qPed), sem, H: vaz(dg.H) ? '' : dg.H, I: v('I'), J: v('J'), K: v('K'), L: v('L'), M: pal ? somaPal(pal) : vaz(dg.M) ? '' : dg.M, pal, padrao, dg,
         media: sem ? '' : ((M.medias[cod_(r.cod)] || {}).cheia || '') };
       x.N = vaz(x.H) ? '' : sem ? n_(x.H) : n_(x.H) - n_(x.I) * (n_(x.J) + n_(x.K) * n_(x.L)) - n_(x.M);
       x.st = vaz(x.H) ? 'falta' : x.N < 0 ? 'neg' : (n_(x.I) > 0 && pos(x.media) && Math.abs(n_(x.H) - n_(x.M) - n_(x.I) * x.media) * 10 > n_(x.I) * x.media) ? 'fora' : 'ok';
@@ -275,6 +276,20 @@ function linhasPeso() {
     });
   });
   return ordL(porLoja).map(l => ({ loja: l, linhas: porLoja[l] }));
+}
+/* ---------- tara do palete: de onde veio cada pallet ----------
+   c = tara do conferente que recebeu (•) · a = média pallet azul · m = média pallet marrom/PBR (—) · p = pesei eu (P).
+   S.peso[k].pal = [{ o, kg }]; a Tara palete (M) é a soma. O kg da média fica gravado no pallet (mudar a média depois não mexe no que já foi). */
+const ORIG_PAL = { c: { nome: 'Tara do conferente', marca: '•' }, a: { nome: 'Média — pallet azul', marca: 'Az' }, m: { nome: 'Média — pallet marrom', marca: 'Mr' }, p: { nome: 'Pesei eu', marca: 'P' } };
+function mediasPal() { const t = M.taraPal || {}; return { a: pos(t.a) ? n_(t.a) : 30, m: pos(t.m) ? n_(t.m) : 25 }; }
+function somaPal(pal) { return Math.round(pal.reduce((a, p) => a + n_(p.kg), 0) * 1000) / 1000; }
+function palMarcas(pal) { return (pal || []).map(p => ((ORIG_PAL[p.o] || {}).marca || '?') + ' ' + nf(n_(p.kg), n_(p.kg) % 1 ? 1 : 0)).join(' · '); }
+/** Pallets do turno por loja: { loja: { c, a, m, p, s } } (s = lote pesado com tara sem marca de origem). */
+function resumoTaraTurno() {
+  const out = {};
+  linhasPeso().forEach(g => g.linhas.forEach(x => { if (vaz(x.H) || x.sem) return; const o = out[g.loja] = out[g.loja] || { c: 0, a: 0, m: 0, p: 0, s: 0 };
+    if (x.pal) x.pal.forEach(p => { if (o[p.o] !== undefined) o[p.o]++; }); else o.s++; }));
+  return out;
 }
 function calcVals(i) { if (SEM_TARA[i.cod]) return { sem: true, tc: 0, te: 0, pal: 0, tt: 0, liq: i.bruto }; const tc = i.cx * i.pcx, te = i.cx * i.pcs * i.emb, tt = tc + te + i.pal; return { sem: false, tc, te, pal: i.pal, tt, liq: i.bruto - tt }; }
 /** Pesagem preenchida para a memória de cálculo: [{loja, itens:[{pre,cod,gtin,prod,ped,bruto,cx,pcx,pcs,emb,pal}]}]. */
