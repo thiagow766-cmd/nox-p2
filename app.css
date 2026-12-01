@@ -235,3 +235,6 @@ td.quem{white-space:normal}td.quem .ac{padding:2px 6px;font-size:11px;margin:1px
 .palbt.vz{border-style:dashed;color:var(--mute);min-height:30px;justify-content:center}
 .palbt.sm{border-color:var(--warn);background:var(--warnSoft)}.palbt.sm small{color:var(--warn);font-weight:600}
 #palLista select{min-width:230px}
+
+/* Separação: loja com NF com problema (SEFAZ) */
+.nfbox{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:4px 0 8px;padding:8px 10px;border:1px solid var(--warn);background:var(--warnSoft);border-radius:8px}.nfbox .in{width:160px}

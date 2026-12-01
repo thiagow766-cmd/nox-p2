@@ -2,21 +2,37 @@
 'use strict';
 let LOGO_PNG = null;
 (function () { const im = new Image(); im.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 192; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 192, 192); x.drawImage(im, 0, 0); LOGO_PNG = c.toDataURL('image/png'); } catch (e) {} }; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgLogo(true)); })();
-const R = (c, cls) => ({ c, cls });   // linha com estilo: 'pz' (cinza), 'sub' (subtítulo), 'tot' (total)
+const R = (c, cls) => ({ c, cls });
+/** Bloco de uma loja na folha de separação. nfL = { nf, qs } quando é a folha com NF (problema na SEFAZ). */
+function blocoSepLoja(g, k, nfL) {
+  const L = '______________________________________________', qs = (nfL && nfL.qs) || {}, q = (x, padrao) => nfL ? (vaz(qs[x.cod]) ? '' : nf(qs[x.cod])) : padrao;
+  const col7 = nfL ? 'Qtde separada' : 'Separado (estoquista)', sub = t => R([t, '', '', '', '', '', '', '', ''], 'sub');
+  return { pag: k > 0, loja: g.loja, titulo: 'Loja destino ' + g.loja + (nfL ? ' · NF nº ' + (nfL.nf || '____________') : '') + ' · ' + tituloLoja(g),
+    antes: ['Separaram (unidades e atacado): ' + (equipeSep(g.loja, 'u').join(', ') || L)].concat(g.P.length ? ['Separaram o peso: ' + (equipeSep(g.loja, 'p').join(', ') || L)] : []),
+    cols: ['Nº pré-transf.', 'GTIN', 'Produto', 'Pedido', 'Un/cx', 'Caixas', 'Qtde final', col7, 'Conferido (conferente)'], w: [78, 84, 0, 62, 40, 46, 60, 82, 82], num: [3, 4, 5, 6, 7], alto: 22,
+    rows: g.U.map(x => R([x.pre, x.gtin, x.prod, nf(x.ped) + ' un', String(x.un), String(x.cx), x.fin === '' ? '—' : nf(x.fin), q(x, ''), ''], x.rep ? 'pz' : ''))
+      .concat(g.P.length ? [sub('Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)')].concat(g.P.map(x => R([x.pre, x.gtin, x.prod, x.ped, '—', x.cx == null ? '—' : String(x.cx), '—', q(x, '-'), '-'], 'pz'))) : [])
+      .concat(g.A.length ? [sub('Pedido do atacado — separação por caixa')].concat(g.A.map(x => R([x.pre, x.gtin, x.prod, nf(x.cx) + ' cx', '—', String(x.cx), nf(x.cx) + ' cx', q(x, ''), '']))) : []),
+    depois: (g.U.some(x => x.rep) ? ['Linha cinza = produto repetido na loja: apague as pré-transferências no sistema e lance a quantidade final numa só.'] : []).concat(nfL ? ['NF com problema no envio à SEFAZ. Conferido por: ______________________   Assinatura: ______________________'] : []) };
+}
+/** Só os blocos da loja escolhida (quando a folha tem filtro por loja). */
+function blocosDaLoja(blocos, lj) {
+  if (!lj || lj === '*') return blocos;
+  const i0 = blocos.findIndex(b => b.loja === lj); if (i0 < 0) return blocos;
+  let i1 = blocos.findIndex((b, k) => k > i0 && b.loja && b.loja !== lj); if (i1 < 0) i1 = blocos.length;
+  return blocos.slice(i0, i1).map((b, k) => k === 0 ? Object.assign({}, b, { pag: false }) : b);
+}   // linha com estilo: 'pz' (cinza), 'sub' (subtítulo), 'tot' (total)
 /* ---------- montagem de cada folha ---------- */
 const FOLHAS = {
   id: { nome: 'Identificação do turno (anexar ao relatório de separação)', ori: 'p', semFiltro: true, nota: 'Uma folha com o logo, a data do início do turno, o responsável e espaço para quem conferiu. Imprima e prenda no relatório de separação.', fazer() {
     const t = S.turno || turnoHoje();
     return { titulo: 'Identificação do turno', sub: 'Anexar ao relatório de separação', blocos: [{ cols: ['Data do turno (início)', typeof dataLonga === 'function' ? dataLonga(t) : br(t)], w: [180, 0], num: [], fonte: 13, alto: 40,
       rows: [R(['Entrega', br(entrega())]), R(['Responsável da expedição', S.resp || RESP_PADRAO]), R(['Conferido por', '']), R(['Assinatura do conferente', '']), R(['Horário da conferência', '']), R(['Observações', '\n\n\n'])] }] }; } },
-  sep: { nome: 'Folha de separação (por loja)', ori: 'l', nota: 'Uma página por loja. Embaixo: produtos de peso (pedido e caixas a descer) e o pedido do atacado (por caixa).', fazer() {
-    const D = dadosSeparacao().filter(g => g.U.length || g.P.length || g.A.length); return { titulo: 'Folha de separação', blocos: D.map((g, k) => ({ pag: k > 0, loja: g.loja, titulo: 'Loja destino ' + g.loja + ' · ' + tituloLoja(g),
-      antes: ['Separaram (unidades e atacado): ' + (equipeSep(g.loja, 'u').join(', ') || '______________________________________________')].concat(g.P.length ? ['Separaram o peso: ' + (equipeSep(g.loja, 'p').join(', ') || '______________________________________________')] : []),
-      cols: ['Nº pré-transf.', 'GTIN', 'Produto', 'Pedido', 'Un/cx', 'Caixas', 'Qtde final', 'Separação estoquista', 'Conferência conferente'], w: [78, 84, 0, 62, 40, 46, 60, 82, 82], num: [3, 4, 5, 6], alto: 22,
-      rows: g.U.map(x => R([x.pre, x.gtin, x.prod, nf(x.ped) + ' un', String(x.un), String(x.cx), x.fin === '' ? '—' : nf(x.fin), '', ''], x.rep ? 'pz' : ''))
-        .concat(g.P.length ? [R(['Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)', '', '', '', '', '', '', '', ''], 'sub')].concat(g.P.map(x => R([x.pre, x.gtin, x.prod, x.ped, '—', x.cx == null ? '—' : String(x.cx), '—', '', ''], 'pz'))) : [])
-        .concat(g.A.length ? [R(['Pedido do atacado — separação por caixa', '', '', '', '', '', '', '', ''], 'sub')].concat(g.A.map(x => R([x.pre, x.gtin, x.prod, nf(x.cx) + ' cx', '—', String(x.cx), nf(x.cx) + ' cx', '', '']))) : []),
-      depois: g.U.some(x => x.rep) ? ['Linha cinza = produto repetido na loja: apague as pré-transferências no sistema e lance a quantidade final numa só.'] : null })) }; } },
+  sep: { nome: 'Folha de separação (por loja)', ori: 'l', nota: 'Uma página por loja. Embaixo: produtos de peso (pedido e caixas a descer) e o pedido do atacado (por caixa). Separado / Conferido: o estoquista e o conferente marcam à mão (no peso não se preenche).', fazer() {
+    const D = dadosSeparacao().filter(g => g.U.length || g.P.length || g.A.length); return { titulo: 'Folha de separação', blocos: D.map((g, k) => blocoSepLoja(g, k, null)) }; } },
+  nf: { nome: 'Folha de separação com NF (problema na SEFAZ)', ori: 'l', vazio: 'Nenhuma loja marcada. Em Separação das lojas, toque em “NF com problema (SEFAZ)” na loja e digite o número da NF.', nota: 'Só as lojas marcadas em Separação das lojas com “NF com problema (SEFAZ)”: leva o número da NF e a quantidade separada digitada no app.', fazer() {
+    const N = S.nf || {}, D = dadosSeparacao().filter(g => N[g.loja] && (g.U.length || g.P.length || g.A.length));
+    return { titulo: 'Folha de separação com NF', sub: 'NF com problema no envio à SEFAZ', blocos: D.map((g, k) => blocoSepLoja(g, k, N[g.loja])) }; } },
   bal: { nome: 'Folha da balança (todas as lojas)', ori: 'l', semFiltro: true, nota: 'Todas as lojas seguidas; uma loja nunca fica cortada entre duas páginas.', fazer() {
     const P = itens().filter(i => i.tipo === 'peso'), prev = {}; P.forEach(i => Object.assign(prev, caixasPrevistas(i)));
     const porLoja = {}; S.recs.forEach(r => { const i = P.find(x => x.cod === r.cod); if (!i || !i.lojas[r.dest]) return; (porLoja[r.dest] = porLoja[r.dest] || []).push(r); });
@@ -132,7 +148,7 @@ TELAS.folhas = function () {
   if (lojas.length) { const v = $('fLoja').value; $('fLoja').innerHTML = '<option value="*">Todas</option>' + lojas.map(l => '<option value="' + esc(l) + '"' + (l === v ? ' selected' : '') + '>Loja ' + esc(l) + '</option>').join(''); $('fLoja').value = v && lojas.indexOf(v) >= 0 ? v : '*'; }
   const lj = lojas.length ? $('fLoja').value : '*', vazio = !F || !F.blocos.length || F.blocos.every(b => !b.rows.length);
   let blocos = F ? F.blocos : [];
-  if (lojas.length && lj !== '*') { const i0 = blocos.findIndex(b => b.loja === lj); let i1 = blocos.findIndex((b, k) => k > i0 && b.loja && b.loja !== lj); if (i1 < 0) i1 = blocos.length; blocos = blocos.slice(i0, i1); }
+  if (lojas.length) blocos = blocosDaLoja(blocos, lj);
   // Prévia = o próprio PDF, página por página (mostra onde cada página quebra; nenhuma loja é cortada entre páginas).
   if (!vazio && window.jspdf && window.pdfjsLib) { $('sheet').className = 'sheet pdfprev'; $('sheet').style.zoom = 1; previaPdf(Object.assign({}, F, { blocos }), $('fOri').value); return; }
   $('sheet').className = 'sheet' + ($('fOri').value === 'l' ? ' l' : '') + (vazio ? ' vazia' : '');
@@ -186,10 +202,12 @@ $('fLoja').addEventListener('change', desenhar);
 $('fOri').addEventListener('change', () => { try { localStorage.setItem('noxp2-ori-' + $('fTipo').value, $('fOri').value); } catch (e) {} desenhar(); });
 function nomeArq(base) { return base + '_' + stamp() + '.pdf'; }
 $('baixar').addEventListener('click', async () => {
-  const k = $('fTipo').value, F = FOLHAS[k].fazer(); if (!F.blocos.length || F.blocos.every(b => !b.rows.length)) { aviso('Nada para gerar ainda.', 'bad'); return; }
+  const k = $('fTipo').value, F0 = FOLHAS[k].fazer(); if (!F0.blocos.length || F0.blocos.every(b => !b.rows.length)) { aviso('Nada para gerar ainda.', 'bad'); return; }
+  // loja escolhida em "Loja na tela": o PDF sai só com ela
+  const lj = !FOLHAS[k].semFiltro && !$('fLojaL').hidden ? $('fLoja').value : '*', F = Object.assign({}, F0, { blocos: blocosDaLoja(F0.blocos, lj) });
   const doc = gerarPdf([F], $('fOri').value); if (!doc) return;
-  const nomes = { id: 'IDENTIFICACAO_TURNO_' + (S.turno || '').split('-').reverse().join('-'), sep: 'FOLHA_DE_SEPARACAO', bal: 'FOLHA_DA_BALANCA', tara: 'FOLHA_DE_TARA', emp: 'EMPILHADOR', ep: 'EMPILHADOR_PALLETS', res: 'RESUMO_DO_DIA', peso: 'PESAGEM', nao: 'NAO_SEPARAR', mc: 'MEMORIA_CALCULO', rn: 'RESUMO_PARA_NOTA' };
-  if (await baixarArquivo(nomeArq(nomes[k] + ($('fOri').value === 'l' && FOLHAS[k].ori !== 'l' ? '_paisagem' : $('fOri').value === 'p' && FOLHAS[k].ori !== 'p' ? '_retrato' : '')), doc.output('arraybuffer')) && k === 'mc') { marcarMemoria(); }
+  const nomes = { nf: 'FOLHA_SEPARACAO_COM_NF', id: 'IDENTIFICACAO_TURNO_' + (S.turno || '').split('-').reverse().join('-'), sep: 'FOLHA_DE_SEPARACAO', bal: 'FOLHA_DA_BALANCA', tara: 'FOLHA_DE_TARA', emp: 'EMPILHADOR', ep: 'EMPILHADOR_PALLETS', res: 'RESUMO_DO_DIA', peso: 'PESAGEM', nao: 'NAO_SEPARAR', mc: 'MEMORIA_CALCULO', rn: 'RESUMO_PARA_NOTA' };
+  if (await baixarArquivo(nomeArq(nomes[k] + (lj !== '*' ? '_LOJA_' + lj : '') + ($('fOri').value === 'l' && FOLHAS[k].ori !== 'l' ? '_paisagem' : $('fOri').value === 'p' && FOLHAS[k].ori !== 'p' ? '_retrato' : '')), doc.output('arraybuffer')) && k === 'mc') { marcarMemoria(); }
 });
 $('baixarId').addEventListener('click', async () => { const doc = gerarPdf([FOLHAS.id.fazer()], 'p'); if (doc) await baixarArquivo(nomeArq('IDENTIFICACAO_TURNO_' + (S.turno || '').split('-').reverse().join('-')), doc.output('arraybuffer')); });
 $('baixarDia').addEventListener('click', async () => {

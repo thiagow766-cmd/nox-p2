@@ -19,7 +19,10 @@ if (window.claude && claude.use) claude.use('downloads').then(x => { DL = x; }).
    GitHub Pages (ou localhost); no preview do artefato é ignorado. */
 (function () {
   const net = $('net'), pronto = $('offPronto');
-  const marcarRede = () => { net.hidden = navigator.onLine; };
+  const marcarRede = ev => { net.hidden = navigator.onLine;
+    if (!ev) { if (!navigator.onLine) setTimeout(() => aviso('Sem internet. O app continua funcionando e os dados ficam salvos neste PC; o envio ao Drive espera a internet voltar.', 'bad'), 800); return; }
+    if (ev.type === 'offline') aviso('Sem internet. O app continua funcionando e os dados ficam salvos neste PC; o envio ao Drive espera a internet voltar.', 'bad');
+    else aviso('Internet de volta.'); };
   window.addEventListener('online', marcarRede); window.addEventListener('offline', marcarRede); marcarRede();
   if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol) || window.claude || window.NOX_NS) return;
   navigator.serviceWorker.register('sw.js').then(reg => {
