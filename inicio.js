@@ -5,7 +5,10 @@ let temaIni = 'light'; try { temaIni = localStorage.getItem('noxp2-tema') || 'li
 (function () { const app = document.querySelector('.app'); let mini = false; try { mini = localStorage.getItem('noxp2-menu') === 'mini'; } catch (e) {} app.classList.toggle('mini', mini);
   $('menuTog').addEventListener('click', () => { mini = !app.classList.contains('mini'); app.classList.toggle('mini', mini); try { localStorage.setItem('noxp2-menu', mini ? 'mini' : ''); } catch (e) {} window.dispatchEvent(new Event('resize')); }); })();
 // os dados vêm do banco do navegador (assíncrono): a tela só é desenhada depois
-window.NOX_PRONTO = carregar().then(() => { if (M.resp && (!S.resp || S.resp === 'Thiago')) S.resp = M.resp;
+window.NOX_PRONTO = carregar().then(() => {
+  // responsável: o nome curto antigo vira o nome completo
+  if (!M.resp || /^thiago$/i.test(M.resp.trim())) M.resp = RESP_PADRAO; if (!S.resp || /^thiago$/i.test(S.resp.trim())) S.resp = M.resp;
+  if (M.inv && M.inv.atual && /^thiago$/i.test(s_(M.inv.atual.resp).trim())) M.inv.atual.resp = RESP_PADRAO;
   // a Expedição do dia do turno se refaz pela Separação/Pesagem (só preenche o que está vazio ou ainda automático)
   try { if (typeof syncExpTurno === 'function' && syncExpTurno()) salvar(); } catch (e) { console.warn('Ligação Expedição ao abrir:', e); }
   rota(); })

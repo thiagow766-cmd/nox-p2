@@ -176,7 +176,7 @@ $('v-triagem').addEventListener('change', e => {
 $('v-triagem').addEventListener('toggle', e => { const d = e.target.closest && e.target.closest('[data-div]'); if (d) abertoDiv[d.dataset.div] = d.open; }, true);
 $('v-triagem').addEventListener('input', e => { if (e.target.id !== 'busca') return; busca = e.target.value.trim().toLowerCase(); const p = e.target.selectionStart; desenhar(); const b = $('busca'); b.focus(); try { b.setSelectionRange(p, p); } catch (x) {} });
 $('turno').addEventListener('change', e => { if (e.target.value) { S.turno = e.target.value; S.turnoFixo = true; mudou(); desenhar(); } });
-$('resp').addEventListener('change', e => { S.resp = e.target.value.trim() || 'Thiago'; M.resp = S.resp; mudou(); desenhar(); });
+$('resp').addEventListener('change', e => { S.resp = e.target.value.trim() || RESP_PADRAO; M.resp = S.resp; mudou(); desenhar(); });
 function msgT(t, c) { $('msg').className = 'msg ' + (c || ''); $('msg').textContent = t; }
 $('exemplo').addEventListener('click', () => {
   const r = () => {

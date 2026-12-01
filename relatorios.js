@@ -132,7 +132,7 @@ function textoRel(k, per, ant) {
     if (c.atendUn !== null) L.push('• Unidades/caixas: ' + nf(c.atendUn, 1) + '% atendido'); if (c.atendKg !== null) L.push('• Peso: ' + nf(c.envKg, 0) + ' kg enviados de ' + nf(c.pedKg, 0) + ' kg pedidos');
     L.push('• Não enviados: ' + c.naoEnv + ' · Parciais: ' + c.parciais + ' · Fora do padrão: ' + c.fora); L.push('');
   }
-  L.push('Atenciosamente,', M.resp || 'Thiago');
+  L.push('Atenciosamente,', M.resp || RESP_PADRAO);
   return L.join('\n');
 }
 
@@ -178,7 +178,7 @@ function folhaRel(k, per, ant) {
     } }
   if (relSec.cp && D.cp.linhas) { const c = D.cp;
     bl.push({ titulo: 'Atendimento dos pedidos', cols: ['Indicador', 'Valor'], w: [0, 160], num: [1], fonte: 10, rows: [R(['Linhas de pedido (loja × produto)', nf(c.linhas, 0)])].concat(c.atendUn !== null ? [R(['Atendimento em unidades/caixas', nf(c.atendUn, 1) + '%'])] : [], c.pedKg ? [R(['Peso enviado / pedido', nf(c.envKg, 0) + ' / ' + nf(c.pedKg, 0) + ' kg'])] : [], [R(['Não enviados', String(c.naoEnv)]), R(['Parciais', String(c.parciais)]), R(['Fora do padrão', String(c.fora)])]) }); }
-  if (bl.length) bl[bl.length - 1].depois = (bl[bl.length - 1].depois || []).concat(['', 'Atenciosamente,', M.resp || 'Thiago']);
+  if (bl.length) bl[bl.length - 1].depois = (bl[bl.length - 1].depois || []).concat(['', 'Atenciosamente,', M.resp || RESP_PADRAO]);
   return { titulo: tituloRel(k, per), sub: 'Expedição noturna · CDP · ' + br(D.I[0]) + (D.I[1] !== D.I[0] ? ' a ' + br(D.I[1]) : ''), blocos: bl };
 }
 function planilhaRel(k, per) {
@@ -250,7 +250,7 @@ function relatorioPdf(k, per, ant) {
   doc.setFontSize(18); doc.text(tituloRel(k, per), ML, 52);
   doc.setFont('helvetica', 'normal'); doc.setFontSize(10); cor([201, 210, 227]);
   doc.text('Período: ' + br(D.I[0]) + (D.I[1] !== D.I[0] ? ' a ' + br(D.I[1]) : '') + (ant ? '   ·   comparado com ' + ant.nome.trim().replace(/^Semana de /, 'a semana de ') : '') + '   ·   ' + per.datas.length + ' dia(s) com expedição', ML, 72);
-  doc.text('Responsável: ' + (M.resp || 'Thiago'), PW - MR, 26, { align: 'right' });
+  doc.text('Responsável: ' + (M.resp || RESP_PADRAO), PW - MR, 26, { align: 'right' });
   let y = 108;
   // quadros de números
   const kp = [['Itens expedidos', nf(T.itens, 0), B ? [T.itens, B.T.itens] : null], ['Peso expedido', nf(T.kg / 1000, 2) + ' t', B ? [T.kg, B.T.kg] : null], ['Lojas separadas', nf(T.lojas, 0), B ? [T.lojas, B.T.lojas] : null], ['Conferências', nf(T.totConf, 0), B ? [T.totConf, B.T.totConf] : null]];

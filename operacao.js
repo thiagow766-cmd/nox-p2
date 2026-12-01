@@ -214,7 +214,7 @@ $('v-peso').addEventListener('click', e => {
   if (e.target.id === 'soFalta') { pesoSoFalta = !pesoSoFalta; desenhar(); return; }
   const pb = e.target.closest('[data-pal]'); if (pb) { editarPal(pb.dataset.pal); return; }
   const ok = e.target.closest('[data-pok]');
-  if (ok) { const k = ok.dataset.pok, o = S.peso[k] = S.peso[k] || {}; if (ok.dataset.des) delete o.ok; else o.ok = { em: new Date().toISOString(), por: S.resp || 'Thiago' }; mudou(); desenhar(); aviso(ok.dataset.des ? 'Aceitação desfeita: a linha volta a ficar fora da média.' : 'Aceito: esta linha vai fora da média, autorizada por você.'); return; }
+  if (ok) { const k = ok.dataset.pok, o = S.peso[k] = S.peso[k] || {}; if (ok.dataset.des) delete o.ok; else o.ok = { em: new Date().toISOString(), por: S.resp || RESP_PADRAO }; mudou(); desenhar(); aviso(ok.dataset.des ? 'Aceitação desfeita: a linha volta a ficar fora da média.' : 'Aceito: esta linha vai fora da média, autorizada por você.'); return; }
   const b = e.target.closest('[data-pns]'); if (!b) return; const cod = b.dataset.pns, l = b.dataset.l, i = itens().find(x => x.cod === cod);
   janela('Não separou para a loja ' + esc(l) + '?', '<p><b>' + esc(i ? i.prod : cod) + '</b> sai da loja ' + esc(l) + ' (pesagem, memória de cálculo, separação e folhas acompanham). Use quando não deu para separar ou não tinha para mandar.</p><p class="hint">Para voltar: Separação das lojas → “Não separados nesta loja” → Voltar a separar.</p>',
     [['Tirar da loja', 'dng', () => { const d = dec(cod); if (d.ns.indexOf(l) < 0) d.ns.push(l); marcarQuem('ns|' + cod + '|' + l, true); mudou(); desenhar(); aviso((i ? i.prod : cod) + ' tirado da loja ' + l + '.'); }], ['Cancelar', '', null]]);

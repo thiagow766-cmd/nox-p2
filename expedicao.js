@@ -219,7 +219,7 @@ function comunicadoMes(per) {
     'Ao longo de ' + per.datas.length + ' dias de operação, foram expedidos ' + nf(T.itens, 0) + ' itens, totalizando ' + nf(T.kg / 1000, 2) + ' toneladas, com ' + nf(T.lojas, 0) + ' separações de lojas e ' + nf(T.totConf, 0) + ' conferências registradas.\n\n' +
     (dest.length ? 'Registro os destaques do mês:\n' + dest.map(x => '• ' + x.charAt(0).toUpperCase() + x.slice(1) + ';').join('\n').replace(/;$/, '.') + '\n\n' : '') +
     'Agradeço a cada integrante da equipe' + (A.C.filter(c => c.itens || c.totConf).length ? ' (' + lista(A.C.filter(c => c.itens || c.totConf).map(c => tc(c.nome))) + ')' : '') + ' pelo empenho e pela dedicação demonstrados durante o mês. Os resultados alcançados refletem o comprometimento de todos com a qualidade e a agilidade da operação.\n\n' +
-    'Conto com a colaboração de todos para mantermos esse desempenho no próximo período.\n\nAtenciosamente,\nThiago';
+    'Conto com a colaboração de todos para mantermos esse desempenho no próximo período.\n\nAtenciosamente,\n' + (M.resp || RESP_PADRAO);
 }
 function planilhaExp(sel) {
   const wb = XLSX.utils.book_new(), ds = sel || datasExp();

@@ -11,7 +11,7 @@ let invAba = 'lanc';
 function invM() {
   if (!M.inv) M.inv = {};
   const I = M.inv;
-  if (!I.atual) I.atual = { data: isoHoje(), resp: M.resp || 'Thiago', linhas: [] };
+  if (!I.atual) I.atual = { data: isoHoje(), resp: M.resp || RESP_PADRAO, linhas: [] };
   if (!I.hist) I.hist = [];
   return I;
 }

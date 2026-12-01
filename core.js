@@ -29,11 +29,12 @@ let S = null;   // o dia: pedidos, triagem, pesagem, conferências
 let M = null;   // cadastros que ficam: memória de produtos, banco de tara, paletização, médias, histórico
 /** Data do turno pela hora daqui (não UTC): antes das 6 h ainda é o turno da noite anterior. */
 function turnoHoje() { const d = new Date(); if (d.getHours() < 6) d.setDate(d.getDate() - 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-function diaNovo() { return { turno: turnoHoje(), turnoFixo: false, resp: (S && S.resp) || 'Thiago', recs: [], dec: {}, peso: {}, emp: {}, fs: {}, mcTs: '' }; }
+const RESP_PADRAO = 'Thiago Wesle';   // responsável da expedição em todas as folhas e relatórios
+function diaNovo() { return { turno: turnoHoje(), turnoFixo: false, resp: (S && S.resp) || RESP_PADRAO, recs: [], dec: {}, peso: {}, emp: {}, fs: {}, mcTs: '' }; }
 function cadNovo() {
   const banco = {};
   (window.SEMENTE_TARA || []).forEach(r => { const c = cod_(r[0]); (banco[c] = banco[c] || []).push({ prod: r[1], forn: r[2], cx: r[3] === null ? '' : r[3], pcs: r[4] === null ? '' : r[4], te: r[5] === null ? '' : r[5], data: r[6], lay: '', alt: '', kgcx: '' }); });
-  return { mem: {}, banco: banco, pal: {}, medias: {}, hm: [], hist: [], resp: 'Thiago' };
+  return { mem: {}, banco: banco, pal: {}, medias: {}, hm: [], hist: [], resp: RESP_PADRAO };
 }
 /* ---------- onde os dados ficam: IndexedDB (centenas de MB), com o localStorage (≈5 MB) só como reserva ---------- */
 let ARMAZ = 'ls';   // 'idb' quando o IndexedDB funciona
@@ -294,7 +295,7 @@ function resumoTaraTurno() {
 /* ---------- quem tirou / não separou (vai para a Expedição e os relatórios) ----------
    S.quem[chave] = { por, em } no momento da decisão. Chaves: 'tipo|cod' (Não separar hoje), 'ns|cod|loja' (não separou para a loja),
    'af|pedido|k|loja' (atacado: loja desmarcada). S.excl = pedidos de atacado tirados do dia. Futuro login: trocar quemAgora(). */
-function quemAgora() { return (S && S.resp) || (M && M.resp) || 'Thiago'; }
+function quemAgora() { return (S && S.resp) || (M && M.resp) || RESP_PADRAO; }
 function marcarQuem(chave, liga) { S.quem = S.quem || {}; if (liga) S.quem[chave] = { por: quemAgora(), em: new Date().toISOString() }; else delete S.quem[chave]; }
 /** Tudo o que foi pedido e não vai: [{ loja, cod, prod, q, motivo, por, em }] por loja e produto. */
 function naoSeparadosTurno() {
