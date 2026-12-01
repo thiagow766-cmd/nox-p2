@@ -94,6 +94,14 @@
     gravarCel('2026-11-30', '1', 'sep', 'JORGE 2'); S.colab = { '1': 'KELVIN' }; syncExpTurno(); const b = expLinha(expDia('2026-11-30'), '1').sep;
     return igual([a, b], ['ADRIANO 2', 'JORGE 2']);
   });
+  await caso('Planilha do mês: aba DIA vazia não apaga o dia já preenchido no app; célula preenchida substitui', () => {
+    const E = expM(); E.dias['2026-11-30'] = { L: { '1': { pesos: 'THIAGO 3', kg: 599.182, cPeso: 'THIAGO' } } }; E.dias['2026-11-27'] = { L: { '2': { sep: 'KELVIN 1' } } };
+    const aba = (data, linhas) => XLSX.utils.aoa_to_sheet([[data], ['LOJAS']].concat(linhas));
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, aba('Segunda-feira, 30/11/2026', [['1'], ['2']]), 'DIA 30'); XLSX.utils.book_append_sheet(wb, aba('Sexta-feira, 27/11/2026', [['2', 'ADRIANO 4']]), 'DIA 27');
+    importarPlanilhaExp(XLSX.write(wb, { bookType: 'xlsx', type: 'array' }));
+    const a = expLinha(expDia('2026-11-30'), '1'), b = expLinha(expDia('2026-11-27'), '2');
+    return { ok: a.pesos === 'THIAGO 3' && a.kg === 599.182 && b.sep === 'ADRIANO 4', det: 'dia 30 loja 1: ' + JSON.stringify(a) + ' · dia 27 loja 2: ' + b.sep };
+  });
   await caso('Ligação: loja fora da lista entra na Expedição em ordem e o que não foi separado fica registrado com quem tirou', () => {
     S = diaNovo(); S.turno = '2026-11-30'; S.turnoFixo = true; S.resp = 'Thiago';
     importarRecs([{ pre: '920001', orig: '5', dest: '1', cod: '111', gtin: '111', prod: 'PRODUTO A', qPed: 12 }, { pre: '920002', orig: '5', dest: '987', cod: '111', gtin: '111', prod: 'PRODUTO A', qPed: 6 }, { pre: '920003', orig: '5', dest: '1', cod: '333', gtin: '333', prod: 'PRODUTO C', qPed: 4 }]);

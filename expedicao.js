@@ -247,7 +247,8 @@ function importarPlanilhaExp(buf) {
     v.slice(1, 61).forEach(r => { const n = s_(r[0]).trim(); if (n && n !== '-' && eq.indexOf(n) < 0) eq.push(n); }); if (v[3] && s_(v[3][2]).trim()) E.confAuto = s_(v[3][2]).trim(); }
   if (eq.length) E.equipe = eq;
   wb.SheetNames.filter(n => /^DIA \d+$/.test(n)).forEach(n => { const v = XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: '' });
-    const m = /(\d{2})\/(\d{2})\/(\d{4})/.exec(s_(v[0] && v[0][0])); if (!m) return; const d = m[3] + '-' + m[2] + '-' + m[1], dia = E.dias[d] = { L: {} }; nd++; datas.push(d);
+    const m = /(\d{2})\/(\d{2})\/(\d{4})/.exec(s_(v[0] && v[0][0])); if (!m) return; const d = m[3] + '-' + m[2] + '-' + m[1], dia = E.dias[d] = E.dias[d] || { L: {} }; nd++; datas.push(d);
+    // Mescla: célula preenchida na planilha substitui; célula vazia na planilha NÃO apaga o que já está no app (ex.: o dia do turno).
     // O mês da planilha fica "aberto" no app, com cada aba DIA como dia de trabalho (assim um dia ainda vazio, como o 30, aparece para lançar).
     const ym = d.slice(0, 7); if (!E.meses[ym]) { E.meses[ym] = mesPadrao(ym); E.meses[ym].aberto = isoHoje(); }
     const w = new Date(d + 'T12:00:00').getDay(); E.meses[ym].dias[d] = w === 0 || w === 6 ? 'x' : 'u';
@@ -255,7 +256,8 @@ function importarPlanilhaExp(buf) {
       EXP_COLS.forEach((c, j) => { const t = s_(r[1 + j]).trim(); if (t) o[c[0]] = normLanc(t, j >= 4); });
       const kg = typeof r[10] === 'number' ? r[10] : n_(s_(r[10]).replace(/\./g, '')); if (kg > 0) o.kg = Math.round(kg * 1000) / 1000;
       const lotes = Number(r[23]); if (lotes > 0) o.lotes = lotes;
-      if (Object.keys(o).length) { dia.L[l] = o; nl++; } if (E.lojas.indexOf(l) < 0) E.lojas.push(l); }); });
+      if (Object.keys(o).length) { const r = dia.L[l] = dia.L[l] || {}, au = (dia.auto || {})[l];
+        Object.keys(o).forEach(k => { r[k] = o[k]; if (au && k in au) delete au[k]; }); if (o.kg !== undefined) { delete r.nota; delete r.arqs; if (!o.lotes) delete r.lotes; } nl++; } if (E.lojas.indexOf(l) < 0) E.lojas.push(l); }); });
   E.lojas.sort((a, b) => Number(a) - Number(b)); salvar();
   return { nd, nl, eq: eq.length, datas };
 }
@@ -534,7 +536,8 @@ $('v-expedicao').addEventListener('change', e => {
 /** Botão "Trazer mês da planilha" (planilha CONTROLE DE EXPEDIÇÃO do mês, baixada do Drive em .xlsx). */
 function botaoTrazerMes(id) { return '<label class="bt" for="' + id + '" title="A planilha CONTROLE DE EXPEDIÇÃO de um mês (no Drive: Arquivo → Fazer download → Microsoft Excel)">' + ICO.xls + 'Trazer mês da planilha (.xlsx)</label><input type="file" id="' + id + '" accept=".xlsx" hidden>'; }
 function trazerMesArquivo(f) {
-  f.arrayBuffer().then(b => { if (!window.XLSX) throw new Error('sem gerador'); const r = importarPlanilhaExp(b);
+  f.arrayBuffer().then(async b => { if (!window.XLSX) throw new Error('sem gerador'); if (typeof copiaAntes === 'function') await copiaAntes('trazer planilha do mês (' + f.name + ')'); const r = importarPlanilhaExp(b);
+    if (syncExpTurno()) salvar();
     if (!r.nd) { aviso('Não achei abas “DIA nn” nessa planilha. É a CONTROLE DE EXPEDIÇÃO do mês?', 'bad'); return; }
     const ds = Object.keys(expM().dias).filter(d => r.datas.indexOf(d) >= 0).sort(), lanc = ds.filter(d => datasExp().indexOf(d) >= 0);
     expData = ds.find(d => lanc.indexOf(d) < 0) || ds[ds.length - 1]; expMes = expData.slice(0, 7); expAba = 'dia'; expSel = null;
