@@ -147,8 +147,8 @@ $('v-triagem').addEventListener('click', e => {
   const c = t.dataset.c, a = t.dataset.act;
   if (a === 'abrir') { aberto[c] = !aberto[c]; desenhar(); }
   else if (a === 'abrirTodos') { const F = filtraTri(itens(true)), todos = F.every(i => aberto[i.cod]); F.forEach(i => { aberto[i.cod] = !todos; }); desenhar(); }
-  else if (a === 'tipo') { const d = dec(c); d.tipo = d.tipo === t.dataset.v ? '' : t.dataset.v; if (d.tipo && d.tipo !== 'nao_separar') aberto[c] = true; depois(c); }
-  else if (a === 'ns') { const d = dec(c), l = t.dataset.l, k = d.ns.indexOf(l); if (k >= 0) d.ns.splice(k, 1); else d.ns.push(l); depois(c); }
+  else if (a === 'tipo') { const d = dec(c); d.tipo = d.tipo === t.dataset.v ? '' : t.dataset.v; marcarQuem('tipo|' + c, d.tipo === 'nao_separar'); if (d.tipo && d.tipo !== 'nao_separar') aberto[c] = true; depois(c); }
+  else if (a === 'ns') { const d = dec(c), l = t.dataset.l, k = d.ns.indexOf(l); if (k >= 0) d.ns.splice(k, 1); else d.ns.push(l); marcarQuem('ns|' + c + '|' + l, k < 0); depois(c); }
   else if (a === 'tudo') { const d = dec(c); if (d.aj._tudo) delete d.aj._tudo; else d.aj._tudo = 1; depois(c); }
   else if (a === 'passo') { passo = Number(t.dataset.v); desenhar(); }
   else if (a === 'aj') { aplicarAj(c, t.dataset.l, t.dataset.op); depois(c); }

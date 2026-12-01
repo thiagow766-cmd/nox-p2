@@ -82,7 +82,9 @@ TELAS.atacado = function () {
 function atacItem(t) { const A = S.atac[t.dataset.p]; return { A, p: A && A.itens[Number(t.dataset.k)] }; }
 $('v-atacado').addEventListener('click', e => {
   const t = e.target.closest('[data-at]'); if (!t) return; const at = t.dataset.at, { A, p } = atacItem(t);
-  if (at === 'del') { janela('Tirar o pedido ' + A.pedido + ' do dia?', '<p>As caixas deste pedido saem da Triagem e das folhas de hoje.</p>', [['Tirar', 'dng', () => { S.recs = S.recs.filter(r => !(r.atac && r.pre === A.pedido)); delete S.atac[A.pedido]; mudou(); desenhar(); }], ['Cancelar', '', null]]); return; }
+  if (at === 'del') { janela('Tirar o pedido ' + A.pedido + ' do dia?', '<p>As caixas deste pedido saem da Triagem e das folhas de hoje.</p>', [['Tirar', 'dng', () => { const q = { por: quemAgora(), em: new Date().toISOString() }; S.excl = S.excl || [];
+    A.itens.forEach(p => ordL(p.cx).forEach(l => { if (n_(p.cx[l]) > 0 && !p.fora[l]) S.excl.push({ loja: l, cod: p.cod, prod: p.prod, q: nf(n_(p.cx[l])) + ' cx', motivo: 'Atacado: pedido ' + A.pedido + ' tirado do dia', por: q.por, em: q.em }); }));
+    S.recs = S.recs.filter(r => !(r.atac && r.pre === A.pedido)); delete S.atac[A.pedido]; mudou(); desenhar(); }], ['Cancelar', '', null]]); return; }
   const l = t.dataset.al;
   if (at === 'm' || at === 'p') p.cx[l] = Math.max(0, n_(p.cx[l]) + (at === 'p' ? 1 : -1));
   else if (at === 'volta') p.cx[l] = p.pdf[l] || 0;
@@ -96,7 +98,7 @@ $('v-atacado').addEventListener('change', async e => {
   if (t.id === 'atArq') { await importarArquivos([...t.files]); t.value = ''; return; }
   if (!t.dataset.af || !t.dataset.p) return; const { A, p } = atacItem(t), l = t.dataset.al;
   if (t.dataset.af === 'cx') { const v = numV(t.value); p.cx[l] = v === '' || v < 0 ? 0 : Math.floor(v); }
-  else if (t.dataset.af === 'sel') { if (t.checked) delete p.fora[l]; else p.fora[l] = 1; }
+  else if (t.dataset.af === 'sel') { if (t.checked) delete p.fora[l]; else p.fora[l] = 1; marcarQuem('af|' + t.dataset.p + '|' + t.dataset.k + '|' + l, !t.checked); }
   else if (t.dataset.af === 'cod') { const novo = cod_(t.value); if (!novo) { desenhar(); return; } const vel = S.dec[p.cod]; if (vel && !S.dec[novo]) S.dec[novo] = vel; p.cod = novo; }
   atacAplicar(A.pedido); desenhar();
 });

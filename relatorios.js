@@ -28,7 +28,7 @@ function dadosRel(k, per) {
     if (s_(r[16]).trim()) cp.fora++;
     if (un === 'KG') { cp.pedKg += ped; cp.envKg += env; } else { cp.pedUn += ped; cp.envUn += env; } });
   cp.atendUn = cp.pedUn ? Math.min(100, cp.envUn / cp.pedUn * 100) : null; cp.atendKg = cp.pedKg ? cp.envKg / cp.pedKg * 100 : null;
-  return { I, A, T, ativos, top, dv, cp, tara: taraRel(per.datas), lojasKg: A.porLoja.slice().sort((a, b) => b.kg - a.kg) };
+  return { I, A, T, ativos, top, dv, cp, tara: taraRel(per.datas), naoSep: per.datas.flatMap(d => ((expDia(d) || {}).naoSep || []).map(x => Object.assign({ d }, x))), lojasKg: A.porLoja.slice().sort((a, b) => b.kg - a.kg) };
 }
 /* ---------- tara dos pallets de peso: conferente × média × pesei (vem da Pesagem de cada dia) ---------- */
 function taraRel(datas) {
@@ -109,6 +109,7 @@ function textoRel(k, per, ant) {
     if (tt.envios) { L.push('', '*Tara dos pallets de peso*'); L.push('• ' + (tt.dias > 1 ? 'Envios de peso (loja × dia): ' : 'Lojas com peso: ') + tt.envios + ' · só tara do conferente: ' + tt.soConf + ' · com média: ' + tt.media + (tt.pesei ? ' · pesei eu: ' + tt.pesei : '') + (tt.semMarca ? ' · sem marca: ' + tt.semMarca : ''));
       L.push('• Pallets: ' + tt.c + ' do conferente · ' + tt.a + ' média azul · ' + tt.m + ' média marrom' + (tt.p ? ' · ' + tt.p + ' pesados por mim' : ''));
       const lm = D.tara.lojas.filter(x => x.media); if (lm.length) L.push('• Lojas com média: ' + lm.map(x => 'L' + x.loja + (tt.dias > 1 ? ' (' + x.media + ')' : '')).join(' · ')); }
+    if (D.naoSep.length) { L.push('', '*Pedido que não foi separado* (' + D.naoSep.length + ')'); D.naoSep.slice(0, 30).forEach(x => L.push('• ' + (per.datas.length > 1 ? br(x.d).slice(0, 5) + ' · ' : '') + 'L' + x.loja + ' · ' + x.prod + ' · ' + x.q + ' — ' + x.motivo + ' (por ' + x.por + ')')); if (D.naoSep.length > 30) L.push('• … e mais ' + (D.naoSep.length - 30) + ' (ver PDF)'); }
     if (relPara === 'enc' && D.ativos.length) { L.push('', '*Por colaborador* (itens separados · conferências)'); D.ativos.slice().sort((a, b) => b.itens - a.itens || b.totConf - a.totConf).forEach(c => L.push('• ' + tcase(c.nome) + ': ' + nf(c.itens, 0) + ' · ' + nf(c.totConf, 0))); }
     L.push('');
   }
@@ -153,6 +154,7 @@ function folhaRel(k, per, ant) {
       bl.push({ titulo: 'Lojas que mais receberam (peso)', cols: ['Loja', 'Itens', 'Itens de pesos', 'Peso (kg)', 'Dias'], w: [60, 0, 0, 0, 60], num: [1, 2, 3, 4], fonte: 9, rows: D.lojasKg.slice(0, 10).map(p => R(['Loja ' + p.loja, nf(p.itens, 0), nf(p.itP, 0), nf(p.kg, 1), String(p.dias)])) });
     }
     blocosTara(D).forEach(b => bl.push(b));
+    blocoNaoSep(D.naoSep, per.datas.length > 1).forEach(b => bl.push(b));
   }
   if (relSec.div) { const d = D.dv, G = d.T;
     if (!d.n) bl.push({ titulo: 'Divergências', cols: ['Indicador', 'Quantidade'], w: [0, 140], num: [1], fonte: 10, rows: [R(['Nenhuma divergência registrada no período', ''])] });
@@ -188,6 +190,7 @@ function planilhaRel(k, per) {
   const ta = D.tara;
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['TARA DOS PALLETS DE PESO'], [], ['Lojas / envios com peso', ta.T.envios], ['Só tara do conferente', ta.T.soConf], ['Com pelo menos um pallet por média', ta.T.media], ['Com pallet pesado por mim', ta.T.pesei], ['Com tara sem marca', ta.T.semMarca], ['Pallets do conferente', ta.T.c], ['Pallets média azul', ta.T.a], ['Pallets média marrom', ta.T.m], ['Pallets pesados por mim', ta.T.p], [],
     ['LOJA', 'DIAS', 'CONFERENTE', 'MÉDIA AZUL', 'MÉDIA MARROM', 'PESEI EU', 'SEM MARCA', 'DIAS COM MÉDIA']].concat(ta.lojas.map(x => [x.loja, x.envios, x.c, x.a, x.m, x.p, x.s, x.media]))), 'TARA PALLETS');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['DIA', 'LOJA', 'CÓD.', 'PRODUTO', 'PEDIDO', 'O QUE ACONTECEU', 'POR', 'QUANDO']].concat(D.naoSep.map(x => [br(x.d), x.loja, x.cod, x.prod, x.q, x.motivo, x.por, x.em ? new Date(x.em).toLocaleString('pt-BR') : '']))), 'NÃO SEPARADOS');
   // divergências: uma aba com os quadros agrupados e outra com a lista
   const d = D.dv, cab = DIVG_COLS.map(c => c.toUpperCase()), num = v => v === '' ? '' : n_(String(v).replace(/\./g, '').replace(',', '.'));
   const quadro = (tit, L) => [[tit]].concat([cab.map((c, k) => k ? c : tit.replace('POR ', ''))], L.map(g => linhaDivG(g).map((v, k) => k ? num(v) : v)), [[]]);

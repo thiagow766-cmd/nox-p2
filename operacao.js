@@ -111,7 +111,7 @@ $('v-separacao').addEventListener('click', e => {
     if (k >= 0) { if (q.length === 1) { aviso('Cada item precisa de pelo menos uma pessoa.', 'bad'); return; } q.splice(k, 1); } else q.push(n);
     q = eq.filter(x => q.indexOf(x) >= 0); if (q.length === eq.length) delete m[ch]; else m[ch] = q.join(', '); if (!Object.keys(m).length) delete S.sepq[l]; mudou(); desenhar(); return; }
   const b = e.target.closest('[data-nsep]'); if (!b) return; const d = dec(b.dataset.nsep), l = b.dataset.l, k = d.ns.indexOf(l);
-  if (k >= 0) d.ns.splice(k, 1); else d.ns.push(l); mudou(); desenhar();
+  if (k >= 0) d.ns.splice(k, 1); else d.ns.push(l); marcarQuem('ns|' + b.dataset.nsep + '|' + l, k < 0); mudou(); desenhar();
 });
 
 /* ---------- Pesagem (aba Peso) ---------- */
@@ -217,5 +217,5 @@ $('v-peso').addEventListener('click', e => {
   if (ok) { const k = ok.dataset.pok, o = S.peso[k] = S.peso[k] || {}; if (ok.dataset.des) delete o.ok; else o.ok = { em: new Date().toISOString(), por: S.resp || 'Thiago' }; mudou(); desenhar(); aviso(ok.dataset.des ? 'Aceitação desfeita: a linha volta a ficar fora da média.' : 'Aceito: esta linha vai fora da média, autorizada por você.'); return; }
   const b = e.target.closest('[data-pns]'); if (!b) return; const cod = b.dataset.pns, l = b.dataset.l, i = itens().find(x => x.cod === cod);
   janela('Não separou para a loja ' + esc(l) + '?', '<p><b>' + esc(i ? i.prod : cod) + '</b> sai da loja ' + esc(l) + ' (pesagem, memória de cálculo, separação e folhas acompanham). Use quando não deu para separar ou não tinha para mandar.</p><p class="hint">Para voltar: Separação das lojas → “Não separados nesta loja” → Voltar a separar.</p>',
-    [['Tirar da loja', 'dng', () => { const d = dec(cod); if (d.ns.indexOf(l) < 0) d.ns.push(l); mudou(); desenhar(); aviso((i ? i.prod : cod) + ' tirado da loja ' + l + '.'); }], ['Cancelar', '', null]]);
+    [['Tirar da loja', 'dng', () => { const d = dec(cod); if (d.ns.indexOf(l) < 0) d.ns.push(l); marcarQuem('ns|' + cod + '|' + l, true); mudou(); desenhar(); aviso((i ? i.prod : cod) + ' tirado da loja ' + l + '.'); }], ['Cancelar', '', null]]);
 });

@@ -291,6 +291,24 @@ function resumoTaraTurno() {
     if (x.pal) x.pal.forEach(p => { if (o[p.o] !== undefined) o[p.o]++; }); else o.s++; }));
   return out;
 }
+/* ---------- quem tirou / não separou (vai para a Expedição e os relatórios) ----------
+   S.quem[chave] = { por, em } no momento da decisão. Chaves: 'tipo|cod' (Não separar hoje), 'ns|cod|loja' (não separou para a loja),
+   'af|pedido|k|loja' (atacado: loja desmarcada). S.excl = pedidos de atacado tirados do dia. Futuro login: trocar quemAgora(). */
+function quemAgora() { return (S && S.resp) || (M && M.resp) || 'Thiago'; }
+function marcarQuem(chave, liga) { S.quem = S.quem || {}; if (liga) S.quem[chave] = { por: quemAgora(), em: new Date().toISOString() }; else delete S.quem[chave]; }
+/** Tudo o que foi pedido e não vai: [{ loja, cod, prod, q, motivo, por, em }] por loja e produto. */
+function naoSeparadosTurno() {
+  const Q = S.quem || {}, out = [], quem = k => Q[k] || { por: quemAgora(), em: '' };
+  itens(true).forEach(i => {
+    const u = unid(i);
+    if (i.tipo === 'nao_separar') ordL(i.todas).forEach(l => { const q = quem('tipo|' + i.cod); out.push({ loja: l, cod: i.cod, prod: i.prod, q: nf(i.todas[l]) + ' ' + u, motivo: 'Não separar hoje (produto)', por: q.por, em: q.em }); });
+    else ordL(i.lojasExcl || {}).forEach(l => { const q = quem('ns|' + i.cod + '|' + l); out.push({ loja: l, cod: i.cod, prod: i.prod, q: nf(i.lojasExcl[l]) + ' ' + u, motivo: 'Não separado para a loja', por: q.por, em: q.em }); });
+  });
+  Object.values(S.atac || {}).forEach(A => A.itens.forEach((p, k) => ordL(p.fora || {}).forEach(l => { if (!(n_(p.cx[l]) > 0)) return; const q = quem('af|' + A.pedido + '|' + k + '|' + l);
+    out.push({ loja: l, cod: p.cod, prod: p.prod, q: nf(n_(p.cx[l])) + ' cx', motivo: 'Atacado: loja desmarcada (pedido ' + A.pedido + ')', por: q.por, em: q.em }); })));
+  (S.excl || []).forEach(x => out.push(x));
+  return out.sort((a, b) => Number(a.loja) - Number(b.loja) || a.prod.localeCompare(b.prod));
+}
 function calcVals(i) { if (SEM_TARA[i.cod]) return { sem: true, tc: 0, te: 0, pal: 0, tt: 0, liq: i.bruto }; const tc = i.cx * i.pcx, te = i.cx * i.pcs * i.emb, tt = tc + te + i.pal; return { sem: false, tc, te, pal: i.pal, tt, liq: i.bruto - tt }; }
 /** Pesagem preenchida para a memória de cálculo: [{loja, itens:[{pre,cod,gtin,prod,ped,bruto,cx,pcx,pcs,emb,pal}]}]. */
 function pesoPreenchido() {

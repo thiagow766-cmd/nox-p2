@@ -94,6 +94,15 @@
     gravarCel('2026-11-30', '1', 'sep', 'JORGE 2'); S.colab = { '1': 'KELVIN' }; syncExpTurno(); const b = expLinha(expDia('2026-11-30'), '1').sep;
     return igual([a, b], ['ADRIANO 2', 'JORGE 2']);
   });
+  await caso('Ligação: loja fora da lista entra na Expedição em ordem e o que não foi separado fica registrado com quem tirou', () => {
+    S = diaNovo(); S.turno = '2026-11-30'; S.turnoFixo = true; S.resp = 'Thiago';
+    importarRecs([{ pre: '920001', orig: '5', dest: '1', cod: '111', gtin: '111', prod: 'PRODUTO A', qPed: 12 }, { pre: '920002', orig: '5', dest: '987', cod: '111', gtin: '111', prod: 'PRODUTO A', qPed: 6 }, { pre: '920003', orig: '5', dest: '1', cod: '333', gtin: '333', prod: 'PRODUTO C', qPed: 4 }]);
+    const d = dec('111'); d.tipo = 'unidade'; d.uncx = 6; d.lay = 10; d.alt = 5; d.ns.push('987'); marcarQuem('ns|111|987', true);
+    dec('333').tipo = 'nao_separar'; marcarQuem('tipo|333', true); _cache = null;
+    delete expM().dias['2026-11-30']; syncExpTurno();
+    const dia = expDia('2026-11-30'), L = calcExp(dia).L.map(x => x.loja), ns = (dia.naoSep || []).map(x => x.loja + ':' + x.cod + ':' + x.por);
+    return { ok: L[L.length - 1] === '987' && L.indexOf('987') > L.indexOf('1') && igual(ns, ['1:333:Thiago', '987:111:Thiago']).ok, det: 'última loja ' + L[L.length - 1] + ' · ' + ns.join(' | ') };
+  });
 
   /* ---------- Relatório e armazenamento ---------- */
   await caso('Relatório: o PDF colorido do dia é gerado', () => { const per = { id: '2026-11-02', nome: 'Segunda-feira, 02/11/2026', datas: ['2026-11-02'] }; const doc = relatorioPdf('dia', per, null); return { ok: !!doc && doc.getNumberOfPages() >= 1, det: doc ? doc.getNumberOfPages() + ' página(s)' : 'sem PDF' }; });

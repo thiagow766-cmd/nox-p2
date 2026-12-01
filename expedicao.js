@@ -54,7 +54,7 @@ function syncConfPeso(r) {
 /** Números do dia: por loja, por colaborador e totais (as fórmulas das abas DIA). */
 function calcExp(dia) {
   const E = expM(), eq = new Set(E.equipe.map(normE)), lojas = E.lojas.slice();
-  Object.keys((dia && dia.L) || {}).forEach(l => { if (lojas.indexOf(l) < 0) lojas.push(l); });
+  Object.keys((dia && dia.L) || {}).concat((dia && dia.lojasPed) || []).forEach(l => { if (lojas.indexOf(l) < 0) lojas.push(l); });
   lojas.sort((a, b) => Number(a) - Number(b));
   const col = {}; E.equipe.forEach(n => { col[normE(n)] = { nome: n, sep: 0, atac: 0, fifo: 0, pesos: 0, cUni: 0, cPeso: 0, cTot: 0 }; });
   const T = { itens: 0, kg: 0, lojas: 0, atac: 0, fifo: 0, conf: 0, atend: 0, pend: 0, lotes: 0, itPesos: 0 };
@@ -109,6 +109,12 @@ function syncExpTurno() {
     if (!Object.keys(r).length) delete dia.L[l]; if (!Object.values(a).some(v => v !== '' && v !== undefined)) delete A[l]; });
   if (!Object.keys(A).length) delete dia.auto;
   // tara dos pallets de peso por loja (conferente / média / pesei) para os relatórios
+  // lojas do pedido de hoje que não estão na lista da Expedição entram no dia, na ordem dos números
+  const novas = [...new Set(S.recs.map(r => r.dest))].filter(l => expM().lojas.indexOf(l) < 0).sort((a, b) => Number(a) - Number(b));
+  if (JSON.stringify(dia.lojasPed || []) !== JSON.stringify(novas)) { if (novas.length) dia.lojasPed = novas; else delete dia.lojasPed; n++; }
+  // o que foi pedido e não foi (Não separar, não separou, atacado desmarcado/tirado), com quem decidiu
+  const ns = naoSeparadosTurno();
+  if (JSON.stringify(dia.naoSep || []) !== JSON.stringify(ns)) { if (ns.length) dia.naoSep = ns; else delete dia.naoSep; n++; }
   const rt = resumoTaraTurno();
   if (Object.keys(rt).length) { if (JSON.stringify(dia.tara || {}) !== JSON.stringify(rt)) { dia.tara = rt; n++; } } else if (dia.tara) { delete dia.tara; n++; }
   return n;
@@ -177,11 +183,18 @@ function periodosExp() {
   return out;
 }
 /* ---------- PDF, planilha e comunicado ---------- */
+/** Bloco de folha com o pedido que não foi separado (dia ou período). */
+function blocoNaoSep(NS, comDia) {
+  if (!NS.length) return [];
+  return [{ titulo: 'Pedido que não foi separado (' + NS.length + ')', cols: (comDia ? ['Dia'] : []).concat(['Loja', 'Produto', 'Pedido', 'O que aconteceu', 'Por']), w: (comDia ? [44] : []).concat([34, 0, 60, 170, 80]), num: [], fonte: 8,
+    rows: NS.map(x => R((comDia ? [br(x.d).slice(0, 5)] : []).concat([x.loja, x.prod + ' (' + x.cod + ')', x.q, x.motivo, x.por]))) }];
+}
 function folhaExpDia(d) {
   const X = calcExp(expDia(d)), T = X.T, L = X.L.filter(x => x.itens !== '' || x.kg || EXP_COLS.some(c => x.r[c[0]]));
   return { titulo: 'Controle de expedição — ' + dataLonga(d), sub: 'Itens: ' + nf(T.itens, 0) + ' · Peso: ' + nf(T.kg, 3) + ' kg · Lojas separadas: ' + T.lojas + ' · Lojas conferidas: ' + T.conf + ' · Lojas atendidas: ' + T.atend, blocos: [
     { cols: ['Loja', 'Separador', 'Atacado', 'FIFO', 'Pesos', 'Conf. unid.', 'Conf. peso', 'Conf. total', 'Itens', 'KG'], w: [34, 70, 60, 50, 0, 66, 60, 76, 40, 62], num: [8, 9], fonte: 7.5, rows: L.map(x => R([x.loja, x.r.sep || '', x.r.atac || '', x.r.fifo || '', x.r.pesos || '', x.r.cUni || '', x.r.cPeso || '', x.r.cTot || '', x.itens === '' ? '' : String(x.itens), x.kg ? f3(x.kg) : ''], x.alertas.length ? 'pz' : '')).concat([R(['TOTAL', '', '', '', '', '', '', '', nf(T.itens, 0), f3(T.kg)], 'tot')]),
       depois: (X.T.pend ? ['Alertas'] : []).concat(X.L.filter(x => x.alertas.length).map(x => 'Loja ' + x.loja + ': ' + x.alertas.join(' | '))) },
+    ...blocoNaoSep(expDia(d).naoSep || [], false),
     { titulo: 'Por colaborador', cols: ['Colaborador', 'Separador', 'Atacado', 'FIFO', 'Pesos', 'Conf. unid.', 'Conf. peso', 'Conf. total', 'Total conf.', 'Itens sep.'], w: [0, 60, 55, 45, 50, 60, 60, 60, 60, 60], num: [1, 2, 3, 4, 5, 6, 7, 8, 9], fonte: 8, rows: X.C.filter(c => c.itens || c.totConf).map(c => R([c.nome, c.sep, c.atac, c.fifo, c.pesos, c.cUni, c.cPeso, c.cTot, c.totConf, c.itens].map(String))) }] };
 }
 function folhaExpResumo(per) {
@@ -358,6 +371,7 @@ function telaExpDia() {
     EXP_COLS.map(c => '<th>' + EXP_CURTO[c[0]] + '</th>').join('') + '<th class="n">Itens</th><th class="n">KG</th><th title="Passe o mouse no ● para ver o alerta">!</th></tr></thead><tbody id="expTb"></tbody></table></div></div>' +
     '<div class="card pn" id="expPn"></div></div>';
   h += '<div class="card" style="margin-top:16px"><div class="hd"><h3>Por colaborador no dia</h3></div><div id="expCol"></div></div>';
+  h += '<div class="card" style="margin-top:16px" id="expNsC"><div class="hd"><h3>Pedido que não foi separado</h3><span class="sub">Não separar, não separou, atacado desmarcado ou tirado — e quem decidiu</span></div><div id="expNs"></div></div>';
   setTimeout(() => { atualizarDia(); desenharPainel(); }, 0);
   return h;
 }
@@ -366,12 +380,14 @@ function atualizarDia() {
   const X = calcExp(expDia(expData)), T = X.T, tot = X.L.length, ok = X.L.filter(x => x.itens !== '' && !x.alertas.length).length, vz = X.L.filter(x => x.itens === '' && !x.kg).length, md = mediaItens(expData);
   $('expK').innerHTML = kpiStrip([['Itens separados', nf(T.itens, 0), md ? delta(T.itens, md, 'vs. média') : ''], ['Peso total', nf(T.kg, 0) + ' kg', T.lotes ? T.lotes + ' lotes' : ''], ['Lojas separadas', T.lojas + ' <small>/ ' + tot + '</small>', 'com separador'], ['Lojas conferidas', T.conf, 'conferente total'], ['Conferências', nf(X.C.reduce((a, c) => a + c.totConf, 0), 0), 'unid. + peso + total'], ['Pendências', T.pend, T.pend ? 'ver alertas' : 'nenhuma', T.pend ? 'bad' : '']]);
   $('expPills').innerHTML = '<span class="st ok">' + ok + ' ok</span>' + (T.pend ? '<span class="st bad">' + T.pend + ' com alerta</span>' : '') + (vz ? '<span class="st">' + vz + ' sem lançamento</span>' : '');
-  $('expTb').innerHTML = X.L.map(x => '<tr class="' + (x.alertas.length ? 'al' : '') + (x.itens === '' && !x.kg ? ' vazia' : '') + '"><td class="lj">' + esc(x.loja) + '</td>' +
+  $('expTb').innerHTML = X.L.map(x => '<tr class="' + (x.alertas.length ? 'al' : '') + (x.itens === '' && !x.kg ? ' vazia' : '') + '"><td class="lj">' + esc(x.loja) + (expM().lojas.indexOf(x.loja) < 0 ? ' <small class="st w" title="Loja fora da lista, entrou porque está no pedido de hoje">nova</small>' : '') + '</td>' +
     EXP_COLS.map(c => { const v = x.r[c[0]] || '', sel = expSel && expSel.l === x.loja && expSel.k === c[0], au = v && celAuto(expData, x.loja, c[0]); return '<td><div class="cell' + (v ? '' : ' vz') + (sel ? ' sel' : '') + (au ? ' au' : '') + '" data-cl="' + esc(x.loja) + '" data-ck="' + c[0] + '" title="' + esc(v) + (au ? '\n(vem da Separação do turno — atualiza sozinho)' : '') + '">' + tagsCel(c[0], v) + '</div></td>'; }).join('') +
     '<td class="n"><b>' + (x.itens === '' ? '' : x.itens) + '</b></td><td class="n"><input class="in" data-kg="' + esc(x.loja) + '" inputmode="decimal" style="width:84px" value="' + (pos(x.r.kg) ? f3(x.r.kg) : '') + '"' + (x.r.nota ? ' title="' + esc(x.r.nota) + '"' : '') + '></td>' +
     '<td>' + (x.alertas.length ? '<span class="alrt" title="' + esc(x.alertas.join('\n')) + '">●' + (x.alertas.length > 1 ? ' ' + x.alertas.length : '') + '</span>' : x.info.length ? '<span class="hint" title="' + esc(x.info.join('\n')) + '">ⓘ</span>' : '') + '</td></tr>').join('');
   $('expCol').innerHTML = tabelaColab(X.C.filter(c => c.itens || c.totConf)).replace('class="tw"', 'class="tw" style="border:0;box-shadow:none;border-radius:0 0 8px 8px"');
   if (!X.C.some(c => c.itens || c.totConf)) $('expCol').innerHTML = '<div class="bd hint">Nada lançado neste dia.</div>';
+  const NS = (expDia(expData) || {}).naoSep || [];
+  $('expNs').innerHTML = NS.length ? '<div class="tw" style="border:0;box-shadow:none;border-radius:0 0 8px 8px"><table class="lt"><thead><tr><th>Loja</th><th>Produto</th><th class="n">Pedido</th><th>O que aconteceu</th><th>Por</th></tr></thead><tbody>' + NS.map(x => '<tr><td>' + esc(x.loja) + '</td><td>' + esc(x.prod) + ' <span class="hint">' + esc(x.cod) + '</span></td><td class="n">' + esc(x.q) + '</td><td>' + esc(x.motivo) + '</td><td>' + esc(x.por) + (x.em ? ' <span class="hint">' + esc(new Date(x.em).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })) + '</span>' : '') + '</td></tr>').join('') + '</tbody></table></div>' : '<div class="bd hint">Tudo o que foi pedido foi separado.</div>';
   if (!expSel) desenharPainel();
 }
 function mediaItens(d) { const ds = datasExp().filter(x => x.slice(0, 7) === d.slice(0, 7) && x !== d); if (!ds.length) return 0; return ds.reduce((a, x) => a + calcExp(expDia(x)).T.itens, 0) / ds.length; }
