@@ -259,3 +259,8 @@ td.quem{white-space:normal}td.quem .ac{padding:2px 6px;font-size:11px;margin:1px
 /* Divergências: memória de cálculo do produto */
 .pxm{margin-top:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--pane)}.pxm .lt{margin-top:6px}
 .pxc .pxm{grid-column:1/-1}
+/* Painéis (06/12): o painel lateral da Expedição não passa do fim da tela (rola por dentro)
+   e o cabeçalho da tabela de lojas fica sempre à vista ao descer */
+.pn{max-height:calc(100vh - 84px);overflow:auto}
+.xsplit .tw{max-height:calc(100vh - 150px);overflow:auto}
+.xsplit .lt th{z-index:2;box-shadow:0 1px 0 var(--line)}
