@@ -614,7 +614,7 @@ TELAS.exppainel = function () {
   if (!O.length) { $('v-exppainel').innerHTML = h + semDados('Lance os dias na <a href="#expedicao">Expedição</a> (abra o mês primeiro) ou traga um mês da planilha. O painel aparece aqui com ranking, conferências e evolução.<div class="bar" style="justify-content:center;margin-top:12px">' + botaoTrazerMes('ppXl') + '</div>'); return; }
   let i = O.findIndex(o => o.id === ppId); if (i < 0) { i = 0; ppId = O[0].id; h = h.replace('value="' + ppId + '"', 'value="' + ppId + '" selected'); }
   const per = O[i], ant = O[i + 1], A = agregarExp(per.datas), B = ant ? agregarExp(ant.datas) : null, T = A.T, nd = per.datas.length, txtAnt = ant ? 'vs. ' + (ppKind === 'dia' ? br(ant.id).slice(0, 5) : ppKind === 'mes' ? nomeMes(ant.id).split(' ')[0].slice(0, 3).toLowerCase() + '.' : ppKind === 'ano' ? ant.id : 'semana anterior') : '';
-  h = h.replace('</select>', '</select><button class="bt" id="ppPdf">' + ICO.pdf + 'PDF</button>' + (ppKind !== 'dia' ? '<button class="bt" id="ppXls">' + ICO.xls + 'Planilha (.xlsx)</button>' : '') + (ppKind === 'mes' ? '<button class="bt pri" id="ppCom">' + ICO.mail + 'Comunicado do mês</button>' : ''));
+  h = h.replace('</select>', '</select><button class="bt pri" id="ppTv" title="Tela cheia para a TV: troca sozinho de quadro a cada 20 s">Modo TV</button><button class="bt" id="ppPdf">' + ICO.pdf + 'PDF</button>' + (ppKind !== 'dia' ? '<button class="bt" id="ppXls">' + ICO.xls + 'Planilha (.xlsx)</button>' : '') + (ppKind === 'mes' ? '<button class="bt pri" id="ppCom">' + ICO.mail + 'Comunicado do mês</button>' : ''));
   h = h.replace('<p></p>', '').replace('<h1>Painel da expedição</h1>', '<h1>Painel da expedição</h1><p>' + esc(per.nome) + (ppKind === 'dia' ? '' : ' · ' + nd + ' dia(s) lançado(s)') + '</p>');
   h += kpiStrip([['Itens expedidos', nf(T.itens, 0), B ? delta(T.itens, B.T.itens, txtAnt) : ''], ['Toneladas', nf(T.kg / 1000, 1) + ' t', B ? delta(T.kg, B.T.kg, txtAnt) : ''], ['Lojas separadas', nf(T.lojas, 0), nd > 1 ? nf(T.lojas / nd, 1) + ' por dia' : ''], ['Conferências', nf(T.totConf, 0), nd > 1 ? nf(T.totConf / nd, 1) + ' por dia' : ''], ['KG por item de pesos', T.itPesos ? nf(T.kg / T.itPesos, 0) + ' kg' : '—', nf(T.itPesos, 0) + ' itens de pesos'], ['Pendências', T.pend, T.pend ? 'em ' + A.porDia.filter(x => x.pend).length + ' dia(s)' : 'nenhuma', T.pend ? 'warn' : '']]);
   let evo;
@@ -636,10 +636,17 @@ TELAS.exppainel = function () {
   h += '<div class="card" style="margin-bottom:16px"><div class="hd"><h3>Por colaborador</h3></div>' + tabelaColab(A.C.filter(c => c.itens || c.totConf), ppKind !== 'dia').replace('class="tw"', 'class="tw" style="border:0;box-shadow:none"') + '</div>';
   h += '<div class="card"><div class="hd"><h3>Por loja</h3></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Loja</th><th class="n">Itens</th><th class="n">Itens de pesos</th><th class="n">KG</th><th class="n">KG por item de pesos</th><th class="n">Dias atendida</th><th class="n">Itens por dia</th></tr></thead><tbody>' +
     A.porLoja.map(p => '<tr><td><b>' + esc(p.loja) + '</b></td><td class="n">' + nf(p.itens, 0) + '</td><td class="n">' + nf(p.itP, 0) + '</td><td class="n">' + nf(p.kg, 0) + '</td><td class="n">' + (p.itP ? nf(p.kg / p.itP, 1) : '—') + '</td><td class="n">' + p.dias + '</td><td class="n">' + nf(p.itens / p.dias, 1) + '</td></tr>').join('') + '</tbody></table></div></div>';
+  // mapa de calor (lojas × dias) e kg por loja em 3D
+  if (ppKind !== 'ano' && per.datas.length > 1) h += '<div class="card" style="margin-top:16px"><div class="hd"><h3>Mapa de calor — lojas × dias</h3><span class="sub">itens por loja em cada dia</span></div><div class="bd">' + mapaCalor(per.datas, true) + '</div></div>';
+  const l3 = A.porLoja.filter(p => p.kg > 0).sort((a, b) => Number(a.loja) - Number(b.loja));
+  if (l3.length && window.THREE) h += '<div class="card" style="margin-top:16px"><div class="hd"><h3>Kg por loja em 3D</h3><span class="sub">arraste para girar</span></div><div class="pp3d" id="pp3d"></div></div>';
+  pararBarras3D($('pp3d'));
   $('v-exppainel').innerHTML = h;
+  if (l3.length && window.THREE) barras3D($('pp3d'), l3.map(p => p.loja), l3.map(p => p.kg), { fmt: v => v >= 1000 ? nf(v / 1000, 1) + 't' : nf(v, 0), texto: cssV('--ink') || '#111827' });
 };
 $('v-exppainel').addEventListener('click', async e => {
   const t = e.target, k = t.closest('[data-pk]'); if (k) { ppKind = k.dataset.pk; ppId = null; desenhar(); return; }
+  const hm = t.closest('[data-hm]'); if (hm) { expData = hm.dataset.hm; expAba = 'dia'; expSel = null; location.hash = '#expedicao'; return; }
   const O = opcoesPainel(ppKind), per = O.find(o => o.id === ppId) || O[0]; if (!per) return;
   if (t.closest('#ppPdf')) { const f = ppKind === 'dia' ? folhaExpDia(per.id) : folhaExpResumo(per); const doc = gerarPdf([f], 'l'); if (doc) await baixarArquivo('EXPEDICAO_' + per.nome.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\W+/g, '_').toUpperCase() + '.pdf', doc.output('arraybuffer')); return; }
   if (t.closest('#ppXls')) { if (!window.XLSX) { aviso('Não consegui carregar o gerador de planilha.', 'bad'); return; } await baixarArquivo('CONTROLE_DE_EXPEDICAO_' + per.nome.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\W+/g, '_').toUpperCase() + '.xlsx', planilhaExp(per.datas)); return; }

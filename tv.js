@@ -1,0 +1,108 @@
+/* NOX P2 — Modo TV, mapa de calor e barras 3D (pedidos de 06/12, itens 21, 23 e 24).
+   - Modo TV: o Painel da expedição em tela cheia, letra grande, trocando sozinho de quadro a cada 20 s (para mostrar à equipe).
+     Setas ← → trocam, espaço pausa, Esc sai. Abre também pelo atalho do app instalado (#tv).
+   - Mapa de calor: lojas × dias do mês (itens); clicar num quadrado abre aquele dia na Expedição.
+   - Barras 3D: kg por loja (three.js, o mesmo dos Pallets 3D); arraste para girar.
+   - App instalado: botão "Instalar app" quando o Chrome oferece; atalhos no manifesto. */
+'use strict';
+/* ---------- mapa de calor lojas × dias ---------- */
+function mapaCalor(datas, clicavel) {
+  const ds = datas.slice().sort(), X = {}, lojas = new Set(); let max = 0;
+  ds.forEach(d => calcExp(expDia(d)).L.forEach(x => { if (x.itens === '' && !x.kg) return; lojas.add(x.loja); (X[x.loja] = X[x.loja] || {})[d] = x; if (x.itens > max) max = x.itens; }));
+  const L = [...lojas].sort((a, b) => Number(a) - Number(b));
+  if (!L.length) return '<p class="hint">Sem lançamentos.</p>';
+  return '<div class="hm"><table><thead><tr><th>Loja</th>' + ds.map(d => '<th title="' + esc(dataLonga(d)) + '">' + d.slice(8) + '</th>').join('') + '</tr></thead><tbody>' +
+    L.map(l => '<tr><th>' + esc(l) + '</th>' + ds.map(d => { const x = (X[l] || {})[d]; if (!x) return '<td></td>';
+      const p = max ? Math.max(0.12, (x.itens || 0) / max) : 0, al = x.alertas.length;
+      return '<td' + (clicavel ? ' data-hm="' + d + '"' : '') + ' style="background:color-mix(in srgb,var(--acc) ' + Math.round(p * 100) + '%,transparent)' + (al ? ';outline:2px solid var(--bad);outline-offset:-2px' : '') + '" title="Loja ' + esc(l) + ' · ' + esc(br(d)) + ': ' + nf(x.itens || 0, 0) + ' itens · ' + nf(x.kg, 0) + ' kg' + (al ? ' · ' + al + ' alerta(s)' : '') + '">' + (x.itens || '') + '</td>'; }).join('') + '</tr>').join('') +
+    '</tbody></table></div><p class="hint" style="margin:6px 0 0">Mais escuro = mais itens. Borda vermelha = loja com alerta naquele dia.' + (clicavel ? ' Clique para abrir o dia.' : '') + '</p>';
+}
+/* ---------- barras 3D (kg por loja) ---------- */
+const _b3d = new Map();
+function barras3D(el, rot, val, opts) {
+  pararBarras3D(el); if (!window.THREE || !el) return;
+  const W = el.clientWidth || 600, H = el.clientHeight || 320, cena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 500);
+  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); r.setSize(W, H); el.innerHTML = ''; el.appendChild(r.domElement);
+  cena.add(new THREE.AmbientLight(0xffffff, 0.65)); const luz = new THREE.DirectionalLight(0xffffff, 0.8); luz.position.set(8, 14, 10); cena.add(luz);
+  const n = rot.length, max = Math.max(1, ...val), esp = 1.6, grupo = new THREE.Group(), cor = (opts && opts.cor) || 0xE0A030, fundo = (opts && opts.texto) || '#E6E9EE';
+  const base = new THREE.Mesh(new THREE.BoxGeometry(n * esp + 1, 0.15, 2.4), new THREE.MeshLambertMaterial({ color: 0x1B2B4D })); base.position.y = -0.08; grupo.add(base);
+  const rotulo = (txt, y, x, tam) => { const c = document.createElement('canvas'); c.width = 256; c.height = 96; const g = c.getContext('2d'); g.font = '700 ' + (tam || 44) + 'px Inter, Arial, sans-serif'; const w = Math.min(248, g.measureText(txt).width + 30);
+    g.fillStyle = 'rgba(15,27,51,.82)'; g.beginPath(); if (g.roundRect) g.roundRect(128 - w / 2, 18, w, 60, 14); else g.rect(128 - w / 2, 18, w, 60); g.fill();
+    g.fillStyle = '#F5F6F8'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 128, 50);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthTest: false })); s.scale.set(1.9, 0.72, 1); s.position.set(x, y, 0); grupo.add(s); };
+  rot.forEach((t, i) => { const h = Math.max(0.05, val[i] / max * 6), x = (i - (n - 1) / 2) * esp;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(1, h, 1), new THREE.MeshLambertMaterial({ color: new THREE.Color(cor).lerp(new THREE.Color(0x5B8FD6), 1 - val[i] / max) })); m.position.set(x, h / 2, 0); m.userData.h = h; m.scale.y = 0.01; grupo.add(m);
+    rotulo(t, -0.75, x, 40); rotulo((opts && opts.fmt ? opts.fmt(val[i]) : nf(val[i], 0)), h + 0.55, x, 36); });
+  cena.add(grupo); const dist = Math.max(14, n * esp * 0.95); cam.position.set(0, 7.5, dist); cam.lookAt(0, 3, 0);
+  let ang = -0.35, arr = null, t0 = performance.now(), raf = 0, vivo = true;
+  const passo = () => { if (!vivo) return; if (!el.isConnected) { vivo = false; r.dispose(); _b3d.delete(el); return; } if (el.offsetParent === null) { raf = requestAnimationFrame(passo); return; } const t = (performance.now() - t0) / 900; grupo.children.forEach(m => { if (m.userData.h) m.scale.y = Math.min(1, t); });
+    if (arr === null && (!opts || opts.gira !== false)) ang += 0.0025; grupo.rotation.y = Math.sin(ang) * 0.55; r.render(cena, cam); raf = requestAnimationFrame(passo); };
+  const cv = r.domElement; cv.style.cursor = 'grab';
+  cv.addEventListener('pointerdown', e => { arr = e.clientX; cv.style.cursor = 'grabbing'; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if (arr === null) return; ang += (e.clientX - arr) / 260; arr = e.clientX; });
+  cv.addEventListener('pointerup', () => { arr = null; cv.style.cursor = 'grab'; });
+  passo(); _b3d.set(el, () => { vivo = false; cancelAnimationFrame(raf); r.dispose(); });
+}
+function pararBarras3D(el) { if (el && _b3d.has(el)) { _b3d.get(el)(); _b3d.delete(el); } }
+/* ---------- Modo TV ---------- */
+const TV = { on: false, i: 0, pausa: false, timer: null, relogio: null, seg: 20 };
+function tvQuadros() {
+  const ds = datasExp(); if (!ds.length) return [];
+  const ult = ds[ds.length - 1], mes = ult.slice(0, 7), dm = ds.filter(d => d.slice(0, 7) === mes), Xd = calcExp(expDia(ult)), A = agregarExp(dm);
+  const rk = A.C.filter(c => c.itens).sort((a, b) => b.itens - a.itens).slice(0, 8), rc = A.C.filter(c => c.totConf).sort((a, b) => b.totConf - a.totConf).slice(0, 8);
+  const lj = A.porLoja.slice().sort((a, b) => b.kg - a.kg).slice(0, 10), Ld = Xd.L.filter(x => x.kg > 0).sort((a, b) => Number(a.loja) - Number(b.loja));
+  const big = (rot, v, sub) => '<div class="tvk"><span>' + rot + '</span><b>' + v + '</b>' + (sub ? '<i>' + sub + '</i>' : '') + '</div>';
+  const barras = (L, campo, fmt, cor) => '<div class="tvb">' + L.map((c, k) => '<div class="tvr"><span class="p">' + (k + 1) + 'º</span><span class="n">' + esc(c.nome || ('Loja ' + c.loja)) + '</span><div class="t"><i style="width:' + (L[0][campo] ? c[campo] / L[0][campo] * 100 : 0) + '%;background:' + (cor || 'var(--acc)') + '"></i></div><span class="v">' + fmt(c[campo]) + '</span></div>').join('') + '</div>';
+  const Q = [
+    { t: 'Turno de ' + dataLonga(ult), h: '<div class="tvks">' + big('Itens expedidos', nf(Xd.T.itens, 0)) + big('Peso', nf(Xd.T.kg / 1000, 1) + ' t', nf(Xd.T.kg, 0) + ' kg') + big('Lojas separadas', Xd.T.lojas) + big('Lojas conferidas', Xd.T.conf, 'conferência total') + big('Pendências', Xd.T.pend || '0', Xd.T.pend ? 'ver na Expedição' : 'nenhuma') + '</div>' },
+    rk.length ? { t: 'Ranking de separação — ' + nomeMes(mes), h: barras(rk, 'itens', v => nf(v, 0) + ' itens') } : null,
+    rc.length ? { t: 'Conferências — ' + nomeMes(mes), h: barras(rc, 'totConf', v => nf(v, 0), 'var(--ok)') } : null,
+    lj.length ? { t: 'Lojas que mais recebem — ' + nomeMes(mes), h: barras(lj, 'kg', v => v >= 1000 ? nf(v / 1000, 1) + ' t' : nf(v, 0) + ' kg', 'var(--amb)') } : null,
+    Ld.length ? { t: 'Kg por loja em 3D — turno de ' + br(ult), h: '<div class="tv3d" id="tv3d"></div>', depois: () => barras3D($('tv3d'), Ld.map(x => x.loja), Ld.map(x => x.kg), { fmt: v => v >= 1000 ? nf(v / 1000, 1) + 't' : nf(v, 0) }) } : null,
+    { t: 'Mapa de calor — ' + nomeMes(mes), h: mapaCalor(dm, false) },
+    dm.length > 1 ? { t: 'Evolução diária — ' + nomeMes(mes), h: '<div class="tvg">' + graficoBarras(A.porDia.map(x => x.d.slice(8)), A.porDia.map(x => x.itens), A.porDia.map(x => x.kg / 1000), 'itens', 't') + '</div>' } : null
+  ];
+  return Q.filter(Boolean);
+}
+function tvDesenhar() {
+  const el = $('tvTela'); if (!el || !TV.on) return; const Q = tvQuadros();
+  if (!Q.length) { el.querySelector('.tvc').innerHTML = '<p class="tvvz">Ainda não há dias lançados na Expedição.</p>'; return; }
+  TV.i = (TV.i + Q.length) % Q.length; const q = Q[TV.i];
+  pararBarras3D($('tv3d'));
+  el.querySelector('.tvt').textContent = q.t;
+  el.querySelector('.tvc').innerHTML = q.h;
+  el.querySelector('.tvp').innerHTML = Q.map((_, k) => '<i class="' + (k === TV.i ? 'on' : '') + '"></i>').join('');
+  const bar = el.querySelector('.tvbar'); bar.style.transition = 'none'; bar.style.width = '0'; if (!TV.pausa) { void bar.offsetWidth; bar.style.transition = 'width ' + TV.seg + 's linear'; bar.style.width = '100%'; }
+  if (q.depois) setTimeout(q.depois, 50);
+  clearTimeout(TV.timer); if (!TV.pausa) TV.timer = setTimeout(() => { TV.i++; tvDesenhar(); }, TV.seg * 1000);
+}
+function tvAbrir(telaCheia) {
+  let el = $('tvTela'); if (!el) { el = document.createElement('div'); el.id = 'tvTela'; document.body.appendChild(el); }
+  el.innerHTML = '<div class="tvh"><div class="tvm">' + svgLogo(true).replace('width="192" height="192"', 'width="44" height="44"') + '<b>NOX<i> P2</i></b></div><div class="tvt"></div><div class="tvr2"><span class="tvclk"></span><button class="bt sm" id="tvPausa">Pausar</button><button class="bt sm" id="tvSair">Sair (Esc)</button></div></div><div class="tvbar"></div><div class="tvc"></div><div class="tvp"></div>';
+  el.hidden = false; TV.on = true; TV.pausa = false; TV.i = 0; document.body.classList.add('tvon');
+  const clk = () => { const c = el.querySelector('.tvclk'); if (c) c.textContent = new Date().toLocaleString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); };
+  clk(); clearInterval(TV.relogio); TV.relogio = setInterval(clk, 15000);
+  if (telaCheia && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+  tvDesenhar();
+}
+function tvSair() {
+  if (!TV.on) return; TV.on = false; clearTimeout(TV.timer); clearInterval(TV.relogio); pararBarras3D($('tv3d'));
+  const el = $('tvTela'); if (el) { el.hidden = true; el.innerHTML = ''; } document.body.classList.remove('tvon');
+  if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  if (location.hash === '#tv') history.replaceState(null, '', '#exppainel');
+}
+document.addEventListener('keydown', e => { if (!TV.on) return;
+  if (e.key === 'Escape') { tvSair(); e.stopPropagation(); } else if (e.key === 'ArrowRight') { TV.i++; tvDesenhar(); } else if (e.key === 'ArrowLeft') { TV.i--; tvDesenhar(); } else if (e.key === ' ') { e.preventDefault(); TV.pausa = !TV.pausa; const b = $('tvPausa'); if (b) b.textContent = TV.pausa ? 'Continuar' : 'Pausar'; tvDesenhar(); } }, true);
+document.addEventListener('click', e => { const t = e.target; if (!t || !t.id) return; if (t.id === 'tvSair') tvSair(); if (t.id === 'tvPausa') { TV.pausa = !TV.pausa; t.textContent = TV.pausa ? 'Continuar' : 'Pausar'; tvDesenhar(); } if (t.id === 'ppTv') tvAbrir(true); });
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && TV.on && !TV.semTelaCheia) { /* saiu da tela cheia pelo navegador: continua no modo TV dentro da janela */ } });
+// atalho do app instalado: …/#tv abre o Painel já no Modo TV
+window.addEventListener('hashchange', () => { if (location.hash === '#tv') { location.hash = '#exppainel'; setTimeout(() => tvAbrir(false), 200); } });
+window.addEventListener('load', () => { if (window.NOX_PRONTO) window.NOX_PRONTO.then(() => { if (location.hash === '#tv') { history.replaceState(null, '', '#exppainel'); rota(); setTimeout(() => tvAbrir(false), 300); } }); });
+/* ---------- instalar como app (Chrome/Edge) ---------- */
+let _instalar = null;
+const appInstalado = () => window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: window-controls-overlay)').matches);
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); _instalar = e; const b = $('instApp'); if (b && !appInstalado()) b.hidden = false; });
+window.addEventListener('appinstalled', () => { _instalar = null; const b = $('instApp'); if (b) b.hidden = true; aviso('NOX P2 instalado: abre pelo ícone na área de trabalho ou no menu Iniciar.'); });
+document.addEventListener('click', async e => { if (!e.target.closest || !e.target.closest('#instApp')) return;
+  if (_instalar) { _instalar.prompt(); const r = await _instalar.userChoice.catch(() => null); if (r && r.outcome === 'accepted') e.target.closest('#instApp').hidden = true; _instalar = null; return; }
+  janela('Instalar o NOX P2', '<p>No Chrome: menu <b>⋮</b> → <b>Transmitir, salvar e compartilhar</b> → <b>Instalar página como app…</b> (ou o ícone de instalar na barra de endereço).</p><p class="hint">Não é um programa novo no PC: é o próprio Chrome abrindo o app numa janela só dele, com ícone e funcionando sem internet. Os dados continuam neste navegador.</p>'); });

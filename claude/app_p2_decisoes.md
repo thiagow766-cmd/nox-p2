@@ -182,6 +182,11 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
   - Encarregado: menu só com Painel, Triagem, Atacado, Empilhador, Separação, Pesagem, Memória, Pallets, Folhas, Expedição (só a aba Dia, sem trazer planilha do mês) e Contagem; outras telas bloqueadas. quemAgora() = quem está entrado (registro de não separados, aceitos, etc.).
   - Backups criptografados: cópias do navegador (as antigas são criptografadas ao ativar), pasta de backup, "Baixar backup" e o .json do Google Drive. Restaurar pede a senha se o backup veio de outro PC; restaurar um backup com login num PC sem login passa a usar o mesmo login. As planilhas do Drive (Google Planilhas) continuam legíveis na conta Google do Thiago.
   - "Desligar o login" (administrador) volta tudo para sem criptografia.
+- v0.18.0 (06/12, itens 21, 23 e 24 — Modo TV, 3D e app):
+  - Painel da expedição: botão "Modo TV" — tela cheia escura, letra grande, troca de quadro a cada 20 s (último turno: itens, peso, lojas, conferidas, pendências; ranking de separação do mês; conferências; lojas que mais recebem; kg por loja em 3D; mapa de calor; evolução diária). ← → trocam, espaço pausa, Esc sai; relógio no canto.
+  - Mapa de calor lojas × dias no Painel (mês/semana): mais escuro = mais itens, borda vermelha = alerta; clique abre o dia na Expedição.
+  - Kg por loja em 3D no Painel (three.js; arraste para girar).
+  - App instalável: botão "Instalar app" na barra quando o Chrome oferece; atalhos do app instalado (Triagem, Separação, Pesagem, Expedição e "Modo TV", que abre o Painel já em modo TV pelo #tv). Continua sendo o Chrome — nada para instalar no PC do trabalho.
 - Item 13: nova aba "Contagem de paletes" (Controle), igual à folha "Contagem de lojas 0.2" do Drive: por loja o nº de paletes e quem contou/conferiu a saída; 1ª e 2ª viagem com 5 caminhões (placa/motorista + lojas, soma os paletes); avisos de loja sem quem contou e loja fora das viagens; folha em PDF (também em Folhas e PDFs). Guardada por dia em M.contagem.
 - Folhas em PDF: separação, balança, tara, empilhador, empilhador pallets, resumo do dia, pesagem, não separar, memória de cálculo, resumo para nota, PDF do dia; expedição do dia e resumo do período; divergências.
 - Nome da empresa (5M) retirado da memória de cálculo e do Word (pedido do Thiago: nenhuma referência à 5M).
