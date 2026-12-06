@@ -279,9 +279,9 @@ function linhasPeso() {
   return ordL(porLoja).map(l => ({ loja: l, linhas: porLoja[l] }));
 }
 /* ---------- tara do palete: de onde veio cada pallet ----------
-   c = tara do conferente que recebeu (•) · a = média pallet azul · m = média pallet marrom/PBR (—) · p = pesei eu (P).
+   c = tara do conferente que recebeu (•) · a = média pallet azul · m = média pallet marrom/PBR (—) · p = pesado na balança do CD (B).
    S.peso[k].pal = [{ o, kg }]; a Tara palete (M) é a soma. O kg da média fica gravado no pallet (mudar a média depois não mexe no que já foi). */
-const ORIG_PAL = { c: { nome: 'Tara do conferente', marca: '•' }, a: { nome: 'Média — pallet azul', marca: 'Az' }, m: { nome: 'Média — pallet marrom', marca: 'Mr' }, p: { nome: 'Pesei eu', marca: 'P' } };
+const ORIG_PAL = { c: { nome: 'Tara do conferente', marca: '•' }, a: { nome: 'Média — pallet azul', marca: 'Az' }, m: { nome: 'Média — pallet marrom', marca: 'Mr' }, p: { nome: 'Pesado na balança do CD', marca: 'B' } };
 function mediasPal() { const t = M.taraPal || {}; return { a: pos(t.a) ? n_(t.a) : 30, m: pos(t.m) ? n_(t.m) : 25 }; }
 function somaPal(pal) { return Math.round(pal.reduce((a, p) => a + n_(p.kg), 0) * 1000) / 1000; }
 function palMarcas(pal) { return (pal || []).map(p => ((ORIG_PAL[p.o] || {}).marca || '?') + ' ' + nf(n_(p.kg), n_(p.kg) % 1 ? 1 : 0)).join(' · '); }

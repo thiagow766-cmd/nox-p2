@@ -24,7 +24,13 @@
   await caso('Expedição: totais do dia e alertas (KG sem PESOS é alerta; loja só com peso, sem separador, é aviso)', () => {
     const d = '2026-11-02'; expM().dias[d] = { L: { '1': { sep: 'KELVIN 5', pesos: 'THIAGO 2', kg: 100, lotes: 2 }, '2': { pesos: 'THIAGO 1', kg: 40, lotes: 1 }, '3': { sep: 'ADRIANO 4', kg: 10 } } };
     const X = calcExp(expDia(d)), l = n => X.L.find(x => x.loja === n);
-    return { ok: X.T.itens === 12 && perto(X.T.kg, 150) && X.T.lojas === 2 && !l('1').alertas.length && !l('2').alertas.length && l('2').info.length === 1 && l('3').alertas.some(a => /KG SEM PESOS/.test(a)) && X.T.pend === 1, det: 'itens ' + X.T.itens + ' · kg ' + X.T.kg + ' · lojas ' + X.T.lojas + ' · pendências ' + X.T.pend };
+    return { ok: X.T.itens === 12 && perto(X.T.kg, 150) && X.T.lojas === 2 && !l('1').alertas.length && !l('2').alertas.length && l('2').info.some(a => /Sem separador/.test(a)) && l('3').alertas.some(a => /KG SEM PESOS/.test(a)) && X.T.pend === 1, det: 'itens ' + X.T.itens + ' · kg ' + X.T.kg + ' · lojas ' + X.T.lojas + ' · pendências ' + X.T.pend };
+  });
+  await caso('Expedição: Conf. unid. confere separador/atacado/FIFO, Conf. peso confere Pesos, Conf. total só depois da saída', () => {
+    const d = '2026-11-04'; expM().dias[d] = { L: { '1': { sep: 'KELVIN 5', pesos: 'JORGE 2', kg: 100 }, '2': { sep: 'ADRIANO 3', cUni: 'RODOLFO', cTot: 'RODOLFO' } } };
+    const r1 = expDia(d).L['1']; syncConfPeso(r1);   // PESOS com outro colaborador: o conferente automático entra no Conf. peso
+    const X = calcExp(expDia(d)), i1 = X.L.find(x => x.loja === '1').info.join(' | '), i2 = X.L.find(x => x.loja === '2').info.join(' | ');
+    return { ok: r1.cPeso === 'THIAGO' && /CONF\. UNIDADES/.test(i1) && /Aguardando CONF\. TOTAL/.test(i1) && !/CONF\. PESO/.test(i1) && !i2, det: 'cPeso ' + r1.cPeso + ' · loja 1: ' + i1 + ' · loja 2: ' + (i2 || 'sem avisos') };
   });
   await caso('Expedição: PESOS × lotes da memória diferentes dá alerta', () => { const d = '2026-11-03'; expM().dias[d] = { L: { '1': { sep: 'KELVIN 1', pesos: 'THIAGO 3', kg: 50, lotes: 2 } } }; const X = calcExp(expDia(d)); return { ok: X.L.find(x => x.loja === '1').alertas.some(a => /LOTE/.test(a)), det: X.L.find(x => x.loja === '1').alertas.join(' | ') }; });
 

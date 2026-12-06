@@ -43,11 +43,12 @@ function normLanc(v, conf) {
 }
 function expDia(d, criar) { const E = expM(); if (!E.dias[d] && criar) E.dias[d] = { L: {} }; return E.dias[d]; }
 function expLinha(dia, l) { return (dia && dia.L[l]) || {}; }
-/** CONFERENTE PESO automático: o nome de CONFIG entra quando aparece em PESOS; sai se era o único. */
+/** CONF. PESO confere a coluna PESOS (quem separou o peso é outra coisa). O conferente automático (CONFIG) entra
+    quando PESOS tem alguém e CONF. PESO está vazio; sai se PESOS ficou vazio e ele era o único. */
 function syncConfPeso(r) {
   const auto = normE(expM().confAuto); if (!auto) return;
-  const tem = lerCelula(r.pesos).nomes.indexOf(auto) >= 0, lista = lerConf(r.cPeso);
-  if (tem && lista.indexOf(auto) < 0) r.cPeso = lista.concat(auto).join(', ');
+  const tem = lerCelula(r.pesos).nomes.length > 0, lista = lerConf(r.cPeso);
+  if (tem && !lista.length) r.cPeso = auto;
   if (!tem && lista.length === 1 && lista[0] === auto) r.cPeso = '';
 }
 
@@ -70,6 +71,10 @@ function calcExp(dia) {
     if (r.lotes && temP && lidos.pesos.total !== r.lotes) al.push('PESOS: ' + lidos.pesos.total + ' ITEM(NS) x ' + r.lotes + ' LOTE(S) NA MEMÓRIA');
     // Igual à planilha: loja sem SEPARADOR (só peso/FIFO) não é pendência — só fica fora do total de lojas.
     const info = !normE(r.sep) && (!vazia || kg) ? ['Sem separador: não entra no total de lojas'] : [];
+    const temU = !!(normE(r.sep) || normE(r.atac) || normE(r.fifo));
+    if (temU && !lerConf(r.cUni).length) info.push('Falta CONF. UNIDADES (confere separador, atacado e FIFO)');
+    if (temP && !lerConf(r.cPeso).length) info.push('Falta CONF. PESO (confere a coluna Pesos)');
+    if (!vazia && !lerConf(r.cTot).length) info.push('Aguardando CONF. TOTAL (preenchido depois da conferência de saída)');
     if (itens !== '') T.itens += itens; T.kg += kg; T.lotes += r.lotes || 0; T.itPesos += lidos.pesos.total;
     if (normE(r.sep)) T.lojas++; if (normE(r.atac)) T.atac++; T.fifo += lidos.fifo.total; if (lerConf(r.cTot).length) T.conf++; if (!vazia) T.atend++;
     const alertas = [...new Set(al)]; if (alertas.length) T.pend++;
@@ -90,7 +95,8 @@ function expDoApp() {
   let sepD = []; try { sepD = dadosSeparacao(); } catch (e) { sepD = []; }
   sepD.forEach(g => { const o = out[g.loja] = out[g.loja] || {}; o.nU = g.U.length; o.nA = g.A.length; o.nP = g.P.length; o.colab = g.colab;
     // textos das células, pela regra da planilha (vírgula = juntos; + = grupos diferentes)
-    if (typeof textoSep === 'function') { o.sepTxt = normLanc(textoSep(g.loja, g.U, 'u')); o.atacTxt = normLanc(textoSep(g.loja, g.A, 'u')); o.pesosTxt = normLanc(textoSep(g.loja, g.P, 'p')); } });
+    if (typeof textoSep === 'function') { o.sepTxt = normLanc(textoSep(g.loja, g.U, 'u')); o.atacTxt = normLanc(textoSep(g.loja, g.A, 'u')); o.pesosTxt = normLanc(textoSep(g.loja, g.P, 'p')); }
+    o.cUniTxt = nomesSep((S.confU || {})[g.loja]).join(', '); o.cTotTxt = nomesSep((S.confT || {})[g.loja]).join(', '); });
   return out;
 }
 /* ---------- ligação automática: Separação/Pesagem do turno → Expedição do mesmo dia ---------- */
@@ -102,8 +108,8 @@ function syncExpTurno() {
   const d = S.turno, dia = expDia(d, true), A = dia.auto = dia.auto || {}, lojas = new Set(Object.keys(P).concat(Object.keys(A)));
   let n = 0;
   lojas.forEach(l => { const p = P[l] || {}, a = A[l] = A[l] || {}, r = dia.L[l] = dia.L[l] || {};
-    const novo = { sep: p.sepTxt || '', atac: p.atacTxt || '', pesos: p.pesosTxt || '', kg: p.kg ? Math.round(p.kg * 1000) / 1000 : '' };
-    ['sep', 'atac', 'pesos'].forEach(k => { const atual = normE(r[k] || ''); if (!atual || atual === normE(a[k] || '')) { if (normE(novo[k]) !== atual) { if (novo[k]) r[k] = novo[k]; else delete r[k]; n++; } a[k] = novo[k]; } });
+    const novo = { sep: p.sepTxt || '', atac: p.atacTxt || '', pesos: p.pesosTxt || '', cUni: p.cUniTxt || '', cTot: p.cTotTxt || '', kg: p.kg ? Math.round(p.kg * 1000) / 1000 : '' };
+    ['sep', 'atac', 'pesos', 'cUni', 'cTot'].forEach(k => { const atual = normE(r[k] || ''); if (!atual || atual === normE(a[k] || '')) { if (normE(novo[k]) !== atual) { if (novo[k]) r[k] = novo[k]; else delete r[k]; n++; } a[k] = novo[k]; } });
     if (vaz(r.kg) || r.kg === a.kg) { if (r.kg !== novo.kg) { if (novo.kg !== '') { r.kg = novo.kg; r.lotes = p.lotes || 0; r.arqs = [p.arq]; r.nota = p.arq + '\n' + (p.linhas || []).join('\n'); } else { delete r.kg; delete r.lotes; delete r.arqs; delete r.nota; } n++; } a.kg = novo.kg; }
     syncConfPeso(r);
     if (!Object.keys(r).length) delete dia.L[l]; if (!Object.values(a).some(v => v !== '' && v !== undefined)) delete A[l]; });
@@ -441,10 +447,10 @@ function lancarRapido() {
 }
 function repetirConferentes() {
   // último dia com conferente de unidades ou total (o Conf. peso automático sozinho não conta)
-  const ds = diasDisponiveis().filter(d => d < expData && expDia(d)).reverse(), ant = ds.find(d => Object.keys(expDia(d).L).some(l => expDia(d).L[l].cUni || expDia(d).L[l].cTot));
+  const ds = diasDisponiveis().filter(d => d < expData && expDia(d)).reverse(), ant = ds.find(d => Object.keys(expDia(d).L).some(l => expDia(d).L[l].cUni));
   if (!ant) { aviso('Não achei dia anterior com conferentes.', 'bad'); return; }
   const dia = expDia(expData, true), alvo = Object.keys(dia.L).length ? Object.keys(dia.L) : Object.keys(expDia(ant).L); let n = 0;
-  alvo.forEach(l => { const a = expDia(ant).L[l]; if (!a) return; EXP_CONF.forEach(k => { const r = dia.L[l] || {}; if (a[k] && !r[k]) { gravarCel(expData, l, k, a[k]); n++; } }); });
+  alvo.forEach(l => { const a = expDia(ant).L[l]; if (!a) return; ['cUni', 'cPeso'].forEach(k => { /* Conf. total nunca é automático */ const r = dia.L[l] || {}; if (a[k] && !r[k]) { gravarCel(expData, l, k, a[k]); n++; } }); });
   atualizarDia(); desenharPainel(); aviso(n ? n + ' célula(s) de conferente copiadas de ' + br(ant) + ' (só onde estava vazio).' : 'Nada para copiar: as células já estavam preenchidas.');
 }
 

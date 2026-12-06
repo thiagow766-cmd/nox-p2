@@ -238,3 +238,9 @@ td.quem{white-space:normal}td.quem .ac{padding:2px 6px;font-size:11px;margin:1px
 
 /* Separação: loja com NF com problema (SEFAZ) */
 .nfbox{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:4px 0 8px;padding:8px 10px;border:1px solid var(--warn);background:var(--warnSoft);border-radius:8px}.nfbox .in{width:160px}
+
+/* Separação: observação da loja e conferentes */
+.obsl{margin:8px 0 18px;padding:8px 10px;border:1px dashed var(--line);border-radius:8px;background:var(--pane2)}.obsr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}.obsr .sp1{width:14px}.obsl textarea{width:100%;min-height:44px}.sepeq.conf .hint{min-width:0}
+
+.tlj{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.obsr .ac{padding:3px 8px;font-size:12px;border:1px solid var(--line);background:var(--pane);border-radius:6px;color:var(--ink2);cursor:pointer}.obsr .ac.on{background:var(--accSoft);border-color:var(--acc);color:var(--acc);font-weight:600}

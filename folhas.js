@@ -8,12 +8,12 @@ function blocoSepLoja(g, k, nfL) {
   const L = '______________________________________________', qs = (nfL && nfL.qs) || {}, q = (x, padrao) => nfL ? (vaz(qs[x.cod]) ? '' : nf(qs[x.cod])) : padrao;
   const col7 = nfL ? 'Qtde separada' : 'Separado (estoquista)', sub = t => R([t, '', '', '', '', '', '', '', ''], 'sub');
   return { pag: k > 0, loja: g.loja, titulo: 'Loja destino ' + g.loja + (nfL ? ' · NF nº ' + (nfL.nf || '____________') : '') + ' · ' + tituloLoja(g),
-    antes: ['Separaram (unidades e atacado): ' + (equipeSep(g.loja, 'u').join(', ') || L)].concat(g.P.length ? ['Separaram o peso: ' + (equipeSep(g.loja, 'p').join(', ') || L)] : []),
+    antes: ['Separaram (unidades e atacado): ' + (equipeSep(g.loja, 'u').join(', ') || L), 'Conf. unid.: ' + (nomesSep((S.confU || {})[g.loja]).join(', ') || '____________________') + '     Conf. total: ' + (nomesSep((S.confT || {})[g.loja]).join(', ') || '____________________')].concat(g.P.length ? ['Separaram o peso: ' + (equipeSep(g.loja, 'p').join(', ') || L)] : []),
     cols: ['Nº pré-transf.', 'GTIN', 'Produto', 'Pedido', 'Un/cx', 'Caixas', 'Qtde final', col7, 'Conferido (conferente)'], w: [78, 84, 0, 62, 40, 46, 60, 82, 82], num: [3, 4, 5, 6, 7], alto: 22,
     rows: g.U.map(x => R([x.pre, x.gtin, x.prod, nf(x.ped) + ' un', String(x.un), String(x.cx), x.fin === '' ? '—' : nf(x.fin), q(x, ''), ''], x.rep ? 'pz' : ''))
       .concat(g.P.length ? [sub('Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)')].concat(g.P.map(x => R([x.pre, x.gtin, x.prod, x.ped, '—', x.cx == null ? '—' : String(x.cx), '—', q(x, '-'), '-'], 'pz'))) : [])
       .concat(g.A.length ? [sub('Pedido do atacado — separação por caixa')].concat(g.A.map(x => R([x.pre, x.gtin, x.prod, nf(x.cx) + ' cx', '—', String(x.cx), nf(x.cx) + ' cx', q(x, ''), '']))) : []),
-    depois: (g.U.some(x => x.rep) ? ['Linha cinza = produto repetido na loja: apague as pré-transferências no sistema e lance a quantidade final numa só.'] : []).concat(nfL ? ['NF com problema no envio à SEFAZ. Conferido por: ______________________   Assinatura: ______________________'] : []) };
+    depois: obsLojaTxt(g.loja).concat(g.U.some(x => x.rep) ? ['Linha cinza = produto repetido na loja: apague as pré-transferências no sistema e lance a quantidade final numa só.'] : []).concat(nfL ? ['NF com problema no envio à SEFAZ. Conferido por: ______________________   Assinatura: ______________________'] : []) };
 }
 /** Só os blocos da loja escolhida (quando a folha tem filtro por loja). */
 function blocosDaLoja(blocos, lj) {
@@ -36,8 +36,8 @@ const FOLHAS = {
   bal: { nome: 'Folha da balança (todas as lojas)', ori: 'l', semFiltro: true, nota: 'Todas as lojas seguidas; uma loja nunca fica cortada entre duas páginas.', fazer() {
     const P = itens().filter(i => i.tipo === 'peso'), prev = {}; P.forEach(i => Object.assign(prev, caixasPrevistas(i)));
     const porLoja = {}; S.recs.forEach(r => { const i = P.find(x => x.cod === r.cod); if (!i || !i.lojas[r.dest]) return; (porLoja[r.dest] = porLoja[r.dest] || []).push(r); });
-    return { titulo: 'Folha da balança', sub: 'Preencha na pesagem: peso bruto, quantidade de caixas e tara do palete · na tara marque • tara do conferente, — média (azul ' + nf(mediasPal().a, 0) + ' kg / marrom ' + nf(mediasPal().m, 0) + ' kg) ou P pesei eu', blocos: ordL(porLoja).map((l, k) => ({ loja: l, titulo: 'Loja destino ' + l + ' · ' + porLoja[l].length + ' item(ns)', antes: ['Colaboradores que ajudaram: ______________________________________________'],
-      cols: ['Nº pré-transf.', 'Loja', 'Cód.', 'Produto', 'Qtde pedida', 'Caixas previstas', 'Peso bruto (kg)', 'Qtd de caixas', 'Tara do palete (kg) · • — P'], w: [80, 34, 50, 0, 62, 62, 88, 70, 110], num: [4, 5], alto: 30,
+    return { titulo: 'Folha da balança', sub: 'Preencha na pesagem: peso bruto, quantidade de caixas e tara do palete · na tara marque • tara do conferente, — média (azul ' + nf(mediasPal().a, 0) + ' kg / marrom ' + nf(mediasPal().m, 0) + ' kg) ou B pesado na balança do CD', blocos: ordL(porLoja).map((l, k) => ({ loja: l, titulo: 'Loja destino ' + l + ' · ' + porLoja[l].length + ' item(ns)', antes: ['Colaboradores que ajudaram: ______________________________________________'],
+      cols: ['Nº pré-transf.', 'Loja', 'Cód.', 'Produto', 'Qtde pedida', 'Caixas previstas', 'Peso bruto (kg)', 'Qtd de caixas', 'Tara do palete (kg) · • — B'], w: [80, 34, 50, 0, 62, 62, 88, 70, 110], num: [4, 5], alto: 30,
       rows: porLoja[l].sort((a, b) => a.prod < b.prod ? -1 : 1).map(r => { const pv = prev[r.pre + '|' + r.cod]; return R([r.pre, r.dest, r.cod, r.prod, nf(r.qPed), pv === undefined ? '' : String(pv), '', '', '']); }) })) }; } },
   tara: { nome: 'Folha de tara (para preencher)', ori: 'l', nota: 'Produtos de peso com a última tara do banco como referência e uma linha em branco para anotar.', fazer() {
     const P = itens().filter(i => i.tipo === 'peso' && !SEM_TARA[i.cod]);

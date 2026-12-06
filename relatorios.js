@@ -30,7 +30,7 @@ function dadosRel(k, per) {
   cp.atendUn = cp.pedUn ? Math.min(100, cp.envUn / cp.pedUn * 100) : null; cp.atendKg = cp.pedKg ? cp.envKg / cp.pedKg * 100 : null;
   return { I, A, T, ativos, top, dv, cp, tara: taraRel(per.datas), naoSep: per.datas.flatMap(d => ((expDia(d) || {}).naoSep || []).map(x => Object.assign({ d }, x))), lojasKg: A.porLoja.slice().sort((a, b) => b.kg - a.kg) };
 }
-/* ---------- tara dos pallets de peso: conferente × média × pesei (vem da Pesagem de cada dia) ---------- */
+/* ---------- tara dos pallets de peso: conferente × média × balança do CD (vem da Pesagem de cada dia) ---------- */
 function taraRel(datas) {
   const T = { envios: 0, soConf: 0, media: 0, pesei: 0, semMarca: 0, c: 0, a: 0, m: 0, p: 0, s: 0, dias: 0 }, porLoja = {};
   datas.forEach(d => { const tr = (expDia(d) || {}).tara; if (!tr || !Object.keys(tr).length) return; T.dias++;
@@ -47,12 +47,12 @@ function blocosTara(D) {
   return [{ titulo: 'Tara dos pallets de peso', cols: ['Indicador', 'Valor'], w: [0, 160], num: [1], fonte: 10, rows: [
       R(['Lojas com peso pesado' + (T.dias > 1 ? ' (' + un + ')' : ''), String(T.envios)]),
       R(['Só com a tara do conferente', String(T.soConf)]), R(['Com pelo menos um pallet por média', String(T.media)]),
-      R(['Com pallet pesado por mim', String(T.pesei)])].concat(T.semMarca ? [R(['Com tara sem marca de origem', String(T.semMarca)])] : [],
-      [R(['Pallets: tara do conferente (•)', String(T.c)]), R(['Pallets: média azul (' + nf(mediasPal().a, 0) + ' kg)', String(T.a)]), R(['Pallets: média marrom (' + nf(mediasPal().m, 0) + ' kg)', String(T.m)]), R(['Pallets: pesei eu (P)', String(T.p)])]) },
+      R(['Com pallet pesado na balança do CD', String(T.pesei)])].concat(T.semMarca ? [R(['Com tara sem marca de origem', String(T.semMarca)])] : [],
+      [R(['Pallets: tara do conferente (•)', String(T.c)]), R(['Pallets: média azul (' + nf(mediasPal().a, 0) + ' kg)', String(T.a)]), R(['Pallets: média marrom (' + nf(mediasPal().m, 0) + ' kg)', String(T.m)]), R(['Pallets: pesado na balança do CD (B)', String(T.p)])]) },
     T.dias > 1
-      ? { titulo: 'Tara dos pallets por loja', cols: ['Loja', 'Dias', '• Conferente', 'Az média azul', 'Mr média marrom', 'P pesei eu', 'Sem marca', 'Dias com média'], w: [60, 50, 0, 0, 0, 0, 0, 80], num: [1, 2, 3, 4, 5, 6, 7], fonte: 9,
+      ? { titulo: 'Tara dos pallets por loja', cols: ['Loja', 'Dias', '• Conferente', 'Az média azul', 'Mr média marrom', 'B balança do CD', 'Sem marca', 'Dias com média'], w: [60, 50, 0, 0, 0, 0, 0, 80], num: [1, 2, 3, 4, 5, 6, 7], fonte: 9,
         rows: t.lojas.map(L => R(['Loja ' + L.loja, String(L.envios), String(L.c), String(L.a), String(L.m), String(L.p), L.s ? String(L.s) : '', String(L.media)], L.media ? 'pz' : '')) }
-      : { titulo: 'Tara dos pallets por loja', cols: ['Loja', '• Conferente', 'Az média azul', 'Mr média marrom', 'P pesei eu', 'Sem marca', 'Usou média'], w: [60, 0, 0, 0, 0, 0, 80], num: [1, 2, 3, 4, 5], fonte: 9,
+      : { titulo: 'Tara dos pallets por loja', cols: ['Loja', '• Conferente', 'Az média azul', 'Mr média marrom', 'B balança do CD', 'Sem marca', 'Usou média'], w: [60, 0, 0, 0, 0, 0, 80], num: [1, 2, 3, 4, 5], fonte: 9,
         rows: t.lojas.map(L => R(['Loja ' + L.loja, String(L.c), String(L.a), String(L.m), String(L.p), L.s ? String(L.s) : '', L.media ? 'sim' : 'não'], L.media ? 'pz' : '')) }];
 }
 /* ---------- divergências do período (pela data do turno; sem turno, pela data da reclamação) ---------- */
@@ -106,8 +106,8 @@ function textoRel(k, per, ant) {
     const ts = D.top('sep', 1)[0], tp = D.top('pesos', 1)[0], tc = D.top('totConf', 1)[0];
     if (ts || tp || tc) { L.push('', '*Destaques*'); if (ts) L.push('• Separação: ' + tcase(ts.nome) + ' (' + nf(ts.sep, 0) + ' itens)'); if (tp) L.push('• Pesos: ' + tcase(tp.nome) + ' (' + nf(tp.pesos, 0) + ' itens)'); if (tc) L.push('• Conferência: ' + tcase(tc.nome) + ' (' + nf(tc.totConf, 0) + ')'); }
     const tt = D.tara.T;
-    if (tt.envios) { L.push('', '*Tara dos pallets de peso*'); L.push('• ' + (tt.dias > 1 ? 'Envios de peso (loja × dia): ' : 'Lojas com peso: ') + tt.envios + ' · só tara do conferente: ' + tt.soConf + ' · com média: ' + tt.media + (tt.pesei ? ' · pesei eu: ' + tt.pesei : '') + (tt.semMarca ? ' · sem marca: ' + tt.semMarca : ''));
-      L.push('• Pallets: ' + tt.c + ' do conferente · ' + tt.a + ' média azul · ' + tt.m + ' média marrom' + (tt.p ? ' · ' + tt.p + ' pesados por mim' : ''));
+    if (tt.envios) { L.push('', '*Tara dos pallets de peso*'); L.push('• ' + (tt.dias > 1 ? 'Envios de peso (loja × dia): ' : 'Lojas com peso: ') + tt.envios + ' · só tara do conferente: ' + tt.soConf + ' · com média: ' + tt.media + (tt.pesei ? ' · balança do CD: ' + tt.pesei : '') + (tt.semMarca ? ' · sem marca: ' + tt.semMarca : ''));
+      L.push('• Pallets: ' + tt.c + ' do conferente · ' + tt.a + ' média azul · ' + tt.m + ' média marrom' + (tt.p ? ' · ' + tt.p + ' pesados na balança do CD' : ''));
       const lm = D.tara.lojas.filter(x => x.media); if (lm.length) L.push('• Lojas com média: ' + lm.map(x => 'L' + x.loja + (tt.dias > 1 ? ' (' + x.media + ')' : '')).join(' · ')); }
     if (D.naoSep.length) { L.push('', '*Pedido que não foi separado* (' + D.naoSep.length + ')'); D.naoSep.slice(0, 30).forEach(x => L.push('• ' + (per.datas.length > 1 ? br(x.d).slice(0, 5) + ' · ' : '') + 'L' + x.loja + ' · ' + x.prod + ' · ' + x.q + ' — ' + x.motivo + ' (por ' + x.por + ')')); if (D.naoSep.length > 30) L.push('• … e mais ' + (D.naoSep.length - 30) + ' (ver PDF)'); }
     if (relPara === 'enc' && D.ativos.length) { L.push('', '*Por colaborador* (itens separados · conferências)'); D.ativos.slice().sort((a, b) => b.itens - a.itens || b.totConf - a.totConf).forEach(c => L.push('• ' + tcase(c.nome) + ': ' + nf(c.itens, 0) + ' · ' + nf(c.totConf, 0))); }
@@ -188,8 +188,8 @@ function planilhaRel(k, per) {
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['DIA', 'ITENS', 'KG', 'LOJAS', 'CONFERÊNCIAS', 'PENDÊNCIAS']].concat(D.A.porDia.map(x => [br(x.d), x.itens, Math.round(x.kg * 1000) / 1000, x.lojas, x.totConf, x.pend]))), 'POR DIA');
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['LOJA', 'ITENS', 'ITENS DE PESOS', 'KG', 'DIAS']].concat(D.A.porLoja.map(p => [p.loja, p.itens, p.itP, Math.round(p.kg * 1000) / 1000, p.dias]))), 'POR LOJA');
   const ta = D.tara;
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['TARA DOS PALLETS DE PESO'], [], ['Lojas / envios com peso', ta.T.envios], ['Só tara do conferente', ta.T.soConf], ['Com pelo menos um pallet por média', ta.T.media], ['Com pallet pesado por mim', ta.T.pesei], ['Com tara sem marca', ta.T.semMarca], ['Pallets do conferente', ta.T.c], ['Pallets média azul', ta.T.a], ['Pallets média marrom', ta.T.m], ['Pallets pesados por mim', ta.T.p], [],
-    ['LOJA', 'DIAS', 'CONFERENTE', 'MÉDIA AZUL', 'MÉDIA MARROM', 'PESEI EU', 'SEM MARCA', 'DIAS COM MÉDIA']].concat(ta.lojas.map(x => [x.loja, x.envios, x.c, x.a, x.m, x.p, x.s, x.media]))), 'TARA PALLETS');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['TARA DOS PALLETS DE PESO'], [], ['Lojas / envios com peso', ta.T.envios], ['Só tara do conferente', ta.T.soConf], ['Com pelo menos um pallet por média', ta.T.media], ['Com pallet pesado na balança do CD', ta.T.pesei], ['Com tara sem marca', ta.T.semMarca], ['Pallets do conferente', ta.T.c], ['Pallets média azul', ta.T.a], ['Pallets média marrom', ta.T.m], ['Pallets pesados na balança do CD', ta.T.p], [],
+    ['LOJA', 'DIAS', 'CONFERENTE', 'MÉDIA AZUL', 'MÉDIA MARROM', 'BALANÇA DO CD', 'SEM MARCA', 'DIAS COM MÉDIA']].concat(ta.lojas.map(x => [x.loja, x.envios, x.c, x.a, x.m, x.p, x.s, x.media]))), 'TARA PALLETS');
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['DIA', 'LOJA', 'CÓD.', 'PRODUTO', 'PEDIDO', 'O QUE ACONTECEU', 'POR', 'QUANDO']].concat(D.naoSep.map(x => [br(x.d), x.loja, x.cod, x.prod, x.q, x.motivo, x.por, x.em ? new Date(x.em).toLocaleString('pt-BR') : '']))), 'NÃO SEPARADOS');
   // divergências: uma aba com os quadros agrupados e outra com a lista
   const d = D.dv, cab = DIVG_COLS.map(c => c.toUpperCase()), num = v => v === '' ? '' : n_(String(v).replace(/\./g, '').replace(',', '.'));

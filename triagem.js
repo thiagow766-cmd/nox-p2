@@ -36,6 +36,9 @@ function cardTri(i) {
       (sug ? '<button class="bt sm" data-act="usarSug" data-c="' + ec + '">Confirmar tara sugerida</button>' : '') + '</div>';
     if (sug) h += '<span class="hint">Tara sugerida do banco (a mais recente). Confirme ou escolha outra.</span>';
     else { h += chkHtml(i, t); if (!taraVazia(t) && !conferirTara(i, t).some(m => m.tipo === 'ok')) h += '<div><button class="bt sm" data-act="bancar" data-c="' + ec + '">Salvar esta tara no banco agora</button> <span class="hint">(senão ela entra no banco no Novo dia)</span></div>'; }
+    // tara só de uma loja (outro fornecedor / outra caixa): sempre à vista, sem precisar abrir o "Dividir por loja"
+    h += '<div class="tlj"><span class="hint">Tara diferente só para uma loja (Cx, PÇ e TE de outro fornecedor):</span>' + ordL(i.lojas).map(l => { const tl = i.porLoja[l], temT = tl && !vaz(tl.cx);
+      return '<button class="ac' + (temT ? ' on' : '') + '" data-act="taraLoja" data-c="' + ec + '" data-l="' + esc(l) + '" title="' + (temT ? 'Esta loja usa outra tara. Clique para ver ou mudar.' : 'Usa a tara de todas as lojas. Clique para pôr outra só nesta loja.') + '">Loja ' + esc(l) + (temT ? ' · ' + esc((tl.forn || 'outra') + ' ' + f2(tl.cx)) : '') + '</button>'; }).join('') + '</div>';
     const kc = pos(i.kgcx) && pos(i.lay) ? Math.round(i.kgcx * i.lay * 10) / 10 : '';
     h += '<div class="flds">' + campo(i.cod, 'kg', 'Kg por pacote (se o pedido vem em pacote)', d.kg, { dig: dg('kg'), ph: 'pedido em kg' }) +
       campo(i.cod, 'kgcx', 'Kg médio da caixa', i.kgcx, { miss: !pos(i.kgcx), dig: dg('kgcx') }) + campo(i.cod, '_kcam', 'Peso da camada (kg)', kc, { tt: 'Ex.: 9 cx = 200 kg → o sistema calcula o kg da caixa' }) +
