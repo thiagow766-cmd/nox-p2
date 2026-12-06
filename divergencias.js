@@ -124,7 +124,7 @@ function abrirDiv(x, manter) {
     '<div class="card" style="background:var(--pane2)"><div class="bd" id="dvPrev"></div></div></div>';
   janela((novo ? 'Nova divergência' : 'Divergência — NF ' + (x.nf || '?') + ' · loja ' + (x.loja || '?')), html, [['Salvar', 'pri', () => salvarDiv(false)]].concat(novo ? [['Salvar e lançar outro produto desta NF', '', () => salvarDiv(true)]] : [['Excluir', 'dng', () => { janela('Excluir divergência', '<p>Excluir a divergência da NF ' + esc(x.nf || '?') + ' (' + esc(x.prod || x.cod || '') + ')?</p>', [['Excluir', 'dng', () => { M.div = divM().filter(y => y.id !== x.id); salvar(); desenhar(); aviso('Divergência excluída.'); }], ['Cancelar']]); return false; }]]).concat([['Cancelar']]));
   $('mbox').style.maxWidth = '980px'; prevDiv(); desenharPuxa();
-  $('mcorpo').oninput = e => { if (e.target.id === 'pxTurno') { divEdit._pxT = e.target.value; desenharPuxa(); return; } if (e.target.id === 'pxBusca') { divEdit._pxQ = e.target.value; desenharPuxa(true); return; }
+  $('mcorpo').oninput = e => { if (e.target.id === 'pxTurno' || (e.target.id === 'pxDia' && e.type === 'change' && e.target.value)) { divEdit._pxT = e.target.value; desenharPuxa(); return; } if (e.target.id === 'pxDia') return; if (e.target.id === 'pxBusca') { divEdit._pxQ = e.target.value; desenharPuxa(true); return; }
     const f = e.target.dataset.df; if (!f) return; e.target.dataset.man = '1'; lerCampo(f, e.target.value); if (DIV_LISTAS[f]) { marcarSug(f); if (f === 'tipo') trocouTipo(); } if (f === 'gtin') { resolverGtin(); puxarDiv('cod'); } if (f === 'loja' || f === 'cod' || f === 'dRec' || f === 'turno') puxarDiv(f); prevDiv();
     if (f === 'loja' || f === 'dRec' || f === 'turno' || f === 'gtin' || f === 'cod') { if (f === 'turno') divEdit._pxT = ''; desenharPuxa(); } };
   $('mcorpo').addEventListener('click', e => {
@@ -165,8 +165,28 @@ function desenharPuxa(soCorpo) {
   const pessoas = fx('Separador:', nomesDe(r.sep), 'sep') + fx('Atacado:', nomesDe(r.atac), 'sep') + fx('Pesos:', nomesDe(r.pesos), 'sep') + fx('Conf. unidades:', lerConf(r.cUni), 'conf') + fx('Conf. peso:', lerConf(r.cPeso), 'conf') + fx('Conf. total:', lerConf(r.cTot), 'conf');
   const corpo = '<div class="pxl">' + (env.length ? '<table class="lt"><thead><tr><th>Produto</th><th>GTIN</th><th>Fornecedor</th><th class="n">Enviado</th><th></th></tr></thead><tbody>' + env.map((e, k) => '<tr class="' + (x.cod === e.cod ? 'sel' : '') + '"><td class="w">' + esc(e.prod) + '</td><td>' + esc(gtinDeCod(e.cod) || e.cod) + '</td><td>' + esc(e.forn) + '</td><td class="n">' + (e.env === '' ? '—' : nf(e.env, e.un === 'kg' ? 3 : 0) + ' ' + esc(e.un)) + '</td><td><button type="button" class="ac" data-pxi="' + k + '">' + (x.cod === e.cod ? 'Escolhido' : 'Usar') + '</button></td></tr>').join('') + '</tbody></table>' : '<p class="hint">Nada encontrado nesse turno' + (q ? ' para “' + esc(x._pxQ) + '”' : '') + '.</p>') + '</div>' +
     '<div class="pxp"><b>Quem separou e conferiu a loja ' + esc(x.loja) + ' em ' + esc(br(turno)) + '</b>' + (doItem.length ? '<p class="hint">Este produto, pela Separação do turno: ' + esc(doItem.join(', ')) + '.</p>' : '') + (pessoas || '<p class="hint">Sem lançamento na Expedição desse dia.</p>') + '<p class="hint">Clique no nome para pôr ou tirar em “Quem separou” / “Quem conferiu”.</p></div>';
-  if (soCorpo && box.querySelector('.pxc')) { box.querySelector('.pxc').innerHTML = corpo; return; }
-  box.innerHTML = '<div class="pxh"><b>Puxar do turno</b><label class="f">Turno<select class="in" id="pxTurno">' + T.concat(T.indexOf(turno) < 0 ? [turno] : []).map(t => '<option value="' + t + '"' + (t === turno ? ' selected' : '') + '>' + esc(dataLonga(t)) + '</option>').join('') + '</select></label><label class="f" style="flex:1">Procurar produto<input class="in" id="pxBusca" value="' + esc(x._pxQ || '') + '" placeholder="nome, código, GTIN ou fornecedor"></label></div><div class="pxc">' + corpo + '</div>';
+  const memo = memoriaDivHtml(turno, x.loja, x.cod);
+  if (soCorpo && box.querySelector('.pxc')) { box.querySelector('.pxc').innerHTML = corpo + memo; return; }
+  box.innerHTML = '<div class="pxh"><b>Puxar do turno</b><label class="f">Turno<select class="in" id="pxTurno">' + T.concat(T.indexOf(turno) < 0 ? [turno] : []).map(t => '<option value="' + t + '"' + (t === turno ? ' selected' : '') + '>' + esc('Turno ' + br(t).slice(0, 5) + ' (' + dataLonga(t).split(',')[0].replace('-feira', '') + ') → entrega ' + br(somaIso(t, 1)).slice(0, 5)) + '</option>').join('') + '</select></label><label class="f" title="Outro dia de separação (ex.: a loja reclamou fora das 48 h)">ou o dia da separação<input class="in" type="date" id="pxDia" value="' + esc(turno) + '" style="width:150px"></label><label class="f" style="flex:1">Procurar produto<input class="in" id="pxBusca" value="' + esc(x._pxQ || '') + '" placeholder="nome, código, GTIN ou fornecedor"></label></div><div class="pxc">' + corpo + memo + '</div>';
+}
+/** Memória de cálculo de um produto numa loja e num dia de turno (guardada pelo app; o turno aberto vem da Pesagem). */
+function memoriaDivItens(turno, loja, cod) {
+  if (!turno || !loja || !cod) return null;
+  let g = typeof memoriaDoDia === 'function' ? memoriaDoDia(turno, loja) : null;
+  if (!g && S.turno === turno && typeof pesoPreenchido === 'function') g = pesoPreenchido().lojas.find(x => x.loja === String(loja)) || null;
+  if (!g) return null;
+  return g.itens.filter(i => codN(i.cod) === codN(cod)).map(i => Object.assign({}, i, i.liq === undefined ? (() => { const v = calcVals(i); return { tc: v.tc, te: v.te, tt: v.tt, liq: v.liq }; })() : {}));
+}
+function memoriaDivHtml(turno, loja, cod) {
+  if (!cod) return '';
+  const L = memoriaDivItens(turno, loja, cod);
+  if (!L) return '<div class="pxm"><b>Memória de cálculo</b><p class="hint">A memória de cálculo de ' + esc(br(turno)) + ' não está guardada no app (o app guarda desde 06/12/2026; dias antes disso só têm o kg na Expedição).</p></div>';
+  if (!L.length) return '<div class="pxm"><b>Memória de cálculo</b><p class="hint">Este produto não foi pesado para a loja ' + esc(loja) + ' em ' + esc(br(turno)) + '.</p></div>';
+  const ORIG = typeof ORIG_PAL === 'object' ? ORIG_PAL : {}, pal = i => s_(i.palO).split(' ').filter(Boolean).map(p => { const [o, kg] = p.split(':'); return ((ORIG[o] || {}).marca || o) + ' ' + nf(n_(kg), 1); }).join(' · ');
+  const tot = L.reduce((a, i) => a + n_(i.liq), 0);
+  return '<div class="pxm"><b>Memória de cálculo — loja ' + esc(loja) + ' · turno ' + esc(br(turno)) + '</b><table class="lt"><thead><tr><th>Nº pré</th><th class="n">Peso bruto</th><th class="n">Caixas</th><th class="n">Tara das caixas</th><th class="n">Tara das embalagens</th><th class="n">Tara do palete</th><th class="n">Tara total</th><th class="n">Peso líquido</th></tr></thead><tbody>' +
+    L.map(i => '<tr><td>' + esc(i.pre) + '</td><td class="n">' + f3(n_(i.bruto)) + '</td><td class="n">' + nf(n_(i.cx)) + ' × ' + nf(n_(i.pcx), 3) + '</td><td class="n">' + f3(n_(i.tc)) + '</td><td class="n">' + f3(n_(i.te)) + (n_(i.pcs) ? ' <span class="hint">(' + nf(n_(i.pcs)) + ' pç × ' + nf(n_(i.emb) * 1000, 1) + ' g)</span>' : '') + '</td><td class="n">' + f3(n_(i.pal)) + (pal(i) ? ' <span class="hint">' + esc(pal(i)) + '</span>' : '') + '</td><td class="n">' + f3(n_(i.tt)) + '</td><td class="n"><b>' + f3(n_(i.liq)) + '</b></td></tr>').join('') +
+    (L.length > 1 ? '<tr class="tot"><td>Total</td><td colspan="6"></td><td class="n">' + f3(tot) + '</td></tr>' : '') + '</tbody></table><p class="hint">Peso líquido = bruto − caixas × peso da caixa − peças × peso da embalagem − tara do palete. Compare com o que a loja recebeu.</p></div>';
 }
 /** Usar um produto da lista: preenche produto, códigos, fornecedor, enviado, unidade e turno. */
 function escolherEnvio(k) {

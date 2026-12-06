@@ -255,3 +255,7 @@ td.quem{white-space:normal}td.quem .ac{padding:2px 6px;font-size:11px;margin:1px
 /* Separação: equipe recolhida */
 .sepeq.fechado span.ac{padding:3px 8px;font-size:12px;border-radius:6px;background:var(--okSoft);border:1px solid var(--ok);color:var(--ok);font-weight:600}.sepeq .ac.abre{border-style:dashed;color:var(--acc)}.sepeq .vz{font-style:italic}
 .acg{font-size:10.5px;color:var(--amb);font-weight:600;margin-top:2px;white-space:nowrap}
+
+/* Divergências: memória de cálculo do produto */
+.pxm{margin-top:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--pane)}.pxm .lt{margin-top:6px}
+.pxc .pxm{grid-column:1/-1}

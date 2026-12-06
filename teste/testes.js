@@ -151,6 +151,10 @@
     rendTirar(A); const Y = calcExp(expDia(d)), m3 = Y.L.find(x => x.loja === '3');
     return { ok: ok1 && m3.itens === 2 && perto(m3.kg, 100) && !Y.L.find(x => x.loja === '7' && x.itens !== ''), det: 'loja 3: ' + l3.itens + ' itens, ' + l3.kg + ' kg (' + pesosTxt(l3) + ') · depois de tirar: ' + m3.itens + ' itens, ' + m3.kg + ' kg' };
   });
+  await caso('Divergência: com loja, dia e produto, aparece a memória de cálculo guardada daquele dia', () => {
+    const L = memoriaDivItens('2026-12-07', '3', '7702'), nada = memoriaDivItens('2026-12-07', '3', '999'), semDia = memoriaDivItens('2026-10-01', '3', '7702');
+    return { ok: L && L.length === 1 && perto(L[0].liq, 125.8) && nada && !nada.length && semDia === null, det: L ? 'líquido ' + L[0].liq + ' · outro produto: ' + (nada ? nada.length : '?') + ' · dia sem memória: ' + semDia : 'não achou' };
+  });
   await caso('Ligação: loja fora da lista entra na Expedição em ordem e o que não foi separado fica registrado com quem tirou', () => {
     S = diaNovo(); S.turno = '2026-11-30'; S.turnoFixo = true; S.resp = 'Thiago';
     importarRecs([{ pre: '920001', orig: '5', dest: '1', cod: '111', gtin: '111', prod: 'PRODUTO A', qPed: 12 }, { pre: '920002', orig: '5', dest: '987', cod: '111', gtin: '111', prod: 'PRODUTO A', qPed: 6 }, { pre: '920003', orig: '5', dest: '1', cod: '333', gtin: '333', prod: 'PRODUTO C', qPed: 4 }]);
