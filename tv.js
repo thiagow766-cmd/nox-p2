@@ -57,6 +57,7 @@ function tvQuadros() {
     { t: 'Turno de ' + dataLonga(ult), h: '<div class="tvks">' + big('Itens expedidos', nf(Xd.T.itens, 0)) + big('Peso', nf(Xd.T.kg / 1000, 1) + ' t', nf(Xd.T.kg, 0) + ' kg') + big('Lojas separadas', Xd.T.lojas) + big('Lojas conferidas', Xd.T.conf, 'conferência total') + big('Pendências', Xd.T.pend || '0', Xd.T.pend ? 'ver na Expedição' : 'nenhuma') + '</div>' },
     rk.length ? { t: 'Ranking de separação — ' + nomeMes(mes), h: barras(rk, 'itens', v => nf(v, 0) + ' itens') } : null,
     rc.length ? { t: 'Conferências — ' + nomeMes(mes), h: barras(rc, 'totConf', v => nf(v, 0), 'var(--ok)') } : null,
+    (() => { const rf = rankingFuncoes(A.C).slice(0, 8); return rf.length ? { t: 'Quem mais fez — ' + nomeMes(mes) + ' (pontos e funções)', h: barras(rf.map(c => Object.assign({}, c, { nome: c.nome + '  ·  ' + c.nFunc + '/7 funções' })), 'pontos', v => nf(v, 0) + ' pts', 'var(--amb)') } : null; })(),
     lj.length ? { t: 'Lojas que mais recebem — ' + nomeMes(mes), h: barras(lj, 'kg', v => v >= 1000 ? nf(v / 1000, 1) + ' t' : nf(v, 0) + ' kg', 'var(--amb)') } : null,
     Ld.length ? { t: 'Kg por loja em 3D — turno de ' + br(ult), h: '<div class="tv3d" id="tv3d"></div>', depois: () => barras3D($('tv3d'), Ld.map(x => x.loja), Ld.map(x => x.kg), { fmt: v => v >= 1000 ? nf(v / 1000, 1) + 't' : nf(v, 0) }) } : null,
     { t: 'Mapa de calor — ' + nomeMes(mes), h: mapaCalor(dm, false) },

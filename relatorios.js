@@ -27,8 +27,14 @@ function dadosRel(k, per) {
     if (/PARCIAL/.test(st)) cp.parciais++; else if (/NAO ENVIADO/.test(st)) cp.naoEnv++; else if (st && !/NAO SEPARADO/.test(st)) cp.completos++;
     if (s_(r[16]).trim()) cp.fora++;
     if (un === 'KG') { cp.pedKg += ped; cp.envKg += env; } else { cp.pedUn += ped; cp.envUn += env; } });
+  // faltas por loja: linhas parciais ou não enviadas e os produtos que mais faltaram
+  const fl = {}; CP.forEach(r => { const st = normE(r[15]); if (!/PARCIAL|NAO ENVIADO/.test(st)) return; const l = s_(r[4]).trim(), p = s_(r[7]).trim(); const o = fl[l] = fl[l] || { loja: l, parc: 0, nao: 0, prods: {} }; if (/PARCIAL/.test(st)) o.parc++; else o.nao++; o.prods[p] = (o.prods[p] || 0) + 1; });
+  cp.faltas = Object.values(fl).map(o => Object.assign(o, { tot: o.parc + o.nao, top: Object.keys(o.prods).sort((a, b) => o.prods[b] - o.prods[a]).slice(0, 3).map(p => p + (o.prods[p] > 1 ? ' (' + o.prods[p] + 'x)' : '')) })).sort((a, b) => b.tot - a.tot);
   cp.atendUn = cp.pedUn ? Math.min(100, cp.envUn / cp.pedUn * 100) : null; cp.atendKg = cp.pedKg ? cp.envKg / cp.pedKg * 100 : null;
-  return { I, A, T, ativos, top, dv, cp, tara: taraRel(per.datas), naoSep: per.datas.flatMap(d => ((expDia(d) || {}).naoSep || []).map(x => Object.assign({ d }, x))), lojasKg: A.porLoja.slice().sort((a, b) => b.kg - a.kg) };
+  // qualidade da separação: divergências a cada 100 itens separados, por quem separou
+  const itensDe = {}; A.C.forEach(c => { itensDe[normE(c.nome)] = c.itens; });
+  const qual = (dv.sep || []).filter(g => g.nome !== '(sem informação)').map(g => { const it = itensDe[normE(g.nome)] || 0; return { nome: g.nome, div: g.n, proc: g.proc, itens: it, taxa: it ? g.n / it * 100 : null }; }).sort((a, b) => (b.taxa || 0) - (a.taxa || 0));
+  return { I, A, T, ativos, top, dv, cp, qual, tara: taraRel(per.datas), naoSep: per.datas.flatMap(d => ((expDia(d) || {}).naoSep || []).map(x => Object.assign({ d }, x))), lojasKg: A.porLoja.slice().sort((a, b) => b.kg - a.kg) };
 }
 /* ---------- tara dos pallets de peso: conferente × média × balança do CD (vem da Pesagem de cada dia) ---------- */
 function taraRel(datas) {
@@ -104,6 +110,8 @@ function textoRel(k, per, ant) {
     L.push('• Lojas separadas: ' + nf(T.lojas, 0) + (per.datas.length > 1 ? ' em ' + per.datas.length + ' dias' : ''));
     L.push('• Conferências: ' + nf(T.totConf, 0) + ' · Pendências: ' + (T.pend || 'nenhuma'));
     const ts = D.top('sep', 1)[0], tp = D.top('pesos', 1)[0], tc = D.top('totConf', 1)[0];
+    const rfT = rankingFuncoes(D.A.C), poli = rfT.slice().sort((a, b) => b.nFunc - a.nFunc || b.pontos - a.pontos)[0];
+    if (rfT.length) { L.push('', '*Quem mais fez* (pontos = itens + lojas conferidas)'); rfT.slice(0, 5).forEach((c, k) => L.push((k + 1) + 'º ' + tcase(c.nome) + ' — ' + nf(c.pontos, 0) + ' pts · ' + c.nFunc + '/7 funções')); if (poli) L.push('• Mais polivalente: ' + tcase(poli.nome) + ' (' + poli.nFunc + ' de 7 funções)'); }
     if (ts || tp || tc) { L.push('', '*Destaques*'); if (ts) L.push('• Separação: ' + tcase(ts.nome) + ' (' + nf(ts.sep, 0) + ' itens)'); if (tp) L.push('• Pesos: ' + tcase(tp.nome) + ' (' + nf(tp.pesos, 0) + ' itens)'); if (tc) L.push('• Conferência: ' + tcase(tc.nome) + ' (' + nf(tc.totConf, 0) + ')'); }
     const tt = D.tara.T;
     if (tt.envios) { L.push('', '*Tara dos pallets de peso*'); L.push('• ' + (tt.dias > 1 ? 'Envios de peso (loja × dia): ' : 'Lojas com peso: ') + tt.envios + ' · só tara do conferente: ' + tt.soConf + ' · com média: ' + tt.media + (tt.pesei ? ' · balança do CD: ' + tt.pesei : '') + (tt.semMarca ? ' · sem marca: ' + tt.semMarca : ''));
@@ -130,7 +138,9 @@ function textoRel(k, per, ant) {
   if (relSec.cp && D.cp.linhas) {
     const c = D.cp; L.push('*Atendimento dos pedidos*');
     if (c.atendUn !== null) L.push('• Unidades/caixas: ' + nf(c.atendUn, 1) + '% atendido'); if (c.atendKg !== null) L.push('• Peso: ' + nf(c.envKg, 0) + ' kg enviados de ' + nf(c.pedKg, 0) + ' kg pedidos');
-    L.push('• Não enviados: ' + c.naoEnv + ' · Parciais: ' + c.parciais + ' · Fora do padrão: ' + c.fora); L.push('');
+    L.push('• Não enviados: ' + c.naoEnv + ' · Parciais: ' + c.parciais + ' · Fora do padrão: ' + c.fora);
+    if (c.faltas && c.faltas.length) L.push('• Lojas com mais faltas: ' + c.faltas.slice(0, 5).map(o => 'L' + o.loja + ' (' + o.tot + ')').join(' · '));
+    L.push('');
   }
   L.push('Atenciosamente,', M.resp || RESP_PADRAO);
   return L.join('\n');
@@ -151,6 +161,9 @@ function folhaRel(k, per, ant) {
       R(['Lojas separadas', nf(T.lojas, 0), cmp(T.lojas, B && B.T.lojas, v => nf(v, 0))]), R(['Conferências', nf(T.totConf, 0), cmp(T.totConf, B && B.T.totConf, v => nf(v, 0))]),
       R(['Dias com expedição', String(per.datas.length), B ? String(ant.datas.length) : '—']), R(['Pendências', String(T.pend || 0), B ? String(B.T.pend || 0) : '—'])] });
     if (!B) { const e = bl[bl.length - 1]; e.cols = e.cols.slice(0, 2); e.w = [0, 140]; e.num = [1]; e.rows = e.rows.map(r => R(r.c.slice(0, 2), r.cls)); } // sem período anterior, sem a coluna de comparação
+    const rfR = rankingFuncoes(D.A.C);
+    if (rfR.length) bl.push({ titulo: 'Quem mais fez (pontos = itens separados + lojas conferidas)', cols: ['#', 'Colaborador', 'Pontos', 'Itens', 'Conferências', 'Funções (de 7)', 'Quais'], w: [26, 110, 55, 50, 75, 80, 0], num: [2, 3, 4, 5], fonte: 8.5,
+      rows: rfR.map((c, k) => R([(k + 1) + 'º', c.nome, nf(c.pontos, 0), nf(c.itens, 0), nf(c.totConf, 0), String(c.nFunc), c.funcoes.join(', ')], k === 0 ? 'tot' : '')) });
     const ts = D.top('sep', 3), tp = D.top('pesos', 3), tc = D.top('totConf', 3);
     if (ts.length || tp.length || tc.length) bl.push({ titulo: 'Destaques', cols: ['Separação (itens)', 'Pesos (itens)', 'Conferência'], w: [0, 0, 0], num: [], fonte: 10, rows: [0, 1, 2].filter(i => ts[i] || tp[i] || tc[i]).map(i => R([ts[i] ? (i + 1) + 'º ' + tcase(ts[i].nome) + ' — ' + nf(ts[i].sep, 0) : '', tp[i] ? (i + 1) + 'º ' + tcase(tp[i].nome) + ' — ' + nf(tp[i].pesos, 0) : '', tc[i] ? (i + 1) + 'º ' + tcase(tc[i].nome) + ' — ' + nf(tc[i].totConf, 0) : ''])) });
     if (relPara === 'enc') {
@@ -181,6 +194,10 @@ function folhaRel(k, per, ant) {
           rows: d.DV.slice().sort((a, b) => s_(a.x.dRec).localeCompare(s_(b.x.dRec))).map(y => R([br(y.x.dRec).slice(0, 5), y.x.nf || '', y.x.loja || '', (y.x.prod || y.x.cod || '') + (y.x.forn ? ' (' + y.x.forn + ')' : ''), y.x.tipo || '', vaz(y.x.env) ? '' : nf(y.x.env, y.c.un === 'kg' ? 3 : 0) + ' ' + y.c.un, vaz(y.x.rec) ? '' : nf(y.x.rec, y.c.un === 'kg' ? 3 : 0), y.c.dif === null ? '' : nf(y.c.dif, y.c.un === 'kg' ? 3 : 0), y.c.prazo.ok === false ? 'fora' : y.c.prazo.ok ? 'ok' : '—', y.x.status || 'Aberta', [y.x.sep, y.x.conf].filter(Boolean).join(' / ')], stDiv(y.x.status) === 'aberta' ? 'pz' : '')) });
       }
     } }
+  if (relSec.div && D.qual.length) bl.push({ titulo: 'Qualidade da separação — divergências a cada 100 itens separados', cols: ['Quem separou', 'Itens separados', 'Divergências', 'Aceitas', 'A cada 100 itens'], w: [0, 90, 80, 70, 100], num: [1, 2, 3, 4], fonte: 9,
+    rows: D.qual.map(q => R([q.nome, nf(q.itens, 0), String(q.div), String(q.proc), q.taxa === null ? '—' : nf(q.taxa, 2)], q.taxa !== null && q.taxa >= 1 ? 'pz' : '')) });
+  if (relSec.cp && D.cp.faltas && D.cp.faltas.length) bl.push({ titulo: 'Faltas por loja — pedidos parciais ou não enviados', cols: ['Loja', 'Parciais', 'Não enviados', 'Total', 'O que mais faltou'], w: [50, 60, 75, 50, 0], num: [1, 2, 3], fonte: 8.5,
+    rows: D.cp.faltas.slice(0, 15).map(o => R(['Loja ' + o.loja, String(o.parc), String(o.nao), String(o.tot), o.top.join(' · ')])) });
   if (relSec.cp && D.cp.linhas) { const c = D.cp;
     bl.push({ titulo: 'Atendimento dos pedidos', cols: ['Indicador', 'Valor'], w: [0, 160], num: [1], fonte: 10, rows: [R(['Linhas de pedido (loja × produto)', nf(c.linhas, 0)])].concat(c.atendUn !== null ? [R(['Atendimento em unidades/caixas', nf(c.atendUn, 1) + '%'])] : [], c.pedKg ? [R(['Peso enviado / pedido', nf(c.envKg, 0) + ' / ' + nf(c.pedKg, 0) + ' kg'])] : [], [R(['Não enviados', String(c.naoEnv)]), R(['Parciais', String(c.parciais)]), R(['Fora do padrão', String(c.fora)])]) }); }
   if (bl.length) bl[bl.length - 1].depois = (bl[bl.length - 1].depois || []).concat(['', 'Atenciosamente,', M.resp || RESP_PADRAO]);

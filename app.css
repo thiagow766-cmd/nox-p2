@@ -285,8 +285,10 @@ body.segon .app{filter:blur(14px);pointer-events:none;user-select:none}
 .tvbar{height:4px;background:#E0A030;width:0;margin:1.4vh 0 2vh;border-radius:2px}
 .tvc{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
 .tvks{display:grid;grid-template-columns:repeat(auto-fit,minmax(16vw,1fr));gap:2vw}.tvk{background:#141D31;border:1px solid #26324A;border-radius:16px;padding:3vh 2vw}.tvk span{display:block;color:#9AA6BC;font-size:.85em;text-transform:uppercase;letter-spacing:.06em}.tvk b{display:block;font-size:3.4em;line-height:1.1;margin:1vh 0}.tvk i{color:#9AA6BC;font-style:normal;font-size:.8em}
-.tvb{display:grid;gap:1.6vh}.tvr{display:grid;grid-template-columns:3em 12em 1fr 7em;align-items:center;gap:1.2vw;font-size:1.15em}.tvr .p{color:#9AA6BC}.tvr .n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tvr .t{height:2.2vh;min-height:14px;background:#141D31;border-radius:99px;overflow:hidden}.tvr .t i{display:block;height:100%;border-radius:99px}.tvr .v{text-align:right;font-weight:700}
+.tvb{display:grid;gap:1.6vh}.tvr{display:grid;grid-template-columns:3em 16em 1fr 7em;align-items:center;gap:1.2vw;font-size:1.15em}.tvr .p{color:#9AA6BC}.tvr .n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tvr .t{height:2.2vh;min-height:14px;background:#141D31;border-radius:99px;overflow:hidden}.tvr .t i{display:block;height:100%;border-radius:99px}.tvr .v{text-align:right;font-weight:700}
 .tv3d{flex:1;min-height:50vh}.tvg svg{width:100%;height:auto;max-height:68vh}.tvg text{font-size:12px;fill:#9AA6BC}
 #tvTela .hm table{font-size:.62em;margin:auto}#tvTela .hm td{min-width:1.9em;height:1.6em}
 .tvp{display:flex;justify-content:center;gap:8px;margin-top:1.5vh}.tvp i{width:10px;height:10px;border-radius:50%;background:#26324A}.tvp i.on{background:#E0A030}
 .tvvz{text-align:center;color:#9AA6BC;font-size:1.4em}
+
+.fnc{display:inline-block;font-size:11px;padding:1px 6px;margin:1px 3px 1px 0;border-radius:99px;background:var(--accSoft);color:var(--acc);font-weight:600}

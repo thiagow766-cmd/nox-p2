@@ -187,6 +187,10 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
   - Mapa de calor lojas × dias no Painel (mês/semana): mais escuro = mais itens, borda vermelha = alerta; clique abre o dia na Expedição.
   - Kg por loja em 3D no Painel (three.js; arraste para girar).
   - App instalável: botão "Instalar app" na barra quando o Chrome oferece; atalhos do app instalado (Triagem, Separação, Pesagem, Expedição e "Modo TV", que abre o Painel já em modo TV pelo #tv). Continua sendo o Chrome — nada para instalar no PC do trabalho.
+- v0.18.0 (06/12, itens 10, 16 e 20 — decididos pelo Claude porque o Thiago devolveu a lista sem respostas):
+  - Item 20, Resumo do dia: mostrava só o pedido. Agora mostra o turno como está: caixas a descer por grupo, kg pesado (líquido) e quantos lotes já foram pesados, itens fora da pré, quem tirou cada loja e "atualizado em". Hipótese — falta o Thiago confirmar que era isso.
+  - Item 10, quem mais fez: pontos = itens separados (Separador, Atacado, FIFO, Pesos) + lojas conferidas (Conf. unid., peso, total), 1 ponto cada; polivalência = quantas das 7 funções a pessoa fez. Quadro "Quem mais fez" no Painel da expedição (com "Mais polivalente"), quadro no Modo TV e nos Relatórios (PDF e texto).
+  - Item 16, relatórios novos: "Qualidade da separação" (divergências a cada 100 itens separados, por quem separou) e "Faltas por loja" (pedidos parciais ou não enviados e os produtos que mais faltaram), no PDF; lojas com mais faltas no texto.
 - Item 13: nova aba "Contagem de paletes" (Controle), igual à folha "Contagem de lojas 0.2" do Drive: por loja o nº de paletes e quem contou/conferiu a saída; 1ª e 2ª viagem com 5 caminhões (placa/motorista + lojas, soma os paletes); avisos de loja sem quem contou e loja fora das viagens; folha em PDF (também em Folhas e PDFs). Guardada por dia em M.contagem.
 - Folhas em PDF: separação, balança, tara, empilhador, empilhador pallets, resumo do dia, pesagem, não separar, memória de cálculo, resumo para nota, PDF do dia; expedição do dia e resumo do período; divergências.
 - Nome da empresa (5M) retirado da memória de cálculo e do Word (pedido do Thiago: nenhuma referência à 5M).

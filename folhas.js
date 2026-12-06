@@ -56,17 +56,23 @@ const FOLHAS = {
     const T = itens().filter(i => i.tipo === 'unidade' || i.tipo === 'peso').map(i => ({ i, t: palCurto(i.calc) })).sort((a, b) => (b.t === null ? -1 : b.i.calc.cx / b.i.calc.P) - (a.t === null ? -1 : a.i.calc.cx / a.i.calc.P));
     const ch = T.reduce((t, x) => t + (x.t === null ? 0 : x.i.calc.n), 0), inc = T.filter(x => x.t !== null && x.i.calc.rest).length;
     return { titulo: 'Empilhador — pallets a descer', blocos: [{ cols: ['Cód.', 'Produto', 'Pallets'], w: [70, 0, 220], num: [], fonte: 12, rows: T.map(x => R([x.i.cod, x.i.prod, x.t === null ? (x.i.calc.cx == null ? 'falta caixas ou Un/cx' : 'falta amarração/altura') : x.t])).concat([R(['TOTAL', T.length + ' produtos', ch + ' pallets' + (inc ? ' + ' + inc + ' incompletos' : '')], 'tot')]) }] }; } },
-  res: { nome: 'Resumo do dia', ori: 'l', nota: 'Números por grupo e a lista do que não será separado hoje.', fazer() {
-    const T = itens(true), g = t => T.filter(i => (i.tipo || '') === t), soma = l => l.reduce((a, i) => a + i.total, 0), lj = l => new Set(l.flatMap(i => Object.keys(i.lojas))).size;
-    const kg = g('peso').reduce((a, i) => a + (pos(i.kg) ? i.total * i.kg : i.total), 0), NS = g('nao_separar').filter(i => !i.nunca);
-    const rows = [R(['UNITÁRIO — separar hoje', String(g('unidade').length), nf(soma(g('unidade'))), String(lj(g('unidade'))), '']), R(['PESO — separar hoje', String(g('peso').length), nf(soma(g('peso'))), String(lj(g('peso'))), g('peso').length ? nf(kg, 1) : '']), R(['NÃO SEPARAR HOJE', String(NS.length), nf(soma(NS)), String(lj(NS)), ''])];
-    if (g('').length) rows.push(R(['SEM CLASSIFICAR (fora das folhas)', String(g('').length), nf(soma(g(''))), String(lj(g(''))), '']));
-    rows.push(R(['Volumes a separar hoje (Unitário + Peso)', '', nf(soma(g('unidade')) + soma(g('peso'))), '', ''], 'tot'));
-    const excl = T.flatMap(i => Object.keys(i.lojasExcl).map(l => R([i.cod, i.prod, 'Loja ' + l + ' (' + nf(i.lojasExcl[l]) + ')'])));
-    return { titulo: 'Resumo do dia', sub: 'Lojas atendidas hoje: ' + new Set(T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso').flatMap(i => Object.keys(i.lojas))).size, blocos: [
-      { cols: ['Grupo', 'Produtos', 'Volumes pedidos', 'Nº lojas', 'Kg estimado'], w: [0, 70, 100, 70, 90], num: [1, 2, 3, 4], rows },
+  res: { nome: 'Resumo do dia', ori: 'l', nota: 'Números do turno como estão agora: pedido, caixas a descer, kg pesado, o que ficou fora e os itens fora da pré.', fazer() {
+    const T = itens(true), g = t => T.filter(i => (i.tipo || '') === t && !i.nunca), soma = l => l.reduce((a, i) => a + i.total, 0), lj = l => new Set(l.flatMap(i => Object.keys(i.lojas))).size, cx = l => l.reduce((a, i) => a + (i.calc && i.calc.cx || 0), 0);
+    const kgEst = g('peso').reduce((a, i) => a + (pos(i.kg) ? i.total * i.kg : i.total), 0), NS = g('nao_separar');
+    const LP = linhasPeso().flatMap(x => x.linhas), pes = LP.filter(x => !vaz(x.H)), kgLiq = pes.reduce((a, x) => a + n_(x.N), 0), FA = S.fora || [];
+    const rows = [R(['UNITÁRIO — separar hoje', String(g('unidade').length), nf(soma(g('unidade'))), String(lj(g('unidade'))), nf(cx(g('unidade'))), '', '']),
+      R(['PESO — separar hoje', String(g('peso').length), nf(soma(g('peso'))), String(lj(g('peso'))), nf(cx(g('peso'))), g('peso').length ? nf(kgEst, 1) : '', LP.length ? nf(kgLiq, 1) + ' (' + pes.length + ' de ' + LP.length + ' lotes)' : '']),
+      R(['NÃO SEPARAR HOJE', String(NS.length), nf(soma(NS)), String(lj(NS)), '', '', ''])];
+    if (FA.length) rows.push(R(['FORA DA PRÉ (item forçado)', String(FA.length), nf(FA.reduce((a, x) => a + n_(x.un || x.cx), 0)), String(new Set(FA.map(x => x.loja)).size), nf(FA.reduce((a, x) => a + n_(x.cx), 0)), '', '']));
+    if (g('').length) rows.push(R(['SEM CLASSIFICAR (fora das folhas)', String(g('').length), nf(soma(g(''))), String(lj(g(''))), '', '', '']));
+    rows.push(R(['Volumes a separar hoje (Unitário + Peso)', '', nf(soma(g('unidade')) + soma(g('peso'))), '', nf(cx(g('unidade')) + cx(g('peso'))), '', ''], 'tot'));
+    const excl = T.filter(i => !i.nunca).flatMap(i => Object.keys(i.lojasExcl).map(l => { const q = ((S.quem || {})['ns|' + i.cod + '|' + l]) || {}; return R([i.cod, i.prod, 'Loja ' + l + ' (' + nf(i.lojasExcl[l]) + ')', q.por ? q.por + (q.em ? ' ' + new Date(q.em).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '') : '']); }));
+    const agora = new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    return { titulo: 'Resumo do dia', sub: 'Lojas atendidas hoje: ' + new Set(T.filter(i => (i.tipo === 'unidade' || i.tipo === 'peso') && !i.nunca).flatMap(i => Object.keys(i.lojas)).concat(FA.map(x => x.loja))).size + ' · atualizado em ' + agora, blocos: [
+      { cols: ['Grupo', 'Produtos', 'Volumes pedidos', 'Nº lojas', 'Caixas a descer', 'Kg estimado', 'Kg pesado (líquido)'], w: [0, 60, 90, 60, 80, 80, 130], num: [1, 2, 3, 4, 5, 6], rows },
       { titulo: 'Não separar hoje', cols: ['Cód.', 'Produto', 'Qtde pedida'], w: [70, 0, 100], num: [2], rows: NS.length ? NS.map(i => R([i.cod, i.prod, nf(i.total)])) : [R(['', 'Nenhum produto.', ''])] },
-      { titulo: 'Não separar hoje para algumas lojas', cols: ['Cód.', 'Produto', 'Loja (qtde)'], w: [70, 0, 160], num: [], rows: excl.length ? excl : [R(['', 'Nenhuma loja fora hoje.', ''])] }] }; } },
+      { titulo: 'Não separar hoje para algumas lojas', cols: ['Cód.', 'Produto', 'Loja (qtde)', 'Tirado por'], w: [70, 0, 140, 110], num: [], rows: excl.length ? excl : [R(['', 'Nenhuma loja fora hoje.', '', ''])] }]
+      .concat(FA.length ? [{ titulo: 'Fora da pré-transferência', cols: ['Loja', 'Produto', 'Caixas', 'Unidades', 'Lançado por'], w: [50, 0, 70, 80, 110], num: [2, 3], rows: FA.map(x => R([x.loja, x.prod, vaz(x.cx) ? '' : nf(x.cx), vaz(x.un) ? '' : nf(x.un), x.por || ''])) }] : []) }; } },
   peso: { nome: 'Pesagem (aba Peso)', ori: 'l', nota: 'A pesagem com o que já foi digitado; líquido calculado.', fazer() {
     return { titulo: 'Pré-transferência — peso', blocos: linhasPeso().map((g, k) => ({ titulo: 'Loja destino ' + g.loja, loja: g.loja, cols: ['Nº pré', 'Orig.', 'Dest.', 'Cód.', 'Produto', 'Qtde ped.', 'Peso bruto', 'Cxs', 'Peso cx', 'Pç/cx', 'Peso emb', 'Tara palete', 'Peso líquido'], w: [62, 32, 32, 44, 0, 52, 58, 34, 46, 38, 48, 56, 64], num: [5, 6, 7, 8, 9, 10, 11, 12], alto: 22,
       rows: g.linhas.map(x => R([x.pre, x.orig, x.loja, x.cod, x.prod, nf(x.ped), vaz(x.H) ? '' : f3(x.H), s_(x.I), vaz(x.J) ? '' : f3(x.J), s_(x.K), vaz(x.L) ? '' : f3(x.L), vaz(x.M) ? '' : f3(x.M), vaz(x.H) ? '' : f3(x.N)])) })) }; } },

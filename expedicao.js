@@ -200,6 +200,14 @@ function agregarExp(datas) {
       p.itens += x.itens || 0; p.itP += lerCelula(x.r.pesos).total + (x.rend ? x.rend.tot : 0); p.kg += x.kg; p.dias++; }); });
   return { C: Object.values(col), porDia, porLoja: ordL(porLoja).map(l => porLoja[l]), T };
 }
+/* ---------- quem mais fez: pontos e polivalência (item 10, 06/12) ----------
+   Pontos = 1 por item separado (Separador, Atacado, FIFO, Pesos) + 1 por loja conferida (Conf. unid., Conf. peso, Conf. total).
+   Polivalência = quantas das 7 funções a pessoa fez no período. */
+const FUNC7 = [['sep', 'Separador'], ['atac', 'Atacado'], ['fifo', 'FIFO'], ['pesos', 'Pesos'], ['cUni', 'Conf. unid.'], ['cPeso', 'Conf. peso'], ['cTot', 'Conf. total']];
+function rankingFuncoes(C) {
+  return C.map(c => { const f = FUNC7.filter(x => c[x[0]] > 0); return Object.assign({}, c, { pontos: (c.itens || 0) + (c.totConf || 0), nFunc: f.length, funcoes: f.map(x => x[1]) }); })
+    .filter(c => c.pontos > 0).sort((a, b) => b.pontos - a.pontos || b.nFunc - a.nFunc || a.nome.localeCompare(b.nome));
+}
 function periodosExp() {
   const ds = datasExp(), meses = [...new Set(ds.map(d => d.slice(0, 7)))].reverse(), out = [];
   meses.forEach(m => { out.push({ id: 'm' + m, nome: 'Mês de ' + EXP_MESES[Number(m.slice(5)) - 1].toLowerCase() + ' de ' + m.slice(0, 4), datas: ds.filter(d => d.slice(0, 7) === m) });
@@ -633,6 +641,9 @@ TELAS.exppainel = function () {
     '<div class="leg" style="margin-top:10px"><span><i style="background:var(--acc)"></i>Unidades</span><span><i style="background:var(--amb)"></i>Peso</span><span><i style="background:var(--ok)"></i>Total</span></div></div></div>' +
     '<div class="card"><div class="hd"><h3>' + meio.t + '</h3></div>' + meio.b + '</div>' +
     '<div class="card"><div class="hd"><h3>Lojas que mais recebem</h3><span class="sub">KG</span></div><div class="bd">' + (lj.map(p => hbar('Loja ' + p.loja, p.kg, lj[0].kg, p.kg >= 1000 ? nf(p.kg / 1000, 1) + ' t' : nf(p.kg, 0) + ' kg', 'var(--amb)')).join('') || '<span class="hint">Sem peso lançado.</span>') + '</div></div></div>';
+  const rf = rankingFuncoes(A.C), maisPoli = rf.slice().sort((a, b) => b.nFunc - a.nFunc || b.pontos - a.pontos)[0];
+  if (rf.length) h += '<div class="card" style="margin-bottom:16px"><div class="hd"><h3>Quem mais fez</h3><span class="sub">pontos = itens separados + lojas conferidas · funções = quantas das 7 a pessoa fez</span>' + (maisPoli ? '<div class="r"><span class="st ok">Mais polivalente: ' + esc(maisPoli.nome) + ' (' + maisPoli.nFunc + ' de 7)</span></div>' : '') + '</div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>#</th><th>Colaborador</th><th class="n">Pontos</th><th class="n">Itens</th><th class="n">Conferências</th><th class="n">Funções</th><th>Quais</th></tr></thead><tbody>' +
+    rf.map((c, k) => '<tr><td>' + (k + 1) + 'º</td><td><b>' + esc(c.nome) + '</b></td><td class="n"><b>' + nf(c.pontos, 0) + '</b></td><td class="n">' + nf(c.itens, 0) + '</td><td class="n">' + nf(c.totConf, 0) + '</td><td class="n">' + c.nFunc + '/7</td><td>' + c.funcoes.map(f => '<span class="fnc">' + esc(f) + '</span>').join('') + '</td></tr>').join('') + '</tbody></table></div></div>';
   h += '<div class="card" style="margin-bottom:16px"><div class="hd"><h3>Por colaborador</h3></div>' + tabelaColab(A.C.filter(c => c.itens || c.totConf), ppKind !== 'dia').replace('class="tw"', 'class="tw" style="border:0;box-shadow:none"') + '</div>';
   h += '<div class="card"><div class="hd"><h3>Por loja</h3></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Loja</th><th class="n">Itens</th><th class="n">Itens de pesos</th><th class="n">KG</th><th class="n">KG por item de pesos</th><th class="n">Dias atendida</th><th class="n">Itens por dia</th></tr></thead><tbody>' +
     A.porLoja.map(p => '<tr><td><b>' + esc(p.loja) + '</b></td><td class="n">' + nf(p.itens, 0) + '</td><td class="n">' + nf(p.itP, 0) + '</td><td class="n">' + nf(p.kg, 0) + '</td><td class="n">' + (p.itP ? nf(p.kg / p.itP, 1) : '—') + '</td><td class="n">' + p.dias + '</td><td class="n">' + nf(p.itens / p.dias, 1) + '</td></tr>').join('') + '</tbody></table></div></div>';

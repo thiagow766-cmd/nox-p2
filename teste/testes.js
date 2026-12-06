@@ -167,6 +167,18 @@
     return { ok: igualB(ok1.dekRaw, r.dekRaw) && errada && igualB(rec.dekRaw, r.dekRaw) && okE.admkRaw === null && lida === 'adri99' && volta.b === 'ção' && !/senhaForte8|adri99/.test(JSON.stringify(meta)),
       det: 'senha certa ✓ · errada recusada: ' + errada + ' · código ✓ · encarregado sem chave do admin: ' + (okE.admkRaw === null) + ' · admin leu: ' + lida + ' · nenhuma senha em texto puro no aparelho: ' + !/senhaForte8|adri99/.test(JSON.stringify(meta)) };
   });
+  await caso('Quem mais fez: pontos = itens + lojas conferidas; funções = quantas das 7', () => {
+    const d = '2026-11-11'; expM().dias[d] = { L: { '1': { sep: 'KELVIN 5', pesos: 'THIAGO 2', cPeso: 'THIAGO', cUni: 'RODOLFO', cTot: 'RODOLFO' }, '2': { atac: 'KELVIN 1', fifo: 'KELVIN 2', cUni: 'THIAGO' } } };
+    const R = rankingFuncoes(agregarExp([d]).C), k = R.find(c => c.nome === 'KELVIN'), t = R.find(c => c.nome === 'THIAGO'), r = R.find(c => c.nome === 'RODOLFO');
+    return { ok: R[0].nome === 'KELVIN' && k.pontos === 8 && k.nFunc === 3 && t.pontos === 4 && t.nFunc === 3 && r.pontos === 2 && r.nFunc === 2, det: R.map(c => c.nome + ' ' + c.pontos + ' pts ' + c.nFunc + '/7').join(' · ') };
+  });
+  await caso('Resumo do dia mostra o que aconteceu: caixas a descer, kg pesado e lotes pesados', () => {
+    S = diaNovo(); S.turno = '2026-12-07'; S.turnoFixo = true;
+    importarRecs([{ pre: '960001', orig: '5', dest: '3', cod: '7702', gtin: '7702', prod: 'PATINHO TESTE KG', qPed: 100 }]);
+    const d = dec('7702'); d.tipo = 'peso'; d.kgcx = 25; d.lay = 6; d.alt = 6; d.tara = { forn: 'Teste', cx: 1, pcs: 5, te: 10 }; _cache = null;
+    S.peso['960001|7702'] = { H: 150, I: 4, M: 20 }; _cache = null; const F = FOLHAS.res.fazer(), lp = F.blocos[0].rows.find(r => /^PESO/.test(r.c[0]));
+    return { ok: F.blocos[0].cols.indexOf('Kg pesado (líquido)') >= 0 && /125,8/.test(lp.c[6]) && /1 de 1 lotes/.test(lp.c[6]) && /atualizado em/.test(F.sub), det: lp.c.join(' | ') + ' · ' + F.sub };
+  });
   await caso('Ligação: loja fora da lista entra na Expedição em ordem e o que não foi separado fica registrado com quem tirou', () => {
     S = diaNovo(); S.turno = '2026-11-30'; S.turnoFixo = true; S.resp = 'Thiago';
     importarRecs([{ pre: '920001', orig: '5', dest: '1', cod: '111', gtin: '111', prod: 'PRODUTO A', qPed: 12 }, { pre: '920002', orig: '5', dest: '987', cod: '111', gtin: '111', prod: 'PRODUTO A', qPed: 6 }, { pre: '920003', orig: '5', dest: '1', cod: '333', gtin: '333', prod: 'PRODUTO C', qPed: 4 }]);
