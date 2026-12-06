@@ -60,14 +60,14 @@ $('v-cadastros').addEventListener('click', e => {
     if (!conf.length) { carregarArquivoAmarr(true); return; }
     janela('Carregar amarração do arquivo', '<p>' + conf.length + ' produto(s) já têm valor diferente (cadastro → arquivo):</p><ul>' + conf.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul>',
       [['Usar o valor do arquivo', 'pri', () => carregarArquivoAmarr(true)], ['Manter o cadastro (arquivo só preenche o vazio)', '', () => carregarArquivoAmarr(false)], ['Cancelar', '', null]]); return; }
-  if (t.id === 'bkBaixar') { baixarArquivo('NOX-P2_backup_' + isoHoje() + '.json', JSON.stringify({ app: 'NOX P2', versao: 1, em: new Date().toISOString(), dia: S, cad: M })); return; }
+  if (t.id === 'bkBaixar') { (typeof segEnvelope === 'function' ? segEnvelope(S, M) : Promise.resolve(JSON.stringify({ app: 'NOX P2', versao: 1, em: new Date().toISOString(), dia: S, cad: M }))).then(txt => baixarArquivo('NOX-P2_backup_' + isoHoje() + '.json', txt)); return; }
   if (t.id === 'cadZerar') { janela('Zerar cadastros?', '<p>Apaga banco de tara, paletização, memória de produtos, médias e histórico deste navegador. Não tem volta (a não ser por um backup).</p>', [['Zerar', 'dng', async () => { if (typeof copiaAntes === 'function') await copiaAntes('zerar cadastros'); const r = M.resp; M = cadNovo(); M.resp = r; mudou(); desenhar(); aviso('Cadastros zerados.'); }], ['Cancelar', '', null]]); return; }
 });
 $('v-cadastros').addEventListener('change', async e => {
   const t = e.target;
   if (t.dataset.bf) { const b = M.banco[t.dataset.bc][Number(t.dataset.bk)]; b[t.dataset.bf] = t.dataset.bf === 'forn' ? s_(t.value).trim() : numV(t.value); b.data = hojeBR(); mudou(); desenhar(); return; }
   if (t.dataset.pf) { const x = M.pal[t.dataset.pc]; x[t.dataset.pf] = numV(t.value); x.data = hojeBR(); mudou(); desenhar(); return; }
-  if (t.id === 'bkArq' && t.files[0]) { try { const j = JSON.parse(await t.files[0].text()); if (!j.cad || !j.dia) throw new Error('arquivo não é um backup do NOX P2');
+  if (t.id === 'bkArq' && t.files[0]) { try { const j0 = JSON.parse(await t.files[0].text()); if (j0.app !== 'NOX P2' || !(j0.enc || (j0.cad && j0.dia))) throw new Error('arquivo não é um backup do NOX P2'); const j = typeof segAbrirBackup === 'function' ? await segAbrirBackup(j0) : j0; if (!j.cad || !j.dia) throw new Error('backup vazio');
       janela('Restaurar backup de ' + esc(new Date(j.em).toLocaleString('pt-BR')) + '?', '<p>Substitui o dia e os cadastros deste navegador pelo backup.</p>', [['Restaurar', 'pri', async () => { if (typeof copiaAntes === 'function') await copiaAntes('restaurar backup de arquivo'); S = j.dia; M = j.cad; mudou(); desenhar(); aviso('Backup restaurado.'); }], ['Cancelar', '', null]]); }
     catch (err) { aviso('Não consegui ler o backup: ' + err.message, 'bad'); } t.value = ''; return; }
   if (t.id === 'xlArq' && t.files[0]) { try { importarPlanilha(XLSX.read(await t.files[0].arrayBuffer(), { type: 'array' })); } catch (err) { aviso('Não consegui ler a planilha: ' + err.message, 'bad'); } t.value = ''; }

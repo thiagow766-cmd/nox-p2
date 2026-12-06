@@ -62,8 +62,10 @@ async function idbGravar(pares) { const db = _db || (_db = await idbDados()); re
 /** Carrega o turno (S) e os cadastros (M). Na primeira vez traz os dados que estavam no localStorage para o IndexedDB. */
 async function carregar() {
   let dia = null, cad = null, veioDoLs = false;
-  try { const r = await idbLer(['dia', 'cad']); dia = r.dia || null; cad = r.cad || null; ARMAZ = 'idb'; } catch (e) { console.warn('IndexedDB indisponível, usando localStorage:', e); ARMAZ = 'ls'; }
-  if (!dia && !cad) { try { dia = JSON.parse(localStorage.getItem(KEY_DIA)); } catch (e) { dia = null; } try { cad = JSON.parse(localStorage.getItem(KEY_CAD)); } catch (e) { cad = null; } veioDoLs = !!(dia || cad); }
+  try { const r = await idbLer(['dia', 'cad', 'seg']); dia = r.dia || null; cad = r.cad || null; ARMAZ = 'idb';
+    if (r.seg && typeof segLoginInicial === 'function') { await segLoginInicial(r.seg); dia = await segAbrir(dia); cad = await segAbrir(cad); } }
+  catch (e) { if (typeof SEG !== 'undefined' && SEG.on) throw e; console.warn('IndexedDB indisponível, usando localStorage:', e); ARMAZ = 'ls'; }
+  if (!dia && !cad && !(typeof SEG !== 'undefined' && SEG.on)) { try { dia = JSON.parse(localStorage.getItem(KEY_DIA)); } catch (e) { dia = null; } try { cad = JSON.parse(localStorage.getItem(KEY_CAD)); } catch (e) { cad = null; } veioDoLs = !!(dia || cad); }
   S = dia; M = cad;
   if (!S || !Array.isArray(S.recs)) S = diaNovo();
   if (!M || !M.banco) M = cadNovo();
@@ -79,12 +81,15 @@ function salvarJa() {
   clearTimeout(_tSalvar); _tSalvar = null;
   if (ARMAZ === 'idb') {
     let dia, cad; try { dia = JSON.parse(JSON.stringify(S)); cad = JSON.parse(JSON.stringify(M)); } catch (e) { aviso('Não consegui preparar os dados para guardar: ' + e.message, 'bad'); return; }
-    _gravando = _gravando.then(() => idbGravar({ dia, cad })).catch(e => {
+    const seg = typeof SEG !== 'undefined' && SEG.on;
+    _gravando = _gravando.then(async () => idbGravar(seg ? { dia: await segFechar(dia), cad: await segFechar(cad), seg: SEG.meta } : { dia, cad })).catch(e => {
       console.error(e);
+      if (seg) { aviso('NÃO consegui guardar no navegador (' + e.message + '). Baixe um backup em Cadastros agora.', 'bad'); return; }   // com login nada vai para a reserva em texto puro
       try { localStorage.setItem(KEY_DIA, JSON.stringify(S)); localStorage.setItem(KEY_CAD, JSON.stringify(M)); ARMAZ = 'ls'; aviso('O banco do navegador falhou (' + e.message + '); guardei na reserva. Faça um backup em Cadastros.', 'bad'); }
       catch (e2) { aviso('NÃO consegui guardar no navegador: ' + e2.message + '. Baixe um backup em Cadastros agora.', 'bad'); } });
     return;
   }
+  if (typeof SEG !== 'undefined' && SEG.on) { aviso('O banco do navegador não está funcionando: com login ativado não guardo em texto puro. Baixe um backup agora.', 'bad'); return; }
   try { localStorage.setItem(KEY_DIA, JSON.stringify(S)); localStorage.setItem(KEY_CAD, JSON.stringify(M)); }
   catch (e) { aviso('NÃO consegui guardar no navegador (' + e.message + '). Baixe um backup em Cadastros agora.', 'bad'); }
 }
@@ -308,7 +313,7 @@ function resumoTaraTurno() {
 /* ---------- quem tirou / não separou (vai para a Expedição e os relatórios) ----------
    S.quem[chave] = { por, em } no momento da decisão. Chaves: 'tipo|cod' (Não separar hoje), 'ns|cod|loja' (não separou para a loja),
    'af|pedido|k|loja' (atacado: loja desmarcada). S.excl = pedidos de atacado tirados do dia. Futuro login: trocar quemAgora(). */
-function quemAgora() { return (S && S.resp) || (M && M.resp) || RESP_PADRAO; }
+function quemAgora() { return (typeof SEG !== 'undefined' && SEG.on && SEG.user && SEG.user.nome) || (S && S.resp) || (M && M.resp) || RESP_PADRAO; }
 function marcarQuem(chave, liga) { S.quem = S.quem || {}; if (liga) S.quem[chave] = { por: quemAgora(), em: new Date().toISOString() }; else delete S.quem[chave]; }
 /** Tudo o que foi pedido e não vai: [{ loja, cod, prod, q, motivo, por, em }] por loja e produto. */
 function naoSeparadosTurno() {

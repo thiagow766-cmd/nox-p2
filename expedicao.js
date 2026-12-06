@@ -367,7 +367,8 @@ function escolherDiaPadrao() {
 }
 TELAS.expedicao = function () {
   if (!expData || diasDisponiveis().indexOf(expData) < 0) expData = escolherDiaPadrao();
-  const abas = [['dia', 'Dia'], ['mes', 'Abrir mês'], ['equipe', 'Equipe e lojas']];
+  const adm = typeof segAdmin !== 'function' || segAdmin(), abas = [['dia', 'Dia']].concat(adm ? [['mes', 'Abrir mês'], ['equipe', 'Equipe e lojas']] : []);   // encarregado: só o dia
+  if (!adm) expAba = 'dia';
   let h = '<div class="tabs" style="margin-top:-4px">' + abas.map(a => '<button data-ea="' + a[0] + '" class="' + (expAba === a[0] ? 'on' : '') + '">' + a[1] + '</button>').join('') + '</div>';
   if (expAba === 'mes') h += telaAbrirMes(); else if (expAba === 'equipe') h += telaExpEquipe(); else h += telaExpDia();
   $('v-expedicao').innerHTML = h;
@@ -382,7 +383,7 @@ function telaExpDia() {
     '<button class="bt" id="expApp"' + (S.recs.length ? '' : ' disabled title="Sem turno importado na Triagem"') + '>' + ICO.down + 'Puxar do dia do app</button>' +
     '<label class="bt" for="expDocx">' + ICO.doc + 'Importar memória</label><input type="file" id="expDocx" accept=".docx" multiple hidden>' +
     '<button class="bt" id="expRep">' + ICO.rep + 'Repetir conferentes do dia anterior</button>' +
-    botaoTrazerMes('expXlD') +
+    (typeof segAdmin !== 'function' || segAdmin() ? botaoTrazerMes('expXlD') : '') +
     '<button class="bt pri" id="expPdf">' + ICO.pdf + 'PDF do dia</button></div>');
   h += '<div id="expK"></div>';
   h += '<div class="card" style="margin-bottom:16px"><div class="hd"><h3>Lançar por colaborador</h3><span class="sub">Quando alguém te passa várias lojas de uma vez</span></div><div class="bd"><div class="quick">' +

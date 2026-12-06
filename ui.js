@@ -2,9 +2,10 @@
 'use strict';
 const TELAS = {};            // nome -> função que desenha a tela
 let telaAtual = 'painel';
-const VIEWS = ['painel', 'triagem', 'atacado', 'empilhador', 'separacao', 'peso', 'memoria', 'pallets', 'folhas', 'cpedidos', 'expedicao', 'exppainel', 'divergencias', 'relatorios', 'inventario', 'contagem', 'rendimento', 'cadastros', 'medias', 'historico'];
+const VIEWS = ['painel', 'triagem', 'atacado', 'empilhador', 'separacao', 'peso', 'memoria', 'pallets', 'folhas', 'cpedidos', 'expedicao', 'exppainel', 'divergencias', 'relatorios', 'inventario', 'contagem', 'rendimento', 'cadastros', 'seguranca', 'medias', 'historico'];
 function rota() {
   let v = (location.hash || '#painel').slice(1); if (VIEWS.indexOf(v) < 0) v = 'painel';
+  if (typeof segPode === 'function' && !segPode(v)) { aviso('Esta tela é só do administrador.', 'bad'); v = 'painel'; if (location.hash !== '#painel') { history.replaceState(null, '', '#painel'); } }
   telaAtual = v;
   const na = document.querySelector('#nav a[data-v="' + v + '"]'), gp = na ? (function (a) { let p = a.previousElementSibling; while (p && p.tagName !== 'H4') p = p.previousElementSibling; return p ? p.textContent : ''; })(na) : '';
   $('crumb').innerHTML = esc(gp) + ' / <b>' + esc(na ? na.textContent.replace(/\s*\d+\s*$/, '').trim() : '') + '</b>';

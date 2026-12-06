@@ -1,0 +1,203 @@
+/* NOX P2 — login e segurança (pedido do Thiago, 06/12/2026).
+   - Administrador (Thiago Wesle) + encarregados. Encarregado só usa o turno (Triagem, Separação, Pesagem, folhas, Expedição do dia, Contagem).
+   - Os dados do navegador (turno e cadastros) ficam CRIPTOGRAFADOS (AES-GCM 256). A chave dos dados (DEK) é guardada
+     embrulhada pela senha de cada usuário (PBKDF2-SHA256, 310 mil voltas) e pelo código de recuperação do administrador.
+   - O administrador vê e troca a senha dos encarregados: a senha deles fica cifrada com uma chave só do administrador (ADMK).
+   - A tela trava depois de 15 minutos parado e pede a senha de novo.
+   - Backups (cópias do navegador, pasta e Google Drive) saem criptografados; para abrir em outro PC basta a senha.
+   Nada de senha em texto puro: no aparelho fica só o que é embrulhado/cifrado. Sem servidor: tudo acontece no navegador. */
+'use strict';
+const SEG = { on: false, meta: null, dek: null, dekRaw: null, admk: null, admkRaw: null, user: null, ultAcao: Date.now(), travado: false, erros: 0, esperaAte: 0 };
+const SEG_ITER = 310000, SEG_MIN = 15;
+const SEG_TURNO = ['painel', 'triagem', 'atacado', 'empilhador', 'separacao', 'peso', 'memoria', 'pallets', 'folhas', 'expedicao', 'contagem'];
+/* ---------- criptografia (Web Crypto do navegador) ---------- */
+function b64e(buf) { const u = buf instanceof Uint8Array ? buf : new Uint8Array(buf); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
+function b64d(t) { const s = atob(t), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+const segRnd = n => crypto.getRandomValues(new Uint8Array(n));
+const segTxtB = s => new TextEncoder().encode(s), segBTxt = b => new TextDecoder().decode(b);
+async function segKek(senha, salt, iter) {
+  const base = await crypto.subtle.importKey('raw', segTxtB(String(senha).normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: typeof salt === 'string' ? b64d(salt) : salt, iterations: iter || SEG_ITER, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+const segAes = raw => crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
+async function segCifra(key, bytes) { const iv = segRnd(12); return { iv: b64e(iv), ct: b64e(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes)) }; }
+async function segDecifra(key, o) { return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(o.iv) }, key, b64d(o.ct))); }
+/** Código de recuperação: 12 letras/números sem os que confundem (0/O, 1/I/L), em 3 grupos. */
+function segCodigo() { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', r = segRnd(12); let s = ''; for (let i = 0; i < 12; i++) s += A[r[i] % A.length]; return s.slice(0, 4) + '-' + s.slice(4, 8) + '-' + s.slice(8); }
+const segNormCod = c => s_(c).toUpperCase().replace(/[^A-Z0-9]/g, '');
+/** Embrulha a DEK (e a ADMK, para o administrador) com a senha do usuário. */
+async function segEmbrulhar(u, senha, dekRaw, admkRaw) {
+  const salt = segRnd(16), K = await segKek(senha, salt, SEG_ITER);
+  u.salt = b64e(salt); u.iter = SEG_ITER; u.dek = await segCifra(K, dekRaw);
+  if (u.papel === 'admin') u.admk = await segCifra(K, admkRaw); else delete u.admk;
+}
+/** Cria a segurança do zero (sem gravar): devolve meta, chaves e o código de recuperação. */
+async function segCriarMeta(nomeAdm, senha) {
+  const dekRaw = segRnd(32), admkRaw = segRnd(32), codigo = segCodigo();
+  const adm = { id: 'u' + Date.now().toString(36), nome: s_(nomeAdm).trim() || RESP_PADRAO, papel: 'admin', criado: new Date().toISOString() };
+  await segEmbrulhar(adm, senha, dekRaw, admkRaw);
+  const salt = segRnd(16), K = await segKek(segNormCod(codigo), salt, SEG_ITER);
+  const meta = { v: 1, id: b64e(segRnd(9)), min: SEG_MIN, usuarios: [adm], rec: { salt: b64e(salt), iter: SEG_ITER, dek: await segCifra(K, dekRaw), admk: await segCifra(K, admkRaw) }, log: [] };
+  return { meta, dekRaw, admkRaw, codigo, user: adm };
+}
+/** Confere a senha: devolve as chaves (ou lança erro). */
+async function segAbrirComSenha(meta, userId, senha) {
+  const u = meta.usuarios.find(x => x.id === userId); if (!u) throw new Error('usuário não existe');
+  const K = await segKek(senha, u.salt, u.iter);
+  let dekRaw; try { dekRaw = await segDecifra(K, u.dek); } catch (e) { throw new Error('senha errada'); }
+  const admkRaw = u.papel === 'admin' && u.admk ? await segDecifra(K, u.admk) : null;
+  return { user: u, dekRaw, admkRaw };
+}
+async function segAbrirComCodigo(meta, codigo) {
+  const K = await segKek(segNormCod(codigo), meta.rec.salt, meta.rec.iter);
+  try { return { dekRaw: await segDecifra(K, meta.rec.dek), admkRaw: await segDecifra(K, meta.rec.admk) }; } catch (e) { throw new Error('código errado'); }
+}
+async function segAtivarSessao(r) {
+  SEG.dekRaw = r.dekRaw; SEG.dek = await segAes(r.dekRaw); SEG.admkRaw = r.admkRaw || null; SEG.admk = r.admkRaw ? await segAes(r.admkRaw) : null;
+  SEG.user = r.user; SEG.on = true; SEG.travado = false; SEG.ultAcao = Date.now(); SEG.erros = 0;
+}
+/** Dados ⇄ envelope cifrado (o que vai para o IndexedDB). */
+async function segFechar(obj) { if (!SEG.on || !SEG.dek) return obj; return Object.assign({ enc: 1 }, await segCifra(SEG.dek, segTxtB(JSON.stringify(obj)))); }
+async function segAbrir(v, key) { if (!v || !v.enc) return v; return JSON.parse(segBTxt(await segDecifra(key || SEG.dek, v))); }
+const segAdmin = () => !SEG.on || (SEG.user && SEG.user.papel === 'admin');
+const segPode = v => !SEG.on || segAdmin() || SEG_TURNO.indexOf(v) >= 0 || v === 'seguranca';
+function segLog(tipo, nome) { if (!SEG.meta) return; SEG.meta.log = (SEG.meta.log || []).concat({ em: new Date().toISOString(), tipo, nome: nome || (SEG.user && SEG.user.nome) || '' }).slice(-200); }
+/* ---------- envelope de backup (cópias do navegador, pasta e Drive) ---------- */
+function segMetaPublica() { const m = JSON.parse(JSON.stringify(SEG.meta)); delete m.log; return m; }
+async function segEnvelope(dia, cad) {
+  const base = { app: 'NOX P2', versao: 1, em: new Date().toISOString() };
+  if (!SEG.on) return JSON.stringify(Object.assign(base, { dia, cad }));
+  return JSON.stringify(Object.assign(base, { versao: 2, enc: 1, seg: segMetaPublica(), dados: await segCifra(SEG.dek, segTxtB(JSON.stringify({ dia, cad }))) }));
+}
+/** Abre um backup (texto ou objeto). Cifrado: usa a chave aberta (mesmo login) ou pede a senha de um usuário daquele backup. */
+async function segAbrirBackup(j) {
+  if (typeof j === 'string') j = JSON.parse(j);
+  if (!j.enc) return { dia: j.dia, cad: j.cad, em: j.em };
+  let key = SEG.on && SEG.meta && j.seg && j.seg.id === SEG.meta.id ? SEG.dek : null, abriu = null;
+  if (!key) { abriu = await segPedirSenhaBackup(j.seg); key = await segAes(abriu.dekRaw); }
+  const o = JSON.parse(segBTxt(await segDecifra(key, j.dados)));
+  if (abriu && !SEG.on) { SEG.meta = j.seg; SEG.meta.log = []; await segAtivarSessao(abriu); segMenu(); }   // backup de outro PC: este PC passa a usar o mesmo login
+  return { dia: o.dia, cad: o.cad, em: j.em };
+}
+function segPedirSenhaBackup(meta) {
+  return new Promise((ok, falha) => {
+    janela('Backup protegido por senha', '<p>Este backup foi feito com login. Escolha o usuário e digite a senha (a mesma do PC onde ele foi feito).</p><div class="flds"><label class="f">Usuário<select class="in" id="sbU">' + meta.usuarios.map(u => '<option value="' + esc(u.id) + '">' + esc(u.nome) + '</option>').join('') + '</select></label><label class="f">Senha<input class="in" type="password" id="sbS" autocomplete="current-password"></label></div><p class="hint" id="sbMsg"></p>',
+      [['Abrir', 'pri', () => { segAbrirComSenha(meta, $('sbU').value, $('sbS').value).then(r => { fecharJanela(); ok(r); }).catch(() => { $('sbMsg').textContent = 'Senha errada.'; }); return false; }], ['Cancelar', '', () => { falha(new Error('cancelado')); }]]);
+    setTimeout(() => $('sbS') && $('sbS').focus(), 30);
+  });
+}
+/* ---------- tela de login / trava ---------- */
+function segTela(modo) {
+  return new Promise(ok => {
+    let el = $('segTela'); if (!el) { el = document.createElement('div'); el.id = 'segTela'; document.body.appendChild(el); }
+    const us = SEG.meta.usuarios, ult = (() => { try { return localStorage.getItem('noxp2-ultuser'); } catch (e) { return null; } })(), sel = SEG.user ? SEG.user.id : (us.find(u => u.id === ult) || us[0]).id;
+    el.innerHTML = '<div class="segbox"><div class="segmarca">' + (typeof svgLogo === 'function' ? svgLogo(true).replace('width="192" height="192"', 'width="56" height="56"') : '') + '<b>NOX<i> P2</i></b></div>' +
+      '<h2>' + (modo === 'trava' ? 'Tela travada' : 'Entrar') + '</h2><p class="hint">' + (modo === 'trava' ? 'Ficou ' + (SEG.meta.min || SEG_MIN) + ' minutos sem uso. Digite a senha para continuar.' : 'Os dados deste PC estão protegidos.') + '</p>' +
+      '<form id="segForm" autocomplete="on"><label class="f">Usuário<select class="in" id="segU">' + us.map(u => '<option value="' + esc(u.id) + '"' + (u.id === sel ? ' selected' : '') + '>' + esc(u.nome) + (u.papel === 'admin' ? ' (administrador)' : ' (encarregado)') + '</option>').join('') + '</select></label>' +
+      '<label class="f">Senha<input class="in" type="password" id="segS" autocomplete="current-password" required></label><button class="bt pri" type="submit" id="segOk">Entrar</button><p class="segmsg" id="segMsg"></p></form>' +
+      '<button class="lk" type="button" id="segEsq">Esqueci a senha</button></div>';
+    el.hidden = false; document.body.classList.add('segon');
+    setTimeout(() => $('segS').focus(), 30);
+    $('segForm').onsubmit = async ev => {
+      ev.preventDefault(); const msg = $('segMsg');
+      if (Date.now() < SEG.esperaAte) { msg.textContent = 'Muitas tentativas. Espere ' + Math.ceil((SEG.esperaAte - Date.now()) / 1000) + ' s.'; return; }
+      $('segOk').disabled = true; msg.textContent = 'Conferindo…';
+      try { const r = await segAbrirComSenha(SEG.meta, $('segU').value, $('segS').value); await segAtivarSessao(r); segLog(modo === 'trava' ? 'destravou' : 'entrou');
+        try { localStorage.setItem('noxp2-ultuser', r.user.id); } catch (e) {}
+        el.hidden = true; el.innerHTML = ''; document.body.classList.remove('segon'); segMenu(); ok(r); }
+      catch (e) { SEG.erros++; if (SEG.erros >= 5) SEG.esperaAte = Date.now() + Math.min(300, 15 * Math.pow(2, SEG.erros - 5)) * 1000; segLog('senha errada', (SEG.meta.usuarios.find(u => u.id === $('segU').value) || {}).nome);
+        msg.textContent = 'Senha errada.' + (SEG.erros >= 5 ? ' Espere um pouco para tentar de novo.' : ''); $('segOk').disabled = false; $('segS').select(); }
+    };
+    $('segEsq').onclick = () => segEsqueci(el, ok);
+  });
+}
+function segEsqueci(el, ok) {
+  el.querySelector('.segbox').innerHTML = '<h2>Esqueci a senha</h2><p class="hint"><b>Encarregado:</b> peça ao administrador — ele vê e troca a sua senha.<br><b>Administrador:</b> use o código de recuperação que o app mostrou ao ativar o login (impresso/guardado).</p>' +
+    '<form id="segRec"><label class="f">Código de recuperação<input class="in" id="srC" placeholder="XXXX-XXXX-XXXX" autocomplete="off" required></label><label class="f">Nova senha do administrador<input class="in" type="password" id="srS" autocomplete="new-password" minlength="8" required></label><label class="f">Repita a nova senha<input class="in" type="password" id="srS2" autocomplete="new-password" required></label>' +
+    '<button class="bt pri" type="submit">Trocar a senha e entrar</button><p class="segmsg" id="srMsg"></p></form><button class="lk" type="button" id="srVolta">Voltar</button>';
+  $('srVolta').onclick = () => segTela(SEG.user ? 'trava' : 'entrar').then(ok);
+  $('segRec').onsubmit = async ev => {
+    ev.preventDefault(); const m = $('srMsg');
+    if ($('srS').value !== $('srS2').value) { m.textContent = 'As senhas não são iguais.'; return; }
+    if ($('srS').value.length < 8) { m.textContent = 'A senha precisa de 8 caracteres ou mais.'; return; }
+    m.textContent = 'Conferindo o código…';
+    try { const r = await segAbrirComCodigo(SEG.meta, $('srC').value), adm = SEG.meta.usuarios.find(u => u.papel === 'admin');
+      await segEmbrulhar(adm, $('srS').value, r.dekRaw, r.admkRaw); await segAtivarSessao({ user: adm, dekRaw: r.dekRaw, admkRaw: r.admkRaw }); segLog('trocou a senha pelo código de recuperação');
+      el.hidden = true; el.innerHTML = ''; document.body.classList.remove('segon'); segMenu(); if (S && M) salvarJa(); aviso('Senha do administrador trocada.'); ok({ user: adm }); }
+    catch (e) { m.textContent = 'Código errado.'; }
+  };
+}
+/** Chamado pelo carregar(): se há login, pede antes de abrir os dados. */
+async function segLoginInicial(meta) { SEG.meta = meta; SEG.on = true; await segTela('entrar'); }
+function segTravar() { if (!SEG.on || SEG.travado) return; if (typeof salvarJa === 'function' && S && M) salvarJa(); SEG.travado = true; segLog('travou'); fecharJanela && fecharJanela(); segTela('trava').then(() => { if (!segPode(telaAtual)) location.hash = '#painel'; else desenhar(); }); }
+['mousemove', 'mousedown', 'keydown', 'touchstart', 'wheel'].forEach(t => document.addEventListener(t, () => { SEG.ultAcao = Date.now(); }, { passive: true, capture: true }));
+setInterval(() => { if (SEG.on && !SEG.travado && Date.now() - SEG.ultAcao > (SEG.meta.min || SEG_MIN) * 60000) segTravar(); }, 20000);
+/* ---------- menu, permissões e quem está entrado ---------- */
+function segMenu() {
+  document.querySelectorAll('#nav a[data-v]').forEach(a => { a.hidden = !segPode(a.dataset.v); });
+  document.querySelectorAll('#nav h4').forEach(h => { let n = h.nextElementSibling, vis = false; while (n && n.tagName !== 'H4') { if (n.tagName === 'A' && !n.hidden) vis = true; n = n.nextElementSibling; } h.hidden = !vis; });
+  const w = document.querySelector('.who'); if (w) { const nome = SEG.on && SEG.user ? SEG.user.nome : (M && M.resp) || RESP_PADRAO, ini = nome.split(/\s+/).map(p => p[0]).slice(0, 2).join('').toUpperCase();
+    w.innerHTML = '<div class="av">' + esc(ini) + '</div>' + esc(nome) + (SEG.on ? ' <button class="bt sm" id="segSair" title="Trava a tela (pede a senha para voltar)">Travar</button>' : ''); }
+}
+document.addEventListener('click', e => { if (e.target && e.target.id === 'segSair') segTravar(); });
+/* ---------- tela "Segurança e login" ---------- */
+TELAS.seguranca = function () {
+  let h = topo('Segurança e login', 'Login do administrador e dos encarregados, dados criptografados neste PC e trava automática.');
+  if (!SEG.on) {
+    h += '<div class="card pad" style="max-width:720px"><h3>Ativar o login</h3><p>Ao ativar:</p><ul class="hint"><li>o app pede usuário e senha ao abrir e trava depois de ' + SEG_MIN + ' minutos parado;</li><li>os dados deste navegador (turno e cadastros) ficam <b>criptografados</b> — sem a senha ninguém lê, nem olhando os arquivos do navegador;</li><li>os backups (cópias, pasta e Google Drive) também saem criptografados;</li><li>os encarregados só usam o turno; cadastros, backup, relatórios, divergências e rendimento ficam só para o administrador.</li></ul>' +
+      '<div class="flds"><label class="f">Administrador<input class="in" id="saNome" value="' + esc((M && M.resp) || RESP_PADRAO) + '"></label><label class="f">Senha (8 ou mais)<input class="in" type="password" id="saS" autocomplete="new-password"></label><label class="f">Repita a senha<input class="in" type="password" id="saS2" autocomplete="new-password"></label></div>' +
+      '<div class="bar"><button class="bt pri" id="saAtivar">Ativar login e criptografar</button></div><p class="hint">Depois de ativar, o app mostra um <b>código de recuperação</b>. Guarde (imprima): é o único jeito de entrar se o administrador esquecer a senha.</p></div>';
+    $('v-seguranca').innerHTML = h; return;
+  }
+  if (!segAdmin()) { h += '<div class="card pad"><p>Entrado como <b>' + esc(SEG.user.nome) + '</b> (encarregado).</p><div class="bar"><button class="bt" id="suMinha">Trocar a minha senha</button></div></div>'; $('v-seguranca').innerHTML = h; return; }
+  const us = SEG.meta.usuarios;
+  h += '<div class="card"><div class="hd"><h3>Usuários</h3><span class="sub">Administrador vê e troca a senha dos encarregados</span></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Nome</th><th>Acesso</th><th>Senha</th><th></th></tr></thead><tbody>' +
+    us.map(u => '<tr><td><b>' + esc(u.nome) + '</b>' + (SEG.user.id === u.id ? ' <span class="st ok">entrado</span>' : '') + '</td><td>' + (u.papel === 'admin' ? 'Administrador — tudo' : 'Encarregado — só o turno') + '</td><td>' + (u.papel === 'admin' ? '<span class="hint">só você (e o código)</span>' : '<span class="mono" id="sv_' + esc(u.id) + '">••••••••</span> <button class="ac" data-sver="' + esc(u.id) + '">Ver</button>') + '</td>' +
+      '<td><button class="ac" data-stroca="' + esc(u.id) + '">Trocar senha</button>' + (u.papel !== 'admin' ? ' <button class="ac" data-stira="' + esc(u.id) + '">Tirar</button>' : '') + '</td></tr>').join('') + '</tbody></table></div>' +
+    '<div class="bd"><div class="flds"><label class="f">Novo encarregado<input class="in" id="snNome" placeholder="nome" list="dlSegEq"></label><label class="f">Senha (6 ou mais)<input class="in" id="snS" autocomplete="off" placeholder="ou deixe vazio para gerar"></label><label class="f">&nbsp;<button class="bt pri" id="snAdd">Adicionar</button></label></div>' +
+    '<datalist id="dlSegEq">' + (typeof expM === 'function' ? expM().equipe : []).map(n => '<option value="' + esc(n) + '">').join('') + '</datalist></div></div>';
+  h += '<div class="card pad" style="margin-top:16px"><h3>Proteção</h3><p class="hint">Dados criptografados neste navegador (AES-256). Trava depois de ' + (SEG.meta.min || SEG_MIN) + ' minutos parado. Depois de 5 senhas erradas, espera antes de tentar de novo.</p><div class="bar"><button class="bt" id="srNovo">Gerar novo código de recuperação</button><button class="bt" id="srTravar">Travar agora</button><button class="bt dng" id="srDesl">Desligar o login</button></div></div>';
+  const lg = (SEG.meta.log || []).slice(-40).reverse();
+  h += '<div class="card" style="margin-top:16px"><div class="hd"><h3>Registro de acesso</h3><span class="sub">Últimas entradas, travas e senhas erradas neste PC</span></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Quando</th><th>Quem</th><th>O quê</th></tr></thead><tbody>' + (lg.length ? lg.map(x => '<tr' + (/errada/.test(x.tipo) ? ' class="pz"' : '') + '><td>' + esc(new Date(x.em).toLocaleString('pt-BR')) + '</td><td>' + esc(x.nome) + '</td><td>' + esc(x.tipo) + '</td></tr>').join('') : '<tr><td colspan="3" class="hint">Nada ainda.</td></tr>') + '</tbody></table></div></div>';
+  $('v-seguranca').innerHTML = h;
+};
+function segMostrarCodigo(codigo) {
+  janela('Código de recuperação', '<p>Guarde este código num lugar seguro (imprima ou anote). Ele é o <b>único jeito</b> de entrar se o administrador esquecer a senha. Ele não aparece de novo.</p><p style="font:700 26px/1.4 ui-monospace,Consolas,monospace;letter-spacing:3px;text-align:center;margin:16px 0">' + esc(codigo) + '</p>',
+    [['Imprimir', '', () => { const w = window.open('', '_blank', 'width=480,height=320'); if (w) { const d = w.document, p = (txt, css) => { const e = d.createElement('p'); e.textContent = txt; e.style.cssText = css; d.body.appendChild(e); };
+      d.title = 'NOX P2'; p('NOX P2 — código de recuperação do administrador', 'font:16px sans-serif'); p(codigo, 'font:700 28px monospace;letter-spacing:3px'); p('Gerado em ' + new Date().toLocaleString('pt-BR'), 'font:12px sans-serif'); w.print(); } return false; }], ['Já guardei', 'pri', null]]);
+}
+async function segAtivar(nome, senha) {
+  const r = await segCriarMeta(nome, senha);
+  SEG.meta = r.meta; await segAtivarSessao({ user: r.user, dekRaw: r.dekRaw, admkRaw: r.admkRaw }); segLog('ativou o login');
+  try { localStorage.removeItem(KEY_DIA); localStorage.removeItem(KEY_CAD); } catch (e) {}   // nada em texto puro na reserva
+  salvarJa(); await _gravando;
+  if (typeof bkCifrarCopias === 'function') await bkCifrarCopias();
+  return r.codigo;
+}
+$('v-seguranca').addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.id === 'saAtivar') { const n = $('saNome').value.trim(), s1 = $('saS').value, s2 = $('saS2').value;
+    if (s1.length < 8) { aviso('A senha precisa de 8 caracteres ou mais.', 'bad'); return; } if (s1 !== s2) { aviso('As senhas não são iguais.', 'bad'); return; }
+    t.disabled = true; t.textContent = 'Criptografando…'; try { const cod = await segAtivar(n, s1); segMenu(); desenhar(); segMostrarCodigo(cod); aviso('Login ativado. Os dados deste PC estão criptografados.'); } catch (er) { console.error(er); aviso('Não consegui ativar: ' + er.message, 'bad'); desenhar(); } return; }
+  if (t.id === 'suMinha') { segTrocarSenha(SEG.user); return; }
+  if (!segAdmin()) return;
+  if (t.dataset.sver) { const u = SEG.meta.usuarios.find(x => x.id === t.dataset.sver), el = $('sv_' + u.id); if (el.dataset.vis) { el.textContent = '••••••••'; delete el.dataset.vis; t.textContent = 'Ver'; return; }
+    try { el.textContent = segBTxt(await segDecifra(SEG.admk, u.senha)); el.dataset.vis = 1; t.textContent = 'Esconder'; segLog('viu a senha de ' + u.nome); } catch (er) { aviso('Não consegui abrir a senha.', 'bad'); } return; }
+  if (t.dataset.stroca) { segTrocarSenha(SEG.meta.usuarios.find(x => x.id === t.dataset.stroca)); return; }
+  if (t.dataset.stira) { const u = SEG.meta.usuarios.find(x => x.id === t.dataset.stira); janela('Tirar ' + u.nome + '?', '<p>' + esc(u.nome) + ' não consegue mais entrar neste PC.</p>', [['Tirar', 'dng', () => { SEG.meta.usuarios = SEG.meta.usuarios.filter(x => x !== u); segLog('tirou o usuário ' + u.nome); salvarJa(); desenhar(); }], ['Cancelar', '', null]]); return; }
+  if (t.id === 'snAdd') { const nome = $('snNome').value.trim().toUpperCase(); let s = $('snS').value; if (!nome) { aviso('Digite o nome.', 'bad'); return; }
+    if (SEG.meta.usuarios.some(u => normE(u.nome) === normE(nome))) { aviso('Já existe um usuário com esse nome.', 'bad'); return; }
+    if (!s) s = segCodigo().slice(0, 4).toLowerCase() + String(segRnd(1)[0] % 90 + 10); if (s.length < 6) { aviso('A senha do encarregado precisa de 6 caracteres ou mais.', 'bad'); return; }
+    const u = { id: 'u' + Date.now().toString(36), nome, papel: 'turno', criado: new Date().toISOString(), por: SEG.user.nome };
+    await segEmbrulhar(u, s, SEG.dekRaw, null); u.senha = await segCifra(SEG.admk, segTxtB(s)); SEG.meta.usuarios.push(u); segLog('criou o usuário ' + nome); salvarJa(); desenhar();
+    janela('Encarregado criado', '<p><b>' + esc(nome) + '</b> já pode entrar neste PC com a senha:</p><p style="font:700 22px ui-monospace,Consolas,monospace;text-align:center">' + esc(s) + '</p><p class="hint">Você vê essa senha de novo em Usuários → Ver.</p>'); return; }
+  if (t.id === 'srNovo') { const cod = segCodigo(), salt = segRnd(16), K = await segKek(segNormCod(cod), salt, SEG_ITER); SEG.meta.rec = { salt: b64e(salt), iter: SEG_ITER, dek: await segCifra(K, SEG.dekRaw), admk: await segCifra(K, SEG.admkRaw) }; segLog('gerou novo código de recuperação'); salvarJa(); segMostrarCodigo(cod); return; }
+  if (t.id === 'srTravar') { segTravar(); return; }
+  if (t.id === 'srDesl') { janela('Desligar o login?', '<p>Os dados deste PC voltam a ficar <b>sem criptografia</b> e o app abre sem senha. Os backups novos também saem sem proteção.</p>', [['Desligar', 'dng', async () => { segLog('desligou o login'); SEG.on = false; SEG.meta = null; SEG.dek = SEG.dekRaw = SEG.admk = SEG.admkRaw = null; SEG.user = null; try { (await idbDados()); } catch (er) {} if (typeof idbGravar === 'function') await idbGravar({ seg: null }).catch(() => {}); salvarJa(); segMenu(); desenhar(); aviso('Login desligado.'); }], ['Cancelar', '', null]]); return; }
+});
+function segTrocarSenha(u) {
+  const proprio = SEG.user && SEG.user.id === u.id, min = u.papel === 'admin' ? 8 : 6;
+  janela('Trocar a senha de ' + u.nome, '<div class="flds"><label class="f">Nova senha (' + min + ' ou mais)<input class="in" type="password" id="stS" autocomplete="new-password"></label><label class="f">Repita<input class="in" type="password" id="stS2" autocomplete="new-password"></label></div>',
+    [['Trocar', 'pri', () => { const s = $('stS').value; if (s.length < min) { aviso('A senha precisa de ' + min + ' caracteres ou mais.', 'bad'); return false; } if (s !== $('stS2').value) { aviso('As senhas não são iguais.', 'bad'); return false; }
+      (async () => { await segEmbrulhar(u, s, SEG.dekRaw, u.papel === 'admin' ? SEG.admkRaw : null); if (u.papel !== 'admin' && SEG.admk) u.senha = await segCifra(SEG.admk, segTxtB(s)); segLog('trocou a senha de ' + u.nome); salvarJa(); desenhar(); aviso('Senha ' + (proprio ? 'trocada.' : 'de ' + u.nome + ' trocada.')); })().catch(er => aviso('Não consegui trocar: ' + er.message, 'bad')); }], ['Cancelar', '', null]]);
+}

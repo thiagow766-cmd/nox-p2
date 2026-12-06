@@ -155,6 +155,18 @@
     const L = memoriaDivItens('2026-12-07', '3', '7702'), nada = memoriaDivItens('2026-12-07', '3', '999'), semDia = memoriaDivItens('2026-10-01', '3', '7702');
     return { ok: L && L.length === 1 && perto(L[0].liq, 125.8) && nada && !nada.length && semDia === null, det: L ? 'líquido ' + L[0].liq + ' · outro produto: ' + (nada ? nada.length : '?') + ' · dia sem memória: ' + semDia : 'não achou' };
   });
+  await caso('Segurança: senha certa abre, errada não; código de recuperação abre; admin lê a senha do encarregado; dados cifrados voltam iguais', async () => {
+    const r = await segCriarMeta('Thiago Wesle', 'senhaForte8'), meta = r.meta, adm = r.user;
+    const ok1 = await segAbrirComSenha(meta, adm.id, 'senhaForte8');
+    let errada = false; try { await segAbrirComSenha(meta, adm.id, 'outra-senha'); } catch (e) { errada = /senha errada/.test(e.message); }
+    const rec = await segAbrirComCodigo(meta, r.codigo.toLowerCase().replace(/-/g, ' '));
+    const enc = { id: 'uE', nome: 'ADRIANO', papel: 'turno' }; await segEmbrulhar(enc, 'adri99', r.dekRaw, null); enc.senha = await segCifra(await segAes(r.admkRaw), segTxtB('adri99')); meta.usuarios.push(enc);
+    const okE = await segAbrirComSenha(meta, 'uE', 'adri99'), lida = segBTxt(await segDecifra(await segAes(ok1.admkRaw), enc.senha));
+    const k = await segAes(okE.dekRaw), pac = await segCifra(k, segTxtB(JSON.stringify({ a: 1, b: 'ção' }))), volta = JSON.parse(segBTxt(await segDecifra(await segAes(rec.dekRaw), pac)));
+    const igualB = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+    return { ok: igualB(ok1.dekRaw, r.dekRaw) && errada && igualB(rec.dekRaw, r.dekRaw) && okE.admkRaw === null && lida === 'adri99' && volta.b === 'ção' && !/senhaForte8|adri99/.test(JSON.stringify(meta)),
+      det: 'senha certa ✓ · errada recusada: ' + errada + ' · código ✓ · encarregado sem chave do admin: ' + (okE.admkRaw === null) + ' · admin leu: ' + lida + ' · nenhuma senha em texto puro no aparelho: ' + !/senhaForte8|adri99/.test(JSON.stringify(meta)) };
+  });
   await caso('Ligação: loja fora da lista entra na Expedição em ordem e o que não foi separado fica registrado com quem tirou', () => {
     S = diaNovo(); S.turno = '2026-11-30'; S.turnoFixo = true; S.resp = 'Thiago';
     importarRecs([{ pre: '920001', orig: '5', dest: '1', cod: '111', gtin: '111', prod: 'PRODUTO A', qPed: 12 }, { pre: '920002', orig: '5', dest: '987', cod: '111', gtin: '111', prod: 'PRODUTO A', qPed: 6 }, { pre: '920003', orig: '5', dest: '1', cod: '333', gtin: '333', prod: 'PRODUTO C', qPed: 4 }]);

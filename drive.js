@@ -97,7 +97,7 @@ async function sincronizarDrive(motivo) {
     for (const x of pendentesDrive()) { await enviarArquivo(x.chave, x.nome, new Blob([x.gerar()], { type: XLSX_MIME }), XLSX_MIME, x.plan); D.hash[x.chave] = x.impr; n++; }
     if (Date.now() - drv.ultBackup > 30 * 60 * 1000 || motivo === 'manual') {
       const semDrive = Object.assign({}, M); delete semDrive.drive;
-      await enviarArquivo('backup-' + isoHoje(), 'NOX-P2_backup_' + isoHoje() + '.json', new Blob([JSON.stringify({ app: 'NOX P2', versao: 1, em: new Date().toISOString(), dia: S, cad: semDrive })], { type: 'application/json' }), 'application/json', false);
+      await enviarArquivo('backup-' + isoHoje(), 'NOX-P2_backup_' + isoHoje() + '.json', new Blob([typeof segEnvelope === 'function' ? await segEnvelope(S, semDrive) : JSON.stringify({ app: 'NOX P2', versao: 1, em: new Date().toISOString(), dia: S, cad: semDrive })], { type: 'application/json' }), 'application/json', false);
       drv.ultBackup = Date.now(); n++;
     }
     D.ultimo = new Date().toISOString(); D.ligado = true;

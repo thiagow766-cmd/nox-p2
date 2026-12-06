@@ -21,10 +21,20 @@ const bkCfgGet = k => bkTx('cfg', 'readonly', st => st.get(k));
 const bkCfgSet = (k, v) => bkTx('cfg', 'readwrite', st => (v === undefined ? st.delete(k) : st.put(v, k)));
 const bkHoje = () => isoHoje();
 const bkConteudo = () => JSON.stringify({ app: 'NOX P2', versao: 1, em: new Date().toISOString(), dia: S, cad: M });
+/** Conteúdo do backup: com login ativado sai criptografado (só abre com a senha). */
+const bkConteudoA = () => typeof segEnvelope === 'function' ? segEnvelope(S, M) : Promise.resolve(bkConteudo());
+/** Ao ativar o login: as cópias antigas deste navegador (em texto puro) passam a ficar criptografadas. */
+async function bkCifrarCopias() {
+  if (typeof SEG === 'undefined' || !SEG.on) return 0; let n = 0;
+  const L = await bkTx('copias', 'readonly', st => st.getAll());
+  for (const c of L || []) { let j; try { j = JSON.parse(c.txt); } catch (e) { continue; } if (j.enc) continue;
+    const txt = await segEnvelope(j.dia, j.cad); await bkTx('copias', 'readwrite', st => st.put(Object.assign({}, c, { txt, tam: txt.length }))); n++; }
+  return n;
+}
 
 /** Cópia do dia (sobrescreve a de hoje) e limpeza das antigas. */
 async function bkCopiaDia() {
-  const txt = bkConteudo(), id = 'dia-' + bkHoje();
+  const txt = await bkConteudoA(), id = 'dia-' + bkHoje();
   await bkTx('copias', 'readwrite', st => st.put({ id, tipo: 'dia', em: new Date().toISOString(), motivo: 'Cópia automática do dia', tam: txt.length, txt }));
   bkEstado.ultCopia = new Date().toISOString();
   const todas = await bkListar();
@@ -35,7 +45,7 @@ async function bkCopiaDia() {
 }
 /** Cópia antes de uma mudança grande. Chamar ANTES de mexer em S/M. */
 async function copiaAntes(motivo) {
-  try { salvarJa(); const txt = bkConteudo(); await bkTx('copias', 'readwrite', st => st.put({ id: 'antes-' + Date.now(), tipo: 'antes', em: new Date().toISOString(), motivo: 'Antes de: ' + motivo, tam: txt.length, txt })); }
+  try { salvarJa(); const txt = await bkConteudoA(); await bkTx('copias', 'readwrite', st => st.put({ id: 'antes-' + Date.now(), tipo: 'antes', em: new Date().toISOString(), motivo: 'Antes de: ' + motivo, tam: txt.length, txt })); }
   catch (e) { console.warn('Cópia antes de ' + motivo + ' falhou:', e); }
 }
 /** Lista sem o conteúdo (mais recente primeiro). */
@@ -69,7 +79,7 @@ async function bkGravarArquivo(avisar) {
     bkEstado.perm = await h.queryPermission({ mode: 'readwrite' });
     if (bkEstado.perm !== 'granted') { bkAvisoPasta(); return false; }
     const nome = 'NOX-P2_backup_' + bkHoje() + '.json', arq = await h.getFileHandle(nome, { create: true }), w = await arq.createWritable();
-    await w.write(bkConteudo()); await w.close();
+    await w.write(await bkConteudoA()); await w.close();
     bkEstado.ultArq = new Date().toISOString(); bkEstado.erro = '';
     if (avisar) aviso('Backup salvo na pasta “' + h.name + '”: ' + nome);
     return true;
@@ -133,7 +143,7 @@ async function bkEspaco() {
 async function bkRestaurar(id) {
   const c = await bkPegar(id); if (!c) { aviso('Cópia não encontrada.', 'bad'); return; }
   janela('Restaurar a cópia de ' + bkQuando(c.em) + '?', '<p>Substitui o dia e os cadastros deste navegador por essa cópia (' + esc(c.motivo) + ').</p><p class="hint">Antes, o app guarda uma cópia do estado atual — dá para voltar.</p>',
-    [['Restaurar', 'pri', async () => { const j = JSON.parse(c.txt); await copiaAntes('restaurar cópia de ' + bkQuando(c.em)); S = j.dia; M = j.cad; mudou(); desenhar(); aviso('Cópia restaurada.'); }], ['Cancelar', '', null]]);
+    [['Restaurar', 'pri', async () => { let j; try { j = await segAbrirBackup(c.txt); } catch (er) { if (er.message !== 'cancelado') aviso('Não consegui abrir a cópia: ' + er.message, 'bad'); return; } await copiaAntes('restaurar cópia de ' + bkQuando(c.em)); S = j.dia; M = j.cad; mudou(); desenhar(); aviso('Cópia restaurada.'); }], ['Cancelar', '', null]]);
 }
 
 document.addEventListener('click', async e => {
