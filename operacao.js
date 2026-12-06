@@ -239,8 +239,9 @@ $('v-peso').addEventListener('change', e => {
   if ((col === 'M' && v !== '' && v < 0)) { aviso('Tara do palete: só número positivo.', 'bad'); desenhar(); return; }
   o[col] = v; if (col === 'H' || col === 'I' || col === 'M') delete o.ok; if (Object.keys(o).every(c => vaz(o[c]))) delete S.peso[k];
   const x = (S.peso[k] || {}); if (!vaz(x.H) && !vaz(x.M) && n_(x.M) > n_(x.H)) aviso('A tara do palete está maior que o peso bruto — confira.', 'bad');
-  mudou(); const foco = t.closest('tr') && t.closest('td').nextElementSibling ? null : null; desenhar();
-  const prox = document.querySelector('[data-pk="' + CSS.escape(k) + '"][data-col="' + ({ H: 'I', I: 'M', M: 'H' }[col] || 'H') + '"]'); if (prox && col !== 'M') prox.focus();
+  const moveu = document.activeElement && document.activeElement !== t && document.activeElement !== document.body;   // já andou com as setas/Enter: não pula de novo
+  mudou(); desenhar();
+  const prox = document.querySelector('[data-pk="' + CSS.escape(k) + '"][data-col="' + ({ H: 'I', I: 'M', M: 'H' }[col] || 'H') + '"]'); if (prox && col !== 'M' && !moveu) prox.focus();
 });
 /** Célula da Tara palete: total e a marca de cada pallet; clique abre os pallets. */
 function palCel(x) {

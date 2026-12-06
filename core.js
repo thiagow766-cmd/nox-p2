@@ -286,7 +286,7 @@ function linhasPeso() {
       const dg = S.peso[k] || {}, padrao = { I: sem ? '' : (prev[k] === undefined ? '' : prev[k]), J: tl ? tl.cx : '', K: tl && !vaz(tl.pcs) ? tl.pcs : '', L: tl && !vaz(tl.te) ? tl.te / 1000 : '' };
       const v = k2 => vaz(dg[k2]) ? padrao[k2] : dg[k2];
       const pal = Array.isArray(dg.pal) && dg.pal.length ? dg.pal : null;
-      const x = { k, pre: r.pre, orig: r.orig, loja: r.dest, cod: r.cod, gtin: r.gtin, prod: r.prod, ped: n_(r.qPed), sem, H: vaz(dg.H) ? '' : dg.H, I: v('I'), J: v('J'), K: v('K'), L: v('L'), M: pal ? somaPal(pal) : vaz(dg.M) ? '' : dg.M, pal, padrao, dg,
+      const x = { k, pre: r.pre, orig: r.orig, loja: r.dest, cod: r.cod, gtin: r.gtin, prod: r.prod, ped: n_(r.qPed), sem, H: vaz(dg.H) ? '' : dg.H, I: v('I'), J: v('J'), K: v('K'), L: v('L'), M: pal ? somaPal(pal) : vaz(dg.M) ? '' : dg.M, pal, forn: tl && tl.forn ? s_(tl.forn).trim() : '', padrao, dg,
         media: sem ? '' : ((M.medias[cod_(r.cod)] || {}).cheia || '') };
       x.N = vaz(x.H) ? '' : sem ? n_(x.H) : n_(x.H) - n_(x.I) * (n_(x.J) + n_(x.K) * n_(x.L)) - n_(x.M);
       x.st = vaz(x.H) ? 'falta' : x.N < 0 ? 'neg' : (n_(x.I) > 0 && pos(x.media) && Math.abs(n_(x.H) - n_(x.M) - n_(x.I) * x.media) * 10 > n_(x.I) * x.media) ? 'fora' : 'ok';
@@ -349,7 +349,7 @@ function calcVals(i) { if (SEM_TARA[i.cod]) return { sem: true, tc: 0, te: 0, pa
 function pesoPreenchido() {
   const semPeso = {}, lojas = [];
   linhasPeso().forEach(g => { const it = []; g.linhas.forEach(x => { if (vaz(x.H)) { semPeso[g.loja] = (semPeso[g.loja] || 0) + 1; return; }
-    it.push({ pre: x.pre, cod: x.cod, gtin: x.gtin, prod: x.prod, ped: x.ped, bruto: n_(x.H), cx: n_(x.I), pcx: n_(x.J), pcs: n_(x.K), emb: n_(x.L), pal: n_(x.M) }); });
+    it.push({ pre: x.pre, cod: x.cod, gtin: x.gtin, prod: x.prod, forn: x.forn || '', ped: x.ped, bruto: n_(x.H), cx: n_(x.I), pcx: n_(x.J), pcs: n_(x.K), emb: n_(x.L), pal: n_(x.M) }); });
     if (it.length) lojas.push({ loja: g.loja, itens: it }); });
   return { lojas, semPeso };
 }
@@ -432,7 +432,7 @@ function arquivarDia() {
   if (M.hist.length > 400) M.hist = M.hist.slice(-400);
 }
 function lembrarGtin(recs) { M.gtin = M.gtin || {}; (recs || S.recs).forEach(r => { const g = cod_(r.gtin), c = cod_(r.cod); if (g && c && g !== c) M.gtin[g] = { cod: c, prod: s_(r.prod) }; }); }
-function novoDia() { lembrarGtin(); itens(true).forEach(bancarItem); if (S.recs.length && typeof cpEnviar === 'function') { try { cpEnviar(); } catch (e) { console.error(e); } } arquivarDia(); try { guardarMemoriaDia(); } catch (e) { console.error(e); } const r = S.resp; S = diaNovo(); S.resp = r; mudou(); salvarJa(); }
+function novoDia() { if (typeof guardarTurno === 'function') guardarTurno('Novo dia'); lembrarGtin(); itens(true).forEach(bancarItem); if (S.recs.length && typeof cpEnviar === 'function') { try { cpEnviar(); } catch (e) { console.error(e); } } arquivarDia(); try { guardarMemoriaDia(); } catch (e) { console.error(e); } const r = S.resp; S = diaNovo(); S.resp = r; mudou(); salvarJa(); }
 
 /* ---------- importação ---------- */
 function importarRecs(recs) {

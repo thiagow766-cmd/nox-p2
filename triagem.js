@@ -204,6 +204,7 @@ $('resp').addEventListener('change', e => { S.resp = e.target.value.trim() || RE
 function msgT(t, c) { $('msg').className = 'msg ' + (c || ''); $('msg').textContent = t; }
 $('exemplo').addEventListener('click', () => {
   const r = () => {
+    if (typeof guardarTurno === 'function') guardarTurno('Usar pedido de exemplo');
     const resp = S.resp, tf = S.turnoFixo ? S.turno : null; S = diaNovo(); S.resp = resp; if (tf) { S.turno = tf; S.turnoFixo = true; }
     importarRecs(AMOSTRA.map(a => ({ pre: a[0], orig: '5', dest: a[1], cod: a[2], gtin: a[3], prod: a[4], qPed: a[5] })));
     const SEED = { 801224: { tipo: 'unidade' }, 789043: { tipo: 'unidade' }, 678736: { tipo: 'unidade' }, 691093: { tipo: 'unidade' }, 974335: { tipo: 'unidade' }, 915231: { tipo: 'unidade' }, 1222732: { tipo: 'unidade' }, 1120924: { tipo: 'unidade' }, 684563: { tipo: 'unidade' },
@@ -218,7 +219,7 @@ $('exemplo').addEventListener('click', () => {
 $('novodia').addEventListener('click', () => {
   if (!S.recs.length) { aviso('O dia já está vazio.'); return; }
   janela('Começar um novo dia?', '<p>O resumo do dia ' + turnoBR() + ' vai para o <b>Histórico de dias</b>, e pedidos, triagem, pesagem e conferências são limpos.</p><p>Ficam guardados: tipo de cada produto, amarração, Un/cx, kg/cx, banco de tara, paletização e médias.</p><p class="hint">Dica: antes, baixe os PDFs que ainda precisar.</p>',
-    [['Novo dia', 'pri', () => { novoDia(); aberto = {}; marcados = {}; desenhar(); aviso('Novo dia pronto. O anterior foi para o histórico.'); }], ['Cancelar', '', null]]);
+    [['Novo dia', 'pri', () => { novoDia(); aberto = {}; marcados = {}; desenhar(); aviso('Novo dia pronto. O turno anterior foi guardado por inteiro no Histórico de dias.'); }], ['Cancelar', '', null]]);
 });
 /** Importa PDFs: pré-transferência do Bluesoft ou pedido de compra de atacado (reconhece sozinho). */
 async function importarArquivos(fs) {

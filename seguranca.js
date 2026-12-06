@@ -69,20 +69,20 @@ const segVePontos = () => !SEG.on || segAdmin() || segPerm('pontos');
 function segLog(tipo, nome) { if (!SEG.meta) return; SEG.meta.log = (SEG.meta.log || []).concat({ em: new Date().toISOString(), tipo, nome: nome || (SEG.user && SEG.user.nome) || '' }).slice(-200); }
 /* ---------- envelope de backup (cópias do navegador, pasta e Drive) ---------- */
 function segMetaPublica() { const m = JSON.parse(JSON.stringify(SEG.meta)); delete m.log; return m; }
-async function segEnvelope(dia, cad) {
-  const base = { app: 'NOX P2', versao: 1, em: new Date().toISOString() };
-  if (!SEG.on) return JSON.stringify(Object.assign(base, { dia, cad }));
-  return JSON.stringify(Object.assign(base, { versao: 2, enc: 1, seg: segMetaPublica(), dados: await segCifra(SEG.dek, segTxtB(JSON.stringify({ dia, cad }))) }));
+async function segEnvelope(dia, cad, turnos) {
+  const base = { app: 'NOX P2', versao: 1, em: new Date().toISOString() }, extra = turnos && turnos.length ? { turnos } : {};
+  if (!SEG.on) return JSON.stringify(Object.assign(base, { dia, cad }, extra));
+  return JSON.stringify(Object.assign(base, { versao: 2, enc: 1, seg: segMetaPublica(), dados: await segCifra(SEG.dek, segTxtB(JSON.stringify(Object.assign({ dia, cad }, extra)))) }));
 }
 /** Abre um backup (texto ou objeto). Cifrado: usa a chave aberta (mesmo login) ou pede a senha de um usuário daquele backup. */
 async function segAbrirBackup(j) {
   if (typeof j === 'string') j = JSON.parse(j);
-  if (!j.enc) return { dia: j.dia, cad: j.cad, em: j.em };
+  if (!j.enc) return { dia: j.dia, cad: j.cad, em: j.em, turnos: j.turnos };
   let key = SEG.on && SEG.meta && j.seg && j.seg.id === SEG.meta.id ? SEG.dek : null, abriu = null;
   if (!key) { abriu = await segPedirSenhaBackup(j.seg); key = await segAes(abriu.dekRaw); }
   const o = JSON.parse(segBTxt(await segDecifra(key, j.dados)));
   if (abriu && !SEG.on) { SEG.meta = j.seg; SEG.meta.log = []; await segAtivarSessao(abriu); segMenu(); }   // backup de outro PC: este PC passa a usar o mesmo login
-  return { dia: o.dia, cad: o.cad, em: j.em };
+  return { dia: o.dia, cad: o.cad, em: j.em, turnos: o.turnos };
 }
 function segPedirSenhaBackup(meta) {
   return new Promise((ok, falha) => {
@@ -177,6 +177,7 @@ async function segAtivar(nome, senha) {
   try { localStorage.removeItem(KEY_DIA); localStorage.removeItem(KEY_CAD); } catch (e) {}   // nada em texto puro na reserva
   salvarJa(); await _gravando;
   if (typeof bkCifrarCopias === 'function') await bkCifrarCopias();
+  if (typeof turnosLer === 'function') await turnosGravar(await turnosLer());
   return r.codigo;
 }
 $('v-seguranca').addEventListener('change', e => {
@@ -205,7 +206,7 @@ $('v-seguranca').addEventListener('click', async e => {
     janela('Encarregado criado', '<p><b>' + esc(nome) + '</b> já pode entrar neste PC com a senha:</p><p style="font:700 22px ui-monospace,Consolas,monospace;text-align:center">' + esc(s) + '</p><p class="hint">Você vê essa senha de novo em Usuários → Ver.</p>'); return; }
   if (t.id === 'srNovo') { const cod = segCodigo(), salt = segRnd(16), K = await segKek(segNormCod(cod), salt, SEG_ITER); SEG.meta.rec = { salt: b64e(salt), iter: SEG_ITER, dek: await segCifra(K, SEG.dekRaw), admk: await segCifra(K, SEG.admkRaw) }; segLog('gerou novo código de recuperação'); salvarJa(); segMostrarCodigo(cod); return; }
   if (t.id === 'srTravar') { segTravar(); return; }
-  if (t.id === 'srDesl') { janela('Desligar o login?', '<p>Os dados deste PC voltam a ficar <b>sem criptografia</b> e o app abre sem senha. Os backups novos também saem sem proteção.</p>', [['Desligar', 'dng', async () => { segLog('desligou o login'); SEG.on = false; SEG.meta = null; SEG.dek = SEG.dekRaw = SEG.admk = SEG.admkRaw = null; SEG.user = null; try { (await idbDados()); } catch (er) {} if (typeof idbGravar === 'function') await idbGravar({ seg: null }).catch(() => {}); salvarJa(); segMenu(); desenhar(); aviso('Login desligado.'); }], ['Cancelar', '', null]]); return; }
+  if (t.id === 'srDesl') { janela('Desligar o login?', '<p>Os dados deste PC voltam a ficar <b>sem criptografia</b> e o app abre sem senha. Os backups novos também saem sem proteção.</p>', [['Desligar', 'dng', async () => { segLog('desligou o login'); SEG.on = false; SEG.meta = null; SEG.dek = SEG.dekRaw = SEG.admk = SEG.admkRaw = null; SEG.user = null; try { (await idbDados()); } catch (er) {} if (typeof idbGravar === 'function') await idbGravar({ seg: null }).catch(() => {}); if (typeof turnosLer === 'function') await turnosGravar(await turnosLer()); salvarJa(); segMenu(); desenhar(); aviso('Login desligado.'); }], ['Cancelar', '', null]]); return; }
 });
 function segTrocarSenha(u) {
   const proprio = SEG.user && SEG.user.id === u.id, min = u.papel === 'admin' ? 8 : 6;

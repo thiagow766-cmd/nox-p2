@@ -20,7 +20,7 @@ TELAS.memoria = function () {
   h += '<h2>Resumo para emissão de nota — peso líquido</h2><div class="grid2">' + D.lojas.map(l => { const t = l.itens.reduce((a, i) => a + calcVals(i).liq, 0);
     return '<div class="tw"><table class="lt"><thead><tr><th colspan="3">Loja destino ' + esc(l.loja) + '</th></tr><tr><th>Nº pré-transf.</th><th>Produto</th><th class="n">Peso líquido</th></tr></thead><tbody>' + l.itens.map(i => '<tr><td>' + esc(i.pre) + '</td><td class="w">' + esc(i.prod) + '</td><td class="n">' + f3(calcVals(i).liq) + '</td></tr>').join('') + '<tr class="tot"><td>Total da loja ' + esc(l.loja) + '</td><td></td><td class="n">' + f3(t) + '</td></tr></tbody></table></div>'; }).join('') + '</div>';
   D.lojas.forEach(l => {
-    h += '<h2>Memória de cálculo — Loja destino ' + esc(l.loja) + '</h2><div class="tw"><table class="lt"><thead><tr><th>Nº pré-transf.</th><th>Produto</th><th>Cód. interno / GTIN</th><th class="n">Qtde pedida</th></tr></thead><tbody>' + l.itens.map(i => '<tr><td>' + esc(i.pre) + '</td><td class="w">' + esc(i.prod) + '</td><td>' + esc(i.cod + ' / ' + (i.gtin || i.cod)) + '</td><td class="n">' + f2(i.ped) + '</td></tr>').join('') + '</tbody></table></div>';
+    h += '<h2>Memória de cálculo — Loja destino ' + esc(l.loja) + '</h2><div class="tw"><table class="lt"><thead><tr><th>Nº pré-transf.</th><th>Produto</th><th>Cód. interno / GTIN</th><th>Fornecedor</th><th class="n">Qtde pedida</th></tr></thead><tbody>' + l.itens.map(i => '<tr><td>' + esc(i.pre) + '</td><td class="w">' + esc(i.prod) + '</td><td>' + esc(i.cod + ' / ' + (i.gtin || i.cod)) + '</td><td>' + esc(i.forn || '—') + '</td><td class="n">' + f2(i.ped) + '</td></tr>').join('') + '</tbody></table></div>';
     fatias(l.itens).forEach((fat, fi) => { const lin = linhasCalculo(fat, fi);
       h += '<div class="tw" style="margin-top:10px"><table class="lt"><thead><tr>' + lin[0].map(c => '<th class="n">' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' + lin.slice(1).map((r, k) => '<tr' + (k >= 8 ? ' class="tot"' : '') + '>' + r.map((c, j) => j ? '<td class="n">' + esc(c) + '</td>' : '<td><b>' + esc(c) + '</b></td>').join('') + '</tr>').join('') + '</tbody></table></div>'; });
     h += '<p class="hint">' + l.itens.map((i, k) => 'Lote ' + (k + 1) + ': ' + esc(i.prod) + ' — Nº pré-transferência ' + esc(i.pre)).join('<br>') + '</p>';
@@ -52,8 +52,8 @@ function montarDocxXml(lojas, data) {
     corpo.push(wPar('MEMÓRIA DE CÁLCULO — LOJA DESTINO ' + l.loja, { b: 1, sz: 28, c: 1, pb: li > 0, dep: 20 }));
     corpo.push(wPar(data + ' · Responsável: ' + S.resp, { sz: 20, c: 1, dep: 60 }));
     corpo.push(wPar('Pedido', { b: 1, sz: 20, dep: 40 }));
-    const pl = [['N° Pré-transf.', 'Produto', 'Cód. Interno / GTIN', 'Qtde Pedida']].concat(l.itens.map(i => [i.pre, i.prod, i.cod + ' / ' + (i.gtin || i.cod), f2(i.ped).replace(',', '.')]));
-    corpo.push(wTab([1800, 7600, 2800, 1800], pl, (r, c) => ({ sz: 18, b: r === 0, cor: r === 0 ? 'FFFFFF' : '', fill: r === 0 ? '111111' : '', esq: r > 0 && c === 1 })));
+    const pl = [['N° Pré-transf.', 'Produto', 'Cód. Interno / GTIN', 'Fornecedor', 'Qtde Pedida']].concat(l.itens.map(i => [i.pre, i.prod, i.cod + ' / ' + (i.gtin || i.cod), i.forn || '—', f2(i.ped).replace(',', '.')]));
+    corpo.push(wTab([1700, 6300, 2500, 1900, 1600], pl, (r, c) => ({ sz: 18, b: r === 0, cor: r === 0 ? 'FFFFFF' : '', fill: r === 0 ? '111111' : '', esq: r > 0 && c === 1 })));
     corpo.push(wPar('', { sz: 12, dep: 60 }));
     fatias(l.itens).forEach((fat, fi) => {
       if (fi === 0) corpo.push(wPar('Memória de Cálculo do Peso Líquido', { b: 1, sz: 20, dep: 40 }));

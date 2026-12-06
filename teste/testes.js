@@ -193,6 +193,22 @@
     return { ok: R.lojas.find(o => o.loja === '1').pal === 6 && R.lojas.find(o => o.loja === '2').pal === 4 && perto(ke.sepPal, 3 + 2) && perto(en.puxPal, 6) && we.reb === 4 && perto(ro.confPal, 10) && perto(th.confLotes, 2) && th.dAceita === 3 && th.dGrav === 2 && perto(th.dAut, 0.5) && jo.dSep === 1 && ro.dAberta === 1 && perto(th.indice, 0) && perto(ro.indice, 100),
       det: R.L.map(x => x.nome + ' ' + x.pontos + (x.indice !== null ? ' (' + nf(x.indice, 0) + '%)' : '')).join(' · ') };
   });
+  await caso('Memória de cálculo leva o fornecedor (o da loja, se ela tiver tara própria)', () => {
+    S = diaNovo(); S.turno = '2026-12-08'; S.turnoFixo = true;
+    importarRecs([{ pre: '970001', orig: '5', dest: '3', cod: '7702', gtin: '7702', prod: 'PATINHO TESTE KG', qPed: 100 }, { pre: '970002', orig: '5', dest: '4', cod: '7702', gtin: '7702', prod: 'PATINHO TESTE KG', qPed: 80 }]);
+    const d = dec('7702'); d.tipo = 'peso'; d.kgcx = 25; d.lay = 6; d.alt = 6; d.tara = { forn: 'Frijob', cx: 1, pcs: 5, te: 10 }; d.porLoja = { '4': { forn: 'Minerva', cx: 0.9, pcs: '', te: '' } }; _cache = null;
+    S.peso['970001|7702'] = { H: 150, I: 4 }; S.peso['970002|7702'] = { H: 120, I: 3 }; _cache = null;
+    const L = pesoPreenchido().lojas, f = l => L.find(g => g.loja === l).itens[0].forn, F = FOLHAS.mc.fazer().blocos.find(b => b.loja === '4' && b.cols.indexOf('Fornecedor') >= 0);
+    return { ok: f('3') === 'Frijob' && f('4') === 'Minerva' && !!F && F.rows[0].c[3] === 'Minerva', det: 'loja 3: ' + f('3') + ' · loja 4: ' + f('4') };
+  });
+  await caso('Turno guardado por inteiro antes de trocar; volta igual; descarte tira da lista', async () => {
+    _turnosCache = null; await turnosGravar([]);
+    S = diaNovo(); S.turno = '2026-12-09'; S.turnoFixo = true; importarRecs([{ pre: '980001', orig: '5', dest: '7', cod: '111', gtin: '111', prod: 'PRODUTO GUARDADO', qPed: 12 }]); dec('111').tipo = 'unidade'; S.obs = { '7': { txt: 'teste guardado' } };
+    await guardarTurno('teste'); const L = await turnosLer(), x = L.find(t => t.turno === '2026-12-09');
+    const igual1 = x && x.S.recs.length === 1 && x.S.obs['7'].txt === 'teste guardado' && x.S.dec['111'].tipo === 'unidade' && x.linhas === 1;
+    await turnosGravar(L.filter(t => t !== x)); const depois = (await turnosLer()).length;
+    return { ok: igual1 && depois === 0, det: x ? 'guardado: ' + x.linhas + ' linha(s), observação "' + x.S.obs['7'].txt + '" · depois do descarte: ' + depois : 'não guardou' };
+  });
   await caso('Ligação: loja fora da lista entra na Expedição em ordem e o que não foi separado fica registrado com quem tirou', () => {
     S = diaNovo(); S.turno = '2026-11-30'; S.turnoFixo = true; S.resp = 'Thiago';
     importarRecs([{ pre: '920001', orig: '5', dest: '1', cod: '111', gtin: '111', prod: 'PRODUTO A', qPed: 12 }, { pre: '920002', orig: '5', dest: '987', cod: '111', gtin: '111', prod: 'PRODUTO A', qPed: 6 }, { pre: '920003', orig: '5', dest: '1', cod: '333', gtin: '333', prod: 'PRODUTO C', qPed: 4 }]);

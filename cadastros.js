@@ -60,7 +60,7 @@ $('v-cadastros').addEventListener('click', e => {
     if (!conf.length) { carregarArquivoAmarr(true); return; }
     janela('Carregar amarração do arquivo', '<p>' + conf.length + ' produto(s) já têm valor diferente (cadastro → arquivo):</p><ul>' + conf.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul>',
       [['Usar o valor do arquivo', 'pri', () => carregarArquivoAmarr(true)], ['Manter o cadastro (arquivo só preenche o vazio)', '', () => carregarArquivoAmarr(false)], ['Cancelar', '', null]]); return; }
-  if (t.id === 'bkBaixar') { (typeof segEnvelope === 'function' ? segEnvelope(S, M) : Promise.resolve(JSON.stringify({ app: 'NOX P2', versao: 1, em: new Date().toISOString(), dia: S, cad: M }))).then(txt => baixarArquivo('NOX-P2_backup_' + isoHoje() + '.json', txt)); return; }
+  if (t.id === 'bkBaixar') { (typeof turnosLer === 'function' ? turnosLer() : Promise.resolve([])).then(T => typeof segEnvelope === 'function' ? segEnvelope(S, M, T) : JSON.stringify({ app: 'NOX P2', versao: 1, em: new Date().toISOString(), dia: S, cad: M, turnos: T })).then(txt => baixarArquivo('NOX-P2_backup_' + isoHoje() + '.json', txt)); return; }
   if (t.id === 'cadZerar') { janela('Zerar cadastros?', '<p>Apaga banco de tara, paletização, memória de produtos, médias e histórico deste navegador. Não tem volta (a não ser por um backup).</p>', [['Zerar', 'dng', async () => { if (typeof copiaAntes === 'function') await copiaAntes('zerar cadastros'); const r = M.resp; M = cadNovo(); M.resp = r; mudou(); desenhar(); aviso('Cadastros zerados.'); }], ['Cancelar', '', null]]); return; }
 });
 $('v-cadastros').addEventListener('change', async e => {
@@ -68,7 +68,7 @@ $('v-cadastros').addEventListener('change', async e => {
   if (t.dataset.bf) { const b = M.banco[t.dataset.bc][Number(t.dataset.bk)]; b[t.dataset.bf] = t.dataset.bf === 'forn' ? s_(t.value).trim() : numV(t.value); b.data = hojeBR(); mudou(); desenhar(); return; }
   if (t.dataset.pf) { const x = M.pal[t.dataset.pc]; x[t.dataset.pf] = numV(t.value); x.data = hojeBR(); mudou(); desenhar(); return; }
   if (t.id === 'bkArq' && t.files[0]) { try { const j0 = JSON.parse(await t.files[0].text()); if (j0.app !== 'NOX P2' || !(j0.enc || (j0.cad && j0.dia))) throw new Error('arquivo não é um backup do NOX P2'); const j = typeof segAbrirBackup === 'function' ? await segAbrirBackup(j0) : j0; if (!j.cad || !j.dia) throw new Error('backup vazio');
-      janela('Restaurar backup de ' + esc(new Date(j.em).toLocaleString('pt-BR')) + '?', '<p>Substitui o dia e os cadastros deste navegador pelo backup.</p>', [['Restaurar', 'pri', async () => { if (typeof copiaAntes === 'function') await copiaAntes('restaurar backup de arquivo'); S = j.dia; M = j.cad; mudou(); desenhar(); aviso('Backup restaurado.'); }], ['Cancelar', '', null]]); }
+      janela('Restaurar backup de ' + esc(new Date(j.em).toLocaleString('pt-BR')) + '?', '<p>Substitui o dia e os cadastros deste navegador pelo backup.</p>', [['Restaurar', 'pri', async () => { if (typeof copiaAntes === 'function') await copiaAntes('restaurar backup de arquivo'); if (typeof guardarTurno === 'function') await guardarTurno('antes de restaurar backup'); S = j.dia; M = j.cad; const nt = typeof turnosJuntar === 'function' ? await turnosJuntar(j.turnos) : 0; mudou(); desenhar(); aviso('Backup restaurado.' + (nt ? ' ' + nt + ' turno(s) guardado(s) voltaram para o Histórico.' : '')); }], ['Cancelar', '', null]]); }
     catch (err) { aviso('Não consegui ler o backup: ' + err.message, 'bad'); } t.value = ''; return; }
   if (t.id === 'xlArq' && t.files[0]) { try { importarPlanilha(XLSX.read(await t.files[0].arrayBuffer(), { type: 'array' })); } catch (err) { aviso('Não consegui ler a planilha: ' + err.message, 'bad'); } t.value = ''; }
 });
@@ -134,10 +134,11 @@ $('v-medias').addEventListener('click', e => {
 
 /* ---------- Histórico de dias ---------- */
 TELAS.historico = function () {
-  let h = topo('Histórico de dias', 'Um resumo de cada dia, guardado ao clicar em Novo dia.');
+  let h = topo('Histórico de dias', 'Os turnos guardados por inteiro e um resumo de cada dia, guardados ao clicar em Novo dia.') + '<div id="hsTurnos"></div>';
   h += M.hist.length ? '<div class="tw"><table class="lt"><thead><tr><th>Turno</th><th>Guardado em</th><th class="n">Linhas de pedido</th><th class="n">Produtos</th><th class="n">Lojas</th><th class="n">Unitário</th><th class="n">Peso</th><th class="n">Não separar</th><th class="n">Sem classificar</th><th>Pesadas</th><th>Memória</th><th></th></tr></thead><tbody>' +
     M.hist.map((d, k) => ({ d, k })).reverse().map(x => { const d = x.d; return '<tr><td>' + esc(d.turno) + '</td><td>' + esc(d.data) + '</td><td class="n">' + d.linhas + '</td><td class="n">' + d.produtos + '</td><td class="n">' + d.lojas + '</td><td class="n">' + d.uni + '</td><td class="n">' + d.peso + '</td><td class="n">' + d.nao + '</td><td class="n">' + d.sem + '</td><td>' + esc(d.pesadas) + '</td><td>' + esc(d.mc || '—') + '</td><td><button class="ac" data-hv="' + x.k + '">Ver produtos</button></td></tr>'; }).join('') + '</tbody></table></div>' : semDados('Nenhum dia guardado ainda. O resumo entra aqui quando você clica em Novo dia.');
   $('v-historico').innerHTML = h;
+  if (typeof desenharTurnosGuardados === 'function') desenharTurnosGuardados();
 };
 $('v-historico').addEventListener('click', e => { const b = e.target.closest('[data-hv]'); if (!b) return; const d = M.hist[Number(b.dataset.hv)], P = d.ped || {};
   janela('Turno ' + d.turno + ' — produtos', '<div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th>Tipo</th><th class="n">Lojas</th><th class="n">Pedido</th><th class="n">Caixas</th></tr></thead><tbody>' + Object.keys(P).map(c => { const p = P[c], q = Object.values(p.lojas || {}).reduce((a, b) => a + b, 0); return '<tr><td>' + esc(c) + '</td><td class="w">' + esc(p.prod) + '</td><td>' + esc(p.tipo || '—') + '</td><td class="n">' + Object.keys(p.lojas || {}).length + '</td><td class="n">' + nf(q) + '</td><td class="n">' + (p.cx == null ? '—' : nf(p.cx)) + '</td></tr>'; }).join('') + '</tbody></table></div>'); });

@@ -15,9 +15,48 @@ function rota() {
 }
 function desenhar() {
   if (!S || !M) return;   // ainda carregando os dados
+  const foco = chaveFoco(document.activeElement), sel = foco && document.activeElement.selectionStart != null ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
   try { if (TELAS[telaAtual]) TELAS[telaAtual](); } catch (e) { console.error(e); aviso('Erro ao desenhar a tela: ' + e.message, 'bad'); }
   contadores();
+  // o cursor continua no mesmo campo depois de redesenhar (para andar com as setas e o Enter sem se perder)
+  if (foco && (!document.activeElement || document.activeElement === document.body || !document.activeElement.isConnected)) { const n = document.querySelector(foco); if (n) { n.focus({ preventScroll: true }); try { if (sel && n.setSelectionRange) n.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
 }
+/* ---------- teclado: setas e Enter andam entre os campos de preenchimento (pedido do Thiago, 06/12) ---------- */
+/** Seletor único de um campo pelos atributos data-* e id (para achar o mesmo campo depois de redesenhar). */
+function chaveFoco(el) {
+  if (!el || el === document.body || !el.closest || !el.closest('main') || !/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return null;
+  const at = [...el.attributes].filter(a => a.name.indexOf('data-') === 0 || a.name === 'id'); if (!at.length) return null;
+  return el.tagName.toLowerCase() + at.map(a => '[' + a.name + '="' + CSS.escape(a.value) + '"]').join('');
+}
+const campoNav = el => !!el && el.matches && el.matches('input:not([type=hidden]):not([type=date]):not([type=file]):not([type=radio]):not([type=range]), select') && !el.disabled && !el.readOnly && el.offsetParent !== null;
+function colunaDe(td) { let c = 0, x = td; while ((x = x.previousElementSibling)) c += x.colSpan || 1; return c; }
+function campoNaCelula(tr, col) { let c = 0; for (const td of tr.children) { const w = td.colSpan || 1; if (col >= c && col < c + w) { return [...td.querySelectorAll('input,select')].find(campoNav) || null; } c += w; } return null; }
+document.addEventListener('keydown', e => {
+  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const t = e.target, k = e.key; if (!campoNav(t) || (t.dataset && t.dataset.g)) return;   // a Contagem de paletes tem o próprio teclado
+  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter'].indexOf(k) < 0) return;
+  if (t.tagName === 'SELECT' && k !== 'Enter') return;   // nas listas, as setas escolhem a opção
+  if (k === 'Enter' && (t.closest('form') || t.closest('#mbox'))) return;   // Enter de formulário/janela continua fazendo o que fazia
+  if (t.closest('#segTela') || t.closest('#tvTela')) return;
+  const temTexto = t.tagName === 'INPUT' && t.type !== 'checkbox' && t.selectionStart != null, tudo = temTexto && t.selectionStart === 0 && t.selectionEnd === t.value.length;
+  if (k === 'ArrowLeft' && temTexto && !tudo && t.selectionStart > 0) return;
+  if (k === 'ArrowRight' && temTexto && !tudo && t.selectionEnd < t.value.length) return;
+  let alvo = null; const td = t.closest('td'), tr = td && td.parentElement, tab = tr && tr.closest('table');
+  if (td && tab) {
+    if (k === 'ArrowLeft' || k === 'ArrowRight') {   // mesmo campo de linha: vizinho (também vários campos na mesma célula)
+      const da = [...tr.querySelectorAll('input,select')].filter(campoNav), i = da.indexOf(t); alvo = da[i + (k === 'ArrowLeft' ? -1 : 1)] || null;
+    } else {
+      const col = colunaDe(td), linhas = [...tab.querySelectorAll('tr')], i = linhas.indexOf(tr), passo = k === 'ArrowUp' ? -1 : 1;
+      const naCel = [...td.querySelectorAll('input,select')].filter(campoNav), pos = naCel.indexOf(t);
+      for (let j = i + passo; j >= 0 && j < linhas.length && !alvo; j += passo) { const c = campoNaCelula(linhas[j], col); if (c) { const lista = [...c.closest('td').querySelectorAll('input,select')].filter(campoNav); alvo = lista[Math.min(pos, lista.length - 1)] || c; } }
+    }
+  } else {
+    const box = t.closest('.flds, .card, section, .mbox') || document.body, L = [...box.querySelectorAll('input,select')].filter(campoNav), i = L.indexOf(t);
+    alvo = L[i + (k === 'ArrowUp' || k === 'ArrowLeft' ? -1 : 1)] || null;
+  }
+  if (!alvo) return;
+  e.preventDefault(); alvo.focus(); try { if (alvo.select && alvo.type !== 'checkbox') alvo.select(); } catch (er) {}
+});
 function contadores() {
   const T = itens(), cl = T.filter(i => !i.tipo).length, emp = T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), ok = emp.filter(i => S.emp[i.cod]).length;
   $('nTri').textContent = cl ? cl : ''; $('nEmp').textContent = emp.length ? ok + '/' + emp.length : '';
