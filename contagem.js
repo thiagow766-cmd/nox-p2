@@ -40,6 +40,9 @@ TELAS.contagem = function () {
       v.map((x, j) => { const ls = lojasDoTexto(x.lojas), pal = ls.reduce((a, l) => a + n_((c.lojas[l] || {}).pal), 0); r++;
         return '<div class="flds ctcam"><label class="f">Caminhão ' + (j + 1) + '<input class="in" data-ctc="' + k + '.' + j + '"' + cel('V', r, 0) + ' value="' + esc(x.cam) + '" placeholder="placa / motorista"></label><label class="f" style="flex:1 1 200px">Lojas<input class="in" data-ctl="' + k + '.' + j + '"' + cel('V', r, 1) + ' value="' + esc(x.lojas) + '" placeholder="ex.: 1 7 12"></label><span class="hint">' + (ls.length ? nf(pal) + ' palete(s)' : '') + '</span></div>'; }).join('') + '</div></div>').join(''); })() +
     '<div class="bar"><button class="bt" id="ctAddV">+ Viagem</button><span class="hint">Setas ↑ ↓ e Enter andam entre as linhas; ← → trocam de coluna.</span></div>' +
+    '<div class="card" style="margin-bottom:14px"><div class="hd"><h3>Pallets fechados (frigorífico)</h3><span class="sub">quantos pallets cada um rebateu para a separação e quantos fechados contou · 0,5 ponto por pallet</span></div><div class="bd"><table class="lt"><thead><tr><th>Colaborador</th><th class="n">Rebateu</th><th class="n">Contou fechados</th><th></th></tr></thead><tbody>' +
+      (c.fech || []).map((f, k) => '<tr><td><input class="in" list="dlCtEq" data-cff="' + k + '.nome" value="' + esc(f.nome || '') + '" placeholder="nome" style="width:170px"></td><td class="n"><input class="in" inputmode="numeric" data-cff="' + k + '.reb" value="' + esc(vaz(f.reb) ? '' : f.reb) + '" style="width:80px"></td><td class="n"><input class="in" inputmode="numeric" data-cff="' + k + '.cont" value="' + esc(vaz(f.cont) ? '' : f.cont) + '" style="width:80px"></td><td><button class="ac" data-cfx="' + k + '">×</button></td></tr>').join('') +
+      '</tbody></table><div class="bar" style="margin:8px 0 0"><button class="bt sm" id="ctAddF">+ Colaborador</button></div></div></div>' +
     (T.foraViagem.length ? '<p class="hint">Lojas com paletes que ainda não estão em nenhum caminhão: ' + T.foraViagem.map(esc).join(', ') + '</p>' : '') + '</div></div>';
   h += '<datalist id="dlCtEq">' + eq.map(n => '<option value="' + esc(n) + '">').join('') + '</datalist>';
   $('v-contagem').innerHTML = h;
@@ -61,6 +64,7 @@ $('v-contagem').addEventListener('change', e => {
   if (t.id === 'ctTodos') { if (!t.value) return; contLojas(contData).forEach(l => { const o = c.lojas[l] = c.lojas[l] || {}; if (n_(o.pal) > 0 && !o.quem) o.quem = t.value; }); salvar(); desenhar(); aviso(t.value + ' marcado nas lojas com paletes que estavam sem nome.'); return; }
   if (t.dataset.ctp !== undefined) { const v = numV(t.value); if (v !== '' && !(v >= 0 && Number.isInteger(v))) { aviso('Paletes: só número inteiro.', 'bad'); desenhar(); return; } const o = c.lojas[t.dataset.ctp] = c.lojas[t.dataset.ctp] || {}; o.pal = v; }
   else if (t.dataset.ctq !== undefined) { const o = c.lojas[t.dataset.ctq] = c.lojas[t.dataset.ctq] || {}, v = normE(t.value), eq = expM().equipe, n = eq.find(x => normE(x) === v) || eq.find(x => v && normE(x).indexOf(v) === 0); o.quem = n || (v ? t.value.trim().toUpperCase() : ''); }
+  else if (t.dataset.cff !== undefined) { const [k, f] = t.dataset.cff.split('.'), o = (c.fech = c.fech || [])[Number(k)]; if (!o) return; if (f === 'nome') { const v = normE(t.value), eq = expM().equipe; o.nome = eq.find(x => normE(x) === v) || eq.find(x => v && normE(x).indexOf(v) === 0) || (v ? t.value.trim().toUpperCase() : ''); } else { const v = numV(t.value); if (v !== '' && !(v >= 0 && Number.isInteger(v))) { aviso('Só número inteiro de pallets.', 'bad'); desenhar(); return; } o[f] = v; } }
   else if (t.dataset.ctc !== undefined || t.dataset.ctl !== undefined) { const [k, j] = (t.dataset.ctc || t.dataset.ctl).split('.').map(Number); c.viagens[k][j][t.dataset.ctc !== undefined ? 'cam' : 'lojas'] = t.value.trim(); }
   else return;
   Object.keys(c.lojas).forEach(l => { const o = c.lojas[l]; if (vaz(o.pal) && !o.quem) delete c.lojas[l]; });
@@ -68,6 +72,7 @@ $('v-contagem').addEventListener('change', e => {
 });
 $('v-contagem').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'ctAddF' || b.dataset.cfx !== undefined) { const c = contDia(contData, true); c.fech = c.fech || []; if (b.id === 'ctAddF') c.fech.push({ nome: '', reb: '', cont: '' }); else c.fech.splice(Number(b.dataset.cfx), 1); salvar(); desenhar(); return; }
   if (b.id === 'ctAddV' || b.dataset.ctaddc !== undefined || b.dataset.ctdelv !== undefined) { const c = contDia(contData, true);
     if (b.id === 'ctAddV') c.viagens.push(Array.from({ length: CONT_CAMINHOES }, () => ({ cam: '', lojas: '' })));
     else if (b.dataset.ctaddc !== undefined) c.viagens[Number(b.dataset.ctaddc)].push({ cam: '', lojas: '' });

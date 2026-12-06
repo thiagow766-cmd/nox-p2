@@ -26,20 +26,20 @@ TELAS.empilhador = function () {
   if (empModo === 'pal') {
     const lin = todos.map(i => { const t = palCurto(i.calc); return { i, t, o: t === null ? -1 : i.calc.cx / i.calc.P }; }).sort((a, b) => b.o - a.o);
     const ch = todos.reduce((t, i) => t + (i.calc.P ? i.calc.n : 0), 0), inc = todos.filter(i => i.calc.P && i.calc.rest).length;
-    h += '<div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th>Pallets</th><th>Conferido</th></tr></thead><tbody>' + lin.map(x => '<tr><td>' + esc(x.i.cod) + '</td><td class="w">' + esc(x.i.prod) + '</td><td' + (x.t === null ? ' class="bd"' : '') + '><b>' + esc(x.t === null ? (x.i.calc.cx == null ? (x.i.tipo === 'peso' ? 'falta caixas ou kg/cx' : 'falta Un/cx') : 'falta amarração/altura') : x.t) + '</b></td><td><input type="checkbox" data-emp="' + esc(x.i.cod) + '"' + (S.emp[x.i.cod] ? ' checked' : '') + ' aria-label="Conferido"></td></tr>').join('') +
-      '<tr class="tot"><td>TOTAL</td><td>' + lin.length + ' produtos</td><td>' + ch + ' pallets' + (inc ? ' + ' + inc + ' incompletos' : '') + '</td><td></td></tr></tbody></table></div>';
+    h += '<div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th>Pallets</th><th>Quem desceu</th><th>Conferido</th></tr></thead><tbody>' + lin.map(x => '<tr><td>' + esc(x.i.cod) + '</td><td class="w">' + esc(x.i.prod) + '</td><td' + (x.t === null ? ' class="bd"' : '') + '><b>' + esc(x.t === null ? (x.i.calc.cx == null ? (x.i.tipo === 'peso' ? 'falta caixas ou kg/cx' : 'falta Un/cx') : 'falta amarração/altura') : x.t) + '</b></td>' + desceuTd(x.i.cod) + '<td><input type="checkbox" data-emp="' + esc(x.i.cod) + '"' + (S.emp[x.i.cod] ? ' checked' : '') + ' aria-label="Conferido"></td></tr>').join('') +
+      '<tr class="tot"><td>TOTAL</td><td>' + lin.length + ' produtos</td><td>' + ch + ' pallets' + (inc ? ' + ' + inc + ' incompletos' : '') + '</td><td></td><td></td></tr></tbody></table></div>';
   } else {
     let tP = 0, tC = 0;
     [['Unitário', U], ['Peso', P]].forEach(g => {
       if (!g[1].length) return; let sP = 0, sC = 0;
-      h += '<h2>' + g[0] + '</h2><div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th class="n">Pedido</th><th class="n">Caixas a descer</th><th>Pallets (amarração)</th><th>Conferido</th></tr></thead><tbody>' +
-        g[1].map(i => { sP += i.total; sC += i.calc.cx || 0; return '<tr' + (S.emp[i.cod] ? '' : '') + '><td>' + esc(i.cod) + '</td><td class="w">' + esc(i.prod) + '</td><td class="n">' + nf(i.total) + ' ' + unid(i) + '</td><td class="n"><b class="big">' + (i.calc.cx == null ? '—' : nf(i.calc.cx)) + '</b></td><td>' + esc(i.calc.cx == null ? (i.tipo === 'peso' ? 'falta caixas que desceram ou kg/cx' : 'falta Un/cx') : palTxt(i.calc, i.lay, i.alt) || 'falta amarração') + '</td><td><input type="checkbox" data-emp="' + esc(i.cod) + '"' + (S.emp[i.cod] ? ' checked' : '') + ' aria-label="Conferido"></td></tr>'; }).join('') +
-        '<tr class="tot"><td>Subtotal ' + g[0] + '</td><td></td><td class="n">' + nf(sP) + '</td><td class="n">' + nf(sC) + '</td><td></td><td></td></tr></tbody></table></div>';
+      h += '<h2>' + g[0] + '</h2><div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th class="n">Pedido</th><th class="n">Caixas a descer</th><th>Pallets (amarração)</th><th>Quem desceu</th><th>Conferido</th></tr></thead><tbody>' +
+        g[1].map(i => { sP += i.total; sC += i.calc.cx || 0; return '<tr' + (S.emp[i.cod] ? '' : '') + '><td>' + esc(i.cod) + '</td><td class="w">' + esc(i.prod) + '</td><td class="n">' + nf(i.total) + ' ' + unid(i) + '</td><td class="n"><b class="big">' + (i.calc.cx == null ? '—' : nf(i.calc.cx)) + '</b></td><td>' + esc(i.calc.cx == null ? (i.tipo === 'peso' ? 'falta caixas que desceram ou kg/cx' : 'falta Un/cx') : palTxt(i.calc, i.lay, i.alt) || 'falta amarração') + '</td>' + desceuTd(i.cod) + '<td><input type="checkbox" data-emp="' + esc(i.cod) + '"' + (S.emp[i.cod] ? ' checked' : '') + ' aria-label="Conferido"></td></tr>'; }).join('') +
+        '<tr class="tot"><td>Subtotal ' + g[0] + '</td><td></td><td class="n">' + nf(sP) + '</td><td class="n">' + nf(sC) + '</td><td></td><td></td><td></td></tr></tbody></table></div>';
       tP += sP; tC += sC;
     });
     h += '<p><b>Total geral: ' + nf(tC) + ' caixas</b></p>';
   }
-  $('v-empilhador').innerHTML = h;
+  $('v-empilhador').innerHTML = h + dlDesceu() + '<p class="hint">Quem desceu: digite o nome (o começo basta; vírgula para mais de um). Os pallets do produto contam ponto para quem desceu.</p>';
 };
 $('v-empilhador').addEventListener('click', e => { const b = e.target.closest('#empModo [data-m]'); if (b) { empModo = b.dataset.m; desenhar(); } });
 $('v-empilhador').addEventListener('change', e => { const c = e.target.dataset.emp; if (!c) return; if (e.target.checked) S.emp[c] = 1; else delete S.emp[c]; mudou(); desenhar(); });

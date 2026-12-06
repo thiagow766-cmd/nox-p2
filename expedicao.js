@@ -130,6 +130,8 @@ function syncExpTurno() {
     syncConfPeso(r);
     if (!Object.keys(r).length) delete dia.L[l]; if (!Object.values(a).some(v => v !== '' && v !== undefined)) delete A[l]; });
   if (!Object.keys(A).length) delete dia.auto;
+  // pallets por loja (amarração), quem desceu e pesos autorizados — base dos pontos
+  try { const pt = ptsTurno(); if (JSON.stringify(dia.pts || null) !== JSON.stringify(pt)) { if (pt) dia.pts = pt; else delete dia.pts; n++; } } catch (e) { console.warn('Pontos do dia:', e); }
   // memória de cálculo do dia guardada (não some no Novo dia)
   try { if (guardarMemoriaDia()) n++; } catch (e) { console.warn('Memória do dia:', e); }
   // tara dos pallets de peso por loja (conferente / média / pesei) para os relatórios
@@ -641,6 +643,7 @@ TELAS.exppainel = function () {
     '<div class="leg" style="margin-top:10px"><span><i style="background:var(--acc)"></i>Unidades</span><span><i style="background:var(--amb)"></i>Peso</span><span><i style="background:var(--ok)"></i>Total</span></div></div></div>' +
     '<div class="card"><div class="hd"><h3>' + meio.t + '</h3></div>' + meio.b + '</div>' +
     '<div class="card"><div class="hd"><h3>Lojas que mais recebem</h3><span class="sub">KG</span></div><div class="bd">' + (lj.map(p => hbar('Loja ' + p.loja, p.kg, lj[0].kg, p.kg >= 1000 ? nf(p.kg / 1000, 1) + ' t' : nf(p.kg, 0) + ' kg', 'var(--amb)')).join('') || '<span class="hint">Sem peso lançado.</span>') + '</div></div></div>';
+  if (typeof pontosPeriodo === 'function' && (typeof segAdmin !== 'function' || segAdmin())) { const RP = pontosPeriodo(per.datas); h += quadroPontosHtml(RP) + quadroPalLojasHtml(RP); }
   const rf = rankingFuncoes(A.C), maisPoli = rf.slice().sort((a, b) => b.nFunc - a.nFunc || b.pontos - a.pontos)[0];
   if (rf.length) h += '<div class="card" style="margin-bottom:16px"><div class="hd"><h3>Quem mais fez</h3><span class="sub">pontos = itens separados + lojas conferidas · funções = quantas das 7 a pessoa fez</span>' + (maisPoli ? '<div class="r"><span class="st ok">Mais polivalente: ' + esc(maisPoli.nome) + ' (' + maisPoli.nFunc + ' de 7)</span></div>' : '') + '</div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>#</th><th>Colaborador</th><th class="n">Pontos</th><th class="n">Itens</th><th class="n">Conferências</th><th class="n">Funções</th><th>Quais</th></tr></thead><tbody>' +
     rf.map((c, k) => '<tr><td>' + (k + 1) + 'º</td><td><b>' + esc(c.nome) + '</b></td><td class="n"><b>' + nf(c.pontos, 0) + '</b></td><td class="n">' + nf(c.itens, 0) + '</td><td class="n">' + nf(c.totConf, 0) + '</td><td class="n">' + c.nFunc + '/7</td><td>' + c.funcoes.map(f => '<span class="fnc">' + esc(f) + '</span>').join('') + '</td></tr>').join('') + '</tbody></table></div></div>';

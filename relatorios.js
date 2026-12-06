@@ -161,6 +161,7 @@ function folhaRel(k, per, ant) {
       R(['Lojas separadas', nf(T.lojas, 0), cmp(T.lojas, B && B.T.lojas, v => nf(v, 0))]), R(['Conferências', nf(T.totConf, 0), cmp(T.totConf, B && B.T.totConf, v => nf(v, 0))]),
       R(['Dias com expedição', String(per.datas.length), B ? String(ant.datas.length) : '—']), R(['Pendências', String(T.pend || 0), B ? String(B.T.pend || 0) : '—'])] });
     if (!B) { const e = bl[bl.length - 1]; e.cols = e.cols.slice(0, 2); e.w = [0, 140]; e.num = [1]; e.rows = e.rows.map(r => R(r.c.slice(0, 2), r.cls)); } // sem período anterior, sem a coluna de comparação
+    if (typeof pontosPeriodo === 'function') blocosPontos(pontosPeriodo(per.datas)).forEach(b => bl.push(b));
     const rfR = rankingFuncoes(D.A.C);
     if (rfR.length) bl.push({ titulo: 'Quem mais fez (pontos = itens separados + lojas conferidas)', cols: ['#', 'Colaborador', 'Pontos', 'Itens', 'Conferências', 'Funções (de 7)', 'Quais'], w: [26, 110, 55, 50, 75, 80, 0], num: [2, 3, 4, 5], fonte: 8.5,
       rows: rfR.map((c, k) => R([(k + 1) + 'º', c.nome, nf(c.pontos, 0), nf(c.itens, 0), nf(c.totConf, 0), String(c.nFunc), c.funcoes.join(', ')], k === 0 ? 'tot' : '')) });
