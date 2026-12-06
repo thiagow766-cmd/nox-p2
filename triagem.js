@@ -91,7 +91,7 @@ function filtraTri(L) { return L.filter(i => (aba === 'nunca' ? i.nunca : !i.nun
 TELAS.triagem = function () {
   const L0 = itens(true), L = L0.filter(i => !i.nunca), nNunca = L0.length - L.length;
   $('turno').value = S.turno; $('entrega').value = br(entrega()); $('resp').value = S.resp;
-  const lojas = new Set(S.recs.map(r => r.dest)), ativos = L.filter(i => i.tipo && i.tipo !== 'nao_separar'), cx = ativos.reduce((t, i) => t + (i.calc.cx || 0), 0), cl = L.filter(i => !i.tipo).length, pd = ativos.filter(pend).length;
+  const lojas = new Set(S.recs.filter(r => n_(r.qPed) > 0).map(r => r.dest)), ativos = L.filter(i => i.tipo && i.tipo !== 'nao_separar'), cx = ativos.reduce((t, i) => t + (i.calc.cx || 0), 0), cl = L.filter(i => !i.tipo).length, pd = ativos.filter(pend).length;
   $('kpis').outerHTML = kpis([[L.length, 'produtos'], [lojas.size, 'lojas'], [new Set(S.recs.map(r => r.pre)).size, 'pré-transferências'], [cl, 'a classificar', cl > 0], [pd, 'com pendência', pd > 0], [nf(cx), 'caixas a descer']]).replace('<div class="kpis">', '<div class="kpis" id="kpis">');
   $('tabs').innerHTML = TABS.map(t => { const n = t[0] === 'todos' ? L.length : t[0] === 'pend' ? pd : t[0] === 'nunca' ? nNunca : L.filter(i => i.tipo === t[0]).length; if (t[0] === 'nunca' && !n && aba !== 'nunca') return ''; return '<button data-tab="' + t[0] + '" class="' + (aba === t[0] ? 'on' : '') + '">' + t[1] + ' · ' + n + '</button>'; }).join('') +
     '<button data-act="abrirTodos">Abrir / fechar todos</button><input class="in" id="busca" type="search" placeholder="Buscar produto, código ou GTIN" value="' + esc(busca) + '">';
@@ -107,9 +107,24 @@ TELAS.triagem = function () {
 };
 function achar(c) { return itens(true).find(i => i.cod === c); }
 function depois(c) { mudou(); const i = achar(c); if (i) gravarCadastros(i); mudou(); desenhar(); }
+/** Janela do peso fixo (aberta quando digita 0 em Unidades por caixa). */
+function pedirPesoFixo(c) {
+  const i = achar(c), d = dec(c); if (!i) return;
+  janela('Peso fixo — ' + i.prod, '<p>Com <b>0</b> em Unidades por caixa, o produto passa a ser de <b>peso fixo</b>: o pedido é lido em <b>kg</b> e as caixas saem do pedido ÷ kg da caixa.</p>' +
+    '<div class="flds"><label class="f">Kg da caixa (peso fixo)<input class="in" id="pfKg" inputmode="decimal" style="width:120px" value="' + esc(pos(i.kgcx) ? String(i.kgcx).replace('.', ',') : '') + '" placeholder="ex.: 10"></label></div>' +
+    '<p class="hint" id="pfMsg">Pedido de hoje: ' + nf(i.total) + ' kg.</p>',
+    [['Usar peso fixo', 'pri', () => { const kg = numV($('pfKg').value); if (!(kg > 0)) { aviso('Informe o kg da caixa.', 'bad'); return false; }
+      d.kgcx = kg; d.uncx = kg; d.pf = 1; depois(c); aviso(i.prod + ': peso fixo de ' + nf(kg, 3) + ' kg por caixa → ' + nf(Math.ceil(i.total / kg)) + ' cx para ' + nf(i.total) + ' kg.'); }],
+     ['Cancelar', '', () => { depois(c); }]]);
+  const conta = () => { const kg = numV($('pfKg').value); $('pfMsg').textContent = 'Pedido de hoje: ' + nf(i.total) + ' kg' + (kg > 0 ? ' → ' + nf(Math.ceil(i.total / kg)) + ' cx de ' + nf(kg, 3) + ' kg' : '') + '.'; };
+  $('pfKg').addEventListener('input', conta); conta(); setTimeout(() => $('pfKg').focus(), 30);
+}
 function setCampo(c, f, v) {
   const d = dec(c);
   if (f === '_kcam') { const i = achar(c), vk = numV(v); if (vk > 0 && pos(i.lay)) d.kgcx = Math.round(vk / Number(i.lay) * 1000) / 1000; return; }
+  // 0 em "Unidades por caixa" = produto de peso fixo: o pedido vem em kg e cada caixa tem um peso fixo
+  if (f === 'uncx' && numV(v) === 0) { d.uncx = ''; setTimeout(() => pedirPesoFixo(c), 0); return; }
+  if (f === 'uncx' && numV(v) > 0) delete d.pf;
   if (f.indexOf('tara.') === 0) {
     const i = achar(c); if (taraVazia(d.tara) && i && i.taraSug) d.tara = Object.assign({}, i.taraSug);   // digitar em cima da sugerida confirma o resto
     const k = f.slice(5); d.tara[k] = k === 'forn' ? s_(v).trim() : numV(v);

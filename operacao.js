@@ -223,7 +223,8 @@ $('v-peso').addEventListener('change', e => {
   const t = e.target; if (t.id === 'pesoLoja') { pesoLoja = t.value; desenhar(); return; }
   if (t.id === 'mpA' || t.id === 'mpM') { const v = numV(t.value); if (!(v > 0)) { aviso('Média do pallet: só número maior que zero.', 'bad'); desenhar(); return; }
     M.taraPal = Object.assign({}, M.taraPal, { [t.id === 'mpA' ? 'a' : 'm']: v }); salvar(); desenhar(); aviso('Média guardada. Vale para os próximos pallets; os já marcados ficam com o valor de quando foram marcados.'); return; }
-  const k = t.dataset.pk; if (!k) return; const col = t.dataset.col, v = numV(t.value), o = S.peso[k] = S.peso[k] || {};
+  const k = t.dataset.pk; if (!k) return; const col = t.dataset.col, v = col === 'H' ? contaV(t.value) : numV(t.value), o = S.peso[k] = S.peso[k] || {};
+  if (col === 'H' && !vaz(t.value) && v === '') { aviso('Conta inválida no peso bruto: use números com + − * / (ex.: 120,5+98,3).', 'bad'); desenhar(); return; }
   if (col === 'H' && v !== '' && !(v > 0)) { aviso('Peso bruto: só número maior que zero.', 'bad'); desenhar(); return; }
   if (col === 'I' && v !== '' && (v < 0 || Math.floor(v) !== v)) { aviso('Qtd de caixas: só número inteiro.', 'bad'); desenhar(); return; }
   if ((col === 'M' && v !== '' && v < 0)) { aviso('Tara do palete: só número positivo.', 'bad'); desenhar(); return; }

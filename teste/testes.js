@@ -131,6 +131,18 @@
     S.peso['940001|7702'] = { H: 150, I: 4, M: 20 }; _cache = null; guardarMemoriaDia(); const m = memoriaDoDia('2026-12-07', '3');
     return { ok: !!m && perto(m.itens[0].liq, 125.8) && m.itens[0].bruto === 150, det: m ? 'loja 3: bruto ' + m.itens[0].bruto + ' · líquido ' + m.itens[0].liq : 'não guardou' };
   });
+  await caso('Calculadora nos campos de kg: "24,9+101,1", "3*25", "(10+5)/2", "1.068,5" e conta errada', () =>
+    igual(['24,9+101,1', '3*25', '=(10+5)/2', '1.068,5', '120.5', '2x(3+1)', '5+', 'abc'].map(contaV), [126, 75, 7.5, 1068.5, 120.5, 8, '', '']));
+  await caso('Pedido zero no PDF não vira loja pedida (nem "0 un" nos não separados)', () => {
+    S = diaNovo(); S.turno = '2026-12-07'; S.turnoFixo = true;
+    importarRecs([{ pre: '950001', orig: '5', dest: '1', cod: '555', gtin: '555', prod: 'QUEIJO TESTE', qPed: 0 }, { pre: '950002', orig: '5', dest: '2', cod: '555', gtin: '555', prod: 'QUEIJO TESTE', qPed: 4 }]);
+    dec('555').tipo = 'nao_separar'; _cache = null; const i = itens(true).find(x => x.cod === '555'), ns = naoSeparadosTurno().map(x => x.loja + ':' + x.q);
+    return { ok: S.recs.length === 1 && Object.keys(i.todas).join() === '2' && ns.join() === '2:4 un', det: 'linhas ' + S.recs.length + ' · lojas ' + Object.keys(i.todas).join() + ' · ' + ns.join() };
+  });
+  await caso('Rendimento carne: margem final igual à planilha (traseiro 13,32% · porco 26,04% · coxão 28,89% · pá 33,63%)', () => {
+    const m = ['traseiro', 'porco', 'coxao', 'pa'].map(t => Math.round(rendCalc(rendNovo(t)).margem * 100) / 100);
+    return { ok: perto(m[0], 13.32, 0.02) && perto(m[1], 26.04, 0.02) && perto(m[2], 28.89, 0.02) && perto(m[3], 33.63, 0.02), det: m.join(' · ') };
+  });
   await caso('Ligação: loja fora da lista entra na Expedição em ordem e o que não foi separado fica registrado com quem tirou', () => {
     S = diaNovo(); S.turno = '2026-11-30'; S.turnoFixo = true; S.resp = 'Thiago';
     importarRecs([{ pre: '920001', orig: '5', dest: '1', cod: '111', gtin: '111', prod: 'PRODUTO A', qPed: 12 }, { pre: '920002', orig: '5', dest: '987', cod: '111', gtin: '111', prod: 'PRODUTO A', qPed: 6 }, { pre: '920003', orig: '5', dest: '1', cod: '333', gtin: '333', prod: 'PRODUTO C', qPed: 4 }]);

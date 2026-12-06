@@ -12,6 +12,19 @@ const s_ = v => String(v == null ? '' : v);
 const n_ = v => { const x = Number(String(v == null ? '' : v).replace(',', '.')); return isNaN(x) ? 0 : x; };
 const vaz = v => v === '' || v === null || v === undefined;
 const numV = v => { if (vaz(v)) return ''; const x = Number(String(v).replace(',', '.')); return isNaN(x) ? '' : x; };
+/** Campo que funciona como calculadora: "24,9+101,1", "3*25", "=(10+5)/2". Número com vírgula = jeito brasileiro (1.068,5).
+    Sem conta, igual a numV. Sem eval: só números, + − * / x e parênteses. Conta inválida → ''. */
+function contaV(v) {
+  if (vaz(v)) return '';
+  const s = String(v).trim().replace(/^=/, '').replace(/[xX×]/g, '*').replace(/÷/g, '/').replace(/\s+/g, '');
+  if (!/[-+*/()]/.test(s.replace(/^-/, ''))) { const t = /,/.test(s) ? s.replace(/\./g, '').replace(',', '.') : s; const x = Number(t); return isNaN(x) ? '' : x; }
+  const tk = s.match(/\d[\d.,]*|[-+*/()]/g); if (!tk || tk.join('') !== s) return '';
+  let i = 0; const num = t => Number(/,/.test(t) ? t.replace(/\./g, '').replace(',', '.') : t);
+  const prim = () => { const t = tk[i++]; if (t === '(') { const x = soma(); if (tk[i++] !== ')') throw 0; return x; } if (t === '-') return -prim(); if (t === '+') return prim(); const x = num(t); if (isNaN(x)) throw 0; return x; };
+  const mult = () => { let x = prim(); while (tk[i] === '*' || tk[i] === '/') { const op = tk[i++], y = prim(); x = op === '*' ? x * y : x / y; } return x; };
+  const soma = () => { let x = mult(); while (tk[i] === '+' || tk[i] === '-') { const op = tk[i++], y = mult(); x = op === '+' ? x + y : x - y; } return x; };
+  try { const r = soma(); if (i !== tk.length || !isFinite(r)) return ''; return Math.round(r * 1000) / 1000; } catch (e) { return ''; }
+}
 const pos = v => Number(v) > 0;
 const cod_ = v => { const t = s_(v).trim(); return /^0+\d/.test(t) ? t.replace(/^0+/, '') : t; };
 const nf = (n, d) => Number(n || 0).toLocaleString('pt-BR', { maximumFractionDigits: d === undefined ? 3 : d });
@@ -134,7 +147,7 @@ function itens(tela) {
 function montarItens() {
   const by = {};
   S.recs.forEach(r => {
-    const c = r.cod; if (!c) return;
+    const c = r.cod; if (!c || !(n_(r.qPed) > 0)) return;   // loja com pedido zero no PDF não conta como pedido
     const o = by[c] = by[c] || { cod: c, prod: r.prod, gtin: '', todas: {}, presT: {} };
     if (!o.gtin) o.gtin = cod_(r.gtin);
     o.todas[r.dest] = (o.todas[r.dest] || 0) + n_(r.qPed);
@@ -167,7 +180,7 @@ function montarItens() {
 /** Ao mexer na Triagem: grava Memória, Banco de tara e Paletização (como o "Salvar" da planilha). */
 function gravarCadastros(i) {
   const d = i.d, t = i.tipo; if (t !== 'unidade' && t !== 'peso') return;
-  M.mem[i.cod] = { prod: i.prod, tipo: t, kg: t === 'peso' ? numV(d.kg) : '', kgcx: t === 'peso' ? numV(i.kgcx) : numV(M.mem[i.cod] && M.mem[i.cod].kgcx), lay: numV(i.lay), alt: numV(i.alt), uncx: numV(i.uncx) };
+  M.mem[i.cod] = { prod: i.prod, tipo: t, kg: t === 'peso' ? numV(d.kg) : '', kgcx: t === 'peso' ? numV(i.kgcx) : numV(M.mem[i.cod] && M.mem[i.cod].kgcx), lay: numV(i.lay), alt: numV(i.alt), uncx: numV(i.uncx), pf: d.pf ? 1 : '' };
   if (!vaz(d.lay) || !vaz(d.uncx) || (t === 'peso' && !vaz(d.kgcx))) palAtualizar([{ cod: i.cod, prod: i.prod, tipo: t, forn: (d.tara || {}).forn, lay: d.lay, alt: d.alt, kgcx: t === 'peso' ? d.kgcx : '', uncx: d.uncx }]);
 }
 /** Grava no Banco de tara as taras digitadas no produto (no Novo dia ou pelo botão "Salvar no banco"). */
@@ -228,7 +241,7 @@ function calc(i) {
 }
 function palTxt(c, lay, alt) { if (c.P == null) return ''; return (c.n ? c.n + (c.n === 1 ? ' pallet de ' : ' pallets de ') + c.P + ' cx' : '') + (c.rest ? (c.n ? ' + ' : '') + '1 com ' + c.rest + ' cx' : '') + (lay ? ' (' + lay + ' × ' + alt + ')' : ''); }
 function palCurto(c) { if (c.P == null) return null; if (!c.cx) return '0'; return (c.n ? c.n + (c.n === 1 ? ' pallet' : ' pallets') : '') + (c.rest ? (c.n ? ' + ' : '') + '1 pallet incompleto' : ''); }
-function unid(i) { return i.tipo === 'peso' ? (pos(i.kg) ? 'pct' : 'kg') : (i.d && i.d.atac ? 'cx' : 'un'); }
+function unid(i) { return i.tipo === 'peso' ? (pos(i.kg) ? 'pct' : 'kg') : (i.d && i.d.atac ? 'cx' : i.d && i.d.pf ? 'kg' : 'un'); }
 function pesoFixo(i) { return i.tipo === 'unidade' && pos(i.kgcx); }
 function faltaCadastro(i) {
   const f = [], semL = !pos(i.lay), semA = !pos(i.alt);
@@ -338,7 +351,7 @@ function pesoPreenchido() {
 
 /* ---------- painel ---------- */
 function painel() {
-  const T = itens(), nPre = new Set(S.recs.map(r => r.pre)).size, nL = new Set(S.recs.map(r => r.dest)).size, grp = { peso: [], unidade: [], fixo: [], nao_separar: [], vazio: [] };
+  const T = itens(), nPre = new Set(S.recs.map(r => r.pre)).size, nL = new Set(S.recs.filter(r => n_(r.qPed) > 0).map(r => r.dest)).size, grp = { peso: [], unidade: [], fixo: [], nao_separar: [], vazio: [] };
   T.forEach(i => { if (i.tipo === 'peso') grp.peso.push(i); else if (i.tipo === 'unidade') (pesoFixo(i) ? grp.fixo : grp.unidade).push(i); else if (i.tipo === 'nao_separar') grp.nao_separar.push(i); else grp.vazio.push(i); });
   const tot = { cx: 0, cheios: 0, inc: 0 }, resumo = [];
   [['Peso', 'peso'], ['Unitário', 'unidade'], ['Unitário · peso fixo', 'fixo'], ['Não separar', 'nao_separar'], ['Sem classificar', 'vazio']].forEach(g => {
@@ -410,7 +423,7 @@ function arquivarDia() {
   const T = itens(), LP = linhasPeso(), pT = LP.reduce((t, g) => t + g.linhas.length, 0), pO = LP.reduce((t, g) => t + g.linhas.filter(x => !vaz(x.H)).length, 0);
   const c = t => T.filter(i => i.tipo === t).length, ped = {};
   T.forEach(i => { ped[i.cod] = { prod: i.prod, tipo: i.tipo, lojas: i.todas, ns: i.ns, cx: i.calc.cx, porLoja: i.calc.porLoja }; });
-  M.hist.push({ data: new Date().toLocaleString('pt-BR'), turno: turnoBR(), linhas: S.recs.length, produtos: T.length, lojas: new Set(S.recs.map(r => r.dest)).size, uni: c('unidade'), peso: c('peso'), nao: c('nao_separar'), sem: c(''), pesadas: pO + '/' + pT, mc: S.mcTs, ped });
+  M.hist.push({ data: new Date().toLocaleString('pt-BR'), turno: turnoBR(), linhas: S.recs.length, produtos: T.length, lojas: new Set(S.recs.filter(r => n_(r.qPed) > 0).map(r => r.dest)).size, uni: c('unidade'), peso: c('peso'), nao: c('nao_separar'), sem: c(''), pesadas: pO + '/' + pT, mc: S.mcTs, ped });
   if (M.hist.length > 400) M.hist = M.hist.slice(-400);
 }
 function lembrarGtin(recs) { M.gtin = M.gtin || {}; (recs || S.recs).forEach(r => { const g = cod_(r.gtin), c = cod_(r.cod); if (g && c && g !== c) M.gtin[g] = { cod: c, prod: s_(r.prod) }; }); }
@@ -419,9 +432,9 @@ function novoDia() { lembrarGtin(); itens(true).forEach(bancarItem); if (S.recs.
 /* ---------- importação ---------- */
 function importarRecs(recs) {
   const tem = {}; S.recs.forEach(r => { tem[r.pre + '|' + r.cod] = 1; }); let n = 0, dup = 0;
-  recs.forEach(r => { const k = s_(r.pre) + '|' + s_(r.cod); if (tem[k]) { dup++; return; } tem[k] = 1;
+  recs.forEach(r => { const k = s_(r.pre) + '|' + s_(r.cod); if (tem[k]) { dup++; return; } if (!(n_(r.qPed) > 0)) return; tem[k] = 1;
     S.recs.push({ pre: s_(r.pre), orig: s_(r.orig), dest: s_(r.dest), cod: s_(r.cod), gtin: s_(r.gtin), prod: s_(r.prod), qPed: n_(r.qPed) }); n++;
-    const d = dec(s_(r.cod)); if (!d.tipo && M.mem[s_(r.cod)] && M.mem[s_(r.cod)].tipo) { d.tipo = M.mem[s_(r.cod)].tipo; if (d.tipo === 'peso' && !vaz(M.mem[s_(r.cod)].kg)) d.kg = M.mem[s_(r.cod)].kg; } });
+    const d = dec(s_(r.cod)); if (!d.tipo && M.mem[s_(r.cod)] && M.mem[s_(r.cod)].tipo) { d.tipo = M.mem[s_(r.cod)].tipo; if (d.tipo === 'peso' && !vaz(M.mem[s_(r.cod)].kg)) d.kg = M.mem[s_(r.cod)].kg; if (M.mem[s_(r.cod)].pf) d.pf = 1; } });
   if (n && !S.turnoFixo) { S.turno = turnoHoje(); S.turnoFixo = true; }
   lembrarGtin(); mudou(); return { n, dup };
 }

@@ -137,8 +137,13 @@ function textoRel(k, per, ant) {
 }
 
 /** Folha (PDF) do relatório. */
+/** Texto editado à mão no "Texto para copiar" (por período); vira uma tabela de texto no começo do PDF. */
+const relChave = (k, per) => k + '|' + per.id;
+function relTxtEditado(k, per) { return ((M.relTxt || {})[relChave(k, per)]) || null; }
 function folhaRel(k, per, ant) {
-  const D = dadosRel(k, per), B = ant ? dadosRel(k, ant) : null, T = D.T, bl = [];
+  const D = dadosRel(k, per), B = ant ? dadosRel(k, ant) : null, T = D.T, bl = [], ed = relTxtEditado(k, per);
+  if (ed) bl.push({ titulo: 'Resumo do relatório', cols: ['Texto'], w: [0], num: [], fonte: 10, alto: 14,
+    rows: ed.replace(/\r/g, '').split('\n').reduce((a, l, i, arr) => { if (!l.trim() && (!a.length || !arr[i - 1].trim())) return a; a.push(R([l.replace(/\*/g, '')], /^\*.*\*$/.test(l.trim()) ? 'tot' : '')); return a; }, []) });
   const cmp = (a, b, f) => B ? f(b) + ' (' + (setaTxt(a, b) || '=') + ')' : '—';
   if (relSec.exp) {
     bl.push({ titulo: 'Expedição', cols: ['Indicador', 'Período', B ? 'Período anterior' : ''], w: [0, 120, 160], num: [1, 2], fonte: 10, rows: [
@@ -211,9 +216,9 @@ TELAS.relatorios = function () {
     [['exp', 'Expedição'], ['div', 'Divergências'], ['cp', 'Atendimento dos pedidos']].map(s => '<label class="chk"><input type="checkbox" data-rs="' + s[0] + '"' + (relSec[s[0]] ? ' checked' : '') + '> ' + s[1] + '</label>').join('') + '</div>';
   if (!O.length) { $('v-relatorios').innerHTML = h + semDados('Ainda não há dias na Expedição. Lance os dias ou traga um mês da planilha em Expedição → Trazer mês da planilha.'); return; }
   let i = O.findIndex(o => o.id === relId); if (i < 0) { i = 0; relId = O[0].id; h = h.replace('value="' + relId + '"', 'value="' + relId + '" selected'); }
-  const per = O[i], ant = O[i + 1] || null, F = folhaRel(relK, per, ant), txt = textoRel(relK, per, ant);
+  const per = O[i], ant = O[i + 1] || null, F = folhaRel(relK, per, ant), ed = relTxtEditado(relK, per), txt = ed || textoRel(relK, per, ant);
   h += '<div class="bar"><button class="bt pri" id="rlPdf">' + ICO.pdf + 'Baixar PDF</button><button class="bt" id="rlCopiar">Copiar texto (WhatsApp / e-mail)</button><button class="bt" id="rlXls">' + ICO.xls + 'Planilha (.xlsx)</button><span class="hint">' + (ant ? 'Comparando com: ' + esc(ant.nome.trim()) : 'Sem período anterior para comparar.') + '</span></div>';
-  h += '<div class="relg"><div class="sheetwrap" id="rlWrap"><div class="sheet pdfprev" id="rlPrev"><p class="hint" style="padding:16px">Montando o relatório…</p></div></div><div class="card"><div class="hd"><h3>Texto para copiar</h3></div><div class="bd"><textarea class="in" id="rlTxt" rows="24" style="width:100%;font:12.5px/1.45 ui-monospace,Consolas,monospace">' + esc(txt) + '</textarea></div></div></div>';
+  h += '<div class="relg"><div class="sheetwrap" id="rlWrap"><div class="sheet pdfprev" id="rlPrev"><p class="hint" style="padding:16px">Montando o relatório…</p></div></div><div class="card"><div class="hd"><h3>Texto para copiar</h3><span class="sub">O que você mudar aqui vai para o PDF (tabela de texto no começo)</span><div class="r"><span class="st w" id="rlEdTag"' + (ed ? '' : ' hidden') + '>editado</span> <button class="bt sm" id="rlTxtAuto">Voltar ao texto automático</button></div></div><div class="bd"><textarea class="in" id="rlTxt" rows="24" style="width:100%;font:12.5px/1.45 ui-monospace,Consolas,monospace">' + esc(txt) + '</textarea></div></div></div>';
   $('v-relatorios').innerHTML = h;
   const doc = relatorioPdf(relK, per, ant); if (doc) pdfNaTela($('rlPrev'), doc, $('rlWrap').clientWidth - 40);
 };
@@ -228,12 +233,23 @@ $('v-relatorios').addEventListener('click', async e => {
   const O = opcoesPainel(relK), i = O.findIndex(o => o.id === relId), per = O[i], ant = O[i + 1] || null; if (!per) return;
   if (t.id === 'rlPdf') { const doc = relatorioPdf(relK, per, ant); if (doc) await baixarArquivo('RELATORIO_' + relK.toUpperCase() + '_' + s_(per.id).replace(/-/g, '') + '.pdf', doc.output('arraybuffer')); return; }
   if (t.id === 'rlXls') { if (!window.XLSX) { aviso('Não consegui carregar o gerador de planilha.', 'bad'); return; } await baixarArquivo('RELATORIO_' + relK.toUpperCase() + '_' + s_(per.id).replace(/-/g, '') + '.xlsx', planilhaRel(relK, per)); return; }
+  if (t.id === 'rlTxtAuto') { if (M.relTxt) delete M.relTxt[relChave(relK, per)]; salvar(); desenhar(); aviso('Texto e PDF voltaram ao automático.'); return; }
   if (t.id === 'rlCopiar') { const v = $('rlTxt').value; try { await navigator.clipboard.writeText(v); aviso('Texto copiado. Cole no WhatsApp ou no e-mail.'); } catch (err) { $('rlTxt').select(); aviso('Selecionei o texto: aperte Ctrl+C para copiar.'); } return; }
 });
 $('v-relatorios').addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'rlSel') { relId = t.value; desenhar(); return; }
   if (t.dataset.rs) { relSec[t.dataset.rs] = t.checked; desenhar(); }
+});
+// editar o texto atualiza o PDF sozinho (tabela de texto no começo)
+let _tRelTxt = null;
+$('v-relatorios').addEventListener('input', e => {
+  if (e.target.id !== 'rlTxt') return;
+  const O = opcoesPainel(relK), i = O.findIndex(o => o.id === relId), per = O[i], ant = O[i + 1] || null; if (!per) return;
+  M.relTxt = M.relTxt || {}; const auto = textoRel(relK, per, ant), v = e.target.value;
+  if (v.trim() === auto.trim()) delete M.relTxt[relChave(relK, per)]; else M.relTxt[relChave(relK, per)] = v;
+  salvar(); const lb = $('rlEdTag'); if (lb) lb.hidden = !relTxtEditado(relK, per);
+  clearTimeout(_tRelTxt); _tRelTxt = setTimeout(() => { const doc = relatorioPdf(relK, per, ant); if (doc && $('rlPrev')) pdfNaTela($('rlPrev'), doc, $('rlWrap').clientWidth - 40); }, 700);
 });
 
 /* ================= PDF colorido do relatório ================= */

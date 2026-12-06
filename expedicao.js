@@ -122,7 +122,7 @@ function syncExpTurno() {
   try { if (guardarMemoriaDia()) n++; } catch (e) { console.warn('Memória do dia:', e); }
   // tara dos pallets de peso por loja (conferente / média / pesei) para os relatórios
   // lojas do pedido de hoje que não estão na lista da Expedição entram no dia, na ordem dos números
-  const novas = [...new Set(S.recs.map(r => r.dest))].filter(l => expM().lojas.indexOf(l) < 0).sort((a, b) => Number(a) - Number(b));
+  const novas = [...new Set(S.recs.filter(r => n_(r.qPed) > 0).map(r => r.dest))].filter(l => expM().lojas.indexOf(l) < 0).sort((a, b) => Number(a) - Number(b));
   if (JSON.stringify(dia.lojasPed || []) !== JSON.stringify(novas)) { if (novas.length) dia.lojasPed = novas; else delete dia.lojasPed; n++; }
   // o que foi pedido e não foi (Não separar, não separou, atacado desmarcado/tirado), com quem decidiu
   const ns = naoSeparadosTurno();
@@ -396,7 +396,7 @@ function atualizarDia() {
   $('expPills').innerHTML = '<span class="st ok">' + ok + ' ok</span>' + (T.pend ? '<span class="st bad">' + T.pend + ' com alerta</span>' : '') + (vz ? '<span class="st">' + vz + ' sem lançamento</span>' : '');
   $('expTb').innerHTML = X.L.map(x => '<tr class="' + (x.alertas.length ? 'al' : '') + (x.itens === '' && !x.kg ? ' vazia' : '') + '"><td class="lj">' + esc(x.loja) + (expM().lojas.indexOf(x.loja) < 0 ? ' <small class="st w" title="Loja fora da lista, entrou porque está no pedido de hoje">nova</small>' : '') + '</td>' +
     EXP_COLS.map(c => { const v = x.r[c[0]] || '', sel = expSel && expSel.l === x.loja && expSel.k === c[0], au = v && celAuto(expData, x.loja, c[0]); return '<td><div class="cell' + (v ? '' : ' vz') + (sel ? ' sel' : '') + (au ? ' au' : '') + '" data-cl="' + esc(x.loja) + '" data-ck="' + c[0] + '" title="' + esc(v) + (au ? '\n(vem da Separação do turno — atualiza sozinho)' : '') + '">' + tagsCel(c[0], v) + '</div></td>'; }).join('') +
-    '<td class="n"><b>' + (x.itens === '' ? '' : x.itens) + '</b></td><td class="n"><input class="in" data-kg="' + esc(x.loja) + '" inputmode="decimal" style="width:84px" value="' + (pos(x.r.kg) ? f3(x.r.kg) : '') + '"' + (x.r.nota ? ' title="' + esc(x.r.nota) + '"' : '') + '></td>' +
+    '<td class="n"><b>' + (x.itens === '' ? '' : x.itens) + '</b></td><td class="n"><input class="in" data-kg="' + esc(x.loja) + '" inputmode="text" placeholder="kg ou conta" title="Aceita conta: 24,9+101,1" style="width:84px" value="' + (pos(x.r.kg) ? f3(x.r.kg) : '') + '"' + (x.r.nota ? ' title="' + esc(x.r.nota) + '"' : '') + '></td>' +
     '<td>' + (x.alertas.length ? '<span class="alrt" title="' + esc(x.alertas.join('\n')) + '">●' + (x.alertas.length > 1 ? ' ' + x.alertas.length : '') + '</span>' : x.info.length ? '<span class="hint" title="' + esc(x.info.join('\n')) + '">ⓘ</span>' : '') + '</td></tr>').join('');
   $('expCol').innerHTML = tabelaColab(X.C.filter(c => c.itens || c.totConf)).replace('class="tw"', 'class="tw" style="border:0;box-shadow:none;border-radius:0 0 8px 8px"');
   if (!X.C.some(c => c.itens || c.totConf)) $('expCol').innerHTML = '<div class="bd hint">Nada lançado neste dia.</div>';
@@ -535,7 +535,9 @@ $('v-expedicao').addEventListener('change', e => {
     salvarPainel(); return; }
   if (t.dataset.pq !== undefined) { salvarPainel(); return; }
   if (t.id === 'pnTxt' && expSel) { gravarCel(expData, expSel.l, expSel.k, t.value); atualizarDia(); desenharPainel(); return; }
-  if (t.dataset.kg !== undefined) { const dia = expDia(expData, true), l = t.dataset.kg, r = dia.L[l] = dia.L[l] || {}, v = n_(t.value.replace(/\.(?=\d{3}(\D|$))/g, ''));
+  if (t.dataset.kg !== undefined) { const dia = expDia(expData, true), l = t.dataset.kg, r = dia.L[l] = dia.L[l] || {}, raw = t.value.trim(), conta = /[-+*/xX×()]/.test(raw.replace(/^[-=]/, ''));
+    if (conta && contaV(raw) === '') { aviso('Conta inválida no KG: use números com + − * / (ex.: 24,9+101,1).', 'bad'); atualizarDia(); return; }
+    const v = conta ? n_(contaV(raw)) : n_(raw.replace(/\.(?=\d{3}(\D|$))/g, ''));
     if (v > 0) r.kg = Math.round(v * 1000) / 1000; else { delete r.kg; delete r.lotes; delete r.arqs; delete r.nota; } if (!Object.keys(r).length) delete dia.L[l]; salvar(); atualizarDia(); return; }
   if (t.id === 'expDs') { expData = t.value; expSel = null; desenhar(); return; }
   if (t.id === 'mesSel') { expMes = t.value; desenhar(); return; }
