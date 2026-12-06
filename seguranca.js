@@ -9,6 +9,8 @@
 'use strict';
 const SEG = { on: false, meta: null, dek: null, dekRaw: null, admk: null, admkRaw: null, user: null, ultAcao: Date.now(), travado: false, erros: 0, esperaAte: 0 };
 const SEG_ITER = 310000, SEG_MIN = 15;
+// o que o administrador pode liberar para um encarregado (além do turno)
+const SEG_EXTRA = [['exppainel', 'Painel da expedição'], ['pontos', 'Pontos, índice de acerto e “Quem mais fez”'], ['relatorios', 'Relatórios'], ['divergencias', 'Divergências'], ['cpedidos', 'Controle de pedidos'], ['rendimento', 'Rendimento carne'], ['inventario', 'Inventário']];
 const SEG_TURNO = ['painel', 'triagem', 'atacado', 'empilhador', 'separacao', 'peso', 'memoria', 'pallets', 'folhas', 'expedicao', 'contagem'];
 /* ---------- criptografia (Web Crypto do navegador) ---------- */
 function b64e(buf) { const u = buf instanceof Uint8Array ? buf : new Uint8Array(buf); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
@@ -60,7 +62,10 @@ async function segAtivarSessao(r) {
 async function segFechar(obj) { if (!SEG.on || !SEG.dek) return obj; return Object.assign({ enc: 1 }, await segCifra(SEG.dek, segTxtB(JSON.stringify(obj)))); }
 async function segAbrir(v, key) { if (!v || !v.enc) return v; return JSON.parse(segBTxt(await segDecifra(key || SEG.dek, v))); }
 const segAdmin = () => !SEG.on || (SEG.user && SEG.user.papel === 'admin');
-const segPode = v => !SEG.on || segAdmin() || SEG_TURNO.indexOf(v) >= 0 || v === 'seguranca';
+const segPerm = k => !!(SEG.user && (SEG.user.perm || []).indexOf(k) >= 0);
+const segPode = v => !SEG.on || segAdmin() || SEG_TURNO.indexOf(v) >= 0 || v === 'seguranca' || segPerm(v);
+/** Pontos, índice de acerto e "Quem mais fez": só o administrador ou quem ele liberou. Sem login ativado, o app é de uma pessoa só. */
+const segVePontos = () => !SEG.on || segAdmin() || segPerm('pontos');
 function segLog(tipo, nome) { if (!SEG.meta) return; SEG.meta.log = (SEG.meta.log || []).concat({ em: new Date().toISOString(), tipo, nome: nome || (SEG.user && SEG.user.nome) || '' }).slice(-200); }
 /* ---------- envelope de backup (cópias do navegador, pasta e Drive) ---------- */
 function segMetaPublica() { const m = JSON.parse(JSON.stringify(SEG.meta)); delete m.log; return m; }
@@ -151,8 +156,8 @@ TELAS.seguranca = function () {
   }
   if (!segAdmin()) { h += '<div class="card pad"><p>Entrado como <b>' + esc(SEG.user.nome) + '</b> (encarregado).</p><div class="bar"><button class="bt" id="suMinha">Trocar a minha senha</button></div></div>'; $('v-seguranca').innerHTML = h; return; }
   const us = SEG.meta.usuarios;
-  h += '<div class="card"><div class="hd"><h3>Usuários</h3><span class="sub">Administrador vê e troca a senha dos encarregados</span></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Nome</th><th>Acesso</th><th>Senha</th><th></th></tr></thead><tbody>' +
-    us.map(u => '<tr><td><b>' + esc(u.nome) + '</b>' + (SEG.user.id === u.id ? ' <span class="st ok">entrado</span>' : '') + '</td><td>' + (u.papel === 'admin' ? 'Administrador — tudo' : 'Encarregado — só o turno') + '</td><td>' + (u.papel === 'admin' ? '<span class="hint">só você (e o código)</span>' : '<span class="mono" id="sv_' + esc(u.id) + '">••••••••</span> <button class="ac" data-sver="' + esc(u.id) + '">Ver</button>') + '</td>' +
+  h += '<div class="card"><div class="hd"><h3>Usuários</h3><span class="sub">Administrador vê e troca a senha dos encarregados</span></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Nome</th><th>Acesso</th><th>Liberado além do turno</th><th>Senha</th><th></th></tr></thead><tbody>' +
+    us.map(u => '<tr><td><b>' + esc(u.nome) + '</b>' + (SEG.user.id === u.id ? ' <span class="st ok">entrado</span>' : '') + '</td><td>' + (u.papel === 'admin' ? 'Administrador — tudo' : 'Encarregado — turno') + '</td><td>' + (u.papel === 'admin' ? '<span class="hint">tudo</span>' : '<div class="perms">' + SEG_EXTRA.map(p => '<label class="perm"><input type="checkbox" data-sperm="' + esc(u.id) + '|' + p[0] + '"' + ((u.perm || []).indexOf(p[0]) >= 0 ? ' checked' : '') + '> ' + esc(p[1]) + '</label>').join('') + '</div>') + '</td><td>' + (u.papel === 'admin' ? '<span class="hint">só você (e o código)</span>' : '<span class="mono" id="sv_' + esc(u.id) + '">••••••••</span> <button class="ac" data-sver="' + esc(u.id) + '">Ver</button>') + '</td>' +
       '<td><button class="ac" data-stroca="' + esc(u.id) + '">Trocar senha</button>' + (u.papel !== 'admin' ? ' <button class="ac" data-stira="' + esc(u.id) + '">Tirar</button>' : '') + '</td></tr>').join('') + '</tbody></table></div>' +
     '<div class="bd"><div class="flds"><label class="f">Novo encarregado<input class="in" id="snNome" placeholder="nome" list="dlSegEq"></label><label class="f">Senha (6 ou mais)<input class="in" id="snS" autocomplete="off" placeholder="ou deixe vazio para gerar"></label><label class="f">&nbsp;<button class="bt pri" id="snAdd">Adicionar</button></label></div>' +
     '<datalist id="dlSegEq">' + (typeof expM === 'function' ? expM().equipe : []).map(n => '<option value="' + esc(n) + '">').join('') + '</datalist></div></div>';
@@ -174,6 +179,13 @@ async function segAtivar(nome, senha) {
   if (typeof bkCifrarCopias === 'function') await bkCifrarCopias();
   return r.codigo;
 }
+$('v-seguranca').addEventListener('change', e => {
+  const t = e.target; if (!t.dataset || !t.dataset.sperm || !segAdmin()) return;
+  const [id, k] = t.dataset.sperm.split('|'), u = SEG.meta.usuarios.find(x => x.id === id); if (!u) return;
+  u.perm = (u.perm || []).filter(x => x !== k).concat(t.checked ? [k] : []);
+  if (k === 'pontos' && t.checked && u.perm.indexOf('exppainel') < 0) u.perm.push('exppainel');   // os pontos ficam no Painel da expedição
+  segLog((t.checked ? 'liberou ' : 'tirou ') + (SEG_EXTRA.find(p => p[0] === k) || [k, k])[1] + ' para ' + u.nome); salvarJa(); desenhar();
+});
 $('v-seguranca').addEventListener('click', async e => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.id === 'saAtivar') { const n = $('saNome').value.trim(), s1 = $('saS').value, s2 = $('saS2').value;

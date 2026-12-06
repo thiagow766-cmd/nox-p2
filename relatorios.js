@@ -110,7 +110,7 @@ function textoRel(k, per, ant) {
     L.push('• Lojas separadas: ' + nf(T.lojas, 0) + (per.datas.length > 1 ? ' em ' + per.datas.length + ' dias' : ''));
     L.push('• Conferências: ' + nf(T.totConf, 0) + ' · Pendências: ' + (T.pend || 'nenhuma'));
     const ts = D.top('sep', 1)[0], tp = D.top('pesos', 1)[0], tc = D.top('totConf', 1)[0];
-    const rfT = rankingFuncoes(D.A.C), poli = rfT.slice().sort((a, b) => b.nFunc - a.nFunc || b.pontos - a.pontos)[0];
+    const rfT = typeof segVePontos !== 'function' || segVePontos() ? rankingFuncoes(D.A.C) : [], poli = rfT.slice().sort((a, b) => b.nFunc - a.nFunc || b.pontos - a.pontos)[0];
     if (rfT.length) { L.push('', '*Quem mais fez* (pontos = itens + lojas conferidas)'); rfT.slice(0, 5).forEach((c, k) => L.push((k + 1) + 'º ' + tcase(c.nome) + ' — ' + nf(c.pontos, 0) + ' pts · ' + c.nFunc + '/7 funções')); if (poli) L.push('• Mais polivalente: ' + tcase(poli.nome) + ' (' + poli.nFunc + ' de 7 funções)'); }
     if (ts || tp || tc) { L.push('', '*Destaques*'); if (ts) L.push('• Separação: ' + tcase(ts.nome) + ' (' + nf(ts.sep, 0) + ' itens)'); if (tp) L.push('• Pesos: ' + tcase(tp.nome) + ' (' + nf(tp.pesos, 0) + ' itens)'); if (tc) L.push('• Conferência: ' + tcase(tc.nome) + ' (' + nf(tc.totConf, 0) + ')'); }
     const tt = D.tara.T;
@@ -161,8 +161,9 @@ function folhaRel(k, per, ant) {
       R(['Lojas separadas', nf(T.lojas, 0), cmp(T.lojas, B && B.T.lojas, v => nf(v, 0))]), R(['Conferências', nf(T.totConf, 0), cmp(T.totConf, B && B.T.totConf, v => nf(v, 0))]),
       R(['Dias com expedição', String(per.datas.length), B ? String(ant.datas.length) : '—']), R(['Pendências', String(T.pend || 0), B ? String(B.T.pend || 0) : '—'])] });
     if (!B) { const e = bl[bl.length - 1]; e.cols = e.cols.slice(0, 2); e.w = [0, 140]; e.num = [1]; e.rows = e.rows.map(r => R(r.c.slice(0, 2), r.cls)); } // sem período anterior, sem a coluna de comparação
-    if (typeof pontosPeriodo === 'function') blocosPontos(pontosPeriodo(per.datas)).forEach(b => bl.push(b));
-    const rfR = rankingFuncoes(D.A.C);
+    const vePts = typeof segVePontos !== 'function' || segVePontos();
+    if (typeof pontosPeriodo === 'function' && vePts) blocosPontos(pontosPeriodo(per.datas)).forEach(b => bl.push(b));
+    const rfR = vePts ? rankingFuncoes(D.A.C) : [];
     if (rfR.length) bl.push({ titulo: 'Quem mais fez (pontos = itens separados + lojas conferidas)', cols: ['#', 'Colaborador', 'Pontos', 'Itens', 'Conferências', 'Funções (de 7)', 'Quais'], w: [26, 110, 55, 50, 75, 80, 0], num: [2, 3, 4, 5], fonte: 8.5,
       rows: rfR.map((c, k) => R([(k + 1) + 'º', c.nome, nf(c.pontos, 0), nf(c.itens, 0), nf(c.totConf, 0), String(c.nFunc), c.funcoes.join(', ')], k === 0 ? 'tot' : '')) });
     const ts = D.top('sep', 3), tp = D.top('pesos', 3), tc = D.top('totConf', 3);

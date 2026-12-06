@@ -292,3 +292,6 @@ body.segon .app{filter:blur(14px);pointer-events:none;user-select:none}
 .tvvz{text-align:center;color:#9AA6BC;font-size:1.4em}
 
 .fnc{display:inline-block;font-size:11px;padding:1px 6px;margin:1px 3px 1px 0;border-radius:99px;background:var(--accSoft);color:var(--acc);font-weight:600}
+
+.perms{display:grid;grid-template-columns:repeat(2,minmax(0,auto));gap:2px 12px;font-size:12px}.perms .chk{white-space:nowrap}
+.perms{display:grid;grid-template-columns:1fr;gap:3px;font-size:12.5px;min-width:250px}.perms .perm{display:flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap}.perms .perm input{appearance:auto;-webkit-appearance:checkbox;width:15px;height:15px;min-height:0;margin:0;padding:0;border:0;box-shadow:none;flex:none}
