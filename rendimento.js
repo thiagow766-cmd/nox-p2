@@ -48,11 +48,25 @@ function rendCalc(A) {
   const pct = L.reduce((a, x) => a + n_(x.pct), 0), custo = L.reduce((a, x) => a + x.custo, 0), venda = L.reduce((a, x) => a + x.venda, 0), kgV = L.filter(x => x.venda > 0).reduce((a, x) => a + x.kg, 0);
   return { L, pct, aj, custoNf: n_(A.peso) * n_(A.custo), custo, venda, kgV, margem: venda > 0 ? (1 - custo / venda) * 100 : null, lucro: venda - custo, pm: kgV > 0 ? venda / kgV : 0 };
 }
+/* ---------- lançar os cortes na Expedição (somam em PESOS, para quem separou, e no KG da loja) ---------- */
+function rendLancado(A) { const d = A.lancado; return d && A.id && ((expDia(d) || {}).rend || {})[A.id] ? d : null; }
+function rendTirar(A) { const d = rendLancado(A); if (!d) return false; delete expDia(d).rend[A.id]; if (!Object.keys(expDia(d).rend).length) delete expDia(d).rend; delete A.lancado; return true; }
+/** Guarda (ou atualiza) o cálculo na lista de salvos — o vínculo com a Expedição não se perde ao trocar de peça. */
+function rendGuardar(A) { const R = rendM(); A.id = A.id || Date.now(); const cp = Object.assign(JSON.parse(JSON.stringify(A)), { em: new Date().toISOString(), por: quemAgora() }), ix = R.hist.findIndex(h => h.id === A.id); if (ix >= 0) R.hist[ix] = cp; else R.hist.push(cp); if (R.hist.length > 300) R.hist.shift(); }
+function rendLancar(A) {
+  const C = rendCalc(A), lojas = {}; let n = 0;
+  C.L.forEach(x => { const l = s_(x.loja), q = normE(x.quem); if (!l || !q || !(x.kg > 0)) return; const o = lojas[l] = lojas[l] || { itens: {}, kg: 0 }; o.itens[q] = (o.itens[q] || 0) + 1; o.kg = Math.round((o.kg + x.kg) * 1000) / 1000; n++; });
+  if (!n) return 0;
+  rendTirar(A); A.id = A.id || Date.now(); A.lancado = A.data;
+  const dia = expDia(A.data, true); dia.rend = dia.rend || {};
+  dia.rend[A.id] = { em: new Date().toISOString(), por: quemAgora(), tipo: A.tipo, lojas };
+  return n;
+}
 const rm = v => 'R$ ' + (Number(v) || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 TELAS.rendimento = function () {
   const R = rendM(), A = R.atual, C = rendCalc(A), lojas = Object.keys(R.precos).sort((a, b) => Number(a) - Number(b));
   let h = topo('Rendimento carne', 'Quanto rende cada peça, quanto custa cada corte e a margem final com o preço de venda da loja. Contas iguais às da planilha de rendimento.',
-    '<div class="bar" style="margin:0"><button class="bt pri" id="rdPdf">' + (typeof ICO !== 'undefined' ? ICO.pdf : '') + 'PDF do cálculo</button><button class="bt" id="rdSalvar">Salvar cálculo</button></div>');
+    '<div class="bar" style="margin:0">' + (rendLancado(A) ? '<span class="st ok">Na Expedição de ' + br(rendLancado(A)) + '</span><button class="bt" id="rdLancar" title="Atualiza o que está na Expedição com os valores de agora">Atualizar na Expedição</button><button class="bt" id="rdTirarExp">Tirar da Expedição</button>' : '<button class="bt" id="rdLancar" title="Cada corte com Loja e Quem separou vira 1 item de PESOS para quem separou, e o kg entra no KG da loja, na Expedição do dia da Data">Lançar na Expedição</button>') + '<button class="bt pri" id="rdPdf">' + (typeof ICO !== 'undefined' ? ICO.pdf : '') + 'PDF do cálculo</button><button class="bt" id="rdSalvar">Salvar cálculo</button></div>');
   h += '<div class="card pad"><div class="flds">' +
     '<label class="f">Peça<select class="in" id="rdTipo" style="min-width:170px">' + Object.keys(REND_MODELOS).map(k => '<option value="' + k + '"' + (A.tipo === k ? ' selected' : '') + '>' + esc(REND_MODELOS[k].nome) + '</option>').join('') + '</select></label>' +
     '<label class="f">Data<input class="in" type="date" data-rd="data" value="' + esc(A.data) + '"></label>' +
@@ -85,12 +99,14 @@ $('v-rendimento').addEventListener('change', e => {
 });
 $('v-rendimento').addEventListener('click', async e => {
   const t = e.target.closest('button'); if (!t) return; const R = rendM(), A = R.atual;
+  if (t.id === 'rdLancar') { const n = rendLancar(A); if (!n) { aviso('Preencha Loja e Quem separou nos cortes que foram para as lojas.', 'bad'); return; } rendGuardar(A); salvar(); desenhar(); aviso(n + ' corte(s) lançados em PESOS na Expedição de ' + br(A.data) + '.'); return; }
+  if (t.id === 'rdTirarExp') { const d = rendLancado(A); if (rendTirar(A)) { rendGuardar(A); salvar(); desenhar(); aviso('Cortes tirados da Expedição de ' + br(d) + '.'); } return; }
   if (t.id === 'rdTrava') { rdDestravado = !rdDestravado; desenhar(); return; }
   if (t.id === 'rdAdd') { A.cortes.push({ n: 'Novo corte', cod: '', pct: 0, coef: 1, preco: '' }); salvar(); desenhar(); return; }
   if (t.dataset.rcx !== undefined) { A.cortes.splice(Number(t.dataset.rcx), 1); salvar(); desenhar(); return; }
   if (t.id === 'rdPadrao') { janela('Voltar ao padrão da planilha?', '<p>Os % e coeficientes de ' + esc(REND_MODELOS[A.tipo].nome) + ' voltam aos da planilha (o peso, o custo e a data ficam).</p>', [['Voltar', 'pri', () => { const n = rendNovo(A.tipo); ['data', 'peso', 'custo', 'tabela'].forEach(k => { n[k] = A[k]; }); R.atual = n; salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
   if (t.id === 'rdAddLj') { const l = String(Number($('rdNovaLj').value) || ''); if (!l || l === '0') { aviso('Informe o número da loja.', 'bad'); return; } if (!R.precos[l]) R.precos[l] = {}; salvar(); desenhar(); aviso('Tabela da loja ' + l + ' criada: preencha os preços.'); return; }
-  if (t.id === 'rdSalvar') { R.hist.push(Object.assign(JSON.parse(JSON.stringify(A)), { em: new Date().toISOString(), por: quemAgora() })); if (R.hist.length > 300) R.hist.shift(); salvar(); desenhar(); aviso('Cálculo salvo.'); return; }
+  if (t.id === 'rdSalvar') { A.id = A.id || Date.now(); const ix = R.hist.findIndex(h => h.id === A.id); if (ix >= 0) R.hist.splice(ix, 1); R.hist.push(Object.assign(JSON.parse(JSON.stringify(A)), { em: new Date().toISOString(), por: quemAgora() })); if (R.hist.length > 300) R.hist.shift(); salvar(); desenhar(); aviso('Cálculo salvo.'); return; }
   if (t.dataset.rhab !== undefined) { R.atual = JSON.parse(JSON.stringify(R.hist[Number(t.dataset.rhab)])); salvar(); desenhar(); window.scrollTo(0, 0); return; }
   if (t.dataset.rhx !== undefined) { janela('Apagar este cálculo salvo?', '', [['Apagar', 'dng', () => { R.hist.splice(Number(t.dataset.rhx), 1); salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
   if (t.id === 'rdPdf') { const doc = gerarPdf([folhaRendimento(A)], 'l'); if (doc) await baixarArquivo('RENDIMENTO_' + A.tipo.toUpperCase() + '_' + A.data.split('-').reverse().join('-') + '.pdf', doc.output('arraybuffer')); }

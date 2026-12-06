@@ -52,10 +52,20 @@ function syncConfPeso(r) {
   if (!tem && lista.length === 1 && lista[0] === auto) r.cPeso = '';
 }
 
+/** Cortes do Rendimento carne lançados no dia, por loja: { itens: {NOME: n}, kg, tot, txt }. Somam em PESOS e no KG.
+    dia.rend = { idDoCalculo: { lojas: { loja: { itens: {NOME: n}, kg } } } } (lançar de novo o mesmo cálculo substitui). */
+function rendDia(dia, l) {
+  const o = { itens: {}, kg: 0, tot: 0, txt: '' };
+  Object.values((dia && dia.rend) || {}).forEach(c => { const x = (c.lojas || {})[l]; if (!x) return; Object.keys(x.itens || {}).forEach(n => { o.itens[n] = (o.itens[n] || 0) + x.itens[n]; o.tot += x.itens[n]; }); o.kg += n_(x.kg); });
+  o.txt = Object.keys(o.itens).map(n => n + ' ' + o.itens[n]).join(' + ');
+  return o;
+}
+/** Texto da coluna PESOS com o açougue junto (tela, PDF e planilha). */
+const pesosTxt = x => [s_(x.r.pesos).trim(), x.rend && x.rend.tot ? x.rend.txt + ' (açougue)' : ''].filter(Boolean).join(' + ');
 /** Números do dia: por loja, por colaborador e totais (as fórmulas das abas DIA). */
 function calcExp(dia) {
   const E = expM(), eq = new Set(E.equipe.map(normE)), lojas = E.lojas.slice();
-  Object.keys((dia && dia.L) || {}).concat((dia && dia.lojasPed) || []).forEach(l => { if (lojas.indexOf(l) < 0) lojas.push(l); });
+  Object.keys((dia && dia.L) || {}).concat((dia && dia.lojasPed) || [], Object.values((dia && dia.rend) || {}).flatMap(c => Object.keys(c.lojas || {}))).forEach(l => { if (lojas.indexOf(l) < 0) lojas.push(l); });
   lojas.sort((a, b) => Number(a) - Number(b));
   const col = {}; E.equipe.forEach(n => { col[normE(n)] = { nome: n, sep: 0, atac: 0, fifo: 0, pesos: 0, cUni: 0, cPeso: 0, cTot: 0 }; });
   const T = { itens: 0, kg: 0, lojas: 0, atac: 0, fifo: 0, conf: 0, atend: 0, pend: 0, lotes: 0, itPesos: 0 };
@@ -65,7 +75,9 @@ function calcExp(dia) {
       x.nomes.filter(n => !eq.has(n)).forEach(n => al.push(EXP_COLS[j][1].toUpperCase() + ': ' + n + ' FORA DA EQUIPE'));
       Object.keys(x.creditos).forEach(n => { if (col[n]) col[n][k] += x.creditos[n]; }); });
     EXP_CONF.forEach((k, j) => lerConf(r[k]).forEach(n => { if (!eq.has(n)) al.push(EXP_COLS[4 + j][1].toUpperCase() + ': ' + n + ' FORA DA EQUIPE'); else col[n][k] += 1; }));
-    const vazia = EXP_LANC.every(k => !normE(r[k])), itens = vazia ? '' : EXP_LANC.reduce((s, k) => s + lidos[k].total, 0), kg = n_(r.kg), temP = !!normE(r.pesos);
+    const rd = rendDia(dia, l);   // cortes do açougue (Rendimento carne) somam em PESOS e no KG
+    Object.keys(rd.itens).forEach(n => { if (col[n]) col[n].pesos += rd.itens[n]; else al.push('AÇOUGUE: ' + n + ' FORA DA EQUIPE'); });
+    const vazia = EXP_LANC.every(k => !normE(r[k])) && !rd.tot, itens = vazia ? '' : EXP_LANC.reduce((s, k) => s + lidos[k].total, 0) + rd.tot, kg = n_(r.kg) + rd.kg, temP = !!normE(r.pesos) || rd.tot > 0;
     if (temP && !kg) al.push('PESOS SEM KG');
     if (!temP && kg) al.push('KG SEM PESOS (VERIFICAR)');
     if (r.lotes && temP && lidos.pesos.total !== r.lotes) al.push('PESOS: ' + lidos.pesos.total + ' ITEM(NS) x ' + r.lotes + ' LOTE(S) NA MEMÓRIA');
@@ -75,14 +87,14 @@ function calcExp(dia) {
     if (temU && !lerConf(r.cUni).length) info.push('Falta CONF. UNIDADES (confere separador, atacado e FIFO)');
     if (temP && !lerConf(r.cPeso).length) info.push('Falta CONF. PESO (confere a coluna Pesos)');
     if (!vazia && !lerConf(r.cTot).length) info.push('Aguardando CONF. TOTAL (preenchido depois da conferência de saída)');
-    if (itens !== '') T.itens += itens; T.kg += kg; T.lotes += r.lotes || 0; T.itPesos += lidos.pesos.total;
+    if (itens !== '') T.itens += itens; T.kg += kg; T.lotes += r.lotes || 0; T.itPesos += lidos.pesos.total + rd.tot;
     if (normE(r.sep)) T.lojas++; if (normE(r.atac)) T.atac++; T.fifo += lidos.fifo.total; if (lerConf(r.cTot).length) T.conf++; if (!vazia) T.atend++;
     const alertas = [...new Set(al)]; if (alertas.length) T.pend++;
-    return { loja: l, r, itens, kg, alertas, info }; });
+    return { loja: l, r, itens, kg, alertas, info, rend: rd }; });
   const C = Object.values(col).map(c => Object.assign(c, { totConf: c.cUni + c.cPeso + c.cTot, itens: c.sep + c.atac + c.fifo + c.pesos }));
   return { L, C, T };
 }
-function datasExp() { return Object.keys(expM().dias).filter(d => { const x = expM().dias[d]; return x && Object.keys(x.L).some(l => Object.values(x.L[l]).some(v => !vaz(v))); }).sort(); }
+function datasExp() { return Object.keys(expM().dias).filter(d => { const x = expM().dias[d]; return x && (Object.keys(x.L).some(l => Object.values(x.L[l]).some(v => !vaz(v))) || Object.keys(x.rend || {}).length); }).sort(); }
 const isoHoje = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const dataLonga = iso => { const d = new Date(iso + 'T12:00:00'); return EXP_DSEM[d.getDay()] + ', ' + br(iso); };
 /** Semana sem atravessar o mês: começa na segunda ou no dia 1 (o que vier depois) e termina no domingo ou no último dia do mês.
@@ -185,7 +197,7 @@ function agregarExp(datas) {
     porDia.push({ d, itens: X.T.itens, kg: X.T.kg, lojas: X.T.lojas, atend: X.T.atend, conf: X.T.conf, totConf: tc, pend: X.T.pend });
     ['itens', 'kg', 'lojas', 'conf', 'atend', 'pend', 'itPesos'].forEach(k => { T[k] += X.T[k]; }); T.totConf += tc;
     X.L.forEach(x => { if (x.itens === '' && !x.kg) return; const p = porLoja[x.loja] = porLoja[x.loja] || { loja: x.loja, itens: 0, itP: 0, kg: 0, dias: 0 };
-      p.itens += x.itens || 0; p.itP += lerCelula(x.r.pesos).total; p.kg += x.kg; p.dias++; }); });
+      p.itens += x.itens || 0; p.itP += lerCelula(x.r.pesos).total + (x.rend ? x.rend.tot : 0); p.kg += x.kg; p.dias++; }); });
   return { C: Object.values(col), porDia, porLoja: ordL(porLoja).map(l => porLoja[l]), T };
 }
 function periodosExp() {
@@ -204,7 +216,7 @@ function blocoNaoSep(NS, comDia) {
 function folhaExpDia(d) {
   const X = calcExp(expDia(d)), T = X.T, L = X.L.filter(x => x.itens !== '' || x.kg || EXP_COLS.some(c => x.r[c[0]]));
   return { titulo: 'Controle de expedição — ' + dataLonga(d), sub: 'Itens: ' + nf(T.itens, 0) + ' · Peso: ' + nf(T.kg, 3) + ' kg · Lojas separadas: ' + T.lojas + ' · Lojas conferidas: ' + T.conf + ' · Lojas atendidas: ' + T.atend, blocos: [
-    { cols: ['Loja', 'Separador', 'Atacado', 'FIFO', 'Pesos', 'Conf. unid.', 'Conf. peso', 'Conf. total', 'Itens', 'KG'], w: [34, 70, 60, 50, 0, 66, 60, 76, 40, 62], num: [8, 9], fonte: 7.5, rows: L.map(x => R([x.loja, x.r.sep || '', x.r.atac || '', x.r.fifo || '', x.r.pesos || '', x.r.cUni || '', x.r.cPeso || '', x.r.cTot || '', x.itens === '' ? '' : String(x.itens), x.kg ? f3(x.kg) : ''], x.alertas.length ? 'pz' : '')).concat([R(['TOTAL', '', '', '', '', '', '', '', nf(T.itens, 0), f3(T.kg)], 'tot')]),
+    { cols: ['Loja', 'Separador', 'Atacado', 'FIFO', 'Pesos', 'Conf. unid.', 'Conf. peso', 'Conf. total', 'Itens', 'KG'], w: [34, 70, 60, 50, 0, 66, 60, 76, 40, 62], num: [8, 9], fonte: 7.5, rows: L.map(x => R([x.loja, x.r.sep || '', x.r.atac || '', x.r.fifo || '', pesosTxt(x), x.r.cUni || '', x.r.cPeso || '', x.r.cTot || '', x.itens === '' ? '' : String(x.itens), x.kg ? f3(x.kg) : ''], x.alertas.length ? 'pz' : '')).concat([R(['TOTAL', '', '', '', '', '', '', '', nf(T.itens, 0), f3(T.kg)], 'tot')]),
       depois: (X.T.pend ? ['Alertas'] : []).concat(X.L.filter(x => x.alertas.length).map(x => 'Loja ' + x.loja + ': ' + x.alertas.join(' | '))) },
     ...blocoNaoSep(expDia(d).naoSep || [], false),
     { titulo: 'Por colaborador', cols: ['Colaborador', 'Separador', 'Atacado', 'FIFO', 'Pesos', 'Conf. unid.', 'Conf. peso', 'Conf. total', 'Total conf.', 'Itens sep.'], w: [0, 60, 55, 45, 50, 60, 60, 60, 60, 60], num: [1, 2, 3, 4, 5, 6, 7, 8, 9], fonte: 8, rows: X.C.filter(c => c.itens || c.totConf).map(c => R([c.nome, c.sep, c.atac, c.fifo, c.pesos, c.cUni, c.cPeso, c.cTot, c.totConf, c.itens].map(String))) }] };
@@ -236,7 +248,7 @@ function comunicadoMes(per) {
 function planilhaExp(sel) {
   const wb = XLSX.utils.book_new(), ds = sel || datasExp();
   ds.forEach(d => { const X = calcExp(expDia(d)), v = [[dataLonga(d)], ['LOJAS'].concat(EXP_COLS.map(c => c[1].toUpperCase()), ['ITENS SEPARADOS', 'KG', 'ALERTAS'])];
-    X.L.forEach(x => v.push([x.loja].concat(EXP_COLS.map(c => x.r[c[0]] || ''), [x.itens, x.kg || '', x.alertas.join(' | ')])));
+    X.L.forEach(x => v.push([x.loja].concat(EXP_COLS.map(c => c[0] === 'pesos' ? pesosTxt(x) : x.r[c[0]] || ''), [x.itens, x.kg || '', x.alertas.join(' | ')])));
     v.push([], ['COLABORADOR', 'SEPARADOR', 'ATACADO', 'FIFO', 'PESOS', 'CONFERENTE UNIDADES', 'CONFERENTE PESO', 'CONFERENTE TOTAL', 'TOTAL DE CONFERÊNCIAS', 'ITENS SEPARADOS']);
     X.C.forEach(c => v.push([c.nome, c.sep, c.atac, c.fifo, c.pesos, c.cUni, c.cPeso, c.cTot, c.totConf, c.itens]));
     v.push([], ['TOTAL PESO (KG)', X.T.kg], ['TOTAL DE ITENS', X.T.itens], ['TOTAL DE LOJAS', X.T.lojas], ['TOTAL LJ ATACADO', X.T.atac], ['TOTAL DE FIFO', X.T.fifo], ['LOJAS CONFERIDAS (TOTAL)', X.T.conf], ['LOJAS ATENDIDAS (4 COLUNAS)', X.T.atend]);
@@ -395,8 +407,8 @@ function atualizarDia() {
   $('expK').innerHTML = kpiStrip([['Itens separados', nf(T.itens, 0), md ? delta(T.itens, md, 'vs. média') : ''], ['Peso total', nf(T.kg, 0) + ' kg', T.lotes ? T.lotes + ' lotes' : ''], ['Lojas separadas', T.lojas + ' <small>/ ' + tot + '</small>', 'com separador'], ['Lojas conferidas', T.conf, 'conferente total'], ['Conferências', nf(X.C.reduce((a, c) => a + c.totConf, 0), 0), 'unid. + peso + total'], ['Pendências', T.pend, T.pend ? 'ver alertas' : 'nenhuma', T.pend ? 'bad' : '']]);
   $('expPills').innerHTML = '<span class="st ok">' + ok + ' ok</span>' + (T.pend ? '<span class="st bad">' + T.pend + ' com alerta</span>' : '') + (vz ? '<span class="st">' + vz + ' sem lançamento</span>' : '');
   $('expTb').innerHTML = X.L.map(x => '<tr class="' + (x.alertas.length ? 'al' : '') + (x.itens === '' && !x.kg ? ' vazia' : '') + '"><td class="lj">' + esc(x.loja) + (expM().lojas.indexOf(x.loja) < 0 ? ' <small class="st w" title="Loja fora da lista, entrou porque está no pedido de hoje">nova</small>' : '') + '</td>' +
-    EXP_COLS.map(c => { const v = x.r[c[0]] || '', sel = expSel && expSel.l === x.loja && expSel.k === c[0], au = v && celAuto(expData, x.loja, c[0]); return '<td><div class="cell' + (v ? '' : ' vz') + (sel ? ' sel' : '') + (au ? ' au' : '') + '" data-cl="' + esc(x.loja) + '" data-ck="' + c[0] + '" title="' + esc(v) + (au ? '\n(vem da Separação do turno — atualiza sozinho)' : '') + '">' + tagsCel(c[0], v) + '</div></td>'; }).join('') +
-    '<td class="n"><b>' + (x.itens === '' ? '' : x.itens) + '</b></td><td class="n"><input class="in" data-kg="' + esc(x.loja) + '" inputmode="text" placeholder="kg ou conta" title="Aceita conta: 24,9+101,1" style="width:84px" value="' + (pos(x.r.kg) ? f3(x.r.kg) : '') + '"' + (x.r.nota ? ' title="' + esc(x.r.nota) + '"' : '') + '></td>' +
+    EXP_COLS.map(c => { const v = x.r[c[0]] || '', ac = c[0] === 'pesos' && x.rend && x.rend.tot ? '<div class="acg" title="Cortes do Rendimento carne lançados neste dia">+ ' + esc(x.rend.txt) + ' · açougue</div>' : '', sel = expSel && expSel.l === x.loja && expSel.k === c[0], au = v && celAuto(expData, x.loja, c[0]); return '<td><div class="cell' + (v ? '' : ' vz') + (sel ? ' sel' : '') + (au ? ' au' : '') + '" data-cl="' + esc(x.loja) + '" data-ck="' + c[0] + '" title="' + esc(v) + (au ? '\n(vem da Separação do turno — atualiza sozinho)' : '') + '">' + tagsCel(c[0], v) + '</div>' + ac + '</td>'; }).join('') +
+    '<td class="n"><b>' + (x.itens === '' ? '' : x.itens) + '</b></td><td class="n"><input class="in" data-kg="' + esc(x.loja) + '" inputmode="text" placeholder="kg ou conta" title="Aceita conta: 24,9+101,1" style="width:84px" value="' + (pos(x.r.kg) ? f3(x.r.kg) : '') + '"' + (x.r.nota ? ' title="' + esc(x.r.nota) + '"' : '') + '>' + (x.rend && x.rend.kg ? '<div class="acg">+ ' + f3(x.rend.kg) + ' kg açougue</div>' : '') + '</td>' +
     '<td>' + (x.alertas.length ? '<span class="alrt" title="' + esc(x.alertas.join('\n')) + '">●' + (x.alertas.length > 1 ? ' ' + x.alertas.length : '') + '</span>' : x.info.length ? '<span class="hint" title="' + esc(x.info.join('\n')) + '">ⓘ</span>' : '') + '</td></tr>').join('');
   $('expCol').innerHTML = tabelaColab(X.C.filter(c => c.itens || c.totConf)).replace('class="tw"', 'class="tw" style="border:0;box-shadow:none;border-radius:0 0 8px 8px"');
   if (!X.C.some(c => c.itens || c.totConf)) $('expCol').innerHTML = '<div class="bd hint">Nada lançado neste dia.</div>';

@@ -143,6 +143,14 @@
     const m = ['traseiro', 'porco', 'coxao', 'pa'].map(t => Math.round(rendCalc(rendNovo(t)).margem * 100) / 100);
     return { ok: perto(m[0], 13.32, 0.02) && perto(m[1], 26.04, 0.02) && perto(m[2], 28.89, 0.02) && perto(m[3], 33.63, 0.02), det: m.join(' · ') };
   });
+  await caso('Rendimento → Expedição: cada corte com loja e quem separou soma 1 item em PESOS e o kg na loja; tirar desfaz', () => {
+    const d = '2026-11-10'; expM().dias[d] = { L: { '3': { pesos: 'THIAGO 2', kg: 100 } } };
+    const A = rendNovo('traseiro'); A.data = d; A.peso = 100; A.cortes[0].loja = '3'; A.cortes[0].quem = 'ADRIANO'; A.cortes[1].loja = '3'; A.cortes[1].quem = 'ADRIANO'; A.cortes[2].loja = '7'; A.cortes[2].quem = 'ENZO';
+    const n = rendLancar(A), X = calcExp(expDia(d)), l3 = X.L.find(x => x.loja === '3'), l7 = X.L.find(x => x.loja === '7'), adr = X.C.find(c => c.nome === 'ADRIANO');
+    const ok1 = n === 3 && l3.itens === 4 && perto(l3.kg, 100 + 13.36 + 3.58) && l7 && l7.itens === 1 && adr.pesos === 2 && /ADRIANO 2/.test(pesosTxt(l3));
+    rendTirar(A); const Y = calcExp(expDia(d)), m3 = Y.L.find(x => x.loja === '3');
+    return { ok: ok1 && m3.itens === 2 && perto(m3.kg, 100) && !Y.L.find(x => x.loja === '7' && x.itens !== ''), det: 'loja 3: ' + l3.itens + ' itens, ' + l3.kg + ' kg (' + pesosTxt(l3) + ') · depois de tirar: ' + m3.itens + ' itens, ' + m3.kg + ' kg' };
+  });
   await caso('Ligação: loja fora da lista entra na Expedição em ordem e o que não foi separado fica registrado com quem tirou', () => {
     S = diaNovo(); S.turno = '2026-11-30'; S.turnoFixo = true; S.resp = 'Thiago';
     importarRecs([{ pre: '920001', orig: '5', dest: '1', cod: '111', gtin: '111', prod: 'PRODUTO A', qPed: 12 }, { pre: '920002', orig: '5', dest: '987', cod: '111', gtin: '111', prod: 'PRODUTO A', qPed: 6 }, { pre: '920003', orig: '5', dest: '1', cod: '333', gtin: '333', prod: 'PRODUTO C', qPed: 4 }]);
