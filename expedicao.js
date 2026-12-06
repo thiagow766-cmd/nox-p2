@@ -85,6 +85,10 @@ function calcExp(dia) {
 function datasExp() { return Object.keys(expM().dias).filter(d => { const x = expM().dias[d]; return x && Object.keys(x.L).some(l => Object.values(x.L[l]).some(v => !vaz(v))); }).sort(); }
 const isoHoje = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const dataLonga = iso => { const d = new Date(iso + 'T12:00:00'); return EXP_DSEM[d.getDay()] + ', ' + br(iso); };
+/** Semana sem atravessar o mês: começa na segunda ou no dia 1 (o que vier depois) e termina no domingo ou no último dia do mês.
+    Assim o dia 30/11 nunca entra numa semana de dezembro (e vice-versa). */
+function semanaMes(iso) { const s = semanaDe(iso), m1 = iso.slice(0, 7) + '-01'; return s > m1 ? s : m1; }
+function fimSemanaMes(ini) { const dom = isoD(new Date(new Date(semanaDe(ini) + 'T12:00:00').getTime() + 6 * 864e5)), ds = diasDoMes(ini.slice(0, 7)), ult = ds[ds.length - 1]; return dom < ult ? dom : ult; }
 function semanaDe(iso) { const d = new Date(iso + 'T12:00:00'), seg = new Date(d); seg.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return seg.toISOString().slice(0, 10); }
 
 /* ---------- puxar do dia do app / importar memória ---------- */
@@ -93,9 +97,9 @@ function expDoApp() {
   const D = pesoPreenchido(), out = {};
   D.lojas.forEach(g => { out[g.loja] = { kg: g.itens.reduce((a, i) => a + calcVals(i).liq, 0), lotes: g.itens.length, arq: 'Memória do app ' + turnoBR(), linhas: g.itens.map((i, k) => 'Lote ' + (k + 1) + ': ' + i.prod + ' — ' + f3(calcVals(i).liq) + ' kg') }; });
   let sepD = []; try { sepD = dadosSeparacao(); } catch (e) { sepD = []; }
-  sepD.forEach(g => { const o = out[g.loja] = out[g.loja] || {}; o.nU = g.U.length; o.nA = g.A.length; o.nP = g.P.length; o.colab = g.colab;
+  sepD.forEach(g => { const o = out[g.loja] = out[g.loja] || {}; o.nU = g.U.length + (g.F || []).length; o.nA = g.A.length; o.nP = g.P.length; o.colab = g.colab;
     // textos das células, pela regra da planilha (vírgula = juntos; + = grupos diferentes)
-    if (typeof textoSep === 'function') { o.sepTxt = normLanc(textoSep(g.loja, g.U, 'u')); o.atacTxt = normLanc(textoSep(g.loja, g.A, 'u')); o.pesosTxt = normLanc(textoSep(g.loja, g.P, 'p')); }
+    if (typeof textoSep === 'function') { o.sepTxt = normLanc(textoSep(g.loja, g.U.concat(g.F || []), 'u')); o.atacTxt = normLanc(textoSep(g.loja, g.A, 'u')); o.pesosTxt = normLanc(textoSep(g.loja, g.P, 'p')); }
     o.cUniTxt = nomesSep((S.confU || {})[g.loja]).join(', '); o.cTotTxt = nomesSep((S.confT || {})[g.loja]).join(', '); });
   return out;
 }
@@ -103,7 +107,7 @@ function expDoApp() {
 /** Atualiza Separador, Atacado, Pesos e KG do dia do turno. Só troca célula vazia ou que ainda tem o valor automático
     (o que foi digitado à mão na Expedição fica). Guarda o último valor automático em dia.auto[loja]. */
 function syncExpTurno() {
-  if (!S || !S.recs || !S.recs.length || !S.turno) return 0;
+  if (!S || !S.recs || (!S.recs.length && !(S.fora || []).length) || !S.turno) return 0;
   let P; try { P = expDoApp(); } catch (e) { console.warn('Ligação Expedição:', e); return 0; }
   const d = S.turno, dia = expDia(d, true), A = dia.auto = dia.auto || {}, lojas = new Set(Object.keys(P).concat(Object.keys(A)));
   let n = 0;
@@ -114,6 +118,8 @@ function syncExpTurno() {
     syncConfPeso(r);
     if (!Object.keys(r).length) delete dia.L[l]; if (!Object.values(a).some(v => v !== '' && v !== undefined)) delete A[l]; });
   if (!Object.keys(A).length) delete dia.auto;
+  // memória de cálculo do dia guardada (não some no Novo dia)
+  try { if (guardarMemoriaDia()) n++; } catch (e) { console.warn('Memória do dia:', e); }
   // tara dos pallets de peso por loja (conferente / média / pesei) para os relatórios
   // lojas do pedido de hoje que não estão na lista da Expedição entram no dia, na ordem dos números
   const novas = [...new Set(S.recs.map(r => r.dest))].filter(l => expM().lojas.indexOf(l) < 0).sort((a, b) => Number(a) - Number(b));
@@ -185,7 +191,7 @@ function agregarExp(datas) {
 function periodosExp() {
   const ds = datasExp(), meses = [...new Set(ds.map(d => d.slice(0, 7)))].reverse(), out = [];
   meses.forEach(m => { out.push({ id: 'm' + m, nome: 'Mês de ' + EXP_MESES[Number(m.slice(5)) - 1].toLowerCase() + ' de ' + m.slice(0, 4), datas: ds.filter(d => d.slice(0, 7) === m) });
-    [...new Set(ds.filter(d => d.slice(0, 7) === m).map(semanaDe))].reverse().forEach((s, k, arr) => out.push({ id: 's' + m + s, nome: '  Semana ' + (arr.length - k) + ' (' + br(s).slice(0, 5) + ' a ' + br(new Date(new Date(s + 'T12:00:00').getTime() + 4 * 864e5).toISOString().slice(0, 10)).slice(0, 5) + ')', datas: ds.filter(d => d.slice(0, 7) === m && semanaDe(d) === s) })); });
+    [...new Set(ds.filter(d => d.slice(0, 7) === m).map(semanaMes))].reverse().forEach((s, k, arr) => { const sx = isoD(new Date(new Date(semanaDe(s) + 'T12:00:00').getTime() + 4 * 864e5)), f = fimSemanaMes(s), fim = sx < f ? sx : f; out.push({ id: 's' + m + s, nome: '  Semana ' + (arr.length - k) + ' (' + br(s).slice(0, 5) + ' a ' + br(fim).slice(0, 5) + ')', datas: ds.filter(d => d.slice(0, 7) === m && semanaMes(d) === s) }); }); });
   return out;
 }
 /* ---------- PDF, planilha e comunicado ---------- */
@@ -570,7 +576,7 @@ let ppKind = 'mes', ppId = null;
 function opcoesPainel(kind) {
   const ds = datasExp();
   if (kind === 'dia') return ds.slice().reverse().map(d => ({ id: d, nome: dataLonga(d), datas: [d] }));
-  if (kind === 'semana') { const ws = [...new Set(ds.map(semanaDe))].reverse(); return ws.map(w => { const fim = isoD(new Date(new Date(w + 'T12:00:00').getTime() + 6 * 864e5)); return { id: w, nome: 'Semana de ' + br(w).slice(0, 5) + ' a ' + br(fim).slice(0, 5) + '/' + fim.slice(0, 4), datas: ds.filter(d => semanaDe(d) === w) }; }); }
+  if (kind === 'semana') { const ws = [...new Set(ds.map(semanaMes))].reverse(); return ws.map(w => { const fim = fimSemanaMes(w); return { id: w, nome: 'Semana de ' + br(w).slice(0, 5) + ' a ' + br(fim).slice(0, 5) + '/' + fim.slice(0, 4), datas: ds.filter(d => semanaMes(d) === w) }; }); }
   if (kind === 'mes') return [...new Set(ds.map(d => d.slice(0, 7)))].reverse().map(m => ({ id: m, nome: nomeMes(m), datas: ds.filter(d => d.slice(0, 7) === m) }));
   return [...new Set(ds.map(d => d.slice(0, 4)))].reverse().map(a => ({ id: a, nome: 'Ano de ' + a, datas: ds.filter(d => d.slice(0, 4) === a) }));
 }
@@ -604,7 +610,7 @@ TELAS.exppainel = function () {
   h += '<div class="g2" style="margin-bottom:16px"><div class="card"><div class="hd"><h3>' + evo.t + '</h3><div class="r leg"><span><i style="background:var(--acc)"></i>Itens</span><span><i style="background:var(--amb)"></i>Toneladas</span></div></div><div class="bd">' + evo.g + '</div></div>' +
     '<div class="card"><div class="hd"><h3>Ranking de separação</h3><span class="sub">itens</span></div><div class="bd">' + (rk.map(c => hbar(c.nome, c.itens, rk[0].itens, nf(c.itens, 0))).join('') || '<span class="hint">Sem lançamentos.</span>') + '</div></div></div>';
   let meio;
-  if (ppKind === 'mes' || ppKind === 'ano') { const grp = ppKind === 'mes' ? [...new Set(per.datas.map(semanaDe))].map(w => ({ n: br(w).slice(0, 5) + ' – ' + br(isoD(new Date(new Date(w + 'T12:00:00').getTime() + 4 * 864e5))).slice(0, 5), ds: per.datas.filter(d => semanaDe(d) === w) })) : [...new Set(per.datas.map(d => d.slice(0, 7)))].map(m => ({ n: nomeMes(m).split(' ')[0], ds: per.datas.filter(d => d.slice(0, 7) === m) }));
+  if (ppKind === 'mes' || ppKind === 'ano') { const grp = ppKind === 'mes' ? [...new Set(per.datas.map(semanaMes))].map(w => { const sx = isoD(new Date(new Date(semanaDe(w) + 'T12:00:00').getTime() + 4 * 864e5)), f = fimSemanaMes(w); return { n: br(w).slice(0, 5) + ' – ' + br(sx < f ? sx : f).slice(0, 5), ds: per.datas.filter(d => semanaMes(d) === w) }; }) : [...new Set(per.datas.map(d => d.slice(0, 7)))].map(m => ({ n: nomeMes(m).split(' ')[0], ds: per.datas.filter(d => d.slice(0, 7) === m) }));
     meio = { t: ppKind === 'mes' ? 'Por semana' : 'Por mês', b: '<div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>' + (ppKind === 'mes' ? 'Semana' : 'Mês') + '</th><th class="n">Itens</th><th class="n">Toneladas</th><th class="n">Lojas</th><th class="n">Conf.</th></tr></thead><tbody>' + grp.map(g => { const Q = agregarExp(g.ds).T; return '<tr><td>' + esc(g.n) + '</td><td class="n">' + nf(Q.itens, 0) + '</td><td class="n">' + nf(Q.kg / 1000, 1) + '</td><td class="n">' + Q.lojas + '</td><td class="n">' + Q.totConf + '</td></tr>'; }).join('') + '</tbody></table></div>' }; }
   else meio = { t: 'Por dia', b: '<div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Dia</th><th class="n">Itens</th><th class="n">Toneladas</th><th class="n">Lojas</th><th class="n">Conf.</th></tr></thead><tbody>' + A.porDia.map(x => '<tr><td title="' + esc(dataLonga(x.d)) + '">' + esc(EXP_DSEM[new Date(x.d + 'T12:00:00').getDay()].slice(0, 3) + ' ' + br(x.d).slice(0, 5)) + '</td><td class="n">' + nf(x.itens, 0) + '</td><td class="n">' + nf(x.kg / 1000, 1) + '</td><td class="n">' + x.lojas + '</td><td class="n">' + x.totConf + '</td></tr>').join('') + '</tbody></table></div>' };
   const lj = A.porLoja.slice().sort((a, b) => b.kg - a.kg).slice(0, 8);

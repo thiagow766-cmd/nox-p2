@@ -1,0 +1,69 @@
+/* NOX P2 — Contagem de paletes por loja (igual à folha "Contagem de lojas 0.2"):
+   quantos paletes saíram para cada loja, quem contou/conferiu a saída, e as viagens (1ª e 2ª, até 5 caminhões cada).
+   Fica guardada por dia em M.contagem[turno] (não some no Novo dia). */
+'use strict';
+let contData = null;
+const CONT_VIAGENS = 2, CONT_CAMINHOES = 5;
+function contDia(d, criar) {
+  M.contagem = M.contagem || {};
+  if (!M.contagem[d] && criar) M.contagem[d] = { lojas: {}, viagens: Array.from({ length: CONT_VIAGENS }, () => Array.from({ length: CONT_CAMINHOES }, () => ({ cam: '', lojas: '' }))) };
+  return M.contagem[d] || null;
+}
+/** Lojas da folha: a lista da Expedição + as do pedido do dia. */
+function contLojas(d) {
+  const s = new Set((typeof expM === 'function' ? expM().lojas : []).concat(S.turno === d ? S.recs.map(r => r.dest) : []));
+  const c = contDia(d); if (c) Object.keys(c.lojas).forEach(l => s.add(l));
+  return [...s].sort((a, b) => Number(a) - Number(b));
+}
+const lojasDoTexto = t => [...new Set(s_(t).split(/[^0-9]+/).filter(Boolean).map(x => String(Number(x))))];
+function contTotais(d) {
+  const c = contDia(d) || { lojas: {}, viagens: [] }, L = Object.keys(c.lojas).filter(l => n_(c.lojas[l].pal) > 0);
+  const pal = L.reduce((a, l) => a + n_(c.lojas[l].pal), 0), semQuem = L.filter(l => !s_(c.lojas[l].quem).trim()).length;
+  const nasViagens = new Set(); c.viagens.forEach(v => v.forEach(x => lojasDoTexto(x.lojas).forEach(l => nasViagens.add(l))));
+  return { lojas: L.length, pal, semQuem, foraViagem: L.filter(l => !nasViagens.has(l)) };
+}
+TELAS.contagem = function () {
+  if (!contData) contData = S.turno || isoHoje();
+  const d = contData, c = contDia(d) || { lojas: {}, viagens: Array.from({ length: CONT_VIAGENS }, () => Array.from({ length: CONT_CAMINHOES }, () => ({ cam: '', lojas: '' }))) };
+  const eq = typeof expM === 'function' ? expM().equipe : [], T = contTotais(d);
+  const opt = v => '<option value=""></option>' + eq.map(n => '<option' + (normE(n) === normE(v) ? ' selected' : '') + '>' + esc(n) + '</option>').join('');
+  let h = topo('Contagem de paletes', 'Quantos paletes saíram para cada loja, quem contou e conferiu a saída, e em qual caminhão de cada viagem. Fica guardada por dia.',
+    '<div class="bar" style="margin:0"><label class="f">Dia do turno<input class="in" type="date" id="ctDia" value="' + esc(d) + '"></label>' +
+    '<label class="f">Quem contou (todas)<select class="in" id="ctTodos">' + opt('') + '</select></label>' +
+    '<label class="f">&nbsp;<button class="bt pri" id="ctPdf">' + (typeof ICO !== 'undefined' ? ICO.pdf : '') + 'Folha da contagem (PDF)</button></label></div>');
+  h += kpis([[T.lojas, 'lojas com paletes'], [nf(T.pal), 'paletes no total'], [T.semQuem, 'sem quem contou', T.semQuem > 0], [T.foraViagem.length, 'lojas fora das viagens', T.foraViagem.length > 0]]);
+  h += '<div class="ctg"><div class="card"><div class="hd"><h3>Lojas</h3><span class="sub">Nº de paletes e quem contou / conferiu a saída</span></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Loja</th><th class="n">Paletes</th><th>Contou / conferiu a saída</th></tr></thead><tbody>' +
+    contLojas(d).map(l => { const o = c.lojas[l] || {}, el = esc(l); return '<tr><td><b>' + el + '</b></td><td class="n"><input class="in" inputmode="numeric" style="width:80px" data-ctp="' + el + '" value="' + esc(vaz(o.pal) ? '' : o.pal) + '"></td><td><select class="in" data-ctq="' + el + '">' + opt(o.quem) + '</select></td></tr>'; }).join('') +
+    '</tbody></table></div></div><div>' +
+    c.viagens.map((v, k) => '<div class="card" style="margin-bottom:14px"><div class="hd"><h3>' + (k + 1) + 'ª viagem</h3><span class="sub">Caminhão (placa ou motorista) e as lojas que ele levou</span></div><div class="bd">' +
+      v.map((x, j) => { const ls = lojasDoTexto(x.lojas), pal = ls.reduce((a, l) => a + n_((c.lojas[l] || {}).pal), 0);
+        return '<div class="flds ctcam"><label class="f">Caminhão ' + (j + 1) + '<input class="in" data-ctc="' + k + '.' + j + '" value="' + esc(x.cam) + '" placeholder="placa / motorista"></label><label class="f" style="flex:1 1 200px">Lojas<input class="in" data-ctl="' + k + '.' + j + '" value="' + esc(x.lojas) + '" placeholder="ex.: 1 7 12"></label><span class="hint">' + (ls.length ? nf(pal) + ' palete(s)' : '') + '</span></div>'; }).join('') + '</div></div>').join('') +
+    (T.foraViagem.length ? '<p class="hint">Lojas com paletes que ainda não estão em nenhum caminhão: ' + T.foraViagem.map(esc).join(', ') + '</p>' : '') + '</div></div>';
+  $('v-contagem').innerHTML = h;
+};
+$('v-contagem').addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'ctDia') { contData = t.value || S.turno; desenhar(); return; }
+  const c = contDia(contData, true);
+  if (t.id === 'ctTodos') { if (!t.value) return; contLojas(contData).forEach(l => { const o = c.lojas[l] = c.lojas[l] || {}; if (n_(o.pal) > 0 && !o.quem) o.quem = t.value; }); salvar(); desenhar(); aviso(t.value + ' marcado nas lojas com paletes que estavam sem nome.'); return; }
+  if (t.dataset.ctp !== undefined) { const v = numV(t.value); if (v !== '' && !(v >= 0 && Number.isInteger(v))) { aviso('Paletes: só número inteiro.', 'bad'); desenhar(); return; } const o = c.lojas[t.dataset.ctp] = c.lojas[t.dataset.ctp] || {}; o.pal = v; }
+  else if (t.dataset.ctq !== undefined) { const o = c.lojas[t.dataset.ctq] = c.lojas[t.dataset.ctq] || {}; o.quem = t.value; }
+  else if (t.dataset.ctc !== undefined || t.dataset.ctl !== undefined) { const [k, j] = (t.dataset.ctc || t.dataset.ctl).split('.').map(Number); c.viagens[k][j][t.dataset.ctc !== undefined ? 'cam' : 'lojas'] = t.value.trim(); }
+  else return;
+  Object.keys(c.lojas).forEach(l => { const o = c.lojas[l]; if (vaz(o.pal) && !o.quem) delete c.lojas[l]; });
+  salvar(); desenhar();
+});
+$('v-contagem').addEventListener('click', async e => {
+  if (!e.target.closest('#ctPdf')) return;
+  const doc = gerarPdf([folhaContagem(contData)], 'p'); if (doc) await baixarArquivo('CONTAGEM_DE_PALETES_' + contData.split('-').reverse().join('-') + '.pdf', doc.output('arraybuffer'));
+});
+/** Folha da contagem (igual à de papel: lojas com o espaço da contagem e as viagens com os caminhões). */
+function folhaContagem(d) {
+  const c = contDia(d) || { lojas: {}, viagens: Array.from({ length: CONT_VIAGENS }, () => Array.from({ length: CONT_CAMINHOES }, () => ({ cam: '', lojas: '' }))) }, T = contTotais(d);
+  return { titulo: 'Contagem de paletes por loja', sub: (typeof dataLonga === 'function' ? dataLonga(d) : br(d)) + (T.pal ? ' · ' + nf(T.pal) + ' paletes em ' + T.lojas + ' lojas' : ''), blocos: [
+    { titulo: 'Lojas', cols: ['Loja', 'Paletes', 'Contou / conferiu a saída'], w: [70, 90, 0], num: [1], fonte: 10, alto: 19, rows: contLojas(d).map(l => { const o = c.lojas[l] || {}; return R([String(l).padStart(2, '0') + '-', vaz(o.pal) ? '' : String(o.pal), o.quem || '']); }) }]
+    .concat(c.viagens.map((v, k) => ({ titulo: (k + 1) + 'ª viagem', cols: ['Caminhão', 'Lojas', 'Paletes'], w: [170, 0, 70], num: [2], fonte: 10, alto: 22,
+      rows: v.map(x => { const ls = lojasDoTexto(x.lojas), pal = ls.reduce((a, l) => a + n_((c.lojas[l] || {}).pal), 0); return R([x.cam || '', x.lojas || '', ls.length ? nf(pal) : '']); }) }))) };
+}
+// também em Folhas e PDFs (sem filtro por loja)
+FOLHAS.cont = { nome: 'Contagem de paletes por loja (dia do turno)', ori: 'p', semFiltro: true, nota: 'Lojas com o nº de paletes e quem contou, e as viagens com os caminhões. Em branco, serve para preencher à mão.', fazer() { return folhaContagem(S.turno || isoHoje()); } };

@@ -58,8 +58,11 @@ function dadosSeparacao() {
       (porLoja[l] = porLoja[l] || []).push({ pre: pr.join(' + '), rep: pr.length > 1, cod: i.cod, gtin: i.gtin || i.cod, prod: i.prod, ped: i.lojas[l], un: pos(i.uncx) ? Number(i.uncx) : '', cx: cx === null ? '—' : cx, fin: cx === null ? '' : cx * Number(i.uncx) }); });
   });
   const ord = (a, b) => a.prod < b.prod ? -1 : a.prod > b.prod ? 1 : 0;
-  return ordL(Object.assign({}, fora, porLoja)).map(l => { const L = porLoja[l] || [], U = L.filter(x => !x.peso && !x.atac).sort(ord), P = L.filter(x => x.peso).sort(ord), A = L.filter(x => x.atac).sort(ord);
-    return { loja: l, U, P, A, X: (fora[l] || []).sort(ord), colab: (S.colab || {})[l] || '', totCx: U.reduce((t, x) => t + (typeof x.cx === 'number' ? x.cx : 0), 0), totAt: A.reduce((t, x) => t + x.cx, 0), totP: P.reduce((t, x) => t + (x.cx || 0), 0) }; });
+  // itens fora da pré-transferência (forçados à mão na Separação)
+  const FA = {}; (S.fora || []).forEach(a => { (FA[a.loja] = FA[a.loja] || []).push({ fora: true, id: a.id, pre: 'sem pré', cod: a.cod || ('AV' + a.id), gtin: a.gtin || a.cod || '', prod: a.prod,
+    un: pos(a.uncx) ? Number(a.uncx) : '', cx: vaz(a.cx) ? '—' : Number(a.cx), ped: vaz(a.un) ? '' : Number(a.un), fin: vaz(a.un) ? '' : Number(a.un) }); });
+  return ordL(Object.assign({}, fora, porLoja, FA)).map(l => { const L = porLoja[l] || [], U = L.filter(x => !x.peso && !x.atac).sort(ord), P = L.filter(x => x.peso).sort(ord), A = L.filter(x => x.atac).sort(ord);
+    return { loja: l, U, P, A, F: (FA[l] || []).sort(ord), X: (fora[l] || []).sort(ord), colab: (S.colab || {})[l] || '', totCx: U.reduce((t, x) => t + (typeof x.cx === 'number' ? x.cx : 0), 0), totAt: A.reduce((t, x) => t + x.cx, 0), totP: P.reduce((t, x) => t + (x.cx || 0), 0) }; });
 }
 /* ---- quem separou: equipe da loja (unidades+atacado = 'u', peso = 'p') e quem fez cada item ---- */
 const nomesSep = txt => s_(txt).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[,+;\/]/).map(x => x.replace(/[^A-Z ]/g, '').replace(/\s+/g, ' ').trim()).filter(Boolean).filter((x, k, a) => a.indexOf(x) === k);
@@ -76,11 +79,12 @@ function textoSep(l, lista, tipo) {
   const g = {}, ord = []; lista.forEach(x => { const q = quemItem(l, x.cod, tipo); if (!q.length) return; const k = q.join(','); if (!g[k]) { g[k] = { q, n: 0 }; ord.push(k); } g[k].n++; });
   return ord.map(k => g[k].q.map(n => n + ' ' + g[k].n).join(', ')).join(' + ');
 }
-function tituloLoja(g) { return g.U.length + ' produto(s) · ' + nf(g.totCx) + ' cx' + (g.P.length ? ' · + ' + g.P.length + ' de peso' + (g.totP ? ' (' + nf(g.totP) + ' cx)' : '') : '') + (g.A.length ? ' · + ' + g.A.length + ' do atacado (' + nf(g.totAt) + ' cx)' : ''); }
+function tituloLoja(g) { return g.U.length + ' produto(s) · ' + nf(g.totCx) + ' cx' + (g.P.length ? ' · + ' + g.P.length + ' de peso' + (g.totP ? ' (' + nf(g.totP) + ' cx)' : '') : '') + (g.A.length ? ' · + ' + g.A.length + ' do atacado (' + nf(g.totAt) + ' cx)' : '') + (g.F && g.F.length ? ' · + ' + g.F.length + ' fora da pré' : ''); }
 TELAS.separacao = function () {
   const D = dadosSeparacao();
   let h = topo('Separação das lojas', 'Anote quem separou cada loja. Se um item não foi separado, toque em “Não separou”: ele sai da loja (Empilhador, Pesagem e folhas acompanham) e dá para voltar.',
-    '<label class="f">Loja<select class="in" id="sepLoja"><option value="*">Todas</option>' + D.map(g => '<option value="' + esc(g.loja) + '"' + (sepLoja === g.loja ? ' selected' : '') + '>Loja ' + esc(g.loja) + '</option>').join('') + '</select></label>');
+    '<label class="f">Loja<select class="in" id="sepLoja"><option value="*">Todas</option>' + D.map(g => '<option value="' + esc(g.loja) + '"' + (sepLoja === g.loja ? ' selected' : '') + '>Loja ' + esc(g.loja) + '</option>').join('') + '</select></label>' +
+    '<label class="f">&nbsp;<button class="bt pri" id="foraAdd" title="Produto pedido que não veio em pré-transferência (ou dia sem PDF): entra na separação como item forçado, sem nº de pré">+ Item fora da pré</button></label>');
   if (!D.length) { $('v-separacao').innerHTML = h + semDados(S.recs.length ? 'Nenhum produto classificado como Unitário ou Peso.' : undefined); return; }
   const bt = (cod, l, volta) => '<button class="ac' + (volta ? ' on' : '') + '" data-nsep="' + esc(cod) + '" data-l="' + esc(l) + '">' + (volta ? 'Voltar a separar' : 'Não separou') + '</button>';
   D.filter(g => sepLoja === '*' || g.loja === sepLoja).forEach(g => {
@@ -92,18 +96,59 @@ TELAS.separacao = function () {
     const quem = (x, tipo) => { const eq = tipo === 'p' ? eqP : eqU; if (eq.length < 2) return '<td class="hint">' + esc(eq.join(', ')) + '</td>'; const q = quemItem(g.loja, x.cod, tipo); return '<td class="quem">' + eq.map(n => '<button class="ac' + (q.indexOf(n) >= 0 ? ' on' : '') + '" data-sqi="' + tipo + '" data-l="' + esc(g.loja) + '" data-c="' + esc(x.cod) + '" data-n="' + esc(n) + '" title="' + esc(n) + (q.indexOf(n) >= 0 ? ' separou' : ' não separou') + ' este item">' + esc(n.split(' ')[0]) + '</button>').join('') + '</td>'; };
     h += '<h2>Loja ' + esc(g.loja) + ' <span class="hint">· ' + tituloLoja(g) + '</span> <button class="ac' + (nfL ? ' on' : '') + '" data-nfon="' + el + '" title="A NF desta loja deu problema no envio à SEFAZ: separar com a folha que leva o número da NF e a quantidade separada">NF com problema (SEFAZ)</button></h2>' +
       (nfL ? '<div class="nfbox"><label class="f">Nº da NF<input class="in" data-nfn="' + el + '" inputmode="numeric" value="' + esc(nfL.nf || '') + '" placeholder="número da nota"></label><span class="hint">' + (nfL.nf ? 'Digite a <b>quantidade separada</b> de cada item. A loja sai em Folhas e PDFs → <b>Folha de separação com NF</b>.' : 'Digite o número da NF para liberar a quantidade separada.') + '</span></div>' : '') +
-      ((g.U.length || g.A.length) ? seletor('u', eqU, 'Separaram (unidades e atacado):') + seletorConf('U', 'Conf. unid. (separação, atacado e FIFO):') + seletorConf('T', 'Conf. total (só depois da conferência de saída):') : '') + (g.P.length ? seletor('p', eqP, 'Separaram o peso:') : '') +
+      ((g.U.length || g.A.length || g.F.length) ? seletor('u', eqU, 'Separaram (unidades e atacado):') + seletorConf('U', 'Conf. unid. (separação, atacado e FIFO):') + seletorConf('T', 'Conf. total (só depois da conferência de saída):') : '') + (g.P.length ? seletor('p', eqP, 'Separaram o peso:') : '') +
       ((eqU.length > 1 || eqP.length > 1) ? '<p class="hint" style="margin:2px 0 6px">Em cada item, todos começam marcados (separaram juntos). Se alguém só ajudou em alguns itens, desmarque o nome nos itens que ele não fez.</p>' : '') +
       '<div class="tw"><table class="lt"><thead><tr><th>Nº pré-transf.</th><th>GTIN</th><th>Produto</th><th class="n">Pedido</th><th class="n">Un/cx</th><th class="n">Caixas</th><th class="n">Qtde final</th>' + (nfL ? '<th class="n">Qtde separada</th>' : '') + '<th>Quem separou</th><th></th></tr></thead><tbody>' +
       g.U.map(x => '<tr' + (x.rep ? ' class="mx"' : '') + '><td>' + esc(x.pre) + '</td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + '</td><td class="n">' + nf(x.ped) + ' un</td><td class="n">' + esc(x.un) + '</td><td class="n"><b class="big">' + esc(x.cx) + '</b></td><td class="n">' + (x.fin === '' ? '—' : nf(x.fin)) + '</td>' + nfTd(x) + quem(x, 'u') + '<td>' + bt(x.cod, g.loja) + '</td></tr>').join('') +
       (g.P.length ? '<tr class="ban"><td colspan="' + nc + '">Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)</td></tr>' + g.P.map(x => '<tr><td>' + esc(x.pre) + '</td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + '</td><td class="n">' + esc(x.ped) + '</td><td class="n">—</td><td class="n"><b class="big">' + (x.cx == null ? '—' : nf(x.cx)) + '</b></td><td class="n">—</td>' + nfTd(x) + quem(x, 'p') + '<td>' + bt(x.cod, g.loja) + '</td></tr>').join('') : '') +
       (g.A.length ? '<tr class="ban"><td colspan="' + nc + '">Pedido do atacado — separação por caixa</td></tr>' + g.A.map(x => '<tr><td>' + esc(x.pre) + '</td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + '</td><td class="n">' + nf(x.cx) + ' cx</td><td class="n">—</td><td class="n"><b class="big">' + nf(x.cx) + '</b></td><td class="n">' + nf(x.cx) + ' cx</td>' + nfTd(x) + quem(x, 'u') + '<td>' + bt(x.cod, g.loja) + '</td></tr>').join('') : '') +
+      (g.F.length ? '<tr class="ban"><td colspan="' + nc + '">Fora da pré-transferência — item forçado (sem nº de pré)</td></tr>' + g.F.map(x => '<tr class="fora"><td><span class="st w">sem pré</span></td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + '</td><td class="n">' + (x.ped === '' ? '—' : nf(x.ped) + ' un') + '</td><td class="n">' + esc(x.un) + '</td><td class="n"><b class="big">' + esc(x.cx) + '</b></td><td class="n">' + (x.fin === '' ? '—' : nf(x.fin)) + '</td>' + nfTd(x) + quem(x, 'u') + '<td><button class="ac" data-fedit="' + esc(x.id) + '">Editar</button> <button class="ac" data-ftira="' + esc(x.id) + '">Tirar</button></td></tr>').join('') : '') +
       (g.X.length ? '<tr class="ban"><td colspan="' + nc + '">Não separados nesta loja</td></tr>' + g.X.map(x => '<tr style="opacity:.6"><td></td><td></td><td class="w"><s>' + esc(x.prod) + '</s></td><td class="n">' + esc(x.ped) + '</td><td></td><td></td><td></td><td></td>' + (nfL ? '<td></td>' : '') + '<td>' + bt(x.cod, g.loja, true) + '</td></tr>').join('') : '') + '</tbody></table></div>' +
       (g.U.some(x => x.rep) ? '<p class="hint">Linha destacada = produto repetido na loja: apague as pré-transferências no sistema e lance a quantidade final numa só.</p>' : '') +
       obsLojaHtml(g.loja);
   });
   $('v-separacao').innerHTML = h;
 };
+/* ---------- item fora da pré-transferência ---------- */
+/** Produtos que o app já conhece (cadastros, GTIN e o pedido do dia), para achar pelo nome ou código. */
+function produtosConhecidos() {
+  const m = {}, add = (cod, prod, uncx, gtin) => { cod = s_(cod).trim(); prod = s_(prod).trim(); if (!prod) return; const k = cod || normE(prod); if (!m[k]) m[k] = { cod, prod, uncx: '', gtin: '' }; if (pos(uncx)) m[k].uncx = Number(uncx); if (gtin) m[k].gtin = gtin; };
+  Object.keys(M.mem || {}).forEach(c => add(c, M.mem[c].prod, M.mem[c].uncx));
+  Object.keys(M.gtin || {}).forEach(g => add(M.gtin[g].cod, M.gtin[g].prod, '', g));
+  itens(true).forEach(i => add(i.cod, i.prod, i.uncx, i.gtin));
+  return Object.values(m).sort((a, b) => a.prod.localeCompare(b.prod));
+}
+function acharProduto(txt) {
+  const t = normE(txt).replace(/\s+/g, ' ').trim(); if (!t) return null; const L = produtosConhecidos(), cod = (t.match(/\((\w+)\)\s*$/) || [])[1];
+  return L.find(p => cod && p.cod === cod) || L.find(p => p.cod === t || p.gtin === t) || L.find(p => normE(p.prod) === t) || null;
+}
+function editarFora(id) {
+  const a0 = id ? (S.fora || []).find(x => String(x.id) === String(id)) : null, a = Object.assign({ loja: sepLoja !== '*' ? sepLoja : '', prod: '', cod: '', gtin: '', uncx: '', cx: '', un: '' }, a0 || {});
+  const L = produtosConhecidos();
+  janela(a0 ? 'Editar item fora da pré' : 'Item fora da pré-transferência',
+    '<p class="hint">Produto pedido que não veio em pré-transferência. Entra na separação como item forçado, sem nº de pré. Escreva o nome: se o app conhecer o produto, preenche o código e as unidades por caixa.</p>' +
+    '<datalist id="dlProdF">' + L.map(p => '<option value="' + esc(p.prod + (p.cod ? ' (' + p.cod + ')' : '')) + '">').join('') + '</datalist>' +
+    '<div class="flds"><label class="f">Loja<input class="in" id="fLj" inputmode="numeric" style="width:80px" value="' + esc(a.loja) + '"></label>' +
+    '<label class="f" style="flex:1 1 280px">Produto<input class="in" id="fPr" list="dlProdF" autocomplete="off" value="' + esc(a.prod) + '" placeholder="nome do produto"></label></div>' +
+    '<div class="flds"><label class="f">Código (se tiver)<input class="in" id="fCd" style="width:120px" value="' + esc(a.cod) + '"></label>' +
+    '<label class="f">Un. por caixa<input class="in" id="fUc" inputmode="numeric" style="width:90px" value="' + esc(a.uncx) + '"></label>' +
+    '<label class="f">Caixas<input class="in" id="fCx" inputmode="numeric" style="width:90px" value="' + esc(a.cx) + '"></label>' +
+    '<label class="f">Unidades<input class="in" id="fUn" inputmode="numeric" style="width:100px" value="' + esc(a.un) + '"></label></div>' +
+    '<p class="hint" id="fMsg">Basta saber as caixas ou as unidades; com as unidades por caixa o app calcula a outra.</p>',
+    [['Salvar', 'pri', () => {
+      const v = k => $(k).value.trim(), loja = String(Number(v('fLj')) || ''), achado = acharProduto(v('fPr')), prod = achado ? achado.prod : normE(v('fPr')), cx = numV(v('fCx')), un = numV(v('fUn')), uc = numV(v('fUc'));
+      if (!loja || loja === '0') { aviso('Informe a loja.', 'bad'); return false; }
+      if (!prod) { aviso('Informe o produto.', 'bad'); return false; }
+      if (!(cx > 0) && !(un > 0)) { aviso('Informe as caixas ou as unidades.', 'bad'); return false; }
+      const o = { id: a0 ? a0.id : Date.now(), loja, prod, cod: v('fCd') || (achado ? achado.cod : ''), gtin: achado ? achado.gtin : '', uncx: uc > 0 ? uc : '', cx: cx > 0 ? cx : (un > 0 && uc > 0 && Number.isInteger(un / uc) ? un / uc : ''), un: un > 0 ? un : (cx > 0 && uc > 0 ? cx * uc : ''), por: quemAgora(), em: new Date().toISOString() };
+      S.fora = (S.fora || []).filter(x => x !== a0).concat(o); mudou(); desenhar(); aviso(prod + ' entrou na loja ' + loja + ' como item fora da pré.'); }], ['Cancelar', '', null]]);
+  const prenche = () => { const p = acharProduto($('fPr').value); $('fMsg').textContent = p ? 'Produto conhecido: ' + p.prod + (p.cod ? ' · cód. ' + p.cod : '') + (p.uncx ? ' · ' + p.uncx + ' un/cx' : '') : ($('fPr').value.trim() ? 'Produto novo (não está no cadastro): entra com o nome digitado.' : 'Basta saber as caixas ou as unidades; com as unidades por caixa o app calcula a outra.');
+    if (p) { if (!$('fCd').value) $('fCd').value = p.cod; if (!$('fUc').value && p.uncx) $('fUc').value = p.uncx; } };
+  const conta = de => { const uc = numV($('fUc').value), cx = numV($('fCx').value), un = numV($('fUn').value); if (!(uc > 0)) return; if (de === 'cx' && cx > 0) $('fUn').value = cx * uc; if (de === 'un' && un > 0 && Number.isInteger(un / uc)) $('fCx').value = un / uc; };
+  $('fPr').addEventListener('change', prenche); $('fPr').addEventListener('input', () => { if (acharProduto($('fPr').value)) prenche(); });
+  $('fCx').addEventListener('input', () => conta('cx')); $('fUn').addEventListener('input', () => conta('un')); $('fUc').addEventListener('input', () => conta($('fCx').value ? 'cx' : 'un'));
+  setTimeout(() => (a.loja ? $('fPr') : $('fLj')).focus(), 30);
+}
 /** Observação da loja: vai na folha de separação logo depois dos itens. */
 const OBS_ENV = [['frig', 'Frigorífico'], ['transf', 'Transferência']], OBS_TIPO = [['pal', 'Palete fechado'], ['cx', 'Caixa']];
 function obsLojaHtml(l) {
@@ -125,6 +170,10 @@ $('v-separacao').addEventListener('change', e => {
   if (t.dataset.colab !== undefined) { S.colab = S.colab || {}; const v = s_(t.value).trim(); if (v) S.colab[t.dataset.colab] = v; else delete S.colab[t.dataset.colab]; mudou(); desenhar(); }
 });
 $('v-separacao').addEventListener('click', e => {
+  if (e.target.id === 'foraAdd') { editarFora(null); return; }
+  const fe = e.target.closest('[data-fedit]'); if (fe) { editarFora(fe.dataset.fedit); return; }
+  const ft = e.target.closest('[data-ftira]');
+  if (ft) { const a = (S.fora || []).find(x => String(x.id) === ft.dataset.ftira); if (!a) return; janela('Tirar ' + a.prod + ' da loja ' + a.loja + '?', '<p>O item fora da pré sai da separação, das folhas e da Expedição.</p>', [['Tirar', 'dng', () => { S.fora = S.fora.filter(x => x !== a); mudou(); desenhar(); }], ['Cancelar', '', null]]); return; }
   const ob = e.target.closest('[data-obe]');
   if (ob) { S.obs = S.obs || {}; const l = ob.dataset.l, o = S.obs[l] = S.obs[l] || {}; o[ob.dataset.obe] = o[ob.dataset.obe] === ob.dataset.obt ? '' : ob.dataset.obt; if (!s_(o.txt).trim() && !o.frig && !o.transf) delete S.obs[l]; mudou(); desenhar(); return; }
   const sc = e.target.closest('[data-sconf]');

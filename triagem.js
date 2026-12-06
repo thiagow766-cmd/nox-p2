@@ -1,13 +1,14 @@
 /* NOX P2 — tela da Triagem: classificar, taras, caixas, amarração, divisão por loja, "não separar". */
 'use strict';
 let aba = 'todos', busca = '', aberto = {}, passo = 100, marcados = {};
-const TABS = [['todos', 'Todos'], ['', 'A classificar'], ['unidade', 'Unitário'], ['peso', 'Peso'], ['nao_separar', 'Não separar'], ['pend', 'Com pendência']];
+const TABS = [['todos', 'Todos'], ['', 'A classificar'], ['unidade', 'Unitário'], ['peso', 'Peso'], ['nao_separar', 'Não separar'], ['pend', 'Com pendência'], ['nunca', 'Nunca separar']];
 function pend(i) { return i.tipo && i.tipo !== 'nao_separar' && (i.calc.falta.length || (i.calc.aviso && i.calc.aviso.dif < 0)); }
 function campo(c, f, rot, v, o) {
   o = o || {}; const cl = ['in', o.cls || '', o.miss ? 'miss' : '', o.dig ? 'dig' : '', o.sug ? 'sug' : ''].join(' ');
   return '<label class="f" title="' + esc(o.tt || '') + '">' + rot + '<input class="' + cl + '"' + (o.lista ? ' list="' + o.lista + '"' : ' inputmode="decimal"') + ' data-c="' + esc(c) + '" data-f="' + f + '"' + (o.l !== undefined ? ' data-l="' + esc(o.l) + '"' : '') + ' value="' + esc(vaz(v) ? '' : String(v).replace(/^(-?\d+)\.(\d+)$/, '$1,$2')) + '" placeholder="' + esc(o.ph || '') + '"></label>';
 }
 function statusTri(i) {
+  if (i.nunca) return '<span class="st">nunca separar</span>';
   if (i.tipo === 'nao_separar') return '<span class="st">não separar hoje</span>'; if (!i.tipo) return '<span class="st w">a classificar</span>';
   const c = i.calc; if (c.falta.length) return '<span class="st w">falta ' + esc(c.falta[0]) + (c.falta.length > 1 ? ' +' + (c.falta.length - 1) : '') + '</span>';
   if (c.aviso && c.aviso.dif < 0) return '<span class="st bad">faltam ' + (-c.aviso.dif) + ' cx</span>'; return '<span class="st ok">pronto · ' + nf(c.cx) + ' cx</span>';
@@ -17,7 +18,8 @@ function cardTri(i) {
   const cls = i.tipo === 'nao_separar' ? 'ns' : (!i.tipo || pend(i)) ? 'bad' : 'done';
   let h = '<article class="it ' + cls + '" data-it="' + ec + '"><div class="ih"><input type="checkbox" data-mk="' + ec + '"' + (marcados[i.cod] ? ' checked' : '') + ' aria-label="Marcar para ações em lote">' +
     '<div class="nm" data-act="abrir" data-c="' + ec + '"><b>' + esc(i.prod) + '</b><small>Cód. ' + ec + (i.gtin && i.gtin !== i.cod ? ' · GTIN ' + esc(i.gtin) : '') + ' · ' + nf(i.total) + ' ' + u + ' · ' + i.nLojas + ' lojas' + (i.ns.length ? ' · ' + i.ns.length + ' fora hoje' : '') + ' · ' + S.recs.filter(r => r.cod === i.cod).length + ' pré-transf.' + (SEM_TARA[i.cod] ? ' · sem tara (peso anotado já é líquido)' : '') + '</small></div>' + statusTri(i) +
-    '<div class="seg" role="group" aria-label="Tipo">' + [['unidade', 'Unitário'], ['peso', 'Peso'], ['nao_separar', 'Não separar']].map(t => '<button data-act="tipo" data-c="' + ec + '" data-v="' + t[0] + '" class="' + (i.tipo === t[0] ? 'on' : '') + '">' + t[1] + '</button>').join('') + '</div></div>';
+    (i.nunca ? '<button class="bt sm" data-act="nunca" data-c="' + ec + '" title="Tira da lista fixa: o produto volta a aparecer na Triagem">Voltar a separar</button></div>' :
+    '<div class="seg" role="group" aria-label="Tipo">' + [['unidade', 'Unitário'], ['peso', 'Peso'], ['nao_separar', 'Não separar']].map(t => '<button data-act="tipo" data-c="' + ec + '" data-v="' + t[0] + '" class="' + (i.tipo === t[0] ? 'on' : '') + '">' + t[1] + '</button>').join('') + '</div><button class="ac" data-act="nunca" data-c="' + ec + '" title="Este produto nunca é separado: some da Triagem hoje e nas próximas importações">Nunca separar</button></div>');
   if (!open) return h + '</article>';
   h += '<div class="ib">';
   const dg = k => !vaz(d[k]);
@@ -85,13 +87,13 @@ function divisaoPeso(i) {
         '<td><button class="ac' + (o.ex ? ' on' : '') + '" data-act="aj" data-op="ex" data-c="' + ec + '" data-l="' + el + '">' + (o.ex ? 'Mandando o pedido' : 'Mandar só o pedido') + '</button> <button class="ac" data-act="aj" data-op="0" data-c="' + ec + '" data-l="' + el + '">Limpar</button></td></tr>'; }).join('') + '</tbody></table></div>';
   return h + '<span class="hint">“Mandar só o pedido” trava a loja no pedido dela; “Fixar cx” trava a quantidade de caixas; “Alterar” troca a tara ou o pallet só daquela loja. As outras lojas se ajustam.</span></div>';
 }
-function filtraTri(L) { return L.filter(i => (aba === 'todos' || (aba === 'pend' ? pend(i) : i.tipo === aba)) && (!busca || (i.prod + ' ' + i.cod + ' ' + i.gtin).toLowerCase().includes(busca))); }
+function filtraTri(L) { return L.filter(i => (aba === 'nunca' ? i.nunca : !i.nunca) && (aba === 'nunca' || aba === 'todos' || (aba === 'pend' ? pend(i) : i.tipo === aba)) && (!busca || (i.prod + ' ' + i.cod + ' ' + i.gtin).toLowerCase().includes(busca))); }
 TELAS.triagem = function () {
-  const L = itens(true);
+  const L0 = itens(true), L = L0.filter(i => !i.nunca), nNunca = L0.length - L.length;
   $('turno').value = S.turno; $('entrega').value = br(entrega()); $('resp').value = S.resp;
   const lojas = new Set(S.recs.map(r => r.dest)), ativos = L.filter(i => i.tipo && i.tipo !== 'nao_separar'), cx = ativos.reduce((t, i) => t + (i.calc.cx || 0), 0), cl = L.filter(i => !i.tipo).length, pd = ativos.filter(pend).length;
   $('kpis').outerHTML = kpis([[L.length, 'produtos'], [lojas.size, 'lojas'], [new Set(S.recs.map(r => r.pre)).size, 'pré-transferências'], [cl, 'a classificar', cl > 0], [pd, 'com pendência', pd > 0], [nf(cx), 'caixas a descer']]).replace('<div class="kpis">', '<div class="kpis" id="kpis">');
-  $('tabs').innerHTML = TABS.map(t => { const n = t[0] === 'todos' ? L.length : t[0] === 'pend' ? pd : L.filter(i => i.tipo === t[0]).length; return '<button data-tab="' + t[0] + '" class="' + (aba === t[0] ? 'on' : '') + '">' + t[1] + ' · ' + n + '</button>'; }).join('') +
+  $('tabs').innerHTML = TABS.map(t => { const n = t[0] === 'todos' ? L.length : t[0] === 'pend' ? pd : t[0] === 'nunca' ? nNunca : L.filter(i => i.tipo === t[0]).length; if (t[0] === 'nunca' && !n && aba !== 'nunca') return ''; return '<button data-tab="' + t[0] + '" class="' + (aba === t[0] ? 'on' : '') + '">' + t[1] + ' · ' + n + '</button>'; }).join('') +
     '<button data-act="abrirTodos">Abrir / fechar todos</button><input class="in" id="busca" type="search" placeholder="Buscar produto, código ou GTIN" value="' + esc(busca) + '">';
   const nm = Object.keys(marcados).filter(c => marcados[c]).length;
   $('lote').hidden = !nm;
@@ -158,6 +160,10 @@ $('v-triagem').addEventListener('click', e => {
   else if (a === 'uc') { const d = dec(c), o = d.aj[t.dataset.l] = d.aj[t.dataset.l] || {}; o.c = Math.round(Number(o.c) || 0) + (t.dataset.op === '+' ? 1 : -1); if (!o.c) delete d.aj[t.dataset.l]; depois(c); }
   else if (a === 'usarSug') { const i = achar(c); dec(c).tara = Object.assign({}, i.taraSug); dec(c).semSug = false; depois(c); }
   else if (a === 'taraLoja') taraDaLoja(c, t.dataset.l);
+  else if (a === 'nunca') { const i = achar(c); M.nunca = M.nunca || {};
+    if (M.nunca[c]) { delete M.nunca[c]; _cache = null; if (dec(c).tipo === 'nao_separar') dec(c).tipo = ''; mudou(); desenhar(); aviso(i.prod + ' voltou para a Triagem.'); }
+    else janela('Nunca separar ' + i.prod + '?', '<p>O produto some da Triagem hoje e em todas as próximas importações (fica como “não separar” sozinho). Para desfazer: aba <b>Nunca separar</b> → Voltar a separar.</p>',
+      [['Nunca separar', 'dng', () => { M.nunca[c] = { prod: i.prod, por: quemAgora(), em: new Date().toISOString() }; _cache = null; mudou(); desenhar(); aviso(i.prod + ' foi para a lista “Nunca separar”.'); }], ['Cancelar', '', null]]); }
   else if (a === 'bancar') { if (bancarItem(achar(c))) { mudou(); desenhar(); aviso('Tara salva no banco.'); } }
   else if (a === 'usarForn') { const d = dec(c); d.tara.forn = t.dataset.v; depois(c); }
   else if (a === 'usarBanco') { const b = bancoDe(achar(c))[Number(t.dataset.v)], d = dec(c); if (b) { d.tara = { forn: b.forn, cx: b.cx, pcs: b.pcs, te: b.te }; d.semSug = false; } depois(c); }

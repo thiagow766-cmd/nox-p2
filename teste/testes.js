@@ -108,6 +108,29 @@
     const a = expLinha(expDia('2026-11-30'), '1'), b = expLinha(expDia('2026-11-27'), '2');
     return { ok: a.pesos === 'THIAGO 3' && a.kg === 599.182 && b.sep === 'ADRIANO 4', det: 'dia 30 loja 1: ' + JSON.stringify(a) + ' · dia 27 loja 2: ' + b.sep };
   });
+  await caso('Semana não atravessa o mês: 30/11 fica em novembro e 01/12 começa a semana de dezembro', () => {
+    const a = [semanaMes('2026-11-30'), semanaMes('2026-12-01'), semanaMes('2026-12-04'), fimSemanaMes('2026-11-30'), fimSemanaMes('2026-12-01'), relIntervalo('semana', '2026-12-01')[0]];
+    return igual(a, ['2026-11-30', '2026-12-01', '2026-12-01', '2026-11-30', '2026-12-06', '2026-12-01']);
+  });
+  await caso('Separação: item fora da pré entra na loja (mesmo sem PDF), conta no Separador e vai para a folha', () => {
+    S = diaNovo(); S.turno = '2026-12-07'; S.turnoFixo = true; _cache = null;
+    S.fora = [{ id: 1, loja: '5', prod: 'BATATA TESTE', cod: '', uncx: 6, cx: 3, un: 18 }]; S.colab = { '5': 'KELVIN' };
+    const g = dadosSeparacao().find(x => x.loja === '5'), F = FOLHAS.sep.fazer(), txt = textoSep('5', g.U.concat(g.F), 'u');
+    const linha = F.blocos[0].rows.find(r => r.c[2] === 'BATATA TESTE');
+    return { ok: g && g.F.length === 1 && txt === 'KELVIN 1' && linha && linha.c[0] === 'sem pré' && linha.c[5] === '3', det: 'separador ' + txt + ' · linha ' + (linha ? linha.c.join(' | ') : 'não achou') };
+  });
+  await caso('Triagem: produto em "Nunca separar" vira não separar sozinho e some da lista do dia', () => {
+    S = diaNovo(); S.turno = '2026-12-07'; S.turnoFixo = true; importarRecs([{ pre: '930001', orig: '5', dest: '1', cod: '444', gtin: '444', prod: 'PRODUTO NUNCA', qPed: 10 }]);
+    M.nunca = { '444': { prod: 'PRODUTO NUNCA' } }; _cache = null; const i = itens(true).find(x => x.cod === '444'), ns = naoSeparadosTurno().length; delete M.nunca['444']; _cache = null;
+    return { ok: i.tipo === 'nao_separar' && i.nunca && ns === 0 && !itens(true).find(x => x.cod === '444').nunca, det: 'tipo ' + i.tipo + ' · no quadro de não separados: ' + ns };
+  });
+  await caso('Memória de cálculo do dia fica guardada (não some no Novo dia)', () => {
+    S = diaNovo(); S.turno = '2026-12-07'; S.turnoFixo = true;
+    importarRecs([{ pre: '940001', orig: '5', dest: '3', cod: '7702', gtin: '7702', prod: 'PATINHO TESTE KG', qPed: 100 }]);
+    const d = dec('7702'); d.tipo = 'peso'; d.kgcx = 25; d.lay = 6; d.alt = 6; d.tara = { forn: 'Teste', cx: 1, pcs: 5, te: 10 }; _cache = null;
+    S.peso['940001|7702'] = { H: 150, I: 4, M: 20 }; _cache = null; guardarMemoriaDia(); const m = memoriaDoDia('2026-12-07', '3');
+    return { ok: !!m && perto(m.itens[0].liq, 125.8) && m.itens[0].bruto === 150, det: m ? 'loja 3: bruto ' + m.itens[0].bruto + ' · líquido ' + m.itens[0].liq : 'não guardou' };
+  });
   await caso('Ligação: loja fora da lista entra na Expedição em ordem e o que não foi separado fica registrado com quem tirou', () => {
     S = diaNovo(); S.turno = '2026-11-30'; S.turnoFixo = true; S.resp = 'Thiago';
     importarRecs([{ pre: '920001', orig: '5', dest: '1', cod: '111', gtin: '111', prod: 'PRODUTO A', qPed: 12 }, { pre: '920002', orig: '5', dest: '987', cod: '111', gtin: '111', prod: 'PRODUTO A', qPed: 6 }, { pre: '920003', orig: '5', dest: '1', cod: '333', gtin: '333', prod: 'PRODUTO C', qPed: 4 }]);

@@ -146,7 +146,7 @@ function montarItens() {
     const pick = k => !vaz(d[k]) ? d[k] : (m && !vaz(m[k]) ? m[k] : '');
     const i = { cod: c, prod: o.prod, gtin: o.gtin, todas: o.todas, lojas: lojas, pres: pres, presT: o.presT, lojasExcl: excl, ns: ns,
       total: Object.values(lojas).reduce((a, b) => a + b, 0), nLojas: Object.keys(lojas).length,
-      tipo: d.tipo || '', kg: vaz(d.kg) ? '' : d.kg, d: d, tara: d.tara, porLoja: d.porLoja, aj: d.aj, caixas: vaz(d.caixas) ? '' : d.caixas, desc: vaz(d.desc) ? '' : d.desc,
+      tipo: (M.nunca || {})[c] ? 'nao_separar' : (d.tipo || ''), nunca: !!(M.nunca || {})[c], kg: vaz(d.kg) ? '' : d.kg, d: d, tara: d.tara, porLoja: d.porLoja, aj: d.aj, caixas: vaz(d.caixas) ? '' : d.caixas, desc: vaz(d.desc) ? '' : d.desc,
       kgcx: pick('kgcx'), lay: pick('lay'), alt: pick('alt'), uncx: pick('uncx'), semSug: !!d.semSug, origem: {} };
     const p = palDe(i);   // o que foi digitado HOJE vale mais; depois a Paletização (mestre); depois a Memória
     if (p) {
@@ -302,6 +302,7 @@ function naoSeparadosTurno() {
   const Q = S.quem || {}, out = [], quem = k => Q[k] || { por: quemAgora(), em: '' };
   itens(true).forEach(i => {
     const u = unid(i);
+    if (i.nunca) return;
     if (i.tipo === 'nao_separar') ordL(i.todas).forEach(l => { const q = quem('tipo|' + i.cod); out.push({ loja: l, cod: i.cod, prod: i.prod, q: nf(i.todas[l]) + ' ' + u, motivo: 'Não separar hoje (produto)', por: q.por, em: q.em }); });
     else ordL(i.lojasExcl || {}).forEach(l => { const q = quem('ns|' + i.cod + '|' + l); out.push({ loja: l, cod: i.cod, prod: i.prod, q: nf(i.lojasExcl[l]) + ' ' + u, motivo: 'Não separado para a loja', por: q.por, em: q.em }); });
   });
@@ -310,6 +311,21 @@ function naoSeparadosTurno() {
   (S.excl || []).forEach(x => out.push(x));
   return out.sort((a, b) => Number(a.loja) - Number(b.loja) || a.prod.localeCompare(b.prod));
 }
+/* ---------- histórico da memória de cálculo (fica depois do Novo dia; base para as divergências) ----------
+   M.memHist[turno] = { em, lojas: [{ loja, itens: [{ pre, cod, gtin, prod, ped, bruto, cx, pcx, pcs, emb, pal, palO, tc, te, tt, liq }] }] } */
+function guardarMemoriaDia() {
+  if (!S || !S.turno || !S.recs || !S.recs.length) return false;
+  const P = pesoPreenchido(), L = P.lojas.map(g => ({ loja: g.loja, itens: g.itens.map(i => { const v = calcVals(i), x = (S.peso[i.pre + '|' + i.cod] || {});
+    return Object.assign({}, i, { palO: Array.isArray(x.pal) ? x.pal.map(p => p.o + ':' + p.kg).join(' ') : '', tc: v.tc, te: v.te, tt: v.tt, liq: Math.round(v.liq * 1000) / 1000 }); }) }));
+  M.memHist = M.memHist || {};
+  if (!L.length) { if (M.memHist[S.turno]) { delete M.memHist[S.turno]; return true; } return false; }
+  const novo = JSON.stringify(L); if (M.memHist[S.turno] && JSON.stringify(M.memHist[S.turno].lojas) === novo) return false;
+  M.memHist[S.turno] = { em: new Date().toISOString(), lojas: L };
+  const ds = Object.keys(M.memHist).sort(); ds.slice(0, Math.max(0, ds.length - 400)).forEach(d => delete M.memHist[d]);   // guarda ~400 dias
+  return true;
+}
+/** Memória de cálculo guardada de uma loja num dia (ou null). */
+function memoriaDoDia(d, loja) { const h = (M.memHist || {})[d]; return h ? (h.lojas.find(g => g.loja === String(loja)) || null) : null; }
 function calcVals(i) { if (SEM_TARA[i.cod]) return { sem: true, tc: 0, te: 0, pal: 0, tt: 0, liq: i.bruto }; const tc = i.cx * i.pcx, te = i.cx * i.pcs * i.emb, tt = tc + te + i.pal; return { sem: false, tc, te, pal: i.pal, tt, liq: i.bruto - tt }; }
 /** Pesagem preenchida para a memória de cálculo: [{loja, itens:[{pre,cod,gtin,prod,ped,bruto,cx,pcx,pcs,emb,pal}]}]. */
 function pesoPreenchido() {
@@ -398,7 +414,7 @@ function arquivarDia() {
   if (M.hist.length > 400) M.hist = M.hist.slice(-400);
 }
 function lembrarGtin(recs) { M.gtin = M.gtin || {}; (recs || S.recs).forEach(r => { const g = cod_(r.gtin), c = cod_(r.cod); if (g && c && g !== c) M.gtin[g] = { cod: c, prod: s_(r.prod) }; }); }
-function novoDia() { lembrarGtin(); itens(true).forEach(bancarItem); if (S.recs.length && typeof cpEnviar === 'function') { try { cpEnviar(); } catch (e) { console.error(e); } } arquivarDia(); const r = S.resp; S = diaNovo(); S.resp = r; mudou(); salvarJa(); }
+function novoDia() { lembrarGtin(); itens(true).forEach(bancarItem); if (S.recs.length && typeof cpEnviar === 'function') { try { cpEnviar(); } catch (e) { console.error(e); } } arquivarDia(); try { guardarMemoriaDia(); } catch (e) { console.error(e); } const r = S.resp; S = diaNovo(); S.resp = r; mudou(); salvarJa(); }
 
 /* ---------- importação ---------- */
 function importarRecs(recs) {

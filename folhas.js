@@ -12,6 +12,7 @@ function blocoSepLoja(g, k, nfL) {
     cols: ['Nº pré-transf.', 'GTIN', 'Produto', 'Pedido', 'Un/cx', 'Caixas', 'Qtde final', col7, 'Conferido (conferente)'], w: [78, 84, 0, 62, 40, 46, 60, 82, 82], num: [3, 4, 5, 6, 7], alto: 22,
     rows: g.U.map(x => R([x.pre, x.gtin, x.prod, nf(x.ped) + ' un', String(x.un), String(x.cx), x.fin === '' ? '—' : nf(x.fin), q(x, ''), ''], x.rep ? 'pz' : ''))
       .concat(g.P.length ? [sub('Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)')].concat(g.P.map(x => R([x.pre, x.gtin, x.prod, x.ped, '—', x.cx == null ? '—' : String(x.cx), '—', q(x, '-'), '-'], 'pz'))) : [])
+      .concat(g.F && g.F.length ? [sub('Fora da pré-transferência — item forçado (sem nº de pré)')].concat(g.F.map(x => R(['sem pré', x.gtin, x.prod, x.ped === '' ? '—' : nf(x.ped) + ' un', String(x.un || '—'), String(x.cx), x.fin === '' ? '—' : nf(x.fin), q(x, ''), '']))) : [])
       .concat(g.A.length ? [sub('Pedido do atacado — separação por caixa')].concat(g.A.map(x => R([x.pre, x.gtin, x.prod, nf(x.cx) + ' cx', '—', String(x.cx), nf(x.cx) + ' cx', q(x, ''), '']))) : []),
     depois: obsLojaTxt(g.loja).concat(g.U.some(x => x.rep) ? ['Linha cinza = produto repetido na loja: apague as pré-transferências no sistema e lance a quantidade final numa só.'] : []).concat(nfL ? ['NF com problema no envio à SEFAZ. Conferido por: ______________________   Assinatura: ______________________'] : []) };
 }
@@ -29,9 +30,9 @@ const FOLHAS = {
     return { titulo: 'Identificação do turno', sub: 'Anexar ao relatório de separação', blocos: [{ cols: ['Data do turno (início)', typeof dataLonga === 'function' ? dataLonga(t) : br(t)], w: [180, 0], num: [], fonte: 13, alto: 40,
       rows: [R(['Entrega', br(entrega())]), R(['Responsável da expedição', S.resp || RESP_PADRAO]), R(['Conferido por', '']), R(['Assinatura do conferente', '']), R(['Horário da conferência', '']), R(['Observações', '\n\n\n'])] }] }; } },
   sep: { nome: 'Folha de separação (por loja)', ori: 'l', nota: 'Uma página por loja. Embaixo: produtos de peso (pedido e caixas a descer) e o pedido do atacado (por caixa). Separado / Conferido: o estoquista e o conferente marcam à mão (no peso não se preenche).', fazer() {
-    const D = dadosSeparacao().filter(g => g.U.length || g.P.length || g.A.length); return { titulo: 'Folha de separação', blocos: D.map((g, k) => blocoSepLoja(g, k, null)) }; } },
+    const D = dadosSeparacao().filter(g => g.U.length || g.P.length || g.A.length || g.F.length); return { titulo: 'Folha de separação', blocos: D.map((g, k) => blocoSepLoja(g, k, null)) }; } },
   nf: { nome: 'Folha de separação com NF (problema na SEFAZ)', ori: 'l', vazio: 'Nenhuma loja marcada. Em Separação das lojas, toque em “NF com problema (SEFAZ)” na loja e digite o número da NF.', nota: 'Só as lojas marcadas em Separação das lojas com “NF com problema (SEFAZ)”: leva o número da NF e a quantidade separada digitada no app.', fazer() {
-    const N = S.nf || {}, D = dadosSeparacao().filter(g => N[g.loja] && (g.U.length || g.P.length || g.A.length));
+    const N = S.nf || {}, D = dadosSeparacao().filter(g => N[g.loja] && (g.U.length || g.P.length || g.A.length || g.F.length));
     return { titulo: 'Folha de separação com NF', sub: 'NF com problema no envio à SEFAZ', blocos: D.map((g, k) => blocoSepLoja(g, k, N[g.loja])) }; } },
   bal: { nome: 'Folha da balança (todas as lojas)', ori: 'l', semFiltro: true, nota: 'Todas as lojas seguidas; uma loja nunca fica cortada entre duas páginas.', fazer() {
     const P = itens().filter(i => i.tipo === 'peso'), prev = {}; P.forEach(i => Object.assign(prev, caixasPrevistas(i)));
@@ -57,7 +58,7 @@ const FOLHAS = {
     return { titulo: 'Empilhador — pallets a descer', blocos: [{ cols: ['Cód.', 'Produto', 'Pallets'], w: [70, 0, 220], num: [], fonte: 12, rows: T.map(x => R([x.i.cod, x.i.prod, x.t === null ? (x.i.calc.cx == null ? 'falta caixas ou Un/cx' : 'falta amarração/altura') : x.t])).concat([R(['TOTAL', T.length + ' produtos', ch + ' pallets' + (inc ? ' + ' + inc + ' incompletos' : '')], 'tot')]) }] }; } },
   res: { nome: 'Resumo do dia', ori: 'l', nota: 'Números por grupo e a lista do que não será separado hoje.', fazer() {
     const T = itens(true), g = t => T.filter(i => (i.tipo || '') === t), soma = l => l.reduce((a, i) => a + i.total, 0), lj = l => new Set(l.flatMap(i => Object.keys(i.lojas))).size;
-    const kg = g('peso').reduce((a, i) => a + (pos(i.kg) ? i.total * i.kg : i.total), 0), NS = g('nao_separar');
+    const kg = g('peso').reduce((a, i) => a + (pos(i.kg) ? i.total * i.kg : i.total), 0), NS = g('nao_separar').filter(i => !i.nunca);
     const rows = [R(['UNITÁRIO — separar hoje', String(g('unidade').length), nf(soma(g('unidade'))), String(lj(g('unidade'))), '']), R(['PESO — separar hoje', String(g('peso').length), nf(soma(g('peso'))), String(lj(g('peso'))), g('peso').length ? nf(kg, 1) : '']), R(['NÃO SEPARAR HOJE', String(NS.length), nf(soma(NS)), String(lj(NS)), ''])];
     if (g('').length) rows.push(R(['SEM CLASSIFICAR (fora das folhas)', String(g('').length), nf(soma(g(''))), String(lj(g(''))), '']));
     rows.push(R(['Volumes a separar hoje (Unitário + Peso)', '', nf(soma(g('unidade')) + soma(g('peso'))), '', ''], 'tot'));
@@ -69,7 +70,7 @@ const FOLHAS = {
   peso: { nome: 'Pesagem (aba Peso)', ori: 'l', nota: 'A pesagem com o que já foi digitado; líquido calculado.', fazer() {
     return { titulo: 'Pré-transferência — peso', blocos: linhasPeso().map((g, k) => ({ titulo: 'Loja destino ' + g.loja, loja: g.loja, cols: ['Nº pré', 'Orig.', 'Dest.', 'Cód.', 'Produto', 'Qtde ped.', 'Peso bruto', 'Cxs', 'Peso cx', 'Pç/cx', 'Peso emb', 'Tara palete', 'Peso líquido'], w: [62, 32, 32, 44, 0, 52, 58, 34, 46, 38, 48, 56, 64], num: [5, 6, 7, 8, 9, 10, 11, 12], alto: 22,
       rows: g.linhas.map(x => R([x.pre, x.orig, x.loja, x.cod, x.prod, nf(x.ped), vaz(x.H) ? '' : f3(x.H), s_(x.I), vaz(x.J) ? '' : f3(x.J), s_(x.K), vaz(x.L) ? '' : f3(x.L), vaz(x.M) ? '' : f3(x.M), vaz(x.H) ? '' : f3(x.N)])) })) }; } },
-  nao: { nome: 'Não separar hoje', ori: 'p', nota: '', fazer() { const NS = itens(true).filter(i => i.tipo === 'nao_separar'); return { titulo: 'Não separar hoje', blocos: [{ cols: ['Cód.', 'Produto', 'Qtde pedida (não separar)', 'Nº lojas'], w: [60, 0, 120, 60], num: [2, 3], rows: NS.length ? NS.map(i => R([i.cod, i.prod, nf(i.total), String(i.nLojas)])) : [R(['', 'Nenhum produto.', '', ''])] }] }; } },
+  nao: { nome: 'Não separar hoje', ori: 'p', nota: '', fazer() { const NS = itens(true).filter(i => i.tipo === 'nao_separar' && !i.nunca); return { titulo: 'Não separar hoje', blocos: [{ cols: ['Cód.', 'Produto', 'Qtde pedida (não separar)', 'Nº lojas'], w: [60, 0, 120, 60], num: [2, 3], rows: NS.length ? NS.map(i => R([i.cod, i.prod, nf(i.total), String(i.nLojas)])) : [R(['', 'Nenhum produto.', '', ''])] }] }; } },
   mc: { nome: 'Memória de cálculo (por loja)', ori: 'l', nota: 'Uma loja por página, no padrão antigo. Use também a tela Memória de cálculo.', fazer() { return folhaMemorias(pesoPreenchido().lojas); } },
   rn: { nome: 'Resumo para nota (peso líquido)', ori: 'p', nota: 'Nº da pré-transferência, produto e peso líquido, com total por loja.', fazer() { return folhaResumoNota(pesoPreenchido().lojas); } }
 };

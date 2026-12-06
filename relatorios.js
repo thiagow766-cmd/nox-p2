@@ -4,10 +4,10 @@
 'use strict';
 let relK = 'dia', relId = null, relPara = 'enc', relSec = { exp: true, div: true, cp: true };
 
-/** Intervalo de datas do período (dia, semana seg–dom, mês). */
+/** Intervalo de datas do período (dia, semana seg–dom cortada no fim/início do mês, mês). */
 function relIntervalo(k, id) {
   if (k === 'dia') return [id, id];
-  if (k === 'semana') return [id, isoD(new Date(new Date(id + 'T12:00:00').getTime() + 6 * 864e5))];
+  if (k === 'semana') return [id, fimSemanaMes(id)];   // a semana não atravessa o mês
   const ds = diasDoMes(id); return [ds[0], ds[ds.length - 1]];
 }
 const dentro = (d, I) => d && d >= I[0] && d <= I[1];
