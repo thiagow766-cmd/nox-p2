@@ -7,6 +7,7 @@
      venda = kg × preço (só cortes com preço)     MARGEM FINAL = (1 − Σ custo ÷ Σ venda) × 100
    Fica em M.rend (modelos, tabelas de preço por loja e cálculos salvos). */
 'use strict';
+let rdDestravado = false;   // custo e aproveitamento ficam travados; destrava com o cadeado
 const REND_MODELOS = {
   traseiro: { nome: 'Boi — traseiro', peso: 124.3, custo: 4.85, quebra: 76, cortes: [
     ['Contra filé', '7955', 13.36, 1.2, 8.99], ['Filé mignon', '7757', 3.58, 1.5, 11.9], ['Picanha', '7931', 2.54, 1.5, 11.9], ['Alcatra com maminha', '7997', 8.11, 1.2, 8.99],
@@ -29,15 +30,16 @@ const REND_PRECOS = {
 };
 function rendM() {
   M.rend = M.rend || {};
+  if (M.rend.atual && M.rend.atual.tabela !== 'propria') M.rend.atual.tabela = 'propria';   // tabelas das lojas saíram (pedido de 06/12)
   const R = M.rend; if (!R.precos) R.precos = JSON.parse(JSON.stringify(REND_PRECOS)); if (!R.hist) R.hist = [];
   if (!R.atual) R.atual = rendNovo('traseiro');
   return R;
 }
 function rendNovo(tipo) {
-  const m = REND_MODELOS[tipo];
-  return { tipo, data: (S && S.turno) || isoHoje(), peso: m.peso, custo: m.custo, quebra: m.quebra, tabela: 'propria', obs: '', cortes: m.cortes.map(c => ({ n: c[0], cod: c[1], pct: c[2], coef: c[3], preco: c[4] })) };
+  const m = REND_MODELOS[tipo], fx = ((M.rend || {}).fixos || {})[tipo] || {};
+  return { tipo, data: (S && S.turno) || isoHoje(), peso: m.peso, custo: vaz(fx.custo) ? m.custo : fx.custo, quebra: vaz(fx.quebra) ? m.quebra : fx.quebra, tabela: 'propria', obs: '', cortes: m.cortes.map(c => ({ n: c[0], cod: c[1], pct: c[2], coef: c[3], preco: c[4], loja: '', quem: '' })) };
 }
-const precoCorte = (A, c) => { if (A.tabela === 'propria') return n_(c.preco); const t = (rendM().precos[A.tabela] || {}); const k = c.n.replace(/ \(.*\)$/, ''); return vaz(t[c.n]) ? (vaz(t[k]) ? 0 : n_(t[k])) : n_(t[c.n]); };
+const precoCorte = (A, c) => { if (A.tabela === 'propria' || !A.tabela) return n_(c.preco); const t = (rendM().precos[A.tabela] || {}); const k = c.n.replace(/ \(.*\)$/, ''); return vaz(t[c.n]) ? (vaz(t[k]) ? 0 : n_(t[k])) : n_(t[c.n]); };
 /** Todas as contas de um cálculo. */
 function rendCalc(A) {
   const q = n_(A.quebra) / 100 || 1, aj = n_(A.custo) / q;
@@ -55,24 +57,19 @@ TELAS.rendimento = function () {
     '<label class="f">Peça<select class="in" id="rdTipo" style="min-width:170px">' + Object.keys(REND_MODELOS).map(k => '<option value="' + k + '"' + (A.tipo === k ? ' selected' : '') + '>' + esc(REND_MODELOS[k].nome) + '</option>').join('') + '</select></label>' +
     '<label class="f">Data<input class="in" type="date" data-rd="data" value="' + esc(A.data) + '"></label>' +
     '<label class="f">Peso total (kg)<input class="in" inputmode="decimal" data-rd="peso" style="width:110px" value="' + nf(A.peso, 3) + '"></label>' +
-    '<label class="f">Custo (R$/kg)<input class="in" inputmode="decimal" data-rd="custo" style="width:100px" value="' + nf(A.custo, 3) + '"></label>' +
-    '<label class="f" title="Quanto sobra depois da quebra (perda de água, limpeza). 76 = 76%">Aproveitamento (%)<input class="in" inputmode="decimal" data-rd="quebra" style="width:90px" value="' + nf(A.quebra, 2) + '"></label>' +
-    '<label class="f">Preço de venda<select class="in" id="rdTab" style="min-width:190px"><option value="propria"' + (A.tabela === 'propria' ? ' selected' : '') + '>Próprio (coluna Preço)</option>' + lojas.map(l => '<option value="' + esc(l) + '"' + (A.tabela === l ? ' selected' : '') + '>Tabela da loja ' + esc(l) + '</option>').join('') + '</select></label></div>' +
+    '<label class="f">Custo (R$/kg)<input class="in" inputmode="decimal" data-rd="custo" style="width:100px" value="' + nf(A.custo, 3) + '"' + (rdDestravado ? '' : ' readonly title="Travado — clique no cadeado para mudar"') + '></label>' +
+    '<label class="f" title="Quanto sobra depois da quebra (perda de água, limpeza). 76 = 76%">Aproveitamento (%)<input class="in" inputmode="decimal" data-rd="quebra" style="width:90px" value="' + nf(A.quebra, 2) + '"' + (rdDestravado ? '' : ' readonly') + '></label>' +
+    '<label class="f">&nbsp;<button class="bt" id="rdTrava" title="Custo e aproveitamento ficam travados para não mudar sem querer">' + (rdDestravado ? '🔓 Travar custo e aproveitamento' : '🔒 Destravar custo e aproveitamento') + '</button></label></div>' +
     '<p class="hint" style="margin:6px 0 0">Nota: custo total da peça ' + rm(C.custoNf) + ' · custo/kg depois da quebra ' + rm(C.aj) + (Math.abs(C.pct - 100) > 0.05 ? ' · <span class="st w">soma dos % = ' + nf(C.pct, 2) + '% (o certo é 100%)</span>' : '') + '</p></div>';
   h += kpis([[C.margem === null ? '—' : nf(C.margem, 1) + '%', 'margem final', C.margem !== null && C.margem < 15], [rm(C.venda), 'venda total'], [rm(C.custo), 'custo dos cortes'], [rm(C.lucro), 'lucro bruto', C.lucro < 0], [nf(C.kgV, 1) + ' kg', 'kg de venda'], [rm(C.pm), 'preço médio de venda']]);
-  h += '<div class="tw"><table class="lt"><thead><tr><th>Corte</th><th>Código</th><th class="n">% rendimento</th><th class="n">Kg</th><th class="n">Coeficiente</th><th class="n">Custo R$/kg</th><th class="n">Custo do corte</th><th class="n">Preço venda</th><th class="n">Venda</th><th class="n">Margem</th><th></th></tr></thead><tbody>' +
+  h += '<div class="tw"><table class="lt"><thead><tr><th>Corte</th><th>Código</th><th class="n">% rendimento</th><th class="n">Kg</th><th class="n">Coeficiente</th><th class="n">Custo R$/kg</th><th class="n">Custo do corte</th><th class="n">Preço venda</th><th class="n">Venda</th><th class="n">Margem</th><th>Loja</th><th>Quem separou</th><th></th></tr></thead><tbody>' +
     C.L.map((x, k) => '<tr' + (x.venda ? '' : ' class="pz"') + '><td><input class="in" data-rc="' + k + '.n" value="' + esc(x.n) + '" style="width:190px"></td><td><input class="in" data-rc="' + k + '.cod" value="' + esc(x.cod) + '" style="width:80px"></td>' +
       '<td class="n"><input class="in" inputmode="decimal" data-rc="' + k + '.pct" value="' + nf(x.pct, 3) + '" style="width:80px"></td><td class="n">' + nf(x.kg, 3) + '</td>' +
       '<td class="n"><input class="in" inputmode="decimal" data-rc="' + k + '.coef" value="' + nf(x.coef, 4) + '" style="width:80px"></td><td class="n">' + rm(x.ckg) + '</td><td class="n">' + rm(x.custo) + '</td>' +
       '<td class="n">' + (A.tabela === 'propria' ? '<input class="in" inputmode="decimal" data-rc="' + k + '.preco" value="' + (vaz(x.preco) ? '' : nf(x.preco, 2)) + '" placeholder="—" style="width:80px">' : (x.pv ? rm(x.pv) : '—')) + '</td>' +
-      '<td class="n">' + (x.venda ? rm(x.venda) : '—') + '</td><td class="n">' + (x.margem === null ? '—' : '<span class="' + (x.margem < 0 ? 'bd' : '') + '">' + nf(x.margem, 1) + '%</span>') + '</td><td><button class="ac" data-rcx="' + k + '" title="Tirar o corte">×</button></td></tr>').join('') +
-    '<tr class="tot"><td>TOTAL</td><td></td><td class="n">' + nf(C.pct, 2) + '%</td><td class="n">' + nf(n_(A.peso), 3) + '</td><td></td><td></td><td class="n">' + rm(C.custo) + '</td><td></td><td class="n">' + rm(C.venda) + '</td><td class="n">' + (C.margem === null ? '—' : nf(C.margem, 1) + '%') + '</td><td></td></tr></tbody></table></div>' +
+      '<td class="n">' + (x.venda ? rm(x.venda) : '—') + '</td><td class="n">' + (x.margem === null ? '—' : '<span class="' + (x.margem < 0 ? 'bd' : '') + '">' + nf(x.margem, 1) + '%</span>') + '</td><td><input class="in" inputmode="numeric" data-rc="' + k + '.loja" value="' + esc(x.loja || '') + '" placeholder="nº" style="width:60px"></td><td><input class="in" list="dlRdEq" data-rc="' + k + '.quem" value="' + esc(x.quem || '') + '" placeholder="nome" style="width:120px"></td><td><button class="ac" data-rcx="' + k + '" title="Tirar o corte">×</button></td></tr>').join('') +
+    '<tr class="tot"><td>TOTAL</td><td></td><td class="n">' + nf(C.pct, 2) + '%</td><td class="n">' + nf(n_(A.peso), 3) + '</td><td></td><td></td><td class="n">' + rm(C.custo) + '</td><td></td><td class="n">' + rm(C.venda) + '</td><td class="n">' + (C.margem === null ? '—' : nf(C.margem, 1) + '%') + '</td><td></td><td></td><td></td></tr></tbody></table></div><datalist id="dlRdEq">' + (typeof expM === 'function' ? expM().equipe : []).map(n => '<option value="' + esc(n) + '">').join('') + '</datalist>' +
     '<div class="bar"><button class="bt sm" id="rdAdd">+ Corte</button><button class="bt sm" id="rdPadrao">Voltar ao padrão da planilha</button><span class="hint">Linha cinza = corte sem preço (sebo, osso…): entra no custo, não na venda. Campos de número aceitam conta (ex.: 120+4,3).</span></div>';
-  // tabelas de preço das lojas
-  const nomes = [...new Set(Object.values(REND_MODELOS).flatMap(m => m.cortes.filter(c => !vaz(c[4])).map(c => c[0].replace(/ \(.*\)$/, ''))))];
-  h += '<details class="card" style="margin-top:16px"' + (A.tabela !== 'propria' ? ' open' : '') + '><summary class="hd" style="cursor:pointer"><h3>Tabelas de preço das lojas</h3><span class="sub">R$/kg de venda por loja (das abas LOJA 1, 2 e 3 da planilha). Altere aqui.</span></summary><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Corte</th>' + lojas.map(l => '<th class="n">Loja ' + esc(l) + '</th>').join('') + '</tr></thead><tbody>' +
-    nomes.map(n => '<tr><td>' + esc(n) + '</td>' + lojas.map(l => '<td class="n"><input class="in" inputmode="decimal" style="width:80px" data-rp="' + esc(l) + '|' + esc(n) + '" value="' + (vaz(R.precos[l][n]) ? '' : nf(R.precos[l][n], 2)) + '"></td>').join('') + '</tr>').join('') +
-    '</tbody></table></div><div class="bar" style="margin:8px 12px 12px"><label class="f">Nova loja<input class="in" id="rdNovaLj" inputmode="numeric" style="width:80px"></label><button class="bt sm" id="rdAddLj">Adicionar tabela</button></div></details>';
   // cálculos salvos
   if (R.hist.length) h += '<div class="card" style="margin-top:16px"><div class="hd"><h3>Cálculos salvos</h3></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Data</th><th>Peça</th><th class="n">Peso</th><th class="n">Custo/kg</th><th class="n">Venda</th><th class="n">Margem</th><th>Preço</th><th></th></tr></thead><tbody>' +
     R.hist.slice().reverse().map((x, k) => { const c = rendCalc(x), i = R.hist.length - 1 - k; return '<tr><td>' + br(x.data) + '</td><td>' + esc(REND_MODELOS[x.tipo] ? REND_MODELOS[x.tipo].nome : x.tipo) + '</td><td class="n">' + nf(n_(x.peso), 1) + ' kg</td><td class="n">' + rm(n_(x.custo)) + '</td><td class="n">' + rm(c.venda) + '</td><td class="n">' + (c.margem === null ? '—' : nf(c.margem, 1) + '%') + '</td><td>' + (x.tabela === 'propria' ? 'próprio' : 'loja ' + esc(x.tabela)) + '</td><td><button class="ac" data-rhab="' + i + '">Abrir</button> <button class="ac" data-rhx="' + i + '">Apagar</button></td></tr>'; }).join('') + '</tbody></table></div></div>';
@@ -82,12 +79,13 @@ $('v-rendimento').addEventListener('change', e => {
   const t = e.target, R = rendM(), A = R.atual;
   if (t.id === 'rdTipo') { const novo = rendNovo(t.value); novo.data = A.data; novo.tabela = A.tabela; R.atual = novo; salvar(); desenhar(); return; }
   if (t.id === 'rdTab') { A.tabela = t.value; salvar(); desenhar(); return; }
-  if (t.dataset.rd) { const k = t.dataset.rd; if (k === 'data') A.data = t.value; else { const v = contaV(t.value); if (v === '' || v < 0 || (k === 'quebra' && (v <= 0 || v > 100))) { aviso(k === 'quebra' ? 'Aproveitamento: de 1 a 100%.' : 'Só número.', 'bad'); desenhar(); return; } A[k] = v; } salvar(); desenhar(); return; }
-  if (t.dataset.rc) { const [k, f] = t.dataset.rc.split('.'), c = A.cortes[Number(k)]; if (f === 'n' || f === 'cod') c[f] = t.value.trim(); else { const v = contaV(t.value); if (v === '' && f !== 'preco') { aviso('Só número.', 'bad'); desenhar(); return; } c[f] = v; } salvar(); desenhar(); return; }
+  if (t.dataset.rd) { const k = t.dataset.rd; if ((k === 'custo' || k === 'quebra') && !rdDestravado) { desenhar(); return; } if (k === 'data') A.data = t.value; else { const v = contaV(t.value); if (v === '' || v < 0 || (k === 'quebra' && (v <= 0 || v > 100))) { aviso(k === 'quebra' ? 'Aproveitamento: de 1 a 100%.' : 'Só número.', 'bad'); desenhar(); return; } A[k] = v; if (k === 'custo' || k === 'quebra') { R.fixos = R.fixos || {}; const fx = R.fixos[A.tipo] = R.fixos[A.tipo] || {}; fx[k] = v; } } salvar(); desenhar(); return; }
+  if (t.dataset.rc) { const [k, f] = t.dataset.rc.split('.'), c = A.cortes[Number(k)]; if (f === 'n' || f === 'cod') c[f] = t.value.trim(); else if (f === 'loja') c.loja = String(Number(t.value) || ''); else if (f === 'quem') { const v = normE(t.value), eq = typeof expM === 'function' ? expM().equipe : []; c.quem = eq.find(x => normE(x) === v) || eq.find(x => v && normE(x).indexOf(v) === 0) || (v ? t.value.trim().toUpperCase() : ''); } else { const v = contaV(t.value); if (v === '' && f !== 'preco') { aviso('Só número.', 'bad'); desenhar(); return; } c[f] = v; } salvar(); desenhar(); return; }
   if (t.dataset.rp) { const [l, n] = t.dataset.rp.split('|'), v = contaV(t.value); if (v === '') delete R.precos[l][n]; else R.precos[l][n] = v; salvar(); desenhar(); return; }
 });
 $('v-rendimento').addEventListener('click', async e => {
   const t = e.target.closest('button'); if (!t) return; const R = rendM(), A = R.atual;
+  if (t.id === 'rdTrava') { rdDestravado = !rdDestravado; desenhar(); return; }
   if (t.id === 'rdAdd') { A.cortes.push({ n: 'Novo corte', cod: '', pct: 0, coef: 1, preco: '' }); salvar(); desenhar(); return; }
   if (t.dataset.rcx !== undefined) { A.cortes.splice(Number(t.dataset.rcx), 1); salvar(); desenhar(); return; }
   if (t.id === 'rdPadrao') { janela('Voltar ao padrão da planilha?', '<p>Os % e coeficientes de ' + esc(REND_MODELOS[A.tipo].nome) + ' voltam aos da planilha (o peso, o custo e a data ficam).</p>', [['Voltar', 'pri', () => { const n = rendNovo(A.tipo); ['data', 'peso', 'custo', 'tabela'].forEach(k => { n[k] = A[k]; }); R.atual = n; salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
@@ -100,8 +98,8 @@ $('v-rendimento').addEventListener('click', async e => {
 function folhaRendimento(A) {
   const C = rendCalc(A);
   return { titulo: 'Rendimento — ' + REND_MODELOS[A.tipo].nome, sub: br(A.data) + ' · ' + nf(n_(A.peso), 3) + ' kg × ' + rm(n_(A.custo)) + '/kg · aproveitamento ' + nf(n_(A.quebra), 2) + '% · preço ' + (A.tabela === 'propria' ? 'próprio' : 'da loja ' + A.tabela), blocos: [
-    { cols: ['Corte', 'Código', '% rend.', 'Kg', 'Coef.', 'Custo R$/kg', 'Custo', 'Preço venda', 'Venda', 'Margem'], w: [0, 50, 50, 60, 45, 65, 70, 65, 75, 55], num: [2, 3, 4, 5, 6, 7, 8, 9], fonte: 8.5,
-      rows: C.L.map(x => R([x.n, x.cod || '', nf(x.pct, 2) + '%', nf(x.kg, 3), nf(x.coef, 4), nf(x.ckg, 2), nf(x.custo, 2), x.pv ? nf(x.pv, 2) : '—', x.venda ? nf(x.venda, 2) : '—', x.margem === null ? '—' : nf(x.margem, 1) + '%'], x.venda ? '' : 'pz'))
-        .concat([R(['TOTAL', '', nf(C.pct, 2) + '%', nf(n_(A.peso), 3), '', '', nf(C.custo, 2), '', nf(C.venda, 2), C.margem === null ? '—' : nf(C.margem, 1) + '%'], 'tot')]),
+    { cols: ['Corte', 'Código', '% rend.', 'Kg', 'Coef.', 'Custo R$/kg', 'Custo', 'Preço venda', 'Venda', 'Margem', 'Loja', 'Separou'], w: [0, 44, 44, 54, 40, 58, 62, 58, 66, 48, 34, 70], num: [2, 3, 4, 5, 6, 7, 8, 9], fonte: 8,
+      rows: C.L.map(x => R([x.n, x.cod || '', nf(x.pct, 2) + '%', nf(x.kg, 3), nf(x.coef, 4), nf(x.ckg, 2), nf(x.custo, 2), x.pv ? nf(x.pv, 2) : '—', x.venda ? nf(x.venda, 2) : '—', x.margem === null ? '—' : nf(x.margem, 1) + '%', x.loja || '', x.quem || ''], x.venda ? '' : 'pz'))
+        .concat([R(['TOTAL', '', nf(C.pct, 2) + '%', nf(n_(A.peso), 3), '', '', nf(C.custo, 2), '', nf(C.venda, 2), C.margem === null ? '—' : nf(C.margem, 1) + '%', '', ''], 'tot')]),
       depois: ['MARGEM FINAL: ' + (C.margem === null ? '—' : nf(C.margem, 2) + '%') + ' · Lucro bruto: ' + rm(C.lucro) + ' · Preço médio de venda: ' + rm(C.pm) + '/kg · Kg de venda: ' + nf(C.kgV, 3)] }] };
 }

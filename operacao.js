@@ -45,7 +45,7 @@ $('v-empilhador').addEventListener('click', e => { const b = e.target.closest('#
 $('v-empilhador').addEventListener('change', e => { const c = e.target.dataset.emp; if (!c) return; if (e.target.checked) S.emp[c] = 1; else delete S.emp[c]; mudou(); desenhar(); });
 
 /* ---------- Separação das lojas ---------- */
-let sepLoja = '*';
+let sepLoja = '*', sepAberto = {};   // seletores de equipe abertos (loja|tipo); fechados por padrão
 function dadosSeparacao() {
   const porLoja = {}, fora = {};
   itens(true).forEach(i => {
@@ -91,8 +91,14 @@ TELAS.separacao = function () {
     const eqU = equipeSep(g.loja, 'u'), eqP = equipeSep(g.loja, 'p'), todos = typeof expM === 'function' ? expM().equipe : [];
     const nfL = (S.nf || {})[g.loja], nc = nfL ? 10 : 9, el = esc(g.loja);
     const nfTd = x => { if (!nfL) return ''; const v = (nfL.qs || {})[x.cod]; return '<td><input class="in" style="width:84px" inputmode="decimal" data-nfq="' + esc(x.cod) + '" data-l="' + el + '" value="' + (vaz(v) ? '' : String(v).replace('.', ',')) + '"' + (nfL.nf ? ' placeholder="qtde"' : ' disabled placeholder="NF primeiro" title="Digite o número da NF da loja para liberar"') + '></td>'; };
-    const seletor = (tipo, eq, rot) => '<div class="sepeq"><span class="hint">' + rot + '</span>' + todos.map(n => '<button class="ac' + (eq.indexOf(normE(n)) >= 0 ? ' on' : '') + '" data-seq="' + tipo + '" data-l="' + esc(g.loja) + '" data-n="' + esc(normE(n)) + '">' + esc(n) + '</button>').join('') + '</div>';
-    const seletorConf = (q, rot) => { const marc = nomesSep((S['conf' + q] || {})[g.loja]); return '<div class="sepeq conf"><span class="hint">' + rot + '</span>' + todos.map(n => '<button class="ac' + (marc.indexOf(normE(n)) >= 0 ? ' on' : '') + '" data-sconf="' + q + '" data-l="' + el + '" data-n="' + esc(normE(n)) + '">' + esc(n) + '</button>').join('') + '</div>'; };
+    // fechado: mostra só quem está marcado e o botão "escolher"; aberto: a equipe inteira para marcar
+    const grupoEq = (chave, marc, rot, attr, cls) => { const ab = !!sepAberto[g.loja + '|' + chave];
+      return '<div class="sepeq ' + (cls || '') + (ab ? ' aberto' : ' fechado') + '"><span class="hint">' + rot + '</span>' +
+        (ab ? todos.map(n => '<button class="ac' + (marc.indexOf(normE(n)) >= 0 ? ' on' : '') + '" ' + attr + ' data-l="' + el + '" data-n="' + esc(normE(n)) + '">' + esc(n) + '</button>').join('')
+            : (marc.length ? marc.map(n => '<span class="ac on">' + esc(n) + '</span>').join('') : '<span class="hint vz">ninguém marcado</span>')) +
+        '<button class="ac abre" data-sab="' + esc(g.loja + '|' + chave) + '">' + (ab ? 'fechar ▴' : 'escolher ▾') + '</button></div>'; };
+    const seletor = (tipo, eq, rot) => grupoEq(tipo, eq, rot, 'data-seq="' + tipo + '"');
+    const seletorConf = (q, rot) => grupoEq('c' + q, nomesSep((S['conf' + q] || {})[g.loja]), rot, 'data-sconf="' + q + '"', 'conf');
     const quem = (x, tipo) => { const eq = tipo === 'p' ? eqP : eqU; if (eq.length < 2) return '<td class="hint">' + esc(eq.join(', ')) + '</td>'; const q = quemItem(g.loja, x.cod, tipo); return '<td class="quem">' + eq.map(n => '<button class="ac' + (q.indexOf(n) >= 0 ? ' on' : '') + '" data-sqi="' + tipo + '" data-l="' + esc(g.loja) + '" data-c="' + esc(x.cod) + '" data-n="' + esc(n) + '" title="' + esc(n) + (q.indexOf(n) >= 0 ? ' separou' : ' não separou') + ' este item">' + esc(n.split(' ')[0]) + '</button>').join('') + '</td>'; };
     h += '<h2>Loja ' + esc(g.loja) + ' <span class="hint">· ' + tituloLoja(g) + '</span> <button class="ac' + (nfL ? ' on' : '') + '" data-nfon="' + el + '" title="A NF desta loja deu problema no envio à SEFAZ: separar com a folha que leva o número da NF e a quantidade separada">NF com problema (SEFAZ)</button></h2>' +
       (nfL ? '<div class="nfbox"><label class="f">Nº da NF<input class="in" data-nfn="' + el + '" inputmode="numeric" value="' + esc(nfL.nf || '') + '" placeholder="número da nota"></label><span class="hint">' + (nfL.nf ? 'Digite a <b>quantidade separada</b> de cada item. A loja sai em Folhas e PDFs → <b>Folha de separação com NF</b>.' : 'Digite o número da NF para liberar a quantidade separada.') + '</span></div>' : '') +
@@ -151,14 +157,16 @@ function editarFora(id) {
 }
 /** Observação da loja: vai na folha de separação logo depois dos itens. */
 const OBS_ENV = [['frig', 'Frigorífico'], ['transf', 'Transferência']], OBS_TIPO = [['pal', 'Palete fechado'], ['cx', 'Caixa']];
+// Frigorífico / Transferência guardam 'pal', 'cx' ou 'pal,cx' (a loja pode ter palete fechado e caixa)
+const obsLista = v => s_(v).split(',').filter(Boolean), obsTem = (v, t) => obsLista(v).indexOf(t) >= 0;
 function obsLojaHtml(l) {
   const o = (S.obs || {})[l] || {}, el = esc(l);
-  return '<div class="obsl"><div class="obsr">' + OBS_ENV.map(e => '<span class="hint">' + e[1] + ':</span>' + OBS_TIPO.map(t => '<button class="ac' + (o[e[0]] === t[0] ? ' on' : '') + '" data-obe="' + e[0] + '" data-obt="' + t[0] + '" data-l="' + el + '">' + t[1] + '</button>').join('')).join('<span class="sp1"></span>') + '</div>' +
+  return '<div class="obsl"><div class="obsr">' + OBS_ENV.map(e => '<span class="hint">' + e[1] + ':</span>' + OBS_TIPO.map(t => '<button class="ac' + (obsTem(o[e[0]], t[0]) ? ' on' : '') + '" data-obe="' + e[0] + '" data-obt="' + t[0] + '" data-l="' + el + '">' + t[1] + '</button>').join('')).join('<span class="sp1"></span>') + '</div>' +
     '<textarea class="in" rows="2" data-obs="' + el + '" placeholder="Observação da loja ' + el + ' (sai na folha de separação, depois dos itens)">' + esc(o.txt || '') + '</textarea></div>';
 }
 function obsLojaTxt(l) {
   const o = (S.obs || {})[l] || {}, nome = (L, v) => (L.find(x => x[0] === v) || [])[1];
-  const env = OBS_ENV.filter(e => o[e[0]]).map(e => e[1] + ': ' + nome(OBS_TIPO, o[e[0]]).toLowerCase());
+  const env = OBS_ENV.filter(e => obsLista(o[e[0]]).length).map(e => e[1] + ': ' + obsLista(o[e[0]]).map(v => nome(OBS_TIPO, v).toLowerCase()).join(' e '));
   return (env.length ? [env.join(' · ')] : []).concat(s_(o.txt).trim() ? ['Observação: ' + s_(o.txt).trim()] : []);
 }
 $('v-separacao').addEventListener('change', e => {
@@ -174,8 +182,9 @@ $('v-separacao').addEventListener('click', e => {
   const fe = e.target.closest('[data-fedit]'); if (fe) { editarFora(fe.dataset.fedit); return; }
   const ft = e.target.closest('[data-ftira]');
   if (ft) { const a = (S.fora || []).find(x => String(x.id) === ft.dataset.ftira); if (!a) return; janela('Tirar ' + a.prod + ' da loja ' + a.loja + '?', '<p>O item fora da pré sai da separação, das folhas e da Expedição.</p>', [['Tirar', 'dng', () => { S.fora = S.fora.filter(x => x !== a); mudou(); desenhar(); }], ['Cancelar', '', null]]); return; }
+  const sa = e.target.closest('[data-sab]'); if (sa) { sepAberto[sa.dataset.sab] = !sepAberto[sa.dataset.sab]; desenhar(); return; }
   const ob = e.target.closest('[data-obe]');
-  if (ob) { S.obs = S.obs || {}; const l = ob.dataset.l, o = S.obs[l] = S.obs[l] || {}; o[ob.dataset.obe] = o[ob.dataset.obe] === ob.dataset.obt ? '' : ob.dataset.obt; if (!s_(o.txt).trim() && !o.frig && !o.transf) delete S.obs[l]; mudou(); desenhar(); return; }
+  if (ob) { S.obs = S.obs || {}; const l = ob.dataset.l, o = S.obs[l] = S.obs[l] || {}; const lv = obsLista(o[ob.dataset.obe]), ix = lv.indexOf(ob.dataset.obt); if (ix >= 0) lv.splice(ix, 1); else lv.push(ob.dataset.obt); o[ob.dataset.obe] = OBS_TIPO.map(x => x[0]).filter(x => lv.indexOf(x) >= 0).join(','); if (!s_(o.txt).trim() && !o.frig && !o.transf) delete S.obs[l]; mudou(); desenhar(); return; }
   const sc = e.target.closest('[data-sconf]');
   if (sc) { const campo = 'conf' + sc.dataset.sconf, l = sc.dataset.l; S[campo] = S[campo] || {}; const L = nomesSep(S[campo][l]), n = sc.dataset.n, k = L.indexOf(n); if (k >= 0) L.splice(k, 1); else L.push(n); if (L.length) S[campo][l] = L.join(', '); else delete S[campo][l]; mudou(); desenhar(); return; }
   const nb = e.target.closest('[data-nfon]');
