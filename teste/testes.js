@@ -182,7 +182,7 @@
   await caso('Pontos: pallets (contados ou pela amarração) para quem separou, desceu e conferiu; descontos do conferente do dia', () => {
     const d = '2026-11-12';
     expM().dias[d] = { L: { '1': { sep: 'KELVIN 5', pesos: 'JORGE 2', lotes: 2, cTot: 'RODOLFO', cPeso: 'THIAGO' }, '2': { sep: 'KELVIN 3, ADRIANO 3', cTot: 'RODOLFO' } }, pts: { pal: { '1': 9, '2': 4 }, pux: { ENZO: 6 }, aut: { '1': 1 } } };
-    M.contagem = M.contagem || {}; M.contagem[d] = { lojas: { '1': { pal: 6, quem: 'RODOLFO' } }, viagens: [], fech: [{ nome: 'WELLINGTON', reb: 4, cont: 2 }] };
+    M.contagem = M.contagem || {}; M.contagem[d] = { lojas: { '1': { pal: 6, quem: 'RODOLFO' } }, viagens: [], fech: [{ nome: 'WELLINGTON', reb: 4, cont: 2, pux: 5 }] };
     const div0 = M.div; M.div = [
       { id: 't1', loja: '1', turno: d, tipo: 'Peso', status: 'Resolvida — procedente', env: 100, rec: 84, un: 'kg', dRec: '2026-11-13', sep: 'JORGE' },
       { id: 't2', loja: '2', turno: d, tipo: 'Quantidade', status: 'Aberta', env: 10, rec: 9, un: 'un', dRec: '2026-11-13' }];
@@ -190,7 +190,7 @@
     M.div = div0; delete M.contagem[d];
     const th = p('THIAGO'), ro = p('RODOLFO'), ke = p('KELVIN'), en = p('ENZO'), we = p('WELLINGTON'), jo = p('JORGE');
     // loja 1: 6 contados (não os 9 da amarração) · THIAGO perde −3 −2 (16 kg − 5 de tolerância = 11 → 2 passos de 5) −0,5 (1 autorizado) · JORGE perde −1 (separou)
-    return { ok: R.lojas.find(o => o.loja === '1').pal === 6 && R.lojas.find(o => o.loja === '2').pal === 4 && perto(ke.sepPal, 3 + 2) && perto(en.puxPal, 6) && we.reb === 4 && perto(ro.confPal, 10) && perto(th.confLotes, 2) && th.dAceita === 3 && th.dGrav === 2 && perto(th.dAut, 0.5) && jo.dSep === 1 && ro.dAberta === 1 && perto(th.indice, 0) && perto(ro.indice, 100),
+    return { ok: R.lojas.find(o => o.loja === '1').pal === 6 && R.lojas.find(o => o.loja === '2').pal === 4 && perto(ke.sepPal, 3 + 2) && perto(en.puxPal, 6) && we.reb === 4 && we.puxPeso === 5 && perto(we.pontos, 0.2 * (4 + 2 + 5)) && perto(ro.confPal, 10) && perto(th.confLotes, 2) && th.dAceita === 3 && th.dGrav === 2 && perto(th.dAut, 0.5) && jo.dSep === 1 && ro.dAberta === 1 && perto(th.indice, 0) && perto(ro.indice, 100),
       det: R.L.map(x => x.nome + ' ' + x.pontos + (x.indice !== null ? ' (' + nf(x.indice, 0) + '%)' : '')).join(' · ') };
   });
   await caso('Memória de cálculo leva o fornecedor (o da loja, se ela tiver tara própria)', () => {

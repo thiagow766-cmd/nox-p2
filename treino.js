@@ -73,6 +73,7 @@ const TREINO = {
   contagem: [
     ['#ctDia', 'O dia da contagem.'],
     ['#v-contagem [data-g]', 'Digite quantos paletes saíram para cada loja. Enter e as setas andam entre os campos.', 'mexe'],
+    ['#ctAddF', 'Frigorífico, transferência e peso: para cada colaborador, quantos pallets rebateu do frigorífico, quantos contou (frigorífico e pallet de transferência) e quantos pallets de peso puxou. Vale 0,2 ponto por pallet.', 'mexe'],
     ['#ctCracha', 'Crachá do palete: uma folha A4 por palete, com o número da loja bem grande, para colar no palete.', 'mexe'],
     ['#ctPdf', 'A folha da contagem em PDF, igual à de papel.']
   ],
