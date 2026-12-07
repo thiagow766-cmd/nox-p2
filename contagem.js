@@ -31,7 +31,14 @@ TELAS.contagem = function () {
   let h = topo('Contagem de paletes', 'Quantos paletes saíram para cada loja, quem contou e conferiu a saída, e em qual caminhão de cada viagem. Fica guardada por dia.',
     '<div class="bar" style="margin:0"><label class="f">Dia do turno<input class="in" type="date" id="ctDia" value="' + esc(d) + '"></label>' +
     '<label class="f">Quem contou (todas)<select class="in" id="ctTodos">' + opt('') + '</select></label>' +
-    '<label class="f">&nbsp;<button class="bt pri" id="ctPdf">' + (typeof ICO !== 'undefined' ? ICO.pdf : '') + 'Folha da contagem (PDF)</button></label></div>');
+    '<label class="f">&nbsp;<button class="bt" id="ctPdf">' + (typeof ICO !== 'undefined' ? ICO.pdf : '') + 'Folha da contagem (PDF)</button></label></div>');
+  // crachá do palete: uma folha A4 por palete contado (Contagem de paletes)
+  const lojasPal = contLojas(d).filter(l => n_((c.lojas[l] || {}).pal) > 0);
+  h += '<div class="card pad" style="margin:0 0 14px"><div class="flds" style="align-items:flex-end"><b style="align-self:center">Crachá do palete</b>' +
+    '<label class="f">Conferido por<input class="in" id="ctConf" list="dlCtEq" style="width:190px" value="' + esc(c.confCracha || S.resp || RESP_PADRAO) + '"></label>' +
+    '<label class="f">Loja<select class="in" id="ctCrLoja"><option value="*">Todas com paletes (' + lojasPal.length + ')</option>' + lojasPal.map(l => '<option value="' + esc(l) + '">Loja ' + esc(l) + ' — ' + nf(n_(c.lojas[l].pal), 0) + ' palete(s)</option>').join('') + '</select></label>' +
+    '<label class="f">&nbsp;<button class="bt pri" id="ctCracha"' + (lojasPal.length ? '' : ' disabled title="Informe os paletes de cada loja na tabela abaixo"') + '>' + (typeof ICO !== 'undefined' ? ICO.pdf : '') + 'Crachás dos paletes (PDF)</button></label>' +
+    '<span class="hint" style="align-self:center">Uma folha A4 por palete: número da loja grande, data do turno, conferido por e assinatura.</span></div></div>';
   h += kpis([[T.lojas, 'lojas com paletes'], [nf(T.pal), 'paletes no total'], [T.semQuem, 'sem quem contou', T.semQuem > 0], [T.foraViagem.length, 'lojas fora das viagens', T.foraViagem.length > 0]]);
   h += '<div class="ctg"><div class="card"><div class="hd"><h3>Lojas</h3><span class="sub">Nº de paletes e quem contou / conferiu a saída</span></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Loja</th><th class="n">Paletes</th><th>Contou / conferiu a saída</th></tr></thead><tbody>' +
     contLojas(d).map((l, r) => { const o = c.lojas[l] || {}, el = esc(l); return '<tr><td><b>' + el + '</b></td><td class="n"><input class="in" inputmode="numeric" style="width:80px" data-ctp="' + el + '"' + cel('L', r, 0) + ' value="' + esc(vaz(o.pal) ? '' : o.pal) + '"></td><td><input class="in" list="dlCtEq" autocomplete="off" style="width:170px" data-ctq="' + el + '"' + cel('L', r, 1) + ' value="' + esc(o.quem || '') + '" placeholder="nome"></td></tr>'; }).join('') +
@@ -78,9 +85,36 @@ $('v-contagem').addEventListener('click', async e => {
     else if (b.dataset.ctaddc !== undefined) c.viagens[Number(b.dataset.ctaddc)].push({ cam: '', lojas: '' });
     else c.viagens.splice(Number(b.dataset.ctdelv), 1);
     salvar(); desenhar(); return; }
+  if (b.id === 'ctCracha') { const c = contDia(contData, true), nome = $('ctConf').value.trim() || S.resp || RESP_PADRAO, lj = $('ctCrLoja').value; c.confCracha = nome; salvar();
+    const ls = contLojas(contData).filter(l => n_((c.lojas[l] || {}).pal) > 0 && (lj === '*' || l === lj)); if (!ls.length) { aviso('Nenhuma loja com paletes contados.', 'bad'); return; }
+    const doc = crachasPdf(contData, ls, nome); if (doc) await baixarArquivo('CRACHAS_PALETES_' + (lj === '*' ? '' : 'LOJA_' + lj + '_') + contData.split('-').reverse().join('-') + '.pdf', doc.output('arraybuffer')); return; }
   if (b.id !== 'ctPdf') return;
   const doc = gerarPdf([folhaContagem(contData)], 'p'); if (doc) await baixarArquivo('CONTAGEM_DE_PALETES_' + contData.split('-').reverse().join('-') + '.pdf', doc.output('arraybuffer'));
 });
+/** Crachás dos paletes: uma página A4 por palete contado de cada loja. */
+function crachasPdf(d, lojas, nome) {
+  if (!window.jspdf) { aviso('Não consegui carregar o gerador de PDF.', 'bad'); return null; }
+  const c = contDia(d) || { lojas: {} }, doc = new jspdf.jsPDF({ unit: 'pt', format: 'a4' }), W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M0 = 40;
+  const dia = typeof dataLonga === 'function' ? dataLonga(d) : br(d), ent = br(isoD(new Date(new Date(d + 'T12:00:00').getTime() + 864e5))); let pg = 0;
+  lojas.forEach(l => { const n = Math.max(1, Math.round(n_((c.lojas[l] || {}).pal)));
+    for (let k = 1; k <= n; k++) {
+      if (pg++) doc.addPage();
+      doc.setTextColor(17); doc.setDrawColor(17);
+      if (typeof LOGO_PNG !== 'undefined' && LOGO_PNG) doc.addImage(LOGO_PNG, 'PNG', M0, 30, 40, 40);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.text('NOX P2', M0 + 50, 48); doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.text('EXPEDIÇÃO NOTURNA · CDP', M0 + 50, 63);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(22); doc.text('Palete ' + k + ' de ' + n, W - M0, 58, { align: 'right' });
+      doc.setLineWidth(2); doc.line(M0, 84, W - M0, 84);
+      doc.setFontSize(34); doc.text('LOJA', W / 2, 190, { align: 'center' });
+      const tam = String(l).length <= 2 ? 330 : String(l).length === 3 ? 240 : 180; doc.setFontSize(tam); doc.text(String(l), W / 2, 190 + tam * 0.78, { align: 'center' });
+      const y0 = 590; doc.setLineWidth(1); doc.line(M0, y0 - 30, W - M0, y0 - 30);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(20); doc.text('Turno de ' + dia, W / 2, y0, { align: 'center' });
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(13); doc.text('Entrega ' + ent, W / 2, y0 + 22, { align: 'center' });
+      doc.setFontSize(15); doc.text('Conferido por:', M0, y0 + 85); doc.setFont('helvetica', 'bold'); doc.setFontSize(22); doc.text(nome, M0 + 112, y0 + 85);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(15); doc.text('Assinatura:', M0, y0 + 160); doc.setLineWidth(1); doc.line(M0 + 95, y0 + 162, W - M0, y0 + 162);
+      doc.setFontSize(8); doc.setTextColor(110); doc.text('NOX P2 · gerado em ' + new Date().toLocaleString('pt-BR') + ' · loja ' + l + ' · palete ' + k + '/' + n, W / 2, H - 22, { align: 'center' });
+    } });
+  return doc;
+}
 /** Folha da contagem (igual à de papel: lojas com o espaço da contagem e as viagens com os caminhões). */
 function folhaContagem(d) {
   const c = contDia(d) || { lojas: {}, viagens: Array.from({ length: CONT_VIAGENS }, () => Array.from({ length: CONT_CAMINHOES }, () => ({ cam: '', lojas: '' }))) }, T = contTotais(d);
