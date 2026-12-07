@@ -240,6 +240,13 @@
   await caso('Treinamento: toda tela com permissão tem passos e só quem mexe aprende a mexer', () => { const semPasso = AC_FUN.filter(f => f[0] !== 'pontos' && !TREINO[f[0]]).map(f => f[0]);
     const vê = (TREINO.peso || []).filter(p => p[2] === 'mexe').length; return { ok: !semPasso.length && vê > 0, det: semPasso.length ? 'sem passos: ' + semPasso.join(', ') : 'todas as ' + (AC_FUN.length - 1) + ' telas têm passos' }; });
 
+  await caso('Treinamento: subir de "só vê" para "vê e mexe" deixa a tela pendente só com os passos de lançar', () => { const sg = SEG.on, su = SEG.user;
+    try { SEG.on = true; SEG.user = { nome: 'T', papel: 'turno', cargo: 'separacao', ajuste: { peso: 1 }, trein: { _ok: 1, peso: 1 } };
+      const a = [trFeita(SEG.user.trein, 'peso'), trSoLanc(SEG.user.trein, 'peso')]; SEG.user.ajuste.peso = 2;
+      const b = [trFeita(SEG.user.trein, 'peso'), trSoLanc(SEG.user.trein, 'peso'), /lançar/.test(trPassos('peso', true)[0][1]), trPassos('peso', true).some(p => p[2] === 'ver' || p[0] === '#pesoLoja')];
+      const ob = a.concat(b), esp = [true, false, false, true, true, false]; return { ok: JSON.stringify(ob) === JSON.stringify(esp), det: 'esperado ' + JSON.stringify(esp) + ' · obtido ' + JSON.stringify(ob) }; }
+    finally { SEG.on = sg; SEG.user = su; } });
+
   /* ---------- Relatório e armazenamento ---------- */
   await caso('Relatório: o PDF colorido do dia é gerado', () => { const per = { id: '2026-11-02', nome: 'Segunda-feira, 02/11/2026', datas: ['2026-11-02'] }; const doc = relatorioPdf('dia', per, null); return { ok: !!doc && doc.getNumberOfPages() >= 1, det: doc ? doc.getNumberOfPages() + ' página(s)' : 'sem PDF' }; });
   await caso('Segurança: os testes usam bancos separados e não fazem backup', () => ({ ok: DB_DADOS === 'noxp2-dados-testes' && BK_DB === 'noxp2-backup-testes' && !bkEstado.pasta, det: DB_DADOS + ' · ' + BK_DB }));
