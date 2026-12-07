@@ -1,16 +1,41 @@
-/* NOX P2 — turnos guardados por inteiro (pedido do Thiago, 06/12/2026).
-   Antes de o turno ser apagado (Novo dia, Usar pedido de exemplo, abrir outro turno), o app guarda uma cópia COMPLETA dele
-   (pedidos, triagem, separação, pesagem, observações, quem fez…) no navegador — criptografada se o login estiver ligado.
-   Fica no Histórico de dias. Só sai de lá com autorização: senha do administrador (com login) ou digitando DESCARTAR.
-   O "Baixar backup" (Cadastros → Backup) leva junto todos os turnos guardados. */
+/* NOX P2 — turnos guardados por inteiro (pedidos do Thiago, 06 e 07/12/2026).
+   Antes de o turno ser apagado (Novo dia, Usar pedido de exemplo, restaurar backup, abrir outro turno), o app guarda uma cópia
+   COMPLETA dele (pedidos, triagem, separação, pesagem, observações, quem fez…) no navegador — criptografada se o login estiver ligado.
+   Guardado SEPARADO POR MÊS (chave "turnos-AAAA-MM" no IndexedDB + índice "turnosIdx"): o Histórico abre só o mês escolhido,
+   então o app continua rápido mesmo com anos de turnos. Só sai com autorização: senha do administrador (com login) ou DESCARTAR.
+   O "Baixar backup" pergunta quais meses de turnos levar. */
 'use strict';
-let _turnosCache = null;
-async function turnosLer() {
-  if (_turnosCache) return _turnosCache;
-  let v = null; try { v = (await idbLer(['turnos'])).turnos || null; v = typeof segAbrir === 'function' ? await segAbrir(v) : v; } catch (e) { console.warn('Turnos guardados:', e); }
-  _turnosCache = Array.isArray(v) ? v : []; return _turnosCache;
+const _tMes = {}; let _tIdx = null, _tMesSel = null;
+const ymTurno = x => (s_(x && x.turno).slice(0, 7) || 'sem-data');
+const nomeMesCurto = ym => ym === 'sem-data' ? 'Sem data' : (typeof nomeMes === 'function' ? nomeMes(ym) : ym);
+/** Índice { 'AAAA-MM': quantidade }. Na primeira vez leva os turnos do formato antigo (uma chave só) para os meses. */
+async function turnosIndice() {
+  if (_tIdx) return _tIdx;
+  const r = await idbLer(['turnosIdx', 'turnos']); _tIdx = r.turnosIdx || {};
+  if (r.turnos) {   // migração do formato de 06/12 (tudo numa chave)
+    let L = null; try { L = typeof segAbrir === 'function' ? await segAbrir(r.turnos) : r.turnos; } catch (e) { L = null; }
+    if (Array.isArray(L) && L.length) await turnosJuntar(L);
+    if (Array.isArray(L)) await idbGravar({ turnos: null });
+  }
+  return _tIdx;
 }
-async function turnosGravar(L) { _turnosCache = L; await idbGravar({ turnos: typeof segFechar === 'function' ? await segFechar(L) : L }); }
+async function turnosMeses() { const I = await turnosIndice(); return Object.keys(I).filter(k => I[k] > 0).sort().reverse(); }
+async function turnosLerMes(ym) {
+  if (_tMes[ym]) return _tMes[ym];
+  let v = null; try { v = (await idbLer(['turnos-' + ym]))['turnos-' + ym] || null; v = typeof segAbrir === 'function' ? await segAbrir(v) : v; } catch (e) { console.warn('Turnos de ' + ym + ':', e); }
+  return (_tMes[ym] = Array.isArray(v) ? v : []);
+}
+async function turnosGravarMes(ym, L) {
+  _tMes[ym] = L; const I = await turnosIndice(); if (L.length) I[ym] = L.length; else delete I[ym];
+  await idbGravar({ ['turnos-' + ym]: L.length ? (typeof segFechar === 'function' ? await segFechar(L) : L) : null, turnosIdx: I });
+}
+/** Todos os turnos guardados (todos os meses) — para backup e para cifrar/decifrar ao ligar/desligar o login. */
+async function turnosLer() { const out = []; for (const ym of await turnosMeses()) out.push(...await turnosLerMes(ym)); return out; }
+/** Regrava tudo (usado ao ligar/desligar o login e nos testes): agrupa por mês. */
+async function turnosGravar(L) {
+  const g = {}; (L || []).forEach(x => { (g[ymTurno(x)] = g[ymTurno(x)] || []).push(x); });
+  for (const ym of new Set((await turnosMeses()).concat(Object.keys(g)))) await turnosGravarMes(ym, g[ym] || []);
+}
 const turnoTemDados = s => !!(s && ((s.recs && s.recs.length) || (s.fora && s.fora.length)));
 /** Guarda a cópia completa do turno que está na tela (antes de ele ser trocado). */
 function guardarTurno(motivo) {
@@ -18,11 +43,16 @@ function guardarTurno(motivo) {
   const snap = JSON.parse(JSON.stringify(S));
   const e = { id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), turno: snap.turno, em: new Date().toISOString(), por: quemAgora(), motivo: motivo || '',
     linhas: snap.recs.length, produtos: new Set(snap.recs.map(r => r.cod)).size, lojas: new Set(snap.recs.filter(r => n_(r.qPed) > 0).map(r => r.dest)).size, S: snap };
-  _gravando = _gravando.then(async () => { const L = await turnosLer(); L.push(e); await turnosGravar(L); }).catch(er => { console.error(er); aviso('Não consegui guardar o turno completo: ' + er.message, 'bad'); });
+  _gravando = _gravando.then(async () => { const ym = ymTurno(e), L = await turnosLerMes(ym); L.push(e); await turnosGravarMes(ym, L); }).catch(er => { console.error(er); aviso('Não consegui guardar o turno completo: ' + er.message, 'bad'); });
   return _gravando.then(() => true);
 }
-/** Junta turnos vindos de um backup (sem repetir). */
-async function turnosJuntar(lista) { if (!Array.isArray(lista) || !lista.length) return 0; const L = await turnosLer(), tem = new Set(L.map(x => x.id)); let n = 0; lista.forEach(x => { if (x && x.id && !tem.has(x.id)) { L.push(x); n++; } }); if (n) await turnosGravar(L); return n; }
+/** Junta turnos vindos de um backup (sem repetir), cada um no seu mês. */
+async function turnosJuntar(lista) {
+  if (!Array.isArray(lista) || !lista.length) return 0; const g = {}; let n = 0;
+  lista.forEach(x => { if (x && x.id) (g[ymTurno(x)] = g[ymTurno(x)] || []).push(x); });
+  for (const ym of Object.keys(g)) { const L = await turnosLerMes(ym), tem = new Set(L.map(x => x.id)); let k = 0; g[ym].forEach(x => { if (!tem.has(x.id)) { L.push(x); k++; } }); if (k) { n += k; await turnosGravarMes(ym, L); } }
+  return n;
+}
 /** Autorização para descartar: senha do administrador (login ligado) ou digitar DESCARTAR. */
 function autorizarDescarte(oque) {
   return new Promise((ok, falha) => {
@@ -37,21 +67,34 @@ function autorizarDescarte(oque) {
     setTimeout(() => $('adS') && $('adS').focus(), 30);
   });
 }
+/** Escolher quais meses de turnos vão no backup (padrão: os 2 mais recentes). Resolve com a lista de turnos. */
+async function escolherMesesBackup() {
+  const ms = await turnosMeses(), I = await turnosIndice(); if (!ms.length) return [];
+  return new Promise(ok => {
+    janela('Turnos guardados no backup', '<p>Marque os meses de turnos guardados por inteiro que vão junto neste backup. Os cadastros e o turno aberto vão sempre.</p><div class="perms">' +
+      ms.map((ym, k) => '<label class="perm"><input type="checkbox" data-bkm="' + ym + '"' + (k < 2 ? ' checked' : '') + '> ' + esc(nomeMesCurto(ym)) + ' <span class="hint">(' + I[ym] + ' turno' + (I[ym] > 1 ? 's' : '') + ')</span></label>').join('') + '</div>',
+      [['Baixar backup', 'pri', () => { const sel = [...document.querySelectorAll('#mbox [data-bkm]')].filter(c => c.checked).map(c => c.dataset.bkm);
+        (async () => { const out = []; for (const ym of sel) out.push(...await turnosLerMes(ym)); ok(out); })(); }], ['Sem turnos', '', () => ok([])]]);
+  });
+}
 /* ---------- no Histórico de dias ---------- */
 async function desenharTurnosGuardados() {
   const box = $('hsTurnos'); if (!box) return;
-  const L = (await turnosLer()).slice().sort((a, b) => (b.turno || '').localeCompare(a.turno || '') || b.em.localeCompare(a.em));
-  box.innerHTML = '<div class="card" style="margin-bottom:16px"><div class="hd"><h3>Turnos guardados por inteiro</h3><span class="sub">cópia completa de cada turno (pedidos, triagem, separação, pesagem, observações e quem fez) · só sai com autorização</span></div>' +
+  const ms = await turnosMeses(), I = await turnosIndice(); if (!_tMesSel || ms.indexOf(_tMesSel) < 0) _tMesSel = ms[0] || null;
+  const L = _tMesSel ? (await turnosLerMes(_tMesSel)).slice().sort((a, b) => (b.turno || '').localeCompare(a.turno || '') || b.em.localeCompare(a.em)) : [];
+  box.innerHTML = '<div class="card" style="margin-bottom:16px"><div class="hd"><h3>Turnos guardados por inteiro</h3><span class="sub">cópia completa de cada turno (pedidos, triagem, separação, pesagem, observações e quem fez) · separados por mês · só saem com autorização</span>' +
+    (ms.length ? '<div class="r"><select class="in" id="hsMes">' + ms.map(ym => '<option value="' + ym + '"' + (ym === _tMesSel ? ' selected' : '') + '>' + esc(nomeMesCurto(ym)) + ' (' + I[ym] + ')</option>').join('') + '</select></div>' : '') + '</div>' +
     (L.length ? '<div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Turno</th><th>Guardado em</th><th>Por</th><th>Quando</th><th class="n">Linhas</th><th class="n">Produtos</th><th class="n">Lojas</th><th></th></tr></thead><tbody>' +
-      L.map(x => '<tr><td><b>' + esc(br(x.turno)) + '</b></td><td>' + esc(new Date(x.em).toLocaleString('pt-BR')) + '</td><td>' + esc(x.por || '') + '</td><td>' + esc(x.motivo || '') + '</td><td class="n">' + x.linhas + '</td><td class="n">' + x.produtos + '</td><td class="n">' + x.lojas + '</td><td><button class="ac" data-tab="' + esc(x.id) + '">Abrir</button> <button class="ac" data-tdx="' + esc(x.id) + '">Descartar</button></td></tr>').join('') + '</tbody></table></div>'
+      L.map(x => '<tr><td><b>' + esc(br(x.turno)) + '</b></td><td>' + esc(new Date(x.em).toLocaleString('pt-BR')) + '</td><td>' + esc(x.por || '') + '</td><td>' + esc(x.motivo || '') + '</td><td class="n">' + x.linhas + '</td><td class="n">' + x.produtos + '</td><td class="n">' + x.lojas + '</td><td><button class="ac" data-tabre="' + esc(x.id) + '">Abrir</button> <button class="ac" data-tdx="' + esc(x.id) + '">Descartar</button></td></tr>').join('') + '</tbody></table></div>'
       : '<div class="bd hint">Nenhum turno guardado ainda. O próximo "Novo dia" guarda o turno inteiro aqui.</div>') + '</div>';
 }
+document.addEventListener('change', e => { if (e.target && e.target.id === 'hsMes') { _tMesSel = e.target.value; desenharTurnosGuardados(); } });
 document.addEventListener('click', async e => {
-  const a = e.target.closest && e.target.closest('#hsTurnos [data-tab]'), d = e.target.closest && e.target.closest('#hsTurnos [data-tdx]'); if (!a && !d) return;
-  const L = await turnosLer(), x = L.find(t => t.id === (a ? a.dataset.tab : d.dataset.tdx)); if (!x) return;
+  const a = e.target.closest && e.target.closest('#hsTurnos [data-tabre]'), d = e.target.closest && e.target.closest('#hsTurnos [data-tdx]'); if (!a && !d || !_tMesSel) return;
+  const ym = _tMesSel, L = await turnosLerMes(ym), x = L.find(t => t.id === (a ? a.dataset.tabre : d.dataset.tdx)); if (!x) return;
   if (a) { janela('Abrir o turno de ' + br(x.turno) + '?', '<p>O turno de ' + br(x.turno) + ' volta para a tela (Triagem, Separação, Pesagem…).' + (turnoTemDados(S) ? ' O turno que está aberto agora (' + esc(br(S.turno)) + ') é guardado antes, aqui no Histórico.' : '') + '</p>',
       [['Abrir', 'pri', async () => { await guardarTurno('antes de abrir o turno de ' + br(x.turno)); S = JSON.parse(JSON.stringify(x.S)); ['peso', 'emp', 'fs', 'dec'].forEach(k => { if (!S[k]) S[k] = {}; }); S.turnoFixo = true; mudou(); location.hash = '#triagem'; aviso('Turno de ' + br(x.turno) + ' aberto.'); }], ['Cancelar', '', null]]); return; }
   autorizarDescarte('o turno de ' + br(x.turno) + ' (guardado em ' + new Date(x.em).toLocaleString('pt-BR') + ')').then(async () => {
-    await turnosGravar(L.filter(t => t !== x)); if (typeof segLog === 'function' && SEG.on) { segLog('descartou o turno guardado de ' + br(x.turno)); salvarJa(); }
+    await turnosGravarMes(ym, L.filter(t => t !== x)); if (typeof segLog === 'function' && SEG.on) { segLog('descartou o turno guardado de ' + br(x.turno)); salvarJa(); }
     desenharTurnosGuardados(); aviso('Turno de ' + br(x.turno) + ' descartado.'); }).catch(() => {});
 });

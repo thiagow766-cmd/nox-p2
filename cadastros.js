@@ -60,7 +60,7 @@ $('v-cadastros').addEventListener('click', e => {
     if (!conf.length) { carregarArquivoAmarr(true); return; }
     janela('Carregar amarração do arquivo', '<p>' + conf.length + ' produto(s) já têm valor diferente (cadastro → arquivo):</p><ul>' + conf.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul>',
       [['Usar o valor do arquivo', 'pri', () => carregarArquivoAmarr(true)], ['Manter o cadastro (arquivo só preenche o vazio)', '', () => carregarArquivoAmarr(false)], ['Cancelar', '', null]]); return; }
-  if (t.id === 'bkBaixar') { (typeof turnosLer === 'function' ? turnosLer() : Promise.resolve([])).then(T => typeof segEnvelope === 'function' ? segEnvelope(S, M, T) : JSON.stringify({ app: 'NOX P2', versao: 1, em: new Date().toISOString(), dia: S, cad: M, turnos: T })).then(txt => baixarArquivo('NOX-P2_backup_' + isoHoje() + '.json', txt)); return; }
+  if (t.id === 'bkBaixar') { (typeof escolherMesesBackup === 'function' ? escolherMesesBackup() : Promise.resolve([])).then(T => typeof segEnvelope === 'function' ? segEnvelope(S, M, T) : JSON.stringify({ app: 'NOX P2', versao: 1, em: new Date().toISOString(), dia: S, cad: M, turnos: T })).then(txt => baixarArquivo('NOX-P2_backup_' + isoHoje() + '.json', txt)); return; }
   if (t.id === 'cadZerar') { janela('Zerar cadastros?', '<p>Apaga banco de tara, paletização, memória de produtos, médias e histórico deste navegador. Não tem volta (a não ser por um backup).</p>', [['Zerar', 'dng', async () => { if (typeof copiaAntes === 'function') await copiaAntes('zerar cadastros'); const r = M.resp; M = cadNovo(); M.resp = r; mudou(); desenhar(); aviso('Cadastros zerados.'); }], ['Cancelar', '', null]]); return; }
 });
 $('v-cadastros').addEventListener('change', async e => {

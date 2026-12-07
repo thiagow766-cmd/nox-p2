@@ -202,12 +202,21 @@
     return { ok: f('3') === 'Frijob' && f('4') === 'Minerva' && !!F && F.rows[0].c[3] === 'Minerva', det: 'loja 3: ' + f('3') + ' · loja 4: ' + f('4') };
   });
   await caso('Turno guardado por inteiro antes de trocar; volta igual; descarte tira da lista', async () => {
-    _turnosCache = null; await turnosGravar([]);
+    await turnosGravar([]);
     S = diaNovo(); S.turno = '2026-12-09'; S.turnoFixo = true; importarRecs([{ pre: '980001', orig: '5', dest: '7', cod: '111', gtin: '111', prod: 'PRODUTO GUARDADO', qPed: 12 }]); dec('111').tipo = 'unidade'; S.obs = { '7': { txt: 'teste guardado' } };
     await guardarTurno('teste'); const L = await turnosLer(), x = L.find(t => t.turno === '2026-12-09');
     const igual1 = x && x.S.recs.length === 1 && x.S.obs['7'].txt === 'teste guardado' && x.S.dec['111'].tipo === 'unidade' && x.linhas === 1;
     await turnosGravar(L.filter(t => t !== x)); const depois = (await turnosLer()).length;
     return { ok: igual1 && depois === 0, det: x ? 'guardado: ' + x.linhas + ' linha(s), observação "' + x.S.obs['7'].txt + '" · depois do descarte: ' + depois : 'não guardou' };
+  });
+  await caso('Turnos guardados separados por mês; o formato antigo (tudo numa chave) é levado para os meses', async () => {
+    await turnosGravar([]);
+    const t = (id, turno) => ({ id, turno, em: '2026-12-07T10:00:00Z', por: 'Teste', motivo: 'teste', linhas: 1, produtos: 1, lojas: 1, S: { turno, recs: [{ cod: '1' }] } });
+    await idbGravar({ turnos: [t('a1', '2026-11-28'), t('a2', '2026-12-01'), t('a3', '2026-12-02')], turnosIdx: null });
+    for (const k of Object.keys(_tMes)) delete _tMes[k]; _tIdx = null;   // simula abrir o app de novo
+    const ms = await turnosMeses(), nov = (await turnosLerMes('2026-11')).length, dez = (await turnosLerMes('2026-12')).length, velho = (await idbLer(['turnos'])).turnos;
+    await turnosGravar([]);
+    return { ok: ms.join() === '2026-12,2026-11' && nov === 1 && dez === 2 && !velho, det: 'meses ' + ms.join(' · ') + ' · nov ' + nov + ' · dez ' + dez + ' · chave antiga apagada: ' + !velho };
   });
   await caso('Ligação: loja fora da lista entra na Expedição em ordem e o que não foi separado fica registrado com quem tirou', () => {
     S = diaNovo(); S.turno = '2026-11-30'; S.turnoFixo = true; S.resp = 'Thiago';
