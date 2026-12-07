@@ -1,0 +1,200 @@
+/* NOX P2 — treinamento estilo jogo (pedido do Thiago, 07/12/2026).
+   - Login novo: janela de boas-vindas com as "missões" = as telas que a pessoa pode usar (pelo cargo e permissões).
+   - Na primeira vez que abre cada tela, o app escurece tudo e destaca uma parte de cada vez, com a explicação
+     (Próximo / Voltar / Pular; Enter e setas também). Só explica o que a pessoa pode fazer: quem "só vê" não aprende a mexer.
+   - Missão concluída conta no progresso; o botão "?" no alto repete a explicação da tela aberta a qualquer hora.
+   - O progresso fica guardado na pessoa (com login) ou neste PC (sem login). */
+'use strict';
+// passos de cada tela: [onde destacar (o primeiro que estiver na tela), texto, 'mexe' = só para quem pode mexer]
+const TREINO = {
+  painel: [
+    ['#v-painel .kpis', 'Os números do turno: pré-transferências, lojas, produtos, caixas a descer, pallets e alertas. Em vermelho é o que precisa de atenção.'],
+    ['#v-painel .steps', 'Os passos do dia, em ordem. Verde = feito; o destacado é o próximo. Clique num passo para ir direto para a tela dele.'],
+    ['#v-painel .grid2', 'Resumo por grupo e os alertas do turno (produto sem cadastro, peso fora da média…). Resolva os alertas antes de imprimir as folhas.']
+  ],
+  triagem: [
+    ['#turno', 'A data do turno. A entrega (dia seguinte) e o responsável ficam do lado.', 'mexe'],
+    ['label[for=arq]', 'Comece por aqui: importe os PDFs do Bluesoft (ou de atacado). O app lê lojas, produtos e quantidades sozinho.', 'mexe'],
+    ['#tabs', 'Filtros da lista: todos, por tipo, os que estão com pendência… O número mostra quantos tem em cada um.'],
+    ['#busca', 'Procure um produto pelo nome, código ou código de barras.'],
+    ['#v-triagem .lista,#v-triagem .tw,#v-triagem table', 'Cada produto do pedido. Classifique como Unitário, Peso ou Não separar e confira a amarração (caixas por camada × camadas).', 'mexe'],
+    ['#novodia', 'No começo do próximo turno: “Novo dia”. O turno de hoje fica guardado inteiro no Histórico de dias.', 'mexe']
+  ],
+  atacado: [
+    ['#v-atacado .tw,#v-atacado table,#v-atacado .card', 'Os pedidos por caixa com as lojas já definidas. Confira as caixas de cada loja, corrija o que vier errado e escolha o que separar.']
+  ],
+  empilhador: [
+    ['#v-empilhador .tw,#v-empilhador table', 'Para o empilhador: quantas caixas descer de cada produto e como montar os pallets (cheios e o que sobra).']
+  ],
+  separacao: [
+    ['#sepLoja', 'Escolha a loja para ver os itens dela.'],
+    ['#v-separacao .tw,#v-separacao table', 'Anote quem separou cada loja. Se um item não foi separado, toque em “Não separou”: ele sai da loja em todas as telas e dá para voltar.', 'mexe'],
+    ['#v-separacao .tw,#v-separacao table', 'Aqui você confere quem separou cada loja e o que ficou sem separar.', 'ver']
+  ],
+  peso: [
+    ['#pesoLoja', 'Escolha a loja (ou todas).'],
+    ['#v-peso .tw,#v-peso table', 'Digite o peso bruto, as caixas e a tara do palete. O líquido sai sozinho. Enter e as setas ↑ ↓ ← → andam entre os campos, igual planilha.', 'mexe'],
+    ['#v-peso .tw,#v-peso table', 'Dica: nos campos de kg dá para fazer conta, por exemplo 512,4+498 — o app soma para você.', 'mexe']
+  ],
+  memoria: [
+    ['#v-memoria .card,#v-memoria .tw', 'A memória de cálculo de cada loja (pedido, peso líquido por lote e legenda) e o resumo para emitir a nota.']
+  ],
+  pallets: [
+    ['#plist', 'Escolha o produto para ver a montagem do pallet.'],
+    ['#stage', 'O pallet em 3D. Arraste para girar e use a rodinha do mouse para aproximar.']
+  ],
+  folhas: [
+    ['#fTipo', 'Escolha a folha: separação, balança, tara, empilhador, resumo do dia, pesagem…'],
+    ['#fOri', 'Deitada ou em pé.'],
+    ['#v-folhas .bar', 'Veja a prévia e baixe o PDF para imprimir.']
+  ],
+  expedicao: [
+    ['#v-expedicao .tabs', 'As abas da expedição.'],
+    ['#expDs', 'Escolha o dia.'],
+    ['#v-expedicao .tw,#v-expedicao table', 'O lançamento do dia por loja: quem separou, caixas, peso e pallets. Boa parte vem sozinha do turno; confira e complete.', 'mexe'],
+    ['#v-expedicao .tw,#v-expedicao table', 'O que foi expedido no dia, loja por loja.', 'ver']
+  ],
+  exppainel: [
+    ['#v-exppainel .kpis,#v-exppainel .card', 'Os números da expedição do mês: caixas, kg, pallets e a comparação com o mês anterior.']
+  ],
+  cpedidos: [
+    ['#v-cpedidos .tabs', 'Escolha como ver: por loja, por produto, por turno.'],
+    ['#v-cpedidos .tw,#v-cpedidos table', 'Pedido × enviado: o que a loja pediu e o que foi de verdade.']
+  ],
+  divergencias: [
+    ['#v-divergencias .tabs', 'As abas: lista, lançamento e resumo.'],
+    ['#v-divergencias .tw,#v-divergencias table,#v-divergencias .card', 'As reclamações das lojas por NF e produto. Lance a divergência com loja, NF e produto; o app calcula se passou da tolerância.', 'mexe'],
+    ['#v-divergencias .tw,#v-divergencias table,#v-divergencias .card', 'As reclamações das lojas por NF e produto.', 'ver']
+  ],
+  relatorios: [
+    ['#rlSel', 'Escolha o período: dia, semana ou mês.'],
+    ['#v-relatorios .bar', 'Baixe o relatório em PDF para mandar à gerência.']
+  ],
+  contagem: [
+    ['#ctDia', 'O dia da contagem.'],
+    ['#v-contagem [data-g]', 'Digite quantos paletes saíram para cada loja. Enter e as setas andam entre os campos.', 'mexe'],
+    ['#ctCracha', 'Crachá do palete: uma folha A4 por palete, com o número da loja bem grande, para colar no palete.', 'mexe'],
+    ['#ctPdf', 'A folha da contagem em PDF, igual à de papel.']
+  ],
+  rendimento: [
+    ['#rdTipo', 'Escolha a peça (traseiro, dianteiro, porco…).'],
+    ['#v-rendimento .tw,#v-rendimento table', 'Digite os pesos dos cortes: o app calcula rendimento, custo e margem. “Lançar na Expedição” soma os cortes nos pesos do dia.', 'mexe']
+  ],
+  inventario: [
+    ['#ivData', 'O dia do inventário.'],
+    ['#v-inventario .tw,#v-inventario table', 'Uma linha por pallet: código, fornecedor, peso bruto, caixas e tara. As colunas cinza são automáticas.', 'mexe']
+  ],
+  cadastros: [
+    ['#v-cadastros .tabs', 'Banco de tara, paletização e memória de produtos. A Triagem usa estes cadastros todo dia.'],
+    ['#cadBusca', 'Procure o produto.'],
+    ['#v-cadastros .tw,#v-cadastros table', 'Corrija a tara da caixa, as peças e a amarração. Vale para os próximos turnos.', 'mexe']
+  ],
+  medias: [
+    ['#v-medias .tw,#v-medias table', 'As médias de caixa de cada produto: líquida (quantas caixas descer) e caixa cheia (alerta de 10% na pesagem).']
+  ],
+  historico: [
+    ['#hsMes', 'Escolha o mês.'],
+    ['#v-historico .tw,#v-historico table,#v-historico .card', 'Os turnos guardados e o resumo de cada dia.']
+  ],
+  seguranca: [
+    ['#suMinha', 'Troque a sua senha quando quiser. Não conte a sua senha para ninguém.']
+  ]
+};
+const TR = { on: false, v: null, passos: [], k: 0 };
+function trProg() {
+  if (typeof SEG !== 'undefined' && SEG.on && SEG.user) return (SEG.user.trein = SEG.user.trein || {});
+  if (!M) return {}; return (M.trein = M.trein || {});
+}
+/** Telas que entram como missão para quem está usando. */
+function trMissoes() { return AC_FUN.filter(f => f[0] !== 'pontos' && acNivel(f[0]) >= 1 && TREINO[f[0]]).map(f => f[0]); }
+const trNome = v => v === 'seguranca' ? 'Segurança e login' : (acFun(v) || [v, v])[1];
+function trVisivel(sel) { if (!sel) return null; for (const el of document.querySelectorAll(sel)) { const r = el.getBoundingClientRect(); if (r.width > 4 && r.height > 4 && el.offsetParent !== null) return el; } return null; }
+/** Monta os passos da tela conforme o que a pessoa pode fazer nela. */
+function trPassos(v) {
+  const niv = acNivel(v), f = acFun(v), P = [['#nav a[data-v="' + v + '"]', '<b>' + esc(trNome(v)) + '</b> — ' + esc(f ? f[4] : 'Aqui você troca a sua senha.') + ' Fica aqui no menu.']];
+  (TREINO[v] || []).forEach(p => { if (p[2] === 'mexe' && niv < 2) return; if (p[2] === 'ver' && niv !== 1) return; P.push(p); });
+  if (niv === 1 && f && f[3] === 2) P.push(['.acSoVer', 'Nesta tela você <b>só vê</b>: pode olhar, filtrar e imprimir. Os campos ficam travados. Para mudar algo, fale com o administrador.']);
+  P.push(['#trAjuda', 'Esqueceu? Clique no <b>?</b> a qualquer hora para ver esta explicação de novo.']);
+  return P.filter((p, k, a) => k === 0 || k === a.length - 1 || trVisivel(p[0]) || p[0] === '.acSoVer');
+}
+function trAbrir(v) {
+  trFechar(); TR.v = v; TR.passos = trPassos(v); TR.k = 0; TR.on = true;
+  const ov = document.createElement('div'); ov.id = 'trOv'; ov.innerHTML = '<div class="trHole" id="trHole"></div><div class="trBox" id="trBox" role="dialog" aria-live="polite"></div>'; document.body.appendChild(ov);
+  ov.addEventListener('click', e => { const b = e.target.closest('[data-tr]'); if (!b) return; const a = b.dataset.tr; if (a === 'prox') trIr(1); else if (a === 'volta') trIr(-1); else if (a === 'pular') trPular(); });
+  window.addEventListener('resize', trDesenhar);
+  trDesenhar();
+}
+function trIr(d) { const k = TR.k + d; if (k < 0) return; if (k >= TR.passos.length) { trConcluir(); return; } TR.k = k; trDesenhar(); }
+function trDesenhar() {
+  if (!TR.on) return; const p = TR.passos[TR.k], el = trVisivel(p[0]), hole = $('trHole'), box = $('trBox'), M_ = trMissoes(), nM = M_.indexOf(TR.v), feitas = M_.filter(x => trProg()[x]).length;
+  box.innerHTML = '<div class="trTop"><span class="trMis">' + (nM >= 0 ? 'Missão ' + (nM + 1) + ' de ' + M_.length + ' · ' : '') + esc(trNome(TR.v)) + '</span><span class="trXp">' + feitas + '/' + M_.length + ' ★</span></div>' +
+    '<div class="trTxt">' + p[1] + '</div><div class="trDots">' + TR.passos.map((x, k) => '<i class="' + (k < TR.k ? 'ok' : k === TR.k ? 'on' : '') + '"></i>').join('') + '</div>' +
+    '<div class="trBt"><button class="bt sm" data-tr="pular">Pular</button><span class="sp"></span>' + (TR.k ? '<button class="bt sm" data-tr="volta">Voltar</button>' : '') + '<button class="bt sm pri" data-tr="prox">' + (TR.k === TR.passos.length - 1 ? 'Concluir missão ✓' : 'Próximo ›') + '</button></div>';
+  if (el) { el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+  const r = el ? el.getBoundingClientRect() : null, pad = 6, W = innerWidth, H = innerHeight;
+  if (r) { const rr = { x: Math.max(4, r.left - pad), y: Math.max(4, r.top - pad), w: Math.min(r.width + pad * 2, W - 8), h: Math.min(r.height + pad * 2, H - 8) };
+    Object.assign(hole.style, { display: 'block', left: rr.x + 'px', top: rr.y + 'px', width: rr.w + 'px', height: rr.h + 'px' }); $('trOv').classList.remove('trSem');
+    const bw = Math.min(380, W - 24), bh = box.offsetHeight || 170; let x = rr.x, y = rr.y + rr.h + 12;
+    if (y + bh > H - 8) y = rr.y - bh - 12; if (y < 8) { y = Math.min(H - bh - 8, rr.y + 12); x = rr.x + rr.w + 12; if (x + bw > W - 8) x = Math.max(8, rr.x - bw - 12); }
+    x = Math.max(8, Math.min(x, W - bw - 8)); Object.assign(box.style, { left: x + 'px', top: Math.max(8, y) + 'px', width: bw + 'px', transform: '' });
+  } else { hole.style.display = 'none'; $('trOv').classList.add('trSem'); Object.assign(box.style, { left: '50%', top: '40%', width: Math.min(420, W - 24) + 'px', transform: 'translate(-50%,-50%)' }); }
+  const b = box.querySelector('[data-tr="prox"]'); if (b) b.focus({ preventScroll: true });
+}
+function trFechar() { TR.on = false; const o = $('trOv'); if (o) o.remove(); window.removeEventListener('resize', trDesenhar); }
+function trSalvar() { if (typeof salvarJa === 'function' && S && M) salvarJa(); }
+function trConcluir() {
+  const v = TR.v, P = trProg(), novo = !P[v]; P[v] = 1; trFechar(); trSalvar();
+  const M_ = trMissoes(), feitas = M_.filter(x => P[x]).length;
+  if (novo && feitas === M_.length && M_.length) { trTrofeu(); return; }
+  aviso((novo ? '★ Missão concluída: ' : 'Revisto: ') + trNome(v) + ' · ' + feitas + ' de ' + M_.length + (feitas < M_.length ? '. Abra outra tela do menu para a próxima missão.' : '.'));
+}
+function trPular() { trFechar(); const P = trProg(); P._pulou = 1; trSalvar(); aviso('Treinamento pausado. Clique no ? no alto quando quiser ver a explicação de uma tela.'); }
+function trTrofeu() {
+  janela('Treinamento completo! 🏆', '<div class="trFim"><div class="trTrof">🏆</div><p>Você passou por todas as ' + trMissoes().length + ' telas que pode usar no NOX P2.</p><p class="hint">Qualquer dúvida, o botão <b>?</b> no alto mostra a explicação da tela de novo.</p></div>', [['Bora trabalhar', 'pri', null]]);
+}
+/** Lista de missões (boas-vindas e botão "Meu treinamento"). */
+function trPainel(boasVindas) {
+  const P = trProg(), M_ = trMissoes(), feitas = M_.filter(x => P[x]).length, nome = typeof SEG !== 'undefined' && SEG.on && SEG.user ? SEG.user.nome : '';
+  const cargo = typeof SEG !== 'undefined' && SEG.on && SEG.user ? (SEG.user.papel === 'admin' ? 'Administrador' : acNomeCargo(acUsuario(SEG.user).cargo)) : '';
+  const prox = M_.find(x => !P[x]);
+  janela(boasVindas ? 'Bem-vindo(a) ao NOX P2' + (nome ? ', ' + nome.split(' ')[0] : '') + '!' : 'Meu treinamento',
+    (boasVindas ? '<p>Vamos aprender a usar o app <b>do jeito de um jogo</b>: cada tela que você pode usar é uma <b>missão</b>. Em cada uma, o app destaca uma parte por vez e explica para que serve.</p>' : '') +
+    (cargo ? '<p class="hint">Cargo: <b>' + esc(cargo) + '</b> · ' + M_.length + ' telas liberadas para você.</p>' : '') +
+    '<div class="trBarra"><i style="width:' + (M_.length ? Math.round(feitas / M_.length * 100) : 0) + '%"></i></div><p class="hint">' + feitas + ' de ' + M_.length + ' missões concluídas</p>' +
+    '<div class="trLista">' + M_.map((v, k) => { const niv = acNivel(v); return '<button class="trMi' + (P[v] ? ' ok' : '') + '" data-trm="' + v + '"><span class="trN">' + (P[v] ? '★' : k + 1) + '</span><span><b>' + esc(trNome(v)) + '</b><br><small>' + (niv === 2 ? 'vê e mexe' : 'só vê') + '</small></span></button>'; }).join('') + '</div>',
+    [[prox ? (feitas ? 'Continuar: ' + trNome(prox) : 'Começar o treinamento') : 'Fechar', 'pri', () => { if (prox) trComecar(prox); }], ['Agora não', '', () => { P._ok = 1; trSalvar(); }]]);
+  $('mbox').querySelectorAll('[data-trm]').forEach(b => b.addEventListener('click', () => { fecharJanela(); trComecar(b.dataset.trm); }));
+}
+function trComecar(v) {
+  const P = trProg(); P._ok = 1; delete P._pulou; trSalvar();
+  if (telaAtual === v) { setTimeout(() => trAbrir(v), 120); return; }
+  TR.pendente = v; location.hash = '#' + v;
+}
+/** Chamado ao abrir uma tela: começa a missão sozinho na primeira vez (para quem entrou com login novo). */
+function treinoAoAbrir(v) {
+  if (TR.pendente === v) { TR.pendente = null; setTimeout(() => trAbrir(v), 250); return; }
+  if (TR.on) { if (TR.v !== v) trFechar(); return; }
+  if (!trAuto()) return; const P = trProg();
+  if (P._ok && !P._pulou && !P[v] && trMissoes().indexOf(v) >= 0) setTimeout(() => { if (telaAtual === v && !TR.on && $('modal').hidden) trAbrir(v); }, 450);
+}
+/** Treinamento automático: só para quem entra com login e não é o administrador. */
+const trAuto = () => typeof SEG !== 'undefined' && SEG.on && SEG.user && SEG.user.papel !== 'admin' && !SEG.travado;
+/** Depois de entrar: login novo ganha as boas-vindas. */
+function treinoChecar() {
+  if (!trAuto() || TR.on) return; const P = trProg();
+  if (!P._ok && !P._pulou) { if ($('modal').hidden) trPainel(true); return; }
+  treinoAoAbrir(telaAtual);
+}
+// teclado durante a missão: Enter/→ próximo, ← volta, Esc pula
+window.addEventListener('keydown', e => {
+  if (!TR.on) return; const k = e.key;
+  if (k === 'Enter' || k === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); trIr(1); }
+  else if (k === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); trIr(-1); }
+  else if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); trPular(); }
+  else if (k === 'Tab') { e.preventDefault(); }
+}, true);
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('#trAjuda'); if (!b) return;
+  if (!TREINO[telaAtual] || acNivel(telaAtual) < 1) { trPainel(false); return; }
+  janela('Ajuda — ' + trNome(telaAtual), '<p>Quer ver a explicação desta tela passo a passo?</p>', [['Explicar esta tela', 'pri', () => { setTimeout(() => trAbrir(telaAtual), 60); }], ['Meu treinamento', '', () => { setTimeout(() => trPainel(false), 60); return true; }], ['Fechar', '', null]]);
+});

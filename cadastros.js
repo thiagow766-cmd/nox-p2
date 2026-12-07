@@ -6,7 +6,8 @@ function filtroCad(txt) { return !cadBusca || txt.toLowerCase().includes(cadBusc
 function cIn(attr, v, w) { return '<input class="in" ' + attr + ' value="' + esc(vaz(v) ? '' : String(v).replace(/^(-?\d+)\.(\d+)$/, '$1,$2')) + '" style="width:' + (w || 80) + 'px">'; }
 TELAS.cadastros = function () {
   let h = topo('Cadastros', 'Ficam guardados de um dia para o outro. A Triagem usa: o que você digitou hoje → Paletização → Memória de produtos. A tara vem do Banco de tara.');
-  h += '<div class="tabs">' + CADABAS.map(a => '<button data-ca="' + a[0] + '" class="' + (cadAba === a[0] ? 'on' : '') + '">' + a[1] + '</button>').join('') + (cadAba !== 'backup' ? '<input class="in" id="cadBusca" type="search" placeholder="Buscar" value="' + esc(cadBusca) + '">' : '') + '</div>';
+  if (cadAba === 'backup' && typeof segAdmin === 'function' && !segAdmin()) cadAba = 'banco';
+  h += '<div class="tabs">' + CADABAS.filter(a => a[0] !== 'backup' || typeof segAdmin !== 'function' || segAdmin()).map(a => '<button data-ca="' + a[0] + '" class="' + (cadAba === a[0] ? 'on' : '') + '">' + a[1] + '</button>').join('') + (cadAba !== 'backup' ? '<input class="in" id="cadBusca" type="search" placeholder="Buscar" value="' + esc(cadBusca) + '">' : '') + '</div>';
   if (cadAba === 'banco') {
     const rows = []; Object.keys(M.banco).sort((a, b) => a.localeCompare(b, 'pt', { numeric: true })).forEach(c => M.banco[c].forEach((b, k) => { if (filtroCad(c + ' ' + b.prod + ' ' + b.forn)) rows.push([c, k, b]); }));
     h += '<div class="bar"><button class="bt" id="bNovo">Adicionar tara</button><span class="hint">' + rows.length + ' linhas · uma por produto + fornecedor. A Triagem sugere a mais recente.</span></div><div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th>Fornecedor</th><th>Tara cx (kg)</th><th>Peças/cx</th><th>Tara emb (g/pç)</th><th>Atualizado</th><th>Cx/camada</th><th>Camadas</th><th>Kg médio/cx</th><th></th></tr></thead><tbody>' +

@@ -228,6 +228,18 @@
     return { ok: L[L.length - 1] === '987' && L.indexOf('987') > L.indexOf('1') && igual(ns, ['1:333:Thiago', '987:111:Thiago']).ok, det: 'última loja ' + L[L.length - 1] + ' · ' + ns.join(' | ') };
   });
 
+  /* ---------- Cargos e permissões ---------- */
+  await caso('Permissões: cada cargo recebe o padrão; ajuste da pessoa vale só para ela', () => { const c0 = M.cargos; M.cargos = {};
+    const ana = { nome: 'ANA', papel: 'turno', cargo: 'separacao', ajuste: { relatorios: 1 } }, bia = { nome: 'BIA', papel: 'turno', cargo: 'separacao' }, adm = { papel: 'admin' };
+    const ob = [acNivelDe(ana, 'peso'), acNivelDe(ana, 'triagem'), acNivelDe(ana, 'relatorios'), acNivelDe(bia, 'relatorios'), acNivelDe(bia, 'rendimento'), acNivelDe(adm, 'rendimento'), acNivelDe(ana, 'painel')];
+    M.cargos = { separacao: { peso: 0 } }; ob.push(acNivelDe(bia, 'peso')); M.cargos = c0;
+    const esp = [2, 1, 1, 0, 0, 2, 1, 0]; return { ok: JSON.stringify(ob) === JSON.stringify(esp), det: 'esperado ' + JSON.stringify(esp) + ' · obtido ' + JSON.stringify(ob) }; });
+  await caso('Permissões: usuário antigo vira Encarregado e mantém o que estava liberado; nível nunca passa do máximo da tela', () => {
+    const v = { nome: 'VELHO', papel: 'turno', perm: ['rendimento', 'pontos'] }, ob = [acNivelDe(v, 'rendimento'), acNivelDe(v, 'pontos'), acNivelDe(v, 'exppainel'), acNivelDe(v, 'peso'), v.cargo, acNivelDe({ papel: 'turno', cargo: 'conferente', ajuste: { painel: 2 } }, 'painel')];
+    const esp = [2, 1, 1, 2, 'encarregado', 1]; return { ok: JSON.stringify(ob) === JSON.stringify(esp), det: 'esperado ' + JSON.stringify(esp) + ' · obtido ' + JSON.stringify(ob) }; });
+  await caso('Treinamento: toda tela com permissão tem passos e só quem mexe aprende a mexer', () => { const semPasso = AC_FUN.filter(f => f[0] !== 'pontos' && !TREINO[f[0]]).map(f => f[0]);
+    const vê = (TREINO.peso || []).filter(p => p[2] === 'mexe').length; return { ok: !semPasso.length && vê > 0, det: semPasso.length ? 'sem passos: ' + semPasso.join(', ') : 'todas as ' + (AC_FUN.length - 1) + ' telas têm passos' }; });
+
   /* ---------- Relatório e armazenamento ---------- */
   await caso('Relatório: o PDF colorido do dia é gerado', () => { const per = { id: '2026-11-02', nome: 'Segunda-feira, 02/11/2026', datas: ['2026-11-02'] }; const doc = relatorioPdf('dia', per, null); return { ok: !!doc && doc.getNumberOfPages() >= 1, det: doc ? doc.getNumberOfPages() + ' página(s)' : 'sem PDF' }; });
   await caso('Segurança: os testes usam bancos separados e não fazem backup', () => ({ ok: DB_DADOS === 'noxp2-dados-testes' && BK_DB === 'noxp2-backup-testes' && !bkEstado.pasta, det: DB_DADOS + ' · ' + BK_DB }));

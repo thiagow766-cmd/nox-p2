@@ -5,18 +5,20 @@ let telaAtual = 'painel';
 const VIEWS = ['painel', 'triagem', 'atacado', 'empilhador', 'separacao', 'peso', 'memoria', 'pallets', 'folhas', 'cpedidos', 'expedicao', 'exppainel', 'divergencias', 'relatorios', 'inventario', 'contagem', 'rendimento', 'cadastros', 'seguranca', 'medias', 'historico'];
 function rota() {
   let v = (location.hash || '#painel').slice(1); if (VIEWS.indexOf(v) < 0) v = 'painel';
-  if (typeof segPode === 'function' && !segPode(v)) { aviso('Esta tela é só do administrador.', 'bad'); v = 'painel'; if (location.hash !== '#painel') { history.replaceState(null, '', '#painel'); } }
+  if (typeof segPode === 'function' && !segPode(v)) { const p = typeof acPrimeira === 'function' ? acPrimeira() : 'painel'; if (v !== 'painel' || p !== 'painel') aviso('Você não tem permissão para esta tela.', 'bad'); v = p; if (location.hash !== '#' + v) { history.replaceState(null, '', '#' + v); } }
   telaAtual = v;
   const na = document.querySelector('#nav a[data-v="' + v + '"]'), gp = na ? (function (a) { let p = a.previousElementSibling; while (p && p.tagName !== 'H4') p = p.previousElementSibling; return p ? p.textContent : ''; })(na) : '';
   $('crumb').innerHTML = esc(gp) + ' / <b>' + esc(na ? na.textContent.replace(/\s*\d+\s*$/, '').trim() : '') + '</b>';
   VIEWS.forEach(k => { $('v-' + k).hidden = k !== v; });
   document.querySelectorAll('#nav a[data-v]').forEach(a => a.classList.toggle('on', a.dataset.v === v));
   desenhar();
+  if (typeof treinoAoAbrir === 'function') treinoAoAbrir(v);
 }
 function desenhar() {
   if (!S || !M) return;   // ainda carregando os dados
   const foco = chaveFoco(document.activeElement), sel = foco && document.activeElement.selectionStart != null ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
   try { if (TELAS[telaAtual]) TELAS[telaAtual](); } catch (e) { console.error(e); aviso('Erro ao desenhar a tela: ' + e.message, 'bad'); }
+  if (typeof acTravarTela === 'function') acTravarTela(telaAtual);   // "só vê": trava o que muda dados
   contadores();
   // o cursor continua no mesmo campo depois de redesenhar (para andar com as setas e o Enter sem se perder)
   if (foco && (!document.activeElement || document.activeElement === document.body || !document.activeElement.isConnected)) { const n = document.querySelector(foco); if (n) { n.focus({ preventScroll: true }); try { if (sel && n.setSelectionRange) n.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
