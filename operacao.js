@@ -158,6 +158,8 @@ function editarFora(id) {
 /** Observação da loja: vai na folha de separação logo depois dos itens. */
 const OBS_ENV = [['frig', 'Frigorífico'], ['transf', 'Transferência']], OBS_TIPO = [['pal', 'Palete fechado'], ['cx', 'Caixa']];
 // Frigorífico / Transferência guardam 'pal', 'cx' ou 'pal,cx' (a loja pode ter palete fechado e caixa)
+// linhas que saem destacadas (maiores) na folha de separação
+const OBS_DESTAQUE = /^(Frigorífico|Transferência|Observação:)/;
 const obsLista = v => s_(v).split(',').filter(Boolean), obsTem = (v, t) => obsLista(v).indexOf(t) >= 0;
 function obsLojaHtml(l) {
   const o = (S.obs || {})[l] || {}, el = esc(l);

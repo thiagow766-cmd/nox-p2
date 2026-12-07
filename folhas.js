@@ -107,7 +107,14 @@ function blocoPdf(doc, b, y, s, PW, PH) {
     styles: { font: 'helvetica', fontSize: fonte, textColor: 20, lineColor: 20, lineWidth: 0.5, cellPadding: alto < 16 ? 2 : 4 * s, minCellHeight: alto, valign: 'middle', overflow: 'linebreak' }, headStyles: { fillColor: 225, textColor: 0, fontStyle: 'bold' },
     didParseCell: h => { if (h.section !== 'body') return; const r = b.rows[h.row.index]; if (!r) return; if (r.cls === 'pz') { h.cell.styles.fillColor = 242; h.cell.styles.textColor = 85; } else if (r.cls === 'sub') { h.cell.styles.fillColor = 215; h.cell.styles.fontStyle = 'bold'; } else if (r.cls === 'tot') { h.cell.styles.fillColor = 230; h.cell.styles.fontStyle = 'bold'; } } });
   y = doc.lastAutoTable.finalY + 8 * s;
-  (b.depois || []).forEach((t, j) => { quebra(12); doc.setFont('helvetica', j === 0 && b.depois.length > 1 ? 'bold' : 'normal'); doc.setFontSize(8.5 * Math.max(s, 0.8)); const ls = doc.splitTextToSize(t, PW - 64); doc.text(ls, 32, y + 8); y += 11 * Math.max(s, 0.75) * ls.length; });
+  (b.depois || []).forEach((t, j) => {
+    // avisos de Frigorífico / Transferência e a Observação da loja: maiores, em negrito e com fundo, para destacar na folha
+    if (OBS_DESTAQUE.test(t)) { const fs = 12.5 * Math.max(s, 0.85), lh = fs * 1.3; doc.setFont('helvetica', 'bold'); doc.setFontSize(fs);
+      const alt = x => lh * doc.splitTextToSize(x, PW - 76).length + 12, ls = doc.splitTextToSize(t, PW - 76), hh = lh * ls.length + 8;
+      if (j === 0 || !OBS_DESTAQUE.test(b.depois[j - 1])) { let tot = 0; for (let k = j; k < b.depois.length && OBS_DESTAQUE.test(b.depois[k]); k++) tot += alt(b.depois[k]); const pg0 = doc.internal.getNumberOfPages(); quebra(tot + 4);   // os avisos da loja ficam juntos na mesma página
+        if (doc.internal.getNumberOfPages() !== pg0 && b.loja) { doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(0); doc.text('Loja destino ' + b.loja + ' — continuação', 32, y + 10); y += 18; doc.setFontSize(fs); } }
+      y += 3; doc.setFillColor(232); doc.setDrawColor(60); doc.setLineWidth(0.8); doc.rect(30, y, PW - 60, hh, 'FD'); doc.setTextColor(0); doc.text(ls, 38, y + 4 + fs * 0.95, { lineHeightFactor: 1.3 }); y += hh + 4; doc.setDrawColor(0); return; }
+    quebra(12); doc.setFont('helvetica', j === 0 && b.depois.length > 1 ? 'bold' : 'normal'); doc.setFontSize(8.5 * Math.max(s, 0.8)); const ls = doc.splitTextToSize(t, PW - 64); doc.text(ls, 32, y + 8); y += 11 * Math.max(s, 0.75) * ls.length; });
   return y + 10 * s;
 }
 /** Altura que um grupo de blocos ocupa (medida numa folha comprida, sem quebra de página). */
@@ -163,7 +170,7 @@ TELAS.folhas = function () {
     '<div class="hd">' + (F.semMarca ? '' : svgLogo(true).replace('width="192" height="192"', 'width="42" height="42"')) + '<div><h2>' + esc(F.titulo) + '</h2><div>' + esc(F.sub || '') + '</div></div><div class="meta">' + (F.semMarca ? '' : '<b>NOX P2</b><br>') + 'Turno ' + turnoBR() + ' · Entrega ' + br(entrega()) + '<br>Responsável: ' + esc(S.resp) + '</div></div>' +
     blocos.map((b, k) => (b.pag && k > 0 ? '<hr style="border:0;border-top:2px dashed #999;margin:18px 0">' : '') + (b.grande ? '<h2 style="text-align:center;font:700 16px Space Grotesk,Arial">' + esc(b.grande) + '</h2>' : '') + (b.titulo ? '<h3>' + esc(b.titulo) + '</h3>' : '') + (b.antes || []).map(t => '<p>' + esc(t) + '</p>').join('') +
       '<table><thead><tr>' + b.cols.map(c => '<th>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' + b.rows.map(r => '<tr class="' + (r.cls || '') + '">' + (r.cls === 'sub' ? '<td colspan="' + b.cols.length + '">' + esc(r.c[0]) + '</td>' : r.c.map((v, j) => '<td' + (b.num.indexOf(j) >= 0 ? ' class="n"' : '') + (b.alto ? ' style="height:' + b.alto + 'px"' : '') + '>' + esc(v).replace(/\n/g, '<br>') + '</td>').join('')) + '</tr>').join('') + '</tbody></table>' +
-      (b.depois || []).map(t => '<p style="margin:2px 0">' + esc(t) + '</p>').join('')).join('') + '<div class="ft"><span>' + (F.semMarca ? 'Prévia da folha' : 'NOX P2 · prévia da folha') + '</span><span>Assinatura: ______________________</span></div>';
+      (b.depois || []).map(t => OBS_DESTAQUE.test(t) ? '<p style="margin:6px 0;padding:5px 8px;border:1px solid #3c3c3c;background:#e8e8e8;font-weight:700;font-size:15px">' + esc(t) + '</p>' : '<p style="margin:2px 0">' + esc(t) + '</p>').join('')).join('') + '<div class="ft"><span>' + (F.semMarca ? 'Prévia da folha' : 'NOX P2 · prévia da folha') + '</span><span>Assinatura: ______________________</span></div>';
   escalaFolha();
 };
 let _prevTok = 0, _prevW = 0;
