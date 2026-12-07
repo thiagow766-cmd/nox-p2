@@ -35,7 +35,7 @@ TELAS.contagem = function () {
   // crachá do palete: uma folha A4 por palete contado (Contagem de paletes)
   const lojasPal = contLojas(d).filter(l => n_((c.lojas[l] || {}).pal) > 0);
   h += '<div class="card pad" style="margin:0 0 14px"><div class="flds" style="align-items:flex-end"><b style="align-self:center">Crachá do palete</b>' +
-    '<label class="f">Conferido por<input class="in" id="ctConf" list="dlCtEq" style="width:190px" value="' + esc(c.confCracha || S.resp || RESP_PADRAO) + '"></label>' +
+    '<label class="f">Conferido por<input class="in" id="ctConf" list="dlCtEq" style="width:190px" value="' + esc(c.confCracha || 'P2') + '"></label>' +
     '<label class="f">Loja<select class="in" id="ctCrLoja"><option value="*">Todas com paletes (' + lojasPal.length + ')</option>' + lojasPal.map(l => '<option value="' + esc(l) + '">Loja ' + esc(l) + ' — ' + nf(n_(c.lojas[l].pal), 0) + ' palete(s)</option>').join('') + '</select></label>' +
     '<label class="f">&nbsp;<button class="bt pri" id="ctCracha"' + (lojasPal.length ? '' : ' disabled title="Informe os paletes de cada loja na tabela abaixo"') + '>' + (typeof ICO !== 'undefined' ? ICO.pdf : '') + 'Crachás dos paletes (PDF)</button></label>' +
     '<span class="hint" style="align-self:center">Uma folha A4 por palete: número da loja grande, data do turno, conferido por e assinatura.</span></div></div>';
@@ -85,7 +85,7 @@ $('v-contagem').addEventListener('click', async e => {
     else if (b.dataset.ctaddc !== undefined) c.viagens[Number(b.dataset.ctaddc)].push({ cam: '', lojas: '' });
     else c.viagens.splice(Number(b.dataset.ctdelv), 1);
     salvar(); desenhar(); return; }
-  if (b.id === 'ctCracha') { const c = contDia(contData, true), nome = $('ctConf').value.trim() || S.resp || RESP_PADRAO, lj = $('ctCrLoja').value; c.confCracha = nome; salvar();
+  if (b.id === 'ctCracha') { const c = contDia(contData, true), nome = $('ctConf').value.trim() || 'P2', lj = $('ctCrLoja').value; c.confCracha = nome; salvar();
     const ls = contLojas(contData).filter(l => n_((c.lojas[l] || {}).pal) > 0 && (lj === '*' || l === lj)); if (!ls.length) { aviso('Nenhuma loja com paletes contados.', 'bad'); return; }
     const doc = crachasPdf(contData, ls, nome); if (doc) await baixarArquivo('CRACHAS_PALETES_' + (lj === '*' ? '' : 'LOJA_' + lj + '_') + contData.split('-').reverse().join('-') + '.pdf', doc.output('arraybuffer')); return; }
   if (b.id !== 'ctPdf') return;
@@ -100,8 +100,7 @@ function crachasPdf(d, lojas, nome) {
     for (let k = 1; k <= n; k++) {
       if (pg++) doc.addPage();
       doc.setTextColor(17); doc.setDrawColor(17);
-      if (typeof LOGO_PNG !== 'undefined' && LOGO_PNG) doc.addImage(LOGO_PNG, 'PNG', M0, 30, 40, 40);
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.text('NOX P2', M0 + 50, 48); doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.text('EXPEDIÇÃO NOTURNA · CDP', M0 + 50, 63);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(30); doc.text('P2', M0, 62);   // crachá de identificação: só "P2" (sem logo e sem nome — pedido do Thiago)
       doc.setFont('helvetica', 'bold'); doc.setFontSize(22); doc.text('Palete ' + k + ' de ' + n, W - M0, 58, { align: 'right' });
       doc.setLineWidth(2); doc.line(M0, 84, W - M0, 84);
       doc.setFontSize(34); doc.text('LOJA', W / 2, 190, { align: 'center' });
@@ -111,7 +110,7 @@ function crachasPdf(d, lojas, nome) {
       doc.setFont('helvetica', 'normal'); doc.setFontSize(13); doc.text('Entrega ' + ent, W / 2, y0 + 22, { align: 'center' });
       doc.setFontSize(15); doc.text('Conferido por:', M0, y0 + 85); doc.setFont('helvetica', 'bold'); doc.setFontSize(22); doc.text(nome, M0 + 112, y0 + 85);
       doc.setFont('helvetica', 'normal'); doc.setFontSize(15); doc.text('Assinatura:', M0, y0 + 160); doc.setLineWidth(1); doc.line(M0 + 95, y0 + 162, W - M0, y0 + 162);
-      doc.setFontSize(8); doc.setTextColor(110); doc.text('NOX P2 · gerado em ' + new Date().toLocaleString('pt-BR') + ' · loja ' + l + ' · palete ' + k + '/' + n, W / 2, H - 22, { align: 'center' });
+      doc.setFontSize(8); doc.setTextColor(110); doc.text('P2 · gerado em ' + new Date().toLocaleString('pt-BR') + ' · loja ' + l + ' · palete ' + k + '/' + n, W / 2, H - 22, { align: 'center' });
     } });
   return doc;
 }
