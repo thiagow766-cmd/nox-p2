@@ -1,8 +1,8 @@
-/* NOX P2 — treinamento estilo jogo (pedido do Thiago, 07/12/2026).
-   - Login novo: janela de boas-vindas com as "missões" = as telas que a pessoa pode usar (pelo cargo e permissões).
+/* NOX P2 — treinamento guiado (pedido do Thiago, 07/12/2026; linguagem profissional, sem cara de jogo).
+   - Login novo: janela de boas-vindas com as etapas = as telas que a pessoa pode usar (pelo cargo e permissões).
    - Na primeira vez que abre cada tela, o app escurece tudo e destaca uma parte de cada vez, com a explicação
      (Próximo / Voltar / Pular; Enter e setas também). Só explica o que a pessoa pode fazer: quem "só vê" não aprende a mexer.
-   - Missão concluída conta no progresso; o botão "?" no alto repete a explicação da tela aberta a qualquer hora.
+   - Tela concluída conta no progresso; o botão "?" no alto repete a explicação da tela aberta a qualquer hora.
    - O progresso fica guardado na pessoa (com login) ou neste PC (sem login). */
 'use strict';
 // passos de cada tela: [onde destacar (o primeiro que estiver na tela), texto, 'mexe' = só para quem pode mexer]
@@ -105,7 +105,7 @@ function trProg() {
   if (typeof SEG !== 'undefined' && SEG.on && SEG.user) return (SEG.user.trein = SEG.user.trein || {});
   if (!M) return {}; return (M.trein = M.trein || {});
 }
-/** Telas que entram como missão para quem está usando. */
+/** Telas que entram no treinamento de quem está usando. */
 function trMissoes() { return AC_FUN.filter(f => f[0] !== 'pontos' && acNivel(f[0]) >= 1 && TREINO[f[0]]).map(f => f[0]); }
 const trNome = v => v === 'seguranca' ? 'Segurança e login' : (acFun(v) || [v, v])[1];
 function trVisivel(sel) { if (!sel) return null; for (const el of document.querySelectorAll(sel)) { const r = el.getBoundingClientRect(); if (r.width > 4 && r.height > 4 && el.offsetParent !== null) return el; } return null; }
@@ -113,8 +113,8 @@ function trVisivel(sel) { if (!sel) return null; for (const el of document.query
 function trPassos(v) {
   const niv = acNivel(v), f = acFun(v), P = [['#nav a[data-v="' + v + '"]', '<b>' + esc(trNome(v)) + '</b> — ' + esc(f ? f[4] : 'Aqui você troca a sua senha.') + ' Fica aqui no menu.']];
   (TREINO[v] || []).forEach(p => { if (p[2] === 'mexe' && niv < 2) return; if (p[2] === 'ver' && niv !== 1) return; P.push(p); });
-  if (niv === 1 && f && f[3] === 2) P.push(['.acSoVer', 'Nesta tela você <b>só vê</b>: pode olhar, filtrar e imprimir. Os campos ficam travados. Para mudar algo, fale com o administrador.']);
-  P.push(['#trAjuda', 'Esqueceu? Clique no <b>?</b> a qualquer hora para ver esta explicação de novo.']);
+  if (niv === 1 && f && f[3] === 2) P.push(['.acSoVer', 'Nesta tela o seu acesso é <b>somente consulta</b>: você pode olhar, filtrar e imprimir. Os campos ficam bloqueados. Para alterar algo, fale com o administrador.']);
+  P.push(['#trAjuda', 'Para rever esta explicação a qualquer momento, use o botão <b>?</b>.']);
   return P.filter((p, k, a) => k === 0 || k === a.length - 1 || trVisivel(p[0]) || p[0] === '.acSoVer');
 }
 function trAbrir(v) {
@@ -127,9 +127,9 @@ function trAbrir(v) {
 function trIr(d) { const k = TR.k + d; if (k < 0) return; if (k >= TR.passos.length) { trConcluir(); return; } TR.k = k; trDesenhar(); }
 function trDesenhar() {
   if (!TR.on) return; const p = TR.passos[TR.k], el = trVisivel(p[0]), hole = $('trHole'), box = $('trBox'), M_ = trMissoes(), nM = M_.indexOf(TR.v), feitas = M_.filter(x => trProg()[x]).length;
-  box.innerHTML = '<div class="trTop"><span class="trMis">' + (nM >= 0 ? 'Missão ' + (nM + 1) + ' de ' + M_.length + ' · ' : '') + esc(trNome(TR.v)) + '</span><span class="trXp">' + feitas + '/' + M_.length + ' ★</span></div>' +
+  box.innerHTML = '<div class="trTop"><span class="trMis">' + (nM >= 0 ? 'Etapa ' + (nM + 1) + ' de ' + M_.length + ' · ' : '') + esc(trNome(TR.v)) + '</span><span class="trXp">' + feitas + ' de ' + M_.length + ' concluídas</span></div>' +
     '<div class="trTxt">' + p[1] + '</div><div class="trDots">' + TR.passos.map((x, k) => '<i class="' + (k < TR.k ? 'ok' : k === TR.k ? 'on' : '') + '"></i>').join('') + '</div>' +
-    '<div class="trBt"><button class="bt sm" data-tr="pular">Pular</button><span class="sp"></span>' + (TR.k ? '<button class="bt sm" data-tr="volta">Voltar</button>' : '') + '<button class="bt sm pri" data-tr="prox">' + (TR.k === TR.passos.length - 1 ? 'Concluir missão ✓' : 'Próximo ›') + '</button></div>';
+    '<div class="trBt"><button class="bt sm" data-tr="pular">Pular</button><span class="sp"></span>' + (TR.k ? '<button class="bt sm" data-tr="volta">Voltar</button>' : '') + '<button class="bt sm pri" data-tr="prox">' + (TR.k === TR.passos.length - 1 ? 'Concluir' : 'Próximo') + '</button></div>';
   if (el) { el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
   const r = el ? el.getBoundingClientRect() : null, pad = 6, W = innerWidth, H = innerHeight;
   if (r) { const rr = { x: Math.max(4, r.left - pad), y: Math.max(4, r.top - pad), w: Math.min(r.width + pad * 2, W - 8), h: Math.min(r.height + pad * 2, H - 8) };
@@ -146,23 +146,25 @@ function trConcluir() {
   const v = TR.v, P = trProg(), novo = !P[v]; P[v] = 1; trFechar(); trSalvar();
   const M_ = trMissoes(), feitas = M_.filter(x => P[x]).length;
   if (novo && feitas === M_.length && M_.length) { trTrofeu(); return; }
-  aviso((novo ? '★ Missão concluída: ' : 'Revisto: ') + trNome(v) + ' · ' + feitas + ' de ' + M_.length + (feitas < M_.length ? '. Abra outra tela do menu para a próxima missão.' : '.'));
+  aviso((novo ? 'Treinamento concluído: ' : 'Revisto: ') + trNome(v) + ' (' + feitas + ' de ' + M_.length + ')' + (feitas < M_.length ? '. Abra outra tela do menu para continuar.' : '.'));
 }
-function trPular() { trFechar(); const P = trProg(); P._pulou = 1; trSalvar(); aviso('Treinamento pausado. Clique no ? no alto quando quiser ver a explicação de uma tela.'); }
+function trPular() { trFechar(); const P = trProg(); P._pulou = 1; trSalvar(); aviso('Treinamento pausado. Use o botão ? no alto para ver a explicação de uma tela quando quiser.'); }
 function trTrofeu() {
-  janela('Treinamento completo! 🏆', '<div class="trFim"><div class="trTrof">🏆</div><p>Você passou por todas as ' + trMissoes().length + ' telas que pode usar no NOX P2.</p><p class="hint">Qualquer dúvida, o botão <b>?</b> no alto mostra a explicação da tela de novo.</p></div>', [['Bora trabalhar', 'pri', null]]);
+  janela('Treinamento concluído', '<p>Você concluiu o treinamento das ' + trMissoes().length + ' telas liberadas para o seu cargo.</p><p class="hint">Para rever a explicação de qualquer tela, use o botão <b>?</b> no alto.</p>', [['Fechar', 'pri', null]]);
+  if (typeof acJanelaLivre === 'function') acJanelaLivre();
 }
-/** Lista de missões (boas-vindas e botão "Meu treinamento"). */
+/** Lista de etapas (boas-vindas e botão "Meu treinamento"). */
 function trPainel(boasVindas) {
   const P = trProg(), M_ = trMissoes(), feitas = M_.filter(x => P[x]).length, nome = typeof SEG !== 'undefined' && SEG.on && SEG.user ? SEG.user.nome : '';
   const cargo = typeof SEG !== 'undefined' && SEG.on && SEG.user ? (SEG.user.papel === 'admin' ? 'Administrador' : acNomeCargo(acUsuario(SEG.user).cargo)) : '';
   const prox = M_.find(x => !P[x]);
   janela(boasVindas ? 'Bem-vindo(a) ao NOX P2' + (nome ? ', ' + nome.split(' ')[0] : '') + '!' : 'Meu treinamento',
-    (boasVindas ? '<p>Vamos aprender a usar o app <b>do jeito de um jogo</b>: cada tela que você pode usar é uma <b>missão</b>. Em cada uma, o app destaca uma parte por vez e explica para que serve.</p>' : '') +
+    (boasVindas ? '<p>Este treinamento apresenta as telas liberadas para o seu cargo. Em cada tela, o sistema destaca as partes principais, uma de cada vez, e explica como usá-las. Leva poucos minutos.</p>' : '') +
     (cargo ? '<p class="hint">Cargo: <b>' + esc(cargo) + '</b> · ' + M_.length + ' telas liberadas para você.</p>' : '') +
-    '<div class="trBarra"><i style="width:' + (M_.length ? Math.round(feitas / M_.length * 100) : 0) + '%"></i></div><p class="hint">' + feitas + ' de ' + M_.length + ' missões concluídas</p>' +
-    '<div class="trLista">' + M_.map((v, k) => { const niv = acNivel(v); return '<button class="trMi' + (P[v] ? ' ok' : '') + '" data-trm="' + v + '"><span class="trN">' + (P[v] ? '★' : k + 1) + '</span><span><b>' + esc(trNome(v)) + '</b><br><small>' + (niv === 2 ? 'vê e mexe' : 'só vê') + '</small></span></button>'; }).join('') + '</div>',
-    [[prox ? (feitas ? 'Continuar: ' + trNome(prox) : 'Começar o treinamento') : 'Fechar', 'pri', () => { if (prox) trComecar(prox); }], ['Agora não', '', () => { P._ok = 1; trSalvar(); }]]);
+    '<div class="trBarra"><i style="width:' + (M_.length ? Math.round(feitas / M_.length * 100) : 0) + '%"></i></div><p class="hint">' + feitas + ' de ' + M_.length + ' telas concluídas</p>' +
+    '<div class="trLista">' + M_.map((v, k) => { const niv = acNivel(v); return '<button class="trMi' + (P[v] ? ' ok' : '') + '" data-trm="' + v + '"><span class="trN">' + (P[v] ? '✓' : k + 1) + '</span><span><b>' + esc(trNome(v)) + '</b><br><small>' + (niv === 2 ? 'consulta e lançamento' : 'somente consulta') + '</small></span></button>'; }).join('') + '</div>',
+    [[prox ? (feitas ? 'Continuar: ' + trNome(prox) : 'Começar o treinamento') : 'Fechar', 'pri', () => { if (prox) trComecar(prox); }], ['Mais tarde', '', () => { P._ok = 1; trSalvar(); }]]);
+  if (typeof acJanelaLivre === 'function') acJanelaLivre();
   $('mbox').querySelectorAll('[data-trm]').forEach(b => b.addEventListener('click', () => { fecharJanela(); trComecar(b.dataset.trm); }));
 }
 function trComecar(v) {
@@ -170,7 +172,7 @@ function trComecar(v) {
   if (telaAtual === v) { setTimeout(() => trAbrir(v), 120); return; }
   TR.pendente = v; location.hash = '#' + v;
 }
-/** Chamado ao abrir uma tela: começa a missão sozinho na primeira vez (para quem entrou com login novo). */
+/** Chamado ao abrir uma tela: começa o treinamento dela sozinho na primeira vez (para quem entrou com login novo). */
 function treinoAoAbrir(v) {
   if (TR.pendente === v) { TR.pendente = null; setTimeout(() => trAbrir(v), 250); return; }
   if (TR.on) { if (TR.v !== v) trFechar(); return; }
@@ -185,7 +187,7 @@ function treinoChecar() {
   if (!P._ok && !P._pulou) { if ($('modal').hidden) trPainel(true); return; }
   treinoAoAbrir(telaAtual);
 }
-// teclado durante a missão: Enter/→ próximo, ← volta, Esc pula
+// teclado durante o treinamento: Enter/→ próximo, ← volta, Esc pausa
 window.addEventListener('keydown', e => {
   if (!TR.on) return; const k = e.key;
   if (k === 'Enter' || k === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); trIr(1); }
@@ -197,4 +199,5 @@ document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('#trAjuda'); if (!b) return;
   if (!TREINO[telaAtual] || acNivel(telaAtual) < 1) { trPainel(false); return; }
   janela('Ajuda — ' + trNome(telaAtual), '<p>Quer ver a explicação desta tela passo a passo?</p>', [['Explicar esta tela', 'pri', () => { setTimeout(() => trAbrir(telaAtual), 60); }], ['Meu treinamento', '', () => { setTimeout(() => trPainel(false), 60); return true; }], ['Fechar', '', null]]);
+  if (typeof acJanelaLivre === 'function') acJanelaLivre();
 });

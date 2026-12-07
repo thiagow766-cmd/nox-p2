@@ -116,23 +116,101 @@ document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('#acPadrao'); if (!t || !segAdmin()) return;
   janela('Voltar ao padrão?', '<p>As permissões dos 4 cargos voltam a ser as que vieram com o app. Os ajustes feitos pessoa a pessoa continuam.</p>', [['Voltar ao padrão', 'dng', () => { M.cargos = {}; if (typeof segLog === 'function') segLog('voltou os cargos ao padrão'); salvarJa(); desenhar(); }], ['Cancelar', '', null]]);
 });
-/* ---------- "Só vê": trava o que muda dados na tela aberta ---------- */
+/* ---------- "Só vê": nada muda, de verdade (3 camadas) ----------
+   1) campos e botões que mudam dados ficam travados — na tela e nas janelas que ela abrir;
+   2) clique, digitação, colar e soltar arquivo são barrados antes de chegar ao app;
+   3) rede de segurança: o app tira uma foto dos dados ao abrir a tela; se algo mudar enquanto a pessoa só vê,
+      volta como estava e não guarda nada. */
 // campos que só mudam o que aparece (datas, filtros, buscas, escolha de loja ou de folha)
-const AC_LIVRES = '#ctDia,#ctTodos,#ctCrLoja,#cpT,#cpL,#cpS,#pxTurno,#pxDia,#dvTipo,#dvLoja,#dvMes,#dvPer,#expDs,#qkN,#qkK,#mesSel,#ppSel,#ivData,#pesoLoja,#sepLoja,#rlSel,#rdTipo,#ltLoja,#tlSel,#hsMes,#mSel,#fTipo,#fOri,input[type=search],[data-ver]';
-const AC_BT_LIVRE = /pdf|imprimir|excel|planilha|baixar a folha|ver |mostrar|esconder|tela cheia|modo tv|anterior|próxim|atualizar|abrir \/ fechar|fechar todos/i;
-function acBotaoLivre(b) { return !!(b.closest('.tabs') || b.closest('#plist') || b.closest('#modo3d') || b.closest('#temaSeg') || b.dataset.tab || b.dataset.ver != null || (b.innerHTML.indexOf('<svg') >= 0 && /pdf/i.test(b.textContent)) || AC_BT_LIVRE.test(b.textContent)); }
-function acTravarTela(v) {
-  const el = $('v-' + v); if (!el) return;
-  el.querySelectorAll('[data-acdis]').forEach(x => { x.disabled = false; x.removeAttribute('data-acdis'); });
-  el.querySelectorAll('label[data-acdis-l]').forEach(x => { x.style.pointerEvents = ''; x.style.opacity = ''; x.removeAttribute('data-acdis-l'); });
-  const so = acNivel(v) === 1 && v !== 'seguranca'; el.classList.toggle('soVer', so);
-  let fx = el.querySelector('.acSoVer'); if (fx && !so) fx.remove();
-  if (!so) return;
+const AC_LIVRES = '#ctDia,#ctCrLoja,#cpT,#cpL,#cpS,#cpB,#pxTurno,#pxDia,#dvTipo,#dvLoja,#dvMes,#dvPer,#dvQ,#expDs,#mesSel,#ppSel,#pesoLoja,#sepLoja,#rlSel,#hsMes,#mSel,#fTipo,#fOri,#fLoja,#busca,#cadBusca,input[type=search],[data-ver]';
+// botões que só mostram, filtram, navegam ou imprimem
+const AC_BT_LIVRE = /^\s*(pdf|imprimir|baixar a folha|baixar o pdf|modo tv|tela cheia|anterior|próxim|abrir \/ fechar todos|fechar|cancelar|copiar)/i;
+function acBotaoLivre(b) {
+  if (b.closest('.tabs') || b.closest('#plist') || b.closest('#modo3d') || b.closest('#temaSeg') || b.closest('#empModo') || b.closest('#ppK') || b.dataset.tab || b.dataset.ver != null) return true;
+  if (b.closest('#mbox')) return /^\s*(fechar|cancelar|copiar|imprimir|já guardei|ok)\s*$/i.test(b.textContent);   // nas janelas: só fechar/copiar/imprimir
+  const t = b.textContent.trim(); return /pdf|\.xlsx|planilha \(/i.test(t) || AC_BT_LIVRE.test(t) || ['ppTv', 'ppPdf', 'ppXls', 'ctPdf', 'ctCracha', 'baixar', 'baixarId', 'baixarDia', 'trAjuda'].indexOf(b.id) >= 0;
+}
+const acSoVerAgora = () => typeof SEG !== 'undefined' && SEG.on && SEG.user && SEG.user.papel !== 'admin' && acNivel(telaAtual) === 1 && telaAtual !== 'seguranca';
+/** Trava campos e botões dentro de um pedaço da tela (a tela aberta ou a janela). */
+function acTravarEm(el) {
   el.querySelectorAll('input,select,textarea').forEach(i => { if (!i.disabled && !i.matches(AC_LIVRES)) { i.disabled = true; i.setAttribute('data-acdis', ''); } });
   el.querySelectorAll('button').forEach(b => { if (!b.disabled && !acBotaoLivre(b)) { b.disabled = true; b.setAttribute('data-acdis', ''); } });
-  el.querySelectorAll('label.bt[for]').forEach(l => { l.style.pointerEvents = 'none'; l.style.opacity = '.45'; l.setAttribute('data-acdis-l', ''); });   // "Importar PDFs" etc.
-  const f = acFun(v); if (f && f[3] < 2) { if (fx) fx.remove(); return; }   // tela que já é só de ver (painel, folhas…): sem aviso
-  if (!fx) { fx = document.createElement('div'); fx.className = 'acSoVer'; fx.innerHTML = '<b>Só ver</b> Você pode olhar e imprimir esta tela. Para mudar alguma coisa, peça ao administrador.'; const top = el.querySelector('.top'); if (top) top.after(fx); else el.prepend(fx); }
+  el.querySelectorAll('label.bt[for],label[for]:not(.f)').forEach(l => { const alvo = document.getElementById(l.htmlFor); if (alvo && alvo.matches(AC_LIVRES)) return; l.style.pointerEvents = 'none'; l.style.opacity = '.45'; l.setAttribute('data-acdis-l', ''); });
+  el.querySelectorAll('[contenteditable=true],[contenteditable=""]').forEach(x => { x.contentEditable = 'false'; x.setAttribute('data-acce', ''); });
 }
-// nada de soltar ou colar arquivo numa tela de "só ver"
-['drop', 'paste'].forEach(ev => document.addEventListener(ev, e => { if (e.target && e.target.closest && e.target.closest('.soVer')) { e.preventDefault(); e.stopPropagation(); aviso('Você só pode ver esta tela.', 'bad'); } }, true));
+function acDestravarEm(el) {
+  el.querySelectorAll('[data-acdis]').forEach(x => { x.disabled = false; x.removeAttribute('data-acdis'); });
+  el.querySelectorAll('[data-acdis-l]').forEach(x => { x.style.pointerEvents = ''; x.style.opacity = ''; x.removeAttribute('data-acdis-l'); });
+  el.querySelectorAll('[data-acce]').forEach(x => { x.contentEditable = 'true'; x.removeAttribute('data-acce'); });
+}
+/* camada 3: foto dos dados */
+let AC_FOTO = null, _acVoltando = false;
+const acJson = () => { try { return JSON.stringify(S) + '\u0001' + JSON.stringify(M); } catch (e) { return null; } };
+function acFotoTirar() { AC_FOTO = { v: telaAtual, u: SEG.user && SEG.user.id, d: acJson() }; }
+/** Se algo mudou numa tela de "só ver", volta os dados como estavam. Devolve true se precisou voltar. */
+function acFotoConferir() {
+  if (!AC_FOTO || _acVoltando) return false;
+  const agora = acJson(); if (agora === null || agora === AC_FOTO.d) return false;
+  const k = AC_FOTO.d.indexOf('\u0001'); _acVoltando = true;
+  try { S = JSON.parse(AC_FOTO.d.slice(0, k)); M = JSON.parse(AC_FOTO.d.slice(k + 1)); _cache = null; } finally { _acVoltando = false; }
+  aviso('Esta tela é somente consulta: nada foi alterado.', 'bad'); if (typeof segLog === 'function') segLog('tentou mudar a tela ' + ((acFun(AC_FOTO.v) || [AC_FOTO.v, AC_FOTO.v])[1]) + ' (só ver) — desfeito');
+  return true;
+}
+function acTravarTela(v) {
+  const el = $('v-' + v); if (!el) return;
+  // saiu de uma tela de "só ver" (ou trocou de pessoa): confere a foto antes de largar
+  if (AC_FOTO && (AC_FOTO.v !== v || AC_FOTO.u !== (SEG.user && SEG.user.id))) { acFotoConferir(); AC_FOTO = null; }
+  document.querySelectorAll('main > section').forEach(x => { if (x !== el && x.classList.contains('soVer')) { x.classList.remove('soVer'); acDestravarEm(x); } });
+  acDestravarEm(el);
+  const so = acSoVerAgora() && telaAtual === v; el.classList.toggle('soVer', so);
+  let fx = el.querySelector('.acSoVer'); if (fx && !so) fx.remove();
+  if (!so) { AC_FOTO = null; return; }
+  if (AC_FOTO && acFotoConferir()) { _acVoltando = true; try { if (TELAS[v]) TELAS[v](); } finally { _acVoltando = false; } acDestravarEm(el); AC_FOTO = null; }   // mudou: volta e redesenha (o que a própria tela cria ao abrir entra na foto nova)
+  if (!AC_FOTO) acFotoTirar();
+  acTravarEm(el);
+  const f = acFun(v); if (f && f[3] < 2) { if (fx) fx.remove(); return; }   // tela que já é só de ver (painel, folhas…): sem aviso
+  if (!fx) { fx = document.createElement('div'); fx.className = 'acSoVer'; fx.innerHTML = '<b>Somente consulta</b> Você pode olhar, filtrar e imprimir esta tela. Para alterar algo, fale com o administrador.'; const top = el.querySelector('.top'); if (top) top.after(fx); else el.prepend(fx); }
+}
+/* camada 2: barra a ação antes de chegar ao app */
+const acNaArea = t => t && t.closest && (t.closest('main > section.soVer') || (acSoVerAgora() && t.closest('#mbox:not([data-livre])')));
+/* janelas: só trava as que foram abertas a partir da tela de "só ver" (não as do treinamento, da ajuda ou dos botões do alto) */
+let AC_ULT = null;
+['pointerdown', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, e => { AC_ULT = e.target; }, true));
+function acJanelaLivre() { const mb = $('mbox'); if (!mb) return; mb.setAttribute('data-livre', ''); acDestravarEm(mb); }
+if (typeof janela === 'function') { const _janela = janela; janela = function () { const r = _janela.apply(this, arguments), mb = $('mbox'); const daTela = acSoVerAgora() && AC_ULT && AC_ULT.isConnected !== false && AC_ULT.closest && AC_ULT.closest('main > section.soVer');
+  if (daTela) { mb.removeAttribute('data-livre'); acTravarEm(mb); } else mb.setAttribute('data-livre', ''); return r; }; }
+function acLivreClique(t) {
+  const c = t.closest('a[href],button,input,select,textarea,label,[data-hv],[data-hm],[data-pk],[data-p],[data-m],[data-tab]'); if (!c) return true;
+  if (c.closest('#v-exppainel') && (c.matches('[data-pk],[data-hm]') || c.closest('#ppK'))) return true;   // painel da expedição: trocar dia/semana/mês e ir ao dia
+  if (c.matches('a[href^="#"]') || c.matches('[data-hv]')) return true;
+  if (c.tagName === 'BUTTON') return !c.disabled && acBotaoLivre(c);
+  if (/^(INPUT|SELECT|TEXTAREA)$/.test(c.tagName)) return !c.disabled && c.matches(AC_LIVRES);
+  if (c.tagName === 'LABEL') { const a = c.htmlFor ? document.getElementById(c.htmlFor) : c.querySelector('input,select,textarea'); return !a || a.matches(AC_LIVRES); }
+  return !!c.closest('#plist,#modo3d,.tabs');
+}
+const acBarrar = (e, msg) => { e.preventDefault(); e.stopImmediatePropagation(); if (msg) aviso('Esta tela é somente consulta. Para alterar algo, fale com o administrador.', 'bad'); };
+['click', 'dblclick', 'auxclick', 'contextmenu'].forEach(ev => document.addEventListener(ev, e => { const t = e.target; if (!acNaArea(t)) return; if (!acLivreClique(t)) acBarrar(e, ev === 'click'); }, true));
+['input', 'change', 'beforeinput', 'keydown'].forEach(ev => document.addEventListener(ev, e => {
+  const t = e.target; if (!acNaArea(t) || !t.matches) return;
+  if (ev === 'keydown' && !/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName) && !t.isContentEditable) return;   // setas para andar na tela continuam
+  if (/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName) && t.matches(AC_LIVRES) && !t.disabled) return;
+  if (ev === 'keydown' && ['Tab', 'Escape', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].indexOf(e.key) >= 0) return;
+  acBarrar(e, ev === 'change');
+}, true));
+['drop', 'paste', 'cut'].forEach(ev => document.addEventListener(ev, e => { const t = e.target; if (!acNaArea(t)) return; if (ev !== 'drop' && t.matches && t.matches(AC_LIVRES)) return; acBarrar(e, true); }, true));
+document.addEventListener('dragover', e => { if (acNaArea(e.target)) e.preventDefault(); }, true);
+/* camada 1 nas partes que se redesenham sozinhas e nas janelas: trava o que aparecer de novo */
+let _acObs = null;
+function acObservar() {
+  if (_acObs || typeof MutationObserver === 'undefined') return;
+  _acObs = new MutationObserver(() => {
+    if (!acSoVerAgora()) return;
+    const el = $('v-' + telaAtual); if (el && el.classList.contains('soVer')) acTravarEm(el);
+    const mb = $('mbox'); if (mb && !$('modal').hidden && !mb.hasAttribute('data-livre')) acTravarEm(mb);
+  });
+  document.querySelectorAll('main > section').forEach(x => _acObs.observe(x, { childList: true, subtree: true }));
+  if ($('mbox')) _acObs.observe($('mbox'), { childList: true, subtree: true });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', acObservar); else acObservar();
+/* camada 3 também na hora de guardar: com "só ver", só guarda se nada mudou */
+if (typeof salvarJa === 'function') { const _salvarJa = salvarJa; salvarJa = function () { if (acSoVerAgora() && AC_FOTO && acFotoConferir()) { AC_FOTO.d = acJson(); try { desenhar(); } catch (e) {} } return _salvarJa.apply(this, arguments); }; }
