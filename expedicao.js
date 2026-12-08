@@ -644,6 +644,7 @@ TELAS.exppainel = function () {
     '<div class="card"><div class="hd"><h3>' + meio.t + '</h3></div>' + meio.b + '</div>' +
     '<div class="card"><div class="hd"><h3>Lojas que mais recebem</h3><span class="sub">KG</span></div><div class="bd">' + (lj.map(p => hbar('Loja ' + p.loja, p.kg, lj[0].kg, p.kg >= 1000 ? nf(p.kg / 1000, 1) + ' t' : nf(p.kg, 0) + ' kg', 'var(--amb)')).join('') || '<span class="hint">Sem peso lançado.</span>') + '</div></div></div>';
   const vePts = typeof segVePontos !== 'function' || segVePontos();
+  if (typeof quadroRegistrosHtml === 'function') h += quadroRegistrosHtml(per.datas);   // o que foi registrado em cada dia + justificativas
   if (typeof pontosPeriodo === 'function' && vePts) { const RP = pontosPeriodo(per.datas); h += quadroPontosHtml(RP) + quadroPalLojasHtml(RP); }
   const rf = rankingFuncoes(A.C), maisPoli = rf.slice().sort((a, b) => b.nFunc - a.nFunc || b.pontos - a.pontos)[0];
   if (rf.length && vePts) h += '<div class="card" style="margin-bottom:16px"><div class="hd"><h3>Quem mais fez</h3><span class="sub">pontos = itens separados + lojas conferidas · funções = quantas das 7 a pessoa fez</span>' + (maisPoli ? '<div class="r"><span class="st ok">Mais polivalente: ' + esc(maisPoli.nome) + ' (' + maisPoli.nFunc + ' de 7)</span></div>' : '') + '</div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>#</th><th>Colaborador</th><th class="n">Pontos</th><th class="n">Itens</th><th class="n">Conferências</th><th class="n">Funções</th><th>Quais</th></tr></thead><tbody>' +

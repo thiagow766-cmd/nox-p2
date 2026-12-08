@@ -322,3 +322,10 @@ body.segon .app{filter:blur(14px);pointer-events:none;user-select:none}
 /* Empilhador: quem desceu + ressuprimento */
 td.desc{white-space:normal;min-width:170px}.dmConta{max-width:210px}.dmL{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}.dmL .in{flex:none}.dmX{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:4px}.dmX .hint{font-size:12px}.dmConta{margin-top:4px;font-size:12px}.dmAdd{font-weight:700;padding:2px 9px}
 #v-empilhador td.palAm{white-space:normal;min-width:150px;max-width:230px}.dmX .hint{white-space:nowrap}
+
+/* registros do período (registros.js) */
+.rgT td.rg,.rgT th{text-align:center}.rgT td:first-child,.rgT th:first-child{text-align:left}
+.rgT td.ok{color:var(--ok);font-weight:700}.rgT td.ab{color:var(--mute)}
+.rgF,.rgJ{border:0;border-radius:5px;padding:3px 8px;font:600 11.5px/1.2 Inter,sans-serif;cursor:pointer}.rgF{background:var(--badSoft);color:var(--bad)}.rgJ{background:var(--warnSoft);color:var(--warn)}span.rgF,span.rgJ{cursor:default}
+.rgFt{color:var(--bad)}
+.rgAviso{margin:0 0 14px;padding:10px 14px;border-radius:8px;background:var(--warnSoft);color:var(--ink);border:1px solid var(--warn)}.rgAviso b{color:var(--warn)}

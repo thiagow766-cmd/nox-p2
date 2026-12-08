@@ -163,6 +163,7 @@ function folhaRel(k, per, ant) {
     if (!B) { const e = bl[bl.length - 1]; e.cols = e.cols.slice(0, 2); e.w = [0, 140]; e.num = [1]; e.rows = e.rows.map(r => R(r.c.slice(0, 2), r.cls)); } // sem período anterior, sem a coluna de comparação
     const vePts = typeof segVePontos !== 'function' || segVePontos();
     if (typeof pontosPeriodo === 'function' && vePts) blocosPontos(pontosPeriodo(per.datas)).forEach(b => bl.push(b));
+    if (typeof blocosRegistros === 'function') blocosRegistros(per.datas).forEach(b => bl.push(b));   // dias sem registro e as justificativas
     const rfR = vePts ? rankingFuncoes(D.A.C) : [];
     if (rfR.length) bl.push({ titulo: 'Quem mais fez (pontos = itens separados + lojas conferidas)', cols: ['#', 'Colaborador', 'Pontos', 'Itens', 'Conferências', 'Funções (de 7)', 'Quais'], w: [26, 110, 55, 50, 75, 80, 0], num: [2, 3, 4, 5], fonte: 8.5,
       rows: rfR.map((c, k) => R([(k + 1) + 'º', c.nome, nf(c.pontos, 0), nf(c.itens, 0), nf(c.totConf, 0), String(c.nFunc), c.funcoes.join(', ')], k === 0 ? 'tot' : '')) });

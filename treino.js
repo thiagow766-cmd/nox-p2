@@ -56,7 +56,8 @@ const TREINO = {
     ['#v-expedicao .tw,#v-expedicao table', 'O que foi expedido no dia, loja por loja.', 'ver']
   ],
   exppainel: [
-    ['#v-exppainel .kpis,#v-exppainel .card', 'Os números da expedição do mês: caixas, kg, pallets e a comparação com o mês anterior.']
+    ['#v-exppainel .kpis,#v-exppainel .card', 'Os números da expedição do mês: caixas, kg, pallets e a comparação com o mês anterior.'],
+    ['#regCard', 'Registros do período: o que foi registrado em cada dia (contagem, quem desceu, frigorífico, conferência, divergências). Onde aparece <b>falta</b>, os pontos do dia ficam incompletos e o administrador escreve a justificativa.']
   ],
   cpedidos: [
     ['#v-cpedidos .tabs', 'Escolha como ver: por loja, por produto, por turno.'],

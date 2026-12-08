@@ -267,6 +267,15 @@
       return { ok: perto(p.WELLINGTON, 5) && perto(p.CLEVERTON, 2) && perto(p.KELVIN, 3), det: JSON.stringify(p) }; }
     finally { itens = it0; S.desceu = d0; S.desceuMais = m0; } });
 
+  await caso('Registros do dia: confere o que foi lançado, pede justificativa e leva ao PDF', () => { const d = '2026-11-20', E = expM(), c0 = M.contagem, j0 = M.regJust, dv0 = M.div;
+    try { E.dias[d] = { L: { '1': { sep: 'KELVIN 5', cTot: 'RODOLFO' } }, pts: { pal: { '1': 3 }, pux: {} } }; M.contagem = { [d]: { lojas: { '1': { pal: 3 } }, viagens: [] } }; M.regJust = {}; M.div = [];
+      const a = REG_ITENS.map(it => regSit(d, it[0])).join(',');
+      M.regJust[d] = { desc: { m: 'naoexist', t: '', por: 'T' }, div: { m: 'naoteve', t: 'sem reclamação', por: 'T' } };
+      const b = REG_ITENS.map(it => regSit(d, it[0])).join(','), pdf = blocosRegistros([d])[0].rows.map(r => r.c[2]);
+      const ok = a === 'ok,ok,falta,falta,ok,falta' && b === 'ok,ok,just,falta,ok,just' && pdf.length === 3 && pdf.indexOf('SEM JUSTIFICATIVA') >= 0;
+      return { ok, det: a + ' → ' + b + ' · PDF: ' + pdf.join(' | ') }; }
+    finally { delete E.dias[d]; M.contagem = c0; M.regJust = j0; M.div = dv0; } });
+
   /* ---------- Relatório e armazenamento ---------- */
   await caso('Relatório: o PDF colorido do dia é gerado', () => { const per = { id: '2026-11-02', nome: 'Segunda-feira, 02/11/2026', datas: ['2026-11-02'] }; const doc = relatorioPdf('dia', per, null); return { ok: !!doc && doc.getNumberOfPages() >= 1, det: doc ? doc.getNumberOfPages() + ' página(s)' : 'sem PDF' }; });
   await caso('Segurança: os testes usam bancos separados e não fazem backup', () => ({ ok: DB_DADOS === 'noxp2-dados-testes' && BK_DB === 'noxp2-backup-testes' && !bkEstado.pasta, det: DB_DADOS + ' · ' + BK_DB }));
