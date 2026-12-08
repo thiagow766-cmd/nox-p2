@@ -260,6 +260,13 @@
       return { ok: perto(p.ENZO, 2 / 60 + 130 / 60 / 2, 0.01) && perto(p.CASSIO, 130 / 60 / 2, 0.01), det: JSON.stringify(p) + ' (antes: ENZO 1 + 1,5 = 2,5; agora ≈ 1,12)' }; }
     finally { itens = it0; S.desceu = d0; } });
 
+  await caso('Ressuprimento: quem desceu mais pallets fica com eles; quem começou divide o resto', () => { const it0 = itens, d0 = S.desceu, m0 = S.desceuMais;
+    try { itens = () => [{ cod: 'A', calc: { cx: 420, P: 60 } }, { cod: 'B', calc: { cx: 120, P: 60 } }];
+      S.desceu = { A: 'CLEVERTON', B: 'CLEVERTON' }; S.desceuMais = { A: [{ n: 'WELLINGTON', p: 5 }, { n: '', p: '' }], B: [{ n: 'KELVIN', p: 3 }] }; const p = puxTurno();
+      // A: 7 pallets → WELLINGTON 5, CLEVERTON 2 · B: 2 pallets, ressuprimento 3 → KELVIN 3, CLEVERTON 0 (nunca negativo)
+      return { ok: perto(p.WELLINGTON, 5) && perto(p.CLEVERTON, 2) && perto(p.KELVIN, 3), det: JSON.stringify(p) }; }
+    finally { itens = it0; S.desceu = d0; S.desceuMais = m0; } });
+
   /* ---------- Relatório e armazenamento ---------- */
   await caso('Relatório: o PDF colorido do dia é gerado', () => { const per = { id: '2026-11-02', nome: 'Segunda-feira, 02/11/2026', datas: ['2026-11-02'] }; const doc = relatorioPdf('dia', per, null); return { ok: !!doc && doc.getNumberOfPages() >= 1, det: doc ? doc.getNumberOfPages() + ' página(s)' : 'sem PDF' }; });
   await caso('Segurança: os testes usam bancos separados e não fazem backup', () => ({ ok: DB_DADOS === 'noxp2-dados-testes' && BK_DB === 'noxp2-backup-testes' && !bkEstado.pasta, det: DB_DADOS + ' · ' + BK_DB }));

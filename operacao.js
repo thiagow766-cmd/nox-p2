@@ -33,13 +33,13 @@ TELAS.empilhador = function () {
     [['Unitário', U], ['Peso', P]].forEach(g => {
       if (!g[1].length) return; let sP = 0, sC = 0;
       h += '<h2>' + g[0] + '</h2><div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th class="n">Pedido</th><th class="n">Caixas a descer</th><th>Pallets (amarração)</th><th>Quem desceu</th><th>Conferido</th></tr></thead><tbody>' +
-        g[1].map(i => { sP += i.total; sC += i.calc.cx || 0; return '<tr' + (S.emp[i.cod] ? '' : '') + '><td>' + esc(i.cod) + '</td><td class="w">' + esc(i.prod) + '</td><td class="n">' + nf(i.total) + ' ' + unid(i) + '</td><td class="n"><b class="big">' + (i.calc.cx == null ? '—' : nf(i.calc.cx)) + '</b></td><td>' + esc(i.calc.cx == null ? (i.tipo === 'peso' ? 'falta caixas que desceram ou kg/cx' : 'falta Un/cx') : palTxt(i.calc, i.lay, i.alt) || 'falta amarração') + '</td>' + desceuTd(i.cod) + '<td><input type="checkbox" data-emp="' + esc(i.cod) + '"' + (S.emp[i.cod] ? ' checked' : '') + ' aria-label="Conferido"></td></tr>'; }).join('') +
+        g[1].map(i => { sP += i.total; sC += i.calc.cx || 0; return '<tr' + (S.emp[i.cod] ? '' : '') + '><td>' + esc(i.cod) + '</td><td class="w">' + esc(i.prod) + '</td><td class="n">' + nf(i.total) + ' ' + unid(i) + '</td><td class="n"><b class="big">' + (i.calc.cx == null ? '—' : nf(i.calc.cx)) + '</b></td><td class="palAm">' + esc(i.calc.cx == null ? (i.tipo === 'peso' ? 'falta caixas que desceram ou kg/cx' : 'falta Un/cx') : palTxt(i.calc, i.lay, i.alt) || 'falta amarração') + '</td>' + desceuTd(i.cod) + '<td><input type="checkbox" data-emp="' + esc(i.cod) + '"' + (S.emp[i.cod] ? ' checked' : '') + ' aria-label="Conferido"></td></tr>'; }).join('') +
         '<tr class="tot"><td>Subtotal ' + g[0] + '</td><td></td><td class="n">' + nf(sP) + '</td><td class="n">' + nf(sC) + '</td><td></td><td></td><td></td></tr></tbody></table></div>';
       tP += sP; tC += sC;
     });
     h += '<p><b>Total geral: ' + nf(tC) + ' caixas</b></p>';
   }
-  $('v-empilhador').innerHTML = h + dlDesceu() + '<p class="hint">Quem desceu: digite o nome (o começo basta; vírgula para mais de um). Os pallets do produto contam ponto para quem desceu.</p>';
+  $('v-empilhador').innerHTML = h + dlDesceu() + '<p class="hint">Quem desceu: digite o nome (o começo basta; vírgula para mais de um). Os pallets do produto contam ponto para quem desceu. <b>+</b> = ressuprimento: quando outra pessoa precisou descer mais pallets para completar a demanda, anote “NOME desceu mais N pallets” — esses pallets vão para ela e saem da conta de quem começou.</p>';
 };
 $('v-empilhador').addEventListener('click', e => { const b = e.target.closest('#empModo [data-m]'); if (b) { empModo = b.dataset.m; desenhar(); } });
 $('v-empilhador').addEventListener('change', e => { const c = e.target.dataset.emp; if (!c) return; if (e.target.checked) S.emp[c] = 1; else delete S.emp[c]; mudou(); desenhar(); });

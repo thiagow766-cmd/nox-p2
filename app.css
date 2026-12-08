@@ -318,3 +318,7 @@ body.segon .app{filter:blur(14px);pointer-events:none;user-select:none}
 .trN{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--line);font-weight:700}.trMi.ok .trN{background:var(--amb);color:#111}
 
 .ctFrig th{white-space:normal;line-height:1.25;vertical-align:bottom}.ctFrig td,.ctFrig th{padding-left:6px;padding-right:6px}
+
+/* Empilhador: quem desceu + ressuprimento */
+td.desc{white-space:normal;min-width:170px}.dmConta{max-width:210px}.dmL{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}.dmL .in{flex:none}.dmX{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:4px}.dmX .hint{font-size:12px}.dmConta{margin-top:4px;font-size:12px}.dmAdd{font-weight:700;padding:2px 9px}
+#v-empilhador td.palAm{white-space:normal;min-width:150px;max-width:230px}.dmX .hint{white-space:nowrap}

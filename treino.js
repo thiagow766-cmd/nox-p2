@@ -24,7 +24,8 @@ const TREINO = {
     ['#v-atacado .tw,#v-atacado table,#v-atacado .card', 'Os pedidos por caixa com as lojas já definidas. Confira as caixas de cada loja, corrija o que vier errado e escolha o que separar.']
   ],
   empilhador: [
-    ['#v-empilhador .tw,#v-empilhador table', 'Para o empilhador: quantas caixas descer de cada produto e como montar os pallets (cheios e o que sobra).']
+    ['#v-empilhador .tw,#v-empilhador table', 'Para o empilhador: quantas caixas descer de cada produto e como montar os pallets (cheios e o que sobra).'],
+    ['.dmAdd', 'Em “Quem desceu”, anote quem desceu os pallets do produto. Se outra pessoa precisou descer mais pallets para completar a demanda (ressuprimento), use o <b>+</b>: “NOME desceu mais N pallets”. Esses pallets contam para ela e saem da conta de quem começou.', 'mexe']
   ],
   separacao: [
     ['#sepLoja', 'Escolha a loja para ver os itens dela.'],

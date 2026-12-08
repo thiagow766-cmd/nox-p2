@@ -4,6 +4,8 @@
      - quem separou a loja: os pallets da loja divididos pela equipe (Separador, Atacado e Pesos daquela loja);
      - quem desceu (Empilhador, por produto): caixas a descer ÷ caixas por pallet (amarração × camadas), divididos entre quem desceu —
        o pallet incompleto conta só a fração (ex.: 2 cx de um pallet de 60 = 0,03), não um pallet inteiro (correção de 07/12);
+       RESSUPRIMENTO (botão + no Empilhador): "WELLINGTON desceu mais 5 pallets" — os 5 vão para quem ressupriu e saem
+       da conta de quem começou a descer (que fica com o resto, nunca menos que zero);
      - rebater o frigorífico, contar o frigorífico e o pallet de transferência, puxar pallets de peso: 0,2 por pallet
        (Contagem de paletes, quadro "Frigorífico, transferência e peso" — decisão do Thiago, 07/12; antes era 0,5);
      - conferente da saída (Conf. total): os pallets da loja; conferente do peso (Conf. peso): os lotes pesados.
@@ -25,11 +27,21 @@ function palCalcLojas() {
   Object.keys(out).forEach(l => { out[l] = Math.ceil(out[l] - 1e-9); });
   return out;
 }
-/** Pallets descidos por pessoa (Empilhador → "Quem desceu"). */
+/** Ressuprimento de um produto: [{ n: nome, p: pallets }] (só as linhas com nome e pallets). */
+const desceuMais = cod => (((S.desceuMais || {})[cod]) || []).filter(x => normE(x.n) && n_(x.p) > 0);
+/** Divisão dos pallets descidos de um produto: quem ressupriu fica com o que declarou; quem desceu divide o resto. */
+function divisaoDesceu(i) {
+  const c = i.calc || {}, q = nomesSep((S.desceu || {})[i.cod]), X = desceuMais(i.cod), out = {};
+  const tot = c.P && c.cx > 0 ? c.cx / c.P : 0, extra = X.reduce((a, x) => a + n_(x.p), 0), base = Math.max(0, tot - extra);
+  q.forEach(nm => { out[nm] = (out[nm] || 0) + base / q.length; });
+  X.forEach(x => { const nm = normE(x.n); out[nm] = (out[nm] || 0) + n_(x.p); });
+  return { tot, extra, base, por: out };
+}
+/** Pallets descidos por pessoa (Empilhador → "Quem desceu" e ressuprimento). */
 function puxTurno() {
   const out = {};
-  itens().forEach(i => { const q = nomesSep((S.desceu || {})[i.cod]), c = i.calc; if (!q.length || !c || !c.P || !(c.cx > 0)) return; const n = c.cx / c.P;   // fração do pallet: 1 ou 2 caixas não valem um pallet inteiro
-    q.forEach(nm => { out[nm] = Math.round(((out[nm] || 0) + n / q.length) * 100) / 100; }); });
+  // fração do pallet: 1 ou 2 caixas não valem um pallet inteiro; ressuprimento vai para quem ressupriu
+  itens().forEach(i => { const D = divisaoDesceu(i).por; Object.keys(D).forEach(nm => { if (D[nm] > 0) out[nm] = Math.round(((out[nm] || 0) + D[nm]) * 100) / 100; }); });
   return out;
 }
 /** Lotes de peso aceitos fora da média (autorizados) por loja. */
@@ -112,7 +124,30 @@ function blocosPontos(R) {
 }
 const R_ = (c, cls) => R(c, cls);
 /* ---------- Empilhador: quem desceu cada produto ---------- */
-function desceuTd(cod) { const v = (S.desceu || {})[cod] || ''; return '<td><input class="in" list="dlDesceu" data-desc="' + esc(cod) + '" value="' + esc(v) + '" placeholder="nome" style="width:150px" title="Quem desceu os pallets deste produto (vírgula para mais de um)"></td>'; }
+function desceuTd(cod) {
+  const v = (S.desceu || {})[cod] || '', X = (S.desceuMais || {})[cod] || [], ec = esc(cod), i = itens().find(x => x.cod === cod);
+  let h = '<td class="desc"><div class="dmL"><input class="in" list="dlDesceu" data-desc="' + ec + '" value="' + esc(v) + '" placeholder="nome" style="width:128px" title="Quem desceu os pallets deste produto (vírgula para mais de um)">' +
+    '<button class="ac dmAdd" data-dmadd="' + ec + '" title="Ressuprimento: outra pessoa desceu mais pallets deste produto para completar a demanda">+</button></div>';
+  X.forEach((x, k) => { const a = ec + '|' + k;
+    h += '<div class="dmX"><div class="dmL"><input class="in" list="dlDesceu" data-dmn="' + a + '" value="' + esc(x.n || '') + '" placeholder="quem ressupriu" style="width:128px"><button class="ac" data-dmx="' + a + '" title="Tirar esta linha">×</button></div>' +
+      '<div class="dmL"><span class="hint">desceu mais</span><input class="in" inputmode="decimal" data-dmp="' + a + '" value="' + esc(vaz(x.p) ? '' : String(x.p).replace('.', ',')) + '" placeholder="0" style="width:48px"><span class="hint">pallets</span></div></div>'; });
+  if (i && desceuMais(cod).length) { const D = divisaoDesceu(i), nm = Object.keys(D.por);
+    h += '<div class="hint dmConta">' + (D.tot ? nf(D.tot, 2) + ' pallet(s) pela amarração' : 'sem amarração') + (nm.length ? ' → ' + nm.map(n => esc(n) + ' ' + nf(D.por[n], 2)).join(' · ') : '') + (D.extra > D.tot && D.tot ? ' <b>(ressuprimento maior que a conta: confira)</b>' : '') + '</div>'; }
+  return h + '</td>';
+}
 function dlDesceu() { return '<datalist id="dlDesceu">' + (expM().equipe || []).map(n => '<option value="' + esc(n) + '">').join('') + '</datalist>'; }
 function normNomes(txt) { const eq = expM().equipe || []; return s_(txt).split(/[,+;/]/).map(t => normE(t)).filter(Boolean).map(v => eq.find(x => normE(x) === v) || eq.find(x => normE(x).indexOf(v) === 0) || v).map(normE).filter((v, i, a) => a.indexOf(v) === i).join(', '); }
+// ressuprimento: + adiciona a linha "NOME desceu mais N pallets"; × tira
+$('v-empilhador').addEventListener('click', e => {
+  const a = e.target.closest('[data-dmadd]'), x = e.target.closest('[data-dmx]');
+  if (a) { S.desceuMais = S.desceuMais || {}; (S.desceuMais[a.dataset.dmadd] = S.desceuMais[a.dataset.dmadd] || []).push({ n: '', p: '' }); mudou(); desenhar();
+    const L = document.querySelectorAll('[data-dmn^="' + CSS.escape(a.dataset.dmadd) + '|"]'); if (L.length) L[L.length - 1].focus(); return; }
+  if (x) { const [c, k] = x.dataset.dmx.split('|'), L = (S.desceuMais || {})[c]; if (!L) return; L.splice(Number(k), 1); if (!L.length) delete S.desceuMais[c]; mudou(); desenhar(); }
+});
+$('v-empilhador').addEventListener('change', e => {
+  const t = e.target, an = t.dataset && (t.dataset.dmn || t.dataset.dmp); if (!an) return; const [c, k] = an.split('|'), o = ((S.desceuMais || {})[c] || [])[Number(k)]; if (!o) return;
+  if (t.dataset.dmn) o.n = normNomes(t.value).split(',')[0].trim();
+  else { const v = numV(t.value); if (v !== '' && !(v > 0)) { aviso('Pallets do ressuprimento: só número maior que zero.', 'bad'); desenhar(); return; } o.p = v; }
+  mudou(); desenhar();
+});
 $('v-empilhador').addEventListener('change', e => { const c = e.target.dataset && e.target.dataset.desc; if (c === undefined) return; S.desceu = S.desceu || {}; const v = normNomes(e.target.value); if (v) S.desceu[c] = v; else delete S.desceu[c]; mudou(); desenhar(); });
