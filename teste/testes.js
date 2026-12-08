@@ -247,6 +247,13 @@
       const ob = a.concat(b), esp = [true, false, false, true, true, false]; return { ok: JSON.stringify(ob) === JSON.stringify(esp), det: 'esperado ' + JSON.stringify(esp) + ' · obtido ' + JSON.stringify(ob) }; }
     finally { SEG.on = sg; SEG.user = su; } });
 
+  await caso('Separação: tirar o separador de um item e marcar outra pessoa só naquele item', () => { const c0 = S.colab, q0 = S.sepq; S.colab = { '91': 'WELLINGTON' }; S.sepq = {};
+    try { const ob = [quemItem('91', 'A', 'u').join()]; gravarQuemItem('91', 'A', 'u', []); ob.push(quemItem('91', 'A', 'u').length); gravarQuemItem('91', 'A', 'u', ['KELVIN']); ob.push(quemItem('91', 'A', 'u').join());
+      gravarQuemItem('91', 'B', 'u', ['WELLINGTON', 'KELVIN']); ob.push(quemItem('91', 'B', 'u').join()); gravarQuemItem('91', 'B', 'u', ['WELLINGTON']); ob.push(String(S.sepq['91'].hasOwnProperty('u:B')));
+      ob.push(textoSep('91', [{ cod: 'A' }, { cod: 'B' }, { cod: 'C' }], 'u'));
+      const esp = ['WELLINGTON', 0, 'KELVIN', 'WELLINGTON,KELVIN', 'false', 'KELVIN 1 + WELLINGTON 2']; return { ok: JSON.stringify(ob) === JSON.stringify(esp), det: 'esperado ' + JSON.stringify(esp) + ' · obtido ' + JSON.stringify(ob) }; }
+    finally { S.colab = c0; S.sepq = q0; } });
+
   /* ---------- Relatório e armazenamento ---------- */
   await caso('Relatório: o PDF colorido do dia é gerado', () => { const per = { id: '2026-11-02', nome: 'Segunda-feira, 02/11/2026', datas: ['2026-11-02'] }; const doc = relatorioPdf('dia', per, null); return { ok: !!doc && doc.getNumberOfPages() >= 1, det: doc ? doc.getNumberOfPages() + ' página(s)' : 'sem PDF' }; });
   await caso('Segurança: os testes usam bancos separados e não fazem backup', () => ({ ok: DB_DADOS === 'noxp2-dados-testes' && BK_DB === 'noxp2-backup-testes' && !bkEstado.pasta, det: DB_DADOS + ' · ' + BK_DB }));

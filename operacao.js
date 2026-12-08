@@ -72,8 +72,16 @@ function equipeSep(l, tipo, semPadrao) {
   if (!L.length && tipo === 'p' && !semPadrao && typeof expM === 'function') { const a = s_(expM().confAuto).trim().toUpperCase(); if (a) return [a]; }
   return L;
 }
-/** Quem separou um item da loja (padrão: a equipe toda da loja). */
-function quemItem(l, cod, tipo) { const eq = equipeSep(l, tipo), q = ((S.sepq || {})[l] || {})[tipo + ':' + cod]; if (!q) return eq; const sel = nomesSep(q).filter(n => eq.indexOf(n) >= 0); return sel.length ? sel : eq; }
+/** Quem separou um item da loja (padrão: a equipe toda da loja). O item pode ter gente de fora da equipe da loja
+    (ex.: quem fez o item antes de começar a separação) ou ninguém ("—": o nome foi tirado e ninguém foi marcado). */
+function quemItem(l, cod, tipo) { const eq = equipeSep(l, tipo), q = ((S.sepq || {})[l] || {})[tipo + ':' + cod]; if (q == null || q === '') return eq; return nomesSep(q); }
+/** Grava quem fez o item: igual à equipe da loja = volta ao padrão; vazio = "—". */
+function gravarQuemItem(l, cod, tipo, q) {
+  const eq = equipeSep(l, tipo), ch = tipo + ':' + cod; S.sepq = S.sepq || {}; const m = S.sepq[l] = S.sepq[l] || {};
+  q = q.filter((n, k, a) => n && a.indexOf(n) === k); q = eq.filter(x => q.indexOf(x) >= 0).concat(q.filter(x => eq.indexOf(x) < 0));
+  if (q.length === eq.length && eq.every(x => q.indexOf(x) >= 0)) delete m[ch]; else m[ch] = q.length ? q.join(', ') : '—';
+  if (!Object.keys(m).length) delete S.sepq[l];
+}
 /** Texto da célula da Expedição para uma lista de itens: itens feitos pelo mesmo grupo ficam juntos (vírgula, vale o maior); grupos diferentes com "+" (soma). */
 function textoSep(l, lista, tipo) {
   const g = {}, ord = []; lista.forEach(x => { const q = quemItem(l, x.cod, tipo); if (!q.length) return; const k = q.join(','); if (!g[k]) { g[k] = { q, n: 0 }; ord.push(k); } g[k].n++; });
@@ -99,11 +107,14 @@ TELAS.separacao = function () {
         '<button class="ac abre" data-sab="' + esc(g.loja + '|' + chave) + '">' + (ab ? 'fechar ▴' : 'escolher ▾') + '</button></div>'; };
     const seletor = (tipo, eq, rot) => grupoEq(tipo, eq, rot, 'data-seq="' + tipo + '"');
     const seletorConf = (q, rot) => grupoEq('c' + q, nomesSep((S['conf' + q] || {})[g.loja]), rot, 'data-sconf="' + q + '"', 'conf');
-    const quem = (x, tipo) => { const eq = tipo === 'p' ? eqP : eqU; if (eq.length < 2) return '<td class="hint">' + esc(eq.join(', ')) + '</td>'; const q = quemItem(g.loja, x.cod, tipo); return '<td class="quem">' + eq.map(n => '<button class="ac' + (q.indexOf(n) >= 0 ? ' on' : '') + '" data-sqi="' + tipo + '" data-l="' + esc(g.loja) + '" data-c="' + esc(x.cod) + '" data-n="' + esc(n) + '" title="' + esc(n) + (q.indexOf(n) >= 0 ? ' separou' : ' não separou') + ' este item">' + esc(n.split(' ')[0]) + '</button>').join('') + '</td>'; };
+    // quem fez cada item: os nomes são botões (tocar tira/põe naquele item) e o + marca outra pessoa da equipe
+    const quem = (x, tipo) => { const eq = tipo === 'p' ? eqP : eqU, q = quemItem(g.loja, x.cod, tipo), nomes = eq.concat(q.filter(n => eq.indexOf(n) < 0)), at = ' data-l="' + esc(g.loja) + '" data-c="' + esc(x.cod) + '"';
+      return '<td class="quem">' + (nomes.length ? nomes.map(n => '<button class="ac' + (q.indexOf(n) >= 0 ? ' on' : '') + '" data-sqi="' + tipo + '"' + at + ' data-n="' + esc(n) + '" title="' + esc(n) + (q.indexOf(n) >= 0 ? ' separou este item — toque para tirar' : ' não separou este item — toque para marcar') + '">' + esc(n.split(' ')[0]) + '</button>').join('') : '') +
+        (!q.length ? '<span class="hint">ninguém</span>' : '') + '<button class="ac mais" data-sqo="' + tipo + '"' + at + ' title="Marcar outra pessoa neste item (ex.: quem fez o item antes de começar a separação)">+</button></td>'; };
     h += '<h2>Loja ' + esc(g.loja) + ' <span class="hint">· ' + tituloLoja(g) + '</span> <button class="ac' + (nfL ? ' on' : '') + '" data-nfon="' + el + '" title="A NF desta loja deu problema no envio à SEFAZ: separar com a folha que leva o número da NF e a quantidade separada">NF com problema (SEFAZ)</button></h2>' +
       (nfL ? '<div class="nfbox"><label class="f">Nº da NF<input class="in" data-nfn="' + el + '" inputmode="numeric" value="' + esc(nfL.nf || '') + '" placeholder="número da nota"></label><span class="hint">' + (nfL.nf ? 'Digite a <b>quantidade separada</b> de cada item. A loja sai em Folhas e PDFs → <b>Folha de separação com NF</b>.' : 'Digite o número da NF para liberar a quantidade separada.') + '</span></div>' : '') +
       ((g.U.length || g.A.length || g.F.length) ? seletor('u', eqU, 'Separaram (unidades e atacado):') + seletorConf('U', 'Conf. unid. (separação, atacado e FIFO):') + seletorConf('T', 'Conf. total (só depois da conferência de saída):') : '') + (g.P.length ? seletor('p', eqP, 'Separaram o peso:') : '') +
-      ((eqU.length > 1 || eqP.length > 1) ? '<p class="hint" style="margin:2px 0 6px">Em cada item, todos começam marcados (separaram juntos). Se alguém só ajudou em alguns itens, desmarque o nome nos itens que ele não fez.</p>' : '') +
+      ((eqU.length || eqP.length) ? '<p class="hint" style="margin:2px 0 6px">Em cada item, quem separou a loja começa marcado. Toque no nome para tirar daquele item; use o <b>+</b> para marcar outra pessoa (ex.: quem fez o item antes de começar a separação).</p>' : '') +
       '<div class="tw"><table class="lt"><thead><tr><th>Nº pré-transf.</th><th>GTIN</th><th>Produto</th><th class="n">Pedido</th><th class="n">Un/cx</th><th class="n">Caixas</th><th class="n">Qtde final</th>' + (nfL ? '<th class="n">Qtde separada</th>' : '') + '<th>Quem separou</th><th></th></tr></thead><tbody>' +
       g.U.map(x => '<tr' + (x.rep ? ' class="mx"' : '') + '><td>' + esc(x.pre) + '</td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + '</td><td class="n">' + nf(x.ped) + ' un</td><td class="n">' + esc(x.un) + '</td><td class="n"><b class="big">' + esc(x.cx) + '</b></td><td class="n">' + (x.fin === '' ? '—' : nf(x.fin)) + '</td>' + nfTd(x) + quem(x, 'u') + '<td>' + bt(x.cod, g.loja) + '</td></tr>').join('') +
       (g.P.length ? '<tr class="ban"><td colspan="' + nc + '">Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)</td></tr>' + g.P.map(x => '<tr><td>' + esc(x.pre) + '</td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + '</td><td class="n">' + esc(x.ped) + '</td><td class="n">—</td><td class="n"><b class="big">' + (x.cx == null ? '—' : nf(x.cx)) + '</b></td><td class="n">—</td>' + nfTd(x) + quem(x, 'p') + '<td>' + bt(x.cod, g.loja) + '</td></tr>').join('') : '') +
@@ -115,6 +126,14 @@ TELAS.separacao = function () {
   });
   $('v-separacao').innerHTML = h;
 };
+/** Janela do +: toda a equipe; marca/desmarca quem fez este item. */
+function escolherQuemItem(l, cod, tipo) {
+  const it = itens(true).find(i => i.cod === cod), corpo = () => { const q = quemItem(l, cod, tipo), eq = equipeSep(l, tipo);
+    return '<p class="hint">Loja ' + esc(l) + ' · ' + esc(it ? it.prod : cod) + '. Toque para marcar ou tirar. Quem separou a loja está em negrito.</p><div class="quem" style="display:flex;flex-wrap:wrap;gap:6px">' +
+      (expM().equipe || []).map(n => { const v = normE(n); return '<button class="ac' + (q.indexOf(v) >= 0 ? ' on' : '') + '" data-qe="' + esc(v) + '"' + (eq.indexOf(v) >= 0 ? ' style="font-weight:700"' : '') + '>' + esc(n) + '</button>'; }).join('') + '</div>'; };
+  janela('Quem fez este item', '<div id="qeCorpo">' + corpo() + '</div>', [['Pronto', 'pri', null], ['Voltar ao padrão da loja', '', () => { const m = (S.sepq || {})[l]; if (m) { delete m[tipo + ':' + cod]; if (!Object.keys(m).length) delete S.sepq[l]; } mudou(); desenhar(); }]]);
+  $('qeCorpo').onclick = e => { const b = e.target.closest('[data-qe]'); if (!b) return; const q = quemItem(l, cod, tipo).slice(), v = b.dataset.qe, k = q.indexOf(v); if (k >= 0) q.splice(k, 1); else q.push(v); gravarQuemItem(l, cod, tipo, q); mudou(); desenhar(); $('qeCorpo').innerHTML = corpo(); };
+}
 /* ---------- item fora da pré-transferência ---------- */
 /** Produtos que o app já conhece (cadastros, GTIN e o pedido do dia), para achar pelo nome ou código. */
 function produtosConhecidos() {
@@ -199,9 +218,10 @@ $('v-separacao').addEventListener('click', e => {
   const se = e.target.closest('[data-seq]');
   if (se) { const l = se.dataset.l, campo = se.dataset.seq === 'p' ? 'colabP' : 'colab'; S[campo] = S[campo] || {}; const L = se.dataset.seq === 'p' ? equipeSep(l, 'p').slice() : nomesSep(S[campo][l]), n = se.dataset.n, k = L.indexOf(n); if (k >= 0) L.splice(k, 1); else L.push(n); if (L.length) S[campo][l] = L.join(', '); else delete S[campo][l]; mudou(); desenhar(); return; }
   const si = e.target.closest('[data-sqi]');
-  if (si) { const l = si.dataset.l, tipo = si.dataset.sqi, ch = tipo + ':' + si.dataset.c, eq = equipeSep(l, tipo); S.sepq = S.sepq || {}; const m = S.sepq[l] = S.sepq[l] || {}; let q = quemItem(l, si.dataset.c, tipo).slice(); const n = si.dataset.n, k = q.indexOf(n);
-    if (k >= 0) { if (q.length === 1) { aviso('Cada item precisa de pelo menos uma pessoa.', 'bad'); return; } q.splice(k, 1); } else q.push(n);
-    q = eq.filter(x => q.indexOf(x) >= 0); if (q.length === eq.length) delete m[ch]; else m[ch] = q.join(', '); if (!Object.keys(m).length) delete S.sepq[l]; mudou(); desenhar(); return; }
+  if (si) { const l = si.dataset.l, tipo = si.dataset.sqi, c = si.dataset.c, q = quemItem(l, c, tipo).slice(), n = si.dataset.n, k = q.indexOf(n);
+    if (k >= 0) q.splice(k, 1); else q.push(n); gravarQuemItem(l, c, tipo, q); mudou(); desenhar();
+    if (!q.length) aviso('Ninguém marcado neste item: ele não conta para ninguém. Use o + para marcar quem fez.'); return; }
+  const so = e.target.closest('[data-sqo]'); if (so) { escolherQuemItem(so.dataset.l, so.dataset.c, so.dataset.sqo); return; }
   const b = e.target.closest('[data-nsep]'); if (!b) return; const d = dec(b.dataset.nsep), l = b.dataset.l, k = d.ns.indexOf(l);
   if (k >= 0) d.ns.splice(k, 1); else d.ns.push(l); marcarQuem('ns|' + b.dataset.nsep + '|' + l, k < 0); mudou(); desenhar();
 });
