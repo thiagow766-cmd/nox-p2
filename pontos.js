@@ -2,7 +2,8 @@
    Pallets da loja = contagem real (Contagem de paletes); se a loja não foi contada, o calculado pela amarração do turno.
    GANHA (1 ponto = 1 pallet):
      - quem separou a loja: os pallets da loja divididos pela equipe (Separador, Atacado e Pesos daquela loja);
-     - quem desceu (Empilhador, por produto): os pallets do produto (cheios + incompleto) divididos entre quem desceu;
+     - quem desceu (Empilhador, por produto): caixas a descer ÷ caixas por pallet (amarração × camadas), divididos entre quem desceu —
+       o pallet incompleto conta só a fração (ex.: 2 cx de um pallet de 60 = 0,03), não um pallet inteiro (correção de 07/12);
      - rebater o frigorífico, contar o frigorífico e o pallet de transferência, puxar pallets de peso: 0,2 por pallet
        (Contagem de paletes, quadro "Frigorífico, transferência e peso" — decisão do Thiago, 07/12; antes era 0,5);
      - conferente da saída (Conf. total): os pallets da loja; conferente do peso (Conf. peso): os lotes pesados.
@@ -27,12 +28,23 @@ function palCalcLojas() {
 /** Pallets descidos por pessoa (Empilhador → "Quem desceu"). */
 function puxTurno() {
   const out = {};
-  itens().forEach(i => { const q = nomesSep((S.desceu || {})[i.cod]), c = i.calc; if (!q.length || !c || !c.P) return; const n = (c.n || 0) + (c.rest ? 1 : 0);
+  itens().forEach(i => { const q = nomesSep((S.desceu || {})[i.cod]), c = i.calc; if (!q.length || !c || !c.P || !(c.cx > 0)) return; const n = c.cx / c.P;   // fração do pallet: 1 ou 2 caixas não valem um pallet inteiro
     q.forEach(nm => { out[nm] = Math.round(((out[nm] || 0) + n / q.length) * 100) / 100; }); });
   return out;
 }
 /** Lotes de peso aceitos fora da média (autorizados) por loja. */
 function autTurno() { const out = {}; linhasPeso().forEach(g => { const n = g.linhas.filter(x => x.st === 'aceito').length; if (n) out[g.loja] = n; }); return out; }
+/** Refaz (uma vez) os pallets descidos dos dias já lançados com a conta nova, a partir dos turnos guardados por inteiro.
+    Usa o último turno guardado de cada dia. Devolve quantos dias mudaram. */
+async function recalcularDescidos() {
+  if (!M || M.migPux2 || typeof turnosLer !== 'function' || typeof expDia !== 'function') return 0;
+  const L = await turnosLer(), ult = {}; L.forEach(t => { if (t && t.S && t.turno && (!ult[t.turno] || s_(t.em) > s_(ult[t.turno].em))) ult[t.turno] = t; });
+  const S0 = S; let n = 0;
+  try { Object.keys(ult).forEach(d => { const dia = expDia(d); if (!dia || !dia.pts || !dia.pts.pux) return; S = JSON.parse(JSON.stringify(ult[d].S)); _cache = null;
+      const p = puxTurno(); if (JSON.stringify(p) !== JSON.stringify(dia.pts.pux)) { dia.pts.pux = p; n++; } }); }
+  finally { S = S0; _cache = null; }
+  M.migPux2 = 1; return n;
+}
 function ptsTurno() { const o = { pal: palCalcLojas(), pux: puxTurno(), aut: autTurno() }; return Object.keys(o.pal).length || Object.keys(o.pux).length || Object.keys(o.aut).length ? o : null; }
 /* ---------- conta do período ---------- */
 function pallLoja(d, l) { const c = ((M.contagem || {})[d] || { lojas: {} }).lojas[l] || {}, real = n_(c.pal); if (real > 0) return { n: real, real: true }; const calc = n_((((expDia(d) || {}).pts || {}).pal || {})[l]); return { n: calc, real: false }; }

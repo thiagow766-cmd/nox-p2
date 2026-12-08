@@ -11,6 +11,8 @@ window.NOX_PRONTO = carregar().then(() => {
   if (M.inv && M.inv.atual && /^thiago$/i.test(s_(M.inv.atual.resp).trim())) M.inv.atual.resp = RESP_PADRAO;
   // a Expedição do dia do turno se refaz pela Separação/Pesagem (só preenche o que está vazio ou ainda automático)
   try { if (typeof syncExpTurno === 'function' && syncExpTurno()) salvar(); } catch (e) { console.warn('Ligação Expedição ao abrir:', e); }
+  // pallets descidos com a conta nova (fração do pallet incompleto) também nos dias já lançados — uma vez só
+  if (typeof recalcularDescidos === 'function') recalcularDescidos().then(n => { salvar(); if (n) { aviso('Pallets descidos recalculados em ' + n + ' dia(s): pallet incompleto agora conta só a fração.'); desenhar(); } }).catch(e => console.warn('Recalcular descidos:', e));
   if (typeof segMenu === 'function') segMenu();
   rota(); })
   .catch(e => { console.error(e); aviso('Não consegui abrir os dados do navegador: ' + e.message, 'bad'); });

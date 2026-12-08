@@ -254,6 +254,12 @@
       const esp = ['WELLINGTON', 0, 'KELVIN', 'WELLINGTON,KELVIN', 'false', 'KELVIN 1 + WELLINGTON 2']; return { ok: JSON.stringify(ob) === JSON.stringify(esp), det: 'esperado ' + JSON.stringify(esp) + ' · obtido ' + JSON.stringify(ob) }; }
     finally { S.colab = c0; S.sepq = q0; } });
 
+  await caso('Pallets descidos: pallet incompleto conta só a fração (2 caixas não valem um pallet)', () => { const it0 = itens, d0 = S.desceu;
+    try { itens = () => [{ cod: 'A', calc: { cx: 2, P: 60, n: 0, rest: 2 } }, { cod: 'B', calc: { cx: 130, P: 60, n: 2, rest: 10 } }, { cod: 'C', calc: { cx: 0, P: 60, n: 0, rest: 0 } }];
+      S.desceu = { A: 'ENZO', B: 'ENZO, CASSIO', C: 'ENZO' }; const p = puxTurno();
+      return { ok: perto(p.ENZO, 2 / 60 + 130 / 60 / 2, 0.01) && perto(p.CASSIO, 130 / 60 / 2, 0.01), det: JSON.stringify(p) + ' (antes: ENZO 1 + 1,5 = 2,5; agora ≈ 1,12)' }; }
+    finally { itens = it0; S.desceu = d0; } });
+
   /* ---------- Relatório e armazenamento ---------- */
   await caso('Relatório: o PDF colorido do dia é gerado', () => { const per = { id: '2026-11-02', nome: 'Segunda-feira, 02/11/2026', datas: ['2026-11-02'] }; const doc = relatorioPdf('dia', per, null); return { ok: !!doc && doc.getNumberOfPages() >= 1, det: doc ? doc.getNumberOfPages() + ' página(s)' : 'sem PDF' }; });
   await caso('Segurança: os testes usam bancos separados e não fazem backup', () => ({ ok: DB_DADOS === 'noxp2-dados-testes' && BK_DB === 'noxp2-backup-testes' && !bkEstado.pasta, det: DB_DADOS + ' · ' + BK_DB }));
