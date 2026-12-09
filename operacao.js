@@ -184,16 +184,21 @@ const OBS_DESTAQUE = /^(Frigorífico|Transferência|Observação:)/;
 const obsLista = v => s_(v).split(',').filter(Boolean), obsTem = (v, t) => obsLista(v).indexOf(t) >= 0;
 function obsLojaHtml(l) {
   const o = (S.obs || {})[l] || {}, el = esc(l);
-  return '<div class="obsl"><div class="obsr">' + OBS_ENV.map(e => '<span class="hint">' + e[1] + ':</span>' + OBS_TIPO.map(t => '<button class="ac' + (obsTem(o[e[0]], t[0]) ? ' on' : '') + '" data-obe="' + e[0] + '" data-obt="' + t[0] + '" data-l="' + el + '">' + t[1] + '</button>').join('')).join('<span class="sp1"></span>') + '</div>' +
+  // quantidade ao lado de cada opção marcada (ex.: Frigorífico: Palete fechado [2] · Caixa [5])
+  return '<div class="obsl"><div class="obsr">' + OBS_ENV.map(e => '<span class="hint">' + e[1] + ':</span>' + OBS_TIPO.map(t => { const on = obsTem(o[e[0]], t[0]), q = (o.q || {})[e[0] + '.' + t[0]];
+    return '<button class="ac' + (on ? ' on' : '') + '" data-obe="' + e[0] + '" data-obt="' + t[0] + '" data-l="' + el + '">' + t[1] + '</button>' + (on ? '<input class="in obq" inputmode="numeric" data-obq="' + el + '|' + e[0] + '.' + t[0] + '" value="' + esc(vaz(q) ? '' : q) + '" placeholder="qtd" title="Quantos ' + (t[0] === 'pal' ? 'paletes fechados' : 'caixas') + ' de ' + e[1].toLowerCase() + '">' : ''); }).join('')).join('<span class="sp1"></span>') + '</div>' +
     '<textarea class="in" rows="2" data-obs="' + el + '" placeholder="Observação da loja ' + el + ' (sai na folha de separação, depois dos itens)">' + esc(o.txt || '') + '</textarea></div>';
 }
 function obsLojaTxt(l) {
   const o = (S.obs || {})[l] || {}, nome = (L, v) => (L.find(x => x[0] === v) || [])[1];
-  const env = OBS_ENV.filter(e => obsLista(o[e[0]]).length).map(e => e[1] + ': ' + obsLista(o[e[0]]).map(v => nome(OBS_TIPO, v).toLowerCase()).join(' e '));
+  const qtd = (e, v) => { const q = n_((o.q || {})[e + '.' + v]); if (!(q > 0)) return nome(OBS_TIPO, v).toLowerCase(); return nf(q, 0) + ' ' + (v === 'pal' ? (q === 1 ? 'palete fechado' : 'paletes fechados') : (q === 1 ? 'caixa' : 'caixas')); };
+  const env = OBS_ENV.filter(e => obsLista(o[e[0]]).length).map(e => e[1] + ': ' + obsLista(o[e[0]]).map(v => qtd(e[0], v)).join(' e '));
   return (env.length ? [env.join(' · ')] : []).concat(s_(o.txt).trim() ? ['Observação: ' + s_(o.txt).trim()] : []);
 }
 $('v-separacao').addEventListener('change', e => {
   const t = e.target; if (t.id === 'sepLoja') { sepLoja = t.value; desenhar(); return; }
+  if (t.dataset.obq !== undefined) { const [l, ch] = t.dataset.obq.split('|'), v = numV(t.value); if (v !== '' && !(v >= 0 && Number.isInteger(v))) { aviso('Quantidade: só número inteiro.', 'bad'); desenhar(); return; }
+    S.obs = S.obs || {}; const o = S.obs[l] = S.obs[l] || {}; o.q = o.q || {}; if (v === '' || v === 0) delete o.q[ch]; else o.q[ch] = v; if (!Object.keys(o.q).length) delete o.q; mudou(); return; }
   if (t.dataset.obs !== undefined) { S.obs = S.obs || {}; const o = S.obs[t.dataset.obs] = S.obs[t.dataset.obs] || {}; o.txt = t.value; if (!o.txt.trim() && !o.frig && !o.transf) delete S.obs[t.dataset.obs]; mudou(); return; }
   if (t.dataset.nfn !== undefined) { const o = (S.nf || {})[t.dataset.nfn]; if (o) { o.nf = s_(t.value).replace(/\s+/g, ''); mudou(); desenhar(); if (o.nf) aviso('NF ' + o.nf + ' da loja ' + t.dataset.nfn + ': quantidade separada liberada.'); } return; }
   if (t.dataset.nfq !== undefined) { const o = (S.nf || {})[t.dataset.l]; if (!o) return; const v = numV(t.value); if (v !== '' && !(v >= 0)) { aviso('Quantidade separada: só número.', 'bad'); desenhar(); return; }
@@ -207,7 +212,7 @@ $('v-separacao').addEventListener('click', e => {
   if (ft) { const a = (S.fora || []).find(x => String(x.id) === ft.dataset.ftira); if (!a) return; janela('Tirar ' + a.prod + ' da loja ' + a.loja + '?', '<p>O item fora da pré sai da separação, das folhas e da Expedição.</p>', [['Tirar', 'dng', () => { S.fora = S.fora.filter(x => x !== a); mudou(); desenhar(); }], ['Cancelar', '', null]]); return; }
   const sa = e.target.closest('[data-sab]'); if (sa) { sepAberto[sa.dataset.sab] = !sepAberto[sa.dataset.sab]; desenhar(); return; }
   const ob = e.target.closest('[data-obe]');
-  if (ob) { S.obs = S.obs || {}; const l = ob.dataset.l, o = S.obs[l] = S.obs[l] || {}; const lv = obsLista(o[ob.dataset.obe]), ix = lv.indexOf(ob.dataset.obt); if (ix >= 0) lv.splice(ix, 1); else lv.push(ob.dataset.obt); o[ob.dataset.obe] = OBS_TIPO.map(x => x[0]).filter(x => lv.indexOf(x) >= 0).join(','); if (!s_(o.txt).trim() && !o.frig && !o.transf) delete S.obs[l]; mudou(); desenhar(); return; }
+  if (ob) { S.obs = S.obs || {}; const l = ob.dataset.l, o = S.obs[l] = S.obs[l] || {}; const lv = obsLista(o[ob.dataset.obe]), ix = lv.indexOf(ob.dataset.obt); if (ix >= 0) { lv.splice(ix, 1); if (o.q) { delete o.q[ob.dataset.obe + '.' + ob.dataset.obt]; if (!Object.keys(o.q).length) delete o.q; } } else lv.push(ob.dataset.obt); o[ob.dataset.obe] = OBS_TIPO.map(x => x[0]).filter(x => lv.indexOf(x) >= 0).join(','); if (!s_(o.txt).trim() && !o.frig && !o.transf) delete S.obs[l]; mudou(); desenhar(); return; }
   const sc = e.target.closest('[data-sconf]');
   if (sc) { const campo = 'conf' + sc.dataset.sconf, l = sc.dataset.l; S[campo] = S[campo] || {}; const L = nomesSep(S[campo][l]), n = sc.dataset.n, k = L.indexOf(n); if (k >= 0) L.splice(k, 1); else L.push(n); if (L.length) S[campo][l] = L.join(', '); else delete S[campo][l]; mudou(); desenhar(); return; }
   const nb = e.target.closest('[data-nfon]');

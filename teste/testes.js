@@ -287,6 +287,14 @@
     return { ok: sem.sem === true && perto(sem.N, 175.5) && com.sem === false && com.I === 5 && perto(com.N, esp, 0.001),
       det: 'sem tara: líquido ' + sem.N + ' · com RAINHA: ' + com.I + ' cx, líquido ' + nf(com.N, 3) + ' (esperado ' + nf(esp, 3) + ')' }; });
 
+  await caso('Separação: quantidade no frigorífico e na transferência sai na folha; Contagem tem Contou e Conferiu a saída', () => { const o0 = S.obs, c0 = M.contagem, d = '2026-12-09';
+    try { S.obs = { '5': { frig: 'pal,cx', transf: 'cx', q: { 'frig.pal': 2, 'frig.cx': 1, 'transf.cx': 6 } }, '6': { frig: 'pal' } };
+      const a = obsLojaTxt('5')[0], b = obsLojaTxt('6')[0];
+      M.contagem = { [d]: { lojas: { '5': { pal: 3, quem: 'RODOLFO', conf: 'THIAGO' } }, viagens: [] } }; const F = folhaContagem(d), bl = F.blocos.find(x => x.titulo === 'Lojas'), r = bl.rows.find(x => x.c[0] === '05-');
+      const ok = a === 'Frigorífico: 2 paletes fechados e 1 caixa · Transferência: 6 caixas' && b === 'Frigorífico: palete fechado' && bl.cols.join('|') === 'Loja|Paletes|Contou|Conferiu a saída' && r && r.c[2] === 'RODOLFO' && r.c[3] === 'THIAGO';
+      return { ok, det: a + ' / ' + b + ' / folha: ' + (r ? r.c.join(' | ') : 'sem linha') }; }
+    finally { S.obs = o0; M.contagem = c0; } });
+
   /* ---------- Relatório e armazenamento ---------- */
   await caso('Relatório: o PDF colorido do dia é gerado', () => { const per = { id: '2026-11-02', nome: 'Segunda-feira, 02/11/2026', datas: ['2026-11-02'] }; const doc = relatorioPdf('dia', per, null); return { ok: !!doc && doc.getNumberOfPages() >= 1, det: doc ? doc.getNumberOfPages() + ' página(s)' : 'sem PDF' }; });
   await caso('Segurança: os testes usam bancos separados e não fazem backup', () => ({ ok: DB_DADOS === 'noxp2-dados-testes' && BK_DB === 'noxp2-backup-testes' && !bkEstado.pasta, det: DB_DADOS + ' · ' + BK_DB }));

@@ -249,7 +249,7 @@ td.quem{white-space:normal}td.quem .ac{padding:2px 6px;font-size:11px;margin:1px
 .lt tr.fora td{background:color-mix(in srgb,var(--warnSoft) 55%,transparent)}
 
 /* Contagem de paletes */
-.ctg{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:16px;align-items:start}@media (max-width:900px){.ctg{grid-template-columns:1fr}}.ctcam{align-items:flex-end;margin-bottom:6px}
+.ctg{display:grid;grid-template-columns:minmax(300px,520px) 1fr;gap:16px;align-items:start}@media (max-width:900px){.ctg{grid-template-columns:1fr}}.ctcam{align-items:flex-end;margin-bottom:6px}
 .ctg select.in{min-width:150px}.ctcam .in[data-ctc]{width:140px}
 
 /* Separação: equipe recolhida */
@@ -329,3 +329,7 @@ td.desc{white-space:normal;min-width:170px}.dmConta{max-width:210px}.dmL{display
 .rgF,.rgJ{border:0;border-radius:5px;padding:3px 8px;font:600 11.5px/1.2 Inter,sans-serif;cursor:pointer}.rgF{background:var(--badSoft);color:var(--bad)}.rgJ{background:var(--warnSoft);color:var(--warn)}span.rgF,span.rgJ{cursor:default}
 .rgFt{color:var(--bad)}
 .rgAviso{margin:0 0 14px;padding:10px 14px;border-radius:8px;background:var(--warnSoft);color:var(--ink);border:1px solid var(--warn)}.rgAviso b{color:var(--warn)}
+
+.obsr .obq{width:52px;padding:3px 6px;font-size:12px;margin-right:4px}
+
+.ctg [data-ctq],.ctg [data-ctk]{width:130px!important}
