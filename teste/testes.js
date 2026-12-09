@@ -276,6 +276,17 @@
       return { ok, det: a + ' → ' + b + ' · PDF: ' + pdf.join(' | ') }; }
     finally { delete E.dias[d]; M.contagem = c0; M.regJust = j0; M.div = dv0; } });
 
+  await caso('Costela Suína (7111): sem tara só enquanto não tem tara; com a tara RAINHA a Pesagem desconta as caixas', () => {
+    S = diaNovo(); S.turno = '2026-12-09'; S.turnoFixo = true;
+    importarRecs([{ pre: '950001', orig: '5', dest: '1', cod: '7111', gtin: '7111', prod: 'COSTELA SUINA KG 7111', qPed: 100 }, { pre: '950002', orig: '5', dest: '2', cod: '7111', gtin: '7111', prod: 'COSTELA SUINA KG 7111', qPed: 100 }]);
+    const d = dec('7111'); d.tipo = 'peso'; d.kgcx = 20; d.lay = 5; d.alt = 8; d.caixas = 14; _cache = null;
+    S.peso['950001|7111'] = { H: 175.5 }; _cache = null;
+    const sem = linhasPeso()[0].linhas[0];
+    d.tara = { forn: 'RAINHA', cx: 0.8, pcs: 4, te: 11 }; _cache = null;
+    const com = linhasPeso()[0].linhas[0], esp = 175.5 - 5 * (0.8 + 4 * 0.011);   // 100 kg ÷ 20 kg/cx = 5 cx por loja
+    return { ok: sem.sem === true && perto(sem.N, 175.5) && com.sem === false && com.I === 5 && perto(com.N, esp, 0.001),
+      det: 'sem tara: líquido ' + sem.N + ' · com RAINHA: ' + com.I + ' cx, líquido ' + nf(com.N, 3) + ' (esperado ' + nf(esp, 3) + ')' }; });
+
   /* ---------- Relatório e armazenamento ---------- */
   await caso('Relatório: o PDF colorido do dia é gerado', () => { const per = { id: '2026-11-02', nome: 'Segunda-feira, 02/11/2026', datas: ['2026-11-02'] }; const doc = relatorioPdf('dia', per, null); return { ok: !!doc && doc.getNumberOfPages() >= 1, det: doc ? doc.getNumberOfPages() + ' página(s)' : 'sem PDF' }; });
   await caso('Segurança: os testes usam bancos separados e não fazem backup', () => ({ ok: DB_DADOS === 'noxp2-dados-testes' && BK_DB === 'noxp2-backup-testes' && !bkEstado.pasta, det: DB_DADOS + ' · ' + BK_DB }));

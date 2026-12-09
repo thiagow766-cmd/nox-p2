@@ -41,7 +41,7 @@ const FOLHAS = {
       cols: ['Nº pré-transf.', 'Loja', 'Cód.', 'Produto', 'Qtde pedida', 'Caixas previstas', 'Peso bruto (kg)', 'Qtd de caixas', 'Tara do palete (kg) · • — B'], w: [80, 34, 50, 0, 62, 62, 88, 70, 110], num: [4, 5], alto: 30,
       rows: porLoja[l].sort((a, b) => a.prod < b.prod ? -1 : 1).map(r => { const pv = prev[r.pre + '|' + r.cod]; return R([r.pre, r.dest, r.cod, r.prod, nf(r.qPed), pv === undefined ? '' : String(pv), '', '', '']); }) })) }; } },
   tara: { nome: 'Folha de tara (para preencher)', ori: 'l', nota: 'Produtos de peso com a última tara do banco como referência e uma linha em branco para anotar.', fazer() {
-    const P = itens().filter(i => i.tipo === 'peso' && !SEM_TARA[i.cod]);
+    const P = itens().filter(i => i.tipo === 'peso' && !semTaraItem(i));
     return { titulo: 'Folha de tara', sub: 'Cx = peso da caixa (kg) · PÇ = peças por caixa · TE = tara da embalagem em gramas por peça', blocos: [{ cols: ['Cód.', 'Produto', 'Lojas (qtde pedida)', 'Última tara no banco', 'Fornecedor', 'Cx (kg)', 'PÇ / cx', 'TE (g/pç)', 'Lojas deste fornecedor'], w: [44, 150, 150, 140, 0, 46, 42, 50, 90], num: [], alto: 26,
       rows: P.flatMap(i => [R([i.cod, i.prod, ordL(i.lojas).map(l => l + ' (' + nf(i.lojas[l], 0) + ')').join(', '), bancoDe(i).slice(0, 2).map(taraTxt).join('\n'), '', '', '', '', ''], 'pz'), R(['', '', '', '', '', '', '', '', ''])]) }] }; } },
   emp: { nome: 'Empilhador (separação e conferência)', ori: 'l', nota: 'Quantidade a descer em caixas e montagem dos pallets, com caixa de conferido.', fazer() {

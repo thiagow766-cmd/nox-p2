@@ -17,7 +17,7 @@ function cardTri(i) {
   const c = i.calc, d = i.d, ec = esc(i.cod), u = unid(i), open = !!aberto[i.cod];
   const cls = i.tipo === 'nao_separar' ? 'ns' : (!i.tipo || pend(i)) ? 'bad' : 'done';
   let h = '<article class="it ' + cls + '" data-it="' + ec + '"><div class="ih"><input type="checkbox" data-mk="' + ec + '"' + (marcados[i.cod] ? ' checked' : '') + ' aria-label="Marcar para ações em lote">' +
-    '<div class="nm" data-act="abrir" data-c="' + ec + '"><b>' + esc(i.prod) + '</b><small>Cód. ' + ec + (i.gtin && i.gtin !== i.cod ? ' · GTIN ' + esc(i.gtin) : '') + ' · ' + nf(i.total) + ' ' + u + ' · ' + i.nLojas + ' lojas' + (i.ns.length ? ' · ' + i.ns.length + ' fora hoje' : '') + ' · ' + S.recs.filter(r => r.cod === i.cod).length + ' pré-transf.' + (SEM_TARA[i.cod] ? ' · sem tara (peso anotado já é líquido)' : '') + '</small></div>' + statusTri(i) +
+    '<div class="nm" data-act="abrir" data-c="' + ec + '"><b>' + esc(i.prod) + '</b><small>Cód. ' + ec + (i.gtin && i.gtin !== i.cod ? ' · GTIN ' + esc(i.gtin) : '') + ' · ' + nf(i.total) + ' ' + u + ' · ' + i.nLojas + ' lojas' + (i.ns.length ? ' · ' + i.ns.length + ' fora hoje' : '') + ' · ' + S.recs.filter(r => r.cod === i.cod).length + ' pré-transf.' + (semTaraItem(i) ? ' · sem tara (peso anotado já é líquido)' : '') + '</small></div>' + statusTri(i) +
     (i.nunca ? '<button class="bt sm" data-act="nunca" data-c="' + ec + '" title="Tira da lista fixa: o produto volta a aparecer na Triagem">Voltar a separar</button></div>' :
     '<div class="seg" role="group" aria-label="Tipo">' + [['unidade', 'Unitário'], ['peso', 'Peso'], ['nao_separar', 'Não separar']].map(t => '<button data-act="tipo" data-c="' + ec + '" data-v="' + t[0] + '" class="' + (i.tipo === t[0] ? 'on' : '') + '">' + t[1] + '</button>').join('') + '</div><button class="ac" data-act="nunca" data-c="' + ec + '" title="Este produto nunca é separado: some da Triagem hoje e nas próximas importações">Nunca separar</button></div>');
   if (!open) return h + '</article>';
@@ -32,8 +32,9 @@ function cardTri(i) {
   } else if (i.tipo === 'peso') {
     const t = d.tara, sug = i.taraSug && taraVazia(t), tv = sug ? i.taraSug : t, bl = bancoDe(i);
     h += '<div class="flds">' + campo(i.cod, 'tara.forn', 'Fornecedor', tv.forn, { cls: 'w', lista: 'dlForn', sug: sug, dig: !sug && !!t.forn }) +
-      campo(i.cod, 'tara.cx', 'Tara da caixa (kg)', tv.cx, { miss: vaz(tv.cx) && !SEM_TARA[i.cod], sug: sug, dig: !sug && !vaz(t.cx) }) + campo(i.cod, 'tara.pcs', 'Peças por caixa', tv.pcs, { miss: vaz(tv.pcs) && !SEM_TARA[i.cod], sug: sug, dig: !sug && !vaz(t.pcs) }) +
-      campo(i.cod, 'tara.te', 'Tara embalagem (g/peça)', tv.te, { miss: vaz(tv.te) && !SEM_TARA[i.cod], sug: sug, dig: !sug && !vaz(t.te) }) +
+      campo(i.cod, 'tara.cx', 'Tara da caixa (kg)', tv.cx, { miss: vaz(tv.cx) && !semTaraItem(i), sug: sug, dig: !sug && !vaz(t.cx) }) + campo(i.cod, 'tara.pcs', 'Peças por caixa', tv.pcs, { miss: vaz(tv.pcs) && !semTaraItem(i), sug: sug, dig: !sug && !vaz(t.pcs) }) +
+      campo(i.cod, 'tara.te', 'Tara embalagem (g/peça)', tv.te, { miss: vaz(tv.te) && !semTaraItem(i), sug: sug, dig: !sug && !vaz(t.te) }) +
+      (SEM_TARA[i.cod] ? '<p class="hint" style="flex-basis:100%;margin:0">' + (semTaraItem(i) ? 'Sem tara: o peso anotado na Pesagem já é o líquido. Se este produto vier em caixa com tara, preencha a tara aqui (ou escolha do banco) que a Pesagem passa a descontar.' : 'Este produto costumava vir sem tara; com a tara preenchida, a Pesagem desconta caixas e embalagem normalmente.') + '</p>' : '') +
       '<label class="f">Taras do banco<select class="in" data-c="' + ec + '" data-sel="tara" style="width:260px"><option value="">— escolher da lista (' + bl.length + ') —</option>' + bl.map((b, k) => '<option value="' + k + '">' + esc(taraTxt(b)) + '</option>').join('') + '<option value="__nova">Apagar (digitar nova)</option></select></label>' +
       (sug ? '<button class="bt sm" data-act="usarSug" data-c="' + ec + '">Confirmar tara sugerida</button>' : '') + '</div>';
     if (sug) h += '<span class="hint">Tara sugerida do banco (a mais recente). Confirme ou escolha outra.</span>';

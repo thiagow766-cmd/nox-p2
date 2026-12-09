@@ -110,6 +110,9 @@ function bancoDe(i) {
 }
 function fornecedores() { const v = {}, l = []; Object.keys(M.banco).forEach(c => M.banco[c].forEach(b => { const n = normForn(b.forn); if (n && !v[n]) { v[n] = 1; l.push(b.forn); } })); return l.sort(); }
 function taraVazia(t) { return !t || vaz(t.cx); }
+/** Produto "sem tara" (peso anotado já é o líquido): só os da lista SEM_TARA e só enquanto NÃO tiverem tara
+    (digitada, do banco ou por loja). Com tara cadastrada, a Pesagem desconta normalmente (correção de 09/12: Costela Suína RAINHA). */
+function semTaraItem(i) { return !!(i && SEM_TARA[i.cod]) && taraVazia(i.taraEf) && !Object.values(i.porLoja || {}).some(x => x && !vaz(x.cx)); }
 function taraTxt(b) { return (b.forn || 's/ fornecedor') + ': ' + (vaz(b.cx) ? '?' : f2(b.cx)) + ' kg · ' + (vaz(b.pcs) ? '?' : b.pcs) + ' pç · ' + (vaz(b.te) ? '?' : b.te) + ' g' + (b.lay ? ' · ' + b.lay + '×' + b.alt : '') + (b.data ? ' (' + b.data + ')' : ''); }
 /** Grava taras confirmadas (uma linha por produto + fornecedor; atualiza se já existe). */
 function bancar(lista) {
@@ -236,7 +239,7 @@ function calc(i) {
         if (a.dif >= 0 && !(i.aj && i.aj._tudo)) { a.cx = need; a.modo = 'pedido'; }
         i._descPor = a.cx; r.porLoja = a.cx; r.aviso = a; r.cx = Math.floor(i.desc); } }
   } else if (i.tipo === 'peso') {
-    const t = i.taraEf || {}, sem = SEM_TARA[i.cod];
+    const t = i.taraEf || {}, sem = semTaraItem(i);
     if (!sem) { if (vaz(t.cx)) r.falta.push('tara da caixa'); if (vaz(t.pcs)) r.falta.push('peças/cx'); if (vaz(t.te)) r.falta.push('tara embalagem'); }
     if (!pos(i.kgcx)) r.falta.push('kg médio/cx'); if (!pos(i.caixas)) r.falta.push('caixas que desceram'); if (!pos(i.lay)) r.falta.push('amarração'); if (!pos(i.alt)) r.falta.push('camadas');
     if (pos(i.kgcx) || pos(i.caixas)) { const a = alocar({ lojas: i.lojas, kg: i.kg, aj: i.aj, kgcx: i.kgcx, caixas: i.caixas || 0, lay: i.lay }); r.porLoja = a.cx; r.aviso = a; r.cx = pos(i.caixas) ? Math.floor(i.caixas) : a.precisa; }
@@ -265,7 +268,7 @@ function dividirPorPre(i, l, tot) {
 }
 /** Caixas previstas por pré-transferência (Peso): com caixas que desceram = divisão da Triagem; sem = pedido ÷ kg/cx. */
 function caixasPrevistas(i) {
-  if (i.tipo !== 'peso' || SEM_TARA[i.cod]) return {};
+  if (i.tipo !== 'peso' || semTaraItem(i)) return {};
   let porLoja = null;
   if (!vaz(i.caixas)) porLoja = i.calc.aviso ? i.calc.aviso.cx : null;
   else if (pos(i.kgcx)) { porLoja = {}; Object.keys(i.lojas).forEach(l => { const a = i.aj[l] || {}, des = Math.max(0, i.lojas[l] * (pos(i.kg) ? Number(i.kg) : 1) + (Number(a.d) || 0)), fx = !vaz(a.fix) && !isNaN(Number(a.fix)); porLoja[l] = fx ? Math.max(0, Math.floor(Number(a.fix))) : (des > 0 ? Math.max(1, Math.round(des / i.kgcx)) : 0); }); }
@@ -282,7 +285,7 @@ function linhasPeso() {
     const prev = caixasPrevistas(i);
     S.recs.forEach(r => {
       if (r.cod !== i.cod || !i.lojas[r.dest]) return;
-      const k = r.pre + '|' + r.cod, sem = !!SEM_TARA[r.cod], tl = (!sem && ((i.porLoja[r.dest] && !vaz(i.porLoja[r.dest].cx)) ? i.porLoja[r.dest] : (taraVazia(i.taraEf) ? null : i.taraEf))) || null;
+      const k = r.pre + '|' + r.cod, sem = semTaraItem(i), tl = (!sem && ((i.porLoja[r.dest] && !vaz(i.porLoja[r.dest].cx)) ? i.porLoja[r.dest] : (taraVazia(i.taraEf) ? null : i.taraEf))) || null;
       const dg = S.peso[k] || {}, padrao = { I: sem ? '' : (prev[k] === undefined ? '' : prev[k]), J: tl ? tl.cx : '', K: tl && !vaz(tl.pcs) ? tl.pcs : '', L: tl && !vaz(tl.te) ? tl.te / 1000 : '' };
       const v = k2 => vaz(dg[k2]) ? padrao[k2] : dg[k2];
       const pal = Array.isArray(dg.pal) && dg.pal.length ? dg.pal : null;
@@ -344,12 +347,12 @@ function guardarMemoriaDia() {
 }
 /** Memória de cálculo guardada de uma loja num dia (ou null). */
 function memoriaDoDia(d, loja) { const h = (M.memHist || {})[d]; return h ? (h.lojas.find(g => g.loja === String(loja)) || null) : null; }
-function calcVals(i) { if (SEM_TARA[i.cod]) return { sem: true, tc: 0, te: 0, pal: 0, tt: 0, liq: i.bruto }; const tc = i.cx * i.pcx, te = i.cx * i.pcs * i.emb, tt = tc + te + i.pal; return { sem: false, tc, te, pal: i.pal, tt, liq: i.bruto - tt }; }
+function calcVals(i) { if (i.sem === undefined ? SEM_TARA[i.cod] : i.sem) return { sem: true, tc: 0, te: 0, pal: 0, tt: 0, liq: i.bruto }; const tc = i.cx * i.pcx, te = i.cx * i.pcs * i.emb, tt = tc + te + i.pal; return { sem: false, tc, te, pal: i.pal, tt, liq: i.bruto - tt }; }
 /** Pesagem preenchida para a memória de cálculo: [{loja, itens:[{pre,cod,gtin,prod,ped,bruto,cx,pcx,pcs,emb,pal}]}]. */
 function pesoPreenchido() {
   const semPeso = {}, lojas = [];
   linhasPeso().forEach(g => { const it = []; g.linhas.forEach(x => { if (vaz(x.H)) { semPeso[g.loja] = (semPeso[g.loja] || 0) + 1; return; }
-    it.push({ pre: x.pre, cod: x.cod, gtin: x.gtin, prod: x.prod, forn: x.forn || '', ped: x.ped, bruto: n_(x.H), cx: n_(x.I), pcx: n_(x.J), pcs: n_(x.K), emb: n_(x.L), pal: n_(x.M) }); });
+    it.push({ pre: x.pre, cod: x.cod, gtin: x.gtin, prod: x.prod, forn: x.forn || '', sem: x.sem, ped: x.ped, bruto: n_(x.H), cx: n_(x.I), pcx: n_(x.J), pcs: n_(x.K), emb: n_(x.L), pal: n_(x.M) }); });
     if (it.length) lojas.push({ loja: g.loja, itens: it }); });
   return { lojas, semPeso };
 }
@@ -391,7 +394,7 @@ function propostaMedias() {
   const P = {}, forn = {};
   itens().forEach(i => { forn[cod_(i.cod)] = (i.taraEf || {}).forn || ''; });
   pesoPreenchido().lojas.forEach(L => L.itens.forEach(i => {
-    if (SEM_TARA[i.cod] || !(i.cx > 0) || !(i.bruto > 0)) return;
+    if (calcVals(i).sem || !(i.cx > 0) || !(i.bruto > 0)) return;
     const v = calcVals(i), p = P[cod_(i.cod)] = P[cod_(i.cod)] || { cod: cod_(i.cod), prod: i.prod, cx: 0, bruto: 0, liq: 0, pal: 0, lojas: [] };
     p.cx += i.cx; p.bruto += i.bruto; p.liq += v.liq; p.pal += i.pal || 0; p.lojas.push({ loja: L.loja, cx: i.cx, bruto: i.bruto, liq: v.liq });
   }));
