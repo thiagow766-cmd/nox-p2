@@ -30,7 +30,7 @@ async function pedirAcessoDrive() {
     const c = google.accounts.oauth2.initTokenClient({ client_id: DRIVE_CLIENT, scope: DRIVE_ESCOPO,
       callback: r => { if (r.error) { falha(new Error(r.error_description || r.error)); return; } drv.token = r.access_token; drv.expira = Date.now() + (Number(r.expires_in || 3600) - 60) * 1000; ok(); },
       error_callback: e => falha(new Error(e && e.type === 'popup_closed' ? 'janela do Google fechada antes de terminar' : (e && e.type) || 'acesso não concedido')) });
-    c.requestAccessToken({ prompt: driveM().ligado ? '' : 'consent' });
+    c.requestAccessToken({ prompt: driveM().ligado ? 'select_account' : 'consent' });   // sempre pergunta a conta: num PC dividido, ninguém entra direto na sua
   });
 }
 
@@ -112,6 +112,11 @@ async function conectarEEnviar() {
   if (!navigator.onLine) { aviso('Sem internet agora. O app guarda tudo e envia ao Drive quando a internet voltar.', 'bad'); return; }
   try { if (!tokenValido()) await pedirAcessoDrive(); driveM().ligado = true; await sincronizarDrive('manual'); }
   catch (e) { drv.erro = e.message; aviso('Google Drive: ' + e.message, 'bad'); atualizarDriveUI(); }
+}
+/** Esquece o acesso do Google deste PC (ao travar a tela ou trocar de pessoa): o Drive só volta com um novo clique em "Enviar ao Drive". */
+function driveEsquecerAcesso() {
+  try { if (drv.token && window.google && google.accounts) google.accounts.oauth2.revoke(drv.token, () => {}); } catch (e) {}
+  drv.token = ''; drv.expira = 0; try { atualizarDriveUI(); } catch (e) {}
 }
 function desligarDrive() {
   try { if (drv.token && window.google && google.accounts) google.accounts.oauth2.revoke(drv.token, () => {}); } catch (e) {}

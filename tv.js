@@ -105,12 +105,14 @@ let _instalar = null;
 const appInstalado = () => window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: window-controls-overlay)').matches);
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); _instalar = e; const b = $('instApp'); if (b && !appInstalado()) b.hidden = false; });
 window.addEventListener('appinstalled', () => { _instalar = null; const b = $('instApp'); if (b) b.hidden = true; aviso('NOX P2 instalado: abre pelo ícone na área de trabalho ou no menu Iniciar.'); });
-/** Atalho da área de trabalho (sem instalar programa): abre o NOX P2 em janela própria no Chrome (ou no Edge). */
-function atalhoCmd() {
-  const url = location.origin + location.pathname.replace(/[^/]*$/, '') + '#painel';
-  return ['@echo off', 'rem NOX P2 - abre o app em janela propria (nao instala nada; usa o Chrome deste PC)', 'set "U=' + url + '"',
-    'for %%P in ("%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe" "%ProgramFiles(x86)%\\Google\\Chrome\\Application\\chrome.exe" "%LocalAppData%\\Google\\Chrome\\Application\\chrome.exe") do if exist %%P (start "" %%P --app="%U%" & exit /b)',
-    'start "" msedge --app="%U%"', ''].join('\r\n');
+/** Atalho da área de trabalho (sem instalar programa): abre o NOX P2 em janela própria no Chrome (ou no Edge).
+    separado = perfil próprio do NOX P2 (pasta NOX-P2 no AppData do Windows): sem a conta Google, senhas, histórico
+    e favoritos de quem usa o Chrome do PC (pedido do Thiago, 09/12 — PC do trabalho dividido por várias pessoas). */
+function atalhoCmd(separado) {
+  const url = location.origin + location.pathname.replace(/[^/]*$/, '') + '#painel', perf = separado ? ' --user-data-dir="%P2DIR%" --no-first-run --no-default-browser-check' : '';
+  return ['@echo off', 'rem NOX P2 - abre o app em janela propria (nao instala nada; usa o Chrome deste PC)' + (separado ? ' em um perfil separado, sem conta Google' : ''), 'set "U=' + url + '"'].concat(separado ? ['set "P2DIR=%LocalAppData%\\NOX-P2\\navegador"'] : []).concat([
+    'for %%P in ("%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe" "%ProgramFiles(x86)%\\Google\\Chrome\\Application\\chrome.exe" "%LocalAppData%\\Google\\Chrome\\Application\\chrome.exe") do if exist %%P (start "" %%P' + perf + ' --app="%U%" & exit /b)',
+    'start "" msedge' + perf + ' --app="%U%"', '']).join('\r\n');
 }
 // o botão fica sempre na barra (menos quando o NOX P2 já está aberto como app)
 function mostrarBotaoApp() { const b = $('instApp'); if (b) { b.hidden = appInstalado(); b.textContent = _instalar ? 'Instalar app' : 'Atalho do app'; } }
@@ -120,5 +122,7 @@ document.addEventListener('click', async e => { if (!e.target.closest || !e.targ
   janela('NOX P2 na área de trabalho', '<p><b>Jeito 1 — pelo Chrome (recomendado):</b> menu <b>⋮</b> → <b>Transmitir, salvar e compartilhar</b> → <b>Criar atalho…</b> → marque <b>“Abrir como janela”</b> → <b>Criar</b>. Aparece o ícone do NOX P2 na área de trabalho, abrindo numa janela só dele.</p>' +
     '<p class="hint">Se aparecer “Instalar página como app…” no mesmo menu, também serve — é igual.</p>' +
     '<p><b>Jeito 2 — baixar o atalho:</b> baixe o arquivo abaixo e coloque na área de trabalho. Dois cliques abrem o NOX P2 em janela própria no Chrome (ou no Edge, se não houver Chrome).</p>' +
-    '<p class="hint">Nenhum dos dois instala programa: é o navegador que já está no PC. Os dados continuam os mesmos deste navegador.</p>',
-    [['Baixar atalho', 'pri', () => { baixarArquivo('NOX P2.cmd', atalhoCmd()); return false; }], ['Fechar', '', null]]); });
+    '<p><b>Jeito 3 — PC dividido por várias pessoas (recomendado no trabalho):</b> o atalho <b>separado</b> abre o NOX P2 num perfil próprio do Chrome, <b>sem a sua conta Google</b>, sem senhas, histórico ou favoritos de ninguém. Quem abrir o NOX P2 não chega no seu Gmail nem no seu Drive.</p>' +
+    '<p class="hint"><b>Atenção:</b> o perfil separado começa vazio. Antes de trocar: em <b>Cadastros → Backup e importação</b>, baixe um backup aqui; depois abra pelo atalho separado e restaure o backup lá (com o login ativado, a senha do administrador abre o backup).</p>' +
+    '<p class="hint">Nenhum deles instala programa: é o navegador que já está no PC.</p>',
+    [['Baixar atalho separado', 'pri', () => { baixarArquivo('NOX P2.cmd', atalhoCmd(true)); return false; }], ['Baixar atalho comum', '', () => { baixarArquivo('NOX P2 (comum).cmd', atalhoCmd(false)); return false; }], ['Fechar', '', null]]); });

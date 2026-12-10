@@ -136,7 +136,7 @@ function segEsqueci(el, ok) {
 }
 /** Chamado pelo carregar(): se há login, pede antes de abrir os dados. */
 async function segLoginInicial(meta) { SEG.meta = meta; SEG.on = true; await segTela('entrar'); }
-function segTravar() { if (!SEG.on || SEG.travado) return; if (typeof salvarJa === 'function' && S && M) salvarJa(); SEG.travado = true; segLog('travou'); fecharJanela && fecharJanela(); segTela('trava').then(() => { if (!segPode(telaAtual)) location.hash = '#painel'; else desenhar(); }); }
+function segTravar() { if (!SEG.on || SEG.travado) return; if (typeof salvarJa === 'function' && S && M) salvarJa(); SEG.travado = true; if (typeof driveEsquecerAcesso === 'function') driveEsquecerAcesso();   /* travou: o acesso ao Google deste PC é desfeito */ segLog('travou'); fecharJanela && fecharJanela(); segTela('trava').then(() => { if (!segPode(telaAtual)) location.hash = '#painel'; else desenhar(); }); }
 ['mousemove', 'mousedown', 'keydown', 'touchstart', 'wheel'].forEach(t => document.addEventListener(t, () => { SEG.ultAcao = Date.now(); }, { passive: true, capture: true }));
 setInterval(() => { if (SEG.on && !SEG.travado && Date.now() - SEG.ultAcao > (SEG.meta.min || SEG_MIN) * 60000) segTravar(); }, 20000);
 /* ---------- menu, permissões e quem está entrado ---------- */
