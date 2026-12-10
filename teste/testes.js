@@ -295,6 +295,21 @@
       return { ok, det: a + ' / ' + b + ' / folha: ' + (r ? r.c.join(' | ') : 'sem linha') }; }
     finally { S.obs = o0; M.contagem = c0; } });
 
+  await caso('Pontos: divergência de peso aceita DENTRO da tolerância não tira ponto; fora tira', () => { const d = '2026-11-18', E = expM(), dv0 = M.div;
+    try { E.dias[d] = { L: { '21': { pesos: 'JORGE 2', cPeso: 'THIAGO', lotes: 2 }, '22': { pesos: 'JORGE 2', cPeso: 'THIAGO', lotes: 2 } } };
+      M.div = [{ id: 'q1', loja: '21', turno: d, tipo: 'Peso', status: 'Aceita — erro do CD', env: 131.5, rec: 127.9, sep: 'JORGE', dRec: '2026-11-19' },
+        { id: 'q2', loja: '22', turno: d, tipo: 'Peso', status: 'Aceita — erro do CD', env: 100, rec: 90, sep: 'JORGE', dRec: '2026-11-19' }];
+      const R = pontosPeriodo([d]), th = R.L.find(p => p.nome === 'THIAGO'), jo = R.L.find(p => p.nome === 'JORGE');
+      // só a loja 22 (−10 kg, fora da tolerância) conta: THIAGO −3 −1 (10 − 5 = 5 kg → 1 passo), JORGE −1
+      return { ok: th.desc === 4 && jo.dSep === 1 && th.lojasErr === 1, det: 'THIAGO −' + th.desc + ' · JORGE −' + jo.dSep + ' · lojas com erro ' + th.lojasErr }; }
+    finally { delete E.dias[d]; M.div = dv0; } });
+
+  await caso('Pontos: pallets sem separador ou com nome fora da equipe aparecem como "não contaram para ninguém"', () => { const d = '2026-11-17', E = expM(), c0 = M.contagem;
+    try { E.dias[d] = { L: { '3': { sep: 'KELVIN 4' }, '4': {}, '5': { sep: 'FULANO 3' } }, pts: { pux: { BELTRANO: 2 } } }; M.contagem = { [d]: { lojas: { '3': { pal: 2 }, '4': { pal: 3 }, '5': { pal: 1 } }, viagens: [] } };
+      const R = pontosPeriodo([d]), P = R.perdidos.map(x => x.l + ':' + x.pal).sort().join(' ');
+      return { ok: P === '4:3 5:1 —:2', det: R.perdidos.map(x => x.l + ' ' + x.pal + ' — ' + x.m).join(' | ') }; }
+    finally { delete E.dias[d]; M.contagem = c0; } });
+
   /* ---------- Relatório e armazenamento ---------- */
   await caso('Relatório: o PDF colorido do dia é gerado', () => { const per = { id: '2026-11-02', nome: 'Segunda-feira, 02/11/2026', datas: ['2026-11-02'] }; const doc = relatorioPdf('dia', per, null); return { ok: !!doc && doc.getNumberOfPages() >= 1, det: doc ? doc.getNumberOfPages() + ' página(s)' : 'sem PDF' }; });
   await caso('Segurança: os testes usam bancos separados e não fazem backup', () => ({ ok: DB_DADOS === 'noxp2-dados-testes' && BK_DB === 'noxp2-backup-testes' && !bkEstado.pasta, det: DB_DADOS + ' · ' + BK_DB }));

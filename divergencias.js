@@ -223,7 +223,7 @@ function salvarDiv(outro) {
   if (!x.loja || (!x.cod && !x.gtin && !x.prod)) { aviso('Preencha a loja e o GTIN (ou o produto).', 'bad'); return false; }
   if (!x.tipo) { aviso('Digite ou escolha o tipo.', 'bad'); return false; }
   if (!x.status) x.status = 'Aberta'; x.status = divStNovo(x.status);
-  { const c = calcDiv(x); if (stDiv(x.status) === 'proc' && x.tipo === 'Peso' && c.tol && c.tol.ok) aviso('Atenção: a diferença está dentro da tolerância (até ' + DIV_TOL_KG + ' kg) e foi marcada como erro do CD — o conferente do peso perde 3 pontos.', 'bad'); }
+  { const c = calcDiv(x); if (stDiv(x.status) === 'proc' && x.tipo === 'Peso' && c.tol && c.tol.ok) aviso('A diferença está dentro da tolerância (até ' + DIV_TOL_KG + ' kg): mesmo aceita, não tira ponto do conferente nem do separador.'); }
   delete x._achou; delete x._unCp; delete x._gtinOk;
   const L = divM(), i = L.findIndex(y => y.id === x.id), ant = i >= 0 ? L[i] : null;
   if (divResolv(x.status) && !(ant && divResolv(ant.status))) x.resolvido = isoHoje(); if (!divResolv(x.status)) delete x.resolvido;
