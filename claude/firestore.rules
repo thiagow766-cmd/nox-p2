@@ -1,0 +1,35 @@
+rules_version = '2';
+// NOX P2 — regras do Firestore (cole em Firebase → Firestore Database → Regras → Publicar).
+// Ninguém de fora lê nada. Só quem está na equipe da área (membros) lê e grava os dados — que já chegam criptografados.
+// Só o administrador da área muda a equipe. Ninguém apaga a área.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function area(a) { return get(/databases/$(database)/documents/areas/$(a)).data; }
+    function membro(a) { return request.auth != null && request.auth.uid in area(a).membros; }
+
+    // qual área cada pessoa usa (só ela lê; só ela ou o administrador da área gravam)
+    match /usuarios/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasOnly(['area'])
+        && (request.auth.uid == uid || area(request.resource.data.area).admin == request.auth.uid);
+      allow delete: if false;
+    }
+
+    match /areas/{a} {
+      allow read: if membro(a);
+      allow create: if request.auth != null
+        && request.resource.data.admin == request.auth.uid
+        && request.resource.data.membros == [request.auth.uid];
+      allow update: if request.auth != null
+        && resource.data.admin == request.auth.uid
+        && request.resource.data.admin == resource.data.admin;
+      allow delete: if false;
+
+      // dados (criptografados) da área: só a equipe
+      match /{colecao}/{doc} {
+        allow read, write: if membro(a);
+      }
+    }
+  }
+}

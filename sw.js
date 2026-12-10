@@ -14,7 +14,7 @@ const ARQUIVOS = [
   './', 'index.html', 'app.css', 'manifest.webmanifest',
   'seeds.js', 'parser.js', 'core.js', 'ui.js', 'seguranca.js', 'acesso.js', 'treino.js', 'turnos.js', 'triagem.js', 'atacado.js', 'operacao.js',
   'memoria.js', 'cadastros.js', 'folhas.js', 'amarracao.js', 'pallet3d.js', 'cpedidos.js', 'expedicao.js',
-  'divergencias.js', 'inventario.js', 'contagem.js', 'rendimento.js', 'relatorios.js', 'pontos.js', 'registros.js', 'tv.js', 'backup.js', 'inicio.js', 'drive.js',
+  'divergencias.js', 'inventario.js', 'contagem.js', 'rendimento.js', 'relatorios.js', 'pontos.js', 'registros.js', 'tv.js', 'backup.js', 'nuvem.js', 'inicio.js', 'drive.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'icons/apple-touch-icon.png', 'icons/favicon-32.png'
 ];

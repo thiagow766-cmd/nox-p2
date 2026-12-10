@@ -108,8 +108,9 @@ function segTela(modo) {
     $('segForm').onsubmit = async ev => {
       ev.preventDefault(); const msg = $('segMsg');
       if (Date.now() < SEG.esperaAte) { msg.textContent = 'Muitas tentativas. Espere ' + Math.ceil((SEG.esperaAte - Date.now()) / 1000) + ' s.'; return; }
-      $('segOk').disabled = true; msg.textContent = 'Conferindo…';
-      try { const r = await segAbrirComSenha(SEG.meta, $('segU').value, $('segS').value); await segAtivarSessao(r); segLog(modo === 'trava' ? 'destravou' : 'entrou');
+      $('segOk').disabled = true; msg.textContent = 'Conferindo…'; const senhaDig = $('segS').value;
+      try { const r = await segAbrirComSenha(SEG.meta, $('segU').value, senhaDig); await segAtivarSessao(r); segLog(modo === 'trava' ? 'destravou' : 'entrou');
+        if (typeof nuvemAoEntrar === 'function') nuvemAoEntrar(r.user, senhaDig);   /* nuvem: mesma senha, traz o que mudou em outro PC */
         try { localStorage.setItem('noxp2-ultuser', r.user.id); } catch (e) {}
         el.hidden = true; el.innerHTML = ''; document.body.classList.remove('segon'); segMenu(); ok(r); }
       catch (e) { SEG.erros++; if (SEG.erros >= 5) SEG.esperaAte = Date.now() + Math.min(300, 15 * Math.pow(2, SEG.erros - 5)) * 1000; segLog('senha errada', (SEG.meta.usuarios.find(u => u.id === $('segU').value) || {}).nome);
@@ -136,7 +137,7 @@ function segEsqueci(el, ok) {
 }
 /** Chamado pelo carregar(): se há login, pede antes de abrir os dados. */
 async function segLoginInicial(meta) { SEG.meta = meta; SEG.on = true; await segTela('entrar'); }
-function segTravar() { if (!SEG.on || SEG.travado) return; if (typeof salvarJa === 'function' && S && M) salvarJa(); SEG.travado = true; if (typeof driveEsquecerAcesso === 'function') driveEsquecerAcesso();   /* travou: o acesso ao Google deste PC é desfeito */ segLog('travou'); fecharJanela && fecharJanela(); segTela('trava').then(() => { if (!segPode(telaAtual)) location.hash = '#painel'; else desenhar(); }); }
+function segTravar() { if (!SEG.on || SEG.travado) return; if (typeof salvarJa === 'function' && S && M) salvarJa(); SEG.travado = true; if (typeof driveEsquecerAcesso === 'function') driveEsquecerAcesso();   /* travou: o acesso ao Google deste PC é desfeito */ if (typeof nuvemSair === 'function') nuvemSair(); segLog('travou'); fecharJanela && fecharJanela(); segTela('trava').then(() => { if (!segPode(telaAtual)) location.hash = '#painel'; else desenhar(); }); }
 ['mousemove', 'mousedown', 'keydown', 'touchstart', 'wheel'].forEach(t => document.addEventListener(t, () => { SEG.ultAcao = Date.now(); }, { passive: true, capture: true }));
 setInterval(() => { if (SEG.on && !SEG.travado && Date.now() - SEG.ultAcao > (SEG.meta.min || SEG_MIN) * 60000) segTravar(); }, 20000);
 /* ---------- menu, permissões e quem está entrado ---------- */
@@ -155,6 +156,7 @@ TELAS.seguranca = function () {
     h += '<div class="card pad" style="max-width:720px"><h3>Ativar o login</h3><p>Ao ativar:</p><ul class="hint"><li>o app pede usuário e senha ao abrir e trava depois de ' + SEG_MIN + ' minutos parado;</li><li>os dados deste navegador (turno e cadastros) ficam <b>criptografados</b> — sem a senha ninguém lê, nem olhando os arquivos do navegador;</li><li>os backups (cópias, pasta e Google Drive) também saem criptografados;</li><li>cada pessoa entra com o próprio login e só vê o que o cargo dela permite (Encarregado, Expedição, Separação ou Conferente — você escolhe as permissões);</li><li>quem entra pela primeira vez ganha um treinamento das telas que pode usar.</li></ul>' +
       '<div class="flds"><label class="f">Administrador<input class="in" id="saNome" value="' + esc((M && M.resp) || RESP_PADRAO) + '"></label><label class="f">Senha (8 ou mais)<input class="in" type="password" id="saS" autocomplete="new-password"></label><label class="f">Repita a senha<input class="in" type="password" id="saS2" autocomplete="new-password"></label></div>' +
       '<div class="bar"><button class="bt pri" id="saAtivar">Ativar login e criptografar</button></div><p class="hint">Depois de ativar, o app mostra um <b>código de recuperação</b>. Guarde (imprima): é o único jeito de entrar se o administrador esquecer a senha.</p></div>';
+    if (typeof nuvemEntrarHtml === 'function') h += nuvemEntrarHtml();   // PC novo: traz os dados da nuvem
     if (typeof acCargosHtml === 'function') h += '<div style="margin-top:16px">' + acCargosHtml() + '</div>';
     $('v-seguranca').innerHTML = h; return;
   }
@@ -175,7 +177,8 @@ TELAS.seguranca = function () {
     '<datalist id="dlSegEq">' + (typeof expM === 'function' ? expM().equipe : []).map(n => '<option value="' + esc(n) + '">').join('') + '</datalist></div></div>';
   $('v-seguranca').innerHTML = h; return;
   }
-  h += '<div class="card pad"><h3>Proteção</h3><p class="hint">Dados criptografados neste navegador (AES-256). Trava depois de ' + (SEG.meta.min || SEG_MIN) + ' minutos parado. Depois de 5 senhas erradas, espera antes de tentar de novo.</p><div class="bar"><button class="bt" id="srNovo">Gerar novo código de recuperação</button><button class="bt" id="srTravar">Travar agora</button><button class="bt dng" id="srDesl">Desligar o login</button></div></div>';
+  if (typeof nuvemCartaoHtml === 'function') h += nuvemCartaoHtml();
+  h += '<div class="card pad" style="margin-top:16px"><h3>Proteção</h3><p class="hint">Dados criptografados neste navegador (AES-256). Trava depois de ' + (SEG.meta.min || SEG_MIN) + ' minutos parado. Depois de 5 senhas erradas, espera antes de tentar de novo.</p><div class="bar"><button class="bt" id="srNovo">Gerar novo código de recuperação</button><button class="bt" id="srTravar">Travar agora</button><button class="bt dng" id="srDesl">Desligar o login</button></div></div>';
   const lg = (SEG.meta.log || []).slice(-40).reverse();
   h += '<div class="card" style="margin-top:16px"><div class="hd"><h3>Registro de acesso</h3><span class="sub">Últimas entradas, travas e senhas erradas neste PC</span></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Quando</th><th>Quem</th><th>O quê</th></tr></thead><tbody>' + (lg.length ? lg.map(x => '<tr' + (/errada/.test(x.tipo) ? ' class="pz"' : '') + '><td>' + esc(new Date(x.em).toLocaleString('pt-BR')) + '</td><td>' + esc(x.nome) + '</td><td>' + esc(x.tipo) + '</td></tr>').join('') : '<tr><td colspan="3" class="hint">Nada ainda.</td></tr>') + '</tbody></table></div></div>';
   $('v-seguranca').innerHTML = h;
@@ -217,12 +220,13 @@ $('v-seguranca').addEventListener('click', async e => {
   if (t.dataset.sver) { const u = SEG.meta.usuarios.find(x => x.id === t.dataset.sver), el = $('sv_' + u.id); if (el.dataset.vis) { el.textContent = '••••••••'; delete el.dataset.vis; t.textContent = 'Ver'; return; }
     try { el.textContent = segBTxt(await segDecifra(SEG.admk, u.senha)); el.dataset.vis = 1; t.textContent = 'Esconder'; segLog('viu a senha de ' + u.nome); } catch (er) { aviso('Não consegui abrir a senha.', 'bad'); } return; }
   if (t.dataset.stroca) { segTrocarSenha(SEG.meta.usuarios.find(x => x.id === t.dataset.stroca)); return; }
-  if (t.dataset.stira) { const u = SEG.meta.usuarios.find(x => x.id === t.dataset.stira); janela('Tirar ' + u.nome + '?', '<p>' + esc(u.nome) + ' não consegue mais entrar neste PC.</p>', [['Tirar', 'dng', () => { SEG.meta.usuarios = SEG.meta.usuarios.filter(x => x !== u); segLog('tirou o usuário ' + u.nome); salvarJa(); desenhar(); }], ['Cancelar', '', null]]); return; }
+  if (t.dataset.stira) { const u = SEG.meta.usuarios.find(x => x.id === t.dataset.stira); janela('Tirar ' + u.nome + '?', '<p>' + esc(u.nome) + ' não consegue mais entrar neste PC.</p>', [['Tirar', 'dng', () => { if (typeof nuvemAtiva === 'function' && nuvemAtiva()) nuvemTirarMembro(u).catch(er => aviso('Nuvem: ' + er.message, 'bad')).then(() => salvarJa()); SEG.meta.usuarios = SEG.meta.usuarios.filter(x => x !== u); segLog('tirou o usuário ' + u.nome); salvarJa(); desenhar(); }], ['Cancelar', '', null]]); return; }
   if (t.id === 'snAdd') { const nome = $('snNome').value.trim().toUpperCase(); let s = $('snS').value; if (!nome) { aviso('Digite o nome.', 'bad'); return; }
     if (SEG.meta.usuarios.some(u => normE(u.nome) === normE(nome))) { aviso('Já existe um usuário com esse nome.', 'bad'); return; }
     if (!s) s = segCodigo().slice(0, 4).toLowerCase() + String(segRnd(1)[0] % 90 + 10); if (s.length < 6) { aviso('A senha precisa de 6 caracteres ou mais.', 'bad'); return; }
     const u = { id: 'u' + Date.now().toString(36), nome, papel: 'turno', cargo: $('snCargo').value, ajuste: {}, criado: new Date().toISOString(), por: SEG.user.nome };
     await segEmbrulhar(u, s, SEG.dekRaw, null); u.senha = await segCifra(SEG.admk, segTxtB(s)); SEG.meta.usuarios.push(u); segLog('criou o usuário ' + nome + ' (' + acNomeCargo(u.cargo) + ')'); salvarJa(); desenhar();
+    if (typeof nuvemAtiva === 'function' && nuvemAtiva()) nuvemNovoMembro(u, s).then(() => { salvarJa(); aviso(nome + ' também já entra pela nuvem.'); }).catch(er => aviso('Nuvem: não consegui criar ' + nome + ' (' + er.message + ').', 'bad'));
     janela('Pessoa criada', '<p><b>' + esc(nome) + '</b> (' + esc(acNomeCargo(u.cargo)) + ') já pode entrar neste PC com a senha:</p><p style="font:700 22px ui-monospace,Consolas,monospace;text-align:center">' + esc(s) + '</p><p class="hint">Você vê essa senha de novo em Usuários → Ver.</p>'); return; }
   if (t.id === 'srNovo') { const cod = segCodigo(), salt = segRnd(16), K = await segKek(segNormCod(cod), salt, SEG_ITER); SEG.meta.rec = { salt: b64e(salt), iter: SEG_ITER, dek: await segCifra(K, SEG.dekRaw), admk: await segCifra(K, SEG.admkRaw) }; segLog('gerou novo código de recuperação'); salvarJa(); segMostrarCodigo(cod); return; }
   if (t.id === 'srTravar') { segTravar(); return; }
@@ -232,5 +236,6 @@ function segTrocarSenha(u) {
   const proprio = SEG.user && SEG.user.id === u.id, min = u.papel === 'admin' ? 8 : 6;
   janela('Trocar a senha de ' + u.nome, '<div class="flds"><label class="f">Nova senha (' + min + ' ou mais)<input class="in" type="password" id="stS" autocomplete="new-password"></label><label class="f">Repita<input class="in" type="password" id="stS2" autocomplete="new-password"></label></div>',
     [['Trocar', 'pri', () => { const s = $('stS').value; if (s.length < min) { aviso('A senha precisa de ' + min + ' caracteres ou mais.', 'bad'); return false; } if (s !== $('stS2').value) { aviso('As senhas não são iguais.', 'bad'); return false; }
-      (async () => { await segEmbrulhar(u, s, SEG.dekRaw, u.papel === 'admin' ? SEG.admkRaw : null); if (u.papel !== 'admin' && SEG.admk) u.senha = await segCifra(SEG.admk, segTxtB(s)); segLog('trocou a senha de ' + u.nome); salvarJa(); desenhar(); aviso('Senha ' + (proprio ? 'trocada.' : 'de ' + u.nome + ' trocada.')); })().catch(er => aviso('Não consegui trocar: ' + er.message, 'bad')); }], ['Cancelar', '', null]]);
+      (async () => { if (typeof nuvemAtiva === 'function' && nuvemAtiva()) { const antiga = !proprio && u.senha && SEG.admk ? segBTxt(await segDecifra(SEG.admk, u.senha)) : ''; await nuvemTrocarSenha(u, antiga, s).catch(er => aviso('Nuvem: a senha não foi trocada lá (' + er.message + ').', 'bad')); }
+        await segEmbrulhar(u, s, SEG.dekRaw, u.papel === 'admin' ? SEG.admkRaw : null); if (u.papel !== 'admin' && SEG.admk) u.senha = await segCifra(SEG.admk, segTxtB(s)); segLog('trocou a senha de ' + u.nome); salvarJa(); desenhar(); aviso('Senha ' + (proprio ? 'trocada.' : 'de ' + u.nome + ' trocada.')); })().catch(er => aviso('Não consegui trocar: ' + er.message, 'bad')); }], ['Cancelar', '', null]]);
 }
