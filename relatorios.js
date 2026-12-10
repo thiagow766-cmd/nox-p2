@@ -62,7 +62,7 @@ function blocosTara(D) {
         rows: t.lojas.map(L => R(['Loja ' + L.loja, String(L.c), String(L.a), String(L.m), String(L.p), L.s ? String(L.s) : '', L.media ? 'sim' : 'não'], L.media ? 'pz' : '')) }];
 }
 /* ---------- divergências do período (pela data do turno; sem turno, pela data da reclamação) ---------- */
-const stDiv = st => { const t = normE(st || 'Aberta'); return /IMPROCEDENTE/.test(t) ? 'improc' : /PROCEDENTE/.test(t) ? 'proc' : /^RESOLVID/.test(t) ? 'resol' : /ANALISE/.test(t) ? 'analise' : /AGUARDANDO/.test(t) ? 'aguard' : t === 'ABERTA' ? 'aberta' : 'outro'; };
+const stDiv = st => { const t = normE(st || 'Aberta'); return /IMPROCEDENTE|^RECUSADA/.test(t) ? 'improc' : /PROCEDENTE|^ACEITA/.test(t) ? 'proc' : /^RESOLVID/.test(t) ? 'resol' : /ANALISE/.test(t) ? 'analise' : /AGUARDANDO/.test(t) ? 'aguard' : t === 'ABERTA' ? 'aberta' : 'outro'; };
 /** Uma linha de contagem (para loja, produto, tipo, fornecedor, pessoa…). */
 const novoGrupo = nome => ({ nome, n: 0, nfs: new Set(), aberta: 0, resp: 0, resol: 0, proc: 0, improc: 0, foraPrazo: 0, kgRecl: 0, kgAceito: 0, kgTol: 0, unRecl: 0, unAceito: 0, dias: [], tipos: {} });
 function somaGrupo(g, y) {
@@ -182,8 +182,8 @@ function folhaRel(k, per, ant) {
     else {
       bl.push({ pag: bl.length > 0, titulo: 'Divergências — resumo', cols: ['Indicador', 'Valor'], w: [0, 160], num: [1], fonte: 10, rows: [
         R(['Divergências registradas', nf(G.n, 0) + ' em ' + G.nfs.size + ' NF(s)']), R(['Respondidas (saíram de “Aberta”)', String(G.resp)]), R(['Ainda abertas', String(G.aberta)]),
-        R(['Resolvidas', String(G.resol) + (d.media !== null ? ' · média de ' + nf(d.media, 1) + ' dia(s) até resolver' : '')]), R(['Aceitas (procedentes)', String(G.proc) + (G.resol ? ' · ' + nf(G.proc / G.resol * 100, 0) + '% das resolvidas' : '')]), R(['Recusadas (improcedentes)', String(G.improc)]),
-        R(['Reclamadas fora das 48 h', String(G.foraPrazo)]), R(['Kg reclamados (peso)', nf(G.kgRecl, 1) + ' kg']), R(['Kg aceitos de quebra (procedentes)', nf(G.kgAceito, 1) + ' kg']), R(['Kg dentro da tolerância (até ' + DIV_TOL_KG + ' kg por produto/loja)', nf(G.kgTol, 1) + ' kg']),
+        R(['Resolvidas', String(G.resol) + (d.media !== null ? ' · média de ' + nf(d.media, 1) + ' dia(s) até resolver' : '')]), R(['Aceitas (erro do CD)', String(G.proc) + (G.resol ? ' · ' + nf(G.proc / G.resol * 100, 0) + '% das resolvidas' : '')]), R(['Recusadas (CD correto)', String(G.improc)]),
+        R(['Reclamadas fora das 48 h', String(G.foraPrazo)]), R(['Kg reclamados (peso)', nf(G.kgRecl, 1) + ' kg']), R(['Kg aceitos de quebra (erro do CD)', nf(G.kgAceito, 1) + ' kg']), R(['Kg dentro da tolerância (até ' + DIV_TOL_KG + ' kg por produto/loja)', nf(G.kgTol, 1) + ' kg']),
         R(['Peso fora da tolerância', String(d.foraTol)]), R(['Unidades aceitas (quantidade, avaria, não recebido)', nf(G.unAceito, 0)])] });
       bl.push(blocoDivG('Divergências por tipo', 'Tipo', d.tipo));
       bl.push(blocoDivG('Divergências por loja', 'Loja', d.loja));

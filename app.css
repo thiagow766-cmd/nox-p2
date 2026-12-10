@@ -333,3 +333,6 @@ td.desc{white-space:normal;min-width:170px}.dmConta{max-width:210px}.dmL{display
 .obsr .obq{width:52px;padding:3px 6px;font-size:12px;margin-right:4px}
 
 .ctg [data-ctq],.ctg [data-ctk]{width:130px!important}
+
+.ptDesc{color:var(--bad);background:var(--badSoft);border:0;font-weight:700}
+.ptDet td{white-space:normal;vertical-align:top}.ptDet td:first-child,.ptDet td:last-child{white-space:nowrap}

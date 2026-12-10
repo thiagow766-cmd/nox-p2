@@ -65,7 +65,7 @@
   await caso('Inventário: números no jeito brasileiro ("1.068,5" e "1068.5")', () => igual([numInv('1.068,5'), numInv('1068.5'), numInv('')], [1068.5, 1068.5, '']));
 
   /* ---------- Divergências ---------- */
-  await caso('Divergências: texto digitado vira a opção padrão ("resolvida procedente")', () => igual([canonDiv('tipo', 'nao recebido'), canonDiv('status', 'resolvida   procedente'), canonDiv('tipo', 'Troca')], ['Não recebido', 'Resolvida — procedente', 'Troca']));
+  await caso('Divergências: texto digitado vira a opção padrão ("resolvida procedente")', () => igual([canonDiv('tipo', 'nao recebido'), canonDiv('status', 'resolvida   procedente'), canonDiv('status', 'Resolvida — improcedente'), canonDiv('tipo', 'Troca'), stDiv('Aceita — erro do CD'), stDiv('Resolvida — procedente'), stDiv('Recusada — CD correto'), divResolv('Recusada — CD correto')], ['Não recebido', 'Aceita — erro do CD', 'Recusada — CD correto', 'Troca', 'proc', 'proc', 'improc', true]));
   await caso('Relatório de divergências: 28 kg reclamados, 25 aceitos, 7 na tolerância, 1,8 dia até resolver', () => {
     const dv = (id, o) => Object.assign({ id, dRec: '2026-11-27', turno: '2026-11-26', status: 'Aberta' }, o);
     M.div = [dv('a', { loja: '15', tipo: 'Peso', env: 500, rec: 488, status: 'Resolvida — procedente', resolvido: '2026-11-29' }), dv('b', { loja: '15', tipo: 'Peso', env: 200, rec: 197, status: 'Resolvida — improcedente', resolvido: '2026-11-28' }),

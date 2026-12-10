@@ -9,6 +9,8 @@ window.NOX_PRONTO = carregar().then(() => {
   // responsável: o nome curto antigo vira o nome completo
   if (!M.resp || /^thiago$/i.test(M.resp.trim())) M.resp = RESP_PADRAO; if (!S.resp || /^thiago$/i.test(S.resp.trim())) S.resp = M.resp;
   if (M.inv && M.inv.atual && /^thiago$/i.test(s_(M.inv.atual.resp).trim())) M.inv.atual.resp = RESP_PADRAO;
+  // divergências: nomes novos dos status (Aceita — erro do CD / Recusada — CD correto)
+  if (typeof divStNovo === 'function' && Array.isArray(M.div)) { let n = 0; M.div.forEach(x => { const v = divStNovo(x.status); if (v !== x.status) { x.status = v; n++; } }); if (n) salvar(); }
   // a Expedição do dia do turno se refaz pela Separação/Pesagem (só preenche o que está vazio ou ainda automático)
   try { if (typeof syncExpTurno === 'function' && syncExpTurno()) salvar(); } catch (e) { console.warn('Ligação Expedição ao abrir:', e); }
   // pallets descidos com a conta nova (fração do pallet incompleto) também nos dias já lançados — uma vez só

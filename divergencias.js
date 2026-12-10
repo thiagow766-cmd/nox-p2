@@ -4,9 +4,14 @@ const DIV_TOL_KG = 5, DIV_DIAS = 10, DIV_PRAZO = 2;
 const DIV_TIPOS = ['Peso', 'Não recebido', 'Quantidade', 'Avaria'];
 const DIV_BAL = ['Chão', 'Pescoço'];
 const DIV_PESOU = ['Sim', 'Não', 'Pedi para repesar'];
-const DIV_STATUS = ['Aberta', 'Em análise', 'Aguardando loja', 'Resolvida — procedente', 'Resolvida — improcedente'];
+// nomes claros (09/12): "Aceita — erro do CD" (antes "Resolvida — procedente": a loja tinha razão, conta como erro e tira ponto)
+// e "Recusada — CD correto" (antes "Resolvida — improcedente": a loja não tinha razão, ninguém perde ponto)
+const DIV_ACEITA = 'Aceita — erro do CD', DIV_RECUSADA = 'Recusada — CD correto';
+const DIV_STATUS = ['Aberta', 'Em análise', 'Aguardando loja', DIV_ACEITA, DIV_RECUSADA];
+/** Nome antigo → nome novo (divergências já lançadas, backups e planilhas antigas). */
+function divStNovo(st) { const t = normE(st || ''); if (/IMPROCEDENTE/.test(t)) return DIV_RECUSADA; if (/PROCEDENTE/.test(t)) return DIV_ACEITA; return st; }
 const divM = () => { if (!M.div) M.div = []; return M.div; };
-const divResolv = st => /^RESOLVID/.test(normE(st));
+const divResolv = st => /^(RESOLVID|ACEITA|RECUSADA)/.test(normE(st));
 const isoDeBr = t => { const m = /^(\d{2})\/(\d{2})\/(\d{4})/.exec(s_(t)); return m ? m[3] + '-' + m[2] + '-' + m[1] : (/^\d{4}-\d{2}-\d{2}/.test(s_(t)) ? s_(t).slice(0, 10) : ''); };
 const diasEntre = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
 const somaIso = (a, n) => { const d = new Date(a + 'T12:00:00'); d.setDate(d.getDate() + n); return isoD(d); };
@@ -62,7 +67,7 @@ function divFiltrar() {
   return divM().filter(x => (divF.st === 'todas' || (divF.st === 'abertas' ? !divResolv(x.status) : divResolv(x.status))) && (!divF.tipo || x.tipo === divF.tipo) && (!divF.loja || x.loja === divF.loja) && (!divF.mes || s_(x.dRec).slice(0, 7) === divF.mes) &&
     (!divF.q || normF([x.nf, x.prod, x.cod, x.gtin, x.forn, x.obs, x.sep, x.conf].join(' ')).indexOf(normF(divF.q)) >= 0)).sort((a, b) => (b.dRec || '') < (a.dRec || '') ? -1 : 1);
 }
-const stPill = st => '<span class="st ' + (divResolv(st) ? (/proced/.test(st) && !/improc/.test(st) ? 'bad' : 'ok') : st === 'Aberta' ? 'w' : '') + '">' + esc(st || 'Aberta') + '</span>';
+const stPill = st => '<span class="st ' + (divResolv(st) ? (stDiv(st) === 'proc' ? 'bad' : 'ok') : st === 'Aberta' ? 'w' : '') + '">' + esc(st || 'Aberta') + '</span>';
 const okPill = (o, curto) => o.ok === null ? '<span class="hint">—</span>' : '<span class="st ' + (o.ok ? 'ok' : 'bad') + '" title="' + esc(o.txt) + '">' + esc(curto ? (o.ok ? 'Sim' : 'Não') : o.txt) + '</span>';
 TELAS.divergencias = function () {
   const L = divM(), cp = cpEnvios(), C = L.map(x => ({ x, c: calcDiv(x, cp) })), ab = C.filter(y => !divResolv(y.x.status)), pz = C.filter(y => y.c.prazo.ok === false), pf = C.filter(y => y.x.tipo === 'Peso' && y.c.tol.ok === false), kgT = C.filter(y => y.x.tipo === 'Peso' && y.c.dif !== null).reduce((a, y) => a + y.c.dif, 0);
@@ -91,7 +96,7 @@ function painelDiv(C0) {
   let h = '<div class="bar"><select class="in" id="dvPer"><option value="">Todo o período</option>' + meses.map(m => '<option value="' + m + '"' + (divPer === m ? ' selected' : '') + '>' + nomeMes(m) + '</option>').join('') + '</select></div>';
   if (!C.length) return h + semDados('Sem divergências no período.');
   const peso = C.filter(y => y.x.tipo === 'Peso' && y.c.dif !== null);
-  h += kpiStrip([['Divergências', C.length, [...new Set(C.map(y => y.x.nf).filter(Boolean))].length + ' NF(s)'], ['Abertas', C.filter(y => !divResolv(y.x.status)).length, ''], ['Procedentes', C.filter(y => y.x.status === 'Resolvida — procedente').length, 'erro do CD'], ['Improcedentes', C.filter(y => y.x.status === 'Resolvida — improcedente').length, 'loja sem razão'], ['Fora das 48 h', C.filter(y => y.c.prazo.ok === false).length, ''], ['Peso: diferença total', nf(peso.reduce((a, y) => a + y.c.dif, 0), 3) + ' kg', peso.filter(y => y.c.tol.ok === false).length + ' fora da tolerância']]);
+  h += kpiStrip([['Divergências', C.length, [...new Set(C.map(y => y.x.nf).filter(Boolean))].length + ' NF(s)'], ['Abertas', C.filter(y => !divResolv(y.x.status)).length, ''], ['Aceitas', C.filter(y => stDiv(y.x.status) === 'proc').length, 'erro do CD'], ['Recusadas', C.filter(y => stDiv(y.x.status) === 'improc').length, 'CD correto'], ['Fora das 48 h', C.filter(y => y.c.prazo.ok === false).length, ''], ['Peso: diferença total', nf(peso.reduce((a, y) => a + y.c.dif, 0), 3) + ' kg', peso.filter(y => y.c.tol.ok === false).length + ' fora da tolerância']]);
   const bloco = (tit, G, cor, larg) => { const mx = G.length ? G[0].n : 0; return '<div class="card"><div class="hd"><h3>' + tit + '</h3></div><div class="bd">' + G.slice(0, 10).map(g => '<div class="hbr"' + (larg ? ' style="grid-template-columns:' + larg + 'px minmax(0,1fr) 40px"' : '') + ' title="' + esc(g.k) + ' — ' + g.n + ' divergência(s)' + (g.kg ? ' · ' + nf(g.kg, 3) + ' kg' : '') + (g.proc ? ' · ' + g.proc + ' procedente(s)' : '') + '"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(g.k) + '</span><div class="t"><i style="width:' + (mx ? g.n / mx * 100 : 0) + '%;background:' + (cor || 'var(--acc)') + '"></i></div><span class="v">' + g.n + '</span></div>').join('') + (G.length > 10 ? '<div class="hint">+ ' + (G.length - 10) + '</div>' : '') + '</div></div>'; };
   h += '<div class="g3" style="margin-bottom:16px">' + bloco('Por tipo', grupoDiv(C, y => y.x.tipo)) + bloco('Por status', grupoDiv(C, y => y.x.status || 'Aberta'), 'var(--amb)') + bloco('Por loja', grupoDiv(C, y => y.x.loja ? 'Loja ' + y.x.loja : '')) + '</div>';
   h += '<div class="g3" style="margin-bottom:16px">' + bloco('Por produto', grupoDiv(C, y => y.x.prod), '', 210) + bloco('Por fornecedor', grupoDiv(C, y => y.x.forn), 'var(--amb)', 160) + bloco('Balança e pesagem da loja', grupoDiv(C.filter(y => y.x.tipo === 'Peso'), y => (y.x.bal ? 'Balança ' + y.x.bal.toLowerCase() : 'Balança ?') + ' · pesou certo: ' + (y.x.pesou || '?')), '', 210) + '</div>';
@@ -106,7 +111,7 @@ const segH = (id, lista, v) => '<span class="seg" data-fs="' + id + '">' + lista
 const DIV_LISTAS = { tipo: DIV_TIPOS, bal: DIV_BAL, pesou: DIV_PESOU, status: DIV_STATUS };
 const chaveTxt = v => normE(v).replace(/[^A-Z0-9]/g, '');
 /** Se o texto digitado for uma das opções (sem ligar para acento, maiúscula ou pontuação), usa a forma padrão; senão guarda como foi digitado. */
-function canonDiv(f, v) { v = s_(v).trim().replace(/\s+/g, ' '); const L = DIV_LISTAS[f]; if (!L || !v) return v; const k = chaveTxt(v); return L.find(o => chaveTxt(o) === k) || v; }
+function canonDiv(f, v) { v = s_(v).trim().replace(/\s+/g, ' '); const L = DIV_LISTAS[f]; if (!L || !v) return v; if (f === 'status' && divStNovo(v) !== v) return divStNovo(v);   /* "resolvida procedente" (nome antigo) vira o novo */ const k = chaveTxt(v); return L.find(o => chaveTxt(o) === k) || v; }
 const sugH = (id, rot, v, larg) => '<label class="f">' + rot + '<input class="in" style="width:' + (larg || 170) + 'px" data-df="' + id + '" list="dvL_' + id + '" value="' + esc(v || '') + '" placeholder="digite ou escolha"><datalist id="dvL_' + id + '">' + DIV_LISTAS[id].map(o => '<option value="' + esc(o) + '">').join('') + '</datalist></label>' + segH(id, DIV_LISTAS[id], v);
 function abrirDiv(x, manter) {
   const novo = !x; x = x ? Object.assign({}, x) : Object.assign({ id: 'd' + Date.now().toString(36), dRec: isoHoje(), tipo: 'Peso', status: 'Aberta' }, manter || {}); divEdit = x;
@@ -217,7 +222,8 @@ function salvarDiv(outro) {
   const x = divEdit; document.querySelectorAll('#mcorpo [data-df]').forEach(el => lerCampo(el.dataset.df, el.value));
   if (!x.loja || (!x.cod && !x.gtin && !x.prod)) { aviso('Preencha a loja e o GTIN (ou o produto).', 'bad'); return false; }
   if (!x.tipo) { aviso('Digite ou escolha o tipo.', 'bad'); return false; }
-  if (!x.status) x.status = 'Aberta';
+  if (!x.status) x.status = 'Aberta'; x.status = divStNovo(x.status);
+  { const c = calcDiv(x); if (stDiv(x.status) === 'proc' && x.tipo === 'Peso' && c.tol && c.tol.ok) aviso('Atenção: a diferença está dentro da tolerância (até ' + DIV_TOL_KG + ' kg) e foi marcada como erro do CD — o conferente do peso perde 3 pontos.', 'bad'); }
   delete x._achou; delete x._unCp; delete x._gtinOk;
   const L = divM(), i = L.findIndex(y => y.id === x.id), ant = i >= 0 ? L[i] : null;
   if (divResolv(x.status) && !(ant && divResolv(ant.status))) x.resolvido = isoHoje(); if (!divResolv(x.status)) delete x.resolvido;

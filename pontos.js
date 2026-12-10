@@ -10,7 +10,7 @@
        (Contagem de paletes, quadro "Frigorífico, transferência e peso" — decisão do Thiago, 07/12; antes era 0,5);
      - conferente da saída (Conf. total): os pallets da loja; conferente do peso (Conf. peso): os lotes pesados.
    PERDE (só o conferente do dia, automático — Conf. total, ou Conf. peso se a divergência é de peso):
-     - divergência aceita (procedente): −3; no peso, mais −1 a cada 5 kg além da tolerância;
+     - divergência aceita ("Aceita — erro do CD", antes "procedente"): −3; no peso, mais −1 a cada 5 kg além da tolerância;
      - divergência aberta há mais de 48 h: −1 (some quando ela é recusada);
      - peso autorizado fora da média na Pesagem: −0,5 por lote (Conf. peso);
      - quem separou o item da divergência aceita: −1.
@@ -61,7 +61,7 @@ function ptsTurno() { const o = { pal: palCalcLojas(), pux: puxTurno(), aut: aut
 /* ---------- conta do período ---------- */
 function pallLoja(d, l) { const c = ((M.contagem || {})[d] || { lojas: {} }).lojas[l] || {}, real = n_(c.pal); if (real > 0) return { n: real, real: true }; const calc = n_((((expDia(d) || {}).pts || {}).pal || {})[l]); return { n: calc, real: false }; }
 function pontosPeriodo(datas) {
-  const P = {}, pes = n => P[n] = P[n] || { nome: n, sepPal: 0, puxPal: 0, reb: 0, contF: 0, puxPeso: 0, confPal: 0, confLotes: 0, dAceita: 0, dGrav: 0, dAberta: 0, dSep: 0, dAut: 0, seq: 0, conf: new Set(), err: new Set(), dias: {} };
+  const P = {}, pes = n => P[n] = P[n] || { nome: n, sepPal: 0, puxPal: 0, reb: 0, contF: 0, puxPeso: 0, confPal: 0, confLotes: 0, dAceita: 0, dGrav: 0, dAberta: 0, dSep: 0, dAut: 0, seq: 0, conf: new Set(), err: new Set(), dias: {}, det: [] };
   const eq = new Set((expM().equipe || []).map(normE)), ok = n => eq.has(n);
   const lojasPal = {};
   datas.forEach(d => {
@@ -74,7 +74,7 @@ function pontosPeriodo(datas) {
       if (pal && seps.length) seps.forEach(n => { pes(n).sepPal += pal / seps.length; });
       const ct = lerConf(r.cTot).filter(ok); ct.forEach(n => { const p = pes(n); p.confPal += pal / ct.length; p.conf.add(d + '|' + l + '|t'); p.dias[d] = 1; });
       const cp = lerConf(r.cPeso).filter(ok), lotes = n_(r.lotes) || lerCelula(r.pesos).total, aut = n_((pt.aut || {})[l]);
-      cp.forEach(n => { const p = pes(n); if (lotes) p.confLotes += lotes / cp.length; p.conf.add(d + '|' + l + '|p'); p.dias[d] = 1; if (aut) p.dAut += PTS.aut * aut; });
+      cp.forEach(n => { const p = pes(n); if (lotes) p.confLotes += lotes / cp.length; p.conf.add(d + '|' + l + '|p'); p.dias[d] = 1; if (aut) { p.dAut += PTS.aut * aut; p.det.push({ d, t: 'Loja ' + l + ': ' + aut + ' lote(s) de peso autorizado(s) fora da média na Pesagem (−' + nf(PTS.aut, 1) + ' cada)', v: PTS.aut * aut }); } });
     });
     Object.keys(pt.pux || {}).forEach(n => { if (ok(n)) pes(n).puxPal += n_(pt.pux[n]); });
     (cont.fech || []).forEach(f => { const n = normE(f.nome); if (!n) return; pes(n).reb += n_(f.reb); pes(n).contF += n_(f.cont); pes(n).puxPeso += n_(f.pux); });
@@ -85,9 +85,12 @@ function pontosPeriodo(datas) {
     const st = typeof stDiv === 'function' ? stDiv(x.status) : '', r = expLinha(expDia(x.turno), String(x.loja)), peso = x.tipo === 'Peso', conf = lerConf(peso ? r.cPeso : r.cTot).filter(ok);
     if (st === 'proc') {
       const c = calcDiv(x, cpE), falta = c.dif !== null && c.dif < 0 ? -c.dif : 0, extra = peso ? Math.floor(Math.max(0, falta - DIV_TOL_KG) / PTS.kgPasso) : 0;
-      conf.forEach(n => { const p = pes(n); p.dAceita += PTS.aceita; p.dGrav += extra; p.err.add(x.turno + '|' + x.loja + '|' + (peso ? 'p' : 't')); (ruins[n] = ruins[n] || {})[x.turno] = 1; });
-      nomesSep(x.sep).filter(ok).forEach(n => { pes(n).dSep += PTS.sep; });
-    } else if (st !== 'improc' && st !== 'resol' && x.dRec && diasEntre(x.dRec, isoHoje()) > 2) conf.forEach(n => { pes(n).dAberta += PTS.aberta; });
+      const qual = 'Loja ' + x.loja + ' · ' + (x.prod || x.cod || x.gtin || '') + ' · NF ' + (x.nf || '—') + ' (' + x.tipo + (c.dif !== null ? ', diferença ' + nf(c.dif, peso ? 1 : 0) + (peso ? ' kg' : ' un') : '') + (peso && c.tol && c.tol.ok ? ', DENTRO da tolerância' : '') + ')';
+      conf.forEach(n => { const p = pes(n); p.dAceita += PTS.aceita; p.dGrav += extra; p.err.add(x.turno + '|' + x.loja + '|' + (peso ? 'p' : 't')); (ruins[n] = ruins[n] || {})[x.turno] = 1;
+        p.det.push({ d: x.turno, t: 'Divergência aceita como erro do CD, como conferente ' + (peso ? 'do peso' : 'da saída') + ': ' + qual, v: PTS.aceita });
+        if (extra) p.det.push({ d: x.turno, t: 'Gravidade: faltaram ' + nf(falta, 1) + ' kg, ' + nf(falta - DIV_TOL_KG, 1) + ' além da tolerância (−1 a cada ' + PTS.kgPasso + ' kg): ' + qual, v: extra }); });
+      nomesSep(x.sep).filter(ok).forEach(n => { pes(n).dSep += PTS.sep; pes(n).det.push({ d: x.turno, t: 'Separou o item da divergência aceita: ' + qual, v: PTS.sep }); });
+    } else if (st !== 'improc' && st !== 'resol' && x.dRec && diasEntre(x.dRec, isoHoje()) > 2) conf.forEach(n => { pes(n).dAberta += PTS.aberta; pes(n).det.push({ d: x.turno, t: 'Divergência aberta há mais de 48 h (some quando for respondida): Loja ' + x.loja + ' · ' + (x.prod || x.cod || '') + ' · NF ' + (x.nf || '—'), v: PTS.aberta }); });
   });
   // sequência limpa: a cada 10 turnos seguidos conferindo sem divergência aceita, +2
   Object.values(P).forEach(p => { let s = 0; Object.keys(p.dias).sort().forEach(d => { if ((ruins[p.nome] || {})[d]) s = 0; else { s++; if (s % PTS.seqDias === 0) p.seq += PTS.seqBonus; } }); });
@@ -98,12 +101,13 @@ function pontosPeriodo(datas) {
 }
 /* ---------- quadros (Painel e Relatórios) ---------- */
 const f1 = v => nf(Math.round(v * 10) / 10, 1);
+let _ptsUlt = null;   // último quadro desenhado (para abrir o detalhe dos descontos)
 function quadroPontosHtml(R) {
-  if (!R.L.length) return '';
+  if (!R.L.length) return ''; _ptsUlt = R;
   const confs = R.L.filter(p => p.lojasConf);
   return '<div class="card" style="margin-bottom:16px"><div class="hd"><h3>Pontos de pallets e conferência</h3><span class="sub">1 pallet = 1 ponto · frigorífico, transferência e peso = 0,2 por pallet · descontos só do conferente do dia · só o administrador vê</span></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Colaborador</th><th class="n">Pallets separados</th><th class="n">Pallets descidos</th><th class="n" title="rebateu o frigorífico / contou frigorífico e transferência / puxou pallets de peso">Frig. / transf. / peso</th><th class="n">Pallets conferidos</th><th class="n">Lotes de peso conferidos</th><th class="n">Sequência</th><th class="n">Descontos</th><th class="n">Pontos</th><th class="n">Acerto</th></tr></thead><tbody>' +
     R.L.map(p => '<tr><td><b>' + esc(p.nome) + '</b></td><td class="n">' + f1(p.sepPal) + '</td><td class="n">' + f1(p.puxPal) + '</td><td class="n">' + (p.reb || p.contF || p.puxPeso ? nf(p.reb, 0) + ' / ' + nf(p.contF, 0) + ' / ' + nf(p.puxPeso, 0) : '—') + '</td><td class="n">' + f1(p.confPal) + '</td><td class="n">' + f1(p.confLotes) + '</td><td class="n">' + (p.seq ? '+' + p.seq : '—') + '</td>' +
-      '<td class="n"' + (p.desc ? ' title="' + esc(['aceitas −' + p.dAceita, p.dGrav ? 'gravidade −' + p.dGrav : '', p.dAberta ? 'abertas −' + p.dAberta : '', p.dAut ? 'peso autorizado −' + f1(p.dAut) : '', p.dSep ? 'separou item com divergência −' + p.dSep : ''].filter(x => x && !/−0$/.test(x)).join(' · ')) + '"' : '') + '>' + (p.desc ? '<span class="bd">−' + f1(p.desc) + '</span>' : '—') + '</td><td class="n"><b>' + f1(p.pontos) + '</b></td>' +
+      '<td class="n"' + (p.desc ? ' title="' + esc(['aceitas −' + p.dAceita, p.dGrav ? 'gravidade −' + p.dGrav : '', p.dAberta ? 'abertas −' + p.dAberta : '', p.dAut ? 'peso autorizado −' + f1(p.dAut) : '', p.dSep ? 'separou item com divergência −' + p.dSep : ''].filter(x => x && !/−0$/.test(x)).join(' · ')) + '"' : '') + '>' + (p.desc ? '<button class="ac ptDesc" data-pdesc="' + esc(p.nome) + '" title="Ver de onde vem cada desconto">−' + f1(p.desc) + '</button>' : '—') + '</td><td class="n"><b>' + f1(p.pontos) + '</b></td>' +
       '<td class="n">' + (p.indice === null ? '—' : '<span class="st ' + (p.indice >= 99 ? 'ok' : p.indice >= 95 ? 'w' : 'bad') + '">' + nf(p.indice, 1) + '%</span> <span class="hint">' + p.lojasConf + ' lojas</span>') + '</td></tr>').join('') +
     '</tbody></table></div>' + (confs.length ? '<div class="bd hint">Acerto = lojas conferidas sem divergência aceita. Passe o mouse nos descontos para ver de onde vêm.</div>' : '') + '</div>';
 }
@@ -123,6 +127,16 @@ function blocosPontos(R) {
   return b;
 }
 const R_ = (c, cls) => R(c, cls);
+/** Janela com cada desconto de uma pessoa no período (dia, motivo e pontos). */
+function detalheDescontos(nome) {
+  const p = ((_ptsUlt || {}).L || []).find(x => x.nome === nome); if (!p) return;
+  const L = (p.det || []).slice().sort((a, b) => s_(a.d).localeCompare(s_(b.d)));
+  janela('Descontos de ' + nome, '<div class="tw"><table class="lt ptDet"><thead><tr><th>Turno</th><th>Por quê</th><th class="n">Pontos</th></tr></thead><tbody>' +
+    L.map(x => '<tr><td>' + esc(br(x.d)) + '</td><td>' + esc(x.t) + '</td><td class="n"><b>−' + f1(x.v) + '</b></td></tr>').join('') +
+    '<tr class="tot"><td>TOTAL</td><td></td><td class="n">−' + f1(L.reduce((a, x) => a + x.v, 0)) + '</td></tr></tbody></table></div>' +
+    '<p class="hint">Regras: divergência aceita −3 para o conferente do dia (do peso, se for de peso; da saída nos outros tipos) e −1 para quem separou o item; no peso, mais −1 a cada 5 kg além da tolerância; aberta há mais de 48 h −1; lote de peso autorizado fora da média −0,5.</p>');
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-pdesc]'); if (b) detalheDescontos(b.dataset.pdesc); });
 /* ---------- Empilhador: quem desceu cada produto ---------- */
 function desceuTd(cod) {
   const v = (S.desceu || {})[cod] || '', X = (S.desceuMais || {})[cod] || [], ec = esc(cod), i = itens().find(x => x.cod === cod);
