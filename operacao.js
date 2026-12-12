@@ -152,13 +152,24 @@ function pendentesSemana(todos) {
   naoSeparadosTurno().forEach(x => L.push(Object.assign({ d: hoje }, x)));
   return L.map(x => Object.assign(x, { baixa: ok[pendChave(x)] || null })).filter(x => todos || !x.baixa);
 }
+let pendAberto = false, pendTodos = false;   // a lista começa fechada e fica como a pessoa deixou (redesenhar não reabre)
+/** Agrupa por turno + produto + motivo: uma linha com as lojas, em vez de uma linha por loja. */
+function pendentesGrupos(L) {
+  const G = {}; L.forEach(x => { const k = x.d + '|' + x.cod + '|' + x.motivo, g = G[k] = G[k] || { d: x.d, cod: x.cod, prod: x.prod, motivo: x.motivo, por: x.por, itens: [] }; g.itens.push(x); });
+  return Object.values(G).sort((a, b) => a.d.localeCompare(b.d) || a.prod.localeCompare(b.prod));
+}
 function pendentesHtml() {
   const L = pendentesSemana(true), ab = L.filter(x => !x.baixa); if (!L.length) return '';
-  return '<details class="card pendS"' + (ab.length ? ' open' : '') + '><summary><b>Pendentes da semana</b> <span class="' + (ab.length ? 'st w' : 'st ok') + '">' + (ab.length ? ab.length + ' sem baixa' : 'tudo resolvido') + '</span> <span class="hint">o que não foi separado em algum turno desta semana precisa sair até o fim da semana</span></summary>' +
-    '<div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Turno</th><th>Loja</th><th>Produto</th><th>Pedido</th><th>O que aconteceu</th><th>Situação</th></tr></thead><tbody>' +
-    L.map(x => { const k = esc(pendChave(x)); return '<tr' + (x.baixa ? ' style="opacity:.6"' : '') + '><td>' + esc(br(x.d).slice(0, 5)) + '</td><td><b>' + esc(x.loja) + '</b></td><td class="w">' + esc(x.prod) + '</td><td>' + esc(x.q) + '</td><td>' + esc(x.motivo) + (x.por ? ' <span class="hint">(' + esc(x.por) + ')</span>' : '') + '</td><td>' +
-      (x.baixa ? esc(x.baixa.como === 'sep' ? 'Separado' : 'Não vai mais') + ' <span class="hint">' + esc(br(x.baixa.em.slice(0, 10)).slice(0, 5) + ' · ' + x.baixa.por) + '</span> <button class="ac" data-pend="' + k + '|desfaz">Desfazer</button>'
-        : '<button class="ac" data-pend="' + k + '|sep">Separado</button> <button class="ac" data-pend="' + k + '|nao">Não vai mais</button>') + '</td></tr>'; }).join('') + '</tbody></table></div></details>';
+  const G = pendentesGrupos(pendTodos ? L : ab), nG = pendentesGrupos(ab).length;
+  let h = '<details class="card pendS"' + (pendAberto ? ' open' : '') + '><summary><b>Pendentes da semana</b> <span class="' + (ab.length ? 'st w' : 'st ok') + '">' + (ab.length ? nG + ' produto(s) · ' + ab.length + ' loja(s) sem baixa' : 'tudo resolvido') + '</span> <span class="hint">o que não foi separado em algum turno desta semana — toque para ' + (pendAberto ? 'fechar' : 'abrir') + '</span></summary>';
+  if (!pendAberto) return h + '</details>';
+  h += '<div class="bd" style="padding:8px 14px"><label class="hint"><input type="checkbox" id="pendTodos"' + (pendTodos ? ' checked' : '') + '> mostrar também os que já tiveram baixa</label></div>' +
+    '<div class="tw" style="border:0;box-shadow:none;max-height:420px;overflow:auto"><table class="lt"><thead><tr><th>Turno</th><th>Produto</th><th>Lojas</th><th>O que aconteceu</th><th>Situação</th></tr></thead><tbody>' +
+    (G.length ? G.map(g => { const sem = g.itens.filter(x => !x.baixa), k = esc(g.itens.map(pendChave).join('~')), b0 = (g.itens.find(x => x.baixa) || {}).baixa;
+      return '<tr' + (!sem.length ? ' style="opacity:.6"' : '') + '><td>' + esc(br(g.d).slice(0, 5)) + '</td><td class="w"><b>' + esc(g.prod) + '</b></td><td>' + g.itens.map(x => '<span title="' + esc(x.q) + '"' + (x.baixa ? ' style="text-decoration:line-through"' : '') + '>' + esc(x.loja) + '</span>').join(', ') + ' <span class="hint">(' + g.itens.length + ')</span></td><td>' + esc(g.motivo) + (g.por ? ' <span class="hint">· ' + esc(g.por) + '</span>' : '') + '</td><td style="white-space:nowrap">' +
+        (!sem.length ? esc(b0.como === 'sep' ? 'Separado' : 'Não vai mais') + ' <span class="hint">' + esc(br(b0.em.slice(0, 10)).slice(0, 5) + ' · ' + b0.por) + '</span> <button class="ac" data-pend="' + k + '|desfaz">Desfazer</button>'
+          : '<button class="ac" data-pend="' + k + '|sep">Separado</button> <button class="ac" data-pend="' + k + '|nao">Não vai mais</button>') + '</td></tr>'; }).join('') : '<tr><td colspan="5" class="hint">Nada sem baixa.</td></tr>') + '</tbody></table></div></details>';
+  return h;
 }
 /** + Item de peso (12/12): produto de peso que não veio no pedido. Entra como uma linha de pedido do turno (nº "PESO-…"),
     então Triagem (caixas e tara), Pesagem, Memória de cálculo e folhas tratam igual aos outros. */
@@ -260,8 +271,10 @@ $('v-separacao').addEventListener('click', e => {
   if (e.target.id === 'lojaAdd') { adicionarLoja(); return; }
   if (e.target.id === 'pesoAdd') { adicionarItemPeso(); return; }
   const mt = e.target.closest('[data-mtira]'); if (mt) { const [pre, l] = mt.dataset.mtira.split('|'); S.recs = S.recs.filter(r => !(r.manual && r.pre === pre && r.dest === l)); mudou(); desenhar(); aviso('Item de peso tirado da loja ' + l + '.'); return; }
-  const pb = e.target.closest('[data-pend]'); if (pb) { const p = pb.dataset.pend.split('|'), acao = p.pop(), k = p.join('|'); M.pendSep = M.pendSep || {};
-    if (acao === 'desfaz') delete M.pendSep[k]; else M.pendSep[k] = { como: acao, em: new Date().toISOString(), por: quemAgora() }; salvar(); desenhar(); return; }
+  const pb = e.target.closest('[data-pend]'); if (pb) { const v = pb.dataset.pend, acao = v.slice(v.lastIndexOf('|') + 1), ks = v.slice(0, v.lastIndexOf('|')).split('~'); M.pendSep = M.pendSep || {};
+    ks.forEach(k => { if (acao === 'desfaz') delete M.pendSep[k]; else if (!M.pendSep[k]) M.pendSep[k] = { como: acao, em: new Date().toISOString(), por: quemAgora() }; }); salvar(); desenhar(); return; }
+  if (e.target.id === 'pendTodos') { pendTodos = e.target.checked; desenhar(); return; }
+  const sm = e.target.closest('.pendS > summary'); if (sm) { e.preventDefault(); pendAberto = !pendAberto; desenhar(); return; }
   const lx = e.target.closest('[data-lojatira]'); if (lx) { S.lojasExtra = (S.lojasExtra || []).filter(x => x !== lx.dataset.lojatira); mudou(); desenhar(); return; }
   const fe = e.target.closest('[data-fedit]'); if (fe) { editarFora(fe.dataset.fedit); return; }
   const ft = e.target.closest('[data-ftira]');
