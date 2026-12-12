@@ -15,7 +15,8 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .side>.tag{display:block;font-size:10px;letter-spacing:1.4px;color:var(--sideMute);margin:4px 6px 12px 48px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.06)}
 .nav{display:flex;flex-direction:column;gap:1px}
 .nav a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:6px;color:var(--sideInk);text-decoration:none;font-weight:500}
-.nav a svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;opacity:.8}
+.nav a svg{width:26px;height:26px;padding:5px;box-sizing:border-box;border-radius:7px;flex:none;fill:none;stroke:#0F1B33;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;background:var(--gc,#9aa6bb)}
+.nav a svg.gT{--gc:#E0A030}.nav a svg.gC{--gc:#5B8FD6}.nav a svg.gK{--gc:#7FB89A}.nav a.off svg{opacity:.45}
 .nav a:hover{background:var(--sideOn)}.nav a.on{background:var(--sideOn);color:#fff;box-shadow:inset 2px 0 0 var(--amb)}
 .nav a em{margin-left:auto;font-style:normal;font-size:11px;font-weight:600;border-radius:10px;padding:0 7px;background:rgba(255,255,255,.08);color:var(--sideInk)}
 .nav a.off{color:var(--sideMute);pointer-events:none}.nav a.off em{font-weight:500;background:none;color:var(--sideMute);padding:0}
@@ -217,7 +218,7 @@ td.quem{white-space:normal}td.quem .ac{padding:2px 6px;font-size:11px;margin:1px
 .app.mini .side{width:60px;padding:16px 8px;z-index:40;transition:width .15s ease,box-shadow .15s ease;overflow-x:hidden}
 .app.mini .side:hover{width:232px;padding:16px 12px;box-shadow:8px 0 24px rgba(0,0,0,.28)}
 .app.mini .side:not(:hover) .brand b,.app.mini .side:not(:hover)>.tag,.app.mini .side:not(:hover) .nav h4,.app.mini .side:not(:hover) .foot,.app.mini .side:not(:hover) .nav a em{display:none}
-.app.mini .side:not(:hover) .nav a{font-size:0;justify-content:center;padding:9px 0;gap:0}.app.mini .side:not(:hover) .nav a svg{width:18px;height:18px}
+.app.mini .side:not(:hover) .nav a{font-size:0;justify-content:center;padding:9px 0;gap:0}.app.mini .side:not(:hover) .nav a svg{width:28px;height:28px}
 .app.mini .side:not(:hover) .nav{gap:3px;margin-top:10px}.app.mini .side .nav a{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.app.mini .side{transition:none}}
 @media(max-width:860px){.menutog{display:none}}

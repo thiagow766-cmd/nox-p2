@@ -25,10 +25,10 @@ function blocosDaLoja(blocos, lj) {
 }   // linha com estilo: 'pz' (cinza), 'sub' (subtítulo), 'tot' (total)
 /* ---------- montagem de cada folha ---------- */
 const FOLHAS = {
-  id: { nome: 'Identificação do turno (anexar ao relatório de separação)', ori: 'p', semFiltro: true, nota: 'Uma folha com o logo, a data do início do turno, o responsável e espaço para quem conferiu. Imprima e prenda no relatório de separação.', fazer() {
-    const t = S.turno || turnoHoje();
-    return { titulo: 'Identificação do turno', sub: 'Anexar ao relatório de separação', blocos: [{ cols: ['Data do turno (início)', typeof dataLonga === 'function' ? dataLonga(t) : br(t)], w: [180, 0], num: [], fonte: 13, alto: 40,
-      rows: [R(['Entrega', br(entrega())]), R(['Responsável da expedição', S.resp || RESP_PADRAO]), R(['Conferido por', '']), R(['Assinatura do conferente', '']), R(['Horário da conferência', '']), R(['Observações', '\n\n\n'])] }] }; } },
+  id: { nome: 'Identificação do turno (anexar ao relatório de separação)', ori: 'l', semFiltro: true, nota: 'Uma folha com a data do turno bem grande, a entrega e o responsável. Imprima e prenda no relatório de separação.', fazer() {
+    const t = S.turno || turnoHoje(), resp = S.resp || RESP_PADRAO;
+    return { titulo: 'Identificação do turno', sub: 'Anexar ao relatório de separação', desenho: doc => desenharIdTurno(doc, t, resp), blocos: [{ cols: ['Data do turno (início)', typeof dataLonga === 'function' ? dataLonga(t) : br(t)], w: [180, 0], num: [], fonte: 13, alto: 40,
+      rows: [R(['Entrega', br(entrega())]), R(['Responsável da expedição', resp])] }] }; } },
   sep: { nome: 'Folha de separação (por loja)', ori: 'l', nota: 'Uma página por loja. Embaixo: produtos de peso (pedido e caixas a descer) e o pedido do atacado (por caixa). Separado / Conferido: o estoquista e o conferente marcam à mão (no peso não se preenche).', fazer() {
     const D = dadosSeparacao().filter(g => g.U.length || g.P.length || g.A.length || g.F.length || g.extra); return { titulo: 'Folha de separação', blocos: D.map((g, k) => blocoSepLoja(g, k, null)) }; } },
   nf: { nome: 'Folha de separação com NF (problema na SEFAZ)', ori: 'l', vazio: 'Nenhuma loja marcada. Em Separação das lojas, toque em “NF com problema (SEFAZ)” na loja e digite o número da NF.', nota: 'Só as lojas marcadas em Separação das lojas com “NF com problema (SEFAZ)”: leva o número da NF e a quantidade separada digitada no app.', fazer() {
@@ -120,6 +120,7 @@ function blocoPdf(doc, b, y, s, PW, PH) {
 /** Altura que um grupo de blocos ocupa (medida numa folha comprida, sem quebra de página). */
 function medirGrupo(G, s, PW) { const d = new jspdf.jsPDF({ unit: 'pt', format: [PW, 30000] }); let y = 84; G.forEach(b => { y = blocoPdf(d, b, y, s, PW, 30000); }); return y - 84; }
 function desenharFolhaPdf(doc, F, primeira, semMarca) {
+  if (F.desenho) { if (!primeira) doc.addPage(); F.desenho(doc); doc.__semMarca = Object.assign(doc.__semMarca || {}, { [doc.getNumberOfPages()]: 1 }); return; }
   const PW = doc.internal.pageSize.getWidth(), PH = doc.internal.pageSize.getHeight(), XR = PW - 32, util = PH - 36 - 84;
   if (!primeira) doc.addPage();
   const inicioPag = doc.getNumberOfPages();
@@ -142,6 +143,23 @@ function desenharFolhaPdf(doc, F, primeira, semMarca) {
     doc.setLineWidth(1.2); doc.line(32, 70, XR, 70);
     if (semMarca) doc.__semMarca = Object.assign(doc.__semMarca || {}, { [p]: 1 });
   }
+}
+/** Folha de identificação: a data do turno bem grande (retrato ou paisagem). */
+function desenharIdTurno(doc, t, resp) {
+  const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M0 = 40, pais = W > H, c = W / 2;
+  const dl = (typeof dataLonga === 'function' ? dataLonga(t) : br(t)).split(', '), dia = (dl[1] || br(t));
+  doc.setTextColor(17); doc.setDrawColor(17); doc.setFont('helvetica', 'bold');
+  doc.setFontSize(30); doc.text('P2', M0, 62); doc.setFontSize(14); doc.text('IDENTIFICAÇÃO DO TURNO', W - M0, 58, { align: 'right' });
+  doc.setLineWidth(2); doc.line(M0, 80, W - M0, 80);
+  const y0 = pais ? 128 : 150, sem = (dl.length > 1 ? dl[0] : '').toUpperCase();
+  doc.setFontSize(22); doc.text('TURNO DE', c, y0, { align: 'center' });
+  if (sem) { doc.setFontSize(pais ? 56 : 64); doc.text(sem, c, y0 + (pais ? 62 : 70), { align: 'center' }); }
+  doc.setFontSize(pais ? 130 : 120); doc.text(dia.slice(0, 5), c, y0 + (pais ? 192 : 190), { align: 'center' });
+  doc.setFontSize(28); doc.text(dia.slice(6), c, y0 + (pais ? 232 : 230), { align: 'center' });
+  const yL = y0 + (pais ? 262 : 270); doc.setLineWidth(1); doc.line(M0, yL, W - M0, yL);
+  const campo = (x, y, rot, val) => { doc.setFont('helvetica', 'normal'); doc.setFontSize(14); doc.text(rot, x, y); doc.setFont('helvetica', 'bold'); doc.setFontSize(20); doc.text(val, x, y + 26); };
+  if (pais) { campo(M0, yL + 40, 'Entrega', br(entrega())); campo(c + 20, yL + 40, 'Responsável', resp); }
+  else { campo(M0, yL + 40, 'Entrega', br(entrega())); campo(M0, yL + 100, 'Responsável', resp); }
 }
 function numerar(doc) { const PW = doc.internal.pageSize.getWidth(), PH = doc.internal.pageSize.getHeight(), t = doc.getNumberOfPages(), sm = doc.__semMarca || {}; for (let k = 1; k <= t; k++) { doc.setPage(k); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.text((sm[k] ? 'Gerado em ' : 'NOX P2 · gerado em ') + new Date().toLocaleString('pt-BR'), 32, PH - 18); doc.text('Página ' + k + ' de ' + t, PW - 32, PH - 18, { align: 'right' }); } }
 function gerarPdf(lista, ori) {
@@ -223,7 +241,7 @@ $('baixar').addEventListener('click', async () => {
   const nomes = { nf: 'FOLHA_SEPARACAO_COM_NF', id: 'IDENTIFICACAO_TURNO_' + (S.turno || '').split('-').reverse().join('-'), sep: 'FOLHA_DE_SEPARACAO', bal: 'FOLHA_DA_BALANCA', tara: 'FOLHA_DE_TARA', emp: 'EMPILHADOR', ep: 'EMPILHADOR_PALLETS', res: 'RESUMO_DO_DIA', peso: 'PESAGEM', nao: 'NAO_SEPARAR', mc: 'MEMORIA_CALCULO', rn: 'RESUMO_PARA_NOTA' };
   if (await baixarArquivo(nomeArq(nomes[k] + (lj !== '*' ? '_LOJA_' + lj : '') + ($('fOri').value === 'l' && FOLHAS[k].ori !== 'l' ? '_paisagem' : $('fOri').value === 'p' && FOLHAS[k].ori !== 'p' ? '_retrato' : '')), doc.output('arraybuffer')) && k === 'mc') { marcarMemoria(); }
 });
-$('baixarId').addEventListener('click', async () => { const doc = gerarPdf([FOLHAS.id.fazer()], 'p'); if (doc) await baixarArquivo(nomeArq('IDENTIFICACAO_TURNO_' + (S.turno || '').split('-').reverse().join('-')), doc.output('arraybuffer')); });
+$('baixarId').addEventListener('click', async () => { const doc = gerarPdf([FOLHAS.id.fazer()], oriFolha('id')); if (doc) await baixarArquivo(nomeArq('IDENTIFICACAO_TURNO_' + (S.turno || '').split('-').reverse().join('-')), doc.output('arraybuffer')); });
 $('baixarDia').addEventListener('click', async () => {
   if (!S.recs.length) { aviso('Nada para gerar ainda.', 'bad'); return; }
   const L = ['res', 'peso', 'emp', 'ep', 'nao'].map(k => FOLHAS[k].fazer()).filter(F => F.blocos.length && !F.blocos.every(b => !b.rows.length));
