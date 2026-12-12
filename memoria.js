@@ -6,8 +6,9 @@ function fatias(l) { const o = []; for (let k = 0; k < l.length; k += MAXCOL) o.
 function linhasCalculo(fat, fi) {
   const lin = [['']].concat(ROTULOS.map(t => [t]));
   fat.forEach((i, k) => { const v = calcVals(i), sem = v.sem;
-    lin[0].push('Lote ' + (fi * MAXCOL + k + 1)); lin[1].push(f3(i.bruto)); lin[2].push(sem ? '—' : String(i.cx)); lin[3].push(sem ? '—' : f3(i.pcx)); lin[4].push(f3(v.tc));
-    lin[5].push(sem ? '—' : String(i.pcs)); lin[6].push(sem ? '—' : f3(i.emb)); lin[7].push(f3(v.te)); lin[8].push(f3(v.pal)); lin[9].push(f3(v.tt)); lin[10].push(f3(v.liq)); });
+    const X = i.ext || [], j = (a, f) => [a].concat(X.map(e => f(e))).join(' + ');   // outro fornecedor no mesmo lote: "15 + 8"
+    lin[0].push('Lote ' + (fi * MAXCOL + k + 1)); lin[1].push(f3(i.bruto)); lin[2].push(sem ? '—' : j(String(i.cx), e => String(e.cx))); lin[3].push(sem ? '—' : j(f3(i.pcx), e => f3(e.pcx))); lin[4].push(f3(v.tc));
+    lin[5].push(sem ? '—' : j(String(i.pcs), e => String(e.pcs))); lin[6].push(sem ? '—' : j(f3(i.emb), e => f3(e.emb))); lin[7].push(f3(v.te)); lin[8].push(f3(v.pal)); lin[9].push(f3(v.tt)); lin[10].push(f3(v.liq)); });
   return lin;
 }
 TELAS.memoria = function () {

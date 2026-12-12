@@ -310,6 +310,27 @@
       return { ok: P === '4:3 5:1 —:2', det: R.perdidos.map(x => x.l + ' ' + x.pal + ' — ' + x.m).join(' | ') }; }
     finally { delete E.dias[d]; M.contagem = c0; } });
 
+  await caso('Separação: loja só com frigorífico (sem itens) entra na folha; pendentes da semana; item de peso adicionado à mão', () => {
+    S = diaNovo(); S.turno = '2026-12-10'; S.turnoFixo = true; importarRecs([{ pre: '960001', orig: '5', dest: '3', cod: '7702', gtin: '7702', prod: 'PATINHO TESTE KG', qPed: 50 }]);
+    dec('7702').tipo = 'peso'; S.lojasExtra = ['45']; S.obs = { '45': { frig: 'pal', q: { 'frig.pal': 2 } } }; _cache = null;
+    const G = dadosSeparacao().find(g => g.loja === '45'), F = FOLHAS.sep.fazer(), b45 = F.blocos.find(b => b.loja === '45');
+    const E = expM(), dAnt = '2026-12-08'; E.dias[dAnt] = { L: {}, naoSep: [{ loja: '9', cod: '111', prod: 'PRODUTO A', q: '12 un', motivo: 'Não separado para a loja', por: 'X' }] };
+    const so = () => pendentesSemana().filter(x => x.d === dAnt).length, p1 = so(); M.pendSep = { [dAnt + '|9|111']: { como: 'sep', em: new Date().toISOString(), por: 'T' } }; const p2 = so(); delete E.dias[dAnt]; M.pendSep = {};
+    S.recs.push({ pre: 'PESO-T1', orig: '5', dest: '45', cod: '7702', gtin: '7702', prod: 'PATINHO TESTE KG', qPed: 20, manual: true }); _cache = null;
+    const lp = linhasPeso().find(g => g.loja === '45'), g45 = dadosSeparacao().find(g => g.loja === '45');
+    const ok = G && G.extra && b45 && /Frigorífico: 2 paletes fechados/.test((b45.depois || []).join(' ')) && p1 === 1 && p2 === 0 && lp && lp.linhas.length === 1 && g45.P.length === 1 && !g45.extra;
+    return { ok, det: 'loja extra: ' + !!(G && G.extra) + ' · folha: ' + !!b45 + ' · pendentes ' + p1 + '→' + p2 + ' · peso à mão na pesagem: ' + !!lp }; });
+
+  await caso('Peso: dois fornecedores no mesmo lote (cada um com a sua tara) e amarração do fornecedor do dia', () => { const b0 = M.banco['7702'];
+    try { S = diaNovo(); S.turno = '2026-12-11'; S.turnoFixo = true; importarRecs([{ pre: '970001', orig: '5', dest: '4', cod: '7702', gtin: '7702', prod: 'PATINHO TESTE KG', qPed: 300 }]);
+      M.banco['7702'] = [{ prod: 'PATINHO TESTE KG', forn: 'RAINHA', cx: 0.8, pcs: 4, te: 11, data: '10/12/2026', lay: 5, alt: 8, kgcx: '' }, { prod: 'PATINHO TESTE KG', forn: 'FRIMESA', cx: 0.6, pcs: 3, te: 12, data: '01/12/2026', lay: 7, alt: 6, kgcx: '' }];
+      const d = dec('7702'); d.tipo = 'peso'; d.kgcx = 20; d.caixas = 15; d.tara = { forn: 'FRIMESA', cx: 0.6, pcs: 3, te: 12 }; _cache = null;
+      const am = [itens().find(i => i.cod === '7702').lay, itens().find(i => i.cod === '7702').alt].join('x');   // FRIMESA: 7 x 6 (não o 5 x 8 da RAINHA)
+      S.peso['970001|7702'] = { H: 300, I: 10, ext: [{ forn: 'RAINHA', cx: 5, pcx: 0.8, pcs: 4, emb: 0.011 }] }; _cache = null;
+      const x = linhasPeso()[0].linhas[0], esp = 300 - 10 * (0.6 + 3 * 0.012) - 5 * (0.8 + 4 * 0.011), mem = pesoPreenchido().lojas[0].itens[0], v = calcVals(mem);
+      return { ok: am === '7x6' && perto(x.N, esp, 0.001) && x.cxTot === 15 && perto(v.liq, esp, 0.001), det: 'amarração ' + am + ' · líquido ' + nf(x.N, 3) + ' (esperado ' + nf(esp, 3) + ') · memória ' + nf(v.liq, 3) }; }
+    finally { M.banco['7702'] = b0; } });
+
   /* ---------- Relatório e armazenamento ---------- */
   await caso('Relatório: o PDF colorido do dia é gerado', () => { const per = { id: '2026-11-02', nome: 'Segunda-feira, 02/11/2026', datas: ['2026-11-02'] }; const doc = relatorioPdf('dia', per, null); return { ok: !!doc && doc.getNumberOfPages() >= 1, det: doc ? doc.getNumberOfPages() + ' página(s)' : 'sem PDF' }; });
   await caso('Segurança: os testes usam bancos separados e não fazem backup', () => ({ ok: DB_DADOS === 'noxp2-dados-testes' && BK_DB === 'noxp2-backup-testes' && !bkEstado.pasta, det: DB_DADOS + ' · ' + BK_DB }));

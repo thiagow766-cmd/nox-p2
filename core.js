@@ -180,6 +180,9 @@ function montarItens() {
       if (b) { i.taraSug = { forn: b.forn, cx: b.cx, pcs: b.pcs, te: b.te }; if (vaz(i.lay) && b.lay) { i.lay = b.lay; i.alt = b.alt; } if (vaz(i.kgcx) && b.kgcx) i.kgcx = b.kgcx; }
     }
     i.taraEf = taraVazia(i.tara) && i.taraSug ? i.taraSug : i.tara;
+    // amarração do FORNECEDOR do dia (12/12): o mesmo produto pode ter amarração diferente em cada fornecedor.
+    // Se o banco tem a amarração deste fornecedor e hoje ninguém digitou outra, vale a dele (em vez da Paletização geral).
+    if (i.tipo === 'peso' && (vaz(d.lay) || vaz(d.alt)) && i.taraEf && s_(i.taraEf.forn).trim()) { const bf = bancoDe(i).find(b => normForn(b.forn) === normForn(i.taraEf.forn) && pos(b.lay) && pos(b.alt)); if (bf) { i.lay = bf.lay; i.alt = bf.alt; i.origem.lay = 'forn'; } }
     i.calc = calc(i);
     return i;
   });
@@ -291,8 +294,10 @@ function linhasPeso() {
       const pal = Array.isArray(dg.pal) && dg.pal.length ? dg.pal : null;
       const x = { k, pre: r.pre, orig: r.orig, loja: r.dest, cod: r.cod, gtin: r.gtin, prod: r.prod, ped: n_(r.qPed), sem, H: vaz(dg.H) ? '' : dg.H, I: v('I'), J: v('J'), K: v('K'), L: v('L'), M: pal ? somaPal(pal) : vaz(dg.M) ? '' : dg.M, pal, forn: tl && tl.forn ? s_(tl.forn).trim() : '', padrao, dg,
         media: sem ? '' : ((M.medias[cod_(r.cod)] || {}).cheia || '') };
-      x.N = vaz(x.H) ? '' : sem ? n_(x.H) : n_(x.H) - n_(x.I) * (n_(x.J) + n_(x.K) * n_(x.L)) - n_(x.M);
-      x.st = vaz(x.H) ? 'falta' : x.N < 0 ? 'neg' : (n_(x.I) > 0 && pos(x.media) && Math.abs(n_(x.H) - n_(x.M) - n_(x.I) * x.media) * 10 > n_(x.I) * x.media) ? 'fora' : 'ok';
+      // outro(s) fornecedor(es) no mesmo lote (12/12): cada um com as suas caixas e a sua tara — o líquido desconta todos
+      x.ext = sem ? [] : (Array.isArray(dg.ext) ? dg.ext.filter(e => n_(e.cx) > 0) : []); x.extTara = x.ext.reduce((a, e) => a + n_(e.cx) * (n_(e.pcx) + n_(e.pcs) * n_(e.emb)), 0); x.cxTot = n_(x.I) + x.ext.reduce((a, e) => a + n_(e.cx), 0);
+      x.N = vaz(x.H) ? '' : sem ? n_(x.H) : n_(x.H) - n_(x.I) * (n_(x.J) + n_(x.K) * n_(x.L)) - x.extTara - n_(x.M);
+      x.st = vaz(x.H) ? 'falta' : x.N < 0 ? 'neg' : (x.cxTot > 0 && pos(x.media) && Math.abs(n_(x.H) - n_(x.M) - x.cxTot * x.media) * 10 > x.cxTot * x.media) ? 'fora' : 'ok';
       if (x.st === 'fora' && dg.ok) x.st = 'aceito';   // fora da média, mas autorizado pelo responsável (clique na situação)
       (porLoja[r.dest] = porLoja[r.dest] || []).push(x);
     });
@@ -347,12 +352,12 @@ function guardarMemoriaDia() {
 }
 /** Memória de cálculo guardada de uma loja num dia (ou null). */
 function memoriaDoDia(d, loja) { const h = (M.memHist || {})[d]; return h ? (h.lojas.find(g => g.loja === String(loja)) || null) : null; }
-function calcVals(i) { if (i.sem === undefined ? SEM_TARA[i.cod] : i.sem) return { sem: true, tc: 0, te: 0, pal: 0, tt: 0, liq: i.bruto }; const tc = i.cx * i.pcx, te = i.cx * i.pcs * i.emb, tt = tc + te + i.pal; return { sem: false, tc, te, pal: i.pal, tt, liq: i.bruto - tt }; }
+function calcVals(i) { if (i.sem === undefined ? SEM_TARA[i.cod] : i.sem) return { sem: true, tc: 0, te: 0, pal: 0, tt: 0, liq: i.bruto }; const X = i.ext || [], tc = i.cx * i.pcx + X.reduce((a, e) => a + e.cx * e.pcx, 0), te = i.cx * i.pcs * i.emb + X.reduce((a, e) => a + e.cx * e.pcs * e.emb, 0), tt = tc + te + i.pal; return { sem: false, tc, te, pal: i.pal, tt, liq: i.bruto - tt }; }
 /** Pesagem preenchida para a memória de cálculo: [{loja, itens:[{pre,cod,gtin,prod,ped,bruto,cx,pcx,pcs,emb,pal}]}]. */
 function pesoPreenchido() {
   const semPeso = {}, lojas = [];
   linhasPeso().forEach(g => { const it = []; g.linhas.forEach(x => { if (vaz(x.H)) { semPeso[g.loja] = (semPeso[g.loja] || 0) + 1; return; }
-    it.push({ pre: x.pre, cod: x.cod, gtin: x.gtin, prod: x.prod, forn: x.forn || '', sem: x.sem, ped: x.ped, bruto: n_(x.H), cx: n_(x.I), pcx: n_(x.J), pcs: n_(x.K), emb: n_(x.L), pal: n_(x.M) }); });
+    it.push({ pre: x.pre, cod: x.cod, gtin: x.gtin, prod: x.prod, forn: x.forn || '', sem: x.sem, ped: x.ped, bruto: n_(x.H), cx: n_(x.I), pcx: n_(x.J), pcs: n_(x.K), emb: n_(x.L), pal: n_(x.M), ext: (x.ext || []).map(e => ({ forn: e.forn || '', cx: n_(e.cx), pcx: n_(e.pcx), pcs: n_(e.pcs), emb: n_(e.emb) })) }); });
     if (it.length) lojas.push({ loja: g.loja, itens: it }); });
   return { lojas, semPeso };
 }

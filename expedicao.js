@@ -109,7 +109,7 @@ function expDoApp() {
   const D = pesoPreenchido(), out = {};
   D.lojas.forEach(g => { out[g.loja] = { kg: g.itens.reduce((a, i) => a + calcVals(i).liq, 0), lotes: g.itens.length, arq: 'Memória do app ' + turnoBR(), linhas: g.itens.map((i, k) => 'Lote ' + (k + 1) + ': ' + i.prod + ' — ' + f3(calcVals(i).liq) + ' kg') }; });
   let sepD = []; try { sepD = dadosSeparacao(); } catch (e) { sepD = []; }
-  sepD.forEach(g => { const o = out[g.loja] = out[g.loja] || {}; o.nU = g.U.length + (g.F || []).length; o.nA = g.A.length; o.nP = g.P.length; o.colab = g.colab;
+  sepD.forEach(g => { if (g.extra) return; const o = out[g.loja] = out[g.loja] || {}; o.nU = g.U.length + (g.F || []).length; o.nA = g.A.length; o.nP = g.P.length; o.colab = g.colab;
     // textos das células, pela regra da planilha (vírgula = juntos; + = grupos diferentes)
     if (typeof textoSep === 'function') { o.sepTxt = normLanc(textoSep(g.loja, g.U.concat(g.F || []), 'u')); o.atacTxt = normLanc(textoSep(g.loja, g.A, 'u')); o.pesosTxt = normLanc(textoSep(g.loja, g.P, 'p')); }
     o.cUniTxt = nomesSep((S.confU || {})[g.loja]).join(', '); o.cTotTxt = nomesSep((S.confT || {})[g.loja]).join(', '); });

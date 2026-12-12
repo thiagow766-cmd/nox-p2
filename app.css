@@ -339,3 +339,6 @@ td.desc{white-space:normal;min-width:170px}.dmConta{max-width:210px}.dmL{display
 
 .nuvJunta{margin-top:12px;padding:10px 12px;border:1px dashed var(--line);border-radius:8px;background:var(--pane2)}.nuvJunta .hint{margin:4px 0 0}
 .ptCol{border:0;background:var(--accSoft);color:var(--acc);font-weight:600}
+
+.pendS{margin:0 0 14px;padding:0}.pendS summary{padding:10px 14px;cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pendS[open] summary{border-bottom:1px solid var(--line)}
+.pExt{padding:1px 6px;font-size:11px;margin-left:4px}
