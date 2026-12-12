@@ -29,7 +29,9 @@ const AC_FUN = [
   ['inventario', 'Inventário', 'Controle', 2, 'Inventário do açougue, palete por palete.'],
   ['cadastros', 'Banco de tara e paletização', 'Cadastros', 2, 'Banco de tara, paletização e memória de produtos (backup continua só do administrador).'],
   ['medias', 'Médias de caixa', 'Cadastros', 2, 'Médias líquida e de caixa cheia de cada produto.'],
-  ['historico', 'Histórico de dias', 'Cadastros', 1, 'Turnos guardados e resumo de cada dia.']
+  ['historico', 'Histórico de dias', 'Cadastros', 1, 'Turnos guardados e resumo de cada dia.'],
+  ['colaboradores', 'Colaboradores', 'Controle', 1, 'Relatório de cada pessoa: itens, conferências, pallets, pontos e descontos.'],
+  ['pontuacao', 'Sistema de pontuação', 'Cadastros', 2, 'Valor de cada regra dos pontos e descontos (fica o histórico das mudanças).']
 ];
 const AC_CARGO_NOMES = [['encarregado', 'Encarregado'], ['expedicao', 'Expedição'], ['separacao', 'Separação'], ['conferente', 'Conferente']];
 // permissões que já vêm em cada cargo (o administrador muda na aba "Cargos e permissões")

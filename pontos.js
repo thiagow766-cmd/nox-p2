@@ -98,7 +98,7 @@ function pontosPeriodo(datas) {
   });
   // sequência limpa: a cada 10 turnos seguidos conferindo sem divergência aceita, +2
   Object.values(P).forEach(p => { let s = 0; Object.keys(p.dias).sort().forEach(d => { if ((ruins[p.nome] || {})[d]) s = 0; else { s++; if (s % PTS.seqDias === 0) { p.seq += PTS.seqBonus; p.dg.push({ c: 'seq', d, t: PTS.seqDias + ' turnos seguidos conferindo sem divergência aceita', v: PTS.seqBonus }); } } }); });
-  const L = Object.values(P).map(p => { const ganho = p.sepPal + p.puxPal + PTS.fech * (p.reb + p.contF + p.puxPeso) + p.confPal + p.confLotes + p.seq, desc = p.dAceita + p.dGrav + p.dAberta + p.dSep + p.dAut;
+  const L = Object.values(P).map(p => { const ganho = (PTS.pal !== undefined ? PTS.pal : 1) * (p.sepPal + p.puxPal + p.confPal) + (PTS.lote !== undefined ? PTS.lote : 1) * p.confLotes + PTS.fech * (p.reb + p.contF + p.puxPeso) + p.seq, desc = p.dAceita + p.dGrav + p.dAberta + p.dSep + p.dAut;
     return Object.assign(p, { ganho, desc, pontos: Math.round((ganho - desc) * 10) / 10, lojasConf: p.conf.size, lojasErr: p.err.size, indice: p.conf.size ? (1 - p.err.size / p.conf.size) * 100 : null }); })
     .filter(p => p.ganho || p.desc).sort((a, b) => b.pontos - a.pontos);
   return { L, lojas: Object.values(lojasPal).sort((a, b) => Number(a.loja) - Number(b.loja)), perdidos };

@@ -1,6 +1,7 @@
 /* NOX P2 — Divergências: reclamações das lojas por NF × produto (portado do Divergencias.gs v21.2, teste de dezembro/2026). */
 'use strict';
-const DIV_TOL_KG = 5, DIV_DIAS = 10, DIV_PRAZO = 2;
+let DIV_TOL_KG = 5;   // a tolerância pode ser mudada em Sistema de pontuação (colab.js)
+const DIV_DIAS = 10, DIV_PRAZO = 2;
 const DIV_TIPOS = ['Peso', 'Não recebido', 'Quantidade', 'Avaria', 'Sem nota fiscal'];   // "Sem nota fiscal": item que foi para a loja sem estar na NF (11/12)
 const DIV_BAL = ['Chão', 'Pescoço'];
 const DIV_PESOU = ['Sim', 'Não', 'Pedi para repesar'];

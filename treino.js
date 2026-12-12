@@ -95,6 +95,14 @@ const TREINO = {
   medias: [
     ['#v-medias .tw,#v-medias table', 'As médias de caixa de cada produto: líquida (quantas caixas descer) e caixa cheia (alerta de 10% na pesagem).']
   ],
+  colaboradores: [
+    ['#colK', 'Escolha o período: dia, semana, mês ou ano.'],
+    ['#v-colaboradores table', 'Cada pessoa com itens, conferências, pallets e pontos. Clique no nome para ver o dia a dia; o botão PDF gera o relatório.']
+  ],
+  pontuacao: [
+    ['#v-pontuacao table', 'O valor de cada regra dos pontos. Mude o número e ele vale na hora para todos os quadros; cada mudança fica registrada.', 'mexe'],
+    ['#v-pontuacao table', 'O valor de cada regra dos pontos e descontos.', 'ver']
+  ],
   historico: [
     ['#hsMes', 'Escolha o mês.'],
     ['#v-historico .tw,#v-historico table,#v-historico .card', 'Os turnos guardados e o resumo de cada dia.']

@@ -2,7 +2,7 @@
 'use strict';
 const TELAS = {};            // nome -> função que desenha a tela
 let telaAtual = 'painel';
-const VIEWS = ['painel', 'triagem', 'atacado', 'empilhador', 'separacao', 'peso', 'memoria', 'pallets', 'folhas', 'cpedidos', 'expedicao', 'exppainel', 'divergencias', 'relatorios', 'inventario', 'contagem', 'rendimento', 'cadastros', 'seguranca', 'medias', 'historico'];
+const VIEWS = ['painel', 'triagem', 'atacado', 'empilhador', 'separacao', 'peso', 'memoria', 'pallets', 'folhas', 'cpedidos', 'expedicao', 'exppainel', 'divergencias', 'relatorios', 'inventario', 'contagem', 'rendimento', 'cadastros', 'seguranca', 'medias', 'historico', 'colaboradores', 'pontuacao'];
 function rota() {
   let v = (location.hash || '#painel').slice(1); if (VIEWS.indexOf(v) < 0) v = 'painel';
   if (typeof segPode === 'function' && !segPode(v)) { const p = typeof acPrimeira === 'function' ? acPrimeira() : 'painel'; if (v !== 'painel' || p !== 'painel') aviso('Você não tem permissão para esta tela.', 'bad'); v = p; if (location.hash !== '#' + v) { history.replaceState(null, '', '#' + v); } }
