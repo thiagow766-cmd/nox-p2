@@ -33,7 +33,7 @@ $('v-memoria').addEventListener('click', async e => {
   const dia = stamp().slice(6, 8) + stamp().slice(4, 6) + stamp().slice(0, 4);
   if (b.dataset.mc === 'pdf') { const doc = pdfMemorias(D.lojas); if (doc && await baixarArquivo('MEMORIA_CALCULO_' + dia + '.pdf', doc.output('arraybuffer'))) { marcarMemoria(); desenhar(); } }
   else if (b.dataset.mc === 'nota') { const doc = pdfResumoNota(D.lojas); if (doc) await baixarArquivo('RESUMO_PARA_NOTA_' + dia + '.pdf', doc.output('arraybuffer')); }
-  else if (b.dataset.mc === 'docx') { if (!window.JSZip) { aviso('Não consegui carregar o gerador de Word.', 'bad'); return; } const blob = await montarDocx(montarDocxXml(D.lojas, turnoBR())); if (await baixarArquivo('MEMORIA_CALCULO_' + dia + '.docx', blob)) { marcarMemoria(); desenhar(); } }
+  else if (b.dataset.mc === 'docx') { if (!window.JSZip) { aviso(semLib('o gerador de Word'), 'bad'); return; } const blob = await montarDocx(montarDocxXml(D.lojas, turnoBR())); if (await baixarArquivo('MEMORIA_CALCULO_' + dia + '.docx', blob)) { marcarMemoria(); desenhar(); } }
 });
 /* ---------- Word (.docx) montado em XML, igual à planilha: paisagem, uma loja por página ---------- */
 function xe(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }

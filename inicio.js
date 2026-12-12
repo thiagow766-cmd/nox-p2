@@ -16,8 +16,19 @@ window.NOX_PRONTO = carregar().then(() => {
   // pallets descidos com a conta nova (fração do pallet incompleto) também nos dias já lançados — uma vez só
   if (typeof recalcularDescidos === 'function') recalcularDescidos().then(n => { salvar(); if (n) { aviso('Pallets descidos recalculados em ' + n + ' dia(s): pallet incompleto agora conta só a fração.'); desenhar(); } }).catch(e => console.warn('Recalcular descidos:', e));
   if (typeof segMenu === 'function') segMenu();
-  rota(); })
+  rota(); carregarBibliotecas(); })
   .catch(e => { console.error(e); aviso('Não consegui abrir os dados do navegador: ' + e.message, 'bad'); });
+/** Bibliotecas pesadas (leitor e gerador de PDF, planilha, 3D, ZIP ≈ 4 MB): entram depois que o app já abriu, uma após a outra.
+    Antes elas eram lidas ANTES do login e deixavam a abertura lenta nos PCs mais fracos (11/12). */
+function carregarBibliotecas() {
+  if (window.NOX_LIBS) return window.NOX_LIBS;
+  const L = [...document.querySelectorAll('script[data-tarde]')].map(s => s.getAttribute('src'));
+  window.NOX_LIBS = L.reduce((p, src) => p.then(() => new Promise(ok => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { console.warn('Biblioteca não carregou:', src); ok(); }; document.head.appendChild(s); })), Promise.resolve())
+    .then(() => { window._libsOk = true; try { if (['folhas', 'exppainel', 'pallets'].indexOf(telaAtual) >= 0) desenhar(); } catch (e) {} });
+  return window.NOX_LIBS;
+}
+/** Para quem precisa de uma biblioteca antes dela chegar: espera e segue. */
+function precisaBibliotecas() { return window.NOX_LIBS || carregarBibliotecas(); }
 if (window.claude && claude.use) claude.use('downloads').then(x => { DL = x; }).catch(() => {});
 
 /* Modo offline (PWA): o app abre e funciona sem internet. Só roda no endereço do

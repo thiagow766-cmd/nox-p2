@@ -105,6 +105,8 @@ function svgLogo(preto) {
   return '<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 96 96"><path d="M58 8a40 40 0 1 0 30 58A32 32 0 1 1 58 8z" fill="' + a + '"/><rect x="44" y="40" width="26" height="9" rx="2" fill="' + f + '"' + st + '/><rect x="44" y="51" width="26" height="9" rx="2" fill="' + f + '"' + st + '/><rect x="44" y="62" width="26" height="9" rx="2" fill="' + f + '"' + st + '/><rect x="42" y="74" width="30" height="4" fill="' + (preto ? '#111' : 'var(--mute)') + '"/></svg>';
 }
 function kpis(lst) { return '<div class="kpis">' + lst.map(k => '<div class="kpi' + (k[2] ? ' hot' : '') + '"><b>' + k[0] + '</b><span>' + esc(k[1]) + '</span></div>').join('') + '</div>'; }
+/** Mensagem quando uma biblioteca (PDF, planilha, 3D) ainda não chegou: ela carrega logo depois que o app abre. */
+function semLib(nome) { return window.NOX_LIBS && !window._libsOk ? 'O ' + nome.replace(/^(o|a) /, '') + ' ainda está carregando — tente de novo em alguns segundos.' : 'Não consegui carregar ' + nome + '.'; }
 function topo(t, p, dir) { return '<div class="top"><div><h1>' + esc(t) + '</h1>' + (p ? '<p>' + p + '</p>' : '') + '</div>' + (dir || '') + '</div>'; }
 function semDados(t) { return '<div class="empty">' + (t || 'Nenhum pedido importado ainda. Vá em <a href="#triagem">Triagem</a> e importe os PDFs do Bluesoft.') + '</div>'; }
 window.addEventListener('hashchange', rota);

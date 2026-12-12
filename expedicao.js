@@ -543,7 +543,7 @@ $('v-expedicao').addEventListener('click', async e => {
         if (!r.sep && p.nU) { r.sep = nomes.map(n => n + ' ' + p.nU).join(', '); ns++; } if (!r.atac && p.nA) r.atac = nomes.map(n => n + ' ' + p.nA).join(', '); });
       salvar(); desenhar(); aviso(resumoLanc(res) + (np ? ' Pesos preenchido em ' + np + ' loja(s).' : '') + (ns ? ' Separador preenchido em ' + ns + ' loja(s).' : '')); }); return; }
   if (t.id === 'expPdf') { const doc = gerarPdf([folhaExpDia(expData)], 'l'); if (doc) await baixarArquivo('EXPEDICAO_' + expData.replace(/-/g, '') + '.pdf', doc.output('arraybuffer')); return; }
-  if (t.id === 'mesXls') { if (!window.XLSX) { aviso('Não consegui carregar o gerador de planilha.', 'bad'); return; } await baixarArquivo('CONTROLE_DE_EXPEDICAO_' + nomeMes(expMes).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\W+/g, '_') + '.xlsx', planilhaMes(expMes)); return; }
+  if (t.id === 'mesXls') { if (!window.XLSX) { aviso(semLib('o gerador de planilha'), 'bad'); return; } await baixarArquivo('CONTROLE_DE_EXPEDICAO_' + nomeMes(expMes).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\W+/g, '_') + '.xlsx', planilhaMes(expMes)); return; }
   if (t.id === 'expEqSalvar') { const E = expM(), eq = [], lj = [];
     $('expEq').value.split('\n').forEach(n => { n = normE(n); if (n && n !== '-' && eq.indexOf(n) < 0) eq.push(n); });
     $('expLj').value.split(/[\n,;]/).forEach(n => { n = n.replace(/\D/g, ''); if (n && lj.indexOf(n) < 0) lj.push(n); });
@@ -665,7 +665,7 @@ $('v-exppainel').addEventListener('click', async e => {
   const hm = t.closest('[data-hm]'); if (hm) { expData = hm.dataset.hm; expAba = 'dia'; expSel = null; location.hash = '#expedicao'; return; }
   const O = opcoesPainel(ppKind), per = O.find(o => o.id === ppId) || O[0]; if (!per) return;
   if (t.closest('#ppPdf')) { const f = ppKind === 'dia' ? folhaExpDia(per.id) : folhaExpResumo(per); const doc = gerarPdf([f], 'l'); if (doc) await baixarArquivo('EXPEDICAO_' + per.nome.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\W+/g, '_').toUpperCase() + '.pdf', doc.output('arraybuffer')); return; }
-  if (t.closest('#ppXls')) { if (!window.XLSX) { aviso('Não consegui carregar o gerador de planilha.', 'bad'); return; } await baixarArquivo('CONTROLE_DE_EXPEDICAO_' + per.nome.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\W+/g, '_').toUpperCase() + '.xlsx', planilhaExp(per.datas)); return; }
+  if (t.closest('#ppXls')) { if (!window.XLSX) { aviso(semLib('o gerador de planilha'), 'bad'); return; } await baixarArquivo('CONTROLE_DE_EXPEDICAO_' + per.nome.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\W+/g, '_').toUpperCase() + '.xlsx', planilhaExp(per.datas)); return; }
   if (t.closest('#ppCom')) { const txt = comunicadoMes(per);
     janela('Comunicado do mês', '<textarea class="in" id="expComT" rows="16" style="width:100%;min-height:340px">' + esc(txt) + '</textarea>', [['Copiar', 'pri', () => { const v = $('expComT').value; (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => aviso('Texto copiado.')).catch(() => { $('expComT').select(); document.execCommand('copy'); aviso('Texto copiado.'); }); return false; }], ['Fechar']]); }
 });

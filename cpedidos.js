@@ -138,7 +138,7 @@ TELAS.cpedidos = function () {
 $('v-cpedidos').addEventListener('click', async e => {
   const t = e.target, a = t.closest('[data-cpa]'); if (a) { cpAba = a.dataset.cpa; desenhar(); return; }
   if (t.id === 'cpEnviar') { const r = cpEnviar(); desenhar(); aviso(r.msg, r.n ? '' : 'bad'); return; }
-  if (t.id === 'cpBaixar') { if (!window.XLSX) { aviso('Não consegui carregar o gerador de planilha.', 'bad'); return; }
+  if (t.id === 'cpBaixar') { if (!window.XLSX) { aviso(semLib('o gerador de planilha'), 'bad'); return; }
     await baixarArquivo('CONTROLE_DE_PEDIDOS_' + stamp() + '.xlsx', planilhaCp()); }
 });
 /** Planilha do Controle de pedidos (.xlsx): Pedido x Enviado + as abas de análise. Também vai para o Google Drive. */

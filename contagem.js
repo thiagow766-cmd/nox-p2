@@ -94,7 +94,7 @@ $('v-contagem').addEventListener('click', async e => {
 });
 /** Crachás dos paletes: uma página A4 por palete contado de cada loja. */
 function crachasPdf(d, lojas, nome) {
-  if (!window.jspdf) { aviso('Não consegui carregar o gerador de PDF.', 'bad'); return null; }
+  if (!window.jspdf) { aviso(semLib('o gerador de PDF'), 'bad'); return null; }
   const c = contDia(d) || { lojas: {} }, doc = new jspdf.jsPDF({ unit: 'pt', format: 'a4' }), W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M0 = 40;
   const dia = typeof dataLonga === 'function' ? dataLonga(d) : br(d), ent = br(isoD(new Date(new Date(d + 'T12:00:00').getTime() + 864e5))); let pg = 0;
   lojas.forEach(l => { const n = Math.max(1, Math.round(n_((c.lojas[l] || {}).pal)));
@@ -124,4 +124,17 @@ function folhaContagem(d) {
       rows: v.map(x => { const ls = lojasDoTexto(x.lojas), pal = ls.reduce((a, l) => a + n_((c.lojas[l] || {}).pal), 0); return R([x.cam || '', x.lojas || '', ls.length ? nf(pal) : '']); }) }))) };
 }
 // também em Folhas e PDFs (sem filtro por loja)
+/** Folha completa por loja (11/12): contagem do conferente, paletes do peso, frigorífico e transferência (palete fechado e caixa). */
+function folhaContagemCompleta(d) {
+  const c = contDia(d) || { lojas: {} }, obs = d === S.turno ? (S.obs || {}) : {}, palPeso = {};
+  if (d === S.turno && typeof linhasPeso === 'function') linhasPeso().forEach(g => g.linhas.forEach(x => { const n = Array.isArray(x.pal) ? x.pal.length : 0; if (n) palPeso[g.loja] = (palPeso[g.loja] || 0) + n; }));
+  const q = (l, ch) => { const o = obs[l] || {}, v = n_((o.q || {})[ch]); return v > 0 ? nf(v, 0) : (obsTem(o[ch.split('.')[0]], ch.split('.')[1]) ? 'sim' : ''); };
+  const T = [0, 0, 0, 0, 0, 0], soma = (k, v) => { T[k] += n_(v); };
+  const rows = contLojas(d).map(l => { const o = c.lojas[l] || {}, lin = [String(l).padStart(2, '0') + '-', vaz(o.pal) ? '' : String(o.pal), o.quem || '', o.conf || '', palPeso[l] ? String(palPeso[l]) : '', q(l, 'frig.pal'), q(l, 'frig.cx'), q(l, 'transf.pal'), q(l, 'transf.cx')];
+    soma(0, o.pal); soma(1, palPeso[l]); [5, 6, 7, 8].forEach((k, j) => soma(j + 2, /^\d/.test(lin[k]) ? lin[k] : 0)); return R(lin); });
+  rows.push(R(['TOTAL', nf(T[0], 0), '', '', nf(T[1], 0), nf(T[2], 0), nf(T[3], 0), nf(T[4], 0), nf(T[5], 0)], 'tot'));
+  return { titulo: 'Contagem completa por loja', sub: (typeof dataLonga === 'function' ? dataLonga(d) : br(d)) + ' · em branco, serve para preencher à mão', blocos: [
+    { cols: ['Loja', 'Paletes contados', 'Contou', 'Conferiu a saída', 'Paletes do peso', 'Frig. paletes fechados', 'Frig. caixas', 'Transf. paletes', 'Transf. caixas'], w: [40, 58, 0, 0, 56, 62, 50, 56, 50], num: [1, 4, 5, 6, 7, 8], fonte: 9, alto: 18, rows }] };
+}
+FOLHAS.contDet = { nome: 'Contagem completa por loja (contagem, peso, frigorífico e transferência)', ori: 'l', semFiltro: true, nota: 'Por loja: paletes contados, quem contou e conferiu a saída, paletes do peso (marcados na Pesagem), frigorífico e transferência (palete fechado e caixas, da Separação).', fazer() { return folhaContagemCompleta(S.turno || isoHoje()); } };
 FOLHAS.cont = { nome: 'Contagem de paletes por loja (dia do turno)', ori: 'p', semFiltro: true, nota: 'Lojas com o nº de paletes e quem contou, e as viagens com os caminhões. Em branco, serve para preencher à mão.', fazer() { return folhaContagem(S.turno || isoHoje()); } };

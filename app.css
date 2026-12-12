@@ -338,3 +338,4 @@ td.desc{white-space:normal;min-width:170px}.dmConta{max-width:210px}.dmL{display
 .ptDet td{white-space:normal;vertical-align:top}.ptDet td:first-child,.ptDet td:last-child{white-space:nowrap}
 
 .nuvJunta{margin-top:12px;padding:10px 12px;border:1px dashed var(--line);border-radius:8px;background:var(--pane2)}.nuvJunta .hint{margin:4px 0 0}
+.ptCol{border:0;background:var(--accSoft);color:var(--acc);font-weight:600}

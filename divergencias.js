@@ -1,13 +1,14 @@
 /* NOX P2 — Divergências: reclamações das lojas por NF × produto (portado do Divergencias.gs v21.2, teste de dezembro/2026). */
 'use strict';
 const DIV_TOL_KG = 5, DIV_DIAS = 10, DIV_PRAZO = 2;
-const DIV_TIPOS = ['Peso', 'Não recebido', 'Quantidade', 'Avaria'];
+const DIV_TIPOS = ['Peso', 'Não recebido', 'Quantidade', 'Avaria', 'Sem nota fiscal'];   // "Sem nota fiscal": item que foi para a loja sem estar na NF (11/12)
 const DIV_BAL = ['Chão', 'Pescoço'];
 const DIV_PESOU = ['Sim', 'Não', 'Pedi para repesar'];
 // nomes claros (09/12): "Aceita — erro do CD" (antes "Resolvida — procedente": a loja tinha razão, conta como erro e tira ponto)
 // e "Recusada — CD correto" (antes "Resolvida — improcedente": a loja não tinha razão, ninguém perde ponto)
-const DIV_ACEITA = 'Aceita — erro do CD', DIV_RECUSADA = 'Recusada — CD correto';
-const DIV_STATUS = ['Aberta', 'Em análise', 'Aguardando loja', DIV_ACEITA, DIV_RECUSADA];
+// "Aceita — erro do fornecedor" (11/12): a loja tinha razão, mas o erro veio do fornecedor — ninguém do CD perde ponto
+const DIV_ACEITA = 'Aceita — erro do CD', DIV_RECUSADA = 'Recusada — CD correto', DIV_FORN = 'Aceita — erro do fornecedor';
+const DIV_STATUS = ['Aberta', 'Em análise', 'Aguardando loja', DIV_ACEITA, DIV_FORN, DIV_RECUSADA];
 /** Nome antigo → nome novo (divergências já lançadas, backups e planilhas antigas). */
 function divStNovo(st) { const t = normE(st || ''); if (/IMPROCEDENTE/.test(t)) return DIV_RECUSADA; if (/PROCEDENTE/.test(t)) return DIV_ACEITA; return st; }
 const divM = () => { if (!M.div) M.div = []; return M.div; };
@@ -67,7 +68,7 @@ function divFiltrar() {
   return divM().filter(x => (divF.st === 'todas' || (divF.st === 'abertas' ? !divResolv(x.status) : divResolv(x.status))) && (!divF.tipo || x.tipo === divF.tipo) && (!divF.loja || x.loja === divF.loja) && (!divF.mes || s_(x.dRec).slice(0, 7) === divF.mes) &&
     (!divF.q || normF([x.nf, x.prod, x.cod, x.gtin, x.forn, x.obs, x.sep, x.conf].join(' ')).indexOf(normF(divF.q)) >= 0)).sort((a, b) => (b.dRec || '') < (a.dRec || '') ? -1 : 1);
 }
-const stPill = st => '<span class="st ' + (divResolv(st) ? (stDiv(st) === 'proc' ? 'bad' : 'ok') : st === 'Aberta' ? 'w' : '') + '">' + esc(st || 'Aberta') + '</span>';
+const stPill = st => '<span class="st ' + (divResolv(st) ? (stDiv(st) === 'proc' ? 'bad' : stDiv(st) === 'forn' ? 'w' : 'ok') : st === 'Aberta' ? 'w' : '') + '">' + esc(st || 'Aberta') + '</span>';
 const okPill = (o, curto) => o.ok === null ? '<span class="hint">—</span>' : '<span class="st ' + (o.ok ? 'ok' : 'bad') + '" title="' + esc(o.txt) + '">' + esc(curto ? (o.ok ? 'Sim' : 'Não') : o.txt) + '</span>';
 TELAS.divergencias = function () {
   const L = divM(), cp = cpEnvios(), C = L.map(x => ({ x, c: calcDiv(x, cp) })), ab = C.filter(y => !divResolv(y.x.status)), pz = C.filter(y => y.c.prazo.ok === false), pf = C.filter(y => y.x.tipo === 'Peso' && y.c.tol.ok === false), kgT = C.filter(y => y.x.tipo === 'Peso' && y.c.dif !== null).reduce((a, y) => a + y.c.dif, 0);
@@ -96,7 +97,7 @@ function painelDiv(C0) {
   let h = '<div class="bar"><select class="in" id="dvPer"><option value="">Todo o período</option>' + meses.map(m => '<option value="' + m + '"' + (divPer === m ? ' selected' : '') + '>' + nomeMes(m) + '</option>').join('') + '</select></div>';
   if (!C.length) return h + semDados('Sem divergências no período.');
   const peso = C.filter(y => y.x.tipo === 'Peso' && y.c.dif !== null);
-  h += kpiStrip([['Divergências', C.length, [...new Set(C.map(y => y.x.nf).filter(Boolean))].length + ' NF(s)'], ['Abertas', C.filter(y => !divResolv(y.x.status)).length, ''], ['Aceitas', C.filter(y => stDiv(y.x.status) === 'proc').length, 'erro do CD'], ['Recusadas', C.filter(y => stDiv(y.x.status) === 'improc').length, 'CD correto'], ['Fora das 48 h', C.filter(y => y.c.prazo.ok === false).length, ''], ['Peso: diferença total', nf(peso.reduce((a, y) => a + y.c.dif, 0), 3) + ' kg', peso.filter(y => y.c.tol.ok === false).length + ' fora da tolerância']]);
+  h += kpiStrip([['Divergências', C.length, [...new Set(C.map(y => y.x.nf).filter(Boolean))].length + ' NF(s)'], ['Abertas', C.filter(y => !divResolv(y.x.status)).length, ''], ['Aceitas', C.filter(y => stDiv(y.x.status) === 'proc').length, 'erro do CD'], ['Erro do fornecedor', C.filter(y => stDiv(y.x.status) === 'forn').length, 'não tira ponto'], ['Recusadas', C.filter(y => stDiv(y.x.status) === 'improc').length, 'CD correto'], ['Fora das 48 h', C.filter(y => y.c.prazo.ok === false).length, ''], ['Peso: diferença total', nf(peso.reduce((a, y) => a + y.c.dif, 0), 3) + ' kg', peso.filter(y => y.c.tol.ok === false).length + ' fora da tolerância']]);
   const bloco = (tit, G, cor, larg) => { const mx = G.length ? G[0].n : 0; return '<div class="card"><div class="hd"><h3>' + tit + '</h3></div><div class="bd">' + G.slice(0, 10).map(g => '<div class="hbr"' + (larg ? ' style="grid-template-columns:' + larg + 'px minmax(0,1fr) 40px"' : '') + ' title="' + esc(g.k) + ' — ' + g.n + ' divergência(s)' + (g.kg ? ' · ' + nf(g.kg, 3) + ' kg' : '') + (g.proc ? ' · ' + g.proc + ' procedente(s)' : '') + '"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(g.k) + '</span><div class="t"><i style="width:' + (mx ? g.n / mx * 100 : 0) + '%;background:' + (cor || 'var(--acc)') + '"></i></div><span class="v">' + g.n + '</span></div>').join('') + (G.length > 10 ? '<div class="hint">+ ' + (G.length - 10) + '</div>' : '') + '</div></div>'; };
   h += '<div class="g3" style="margin-bottom:16px">' + bloco('Por tipo', grupoDiv(C, y => y.x.tipo)) + bloco('Por status', grupoDiv(C, y => y.x.status || 'Aberta'), 'var(--amb)') + bloco('Por loja', grupoDiv(C, y => y.x.loja ? 'Loja ' + y.x.loja : '')) + '</div>';
   h += '<div class="g3" style="margin-bottom:16px">' + bloco('Por produto', grupoDiv(C, y => y.x.prod), '', 210) + bloco('Por fornecedor', grupoDiv(C, y => y.x.forn), 'var(--amb)', 160) + bloco('Balança e pesagem da loja', grupoDiv(C.filter(y => y.x.tipo === 'Peso'), y => (y.x.bal ? 'Balança ' + y.x.bal.toLowerCase() : 'Balança ?') + ' · pesou certo: ' + (y.x.pesou || '?')), '', 210) + '</div>';
@@ -258,7 +259,7 @@ $('v-divergencias').addEventListener('click', async e => {
   const r = t.closest('[data-dv]'); if (r) { const x = divM().find(y => y.id === r.dataset.dv); if (x) abrirDiv(x); return; }
   if (t.closest('#dvNova')) { abrirDiv(null); return; }
   if (t.closest('#dvPdf')) { const doc = gerarPdf([folhaDiv()], 'l'); if (doc) await baixarArquivo('DIVERGENCIAS_' + isoHoje().replace(/-/g, '') + '.pdf', doc.output('arraybuffer')); return; }
-  if (t.closest('#dvXls')) { if (!window.XLSX) { aviso('Não consegui carregar o gerador de planilha.', 'bad'); return; } await baixarArquivo('CONTROLE_DE_DIVERGENCIAS_' + isoHoje().replace(/-/g, '') + '.xlsx', planilhaDiv()); }
+  if (t.closest('#dvXls')) { if (!window.XLSX) { aviso(semLib('o gerador de planilha'), 'bad'); return; } await baixarArquivo('CONTROLE_DE_DIVERGENCIAS_' + isoHoje().replace(/-/g, '') + '.xlsx', planilhaDiv()); }
 });
 $('v-divergencias').addEventListener('change', e => {
   const t = e.target, mp = { dvTipo: 'tipo', dvLoja: 'loja', dvMes: 'mes' };

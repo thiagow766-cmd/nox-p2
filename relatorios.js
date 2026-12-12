@@ -62,15 +62,15 @@ function blocosTara(D) {
         rows: t.lojas.map(L => R(['Loja ' + L.loja, String(L.c), String(L.a), String(L.m), String(L.p), L.s ? String(L.s) : '', L.media ? 'sim' : 'não'], L.media ? 'pz' : '')) }];
 }
 /* ---------- divergências do período (pela data do turno; sem turno, pela data da reclamação) ---------- */
-const stDiv = st => { const t = normE(st || 'Aberta'); return /IMPROCEDENTE|^RECUSADA/.test(t) ? 'improc' : /PROCEDENTE|^ACEITA/.test(t) ? 'proc' : /^RESOLVID/.test(t) ? 'resol' : /ANALISE/.test(t) ? 'analise' : /AGUARDANDO/.test(t) ? 'aguard' : t === 'ABERTA' ? 'aberta' : 'outro'; };
+const stDiv = st => { const t = normE(st || 'Aberta'); return /FORNECEDOR/.test(t) ? 'forn' : /IMPROCEDENTE|^RECUSADA/.test(t) ? 'improc' : /PROCEDENTE|^ACEITA/.test(t) ? 'proc' : /^RESOLVID/.test(t) ? 'resol' : /ANALISE/.test(t) ? 'analise' : /AGUARDANDO/.test(t) ? 'aguard' : t === 'ABERTA' ? 'aberta' : 'outro'; };
 /** Uma linha de contagem (para loja, produto, tipo, fornecedor, pessoa…). */
 const novoGrupo = nome => ({ nome, n: 0, nfs: new Set(), aberta: 0, resp: 0, resol: 0, proc: 0, improc: 0, foraPrazo: 0, kgRecl: 0, kgAceito: 0, kgTol: 0, unRecl: 0, unAceito: 0, dias: [], tipos: {} });
 function somaGrupo(g, y) {
   const s = stDiv(y.x.status), d = y.c.dif, peso = y.x.tipo === 'Peso', falta = d !== null && d < 0 ? -d : 0;
   g.n++; if (y.x.nf) g.nfs.add(y.x.nf); g.tipos[y.x.tipo || '—'] = (g.tipos[y.x.tipo || '—'] || 0) + 1;
   if (s === 'aberta') g.aberta++; else g.resp++;
-  if (s === 'proc' || s === 'improc' || s === 'resol') { g.resol++; if (y.x.resolvido && y.x.dRec) g.dias.push(Math.max(0, diasEntre(y.x.dRec, y.x.resolvido))); }
-  if (s === 'proc') g.proc++; if (s === 'improc') g.improc++;
+  if (s === 'proc' || s === 'improc' || s === 'resol' || s === 'forn') { g.resol++; if (y.x.resolvido && y.x.dRec) g.dias.push(Math.max(0, diasEntre(y.x.dRec, y.x.resolvido))); }
+  if (s === 'proc') g.proc++; if (s === 'improc') g.improc++; if (s === 'forn') g.forn = (g.forn || 0) + 1;
   if (y.c.prazo && y.c.prazo.ok === false) g.foraPrazo++;
   if (peso) { g.kgRecl += falta; if (s === 'proc') g.kgAceito += falta; if (falta && falta <= DIV_TOL_KG) g.kgTol += falta; }
   else { const u = d === null ? 0 : Math.abs(d); g.unRecl += u; if (s === 'proc') g.unAceito += u; }
@@ -182,7 +182,7 @@ function folhaRel(k, per, ant) {
     else {
       bl.push({ pag: bl.length > 0, titulo: 'Divergências — resumo', cols: ['Indicador', 'Valor'], w: [0, 160], num: [1], fonte: 10, rows: [
         R(['Divergências registradas', nf(G.n, 0) + ' em ' + G.nfs.size + ' NF(s)']), R(['Respondidas (saíram de “Aberta”)', String(G.resp)]), R(['Ainda abertas', String(G.aberta)]),
-        R(['Resolvidas', String(G.resol) + (d.media !== null ? ' · média de ' + nf(d.media, 1) + ' dia(s) até resolver' : '')]), R(['Aceitas (erro do CD)', String(G.proc) + (G.resol ? ' · ' + nf(G.proc / G.resol * 100, 0) + '% das resolvidas' : '')]), R(['Recusadas (CD correto)', String(G.improc)]),
+        R(['Resolvidas', String(G.resol) + (d.media !== null ? ' · média de ' + nf(d.media, 1) + ' dia(s) até resolver' : '')]), R(['Aceitas (erro do CD)', String(G.proc) + (G.resol ? ' · ' + nf(G.proc / G.resol * 100, 0) + '% das resolvidas' : '')]), R(['Erro do fornecedor (não tira ponto)', String(G.forn || 0)]), R(['Recusadas (CD correto)', String(G.improc)]),
         R(['Reclamadas fora das 48 h', String(G.foraPrazo)]), R(['Kg reclamados (peso)', nf(G.kgRecl, 1) + ' kg']), R(['Kg aceitos de quebra (erro do CD)', nf(G.kgAceito, 1) + ' kg']), R(['Kg dentro da tolerância (até ' + DIV_TOL_KG + ' kg por produto/loja)', nf(G.kgTol, 1) + ' kg']),
         R(['Peso fora da tolerância', String(d.foraTol)]), R(['Unidades aceitas (quantidade, avaria, não recebido)', nf(G.unAceito, 0)])] });
       bl.push(blocoDivG('Divergências por tipo', 'Tipo', d.tipo));
@@ -252,7 +252,7 @@ $('v-relatorios').addEventListener('click', async e => {
   if (t.dataset.rk) { relK = t.dataset.rk; relId = null; desenhar(); return; }
   const O = opcoesPainel(relK), i = O.findIndex(o => o.id === relId), per = O[i], ant = O[i + 1] || null; if (!per) return;
   if (t.id === 'rlPdf') { const doc = relatorioPdf(relK, per, ant); if (doc) await baixarArquivo('RELATORIO_' + relK.toUpperCase() + '_' + s_(per.id).replace(/-/g, '') + '.pdf', doc.output('arraybuffer')); return; }
-  if (t.id === 'rlXls') { if (!window.XLSX) { aviso('Não consegui carregar o gerador de planilha.', 'bad'); return; } await baixarArquivo('RELATORIO_' + relK.toUpperCase() + '_' + s_(per.id).replace(/-/g, '') + '.xlsx', planilhaRel(relK, per)); return; }
+  if (t.id === 'rlXls') { if (!window.XLSX) { aviso(semLib('o gerador de planilha'), 'bad'); return; } await baixarArquivo('RELATORIO_' + relK.toUpperCase() + '_' + s_(per.id).replace(/-/g, '') + '.xlsx', planilhaRel(relK, per)); return; }
   if (t.id === 'rlTxtAuto') { if (M.relTxt) delete M.relTxt[relChave(relK, per)]; salvar(); desenhar(); aviso('Texto e PDF voltaram ao automático.'); return; }
   if (t.id === 'rlCopiar') { const v = $('rlTxt').value; try { await navigator.clipboard.writeText(v); aviso('Texto copiado. Cole no WhatsApp ou no e-mail.'); } catch (err) { $('rlTxt').select(); aviso('Selecionei o texto: aperte Ctrl+C para copiar.'); } return; }
 });
@@ -276,7 +276,7 @@ $('v-relatorios').addEventListener('input', e => {
 const RC = { navy: [15, 27, 51], azul: [31, 78, 140], ambar: [217, 149, 42], cinza: [107, 114, 128], linha: [227, 230, 235], zebra: [246, 247, 249], verde: [21, 128, 61], vermelho: [180, 35, 24], tinta: [17, 24, 39], azulClaro: [232, 239, 248] };
 /** Relatório em A4 retrato: faixa do cabeçalho, quadros de números, seções com tabelas coloridas e páginas numeradas. */
 function relatorioPdf(k, per, ant) {
-  if (!window.jspdf) { aviso('Não consegui carregar o gerador de PDF.', 'bad'); return null; }
+  if (!window.jspdf) { aviso(semLib('o gerador de PDF'), 'bad'); return null; }
   const D = dadosRel(k, per), B = ant ? dadosRel(k, ant) : null, F = folhaRel(k, per, ant), T = D.T;
   const doc = new jspdf.jsPDF({ unit: 'pt', format: 'a4' }), PW = doc.internal.pageSize.getWidth(), PH = doc.internal.pageSize.getHeight(), ML = 36, MR = 36, W = PW - ML - MR;
   const cor = (c, tipo) => tipo === 'f' ? doc.setFillColor(c[0], c[1], c[2]) : tipo === 'd' ? doc.setDrawColor(c[0], c[1], c[2]) : doc.setTextColor(c[0], c[1], c[2]);

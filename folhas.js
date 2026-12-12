@@ -145,7 +145,7 @@ function desenharFolhaPdf(doc, F, primeira, semMarca) {
 }
 function numerar(doc) { const PW = doc.internal.pageSize.getWidth(), PH = doc.internal.pageSize.getHeight(), t = doc.getNumberOfPages(), sm = doc.__semMarca || {}; for (let k = 1; k <= t; k++) { doc.setPage(k); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.text((sm[k] ? 'Gerado em ' : 'NOX P2 · gerado em ') + new Date().toLocaleString('pt-BR'), 32, PH - 18); doc.text('Página ' + k + ' de ' + t, PW - 32, PH - 18, { align: 'right' }); } }
 function gerarPdf(lista, ori) {
-  if (!window.jspdf) { aviso('Não consegui carregar o gerador de PDF.', 'bad'); return null; }
+  if (!window.jspdf) { aviso(semLib('o gerador de PDF'), 'bad'); return null; }
   const doc = novoPdf(ori); lista.forEach((F, k) => desenharFolhaPdf(doc, F, k === 0, !!F.semMarca)); numerar(doc); return doc;
 }
 function pdfMemorias(lojas) { return gerarPdf([folhaMemorias(lojas)], 'l'); }

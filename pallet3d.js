@@ -10,7 +10,7 @@ TELAS.pallets = function () {
   $('plist').innerHTML = L.length ? L.map((i, k) => { const a = amarracao(i.lay); return '<button data-p="' + esc(i.cod) + '" class="' + (i.cod === sel3d && modo3d === 'prod' ? 'on' : '') + '"><span class="sw" style="background:' + CORES3D[k % CORES3D.length] + '"></span><span><b>' + esc(i.prod) + '</b><br><small class="hint">' + nf(i.calc.cx) + ' cx · ' + esc(palTxt(i.calc)) + ' · ' + (a.amarrada ? 'amarrada' : 'colunar') + '</small></span></button>'; }).join('') : '<div class="empty">Nenhum produto com amarração e caixas. Complete a Triagem primeiro.</div>';
   document.querySelectorAll('#modo3d button').forEach(b => b.classList.toggle('on', b.dataset.m === modo3d));
   let leg = $('amarrLeg'); if (!leg) { leg = document.createElement('div'); leg.id = 'amarrLeg'; leg.className = 'amarr'; $('stage').appendChild(leg); }
-  if (!window.THREE) { $('cap1').textContent = 'Não consegui carregar o 3D.'; return; }
+  if (!window.THREE) { $('cap1').textContent = semLib('o 3D'); return; }
   if (!cena3d) { cena3d = criarCena(); window.cena3d = cena3d; }
   const grupos = modo3d === 'prod' ? L.filter(i => i.cod === sel3d) : L;
   cena3d.montar(grupos.map(i => ({ i, cor: CORES3D[L.indexOf(i) % CORES3D.length] })), modo3d === 'prod');

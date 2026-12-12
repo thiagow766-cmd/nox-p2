@@ -152,7 +152,7 @@ $('v-inventario').addEventListener('click', async e => {
     janela('Apagar o pallet ' + (i + 1) + '?', '<p>' + esc((r.prod || r.cod || '') + (r.bruto !== '' ? ' · ' + fmtN(r.bruto, 3) + ' kg' : '')) + '</p>', [['Apagar', 'dng', () => { A.linhas.splice(i, 1); salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
   if (t.id === 'ivBranco') { escolherFolhaBranco(); return; }
   if (t.id === 'ivPdf') { const doc = gerarPdf([folhaInv(A), folhaInvResumo(A)], 'l'); if (doc) await baixarArquivo('INVENTARIO_' + s_(A.data).replace(/-/g, '') + '.pdf', doc.output('arraybuffer')); return; }
-  if (t.id === 'ivXls') { if (!window.XLSX) { aviso('Não consegui carregar o gerador de planilha.', 'bad'); return; } await baixarArquivo('INVENTARIO_' + s_(A.data).replace(/-/g, '') + '.xlsx', planilhaInv(A)); return; }
+  if (t.id === 'ivXls') { if (!window.XLSX) { aviso(semLib('o gerador de planilha'), 'bad'); return; } await baixarArquivo('INVENTARIO_' + s_(A.data).replace(/-/g, '') + '.xlsx', planilhaInv(A)); return; }
   if (t.id === 'ivArq') { const n = A.linhas.filter(r => r.cod).length;
     janela('Guardar este inventário e começar outro?', '<p>O inventário de ' + esc(br(A.data)) + ' (' + n + ' pallets) vai para “Inventários guardados” e a tela fica vazia para o próximo.</p>',
       [['Guardar e começar outro', 'pri', async () => { if (typeof copiaAntes === 'function') await copiaAntes('guardar inventário de ' + br(A.data)); const I = invM(); I.hist.unshift(JSON.parse(JSON.stringify(Object.assign({}, A, { linhas: A.linhas.filter(linhaUsada) })))); I.atual = { data: isoHoje(), resp: A.resp, linhas: [] }; invAba = 'lanc'; salvar(); desenhar(); aviso('Inventário guardado.'); }], ['Cancelar', '', null]]); return; }
@@ -203,7 +203,7 @@ function planilhaInv(A) {
 }
 /** Lê a aba "Inventário" da planilha de Triagem (ou de uma planilha baixada daqui). */
 function importarInvXlsx(buf) {
-  if (!window.XLSX) { aviso('Não consegui carregar o leitor de planilha.', 'bad'); return; }
+  if (!window.XLSX) { aviso(semLib('o leitor de planilha'), 'bad'); return; }
   const wb = XLSX.read(buf, { type: 'array', cellDates: true }), nome = wb.SheetNames.find(n => normForn(n) === 'inventario');
   if (!nome) { aviso('A planilha não tem a aba “Inventário”.', 'bad'); return; }
   const rows = XLSX.utils.sheet_to_json(wb.Sheets[nome], { header: 1, raw: true, defval: '' });

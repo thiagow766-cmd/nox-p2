@@ -102,8 +102,8 @@ TELAS.triagem = function () {
     '<span class="hint">Peso — loja</span><select class="in" id="ltLoja"><option value="*">todas</option>' + [...lojas].sort((a, b) => a - b).map(l => '<option>' + esc(l) + '</option>').join('') + '</select><span class="hint">passo ' + passo + ' kg</span>' +
     '<button class="chip" data-lt="aj" data-v="-">− passo</button><button class="chip" data-lt="aj" data-v="+">+ passo</button><button class="chip" data-lt="aj" data-v="ex">Mandar o pedido</button><button class="chip" data-lt="aj" data-v="0">Limpar ajustes</button><button class="chip" data-lt="nada">Desmarcar</button></div>';
   const F = filtraTri(L);
-  $('list').innerHTML = S.recs.length ? (F.length ? F.map(cardTri).join('') : '<div class="empty">Nada nesta aba.</div>') : semDados('Nenhum pedido importado. Use <b>Importar PDFs do Bluesoft</b> ou <b>Usar pedido de exemplo</b>.');
-  $('sub').textContent = S.recs.length ? 'Turno de ' + turnoBR() + ' · entrega ' + br(entrega()) + ' · ' + L.length + ' produtos para ' + lojas.size + ' lojas' : 'Importe os PDFs do Bluesoft ou use o pedido de exemplo.';
+  $('list').innerHTML = S.recs.length ? (F.length ? F.map(cardTri).join('') : '<div class="empty">Nada nesta aba.</div>') : semDados('Nenhum pedido importado. Use <b>Importar PDFs do Bluesoft</b> .');
+  $('sub').textContent = S.recs.length ? 'Turno de ' + turnoBR() + ' · entrega ' + br(entrega()) + ' · ' + L.length + ' produtos para ' + lojas.size + ' lojas' : 'Importe os PDFs do Bluesoft.';
   $('dlForn').innerHTML = fornecedores().map(f => '<option value="' + esc(f) + '">').join('');
 };
 function achar(c) { return itens(true).find(i => i.cod === c); }
@@ -224,8 +224,9 @@ $('novodia').addEventListener('click', () => {
 });
 /** Importa PDFs: pré-transferência do Bluesoft ou pedido de compra de atacado (reconhece sozinho). */
 async function importarArquivos(fs) {
+  if (typeof precisaBibliotecas === 'function' && !window.pdfjsLib) { msgT('Preparando o leitor de PDF…'); await precisaBibliotecas(); }
   if (!fs.length) return;
-  if (!window.pdfjsLib) { msgT('Não consegui carregar o leitor de PDF.', 'bad'); return; }
+  if (!window.pdfjsLib) { msgT(semLib('o leitor de PDF'), 'bad'); return; }
   let tot = 0, dup = 0, nAt = 0; const av = [];
   for (const f of fs) {
     try { msgT('Lendo ' + f.name + '…'); const doc = await pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise, pgs = [];

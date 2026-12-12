@@ -89,6 +89,7 @@ const pendentesDrive = () => itensDrive().filter(x => driveM().hash[x.chave] !==
 
 /** Envia o que mudou (+ o backup do dia, no máximo a cada 30 min). */
 async function sincronizarDrive(motivo) {
+  if (typeof precisaBibliotecas === 'function') await precisaBibliotecas();   // a planilha (XLSX) chega depois que o app abre
   if (!driveDisponivel() || drv.enviando || !tokenValido() || !navigator.onLine) return false;
   if (!window.XLSX) { drv.erro = 'gerador de planilha não carregou'; return false; }
   drv.enviando = true; drv.erro = ''; drv.pastaOk = false; atualizarDriveUI();
