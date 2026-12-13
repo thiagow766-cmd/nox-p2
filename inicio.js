@@ -2,8 +2,12 @@
 'use strict';
 let temaIni = 'light'; try { temaIni = localStorage.getItem('noxp2-tema') || 'light'; } catch (e) {} document.querySelectorAll('#temaSeg button').forEach(b => b.classList.toggle('on', b.dataset.t === temaIni)); document.documentElement.dataset.theme = temaIni;
 /* menu lateral recolhido (só ícones) — lembrado neste navegador */
-(function () { const app = document.querySelector('.app'); let mini = false; try { mini = localStorage.getItem('noxp2-menu') === 'mini'; } catch (e) {} app.classList.toggle('mini', mini);
-  $('menuTog').addEventListener('click', () => { mini = !app.classList.contains('mini'); app.classList.toggle('mini', mini); try { localStorage.setItem('noxp2-menu', mini ? 'mini' : ''); } catch (e) {} window.dispatchEvent(new Event('resize')); }); })();
+/* menu lateral (13/12): três jeitos — aberto, só ícones e escondido (aparece com o mouse na borda). O ☰ passa de um para o outro. */
+(function () { const app = document.querySelector('.app'), MODOS = ['', 'icones', 'mini'], NOME = { '': 'aberto', icones: 'só ícones', mini: 'escondido (aparece com o mouse na borda esquerda)' };
+  let m = ''; try { m = localStorage.getItem('noxp2-menu') || ''; } catch (e) {} if (MODOS.indexOf(m) < 0) m = '';
+  const aplicar = () => { MODOS.forEach(x => { if (x) app.classList.toggle(x, x === m); }); const prox = MODOS[(MODOS.indexOf(m) + 1) % 3]; $('menuTog').title = 'Menu: ' + NOME[m] + ' — clique para deixar ' + NOME[prox]; };
+  aplicar();
+  $('menuTog').addEventListener('click', () => { m = MODOS[(MODOS.indexOf(m) + 1) % 3]; aplicar(); try { localStorage.setItem('noxp2-menu', m); } catch (e) {} if (typeof aviso === 'function') aviso('Menu ' + NOME[m] + '.'); window.dispatchEvent(new Event('resize')); }); })();
 // os dados vêm do banco do navegador (assíncrono): a tela só é desenhada depois
 window.NOX_PRONTO = carregar().then(() => {
   // responsável: o nome curto antigo vira o nome completo
@@ -16,8 +20,8 @@ window.NOX_PRONTO = carregar().then(() => {
   // pallets descidos com a conta nova (fração do pallet incompleto) também nos dias já lançados — uma vez só
   if (typeof recalcularDescidos === 'function') recalcularDescidos().then(n => { salvar(); if (n) { aviso('Pallets descidos recalculados em ' + n + ' dia(s): pallet incompleto agora conta só a fração.'); desenhar(); } }).catch(e => console.warn('Recalcular descidos:', e));
   if (typeof segMenu === 'function') segMenu();
-  rota(); carregarBibliotecas(); })
-  .catch(e => { console.error(e); aviso('Não consegui abrir os dados do navegador: ' + e.message, 'bad'); });
+  rota(); document.documentElement.classList.remove('ab'); carregarBibliotecas(); })
+  .catch(e => { document.documentElement.classList.remove('ab'); console.error(e); aviso('Não consegui abrir os dados do navegador: ' + e.message, 'bad'); });
 /** Bibliotecas pesadas (leitor e gerador de PDF, planilha, 3D, ZIP ≈ 4 MB): entram depois que o app já abriu, uma após a outra.
     Antes elas eram lidas ANTES do login e deixavam a abertura lenta nos PCs mais fracos (11/12). */
 function carregarBibliotecas() {
