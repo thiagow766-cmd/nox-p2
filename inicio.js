@@ -7,6 +7,8 @@ let temaIni = 'light'; try { temaIni = localStorage.getItem('noxp2-tema') || 'li
   let m = ''; try { m = localStorage.getItem('noxp2-menu') || ''; } catch (e) {} if (MODOS.indexOf(m) < 0) m = '';
   const aplicar = () => { MODOS.forEach(x => { if (x) app.classList.toggle(x, x === m); }); const prox = MODOS[(MODOS.indexOf(m) + 1) % 3]; $('menuTog').title = 'Menu: ' + NOME[m] + ' — clique para deixar ' + NOME[prox]; };
   aplicar();
+  // ao clicar numa tela com o menu escondido / só ícones, o link perde o foco: o menu fecha assim que o mouse sai
+  document.querySelector('.side').addEventListener('click', e => { if (m && e.target.closest('.nav a')) setTimeout(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }, 0); });
   $('menuTog').addEventListener('click', () => { m = MODOS[(MODOS.indexOf(m) + 1) % 3]; aplicar(); try { localStorage.setItem('noxp2-menu', m); } catch (e) {} if (typeof aviso === 'function') aviso('Menu ' + NOME[m] + '.'); window.dispatchEvent(new Event('resize')); }); })();
 // os dados vêm do banco do navegador (assíncrono): a tela só é desenhada depois
 window.NOX_PRONTO = carregar().then(() => {
