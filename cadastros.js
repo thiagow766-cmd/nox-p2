@@ -1,6 +1,32 @@
 /* NOX P2 — Cadastros: banco de tara, paletização, memória de produtos, backup; médias de caixa; histórico de dias. */
 'use strict';
-let cadAba = 'banco', cadBusca = '';
+let cadAba = 'banco', cadBusca = ''; let cadPend = false, amAberto = true, amTodos = false;
+/** Amarração por fornecedor (13/12): cada linha do Banco de tara (produto + fornecedor) precisa de Cx/camada e Camadas.
+    Pendente = falta um dos dois. Os produtos do pedido de hoje vêm primeiro. */
+function amarrPend() {
+  const hoje = {}; try { itens().forEach(i => { hoje[cod_(i.cod)] = 1; }); } catch (e) {}
+  const L = []; Object.keys(M.banco || {}).forEach(c => (M.banco[c] || []).forEach((b, k) => { if (!s_(b.forn).trim()) return; L.push({ c, k, b, hoje: !!hoje[cod_(c)], ok: !vaz(b.lay) && !vaz(b.alt) }); }));
+  L.sort((x, y) => (y.hoje - x.hoje) || s_(x.b.prod).localeCompare(s_(y.b.prod)));
+  return { L, pend: L.filter(x => !x.ok), feitos: L.filter(x => x.ok).length };
+}
+function amarrPainelHtml() {
+  const A = amarrPend(); if (!A.L.length) return '';
+  const lim = amTodos ? A.pend.length : 8, P = A.pend.slice(0, lim), pct = Math.round(A.feitos / A.L.length * 100), nHoje = A.pend.filter(x => x.hoje).length;
+  let h = '<details class="card pendS" id="amPainel"' + (amAberto ? ' open' : '') + '><summary><b>Amarração por fornecedor</b> <span class="' + (A.pend.length ? 'st w' : 'st ok') + '">' + A.feitos + ' de ' + A.L.length + ' preenchidas (' + pct + '%)</span>' + (nHoje ? ' <span class="st bad">' + nHoje + ' do pedido de hoje</span>' : '') + ' <span class="hint">vá preenchendo conforme confere no galpão — vale na Triagem para aquele fornecedor</span></summary>';
+  if (!amAberto) return h + '</details>';
+  h += '<div class="prog" style="margin:0 14px 8px"><i style="width:' + pct + '%"></i></div>';
+  if (!A.pend.length) return h + '<p class="hint" style="padding:0 14px 12px">Tudo preenchido.</p></details>';
+  h += '<div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th>Fornecedor</th><th>Cx/camada</th><th>Camadas</th><th class="n">Cx por pallet</th></tr></thead><tbody>' +
+    P.map(x => { const a = 'data-amb="' + esc(x.c) + '|' + x.k + '|'; return '<tr><td>' + esc(x.c) + '</td><td class="w">' + esc(x.b.prod) + (x.hoje ? ' <span class="st bad">hoje</span>' : '') + '</td><td>' + esc(x.b.forn) + '</td><td>' + cIn(a + 'lay"', x.b.lay, 64) + '</td><td>' + cIn(a + 'alt"', x.b.alt, 64) + '</td><td class="n">' + (!vaz(x.b.lay) && !vaz(x.b.alt) ? nf(n_(x.b.lay) * n_(x.b.alt), 0) : '—') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+    '<div class="bar" style="margin:8px 14px 12px">' + (A.pend.length > 8 ? '<button class="bt sm" id="amTodos">' + (amTodos ? 'Mostrar só 8' : 'Mostrar todas as ' + A.pend.length + ' pendentes') + '</button>' : '') + '<a class="bt sm" href="#cadastros" id="amBanco">Abrir no Banco de tara</a></div></details>';
+  return h;
+}
+document.addEventListener('change', e => { const t = e.target; if (!t.dataset || !t.dataset.amb) return; const [c, k, f] = t.dataset.amb.split('|'), b = ((M.banco || {})[c] || [])[Number(k)]; if (!b) return;
+  const v = numV(t.value); if (v !== '' && !(v > 0)) { aviso('Só número maior que zero.', 'bad'); desenhar(); return; } b[f] = v; b.data = hojeBR(); mudou(); desenhar(); });
+document.addEventListener('click', e => { const t = e.target;
+  if (t.closest && t.closest('#amPainel > summary')) { e.preventDefault(); amAberto = !amAberto; desenhar(); return; }
+  if (t.id === 'amTodos') { amTodos = !amTodos; desenhar(); return; }
+  if (t.id === 'amBanco') { cadAba = 'banco'; cadPend = true; } });
 const CADABAS = [['banco', 'Banco de tara'], ['pal', 'Paletização (amarração)'], ['mem', 'Memória de produtos'], ['backup', 'Backup e importação']];
 function filtroCad(txt) { return !cadBusca || txt.toLowerCase().includes(cadBusca); }
 function cIn(attr, v, w) { return '<input class="in" ' + attr + ' value="' + esc(vaz(v) ? '' : String(v).replace(/^(-?\d+)\.(\d+)$/, '$1,$2')) + '" style="width:' + (w || 80) + 'px">'; }
@@ -9,9 +35,9 @@ TELAS.cadastros = function () {
   if (cadAba === 'backup' && typeof segAdmin === 'function' && !segAdmin()) cadAba = 'banco';
   h += '<div class="tabs">' + CADABAS.filter(a => a[0] !== 'backup' || typeof segAdmin !== 'function' || segAdmin()).map(a => '<button data-ca="' + a[0] + '" class="' + (cadAba === a[0] ? 'on' : '') + '">' + a[1] + '</button>').join('') + (cadAba !== 'backup' ? '<input class="in" id="cadBusca" type="search" placeholder="Buscar" value="' + esc(cadBusca) + '">' : '') + '</div>';
   if (cadAba === 'banco') {
-    const rows = []; Object.keys(M.banco).sort((a, b) => a.localeCompare(b, 'pt', { numeric: true })).forEach(c => M.banco[c].forEach((b, k) => { if (filtroCad(c + ' ' + b.prod + ' ' + b.forn)) rows.push([c, k, b]); }));
-    h += '<div class="bar"><button class="bt" id="bNovo">Adicionar tara</button><span class="hint">' + rows.length + ' linhas · uma por produto + fornecedor. A Triagem sugere a mais recente.</span></div><div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th>Fornecedor</th><th>Tara cx (kg)</th><th>Peças/cx</th><th>Tara emb (g/pç)</th><th>Atualizado</th><th>Cx/camada</th><th>Camadas</th><th>Kg médio/cx</th><th></th></tr></thead><tbody>' +
-      rows.slice(0, 600).map(r => { const b = r[2], a = 'data-bc="' + esc(r[0]) + '" data-bk="' + r[1] + '"'; return '<tr><td>' + esc(r[0]) + '</td><td class="w">' + esc(b.prod) + '</td><td><input class="in t" list="dlForn" ' + a + ' data-bf="forn" value="' + esc(b.forn) + '"></td><td>' + cIn(a + ' data-bf="cx"', b.cx) + '</td><td>' + cIn(a + ' data-bf="pcs"', b.pcs) + '</td><td>' + cIn(a + ' data-bf="te"', b.te) + '</td><td>' + esc(b.data) + '</td><td>' + cIn(a + ' data-bf="lay"', b.lay, 64) + '</td><td>' + cIn(a + ' data-bf="alt"', b.alt, 64) + '</td><td>' + cIn(a + ' data-bf="kgcx"', b.kgcx) + '</td><td><button class="ac" data-bdel="1" ' + a + '>Apagar</button></td></tr>'; }).join('') + '</tbody></table></div>';
+    const rows = []; Object.keys(M.banco).sort((a, b) => a.localeCompare(b, 'pt', { numeric: true })).forEach(c => M.banco[c].forEach((b, k) => { if (filtroCad(c + ' ' + b.prod + ' ' + b.forn) && (!cadPend || (s_(b.forn).trim() && (vaz(b.lay) || vaz(b.alt))))) rows.push([c, k, b]); }));
+    h += '<div class="bar"><button class="bt" id="bNovo">Adicionar tara</button><label class="hint"><input type="checkbox" id="cadPend"' + (cadPend ? ' checked' : '') + '> só pendentes de amarração (falta Cx/camada ou Camadas)</label><span class="hint">' + rows.length + ' linhas · uma por produto + fornecedor. A Triagem sugere a mais recente.</span></div><div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th>Fornecedor</th><th>Tara cx (kg)</th><th>Peças/cx</th><th>Tara emb (g/pç)</th><th>Atualizado</th><th>Cx/camada</th><th>Camadas</th><th>Kg médio/cx</th><th></th></tr></thead><tbody>' +
+      rows.slice(0, 600).map(r => { const b = r[2], a = 'data-bc="' + esc(r[0]) + '" data-bk="' + r[1] + '"'; return '<tr><td>' + esc(r[0]) + '</td><td class="w">' + esc(b.prod) + '</td><td><input class="in t" list="dlForn" ' + a + ' data-bf="forn" value="' + esc(b.forn) + '"></td><td>' + cIn(a + ' data-bf="cx"', b.cx) + '</td><td>' + cIn(a + ' data-bf="pcs"', b.pcs) + '</td><td>' + cIn(a + ' data-bf="te"', b.te) + '</td><td>' + esc(b.data) + '</td><td' + (vaz(b.lay) && s_(b.forn).trim() ? ' class="amVz"' : '') + '>' + cIn(a + ' data-bf="lay"', b.lay, 64) + '</td><td' + (vaz(b.alt) && s_(b.forn).trim() ? ' class="amVz"' : '') + '>' + cIn(a + ' data-bf="alt"', b.alt, 64) + '</td><td>' + cIn(a + ' data-bf="kgcx"', b.kgcx) + '</td><td><button class="ac" data-bdel="1" ' + a + '>Apagar</button></td></tr>'; }).join('') + '</tbody></table></div>';
   } else if (cadAba === 'pal') {
     const ped = {}; itens().forEach(i => { ped[cod_(i.cod)] = i; });
     const L = Object.values(M.pal).filter(x => filtroCad(x.cod + ' ' + x.prod + ' ' + x.forn)).sort((a, b) => (pos(b.lay) ? 1 : 0) - (pos(a.lay) ? 1 : 0) || s_(a.prod).localeCompare(s_(b.prod)));
@@ -73,6 +99,7 @@ $('v-cadastros').addEventListener('change', async e => {
     catch (err) { aviso('Não consegui ler o backup: ' + err.message, 'bad'); } t.value = ''; return; }
   if (t.id === 'xlArq' && t.files[0]) { try { importarPlanilha(XLSX.read(await t.files[0].arrayBuffer(), { type: 'array' })); } catch (err) { aviso('Não consegui ler a planilha: ' + err.message, 'bad'); } t.value = ''; }
 });
+$('v-cadastros').addEventListener('change', e => { if (e.target.id === 'cadPend') { cadPend = e.target.checked; desenhar(); } });
 $('v-cadastros').addEventListener('input', e => { if (e.target.id !== 'cadBusca') return; cadBusca = e.target.value.trim().toLowerCase(); const p = e.target.selectionStart; desenhar(); const b = $('cadBusca'); b.focus(); try { b.setSelectionRange(p, p); } catch (x) {} });
 /** Lê as abas de cadastro da planilha de Triagem (.xlsx exportado do Google Planilhas). */
 function importarPlanilha(wb) {

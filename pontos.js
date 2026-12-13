@@ -131,12 +131,12 @@ function quadroPalLojasHtml(R) {
 }
 function blocosPontos(R) {
   const b = [];
-  if (R.L.length) b.push({ titulo: 'Pontos de pallets e conferência (1 pallet = 1 ponto; descontos do conferente do dia)', cols: ['Colaborador', 'Pallets sep.', 'Pallets desc.', 'Frig./transf./peso', 'Pallets conf.', 'Lotes peso conf.', 'Sequência', 'Descontos', 'Pontos', 'Acerto'], w: [0, 55, 55, 65, 55, 60, 50, 55, 50, 60], num: [1, 2, 4, 5, 6, 7, 8, 9], fonte: 8,
+  if (R.L.length) b.push({ titulo: 'Pontos de pallets e conferência (1 pallet = 1 ponto; descontos do conferente do dia)', cols: ['Colaborador', 'Pallets separados', 'Pallets descidos', 'Frig. / transf. / peso', 'Pallets conferidos', 'Lotes de peso', 'Sequência', 'Descontos', 'Pontos', 'Acerto'], w: [92, 0, 0, 0, 0, 0, 0, 0, 0, 0], num: [1, 2, 3, 4, 5, 6, 7, 8, 9], fonte: 8.5,
     rows: R.L.map(p => R_([p.nome, f1(p.sepPal), f1(p.puxPal), p.reb || p.contF || p.puxPeso ? nf(p.reb, 0) + '/' + nf(p.contF, 0) + '/' + nf(p.puxPeso, 0) : '', f1(p.confPal), f1(p.confLotes), p.seq ? '+' + p.seq : '', p.desc ? '−' + f1(p.desc) : '', f1(p.pontos), p.indice === null ? '' : nf(p.indice, 1) + '% (' + p.lojasConf + ')'])) });
-  if ((R.perdidos || []).length) b.push({ titulo: 'Pallets que não contaram para ninguém (conferir o lançamento)', cols: ['Turno', 'Loja', 'Onde', 'Pallets', 'Por quê'], w: [50, 40, 70, 50, 0], num: [3], fonte: 8.5,
+  if ((R.perdidos || []).length) b.push({ titulo: 'Pallets que não contaram para ninguém (conferir o lançamento)', cols: ['Turno', 'Loja', 'Onde', 'Pallets', 'Por quê'], w: [48, 40, 66, 50, 0], num: [1, 3], fonte: 9,
     rows: R.perdidos.map(x => R_([br(x.d).slice(0, 5), x.l, x.o, x.pal ? f1(x.pal) : '—', x.m], x.pal ? 'pz' : '')) });
-  if (R.lojas.length) b.push({ titulo: 'Pallets por loja (contados; sem contagem, pela amarração)', cols: ['Loja', 'Pallets', 'Contados', 'Pela amarração', 'Dias', 'Por dia'], w: [50, 60, 60, 80, 45, 0], num: [1, 2, 3, 4, 5], fonte: 8.5,
-    rows: R.lojas.map(o => R_(['Loja ' + o.loja, nf(o.pal, 0), nf(o.real, 0), nf(o.calc, 0), String(o.dias), f1(o.pal / o.dias)])) });
+  if (R.lojas.length) b.push({ titulo: 'Pallets por loja (contados; sem contagem, pela amarração)', cols: ['Loja', 'Pallets', 'Contados', 'Pela amarração', 'Dias', 'Por dia'], w: [70, 0, 0, 0, 0, 0], num: [1, 2, 3, 4, 5], fonte: 9,
+    rows: R.lojas.map(o => R_([o.loja, nf(o.pal, 0), nf(o.real, 0), nf(o.calc, 0), String(o.dias), f1(o.pal / o.dias)])) });
   return b;
 }
 const R_ = (c, cls) => R(c, cls);

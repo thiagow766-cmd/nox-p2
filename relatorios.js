@@ -308,15 +308,15 @@ function relatorioPdf(k, per, ant) {
     if (b.pag && y > 120) { doc.addPage(); y = 48; }
     if (b.titulo) secao(b.titulo);
     if (b.rows.length) {
-      const cs = {}; b.w.forEach((w, j) => { if (w) cs[j] = { cellWidth: w }; if (b.num.indexOf(j) >= 0) (cs[j] = cs[j] || {}).halign = 'right'; });
+      const cs = {}; b.w.forEach((w, j) => { if (w) cs[j] = j === 0 && b.w.slice(1).every(x => !x) ? { minCellWidth: w } : { cellWidth: w }; if (b.num.indexOf(j) >= 0) (cs[j] = cs[j] || {}).halign = 'right'; });
       const fs = Math.max(7, (b.fonte || 9) - 0.5);
       doc.autoTable({ startY: y, margin: { left: ML, right: MR, top: 48, bottom: 40 }, head: [b.cols], body: b.rows.map(r => r.c.map(v => s_(v).replace(/▲/g, '+').replace(/▼/g, '-'))), theme: 'grid', columnStyles: cs, showHead: 'everyPage',
-        styles: { font: 'helvetica', fontSize: fs, cellPadding: 3.5, lineColor: RC.linha, lineWidth: 0.5, textColor: RC.tinta, overflow: 'linebreak' },
+        styles: { font: 'helvetica', fontSize: fs, cellPadding: 3.5, valign: 'middle', lineColor: RC.linha, lineWidth: 0.5, textColor: RC.tinta, overflow: 'linebreak' },
         headStyles: { fillColor: RC.navy, textColor: [255, 255, 255], fontStyle: 'bold', fontSize: fs },
         alternateRowStyles: { fillColor: RC.zebra },
-        didParseCell: c => { if (c.section !== 'body') return; const r = b.rows[c.row.index], v = s_(r && r.c[c.column.index]);
+        didParseCell: c => { if (c.section === 'head' && b.num.indexOf(c.column.index) >= 0) c.cell.styles.halign = 'right'; if (c.section !== 'body') return; const r = b.rows[c.row.index], v = s_(r && r.c[c.column.index]);
           if (r && r.cls === 'tot') { c.cell.styles.fontStyle = 'bold'; c.cell.styles.fillColor = RC.azulClaro; }
-          if (r && r.cls === 'pz') c.cell.styles.textColor = RC.ambar;
+          if (r && r.cls === 'pz') { c.cell.styles.textColor = [146, 84, 0]; c.cell.styles.fontStyle = 'bold'; }
           if (/▼/.test(v)) c.cell.styles.textColor = RC.vermelho; else if (/▲/.test(v)) c.cell.styles.textColor = RC.verde; } });
       y = doc.lastAutoTable.finalY + 16;
     }

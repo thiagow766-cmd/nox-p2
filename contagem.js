@@ -31,11 +31,12 @@ TELAS.contagem = function () {
   let h = topo('Contagem de paletes', 'Quantos paletes saíram para cada loja, quem contou e conferiu a saída, e em qual caminhão de cada viagem. Fica guardada por dia.',
     '<div class="bar" style="margin:0"><label class="f">Dia do turno<input class="in" type="date" id="ctDia" value="' + esc(d) + '"></label>' +
     '<label class="f">Quem contou (todas)<select class="in" id="ctTodos">' + opt('') + '</select></label>' +
-    '<label class="f">&nbsp;<button class="bt" id="ctPdf">' + (typeof ICO !== 'undefined' ? ICO.pdf : '') + 'Folha da contagem (PDF)</button></label></div>');
+    '<label class="f">&nbsp;<button class="bt" id="ctPdf">' + (typeof ICO !== 'undefined' ? ICO.pdf : '') + 'Folha da contagem (PDF)</button></label>' +
+    '<label class="f">&nbsp;<button class="bt" id="ctCam" title="Loja, paletes, quem separou e a câmara onde estão (a câmara se escreve à mão)">' + (typeof ICO !== 'undefined' ? ICO.pdf : '') + 'Folha paletes por câmara (PDF)</button></label></div>');
   // crachá do palete: uma folha A4 por palete contado (Contagem de paletes)
   const lojasPal = contLojas(d).filter(l => n_((c.lojas[l] || {}).pal) > 0);
   h += '<div class="card pad" style="margin:0 0 14px"><div class="flds" style="align-items:flex-end"><b style="align-self:center">Crachá do palete</b>' +
-    '<label class="f">Conferido por<input class="in" id="ctConf" list="dlCtEq" style="width:190px" value="' + esc(c.confCracha || 'P2') + '"></label>' +
+    '<label class="f">Conferido por<input class="in" id="ctConf" list="dlCtEq" style="width:190px" value="' + esc(c.confCracha && c.confCracha !== 'P2' ? c.confCracha : '') + '" placeholder="nome (ou em branco para escrever à mão)"></label>' +
     '<label class="f">Loja<select class="in" id="ctCrLoja"><option value="*">Todas com paletes (' + lojasPal.length + ')</option>' + lojasPal.map(l => '<option value="' + esc(l) + '">Loja ' + esc(l) + ' — ' + nf(n_(c.lojas[l].pal), 0) + ' palete(s)</option>').join('') + '</select></label>' +
     '<label class="f">&nbsp;<button class="bt pri" id="ctCracha"' + (lojasPal.length ? '' : ' disabled title="Informe os paletes de cada loja na tabela abaixo"') + '>' + (typeof ICO !== 'undefined' ? ICO.pdf : '') + 'Crachás dos paletes (PDF)</button></label>' +
     '<span class="hint" style="align-self:center">Uma folha A4 por palete: número da loja grande, data do turno, conferido por e assinatura.</span></div></div>';
@@ -86,9 +87,10 @@ $('v-contagem').addEventListener('click', async e => {
     else if (b.dataset.ctaddc !== undefined) c.viagens[Number(b.dataset.ctaddc)].push({ cam: '', lojas: '' });
     else c.viagens.splice(Number(b.dataset.ctdelv), 1);
     salvar(); desenhar(); return; }
-  if (b.id === 'ctCracha') { const c = contDia(contData, true), nome = $('ctConf').value.trim() || 'P2', lj = $('ctCrLoja').value; c.confCracha = nome; salvar();
+  if (b.id === 'ctCracha') { const c = contDia(contData, true), nome = $('ctConf').value.trim(), lj = $('ctCrLoja').value; c.confCracha = nome; salvar();
     const ls = contLojas(contData).filter(l => n_((c.lojas[l] || {}).pal) > 0 && (lj === '*' || l === lj)); if (!ls.length) { aviso('Nenhuma loja com paletes contados.', 'bad'); return; }
     const doc = crachasPdf(contData, ls, nome); if (doc) await baixarArquivo('CRACHAS_PALETES_' + (lj === '*' ? '' : 'LOJA_' + lj + '_') + contData.split('-').reverse().join('-') + '.pdf', doc.output('arraybuffer')); return; }
+  if (b.id === 'ctCam') { const doc = gerarPdf([folhaCamara(contData)], 'p'); if (doc) await baixarArquivo('PALETES_POR_CAMARA_' + contData.split('-').reverse().join('-') + '.pdf', doc.output('arraybuffer')); return; }
   if (b.id !== 'ctPdf') return;
   const doc = gerarPdf([folhaContagem(contData)], 'p'); if (doc) await baixarArquivo('CONTAGEM_DE_PALETES_' + contData.split('-').reverse().join('-') + '.pdf', doc.output('arraybuffer'));
 });
@@ -109,11 +111,24 @@ function crachasPdf(d, lojas, nome) {
       const y0 = 590; doc.setLineWidth(1); doc.line(M0, y0 - 30, W - M0, y0 - 30);
       doc.setFont('helvetica', 'bold'); doc.setFontSize(20); doc.text('Turno de ' + dia, W / 2, y0, { align: 'center' });
       doc.setFont('helvetica', 'normal'); doc.setFontSize(13); doc.text('Entrega ' + ent, W / 2, y0 + 22, { align: 'center' });
-      doc.setFontSize(15); doc.text('Conferido por:', M0, y0 + 85); doc.setFont('helvetica', 'bold'); doc.setFontSize(22); doc.text(nome, M0 + 112, y0 + 85);
+      doc.setFontSize(15); doc.text('Conferido por:', M0, y0 + 85); doc.setFont('helvetica', 'bold'); doc.setFontSize(22); if (nome) doc.text(nome, M0 + 112, y0 + 85); else { doc.setLineWidth(1); doc.line(M0 + 112, y0 + 88, W - M0, y0 + 88); }
       doc.setFont('helvetica', 'normal'); doc.setFontSize(15); doc.text('Assinatura:', M0, y0 + 160); doc.setLineWidth(1); doc.line(M0 + 95, y0 + 162, W - M0, y0 + 162);
       doc.setFontSize(8); doc.setTextColor(110); doc.text('P2 · gerado em ' + new Date().toLocaleString('pt-BR') + ' · loja ' + l + ' · palete ' + k + '/' + n, W / 2, H - 22, { align: 'center' });
     } });
   return doc;
+}
+/** Folha paletes por câmara (13/12): loja, paletes (contados; sem contagem, pela amarração), quem separou e a câmara (à mão). */
+function folhaCamara(d) {
+  const c = contDia(d) || { lojas: {} }, hoje = S.turno === d, calc = hoje && typeof palCalcLojas === 'function' ? palCalcLojas() : {};
+  const pal = l => { const r = n_((c.lojas[l] || {}).pal); if (r > 0) return { n: r, real: true }; const p = typeof pallLoja === 'function' ? pallLoja(d, l) : { n: 0 }; if (p.n > 0) return p; const k = n_(calc[l]); return { n: k > 0 ? Math.ceil(k) : 0, real: false }; };
+  const quem = l => { let L = []; if (hoje && typeof equipeSep === 'function') L = equipeSep(l, 'u').concat(equipeSep(l, 'p', true));
+    if (!L.length && typeof expDia === 'function') { const r = ((expDia(d) || {}).L || {})[l] || {}; L = ['sep', 'atac', 'pesos'].flatMap(k => typeof lerCelula === 'function' ? lerCelula(r[k]).nomes : []); }
+    return [...new Set(L)].join(', '); };
+  let ls = contLojas(d).filter(l => pal(l).n > 0); if (!ls.length) ls = contLojas(d);
+  const tot = ls.reduce((a, l) => a + pal(l).n, 0);
+  return { titulo: 'Paletes por câmara', sub: (typeof dataLonga === 'function' ? dataLonga(d) : br(d)) + (tot ? ' · ' + nf(tot, 0) + ' paletes em ' + ls.length + ' lojas' : '') + ' · ~ = pela amarração (sem contagem)', blocos: [
+    { cols: ['Loja', 'Paletes', 'Quem separou', 'Câmara'], w: [60, 70, 0, 150], num: [1], fonte: 12, alto: 28,
+      rows: ls.map(l => { const p = pal(l); return R([String(l).padStart(2, '0'), p.n ? (p.real ? '' : '~ ') + nf(p.n, 0) : '', quem(l), '']); }) }] };
 }
 /** Folha da contagem (igual à de papel: lojas com o espaço da contagem e as viagens com os caminhões). */
 function folhaContagem(d) {
