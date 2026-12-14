@@ -1,6 +1,6 @@
 /* NOX P2 — início. */
 'use strict';
-let temaIni = 'light'; try { temaIni = localStorage.getItem('noxp2-tema') || 'light'; } catch (e) {} document.documentElement.dataset.theme = temaIni; if (typeof temaBotao === 'function') temaBotao(temaIni);
+let temaIni = 'light'; try { temaIni = localStorage.getItem('noxp2-tema') === 'dark' ? 'dark' : 'light'; } catch (e) {} document.documentElement.dataset.theme = temaIni; if (typeof temaBotao === 'function') temaBotao(temaIni);
 /* menu lateral recolhido (só ícones) — lembrado neste navegador */
 /* menu lateral (13/12): três jeitos — aberto, só ícones e escondido (aparece com o mouse na borda). O ☰ passa de um para o outro. */
 (function () { const app = document.querySelector('.app'), MODOS = ['', 'icones', 'mini'], NOME = { '': 'aberto', icones: 'só ícones', mini: 'escondido (aparece com o mouse na borda esquerda)' };

@@ -110,10 +110,10 @@ function semLib(nome) { return window.NOX_LIBS && !window._libsOk ? 'O ' + nome.
 function topo(t, p, dir) { return '<div class="top"><div><h1>' + esc(t) + '</h1>' + (p ? '<p>' + p + '</p>' : '') + '</div>' + (dir || '') + '</div>'; }
 function semDados(t) { return '<div class="empty">' + (t || 'Nenhum pedido importado ainda. Vá em <a href="#triagem">Triagem</a> e importe os PDFs do Bluesoft.') + '</div>'; }
 window.addEventListener('hashchange', rota);
-function aplicarTema(n) { const r = document.documentElement; r.dataset.theme = n; try { localStorage.setItem('noxp2-tema', n); } catch (e) {} temaBotao(n); if (window.cena3d) cena3d.cores(); if (telaAtual === 'exppainel') desenhar(); }
+function aplicarTema(n) { n = n === 'dark' ? 'dark' : 'light'; const r = document.documentElement; r.dataset.theme = n; try { localStorage.setItem('noxp2-tema', n); } catch (e) {} temaBotao(n); if (window.cena3d) cena3d.cores(); if (telaAtual === 'exppainel') desenhar(); }
 /** Um botão só: mostra para qual tema vai trocar (no claro: lua + “Escuro”; no escuro: sol + “Claro”). */
 function temaBotao(n) { const b = $('temaSeg'); if (!b) return; const t = n === 'dark' ? 'Claro' : 'Escuro', d = 'Trocar para o tema ' + t.toLowerCase(); $('temaTx').textContent = t; b.title = d; b.setAttribute('aria-label', d); }
-$('temaSeg').addEventListener('click', () => aplicarTema(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+$('temaSeg').addEventListener('click', e => { const b = e.target.closest('[data-t]'); aplicarTema(b ? b.dataset.t : document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); });
 temaBotao(document.documentElement.dataset.theme);
 /* ---------- Copiar códigos (pedido 14/12) ----------
    Clicar num código (coluna Cód./GTIN de qualquer tabela, ou no "Cód." da Triagem) copia na hora.

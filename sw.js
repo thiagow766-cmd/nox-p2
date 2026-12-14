@@ -6,7 +6,7 @@
    - Fonte Inter (Google Fonts): usa a cópia guardada e atualiza por trás.
    Os dados do turno e dos cadastros NÃO passam por aqui: ficam no IndexedDB do navegador. */
 'use strict';
-const VERSAO = 'noxp2-0.29.1';
+const VERSAO = 'noxp2-0.29.2';
 const APP = VERSAO + '-app', LIBS = 'noxp2-libs', FONTES = 'noxp2-fontes';
 const TEMPO_REDE = 3500; // ms antes de desistir da rede e usar a cópia
 
@@ -58,7 +58,8 @@ async function redePrimeiro(req) {
   const cache = await caches.open(APP);
   const chave = req.mode === 'navigate' ? 'index.html' : req;
   try {
-    const resp = await comLimite(fetch(req), TEMPO_REDE);
+    // no-cache: sempre confere com o GitHub (sem isso o navegador usa a cópia de até 10 min e mistura arquivo novo com antigo)
+    const resp = await comLimite(fetch(req, { cache: 'no-cache' }), TEMPO_REDE);
     if (resp && resp.ok) cache.put(chave, resp.clone());
     return resp;
   } catch (e) {
