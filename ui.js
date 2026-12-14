@@ -112,3 +112,31 @@ function semDados(t) { return '<div class="empty">' + (t || 'Nenhum pedido impor
 window.addEventListener('hashchange', rota);
 function aplicarTema(n) { const r = document.documentElement; r.dataset.theme = n; try { localStorage.setItem('noxp2-tema', n); } catch (e) {} document.querySelectorAll('#temaSeg button').forEach(b => b.classList.toggle('on', b.dataset.t === n)); if (window.cena3d) cena3d.cores(); if (telaAtual === 'exppainel') desenhar(); }
 $('temaSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) aplicarTema(b.dataset.t); });
+/* ---------- Copiar códigos (pedido 14/12) ----------
+   Clicar num código (coluna Cód./GTIN de qualquer tabela, ou no "Cód." da Triagem) copia na hora.
+   O botão "Copiar cód." no alto liga/desliga (fica guardado neste PC). Triagem e Empilhador têm "Copiar códigos" (a lista toda). */
+const CP_KEY = 'noxp2-copiar', CP_COL = /^(cód\.?|código|cod\.?|gtin|ean)$/i;
+const cpLigado = () => { try { return localStorage.getItem(CP_KEY) !== '0'; } catch (e) { return true; } };
+async function copiarTexto(t, msg) {
+  let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {}
+  if (!ok) { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.appendChild(a); a.select(); try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); }
+  aviso(ok ? (msg || 'Copiado: ' + t) : 'Não consegui copiar. Selecione o texto e use Ctrl+C.', ok ? '' : 'bad');
+}
+/** Copia uma lista de códigos, um por linha (para colar no Bluesoft, planilha, WhatsApp…). */
+function copiarCodigos(cods, onde) { const L = [...new Set(cods.filter(Boolean))]; if (!L.length) { aviso('Nenhum código nesta lista.', 'bad'); return; } copiarTexto(L.join('\n'), L.length + ' código(s) copiado(s)' + (onde ? ' — ' + onde : '') + ', um por linha.'); }
+function cpCelula(td) {
+  if (!td || td.closest('tr.tot,thead')) return false; const tb = td.closest('table'), hr = tb && tb.querySelector('thead tr'); if (!hr) return false;
+  let i = 0; for (const c of td.parentElement.children) { if (c === td) break; i += c.colSpan || 1; }
+  let k = 0; for (const h of hr.children) { if (k === i) return (h.colSpan || 1) === 1 && CP_COL.test(h.textContent.trim()); k += h.colSpan || 1; if (k > i) return false; } return false;
+}
+document.addEventListener('click', e => {
+  if (!cpLigado() || (window.getSelection && String(window.getSelection()).trim())) return;
+  const s = e.target.closest && e.target.closest('.cpc');
+  if (s) { e.preventDefault(); e.stopPropagation(); copiarTexto(s.dataset.cp || s.textContent.trim()); return; }
+  const td = e.target.closest && e.target.closest('td'); if (!td || e.target.closest('input,select,button,a,textarea,label') || !cpCelula(td)) return;
+  const t = td.textContent.trim(); if (t && t.length <= 20) copiarTexto(t);
+}, true);
+document.addEventListener('mouseover', e => { const td = e.target.closest && e.target.closest('td'); if (!td || td.dataset.cpv) return; td.dataset.cpv = cpCelula(td) ? '1' : '0'; if (td.dataset.cpv === '1') td.classList.add('cpTd'); });
+function cpDesenhar() { const b = $('cpTog'); if (!b) return; const on = cpLigado(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.title = on ? 'Copiar código: LIGADO. Clique num código (Cód./GTIN) para copiar. Clique aqui para desligar.' : 'Copiar código: desligado. Clique para ligar.'; document.documentElement.classList.toggle('cpOn', on); }
+if ($('cpTog')) $('cpTog').addEventListener('click', () => { try { localStorage.setItem(CP_KEY, cpLigado() ? '0' : '1'); } catch (e) {} cpDesenhar(); aviso(cpLigado() ? 'Copiar código ligado: clique num código para copiar.' : 'Copiar código desligado.'); });
+cpDesenhar();

@@ -17,7 +17,7 @@ function cardTri(i) {
   const c = i.calc, d = i.d, ec = esc(i.cod), u = unid(i), open = !!aberto[i.cod];
   const cls = i.tipo === 'nao_separar' ? 'ns' : (!i.tipo || pend(i)) ? 'bad' : 'done';
   let h = '<article class="it ' + cls + '" data-it="' + ec + '"><div class="ih"><input type="checkbox" data-mk="' + ec + '"' + (marcados[i.cod] ? ' checked' : '') + ' aria-label="Marcar para ações em lote">' +
-    '<div class="nm" data-act="abrir" data-c="' + ec + '"><b>' + esc(i.prod) + '</b><small>Cód. ' + ec + (i.gtin && i.gtin !== i.cod ? ' · GTIN ' + esc(i.gtin) : '') + ' · ' + nf(i.total) + ' ' + u + ' · ' + i.nLojas + ' lojas' + (i.ns.length ? ' · ' + i.ns.length + ' fora hoje' : '') + ' · ' + S.recs.filter(r => r.cod === i.cod).length + ' pré-transf.' + (semTaraItem(i) ? ' · sem tara (peso anotado já é líquido)' : '') + '</small></div>' + statusTri(i) +
+    '<div class="nm" data-act="abrir" data-c="' + ec + '"><b>' + esc(i.prod) + '</b><small>Cód. <span class="cpc" title="Clique para copiar o código">' + ec + '</span>' + (i.gtin && i.gtin !== i.cod ? ' · GTIN <span class="cpc" title="Clique para copiar o GTIN">' + esc(i.gtin) + '</span>' : '') + ' · ' + nf(i.total) + ' ' + u + ' · ' + i.nLojas + ' lojas' + (i.ns.length ? ' · ' + i.ns.length + ' fora hoje' : '') + ' · ' + S.recs.filter(r => r.cod === i.cod).length + ' pré-transf.' + (semTaraItem(i) ? ' · sem tara (peso anotado já é líquido)' : '') + '</small></div>' + statusTri(i) +
     (i.nunca ? '<button class="bt sm" data-act="nunca" data-c="' + ec + '" title="Tira da lista fixa: o produto volta a aparecer na Triagem">Voltar a separar</button></div>' :
     '<div class="seg" role="group" aria-label="Tipo">' + [['unidade', 'Unitário'], ['peso', 'Peso'], ['nao_separar', 'Não separar']].map(t => '<button data-act="tipo" data-c="' + ec + '" data-v="' + t[0] + '" class="' + (i.tipo === t[0] ? 'on' : '') + '">' + t[1] + '</button>').join('') + '</div><button class="ac" data-act="nunca" data-c="' + ec + '" title="Este produto nunca é separado: some da Triagem hoje e nas próximas importações">Nunca separar</button></div>');
   if (!open) return h + '</article>';
@@ -95,7 +95,7 @@ TELAS.triagem = function () {
   const lojas = new Set(S.recs.filter(r => n_(r.qPed) > 0).map(r => r.dest)), ativos = L.filter(i => i.tipo && i.tipo !== 'nao_separar'), cx = ativos.reduce((t, i) => t + (i.calc.cx || 0), 0), cl = L.filter(i => !i.tipo).length, pd = ativos.filter(pend).length;
   $('kpis').outerHTML = kpis([[L.length, 'produtos'], [lojas.size, 'lojas'], [new Set(S.recs.map(r => r.pre)).size, 'pré-transferências'], [cl, 'a classificar', cl > 0], [pd, 'com pendência', pd > 0], [nf(cx), 'caixas a descer']]).replace('<div class="kpis">', '<div class="kpis" id="kpis">');
   $('tabs').innerHTML = TABS.map(t => { const n = t[0] === 'todos' ? L.length : t[0] === 'pend' ? pd : t[0] === 'nunca' ? nNunca : L.filter(i => i.tipo === t[0]).length; if (t[0] === 'nunca' && !n && aba !== 'nunca') return ''; return '<button data-tab="' + t[0] + '" class="' + (aba === t[0] ? 'on' : '') + '">' + t[1] + ' · ' + n + '</button>'; }).join('') +
-    '<button data-act="abrirTodos">Abrir / fechar todos</button><input class="in" id="busca" type="search" placeholder="Buscar produto, código ou GTIN" value="' + esc(busca) + '">';
+    '<button data-act="abrirTodos">Abrir / fechar todos</button><button data-act="cpCods" title="Copia os códigos dos produtos desta aba (um por linha)">Copiar códigos</button><input class="in" id="busca" type="search" placeholder="Buscar produto, código ou GTIN" value="' + esc(busca) + '">';
   const nm = Object.keys(marcados).filter(c => marcados[c]).length;
   $('lote').hidden = !nm;
   if (nm) $('lote').innerHTML = '<div class="dvh"><b>' + nm + ' marcado(s)</b><span class="hint">Tipo:</span><button class="chip" data-lt="tipo" data-v="unidade">Unitário</button><button class="chip" data-lt="tipo" data-v="peso">Peso</button><button class="chip" data-lt="tipo" data-v="nao_separar">Não separar</button>' +
@@ -167,6 +167,7 @@ $('v-triagem').addEventListener('click', e => {
   if (t.dataset.tab !== undefined) { aba = t.dataset.tab; desenhar(); return; }
   const c = t.dataset.c, a = t.dataset.act;
   if (a === 'abrir') { aberto[c] = !aberto[c]; desenhar(); }
+  else if (a === 'cpCods') { const F = filtraTri(itens(true)); copiarCodigos(F.map(i => i.cod), 'aba ' + ((TABS.find(t => t[0] === aba) || [, ''])[1]).toLowerCase()); }
   else if (a === 'abrirTodos') { const F = filtraTri(itens(true)), todos = F.every(i => aberto[i.cod]); F.forEach(i => { aberto[i.cod] = !todos; }); desenhar(); }
   else if (a === 'tipo') { const d = dec(c); d.tipo = d.tipo === t.dataset.v ? '' : t.dataset.v; marcarQuem('tipo|' + c, d.tipo === 'nao_separar'); if (d.tipo && d.tipo !== 'nao_separar') aberto[c] = true; depois(c); }
   else if (a === 'ns') { const d = dec(c), l = t.dataset.l, k = d.ns.indexOf(l); if (k >= 0) d.ns.splice(k, 1); else d.ns.push(l); marcarQuem('ns|' + c + '|' + l, k < 0); depois(c); }
@@ -219,8 +220,17 @@ $('exemplo').addEventListener('click', () => {
 });
 $('novodia').addEventListener('click', () => {
   if (!S.recs.length) { aviso('O dia já está vazio.'); return; }
-  janela('Começar um novo dia?', '<p>O resumo do dia ' + turnoBR() + ' vai para o <b>Histórico de dias</b>, e pedidos, triagem, pesagem e conferências são limpos.</p><p>Ficam guardados: tipo de cada produto, amarração, Un/cx, kg/cx, banco de tara, paletização e médias.</p><p class="hint">Dica: antes, baixe os PDFs que ainda precisar.</p>',
-    [['Novo dia', 'pri', () => { novoDia(); aberto = {}; marcados = {}; desenhar(); aviso('Novo dia pronto. O turno anterior foi guardado por inteiro no Histórico de dias.'); }], ['Cancelar', '', null]]);
+  // médias de caixa (14/12): atualizam sozinhas no Novo dia, por fornecedor; as que mudaram >10% pedem decisão aqui
+  let L = []; try { L = S.mediasEm ? [] : propostaMedias(); } catch (e) { console.error(e); }
+  const al = L.filter(p => p.alerta), pc = v => v === '' ? '—' : (v > 0 ? '+' : '') + nf(v * 100, 1) + '%';
+  const med = !L.length ? '' : '<p>Médias de caixa: <b>' + L.length + '</b> produto(s)/fornecedor(es) pesados hoje vão atualizar a média sozinhos.</p>' +
+    (al.length ? '<p class="msg bad"><b>' + al.length + ' mudaram mais de ' + Math.round(HM_LIMITE * 100) + '%</b> (o fornecedor pode ter trocado a caixa). Escolha abaixo se ficam na média normal ou se trocam pelo valor de hoje.</p><div class="tw"><table class="lt"><thead><tr><th>Produto</th><th>Fornecedor</th><th class="n">Guardada</th><th class="n">Hoje</th><th class="n">Var.</th><th class="n">Cx cheia var.</th></tr></thead><tbody>' +
+      al.map(p => '<tr class="neg"><td class="w">' + esc(p.cod + ' ' + p.prod) + '</td><td>' + esc(p.forn || '—') + '</td><td class="n">' + (p.ant > 0 ? f3(p.ant) : '—') + '</td><td class="n">' + f3(p.novo) + '</td><td class="n">' + pc(p.varL) + '</td><td class="n">' + pc(p.varC) + '</td></tr>').join('') + '</tbody></table></div>' : '');
+  const fim = trocar => { novoDia(L.length ? { L, trocar } : null); aberto = {}; marcados = {}; desenhar(); aviso('Novo dia pronto. O turno anterior foi guardado por inteiro no Histórico de dias.' + (L.length ? ' Médias de caixa atualizadas: ' + L.length + (trocar && al.length ? ' (' + al.length + ' trocadas pelo valor de hoje)' : '') + '.' : '')); };
+  const bts = [[al.length ? 'Novo dia (média normal em todas)' : 'Novo dia', 'pri', () => fim(false)]];
+  if (al.length) bts.push(['Novo dia e trocar as ' + al.length + ' que mudaram', '', () => fim(true)]);
+  bts.push(['Cancelar', '', null]);
+  janela('Começar um novo dia?', '<p>O resumo do dia ' + turnoBR() + ' vai para o <b>Histórico de dias</b>, e pedidos, triagem, pesagem e conferências são limpos.</p><p>Ficam guardados: tipo de cada produto, amarração, Un/cx, kg/cx, banco de tara, paletização e médias.</p>' + med + '<p class="hint">Dica: antes, baixe os PDFs que ainda precisar.</p>', bts);
 });
 /** Importa PDFs: pré-transferência do Bluesoft ou pedido de compra de atacado (reconhece sozinho). */
 async function importarArquivos(fs) {

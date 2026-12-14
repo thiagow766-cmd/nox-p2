@@ -25,7 +25,7 @@ let empModo = 'det';
 TELAS.empilhador = function () {
   const T = itens(), U = T.filter(i => i.tipo === 'unidade'), P = T.filter(i => i.tipo === 'peso'), todos = U.concat(P), ok = todos.filter(i => S.emp[i.cod]).length;
   let h = topo('Empilhador', 'Relatório de separação e conferência: quantidade a descer em caixas e montagem dos pallets.',
-    '<div class="seg" id="empModo"><button data-m="det" class="' + (empModo === 'det' ? 'on' : '') + '">Detalhado</button><button data-m="pal" class="' + (empModo === 'pal' ? 'on' : '') + '">Só pallets</button></div>');
+    '<div class="bar" style="margin:0"><button class="bt" id="empCp" title="Copia os códigos de todos os produtos do empilhador (um por linha)">Copiar códigos</button><div class="seg" id="empModo"><button data-m="det" class="' + (empModo === 'det' ? 'on' : '') + '">Detalhado</button><button data-m="pal" class="' + (empModo === 'pal' ? 'on' : '') + '">Só pallets</button></div></div>');
   if (!todos.length) { $('v-empilhador').innerHTML = h + semDados(S.recs.length ? 'Classifique os produtos como Unitário ou Peso na Triagem.' : undefined); return; }
   h += '<p><b class="' + (ok >= todos.length ? '' : '') + '">Conferidos pelo empilhador: ' + ok + ' de ' + todos.length + ' produtos</b></p>';
   if (empModo === 'pal') {
@@ -46,7 +46,7 @@ TELAS.empilhador = function () {
   }
   $('v-empilhador').innerHTML = h + dlDesceu() + '<p class="hint">Quem desceu: digite o nome (o começo basta; vírgula para mais de um). Os pallets do produto contam ponto para quem desceu. <b>+</b> = ressuprimento: quando outra pessoa precisou descer mais pallets para completar a demanda, anote “NOME desceu mais N pallets” — esses pallets vão para ela e saem da conta de quem começou.</p>';
 };
-$('v-empilhador').addEventListener('click', e => { const b = e.target.closest('#empModo [data-m]'); if (b) { empModo = b.dataset.m; desenhar(); } });
+$('v-empilhador').addEventListener('click', e => { if (e.target.closest('#empCp')) { const T = itens(); copiarCodigos(T.filter(i => i.tipo === 'unidade').concat(T.filter(i => i.tipo === 'peso')).map(i => i.cod), 'empilhador'); return; } const b = e.target.closest('#empModo [data-m]'); if (b) { empModo = b.dataset.m; desenhar(); } });
 $('v-empilhador').addEventListener('change', e => { const c = e.target.dataset.emp; if (!c) return; if (e.target.checked) S.emp[c] = 1; else delete S.emp[c]; mudou(); desenhar(); });
 
 /* ---------- Separação das lojas ---------- */

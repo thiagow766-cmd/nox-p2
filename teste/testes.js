@@ -201,6 +201,29 @@
     const L = pesoPreenchido().lojas, f = l => L.find(g => g.loja === l).itens[0].forn, F = FOLHAS.mc.fazer().blocos.find(b => b.loja === '4' && b.cols.indexOf('Fornecedor') >= 0);
     return { ok: f('3') === 'Frijob' && f('4') === 'Minerva' && !!F && F.rows[0].c[3] === 'Minerva', det: 'loja 3: ' + f('3') + ' · loja 4: ' + f('4') };
   });
+  await caso('Média de caixa por fornecedor: Triagem usa a do fornecedor do dia, cada fornecedor atualiza a sua, lote misturado fica fora', () => {
+    const M0 = JSON.parse(JSON.stringify(M));
+    try {
+      S = diaNovo(); S.turno = '2026-12-14'; S.turnoFixo = true;
+      importarRecs([{ pre: '990001', orig: '5', dest: '3', cod: '7702', gtin: '7702', prod: 'PATINHO TESTE KG', qPed: 100 }, { pre: '990002', orig: '5', dest: '4', cod: '7702', gtin: '7702', prod: 'PATINHO TESTE KG', qPed: 80 }, { pre: '990003', orig: '5', dest: '5', cod: '7702', gtin: '7702', prod: 'PATINHO TESTE KG', qPed: 50 }]);
+      M.medias = {}; M.mem['7702'] = { prod: 'PATINHO TESTE KG', tipo: 'peso', kg: '', kgcx: 99, lay: '', alt: '', uncx: '' };
+      M.banco['7702'] = [{ prod: 'PATINHO TESTE KG', forn: 'FRIJOB', cx: 1, pcs: 5, te: 10, data: '01/12/2026', lay: 6, alt: 6, kgcx: 20 }, { prod: 'PATINHO TESTE KG', forn: 'MINERVA', cx: 0.9, pcs: '', te: '', data: '01/12/2026', lay: 6, alt: 6, kgcx: 30 }];
+      const d = dec('7702'); d.tipo = 'peso'; d.lay = 6; d.alt = 6; d.tara = { forn: 'Frijob', cx: 1, pcs: 5, te: 10 }; d.porLoja = { '4': { forn: 'Minerva', cx: 0.9, pcs: '', te: '' } }; _cache = null;
+      const i = itens().find(x => x.cod === '7702'), kgTri = i.kgcx;
+      S.peso['990001|7702'] = { H: 150, I: 5 }; S.peso['990002|7702'] = { H: 130, I: 4 }; S.peso['990003|7702'] = { H: 100, I: 3, ext: [{ forn: 'OUTRO', cx: 1, pcx: 1, pcs: 0, emb: 0 }] }; _cache = null;
+      const L = propostaMedias(), mi = L.find(p => normForn(p.forn) === normForn('Minerva')), fr = L.find(p => normForn(p.forn) === normForn('Frijob'));
+      aplicarMedias(L, false); _cache = null;
+      const mf = mediaForn('7702', 'Minerva'), bm = M.banco['7702'].find(b => b.forn === 'MINERVA'), lp = linhasPeso().find(g => g.loja === '4').linhas[0];
+      const ok = kgTri === 20 && L.length === 2 && fr && fr.cx === 5 && mi && mi.ant === 30 && Math.abs(mi.novo - 31.6) < 1e-9 && !mi.alerta && fr.alerta && mf && Math.abs(mf.final - 30.8) < 1e-9 && Math.abs(bm.kgcx - 30.8) < 1e-9 && Math.abs(lp.media - 32.5) < 1e-9 && S.mediasEm > 0;
+      return { ok, det: 'Triagem kg/cx ' + kgTri + ' (Frijob) · ' + L.length + ' médias (lote misturado fora) · Minerva ' + (mi ? mi.ant + '→' + mi.novo : '?') + ' fica ' + (mf ? mf.final : '?') + ' · alerta Pesagem loja 4 com caixa cheia ' + lp.media };
+    } finally { M = M0; _cache = null; }
+  });
+  await caso('Copiar código: só a coluna Cód./GTIN copia (não o total nem outras colunas)', () => {
+    const box = document.createElement('div'); box.innerHTML = '<table><thead><tr><th>Cód.</th><th>Produto</th><th>GTIN</th></tr></thead><tbody><tr><td>7702</td><td>PATINHO</td><td>789</td></tr><tr class="tot"><td>TOTAL</td><td></td><td></td></tr></tbody></table>';
+    const td = box.querySelectorAll('td');
+    const ok = cpCelula(td[0]) && !cpCelula(td[1]) && cpCelula(td[2]) && !cpCelula(td[3]);
+    return { ok, det: [cpCelula(td[0]), cpCelula(td[1]), cpCelula(td[2]), cpCelula(td[3])].join(' / ') };
+  });
   await caso('Turno guardado por inteiro antes de trocar; volta igual; descarte tira da lista', async () => {
     await turnosGravar([]);
     S = diaNovo(); S.turno = '2026-12-09'; S.turnoFixo = true; importarRecs([{ pre: '980001', orig: '5', dest: '7', cod: '111', gtin: '111', prod: 'PRODUTO GUARDADO', qPed: 12 }]); dec('111').tipo = 'unidade'; S.obs = { '7': { txt: 'teste guardado' } };

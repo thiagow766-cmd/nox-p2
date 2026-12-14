@@ -357,3 +357,7 @@ td.desc{white-space:normal;min-width:170px}.dmConta{max-width:210px}.dmL{display
 
 .amVz .in{outline:2px solid var(--amb)}
 #amPainel{margin-top:16px}
+
+/* copiar códigos (v0.28.0) */
+.cpTog{display:inline-flex;align-items:center;gap:5px;opacity:.65}.cpTog.on{opacity:1;color:var(--acc,#2f6fd6);border-color:currentColor}
+html.cpOn .cpc,html.cpOn td.cpTd{cursor:copy}html.cpOn .cpc{text-decoration:underline dotted;text-underline-offset:2px}html.cpOn td.cpTd:hover{text-decoration:underline dotted;text-underline-offset:2px}

@@ -10,32 +10,43 @@ const TREINO = {
   painel: [
     ['#v-painel .kpis', 'Os números do turno: pré-transferências, lojas, produtos, caixas a descer, pallets e alertas. Em vermelho é o que precisa de atenção.'],
     ['#v-painel .steps', 'Os passos do dia, em ordem. Verde = feito; o destacado é o próximo. Clique num passo para ir direto para a tela dele.'],
-    ['#v-painel .grid2', 'Resumo por grupo e os alertas do turno (produto sem cadastro, peso fora da média…). Resolva os alertas antes de imprimir as folhas.']
+    ['#v-painel .grid2', 'Resumo por grupo e os alertas do turno (produto sem cadastro, peso fora da média…). Resolva os alertas antes de imprimir as folhas.'],
+    ['#amPainel', '<b>Amarração por fornecedor</b>: os produtos + fornecedor que ainda não têm caixas por camada e camadas. Vá preenchendo aqui conforme conferir no físico; vale para os próximos turnos.', 'mexe', 'n'],
+    ['#menuTog', 'O botão ☰ muda o menu: <b>aberto</b>, <b>só ícones</b> (abre ao passar o mouse) ou <b>escondido</b> (aparece ao encostar o mouse na borda esquerda). Fica do jeito que você deixar.', '', 'n'],
+    ['#cpTog', '<b>Copiar cód.</b>: ligado, basta clicar num código (coluna Cód. ou GTIN de qualquer tabela) para copiar. Clique aqui para ligar ou desligar.', '', 'n']
   ],
   triagem: [
     ['#turno', 'A data do turno. A entrega (dia seguinte) e o responsável ficam do lado.', 'mexe'],
     ['label[for=arq]', 'Comece por aqui: importe os PDFs do Bluesoft (ou de atacado). O app lê lojas, produtos e quantidades sozinho.', 'mexe'],
     ['#tabs', 'Filtros da lista: todos, por tipo, os que estão com pendência… O número mostra quantos tem em cada um.'],
     ['#busca', 'Procure um produto pelo nome, código ou código de barras.'],
-    ['#v-triagem .lista,#v-triagem .tw,#v-triagem table', 'Cada produto do pedido. Classifique como Unitário, Peso ou Não separar e confira a amarração (caixas por camada × camadas).', 'mexe'],
-    ['#novodia', 'No começo do próximo turno: “Novo dia”. O turno de hoje fica guardado inteiro no Histórico de dias.', 'mexe']
+    ['#tabs [data-act="cpCods"]', '<b>Copiar códigos</b>: copia os códigos dos produtos desta aba, um por linha, para colar em outro sistema. Clicar no código de um produto copia só ele.', '', 'n'],
+    ['#v-triagem .lista,#v-triagem .tw,#v-triagem table,#list', 'Cada produto do pedido. Classifique como Unitário, Peso ou Não separar e confira a amarração (caixas por camada × camadas).', 'mexe'],
+    ['#list', 'Produto de peso: o <b>kg médio da caixa</b> e a amarração vêm do <b>fornecedor do dia</b> (cada fornecedor tem a sua caixa). Se a caixa de hoje for diferente, digite o valor: o digitado vale mais.', 'mexe', 'n'],
+    ['#novodia', 'No começo do próximo turno: “Novo dia”. O turno de hoje fica guardado inteiro no Histórico de dias e as <b>médias de caixa</b> de cada fornecedor atualizam sozinhas com a pesagem do dia (se alguma mudou mais de 10%, o app pergunta).', 'mexe', 'n']
   ],
   atacado: [
     ['#v-atacado .tw,#v-atacado table,#v-atacado .card', 'Os pedidos por caixa com as lojas já definidas. Confira as caixas de cada loja, corrija o que vier errado e escolha o que separar.']
   ],
   empilhador: [
+    ['#empCp', '<b>Copiar códigos</b>: copia os códigos de todos os produtos do empilhador, um por linha.', '', 'n'],
     ['#v-empilhador .tw,#v-empilhador table', 'Para o empilhador: quantas caixas descer de cada produto e como montar os pallets (cheios e o que sobra).'],
     ['.dmAdd', 'Em “Quem desceu”, anote quem desceu os pallets do produto. Se outra pessoa precisou descer mais pallets para completar a demanda (ressuprimento), use o <b>+</b>: “NOME desceu mais N pallets”. Esses pallets contam para ela e saem da conta de quem começou.', 'mexe']
   ],
   separacao: [
     ['#sepLoja', 'Escolha a loja para ver os itens dela.'],
     ['#v-separacao .tw,#v-separacao table', 'Anote quem separou cada loja. Se um item não foi separado, toque em “Não separou”: ele sai da loja em todas as telas e dá para voltar.', 'mexe'],
-    ['#v-separacao .tw,#v-separacao table', 'Aqui você confere quem separou cada loja e o que ficou sem separar.', 'ver']
+    ['#v-separacao .tw,#v-separacao table', 'Aqui você confere quem separou cada loja e o que ficou sem separar.', 'ver'],
+    ['#lojaAdd', '<b>+ Adicionar loja</b>: loja que não veio no pedido do dia, mas tem frigorífico, transferência ou algo para puxar. Ela aparece aqui e sai na folha de separação.', 'mexe', 'n'],
+    ['#pesoAdd', '<b>+ Item de peso</b>: produto de peso que não veio no pedido. Entra no turno como uma linha de pedido (Triagem, Pesagem, Memória e folhas acompanham).', 'mexe', 'n'],
+    ['#v-separacao .pendS', '<b>Pendentes da semana</b>: itens não separados em turnos anteriores que ainda precisam sair. Começa fechado; abra para ver, agrupado por dia, produto e motivo.', '', 'n']
   ],
   peso: [
     ['#pesoLoja', 'Escolha a loja (ou todas).'],
     ['#v-peso .tw,#v-peso table', 'Digite o peso bruto, as caixas e a tara do palete. O líquido sai sozinho. Enter e as setas ↑ ↓ ← → andam entre os campos, igual planilha.', 'mexe'],
-    ['#v-peso .tw,#v-peso table', 'Dica: nos campos de kg dá para fazer conta, por exemplo 512,4+498 — o app soma para você.', 'mexe']
+    ['#v-peso .tw,#v-peso table', 'Dica: nos campos de kg dá para fazer conta, por exemplo 512,4+498 — o app soma para você.', 'mexe'],
+    ['#v-peso [data-pext]', '<b>+ fornecedor</b>: quando o mesmo lote tem caixas de outro fornecedor, lance as caixas e a tara dele aqui. O líquido desconta as duas taras.', 'mexe', 'n'],
+    ['#v-peso .tw,#v-peso table', 'O alerta de 10% (peso fora da média) compara com a caixa cheia <b>do fornecedor da loja</b>.', '', 'n']
   ],
   memoria: [
     ['#v-memoria .card,#v-memoria .tw', 'A memória de cálculo de cada loja (pedido, peso líquido por lote e legenda) e o resumo para emitir a nota.']
@@ -66,7 +77,8 @@ const TREINO = {
   divergencias: [
     ['#v-divergencias .tabs', 'As abas: lista, lançamento e resumo.'],
     ['#v-divergencias .tw,#v-divergencias table,#v-divergencias .card', 'As reclamações das lojas por NF e produto. Lance a divergência com loja, NF e produto; o app calcula se passou da tolerância.', 'mexe'],
-    ['#v-divergencias .tw,#v-divergencias table,#v-divergencias .card', 'As reclamações das lojas por NF e produto.', 'ver']
+    ['#v-divergencias .tw,#v-divergencias table,#v-divergencias .card', 'As reclamações das lojas por NF e produto.', 'ver'],
+    ['#dvSt', 'Situação <b>“Aceita — erro do fornecedor”</b>: a loja tinha razão, mas o erro veio do fornecedor. Ninguém do CD perde ponto.', '', 'n']
   ],
   relatorios: [
     ['#rlSel', 'Escolha o período: dia, semana ou mês.'],
@@ -77,10 +89,12 @@ const TREINO = {
     ['#v-contagem [data-g]', 'Digite quantos paletes saíram para cada loja. Enter e as setas andam entre os campos.', 'mexe'],
     ['#ctAddF', 'Frigorífico, transferência e peso: para cada colaborador, quantos pallets rebateu do frigorífico, quantos contou (frigorífico e pallet de transferência) e quantos pallets de peso puxou. Vale 0,2 ponto por pallet.', 'mexe'],
     ['#ctCracha', 'Crachá do palete: uma folha A4 por palete, com o número da loja bem grande, para colar no palete.', 'mexe'],
-    ['#ctPdf', 'A folha da contagem em PDF, igual à de papel.']
+    ['#ctPdf', 'A folha da contagem em PDF, igual à de papel.'],
+    ['#ctCam', '<b>Folha paletes por câmara</b>: loja, paletes, quem separou e uma coluna em branco para escrever à mão a câmara onde o palete ficou.', '', 'n']
   ],
   rendimento: [
     ['#rdTipo', 'Escolha a peça (traseiro, dianteiro, porco…).'],
+    ['#v-rendimento [data-rd="loja"]', '<b>Loja (peça inteira)</b>: quando a peça toda vai para uma loja só, preencha aqui e todos os cortes ficam com ela (o mesmo para “Quem separou”).', 'mexe', 'n'],
     ['#v-rendimento .tw,#v-rendimento table', 'Digite os pesos dos cortes: o app calcula rendimento, custo e margem. “Lançar na Expedição” soma os cortes nos pesos do dia.', 'mexe']
   ],
   inventario: [
@@ -90,10 +104,12 @@ const TREINO = {
   cadastros: [
     ['#v-cadastros .tabs', 'Banco de tara, paletização e memória de produtos. A Triagem usa estes cadastros todo dia.'],
     ['#cadBusca', 'Procure o produto.'],
-    ['#v-cadastros .tw,#v-cadastros table', 'Corrija a tara da caixa, as peças e a amarração. Vale para os próximos turnos.', 'mexe']
+    ['#cadPend', '<b>Só pendentes</b>: mostra só os produtos + fornecedor sem amarração (caixas por camada e camadas) para ir completando.', '', 'n'],
+    ['#v-cadastros .tw,#v-cadastros table', 'Corrija a tara da caixa, as peças e a amarração. Cada fornecedor tem a sua linha (a sua caixa). Vale para os próximos turnos.', 'mexe']
   ],
   medias: [
-    ['#v-medias .tw,#v-medias table', 'As médias de caixa de cada produto: líquida (quantas caixas descer) e caixa cheia (alerta de 10% na pesagem).']
+    ['#v-medias .tw,#v-medias table', 'As médias de caixa de cada produto <b>por fornecedor</b>: líquida (quantas caixas descer) e caixa cheia (alerta de 10% na pesagem).', '', 'n'],
+    ['#mAtual', 'As médias atualizam sozinhas no <b>Novo dia</b>. Este botão atualiza na hora, com a pesagem de hoje (lote com caixas de outro fornecedor junto fica fora da conta).', 'mexe', 'n']
   ],
   colaboradores: [
     ['#colK', 'Escolha o período: dia, semana, mês ou ano.'],
@@ -111,7 +127,12 @@ const TREINO = {
     ['#suMinha', 'Troque a sua senha quando quiser. Não conte a sua senha para ninguém.']
   ]
 };
-const TR = { on: false, v: null, passos: [], k: 0 };
+/* Novidades (14/12): passos marcados com 'n' são o que mudou desde o treinamento. Quem já concluiu a tela vê só eles,
+   uma vez, ao abrir a tela (ou pelo botão ? → "O que mudou"). Subir TREINO_VER quando entrar novidade nova. */
+const TREINO_VER = 2;
+const TR = { on: false, v: null, passos: [], k: 0, modo: null };
+const trNovPend = (P, v) => (Number((P._nv || {})[v]) || 1) < TREINO_VER;
+function trNovVisto(v) { const P = trProg(); P._nv = P._nv || {}; P._nv[v] = TREINO_VER; trSalvar(); }
 function trProg() {
   if (typeof SEG !== 'undefined' && SEG.on && SEG.user) return (SEG.user.trein = SEG.user.trein || {});
   if (!M) return {}; return (M.trein = M.trein || {});
@@ -127,15 +148,19 @@ const trNome = v => v === 'seguranca' ? 'Segurança e login' : (acFun(v) || [v, 
 function trVisivel(sel) { if (!sel) return null; for (const el of document.querySelectorAll(sel)) { const r = el.getBoundingClientRect(); if (r.width > 4 && r.height > 4 && el.offsetParent !== null) return el; } return null; }
 /** Monta os passos da tela conforme o que a pessoa pode fazer nela. */
 function trPassos(v, soNovo) {
+  const nov = soNovo === 'nov'; if (nov) soNovo = false;
   const niv = acNivel(v), f = acFun(v), P = [['#nav a[data-v="' + v + '"]', soNovo ? '<b>' + esc(trNome(v)) + '</b> — agora você também pode <b>lançar</b> nesta tela. Veja o que mudou.' : '<b>' + esc(trNome(v)) + '</b> — ' + esc(f ? f[4] : 'Aqui você troca a sua senha.') + ' Fica aqui no menu.']];
-  (TREINO[v] || []).forEach(p => { if (p[2] === 'mexe' && niv < 2) return; if (p[2] === 'ver' && niv !== 1) return; if (soNovo && p[2] !== 'mexe') return; P.push(p); });
+  (TREINO[v] || []).forEach(p => { if (p[2] === 'mexe' && niv < 2) return; if (p[2] === 'ver' && niv !== 1) return; if (soNovo && p[2] !== 'mexe') return; if (nov && p[3] !== 'n') return; P.push(p); });
+  if (nov) P[0] = [P[0][0], '<b>' + esc(trNome(v)) + '</b> — <b>o que mudou</b> nesta tela desde o seu treinamento.'];
   if (niv === 1 && f && f[3] === 2) P.push(['.acSoVer', 'Nesta tela o seu acesso é <b>somente consulta</b>: você pode olhar, filtrar e imprimir. Os campos ficam bloqueados. Para alterar algo, fale com o administrador.']);
   P.push(['#trAjuda', 'Para rever esta explicação a qualquer momento, use o botão <b>?</b>.']);
   return P.filter((p, k, a) => k === 0 || k === a.length - 1 || trVisivel(p[0]) || p[0] === '.acSoVer');
 }
 function trAbrir(v, soNovo) {
   if (soNovo === undefined) soNovo = trSoLanc(trProg(), v);   // subiu para "vê e mexe": só os passos de lançar
-  trFechar(); TR.v = v; TR.passos = trPassos(v, soNovo); TR.k = 0; TR.on = true;
+  trFechar(); TR.v = v; TR.modo = soNovo === 'nov' ? 'nov' : null; TR.passos = trPassos(v, soNovo); TR.k = 0;
+  if (TR.modo === 'nov' && TR.passos.length <= 2) { trNovVisto(v); return; }   // nada novo visível nesta tela agora
+  TR.on = true;
   const ov = document.createElement('div'); ov.id = 'trOv'; ov.innerHTML = '<div class="trHole" id="trHole"></div><div class="trBox" id="trBox" role="dialog" aria-live="polite"></div>'; document.body.appendChild(ov);
   ov.addEventListener('click', e => { const b = e.target.closest('[data-tr]'); if (!b) return; const a = b.dataset.tr; if (a === 'prox') trIr(1); else if (a === 'volta') trIr(-1); else if (a === 'pular') trPular(); });
   window.addEventListener('resize', trDesenhar);
@@ -160,12 +185,14 @@ function trDesenhar() {
 function trFechar() { TR.on = false; const o = $('trOv'); if (o) o.remove(); window.removeEventListener('resize', trDesenhar); }
 function trSalvar() { if (typeof salvarJa === 'function' && S && M) salvarJa(); }
 function trConcluir() {
-  const v = TR.v, P = trProg(), novo = !trFeita(P, v); P[v] = Math.max(Number(P[v]) || 0, acNivel(v)); trFechar(); trSalvar();
+  const v = TR.v, P = trProg();
+  if (TR.modo === 'nov') { trFechar(); trNovVisto(v); aviso('Novidades vistas: ' + trNome(v) + '.'); return; }
+  const novo = !trFeita(P, v); P[v] = Math.max(Number(P[v]) || 0, acNivel(v)); P._nv = P._nv || {}; P._nv[v] = TREINO_VER; trFechar(); trSalvar();
   const M_ = trMissoes(), feitas = M_.filter(x => trFeita(P, x)).length;
   if (novo && feitas === M_.length && M_.length) { trTrofeu(); return; }
   aviso((novo ? 'Treinamento concluído: ' : 'Revisto: ') + trNome(v) + ' (' + feitas + ' de ' + M_.length + ')' + (feitas < M_.length ? '. Abra outra tela do menu para continuar.' : '.'));
 }
-function trPular() { trFechar(); const P = trProg(); P._pulou = 1; trSalvar(); aviso('Treinamento pausado. Use o botão ? no alto para ver a explicação de uma tela quando quiser.'); }
+function trPular() { if (TR.modo === 'nov') { const v = TR.v; trFechar(); trNovVisto(v); aviso('Use o botão ? no alto para ver as novidades da tela de novo.'); return; } trFechar(); const P = trProg(); P._pulou = 1; trSalvar(); aviso('Treinamento pausado. Use o botão ? no alto para ver a explicação de uma tela quando quiser.'); }
 function trTrofeu() {
   janela('Treinamento concluído', '<p>Você concluiu o treinamento das ' + trMissoes().length + ' telas liberadas para o seu cargo.</p><p class="hint">Para rever a explicação de qualquer tela, use o botão <b>?</b> no alto.</p>', [['Fechar', 'pri', null]]);
   if (typeof acJanelaLivre === 'function') acJanelaLivre();
@@ -195,6 +222,7 @@ function treinoAoAbrir(v) {
   if (TR.on) { if (TR.v !== v) trFechar(); return; }
   if (!trAuto()) return; const P = trProg();
   if (P._ok && !P._pulou && !trFeita(P, v) && trMissoes().indexOf(v) >= 0) setTimeout(() => { if (telaAtual === v && !TR.on && $('modal').hidden) trAbrir(v); }, 450);
+  else if (P._ok && trFeita(P, v) && trMissoes().indexOf(v) >= 0 && trNovPend(P, v) && (TREINO[v] || []).some(p => p[3] === 'n')) setTimeout(() => { if (telaAtual === v && !TR.on && $('modal').hidden) trAbrir(v, 'nov'); }, 700);
 }
 /** Treinamento automático: só para quem entra com login e não é o administrador. */
 const trAuto = () => typeof SEG !== 'undefined' && SEG.on && SEG.user && SEG.user.papel !== 'admin' && !SEG.travado;
@@ -225,6 +253,6 @@ window.addEventListener('keydown', e => {
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('#trAjuda'); if (!b) return;
   if (!TREINO[telaAtual] || acNivel(telaAtual) < 1) { trPainel(false); return; }
-  janela('Ajuda — ' + trNome(telaAtual), '<p>Quer ver a explicação desta tela passo a passo?</p>', [['Explicar esta tela', 'pri', () => { setTimeout(() => trAbrir(telaAtual, false), 60); }], ['Meu treinamento', '', () => { setTimeout(() => trPainel(false), 60); return true; }], ['Fechar', '', null]]);
+  janela('Ajuda — ' + trNome(telaAtual), '<p>Quer ver a explicação desta tela passo a passo?</p>', [['Explicar esta tela', 'pri', () => { setTimeout(() => trAbrir(telaAtual, false), 60); }]].concat((TREINO[telaAtual] || []).some(p => p[3] === 'n') ? [['O que mudou', '', () => { setTimeout(() => trAbrir(telaAtual, 'nov'), 60); }]] : []).concat([ ['Meu treinamento', '', () => { setTimeout(() => trPainel(false), 60); return true; }], ['Fechar', '', null]]));
   if (typeof acJanelaLivre === 'function') acJanelaLivre();
 });

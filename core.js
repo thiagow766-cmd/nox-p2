@@ -125,6 +125,7 @@ function bancar(lista) {
     let k = l.findIndex(b => normForn(b.forn) === nf_ && [numV(b.cx), numV(b.pcs), numV(b.te)].join('|') === vals);
     if (k < 0 && !(tocado[base] && tocado[base] !== vals)) k = l.findIndex(b => normForn(b.forn) === nf_);
     const nova = { prod: t.prod, forn: forn, cx: numV(t.cx), pcs: numV(t.pcs), te: numV(t.te), data: hoje, lay: numV(t.lay), alt: numV(t.alt), kgcx: numV(t.kgcx) };
+    if (k >= 0) ['lay', 'alt', 'kgcx'].forEach(f => { if (vaz(nova[f]) && !vaz(l[k][f])) nova[f] = l[k][f]; });   // não apaga o que o banco já sabia
     if (k < 0) l.unshift(nova); else l[k] = nova;
     if (!tocado[base]) tocado[base] = vals;
   });
@@ -182,6 +183,8 @@ function montarItens() {
     i.taraEf = taraVazia(i.tara) && i.taraSug ? i.taraSug : i.tara;
     // amarração do FORNECEDOR do dia (12/12): o mesmo produto pode ter amarração diferente em cada fornecedor.
     // Se o banco tem a amarração deste fornecedor e hoje ninguém digitou outra, vale a dele (em vez da Paletização geral).
+    // kg médio da caixa do FORNECEDOR do dia (14/12): se hoje ninguém digitou, vale a média deste fornecedor (banco ou médias)
+    if (i.tipo === 'peso' && vaz(d.kgcx) && i.taraEf && s_(i.taraEf.forn).trim()) { const fb = bancoDe(i).find(b => normForn(b.forn) === normForn(i.taraEf.forn) && pos(b.kgcx)), mf = mediaForn(i.cod, i.taraEf.forn), kf = fb ? fb.kgcx : mf && pos(mf.final) ? mf.final : ''; if (pos(kf)) { i.kgcx = Number(kf); i.origem.kgcx = 'forn'; } }
     if (i.tipo === 'peso' && (vaz(d.lay) || vaz(d.alt)) && i.taraEf && s_(i.taraEf.forn).trim()) { const bf = bancoDe(i).find(b => normForn(b.forn) === normForn(i.taraEf.forn) && pos(b.lay) && pos(b.alt)); if (bf) { i.lay = bf.lay; i.alt = bf.alt; i.origem.lay = 'forn'; } }
     i.calc = calc(i);
     return i;
@@ -200,7 +203,7 @@ function bancarItem(i) {
   if (t === 'peso') {
     const lst = [], tr = d.tara || {};
     if (!vaz(tr.cx)) lst.push({ cod: i.cod, prod: i.prod, forn: tr.forn, cx: tr.cx, pcs: tr.pcs, te: tr.te, lay: i.lay, alt: i.alt, kgcx: i.kgcx });
-    Object.keys(d.porLoja || {}).forEach(l => { const x = d.porLoja[l] || {}, a = d.aj[l] || {}; if (!vaz(x.cx)) lst.push({ cod: i.cod, prod: i.prod, forn: x.forn, cx: x.cx, pcs: x.pcs, te: x.te, lay: vaz(a.lay) ? i.lay : a.lay, alt: vaz(a.alt) ? i.alt : a.alt, kgcx: i.kgcx }); });
+    Object.keys(d.porLoja || {}).forEach(l => { const x = d.porLoja[l] || {}, a = d.aj[l] || {}; if (!vaz(x.cx)) lst.push({ cod: i.cod, prod: i.prod, forn: x.forn, cx: x.cx, pcs: x.pcs, te: x.te, lay: vaz(a.lay) ? i.lay : a.lay, alt: vaz(a.alt) ? i.alt : a.alt, kgcx: normForn(x.forn || '') === normForn(tr.forn || '') ? i.kgcx : '' }); });   // outro fornecedor: não leva o kg médio do principal
     if (lst.length) { bancar(lst); return true; }
   }
   return false;
@@ -293,7 +296,7 @@ function linhasPeso() {
       const v = k2 => vaz(dg[k2]) ? padrao[k2] : dg[k2];
       const pal = Array.isArray(dg.pal) && dg.pal.length ? dg.pal : null;
       const x = { k, pre: r.pre, orig: r.orig, loja: r.dest, cod: r.cod, gtin: r.gtin, prod: r.prod, ped: n_(r.qPed), sem, H: vaz(dg.H) ? '' : dg.H, I: v('I'), J: v('J'), K: v('K'), L: v('L'), M: pal ? somaPal(pal) : vaz(dg.M) ? '' : dg.M, pal, forn: tl && tl.forn ? s_(tl.forn).trim() : '', padrao, dg,
-        media: sem ? '' : ((M.medias[cod_(r.cod)] || {}).cheia || '') };
+        media: sem ? '' : ((tl && tl.forn && mediaForn(r.cod, tl.forn) || {}).cheia || (M.medias[cod_(r.cod)] || {}).cheia || '') };
       // outro(s) fornecedor(es) no mesmo lote (12/12): cada um com as suas caixas e a sua tara — o líquido desconta todos
       x.ext = sem ? [] : (Array.isArray(dg.ext) ? dg.ext.filter(e => n_(e.cx) > 0) : []); x.extTara = x.ext.reduce((a, e) => a + n_(e.cx) * (n_(e.pcx) + n_(e.pcs) * n_(e.emb)), 0); x.cxTot = n_(x.I) + x.ext.reduce((a, e) => a + n_(e.cx), 0);
       x.N = vaz(x.H) ? '' : sem ? n_(x.H) : n_(x.H) - n_(x.I) * (n_(x.J) + n_(x.K) * n_(x.L)) - x.extTara - n_(x.M);
@@ -395,21 +398,28 @@ function painel() {
 }
 
 /* ---------- médias de caixa ---------- */
+/* Médias por FORNECEDOR (14/12): cada fornecedor tem a sua caixa, então a média líquida e a da caixa cheia
+   ficam guardadas por produto + fornecedor (M.medias[cod].f[fornecedor]). A Triagem usa a do fornecedor do dia;
+   a Pesagem usa a caixa cheia do fornecedor da loja. Lote com caixas de outro fornecedor junto fica fora da conta
+   (não dá para separar o peso de cada um). No "Novo dia" a média atualiza sozinha (as que mudaram >10% pedem decisão). */
+function mediaForn(cod, forn) { const m = M.medias[cod_(cod)], k = normForn(forn || ''); return m && m.f && k && m.f[k] ? m.f[k] : null; }
 function propostaMedias() {
-  const P = {}, forn = {};
-  itens().forEach(i => { forn[cod_(i.cod)] = (i.taraEf || {}).forn || ''; });
+  const P = {}, fornDia = {};
+  itens().forEach(i => { fornDia[cod_(i.cod)] = s_((i.taraEf || {}).forn).trim(); });
   pesoPreenchido().lojas.forEach(L => L.itens.forEach(i => {
-    if (calcVals(i).sem || !(i.cx > 0) || !(i.bruto > 0)) return;
-    const v = calcVals(i), p = P[cod_(i.cod)] = P[cod_(i.cod)] || { cod: cod_(i.cod), prod: i.prod, cx: 0, bruto: 0, liq: 0, pal: 0, lojas: [] };
+    if (calcVals(i).sem || !(i.cx > 0) || !(i.bruto > 0) || (i.ext && i.ext.length)) return;
+    const c = cod_(i.cod), f = s_(i.forn).trim() || fornDia[c] || '', key = c + '|' + normForn(f), v = calcVals(i);
+    const p = P[key] = P[key] || { cod: c, prod: i.prod, forn: f, cx: 0, bruto: 0, liq: 0, pal: 0, lojas: [] };
     p.cx += i.cx; p.bruto += i.bruto; p.liq += v.liq; p.pal += i.pal || 0; p.lojas.push({ loja: L.loja, cx: i.cx, bruto: i.bruto, liq: v.liq });
   }));
   const lista = Object.values(P).filter(p => p.cx > 0 && p.liq > 0);
   lista.forEach(p => {
-    const mb = M.medias[p.cod] || {}, b = (M.banco[p.cod] || []).find(x => normForn(x.forn) === normForn(forn[p.cod]) && !vaz(x.kgcx)), mm = M.mem[p.cod];
-    p.forn = forn[p.cod];
-    p.cheiaNova = Math.round((p.bruto - p.pal) / p.cx * 1000) / 1000; p.cheiaAnt = pos(mb.cheia) ? Number(mb.cheia) : '';
+    const mb = M.medias[p.cod] || {}, mf = mediaForn(p.cod, p.forn) || {}, b = p.forn ? (M.banco[p.cod] || []).find(x => normForn(x.forn) === normForn(p.forn) && pos(x.kgcx)) : null, mm = M.mem[p.cod];
+    p.cheiaNova = Math.round((p.bruto - p.pal) / p.cx * 1000) / 1000;
+    p.cheiaAnt = pos(mf.cheia) ? Number(mf.cheia) : pos(mb.cheia) ? Number(mb.cheia) : '';
     p.cheia = p.cheiaAnt > 0 ? Math.round((p.cheiaAnt + p.cheiaNova) / 2 * 1000) / 1000 : p.cheiaNova;
-    p.novo = Math.round(p.liq / p.cx * 1000) / 1000; p.ant = b ? Number(b.kgcx) : (mm && pos(mm.kgcx) ? Number(mm.kgcx) : '');
+    p.novo = Math.round(p.liq / p.cx * 1000) / 1000;
+    p.ant = b ? Number(b.kgcx) : pos(mf.final) ? Number(mf.final) : (mm && pos(mm.kgcx) ? Number(mm.kgcx) : '');
     p.final = p.ant > 0 ? Math.round((p.ant + p.novo) / 2 * 1000) / 1000 : p.novo;
     p.varL = p.ant > 0 ? (p.novo - p.ant) / p.ant : ''; p.varC = p.cheiaAnt > 0 ? (p.cheiaNova - p.cheiaAnt) / p.cheiaAnt : '';
     p.alerta = (p.varL !== '' && Math.abs(p.varL) > HM_LIMITE) || (p.varC !== '' && Math.abs(p.varC) > HM_LIMITE);
@@ -420,13 +430,16 @@ function aplicarMedias(lista, trocarAlertas) {
   const hoje = turnoBR(), real = hojeBR();
   lista.forEach(p => {
     if (p.alerta && trocarAlertas) { p.final = p.novo; p.cheia = p.cheiaNova; p.trocou = true; }
-    (M.banco[p.cod] || []).forEach(x => { if (normForn(x.forn) === normForn(p.forn)) { x.kgcx = p.final; x.data = real; } });
+    const temForn = !!normForn(p.forn || '');
+    (M.banco[p.cod] || []).forEach(x => { if (temForn && normForn(x.forn) === normForn(p.forn)) { x.kgcx = p.final; x.data = real; } });
     const mm = M.mem[p.cod] = M.mem[p.cod] || { prod: p.prod, tipo: 'peso', kg: '', kgcx: '', lay: '', alt: '', uncx: '' }; mm.kgcx = p.final;
     palAtualizar([{ cod: p.cod, prod: p.prod, tipo: 'peso', forn: p.forn, kgcx: p.final }]);
-    M.medias[p.cod] = { prod: p.prod, cheia: p.cheia, final: p.final, cx: p.cx, data: real };
+    const g = M.medias[p.cod] = Object.assign(M.medias[p.cod] || {}, { prod: p.prod, cheia: p.cheia, final: p.final, cx: p.cx, data: real });
+    if (temForn) { g.f = g.f || {}; g.f[normForn(p.forn)] = { nome: p.forn, cheia: p.cheia, final: p.final, cx: p.cx, data: real }; }
     M.hm.push([hoje, p.cod, p.prod, p.forn || '', p.cx, p.novo, p.ant > 0 ? p.ant : '', p.varL, p.cheiaNova, p.cheiaAnt > 0 ? p.cheiaAnt : '', p.varC,
       p.alerta ? 'caixa mudou mais de ' + Math.round(HM_LIMITE * 100) + '%' + (p.trocou ? ' — média trocada pelo valor do dia' : ' — média normal') : '']);
   });
+  if (lista.length && S) S.mediasEm = Date.now();
   mudou();
 }
 
@@ -440,7 +453,7 @@ function arquivarDia() {
   if (M.hist.length > 400) M.hist = M.hist.slice(-400);
 }
 function lembrarGtin(recs) { M.gtin = M.gtin || {}; (recs || S.recs).forEach(r => { const g = cod_(r.gtin), c = cod_(r.cod); if (g && c && g !== c) M.gtin[g] = { cod: c, prod: s_(r.prod) }; }); }
-function novoDia() { if (typeof guardarTurno === 'function') guardarTurno('Novo dia'); lembrarGtin(); itens(true).forEach(bancarItem); if (S.recs.length && typeof cpEnviar === 'function') { try { cpEnviar(); } catch (e) { console.error(e); } } arquivarDia(); try { guardarMemoriaDia(); } catch (e) { console.error(e); } const r = S.resp; S = diaNovo(); S.resp = r; mudou(); salvarJa(); }
+function novoDia(med) { if (typeof guardarTurno === 'function') guardarTurno('Novo dia'); lembrarGtin(); itens(true).forEach(bancarItem); if (med && med.L && med.L.length) { try { aplicarMedias(med.L, !!med.trocar); } catch (e) { console.error(e); } } if (S.recs.length && typeof cpEnviar === 'function') { try { cpEnviar(); } catch (e) { console.error(e); } } arquivarDia(); try { guardarMemoriaDia(); } catch (e) { console.error(e); } const r = S.resp; S = diaNovo(); S.resp = r; mudou(); salvarJa(); }
 
 /* ---------- importação ---------- */
 function importarRecs(recs) {
