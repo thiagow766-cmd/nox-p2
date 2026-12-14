@@ -147,7 +147,33 @@ function palAtualizar(lista) {
 /* ---------- itens do dia (equivale ao getEstado da planilha) ---------- */
 function dec(c) { const d = S.dec[c] = S.dec[c] || {}; if (!d.tara) d.tara = { forn: '', cx: '', pcs: '', te: '' }; if (!d.aj) d.aj = {}; if (!d.porLoja) d.porLoja = {}; if (!d.ns) d.ns = []; return d; }
 let _cache = null;
-function mudou() { _cache = null; salvar(); }
+function mudou() { _cache = null; salvar(); if (!UNDO.parado) { clearTimeout(UNDO.t); UNDO.t = setTimeout(undoMarcar, 600); } }
+/* ---------- Desfazer (Ctrl+Z), 14/12 ----------
+   Guarda o estado do turno (S) e dos cadastros (M, sem o histórico) depois de cada mudança; Ctrl+Z (fora de um campo
+   de texto) volta para o estado anterior. Até 30 passos, só nesta sessão. O Novo dia zera a lista (não dá para desfazer). */
+const UNDO = { pilha: [], base: null, t: null, parado: false };
+const UNDO_FORA = { hist: 1, hm: 1, trein: 1 };
+function undoFoto() { const m = {}; Object.keys(M || {}).forEach(k => { if (!UNDO_FORA[k]) m[k] = M[k]; }); return JSON.stringify({ S, m }); }
+function undoMarcar() { clearTimeout(UNDO.t); UNDO.t = null; if (!S || !M) return; let f; try { f = undoFoto(); } catch (e) { return; }
+  if (UNDO.base === null) { UNDO.base = f; return; } if (f === UNDO.base) return;
+  UNDO.pilha.push(UNDO.base); if (UNDO.pilha.length > 30) UNDO.pilha.shift(); UNDO.base = f; }
+function undoZerar() { clearTimeout(UNDO.t); UNDO.t = null; UNDO.pilha = []; UNDO.base = null; try { UNDO.base = undoFoto(); } catch (e) {} }
+function desfazer() {
+  if (UNDO.t) undoMarcar();   // grava a última mudança antes de voltar
+  const f = UNDO.pilha.pop(); if (!f) { aviso('Nada para desfazer.'); return false; }
+  const o = JSON.parse(f); S = o.S; Object.keys(o.m).forEach(k => { M[k] = o.m[k]; }); Object.keys(M).forEach(k => { if (!UNDO_FORA[k] && !(k in o.m)) delete M[k]; });
+  UNDO.base = f; UNDO.parado = true; try { mudou(); } finally { UNDO.parado = false; }
+  if (typeof desenhar === 'function') desenhar();
+  aviso('Desfeito. ' + (UNDO.pilha.length ? 'Ctrl+Z de novo volta mais um passo (' + UNDO.pilha.length + ').' : 'Não há mais o que desfazer.'));
+  return true;
+}
+window.addEventListener('keydown', e => {
+  if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || (e.key !== 'z' && e.key !== 'Z')) return;
+  const a = document.activeElement; if (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return;   // dentro do campo: o desfazer do próprio campo
+  if ((typeof SEG !== 'undefined' && SEG.travado) || document.body.classList.contains('segon') || !$('modal').hidden) return;
+  if (typeof acNivel === 'function' && typeof telaAtual !== 'undefined' && acNivel(telaAtual) < 2) return;   // quem só vê não desfaz
+  e.preventDefault(); desfazer();
+});
 /** tela=true: também os produtos com todas as lojas fora hoje (para poder voltar a separar). */
 function itens(tela) {
   if (!_cache) _cache = montarItens();
@@ -453,7 +479,7 @@ function arquivarDia() {
   if (M.hist.length > 400) M.hist = M.hist.slice(-400);
 }
 function lembrarGtin(recs) { M.gtin = M.gtin || {}; (recs || S.recs).forEach(r => { const g = cod_(r.gtin), c = cod_(r.cod); if (g && c && g !== c) M.gtin[g] = { cod: c, prod: s_(r.prod) }; }); }
-function novoDia(med) { if (typeof guardarTurno === 'function') guardarTurno('Novo dia'); lembrarGtin(); itens(true).forEach(bancarItem); if (med && med.L && med.L.length) { try { aplicarMedias(med.L, !!med.trocar); } catch (e) { console.error(e); } } if (S.recs.length && typeof cpEnviar === 'function') { try { cpEnviar(); } catch (e) { console.error(e); } } arquivarDia(); try { guardarMemoriaDia(); } catch (e) { console.error(e); } const r = S.resp; S = diaNovo(); S.resp = r; mudou(); salvarJa(); }
+function novoDia(med) { if (typeof guardarTurno === 'function') guardarTurno('Novo dia'); lembrarGtin(); itens(true).forEach(bancarItem); if (med && med.L && med.L.length) { try { aplicarMedias(med.L, !!med.trocar); } catch (e) { console.error(e); } } if (S.recs.length && typeof cpEnviar === 'function') { try { cpEnviar(); } catch (e) { console.error(e); } } arquivarDia(); try { guardarMemoriaDia(); } catch (e) { console.error(e); } const r = S.resp; S = diaNovo(); S.resp = r; mudou(); salvarJa(); undoZerar(); }
 
 /* ---------- importação ---------- */
 function importarRecs(recs) {

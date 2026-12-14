@@ -108,11 +108,41 @@ function cpAnalises(todas) {
   return { R, ult, periodo, jan };
 }
 /* ---------- tela ---------- */
-const CP_ABAS = [['dados', 'Pedido × Enviado'], ['rank', 'Ranking de lojas'], ['dia', 'Dia da semana'], ['at', 'Atendimento'], ['fora', 'Fora do padrão'], ['prev', 'Previsão'], ['abc', 'Curva ABC'], ['tend', 'Tendência']];
+const CP_ABAS = [['dados', 'Pedido × Enviado'], ['rank', 'Ranking de lojas'], ['dia', 'Dia da semana'], ['at', 'Atendimento'], ['fora', 'Fora do padrão'], ['prev', 'Previsão'], ['cx', 'Caixas por loja'], ['abc', 'Curva ABC'], ['tend', 'Tendência']];
 let cpAba = 'dados', cpTurno = '', cpLoja = '*', cpSit = '*', cpBusca = '';
 function fmtCel(v, f) { if (v === '' || v == null) return ''; if (typeof v !== 'number') return esc(v); return f === 'p' ? nf(v * 100, 1) + '%' : f === 'n0' ? nf(v, 0) : f === 'n1' ? nf(v, 1) : nf(v, 3); }
 function tabelaCP(b) { return (b.titulo ? '<h3>' + esc(b.titulo) + '</h3>' : '') + '<div class="tw" style="max-height:560px"><table class="lt"><thead><tr>' + b.cab.map((c, k) => '<th' + (b.fmt && b.fmt[k] ? ' class="n"' : '') + '>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' +
   (b.linhas.length ? b.linhas.map(l => '<tr>' + l.map((v, k) => '<td' + (b.fmt && b.fmt[k] ? ' class="n"' : (k === 1 || k === 2) && String(v).length > 22 ? ' class="w"' : '') + '>' + fmtCel(v, b.fmt && b.fmt[k]) + '</td>').join('') + '</tr>').join('') : '<tr><td colspan="' + b.cab.length + '" class="hint">(sem dados no período)</td></tr>') + '</tbody></table></div>'; }
+/* ---------- Caixas por loja × dia da semana (14/12) ----------
+   Do Histórico de dias (M.hist: caixas a descer de cada produto por loja, guardadas no Novo dia), últimas 8 semanas.
+   Média = caixas da loja naquele dia da semana ÷ nº de turnos daquele dia (loja que não pediu conta como 0). */
+function prevCaixas() {
+  const dt = t => { const m = /^(\d{2})\/(\d{2})\/(\d{4})/.exec(s_(t)); return m ? new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]), 12) : null; };
+  const H = (M.hist || []).map(h => ({ h, d: dt(h.turno) })).filter(x => x.d && x.h.ped), ult = H.reduce((a, x) => Math.max(a, x.d.getTime()), 0);
+  const nT = [0, 0, 0, 0, 0, 0, 0], soma = {}, vistos = {};
+  H.filter(x => ult - x.d.getTime() <= 56 * 864e5).forEach(x => { const k = x.d.toDateString(); if (vistos[k]) return; vistos[k] = 1; const w = x.d.getDay(); nT[w]++;
+    Object.values(x.h.ped).forEach(p => Object.keys(p.porLoja || {}).forEach(l => { const v = Number(p.porLoja[l]); if (!(v > 0)) return; const o = soma[l] = soma[l] || [0, 0, 0, 0, 0, 0, 0]; o[w] += v; })); });
+  const lojas = Object.keys(soma).sort((a, b) => Number(a) - Number(b));
+  return { nT, lojas, media: l => soma[l].map((v, w) => nT[w] ? Math.round(v / nT[w]) : null), dias: [1, 2, 3, 4, 5, 6, 0].filter(w => nT[w]) };
+}
+function prevCaixasHtml() {
+  const P = prevCaixas(); if (!P.lojas.length) return '<p class="hint">Ainda não há dias no Histórico com as caixas por loja. Elas entram a cada Novo dia.</p>';
+  const hoje = (() => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(S.turno || ''); return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12).getDay() : -1; })();
+  let tot = P.dias.map(() => 0);
+  const lin = P.lojas.map(l => { const m = P.media(l); return '<tr><td><b>Loja ' + esc(l) + '</b></td>' + P.dias.map((w, k) => { tot[k] += m[w] || 0; return '<td class="n' + (w === hoje ? ' prvHj' : '') + '">' + (m[w] == null ? '—' : nf(m[w])) + '</td>'; }).join('') + '</tr>'; }).join('');
+  return '<div class="tw"><table class="lt"><thead><tr><th>Loja</th>' + P.dias.map(w => '<th class="n' + (w === hoje ? ' prvHj' : '') + '">' + DIAS_SEM[w] + '<br><small class="hint">' + P.nT[w] + ' turno(s)</small></th>').join('') + '</tr></thead><tbody>' + lin +
+    '<tr class="tot"><td>Total</td>' + tot.map((v, k) => '<td class="n">' + nf(v) + '</td>').join('') + '</tr></tbody></table></div><p class="hint">Média de caixas a descer por loja em cada dia da semana do turno (últimas 8 semanas do Histórico de dias). Em destaque: o dia do turno atual. Estimativa para planejar, não é pedido.</p>';
+}
+/** Cartão do Painel: previsão de caixas para o dia da semana deste turno × o que veio hoje. */
+function prevCaixasPainel() {
+  const P = prevCaixas(), m = /^(\d{4})-(\d{2})-(\d{2})/.exec(S.turno || ''); if (!P.lojas.length || !m) return '';
+  const w = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12).getDay(); if (!P.nT[w]) return '';
+  const hoje = {}; try { itens().forEach(i => Object.keys((i.calc && i.calc.porLoja) || {}).forEach(l => { const v = Number(i.calc.porLoja[l]); if (v > 0) hoje[l] = (hoje[l] || 0) + v; })); } catch (e) {}
+  const L = P.lojas.map(l => ({ l, p: P.media(l)[w] || 0, h: hoje[l] || 0 })).filter(x => x.p || x.h), tp = L.reduce((a, x) => a + x.p, 0), th = L.reduce((a, x) => a + x.h, 0);
+  return '<details class="card pendS"><summary><b>Previsão de caixas — ' + DIAS_SEM[w] + '</b> <span class="st">~' + nf(tp) + ' cx previstas' + (S.recs.length ? ' · hoje ' + nf(th) + ' cx' : '') + '</span></summary><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Loja</th><th class="n">Previsto (média de ' + DIAS_SEM[w].toLowerCase() + ')</th>' + (S.recs.length ? '<th class="n">Hoje</th><th class="n">Dif.</th>' : '') + '</tr></thead><tbody>' +
+    L.map(x => { const d = x.h - x.p, fora = S.recs.length && x.p > 0 && Math.abs(d) > x.p * 0.3; return '<tr' + (fora ? ' class="neg"' : '') + '><td>Loja ' + esc(x.l) + '</td><td class="n">' + nf(x.p) + '</td>' + (S.recs.length ? '<td class="n">' + nf(x.h) + '</td><td class="n">' + (d > 0 ? '+' : '') + nf(d) + '</td>' : '') + '</tr>'; }).join('') +
+    '</tbody></table></div><p class="hint" style="padding:0 12px 10px">Média dos últimos ' + P.nT[w] + ' turno(s) de ' + DIAS_SEM[w].toLowerCase() + '. Em vermelho: loja com mais de 30% de diferença. Tabela completa em Controle de pedidos → Caixas por loja.</p></details>';
+}
 TELAS.cpedidos = function () {
   const D = M.cp || [], A = D.length ? cpAnalises(D) : null, turnos = [...new Set(D.map(r => r[0]))].sort((a, b) => dnum(b) - dnum(a));
   let h = topo('Controle de pedidos', 'Pedido × enviado por loja e produto, guardado turno a turno. ' + (S.cpEnviado ? 'Último envio deste dia: ' + esc(S.cpEnviado) + '.' : 'O dia é enviado ao baixar a memória de cálculo, no Novo dia ou pelo botão.'),
@@ -132,6 +162,7 @@ TELAS.cpedidos = function () {
     const cor = s => s === 'Atendido' ? 'ok' : s === 'Parcial' || s === 'Não enviado' ? 'bd' : '';
     h += '<div class="tw" style="max-height:620px"><table class="lt"><thead><tr><th>Turno</th><th>Loja</th><th>Nº pré</th><th>Cód.</th><th>Produto</th><th>Tipo</th><th>Fornecedor</th><th class="n">Pedido</th><th class="n">Enviado</th><th class="n">Diferença</th><th class="n">% atendido</th><th>Situação</th><th>Fora do padrão</th></tr></thead><tbody>' +
       L.slice(0, 800).map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[4]) + '</td><td>' + esc(r[5]) + '</td><td>' + esc(r[6]) + '</td><td class="w">' + esc(r[7]) + '</td><td>' + esc(r[8]) + '</td><td>' + esc(r[9]) + '</td><td class="n">' + fmtCel(n_(r[11]), 'n3') + ' ' + esc(r[10]) + '</td><td class="n">' + (r[12] === '' ? '' : fmtCel(n_(r[12]), 'n3')) + '</td><td class="n">' + (r[13] === '' ? '' : fmtCel(n_(r[13]), 'n3')) + '</td><td class="n">' + (r[14] === '' ? '' : fmtCel(n_(r[14]), 'p')) + '</td><td class="' + cor(r[15]) + '">' + esc(r[15]) + '</td><td>' + esc(r[16]) + '</td></tr>').join('') + '</tbody></table></div>';
+  } else if (cpAba === 'cx') { h += '<h2 style="margin-top:6px">Caixas por loja × dia da semana</h2>' + prevCaixasHtml();
   } else { const x = A.R[cpAba]; h += '<h2 style="margin-top:6px">' + esc(x.titulo) + '</h2><p class="hint">' + esc(x.nota) + '</p>' + x.blocos.map(tabelaCP).join(''); }
   $('v-cpedidos').innerHTML = h;
 };

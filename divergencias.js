@@ -88,7 +88,7 @@ TELAS.divergencias = function () {
   if (!L.length) h += semDados('Nenhuma divergência registrada. Clique em <b>+ Nova divergência</b> quando uma loja reclamar.');
   else if (!F.length) h += semDados('Nada com esses filtros.');
   else h += '<div class="tw"><table class="lt"><thead><tr><th>Reclamação</th><th>NF</th><th>Loja</th><th>Produto</th><th>Tipo</th><th>Turno</th><th>48 h</th><th class="n">Enviado</th><th class="n">Recebido</th><th class="n">Diferença</th><th>Tolerância</th><th>Status</th><th class="n">Dias</th><th></th></tr></thead><tbody>' +
-    F.map(x => { const c = calcDiv(x, cp); return '<tr data-dv="' + x.id + '" style="cursor:pointer"><td>' + esc(br(x.dRec)) + '</td><td><b>' + esc(x.nf || '—') + '</b></td><td>' + esc(x.loja) + '</td><td class="w" style="min-width:220px"><b>' + esc(x.prod || '—') + '</b><br><small class="hint">' + (x.gtin ? 'GTIN ' + esc(x.gtin) + ' · ' : '') + 'cód. ' + esc(x.cod || '—') + (x.forn ? ' · ' + esc(x.forn) : '') + '</small></td><td>' + esc(x.tipo) + '</td><td>' + esc(br(x.turno)) + '</td><td>' + okPill(c.prazo, true) + '</td>' +
+    F.map(x => { const c = calcDiv(x, cp); return '<tr data-dv="' + x.id + '" style="cursor:pointer"><td>' + esc(br(x.dRec)) + '</td><td><b>' + esc(x.nf || '—') + '</b></td><td>' + esc(x.loja) + '</td><td class="w" style="min-width:220px"><b>' + esc(x.prod || '—') + '</b><br><small class="hint">' + (x.gtin ? 'GTIN ' + esc(x.gtin) + ' · ' : '') + 'cód. ' + esc(x.cod || '—') + (x.forn ? ' · ' + esc(x.forn) : '') + (x.nFotos ? ' · <span title="Fotos anexadas">📷 ' + x.nFotos + '</span>' : '') + '</small></td><td>' + esc(x.tipo) + '</td><td>' + esc(br(x.turno)) + '</td><td>' + okPill(c.prazo, true) + '</td>' +
       '<td class="n">' + (vaz(x.env) ? '—' : nf(x.env, c.un === 'kg' ? 3 : 0)) + '</td><td class="n">' + (vaz(x.rec) ? '—' : nf(x.rec, c.un === 'kg' ? 3 : 0)) + '</td><td class="n"><b>' + (c.dif === null ? '—' : (c.dif > 0 ? '+' : '') + nf(c.dif, c.un === 'kg' ? 3 : 0) + ' ' + c.un) + '</b></td><td>' + okPill(c.tol, true) + '</td><td>' + stPill(x.status) + '</td><td class="n">' + (c.aberto === null ? '' : c.aberto) + '</td><td>' + (c.dez.length ? '<span class="alrt" title="Mesmo produto e fornecedor mandados à loja em ' + c.dez.map(d => br(d).slice(0, 5)).join(', ') + ' — a loja pode ter estoque desse lote; confira se repesou o lote certo">⚠</span>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
   $('v-divergencias').innerHTML = h;
 };
@@ -115,6 +115,26 @@ const chaveTxt = v => normE(v).replace(/[^A-Z0-9]/g, '');
 /** Se o texto digitado for uma das opções (sem ligar para acento, maiúscula ou pontuação), usa a forma padrão; senão guarda como foi digitado. */
 function canonDiv(f, v) { v = s_(v).trim().replace(/\s+/g, ' '); const L = DIV_LISTAS[f]; if (!L || !v) return v; if (f === 'status' && divStNovo(v) !== v) return divStNovo(v);   /* "resolvida procedente" (nome antigo) vira o novo */ const k = chaveTxt(v); return L.find(o => chaveTxt(o) === k) || v; }
 const sugH = (id, rot, v, larg) => '<label class="f">' + rot + '<input class="in" style="width:' + (larg || 170) + 'px" data-df="' + id + '" list="dvL_' + id + '" value="' + esc(v || '') + '" placeholder="digite ou escolha"><datalist id="dvL_' + id + '">' + DIV_LISTAS[id].map(o => '<option value="' + esc(o) + '">').join('') + '</datalist></label>' + segH(id, DIV_LISTAS[id], v);
+/* ---------- Fotos da divergência (14/12) ----------
+   Até 4 fotos (etiqueta, caixa…) por reclamação. Ficam neste PC, no banco do navegador (chave "df_<id>"), criptografadas
+   quando o login está ligado. Não vão para a nuvem nem para o backup (são pesadas); a divergência guarda só quantas são (nFotos). */
+const DIV_FOTOS_MAX = 4;
+async function divFotosLer(id) { try { const r = await idbLer(['df_' + id]), v = r['df_' + id]; return v ? (typeof segAbrir === 'function' ? await segAbrir(v) : v) || [] : []; } catch (e) { console.warn(e); return []; } }
+async function divFotosGravar(id, L) { const v = L.length ? (typeof segFechar === 'function' ? await segFechar(L) : L) : null; await idbGravar({ ['df_' + id]: v }); }
+/** Reduz a foto (lado maior 1280 px, JPEG) para não pesar no navegador. */
+function divFotoReduzir(file) {
+  return new Promise((ok, falha) => { const u = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { const k = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', 0.72)); };
+    im.onerror = () => { URL.revokeObjectURL(u); falha(new Error('arquivo não é uma imagem')); }; im.src = u; });
+}
+function divFotosHtml() {
+  const L = divEdit._fotos || [];
+  return '<div class="dvFotos"><b>Fotos</b> <span class="hint">(etiqueta, caixa, balança… até ' + DIV_FOTOS_MAX + '; ficam só neste PC)</span><div class="dvFt">' +
+    L.map((f, k) => '<figure><img src="' + esc(f) + '" alt="Foto ' + (k + 1) + '" data-dvfv="' + k + '"><button type="button" class="ac" data-dvfx="' + k + '" title="Tirar esta foto">×</button></figure>').join('') +
+    (L.length < DIV_FOTOS_MAX ? '<label class="dvFadd" title="Anexar foto (no celular abre a câmera)">+ foto<input type="file" id="dvFoto" accept="image/*" capture="environment" multiple hidden></label>' : '') + '</div></div>';
+}
+function divFotosDesenhar() { const el = $('dvFotosBox'); if (el) el.innerHTML = divFotosHtml(); }
+function divFotoVer(src) { const w = document.createElement('div'); w.className = 'dvFotoGr'; w.innerHTML = '<img alt="Foto da divergência">'; w.firstChild.src = src; w.addEventListener('click', () => w.remove()); document.body.appendChild(w); }
 function abrirDiv(x, manter) {
   const novo = !x; x = x ? Object.assign({}, x) : Object.assign({ id: 'd' + Date.now().toString(36), dRec: isoHoje(), tipo: 'Peso', status: 'Aberta' }, manter || {}); divEdit = x;
   const cp = cpEnvios(), gm = gtinMapa(), codsCp = new Set(cp.map(c => c.cod)), cods = Object.keys(gm).filter(g => codsCp.has(gm[g].cod)).map(g => [g, gm[g].prod]).slice(0, 600);
@@ -128,9 +148,15 @@ function abrirDiv(x, manter) {
     '<div class="flds" style="align-items:flex-end">' + sugH('bal', 'Balança da loja', x.bal, 130) + '<span style="width:14px"></span>' + sugH('pesou', 'Loja pesou certo?', x.pesou, 160) + '</div>' +
     '<div class="flds">' + fld('sep', 'Quem separou', x.sep, '', 'w') + fld('conf', 'Quem conferiu', x.conf, '', 'w') + '</div><div class="flds" style="align-items:flex-end">' + sugH('status', 'Status', x.status, 220) + '</div>' +
     '<div class="flds">' + fld('link', 'Link do e-mail / foto', x.link, ' placeholder="https://…"', 'ww') + fld('obs', 'Observação', x.obs, '', 'ww') + '</div>' +
+    '<div id="dvFotosBox"></div>' +
     '<div class="card" style="background:var(--pane2)"><div class="bd" id="dvPrev"></div></div></div>';
-  janela((novo ? 'Nova divergência' : 'Divergência — NF ' + (x.nf || '?') + ' · loja ' + (x.loja || '?')), html, [['Salvar', 'pri', () => salvarDiv(false)]].concat(novo ? [['Salvar e lançar outro produto desta NF', '', () => salvarDiv(true)]] : [['Excluir', 'dng', () => { janela('Excluir divergência', '<p>Excluir a divergência da NF ' + esc(x.nf || '?') + ' (' + esc(x.prod || x.cod || '') + ')?</p>', [['Excluir', 'dng', () => { M.div = divM().filter(y => y.id !== x.id); salvar(); desenhar(); aviso('Divergência excluída.'); }], ['Cancelar']]); return false; }]]).concat([['Cancelar']]));
+  janela((novo ? 'Nova divergência' : 'Divergência — NF ' + (x.nf || '?') + ' · loja ' + (x.loja || '?')), html, [['Salvar', 'pri', () => salvarDiv(false)]].concat(novo ? [['Salvar e lançar outro produto desta NF', '', () => salvarDiv(true)]] : [['Excluir', 'dng', () => { janela('Excluir divergência', '<p>Excluir a divergência da NF ' + esc(x.nf || '?') + ' (' + esc(x.prod || x.cod || '') + ')?</p>', [['Excluir', 'dng', () => { M.div = divM().filter(y => y.id !== x.id); divFotosGravar(x.id, []).catch(() => {}); salvar(); desenhar(); aviso('Divergência excluída.'); }], ['Cancelar']]); return false; }]]).concat([['Cancelar']]));
   $('mbox').style.maxWidth = '980px'; prevDiv(); desenharPuxa();
+  x._fotos = []; x._fotosOk = novo || !x.nFotos; divFotosDesenhar(); if (!x._fotosOk) divFotosLer(x.id).then(L => { if (divEdit === x) { x._fotos = L; x._fotosOk = true; divFotosDesenhar(); } });
+  $('mcorpo').addEventListener('change', async e => { if (e.target.id !== 'dvFoto') return; const fs = [...e.target.files].slice(0, DIV_FOTOS_MAX - x._fotos.length);
+    for (const f of fs) { try { x._fotos.push(await divFotoReduzir(f)); } catch (err) { aviso('Não consegui abrir a foto: ' + err.message, 'bad'); } } divFotosDesenhar(); });
+  $('mcorpo').addEventListener('click', e => { const r = e.target.closest('[data-dvfx]'); if (r) { x._fotos.splice(Number(r.dataset.dvfx), 1); divFotosDesenhar(); return; }
+    const v = e.target.closest('[data-dvfv]'); if (v) divFotoVer(v.src); });
   $('mcorpo').oninput = e => { if (e.target.id === 'pxTurno' || (e.target.id === 'pxDia' && e.type === 'change' && e.target.value)) { divEdit._pxT = e.target.value; desenharPuxa(); return; } if (e.target.id === 'pxDia') return; if (e.target.id === 'pxBusca') { divEdit._pxQ = e.target.value; desenharPuxa(true); return; }
     const f = e.target.dataset.df; if (!f) return; e.target.dataset.man = '1'; lerCampo(f, e.target.value); if (DIV_LISTAS[f]) { marcarSug(f); if (f === 'tipo') trocouTipo(); } if (f === 'gtin') { resolverGtin(); puxarDiv('cod'); } if (f === 'loja' || f === 'cod' || f === 'dRec' || f === 'turno') puxarDiv(f); prevDiv();
     if (f === 'loja' || f === 'dRec' || f === 'turno' || f === 'gtin' || f === 'cod') { if (f === 'turno') divEdit._pxT = ''; desenharPuxa(); } };
@@ -226,7 +252,8 @@ function salvarDiv(outro) {
   if (!x.tipo) { aviso('Digite ou escolha o tipo.', 'bad'); return false; }
   if (!x.status) x.status = 'Aberta'; x.status = divStNovo(x.status);
   { const c = calcDiv(x); if (stDiv(x.status) === 'proc' && x.tipo === 'Peso' && c.tol && c.tol.ok) aviso('A diferença está dentro da tolerância (até ' + DIV_TOL_KG + ' kg): mesmo aceita, não tira ponto do conferente nem do separador.'); }
-  delete x._achou; delete x._unCp; delete x._gtinOk;
+  const fotos = x._fotosOk ? x._fotos : null; delete x._fotosOk; delete x._achou; delete x._unCp; delete x._gtinOk; delete x._fotos;
+  if (fotos) { if (fotos.length) x.nFotos = fotos.length; else delete x.nFotos; divFotosGravar(x.id, fotos).catch(err => aviso('Não consegui guardar as fotos: ' + err.message, 'bad')); }
   const L = divM(), i = L.findIndex(y => y.id === x.id), ant = i >= 0 ? L[i] : null;
   if (divResolv(x.status) && !(ant && divResolv(ant.status))) x.resolvido = isoHoje(); if (!divResolv(x.status)) delete x.resolvido;
   if (i >= 0) L[i] = x; else L.push(x);

@@ -94,17 +94,31 @@ function segPedirSenhaBackup(meta) {
   });
 }
 /* ---------- tela de login / trava ---------- */
+/* Céu noturno da tela de entrar/travada (14/12): estrelas piscando de leve e a lua, só com desenho (SVG + CSS, sem imagem).
+   As estrelas são sorteadas uma vez por abertura; quem pede "menos movimento" no Windows vê o céu parado. */
+function segCeu() {
+  let st = ''; for (let k = 0; k < 90; k++) { const x = (Math.random() * 100).toFixed(2), y = (Math.random() * 100).toFixed(2), r = (Math.random() < 0.85 ? 0.5 + Math.random() * 0.8 : 1.3 + Math.random() * 0.8).toFixed(2);
+    st += '<circle cx="' + x + '%" cy="' + y + '%" r="' + r + '" style="animation-delay:' + (Math.random() * 6).toFixed(2) + 's;animation-duration:' + (3 + Math.random() * 4).toFixed(2) + 's"/>'; }
+  return '<div class="ceu" aria-hidden="true"><svg class="estrelas" width="100%" height="100%">' + st + '</svg><div class="lua"></div><div class="cadente"></div></div>';
+}
+/** "Boa noite, Wellington" — pela hora do PC e o primeiro nome de quem estava usando. */
+function segSaudacao(nome) {
+  const h = new Date().getHours(), oi = h >= 5 && h < 12 ? 'Bom dia' : h >= 12 && h < 18 ? 'Boa tarde' : 'Boa noite';
+  const p = s_(nome).trim().split(/\s+/)[0] || ''; return oi + (p ? ', ' + p.charAt(0).toUpperCase() + p.slice(1).toLowerCase() : '');
+}
 function segTela(modo) {
   return new Promise(ok => {
     let el = $('segTela'); if (!el) { el = document.createElement('div'); el.id = 'segTela'; document.body.appendChild(el); }
     const us = SEG.meta.usuarios, ult = (() => { try { return localStorage.getItem('noxp2-ultuser'); } catch (e) { return null; } })(), sel = SEG.user ? SEG.user.id : (us.find(u => u.id === ult) || us[0]).id;
-    el.innerHTML = '<div class="segbox"><div class="segmarca">' + (typeof svgLogo === 'function' ? svgLogo(true).replace('width="192" height="192"', 'width="56" height="56"') : '') + '<b>NOX<i> P2</i></b></div>' +
-      '<h2>' + (modo === 'trava' ? 'Tela travada' : 'Entrar') + '</h2><p class="hint">' + (modo === 'trava' ? 'Ficou ' + (SEG.meta.min || SEG_MIN) + ' minutos sem uso. Digite a senha para continuar.' : 'Os dados deste PC estão protegidos.') + '</p>' +
+    const quem = (us.find(u => u.id === sel) || {}).nome;
+    el.innerHTML = segCeu() + '<div class="segbox"><div class="segmarca">' + (typeof svgLogo === 'function' ? svgLogo(true).replace('width="192" height="192"', 'width="56" height="56"') : '') + '<b>NOX<i> P2</i></b></div>' +
+      '<p class="segOi" id="segOi">' + esc(segSaudacao(quem)) + '</p><h2>' + (modo === 'trava' ? 'Tela travada' : 'Entrar') + '</h2><p class="hint">' + (modo === 'trava' ? 'Ficou ' + (SEG.meta.min || SEG_MIN) + ' minutos sem uso. Digite a senha para continuar.' : 'Os dados deste PC estão protegidos.') + '</p>' +
       '<form id="segForm" autocomplete="on"><label class="f">Usuário<select class="in" id="segU">' + us.map(u => '<option value="' + esc(u.id) + '"' + (u.id === sel ? ' selected' : '') + '>' + esc(u.nome) + '</option>'   /* tela de login: só o nome (pedido do Thiago, 09/12) */).join('') + '</select></label>' +
       '<label class="f">Senha<input class="in" type="password" id="segS" autocomplete="current-password" required></label><button class="bt pri" type="submit" id="segOk">Entrar</button><p class="segmsg" id="segMsg"></p></form>' +
       '<button class="lk" type="button" id="segEsq">Esqueci a senha</button></div>';
     el.hidden = false; document.body.classList.add('segon');
     setTimeout(() => $('segS').focus(), 30);
+    $('segU').onchange = () => { const u = us.find(x => x.id === $('segU').value); $('segOi').textContent = segSaudacao(u && u.nome); };
     $('segForm').onsubmit = async ev => {
       ev.preventDefault(); const msg = $('segMsg');
       if (Date.now() < SEG.esperaAte) { msg.textContent = 'Muitas tentativas. Espere ' + Math.ceil((SEG.esperaAte - Date.now()) / 1000) + ' s.'; return; }

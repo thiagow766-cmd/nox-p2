@@ -11,7 +11,7 @@ let temaIni = 'light'; try { temaIni = localStorage.getItem('noxp2-tema') || 'li
   document.querySelector('.side').addEventListener('click', e => { if (m && e.target.closest('.nav a')) setTimeout(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }, 0); });
   $('menuTog').addEventListener('click', () => { m = MODOS[(MODOS.indexOf(m) + 1) % 3]; aplicar(); try { localStorage.setItem('noxp2-menu', m); } catch (e) {} if (typeof aviso === 'function') aviso('Menu ' + NOME[m] + '.'); window.dispatchEvent(new Event('resize')); }); })();
 // os dados vêm do banco do navegador (assíncrono): a tela só é desenhada depois
-window.NOX_PRONTO = carregar().then(() => {
+window.NOX_PRONTO = carregar().then(() => { if (typeof undoZerar === "function") undoZerar();
   // responsável: o nome curto antigo vira o nome completo
   if (!M.resp || /^thiago$/i.test(M.resp.trim())) M.resp = RESP_PADRAO; if (!S.resp || /^thiago$/i.test(S.resp.trim())) S.resp = M.resp;
   if (M.inv && M.inv.atual && /^thiago$/i.test(s_(M.inv.atual.resp).trim())) M.inv.atual.resp = RESP_PADRAO;

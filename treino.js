@@ -13,6 +13,7 @@ const TREINO = {
     ['#v-painel .grid2', 'Resumo por grupo e os alertas do turno (produto sem cadastro, peso fora da média…). Resolva os alertas antes de imprimir as folhas.'],
     ['#amPainel', '<b>Amarração por fornecedor</b>: os produtos + fornecedor que ainda não têm caixas por camada e camadas. Vá preenchendo aqui conforme conferir no físico; vale para os próximos turnos.', 'mexe', 'n'],
     ['#menuTog', 'O botão ☰ muda o menu: <b>aberto</b>, <b>só ícones</b> (abre ao passar o mouse) ou <b>escondido</b> (aparece ao encostar o mouse na borda esquerda). Fica do jeito que você deixar.', '', 'n'],
+    ['#qkBt', '<b>Busca rápida</b> (Ctrl+K): digite o nome ou código de um produto, o número de uma loja, o nome de uma pessoa ou de uma tela e vá direto para ela.', '', 'n3'],
     ['#cpTog', '<b>Copiar cód.</b>: ligado, basta clicar num código (coluna Cód. ou GTIN de qualquer tabela) para copiar. Clique aqui para ligar ou desligar.', '', 'n']
   ],
   triagem: [
@@ -23,6 +24,7 @@ const TREINO = {
     ['#tabs [data-act="cpCods"]', '<b>Copiar códigos</b>: copia os códigos dos produtos desta aba, um por linha, para colar em outro sistema. Clicar no código de um produto copia só ele.', '', 'n'],
     ['#v-triagem .lista,#v-triagem .tw,#v-triagem table,#list', 'Cada produto do pedido. Classifique como Unitário, Peso ou Não separar e confira a amarração (caixas por camada × camadas).', 'mexe'],
     ['#list', 'Produto de peso: o <b>kg médio da caixa</b> e a amarração vêm do <b>fornecedor do dia</b> (cada fornecedor tem a sua caixa). Se a caixa de hoje for diferente, digite o valor: o digitado vale mais.', 'mexe', 'n'],
+    ['#novodia', 'Antes de limpar, o <b>Novo dia</b> mostra o <b>checklist do fim do turno</b>: classificação, pesagem, memória de cálculo, quem separou, quem desceu, conferência do empilhador e contagem de paletes. O que faltar tem o link para abrir a tela.', 'mexe', 'n3'],
     ['#novodia', 'No começo do próximo turno: “Novo dia”. O turno de hoje fica guardado inteiro no Histórico de dias e as <b>médias de caixa</b> de cada fornecedor atualizam sozinhas com a pesagem do dia (se alguma mudou mais de 10%, o app pergunta).', 'mexe', 'n']
   ],
   atacado: [
@@ -71,6 +73,7 @@ const TREINO = {
     ['#regCard', 'Registros do período: o que foi registrado em cada dia (contagem, quem desceu, frigorífico, conferência, divergências). Onde aparece <b>falta</b>, os pontos do dia ficam incompletos e o administrador escreve a justificativa.']
   ],
   cpedidos: [
+    ['#v-cpedidos [data-cpa="cx"]', '<b>Caixas por loja</b>: quantas caixas cada loja costuma pedir em cada dia da semana (últimas 8 semanas). O Painel do dia também mostra a previsão do dia do turno.', '', 'n3'],
     ['#v-cpedidos .tabs', 'Escolha como ver: por loja, por produto, por turno.'],
     ['#v-cpedidos .tw,#v-cpedidos table', 'Pedido × enviado: o que a loja pediu e o que foi de verdade.']
   ],
@@ -78,6 +81,7 @@ const TREINO = {
     ['#v-divergencias .tabs', 'As abas: lista, lançamento e resumo.'],
     ['#v-divergencias .tw,#v-divergencias table,#v-divergencias .card', 'As reclamações das lojas por NF e produto. Lance a divergência com loja, NF e produto; o app calcula se passou da tolerância.', 'mexe'],
     ['#v-divergencias .tw,#v-divergencias table,#v-divergencias .card', 'As reclamações das lojas por NF e produto.', 'ver'],
+    ['#dvNova', 'Na divergência dá para anexar até 4 <b>fotos</b> (etiqueta, caixa, balança). No celular abre a câmera. As fotos ficam só neste PC; na lista aparece 📷 com o número de fotos.', 'mexe', 'n3'],
     ['#dvSt', 'Situação <b>“Aceita — erro do fornecedor”</b>: a loja tinha razão, mas o erro veio do fornecedor. Ninguém do CD perde ponto.', '', 'n']
   ],
   relatorios: [
@@ -113,11 +117,13 @@ const TREINO = {
   ],
   colaboradores: [
     ['#colK', 'Escolha o período: dia, semana, mês ou ano.'],
-    ['#v-colaboradores table', 'Cada pessoa com itens, conferências, pallets e pontos. Clique no nome para ver o dia a dia; o botão PDF gera o relatório.']
+    ['#v-colaboradores table', 'Cada pessoa com itens, conferências, pallets e pontos. Clique no nome para ver o dia a dia; o botão PDF gera o relatório.'],
+    ['#v-colaboradores table', '<b>Diverg. por 1.000 itens</b>: divergências aceitas nos itens que a pessoa separou, a cada 1.000 itens separados (quem separa muito não fica em desvantagem). <b>Constância</b>: 100% = pontos parecidos todo dia.', '', 'n3']
   ],
   pontuacao: [
     ['#v-pontuacao table', 'O valor de cada regra dos pontos. Mude o número e ele vale na hora para todos os quadros; cada mudança fica registrada.', 'mexe'],
-    ['#v-pontuacao table', 'O valor de cada regra dos pontos e descontos.', 'ver']
+    ['#v-pontuacao table', 'O valor de cada regra dos pontos e descontos.', 'ver'],
+    ['#v-pontuacao table', 'Regras novas: <b>Meta da equipe</b> (todos do turno ganham quando ele fecha sem divergência aceita) e <b>Bônus de constância</b> no fim do mês. Valem a partir de 15/12/2026.', '', 'n3']
   ],
   historico: [
     ['#hsMes', 'Escolha o mês.'],
@@ -129,9 +135,11 @@ const TREINO = {
 };
 /* Novidades (14/12): passos marcados com 'n' são o que mudou desde o treinamento. Quem já concluiu a tela vê só eles,
    uma vez, ao abrir a tela (ou pelo botão ? → "O que mudou"). Subir TREINO_VER quando entrar novidade nova. */
-const TREINO_VER = 2;
+const TREINO_VER = 3;
+const trVerP = p => p[3] === 'n' ? 2 : p[3] === 'n3' ? 3 : 0;   // em que versão do treinamento o passo entrou
 const TR = { on: false, v: null, passos: [], k: 0, modo: null };
-const trNovPend = (P, v) => (Number((P._nv || {})[v]) || 1) < TREINO_VER;
+const trVisto = (P, v) => Number((P._nv || {})[v]) || 1;
+const trNovPend = (P, v) => (TREINO[v] || []).some(p => trVerP(p) > trVisto(P, v));
 function trNovVisto(v) { const P = trProg(); P._nv = P._nv || {}; P._nv[v] = TREINO_VER; trSalvar(); }
 function trProg() {
   if (typeof SEG !== 'undefined' && SEG.on && SEG.user) return (SEG.user.trein = SEG.user.trein || {});
@@ -148,9 +156,9 @@ const trNome = v => v === 'seguranca' ? 'Segurança e login' : (acFun(v) || [v, 
 function trVisivel(sel) { if (!sel) return null; for (const el of document.querySelectorAll(sel)) { const r = el.getBoundingClientRect(); if (r.width > 4 && r.height > 4 && el.offsetParent !== null) return el; } return null; }
 /** Monta os passos da tela conforme o que a pessoa pode fazer nela. */
 function trPassos(v, soNovo) {
-  const nov = soNovo === 'nov'; if (nov) soNovo = false;
+  const nov = soNovo === 'nov' || soNovo === 'novTodas', todas = soNovo === 'novTodas'; if (nov) soNovo = false;
   const niv = acNivel(v), f = acFun(v), P = [['#nav a[data-v="' + v + '"]', soNovo ? '<b>' + esc(trNome(v)) + '</b> — agora você também pode <b>lançar</b> nesta tela. Veja o que mudou.' : '<b>' + esc(trNome(v)) + '</b> — ' + esc(f ? f[4] : 'Aqui você troca a sua senha.') + ' Fica aqui no menu.']];
-  (TREINO[v] || []).forEach(p => { if (p[2] === 'mexe' && niv < 2) return; if (p[2] === 'ver' && niv !== 1) return; if (soNovo && p[2] !== 'mexe') return; if (nov && p[3] !== 'n') return; P.push(p); });
+  (TREINO[v] || []).forEach(p => { if (p[2] === 'mexe' && niv < 2) return; if (p[2] === 'ver' && niv !== 1) return; if (soNovo && p[2] !== 'mexe') return; if (nov && !(todas ? trVerP(p) > 0 : trVerP(p) > trVisto(trProg(), v))) return; P.push(p); });
   if (nov) P[0] = [P[0][0], '<b>' + esc(trNome(v)) + '</b> — <b>o que mudou</b> nesta tela desde o seu treinamento.'];
   if (niv === 1 && f && f[3] === 2) P.push(['.acSoVer', 'Nesta tela o seu acesso é <b>somente consulta</b>: você pode olhar, filtrar e imprimir. Os campos ficam bloqueados. Para alterar algo, fale com o administrador.']);
   P.push(['#trAjuda', 'Para rever esta explicação a qualquer momento, use o botão <b>?</b>.']);
@@ -158,8 +166,8 @@ function trPassos(v, soNovo) {
 }
 function trAbrir(v, soNovo) {
   if (soNovo === undefined) soNovo = trSoLanc(trProg(), v);   // subiu para "vê e mexe": só os passos de lançar
-  trFechar(); TR.v = v; TR.modo = soNovo === 'nov' ? 'nov' : null; TR.passos = trPassos(v, soNovo); TR.k = 0;
-  if (TR.modo === 'nov' && TR.passos.length <= 2) { trNovVisto(v); return; }   // nada novo visível nesta tela agora
+  trFechar(); TR.v = v; TR.modo = soNovo === 'nov' || soNovo === 'novTodas' ? 'nov' : null; TR.passos = trPassos(v, soNovo); TR.k = 0;
+  if (TR.modo === 'nov' && TR.passos.length <= 2) { trNovVisto(v); if (soNovo === 'novTodas') aviso('Nenhuma novidade visível nesta tela agora.'); return; }   // nada novo visível nesta tela agora
   TR.on = true;
   const ov = document.createElement('div'); ov.id = 'trOv'; ov.innerHTML = '<div class="trHole" id="trHole"></div><div class="trBox" id="trBox" role="dialog" aria-live="polite"></div>'; document.body.appendChild(ov);
   ov.addEventListener('click', e => { const b = e.target.closest('[data-tr]'); if (!b) return; const a = b.dataset.tr; if (a === 'prox') trIr(1); else if (a === 'volta') trIr(-1); else if (a === 'pular') trPular(); });
@@ -222,7 +230,7 @@ function treinoAoAbrir(v) {
   if (TR.on) { if (TR.v !== v) trFechar(); return; }
   if (!trAuto()) return; const P = trProg();
   if (P._ok && !P._pulou && !trFeita(P, v) && trMissoes().indexOf(v) >= 0) setTimeout(() => { if (telaAtual === v && !TR.on && $('modal').hidden) trAbrir(v); }, 450);
-  else if (P._ok && trFeita(P, v) && trMissoes().indexOf(v) >= 0 && trNovPend(P, v) && (TREINO[v] || []).some(p => p[3] === 'n')) setTimeout(() => { if (telaAtual === v && !TR.on && $('modal').hidden) trAbrir(v, 'nov'); }, 700);
+  else if (P._ok && trFeita(P, v) && trMissoes().indexOf(v) >= 0 && trNovPend(P, v)) setTimeout(() => { if (telaAtual === v && !TR.on && $('modal').hidden) trAbrir(v, 'nov'); }, 700);
 }
 /** Treinamento automático: só para quem entra com login e não é o administrador. */
 const trAuto = () => typeof SEG !== 'undefined' && SEG.on && SEG.user && SEG.user.papel !== 'admin' && !SEG.travado;
@@ -253,6 +261,6 @@ window.addEventListener('keydown', e => {
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('#trAjuda'); if (!b) return;
   if (!TREINO[telaAtual] || acNivel(telaAtual) < 1) { trPainel(false); return; }
-  janela('Ajuda — ' + trNome(telaAtual), '<p>Quer ver a explicação desta tela passo a passo?</p>', [['Explicar esta tela', 'pri', () => { setTimeout(() => trAbrir(telaAtual, false), 60); }]].concat((TREINO[telaAtual] || []).some(p => p[3] === 'n') ? [['O que mudou', '', () => { setTimeout(() => trAbrir(telaAtual, 'nov'), 60); }]] : []).concat([ ['Meu treinamento', '', () => { setTimeout(() => trPainel(false), 60); return true; }], ['Fechar', '', null]]));
+  janela('Ajuda — ' + trNome(telaAtual), '<p>Quer ver a explicação desta tela passo a passo?</p>', [['Explicar esta tela', 'pri', () => { setTimeout(() => trAbrir(telaAtual, false), 60); }]].concat((TREINO[telaAtual] || []).some(p => trVerP(p)) ? [['O que mudou', '', () => { setTimeout(() => trAbrir(telaAtual, 'novTodas'), 60); }]] : []).concat([ ['Meu treinamento', '', () => { setTimeout(() => trPainel(false), 60); return true; }], ['Fechar', '', null]]));
   if (typeof acJanelaLivre === 'function') acJanelaLivre();
 });

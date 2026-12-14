@@ -218,6 +218,28 @@ $('exemplo').addEventListener('click', () => {
   };
   if (S.recs.length) janela('Trocar pelo pedido de exemplo?', '<p>O dia atual (' + S.recs.length + ' linhas de pedido) vai ser substituído pelo exemplo, sem ir para o histórico. Os cadastros (banco de tara, paletização, médias) continuam.</p>', [['Usar o exemplo', 'pri', r], ['Cancelar', '', null]]); else r();
 });
+/** Checklist do fim do turno (14/12): o que ainda falta antes do Novo dia. [{ok, txt, v (tela)}] */
+function checklistTurno() {
+  const C = [], add = (ok, txt, v) => C.push({ ok, txt, v }); let T = []; try { T = itens(); } catch (e) {}
+  const cl = T.filter(i => !i.tipo).length; add(!cl, cl ? cl + ' produto(s) ainda a classificar' : 'Todos os produtos classificados', 'triagem');
+  try { const P = pesoPreenchido(), sp = Object.values(P.semPeso).reduce((a, b) => a + b, 0), tem = P.lojas.length || sp;
+    if (tem) { add(!sp, sp ? sp + ' linha(s) da pesagem sem peso bruto' : 'Pesagem completa', 'peso'); add(!!S.mcTs, S.mcTs ? 'Memória de cálculo gerada (' + S.mcTs + ')' : 'Memória de cálculo ainda não gerada (PDF ou Word)', 'memoria'); } } catch (e) {}
+  try { const D = dadosSeparacao(), semU = D.filter(g => g.U.length && !equipeSep(g.loja, 'u').length).map(g => g.loja), semP = D.filter(g => g.P.length && !equipeSep(g.loja, 'p', true).length).map(g => g.loja);
+    add(!semU.length && !semP.length, semU.length || semP.length ? 'Sem “quem separou”: ' + [semU.length ? 'loja ' + semU.join(', ') : '', semP.length ? 'peso da loja ' + semP.join(', ') : ''].filter(Boolean).join(' · ') : 'Quem separou cada loja anotado', 'separacao'); } catch (e) {}
+  const desc = T.filter(i => (i.tipo === 'unidade' || i.tipo === 'peso') && i.calc && i.calc.P > 0), semD = desc.filter(i => !s_((S.desceu || {})[i.cod]).trim());
+  if (desc.length) add(!semD.length, semD.length ? semD.length + ' produto(s) sem “quem desceu” no Empilhador' : 'Quem desceu anotado em todos os produtos', 'empilhador');
+  const emp = T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), conf = emp.filter(i => S.emp[i.cod]).length;
+  if (emp.length) add(conf >= emp.length, conf >= emp.length ? 'Empilhador conferiu todos os produtos' : 'Conferência do empilhador: ' + conf + ' de ' + emp.length, 'empilhador');
+  const ct = (M.contagem || {})[S.turno], temCt = !!ct && Object.values(ct.lojas || {}).some(o => n_(o.pal) > 0);
+  add(temCt, temCt ? 'Contagem de paletes lançada' : 'Contagem de paletes do dia não lançada', 'contagem');
+  return C;
+}
+function checklistHtml(C) {
+  const f = C.filter(c => !c.ok).length;
+  return '<div class="ckT"><b>Checklist do fim do turno</b> <span class="st ' + (f ? 'w' : 'ok') + '">' + (f ? f + ' pendente(s)' : 'tudo certo') + '</span></div><ul class="ckL">' +
+    C.map(c => '<li class="' + (c.ok ? 'ok' : 'pd') + '"><span class="ckI">' + (c.ok ? '✓' : '!') + '</span>' + esc(c.txt) + (c.ok || !c.v ? '' : ' <a href="#' + c.v + '" data-ckir="1">abrir</a>') + '</li>').join('') + '</ul>';
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-ckir]')) fecharJanela(); });
 $('novodia').addEventListener('click', () => {
   if (!S.recs.length) { aviso('O dia já está vazio.'); return; }
   // médias de caixa (14/12): atualizam sozinhas no Novo dia, por fornecedor; as que mudaram >10% pedem decisão aqui
@@ -230,7 +252,8 @@ $('novodia').addEventListener('click', () => {
   const bts = [[al.length ? 'Novo dia (média normal em todas)' : 'Novo dia', 'pri', () => fim(false)]];
   if (al.length) bts.push(['Novo dia e trocar as ' + al.length + ' que mudaram', '', () => fim(true)]);
   bts.push(['Cancelar', '', null]);
-  janela('Começar um novo dia?', '<p>O resumo do dia ' + turnoBR() + ' vai para o <b>Histórico de dias</b>, e pedidos, triagem, pesagem e conferências são limpos.</p><p>Ficam guardados: tipo de cada produto, amarração, Un/cx, kg/cx, banco de tara, paletização e médias.</p>' + med + '<p class="hint">Dica: antes, baixe os PDFs que ainda precisar.</p>', bts);
+  const CK = checklistTurno(), pend = CK.filter(c => !c.ok).length; if (pend) bts[0][0] = bts[0][0].replace('Novo dia', 'Novo dia mesmo assim');
+  janela('Começar um novo dia?', checklistHtml(CK) + '<p>O resumo do dia ' + turnoBR() + ' vai para o <b>Histórico de dias</b>, e pedidos, triagem, pesagem e conferências são limpos.</p><p>Ficam guardados: tipo de cada produto, amarração, Un/cx, kg/cx, banco de tara, paletização e médias.</p>' + med + '<p class="hint">Dica: antes, baixe os PDFs que ainda precisar.</p>', bts);
 });
 /** Importa PDFs: pré-transferência do Bluesoft ou pedido de compra de atacado (reconhece sozinho). */
 async function importarArquivos(fs) {

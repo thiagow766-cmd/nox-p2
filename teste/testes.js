@@ -226,6 +226,47 @@
     const B = FOLHAS.mc.fazer().blocos, f = B[0].rows[0].c[3], lg = B[B.length - 1].depois[1], q = B[1].rows[1].c[1];
     return { ok: f === 'Frijob + Minerva' && /Frijob \(6 cx\) \+ Minerva \(4 cx\)/.test(lg) && q === '6 + 4', det: 'Fornecedor: ' + f + ' · caixas: ' + q + ' · ' + lg };
   });
+  await caso('Busca rápida acha produto de hoje, tela e loja', () => {
+    S = diaNovo(); S.turno = '2026-12-14'; S.turnoFixo = true;
+    importarRecs([{ pre: '990001', orig: '5', dest: '3', cod: '7702', gtin: '7891234567890', prod: 'PATINHO TESTE KG', qPed: 100 }]); _cache = null;
+    const a = qkResultados('patinho'), b = qkResultados('triagem'), c = qkResultados('loja 3'), d = qkResultados('7891234567890');
+    const ok = a.some(r => r.g === 'Produto de hoje' && /PATINHO/.test(r.t)) && b.some(r => r.g === 'Tela' && r.t === 'Triagem') && c.some(r => r.g === 'Loja' && /Loja 3/.test(r.t)) && d.some(r => r.g === 'Produto de hoje');
+    return { ok, det: [a[0], b[0], c[0], d[0]].map(r => r ? r.g + ': ' + r.t : '—').join(' · ') };
+  });
+  await caso('Desfazer (Ctrl+Z) volta a última mudança, passo a passo', () => {
+    S = diaNovo(); S.turno = '2026-12-14'; S.turnoFixo = true;
+    importarRecs([{ pre: '990001', orig: '5', dest: '3', cod: '7702', gtin: '7702', prod: 'PATINHO TESTE KG', qPed: 100 }]); _cache = null; undoZerar();
+    dec('7702').tipo = 'peso'; mudou(); undoMarcar(); dec('7702').kgcx = 22; mudou();
+    desfazer(); const t1 = (S.dec['7702'] || {}).tipo, k1 = (S.dec['7702'] || {}).kgcx; desfazer(); const t2 = (S.dec['7702'] || {}).tipo || '';
+    return { ok: t1 === 'peso' && (k1 === undefined || k1 === '') && t2 === '', det: '1º Ctrl+Z: tipo ' + t1 + ', kg/cx ' + k1 + ' · 2º Ctrl+Z: tipo "' + t2 + '"' };
+  });
+  await caso('Checklist do fim do turno aponta o que falta', () => {
+    S = diaNovo(); S.turno = '2026-12-14'; S.turnoFixo = true;
+    importarRecs([{ pre: '990001', orig: '5', dest: '3', cod: '7702', gtin: '7702', prod: 'PATINHO TESTE KG', qPed: 100 }]); _cache = null;
+    const C1 = checklistTurno(); dec('7702').tipo = 'peso'; _cache = null; const C2 = checklistTurno();
+    const cl1 = C1.find(c => c.v === 'triagem'), cl2 = C2.find(c => c.v === 'triagem');
+    return { ok: cl1 && !cl1.ok && cl2 && cl2.ok && C2.some(c => c.v === 'contagem' && !c.ok), det: C2.map(c => (c.ok ? '✓ ' : '! ') + c.txt).join(' · ') };
+  });
+  await caso('Previsão de caixas por loja e dia da semana (média das últimas semanas)', () => {
+    const h0 = M.hist; M.hist = [{ turno: '07/12/2026', ped: { a: { porLoja: { '3': 10, '4': 6 } } } }, { turno: '30/11/2026', ped: { a: { porLoja: { '3': 20 } } } }, { turno: '08/12/2026', ped: { a: { porLoja: { '3': 5 } } } }];
+    try { const P = prevCaixas(), m3 = P.media('3'), m4 = P.media('4');
+      return { ok: m3[1] === 15 && m4[1] === 3 && m3[2] === 5 && P.nT[1] === 2, det: 'loja 3 segunda ' + m3[1] + ' · loja 4 segunda ' + m4[1] + ' · loja 3 terça ' + m3[2] }; }
+    finally { M.hist = h0; }
+  });
+  await caso('Meta da equipe: turno sem divergência aceita dá bônus a todos; com divergência aceita, não', () => {
+    const d1 = '2026-12-16', d2 = '2026-12-17', div0 = M.div;
+    expM().dias[d1] = { L: { '1': { sep: 'KELVIN 5', cTot: 'RODOLFO' } }, pts: { pal: { '1': 4 } } };
+    expM().dias[d2] = { L: { '1': { sep: 'KELVIN 5', cTot: 'RODOLFO' } }, pts: { pal: { '1': 4 } } };
+    M.div = [{ id: 't9', loja: '1', turno: d2, tipo: 'Quantidade', status: DIV_ACEITA, env: 10, rec: 8, un: 'un', dRec: d2, sep: 'KELVIN' }];
+    try { const R1 = pontosPeriodo([d1]), R2 = pontosPeriodo([d2]), k1 = R1.L.find(p => p.nome === 'KELVIN') || {}, r1 = R1.L.find(p => p.nome === 'RODOLFO') || {}, k2 = R2.L.find(p => p.nome === 'KELVIN') || {};
+      return { ok: k1.meta === PTS.metaEq && r1.meta === PTS.metaEq && !k2.meta && k2.nSep === 1, det: 'dia limpo: KELVIN +' + k1.meta + ', RODOLFO +' + r1.meta + ' · dia com divergência: KELVIN +' + (k2.meta || 0) + ' (1 divergência como separador: ' + k2.nSep + ')' }; }
+    finally { delete expM().dias[d1]; delete expM().dias[d2]; M.div = div0; }
+  });
+  await caso('Constância: pontos iguais todo dia = 100%', () => {
+    const D = ['2026-11-03', '2026-11-04', '2026-11-05']; D.forEach(d => { expM().dias[d] = { L: { '1': { sep: 'KELVIN 5' } }, pts: { pal: { '1': 4 } } }; });
+    try { const R = pontosPeriodo(D), k = R.L.find(p => p.nome === 'KELVIN') || {}; return { ok: perto(k.constancia, 100) && !k.meta, det: 'KELVIN constância ' + k.constancia + '% · meta ' + (k.meta || 0) + ' (antes de 15/12 não conta)' }; }
+    finally { D.forEach(d => { delete expM().dias[d]; }); }
+  });
   await caso('Copiar código: só a coluna Cód./GTIN copia (não o total nem outras colunas)', () => {
     const box = document.createElement('div'); box.innerHTML = '<table><thead><tr><th>Cód.</th><th>Produto</th><th>GTIN</th></tr></thead><tbody><tr><td>7702</td><td>PATINHO</td><td>789</td></tr><tr class="tot"><td>TOTAL</td><td></td><td></td></tr></tbody></table>';
     const td = box.querySelectorAll('td');

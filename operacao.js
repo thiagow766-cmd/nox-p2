@@ -13,6 +13,7 @@ TELAS.painel = function () {
   h += '<div class="prog" aria-label="Progresso do dia"><i style="width:' + Math.round(feitos / P.passos.length * 100) + '%"></i></div><div class="steps">' +
     P.passos.map((x, k) => '<a class="step' + (x.ok ? ' ok' : x.and ? ' and' : '') + (k === prox ? ' prox' : '') + '" href="#' + x.ir + '" style="color:inherit;text-decoration:none"><b>' + esc(x.t) + (x.ok ? ' — feito' : k === prox ? ' — próximo' : '') + '</b><small>' + esc(x.det) + '</small></a>').join('') + '</div>';
   if (typeof amarrPainelHtml === 'function') h += amarrPainelHtml();
+  if (typeof prevCaixasPainel === 'function') { try { h += prevCaixasPainel(); } catch (e) { console.error(e); } }
   h += '<div class="grid2"><div><h2>Resumo por grupo</h2><div class="tw"><table class="lt"><thead><tr><th>Grupo</th><th class="n">Produtos</th><th class="n">Caixas</th><th class="n">Pallets cheios</th><th class="n">Kg</th></tr></thead><tbody>' +
     P.resumo.map(r => '<tr><td>' + esc(r[0]) + '</td><td class="n">' + r[1] + '</td><td class="n">' + nf(r[2]) + '</td><td class="n">' + r[3] + '</td><td class="n">' + (r[4] === '' ? '' : nf(r[4], 1)) + '</td></tr>').join('') + '</tbody></table></div></div>';
   h += '<div><h2>Alertas</h2><div class="card pad">' + (P.alertas.length ? P.alertas.slice(0, 40).map(a => '<div class="al"><span class="dot ' + a[0] + '"></span><div><b>' + esc(a[1]) + '</b> — ' + esc(a[2]) + '<br><span class="hint">' + esc(a[3]) + '</span></div></div>').join('') : '<span class="hint">Nenhum alerta.</span>') + '</div></div></div>';

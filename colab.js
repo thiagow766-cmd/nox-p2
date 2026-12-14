@@ -16,7 +16,11 @@ const PTS_REGRAS = [
   ['kgPasso', 'Gravidade no peso: −1 a cada', 'kg além da tolerância', 'Além do desconto da divergência aceita de peso.'],
   ['tol', 'Tolerância de peso', 'kg', 'Até esse valor a diferença de peso não é erro (vale também nas Divergências).'],
   ['aberta', 'Divergência aberta há mais de 48 h', 'pontos a menos', 'Conferente do dia, enquanto não for respondida.'],
-  ['aut', 'Peso autorizado fora da média', 'pontos a menos por lote', 'Hoje é 0 (decisão de 11/12).']
+  ['aut', 'Peso autorizado fora da média', 'pontos a menos por lote', 'Hoje é 0 (decisão de 11/12).'],
+  ['metaEq', 'Meta da equipe (turno sem divergência)', 'ponto(s) por pessoa', 'Todos que trabalharam no turno, quando ele fecha sem divergência aceita (erro do CD). Vale a partir de 15/12/2026.'],
+  ['constBonus', 'Bônus de constância no mês', 'pontos', 'No fim do mês, para quem manteve os pontos do dia parecidos (ver as duas regras abaixo).'],
+  ['constMin', 'Constância mínima para o bônus', '%', '100% = todo dia igual. Conta como 100 × (1 − desvio ÷ média dos pontos do dia).'],
+  ['constDias', 'Dias mínimos no mês para a constância', 'dias', 'Quem trabalhou menos dias no mês não entra.']
 ];
 /** Aplica os valores guardados (ou os padrões) antes de qualquer conta. */
 function ptsAplicar() {
@@ -63,12 +67,17 @@ TELAS.colaboradores = function () {
     (O.length ? '<select class="in" id="colSel">' + O.map(o => '<option value="' + esc(o.id) + '"' + (o.id === colId ? ' selected' : '') + '>' + esc(o.nome.trim()) + '</option>').join('') + '</select><button class="bt" id="colPdf">' + (typeof ICO !== 'undefined' ? ICO.pdf : '') + 'PDF</button>' : '') + '</div>');
   if (!per) { $('v-colaboradores').innerHTML = h + semDados('Lance os dias na Expedição: o relatório por pessoa aparece aqui.'); return; }
   const L = colDados(per.datas), vePts = typeof segVePontos !== 'function' || segVePontos();
-  h += '<div class="card"><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Colaborador</th><th class="n">Dias</th><th class="n">Itens separados</th><th class="n">Conferências</th><th class="n">Pallets separados</th><th class="n">Pallets descidos</th><th class="n">Pallets conferidos</th>' + (vePts ? '<th class="n">Descontos</th><th class="n">Pontos</th><th class="n">Acerto</th>' : '') + '</tr></thead><tbody>' +
-    L.map(o => { const p = o.pt || {}; return '<tr' + (colPessoa === o.nome ? ' class="sel"' : '') + '><td><button class="ac" data-colp="' + esc(o.nome) + '"><b>' + esc(o.nome) + '</b></button></td><td class="n">' + (o.dias || '—') + '</td><td class="n">' + nf(o.itens || 0, 0) + '</td><td class="n">' + nf(o.totConf || 0, 0) + '</td><td class="n">' + f1(p.sepPal || 0) + '</td><td class="n">' + f1(p.puxPal || 0) + '</td><td class="n">' + f1(p.confPal || 0) + '</td>' +
+  h += '<div class="card"><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Colaborador</th><th class="n">Dias</th><th class="n">Itens separados</th><th class="n">Conferências</th><th class="n">Pallets separados</th><th class="n">Pallets descidos</th><th class="n">Pallets conferidos</th><th class="n" title="Divergências aceitas (erro do CD) em itens que a pessoa separou, a cada 1.000 itens separados. Quanto menor, melhor.">Diverg. por 1.000 itens</th>' + (vePts ? '<th class="n" title="100% = pontos do dia iguais todo dia. Precisa de pelo menos 3 dias no período.">Constância</th><th class="n">Descontos</th><th class="n">Pontos</th><th class="n">Acerto</th>' : '') + '</tr></thead><tbody>' +
+    L.map(o => { const p = o.pt || {}; return '<tr' + (colPessoa === o.nome ? ' class="sel"' : '') + '><td><button class="ac" data-colp="' + esc(o.nome) + '"><b>' + esc(o.nome) + '</b></button></td><td class="n">' + (o.dias || '—') + '</td><td class="n">' + nf(o.itens || 0, 0) + '</td><td class="n">' + nf(o.totConf || 0, 0) + '</td><td class="n">' + f1(p.sepPal || 0) + '</td><td class="n">' + f1(p.puxPal || 0) + '</td><td class="n">' + f1(p.confPal || 0) + '</td><td class="n">' + colPrecHtml(o) + '</td>' + (vePts ? '<td class="n">' + colConstHtml(p) + '</td>' : '') +
       (vePts ? '<td class="n">' + (p.desc ? '<span class="bd">−' + f1(p.desc) + '</span>' : '—') + '</td><td class="n"><b>' + f1(p.pontos || 0) + '</b></td><td class="n">' + (p.indice === null || p.indice === undefined ? '—' : nf(p.indice, 1) + '%') + '</td>' : '') + '</tr>'; }).join('') + '</tbody></table></div></div>';
   if (colPessoa !== '*') h += colPessoaHtml(colPessoa, per, vePts);
   $('v-colaboradores').innerHTML = h;
 };
+/* Precisão (14/12): divergências aceitas como separador ÷ itens separados × 1.000 — quem separa muito não fica em desvantagem.
+   A base são os itens separados da Expedição (o app não guarda as caixas de cada pessoa por dia). */
+function colPrec(o) { const it = o.itens || 0, n = (o.pt || {}).nSep || 0; return it >= 50 ? n / it * 1000 : null; }
+function colPrecHtml(o) { const v = colPrec(o), n = (o.pt || {}).nSep || 0; if (v === null) return '<span class="hint" title="Menos de 50 itens separados no período">' + (n ? n + ' div.' : '—') + '</span>'; return '<span class="st ' + (v <= 1 ? 'ok' : v <= 3 ? 'w' : 'bad') + '" title="' + n + ' divergência(s) em ' + nf(o.itens, 0) + ' itens">' + nf(v, 1) + '</span>'; }
+function colConstHtml(p) { const c = p && p.constancia; if (c === null || c === undefined) return '<span class="hint">—</span>'; return '<span class="st ' + (c >= PTS.constMin ? 'ok' : c >= PTS.constMin - 20 ? 'w' : 'bad') + '">' + nf(c, 0) + '%</span>'; }
 function colDiaADia(nome, per) {
   return per.datas.slice().sort().map(d => { const o = colDados([d]).find(x => x.nome === nome) || {}; return { d, o }; }).filter(x => x.o.itens || x.o.totConf || x.o.pt);
 }
@@ -84,8 +93,8 @@ function colPessoaHtml(nome, per, vePts) {
 function colPdf() {
   const O = opcoesPainel(colKind), per = O.find(o => o.id === colId); if (!per) return null;
   const vePts = typeof segVePontos !== 'function' || segVePontos(), L = colDados(per.datas).filter(o => colPessoa === '*' || o.nome === colPessoa);
-  const bl = [{ titulo: 'Resumo por colaborador', cols: ['Colaborador', 'Dias', 'Itens', 'Conferências', 'Pallets sep.', 'Pallets desc.', 'Pallets conf.'].concat(vePts ? ['Descontos', 'Pontos', 'Acerto'] : []), w: [0, 40, 50, 70, 60, 60, 60].concat(vePts ? [60, 50, 50] : []), num: [1, 2, 3, 4, 5, 6, 7, 8, 9], fonte: 8.5,
-    rows: L.map(o => { const p = o.pt || {}; return R([o.nome, String(o.dias || ''), nf(o.itens || 0, 0), nf(o.totConf || 0, 0), f1(p.sepPal || 0), f1(p.puxPal || 0), f1(p.confPal || 0)].concat(vePts ? [p.desc ? '−' + f1(p.desc) : '', f1(p.pontos || 0), p.indice === null || p.indice === undefined ? '' : nf(p.indice, 1) + '%'] : [])); }) }];
+  const bl = [{ titulo: 'Resumo por colaborador', cols: ['Colaborador', 'Dias', 'Itens', 'Conferências', 'Pallets sep.', 'Pallets desc.', 'Pallets conf.', 'Div./1.000 itens'].concat(vePts ? ['Constância', 'Descontos', 'Pontos', 'Acerto'] : []), w: [0, 36, 46, 62, 52, 52, 52, 56].concat(vePts ? [52, 54, 46, 46] : []), num: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], fonte: 8.5,
+    rows: L.map(o => { const p = o.pt || {}; return R([o.nome, String(o.dias || ''), nf(o.itens || 0, 0), nf(o.totConf || 0, 0), f1(p.sepPal || 0), f1(p.puxPal || 0), f1(p.confPal || 0), colPrec(o) === null ? '' : nf(colPrec(o), 1)].concat(vePts ? [p.constancia === null || p.constancia === undefined ? '' : nf(p.constancia, 0) + '%', p.desc ? '−' + f1(p.desc) : '', f1(p.pontos || 0), p.indice === null || p.indice === undefined ? '' : nf(p.indice, 1) + '%'] : [])); }) }];
   if (colPessoa !== '*') { const D = colDiaADia(colPessoa, per); bl.push({ titulo: 'Dia a dia — ' + colPessoa, cols: ['Dia', 'Itens', 'Conferências', 'Pallets sep.', 'Pallets desc.', 'Pallets conf.'].concat(vePts ? ['Descontos', 'Pontos'] : []), w: [0, 50, 70, 60, 60, 60].concat(vePts ? [60, 50] : []), num: [1, 2, 3, 4, 5, 6, 7], fonte: 8.5,
     rows: D.map(x => { const q = x.o.pt || {}; return R([dataLonga(x.d), nf(x.o.itens || 0, 0), nf(x.o.totConf || 0, 0), f1(q.sepPal || 0), f1(q.puxPal || 0), f1(q.confPal || 0)].concat(vePts ? [q.desc ? '−' + f1(q.desc) : '', f1(q.pontos || 0)] : [])); }) }); }
   return gerarPdf([{ titulo: 'Relatório de colaboradores' + (colPessoa !== '*' ? ' — ' + colPessoa : ''), sub: per.nome.trim(), blocos: bl }], 'l');
