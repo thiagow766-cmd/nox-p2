@@ -388,3 +388,8 @@ html.cpOn .cpc,html.cpOn td.cpTd{cursor:copy}html.cpOn .cpc{text-decoration:unde
 .dvFadd{width:96px;height:96px;border:2px dashed var(--line);border-radius:8px;display:grid;place-items:center;color:var(--mute);cursor:pointer}
 .dvFotoGr{position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.85);display:grid;place-items:center;cursor:zoom-out}.dvFotoGr img{max-width:94vw;max-height:94vh;border-radius:6px}
 .lt th.prvHj,.lt td.prvHj{background:var(--accSoft);font-weight:700}
+
+/* botão único de tema (v0.29.1) */
+.temaTog{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--pane);color:var(--ink);border-radius:8px;padding:5px 11px;min-height:30px;font-size:13px;white-space:nowrap;cursor:pointer}
+.temaTog:hover{color:var(--acc);border-color:var(--acc)}
+.temaTog .tSol{display:none}html[data-theme=dark] .temaTog .tSol{display:inline}html[data-theme=dark] .temaTog .tLua{display:none}
