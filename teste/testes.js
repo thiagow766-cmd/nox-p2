@@ -218,6 +218,14 @@
       return { ok, det: 'Triagem kg/cx ' + kgTri + ' (Frijob) · ' + L.length + ' médias (lote misturado fora) · Minerva ' + (mi ? mi.ant + '→' + mi.novo : '?') + ' fica ' + (mf ? mf.final : '?') + ' · alerta Pesagem loja 4 com caixa cheia ' + lp.media };
     } finally { M = M0; _cache = null; }
   });
+  await caso('Memória de cálculo: lote com dois fornecedores mostra os dois (coluna Fornecedor e legenda)', () => {
+    S = diaNovo(); S.turno = '2026-12-14'; S.turnoFixo = true;
+    importarRecs([{ pre: '990001', orig: '5', dest: '3', cod: '7702', gtin: '7702', prod: 'PATINHO TESTE KG', qPed: 100 }]);
+    const d = dec('7702'); d.tipo = 'peso'; d.kgcx = 25; d.lay = 6; d.alt = 6; d.tara = { forn: 'Frijob', cx: 1, pcs: 5, te: 10 }; _cache = null;
+    S.peso['990001|7702'] = { H: 300, I: 6, ext: [{ forn: 'Minerva', cx: 4, pcx: 0.9, pcs: 0, emb: 0 }] }; _cache = null;
+    const B = FOLHAS.mc.fazer().blocos, f = B[0].rows[0].c[3], lg = B[B.length - 1].depois[1], q = B[1].rows[1].c[1];
+    return { ok: f === 'Frijob + Minerva' && /Frijob \(6 cx\) \+ Minerva \(4 cx\)/.test(lg) && q === '6 + 4', det: 'Fornecedor: ' + f + ' · caixas: ' + q + ' · ' + lg };
+  });
   await caso('Copiar código: só a coluna Cód./GTIN copia (não o total nem outras colunas)', () => {
     const box = document.createElement('div'); box.innerHTML = '<table><thead><tr><th>Cód.</th><th>Produto</th><th>GTIN</th></tr></thead><tbody><tr><td>7702</td><td>PATINHO</td><td>789</td></tr><tr class="tot"><td>TOTAL</td><td></td><td></td></tr></tbody></table>';
     const td = box.querySelectorAll('td');

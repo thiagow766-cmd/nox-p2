@@ -83,9 +83,9 @@ const FOLHAS = {
 function folhaMemorias(lojas) {
   const bl = [];
   lojas.forEach((l, li) => {
-    bl.push({ pag: li > 0, loja: l.loja, grande: 'Memória de cálculo — Loja destino ' + l.loja, titulo: 'Pedido', cols: ['Nº pré-transf.', 'Produto', 'Cód. interno / GTIN', 'Fornecedor', 'Qtde pedida'], w: [85, 0, 135, 110, 75], num: [4], fonte: 8.5, alto: 14, rows: l.itens.map(i => R([i.pre, i.prod, i.cod + ' / ' + (i.gtin || i.cod), i.forn || '—', f2(i.ped)])) });
+    bl.push({ pag: li > 0, loja: l.loja, grande: 'Memória de cálculo — Loja destino ' + l.loja, titulo: 'Pedido', cols: ['Nº pré-transf.', 'Produto', 'Cód. interno / GTIN', 'Fornecedor', 'Qtde pedida'], w: [85, 0, 125, 150, 70], num: [4], fonte: 8.5, alto: 14, rows: l.itens.map(i => R([i.pre, i.prod, i.cod + ' / ' + (i.gtin || i.cod), mcForn(i), f2(i.ped)])) });
     fatias(l.itens).forEach((fat, fi) => { const lin = linhasCalculo(fat, fi); bl.push({ titulo: fi === 0 ? 'Memória de cálculo do peso líquido' : '', cols: lin[0], w: [120].concat(fat.map(() => 0)), num: fat.map((x, k) => k + 1), rows: lin.slice(1).map((r, k) => R(r, k >= 8 ? 'tot' : '')), fonte: 8.5, alto: 14 }); });
-    bl[bl.length - 1].depois = ['Legenda:'].concat(l.itens.map((i, k) => 'Lote ' + (k + 1) + ': ' + i.prod + ' — Nº pré-transferência ' + i.pre));
+    bl[bl.length - 1].depois = ['Legenda:'].concat(l.itens.map(mcLegenda));
   });
   return { titulo: 'Memória de cálculo', blocos: bl, semMarca: true, umaPagina: true };
 }
