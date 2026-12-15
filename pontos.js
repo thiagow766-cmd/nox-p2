@@ -76,11 +76,16 @@ function pontosPeriodo(datas, opt) {
     lojas.forEach(l => {
       const r = (dia.L || {})[l] || {}, pl = pallLoja(d, l), pal = pl.n;
       if (pal) { const o = lojasPal[l] = lojasPal[l] || { loja: l, pal: 0, real: 0, calc: 0, dias: 0 }; o.pal += pal; o.dias++; if (pl.real) o.real += pal; else o.calc += pal; }
-      const todos = [...new Set(['sep', 'atac', 'pesos'].flatMap(k => lerCelula(r[k]).nomes))], seps = todos.filter(ok), fora = todos.filter(n => !ok(n));
-      if (pal && seps.length) seps.forEach(n => { pes(n).sepPal += pal / seps.length; gD(n, d, PTS.pal * pal / seps.length); pes(n).dg.push({ c: 'sep', d, t: 'Loja ' + l + ': ' + nf(pal, 0) + ' pallet(s) ' + (pl.real ? 'contados' : 'pela amarração') + (seps.length > 1 ? ' ÷ ' + seps.length + ' pessoas (' + seps.join(', ') + ')' : ''), v: pal / seps.length }); });
+      // separação (separador, atacado, FIFO e pesos): os pallets da loja são divididos pelos itens que cada um lançou (15/12; antes era em partes iguais e sem o FIFO)
+      const cred = {}; ['sep', 'atac', 'fifo', 'pesos'].forEach(k => { const c = lerCelula(r[k]); c.nomes.forEach(n => { cred[n] = (cred[n] || 0) + (c.creditos[n] || 0); }); });
+      const todos = Object.keys(cred), seps = todos.filter(ok), fora = todos.filter(n => !ok(n)), totCred = seps.reduce((a, n) => a + cred[n], 0);
+      const parte = n => totCred > 0 ? cred[n] / totCred : 1 / seps.length;
+      if (pal && seps.length) seps.forEach(n => { const v = pal * parte(n); pes(n).sepPal += v; gD(n, d, PTS.pal * v); pes(n).dg.push({ c: 'sep', d, t: 'Loja ' + l + ': ' + nf(pal, 0) + ' pallet(s) ' + (pl.real ? 'contados' : 'pela amarração') + (seps.length > 1 ? (totCred > 0 ? ' × ' + nf(cred[n], 0) + ' de ' + nf(totCred, 0) + ' itens da loja' : ' ÷ ' + seps.length + ' pessoas') + ' (' + seps.map(x => x + (totCred > 0 ? ' ' + nf(cred[x], 0) : '')).join(', ') + ')' : ''), v }); });
       if (pal && !seps.length) perdidos.push({ d, l, pal, o: 'Separação', m: fora.length ? 'nome(s) fora da lista da equipe: ' + fora.join(', ') : 'nenhum separador lançado na Expedição' });
       else if (pal && fora.length) perdidos.push({ d, l, pal: 0, o: 'Separação', m: 'não contou para ' + fora.join(', ') + ' (fora da lista da equipe); os pallets ficaram com ' + seps.join(', ') });
-      const ct = lerConf(r.cTot).filter(ok); ct.forEach(n => { const p = pes(n); p.confPal += pal / ct.length; gD(n, d, PTS.pal * pal / ct.length); if (pal) p.dg.push({ c: 'conf', d, t: 'Loja ' + l + ': conferiu a saída de ' + nf(pal, 0) + ' pallet(s)' + (ct.length > 1 ? ' ÷ ' + ct.length + ' conferentes' : ''), v: pal / ct.length }); p.conf.add(d + '|' + l + '|t'); p.dias[d] = 1; });
+      // conferência da saída: conferente de unidades e conferente total dividem os pallets da loja (15/12; antes o de unidades ficava sem nada)
+      const cu = lerConf(r.cUni).filter(ok), ct = [...new Set(lerConf(r.cTot).filter(ok).concat(cu))];
+      ct.forEach(n => { const p = pes(n), qual = cu.indexOf(n) >= 0 && lerConf(r.cTot).indexOf(n) < 0 ? 'u' : 't'; p.confPal += pal / ct.length; gD(n, d, PTS.pal * pal / ct.length); if (pal) p.dg.push({ c: 'conf', d, t: 'Loja ' + l + ': conferiu ' + (qual === 'u' ? 'as unidades' : 'a saída') + ' de ' + nf(pal, 0) + ' pallet(s)' + (ct.length > 1 ? ' ÷ ' + ct.length + ' conferentes' : ''), v: pal / ct.length }); p.conf.add(d + '|' + l + '|t'); p.dias[d] = 1; });
       const cp = lerConf(r.cPeso).filter(ok), lotes = n_(r.lotes) || lerCelula(r.pesos).total, aut = n_((pt.aut || {})[l]);
       cp.forEach(n => { const p = pes(n); if (lotes) { p.confLotes += lotes / cp.length; gD(n, d, (PTS.lote !== undefined ? PTS.lote : 1) * lotes / cp.length); p.dg.push({ c: 'lotes', d, t: 'Loja ' + l + ': conferiu ' + nf(lotes, 0) + ' lote(s) de peso' + (cp.length > 1 ? ' ÷ ' + cp.length + ' conferentes' : ''), v: lotes / cp.length }); } p.conf.add(d + '|' + l + '|p'); p.dias[d] = 1; if (aut && PTS.aut) { p.dAut += PTS.aut * aut; p.det.push({ d, t: 'Loja ' + l + ': ' + aut + ' lote(s) de peso autorizado(s) fora da média na Pesagem (−' + nf(PTS.aut, 1) + ' cada)', v: PTS.aut * aut }); } });
     });
@@ -90,7 +95,7 @@ function pontosPeriodo(datas, opt) {
   // divergências dos turnos do período
   const cpE = typeof cpEnvios === 'function' ? cpEnvios() : [], ds = new Set(datas), ruins = {};
   (M.div || []).filter(x => x.turno && ds.has(x.turno) && x.loja).forEach(x => {
-    const st = typeof stDiv === 'function' ? stDiv(x.status) : '', r = expLinha(expDia(x.turno), String(x.loja)), peso = x.tipo === 'Peso', conf = lerConf(peso ? r.cPeso : r.cTot).filter(ok);
+    const st = typeof stDiv === 'function' ? stDiv(x.status) : '', r = expLinha(expDia(x.turno), String(x.loja)), peso = x.tipo === 'Peso', cu = lerConf(r.cUni).filter(ok), conf = peso ? lerConf(r.cPeso).filter(ok) : (cu.length ? cu : lerConf(r.cTot).filter(ok)), qd = peso ? 'p' : cu.length ? 'u' : 't';
     const c0 = st === 'proc' && peso ? calcDiv(x, cpE) : null;
     if (c0 && c0.tol && c0.tol.ok) return;   // peso dentro da tolerância (até 5 kg): não tira ponto de ninguém, mesmo aceita (decisão do Thiago, 09/12)
     if (st === 'proc') {
@@ -98,7 +103,7 @@ function pontosPeriodo(datas, opt) {
       const c = c0 || calcDiv(x, cpE), falta = c.dif !== null && c.dif < 0 ? -c.dif : 0, extra = peso ? Math.floor(Math.max(0, falta - DIV_TOL_KG) / PTS.kgPasso) : 0;
       const qual = 'Loja ' + x.loja + ' · ' + (x.prod || x.cod || x.gtin || '') + ' · NF ' + (x.nf || '—') + ' (' + x.tipo + (c.dif !== null ? ', diferença ' + nf(c.dif, peso ? 1 : 0) + (peso ? ' kg' : ' un') : '') + (peso && c.tol && c.tol.ok ? ', DENTRO da tolerância' : '') + ')';
       conf.forEach(n => { const p = pes(n); p.dAceita += PTS.aceita; p.dGrav += extra; p.err.add(x.turno + '|' + x.loja + '|' + (peso ? 'p' : 't')); (ruins[n] = ruins[n] || {})[x.turno] = 1;
-        p.det.push({ d: x.turno, t: 'Divergência aceita como erro do CD, como conferente ' + (peso ? 'do peso' : 'da saída') + ': ' + qual, v: PTS.aceita });
+        p.det.push({ d: x.turno, t: 'Divergência aceita como erro do CD, como conferente ' + (peso ? 'do peso' : qd === 'u' ? 'das unidades' : 'da saída') + ': ' + qual, v: PTS.aceita });
         if (extra) p.det.push({ d: x.turno, t: 'Gravidade: faltaram ' + nf(falta, 1) + ' kg, ' + nf(falta - DIV_TOL_KG, 1) + ' além da tolerância (−1 a cada ' + PTS.kgPasso + ' kg): ' + qual, v: extra }); });
       nomesSep(x.sep).filter(ok).forEach(n => { pes(n).dSep += PTS.sep; pes(n).nSep++; pes(n).det.push({ d: x.turno, t: 'Separou o item da divergência aceita: ' + qual, v: PTS.sep }); });
     } else if (st !== 'improc' && st !== 'resol' && st !== 'forn' && x.dRec && diasEntre(x.dRec, isoHoje()) > 2) conf.forEach(n => { pes(n).dAberta += PTS.aberta; pes(n).det.push({ d: x.turno, t: 'Divergência aberta há mais de 48 h (some quando for respondida): Loja ' + x.loja + ' · ' + (x.prod || x.cod || '') + ' · NF ' + (x.nf || '—'), v: PTS.aberta }); });

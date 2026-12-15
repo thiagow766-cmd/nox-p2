@@ -6,12 +6,12 @@
 const PTS_PADRAO = Object.assign({ lote: 1 }, PTS), TOL_PADRAO = DIV_TOL_KG;
 // [chave, regra, unidade, explicação]
 const PTS_REGRAS = [
-  ['pal', 'Pallet separado, descido ou conferido', 'ponto(s) por pallet', 'Separou a loja, desceu no Empilhador ou conferiu a saída.'],
+  ['pal', 'Pallet separado, descido ou conferido', 'ponto(s) por pallet', 'Separação (separador, atacado, FIFO e pesos: os pallets da loja divididos pelos itens de cada um), desceu no Empilhador, ou conferiu as unidades / a saída (divididos entre os conferentes).'],
   ['lote', 'Lote de peso conferido', 'ponto(s) por lote', 'Conferente do peso, por lote pesado.'],
   ['fech', 'Frigorífico, transferência e peso (Contagem)', 'ponto(s) por pallet', 'Rebateu o frigorífico, contou frigorífico/transferência ou puxou pallets de peso.'],
   ['seqBonus', 'Bônus da sequência limpa', 'pontos', 'Conferente que fica vários turnos sem divergência aceita.'],
   ['seqDias', 'Sequência limpa: a cada', 'turnos', 'Quantos turnos seguidos sem divergência aceita para ganhar o bônus.'],
-  ['aceita', 'Divergência aceita (erro do CD)', 'pontos a menos', 'Conferente do dia (do peso, se for de peso; da saída nos outros tipos).'],
+  ['aceita', 'Divergência aceita (erro do CD)', 'pontos a menos', 'Conferente do dia: do peso, se for de peso; nos outros tipos, o conferente de unidades (ou o da saída, se não houver).'],
   ['sep', 'Separou o item da divergência aceita', 'pontos a menos', 'Quem separou o item.'],
   ['kgPasso', 'Gravidade no peso: −1 a cada', 'kg além da tolerância', 'Além do desconto da divergência aceita de peso.'],
   ['tol', 'Tolerância de peso', 'kg', 'Até esse valor a diferença de peso não é erro (vale também nas Divergências).'],

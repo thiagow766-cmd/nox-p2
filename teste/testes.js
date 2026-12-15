@@ -189,8 +189,9 @@
     const R = pontosPeriodo([d]), p = n => R.L.find(x => x.nome === n) || {};
     M.div = div0; delete M.contagem[d];
     const th = p('THIAGO'), ro = p('RODOLFO'), ke = p('KELVIN'), en = p('ENZO'), we = p('WELLINGTON'), jo = p('JORGE');
+    // loja 1: 6 contados, divididos pelos itens (KELVIN 5 de 7, JORGE 2 de 7) · loja 2: 4 ÷ 2 (3 e 3 itens)
     // loja 1: 6 contados (não os 9 da amarração) · THIAGO perde −3 −2 (16 kg − 5 de tolerância = 11 → 2 passos de 5) −0,5 (1 autorizado) · JORGE perde −1 (separou)
-    return { ok: R.lojas.find(o => o.loja === '1').pal === 6 && R.lojas.find(o => o.loja === '2').pal === 4 && perto(ke.sepPal, 3 + 2) && perto(en.puxPal, 6) && we.reb === 4 && we.puxPeso === 5 && perto(we.pontos, 0.2 * (4 + 2 + 5)) && perto(ro.confPal, 10) && perto(th.confLotes, 2) && th.dAceita === 3 && th.dGrav === 2 && perto(th.dAut, 0) && jo.dSep === 1 && ro.dAberta === 1 && perto(th.indice, 0) && perto(ro.indice, 100),
+    return { ok: R.lojas.find(o => o.loja === '1').pal === 6 && R.lojas.find(o => o.loja === '2').pal === 4 && perto(ke.sepPal, 6 * 5 / 7 + 2) && perto(jo.sepPal, 6 * 2 / 7) && perto(en.puxPal, 6) && we.reb === 4 && we.puxPeso === 5 && perto(we.pontos, 0.2 * (4 + 2 + 5)) && perto(ro.confPal, 10) && perto(th.confLotes, 2) && th.dAceita === 3 && th.dGrav === 2 && perto(th.dAut, 0) && jo.dSep === 1 && ro.dAberta === 1 && perto(th.indice, 0) && perto(ro.indice, 100),
       det: R.L.map(x => x.nome + ' ' + x.pontos + (x.indice !== null ? ' (' + nf(x.indice, 0) + '%)' : '')).join(' · ') };
   });
   await caso('Memória de cálculo leva o fornecedor (o da loja, se ela tiver tara própria)', () => {
@@ -286,6 +287,15 @@
     const L = await bkListar(), guardada = L.find(x => x.tipo === 'antes' && x.n === nCheio);
     S = diaNovo(); const c2 = await bkTurnoPerdido();   // Novo dia de verdade (criado agora, outro turno): não oferece
     return { ok: !!c && c.n === nCheio && r0 === null && !!guardada && (!c2 || c2.turno === S.turno), det: 'cópia achada: ' + (c ? c.n + ' registros do turno ' + c.turno : 'nenhuma') + ' · cópia cheia guardada: ' + !!guardada + ' · depois de Novo dia: ' + (c2 ? 'ofereceu' : 'não ofereceu') };
+  });
+  await caso('Pontos por função: conferente de unidades ganha e é descontado; FIFO entra na separação, pelos itens', () => {
+    const d = '2026-11-20', div0 = M.div;
+    expM().dias[d] = { L: { '1': { sep: 'KELVIN 6', fifo: 'ENZO 2', cUni: 'ADRIANO', cTot: 'RODOLFO' } }, pts: { pal: { '1': 8 } } };
+    M.div = [{ id: 'tu', loja: '1', turno: d, tipo: 'Quantidade', status: DIV_ACEITA, env: 10, rec: 8, un: 'un', dRec: d }];
+    try { const R = pontosPeriodo([d]), p = n => R.L.find(x => x.nome === n) || {}, ke = p('KELVIN'), en = p('ENZO'), ad = p('ADRIANO'), ro = p('RODOLFO');
+      return { ok: perto(ke.sepPal, 6) && perto(en.sepPal, 2) && perto(ad.confPal, 4) && perto(ro.confPal, 4) && ad.dAceita === PTS.aceita && !ro.dAceita,
+        det: 'KELVIN sep ' + ke.sepPal + ' · ENZO (FIFO) ' + en.sepPal + ' · ADRIANO (unid.) conf ' + ad.confPal + ', −' + (ad.dAceita || 0) + ' · RODOLFO (total) conf ' + ro.confPal + ', −' + (ro.dAceita || 0) }; }
+    finally { delete expM().dias[d]; M.div = div0; }
   });
   await caso('Copiar código: só a coluna Cód./GTIN copia (não o total nem outras colunas)', () => {
     const box = document.createElement('div'); box.innerHTML = '<table><thead><tr><th>Cód.</th><th>Produto</th><th>GTIN</th></tr></thead><tbody><tr><td>7702</td><td>PATINHO</td><td>789</td></tr><tr class="tot"><td>TOTAL</td><td></td><td></td></tr></tbody></table>';
