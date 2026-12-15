@@ -393,3 +393,6 @@ html.cpOn .cpc,html.cpOn td.cpTd{cursor:copy}html.cpOn .cpc{text-decoration:unde
 .temaTog{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--pane);color:var(--ink);border-radius:8px;padding:5px 11px;min-height:30px;font-size:13px;white-space:nowrap;cursor:pointer}
 .temaTog:hover{color:var(--acc);border-color:var(--acc)}
 .temaTog .tSol{display:none}html[data-theme=dark] .temaTog .tSol{display:inline}html[data-theme=dark] .temaTog .tLua{display:none}
+/* Sistema de pontuação separado por função (v0.29.6) */
+.ptGrT td{background:var(--accSoft);color:var(--acc);padding-top:10px;padding-bottom:8px;font-size:13.5px;letter-spacing:.2px}
+.ptGrT td .hint{color:var(--ink2)}

@@ -6,25 +6,42 @@
 const PTS_PADRAO = Object.assign({ lote: 1 }, PTS), TOL_PADRAO = DIV_TOL_KG;
 // [chave, regra, unidade, explicação]
 const PTS_REGRAS = [
-  ['pal', 'Pallet separado, descido ou conferido', 'ponto(s) por pallet', 'Separação (separador, atacado, FIFO e pesos: os pallets da loja divididos pelos itens de cada um), desceu no Empilhador, ou conferiu as unidades / a saída (divididos entre os conferentes).'],
+  ['palSep', 'Pallet separado', 'ponto(s) por pallet', 'Os pallets da loja divididos pelos itens que cada um lançou (separador, atacado, FIFO e pesos).'],
+  ['sep', 'Separou o item da divergência aceita', 'pontos a menos', 'Quem separou o item.'],
+  ['palPux', 'Pallet descido', 'ponto(s) por pallet', 'Quem desceu no Empilhador (caixas ÷ caixas por pallet, com ressuprimento).'],
+  ['palCUni', 'Pallet conferido (unidades)', 'ponto(s) por pallet', 'Os pallets da loja divididos entre os conferentes de unidades.'],
+  ['aceitaUni', 'Divergência aceita (erro do CD)', 'pontos a menos', 'Divergência que não é de peso, quando há conferente de unidades na loja.'],
   ['lote', 'Lote de peso conferido', 'ponto(s) por lote', 'Conferente do peso, por lote pesado.'],
+  ['aceitaPeso', 'Divergência de peso aceita (erro do CD)', 'pontos a menos', 'Conferente do peso da loja.'],
+  ['kgPasso', 'Gravidade no peso: −1 a cada', 'kg além da tolerância', 'Além do desconto da divergência de peso aceita.'],
+  ['tol', 'Tolerância de peso', 'kg', 'Até esse valor a diferença de peso não é erro (vale também nas Divergências).'],
+  ['aut', 'Peso autorizado fora da média', 'pontos a menos por lote', 'Hoje é 0 (decisão de 11/12).'],
+  ['palCTot', 'Pallet conferido (total / saída)', 'ponto(s) por pallet', 'Os pallets da loja divididos entre os conferentes totais.'],
+  ['aceitaTot', 'Divergência aceita (erro do CD)', 'pontos a menos', 'Divergência que não é de peso, quando NÃO há conferente de unidades na loja.'],
   ['fech', 'Frigorífico, transferência e peso (Contagem)', 'ponto(s) por pallet', 'Rebateu o frigorífico, contou frigorífico/transferência ou puxou pallets de peso.'],
+  ['aberta', 'Divergência aberta há mais de 48 h', 'pontos a menos', 'Conferente do dia, enquanto não for respondida.'],
   ['seqBonus', 'Bônus da sequência limpa', 'pontos', 'Conferente que fica vários turnos sem divergência aceita.'],
   ['seqDias', 'Sequência limpa: a cada', 'turnos', 'Quantos turnos seguidos sem divergência aceita para ganhar o bônus.'],
-  ['aceita', 'Divergência aceita (erro do CD)', 'pontos a menos', 'Conferente do dia: do peso, se for de peso; nos outros tipos, o conferente de unidades (ou o da saída, se não houver).'],
-  ['sep', 'Separou o item da divergência aceita', 'pontos a menos', 'Quem separou o item.'],
-  ['kgPasso', 'Gravidade no peso: −1 a cada', 'kg além da tolerância', 'Além do desconto da divergência aceita de peso.'],
-  ['tol', 'Tolerância de peso', 'kg', 'Até esse valor a diferença de peso não é erro (vale também nas Divergências).'],
-  ['aberta', 'Divergência aberta há mais de 48 h', 'pontos a menos', 'Conferente do dia, enquanto não for respondida.'],
-  ['aut', 'Peso autorizado fora da média', 'pontos a menos por lote', 'Hoje é 0 (decisão de 11/12).'],
   ['metaEq', 'Meta da equipe (turno sem divergência)', 'ponto(s) por pessoa', 'Todos que trabalharam no turno, quando ele fecha sem divergência aceita (erro do CD). Vale a partir de 15/12/2026.'],
-  ['constBonus', 'Bônus de constância no mês', 'pontos', 'No fim do mês, para quem manteve os pontos do dia parecidos (ver as duas regras abaixo).'],
+  ['constBonus', 'Bônus de constância no mês', 'pontos', 'No fim do mês, para quem manteve os pontos do dia parecidos.'],
   ['constMin', 'Constância mínima para o bônus', '%', '100% = todo dia igual. Conta como 100 × (1 − desvio ÷ média dos pontos do dia).'],
   ['constDias', 'Dias mínimos no mês para a constância', 'dias', 'Quem trabalhou menos dias no mês não entra.']
 ];
+/** A tela é separada por função (16/12): cada função com o seu peso. [título, quem, chaves] */
+const PTS_GRUPOS = [
+  ['Separação', 'separador, atacado, FIFO e pesos', ['palSep', 'sep']],
+  ['Empilhador', 'quem desceu os pallets', ['palPux']],
+  ['Conferente de unidades', 'coluna Conf. unidades', ['palCUni', 'aceitaUni']],
+  ['Conferente de peso', 'coluna Conf. peso', ['lote', 'aceitaPeso', 'kgPasso', 'tol', 'aut']],
+  ['Conferente total', 'coluna Conf. total', ['palCTot', 'aceitaTot']],
+  ['Contagem', 'frigorífico, transferência e peso', ['fech']],
+  ['Equipe e bônus', 'todos os conferentes e a equipe do turno', ['aberta', 'seqBonus', 'seqDias', 'metaEq', 'constBonus', 'constMin', 'constDias']]
+];
+/** Chaves novas por função: enquanto não forem mudadas, seguem o valor antigo único (pallet ou divergência aceita), se ele tinha sido mudado. */
+const PTS_HERDA = { palSep: 'pal', palPux: 'pal', palCUni: 'pal', palCTot: 'pal', aceitaUni: 'aceita', aceitaPeso: 'aceita', aceitaTot: 'aceita' };
 /** Aplica os valores guardados (ou os padrões) antes de qualquer conta. */
 function ptsAplicar() {
-  const c = (M && M.pontosCfg) || {}; Object.keys(PTS_PADRAO).forEach(k => { PTS[k] = c[k] !== undefined ? c[k] : PTS_PADRAO[k]; });
+  const c = (M && M.pontosCfg) || {}; Object.keys(PTS_PADRAO).forEach(k => { PTS[k] = c[k] !== undefined ? c[k] : PTS_HERDA[k] && c[PTS_HERDA[k]] !== undefined ? c[PTS_HERDA[k]] : PTS_PADRAO[k]; });
   DIV_TOL_KG = c.tol !== undefined ? c.tol : TOL_PADRAO;
 }
 const ptsValor = k => k === 'tol' ? DIV_TOL_KG : PTS[k], ptsPadrao = k => k === 'tol' ? TOL_PADRAO : PTS_PADRAO[k];
@@ -33,9 +50,10 @@ if (typeof calcDiv === 'function') { const _cd = calcDiv; calcDiv = function () 
 TELAS.pontuacao = function () {
   ptsAplicar(); const H = ((M && M.pontosCfgHist) || []).slice(-30).reverse();
   let h = topo('Sistema de pontuação', 'O valor de cada regra dos pontos. Ao mudar, todos os quadros (Painel da expedição, Relatórios, Modo TV, Colaboradores) passam a contar com o valor novo, inclusive os dias anteriores.');
-  h += '<div class="card"><div class="tw" style="border:0;box-shadow:none"><table class="lt ptDet"><thead><tr><th>Regra</th><th class="n">Valor</th><th>Unidade</th><th class="n">Padrão</th><th>Para quem / quando</th></tr></thead><tbody>' +
-    PTS_REGRAS.map(r => { const v = ptsValor(r[0]), p = ptsPadrao(r[0]); return '<tr><td><b>' + esc(r[1]) + '</b></td><td class="n"><input class="in" inputmode="decimal" data-ptcfg="' + r[0] + '" value="' + esc(String(v).replace('.', ',')) + '" style="width:80px' + (v !== p ? ';outline:2px solid var(--amb)' : '') + '"></td><td class="hint">' + esc(r[2]) + '</td><td class="n hint">' + esc(String(p).replace('.', ',')) + '</td><td class="hint">' + esc(r[3]) + '</td></tr>'; }).join('') +
-    '</tbody></table></div><div class="bd"><div class="bar" style="margin:0"><button class="bt" id="ptPadrao">Voltar tudo ao padrão</button><span class="hint">Valor com contorno = diferente do padrão. Cada mudança fica registrada abaixo.</span></div></div></div>';
+  const linha = r => { const v = ptsValor(r[0]), p = ptsPadrao(r[0]); return '<tr><td><b>' + esc(r[1]) + '</b></td><td class="n"><input class="in" inputmode="decimal" data-ptcfg="' + r[0] + '" value="' + esc(String(v).replace('.', ',')) + '" style="width:80px' + (v !== p ? ';outline:2px solid var(--amb)' : '') + '"></td><td class="hint">' + esc(r[2]) + '</td><td class="n hint">' + esc(String(p).replace('.', ',')) + '</td><td class="hint">' + esc(r[3]) + '</td></tr>'; };
+  h += '<div class="card"><div class="tw" style="border:0;box-shadow:none"><table class="lt ptDet"><thead><tr><th>Regra</th><th class="n">Valor</th><th>Unidade</th><th class="n">Padrão</th><th>Para quem / quando</th></tr></thead>' +
+    PTS_GRUPOS.map(g => '<tbody class="ptGr"><tr class="ptGrT"><td colspan="5"><b>' + esc(g[0]) + '</b> <span class="hint">· ' + esc(g[1]) + '</span></td></tr>' + g[2].map(k => linha(PTS_REGRAS.find(r => r[0] === k))).join('') + '</tbody>').join('') +
+    '</table></div><div class="bd"><div class="bar" style="margin:0"><button class="bt" id="ptPadrao">Voltar tudo ao padrão</button><span class="hint">Valor com contorno = diferente do padrão. Cada mudança fica registrada abaixo.</span></div></div></div>';
   h += '<div class="card" style="margin-top:16px"><div class="hd"><h3>Mudanças</h3></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Quando</th><th>Quem</th><th>Regra</th><th class="n">De</th><th class="n">Para</th></tr></thead><tbody>' +
     (H.length ? H.map(x => '<tr><td>' + esc(new Date(x.em).toLocaleString('pt-BR')) + '</td><td>' + esc(x.por) + '</td><td>' + esc(x.regra) + '</td><td class="n">' + esc(String(x.de)) + '</td><td class="n"><b>' + esc(String(x.para)) + '</b></td></tr>').join('') : '<tr><td colspan="5" class="hint">Nenhuma mudança ainda: valem os padrões.</td></tr>') + '</tbody></table></div></div>';
   h += ptsFuncaoCard();
@@ -52,7 +70,7 @@ function ptsFuncaoCard() {
     cmp = '<div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Colaborador (' + esc(per.nome.trim()) + ')</th><th class="n">Regra antiga</th><th class="n">Regra por função</th><th class="n">Diferença</th></tr></thead><tbody>' +
       (L.length ? L.map(x => '<tr><td><b>' + esc(x.n) + '</b></td><td class="n">' + nf(x.b, 1) + '</td><td class="n">' + nf(x.a, 1) + '</td><td class="n"><span class="st ' + (x.a > x.b ? 'ok' : 'bad') + '">' + (x.a > x.b ? '+' : '−') + nf(Math.abs(x.a - x.b), 1) + '</span></td></tr>').join('') : '<tr><td colspan="4" class="hint">Ninguém muda de pontos neste mês.</td></tr>') + '</tbody></table></div>'; }
   return '<div class="card" style="margin-top:16px" id="ptFuncao"><div class="hd"><h3>Regras por função (desde 15/12/2026)</h3><span class="sub">separadas para controle</span></div><div class="bd">' +
-    '<ul class="hint" style="margin:0 0 10px 18px"><li><b>FIFO</b> entra na separação e ganha pallets.</li><li>Os pallets da loja são divididos <b>pelos itens</b> que cada um lançou (separador, atacado, FIFO e pesos), não mais em partes iguais.</li><li>O <b>conferente de unidades</b> divide com o conferente total os pallets conferidos, e as divergências que não são de peso descontam dele (se não houver, do conferente total).</li></ul>' +
+    '<ul class="hint" style="margin:0 0 10px 18px"><li><b>FIFO</b> entra na separação e ganha pallets.</li><li>Os pallets da loja são divididos <b>pelos itens</b> que cada um lançou (separador, atacado, FIFO e pesos), não mais em partes iguais.</li><li>O <b>conferente de unidades</b> ganha pelos pallets da loja (separado do conferente total, cada um com o seu valor) e as divergências que não são de peso descontam dele (se não houver, do conferente total).</li></ul>' +
     '<label class="bar" style="margin:0;gap:8px"><input type="checkbox" id="ptFn"' + (on ? ' checked' : '') + '> <b>' + (on ? 'Ligadas' : 'Desligadas — os pontos contam como até 14/12') + '</b></label></div>' + cmp + '</div>';
 }
 document.addEventListener('change', e => { if (e.target.id !== 'ptFn') return; const v = e.target.checked ? 1 : 0, de = PTS.funcao !== 0 ? 1 : 0; if (v === de) return;
