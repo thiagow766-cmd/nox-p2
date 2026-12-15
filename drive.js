@@ -99,7 +99,7 @@ async function sincronizarDrive(motivo) {
     const falhas = [];
     for (const x of pendentesDrive()) { try { await enviarArquivo(x.chave, x.nome, new Blob([x.gerar()], { type: XLSX_MIME }), XLSX_MIME, x.plan); D.hash[x.chave] = x.impr; n++; }
       catch (e) { if (e.expirou) throw e; console.error(e); falhas.push(x.nome.replace(/^NOX P2 — /, '') + ': ' + e.message); } }
-    if ((Date.now() - drv.ultBackup > 15 * 60 * 1000 || motivo === 'manual') && !(typeof bkVigiaOk !== 'undefined' && !bkVigiaOk)) {
+    if ((motivo === 'mudanca' || motivo === 'manual' || Date.now() - drv.ultBackup > 15 * 60 * 1000) && !(typeof bkVigiaOk !== 'undefined' && !bkVigiaOk)) {
       const semDrive = Object.assign({}, M); delete semDrive.drive;
       await enviarArquivo('backup-' + isoHoje(), 'NOX-P2_backup_' + isoHoje() + '.json', new Blob([typeof segEnvelope === 'function' ? await segEnvelope(S, semDrive) : JSON.stringify({ app: 'NOX P2', versao: 1, em: new Date().toISOString(), dia: S, cad: semDrive })], { type: 'application/json' }), 'application/json', false);
       drv.ultBackup = Date.now(); n++;
@@ -158,8 +158,9 @@ document.addEventListener('click', e => {
 /* ---------- ligar no app ---------- */
 (function () {
   if (!driveDisponivel()) return;
-  // depois de cada salvamento: se o acesso vale, envia o que mudou (2 min depois); senão só mostra o botão
-  const s0 = salvarJa; salvarJa = function () { s0.apply(this, arguments); clearTimeout(drv.t); drv.t = setTimeout(() => { if (M && driveM().ligado) { if (tokenValido()) sincronizarDrive('auto'); else atualizarDriveUI(); } }, 2 * 60 * 1000); };
+  // a cada mudança (lançamento, edição…): envia o que mudou e o backup do turno até 30 s depois (pedido do Thiago, 15/12).
+  // Não reinicia o relógio a cada tecla: quem digita sem parar ainda envia a cada 30 s. Se o acesso expirou, só mostra o botão.
+  const s0 = salvarJa; salvarJa = function () { s0.apply(this, arguments); drv.mudou = true; if (drv.t) return; drv.t = setTimeout(() => { drv.t = null; if (!drv.mudou) return; drv.mudou = false; if (M && driveM().ligado) { if (tokenValido()) sincronizarDrive('mudanca'); else atualizarDriveUI(); } }, 30 * 1000); };
   window.addEventListener('online', () => { if (M && driveM().ligado && tokenValido()) sincronizarDrive('auto'); else atualizarDriveUI(); });
   setInterval(atualizarDriveUI, 60 * 1000);
   if (window.NOX_PRONTO) window.NOX_PRONTO.then(atualizarDriveUI);

@@ -5,7 +5,7 @@
       reescrito a cada 10 min. Protege mesmo se os dados do navegador forem apagados.
    Funciona sem internet e sem instalar nada. */
 'use strict';
-const BK_DB = 'noxp2-backup' + NS_, BK_INT = 3 * 60 * 1000, BK_DIAS = 30, BK_ANTES = 15;
+const BK_DB = 'noxp2-backup' + NS_, BK_INT = 30 * 1000, BK_DIAS = 30, BK_ANTES = 15;
 let _bkUlt = 0, _bkT = null, bkEstado = { pasta: null, perm: '', ultArq: '', ultCopia: '', erro: '' };
 
 function bkDb() {
@@ -43,6 +43,8 @@ async function bkCopiaDia() {
   if (ant && ant.n > 0 && ((ant.turno && ant.turno !== turno) || n < ant.n * 0.6)) await bkTx('copias', 'readwrite', st => st.put(Object.assign({}, ant, { id: 'antes-' + Date.parse(ant.em), tipo: 'antes', motivo: 'Cópia guardada: o turno ' + (ant.turno ? br(ant.turno) + ' ' : '') + 'tinha mais dados (' + ant.n + ' registros)' })));
   await bkTx('copias', 'readwrite', st => st.put({ id, tipo: 'dia', em: new Date().toISOString(), motivo: 'Cópia automática do dia', tam: txt.length, txt, n, turno }));
   bkEstado.ultCopia = new Date().toISOString();
+  // limpeza das antigas: lê todas as cópias (pesado), então só a cada hora
+  if (Date.now() - bkLimpo < 3600e3) return txt; bkLimpo = Date.now();
   const todas = await bkListar();
   const dias = todas.filter(c => c.tipo === 'dia'), antes = todas.filter(c => c.tipo === 'antes');
   const apagar = dias.slice(BK_DIAS).concat(antes.slice(BK_ANTES)).map(c => c.id);
@@ -115,6 +117,13 @@ async function bkAgora() {
 }
 
 /* ---------- tela (aba Backup em Cadastros) ---------- */
+/** As três cópias que saem a cada mudança: backup no PC, Google Drive e nuvem. */
+function bkTresCopias() {
+  const hm = iso => iso ? new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
+  const dr = typeof driveM === 'function' && M ? (driveM().ligado ? (typeof drv !== 'undefined' && drv.erro ? '<span class="st bad">erro</span>' : hm(driveM().ultimo) || 'aguardando') : 'desligado') : 'indisponível';
+  const nv = typeof nuvemAtiva === 'function' && nuvemAtiva() ? (NUV.erro ? '<span class="st bad">erro</span>' : NUV.ult || 'aguardando') : 'desligada (precisa do login ativado)';
+  return '<p class="hint" id="bkTres">A cada mudança: <b>backup no PC</b> ' + (hm(bkEstado.ultCopia) || 'aguardando') + ' · <b>Google Drive</b> ' + dr + ' · <b>nuvem</b> ' + nv + '</p>';
+}
 const bkQuando = iso => { if (!iso) return '—'; const d = new Date(iso); return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); };
 function bkCartao() {
   const p = bkEstado.pasta, sup = bkPastaSuportada();
@@ -125,7 +134,7 @@ function bkCartao() {
   else st = '<span class="st ok">Gravando em “' + esc(p.name) + '”</span>' + (bkEstado.ultArq ? ' <span class="hint">último arquivo: ' + bkQuando(bkEstado.ultArq) + '</span>' : '');
   return '<div class="card pad"><h3>Backup automático</h3>' +
     '<p class="hint">O app guarda sozinho uma cópia por dia dentro do navegador (últimos ' + BK_DIAS + ' dias) e uma cópia antes de Novo dia, restaurar ou zerar. ' +
-    'Para proteger também contra limpeza do navegador, escolha uma pasta (ex.: Documentos ou OneDrive): o arquivo <b>NOX-P2_backup_AAAA-MM-DD.json</b> é gravado lá a cada 3 minutos de uso.</p>' +
+    'Para proteger também contra limpeza do navegador, escolha uma pasta (ex.: Documentos ou OneDrive): o arquivo <b>NOX-P2_backup_AAAA-MM-DD.json</b> é gravado lá a cada mudança (no máximo a cada 30 s).</p>' + bkTresCopias() +
     '<div class="bar" style="flex-wrap:wrap">' + st + '</div><div class="bar">' +
     (sup ? '<button class="bt pri" id="bkPasta">' + (p ? 'Trocar pasta' : 'Escolher pasta de backup') + '</button>' : '') +
     (p && bkEstado.perm !== 'granted' ? '<button class="bt pri" id="bkLiberar">Liberar a pasta</button>' : '') +
@@ -165,7 +174,7 @@ document.addEventListener('click', async e => {
 });
 
 /* ---------- vigia ao abrir: o turno sumiu? (PC desligou, navegador limpou, banco corrompido) ---------- */
-let bkVigiaOk = false;
+let bkVigiaOk = false, bkLimpo = 0;
 /** Acha a cópia mais nova que tem mais do turno do que o app abriu. Só olha as últimas 36 h. */
 async function bkTurnoPerdido() {
   const L = await bkListar(), agora = Date.now(), n = bkPesoTurno();

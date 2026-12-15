@@ -74,9 +74,10 @@ async function nuvemEnviar() {
   if (!nuvemAtiva() || NUV.enviando) return; const ks = Object.keys(NUV.envio); if (!ks.length) return;
   if (!NUV.sess || !navigator.onLine) { nuvemAgendar(30000); return; }
   NUV.enviando = true; const area = SEG.meta.nuvem.area;
-  try { for (const k of ks) { const v = NUV.envio[k]; delete NUV.envio[k]; const em = await nuvemSobe(area, k, v); nuvemVer(k, em); }
+  // só sai da fila depois de subir; se falhar, fica para a próxima tentativa (antes saía da fila antes e se perdia)
+  try { for (const k of ks) { const v = NUV.envio[k]; const em = await nuvemSobe(area, k, v); if (NUV.envio[k] === v) delete NUV.envio[k]; nuvemVer(k, em); }
     NUV.ult = new Date().toLocaleTimeString('pt-BR').slice(0, 5); NUV.erro = ''; }
-  catch (e) { console.warn('Nuvem (envio):', e); NUV.erro = e.message; ks.forEach(k => { if (!(k in NUV.envio)) { /* volta para a fila */ } }); nuvemAgendar(30000); }
+  catch (e) { console.warn('Nuvem (envio):', e); NUV.erro = e.message; nuvemAgendar(30000); }
   finally { NUV.enviando = false; nuvemUI(); }
 }
 /** Sobe tudo o que está guardado neste PC (ao ligar a nuvem ou em "Enviar tudo agora"). */

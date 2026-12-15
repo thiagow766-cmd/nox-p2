@@ -293,9 +293,11 @@
     expM().dias[d] = { L: { '1': { sep: 'KELVIN 6', fifo: 'ENZO 2', cUni: 'ADRIANO', cTot: 'RODOLFO' } }, pts: { pal: { '1': 8 } } };
     M.div = [{ id: 'tu', loja: '1', turno: d, tipo: 'Quantidade', status: DIV_ACEITA, env: 10, rec: 8, un: 'un', dRec: d }];
     try { const R = pontosPeriodo([d]), p = n => R.L.find(x => x.nome === n) || {}, ke = p('KELVIN'), en = p('ENZO'), ad = p('ADRIANO'), ro = p('RODOLFO');
-      return { ok: perto(ke.sepPal, 6) && perto(en.sepPal, 2) && perto(ad.confPal, 4) && perto(ro.confPal, 4) && ad.dAceita === PTS.aceita && !ro.dAceita,
-        det: 'KELVIN sep ' + ke.sepPal + ' · ENZO (FIFO) ' + en.sepPal + ' · ADRIANO (unid.) conf ' + ad.confPal + ', −' + (ad.dAceita || 0) + ' · RODOLFO (total) conf ' + ro.confPal + ', −' + (ro.dAceita || 0) }; }
-    finally { delete expM().dias[d]; M.div = div0; }
+      M.pontosCfg = M.pontosCfg || {}; M.pontosCfg.funcao = 0; const R0 = pontosPeriodo([d]), q = n => R0.L.find(x => x.nome === n) || {}; delete M.pontosCfg.funcao;
+      const antigo = perto(q('KELVIN').sepPal, 8) && !q('ENZO').sepPal && !q('ADRIANO').confPal && q('RODOLFO').dAceita === PTS.aceita;
+      return { ok: perto(ke.sepPal, 6) && perto(en.sepPal, 2) && perto(ad.confPal, 4) && perto(ro.confPal, 4) && ad.dAceita === PTS.aceita && !ro.dAceita && antigo,
+        det: 'KELVIN sep ' + ke.sepPal + ' · ENZO (FIFO) ' + en.sepPal + ' · ADRIANO (unid.) conf ' + ad.confPal + ', −' + (ad.dAceita || 0) + ' · RODOLFO (total) conf ' + ro.confPal + ', −' + (ro.dAceita || 0) + ' · desligando as regras por função volta ao antigo: ' + antigo }; }
+    finally { delete expM().dias[d]; M.div = div0; if (M.pontosCfg) delete M.pontosCfg.funcao; }
   });
   await caso('Copiar código: só a coluna Cód./GTIN copia (não o total nem outras colunas)', () => {
     const box = document.createElement('div'); box.innerHTML = '<table><thead><tr><th>Cód.</th><th>Produto</th><th>GTIN</th></tr></thead><tbody><tr><td>7702</td><td>PATINHO</td><td>789</td></tr><tr class="tot"><td>TOTAL</td><td></td><td></td></tr></tbody></table>';

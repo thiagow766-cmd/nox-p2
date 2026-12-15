@@ -17,7 +17,7 @@
    SEQUÊNCIA LIMPA: +2 a cada 10 turnos seguidos conferindo sem divergência aceita.
    ÍNDICE DE ACERTO do conferente = lojas conferidas sem divergência aceita ÷ lojas conferidas. Só o administrador vê. */
 'use strict';
-const PTS = { pal: 1, fech: 0.2, aceita: 3, kgPasso: 5, aberta: 1, aut: 0, sep: 1, seqDias: 10, seqBonus: 2, metaEq: 1, constBonus: 3, constMin: 80, constDias: 10 };
+const PTS = { pal: 1, fech: 0.2, aceita: 3, kgPasso: 5, aberta: 1, aut: 0, sep: 1, seqDias: 10, seqBonus: 2, metaEq: 1, constBonus: 3, constMin: 80, constDias: 10, funcao: 1 };   // funcao 1 = regras por função de 15/12 (FIFO, conf. unidades, divisão pelos itens); 0 = como era até 14/12
 /* Meta da equipe e constância (14/12): valem só a partir deste dia (não mexem nos pontos dos dias anteriores).
    Meta da equipe: turno fechado sem divergência aceita (erro do CD, fora da tolerância) → todos que trabalharam nele ganham PTS.metaEq.
    Constância: no fim de cada mês, quem trabalhou pelo menos PTS.constDias dias com pontos parecidos todo dia
@@ -77,14 +77,14 @@ function pontosPeriodo(datas, opt) {
       const r = (dia.L || {})[l] || {}, pl = pallLoja(d, l), pal = pl.n;
       if (pal) { const o = lojasPal[l] = lojasPal[l] || { loja: l, pal: 0, real: 0, calc: 0, dias: 0 }; o.pal += pal; o.dias++; if (pl.real) o.real += pal; else o.calc += pal; }
       // separação (separador, atacado, FIFO e pesos): os pallets da loja são divididos pelos itens que cada um lançou (15/12; antes era em partes iguais e sem o FIFO)
-      const cred = {}; ['sep', 'atac', 'fifo', 'pesos'].forEach(k => { const c = lerCelula(r[k]); c.nomes.forEach(n => { cred[n] = (cred[n] || 0) + (c.creditos[n] || 0); }); });
+      const fn = PTS.funcao !== 0, cred = {}; (fn ? ['sep', 'atac', 'fifo', 'pesos'] : ['sep', 'atac', 'pesos']).forEach(k => { const c = lerCelula(r[k]); c.nomes.forEach(n => { cred[n] = (cred[n] || 0) + (fn ? c.creditos[n] || 0 : 0); }); });
       const todos = Object.keys(cred), seps = todos.filter(ok), fora = todos.filter(n => !ok(n)), totCred = seps.reduce((a, n) => a + cred[n], 0);
       const parte = n => totCred > 0 ? cred[n] / totCred : 1 / seps.length;
       if (pal && seps.length) seps.forEach(n => { const v = pal * parte(n); pes(n).sepPal += v; gD(n, d, PTS.pal * v); pes(n).dg.push({ c: 'sep', d, t: 'Loja ' + l + ': ' + nf(pal, 0) + ' pallet(s) ' + (pl.real ? 'contados' : 'pela amarração') + (seps.length > 1 ? (totCred > 0 ? ' × ' + nf(cred[n], 0) + ' de ' + nf(totCred, 0) + ' itens da loja' : ' ÷ ' + seps.length + ' pessoas') + ' (' + seps.map(x => x + (totCred > 0 ? ' ' + nf(cred[x], 0) : '')).join(', ') + ')' : ''), v }); });
       if (pal && !seps.length) perdidos.push({ d, l, pal, o: 'Separação', m: fora.length ? 'nome(s) fora da lista da equipe: ' + fora.join(', ') : 'nenhum separador lançado na Expedição' });
       else if (pal && fora.length) perdidos.push({ d, l, pal: 0, o: 'Separação', m: 'não contou para ' + fora.join(', ') + ' (fora da lista da equipe); os pallets ficaram com ' + seps.join(', ') });
       // conferência da saída: conferente de unidades e conferente total dividem os pallets da loja (15/12; antes o de unidades ficava sem nada)
-      const cu = lerConf(r.cUni).filter(ok), ct = [...new Set(lerConf(r.cTot).filter(ok).concat(cu))];
+      const cu = PTS.funcao !== 0 ? lerConf(r.cUni).filter(ok) : [], ct = [...new Set(lerConf(r.cTot).filter(ok).concat(cu))];
       ct.forEach(n => { const p = pes(n), qual = cu.indexOf(n) >= 0 && lerConf(r.cTot).indexOf(n) < 0 ? 'u' : 't'; p.confPal += pal / ct.length; gD(n, d, PTS.pal * pal / ct.length); if (pal) p.dg.push({ c: 'conf', d, t: 'Loja ' + l + ': conferiu ' + (qual === 'u' ? 'as unidades' : 'a saída') + ' de ' + nf(pal, 0) + ' pallet(s)' + (ct.length > 1 ? ' ÷ ' + ct.length + ' conferentes' : ''), v: pal / ct.length }); p.conf.add(d + '|' + l + '|t'); p.dias[d] = 1; });
       const cp = lerConf(r.cPeso).filter(ok), lotes = n_(r.lotes) || lerCelula(r.pesos).total, aut = n_((pt.aut || {})[l]);
       cp.forEach(n => { const p = pes(n); if (lotes) { p.confLotes += lotes / cp.length; gD(n, d, (PTS.lote !== undefined ? PTS.lote : 1) * lotes / cp.length); p.dg.push({ c: 'lotes', d, t: 'Loja ' + l + ': conferiu ' + nf(lotes, 0) + ' lote(s) de peso' + (cp.length > 1 ? ' ÷ ' + cp.length + ' conferentes' : ''), v: lotes / cp.length }); } p.conf.add(d + '|' + l + '|p'); p.dias[d] = 1; if (aut && PTS.aut) { p.dAut += PTS.aut * aut; p.det.push({ d, t: 'Loja ' + l + ': ' + aut + ' lote(s) de peso autorizado(s) fora da média na Pesagem (−' + nf(PTS.aut, 1) + ' cada)', v: PTS.aut * aut }); } });
@@ -95,7 +95,7 @@ function pontosPeriodo(datas, opt) {
   // divergências dos turnos do período
   const cpE = typeof cpEnvios === 'function' ? cpEnvios() : [], ds = new Set(datas), ruins = {};
   (M.div || []).filter(x => x.turno && ds.has(x.turno) && x.loja).forEach(x => {
-    const st = typeof stDiv === 'function' ? stDiv(x.status) : '', r = expLinha(expDia(x.turno), String(x.loja)), peso = x.tipo === 'Peso', cu = lerConf(r.cUni).filter(ok), conf = peso ? lerConf(r.cPeso).filter(ok) : (cu.length ? cu : lerConf(r.cTot).filter(ok)), qd = peso ? 'p' : cu.length ? 'u' : 't';
+    const st = typeof stDiv === 'function' ? stDiv(x.status) : '', r = expLinha(expDia(x.turno), String(x.loja)), peso = x.tipo === 'Peso', cu = PTS.funcao !== 0 ? lerConf(r.cUni).filter(ok) : [], conf = peso ? lerConf(r.cPeso).filter(ok) : (cu.length ? cu : lerConf(r.cTot).filter(ok)), qd = peso ? 'p' : cu.length ? 'u' : 't';
     const c0 = st === 'proc' && peso ? calcDiv(x, cpE) : null;
     if (c0 && c0.tol && c0.tol.ok) return;   // peso dentro da tolerância (até 5 kg): não tira ponto de ninguém, mesmo aceita (decisão do Thiago, 09/12)
     if (st === 'proc') {

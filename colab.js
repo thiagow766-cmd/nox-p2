@@ -38,8 +38,27 @@ TELAS.pontuacao = function () {
     '</tbody></table></div><div class="bd"><div class="bar" style="margin:0"><button class="bt" id="ptPadrao">Voltar tudo ao padrão</button><span class="hint">Valor com contorno = diferente do padrão. Cada mudança fica registrada abaixo.</span></div></div></div>';
   h += '<div class="card" style="margin-top:16px"><div class="hd"><h3>Mudanças</h3></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Quando</th><th>Quem</th><th>Regra</th><th class="n">De</th><th class="n">Para</th></tr></thead><tbody>' +
     (H.length ? H.map(x => '<tr><td>' + esc(new Date(x.em).toLocaleString('pt-BR')) + '</td><td>' + esc(x.por) + '</td><td>' + esc(x.regra) + '</td><td class="n">' + esc(String(x.de)) + '</td><td class="n"><b>' + esc(String(x.para)) + '</b></td></tr>').join('') : '<tr><td colspan="5" class="hint">Nenhuma mudança ainda: valem os padrões.</td></tr>') + '</tbody></table></div></div>';
+  h += ptsFuncaoCard();
   $('v-pontuacao').innerHTML = h;
 };
+/* Regras por função (15/12/2026) ficam separadas, para controle: dá para ver a diferença por pessoa e voltar ao jeito antigo. */
+function ptsFuncaoCard() {
+  const on = PTS.funcao !== 0, per = typeof periodosExp === 'function' ? periodosExp().find(p => p.id[0] === 'm') : null;
+  let cmp = '';
+  if (per && per.datas.length) { M.pontosCfg = M.pontosCfg || {}; const tem = 'funcao' in M.pontosCfg, f0 = M.pontosCfg.funcao; let A, B;   // pontosPeriodo relê M.pontosCfg: troca ali só durante a conta
+    try { M.pontosCfg.funcao = 1; A = pontosPeriodo(per.datas); M.pontosCfg.funcao = 0; B = pontosPeriodo(per.datas); } finally { if (tem) M.pontosCfg.funcao = f0; else delete M.pontosCfg.funcao; ptsAplicar(); }
+    const nomes = [...new Set(A.L.map(p => p.nome).concat(B.L.map(p => p.nome)))], pa = n => (A.L.find(p => p.nome === n) || {}).pontos || 0, pb = n => (B.L.find(p => p.nome === n) || {}).pontos || 0;
+    const L = nomes.map(n => ({ n, a: pa(n), b: pb(n) })).filter(x => Math.abs(x.a - x.b) >= 0.05).sort((x, y) => Math.abs(y.a - y.b) - Math.abs(x.a - x.b));
+    cmp = '<div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Colaborador (' + esc(per.nome.trim()) + ')</th><th class="n">Regra antiga</th><th class="n">Regra por função</th><th class="n">Diferença</th></tr></thead><tbody>' +
+      (L.length ? L.map(x => '<tr><td><b>' + esc(x.n) + '</b></td><td class="n">' + nf(x.b, 1) + '</td><td class="n">' + nf(x.a, 1) + '</td><td class="n"><span class="st ' + (x.a > x.b ? 'ok' : 'bad') + '">' + (x.a > x.b ? '+' : '−') + nf(Math.abs(x.a - x.b), 1) + '</span></td></tr>').join('') : '<tr><td colspan="4" class="hint">Ninguém muda de pontos neste mês.</td></tr>') + '</tbody></table></div>'; }
+  return '<div class="card" style="margin-top:16px" id="ptFuncao"><div class="hd"><h3>Regras por função (desde 15/12/2026)</h3><span class="sub">separadas para controle</span></div><div class="bd">' +
+    '<ul class="hint" style="margin:0 0 10px 18px"><li><b>FIFO</b> entra na separação e ganha pallets.</li><li>Os pallets da loja são divididos <b>pelos itens</b> que cada um lançou (separador, atacado, FIFO e pesos), não mais em partes iguais.</li><li>O <b>conferente de unidades</b> divide com o conferente total os pallets conferidos, e as divergências que não são de peso descontam dele (se não houver, do conferente total).</li></ul>' +
+    '<label class="bar" style="margin:0;gap:8px"><input type="checkbox" id="ptFn"' + (on ? ' checked' : '') + '> <b>' + (on ? 'Ligadas' : 'Desligadas — os pontos contam como até 14/12') + '</b></label></div>' + cmp + '</div>';
+}
+document.addEventListener('change', e => { if (e.target.id !== 'ptFn') return; const v = e.target.checked ? 1 : 0, de = PTS.funcao !== 0 ? 1 : 0; if (v === de) return;
+  M.pontosCfg = M.pontosCfg || {}; if (v === 1) delete M.pontosCfg.funcao; else M.pontosCfg.funcao = 0;
+  M.pontosCfgHist = (M.pontosCfgHist || []).concat({ em: new Date().toISOString(), por: quemAgora(), regra: 'Regras por função (15/12)', de: de ? 'ligadas' : 'desligadas', para: v ? 'ligadas' : 'desligadas' }).slice(-200);
+  if (typeof segLog === 'function') segLog('pontuação: regras por função ' + (v ? 'ligadas' : 'desligadas')); ptsAplicar(); salvar(); desenhar(); aviso('Regras por função ' + (v ? 'ligadas.' : 'desligadas: os pontos voltam a contar como até 14/12.')); });
 function ptsMudar(k, v) {
   const r = PTS_REGRAS.find(x => x[0] === k), de = ptsValor(k); if (v === de) return;
   M.pontosCfg = M.pontosCfg || {}; if (v === ptsPadrao(k)) delete M.pontosCfg[k]; else M.pontosCfg[k] = v;
