@@ -267,6 +267,26 @@
     try { const R = pontosPeriodo(D), k = R.L.find(p => p.nome === 'KELVIN') || {}; return { ok: perto(k.constancia, 100) && !k.meta, det: 'KELVIN constância ' + k.constancia + '% · meta ' + (k.meta || 0) + ' (antes de 15/12 não conta)' }; }
     finally { D.forEach(d => { delete expM().dias[d]; }); }
   });
+  await caso('Google Drive: todas as planilhas que vão para o Drive são geradas sem erro (inclusive Caixas por loja)', async () => {
+    if (typeof precisaBibliotecas === 'function') await precisaBibliotecas();
+    const h0 = M.hist, cp0 = M.cp; M.hist = [{ turno: '07/12/2026', ped: { a: { porLoja: { '3': 10 } } } }]; M.cp = M.cp && M.cp.length ? M.cp : [];
+    try { const L = itensDrive(), res = L.map(x => { try { const b = x.gerar(); return x.chave + ' ok (' + (b.byteLength || b.length) + ' bytes)'; } catch (e) { return x.chave + ' ERRO ' + e.message; } });
+      const wb = XLSX.read(planilhaCp(), { type: 'array' });
+      return { ok: !res.some(r => / ERRO /.test(r)) && wb.SheetNames.indexOf('Caixas por loja') >= 0, det: res.join(' · ') + ' · abas do Controle de pedidos: ' + wb.SheetNames.join(', ') }; }
+    finally { M.hist = h0; M.cp = cp0; }
+  });
+  await caso('Backup: se o app abrir sem o turno, o vigia acha a cópia e não grava por cima', async () => {
+    S = diaNovo(); S.turno = '2026-12-14'; S.turnoFixo = true;
+    importarRecs([{ pre: '990001', orig: '5', dest: '3', cod: '7702', gtin: '7702', prod: 'PATINHO TESTE KG', qPed: 100 }, { pre: '990001', orig: '5', dest: '4', cod: '7703', gtin: '7703', prod: 'ACEM TESTE KG', qPed: 50 }]); _cache = null;
+    bkVigiaOk = true; await bkCopiaDia(); const nCheio = bkPesoTurno();
+    S = diaNovo(); S.criado = 0;   // como o app abre quando o turno sumiu
+    const c = await bkTurnoPerdido();
+    bkVigiaOk = false; const r0 = await bkCopiaDia();   // esperando a resposta: não grava
+    bkVigiaOk = true; await bkCopiaDia();             // gravou o turno vazio: a cópia cheia tem de continuar guardada
+    const L = await bkListar(), guardada = L.find(x => x.tipo === 'antes' && x.n === nCheio);
+    S = diaNovo(); const c2 = await bkTurnoPerdido();   // Novo dia de verdade (criado agora, outro turno): não oferece
+    return { ok: !!c && c.n === nCheio && r0 === null && !!guardada && (!c2 || c2.turno === S.turno), det: 'cópia achada: ' + (c ? c.n + ' registros do turno ' + c.turno : 'nenhuma') + ' · cópia cheia guardada: ' + !!guardada + ' · depois de Novo dia: ' + (c2 ? 'ofereceu' : 'não ofereceu') };
+  });
   await caso('Copiar código: só a coluna Cód./GTIN copia (não o total nem outras colunas)', () => {
     const box = document.createElement('div'); box.innerHTML = '<table><thead><tr><th>Cód.</th><th>Produto</th><th>GTIN</th></tr></thead><tbody><tr><td>7702</td><td>PATINHO</td><td>789</td></tr><tr class="tot"><td>TOTAL</td><td></td><td></td></tr></tbody></table>';
     const td = box.querySelectorAll('td');

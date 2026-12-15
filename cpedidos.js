@@ -176,7 +176,9 @@ $('v-cpedidos').addEventListener('click', async e => {
 function planilhaCp() {
   const wb = XLSX.utils.book_new(), A = cpAnalises(M.cp || []);
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([CP_CAB].concat(M.cp || [])), 'Pedido x Enviado');
-  CP_ABAS.slice(1).forEach(ab => { const x = A.R[ab[0]], v = [[x.titulo], [x.nota], []]; x.blocos.forEach(b => { if (b.titulo) v.push([b.titulo]); v.push(b.cab); b.linhas.forEach(l => v.push(l)); v.push([]); }); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(v), ab[1].slice(0, 31)); });
+  CP_ABAS.slice(1).forEach(ab => { const x = A && A.R[ab[0]]; if (!x) return; const v = [[x.titulo], [x.nota], []]; x.blocos.forEach(b => { if (b.titulo) v.push([b.titulo]); v.push(b.cab); b.linhas.forEach(l => v.push(l)); v.push([]); }); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(v), ab[1].slice(0, 31)); });
+  // aba "Caixas por loja" (não vem de cpAnalises: é a média do Histórico de dias)
+  const P = prevCaixas(); if (P.lojas.length) XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['Caixas por loja — média por dia da semana (últimas 8 semanas do Histórico de dias)'], [], ['Loja'].concat(P.dias.map(w => DIAS_SEM[w] + ' (' + P.nT[w] + ' turnos)'))].concat(P.lojas.map(l => { const m = P.media(l); return ['Loja ' + l].concat(P.dias.map(w => m[w] == null ? '' : m[w])); }))), 'Caixas por loja');
   return XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
 }
 $('v-cpedidos').addEventListener('change', async e => {

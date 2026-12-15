@@ -43,7 +43,7 @@ let M = null;   // cadastros que ficam: memória de produtos, banco de tara, pal
 /** Data do turno pela hora daqui (não UTC): antes das 6 h ainda é o turno da noite anterior. */
 function turnoHoje() { const d = new Date(); if (d.getHours() < 6) d.setDate(d.getDate() - 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 const RESP_PADRAO = 'Thiago Wesle';   // responsável da expedição em todas as folhas e relatórios
-function diaNovo() { return { turno: turnoHoje(), turnoFixo: false, resp: (S && S.resp) || RESP_PADRAO, recs: [], dec: {}, peso: {}, emp: {}, fs: {}, mcTs: '' }; }
+function diaNovo() { return { turno: turnoHoje(), criado: Date.now(), turnoFixo: false, resp: (S && S.resp) || RESP_PADRAO, recs: [], dec: {}, peso: {}, emp: {}, fs: {}, mcTs: '' }; }
 function cadNovo() {
   const banco = {};
   (window.SEMENTE_TARA || []).forEach(r => { const c = cod_(r[0]); (banco[c] = banco[c] || []).push({ prod: r[1], forn: r[2], cx: r[3] === null ? '' : r[3], pcs: r[4] === null ? '' : r[4], te: r[5] === null ? '' : r[5], data: r[6], lay: '', alt: '', kgcx: '' }); });
@@ -57,8 +57,10 @@ function idbDados() {
     r.onsuccess = () => ok(r.result); r.onerror = () => falha(r.error); r.onblocked = () => falha(new Error('IndexedDB bloqueado')); });
 }
 let _db = null;
+/** Transação de escrita com durability 'strict': o navegador só confirma depois de gravar no disco (sem isso, se o PC desligar de repente, o que estava só na memória do Windows se perde). */
+function idbTxForte(db, loja) { try { return db.transaction(loja, 'readwrite', { durability: 'strict' }); } catch (e) { return db.transaction(loja, 'readwrite'); } }
 async function idbLer(chaves) { const db = _db || (_db = await idbDados()); return new Promise((ok, falha) => { const tx = db.transaction('kv', 'readonly'), st = tx.objectStore('kv'), out = {}; chaves.forEach(k => { const q = st.get(k); q.onsuccess = () => { out[k] = q.result; }; }); tx.oncomplete = () => ok(out); tx.onerror = () => falha(tx.error); }); }
-async function idbGravar(pares) { const db = _db || (_db = await idbDados()); return new Promise((ok, falha) => { const tx = db.transaction('kv', 'readwrite'), st = tx.objectStore('kv'); Object.keys(pares).forEach(k => st.put(pares[k], k)); tx.oncomplete = () => ok(); tx.onerror = () => falha(tx.error); tx.onabort = () => falha(tx.error || new Error('gravação cancelada')); }); }
+async function idbGravar(pares) { const db = _db || (_db = await idbDados()); return new Promise((ok, falha) => { const tx = idbTxForte(db, 'kv'), st = tx.objectStore('kv'); Object.keys(pares).forEach(k => st.put(pares[k], k)); tx.oncomplete = () => ok(); tx.onerror = () => falha(tx.error); tx.onabort = () => falha(tx.error || new Error('gravação cancelada')); }); }
 /** Carrega o turno (S) e os cadastros (M). Na primeira vez traz os dados que estavam no localStorage para o IndexedDB. */
 async function carregar() {
   let dia = null, cad = null, veioDoLs = false;
@@ -67,7 +69,7 @@ async function carregar() {
   catch (e) { if (typeof SEG !== 'undefined' && SEG.on) throw e; console.warn('IndexedDB indisponível, usando localStorage:', e); ARMAZ = 'ls'; }
   if (!dia && !cad && !(typeof SEG !== 'undefined' && SEG.on)) { try { dia = JSON.parse(localStorage.getItem(KEY_DIA)); } catch (e) { dia = null; } try { cad = JSON.parse(localStorage.getItem(KEY_CAD)); } catch (e) { cad = null; } veioDoLs = !!(dia || cad); }
   S = dia; M = cad;
-  if (!S || !Array.isArray(S.recs)) S = diaNovo();
+  if (!S || !Array.isArray(S.recs)) { S = diaNovo(); S.criado = 0; }   // criado 0 = o app abriu sem turno (não foi um Novo dia): o vigia do backup confere se algo sumiu
   if (!M || !M.banco) M = cadNovo();
   ['peso', 'emp', 'fs', 'dec'].forEach(k => { if (!S[k]) S[k] = {}; });
   if (ARMAZ === 'idb' && veioDoLs) {   // migração: grava no IndexedDB e só então libera o localStorage

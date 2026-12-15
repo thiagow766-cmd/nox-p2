@@ -5,7 +5,7 @@
       reescrito a cada 10 min. Protege mesmo se os dados do navegador forem apagados.
    Funciona sem internet e sem instalar nada. */
 'use strict';
-const BK_DB = 'noxp2-backup' + NS_, BK_INT = 10 * 60 * 1000, BK_DIAS = 30, BK_ANTES = 15;
+const BK_DB = 'noxp2-backup' + NS_, BK_INT = 3 * 60 * 1000, BK_DIAS = 30, BK_ANTES = 15;
 let _bkUlt = 0, _bkT = null, bkEstado = { pasta: null, perm: '', ultArq: '', ultCopia: '', erro: '' };
 
 function bkDb() {
@@ -16,7 +16,7 @@ function bkDb() {
     r.onsuccess = () => ok(r.result); r.onerror = () => falha(r.error);
   });
 }
-async function bkTx(loja, modo, fn) { const db = await bkDb(); return new Promise((ok, falha) => { const tx = db.transaction(loja, modo), st = tx.objectStore(loja); let res; const q = fn(st); if (q) q.onsuccess = () => { res = q.result; }; tx.oncomplete = () => { db.close(); ok(res); }; tx.onerror = () => { db.close(); falha(tx.error); }; }); }
+async function bkTx(loja, modo, fn) { const db = await bkDb(); return new Promise((ok, falha) => { const tx = modo === 'readwrite' && typeof idbTxForte === 'function' ? idbTxForte(db, loja) : db.transaction(loja, modo), st = tx.objectStore(loja); let res; const q = fn(st); if (q) q.onsuccess = () => { res = q.result; }; tx.oncomplete = () => { db.close(); ok(res); }; tx.onerror = () => { db.close(); falha(tx.error); }; }); }
 const bkCfgGet = k => bkTx('cfg', 'readonly', st => st.get(k));
 const bkCfgSet = (k, v) => bkTx('cfg', 'readwrite', st => (v === undefined ? st.delete(k) : st.put(v, k)));
 const bkHoje = () => isoHoje();
@@ -33,9 +33,15 @@ async function bkCifrarCopias() {
 }
 
 /** Cópia do dia (sobrescreve a de hoje) e limpeza das antigas. */
+/** Tamanho do turno (para comparar cópias sem abrir o conteúdo, que pode estar criptografado). */
+function bkPesoTurno(d) { d = d || S || {}; return (d.recs || []).length + Object.keys(d.peso || {}).length + Object.keys(d.emp || {}).length + Object.keys(d.dec || {}).length; }
 async function bkCopiaDia() {
-  const txt = await bkConteudoA(), id = 'dia-' + bkHoje();
-  await bkTx('copias', 'readwrite', st => st.put({ id, tipo: 'dia', em: new Date().toISOString(), motivo: 'Cópia automática do dia', tam: txt.length, txt }));
+  if (!bkVigiaOk) return null;   // ao abrir, só grava depois de conferir se o turno não sumiu
+  const txt = await bkConteudoA(), id = 'dia-' + bkHoje(), n = bkPesoTurno(), turno = S.turno;
+  // nunca troca uma cópia com o turno cheio por uma com o turno menor: a antiga vira uma cópia "antes de…"
+  const ant = await bkTx('copias', 'readonly', st => st.get(id));
+  if (ant && ant.n > 0 && ((ant.turno && ant.turno !== turno) || n < ant.n * 0.6)) await bkTx('copias', 'readwrite', st => st.put(Object.assign({}, ant, { id: 'antes-' + Date.parse(ant.em), tipo: 'antes', motivo: 'Cópia guardada: o turno ' + (ant.turno ? br(ant.turno) + ' ' : '') + 'tinha mais dados (' + ant.n + ' registros)' })));
+  await bkTx('copias', 'readwrite', st => st.put({ id, tipo: 'dia', em: new Date().toISOString(), motivo: 'Cópia automática do dia', tam: txt.length, txt, n, turno }));
   bkEstado.ultCopia = new Date().toISOString();
   const todas = await bkListar();
   const dias = todas.filter(c => c.tipo === 'dia'), antes = todas.filter(c => c.tipo === 'antes');
@@ -45,13 +51,13 @@ async function bkCopiaDia() {
 }
 /** Cópia antes de uma mudança grande. Chamar ANTES de mexer em S/M. */
 async function copiaAntes(motivo) {
-  try { salvarJa(); const txt = await bkConteudoA(); await bkTx('copias', 'readwrite', st => st.put({ id: 'antes-' + Date.now(), tipo: 'antes', em: new Date().toISOString(), motivo: 'Antes de: ' + motivo, tam: txt.length, txt })); }
+  try { salvarJa(); const txt = await bkConteudoA(); await bkTx('copias', 'readwrite', st => st.put({ id: 'antes-' + Date.now(), tipo: 'antes', em: new Date().toISOString(), motivo: 'Antes de: ' + motivo, tam: txt.length, txt, n: bkPesoTurno(), turno: S.turno })); }
   catch (e) { console.warn('Cópia antes de ' + motivo + ' falhou:', e); }
 }
 /** Lista sem o conteúdo (mais recente primeiro). */
 async function bkListar() {
   const L = (await bkTx('copias', 'readonly', st => st.getAll())) || [];
-  return L.map(c => ({ id: c.id, tipo: c.tipo, em: c.em, motivo: c.motivo, tam: c.tam })).sort((a, b) => (a.em < b.em ? 1 : -1));
+  return L.map(c => ({ id: c.id, tipo: c.tipo, em: c.em, motivo: c.motivo, tam: c.tam, n: c.n, turno: c.turno })).sort((a, b) => (a.em < b.em ? 1 : -1));
 }
 const bkPegar = id => bkTx('copias', 'readonly', st => st.get(id));
 
@@ -100,6 +106,8 @@ function bkAgendar() {
 async function bkAgora() {
   if (window.NOX_NS) return;   // página de testes: sem backup automático
   if (!S || !M) { _bkUlt = 0; bkAgendar(); return; }   // dados ainda carregando
+  if (!bkVigiaOk && $('modal').hidden) bkVigiaOk = true;   // fechou a pergunta do vigia sem escolher: a cópia antiga continua guardada (vira “antes de…”)
+  if (!bkVigiaOk) { _bkUlt = Date.now(); return; }   // esperando a resposta: não grava nada por cima
   _bkUlt = Date.now();
   try { await bkCopiaDia(); } catch (e) { bkEstado.erro = e.message; console.warn('Cópia do dia falhou:', e); }
   await bkGravarArquivo(false);
@@ -117,7 +125,7 @@ function bkCartao() {
   else st = '<span class="st ok">Gravando em “' + esc(p.name) + '”</span>' + (bkEstado.ultArq ? ' <span class="hint">último arquivo: ' + bkQuando(bkEstado.ultArq) + '</span>' : '');
   return '<div class="card pad"><h3>Backup automático</h3>' +
     '<p class="hint">O app guarda sozinho uma cópia por dia dentro do navegador (últimos ' + BK_DIAS + ' dias) e uma cópia antes de Novo dia, restaurar ou zerar. ' +
-    'Para proteger também contra limpeza do navegador, escolha uma pasta (ex.: Documentos ou OneDrive): o arquivo <b>NOX-P2_backup_AAAA-MM-DD.json</b> é gravado lá a cada 10 minutos de uso.</p>' +
+    'Para proteger também contra limpeza do navegador, escolha uma pasta (ex.: Documentos ou OneDrive): o arquivo <b>NOX-P2_backup_AAAA-MM-DD.json</b> é gravado lá a cada 3 minutos de uso.</p>' +
     '<div class="bar" style="flex-wrap:wrap">' + st + '</div><div class="bar">' +
     (sup ? '<button class="bt pri" id="bkPasta">' + (p ? 'Trocar pasta' : 'Escolher pasta de backup') + '</button>' : '') +
     (p && bkEstado.perm !== 'granted' ? '<button class="bt pri" id="bkLiberar">Liberar a pasta</button>' : '') +
@@ -156,6 +164,33 @@ document.addEventListener('click', async e => {
   if (t.dataset.bkb) { const c = await bkPegar(t.dataset.bkb); if (c) baixarArquivo('NOX-P2_backup_' + c.em.slice(0, 16).replace(/[:T]/g, '-') + '.json', c.txt); return; }
 });
 
+/* ---------- vigia ao abrir: o turno sumiu? (PC desligou, navegador limpou, banco corrompido) ---------- */
+let bkVigiaOk = false;
+/** Acha a cópia mais nova que tem mais do turno do que o app abriu. Só olha as últimas 36 h. */
+async function bkTurnoPerdido() {
+  const L = await bkListar(), agora = Date.now(), n = bkPesoTurno();
+  const ign = Date.parse((M && M.bkIgnorar) || '') || 0, criado = Number(S && S.criado) || 0;
+  return L.find(c => { const em = Date.parse(c.em);
+    if (!(c.n > 0) || agora - em > 36 * 3600e3 || em <= ign || /^Antes de: (Novo dia|restaurar|recuperar|começar)/.test(c.motivo || '')) return false;
+    if (c.turno !== S.turno && criado > em) return false;   // o turno de agora foi aberto (Novo dia) depois dessa cópia: não sumiu nada
+    return n === 0 || (c.turno === S.turno && n < c.n * 0.6); }) || null;
+}
+async function bkVigia() {
+  if (window.NOX_NS) { bkVigiaOk = true; return; }
+  try { await window.NOX_PRONTO; } catch (e) { /* sem dados: o vigia continua */ }
+  let c = null; try { c = await bkTurnoPerdido(); } catch (e) { console.warn('Vigia do backup:', e); }
+  if (c) { bkVigiaOk = false; bkOferecer(c); return; }
+  bkVigiaOk = true; bkAgendar();
+}
+function bkOferecer(c) {
+  const fim = () => { bkVigiaOk = true; bkAgendar(); };
+  janela('O turno anterior não está no app', '<p>Achei uma cópia de <b>' + bkQuando(c.em) + '</b>' + (c.turno ? ' do turno <b>' + br(c.turno) + '</b>' : '') + ' com <b>' + c.n + ' registros</b> (pedidos, pesagem, conferências). O app abriu com ' + (bkPesoTurno() ? bkPesoTurno() + ' registros' : 'o turno vazio') + '.</p>' +
+    '<p class="hint">Isso acontece quando o PC desliga de repente ou o navegador apaga os dados. Recuperar traz o turno e os cadastros dessa cópia (antes, o app guarda o estado de agora — dá para voltar em Cadastros → Backup).</p>',
+    [['Recuperar o turno', 'pri', async () => { fecharJanela(); let j; try { j = await segAbrirBackup((await bkPegar(c.id)).txt); } catch (er) { if (er.message !== 'cancelado') aviso('Não consegui abrir a cópia: ' + er.message, 'bad'); fim(); return; }
+        await copiaAntes('recuperar o turno de ' + bkQuando(c.em)); S = j.dia; M = j.cad; ['peso', 'emp', 'fs', 'dec'].forEach(k => { if (!S[k]) S[k] = {}; }); mudou(); salvarJa(); desenhar(); aviso('Turno recuperado da cópia de ' + bkQuando(c.em) + '.'); fim(); }],
+     ['Começar sem recuperar', '', () => { fecharJanela(); M.bkIgnorar = c.em; salvar(); copiaAntes('começar sem recuperar (a cópia de ' + bkQuando(c.em) + ' continua na lista)').then(fim); }]]);
+}
+
 /* ---------- ligar no app ---------- */
 (function () {
   // Cada salvamento agenda o backup.
@@ -171,5 +206,5 @@ document.addEventListener('click', async e => {
   }).catch(() => {});
   // Ao fechar ou trocar de janela, tenta gravar o que faltou.
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && Date.now() - _bkUlt > 60 * 1000) bkAgora(); });
-  bkAgendar();
+  bkVigia();
 })();

@@ -95,13 +95,17 @@ async function sincronizarDrive(motivo) {
   drv.enviando = true; drv.erro = ''; drv.pastaOk = false; atualizarDriveUI();
   const D = driveM(); let n = 0;
   try {
-    for (const x of pendentesDrive()) { await enviarArquivo(x.chave, x.nome, new Blob([x.gerar()], { type: XLSX_MIME }), XLSX_MIME, x.plan); D.hash[x.chave] = x.impr; n++; }
-    if (Date.now() - drv.ultBackup > 30 * 60 * 1000 || motivo === 'manual') {
+    // cada planilha por conta própria: se uma falhar, as outras e o backup do turno vão mesmo assim
+    const falhas = [];
+    for (const x of pendentesDrive()) { try { await enviarArquivo(x.chave, x.nome, new Blob([x.gerar()], { type: XLSX_MIME }), XLSX_MIME, x.plan); D.hash[x.chave] = x.impr; n++; }
+      catch (e) { if (e.expirou) throw e; console.error(e); falhas.push(x.nome.replace(/^NOX P2 — /, '') + ': ' + e.message); } }
+    if ((Date.now() - drv.ultBackup > 15 * 60 * 1000 || motivo === 'manual') && !(typeof bkVigiaOk !== 'undefined' && !bkVigiaOk)) {
       const semDrive = Object.assign({}, M); delete semDrive.drive;
       await enviarArquivo('backup-' + isoHoje(), 'NOX-P2_backup_' + isoHoje() + '.json', new Blob([typeof segEnvelope === 'function' ? await segEnvelope(S, semDrive) : JSON.stringify({ app: 'NOX P2', versao: 1, em: new Date().toISOString(), dia: S, cad: semDrive })], { type: 'application/json' }), 'application/json', false);
       drv.ultBackup = Date.now(); n++;
     }
     D.ultimo = new Date().toISOString(); D.ligado = true;
+    if (falhas.length) { const e = new Error('não enviei ' + falhas.join(' · ') + (n ? ' (os outros ' + n + ' foram)' : '')); salvar(); throw e; }
     salvar(); if (motivo === 'manual') aviso(n ? n + ' arquivo(s) enviados ao Google Drive.' : 'Google Drive já estava em dia.');
     return true;
   } catch (e) { console.error(e); drv.erro = e.message; if (motivo === 'manual' || !e.expirou) aviso('Google Drive: ' + e.message + (e.expirou ? '. Clique em “Enviar ao Drive”.' : ''), 'bad'); return false; }
