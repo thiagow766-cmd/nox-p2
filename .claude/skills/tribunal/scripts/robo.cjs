@@ -145,6 +145,8 @@ async function abrir(opts) {
   page.on('dialog', d => { reg.dialogos.push(d.type() + ': ' + d.message().slice(0, 200)); d.dismiss().catch(() => {}); });
   let arquivosPendentes = null;
   page.on('filechooser', async fc => { reg.arquivos.push('abriu a escolha de arquivo' + (arquivosPendentes ? ' → ' + arquivosPendentes.map(f => path.basename(f)).join(', ') : ' (nenhum arquivo preparado)')); try { await fc.setFiles(arquivosPendentes || []); } catch (e) { /* janela já fechou */ } arquivosPendentes = null; });
+  // o mouse de quem usa só o teclado fica parado de lado (ver pararMouse)
+  await page.mouse.move((Number(opts.largura) || 1536) - 2, (Number(opts.altura) || 864) - 2).catch(() => {});
   const ses = { browser, ctx, page, srv, base, reg, saida: null, setArquivos: l => { arquivosPendentes = l; } };
   page.on('download', async d => { const n = d.suggestedFilename(); reg.downloads.push(n); if (ses.saida) { try { await d.saveAs(path.join(ses.saida, 'downloads', n)); } catch (e) { /* sem disco */ } } });
   return ses;
@@ -259,6 +261,12 @@ const agoraId = () => new Date().toISOString().replace(/[-:]/g, '').replace(/\..
 const slug = s => semAcento(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'cenario';
 function pastaEvid(nome) { const raizMem = path.join(RAIZ || process.cwd(), '.tribunal', 'evidencias'); return path.join(raizMem, agoraId() + '-' + slug(nome)); }
 
+/** O mouse de quem usa só o teclado fica parado de lado: no canto de baixo à direita, fora do menu e dos avisos.
+    Sem isso o Chromium deixa o mouse em (0,0), em cima do menu, e o :hover abre o menu "só ícones" como se fosse o teclado. */
+async function pararMouse(ses) {
+  const vp = ses.page.viewportSize() || { width: 1536, height: 864 };
+  await ses.page.mouse.move(vp.width - 2, vp.height - 2, { steps: 2 }).catch(() => {});
+}
 async function rodarCenario(arquivo) {
   const C = lerJson(arquivo), saida = path.resolve(OPT.saida || pastaEvid(C.nome || path.basename(arquivo, '.json')));
   fs.mkdirSync(path.join(saida, 'fotos'), { recursive: true });
@@ -268,6 +276,7 @@ async function rodarCenario(arquivo) {
   try {
     await page.goto(ses.base + 'index.html', { waitUntil: 'domcontentloaded' });
     await esperarApp(ses, C.bibliotecas !== false);
+    await pararMouse(ses);   // depois de abrir a página: na página nova o Chromium volta a pôr o mouse em (0,0)
     preparo = await preparar(ses, C.prep, path.dirname(path.resolve(arquivo)));
     if (C.tela) { await page.evaluate(h => { location.hash = h; }, C.tela); await page.waitForTimeout(500); }
     if (C.focoInicial === 'pagina' || C.focoInicial === undefined) await page.evaluate(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); });
@@ -289,9 +298,9 @@ async function rodarCenario(arquivo) {
         else if (p.focar) { r.acao = 'focar ' + p.focar + ' (ATALHO DO ROBÔ: não é tecla)'; r.atalhoRobo = true; await page.focus(p.focar); }
         else if (p.clicar) { r.acao = 'CLIQUE DE MOUSE em ' + p.clicar; r.mouse = true; await page.click(p.clicar); await page.waitForTimeout(150); }
         else if (p.arquivos) { r.acao = 'preparar arquivo(s) para a próxima escolha de arquivo: ' + p.arquivos.map(f => path.basename(f)).join(', '); r.preparo = true; ses.setArquivos(p.arquivos.map(f => path.resolve(path.dirname(path.resolve(arquivo)), f))); }
-        else if (p.recarregar) { r.acao = 'recarregar a página (F5)'; await page.reload({ waitUntil: 'domcontentloaded' }); await esperarApp(ses, false); nAv = 0; }
+        else if (p.recarregar) { r.acao = 'recarregar a página (F5)'; await page.reload({ waitUntil: 'domcontentloaded' }); await esperarApp(ses, false); await pararMouse(ses); nAv = 0; }
         else if (p.offline !== undefined) { r.acao = p.offline ? 'internet CAIU' : 'internet VOLTOU'; await ses.ctx.setOffline(!!p.offline); await page.waitForTimeout(300); }
-        else if (p.largura) { r.acao = 'janela com ' + p.largura + ' px de largura'; await page.setViewportSize({ width: Number(p.largura), height: Number(p.altura) || page.viewportSize().height }); await page.waitForTimeout(300); }
+        else if (p.largura) { r.acao = 'janela com ' + p.largura + ' px de largura'; await page.setViewportSize({ width: Number(p.largura), height: Number(p.altura) || page.viewportSize().height }); await pararMouse(ses); await page.waitForTimeout(300); }
         else if (p.js) { r.acao = 'preparo por código: ' + (p.nome || p.js.slice(0, 60)); r.preparo = true; await page.evaluate(p.js); await page.waitForTimeout(200); }
         else if (p.salvarEstado) { r.acao = 'salvar o estado em ' + p.salvarEstado; const t = await page.evaluate(() => JSON.stringify({ S, M })); fs.writeFileSync(path.join(saida, p.salvarEstado.replace(/[^\w.-]/g, '_') + '.json'), t); }
         else if (p.mostrar) { r.acao = 'mostrar ' + p.mostrar.slice(0, 70); let v; try { v = await page.evaluate(p.mostrar); } catch (e) { v = 'erro: ' + e.message; } r.mostrado = (typeof v === 'string' ? v : JSON.stringify(v)).slice(0, 600); }

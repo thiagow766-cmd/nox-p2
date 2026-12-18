@@ -1,0 +1,134 @@
+{
+  "nome": "Triagem: data do Turno digitada pela metade não vale ao sair do campo (Ctrl+K, Tab) nem com F5",
+  "objetivo": "Furo achado pelo Diabo na correção do F-032: digitar só 121 (o campo mostra 12/01) e sair do campo com Ctrl+K regravava o dia 01/12 já fechado e apagava a memória dele. Agora sair do campo no meio volta à data que estava, com aviso; só o Enter (ou o calendário) troca a data.",
+  "tela": "#triagem",
+  "prep": [
+    "amostra",
+    {
+      "nome": "dia 01/12 fechado",
+      "js": "const E = expM(); E.dias['2026-12-01'] = { L: { '5': { sep: 'JOAO', pesos: 'MARIA', kg: 812.5, lotes: 3, arqs: ['Memoria do app 01/12/2026'], nota: 'x' }, '7': { sep: 'PEDRO', kg: 640.2, lotes: 2 } }, auto: { '5': { sep: 'JOAO', atac: '', pesos: 'MARIA', cUni: '', cTot: '', kg: 812.5 }, '7': { sep: 'PEDRO', atac: '', pesos: '', cUni: '', cTot: '', kg: 640.2 } } }; M.memHist = M.memHist || {}; M.memHist['2026-12-01'] = { em: '2026-12-02T05:00:00.000Z', lojas: [{ loja: '5', itens: [{ prod: 'PICANHA', liq: 812.5 }] }] }; mudou(); salvarJa();"
+    }
+  ],
+  "bibliotecas": false,
+  "passos": [
+    {
+      "mostrar": "'antes: turno ' + S.turno + ' · dias: ' + JSON.stringify(Object.keys(M.exp.dias)) + ' · loja 5 de 01/12: ' + JSON.stringify(M.exp.dias['2026-12-01'].L['5'])"
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#turno"
+        }
+      },
+      "max": 60
+    },
+    {
+      "digitar": "121",
+      "atraso": 300
+    },
+    {
+      "mostrar": "'campo: ' + document.getElementById('turno').value + ' · S.turno: ' + S.turno"
+    },
+    {
+      "conferir": {
+        "js": "S.turno === '2026-12-18'"
+      }
+    },
+    {
+      "anotar": "Ataque 1: F5 com a data pela metade no campo."
+    },
+    {
+      "recarregar": true
+    },
+    {
+      "esperar": 1000
+    },
+    {
+      "conferir": {
+        "js": "S.turno === '2026-12-18' && M.exp.dias['2026-12-01'].L['5'].sep === 'JOAO' && !!M.memHist['2026-12-01']"
+      }
+    },
+    {
+      "anotar": "Ataque 2: digita a data pela metade e, no meio, aperta Ctrl+K (procurar algo) e Esc (voltar). Ninguém apertou Enter."
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#turno"
+        }
+      },
+      "max": 60
+    },
+    {
+      "digitar": "121",
+      "atraso": 300
+    },
+    {
+      "tecla": "Control+k",
+      "conferir": {
+        "foco": {
+          "seletor": "#qkIn"
+        },
+        "aviso": {
+          "contem": "só muda com Enter"
+        }
+      }
+    },
+    {
+      "tecla": "Escape",
+      "pausa": 300,
+      "conferir": {
+        "foco": {
+          "seletor": "#turno"
+        }
+      }
+    },
+    {
+      "esperar": 1500
+    },
+    {
+      "mostrar": "'depois: turno ' + S.turno + ' · tela: ' + document.getElementById('sub').textContent.slice(0, 60) + ' · loja 5 de 01/12: ' + JSON.stringify(M.exp.dias['2026-12-01'] && M.exp.dias['2026-12-01'].L['5']) + ' · lojas em 01/12: ' + Object.keys((M.exp.dias['2026-12-01'] || {}).L || {}).length + ' · memória de 01/12: ' + !!M.memHist['2026-12-01']"
+    },
+    {
+      "conferir": {
+        "js": "S.turno === '2026-12-18' && document.getElementById('turno').value === '2026-12-18'"
+      },
+      "fotoDepois": "turno-depois-do-ctrlk"
+    },
+    {
+      "conferir": {
+        "js": "!!M.exp.dias['2026-12-01'].L['5'] && M.exp.dias['2026-12-01'].L['5'].sep === 'JOAO' && M.exp.dias['2026-12-01'].L['5'].kg === 812.5 && !!M.memHist['2026-12-01']",
+        "semErros": true
+      }
+    },
+    {
+      "anotar": "Ataque 3: digita a data inteira e sai com Tab, sem Enter: também não vale (só o Enter confirma). São 2 Tab: o 1º para no botão do calendário, que fica dentro do campo."
+    },
+    {
+      "conferir": {
+        "foco": {
+          "seletor": "#turno"
+        }
+      }
+    },
+    {
+      "js": "(() => { const t = document.getElementById('toast'); t.hidden = true; t.textContent = ''; })()",
+      "nome": "preparo: apaga o aviso anterior (o robô não registra o mesmo aviso duas vezes seguidas)"
+    },
+    {
+      "digitar": "12012026",
+      "atraso": 200
+    },
+    {
+      "tecla": "Tab",
+      "pausa": 400,
+      "conferir": {
+        "js": "S.turno === '2026-12-18' && M.exp.dias['2026-12-01'].L['5'].sep === 'JOAO' && !!M.memHist['2026-12-01'] && !document.getElementById('toast').hidden && document.getElementById('toast').textContent.indexOf('só muda com Enter') >= 0",
+        "semErros": true
+      },
+      "vezes": 2
+    }
+  ]
+}

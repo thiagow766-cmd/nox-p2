@@ -91,7 +91,8 @@ function divisaoPeso(i) {
 function filtraTri(L) { return L.filter(i => (aba === 'nunca' ? i.nunca : !i.nunca) && (aba === 'nunca' || aba === 'todos' || (aba === 'pend' ? pend(i) : i.tipo === aba)) && (!busca || (i.prod + ' ' + i.cod + ' ' + i.gtin).toLowerCase().includes(busca))); }
 TELAS.triagem = function () {
   const L0 = itens(true), L = L0.filter(i => !i.nunca), nNunca = L0.length - L.length;
-  $('turno').value = S.turno; $('entrega').value = br(entrega()); $('resp').value = S.resp;
+  if (!(turnoDigitando && document.activeElement === $('turno'))) $('turno').value = S.turno;   // não atropela quem está digitando a data
+  $('entrega').value = br(entrega()); $('resp').value = S.resp;
   const lojas = new Set(S.recs.filter(r => n_(r.qPed) > 0).map(r => r.dest)), ativos = L.filter(i => i.tipo && i.tipo !== 'nao_separar'), cx = ativos.reduce((t, i) => t + (i.calc.cx || 0), 0), cl = L.filter(i => !i.tipo).length, pd = ativos.filter(pend).length;
   $('kpis').outerHTML = kpis([[L.length, 'produtos'], [lojas.size, 'lojas'], [new Set(S.recs.map(r => r.pre)).size, 'pré-transferências'], [cl, 'a classificar', cl > 0], [pd, 'com pendência', pd > 0], [nf(cx), 'caixas a descer']]).replace('<div class="kpis">', '<div class="kpis" id="kpis">');
   $('tabs').innerHTML = TABS.map(t => { const n = t[0] === 'todos' ? L.length : t[0] === 'pend' ? pd : t[0] === 'nunca' ? nNunca : L.filter(i => i.tipo === t[0]).length; if (t[0] === 'nunca' && !n && aba !== 'nunca') return ''; return '<button data-tab="' + t[0] + '" class="' + (aba === t[0] ? 'on' : '') + '">' + t[1] + ' · ' + n + '</button>'; }).join('') +
@@ -169,7 +170,10 @@ $('v-triagem').addEventListener('click', e => {
   if (a === 'abrir') { aberto[c] = !aberto[c]; desenhar(); }
   else if (a === 'cpCods') { const F = filtraTri(itens(true)); copiarCodigos(F.map(i => i.cod), 'aba ' + ((TABS.find(t => t[0] === aba) || [, ''])[1]).toLowerCase()); }
   else if (a === 'abrirTodos') { const F = filtraTri(itens(true)), todos = F.every(i => aberto[i.cod]); F.forEach(i => { aberto[i.cod] = !todos; }); desenhar(); }
-  else if (a === 'tipo') { const d = dec(c); d.tipo = d.tipo === t.dataset.v ? '' : t.dataset.v; marcarQuem('tipo|' + c, d.tipo === 'nao_separar'); if (d.tipo && d.tipo !== 'nao_separar') aberto[c] = true; depois(c); }
+  else if (a === 'tipo') { const d = dec(c);
+    // Enter de novo no tipo que já está marcado (18/12): o cursor agora fica no botão (F-029), e um Enter repetido tirava a classificação (F-034)
+    if (e.detail === 0 && d.tipo === t.dataset.v) { const it = achar(c); aviso((it ? it.prod : c) + ' já está como ' + t.textContent.trim() + '. Enter de novo não tira a classificação.'); return; }
+    d.tipo = d.tipo === t.dataset.v ? '' : t.dataset.v; marcarQuem('tipo|' + c, d.tipo === 'nao_separar'); if (d.tipo && d.tipo !== 'nao_separar') aberto[c] = true; depois(c); }
   else if (a === 'ns') { const d = dec(c), l = t.dataset.l, k = d.ns.indexOf(l); if (k >= 0) d.ns.splice(k, 1); else d.ns.push(l); marcarQuem('ns|' + c + '|' + l, k < 0); depois(c); }
   else if (a === 'tudo') { const d = dec(c); if (d.aj._tudo) delete d.aj._tudo; else d.aj._tudo = 1; depois(c); }
   else if (a === 'passo') { passo = Number(t.dataset.v); desenhar(); }
@@ -201,7 +205,30 @@ $('v-triagem').addEventListener('change', e => {
 });
 $('v-triagem').addEventListener('toggle', e => { const d = e.target.closest && e.target.closest('[data-div]'); if (d) abertoDiv[d.dataset.div] = d.open; }, true);
 $('v-triagem').addEventListener('input', e => { if (e.target.id !== 'busca') return; busca = e.target.value.trim().toLowerCase(); const p = e.target.selectionStart; desenhar(); const b = $('busca'); b.focus(); try { b.setSelectionRange(p, p); } catch (x) {} });
-$('turno').addEventListener('change', e => { if (e.target.value) { S.turno = e.target.value; S.turnoFixo = true; mudou(); desenhar(); } });
+/* Data do Turno (F-032, 18/12): enquanto a pessoa digita, o navegador monta datas no meio do caminho (01/12, ano 0002,
+   0020…). Gravar cada uma criava dias falsos na Expedição e chegou a regravar um dia já fechado. Agora a data digitada
+   só vale com Enter. Sair do campo antes (Tab, clique, Ctrl+K, outra janela) volta para a data que estava, com aviso:
+   uma data pela metade (12/01 no lugar de 12/12) não pode valer sozinha. Escolher no calendário (sem digitar) vale na
+   hora. Esc volta para a data que estava. Ano fora de 2000–2099 não vale. */
+let turnoDigitando = 0;
+function turnoAplicar() {
+  const el = $('turno'), v = el.value; turnoDigitando = 0;
+  if (!v) { el.value = S.turno; return; }
+  if (v === S.turno) return;
+  const ano = Number(v.slice(0, 4));
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || !(ano >= 2000 && ano <= 2099)) { el.value = S.turno; aviso('Data do turno não aceita (' + v + '). Continua ' + turnoBR() + '.', 'bad'); return; }
+  S.turno = v; S.turnoFixo = true; mudou(); desenhar();
+}
+$('turno').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); turnoAplicar(); }
+  else if (e.key === 'Escape') { if (turnoDigitando) { e.preventDefault(); e.stopPropagation(); turnoDigitando = 0; $('turno').value = S.turno; } }
+  else if (!/^(Tab|Shift|Control|Alt|Meta)$/.test(e.key)) turnoDigitando = Date.now();
+});
+$('turno').addEventListener('change', () => { if (Date.now() - turnoDigitando > 1500) turnoAplicar(); });   // calendário: vale na hora; digitando: espera terminar
+$('turno').addEventListener('blur', () => {   // saiu no meio (Tab, clique, Ctrl+K, outra janela): a data digitada não vale
+  if (!turnoDigitando) return; turnoDigitando = 0; const el = $('turno'); if (el.value === S.turno) return;
+  el.value = S.turno; aviso('A data do Turno só muda com Enter (ou escolhendo no calendário). Continua ' + turnoBR() + '.', 'bad');
+});
 $('resp').addEventListener('change', e => { S.resp = e.target.value.trim() || RESP_PADRAO; M.resp = S.resp; mudou(); desenhar(); });
 function msgT(t, c) { $('msg').className = 'msg ' + (c || ''); $('msg').textContent = t; }
 $('exemplo').addEventListener('click', () => {
@@ -253,7 +280,7 @@ $('novodia').addEventListener('click', () => {
   if (al.length) bts.push(['Novo dia e trocar as ' + al.length + ' que mudaram', '', () => fim(true)]);
   bts.push(['Cancelar', '', null]);
   const CK = checklistTurno(), pend = CK.filter(c => !c.ok).length; if (pend) bts[0][0] = bts[0][0].replace('Novo dia', 'Novo dia mesmo assim');
-  janela('Começar um novo dia?', checklistHtml(CK) + '<p>O resumo do dia ' + turnoBR() + ' vai para o <b>Histórico de dias</b>, e pedidos, triagem, pesagem e conferências são limpos.</p><p>Ficam guardados: tipo de cada produto, amarração, Un/cx, kg/cx, banco de tara, paletização e médias.</p>' + med + '<p class="hint">Dica: antes, baixe os PDFs que ainda precisar.</p>', bts);
+  janela('Começar um novo dia?', checklistHtml(CK) + '<p>O resumo do dia ' + turnoBR() + ' vai para o <b>Histórico de dias</b>, e pedidos, triagem, pesagem e conferências são limpos.</p><p>Ficam guardados: tipo de cada produto, amarração, Un/cx, kg/cx, banco de tara, paletização e médias.</p>' + med + '<p class="hint">Dica: antes, baixe os PDFs que ainda precisar.</p>', bts, bts.length - 1);   // cursor no Cancelar (18/12): Enter duas vezes não começa o dia novo sem querer
 });
 /** Importa PDFs: pré-transferência do Bluesoft ou pedido de compra de atacado (reconhece sozinho). */
 async function importarArquivos(fs) {

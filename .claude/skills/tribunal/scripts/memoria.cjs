@@ -10,7 +10,8 @@
      rodada abrir [--tipo tribunal|diabo|redteam|relatorio] [--foco "..."] [--telas peso,memoria] [--novo-ciclo]
      rodada fechar [ID]  <<JSON       {resumo, testes, validos, refeitos, inconclusivos, achados[], teclado{tela:{nota,obs}}, proximos[]}
      achado  <<JSON                   novo achado → imprime o ID (recusa repetido; "forcar": true passa)
-     status <ID> <status> [--por quem] [--nota "..."] [--decisao D-001]
+     status <ID> <status> [--por quem] [--nota "..."] [--decisao D-001] [--gravidade g] [--tipo t] [--tela x]
+                                      (o Juiz reclassifica gravidade, tipo ou tela no mesmo comando; fica no histórico)
      nota <ID> "texto" [--por quem]   acrescenta observação ao achado sem mudar o status
      decisao <<JSON                   {texto, por, motivo, ref[]} → imprime o ID
      teste <<JSON                     {id?, nome, tela, cenario, resultado, juiz, obs} → registra/atualiza
@@ -199,9 +200,17 @@ function mudarStatus() {
   if (st === 'decidido' && !OPT.decisao) console.log('Dica: ligue a uma decisão com --decisao D-00N (registre antes com "decisao").');
   const h = { quando, de: a.status, status: st, por: OPT.por && OPT.por !== true ? OPT.por : 'claude', rodada: (rodadaAberta(mem) || {}).id || null };
   if (OPT.decisao) h.decisao = OPT.decisao;
+  // reclassificar (Juiz): gravidade, tipo e tela mudam junto com o status, e o antes/depois fica no histórico
+  const muda = {};
+  if (OPT.gravidade && OPT.gravidade !== true) { const g = semAcento(OPT.gravidade); if (GRAV.indexOf(g) < 0) erro('gravidade "' + OPT.gravidade + '" desconhecida. Use: ' + GRAV.join(', ')); if (g !== a.severidade) muda.severidade = [a.severidade, g]; }
+  if (OPT.tipo && OPT.tipo !== true) { const t = OPT.tipo; if (!TIPOS[t]) erro('tipo "' + t + '" desconhecido. Use: ' + Object.keys(TIPOS).join(', '));
+    if ((t === 'seguranca') !== seg) erro('não dá para mudar de/para "seguranca" aqui: o detalhe precisa ir (ou voltar) do relatório privado. Registre um achado novo e rejeite este como duplicado.');
+    if (t !== a.tipo) muda.tipo = [a.tipo, t]; }
+  if (OPT.tela && OPT.tela !== true && OPT.tela !== a.tela) muda.tela = [a.tela, OPT.tela];
+  if (Object.keys(muda).length) { h.mudou = muda; Object.keys(muda).forEach(k => { a[k] = muda[k][1]; }); }
   if (nota) { if (seg) { const p = lerPriv(); p[id] = p[id] || {}; (p[id].notas = p[id].notas || []).push({ quando, status: st, nota }); salvarPriv(p); h.nota = '(nota no relatório privado)'; } else h.nota = nota; }
   a.historico.push(h); a.status = st; a.atualizado = quando; salvar(mem);
-  console.log(id + ': ' + h.de + ' → ' + st);
+  console.log(id + ': ' + h.de + ' → ' + st + (h.mudou ? ' · ' + Object.keys(h.mudou).map(k => k + ' ' + h.mudou[k][0] + ' → ' + h.mudou[k][1]).join(' · ') : ''));
 }
 
 function novaDecisao() {

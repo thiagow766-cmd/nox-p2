@@ -1,0 +1,13 @@
+{
+  "nome": "Triagem: 'Importar PDFs' pelo teclado — o Tab chega no botão e o Enter abre a escolha de arquivo",
+  "objetivo": "F-015: com o banco vazio, o começo do turno (importar os PDFs) é feito só com teclado: do Responsável, o Tab seguinte para em 'Importar PDFs' (com marca de foco), o Enter abre a escolha de arquivo e o arquivo escolhido é lido pelo app (o PDF de teste não é um pedido, então o app avisa que não achou registros).",
+  "tela": "#triagem",
+  "prep": "vazio",
+  "passos": [
+    { "tecla": "Tab", "ate": { "foco": { "seletor": "#resp" } }, "max": 60 },
+    { "tecla": "Tab", "conferir": { "foco": { "nome": "Importar PDFs", "visivel": true } }, "fotoDepois": "importar-com-cursor" },
+    { "arquivos": ["arquivos/teclado-teste.pdf"] },
+    { "tecla": "Enter", "espera": { "texto": { "seletor": "#msg", "contem": "teclado-teste.pdf" } }, "fotoDepois": "arquivo-lido" },
+    { "conferir": { "foco": { "nome": "Importar PDFs" }, "js": "S.recs.length === 0", "semErros": true } }
+  ]
+}

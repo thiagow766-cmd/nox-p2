@@ -212,6 +212,9 @@ svg.ch{width:100%;height:auto;display:block}.ch text{fill:var(--mute);font-size:
 td.quem{white-space:normal}td.quem .ac{padding:2px 6px;font-size:11px;margin:1px}
 .relg{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}@media(max-width:1250px){.relg{grid-template-columns:minmax(0,1fr)}}.sheet.rel{width:auto;max-width:794px;min-height:0;zoom:1}.sheet.rel h3{margin:14px 0 6px}.chk{display:inline-flex;gap:5px;align-items:center;font-size:13px;color:var(--ink2)}
 .sepeq .ac{border:1px solid var(--line);background:var(--pane);border-radius:6px;color:var(--ink2);cursor:pointer}.sepeq .ac.on{background:var(--okSoft);border-color:var(--ok);color:var(--ok);font-weight:600}
+/* "Pular para a tela" (18/12): fica fora da tela e aparece no canto quando o Tab chega nele */
+section[id^="v-"]:focus{outline:none}
+.pular{position:fixed;left:8px;top:-60px;z-index:1000;padding:8px 14px;border-radius:6px;border:2px solid var(--acc);background:var(--pane);color:var(--ink);font-weight:600}.pular:focus{top:8px}
 /* menu lateral recolhido: só ícones; abre por cima ao passar o mouse */
 .menutog{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);border-radius:6px;background:var(--pane);color:var(--ink2)}.menutog:hover{background:var(--pane2)}
 /* menu escondido (12/12): some e aparece quando o mouse encosta na borda esquerda; fica uma faixa fina de 8px como aviso */
@@ -222,9 +225,9 @@ td.quem{white-space:normal}td.quem .ac{padding:2px 6px;font-size:11px;margin:1px
 /* só ícones: trilho estreito, abre por cima com o mouse */
 @media(min-width:861px){.app.icones{grid-template-columns:52px minmax(0,1fr)}
 .app.icones .side{width:52px;padding:14px 6px;z-index:40;transition:width .15s ease,box-shadow .15s ease;overflow-x:hidden}
-.app.icones .side:hover{width:250px;padding:16px 12px;box-shadow:8px 0 24px rgba(0,0,0,.28)}
-.app.icones .side:not(:hover) .brand b,.app.icones .side:not(:hover)>.tag,.app.icones .side:not(:hover) .nav h4,.app.icones .side:not(:hover) .foot,.app.icones .side:not(:hover) .nav a em{display:none}
-.app.icones .side:not(:hover) .nav a{font-size:0;justify-content:center;padding:6px 0;gap:0}.app.icones .side:not(:hover) .nav{gap:2px;margin-top:10px}.app.icones .side .nav a{white-space:nowrap}.app.icones .side:hover .nav a{white-space:normal}}
+.app.icones .side:hover,.app.icones .side:has(:focus-visible){width:250px;padding:16px 12px;box-shadow:8px 0 24px rgba(0,0,0,.28)}
+.app.icones .side:not(:hover):not(:has(:focus-visible)) .brand b,.app.icones .side:not(:hover):not(:has(:focus-visible))>.tag,.app.icones .side:not(:hover):not(:has(:focus-visible)) .nav h4,.app.icones .side:not(:hover):not(:has(:focus-visible)) .foot,.app.icones .side:not(:hover):not(:has(:focus-visible)) .nav a em{display:none}
+.app.icones .side:not(:hover):not(:has(:focus-visible)) .nav a{font-size:0;justify-content:center;padding:6px 0;gap:0}.app.icones .side:not(:hover):not(:has(:focus-visible)) .nav{gap:2px;margin-top:10px}.app.icones .side .nav a{white-space:nowrap}.app.icones .side:hover .nav a,.app.icones .side:has(:focus-visible) .nav a{white-space:normal}}
 @media(prefers-reduced-motion:reduce){.app.mini .side,.app.icones .side{transition:none}}
 /* abertura (13/12): nada do app aparece antes do login — fica só esta tela até os dados abrirem e a pessoa entrar */
 html.ab .app{visibility:hidden}

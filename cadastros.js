@@ -12,7 +12,7 @@ function amarrPend() {
 function amarrPainelHtml() {
   const A = amarrPend(); if (!A.L.length) return '';
   const lim = amTodos ? A.pend.length : 8, P = A.pend.slice(0, lim), pct = Math.round(A.feitos / A.L.length * 100), nHoje = A.pend.filter(x => x.hoje).length;
-  let h = '<details class="card pendS" id="amPainel"' + (amAberto ? ' open' : '') + '><summary><b>Amarração por fornecedor</b> <span class="' + (A.pend.length ? 'st w' : 'st ok') + '">' + A.feitos + ' de ' + A.L.length + ' preenchidas (' + pct + '%)</span>' + (nHoje ? ' <span class="st bad">' + nHoje + ' do pedido de hoje</span>' : '') + ' <span class="hint">vá preenchendo conforme confere no galpão — vale na Triagem para aquele fornecedor</span></summary>';
+  let h = '<details class="card pendS" id="amPainel"' + (amAberto ? ' open' : '') + '><summary id="amSum"><b>Amarração por fornecedor</b> <span class="' + (A.pend.length ? 'st w' : 'st ok') + '">' + A.feitos + ' de ' + A.L.length + ' preenchidas (' + pct + '%)</span>' + (nHoje ? ' <span class="st bad">' + nHoje + ' do pedido de hoje</span>' : '') + ' <span class="hint">vá preenchendo conforme confere no galpão — vale na Triagem para aquele fornecedor</span></summary>';
   if (!amAberto) return h + '</details>';
   h += '<div class="prog" style="margin:0 14px 8px"><i style="width:' + pct + '%"></i></div>';
   if (!A.pend.length) return h + '<p class="hint" style="padding:0 14px 12px">Tudo preenchido.</p></details>';

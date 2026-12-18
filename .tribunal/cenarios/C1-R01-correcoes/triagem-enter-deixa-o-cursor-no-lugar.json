@@ -1,0 +1,131 @@
+{
+  "nome": "Triagem: Enter num tipo, num filtro ou em 'Abrir / fechar todos' deixa o cursor no lugar",
+  "objetivo": "F-029: depois do Enter o cursor continua no mesmo botão e o Tab seguinte continua dali (não volta ao começo da lista nem da página). Confere o tipo gravado em S.dec a cada Enter. Um Enter repetido no tipo que já está marcado não tira a classificação (o app avisa).",
+  "tela": "#triagem",
+  "prep": "amostra",
+  "passos": [
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#tabs button[data-tab='todos']"
+        }
+      },
+      "max": 60
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "foco": {
+          "seletor": "#tabs button[data-tab='todos']"
+        },
+        "js": "document.querySelectorAll('#list article').length === 14"
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#list article[data-it='801224'] button[data-act='tipo'][data-v='peso']"
+        }
+      },
+      "max": 100
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "js": "S.dec['801224'].tipo === 'peso'",
+        "foco": {
+          "seletor": "#list article[data-it='801224'] button[data-act='tipo'][data-v='peso']"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "js": "S.dec['801224'].tipo === 'peso'",
+        "aviso": {
+          "contem": "já está como"
+        },
+        "foco": {
+          "seletor": "#list article[data-it='801224'] button[data-act='tipo'][data-v='peso']"
+        }
+      }
+    },
+    {
+      "tecla": "Shift+Tab",
+      "conferir": {
+        "foco": {
+          "seletor": "#list article[data-it='801224'] button[data-act='tipo'][data-v='unidade']"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "js": "S.dec['801224'].tipo === 'unidade'",
+        "foco": {
+          "seletor": "#list article[data-it='801224'] button[data-act='tipo'][data-v='unidade']"
+        }
+      }
+    },
+    {
+      "tecla": "Shift+Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#tabs button[data-act='abrirTodos']"
+        }
+      },
+      "max": 60
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "foco": {
+          "seletor": "#tabs button[data-act='abrirTodos']"
+        }
+      }
+    },
+    {
+      "tecla": "Tab",
+      "conferir": {
+        "foco": {
+          "tela": "triagem"
+        },
+        "js": "!document.activeElement.matches('#tabs button[data-tab]')"
+      }
+    },
+    {
+      "tecla": "Shift+Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#tabs button[data-tab='peso']"
+        }
+      },
+      "max": 12
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "foco": {
+          "seletor": "#tabs button[data-tab='peso']"
+        },
+        "js": "document.querySelectorAll('#list article').length === Number(document.querySelector(\"#tabs button[data-tab='peso']\").textContent.replace(/\\D+/g, '')) && [...document.querySelectorAll('#list article')].every(a => a.querySelector(\"button[data-v='peso'].on\"))"
+      }
+    },
+    {
+      "tecla": "Tab",
+      "conferir": {
+        "foco": {
+          "nome": "Não separar",
+          "tela": "triagem"
+        }
+      }
+    },
+    {
+      "conferir": {
+        "semErros": true
+      }
+    }
+  ]
+}

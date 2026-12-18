@@ -45,7 +45,7 @@ de um comando para o outro).
 | `recuperar` | traz e junta a memória gravada em outras branches do GitHub (sessões anteriores) |
 | `resumo [--completo]` | onde paramos: rodada aberta, contestados, corrigidos, a validar, abertos, decisões |
 | `rodada abrir [--tipo tribunal\|redteam\|relatorio] [--foco "…"] [--telas a,b]` · `rodada fechar <<JSON` | abre e fecha rodada |
-| `achado <<JSON` · `nota <ID> "…"` · `status <ID> <status> --por <papel> --nota "…"` | achados (F-…, S-…) |
+| `achado <<JSON` · `nota <ID> "…"` · `status <ID> <status> --por <papel> --nota "…" [--gravidade --tipo --tela]` | achados (F-…, S-…); o Juiz reclassifica no `status` |
 | `teste <<JSON` · `teclado <tela> <0-5> --obs "…"` · `decisao <<JSON` | testes (T-…), notas de teclado, decisões (D-…) |
 | `plano [ajustar <<JSON]` · `buscar "texto"` · `ver <ID>` | plano das 10 rodadas, busca, item inteiro |
 

@@ -1,0 +1,306 @@
+{
+  "nome": "Painel do dia: os 8 links (Ir para a Triagem, Folhas e PDFs e os 6 passos) abrem a tela certa com Enter",
+  "objetivo": "Cada link do Painel, aberto com Enter, leva para a tela do passo (1 e 2 → Triagem, 3 → Empilhador, 4 → Separação, 5 → Pesagem, 6 → Memória) e o número da tela de destino bate com o do passo (Triagem: 1 a classificar; Empilhador: 0 de 13; Pesagem: 43 linhas). Depois do link da Pesagem, mede quantos Tab até o 1º Peso bruto.",
+  "tela": "#painel",
+  "prep": "amostra",
+  "bibliotecas": false,
+  "passos": [
+    {
+      "anotar": "Cada link do Painel aberto com Enter; a volta ao Painel é pelo Ctrl+K (a volta não é o assunto)"
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "nome": "Ir para a Triagem",
+          "tela": "painel"
+        }
+      },
+      "max": 70
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#triagem' && !document.getElementById('v-triagem').hidden && document.getElementById('v-painel').hidden"
+      },
+      "fotoDepois": "triagem-1"
+    },
+    {
+      "tecla": "Control+k",
+      "espera": {
+        "foco": {
+          "seletor": "#qkIn"
+        }
+      }
+    },
+    {
+      "digitar": "painel do dia"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#painel'"
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "nome": "Folhas e PDFs",
+          "tela": "painel"
+        }
+      },
+      "max": 70
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#folhas' && !document.getElementById('v-folhas').hidden && document.getElementById('v-painel').hidden"
+      },
+      "fotoDepois": "folhas-2"
+    },
+    {
+      "tecla": "Control+k",
+      "espera": {
+        "foco": {
+          "seletor": "#qkIn"
+        }
+      }
+    },
+    {
+      "digitar": "painel do dia"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#painel'"
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "nome": "1. Importou pedidos",
+          "tela": "painel"
+        }
+      },
+      "max": 70
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#triagem' && !document.getElementById('v-triagem').hidden && document.getElementById('v-painel').hidden"
+      },
+      "fotoDepois": "triagem-3"
+    },
+    {
+      "tecla": "Control+k",
+      "espera": {
+        "foco": {
+          "seletor": "#qkIn"
+        }
+      }
+    },
+    {
+      "digitar": "painel do dia"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#painel'"
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "nome": "2. Classificou",
+          "tela": "painel"
+        }
+      },
+      "max": 70
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#triagem' && !document.getElementById('v-triagem').hidden && document.getElementById('v-painel').hidden"
+      },
+      "fotoDepois": "triagem-4"
+    },
+    {
+      "conferir": {
+        "texto": {
+          "seletor": "#v-triagem",
+          "contem": "A classificar · 1"
+        }
+      }
+    },
+    {
+      "tecla": "Control+k",
+      "espera": {
+        "foco": {
+          "seletor": "#qkIn"
+        }
+      }
+    },
+    {
+      "digitar": "painel do dia"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#painel'"
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "nome": "3. Empilhador conferiu",
+          "tela": "painel"
+        }
+      },
+      "max": 70
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#empilhador' && !document.getElementById('v-empilhador').hidden && document.getElementById('v-painel').hidden"
+      },
+      "fotoDepois": "empilhador-5"
+    },
+    {
+      "conferir": {
+        "texto": {
+          "seletor": "#v-empilhador",
+          "contem": "0 de 13 produtos"
+        }
+      }
+    },
+    {
+      "tecla": "Control+k",
+      "espera": {
+        "foco": {
+          "seletor": "#qkIn"
+        }
+      }
+    },
+    {
+      "digitar": "painel do dia"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#painel'"
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "nome": "4. Separação das lojas",
+          "tela": "painel"
+        }
+      },
+      "max": 70
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#separacao' && !document.getElementById('v-separacao').hidden && document.getElementById('v-painel').hidden"
+      },
+      "fotoDepois": "separacao-6"
+    },
+    {
+      "tecla": "Control+k",
+      "espera": {
+        "foco": {
+          "seletor": "#qkIn"
+        }
+      }
+    },
+    {
+      "digitar": "painel do dia"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#painel'"
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "nome": "6. Gerou a memória",
+          "tela": "painel"
+        }
+      },
+      "max": 70
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#memoria' && !document.getElementById('v-memoria').hidden && document.getElementById('v-painel').hidden"
+      },
+      "fotoDepois": "memoria-7"
+    },
+    {
+      "tecla": "Control+k",
+      "espera": {
+        "foco": {
+          "seletor": "#qkIn"
+        }
+      }
+    },
+    {
+      "digitar": "painel do dia"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#painel'"
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "nome": "5. Pesou",
+          "tela": "painel"
+        }
+      },
+      "max": 70
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#peso' && !document.getElementById('v-peso').hidden && document.getElementById('v-painel').hidden"
+      },
+      "fotoDepois": "peso-8"
+    },
+    {
+      "conferir": {
+        "js": "document.querySelectorAll('#v-peso input[data-col=\"H\"]').length === 43"
+      }
+    },
+    {
+      "anotar": "Depois do link '5. Pesou': quantos Tab até o 1º Peso bruto (o cursor entra na tela nova ou volta para o menu?)"
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "coluna": "Peso bruto",
+          "linha": 1
+        }
+      },
+      "max": 60
+    },
+    {
+      "conferir": {
+        "semErros": true
+      }
+    }
+  ]
+}

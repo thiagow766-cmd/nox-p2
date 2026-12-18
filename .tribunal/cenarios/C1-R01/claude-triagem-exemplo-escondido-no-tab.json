@@ -1,0 +1,19 @@
+{
+  "nome": "Triagem: o botão escondido 'Usar pedido de exemplo' (F-016) está no caminho do Tab — Enter duas vezes troca o dia pelo exemplo",
+  "objetivo": "F-016 visto pelo teclado. O botão foi tirado na v0.25.0 (atributo hidden), mas o estilo .bt o mostra. Na Triagem ele vem logo depois de 'Importar PDFs'. Quem anda com Tab e aperta Enter nele abre a janela 'Trocar pelo pedido de exemplo?' com o cursor em 'Usar o exemplo'; o segundo Enter troca o dia de trabalho (aqui, 50 linhas) pelo pedido de exemplo (157 linhas). O esperado seria o botão não existir para o teclado.",
+  "tela": "#triagem",
+  "prep": ["amostra", { "js": "(() => { S.recs = S.recs.slice(0, 50); S.resp = 'TESTE F-016'; mudou(); desenhar(); })()", "nome": "dia de trabalho com 50 linhas (diferente do exemplo)" }],
+  "bibliotecas": false,
+  "passos": [
+    { "conferir": { "js": "S.recs.length === 50" } },
+    { "tecla": "Tab", "ate": { "foco": { "seletor": "#resp" } }, "max": 60 },
+    { "tecla": "Tab", "conferir": { "foco": { "nome": "Importar PDFs" } } },
+    { "tecla": "Tab", "conferir": { "foco": { "seletor": "#exemplo" } }, "fotoDepois": "exemplo-com-o-cursor" },
+    { "anotar": "Esperado: o Tab passar direto de 'Importar PDFs' para 'Novo dia' (o botão de exemplo foi tirado na v0.25.0)." },
+    { "tecla": "Enter", "conferir": { "janela": { "contem": "Trocar pelo pedido de exemplo" }, "foco": { "nome": "Usar o exemplo" } } },
+    { "tecla": "Enter", "pausa": 600 },
+    { "mostrar": "'linhas do pedido depois do 2º Enter: ' + S.recs.length + ' · responsável: ' + S.resp" },
+    { "conferir": { "js": "S.recs.length === 50" } },
+    { "conferir": { "semErros": true } }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "nome": "Geral: menu 'só ícones' abre com o cursor do teclado e mostra o nome da tela (mouse fora do menu)",
+  "objetivo": "F-025: com o menu só ícones e o mouse parado fora dele, andar no menu com Shift+Tab abre o menu e o link com o cursor mostra o nome; ao sair do menu ele volta a ser só ícones.",
+  "tela": "#painel",
+  "prep": "amostra",
+  "passos": [
+    { "tecla": "Tab", "ate": { "foco": { "seletor": "#menuTog" } }, "max": 40 },
+    { "tecla": "Enter", "conferir": { "aviso": { "contem": "Menu só ícones" }, "js": "document.querySelector('.app').classList.contains('icones')" } },
+    { "tecla": "Tab", "pausa": 300, "conferir": { "js": "!document.querySelector('.side').matches(':hover') && document.querySelector('.side').getBoundingClientRect().width < 100" } },
+    { "tecla": "Shift+Tab", "vezes": 2, "pausa": 300, "conferir": { "foco": { "nome": "Histórico de dias", "tela": "menu", "visivel": true }, "js": "!document.querySelector('.side').matches(':hover') && document.querySelector('.side').getBoundingClientRect().width > 200 && parseFloat(getComputedStyle(document.activeElement).fontSize) > 0" }, "fotoDepois": "menu-icones-com-cursor" },
+    { "tecla": "Shift+Tab", "pausa": 300, "conferir": { "foco": { "tela": "menu", "visivel": true }, "js": "parseFloat(getComputedStyle(document.activeElement).fontSize) > 0" } },
+    { "conferir": { "semErros": true } }
+  ]
+}

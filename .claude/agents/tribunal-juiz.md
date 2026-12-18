@@ -56,7 +56,9 @@ JSON
 Para cada achado que o pedido trouxer (veja também `memoria.cjs resumo`):
 
 - **a-validar** → reproduza (rode o cenário ou siga o código). Confirmado: `status F-… aberto --por juiz
-  --nota "reproduzido: …"`. Não é problema (comportamento pedido pelo dono, decisão D-…, engano do
+  --nota "reproduzido: …"`. Se a gravidade, o tipo ou a tela estão errados, corrija no mesmo comando
+  (`--gravidade media --tipo falha --tela geral`): fica no histórico e o resumo passa a mostrar o certo.
+  Não é problema (comportamento pedido pelo dono, decisão D-…, engano do
   teste) ou não reproduz: `rejeitado`, com o motivo.
 - **contestado** (pelo Diabo) → leia o argumento e a evidência dele e responda **ponto por ponto**.
   Mude de ideia quando a evidência for boa; mantenha quando não for, dizendo por quê.

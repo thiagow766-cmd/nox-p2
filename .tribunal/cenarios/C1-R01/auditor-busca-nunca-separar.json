@@ -1,0 +1,18 @@
+{
+  "nome": "Auditor: Busca rápida — produto de hoje que está em 'Nunca separar' aparece na busca, mas o Enter abre a Triagem com 'Nada nesta aba'",
+  "objetivo": "A LASANHA está na lista fixa 'Nunca separar' e veio no pedido de hoje. A pessoa procura 'lasanha' no Ctrl+K: o resultado aparece como 'Produto de hoje'. Confere que o Enter leva ao cartão do produto (na aba onde ele está). Preparo por código: põe a LASANHA na lista Nunca separar (o que o botão 'Nunca separar' faz).",
+  "tela": "#painel",
+  "prep": ["amostra", { "js": "(() => { M.nunca = M.nunca || {}; M.nunca['801224'] = { prod: 'LASANHA FORNO MINAS 600G BOLONHESA', por: 'Thiago Wesle', em: new Date().toISOString() }; _cache = null; mudou(); desenhar(); })()", "nome": "LASANHA na lista Nunca separar" }],
+  "bibliotecas": false,
+  "passos": [
+    { "tecla": "Control+k", "espera": { "foco": { "seletor": "#qkIn" } } },
+    { "digitar": "lasanha", "espera": { "texto": { "seletor": "#qkLista", "contem": "LASANHA" } } },
+    { "mostrar": "'resultados: ' + document.querySelector('#qkLista').innerText.replace(/\\s+/g, ' ')" },
+    { "tecla": "Enter", "espera": { "js": "location.hash === '#triagem'" }, "fotoDepois": "triagem-depois-da-busca" },
+    { "esperar": 500 },
+    { "mostrar": "'aba: ' + aba + ' · busca: ' + busca + ' · lista: ' + document.querySelector('#list').innerText.replace(/\\s+/g, ' ').slice(0, 120) + ' · abas: ' + document.querySelector('#tabs').innerText.replace(/\\s+/g, ' ').slice(0, 160)" },
+    { "anotar": "Esperado: o cartão da LASANHA aparece (a busca acabou de dizer que ele é do pedido de hoje)." },
+    { "conferir": { "existe": "#list article[data-it='801224']" } },
+    { "conferir": { "semErros": true } }
+  ]
+}

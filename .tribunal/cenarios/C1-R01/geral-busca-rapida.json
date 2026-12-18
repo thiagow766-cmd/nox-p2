@@ -1,0 +1,32 @@
+{
+  "nome": "Geral: busca rápida (Ctrl+K) só com teclado — escolher com as setas, abrir com Enter e fechar com Esc",
+  "objetivo": "Com o pedido de exemplo carregado: abre a busca com Ctrl+K, digita, escolhe o 2º resultado com ↓ e abre com Enter (confere endereço, caminho no alto e onde o foco fica); procura a tela Segurança e login; e, com o cursor num campo do Painel, abre a busca e fecha com Esc sem escolher (o cursor tem que voltar para o campo); por fim sai da busca com Tab e tenta fechar com Esc.",
+  "prep": "amostra",
+  "passos": [
+    { "tecla": "Control+k", "conferir": { "foco": { "seletor": "#qkIn" }, "visivel": "#qk" } },
+    { "digitar": "expedi", "conferir": { "texto": { "seletor": "#qkLista", "contem": "Painel da expedição" }, "js": "document.querySelector('#qkLista .qkI.on').textContent.indexOf('Expedição do dia') === 0" }, "fotoDepois": "busca-expedi" },
+    { "tecla": "ArrowDown", "conferir": { "js": "document.querySelector('#qkLista .qkI.on').textContent.indexOf('Painel da expedição') === 0", "foco": { "seletor": "#qkIn" } } },
+    { "tecla": "Enter", "conferir": { "js": "location.hash === '#exppainel' && document.getElementById('qk').hidden === true", "texto": { "seletor": "#crumb", "igual": "Controle / Painel da expedição" } } },
+    { "anotar": "F-004: depois de abrir a tela pela busca, o foco deveria estar na tela aberta" },
+    { "conferir": { "foco": { "tela": "exppainel" } } },
+    { "tecla": "Tab" },
+    { "tecla": "Control+k", "conferir": { "foco": { "seletor": "#qkIn" } } },
+    { "digitar": "seguranca", "conferir": { "texto": { "seletor": "#qkLista", "contem": "Segurança e login" } }, "fotoDepois": "busca-seguranca" },
+    { "tecla": "Escape", "conferir": { "js": "document.getElementById('qk').hidden === true && location.hash === '#exppainel'" } },
+    { "tecla": "Control+k" },
+    { "digitar": "painel do dia" },
+    { "tecla": "Enter", "conferir": { "js": "location.hash === '#painel'", "texto": { "seletor": "#crumb", "igual": "Turno / Painel do dia" } } },
+    { "anotar": "Põe o cursor num campo do Painel (Camadas da amarração) para ver se o Esc da busca devolve o cursor para ele" },
+    { "tecla": "Shift+Tab", "ate": { "foco": { "coluna": "Camadas" } }, "max": 60 },
+    { "tecla": "Control+k", "conferir": { "foco": { "seletor": "#qkIn" } } },
+    { "digitar": "tri" },
+    { "tecla": "Escape", "conferir": { "js": "document.getElementById('qk').hidden === true && location.hash === '#painel'", "foco": { "coluna": "Camadas" } }, "fotoDepois": "depois-do-esc" },
+    { "tecla": "Tab" },
+    { "tecla": "Control+k" },
+    { "digitar": "expedi" },
+    { "tecla": "Tab", "vezes": 3, "conferir": { "js": "document.getElementById('qk').hidden === false", "foco": { "seletor": "#qk *" } } },
+    { "tecla": "Escape", "conferir": { "js": "document.getElementById('qk').hidden === true" }, "fotoDepois": "esc-depois-do-tab" },
+    { "tecla": "Control+k", "conferir": { "foco": { "seletor": "#qkIn" }, "js": "document.getElementById('qk').hidden === false" } },
+    { "tecla": "Control+k", "conferir": { "js": "document.getElementById('qk').hidden === true && location.hash === '#painel'", "foco": { "seletor": "#amTodos" }, "semErros": true } }
+  ]
+}

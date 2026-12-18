@@ -1,0 +1,27 @@
+{
+  "nome": "Geral: abrir o app do zero (banco vazio e com o pedido do dia) e chegar ao começo do trabalho só com teclado",
+  "objetivo": "Abre o app como no início do turno (1ª parte sem nenhum dado; 2ª parte reabrindo com o pedido de exemplo já gravado) e confere: tela inicial (Painel do dia, caminho no alto), onde o foco começa, quantos Tab até o 1º botão da tela, se o Enter leva à Triagem e se o 1º passo do turno (Importar PDFs) é alcançável pelo Tab. O carregamento do pedido de exemplo (passo 10) é preparo por código: não é o assunto.",
+  "prep": "vazio",
+  "focoInicial": "manter",
+  "passos": [
+    { "conferir": { "texto": { "seletor": "#crumb", "contem": "Turno / Painel do dia" }, "visivel": "#v-painel h1", "semErros": true }, "foto": "abertura-banco-vazio" },
+    { "mostrar": "(document.activeElement === document.body ? 'foco na página (body)' : document.activeElement.outerHTML.slice(0, 80)) + ' · título da janela: ' + document.title + ' · subtítulo: ' + document.querySelector('#v-painel .top p').textContent" },
+    { "tecla": "Tab", "conferir": { "foco": { "nome": "Pular para a tela", "visivel": true } } },
+    { "tecla": "Tab", "conferir": { "foco": { "nome": "Painel do dia", "tela": "menu", "visivel": true } } },
+    { "anotar": "Conta quantos Tab (além do 1º) até o 1º botão do Painel, 'Ir para a Triagem'" },
+    { "tecla": "Tab", "ate": { "foco": { "nome": "Ir para a Triagem", "tela": "painel" } }, "max": 60 },
+    { "tecla": "Enter", "conferir": { "js": "location.hash === '#triagem'", "texto": { "seletor": "#crumb", "contem": "Turno / Triagem" }, "visivel": "#v-triagem h1" }, "fotoDepois": "triagem-aberta-pelo-painel" },
+    { "tecla": "Tab", "conferir": { "foco": { "tela": "triagem" } } },
+    { "anotar": "1º passo do turno com o banco vazio: Importar PDFs (Bluesoft ou atacado). Conta se o Tab chega nele (50 Tab = uma volta inteira na página)" },
+    { "tecla": "Tab", "ate": { "foco": { "nome": "Importar PDFs" } }, "max": 50 },
+    { "conferir": { "js": "getComputedStyle(document.getElementById('exemplo')).display === 'none'" }, "foto": "botao-pedido-de-exemplo" },
+    { "js": "document.getElementById('exemplo').click()", "nome": "preparo: carrega o pedido de exemplo (14 produtos, 12 lojas), igual ao prep amostra" },
+    { "esperar": 900 },
+    { "ir": "#painel" },
+    { "recarregar": true, "conferir": { "texto": { "seletor": "#crumb", "contem": "Turno / Painel do dia" }, "js": "S.recs.length > 0 && document.querySelector('#v-painel .top p').textContent.indexOf('Turno de') === 0" }, "fotoDepois": "abertura-com-pedido" },
+    { "mostrar": "(document.activeElement === document.body ? 'foco na página (body)' : document.activeElement.outerHTML.slice(0, 80)) + ' · menu: Triagem ' + document.getElementById('nTri').textContent + ' · Empilhador ' + document.getElementById('nEmp').textContent + ' · Pesagem ' + document.getElementById('nPeso').textContent" },
+    { "anotar": "Com o pedido carregado, conta os Tab até o passo marcado 'próximo' no Painel (o que falta fazer)" },
+    { "tecla": "Tab", "ate": { "foco": { "nome": "proximo", "tela": "painel" } }, "max": 60 },
+    { "tecla": "Enter", "conferir": { "js": "location.hash === '#triagem'", "texto": { "seletor": "#crumb", "contem": "Turno / Triagem" }, "semErros": true } }
+  ]
+}

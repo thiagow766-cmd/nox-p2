@@ -89,7 +89,8 @@ JSON
   de verdade, e diga no `detalhe` por que é diferente.
 - `origem` é o seu papel: `testador`, `juiz`, `auditor`, `inovador`, `diabo` ou `redteam`.
 - Outros comandos úteis: `resumo`, `ver F-001`, `nota F-001 "..." --por juiz`,
-  `status F-001 aberto --por juiz --nota "reproduzido no passo 7"`.
+  `status F-001 aberto --por juiz --nota "reproduzido no passo 7"` (o Juiz reclassifica no mesmo comando
+  com `--gravidade`, `--tipo` e `--tela`).
 
 ## Como escrever a resposta
 

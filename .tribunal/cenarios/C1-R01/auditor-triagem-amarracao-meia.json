@@ -1,0 +1,206 @@
+{
+ "nome": "Auditor: Triagem — mudar só as Camadas (ou só as Cx por camada) de um produto que já tem amarração não vale: o campo volta ao número antigo",
+ "objetivo": "No turno, o empilhador avisa que hoje a LASANHA (Unitário, amarração 16 × 11 vinda da Paletização) desceu com 12 camadas, e que o PATINHO da Frijob (Peso, amarração 6 × 7 do Banco de tara, preenchida antes no Painel) veio com 8 caixas por camada. A pessoa abre cada produto pela busca rápida (Ctrl+K) e digita só o número que mudou. Confere em S.dec (o que foi digitado), no item calculado (itens(): lay, alt, caixas por pallet) e no campo da tela. Preparo por código: o Patinho fica sem amarração digitada hoje e a linha Frijob do Banco de tara recebe 6 × 7 (o mesmo que o cenário T-010 faz pelo Painel). Para chegar ao campo usa Tab com 'ate'; a navegação não é o assunto.",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "(() => { S.dec['7702'].lay = ''; S.dec['7702'].alt = ''; M.banco['7702'][1].lay = 6; M.banco['7702'][1].alt = 7; mudou(); desenhar(); })()",
+   "nome": "Patinho 7702 sem amarração digitada hoje; Banco de tara Frijob 6 × 7"
+  }
+ ],
+ "bibliotecas": false,
+ "passos": [
+  {
+   "anotar": "PARTE 1 — LASANHA (Unitário): só as Camadas mudaram (11 → 12)."
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "lasanha"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#triagem' && !!document.querySelector(\"#list article[data-it='801224'] input[data-f='alt']\")"
+   }
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#list article[data-it='801224'] input[data-f='alt']",
+     "igual": "11"
+    },
+    "js": "(i => i.lay === 16 && i.alt === 11 && i.calc.P === 176)(itens().find(x => x.cod === '801224'))"
+   },
+   "foto": "lasanha-antes"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#list article[data-it='801224'] input[data-f='alt']"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Tab",
+   "fotoDepois": "lasanha-depois-do-tab"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "(i => 'digitado S.dec.alt=' + JSON.stringify(S.dec['801224'].alt) + ' · S.dec.lay=' + JSON.stringify(S.dec['801224'].lay) + ' · calculado lay×alt=' + i.lay + '×' + i.alt + ' (origem ' + (i.origem.lay || 'digitado') + ') · cx por pallet=' + i.calc.P + ' · campo Camadas=\"' + document.querySelector(\"#list article[data-it='801224'] input[data-f='alt']\").value + '\" · M.pal=' + JSON.stringify(M.pal['801224']) + ' · M.mem=' + JSON.stringify(M.mem['801224']))(itens().find(x => x.cod === '801224'))"
+  },
+  {
+   "conferir": {
+    "js": "S.dec['801224'].alt === 12"
+   }
+  },
+  {
+   "anotar": "Esperado: o campo Camadas fica com 12 e o pallet passa a 16 × 12 = 192 caixas."
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#list article[data-it='801224'] input[data-f='alt']",
+     "igual": "12"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "(i => i.alt === 12 && i.calc.P === 192)(itens().find(x => x.cod === '801224'))"
+   }
+  },
+  {
+   "anotar": "Tentativa de contorno de quem percebe: redigitar as Cx por camada (o mesmo 16 que já estava) para 'confirmar' a amarração. Esperado: o 12 das Camadas passa a valer."
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#list article[data-it='801224'] input[data-f='lay']"
+    }
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "16"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "conferir": {
+    "js": "(i => i.lay === 16 && i.alt === 12 && i.calc.P === 192)(itens().find(x => x.cod === '801224'))",
+    "valor": {
+     "seletor": "#list article[data-it='801224'] input[data-f='alt']",
+     "igual": "12"
+    }
+   },
+   "foto": "lasanha-contorno"
+  },
+  {
+   "anotar": "PARTE 2 — PATINHO (Peso, tara Frijob): só as Cx por camada mudaram (6 → 8)."
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "patinho"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#triagem' && !!document.querySelector(\"#list article[data-it='7702'] input[data-f='lay']\")"
+   }
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#list article[data-it='7702'] input[data-f='lay']",
+     "igual": "6"
+    },
+    "js": "(i => i.lay === 6 && i.alt === 7 && i.calc.P === 42 && i.origem.lay === 'forn')(itens().find(x => x.cod === '7702'))"
+   },
+   "foto": "patinho-antes"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#list article[data-it='7702'] input[data-f='lay']"
+    }
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab",
+   "fotoDepois": "patinho-depois-do-tab"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "(i => 'digitado S.dec.lay=' + JSON.stringify(S.dec['7702'].lay) + ' · S.dec.alt=' + JSON.stringify(S.dec['7702'].alt) + ' · calculado lay×alt=' + i.lay + '×' + i.alt + ' (origem ' + (i.origem.lay || 'digitado') + ') · cx por pallet=' + i.calc.P + ' · campo Cx por camada=\"' + document.querySelector(\"#list article[data-it='7702'] input[data-f='lay']\").value + '\" · M.pal=' + JSON.stringify(M.pal['7702']) + ' · pallets do Painel=' + (P => P.tot.cheios + ' + ' + P.tot.inc)(painel()))(itens().find(x => x.cod === '7702'))"
+  },
+  {
+   "conferir": {
+    "js": "S.dec['7702'].lay === 8"
+   }
+  },
+  {
+   "anotar": "Esperado: o campo fica com 8 e o pallet do Patinho passa a 8 × 7 = 56 caixas."
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#list article[data-it='7702'] input[data-f='lay']",
+     "igual": "8"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "(i => i.lay === 8 && i.calc.P === 56)(itens().find(x => x.cod === '7702'))"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

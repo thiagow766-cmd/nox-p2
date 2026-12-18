@@ -1,0 +1,144 @@
+{
+  "nome": "Painel do dia: erros comuns de digitação na Amarração por fornecedor (vírgula, número absurdo, zero, letra no lugar do zero, 'cx' depois do número)",
+  "objetivo": "Na Amarração do Painel, o que a equipe erra de verdade tem que ser recusado ou avisado, sem gravar lixo e sem apagar o que já estava certo: 6,5 caixas por camada (não existe meia caixa) e 77 camadas (era 7) não podem ser gravados calados; 0 é recusado com aviso; '1o' (letra o no lugar do zero) tem que avisar; '12 cx' por cima de um 12 já gravado não pode apagar o 12 sem avisar.",
+  "tela": "#painel",
+  "prep": "amostra",
+  "bibliotecas": false,
+  "passos": [
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "coluna": "Cx/camada",
+          "linha": 1
+        }
+      },
+      "max": 60
+    },
+    {
+      "conferir": {
+        "js": "document.activeElement.dataset.amb === '7702|1|lay'"
+      }
+    },
+    {
+      "anotar": "Vírgula: 6,5 caixas por camada"
+    },
+    {
+      "digitar": "6,5"
+    },
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "coluna": "Camadas",
+          "linha": 1
+        }
+      }
+    },
+    {
+      "mostrar": "'gravado: ' + JSON.stringify(M.banco['7702'][1].lay) + ' · avisos: ' + JSON.stringify(window.__avisos)"
+    },
+    {
+      "conferir": {
+        "js": "M.banco['7702'][1].lay === '' || Number.isInteger(M.banco['7702'][1].lay)"
+      }
+    },
+    {
+      "anotar": "Número absurdo: 77 camadas (dedo escorregou, era 7)"
+    },
+    {
+      "digitar": "77"
+    },
+    {
+      "tecla": "Tab",
+      "fotoDepois": "depois-do-77"
+    },
+    {
+      "mostrar": "'gravado: ' + JSON.stringify(M.banco['7702'][1]) + ' · linhas com Frijob na lista: ' + [...document.querySelectorAll('#amPainel tbody tr')].filter(tr => /Frijob/.test(tr.textContent)).length + ' · ' + document.querySelector('#amPainel summary').innerText.split('\\n').slice(0, 2).join(' ')"
+    },
+    {
+      "conferir": {
+        "js": "M.banco['7702'][1].alt !== 77"
+      }
+    },
+    {
+      "anotar": "Zero em Cx/camada (Patinho Ramax, agora na 1ª linha)"
+    },
+    {
+      "digitar": "0"
+    },
+    {
+      "tecla": "Tab",
+      "espera": {
+        "aviso": {
+          "contem": "maior que zero"
+        },
+        "js": "M.banco['7702'][2].lay === ''",
+        "foco": {
+          "coluna": "Camadas",
+          "linha": 1
+        }
+      }
+    },
+    {
+      "anotar": "Letra o no lugar do zero: '1o' camadas (queria 10)"
+    },
+    {
+      "digitar": "1o"
+    },
+    {
+      "tecla": "Tab",
+      "espera": {
+        "aviso": {
+          "contem": "número"
+        }
+      }
+    },
+    {
+      "mostrar": "'Camadas do Ramax: ' + JSON.stringify(M.banco['7702'][2].alt) + ' · foco: ' + (document.activeElement.dataset.amb || document.activeElement.tagName)"
+    },
+    {
+      "anotar": "Apresuntado: grava 12 em Cx/camada, volta com Shift+Tab e digita '12 cx' por cima"
+    },
+    {
+      "conferir": {
+        "js": "document.activeElement.dataset.amb === '77112|0|lay'"
+      }
+    },
+    {
+      "digitar": "12"
+    },
+    {
+      "tecla": "Tab",
+      "espera": {
+        "js": "M.banco['77112'][0].lay === 12"
+      }
+    },
+    {
+      "tecla": "Shift+Tab",
+      "espera": {
+        "js": "document.activeElement.dataset.amb === '77112|0|lay' && document.activeElement.value === '12'"
+      }
+    },
+    {
+      "digitar": "12 cx"
+    },
+    {
+      "tecla": "Tab"
+    },
+    {
+      "mostrar": "'Cx/camada do Apresuntado: ' + JSON.stringify(M.banco['77112'][0].lay) + ' · campo: \"' + document.querySelector('input[data-amb=\"77112|0|lay\"]').value + '\"'"
+    },
+    {
+      "conferir": {
+        "js": "M.banco['77112'][0].lay === 12"
+      },
+      "foto": "apresuntado"
+    },
+    {
+      "conferir": {
+        "semErros": true
+      }
+    }
+  ]
+}

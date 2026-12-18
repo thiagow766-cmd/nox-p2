@@ -1,0 +1,278 @@
+{
+  "nome": "Triagem: resolver pendência e não perder trabalho — F5 no meio e Novo dia por engano",
+  "objetivo": "Só com teclado: resolver a pendência do CONTRA FILE (faltam 3 cx → 183 caixas que desceram) e recarregar (F5) 1,5 s depois (tem que ficar); digitar as caixas da LING TOSCANA, sair do campo e apertar F5 logo em seguida (o app promete gravar na hora ao fechar); digitar a tara da LING TOSCANA e apertar F5 sem sair do campo; abrir o Novo dia e cancelar com Esc (o turno fica e o foco volta para o botão); e apertar Enter duas vezes no Novo dia (o turno não pode sumir por engano). Prova pelo S (dec, recs) e pelos contadores da tela.",
+  "tela": "#triagem",
+  "prep": "amostra",
+  "bibliotecas": false,
+  "passos": [
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#tabs button[data-tab='pend']"
+        }
+      },
+      "max": 60
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "document.querySelectorAll('#list article').length === 2",
+        "texto": {
+          "seletor": "#list",
+          "contem": "CONTRA FILE"
+        }
+      }
+    },
+    {
+      "anotar": "O cartão do produto só abre com o mouse no nome; pelo teclado o caminho é 'Abrir / fechar todos'."
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#tabs button[data-act='abrirTodos']"
+        }
+      },
+      "max": 12
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "existe": "#list article[data-it='640058'] input[data-f='caixas']"
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#list article[data-it='640058'] input[data-f='caixas']"
+        }
+      },
+      "max": 60
+    },
+    {
+      "conferir": {
+        "valor": {
+          "seletor": "#list article[data-it='640058'] input[data-f='caixas']",
+          "igual": "180"
+        },
+        "texto": {
+          "seletor": "#list article[data-it='640058']",
+          "contem": "FALTAM 3 cx"
+        }
+      },
+      "fotoDepois": "pendencia-contra-file"
+    },
+    {
+      "tecla": "Control+a"
+    },
+    {
+      "digitar": "183"
+    },
+    {
+      "tecla": "Tab",
+      "espera": {
+        "js": "S.dec['640058'].caixas === 183 && !pend(achar('640058'))",
+        "texto": {
+          "seletor": "#tabs",
+          "contem": "Com pendência · 1"
+        }
+      },
+      "fotoDepois": "pendencia-resolvida"
+    },
+    {
+      "esperar": 1500
+    },
+    {
+      "recarregar": true
+    },
+    {
+      "conferir": {
+        "js": "S.recs.length === 157 && S.dec['640058'].caixas === 183",
+        "texto": {
+          "seletor": "#tabs",
+          "contem": "Com pendência · 1"
+        }
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#tabs button[data-tab='pend']"
+        }
+      },
+      "max": 60
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "document.querySelectorAll('#list article').length === 1",
+        "texto": {
+          "seletor": "#list",
+          "contem": "LING TOSCANA FRIMESA"
+        }
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#tabs button[data-act='abrirTodos']"
+        }
+      },
+      "max": 12
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "existe": "#list article[data-it='529433'] input[data-f='caixas']"
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#list article[data-it='529433'] input[data-f='caixas']"
+        }
+      },
+      "max": 120
+    },
+    {
+      "digitar": "100"
+    },
+    {
+      "tecla": "Tab",
+      "espera": {
+        "js": "S.dec['529433'].caixas === 100"
+      }
+    },
+    {
+      "anotar": "F5 logo depois de sair do campo (o app diz que grava na hora ao fechar ou trocar de aba)."
+    },
+    {
+      "recarregar": true
+    },
+    {
+      "conferir": {
+        "js": "!!S.dec['529433'] && S.dec['529433'].caixas === 100"
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#tabs button[data-tab='pend']"
+        }
+      },
+      "max": 60
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "texto": {
+          "seletor": "#list",
+          "contem": "LING TOSCANA FRIMESA"
+        }
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#tabs button[data-act='abrirTodos']"
+        }
+      },
+      "max": 12
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "existe": "#list article[data-it='529433'] input[data-f='tara.cx']"
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#list article[data-it='529433'] input[data-f='tara.cx']"
+        }
+      },
+      "max": 120
+    },
+    {
+      "digitar": "1,8"
+    },
+    {
+      "anotar": "F5 com o cursor ainda no campo 'Tara da caixa (kg)' (sem Tab nem Enter), como quando o PC trava ou alguém recarrega no meio."
+    },
+    {
+      "recarregar": true
+    },
+    {
+      "conferir": {
+        "js": "!!S.dec['529433'] && S.dec['529433'].tara.cx === 1.8"
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#novodia"
+        }
+      },
+      "max": 60
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "janela": {
+          "contem": "Começar um novo dia"
+        },
+        "foco": {
+          "nome": "Cancelar"
+        }
+      },
+      "fotoDepois": "janela-novo-dia"
+    },
+    {
+      "tecla": "Escape",
+      "espera": {
+        "semJanela": true,
+        "js": "S.recs.length === 157"
+      }
+    },
+    {
+      "conferir": {
+        "foco": {
+          "seletor": "#novodia"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "janela": {
+          "contem": "Começar um novo dia"
+        }
+      }
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "esperar": 600
+    },
+    {
+      "conferir": {
+        "js": "S.recs.length === 157",
+        "semErros": true
+      },
+      "fotoDepois": "depois-de-enter-duas-vezes"
+    },
+    {
+      "mostrar": "turnosLerMes('2026-12').then(L => L.length + ' turno(s) guardado(s) em Histórico de dias: ' + L.map(x => (x.turno || '?') + ' com ' + x.linhas + ' linhas (' + x.motivo + ', por ' + x.por + ')').join(' | '))"
+    }
+  ]
+}

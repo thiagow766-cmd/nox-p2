@@ -1,0 +1,79 @@
+{
+  "nome": "Geral: com uma janela aberta, Ctrl+K não abre a busca por cima (o Tab e o Enter continuam na janela)",
+  "objetivo": "Furo achado pelo Diabo na correção do F-018/F-020: com a janela do Novo dia aberta, Ctrl+K abria a busca por cima, o Tab caía num link da janela de trás e o Enter agia nela. Agora a busca não abre enquanto houver janela; o cursor fica na janela e o Esc fecha a janela e devolve o cursor ao botão.",
+  "tela": "#triagem",
+  "prep": "amostra",
+  "passos": [
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#novodia"
+        }
+      },
+      "max": 60
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "janela": {
+          "contem": "Começar um novo dia"
+        },
+        "foco": {
+          "nome": "Cancelar"
+        }
+      }
+    },
+    {
+      "tecla": "Control+k",
+      "pausa": 300,
+      "conferir": {
+        "js": "!document.getElementById('qk') || document.getElementById('qk').hidden",
+        "foco": {
+          "nome": "Cancelar"
+        },
+        "janela": {
+          "contem": "Começar um novo dia"
+        }
+      }
+    },
+    {
+      "digitar": "pesagem"
+    },
+    {
+      "tecla": "Tab",
+      "conferir": {
+        "js": "!!document.activeElement.closest('#mbox')"
+      }
+    },
+    {
+      "tecla": "Escape",
+      "pausa": 300,
+      "conferir": {
+        "semJanela": true,
+        "js": "S.recs.length === 157",
+        "foco": {
+          "seletor": "#novodia"
+        }
+      }
+    },
+    {
+      "tecla": "Control+k",
+      "conferir": {
+        "foco": {
+          "seletor": "#qkIn"
+        }
+      }
+    },
+    {
+      "tecla": "Escape",
+      "pausa": 300,
+      "conferir": {
+        "foco": {
+          "seletor": "#novodia"
+        },
+        "semErros": true
+      }
+    }
+  ]
+}

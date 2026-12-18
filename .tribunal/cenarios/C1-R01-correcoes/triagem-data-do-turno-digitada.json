@@ -1,0 +1,80 @@
+{
+  "nome": "Triagem: digitar a data do Turno só muda o dia quando a pessoa termina — um dia fechado no caminho não é regravado",
+  "objetivo": "F-032: com um dia 01/12/2026 já fechado na Expedição (loja 5 com Separador e kg) e a memória de cálculo dele guardada, digitar 19/12/2026 no Turno pelo teclado (12 19 2026 no formato do robô, meio segundo por tecla) e confirmar com Enter: o turno vira 19/12, nenhum dia falso aparece na Expedição e o dia 01/12 continua igual. Depois, Esc no meio da digitação volta a data que estava. O dia 01/12 é preparo por código (é o estado de um dia real fechado).",
+  "tela": "#triagem",
+  "prep": [
+    "amostra",
+    {
+      "nome": "dia 01/12 fechado",
+      "js": "const E = expM(); E.dias['2026-12-01'] = { L: { '5': { sep: 'JOAO', pesos: 'MARIA', kg: 812.5, lotes: 3, arqs: ['Memoria do app 01/12/2026'], nota: 'x' }, '7': { sep: 'PEDRO', kg: 640.2, lotes: 2 } }, auto: { '5': { sep: 'JOAO', atac: '', pesos: 'MARIA', cUni: '', cTot: '', kg: 812.5 }, '7': { sep: 'PEDRO', atac: '', pesos: '', cUni: '', cTot: '', kg: 640.2 } } }; M.memHist = M.memHist || {}; M.memHist['2026-12-01'] = { em: '2026-12-02T05:00:00.000Z', lojas: [{ loja: '5', itens: [{ prod: 'PICANHA', liq: 812.5 }] }] }; mudou(); salvarJa();"
+    }
+  ],
+  "bibliotecas": false,
+  "passos": [
+    {
+      "mostrar": "'antes: turno ' + S.turno + ' · dias da Expedição: ' + JSON.stringify(Object.keys(M.exp.dias))"
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#turno"
+        }
+      },
+      "max": 60
+    },
+    {
+      "digitar": "12192026",
+      "atraso": 500
+    },
+    {
+      "esperar": 800
+    },
+    {
+      "conferir": {
+        "js": "S.turno === '2026-12-18'"
+      }
+    },
+    {
+      "tecla": "Enter",
+      "pausa": 600,
+      "conferir": {
+        "js": "S.turno === '2026-12-19'",
+        "texto": {
+          "seletor": "#sub",
+          "contem": "19/12/2026"
+        }
+      }
+    },
+    {
+      "mostrar": "'depois: turno ' + S.turno + ' · dias da Expedição: ' + JSON.stringify(Object.keys(M.exp.dias))"
+    },
+    {
+      "conferir": {
+        "js": "Object.keys(M.exp.dias).every(d => ['2026-12-01', '2026-12-18', '2026-12-19'].indexOf(d) >= 0) && M.exp.dias['2026-12-01'].L['5'].sep === 'JOAO' && M.exp.dias['2026-12-01'].L['5'].kg === 812.5 && !!M.memHist['2026-12-01']"
+      }
+    },
+    {
+      "anotar": "Esc no meio da digitação: começa a digitar outra data e desiste."
+    },
+    {
+      "digitar": "0105",
+      "atraso": 300
+    },
+    {
+      "tecla": "Escape",
+      "pausa": 300,
+      "conferir": {
+        "js": "S.turno === '2026-12-19' && document.getElementById('turno').value === '2026-12-19'"
+      }
+    },
+    {
+      "tecla": "Tab",
+      "pausa": 400,
+      "conferir": {
+        "js": "S.turno === '2026-12-19' && !M.exp.dias['2026-01-05'] && M.exp.dias['2026-12-01'].L['5'].sep === 'JOAO'",
+        "semErros": true
+      }
+    }
+  ]
+}

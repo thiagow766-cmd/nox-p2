@@ -1,0 +1,20 @@
+{
+  "nome": "Geral: trocar de tela pelo menu só com Tab, Shift+Tab e Enter",
+  "objetivo": "Com o pedido de exemplo carregado, anda pelo menu lateral só com teclado (Triagem, Empilhador, Pesagem, Histórico de dias e de volta ao Painel) e confere em cada Enter: endereço, item marcado no menu, caminho no alto (sem os contadores do menu) e onde o foco fica; mede quantos Tab do link do menu até o 1º campo da Pesagem.",
+  "prep": "amostra",
+  "passos": [
+    { "tecla": "Tab", "conferir": { "foco": { "nome": "Pular para a tela", "visivel": true } } },
+    { "tecla": "Tab", "vezes": 2, "conferir": { "foco": { "nome": "Triagem", "tela": "menu", "visivel": true } } },
+    { "tecla": "Enter", "conferir": { "js": "location.hash === '#triagem' && document.querySelector('#nav a.on').dataset.v === 'triagem'", "texto": { "seletor": "#crumb", "igual": "Turno / Triagem" }, "foco": { "nome": "Triagem", "tela": "menu" } } },
+    { "tecla": "Tab", "vezes": 2, "conferir": { "foco": { "nome": "Empilhador", "tela": "menu" } } },
+    { "tecla": "Enter", "conferir": { "js": "location.hash === '#empilhador' && document.querySelector('#nav a.on').dataset.v === 'empilhador'", "texto": { "seletor": "#crumb", "igual": "Turno / Empilhador" }, "foco": { "nome": "Empilhador", "tela": "menu" } }, "fotoDepois": "empilhador-caminho-no-alto" },
+    { "tecla": "Tab", "vezes": 2, "conferir": { "foco": { "nome": "Pesagem", "tela": "menu" } } },
+    { "tecla": "Enter", "conferir": { "js": "location.hash === '#peso' && document.querySelector('#nav a.on').dataset.v === 'peso'", "texto": { "seletor": "#crumb", "igual": "Turno / Pesagem" }, "foco": { "nome": "Pesagem", "tela": "menu" } }, "fotoDepois": "pesagem-caminho-no-alto" },
+    { "anotar": "Do link Pesagem no menu até o 1º Peso bruto: quantos Tab?" },
+    { "tecla": "Tab", "ate": { "foco": { "coluna": "Peso bruto", "linha": 1 } }, "max": 60 },
+    { "tecla": "Shift+Tab", "ate": { "foco": { "nome": "Histórico de dias", "tela": "menu" } }, "max": 40 },
+    { "tecla": "Enter", "conferir": { "js": "location.hash === '#historico' && document.querySelector('#nav a.on').dataset.v === 'historico'", "texto": { "seletor": "#crumb", "igual": "Cadastros / Histórico de dias" }, "foco": { "tela": "menu" } } },
+    { "tecla": "Shift+Tab", "ate": { "foco": { "nome": "Painel do dia", "tela": "menu" } }, "max": 30 },
+    { "tecla": "Enter", "conferir": { "js": "location.hash === '#painel' && !document.getElementById('v-painel').hidden", "texto": { "seletor": "#crumb", "igual": "Turno / Painel do dia" }, "semErros": true } }
+  ]
+}

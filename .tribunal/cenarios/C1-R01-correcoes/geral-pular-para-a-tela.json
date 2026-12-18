@@ -1,0 +1,14 @@
+{
+  "nome": "Geral: 'Pular para a tela' leva do começo da página ao 1º Peso bruto da Pesagem em poucas teclas",
+  "objetivo": "F-003: a 1ª parada do Tab é 'Pular para a tela' (aparece com marca de foco); Enter põe o cursor na tela aberta e o Tab seguinte já entra nela. Antes eram 35 Tab até o 1º Peso bruto. Confere também que o peso digitado é gravado.",
+  "tela": "#peso",
+  "prep": "amostra",
+  "passos": [
+    { "tecla": "Tab", "conferir": { "foco": { "nome": "Pular para a tela", "visivel": true } }, "fotoDepois": "pular-para-a-tela" },
+    { "tecla": "Enter", "conferir": { "foco": { "tela": "peso" } } },
+    { "tecla": "Tab", "ate": { "foco": { "coluna": "Peso bruto", "linha": 1 } }, "max": 10 },
+    { "digitar": "312,5" },
+    { "tecla": "Enter", "espera": { "foco": { "coluna": "Peso bruto", "linha": 2 } } },
+    { "conferir": { "js": "Object.values(S.peso).some(x => x.H === 312.5)", "semErros": true } }
+  ]
+}

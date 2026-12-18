@@ -1,0 +1,25 @@
+{
+  "nome": "Triagem: o que o clique no nome do produto faz (mouse, de propósito) e o jeito de fazer o mesmo pelo teclado",
+  "objetivo": "Cenário de COMPARAÇÃO com o mouse (soTeclado false, de propósito): descobrir o que o clique no nome do produto (div.nm, que o Tab não alcança) faz no cartão do CONTRA FILE, e depois conferir os dois jeitos de teclado de abrir o mesmo cartão: a busca rápida (Ctrl+K → nome → Enter) e 'Abrir / fechar todos', contando os Tab até o campo 'Caixas que desceram' do produto em cada um.",
+  "tela": "#triagem",
+  "prep": "amostra",
+  "bibliotecas": false,
+  "soTeclado": false,
+  "passos": [
+    { "conferir": { "js": "document.querySelector(\"#list article[data-it='640058'] .nm\").tabIndex === -1 && !document.querySelector(\"#list article[data-it='640058'] .ib\")" } },
+    { "clicar": "#list article[data-it='640058'] .nm b", "espera": { "js": "aberto['640058'] === true", "existe": "#list article[data-it='640058'] input[data-f='caixas']" }, "fotoDepois": "clique-abre-o-cartao" },
+    { "clicar": "#list article[data-it='640058'] .nm b", "espera": { "js": "!aberto['640058']", "naoExiste": "#list article[data-it='640058'] .ib" } },
+    { "anotar": "Daqui para a frente só teclado. Jeito 1: busca rápida." },
+    { "tecla": "Control+k", "espera": { "foco": { "seletor": "#qkIn" } } },
+    { "digitar": "contra file" },
+    { "tecla": "Enter", "espera": { "js": "location.hash === '#triagem' && aberto['640058'] === true && document.querySelectorAll('#list article').length === 1", "valor": { "seletor": "#busca", "igual": "640058" }, "existe": "#list article[data-it='640058'] input[data-f='caixas']" }, "fotoDepois": "ctrl-k-abre-o-cartao" },
+    { "tecla": "Tab", "ate": { "foco": { "seletor": "#list article[data-it='640058'] input[data-f='caixas']" } }, "max": 120 },
+    { "anotar": "Jeito 2: limpar a busca e usar 'Abrir / fechar todos' na aba Todos (abre os 14 cartões)." },
+    { "tecla": "Shift+Tab", "ate": { "foco": { "seletor": "#busca" } }, "max": 60 },
+    { "tecla": "Escape", "espera": { "js": "document.querySelectorAll('#list article').length === 14" } },
+    { "tecla": "Shift+Tab", "ate": { "foco": { "seletor": "#tabs button[data-act='abrirTodos']" } }, "max": 5 },
+    { "tecla": "Enter", "espera": { "js": "itens(true).every(i => aberto[i.cod])" } },
+    { "tecla": "Tab", "ate": { "foco": { "seletor": "#list article[data-it='640058'] input[data-f='caixas']" } }, "max": 250 },
+    { "conferir": { "semErros": true } }
+  ]
+}

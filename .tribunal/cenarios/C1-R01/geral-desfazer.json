@@ -1,0 +1,114 @@
+{
+  "nome": "Geral: Ctrl+Z desfaz a última mudança fora de um campo (mesmo em outra tela) e não atrapalha o desfazer dentro do campo",
+  "objetivo": "Com o pedido de exemplo carregado: classifica na Triagem, só com teclado, o produto que falta (LINGUICA CHURRASCO SADIA KG como Peso); dentro do campo Responsável digita e aperta Ctrl+Z (tem que desfazer só o texto do campo, sem mexer na classificação); vai para o Painel do dia pela busca e aperta Ctrl+Z fora de campo (tem que desfazer a classificação e avisar); depois aperta Ctrl+Z mais uma vez e tenta refazer com Ctrl+Y.",
+  "prep": "amostra",
+  "passos": [
+    {
+      "tecla": "Control+k"
+    },
+    {
+      "digitar": "linguica churrasco",
+      "conferir": {
+        "texto": {
+          "seletor": "#qkLista",
+          "contem": "LINGUICA CHURRASCO SADIA"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "js": "location.hash === '#triagem' && !(S.dec['570043'] || {}).tipo"
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "button[data-act='tipo'][data-v='peso'][data-c='570043']"
+        }
+      },
+      "max": 80
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "js": "S.dec['570043'].tipo === 'peso' && document.getElementById('nTri').textContent === ''"
+      },
+      "fotoDepois": "classificado-como-peso"
+    },
+    {
+      "esperar": 800
+    },
+    {
+      "tecla": "Shift+Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#resp"
+        }
+      },
+      "max": 80
+    },
+    {
+      "tecla": "End"
+    },
+    {
+      "digitar": " Jr",
+      "conferir": {
+        "valor": {
+          "seletor": "#resp",
+          "igual": "Thiago Wesle Jr"
+        }
+      }
+    },
+    {
+      "tecla": "Control+z",
+      "conferir": {
+        "valor": {
+          "seletor": "#resp",
+          "igual": "Thiago Wesle"
+        },
+        "js": "S.dec['570043'].tipo === 'peso' && S.resp === 'Thiago Wesle' && !window.__avisos.some(a => a.texto.indexOf('Desfeito') === 0)"
+      }
+    },
+    {
+      "tecla": "Control+k"
+    },
+    {
+      "digitar": "painel do dia"
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "js": "location.hash === '#painel' && S.dec['570043'].tipo === 'peso'"
+      }
+    },
+    {
+      "tecla": "Control+z",
+      "conferir": {
+        "aviso": {
+          "contem": "Desfeito"
+        },
+        "js": "location.hash === '#painel' && !S.dec['570043'].tipo && document.getElementById('nTri').textContent === '1'"
+      },
+      "fotoDepois": "desfeito-no-painel"
+    },
+    {
+      "mostrar": "'linhas de pedido: ' + S.recs.length + ' · pilha do desfazer: ' + UNDO.pilha.length"
+    },
+    {
+      "tecla": "Control+z",
+      "fotoDepois": "segundo-ctrl-z"
+    },
+    {
+      "mostrar": "'linhas de pedido depois do 2º Ctrl+Z: ' + S.recs.length + ' · Painel: ' + document.querySelector('#v-painel .top p').textContent"
+    },
+    {
+      "tecla": "Control+y",
+      "conferir": {
+        "js": "S.recs.length === 157",
+        "semErros": true
+      }
+    }
+  ]
+}

@@ -166,9 +166,10 @@ function trPassos(v, soNovo) {
 }
 function trAbrir(v, soNovo) {
   if (soNovo === undefined) soNovo = trSoLanc(trProg(), v);   // subiu para "vê e mexe": só os passos de lançar
-  trFechar(); TR.v = v; TR.modo = soNovo === 'nov' || soNovo === 'novTodas' ? 'nov' : null; TR.passos = trPassos(v, soNovo); TR.k = 0;
+  const volta = TR.on ? TR.volta : document.activeElement;   // para onde o cursor volta quando o treino fechar (18/12)
+  trFechar(true); TR.v = v; TR.modo = soNovo === 'nov' || soNovo === 'novTodas' ? 'nov' : null; TR.passos = trPassos(v, soNovo); TR.k = 0;
   if (TR.modo === 'nov' && TR.passos.length <= 2) { trNovVisto(v); if (soNovo === 'novTodas') aviso('Nenhuma novidade visível nesta tela agora.'); return; }   // nada novo visível nesta tela agora
-  TR.on = true;
+  TR.on = true; TR.volta = volta && volta !== document.body && !(volta.closest && volta.closest('#trOv')) ? volta : null;
   const ov = document.createElement('div'); ov.id = 'trOv'; ov.innerHTML = '<div class="trHole" id="trHole"></div><div class="trBox" id="trBox" role="dialog" aria-live="polite"></div>'; document.body.appendChild(ov);
   ov.addEventListener('click', e => { const b = e.target.closest('[data-tr]'); if (!b) return; const a = b.dataset.tr; if (a === 'prox') trIr(1); else if (a === 'volta') trIr(-1); else if (a === 'pular') trPular(); });
   window.addEventListener('resize', trDesenhar);
@@ -190,7 +191,11 @@ function trDesenhar() {
   } else { hole.style.display = 'none'; $('trOv').classList.add('trSem'); Object.assign(box.style, { left: '50%', top: '40%', width: Math.min(420, W - 24) + 'px', transform: 'translate(-50%,-50%)' }); }
   const b = box.querySelector('[data-tr="prox"]'); if (b) b.focus({ preventScroll: true });
 }
-function trFechar() { TR.on = false; const o = $('trOv'); if (o) o.remove(); window.removeEventListener('resize', trDesenhar); }
+function trFechar(semVolta) {
+  TR.on = false; const o = $('trOv'); if (o) o.remove(); window.removeEventListener('resize', trDesenhar);
+  const v = TR.volta; TR.volta = null; if (semVolta || !v) return; const a = document.activeElement; if (a && a !== document.body && a.isConnected) return;
+  if (v.isConnected && v.getClientRects().length) v.focus();   // Esc, Pular ou Concluir: o cursor volta para onde estava (ex.: o botão ?)
+}
 function trSalvar() { if (typeof salvarJa === 'function' && S && M) salvarJa(); }
 function trConcluir() {
   const v = TR.v, P = trProg();
