@@ -1,0 +1,284 @@
+{
+ "versao": 1,
+ "criado": "2026-12-18T04:52:24.447Z",
+ "atualizado": "2026-12-18T05:12:02.523Z",
+ "app": {
+  "nome": "NOX P2",
+  "versao": "v0.29.6",
+  "rodaEm": "Navegador (Chrome no PC do trabalho), PWA estático no GitHub Pages; dados no IndexedDB do navegador; nuvem no Firebase e cópia no Google Drive",
+  "endereco": "https://thiagow766-cmd.github.io/nox-p2",
+  "repo": "thiagow766-cmd/nox-p2 (público)"
+ },
+ "ciclo": 1,
+ "plano": [
+  {
+   "n": 1,
+   "foco": "Abertura e navegação geral + Painel do dia + Triagem",
+   "telas": [
+    "geral",
+    "painel",
+    "triagem"
+   ]
+  },
+  {
+   "n": 2,
+   "foco": "Pedidos de atacado + Empilhador + Separação das lojas",
+   "telas": [
+    "atacado",
+    "empilhador",
+    "separacao"
+   ]
+  },
+  {
+   "n": 3,
+   "foco": "Pesagem + Memória de cálculo",
+   "telas": [
+    "peso",
+    "memoria"
+   ]
+  },
+  {
+   "n": 4,
+   "foco": "Pallets 3D + Folhas e PDFs",
+   "telas": [
+    "pallets",
+    "folhas"
+   ]
+  },
+  {
+   "n": 5,
+   "foco": "Expedição (grade) + Painel da expedição + Modo TV",
+   "telas": [
+    "expedicao",
+    "exppainel",
+    "tv"
+   ]
+  },
+  {
+   "n": 6,
+   "foco": "Divergências + Controle de pedidos",
+   "telas": [
+    "divergencias",
+    "cpedidos"
+   ]
+  },
+  {
+   "n": 7,
+   "foco": "Contagem de paletes + Inventário + Rendimento carne",
+   "telas": [
+    "contagem",
+    "inventario",
+    "rendimento"
+   ]
+  },
+  {
+   "n": 8,
+   "foco": "Cadastros + Médias + Sistema de pontuação + Colaboradores + Relatórios",
+   "telas": [
+    "cadastros",
+    "medias",
+    "pontuacao",
+    "colaboradores",
+    "relatorios"
+   ]
+  },
+  {
+   "n": 9,
+   "foco": "Segurança e login + Histórico de dias + Backup + Novo dia",
+   "telas": [
+    "seguranca",
+    "historico",
+    "geral"
+   ]
+  },
+  {
+   "n": 10,
+   "foco": "Turno inteiro de ponta a ponta só com teclado + re-teste do que foi corrigido ou contestado",
+   "telas": [
+    "geral"
+   ]
+  }
+ ],
+ "rodadas": [],
+ "achados": [
+  {
+   "id": "F-001",
+   "tipo": "teclado",
+   "tela": "peso",
+   "titulo": "Pesagem: ↓ ou Enter depois de digitar o Peso bruto pula para Qtd cxs da mesma linha e o que se digita em seguida é somado às caixas (200 virou 20012 caixas gravadas)",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "preparacao",
+   "rodada": null,
+   "criado": "2026-12-18T04:52:49.541Z",
+   "atualizado": "2026-12-18T04:52:49.541Z",
+   "historico": [
+    {
+     "quando": "2026-12-18T04:52:49.541Z",
+     "status": "a-validar",
+     "por": "preparacao",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "v0.20.0"
+   ],
+   "detalhe": "Com o pedido de exemplo, Peso bruto da linha 1 = 312,5 e seta ↓: o foco vai para Qtd cxs da MESMA linha (devia ir para o Peso bruto da linha 2). O 12 que já estava lá não fica selecionado; digitar 200 deixa 20012 e o app grava I = 20012. Causa provável: operacao.js, change da Pesagem — a conta de 'moveu' (activeElement !== t) dá falso durante o change disparado pelo foco, e prox.focus() não seleciona o texto.",
+   "esperado": "↓/Enter descem para o Peso bruto do próximo lote (regra da v0.20.0) e nenhum número já preenchido recebe texto acrescentado",
+   "obtido": "foco em Qtd cxs da linha 1; S.peso = {H: 312.5, I: 20012}",
+   "evidencia": ".tribunal/cenarios/T-001-pesagem-seta-depois-de-digitar.json (robô: FALHOU)",
+   "sugestao": "No change da Pesagem, decidir o 'moveu' pela tecla que causou a saída (guardar a última tecla no keydown) em vez do activeElement; e ao pular para o próximo campo usar focus()+select()."
+  },
+  {
+   "id": "F-002",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Pesagem: número inválido em Qtd cxs é descartado em silêncio (sem aviso) e o app volta ao valor da Triagem",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "preparacao",
+   "rodada": null,
+   "criado": "2026-12-18T04:52:49.591Z",
+   "atualizado": "2026-12-18T04:52:49.591Z",
+   "historico": [
+    {
+     "quando": "2026-12-18T04:52:49.591Z",
+     "status": "a-validar",
+     "por": "preparacao",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Digitar '1.068,51212' em Qtd cxs e sair do campo: numV devolve vazio, o app grava I = '' e não mostra aviso; a pessoa acha que gravou.",
+   "esperado": "Aviso 'Qtd de caixas: só número inteiro' (como já existe para número quebrado) e o campo continua com o que foi digitado para corrigir",
+   "obtido": "sem aviso; S.peso I = ''",
+   "evidencia": "rastro do robô na preparação (debug pesagem enter)",
+   "sugestao": "Tratar numV(...) === '' com texto não vazio como entrada inválida e avisar, igual ao peso bruto."
+  },
+  {
+   "id": "F-003",
+   "tipo": "teclado",
+   "tela": "geral",
+   "titulo": "Falta 'Pular para o conteúdo': na Pesagem o primeiro campo só chega no 35º Tab (antes passam 23 itens do menu e 6 botões da barra de cima)",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "preparacao",
+   "rodada": null,
+   "criado": "2026-12-18T04:52:49.640Z",
+   "atualizado": "2026-12-18T04:52:49.640Z",
+   "historico": [
+    {
+     "quando": "2026-12-18T04:52:49.640Z",
+     "status": "a-validar",
+     "por": "preparacao",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Mapa do Tab (robo.cjs mapa '#peso' --prep amostra): paradas 1–23 menu, 24–29 barra de cima, 30–34 filtros e '+ fornecedor', 35 = Peso bruto da 1ª linha. Vale para todas as telas.",
+   "esperado": "Um Tab (ou atalho) leva direto ao primeiro campo da tela (WCAG 2.4.1, bloco repetido pode ser pulado)",
+   "obtido": "35 Tabs",
+   "evidencia": "robo.cjs mapa '#peso' --prep amostra",
+   "sugestao": "Link 'Pular para o conteúdo' como primeiro item focável e, ao trocar de tela, levar o foco para o título/primeiro campo da tela."
+  },
+  {
+   "id": "F-004",
+   "tipo": "teclado",
+   "tela": "geral",
+   "titulo": "Depois de abrir uma tela pela busca rápida (Ctrl+K → Enter) o foco volta para o começo da página; o Tab seguinte cai no menu e um Enter ali abre outra tela",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "preparacao",
+   "rodada": null,
+   "criado": "2026-12-18T04:52:49.690Z",
+   "atualizado": "2026-12-18T04:52:49.690Z",
+   "historico": [
+    {
+     "quando": "2026-12-18T04:52:49.690Z",
+     "status": "a-validar",
+     "por": "preparacao",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Ctrl+K, 'pesagem', Enter: a Pesagem abre mas o foco fica na página; 6 Tabs depois o foco estava em 'Separação das lojas' no menu e o Enter seguinte trocou de tela.",
+   "esperado": "Ao abrir a tela pela busca, o foco vai para o primeiro campo (ou o título) da tela aberta",
+   "obtido": "foco na página; próximo Tab no menu",
+   "evidencia": ".claude/skills/tribunal/exemplos/pesagem-teclado.json (1ª versão do exemplo)",
+   "sugestao": "Depois de rota(), focar o primeiro campo editável da seção (ou o h1 com tabindex=-1)."
+  },
+  {
+   "id": "F-005",
+   "tipo": "teclado",
+   "tela": "peso",
+   "titulo": "Esc não desfaz o que foi digitado no campo (Pesagem)",
+   "severidade": "baixa",
+   "status": "a-validar",
+   "origem": "preparacao",
+   "rodada": null,
+   "criado": "2026-12-18T04:52:49.739Z",
+   "atualizado": "2026-12-18T04:52:49.739Z",
+   "historico": [
+    {
+     "quando": "2026-12-18T04:52:49.739Z",
+     "status": "a-validar",
+     "por": "preparacao",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "robo.cjs tabelas '#peso': digitar 9 no fim do Peso bruto e apertar Esc deixa o 9 lá.",
+   "esperado": "Esc devolve o valor de antes de começar a digitar (como no Excel)",
+   "obtido": "valor continua alterado",
+   "evidencia": "robo.cjs tabelas '#peso' --prep amostra",
+   "sugestao": "No teclado global (ui.js), guardar o valor no focus e devolver no Esc quando o campo foi alterado."
+  }
+ ],
+ "decisoes": [],
+ "testes": [
+  {
+   "id": "T-001",
+   "nome": "Pesagem: ↓ depois de digitar o Peso bruto desce para o próximo lote e não mexe nas caixas",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/T-001-pesagem-seta-depois-de-digitar.json",
+   "criado": "2026-12-18T04:52:49.788Z",
+   "historico": [
+    {
+     "quando": "2026-12-18T04:52:49.788Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": null,
+     "obs": "Teste da preparação; prova o F-001. Ainda não julgado pelo Juiz."
+    }
+   ],
+   "achados": [
+    "F-001"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "falhou",
+    "juiz": null,
+    "obs": "Teste da preparação; prova o F-001. Ainda não julgado pelo Juiz."
+   },
+   "atualizado": "2026-12-18T04:52:49.788Z"
+  }
+ ],
+ "teclado": {
+  "peso": {
+   "historico": [
+    {
+     "rodada": null,
+     "nota": 2
+    },
+    {
+     "rodada": null,
+     "nota": 1
+    }
+   ],
+   "nota": 1,
+   "obs": "Provisória (preparação, régua de references/teclado.md): ↓ ou Enter logo depois de digitar o Peso bruto podem gravar caixas erradas (F-001, a validar). Setas, Tab e marca de foco funcionam; o 1º campo fica a ~35 Tabs (F-003); Esc não desfaz (F-005).",
+   "rodada": null,
+   "atualizado": "2026-12-18T05:12:02.522Z"
+  }
+ },
+ "diabo": {
+  "notas": [],
+  "barradas": []
+ }
+}

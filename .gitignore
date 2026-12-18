@@ -1,1 +1,5 @@
-.claude/
+# ferramentas locais do Claude Code ficam fora do git,
+# menos as skills e os agentes do Tribunal/Diabo (são do projeto)
+.claude/*
+!.claude/skills/
+!.claude/agents/

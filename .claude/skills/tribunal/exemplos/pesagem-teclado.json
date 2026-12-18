@@ -1,0 +1,21 @@
+{
+  "nome": "Exemplo — Pesagem só com teclado: abrir pela busca e pesar o 1º lote",
+  "objetivo": "Um conferente abre a Pesagem pelo Ctrl+K, chega no Peso bruto da 1ª linha só com Tab, digita o peso no jeito brasileiro e segue com Tab para as caixas. O peso tem que ficar gravado e o líquido aparecer.",
+  "tela": "#painel",
+  "prep": "amostra",
+  "largura": 1536,
+  "altura": 864,
+  "soTeclado": true,
+  "passos": [
+    { "tecla": "Control+k", "espera": { "foco": { "seletor": "#qkIn" } } },
+    { "digitar": "pesagem" },
+    { "tecla": "Enter", "espera": { "js": "location.hash === '#peso'" }, "foto": "pesagem-aberta" },
+    { "anotar": "Depois da busca o foco volta para o começo da página: conta quantos Tab até o primeiro Peso bruto" },
+    { "tecla": "Tab", "ate": { "foco": { "coluna": "Peso bruto", "linha": 1 } }, "max": 60 },
+    { "digitar": "312,5" },
+    { "tecla": "Tab", "espera": { "foco": { "coluna": "Qtd cxs", "linha": 1 } } },
+    { "mostrar": "JSON.stringify(Object.values(S.peso))" },
+    { "conferir": { "js": "Object.values(S.peso).some(x => x.H === 312.5)", "semErros": true } },
+    { "conferir": { "texto": { "seletor": "#v-peso table tbody tr:nth-child(1) td:nth-child(11)", "contem": "300" } }, "foto": "liquido" }
+  ]
+}
