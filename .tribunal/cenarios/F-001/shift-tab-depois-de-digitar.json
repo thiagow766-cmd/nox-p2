@@ -1,0 +1,15 @@
+{
+  "nome": "Pesagem: Shift+Tab depois de digitar o Peso bruto volta para o campo anterior (não pula para a Qtd cxs)",
+  "objetivo": "Mesma causa do F-001, pelo Shift+Tab: voltar um campo depois de digitar o peso tem que voltar, não ir para a frente.",
+  "tela": "#peso",
+  "prep": "amostra",
+  "soTeclado": true,
+  "passos": [
+    { "tecla": "Tab", "ate": { "foco": { "coluna": "Peso bruto", "linha": 2 } }, "max": 80 },
+    { "digitar": "200" },
+    { "tecla": "Shift+Tab", "espera": { "foco": { "nome": "fornecedor", "linha": 2 } } },
+    { "tecla": "Tab", "espera": { "foco": { "coluna": "Peso bruto", "linha": 2 } } },
+    { "mostrar": "JSON.stringify(Object.entries(S.peso))" },
+    { "conferir": { "js": "Object.values(S.peso).length === 1 && Object.values(S.peso)[0].H === 200 && Object.values(S.peso)[0].I === undefined", "semErros": true } }
+  ]
+}

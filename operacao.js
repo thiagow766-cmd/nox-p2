@@ -356,9 +356,12 @@ $('v-peso').addEventListener('change', e => {
   if ((col === 'M' && v !== '' && v < 0)) { aviso('Tara do palete: só número positivo.', 'bad'); desenhar(); return; }
   o[col] = v; if (col === 'H' || col === 'I' || col === 'M') delete o.ok; if (Object.keys(o).every(c => vaz(o[c]))) delete S.peso[k];
   const x = (S.peso[k] || {}); if (!vaz(x.H) && !vaz(x.M) && n_(x.M) > n_(x.H)) aviso('A tara do palete está maior que o peso bruto — confira.', 'bad');
-  const moveu = document.activeElement && document.activeElement !== t && document.activeElement !== document.body;   // já andou com as setas/Enter: não pula de novo
+  // pula sozinho para a próxima coluna só quando saiu com Tab; com setas, Enter, Shift+Tab ou clique o cursor vai para
+  // onde a pessoa mandou (o ui.js cuida disso) — antes ia para a Qtd cxs e o próximo número grudava nela (20012 caixas)
+  const pula = typeof saiuComTab !== 'undefined' && saiuComTab;
   mudou(); desenhar();
-  const prox = document.querySelector('[data-pk="' + CSS.escape(k) + '"][data-col="' + ({ H: 'I', I: 'M', M: 'H' }[col] || 'H') + '"]'); if (prox && col !== 'M' && !moveu) prox.focus();
+  const prox = document.querySelector('[data-pk="' + CSS.escape(k) + '"][data-col="' + ({ H: 'I', I: 'M', M: 'H' }[col] || 'H') + '"]');
+  if (prox && col !== 'M' && pula) { prox.focus(); try { if (prox.select) prox.select(); } catch (er) {} }   // texto marcado: o que digitar troca a sugestão
 });
 /** Célula da Tara palete: total e a marca de cada pallet; clique abre os pallets. */
 function palCel(x) {

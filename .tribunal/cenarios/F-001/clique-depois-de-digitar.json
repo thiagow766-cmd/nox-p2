@@ -1,0 +1,17 @@
+{
+  "nome": "Pesagem: clicar no Peso bruto de outro lote depois de digitar o peso leva o cursor para lá (não para a Qtd cxs)",
+  "objetivo": "Mesma causa do F-001, pelo mouse: depois de digitar o peso, a pessoa clica no peso de outro lote e digita. O número tem que ir para onde ela clicou, não para a Qtd cxs do lote anterior (antes gravava 250 caixas no lote 1).",
+  "tela": "#peso",
+  "prep": "amostra",
+  "soTeclado": false,
+  "passos": [
+    { "tecla": "Tab", "ate": { "foco": { "coluna": "Peso bruto", "linha": 1 } }, "max": 60 },
+    { "digitar": "312,5" },
+    { "clicar": "#v-peso table.peso tbody tr:nth-child(3) input[data-col=\"H\"]", "espera": { "foco": { "coluna": "Peso bruto", "linha": 3 } } },
+    { "digitar": "250" },
+    { "tecla": "Tab", "espera": { "foco": { "coluna": "Qtd cxs", "linha": 3 } } },
+    { "mostrar": "JSON.stringify(Object.entries(S.peso))" },
+    { "conferir": { "js": "Object.values(S.peso).every(x => x.I === undefined)" }, "foto": "caixas-intactas" },
+    { "conferir": { "js": "Object.values(S.peso).map(x => x.H).sort().join(';') === '250;312.5'", "semErros": true } }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "nome": "Pesagem: ↑ depois de digitar o Peso bruto sobe para o lote de cima e não mexe nas caixas",
+  "objetivo": "F-001 pela seta ↑: corrigir o peso do lote de cima logo depois de digitar o de baixo.",
+  "tela": "#peso",
+  "prep": "amostra",
+  "soTeclado": true,
+  "passos": [
+    { "tecla": "Tab", "ate": { "foco": { "coluna": "Peso bruto", "linha": 1 } }, "max": 60 },
+    { "tecla": "ArrowDown", "espera": { "foco": { "coluna": "Peso bruto", "linha": 2 } } },
+    { "digitar": "200" },
+    { "tecla": "ArrowUp", "espera": { "foco": { "coluna": "Peso bruto", "linha": 1 } } },
+    { "digitar": "150" },
+    { "tecla": "ArrowDown", "espera": { "foco": { "coluna": "Peso bruto", "linha": 2 } } },
+    { "mostrar": "JSON.stringify(Object.entries(S.peso))" },
+    { "conferir": { "js": "Object.values(S.peso).every(x => x.I === undefined)" } },
+    { "conferir": { "js": "Object.values(S.peso).map(x => x.H).sort().join(';') === '150;200'", "semErros": true } }
+  ]
+}

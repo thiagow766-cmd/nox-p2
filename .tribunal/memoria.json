@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-18T05:12:02.523Z",
+ "atualizado": "2026-12-18T05:39:09.298Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.6",
@@ -107,17 +107,31 @@
    "tela": "peso",
    "titulo": "Pesagem: ↓ ou Enter depois de digitar o Peso bruto pula para Qtd cxs da mesma linha e o que se digita em seguida é somado às caixas (200 virou 20012 caixas gravadas)",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "preparacao",
    "rodada": null,
    "criado": "2026-12-18T04:52:49.541Z",
-   "atualizado": "2026-12-18T04:52:49.541Z",
+   "atualizado": "2026-12-18T05:38:01.722Z",
    "historico": [
     {
      "quando": "2026-12-18T04:52:49.541Z",
      "status": "a-validar",
      "por": "preparacao",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-18T05:37:19.447Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "Ao corrigir (18/12), o robô achou o mesmo defeito por outros caminhos na v0.29.6: Enter (200 → 20012 caixas), ↑ (150 → 1505), → e Tab (15 → 1512, o cursor chegava na Qtd cxs sem marcar a sugestão), clique no peso de outro lote (25012 caixas no lote anterior) e Shift+Tab (ia para a frente, para a Qtd cxs). Causa: o change do campo grava e redesenha a tela no meio da troca de campo; o destino sumia e a Pesagem levava o cursor para a Qtd cxs. Cenários em .tribunal/cenarios/F-001/."
+    },
+    {
+     "quando": "2026-12-18T05:38:01.722Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "Corrigido na v0.29.7 (branch claude/sleepy-hamilton-87wfc7, não publicado): ui.js leva o cursor para onde a seta/Tab/clique mandou mesmo se a tela redesenhar; a Pesagem só pula de coluna com Tab e marca a sugestão. Provas: T-001 a T-007 passam (falham na v0.29.6). Falta o Juiz validar o achado e verificar a correção na R01."
     }
    ],
    "ref": [
@@ -228,6 +242,42 @@
    "obtido": "valor continua alterado",
    "evidencia": "robo.cjs tabelas '#peso' --prep amostra",
    "sugestao": "No teclado global (ui.js), guardar o valor no focus e devolver no Esc quando o campo foi alterado."
+  },
+  {
+   "id": "F-006",
+   "tipo": "teclado",
+   "tela": "geral",
+   "titulo": "Painel do dia, Empilhador (Unitário) e Expedição: depois de editar um campo e apertar Tab, o cursor se perde e o próximo Tab começa do menu",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": null,
+   "criado": "2026-12-18T05:37:19.502Z",
+   "atualizado": "2026-12-18T05:38:01.784Z",
+   "historico": [
+    {
+     "quando": "2026-12-18T05:37:19.502Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-18T05:38:01.784Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "Corrigido junto com o F-001 na v0.29.7 (mesma mudança no ui.js). Prova: robo.cjs tabelas em #painel, #empilhador e #expedicao ('foco fica depois de gravar' ✓). Falta o Juiz verificar (Painel na R01)."
+    }
+   ],
+   "ref": [
+    "F-001"
+   ],
+   "detalhe": "Achado pelo robô (modo tabelas, checagem 'foco fica depois de gravar') ao comparar antes e depois da correção do F-001: muda o último dígito de um campo da tabela e aperta Tab.",
+   "esperado": "o cursor vai para o próximo campo (regra da v0.20.0: depois de salvar e redesenhar, o cursor continua no lugar)",
+   "obtido": "na v0.29.6 o cursor fica na página (nenhum campo); para voltar à tabela são dezenas de Tabs",
+   "evidencia": "robo.cjs tabelas '#painel' / '#empilhador' / '#expedicao' --prep amostra: 'foco fica depois de gravar ✗' na v0.29.6 e ✓ na v0.29.7",
+   "sugestao": "corrigido junto com o F-001 (ui.js anota o destino do Tab/clique e devolve o cursor se ele se perder)"
   }
  ],
  "decisoes": [],
@@ -245,6 +295,20 @@
      "resultado": "falhou",
      "juiz": null,
      "obs": "Teste da preparação; prova o F-001. Ainda não julgado pelo Juiz."
+    },
+    {
+     "quando": "2026-12-18T05:37:29.847Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    },
+    {
+     "quando": "2026-12-18T05:38:41.387Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -252,11 +316,251 @@
    ],
    "ultimo": {
     "rodada": null,
-    "resultado": "falhou",
-    "juiz": null,
-    "obs": "Teste da preparação; prova o F-001. Ainda não julgado pelo Juiz."
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-18T04:52:49.788Z"
+   "atualizado": "2026-12-18T05:38:41.387Z"
+  },
+  {
+   "id": "T-002",
+   "nome": "Pesagem: Enter depois de digitar o Peso bruto desce para o próximo lote e não mexe nas caixas",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/F-001/enter-depois-de-digitar.json",
+   "criado": "2026-12-18T05:37:24.437Z",
+   "historico": [
+    {
+     "quando": "2026-12-18T05:37:24.437Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Teste da correção do F-001 (v0.29.7): falha na v0.29.6 e passa na v0.29.7. Ainda não julgado pelo Juiz."
+    },
+    {
+     "quando": "2026-12-18T05:37:34.432Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    },
+    {
+     "quando": "2026-12-18T05:38:46.080Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-001"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
+   },
+   "atualizado": "2026-12-18T05:38:46.080Z"
+  },
+  {
+   "id": "T-003",
+   "nome": "Pesagem: ↑ depois de digitar o Peso bruto sobe para o lote de cima e não mexe nas caixas",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/F-001/seta-cima-depois-de-digitar.json",
+   "criado": "2026-12-18T05:37:24.514Z",
+   "historico": [
+    {
+     "quando": "2026-12-18T05:37:24.514Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Teste da correção do F-001 (v0.29.7): falha na v0.29.6 e passa na v0.29.7. Ainda não julgado pelo Juiz."
+    },
+    {
+     "quando": "2026-12-18T05:37:39.094Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    },
+    {
+     "quando": "2026-12-18T05:38:50.664Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-001"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
+   },
+   "atualizado": "2026-12-18T05:38:50.664Z"
+  },
+  {
+   "id": "T-004",
+   "nome": "Pesagem: → depois do Peso bruto vai para Qtd cxs com a sugestão marcada; digitar troca a sugestão; ↓ desce na mesma coluna",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/F-001/seta-direita-e-caixas.json",
+   "criado": "2026-12-18T05:37:24.599Z",
+   "historico": [
+    {
+     "quando": "2026-12-18T05:37:24.599Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Teste da correção do F-001 (v0.29.7): falha na v0.29.6 e passa na v0.29.7. Ainda não julgado pelo Juiz."
+    },
+    {
+     "quando": "2026-12-18T05:37:43.569Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    },
+    {
+     "quando": "2026-12-18T05:38:55.261Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-001"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
+   },
+   "atualizado": "2026-12-18T05:38:55.261Z"
+  },
+  {
+   "id": "T-005",
+   "nome": "Pesagem: Tab depois do Peso bruto vai para Qtd cxs com a sugestão marcada; digitar troca a sugestão",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/F-001/tab-depois-de-digitar.json",
+   "criado": "2026-12-18T05:37:24.680Z",
+   "historico": [
+    {
+     "quando": "2026-12-18T05:37:24.680Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Teste da correção do F-001 (v0.29.7): falha na v0.29.6 e passa na v0.29.7. Ainda não julgado pelo Juiz."
+    },
+    {
+     "quando": "2026-12-18T05:37:48.044Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    },
+    {
+     "quando": "2026-12-18T05:38:59.830Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-001"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
+   },
+   "atualizado": "2026-12-18T05:38:59.830Z"
+  },
+  {
+   "id": "T-006",
+   "nome": "Pesagem: clicar no Peso bruto de outro lote depois de digitar o peso leva o cursor para lá (não para a Qtd cxs)",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/F-001/clique-depois-de-digitar.json",
+   "criado": "2026-12-18T05:37:24.761Z",
+   "historico": [
+    {
+     "quando": "2026-12-18T05:37:24.761Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Teste da correção do F-001 (v0.29.7): falha na v0.29.6 e passa na v0.29.7. Ainda não julgado pelo Juiz."
+    },
+    {
+     "quando": "2026-12-18T05:37:52.705Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    },
+    {
+     "quando": "2026-12-18T05:39:04.605Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-001"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
+   },
+   "atualizado": "2026-12-18T05:39:04.605Z"
+  },
+  {
+   "id": "T-007",
+   "nome": "Pesagem: Shift+Tab depois de digitar o Peso bruto volta para o campo anterior (não pula para a Qtd cxs)",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/F-001/shift-tab-depois-de-digitar.json",
+   "criado": "2026-12-18T05:37:24.845Z",
+   "historico": [
+    {
+     "quando": "2026-12-18T05:37:24.845Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Teste da correção do F-001 (v0.29.7): falha na v0.29.6 e passa na v0.29.7. Ainda não julgado pelo Juiz."
+    },
+    {
+     "quando": "2026-12-18T05:37:57.429Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    },
+    {
+     "quando": "2026-12-18T05:39:09.297Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-001"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
+   },
+   "atualizado": "2026-12-18T05:39:09.297Z"
   }
  ],
  "teclado": {

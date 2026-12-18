@@ -1,0 +1,17 @@
+{
+  "nome": "Pesagem: Enter depois de digitar o Peso bruto desce para o próximo lote e não mexe nas caixas",
+  "objetivo": "F-001 pelo Enter (regra da v0.20.0: Enter faz o mesmo que a seta ↓ nas tabelas). Pesar lote atrás de lote: digita o peso, Enter, digita o próximo.",
+  "tela": "#peso",
+  "prep": "amostra",
+  "soTeclado": true,
+  "passos": [
+    { "tecla": "Tab", "ate": { "foco": { "coluna": "Peso bruto", "linha": 1 } }, "max": 60 },
+    { "digitar": "312,5" },
+    { "tecla": "Enter", "espera": { "foco": { "coluna": "Peso bruto", "linha": 2 } } },
+    { "digitar": "200" },
+    { "tecla": "Enter", "espera": { "foco": { "coluna": "Peso bruto", "linha": 3 } } },
+    { "mostrar": "JSON.stringify(Object.entries(S.peso))" },
+    { "conferir": { "js": "Object.values(S.peso).every(x => x.I === undefined)" }, "foto": "caixas-intactas" },
+    { "conferir": { "js": "Object.values(S.peso).map(x => x.H).sort().join(';') === '200;312.5'", "semErros": true } }
+  ]
+}

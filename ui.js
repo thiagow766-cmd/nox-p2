@@ -24,15 +24,44 @@ function desenhar() {
   if (foco && (!document.activeElement || document.activeElement === document.body || !document.activeElement.isConnected)) { const n = document.querySelector(foco); if (n) { n.focus({ preventScroll: true }); try { if (sel && n.setSelectionRange) n.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
 }
 /* ---------- teclado: setas e Enter andam entre os campos de preenchimento (pedido do Thiago, 06/12) ---------- */
-/** Seletor único de um campo pelos atributos data-* e id (para achar o mesmo campo depois de redesenhar). */
-function chaveFoco(el) {
-  if (!el || el === document.body || !el.closest || !el.closest('main') || !/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return null;
+/** Seletor único de um campo pelos atributos data-* e id (para achar o mesmo campo depois de redesenhar).
+ *  solto: o elemento já saiu da tela (foi redesenhado) — aí vale também botão. */
+function chaveFoco(el, solto) {
+  if (!el || el === document.body || !el.closest || !(solto || el.closest('main')) || !(solto ? /^(INPUT|SELECT|TEXTAREA|BUTTON)$/ : /^(INPUT|SELECT|TEXTAREA)$/).test(el.tagName)) return null;
   const at = [...el.attributes].filter(a => a.name.indexOf('data-') === 0 || a.name === 'id'); if (!at.length) return null;
   return el.tagName.toLowerCase() + at.map(a => '[' + a.name + '="' + CSS.escape(a.value) + '"]').join('');
 }
 const campoNav = el => !!el && el.matches && el.matches('input:not([type=hidden]):not([type=date]):not([type=file]):not([type=radio]):not([type=range]), select') && !el.disabled && !el.readOnly && el.offsetParent !== null;
 function colunaDe(td) { let c = 0, x = td; while ((x = x.previousElementSibling)) c += x.colSpan || 1; return c; }
 function campoNaCelula(tr, col) { let c = 0; for (const td of tr.children) { const w = td.colSpan || 1; if (col >= c && col < c + w) { return [...td.querySelectorAll('input,select')].find(campoNav) || null; } c += w; } return null; }
+/* Sair de um campo grava o que foi digitado e pode redesenhar a tela antes de o cursor chegar aonde a pessoa mandou
+   (Tab, Shift+Tab, clique, setas): o destino some da tela e o cursor ficava perdido — ou outro código o levava para
+   outro campo, e o que se digitava a seguir ia parar no lugar errado (era o "20012 caixas" da Pesagem, 18/12).
+   Por isso o destino é anotado antes da troca e, se o cursor se perdeu, ele vai para o mesmo campo na tela nova. */
+let saiuComTab = false;   // true só no instante em que o Tab (para a frente) tira o cursor de um campo: a Pesagem pula de coluna só aí
+const FOCAVEIS = 'a[href], button, input, select, textarea, summary, [tabindex]';
+function vizinhoTab(de, voltar) {   // o campo aonde o Tab (ou Shift+Tab) vai levar o cursor
+  const L = [...document.querySelectorAll(FOCAVEIS)].filter(el => el.tabIndex >= 0 && !el.disabled && el.type !== 'hidden' && el.getClientRects().length && !el.closest('[inert]'));
+  const i = L.indexOf(de); return i < 0 ? null : L[i + (voltar ? -1 : 1)] || null;
+}
+function levarSePerder(destino) {
+  const chave = chaveFoco(destino, true); if (!chave) return;
+  setTimeout(() => {   // depois que o navegador terminou a troca de campo
+    const ativo = document.activeElement; if (ativo && ativo !== document.body && ativo.isConnected) return;   // o cursor chegou em algum lugar: nada a fazer
+    const n = document.querySelector('main ' + chave); if (!n) return;
+    n.focus(); try { if (n.select && n.type !== 'checkbox') n.select(); } catch (er) {}
+  });
+}
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Tab' || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (!e.shiftKey) { saiuComTab = true; setTimeout(() => { saiuComTab = false; }); }
+  const de = e.target; if (!de || !/^(INPUT|SELECT|TEXTAREA)$/.test(de.tagName) || !de.closest('main')) return;   // só campo de preencher grava ao sair
+  const para = vizinhoTab(de, e.shiftKey); if (para) levarSePerder(para);
+}, true);
+document.addEventListener('mousedown', e => {
+  const para = e.target.closest && e.target.closest(FOCAVEIS), de = document.activeElement;
+  if (para && para !== de && para.closest('main') && de && /^(INPUT|SELECT|TEXTAREA)$/.test(de.tagName)) levarSePerder(para);
+}, true);
 document.addEventListener('keydown', e => {
   if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   const t = e.target, k = e.key; if (!campoNav(t) || (t.dataset && t.dataset.g)) return;   // a Contagem de paletes tem o próprio teclado
@@ -57,7 +86,12 @@ document.addEventListener('keydown', e => {
     alvo = L[i + (k === 'ArrowUp' || k === 'ArrowLeft' ? -1 : 1)] || null;
   }
   if (!alvo) return;
-  e.preventDefault(); alvo.focus(); try { if (alvo.select && alvo.type !== 'checkbox') alvo.select(); } catch (er) {}
+  e.preventDefault();
+  // se a tela foi redesenhada ao sair do campo, o destino virou outro campo, igual: o cursor vai para ele já
+  const chave = chaveFoco(alvo);
+  alvo.focus();
+  if (!alvo.isConnected) { const novo = chave && document.querySelector(chave), ativo = document.activeElement; if (!novo || (ativo && ativo !== document.body && ativo.isConnected)) return; alvo = novo; alvo.focus(); }
+  try { if (document.activeElement === alvo && alvo.select && alvo.type !== 'checkbox') alvo.select(); } catch (er) {}
 });
 function contadores() {
   const T = itens(), cl = T.filter(i => !i.tipo).length, emp = T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), ok = emp.filter(i => S.emp[i.cod]).length;
