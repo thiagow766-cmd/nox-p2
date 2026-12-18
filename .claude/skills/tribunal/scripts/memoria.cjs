@@ -366,14 +366,16 @@ function recuperar() {
   if (!fontes.length) { console.log(temLocal ? 'Nenhuma outra branch tem memória: fica a desta pasta.' : 'Nenhuma branch tem memória ainda. Rode: node memoria.cjs iniciar'); return; }
   fontes.sort((a, b) => (b.mem.atualizado || '').localeCompare(a.mem.atualizado || ''));
   let base; if (temLocal) base = ler(); else { base = fontes[0].mem; base.diabo = base.diabo || { notas: [], barradas: [] }; base.teclado = base.teclado || {}; console.log('Memória trazida de ' + fontes[0].ref + ' (a mais nova).'); }
-  for (const f of fontes) { if (!temLocal && f === fontes[0]) continue; const r = juntar(base, f.mem, f.ref); if (r.novos || r.atualizados || r.renumerados) console.log(f.ref + ': ' + r.novos + ' novo(s), ' + r.atualizados + ' atualizado(s), ' + r.renumerados + ' renumerado(s)'); }
+  let mudou = !temLocal;
+  for (const f of fontes) { if (!temLocal && f === fontes[0]) continue; const r = juntar(base, f.mem, f.ref); if (r.novos || r.atualizados || r.renumerados) { mudou = true; console.log(f.ref + ': ' + r.novos + ' novo(s), ' + r.atualizados + ' atualizado(s), ' + r.renumerados + ' renumerado(s)'); } }
   if (!fs.existsSync(DIR)) iniciarPastas();
   let arquivos = 0;
   for (const f of fontes) {
     let lista = []; try { lista = git(['ls-tree', '-r', '--name-only', f.ref, '--', '.tribunal/rodadas', '.tribunal/cenarios', '.tribunal/relatorios', '.tribunal/LEIA-ME.md', '.tribunal/.gitignore']).split('\n').filter(Boolean); } catch (e) { /* nada */ }
     for (const p of lista) { const dest = path.join(RAIZ, p); if (fs.existsSync(dest)) continue; fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.writeFileSync(dest, git(['show', f.ref + ':' + p], true)); arquivos++; }
   }
-  salvar(base); console.log('Memória junta (' + base.achados.length + ' achados, ' + base.rodadas.length + ' rodadas). ' + (arquivos ? arquivos + ' arquivo(s) de rodadas/cenários/relatórios trazidos.' : ''));
+  if (mudou) salvar(base);   // sem novidade não regrava (evita mudança só de data no git)
+  console.log((mudou ? 'Memória junta' : 'Memória já estava em dia') + ' (' + base.achados.length + ' achados, ' + base.rodadas.length + ' rodadas).' + (arquivos ? ' ' + arquivos + ' arquivo(s) de rodadas/cenários/relatórios trazidos.' : ''));
 }
 function iniciarPastas() { ['rodadas', 'cenarios', 'relatorios'].forEach(d => fs.mkdirSync(path.join(DIR, d), { recursive: true })); }
 
