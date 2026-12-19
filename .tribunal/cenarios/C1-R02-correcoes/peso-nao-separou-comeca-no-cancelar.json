@@ -1,0 +1,122 @@
+{
+  "nome": "Pesagem: a janela 'Não separou para a loja' abre no Cancelar (F-055) — dois Enter não tiram o produto da loja",
+  "objetivo": "Com o pedido de exemplo, chegar só com teclado ao primeiro botão 'Não separou' da Pesagem e apertar Enter duas vezes. A janela tem que abrir no Cancelar, o 2º Enter fecha sem tirar o produto da loja e o cursor volta ao botão. Depois, tirar de propósito ('Tirar da loja') tem que funcionar: um produto passa a ter uma loja em 'não separou'.",
+  "tela": "#peso",
+  "prep": "amostra",
+  "passos": [
+    {
+      "conferir": {
+        "js": "Object.values(S.dec || {}).every(d => !(d.ns || []).length)"
+      }
+    },
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "nome": "Pular para a tela"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "foco": {
+          "tela": "peso"
+        }
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "js": "!!document.activeElement && !!document.activeElement.dataset && document.activeElement.dataset.pns !== undefined"
+      },
+      "max": 250
+    },
+    {
+      "mostrar": "'cursor no Não separou de ' + document.activeElement.dataset.pns + ' · loja ' + document.activeElement.dataset.l"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "janela": {
+          "contem": "Não separou"
+        }
+      }
+    },
+    {
+      "conferir": {
+        "foco": {
+          "nome": "Cancelar"
+        }
+      },
+      "foto": "janela-abre-no-cancelar"
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "esperar": 400
+    },
+    {
+      "conferir": {
+        "semJanela": true
+      }
+    },
+    {
+      "conferir": {
+        "js": "Object.values(S.dec || {}).every(d => !(d.ns || []).length)"
+      }
+    },
+    {
+      "conferir": {
+        "js": "!!document.activeElement && !!document.activeElement.dataset && document.activeElement.dataset.pns !== undefined"
+      }
+    },
+    {
+      "anotar": "Agora de propósito: Enter, Shift+Tab até o botão vermelho e Enter."
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "janela": {
+          "contem": "Não separou"
+        }
+      }
+    },
+    {
+      "tecla": "Shift+Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#mbox [data-mb=\"0\"]"
+        }
+      },
+      "max": 4
+    },
+    {
+      "conferir": {
+        "js": "document.activeElement.classList.contains('dng')"
+      }
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "esperar": 500
+    },
+    {
+      "conferir": {
+        "semJanela": true
+      }
+    },
+    {
+      "conferir": {
+        "js": "Object.values(S.dec || {}).filter(d => (d.ns || []).length).length === 1"
+      }
+    },
+    {
+      "conferir": {
+        "semErros": true
+      }
+    }
+  ]
+}

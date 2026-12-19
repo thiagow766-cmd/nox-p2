@@ -1,0 +1,187 @@
+{
+  "nome": "Pedidos de atacado: tirar a Loja 3 da separação pela caixinha Separar e voltar, conferindo Separação e Expedição",
+  "objetivo": "Com Espaço na caixinha 'Separar para a loja 3' do ACHOCOLATADO, a loja sai de S.recs, do 'Vai separar' (23 → 19 cx) e da Separação das lojas, e aparece na Expedição em 'Pedido que não foi separado' com 4 cx, o motivo 'Atacado: loja desmarcada (pedido 4518832)' e quem decidiu (Thiago Wesle), como pede a v0.15.0. Marcando de novo, tudo volta (Loja 3 com 4 cx e a linha some da Expedição). O cursor tem que ficar na caixinha depois do Espaço. Começa da página: 'Pular para a tela', Enter e Tab até a caixinha; troca de tela pelo Ctrl+K.",
+  "tela": "#atacado",
+  "relogio": "2026-12-18T22:30:00",
+  "prep": [
+    "estado:arquivos/estado-atacado.json",
+    {
+      "js": "window.lerSep = (l, p) => { const h = [...document.querySelectorAll('#v-separacao h2')].find(x => x.textContent.trim().startsWith('Loja ' + l + ' ')); if (!h) return 'sem loja'; let n = h.nextElementSibling; while (n && !n.classList.contains('tw')) n = n.nextElementSibling; if (!n) return 'sem tabela'; const tr = [...n.querySelectorAll('tbody tr')].find(r => r.textContent.includes(p)); return tr ? tr.querySelector('b.big').textContent.trim() : 'sem linha'; }; window.lerNaoSep = () => [...document.querySelectorAll('#expNs tbody tr')].map(tr => [...tr.cells].map(c => c.textContent.trim()))",
+      "nome": "leitores da Separação e do quadro 'Pedido que não foi separado' (só leem a tela)"
+    }
+  ],
+  "bibliotecas": false,
+  "passos": [
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "nome": "Pular para a tela"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "foco": {
+          "tela": "atacado"
+        }
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "js": "(e => e.dataset.k === '0' && e.dataset.al === '3' && e.dataset.af === 'sel')(document.activeElement)"
+      },
+      "max": 20
+    },
+    {
+      "conferir": {
+        "js": "document.activeElement.checked === true",
+        "foco": {
+          "nome": "Separar para a loja 3",
+          "visivel": true
+        }
+      }
+    },
+    {
+      "anotar": "A Loja 3 não vai receber o ACHOCOLATADO hoje: Espaço desmarca"
+    },
+    {
+      "tecla": "Space",
+      "espera": {
+        "foco": {
+          "nome": "Separar para a loja 3"
+        },
+        "js": "document.activeElement.checked === false && S.atac['4518832'].itens[0].fora['3'] === 1 && !S.recs.some(r => r.atac && r.cod === '7890000000011' && r.dest === '3') && S.recs.filter(r => r.atac && r.cod === '7890000000011').length === 5"
+      },
+      "fotoDepois": "loja-3-desmarcada"
+    },
+    {
+      "conferir": {
+        "js": "[...document.querySelectorAll('#v-atacado p')].find(p => p.textContent.includes('Vai separar')).textContent.includes('Vai separar: 19 cx') && (S.quem['af|4518832|0|3'] || {}).por === 'Thiago Wesle'"
+      }
+    },
+    {
+      "tecla": "Control+k",
+      "espera": {
+        "foco": {
+          "seletor": "#qkIn"
+        }
+      }
+    },
+    {
+      "digitar": "separacao"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#separacao'"
+      }
+    },
+    {
+      "conferir": {
+        "js": "lerSep('3', 'ACHOCOLATADO EM PO 400G') === 'sem linha' && lerSep('1', 'ACHOCOLATADO EM PO 400G') === '5'"
+      }
+    },
+    {
+      "tecla": "Control+k",
+      "espera": {
+        "foco": {
+          "seletor": "#qkIn"
+        }
+      }
+    },
+    {
+      "digitar": "expedicao"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#expedicao'"
+      }
+    },
+    {
+      "esperar": 300
+    },
+    {
+      "mostrar": "JSON.stringify(lerNaoSep())"
+    },
+    {
+      "conferir": {
+        "js": "lerNaoSep().some(t => t[0] === '3' && t[1].includes('ACHOCOLATADO EM PO 400G') && t[2] === '4 cx' && t[3] === 'Atacado: loja desmarcada (pedido 4518832)' && t[4].includes('Thiago Wesle'))"
+      },
+      "fotoDepois": "expedicao-nao-separado"
+    },
+    {
+      "anotar": "Era engano: volta ao atacado e marca a Loja 3 de novo"
+    },
+    {
+      "tecla": "Control+k",
+      "espera": {
+        "foco": {
+          "seletor": "#qkIn"
+        }
+      }
+    },
+    {
+      "digitar": "atacado"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#atacado'",
+        "foco": {
+          "tela": "atacado"
+        }
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "js": "(e => e.dataset.k === '0' && e.dataset.al === '3' && e.dataset.af === 'sel')(document.activeElement)"
+      },
+      "max": 20
+    },
+    {
+      "tecla": "Space",
+      "espera": {
+        "foco": {
+          "nome": "Separar para a loja 3"
+        },
+        "js": "document.activeElement.checked === true && S.atac['4518832'].itens[0].fora['3'] === undefined && S.recs.filter(r => r.atac && r.cod === '7890000000011').map(r => r.dest + ':' + r.qPed).join(' ') === '1:5 2:3 3:4 6:2 12:6 20:3'"
+      }
+    },
+    {
+      "conferir": {
+        "js": "[...document.querySelectorAll('#v-atacado p')].find(p => p.textContent.includes('Vai separar')).textContent.includes('Vai separar: 23 cx')"
+      }
+    },
+    {
+      "tecla": "Control+k",
+      "espera": {
+        "foco": {
+          "seletor": "#qkIn"
+        }
+      }
+    },
+    {
+      "digitar": "expedicao"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#expedicao'"
+      }
+    },
+    {
+      "esperar": 300
+    },
+    {
+      "conferir": {
+        "js": "!!document.getElementById('expNs') && !lerNaoSep().some(t => t[1].includes('ACHOCOLATADO EM PO 400G')) && document.getElementById('expNs').textContent.includes('Tudo o que foi pedido foi separado')",
+        "semErros": true
+      }
+    }
+  ]
+}

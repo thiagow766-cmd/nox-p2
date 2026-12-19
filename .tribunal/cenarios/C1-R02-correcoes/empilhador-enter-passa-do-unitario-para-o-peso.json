@@ -1,0 +1,147 @@
+{
+  "nome": "Empilhador: Enter e ↓ na última linha do Unitário seguem para a 1ª linha do Peso, e ↑ volta (F-060) — no Quem desceu e no Conferido",
+  "objetivo": "Preenchendo de cima para baixo só com teclado, o Enter (ou ↓) na última linha do Unitário (HAMB BOVINO FRIBOI 672G, 678736) tem que gravar e levar o cursor ao Quem desceu da 1ª linha do Peso (640058), como numa planilha de coluna única; ↑ na 1ª linha do Peso volta para a última do Unitário. O mesmo na coluna Conferido. Na última linha do Peso (fim da tela), o Enter fica onde está.",
+  "tela": "#empilhador",
+  "prep": "amostra",
+  "passos": [
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "nome": "Pular para a tela"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "foco": {
+          "tela": "empilhador"
+        }
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.desc !== undefined"
+      },
+      "max": 8
+    },
+    {
+      "tecla": "ArrowDown",
+      "ate": {
+        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.desc === '678736'"
+      },
+      "max": 12
+    },
+    {
+      "digitar": "adr"
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "conferir": {
+        "js": "S.desceu['678736'] === 'ADRIANO'"
+      }
+    },
+    {
+      "conferir": {
+        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.desc === '640058'"
+      },
+      "foto": "enter-foi-para-o-peso"
+    },
+    {
+      "tecla": "ArrowUp",
+      "espera": {
+        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.desc === '678736'"
+      }
+    },
+    {
+      "tecla": "ArrowDown",
+      "espera": {
+        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.desc === '640058'"
+      }
+    },
+    {
+      "digitar": "jor"
+    },
+    {
+      "tecla": "ArrowUp",
+      "espera": {
+        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.desc === '678736'"
+      }
+    },
+    {
+      "conferir": {
+        "js": "S.desceu['640058'] === 'JORGE' && S.desceu['678736'] === 'ADRIANO'"
+      }
+    },
+    {
+      "anotar": "Coluna Conferido: → até a caixinha da última linha do Unitário, ↓ vai para a do Peso e ↑ volta."
+    },
+    {
+      "tecla": "ArrowRight",
+      "ate": {
+        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.emp === '678736'"
+      },
+      "max": 4
+    },
+    {
+      "tecla": "ArrowDown",
+      "espera": {
+        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.emp === '640058'"
+      }
+    },
+    {
+      "tecla": "ArrowUp",
+      "espera": {
+        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.emp === '678736'"
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.emp === '640058'"
+      }
+    },
+    {
+      "conferir": {
+        "js": "!S.emp['678736'] && !S.emp['640058']"
+      }
+    },
+    {
+      "anotar": "Última linha do Peso: o Enter fica (não há tabela depois)."
+    },
+    {
+      "tecla": "ArrowLeft",
+      "ate": {
+        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.desc === '640058'"
+      },
+      "max": 4
+    },
+    {
+      "tecla": "ArrowDown",
+      "ate": {
+        "js": "(() => { const a = document.activeElement, L = [...a.closest('table').querySelectorAll('input[data-desc]')]; return L[L.length - 1] === a; })()"
+      },
+      "max": 10
+    },
+    {
+      "mostrar": "'última linha do Peso: ' + document.activeElement.dataset.desc"
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "conferir": {
+        "js": "(() => { const a = document.activeElement, L = [...a.closest('table').querySelectorAll('input[data-desc]')]; return a.dataset.desc !== undefined && L[L.length - 1] === a; })()"
+      }
+    },
+    {
+      "conferir": {
+        "semErros": true
+      }
+    }
+  ]
+}

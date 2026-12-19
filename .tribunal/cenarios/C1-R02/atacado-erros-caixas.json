@@ -1,0 +1,173 @@
+{
+  "nome": "Pedidos de atacado: erros comuns de digitação no campo Caixas ('12 cx', letra o no lugar do zero, negativo, meia caixa, ponto de milhar)",
+  "objetivo": "No campo Caixas do ACHOCOLATADO, o que a equipe erra de verdade não pode trocar as caixas da loja calado: '12 cx' (escreve a unidade), '1o' (letra o no lugar do zero), '-3' e '7,5' (não existe meia caixa) têm que ser recusados com aviso, como a Pesagem faz ('Qtd de caixas: só número inteiro.'), e o número que estava fica — a loja não pode sair da separação nem virar 7. '1.068' (ponto de milhar, como o app escreve os números) tem que valer 1068 ou ser recusado, nunca virar 1 (mesma raiz do F-041). No fim, 'Voltar tudo ao PDF' pelo teclado devolve as caixas do PDF e o cursor fica no botão. A tela abre direto (tela: #atacado), porque o assunto é a digitação; o cursor chega ao 1º campo Caixas só com teclado (1º Tab em 'Pular para a tela', Enter, e Tab até o campo) e o Enter desce para a loja seguinte.",
+  "tela": "#atacado",
+  "relogio": "2026-12-18T22:30:00",
+  "prep": [
+    "estado:arquivos/estado-atacado.json"
+  ],
+  "bibliotecas": false,
+  "passos": [
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "nome": "Pular para a tela"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "foco": {
+          "tela": "atacado"
+        }
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "js": "(e => e.dataset.k === '0' && e.dataset.al === '1' && e.dataset.af === 'cx')(document.activeElement)"
+      },
+      "max": 10
+    },
+    {
+      "anotar": "Loja 1 (PDF: 5): escreve '12 cx', como no papel"
+    },
+    {
+      "digitar": "12 cx"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "foco": {
+          "coluna": "Caixas",
+          "linha": 2
+        },
+        "aviso": {
+          "contem": "numero"
+        }
+      }
+    },
+    {
+      "mostrar": "'Loja 1 gravada: ' + JSON.stringify(S.atac['4518832'].itens[0].cx['1']) + ' · campo: ' + document.querySelector(\"input[data-k='0'][data-al='1'][data-af='cx']\").value + ' · linha em S.recs: ' + (S.recs.filter(r => r.atac && r.cod === '7890000000011' && r.dest === '1').map(r => r.qPed).join(',') || 'nenhuma') + ' · ' + [...document.querySelectorAll('#v-atacado p')].find(p => p.textContent.includes('Vai separar')).textContent"
+    },
+    {
+      "conferir": {
+        "js": "S.atac['4518832'].itens[0].cx['1'] === 5 && S.recs.some(r => r.atac && r.cod === '7890000000011' && r.dest === '1' && r.qPed === 5)"
+      }
+    },
+    {
+      "anotar": "Loja 2 (PDF: 3): queria 10, digita '1o' (letra o)"
+    },
+    {
+      "digitar": "1o"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "foco": {
+          "coluna": "Caixas",
+          "linha": 3
+        }
+      }
+    },
+    {
+      "conferir": {
+        "js": "S.atac['4518832'].itens[0].cx['2'] === 3 && S.recs.some(r => r.atac && r.cod === '7890000000011' && r.dest === '2' && r.qPed === 3)"
+      }
+    },
+    {
+      "anotar": "Loja 3 (PDF: 4): o dedo pega o menos, '-3'"
+    },
+    {
+      "digitar": "-3"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "foco": {
+          "coluna": "Caixas",
+          "linha": 4
+        }
+      }
+    },
+    {
+      "conferir": {
+        "js": "S.atac['4518832'].itens[0].cx['3'] === 4 && S.recs.some(r => r.atac && r.cod === '7890000000011' && r.dest === '3' && r.qPed === 4)"
+      }
+    },
+    {
+      "anotar": "Loja 6 (PDF: 2): '7,5' — não existe meia caixa"
+    },
+    {
+      "digitar": "7,5"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "foco": {
+          "coluna": "Caixas",
+          "linha": 5
+        }
+      }
+    },
+    {
+      "conferir": {
+        "js": "S.atac['4518832'].itens[0].cx['6'] === 2"
+      }
+    },
+    {
+      "anotar": "Loja 12 (PDF: 6): '1.068' com ponto de milhar, como o app escreve"
+    },
+    {
+      "digitar": "1.068"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "foco": {
+          "coluna": "Caixas",
+          "linha": 6
+        }
+      },
+      "fotoDepois": "depois-dos-erros"
+    },
+    {
+      "mostrar": "'gravado: ' + JSON.stringify(S.atac['4518832'].itens[0].cx) + ' · S.recs: ' + S.recs.filter(r => r.atac && r.cod === '7890000000011').map(r => r.dest + ':' + r.qPed).join(' ') + ' · avisos do app até aqui: ' + JSON.stringify(window.__avisos)"
+    },
+    {
+      "conferir": {
+        "js": "S.atac['4518832'].itens[0].cx['12'] === 1068 || S.atac['4518832'].itens[0].cx['12'] === 6"
+      }
+    },
+    {
+      "anotar": "Conserto: Tab até 'Voltar tudo ao PDF' do ACHOCOLATADO e Enter"
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "nome": "Voltar tudo ao PDF"
+        }
+      },
+      "max": 15
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "foco": {
+          "nome": "Voltar tudo ao PDF"
+        },
+        "js": "JSON.stringify(S.atac['4518832'].itens[0].cx) === JSON.stringify(S.atac['4518832'].itens[0].pdf) && S.recs.filter(r => r.atac && r.cod === '7890000000011').map(r => r.dest + ':' + r.qPed).join(' ') === '1:5 2:3 3:4 6:2 12:6 20:3'"
+      },
+      "fotoDepois": "voltou-ao-pdf"
+    },
+    {
+      "conferir": {
+        "js": "[...document.querySelectorAll('#v-atacado p')].find(p => p.textContent.includes('Vai separar')).textContent.includes('Vai separar: 23 cx')",
+        "semErros": true
+      }
+    }
+  ]
+}

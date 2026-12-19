@@ -1,0 +1,269 @@
+{
+ "nome": "Separação: 'Não separou' num item de unidade e num de peso da Loja 1 e 'Voltar a separar' — Empilhador, Pesagem, folhas, Expedição e Pendentes acompanham",
+ "objetivo": "O encarregado vai do Painel do dia à Separação pelo link do passo 4, marca 'Não separou' na LASANHA (unidade) e no PATINHO (peso) da Loja 1 com Enter (o cursor tem que ir junto para o 'Voltar a separar' e ficar à vista), e confere: quem decidiu e a hora (S.quem), caixas do Empilhador (330 → 310) na tela e no estado, linhas da Pesagem (43 → 42) na tela e no menu, Folha de separação e Folha da balança sem os itens, quadro 'Pedido que não foi separado' da Expedição e 'Pendentes da semana'. Depois volta os dois com 'Voltar a separar' e confere que tudo voltou (330 cx, 43 linhas, nenhum pendente).",
+ "tela": "#painel",
+ "prep": "amostra",
+ "bibliotecas": false,
+ "passos": [
+  {
+   "conferir": {
+    "js": "itens().find(i => i.cod === '801224').calc.cx === 330 && itens().find(i => i.cod === '7702').total === 1010 && document.getElementById('nPeso').textContent === '0/43'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "4. Separação das lojas",
+     "tela": "painel"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#separacao' && !document.getElementById('v-separacao').hidden"
+   }
+  },
+  {
+   "anotar": "LASANHA FORNO MINAS (unidade) da Loja 1 não foi separada: Tab até o 'Não separou' dela"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-nsep='801224'][data-l='1']"
+    }
+   },
+   "max": 40
+  },
+  {
+   "conferir": {
+    "foco": {
+     "nome": "Não separou",
+     "visivel": true
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "S.dec['801224'].ns.indexOf('1') >= 0 && S.dec['801224'].ns.length === 1",
+    "foco": {
+     "seletor": "button[data-nsep='801224'][data-l='1']",
+     "nome": "Voltar a separar"
+    }
+   },
+   "fotoDepois": "lasanha-nao-separada"
+  },
+  {
+   "anotar": "O cursor foi junto para o 'Voltar a separar' (no fim da tabela): ele tem que ficar à vista, com marca de foco, senão o encarregado perde o lugar e um Enter a mais desfaz sem ele ver"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "visivel": true
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "(() => { const q = (S.quem || {})['ns|801224|1']; return !!q && q.por === S.resp && /^2026-/.test(q.em); })()",
+    "texto": {
+     "seletor": "#v-separacao h2",
+     "contem": "Loja 1 · 8 produto(s) · 140 cx"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "itens().find(i => i.cod === '801224').calc.cx === 310 && !FOLHAS.sep.fazer().blocos.find(b => b.loja === '1').rows.some(r => /LASANHA/.test(r.c[2])) && FOLHAS.sep.fazer().blocos.find(b => b.loja === '2').rows.some(r => /LASANHA/.test(r.c[2]))"
+   }
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#v-separacao .pendS summary",
+     "contem": "1 produto(s) · 1 loja(s) sem baixa"
+    }
+   }
+  },
+  {
+   "anotar": "PATINHO (peso) da Loja 1 também não foi separado"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-nsep='7702'][data-l='1']"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "S.dec['7702'].ns.indexOf('1') >= 0",
+    "foco": {
+     "seletor": "button[data-nsep='7702'][data-l='1']",
+     "nome": "Voltar a separar"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.getElementById('nPeso').textContent === '0/42' && itens().find(i => i.cod === '7702').total === 810 && !FOLHAS.bal.fazer().blocos.find(b => b.loja === '1').rows.some(r => /PATINHO/.test(r.c[3])) && !FOLHAS.sep.fazer().blocos.find(b => b.loja === '1').rows.some(r => /PATINHO/.test(r.c[2]))",
+    "texto": {
+     "seletor": "#v-separacao .pendS summary",
+     "contem": "2 produto(s) · 2 loja(s) sem baixa"
+    }
+   },
+   "fotoDepois": "patinho-nao-separado"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "JSON.stringify((expDia(S.turno).naoSep || []).map(x => x.loja + ' ' + x.cod + ' ' + x.q + ' · ' + x.por))"
+  },
+  {
+   "conferir": {
+    "js": "(() => { const n = expDia(S.turno).naoSep || []; return n.length === 2 && n.some(x => x.cod === '801224' && x.loja === '1') && n.some(x => x.cod === '7702' && x.loja === '1'); })()"
+   }
+  },
+  {
+   "anotar": "Confere na tela do Empilhador e da Pesagem (pela busca)"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#empilhador'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "(() => { const tr = [...document.querySelectorAll('#v-empilhador tr')].find(t => /LASANHA/.test(t.textContent)); return !!tr && tr.children[3].textContent.trim() === '310'; })()"
+   },
+   "fotoDepois": "empilhador-310"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pesagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#peso'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "[...document.querySelectorAll('#v-peso tbody tr')].filter(t => /PATINHO/.test(t.textContent)).length === 9 && document.getElementById('nPeso').textContent === '0/42'"
+   }
+  },
+  {
+   "anotar": "Volta à Separação e desfaz os dois com 'Voltar a separar'"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separacao"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#separacao'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-nsep='801224'][data-l='1']"
+    }
+   },
+   "max": 60
+  },
+  {
+   "conferir": {
+    "foco": {
+     "nome": "Voltar a separar"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "S.dec['801224'].ns.length === 0 && !(S.quem || {})['ns|801224|1']",
+    "foco": {
+     "seletor": "button[data-nsep='801224'][data-l='1']",
+     "nome": "Não separou"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-nsep='7702'][data-l='1']"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "S.dec['7702'].ns.length === 0 && !(S.quem || {})['ns|7702|1']",
+    "foco": {
+     "seletor": "button[data-nsep='7702'][data-l='1']",
+     "nome": "Não separou"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "itens().find(i => i.cod === '801224').calc.cx === 330 && itens().find(i => i.cod === '7702').total === 1010 && document.getElementById('nPeso').textContent === '0/43' && FOLHAS.sep.fazer().blocos.find(b => b.loja === '1').rows.some(r => /LASANHA/.test(r.c[2])) && FOLHAS.bal.fazer().blocos.find(b => b.loja === '1').rows.some(r => /PATINHO/.test(r.c[3]))",
+    "naoExiste": "#v-separacao .pendS",
+    "texto": {
+     "seletor": "#v-separacao h2",
+     "contem": "Loja 1 · 9 produto(s) · 160 cx · + 4 de peso"
+    }
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "conferir": {
+    "js": "!(expDia(S.turno).naoSep || []).length",
+    "semErros": true
+   },
+   "fotoDepois": "tudo-de-volta"
+  }
+ ]
+}

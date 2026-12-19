@@ -1,0 +1,193 @@
+{
+  "nome": "Separação das lojas: janelas '+ Item de peso' e '+ Adicionar loja' — a loja já preenchida chega marcada (digitar 3 não vira 33, F-070) e Enter num campo de número grava como o botão (F-078)",
+  "objetivo": "Correções do F-070 e do F-078, como o Juiz definiu. Com a Loja 8 no filtro, o '+ Item de peso' abre com o 8 já preenchido e marcado: digitar 3 troca por 3 (antes grudava e virava loja 33). Enter no Pedido (kg) grava como o 'Adicionar' (antes não fazia nada); a tela vai para a Loja 3 e o cursor volta ao '+ Item de peso'. Enter com produto faltando avisa 'Informe o produto.' e a janela continua aberta. No '+ Adicionar loja', Enter no número da loja adiciona a loja (aviso e cursor de volta no botão).",
+  "tela": "#painel",
+  "prep": "amostra",
+  "bibliotecas": false,
+  "passos": [
+    {
+      "tecla": "Control+k",
+      "espera": {
+        "foco": {
+          "seletor": "#qkIn"
+        }
+      }
+    },
+    {
+      "digitar": "loja 8"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#separacao' && document.getElementById('sepLoja').value === '8'"
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#pesoAdd"
+        }
+      },
+      "max": 10
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "janela": {
+          "contem": "Adicionar item de peso"
+        },
+        "foco": {
+          "seletor": "#ipL"
+        },
+        "valor": {
+          "seletor": "#ipL",
+          "igual": "8"
+        }
+      }
+    },
+    {
+      "conferir": {
+        "js": "(i => i.selectionStart === 0 && i.selectionEnd === i.value.length)(document.getElementById('ipL'))"
+      }
+    },
+    {
+      "digitar": "3"
+    },
+    {
+      "conferir": {
+        "valor": {
+          "seletor": "#ipL",
+          "igual": "3"
+        }
+      },
+      "fotoDepois": "loja-3-sem-grudar"
+    },
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "seletor": "#ipP"
+        }
+      }
+    },
+    {
+      "digitar": "7702"
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#ipK"
+        }
+      },
+      "max": 3
+    },
+    {
+      "digitar": "12"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "semJanela": true,
+        "aviso": {
+          "contem": "PATINHO BOVINO KG 7702 (12 kg) entrou na loja 3"
+        },
+        "foco": {
+          "seletor": "#pesoAdd"
+        }
+      }
+    },
+    {
+      "conferir": {
+        "js": "S.recs.filter(r => r.manual).length === 1 && S.recs.some(r => r.manual && r.dest === '3' && r.cod === '7702' && r.qPed === 12) && document.getElementById('sepLoja').value === '3'"
+      }
+    },
+    {
+      "anotar": "Enter com o produto faltando: avisa e a janela continua aberta"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "janela": {
+          "contem": "Adicionar item de peso"
+        },
+        "foco": {
+          "seletor": "#ipL"
+        },
+        "valor": {
+          "seletor": "#ipL",
+          "igual": "3"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "aviso": {
+          "contem": "Informe o produto"
+        },
+        "janela": {
+          "contem": "Adicionar item de peso"
+        }
+      }
+    },
+    {
+      "conferir": {
+        "js": "S.recs.filter(r => r.manual).length === 1"
+      }
+    },
+    {
+      "tecla": "Escape",
+      "espera": {
+        "semJanela": true,
+        "foco": {
+          "seletor": "#pesoAdd"
+        }
+      }
+    },
+    {
+      "anotar": "+ Adicionar loja: Enter no número da loja adiciona"
+    },
+    {
+      "tecla": "Shift+Tab",
+      "espera": {
+        "foco": {
+          "seletor": "#lojaAdd"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "janela": {
+          "contem": "Adicionar loja"
+        },
+        "foco": {
+          "seletor": "#laL"
+        }
+      }
+    },
+    {
+      "digitar": "10"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "semJanela": true,
+        "aviso": {
+          "contem": "Loja 10 adicionada"
+        },
+        "js": "(S.lojasExtra || []).indexOf('10') >= 0",
+        "foco": {
+          "seletor": "#lojaAdd"
+        }
+      }
+    },
+    {
+      "conferir": {
+        "semErros": true
+      }
+    }
+  ]
+}

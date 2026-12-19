@@ -2,6 +2,7 @@
   "nome": "Triagem: data do Turno digitada pela metade não vale ao sair do campo (Ctrl+K, Tab) nem com F5",
   "objetivo": "Furo achado pelo Diabo na correção do F-032: digitar só 121 (o campo mostra 12/01) e sair do campo com Ctrl+K regravava o dia 01/12 já fechado e apagava a memória dele. Agora sair do campo no meio volta à data que estava, com aviso; só o Enter (ou o calendário) troca a data.",
   "tela": "#triagem",
+  "relogio": "2026-12-18T22:30:00",
   "prep": [
     "amostra",
     {

@@ -1,0 +1,608 @@
+{
+ "nome": "Separação: erros comuns de digitação — letra e ponto de milhar nas quantidades, número quebrado, campo vazio, loja que já vinha preenchida, Enter duas vezes e o mesmo produto na pré e fora da pré",
+ "objetivo": "Na Loja 3 (aberta pelo Ctrl+K), o conferente erra como no turno: '12a' e '1.600' (copiado da folha, que imprime '1.600 un') na Qtde separada da NF (tem que avisar e não gravar lixo; 1.600 é mil e seiscentos), '-5' (aviso), '2,5' e 'abc' na quantidade do Frigorífico (só inteiro, com aviso), 'Salvar' sem produto e '1.068' nas Unidades do item fora da pré, a loja digitada por cima da que já vem na janela do item de peso (vira 33?) e Enter duas vezes no 'Não separou' e no 'Salvar'. No fim, dois erros que aparecem juntos: o IOG POLPA (1222732), que já está na pré da Loja 3, lançado de novo como item fora da pré (erro 5) — a linha do item fora da pré não pode herdar a Qtde separada da linha da pré nem a folha com NF contar a mesma quantidade duas vezes — e letra no lugar do zero (16o) por cima do 1,6 já gravado (tem que avisar e manter o que estava). Confere S e a tela depois de cada erro.",
+ "tela": "#painel",
+ "prep": "amostra",
+ "bibliotecas": false,
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "loja 3"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#separacao' && document.querySelectorAll('#v-separacao h2').length === 1"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-nfon='3']"
+    }
+   },
+   "max": 10
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "seletor": "input[data-nfn='3']"
+    }
+   }
+  },
+  {
+   "digitar": "4587123"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "S.nf['3'].nf === '4587123'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Qtde separada",
+     "linha": 1
+    }
+   },
+   "max": 12
+  },
+  {
+   "anotar": "Erro 1: letra no número (12a) na Qtde separada da linha 1"
+  },
+  {
+   "digitar": "12a"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "coluna": "Qtde separada",
+     "linha": 2
+    },
+    "aviso": {
+     "contem": "só número"
+    }
+   }
+  },
+  {
+   "mostrar": "'tela linha 1: ' + document.querySelectorAll(\"#v-separacao input[data-nfq][data-l='3']\")[0].value + ' · gravado: ' + JSON.stringify(S.nf['3'].qs)"
+  },
+  {
+   "anotar": "O app já tem o jeito certo para número inválido (erro 3, o -5): aviso 'Quantidade separada: só número.' e o campo volta ao que está gravado. Com letra tem que ser igual: aviso no Enter (passo 11) e o campo vazio, porque nada foi gravado (passo 14)"
+  },
+  {
+   "conferir": {
+    "js": "(() => { const c = dadosSeparacao().find(g => g.loja === '3').U[0].cod, campo = document.querySelectorAll(\"#v-separacao input[data-nfq][data-l='3']\")[0]; return S.nf['3'].qs[c] === undefined && campo.value === ''; })()"
+   }
+  },
+  {
+   "anotar": "Erro 2: a folha imprime o pedido do IOG POLPA (linha 5) como '1.600 un'; o conferente copia 1.600 na Qtde separada"
+  },
+  {
+   "tecla": "ArrowDown",
+   "vezes": 3,
+   "espera": {
+    "foco": {
+     "coluna": "Qtde separada",
+     "linha": 5
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "dadosSeparacao().find(g => g.loja === '3').U[4].prod === 'IOG POLPA PULSI 90G TORTINHA MORANGO' && FOLHAS.nf.fazer().blocos[0].rows[4].c[3] === '1.600 un'"
+   }
+  },
+  {
+   "digitar": "1.600"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "coluna": "Qtde separada",
+     "linha": 6
+    }
+   }
+  },
+  {
+   "mostrar": "'campo da linha 5 na tela: ' + document.querySelectorAll(\"#v-separacao input[data-nfq][data-l='3']\")[4].value + ' · gravado: ' + JSON.stringify(S.nf['3'].qs) + ' · folha, linha 5, Qtde separada: ' + FOLHAS.nf.fazer().blocos[0].rows[4].c[7]"
+  },
+  {
+   "conferir": {
+    "js": "(() => { const c = dadosSeparacao().find(g => g.loja === '3').U[4].cod, q = S.nf['3'].qs[c]; return q === 1600 || q === undefined; })()"
+   }
+  },
+  {
+   "anotar": "Erro 3: número negativo (-5) na linha 6"
+  },
+  {
+   "digitar": "-5"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "Quantidade separada: só número"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "(() => { const c = dadosSeparacao().find(g => g.loja === '3').U[5].cod; return S.nf['3'].qs[c] === undefined; })()",
+    "foco": {
+     "tela": "separacao"
+    }
+   }
+  },
+  {
+   "mostrar": "'campos depois de redesenhar: ' + [...document.querySelectorAll(\"#v-separacao input[data-nfq][data-l='3']\")].slice(0, 6).map(i => '[' + i.value + ']').join(' ')"
+  },
+  {
+   "anotar": "Erro 4: Frigorífico, palete fechado: 2,5 e depois abc na quantidade (só número inteiro)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-obe='frig'][data-obt='pal'][data-l='3']"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "S.obs['3'].frig === 'pal'",
+    "existe": "input[data-obq='3|frig.pal']"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "input[data-obq='3|frig.pal']"
+    }
+   }
+  },
+  {
+   "digitar": "2,5"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "aviso": {
+     "contem": "Quantidade: só número inteiro"
+    },
+    "js": "!(S.obs['3'].q || {})['frig.pal']"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-obq='3|frig.pal']"
+    }
+   },
+   "max": 4
+  },
+  {
+   "digitar": "abc"
+  },
+  {
+   "tecla": "Tab",
+   "conferir": {
+    "aviso": {
+     "contem": "só número"
+    }
+   }
+  },
+  {
+   "mostrar": "'campo: ' + document.querySelector(\"input[data-obq='3|frig.pal']\").value + ' · gravado: ' + JSON.stringify(S.obs['3'])"
+  },
+  {
+   "conferir": {
+    "js": "(() => { const v = document.querySelector(\"input[data-obq='3|frig.pal']\").value; return v === '' && !((S.obs['3'] || {}).q || {})['frig.pal']; })()"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-obq='3|frig.pal']"
+    }
+   },
+   "max": 4
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "S.obs['3'].q['frig.pal'] === 2 && obsLojaTxt('3')[0] === 'Frigorífico: 2 paletes fechados'"
+   }
+  },
+  {
+   "anotar": "Erro 5: item fora da pré — Salvar sem produto, depois 1.068 nas Unidades"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#foraAdd"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Item fora da pré"
+    },
+    "foco": {
+     "seletor": "#fPr"
+    },
+    "valor": {
+     "seletor": "#fLj",
+     "igual": "3"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "tela": "janela",
+     "nome": "Salvar"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "Informe o produto"
+    },
+    "janela": {
+     "contem": "Item fora da pré"
+    },
+    "js": "!(S.fora || []).length"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fPr"
+    }
+   },
+   "max": 8
+  },
+  {
+   "digitar": "1222732"
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#fUc",
+     "igual": "16"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fUn"
+    }
+   },
+   "max": 5
+  },
+  {
+   "digitar": "1.068"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "tela": "janela",
+     "nome": "Salvar"
+    }
+   },
+   "max": 3
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "JSON.stringify(S.fora) + ' · folha: ' + JSON.stringify((FOLHAS.sep.fazer().blocos.find(b => b.loja === '3').rows.find(r => r.c[0] === 'sem pré') || {}).c)"
+  },
+  {
+   "conferir": {
+    "js": "(() => { const a = (S.fora || [])[0]; return !a || a.un === 1068; })()"
+   }
+  },
+  {
+   "anotar": "Erro 6: Enter duas vezes no 'Salvar' de uma janela nova não pode criar dois itens"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Item fora da pré"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fCx"
+    }
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fPr"
+    }
+   },
+   "max": 4
+  },
+  {
+   "digitar": "915231"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fCx"
+    }
+   },
+   "max": 4
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "tela": "janela",
+     "nome": "Salvar"
+    }
+   },
+   "max": 3
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 30
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "conferir": {
+    "js": "S.fora.length === 2 && S.fora.filter(a => a.cod === '915231').length === 1",
+    "janela": {
+     "contem": "Item fora da pré"
+    }
+   }
+  },
+  {
+   "tecla": "Escape",
+   "espera": {
+    "semJanela": true,
+    "foco": {
+     "seletor": "#foraAdd"
+    },
+    "js": "S.fora.length === 2"
+   }
+  },
+  {
+   "anotar": "Erro 7: na janela do item de peso a Loja já vem com 3 (o filtro) e o cursor está nela; o conferente digita 3 do mesmo jeito"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pesoAdd"
+    }
+   },
+   "max": 3
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Adicionar item de peso"
+    },
+    "foco": {
+     "seletor": "#ipL"
+    },
+    "valor": {
+     "seletor": "#ipL",
+     "igual": "3"
+    }
+   }
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#ipL",
+     "igual": "3"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#ipP"
+    }
+   }
+  },
+  {
+   "digitar": "7702"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ipK"
+    }
+   },
+   "max": 3
+  },
+  {
+   "digitar": "20"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "tela": "janela",
+     "nome": "Adicionar"
+    }
+   },
+   "max": 3
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(S.recs.filter(r => r.manual).map(r => ({ loja: r.dest, cod: r.cod, kg: r.qPed }))) + ' · filtro da tela: ' + document.getElementById('sepLoja').value"
+  },
+  {
+   "conferir": {
+    "js": "S.recs.filter(r => r.manual).every(r => r.dest === '3')"
+   },
+   "fotoDepois": "item-de-peso-loja"
+  },
+  {
+   "anotar": "Erro 8: Enter duas vezes no 'Não separou' do 1º item da Loja 3"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "loja 3"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#separacao' && document.getElementById('sepLoja').value === '3'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-nsep='684563'][data-l='3']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "'ns: ' + JSON.stringify(S.dec['684563'].ns) + ' · quem: ' + JSON.stringify(S.quem || {}) + ' · foco: ' + document.activeElement.textContent.trim()"
+  },
+  {
+   "conferir": {
+    "js": "S.dec['684563'].ns.length === 0 && !(S.quem || {})['ns|684563|3']",
+    "foco": {
+     "seletor": "button[data-nsep='684563'][data-l='3']"
+    },
+    "semErros": true
+   }
+  },
+  {
+   "anotar": "Erro 9: o IOG POLPA (1222732) já estava na pré da Loja 3 (linha 5, Qtde separada 1,6 gravada no erro 2) e foi lançado de novo como item fora da pré (erro 5, 1.068 un). Ninguém digitou a Qtde separada da linha do item fora da pré: ela tem que estar vazia, e a folha com NF não pode mostrar a mesma quantidade nas duas linhas"
+  },
+  {
+   "mostrar": "'campos do IOG na tela: ' + [...document.querySelectorAll(\"#v-separacao input[data-nfq='1222732'][data-l='3']\")].map(i => (i.closest('tr').classList.contains('fora') ? 'fora da pré=' : 'pré=') + JSON.stringify(i.value)).join(', ') + ' · gravado: ' + JSON.stringify(S.nf['3'].qs) + ' · folha com NF: ' + JSON.stringify(FOLHAS.nf.fazer().blocos.find(b => b.loja === '3').rows.filter(r => /IOG POLPA PULSI 90G TORTINHA MORANGO/.test(r.c[2] || '')).map(r => [r.c[0], r.c[3], r.c[7]]))"
+  },
+  {
+   "conferir": {
+    "js": "(() => { const f = document.querySelector(\"#v-separacao tr.fora input[data-nfq='1222732'][data-l='3']\"); return !!f && f.value === ''; })()"
+   }
+  },
+  {
+   "conferir": {
+    "js": "FOLHAS.nf.fazer().blocos.find(b => b.loja === '3').rows.filter(r => /IOG POLPA PULSI 90G TORTINHA MORANGO/.test(r.c[2] || '') && r.c[7] !== '').length === 1"
+   }
+  },
+  {
+   "anotar": "Erro 10: letra no lugar do zero (16o) por cima do 1,6 já gravado na linha 5 (pré): tem que avisar e manter o 1,6"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-separacao tr:not(.fora) input[data-nfq='1222732'][data-l='3']"
+    }
+   },
+   "max": 30
+  },
+  {
+   "conferir": {
+    "js": "['1,6', '1600'].indexOf(document.querySelector(\"#v-separacao tr:not(.fora) input[data-nfq='1222732'][data-l='3']\").value) >= 0"
+   }
+  },
+  {
+   "digitar": "16o"
+  },
+  {
+   "tecla": "Tab",
+   "conferir": {
+    "aviso": {
+     "contem": "só número"
+    }
+   }
+  },
+  {
+   "mostrar": "'campo: ' + document.querySelector(\"#v-separacao tr:not(.fora) input[data-nfq='1222732'][data-l='3']\").value + ' · gravado: ' + JSON.stringify(S.nf['3'].qs['1222732'])"
+  },
+  {
+   "conferir": {
+    "js": "[1.6, 1600].indexOf(S.nf['3'].qs['1222732']) >= 0",
+    "semErros": true
+   },
+   "fotoDepois": "99-16o-por-cima-do-1-6"
+  }
+ ]
+}

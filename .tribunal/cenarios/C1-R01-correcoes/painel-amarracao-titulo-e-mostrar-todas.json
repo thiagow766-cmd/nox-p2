@@ -5,12 +5,12 @@
   "prep": "amostra",
   "passos": [
     { "tecla": "Tab", "ate": { "foco": { "nome": "Amarração por fornecedor", "tela": "painel" } }, "max": 60 },
-    { "tecla": "Enter", "espera": { "js": "amAberto === false" }, "conferir": { "foco": { "nome": "Amarração por fornecedor" } } },
-    { "tecla": "Enter", "espera": { "js": "amAberto === true && !!document.querySelector('#amPainel tbody')" }, "conferir": { "foco": { "nome": "Amarração por fornecedor" } } },
+    { "tecla": "Enter", "conferir": { "foco": { "nome": "Amarração por fornecedor" }, "js": "amAberto === false" } },
+    { "tecla": "Enter", "conferir": { "foco": { "nome": "Amarração por fornecedor" }, "js": "amAberto === true && !!document.querySelector('#amPainel tbody')" } },
     { "tecla": "Tab", "conferir": { "foco": { "tela": "painel" }, "js": "!!document.activeElement.closest('#amPainel')" } },
     { "tecla": "Tab", "ate": { "foco": { "nome": "Mostrar todas" } }, "max": 40 },
-    { "tecla": "Enter", "espera": { "js": "amTodos === true" }, "conferir": { "foco": { "nome": "Mostrar só" } } },
-    { "tecla": "Enter", "espera": { "js": "amTodos === false" }, "conferir": { "foco": { "nome": "Mostrar todas" } } },
+    { "tecla": "Enter", "conferir": { "foco": { "nome": "Mostrar só" }, "js": "amTodos === true" } },
+    { "tecla": "Enter", "conferir": { "foco": { "nome": "Mostrar todas" }, "js": "amTodos === false" } },
     { "tecla": "Shift+Tab", "conferir": { "foco": { "tela": "painel" }, "js": "!!document.activeElement.closest('#amPainel')" } },
     { "conferir": { "semErros": true } }
   ]

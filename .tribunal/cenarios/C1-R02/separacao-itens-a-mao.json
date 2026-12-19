@@ -1,0 +1,706 @@
+{
+ "nome": "Separação: '+ Item fora da pré', '+ Item de peso' e '+ Adicionar loja' pelas janelas, só com teclado — preencher, Enter, salvar, editar, tirar e para onde o cursor volta",
+ "objetivo": "A tela já está aberta (preparo); o teste começa no 1º Tab da página ('Pular para a tela'). Item fora da pré na Loja 8 pelo código (801224, LASANHA): a janela abre com o cursor na Loja, o código preenche produto e un/cx, as caixas calculam as unidades; Enter no último campo tem que salvar (como a janela de pallets da Pesagem); salvo pelo botão, confere S.fora, a tela, a folha e o cursor de volta no botão; filtra a tela pela Loja 8 no seletor 'Loja' (setas) para chegar ao item; editar as caixas (sem duplicar); tirar (a janela 'Tirar' tem que abrir no Cancelar, F-055; Esc devolve o cursor; Enter duas vezes tira). Item de peso na Loja 8 (7702, PATINHO, 35,5 kg; com o filtro a loja já vem preenchida e é aceita com Tab): Enter no campo tem que salvar; salvo pelo botão, confere S.recs, Pesagem (43 → 44), Folha da balança e o cursor; 'Tirar' desfaz (44 → 43). Adicionar loja: Loja 10 sem pedido, com 5 caixas de frigorífico (S.lojasExtra, S.obs, folha); 'Tirar loja' tem que tirar a loja da tela e da folha. No fim, Enter duas vezes no 'Tirar' de um item de peso da Loja 8 (esse Tirar não tem janela): depois de tirar, o cursor vai para o próximo botão; o 2º Enter não pode marcar nada na loja (frigorífico). (Ajustado pelo Claude na C1-R02 às correções F-055, F-076, F-078 e F-079: Enter no número grava, a tela vai para a loja do item, a janela de tirar começa no Cancelar e o cursor volta ao botão de lançar.)",
+ "tela": "#separacao",
+ "prep": "amostra",
+ "bibliotecas": false,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "nome": "Pular para a tela",
+     "visivel": true
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "tela": "separacao"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#foraAdd"
+    }
+   },
+   "max": 10
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Item fora da pré"
+    },
+    "foco": {
+     "seletor": "#fLj"
+    }
+   },
+   "fotoDepois": "janela-fora-aberta"
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#fPr"
+    }
+   }
+  },
+  {
+   "digitar": "801224"
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#fMsg",
+     "contem": "Produto conhecido: LASANHA FORNO MINAS 600G BOLONHESA"
+    },
+    "valor": {
+     "seletor": "#fCd",
+     "igual": "801224"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#fUc",
+     "igual": "6"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fCx"
+    }
+   },
+   "max": 4
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#fUn",
+     "igual": "24"
+    }
+   },
+   "fotoDepois": "janela-fora-preenchida"
+  },
+  {
+   "anotar": "Enter no último campo preenchido (Caixas): numa janela de cadastro rápido, Enter grava — a janela de pallets da Pesagem faz isso (operacao.js:414)"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "(S.fora || []).length === 1",
+    "semJanela": true,
+    "aviso": {
+     "contem": "LASANHA FORNO MINAS 600G BOLONHESA entrou na loja 8 como item fora da pré"
+    },
+    "foco": {
+     "seletor": "#foraAdd"
+    }
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(S.fora)"
+  },
+  {
+   "conferir": {
+    "js": "(() => { const a = (S.fora || [])[0]; return S.fora.length === 1 && a.loja === '8' && a.prod === 'LASANHA FORNO MINAS 600G BOLONHESA' && a.cod === '801224' && a.uncx === 6 && a.cx === 4 && a.un === 24 && a.por === S.resp; })()"
+   }
+  },
+  {
+   "conferir": {
+    "js": "(() => { const h = [...document.querySelectorAll('#v-separacao h2')].find(x => /^Loja 8\\b/.test(x.textContent)); const tr = document.querySelector('#v-separacao tr.fora'); return !!h && /\\+ 1 fora da pré/.test(h.textContent) && !!tr && /LASANHA/.test(tr.textContent) && /sem pré/.test(tr.textContent); })()"
+   },
+   "fotoDepois": "fora-na-loja-8"
+  },
+  {
+   "conferir": {
+    "js": "FOLHAS.sep.fazer().blocos.find(b => b.loja === '8').rows.some(r => r.c[0] === 'sem pré' && /LASANHA/.test(r.c[2]) && r.c[5] === '4' && r.c[6] === '24')"
+   }
+  },
+  {
+   "anotar": "O item novo é da Loja 8 e a tela estava em 'Todas': desde a v0.29.9 (F-076, C1-R02) a tela vai sozinha para a Loja 8 depois de Salvar, como no '+ Item de peso' — não precisa mais filtrar pelo seletor 'Loja'"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#foraAdd"
+    },
+    "js": "document.getElementById('sepLoja').value === '8' && document.querySelectorAll('#v-separacao h2').length === 1 && /^Loja 8\\b/.test(document.querySelector('#v-separacao h2').textContent)"
+   }
+  },
+  {
+   "anotar": "Editar: eram 5 caixas, não 4"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-separacao tr.fora button[data-fedit]"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Editar item fora da pré"
+    },
+    "foco": {
+     "seletor": "#fPr"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fCx"
+    }
+   },
+   "max": 4
+  },
+  {
+   "digitar": "5"
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#fUn",
+     "igual": "30"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "tela": "janela",
+     "nome": "Salvar"
+    }
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true,
+    "js": "S.fora.length === 1 && S.fora[0].cx === 5 && S.fora[0].un === 30",
+    "foco": {
+     "seletor": "#v-separacao tr.fora button[data-fedit]"
+    }
+   }
+  },
+  {
+   "anotar": "Tirar o item: a janela é de apagar, o cursor tem que começar no Cancelar (F-055)"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#v-separacao tr.fora button[data-ftira]"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Tirar LASANHA FORNO MINAS 600G BOLONHESA da loja 8"
+    }
+   },
+   "fotoDepois": "janela-tirar"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "tela": "janela",
+     "nome": "Cancelar"
+    }
+   }
+  },
+  {
+   "tecla": "Escape",
+   "espera": {
+    "semJanela": true,
+    "foco": {
+     "seletor": "#v-separacao tr.fora button[data-ftira]"
+    },
+    "js": "S.fora.length === 1"
+   }
+  },
+  {
+   "anotar": "Enter duas vezes no 'Tirar' (botão da linha + janela)"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Tirar LASANHA"
+    }
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "'itens fora da pré depois do 2º Enter: ' + (S.fora || []).length"
+  },
+  {
+   "anotar": "Desde a v0.29.9 (F-055, C1-R02) a janela de tirar começa no Cancelar: o 2º Enter fecha a janela e nada é apagado"
+  },
+  {
+   "conferir": {
+    "semJanela": true,
+    "foco": {
+     "seletor": "#v-separacao tr.fora button[data-ftira]"
+    },
+    "existe": "#v-separacao tr.fora",
+    "js": "(S.fora || []).length === 1"
+   }
+  },
+  {
+   "anotar": "Agora tira de propósito: Enter no 'Tirar', Shift+Tab até o botão vermelho e Enter; o cursor vai para o '+ Item fora da pré' (F-079)"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Tirar LASANHA"
+    },
+    "foco": {
+     "tela": "janela",
+     "nome": "Cancelar"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#mbox [data-mb=\"0\"]"
+    }
+   },
+   "max": 4
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true,
+    "naoExiste": "#v-separacao tr.fora",
+    "js": "(S.fora || []).length === 0",
+    "foco": {
+     "seletor": "#foraAdd"
+    }
+   }
+  },
+  {
+   "anotar": "Item de peso: PATINHO 35,5 kg a mais para a Loja 8"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pesoAdd"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Adicionar item de peso"
+    },
+    "foco": {
+     "seletor": "#ipL"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#ipL",
+     "igual": "8"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#ipP"
+    }
+   }
+  },
+  {
+   "digitar": "7702"
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#ipMsg",
+     "contem": "Produto conhecido: PATINHO BOVINO KG 7702"
+    },
+    "valor": {
+     "seletor": "#ipC",
+     "igual": "7702"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ipK"
+    }
+   },
+   "max": 3
+  },
+  {
+   "digitar": "35,5"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "S.recs.some(r => r.manual && r.dest === '8')",
+    "semJanela": true,
+    "aviso": {
+     "contem": "PATINHO BOVINO KG 7702 (35,5 kg) entrou na loja 8"
+    },
+    "foco": {
+     "seletor": "#pesoAdd"
+    }
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(S.recs.filter(r => r.manual))"
+  },
+  {
+   "conferir": {
+    "js": "(() => { const r = S.recs.filter(x => x.manual); return r.length === 1 && r[0].dest === '8' && r[0].cod === '7702' && r[0].prod === 'PATINHO BOVINO KG 7702' && r[0].qPed === 35.5 && /^PESO-/.test(r[0].pre); })()"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.getElementById('nPeso').textContent === '0/44' && linhasPeso().find(g => g.loja === '8').linhas.some(x => x.cod === '7702' && x.ped === 35.5) && FOLHAS.bal.fazer().blocos.find(b => b.loja === '8').rows.some(r => /PATINHO/.test(r.c[3]))",
+    "valor": {
+     "seletor": "#sepLoja",
+     "igual": "8"
+    }
+   },
+   "fotoDepois": "peso-na-loja-8"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-separacao button[data-mtira]"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "Item de peso tirado da loja 8"
+    },
+    "js": "!S.recs.some(r => r.manual) && document.getElementById('nPeso').textContent === '0/43'"
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "tela": "separacao"
+    }
+   },
+   "fotoDepois": "peso-tirado"
+  },
+  {
+   "anotar": "'+ Adicionar loja': a Loja 10 não tem pedido hoje, mas tem 5 caixas de frigorífico para puxar"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#lojaAdd"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Adicionar loja na separação"
+    },
+    "foco": {
+     "seletor": "#laL"
+    }
+   }
+  },
+  {
+   "digitar": "10"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "tela": "janela",
+     "nome": "Adicionar"
+    }
+   },
+   "max": 3
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true,
+    "aviso": {
+     "contem": "Loja 10 adicionada"
+    },
+    "foco": {
+     "seletor": "#lojaAdd"
+    },
+    "js": "(S.lojasExtra || []).indexOf('10') >= 0 && document.getElementById('sepLoja').value === '10'"
+   }
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#v-separacao h2",
+     "contem": "Loja 10 · sem itens no pedido de hoje"
+    },
+    "existe": "button[data-lojatira='10']"
+   },
+   "fotoDepois": "loja-10-adicionada"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-obe='frig'][data-obt='cx'][data-l='10']"
+    }
+   },
+   "max": 10
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "S.obs['10'].frig === 'cx'",
+    "existe": "input[data-obq='10|frig.cx']"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "input[data-obq='10|frig.cx']"
+    }
+   }
+  },
+  {
+   "digitar": "5"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "S.obs['10'].q['frig.cx'] === 5"
+   }
+  },
+  {
+   "conferir": {
+    "js": "(() => { const b = FOLHAS.sep.fazer().blocos.find(x => x.loja === '10'); return !!b && b.depois[0] === 'Frigorífico: 5 caixas'; })()"
+   }
+  },
+  {
+   "anotar": "Engano: era a Loja 11, não a 10. 'Tirar loja' (título: 'Tirar esta loja da separação de hoje') tem que tirar a Loja 10 da tela e da folha de separação"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-lojatira='10']"
+    }
+   },
+   "max": 15
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "(S.lojasExtra || []).indexOf('10') < 0"
+   }
+  },
+  {
+   "mostrar": "'na tela: ' + [...document.querySelectorAll('#v-separacao h2')].map(h => h.textContent.replace(/\\s+/g, ' ').trim()).join(' | ') + ' · na folha: ' + JSON.stringify(FOLHAS.sep.fazer().blocos.filter(b => b.loja === '10').map(b => b.depois)) + ' · S.obs: ' + JSON.stringify(S.obs)"
+  },
+  {
+   "conferir": {
+    "js": "!FOLHAS.sep.fazer().blocos.some(b => b.loja === '10') && !dadosSeparacao().some(g => g.loja === '10')"
+   },
+   "fotoDepois": "depois-de-tirar-loja"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "tela": "separacao"
+    },
+    "semErros": true
+   }
+  },
+  {
+   "anotar": "Enter duas vezes no 'Tirar' do item de peso (sem janela de confirmação, operacao.js:275). Antes o cursor ia para o 'Palete fechado' da loja e o 2º Enter marcava o frigorífico; desde a v0.29.9 (F-079, C1-R02) vai para o '+ Item de peso' e o 2º Enter só abre a janela de lançar"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "loja 8"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#separacao' && document.getElementById('sepLoja').value === '8'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pesoAdd"
+    }
+   },
+   "max": 10
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Adicionar item de peso"
+    },
+    "foco": {
+     "seletor": "#ipL"
+    },
+    "valor": {
+     "seletor": "#ipL",
+     "igual": "8"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#ipP"
+    }
+   }
+  },
+  {
+   "digitar": "7702"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ipK"
+    }
+   },
+   "max": 3
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "tela": "janela",
+     "nome": "Adicionar"
+    }
+   },
+   "max": 4
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true,
+    "aviso": {
+     "contem": "PATINHO BOVINO KG 7702 (12 kg) entrou na loja 8"
+    },
+    "foco": {
+     "seletor": "#pesoAdd"
+    }
+   }
+  },
+  {
+   "mostrar": "'antes: S.obs[8] = ' + JSON.stringify((S.obs || {})['8'] || null) + ' · itens de peso manuais: ' + S.recs.filter(r => r.manual).length"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-separacao button[data-mtira]"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 60,
+   "conferir": {
+    "aviso": {
+     "contem": "Item de peso tirado da loja 8"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Adicionar item de peso"
+    }
+   }
+  },
+  {
+   "tecla": "Escape",
+   "espera": {
+    "semJanela": true,
+    "foco": {
+     "seletor": "#pesoAdd"
+    }
+   }
+  },
+  {
+   "mostrar": "'depois: S.obs[8] = ' + JSON.stringify((S.obs || {})['8'] || null) + ' · foco: ' + document.activeElement.textContent.trim() + ' · folha da Loja 8, depois dos itens: ' + JSON.stringify((FOLHAS.sep.fazer().blocos.find(b => b.loja === '8') || {}).depois)"
+  },
+  {
+   "conferir": {
+    "js": "!(S.obs || {})['8'] && !S.recs.some(r => r.manual)",
+    "semErros": true
+   },
+   "fotoDepois": "98-enter-duas-vezes-no-tirar-do-peso"
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+  "nome": "Triagem: a janela 'Nunca separar' abre no Cancelar (F-055) — dois Enter não mandam o produto para a lista fixa",
+  "objetivo": "Com o pedido de exemplo, chegar só com teclado ao botão 'Nunca separar' do primeiro cartão e apertar Enter duas vezes. A janela tem que abrir no Cancelar, o 2º Enter fecha sem mexer na lista 'Nunca separar' e o cursor volta ao botão do mesmo cartão. Depois, mandar de propósito (Shift+Tab até 'Nunca separar' e Enter) tem que funcionar.",
+  "tela": "#triagem",
+  "prep": "amostra",
+  "passos": [
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "nome": "Pular para a tela"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "foco": {
+          "tela": "triagem"
+        }
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "js": "!!document.activeElement && !!document.activeElement.dataset && document.activeElement.dataset.act === 'nunca'"
+      },
+      "max": 150
+    },
+    {
+      "mostrar": "'cursor no Nunca separar do produto ' + document.activeElement.dataset.c"
+    },
+    {
+      "conferir": {
+        "js": "Object.keys(M.nunca || {}).length === 0"
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "janela": {
+          "contem": "Nunca separar"
+        }
+      }
+    },
+    {
+      "conferir": {
+        "foco": {
+          "nome": "Cancelar"
+        }
+      },
+      "foto": "janela-abre-no-cancelar"
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "esperar": 400
+    },
+    {
+      "conferir": {
+        "semJanela": true
+      }
+    },
+    {
+      "conferir": {
+        "js": "Object.keys(M.nunca || {}).length === 0"
+      }
+    },
+    {
+      "conferir": {
+        "js": "!!document.activeElement && !!document.activeElement.dataset && document.activeElement.dataset.act === 'nunca'"
+      }
+    },
+    {
+      "anotar": "Agora de propósito: Enter, Shift+Tab até o botão vermelho e Enter."
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "janela": {
+          "contem": "Nunca separar"
+        }
+      }
+    },
+    {
+      "tecla": "Shift+Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#mbox [data-mb=\"0\"]"
+        }
+      },
+      "max": 4
+    },
+    {
+      "conferir": {
+        "js": "document.activeElement.classList.contains('dng')"
+      }
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "esperar": 500
+    },
+    {
+      "conferir": {
+        "semJanela": true
+      }
+    },
+    {
+      "conferir": {
+        "js": "Object.keys(M.nunca || {}).length === 1"
+      }
+    },
+    {
+      "mostrar": "'depois de mandar de propósito, o cursor está em: ' + (document.activeElement === document.body ? 'página' : document.activeElement.tagName + ' ' + (document.activeElement.textContent || '').trim().slice(0, 40))"
+    },
+    {
+      "conferir": {
+        "semErros": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+ "nome": "Empilhador: visões 'Detalhado' e 'Só pallets' pelo teclado — trocar, o cursor fica no botão, preencher no Só pallets e ver no Detalhado",
+ "objetivo": "Pelo teclado, troca para 'Só pallets' e volta para 'Detalhado' com Enter: o cursor fica no botão, a lista do Só pallets vem do maior para o menor e o TOTAL bate com o Painel do dia (47 + 12). No Só pallets, nome + Tab leva ao + da mesma linha (F-006), Espaço marca sem tirar o cursor do lugar, ↓ e ← andam, Enter grava e desce; o que foi feito aparece igual no Detalhado e no contador. A tela é aberta pelo endereço (preparo) e o teste começa no 'Pular para a tela'.",
+ "tela": "#empilhador",
+ "prep": "amostra",
+ "bibliotecas": false,
+ "passos": [
+  {
+   "anotar": "Pelo 'Pular para a tela' até o botão Só pallets"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#pular"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "tela": "empilhador"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Só pallets",
+     "tela": "empilhador"
+    }
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "nome": "Só pallets"
+    },
+    "js": "empModo === 'pal' && document.querySelector('#empModo [data-m=\"pal\"]').classList.contains('on') && document.querySelectorAll('#v-empilhador table').length === 1"
+   },
+   "fotoDepois": "so-pallets"
+  },
+  {
+   "anotar": "Só pallets: maior primeiro (caixas ÷ caixas por pallet) e o TOTAL tem que bater com o Painel do dia (47 cheios + 12 incompletos, conta: soma dos pallets cheios de cada produto; incompleto = produto com sobra)"
+  },
+  {
+   "conferir": {
+    "js": "[...document.querySelectorAll('#v-empilhador tbody tr:not(.tot)')].map(r => r.children[0].textContent.trim()).join(',') === \"789043,974335,640058,684563,1120924,529433,1222732,801224,697892,915231,691093,7702,678736\" && (() => { const t = document.querySelector('#v-empilhador tr.tot').children; return t[1].textContent.trim() === '13 produtos' && t[2].textContent.trim() === '47 pallets + 12 incompletos' && painel().tot.cheios === 47 && painel().tot.inc === 12; })()"
+   }
+  },
+  {
+   "anotar": "Enter de novo no Só pallets (já aceso) não muda nada e o cursor fica"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "nome": "Só pallets"
+    },
+    "js": "empModo === 'pal'"
+   }
+  },
+  {
+   "anotar": "Tab entra na 1ª linha (BATATA PRE-FRITA). Nome + Tab: o cursor vai para o + da mesma linha (F-006 nesta visão)"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu",
+     "linha": 1
+    },
+    "js": "document.activeElement.dataset.desc === '789043'"
+   }
+  },
+  {
+   "digitar": "cle"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement.dataset.dmadd === '789043' && S.desceu['789043'] === 'CLEVERTON'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "coluna": "Conferido",
+     "linha": 1
+    },
+    "js": "document.activeElement.dataset.emp === '789043'"
+   }
+  },
+  {
+   "tecla": "Space",
+   "espera": {
+    "foco": {
+     "coluna": "Conferido",
+     "linha": 1
+    },
+    "js": "S.emp['789043'] === 1 && document.activeElement.dataset.emp === '789043'"
+   }
+  },
+  {
+   "tecla": "ArrowDown",
+   "espera": {
+    "foco": {
+     "coluna": "Conferido",
+     "linha": 2
+    },
+    "js": "document.activeElement.dataset.emp === '974335'"
+   }
+  },
+  {
+   "tecla": "Space",
+   "espera": {
+    "js": "S.emp['974335'] === 1 && document.activeElement.dataset.emp === '974335'",
+    "texto": {
+     "seletor": "#v-empilhador",
+     "contem": "Conferidos pelo empilhador: 2 de 13"
+    }
+   }
+  },
+  {
+   "tecla": "ArrowLeft",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu",
+     "linha": 2
+    },
+    "js": "document.activeElement.dataset.desc === '974335'"
+   }
+  },
+  {
+   "digitar": "kel"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu",
+     "linha": 3
+    },
+    "js": "document.activeElement.dataset.desc === '640058' && S.desceu['974335'] === 'KELVIN'"
+   }
+  },
+  {
+   "anotar": "Volta para o Detalhado com Shift+Tab e Enter: o que foi feito no Só pallets tem que aparecer lá"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "nome": "Detalhado",
+     "tela": "empilhador"
+    }
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "nome": "Detalhado"
+    },
+    "js": "empModo === 'det' && document.querySelectorAll('#v-empilhador table').length === 2"
+   },
+   "fotoDepois": "detalhado"
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#v-empilhador input[data-desc=\"789043\"]",
+     "igual": "CLEVERTON"
+    },
+    "js": "document.querySelector('#v-empilhador input[data-desc=\"974335\"]').value === 'KELVIN' && document.querySelector('#v-empilhador input[data-emp=\"789043\"]').checked && document.querySelector('#v-empilhador input[data-emp=\"974335\"]').checked && document.getElementById('nEmp').textContent === '2/13'",
+    "texto": {
+     "seletor": "#v-empilhador",
+     "contem": "Conferidos pelo empilhador: 2 de 13"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "nome": "Só pallets"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "espera": {
+    "foco": {
+     "nome": "Detalhado"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "espera": {
+    "foco": {
+     "nome": "Copiar códigos"
+    },
+    "semErros": true
+   }
+  }
+ ]
+}

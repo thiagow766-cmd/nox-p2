@@ -1,0 +1,360 @@
+{
+  "nome": "Pedidos de atacado: corrigir as caixas de várias lojas só com teclado e conferir na Triagem e na Separação",
+  "objetivo": "Uma conferente sai do Painel do dia, abre Pedidos de atacado pelo Ctrl+K e chega ao campo Caixas da Loja 1 do ACHOCOLATADO só com Tab (conta as teclas). Corrige como no turno: Loja 1 de 5 para 6 (Enter desce), Loja 2 fica (seta para baixo), Loja 3 de 4 para 2, seta para cima confere, Loja 12 +2 pelo botão + (Enter duas vezes), Loja 20 −1 pelo botão − e desfaz com 'Voltar ao PDF (3)', e adiciona a Loja 7 com 2 caixas. Confere S.atac, as linhas do atacado em S.recs (1 caixa = 1 do pedido), o 'Vai separar' da tela, o cartão na Triagem (Unitário, 26 cx, 7 lojas) as caixas na Separação das lojas 1, 3, 7, 12 e 20 (a Folha de separação sai destes mesmos dados) e as 26 caixas a descer no Empilhador. O cursor não pode se perder depois de cada Enter.",
+  "tela": "#painel",
+  "relogio": "2026-12-18T22:30:00",
+  "prep": [
+    "estado:arquivos/estado-atacado.json",
+    {
+      "js": "window.lerSep = (l, p) => { const h = [...document.querySelectorAll('#v-separacao h2')].find(x => x.textContent.trim().startsWith('Loja ' + l + ' ')); if (!h) return 'sem loja'; let n = h.nextElementSibling; while (n && !n.classList.contains('tw')) n = n.nextElementSibling; if (!n) return 'sem tabela'; const tr = [...n.querySelectorAll('tbody tr')].find(r => r.textContent.includes(p)); return tr ? tr.querySelector('b.big').textContent.trim() : 'sem linha'; }",
+      "nome": "leitor da Separação: caixas de um produto numa loja (só lê a tela)"
+    }
+  ],
+  "bibliotecas": false,
+  "passos": [
+    {
+      "anotar": "Começa no Painel do dia: chega a nota do fornecedor com caixas diferentes do PDF"
+    },
+    {
+      "tecla": "Control+k",
+      "espera": {
+        "foco": {
+          "seletor": "#qkIn"
+        }
+      }
+    },
+    {
+      "digitar": "atacado"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#atacado'",
+        "foco": {
+          "tela": "atacado"
+        }
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "js": "(e => e.dataset.k === '0' && e.dataset.al === '1' && e.dataset.af === 'cx')(document.activeElement)"
+      },
+      "max": 20
+    },
+    {
+      "conferir": {
+        "valor": {
+          "seletor": "input[data-k='0'][data-al='1'][data-af='cx']",
+          "igual": "5"
+        },
+        "js": "(e => e.selectionStart === 0 && e.selectionEnd === e.value.length)(document.activeElement)",
+        "foco": {
+          "visivel": true
+        }
+      }
+    },
+    {
+      "anotar": "Loja 1: vieram 6 (o PDF diz 5). Digita por cima e Enter"
+    },
+    {
+      "digitar": "6"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "foco": {
+          "coluna": "Caixas",
+          "linha": 2
+        },
+        "js": "document.activeElement.dataset.af === 'cx' && S.atac['4518832'].itens[0].cx['1'] === 6"
+      }
+    },
+    {
+      "anotar": "Loja 2 está certa (3): desce com a seta"
+    },
+    {
+      "tecla": "ArrowDown",
+      "espera": {
+        "foco": {
+          "coluna": "Caixas",
+          "linha": 3
+        },
+        "js": "document.activeElement.dataset.af === 'cx' && S.atac['4518832'].itens[0].cx['2'] === 3"
+      }
+    },
+    {
+      "anotar": "Loja 3: vieram só 2 (o PDF diz 4)"
+    },
+    {
+      "digitar": "2"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "foco": {
+          "coluna": "Caixas",
+          "linha": 4
+        },
+        "js": "document.activeElement.dataset.af === 'cx' && S.atac['4518832'].itens[0].cx['3'] === 2"
+      }
+    },
+    {
+      "anotar": "Seta para cima: volta à Loja 3 para conferir o que digitou"
+    },
+    {
+      "tecla": "ArrowUp",
+      "espera": {
+        "foco": {
+          "coluna": "Caixas",
+          "linha": 3
+        },
+        "valor": {
+          "seletor": "input[data-k='0'][data-al='3'][data-af='cx']",
+          "igual": "2"
+        }
+      }
+    },
+    {
+      "tecla": "ArrowDown",
+      "vezes": 2,
+      "espera": {
+        "foco": {
+          "coluna": "Caixas",
+          "linha": 5
+        },
+        "js": "document.activeElement.dataset.al === '12' && document.activeElement.dataset.af === 'cx'"
+      }
+    },
+    {
+      "anotar": "Loja 12: mais 2 caixas pelo botão + (Tab até ele e Enter duas vezes)"
+    },
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "nome": "+",
+          "linha": 5
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "S.atac['4518832'].itens[0].cx['12'] === 7",
+        "foco": {
+          "nome": "+",
+          "linha": 5
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "S.atac['4518832'].itens[0].cx['12'] === 8",
+        "foco": {
+          "nome": "+",
+          "linha": 5
+        }
+      }
+    },
+    {
+      "anotar": "Loja 20: uma caixa a menos pelo botão −; foi engano, desfaz com 'Voltar ao PDF (3)'"
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "nome": "−",
+          "linha": 6
+        }
+      },
+      "max": 6
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "S.atac['4518832'].itens[0].cx['20'] === 2",
+        "foco": {
+          "nome": "−",
+          "linha": 6
+        }
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "nome": "Voltar ao PDF (3)",
+          "linha": 6
+        }
+      },
+      "max": 5
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "S.atac['4518832'].itens[0].cx['20'] === 3 && document.activeElement !== document.body",
+        "foco": {
+          "seletor": "#nl_4518832_0"
+        }
+      }
+    },
+    {
+      "anotar": "A Loja 7 não está no PDF e vai receber 2 caixas: Adicionar loja (o cursor já está no nº)"
+    },
+    {
+      "digitar": "7"
+    },
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "seletor": "#nq_4518832_0"
+        }
+      }
+    },
+    {
+      "digitar": "2"
+    },
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "nome": "Adicionar"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "S.atac['4518832'].itens[0].cx['7'] === 2",
+        "foco": {
+          "nome": "Adicionar"
+        }
+      },
+      "fotoDepois": "atacado-corrigido"
+    },
+    {
+      "conferir": {
+        "js": "(c => c['1'] === 6 && c['2'] === 3 && c['3'] === 2 && c['6'] === 2 && c['7'] === 2 && c['12'] === 8 && c['20'] === 3 && Object.keys(c).length === 7)(S.atac['4518832'].itens[0].cx)"
+      }
+    },
+    {
+      "mostrar": "S.recs.filter(r => r.atac && r.cod === '7890000000011').map(r => r.dest + ':' + JSON.stringify(r.qPed)).join(' ')"
+    },
+    {
+      "conferir": {
+        "js": "S.recs.filter(r => r.atac && r.cod === '7890000000011').map(r => r.dest + ':' + r.qPed).join(' ') === '1:6 2:3 3:2 6:2 7:2 12:8 20:3'"
+      }
+    },
+    {
+      "conferir": {
+        "js": "S.recs.filter(r => r.atac).length === 14 && S.recs.filter(r => r.atac && r.cod === '7890000000028').map(r => r.qPed).join(',') === '10,8,7,5' && S.recs.filter(r => r.atac && r.cod === '7890000000035').map(r => r.qPed).join(',') === '4,4,4'"
+      }
+    },
+    {
+      "conferir": {
+        "js": "[...document.querySelectorAll('#v-atacado p')].find(p => p.textContent.includes('Vai separar')).textContent.includes('Vai separar: 26 cx')"
+      }
+    },
+    {
+      "anotar": "Na Triagem: o ACHOCOLATADO tem que estar como Unitário com 26 cx em 7 lojas"
+    },
+    {
+      "tecla": "Control+k",
+      "espera": {
+        "foco": {
+          "seletor": "#qkIn"
+        }
+      }
+    },
+    {
+      "digitar": "triagem"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#triagem'"
+      }
+    },
+    {
+      "conferir": {
+        "texto": {
+          "seletor": "article[data-it='7890000000011'] small",
+          "contem": "26 cx · 7 lojas"
+        },
+        "js": "document.querySelector(\"article[data-it='7890000000011'] .seg button.on\").textContent === 'Unitário'"
+      },
+      "fotoDepois": "triagem"
+    },
+    {
+      "anotar": "Na Separação das lojas: o bloco do atacado de cada loja tem que ter as caixas corrigidas"
+    },
+    {
+      "tecla": "Control+k",
+      "espera": {
+        "foco": {
+          "seletor": "#qkIn"
+        }
+      }
+    },
+    {
+      "digitar": "separacao"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#separacao'"
+      }
+    },
+    {
+      "mostrar": "['1', '3', '7', '12', '20'].map(l => 'Loja ' + l + ': ' + lerSep(l, 'ACHOCOLATADO EM PO 400G')).join(' · ')"
+    },
+    {
+      "conferir": {
+        "js": "lerSep('7', 'ACHOCOLATADO EM PO 400G') === '2' && lerSep('12', 'ACHOCOLATADO EM PO 400G') === '8'"
+      }
+    },
+    {
+      "conferir": {
+        "js": "lerSep('3', 'ACHOCOLATADO EM PO 400G') === '2' && lerSep('20', 'ACHOCOLATADO EM PO 400G') === '3' && lerSep('1', 'ACHOCOLATADO EM PO 400G') === '6'"
+      },
+      "fotoDepois": "separacao"
+    },
+    {
+      "anotar": "No Empilhador: o ACHOCOLATADO tem que pedir 26 caixas a descer"
+    },
+    {
+      "tecla": "Control+k",
+      "espera": {
+        "foco": {
+          "seletor": "#qkIn"
+        }
+      }
+    },
+    {
+      "digitar": "empilhador"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#empilhador'"
+      }
+    },
+    {
+      "mostrar": "(tr => tr ? [...tr.cells].slice(0, 5).map(c => c.textContent.trim()).join(' | ') : 'sem linha')([...document.querySelectorAll('#v-empilhador tbody tr')].find(r => r.cells[0] && r.cells[0].textContent.trim() === '7890000000011'))"
+    },
+    {
+      "conferir": {
+        "js": "(tr => !!tr && tr.cells[2].textContent.trim() === '26 cx' && tr.querySelector('b.big').textContent.trim() === '26')([...document.querySelectorAll('#v-empilhador tbody tr')].find(r => r.cells[0] && r.cells[0].textContent.trim() === '7890000000011'))"
+      },
+      "fotoDepois": "empilhador"
+    },
+    {
+      "conferir": {
+        "semErros": true
+      }
+    }
+  ]
+}

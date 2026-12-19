@@ -1,0 +1,269 @@
+{
+  "nome": "Pedidos de atacado: Adicionar loja só com teclado — loja 0, meia caixa, loja fora da lista, Enter duas vezes e Enter no campo Caixas",
+  "objetivo": "No 'Adicionar loja' do ACHOCOLATADO: loja 0 é recusada com aviso e nada entra; 2,5 caixas não pode entrar (no campo Caixas da tabela a meia caixa é cortada, e a Separação arredonda para 3: a tela e a folha ficariam com números diferentes); loja 122 (dedo escorregou no 12, não está na lista de lojas) tem que ser recusada, avisada ou perguntada antes de entrar; com loja e caixas certas (Loja 15, 4 cx), Enter duas vezes no botão Adicionar não pode somar duas vezes; Enter no campo Caixas tem que adicionar a loja (ou pelo menos levar ao botão Adicionar), não pode deixar o número parado sem a loja entrar e sem aviso. Começa da página: 'Pular para a tela', Enter e Tab até o nº da loja.",
+  "tela": "#atacado",
+  "relogio": "2026-12-18T22:30:00",
+  "prep": [
+    "estado:arquivos/estado-atacado.json"
+  ],
+  "bibliotecas": false,
+  "passos": [
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "nome": "Pular para a tela"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "foco": {
+          "tela": "atacado"
+        }
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#nl_4518832_0"
+        }
+      },
+      "max": 40
+    },
+    {
+      "anotar": "Loja 0 com 2 caixas"
+    },
+    {
+      "digitar": "0"
+    },
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "seletor": "#nq_4518832_0"
+        }
+      }
+    },
+    {
+      "digitar": "2"
+    },
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "nome": "Adicionar"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "aviso": {
+          "contem": "numero da loja"
+        },
+        "foco": {
+          "nome": "Adicionar"
+        },
+        "js": "S.atac['4518832'].itens[0].cx['0'] === undefined && Object.keys(S.atac['4518832'].itens[0].cx).length === 6"
+      }
+    },
+    {
+      "anotar": "Loja 7 com '2,5' caixas (meia caixa)"
+    },
+    {
+      "tecla": "Shift+Tab",
+      "vezes": 2,
+      "espera": {
+        "foco": {
+          "seletor": "#nl_4518832_0"
+        }
+      }
+    },
+    {
+      "digitar": "7"
+    },
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "seletor": "#nq_4518832_0"
+        }
+      }
+    },
+    {
+      "digitar": "2,5"
+    },
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "nome": "Adicionar"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "fotoDepois": "meia-caixa"
+    },
+    {
+      "mostrar": "'gravado: ' + JSON.stringify(S.atac['4518832'].itens[0].cx['7']) + ' · campo Caixas da Loja 7 na tabela: ' + ((document.querySelector(\"input[data-k='0'][data-al='7'][data-af='cx']\") || {}).value) + ' · Separação (caixasUnit): ' + (S.atac['4518832'].itens[0].cx['7'] === undefined ? '-' : caixasUnit(itens().find(i => i.cod === '7890000000011'), '7')) + ' · ' + [...document.querySelectorAll('#v-atacado p')].find(p => p.textContent.includes('Vai separar')).textContent"
+    },
+    {
+      "conferir": {
+        "js": "S.atac['4518832'].itens[0].cx['7'] === undefined"
+      }
+    },
+    {
+      "conferir": {
+        "js": "(v => v === undefined || nf(v) === String(caixasUnit(itens().find(i => i.cod === '7890000000011'), '7')))(S.atac['4518832'].itens[0].cx['7'])"
+      }
+    },
+    {
+      "anotar": "Loja 122 com 3 caixas (queria a Loja 12; 122 não está na lista de lojas da Expedição)"
+    },
+    {
+      "tecla": "Shift+Tab",
+      "vezes": 2,
+      "espera": {
+        "foco": {
+          "seletor": "#nl_4518832_0"
+        }
+      }
+    },
+    {
+      "digitar": "122"
+    },
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "seletor": "#nq_4518832_0"
+        }
+      }
+    },
+    {
+      "digitar": "3"
+    },
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "nome": "Adicionar"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "fotoDepois": "loja-122"
+    },
+    {
+      "mostrar": "'Loja 122 gravada: ' + JSON.stringify(S.atac['4518832'].itens[0].cx['122']) + ' · em S.recs: ' + (S.recs.filter(r => r.atac && r.dest === '122').map(r => r.prod + ' ' + r.qPed).join(', ') || 'nada') + ' · 122 está na lista de lojas: ' + (expM().lojas.indexOf('122') >= 0) + ' · janela aberta: ' + !document.getElementById('modal').hidden + ' · avisos: ' + JSON.stringify(window.__avisos.map(a => a.texto))"
+    },
+    {
+      "conferir": {
+        "js": "expM().lojas.indexOf('122') < 0 && (S.atac['4518832'].itens[0].cx['122'] === undefined || !document.getElementById('modal').hidden || window.__avisos.some(a => a.texto.includes('122')))"
+      }
+    },
+    {
+      "tecla": "Escape"
+    },
+    {
+      "anotar": "Loja 15 (está na lista) com 4 caixas, e Enter duas vezes no Adicionar"
+    },
+    {
+      "tecla": "Shift+Tab",
+      "vezes": 2,
+      "espera": {
+        "foco": {
+          "seletor": "#nl_4518832_0"
+        }
+      }
+    },
+    {
+      "digitar": "15"
+    },
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "seletor": "#nq_4518832_0"
+        }
+      }
+    },
+    {
+      "digitar": "4"
+    },
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "nome": "Adicionar"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "S.atac['4518832'].itens[0].cx['15'] === 4 && S.recs.filter(r => r.atac && r.cod === '7890000000011' && r.dest === '15').map(r => r.qPed).join(',') === '4'",
+        "foco": {
+          "nome": "Adicionar"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "S.atac['4518832'].itens[0].cx['15'] === 4 && S.recs.filter(r => r.atac && r.cod === '7890000000011' && r.dest === '15').map(r => r.qPed).join(',') === '4'",
+        "foco": {
+          "nome": "Adicionar"
+        }
+      }
+    },
+    {
+      "anotar": "Loja 21 com 3 caixas, agora com Enter no campo Caixas (sem ir até o botão)"
+    },
+    {
+      "tecla": "Shift+Tab",
+      "vezes": 2,
+      "espera": {
+        "foco": {
+          "seletor": "#nl_4518832_0"
+        }
+      }
+    },
+    {
+      "digitar": "21"
+    },
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "seletor": "#nq_4518832_0"
+        }
+      }
+    },
+    {
+      "digitar": "3"
+    },
+    {
+      "tecla": "Enter",
+      "fotoDepois": "enter-no-campo-caixas"
+    },
+    {
+      "mostrar": "'Loja 21: ' + JSON.stringify(S.atac['4518832'].itens[0].cx['21']) + ' · campos: nº=' + document.getElementById('nl_4518832_0').value + ' caixas=' + document.getElementById('nq_4518832_0').value + ' · foco: ' + (document.activeElement.id || document.activeElement.textContent.trim().slice(0, 30))"
+    },
+    {
+      "conferir": {
+        "js": "S.atac['4518832'].itens[0].cx['21'] === 3 || (document.activeElement.dataset.at === 'add' && document.activeElement.dataset.k === '0')"
+      }
+    },
+    {
+      "conferir": {
+        "semErros": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+ "nome": "Empilhador: F5 no meio do preenchimento — nomes, ressuprimento e Conferido ficam; nome ainda no campo; F5 logo depois do Tab",
+ "objetivo": "No meio do turno a página é recarregada (F5, queda, app fechado sem querer). O que já saiu do campo há 1,5 s (2 nomes, 1 ressuprimento, 2 Conferido) tem que voltar igual, com os contadores; o nome ainda no campo (F-013) e o nome confirmado com Tab logo antes do F5 (F-014) também não deveriam sumir. A tela é aberta pelo endereço (preparo) e o teste começa no 'Pular para a tela'. (Ajustado pelo Claude na C1-R02 à ordem nova do Tab no ressuprimento, F-058.)",
+ "tela": "#empilhador",
+ "prep": "amostra",
+ "bibliotecas": false,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#pular"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "tela": "empilhador"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.desc === '1222732'"
+   },
+   "max": 8
+  },
+  {
+   "anotar": "Linha 1 (IOG POLPA): WELLINGTON e Conferido"
+  },
+  {
+   "digitar": "wel"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement.dataset.dmadd === '1222732'"
+   }
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Space",
+   "espera": {
+    "js": "S.emp['1222732'] === 1"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement.dataset.desc === '1120924'"
+   }
+  },
+  {
+   "anotar": "Linha 2 (SOBREMESA): CLEVERTON, ressuprimento KELVIN 2 pallets e Conferido"
+  },
+  {
+   "digitar": "cle"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement.dataset.dmadd === '1120924'"
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "document.activeElement.dataset.dmn === '1120924|0'"
+   }
+  },
+  {
+   "digitar": "kel"
+  },
+  {
+   "anotar": "Desde a v0.29.9 (F-058, C1-R02) o Tab vai do nome direto aos pallets e o × fica depois dos pallets: nome, Tab, número, Tab, Tab (×) e o Conferido"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement.dataset.dmp === '1120924|0'"
+   }
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Tab",
+   "vezes": 2,
+   "espera": {
+    "js": "document.activeElement.dataset.emp === '1120924'"
+   }
+  },
+  {
+   "tecla": "Space",
+   "espera": {
+    "js": "S.emp['1120924'] === 1"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement.dataset.desc === '789043'"
+   }
+  },
+  {
+   "anotar": "Linha 3 (BATATA PRE-FRITA): digita JORGE e ainda não saiu do campo"
+  },
+  {
+   "digitar": "jor"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "JSON.stringify({ desceu: S.desceu, mais: S.desceuMais, emp: S.emp })"
+  },
+  {
+   "recarregar": true,
+   "fotoDepois": "depois-do-f5"
+  },
+  {
+   "anotar": "Depois do F5: o que saiu do campo há 1,5 s tem que estar lá (nomes, ressuprimento, Conferido, contadores)"
+  },
+  {
+   "conferir": {
+    "js": "location.hash === '#empilhador' && S.desceu['1222732'] === 'WELLINGTON' && S.desceu['1120924'] === 'CLEVERTON' && JSON.stringify(S.desceuMais['1120924']) === JSON.stringify([{ n: 'KELVIN', p: 2 }]) && S.emp['1222732'] === 1 && S.emp['1120924'] === 1"
+   }
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#v-empilhador input[data-desc=\"1120924\"]",
+     "igual": "CLEVERTON"
+    },
+    "texto": {
+     "seletor": "#v-empilhador .dmConta",
+     "contem": "2,57 pallet(s) pela amarração → CLEVERTON 0,57 · KELVIN 2"
+    },
+    "js": "document.querySelector('#v-empilhador input[data-desc=\"1222732\"]').value === 'WELLINGTON' && document.querySelector('#v-empilhador input[data-emp=\"1120924\"]').checked && document.getElementById('nEmp').textContent === '2/13'"
+   }
+  },
+  {
+   "anotar": "O nome que ainda estava no campo (jor, sem Tab nem Enter) — F-013 diz que se perde"
+  },
+  {
+   "mostrar": "'BATATA PRE-FRITA depois do F5: campo \"' + document.querySelector('#v-empilhador input[data-desc=\"789043\"]').value + '\" · gravado: ' + (S.desceu['789043'] || '(nada)')"
+  },
+  {
+   "conferir": {
+    "js": "S.desceu['789043'] === 'JORGE' || document.querySelector('#v-empilhador input[data-desc=\"789043\"]').value.toLowerCase() === 'jor'"
+   }
+  },
+  {
+   "anotar": "F5 logo depois do Tab (sem esperar) — F-014 diz que o último se perde"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#pular"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "tela": "empilhador"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.desc === '974335'"
+   },
+   "max": 20
+  },
+  {
+   "digitar": "adr"
+  },
+  {
+   "tecla": "Tab",
+   "pausa": 30,
+   "espera": {
+    "js": "S.desceu['974335'] === 'ADRIANO'"
+   }
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "mostrar": "'PAO DE ALHO depois do F5 imediato: ' + (S.desceu['974335'] || '(nada)') + ' · campo \"' + document.querySelector('#v-empilhador input[data-desc=\"974335\"]').value + '\"'"
+  },
+  {
+   "conferir": {
+    "js": "S.desceu['974335'] === 'ADRIANO' && S.desceu['1222732'] === 'WELLINGTON'",
+    "semErros": true
+   }
+  }
+ ]
+}

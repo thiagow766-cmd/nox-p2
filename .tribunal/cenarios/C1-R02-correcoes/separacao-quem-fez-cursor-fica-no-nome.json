@@ -1,0 +1,25 @@
+{
+  "nome": "Separação das lojas, janela 'Quem fez este item': depois do Enter num nome o cursor continua nele e o Tab segue para o nome seguinte, não volta ao 1º da lista (F-077)",
+  "objetivo": "Correção do F-077. O encarregado abre a Loja 2 pelo Ctrl+K ('loja 2'), vai ao '+' do 2º item e abre a janela 'Quem fez este item' com Enter (o cursor começa no 'Pronto'). Anda com Tab até o RENATO e marca com Enter: o item passa a ter o RENATO e o cursor continua no botão dele (antes sumia, e o Tab seguinte recomeçava no THIAGO, o 1º nome). O Tab vai para o nome seguinte ao RENATO; Shift+Tab volta a ele, e Enter tira o RENATO do item com o cursor ainda no nome. Esc fecha a janela e devolve o cursor ao '+' do 2º item.",
+  "tela": "#painel",
+  "prep": "amostra",
+  "bibliotecas": false,
+  "passos": [
+    { "tecla": "Control+k", "espera": { "foco": { "seletor": "#qkIn" } } },
+    { "digitar": "loja 2" },
+    { "tecla": "Enter", "espera": { "js": "location.hash === '#separacao' && document.getElementById('sepLoja').value === '2'" } },
+    { "mostrar": "dadosSeparacao().find(g => g.loja === '2').U.slice(0, 2).map((x, k) => (k + 1) + ': ' + x.cod + ' ' + x.prod).join(' ; ')" },
+    { "tecla": "Tab", "ate": { "foco": { "seletor": "#v-separacao tbody tr:nth-child(2) button[data-sqo='u']" } }, "max": 40 },
+    { "tecla": "Enter", "espera": { "janela": { "contem": "Quem fez este item" }, "foco": { "tela": "janela", "nome": "Pronto" } } },
+    { "tecla": "Tab", "ate": { "foco": { "seletor": "#mbox button[data-qe='RENATO']" } }, "max": 25 },
+    { "tecla": "Enter", "espera": { "js": "(() => { const c = dadosSeparacao().find(g => g.loja === '2').U[1].cod; return quemItem('2', c, 'u').indexOf('RENATO') >= 0; })()", "janela": { "contem": "Quem fez este item" }, "foco": { "seletor": "#mbox button[data-qe='RENATO']" } }, "fotoDepois": "renato-marcado-cursor-no-nome" },
+    { "conferir": { "js": "document.querySelector(\"#mbox button[data-qe='RENATO']\").classList.contains('on')" } },
+    { "tecla": "Tab", "espera": { "js": "!!document.activeElement && !!document.activeElement.previousElementSibling && document.activeElement.previousElementSibling.dataset.qe === 'RENATO'" } },
+    { "mostrar": "'Tab depois do RENATO: ' + document.activeElement.textContent.trim()" },
+    { "tecla": "Shift+Tab", "espera": { "foco": { "seletor": "#mbox button[data-qe='RENATO']" } } },
+    { "tecla": "Enter", "espera": { "js": "(() => { const c = dadosSeparacao().find(g => g.loja === '2').U[1].cod; return quemItem('2', c, 'u').indexOf('RENATO') < 0; })()", "foco": { "seletor": "#mbox button[data-qe='RENATO']" } } },
+    { "conferir": { "js": "!document.querySelector(\"#mbox button[data-qe='RENATO']\").classList.contains('on')" } },
+    { "tecla": "Escape", "espera": { "semJanela": true, "foco": { "seletor": "#v-separacao tbody tr:nth-child(2) button[data-sqo='u']" } } },
+    { "conferir": { "semErros": true } }
+  ]
+}

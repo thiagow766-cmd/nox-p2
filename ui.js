@@ -16,7 +16,7 @@ function rota() {
 }
 function desenhar() {
   if (!S || !M) return;   // ainda carregando os dados
-  const ativo = document.activeElement, foco = chaveFoco(ativo), sel = foco && ativo.selectionStart != null ? [ativo.selectionStart, ativo.selectionEnd] : null;
+  const ativo = document.activeElement, foco = chaveFoco(ativo), sel = foco && ativo.selectionStart != null ? [ativo.selectionStart, ativo.selectionEnd] : null, viaAntes = naTela(ativo);
   // botão, link ou título de bloco que pode sumir ao redesenhar: guarda também os próximos (o cursor não se perde, 18/12)
   let reserva = null;
   if (!foco && ativo && ativo !== document.body && ativo.closest && ativo.closest('main')) { const L = focaveis(); reserva = [chavesAdiante(ativo, false, true, 150, L), chavesAdiante(ativo, true, false, 12, L)]; }
@@ -24,23 +24,59 @@ function desenhar() {
   if (typeof acTravarTela === 'function') acTravarTela(telaAtual);   // "só vê": trava o que muda dados
   contadores(); rotulosTeclado();
   // o cursor continua no mesmo campo depois de redesenhar (para andar com as setas e o Enter sem se perder)
-  const agora = document.activeElement; if (agora && agora !== document.body && agora.isConnected) return;
+  const agora = document.activeElement; if (agora && agora !== document.body && agora.isConnected) { aVista(agora, viaAntes); return; }
   const n = foco && document.querySelector(foco);
-  if (n) { n.focus({ preventScroll: true }); try { if (sel && n.setSelectionRange) n.setSelectionRange(sel[0], sel[1]); } catch (e) {} return; }
+  if (n) { n.focus({ preventScroll: true }); try { if (sel && n.setSelectionRange) n.setSelectionRange(sel[0], sel[1]); } catch (e) {} aVista(n, viaAntes); return; }
   // o mesmo botão; se ele sumiu, o próximo que ainda existe; se nada depois existe, o anterior; por último, a própria tela
   if (reserva && !focarPrimeiro(reserva[0], false) && !focarPrimeiro(reserva[1], false)) focarTela();
+  aVista(document.activeElement, viaAntes);
+}
+/* O cursor que estava à vista continua à vista depois de redesenhar: se o elemento mudou de lugar na tela nova (o item foi
+   para 'Não separados', no fim da tabela; a lista cresceu com 'Mostrar todas'), a tela rola só o necessário para mostrá-lo,
+   sem ficar embaixo da barra de cima. Se a pessoa tinha rolado a tela para longe do cursor (com o mouse), nada muda
+   (F-073 e F-081, Tribunal 19/12). */
+function naTela(el) {
+  if (!el || el === document.body || !el.isConnected || !el.getBoundingClientRect) return false;
+  const r = el.getBoundingClientRect(), b = document.querySelector('.topbar'), topo = b ? b.getBoundingClientRect().bottom : 0;
+  return !!(r.width || r.height) && r.bottom > topo && r.top < innerHeight;
+}
+function aVista(el, antes) {
+  if (!antes || !el || el === document.body || !el.isConnected || naTela(el) || !el.scrollIntoView || el.closest('#modal')) return;
+  el.scrollIntoView({ block: 'nearest' });
+  const b = document.querySelector('.topbar'), topo = b ? b.getBoundingClientRect().bottom : 0, r = el.getBoundingClientRect();
+  if (r.top < topo) window.scrollBy(0, r.top - topo - 8);
 }
 /* ---------- teclado: setas e Enter andam entre os campos de preenchimento (pedido do Thiago, 06/12) ---------- */
 /** Seletor de um elemento pelos atributos data-* e id (para achar o mesmo elemento depois de redesenhar). */
 function chaveDe(el) {
-  if (!el || !el.tagName || !/^(INPUT|SELECT|TEXTAREA|BUTTON|A|SUMMARY)$/.test(el.tagName)) return null;
-  const at = [...el.attributes].filter(a => a.name.indexOf('data-') === 0 || a.name === 'id'); if (!at.length) return null;
+  if (!el || !el.tagName || !/^(INPUT|SELECT|TEXTAREA|BUTTON|A|SUMMARY|LABEL)$/.test(el.tagName)) return null;
+  // o rótulo que abre a escolha de arquivo (Importar PDF…) vale pelo "for": depois de importar, o cursor volta a ele (F-067, 19/12)
+  const at = [...el.attributes].filter(a => a.name.indexOf('data-') === 0 || a.name === 'id' || (el.tagName === 'LABEL' && a.name === 'for')); if (!at.length) return null;
   return el.tagName.toLowerCase() + at.map(a => '[' + a.name + '="' + CSS.escape(a.value) + '"]').join('');
 }
 /** O mesmo, só para campo de preencher dentro da tela. */
 function chaveFoco(el) { return el && el !== document.body && el.closest && el.closest('main') && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) ? chaveDe(el) : null; }
 const campoNav = el => !!el && el.matches && el.matches('input:not([type=hidden]):not([type=date]):not([type=file]):not([type=radio]):not([type=range]), select') && !el.disabled && !el.readOnly && el.offsetParent !== null;
 function colunaDe(td) { let c = 0, x = td; while ((x = x.previousElementSibling)) c += x.colSpan || 1; return c; }
+/* ↓ e Enter na última linha de uma tabela seguem para o mesmo campo na tabela seguinte da tela (Empilhador: do Unitário
+   para o Peso); ↑ na primeira linha volta para a anterior (F-060, Tribunal 19/12). Só vai para campo do mesmo tipo (os
+   mesmos atributos data-*), para não cair num campo de outro assunto que estiver na mesma coluna. Só nas telas da lista:
+   na Pesagem (uma tabela por loja) passar de uma loja para a outra com ↓ fica para o Thiago decidir. */
+const SEGUE_TABELA = ['empilhador'];
+function campoOutraTabela(de, tab, col, pos, passo) {
+  const v = tab.closest('section'); if (!v || SEGUE_TABELA.indexOf(v.id.replace(/^v-/, '')) < 0) return null;
+  const tipo = el => [...el.attributes].map(a => a.name).filter(n => n.indexOf('data-') === 0).sort().join(' '), tp = tipo(de);
+  const T = [...v.querySelectorAll('table')].filter(x => x.getClientRects().length), i = T.indexOf(tab);
+  for (let j = i + passo; i >= 0 && j >= 0 && j < T.length; j += passo) {
+    const linhas = [...T[j].querySelectorAll('tr')]; if (passo < 0) linhas.reverse();
+    for (const tr of linhas) {   // a primeira linha (ou a última, subindo) que tem campo nessa coluna; se não for do mesmo tipo, para
+      const c = campoNaCelula(tr, col); if (!c) continue;
+      const lista = [...c.closest('td').querySelectorAll('input,select')].filter(campoNav), a = lista[Math.min(pos, lista.length - 1)] || c;
+      return tipo(a) === tp ? a : (lista.find(x => tipo(x) === tp) || null);
+    }
+  }
+  return null;
+}
 function campoNaCelula(tr, col) { let c = 0; for (const td of tr.children) { const w = td.colSpan || 1; if (col >= c && col < c + w) { return [...td.querySelectorAll('input,select')].find(campoNav) || null; } c += w; } return null; }
 /* Sair de um campo grava o que foi digitado e pode redesenhar a tela antes de o cursor chegar aonde a pessoa mandou
    (Tab, Shift+Tab, clique, setas): o destino some da tela e o cursor ficava perdido — ou outro código o levava para
@@ -77,7 +113,7 @@ function devolverCursor(v) {
   if (!v) return;
   const a = document.activeElement; if (a && a !== document.body && a.isConnected && a.getClientRects().length && !a.closest('#qk, #modal')) return;   // já está num lugar
   if (v.el.isConnected && v.el.getClientRects().length) { v.el.focus(); try { if (v.el.select && v.el.type !== 'checkbox' && v.el.type !== 'radio') v.el.select(); } catch (e) {} }
-  else focarPrimeiro(v.chaves, true, '');
+  else if (!focarPrimeiro(v.chaves, true, '')) focarTela();   // o botão e o que vinha depois sumiram (ex.: 'Tirar' o pedido): a própria tela, e o Tab segue dela (F-066, 19/12)
 }
 function levarSePerder(chaves, volta) {
   if (!chaves.length && !(volta && volta.length)) return;
@@ -115,6 +151,7 @@ document.addEventListener('keydown', e => {
       const col = colunaDe(td), linhas = [...tab.querySelectorAll('tr')], i = linhas.indexOf(tr), passo = k === 'ArrowUp' ? -1 : 1;
       const naCel = [...td.querySelectorAll('input,select')].filter(campoNav), pos = naCel.indexOf(t);
       for (let j = i + passo; j >= 0 && j < linhas.length && !alvo; j += passo) { const c = campoNaCelula(linhas[j], col); if (c) { const lista = [...c.closest('td').querySelectorAll('input,select')].filter(campoNav); alvo = lista[Math.min(pos, lista.length - 1)] || c; } }
+      if (!alvo) alvo = campoOutraTabela(t, tab, col, pos, passo);
     }
   } else {
     const box = t.closest('.flds, .card, section, .mbox') || document.body, L = [...box.querySelectorAll('input,select')].filter(campoNav), i = L.indexOf(t);
@@ -146,7 +183,15 @@ function janela(titulo, html, botoes, focoEm) {
   $('mbox').innerHTML = '<h3>' + esc(titulo) + '</h3><div id="mcorpo">' + html + '</div><div class="mbtn">' + (botoes || [['Fechar', '', null]]).map((b, k) => '<button class="bt ' + (b[1] || '') + '" data-mb="' + k + '">' + esc(b[0]) + '</button>').join('') + '</div>';
   $('modal').hidden = false; rotulosTeclado($('mbox'));
   $('mbox').onclick = e => { const b = e.target.closest('[data-mb]'); if (!b) return; const f = (botoes || [])[Number(b.dataset.mb)]; const r = f && f[2] ? f[2]() : undefined; if (r !== false) fecharJanela(); };
+  if (focoEm === undefined) focoEm = focoSeguro(botoes);
   const bs = $('mbox').querySelectorAll('[data-mb]'), p = bs[focoEm || 0] || bs[0]; if (p) p.focus();
+}
+/* Janela que apaga ou troca dados (1º botão vermelho, classe dng: Tirar, Nunca separar, Zerar, Excluir, Apagar…) abre
+   com o cursor no botão que não faz nada (Cancelar/Fechar): dois Enter seguidos — o do botão que abriu a janela e o da
+   janela — não apagam mais nada sem a pessoa ler (F-055, Tribunal 19/12; o Novo dia já era assim desde a v0.29.8). */
+function focoSeguro(botoes) {
+  const L = botoes || []; if (!L[0] || L[0][1] !== 'dng') return 0;
+  const k = L.findIndex(b => !b[2]); return k >= 0 ? k : L.length - 1;
 }
 function fecharJanela() {
   $('modal').hidden = true; $('mbox').innerHTML = '';

@@ -202,8 +202,10 @@ function desceuTd(cod) {
   let h = '<td class="desc"><div class="dmL"><input class="in" list="dlDesceu" data-desc="' + ec + '" value="' + esc(v) + '" placeholder="nome" style="width:128px" title="Quem desceu os pallets deste produto (vírgula para mais de um)">' +
     '<button class="ac dmAdd" data-dmadd="' + ec + '" title="Ressuprimento: outra pessoa desceu mais pallets deste produto para completar a demanda">+</button></div>';
   X.forEach((x, k) => { const a = ec + '|' + k;
-    h += '<div class="dmX"><div class="dmL"><input class="in" list="dlDesceu" data-dmn="' + a + '" value="' + esc(x.n || '') + '" placeholder="quem ressupriu" style="width:128px"><button class="ac" data-dmx="' + a + '" title="Tirar esta linha">×</button></div>' +
-      '<div class="dmL"><span class="hint">desceu mais</span><input class="in" inputmode="decimal" data-dmp="' + a + '" value="' + esc(vaz(x.p) ? '' : String(x.p).replace('.', ',')) + '" placeholder="0" style="width:48px"><span class="hint">pallets</span></div></div>'; });
+    h += '<div class="dmX"><div class="dmL"><input class="in" list="dlDesceu" data-dmn="' + a + '" value="' + esc(x.n || '') + '" placeholder="quem ressupriu" style="width:128px"></div>' +
+      '<div class="dmL"><span class="hint">desceu mais</span><input class="in" inputmode="decimal" data-dmp="' + a + '" value="' + esc(vaz(x.p) ? '' : String(x.p).replace('.', ',')) + '" placeholder="0" style="width:48px"><span class="hint">pallets</span>' +
+      // o × fica no fim da linha: o Tab do nome vai direto aos pallets (antes caía no × e "nome, Tab, 5, Enter" apagava a linha — F-058, 19/12)
+      '<button class="ac" data-dmx="' + a + '" title="Tirar esta linha">×</button></div></div>'; });
   if (i && desceuMais(cod).length) { const D = divisaoDesceu(i), nm = Object.keys(D.por);
     h += '<div class="hint dmConta">' + (D.tot ? nf(D.tot, 2) + ' pallet(s) pela amarração' : 'sem amarração') + (nm.length ? ' → ' + nm.map(n => esc(n) + ' ' + nf(D.por[n], 2)).join(' · ') : '') + (D.extra > D.tot && D.tot ? ' <b>(ressuprimento maior que a conta: confira)</b>' : '') + '</div>'; }
   return h + '</td>';
@@ -215,7 +217,14 @@ $('v-empilhador').addEventListener('click', e => {
   const a = e.target.closest('[data-dmadd]'), x = e.target.closest('[data-dmx]');
   if (a) { S.desceuMais = S.desceuMais || {}; (S.desceuMais[a.dataset.dmadd] = S.desceuMais[a.dataset.dmadd] || []).push({ n: '', p: '' }); mudou(); desenhar();
     const L = document.querySelectorAll('[data-dmn^="' + CSS.escape(a.dataset.dmadd) + '|"]'); if (L.length) L[L.length - 1].focus(); return; }
-  if (x) { const [c, k] = x.dataset.dmx.split('|'), L = (S.desceuMais || {})[c]; if (!L) return; L.splice(Number(k), 1); if (!L.length) delete S.desceuMais[c]; mudou(); desenhar(); }
+  if (x) { const [c, k] = x.dataset.dmx.split('|'), L = (S.desceuMais || {})[c], o = L && L[Number(k)]; if (!o) return;
+    // depois de tirar, o cursor vai para o nome de quem desceu o mesmo produto: Enter a mais ali só desce de linha (antes caía no Conferido e marcava)
+    const tira = () => { L.splice(L.indexOf(o), 1); if (!L.length) delete S.desceuMais[c]; mudou(); desenhar();
+      const n = document.querySelector('#v-empilhador input[data-desc="' + CSS.escape(c) + '"]'); if (n) { n.focus(); try { n.select(); } catch (er) {} } };
+    // linha com nome ou pallets pergunta antes, com o cursor no Cancelar: Enter a mais não apaga o que foi anotado (F-058, 19/12)
+    if (!o.n && vaz(o.p)) { tira(); return; }
+    const it = itens().find(i => i.cod === c);
+    janela('Tirar esta linha do ressuprimento?', '<p>' + (o.n ? '<b>' + esc(o.n) + '</b>' : 'Sem nome') + ' · desceu mais <b>' + (vaz(o.p) ? '—' : nf(o.p, 2)) + '</b> pallet(s)' + (it ? ' de ' + esc(it.prod) : '') + '. A linha sai e os pontos do produto voltam a ser divididos sem ela.</p>', [['Tirar', 'dng', tira], ['Cancelar', '', null]]); }
 });
 $('v-empilhador').addEventListener('change', e => {
   const t = e.target, an = t.dataset && (t.dataset.dmn || t.dataset.dmp); if (!an) return; const [c, k] = an.split('|'), o = ((S.desceuMais || {})[c] || [])[Number(k)]; if (!o) return;

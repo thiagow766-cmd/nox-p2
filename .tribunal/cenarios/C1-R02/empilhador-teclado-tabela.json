@@ -1,0 +1,336 @@
+{
+ "nome": "Empilhador: teclado na tabela — chegar pelo menu, setas, ↓ depois de digitar, End para acrescentar nome, Esc, → para o Conferido, Espaço, Enter na caixinha e a passagem do Unitário para o Peso",
+ "objetivo": "Prova como se anda na tabela do Empilhador só com teclado: quantos Tab do menu até o 1º campo, ↑ ↓ na mesma coluna (também logo depois de digitar), → e ← entre o nome e o Conferido, Espaço marca e desmarca com o contador acompanhando, Enter na caixinha só desce, End permite acrescentar um 2º nome sem apagar o 1º, Esc desfaz o que foi digitado (padrão de planilha; hoje F-005), e Enter/↓ na última linha do Unitário segue para o 1º campo do Peso, como numa coluna só. (Ajustado pelo Claude na C1-R02: ↓ e Enter na última linha do Unitário seguem para o Peso e ↑ volta, F-060.)",
+ "tela": "#painel",
+ "prep": "amostra",
+ "bibliotecas": false,
+ "passos": [
+  {
+   "anotar": "Do Painel do dia, chega no Empilhador pelo menu só com Tab e Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Empilhador",
+     "tela": "menu"
+    }
+   },
+   "max": 10
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#empilhador' && !document.getElementById('v-empilhador').hidden"
+   }
+  },
+  {
+   "anotar": "Depois do Enter no menu o cursor fica no link do menu: conta os Tab até o 1º Quem desceu (o atalho para isso é o 'Pular para a tela', 1º Tab da página)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Quem desceu",
+     "linha": 1
+    },
+    "js": "document.activeElement.dataset.desc === '1222732'"
+   },
+   "max": 40
+  },
+  {
+   "conferir": {
+    "foco": {
+     "visivel": true
+    }
+   }
+  },
+  {
+   "anotar": "Setas na coluna Quem desceu"
+  },
+  {
+   "tecla": "ArrowDown",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu",
+     "linha": 2
+    },
+    "js": "document.activeElement.dataset.desc === '1120924'"
+   }
+  },
+  {
+   "tecla": "ArrowDown",
+   "vezes": 2,
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu",
+     "linha": 4
+    },
+    "js": "document.activeElement.dataset.desc === '974335'"
+   }
+  },
+  {
+   "tecla": "ArrowUp",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu",
+     "linha": 3
+    },
+    "js": "document.activeElement.dataset.desc === '789043'"
+   }
+  },
+  {
+   "anotar": "↓ logo depois de digitar grava e desce (o caso do F-001 na Pesagem)"
+  },
+  {
+   "digitar": "cle"
+  },
+  {
+   "tecla": "ArrowDown",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu",
+     "linha": 4
+    },
+    "js": "document.activeElement.dataset.desc === '974335' && S.desceu['789043'] === 'CLEVERTON'"
+   }
+  },
+  {
+   "tecla": "ArrowUp",
+   "espera": {
+    "js": "document.activeElement.dataset.desc === '789043' && document.activeElement.value === 'CLEVERTON' && document.activeElement.selectionStart === 0 && document.activeElement.selectionEnd === 9"
+   }
+  },
+  {
+   "anotar": "Acrescentar um segundo nome num campo já preenchido: o texto chega marcado; End leva o cursor para o fim sem apagar"
+  },
+  {
+   "tecla": "End"
+  },
+  {
+   "digitar": ", kel"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "document.activeElement.dataset.desc === '974335' && S.desceu['789043'] === 'CLEVERTON, KELVIN'"
+   }
+  },
+  {
+   "anotar": "Esc depois de digitar: o padrão de planilha é desfazer a edição (F-005 diz que não desfaz)"
+  },
+  {
+   "digitar": "kel"
+  },
+  {
+   "tecla": "Escape",
+   "espera": {
+    "js": "document.activeElement.dataset.desc === '974335'"
+   }
+  },
+  {
+   "mostrar": "'campo: ' + document.activeElement.value + ' · gravado: ' + (S.desceu['974335'] || '(nada)')"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.value === '' && !('974335' in S.desceu)"
+   }
+  },
+  {
+   "tecla": "ArrowDown",
+   "espera": {
+    "js": "document.activeElement.dataset.desc === '801224'"
+   }
+  },
+  {
+   "mostrar": "'PAO DE ALHO depois do Esc e da seta: ' + (S.desceu['974335'] || '(nada)')"
+  },
+  {
+   "anotar": "→ com o texto marcado passa para o Conferido da mesma linha; Espaço marca; Espaço de novo desmarca (o contador acompanha)"
+  },
+  {
+   "tecla": "ArrowUp",
+   "vezes": 2,
+   "espera": {
+    "js": "document.activeElement.dataset.desc === '789043'"
+   }
+  },
+  {
+   "tecla": "ArrowRight",
+   "espera": {
+    "foco": {
+     "coluna": "Conferido",
+     "linha": 3
+    },
+    "js": "document.activeElement.dataset.emp === '789043'"
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "visivel": true
+    }
+   }
+  },
+  {
+   "tecla": "Space",
+   "espera": {
+    "js": "S.emp['789043'] === 1 && document.activeElement.dataset.emp === '789043' && document.activeElement.checked",
+    "texto": {
+     "seletor": "#v-empilhador",
+     "contem": "Conferidos pelo empilhador: 1 de 13"
+    }
+   }
+  },
+  {
+   "tecla": "Space",
+   "espera": {
+    "js": "!S.emp['789043'] && document.activeElement.dataset.emp === '789043' && document.getElementById('nEmp').textContent === '0/13'",
+    "texto": {
+     "seletor": "#v-empilhador",
+     "contem": "Conferidos pelo empilhador: 0 de 13"
+    }
+   }
+  },
+  {
+   "tecla": "Space",
+   "espera": {
+    "js": "S.emp['789043'] === 1 && document.getElementById('nEmp').textContent === '1/13'"
+   }
+  },
+  {
+   "anotar": "Enter na caixinha não marca: desce para o Conferido da linha de baixo (como planilha)"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "coluna": "Conferido",
+     "linha": 4
+    },
+    "js": "document.activeElement.dataset.emp === '974335' && !S.emp['974335'] && S.emp['789043'] === 1"
+   }
+  },
+  {
+   "tecla": "ArrowLeft",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu",
+     "linha": 4
+    },
+    "js": "document.activeElement.dataset.desc === '974335'"
+   }
+  },
+  {
+   "anotar": "Enter desce a coluna até a última linha do Unitário (HAMB BOVINO)"
+  },
+  {
+   "tecla": "Enter",
+   "ate": {
+    "js": "document.activeElement.dataset.desc === '678736'"
+   },
+   "max": 8
+  },
+  {
+   "digitar": "adr"
+  },
+  {
+   "anotar": "Enter na última linha do Unitário: grava; o esperado (planilha, coluna única na tela) é seguir para o Quem desceu da 1ª linha do Peso"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "S.desceu['678736'] === 'ADRIANO'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.desc === '640058'"
+   }
+  },
+  {
+   "anotar": "Desde a v0.29.9 (F-060, C1-R02) o Enter já passou para o Peso: ↑ volta para a última linha do Unitário e ↓ desce de novo para o Peso"
+  },
+  {
+   "tecla": "ArrowUp",
+   "espera": {
+    "js": "document.activeElement.dataset.desc === '678736'"
+   }
+  },
+  {
+   "tecla": "ArrowDown",
+   "espera": {
+    "js": "document.activeElement.dataset.desc === '640058'"
+   }
+  },
+  {
+   "anotar": "Pelo Tab também chega: volta à última linha do Unitário e o Tab passa pelo + e pelo Conferido"
+  },
+  {
+   "tecla": "ArrowUp",
+   "espera": {
+    "js": "document.activeElement.dataset.desc === '678736'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.desc === '640058'"
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Shift+Tab",
+   "espera": {
+    "foco": {
+     "coluna": "Conferido",
+     "linha": 9
+    },
+    "js": "document.activeElement.dataset.emp === '678736'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement.dataset.desc === '640058'"
+   }
+  },
+  {
+   "tecla": "ArrowDown",
+   "vezes": 3,
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu",
+     "linha": 4
+    },
+    "js": "document.activeElement.dataset.desc === '697892'"
+   }
+  },
+  {
+   "tecla": "ArrowUp",
+   "vezes": 3,
+   "espera": {
+    "js": "document.activeElement.dataset.desc === '640058'"
+   }
+  },
+  {
+   "anotar": "↑ na 1ª linha do Peso volta para a última do Unitário (F-060, C1-R02)"
+  },
+  {
+   "tecla": "ArrowUp",
+   "espera": {
+    "js": "document.activeElement.dataset.desc === '678736'"
+   }
+  },
+  {
+   "mostrar": "'depois do ↑ na 1ª linha do Peso: ' + (document.activeElement.dataset.desc || document.activeElement.tagName)"
+  },
+  {
+   "conferir": {
+    "js": "S.desceu['789043'] === 'CLEVERTON, KELVIN' && S.desceu['678736'] === 'ADRIANO' && Object.keys(S.emp).join() === '789043'",
+    "semErros": true
+   },
+   "foto": "fim"
+  }
+ ]
+}

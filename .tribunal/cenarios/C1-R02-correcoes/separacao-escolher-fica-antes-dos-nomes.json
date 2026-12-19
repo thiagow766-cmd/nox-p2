@@ -1,0 +1,30 @@
+{
+  "nome": "Separação das lojas: o 'escolher ▾' vem antes dos nomes da equipe — ao abrir, o Tab segue pelos nomes (KELVIN em 4 Tab) e Enter duas vezes só abre e fecha a lista (F-075)",
+  "objetivo": "Correção do F-075. O encarregado abre a Separação pelo Ctrl+K, vai ao 'escolher ▾' de 'Separaram (unidades e atacado)' da Loja 1 e abre a lista com Enter: o cursor fica no mesmo botão (agora 'fechar ▴'), que vem antes dos 16 nomes, e o Tab anda para a frente pelos nomes — THIAGO no 1º Tab, KELVIN no 4º (antes eram 13 Shift+Tab, porque o botão ficava depois dos nomes). Marca o KELVIN com Enter (o cursor fica no nome), volta ao 'fechar ▴' com 4 Shift+Tab e fecha. Confere também que os 4 'escolher ▾' fechados continuam um atrás do outro no Tab e que Enter duas vezes no 'escolher ▾' só abre e fecha, sem marcar ninguém.",
+  "tela": "#painel",
+  "prep": "amostra",
+  "bibliotecas": false,
+  "passos": [
+    { "tecla": "Control+k", "espera": { "foco": { "seletor": "#qkIn" } } },
+    { "digitar": "separacao" },
+    { "tecla": "Enter", "espera": { "js": "location.hash === '#separacao' && !document.getElementById('v-separacao').hidden", "foco": { "tela": "separacao" } } },
+    { "tecla": "Tab", "ate": { "foco": { "seletor": "button[data-sab='1|u']" } }, "max": 25 },
+    { "conferir": { "js": "(() => { const b = document.querySelector(\"button[data-sab='1|u']\"), a = b.previousElementSibling; return !!a && a.classList.contains('hint') && !a.classList.contains('vz'); })()" } },
+    { "anotar": "Os 4 'escolher ▾' fechados (Separaram, Conf. unid., Conf. total, Separaram o peso) seguem um atrás do outro no Tab, como antes" },
+    { "tecla": "Tab", "espera": { "foco": { "seletor": "button[data-sab='1|cU']" } } },
+    { "tecla": "Tab", "espera": { "foco": { "seletor": "button[data-sab='1|cT']" } } },
+    { "tecla": "Tab", "espera": { "foco": { "seletor": "button[data-sab='1|p']" } } },
+    { "tecla": "Shift+Tab", "ate": { "foco": { "seletor": "button[data-sab='1|u']" } }, "max": 4 },
+    { "tecla": "Enter", "espera": { "js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='1']\").length === 16", "foco": { "seletor": "button[data-sab='1|u']", "nome": "fechar" } }, "fotoDepois": "lista-aberta-botao-antes-dos-nomes" },
+    { "conferir": { "js": "document.querySelector(\"button[data-sab='1|u']\").nextElementSibling.dataset.seq === 'u'" } },
+    { "tecla": "Tab", "espera": { "foco": { "seletor": "button[data-seq='u'][data-l='1'][data-n='THIAGO']" } } },
+    { "tecla": "Tab", "ate": { "foco": { "seletor": "button[data-seq='u'][data-l='1'][data-n='KELVIN']" } }, "max": 3 },
+    { "tecla": "Enter", "espera": { "js": "(S.colab || {})['1'] === 'KELVIN'", "foco": { "seletor": "button[data-seq='u'][data-l='1'][data-n='KELVIN']", "visivel": true } } },
+    { "tecla": "Shift+Tab", "ate": { "foco": { "seletor": "button[data-sab='1|u']" } }, "max": 4 },
+    { "tecla": "Enter", "espera": { "js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='1']\").length === 0", "foco": { "seletor": "button[data-sab='1|u']", "nome": "escolher" } } },
+    { "anotar": "Enter duas vezes seguidas no 'escolher ▾': abre e fecha a lista, sem marcar ninguém" },
+    { "tecla": "Enter", "espera": { "js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='1']\").length === 16" } },
+    { "tecla": "Enter", "espera": { "js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='1']\").length === 0", "foco": { "seletor": "button[data-sab='1|u']" } } },
+    { "conferir": { "js": "(S.colab || {})['1'] === 'KELVIN'", "texto": { "seletor": "#v-separacao .sepeq", "contem": "KELVIN" }, "semErros": true }, "fotoDepois": "lista-fechada-com-kelvin" }
+  ]
+}

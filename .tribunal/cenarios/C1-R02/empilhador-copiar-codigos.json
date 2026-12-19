@@ -1,0 +1,131 @@
+{
+ "nome": "Empilhador: 'Copiar códigos' pelo teclado — com o pedido de atacado (16 produtos), Enter e Espaço, o cursor fica no botão",
+ "objetivo": "Com o pedido de exemplo e um pedido de atacado (16 produtos no Empilhador e no menu), o botão 'Copiar códigos' é o 1º Tab da tela depois do 'Pular para a tela'; Enter e Espaço copiam os 16 códigos, um por linha, na ordem do Detalhado, com aviso, e o cursor fica no botão. Preparo: estado salvo com o pedido de atacado e a tela aberta pelo endereço.",
+ "tela": "#empilhador",
+ "prep": [
+  "estado:arquivos/estado-atacado.json"
+ ],
+ "bibliotecas": false,
+ "passos": [
+  {
+   "anotar": "Turno com o pedido de exemplo + um pedido de atacado de 3 produtos: o Empilhador tem 16 produtos"
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#v-empilhador",
+     "contem": "Conferidos pelo empilhador: 0 de 16 produtos"
+    },
+    "js": "document.getElementById('nEmp').textContent === '0/16' && document.querySelectorAll('#v-empilhador tbody tr:not(.tot)').length === 16"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#pular"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "tela": "empilhador"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#empCp"
+    }
+   },
+   "max": 5
+  },
+  {
+   "conferir": {
+    "foco": {
+     "visivel": true,
+     "nome": "Copiar códigos"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "16 código(s) copiado(s) — empilhador, um por linha"
+    },
+    "foco": {
+     "seletor": "#empCp"
+    }
+   },
+   "fotoDepois": "copiou"
+  },
+  {
+   "mostrar": "navigator.clipboard.readText().then(t => t.split('\\n').join(' · '))"
+  },
+  {
+   "anotar": "O que foi para a área de transferência: 16 códigos, um por linha, na ordem da tela (Unitário e depois Peso), sem linha de subtotal"
+  },
+  {
+   "conferir": {
+    "js": "navigator.clipboard.readText().then(t => t === [...document.querySelectorAll('#v-empilhador tbody tr:not(.tot)')].map(r => r.children[0].textContent.trim()).join('\\n') && t.split('\\n').length === 16)"
+   }
+  },
+  {
+   "anotar": "Espaço no botão faz o mesmo; e no 'Só pallets' (outra ordem na tela) a lista copiada continua a mesma"
+  },
+  {
+   "tecla": "Tab",
+   "vezes": 2,
+   "espera": {
+    "foco": {
+     "nome": "Só pallets"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "empModo === 'pal'"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "vezes": 2,
+   "espera": {
+    "foco": {
+     "seletor": "#empCp"
+    }
+   }
+  },
+  {
+   "js": "navigator.clipboard.writeText('vazio')",
+   "nome": "limpa a área de transferência para ver a 2ª cópia"
+  },
+  {
+   "anotar": "O robô não registra um aviso igual ao anterior: aqui confere o aviso na tela e a área de transferência, que foi limpa antes"
+  },
+  {
+   "esperar": 5500
+  },
+  {
+   "tecla": "Space",
+   "espera": {
+    "js": "!document.getElementById('toast').hidden && document.getElementById('toast').textContent.includes('16 código(s) copiado(s)')",
+    "foco": {
+     "seletor": "#empCp"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "navigator.clipboard.readText().then(t => t.split('\\n').length === 16 && t.split('\\n')[0] === '1222732')",
+    "semErros": true
+   }
+  }
+ ]
+}

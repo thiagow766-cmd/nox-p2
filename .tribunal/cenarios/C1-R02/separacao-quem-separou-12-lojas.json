@@ -1,0 +1,610 @@
+{
+ "nome": "Separação: anotar quem separou as 12 lojas do pedido de exemplo só com teclado e conferir Expedição, folha e o passo 4 do Painel",
+ "objetivo": "Caminho do turno: o encarregado abre a Separação pelo Ctrl+K (vindo do Painel do dia) e, loja por loja, com Tab, Enter e Shift+Tab, marca quem separou as unidades (12 lojas, a 6 com dois nomes), na Loja 1 também o Conf. unid. e mais um nome no peso. Confere em S (colab, confU, colabP), na Expedição do dia (Separador, Conf. unidades e Pesos automáticos), na Folha de separação e no passo 4 do Painel do dia (12 de 12, feito). As teclas de cada loja ficam medidas pelo \"ate\". (Ajustado pelo Claude na C1-R02: o botão escolher/fechar agora fica antes dos nomes, F-075.)",
+ "tela": "#painel",
+ "prep": "amostra",
+ "bibliotecas": false,
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separacao"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#separacao'",
+    "foco": {
+     "tela": "separacao"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "Object.keys(S.colab || {}).length === 0 && !S.confU && !S.colabP"
+   }
+  },
+  {
+   "anotar": "Loja 1: Tab até o \"escolher ▾\" de Separaram (unidades e atacado), Enter, achar KELVIN e Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-sab='1|u']"
+    }
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='1']\").length === 16"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='1'][data-n='KELVIN']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "(S.colab || {})['1'] === 'KELVIN'",
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='1'][data-n='KELVIN']"
+    }
+   }
+  },
+  {
+   "anotar": "Loja 1 também: Conf. unid. = THIAGO e, no peso, além do THIAGO (padrão), o ENZO"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-sab='1|cU']"
+    }
+   },
+   "max": 30
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "document.querySelectorAll(\"#v-separacao button[data-sconf='U'][data-l='1']\").length === 16"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-sconf='U'][data-l='1'][data-n='THIAGO']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "(S.confU || {})['1'] === 'THIAGO'",
+    "foco": {
+     "seletor": "button[data-sconf='U'][data-l='1'][data-n='THIAGO']"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-sab='1|p']"
+    }
+   },
+   "max": 30
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "document.querySelectorAll(\"#v-separacao button[data-seq='p'][data-l='1']\").length === 16"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-seq='p'][data-l='1'][data-n='ENZO']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "(S.colabP || {})['1'] === 'THIAGO, ENZO'",
+    "foco": {
+     "seletor": "button[data-seq='p'][data-l='1'][data-n='ENZO']"
+    }
+   },
+   "fotoDepois": "loja-1-equipes"
+  },
+  {
+   "anotar": "Loja 2: Tab até o \"escolher ▾\" de Separaram (unidades e atacado), Enter, achar JORGE e Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-sab='2|u']"
+    }
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='2']\").length === 16"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='2'][data-n='JORGE']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "(S.colab || {})['2'] === 'JORGE'",
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='2'][data-n='JORGE']"
+    }
+   }
+  },
+  {
+   "anotar": "Loja 3: Tab até o \"escolher ▾\" de Separaram (unidades e atacado), Enter, achar WELLINGTON e Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-sab='3|u']"
+    }
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='3']\").length === 16"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='3'][data-n='WELLINGTON']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "(S.colab || {})['3'] === 'WELLINGTON'",
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='3'][data-n='WELLINGTON']"
+    }
+   }
+  },
+  {
+   "anotar": "Loja 6: Tab até o \"escolher ▾\" de Separaram (unidades e atacado), Enter, achar KELVIN e Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-sab='6|u']"
+    }
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='6']\").length === 16"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='6'][data-n='KELVIN']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "(S.colab || {})['6'] === 'KELVIN'",
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='6'][data-n='KELVIN']"
+    }
+   }
+  },
+  {
+   "anotar": "Loja 6 foi separada por dois: KELVIN e JORGE"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='6'][data-n='JORGE']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "(S.colab || {})['6'] === 'KELVIN, JORGE'"
+   }
+  },
+  {
+   "anotar": "Loja 7: Tab até o \"escolher ▾\" de Separaram (unidades e atacado), Enter, achar ADRIANO e Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-sab='7|u']"
+    }
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='7']\").length === 16"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='7'][data-n='ADRIANO']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "(S.colab || {})['7'] === 'ADRIANO'",
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='7'][data-n='ADRIANO']"
+    }
+   }
+  },
+  {
+   "anotar": "Loja 8: Tab até o \"escolher ▾\" de Separaram (unidades e atacado), Enter, achar CASSIO e Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-sab='8|u']"
+    }
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='8']\").length === 16"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='8'][data-n='CASSIO']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "(S.colab || {})['8'] === 'CASSIO'",
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='8'][data-n='CASSIO']"
+    }
+   }
+  },
+  {
+   "anotar": "Loja 12: Tab até o \"escolher ▾\" de Separaram (unidades e atacado), Enter, achar GIULIANO e Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-sab='12|u']"
+    }
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='12']\").length === 16"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='12'][data-n='GIULIANO']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "(S.colab || {})['12'] === 'GIULIANO'",
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='12'][data-n='GIULIANO']"
+    }
+   }
+  },
+  {
+   "anotar": "Loja 15: Tab até o \"escolher ▾\" de Separaram (unidades e atacado), Enter, achar PEDRO e Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-sab='15|u']"
+    }
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='15']\").length === 16"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='15'][data-n='PEDRO']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "(S.colab || {})['15'] === 'PEDRO'",
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='15'][data-n='PEDRO']"
+    }
+   }
+  },
+  {
+   "anotar": "Loja 20: Tab até o \"escolher ▾\" de Separaram (unidades e atacado), Enter, achar RENATO e Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-sab='20|u']"
+    }
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='20']\").length === 16"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='20'][data-n='RENATO']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "(S.colab || {})['20'] === 'RENATO'",
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='20'][data-n='RENATO']"
+    }
+   }
+  },
+  {
+   "anotar": "Loja 21: Tab até o \"escolher ▾\" de Separaram (unidades e atacado), Enter, achar GABRIEL e Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-sab='21|u']"
+    }
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='21']\").length === 16"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='21'][data-n='GABRIEL']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "(S.colab || {})['21'] === 'GABRIEL'",
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='21'][data-n='GABRIEL']"
+    }
+   }
+  },
+  {
+   "anotar": "Loja 29: Tab até o \"escolher ▾\" de Separaram (unidades e atacado), Enter, achar EMERSON e Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-sab='29|u']"
+    }
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='29']\").length === 16"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='29'][data-n='EMERSON']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "(S.colab || {})['29'] === 'EMERSON'",
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='29'][data-n='EMERSON']"
+    }
+   }
+  },
+  {
+   "anotar": "Loja 31: Tab até o \"escolher ▾\" de Separaram (unidades e atacado), Enter, achar CLEVERTON e Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-sab='31|u']"
+    }
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='31']\").length === 16"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='31'][data-n='CLEVERTON']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "(S.colab || {})['31'] === 'CLEVERTON'",
+    "foco": {
+     "seletor": "button[data-seq='u'][data-l='31'][data-n='CLEVERTON']"
+    }
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "JSON.stringify({colab: S.colab, confU: S.confU, colabP: S.colabP})"
+  },
+  {
+   "conferir": {
+    "js": "(() => { const E = {'1':'KELVIN','2':'JORGE','3':'WELLINGTON','6':'KELVIN, JORGE','7':'ADRIANO','8':'CASSIO','12':'GIULIANO','15':'PEDRO','20':'RENATO','21':'GABRIEL','29':'EMERSON','31':'CLEVERTON'}; return Object.keys(E).every(l => S.colab[l] === E[l]) && Object.keys(S.colab).length === 12; })()"
+   },
+   "fotoDepois": "doze-lojas"
+  },
+  {
+   "mostrar": "JSON.stringify(['1','6','8'].map(l => (expDia(S.turno).L[l] || {})))"
+  },
+  {
+   "conferir": {
+    "js": "(() => { const L = expDia(S.turno).L; return L['1'].sep === 'KELVIN 9' && L['6'].sep === 'KELVIN 9, JORGE 9' && L['8'].sep === 'CASSIO 4' && L['1'].cUni === 'THIAGO' && L['1'].pesos === 'THIAGO 4, ENZO 4'; })()"
+   }
+  },
+  {
+   "conferir": {
+    "js": "(() => { const b = FOLHAS.sep.fazer().blocos.find(x => x.loja === '1'); return b.antes[0] === 'Separaram (unidades e atacado): KELVIN' && b.antes[1].indexOf('Conf. unid.: THIAGO') === 0 && b.antes[2] === 'Separaram o peso: THIAGO, ENZO'; })()"
+   }
+  },
+  {
+   "anotar": "Volta ao Painel do dia pela busca: o passo 4 tem que dizer 12 de 12 lojas e ficar feito"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "painel do dia"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#painel'"
+   }
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#v-painel .steps a:nth-child(4)",
+     "contem": "12 de 12 lojas com colaborador anotado"
+    },
+    "js": "document.querySelector('#v-painel .steps a:nth-child(4)').classList.contains('ok') && painel().passos[3].ok === true",
+    "semErros": true
+   },
+   "fotoDepois": "painel-passo-4"
+  }
+ ]
+}

@@ -1,0 +1,284 @@
+{
+ "nome": "Empilhador: erros comuns em 'Quem desceu' — nome com erro de digitação, fora da equipe, espaço no lugar da vírgula, repetido, vírgula sobrando, Enter duas vezes",
+ "objetivo": "Na coluna Quem desceu, descendo com Enter, o encarregado erra como no turno. O app tem que arrumar o que dá (repetido, vírgula sobrando, ponto e vírgula, espaços e maiúsculas) e avisar na hora quando o nome não é da equipe (erro de digitação, espaço no lugar da vírgula, pessoa de fora), porque esses pallets não contam ponto para ninguém. Enter duas vezes não pode gravar nada na linha pulada. Com dois nomes, os dois têm que aparecer inteiros (nada cortado na tela, decisão v0.9.8). A tela é aberta pelo endereço (preparo) e o teste começa no 'Pular para a tela'. (Ajustado pelo Claude na C1-R02: o Enter da última linha do Unitário segue para a 1ª do Peso, F-060.)",
+ "tela": "#empilhador",
+ "prep": "amostra",
+ "bibliotecas": false,
+ "passos": [
+  {
+   "anotar": "Começo pelo 'Pular para a tela' (1º Tab da página) e desço a coluna Quem desceu com Enter, como numa planilha"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#pular"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "tela": "empilhador"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Quem desceu",
+     "linha": 1
+    },
+    "js": "document.activeElement.dataset.desc === '1222732'"
+   },
+   "max": 15
+  },
+  {
+   "anotar": "Linha 1 (IOG POLPA): WELLINGTON digitado com um L só — erro de digitação comum"
+  },
+  {
+   "digitar": "welington"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu",
+     "linha": 2
+    },
+    "js": "S.desceu['1222732'] === 'WELINGTON' && document.querySelector('#v-empilhador input[data-desc=\"1222732\"]').value === 'WELINGTON'"
+   },
+   "fotoDepois": "welington"
+  },
+  {
+   "anotar": "Esperado: o app avisa que WELINGTON não está na equipe (a Expedição faz isso com 'FORA DA EQUIPE'); sem aviso, os 2 pallets do IOG POLPA não contam ponto para ninguém e ninguém percebe no turno"
+  },
+  {
+   "conferir": {
+    "js": "(() => { const av = (window.__avisos || []).map(a => a.texto).join(' '); const inp = document.querySelector('#v-empilhador input[data-desc=\"1222732\"]'); const td = inp && inp.closest('td'); return /equipe/i.test(av) || (!!inp && (inp.getAttribute('aria-invalid') === 'true' || inp.classList.contains('bad') || inp.classList.contains('warn') || /equipe/i.test(inp.title))) || (!!td && /fora da equipe|nao esta na equipe|não está na equipe/i.test(td.textContent)); })()"
+   }
+  },
+  {
+   "anotar": "Linha 2 (SOBREMESA): dois nomes separados por espaço em vez de vírgula"
+  },
+  {
+   "digitar": "wel cle"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu",
+     "linha": 3
+    },
+    "js": "S.desceu['1120924'] === 'WEL CLE'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "(() => { const av = (window.__avisos || []).map(a => a.texto).join(' '); const inp = document.querySelector('#v-empilhador input[data-desc=\"1120924\"]'); const td = inp && inp.closest('td'); return /equipe/i.test(av) || (!!inp && (inp.getAttribute('aria-invalid') === 'true' || inp.classList.contains('bad') || inp.classList.contains('warn') || /equipe/i.test(inp.title))) || (!!td && /fora da equipe|nao esta na equipe|não está na equipe/i.test(td.textContent)); })()"
+   }
+  },
+  {
+   "anotar": "Linha 3 (BATATA PRE-FRITA, 22,6 pallets): alguém que não está na lista da equipe"
+  },
+  {
+   "digitar": "joao"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu",
+     "linha": 4
+    },
+    "js": "S.desceu['789043'] === 'JOAO'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "(() => { const av = (window.__avisos || []).map(a => a.texto).join(' '); const inp = document.querySelector('#v-empilhador input[data-desc=\"789043\"]'); const td = inp && inp.closest('td'); return /equipe/i.test(av) || (!!inp && (inp.getAttribute('aria-invalid') === 'true' || inp.classList.contains('bad') || inp.classList.contains('warn') || /equipe/i.test(inp.title))) || (!!td && /fora da equipe|nao esta na equipe|não está na equipe/i.test(td.textContent)); })()"
+   }
+  },
+  {
+   "anotar": "Linha 4 (PAO DE ALHO): o mesmo nome duas vezes e Enter duas vezes (a linha 5 não pode receber nada)"
+  },
+  {
+   "digitar": "cle, cle"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu",
+     "linha": 5
+    },
+    "js": "S.desceu['974335'] === 'CLEVERTON'"
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu",
+     "linha": 6
+    },
+    "js": "!('801224' in S.desceu) && document.querySelector('#v-empilhador input[data-desc=\"801224\"]').value === ''"
+   }
+  },
+  {
+   "anotar": "Linha 6 (BATATA MCCAIN): vírgula sobrando no fim"
+  },
+  {
+   "digitar": "kel,"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu",
+     "linha": 7
+    },
+    "js": "S.desceu['684563'] === 'KELVIN'"
+   }
+  },
+  {
+   "anotar": "Linha 7 (HAMB MISTO): espaços e maiúsculas misturadas"
+  },
+  {
+   "digitar": "  jOrGe  "
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu",
+     "linha": 8
+    },
+    "js": "S.desceu['691093'] === 'JORGE'"
+   }
+  },
+  {
+   "anotar": "Linha 8 (MANTEIGA): duas vírgulas seguidas"
+  },
+  {
+   "digitar": "adr,, wel"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu",
+     "linha": 9
+    },
+    "js": "S.desceu['915231'] === 'ADRIANO, WELLINGTON'"
+   }
+  },
+  {
+   "anotar": "Linha 9 (HAMB BOVINO): ponto e vírgula no lugar da vírgula"
+  },
+  {
+   "digitar": "wel; cle"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "S.desceu['678736'] === 'WELLINGTON, CLEVERTON'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "[...document.querySelectorAll('#v-empilhador input[data-desc]')].slice(0, 9).map(i => i.value).join('|') === 'WELINGTON|WEL CLE|JOAO|CLEVERTON||KELVIN|JORGE|ADRIANO, WELLINGTON|WELLINGTON, CLEVERTON'",
+    "semErros": true
+   },
+   "foto": "nomes-gravados"
+  },
+  {
+   "anotar": "Dois nomes (o próprio rodapé manda usar vírgula para mais de um) não cabem no campo de 128 px: 'ADRIANO, WELLINGTON' e 'WELLINGTON, CLEVERTON' aparecem cortados. Decisão v0.9.8: nada cortado na tela."
+  },
+  {
+   "mostrar": "['915231', '678736', '974335'].map(c => { const i = document.querySelector('#v-empilhador input[data-desc=\"' + c + '\"]'); return c + ': ' + i.value + ' (texto ' + i.scrollWidth + ' px, campo ' + i.clientWidth + ' px)'; }).join(' · ')"
+  },
+  {
+   "conferir": {
+    "js": "['915231', '678736'].every(c => { const i = document.querySelector('#v-empilhador input[data-desc=\"' + c + '\"]'); return i.scrollWidth <= i.clientWidth + 1; })"
+   }
+  },
+  {
+   "anotar": "Até um nome só da equipe é cortado: MATHEUS LIMA na 1ª linha do Peso (CONTRA FILE). Desde a v0.29.9 (F-060, C1-R02) o Enter na última linha do Unitário (passo 33) já leva o cursor para lá"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.desc === '640058'"
+   }
+  },
+  {
+   "digitar": "math"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "S.desceu['640058'] === 'MATHEUS LIMA' && document.activeElement.dataset.desc === '529433'"
+   }
+  },
+  {
+   "mostrar": "(() => { const i = document.querySelector('#v-empilhador input[data-desc=\"640058\"]'); return i.value + ' (texto ' + i.scrollWidth + ' px, campo ' + i.clientWidth + ' px)'; })()"
+  },
+  {
+   "conferir": {
+    "js": "(() => { const i = document.querySelector('#v-empilhador input[data-desc=\"640058\"]'); return i.scrollWidth <= i.clientWidth + 1; })()"
+   },
+   "foto": "matheus-lima"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "anotar": "Consequência nos pontos: os nomes errados entram como pessoas que não existem; conta à mão: IOG POLPA 751/374 = 2,01 para WELINGTON, SOBREMESA 431/168 = 2,57 para 'WEL CLE', BATATA PRE-FRITA 1130/50 = 22,6 para JOAO — 27,18 pallets que não contam para ninguém"
+  },
+  {
+   "mostrar": "JSON.stringify(expDia(S.turno).pts.pux)"
+  },
+  {
+   "conferir": {
+    "js": "(() => { const p = expDia(S.turno).pts.pux; return p.WELINGTON === 2.01 && p['WEL CLE'] === 2.57 && p.JOAO === 22.6; })()"
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(pontosPeriodo([S.turno]).perdidos)"
+  },
+  {
+   "anotar": "Onde isso aparece hoje: só no Painel da expedição, quadro 'Pallets que não contaram para ninguém' (outra tela)"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "painel da expedicao"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#exppainel'"
+   }
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#ptPerd",
+     "contem": "WELINGTON não está na lista da equipe"
+    },
+    "js": "/JOAO não está na lista da equipe/.test(document.getElementById('ptPerd').textContent) && /WEL CLE não está na lista da equipe/.test(document.getElementById('ptPerd').textContent)",
+    "semErros": true
+   },
+   "foto": "pallets-que-nao-contaram"
+  }
+ ]
+}

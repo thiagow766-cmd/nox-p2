@@ -79,6 +79,12 @@ TELAS.atacado = function () {
   });
   $('v-atacado').innerHTML = h;
 };
+// Enter nas Caixas do "Adicionar loja" adiciona (antes não fazia nada) e o cursor volta ao nº da loja, para a próxima (F-064, 19/12)
+$('v-atacado').addEventListener('keydown', e => {
+  const t = e.target; if (e.key !== 'Enter' || e.ctrlKey || e.altKey || e.shiftKey || !t.id || t.id.indexOf('nq_') !== 0) return;
+  const b = t.closest('.flds') && t.closest('.flds').querySelector('[data-at="add"]'); if (!b) return;
+  e.preventDefault(); const nl = 'nl_' + t.id.slice(3); b.click(); const n = $(nl); if (n && !n.value) n.focus();
+});
 function atacItem(t) { const A = S.atac[t.dataset.p]; return { A, p: A && A.itens[Number(t.dataset.k)] }; }
 $('v-atacado').addEventListener('click', e => {
   const t = e.target.closest('[data-at]'); if (!t) return; const at = t.dataset.at, { A, p } = atacItem(t);

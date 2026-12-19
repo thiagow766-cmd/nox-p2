@@ -9,7 +9,6 @@
     { "tecla": "Enter", "espera": { "js": "amAberto === false && !document.querySelector('#amPainel tbody')" }, "fotoDepois": "bloco-fechado" },
     { "anotar": "O cursor tem que continuar no título do bloco (para abrir de novo com outro Enter)" },
     { "conferir": { "foco": { "nome": "Amarração por fornecedor" } } },
-    { "tecla": "Tab", "ate": { "foco": { "nome": "Amarração por fornecedor", "tela": "painel" } }, "max": 40 },
     { "tecla": "Enter", "espera": { "js": "amAberto === true && !!document.querySelector('#amPainel tbody')" } },
     { "conferir": { "foco": { "nome": "Amarração por fornecedor" } } },
     { "tecla": "Tab", "ate": { "foco": { "coluna": "Cx/camada", "linha": 1 } }, "max": 40 },

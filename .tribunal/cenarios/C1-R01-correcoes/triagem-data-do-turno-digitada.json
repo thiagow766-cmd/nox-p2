@@ -2,6 +2,7 @@
   "nome": "Triagem: digitar a data do Turno só muda o dia quando a pessoa termina — um dia fechado no caminho não é regravado",
   "objetivo": "F-032: com um dia 01/12/2026 já fechado na Expedição (loja 5 com Separador e kg) e a memória de cálculo dele guardada, digitar 19/12/2026 no Turno pelo teclado (12 19 2026 no formato do robô, meio segundo por tecla) e confirmar com Enter: o turno vira 19/12, nenhum dia falso aparece na Expedição e o dia 01/12 continua igual. Depois, Esc no meio da digitação volta a data que estava. O dia 01/12 é preparo por código (é o estado de um dia real fechado).",
   "tela": "#triagem",
+  "relogio": "2026-12-18T22:30:00",
   "prep": [
     "amostra",
     {
@@ -51,15 +52,32 @@
     },
     {
       "conferir": {
-        "js": "Object.keys(M.exp.dias).every(d => ['2026-12-01', '2026-12-18', '2026-12-19'].indexOf(d) >= 0) && M.exp.dias['2026-12-01'].L['5'].sep === 'JOAO' && M.exp.dias['2026-12-01'].L['5'].kg === 812.5 && !!M.memHist['2026-12-01']"
+        "js": "Object.keys(M.exp.dias).every(d => ['2026-12-01', '2026-12-18', '2026-12-19'].indexOf(d) >= 0)"
       }
     },
     {
-      "anotar": "Esc no meio da digitação: começa a digitar outra data e desiste."
+      "conferir": {
+        "js": "M.exp.dias['2026-12-01'].L['5'].sep === 'JOAO' && M.exp.dias['2026-12-01'].L['5'].kg === 812.5 && !!M.memHist['2026-12-01']"
+      }
+    },
+    {
+      "anotar": "Esc no meio da digitação: começa a digitar outra data (01/05) e desiste. O cursor está no ano (o último pedaço digitado): duas setas para a esquerda levam ao mês, para o 0105 virar 01/05 e não cair no ano."
+    },
+    {
+      "tecla": "ArrowLeft"
+    },
+    {
+      "tecla": "ArrowLeft"
     },
     {
       "digitar": "0105",
       "atraso": 300
+    },
+    {
+      "conferir": {
+        "js": "/^2026-01-05$/.test(document.getElementById('turno').value)"
+      },
+      "fotoDepois": "0105-no-campo"
     },
     {
       "tecla": "Escape",
@@ -72,7 +90,7 @@
       "tecla": "Tab",
       "pausa": 400,
       "conferir": {
-        "js": "S.turno === '2026-12-19' && !M.exp.dias['2026-01-05'] && M.exp.dias['2026-12-01'].L['5'].sep === 'JOAO'",
+        "js": "S.turno === '2026-12-19' && Object.keys(M.exp.dias).sort().join() === '2026-12-01,2026-12-18,2026-12-19' && M.exp.dias['2026-12-01'].L['5'].sep === 'JOAO'",
         "semErros": true
       }
     }
