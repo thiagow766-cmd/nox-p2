@@ -1,0 +1,346 @@
+{
+ "nome": "Auditor: Triagem — 'Dividir por loja' só com teclado: a soma das caixas das lojas fecha com as Caixas que desceram (Dividir todas, + / Limpar e todas as lojas fixas)",
+ "objetivo": "F-051 (teste que faltava): na PICANHA FATIADA BORDON (cód. 697892) do pedido de exemplo (79 caixas desceram, pedido pede 77, 11 lojas), abrir 'Dividir por loja' pelo teclado (Ctrl+K pelo código, Tab até 'Dividir por loja', Enter) e conferir na tabela, no estado, na Separação e no Empilhador que a soma das caixas das lojas fecha: desligado = 77 nas lojas e 2 no CD; 'Dividir todas as caixas' = 79; + 100 kg na Loja 21 = 79; e com as 11 lojas em 'Fixar cx' (Dividir todas ligado), o cartão diz 'divididas entre as lojas', então tem que somar 79 (core.js alocar: lojas fixas não recebem a sobra e não há loja livre). Só teclado.",
+ "tela": "#painel",
+ "relogio": "2026-12-18T22:30:00",
+ "prep": "amostra",
+ "bibliotecas": false,
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "697892"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#triagem'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#list article[data-it='697892'] details.cxdiv > summary"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "document.querySelector(\"#list article[data-it='697892'] details.cxdiv\").open === true"
+   }
+  },
+  {
+   "mostrar": "'antes: caixas que desceram 79 · soma das lojas na tabela ' + [...document.querySelectorAll(\"#list article[data-it='697892'] .cxdiv tbody tr td:nth-child(6)\")].reduce((t,td)=>t+Number(td.textContent.replace(/\\D/g,'')||0),0) + ' · cartão: ' + document.querySelector(\"#list article[data-it='697892'] .cxinfo\").innerText.replace(/\\s+/g,' ')"
+  },
+  {
+   "anotar": "Desligado (cada loja recebe o pedido): 77 nas lojas e 2 ficam no CD, como o cartão diz."
+  },
+  {
+   "conferir": {
+    "js": "(i=>Object.values(i.calc.aviso.cx).reduce((a,b)=>a+b,0))(itens().find(i=>i.cod==='697892')) === 77 && [...document.querySelectorAll(\"#list article[data-it='697892'] .cxdiv tbody tr td:nth-child(6)\")].reduce((t,td)=>t+Number(td.textContent.replace(/\\D/g,'')||0),0) === 77",
+    "texto": {
+     "seletor": "#list article[data-it='697892'] .cxinfo",
+     "contem": "ficam no CD"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#list article[data-it='697892'] [data-act='tudo']"
+    }
+   },
+   "max": 10
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "dec('697892').aj._tudo === 1"
+   }
+  },
+  {
+   "mostrar": "'Dividir todas ligado: soma tabela ' + [...document.querySelectorAll(\"#list article[data-it='697892'] .cxdiv tbody tr td:nth-child(6)\")].reduce((t,td)=>t+Number(td.textContent.replace(/\\D/g,'')||0),0) + ' · estado ' + (i=>Object.values(i.calc.aviso.cx).reduce((a,b)=>a+b,0))(itens().find(i=>i.cod==='697892')) + ' · cartão: ' + document.querySelector(\"#list article[data-it='697892'] .cxinfo\").innerText.replace(/\\s+/g,' ')"
+  },
+  {
+   "conferir": {
+    "js": "(i=>Object.values(i.calc.aviso.cx).reduce((a,b)=>a+b,0))(itens().find(i=>i.cod==='697892')) === 79 && [...document.querySelectorAll(\"#list article[data-it='697892'] .cxdiv tbody tr td:nth-child(6)\")].reduce((t,td)=>t+Number(td.textContent.replace(/\\D/g,'')||0),0) === 79 && dadosSeparacao().reduce((t,g)=>t+g.P.filter(x=>x.cod==='697892').reduce((a,x)=>a+(x.cx||0),0),0) === 79",
+    "texto": {
+     "seletor": "#list article[data-it='697892'] .cxinfo",
+     "contem": "divididas entre as lojas"
+    }
+   },
+   "fotoDepois": "dividir-todas"
+  },
+  {
+   "anotar": "+ (passo 100 kg) na Loja 21 com Dividir todas ligado: as outras se ajustam e a soma continua 79."
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#list article[data-it='697892'] [data-act='aj'][data-op='+'][data-l='21']"
+    }
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "dec('697892').aj['21'] && dec('697892').aj['21'].d === 100"
+   }
+  },
+  {
+   "conferir": {
+    "js": "(i=>Object.values(i.calc.aviso.cx).reduce((a,b)=>a+b,0))(itens().find(i=>i.cod==='697892')) === 79 && [...document.querySelectorAll(\"#list article[data-it='697892'] .cxdiv tbody tr td:nth-child(6)\")].reduce((t,td)=>t+Number(td.textContent.replace(/\\D/g,'')||0),0) === 79"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#list article[data-it='697892'] [data-act='aj'][data-op='0'][data-l='21']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "!dec('697892').aj['21']"
+   }
+  },
+  {
+   "anotar": "Agora fixa as 11 lojas (Fixar cx) com as caixas do pedido de cada uma (4,4,4,8,8,8,8,4,13,8,8 = 77), com Dividir todas ligado."
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#list article[data-it='697892'] input[data-f='aj.fix'][data-l='1']"
+    }
+   },
+   "max": 140
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "dec('697892').aj['1'] && dec('697892').aj['1'].fix === 4"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#list article[data-it='697892'] input[data-f='aj.fix'][data-l='2']"
+    }
+   },
+   "max": 140
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "dec('697892').aj['2'] && dec('697892').aj['2'].fix === 4"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#list article[data-it='697892'] input[data-f='aj.fix'][data-l='3']"
+    }
+   },
+   "max": 140
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "dec('697892').aj['3'] && dec('697892').aj['3'].fix === 4"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#list article[data-it='697892'] input[data-f='aj.fix'][data-l='6']"
+    }
+   },
+   "max": 140
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "dec('697892').aj['6'] && dec('697892').aj['6'].fix === 8"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#list article[data-it='697892'] input[data-f='aj.fix'][data-l='7']"
+    }
+   },
+   "max": 140
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "dec('697892').aj['7'] && dec('697892').aj['7'].fix === 8"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#list article[data-it='697892'] input[data-f='aj.fix'][data-l='12']"
+    }
+   },
+   "max": 140
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "dec('697892').aj['12'] && dec('697892').aj['12'].fix === 8"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#list article[data-it='697892'] input[data-f='aj.fix'][data-l='15']"
+    }
+   },
+   "max": 140
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "dec('697892').aj['15'] && dec('697892').aj['15'].fix === 8"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#list article[data-it='697892'] input[data-f='aj.fix'][data-l='20']"
+    }
+   },
+   "max": 140
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "dec('697892').aj['20'] && dec('697892').aj['20'].fix === 4"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#list article[data-it='697892'] input[data-f='aj.fix'][data-l='21']"
+    }
+   },
+   "max": 140
+  },
+  {
+   "digitar": "13"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "dec('697892').aj['21'] && dec('697892').aj['21'].fix === 13"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#list article[data-it='697892'] input[data-f='aj.fix'][data-l='29']"
+    }
+   },
+   "max": 140
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "dec('697892').aj['29'] && dec('697892').aj['29'].fix === 8"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#list article[data-it='697892'] input[data-f='aj.fix'][data-l='31']"
+    }
+   },
+   "max": 140
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "dec('697892').aj['31'] && dec('697892').aj['31'].fix === 8"
+   }
+  },
+  {
+   "mostrar": "'todas fixas: soma tabela ' + [...document.querySelectorAll(\"#list article[data-it='697892'] .cxdiv tbody tr td:nth-child(6)\")].reduce((t,td)=>t+Number(td.textContent.replace(/\\D/g,'')||0),0) + ' · estado ' + (i=>Object.values(i.calc.aviso.cx).reduce((a,b)=>a+b,0))(itens().find(i=>i.cod==='697892')) + ' · Separação ' + dadosSeparacao().reduce((t,g)=>t+g.P.filter(x=>x.cod==='697892').reduce((a,x)=>a+(x.cx||0),0),0) + ' · Empilhador (caixas a descer) ' + itens().find(i=>i.cod==='697892').calc.cx + ' · cartão: ' + document.querySelector(\"#list article[data-it='697892'] .cxinfo\").innerText.replace(/\\s+/g,' ')",
+   "fotoDepois": "todas-fixas"
+  },
+  {
+   "anotar": "Esperado: com 'Dividir todas as caixas' ligado e o cartão dizendo 'divididas entre as lojas', a soma das lojas fecha com as 79 que desceram (ou o cartão diz que 2 ficam sem loja)."
+  },
+  {
+   "conferir": {
+    "js": "(i=>Object.values(i.calc.aviso.cx).reduce((a,b)=>a+b,0))(itens().find(i=>i.cod==='697892')) === 79 && [...document.querySelectorAll(\"#list article[data-it='697892'] .cxdiv tbody tr td:nth-child(6)\")].reduce((t,td)=>t+Number(td.textContent.replace(/\\D/g,'')||0),0) === 79"
+   }
+  },
+  {
+   "conferir": {
+    "js": "dadosSeparacao().reduce((t,g)=>t+g.P.filter(x=>x.cod==='697892').reduce((a,x)=>a+(x.cx||0),0),0) === itens().find(i=>i.cod==='697892').calc.cx"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

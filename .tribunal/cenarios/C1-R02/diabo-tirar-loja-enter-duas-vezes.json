@@ -1,0 +1,25 @@
+{
+  "nome": "Diabo: Separação, 'Tirar loja' (loja adicionada) — para onde vai o cursor e o que faz um Enter a mais",
+  "objetivo": "Contra-cenário do F-079: a v0.29.9 cuidou do cursor depois do 'Tirar' do item de peso e do item fora da pré, mas não do 'Tirar loja' da loja adicionada (operacao.js, data-lojatira, sem janela). Só teclado: Ctrl+K, '+ Adicionar loja' 10 com Enter (F-078), Enter duas vezes no 'Tirar loja'. Esperado: a Loja 10 sai e o 2º Enter não muda nada de outra loja (S.obs, S.nf, S.colab iguais) nem tira mais nada.",
+  "tela": "#painel",
+  "relogio": "2026-12-18T22:30:00",
+  "prep": "amostra",
+  "passos": [
+    {"tecla": "Control+k", "espera": {"foco": {"seletor": "#qkIn"}}},
+    {"digitar": "separacao"},
+    {"tecla": "Enter", "espera": {"js": "location.hash === '#separacao'"}},
+    {"tecla": "Tab", "ate": {"foco": {"seletor": "#lojaAdd"}}, "max": 12},
+    {"tecla": "Enter", "espera": {"janela": {"contem": "Adicionar loja"}, "foco": {"seletor": "#laL"}}},
+    {"digitar": "10"},
+    {"tecla": "Enter", "espera": {"semJanela": true, "js": "(S.lojasExtra || []).indexOf('10') >= 0"}},
+    {"mostrar": "'filtro: ' + document.getElementById('sepLoja').value + ' · cursor: ' + document.activeElement.textContent.trim().slice(0,40)"},
+    {"salvarEstado": "antes"},
+    {"js": "window._antes = JSON.stringify({obs: S.obs || {}, nf: S.nf || {}, colab: S.colab || {}, confU: S.confU || {}, colabP: S.colabP || {}, extra: S.lojasExtra, dec: S.dec})", "nome": "guarda o estado para comparar (registro)"},
+    {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-lojatira='10']"}}, "max": 30},
+    {"tecla": "Enter", "pausa": 80, "espera": {"js": "(S.lojasExtra || []).indexOf('10') < 0"}},
+    {"mostrar": "'cursor depois de tirar: ' + document.activeElement.tagName + ' ' + document.activeElement.textContent.trim().slice(0,50) + ' · ' + JSON.stringify(document.activeElement.dataset) + ' · filtro: ' + document.getElementById('sepLoja').value"},
+    {"tecla": "Enter", "pausa": 80},
+    {"mostrar": "'depois do 2º Enter: cursor ' + document.activeElement.textContent.trim().slice(0,50) + ' · janela: ' + (!document.getElementById('modal').hidden) + ' · obs ' + JSON.stringify(S.obs || {}) + ' · nf ' + JSON.stringify(S.nf || {}) + ' · colab ' + JSON.stringify(S.colab || {})"},
+    {"conferir": {"js": "JSON.stringify({obs: S.obs || {}, nf: S.nf || {}, colab: S.colab || {}, confU: S.confU || {}, colabP: S.colabP || {}, extra: S.lojasExtra.concat(['10']), dec: S.dec}) === window._antes", "semErros": true}, "fotoDepois": "depois-do-2-enter"}
+  ]
+}

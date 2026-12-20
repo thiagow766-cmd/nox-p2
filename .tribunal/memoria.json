@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-19T17:04:09.855Z",
+ "atualizado": "2026-12-20T04:23:08.324Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.8",
@@ -197,8 +197,57 @@
     "separacao"
    ],
    "inicio": "2026-12-18T21:35:35.430Z",
-   "fim": null,
-   "appVersao": "v0.29.8"
+   "fim": "2026-12-20T04:23:08.324Z",
+   "appVersao": "v0.29.8",
+   "resumo": "Pedidos de atacado, Empilhador e Separação testados só com teclado: 23 testes dos Testadores (20 válidos, 3 com ressalva) e 12 correções de teclado na v0.29.9 (branch). Graves abertos: F-061 e F-071 (críticos, dado errado), F-083 (Enter na última linha gruda o número, a validar), F-086, F-087, F-088, F-089, F-093, F-094.",
+   "testes": 23,
+   "validos": 23,
+   "refeitos": 0,
+   "inconclusivos": 0,
+   "proximos": "Juiz: verificar T-072 a T-083 e os ajustes de cenários; julgar F-095 (contestado), F-081 a F-094 e T-084 a T-094. Corrigir os de teclado confirmados, primeiro F-083, F-086, F-093 e T-094. Depois a R03 (Pesagem e Memória de cálculo).",
+   "achados": [
+    "F-056",
+    "F-057",
+    "F-058",
+    "F-059",
+    "F-060",
+    "F-061",
+    "F-062",
+    "F-063",
+    "F-064",
+    "F-065",
+    "F-066",
+    "F-067",
+    "F-068",
+    "F-069",
+    "F-070",
+    "F-071",
+    "F-072",
+    "F-073",
+    "F-074",
+    "F-075",
+    "F-076",
+    "F-077",
+    "F-078",
+    "F-079",
+    "F-080",
+    "F-081",
+    "F-082",
+    "F-083",
+    "F-084",
+    "F-085",
+    "F-086",
+    "F-087",
+    "F-088",
+    "F-089",
+    "F-090",
+    "F-091",
+    "F-092",
+    "F-093",
+    "F-094",
+    "F-095"
+   ],
+   "arquivo": "rodadas/C1-R02.md"
   }
  ],
  "achados": [
@@ -2683,7 +2732,7 @@
    "origem": "inovador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T20:59:31.308Z",
-   "atualizado": "2026-12-19T02:33:06.727Z",
+   "atualizado": "2026-12-20T03:57:48.166Z",
    "historico": [
     {
      "quando": "2026-12-18T20:59:31.308Z",
@@ -2698,6 +2747,12 @@
      "por": "juiz",
      "rodada": "C1-R02",
      "nota": "Procedente; o teste faz falta: a divisão por loja (alocar, core.js:241-262) não tem caso na bateria (teste/testes.js) nem cenário do Tribunal (nenhum usa Fixar cx, Mandar só o pedido ou Dividir todas as caixas), e é ela que decide quantas caixas cada loja recebe. O código sustenta a hipótese do aviso: com 'Dividir todas as caixas' e todas as lojas com Fixar cx (ou Mandar só o pedido), nenhuma loja fica livre (core.js:249-250), a sobra não vai para loja nenhuma e o modo é 'tudo', então o cartão diz 'OK — sobram N cx (divididas entre as lojas)' (triagem.js:30). O cenário deve conferir a soma de calc.porLoja contra as Caixas que desceram; se confirmar, vira achado de falha."
+    },
+    {
+     "quando": "2026-12-20T03:57:48.166Z",
+     "status": "aberto",
+     "por": "auditor",
+     "nota": "Teste feito: T-086 (.tribunal/cenarios/C1-R02/auditor-triagem-dividir-por-loja-soma.json). Soma fecha desligado (77+2 CD), com Dividir todas (79) e com + / Limpar; com todas as lojas fixas não fecha → F-087."
     }
    ],
    "ref": [
@@ -2979,7 +3034,7 @@
    "origem": "testador",
    "rodada": "C1-R02",
    "criado": "2026-12-19T02:29:14.999Z",
-   "atualizado": "2026-12-19T17:04:00.315Z",
+   "atualizado": "2026-12-20T04:06:45.302Z",
    "historico": [
     {
      "quando": "2026-12-19T02:29:14.999Z",
@@ -3002,6 +3057,12 @@
      "por": "claude",
      "rodada": "C1-R02",
      "nota": "v0.29.9: o × do ressuprimento foi para depois dos pallets (Tab do nome vai aos pallets); tirar linha com nome ou pallets pergunta antes, com o cursor no Cancelar; linha vazia sai direto; depois de tirar, o cursor vai para o 'Quem desceu' do produto. T-075 falha na v0.29.8 (passo 12) e passa; T-053 ajustado à ordem nova só falha no '5p' (F-059)."
+    },
+    {
+     "quando": "2026-12-20T04:06:45.302Z",
+     "status": "corrigido",
+     "por": "diabo",
+     "nota": "Diabo (C1-R02, v0.29.9): resistiu ao Enter a mais (o × de linha preenchida abre no Cancelar; depois de tirar, Enter no 'Quem desceu' só desce). Pior cenário: depois de tirar a linha o cursor fica no 'Quem desceu' do produto com o nome MARCADO; quem quer lançar o ressuprimento certo e digita 'kel' + Tab achando que está numa linha nova troca quem começou: S.desceu da BATATA PRE-FRITA vai de CLEVERTON para KELVIN, sem aviso (passos 6-13). Antes (v0.29.8) o cursor ia para o Conferido, onde uma letra não faz nada. Sugestão: depois de tirar, cursor no '+' do produto (Enter a mais abre uma linha vazia, que sai sem pergunta) ou o nome sem marcar. Cenário .tribunal/cenarios/C1-R02/diabo-ressuprimento-depois-de-tirar.json, rastro .tribunal/evidencias/20261220-035757-diabo-empilhador-ressuprimento-depois-de-tirar-a-l/rastro.md"
     }
    ],
    "ref": [],
@@ -3057,7 +3118,7 @@
    "origem": "testador",
    "rodada": "C1-R02",
    "criado": "2026-12-19T02:29:33.898Z",
-   "atualizado": "2026-12-19T17:04:00.365Z",
+   "atualizado": "2026-12-20T03:57:37.368Z",
    "historico": [
     {
      "quando": "2026-12-19T02:29:33.898Z",
@@ -3080,6 +3141,12 @@
      "por": "claude",
      "rodada": "C1-R02",
      "nota": "v0.29.9: ↓ e Enter na última linha do Unitário seguem para a 1ª do Peso (mesmo tipo de campo) e ↑ na 1ª do Peso volta. Só no Empilhador: na Pesagem (uma tabela por loja) passar de uma loja para a outra com ↓ fica para o Thiago decidir. T-074 falha na v0.29.8 e passa; T-051 passa nos passos 41 e 43."
+    },
+    {
+     "quando": "2026-12-20T03:57:37.368Z",
+     "status": "corrigido",
+     "por": "inovador",
+     "nota": "Inovador (C1-R02), opinião sobre a escolha pendente da Pesagem (↓ e Enter do último lote de uma loja vão para o 1º lote da loja seguinte): RECOMENDO SIM, e não só para economizar tecla. A sonda F-083 mostrou que hoje, com Todas as lojas, o Enter no último lote fica parado com o cursor no fim do número: 298 + Enter + 312,5 + Enter grava 298.312,5 kg, com a Situação 'ok'. A Folha da balança é 'todas as lojas seguidas' (folhas.js:37), então quem digita da folha desce loja por loja, e a coluna é a mesma (data-pk/data-col; campoOutraTabela já confere o tipo). PRÓS: some a armadilha de cada borda de loja; mesmo jeito do Empilhador; custo de uma linha (SEGUE_TABELA em ui.js:85). CONTRAS: quem desce sem olhar pode entrar na loja seguinte sem perceber; o filtro 'Só o que falta pesar' pula lotes. CUIDADOS: ao passar de loja, rolar para o título 'Loja destino N' ficar à vista e aviso curto 'Loja destino N'; no último lote da última loja, não ficar no campo (ver F-083). Mesmo raciocínio vale para o atacado (Caixas do último produto para o 1º da tabela seguinte)."
     }
    ],
    "ref": [],
@@ -3691,7 +3758,7 @@
    "origem": "testador",
    "rodada": "C1-R02",
    "criado": "2026-12-19T09:43:38.162Z",
-   "atualizado": "2026-12-19T17:04:09.855Z",
+   "atualizado": "2026-12-20T03:57:37.420Z",
    "historico": [
     {
      "quando": "2026-12-19T09:43:38.162Z",
@@ -3724,6 +3791,12 @@
      "status": "aberto",
      "por": "claude",
      "nota": "Correção da nota anterior: no T-070 a conferência de que a tela foi para a Loja 8 é o passo 20 (não o 23)."
+    },
+    {
+     "quando": "2026-12-20T03:57:37.420Z",
+     "status": "aberto",
+     "por": "inovador",
+     "nota": "Inovador (C1-R02), opinião sobre a tecla para pular de loja na Separação com Todas: RECOMENDO PageDown / PageUp (próxima / loja anterior), e Ctrl+Enter para a próxima loja SEM 'quem separou' quando o dono decidir o F-049. Fonte: padrão Feed do W3C, PageDown/PageUp movem para o próximo/anterior bloco (https://www.w3.org/WAI/ARIA/apg/patterns/feed/). Onde o cursor pousa: no 'escolher ▾' de 'Separaram (unidades e atacado)' da loja (ou o do peso, se a loja só tem peso), com o título 'Loja N' rolado para baixo da barra de cima; não no 'NF com problema (SEFAZ)', que é a 1ª parada do bloco e um Enter a mais liga a NF. Fora do alcance: dentro de select (o filtro Loja muda de opção com PageDown) e da observação (textarea). Com uma loja filtrada, PageDown troca o filtro para a próxima loja. Usar a mesma tecla na Pesagem (lojas) e no atacado (produtos) para a equipe aprender uma vez. Ganho estimado: 840 teclas das 12 lojas caem para uns 300 (sobram os nomes e o abrir/fechar). DESCARTADAS: Ctrl+PageDown/PageUp (troca de aba do Chrome), Alt+setas (Alt+← volta a página), letra sozinha (WCAG 2.1.4), Ctrl+↓ (no Excel vai ao fim da coluna; significado diferente). Se o teclado do PC não tiver PgUp/PgDn próprios (notebook: Fn+setas), aceitar também Ctrl+↓/↑ como reserva. Mostrar a dica no texto da tela."
     }
    ],
    "ref": [
@@ -3786,7 +3859,7 @@
    "origem": "testador",
    "rodada": "C1-R02",
    "criado": "2026-12-19T09:44:00.899Z",
-   "atualizado": "2026-12-19T17:04:00.754Z",
+   "atualizado": "2026-12-20T04:08:01.037Z",
    "historico": [
     {
      "quando": "2026-12-19T09:44:00.899Z",
@@ -3809,6 +3882,12 @@
      "por": "claude",
      "rodada": "C1-R02",
      "nota": "v0.29.9: Enter num campo de número das janelas '+ Item de peso', '+ Adicionar loja' e '+ Item fora da pré' faz o mesmo que o botão principal, com os mesmos avisos (falta algo, a janela fica aberta); no Produto o Enter continua escolhendo a sugestão. T-078 falha na v0.29.8 e passa; T-070 ajustado (o Juiz pediu: saíram os passos 15-17 e 54-55)."
+    },
+    {
+     "quando": "2026-12-20T04:08:01.037Z",
+     "status": "corrigido",
+     "por": "diabo",
+     "nota": "Diabo (C1-R02, v0.29.9), campo Loja do '+ Adicionar loja' (#laL, inputmode numeric + lista laDl): pelo código do Chromium (main, baixado em 20/12/2026: chrome/browser/ui/views/autofill/popup/popup_row_view.cc PopupRowView::HandleKeyPressEvent → Accept; popup_view_views.cc VKEY_DOWN/UP retornam true; content/browser/renderer_host/render_widget_host_impl.cc não repassa à página a tecla que a lista usou), escolher uma sugestão com ↓ e Enter NÃO chega ao enterGrava: o Enter só preenche a loja escolhida e é preciso outro Enter para gravar. Então não grava a loja pela metade nesse caminho. Grava o que está digitado quando a lista está aberta mas sem sugestão marcada (ex.: '1' + Enter grava a Loja 1 — é o que aparece no campo). O comentário do enterGrava ('depois de o navegador terminar o Enter (sugestão escolhida)') supõe que esse Enter chega à página: pela fonte, não chega; sem efeito ruim. Não deu para provar com o robô (headless não mostra a lista); conferir no Chrome instalado: '1', ↓ ↓, Enter, Enter. Resistiu também: Enter duas vezes rápido nas 3 janelas não duplica (a 1ª gravação fecha a janela e limpa o #mbox; o 2º Enter cai no botão '+ …' e só reabre a janela)."
     }
    ],
    "ref": [
@@ -3830,7 +3909,7 @@
    "origem": "testador",
    "rodada": "C1-R02",
    "criado": "2026-12-19T09:46:57.194Z",
-   "atualizado": "2026-12-19T17:04:00.802Z",
+   "atualizado": "2026-12-20T04:06:37.150Z",
    "historico": [
     {
      "quando": "2026-12-19T09:46:57.194Z",
@@ -3863,6 +3942,12 @@
      "por": "claude",
      "rodada": "C1-R02",
      "nota": "v0.29.9: depois de tirar o item de peso, o cursor vai para '+ Item de peso'; depois de confirmar o Tirar do item fora da pré, para '+ Item fora da pré' (como o Juiz definiu). Um Enter a mais só abre a janela de lançar. T-080 falha na v0.29.8 (passo 14) e passa; T-070 passa no fim (antes falhava no 98)."
+    },
+    {
+     "quando": "2026-12-20T04:06:37.150Z",
+     "status": "corrigido",
+     "por": "diabo",
+     "nota": "Diabo (C1-R02, v0.29.9): pior cenário do conserto. Com o filtro em 'Todas' (como fica depois de um F5, F-080), tirar o item de peso da Loja 8 (6ª de 12; estava a 4.861 px de rolagem) leva o cursor e a tela para '+ Item de peso', no topo; voltar ao 'escolher ▾' da Loja 8 custou 200 Tab (passos 18-20). Nada é gravado errado (o 2º Enter só abre a janela de lançar), mas a pessoa perde o lugar; com o filtro numa loja o salto é pequeno. Sugestão: com 'Todas', mandar o cursor para o '+ Item de peso' só se não houver na mesma loja um botão seguro (ex.: o título da loja), ou levar o filtro para a loja. Cenário .tribunal/cenarios/C1-R02/diabo-tirar-peso-com-todas-as-lojas.json (falha no passo 19), rastro .tribunal/evidencias/20261220-040601-diabo-separacao-com-todas-as-lojas-tirar-o-item-de/rastro.md"
     }
    ],
    "ref": [
@@ -3977,6 +4062,400 @@
    "obtido": "No robô, v0.29.8: Busca → 'Copiar códigos' → Busca → 'Copiar códigos'. Na v0.29.7: Busca → página → 'Painel do dia'.",
    "evidencia": "ui.js:82-95 (levarSePerder e o keydown do Tab); rastros do rascunho 20261219-093412 (v0.29.8) e 20261219-093416 (v0.29.7); o mesmo ciclo no rascunho da Triagem com Tab no fim, 20261219-023631, passos 33 e 35",
    "sugestao": "Abrir a Triagem no Chrome instalado e numa aba comum, ir à aba 'A classificar' vazia, pôr o cursor na Busca e apertar Tab três vezes. Se ficar indo e voltando entre a Busca e 'Copiar códigos', registrar como falha de teclado (média: tem contorno com Shift+Tab ou Ctrl+K). Conserto possível: em levarSePerder, não usar a reserva 'volta' quando não há nada depois do campo (o Tab estava saindo da página)."
+  },
+  {
+   "id": "F-083",
+   "tipo": "ideia-teste",
+   "tela": "geral",
+   "titulo": "Enter na última linha de uma tabela não anda e deixa o cursor no fim do número: o número seguinte gruda no anterior — no atacado 4 caixas viraram 410 e na Pesagem 298 kg viraram 298.312,5 kg, sem aviso",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "inovador",
+   "rodada": "C1-R02",
+   "criado": "2026-12-20T03:56:59.302Z",
+   "atualizado": "2026-12-20T03:56:59.302Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T03:56:59.302Z",
+     "status": "a-validar",
+     "por": "inovador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-001",
+    "F-060"
+   ],
+   "detalhe": "Nenhum teste da rodada digitou depois do Enter na última linha (o Testador do atacado anotou 'na última linha fica, só sondagem'). Sonda do Inovador na v0.29.9 (rascunho fora do git, só teclado, estado-atacado.json, relógio 18/12 22:30): (1) Pedidos de atacado, ACHOCOLATADO, Caixas da Loja 20 (última linha): '4' + Enter grava 4 e o cursor fica no mesmo campo com o cursor no fim (seleção 1-1, não marcado); '10' (quem acha que desceu para o ÓLEO) vira '410' e o Enter grava 410 caixas; nenhum aviso. (2) Pesagem com Todas as lojas, Peso bruto do último lote da Loja 1 (1337105): '298' + Enter grava 298, cursor fica com seleção 3-3; '312,5' (o peso do 1º lote da Loja 2 na Folha da balança) vira '298312,5' e o Enter grava 298.312,5 kg; a Situação continua 'ok' e não há aviso. Causa: ui.js:137-170 só anda quando acha linha abaixo (campoOutraTabela só vale no Empilhador, ui.js:85 SEGUE_TABELA); sem destino, o Enter cai no padrão do navegador (grava o campo) e desenhar() devolve o cursor ao mesmo campo com o cursor no fim (ui.js:20-28). Acontece em toda tabela com campo cujo último campo da coluna é a última linha: cada produto do atacado, cada loja da Pesagem, a Qtde separada da NF em cada loja da Separação, o Peso no fim do Empilhador. É o mesmo mecanismo do F-001 (número na célula errada), agora na borda da tabela. ESBOÇO DO CENÁRIO para o Testador (um por tela): chegar pelo teclado à última linha da coluna; digitar um número; Enter; conferir para onde foi o cursor e se o texto ficou marcado; digitar outro número; Enter; conferir no estado que o 1º número continua (atacado: S.atac[ped].itens[k].cx[loja]; Pesagem: S.peso[k].H; Separação: S.nf[loja].qs[cod]) e que nada foi gravado em lugar errado. Repetir com ↓ no lugar do Enter. Incluir no robo.cjs tabelas a conferência 'Enter na última linha + número' para pegar isso nas 23 telas.",
+   "esperado": "Enter e ↓ na última linha nunca deixam o próximo número grudar no gravado: ou seguem para a mesma coluna da tabela seguinte (como o F-060 fez no Empilhador), ou, sem tabela seguinte, tiram o cursor do campo para um lugar que não recebe número (o título da tabela, por exemplo) e avisam 'Fim da coluna'. Padrão de planilha do Tribunal (references/teclado.md: Enter grava e desce; Enter na última linha faz algo previsível).",
+   "obtido": "Atacado: cx['20'] = 410 (era 4), avisos []. Pesagem: S.peso['1337105|697892'].H = 298312.5 (era 298), Situação 'ok', avisos [].",
+   "evidencia": "Sonda do Inovador (rascunhos /tmp/claude-0/s/518542198758/scratchpad/inov/sonda.json passos 1-8 e sonda-peso.json passos 1-9; rastros .tribunal/evidencias/20261220-035558-inovador-sonda-c1-r02-enter-na-ultima-linha-atacad/rastro.md e .tribunal/evidencias/20261220-035620-inovador-sonda-c1-r02-pesagem-enter-no-ultimo-lote/rastro.md). Código ui.js:20-28, 85, 137-170. Nota do Testador do atacado (relatório C1-R02: 'na última linha fica, só sondagem').",
+   "sugestao": "Custo pequeno a médio: (a) estender SEGUE_TABELA à Pesagem e ao atacado (escolha pendente do dono; ver nota no F-060); (b) em ui.js, quando não houver destino, preventDefault, gravar e levar o cursor para o título da tabela (tabindex -1) com aviso curto 'Fim da coluna' — digitar ali não faz nada. Não marcar o texto e deixar no campo: o número seguinte trocaria o gravado por outro plausível, pior que o 410. O Juiz pode reclassificar para falha: a sonda já mostra o dado errado."
+  },
+  {
+   "id": "F-084",
+   "tipo": "melhoria",
+   "tela": "empilhador",
+   "titulo": "Empilhador: uma letra em 'Quem desceu' escolhe calado o 1º nome da equipe que começa com ela — 'c' vira CASSIO (não CLEVERTON), 'r' RODOLFO, 'e' EMERSON, 'g' GIULIANO — e os pallets contam ponto para a pessoa errada",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "inovador",
+   "rodada": "C1-R02",
+   "criado": "2026-12-20T03:57:11.272Z",
+   "atualizado": "2026-12-20T03:57:11.272Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T03:57:11.272Z",
+     "status": "a-validar",
+     "por": "inovador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-056",
+    "F-057"
+   ],
+   "detalhe": "A tela diz 'o começo basta'. normNomes (pontos.js:212) pega o primeiro nome da lista da equipe que começa com o que foi digitado (eq.find(... indexOf(v) === 0)), sem ver se outro nome também começa assim. Com a equipe padrão (expedicao.js:4) há 4 começos ambíguos de uma letra: C (CASSIO, CLEVERTON), R (RODOLFO, RENATO), E (EMERSON, ENZO) e G (GIULIANO, GABRIEL). Sonda do Inovador na v0.29.9 (só teclado, estado-atacado.json): 'c' Enter, 'r' Enter, 'e' Enter, 'g' Enter nas 4 primeiras linhas gravam S.desceu = {1222732: CASSIO, 1120924: RODOLFO, 789043: EMERSON, 974335: GIULIANO}, sem nenhum aviso. Os pallets do produto vão para quem não desceu e, ao contrário do F-056, nem aparecem em 'Pallets que não contaram para ninguém', porque o nome existe. O Testador do Empilhador viu pelo código e deixou para o Diabo ('Não testou: começo de nome ambíguo'). Diferente do F-056 (nome que não bate com ninguém): aqui bate com mais de um.",
+   "esperado": "Começo que serve para mais de um nome não é completado: o campo fica marcado e o aviso diz 'C: CASSIO ou CLEVERTON? Digite mais letras'. Começo que serve para um nome só continua completando (k vira KELVIN). Heurística 5 de Nielsen (prevenção de erro).",
+   "obtido": "CASSIO, RODOLFO, EMERSON e GIULIANO gravados; avisos novos: 0.",
+   "evidencia": "Sonda /tmp/claude-0/s/518542198758/scratchpad/inov/sonda.json passos 20-31 (rastro .tribunal/evidencias/20261220-035558-inovador-sonda-c1-r02-enter-na-ultima-linha-atacad/rastro.md, passo 30); código pontos.js:212 e :235; expedicao.js:4; relatório do Testador do Empilhador C1-R02 ('Não testou').",
+   "sugestao": "Custo pequeno, junto com o F-056 (mesma função): em normNomes, se não há nome igual e há mais de um que começa com o texto, devolver o texto como está e avisar com os candidatos; o aviso do F-056 já marca o campo. Vale também para o nome do ressuprimento (pontos.js:231). Risco: quem digita 1 letra para nome único não muda; quem digita 'c' para CLEVERTON passa a precisar de 'cl'. Fonte: https://www.nngroup.com/articles/ten-usability-heuristics/ (5. Error prevention)."
+  },
+  {
+   "id": "F-085",
+   "tipo": "ideia-teste",
+   "tela": "separacao",
+   "titulo": "Testar 'Pendentes da semana' só com teclado: Enter duas vezes em 'Separado' pode dar baixa também no produto da linha de baixo — nenhum teste da rodada passou por esses botões",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "inovador",
+   "rodada": "C1-R02",
+   "criado": "2026-12-20T03:57:24.673Z",
+   "atualizado": "2026-12-20T03:57:24.673Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T03:57:24.673Z",
+     "status": "a-validar",
+     "por": "inovador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-042",
+    "F-079"
+   ],
+   "detalhe": "O Testador da Separação anotou 'Não testou: botões Separado e Não vai mais dos Pendentes da semana'. Pelo código: o clique em data-pend (operacao.js:302-303) dá baixa na hora, sem janela, em todas as lojas da linha (M.pendSep, cadastro que vale para os próximos dias) e redesenha. Na tela nova, 'Separado' e 'Não vai mais' daquela linha somem (viram 'Desfazer', com outra chave) e desenhar() leva o cursor para o próximo botão que ainda existe (ui.js:21-29, reserva de chaves): o 'Separado' da linha de baixo. Um Enter a mais daria baixa no produto seguinte sem a pessoa olhar — o mesmo risco do F-042 na Triagem e do F-079 aqui. A lista abre pelo summary (Enter/Espaço) e tem rolagem própria (max-height 420 px), então o botão seguinte pode estar fora da área visível da caixa. ESBOÇO: estado com 2 turnos da semana com 'Não separou' em 2 produtos (ou fazer Não separou em 2 itens no turno e usar --relogio); Ctrl+K 'separacao'; Tab até o summary 'Pendentes da semana', Enter; Tab até o 'Separado' da 1ª linha; Enter; conferir onde ficou o cursor (foco e visível) e M.pendSep; Enter de novo; conferir que a 2ª linha NÃO teve baixa; 'Desfazer' pelo teclado volta; Espaço em 'mostrar também os que já tiveram baixa' e o cursor fica; conferir o aviso do Painel ('item(ns) não separado(s)') antes e depois.",
+   "esperado": "Depois de 'Separado' ou 'Não vai mais' o cursor fica no 'Desfazer' da mesma linha (Enter a mais só desfaz o que acabou de fazer, à vista), nunca no botão de outro produto.",
+   "evidencia": "operacao.js:156-176 (pendentesHtml) e :302-305 (baixa sem janela); ui.js:19-29 (para onde vai o cursor quando o botão some); relatório do Testador da Separação C1-R02 ('Não testou').",
+   "sugestao": "Custo pequeno (um cenário). Se confirmar, o conserto é o mesmo do F-079: depois da baixa, focar o 'Desfazer' da linha."
+  },
+  {
+   "id": "F-086",
+   "tipo": "teclado",
+   "tela": "separacao",
+   "titulo": "Separação, Pendentes da semana: Enter duas vezes em 'Separado' dá baixa também no produto de baixo — o cursor cai no 'Separado' da linha seguinte e o 2º Enter marca, sem aviso",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "diabo",
+   "rodada": "C1-R02",
+   "criado": "2026-12-20T03:57:31.001Z",
+   "atualizado": "2026-12-20T03:57:31.001Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T03:57:31.001Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-079",
+    "T-067"
+   ],
+   "detalhe": "Mesmo jeito do F-079, num botão que a v0.29.9 não cobriu. Com 2 itens não separados na Loja 1 (LASANHA 801224 e PATINHO 7702), abrir 'Pendentes da semana' e Enter no 'Separado' da LASANHA: a linha sai da lista (só aparecem as sem baixa) e o desenhar() manda o cursor para o próximo botão que ainda existe, o 'Separado' do PATINHO (operacao.js: botões data-pend; ui.js desenhar → reserva → focarPrimeiro). O 2º Enter dá baixa no PATINHO como 'Separado', com quem e hora, sem aviso. O pendente some da lista e ninguém mais cobra a separação dele até o fim da semana. Depois do 2º Enter o cursor vai para 'NF com problema (SEFAZ)' de uma loja. Ligado: Enter no título 'Pendentes da semana' abre a lista mas o cursor pula para depois dela ('NF com problema (SEFAZ)'): é preciso Shift+Tab 4 vezes para voltar à 1ª linha (o summary não tem id nem data-*, então chaveDe não o acha de novo).",
+   "esperado": "Depois de dar baixa, o cursor fica num lugar que não grava com Enter (o título 'Pendentes da semana', ou a linha com 'Desfazer'), ou a baixa avisa com o nome do produto; o 2º Enter não dá baixa em outro produto. Enter no título deixa o cursor no título (v0.29.8: o cursor fica no lugar depois do Enter num botão).",
+   "obtido": "M.pendSep com as 2 chaves (801224 e 7702), 'como: sep', a 150 ms uma da outra; nenhum aviso.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R02/diabo-pendentes-enter-duas-vezes.json passos 11-15 (passo 12: cursor no 'Separado' do PATINHO; passo 14: M.pendSep com 801224 e 7702; passo 15 FALHOU) e passos 6-8 (Enter no título leva o cursor a 'NF com problema'); rastro .tribunal/evidencias/20261220-035643-diabo-separacao-pendentes-da-semana-enter-duas-vez/rastro.md",
+   "sugestao": "No clique de data-pend, depois do desenhar(), focar o summary dos Pendentes (dar um id a ele, para chaveDe achá-lo) e avisar 'Baixa: <produto> separado'."
+  },
+  {
+   "id": "F-087",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Triagem, Dividir por loja: com 'Dividir todas as caixas' ligado e todas as lojas em 'Fixar cx', a sobra não vai para loja nenhuma, mas o cartão diz 'divididas entre as lojas' — Separação e Pesagem somam 77 e o Empilhador manda descer 79",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "auditor",
+   "rodada": "C1-R02",
+   "criado": "2026-12-20T03:57:38.616Z",
+   "atualizado": "2026-12-20T03:59:49.859Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T03:57:38.616Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-20T03:57:48.112Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "O teste é o T-086 (no ref saiu T-084 por engano)."
+    },
+    {
+     "quando": "2026-12-20T03:59:49.859Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "Decisão citada: v0.7, linha 42 de claude/app_p2_decisoes.md."
+    }
+   ],
+   "ref": [
+    "F-051",
+    "T-084"
+   ],
+   "detalhe": "PICANHA FATIADA BORDON (697892, pedido de exemplo): desceram 79 cx, o pedido pede 77. Desligado: 77 nas lojas e 2 no CD (certo, o cartão diz 'ficam no CD'). Ligando 'Dividir todas as caixas': 79 nas lojas (certo). Fixando as 11 lojas com as caixas do pedido (4,4,4,8,8,8,8,4,13,8,8): a tabela, o estado e a Separação voltam a 77, o Empilhador continua com 79 caixas a descer e o cartão segue dizendo 'OK — sobram 2 cx (divididas entre as lojas)'. As 2 caixas descem e não aparecem em loja nenhuma, sem aviso. Causa: alocar() (core.js:241-262) dá às lojas fixas só o fixado e reparte o resto entre as lojas livres; sem loja livre (soma = 0) o resto fica sem dono, e o texto do cartão (triagem.js:30 e :78) escolhe 'divididas' só pelo modo 'tudo'.",
+   "esperado": "Hint do próprio botão: 'Todas as caixas que desceram são divididas entre as lojas' (decisão v0.7: sobra fica no CD ou 'Dividir todas as caixas'). Ou a soma fecha com 79, ou o cartão avisa que N caixas ficaram sem loja (como faz no modo desligado: 'ficam no CD').",
+   "obtido": "Soma das lojas 77 (tabela, S e Separação), Empilhador 79, cartão 'sobram 2 cx (divididas entre as lojas)'.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R02/auditor-triagem-dividir-por-loja-soma.json, passos 53-56 (rastro .tribunal/evidencias/20261220-035702-auditor-triagem-dividir-por-loja-so-com-teclado-a-/rastro.md); core.js:241-262, triagem.js:78",
+   "sugestao": "Com todas as lojas travadas (fixas ou 'Mandar só o pedido') e sobra, escrever 'sobram N cx sem loja (todas as lojas estão fixas)' em vermelho/amarelo, ou dar a sobra à loja de maior pedido."
+  },
+  {
+   "id": "F-088",
+   "tipo": "falha",
+   "tela": "atacado",
+   "titulo": "Pedidos de atacado: tirar o pedido do dia depois de desmarcar uma loja apaga o registro dessa loja — os 4 cx da Loja 3 somem de 'Pedido que não foi separado', da Expedição e dos Pendentes da semana",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "auditor",
+   "rodada": "C1-R02",
+   "criado": "2026-12-20T03:58:25.757Z",
+   "atualizado": "2026-12-20T03:58:25.757Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T03:58:25.757Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "T-087"
+   ],
+   "detalhe": "Estado de teste (pedido 4518832, 13 linhas, 65 cx). Espaço na caixinha Separar da Loja 3 do ACHOCOLATADO: a lista de não separados fica com '3 ACHOCOLATADO 4 cx · Atacado: loja desmarcada'. Depois 'Tirar este pedido do dia' (Shift+Tab até Tirar, Enter): S.excl recebe só as 12 lojas marcadas (61 cx) e a Loja 3 do ACHOCOLATADO some de todo lugar. Causa: atacado.js:92 só leva para S.excl as lojas com !p.fora[l], e o registro de loja desmarcada vinha de S.atac (core.js:369-370), que é apagado na linha 93.",
+   "esperado": "Decisão v0.15.0 (app_p2_decisoes.md linha 136): tudo o que foi pedido e não foi separado fica registrado com quem decidiu e a hora — loja desmarcada no atacado e pedido tirado do dia. Depois de tirar o pedido, 13 linhas / 65 cx continuam na lista.",
+   "obtido": "12 linhas / 61 cx no estado e 12 no quadro da Expedição; nada da Loja 3 do ACHOCOLATADO.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R02/auditor-atacado-tirar-pedido-perde-loja-desmarcada.json passos 6, 13-16, 21-22 (rastro .tribunal/evidencias/20261220-035805-auditor-pedidos-de-atacado-tirar-o-pedido-depois-d/rastro.md); atacado.js:92-93, core.js:369-370",
+   "sugestao": "Ao tirar o pedido, levar também as lojas desmarcadas para S.excl (com o por/em de S.quem['af|…'] e o motivo 'loja desmarcada')."
+  },
+  {
+   "id": "F-089",
+   "tipo": "falha",
+   "tela": "atacado",
+   "titulo": "Pedidos de atacado: importar de novo um pedido que foi tirado do dia traz o pedido de volta, mas as linhas continuam como 'pedido tirado do dia' na Expedição — vão para Pendentes da semana e relatórios como não separadas, sendo separadas",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "auditor",
+   "rodada": "C1-R02",
+   "criado": "2026-12-20T03:59:12.198Z",
+   "atualizado": "2026-12-20T03:59:12.198Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T03:59:12.198Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "T-088",
+    "F-068"
+   ],
+   "detalhe": "Importar arquivos/pedido-atacado-teste-4519001.pdf (8 linhas, 41 cx), tirar o pedido pela janela e importar o mesmo PDF de novo (o jeito natural de desfazer um 'Tirar' feito por engano, F-067/F-055). O pedido volta inteiro (8 linhas em S.recs e na Separação), mas as 8 entradas de S.excl ficam: a lista de não separados e o quadro 'Pedido que não foi separado' da Expedição mostram as 8 linhas 'Atacado: pedido 4519001 tirado do dia'. Causa: atacImportar (atacado.js:38-43) não limpa S.excl do pedido reimportado; naoSeparadosTurno junta S.excl sem conferir S.atac (core.js:371).",
+   "esperado": "Decisão v0.15.0 (linha 136) registra o que NÃO foi separado; pedido de volta no dia não é 'tirado'. Depois de reimportar, nenhuma linha do 4519001 em 'Pedido que não foi separado'.",
+   "obtido": "8 linhas 'pedido 4519001 tirado do dia' no estado e no quadro da Expedição, com o pedido na Separação.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R02/auditor-atacado-reimportar-depois-de-tirar.json passos 17, 19-21, 26-27 (rastro .tribunal/evidencias/20261220-035843-auditor-pedidos-de-atacado-importar-de-novo-um-ped/rastro.md); atacado.js:38-43, core.js:371",
+   "sugestao": "Em atacImportar, tirar de S.excl as entradas com motivo 'Atacado: pedido <n> tirado do dia' do pedido que entrou."
+  },
+  {
+   "id": "F-090",
+   "tipo": "falha",
+   "tela": "separacao",
+   "titulo": "Separação: o THIAGO (conferente automático) não sai de 'Separaram o peso' quando está sozinho — Enter no nome não faz nada e a Expedição continua com 'THIAGO 4' em Pesos",
+   "severidade": "baixa",
+   "status": "a-validar",
+   "origem": "auditor",
+   "rodada": "C1-R02",
+   "criado": "2026-12-20T03:59:43.621Z",
+   "atualizado": "2026-12-20T03:59:49.800Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T03:59:43.621Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-20T03:59:49.800Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "Correção da citação: a decisão é a linha 91 de claude/app_p2_decisoes.md (v0.9.9), não 82."
+    }
+   ],
+   "ref": [
+    "T-089"
+   ],
+   "detalhe": "Loja 1, pedido de exemplo: 'escolher ▾' do peso, Tab até THIAGO (aceso, padrão) e Enter: ele continua marcado, sem aviso. Causa: o clique tira o nome e grava a lista vazia (operacao.js:318 apaga S.colabP[l]), e equipeSep (operacao.js:78-81) devolve o THIAGO de novo quando a lista está vazia. Só sai se antes outra pessoa for marcada (marcar ENZO e depois tirar THIAGO funciona: passo 15).",
+   "esperado": "Decisão v0.9.9 (app_p2_decisoes.md linha 82): 'o conferente automático de PESOS, THIAGO, já vem marcado no peso; toca para tirar'.",
+   "obtido": "Enter no THIAGO sozinho não tira; botão continua aceso; Pesos da Expedição 'THIAGO 4'.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R02/auditor-separacao-tirar-thiago-do-peso.json passos 8-11 (rastro .tribunal/evidencias/20261220-035927-auditor-separacao-o-thiago-conferente-automatico-n/rastro.md); operacao.js:78-81 e :318",
+   "sugestao": "Guardar 'ninguém' explícito (ex.: S.colabP[l] = '—') quando o THIAGO for tirado sozinho, ou avisar 'marque quem separou o peso antes de tirar o THIAGO'."
+  },
+  {
+   "id": "F-091",
+   "tipo": "falha",
+   "tela": "empilhador",
+   "titulo": "Empilhador: o 'Subtotal Unitário' da coluna Pedido soma unidades com caixas do atacado (40.638 un + 65 cx = '40.703'), na tela e na folha do Empilhador",
+   "severidade": "baixa",
+   "status": "a-validar",
+   "origem": "auditor",
+   "rodada": "C1-R02",
+   "criado": "2026-12-20T04:00:12.186Z",
+   "atualizado": "2026-12-20T04:00:12.186Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T04:00:12.186Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "T-090",
+    "F-046"
+   ],
+   "detalhe": "Estado com o pedido de exemplo e o atacado 4518832. Subtotal Unitário: Pedido 40.703 = 40.638 un dos produtos de unidade + 65 cx do atacado, sem unidade. No Peso, o mesmo subtotal soma kg com pacotes (mesma conta do F-046 no Painel). Código: operacao.js:43 (sP += i.total) e folhas.js (FOLHAS.emp, sP += i.total, linha 'Subtotal').",
+   "esperado": "Subtotal de Pedido só com a mesma unidade (ou separado: 'x un + y cx'); o total que importa ao empilhador, Caixas a descer, está certo (3.408).",
+   "obtido": "'40.703' sem unidade, número que não é nem unidades nem caixas.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R02/auditor-empilhador-subtotal-mistura-unidades.json passos 5-7 (rastro .tribunal/evidencias/20261220-035959-auditor-empilhador-a-coluna-pedido-do-subtotal-uni/rastro.md); operacao.js:43",
+   "sugestao": "Somar por unidade (unid(i)) e mostrar '40.638 un · 65 cx', ou deixar a célula vazia."
+  },
+  {
+   "id": "F-092",
+   "tipo": "ideia-teste",
+   "tela": "atacado",
+   "titulo": "Testar em dois dias: produto de atacado com Cód. interno igual ao de um produto do Bluesoft, com a amarração preenchida na Triagem, grava Un/cx 1 na Memória e na Paletização — no dia seguinte o mesmo código vindo na pré pode sair com 1 unidade por caixa",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "auditor",
+   "rodada": "C1-R02",
+   "criado": "2026-12-20T04:00:20.724Z",
+   "atualizado": "2026-12-20T04:00:20.724Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T04:00:20.724Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-061"
+   ],
+   "detalhe": "Pelo código: atacAplicar põe d.uncx = 1 (atacado.js:48); preencher Caixas por camada/Camadas do produto de atacado na Triagem chama gravarCadastros (core.js:217-219), que grava M.mem[cod].uncx = 1 e, como d.uncx não é vazio, palAtualizar com uncx 1. No dia seguinte, importarRecs e montarItens pegam o Un/cx da Memória/Paletização (core.js:188, :191-192). O F-061 cobre o mesmo dia; este é outro dia, sem conflito visível no dia do atacado. Não provei: falta o cenário (dia 1 com atacado + amarração + Novo dia; dia 2 pedido de exemplo com o código trocado).",
+   "esperado": "Un/cx 1 do atacado não vale para o mesmo código vindo em unidades na pré-transferência de outro dia (decisão v0.5: atacado entra como Unitário com Un/cx 1 só para ele).",
+   "obtido": "não testado",
+   "evidencia": "atacado.js:48, core.js:188-192, core.js:217-219",
+   "sugestao": "Cenário de dois dias com relógio 18/12 e 19/12; conferir M.pal[cod].uncx e as caixas do produto no dia 2."
+  },
+  {
+   "id": "F-093",
+   "tipo": "teclado",
+   "tela": "geral",
+   "titulo": "Conserto do F-055 só pega janela com botão vermelho: 'Restaurar a cópia', 'Restaurar backup', 'Abrir o turno' e 'Trocar pelo pedido de exemplo' trocam o dia inteiro e continuam abrindo no botão que troca — Enter duas vezes restaura uma cópia antiga",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "diabo",
+   "rodada": "C1-R02",
+   "criado": "2026-12-20T04:00:58.426Z",
+   "atualizado": "2026-12-20T04:00:58.426Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T04:00:58.426Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-055",
+    "T-073"
+   ],
+   "detalhe": "focoSeguro (ui.js) só manda o cursor ao Cancelar quando o 1º botão tem a classe 'dng'. Estas janelas substituem o dia (e às vezes os cadastros) e têm o 1º botão azul ('pri'), então abrem nele: backup.js:162 'Restaurar a cópia de …?' (Cadastros → Backup e importação → cópias do navegador; substitui dia e cadastros), cadastros.js:98 'Restaurar backup de …?' (arquivo .json; substitui dia e cadastros), turnos.js:95 'Abrir o turno de …?' (Histórico de dias; o turno aberto sai da tela), triagem.js:246 'Trocar pelo pedido de exemplo?' (o botão escondido do F-016). Provado pelo robô na 1ª: Enter no 'Restaurar' da linha abre a janela com o cursor em 'Restaurar' e o 2º Enter restaura: S.resp volta de 'TESTE DIABO' para o da cópia, aviso 'Cópia restaurada.'. As outras 3 pelo código (mesmo janela() sem focoEm e 1º botão 'pri'). Atenuante: as restaurações guardam uma cópia antes (copiaAntes) e o Abrir turno guarda o turno aberto no Histórico, então dá para voltar — mas a pessoa precisa saber que trocou. A decisão da v0.29.9 diz 'janela que apaga começa no Cancelar … e as outras janelas cujo 1º botão é vermelho': trocar o dia inteiro é apagar o dia da tela.",
+   "esperado": "Toda janela que apaga, troca ou substitui dados abre no Cancelar (regra pedida no F-055), não só as de botão vermelho: marcar estas com 'dng' ou passar focoEm com o índice do Cancelar.",
+   "obtido": "Cursor em 'Restaurar'; Enter, Enter troca o dia pela cópia (S.resp 'TESTE DIABO' → 'Thiago Wesle').",
+   "evidencia": "cenário .tribunal/cenarios/C1-R02/diabo-restaurar-copia-enter-duas-vezes.json passos 13-18 (passo 15 FALHOU: cursor em 'Restaurar'; passo 16: 'Cópia restaurada.'; passo 18 FALHOU) — rastro .tribunal/evidencias/20261220-040032-diabo-cadastros-copias-do-navegador-enter-duas-vez/rastro.md; código ui.js focoSeguro, backup.js:162, cadastros.js:98, turnos.js:95, triagem.js:246",
+   "sugestao": "Em focoSeguro, tratar também janelas com botão que substitui (ou trocar a classe desses botões para 'dng'); ou passar focoEm nas 4 chamadas."
+  },
+  {
+   "id": "F-094",
+   "tipo": "falha",
+   "tela": "separacao",
+   "titulo": "Separação: '+ Item de peso' de um produto que a loja já tem no pedido se junta à linha do pedido e fica sem 'Tirar' — 12 kg lançados por engano na Loja 31 só saem com 'Não separou', que tira também os 60 kg do pedido",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "diabo",
+   "rodada": "C1-R02",
+   "criado": "2026-12-20T04:05:48.851Z",
+   "atualizado": "2026-12-20T04:05:48.851Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T04:05:48.851Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-079",
+    "T-080",
+    "T-070"
+   ],
+   "detalhe": "Loja 31 (pedido de exemplo já tem PATINHO 7702, pré 1352188, 60 kg). '+ Item de peso' com Loja 31, PATINHO 7702, 12 kg e Enter: o item entra (S.recs com PESO-…, manual) e a Pesagem vai de 0/43 para 0/44, mas a Separação mostra uma linha só '1352188 + PESO-… PATINHO … 72 kg' e o botão dela é 'Não separou' (operacao.js:133 só põe 'Tirar' quando x.pre começa com PESO-; a linha juntada começa com o nº do pedido). Na Loja 8 (sem PATINHO no pedido) o 'Tirar' aparece: é o caso que T-070 e T-080 testam. Quem lançou na loja errada ou o peso errado não tem como desfazer pela tela: 'Não separou' marcaria os 72 kg como não separados (entra nos Pendentes e na Expedição). Visto de passagem: com o filtro em 'Todas' esta linha também não tem 'Tirar'. Não testei o Ctrl+Z (F-023: não diz o que desfaz).",
+   "esperado": "O item de peso lançado à mão continua tirável (linha própria com 'Tirar', ou 'Tirar o item a mais' na linha juntada), como na decisão de 12/12 ('+ Item de peso' entra como uma linha de pedido do turno) e no F-079.",
+   "obtido": "Linha juntada de 72 kg sem 'Tirar' (0 botões data-mtira); S.recs: [1352188, 60 kg] e [PESO-…, 12 kg, manual].",
+   "evidencia": "cenário .tribunal/cenarios/C1-R02/diabo-item-de-peso-produto-ja-na-loja.json passo 13 (linha e estado) e passo 14 FALHOU (nenhum 'Tirar') — rastro .tribunal/evidencias/20261220-040533-diabo-separacao-item-de-peso-de-um-produto-que-a-l/rastro.md; código operacao.js:133",
+   "sugestao": "Na linha juntada, oferecer 'Tirar o lançado à mão (12 kg)'; ou não juntar a linha PESO- com a do pedido na Separação."
+  },
+  {
+   "id": "F-095",
+   "tipo": "ideia-teste",
+   "tela": "empilhador",
+   "titulo": "T-051 e T-074 passaram mas não provam o ↓ e o Enter no 'Quem desceu' do Chrome de verdade: com a lista de nomes aberta, o ↓ escolhe a sugestão e o Enter numa sugestão marcada não chega ao app",
+   "severidade": "media",
+   "status": "contestado",
+   "origem": "diabo",
+   "rodada": "C1-R02",
+   "criado": "2026-12-20T04:07:30.378Z",
+   "atualizado": "2026-12-20T04:07:30.378Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T04:07:30.378Z",
+     "status": "contestado",
+     "por": "diabo",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "T-051",
+    "T-074",
+    "T-049",
+    "F-060"
+   ],
+   "detalhe": "O 'Quem desceu' (e o 'quem ressupriu') tem lista de sugestões (list=dlDesceu). O robô roda sem a lista (headless), então 'wel' + ↓ grava e desce (T-051 passo 13; T-074 e o F-060 usam Enter e ↓ logo depois de digitar). No Chrome de verdade a lista abre enquanto se digita e, aberta, fica com as teclas: no código do Chromium (main, chrome/browser/ui/views/autofill/popup/popup_view_views.cc, PopupViewViews::HandleKeyPressEvent) VKEY_DOWN e VKEY_UP retornam true (mudam a sugestão marcada); com uma sugestão marcada o Enter é aceito pela lista (popup_row_view.cc, PopupRowView::HandleKeyPressEvent → Accept); e content/browser/renderer_host/render_widget_host_impl.cc ('If a listener handles the event, it should not be propagated to the renderer') não entrega à página a tecla que a lista usou. Então, no PC do turno: 'wel' + ↓ marca WELLINGTON na lista em vez de descer; ↓ ↓ + Enter preenche a 2ª sugestão; e é preciso outro Enter para gravar e descer. A contagem de 155 teclas do T-049 e o 'Enter/↓ do Unitário para o Peso' do F-060 valem para o robô; no Chrome pode ser outra.",
+   "esperado": "Antes de dar o teclado do Empilhador como verificado, conferir no Chrome instalado: digitar 'wel', ↓, Enter, ↓ na coluna Quem desceu e anotar o que fica gravado e onde o cursor para (e o mesmo na última linha do Unitário).",
+   "obtido": "Não dá para provar aqui: o Chromium headless do robô não mostra a lista de sugestões.",
+   "evidencia": "cenários .tribunal/cenarios/C1-R02/empilhador-teclado-tabela.json passo 13 e .tribunal/cenarios/C1-R02-correcoes/empilhador-enter-passa-do-unitario-para-o-peso.json; pontos.js (input list=dlDesceu); fonte do Chromium citada no detalhe (baixada em 20/12/2026 de raw.githubusercontent.com/chromium/chromium/main)",
+   "sugestao": "Se o ↓ for comido pela lista, avaliar autocomplete próprio (o app já completa 'wel' → WELLINGTON ao sair do campo) e tirar o list= do campo, ou documentar Tab como o jeito de seguir."
   }
  ],
  "decisoes": [],
@@ -5844,6 +6323,13 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "Juiz C1-R02 (parte 1, ajustes do Claude; corrige a entrada anterior). O ajuste (do Cancelar, Shift+Tab até 'Novo dia mesmo assim', duas vezes) só acompanha a v0.29.8; o veredito continua válido com ressalva (passo 11 com js no meio, como já anotado). Ressalva a mais: o arquivo não tem 'relogio' e confere '18/12/2026' em M.hm. Sem relógio, depois da meia-noite no fuso do robô, o turno do preparo já começa em 19/12 ('Turno de 19/12/2026', rastro 20261219-093457) e o teste falha também no passo 10, e o 32 falha pela data (M.hm usa a data do turno, core.js:467). Com --relogio 2026-12-18T22:30:00 (rastro 20261219-095333, 'Turno de 18/12/2026') passa no 10 e falha só no 31 (Frijob 24,975 → 25,463) e no 32 (2 linhas de 18/12 em M.hm): é o F-038. Pôr \"relogio\": \"2026-12-18T22:30:00\" no topo do arquivo."
+    },
+    {
+     "quando": "2026-12-20T03:55:53.903Z",
+     "rodada": "C1-R02",
+     "resultado": "falhou",
+     "juiz": null,
+     "obs": "Auditor C1-R02, ajustes pedidos pelo Juiz: relogio 2026-12-18T22:30:00 no arquivo, tirado o passo 11 (js window._kg1), conferência do passo 31 (agora 30) = M.banco['7702'][1].kgcx === 24.975 (o mostrar do passo 28 não usa mais window._kg1). v0.29.9: passa no 10 (1º Novo dia = 24,975), falha no 30 (2º Novo dia 25,463) e no 31 (2 linhas de 18/12 em M.hm, 2 resumos de 18/12 no Histórico). É o F-038. Só teclado, 98 teclas, 0 mouse, 0 erro JS. Rastro 20261219-171152."
     }
    ],
    "achados": [
@@ -5852,10 +6338,10 @@
    "ultimo": {
     "rodada": "C1-R02",
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "Juiz C1-R02 (parte 1, ajustes do Claude; corrige a entrada anterior). O ajuste (do Cancelar, Shift+Tab até 'Novo dia mesmo assim', duas vezes) só acompanha a v0.29.8; o veredito continua válido com ressalva (passo 11 com js no meio, como já anotado). Ressalva a mais: o arquivo não tem 'relogio' e confere '18/12/2026' em M.hm. Sem relógio, depois da meia-noite no fuso do robô, o turno do preparo já começa em 19/12 ('Turno de 19/12/2026', rastro 20261219-093457) e o teste falha também no passo 10, e o 32 falha pela data (M.hm usa a data do turno, core.js:467). Com --relogio 2026-12-18T22:30:00 (rastro 20261219-095333, 'Turno de 18/12/2026') passa no 10 e falha só no 31 (Frijob 24,975 → 25,463) e no 32 (2 linhas de 18/12 em M.hm): é o F-038. Pôr \"relogio\": \"2026-12-18T22:30:00\" no topo do arquivo."
+    "juiz": null,
+    "obs": "Auditor C1-R02, ajustes pedidos pelo Juiz: relogio 2026-12-18T22:30:00 no arquivo, tirado o passo 11 (js window._kg1), conferência do passo 31 (agora 30) = M.banco['7702'][1].kgcx === 24.975 (o mostrar do passo 28 não usa mais window._kg1). v0.29.9: passa no 10 (1º Novo dia = 24,975), falha no 30 (2º Novo dia 25,463) e no 31 (2 linhas de 18/12 em M.hm, 2 resumos de 18/12 no Histórico). É o F-038. Só teclado, 98 teclas, 0 mouse, 0 erro JS. Rastro 20261219-171152."
    },
-   "atualizado": "2026-12-19T09:56:19.528Z"
+   "atualizado": "2026-12-20T03:55:53.903Z"
   },
   {
    "id": "T-044",
@@ -5949,6 +6435,13 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "Juiz C1-R02, rodado de novo na v0.29.8: o passo 7 falhou (Peso 4 · 499 · 10 · 7.960, o certo é 9.960), igual ao Auditor; o código confirma (core.js:403-404). Não usa teclado (o assunto é a conta do Painel). Ressalva: o Kg por pacote = 2 entra por js no meio do teste (passo 3), não digitado; não muda a conclusão. Para a regressão, trocar o passo 3 por: Ctrl+K, digitar 'toscana', Enter; Tab com ate até #list article[data-it='529433'] input[data-f='kg']; digitar '2'; Tab; Ctrl+K, digitar 'painel', Enter; e manter a conferência do passo 7."
+    },
+    {
+     "quando": "2026-12-20T03:56:13.380Z",
+     "rodada": "C1-R02",
+     "resultado": "falhou",
+     "juiz": null,
+     "obs": "Auditor C1-R02, ajuste pedido pelo Juiz: passo 3 (js) trocado por Ctrl+K 'toscana' Enter, Tab com ate até o Kg por pacote do 529433, 2, Tab (confere dec('529433').kg === 2), Ctrl+K 'painel' Enter; relogio 2026-12-18T22:30:00. v0.29.9: Triagem diz 2.000 pct de 2 kg = 4.000 kg, mas o Resumo por grupo mostra Peso 4 · 499 · 10 · 7.960 (certo 9.960): falha no passo 15 (a antiga conferência do passo 7). É o F-046. 41 teclas, 0 mouse, 0 erro JS. Rastro 20261220-035601."
     }
    ],
    "achados": [
@@ -5957,10 +6450,10 @@
    "ultimo": {
     "rodada": "C1-R02",
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "Juiz C1-R02, rodado de novo na v0.29.8: o passo 7 falhou (Peso 4 · 499 · 10 · 7.960, o certo é 9.960), igual ao Auditor; o código confirma (core.js:403-404). Não usa teclado (o assunto é a conta do Painel). Ressalva: o Kg por pacote = 2 entra por js no meio do teste (passo 3), não digitado; não muda a conclusão. Para a regressão, trocar o passo 3 por: Ctrl+K, digitar 'toscana', Enter; Tab com ate até #list article[data-it='529433'] input[data-f='kg']; digitar '2'; Tab; Ctrl+K, digitar 'painel', Enter; e manter a conferência do passo 7."
+    "juiz": null,
+    "obs": "Auditor C1-R02, ajuste pedido pelo Juiz: passo 3 (js) trocado por Ctrl+K 'toscana' Enter, Tab com ate até o Kg por pacote do 529433, 2, Tab (confere dec('529433').kg === 2), Ctrl+K 'painel' Enter; relogio 2026-12-18T22:30:00. v0.29.9: Triagem diz 2.000 pct de 2 kg = 4.000 kg, mas o Resumo por grupo mostra Peso 4 · 499 · 10 · 7.960 (certo 9.960): falha no passo 15 (a antiga conferência do passo 7). É o F-046. 41 teclas, 0 mouse, 0 erro JS. Rastro 20261220-035601."
    },
-   "atualizado": "2026-12-19T02:34:19.274Z"
+   "atualizado": "2026-12-20T03:56:13.380Z"
   },
   {
    "id": "T-048",
@@ -7021,6 +7514,259 @@
     "obs": "Cenário da correção v0.29.9 (F-055), escrito por quem corrigiu (ainda sem veredito do Juiz): na v0.29.8 falha a partir do passo 7 (passos 7, 11, 12, 14, 15, 16); na v0.29.9 passa."
    },
    "atualizado": "2026-12-19T17:03:36.975Z"
+  },
+  {
+   "id": "T-084",
+   "nome": "Diabo: Separação, Pendentes da semana — Enter duas vezes em 'Separado' dá baixa também no produto de baixo",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/C1-R02/diabo-pendentes-enter-duas-vezes.json",
+   "criado": "2026-12-20T03:57:36.687Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T03:57:36.687Z",
+     "rodada": "C1-R02",
+     "resultado": "falhou",
+     "juiz": null,
+     "obs": "Diabo C1-R02 (v0.29.9): falha no passo 15 (M.pendSep com LASANHA e PATINHO depois de Enter, Enter): F-086. Preparo por js só cria os 2 não separados."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C1-R02",
+    "resultado": "falhou",
+    "juiz": null,
+    "obs": "Diabo C1-R02 (v0.29.9): falha no passo 15 (M.pendSep com LASANHA e PATINHO depois de Enter, Enter): F-086. Preparo por js só cria os 2 não separados."
+   },
+   "atualizado": "2026-12-20T03:57:36.687Z"
+  },
+  {
+   "id": "T-085",
+   "nome": "Diabo: Separação, 'Tirar loja' (loja adicionada) — Enter a mais depois de tirar não muda outra loja",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/C1-R02/diabo-tirar-loja-enter-duas-vezes.json",
+   "criado": "2026-12-20T03:57:36.739Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T03:57:36.739Z",
+     "rodada": "C1-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Diabo C1-R02 (v0.29.9): resistiu. Depois de tirar a Loja 10 o filtro volta a 'Todas' e o cursor vai ao '+ Item fora da pré'; o 2º Enter só abre a janela de lançar. S.obs, S.nf, S.colab, S.dec iguais."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C1-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Diabo C1-R02 (v0.29.9): resistiu. Depois de tirar a Loja 10 o filtro volta a 'Todas' e o cursor vai ao '+ Item fora da pré'; o 2º Enter só abre a janela de lançar. S.obs, S.nf, S.colab, S.dec iguais."
+   },
+   "atualizado": "2026-12-20T03:57:36.739Z"
+  },
+  {
+   "id": "T-086",
+   "nome": "Auditor: Triagem — 'Dividir por loja' só com teclado: a soma das caixas das lojas fecha com as Caixas que desceram (Dividir todas, + / Limpar e todas as lojas fixas)",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C1-R02/auditor-triagem-dividir-por-loja-soma.json",
+   "criado": "2026-12-20T03:57:44.155Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T03:57:44.155Z",
+     "rodada": "C1-R02",
+     "resultado": "falhou",
+     "juiz": null,
+     "obs": "Teste do F-051. v0.29.9, só teclado (241 teclas, 0 mouse, 0 erro JS). Passa: desligado 77 + 2 no CD (passo 8); Dividir todas = 79 na tabela, no estado e na Separação (12); + 100 kg na Loja 21 = 79 e Limpar (16-18); Fixar cx digitado + Tab grava nas 11 lojas, 5 Tab entre lojas. Falha: com as 11 lojas fixas e Dividir todas ligado, soma 77, Empilhador 79, cartão 'divididas entre as lojas' (55, 56) → F-087. Não cobre 'Mandar só o pedido' (mesmo caminho do código: a.ex trata a loja como fixa). Rastro 20261220-035702."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C1-R02",
+    "resultado": "falhou",
+    "juiz": null,
+    "obs": "Teste do F-051. v0.29.9, só teclado (241 teclas, 0 mouse, 0 erro JS). Passa: desligado 77 + 2 no CD (passo 8); Dividir todas = 79 na tabela, no estado e na Separação (12); + 100 kg na Loja 21 = 79 e Limpar (16-18); Fixar cx digitado + Tab grava nas 11 lojas, 5 Tab entre lojas. Falha: com as 11 lojas fixas e Dividir todas ligado, soma 77, Empilhador 79, cartão 'divididas entre as lojas' (55, 56) → F-087. Não cobre 'Mandar só o pedido' (mesmo caminho do código: a.ex trata a loja como fixa). Rastro 20261220-035702."
+   },
+   "atualizado": "2026-12-20T03:57:44.155Z"
+  },
+  {
+   "id": "T-087",
+   "nome": "Auditor: Pedidos de atacado — tirar o pedido depois de desmarcar uma loja apaga o registro da loja desmarcada em 'Pedido que não foi separado'",
+   "tela": "atacado",
+   "cenario": ".tribunal/cenarios/C1-R02/auditor-atacado-tirar-pedido-perde-loja-desmarcada.json",
+   "criado": "2026-12-20T03:58:25.806Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T03:58:25.806Z",
+     "rodada": "C1-R02",
+     "resultado": "falhou",
+     "juiz": null,
+     "obs": "v0.29.9, só teclado (39 teclas). Passa: Espaço desmarca e registra a loja (passo 7); janela abre no Cancelar e Shift+Tab até Tirar tira o pedido. Falha 15, 16, 22: 12 linhas/61 cx em vez de 13/65, Loja 3 do ACHOCOLATADO some. Rastro 20261220-035805."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C1-R02",
+    "resultado": "falhou",
+    "juiz": null,
+    "obs": "v0.29.9, só teclado (39 teclas). Passa: Espaço desmarca e registra a loja (passo 7); janela abre no Cancelar e Shift+Tab até Tirar tira o pedido. Falha 15, 16, 22: 12 linhas/61 cx em vez de 13/65, Loja 3 do ACHOCOLATADO some. Rastro 20261220-035805."
+   },
+   "atualizado": "2026-12-20T03:58:25.806Z"
+  },
+  {
+   "id": "T-088",
+   "nome": "Auditor: Pedidos de atacado — importar de novo um pedido que foi tirado do dia deixa as 8 linhas como 'pedido tirado do dia' na Expedição",
+   "tela": "atacado",
+   "cenario": ".tribunal/cenarios/C1-R02/auditor-atacado-reimportar-depois-de-tirar.json",
+   "criado": "2026-12-20T03:59:12.244Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T03:59:12.244Z",
+     "rodada": "C1-R02",
+     "resultado": "falhou",
+     "juiz": null,
+     "obs": "v0.29.9, só teclado (188 teclas; o Tab até o 'Tirar' do pedido novo é longo). Passa: importa, tira (8 em S.excl), reimporta e o pedido volta na Separação (17). Falha 21 e 27: 8 linhas 'pedido 4519001 tirado do dia' continuam no estado e na Expedição. Rastro 20261220-035843."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C1-R02",
+    "resultado": "falhou",
+    "juiz": null,
+    "obs": "v0.29.9, só teclado (188 teclas; o Tab até o 'Tirar' do pedido novo é longo). Passa: importa, tira (8 em S.excl), reimporta e o pedido volta na Separação (17). Falha 21 e 27: 8 linhas 'pedido 4519001 tirado do dia' continuam no estado e na Expedição. Rastro 20261220-035843."
+   },
+   "atualizado": "2026-12-20T03:59:12.244Z"
+  },
+  {
+   "id": "T-089",
+   "nome": "Auditor: Separação — o THIAGO (conferente automático) não sai de 'Separaram o peso' quando está sozinho: Enter no nome não tira",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/C1-R02/auditor-separacao-tirar-thiago-do-peso.json",
+   "criado": "2026-12-20T03:59:43.672Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T03:59:43.672Z",
+     "rodada": "C1-R02",
+     "resultado": "falhou",
+     "juiz": null,
+     "obs": "v0.29.9, só teclado (58 teclas). Falha 11 (THIAGO continua). Passa: marcar ENZO e depois tirar THIAGO deixa só ENZO (15). Rastro 20261220-035927."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C1-R02",
+    "resultado": "falhou",
+    "juiz": null,
+    "obs": "v0.29.9, só teclado (58 teclas). Falha 11 (THIAGO continua). Passa: marcar ENZO e depois tirar THIAGO deixa só ENZO (15). Rastro 20261220-035927."
+   },
+   "atualizado": "2026-12-20T03:59:43.672Z"
+  },
+  {
+   "id": "T-090",
+   "nome": "Auditor: Empilhador — a coluna Pedido do 'Subtotal Unitário' soma unidades com as caixas do atacado",
+   "tela": "empilhador",
+   "cenario": ".tribunal/cenarios/C1-R02/auditor-empilhador-subtotal-mistura-unidades.json",
+   "criado": "2026-12-20T04:00:12.236Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T04:00:12.236Z",
+     "rodada": "C1-R02",
+     "resultado": "falhou",
+     "juiz": null,
+     "obs": "v0.29.9. Chega pelo Ctrl+K (12 teclas) e lê a tela: Subtotal Unitário Pedido 40.703 = 40.638 un + 65 cx (passo 7). Caixas a descer 3.408 certo. Rastro 20261220-035959."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C1-R02",
+    "resultado": "falhou",
+    "juiz": null,
+    "obs": "v0.29.9. Chega pelo Ctrl+K (12 teclas) e lê a tela: Subtotal Unitário Pedido 40.703 = 40.638 un + 65 cx (passo 7). Caixas a descer 3.408 certo. Rastro 20261220-035959."
+   },
+   "atualizado": "2026-12-20T04:00:12.236Z"
+  },
+  {
+   "id": "T-091",
+   "nome": "Diabo: Cadastros, cópias do navegador — Enter duas vezes em 'Restaurar' troca o dia por uma cópia antiga (F-055 não cobre botão azul)",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C1-R02/diabo-restaurar-copia-enter-duas-vezes.json",
+   "criado": "2026-12-20T04:00:58.477Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T04:00:58.477Z",
+     "rodada": "C1-R02",
+     "resultado": "falhou",
+     "juiz": null,
+     "obs": "Diabo C1-R02 (v0.29.9): falha nos passos 15 (cursor em 'Restaurar') e 18 (dia trocado pela cópia). js só para mudar S.resp depois da cópia (preparo)."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C1-R02",
+    "resultado": "falhou",
+    "juiz": null,
+    "obs": "Diabo C1-R02 (v0.29.9): falha nos passos 15 (cursor em 'Restaurar') e 18 (dia trocado pela cópia). js só para mudar S.resp depois da cópia (preparo)."
+   },
+   "atualizado": "2026-12-20T04:00:58.477Z"
+  },
+  {
+   "id": "T-092",
+   "nome": "Diabo: Separação, '+ Item de peso' de produto que a loja já tem no pedido — linha juntada sem 'Tirar'",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/C1-R02/diabo-item-de-peso-produto-ja-na-loja.json",
+   "criado": "2026-12-20T04:05:48.906Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T04:05:48.906Z",
+     "rodada": "C1-R02",
+     "resultado": "falhou",
+     "juiz": null,
+     "obs": "Diabo C1-R02 (v0.29.9): falha no passo 14 (nenhum botão 'Tirar' para o item lançado à mão)."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C1-R02",
+    "resultado": "falhou",
+    "juiz": null,
+    "obs": "Diabo C1-R02 (v0.29.9): falha no passo 14 (nenhum botão 'Tirar' para o item lançado à mão)."
+   },
+   "atualizado": "2026-12-20T04:05:48.906Z"
+  },
+  {
+   "id": "T-093",
+   "nome": "Diabo: Separação com 'Todas' — tirar o item de peso da Loja 8 leva cursor e tela ao topo (F-079); voltar custa 200 Tab",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/C1-R02/diabo-tirar-peso-com-todas-as-lojas.json",
+   "criado": "2026-12-20T04:06:37.197Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T04:06:37.197Z",
+     "rodada": "C1-R02",
+     "resultado": "falhou",
+     "juiz": null,
+     "obs": "Diabo C1-R02 (v0.29.9): falha no passo 19 (rolagem saiu de 4.861 px para o topo); passo 20 mede 200 Tab de volta. Expectativa do Diabo (não perder o lugar), para o Juiz decidir; nada gravado errado."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C1-R02",
+    "resultado": "falhou",
+    "juiz": null,
+    "obs": "Diabo C1-R02 (v0.29.9): falha no passo 19 (rolagem saiu de 4.861 px para o topo); passo 20 mede 200 Tab de volta. Expectativa do Diabo (não perder o lugar), para o Juiz decidir; nada gravado errado."
+   },
+   "atualizado": "2026-12-20T04:06:37.197Z"
+  },
+  {
+   "id": "T-094",
+   "nome": "Diabo: Empilhador, ressuprimento — depois de tirar a linha, 'kel' + Tab no 'Quem desceu' marcado troca quem começou",
+   "tela": "empilhador",
+   "cenario": ".tribunal/cenarios/C1-R02/diabo-ressuprimento-depois-de-tirar.json",
+   "criado": "2026-12-20T04:06:45.352Z",
+   "historico": [
+    {
+     "quando": "2026-12-20T04:06:45.352Z",
+     "rodada": "C1-R02",
+     "resultado": "falhou",
+     "juiz": null,
+     "obs": "Diabo C1-R02 (v0.29.9): falha no passo 13 (CLEVERTON virou KELVIN). Expectativa do Diabo, para o Juiz decidir; o Enter a mais resistiu. js só no preparo."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C1-R02",
+    "resultado": "falhou",
+    "juiz": null,
+    "obs": "Diabo C1-R02 (v0.29.9): falha no passo 13 (CLEVERTON virou KELVIN). Expectativa do Diabo, para o Juiz decidir; o Enter a mais resistiu. js só no preparo."
+   },
+   "atualizado": "2026-12-20T04:06:45.352Z"
   }
  ],
  "teclado": {
@@ -7075,6 +7821,54 @@
    "obs": "v0.29.8: cursor fica no lugar depois do Enter (F-029), Enter repetido não desclassifica (F-034), Novo dia começa no Cancelar (F-028), Importar PDFs no Tab (F-015), data só vale com Enter (F-032), 1 Tab do 'Pular para a tela' até o Turno. Fica em 1 por causa do F-016: 'Usar pedido de exemplo' (escondido desde a v0.25.0) está no caminho do Tab e Enter duas vezes troca o dia pelo exemplo (T-040). Para o 2: esconder de verdade (F-016). Para o 3: abrir o cartão pelo teclado (F-035), setas entre cartões (F-048) e marca de foco no botão do calendário da data.",
    "rodada": "C1-R01",
    "atualizado": "2026-12-18T21:33:02.532Z"
+  },
+  "atacado": {
+   "historico": [
+    {
+     "rodada": "C1-R02",
+     "nota": 1
+    },
+    {
+     "rodada": "C1-R02",
+     "nota": 1
+    }
+   ],
+   "nota": 1,
+   "obs": "F-083",
+   "rodada": "C1-R02",
+   "atualizado": "2026-12-20T04:23:08.324Z"
+  },
+  "empilhador": {
+   "historico": [
+    {
+     "rodada": "C1-R02",
+     "nota": 1
+    },
+    {
+     "rodada": "C1-R02",
+     "nota": 1
+    }
+   ],
+   "nota": 1,
+   "obs": "T-094",
+   "rodada": "C1-R02",
+   "atualizado": "2026-12-20T04:23:08.324Z"
+  },
+  "separacao": {
+   "historico": [
+    {
+     "rodada": "C1-R02",
+     "nota": 1
+    },
+    {
+     "rodada": "C1-R02",
+     "nota": 1
+    }
+   ],
+   "nota": 1,
+   "obs": "F-086",
+   "rodada": "C1-R02",
+   "atualizado": "2026-12-20T04:23:08.324Z"
   }
  },
  "diabo": {

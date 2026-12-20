@@ -1,0 +1,94 @@
+{
+ "nome": "Diabo: Separação, Pendentes da semana — Enter duas vezes em 'Separado' dá baixa também no produto de baixo",
+ "objetivo": "Contra-cenário do F-079 (o cursor cai num botão que grava depois que a linha some). O preparo (js) marca 'Não separou' em 2 produtos da Loja 1 (LASANHA 801224 e PATINHO 7702), só para existirem 2 pendentes; o teste é só teclado: Ctrl+K, abrir 'Pendentes da semana', Enter duas vezes no 'Separado' da LASANHA. Esperado: só a LASANHA tem baixa (M.pendSep com 1 chave) e o PATINHO continua pendente. Registra também para onde vai o cursor depois do Enter que abre os Pendentes.",
+ "tela": "#painel",
+ "relogio": "2026-12-18T22:30:00",
+ "prep": [
+  "amostra",
+  {
+   "js": "dec('801224').ns.push('1'); dec('7702').ns.push('1'); mudou(); desenhar();",
+   "nome": "2 itens não separados na Loja 1 (preparo)"
+  }
+ ],
+ "passos": [
+  {
+   "conferir": {
+    "js": "naoSeparadosTurno().length === 2 && !Object.keys(M.pendSep || {}).length"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separacao"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#separacao'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-separacao .pendS summary"
+    }
+   },
+   "max": 400
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "existe": "#v-separacao button[data-pend$='|sep']"
+   }
+  },
+  {
+   "mostrar": "'cursor depois de abrir os Pendentes: ' + document.activeElement.textContent.trim().slice(0,60)"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "js": "!!document.activeElement.dataset.pend && /\\|sep$/.test(document.activeElement.dataset.pend) && /LASANHA/.test(document.activeElement.closest('tr').textContent)"
+   },
+   "max": 12
+  },
+  {
+   "mostrar": "document.activeElement.closest('tr').textContent.replace(/\\s+/g,' ')"
+  },
+  {
+   "conferir": {
+    "js": "/LASANHA/.test(document.activeElement.closest('tr').textContent)"
+   }
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 80,
+   "espera": {
+    "js": "Object.keys(M.pendSep || {}).length >= 1"
+   }
+  },
+  {
+   "mostrar": "'cursor depois do 1º Enter: ' + document.activeElement.textContent.trim() + ' · linha: ' + ((document.activeElement.closest('tr') || {}).textContent || '').replace(/\\s+/g,' ')"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 80
+  },
+  {
+   "mostrar": "JSON.stringify(M.pendSep || null)"
+  },
+  {
+   "conferir": {
+    "js": "Object.keys(M.pendSep || {}).length === 1 && Object.keys(M.pendSep)[0].indexOf('801224') > 0",
+    "semErros": true
+   },
+   "fotoDepois": "depois-de-dois-enter"
+  }
+ ]
+}

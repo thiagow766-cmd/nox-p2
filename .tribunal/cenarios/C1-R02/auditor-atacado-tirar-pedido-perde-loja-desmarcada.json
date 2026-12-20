@@ -1,0 +1,32 @@
+{
+ "nome": "Auditor: Pedidos de atacado — tirar o pedido depois de desmarcar uma loja apaga o registro da loja desmarcada em 'Pedido que não foi separado'",
+ "objetivo": "Decisão v0.15.0: tudo o que foi pedido e não foi separado fica registrado (loja desmarcada no atacado e pedido tirado do dia), com quem decidiu e a hora. A pessoa desmarca a Loja 3 do ACHOCOLATADO (Espaço na caixinha Separar: 4 cx viram 'Atacado: loja desmarcada'), depois tira o pedido 4518832 inteiro pela janela (Shift+Tab até 'Tirar', Enter). Os 4 cx da Loja 3 continuam não separados, então têm que continuar na lista (como 'pedido tirado' ou 'loja desmarcada'): 13 linhas, 65 cx, no estado e no quadro da Expedição. Só teclado.",
+ "tela": "#atacado",
+ "relogio": "2026-12-18T22:30:00",
+ "prep": ["estado:arquivos/estado-atacado.json", { "js": "window.lerNaoSep = () => [...document.querySelectorAll('#expNs tbody tr')].map(tr => [...tr.cells].map(c => c.textContent.trim()))", "nome": "leitor do quadro 'Pedido que não foi separado' (só lê a tela)" }],
+ "bibliotecas": false,
+ "passos": [
+  { "tecla": "Tab", "espera": { "foco": { "nome": "Pular para a tela" } } },
+  { "tecla": "Enter", "espera": { "foco": { "tela": "atacado" } } },
+  { "tecla": "Tab", "ate": { "foco": { "seletor": "input[data-af='sel'][data-p='4518832'][data-k='0'][data-al='3']" } }, "max": 30 },
+  { "tecla": "Space", "espera": { "js": "S.atac['4518832'].itens[0].fora['3'] === 1" } },
+  { "esperar": 600 },
+  { "mostrar": "JSON.stringify(naoSeparadosTurno().map(x => x.loja + ' ' + x.prod + ' ' + x.q + ' · ' + x.motivo))" },
+  { "conferir": { "js": "naoSeparadosTurno().length === 1 && naoSeparadosTurno()[0].loja === '3' && naoSeparadosTurno()[0].q === '4 cx' && /loja desmarcada/.test(naoSeparadosTurno()[0].motivo)" } },
+  { "tecla": "Shift+Tab", "ate": { "foco": { "nome": "Tirar este pedido do dia" } }, "max": 30 },
+  { "tecla": "Enter", "espera": { "janela": { "contem": "Tirar o pedido 4518832 do dia" } } },
+  { "tecla": "Shift+Tab", "ate": { "foco": { "seletor": "#mbox [data-mb=\"0\"]" } }, "max": 4 },
+  { "tecla": "Enter", "espera": { "semJanela": true, "js": "!S.atac['4518832']" } },
+  { "esperar": 600 },
+  { "mostrar": "naoSeparadosTurno().length + ' linhas: ' + JSON.stringify(naoSeparadosTurno().map(x => x.loja + ' ' + x.prod.slice(0, 12) + ' ' + x.q))" },
+  { "anotar": "Esperado: 13 linhas (65 cx), com a Loja 3 do ACHOCOLATADO (4 cx)." },
+  { "conferir": { "js": "naoSeparadosTurno().some(x => x.loja === '3' && /ACHOCOLATADO/.test(x.prod))" } },
+  { "conferir": { "js": "naoSeparadosTurno().reduce((t, x) => t + parseInt(x.q), 0) === 65" } },
+  { "tecla": "Control+k", "espera": { "foco": { "seletor": "#qkIn" } } },
+  { "digitar": "expedicao" },
+  { "tecla": "Enter", "espera": { "js": "location.hash === '#expedicao'" } },
+  { "esperar": 600 },
+  { "mostrar": "lerNaoSep().length + ' linhas no quadro · ' + JSON.stringify(lerNaoSep().filter(t => t[0] === '3' || /^Loja 3/.test(t[0])))", "fotoDepois": "expedicao" },
+  { "conferir": { "js": "lerNaoSep().length === 13", "semErros": true } }
+ ]
+}

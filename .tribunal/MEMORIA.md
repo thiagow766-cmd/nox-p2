@@ -2,13 +2,18 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 19/12/2026, 14:04 · app v0.29.8 · ciclo 1 · 83 achado(s), 0 decisão(ões), 83 teste(s) salvos
+Atualizada em 20/12/2026, 01:23 · app v0.29.8 · ciclo 1 · 96 achado(s), 0 decisão(ões), 94 teste(s) salvos
 
 ## Onde paramos
 
-- **Rodada aberta:** C1-R02 · Pedidos de atacado + Empilhador + Separação das lojas (começou 18/12/2026, 18:35)
-- **Última fechada:** C1-R01 · Abertura, navegação geral, Painel do dia e Triagem testados só com teclado: 18 testes dos Testadores (10 válidos, 8 com ressalva) e F-001 verificado. Graves: F-036 (crítica, a validar: amarração no Painel troca a tara e muda o peso líquido de lote já pesado), F-032 (data do Turno criava dias falsos; corrigida a parte da digitação), F-014, F-007, F-016, F-023, F-037, F-038. 14 achados de teclado corrigidos na v0.29.8 (branch de trabalho, não publicada), com 14 cenários que falham na v0.29.7 e passam na v0.29.8.
-- **Rodadas do Tribunal no ciclo:** 1 de 10 · próxima: R02 (Pedidos de atacado + Empilhador + Separação das lojas)
+- **Última fechada:** C1-R02 · Pedidos de atacado, Empilhador e Separação testados só com teclado: 23 testes dos Testadores (20 válidos, 3 com ressalva) e 12 correções de teclado na v0.29.9 (branch). Graves abertos: F-061 e F-071 (críticos, dado errado), F-083 (Enter na última linha gruda o número, a validar), F-086, F-087, F-088, F-089, F-093, F-094.
+- **Rodadas do Tribunal no ciclo:** 2 de 10 · próxima: R03 (Pesagem + Memória de cálculo)
+
+## Contestados (julgar de novo) (1)
+
+| ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
+|---|---|---|---|---|---|---|
+| F-095 | média | Empilhador | ideia de teste | T-051 e T-074 passaram mas não provam o ↓ e o Enter no 'Quem desceu' do Chrome de verdade: com a lista de nomes aberta, o ↓ escolhe a sugestão e o Enter numa sugestão marcada não chega ao app | contestado | C1-R02 |
 
 ## Corrigidos aguardando re-teste (12)
 
@@ -27,12 +32,24 @@ Atualizada em 19/12/2026, 14:04 · app v0.29.8 · ciclo 1 · 83 achado(s), 0 dec
 | F-077 | média | Separação das lojas | navegação por teclado | Separação, janela 'Quem fez este item': depois do Enter num nome o cursor some, e o Tab seguinte recomeça no 1º nome da lista | corrigido | C1-R02 |
 | F-078 | média | Separação das lojas | navegação por teclado | Separação: Enter no último campo das janelas '+ Item fora da pré' e '+ Item de peso' não grava nem avisa — é preciso Tab até 'Salvar' ou 'Adicionar' e Enter | corrigido | C1-R02 |
 
-## A validar pelo Juiz (2)
+## A validar pelo Juiz (14)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
+| F-083 | crítica | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Enter na última linha de uma tabela não anda e deixa o cursor no fim do número: o número seguinte gruda no anterior — no atacado 4 caixas viraram 410 e na Pesagem 298 kg viraram 298.312,5 kg, sem aviso | a-validar | C1-R02 |
+| F-084 | alta | Empilhador | acréscimo para ficar mais eficiente | Empilhador: uma letra em 'Quem desceu' escolhe calado o 1º nome da equipe que começa com ela — 'c' vira CASSIO (não CLEVERTON), 'r' RODOLFO, 'e' EMERSON, 'g' GIULIANO — e os pallets contam ponto para a pessoa errada | a-validar | C1-R02 |
+| F-086 | alta | Separação das lojas | navegação por teclado | Separação, Pendentes da semana: Enter duas vezes em 'Separado' dá baixa também no produto de baixo — o cursor cai no 'Separado' da linha seguinte e o 2º Enter marca, sem aviso | a-validar | C1-R02 |
+| F-087 | alta | Triagem | não funciona como deveria | Triagem, Dividir por loja: com 'Dividir todas as caixas' ligado e todas as lojas em 'Fixar cx', a sobra não vai para loja nenhuma, mas o cartão diz 'divididas entre as lojas' — Separação e Pesagem somam 77 e o Empilhador manda descer 79 | a-validar | C1-R02 |
+| F-088 | alta | Pedidos de atacado | não funciona como deveria | Pedidos de atacado: tirar o pedido do dia depois de desmarcar uma loja apaga o registro dessa loja — os 4 cx da Loja 3 somem de 'Pedido que não foi separado', da Expedição e dos Pendentes da semana | a-validar | C1-R02 |
+| F-089 | alta | Pedidos de atacado | não funciona como deveria | Pedidos de atacado: importar de novo um pedido que foi tirado do dia traz o pedido de volta, mas as linhas continuam como 'pedido tirado do dia' na Expedição — vão para Pendentes da semana e relatórios como não separadas, sendo separadas | a-validar | C1-R02 |
+| F-093 | alta | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Conserto do F-055 só pega janela com botão vermelho: 'Restaurar a cópia', 'Restaurar backup', 'Abrir o turno' e 'Trocar pelo pedido de exemplo' trocam o dia inteiro e continuam abrindo no botão que troca — Enter duas vezes restaura uma cópia antiga | a-validar | C1-R02 |
+| F-094 | alta | Separação das lojas | não funciona como deveria | Separação: '+ Item de peso' de um produto que a loja já tem no pedido se junta à linha do pedido e fica sem 'Tirar' — 12 kg lançados por engano na Loja 31 só saem com 'Não separou', que tira também os 60 kg do pedido | a-validar | C1-R02 |
 | F-082 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Conferir no Chrome de verdade (aba comum e app instalado): o Tab no último campo da página volta para o item anterior? No robô, desde a v0.29.8, a Triagem com a aba vazia fica num ciclo (#busca ↔ 'Copiar códigos') e o Tab nunca sai da página | a-validar | C1-R02 |
+| F-085 | média | Separação das lojas | ideia de teste | Testar 'Pendentes da semana' só com teclado: Enter duas vezes em 'Separado' pode dar baixa também no produto da linha de baixo — nenhum teste da rodada passou por esses botões | a-validar | C1-R02 |
+| F-092 | média | Pedidos de atacado | ideia de teste | Testar em dois dias: produto de atacado com Cód. interno igual ao de um produto do Bluesoft, com a amarração preenchida na Triagem, grava Un/cx 1 na Memória e na Paletização — no dia seguinte o mesmo código vindo na pré pode sair com 1 unidade por caixa | a-validar | C1-R02 |
 | F-081 | baixa | Painel do dia | navegação por teclado | Painel do dia: depois do Enter em 'Mostrar todas as 45 pendentes' o cursor fica no botão (agora 'Mostrar só 8'), mas o botão desce para o fim da lista e a tela não rola: quem usa o teclado não vê onde está o cursor | a-validar | C1-R02 |
+| F-090 | baixa | Separação das lojas | não funciona como deveria | Separação: o THIAGO (conferente automático) não sai de 'Separaram o peso' quando está sozinho — Enter no nome não faz nada e a Expedição continua com 'THIAGO 4' em Pesos | a-validar | C1-R02 |
+| F-091 | baixa | Empilhador | não funciona como deveria | Empilhador: o 'Subtotal Unitário' da coluna Pedido soma unidades com caixas do atacado (40.638 un + 65 cx = '40.703'), na tela e na folha do Empilhador | a-validar | C1-R02 |
 
 ## Abertos (50)
 
@@ -171,11 +188,11 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-040 | Triagem | Triagem: o botão escondido 'Usar pedido de exemplo' (F-016) não pode estar no caminho do Tab — de 'Importar PDFs' o Tab vai para 'Novo dia', e Enter duas vezes não troca o dia pelo exemplo | falhou | - | C1-R02 | .tribunal/cenarios/C1-R01/claude-triagem-exemplo-escondido-no-tab.json |
 | T-041 | Painel do dia | Auditor: Painel do dia — preencher a amarração de outro fornecedor troca a tara do produto de hoje e muda o líquido do lote já pesado | falhou | válido | C1-R02 | .tribunal/cenarios/C1-R01/auditor-painel-amarracao-troca-tara.json |
 | T-042 | Triagem | Auditor: Triagem — mudar só as Camadas (ou só as Cx por camada) de um produto que já tem amarração não vale | falhou | válido | C1-R02 | .tribunal/cenarios/C1-R01/auditor-triagem-amarracao-meia.json |
-| T-043 | Triagem | Auditor: Triagem — Novo dia, voltar o turno pelo Histórico de dias e fazer o Novo dia de novo conta a pesagem do mesmo dia duas vezes na média de caixa | falhou | válido com ressalva | C1-R02 | .tribunal/cenarios/C1-R01/auditor-triagem-novodia-medias-duas-vezes.json |
+| T-043 | Triagem | Auditor: Triagem — Novo dia, voltar o turno pelo Histórico de dias e fazer o Novo dia de novo conta a pesagem do mesmo dia duas vezes na média de caixa | falhou | - | C1-R02 | .tribunal/cenarios/C1-R01/auditor-triagem-novodia-medias-duas-vezes.json |
 | T-044 | Painel do dia | Auditor: Painel do dia e checklist do Novo dia — loja só com peso nunca conta e o peso com o THIAGO marcado (padrão) aparece como pendente | falhou | válido | C1-R02 | .tribunal/cenarios/C1-R01/auditor-painel-passo4-loja-so-peso.json |
 | T-045 | Triagem | Auditor: Triagem — 'Caixas que desceram' digitado com ponto de milhar (1.130) vira 1 caixa; Peso da camada e kg médio com vírgula calculam certo | falhou | válido | C1-R02 | .tribunal/cenarios/C1-R01/auditor-triagem-caixas-milhar.json |
 | T-046 | App inteiro (menu, barra de cima, busca, login, tema) | Auditor: Busca rápida — produto de hoje que está em 'Nunca separar' aparece na busca, mas o Enter abre a Triagem com 'Nada nesta aba' | falhou | válido | C1-R02 | .tribunal/cenarios/C1-R01/auditor-busca-nunca-separar.json |
-| T-047 | Painel do dia | Auditor: Painel do dia — Resumo por grupo: a coluna Kg do Peso soma pacotes como se fossem kg quando o produto vem em pacote | falhou | válido com ressalva | C1-R02 | .tribunal/cenarios/C1-R01/auditor-painel-resumo-kg-pacote.json |
+| T-047 | Painel do dia | Auditor: Painel do dia — Resumo por grupo: a coluna Kg do Peso soma pacotes como se fossem kg quando o produto vem em pacote | falhou | - | C1-R02 | .tribunal/cenarios/C1-R01/auditor-painel-resumo-kg-pacote.json |
 | T-048 | Painel do dia | Diabo: Painel do dia, Amarração — F5 logo depois de sair do campo com Tab perde os números (contra o 'F5 mantém o que já saiu do campo') | falhou | válido | C1-R02 | .tribunal/cenarios/C1-R01/diabo-painel-f5-logo-depois.json |
 | T-049 | Empilhador | Empilhador: turno completo só com teclado — quem desceu e Conferido nos 13 produtos, menu, Painel do dia e pontos | passou | válido | C1-R02 | .tribunal/cenarios/C1-R02/empilhador-turno-completo.json |
 | T-050 | Empilhador | Empilhador: erros comuns em 'Quem desceu' — nome errado, fora da equipe, espaço no lugar da vírgula, repetido, vírgulas, Enter duas vezes, nome cortado | falhou | - | C1-R02 | .tribunal/cenarios/C1-R02/empilhador-nomes-errados.json |
@@ -212,14 +229,28 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-081 | Separação das lojas | Separação das lojas: a janela 'Tirar <item> da loja' (item fora da pré) abre no Cancelar (F-055) — dois Enter não tiram o item | passou | - | C1-R02 | .tribunal/cenarios/C1-R02-correcoes/separacao-tirar-item-fora-comeca-no-cancelar.json |
 | T-082 | Separação das lojas | Separação das lojas: a janela 'Tirar a NF' abre no Cancelar (F-055) — dois Enter não apagam a NF anotada | passou | - | C1-R02 | .tribunal/cenarios/C1-R02-correcoes/separacao-tirar-nf-comeca-no-cancelar.json |
 | T-083 | Triagem | Triagem: a janela 'Nunca separar' abre no Cancelar (F-055) — dois Enter não mandam o produto para a lista fixa | passou | - | C1-R02 | .tribunal/cenarios/C1-R02-correcoes/triagem-nunca-separar-comeca-no-cancelar.json |
+| T-084 | Separação das lojas | Diabo: Separação, Pendentes da semana — Enter duas vezes em 'Separado' dá baixa também no produto de baixo | falhou | - | C1-R02 | .tribunal/cenarios/C1-R02/diabo-pendentes-enter-duas-vezes.json |
+| T-085 | Separação das lojas | Diabo: Separação, 'Tirar loja' (loja adicionada) — Enter a mais depois de tirar não muda outra loja | passou | - | C1-R02 | .tribunal/cenarios/C1-R02/diabo-tirar-loja-enter-duas-vezes.json |
+| T-086 | Triagem | Auditor: Triagem — 'Dividir por loja' só com teclado: a soma das caixas das lojas fecha com as Caixas que desceram (Dividir todas, + / Limpar e todas as lojas fixas) | falhou | - | C1-R02 | .tribunal/cenarios/C1-R02/auditor-triagem-dividir-por-loja-soma.json |
+| T-087 | Pedidos de atacado | Auditor: Pedidos de atacado — tirar o pedido depois de desmarcar uma loja apaga o registro da loja desmarcada em 'Pedido que não foi separado' | falhou | - | C1-R02 | .tribunal/cenarios/C1-R02/auditor-atacado-tirar-pedido-perde-loja-desmarcada.json |
+| T-088 | Pedidos de atacado | Auditor: Pedidos de atacado — importar de novo um pedido que foi tirado do dia deixa as 8 linhas como 'pedido tirado do dia' na Expedição | falhou | - | C1-R02 | .tribunal/cenarios/C1-R02/auditor-atacado-reimportar-depois-de-tirar.json |
+| T-089 | Separação das lojas | Auditor: Separação — o THIAGO (conferente automático) não sai de 'Separaram o peso' quando está sozinho: Enter no nome não tira | falhou | - | C1-R02 | .tribunal/cenarios/C1-R02/auditor-separacao-tirar-thiago-do-peso.json |
+| T-090 | Empilhador | Auditor: Empilhador — a coluna Pedido do 'Subtotal Unitário' soma unidades com as caixas do atacado | falhou | - | C1-R02 | .tribunal/cenarios/C1-R02/auditor-empilhador-subtotal-mistura-unidades.json |
+| T-091 | Banco de tara e paletização | Diabo: Cadastros, cópias do navegador — Enter duas vezes em 'Restaurar' troca o dia por uma cópia antiga (F-055 não cobre botão azul) | falhou | - | C1-R02 | .tribunal/cenarios/C1-R02/diabo-restaurar-copia-enter-duas-vezes.json |
+| T-092 | Separação das lojas | Diabo: Separação, '+ Item de peso' de produto que a loja já tem no pedido — linha juntada sem 'Tirar' | falhou | - | C1-R02 | .tribunal/cenarios/C1-R02/diabo-item-de-peso-produto-ja-na-loja.json |
+| T-093 | Separação das lojas | Diabo: Separação com 'Todas' — tirar o item de peso da Loja 8 leva cursor e tela ao topo (F-079); voltar custa 200 Tab | falhou | - | C1-R02 | .tribunal/cenarios/C1-R02/diabo-tirar-peso-com-todas-as-lojas.json |
+| T-094 | Empilhador | Diabo: Empilhador, ressuprimento — depois de tirar a linha, 'kel' + Tab no 'Quem desceu' marcado troca quem começou | falhou | - | C1-R02 | .tribunal/cenarios/C1-R02/diabo-ressuprimento-depois-de-tirar.json |
 
 ## Teclado por tela (nota 0 a 5)
 
 | Tela | Nota | Observação | Rodada |
 |---|---|---|---|
+| Pedidos de atacado | 1 | F-083 | C1-R02 |
+| Empilhador | 1 | T-094 | C1-R02 |
 | App inteiro (menu, barra de cima, busca, login, tema) | 2 | v0.29.8: 'Pular para a tela' no 1º Tab, a busca leva à tela e devolve o cursor, janelas seguram o Tab e devolvem o cursor, Importar PDFs no Tab, menu só ícones abre com o teclado. Para o 3: escolher a tela no menu deixa o cursor no link (~30 Tabs até o 1º item da tela) e botões escondidos aparecem no Tab (F-016). Para o 4: Esc desfaz o campo (F-005). Para o 5: Copiar cód. pelo teclado (F-024) e lista de atalhos (Ctrl+/). | C1-R01 |
 | Painel do dia | 2 | v0.29.8: Enter no título da Amarração e em 'Mostrar todas' deixa o cursor no lugar (F-011); o Tab não se perde quando a linha completa sai da lista (F-006). Setas, Enter, Tab e marca de foco funcionam (tabelas 8/9). Para o 3: pelo menu o 1º campo (Cx/camada) fica a 39 Tabs (10 pelo 'Pular para a tela'). Para o 4: Esc desfaz (F-005) e o F5 não perde o número ainda no campo (F-013). | C1-R01 |
 | Pesagem | 1 | Provisória (preparação, régua de references/teclado.md): ↓ ou Enter logo depois de digitar o Peso bruto podem gravar caixas erradas (F-001, a validar). Setas, Tab e marca de foco funcionam; o 1º campo fica a ~35 Tabs (F-003); Esc não desfaz (F-005). | - |
+| Separação das lojas | 1 | F-086 | C1-R02 |
 | Triagem | 1 | v0.29.8: cursor fica no lugar depois do Enter (F-029), Enter repetido não desclassifica (F-034), Novo dia começa no Cancelar (F-028), Importar PDFs no Tab (F-015), data só vale com Enter (F-032), 1 Tab do 'Pular para a tela' até o Turno. Fica em 1 por causa do F-016: 'Usar pedido de exemplo' (escondido desde a v0.25.0) está no caminho do Tab e Enter duas vezes troca o dia pelo exemplo (T-040). Para o 2: esconder de verdade (F-016). Para o 3: abrir o cartão pelo teclado (F-035), setas entre cartões (F-048) e marca de foco no botão do calendário da data. | C1-R01 |
 
 ## Rodadas
@@ -227,12 +258,12 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | Rodada | Tipo | Foco | Testes (válidos / refeitos) | Achados | Fechada | Relatório |
 |---|---|---|---|---|---|---|
 | C1-R01 | tribunal | Abertura e navegação geral + Painel do dia + Triagem | 33 (18 / 0) | F-003, F-004, F-005, F-006, F-007, F-008, F-009, F-010, F-011, F-012, F-013, F-014, F-015, F-016, F-017, F-018, F-019, F-020, F-021, F-022, F-023, F-024, F-025, F-026, F-027, F-028, F-029, F-030, F-031, F-032, F-033, F-034, F-035, F-036, F-037, F-038, F-039, F-040, F-041, F-042, F-043, F-044, F-045, F-046, F-047, F-048, F-049, F-050, F-051, F-052, F-053, F-054, F-055, S-001 | 18/12/2026, 18:34 | [C1-R01](rodadas/C1-R01.md) |
-| C1-R02 | tribunal | Pedidos de atacado + Empilhador + Separação das lojas | - |  | aberta | - |
+| C1-R02 | tribunal | Pedidos de atacado + Empilhador + Separação das lojas | 23 (23 / 0) | F-056, F-057, F-058, F-059, F-060, F-061, F-062, F-063, F-064, F-065, F-066, F-067, F-068, F-069, F-070, F-071, F-072, F-073, F-074, F-075, F-076, F-077, F-078, F-079, F-080, F-081, F-082, F-083, F-084, F-085, F-086, F-087, F-088, F-089, F-090, F-091, F-092, F-093, F-094, F-095 | 20/12/2026, 01:23 | [C1-R02](rodadas/C1-R02.md) |
 
 ## Plano do ciclo 1
 
 - ✅ R01: Abertura e navegação geral + Painel do dia + Triagem
-- ⏳ R02: Pedidos de atacado + Empilhador + Separação das lojas
+- ✅ R02: Pedidos de atacado + Empilhador + Separação das lojas
 - ⬜ R03: Pesagem + Memória de cálculo
 - ⬜ R04: Pallets 3D + Folhas e PDFs
 - ⬜ R05: Expedição (grade) + Painel da expedição + Modo TV

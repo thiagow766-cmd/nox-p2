@@ -1,0 +1,144 @@
+{
+ "nome": "Diabo: Separação com 'Todas' as lojas — tirar o item de peso da 6ª loja leva o cursor e a tela para o topo (F-079) e o caminho de volta custa dezenas de Tab",
+ "objetivo": "Pior cenário do conserto do F-079: depois de tirar o item de peso o cursor vai para '+ Item de peso', no alto da tela. Com o filtro em 'Todas' (é como a tela fica depois de um F5, F-080), quem tirou o item da Loja 8, a 6ª de 12, é levado para o topo. Só teclado: Ctrl+K, '+ Item de peso' na Loja 8 (PATINHO 7702, 12 kg, Enter grava), filtro 'Todas' pelas setas, Tab até o 'Tirar' do item e Enter. Mede a rolagem e quantos Tab custa voltar ao 'escolher ▾' da Loja 8. Esperado do Diabo: a pessoa não perde o lugar (o cursor fica na loja de onde tirou).",
+ "tela": "#painel",
+ "relogio": "2026-12-18T22:30:00",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separacao"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#separacao'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pesoAdd"
+    }
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Adicionar item de peso"
+    },
+    "foco": {
+     "seletor": "#ipL"
+    }
+   }
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#ipP"
+    }
+   }
+  },
+  {
+   "digitar": "7702"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ipK"
+    }
+   },
+   "max": 3
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true,
+    "js": "S.recs.some(r => r.manual && r.dest === '8')"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#sepLoja"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "ArrowUp",
+   "ate": {
+    "valor": {
+     "seletor": "#sepLoja",
+     "igual": "*"
+    }
+   },
+   "max": 20
+  },
+  {
+   "mostrar": "'botões Tirar de peso na tela: ' + document.querySelectorAll('#v-separacao button[data-mtira]').length + ' · ' + [...document.querySelectorAll('#v-separacao button[data-mtira]')].map(b=>b.dataset.mtira).join() + ' · lojas: ' + [...document.querySelectorAll('#v-separacao h2')].map(h=>h.textContent.split('·')[0].trim()).join(',')"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-separacao button[data-mtira]"
+    }
+   },
+   "max": 700
+  },
+  {
+   "mostrar": "'rolagem antes: ' + Math.round(scrollY) + ' px de ' + document.documentElement.scrollHeight"
+  },
+  {
+   "js": "window._y0 = scrollY",
+   "nome": "guarda a rolagem (registro)"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 100,
+   "espera": {
+    "js": "!S.recs.some(r => r.manual)"
+   }
+  },
+  {
+   "mostrar": "'cursor: ' + document.activeElement.textContent.trim() + ' · rolagem depois: ' + Math.round(scrollY) + ' px (antes ' + Math.round(window._y0) + ')'",
+   "conferir": {
+    "js": "Math.abs(scrollY - window._y0) < 900"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-sab='8|u']"
+    }
+   },
+   "max": 900
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}
