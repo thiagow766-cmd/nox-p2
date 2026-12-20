@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 20/12/2026, 01:23 · app v0.29.8 · ciclo 1 · 96 achado(s), 0 decisão(ões), 94 teste(s) salvos
+Atualizada em 20/12/2026, 02:06 · app v0.29.8 · ciclo 1 · 96 achado(s), 3 decisão(ões), 94 teste(s) salvos
 
 ## Onde paramos
 
@@ -141,6 +141,14 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | ID | Gravidade | Área | Status | Rodada |
 |---|---|---|---|---|
 | S-001 | alta | geral | aberto | C1-R01 |
+
+## Decisões
+
+| ID | Data | Decisão | Por | Motivo | Ref. |
+|---|---|---|---|---|---|
+| D-001 | 20/12/2026 | O dono escolheu manter separado (F-061): o item do atacado não junta com o produto da pré nem muda o Un/cx dele; avisar quando o código já existe no dia. | usuario |  |  |
+| D-002 | 20/12/2026 | O dono aprovou (escolha pendente desde a R01, como o F-060 no Empilhador). Rolar até o título da loja e avisar a loja nova. | usuario |  |  |
+| D-003 | 20/12/2026 | O dono escolheu PageDown (F-076). Cursor no 'escolher ▾' da loja, título à vista; fora do filtro Loja e do campo de observação. | usuario |  |  |
 
 ## Testes salvos (último resultado)
 

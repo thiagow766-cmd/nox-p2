@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-20T04:23:08.324Z",
+ "atualizado": "2026-12-20T05:06:11.852Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.8",
@@ -4458,7 +4458,41 @@
    "sugestao": "Se o ↓ for comido pela lista, avaliar autocomplete próprio (o app já completa 'wel' → WELLINGTON ao sair do campo) e tirar o list= do campo, ou documentar Tab como o jeito de seguir."
   }
  ],
- "decisoes": [],
+ "decisoes": [
+  {
+   "id": "D-001",
+   "data": "2026-12-20T05:06:11.737Z",
+   "criado": "2026-12-20T05:06:11.737Z",
+   "atualizado": "2026-12-20T05:06:11.737Z",
+   "texto": "O dono escolheu manter separado (F-061): o item do atacado não junta com o produto da pré nem muda o Un/cx dele; avisar quando o código já existe no dia.",
+   "por": "usuario",
+   "motivo": "",
+   "ref": [],
+   "rodada": null
+  },
+  {
+   "id": "D-002",
+   "data": "2026-12-20T05:06:11.801Z",
+   "criado": "2026-12-20T05:06:11.801Z",
+   "atualizado": "2026-12-20T05:06:11.801Z",
+   "texto": "O dono aprovou (escolha pendente desde a R01, como o F-060 no Empilhador). Rolar até o título da loja e avisar a loja nova.",
+   "por": "usuario",
+   "motivo": "",
+   "ref": [],
+   "rodada": null
+  },
+  {
+   "id": "D-003",
+   "data": "2026-12-20T05:06:11.852Z",
+   "criado": "2026-12-20T05:06:11.852Z",
+   "atualizado": "2026-12-20T05:06:11.852Z",
+   "texto": "O dono escolheu PageDown (F-076). Cursor no 'escolher ▾' da loja, título à vista; fora do filtro Loja e do campo de observação.",
+   "por": "usuario",
+   "motivo": "",
+   "ref": [],
+   "rodada": null
+  }
+ ],
  "testes": [
   {
    "id": "T-001",
