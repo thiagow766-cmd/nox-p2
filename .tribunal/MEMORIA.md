@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 20/12/2026, 02:43 · app v0.29.8 · ciclo 1 · 96 achado(s), 12 decisão(ões), 94 teste(s) salvos
+Atualizada em 20/12/2026, 03:00 · app v0.29.8 · ciclo 1 · 96 achado(s), 22 decisão(ões), 94 teste(s) salvos
 
 ## Onde paramos
 
@@ -158,6 +158,16 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | D-010 | 20/12/2026 | O dono pediu: Cód. interno cabe no campo; subtotal do Empilhador não mistura unidades com caixas; THIAGO sai do peso com Enter; F5 mantém a loja do filtro. | usuario |  |  |
 | D-011 | 20/12/2026 | O dono: quando alguém tentar mexer num dia fechado, aparece o aviso de que o dia já foi fechado e pede a senha do administrador. Vale também para reabrir e fechar de novo (F-038). | usuario |  |  |
 | D-012 | 20/12/2026 | O dono pediu resolver. | usuario |  |  |
+| D-013 | 20/12/2026 | O dono aprovou: não junta com a linha do pedido da loja. | usuario |  |  |
+| D-014 | 20/12/2026 | O dono pediu: aviso de erro e não sair do campo até a quantidade certa. Para não prender o teclado (WCAG 2.1.2), o Esc volta o número de antes. | usuario |  |  |
+| D-015 | 20/12/2026 | O dono aprovou: 1.130 vale mil cento e trinta. | usuario |  |  |
+| D-016 | 20/12/2026 | O dono: o item fora da pré tem código próprio (não o nº de pedido) e aparece na mesma folha de separação da loja, sem somar com o produto da pré. | usuario |  |  |
+| D-017 | 20/12/2026 | O dono aprovou. | usuario |  |  |
+| D-018 | 20/12/2026 | O dono: a loja fica na folha por causa da observação; o app avisa ao tentar tirar. | usuario |  |  |
+| D-019 | 20/12/2026 | O dono aprovou. | usuario |  |  |
+| D-020 | 20/12/2026 | O dono aprovou. | usuario |  |  |
+| D-021 | 20/12/2026 | O dono aprovou: ex. ADRIANO 3 · WELLINGTON 2. | usuario |  |  |
+| D-022 | 20/12/2026 | O dono: o painel é para mostrar o peso que foi pedido e o peso que foi mandado para as lojas. | usuario |  |  |
 
 ## Testes salvos (último resultado)
 
