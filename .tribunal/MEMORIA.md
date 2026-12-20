@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 20/12/2026, 02:06 · app v0.29.8 · ciclo 1 · 96 achado(s), 3 decisão(ões), 94 teste(s) salvos
+Atualizada em 20/12/2026, 02:43 · app v0.29.8 · ciclo 1 · 96 achado(s), 12 decisão(ões), 94 teste(s) salvos
 
 ## Onde paramos
 
@@ -149,6 +149,15 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | D-001 | 20/12/2026 | O dono escolheu manter separado (F-061): o item do atacado não junta com o produto da pré nem muda o Un/cx dele; avisar quando o código já existe no dia. | usuario |  |  |
 | D-002 | 20/12/2026 | O dono aprovou (escolha pendente desde a R01, como o F-060 no Empilhador). Rolar até o título da loja e avisar a loja nova. | usuario |  |  |
 | D-003 | 20/12/2026 | O dono escolheu PageDown (F-076). Cursor no 'escolher ▾' da loja, título à vista; fora do filtro Loja e do campo de observação. | usuario |  |  |
+| D-004 | 20/12/2026 | O dono pediu corrigir: a sobra não pode ficar sem loja. | usuario |  |  |
+| D-005 | 20/12/2026 | O dono pediu corrigir. | usuario |  |  |
+| D-006 | 20/12/2026 | O dono pediu aviso para '12 cx', '1o', '-3' e '7,5', em vez de gravar 0 calado. | usuario |  |  |
+| D-007 | 20/12/2026 | O dono escolheu não mexer: meia caixa no Adicionar loja (F-063), '5p' no ressuprimento (F-059) e F5 logo depois de digitar (F-013, F-014). | usuario |  |  |
+| D-008 | 20/12/2026 | O dono pediu: o nome vai para a pessoa da equipe mais parecida e o app avisa. | usuario |  |  |
+| D-009 | 20/12/2026 | O dono aprovou a proposta do Inovador. | usuario |  |  |
+| D-010 | 20/12/2026 | O dono pediu: Cód. interno cabe no campo; subtotal do Empilhador não mistura unidades com caixas; THIAGO sai do peso com Enter; F5 mantém a loja do filtro. | usuario |  |  |
+| D-011 | 20/12/2026 | O dono: quando alguém tentar mexer num dia fechado, aparece o aviso de que o dia já foi fechado e pede a senha do administrador. Vale também para reabrir e fechar de novo (F-038). | usuario |  |  |
+| D-012 | 20/12/2026 | O dono pediu resolver. | usuario |  |  |
 
 ## Testes salvos (último resultado)
 
