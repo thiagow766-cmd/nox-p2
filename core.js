@@ -12,6 +12,8 @@ const s_ = v => String(v == null ? '' : v);
 const n_ = v => { const x = Number(String(v == null ? '' : v).replace(',', '.')); return isNaN(x) ? 0 : x; };
 const vaz = v => v === '' || v === null || v === undefined;
 const numV = v => { if (vaz(v)) return ''; const x = Number(String(v).replace(',', '.')); return isNaN(x) ? '' : x; };
+/** Quantidade digitada (caixas, unidades): '1.130' é mil cento e trinta, como a tela escreve (F-041, 20/12). Só para texto de campo de contagem; peso continua com numV. */
+const numQ = v => { if (typeof v === 'string' && /^\s*-?\d{1,3}(\.\d{3})+(,\d*)?\s*$/.test(v)) v = v.replace(/\./g, ''); return numV(v); };
 /** Campo que funciona como calculadora: "24,9+101,1", "3*25", "=(10+5)/2". Número com vírgula = jeito brasileiro (1.068,5).
     Sem conta, igual a numV. Sem eval: só números, + − * / x e parênteses. Conta inválida → ''. */
 function contaV(v) {
@@ -283,6 +285,8 @@ function calc(i) {
 }
 function palTxt(c, lay, alt) { if (c.P == null) return ''; return (c.n ? c.n + (c.n === 1 ? ' pallet de ' : ' pallets de ') + c.P + ' cx' : '') + (c.rest ? (c.n ? ' + ' : '') + '1 com ' + c.rest + ' cx' : '') + (lay ? ' (' + lay + ' × ' + alt + ')' : ''); }
 function palCurto(c) { if (c.P == null) return null; if (!c.cx) return '0'; return (c.n ? c.n + (c.n === 1 ? ' pallet' : ' pallets') : '') + (c.rest ? (c.n ? ' + ' : '') + '1 pallet incompleto' : ''); }
+/** Soma do pedido por unidade (F-091, 20/12): '40.638 un + 65 cx', nunca unidades e caixas juntas. */
+function somaPedido(L) { const o = {}; L.forEach(i => { const u = unid(i); o[u] = (o[u] || 0) + n_(i.total); }); return Object.keys(o).map(u => nf(o[u]) + ' ' + u).join(' + '); }
 function unid(i) { return i.tipo === 'peso' ? (pos(i.kg) ? 'pct' : 'kg') : (i.d && i.d.atac ? 'cx' : i.d && i.d.pf ? 'kg' : 'un'); }
 function pesoFixo(i) { return i.tipo === 'unidade' && pos(i.kgcx); }
 function faltaCadastro(i) {

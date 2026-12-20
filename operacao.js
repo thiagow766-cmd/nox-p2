@@ -40,7 +40,7 @@ TELAS.empilhador = function () {
       if (!g[1].length) return; let sP = 0, sC = 0;
       h += '<h2>' + g[0] + '</h2><div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th class="n">Pedido</th><th class="n">Caixas a descer</th><th>Pallets (amarração)</th><th>Quem desceu</th><th>Conferido</th></tr></thead><tbody>' +
         g[1].map(i => { sP += i.total; sC += i.calc.cx || 0; return '<tr' + (S.emp[i.cod] ? '' : '') + '><td>' + esc(i.cod) + '</td><td class="w">' + esc(i.prod) + '</td><td class="n">' + nf(i.total) + ' ' + unid(i) + '</td><td class="n"><b class="big">' + (i.calc.cx == null ? '—' : nf(i.calc.cx)) + '</b></td><td class="palAm">' + esc(i.calc.cx == null ? (i.tipo === 'peso' ? 'falta caixas que desceram ou kg/cx' : 'falta Un/cx') : palTxt(i.calc, i.lay, i.alt) || 'falta amarração') + '</td>' + desceuTd(i.cod) + '<td><input type="checkbox" data-emp="' + esc(i.cod) + '"' + (S.emp[i.cod] ? ' checked' : '') + ' aria-label="Conferido"></td></tr>'; }).join('') +
-        '<tr class="tot"><td>Subtotal ' + g[0] + '</td><td></td><td class="n">' + nf(sP) + '</td><td class="n">' + nf(sC) + '</td><td></td><td></td><td></td></tr></tbody></table></div>';
+        '<tr class="tot"><td>Subtotal ' + g[0] + '</td><td></td><td class="n">' + somaPedido(g[1]) + '</td><td class="n">' + nf(sC) + '</td><td></td><td></td><td></td></tr></tbody></table></div>';
       tP += sP; tC += sC;
     });
     h += '<p><b>Total geral: ' + nf(tC) + ' caixas</b></p>';
@@ -51,7 +51,7 @@ $('v-empilhador').addEventListener('click', e => { if (e.target.closest('#empCp'
 $('v-empilhador').addEventListener('change', e => { const c = e.target.dataset.emp; if (!c) return; if (e.target.checked) S.emp[c] = 1; else delete S.emp[c]; mudou(); desenhar(); });
 
 /* ---------- Separação das lojas ---------- */
-let sepLoja = '*', sepAberto = {};   // seletores de equipe abertos (loja|tipo); fechados por padrão
+let sepLoja = (() => { try { return sessionStorage.getItem('noxp2-sepLoja') || '*'; } catch (e) { return '*'; } })(), sepAberto = {};   // F-080 (20/12): o F5 mantém a loja escolhida   // seletores de equipe abertos (loja|tipo); fechados por padrão
 function dadosSeparacao() {
   const porLoja = {}, fora = {};
   itens(true).forEach(i => {
@@ -76,6 +76,7 @@ function dadosSeparacao() {
 const nomesSep = txt => s_(txt).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[,+;\/]/).map(x => x.replace(/[^A-Z ]/g, '').replace(/\s+/g, ' ').trim()).filter(Boolean).filter((x, k, a) => a.indexOf(x) === k);
 /** Equipe que separou a loja. Peso sem ninguém marcado = o conferente automático de PESOS (ex.: THIAGO). */
 function equipeSep(l, tipo, semPadrao) {
+  if (tipo === 'p' && (S.colabP || {})[l] === '—') return [];   // F-090 (20/12): o padrão (ex.: THIAGO) foi tirado de propósito
   const L = nomesSep(tipo === 'p' ? (S.colabP || {})[l] : (S.colab || {})[l]);
   if (!L.length && tipo === 'p' && !semPadrao && typeof expM === 'function') { const a = s_(expM().confAuto).trim().toUpperCase(); if (a) return [a]; }
   return L;
@@ -98,6 +99,8 @@ function textoSep(l, lista, tipo) {
 function tituloLoja(g) { return g.U.length + ' produto(s) · ' + nf(g.totCx) + ' cx' + (g.P.length ? ' · + ' + g.P.length + ' de peso' + (g.totP ? ' (' + nf(g.totP) + ' cx)' : '') : '') + (g.A.length ? ' · + ' + g.A.length + ' do atacado (' + nf(g.totAt) + ' cx)' : '') + (g.F && g.F.length ? ' · + ' + g.F.length + ' fora da pré' : ''); }
 TELAS.separacao = function () {
   const D = dadosSeparacao();
+  if (sepLoja !== '*' && !D.some(g => g.loja === sepLoja)) sepLoja = '*';
+  try { sessionStorage.setItem('noxp2-sepLoja', sepLoja); } catch (e) {}
   let h = topo('Separação das lojas', 'Anote quem separou cada loja. Se um item não foi separado, toque em “Não separou”: ele sai da loja (Empilhador, Pesagem e folhas acompanham) e dá para voltar.',
     '<label class="f">Loja<select class="in" id="sepLoja"><option value="*">Todas</option>' + D.map(g => '<option value="' + esc(g.loja) + '"' + (sepLoja === g.loja ? ' selected' : '') + '>Loja ' + esc(g.loja) + '</option>').join('') + '</select></label>' +
     '<label class="f">&nbsp;<button class="bt" id="lojaAdd" title="Loja sem itens no pedido do dia, mas com frigorífico, transferência ou algo para puxar: aparece aqui e sai na folha de separação">+ Adicionar loja</button></label>' +
@@ -242,7 +245,7 @@ function editarFora(id) {
     '<label class="f">Unidades<input class="in" id="fUn" inputmode="numeric" style="width:100px" value="' + esc(a.un) + '"></label></div>' +
     '<p class="hint" id="fMsg">Basta saber as caixas ou as unidades; com as unidades por caixa o app calcula a outra.</p>',
     [['Salvar', 'pri', () => {
-      const v = k => $(k).value.trim(), loja = String(Number(v('fLj')) || ''), achado = acharProduto(v('fPr')), prod = achado ? achado.prod : normE(v('fPr')), cx = numV(v('fCx')), un = numV(v('fUn')), uc = numV(v('fUc'));
+      const v = k => $(k).value.trim(), loja = String(Number(v('fLj')) || ''), achado = acharProduto(v('fPr')), prod = achado ? achado.prod : normE(v('fPr')), cx = numQ(v('fCx')), un = numQ(v('fUn')), uc = numV(v('fUc'));
       if (!loja || loja === '0') { aviso('Informe a loja.', 'bad'); return false; }
       if (!prod) { aviso('Informe o produto.', 'bad'); return false; }
       if (!(cx > 0) && !(un > 0)) { aviso('Informe as caixas ou as unidades.', 'bad'); return false; }
@@ -250,7 +253,7 @@ function editarFora(id) {
       S.fora = (S.fora || []).filter(x => x !== a0).concat(o); sepLoja = loja; mudou(); desenhar(); aviso(prod + ' entrou na loja ' + loja + ' como item fora da pré.'); }], ['Cancelar', '', null]]);   // a tela vai para a loja do item, como no item de peso (F-076, 19/12)
   const prenche = () => { const p = acharProduto($('fPr').value); $('fMsg').textContent = p ? 'Produto conhecido: ' + p.prod + (p.cod ? ' · cód. ' + p.cod : '') + (p.uncx ? ' · ' + p.uncx + ' un/cx' : '') : ($('fPr').value.trim() ? 'Produto novo (não está no cadastro): entra com o nome digitado.' : 'Basta saber as caixas ou as unidades; com as unidades por caixa o app calcula a outra.');
     if (p) { if (!$('fCd').value) $('fCd').value = p.cod; if (!$('fUc').value && p.uncx) $('fUc').value = p.uncx; } };
-  const conta = de => { const uc = numV($('fUc').value), cx = numV($('fCx').value), un = numV($('fUn').value); if (!(uc > 0)) return; if (de === 'cx' && cx > 0) $('fUn').value = cx * uc; if (de === 'un' && un > 0 && Number.isInteger(un / uc)) $('fCx').value = un / uc; };
+  const conta = de => { const uc = numV($('fUc').value), cx = numQ($('fCx').value), un = numQ($('fUn').value); if (!(uc > 0)) return; if (de === 'cx' && cx > 0) $('fUn').value = cx * uc; if (de === 'un' && un > 0 && Number.isInteger(un / uc)) $('fCx').value = un / uc; };
   $('fPr').addEventListener('change', prenche); $('fPr').addEventListener('input', () => { if (acharProduto($('fPr').value)) prenche(); });
   $('fCx').addEventListener('input', () => conta('cx')); $('fUn').addEventListener('input', () => conta('un')); $('fUc').addEventListener('input', () => conta($('fCx').value ? 'cx' : 'un'));
   enterGrava();
@@ -277,11 +280,11 @@ function obsLojaTxt(l) {
 }
 $('v-separacao').addEventListener('change', e => {
   const t = e.target; if (t.id === 'sepLoja') { sepLoja = t.value; desenhar(); return; }
-  if (t.dataset.obq !== undefined) { const [l, ch] = t.dataset.obq.split('|'), v = numV(t.value); if (v !== '' && !(v >= 0 && Number.isInteger(v))) { aviso('Quantidade: só número inteiro.', 'bad'); desenhar(); return; }
+  if (t.dataset.obq !== undefined) { const [l, ch] = t.dataset.obq.split('|'), v = numQ(t.value); if (v !== '' && !(v >= 0 && Number.isInteger(v))) { aviso('Quantidade: só número inteiro.', 'bad'); desenhar(); return; }
     S.obs = S.obs || {}; const o = S.obs[l] = S.obs[l] || {}; o.q = o.q || {}; if (v === '' || v === 0) delete o.q[ch]; else o.q[ch] = v; if (!Object.keys(o.q).length) delete o.q; mudou(); return; }
   if (t.dataset.obs !== undefined) { S.obs = S.obs || {}; const o = S.obs[t.dataset.obs] = S.obs[t.dataset.obs] || {}; o.txt = t.value; if (!o.txt.trim() && !o.frig && !o.transf) delete S.obs[t.dataset.obs]; mudou(); return; }
   if (t.dataset.nfn !== undefined) { const o = (S.nf || {})[t.dataset.nfn]; if (o) { o.nf = s_(t.value).replace(/\s+/g, ''); mudou(); desenhar(); if (o.nf) aviso('NF ' + o.nf + ' da loja ' + t.dataset.nfn + ': quantidade separada liberada.'); } return; }
-  if (t.dataset.nfq !== undefined) { const o = (S.nf || {})[t.dataset.l]; if (!o) return; const v = numV(t.value); if (v !== '' && !(v >= 0)) { aviso('Quantidade separada: só número.', 'bad'); desenhar(); return; }
+  if (t.dataset.nfq !== undefined) { const o = (S.nf || {})[t.dataset.l]; if (!o) return; const v = numQ(t.value); if (v !== '' && !(v >= 0)) { aviso('Quantidade separada: só número.', 'bad'); desenhar(); return; }
     o.qs = o.qs || {}; if (v === '') delete o.qs[t.dataset.nfq]; else o.qs[t.dataset.nfq] = v; mudou(); return; }
   if (t.dataset.colab !== undefined) { S.colab = S.colab || {}; const v = s_(t.value).trim(); if (v) S.colab[t.dataset.colab] = v; else delete S.colab[t.dataset.colab]; mudou(); desenhar(); }
 });
@@ -311,7 +314,7 @@ $('v-separacao').addEventListener('click', e => {
   const ob = e.target.closest('[data-obe]');
   if (ob) { S.obs = S.obs || {}; const l = ob.dataset.l, o = S.obs[l] = S.obs[l] || {}; const lv = obsLista(o[ob.dataset.obe]), ix = lv.indexOf(ob.dataset.obt); if (ix >= 0) { lv.splice(ix, 1); if (o.q) { delete o.q[ob.dataset.obe + '.' + ob.dataset.obt]; if (!Object.keys(o.q).length) delete o.q; } } else lv.push(ob.dataset.obt); o[ob.dataset.obe] = OBS_TIPO.map(x => x[0]).filter(x => lv.indexOf(x) >= 0).join(','); if (!s_(o.txt).trim() && !o.frig && !o.transf) delete S.obs[l]; mudou(); desenhar(); return; }
   const sc = e.target.closest('[data-sconf]');
-  if (sc) { const campo = 'conf' + sc.dataset.sconf, l = sc.dataset.l; S[campo] = S[campo] || {}; const L = nomesSep(S[campo][l]), n = sc.dataset.n, k = L.indexOf(n); if (k >= 0) L.splice(k, 1); else L.push(n); if (L.length) S[campo][l] = L.join(', '); else delete S[campo][l]; mudou(); desenhar(); return; }
+  if (sc) { const campo = 'conf' + sc.dataset.sconf, l = sc.dataset.l; S[campo] = S[campo] || {}; const L = nomesSep(S[campo][l]), n = sc.dataset.n, k = L.indexOf(n); if (k >= 0) L.splice(k, 1); else L.push(n); if (L.length) S[campo][l] = L.join(', '); else if (campo === 'colabP' && typeof expM === 'function' && s_(expM().confAuto).trim()) S[campo][l] = '—'; else delete S[campo][l]; mudou(); desenhar(); return; }
   const nb = e.target.closest('[data-nfon]');
   if (nb) { const l = nb.dataset.nfon; S.nf = S.nf || {};
     if (!S.nf[l]) { S.nf[l] = { nf: '', qs: {}, por: quemAgora(), em: new Date().toISOString() }; mudou(); desenhar(); const i = document.querySelector('[data-nfn="' + CSS.escape(l) + '"]'); if (i) i.focus(); return; }
@@ -320,7 +323,7 @@ $('v-separacao').addEventListener('click', e => {
     if (tem) janela('Tirar a NF da loja ' + l + '?', '<p>Apaga o número da NF' + (o.nf ? ' (' + esc(o.nf) + ')' : '') + ' e as quantidades separadas digitadas. A loja sai da Folha de separação com NF.</p>', [['Tirar', 'dng', tira], ['Cancelar', '', null]]); else tira();
     return; }
   const se = e.target.closest('[data-seq]');
-  if (se) { const l = se.dataset.l, campo = se.dataset.seq === 'p' ? 'colabP' : 'colab'; S[campo] = S[campo] || {}; const L = se.dataset.seq === 'p' ? equipeSep(l, 'p').slice() : nomesSep(S[campo][l]), n = se.dataset.n, k = L.indexOf(n); if (k >= 0) L.splice(k, 1); else L.push(n); if (L.length) S[campo][l] = L.join(', '); else delete S[campo][l]; mudou(); desenhar(); return; }
+  if (se) { const l = se.dataset.l, campo = se.dataset.seq === 'p' ? 'colabP' : 'colab'; S[campo] = S[campo] || {}; const L = se.dataset.seq === 'p' ? equipeSep(l, 'p').slice() : nomesSep(S[campo][l]), n = se.dataset.n, k = L.indexOf(n); if (k >= 0) L.splice(k, 1); else L.push(n); if (L.length) S[campo][l] = L.join(', '); else if (campo === 'colabP' && typeof expM === 'function' && s_(expM().confAuto).trim()) S[campo][l] = '—'; else delete S[campo][l]; mudou(); desenhar(); return; }
   const si = e.target.closest('[data-sqi]');
   if (si) { const l = si.dataset.l, tipo = si.dataset.sqi, c = si.dataset.c, q = quemItem(l, c, tipo).slice(), n = si.dataset.n, k = q.indexOf(n);
     if (k >= 0) q.splice(k, 1); else q.push(n); gravarQuemItem(l, c, tipo, q); mudou(); desenhar();

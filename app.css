@@ -399,3 +399,6 @@ html.cpOn .cpc,html.cpOn td.cpTd{cursor:copy}html.cpOn .cpc{text-decoration:unde
 /* Sistema de pontuação separado por função (v0.29.6) */
 .ptGrT td{background:var(--accSoft);color:var(--acc);padding-top:10px;padding-bottom:8px;font-size:13.5px;letter-spacing:.2px}
 .ptGrT td .hint{color:var(--ink2)}
+
+/* F-016 (20/12): o que o app esconde fica escondido, mesmo com estilo próprio (.bt, .ac…) */
+[hidden]{display:none!important}

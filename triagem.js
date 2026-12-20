@@ -132,7 +132,7 @@ function setCampo(c, f, v) {
     const k = f.slice(5); d.tara[k] = k === 'forn' ? s_(v).trim() : numV(v);
     d.semSug = taraVazia(d.tara) && vaz(d.tara.pcs) && vaz(d.tara.te) && !d.tara.forn; return;
   }
-  d[f] = numV(v);
+  d[f] = ['caixas', 'desc', 'uncx', 'lay', 'alt'].indexOf(f) >= 0 ? numQ(v) : numV(v);
 }
 function aplicarAj(c, l, op) {
   const d = dec(c), o = d.aj[l] = d.aj[l] || { d: 0, ex: 0 };
@@ -298,6 +298,6 @@ async function importarArquivos(fs) {
     } catch (err) { av.push(f.name + ': ' + err.message); }
   }
   desenhar(); msgT((tot ? tot + ' registros novos' : '') + (nAt ? (tot ? ' · ' : '') + nAt + ' pedido(s) de atacado — confira em Pedidos de atacado' : '') + (!tot && !nAt ? 'Nada novo' : '') + (dup ? ' · ' + dup + ' repetidos ignorados' : '') + (av.length ? ' · ATENÇÃO: ' + av.join(' | ') : ' · totais conferidos'), av.length ? 'bad' : 'ok');
-  if (nAt) aviso(nAt + ' pedido(s) de atacado lido(s). Confira as caixas por loja em Pedidos de atacado.' + (av.length ? ' Há avisos.' : ''), av.length ? 'bad' : '');
+  if (nAt) aviso(nAt + ' pedido(s) de atacado lido(s). Confira as caixas por loja em Pedidos de atacado.' + (av.length ? ' ATENÇÃO: ' + av.join(' | ') : ''), av.length ? 'bad' : '');   // F-068 (20/12): o aviso diz o que foi, inclusive 'foi substituído'
 }
 $('arq').addEventListener('change', async e => { const fs = [...e.target.files]; e.target.value = ''; await importarArquivos(fs); });
