@@ -58,19 +58,23 @@ function dadosSeparacao() {
     if (i.tipo !== 'peso' && i.tipo !== 'unidade') return;
     Object.keys(i.lojasExcl).forEach(l => { (fora[l] = fora[l] || []).push({ cod: i.cod, prod: i.prod, ped: nf(i.lojasExcl[l]) + ' ' + unid(i) }); });
     if (i.tipo === 'peso') { const a = i.calc.aviso, ok = a && (pos(i.caixas) || a.modo === 'pedido');
-      Object.keys(i.lojas).forEach(l => { (porLoja[l] = porLoja[l] || []).push({ peso: true, pre: (i.pres[l] || []).join(' + '), cod: i.cod, gtin: i.gtin || i.cod, prod: i.prod, ped: nf(i.lojas[l]) + ' ' + unid(i), cx: ok ? (a.cx[l] || 0) : null }); }); return; }
+      // F-094 (D-013, 20/12): o que foi lançado à mão ('+ Item de peso') fica em linha própria, com 'Tirar'; as caixas ficam na linha do pedido
+      Object.keys(i.lojas).forEach(l => { const pr = i.pres[l] || [], L = porLoja[l] = porLoja[l] || [], base = { peso: true, cod: i.cod, gtin: i.gtin || i.cod, prod: i.prod }, cx = ok ? (a.cx[l] || 0) : null;
+        const mao = pr.filter(x => /^PESO-/.test(x)).map(x => ({ pre: x, kg: S.recs.reduce((t, r) => t + (r.manual && r.pre === x && r.dest === l && r.cod === i.cod ? n_(r.qPed) : 0), 0) })), ped = pr.filter(x => !/^PESO-/.test(x));
+        if (ped.length || !mao.length) L.push(Object.assign({ pre: ped.join(' + '), ped: nf(i.lojas[l] - mao.reduce((t, m) => t + m.kg, 0)) + ' ' + unid(i), cx }, base));
+        mao.forEach((m, k) => { const junto = ped.length > 0 || k > 0; L.push(Object.assign({ pre: m.pre, ped: nf(m.kg) + ' ' + unid(i), cx: junto ? null : cx, junto, k: junto ? m.pre : i.cod }, base)); }); }); return; }
     if (i.d.atac) { Object.keys(i.lojas).forEach(l => { const cx = caixasUnit(i, l); (porLoja[l] = porLoja[l] || []).push({ atac: true, pre: (i.pres[l] || []).join(' + '), cod: i.cod, gtin: i.gtin || i.cod, prod: i.prod, cx: cx === null ? 0 : cx }); }); return; }
     Object.keys(i.lojas).forEach(l => { const cx = caixasUnit(i, l), pr = i.pres[l] || [];
       (porLoja[l] = porLoja[l] || []).push({ pre: pr.join(' + '), rep: pr.length > 1, cod: i.cod, gtin: i.gtin || i.cod, prod: i.prod, ped: i.lojas[l], un: pos(i.uncx) ? Number(i.uncx) : '', cx: cx === null ? '—' : cx, fin: cx === null ? '' : cx * Number(i.uncx) }); });
   });
   const ord = (a, b) => a.prod < b.prod ? -1 : a.prod > b.prod ? 1 : 0;
   // itens fora da pré-transferência (forçados à mão na Separação)
-  const FA = {}; (S.fora || []).forEach(a => { (FA[a.loja] = FA[a.loja] || []).push({ fora: true, id: a.id, pre: 'sem pré', cod: a.cod || ('AV' + a.id), gtin: a.gtin || a.cod || '', prod: a.prod,
+  const FA = {}; (S.fora || []).forEach(a => { (FA[a.loja] = FA[a.loja] || []).push({ fora: true, k: 'F:' + a.id, id: a.id, pre: 'sem pré', cod: a.cod || ('AV' + a.id), gtin: a.gtin || a.cod || '', prod: a.prod,
     un: pos(a.uncx) ? Number(a.uncx) : '', cx: vaz(a.cx) ? '—' : Number(a.cx), ped: vaz(a.un) ? '' : Number(a.un), fin: vaz(a.un) ? '' : Number(a.un) }); });
   // lojas sem itens do pedido, mas com frigorífico/transferência/observação ou adicionadas à mão ("+ Adicionar loja", 12/12)
   const EX = {}; (S.lojasExtra || []).forEach(l => { EX[l] = []; }); Object.keys(S.obs || {}).forEach(l => { if (obsLojaTxt(l).length) EX[l] = []; });
   return ordL(Object.assign({}, EX, fora, porLoja, FA)).map(l => { const L = porLoja[l] || [], U = L.filter(x => !x.peso && !x.atac).sort(ord), P = L.filter(x => x.peso).sort(ord), A = L.filter(x => x.atac).sort(ord);
-    return { loja: l, extra: !L.length && !(FA[l] || []).length, U, P, A, F: (FA[l] || []).sort(ord), X: (fora[l] || []).sort(ord), colab: (S.colab || {})[l] || '', totCx: U.reduce((t, x) => t + (typeof x.cx === 'number' ? x.cx : 0), 0), totAt: A.reduce((t, x) => t + x.cx, 0), totP: P.reduce((t, x) => t + (x.cx || 0), 0) }; });
+    return { loja: l, extra: !L.length && !(FA[l] || []).length, U, P, A, F: (FA[l] || []).sort(ord), X: (fora[l] || []).sort(ord), colab: (S.colab || {})[l] || '', totCx: U.reduce((t, x) => t + (typeof x.cx === 'number' ? x.cx : 0), 0), totAt: A.reduce((t, x) => t + x.cx, 0), totP: P.reduce((t, x) => t + (x.cx || 0), 0), nP: P.filter(x => !x.junto).length }; });
 }
 /* ---- quem separou: equipe da loja (unidades+atacado = 'u', peso = 'p') e quem fez cada item ---- */
 const nomesSep = txt => s_(txt).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[,+;\/]/).map(x => x.replace(/[^A-Z ]/g, '').replace(/\s+/g, ' ').trim()).filter(Boolean).filter((x, k, a) => a.indexOf(x) === k);
@@ -93,10 +97,10 @@ function gravarQuemItem(l, cod, tipo, q) {
 }
 /** Texto da célula da Expedição para uma lista de itens: itens feitos pelo mesmo grupo ficam juntos (vírgula, vale o maior); grupos diferentes com "+" (soma). */
 function textoSep(l, lista, tipo) {
-  const g = {}, ord = []; lista.forEach(x => { const q = quemItem(l, x.cod, tipo); if (!q.length) return; const k = q.join(','); if (!g[k]) { g[k] = { q, n: 0 }; ord.push(k); } g[k].n++; });
+  const g = {}, ord = []; lista.forEach(x => { if (x.junto) return; const q = quemItem(l, x.cod, tipo); if (!q.length) return; const k = q.join(','); if (!g[k]) { g[k] = { q, n: 0 }; ord.push(k); } g[k].n++; });
   return ord.map(k => g[k].q.map(n => n + ' ' + g[k].n).join(', ')).join(' + ');
 }
-function tituloLoja(g) { return g.U.length + ' produto(s) · ' + nf(g.totCx) + ' cx' + (g.P.length ? ' · + ' + g.P.length + ' de peso' + (g.totP ? ' (' + nf(g.totP) + ' cx)' : '') : '') + (g.A.length ? ' · + ' + g.A.length + ' do atacado (' + nf(g.totAt) + ' cx)' : '') + (g.F && g.F.length ? ' · + ' + g.F.length + ' fora da pré' : ''); }
+function tituloLoja(g) { return g.U.length + ' produto(s) · ' + nf(g.totCx) + ' cx' + (g.nP ? ' · + ' + g.nP + ' de peso' + (g.totP ? ' (' + nf(g.totP) + ' cx)' : '') : '') + (g.A.length ? ' · + ' + g.A.length + ' do atacado (' + nf(g.totAt) + ' cx)' : '') + (g.F && g.F.length ? ' · + ' + g.F.length + ' fora da pré' : ''); }
 TELAS.separacao = function () {
   const D = dadosSeparacao();
   if (sepLoja !== '*' && !D.some(g => g.loja === sepLoja)) sepLoja = '*';
@@ -112,7 +116,7 @@ TELAS.separacao = function () {
   D.filter(g => sepLoja === '*' || g.loja === sepLoja).forEach(g => {
     const eqU = equipeSep(g.loja, 'u'), eqP = equipeSep(g.loja, 'p'), todos = typeof expM === 'function' ? expM().equipe : [];
     const nfL = (S.nf || {})[g.loja], nc = nfL ? 10 : 9, el = esc(g.loja);
-    const nfTd = x => { if (!nfL) return ''; const v = (nfL.qs || {})[x.cod]; return '<td><input class="in" style="width:84px" inputmode="decimal" data-nfq="' + esc(x.cod) + '" data-l="' + el + '" value="' + (vaz(v) ? '' : String(v).replace('.', ',')) + '"' + (nfL.nf ? ' placeholder="qtde"' : ' disabled placeholder="NF primeiro" title="Digite o número da NF da loja para liberar"') + '></td>'; };
+    const nfTd = x => { if (!nfL) return ''; const k = x.k || x.cod, v = (nfL.qs || {})[k]; return '<td><input class="in" style="width:84px" inputmode="decimal" data-nfq="' + esc(k) + '" data-l="' + el + '" value="' + (vaz(v) ? '' : String(v).replace('.', ',')) + '"' + (nfL.nf ? ' placeholder="qtde"' : ' disabled placeholder="NF primeiro" title="Digite o número da NF da loja para liberar"') + '></td>'; };
     // fechado: mostra só quem está marcado e o botão "escolher"; aberto: a equipe inteira para marcar
     // o botão escolher/fechar vem antes dos nomes: ao abrir a lista o cursor fica nele e o Tab segue pelos nomes, e Enter duas
     // vezes só abre e fecha (antes ele ficava depois dos 16 nomes: 13 Shift+Tab até o KELVIN — F-075, Tribunal 19/12)
@@ -133,7 +137,7 @@ TELAS.separacao = function () {
       ((eqU.length || eqP.length) ? '<p class="hint" style="margin:2px 0 6px">Em cada item, quem separou a loja começa marcado. Toque no nome para tirar daquele item; use o <b>+</b> para marcar outra pessoa (ex.: quem fez o item antes de começar a separação).</p>' : '') +
       '<div class="tw"><table class="lt"><thead><tr><th>Nº pré-transf.</th><th>GTIN</th><th>Produto</th><th class="n">Pedido</th><th class="n">Un/cx</th><th class="n">Caixas</th><th class="n">Qtde final</th>' + (nfL ? '<th class="n">Qtde separada</th>' : '') + '<th>Quem separou</th><th></th></tr></thead><tbody>' +
       g.U.map(x => '<tr' + (x.rep ? ' class="mx"' : '') + '><td>' + esc(x.pre) + '</td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + '</td><td class="n">' + nf(x.ped) + ' un</td><td class="n">' + esc(x.un) + '</td><td class="n"><b class="big">' + esc(x.cx) + '</b></td><td class="n">' + (x.fin === '' ? '—' : nf(x.fin)) + '</td>' + nfTd(x) + quem(x, 'u') + '<td>' + bt(x.cod, g.loja) + '</td></tr>').join('') +
-      (g.P.length ? '<tr class="ban"><td colspan="' + nc + '">Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)</td></tr>' + g.P.map(x => '<tr><td>' + esc(x.pre) + '</td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + '</td><td class="n">' + esc(x.ped) + '</td><td class="n">—</td><td class="n"><b class="big">' + (x.cx == null ? '—' : nf(x.cx)) + '</b></td><td class="n">—</td>' + nfTd(x) + quem(x, 'p') + '<td>' + (/^PESO-/.test(x.pre) ? '<button class="ac" data-mtira="' + esc(x.pre + '|' + g.loja) + '" title="Item de peso adicionado à mão">Tirar</button>' : bt(x.cod, g.loja)) + '</td></tr>').join('') : '') +
+      (g.P.length ? '<tr class="ban"><td colspan="' + nc + '">Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)</td></tr>' + g.P.map(x => '<tr><td>' + esc(x.pre) + '</td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + '</td><td class="n">' + esc(x.ped) + '</td><td class="n">—</td><td class="n"><b class="big">' + (x.junto ? '<span class="hint">junto</span>' : x.cx == null ? '—' : nf(x.cx)) + '</b></td><td class="n">—</td>' + nfTd(x) + quem(x, 'p') + '<td>' + (/^PESO-/.test(x.pre) ? '<button class="ac" data-mtira="' + esc(x.pre + '|' + g.loja) + '" title="Item de peso adicionado à mão">Tirar</button>' : bt(x.cod, g.loja)) + '</td></tr>').join('') : '') +
       (g.A.length ? '<tr class="ban"><td colspan="' + nc + '">Pedido do atacado — separação por caixa</td></tr>' + g.A.map(x => '<tr><td>' + esc(x.pre) + '</td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + '</td><td class="n">' + nf(x.cx) + ' cx</td><td class="n">—</td><td class="n"><b class="big">' + nf(x.cx) + '</b></td><td class="n">' + nf(x.cx) + ' cx</td>' + nfTd(x) + quem(x, 'u') + '<td>' + bt(x.cod, g.loja) + '</td></tr>').join('') : '') +
       (g.F.length ? '<tr class="ban"><td colspan="' + nc + '">Fora da pré-transferência — item forçado (sem nº de pré)</td></tr>' + g.F.map(x => '<tr class="fora"><td><span class="st w">sem pré</span></td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + '</td><td class="n">' + (x.ped === '' ? '—' : nf(x.ped) + ' un') + '</td><td class="n">' + esc(x.un) + '</td><td class="n"><b class="big">' + esc(x.cx) + '</b></td><td class="n">' + (x.fin === '' ? '—' : nf(x.fin)) + '</td>' + nfTd(x) + quem(x, 'u') + '<td><button class="ac" data-fedit="' + esc(x.id) + '">Editar</button> <button class="ac" data-ftira="' + esc(x.id) + '">Tirar</button></td></tr>').join('') : '') +
       (g.X.length ? '<tr class="ban"><td colspan="' + nc + '">Não separados nesta loja</td></tr>' + g.X.map(x => '<tr style="opacity:.6"><td></td><td></td><td class="w"><s>' + esc(x.prod) + '</s></td><td class="n">' + esc(x.ped) + '</td><td></td><td></td><td></td><td></td>' + (nfL ? '<td></td>' : '') + '<td>' + bt(x.cod, g.loja, true) + '</td></tr>').join('') : '') + '</tbody></table></div>' +
@@ -280,14 +284,31 @@ function obsLojaTxt(l) {
 }
 $('v-separacao').addEventListener('change', e => {
   const t = e.target; if (t.id === 'sepLoja') { sepLoja = t.value; desenhar(); return; }
-  if (t.dataset.obq !== undefined) { const [l, ch] = t.dataset.obq.split('|'), v = numQ(t.value); if (v !== '' && !(v >= 0 && Number.isInteger(v))) { aviso('Quantidade: só número inteiro.', 'bad'); desenhar(); return; }
+  if ((t.dataset.obq !== undefined || t.dataset.nfq !== undefined) && qtdErro(t)) { t.setAttribute('aria-invalid', 'true'); aviso(qtdErro(t), 'bad'); prenderCursor(t); return; }
+  if (t.dataset.obq !== undefined) { t.removeAttribute('aria-invalid'); const [l, ch] = t.dataset.obq.split('|'), v = numQ(t.value);
     S.obs = S.obs || {}; const o = S.obs[l] = S.obs[l] || {}; o.q = o.q || {}; if (v === '' || v === 0) delete o.q[ch]; else o.q[ch] = v; if (!Object.keys(o.q).length) delete o.q; mudou(); return; }
   if (t.dataset.obs !== undefined) { S.obs = S.obs || {}; const o = S.obs[t.dataset.obs] = S.obs[t.dataset.obs] || {}; o.txt = t.value; if (!o.txt.trim() && !o.frig && !o.transf) delete S.obs[t.dataset.obs]; mudou(); return; }
   if (t.dataset.nfn !== undefined) { const o = (S.nf || {})[t.dataset.nfn]; if (o) { o.nf = s_(t.value).replace(/\s+/g, ''); mudou(); desenhar(); if (o.nf) aviso('NF ' + o.nf + ' da loja ' + t.dataset.nfn + ': quantidade separada liberada.'); } return; }
-  if (t.dataset.nfq !== undefined) { const o = (S.nf || {})[t.dataset.l]; if (!o) return; const v = numQ(t.value); if (v !== '' && !(v >= 0)) { aviso('Quantidade separada: só número.', 'bad'); desenhar(); return; }
+  if (t.dataset.nfq !== undefined) { const o = (S.nf || {})[t.dataset.l]; if (!o) return; t.removeAttribute('aria-invalid'); const v = numQ(t.value);
     o.qs = o.qs || {}; if (v === '') delete o.qs[t.dataset.nfq]; else o.qs[t.dataset.nfq] = v; mudou(); return; }
   if (t.dataset.colab !== undefined) { S.colab = S.colab || {}; const v = s_(t.value).trim(); if (v) S.colab[t.dataset.colab] = v; else delete S.colab[t.dataset.colab]; mudou(); desenhar(); }
 });
+/* F-072 (D-014, 20/12): letra na quantidade não apaga o número nem deixa o cursor sair do campo; Esc volta ao que estava gravado. */
+function qtdErro(t) {
+  const txt = s_(t.value).trim(); if (!txt) return ''; const v = numQ(txt);
+  if (t.dataset.obq !== undefined) return v !== '' && v >= 0 && Number.isInteger(v) ? '' : 'Quantidade: só número inteiro (ex.: 5). Corrija ou aperte Esc.';
+  return v !== '' && v >= 0 ? '' : 'Quantidade separada: só número (ex.: 1600). Corrija ou aperte Esc.';
+}
+function prenderCursor(t) { setTimeout(() => { if (t.isConnected && qtdErro(t) && document.activeElement !== t) { t.focus(); try { t.select(); } catch (e) {} } }, 0); }
+const ehQtd = t => t && t.dataset && (t.dataset.obq !== undefined || t.dataset.nfq !== undefined);
+$('v-separacao').addEventListener('focusout', e => { const t = e.target; if (ehQtd(t) && qtdErro(t) && t.isConnected) prenderCursor(t); });
+$('v-separacao').addEventListener('keydown', e => {
+  const t = e.target; if (!ehQtd(t) || (e.key !== 'Escape' && !qtdErro(t))) return;
+  if (e.key === 'Escape') { if (!qtdErro(t)) return; e.preventDefault(); e.stopPropagation();
+    const v = t.dataset.obq !== undefined ? (((S.obs || {})[t.dataset.obq.split('|')[0]] || {}).q || {})[t.dataset.obq.split('|')[1]] : (((S.nf || {})[t.dataset.l] || {}).qs || {})[t.dataset.nfq];
+    t.value = vaz(v) ? '' : String(v).replace('.', ','); t.removeAttribute('aria-invalid'); try { t.select(); } catch (er) {} return; }
+  if (/^(Enter|ArrowUp|ArrowDown|Tab)$/.test(e.key)) { e.preventDefault(); e.stopPropagation(); t.setAttribute('aria-invalid', 'true'); aviso(qtdErro(t), 'bad'); try { t.select(); } catch (er) {} }
+}, true);
 /* Depois de tirar o item de peso ou o item fora da pré, o cursor vai para o botão de lançar outro ('+ Item de peso' ou
    '+ Item fora da pré'), o mesmo para onde volta depois de Adicionar e de Salvar, e a tela mostra o botão. Um Enter a mais
    só abre a janela de lançar. Antes o cursor caía no próximo botão da tela — o 'Palete fechado' do frigorífico ou o 1º nome
@@ -306,7 +327,10 @@ $('v-separacao').addEventListener('click', e => {
     ks.forEach(k => { if (acao === 'desfaz') delete M.pendSep[k]; else if (!M.pendSep[k]) M.pendSep[k] = { como: acao, em: new Date().toISOString(), por: quemAgora() }; }); salvar(); desenhar(); return; }
   if (e.target.id === 'pendTodos') { pendTodos = e.target.checked; desenhar(); return; }
   const sm = e.target.closest('.pendS > summary'); if (sm) { e.preventDefault(); pendAberto = !pendAberto; desenhar(); return; }
-  const lx = e.target.closest('[data-lojatira]'); if (lx) { S.lojasExtra = (S.lojasExtra || []).filter(x => x !== lx.dataset.lojatira); mudou(); desenhar(); return; }
+  const lx = e.target.closest('[data-lojatira]'); if (lx) { const l = lx.dataset.lojatira;
+    // F-074 (D-018, 20/12): com frigorífico, transferência ou observação a loja continua na folha; o app avisa em vez de só sumir com o botão
+    if (obsLojaTxt(l).length) { aviso('A Loja ' + l + ' continua na folha: ela tem ' + obsLojaTxt(l).join(' · ') + '. Para tirar, desmarque ou apague isso antes.', 'bad'); return; }
+    S.lojasExtra = (S.lojasExtra || []).filter(x => x !== lx.dataset.lojatira); mudou(); desenhar(); return; }
   const fe = e.target.closest('[data-fedit]'); if (fe) { editarFora(fe.dataset.fedit); return; }
   const ft = e.target.closest('[data-ftira]');
   if (ft) { const a = (S.fora || []).find(x => String(x.id) === ft.dataset.ftira); if (!a) return; janela('Tirar ' + a.prod + ' da loja ' + a.loja + '?', '<p>O item fora da pré sai da separação, das folhas e da Expedição.</p>', [['Tirar', 'dng', () => { S.fora = S.fora.filter(x => x !== a); mudou(); desenhar(); focarBotao('foraAdd'); }], ['Cancelar', '', null]]); return; }

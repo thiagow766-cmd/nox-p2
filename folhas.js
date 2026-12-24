@@ -5,13 +5,13 @@ let LOGO_PNG = null;
 const R = (c, cls) => ({ c, cls });
 /** Bloco de uma loja na folha de separação. nfL = { nf, qs } quando é a folha com NF (problema na SEFAZ). */
 function blocoSepLoja(g, k, nfL) {
-  const L = '______________________________________________', qs = (nfL && nfL.qs) || {}, q = (x, padrao) => nfL ? (vaz(qs[x.cod]) ? '' : nf(qs[x.cod])) : padrao;
+  const L = '______________________________________________', qs = (nfL && nfL.qs) || {}, q = (x, padrao) => nfL ? (vaz(qs[x.k || x.cod]) ? '' : nf(qs[x.k || x.cod])) : padrao;
   const col7 = nfL ? 'Qtde separada' : 'Separado (estoquista)', sub = t => R([t, '', '', '', '', '', '', '', ''], 'sub');
   return { pag: k > 0, loja: g.loja, titulo: 'Loja destino ' + g.loja + (nfL ? ' · NF nº ' + (nfL.nf || '____________') : '') + ' · ' + tituloLoja(g),
     antes: ['Separaram (unidades e atacado): ' + (equipeSep(g.loja, 'u').join(', ') || L), 'Conf. unid.: ' + (nomesSep((S.confU || {})[g.loja]).join(', ') || '____________________') + '     Conf. total: ' + (nomesSep((S.confT || {})[g.loja]).join(', ') || '____________________')].concat(g.P.length ? ['Separaram o peso: ' + (equipeSep(g.loja, 'p').join(', ') || L)] : []),
     cols: ['Nº pré-transf.', 'GTIN', 'Produto', 'Pedido', 'Un/cx', 'Caixas', 'Qtde final', col7, 'Conferido (conferente)'], w: [78, 84, 0, 62, 40, 46, 60, 82, 82], num: [3, 4, 5, 6, 7], alto: 22,
     rows: (g.extra ? [sub('Sem itens no pedido de hoje — o que puxar está embaixo (frigorífico, transferência e observação)')] : []).concat(g.U.map(x => R([x.pre, x.gtin, x.prod, nf(x.ped) + ' un', String(x.un), String(x.cx), x.fin === '' ? '—' : nf(x.fin), q(x, ''), ''], x.rep ? 'pz' : '')))
-      .concat(g.P.length ? [sub('Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)')].concat(g.P.map(x => R([x.pre, x.gtin, x.prod, x.ped, '—', x.cx == null ? '—' : String(x.cx), '—', q(x, '-'), '-'], 'pz'))) : [])
+      .concat(g.P.length ? [sub('Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)')].concat(g.P.map(x => R([x.pre, x.gtin, x.prod, x.ped, '—', x.junto ? 'junto' : x.cx == null ? '—' : String(x.cx), '—', q(x, '-'), '-'], 'pz'))) : [])
       .concat(g.F && g.F.length ? [sub('Fora da pré-transferência — item forçado (sem nº de pré)')].concat(g.F.map(x => R(['sem pré', x.gtin, x.prod, x.ped === '' ? '—' : nf(x.ped) + ' un', String(x.un || '—'), String(x.cx), x.fin === '' ? '—' : nf(x.fin), q(x, ''), '']))) : [])
       .concat(g.A.length ? [sub('Pedido do atacado — separação por caixa')].concat(g.A.map(x => R([x.pre, x.gtin, x.prod, nf(x.cx) + ' cx', '—', String(x.cx), nf(x.cx) + ' cx', q(x, ''), '']))) : []),
     depois: obsLojaTxt(g.loja).concat(g.U.some(x => x.rep) ? ['Linha cinza = produto repetido na loja: apague as pré-transferências no sistema e lance a quantidade final numa só.'] : []).concat(nfL ? ['NF com problema no envio à SEFAZ. Conferido por: ______________________   Assinatura: ______________________'] : []) };

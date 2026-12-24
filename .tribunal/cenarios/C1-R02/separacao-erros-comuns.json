@@ -69,7 +69,7 @@
    "espera": {
     "foco": {
      "coluna": "Qtde separada",
-     "linha": 2
+     "linha": 1
     },
     "aviso": {
      "contem": "só número"
@@ -77,14 +77,48 @@
    }
   },
   {
-   "mostrar": "'tela linha 1: ' + document.querySelectorAll(\"#v-separacao input[data-nfq][data-l='3']\")[0].value + ' · gravado: ' + JSON.stringify(S.nf['3'].qs)"
+   "anotar": "D-014 (F-072): o cursor fica no campo até a quantidade estar certa; Esc volta ao que estava gravado (vazio)"
   },
   {
-   "anotar": "O app já tem o jeito certo para número inválido (erro 3, o -5): aviso 'Quantidade separada: só número.' e o campo volta ao que está gravado. Com letra tem que ser igual: aviso no Enter (passo 11) e o campo vazio, porque nada foi gravado (passo 14)"
+   "tecla": "Escape",
+   "espera": {
+    "js": "document.activeElement.value === ''",
+    "foco": {
+     "coluna": "Qtde separada",
+     "linha": 1
+    }
+   }
   },
   {
    "conferir": {
-    "js": "(() => { const c = dadosSeparacao().find(g => g.loja === '3').U[0].cod, campo = document.querySelectorAll(\"#v-separacao input[data-nfq][data-l='3']\")[0]; return S.nf['3'].qs[c] === undefined && campo.value === ''; })()"
+    "js": "(() => { const c = dadosSeparacao().find(g => g.loja === '3').U[0].cod; return S.nf['3'].qs[c] === undefined; })()"
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "coluna": "Qtde separada",
+     "linha": 2
+    }
+   }
+  },
+  {
+   "tecla": "ArrowUp",
+   "espera": {
+    "foco": {
+     "coluna": "Qtde separada",
+     "linha": 1
+    }
+   }
+  },
+  {
+   "tecla": "ArrowDown",
+   "espera": {
+    "foco": {
+     "coluna": "Qtde separada",
+     "linha": 2
+    }
    }
   },
   {
@@ -134,9 +168,17 @@
   {
    "tecla": "Enter",
    "espera": {
-    "aviso": {
-     "contem": "Quantidade separada: só número"
-    }
+    "foco": {
+     "coluna": "Qtde separada",
+     "linha": 6
+    },
+    "js": "!document.getElementById('toast').hidden && /só número/.test(document.getElementById('toast').textContent)"
+   }
+  },
+  {
+   "tecla": "Escape",
+   "espera": {
+    "js": "document.activeElement.value === ''"
    }
   },
   {
@@ -186,45 +228,34 @@
     "aviso": {
      "contem": "Quantidade: só número inteiro"
     },
-    "js": "!(S.obs['3'].q || {})['frig.pal']"
-   }
-  },
-  {
-   "tecla": "Shift+Tab",
-   "ate": {
+    "js": "!(S.obs['3'].q || {})['frig.pal']",
     "foco": {
      "seletor": "input[data-obq='3|frig.pal']"
     }
-   },
-   "max": 4
+   }
   },
   {
    "digitar": "abc"
   },
   {
    "tecla": "Tab",
-   "conferir": {
-    "aviso": {
-     "contem": "só número"
-    }
-   }
-  },
-  {
-   "mostrar": "'campo: ' + document.querySelector(\"input[data-obq='3|frig.pal']\").value + ' · gravado: ' + JSON.stringify(S.obs['3'])"
-  },
-  {
-   "conferir": {
-    "js": "(() => { const v = document.querySelector(\"input[data-obq='3|frig.pal']\").value; return v === '' && !((S.obs['3'] || {}).q || {})['frig.pal']; })()"
-   }
-  },
-  {
-   "tecla": "Shift+Tab",
-   "ate": {
+   "espera": {
     "foco": {
      "seletor": "input[data-obq='3|frig.pal']"
-    }
-   },
-   "max": 4
+    },
+    "js": "!document.getElementById('toast').hidden && /só número/.test(document.getElementById('toast').textContent)"
+   }
+  },
+  {
+   "tecla": "Escape",
+   "espera": {
+    "js": "document.activeElement.value === ''"
+   }
+  },
+  {
+   "conferir": {
+    "js": "!((S.obs['3'] || {}).q || {})['frig.pal']"
+   }
   },
   {
    "digitar": "2"
@@ -554,11 +585,11 @@
    "anotar": "Erro 9: o IOG POLPA (1222732) já estava na pré da Loja 3 (linha 5, Qtde separada 1,6 gravada no erro 2) e foi lançado de novo como item fora da pré (erro 5, 1.068 un). Ninguém digitou a Qtde separada da linha do item fora da pré: ela tem que estar vazia, e a folha com NF não pode mostrar a mesma quantidade nas duas linhas"
   },
   {
-   "mostrar": "'campos do IOG na tela: ' + [...document.querySelectorAll(\"#v-separacao input[data-nfq='1222732'][data-l='3']\")].map(i => (i.closest('tr').classList.contains('fora') ? 'fora da pré=' : 'pré=') + JSON.stringify(i.value)).join(', ') + ' · gravado: ' + JSON.stringify(S.nf['3'].qs) + ' · folha com NF: ' + JSON.stringify(FOLHAS.nf.fazer().blocos.find(b => b.loja === '3').rows.filter(r => /IOG POLPA PULSI 90G TORTINHA MORANGO/.test(r.c[2] || '')).map(r => [r.c[0], r.c[3], r.c[7]]))"
+   "mostrar": "'campos do IOG na tela: ' + [...document.querySelectorAll(\"#v-separacao input[data-nfq][data-l='3']\")].filter(i => /IOG POLPA PULSI 90G TORTINHA MORANGO/.test(i.closest('tr').textContent)).map(i => (i.closest('tr').classList.contains('fora') ? 'fora da pré=' : 'pré=') + JSON.stringify(i.value)).join(', ') + ' · gravado: ' + JSON.stringify(S.nf['3'].qs) + ' · folha com NF: ' + JSON.stringify(FOLHAS.nf.fazer().blocos.find(b => b.loja === '3').rows.filter(r => /IOG POLPA PULSI 90G TORTINHA MORANGO/.test(r.c[2] || '')).map(r => [r.c[0], r.c[3], r.c[7]]))"
   },
   {
    "conferir": {
-    "js": "(() => { const f = document.querySelector(\"#v-separacao tr.fora input[data-nfq='1222732'][data-l='3']\"); return !!f && f.value === ''; })()"
+    "js": "(() => { const f = document.querySelector(\"#v-separacao tr.fora input[data-nfq^='F:'][data-l='3']\"); return !!f && f.value === ''; })()"
    }
   },
   {

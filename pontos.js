@@ -199,15 +199,17 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 /* ---------- Empilhador: quem desceu cada produto ---------- */
 function desceuTd(cod) {
   const v = (S.desceu || {})[cod] || '', X = (S.desceuMais || {})[cod] || [], ec = esc(cod), i = itens().find(x => x.cod === cod);
-  let h = '<td class="desc"><div class="dmL"><input class="in" list="dlDesceu" data-desc="' + ec + '" value="' + esc(v) + '" placeholder="nome" style="width:128px" title="Quem desceu os pallets deste produto (vírgula para mais de um)">' +
+  let h = '<td class="desc"><div class="dmL"><input class="in" list="dlDesceu" data-desc="' + ec + '" value="' + esc(v) + '" placeholder="nome" style="width:max(128px,' + Math.ceil((s_(v).length + 2) * 1.25) + 'ch)" title="Quem desceu os pallets deste produto (vírgula para mais de um)">' +
     '<button class="ac dmAdd" data-dmadd="' + ec + '" title="Ressuprimento: outra pessoa desceu mais pallets deste produto para completar a demanda">+</button></div>';
   X.forEach((x, k) => { const a = ec + '|' + k;
     h += '<div class="dmX"><div class="dmL"><input class="in" list="dlDesceu" data-dmn="' + a + '" value="' + esc(x.n || '') + '" placeholder="quem ressupriu" style="width:128px"></div>' +
       '<div class="dmL"><span class="hint">desceu mais</span><input class="in" inputmode="decimal" data-dmp="' + a + '" value="' + esc(vaz(x.p) ? '' : String(x.p).replace('.', ',')) + '" placeholder="0" style="width:48px"><span class="hint">pallets</span>' +
       // o × fica no fim da linha: o Tab do nome vai direto aos pallets (antes caía no × e "nome, Tab, 5, Enter" apagava a linha — F-058, 19/12)
       '<button class="ac" data-dmx="' + a + '" title="Tirar esta linha">×</button></div></div>'; });
-  if (i && desceuMais(cod).length) { const D = divisaoDesceu(i), nm = Object.keys(D.por);
-    h += '<div class="hint dmConta">' + (D.tot ? nf(D.tot, 2) + ' pallet(s) pela amarração' : 'sem amarração') + (nm.length ? ' → ' + nm.map(n => esc(n) + ' ' + nf(D.por[n], 2)).join(' · ') : '') + (D.extra > D.tot && D.tot ? ' <b>(ressuprimento maior que a conta: confira)</b>' : '') + '</div>'; }
+  // F-057 (D-021, 20/12): os pallets de cada nome ficam escritos embaixo do campo ("ADRIANO 3 · WELLINGTON 2")
+  if (i) { const D = divisaoDesceu(i), nm = Object.keys(D.por), mais = desceuMais(cod).length, lista = nm.map(n => esc(n) + (D.tot || D.por[n] ? ' ' + nf(D.por[n], 2) : '')).join(' · ');
+    if (mais) h += '<div class="hint dmConta">' + (D.tot ? nf(D.tot, 2) + ' pallet(s) pela amarração' : 'sem amarração') + (nm.length ? ' → ' + lista : '') + (D.extra > D.tot && D.tot ? ' <b>(ressuprimento maior que a conta: confira)</b>' : '') + '</div>';
+    else if (nm.length) h += '<div class="hint dmConta">' + lista + '</div>'; }
   return h + '</td>';
 }
 function dlDesceu() { return '<datalist id="dlDesceu">' + (expM().equipe || []).map(n => '<option value="' + esc(n) + '">').join('') + '</datalist>'; }

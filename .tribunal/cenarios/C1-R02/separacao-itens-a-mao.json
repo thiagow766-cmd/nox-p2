@@ -531,7 +531,7 @@
    }
   },
   {
-   "anotar": "Engano: era a Loja 11, não a 10. 'Tirar loja' (título: 'Tirar esta loja da separação de hoje') tem que tirar a Loja 10 da tela e da folha de separação"
+   "anotar": "Engano: era a Loja 11, não a 10. D-018 (F-074): com frigorífico marcado a loja continua na folha e o app avisa o que desmarcar"
   },
   {
    "tecla": "Shift+Tab",
@@ -545,7 +545,10 @@
   {
    "tecla": "Enter",
    "espera": {
-    "js": "(S.lojasExtra || []).indexOf('10') < 0"
+    "js": "(S.lojasExtra || []).indexOf('10') >= 0",
+    "aviso": {
+     "contem": "continua na folha"
+    }
    }
   },
   {
@@ -553,7 +556,7 @@
   },
   {
    "conferir": {
-    "js": "!FOLHAS.sep.fazer().blocos.some(b => b.loja === '10') && !dadosSeparacao().some(g => g.loja === '10')"
+    "js": "FOLHAS.sep.fazer().blocos.some(b => b.loja === '10') && !!document.querySelector(\"button[data-lojatira='10']\")"
    },
    "fotoDepois": "depois-de-tirar-loja"
   },

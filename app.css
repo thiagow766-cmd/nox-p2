@@ -402,3 +402,6 @@ html.cpOn .cpc,html.cpOn td.cpTd{cursor:copy}html.cpOn .cpc{text-decoration:unde
 
 /* F-016 (20/12): o que o app esconde fica escondido, mesmo com estilo próprio (.bt, .ac…) */
 [hidden]{display:none!important}
+
+/* F-072 (20/12): quantidade que não é número fica marcada até ser corrigida */
+input.in[aria-invalid="true"]{border-color:#c62828;box-shadow:0 0 0 2px rgba(198,40,40,.35)}
