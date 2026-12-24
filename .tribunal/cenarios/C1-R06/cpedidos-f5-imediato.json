@@ -1,0 +1,38 @@
+{
+ "nome": "Controle de pedidos: f5 imediato",
+ "objetivo": "F5 logo depois do Enter em Enviar: o envio não pode se perder (mesma raiz do F-014)",
+ "prep": [
+  "amostra",
+  {
+   "js": "const G=linhasPeso(); G[0].linhas.forEach(x=>{S.peso[x.k]={H:Math.round(x.ped+Number(x.I)*2+25)}}); mudou(); desenhar()",
+   "nome": "preparo: pesa só os lotes da 1ª loja"
+  }
+ ],
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#cpEnviar"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "conferir": {
+    "js": "(M.cp||[]).length===146 && !!S.cpEnviado"
+   }
+  }
+ ],
+ "tela": "#cpedidos"
+}

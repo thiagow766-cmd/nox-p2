@@ -1,0 +1,42 @@
+{
+ "nome": "Controle de pedidos: contas",
+ "objetivo": "Depois de enviar pelo teclado, cada linha guardada bate com o pedido (unitário: caixas x Un/cx) e com a pesagem (peso líquido por loja e produto; sem peso = Falta pesar)",
+ "prep": [
+  "amostra",
+  {
+   "js": "const G=linhasPeso(); G[0].linhas.forEach(x=>{S.peso[x.k]={H:Math.round(x.ped+Number(x.I)*2+25)}}); mudou(); desenhar()",
+   "nome": "preparo: pesa só os lotes da 1ª loja"
+  }
+ ],
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#cpEnviar"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "salvarEstado": "depois"
+  },
+  {
+   "mostrar": "(()=>{let e=[];const L=linhasPeso();L.forEach(g=>{const m={};g.linhas.forEach(x=>{const o=m[x.cod]=m[x.cod]||{p:0,l:0};if(x.H!=='')o.l+=x.N;else o.p++});Object.keys(m).forEach(c=>{const r=M.cp.find(r=>r[4]==g.loja&&r[6]==c&&r[10]=='kg');if(!r)e.push('sem linha '+g.loja+' '+c);else if(!m[c].p&&Math.abs(r[12]-m[c].l)>0.002)e.push([g.loja,c,r[12],m[c].l])})});itens(true).filter(i=>i.tipo=='unidade').forEach(i=>Object.keys(i.lojas).forEach(l=>{const r=M.cp.find(r=>r[4]==l&&r[6]==i.cod);const cx=caixasUnit(i,l);if(!r||r[11]!=Number(i.lojas[l])||(cx!==null&&r[12]!==cx*Number(i.uncx)))e.push(['un',l,i.cod,r&&r[11],r&&r[12],cx,i.uncx])}));return 'erros: '+JSON.stringify(e.slice(0,8))})()"
+  },
+  {
+   "mostrar": "(()=>{const F=M.cp.filter(r=>r[15]==='Falta pesar');return 'falta pesar: '+F.length+' ex '+JSON.stringify(F.slice(0,2))})()"
+  },
+  {
+   "conferir": {
+    "js": "linhasPeso().every(g=>g.linhas.every(x=>{const r=M.cp.find(r=>r[4]==g.loja&&r[6]==x.cod&&r[10]=='kg');return !!r&&(x.H===''?r[15]==='Falta pesar':r[12]>0)})) && itens(true).filter(i=>i.tipo==='unidade').every(i=>Object.keys(i.lojas).every(l=>{const r=M.cp.find(r=>r[4]==l&&r[6]==i.cod);return r&&r[11]===Number(i.lojas[l])&&r[12]===caixasUnit(i,l)*Number(i.uncx)}))",
+    "semErros": true
+   }
+  }
+ ],
+ "tela": "#cpedidos"
+}

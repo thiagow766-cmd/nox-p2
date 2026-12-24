@@ -1,0 +1,45 @@
+{
+ "nome": "Controle de pedidos: busca",
+ "objetivo": "Buscar produto com duas palavras, como o conferente digita",
+ "prep": [
+  "amostra",
+  {
+   "js": "const G=linhasPeso(); G[0].linhas.forEach(x=>{S.peso[x.k]={H:Math.round(x.ped+Number(x.I)*2+25)}}); mudou(); desenhar()",
+   "nome": "preparo: pesa só os lotes da 1ª loja"
+  },
+  {
+   "js": "const t=S.turno; ['2026-12-15','2026-12-16','2026-12-17'].forEach(d=>{S.turno=d; cpEnviar();}); S.turno=t; S.cpEnviado=''; mudou(); desenhar()",
+   "nome": "preparo: 3 turnos anteriores no controle"
+  }
+ ],
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#cpB"
+    }
+   },
+   "max": 90
+  },
+  {
+   "digitar": "CONTRA FILE",
+   "atraso": 60
+  },
+  {
+   "mostrar": "JSON.stringify([document.querySelector('#cpB').value, cpBusca, [...new Set(M.cp.map(r=>r[7]))].filter(p=>/contra|picanha/i.test(p))])"
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#cpB",
+     "contem": "contra file"
+    },
+    "js": "document.querySelectorAll('#v-cpedidos tbody tr').length>0"
+   },
+   "fotoDepois": "busca"
+  }
+ ],
+ "tela": "#cpedidos"
+}

@@ -1,0 +1,48 @@
+{
+ "nome": "Controle de pedidos: planilha",
+ "objetivo": "Baixar a planilha pelo teclado",
+ "prep": [
+  "amostra",
+  {
+   "js": "const G=linhasPeso(); G[0].linhas.forEach(x=>{S.peso[x.k]={H:Math.round(x.ped+Number(x.I)*2+25)}}); mudou(); desenhar()",
+   "nome": "preparo: pesa só os lotes da 1ª loja"
+  },
+  {
+   "js": "const t=S.turno; ['2026-12-15','2026-12-16','2026-12-17'].forEach(d=>{S.turno=d; cpEnviar();}); S.turno=t; S.cpEnviado=''; mudou(); desenhar()",
+   "nome": "preparo: 3 turnos anteriores no controle"
+  }
+ ],
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#cpBaixar"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "true"
+   }
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "(()=>{const wb=XLSX.read(planilhaCp(),{type:'array'});return JSON.stringify([wb.SheetNames, XLSX.utils.sheet_to_json(wb.Sheets['Pedido x Enviado'],{header:1}).length, M.cp.length])})()"
+  },
+  {
+   "conferir": {
+    "semErros": true,
+    "foco": {
+     "seletor": "#cpBaixar"
+    }
+   }
+  }
+ ],
+ "tela": "#cpedidos"
+}

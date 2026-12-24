@@ -1,0 +1,132 @@
+{
+ "nome": "Controle de pedidos: abas",
+ "objetivo": "Trocar de aba pelo teclado (Enter) mantém o cursor na aba e mostra a análise; as 9 abas desenham sem erro",
+ "prep": [
+  "amostra",
+  {
+   "js": "const G=linhasPeso(); G[0].linhas.forEach(x=>{S.peso[x.k]={H:Math.round(x.ped+Number(x.I)*2+25)}}); mudou(); desenhar()",
+   "nome": "preparo: pesa só os lotes da 1ª loja"
+  },
+  {
+   "js": "const t=S.turno; ['2026-12-15','2026-12-16','2026-12-17'].forEach(d=>{S.turno=d; cpEnviar();}); S.turno=t; S.cpEnviado=''; mudou(); desenhar()",
+   "nome": "preparo: 3 turnos anteriores no controle"
+  }
+ ],
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-cpa=\"rank\"]"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "foco": {
+     "seletor": "[data-cpa=\"rank\"]"
+    },
+    "texto": {
+     "seletor": "#v-cpedidos h2",
+     "contem": "Ranking"
+    }
+   },
+   "fotoDepois": "rank"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "foco": {
+     "seletor": "[data-cpa=\"dia\"]"
+    },
+    "semErros": true
+   },
+   "fotoDepois": "dia"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "foco": {
+     "seletor": "[data-cpa=\"at\"]"
+    },
+    "semErros": true
+   },
+   "fotoDepois": "at"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "foco": {
+     "seletor": "[data-cpa=\"fora\"]"
+    },
+    "semErros": true
+   },
+   "fotoDepois": "fora"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "foco": {
+     "seletor": "[data-cpa=\"prev\"]"
+    },
+    "semErros": true
+   },
+   "fotoDepois": "prev"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "foco": {
+     "seletor": "[data-cpa=\"cx\"]"
+    },
+    "semErros": true
+   },
+   "fotoDepois": "cx"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "foco": {
+     "seletor": "[data-cpa=\"abc\"]"
+    },
+    "semErros": true
+   },
+   "fotoDepois": "abc"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "foco": {
+     "seletor": "[data-cpa=\"tend\"]"
+    },
+    "semErros": true
+   },
+   "fotoDepois": "tend"
+  }
+ ],
+ "tela": "#cpedidos"
+}

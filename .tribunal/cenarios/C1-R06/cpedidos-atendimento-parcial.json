@@ -1,0 +1,71 @@
+{
+ "nome": "Controle de pedidos: atendimento-parcial",
+ "objetivo": "Com 1 loja pesada e 1 loja que o CD não separou, o % atendido do Atendimento não conta como não enviado o que falta pesar nem a decisão do CD",
+ "prep": [
+  "amostra",
+  {
+   "js": "const G=linhasPeso(); G[0].linhas.forEach(x=>{S.peso[x.k]={H:Math.round(x.ped+Number(x.I)*2+25)}}); mudou(); desenhar()",
+   "nome": "preparo: pesa só os lotes da 1ª loja"
+  },
+  {
+   "js": "const i=itens(true).find(i=>i.tipo==='unidade'); const l=Object.keys(i.lojas)[0]; dec(i.cod).ns.push(l); window._ns=i.cod; mudou(); desenhar()",
+   "nome": "preparo: CD decide não separar um unitário numa loja"
+  }
+ ],
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#cpEnviar"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-cpa=\"at\"]"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter",
+   "fotoDepois": "at"
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-cpedidos tbody tr')].filter(t=>t.cells[2].textContent==='kg'||t.cells[0].textContent===window._ns).map(t=>[...t.cells].map(c=>c.textContent).slice(0,8).join(';')).join(' // ')"
+  },
+  {
+   "mostrar": "JSON.stringify([window._ns, M.cp.filter(r=>r[6]===window._ns && r[15].startsWith('Não sep')).map(r=>[r[4],r[11],r[12],r[15]])])"
+  },
+  {
+   "conferir": {
+    "js": "[...document.querySelectorAll('#v-cpedidos tbody tr')].every(t=>{const c=t.cells;const R=M.cp.filter(r=>r[6]===c[0].textContent&&!['Falta pesar','Sem Un/cx','Não separado (decisão)'].includes(r[15]));const p=R.reduce((a,r)=>a+r[11],0),v=R.reduce((a,r)=>a+Number(r[12]||0),0);return !R.length||c[6].textContent===(nf(v/p*100,1)+'%')})"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-cpa=\"rank\"]"
+    }
+   },
+   "max": 10
+  },
+  {
+   "tecla": "Enter",
+   "fotoDepois": "rank"
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-cpedidos tbody tr')].slice(0,4).map(t=>[...t.cells].map(c=>c.textContent).join(';')).join(' // ')"
+  }
+ ],
+ "tela": "#cpedidos"
+}

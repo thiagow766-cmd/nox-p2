@@ -1,0 +1,46 @@
+{
+ "nome": "Controle de pedidos: desfazer",
+ "objetivo": "Ctrl+Z logo depois de enviar desfaz só o envio, sem mexer na pesagem",
+ "prep": [
+  "amostra",
+  {
+   "js": "const G=linhasPeso(); G[0].linhas.forEach(x=>{S.peso[x.k]={H:Math.round(x.ped+Number(x.I)*2+25)}}); mudou(); desenhar()",
+   "nome": "preparo: pesa só os lotes da 1ª loja"
+  },
+  {
+   "js": "undoZerar()",
+   "nome": "preparo: zera o desfazer"
+  }
+ ],
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#cpEnviar"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "JSON.stringify([M.cp.length,Object.keys(S.peso).length,document.activeElement.tagName])"
+  },
+  {
+   "tecla": "Control+z",
+   "conferir": {
+    "js": "(M.cp||[]).length===0 && Object.keys(S.peso).length>0"
+   }
+  }
+ ],
+ "tela": "#cpedidos"
+}

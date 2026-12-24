@@ -88,7 +88,7 @@ TELAS.divergencias = function () {
   if (!L.length) h += semDados('Nenhuma divergência registrada. Clique em <b>+ Nova divergência</b> quando uma loja reclamar.');
   else if (!F.length) h += semDados('Nada com esses filtros.');
   else h += '<div class="tw"><table class="lt"><thead><tr><th>Reclamação</th><th>NF</th><th>Loja</th><th>Produto</th><th>Tipo</th><th>Turno</th><th>48 h</th><th class="n">Enviado</th><th class="n">Recebido</th><th class="n">Diferença</th><th>Tolerância</th><th>Status</th><th class="n">Dias</th><th></th></tr></thead><tbody>' +
-    F.map(x => { const c = calcDiv(x, cp); return '<tr data-dv="' + x.id + '" style="cursor:pointer"><td>' + esc(br(x.dRec)) + '</td><td><b>' + esc(x.nf || '—') + '</b></td><td>' + esc(x.loja) + '</td><td class="w" style="min-width:220px"><b>' + esc(x.prod || '—') + '</b><br><small class="hint">' + (x.gtin ? 'GTIN ' + esc(x.gtin) + ' · ' : '') + 'cód. ' + esc(x.cod || '—') + (x.forn ? ' · ' + esc(x.forn) : '') + (x.nFotos ? ' · <span title="Fotos anexadas">📷 ' + x.nFotos + '</span>' : '') + '</small></td><td>' + esc(x.tipo) + '</td><td>' + esc(br(x.turno)) + '</td><td>' + okPill(c.prazo, true) + '</td>' +
+    F.map(x => { const c = calcDiv(x, cp); return '<tr data-dv="' + x.id + '" tabindex="0" style="cursor:pointer"><td>' + esc(br(x.dRec)) + '</td><td><b>' + esc(x.nf || '—') + '</b></td><td>' + esc(x.loja) + '</td><td class="w" style="min-width:220px"><b>' + esc(x.prod || '—') + '</b><br><small class="hint">' + (x.gtin ? 'GTIN ' + esc(x.gtin) + ' · ' : '') + 'cód. ' + esc(x.cod || '—') + (x.forn ? ' · ' + esc(x.forn) : '') + (x.nFotos ? ' · <span title="Fotos anexadas">📷 ' + x.nFotos + '</span>' : '') + '</small></td><td>' + esc(x.tipo) + '</td><td>' + esc(br(x.turno)) + '</td><td>' + okPill(c.prazo, true) + '</td>' +
       '<td class="n">' + (vaz(x.env) ? '—' : nf(x.env, c.un === 'kg' ? 3 : 0)) + '</td><td class="n">' + (vaz(x.rec) ? '—' : nf(x.rec, c.un === 'kg' ? 3 : 0)) + '</td><td class="n"><b>' + (c.dif === null ? '—' : (c.dif > 0 ? '+' : '') + nf(c.dif, c.un === 'kg' ? 3 : 0) + ' ' + c.un) + '</b></td><td>' + okPill(c.tol, true) + '</td><td>' + stPill(x.status) + '</td><td class="n">' + (c.aberto === null ? '' : c.aberto) + '</td><td>' + (c.dez.length ? '<span class="alrt" title="Mesmo produto e fornecedor mandados à loja em ' + c.dez.map(d => br(d).slice(0, 5)).join(', ') + ' — a loja pode ter estoque desse lote; confira se repesou o lote certo">⚠</span>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
   $('v-divergencias').innerHTML = h;
 };
@@ -162,7 +162,7 @@ function abrirDiv(x, manter) {
     if (f === 'loja' || f === 'dRec' || f === 'turno' || f === 'gtin' || f === 'cod') { if (f === 'turno') divEdit._pxT = ''; desenharPuxa(); } };
   $('mcorpo').addEventListener('click', e => {
     const p = e.target.closest('[data-pxi]'); if (p) { escolherEnvio(Number(p.dataset.pxi)); return; }
-    const n = e.target.closest('[data-pxn]'); if (n) { const f = n.dataset.pxc, el = document.querySelector('[data-df="' + f + '"]'), L = nomesSep(divEdit[f]), k = L.indexOf(n.dataset.pxn); if (k >= 0) L.splice(k, 1); else L.push(n.dataset.pxn); divEdit[f] = L.join(', '); if (el) { el.value = divEdit[f]; el.dataset.man = '1'; } desenharPuxa(true); prevDiv(); }
+    const n = e.target.closest('[data-pxn]'); if (n) { const f = n.dataset.pxc, el = document.querySelector('[data-df="' + f + '"]'), L = nomesSep(divEdit[f]), k = L.indexOf(n.dataset.pxn); if (k >= 0) L.splice(k, 1); else L.push(n.dataset.pxn); divEdit[f] = L.join(', '); if (el) { el.value = divEdit[f]; el.dataset.man = '1'; } desenharPuxa(true); prevDiv(); const de = document.querySelector('[data-pxn="' + CSS.escape(n.dataset.pxn) + '"][data-pxc="' + f + '"]'); if (de) de.focus(); }   // F-187
   });
   $('mcorpo').onchange = $('mcorpo').oninput;
   $('mcorpo').addEventListener('click', e => { const b = e.target.closest('[data-fs] button'); if (!b) return; const f = b.closest('[data-fs]').dataset.fs; divEdit[f] = divEdit[f] === b.dataset.v && f !== 'tipo' ? '' : b.dataset.v; const inp = document.querySelector('[data-df="' + f + '"]'); if (inp) inp.value = divEdit[f] || ''; marcarSug(f);
@@ -231,6 +231,7 @@ function escolherEnvio(k) {
   if (!x.tipo || x.tipo === 'Peso' || x.tipo === 'Quantidade') { const t = e.un === 'kg' ? 'Peso' : (x.tipo === 'Peso' ? 'Quantidade' : x.tipo); if (t && t !== x.tipo) { x.tipo = t; const el = document.querySelector('[data-df="tipo"]'); if (el) el.value = t; marcarSug('tipo'); } }
   const q = quemExp(turno, x.loja, x.tipo); put('sep', q.sep); put('conf', q.conf);
   x._achou = true; x._pxT = turno; desenharPuxa(); prevDiv();
+  const rec = document.querySelector('[data-df="rec"]'); if (rec) { rec.focus(); rec.select(); }   // F-187/F-196 (24/12): no Recebido, marcado — o que se digitar troca o valor
 }
 function puxarDiv(origem) {
   const x = divEdit, cp = cpEnvios(), set = (f, v) => { const el = document.querySelector('[data-df="' + f + '"]'); if (!el || el.dataset.man) return; x[f] = v; el.value = vaz(v) ? '' : (f === 'env' ? String(v).replace('.', ',') : v); };
@@ -281,6 +282,8 @@ function importarDivXlsx(buf) {
 }
 
 /* ================= eventos ================= */
+// F-185 (24/12): a linha da lista entra no Tab; Enter ou Espaço abre a divergência
+$('v-divergencias').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('tr[data-dv]')) { e.preventDefault(); e.target.click(); } });
 $('v-divergencias').addEventListener('click', async e => {
   const t = e.target, a = t.closest('[data-da]'); if (a) { divAba = a.dataset.da; desenhar(); return; }
   const s = t.closest('[data-ds]'); if (s) { divF.st = s.dataset.ds; desenhar(); return; }

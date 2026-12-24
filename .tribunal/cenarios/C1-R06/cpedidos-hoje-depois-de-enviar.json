@@ -1,0 +1,48 @@
+{
+ "nome": "Controle de pedidos: hoje-depois-de-enviar",
+ "objetivo": "Depois de Enviar o dia de hoje a tabela mostra o turno que acabou de ser enviado",
+ "prep": [
+  "amostra",
+  {
+   "js": "const G=linhasPeso(); G[0].linhas.forEach(x=>{S.peso[x.k]={H:Math.round(x.ped+Number(x.I)*2+25)}}); mudou(); desenhar()",
+   "nome": "preparo: pesa só os lotes da 1ª loja"
+  },
+  {
+   "js": "const t=S.turno; ['2026-12-15','2026-12-16','2026-12-17'].forEach(d=>{S.turno=d; cpEnviar();}); S.turno=t; S.cpEnviado=''; mudou(); desenhar()",
+   "nome": "preparo: 3 turnos anteriores no controle"
+  }
+ ],
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#cpEnviar"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "aviso": {
+     "contem": "18/12/2026 enviado"
+    }
+   }
+  },
+  {
+   "mostrar": "JSON.stringify([document.querySelector('#cpT').value, document.querySelector('#v-cpedidos tbody tr').cells[0].textContent])"
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#cpT",
+     "igual": "18/12/2026"
+    }
+   },
+   "fotoDepois": "apos"
+  }
+ ],
+ "tela": "#cpedidos"
+}

@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-24T22:49:11.685Z",
+ "atualizado": "2026-12-24T23:50:13.939Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.13",
@@ -408,8 +408,31 @@
     "cpedidos"
    ],
    "inicio": "2026-12-24T22:49:11.685Z",
-   "fim": null,
-   "appVersao": "v0.29.13"
+   "fim": "2026-12-24T23:50:13.938Z",
+   "appVersao": "v0.29.13",
+   "resumo": "Divergências e Controle de pedidos. Teclado corrigido na v0.29.14. Restam achados críticos de dado (Ctrl+Z, letra no número, importação que substitui o turno) esperando o dono.",
+   "proximos": "R07 Contagem, Inventário e Rendimento",
+   "achados": [
+    "F-183",
+    "F-184",
+    "F-185",
+    "F-186",
+    "F-187",
+    "F-188",
+    "F-189",
+    "F-190",
+    "F-191",
+    "F-192",
+    "F-193",
+    "F-194",
+    "F-195",
+    "F-196",
+    "F-197",
+    "F-198",
+    "F-199",
+    "F-200"
+   ],
+   "arquivo": "rodadas/C1-R06.md"
   }
  ],
  "achados": [
@@ -1115,7 +1138,7 @@
    "origem": "testador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T09:52:20.690Z",
-   "atualizado": "2026-12-24T19:30:14.228Z",
+   "atualizado": "2026-12-24T22:55:32.509Z",
    "historico": [
     {
      "quando": "2026-12-18T09:52:20.690Z",
@@ -1189,6 +1212,12 @@
      "rodada": null,
      "decisao": "D-007",
      "nota": "o dono pediu para não corrigir"
+    },
+    {
+     "quando": "2026-12-24T22:55:32.509Z",
+     "status": "decidido",
+     "por": "testador",
+     "nota": "Visto também no Controle de pedidos (C1-R06): 'Enviar o dia de hoje' + F5 imediato perde o envio inteiro (M.cp 0, sem S.cpEnviado); com 1,5 s de espera fica (146 linhas). Cenário .tribunal/cenarios/C1-R06/cpedidos-f5.json (versão com espera)."
     }
    ],
    "detalhe": "Pesagem com o pedido de exemplo: digita 298 no Peso bruto do 2º lote e aperta Tab; o 298 já está no estado (passo 14 ✅). F5 logo em seguida: o app abre de novo e o lote 2 está sem peso (passo 15 ❌; só ficou o 312,5 do 1º lote, passo 19). O app grava com 0,25 s de atraso (salvar() em core.js:66); ao recarregar ou fechar, o pagehide chama salvarJa() (core.js:83), mas a gravação no IndexedDB não termina antes de a página sair. Medição à parte (cenário de experimento fora da pasta de cenários; rastro .tribunal/evidencias/20261218-094916-experimento-janela-de-tempo-do-f5-depois-do-tab/rastro.md): com 150 ms ou 400 ms entre o Tab e o F5 o peso ficou; sem espera, sumiu (passo 14). Diferente do F-013 (lá o número ainda estava dentro do campo; aqui já tinha saído do campo e estava no estado). Por que crítica: o peso some sem nenhum aviso (régua: perde dado sem avisar). A chance é pequena (F5 ou fechar até uns 0,25 s depois de sair do campo); o Juiz pode baixar para alta.",
@@ -4658,7 +4687,7 @@
    "origem": "juiz",
    "rodada": "C1-R02",
    "criado": "2026-12-19T09:49:35.845Z",
-   "atualizado": "2026-12-24T20:17:31.263Z",
+   "atualizado": "2026-12-24T23:04:08.662Z",
    "historico": [
     {
      "quando": "2026-12-19T09:49:35.845Z",
@@ -4673,6 +4702,12 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "Não dá para decidir no robô: conferir no Chrome instalado e numa aba. Continua como teste a fazer, não como falha provada."
+    },
+    {
+     "quando": "2026-12-24T23:04:08.662Z",
+     "status": "aberto",
+     "por": "juiz",
+     "nota": "C1-R06: mesmo ciclo em Divergências (mês/busca e, na aba Painel, o período), ver F-186; o conserto é o mesmo ponto (ui.js:127-134)."
     }
    ],
    "ref": [
@@ -8835,11 +8870,11 @@
    "tela": "expedicao",
    "titulo": "Expedição: depois de usar um botão pelo teclado, as setas andam na grade mas Enter repete o botão e Delete não apaga",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C1-R05",
    "criado": "2026-12-24T22:26:53.606Z",
-   "atualizado": "2026-12-24T22:49:11.354Z",
+   "atualizado": "2026-12-24T23:04:07.779Z",
    "historico": [
     {
      "quando": "2026-12-24T22:26:53.606Z",
@@ -8878,6 +8913,14 @@
      "por": "claude",
      "rodada": "C1-R05",
      "nota": "aguarda Juiz na próxima rodada"
+    },
+    {
+     "quando": "2026-12-24T23:04:07.779Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R06",
+     "nota": "juiz-botao-depois-delete e -enter passam; expedicao.js:464-465; regressao expedicao: 23 testes, 0 piorou, 2 melhorou"
     }
    ],
    "ref": [
@@ -8889,6 +8932,692 @@
    "obtido": "Célula marcada, KELVIN 12 continua; foco segue no botão.",
    "evidencia": "cenários .tribunal/cenarios/C1-R05/juiz-botao-depois-delete.json e juiz-botao-depois-enter.json",
    "sugestao": "Em moverSel (ou na tecla de seta), tirar o foco de botão/link (blur) antes de marcar a célula."
+  },
+  {
+   "id": "F-183",
+   "tipo": "falha",
+   "tela": "divergencias",
+   "titulo": "Divergências: Ctrl+Z depois de lançar divergências apaga todas elas e ainda o trabalho anterior (peso da Pesagem)",
+   "severidade": "critica",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R06",
+   "criado": "2026-12-24T22:54:10.666Z",
+   "atualizado": "2026-12-24T23:04:07.840Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:54:10.666Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T23:04:07.840Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R06",
+     "nota": "reproduzido: divergencias-ctrlz.json passos 39-43. Causa: divergencias.js:153 (Excluir), 260 (salvarDiv) e 280 (importar) chamam salvar() e não mudou() (core.js:154), então o Desfazer não marca o passo"
+    }
+   ],
+   "detalhe": "Peso 312,5 na Pesagem, depois 2 divergências salvas; um Ctrl+Z: M.div fica [] e S.peso fica {}. salvarDiv, Excluir e a importação usam salvar() e não mudou() (divergencias.js 154, 261, 281), então o Desfazer não guarda o passo e volta a foto anterior inteira.",
+   "esperado": "Ctrl+Z desfaz só a última divergência; o peso fica",
+   "obtido": "Peso 312,5 na Pesagem, depois 2 divergências salvas; um Ctrl+Z: M.div fica [] e S.peso fica {}. salvarDiv, Excluir e a importação usam salvar() e não mudou() (divergencias.js 154, 261, 281), então o Desfazer não guarda o passo e volta a foto anterior inteira.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R06/divergencias-ctrlz.json passo 39-43 (rastro: .tribunal/evidencias/20261224-225301-divergencias-ctrlz/rastro.md)"
+  },
+  {
+   "id": "F-184",
+   "tipo": "falha",
+   "tela": "divergencias",
+   "titulo": "Divergências: letra no número (29O,5) é gravada como 0 sem aviso e vira falta do peso inteiro",
+   "severidade": "critica",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R06",
+   "criado": "2026-12-24T22:54:10.734Z",
+   "atualizado": "2026-12-24T23:04:07.901Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:54:10.734Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T23:04:07.901Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R06",
+     "nota": "reproduzido: divergencias-erro-letra.json. Causa: divergencias.js:174 usa n_(), que devolve 0 para texto inválido (core.js:12). A prévia da janela mostra a diferença, mas não há aviso de número inválido"
+    }
+   ],
+   "detalhe": "Recebido digitado 29O,5 (letra O): grava rec=0, aviso 'Divergência salva'. n_() devolve 0 para texto inválido (core.js 12; divergencias.js 175).",
+   "esperado": "Avisar e não gravar",
+   "obtido": "Recebido digitado 29O,5 (letra O): grava rec=0, aviso 'Divergência salva'. n_() devolve 0 para texto inválido (core.js 12; divergencias.js 175).",
+   "evidencia": "cenário .tribunal/cenarios/C1-R06/divergencias-erro-letra.json passo 14 (rastro: .tribunal/evidencias/20261224-225124-divergencias-erro-letra/rastro.md)"
+  },
+  {
+   "id": "F-185",
+   "tipo": "teclado",
+   "tela": "divergencias",
+   "titulo": "Divergências: não dá para abrir uma divergência da lista pelo teclado (ver, aceitar, justificar e excluir só com mouse)",
+   "severidade": "alta",
+   "status": "verificado",
+   "origem": "testador",
+   "rodada": "C1-R06",
+   "criado": "2026-12-24T22:54:10.802Z",
+   "atualizado": "2026-12-24T23:20:00.121Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:54:10.802Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T23:04:07.961Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R06",
+     "nota": "confirmado pelo código e pelo mapa do Tab: divergencias.js:91 cria a linha sem tabindex e :287 só abre no clique. O cenário ver-editar precisa ser refeito (max 30 não chega à tela)"
+    },
+    {
+     "quando": "2026-12-24T23:06:35.451Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R06",
+     "nota": "v0.29.14; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T23:20:00.121Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R06",
+     "nota": "v0.29.14: divergencias-ver-editar, linha-salvar-volta, enter-duplo-linha e excluir-linha passam"
+    }
+   ],
+   "detalhe": "As linhas tr[data-dv] têm tabindex -1; o Tab passa por filtros e busca e nunca chega à tabela. Com 3 registros, não se abre nenhum.",
+   "esperado": "Tab chega à linha e Enter abre",
+   "obtido": "As linhas tr[data-dv] têm tabindex -1; o Tab passa por filtros e busca e nunca chega à tabela. Com 3 registros, não se abre nenhum.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R06/divergencias-ver-editar.json passo 1-2 (rastro: .tribunal/evidencias/20261224-225228-divergencias-ver-editar/rastro.md)"
+  },
+  {
+   "id": "F-186",
+   "tipo": "teclado",
+   "tela": "divergencias",
+   "titulo": "Divergências: Tab no fim da tela fica preso entre o filtro de mês e a busca e não volta ao menu nem aos botões de cima",
+   "severidade": "media",
+   "status": "verificado",
+   "origem": "testador",
+   "rodada": "C1-R06",
+   "criado": "2026-12-24T22:54:10.876Z",
+   "atualizado": "2026-12-24T23:20:00.181Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:54:10.876Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T23:04:08.021Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R06",
+     "nota": "reproduzido: divergencias-tab-preso.json e mapa do Tab. Causa: ui.js:131-134 com :127, o Tab que sai do último campo da página cai na reserva \"volta\". Mesma raiz do F-082 (Triagem). No Chrome com barra de endereço não foi testado"
+    },
+    {
+     "quando": "2026-12-24T23:06:35.514Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R06",
+     "nota": "v0.29.14; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T23:11:06.009Z",
+     "de": "corrigido",
+     "status": "contestado",
+     "por": "diabo",
+     "rodada": "C1-R06",
+     "nota": "nas Divergências passou, mas quando o último campo grava e redesenha o cursor volta ao anterior: Expedição apaga o KG da linha 31 (F-197, diabo-expedicao-tab-ultimo.json)"
+    },
+    {
+     "quando": "2026-12-24T23:12:46.559Z",
+     "de": "contestado",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R06",
+     "nota": "v0.29.14: Recebido marcado; Tab no último campo nunca volta ao anterior; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T23:20:00.181Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R06",
+     "nota": "v0.29.14: tab-preso e filtros passam; lista vazia e aba Painel saem para o menu. O recuo após digitar na busca é outra causa (achado novo)"
+    }
+   ],
+   "detalhe": "Na busca, Tab volta para o mês; no mês, Tab vai para a busca; 60 Tabs não chegam a + Nova divergência (só Shift+Tab). O mesmo na aba Painel (botão Painel/período).",
+   "esperado": "Tab segue adiante",
+   "obtido": "Na busca, Tab volta para o mês; no mês, Tab vai para a busca; 60 Tabs não chegam a + Nova divergência (só Shift+Tab). O mesmo na aba Painel (botão Painel/período).",
+   "evidencia": "cenário .tribunal/cenarios/C1-R06/divergencias-tab-preso.json passo 2-6 (rastro: .tribunal/evidencias/20261224-225349-divergencias-tab-preso/rastro.md)"
+  },
+  {
+   "id": "F-187",
+   "tipo": "teclado",
+   "tela": "divergencias",
+   "titulo": "Divergências: Enter em 'Usar' no Puxar do turno joga o cursor para fora da janela (volta ao começo dela)",
+   "severidade": "media",
+   "status": "verificado",
+   "origem": "testador",
+   "rodada": "C1-R06",
+   "criado": "2026-12-24T22:54:10.942Z",
+   "atualizado": "2026-12-24T23:20:00.240Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:54:10.942Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T23:04:08.082Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R06",
+     "nota": "reproduzido: divergencias-lancar.json passos 11-14. Causa: divergencias.js:203 refaz o bloco por innerHTML e o botão com o cursor some"
+    },
+    {
+     "quando": "2026-12-24T23:06:35.578Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R06",
+     "nota": "v0.29.14; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T23:11:05.940Z",
+     "de": "corrigido",
+     "status": "contestado",
+     "por": "diabo",
+     "rodada": "C1-R06",
+     "nota": "o conserto põe o cursor no Recebido sem marcar o texto: editando, 290 + 285 grava 285290 (F-196, diabo-usar-em-edicao.json)"
+    },
+    {
+     "quando": "2026-12-24T23:11:06.068Z",
+     "status": "contestado",
+     "por": "diabo",
+     "nota": "Detalhe baixo: mesma pessoa em Separador e Pesos, Enter no botão de Pesos leva o cursor para o de Separador (diabo-nome-repetido.json, conferência final falha)"
+    },
+    {
+     "quando": "2026-12-24T23:12:46.492Z",
+     "de": "contestado",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R06",
+     "nota": "v0.29.14: Recebido marcado; Tab no último campo nunca volta ao anterior; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T23:20:00.240Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R06",
+     "nota": "v0.29.14: Usar leva ao Recebido e botão de nome mantém o cursor. Contestação do Diabo: 285290 virou F-196 (corrigido); nome repetido procede, registrado à parte como baixa"
+    }
+   ],
+   "detalhe": "Depois do Enter em Usar, activeElement é BODY; foram 30 Tabs até Recebido pela loja (desenharPuxa redesenha o bloco).",
+   "esperado": "Cursor vai para Recebido pela loja ou fica no botão Escolhido",
+   "obtido": "Depois do Enter em Usar, activeElement é BODY; foram 30 Tabs até Recebido pela loja (desenharPuxa redesenha o bloco).",
+   "evidencia": "cenário .tribunal/cenarios/C1-R06/divergencias-lancar.json passo 11-14 (rastro: .tribunal/evidencias/20261224-225209-divergencias-lancar/rastro.md)"
+  },
+  {
+   "id": "F-188",
+   "tipo": "falha",
+   "tela": "divergencias",
+   "titulo": "Divergências: loja inexistente (999) e recebido negativo (-5000) são gravados sem aviso",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R06",
+   "criado": "2026-12-24T22:54:11.011Z",
+   "atualizado": "2026-12-24T23:04:08.151Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:54:11.011Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T23:04:08.151Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R06",
+     "nota": "reproduzido: divergencias-erro-absurdo.json. salvarDiv (divergencias.js:249-260) não confere loja nem sinal. Gravidade média mantida: grava o que foi digitado, falta aviso"
+    }
+   ],
+   "detalhe": "Salva loja 999, rec -5000 para enviado 298,4, só com 'Divergência salva'.",
+   "esperado": "Avisar antes de gravar",
+   "obtido": "Salva loja 999, rec -5000 para enviado 298,4, só com 'Divergência salva'.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R06/divergencias-erro-absurdo.json passo 14 (rastro: .tribunal/evidencias/20261224-225117-divergencias-erro-absurdo/rastro.md)"
+  },
+  {
+   "id": "F-189",
+   "tipo": "falha",
+   "tela": "divergencias",
+   "titulo": "Divergências: F5 ou Esc no meio do preenchimento jogam fora tudo que foi digitado, sem perguntar",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R06",
+   "criado": "2026-12-24T22:54:11.073Z",
+   "atualizado": "2026-12-24T23:04:08.210Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:54:11.073Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T23:04:08.210Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R06",
+     "nota": "reproduzido: divergencias-esc.json e -f5-meio.json (ui.js:211 fecha a janela sem perguntar). A parte do F5 está coberta pela decisão D-007 (não mexer); resta o Esc"
+    }
+   ],
+   "detalhe": "F5: janela fecha, 0 registros. Esc: fecha direto; reabrindo, NF vazia (cenário divergencias-esc.json passo 9).",
+   "esperado": "Guardar rascunho ou confirmar antes de descartar",
+   "obtido": "F5: janela fecha, 0 registros. Esc: fecha direto; reabrindo, NF vazia (cenário divergencias-esc.json passo 9).",
+   "evidencia": "cenário .tribunal/cenarios/C1-R06/divergencias-f5-meio.json passo 10 (rastro: .tribunal/evidencias/20261224-225155-divergencias-f5-meio/rastro.md)"
+  },
+  {
+   "id": "F-190",
+   "tipo": "falha",
+   "tela": "divergencias",
+   "titulo": "Divergências, aba Painel: a dica das barras nunca mostra quantas foram aceitas (procura o status antigo)",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R06",
+   "criado": "2026-12-24T22:54:11.145Z",
+   "atualizado": "2026-12-24T23:04:08.273Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:54:11.145Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T23:04:08.273Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R06",
+     "nota": "reproduzido: divergencias-painel-exportar.json; divergencias.js:95 compara com o nome antigo (trocado na v0.22.9)"
+    }
+   ],
+   "detalhe": "grupoDiv (divergencias.js 96) compara com 'Resolvida — procedente', nome trocado na v0.22.9; com 1 aceita, nenhum title traz a contagem.",
+   "esperado": "Contar stDiv(status)==='proc'",
+   "obtido": "grupoDiv (divergencias.js 96) compara com 'Resolvida — procedente', nome trocado na v0.22.9; com 1 aceita, nenhum title traz a contagem.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R06/divergencias-painel-exportar.json passo 5 (rastro: .tribunal/evidencias/20261224-225318-divergencias-painel-exportar/rastro.md)"
+  },
+  {
+   "id": "F-191",
+   "tipo": "falha",
+   "tela": "cpedidos",
+   "titulo": "Controle de pedidos: a busca come o espaço enquanto se digita ('contra file' vira 'contrafile') e a tabela fica vazia",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R06",
+   "criado": "2026-12-24T22:55:32.168Z",
+   "atualizado": "2026-12-24T23:04:08.334Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:55:32.168Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T23:04:08.334Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R06",
+     "nota": "reproduzido: cpedidos-busca.json; cpedidos.js:197 faz trim() no texto que volta ao campo"
+    }
+   ],
+   "detalhe": "No campo Buscar, digitar CONTRA FILE letra por letra. O evento input faz trim() e redesenha o campo (cpedidos.js:197), apagando o espaço antes da letra seguinte.",
+   "esperado": "O campo manter o que foi digitado e achar o produto CONTRA FILE.",
+   "obtido": "Campo fica 'contrafile', zero linhas.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R06/cpedidos-busca.json passo 4 (rastro: .tribunal/evidencias/20261224-225356-controle-de-pedidos-busca/rastro.md)",
+   "sugestao": "Não aplicar trim() ao valor reposto no campo (só na comparação)."
+  },
+  {
+   "id": "F-192",
+   "tipo": "falha",
+   "tela": "cpedidos",
+   "titulo": "Controle de pedidos: trazer a planilha apaga, sem avisar, as linhas já guardadas do mesmo turno (146 linhas viraram 1)",
+   "severidade": "critica",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R06",
+   "criado": "2026-12-24T22:55:32.235Z",
+   "atualizado": "2026-12-24T23:04:08.397Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:55:32.235Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T23:04:08.397Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R06",
+     "mudou": {
+      "severidade": [
+       "alta",
+       "critica"
+      ]
+     },
+     "nota": "reproduzido: cpedidos-importar-substitui.json (146 para 1); cpedidos.js:191-192. Subida para crítica pela régua: perde pedido e enviado guardados sem aviso, e depois de fechar o app não há Ctrl+Z"
+    }
+   ],
+   "detalhe": "Controle com o turno 17/12 enviado pelo app (146 linhas). Trazer .xlsx que tem 1 linha desse turno. cpedidos.js:191-192 troca o turno inteiro; o aviso só diz '3 linhas de 2 turnos trazidas'. Ctrl+Z na mesma sessão recupera (passo 10); depois de fechar o app não há Ctrl+Z.",
+   "esperado": "Avisar/perguntar antes de substituir um turno que já existe, dizendo quantas linhas saem (v0.6 só prevê substituição no reenvio do mesmo turno).",
+   "obtido": "146 linhas viraram 1, sem janela nem menção no aviso.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R06/cpedidos-importar-substitui.json passo 8 (rastro: .tribunal/evidencias/20261224-225436-controle-de-pedidos-importar-substitui/rastro.md)",
+   "sugestao": "Janela com Cancelar em foco: 'O turno 17/12 já tem 146 linhas; a planilha traz 1'."
+  },
+  {
+   "id": "F-193",
+   "tipo": "falha",
+   "tela": "cpedidos",
+   "titulo": "Controle de pedidos: número escrito como texto na planilha (1.068,5) entra como 0 kg no histórico, sem aviso",
+   "severidade": "alta",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R06",
+   "criado": "2026-12-24T22:55:32.302Z",
+   "atualizado": "2026-12-24T23:04:08.460Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:55:32.302Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T23:04:08.460Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R06",
+     "nota": "reproduzido: cpedidos-importar.json; cpedidos.js:190 guarda o texto e n_() (core.js:12) dá 0. Alta mantida: depende de célula de texto, e não se sabe se a planilha real do dono sai assim"
+    }
+   ],
+   "detalhe": "Trazer .xlsx com a célula Pedido em texto '1.068,5'. A linha é guardada como texto e n_() (core.js:12) só troca a vírgula: '1.068.5' vira NaN, ou seja 0. A tela mostra Pedido 0 kg; '312,5' entra certo. Só ocorre com célula de texto; não testei se a planilha real do dono exporta assim.",
+   "esperado": "1.068,5 lido como 1068,5 ou a linha recusada com aviso.",
+   "obtido": "Pedido 0 kg, aviso de sucesso.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R06/cpedidos-importar.json passo 10 (rastro: .tribunal/evidencias/20261224-225443-controle-de-pedidos-importar/rastro.md)",
+   "sugestao": "Converter Pedido/Enviado na importação aceitando ponto de milhar; avisar o que não for número."
+  },
+  {
+   "id": "F-194",
+   "tipo": "falha",
+   "tela": "cpedidos",
+   "titulo": "Controle de pedidos: depois de 'Enviar o dia de hoje' a tabela continua mostrando o turno anterior",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R06",
+   "criado": "2026-12-24T22:55:32.363Z",
+   "atualizado": "2026-12-24T23:04:08.532Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:55:32.363Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T23:04:08.532Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R06",
+     "nota": "reproduzido: cpedidos-hoje-depois-de-enviar.json; cpedidos.js:155 mantém o cpTurno antigo e :171 não o troca"
+    }
+   ],
+   "detalhe": "Com turnos anteriores guardados, abrir a tela e enviar o dia. cpTurno já foi fixado no turno mais novo de antes (cpedidos.js:155) e não muda no envio.",
+   "esperado": "A tabela passar para o turno recém-enviado, para conferir o que foi.",
+   "obtido": "Aviso diz 18/12 enviado, lista Turno e tabela seguem em 17/12.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R06/cpedidos-hoje-depois-de-enviar.json passo 4 (rastro: .tribunal/evidencias/20261224-225432-controle-de-pedidos-hoje-depois-de-enviar/rastro.md)",
+   "sugestao": "No clique de cpEnviar, fazer cpTurno = turno enviado."
+  },
+  {
+   "id": "F-195",
+   "tipo": "falha",
+   "tela": "cpedidos",
+   "titulo": "Controle de pedidos: Atendimento e Ranking contam o que ainda falta pesar como não enviado (CONTRA FILE 5,9% atendido, lojas 0% em kg, com 0 rupturas)",
+   "severidade": "alta",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R06",
+   "criado": "2026-12-24T22:55:32.432Z",
+   "atualizado": "2026-12-24T23:04:08.598Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:55:32.432Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T23:04:08.598Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R06",
+     "nota": "reproduzido: cpedidos-atendimento-parcial.json; cpedidos.js:61 e :77 somam o pedido de linhas sem enviado. Confirmado para Falta pesar e Sem Un/cx; tirar do % a linha \"Não separado (decisão)\" é escolha do dono"
+    }
+   ],
+   "detalhe": "Enviar o dia com só 1 loja pesada (ou ao gerar a memória parcial). Em Atendimento e Ranking o pedido das linhas 'Falta pesar' entra no denominador com enviado 0 (cpedidos.js:61 e 77). O quadro 'linhas atendidas' do alto exclui essas linhas, e os dois números se contradizem. Também: linha 'Não separado (decisão)' entra no % atendido do produto (IOG 94,7% com 0 rupturas).",
+   "esperado": "% atendido só sobre linhas com enviado conhecido, ou indicar quantas faltam pesar.",
+   "obtido": "CONTRA FILE 4.000 pedido, 236,6 enviado, 5,9%, 0 rupturas.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R06/cpedidos-atendimento-parcial.json passo 7 (rastro: .tribunal/evidencias/20261224-225351-controle-de-pedidos-atendimento-parcial/rastro.md)",
+   "sugestao": "Excluir Falta pesar e Sem Un/cx de ped/env nas análises de atendimento."
+  },
+  {
+   "id": "F-196",
+   "tipo": "falha",
+   "tela": "divergencias",
+   "titulo": "Divergências: ao editar, depois do Usar o número digitado no Recebido gruda no antigo (290 + 285 vira 285290) e salva sem aviso",
+   "severidade": "critica",
+   "status": "verificado",
+   "origem": "diabo",
+   "rodada": "C1-R06",
+   "criado": "2026-12-24T23:11:02.542Z",
+   "atualizado": "2026-12-24T23:20:00.313Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:11:02.542Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T23:12:46.357Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R06",
+     "nota": "v0.29.14: Recebido marcado; Tab no último campo nunca volta ao anterior; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T23:20:00.313Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R06",
+     "nota": "diabo-usar-em-edicao passa: campo marcado e rec gravado 285"
+    }
+   ],
+   "ref": [
+    "F-187"
+   ],
+   "detalhe": "Regressão do conserto do F-187 (v0.29.14, não publicada). Abrir uma divergência que já tem Recebido (290), Enter em Usar, digitar 285 e Salvar. O cursor vai para o Recebido sem marcar o texto, na posição 0 (divergencias.js:234, só rec.focus()).",
+   "esperado": "O Recebido fica marcado e o que se digita troca o valor, como no resto do app (devolverCursor, F-083).",
+   "obtido": "rec gravado = 285290 (diferença de +285 mil kg).",
+   "evidencia": "cenário .tribunal/cenarios/C1-R06/diabo-usar-em-edicao.json (mostrar: val=290 sel 0-0; depois 285290; conferência final falha)",
+   "sugestao": "rec.focus(); rec.select();"
+  },
+  {
+   "id": "F-197",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Expedição: Tab depois do KG da última loja volta o cursor para a loja anterior, e o que se digita a seguir apaga o KG dela",
+   "severidade": "critica",
+   "status": "verificado",
+   "origem": "diabo",
+   "rodada": "C1-R06",
+   "criado": "2026-12-24T23:11:02.619Z",
+   "atualizado": "2026-12-24T23:20:00.384Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:11:02.619Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T23:12:46.428Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R06",
+     "nota": "v0.29.14: Recebido marcado; Tab no último campo nunca volta ao anterior; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T23:20:00.384Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R06",
+     "nota": "diabo-expedicao-tab-ultimo passa; regressão da Expedição 23 testes, 0 piorou. Só no robô, não no Chrome real"
+    }
+   ],
+   "ref": [
+    "F-186",
+    "F-006"
+   ],
+   "detalhe": "Na grade, KG da loja da linha 31 = 850, KG da linha 32 = 123, Tab: o cursor volta para a linha 31 com 850,000 marcado; digitar 7 troca 850 por 7, sem aviso. O conserto do F-186 não cobre: ao sair o campo grava, a tela é redesenhada, o 'ultimo' fica desconectado (ui.js:126) e cai na reserva 'volta' (ui.js:128). Já acontece no HEAD (v0.29.13), não é regressão. Testado só no robô, não no Chrome real.",
+   "esperado": "Tab no último campo não volta para o anterior (decisão v0.29.14) e não troca número de outra loja.",
+   "obtido": "linha 31 passa de 850,000 para 7,000.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R06/diabo-expedicao-tab-ultimo.json passos 5-12 (36=7,000 37=123,000); o mesmo resultado numa cópia do HEAD",
+   "sugestao": "Guardar a chave do último campo e, se ele foi redesenhado, não usar 'volta' (ou ficar na própria tela)."
+  },
+  {
+   "id": "F-198",
+   "tipo": "ideia-teste",
+   "tela": "divergencias",
+   "titulo": "T-217 passou mas não prova o Enter duplo em Salvar e lançar outro",
+   "severidade": "baixa",
+   "status": "verificado",
+   "origem": "diabo",
+   "rodada": "C1-R06",
+   "criado": "2026-12-24T23:11:02.685Z",
+   "atualizado": "2026-12-24T23:20:00.447Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:11:02.685Z",
+     "status": "contestado",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T23:20:00.447Z",
+     "de": "contestado",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R06",
+     "nota": "Procede: T-217 só aperta Salvar. diabo-salvar-e-outro-duplo aperta Salvar e lançar outro duas vezes, grava 1; guardado na regressão"
+    }
+   ],
+   "ref": [
+    "T-217"
+   ],
+   "detalhe": "O objetivo cita 'Salvar e lançar outro', mas os passos vão só até #mbox [data-mb=\"0\"] (Salvar). Rodei com data-mb=1 e Enter duas vezes: grava 1 registro (resistiu). Falta trocar o cenário guardado.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R06/divergencias-enter-duplo.json (só data-mb=0) e diabo-salvar-e-outro-duplo.json (passa, 1 registro)"
+  },
+  {
+   "id": "F-199",
+   "tipo": "teclado",
+   "tela": "divergencias",
+   "titulo": "Divergências: com a mesma pessoa em Separador e Pesos, Enter no botão de Pesos leva o cursor para o botão de Separador",
+   "severidade": "baixa",
+   "status": "a-validar",
+   "origem": "juiz",
+   "rodada": "C1-R06",
+   "criado": "2026-12-24T23:19:59.996Z",
+   "atualizado": "2026-12-24T23:19:59.996Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:19:59.996Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-187"
+   ],
+   "detalhe": "O conserto do F-187 procura o botão só por nome e campo (divergencias.js, data-pxn + data-pxc), e os grupos Separador, Atacado e Pesos usam o mesmo campo sep. O cursor vai para o primeiro. O valor do campo não muda por isso.",
+   "esperado": "O cursor fica no botão apertado",
+   "obtido": "O cursor vai para o botão de mesmo nome do grupo Separador",
+   "evidencia": "cenário .tribunal/cenarios/C1-R06/diabo-nome-repetido.json passos 17-18"
+  },
+  {
+   "id": "F-200",
+   "tipo": "teclado",
+   "tela": "divergencias",
+   "titulo": "Divergências: digitar na busca e apertar Tab logo em seguida traz o cursor de volta para a busca",
+   "severidade": "baixa",
+   "status": "a-validar",
+   "origem": "juiz",
+   "rodada": "C1-R06",
+   "criado": "2026-12-24T23:20:00.058Z",
+   "atualizado": "2026-12-24T23:20:00.058Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:20:00.058Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "O redesenho da busca roda 250 ms depois da última tecla e faz q.focus() mesmo que o usuário já tenha saído do campo (divergencias.js:302). O segundo Tab sai normalmente. Visto no robô, que aperta o Tab em menos de 250 ms.",
+   "esperado": "O cursor segue adiante",
+   "obtido": "Volta para a busca; o que se digitar entra na busca",
+   "evidencia": "cenário .tribunal/cenarios/C1-R06/diabo-tab-divergencias.json passos 3-6 (mostrado no rastro, sem conferência)"
   }
  ],
  "decisoes": [
@@ -17150,18 +17879,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "efeito colateral do conserto"
+    },
+    {
+     "quando": "2026-12-24T23:04:07.651Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado de novo e passa na v0.29.13; regressão da Expedição sem piora."
     }
    ],
    "achados": [
-    "F-163"
+    "F-182"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
-    "resultado": "falhou",
+    "rodada": "C1-R06",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "efeito colateral do conserto"
+    "obs": "Rodado de novo e passa na v0.29.13; regressão da Expedição sem piora."
    },
-   "atualizado": "2026-12-24T22:26:56.301Z"
+   "atualizado": "2026-12-24T23:04:07.651Z"
   },
   {
    "id": "T-208",
@@ -17176,18 +17912,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "efeito colateral do conserto"
+    },
+    {
+     "quando": "2026-12-24T23:04:07.714Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado de novo e passa na v0.29.13; regressão da Expedição sem piora."
     }
    ],
    "achados": [
-    "F-163"
+    "F-182"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
-    "resultado": "falhou",
+    "rodada": "C1-R06",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "efeito colateral do conserto"
+    "obs": "Rodado de novo e passa na v0.29.13; regressão da Expedição sem piora."
    },
-   "atualizado": "2026-12-24T22:26:56.377Z"
+   "atualizado": "2026-12-24T23:04:07.714Z"
   },
   {
    "id": "T-209",
@@ -17377,6 +18120,981 @@
     "obs": "o nome é tirado por preparo, não digitado; o salvar é por teclado"
    },
    "atualizado": "2026-12-24T22:27:13.575Z"
+  },
+  {
+   "id": "T-216",
+   "nome": "Divergências: ctrlz",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C1-R06/divergencias-ctrlz.json",
+   "criado": "2026-12-24T23:04:05.900Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:05.900Z",
+     "rodada": "C1-R06",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Peso e 2 divergências digitados; um Ctrl+Z zera M.div e S.peso. Rodado de novo, igual."
+    }
+   ],
+   "achados": [
+    "F-183"
+   ],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Peso e 2 divergências digitados; um Ctrl+Z zera M.div e S.peso. Rodado de novo, igual."
+   },
+   "atualizado": "2026-12-24T23:04:05.900Z"
+  },
+  {
+   "id": "T-217",
+   "nome": "Divergências: enter-duplo",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C1-R06/divergencias-enter-duplo.json",
+   "criado": "2026-12-24T23:04:05.964Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:05.964Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Prova que Enter repetido em Salvar não duplica; \"Salvar e lançar outro\", citado no objetivo, não foi testado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Prova que Enter repetido em Salvar não duplica; \"Salvar e lançar outro\", citado no objetivo, não foi testado."
+   },
+   "atualizado": "2026-12-24T23:04:05.964Z"
+  },
+  {
+   "id": "T-218",
+   "nome": "Divergências: erro-absurdo",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C1-R06/divergencias-erro-absurdo.json",
+   "criado": "2026-12-24T23:04:06.026Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:06.026Z",
+     "rodada": "C1-R06",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Loja 999 e recebido -5000 gravados (estado no passo 14)."
+    }
+   ],
+   "achados": [
+    "F-188"
+   ],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Loja 999 e recebido -5000 gravados (estado no passo 14)."
+   },
+   "atualizado": "2026-12-24T23:04:06.026Z"
+  },
+  {
+   "id": "T-219",
+   "nome": "Divergências: erro-letra",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C1-R06/divergencias-erro-letra.json",
+   "criado": "2026-12-24T23:04:06.088Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:06.088Z",
+     "rodada": "C1-R06",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "29O,5 gravado como rec 0 (passos 14-15)."
+    }
+   ],
+   "achados": [
+    "F-184"
+   ],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "29O,5 gravado como rec 0 (passos 14-15)."
+   },
+   "atualizado": "2026-12-24T23:04:06.088Z"
+  },
+  {
+   "id": "T-220",
+   "nome": "Divergências: erro-milhar",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C1-R06/divergencias-erro-milhar.json",
+   "criado": "2026-12-24T23:04:06.160Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:06.160Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Conferido no estado: 1.068,5 e 1.062 entram como 1068,5 e 1062."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Conferido no estado: 1.068,5 e 1.062 entram como 1068,5 e 1062."
+   },
+   "atualizado": "2026-12-24T23:04:06.160Z"
+  },
+  {
+   "id": "T-221",
+   "nome": "Divergências: esc",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C1-R06/divergencias-esc.json",
+   "criado": "2026-12-24T23:04:06.224Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:06.224Z",
+     "rodada": "C1-R06",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "Foco volta ao botão (bom) e o digitado some. Guardar rascunho é proposta, não decisão do dono."
+    }
+   ],
+   "achados": [
+    "F-189"
+   ],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "Foco volta ao botão (bom) e o digitado some. Guardar rascunho é proposta, não decisão do dono."
+   },
+   "atualizado": "2026-12-24T23:04:06.224Z"
+  },
+  {
+   "id": "T-222",
+   "nome": "Divergências: f5-meio",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C1-R06/divergencias-f5-meio.json",
+   "criado": "2026-12-24T23:04:06.292Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:06.292Z",
+     "rodada": "C1-R06",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "Perda no F5 comprovada; F5 logo depois de digitar o dono já mandou não mexer (D-007)."
+    }
+   ],
+   "achados": [
+    "F-189"
+   ],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "Perda no F5 comprovada; F5 logo depois de digitar o dono já mandou não mexer (D-007)."
+   },
+   "atualizado": "2026-12-24T23:04:06.292Z"
+  },
+  {
+   "id": "T-223",
+   "nome": "Divergências: f5-salvo",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C1-R06/divergencias-f5-salvo.json",
+   "criado": "2026-12-24T23:04:06.353Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:06.353Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Registro, recebido 290 e contador do menu conferidos depois do F5."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Registro, recebido 290 e contador do menu conferidos depois do F5."
+   },
+   "atualizado": "2026-12-24T23:04:06.353Z"
+  },
+  {
+   "id": "T-224",
+   "nome": "Divergências: filtros",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C1-R06/divergencias-filtros.json",
+   "criado": "2026-12-24T23:04:06.418Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:06.418Z",
+     "rodada": "C1-R06",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "Filtro Todas, busca e \"Nada com esses filtros\" conferidos; os quadros do alto e o filtro de loja só foram mostrados, não conferidos. A falha é o Tab preso."
+    },
+    {
+     "quando": "2026-12-24T23:19:59.448Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Passa na v0.29.14; quadros do alto só mostrados, não conferidos."
+    }
+   ],
+   "achados": [
+    "F-186"
+   ],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Passa na v0.29.14; quadros do alto só mostrados, não conferidos."
+   },
+   "atualizado": "2026-12-24T23:19:59.448Z"
+  },
+  {
+   "id": "T-225",
+   "nome": "Divergências: lancar",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C1-R06/divergencias-lancar.json",
+   "criado": "2026-12-24T23:04:06.482Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:06.482Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Lançamento pelo teclado conferido no estado. A perda do cursor no \"Usar\" está no rastro (passos 11-14), sem conferência; recebido 290,2 para um item em unidades não é realista."
+    },
+    {
+     "quando": "2026-12-24T23:19:59.509Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Cursor no Recebido depois do Usar (passo 12, só mostrado); 290,2 em item de unidades não é dado realista."
+    }
+   ],
+   "achados": [
+    "F-187"
+   ],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Cursor no Recebido depois do Usar (passo 12, só mostrado); 290,2 em item de unidades não é dado realista."
+   },
+   "atualizado": "2026-12-24T23:19:59.509Z"
+  },
+  {
+   "id": "T-226",
+   "nome": "Divergências: painel-exportar",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C1-R06/divergencias-painel-exportar.json",
+   "criado": "2026-12-24T23:04:06.557Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:06.557Z",
+     "rodada": "C1-R06",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "Dica sem a contagem de aceitas comprovada. A geração de PDF e planilha só tem semErros como conferência (o aviso \"Arquivo salvo\" está no rastro)."
+    }
+   ],
+   "achados": [
+    "F-190"
+   ],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "Dica sem a contagem de aceitas comprovada. A geração de PDF e planilha só tem semErros como conferência (o aviso \"Arquivo salvo\" está no rastro)."
+   },
+   "atualizado": "2026-12-24T23:04:06.557Z"
+  },
+  {
+   "id": "T-227",
+   "nome": "Divergências: tab-preso",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C1-R06/divergencias-tab-preso.json",
+   "criado": "2026-12-24T23:04:06.619Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:06.619Z",
+     "rodada": "C1-R06",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Ciclo mês/busca reproduzido no cenário e no mapa do Tab."
+    },
+    {
+     "quando": "2026-12-24T23:19:59.389Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Com linhas na lista o Tab chega a + Nova. Lista vazia e aba Painel foram conferidas à parte pelo Juiz (vai ao menu)."
+    }
+   ],
+   "achados": [
+    "F-186"
+   ],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Com linhas na lista o Tab chega a + Nova. Lista vazia e aba Painel foram conferidas à parte pelo Juiz (vai ao menu)."
+   },
+   "atualizado": "2026-12-24T23:19:59.389Z"
+  },
+  {
+   "id": "T-228",
+   "nome": "Divergências: ver-editar",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C1-R06/divergencias-ver-editar.json",
+   "criado": "2026-12-24T23:04:06.683Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:06.683Z",
+     "rodada": "C1-R06",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "max 30 no passo 2 é menor que os 33 Tabs até o 1º botão da tela: não prova que a linha é inalcançável, e os passos seguintes apertam Enter no botão de tema e digitam na busca."
+    },
+    {
+     "quando": "2026-12-24T23:19:59.143Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Refeito: Tab chega à linha, Enter abre, status aceito e salvo conferidos no estado."
+    }
+   ],
+   "achados": [
+    "F-185"
+   ],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Refeito: Tab chega à linha, Enter abre, status aceito e salvo conferidos no estado."
+   },
+   "atualizado": "2026-12-24T23:19:59.143Z"
+  },
+  {
+   "id": "T-229",
+   "nome": "Controle de pedidos: abas",
+   "tela": "cpedidos",
+   "cenario": ".tribunal/cenarios/C1-R06/cpedidos-abas.json",
+   "criado": "2026-12-24T23:04:06.749Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:06.749Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Foco e ausência de erro conferidos nas 8 abas trocadas; conteúdo só conferido no Ranking."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Foco e ausência de erro conferidos nas 8 abas trocadas; conteúdo só conferido no Ranking."
+   },
+   "atualizado": "2026-12-24T23:04:06.749Z"
+  },
+  {
+   "id": "T-230",
+   "nome": "Controle de pedidos: atendimento-parcial",
+   "tela": "cpedidos",
+   "cenario": ".tribunal/cenarios/C1-R06/cpedidos-atendimento-parcial.json",
+   "criado": "2026-12-24T23:04:06.819Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:06.819Z",
+     "rodada": "C1-R06",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "Falta pesar no denominador comprovado. Se a decisão do CD deve sair do % atendido ainda não foi decidido pelo dono."
+    }
+   ],
+   "achados": [
+    "F-195"
+   ],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "Falta pesar no denominador comprovado. Se a decisão do CD deve sair do % atendido ainda não foi decidido pelo dono."
+   },
+   "atualizado": "2026-12-24T23:04:06.819Z"
+  },
+  {
+   "id": "T-231",
+   "nome": "Controle de pedidos: busca",
+   "tela": "cpedidos",
+   "cenario": ".tribunal/cenarios/C1-R06/cpedidos-busca.json",
+   "criado": "2026-12-24T23:04:06.882Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:06.882Z",
+     "rodada": "C1-R06",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Campo fica \"contrafile\" e a tabela vazia."
+    }
+   ],
+   "achados": [
+    "F-191"
+   ],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Campo fica \"contrafile\" e a tabela vazia."
+   },
+   "atualizado": "2026-12-24T23:04:06.882Z"
+  },
+  {
+   "id": "T-232",
+   "nome": "Controle de pedidos: contas",
+   "tela": "cpedidos",
+   "cenario": ".tribunal/cenarios/C1-R06/cpedidos-contas.json",
+   "criado": "2026-12-24T23:04:06.952Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:06.952Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "refazer",
+     "obs": "A conferência só exige enviado > 0 nas linhas de peso; a comparação com o peso líquido está só num \"mostrar\" (erros: [])."
+    },
+    {
+     "quando": "2026-12-24T23:04:12.217Z",
+     "rodada": "C1-R06",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "A conferência só exige enviado > 0 nas linhas de peso; a comparação com o peso líquido está só num \"mostrar\" (erros: [])."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "A conferência só exige enviado > 0 nas linhas de peso; a comparação com o peso líquido está só num \"mostrar\" (erros: [])."
+   },
+   "atualizado": "2026-12-24T23:04:12.217Z"
+  },
+  {
+   "id": "T-233",
+   "nome": "Controle de pedidos: desfazer",
+   "tela": "cpedidos",
+   "cenario": ".tribunal/cenarios/C1-R06/cpedidos-desfazer.json",
+   "criado": "2026-12-24T23:04:07.016Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:07.016Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Ctrl+Z tira as 146 linhas e mantém a pesagem."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Ctrl+Z tira as 146 linhas e mantém a pesagem."
+   },
+   "atualizado": "2026-12-24T23:04:07.016Z"
+  },
+  {
+   "id": "T-234",
+   "nome": "Controle de pedidos: envio",
+   "tela": "cpedidos",
+   "cenario": ".tribunal/cenarios/C1-R06/cpedidos-envio.json",
+   "criado": "2026-12-24T23:04:07.084Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:07.084Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Envio pelo teclado, sem duplicar; a conferência compara a quantidade de linhas, não os valores."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Envio pelo teclado, sem duplicar; a conferência compara a quantidade de linhas, não os valores."
+   },
+   "atualizado": "2026-12-24T23:04:07.084Z"
+  },
+  {
+   "id": "T-235",
+   "nome": "Controle de pedidos: f5 imediato",
+   "tela": "cpedidos",
+   "cenario": ".tribunal/cenarios/C1-R06/cpedidos-f5-imediato.json",
+   "criado": "2026-12-24T23:04:07.148Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:07.148Z",
+     "rodada": "C1-R06",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Envio perdido com F5 imediato: mesma raiz do F-014 (dono decidiu não mexer, D-007)."
+    }
+   ],
+   "achados": [
+    "F-014"
+   ],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Envio perdido com F5 imediato: mesma raiz do F-014 (dono decidiu não mexer, D-007)."
+   },
+   "atualizado": "2026-12-24T23:04:07.148Z"
+  },
+  {
+   "id": "T-236",
+   "nome": "Controle de pedidos: f5",
+   "tela": "cpedidos",
+   "cenario": ".tribunal/cenarios/C1-R06/cpedidos-f5.json",
+   "criado": "2026-12-24T23:04:07.215Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:07.215Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "146 linhas continuam depois do F5 e o reenvio não duplica."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "146 linhas continuam depois do F5 e o reenvio não duplica."
+   },
+   "atualizado": "2026-12-24T23:04:07.215Z"
+  },
+  {
+   "id": "T-237",
+   "nome": "Controle de pedidos: filtro-teclado",
+   "tela": "cpedidos",
+   "cenario": ".tribunal/cenarios/C1-R06/cpedidos-filtro-teclado.json",
+   "criado": "2026-12-24T23:04:07.274Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:07.274Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Turno e loja conferidos; em Situação só foco e ausência de erro."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Turno e loja conferidos; em Situação só foco e ausência de erro."
+   },
+   "atualizado": "2026-12-24T23:04:07.274Z"
+  },
+  {
+   "id": "T-238",
+   "nome": "Controle de pedidos: fora-do-padrao",
+   "tela": "cpedidos",
+   "cenario": ".tribunal/cenarios/C1-R06/cpedidos-fora-do-padrao.json",
+   "criado": "2026-12-24T23:04:07.339Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:07.339Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Aviso e linha +100% conferidos."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Aviso e linha +100% conferidos."
+   },
+   "atualizado": "2026-12-24T23:04:07.339Z"
+  },
+  {
+   "id": "T-239",
+   "nome": "Controle de pedidos: hoje-depois-de-enviar",
+   "tela": "cpedidos",
+   "cenario": ".tribunal/cenarios/C1-R06/cpedidos-hoje-depois-de-enviar.json",
+   "criado": "2026-12-24T23:04:07.402Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:07.402Z",
+     "rodada": "C1-R06",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Lista Turno segue em 17/12 depois de enviar 18/12."
+    }
+   ],
+   "achados": [
+    "F-194"
+   ],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Lista Turno segue em 17/12 depois de enviar 18/12."
+   },
+   "atualizado": "2026-12-24T23:04:07.402Z"
+  },
+  {
+   "id": "T-240",
+   "nome": "Controle de pedidos: importar-substitui",
+   "tela": "cpedidos",
+   "cenario": ".tribunal/cenarios/C1-R06/cpedidos-importar-substitui.json",
+   "criado": "2026-12-24T23:04:07.464Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:07.464Z",
+     "rodada": "C1-R06",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "146 linhas viram 1 sem janela nem menção; Ctrl+Z recupera na mesma sessão."
+    }
+   ],
+   "achados": [
+    "F-192"
+   ],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "146 linhas viram 1 sem janela nem menção; Ctrl+Z recupera na mesma sessão."
+   },
+   "atualizado": "2026-12-24T23:04:07.464Z"
+  },
+  {
+   "id": "T-241",
+   "nome": "Controle de pedidos: importar",
+   "tela": "cpedidos",
+   "cenario": ".tribunal/cenarios/C1-R06/cpedidos-importar.json",
+   "criado": "2026-12-24T23:04:07.526Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:07.526Z",
+     "rodada": "C1-R06",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Célula de texto 1.068,5 aparece como 0 kg."
+    }
+   ],
+   "achados": [
+    "F-193"
+   ],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Célula de texto 1.068,5 aparece como 0 kg."
+   },
+   "atualizado": "2026-12-24T23:04:07.526Z"
+  },
+  {
+   "id": "T-242",
+   "nome": "Controle de pedidos: planilha",
+   "tela": "cpedidos",
+   "cenario": ".tribunal/cenarios/C1-R06/cpedidos-planilha.json",
+   "criado": "2026-12-24T23:04:07.586Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:04:07.586Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "refazer",
+     "obs": "Só foco e semErros como conferência; nada exige que o arquivo tenha sido salvo."
+    },
+    {
+     "quando": "2026-12-24T23:04:12.290Z",
+     "rodada": "C1-R06",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "Só foco e semErros como conferência; nada exige que o arquivo tenha sido salvo."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "Só foco e semErros como conferência; nada exige que o arquivo tenha sido salvo."
+   },
+   "atualizado": "2026-12-24T23:04:12.290Z"
+  },
+  {
+   "id": "T-243",
+   "nome": "Divergências: linha, Espaço, Esc e Salvar voltam à linha",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C1-R06/diabo-linha-salvar-volta.json",
+   "criado": "2026-12-24T23:19:59.207Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:19:59.207Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Foco conferido na mesma linha depois de Esc e de Salvar."
+    }
+   ],
+   "achados": [
+    "F-185"
+   ],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Foco conferido na mesma linha depois de Esc e de Salvar."
+   },
+   "atualizado": "2026-12-24T23:19:59.207Z"
+  },
+  {
+   "id": "T-244",
+   "nome": "Divergências: Enter duas vezes na linha não altera o registro",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C1-R06/diabo-enter-duplo-linha.json",
+   "criado": "2026-12-24T23:19:59.269Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:19:59.269Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Registro, enviado e janela conferidos."
+    }
+   ],
+   "achados": [
+    "F-185"
+   ],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Registro, enviado e janela conferidos."
+   },
+   "atualizado": "2026-12-24T23:19:59.269Z"
+  },
+  {
+   "id": "T-245",
+   "nome": "Divergências: excluir pela linha só com teclado",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C1-R06/diabo-excluir-linha.json",
+   "criado": "2026-12-24T23:19:59.330Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:19:59.330Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Confere que sobram 2 registros e que há foco; não confere qual saiu."
+    }
+   ],
+   "achados": [
+    "F-185"
+   ],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Confere que sobram 2 registros e que há foco; não confere qual saiu."
+   },
+   "atualizado": "2026-12-24T23:19:59.330Z"
+  },
+  {
+   "id": "T-246",
+   "nome": "Divergências: editar, Usar e digitar o Recebido troca o valor",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C1-R06/diabo-usar-em-edicao.json",
+   "criado": "2026-12-24T23:19:59.567Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:19:59.567Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "rec marcado (sel 0-3) e gravado 285, conferido no estado."
+    }
+   ],
+   "achados": [
+    "F-196",
+    "F-187"
+   ],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "rec marcado (sel 0-3) e gravado 285, conferido no estado."
+   },
+   "atualizado": "2026-12-24T23:19:59.567Z"
+  },
+  {
+   "id": "T-247",
+   "nome": "Expedição: Tab depois do KG da última loja não volta à anterior",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R06/diabo-expedicao-tab-ultimo.json",
+   "criado": "2026-12-24T23:19:59.625Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:19:59.625Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Foco direto só até o 1º campo; confere que a linha 31 segue 850,000."
+    }
+   ],
+   "achados": [
+    "F-197"
+   ],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Foco direto só até o 1º campo; confere que a linha 31 segue 850,000."
+   },
+   "atualizado": "2026-12-24T23:19:59.625Z"
+  },
+  {
+   "id": "T-248",
+   "nome": "Divergências: Enter duplo em Salvar e lançar outro não grava duas",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C1-R06/diabo-salvar-e-outro-duplo.json",
+   "criado": "2026-12-24T23:19:59.686Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:19:59.686Z",
+     "rodada": "C1-R06",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Aperta data-mb=1 duas vezes; 1 registro conferido. Cobre o que faltava no T-217."
+    }
+   ],
+   "achados": [
+    "F-198"
+   ],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Aperta data-mb=1 duas vezes; 1 registro conferido. Cobre o que faltava no T-217."
+   },
+   "atualizado": "2026-12-24T23:19:59.686Z"
+  },
+  {
+   "id": "T-249",
+   "nome": "Tab no último campo: divergencias",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C1-R06/diabo-tab-divergencias.json",
+   "criado": "2026-12-24T23:19:59.744Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:19:59.744Z",
+     "rodada": "C1-R06",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "Só confere \"sem erros\": não prova que o cursor não voltou ao campo anterior. Falta conferir activeElement e o valor do campo."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "Só confere \"sem erros\": não prova que o cursor não voltou ao campo anterior. Falta conferir activeElement e o valor do campo."
+   },
+   "atualizado": "2026-12-24T23:19:59.744Z"
+  },
+  {
+   "id": "T-250",
+   "nome": "Tab no último campo: expedicao",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R06/diabo-tab-expedicao.json",
+   "criado": "2026-12-24T23:19:59.808Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:19:59.808Z",
+     "rodada": "C1-R06",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "Só confere \"sem erros\": não prova que o cursor não voltou ao campo anterior. Falta conferir activeElement e o valor do campo."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "Só confere \"sem erros\": não prova que o cursor não voltou ao campo anterior. Falta conferir activeElement e o valor do campo."
+   },
+   "atualizado": "2026-12-24T23:19:59.808Z"
+  },
+  {
+   "id": "T-251",
+   "nome": "Tab no último campo: relatorios",
+   "tela": "relatorios",
+   "cenario": ".tribunal/cenarios/C1-R06/diabo-tab-relatorios.json",
+   "criado": "2026-12-24T23:19:59.872Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:19:59.872Z",
+     "rodada": "C1-R06",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "Só confere \"sem erros\": não prova que o cursor não voltou ao campo anterior. Falta conferir activeElement e o valor do campo."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "Só confere \"sem erros\": não prova que o cursor não voltou ao campo anterior. Falta conferir activeElement e o valor do campo."
+   },
+   "atualizado": "2026-12-24T23:19:59.872Z"
+  },
+  {
+   "id": "T-252",
+   "nome": "Tab no último campo: separacao",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/C1-R06/diabo-tab-separacao.json",
+   "criado": "2026-12-24T23:19:59.935Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:19:59.935Z",
+     "rodada": "C1-R06",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "Só confere \"sem erros\": não prova que o cursor não voltou ao campo anterior. Falta conferir activeElement e o valor do campo."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R06",
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "Só confere \"sem erros\": não prova que o cursor não voltou ao campo anterior. Falta conferir activeElement e o valor do campo."
+   },
+   "atualizado": "2026-12-24T23:19:59.935Z"
   }
  ],
  "teclado": {
@@ -17571,6 +19289,30 @@
    "obs": "Entra, sai e não deixa nada agir atrás; mês cheio corta lojas (F-155)",
    "rodada": "C1-R05",
    "atualizado": "2026-12-24T22:49:11.550Z"
+  },
+  "divergencias": {
+   "historico": [
+    {
+     "rodada": "C1-R06",
+     "nota": 3
+    }
+   ],
+   "nota": 3,
+   "obs": "Abre pela linha, Usar e botões de nome mantêm o cursor; falta desfazer (F-183) e Esc perguntar (F-189)",
+   "rodada": "C1-R06",
+   "atualizado": "2026-12-24T23:50:13.803Z"
+  },
+  "cpedidos": {
+   "historico": [
+    {
+     "rodada": "C1-R06",
+     "nota": 3
+    }
+   ],
+   "nota": 3,
+   "obs": "Abas, listas e botões pelo teclado; 31 Tab até o primeiro botão",
+   "rodada": "C1-R06",
+   "atualizado": "2026-12-24T23:50:13.880Z"
   }
  },
  "diabo": {

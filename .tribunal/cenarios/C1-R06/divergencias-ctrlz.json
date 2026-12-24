@@ -1,0 +1,224 @@
+{
+ "nome": "Divergências: ctrlz",
+ "objetivo": "Depois de pesar e lançar 2 divergências, um Ctrl+Z desfaz só a última divergência; o peso fica.",
+ "tela": "#divergencias",
+ "prep": [
+  "amostra",
+  {
+   "js": "const l=(t,lj,c,p,f,u,e)=>[t,'','','',lj,'',c,p,'',f,u,'',e];M.cp=(M.cp||[]).concat([l('22/12/2026','21','1001','PATINHO BOVINO KG','Friboi','kg',312.5),l('23/12/2026','21','1001','PATINHO BOVINO KG','Friboi','kg',298.4),l('23/12/2026','21','2002','ARROZ EMPORIO SAO JOAO 2KG','Camil','un',120),l('23/12/2026','8','3003','PETIT SUISSE 320G','Danone','un',48)]);salvarJa();desenhar();",
+   "nome": "dados de partida"
+  }
+ ],
+ "relogio": "2026-12-24T23:40:00",
+ "passos": [
+  {
+   "ir": "#peso"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 80
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "ir": "#divergencias"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#dvNova"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Nova"
+    }
+   }
+  },
+  {
+   "digitar": "700100"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "21"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-df=\"prod\"]"
+    }
+   },
+   "max": 80
+  },
+  {
+   "digitar": "PATINHO"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-df=\"env\"]"
+    }
+   },
+   "max": 80
+  },
+  {
+   "digitar": "298,4"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-df=\"rec\"]"
+    }
+   },
+   "max": 80
+  },
+  {
+   "digitar": "290"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#mbox [data-mb=\"0\"]"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "JSON.stringify((M.div||[]).map(x=>({nf:x.nf,loja:x.loja,cod:x.cod,prod:x.prod,tipo:x.tipo,turno:x.turno,env:x.env,rec:x.rec,un:x.un,status:x.status,sep:x.sep,resolvido:x.resolvido})))"
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#dvNova"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Nova"
+    }
+   }
+  },
+  {
+   "digitar": "700100"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-df=\"prod\"]"
+    }
+   },
+   "max": 80
+  },
+  {
+   "digitar": "PETIT"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-df=\"env\"]"
+    }
+   },
+   "max": 80
+  },
+  {
+   "digitar": "48"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-df=\"rec\"]"
+    }
+   },
+   "max": 80
+  },
+  {
+   "digitar": "40"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#mbox [data-mb=\"0\"]"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "JSON.stringify((M.div||[]).map(x=>({nf:x.nf,loja:x.loja,cod:x.cod,prod:x.prod,tipo:x.tipo,turno:x.turno,env:x.env,rec:x.rec,un:x.un,status:x.status,sep:x.sep,resolvido:x.resolvido})))"
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "conferir": {
+    "js": "M.div.length===2 && Object.values(S.peso).some(x=>x.H===312.5)"
+   }
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "JSON.stringify((M.div||[]).map(x=>({nf:x.nf,loja:x.loja,cod:x.cod,prod:x.prod,tipo:x.tipo,turno:x.turno,env:x.env,rec:x.rec,un:x.un,status:x.status,sep:x.sep,resolvido:x.resolvido})))"
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso)"
+  },
+  {
+   "conferir": {
+    "js": "(M.div||[]).length===1 && Object.values(S.peso).some(x=>x.H===312.5)"
+   },
+   "fotoDepois": "ctrlz"
+  }
+ ]
+}

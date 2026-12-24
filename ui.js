@@ -49,7 +49,7 @@ function aVista(el, antes) {
 /* ---------- teclado: setas e Enter andam entre os campos de preenchimento (pedido do Thiago, 06/12) ---------- */
 /** Seletor de um elemento pelos atributos data-* e id (para achar o mesmo elemento depois de redesenhar). */
 function chaveDe(el) {
-  if (!el || !el.tagName || !/^(INPUT|SELECT|TEXTAREA|BUTTON|A|SUMMARY|LABEL)$/.test(el.tagName)) return null;
+  if (!el || !el.tagName || !/^(INPUT|SELECT|TEXTAREA|BUTTON|A|SUMMARY|LABEL|TR)$/.test(el.tagName)) return null;
   // o rótulo que abre a escolha de arquivo (Importar PDF…) vale pelo "for": depois de importar, o cursor volta a ele (F-067, 19/12)
   const at = [...el.attributes].filter(a => a.name.indexOf('data-') === 0 || a.name === 'id' || (el.tagName === 'LABEL' && a.name === 'for')); if (!at.length) return null;
   return el.tagName.toLowerCase() + at.map(a => '[' + a.name + '="' + CSS.escape(a.value) + '"]').join('');
@@ -119,10 +119,11 @@ function devolverCursor(v) {
   if (v.el.isConnected && v.el.getClientRects().length) { v.el.focus(); try { if (v.el.select && v.el.type !== 'checkbox' && v.el.type !== 'radio') v.el.select(); } catch (e) {} }
   else if (!focarPrimeiro(v.chaves, true, '')) focarTela();   // o botão e o que vinha depois sumiram (ex.: 'Tirar' o pedido): a própria tela, e o Tab segue dela (F-066, 19/12)
 }
-function levarSePerder(chaves, volta) {
+function levarSePerder(chaves, volta, ultimo) {
   if (!chaves.length && !(volta && volta.length)) return;
   setTimeout(() => {   // depois que o navegador terminou a troca de campo
     const ativo = document.activeElement; if (ativo && ativo !== document.body && ativo.isConnected) return;   // o cursor chegou em algum lugar: nada a fazer
+    if (ultimo) return;   // F-186/F-197 (24/12): Tab no último campo da página — voltar ao anterior trocaria o valor de outra linha
     // se tudo o que vinha depois sumiu (ex.: o cartão saiu da aba), o anterior que ainda existe; por último, a própria tela
     if (!focarPrimeiro(chaves, true) && volta && !focarPrimeiro(volta, true)) focarTela();
   });
@@ -131,7 +132,7 @@ document.addEventListener('keydown', e => {
   if (e.key !== 'Tab' || e.ctrlKey || e.altKey || e.metaKey) return;
   if (!e.shiftKey) { saiuComTab = true; setTimeout(() => { saiuComTab = false; }); }
   const de = e.target; if (!de || !/^(INPUT|SELECT|TEXTAREA)$/.test(de.tagName) || !de.closest('main')) return;   // só campo de preencher grava ao sair
-  const L = focaveis(); levarSePerder(chavesAdiante(de, e.shiftKey, false, 150, L), chavesAdiante(de, !e.shiftKey, false, 12, L));
+  const L = focaveis(), adiante = chavesAdiante(de, e.shiftKey, false, 150, L); levarSePerder(adiante, chavesAdiante(de, !e.shiftKey, false, 12, L), adiante.length ? null : de);
 }, true);
 document.addEventListener('mousedown', e => {
   const para = e.target.closest && e.target.closest(FOCAVEIS), de = document.activeElement, c = para && chaveDe(para);

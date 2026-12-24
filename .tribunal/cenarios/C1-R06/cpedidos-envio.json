@@ -1,0 +1,64 @@
+{
+ "nome": "Controle de pedidos: envio",
+ "objetivo": "Abrir pela busca, enviar o dia pelo teclado, Enter duas vezes não duplica; linhas batem com o estado; foco depois de enviar",
+ "prep": [
+  "amostra",
+  {
+   "js": "const G=linhasPeso(); G[0].linhas.forEach(x=>{S.peso[x.k]={H:Math.round(x.ped+Number(x.I)*2+25)}}); mudou(); desenhar()",
+   "nome": "preparo: pesa só os lotes da 1ª loja"
+  }
+ ],
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "controle de ped"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cpedidos'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#cpEnviar"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "aviso": {
+     "contem": "enviado ao Controle"
+    },
+    "js": "M.cp.length>0 && M.cp.length===linhasControleDia().length"
+   },
+   "fotoDepois": "enviado"
+  },
+  {
+   "mostrar": "document.activeElement.id || document.activeElement.tagName"
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "js": "M.cp.length===linhasControleDia().length"
+   }
+  },
+  {
+   "mostrar": "(()=>{const c={};M.cp.forEach(r=>{const k=r[8]+' | '+r[15];c[k]=(c[k]||0)+1});return JSON.stringify([M.cp.length,c])})()"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#cpEnviar"
+    }
+   }
+  }
+ ]
+}

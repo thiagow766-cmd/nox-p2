@@ -1,0 +1,66 @@
+{
+ "nome": "Controle de pedidos: importar-substitui",
+ "objetivo": "Importar planilha com menos linhas de um turno já guardado não pode apagar as outras sem avisar; Ctrl+Z recupera",
+ "prep": [
+  "amostra",
+  {
+   "js": "const G=linhasPeso(); G[0].linhas.forEach(x=>{S.peso[x.k]={H:Math.round(x.ped+Number(x.I)*2+25)}}); mudou(); desenhar()",
+   "nome": "preparo: pesa só os lotes da 1ª loja"
+  },
+  {
+   "js": "const t=S.turno; ['2026-12-15','2026-12-16','2026-12-17'].forEach(d=>{S.turno=d; cpEnviar();}); S.turno=t; S.cpEnviado=''; mudou(); desenhar()",
+   "nome": "preparo: 3 turnos anteriores no controle"
+  }
+ ],
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "esperar": 900
+  },
+  {
+   "js": "undoZerar()",
+   "nome": "preparo: zera o desfazer"
+  },
+  {
+   "mostrar": "M.cp.filter(r=>r[0]==='17/12/2026').length"
+  },
+  {
+   "arquivos": [
+    "cpedidos-historico.xlsx"
+   ]
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "label[for=\"cpXl\"]"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "(M.cp||[]).some(r=>r[0]==='10/12/2026')"
+   }
+  },
+  {
+   "mostrar": "'17/12 agora: '+M.cp.filter(r=>r[0]==='17/12/2026').length+' | janela aberta: '+!document.querySelector('#modal').hidden+' | aviso: '+document.querySelector('#toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "M.cp.filter(r=>r[0]==='17/12/2026').length>1 || /substitu/i.test(document.querySelector('#toast').textContent+document.querySelector('#mbox').textContent)"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Control+z",
+   "conferir": {
+    "js": "M.cp.filter(r=>r[0]==='17/12/2026').length>100"
+   }
+  }
+ ],
+ "tela": "#cpedidos"
+}

@@ -1,0 +1,58 @@
+{
+ "nome": "Controle de pedidos: fora-do-padrao",
+ "objetivo": "Com 3 turnos anteriores, um pedido em dobro numa loja aparece em Fora do padrão depois do envio",
+ "prep": [
+  "amostra",
+  {
+   "js": "const t=S.turno; ['2026-12-15','2026-12-16','2026-12-17'].forEach(d=>{S.turno=d; cpEnviar();}); S.turno=t; S.cpEnviado=''; mudou(); desenhar()",
+   "nome": "preparo: 3 turnos anteriores no controle"
+  },
+  {
+   "js": "const r=S.recs.find(r=>r.dest==='3'&&r.cod==='684563'); window._q=r.qPed; r.qPed=r.qPed*2; mudou(); desenhar()",
+   "nome": "preparo: Loja 3 pede o dobro da batata hoje"
+  }
+ ],
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#cpedidos",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#cpEnviar"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "aviso": {
+     "contem": "fora do padrão"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-cpa=\"fora\"]"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "texto": {
+     "seletor": "#v-cpedidos tbody",
+     "contem": "+100%"
+    }
+   },
+   "fotoDepois": "fora"
+  },
+  {
+   "mostrar": "document.querySelector('#v-cpedidos tbody').textContent.slice(0,200)"
+  }
+ ]
+}

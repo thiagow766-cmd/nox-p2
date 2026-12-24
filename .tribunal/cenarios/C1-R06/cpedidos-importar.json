@@ -1,0 +1,69 @@
+{
+ "nome": "Controle de pedidos: importar",
+ "objetivo": "Trazer histórico da planilha pelo teclado: números como texto (1.068,5) têm de entrar certos e substituir um turno já guardado deve avisar",
+ "prep": [
+  "amostra",
+  {
+   "js": "const G=linhasPeso(); G[0].linhas.forEach(x=>{S.peso[x.k]={H:Math.round(x.ped+Number(x.I)*2+25)}}); mudou(); desenhar()",
+   "nome": "preparo: pesa só os lotes da 1ª loja"
+  },
+  {
+   "js": "const t=S.turno; ['2026-12-15','2026-12-16','2026-12-17'].forEach(d=>{S.turno=d; cpEnviar();}); S.turno=t; S.cpEnviado=''; mudou(); desenhar()",
+   "nome": "preparo: 3 turnos anteriores no controle"
+  }
+ ],
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "arquivos": [
+    "cpedidos-historico.xlsx"
+   ]
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "label[for=\"cpXl\"]"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "(M.cp||[]).some(r=>r[0]==='10/12/2026')"
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(M.cp.filter(r=>r[6]==='999001'||r[6]==='999002').map(r=>[r[0],r[4],r[6],r[11],r[12],r[15]]))"
+  },
+  {
+   "mostrar": "(()=>{return 'linhas do turno 17/12 depois: '+M.cp.filter(r=>r[0]==='17/12/2026').length+' | toast: '+document.querySelector('#toast').textContent+' | foco: '+(document.activeElement.id||document.activeElement.tagName)+' '+document.activeElement.textContent.slice(0,40)})()"
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-cpedidos tbody tr')].filter(t=>/999/.test(t.textContent)).map(t=>[...t.cells].map(c=>c.textContent).join(';')).join(' // ')"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#cpT"
+    }
+   },
+   "max": 30
+  },
+  {
+   "tecla": "End"
+  },
+  {
+   "mostrar": "cpTurno+' | '+[...document.querySelectorAll('#v-cpedidos tbody tr')].map(t=>[...t.cells].map(c=>c.textContent).join(';')).join(' // ')"
+  },
+  {
+   "conferir": {
+    "js": "M.cp.some(r=>r[6]==='999001'&&(r[11]===1068.5||r[11]==='1068.5'||n_(r[11])===1068.5))"
+   },
+   "fotoDepois": "importado"
+  }
+ ],
+ "tela": "#cpedidos"
+}

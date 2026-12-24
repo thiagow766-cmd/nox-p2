@@ -318,6 +318,10 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
 - Dados do preview não vão sozinhos para o site do GitHub: levar por Cadastros → Backup (.json) e restaurar.
 - Código: repositório thiagow766-cmd/nox-p2 (index.html, app.css, seeds.js, parser.js, core.js, ui.js, triagem.js, atacado.js, operacao.js, memoria.js, cadastros.js, folhas.js, pallet3d.js, cpedidos.js, expedicao.js, divergencias.js, inicio.js, README.md; desde a v0.9.2 também sw.js, backup.js (v0.9.3), amarracao.js (v0.9.4), inventario.js (v0.9.5), manifest.webmanifest, icons/ e claude/app_p2_decisoes.md). Ordem dos scripts: seeds, parser, core, ui, triagem, atacado, operacao, memoria, cadastros, folhas, amarracao, pallet3d, cpedidos, expedicao, divergencias, inventario, backup, inicio.
 - Dados no navegador: desde a v0.12.0 no IndexedDB "noxp2-dados" (dia = S, o turno; cad = M: cadastros, cp, exp, div, gtin, inv…); localStorage só como reserva e para preferências (noxp2-tema, noxp2-menu). Cópias de backup no IndexedDB "noxp2-backup" (copias, cfg com a pasta escolhida).
+- v0.29.14 (24/12/2026) — Teclado nas Divergências (rodada C1-R06 do Tribunal; só na branch de trabalho; não publicado):
+  - As linhas da lista entram no Tab; Enter ou Espaço abre a divergência.
+  - Depois do "Usar" do Puxar do turno o cursor vai para o Recebido; os botões de nome mantêm o cursor.
+  - Tab no último campo da tela não volta mais para o campo anterior.
 - v0.29.13 (24/12/2026) — Teclado na Expedição, no Painel e no Modo TV (rodada C1-R05 do Tribunal; só na branch de trabalho; não publicado):
   - Grade da Expedição: só o Delete apaga a célula (o Backspace não apaga mais) e o aviso diz o que saiu; Enter em botão ou link é do botão; Esc no painel grava e volta para a grade.
   - Painel: o mapa de calor entra no Tab; setas andam entre os quadrados e Enter abre o dia.

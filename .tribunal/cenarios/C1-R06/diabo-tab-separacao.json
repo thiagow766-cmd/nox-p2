@@ -1,0 +1,32 @@
+{
+ "nome": "diabo tab ultimo separacao",
+ "objetivo": "Tab no último campo da página não volta ao anterior; foco direto só para chegar.",
+ "tela": "#separacao",
+ "prep": "amostra",
+ "passos": [
+  {
+   "focar": "[data-obs=\"31\"]"
+  },
+  {
+   "digitar": "ok"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a.tagName+' '+[...a.attributes].map(x=>x.name+'='+x.value.slice(0,20)).filter(x=>/^(id|data-)/.test(x)).join(' ')+' val='+(a.value||'')})()"
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a.tagName+' '+[...a.attributes].map(x=>x.name+'='+x.value.slice(0,20)).filter(x=>/^(id|data-)/.test(x)).join(' ')+' val='+(a.value||'')})()",
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}
