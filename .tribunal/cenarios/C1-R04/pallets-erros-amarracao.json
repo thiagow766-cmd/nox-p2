@@ -1,0 +1,96 @@
+{
+ "nome": "Pallets 3D: amarração digitada errada na Triagem",
+ "objetivo": "Erro de digitação (80 camadas no lugar de 8, e 210 cx/camada no lugar de 21) tem que ser barrado ou avisado antes de virar pallet no desenho (preparo: Triagem por endereço, chega ao campo por Tab)",
+ "tela": "#triagem",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Abrir / fechar"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "existe": "input[data-c=\"1120924\"][data-f=\"lay\"]"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.c==='1120924'&&document.activeElement.dataset.f==='lay'"
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "210"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "(a=>a.dataset.c+' '+a.dataset.f+' = '+a.value+' | campo lay agora mostra '+document.querySelector('input[data-c=\"1120924\"][data-f=\"lay\"]').value)(document.activeElement)"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "80"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "JSON.stringify((i=>[i.lay,i.alt,i.calc.cx,i.calc.P,i.calc.n,i.calc.rest])(itens().find(i=>i.cod==='1120924')))"
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "pallets"
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "js": "location.hash==='#pallets'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "SOBREMESA"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "texto": {
+     "seletor": "#cap1",
+     "contem": "SOBREMESA"
+    }
+   },
+   "foto": "absurdo"
+  },
+  {
+   "mostrar": "$('cap2').textContent+' || '+$('amarrLeg').textContent"
+  },
+  {
+   "conferir": {
+    "js": "/confira|absurd|muito alt|acima|estranh/i.test($('v-pallets').textContent)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "nome": "Folhas: sem turno importado, avisa e não gera folha vazia",
+ "objetivo": "Banco vazio: a tela diz que não há nada, os botões de baixar não geram PDF sem dados, e há saída pelo teclado para a Triagem",
+ "prep": "vazio",
+ "largura": 1536,
+ "altura": 864,
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 60
+  },
+  {
+   "foto": "vazia"
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#sheet",
+     "contem": "Nada para mostrar"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 8
+  },
+  {
+   "js": "window.__avisos.push({texto:'(separador)'})",
+   "nome": "marca no registro de avisos do robô (ele não conta aviso repetido)"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "Nada para gerar"
+    }
+   }
+  },
+  {
+   "esperar": 3500
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#baixarDia"
+    }
+   }
+  },
+  {
+   "js": "window.__avisos.push({texto:'(separador)'})",
+   "nome": "marca no registro de avisos do robô (ele não conta aviso repetido)"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "Nada para gerar"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Ir para a Triagem"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "folhas"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#folhas'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "ArrowDown",
+   "ate": {
+    "valor": {
+     "seletor": "#fTipo",
+     "igual": "ep"
+    }
+   },
+   "max": 20
+  },
+  {
+   "esperar": 3500
+  },
+  {
+   "mostrar": "$('fTipo').value+' | '+$('sheet').textContent.slice(0,120)"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "foto": "ep-vazio"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 8
+  },
+  {
+   "js": "window.__avisos.push({texto:'(separador)'})",
+   "nome": "marca no registro de avisos do robô (ele não conta aviso repetido)"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "Nada para gerar"
+    }
+   }
+  },
+  {
+   "foto": "ep-baixado"
+  }
+ ],
+ "tela": "#folhas"
+}

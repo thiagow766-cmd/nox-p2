@@ -1,0 +1,49 @@
+{
+ "nome": "Folhas: dá para rolar a prévia só com teclado",
+ "objetivo": "Com o foco no botão Baixar PDF, PageDown rola a prévia de 12 páginas",
+ "prep": "amostra",
+ "largura": 1536,
+ "altura": 864,
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 5
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "tecla": "PageDown",
+   "vezes": 4,
+   "pausa": 300
+  },
+  {
+   "mostrar": "JSON.stringify([scrollY,$('sheetwrap').scrollTop,document.scrollingElement.scrollHeight])"
+  },
+  {
+   "conferir": {
+    "js": "scrollY+$('sheetwrap').scrollTop>500",
+    "semErros": true
+   }
+  },
+  {
+   "foto": "rolou"
+  }
+ ],
+ "tela": "#folhas"
+}

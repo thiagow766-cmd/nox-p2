@@ -1,0 +1,69 @@
+{
+ "nome": "Pallets 3D: girar e aproximar o desenho só pelo teclado",
+ "objetivo": "A tela pede 'arraste para girar, use a roda'. Confere se há algum jeito de teclado de girar/aproximar (preparo: tela aberta por endereço) Ajuste (24/12, F-132): o desenho recebe o cursor por Tab; as setas e + − agem ali.",
+ "tela": "#pallets",
+ "prep": "amostra",
+ "passos": [
+  {
+   "esperar": 1500
+  },
+  {
+   "js": "window._img=()=>{cena3d.cores();return $('cv').toDataURL()};window._a=_img()",
+   "nome": "guarda a imagem do desenho"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "IOG"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#stage"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "ArrowLeft",
+   "vezes": 5
+  },
+  {
+   "tecla": "ArrowUp",
+   "vezes": 3
+  },
+  {
+   "tecla": "+",
+   "vezes": 3
+  },
+  {
+   "tecla": "-",
+   "vezes": 3
+  },
+  {
+   "conferir": {
+    "js": "_img()!==_a"
+   }
+  },
+  {
+   "mostrar": "'stage tabindex='+$('stage').getAttribute('tabindex')+' canvas tabindex='+$('cv').getAttribute('tabindex')+' focaveis no palco='+$('stage').querySelectorAll('button,input,[tabindex]').length"
+  },
+  {
+   "foto": "depois-setas"
+  },
+  {
+   "js": "$('stage').dispatchEvent(new WheelEvent('wheel',{deltaY:-100,cancelable:true}))",
+   "nome": "CONTROLE (depois da conferência): simula a roda do mouse para provar que a comparação de imagem enxerga mudança de câmera"
+  },
+  {
+   "conferir": {
+    "js": "_img()!==_a && _a.length>20000"
+   }
+  }
+ ]
+}

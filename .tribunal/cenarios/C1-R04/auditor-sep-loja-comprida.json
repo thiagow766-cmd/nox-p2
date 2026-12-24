@@ -1,0 +1,15 @@
+{
+ "nome": "Auditor: folha de separação de loja com muitas linhas",
+ "objetivo": "2a página da loja identifica a loja? (25 itens fora da pré lançados por preparo na loja 1)",
+ "tela": "#folhas",
+ "prep": ["amostra", {"nome": "25 itens fora da pré na loja 1", "js": "(()=>{S.fora=S.fora||[];for(let k=1;k<=25;k++)S.fora.push({id:900+k,loja:'1',cod:String(8000+k),prod:'PRODUTO EXTRA '+String(k).padStart(2,'0'),uncx:1,cx:2,un:2});mudou();desenhar();})()"}],
+ "passos": [
+  {"esperar": 1200},
+  {"tecla": "Tab", "ate": {"foco": {"seletor": "#fLoja"}}, "max": 60},
+  {"tecla": "ArrowDown", "conferir": {"valor": {"seletor": "#fLoja", "igual": "1"}}},
+  {"tecla": "Tab", "ate": {"foco": {"seletor": "#baixar"}}, "max": 10},
+  {"tecla": "Enter", "conferir": {"aviso": {"contem": "LOJA_1"}}},
+  {"esperar": 1200},
+  {"foto": "sep"}
+ ]
+}

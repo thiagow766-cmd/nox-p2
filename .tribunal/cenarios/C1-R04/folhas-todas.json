@@ -1,0 +1,536 @@
+{
+ "nome": "Folhas: escolher as 12 folhas pela seta e baixar cada uma pelo teclado",
+ "objetivo": "Na tela Folhas (aberta por endereço), com pesos nas lojas 1 e 2 e NF na loja 3, escolher cada folha com seta e baixar com Enter; 12 arquivos sem erro",
+ "prep": [
+  "amostra",
+  {
+   "nome": "pesos nas 2 primeiras lojas (312,5 / 98,4 ...)",
+   "js": "(()=>{const G=linhasPeso();let n=0;G.slice(0,2).forEach(g=>g.linhas.forEach(x=>{const o=S.peso[x.k]=S.peso[x.k]||{};o.H=[312.5,98.4,150,201.7,77,88.8,120.3,64][n%8];o.M=30;n++;}));mudou();desenhar();})()"
+  },
+  {
+   "nome": "loja 3 com NF 4521 e qtde separada",
+   "js": "(()=>{S.nf=S.nf||{};const g=dadosSeparacao().find(g=>g.loja==='3');const qs={};g.U.forEach(x=>qs[x.k||x.cod]=7);S.nf['3']={nf:'4521',qs};mudou();desenhar();})()"
+  }
+ ],
+ "largura": 1536,
+ "altura": 864,
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Home",
+   "espera": {
+    "valor": {
+     "seletor": "#fTipo",
+     "igual": "id"
+    }
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "foto": "previa-id"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "IDENTIFICACAO"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "ArrowDown",
+   "espera": {
+    "valor": {
+     "seletor": "#fTipo",
+     "igual": "sep"
+    }
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "foto": "previa-sep"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "FOLHA_DE_SEPARACAO"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "ArrowDown",
+   "espera": {
+    "valor": {
+     "seletor": "#fTipo",
+     "igual": "nf"
+    }
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "foto": "previa-nf"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "COM_NF"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "ArrowDown",
+   "espera": {
+    "valor": {
+     "seletor": "#fTipo",
+     "igual": "bal"
+    }
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "foto": "previa-bal"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "BALANCA"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "ArrowDown",
+   "espera": {
+    "valor": {
+     "seletor": "#fTipo",
+     "igual": "tara"
+    }
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "foto": "previa-tara"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "FOLHA_DE_TARA"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "ArrowDown",
+   "espera": {
+    "valor": {
+     "seletor": "#fTipo",
+     "igual": "emp"
+    }
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "foto": "previa-emp"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "EMPILHADOR_2"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "ArrowDown",
+   "espera": {
+    "valor": {
+     "seletor": "#fTipo",
+     "igual": "ep"
+    }
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "foto": "previa-ep"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "EMPILHADOR_PALLETS"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "ArrowDown",
+   "espera": {
+    "valor": {
+     "seletor": "#fTipo",
+     "igual": "res"
+    }
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "foto": "previa-res"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "RESUMO_DO_DIA"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "ArrowDown",
+   "espera": {
+    "valor": {
+     "seletor": "#fTipo",
+     "igual": "peso"
+    }
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "foto": "previa-peso"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "PESAGEM"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "ArrowDown",
+   "espera": {
+    "valor": {
+     "seletor": "#fTipo",
+     "igual": "nao"
+    }
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "foto": "previa-nao"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "NAO_SEPARAR"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "ArrowDown",
+   "espera": {
+    "valor": {
+     "seletor": "#fTipo",
+     "igual": "mc"
+    }
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "foto": "previa-mc"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "MEMORIA"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "ArrowDown",
+   "espera": {
+    "valor": {
+     "seletor": "#fTipo",
+     "igual": "rn"
+    }
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "foto": "previa-rn"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "RESUMO_PARA_NOTA"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 8
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "salvarEstado": "est"
+  },
+  {
+   "mostrar": "JSON.stringify(linhasPeso().slice(0,2).map(g=>[g.loja,g.linhas.map(x=>[x.cod,x.H,x.I,x.J,x.K,x.L,x.M,x.N])]))"
+  },
+  {
+   "mostrar": "S.mcTs"
+  }
+ ],
+ "tela": "#folhas"
+}

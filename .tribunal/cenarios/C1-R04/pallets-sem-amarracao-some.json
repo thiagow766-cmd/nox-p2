@@ -1,0 +1,79 @@
+{
+ "nome": "Pallets 3D: produto classificado sem amarração some sem aviso",
+ "objetivo": "Classificar a LINGUICA 570043 como Unitário e digitar só as unidades por caixa (sem amarração), como num produto novo; a tela Pallets 3D tem que citar o produto ou dizer que há um fora (preparo: Triagem por endereço)",
+ "tela": "#triagem",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.act==='tipo'&&document.activeElement.dataset.c==='570043'&&document.activeElement.dataset.v==='unidade'"
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "(i=>JSON.stringify([i.tipo,i.lay,i.alt,i.uncx]))(itens().find(i=>i.cod==='570043'))+' aberto='+!!document.querySelector('input[data-c=\"570043\"][data-f=\"uncx\"]')"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.c==='570043'&&document.activeElement.dataset.f==='uncx'"
+   },
+   "max": 40
+  },
+  {
+   "digitar": "10"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "(i=>JSON.stringify([i.tipo,i.lay,i.alt,i.uncx,i.calc.cx,i.calc.falta]))(itens().find(i=>i.cod==='570043'))"
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "pallets"
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "js": "location.hash==='#pallets'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Dia inteiro"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "texto": {
+     "seletor": "#cap1",
+     "contem": "Dia inteiro"
+    }
+   },
+   "foto": "dia"
+  },
+  {
+   "mostrar": "$('cap1').textContent+' | '+$('cap2').textContent"
+  },
+  {
+   "conferir": {
+    "js": "/LINGUICA|fora|sem amarra|falta/i.test($('v-pallets').textContent)"
+   }
+  }
+ ]
+}

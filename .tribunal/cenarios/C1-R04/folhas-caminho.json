@@ -1,0 +1,123 @@
+{
+ "nome": "Folhas: abrir pela busca e baixar separação, identificação e PDF do dia",
+ "objetivo": "Do Painel, só teclado: abrir Folhas e PDFs, chegar em Folha, baixar a folha de separação, a identificação e o PDF do dia; conferir arquivos e foco depois de gerar",
+ "prep": "amostra",
+ "largura": 1536,
+ "altura": 864,
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "folhas"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#folhas'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 60
+  },
+  {
+   "foto": "aberta"
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#fTipo",
+     "igual": "sep"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 10
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "FOLHA_DE_SEPARACAO"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#baixarDia"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "SEPARACAO_DO_DIA"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#baixarDia"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#baixarId"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "IDENTIFICACAO_TURNO"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#baixarId",
+     "visivel": true
+    },
+    "semErros": true
+   }
+  },
+  {
+   "salvarEstado": "est"
+  }
+ ],
+ "tela": "#painel"
+}

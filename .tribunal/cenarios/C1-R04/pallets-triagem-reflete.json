@@ -1,0 +1,118 @@
+{
+ "nome": "Pallets 3D: mudar camadas e caixas por camada na Triagem e ver aqui",
+ "objetivo": "Mudar a amarração (os dois campos) de um produto na Triagem pelo teclado (preparo: Triagem aberta por endereço, chega ao campo por Tab), ir por Ctrl+K aos Pallets 3D e conferir a conta à mão: 431 cx em 12x10=120 -> 3 pallets + 71; F5 mantém",
+ "tela": "#triagem",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Abrir / fechar"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "existe": "input[data-c=\"1120924\"][data-f=\"lay\"]"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.c==='1120924'&&document.activeElement.dataset.f==='lay'"
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "(a=>a.dataset.c+' '+a.dataset.f+' = '+a.value+' | campo lay agora mostra '+document.querySelector('input[data-c=\"1120924\"][data-f=\"lay\"]').value)(document.activeElement)"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "10"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "JSON.stringify((i=>[i.lay,i.alt,i.calc.cx,i.calc.P,i.calc.n,i.calc.rest])(itens().find(i=>i.cod==='1120924')))"
+  },
+  {
+   "conferir": {
+    "js": "(i=>i.lay===12&&i.alt===10&&i.calc.P===120)(itens().find(i=>i.cod==='1120924'))"
+   }
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "pallets"
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "js": "location.hash==='#pallets'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "SOBREMESA"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "texto": {
+     "seletor": "#cap2",
+     "contem": "3 pallets de 120 cx + 1 com 71 cx"
+    }
+   },
+   "foto": "depois"
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#cap2",
+     "contem": "12 cx por camada × 10 camadas"
+    }
+   }
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 2000
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#plist",
+     "contem": "3 pallets de 120 cx + 1 com 71 cx"
+    }
+   }
+  },
+  {
+   "mostrar": "$('cap1').textContent"
+  }
+ ]
+}

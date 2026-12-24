@@ -1,0 +1,10 @@
+{
+ "nome": "Auditor: folha Não separar com loja já tirada; kg quebrado na Folha de tara",
+ "objetivo": "produto com 1 loja tirada e depois marcado Não separar: quantidade e lojas da folha x o pedido real (estado montado por preparo); e nf de 12,5 kg sem casa decimal",
+ "tela": "#folhas",
+ "prep": ["amostra", {"nome": "tira a 1a loja do 1o produto e marca Não separar", "js": "(()=>{const i=itens()[0];window.__c=i.cod;window.__t=i.total;const l=Object.keys(i.lojas)[0];window.__q=i.lojas[l];dec(i.cod).ns=[l];dec(i.cod).tipo='nao_separar';mudou();desenhar();})()"}],
+ "passos": [
+  {"mostrar": "JSON.stringify({pedidoTotal:__t,lojaTirada:__q,folha:FOLHAS.nao.fazer().blocos[0].rows.map(r=>r.c),naoSeparados:naoSeparadosTurno().filter(x=>x.cod===__c).length})", "conferir": {"js": "FOLHAS.nao.fazer().blocos[0].rows[0].c[2]===nf(__t-__q) && naoSeparadosTurno().filter(x=>x.cod===__c).length===Object.keys(itens(true).find(i=>i.cod===__c).todas).length"}},
+  {"mostrar": "nf(12.5,0)", "conferir": {"js": "nf(12.5,0)==='13'"}}
+ ]
+}

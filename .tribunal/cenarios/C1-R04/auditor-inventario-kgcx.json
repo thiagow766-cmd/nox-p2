@@ -1,0 +1,32 @@
+{
+ "nome": "Auditor: Inventário com pallet sem peso bruto e pallet sem código",
+ "objetivo": "kg líquido/cx do resumo com um pallet ainda não pesado; pallet pesado sem Cód. some do PDF e do total. Tela aberta por endereço; o resto pelo teclado.",
+ "tela": "#inventario",
+ "passos": [
+  {"focar": "#ivNovo"},
+  {"tecla": "Enter"},
+  {"esperar": 200},
+  {"digitar": "7111"},
+  {"tecla": "Tab"}, {"tecla": "Tab"}, {"tecla": "Tab"},
+  {"digitar": "1000"},
+  {"tecla": "Tab"},
+  {"digitar": "40"},
+  {"tecla": "Enter", "conferir": {"js": "invAtual().linhas.length===2 && invAtual().linhas[1].cx===40"}},
+  {"esperar": 200},
+  {"mostrar": "JSON.stringify(resumoInv(invAtual().linhas).L)"},
+  {"js": "1", "nome": "nada"},
+  {"focar": "#ivNovo"},
+  {"tecla": "Enter"},
+  {"esperar": 200},
+  {"tecla": "Tab"}, {"tecla": "Tab"}, {"tecla": "Tab"},
+  {"digitar": "500"},
+  {"tecla": "Tab"},
+  {"digitar": "20"},
+  {"mostrar": "JSON.stringify(invAtual().linhas.map(r=>[r.cod,r.bruto,r.cx,calcInv(r).liq]))"},
+  {"mostrar": "document.querySelector('#v-inventario .kpis').innerText.replace(/\\n/g,' | ')"},
+  {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "#ivPdf"}}, "max": 80},
+  {"tecla": "Enter", "conferir": {"aviso": {"contem": "INVENTARIO"}}},
+  {"esperar": 500},
+  {"foto": "inv"}
+ ]
+}

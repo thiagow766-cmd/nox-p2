@@ -1,0 +1,7 @@
+{"nome":"Diabo: + - 0 um de cada vez no desenho (tema escuro)","objetivo":"T-154 só olha a imagem depois de setas, + e - juntos: aqui cada tecla é conferida sozinha, 0 volta exatamente, Ctrl+seta não mexe (preparo: tela aberta por endereço)","tela":"#pallets","prep":"amostra","tema":"escuro",
+"passos":[{"esperar":1500},{"js":"window._img=()=>{cena3d.cores();return $('cv').toDataURL()};window._a=_img()","nome":"imagem inicial"},
+{"tecla":"Tab","ate":{"foco":{"seletor":"#stage"}},"max":80},{"foto":"foco-escuro"},
+{"tecla":"+","conferir":{"js":"_img()!==_a"}},{"tecla":"0","conferir":{"js":"_img()===_a"}},
+{"tecla":"-","conferir":{"js":"_img()!==_a"}},{"tecla":"0","conferir":{"js":"_img()===_a"}},
+{"tecla":"Control+ArrowLeft","conferir":{"js":"_img()===_a"}},
+{"tecla":"ArrowRight","conferir":{"js":"_img()!==_a"}},{"tecla":"0","conferir":{"js":"_img()===_a","semErros":true}}]}

@@ -1,10 +1,10 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-24T21:04:25.130Z",
+ "atualizado": "2026-12-24T21:51:42.625Z",
  "app": {
   "nome": "NOX P2",
-  "versao": "v0.29.10",
+  "versao": "v0.29.11",
   "rodaEm": "Navegador (Chrome no PC do trabalho), PWA estático no GitHub Pages; dados no IndexedDB do navegador; nuvem no Firebase e cópia no Google Drive",
   "endereco": "https://thiagow766-cmd.github.io/nox-p2",
   "repo": "thiagow766-cmd/nox-p2 (público)"
@@ -302,6 +302,51 @@
     "F-129"
    ],
    "arquivo": "rodadas/C1-R03.md"
+  },
+  {
+   "id": "C1-R04",
+   "ciclo": 1,
+   "n": 4,
+   "tipo": "tribunal",
+   "foco": "Pallets 3D + Folhas e PDFs",
+   "telas": [
+    "pallets",
+    "folhas"
+   ],
+   "inicio": "2026-12-24T21:04:38.062Z",
+   "fim": "2026-12-24T21:51:42.625Z",
+   "appVersao": "v0.29.11",
+   "resumo": "Pallets 3D e Folhas/PDFs só com teclado. Consertado o teclado do desenho 3D (v0.29.12). Erros de conta no Inventário e conteúdo que falta nas folhas esperam decisão do dono.",
+   "testes": 17,
+   "proximos": "R05: Expedição, Painel da expedição, TV. Juiz confere F-150 a F-152; refazer 4 cenários auditor-* da R04.",
+   "achados": [
+    "F-130",
+    "F-132",
+    "F-136",
+    "F-140",
+    "F-141",
+    "F-142",
+    "F-153",
+    "F-154",
+    "F-131",
+    "F-133",
+    "F-134",
+    "F-135",
+    "F-137",
+    "F-138",
+    "F-139",
+    "F-143",
+    "F-144",
+    "F-145",
+    "F-146",
+    "F-147",
+    "F-148",
+    "F-149",
+    "F-150",
+    "F-151",
+    "F-152"
+   ],
+   "arquivo": "rodadas/C1-R04.md"
   }
  ],
  "achados": [
@@ -5405,7 +5450,7 @@
    "origem": "testador",
    "rodada": "C1-R03",
    "criado": "2026-12-24T19:50:51.296Z",
-   "atualizado": "2026-12-24T20:17:31.896Z",
+   "atualizado": "2026-12-24T21:14:18.907Z",
    "historico": [
     {
      "quando": "2026-12-24T19:50:51.296Z",
@@ -5420,6 +5465,12 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "Reproduzido (T-111). Ressalva: em lote com tara a linha fica vermelha (líquido negativo); passa calado, como ok, só em lote sem tara e sem média. A correção precisa da decisão do dono (1.068 pode ser 1,068 kg)."
+    },
+    {
+     "quando": "2026-12-24T21:14:18.907Z",
+     "status": "aberto",
+     "por": "auditor",
+     "nota": "Mesmo efeito no Inventário: numInv só trata o ponto como milhar quando há vírgula (inventario.js:29-33), então '1.068' no Peso bruto vira 1,068 kg. Vi no código, não rodei."
     }
    ],
    "detalhe": "LING TOSCANA (sem tara no exemplo), Peso bruto 1.068 + Enter. A própria tela escreve totais com ponto de milhar. Diferente do F-041, que tratou só campos de contagem: contaV sem vírgula usa o ponto como decimal.",
@@ -5926,11 +5977,11 @@
    "tela": "memoria",
    "titulo": "Testar: peso corrigido depois de gerar a memória — Resumo para nota, Controle de pedidos e Divergências ficam com o número novo ou o velho?",
    "severidade": "media",
-   "status": "aberto",
+   "status": "rejeitado",
    "origem": "inovador",
    "rodada": "C1-R03",
    "criado": "2026-12-24T20:27:27.110Z",
-   "atualizado": "2026-12-24T20:43:45.513Z",
+   "atualizado": "2026-12-24T21:27:19.882Z",
    "historico": [
     {
      "quando": "2026-12-24T20:27:27.110Z",
@@ -5945,6 +5996,14 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "Teste ainda não feito; memoria-mudou-depois não olha Controle de pedidos nem Divergências. Fica para a próxima rodada."
+    },
+    {
+     "quando": "2026-12-24T21:27:19.882Z",
+     "de": "aberto",
+     "status": "rejeitado",
+     "por": "juiz",
+     "rodada": "C1-R04",
+     "nota": "Teste feito pelo Juiz (312,5 corrigido para 321,5 pelo teclado depois de gerar): memHist vai para 279,08 kg; resumo para nota calcula na hora (memoria.js); Controle de pedidos fica em 270,08 até gerar de novo, enviar ou Novo dia (core.js novoDia chama cpEnviar). Sem erro permanente; o aviso de memória desatualizada já é o F-047."
     }
    ],
    "ref": [
@@ -6084,11 +6143,11 @@
    "tela": "memoria",
    "titulo": "Memória de cálculo: na 2ª leva da mesma data (depois do Novo dia) o primeiro valor do lote fica congelado; a correção do peso e das caixas nunca é guardada",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "diabo",
    "rodada": "C1-R03",
    "criado": "2026-12-24T20:28:44.195Z",
-   "atualizado": "2026-12-24T20:45:16.629Z",
+   "atualizado": "2026-12-24T21:27:19.700Z",
    "historico": [
     {
      "quando": "2026-12-24T20:28:44.195Z",
@@ -6119,6 +6178,14 @@
      "por": "claude",
      "rodada": "C1-R03",
      "nota": "v0.29.11; cenário passa"
+    },
+    {
+     "quando": "2026-12-24T21:27:19.700Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R04",
+     "nota": "v0.29.11: cenários diabo-dia-fechado-memoria-congela e juiz-dia-fechado-sem-peso-2a-leva-congela passam; regressão memoria: 8 testes, 0 piorou."
     }
    ],
    "ref": [
@@ -6527,7 +6594,7 @@
    "origem": "auditor",
    "rodada": "C1-R03",
    "criado": "2026-12-24T20:32:13.679Z",
-   "atualizado": "2026-12-24T20:43:46.272Z",
+   "atualizado": "2026-12-24T21:27:19.947Z",
    "historico": [
     {
      "quando": "2026-12-24T20:32:13.679Z",
@@ -6548,6 +6615,12 @@
       ]
      },
      "nota": "Teste por fazer (abrir o .docx com mais de 10 lotes)."
+    },
+    {
+     "quando": "2026-12-24T21:27:19.947Z",
+     "status": "aberto",
+     "por": "juiz",
+     "nota": "Juiz: gerado .docx com loja de 14 lotes e convertido no LibreOffice: tabela na página 1, legenda cai na página 2 (como no PDF, F-125) e a loja seguinte começa na página 3. Falta só conferir no Word de verdade."
     }
    ],
    "detalhe": "No PDF a loja com 11+ lotes passa para a 2ª página (F-125). O .docx não tem como ser paginado pelo robô; falta abrir no Word/LibreOffice.",
@@ -6560,11 +6633,11 @@
    "tela": "peso",
    "titulo": "Pesagem, janela da Tara palete: Enter duas vezes em Tirar remove os dois pallets (o cursor vai para o Tirar vizinho)",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C1-R03",
    "criado": "2026-12-24T20:43:46.340Z",
-   "atualizado": "2026-12-24T20:45:16.686Z",
+   "atualizado": "2026-12-24T21:27:19.766Z",
    "historico": [
     {
      "quando": "2026-12-24T20:43:46.340Z",
@@ -6587,6 +6660,14 @@
      "por": "claude",
      "rodada": "C1-R03",
      "nota": "v0.29.11; cenário passa"
+    },
+    {
+     "quando": "2026-12-24T21:27:19.766Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R04",
+     "nota": "v0.29.11: juiz-tirar-pallet-enter-duas-vezes passa (sobra 1 pallet, 25 kg); regressão peso: 0 piorou."
     }
    ],
    "ref": [
@@ -6604,11 +6685,11 @@
    "tela": "separacao",
    "titulo": "Separação: Enter no título Pendentes da semana abre a lista, mas o cursor pula para depois dela (NF com problema)",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C1-R03",
    "criado": "2026-12-24T20:43:46.398Z",
-   "atualizado": "2026-12-24T20:45:16.744Z",
+   "atualizado": "2026-12-24T21:27:19.823Z",
    "historico": [
     {
      "quando": "2026-12-24T20:43:46.398Z",
@@ -6631,6 +6712,14 @@
      "por": "claude",
      "rodada": "C1-R03",
      "nota": "v0.29.11; cenário passa"
+    },
+    {
+     "quando": "2026-12-24T21:27:19.823Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R04",
+     "nota": "v0.29.11: em diabo-pendentes-enter-duas-vezes o cursor fica no título depois de abrir; regressão separacao: 20 testes, 0 piorou."
     }
    ],
    "ref": [
@@ -6640,6 +6729,866 @@
    "esperado": "O cursor fica no título.",
    "obtido": "Cursor no botão \"NF com problema (SEFAZ)\"; 4 Shift+Tab para voltar à 1ª linha.",
    "evidencia": "cenário .tribunal/cenarios/C1-R02/diabo-pendentes-enter-duas-vezes.json passo 6"
+  },
+  {
+   "id": "F-130",
+   "tipo": "falha",
+   "tela": "pallets",
+   "titulo": "Pallets 3D: produto do pedido sem amarração fica fora da lista e do Dia inteiro sem aviso, e o total de pallets parece completo",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:08:47.574Z",
+   "atualizado": "2026-12-24T21:27:19.056Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:08:47.574Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T21:27:19.056Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R04",
+     "nota": "Reproduzido: cenário pallets-sem-amarracao-some falha; pallet3d.js paraPallet() filtra sem avisar. Teclado não é o problema."
+    }
+   ],
+   "detalhe": "LINGUICA 570043 classificada como Unitário com 10 un/cx (1.060 cx), sem caixas por camada e camadas. A tela mostra 'Dia inteiro · 13 produtos · 59 pallets · 3.742 caixas' sem citar que há um produto de fora. O aviso 'Complete a Triagem primeiro' só existe quando a lista fica vazia.",
+   "esperado": "A tela citar os produtos a descer que ficaram de fora por falta de amarração/caixas (ou ao menos quantos).",
+   "obtido": "Produto some; totais sem ressalva.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R04/pallets-sem-amarracao-some.json passos 8, 14 e 15 (rastro: .tribunal/evidencias/20261224-210809-pallets-3d-produto-classificado-sem-amarracao-some/rastro.md); pallet3d.js:8 (paraPallet) e pallet3d.js:13",
+   "sugestao": "Linha no fim da lista e na legenda: '1 produto sem amarração: LINGUICA…' com link para a Triagem."
+  },
+  {
+   "id": "F-131",
+   "tipo": "falha",
+   "tela": "pallets",
+   "titulo": "Pallets 3D: amarração digitada errada na Triagem (210 cx por camada e 80 camadas) é aceita sem aviso e os 431 cx viram 1 pallet só",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:08:47.638Z",
+   "atualizado": "2026-12-24T21:27:19.125Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:08:47.638Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T21:27:19.125Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R04",
+     "nota": "Reproduzido: 210 x 80 aceito, sem aviso, 1 pallet com 431 cx. Mesma família do F-007, outro campo e outra tela."
+    }
+   ],
+   "ref": [
+    "F-007"
+   ],
+   "detalhe": "SOBREMESA 1120924: na Triagem, 210 no lugar de 21 e 80 no lugar de 8, Tab. Grava lay=210, alt=80, 16.800 cx por pallet; Pallets 3D mostra '1 com 431 cx · 210 cx por camada × 80 camadas' e desenha caixas em grade 16 × 14, sem nenhum alerta. O certo com 21 × 8 é 2 pallets de 168 + 1 com 95. F-007 trata do mesmo tipo de falta de limite no Painel do dia; aqui é o campo da Triagem e o efeito no desenho.",
+   "esperado": "Aviso para amarração fora do possível num PBR (ex.: mais de 60 cx por camada ou mais de 25 camadas).",
+   "obtido": "Aceito sem aviso.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R04/pallets-erros-amarracao.json passos 12, 18 e 19 (rastro: .tribunal/evidencias/20261224-210800-pallets-3d-amarracao-digitada-errada-na-triagem/rastro.md)"
+  },
+  {
+   "id": "F-132",
+   "tipo": "teclado",
+   "tela": "pallets",
+   "titulo": "Pallets 3D: não há como girar nem aproximar o desenho pelo teclado, só arrastando e rolando o mouse",
+   "severidade": "media",
+   "status": "verificado",
+   "origem": "testador",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:08:47.705Z",
+   "atualizado": "2026-12-24T21:31:44.217Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:08:47.705Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T21:27:19.190Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R04",
+     "nota": "Reproduzido; pallet3d.js só trata pointer e wheel. Mantida média: girar o desenho é apoio, a lista e as contas da tela funcionam pelo teclado."
+    },
+    {
+     "quando": "2026-12-24T21:28:09.770Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R04",
+     "nota": "v0.29.12; cenário passa"
+    },
+    {
+     "quando": "2026-12-24T21:31:01.330Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R04",
+     "nota": "v0.29.12: cenário passa; cada tecla testada à parte (setas, +, -, 0 volta à imagem inicial, Tab e Shift+Tab saem e voltam, foco visível); regressão pallets 0 piorou. Ressalvas: a dica do canto encosta no quadro da amarração e o subtítulo da tela ainda só fala em mouse."
+    },
+    {
+     "quando": "2026-12-24T21:31:44.217Z",
+     "status": "verificado",
+     "por": "diabo",
+     "nota": "Diabo: + − 0 e Ctrl+seta conferidos um a um (diabo-pallets-mais-menos-zero passa); Tab e Shift+Tab saem e voltam; setas não rolam a página. T-154 sozinho não prova + e − (aperta 3 de cada e confere só no fim, depois das setas). O conserto tem 2 defeitos: F-150 (marca de foco coberta) e F-151 (dica sobre o quadro)."
+    }
+   ],
+   "detalhe": "Com o foco num produto, setas, + e - não mudam a imagem; o palco não recebe foco (sem tabindex nem botões). O texto da tela só ensina mouse. Controle no mesmo cenário: um evento de roda muda a imagem.",
+   "esperado": "Girar com setas e aproximar com + / - com o palco focado (ou botões).",
+   "obtido": "Imagem idêntica depois das teclas.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R04/pallets-rotacao-teclado.json passos 4 a 9 (rastro: .tribunal/evidencias/20261224-210840-pallets-3d-girar-e-aproximar-o-desenho-so-pelo-tec/rastro.md); pallet3d.js:81-84 (só pointer e wheel)"
+  },
+  {
+   "id": "F-133",
+   "tipo": "layout",
+   "tela": "pallets",
+   "titulo": "Pallets 3D: a legenda de baixo é escrita por cima do desenho e tampa o pallet incompleto",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:08:47.771Z",
+   "atualizado": "2026-12-24T21:27:19.255Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:08:47.771Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T21:27:19.255Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R04",
+     "nota": "Visto na foto final de pallets-navegacao: as duas linhas da legenda passam por cima do estrado do pallet incompleto (as caixas continuam visíveis)."
+    }
+   ],
+   "detalhe": "Em 1536×864, produto IOG (o primeiro da lista): 'na tela: 1 pallet cheio…' fica sobre o pallet incompleto.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R04/pallets-navegacao.json, foto final.png (rastro: .tribunal/evidencias/20261224-210518-pallets-3d-chegar-pela-busca-e-escolher-produto/rastro.md)"
+  },
+  {
+   "id": "F-134",
+   "tipo": "falha",
+   "tela": "pallets",
+   "titulo": "Pallets 3D: legenda escreve 'os outros 1 são iguais' quando há 2 pallets cheios",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:08:47.830Z",
+   "atualizado": "2026-12-24T21:27:19.326Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:08:47.830Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T21:27:19.326Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R04",
+     "nota": "Reproduzido: passo 5 de pallets-navegacao mostra \"os outros 1 são iguais\"."
+    }
+   ],
+   "detalhe": "Plural fixo na legenda do modo Produto quando n = 2.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R04/pallets-navegacao.json passo 5 (rastro: .tribunal/evidencias/20261224-210518-pallets-3d-chegar-pela-busca-e-escolher-produto/rastro.md); pallet3d.js:25"
+  },
+  {
+   "id": "F-135",
+   "tipo": "falha",
+   "tela": "folhas",
+   "titulo": "Folhas e PDFs: Contagem (2 folhas) e Inventário (3 folhas) baixam como 'undefined_data.pdf', sem dizer qual folha é",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:10:18.198Z",
+   "atualizado": "2026-12-24T21:27:19.386Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:10:18.198Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T21:11:45.020Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "Passos atuais do cenário folhas-nome-arquivo: 9, 17 e 25 (os três salvam undefined_20261224.pdf)."
+    },
+    {
+     "quando": "2026-12-24T21:27:19.386Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R04",
+     "nota": "Reproduzido: 3 downloads undefined_20261224.pdf. A lista nomes em folhas.js não tem invBranco, inv, invRes, cont, contDet."
+    }
+   ],
+   "detalhe": "Na tela Folhas, escolher com as setas Inventário — folha em branco, Contagem completa por loja ou Contagem de paletes e dar Enter em Baixar PDF: as três saem com o mesmo nome undefined_20261224.pdf. A lista 'nomes' em folhas.js:241 não tem invBranco, inv, invRes, cont, contDet (inv e invRes: pela leitura do código).",
+   "esperado": "nome com a folha, como FOLHA_DE_SEPARACAO_20261224.pdf",
+   "obtido": "undefined_20261224.pdf (3 downloads, mesmo nome)",
+   "evidencia": "cenário .tribunal/cenarios/C1-R04/folhas-nome-arquivo.json passo 8; rastro .tribunal/evidencias/20261224-210807-folhas-o-pdf-de-contagem-e-de-inventario-tem-nome-/rastro.json (registro.downloads); folhas.js:241",
+   "sugestao": "completar a lista 'nomes' ou usar o nome em FOLHAS[k]"
+  },
+  {
+   "id": "F-136",
+   "tipo": "falha",
+   "tela": "folhas",
+   "titulo": "Folhas e PDFs: baixar a Memória de cálculo de UMA loja marca a memória do dia inteiro como gerada no Painel",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:10:18.272Z",
+   "atualizado": "2026-12-24T21:27:19.450Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:10:18.272Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T21:11:45.087Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "Rastro correto: .tribunal/evidencias/20261224-210735-folhas-baixar-a-memoria-so-da-loja-1-nao-pode-marc/rastro.md passos 9 (download só loja 1), 11-12 (S.mcTs gravado) e 16-17 (Painel)."
+    },
+    {
+     "quando": "2026-12-24T21:27:19.450Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R04",
+     "mudou": {
+      "severidade": [
+       "alta",
+       "media"
+      ]
+     },
+     "nota": "Reproduzido: PDF só da loja 1 grava S.mcTs. Baixada para média: é marca de checklist (não troca peso nem tara) e a memória pode ser gerada depois; o efeito é o passo 6 e o Novo dia deixarem de cobrar. Relacionado ao F-047."
+    }
+   ],
+   "ref": [
+    "F-047"
+   ],
+   "detalhe": "Pesos nas lojas 1 e 2. Folha = Memória de cálculo, Loja na tela = 1, Baixar PDF: sai MEMORIA_CALCULO_LOJA_1 (só a loja 1), mas S.mcTs é gravado e o Painel mostra '6. Gerou a memória — feito'. marcarMemoria() também chama cpEnviar (Controle de pedidos; este efeito não foi conferido). folhas.js:242 não olha o filtro de loja.",
+   "esperado": "download de uma loja não dá a memória do dia como gerada (ou diz quais lojas faltam)",
+   "obtido": "Painel: 6. Gerou a memória — feito, gerada em 24/12 18:07",
+   "evidencia": "cenário .tribunal/cenarios/C1-R04/folhas-memoria-uma-loja.json passos 9 a 17; rastro /rastro.md (e .tribunal/evidencias/20261224-210735-folhas-baixar-a-memoria-so-da-loja-1-nao-pode-marc); folhas.js:239-242",
+   "sugestao": "só chamar marcarMemoria quando lj === '*'"
+  },
+  {
+   "id": "F-137",
+   "tipo": "falha",
+   "tela": "folhas",
+   "titulo": "Folhas e PDFs: sem pedido importado, 'Empilhador — pallets a descer' baixa um PDF zerado em vez de avisar",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:10:18.345Z",
+   "atualizado": "2026-12-24T21:27:19.510Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:10:18.345Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T21:11:45.153Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "Passo atual no cenário folhas-vazia: 24."
+    },
+    {
+     "quando": "2026-12-24T21:27:19.510Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R04",
+     "nota": "Reproduzido: PDF com TOTAL 0 produtos (conferido com pdftotext). Resumo do dia e Não separar hoje seguem não testados."
+    }
+   ],
+   "detalhe": "Banco vazio, Folha = Empilhador — pallets a descer: a prévia mostra Página 1 de 1 e Baixar PDF salva EMPILHADOR_PALLETS com TOTAL 0 produtos. As outras (separação, empilhador) mostram 'Nada para mostrar'. Resumo do dia e Não separar hoje têm linhas fixas e, pelo código, fazem o mesmo (não conferido).",
+   "esperado": "'Nada para gerar ainda', como na folha de separação (v0.9.x: aviso grande sem turno importado)",
+   "obtido": "PDF zerado",
+   "evidencia": "cenário .tribunal/cenarios/C1-R04/folhas-vazia.json passo 21; rastro .tribunal/evidencias/20261224-210839-folhas-sem-turno-importado-avisa-e-nao-gera-folha-/rastro.md; folhas.js:58"
+  },
+  {
+   "id": "F-138",
+   "tipo": "melhoria",
+   "tela": "folhas",
+   "titulo": "Folhas e PDFs: a Folha de separação sai sem o produto ainda não classificado (11 linhas, 11 lojas no exemplo) e nada avisa na hora de gerar",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:10:18.415Z",
+   "atualizado": "2026-12-24T21:27:19.575Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:10:18.415Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T21:27:19.575Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R04",
+     "nota": "Conferido: 157 pré no estado, 146 linhas no PDF, 0 LINGUICA; 11 pré em 11 lojas são dela. Ficar fora é o esperado; o pedido é só o aviso."
+    }
+   ],
+   "detalhe": "Pedido de exemplo: LINGUICA CHURRASCO SADIA KG (570043, 10.575 un) está sem classificar. A folha baixada tem 146 das 157 pré-transferências; as 11 que faltam são dela. Nem a tela nem o download avisam; só o Painel (13 de 14) e o Resumo do dia mostram.",
+   "esperado": "aviso ao gerar: '1 produto sem classificar ficou fora da folha'",
+   "obtido": "nenhum aviso",
+   "evidencia": "cenário .tribunal/cenarios/C1-R04/folhas-caminho.json passo 8; conta: 157 pré no estado x 146 no PDF FOLHA_DE_SEPARACAO; rastro .tribunal/evidencias/20261224-210538-folhas-abrir-pela-busca-e-baixar-separacao-identif/rastro.md"
+  },
+  {
+   "id": "F-139",
+   "tipo": "melhoria",
+   "tela": "folhas",
+   "titulo": "Folhas e PDFs: Ctrl+P imprime a tela do app (menu, botões e a prévia encolhida), não a folha",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:10:18.478Z",
+   "atualizado": "2026-12-24T21:27:19.637Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:10:18.478Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T21:27:19.637Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R04",
+     "mudou": {
+      "severidade": [
+       "media",
+       "baixa"
+      ],
+      "tipo": [
+       "layout",
+       "melhoria"
+      ]
+     },
+     "nota": "Confirmado no código: nenhum @media print nem window.print no app. As 7 páginas impressas não foram refeitas pelo Juiz. Baixada para baixa e melhoria: Baixar PDF é o caminho previsto e funciona."
+    }
+   ],
+   "detalhe": "Não há botão Imprimir nem CSS de impressão (app.css sem @media print). Com o pedido de exemplo, a impressão da tela (Chromium headless, page.pdf A4 paisagem) deu 7 páginas, com as 12 páginas da folha em miniatura ao lado do menu. O caminho que funciona é Baixar PDF e imprimir o arquivo. Ctrl+P no Chrome do PC do trabalho não foi testado.",
+   "esperado": "Ctrl+P imprime só a folha, ou há um botão Imprimir",
+   "obtido": "imprime a tela do app",
+   "evidencia": "app.css (0 ocorrências de @media print); conferido com script Playwright próprio (page.pdf), o robô não imprime",
+   "sugestao": "botão Imprimir que abre o PDF, ou CSS de impressão"
+  },
+  {
+   "id": "F-140",
+   "tipo": "falha",
+   "tela": "inventario",
+   "titulo": "Inventário: pallet ainda sem peso bruto entra nas caixas do Kg líquido/cx e a média sai pela metade no Resumo, no indicador, no PDF e na planilha",
+   "severidade": "alta",
+   "status": "aberto",
+   "origem": "auditor",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:14:18.431Z",
+   "atualizado": "2026-12-24T21:31:00.897Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:14:18.431Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T21:31:00.897Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R04",
+     "nota": "reproduzido: cenário auditor-inventario-kgcx e PDF lido com pdftotext (linha 25; Resumo e TOTAL 12,5; indicador 12,5 kg/cx); inventario.js:58-61. Agravante: o pallet sem peso é o que o Enter na última linha cria sozinho (copia cód. e caixas), então 1 pallet pesado + Enter já dá 2 pallets, 80 cx e 12,5. Mantida alta."
+    }
+   ],
+   "detalhe": "Dois pallets do cód. 7111: um com 1.000 kg e 40 cx, outro com 40 cx ainda sem peso. A linha mostra 25 kg/cx; Resumo e TOTAL mostram 12,5 kg/cx. inventario.js:58-61 soma as caixas de todas as linhas e o líquido só das pesadas.",
+   "esperado": "kg/cx = líquido dividido pelas caixas dos pallets pesados (25), ou em branco enquanto falta pesar.",
+   "obtido": "12,5 kg/cx (1000/80).",
+   "evidencia": "cenário .tribunal/cenarios/C1-R04/auditor-inventario-kgcx.json passo 13 e PDF baixado (linha 1: 25; resumo: 12,5); inventario.js:58-62, 137",
+   "sugestao": "somar à parte as caixas com peso bruto e dividir por elas"
+  },
+  {
+   "id": "F-141",
+   "tipo": "falha",
+   "tela": "inventario",
+   "titulo": "Inventário: pallet pesado sem Cód. interno some do total, do PDF e da planilha sem aviso",
+   "severidade": "alta",
+   "status": "aberto",
+   "origem": "auditor",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:14:18.494Z",
+   "atualizado": "2026-12-24T21:31:00.965Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:14:18.494Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T21:31:00.965Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R04",
+     "nota": "reproduzido: trace (linhas com 500 kg sem código; indicador 2 pallets / 1.000 kg) e PDF sem a linha. Numeração também confirmada: com a linha sem código no meio, o 3º pallet sai como 2 no PDF (preparo por js). Mantida alta."
+    }
+   ],
+   "detalhe": "Linha com 500 kg e 20 cx sem código: a própria linha mostra líquido 500, mas os indicadores continuam em 2 pallets / 1.000 kg e o PDF sai com 2 pallets. resumoInv, folhaInv e planilhaInv filtram r.cod (inventario.js:56, 183, 195). Pelo código (inventario.js:186), a numeração do PDF é refeita depois do filtro, então uma linha sem código no meio muda o número dos pallets seguintes (não rodei esse caso).",
+   "esperado": "Aviso de que há pallet lançado sem código, ou incluí-lo marcado; o número do pallet igual ao da tela.",
+   "obtido": "500 kg fora do total e do PDF, sem aviso.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R04/auditor-inventario-kgcx.json passos 24-25 e PDF baixado; inventario.js:56, 183-186, 195",
+   "sugestao": "avisar no topo e antes de baixar quantos pallets com peso estão sem código"
+  },
+  {
+   "id": "F-142",
+   "tipo": "falha",
+   "tela": "folhas",
+   "titulo": "Folha de separação: loja com mais linhas que a página continua em folhas sem o número da loja",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "auditor",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:14:18.561Z",
+   "atualizado": "2026-12-24T21:31:01.018Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:14:18.561Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T21:31:01.018Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R04",
+     "nota": "reproduzido: PDF da loja 1 com 3 páginas; 2 e 3 sem o número da loja (pdftotext). Precisa de loja com muitas linhas. Mantida média."
+    }
+   ],
+   "ref": [
+    "F-125"
+   ],
+   "detalhe": "Loja 1 do exemplo com 25 itens fora da pré (38 linhas) saiu em 3 páginas; as páginas 2 e 3 têm só 'Folha de separação', turno e a tabela. Solta, a folha não diz de qual loja é. Mesmo problema do F-125, mas em outra folha (blocoPdf, folhas.js:102-108); o aviso '— continuação' só existe para Frigorífico/Transferência/Observação.",
+   "esperado": "Cada página repete 'Loja destino X — continuação' (decisão v0.22.3 faz isso para os avisos; v0.11 quer a loja inteira).",
+   "obtido": "Páginas 2 e 3 sem loja.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R04/auditor-sep-loja-comprida.json (itens lançados por preparo); PDF baixado, páginas 2-3 lidas com pdftotext; folhas.js:102-118"
+  },
+  {
+   "id": "F-143",
+   "tipo": "falha",
+   "tela": "folhas",
+   "titulo": "Resumo do dia: loja desmarcada no atacado não aparece e a folha afirma 'Nenhuma loja fora hoje'",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "auditor",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:14:18.631Z",
+   "atualizado": "2026-12-24T21:31:01.081Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:14:18.631Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T21:31:01.081Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R04",
+     "nota": "reproduzido: estado lista a loja 3 (atacado desmarcado) e o PDF do Resumo diz 'Nenhuma loja fora hoje'. A parte do pedido de atacado tirado do dia (S.excl) vem do código, não foi rodada. Mantida média."
+    }
+   ],
+   "detalhe": "Pedido de atacado com a loja 3 desmarcada: naoSeparadosTurno() (Expedição/Relatórios) lista a loja 3, mas o Resumo do dia não. A folha monta a lista só com lojasExcl dos produtos (folhas.js:69); pelo código, também ignora pedido de atacado tirado do dia (S.excl).",
+   "esperado": "A nota da folha promete 'o que ficou fora'; decisão v0.19 item 20 (turno como está, quem tirou cada loja) e registro de todo não separado (app_p2_decisoes.md linha 136).",
+   "obtido": "'Nenhuma loja fora hoje.'",
+   "evidencia": "cenário .tribunal/cenarios/C1-R04/auditor-resumo-atacado.json passos 1-2 e PDF baixado (atacado montado por preparo); folhas.js:69-74",
+   "sugestao": "usar naoSeparadosTurno() na tabela"
+  },
+  {
+   "id": "F-144",
+   "tipo": "falha",
+   "tela": "folhas",
+   "titulo": "Folha 'Não separar hoje': se uma loja já tinha sido tirada antes, a quantidade e o nº de lojas saem menores que o pedido",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "auditor",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:14:18.699Z",
+   "atualizado": "2026-12-24T21:31:01.136Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:14:18.699Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T21:31:01.136Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R04",
+     "nota": "reproduzido: cenário auditor-nao-separar-loja-tirada; estado alcançável pela Triagem (botão da loja e depois Não separar; triagem.js:176-177 não limpa d.ns). Mantida média."
+    }
+   ],
+   "detalhe": "Produto com a 1ª loja tirada e depois marcado 'Não separar': a folha mostra o total menos aquela loja; a Expedição (naoSeparadosTurno) conta todas. A folha usa i.total/i.nLojas (folhas.js:79; o Resumo, linhas 65 e 73, também usa i.total).",
+   "esperado": "Coluna 'Qtde pedida (não separar)' com todo o pedido, como no quadro da Expedição.",
+   "obtido": "Quantidade sem a loja tirada antes.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R04/auditor-nao-separar-loja-tirada.json passo 1 (estado montado por preparo); folhas.js:79; operacao.js naoSeparadosTurno"
+  },
+  {
+   "id": "F-145",
+   "tipo": "falha",
+   "tela": "folhas",
+   "titulo": "Folha de tara: quantidade pedida quebrada sai arredondada (12,5 kg vira 13)",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "auditor",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:14:18.772Z",
+   "atualizado": "2026-12-24T21:31:01.192Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:14:18.772Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T21:31:01.192Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R04",
+     "nota": "reproduzido: item com 12,5 kg sai '(13)' na coluna Lojas da Folha de tara (FOLHAS.tara.fazer, preparo por js; PDF não baixado). folhas.js:46. Baixa."
+    }
+   ],
+   "detalhe": "A coluna 'Lojas (qtde pedida)' usa nf(x, 0) (folhas.js:46). '+ Item de peso' aceita kg com vírgula.",
+   "esperado": "12,5",
+   "obtido": "13",
+   "evidencia": "folhas.js:46; cenário .tribunal/cenarios/C1-R04/auditor-nao-separar-loja-tirada.json passo 2: nf(12.5,0) = '13'"
+  },
+  {
+   "id": "F-146",
+   "tipo": "melhoria",
+   "tela": "folhas",
+   "titulo": "Empilhador: item fora da pré não entra nas folhas do Empilhador nem no total de caixas a descer",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "auditor",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:14:18.842Z",
+   "atualizado": "2026-12-24T21:31:01.254Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:14:18.842Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T21:31:01.254Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R04",
+     "nota": "confirmado pelo código: emp/ep e pallet3d usam itens(), que não lê S.fora. É melhoria e depende do dono dizer se o empilhador desce o fora da pré (D-016 só trata da folha de separação). Não implementar sem a resposta."
+    }
+   ],
+   "detalhe": "Os itens fora da pré ficam em S.fora; as folhas 'emp' e 'ep' (folhas.js:47-58), a tela Empilhador e os Pallets 3D usam só itens(). Sai na Folha de separação, mas quem desce não é avisado. As decisões (linha 161) não dizem que deve entrar.",
+   "esperado": "Um quadro 'Fora da pré' na folha do Empilhador com as caixas a descer (confirmar com o dono).",
+   "evidencia": "folhas.js:47-58; pallet3d.js:7; operacao.js dadosSeparacao (S.fora)"
+  },
+  {
+   "id": "F-147",
+   "tipo": "ideia-teste",
+   "tela": "folhas",
+   "titulo": "Testar o fechamento das contas: cada folha, PDF e Pallets 3D tem de somar o pedido ou dizer quanto ficou de fora",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "inovador",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:29:00.743Z",
+   "atualizado": "2026-12-24T21:29:00.743Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:29:00.743Z",
+     "status": "a-validar",
+     "por": "inovador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-130",
+    "F-138",
+    "F-143",
+    "F-144",
+    "F-145",
+    "F-146"
+   ],
+   "detalhe": "Problema: na C1-R04 a mesma classe de erro apareceu em várias saídas, achada uma a uma (F-130, F-138, F-143, F-144, F-145, F-146): quantidade some ou muda sem aviso. Cenário para teste/testes.js (que já chama FOLHAS.x.fazer() e não precisa de PDF): montar um turno com ao mesmo tempo 1 produto sem classificar, 1 sem amarração, 1 'Não separar', 1 loja tirada antes de o produto virar 'Não separar', 1 pedido de atacado desmarcado, 1 item fora da pré e 1 quantidade quebrada (12,5). Para sep, emp, ep, res, nao, tara e paraPallet(): somar volumes, caixas e lojas das linhas e conferir: no resultado + fora declarado = pedido + fora da pré. Comparar 'Não separar' com naoSeparadosTurno().",
+   "esperado": "Toda diferença aparece escrita na própria saída.",
+   "obtido": "Cenário ainda não existe.",
+   "evidencia": "F-130, F-138, F-143, F-144, F-145, F-146; teste/testes.js:118 (já usa FOLHAS.sep.fazer())",
+   "sugestao": "Custo pequeno (só teste). Risco: nenhum no app; o teste falha até os achados serem corrigidos."
+  },
+  {
+   "id": "F-148",
+   "tipo": "melhoria",
+   "tela": "folhas",
+   "titulo": "Folhas e Pallets 3D: um quadro único 'Ficou de fora' antes de imprimir, com o que não entrou e o caminho para resolver",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "inovador",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:29:00.820Z",
+   "atualizado": "2026-12-24T21:29:00.820Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:29:00.820Z",
+     "status": "a-validar",
+     "por": "inovador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-130",
+    "F-138",
+    "F-146"
+   ],
+   "detalhe": "Problema: quem imprime não sabe o que faltou (F-130 pallets sem amarração; F-138 11 linhas sem classificar; F-146 item fora da pré não vai ao Empilhador). Proposta: uma função só, que recebe a folha escolhida (ou os Pallets 3D) e devolve o que ficou de fora e por quê (sem classificar, sem amarração, fora da pré), mostrada perto de 'Baixar PDF' e no fim da lista dos Pallets 3D, só quando houver algo, com link para a Triagem (Enter). Não bloqueia o download. Resolve os três avisos de uma vez, em vez de um texto diferente em cada tela.",
+   "esperado": "Aviso na hora de gerar.",
+   "obtido": "Nenhum aviso nas duas telas.",
+   "evidencia": "cenários .tribunal/cenarios/C1-R04/folhas-caminho.json passo 8 e pallets-sem-amarracao-some.json passos 8, 14 e 15",
+   "sugestao": "Custo médio. Risco: aviso que aparece sempre vira paisagem (mostrar só o que vale para aquela folha); não mudar os números nem a paginação do PDF."
+  },
+  {
+   "id": "F-149",
+   "tipo": "organizacao",
+   "tela": "folhas",
+   "titulo": "Folhas e PDFs: o botão 'Baixar PDF do dia (tudo)' não leva a Folha de separação, e quem imprime por ele pode ficar sem ela",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "inovador",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:29:00.901Z",
+   "atualizado": "2026-12-24T21:29:00.901Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:29:00.901Z",
+     "status": "a-validar",
+     "por": "inovador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "O botão diz 'tudo' e o arquivo se chama SEPARACAO_DO_DIA, mas junta só Resumo do dia, Pesagem, os dois do Empilhador e Não separar (folhas.js:247). Ficam fora Folha de separação, balança, tara, memória, resumo para nota e identificação. A tela não diz o que vai dentro. Proposta: escrever no botão ou logo abaixo o que entra ('Resumo, Pesagem, Empilhador e Não separar') e tirar o '(tudo)'; perguntar ao dono se a Folha de separação deve entrar.",
+   "esperado": "O nome do botão corresponder ao conteúdo.",
+   "obtido": "'tudo' com 5 de 12 folhas.",
+   "evidencia": "index.html:102; folhas.js:245-249",
+   "sugestao": "Custo pequeno (texto). Risco: se o dono quiser a separação dentro, o PDF fica bem mais longo e muda a rotina de impressão."
+  },
+  {
+   "id": "F-150",
+   "tipo": "teclado",
+   "tela": "pallets",
+   "titulo": "Pallets 3D: a marca de foco do desenho (conserto do F-132) fica coberta pela imagem e sobra um fio de 1 px; quem usa o teclado mal vê que o cursor está lá",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "diabo",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:31:39.180Z",
+   "atualizado": "2026-12-24T21:51:42.324Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:31:39.180Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T21:51:42.324Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R04",
+     "nota": "v0.29.12; cenário diabo-* passa; Juiz confere na próxima rodada"
+    }
+   ],
+   "ref": [
+    "F-132"
+   ],
+   "detalhe": "#stage:focus-visible pede contorno de 3px com offset -3px, mas o canvas (position:absolute; inset:0) é pintado por cima. Nas fotos sobra 1 coluna de pixel #7FB2FF (x=556 e x=1511 no tema escuro; x=556 no claro). O robô aceita como 'visível' porque lê o estilo, não a tela.",
+   "esperado": "Marca de foco visível, como no resto do app (2px).",
+   "obtido": "Fio de 1 px azul claro.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R04/diabo-pallets-mais-menos-zero.json foto foco-escuro; app.css:303 (.pp3d e #stage) e app.css:122-123 (.stage canvas absolute)",
+   "sugestao": "Desenhar o contorno num ::after por cima do canvas (#stage:focus-visible::after{content:'';position:absolute;inset:0;border:3px solid ...;pointer-events:none})."
+  },
+  {
+   "id": "F-151",
+   "tipo": "layout",
+   "tela": "pallets",
+   "titulo": "Pallets 3D: a dica nova de teclado é escrita por cima do quadro da amarração (conserto do F-132)",
+   "severidade": "baixa",
+   "status": "corrigido",
+   "origem": "diabo",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:31:39.241Z",
+   "atualizado": "2026-12-24T21:51:42.397Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:31:39.241Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T21:51:42.397Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R04",
+     "nota": "v0.29.12; cenário diabo-* passa; Juiz confere na próxima rodada"
+    }
+   ],
+   "ref": [
+    "F-132"
+   ],
+   "detalhe": "Na visão Produto a dica (.dica3d, top 6px, right 8px) cruza o topo do quadro da amarração (top 12px, right 12px). Em 1280x600: dica y 140,5 a 156,5; quadro começa em y 146,5. Aparece igual em 1536x864, claro e escuro.",
+   "esperado": "Dica sem cobrir o quadro.",
+   "obtido": "Texto atravessado pela borda do quadro.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R04/diabo-pallets-foco-desenho.json passos 4 e 17 (falha), foto foco-no-desenho; app.css:124 e app.css:303",
+   "sugestao": "Pôr a dica no canto superior esquerdo."
+  },
+  {
+   "id": "F-152",
+   "tipo": "falha",
+   "tela": "pallets",
+   "titulo": "Pallets 3D, Dia inteiro com muitos produtos: a tecla − (e a roda para afastar) aproxima de repente em vez de afastar",
+   "severidade": "baixa",
+   "status": "corrigido",
+   "origem": "diabo",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:31:39.301Z",
+   "atualizado": "2026-12-24T21:51:42.453Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:31:39.301Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T21:51:42.453Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R04",
+     "nota": "v0.29.12; cenário diabo-* passa; Juiz confere na próxima rodada"
+    }
+   ],
+   "ref": [
+    "F-132"
+   ],
+   "detalhe": "A distância inicial da câmera cresce com o número de produtos e passa de 120; o limite R=min(120, R/0.85) então puxa a câmera para perto. Com 65 produtos (215 pallets) os pixels do desenho dobraram (241 para 504) depois de um '-'. Com 41 produtos ainda afasta. Acontece só com dia muito grande; os produtos foram multiplicados no preparo.",
+   "esperado": "- sempre afasta ou não faz nada.",
+   "obtido": "- aproxima.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R04/diabo-pallets-dia-grande-zoom.json passos 7 a 11; pallet3d.js:84 (roda) e pallet3d.js:91 (tecla)",
+   "sugestao": "Limite máximo = max(120, R0*2)."
+  },
+  {
+   "id": "F-153",
+   "tipo": "falha",
+   "tela": "folhas",
+   "titulo": "Folhas e PDFs: seta, visto ou emoji digitados na observação da loja saem como lixo na Folha de separação (→ vira !’ e 👍 vira Ø=ÜM), sem aviso",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "diabo",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:31:39.362Z",
+   "atualizado": "2026-12-24T21:31:39.362Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:31:39.362Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Observação 'Levar 2 caixas → câmara fria ✔ 👍' na Loja 3 sai no PDF como \"Levar 2 caixas !’ câmara fria ' Ø=ÜM\". A fonte helvetica do jsPDF só tem os caracteres WinAnsi. Texto colado do WhatsApp traz emoji. A observação da Loja 4, só com texto comum, sai certa. Vale para qualquer texto livre que vá para PDF (testei só a observação).",
+   "esperado": "Texto legível ou caractere trocado por equivalente, ou aviso.",
+   "obtido": "Caracteres trocados no papel.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R04/diabo-folhas-obs-e-resumo.json (FOLHA_DE_SEPARACAO, pág. 4; conferido com pdftotext e imagem da página; o cenário só confere o download); folhas.js:112-116",
+   "sugestao": "Antes de desenhar, trocar → por ->, ✔ por OK e remover o que estiver fora do WinAnsi."
+  },
+  {
+   "id": "F-154",
+   "tipo": "falha",
+   "tela": "folhas",
+   "titulo": "Resumo do dia (PDF): 'Volumes a separar hoje' soma unidades, caixas do atacado e quilos num número só (40.638 un + 65 cx + 7.960 kg = 48.663)",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "diabo",
+   "rodada": "C1-R04",
+   "criado": "2026-12-24T21:31:39.422Z",
+   "atualizado": "2026-12-24T21:31:39.422Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:31:39.422Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-091"
+   ],
+   "detalhe": "Com o pedido de exemplo mais 65 cx de atacado: linha UNITÁRIO mostra 40.703 (40.638 un + 65 cx) e o total mostra 48.663 (soma ainda 7.960 kg do Peso). F-091 corrigiu o mesmo só no Empilhador; é outra folha.",
+   "esperado": "Cada unidade separada ('40.638 un + 65 cx'), como somaPedido() já faz no Empilhador.",
+   "obtido": "40.703 e 48.663 sem unidade.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R04/diabo-folhas-obs-e-resumo.json passo mostrar (itens por unidade) e RESUMO_DO_DIA baixado (pdftotext); folhas.js:60-68",
+   "sugestao": "Usar somaPedido() nas linhas e no total."
   }
  ],
  "decisoes": [
@@ -13352,6 +14301,448 @@
     "obs": ""
    },
    "atualizado": "2026-12-24T21:03:03.747Z"
+  },
+  {
+   "id": "T-150",
+   "nome": "Pallets 3D: chegar pela busca, escolher produto e alternar Produto/Dia inteiro",
+   "tela": "pallets",
+   "cenario": ".tribunal/cenarios/C1-R04/pallets-navegacao.json",
+   "criado": "2026-12-24T21:27:18.238Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:27:18.238Z",
+     "rodada": "C1-R04",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Busca, Tab e Enter conferidos. O passo ArrowDown e o F5 só registram valores (sem conferência): não contam como prova. Legenda \"outros 1\" e sobreposição vistas no rastro e na foto."
+    }
+   ],
+   "achados": [
+    "F-133",
+    "F-134"
+   ],
+   "ultimo": {
+    "rodada": "C1-R04",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Busca, Tab e Enter conferidos. O passo ArrowDown e o F5 só registram valores (sem conferência): não contam como prova. Legenda \"outros 1\" e sobreposição vistas no rastro e na foto."
+   },
+   "atualizado": "2026-12-24T21:27:18.238Z"
+  },
+  {
+   "id": "T-151",
+   "nome": "Pallets 3D: mudar a amarração na Triagem pelo teclado e ver o efeito, com F5",
+   "tela": "pallets",
+   "cenario": ".tribunal/cenarios/C1-R04/pallets-triagem-reflete.json",
+   "criado": "2026-12-24T21:27:18.302Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:27:18.302Z",
+     "rodada": "C1-R04",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Digitado por teclado; estado e legenda conferidos (3 x 120 + 71), mantém depois do F5."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R04",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Digitado por teclado; estado e legenda conferidos (3 x 120 + 71), mantém depois do F5."
+   },
+   "atualizado": "2026-12-24T21:27:18.302Z"
+  },
+  {
+   "id": "T-152",
+   "nome": "Pallets 3D: amarração absurda digitada na Triagem",
+   "tela": "pallets",
+   "cenario": ".tribunal/cenarios/C1-R04/pallets-erros-amarracao.json",
+   "criado": "2026-12-24T21:27:18.366Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:27:18.366Z",
+     "rodada": "C1-R04",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "Conferência procura só algumas palavras de aviso; o Juiz confirmou no rastro que nenhum aviso aparece e que o código não limita o valor."
+    }
+   ],
+   "achados": [
+    "F-131"
+   ],
+   "ultimo": {
+    "rodada": "C1-R04",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "Conferência procura só algumas palavras de aviso; o Juiz confirmou no rastro que nenhum aviso aparece e que o código não limita o valor."
+   },
+   "atualizado": "2026-12-24T21:27:18.366Z"
+  },
+  {
+   "id": "T-153",
+   "nome": "Pallets 3D: produto sem amarração some sem aviso",
+   "tela": "pallets",
+   "cenario": ".tribunal/cenarios/C1-R04/pallets-sem-amarracao-some.json",
+   "criado": "2026-12-24T21:27:18.426Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:27:18.426Z",
+     "rodada": "C1-R04",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Classificado e digitado por teclado; Dia inteiro mostra 13 produtos sem citar o que ficou fora."
+    }
+   ],
+   "achados": [
+    "F-130"
+   ],
+   "ultimo": {
+    "rodada": "C1-R04",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Classificado e digitado por teclado; Dia inteiro mostra 13 produtos sem citar o que ficou fora."
+   },
+   "atualizado": "2026-12-24T21:27:18.426Z"
+  },
+  {
+   "id": "T-154",
+   "nome": "Pallets 3D: girar e aproximar pelo teclado",
+   "tela": "pallets",
+   "cenario": ".tribunal/cenarios/C1-R04/pallets-rotacao-teclado.json",
+   "criado": "2026-12-24T21:27:18.489Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:27:18.489Z",
+     "rodada": "C1-R04",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Compara a imagem antes e depois das teclas; o controle com a roda (depois da conferência) prova que a comparação enxerga mudança."
+    },
+    {
+     "quando": "2026-12-24T21:31:01.387Z",
+     "rodada": "C1-R04",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Chega ao desenho por Tab e a imagem muda. Ressalva: a conferência é única para setas, + e - (3 de + e 3 de - se anulam), não prova o zoom sozinha; o Juiz conferiu tecla a tecla à parte."
+    }
+   ],
+   "achados": [
+    "F-132"
+   ],
+   "ultimo": {
+    "rodada": "C1-R04",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Chega ao desenho por Tab e a imagem muda. Ressalva: a conferência é única para setas, + e - (3 de + e 3 de - se anulam), não prova o zoom sozinha; o Juiz conferiu tecla a tecla à parte."
+   },
+   "atualizado": "2026-12-24T21:31:01.387Z"
+  },
+  {
+   "id": "T-155",
+   "nome": "Folhas: abrir pela busca e baixar separação, PDF do dia e identificação",
+   "tela": "folhas",
+   "cenario": ".tribunal/cenarios/C1-R04/folhas-caminho.json",
+   "criado": "2026-12-24T21:27:18.554Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:27:18.554Z",
+     "rodada": "C1-R04",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Só teclado, três arquivos conferidos pelo aviso e foco conferido depois de cada um."
+    }
+   ],
+   "achados": [
+    "F-138"
+   ],
+   "ultimo": {
+    "rodada": "C1-R04",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Só teclado, três arquivos conferidos pelo aviso e foco conferido depois de cada um."
+   },
+   "atualizado": "2026-12-24T21:27:18.554Z"
+  },
+  {
+   "id": "T-156",
+   "nome": "Folhas: baixar só a loja 3 e voltar à tela com o filtro",
+   "tela": "folhas",
+   "cenario": ".tribunal/cenarios/C1-R04/folhas-filtro-loja.json",
+   "criado": "2026-12-24T21:27:18.613Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:27:18.613Z",
+     "rodada": "C1-R04",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Juiz conferiu no PDF que só há a loja 3 e nos downloads os 2 arquivos (o 2º Enter não tem conferência). Depois do F5 só há registro (mostra sep / *): não prova o filtro depois do F5."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R04",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Juiz conferiu no PDF que só há a loja 3 e nos downloads os 2 arquivos (o 2º Enter não tem conferência). Depois do F5 só há registro (mostra sep / *): não prova o filtro depois do F5."
+   },
+   "atualizado": "2026-12-24T21:27:18.613Z"
+  },
+  {
+   "id": "T-157",
+   "nome": "Folhas: baixar 12 folhas escolhidas com a seta",
+   "tela": "folhas",
+   "cenario": ".tribunal/cenarios/C1-R04/folhas-todas.json",
+   "criado": "2026-12-24T21:27:18.673Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:27:18.673Z",
+     "rodada": "C1-R04",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "12 downloads com nomes conferidos e sem erro. Não confere o conteúdo dos PDFs."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R04",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "12 downloads com nomes conferidos e sem erro. Não confere o conteúdo dos PDFs."
+   },
+   "atualizado": "2026-12-24T21:27:18.673Z"
+  },
+  {
+   "id": "T-158",
+   "nome": "Folhas: orientação retrato fica depois do F5",
+   "tela": "folhas",
+   "cenario": ".tribunal/cenarios/C1-R04/folhas-orientacao-f5.json",
+   "criado": "2026-12-24T21:27:18.738Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:27:18.738Z",
+     "rodada": "C1-R04",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Valor conferido depois do F5 e nome do arquivo com _retrato."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R04",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Valor conferido depois do F5 e nome do arquivo com _retrato."
+   },
+   "atualizado": "2026-12-24T21:27:18.738Z"
+  },
+  {
+   "id": "T-159",
+   "nome": "Folhas: rolar a prévia só com teclado",
+   "tela": "folhas",
+   "cenario": ".tribunal/cenarios/C1-R04/folhas-rolar-previa.json",
+   "criado": "2026-12-24T21:27:18.807Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:27:18.807Z",
+     "rodada": "C1-R04",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "PageDown rola a página (scrollY 3024); o botão sai da vista, o que é esperado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R04",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "PageDown rola a página (scrollY 3024); o botão sai da vista, o que é esperado."
+   },
+   "atualizado": "2026-12-24T21:27:18.807Z"
+  },
+  {
+   "id": "T-160",
+   "nome": "Folhas: sem turno importado avisa e não gera folha vazia",
+   "tela": "folhas",
+   "cenario": ".tribunal/cenarios/C1-R04/folhas-vazia.json",
+   "criado": "2026-12-24T21:27:18.869Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:27:18.869Z",
+     "rodada": "C1-R04",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Separação e PDF do dia avisam; Empilhador pallets baixa PDF com TOTAL 0 (conferido no PDF). A marca no registro de avisos só afeta o robô e deixa a conferência mais exigente. Resumo do dia e Não separar não testados."
+    }
+   ],
+   "achados": [
+    "F-137"
+   ],
+   "ultimo": {
+    "rodada": "C1-R04",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Separação e PDF do dia avisam; Empilhador pallets baixa PDF com TOTAL 0 (conferido no PDF). A marca no registro de avisos só afeta o robô e deixa a conferência mais exigente. Resumo do dia e Não separar não testados."
+   },
+   "atualizado": "2026-12-24T21:27:18.869Z"
+  },
+  {
+   "id": "T-161",
+   "nome": "Folhas: baixar a memória de uma loja não marca a memória do dia",
+   "tela": "folhas",
+   "cenario": ".tribunal/cenarios/C1-R04/folhas-memoria-uma-loja.json",
+   "criado": "2026-12-24T21:27:18.929Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:27:18.929Z",
+     "rodada": "C1-R04",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Pesos por preparo; S.mcTs falso antes e preenchido depois do download só da loja 1; Painel mostra feito."
+    }
+   ],
+   "achados": [
+    "F-136"
+   ],
+   "ultimo": {
+    "rodada": "C1-R04",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Pesos por preparo; S.mcTs falso antes e preenchido depois do download só da loja 1; Painel mostra feito."
+   },
+   "atualizado": "2026-12-24T21:27:18.929Z"
+  },
+  {
+   "id": "T-162",
+   "nome": "Folhas: nome do PDF de Contagem e Inventário",
+   "tela": "folhas",
+   "cenario": ".tribunal/cenarios/C1-R04/folhas-nome-arquivo.json",
+   "criado": "2026-12-24T21:27:18.991Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:27:18.991Z",
+     "rodada": "C1-R04",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Três downloads undefined_data.pdf. A marca no registro de avisos só permite ver o aviso repetido; não toca o app."
+    }
+   ],
+   "achados": [
+    "F-135"
+   ],
+   "ultimo": {
+    "rodada": "C1-R04",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Três downloads undefined_data.pdf. A marca no registro de avisos só permite ver o aviso repetido; não toca o app."
+   },
+   "atualizado": "2026-12-24T21:27:18.991Z"
+  },
+  {
+   "id": "T-163",
+   "nome": "Inventário: pallet sem peso bruto e pallet sem código",
+   "tela": "inventario",
+   "cenario": ".tribunal/cenarios/C1-R04/auditor-inventario-kgcx.json",
+   "criado": "2026-12-24T21:31:01.443Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:31:01.443Z",
+     "rodada": "C1-R04",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "Nenhuma conferência prova os dois defeitos (só linhas/cx e o aviso do download). Achados confirmados pelo Juiz por rastro e PDF."
+    }
+   ],
+   "achados": [
+    "F-140",
+    "F-141"
+   ],
+   "ultimo": {
+    "rodada": "C1-R04",
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "Nenhuma conferência prova os dois defeitos (só linhas/cx e o aviso do download). Achados confirmados pelo Juiz por rastro e PDF."
+   },
+   "atualizado": "2026-12-24T21:31:01.443Z"
+  },
+  {
+   "id": "T-164",
+   "nome": "Folha Não separar com loja já tirada",
+   "tela": "folhas",
+   "cenario": ".tribunal/cenarios/C1-R04/auditor-nao-separar-loja-tirada.json",
+   "criado": "2026-12-24T21:31:01.504Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:31:01.504Z",
+     "rodada": "C1-R04",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "Conferências afirmam o defeito (PASSOU = defeito presente; a regressão leria ao contrário) e a 2ª só testa nf(), não a Folha de tara. Achados confirmados pelo Juiz."
+    }
+   ],
+   "achados": [
+    "F-144",
+    "F-145"
+   ],
+   "ultimo": {
+    "rodada": "C1-R04",
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "Conferências afirmam o defeito (PASSOU = defeito presente; a regressão leria ao contrário) e a 2ª só testa nf(), não a Folha de tara. Achados confirmados pelo Juiz."
+   },
+   "atualizado": "2026-12-24T21:31:01.504Z"
+  },
+  {
+   "id": "T-165",
+   "nome": "Resumo do dia x loja desmarcada no atacado",
+   "tela": "folhas",
+   "cenario": ".tribunal/cenarios/C1-R04/auditor-resumo-atacado.json",
+   "criado": "2026-12-24T21:31:01.560Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:31:01.560Z",
+     "rodada": "C1-R04",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "Prova o defeito, mas a conferência afirma o comportamento errado (PASSOU = defeito presente; a regressão leria ao contrário). Só inverter."
+    }
+   ],
+   "achados": [
+    "F-143"
+   ],
+   "ultimo": {
+    "rodada": "C1-R04",
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "Prova o defeito, mas a conferência afirma o comportamento errado (PASSOU = defeito presente; a regressão leria ao contrário). Só inverter."
+   },
+   "atualizado": "2026-12-24T21:31:01.560Z"
+  },
+  {
+   "id": "T-166",
+   "nome": "Folha de separação de loja com muitas linhas",
+   "tela": "folhas",
+   "cenario": ".tribunal/cenarios/C1-R04/auditor-sep-loja-comprida.json",
+   "criado": "2026-12-24T21:31:01.616Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:31:01.616Z",
+     "rodada": "C1-R04",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "Só confere o aviso do download; nada prova que as páginas 2 e 3 não têm a loja. Achado confirmado pelo Juiz por pdftotext."
+    }
+   ],
+   "achados": [
+    "F-142"
+   ],
+   "ultimo": {
+    "rodada": "C1-R04",
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "Só confere o aviso do download; nada prova que as páginas 2 e 3 não têm a loja. Achado confirmado pelo Juiz por pdftotext."
+   },
+   "atualizado": "2026-12-24T21:31:01.616Z"
   }
  ],
  "teclado": {
@@ -13478,6 +14869,38 @@
    "obs": "31 Tabs até o 1º botão; marca de cursor ao chegar pela busca",
    "rodada": "C1-R03",
    "atualizado": "2026-12-24T21:04:25.130Z"
+  },
+  "pallets": {
+   "historico": [
+    {
+     "rodada": "C1-R04",
+     "nota": 3
+    },
+    {
+     "rodada": "C1-R04",
+     "nota": 3
+    }
+   ],
+   "nota": 3,
+   "obs": "Lista só anda com Tab",
+   "rodada": "C1-R04",
+   "atualizado": "2026-12-24T21:51:42.625Z"
+  },
+  "folhas": {
+   "historico": [
+    {
+     "rodada": "C1-R04",
+     "nota": 4
+    },
+    {
+     "rodada": "C1-R04",
+     "nota": 4
+    }
+   ],
+   "nota": 4,
+   "obs": "31 Tabs até Folha sem a busca",
+   "rodada": "C1-R04",
+   "atualizado": "2026-12-24T21:51:42.625Z"
   }
  },
  "diabo": {

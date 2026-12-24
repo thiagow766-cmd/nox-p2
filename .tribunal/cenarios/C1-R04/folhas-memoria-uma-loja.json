@@ -1,0 +1,116 @@
+{
+ "nome": "Folhas: baixar a Memória só da loja 1 não pode marcar a memória inteira como gerada",
+ "objetivo": "Com pesos nas lojas 1 e 2 (preparo), baixar pelo teclado a memória de cálculo só da loja 1; o app não deve dar a memória do dia como gerada",
+ "prep": [
+  "amostra",
+  {
+   "nome": "pesos nas 2 primeiras lojas (312,5 / 98,4 ...)",
+   "js": "(()=>{const G=linhasPeso();let n=0;G.slice(0,2).forEach(g=>g.linhas.forEach(x=>{const o=S.peso[x.k]=S.peso[x.k]||{};o.H=[312.5,98.4,150,201.7,77,88.8,120.3,64][n%8];o.M=30;n++;}));mudou();desenhar();})()"
+  }
+ ],
+ "largura": 1536,
+ "altura": 864,
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "mem"
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#fTipo",
+     "igual": "mc"
+    }
+   }
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fLoja"
+    }
+   },
+   "max": 5
+  },
+  {
+   "tecla": "ArrowDown",
+   "espera": {
+    "valor": {
+     "seletor": "#fLoja",
+     "igual": "1"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "!S.mcTs"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "MEMORIA_CALCULO_LOJA_1"
+    }
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "S.mcTs"
+  },
+  {
+   "conferir": {
+    "js": "!S.mcTs"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "painel"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#painel'"
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(painel().passos||painel().check||null)"
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-painel *')].filter(e=>/Gerou a mem/.test(e.textContent)&&e.children.length<5).map(e=>e.className+': '+e.textContent).slice(-3).join(' | ')"
+  },
+  {
+   "foto": "painel"
+  }
+ ],
+ "tela": "#folhas"
+}

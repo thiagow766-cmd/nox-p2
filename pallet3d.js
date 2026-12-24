@@ -75,13 +75,22 @@ function criarCena() {
       let x = 0; lst.slice(0, 60).forEach((n, k) => { if (k && k % 10 === 0) { x = 0; z += PBR.z + gap; } const r = pallet(grp, x, z, lay, alt, n, g.cor); x += r.w + gap; maxH = Math.max(maxH, r.h); });
       z += PBR.z + gap * 2.5; });
     const bx = new T.Box3().setFromObject(grp), ct = bx.getCenter(new T.Vector3()), sz = bx.getSize(new T.Vector3()); grp.position.set(-ct.x, 0, -ct.z);
-    alvo.set(0, maxH * 0.45, 0); R = Math.max(2.6, Math.hypot(sz.x, maxH, sz.z) * 1.35); th = 0.75; ph = 1.05; draw();
+    alvo.set(0, maxH * 0.45, 0); R = Math.max(2.6, Math.hypot(sz.x, maxH, sz.z) * 1.35); th = 0.75; ph = 1.05; R0 = R; draw();
   }
   let drag = null;
   st.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; st.setPointerCapture(e.pointerId); });
   st.addEventListener('pointermove', e => { if (!drag) return; th -= (e.clientX - drag.x) * 0.008; ph = Math.min(1.45, Math.max(0.05, ph - (e.clientY - drag.y) * 0.006)); drag = { x: e.clientX, y: e.clientY }; draw(); });
   st.addEventListener('pointerup', () => { drag = null; }); st.addEventListener('pointercancel', () => { drag = null; });
-  st.addEventListener('wheel', e => { e.preventDefault(); R = Math.min(120, Math.max(1.2, R * (e.deltaY > 0 ? 1.1 : 0.9))); draw(); }, { passive: false });
+  st.addEventListener('wheel', e => { e.preventDefault(); R = Math.min(Math.max(120, R0 * 3), Math.max(1.2, R * (e.deltaY > 0 ? 1.1 : 0.9))); draw(); }, { passive: false });
+  // F-132 (24/12): o mesmo pelo teclado, com o cursor no desenho — setas giram, + e − aproximam/afastam, 0 volta ao começo
+  let R0 = 4; st.tabIndex = 0; st.setAttribute('role', 'application'); st.setAttribute('aria-label', 'Desenho 3D dos pallets. Setas giram, mais e menos aproximam e afastam, zero volta ao começo.'); st.title = 'Teclado: setas giram · + e − aproximam e afastam · 0 volta';
+  const dica = document.createElement('span'); dica.className = 'dica3d'; dica.textContent = 'setas giram · + − aproximam · 0 volta'; st.appendChild(dica);
+  st.addEventListener('keydown', e => {
+    if (e.target !== st || e.ctrlKey || e.altKey || e.metaKey) return; const k = e.key;
+    if (k === 'ArrowLeft') th -= 0.15; else if (k === 'ArrowRight') th += 0.15; else if (k === 'ArrowUp') ph = Math.max(0.05, ph - 0.1); else if (k === 'ArrowDown') ph = Math.min(1.45, ph + 0.1);
+    else if (k === '+' || k === '=') R = Math.max(1.2, R * 0.85); else if (k === '-') R = Math.min(Math.max(120, R0 * 3), R / 0.85); else if (k === '0') { R = R0; th = 0.75; ph = 1.05; } else return;
+    e.preventDefault(); draw();
+  });
   const ro3d = new ResizeObserver(draw); ro3d.observe(st);
   const c = { montar, cores }; cores(); return c;
 }
