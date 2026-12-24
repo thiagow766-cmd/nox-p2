@@ -1,0 +1,63 @@
+{
+ "nome": "Pesagem (D-002): ↓ e Enter no último lote da loja vão para o 1º lote da próxima, com o título à vista e aviso",
+ "objetivo": "Atravessar de loja sem Tab; ↑ volta",
+ "tela": "#peso",
+ "relogio": "2026-12-18T22:30:00",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-col='H']"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "ArrowDown",
+   "vezes": 3
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement === [...[...document.querySelectorAll('#v-peso table.peso')][0].querySelectorAll('input[data-col=\"H\"]')].pop()"
+   }
+  },
+  {
+   "digitar": "301,5"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300,
+   "conferir": {
+    "js": "document.activeElement === [...document.querySelectorAll('#v-peso table.peso')][1].querySelector('input[data-col=\"H\"]') && !document.getElementById('toast').hidden && /Loja destino/.test(document.getElementById('toast').textContent)"
+   },
+   "fotoDepois": "loja-seguinte"
+  },
+  {
+   "conferir": {
+    "js": "Object.values(S.peso).some(o => o.H === 301.5 || o.H === '301,5' || o.H === '301.5')"
+   }
+  },
+  {
+   "tecla": "ArrowUp",
+   "conferir": {
+    "js": "document.activeElement === [...[...document.querySelectorAll('#v-peso table.peso')][0].querySelectorAll('input[data-col=\"H\"]')].pop()"
+   }
+  },
+  {
+   "tecla": "ArrowDown",
+   "conferir": {
+    "js": "document.activeElement === [...document.querySelectorAll('#v-peso table.peso')][1].querySelector('input[data-col=\"H\"]')"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

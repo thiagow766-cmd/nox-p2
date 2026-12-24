@@ -309,6 +309,18 @@ $('v-separacao').addEventListener('keydown', e => {
     t.value = vaz(v) ? '' : String(v).replace('.', ','); t.removeAttribute('aria-invalid'); try { t.select(); } catch (er) {} return; }
   if (/^(Enter|ArrowUp|ArrowDown|Tab)$/.test(e.key)) { e.preventDefault(); e.stopPropagation(); t.setAttribute('aria-invalid', 'true'); aviso(qtdErro(t), 'bad'); try { t.select(); } catch (er) {} }
 }, true);
+/* D-003 (F-076, 20/12): PageDown vai para a próxima loja e PageUp para a anterior, com o cursor no 'escolher ▾' dela e o
+   título à vista. No filtro Loja e na observação as teclas continuam com o que já faziam. */
+document.addEventListener('keydown', e => {
+  if ((e.key !== 'PageDown' && e.key !== 'PageUp') || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || telaAtual !== 'separacao' || !$('modal').hidden) return;
+  const t = e.target; if (t.id === 'sepLoja' || t.tagName === 'TEXTAREA' || t.closest('#qk, #segTela, #tvTela')) return;
+  const H = [...document.querySelectorAll('#v-separacao h2')]; if (!H.length) return;
+  let i = -1; H.forEach((h, k) => { if (h === t || h.contains(t) || (h.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)) i = k; });
+  const h2 = H[e.key === 'PageDown' ? i + 1 : i - 1]; if (!h2) return;
+  let alvo = h2.querySelector('[data-nfon]'); for (let n = h2.nextElementSibling; n && n.tagName !== 'H2'; n = n.nextElementSibling) { const b = n.matches('[data-sab]') ? n : n.querySelector('[data-sab]'); if (b) { alvo = b; break; } }
+  if (!alvo) return;
+  e.preventDefault(); alvo.focus({ preventScroll: true }); mostrarTitulo(h2);
+});
 /* Depois de tirar o item de peso ou o item fora da pré, o cursor vai para o botão de lançar outro ('+ Item de peso' ou
    '+ Item fora da pré'), o mesmo para onde volta depois de Adicionar e de Salvar, e a tela mostra o botão. Um Enter a mais
    só abre a janela de lançar. Antes o cursor caía no próximo botão da tela — o 'Palete fechado' do frigorífico ou o 1º nome

@@ -62,7 +62,11 @@ function colunaDe(td) { let c = 0, x = td; while ((x = x.previousElementSibling)
    para o Peso); ↑ na primeira linha volta para a anterior (F-060, Tribunal 19/12). Só vai para campo do mesmo tipo (os
    mesmos atributos data-*), para não cair num campo de outro assunto que estiver na mesma coluna. Só nas telas da lista:
    na Pesagem (uma tabela por loja) passar de uma loja para a outra com ↓ fica para o Thiago decidir. */
-const SEGUE_TABELA = ['empilhador'];
+const SEGUE_TABELA = ['empilhador', 'peso'];   // peso: D-002 (20/12), do último lote da loja para o 1º da próxima
+/** Traz o título da loja para o alto da tela (abaixo da barra) sem tirar o campo da vista. */
+function mostrarTitulo(h2) {
+  if (!h2) return; const bar = document.querySelector('.topbar'), topo = bar ? bar.getBoundingClientRect().bottom : 0; window.scrollBy(0, h2.getBoundingClientRect().top - topo - 8);
+}
 function campoOutraTabela(de, tab, col, pos, passo) {
   const v = tab.closest('section'); if (!v || SEGUE_TABELA.indexOf(v.id.replace(/^v-/, '')) < 0) return null;
   const tipo = el => [...el.attributes].map(a => a.name).filter(n => n.indexOf('data-') === 0).sort().join(' '), tp = tipo(de);
@@ -159,11 +163,13 @@ document.addEventListener('keydown', e => {
   }
   if (!alvo) return;
   e.preventDefault();
+  const outraLoja = !!(tab && t.closest('#v-peso') && alvo.closest('table') !== tab);
   // se a tela foi redesenhada ao sair do campo, o destino virou outro campo, igual: o cursor vai para ele já
   const chave = chaveFoco(alvo);
   alvo.focus();
   if (!alvo.isConnected) { const novo = chave && document.querySelector(chave), ativo = document.activeElement; if (!novo || (ativo && ativo !== document.body && ativo.isConnected)) return; alvo = novo; alvo.focus(); }
   try { if (document.activeElement === alvo && alvo.select && alvo.type !== 'checkbox') alvo.select(); } catch (er) {}
+  if (outraLoja && document.activeElement === alvo) { const tw = alvo.closest('.tw'), h2 = tw && tw.previousElementSibling; if (h2) { mostrarTitulo(h2); aviso(h2.firstChild.textContent.trim()); } }
 });
 function contadores() {
   const T = itens(), cl = T.filter(i => !i.tipo).length, emp = T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), ok = emp.filter(i => S.emp[i.cod]).length;
