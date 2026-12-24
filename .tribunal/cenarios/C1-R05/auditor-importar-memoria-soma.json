@@ -1,0 +1,64 @@
+{
+ "nome": "importar-memoria-soma",
+ "objetivo": "Importar a memória (.docx) num dia cujo KG já veio sozinho da Pesagem não pode dobrar o peso com a opção que vem marcada",
+ "tela": "#expedicao",
+ "prep": [
+  "amostra",
+  {
+   "js": "linhasPeso().forEach(g=>g.linhas.forEach(x=>{S.peso[x.k]={H:'200'}})); mudou()",
+   "nome": "preparo"
+  },
+  {
+   "js": "new Promise(r=>setTimeout(r,900))",
+   "nome": "preparo"
+  }
+ ],
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "'loja1 antes '+(M.exp.dias[S.turno].L['1']||{}).kg"
+  },
+  {
+   "arquivos": [
+    "auditor-memoria.docx"
+   ]
+  },
+  {
+   "focar": "label[for=expDocx]"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900,
+   "fotoDepois": "janela"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Lançar"
+    }
+   },
+   "max": 10
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "'loja1 depois '+M.exp.dias[S.turno].L['1'].kg+' | '+M.exp.dias[S.turno].L['1'].nota.split('\\n')[0]"
+  },
+  {
+   "foto": "depois",
+   "conferir": {
+    "js": "M.exp.dias[S.turno].L['1'].kg<=200*20 && !/\\n\\+ /.test(M.exp.dias[S.turno].L['1'].nota)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "nome": "Expedição: marcar conferente na grade e voltar para as setas",
+ "objetivo": "Marcar o conferente de unidades da loja 1 pelo painel e seguir para a loja 2 só com teclado, sem ter que sair da tabela com Tab.",
+ "tela": "#painel",
+ "prep": "amostra",
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedi"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "tecla": "ArrowRight",
+   "vezes": 4,
+   "espera": {
+    "js": "(document.querySelector('#expTb .cell.sel')||{dataset:{}}).dataset.cl==='1' && (document.querySelector('#expTb .cell.sel')||{dataset:{}}).dataset.ck==='cUni'"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pn==='ENZO'"
+   },
+   "max": 30
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "((M.exp.dias[S.turno].L['1']||{}).cUni||'')==='ENZO'",
+    "semErros": true
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "esperar": 500,
+   "fotoDepois": "preso"
+  },
+  {
+   "mostrar": "(document.querySelector('#expTb .cell.sel')||{dataset:{}}).dataset.cl+' '+(document.querySelector('#expTb .cell.sel')||{dataset:{}}).dataset.ck+' | foco '+(document.activeElement.dataset.pn||document.activeElement.tagName)"
+  },
+  {
+   "conferir": {
+    "js": "(document.querySelector('#expTb .cell.sel')||{dataset:{}}).dataset.cl==='2' && (document.querySelector('#expTb .cell.sel')||{dataset:{}}).dataset.ck==='cUni'"
+   }
+  }
+ ]
+}

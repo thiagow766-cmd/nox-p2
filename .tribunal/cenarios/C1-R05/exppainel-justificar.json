@@ -1,0 +1,126 @@
+{
+ "nome": "exppainel-justificar",
+ "objetivo": "No quadro Registros do período, justificar uma falta só com teclado (erro: Outro motivo sem explicação) e o foco continuar na célula; F5 mantém",
+ "tela": "#exppainel",
+ "prep": {
+  "js": "(async()=>{const E=expM(); Object.assign(E.dias, {\"2026-11-30\": {\"L\": {\"1\": {\"sep\": \"THIAGO 10\"}}}, \"2026-12-21\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 12\", \"pesos\": \"THIAGO 3\", \"kg\": 150.5, \"cUni\": \"KELVIN\", \"cPeso\": \"THIAGO\", \"cTot\": \"JORGE\"}, \"2\": {\"sep\": \"KELVIN 8, ADRIANO 6\", \"atac\": \"PEDRO 2\", \"cUni\": \"RODOLFO\"}}}, \"2026-12-22\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 20\"}, \"3\": {\"fifo\": \"RENATO 5\", \"pesos\": \"THIAGO 4\", \"kg\": 1068.5, \"cPeso\": \"THIAGO\"}}}, \"2026-12-23\": {\"L\": {\"2\": {\"sep\": \"KELVIN 7 + JORGE 3\", \"cUni\": \"RODOLFO, JORGE\", \"cTot\": \"CASSIO\"}, \"10\": {\"pesos\": \"THIAGO 2\", \"kg\": 312.25, \"cPeso\": \"THIAGO\"}}}}); await salvar(); desenhar();})()",
+  "nome": "lança na Expedição os dias 30/11, 21, 22 e 23/12 (dados de partida)"
+ },
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-exppainel button.rgF"
+    }
+   },
+   "max": 80
+  },
+  {
+   "mostrar": "document.activeElement.dataset.rjd"
+  },
+  {
+   "js": "window._rj=document.activeElement.dataset.rjd",
+   "nome": "guarda qual célula está com o cursor (só para conferir depois)"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Justificar"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "tela": "janela"
+    }
+   },
+   "fotoDepois": "janela"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#rgM"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "End"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Salvar"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "explica"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#rgT"
+    }
+   },
+   "max": 8
+  },
+  {
+   "digitar": "separacao feita na folha de papel"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Salvar"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true,
+    "aviso": {
+     "contem": "salva"
+    }
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(M.regJust)"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#v-exppainel button.rgJ",
+     "visivel": true
+    },
+    "js": "document.activeElement.dataset.rjd===window._rj"
+   }
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "conferir": {
+    "js": "Object.keys(M.regJust||{}).length===1 && !!document.querySelector('#v-exppainel button.rgJ')"
+   }
+  }
+ ]
+}

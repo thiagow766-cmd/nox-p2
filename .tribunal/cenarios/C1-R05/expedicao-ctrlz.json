@@ -1,0 +1,138 @@
+{
+ "nome": "Expedição: Ctrl+Z não desfaz o lançamento e desfaz o peso de outra tela",
+ "objetivo": "Pesar um lote na Pesagem, lançar na Expedição, apagar a célula sem querer e apertar Ctrl+Z: a célula tem que voltar e o peso da Pesagem tem que continuar.",
+ "tela": "#peso",
+ "prep": "amostra",
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "conferir": {
+    "js": "Object.values(S.peso).some(x=>x.H===312.5)",
+    "semErros": true
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedi"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkN"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "KELVIN"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkT"
+    }
+   }
+  },
+  {
+   "digitar": "1:12"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "conferir": {
+    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'')==='KELVIN 12'",
+    "semErros": true
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#expPdf"
+    }
+   },
+   "max": 10
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Delete"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "conferir": {
+    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'')===''",
+    "semErros": true
+   }
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 1500,
+   "fotoDepois": "ctrlz"
+  },
+  {
+   "mostrar": "'sep L1='+((((M.exp.dias[S.turno]||{}).L||{})['1']||{}).sep)+' | pesos na Pesagem='+JSON.stringify(Object.values(S.peso).filter(x=>x.H!==undefined&&x.H!==''))+' | aviso: '+document.querySelector('#toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "((((M.exp.dias[S.turno]||{}).L||{})['1']||{}).sep)==='KELVIN 12'",
+    "semErros": true
+   }
+  },
+  {
+   "conferir": {
+    "js": "Object.values(S.peso).some(x=>x.H===312.5)",
+    "semErros": true
+   }
+  }
+ ]
+}

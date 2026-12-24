@@ -1,0 +1,71 @@
+{
+ "nome": "Expedição: Esc no painel e volta à grade",
+ "objetivo": "Depois de marcar no painel, Esc deve devolver o cursor à grade para as setas andarem de célula.",
+ "tela": "#painel",
+ "prep": "amostra",
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedi"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pn==='KELVIN'"
+   }
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "esperar": 300,
+   "conferir": {
+    "js": "(document.querySelector('#expTb .cell.sel')||{dataset:{}}).dataset.cl==='2' && (document.querySelector('#expTb .cell.sel')||{dataset:{}}).dataset.ck==='sep'"
+   }
+  },
+  {
+   "mostrar": "(document.querySelector('#expTb .cell.sel')||{dataset:{}}).dataset.cl+' '+(document.querySelector('#expTb .cell.sel')||{dataset:{}}).dataset.ck+' | foco '+document.activeElement.dataset.pq"
+  },
+  {
+   "mostrar": "((M.exp.dias[S.turno].L['1']||{}).sep||'')"
+  }
+ ]
+}

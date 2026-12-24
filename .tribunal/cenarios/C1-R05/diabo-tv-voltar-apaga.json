@@ -1,0 +1,99 @@
+{
+ "nome": "diabo: Voltar com a TV aberta, setas e Delete mexem na grade escondida",
+ "objetivo": "Com a TV por cima e a tela de trás trocada (Voltar do navegador), setas, Tab e Delete não podem mexer na grade escondida.",
+ "tela": "#painel",
+ "prep": "amostra",
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "js": "const d=expDia(S.turno,true); d.L['1']=Object.assign(d.L['1']||{},{sep:'KELVIN 12, JORGE 12'}); salvar();",
+   "nome": "loja 1 com separadores"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedi"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "painel da exp"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#exppainel'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Modo TV"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "TV.on"
+   }
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "js": "history.back()",
+   "nome": "Voltar do navegador"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Tab",
+   "vezes": 2,
+   "pausa": 150
+  },
+  {
+   "mostrar": "'foco '+document.activeElement.tagName+' '+document.activeElement.id+' | TV '+TV.on"
+  },
+  {
+   "tecla": "Delete"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "((M.exp.dias[S.turno].L['1']||{}).sep||'(vazio)')+' | TV '+TV.on"
+  },
+  {
+   "conferir": {
+    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'').indexOf('JORGE')>=0",
+    "semErros": true
+   }
+  }
+ ]
+}

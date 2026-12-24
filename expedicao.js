@@ -461,6 +461,8 @@ function moverSel(dl, dk) {
   else { const i = Math.max(0, Math.min(L.length - 1, L.indexOf(expSel.l) + dl)), j = Math.max(0, Math.min(K.length - 1, K.indexOf(expSel.k) + dk)); expSel = { l: L[i], k: K[j] }; }
   atualizarDia(); desenharPainel();
   const c = document.querySelector('#expTb .cell.sel'); if (c) c.scrollIntoView({ block: 'nearest' });
+  // F-182 (24/12): marcou célula pela seta, o cursor sai do botão — senão o Enter repetiria o botão e o Delete não apagaria
+  const f = document.activeElement; if (f && f.closest && f.closest('button, a, label, summary, [role=button]')) f.blur();
 }
 function lancarRapido() {
   const nome = $('qkN').value, k = $('qkK').value, conf = EXP_CONF.indexOf(k) >= 0, txt = $('qkT').value.trim(), qp = Number(($('qkQ') ? $('qkQ').value : '').replace(/\D/g, '')) || null;
@@ -586,12 +588,18 @@ $('v-expedicao').addEventListener('input', e => { if (e.target.dataset.pq !== un
 $('v-expedicao').addEventListener('keydown', e => { if (e.target.id === 'qkT' && e.key === 'Enter') { e.preventDefault(); lancarRapido(); } if (e.target.dataset && e.target.dataset.pq !== undefined && e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
 document.addEventListener('keydown', e => {
   if (telaAtual !== 'expedicao' || expAba !== 'dia' || !expData) return;
+  // F-164 (24/12): Esc dentro do painel da célula grava, tira o cursor do campo e a célula continua marcada (as setas voltam a andar na grade)
+  if (e.key === 'Escape' && $('modal').hidden && e.target.closest && e.target.closest('#expPn') && e.target.tagName === 'INPUT') { e.preventDefault(); if (e.target.id === 'pnTxt' && expSel) e.target.value = expLinha(expDia(expData), expSel.l)[expSel.k] || ''; e.target.blur(); return; }   // F-177: no texto livre o Esc desiste
+  // F-163 (24/12): em botão, link ou nome marcável o Enter é deles (antes pulava para o painel e o botão não fazia nada)
+  if ((e.key === 'Enter' || e.key === 'Delete') && e.target.closest && e.target.closest('button, a, label, summary, [role=button]')) return;
   const tg = e.target.tagName; if (tg === 'INPUT' || tg === 'SELECT' || tg === 'TEXTAREA' || !$('modal').hidden) return;
   const mv = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
   if (mv) { e.preventDefault(); moverSel(mv[0], mv[1]); return; }
   if (!expSel) return;
   if (e.key === 'Escape') { expSel = null; atualizarDia(); desenharPainel(); }
-  else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); gravarCel(expData, expSel.l, expSel.k, ''); atualizarDia(); desenharPainel(); }
+  // F-159 (24/12): só o Delete apaga (o Backspace de quem ia corrigir o número levava a célula inteira) e o aviso diz o que saiu
+  else if (e.key === 'Delete') { e.preventDefault(); const era = expLinha(expDia(expData), expSel.l)[expSel.k] || ''; const cp = expSel.k === 'pesos' && expLinha(expDia(expData), expSel.l).cPeso; gravarCel(expData, expSel.l, expSel.k, ''); atualizarDia(); desenharPainel();
+    if (era) aviso('Apagado · loja ' + expSel.l + ' · ' + EXP_CURTO[expSel.k] + ': estava "' + era + '".' + (cp && !expLinha(expDia(expData), expSel.l).cPeso ? ' O Conf. peso saiu junto.' : ''), 'bad'); }
   else if (e.key === 'Enter') { e.preventDefault(); const f = document.querySelector('#pnL input'); if (f) f.focus(); }
 });
 function planilhaMes(ym) { const ds = datasExp().filter(d => d.slice(0, 7) === ym); return planilhaExp(ds.length ? ds : []); }
@@ -657,7 +665,7 @@ TELAS.exppainel = function () {
   const l3 = A.porLoja.filter(p => p.kg > 0).sort((a, b) => Number(a.loja) - Number(b.loja));
   if (l3.length && window.THREE) h += '<div class="card" style="margin-top:16px"><div class="hd"><h3>Kg por loja em 3D</h3><span class="sub">arraste para girar</span></div><div class="pp3d" id="pp3d"></div></div>';
   pararBarras3D($('pp3d'));
-  $('v-exppainel').innerHTML = h;
+  $('v-exppainel').innerHTML = h; hmParada();
   if (l3.length && window.THREE) barras3D($('pp3d'), l3.map(p => p.loja), l3.map(p => p.kg), { fmt: v => v >= 1000 ? nf(v / 1000, 1) + 't' : nf(v, 0), texto: cssV('--ink') || '#111827' });
 };
 $('v-exppainel').addEventListener('click', async e => {

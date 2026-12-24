@@ -1,0 +1,20 @@
+{
+ "nome": "exppainel-semana-sabado",
+ "objetivo": "Mês que começa no sábado com expedição extra (01/08/2026): o rótulo da semana na tabela Por semana não pode terminar antes de começar",
+ "tela": "#exppainel",
+ "prep": {
+  "js": "(async()=>{const E=expM(); Object.assign(E.dias, {\"2026-08-01\": {\"L\": {\"1\": {\"sep\": \"THIAGO 10\"}}}, \"2026-08-03\": {\"L\": {\"1\": {\"sep\": \"THIAGO 4\"}}}}); await salvar(); desenhar();})()",
+  "nome": "lança na Expedição os dias 30/11, 21, 22 e 23/12 (dados de partida)"
+ },
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "mostrar": "[...document.querySelectorAll('#v-exppainel table')][0].innerText"
+  },
+  {
+   "conferir": {
+    "js": "![...document.querySelectorAll('#v-exppainel table')][0].innerText.includes('01/08 – 31/07')"
+   }
+  }
+ ]
+}

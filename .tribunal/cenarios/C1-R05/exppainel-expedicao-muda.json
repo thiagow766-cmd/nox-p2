@@ -1,0 +1,75 @@
+{
+ "nome": "exppainel-expedicao-muda",
+ "objetivo": "Lançar pelo teclado na Expedição (Lançar por colaborador, loja 3 com 9 itens) e ver o Painel somar",
+ "tela": "#painel",
+ "prep": {
+  "js": "(async()=>{const E=expM(); Object.assign(E.dias, {\"2026-11-30\": {\"L\": {\"1\": {\"sep\": \"THIAGO 10\"}}}, \"2026-12-21\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 12\", \"pesos\": \"THIAGO 3\", \"kg\": 150.5, \"cUni\": \"KELVIN\", \"cPeso\": \"THIAGO\", \"cTot\": \"JORGE\"}, \"2\": {\"sep\": \"KELVIN 8, ADRIANO 6\", \"atac\": \"PEDRO 2\", \"cUni\": \"RODOLFO\"}}}, \"2026-12-22\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 20\"}, \"3\": {\"fifo\": \"RENATO 5\", \"pesos\": \"THIAGO 4\", \"kg\": 1068.5, \"cPeso\": \"THIAGO\"}}}, \"2026-12-23\": {\"L\": {\"2\": {\"sep\": \"KELVIN 7 + JORGE 3\", \"cUni\": \"RODOLFO, JORGE\", \"cTot\": \"CASSIO\"}, \"10\": {\"pesos\": \"THIAGO 2\", \"kg\": 312.25, \"cPeso\": \"THIAGO\"}}}}); await salvar(); desenhar();})()",
+  "nome": "lança na Expedição os dias 30/11, 21, 22 e 23/12 (dados de partida)"
+ },
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedi"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "mostrar": "location.hash+' dia='+expData"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkT"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "3:9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "expData+' '+JSON.stringify(expM().dias[expData].L['3'])"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "painel da exp"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#exppainel'"
+   }
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-exppainel .kpi b')].map(b=>b.textContent).join('|')"
+  },
+  {
+   "conferir": {
+    "js": "document.querySelector('#v-exppainel .kpi b').textContent==='75'"
+   }
+  }
+ ]
+}

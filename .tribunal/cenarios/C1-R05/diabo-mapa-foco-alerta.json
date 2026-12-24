@@ -1,0 +1,30 @@
+{
+ "nome": "diabo: marca de foco em quadrado com alerta",
+ "objetivo": "O quadrado com o cursor tem que se distinguir dos outros, inclusive os de borda vermelha.",
+ "tela": "#exppainel",
+ "prep": {
+  "js": "(async()=>{const E=expM(); Object.assign(E.dias,{'2026-12-22':{L:{'1':{sep:'FULANO 3'},'2':{sep:'JORGE 4'}}},'2026-12-23':{L:{'1':{sep:'FULANO 9'},'2':{sep:'KELVIN 2'}}}}); await salvar(); desenhar();})()",
+  "nome": "loja 1 com alerta (nome fora da equipe)"
+ },
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.matches('[data-hm]')"
+   },
+   "max": 100
+  },
+  {
+   "foto": "foco-no-alerta"
+  },
+  {
+   "mostrar": "(()=>{const c=document.activeElement,s=getComputedStyle(c);return c.title+' | outline '+s.outlineColor+' '+s.outlineStyle+' | --acc '+getComputedStyle(document.documentElement).getPropertyValue('--acc')})()"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const c=document.activeElement,o=[...document.querySelectorAll('.hm td[data-hm]')].find(x=>x!==c&&x.title.includes('alerta'));const f=e=>{const s=getComputedStyle(e);return s.outlineColor+s.outlineWidth+s.boxShadow};return f(c)!==f(o)})()"
+   }
+  }
+ ]
+}

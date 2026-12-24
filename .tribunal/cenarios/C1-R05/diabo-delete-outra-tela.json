@@ -1,0 +1,54 @@
+{
+ "nome": "diabo: Delete ao voltar para a Expedição e aviso sobrescrito",
+ "objetivo": "Delete numa célula de Pesos diz no aviso tudo o que saiu, inclusive o Conf. peso (F-181).",
+ "tela": "#painel",
+ "prep": "amostra",
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "js": "const d=expDia(S.turno,true); d.L['1']=Object.assign(d.L['1']||{},{pesos:'RENATO 4',cPeso:'THIAGO'}); salvar();",
+   "nome": "loja 1 com Pesos e Conf. peso"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedi"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "tecla": "ArrowRight",
+   "vezes": 3
+  },
+  {
+   "tecla": "Delete"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "JSON.stringify(M.exp.dias[S.turno].L['1']||{})+' | aviso: '+document.querySelector('#toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const r=M.exp.dias[S.turno].L['1']||{}; return !r.pesos && !r.cPeso && document.querySelector('#toast').textContent.indexOf('Conf. peso saiu junto')>=0})()"
+   }
+  }
+ ]
+}

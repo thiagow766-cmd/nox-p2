@@ -1,0 +1,68 @@
+{
+ "nome": "Expedição: Delete com o cursor num botão apaga a célula marcada",
+ "objetivo": "Depois de andar na grade com as setas, ir com Tab até o botão Lançar e apertar Delete: nada pode ser apagado.",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "const dia=expDia(S.turno,true); dia.L['1']=Object.assign(dia.L['1']||{},{sep:'KELVIN 12, JORGE 12, PEDRO 8'}); salvar(); desenhar();",
+   "nome": "loja 1 com três nomes no separador"
+  }
+ ],
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedi"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "ArrowDown",
+   "espera": {
+    "js": "(document.querySelector('#expTb .cell.sel')||{dataset:{}}).dataset.cl==='1' && (document.querySelector('#expTb .cell.sel')||{dataset:{}}).dataset.ck==='sep'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkGo"
+    }
+   },
+   "max": 30
+  },
+  {
+   "tecla": "Delete"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "((M.exp.dias[S.turno].L['1']||{}).sep||'')"
+  },
+  {
+   "foto": "depois"
+  },
+  {
+   "conferir": {
+    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'')==='KELVIN 12, JORGE 12, PEDRO 8'",
+    "semErros": true
+   }
+  }
+ ]
+}

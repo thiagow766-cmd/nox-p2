@@ -1,0 +1,31 @@
+{
+ "nome": "planilha-mes-aberto",
+ "objetivo": "A planilha do mês recém-aberto traz uma aba por dia, como a tela promete",
+ "tela": "#expedicao",
+ "prep": "amostra",
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "js": "expAba='mes'; expMes='2027-01'; desenhar()",
+   "nome": "preparo"
+  },
+  {
+   "focar": "[data-abrir=\"2027-01\"]"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "diasTrab('2027-01').length+' dias | abas: '+XLSX.read(planilhaMes('2027-01'),{type:'array'}).SheetNames.join(', ')"
+  },
+  {
+   "esperar": 100,
+   "conferir": {
+    "js": "XLSX.read(planilhaMes('2027-01'),{type:'array'}).SheetNames.length>1"
+   }
+  }
+ ]
+}

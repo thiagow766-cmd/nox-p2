@@ -299,7 +299,7 @@ body.segon .app{filter:blur(14px);pointer-events:none;user-select:none}
 .segmsg{min-height:18px;margin:0;color:var(--bad);font-size:13px}.segbox .lk{background:none;border:0;color:var(--acc);margin-top:10px;cursor:pointer;padding:0}
 
 /* Mapa de calor e 3D */
-.hm{overflow:auto}.hm table{border-collapse:separate;border-spacing:2px;font-size:11.5px}.hm th{font-weight:600;color:var(--mute);padding:2px 4px;text-align:center}.hm td{min-width:26px;height:24px;text-align:center;border-radius:4px;color:var(--ink);background:var(--pane2);cursor:default}.hm td[data-hm]{cursor:pointer}.hm td[data-hm]:hover{outline:2px solid var(--amb)}
+.hm{overflow:auto}.hm table{border-collapse:separate;border-spacing:2px;font-size:11.5px}.hm th{font-weight:600;color:var(--mute);padding:2px 4px;text-align:center}.hm td{min-width:26px;height:24px;text-align:center;border-radius:4px;color:var(--ink);background:var(--pane2);cursor:default}.hm td[data-hm]{cursor:pointer}.hm td[data-hm]:hover{outline:2px solid var(--amb)}.hm td[data-hm]:focus-visible{outline:3px solid var(--amb)!important;outline-offset:0!important;box-shadow:inset 0 0 0 2px var(--ink)}
 .pp3d{height:340px}#stage:focus-visible::after{content:'';position:absolute;inset:0;border:3px solid #7FB2FF;border-radius:8px;pointer-events:none;z-index:3}#stage .dica3d{position:absolute;left:14px;top:8px;z-index:1;font-size:11px;opacity:.75;pointer-events:none}.pp3d canvas{display:block;width:100%!important}
 /* Modo TV */
 #tvTela{position:fixed;inset:0;z-index:900;background:#0B1222;color:#E6E9EE;display:flex;flex-direction:column;padding:2.2vh 3vw;font-size:clamp(14px,1.5vw,30px);--ink:#E6E9EE;--mute:#9AA6BC;--line:#26324A;--pane2:#141D31;--acc:#5B8FD6;--amb:#E0A030;--ok:#4CC38A;--bad:#F07167}

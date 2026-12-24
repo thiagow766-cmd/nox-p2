@@ -68,5 +68,5 @@ function qkIr(k) { const r = QK.L[k]; if (!r) return; qkFechar(true); try { r.ir
     if (a && a !== document.body && a.isConnected && !a.closest('#qk') && a.getClientRects().length) return;   // o cursor já está num lugar visível (a pessoa já andou)
     focarTela(r.foco); };
   setTimeout(leva, 80); setTimeout(leva, 400); }   // o cursor vai para a tela aberta (F-004), não para o começo da página
-window.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); const ov = $('qk'); if (ov && !ov.hidden) qkFechar(); else qkAbrir(); } });
+window.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); if (typeof TV !== 'undefined' && TV.on) return; const ov = $('qk'); if (ov && !ov.hidden) qkFechar(); else qkAbrir(); } });
 if ($('qkBt')) $('qkBt').addEventListener('click', qkAbrir);

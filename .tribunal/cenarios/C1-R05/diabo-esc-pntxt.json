@@ -1,0 +1,70 @@
+{
+ "nome": "diabo: Esc no campo de registro grava o que estava pela metade",
+ "objetivo": "Esc (desistir) no campo \"Fica registrado como\" não pode trocar o conteúdo da célula por um texto pela metade.",
+ "tela": "#painel",
+ "prep": "amostra",
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "js": "const d=expDia(S.turno,true); d.L['1']=Object.assign(d.L['1']||{},{sep:'KELVIN 12, JORGE 12, PEDRO 8'}); salvar();",
+   "nome": "loja 1 com três nomes"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedi"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pnTxt"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "KEL"
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 700,
+   "fotoDepois": "depois-esc"
+  },
+  {
+   "mostrar": "((M.exp.dias[S.turno].L['1']||{}).sep||'(vazio)')+' | foco '+document.activeElement.tagName"
+  },
+  {
+   "conferir": {
+    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'').indexOf('JORGE')>=0",
+    "semErros": true
+   }
+  }
+ ]
+}

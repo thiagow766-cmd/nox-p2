@@ -1,10 +1,10 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-24T21:51:42.625Z",
+ "atualizado": "2026-12-24T22:49:11.685Z",
  "app": {
   "nome": "NOX P2",
-  "versao": "v0.29.11",
+  "versao": "v0.29.13",
   "rodaEm": "Navegador (Chrome no PC do trabalho), PWA estático no GitHub Pages; dados no IndexedDB do navegador; nuvem no Firebase e cópia no Google Drive",
   "endereco": "https://thiagow766-cmd.github.io/nox-p2",
   "repo": "thiagow766-cmd/nox-p2 (público)"
@@ -347,6 +347,69 @@
     "F-152"
    ],
    "arquivo": "rodadas/C1-R04.md"
+  },
+  {
+   "id": "C1-R05",
+   "ciclo": 1,
+   "n": 5,
+   "tipo": "tribunal",
+   "foco": "Expedição (grade) + Painel da expedição + Modo TV",
+   "telas": [
+    "expedicao",
+    "exppainel",
+    "tv"
+   ],
+   "inicio": "2026-12-24T21:51:45.526Z",
+   "fim": "2026-12-24T22:49:11.622Z",
+   "appVersao": "v0.29.12",
+   "resumo": "Expedição, Painel da expedição e Modo TV. Teclado corrigido na v0.29.13. Restam 5 achados críticos de dado na Expedição, que não são de teclado e esperam o dono.",
+   "proximos": "Juiz no F-182; R06 Divergências e Controle de pedidos",
+   "achados": [
+    "F-155",
+    "F-156",
+    "F-157",
+    "F-158",
+    "F-159",
+    "F-160",
+    "F-161",
+    "F-162",
+    "F-163",
+    "F-164",
+    "F-165",
+    "F-166",
+    "F-167",
+    "F-168",
+    "F-169",
+    "F-170",
+    "F-171",
+    "F-172",
+    "F-173",
+    "F-174",
+    "F-175",
+    "F-176",
+    "F-177",
+    "F-178",
+    "F-179",
+    "F-180",
+    "F-181",
+    "S-002",
+    "F-182"
+   ],
+   "arquivo": "rodadas/C1-R05.md"
+  },
+  {
+   "id": "C1-R06",
+   "ciclo": 1,
+   "n": 6,
+   "tipo": "tribunal",
+   "foco": "Divergências + Controle de pedidos",
+   "telas": [
+    "divergencias",
+    "cpedidos"
+   ],
+   "inicio": "2026-12-24T22:49:11.685Z",
+   "fim": null,
+   "appVersao": "v0.29.13"
   }
  ],
  "achados": [
@@ -7347,17 +7410,25 @@
    "tela": "folhas",
    "titulo": "Testar o fechamento das contas: cada folha, PDF e Pallets 3D tem de somar o pedido ou dizer quanto ficou de fora",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "aberto",
    "origem": "inovador",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:29:00.743Z",
-   "atualizado": "2026-12-24T21:29:00.743Z",
+   "atualizado": "2026-12-24T22:05:56.870Z",
    "historico": [
     {
      "quando": "2026-12-24T21:29:00.743Z",
      "status": "a-validar",
      "por": "inovador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:05:56.870Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "confirmado: teste/testes.js não tem teste de fechamento de contas; F-130, F-138, F-143 a F-146 seguem abertos. Ideia de teste aceita"
     }
    ],
    "ref": [
@@ -7380,17 +7451,25 @@
    "tela": "folhas",
    "titulo": "Folhas e Pallets 3D: um quadro único 'Ficou de fora' antes de imprimir, com o que não entrou e o caminho para resolver",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "aberto",
    "origem": "inovador",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:29:00.820Z",
-   "atualizado": "2026-12-24T21:29:00.820Z",
+   "atualizado": "2026-12-24T22:05:56.946Z",
    "historico": [
     {
      "quando": "2026-12-24T21:29:00.820Z",
      "status": "a-validar",
      "por": "inovador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:05:56.946Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "confirmado pelos achados abertos F-130, F-138, F-146 (nenhum aviso na hora de gerar). Proposta aceita para decisão do dono"
     }
    ],
    "ref": [
@@ -7410,17 +7489,25 @@
    "tela": "folhas",
    "titulo": "Folhas e PDFs: o botão 'Baixar PDF do dia (tudo)' não leva a Folha de separação, e quem imprime por ele pode ficar sem ela",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "aberto",
    "origem": "inovador",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:29:00.901Z",
-   "atualizado": "2026-12-24T21:29:00.901Z",
+   "atualizado": "2026-12-24T22:05:57.018Z",
    "historico": [
     {
      "quando": "2026-12-24T21:29:00.901Z",
      "status": "a-validar",
      "por": "inovador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:05:57.018Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "reproduzido pelo código: folhas.js:247 junta só res, peso, emp, ep, nao (5 das 12 folhas); botão em index.html:102 diz 'tudo'"
     }
    ],
    "detalhe": "O botão diz 'tudo' e o arquivo se chama SEPARACAO_DO_DIA, mas junta só Resumo do dia, Pesagem, os dois do Empilhador e Não separar (folhas.js:247). Ficam fora Folha de separação, balança, tara, memória, resumo para nota e identificação. A tela não diz o que vai dentro. Proposta: escrever no botão ou logo abaixo o que entra ('Resumo, Pesagem, Empilhador e Não separar') e tirar o '(tudo)'; perguntar ao dono se a Folha de separação deve entrar.",
@@ -7435,11 +7522,11 @@
    "tela": "pallets",
    "titulo": "Pallets 3D: a marca de foco do desenho (conserto do F-132) fica coberta pela imagem e sobra um fio de 1 px; quem usa o teclado mal vê que o cursor está lá",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "diabo",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:31:39.180Z",
-   "atualizado": "2026-12-24T21:51:42.324Z",
+   "atualizado": "2026-12-24T22:05:57.090Z",
    "historico": [
     {
      "quando": "2026-12-24T21:31:39.180Z",
@@ -7454,6 +7541,14 @@
      "por": "claude",
      "rodada": "C1-R04",
      "nota": "v0.29.12; cenário diabo-* passa; Juiz confere na próxima rodada"
+    },
+    {
+     "quando": "2026-12-24T22:05:57.090Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "v0.29.12: cenários diabo-pallets-* rodados; foto foco-escuro mostra contorno de 3 px por cima do desenho; regressão pallets 5 testes, 0 piorou"
     }
    ],
    "ref": [
@@ -7471,11 +7566,11 @@
    "tela": "pallets",
    "titulo": "Pallets 3D: a dica nova de teclado é escrita por cima do quadro da amarração (conserto do F-132)",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "diabo",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:31:39.241Z",
-   "atualizado": "2026-12-24T21:51:42.397Z",
+   "atualizado": "2026-12-24T22:05:57.172Z",
    "historico": [
     {
      "quando": "2026-12-24T21:31:39.241Z",
@@ -7490,6 +7585,14 @@
      "por": "claude",
      "rodada": "C1-R04",
      "nota": "v0.29.12; cenário diabo-* passa; Juiz confere na próxima rodada"
+    },
+    {
+     "quando": "2026-12-24T22:05:57.172Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "v0.29.12: dica no canto superior esquerdo, sem cruzar o quadro (foto foco-no-desenho em 1280x600); regressão pallets 0 piorou"
     }
    ],
    "ref": [
@@ -7507,11 +7610,11 @@
    "tela": "pallets",
    "titulo": "Pallets 3D, Dia inteiro com muitos produtos: a tecla − (e a roda para afastar) aproxima de repente em vez de afastar",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "diabo",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:31:39.301Z",
-   "atualizado": "2026-12-24T21:51:42.453Z",
+   "atualizado": "2026-12-24T22:05:57.253Z",
    "historico": [
     {
      "quando": "2026-12-24T21:31:39.301Z",
@@ -7526,6 +7629,14 @@
      "por": "claude",
      "rodada": "C1-R04",
      "nota": "v0.29.12; cenário diabo-* passa; Juiz confere na próxima rodada"
+    },
+    {
+     "quando": "2026-12-24T22:05:57.253Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "v0.29.12: diabo-pallets-dia-grande-zoom: pixels 241 para 145 depois do '-' (afasta); regressão pallets 0 piorou"
     }
    ],
    "ref": [
@@ -7589,6 +7700,1195 @@
    "obtido": "40.703 e 48.663 sem unidade.",
    "evidencia": "cenário .tribunal/cenarios/C1-R04/diabo-folhas-obs-e-resumo.json passo mostrar (itens por unidade) e RESUMO_DO_DIA baixado (pdftotext); folhas.js:60-68",
    "sugestao": "Usar somaPedido() nas linhas e no total."
+  },
+  {
+   "id": "F-155",
+   "tipo": "layout",
+   "tela": "tv",
+   "titulo": "Modo TV: no mês com as 32 lojas o mapa de calor é cortado embaixo e as últimas lojas não aparecem (a TV não rola)",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T21:56:58.686Z",
+   "atualizado": "2026-12-24T22:05:57.321Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:56:58.686Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:05:57.321Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "reproduzido em 864 e 1080; foto 09-mapa: última linha visível é a loja 30. app.css:306 e 314; tv.js:11-22"
+    }
+   ],
+   "detalhe": "32 lojas e 17 dias lançados. Em 1536x864 a lista visível termina na loja 30 (31 a 37 ficam fora); em 1920x1080 termina na 31 (32 a 37 fora). body.tvon tem overflow:hidden e não há rolagem nem segunda página. Fotos 09-mapa.png dos cenários tv-mes-cheio-864 e tv-mes-cheio-1080.",
+   "esperado": "Todas as lojas aparecem no quadro (v0.18.0: mapa de calor na TV, para mostrar à equipe)",
+   "obtido": "Últimas 6 a 7 lojas cortadas",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/tv-mes-cheio-864.json passo 10 (rastro: .tribunal/evidencias/20261224-215623-tv-mes-cheio-864/rastro.md)",
+   "sugestao": "Ajustar a altura das linhas à tela ou dividir em dois quadros"
+  },
+  {
+   "id": "F-156",
+   "tipo": "teclado",
+   "tela": "tv",
+   "titulo": "Modo TV: o teclado continua mexendo no Painel escondido atrás (Tab e Enter baixam PDF sem ninguém ver; Ctrl+K troca de tela com a TV por cima)",
+   "severidade": "media",
+   "status": "verificado",
+   "origem": "testador",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T21:56:58.744Z",
+   "atualizado": "2026-12-24T22:26:53.677Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:56:58.744Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:05:57.404Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "reproduzido: tv-foco-atras (Tab vai ao PDF escondido, Enter baixa) e tv-busca-atras (#triagem com TV.on=true). tv.js:94-113; busca.js:71"
+    },
+    {
+     "quando": "2026-12-24T22:11:43.282Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R05",
+     "nota": "v0.29.13; cenário passa; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T22:15:49.851Z",
+     "status": "corrigido",
+     "por": "diabo",
+     "nota": "Diabo: conserto incompleto. Ctrl+Z com a TV apaga trabalho (diabo-tv-ctrlz) e Voltar do navegador deixa Delete apagar célula atrás (diabo-tv-voltar-apaga). tv-foco-atras só testa Tab e Sair: não prova o título. Há também um achado de segurança relacionado (privado)."
+    },
+    {
+     "quando": "2026-12-24T22:15:49.911Z",
+     "de": "corrigido",
+     "status": "contestado",
+     "por": "diabo",
+     "rodada": "C1-R05",
+     "nota": "Ctrl+Z desfaz o peso com a TV aberta: cenário diabo-tv-ctrlz passos 19-20 (core.js, escuta de Ctrl+Z não olha TV.on)"
+    },
+    {
+     "quando": "2026-12-24T22:21:05.423Z",
+     "de": "contestado",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R05",
+     "nota": "v0.29.13; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T22:26:53.677Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "tv-foco-atras, tv-busca-atras e diabo-tv-ctrlz passam na v0.29.13; a parte do Voltar do navegador (diabo-tv-voltar-*) também. Regressão completa rodando à parte, não conferida pelo Juiz"
+    }
+   ],
+   "detalhe": "Ao abrir a TV o cursor fica no botão 'Modo TV', escondido. Tab vai ao botão PDF escondido e Enter baixa EXPEDICAO_DEZEMBRO_DE_2026.pdf. Para chegar em 'Pausar' são 17 Tab. Um segundo Enter no botão escondido reabre a TV do 1º quadro (pelo código, tvAbrir). Ctrl+K abre a busca por cima da TV e Enter muda o endereço para #triagem com a TV ainda ligada.",
+   "esperado": "Com a TV aberta o cursor vai para os botões da TV e não sai deles; Esc volta ao botão 'Modo TV'",
+   "obtido": "Foco e atalhos agem na tela escondida",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/tv-foco-atras.json passo 4 a 9; e tv-busca-atras.json passos 4 a 11 (rastro: .tribunal/evidencias/20261224-215414-tv-foco-atras/rastro.md)",
+   "sugestao": "Focar #tvPausa ao abrir, main/menu inertes enquanto TV.on, devolver o foco ao sair"
+  },
+  {
+   "id": "F-157",
+   "tipo": "teclado",
+   "tela": "exppainel",
+   "titulo": "Painel da expedição: os quadrados do mapa de calor, que abrem o dia na Expedição, só funcionam com o mouse",
+   "severidade": "media",
+   "status": "verificado",
+   "origem": "testador",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T21:56:58.801Z",
+   "atualizado": "2026-12-24T22:26:53.743Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:56:58.801Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:05:57.463Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "reproduzido: 200 Tab sem chegar; tv.js:17 td sem tabindex; clique em expedicao.js:665"
+    },
+    {
+     "quando": "2026-12-24T22:11:43.347Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R05",
+     "nota": "v0.29.13; cenário passa; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T22:15:49.968Z",
+     "status": "corrigido",
+     "por": "diabo",
+     "nota": "Diabo: exppainel-mapa-calor só prova chegar a um quadrado; há quadrado isolado inalcançável (diabo-mapa-ilha) e foco invisível em quadrado com alerta (diabo-mapa-foco-alerta)."
+    },
+    {
+     "quando": "2026-12-24T22:26:53.743Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "exppainel-mapa-calor passa; o Juiz conferiu Enter num quadrado: abre a Expedição em 21/12"
+    }
+   ],
+   "detalhe": "td[data-hm] sem tabindex (tv.js, mapaCalor). 200 Tab não chegam a nenhum. Contorno: abrir a Expedição e escolher o dia na lista.",
+   "esperado": "Chegar ao quadrado pelo teclado e abrir com Enter (v0.18.0: clique abre o dia na Expedição)",
+   "obtido": "Nenhum quadrado recebe o cursor",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/exppainel-mapa-calor.json passo 2 (rastro: .tribunal/evidencias/20261224-215535-exppainel-mapa-calor/rastro.md)"
+  },
+  {
+   "id": "F-158",
+   "tipo": "falha",
+   "tela": "exppainel",
+   "titulo": "Painel da expedição: mês que começa no fim de semana mostra a semana como '01/08 – 31/07' na tabela Por semana",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T21:56:58.866Z",
+   "atualizado": "2026-12-24T22:05:57.529Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:56:58.866Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:05:57.529Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "reproduzido: '01/08 – 31/07'; rótulo usa segunda+4 em expedicao.js (tabela Por semana). Só com expedição em fim de semana no começo do mês"
+    }
+   ],
+   "detalhe": "Com lançamento extra no sábado 01/08/2026. O fim do rótulo é segunda+4 (sexta, 31/07), anterior ao início cortado no dia 1 (expedicao.js, TELAS.exppainel, 'Por semana'). Só acontece com expedição em fim de semana no começo do mês.",
+   "esperado": "'01/08 – 02/08'",
+   "obtido": "'01/08 – 31/07'",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/exppainel-semana-sabado.json passo 2 (rastro: .tribunal/evidencias/20261224-215357-exppainel-semana-sabado/rastro.md)",
+   "sugestao": "Usar o fim da semana quando a sexta for anterior ao início"
+  },
+  {
+   "id": "F-159",
+   "tipo": "teclado",
+   "tela": "expedicao",
+   "titulo": "Expedição: Backspace ou Delete depois de digitar a quantidade (ou num botão) apaga a célula inteira da loja sem aviso",
+   "severidade": "critica",
+   "status": "verificado",
+   "origem": "testador",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T21:57:07.431Z",
+   "atualizado": "2026-12-24T22:26:53.813Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:57:07.431Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:05:57.590Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "mudou": {
+      "tipo": [
+       "falha",
+       "teclado"
+      ]
+     },
+     "nota": "reproduzido nos dois cenários. expedicao.js:586 (Enter faz blur, célula segue marcada) e 593 (Delete/Backspace apaga); 589 só exclui campos. Reclassificado como teclado. Delete/Backspace com o cursor na grade continua sendo o pedido (v0.8)"
+    },
+    {
+     "quando": "2026-12-24T22:11:43.075Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R05",
+     "nota": "v0.29.13; cenário passa; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T22:26:53.813Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "apaga-backspace e apaga-botao passam: célula intacta. Ver o achado novo sobre Delete ignorado com o cursor em botão"
+    }
+   ],
+   "detalhe": "Com a célula marcada na grade, o painel grava com Enter e o cursor vai para a página (ou para um botão). Um Backspace para corrigir o número, ou Delete com o foco no botão Lançar/PDF, apaga todos os nomes da célula (KELVIN 13, JORGE 12, PEDRO 8 virou vazio). Sem aviso nem confirmação. Critica: perde dado sem avisar. expedicao.js:587-594 só exclui INPUT/SELECT/TEXTAREA.",
+   "esperado": "Não apagar quando o foco está num botão; avisar o que foi apagado e permitir desfazer (decisão v0.8: Delete apaga a célula).",
+   "obtido": "Célula vazia, sem aviso.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/expedicao-apaga-backspace.json passos 13-17; e expedicao-apaga-botao.json passos 6-11 (rastro: .tribunal/evidencias/20261224-215527-expedicao-backspace-depois-do-enter-apaga-a-celula/rastro.md)"
+  },
+  {
+   "id": "F-160",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Expedição: Ctrl+Z não desfaz o que foi lançado na tela e, no lugar, desfaz o trabalho anterior (apagou o peso da Pesagem)",
+   "severidade": "critica",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T21:57:07.485Z",
+   "atualizado": "2026-12-24T22:05:57.653Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:57:07.485Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:05:57.653Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "reproduzido: expedicao.js não chama mudou() nenhuma vez (gravarCel 358, KG 564). O alcance é maior: um Ctrl+Z leva embora todo o lançamento da Expedição desde a última mudança de outra tela (no cenário do Backspace o dia inteiro sumiu)"
+    }
+   ],
+   "detalhe": "Pesar um lote (312,5), lançar KELVIN 12 na Expedição, apagar a célula e apertar Ctrl+Z: a célula não volta, o peso da Pesagem some e a Expedição do dia volta ao estado antigo; aviso diz só 'Desfeito'. Causa: gravarCel (expedicao.js:352-359), KG (linha 564) e lancarKg chamam salvar() e não mudou(), então não entram na pilha do Desfazer (core.js:154-172). Diferente do F-023 (aviso não diz o que desfez): aqui a mudança da Expedição nem entra na pilha.",
+   "esperado": "Ctrl+Z volta o último lançamento da Expedição (decisão do Desfazer, 14/12).",
+   "obtido": "Célula continua apagada e o peso 312,5 sumiu.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/expedicao-ctrlz.json passos 25-27 (rastro: .tribunal/evidencias/20261224-215629-expedicao-ctrl-z-nao-desfaz-o-lancamento-e-desfaz-/rastro.md)"
+  },
+  {
+   "id": "F-161",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Expedição: letra digitada no KG apaga o peso da loja sem aviso",
+   "severidade": "critica",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T21:57:07.544Z",
+   "atualizado": "2026-12-24T22:05:57.725Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:57:07.544Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:05:57.725Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "reproduzido; expedicao.js:562-564 com n_ (core.js:12). Também '312,5 kg' vira 0 e apagaria o peso, os lotes e a nota"
+    }
+   ],
+   "detalhe": "Loja 1 com 312,5 no KG; voltar ao campo e digitar '31o,5' e Tab: o peso é apagado (junto com lotes e nota) e nenhum aviso aparece. n_() devolve 0 e a linha 564 de expedicao.js trata como limpar. Conta inválida avisa, letra não.",
+   "esperado": "Avisar e manter o peso anterior, como já faz com conta inválida.",
+   "obtido": "kg indefinido, sem aviso.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/expedicao-kg-letra-silencio.json passos 12-15 (rastro: .tribunal/evidencias/20261224-215400-expedicao-letra-no-kg-apaga-o-peso-e-nao-avisa/rastro.md)"
+  },
+  {
+   "id": "F-162",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Expedição: '1,5' no campo de itens do painel vira 15 sem aviso",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T21:57:07.607Z",
+   "atualizado": "2026-12-24T22:05:57.791Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:57:07.607Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:05:57.791Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "mudou": {
+      "severidade": [
+       "critica",
+       "media"
+      ]
+     },
+     "nota": "reproduzido; expedicao.js:453 e 585 removem a vírgula. Rebaixado de crítica para média: a quantidade é contagem inteira, ninguém lança meio item, e o 15 aparece na hora no campo e na célula; é erro de digitação raro, sem aviso"
+    }
+   ],
+   "detalhe": "Selecionar a célula, marcar KELVIN, digitar 1,5 e Enter: grava KELVIN 15. O campo apaga qualquer caractere que não é dígito (expedicao.js:453 e 585), então vírgula ou ponto multiplicam a contagem. Critica: grava dado errado sem avisar.",
+   "esperado": "Recusar ou avisar; não transformar 1,5 em 15.",
+   "obtido": "KELVIN 15, sem aviso.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/expedicao-qtd-virgula.json passos 12-14 (rastro: .tribunal/evidencias/20261224-215604-expedicao-virgula-ou-ponto-na-quantidade-do-painel/rastro.md)"
+  },
+  {
+   "id": "F-163",
+   "tipo": "teclado",
+   "tela": "expedicao",
+   "titulo": "Expedição: com uma célula marcada, Enter nos botões não aciona o botão — 'Separado (+)' não liga e o lançamento soma no grupo errado",
+   "severidade": "alta",
+   "status": "verificado",
+   "origem": "testador",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T21:57:07.661Z",
+   "atualizado": "2026-12-24T22:26:53.879Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:57:07.661Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T21:57:21.855Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "Evidência do 'PDF do dia' não baixar com Enter: cenário .tribunal/cenarios/C1-R05/expedicao-enter-pdf.json (rastro: /home/user/nox-p2/.tribunal/evidencias/20261224-215715-expedicao-enter-em-pdf-do-dia-com-celula-marcada/rastro.md). Onde a evidência original fala em 'cenário removido', valer este."
+    },
+    {
+     "quando": "2026-12-24T22:05:57.859Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "reproduzido nos três cenários; expedicao.js:595. Vale também para os links do menu (Enter em 'Painel da expedição' com célula marcada não troca de tela). Espaço no botão funciona (contorno, nos botões; nos links não)"
+    },
+    {
+     "quando": "2026-12-24T22:11:43.151Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R05",
+     "nota": "v0.29.13; cenário passa; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T22:26:53.879Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "enter-separado, enter-botoes-painel e enter-pdf passam (PDF baixado no rastro). Efeito colateral registrado em achado novo"
+    }
+   ],
+   "detalhe": "Depois de qualquer seleção na grade, Enter num botão é capturado (expedicao.js:595, preventDefault) e o cursor pula para a caixinha do THIAGO no painel. Testado: 'Separado (+)' não liga e WELLINGTON 3 entra como mesmo grupo (total da loja 12 em vez de 15); 'Grupos separados' não muda; 'PDF do dia' não baixa. Pelo mesmo trecho de código valem 'Fechar', 'Limpar célula', 'Aplicar em todas' e ‹ › (não testados um a um). Espaço não foi testado.",
+   "esperado": "Enter num botão aciona o botão.",
+   "obtido": "O foco vai para o painel e o botão não faz nada.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/expedicao-enter-separado.json passos 6-19; expedicao-enter-botoes-painel.json passos 7-14; PDF: o cenário removido foi substituído por estes (rastro: .tribunal/evidencias/20261224-215539-expedicao-enter-em-separado-nao-liga-o-modo-quando/rastro.md)"
+  },
+  {
+   "id": "F-164",
+   "tipo": "teclado",
+   "tela": "expedicao",
+   "titulo": "Expedição: do painel de lançamento não dá para voltar à grade com Esc; nos conferentes as setas ficam presas na lista de nomes",
+   "severidade": "media",
+   "status": "verificado",
+   "origem": "testador",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T21:57:07.719Z",
+   "atualizado": "2026-12-24T22:26:53.938Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:57:07.719Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:05:57.935Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "reproduzido; expedicao.js:589 ignora Esc com o foco em campo; setas andam na lista por ui.js:140-176"
+    },
+    {
+     "quando": "2026-12-24T22:11:43.217Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R05",
+     "nota": "v0.29.13; cenário passa; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T22:15:50.037Z",
+     "status": "corrigido",
+     "por": "diabo",
+     "nota": "Diabo: o Esc novo grava texto pela metade do #pnTxt (diabo-esc-pntxt)."
+    },
+    {
+     "quando": "2026-12-24T22:26:53.938Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "conferente-volta e grade-esc passam"
+    }
+   ],
+   "detalhe": "Selecionar Conf. unidades, Enter, marcar ENZO: Enter e Esc não saem da lista; ↓ anda entre os nomes (parou em MATHEUS LIMA) e a célula marcada não muda. A saída é Tab até um botão. Esc só funciona com o foco fora de campo (expedicao.js:589).",
+   "esperado": "Esc no painel devolve o cursor à grade (decisão v0.8: setas/Delete/Esc no teclado).",
+   "obtido": "Esc não faz nada.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/expedicao-conferente-volta.json passos 14-19 (e expedicao-grade-esc.json para o campo de itens) (rastro: .tribunal/evidencias/20261224-215557-expedicao-marcar-conferente-na-grade-e-voltar-para/rastro.md)"
+  },
+  {
+   "id": "F-165",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Expedição: aceita 31.250.000 kg ou 1.500 itens numa loja sem avisar",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T21:57:07.774Z",
+   "atualizado": "2026-12-24T22:05:58.007Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:57:07.774Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:05:58.007Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "reproduzido: 31250000 kg e 1500 itens gravados sem aviso; expedicao.js:564 e 507-509"
+    }
+   ],
+   "detalhe": "KG: 31250000 + Enter grava sem aviso. Lançar por colaborador: '2:1500' grava THIAGO 1500 sem aviso (rapido-erros.json passo 19).",
+   "esperado": "Aviso ou confirmação para valor fora do normal.",
+   "obtido": "Gravado sem aviso.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/expedicao-kg-absurdo.json passos 7-10 (rastro: .tribunal/evidencias/20261224-215609-expedicao-peso-absurdo-no-kg/rastro.md)"
+  },
+  {
+   "id": "F-166",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Expedição: F5 perde o que ainda não teve Enter e o Lançar por colaborador volta para THIAGO / Separador / Junto",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T21:57:07.832Z",
+   "atualizado": "2026-12-24T22:05:58.078Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T21:57:07.832Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:05:58.078Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "reproduzido. Vale o colaborador/coluna voltarem ao padrão (expQk só na memória, expedicao.js:364). O número não confirmado sumir com F5 é o comportamento normal do navegador e não conta como falha"
+    }
+   ],
+   "detalhe": "F5 com 312,5 no KG sem Enter: não grava. F5 com RENATO escolhido e '1:4 2:6' digitado: o texto some e o colaborador volta para THIAGO, então quem continuar digitando lança no nome errado.",
+   "esperado": "O digitado continua (ou ao menos o colaborador escolhido).",
+   "obtido": "Campo vazio, THIAGO selecionado.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/expedicao-trocar-dia.json passos 23-26; expedicao-kg-f5.json passos 6-10 (rastro: .tribunal/evidencias/20261224-215424-expedicao-trocar-de-dia-repetir-conferentes-e-f5-s/rastro.md)"
+  },
+  {
+   "id": "F-167",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Expedição: mudar a quantidade de uma pessoa no painel da célula desfaz os grupos das outras e muda o total de itens sem aviso",
+   "severidade": "critica",
+   "status": "aberto",
+   "origem": "auditor",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T22:14:34.565Z",
+   "atualizado": "2026-12-24T22:26:54.531Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:14:34.565Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:26:54.531Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "reproduzido: KELVIN 5, JORGE 5 + PEDRO 3 (8 itens) vira 14 ao mudar só o PEDRO"
+    }
+   ],
+   "detalhe": "O painel só sabe 'mesmo grupo' ou 'grupos separados'. Célula com os dois (KELVIN 5, JORGE 5 + PEDRO 3 = 8 itens): ao trocar PEDRO para 4, tudo vira grupo separado. Célula com o mesmo nome em 2 grupos (formato que a própria Separação gera, decisão linha 92) também se perde: lerPainel guarda 1 número por nome.",
+   "esperado": "9 itens no Separador (só o PEDRO muda). Decisões: vírgula vale o maior, '+' soma (linhas 8 e 92).",
+   "obtido": "KELVIN 5 + JORGE 5 + PEDRO 4 = 14 itens.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/auditor-painel-grupo-misto.json; expedicao.js lerPainel/desenharPainel",
+   "sugestao": "Preservar o grupo de cada nome ao editar; com célula mista, editar no lugar em vez de remontar."
+  },
+  {
+   "id": "F-168",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Expedição: 'Puxar do dia do app' com outro dia na tela soma o peso de hoje no dia que está aberto (ontem ficou com 8.389 kg em vez de 100)",
+   "severidade": "critica",
+   "status": "aberto",
+   "origem": "auditor",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T22:14:34.631Z",
+   "atualizado": "2026-12-24T22:26:54.600Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:14:34.631Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:26:54.600Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "reproduzido: dia 17/12 vai de 100 kg para 8.389,31 kg; a janela mostra só a data do turno"
+    }
+   ],
+   "detalhe": "Puxa o turno atual (S) e grava em expData (o dia escolhido na lista), sem conferir se são o mesmo. A janela mostra a data do turno, não a data de destino, e vem marcada 'Somar'. Também preenche Pesos (THIAGO n) no dia errado.",
+   "esperado": "Lançar só no dia do turno, ou avisar as duas datas antes de gravar.",
+   "obtido": "Dia 17/12 (100 kg) passou a 8.389,31 kg; o mesmo peso continua em 18/12: contado duas vezes no Painel.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/auditor-puxar-outro-dia.json; expedicao.js evento expApp",
+   "sugestao": "Gravar sempre em S.turno ou bloquear quando expData difere."
+  },
+  {
+   "id": "F-169",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Expedição: 'Importar memória' num dia já ligado à Pesagem soma o mesmo peso de novo (opção 'Somar' vem marcada)",
+   "severidade": "critica",
+   "status": "aberto",
+   "origem": "auditor",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T22:14:34.698Z",
+   "atualizado": "2026-12-24T22:26:54.678Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:14:34.698Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:26:54.678Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "reproduzido com ressalva: 774,9 + 150 = 924,9 kg. O .docx do cenário tem peso diferente, então prova a soma, não o mesmo peso duas vezes; a duplicação sai do código (lancarKg compara só o nome do arquivo, expedicao.js:172-184)"
+    }
+   ],
+   "detalhe": "O KG já veio sozinho da Pesagem (arqs = 'Memória do app dd/mm'); o .docx tem outro nome, então a trava de arquivo repetido não pega. O mesmo vale para KG digitado à mão (sem arqs), também no Puxar.",
+   "esperado": "Não dobrar: avisar que a loja já tem peso vindo da Pesagem, ou vir marcada uma opção que não soma.",
+   "obtido": "Loja 1: 774,9 kg + .docx de 150 kg = 924,9 kg.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/auditor-importar-memoria-soma.json (auditor-memoria.docx); expedicao.js escolherModo/lancarKg",
+   "sugestao": "Vir marcado 'Lançar só nas lojas sem KG' e listar as lojas que já têm peso."
+  },
+  {
+   "id": "F-170",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Equipe e lojas: tirar um nome da equipe apaga os itens e conferências dele dos meses já lançados (ranking, Por colaborador, comunicado)",
+   "severidade": "alta",
+   "status": "aberto",
+   "origem": "auditor",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T22:14:34.760Z",
+   "atualizado": "2026-12-24T22:26:54.748Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:14:34.760Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:26:54.748Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "reproduzido: KELVIN some do ranking (24 itens) e dia 16/12 mostra FORA DA EQUIPE. Os lançamentos das células ficam e voltam ao recolocar o nome. A decisão linha 48 não fala do histórico: confirmar o esperado com o dono"
+    }
+   ],
+   "detalhe": "calcExp só credita quem está na equipe atual. Quem saiu some dos períodos passados e os dias antigos ganham alerta 'FORA DA EQUIPE' (pendências). Salva sem aviso. 'Trazer planilha' também troca a equipe inteira pela da aba CONFIG (expedicao.js importarPlanilhaExp). Volta se o nome for recolocado igual.",
+   "esperado": "Histórico continua contando quem fez; a equipe só define a lista para lançar (decisão linha 48).",
+   "obtido": "KELVIN tinha 24 itens e 2 conferências; depois de salvar, não aparece e o dia 16/12 mostra 'KELVIN FORA DA EQUIPE'.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/auditor-equipe-tirar-nome.json; expedicao.js calcExp",
+   "sugestao": "Creditar também nomes com lançamento e não alertar em dia anterior à saída."
+  },
+  {
+   "id": "F-171",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Expedição: 'Aplicar em todas as lojas atendidas' em Conf. peso dá conferência de peso em loja que não teve peso",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "auditor",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T22:14:34.825Z",
+   "atualizado": "2026-12-24T22:26:54.815Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:14:34.825Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:26:54.815Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "reproduzido: Conf. peso para PEDRO nas lojas 2, 3 e 6, sem Pesos"
+    }
+   ],
+   "detalhe": "Aplica em toda loja atendida, inclusive só de unidades. Cada uma vira 1 conferência (e ponto) para a pessoa. O botão é o mesmo para Conf. unidades, onde o inverso acontece com loja só de peso (não provado).",
+   "esperado": "Conf. peso confere a coluna Pesos (decisão linha 153).",
+   "obtido": "PEDRO recebeu 4 conferências de peso; 3 lojas (2, 3, 6) não têm Pesos.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/auditor-conf-peso-sem-pesos.json; expedicao.js evento pnTodas",
+   "sugestao": "Em Conf. peso aplicar só onde há Pesos; em Conf. unidades só onde há Separador, Atacado ou FIFO."
+  },
+  {
+   "id": "F-172",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Equipe e lojas: lojas digitadas na mesma linha com espaço viram um número só ('1 2 3' salva a loja 123)",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "auditor",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T22:14:34.891Z",
+   "atualizado": "2026-12-24T22:26:54.878Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:14:34.891Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:26:54.878Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "reproduzido pelo Juiz: digitar '1 2 3' e salvar grava a lista [123]"
+    }
+   ],
+   "detalhe": "O campo separa por linha, vírgula ou ponto e vírgula e depois apaga tudo o que não é número, inclusive o espaço.",
+   "esperado": "Separar também no espaço, ou avisar.",
+   "obtido": "'1 2 3' -> '123'; as lojas 1, 2 e 3 saem da lista, sem aviso.",
+   "evidencia": "trecho expedicao.js (evento expEqSalvar): $('expLj').value.split(/[\\n,;]/) seguido de n.replace(/\\D/g,'')",
+   "sugestao": "split(/[\\s,;]+/)"
+  },
+  {
+   "id": "F-173",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Abrir mês: a 'Planilha do mês' de um mês sem lançamento sai só com a aba CONFIG, mas a tela promete uma aba por dia",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "auditor",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T22:14:34.954Z",
+   "atualizado": "2026-12-24T22:26:54.942Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:14:34.954Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:26:54.942Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "reproduzido: janeiro/2027 aberto, planilha só com a aba CONFIG"
+    }
+   ],
+   "detalhe": "planilhaExp só cria abas para dias com dados.",
+   "esperado": "Texto da própria tela e decisão linha 11: uma aba por dia do mês.",
+   "obtido": "Janeiro/2027 aberto com 20 dias de trabalho: planilha com a aba CONFIG apenas.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/auditor-planilha-mes-aberto.json",
+   "sugestao": "Criar as abas dos dias de trabalho, mesmo vazias, ou mudar o texto."
+  },
+  {
+   "id": "F-174",
+   "tipo": "ideia-teste",
+   "tela": "expedicao",
+   "titulo": "Testar: trazer de volta pelo app a planilha que o próprio app gerou",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "auditor",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T22:14:35.015Z",
+   "atualizado": "2026-12-24T22:26:55.009Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:14:35.015Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:26:55.009Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "código confirmado: gera 'DIA 17 12' (expedicao.js:265) e importa só /^DIA \\d+$/ (283); importação não testada"
+    }
+   ],
+   "detalhe": "Lendo o código: o app gera abas 'DIA 17 12' e o importador só aceita /^DIA \\d+$/ e lê KG na coluna 11 (no arquivo do app é a 10). Não há decisão prometendo a ida e volta; faltou provar com cenário o aviso que aparece.",
+   "esperado": "Saber se o dono espera restaurar por essa planilha.",
+   "obtido": "não testado",
+   "evidencia": "expedicao.js planilhaExp e importarPlanilhaExp",
+   "sugestao": "Perguntar ao dono."
+  },
+  {
+   "id": "F-175",
+   "tipo": "falha",
+   "tela": "tv",
+   "titulo": "Modo TV: Ctrl+Z com a TV aberta desfaz o trabalho do turno (o peso digitado sumiu) sem que se veja nada",
+   "severidade": "critica",
+   "status": "verificado",
+   "origem": "diabo",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T22:15:49.309Z",
+   "atualizado": "2026-12-24T22:26:54.012Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:15:49.309Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:21:05.481Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R05",
+     "nota": "v0.29.13; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T22:26:54.012Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "diabo-tv-ctrlz passa: peso 312,5 fica"
+    }
+   ],
+   "ref": [
+    "F-156",
+    "F-160"
+   ],
+   "detalhe": "O conserto do F-156 deixou o fundo inerte e barrou Ctrl+K, mas o Ctrl+Z (core.js, escuta na janela) continua valendo. Pesei um lote (312,5), abri a TV e apertei Ctrl+Z: S.peso ficou vazio. O aviso 'Desfeito' tem z-index 60 e a TV 900: fica escondido. Não há Ctrl+Y.",
+   "esperado": "Com a TV aberta nenhum atalho muda dados (decisão v0.29.13: o que está atrás não recebe teclas).",
+   "obtido": "Peso apagado com a TV na frente.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/diabo-tv-ctrlz.json passos 19-20",
+   "sugestao": "desfazer() ignorar quando TV.on"
+  },
+  {
+   "id": "F-176",
+   "tipo": "falha",
+   "tela": "tv",
+   "titulo": "Modo TV: o Voltar do navegador troca a tela por baixo, a TV continua na frente e Delete apaga a célula escondida da Expedição",
+   "severidade": "alta",
+   "status": "verificado",
+   "origem": "diabo",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T22:15:49.371Z",
+   "atualizado": "2026-12-24T22:26:54.079Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:15:49.371Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:21:05.541Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R05",
+     "nota": "v0.29.13; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T22:26:54.079Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "diabo-tv-voltar-apaga e diabo-tv-voltar-delete passam"
+    }
+   ],
+   "ref": [
+    "F-156",
+    "F-159"
+   ],
+   "detalhe": "Com uma célula marcada na Expedição: ir ao Painel, abrir a TV, Voltar (history.back no teste, equivale a Alt+seta esquerda ou ao botão voltar; a tecla física não foi testada). A TV fica aberta, telaAtual vira expedicao e a célula segue marcada. Dois Tab levam o cursor para a página e Delete apaga 'KELVIN 12, JORGE 12'. O aviso fica escondido atrás da TV. As setas também mexem na grade escondida (expedicao.js, escuta no document, não olha TV.on).",
+   "esperado": "Trocar de tela fecha a TV, e com a TV aberta a grade não recebe teclas.",
+   "obtido": "Célula apagada sem se ver.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/diabo-tv-voltar-apaga.json passos 14-21",
+   "sugestao": "tvSair() no hashchange e ignorar as teclas das telas quando TV.on"
+  },
+  {
+   "id": "F-177",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Expedição: Esc no campo 'Fica registrado como' grava o texto pela metade em vez de desistir (três separadores viraram 'KEL')",
+   "severidade": "alta",
+   "status": "verificado",
+   "origem": "diabo",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T22:15:49.448Z",
+   "atualizado": "2026-12-24T22:26:54.151Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:15:49.448Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:21:05.601Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R05",
+     "nota": "v0.29.13; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T22:26:54.151Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "diabo-esc-pntxt passa: texto anterior mantido"
+    }
+   ],
+   "ref": [
+    "F-164"
+   ],
+   "detalhe": "Célula com 'KELVIN 12, JORGE 12, PEDRO 8'. No campo de registro: Ctrl+A, digitar KEL, Esc. O conserto do F-164 faz blur, o change grava 'KEL'. Sobra só o ponto de alerta. Ctrl+Z não recupera a Expedição (F-160). Tab fora do campo também gravaria, mas Esc é a tecla de desistir (Triagem e Separação desfazem com Esc).",
+   "esperado": "Esc volta o texto anterior e devolve o cursor à grade.",
+   "obtido": "Texto pela metade gravado.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/diabo-esc-pntxt.json passos 10-14",
+   "sugestao": "no Esc, restaurar t.defaultValue antes do blur no #pnTxt"
+  },
+  {
+   "id": "F-178",
+   "tipo": "teclado",
+   "tela": "exppainel",
+   "titulo": "Painel da expedição: quadrado do mapa de calor sem vizinho na linha nem na coluna não é alcançado pelas setas",
+   "severidade": "media",
+   "status": "verificado",
+   "origem": "diabo",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T22:15:49.516Z",
+   "atualizado": "2026-12-24T22:26:54.233Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:15:49.516Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:21:05.677Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R05",
+     "nota": "v0.29.13; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T22:26:54.233Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "diabo-mapa-ilha passa"
+    }
+   ],
+   "ref": [
+    "F-157"
+   ],
+   "detalhe": "As setas só andam na mesma linha ou coluna (tv.js:21-27) e os demais quadrados têm tabindex -1. Loja 10 lançada só no dia 24, em que nenhuma outra tem lançamento: 6 quadrados, 5 alcançáveis. Caso de borda (dia extra ou loja esporádica).",
+   "esperado": "Todo quadrado com lançamento alcançável pelo teclado.",
+   "obtido": "Loja 10 · 24/12 fica fora.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/diabo-mapa-ilha.json passos 3-4",
+   "sugestao": "ao não achar na linha/coluna, ir ao próximo quadrado na ordem de leitura"
+  },
+  {
+   "id": "F-179",
+   "tipo": "layout",
+   "tela": "exppainel",
+   "titulo": "Painel da expedição: no quadrado com borda vermelha de alerta não dá para ver que o cursor está nele",
+   "severidade": "media",
+   "status": "verificado",
+   "origem": "diabo",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T22:15:49.592Z",
+   "atualizado": "2026-12-24T22:26:54.312Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:15:49.592Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:21:05.742Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R05",
+     "nota": "v0.29.13; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T22:26:54.312Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "diabo-mapa-foco-alerta passa e a foto mostra a moldura no quadrado com alerta"
+    }
+   ],
+   "ref": [
+    "F-157"
+   ],
+   "detalhe": "O estilo embutido 'outline:2px solid var(--bad)' (tv.js, mapaCalor) vence o :focus-visible. O quadrado com o cursor fica igual aos outros com alerta.",
+   "esperado": "Cursor visível em qualquer quadrado.",
+   "obtido": "Nenhuma marca de foco nos quadrados com alerta.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/diabo-mapa-foco-alerta.json passos 3-4 (foto foco-no-alerta)",
+   "sugestao": "desenhar o alerta com box-shadow inset, deixando o outline para o foco"
+  },
+  {
+   "id": "F-180",
+   "tipo": "falha",
+   "tela": "tv",
+   "titulo": "Modo TV: aviso em janela que surge com a TV aberta fica escondido, e ao sair o cursor vai para o botão de trás, não para a janela",
+   "severidade": "baixa",
+   "status": "verificado",
+   "origem": "diabo",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T22:15:49.660Z",
+   "atualizado": "2026-12-24T22:26:54.388Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:15:49.660Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:21:05.802Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R05",
+     "nota": "v0.29.13; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T22:26:54.388Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "a TV agora fecha quando aparece janela: diabo-tv-janela passa; conferido pelo Juiz: TV desligada, cursor na janela, app sem inert, Esc fecha a janela. diabo-tv-janela-sair esperava o fluxo antigo (Esc saía da TV) e precisa ser refeito"
+    }
+   ],
+   "ref": [
+    "F-156"
+   ],
+   "detalhe": "janela() com a TV aberta: a janela (z-index 50, inerte) fica atrás da TV (900). Após Esc o cursor vai para 'Modo TV' atrás da janela; Enter reabre a TV com a janela ainda aberta. A janela foi aberta por código no teste; não provei qual aviso do app surge sozinho nessa hora.",
+   "esperado": "Ao sair, o cursor vai para a janela aberta.",
+   "obtido": "Cursor no botão atrás da janela.",
+   "evidencia": "cenários .tribunal/cenarios/C1-R05/diabo-tv-janela.json e diabo-tv-janela-sair.json"
+  },
+  {
+   "id": "F-181",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Expedição: apagar Pesos com Delete tira também o Conf. peso e o aviso só fala de Pesos",
+   "severidade": "baixa",
+   "status": "verificado",
+   "origem": "diabo",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T22:15:49.732Z",
+   "atualizado": "2026-12-24T22:26:54.468Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:15:49.732Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:21:05.871Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R05",
+     "nota": "v0.29.13; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T22:26:54.468Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "diabo-delete-outra-tela: o aviso diz 'O Conf. peso saiu junto.'. A conferência do cenário exige o nome THIAGO, mais do que o achado pediu: refazer o cenário"
+    }
+   ],
+   "ref": [
+    "F-159"
+   ],
+   "detalhe": "Loja 1 com Pesos RENATO 4 e Conf. peso THIAGO (automático). Delete em Pesos: os dois somem; aviso: estava \"RENATO 4\".",
+   "esperado": "O aviso diz tudo o que saiu.",
+   "obtido": "Conf. peso some sem menção (volta sozinho se Pesos for relançado).",
+   "evidencia": "cenário .tribunal/cenarios/C1-R05/diabo-delete-outra-tela.json passos 8-11"
+  },
+  {
+   "id": "S-002",
+   "tipo": "seguranca",
+   "tela": "geral",
+   "titulo": "Achado de segurança (detalhes no relatório privado)",
+   "severidade": "critica",
+   "status": "aberto",
+   "origem": "diabo",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T22:15:49.793Z",
+   "atualizado": "2026-12-24T22:26:55.073Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:15:49.793Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:21:05.938Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2026-12-24T22:26:55.073Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "(nota no relatório privado)"
+    }
+   ],
+   "ref": [
+    "F-156"
+   ]
+  },
+  {
+   "id": "F-182",
+   "tipo": "teclado",
+   "tela": "expedicao",
+   "titulo": "Expedição: depois de usar um botão pelo teclado, as setas andam na grade mas Enter repete o botão e Delete não apaga",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C1-R05",
+   "criado": "2026-12-24T22:26:53.606Z",
+   "atualizado": "2026-12-24T22:49:11.354Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:26:53.606Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T22:27:07.062Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R05",
+     "nota": "reproduzido nos dois cenários juiz-botao-depois-*"
+    },
+    {
+     "quando": "2026-12-24T22:29:11.023Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R05",
+     "nota": "v0.29.13: moverSel tira o cursor do botão/link; cenários juiz-* passam"
+    },
+    {
+     "quando": "2026-12-24T22:49:11.274Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "claude",
+     "rodada": "C1-R05",
+     "nota": "cenários juiz-* passam; verificação do Juiz pendente na R10"
+    },
+    {
+     "quando": "2026-12-24T22:49:11.354Z",
+     "de": "verificado",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R05",
+     "nota": "aguarda Juiz na próxima rodada"
+    }
+   ],
+   "ref": [
+    "F-163",
+    "F-159"
+   ],
+   "detalhe": "Efeito colateral do conserto do F-163/F-159 (v0.29.13). O cursor fica no botão (ex.: Separado (+)) enquanto as setas mudam a célula marcada; aí Enter aciona o botão em vez de abrir o painel da célula e Delete é ignorado. Pelo código (expedicao.js:594) vale também para link do menu com o cursor nele. Contorno: Ctrl+K e abrir a Expedição de novo.",
+   "esperado": "Ao andar com as setas o cursor sai do botão e Enter/Delete valem para a célula (decisão: setas/Delete/Esc no teclado).",
+   "obtido": "Célula marcada, KELVIN 12 continua; foco segue no botão.",
+   "evidencia": "cenários .tribunal/cenarios/C1-R05/juiz-botao-depois-delete.json e juiz-botao-depois-enter.json",
+   "sugestao": "Em moverSel (ou na tecla de seta), tirar o foco de botão/link (blur) antes de marcar a célula."
   }
  ],
  "decisoes": [
@@ -14743,6 +16043,1340 @@
     "obs": "Só confere o aviso do download; nada prova que as páginas 2 e 3 não têm a loja. Achado confirmado pelo Juiz por pdftotext."
    },
    "atualizado": "2026-12-24T21:31:01.616Z"
+  },
+  {
+   "id": "T-167",
+   "nome": "expedicao-apaga-backspace",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/expedicao-apaga-backspace.json",
+   "criado": "2026-12-24T22:05:58.144Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:58.144Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "só teclado, caminho real; o passo 20 (mostrar) dá erro porque o Ctrl+Z leva o dia inteiro"
+    },
+    {
+     "quando": "2026-12-24T22:26:55.340Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "confere a célula depois do Backspace"
+    }
+   ],
+   "achados": [
+    "F-159"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "confere a célula depois do Backspace"
+   },
+   "atualizado": "2026-12-24T22:26:55.340Z"
+  },
+  {
+   "id": "T-168",
+   "nome": "expedicao-apaga-botao",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/expedicao-apaga-botao.json",
+   "criado": "2026-12-24T22:05:58.211Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:58.211Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "confere o estado da célula"
+    },
+    {
+     "quando": "2026-12-24T22:27:06.707Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Delete no botão não apaga"
+    }
+   ],
+   "achados": [
+    "F-159"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Delete no botão não apaga"
+   },
+   "atualizado": "2026-12-24T22:27:06.707Z"
+  },
+  {
+   "id": "T-169",
+   "nome": "expedicao-conferente-volta",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/expedicao-conferente-volta.json",
+   "criado": "2026-12-24T22:05:58.284Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:58.284Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "confere célula marcada na grade"
+    },
+    {
+     "quando": "2026-12-24T22:26:55.609Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "conferente gravado e setas voltam à grade"
+    }
+   ],
+   "achados": [
+    "F-164"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "conferente gravado e setas voltam à grade"
+   },
+   "atualizado": "2026-12-24T22:26:55.609Z"
+  },
+  {
+   "id": "T-170",
+   "nome": "Expedição: Ctrl+Z desfaz o lançamento sem levar o peso",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/expedicao-ctrlz.json",
+   "criado": "2026-12-24T22:05:58.351Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:58.351Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Pesagem e Expedição só por teclado; confere os dois estados"
+    }
+   ],
+   "achados": [
+    "F-160"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Pesagem e Expedição só por teclado; confere os dois estados"
+   },
+   "atualizado": "2026-12-24T22:05:58.351Z"
+  },
+  {
+   "id": "T-171",
+   "nome": "expedicao-enter-botoes-painel",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/expedicao-enter-botoes-painel.json",
+   "criado": "2026-12-24T22:05:58.419Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:58.419Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "confere o texto gravado e o painel fechar"
+    },
+    {
+     "quando": "2026-12-24T22:26:55.504Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Grupos separados e Fechar conferidos no estado e na tela"
+    }
+   ],
+   "achados": [
+    "F-163"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Grupos separados e Fechar conferidos no estado e na tela"
+   },
+   "atualizado": "2026-12-24T22:26:55.504Z"
+  },
+  {
+   "id": "T-172",
+   "nome": "expedicao-enter-pdf",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/expedicao-enter-pdf.json",
+   "criado": "2026-12-24T22:05:58.489Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:58.489Z",
+     "rodada": "C1-R05",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "a conferência é só o foco em #expPdf, não prova o download; conferir o aviso Arquivo salvo no passo 7"
+    },
+    {
+     "quando": "2026-12-24T22:27:06.833Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "o PDF aparece nos arquivos baixados do rastro, mas a conferência só olha o foco"
+    }
+   ],
+   "achados": [
+    "F-163"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "o PDF aparece nos arquivos baixados do rastro, mas a conferência só olha o foco"
+   },
+   "atualizado": "2026-12-24T22:27:06.833Z"
+  },
+  {
+   "id": "T-173",
+   "nome": "expedicao-enter-separado",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/expedicao-enter-separado.json",
+   "criado": "2026-12-24T22:05:58.565Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:58.565Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "confere o modo e o texto gravado"
+    },
+    {
+     "quando": "2026-12-24T22:27:06.767Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "modo e texto somado conferidos"
+    }
+   ],
+   "achados": [
+    "F-163"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "modo e texto somado conferidos"
+   },
+   "atualizado": "2026-12-24T22:27:06.767Z"
+  },
+  {
+   "id": "T-174",
+   "nome": "expedicao-grade-esc",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/expedicao-grade-esc.json",
+   "criado": "2026-12-24T22:05:58.645Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:58.645Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "confere a célula marcada depois do Esc e da seta"
+    },
+    {
+     "quando": "2026-12-24T22:26:55.675Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Esc volta à grade"
+    }
+   ],
+   "achados": [
+    "F-164"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Esc volta à grade"
+   },
+   "atualizado": "2026-12-24T22:26:55.675Z"
+  },
+  {
+   "id": "T-175",
+   "nome": "Expedição: peso absurdo no KG",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/expedicao-kg-absurdo.json",
+   "criado": "2026-12-24T22:05:58.718Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:58.718Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "o app não promete um limite; vale como falta de aviso"
+    }
+   ],
+   "achados": [
+    "F-165"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "o app não promete um limite; vale como falta de aviso"
+   },
+   "atualizado": "2026-12-24T22:05:58.718Z"
+  },
+  {
+   "id": "T-176",
+   "nome": "Expedição: KG digitado e F5 antes do Enter",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/expedicao-kg-f5.json",
+   "criado": "2026-12-24T22:05:58.794Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:58.794Z",
+     "rodada": "C1-R05",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "espera algo que o app não promete (valor não confirmado sobreviver ao F5)"
+    }
+   ],
+   "achados": [
+    "F-166"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "espera algo que o app não promete (valor não confirmado sobreviver ao F5)"
+   },
+   "atualizado": "2026-12-24T22:05:58.794Z"
+  },
+  {
+   "id": "T-177",
+   "nome": "Expedição: letra no KG não apaga o peso em silêncio",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/expedicao-kg-letra-silencio.json",
+   "criado": "2026-12-24T22:05:58.870Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:58.870Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "erro realista (o no lugar de 0); confere estado e aviso"
+    }
+   ],
+   "achados": [
+    "F-161"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "erro realista (o no lugar de 0); confere estado e aviso"
+   },
+   "atualizado": "2026-12-24T22:05:58.870Z"
+  },
+  {
+   "id": "T-178",
+   "nome": "Expedição: 1,5 nos itens não vira 15 em silêncio",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/expedicao-qtd-virgula.json",
+   "criado": "2026-12-24T22:05:58.947Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:58.947Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "prova o comportamento; entrada rara para contagem inteira"
+    }
+   ],
+   "achados": [
+    "F-162"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "prova o comportamento; entrada rara para contagem inteira"
+   },
+   "atualizado": "2026-12-24T22:05:58.947Z"
+  },
+  {
+   "id": "T-179",
+   "nome": "Expedição: erros comuns no Lançar por colaborador",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/expedicao-rapido-erros.json",
+   "criado": "2026-12-24T22:05:59.013Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:59.013Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "avisos e estado conferidos; 2:1500 é aceito (F-165)"
+    }
+   ],
+   "achados": [
+    "F-165"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "avisos e estado conferidos; 2:1500 é aceito (F-165)"
+   },
+   "atualizado": "2026-12-24T22:05:59.013Z"
+  },
+  {
+   "id": "T-180",
+   "nome": "Expedição: trocar de dia, repetir conferentes e F5",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/expedicao-trocar-dia.json",
+   "criado": "2026-12-24T22:05:59.079Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:59.079Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "16 conferências de dia e foco passam; a última deveria conferir o colaborador, não o texto não enviado"
+    }
+   ],
+   "achados": [
+    "F-166"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "16 conferências de dia e foco passam; a última deveria conferir o colaborador, não o texto não enviado"
+   },
+   "atualizado": "2026-12-24T22:05:59.079Z"
+  },
+  {
+   "id": "T-181",
+   "nome": "Expedição: turno pelo Lançar por colaborador",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/expedicao-turno-completo.json",
+   "criado": "2026-12-24T22:05:59.147Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:59.147Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "gravação e F5 provados; o PDF final só confere foco (o Juiz viu o arquivo baixado)"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "gravação e F5 provados; o PDF final só confere foco (o Juiz viu o arquivo baixado)"
+   },
+   "atualizado": "2026-12-24T22:05:59.147Z"
+  },
+  {
+   "id": "T-182",
+   "nome": "Painel da expedição: soma o que se lança na Expedição",
+   "tela": "exppainel",
+   "cenario": ".tribunal/cenarios/C1-R05/exppainel-expedicao-muda.json",
+   "criado": "2026-12-24T22:05:59.210Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:59.210Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "66+9=75 conferido"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "66+9=75 conferido"
+   },
+   "atualizado": "2026-12-24T22:05:59.210Z"
+  },
+  {
+   "id": "T-183",
+   "nome": "Painel da expedição: PDF, planilha e Comunicado",
+   "tela": "exppainel",
+   "cenario": ".tribunal/cenarios/C1-R05/exppainel-exportar.json",
+   "criado": "2026-12-24T22:05:59.276Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:59.276Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Comunicado provado; PDF e planilha só conferem foco (o Juiz viu os dois arquivos)"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Comunicado provado; PDF e planilha só conferem foco (o Juiz viu os dois arquivos)"
+   },
+   "atualizado": "2026-12-24T22:05:59.276Z"
+  },
+  {
+   "id": "T-184",
+   "nome": "Painel da expedição: Dia/Semana/Mês/Ano pelo teclado",
+   "tela": "exppainel",
+   "cenario": ".tribunal/cenarios/C1-R05/exppainel-filtros.json",
+   "criado": "2026-12-24T22:05:59.336Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:59.336Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "números e foco conferidos"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "números e foco conferidos"
+   },
+   "atualizado": "2026-12-24T22:05:59.336Z"
+  },
+  {
+   "id": "T-185",
+   "nome": "Painel da expedição: justificar falta",
+   "tela": "exppainel",
+   "cenario": ".tribunal/cenarios/C1-R05/exppainel-justificar.json",
+   "criado": "2026-12-24T22:05:59.401Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:59.401Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "erro, gravação, foco e F5"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "erro, gravação, foco e F5"
+   },
+   "atualizado": "2026-12-24T22:05:59.401Z"
+  },
+  {
+   "id": "T-186",
+   "nome": "exppainel-mapa-calor",
+   "tela": "exppainel",
+   "cenario": ".tribunal/cenarios/C1-R05/exppainel-mapa-calor.json",
+   "criado": "2026-12-24T22:05:59.467Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:59.467Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "200 Tab sem chegar; código confirma"
+    },
+    {
+     "quando": "2026-12-24T22:26:55.272Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "prova chegar ao quadrado, não o Enter; o Enter foi conferido pelo Juiz"
+    }
+   ],
+   "achados": [
+    "F-157"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "prova chegar ao quadrado, não o Enter; o Enter foi conferido pelo Juiz"
+   },
+   "atualizado": "2026-12-24T22:26:55.272Z"
+  },
+  {
+   "id": "T-187",
+   "nome": "Painel da expedição: números do mês",
+   "tela": "exppainel",
+   "cenario": ".tribunal/cenarios/C1-R05/exppainel-numeros.json",
+   "criado": "2026-12-24T22:05:59.531Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:59.531Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "indicadores contra a conta e F5"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "indicadores contra a conta e F5"
+   },
+   "atualizado": "2026-12-24T22:05:59.531Z"
+  },
+  {
+   "id": "T-188",
+   "nome": "Painel da expedição: detalhe dos pontos e Esc",
+   "tela": "exppainel",
+   "cenario": ".tribunal/cenarios/C1-R05/exppainel-pontos-detalhe.json",
+   "criado": "2026-12-24T22:05:59.602Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:59.602Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "foco volta ao mesmo botão"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "foco volta ao mesmo botão"
+   },
+   "atualizado": "2026-12-24T22:05:59.602Z"
+  },
+  {
+   "id": "T-189",
+   "nome": "Painel da expedição: rótulo da semana no começo do mês",
+   "tela": "exppainel",
+   "cenario": ".tribunal/cenarios/C1-R05/exppainel-semana-sabado.json",
+   "criado": "2026-12-24T22:05:59.683Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:59.683Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "teste de tela, sem teclado; sábado extra posto no preparo"
+    }
+   ],
+   "achados": [
+    "F-158"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "teste de tela, sem teclado; sábado extra posto no preparo"
+   },
+   "atualizado": "2026-12-24T22:05:59.683Z"
+  },
+  {
+   "id": "T-190",
+   "nome": "Modo TV: abrir e sair pelo teclado",
+   "tela": "tv",
+   "cenario": ".tribunal/cenarios/C1-R05/tv-abrir-sair.json",
+   "criado": "2026-12-24T22:05:59.757Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:59.757Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "quadro e foco de volta conferidos"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "quadro e foco de volta conferidos"
+   },
+   "atualizado": "2026-12-24T22:05:59.757Z"
+  },
+  {
+   "id": "T-191",
+   "nome": "Modo TV: atalho #tv e F5",
+   "tela": "tv",
+   "cenario": ".tribunal/cenarios/C1-R05/tv-atalho-f5.json",
+   "criado": "2026-12-24T22:05:59.828Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:59.828Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "o endereço é o próprio assunto"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "o endereço é o próprio assunto"
+   },
+   "atualizado": "2026-12-24T22:05:59.828Z"
+  },
+  {
+   "id": "T-192",
+   "nome": "tv-busca-atras",
+   "tela": "tv",
+   "cenario": ".tribunal/cenarios/C1-R05/tv-busca-atras.json",
+   "criado": "2026-12-24T22:05:59.891Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:59.891Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "confere tela atrás mudando"
+    },
+    {
+     "quando": "2026-12-24T22:26:55.205Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Ctrl+K não abre nada atrás da TV"
+    },
+    {
+     "quando": "2026-12-24T22:27:06.642Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Ctrl+K não abre nada atrás da TV"
+    }
+   ],
+   "achados": [
+    "F-156"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Ctrl+K não abre nada atrás da TV"
+   },
+   "atualizado": "2026-12-24T22:27:06.642Z"
+  },
+  {
+   "id": "T-193",
+   "nome": "Modo TV: quadro atualiza quando a Expedição muda",
+   "tela": "tv",
+   "cenario": ".tribunal/cenarios/C1-R05/tv-expedicao-muda.json",
+   "criado": "2026-12-24T22:05:59.964Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:05:59.964Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "mudança simulada declarada no objetivo"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "mudança simulada declarada no objetivo"
+   },
+   "atualizado": "2026-12-24T22:05:59.964Z"
+  },
+  {
+   "id": "T-194",
+   "nome": "tv-foco-atras",
+   "tela": "tv",
+   "cenario": ".tribunal/cenarios/C1-R05/tv-foco-atras.json",
+   "criado": "2026-12-24T22:06:00.033Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:06:00.033Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "confere onde está o foco"
+    },
+    {
+     "quando": "2026-12-24T22:27:06.567Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Tab fica na TV e Sair devolve o cursor ao botão"
+    }
+   ],
+   "achados": [
+    "F-156"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Tab fica na TV e Sair devolve o cursor ao botão"
+   },
+   "atualizado": "2026-12-24T22:27:06.567Z"
+  },
+  {
+   "id": "T-195",
+   "nome": "Modo TV: mês cheio em 1920x1080",
+   "tela": "tv",
+   "cenario": ".tribunal/cenarios/C1-R05/tv-mes-cheio-1080.json",
+   "criado": "2026-12-24T22:06:00.105Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:06:00.105Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "32 linhas medidas contra a tela e foto"
+    }
+   ],
+   "achados": [
+    "F-155"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "32 linhas medidas contra a tela e foto"
+   },
+   "atualizado": "2026-12-24T22:06:00.105Z"
+  },
+  {
+   "id": "T-196",
+   "nome": "Modo TV: mês cheio em 1536x864",
+   "tela": "tv",
+   "cenario": ".tribunal/cenarios/C1-R05/tv-mes-cheio-864.json",
+   "criado": "2026-12-24T22:06:00.174Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:06:00.174Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "32 linhas medidas contra a tela e foto"
+    }
+   ],
+   "achados": [
+    "F-155"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "32 linhas medidas contra a tela e foto"
+   },
+   "atualizado": "2026-12-24T22:06:00.174Z"
+  },
+  {
+   "id": "T-197",
+   "nome": "Modo TV: sem lançamento",
+   "tela": "tv",
+   "cenario": ".tribunal/cenarios/C1-R05/tv-sem-lancamento.json",
+   "criado": "2026-12-24T22:06:00.239Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:06:00.239Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "texto e Esc"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "texto e Esc"
+   },
+   "atualizado": "2026-12-24T22:06:00.239Z"
+  },
+  {
+   "id": "T-198",
+   "nome": "Modo TV: setas, espaço e troca sozinha",
+   "tela": "tv",
+   "cenario": ".tribunal/cenarios/C1-R05/tv-teclas.json",
+   "criado": "2026-12-24T22:06:00.314Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:06:00.314Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "espera real de 20 s"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "espera real de 20 s"
+   },
+   "atualizado": "2026-12-24T22:06:00.314Z"
+  },
+  {
+   "id": "T-199",
+   "nome": "diabo-tv-ctrlz",
+   "tela": "tv",
+   "cenario": ".tribunal/cenarios/C1-R05/diabo-tv-ctrlz.json",
+   "criado": "2026-12-24T22:26:55.736Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:26:55.736Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "peso conferido no estado"
+    }
+   ],
+   "achados": [
+    "F-175"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "peso conferido no estado"
+   },
+   "atualizado": "2026-12-24T22:26:55.736Z"
+  },
+  {
+   "id": "T-200",
+   "nome": "diabo-tv-voltar-apaga",
+   "tela": "tv",
+   "cenario": ".tribunal/cenarios/C1-R05/diabo-tv-voltar-apaga.json",
+   "criado": "2026-12-24T22:26:55.800Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:26:55.800Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "célula conferida no estado; Voltar por history.back"
+    }
+   ],
+   "achados": [
+    "F-176"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "célula conferida no estado; Voltar por history.back"
+   },
+   "atualizado": "2026-12-24T22:26:55.800Z"
+  },
+  {
+   "id": "T-201",
+   "nome": "diabo-tv-voltar-delete",
+   "tela": "tv",
+   "cenario": ".tribunal/cenarios/C1-R05/diabo-tv-voltar-delete.json",
+   "criado": "2026-12-24T22:26:55.863Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:26:55.863Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "célula conferida no estado; Voltar por history.back"
+    }
+   ],
+   "achados": [
+    "F-176"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "célula conferida no estado; Voltar por history.back"
+   },
+   "atualizado": "2026-12-24T22:26:55.863Z"
+  },
+  {
+   "id": "T-202",
+   "nome": "diabo-esc-pntxt",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/diabo-esc-pntxt.json",
+   "criado": "2026-12-24T22:26:55.939Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:26:55.939Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "texto da célula conferido"
+    }
+   ],
+   "achados": [
+    "F-177"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "texto da célula conferido"
+   },
+   "atualizado": "2026-12-24T22:26:55.939Z"
+  },
+  {
+   "id": "T-203",
+   "nome": "diabo-mapa-ilha",
+   "tela": "exppainel",
+   "cenario": ".tribunal/cenarios/C1-R05/diabo-mapa-ilha.json",
+   "criado": "2026-12-24T22:26:56.008Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:26:56.008Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "alcance medido com eventos de tecla gerados por código"
+    }
+   ],
+   "achados": [
+    "F-178"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "alcance medido com eventos de tecla gerados por código"
+   },
+   "atualizado": "2026-12-24T22:26:56.008Z"
+  },
+  {
+   "id": "T-204",
+   "nome": "diabo-mapa-foco-alerta",
+   "tela": "exppainel",
+   "cenario": ".tribunal/cenarios/C1-R05/diabo-mapa-foco-alerta.json",
+   "criado": "2026-12-24T22:26:56.078Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:26:56.078Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "compara o estilo e a foto confirma"
+    }
+   ],
+   "achados": [
+    "F-179"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "compara o estilo e a foto confirma"
+   },
+   "atualizado": "2026-12-24T22:26:56.078Z"
+  },
+  {
+   "id": "T-205",
+   "nome": "diabo-tv-janela-sair",
+   "tela": "tv",
+   "cenario": ".tribunal/cenarios/C1-R05/diabo-tv-janela-sair.json",
+   "criado": "2026-12-24T22:26:56.172Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:26:56.172Z",
+     "rodada": "C1-R05",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "tirar o Escape antes da conferência: a TV já fechou sozinha e o Esc fecha a janela. Conferir !TV.on e foco dentro de #modal; depois Esc e #modal escondido"
+    }
+   ],
+   "achados": [
+    "F-180"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "tirar o Escape antes da conferência: a TV já fechou sozinha e o Esc fecha a janela. Conferir !TV.on e foco dentro de #modal; depois Esc e #modal escondido"
+   },
+   "atualizado": "2026-12-24T22:26:56.172Z"
+  },
+  {
+   "id": "T-206",
+   "nome": "diabo-delete-outra-tela",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/diabo-delete-outra-tela.json",
+   "criado": "2026-12-24T22:26:56.235Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:26:56.235Z",
+     "rodada": "C1-R05",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "conferir que o aviso contém 'Conf. peso saiu junto' e que pesos e cPeso ficaram vazios; ajustar o objetivo (só há um Delete)"
+    }
+   ],
+   "achados": [
+    "F-181"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "conferir que o aviso contém 'Conf. peso saiu junto' e que pesos e cPeso ficaram vazios; ajustar o objetivo (só há um Delete)"
+   },
+   "atualizado": "2026-12-24T22:26:56.235Z"
+  },
+  {
+   "id": "T-207",
+   "nome": "juiz-botao-depois-delete",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/juiz-botao-depois-delete.json",
+   "criado": "2026-12-24T22:26:56.301Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:26:56.301Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "efeito colateral do conserto"
+    }
+   ],
+   "achados": [
+    "F-163"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "efeito colateral do conserto"
+   },
+   "atualizado": "2026-12-24T22:26:56.301Z"
+  },
+  {
+   "id": "T-208",
+   "nome": "juiz-botao-depois-enter",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/juiz-botao-depois-enter.json",
+   "criado": "2026-12-24T22:26:56.377Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:26:56.377Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "efeito colateral do conserto"
+    }
+   ],
+   "achados": [
+    "F-163"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "efeito colateral do conserto"
+   },
+   "atualizado": "2026-12-24T22:26:56.377Z"
+  },
+  {
+   "id": "T-209",
+   "nome": "auditor-painel-grupo-misto",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/auditor-painel-grupo-misto.json",
+   "criado": "2026-12-24T22:26:56.446Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:26:56.446Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "total conferido no estado"
+    }
+   ],
+   "achados": [
+    "F-167"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "total conferido no estado"
+   },
+   "atualizado": "2026-12-24T22:26:56.446Z"
+  },
+  {
+   "id": "T-210",
+   "nome": "auditor-puxar-outro-dia",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/auditor-puxar-outro-dia.json",
+   "criado": "2026-12-24T22:26:56.518Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:26:56.518Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "kg do dia anterior conferido no estado"
+    }
+   ],
+   "achados": [
+    "F-168"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "kg do dia anterior conferido no estado"
+   },
+   "atualizado": "2026-12-24T22:26:56.518Z"
+  },
+  {
+   "id": "T-211",
+   "nome": "auditor-importar-memoria-soma",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/auditor-importar-memoria-soma.json",
+   "criado": "2026-12-24T22:26:56.585Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:26:56.585Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "prova a soma com .docx de outro peso; o mesmo peso duas vezes vem do código"
+    }
+   ],
+   "achados": [
+    "F-169"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "prova a soma com .docx de outro peso; o mesmo peso duas vezes vem do código"
+   },
+   "atualizado": "2026-12-24T22:26:56.585Z"
+  },
+  {
+   "id": "T-212",
+   "nome": "auditor-conf-peso-sem-pesos",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/auditor-conf-peso-sem-pesos.json",
+   "criado": "2026-12-24T22:26:56.683Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:26:56.683Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "lojas sem Pesos listadas"
+    },
+    {
+     "quando": "2026-12-24T22:27:06.976Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "lojas sem Pesos listadas"
+    }
+   ],
+   "achados": [
+    "F-171"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "lojas sem Pesos listadas"
+   },
+   "atualizado": "2026-12-24T22:27:06.976Z"
+  },
+  {
+   "id": "T-213",
+   "nome": "auditor-planilha-mes-aberto",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/auditor-planilha-mes-aberto.json",
+   "criado": "2026-12-24T22:26:56.765Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:26:56.765Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "abas lidas da própria planilha"
+    }
+   ],
+   "achados": [
+    "F-173"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "abas lidas da própria planilha"
+   },
+   "atualizado": "2026-12-24T22:26:56.765Z"
+  },
+  {
+   "id": "T-214",
+   "nome": "diabo-tv-janela",
+   "tela": "tv",
+   "cenario": ".tribunal/cenarios/C1-R05/diabo-tv-janela.json",
+   "criado": "2026-12-24T22:27:06.905Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:27:06.905Z",
+     "rodada": "C1-R05",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "janela no topo"
+    }
+   ],
+   "achados": [
+    "F-180"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "janela no topo"
+   },
+   "atualizado": "2026-12-24T22:27:06.905Z"
+  },
+  {
+   "id": "T-215",
+   "nome": "auditor-equipe-tirar-nome",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R05/auditor-equipe-tirar-nome.json",
+   "criado": "2026-12-24T22:27:13.575Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T22:27:13.575Z",
+     "rodada": "C1-R05",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "o nome é tirado por preparo, não digitado; o salvar é por teclado"
+    }
+   ],
+   "achados": [
+    "F-170"
+   ],
+   "ultimo": {
+    "rodada": "C1-R05",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "o nome é tirado por preparo, não digitado; o salvar é por teclado"
+   },
+   "atualizado": "2026-12-24T22:27:13.575Z"
   }
  ],
  "teclado": {
@@ -14901,6 +17535,42 @@
    "obs": "31 Tabs até Folha sem a busca",
    "rodada": "C1-R04",
    "atualizado": "2026-12-24T21:51:42.625Z"
+  },
+  "expedicao": {
+   "historico": [
+    {
+     "rodada": "C1-R05",
+     "nota": 3
+    }
+   ],
+   "nota": 3,
+   "obs": "Grade, painel e botões funcionam; falta Ctrl+Z desfazer o lançamento (F-160) e a célula receber foco de verdade",
+   "rodada": "C1-R05",
+   "atualizado": "2026-12-24T22:49:11.425Z"
+  },
+  "exppainel": {
+   "historico": [
+    {
+     "rodada": "C1-R05",
+     "nota": 3
+    }
+   ],
+   "nota": 3,
+   "obs": "Filtros, exportações, justificar e mapa de calor pelo teclado; são 31 Tab até o primeiro controle",
+   "rodada": "C1-R05",
+   "atualizado": "2026-12-24T22:49:11.485Z"
+  },
+  "tv": {
+   "historico": [
+    {
+     "rodada": "C1-R05",
+     "nota": 4
+    }
+   ],
+   "nota": 4,
+   "obs": "Entra, sai e não deixa nada agir atrás; mês cheio corta lojas (F-155)",
+   "rodada": "C1-R05",
+   "atualizado": "2026-12-24T22:49:11.550Z"
   }
  },
  "diabo": {

@@ -1,0 +1,158 @@
+{
+ "nome": "Expedição: erros comuns no Lançar por colaborador",
+ "objetivo": "Vazio, loja inexistente, vírgula no lugar de dois pontos, quantidade absurda e Enter duas vezes: avisar ou impedir, sem gravar lixo.",
+ "tela": "#painel",
+ "prep": "amostra",
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedi"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkT"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "Digite as lojas"
+    }
+   }
+  },
+  {
+   "digitar": "151:4"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "loja 151"
+    }
+   }
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1:l2"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "Não entendi"
+    }
+   }
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1:12"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "Digite as lojas"
+    }
+   }
+  },
+  {
+   "digitar": "2:1500"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "document.querySelector('#toast').textContent+' | '+((M.exp.dias[S.turno].L['2']||{}).sep||'')"
+  },
+  {
+   "anotar": "ponto no lugar de dois pontos: 3.8"
+  },
+  {
+   "digitar": "3.8"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "Não entendi"
+    }
+   }
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "anotar": "vírgula no lugar de dois pontos: loja 1 com 2 itens digitada 1,2 — 'Itens padrão' vazio"
+  },
+  {
+   "digitar": "1,2"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "sem itens"
+    }
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(['1','2','3'].map(l=>[l,M.exp.dias[S.turno].L[l]]))"
+  },
+  {
+   "conferir": {
+    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'')==='THIAGO 12' && ((M.exp.dias[S.turno].L['3']||{}).sep||'')===''",
+    "semErros": true
+   }
+  },
+  {
+   "anotar": "mais 3 itens da mesma pessoa na loja 1"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1:3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "document.querySelector('#toast').textContent+' | '+((M.exp.dias[S.turno].L['1']||{}).sep||'')"
+  }
+ ]
+}

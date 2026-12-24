@@ -1,0 +1,169 @@
+{
+ "nome": "Expedição: trocar de dia, repetir conferentes e F5, só teclado",
+ "objetivo": "Trocar o dia pelos botões e pela lista sem perder o cursor, repetir conferentes, e F5 no meio de um lançamento.",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "const E=expM(); E.dias['2026-12-17']={L:{'1':{sep:'PEDRO 5',cUni:'ENZO',cTot:'CASSIO'},'2':{sep:'PEDRO 7',cUni:'ENZO'}}}; salvar(); desenhar();",
+   "nome": "dia anterior com conferentes"
+  }
+ ],
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedi"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#expPrevD"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "document.querySelector('#expDs').value==='2026-12-17'"
+   }
+  },
+  {
+   "esperar": 500,
+   "conferir": {
+    "foco": {
+     "seletor": "#expPrevD"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#expProxD"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "document.querySelector('#expDs').value==='2026-12-18'"
+   }
+  },
+  {
+   "esperar": 500,
+   "conferir": {
+    "foco": {
+     "seletor": "#expProxD"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#expDs"
+    }
+   }
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "esperar": 600,
+   "conferir": {
+    "foco": {
+     "seletor": "#expDs"
+    }
+   }
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "esperar": 600,
+   "conferir": {
+    "js": "document.querySelector('#expDs').value==='2026-12-18'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#expRep"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "((M.exp.dias[S.turno].L['1']||{}).cUni||'')==='ENZO' && !((M.exp.dias[S.turno].L['1']||{}).cTot||'')"
+   }
+  },
+  {
+   "esperar": 500,
+   "conferir": {
+    "foco": {
+     "seletor": "#expRep"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkN"
+    }
+   }
+  },
+  {
+   "digitar": "RENATO"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkT"
+    }
+   }
+  },
+  {
+   "digitar": "1:4 2:6"
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "JSON.stringify({n:document.querySelector('#qkN').value,t:document.querySelector('#qkT').value})"
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#qkT",
+     "igual": "1:4 2:6"
+    }
+   }
+  }
+ ]
+}

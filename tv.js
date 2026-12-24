@@ -14,9 +14,20 @@ function mapaCalor(datas, clicavel) {
   return '<div class="hm"><table><thead><tr><th>Loja</th>' + ds.map(d => '<th title="' + esc(dataLonga(d)) + '">' + d.slice(8) + '</th>').join('') + '</tr></thead><tbody>' +
     L.map(l => '<tr><th>' + esc(l) + '</th>' + ds.map(d => { const x = (X[l] || {})[d]; if (!x) return '<td></td>';
       const p = max ? Math.max(0.12, (x.itens || 0) / max) : 0, al = x.alertas.length;
-      return '<td' + (clicavel ? ' data-hm="' + d + '"' : '') + ' style="background:color-mix(in srgb,var(--acc) ' + Math.round(p * 100) + '%,transparent)' + (al ? ';outline:2px solid var(--bad);outline-offset:-2px' : '') + '" title="Loja ' + esc(l) + ' · ' + esc(br(d)) + ': ' + nf(x.itens || 0, 0) + ' itens · ' + nf(x.kg, 0) + ' kg' + (al ? ' · ' + al + ' alerta(s)' : '') + '">' + (x.itens || '') + '</td>'; }).join('') + '</tr>').join('') +
+      return '<td' + (clicavel ? ' data-hm="' + d + '" tabindex="-1"' : '') + ' style="background:color-mix(in srgb,var(--acc) ' + Math.round(p * 100) + '%,transparent)' + (al ? ';outline:2px solid var(--bad);outline-offset:-2px' : '') + '" title="Loja ' + esc(l) + ' · ' + esc(br(d)) + ': ' + nf(x.itens || 0, 0) + ' itens · ' + nf(x.kg, 0) + ' kg' + (al ? ' · ' + al + ' alerta(s)' : '') + '">' + (x.itens || '') + '</td>'; }).join('') + '</tr>').join('') +
     '</tbody></table></div><p class="hint" style="margin:6px 0 0">Mais escuro = mais itens. Borda vermelha = loja com alerta naquele dia.' + (clicavel ? ' Clique para abrir o dia.' : '') + '</p>';
 }
+// F-157 (24/12): uma parada de Tab no mapa; setas andam entre os quadrados com lançamento, Enter abre o dia
+function hmParada() { document.querySelectorAll('.hm').forEach(h => { if (!h.querySelector('td[data-hm][tabindex="0"]')) { const c = h.querySelector('td[data-hm]'); if (c) c.tabIndex = 0; } }); }
+document.addEventListener('keydown', e => {
+  const c = e.target; if (!c.matches || !c.matches('.hm td[data-hm]') || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); return; }
+  const mv = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key]; if (!mv) return; e.preventDefault();
+  const T = [...c.closest('table').querySelectorAll('td[data-hm]')], col = x => x.cellIndex, lin = x => x.parentNode.sectionRowIndex; let n = null;
+  if (mv[1]) n = T[T.indexOf(c) + mv[1]] || null;   // F-178: em ordem de leitura, nenhum quadrado fica de fora
+  else { const L = T.filter(x => mv[0] > 0 ? lin(x) > lin(c) : lin(x) < lin(c)).sort((a, b) => Math.abs(lin(a) - lin(c)) - Math.abs(lin(b) - lin(c)) || Math.abs(col(a) - col(c)) - Math.abs(col(b) - col(c))); n = L[0] || null; }
+  if (n) { c.tabIndex = -1; n.tabIndex = 0; n.focus(); }
+});
 /* ---------- barras 3D (kg por loja) ---------- */
 const _b3d = new Map();
 function barras3D(el, rot, val, opts) {
@@ -86,13 +97,25 @@ function tvAbrir(telaCheia) {
   clk(); clearInterval(TV.relogio); TV.relogio = setInterval(clk, 15000);
   if (telaCheia && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
   tvDesenhar();
+  // F-156 (24/12)
+  if (!TV.volta) TV.volta = document.activeElement; document.querySelectorAll('#pular, body > .app, #modal').forEach(x => { if (!x.inert) { x.inert = true; x.dataset.tvInert = '1'; } });
+  const b = $('tvPausa'); if (b) b.focus();
 }
 function tvSair() {
   if (!TV.on) return; TV.on = false; clearTimeout(TV.timer); clearInterval(TV.relogio); pararBarras3D($('tv3d'));
   const el = $('tvTela'); if (el) { el.hidden = true; el.innerHTML = ''; } document.body.classList.remove('tvon');
+  document.querySelectorAll('[data-tv-inert]').forEach(x => { x.inert = false; delete x.dataset.tvInert; });
+  const v = TV.volta; TV.volta = null; if (v && v.isConnected && v.focus && !document.body.classList.contains('segon') && $('modal').hidden) v.focus();
   if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
   if (location.hash === '#tv') history.replaceState(null, '', '#exppainel');
 }
+// F-175 (24/12): com a TV aberta nenhum atalho do app vale (o Ctrl+Z desfazia o turno sem ninguém ver)
+window.addEventListener('keydown', e => { if (!TV.on) return; const k = e.key.toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && ['z', 'y', 'k', 's'].indexOf(k) >= 0) { e.preventDefault(); e.stopImmediatePropagation(); } else if (k === 'delete' || k === 'backspace') { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+// F-176/F-180 (24/12): trocou de tela (Voltar do navegador) ou apareceu janela por cima: a TV sai
+window.addEventListener('hashchange', () => { if (TV.on && location.hash !== '#tv') { tvSair(); expSel = null; desenhar(); } });   // sem célula marcada: um Delete depois não apaga nada
+new MutationObserver(() => { if (TV.on && (!$('modal').hidden || document.body.classList.contains('segon'))) { tvSair(); const f = !$('modal').hidden && $('mbox').querySelector('button, input, select, textarea'); if (f && !$('mbox').contains(document.activeElement)) f.focus(); } })
+  .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
 document.addEventListener('keydown', e => { if (!TV.on) return;
   if (e.key === 'Escape') { tvSair(); e.stopPropagation(); } else if (e.key === 'ArrowRight') { TV.i++; tvDesenhar(); } else if (e.key === 'ArrowLeft') { TV.i--; tvDesenhar(); } else if (e.key === ' ') { e.preventDefault(); TV.pausa = !TV.pausa; const b = $('tvPausa'); if (b) b.textContent = TV.pausa ? 'Continuar' : 'Pausar'; tvDesenhar(); } }, true);
 document.addEventListener('click', e => { const t = e.target; if (!t || !t.id) return; if (t.id === 'tvSair') tvSair(); if (t.id === 'tvPausa') { TV.pausa = !TV.pausa; t.textContent = TV.pausa ? 'Continuar' : 'Pausar'; tvDesenhar(); } if (t.id === 'ppTv') tvAbrir(true); });

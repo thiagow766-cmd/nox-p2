@@ -1,0 +1,57 @@
+{
+ "nome": "painel-grupo-misto",
+ "objetivo": "Corrigir a quantidade de 1 pessoa no painel da célula não pode mudar o agrupamento das outras (preparo: célula KELVIN 5, JORGE 5 + PEDRO 3 = 8 itens)",
+ "tela": "#expedicao",
+ "prep": [
+  "amostra",
+  {
+   "js": "gravarCel(S.turno,'1','sep','KELVIN 5, JORGE 5 + PEDRO 3'); desenhar()",
+   "nome": "preparo"
+  }
+ ],
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "M.exp.dias[S.turno].L['1'].sep+' = '+lerCelula(M.exp.dias[S.turno].L['1'].sep).total+' itens no separador'"
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pnL [data-pq=\"PEDRO\"]"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "M.exp.dias[S.turno].L['1'].sep+' = '+lerCelula(M.exp.dias[S.turno].L['1'].sep).total+' itens no separador'"
+  },
+  {
+   "foto": "depois",
+   "conferir": {
+    "js": "lerCelula(M.exp.dias[S.turno].L['1'].sep).total===9"
+   }
+  }
+ ]
+}

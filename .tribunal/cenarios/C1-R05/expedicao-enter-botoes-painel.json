@@ -1,0 +1,85 @@
+{
+ "nome": "Expedição: Enter nos botões do painel de lançamento",
+ "objetivo": "No painel da célula, Enter em 'Grupos separados' e em 'Fechar' tem que acionar o botão.",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "const dia=expDia(S.turno,true); dia.L['1']=Object.assign(dia.L['1']||{},{sep:'KELVIN 12, JORGE 12, PEDRO 8'}); salvar(); desenhar();",
+   "nome": "loja 1 com três nomes no separador"
+  }
+ ],
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedi"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "ArrowDown",
+   "espera": {
+    "js": "(document.querySelector('#expTb .cell.sel')||{dataset:{}}).dataset.cl==='1' && (document.querySelector('#expTb .cell.sel')||{dataset:{}}).dataset.ck==='sep'"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Grupos separados"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "((M.exp.dias[S.turno].L['1']||{}).sep||'') + ' | foco: ' + (document.activeElement.dataset.pn||document.activeElement.tagName)"
+  },
+  {
+   "conferir": {
+    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'')==='KELVIN 12 + JORGE 12 + PEDRO 8'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pnFecha"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500,
+   "conferir": {
+    "naoExiste": "#pnFecha"
+   }
+  }
+ ]
+}

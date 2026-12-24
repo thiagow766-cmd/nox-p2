@@ -1,0 +1,102 @@
+{
+ "nome": "diabo: Ctrl+Z com a TV aberta",
+ "objetivo": "Com a TV aberta (Painel atrás inerte), Ctrl+Z não pode desfazer o trabalho do turno.",
+ "tela": "#painel",
+ "prep": "amostra",
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pesagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#peso'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "Object.values(S.peso).some(x=>x.H===312.5)"
+   }
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "painel da exp"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#exppainel'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Modo TV"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "TV.on"
+   }
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 800,
+   "fotoDepois": "tv-depois-ctrlz"
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso)+' | TV '+TV.on+' | toast: '+document.querySelector('#toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "Object.values(S.peso).some(x=>x.H===312.5)",
+    "semErros": true
+   }
+  }
+ ]
+}

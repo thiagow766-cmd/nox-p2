@@ -1,0 +1,53 @@
+{
+ "nome": "equipe-tirar-nome",
+ "objetivo": "Tirar da equipe quem saiu não pode apagar os itens dele dos dias já lançados (remoção do nome preenchida por preparo; salva com Enter)",
+ "tela": "#expedicao",
+ "prep": [
+  "amostra",
+  {
+   "js": "['2026-12-16','2026-12-17'].forEach(d=>{gravarCel(d,'1','sep','KELVIN 12');gravarCel(d,'1','cUni','KELVIN');gravarCel(d,'2','sep','JORGE 5')}); desenhar()",
+   "nome": "preparo"
+  }
+ ],
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "JSON.stringify(agregarExp(datasExp()).C.filter(c=>c.itens).map(c=>[c.nome,c.itens,c.totConf]))"
+  },
+  {
+   "js": "expAba='equipe';desenhar();$('expEq').value=$('expEq').value.replace('KELVIN\\n','')",
+   "nome": "preparo"
+  },
+  {
+   "focar": "#expEqSalvar"
+  },
+  {
+   "tecla": "Enter",
+   "fotoDepois": "salvo"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify(agregarExp(datasExp()).C.filter(c=>c.itens).map(c=>[c.nome,c.itens,c.totConf]))"
+  },
+  {
+   "mostrar": "calcExp(expDia('2026-12-16')).L[0].alertas.join(' | ')"
+  },
+  {
+   "ir": "#exppainel"
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "foto": "painel",
+   "conferir": {
+    "js": "(agregarExp(datasExp()).C.find(c=>c.nome==='KELVIN')||{}).itens===24"
+   }
+  }
+ ]
+}

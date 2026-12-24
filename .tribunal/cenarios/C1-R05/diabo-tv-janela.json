@@ -1,0 +1,48 @@
+{
+ "nome": "diabo: janela aberta com a TV ligada",
+ "objetivo": "Um aviso em janela que apareça com a TV aberta tem que ficar visível e receber o teclado.",
+ "tela": "#exppainel",
+ "prep": {
+  "js": "(async()=>{const E=expM(); Object.assign(E.dias,{'2026-12-21':{L:{'1':{sep:'RODOLFO 12'},'2':{sep:'KELVIN 8'}}},'2026-12-22':{L:{'1':{sep:'RODOLFO 20'},'2':{sep:'JORGE 4'}}},'2026-12-23':{L:{'1':{sep:'PEDRO 9'}}},'2026-12-24':{L:{'10':{sep:'THIAGO 2'}}}}); await salvar(); desenhar();})()",
+  "nome": "dias 21 a 23/12; a loja 10 só aparece no dia 24, em que nenhuma outra loja tem lançamento"
+ },
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Modo TV"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "TV.on"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "js": "janela('Aviso de teste','<p>Liberar pasta de backup</p>',[['OK','pri',null],['Fechar','',null]])",
+   "nome": "app abre um aviso (como novidades/treinamento/backup)"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "foto": "janela-atras"
+  },
+  {
+   "mostrar": "'no topo da tela: '+(document.elementFromPoint(innerWidth/2,innerHeight/2).closest('#tvTela')?'TV':'janela')+' | foco '+(document.activeElement.textContent||'').slice(0,20)"
+  },
+  {
+   "conferir": {
+    "js": "!!document.elementFromPoint(innerWidth/2,innerHeight/2).closest('#modal')"
+   }
+  }
+ ]
+}

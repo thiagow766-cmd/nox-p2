@@ -1,0 +1,31 @@
+{
+ "nome": "diabo: quadrado isolado no mapa de calor",
+ "objetivo": "Todo quadrado com lançamento tem que ser alcançável pelo teclado (Tab até o mapa e setas).",
+ "tela": "#exppainel",
+ "prep": {
+  "js": "(async()=>{const E=expM(); Object.assign(E.dias,{'2026-12-21':{L:{'1':{sep:'RODOLFO 12'},'2':{sep:'KELVIN 8'}}},'2026-12-22':{L:{'1':{sep:'RODOLFO 20'},'2':{sep:'JORGE 4'}}},'2026-12-23':{L:{'1':{sep:'PEDRO 9'}}},'2026-12-24':{L:{'10':{sep:'THIAGO 2'}}}}); await salvar(); desenhar();})()",
+  "nome": "dias 21 a 23/12; a loja 10 só aparece no dia 24, em que nenhuma outra loja tem lançamento"
+ },
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.matches('[data-hm]')"
+   },
+   "max": 100
+  },
+  {
+   "foto": "mapa"
+  },
+  {
+   "mostrar": "(()=>{const T=[...document.querySelectorAll('.hm td[data-hm]')],s=new Set([document.activeElement]),q=[document.activeElement];while(q.length){const c=q.pop(),a=c;for(const k of ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight']){a.focus();a.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true}));const n=document.activeElement;if(!s.has(n)){s.add(n);q.push(n);}}}return T.length+' quadrados, '+s.size+' alcançáveis; fora: '+T.filter(c=>!s.has(c)).map(c=>c.title.split(':')[0]).join(', ')})()"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const T=[...document.querySelectorAll('.hm td[data-hm]')],s=new Set([T[0]]),q=[T[0]];while(q.length){const c=q.pop();for(const k of ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight']){c.focus();c.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true}));const n=document.activeElement;if(!s.has(n)){s.add(n);q.push(n);}}}return s.size===T.length})()",
+    "semErros": true
+   }
+  }
+ ]
+}

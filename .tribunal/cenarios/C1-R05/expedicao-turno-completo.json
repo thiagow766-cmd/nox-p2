@@ -1,0 +1,247 @@
+{
+ "nome": "Expedição: turno pelo Lançar por colaborador, só teclado",
+ "objetivo": "Da busca (Ctrl+K) lançar separadores (mesmo grupo e separado) e conferente, conferir gravado, F5 e PDF.",
+ "tela": "#painel",
+ "prep": "amostra",
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedi"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkN"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "KELVIN"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkT"
+    }
+   }
+  },
+  {
+   "digitar": "1:12 2:15 3:8"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'')==='KELVIN 12' && ((M.exp.dias[S.turno].L['3']||{}).sep||'')==='KELVIN 8'"
+   }
+  },
+  {
+   "esperar": 900,
+   "conferir": {
+    "foco": {
+     "seletor": "#qkT"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkN"
+    }
+   }
+  },
+  {
+   "esperar": 1100
+  },
+  {
+   "digitar": "JORGE"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkT"
+    }
+   }
+  },
+  {
+   "digitar": "1:12"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'')==='KELVIN 12, JORGE 12'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Separado (+)"
+    }
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkN"
+    }
+   }
+  },
+  {
+   "esperar": 1100
+  },
+  {
+   "digitar": "WELLINGTON"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkT"
+    }
+   }
+  },
+  {
+   "digitar": "1:3"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'')==='KELVIN 12, JORGE 12 + WELLINGTON 3'"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkK"
+    }
+   }
+  },
+  {
+   "digitar": "Conf. unid"
+  },
+  {
+   "esperar": 900,
+   "conferir": {
+    "foco": {
+     "seletor": "#qkK"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkT"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkN"
+    }
+   }
+  },
+  {
+   "esperar": 1100
+  },
+  {
+   "digitar": "ENZO"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkT"
+    }
+   }
+  },
+  {
+   "digitar": "todas"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "JSON.stringify(['1','2','3'].map(l=>[l,M.exp.dias[S.turno].L[l]]))"
+  },
+  {
+   "conferir": {
+    "js": "((M.exp.dias[S.turno].L['1']||{}).cUni||'')==='ENZO' && ((M.exp.dias[S.turno].L['2']||{}).cUni||'')==='ENZO'",
+    "semErros": true
+   }
+  },
+  {
+   "foto": "lancado"
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "conferir": {
+    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'')==='KELVIN 12, JORGE 12 + WELLINGTON 3' && ((M.exp.dias[S.turno].L['2']||{}).cUni||'')==='ENZO'",
+    "semErros": true
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#expPdf"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2000
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#expPdf"
+    },
+    "semErros": true
+   }
+  }
+ ]
+}

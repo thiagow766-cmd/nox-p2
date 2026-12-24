@@ -1,0 +1,61 @@
+{
+ "nome": "puxar-outro-dia",
+ "objetivo": "Puxar do dia do app com o dia de ontem na tela não pode somar o peso de hoje no de ontem",
+ "tela": "#expedicao",
+ "prep": [
+  "amostra",
+  {
+   "js": "linhasPeso().forEach(g=>g.linhas.forEach(x=>{S.peso[x.k]={H:'200'}})); mudou()",
+   "nome": "preparo"
+  },
+  {
+   "js": "new Promise(r=>setTimeout(r,900))",
+   "nome": "preparo"
+  },
+  {
+   "js": "gravarCel('2026-12-17','1','sep','KELVIN 3'); M.exp.dias['2026-12-17'].L['1'].kg=100; expData='2026-12-17'; salvar(); desenhar()",
+   "nome": "preparo"
+  }
+ ],
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "'turno '+S.turno+' | tela '+expData+' | kg ontem '+Object.values(M.exp.dias['2026-12-17'].L).reduce((a,r)=>a+(r.kg||0),0)"
+  },
+  {
+   "focar": "#expApp"
+  },
+  {
+   "tecla": "Enter",
+   "fotoDepois": "janela"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Lançar"
+    }
+   },
+   "max": 10
+  },
+  {
+   "tecla": "Enter",
+   "fotoDepois": "depois"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "'kg ontem '+Object.values(M.exp.dias['2026-12-17'].L).reduce((a,r)=>a+(r.kg||0),0)+' | kg hoje '+Object.values(M.exp.dias[S.turno].L).reduce((a,r)=>a+(r.kg||0),0)+' | loja1 '+JSON.stringify(M.exp.dias['2026-12-17'].L['1'])"
+  },
+  {
+   "conferir": {
+    "js": "Object.values(M.exp.dias['2026-12-17'].L).reduce((a,r)=>a+(r.kg||0),0)===100"
+   },
+   "esperar": 100
+  }
+ ]
+}

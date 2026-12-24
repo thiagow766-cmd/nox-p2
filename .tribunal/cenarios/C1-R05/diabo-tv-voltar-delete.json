@@ -1,0 +1,97 @@
+{
+ "nome": "diabo: voltar do navegador com a TV aberta e Delete",
+ "objetivo": "Com a TV aberta, um Voltar do navegador (Alt+seta, simulado com history.back) troca a tela atrás; Delete na TV não pode apagar célula da grade escondida.",
+ "tela": "#painel",
+ "prep": "amostra",
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "js": "const d=expDia(S.turno,true); d.L['1']=Object.assign(d.L['1']||{},{sep:'KELVIN 12, JORGE 12'}); salvar();",
+   "nome": "loja 1 com separadores"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedi"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "painel da exp"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#exppainel'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Modo TV"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "TV.on"
+   }
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "js": "history.back()",
+   "nome": "Voltar do navegador"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "location.hash+' | TV '+TV.on+' | tela '+telaAtual+' | sel '+JSON.stringify(expSel)"
+  },
+  {
+   "foto": "tv-apos-voltar"
+  },
+  {
+   "tecla": "Delete"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "((M.exp.dias[S.turno].L['1']||{}).sep||'(vazio)')"
+  },
+  {
+   "conferir": {
+    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'').indexOf('JORGE')>=0",
+    "semErros": true
+   }
+  }
+ ]
+}

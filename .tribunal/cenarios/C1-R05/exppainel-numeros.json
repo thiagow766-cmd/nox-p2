@@ -1,0 +1,55 @@
+{
+ "nome": "exppainel-numeros",
+ "objetivo": "Chegar do Painel do dia por Ctrl+K e conferir os números do mês contra a conta feita à mão (66 itens, 1.531,25 kg, 4 lojas, 9 conferências, 170 kg por item de pesos) e que o F5 mantém",
+ "tela": "#painel",
+ "prep": {
+  "js": "(async()=>{const E=expM(); Object.assign(E.dias, {\"2026-11-30\": {\"L\": {\"1\": {\"sep\": \"THIAGO 10\"}}}, \"2026-12-21\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 12\", \"pesos\": \"THIAGO 3\", \"kg\": 150.5, \"cUni\": \"KELVIN\", \"cPeso\": \"THIAGO\", \"cTot\": \"JORGE\"}, \"2\": {\"sep\": \"KELVIN 8, ADRIANO 6\", \"atac\": \"PEDRO 2\", \"cUni\": \"RODOLFO\"}}}, \"2026-12-22\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 20\"}, \"3\": {\"fifo\": \"RENATO 5\", \"pesos\": \"THIAGO 4\", \"kg\": 1068.5, \"cPeso\": \"THIAGO\"}}}, \"2026-12-23\": {\"L\": {\"2\": {\"sep\": \"KELVIN 7 + JORGE 3\", \"cUni\": \"RODOLFO, JORGE\", \"cTot\": \"CASSIO\"}, \"10\": {\"pesos\": \"THIAGO 2\", \"kg\": 312.25, \"cPeso\": \"THIAGO\"}}}}); await salvar(); desenhar();})()",
+  "nome": "lança na Expedição os dias 30/11, 21, 22 e 23/12 (dados de partida)"
+ },
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "painel da exp"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#exppainel'"
+   }
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-exppainel .kpi b')].map(b=>b.textContent).join('|')"
+  },
+  {
+   "mostrar": "JSON.stringify((()=>{const A=agregarExp(datasExp().filter(d=>d>'2026-12'));return A.T})())"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const k=[...document.querySelectorAll('#v-exppainel .kpi b')].map(b=>b.textContent).join('|').split('|');return k[0]==='66'&&k[1]==='1,5 t'&&k[2]==='4'&&k[3]==='9'&&k[4]==='170 kg'&&k[5]==='0'})()"
+   },
+   "fotoDepois": "mes"
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-exppainel table')].map(t=>t.innerText).join(' || ')"
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "conferir": {
+    "js": "location.hash==='#exppainel' && document.querySelector('#v-exppainel .kpi b').textContent==='66'"
+   }
+  }
+ ]
+}

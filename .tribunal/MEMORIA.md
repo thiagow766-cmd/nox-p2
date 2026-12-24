@@ -2,38 +2,39 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 24/12/2026, 18:51 · app v0.29.11 · ciclo 1 · 155 achado(s), 22 decisão(ões), 166 teste(s) salvos
+Atualizada em 24/12/2026, 19:49 · app v0.29.13 · ciclo 1 · 184 achado(s), 22 decisão(ões), 215 teste(s) salvos
 
 ## Onde paramos
 
-- **Última fechada:** C1-R04 · Pallets 3D e Folhas/PDFs só com teclado. Consertado o teclado do desenho 3D (v0.29.12). Erros de conta no Inventário e conteúdo que falta nas folhas esperam decisão do dono.
-- **Rodadas do Tribunal no ciclo:** 4 de 10 · próxima: R05 (Expedição (grade) + Painel da expedição + Modo TV)
+- **Rodada aberta:** C1-R06 · Divergências + Controle de pedidos (começou 24/12/2026, 19:49)
+- **Última fechada:** C1-R05 · Expedição, Painel da expedição e Modo TV. Teclado corrigido na v0.29.13. Restam 5 achados críticos de dado na Expedição, que não são de teclado e esperam o dono.
+- **Rodadas do Tribunal no ciclo:** 5 de 10 · próxima: R06 (Divergências + Controle de pedidos)
 
-## Corrigidos aguardando re-teste (3)
-
-| ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
-|---|---|---|---|---|---|---|
-| F-150 | média | Pallets 3D | navegação por teclado | Pallets 3D: a marca de foco do desenho (conserto do F-132) fica coberta pela imagem e sobra um fio de 1 px; quem usa o teclado mal vê que o cursor está lá | corrigido | C1-R04 |
-| F-151 | baixa | Pallets 3D | layout / visual | Pallets 3D: a dica nova de teclado é escrita por cima do quadro da amarração (conserto do F-132) | corrigido | C1-R04 |
-| F-152 | baixa | Pallets 3D | não funciona como deveria | Pallets 3D, Dia inteiro com muitos produtos: a tecla − (e a roda para afastar) aproxima de repente em vez de afastar | corrigido | C1-R04 |
-
-## A validar pelo Juiz (5)
+## Corrigidos aguardando re-teste (1)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
-| F-147 | média | Folhas e PDFs | ideia de teste | Testar o fechamento das contas: cada folha, PDF e Pallets 3D tem de somar o pedido ou dizer quanto ficou de fora | a-validar | C1-R04 |
-| F-148 | média | Folhas e PDFs | acréscimo para ficar mais eficiente | Folhas e Pallets 3D: um quadro único 'Ficou de fora' antes de imprimir, com o que não entrou e o caminho para resolver | a-validar | C1-R04 |
-| F-149 | média | Folhas e PDFs | organização da tela | Folhas e PDFs: o botão 'Baixar PDF do dia (tudo)' não leva a Folha de separação, e quem imprime por ele pode ficar sem ela | a-validar | C1-R04 |
+| F-182 | média | Expedição | navegação por teclado | Expedição: depois de usar um botão pelo teclado, as setas andam na grade mas Enter repete o botão e Delete não apaga | corrigido | C1-R05 |
+
+## A validar pelo Juiz (2)
+
+| ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
+|---|---|---|---|---|---|---|
 | F-153 | média | Folhas e PDFs | não funciona como deveria | Folhas e PDFs: seta, visto ou emoji digitados na observação da loja saem como lixo na Folha de separação (→ vira !’ e 👍 vira Ø=ÜM), sem aviso | a-validar | C1-R04 |
 | F-154 | média | Folhas e PDFs | não funciona como deveria | Resumo do dia (PDF): 'Volumes a separar hoje' soma unidades, caixas do atacado e quilos num número só (40.638 un + 65 cx + 7.960 kg = 48.663) | a-validar | C1-R04 |
 
-## Abertos (64)
+## Abertos (82)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
 | F-036 | crítica | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: preencher a amarração de outro fornecedor troca a tara do produto de hoje e muda o líquido de lote já pesado, sem aviso | aberto | C1-R01 |
 | F-092 | crítica | Pedidos de atacado | não funciona como deveria | Testar em dois dias: produto de atacado com Cód. interno igual ao de um produto do Bluesoft, com a amarração preenchida na Triagem, grava Un/cx 1 na Memória e na Paletização — no dia seguinte o mesmo código vindo na pré pode sair com 1 unidade por caixa | aberto | C1-R02 |
 | F-101 | crítica | Pesagem | não funciona como deveria | Pesagem: Peso bruto digitado com ponto de milhar e sem vírgula (1.068) é gravado como 1,068 kg, com Situação ok e sem aviso | aberto | C1-R03 |
+| F-160 | crítica | Expedição | não funciona como deveria | Expedição: Ctrl+Z não desfaz o que foi lançado na tela e, no lugar, desfaz o trabalho anterior (apagou o peso da Pesagem) | aberto | C1-R05 |
+| F-161 | crítica | Expedição | não funciona como deveria | Expedição: letra digitada no KG apaga o peso da loja sem aviso | aberto | C1-R05 |
+| F-167 | crítica | Expedição | não funciona como deveria | Expedição: mudar a quantidade de uma pessoa no painel da célula desfaz os grupos das outras e muda o total de itens sem aviso | aberto | C1-R05 |
+| F-168 | crítica | Expedição | não funciona como deveria | Expedição: 'Puxar do dia do app' com outro dia na tela soma o peso de hoje no dia que está aberto (ontem ficou com 8.389 kg em vez de 100) | aberto | C1-R05 |
+| F-169 | crítica | Expedição | não funciona como deveria | Expedição: 'Importar memória' num dia já ligado à Pesagem soma o mesmo peso de novo (opção 'Somar' vem marcada) | aberto | C1-R05 |
 | F-007 | alta | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 6,5 caixas por camada e 77 camadas são gravados sem aviso, a linha some da lista na hora e o número errado passa a valer na Triagem | aberto | C1-R01 |
 | F-023 | alta | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | Ctrl+Z não tem volta e não diz o que desfez: um Ctrl+Z a mais apagou o pedido importado inteiro (157 linhas) e o Ctrl+Y não traz de volta | aberto | C1-R01 |
 | F-037 | alta | Triagem | não funciona como deveria | Triagem: mudar só as Camadas (ou só as Cx por camada) de um produto que já tem amarração não vale — o campo volta ao número antigo e os pallets seguem com a amarração velha | aberto | C1-R01 |
@@ -42,6 +43,7 @@ Atualizada em 24/12/2026, 18:51 · app v0.29.11 · ciclo 1 · 155 achado(s), 22 
 | F-121 | alta | Pesagem | não funciona como deveria | Pesagem: mudar as caixas pelo '+ fornecedor' não desfaz o 'aceito' da linha | aberto | C1-R03 |
 | F-140 | alta | Inventário | não funciona como deveria | Inventário: pallet ainda sem peso bruto entra nas caixas do Kg líquido/cx e a média sai pela metade no Resumo, no indicador, no PDF e na planilha | aberto | C1-R04 |
 | F-141 | alta | Inventário | não funciona como deveria | Inventário: pallet pesado sem Cód. interno some do total, do PDF e da planilha sem aviso | aberto | C1-R04 |
+| F-170 | alta | Expedição | não funciona como deveria | Equipe e lojas: tirar um nome da equipe apaga os itens e conferências dele dos meses já lançados (ranking, Por colaborador, comunicado) | aberto | C1-R05 |
 | F-002 | média | Pesagem | não funciona como deveria | Pesagem: número inválido em Qtd cxs é descartado em silêncio (sem aviso) e o app volta ao valor da Triagem | aberto | - |
 | F-008 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: número com letra ('1o', '12 cx') é descartado sem aviso — e, se o campo já tinha número, o número gravado no Banco de tara é apagado | aberto | C1-R01 |
 | F-009 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: a coluna 'Cx por pallet' nunca mostra número — a linha sai da lista no instante em que Cx/camada e Camadas ficam preenchidas, e quem digitou não vê o resultado | aberto | C1-R01 |
@@ -82,6 +84,14 @@ Atualizada em 24/12/2026, 18:51 · app v0.29.11 · ciclo 1 · 155 achado(s), 22 
 | F-143 | média | Folhas e PDFs | não funciona como deveria | Resumo do dia: loja desmarcada no atacado não aparece e a folha afirma 'Nenhuma loja fora hoje' | aberto | C1-R04 |
 | F-144 | média | Folhas e PDFs | não funciona como deveria | Folha 'Não separar hoje': se uma loja já tinha sido tirada antes, a quantidade e o nº de lojas saem menores que o pedido | aberto | C1-R04 |
 | F-146 | média | Folhas e PDFs | acréscimo para ficar mais eficiente | Empilhador: item fora da pré não entra nas folhas do Empilhador nem no total de caixas a descer | aberto | C1-R04 |
+| F-147 | média | Folhas e PDFs | ideia de teste | Testar o fechamento das contas: cada folha, PDF e Pallets 3D tem de somar o pedido ou dizer quanto ficou de fora | aberto | C1-R04 |
+| F-148 | média | Folhas e PDFs | acréscimo para ficar mais eficiente | Folhas e Pallets 3D: um quadro único 'Ficou de fora' antes de imprimir, com o que não entrou e o caminho para resolver | aberto | C1-R04 |
+| F-149 | média | Folhas e PDFs | organização da tela | Folhas e PDFs: o botão 'Baixar PDF do dia (tudo)' não leva a Folha de separação, e quem imprime por ele pode ficar sem ela | aberto | C1-R04 |
+| F-155 | média | Modo TV | layout / visual | Modo TV: no mês com as 32 lojas o mapa de calor é cortado embaixo e as últimas lojas não aparecem (a TV não rola) | aberto | C1-R05 |
+| F-162 | média | Expedição | não funciona como deveria | Expedição: '1,5' no campo de itens do painel vira 15 sem aviso | aberto | C1-R05 |
+| F-165 | média | Expedição | não funciona como deveria | Expedição: aceita 31.250.000 kg ou 1.500 itens numa loja sem avisar | aberto | C1-R05 |
+| F-171 | média | Expedição | não funciona como deveria | Expedição: 'Aplicar em todas as lojas atendidas' em Conf. peso dá conferência de peso em loja que não teve peso | aberto | C1-R05 |
+| F-172 | média | Expedição | não funciona como deveria | Equipe e lojas: lojas digitadas na mesma linha com espaço viram um número só ('1 2 3' salva a loja 123) | aberto | C1-R05 |
 | F-005 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Esc não desfaz o que foi digitado no campo (Pesagem) | aberto | - |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | aberto | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | aberto | C1-R01 |
@@ -95,8 +105,12 @@ Atualizada em 24/12/2026, 18:51 · app v0.29.11 · ciclo 1 · 155 achado(s), 22 
 | F-137 | baixa | Folhas e PDFs | não funciona como deveria | Folhas e PDFs: sem pedido importado, 'Empilhador — pallets a descer' baixa um PDF zerado em vez de avisar | aberto | C1-R04 |
 | F-139 | baixa | Folhas e PDFs | acréscimo para ficar mais eficiente | Folhas e PDFs: Ctrl+P imprime a tela do app (menu, botões e a prévia encolhida), não a folha | aberto | C1-R04 |
 | F-145 | baixa | Folhas e PDFs | não funciona como deveria | Folha de tara: quantidade pedida quebrada sai arredondada (12,5 kg vira 13) | aberto | C1-R04 |
+| F-158 | baixa | Painel da expedição | não funciona como deveria | Painel da expedição: mês que começa no fim de semana mostra a semana como '01/08 – 31/07' na tabela Por semana | aberto | C1-R05 |
+| F-166 | baixa | Expedição | não funciona como deveria | Expedição: F5 perde o que ainda não teve Enter e o Lançar por colaborador volta para THIAGO / Separador / Junto | aberto | C1-R05 |
+| F-173 | baixa | Expedição | não funciona como deveria | Abrir mês: a 'Planilha do mês' de um mês sem lançamento sai só com a aba CONFIG, mas a tela promete uma aba por dia | aberto | C1-R05 |
+| F-174 | baixa | Expedição | ideia de teste | Testar: trazer de volta pelo app a planilha que o próprio app gerou | aberto | C1-R05 |
 
-## Verificados (corrigidos e re-testados) (72)
+## Verificados (corrigidos e re-testados) (87)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -110,6 +124,8 @@ Atualizada em 24/12/2026, 18:51 · app v0.29.11 · ciclo 1 · 155 achado(s), 22 
 | F-108 | crítica | Triagem | não funciona como deveria | Depois do Novo dia na mesma data, um pedido que chega apaga a memória de cálculo guardada do dia fechado, sem senha e sem aviso | verificado | C1-R03 |
 | F-114 | crítica | Pesagem | não funciona como deveria | Pesagem, + fornecedor: Enter nas Caixas fecha a janela e descarta o que foi digitado (conserto do F-105 na v0.29.11) | verificado | C1-R03 |
 | F-116 | crítica | Memória de cálculo | não funciona como deveria | Memória de cálculo: na 2ª leva da mesma data (depois do Novo dia) o primeiro valor do lote fica congelado; a correção do peso e das caixas nunca é guardada | verificado | C1-R03 |
+| F-159 | crítica | Expedição | navegação por teclado | Expedição: Backspace ou Delete depois de digitar a quantidade (ou num botão) apaga a célula inteira da loja sem aviso | verificado | C1-R05 |
+| F-175 | crítica | Modo TV | não funciona como deveria | Modo TV: Ctrl+Z com a TV aberta desfaz o trabalho do turno (o peso digitado sumiu) sem que se veja nada | verificado | C1-R05 |
 | F-003 | alta | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Falta 'Pular para o conteúdo': na Pesagem o primeiro campo só chega no 35º Tab (antes passam 23 itens do menu e 6 botões da barra de cima) | verificado | - |
 | F-015 | alta | Triagem | navegação por teclado | Triagem: o botão 'Importar PDFs (Bluesoft ou atacado)' não recebe foco — com o banco vazio não dá para começar o turno só com teclado | verificado | C1-R01 |
 | F-016 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Botões que o app esconde continuam na tela: 'Usar pedido de exemplo' (tirado na v0.25.0) segue na Triagem logo depois do Responsável, e 'Atalho do app' não some no app instalado | verificado | C1-R01 |
@@ -137,6 +153,9 @@ Atualizada em 24/12/2026, 18:51 · app v0.29.11 · ciclo 1 · 155 achado(s), 22 
 | F-102 | alta | Pesagem | navegação por teclado | Pesagem, + fornecedor: Tab depois de digitar o fornecedor tira o cursor da janela e as Caixas digitadas se perdem | verificado | C1-R03 |
 | F-103 | alta | Pesagem | navegação por teclado | Pesagem com "Só o que falta pesar": Tab depois do peso joga o cursor no "+ fornecedor" do lote seguinte; o número seguinte some e o Enter abre uma janela | verificado | C1-R03 |
 | F-117 | alta | Pesagem | não funciona como deveria | Pesagem, Tara palete: mudar a origem com a seta joga o cursor no '+ Az' e o Enter soma um pallet a mais (tara em dobro) | verificado | C1-R03 |
+| F-163 | alta | Expedição | navegação por teclado | Expedição: com uma célula marcada, Enter nos botões não aciona o botão — 'Separado (+)' não liga e o lançamento soma no grupo errado | verificado | C1-R05 |
+| F-176 | alta | Modo TV | não funciona como deveria | Modo TV: o Voltar do navegador troca a tela por baixo, a TV continua na frente e Delete apaga a célula escondida da Expedição | verificado | C1-R05 |
+| F-177 | alta | Expedição | não funciona como deveria | Expedição: Esc no campo 'Fica registrado como' grava o texto pela metade em vez de desistir (três separadores viraram 'KEL') | verificado | C1-R05 |
 | F-004 | média | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Depois de abrir uma tela pela busca rápida (Ctrl+K → Enter) o foco volta para o começo da página; o Tab seguinte cai no menu e um Enter ali abre outra tela | verificado | - |
 | F-006 | média | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Painel do dia, Empilhador (Unitário) e Expedição: depois de editar um campo e apertar Tab, o cursor se perde e o próximo Tab começa do menu | verificado | - |
 | F-011 | média | Painel do dia | navegação por teclado | Painel do dia: Enter no título 'Amarração por fornecedor' (fechar ou abrir) ou em 'Mostrar todas as 45 pendentes' tira o cursor do lugar — o próximo Tab começa no topo do Painel | verificado | C1-R01 |
@@ -165,6 +184,12 @@ Atualizada em 24/12/2026, 18:51 · app v0.29.11 · ciclo 1 · 155 achado(s), 22 
 | F-119 | média | Pesagem | não funciona como deveria | Pesagem com 'Só o que falta pesar': loja já toda pesada continua na tela só com o título e a tabela vazia | verificado | C1-R03 |
 | F-128 | média | Pesagem | navegação por teclado | Pesagem, janela da Tara palete: Enter duas vezes em Tirar remove os dois pallets (o cursor vai para o Tirar vizinho) | verificado | C1-R03 |
 | F-132 | média | Pallets 3D | navegação por teclado | Pallets 3D: não há como girar nem aproximar o desenho pelo teclado, só arrastando e rolando o mouse | verificado | C1-R04 |
+| F-150 | média | Pallets 3D | navegação por teclado | Pallets 3D: a marca de foco do desenho (conserto do F-132) fica coberta pela imagem e sobra um fio de 1 px; quem usa o teclado mal vê que o cursor está lá | verificado | C1-R04 |
+| F-156 | média | Modo TV | navegação por teclado | Modo TV: o teclado continua mexendo no Painel escondido atrás (Tab e Enter baixam PDF sem ninguém ver; Ctrl+K troca de tela com a TV por cima) | verificado | C1-R05 |
+| F-157 | média | Painel da expedição | navegação por teclado | Painel da expedição: os quadrados do mapa de calor, que abrem o dia na Expedição, só funcionam com o mouse | verificado | C1-R05 |
+| F-164 | média | Expedição | navegação por teclado | Expedição: do painel de lançamento não dá para voltar à grade com Esc; nos conferentes as setas ficam presas na lista de nomes | verificado | C1-R05 |
+| F-178 | média | Painel da expedição | navegação por teclado | Painel da expedição: quadrado do mapa de calor sem vizinho na linha nem na coluna não é alcançado pelas setas | verificado | C1-R05 |
+| F-179 | média | Painel da expedição | layout / visual | Painel da expedição: no quadrado com borda vermelha de alerta não dá para ver que o cursor está nele | verificado | C1-R05 |
 | F-069 | baixa | Pedidos de atacado | layout / visual | Pedidos de atacado: o campo Cód. interno é estreito e corta o código de 13 dígitos ('78900000000…') — para conferir o código é preciso entrar no campo e andar com as setas | verificado | C1-R02 |
 | F-080 | baixa | Separação das lojas | acréscimo para ficar mais eficiente | Separação: F5 volta o filtro 'Loja' para 'Todas' — quem estava numa loja recomeça do topo da lista e precisa escolher a loja de novo | verificado | C1-R02 |
 | F-081 | baixa | Painel do dia | navegação por teclado | Painel do dia: depois do Enter em 'Mostrar todas as 45 pendentes' o cursor fica no botão (agora 'Mostrar só 8'), mas o botão desce para o fim da lista e a tela não rola: quem usa o teclado não vê onde está o cursor | verificado | C1-R02 |
@@ -172,6 +197,10 @@ Atualizada em 24/12/2026, 18:51 · app v0.29.11 · ciclo 1 · 155 achado(s), 22 
 | F-091 | baixa | Empilhador | não funciona como deveria | Empilhador: o 'Subtotal Unitário' da coluna Pedido soma unidades com caixas do atacado (40.638 un + 65 cx = '40.703'), na tela e na folha do Empilhador | verificado | C1-R02 |
 | F-126 | baixa | Pesagem | navegação por teclado | Pesagem, janela da Tara palete: depois de 'Tirar' um pallet o cursor sai para a página | verificado | C1-R03 |
 | F-129 | baixa | Separação das lojas | navegação por teclado | Separação: Enter no título Pendentes da semana abre a lista, mas o cursor pula para depois dela (NF com problema) | verificado | C1-R03 |
+| F-151 | baixa | Pallets 3D | layout / visual | Pallets 3D: a dica nova de teclado é escrita por cima do quadro da amarração (conserto do F-132) | verificado | C1-R04 |
+| F-152 | baixa | Pallets 3D | não funciona como deveria | Pallets 3D, Dia inteiro com muitos produtos: a tecla − (e a roda para afastar) aproxima de repente em vez de afastar | verificado | C1-R04 |
+| F-180 | baixa | Modo TV | não funciona como deveria | Modo TV: aviso em janela que surge com a TV aberta fica escondido, e ao sair o cursor vai para o botão de trás, não para a janela | verificado | C1-R05 |
+| F-181 | baixa | Expedição | não funciona como deveria | Expedição: apagar Pesos com Delete tira também o Conf. peso e o aviso só fala de Pesos | verificado | C1-R05 |
 
 ## Decididos (o usuário escolheu manter) (4)
 
@@ -193,12 +222,13 @@ Atualizada em 24/12/2026, 18:51 · app v0.29.11 · ciclo 1 · 155 achado(s), 22 
 | F-112 | média | Memória de cálculo | ideia de teste | Testar: peso corrigido depois de gerar a memória — Resumo para nota, Controle de pedidos e Divergências ficam com o número novo ou o velho? | rejeitado | C1-R03 |
 | F-113 | média | Memória de cálculo | ideia de teste | Testar: memória de uma loja com muitos lotes continua legível no PDF de 1 página e nenhum lote se perde | rejeitado | C1-R03 |
 
-## Segurança (1)
+## Segurança (2)
 
 Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e correção ficam em `.tribunal/privado/` (fora do git) e no relatório entregue ao dono do app.
 
 | ID | Gravidade | Área | Status | Rodada |
 |---|---|---|---|---|
+| S-002 | crítica | geral | aberto | C1-R05 |
 | S-001 | alta | geral | aberto | C1-R01 |
 
 ## Decisões
@@ -398,6 +428,55 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-164 | Folhas e PDFs | Folha Não separar com loja já tirada | invalido | refazer | C1-R04 | .tribunal/cenarios/C1-R04/auditor-nao-separar-loja-tirada.json |
 | T-165 | Folhas e PDFs | Resumo do dia x loja desmarcada no atacado | invalido | refazer | C1-R04 | .tribunal/cenarios/C1-R04/auditor-resumo-atacado.json |
 | T-166 | Folhas e PDFs | Folha de separação de loja com muitas linhas | invalido | refazer | C1-R04 | .tribunal/cenarios/C1-R04/auditor-sep-loja-comprida.json |
+| T-167 | Expedição | expedicao-apaga-backspace | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/expedicao-apaga-backspace.json |
+| T-168 | Expedição | expedicao-apaga-botao | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/expedicao-apaga-botao.json |
+| T-169 | Expedição | expedicao-conferente-volta | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/expedicao-conferente-volta.json |
+| T-170 | Expedição | Expedição: Ctrl+Z desfaz o lançamento sem levar o peso | falhou | válido | C1-R05 | .tribunal/cenarios/C1-R05/expedicao-ctrlz.json |
+| T-171 | Expedição | expedicao-enter-botoes-painel | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/expedicao-enter-botoes-painel.json |
+| T-172 | Expedição | expedicao-enter-pdf | passou | válido com ressalva | C1-R05 | .tribunal/cenarios/C1-R05/expedicao-enter-pdf.json |
+| T-173 | Expedição | expedicao-enter-separado | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/expedicao-enter-separado.json |
+| T-174 | Expedição | expedicao-grade-esc | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/expedicao-grade-esc.json |
+| T-175 | Expedição | Expedição: peso absurdo no KG | falhou | válido com ressalva | C1-R05 | .tribunal/cenarios/C1-R05/expedicao-kg-absurdo.json |
+| T-176 | Expedição | Expedição: KG digitado e F5 antes do Enter | invalido | refazer | C1-R05 | .tribunal/cenarios/C1-R05/expedicao-kg-f5.json |
+| T-177 | Expedição | Expedição: letra no KG não apaga o peso em silêncio | falhou | válido | C1-R05 | .tribunal/cenarios/C1-R05/expedicao-kg-letra-silencio.json |
+| T-178 | Expedição | Expedição: 1,5 nos itens não vira 15 em silêncio | falhou | válido com ressalva | C1-R05 | .tribunal/cenarios/C1-R05/expedicao-qtd-virgula.json |
+| T-179 | Expedição | Expedição: erros comuns no Lançar por colaborador | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/expedicao-rapido-erros.json |
+| T-180 | Expedição | Expedição: trocar de dia, repetir conferentes e F5 | falhou | válido com ressalva | C1-R05 | .tribunal/cenarios/C1-R05/expedicao-trocar-dia.json |
+| T-181 | Expedição | Expedição: turno pelo Lançar por colaborador | passou | válido com ressalva | C1-R05 | .tribunal/cenarios/C1-R05/expedicao-turno-completo.json |
+| T-182 | Painel da expedição | Painel da expedição: soma o que se lança na Expedição | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/exppainel-expedicao-muda.json |
+| T-183 | Painel da expedição | Painel da expedição: PDF, planilha e Comunicado | passou | válido com ressalva | C1-R05 | .tribunal/cenarios/C1-R05/exppainel-exportar.json |
+| T-184 | Painel da expedição | Painel da expedição: Dia/Semana/Mês/Ano pelo teclado | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/exppainel-filtros.json |
+| T-185 | Painel da expedição | Painel da expedição: justificar falta | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/exppainel-justificar.json |
+| T-186 | Painel da expedição | exppainel-mapa-calor | passou | válido com ressalva | C1-R05 | .tribunal/cenarios/C1-R05/exppainel-mapa-calor.json |
+| T-187 | Painel da expedição | Painel da expedição: números do mês | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/exppainel-numeros.json |
+| T-188 | Painel da expedição | Painel da expedição: detalhe dos pontos e Esc | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/exppainel-pontos-detalhe.json |
+| T-189 | Painel da expedição | Painel da expedição: rótulo da semana no começo do mês | falhou | válido com ressalva | C1-R05 | .tribunal/cenarios/C1-R05/exppainel-semana-sabado.json |
+| T-190 | Modo TV | Modo TV: abrir e sair pelo teclado | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/tv-abrir-sair.json |
+| T-191 | Modo TV | Modo TV: atalho #tv e F5 | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/tv-atalho-f5.json |
+| T-192 | Modo TV | tv-busca-atras | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/tv-busca-atras.json |
+| T-193 | Modo TV | Modo TV: quadro atualiza quando a Expedição muda | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/tv-expedicao-muda.json |
+| T-194 | Modo TV | tv-foco-atras | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/tv-foco-atras.json |
+| T-195 | Modo TV | Modo TV: mês cheio em 1920x1080 | falhou | válido | C1-R05 | .tribunal/cenarios/C1-R05/tv-mes-cheio-1080.json |
+| T-196 | Modo TV | Modo TV: mês cheio em 1536x864 | falhou | válido | C1-R05 | .tribunal/cenarios/C1-R05/tv-mes-cheio-864.json |
+| T-197 | Modo TV | Modo TV: sem lançamento | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/tv-sem-lancamento.json |
+| T-198 | Modo TV | Modo TV: setas, espaço e troca sozinha | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/tv-teclas.json |
+| T-199 | Modo TV | diabo-tv-ctrlz | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/diabo-tv-ctrlz.json |
+| T-200 | Modo TV | diabo-tv-voltar-apaga | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/diabo-tv-voltar-apaga.json |
+| T-201 | Modo TV | diabo-tv-voltar-delete | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/diabo-tv-voltar-delete.json |
+| T-202 | Expedição | diabo-esc-pntxt | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/diabo-esc-pntxt.json |
+| T-203 | Painel da expedição | diabo-mapa-ilha | passou | válido com ressalva | C1-R05 | .tribunal/cenarios/C1-R05/diabo-mapa-ilha.json |
+| T-204 | Painel da expedição | diabo-mapa-foco-alerta | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/diabo-mapa-foco-alerta.json |
+| T-205 | Modo TV | diabo-tv-janela-sair | invalido | refazer | C1-R05 | .tribunal/cenarios/C1-R05/diabo-tv-janela-sair.json |
+| T-206 | Expedição | diabo-delete-outra-tela | invalido | refazer | C1-R05 | .tribunal/cenarios/C1-R05/diabo-delete-outra-tela.json |
+| T-207 | Expedição | juiz-botao-depois-delete | falhou | válido | C1-R05 | .tribunal/cenarios/C1-R05/juiz-botao-depois-delete.json |
+| T-208 | Expedição | juiz-botao-depois-enter | falhou | válido | C1-R05 | .tribunal/cenarios/C1-R05/juiz-botao-depois-enter.json |
+| T-209 | Expedição | auditor-painel-grupo-misto | falhou | válido | C1-R05 | .tribunal/cenarios/C1-R05/auditor-painel-grupo-misto.json |
+| T-210 | Expedição | auditor-puxar-outro-dia | falhou | válido | C1-R05 | .tribunal/cenarios/C1-R05/auditor-puxar-outro-dia.json |
+| T-211 | Expedição | auditor-importar-memoria-soma | falhou | válido com ressalva | C1-R05 | .tribunal/cenarios/C1-R05/auditor-importar-memoria-soma.json |
+| T-212 | Expedição | auditor-conf-peso-sem-pesos | falhou | válido | C1-R05 | .tribunal/cenarios/C1-R05/auditor-conf-peso-sem-pesos.json |
+| T-213 | Expedição | auditor-planilha-mes-aberto | falhou | válido | C1-R05 | .tribunal/cenarios/C1-R05/auditor-planilha-mes-aberto.json |
+| T-214 | Modo TV | diabo-tv-janela | passou | válido | C1-R05 | .tribunal/cenarios/C1-R05/diabo-tv-janela.json |
+| T-215 | Expedição | auditor-equipe-tirar-nome | falhou | válido com ressalva | C1-R05 | .tribunal/cenarios/C1-R05/auditor-equipe-tirar-nome.json |
 
 ## Teclado por tela (nota 0 a 5)
 
@@ -405,6 +484,8 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 |---|---|---|---|
 | Pedidos de atacado | 1 | F-083 | C1-R02 |
 | Empilhador | 1 | T-094 | C1-R02 |
+| Expedição | 3 | Grade, painel e botões funcionam; falta Ctrl+Z desfazer o lançamento (F-160) e a célula receber foco de verdade | C1-R05 |
+| Painel da expedição | 3 | Filtros, exportações, justificar e mapa de calor pelo teclado; são 31 Tab até o primeiro controle | C1-R05 |
 | Folhas e PDFs | 4 | 31 Tabs até Folha sem a busca | C1-R04 |
 | App inteiro (menu, barra de cima, busca, login, tema) | 2 | v0.29.8: 'Pular para a tela' no 1º Tab, a busca leva à tela e devolve o cursor, janelas seguram o Tab e devolvem o cursor, Importar PDFs no Tab, menu só ícones abre com o teclado. Para o 3: escolher a tela no menu deixa o cursor no link (~30 Tabs até o 1º item da tela) e botões escondidos aparecem no Tab (F-016). Para o 4: Esc desfaz o campo (F-005). Para o 5: Copiar cód. pelo teclado (F-024) e lista de atalhos (Ctrl+/). | C1-R01 |
 | Memória de cálculo | 3 | 31 Tabs até o 1º botão; marca de cursor ao chegar pela busca | C1-R03 |
@@ -413,6 +494,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | Pesagem | 3 | Falta Esc no campo (F-005) e voltar de loja sem dezenas de Shift+Tab | C1-R03 |
 | Separação das lojas | 1 | F-086 | C1-R02 |
 | Triagem | 1 | v0.29.8: cursor fica no lugar depois do Enter (F-029), Enter repetido não desclassifica (F-034), Novo dia começa no Cancelar (F-028), Importar PDFs no Tab (F-015), data só vale com Enter (F-032), 1 Tab do 'Pular para a tela' até o Turno. Fica em 1 por causa do F-016: 'Usar pedido de exemplo' (escondido desde a v0.25.0) está no caminho do Tab e Enter duas vezes troca o dia pelo exemplo (T-040). Para o 2: esconder de verdade (F-016). Para o 3: abrir o cartão pelo teclado (F-035), setas entre cartões (F-048) e marca de foco no botão do calendário da data. | C1-R01 |
+| Modo TV | 4 | Entra, sai e não deixa nada agir atrás; mês cheio corta lojas (F-155) | C1-R05 |
 
 ## Rodadas
 
@@ -422,6 +504,8 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | C1-R02 | tribunal | Pedidos de atacado + Empilhador + Separação das lojas | 23 (23 / 0) | F-056, F-057, F-058, F-059, F-060, F-061, F-062, F-063, F-064, F-065, F-066, F-067, F-068, F-069, F-070, F-071, F-072, F-073, F-074, F-075, F-076, F-077, F-078, F-079, F-080, F-081, F-082, F-083, F-084, F-085, F-086, F-087, F-088, F-089, F-090, F-091, F-092, F-093, F-094, F-095 | 20/12/2026, 01:23 | [C1-R02](rodadas/C1-R02.md) |
 | C1-R03 | tribunal | Pesagem + Memória de cálculo | 55 (0 / 0) | F-096, F-097, F-100, F-101, F-108, F-114, F-116, F-120, F-121, F-123, F-124, F-098, F-099, F-102, F-103, F-104, F-105, F-106, F-107, F-109, F-110, F-111, F-112, F-113, F-115, F-117, F-118, F-119, F-122, F-125, F-126, F-127, F-128, F-129 | 24/12/2026, 18:04 | [C1-R03](rodadas/C1-R03.md) |
 | C1-R04 | tribunal | Pallets 3D + Folhas e PDFs | 17 (0 / 0) | F-130, F-132, F-136, F-140, F-141, F-142, F-153, F-154, F-131, F-133, F-134, F-135, F-137, F-138, F-139, F-143, F-144, F-145, F-146, F-147, F-148, F-149, F-150, F-151, F-152 | 24/12/2026, 18:51 | [C1-R04](rodadas/C1-R04.md) |
+| C1-R05 | tribunal | Expedição (grade) + Painel da expedição + Modo TV | - | F-155, F-156, F-157, F-158, F-159, F-160, F-161, F-162, F-163, F-164, F-165, F-166, F-167, F-168, F-169, F-170, F-171, F-172, F-173, F-174, F-175, F-176, F-177, F-178, F-179, F-180, F-181, S-002, F-182 | 24/12/2026, 19:49 | [C1-R05](rodadas/C1-R05.md) |
+| C1-R06 | tribunal | Divergências + Controle de pedidos | - |  | aberta | - |
 
 ## Plano do ciclo 1
 
@@ -429,8 +513,8 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 - ✅ R02: Pedidos de atacado + Empilhador + Separação das lojas
 - ✅ R03: Pesagem + Memória de cálculo
 - ✅ R04: Pallets 3D + Folhas e PDFs
-- ⬜ R05: Expedição (grade) + Painel da expedição + Modo TV
-- ⬜ R06: Divergências + Controle de pedidos
+- ✅ R05: Expedição (grade) + Painel da expedição + Modo TV
+- ⏳ R06: Divergências + Controle de pedidos
 - ⬜ R07: Contagem de paletes + Inventário + Rendimento carne
 - ⬜ R08: Cadastros + Médias + Sistema de pontuação + Colaboradores + Relatórios
 - ⬜ R09: Segurança e login + Histórico de dias + Backup + Novo dia
