@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-20T06:00:46.145Z",
+ "atualizado": "2026-12-24T19:30:14.229Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.8",
@@ -837,11 +837,11 @@
    "tela": "geral",
    "titulo": "Painel do dia, Amarração por fornecedor: o número digitado e ainda não confirmado (cursor no campo) se perde com F5; o que já saiu do campo fica",
    "severidade": "media",
-   "status": "aberto",
+   "status": "decidido",
    "origem": "testador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T09:49:54.149Z",
-   "atualizado": "2026-12-19T16:24:15.796Z",
+   "atualizado": "2026-12-24T19:30:14.172Z",
    "historico": [
     {
      "quando": "2026-12-18T09:49:54.149Z",
@@ -914,6 +914,15 @@
      "status": "aberto",
      "por": "juiz",
      "nota": "Juiz (C1-R02, Separação): reproduzido de novo (separacao-f5-no-meio.json rodado com --relogio 2026-12-18T22:30:00, rastro 20261219-161637, passos 29-35): '210' ainda no campo da Qtde separada da NF e F5 com 1 s de espera; depois do F5 o gravado é só {684563: 50}. Nada muda: gravidade média e tela geral, a mesma causa."
+    },
+    {
+     "quando": "2026-12-24T19:30:14.172Z",
+     "de": "aberto",
+     "status": "decidido",
+     "por": "claude",
+     "rodada": null,
+     "decisao": "D-007",
+     "nota": "o dono pediu para não corrigir"
     }
    ],
    "detalhe": "Cenário do turno: Patinho (2 linhas) e Apresuntado gravados com Tab, 10 no Cx/camada do Bacon com Tab, depois 9 na Camadas do Bacon e F5 sem sair do campo. Depois do F5 tudo o que saiu do campo continua (banco e contador '3 de 45 preenchidas'), mas o 9 sumiu (Camadas do Bacon vazia). O app grava só no 'change' (ao sair do campo); nada grava o campo com o cursor quando a página recarrega.",
@@ -928,11 +937,11 @@
    "tela": "geral",
    "titulo": "F5 (ou fechar o app) logo depois de sair do campo apaga o último número sem aviso: na Pesagem, 298 kg confirmado com Tab sumiu no F5 seguinte",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "decidido",
    "origem": "testador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T09:52:20.690Z",
-   "atualizado": "2026-12-19T16:24:15.749Z",
+   "atualizado": "2026-12-24T19:30:14.228Z",
    "historico": [
     {
      "quando": "2026-12-18T09:52:20.690Z",
@@ -997,6 +1006,15 @@
      "status": "aberto",
      "por": "juiz",
      "nota": "Juiz (C1-R02, Separação): reproduzido de novo (separacao-f5-no-meio.json rodado com --relogio 2026-12-18T22:30:00, rastro 20261219-161637, passos 40-43; 2 de 2 execuções, contando a do Testador): Enter no JORGE (botão da equipe) e F5 sem pausa, e S.colab volta a 'KELVIN'. ALCANCE: vale para qualquer mudança, de campo ou de botão, como o Diabo já tinha mostrado (core.js:81: a gravação espera 0,25 s depois da última mudança, venha de onde vier). Gravidade alta mantida: a mesma janela de uns 0,25 s, rara no turno, e a falta aparece ao reabrir (a equipe sem o nome). O título fala em sair do campo; quem consertar deve testar também um botão (este passo 43 serve)."
+    },
+    {
+     "quando": "2026-12-24T19:30:14.228Z",
+     "de": "aberto",
+     "status": "decidido",
+     "por": "claude",
+     "rodada": null,
+     "decisao": "D-007",
+     "nota": "o dono pediu para não corrigir"
     }
    ],
    "detalhe": "Pesagem com o pedido de exemplo: digita 298 no Peso bruto do 2º lote e aperta Tab; o 298 já está no estado (passo 14 ✅). F5 logo em seguida: o app abre de novo e o lote 2 está sem peso (passo 15 ❌; só ficou o 312,5 do 1º lote, passo 19). O app grava com 0,25 s de atraso (salvar() em core.js:66); ao recarregar ou fechar, o pagehide chama salvarJa() (core.js:83), mas a gravação no IndexedDB não termina antes de a página sair. Medição à parte (cenário de experimento fora da pasta de cenários; rastro .tribunal/evidencias/20261218-094916-experimento-janela-de-tempo-do-f5-depois-do-tab/rastro.md): com 150 ms ou 400 ms entre o Tab e o F5 o peso ficou; sem espera, sumiu (passo 14). Diferente do F-013 (lá o número ainda estava dentro do campo; aqui já tinha saído do campo e estava no estado). Por que crítica: o peso some sem nenhum aviso (régua: perde dado sem avisar). A chance é pequena (F5 ou fechar até uns 0,25 s depois de sair do campo); o Juiz pode baixar para alta.",
@@ -1072,11 +1090,11 @@
    "tela": "geral",
    "titulo": "Botões que o app esconde continuam na tela: 'Usar pedido de exemplo' (tirado na v0.25.0) segue na Triagem logo depois do Responsável, e 'Atalho do app' não some no app instalado",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T09:52:36.221Z",
-   "atualizado": "2026-12-18T21:32:54.975Z",
+   "atualizado": "2026-12-24T19:30:12.666Z",
    "historico": [
     {
      "quando": "2026-12-18T09:52:36.221Z",
@@ -1115,6 +1133,14 @@
      "status": "aberto",
      "por": "claude",
      "nota": "Pelo teclado é perigoso (v0.29.8, cenário .tribunal/cenarios/C1-R01/claude-triagem-exemplo-escondido-no-tab.json): na Triagem o 'Usar pedido de exemplo' é a parada logo depois de 'Importar PDFs'; Enter nele abre 'Trocar pelo pedido de exemplo?' com o cursor em 'Usar o exemplo', e o 2º Enter trocou o dia de 50 linhas pelo exemplo de 157 (guardarTurno guarda uma cópia no Histórico de dias, turnos.js:41). Por isso a nota de teclado da Triagem fica em 1 até o F-016 ser resolvido."
+    },
+    {
+     "quando": "2026-12-24T19:30:12.666Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "detalhe": "O estilo .bt (app.css:40, display:inline-flex) passa por cima do atributo hidden. #exemplo tem hidden no index.html:73 (decisão v0.25.0: '(4) tirado o botão Usar pedido de exemplo'), mas aparece e recebe foco: no Tab da Triagem vem logo depois de 'Responsável' (abertura, passo 10 ❌, foto 10-botao-pedido-de-exemplo; reconhecimento, mapa #triagem, parada 35). Enter nele com o dia já importado abre 'Trocar pelo pedido de exemplo?' com o foco em 'Usar o exemplo' (triagem.js:219): um 2º Enter troca o pedido do dia pelo exemplo (o app guarda uma cópia do turno no Histórico de dias). #instApp: tv.js:118 mostrarBotaoApp() põe hidden quando o NOX P2 está aberto como app; com hidden o botão continua na barra (barra de cima, passos 33-34 ❌, foto 34). #drvPede e #bkPede não têm o problema porque têm regra [hidden] própria (app.css:29). Por que alta: um botão que troca o pedido do dia ficou no caminho do Tab e do Enter, contra a decisão do dono; a janela de confirmação segura, mas recuperar custa tempo no turno.",
@@ -2140,11 +2166,11 @@
    "tela": "triagem",
    "titulo": "Novo dia, voltar o turno pelo Histórico de dias e fazer o Novo dia de novo conta a pesagem do mesmo dia duas vezes na média de caixa (kg médio do fornecedor muda sem aviso)",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R01",
    "criado": "2026-12-18T15:18:43.850Z",
-   "atualizado": "2026-12-19T09:56:19.357Z",
+   "atualizado": "2026-12-24T19:30:13.922Z",
    "historico": [
     {
      "quando": "2026-12-18T15:18:43.850Z",
@@ -2171,6 +2197,14 @@
      "status": "aberto",
      "por": "juiz",
      "nota": "Correção da nota anterior do Juiz (C1-R02): sem relógio fixo, o turno do preparo já começava em 19/12 (a tela mostrava 'Turno de 19/12/2026' no rastro 20261219-093457), porque o dia virou no fuso do robô. Por isso o cenário, que procura '18/12/2026' em M.hm, falhou nos passos 10 e 32. Não é verdade que o app grava em M.hm a data do relógio: M.hm usa a data do turno (core.js:458 e 467); só M.medias e o Banco de tara usam a data do relógio (real = hojeBR()). Com --relogio 2026-12-18T22:30:00 (rastro 20261219-095333, 'Turno de 18/12/2026') o cenário passa no 10 e falha no 31 e no 32, que é o F-038. O pedido continua: pôr \"relogio\": \"2026-12-18T22:30:00\" no topo do arquivo."
+    },
+    {
+     "quando": "2026-12-24T19:30:13.922Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "ref": [
@@ -2257,11 +2291,11 @@
    "tela": "geral",
    "titulo": "Triagem: 'Caixas que desceram' digitado como a tela escreve (1.130) vira 1 caixa — o ponto de milhar é lido como vírgula",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R01",
    "criado": "2026-12-18T15:19:10.680Z",
-   "atualizado": "2026-12-19T16:24:03.855Z",
+   "atualizado": "2026-12-24T19:30:12.598Z",
    "historico": [
     {
      "quando": "2026-12-18T15:19:10.680Z",
@@ -2322,6 +2356,14 @@
      "status": "aberto",
      "por": "juiz",
      "nota": "Juiz (C1-R02, Separação), acerto da nota anterior: a troca de tela para geral foi feita pelo Juiz do atacado (16:20, que reproduziu o '1.068' das Caixas e deixou a gravidade para a evidência da Separação); a minha mudança foi só a gravidade, média para alta, pela folha com NF que sai com '1,6' no lugar de 1.600 sem aviso nenhum."
+    },
+    {
+     "quando": "2026-12-24T19:30:12.598Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "ref": [
@@ -2465,11 +2507,11 @@
    "tela": "triagem",
    "titulo": "Triagem: escolher no Turno um dia que já foi fechado (ex.: ontem, por engano no calendário) junta o turno aberto com esse dia e apaga a memória de cálculo dele sem perguntar; o conserto do F-032 não cobre a data inteira, então pedir confirmação",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "inovador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T15:19:46.013Z",
-   "atualizado": "2026-12-19T09:54:25.350Z",
+   "atualizado": "2026-12-24T19:30:13.858Z",
    "historico": [
     {
      "quando": "2026-12-18T15:19:46.013Z",
@@ -2494,6 +2536,14 @@
       ]
      },
      "nota": "Reproduzido na v0.29.8 (rascunhos do Juiz, fora do git, com relógio fingido 2026-12-18T23:30:00; dia 17/12 fechado com a loja 5 com Separador e kg e a memória de 17/12 guardada, como no T-038). (1) Teclado: 12172026 + Enter no Turno: nenhuma pergunta; o turno vira 17/12 e, segundos depois, o dia 17/12 da Expedição perde a loja 5, fica com 11 lojas do turno aberto e a memória de cálculo de 17/12 é apagada (rastro 20261219-093747, passos 5 a 8). (2) Calendário (simulado por js: valor e change, sem tecla): o mesmo estrago (20261219-093757). (3) Um Ctrl+Z logo em seguida desfaz tudo. (4) Voltar a data para 18/12 com Enter não desfaz: 17/12 continua sem a loja 5, com 11 lojas e sem memória (20261219-093852). Reclassificado: tipo falha (grava dado errado num dia fechado e apaga a memória dele, sem aviso) e gravidade crítica (régua: troca ou apaga dado sem avisar; o caminho natural de correção não desfaz). Não há decisão do dono mantendo isso: a v0.29.8 deixou em aberto pedir confirmação."
+    },
+    {
+     "quando": "2026-12-24T19:30:13.858Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "ref": [
@@ -2512,11 +2562,11 @@
    "tela": "painel",
    "titulo": "Painel do dia, Resumo por grupo: a coluna Kg do Peso soma pacotes como se fossem kg quando o produto vem em pacote",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R01",
    "criado": "2026-12-18T20:59:06.557Z",
-   "atualizado": "2026-12-19T02:32:39.217Z",
+   "atualizado": "2026-12-24T19:30:13.737Z",
    "historico": [
     {
      "quando": "2026-12-18T20:59:06.557Z",
@@ -2537,6 +2587,14 @@
       ]
      },
      "nota": "Reproduzido na v0.29.8 (auditor-painel-resumo-kg-pacote.json: passo 7 falhou). Com a LING TOSCANA em pacote de 2 kg (a própria Triagem calcula '2.000 pct de 2 kg = 4.000 kg'), a linha Peso do Resumo por grupo fica 'Peso 4 · 499 · 10 · 7.960'; o certo é 1.010 + 4.000 + 4.000 + 950 = 9.960 kg (as caixas e os pallets da mesma linha estão certos). Código: core.js:403-404 soma i.total (pacotes) como se fosse kg; o PDF 'Resumo do dia' faz a conta certa (folhas.js:61: pos(i.kg) ? i.total × i.kg : i.total), então o Painel diverge da folha. GRAVIDADE: baixa → média, coerente com o F-010 (número errado mostrado no Painel, média na R01): não é texto, são 2.000 kg (20% do peso do dia) a menos na tela."
+    },
+    {
+     "quando": "2026-12-24T19:30:13.737Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "detalhe": "A linha Peso soma i.total (core.js:403-404), que é o pedido na unidade do produto: kg, ou pacotes quando 'Kg por pacote' está preenchido na Triagem (unid = 'pct', core.js:286). Com a LING TOSCANA FRIMESA em pacote de 2 kg (2.000 pct = 4.000 kg, como a própria Triagem calcula), as caixas do Peso vão de 399 para 499 (certo), mas o Kg fica em 7.960; o certo é 1.010 + 4.000 + 4.000 + 950 = 9.960. Os testes não pegaram: ninguém conferiu o Resumo por grupo (o Testador só leu os números).",
@@ -2950,11 +3008,11 @@
    "tela": "empilhador",
    "titulo": "Empilhador: nome que não é da equipe em 'Quem desceu' (WELINGTON com um L, 'wel cle' sem vírgula, pessoa de fora) é gravado sem aviso e os pallets desse produto não contam ponto para ninguém",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R02",
    "criado": "2026-12-19T02:28:54.974Z",
-   "atualizado": "2026-12-19T16:19:32.619Z",
+   "atualizado": "2026-12-24T19:30:13.314Z",
    "historico": [
     {
      "quando": "2026-12-19T02:28:54.974Z",
@@ -2975,6 +3033,14 @@
       ]
      },
      "nota": "Juiz (C1-R02): reproduzido na v0.29.8 (empilhador-nomes-errados.json passos 9, 13 e 17: WELINGTON, 'WEL CLE' e JOAO gravados sem aviso nem marca; passos 46-48: 2,01 + 2,57 + 22,6 pallets sem dono). Código: pontos.js:212 (normNomes devolve o texto quando não acha ninguém) e pontos.js:226 (grava sem conferir). TIPO AJUSTADO de falha para melhoria: a v0.23.0 decidiu mostrar 'quem desceu' fora da equipe no quadro 'Pallets que não contaram para ninguém' do Painel da expedição e do PDF, e isso funciona (passo 53); nenhuma decisão pede o aviso no Empilhador na hora. Avisar na hora, como a Expedição faz com 'FORA DA EQUIPE', é acréscimo. Média mantida: falta aviso e os pallets ficam sem dono até alguém abrir o Painel da expedição."
+    },
+    {
+     "quando": "2026-12-24T19:30:13.314Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "ref": [],
@@ -2990,11 +3056,11 @@
    "tela": "empilhador",
    "titulo": "Empilhador: o campo 'Quem desceu' corta o nome — 'MATHEUS LIM', 'ADRIANO, WEI', 'WELLINGTON,' — e não dá para conferir quem foi anotado sem entrar em cada campo",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R02",
    "criado": "2026-12-19T02:29:03.963Z",
-   "atualizado": "2026-12-19T16:19:32.671Z",
+   "atualizado": "2026-12-24T19:30:13.673Z",
    "historico": [
     {
      "quando": "2026-12-19T02:29:03.963Z",
@@ -3015,6 +3081,14 @@
      "por": "juiz",
      "rodada": "C1-R02",
      "nota": "Juiz (C1-R02): reproduzido (empilhador-nomes-errados.json passos 36-37 e 42-43: 'ADRIANO, WELLINGTON' 175 px, 'WELLINGTON, CLEVERTON' 195 px e MATHEUS LIMA 121 px num campo de 110 px; a foto 34 mostra 'ADRIANO, WEI' e 'WELLINGTON,'). Campo com width:128px em pontos.js:202. Contraria a v0.9.8 ('nada cortado na tela'). Média mantida: esconde quem foi anotado (e isso dá ponto); dá para contornar entrando no campo."
+    },
+    {
+     "quando": "2026-12-24T19:30:13.673Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "ref": [],
@@ -3078,11 +3152,11 @@
    "tela": "empilhador",
    "titulo": "Empilhador, ressuprimento: pallets digitados com letra ('5p') apagam os 5 pallets já gravados sem aviso — a linha fica sem número e os pallets voltam para quem começou",
    "severidade": "media",
-   "status": "aberto",
+   "status": "decidido",
    "origem": "testador",
    "rodada": "C1-R02",
    "criado": "2026-12-19T02:29:24.105Z",
-   "atualizado": "2026-12-19T16:19:32.721Z",
+   "atualizado": "2026-12-24T19:30:14.113Z",
    "historico": [
     {
      "quando": "2026-12-19T02:29:24.105Z",
@@ -3097,6 +3171,15 @@
      "por": "juiz",
      "rodada": "C1-R02",
      "nota": "Juiz (C1-R02): reproduzido (empilhador-ressuprimento.json passos 33-37: '5p' deixa S.desceuMais = [{n: 'WELLINGTON', p: ''}], nenhum aviso novo, a divisão some da tela e os pontos voltam para CLEVERTON 22,6). Código: pontos.js:223 (numV devolve '' e o '' passa como campo apagado). O CERTO: texto que não vira número é recusado com o mesmo aviso do 0 e o número gravado continua. Média mantida, como o F-008 (mesma raiz, outro campo)."
+    },
+    {
+     "quando": "2026-12-24T19:30:14.113Z",
+     "de": "aberto",
+     "status": "decidido",
+     "por": "claude",
+     "rodada": null,
+     "decisao": "D-007",
+     "nota": "o dono pediu para não corrigir"
     }
    ],
    "ref": [
@@ -3162,11 +3245,11 @@
    "tela": "atacado",
    "titulo": "Pedidos de atacado: Cód. interno igual ao de um produto da pré-transferência de hoje junta os dois e muda o Un/cx do outro para 1, sem aviso — o HAMB BOVINO da Loja 12 vai de 5 para 67 caixas, e corrigir o código não desfaz (fica 60)",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R02",
    "criado": "2026-12-19T02:35:30.397Z",
-   "atualizado": "2026-12-19T16:19:55.765Z",
+   "atualizado": "2026-12-24T19:30:13.805Z",
    "historico": [
     {
      "quando": "2026-12-19T02:35:30.397Z",
@@ -3181,6 +3264,14 @@
      "por": "juiz",
      "rodada": "C1-R02",
      "nota": "Juiz (C1-R02): reproduzido na v0.29.8 (atacado-cod-interno.json passos 22-26, 31-32 e 37-45, relógio 18/12): 678736 no Cód. interno do ÓLEO entra sem aviso nem janela; o HAMB BOVINO passa de Un/cx 12, 'un' e 5 cx na Loja 12 para Un/cx 1, 'cx' e 67 cx (Loja 1 com 70) na Separação, e o ÓLEO some da Loja 12; a tela do atacado continua 'Leitura confere… Vai separar: 30 cx' e só o menu do Empilhador cai de 0/16 para 0/15 (foto 23). Corrigido o código para 678763, o HAMB fica com Un/cx 1 e 60 cx na Loja 12. Rascunho do Juiz (fora da pasta de cenários; rastro .tribunal/evidencias/20261219-161700-juiz-rascunho-f-061-depois-de-corrigir-o-cod-inter/rastro.md): depois da correção S.dec['678763'] === S.dec['678736'] (o mesmo objeto), porque atacado.js:102 copia a referência da decisão do código antigo. Causa: atacAplicar (atacado.js:48) põe uncx = 1 e atac = 1 na decisão que já existia do HAMB, e montarItens (core.js:184-190) soma as unidades da pré com as caixas do atacado no mesmo código. Pelo código, o mesmo caminho vale quando o produto do atacado é de verdade o mesmo de uma pré-transferência do dia e se digita o código certo. Crítica mantida: grava caixa errada na Separação e na folha, sem aviso, e corrigir o próprio engano não desfaz. Para o dono decidir: produto do atacado igual a um da pré do dia deve juntar (convertendo caixa em unidade) ou ficar separado?"
+    },
+    {
+     "quando": "2026-12-24T19:30:13.805Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "ref": [],
@@ -3196,11 +3287,11 @@
    "tela": "atacado",
    "titulo": "Pedidos de atacado: o campo Caixas aceita '12 cx', '1o' (letra o) e '-3' sem aviso e grava 0 — a loja sai da Separação e da folha; '7,5' vira 7, também calado",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R02",
    "criado": "2026-12-19T02:35:42.920Z",
-   "atualizado": "2026-12-19T16:19:55.808Z",
+   "atualizado": "2026-12-24T19:30:12.938Z",
    "historico": [
     {
      "quando": "2026-12-19T02:35:42.920Z",
@@ -3221,6 +3312,14 @@
      "por": "juiz",
      "rodada": "C1-R02",
      "nota": "Juiz (C1-R02): reproduzido (atacado-erros-caixas.json: o passo 24 mostra cx {1:0, 2:0, 3:0, 6:7, 12:1, 20:3}, S.recs do ACHOCOLATADO só 6:7 12:1 20:3 e avisos []). Código: atacado.js:100 (numV; texto que não é número e negativo viram 0, decimal vira Math.floor). O CERTO: recusar o que não é número inteiro ≥ 0, com aviso ('Caixas: só número inteiro.', como a Pesagem em operacao.js:355 e a Contagem em contagem.js:73), e manter o número que estava; para tirar a loja existe a caixinha Separar. Alta mantida: a loja sai da Separação e da folha sem aviso; o 0 aparece no campo e a linha fica bege, então quem é atento vê."
+    },
+    {
+     "quando": "2026-12-24T19:30:12.938Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "ref": [
@@ -3239,11 +3338,11 @@
    "tela": "atacado",
    "titulo": "Pedidos de atacado: 'Adicionar loja' aceita meia caixa (2,5) sem aviso — a tela fica com '2.5' (com ponto) e 'Vai separar: 25,5 cx', e a Separação manda 3 caixas",
    "severidade": "media",
-   "status": "aberto",
+   "status": "decidido",
    "origem": "testador",
    "rodada": "C1-R02",
    "criado": "2026-12-19T02:36:09.004Z",
-   "atualizado": "2026-12-19T16:19:55.863Z",
+   "atualizado": "2026-12-24T19:30:14.052Z",
    "historico": [
     {
      "quando": "2026-12-19T02:36:09.004Z",
@@ -3258,6 +3357,15 @@
      "por": "juiz",
      "rodada": "C1-R02",
      "nota": "Juiz (C1-R02): reproduzido (atacado-adicionar-loja.json passos 16-19: cx['7'] = 2.5, campo '2.5' com ponto, 'Vai separar: 25,5 cx', Separação 3). Código: atacado.js:92-93 (numV sem conferir inteiro). Média mantida. O mesmo validador do F-062 resolve os dois."
+    },
+    {
+     "quando": "2026-12-24T19:30:14.052Z",
+     "de": "aberto",
+     "status": "decidido",
+     "por": "claude",
+     "rodada": null,
+     "decisao": "D-007",
+     "nota": "o dono pediu para não corrigir"
     }
    ],
    "ref": [
@@ -3323,11 +3431,11 @@
    "tela": "atacado",
    "titulo": "Pedidos de atacado: 'Adicionar loja' aceita loja que não está na lista de lojas (122, dedo escorregou no 12) sem avisar nem perguntar — as caixas vão para uma loja que não existe",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R02",
    "criado": "2026-12-19T02:36:09.113Z",
-   "atualizado": "2026-12-19T16:19:55.913Z",
+   "atualizado": "2026-12-24T19:30:13.203Z",
    "historico": [
     {
      "quando": "2026-12-19T02:36:09.113Z",
@@ -3342,6 +3450,14 @@
      "por": "juiz",
      "rodada": "C1-R02",
      "nota": "Juiz (C1-R02): reproduzido (atacado-adicionar-loja.json passos 20-28: Loja 122 entra em S.atac e S.recs com 3 cx, sem aviso nem janela; 122 não está em expM().lojas). A v0.15.0 deixa entrar sozinha a loja fora da lista quando vem do PDF; para número digitado à mão não há decisão, então é melhoria (tipo mantido). Média mantida: falta aviso e as caixas iriam para a Loja 122 no lugar da 12."
+    },
+    {
+     "quando": "2026-12-24T19:30:13.203Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "ref": [],
@@ -3446,11 +3562,11 @@
    "tela": "atacado",
    "titulo": "Pedidos de atacado: importar de novo o mesmo PDF desfaz as correções (caixas, lojas desmarcadas, Cód. interno) e a tela do atacado só avisa 'Há avisos.' — o 'foi substituído' fica escondido na Triagem",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R02",
    "criado": "2026-12-19T09:33:38.061Z",
-   "atualizado": "2026-12-19T16:19:55.953Z",
+   "atualizado": "2026-12-24T19:30:13.137Z",
    "historico": [
     {
      "quando": "2026-12-19T09:33:38.061Z",
@@ -3465,6 +3581,14 @@
      "por": "juiz",
      "rodada": "C1-R02",
      "nota": "Juiz (C1-R02): reproduzido (atacado-importar-pdf.json passos 17-28: a Loja 7 corrigida para 10 volta a 12; o único aviso é '1 pedido(s) de atacado lido(s)… Há avisos.'; o #msg com 'pedido 4519001 já estava no dia — foi substituído' existe mas não aparece nesta tela, passo 26). Código: atacado.js:41 refaz cx, fora e cod a partir do PDF; triagem.js:295-301 põe o motivo só no #msg da Triagem. Substituir é decisão (v0.5: 'Pedido de atacado reimportado substitui só aquele pedido'); o problema é o aviso: as correções somem e a tela não diz o que houve. Pelo código, pela Triagem (que também reconhece o PDF de atacado) o #msg aparece, mas também não diz que as correções voltaram ao PDF. Alta mantida (na dúvida entre média, falta aviso, e alta, fico com a maior: quem é atento vê o 'Há avisos.' vermelho, mas não sabe o que aconteceu)."
+    },
+    {
+     "quando": "2026-12-24T19:30:13.137Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "ref": [],
@@ -3480,11 +3604,11 @@
    "tela": "atacado",
    "titulo": "Pedidos de atacado: o campo Cód. interno é estreito e corta o código de 13 dígitos ('78900000000…') — para conferir o código é preciso entrar no campo e andar com as setas",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R02",
    "criado": "2026-12-19T09:33:38.110Z",
-   "atualizado": "2026-12-19T16:20:06.171Z",
+   "atualizado": "2026-12-24T19:30:12.778Z",
    "historico": [
     {
      "quando": "2026-12-19T09:33:38.110Z",
@@ -3499,6 +3623,14 @@
      "por": "juiz",
      "rodada": "C1-R02",
      "nota": "Juiz (C1-R02): reproduzido (atacado-cod-interno.json passos 7-8: 105 px de texto em 90 px visíveis; foto 07). Baixa mantida: o PLU de 13 dígitos aparece cortado; o código interno de 6 ou 7 dígitos, que é o que se digita no lugar, cabe."
+    },
+    {
+     "quando": "2026-12-24T19:30:12.778Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "ref": [],
@@ -3565,11 +3697,11 @@
    "tela": "separacao",
    "titulo": "Separação, NF com problema (SEFAZ): produto que está na pré e também entrou como item fora da pré na mesma loja divide uma Qtde separada só — as duas linhas mostram o mesmo número e a Folha de separação com NF imprime a quantidade duas vezes",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R02",
    "criado": "2026-12-19T09:42:41.083Z",
-   "atualizado": "2026-12-19T16:23:02.237Z",
+   "atualizado": "2026-12-24T19:30:13.548Z",
    "historico": [
     {
      "quando": "2026-12-19T09:42:41.083Z",
@@ -3584,6 +3716,14 @@
      "por": "juiz",
      "rodada": "C1-R02",
      "nota": "Reproduzido pelo Juiz na v0.29.8: erros-comuns passos 90-92 (rastro 20261219-161436, iguais aos do Testador) e o caminho que o Testador só viu no código, com rascunho do Juiz fora da pasta de cenários (rastro 20261219-161726; Loja 3, IOG POLPA 1222732 na pré e também como item fora da pré com 2 cx = 32 un, NF 4587123). (A) 1600 digitado só na linha da pré: a tela mostra '1600' na pré e a linha fora da pré VAZIA, mas a folha com NF imprime 1.600 nas duas linhas. (B) 32 digitado na linha fora da pré: a tela continua mostrando '1600' na pré, o gravado vira {1222732: 32} e a folha imprime 32 nas duas. (C) Só depois de a tela redesenhar a pré passa a mostrar 32. Causa confirmada: a quantidade da NF é guardada só pelo código (operacao.js:112 e 268; folhas.js:8) e o change não redesenha (mudou(), core.js:152), então a tela continua mostrando o que se digitou. CRÍTICA MANTIDA: grava e imprime quantidade errada na folha que vai com a NF, sem aviso e sem sinal na tela (a tela mostra exatamente o que foi digitado), e não há como dar uma quantidade a cada linha. O número errado parece normal na folha (32 separadas de 1.600 pedidas), então nem quem lê a folha percebe. Só acontece com NF com problema e o mesmo produto na pré e fora da pré na mesma loja (ex.: a loja pediu a mais), mas, quando acontece, dá errado sempre."
+    },
+    {
+     "quando": "2026-12-24T19:30:13.548Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "ref": [
@@ -3601,11 +3741,11 @@
    "tela": "separacao",
    "titulo": "Separação: letra nas quantidades ('12a' e '16o' na Qtde separada da NF, 'abc' no Frigorífico) é descartada sem aviso, o campo continua mostrando o texto e, se já havia número gravado, ele é apagado",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R02",
    "criado": "2026-12-19T09:42:56.492Z",
-   "atualizado": "2026-12-19T16:23:21.166Z",
+   "atualizado": "2026-12-24T19:30:13.429Z",
    "historico": [
     {
      "quando": "2026-12-19T09:42:56.492Z",
@@ -3620,6 +3760,14 @@
      "por": "juiz",
      "rodada": "C1-R02",
      "nota": "Reproduzido pelo Juiz na v0.29.8 (erros-comuns rodado de novo com --relogio 2026-12-18T22:30:00, rastro 20261219-161436): '12a' + Enter (passos 11-14), 'abc' + Tab no Frigorífico (35-37) e '16o' + Tab por cima do número gravado (97-99), sem aviso; o campo fica com o texto e, no '16o', o número que estava some (gravado: undefined). Causa conferida no código: numV (core.js:14) devolve vazio para texto que não é número, e os tratadores (operacao.js:263-264 e 267-268) entendem vazio como apagar; o change não redesenha, então o texto fica no campo. Média mantida, igual ao F-008 (mesmo jeito no Painel): perde o número sem aviso, mas a folha com NF e a tela depois de redesenhar mostram a falta (célula vazia), e o contorno é digitar de novo. O certo é o que o app já faz com '-5' na mesma tela: aviso 'só número' e o campo volta ao que está gravado, sem apagar."
+    },
+    {
+     "quando": "2026-12-24T19:30:13.429Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "ref": [
@@ -3680,11 +3828,11 @@
    "tela": "separacao",
    "titulo": "Separação: 'Tirar loja' não tira a loja adicionada quando ela tem Frigorífico, Transferência ou observação — o botão some, a loja continua na tela e na Folha de separação ('Frigorífico: 5 caixas') e nada avisa",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R02",
    "criado": "2026-12-19T09:43:17.206Z",
-   "atualizado": "2026-12-19T16:23:21.272Z",
+   "atualizado": "2026-12-24T19:30:13.604Z",
    "historico": [
     {
      "quando": "2026-12-19T09:43:17.206Z",
@@ -3699,6 +3847,14 @@
      "por": "juiz",
      "rodada": "C1-R02",
      "nota": "Reproduzido pelo Juiz na v0.29.8 (itens-a-mao rodado de novo com --relogio 2026-12-18T22:30:00, rastro 20261219-161606, passos 76-79): 'Tirar loja' tira a 10 de S.lojasExtra, mas S.obs['10'] (Frigorífico 5 caixas) fica; a loja continua na tela e na folha, o botão some e não há aviso. Causa no código: operacao.js:280 só mexe em S.lojasExtra; operacao.js:71 mantém na separação toda loja com frigorífico, transferência ou observação; operacao.js:125 só mostra o botão para loja que está em S.lojasExtra. Alta mantida: a loja só é adicionada para marcar frigorífico, transferência ou observação, então o 'Tirar loja' falha em quase todo uso real; a loja continua à vista (alguém atento vê), mas a folha segue pedindo 5 caixas para a loja errada e a tela não diz que é preciso desmarcar o Frigorífico à mão."
+    },
+    {
+     "quando": "2026-12-24T19:30:13.604Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "detalhe": "'+ Adicionar loja' 10 (sem pedido hoje) e Frigorífico Caixa 5: a Loja 10 entra na tela e na folha ('Frigorífico: 5 caixas'). Era engano (era a 11). Enter em 'Tirar loja' (título 'Tirar esta loja da separação de hoje') tira a loja de S.lojasExtra, mas a Loja 10 continua na tela ('Loja 10 · sem itens no pedido de hoje') e na folha com 'Frigorífico: 5 caixas', porque S.obs['10'] continua gravado e operacao.js:71 mantém na separação toda loja com frigorífico, transferência ou observação. O botão 'Tirar loja' some, porque só aparece para loja de S.lojasExtra (operacao.js:125). Nenhum aviso; o cursor vai para o 'NF com problema (SEFAZ)'. Para a loja sair é preciso desmarcar o Frigorífico à mão. Gravidade: alta e não média porque a loja errada continua na folha com caixas de frigorífico para puxar e a tela não diz por quê. Quem olha a lista vê a loja, mas não sabe o que falta fazer.",
@@ -3754,11 +3910,11 @@
    "tela": "separacao",
    "titulo": "Separação: com 'Todas' as lojas na tela não há como pular de uma loja para a seguinte — o Tab passa por todos os botões de cada linha (31 a 69 Tab entre lojas) e anotar quem separou nas 12 lojas do pedido de exemplo levou 840 teclas",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R02",
    "criado": "2026-12-19T09:43:38.162Z",
-   "atualizado": "2026-12-20T03:57:37.420Z",
+   "atualizado": "2026-12-24T19:30:13.987Z",
    "historico": [
     {
      "quando": "2026-12-19T09:43:38.162Z",
@@ -3797,6 +3953,14 @@
      "status": "aberto",
      "por": "inovador",
      "nota": "Inovador (C1-R02), opinião sobre a tecla para pular de loja na Separação com Todas: RECOMENDO PageDown / PageUp (próxima / loja anterior), e Ctrl+Enter para a próxima loja SEM 'quem separou' quando o dono decidir o F-049. Fonte: padrão Feed do W3C, PageDown/PageUp movem para o próximo/anterior bloco (https://www.w3.org/WAI/ARIA/apg/patterns/feed/). Onde o cursor pousa: no 'escolher ▾' de 'Separaram (unidades e atacado)' da loja (ou o do peso, se a loja só tem peso), com o título 'Loja N' rolado para baixo da barra de cima; não no 'NF com problema (SEFAZ)', que é a 1ª parada do bloco e um Enter a mais liga a NF. Fora do alcance: dentro de select (o filtro Loja muda de opção com PageDown) e da observação (textarea). Com uma loja filtrada, PageDown troca o filtro para a próxima loja. Usar a mesma tecla na Pesagem (lojas) e no atacado (produtos) para a equipe aprender uma vez. Ganho estimado: 840 teclas das 12 lojas caem para uns 300 (sobram os nomes e o abrir/fechar). DESCARTADAS: Ctrl+PageDown/PageUp (troca de aba do Chrome), Alt+setas (Alt+← volta a página), letra sozinha (WCAG 2.1.4), Ctrl+↓ (no Excel vai ao fim da coluna; significado diferente). Se o teclado do PC não tiver PgUp/PgDn próprios (notebook: Fn+setas), aceitar também Ctrl+↓/↑ como reserva. Mostrar a dica no texto da tela."
+    },
+    {
+     "quando": "2026-12-24T19:30:13.987Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "ref": [
@@ -3966,11 +4130,11 @@
    "tela": "separacao",
    "titulo": "Separação: F5 volta o filtro 'Loja' para 'Todas' — quem estava numa loja recomeça do topo da lista e precisa escolher a loja de novo",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R02",
    "criado": "2026-12-19T09:47:14.147Z",
-   "atualizado": "2026-12-19T16:23:41.499Z",
+   "atualizado": "2026-12-24T19:30:12.721Z",
    "historico": [
     {
      "quando": "2026-12-19T09:47:14.147Z",
@@ -3991,6 +4155,14 @@
       ]
      },
      "nota": "Reproduzido pelo Juiz na v0.29.8 (f5 rodado de novo com --relogio 2026-12-18T22:30:00, rastro 20261219-161637, passo 28: 'filtro depois do F5: *'). TIPO: teclado para melhoria: o turno não se perde (passos 24-27 conferem equipe, Não separou, NF, quantidade e observação), só o filtro, que vive na memória da tela (operacao.js:54, let sepLoja = '*'); a Pesagem faz igual (operacao.js:308, pesoLoja). Nenhuma decisão pede guardar o filtro. Baixa mantida. Fica para o dono decidir junto com o F-076 (pular de loja), não entra nos consertos de teclado desta rodada."
+    },
+    {
+     "quando": "2026-12-24T19:30:12.721Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "detalhe": "Loja 1 aberta pelo Ctrl+K ('loja 1', filtro = 1), anotações feitas, 1 s de espera e F5: tudo o que foi anotado volta e a tela é a mesma (#separacao), mas o filtro volta para 'Todas' ('filtro depois do F5: *') e o cursor fica no começo da página. O filtro mora só na memória da tela (let sepLoja = '*', operacao.js:54) e não é guardado com o turno. Com 12 lojas na tela, voltar à loja custa Ctrl+K 'loja N' e Enter, ou Shift+Tab até o filtro e setas. Não perde dado; perde o lugar.",
@@ -4098,17 +4270,25 @@
    "tela": "empilhador",
    "titulo": "Empilhador: uma letra em 'Quem desceu' escolhe calado o 1º nome da equipe que começa com ela — 'c' vira CASSIO (não CLEVERTON), 'r' RODOLFO, 'e' EMERSON, 'g' GIULIANO — e os pallets contam ponto para a pessoa errada",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "inovador",
    "rodada": "C1-R02",
    "criado": "2026-12-20T03:57:11.272Z",
-   "atualizado": "2026-12-20T03:57:11.272Z",
+   "atualizado": "2026-12-24T19:30:13.367Z",
    "historico": [
     {
      "quando": "2026-12-20T03:57:11.272Z",
      "status": "a-validar",
      "por": "inovador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T19:30:13.367Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "ref": [
@@ -4184,11 +4364,11 @@
    "tela": "triagem",
    "titulo": "Triagem, Dividir por loja: com 'Dividir todas as caixas' ligado e todas as lojas em 'Fixar cx', a sobra não vai para loja nenhuma, mas o cartão diz 'divididas entre as lojas' — Separação e Pesagem somam 77 e o Empilhador manda descer 79",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R02",
    "criado": "2026-12-20T03:57:38.616Z",
-   "atualizado": "2026-12-20T03:59:49.859Z",
+   "atualizado": "2026-12-24T19:30:13.260Z",
    "historico": [
     {
      "quando": "2026-12-20T03:57:38.616Z",
@@ -4207,6 +4387,14 @@
      "status": "a-validar",
      "por": "auditor",
      "nota": "Decisão citada: v0.7, linha 42 de claude/app_p2_decisoes.md."
+    },
+    {
+     "quando": "2026-12-24T19:30:13.260Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "ref": [
@@ -4225,17 +4413,25 @@
    "tela": "atacado",
    "titulo": "Pedidos de atacado: tirar o pedido do dia depois de desmarcar uma loja apaga o registro dessa loja — os 4 cx da Loja 3 somem de 'Pedido que não foi separado', da Expedição e dos Pendentes da semana",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R02",
    "criado": "2026-12-20T03:58:25.757Z",
-   "atualizado": "2026-12-20T03:58:25.757Z",
+   "atualizado": "2026-12-24T19:30:12.992Z",
    "historico": [
     {
      "quando": "2026-12-20T03:58:25.757Z",
      "status": "a-validar",
      "por": "auditor",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T19:30:12.992Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "ref": [
@@ -4253,17 +4449,25 @@
    "tela": "atacado",
    "titulo": "Pedidos de atacado: importar de novo um pedido que foi tirado do dia traz o pedido de volta, mas as linhas continuam como 'pedido tirado do dia' na Expedição — vão para Pendentes da semana e relatórios como não separadas, sendo separadas",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R02",
    "criado": "2026-12-20T03:59:12.198Z",
-   "atualizado": "2026-12-20T03:59:12.198Z",
+   "atualizado": "2026-12-24T19:30:13.065Z",
    "historico": [
     {
      "quando": "2026-12-20T03:59:12.198Z",
      "status": "a-validar",
      "por": "auditor",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T19:30:13.065Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "ref": [
@@ -4282,11 +4486,11 @@
    "tela": "separacao",
    "titulo": "Separação: o THIAGO (conferente automático) não sai de 'Separaram o peso' quando está sozinho — Enter no nome não faz nada e a Expedição continua com 'THIAGO 4' em Pesos",
    "severidade": "baixa",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R02",
    "criado": "2026-12-20T03:59:43.621Z",
-   "atualizado": "2026-12-20T03:59:49.800Z",
+   "atualizado": "2026-12-24T19:30:12.831Z",
    "historico": [
     {
      "quando": "2026-12-20T03:59:43.621Z",
@@ -4299,6 +4503,14 @@
      "status": "a-validar",
      "por": "auditor",
      "nota": "Correção da citação: a decisão é a linha 91 de claude/app_p2_decisoes.md (v0.9.9), não 82."
+    },
+    {
+     "quando": "2026-12-24T19:30:12.831Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "ref": [
@@ -4316,17 +4528,25 @@
    "tela": "empilhador",
    "titulo": "Empilhador: o 'Subtotal Unitário' da coluna Pedido soma unidades com caixas do atacado (40.638 un + 65 cx = '40.703'), na tela e na folha do Empilhador",
    "severidade": "baixa",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R02",
    "criado": "2026-12-20T04:00:12.186Z",
-   "atualizado": "2026-12-20T04:00:12.186Z",
+   "atualizado": "2026-12-24T19:30:12.882Z",
    "historico": [
     {
      "quando": "2026-12-20T04:00:12.186Z",
      "status": "a-validar",
      "por": "auditor",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T19:30:12.882Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "ref": [
@@ -4402,17 +4622,25 @@
    "tela": "separacao",
    "titulo": "Separação: '+ Item de peso' de um produto que a loja já tem no pedido se junta à linha do pedido e fica sem 'Tirar' — 12 kg lançados por engano na Loja 31 só saem com 'Não separou', que tira também os 60 kg do pedido",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C1-R02",
    "criado": "2026-12-20T04:05:48.851Z",
-   "atualizado": "2026-12-20T04:05:48.851Z",
+   "atualizado": "2026-12-24T19:30:13.493Z",
    "historico": [
     {
      "quando": "2026-12-20T04:05:48.851Z",
      "status": "a-validar",
      "por": "diabo",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T19:30:13.493Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.10 na branch (correção aprovada pelo dono); falta o Juiz re-testar"
     }
    ],
    "ref": [
