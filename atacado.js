@@ -47,13 +47,16 @@ function atacImportar(r, arquivo) {
 /** Refaz as linhas de pedido do dia a partir do que está na tela de atacado (caixas, lojas marcadas, CD). */
 function atacAplicar(ped) {
   const A = S.atac[ped]; S.recs = S.recs.filter(r => !(r.atac && r.pre === ped));
+  const daPre = codsDaPre();
   A.itens.forEach(p => {
-    const d = dec(p.cod); if (!d.tipo) d.tipo = 'unidade'; if (vaz(d.uncx)) d.uncx = 1; d.atac = 1;
+    const d = dec(codDoAtac(p.cod, daPre)); if (!d.tipo) d.tipo = 'unidade'; if (vaz(d.uncx)) d.uncx = 1; d.atac = 1;
     ordL(p.cx).forEach(l => { const q = n_(p.cx[l]); if (!(q > 0) || p.fora[l]) return;
       S.recs.push({ pre: ped, orig: 'AT', dest: l, cod: p.cod, gtin: p.plu || '', prod: p.prod, qPed: q, atac: 1 }); });
   });
   mudou();
 }
+/** Produto da pré-transferência de hoje com este código (F-061: o do atacado fica separado e a tela avisa). */
+const naPre = c => (S.recs.find(r => !r.atac && r.cod === c && n_(r.qPed) > 0) || {}).prod || '';
 /* ---------- tela ---------- */
 TELAS.atacado = function () {
   const L = Object.values(S.atac || {});
@@ -70,7 +73,7 @@ TELAS.atacado = function () {
       const somaPdf = Object.values(p.pdf).reduce((a, b) => a + b, 0), somaSep = ls.reduce((t, l) => t + (p.fora[l] ? 0 : n_(p.cx[l])), 0), somaTela = ls.reduce((t, l) => t + n_(p.cx[l]), 0);
       const okPdf = p.totalPdf == null || Math.abs(somaPdf - p.totalPdf) < 0.001, mud = ls.some(l => n_(p.cx[l]) !== n_(p.pdf[l]));
       const a = 'data-p="' + esc(A.pedido) + '" data-k="' + k + '"';
-      h += '<h3>' + esc(p.prod) + '</h3><div class="flds"><label class="f">Cód. interno<input class="in" style="width:17ch" ' + a + ' data-af="cod" value="' + esc(p.cod) + '"></label><span class="hint">Embalagem: ' + esc(p.emb || '—') + (p.ref ? ' · ref. fornecedor ' + esc(p.ref) : '') + (p.plu ? ' · PLU ' + esc(p.plu) : '') + '</span></div>' +
+      h += '<h3>' + esc(p.prod) + '</h3><div class="flds"><label class="f">Cód. interno<input class="in" style="width:17ch" ' + a + ' data-af="cod" value="' + esc(p.cod) + '"></label>' + (naPre(p.cod) ? '<span class="st w">Mesmo código de ' + esc(naPre(p.cod)) + ' (pré de hoje): fica separado — confira</span>' : '') + '<span class="hint">Embalagem: ' + esc(p.emb || '—') + (p.ref ? ' · ref. fornecedor ' + esc(p.ref) : '') + (p.plu ? ' · PLU ' + esc(p.plu) : '') + '</span></div>' +
         '<p>' + (okPdf ? '<span class="st ok">Leitura confere com o total do PDF: ' + nf(somaPdf) + ' cx</span>' : '<span class="st bad">Li ' + nf(somaPdf) + ' cx, o PDF diz ' + nf(p.totalPdf) + ' — confira loja por loja</span>') +
         (mud ? ' <span class="st w">alterado: ' + nf(somaTela) + ' cx na tela</span>' : '') + ' <b>Vai separar: ' + nf(somaSep) + ' cx</b></p>' +
         '<div class="tw"><table class="lt"><thead><tr><th>Separar</th><th>Loja</th><th>Nome</th><th class="n">No PDF</th><th>Caixas</th><th></th></tr></thead><tbody>' +
@@ -119,6 +122,7 @@ $('v-atacado').addEventListener('change', async e => {
   if (!t.dataset.af || !t.dataset.p) return; const { A, p } = atacItem(t), l = t.dataset.al;
   if (t.dataset.af === 'cx') { const v = numQ(t.value); if (!vaz(s_(t.value).trim()) && !(v !== '' && v >= 0 && Number.isInteger(v))) { aviso('Caixas: só número inteiro (ex.: 12). O número de antes continua.', 'bad'); desenhar(); return; } p.cx[l] = v === '' ? 0 : v; }   // F-062 (20/12)
   else if (t.dataset.af === 'sel') { if (t.checked) delete p.fora[l]; else p.fora[l] = 1; marcarQuem('af|' + t.dataset.p + '|' + t.dataset.k + '|' + l, !t.checked); }
-  else if (t.dataset.af === 'cod') { const novo = cod_(t.value); if (!novo) { desenhar(); return; } const vel = S.dec[p.cod]; if (vel && !S.dec[novo]) S.dec[novo] = vel; p.cod = novo; }
+  else if (t.dataset.af === 'cod') { const novo = cod_(t.value); if (!novo) { desenhar(); return; } const daPre = codsDaPre(), vel = S.dec[codDoAtac(p.cod, daPre)], k = codDoAtac(novo, daPre); if (vel && !S.dec[k]) S.dec[k] = vel; p.cod = novo;
+    if (daPre.has(novo)) aviso('Já existe um produto com o código ' + novo + ' na pré de hoje (' + naPre(novo) + '). O do atacado fica separado: confira se o código está certo.', 'bad'); }
   atacAplicar(A.pedido); desenhar();
 });

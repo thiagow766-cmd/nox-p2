@@ -183,17 +183,24 @@ function itens(tela) {
   if (!_cache) _cache = montarItens();
   return tela ? _cache : _cache.filter(i => i.nLojas > 0);
 }
+/* F-061 (D-001, 20/12): produto do atacado com o mesmo código de um da pré-transferência de hoje fica SEPARADO (código + '-AT'),
+   sem juntar os dois nem mudar o Un/cx do outro. */
+function codsDaPre() { return new Set(S.recs.filter(r => !r.atac && n_(r.qPed) > 0).map(r => r.cod)); }
+const codDoAtac = (c, pre) => pre.has(c) ? c + '-AT' : c;
 function montarItens() {
-  const by = {};
+  const by = {}, daPre = codsDaPre();
   S.recs.forEach(r => {
-    const c = r.cod; if (!c || !(n_(r.qPed) > 0)) return;   // loja com pedido zero no PDF não conta como pedido
+    const c = r.atac ? codDoAtac(r.cod, daPre) : r.cod; if (!r.cod || !(n_(r.qPed) > 0)) return;   // loja com pedido zero no PDF não conta como pedido
     const o = by[c] = by[c] || { cod: c, prod: r.prod, gtin: '', todas: {}, presT: {} };
     if (!o.gtin) o.gtin = cod_(r.gtin);
     o.todas[r.dest] = (o.todas[r.dest] || 0) + n_(r.qPed);
     const pl = o.presT[r.dest] = o.presT[r.dest] || []; if (r.pre && pl.indexOf(r.pre) < 0) pl.push(r.pre);
   });
   const L = Object.keys(by).map(c => {
-    const o = by[c], d = dec(c), m = M.mem[c] || null, ns = d.ns || [], lojas = {}, pres = {}, excl = {};
+    const o = by[c]; let d = dec(c);
+    if (daPre.has(c) && d.atac) { d = Object.assign({}, d); delete d.atac; if (Number(d.uncx) === 1) delete d.uncx; }   // o atacado chegou antes da pré: a marca era dele
+    if (/-AT$/.test(c)) { d.atac = 1; if (!d.tipo) d.tipo = 'unidade'; if (vaz(d.uncx)) d.uncx = 1; }
+    const m = M.mem[c] || null, ns = d.ns || [], lojas = {}, pres = {}, excl = {};
     Object.keys(o.todas).forEach(l => { if (ns.indexOf(l) >= 0) excl[l] = o.todas[l]; else { lojas[l] = o.todas[l]; pres[l] = o.presT[l]; } });
     const pick = k => !vaz(d[k]) ? d[k] : (m && !vaz(m[k]) ? m[k] : '');
     const i = { cod: c, prod: o.prod, gtin: o.gtin, todas: o.todas, lojas: lojas, pres: pres, presT: o.presT, lojasExcl: excl, ns: ns,
