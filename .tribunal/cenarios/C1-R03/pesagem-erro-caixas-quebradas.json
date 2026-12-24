@@ -1,0 +1,45 @@
+{
+ "nome": "Pesagem: 12,5 e 1.130 em Qtd cxs avisam",
+ "objetivo": "Caixa quebrada ou absurda com ponto nao grava",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "ArrowRight",
+   "conferir": {
+    "js": "document.activeElement.dataset.pk==='1335241|640058'&&document.activeElement.dataset.col==='I'"
+   }
+  },
+  {
+   "digitar": "12,5"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300,
+   "conferir": {
+    "aviso": {
+     "contem": "inteiro"
+    },
+    "js": "(S.peso['1335241|640058']||{}).I===undefined"
+   }
+  }
+ ],
+ "tela": "#peso"
+}

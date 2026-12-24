@@ -1,0 +1,120 @@
+{
+ "nome": "Pesagem: + fornecedor, caminho com as teclas que a janela exige",
+ "objetivo": "Mesmo lancamento, navegando de novo ate Caixas depois do fornecedor, para ver se o calculo fecha: 296,792",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "nome": "fornecedor"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "Outro fornecedor"
+    }
+   }
+  },
+  {
+   "mostrar": "(document.activeElement.tagName+' '+(document.activeElement.dataset.pk||document.activeElement.dataset.pext||document.activeElement.dataset.pns||document.activeElement.id||'')+' '+(document.activeElement.dataset.col||'')+' \"'+(document.activeElement.value||document.activeElement.textContent||'').trim().slice(0,40)+'\"')"
+  },
+  {
+   "foto": "janela"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pf==='0.forn'"
+   },
+   "max": 12
+  },
+  {
+   "digitar": "Frigol"
+  },
+  {
+   "tecla": "Tab",
+   "pausa": 400
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pf==='0.cx'"
+   },
+   "max": 20
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Salvar"
+    }
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 400
+  },
+  {
+   "conferir": {
+    "semJanela": true,
+    "js": "Math.abs((k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1335241|640058').N-296.792)<0.0005&&S.peso['1335241|640058'].ext.length===1"
+   }
+  },
+  {
+   "mostrar": "(document.activeElement.tagName+' '+(document.activeElement.dataset.pk||document.activeElement.dataset.pext||document.activeElement.dataset.pns||document.activeElement.id||'')+' '+(document.activeElement.dataset.col||'')+' \"'+(document.activeElement.value||document.activeElement.textContent||'').trim().slice(0,40)+'\"')"
+  },
+  {
+   "foto": "salvo"
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#v-peso table tbody tr:nth-child(1)",
+     "contem": "Frigol"
+    }
+   }
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "conferir": {
+    "js": "Math.abs((k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1335241|640058').N-296.792)<0.0005"
+   }
+  }
+ ],
+ "tela": "#peso"
+}

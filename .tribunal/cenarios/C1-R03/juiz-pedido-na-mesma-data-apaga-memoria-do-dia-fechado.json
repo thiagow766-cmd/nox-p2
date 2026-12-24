@@ -1,0 +1,67 @@
+{
+ "nome": "Juiz: pedido que chega na mesma data do dia fechado apaga a memória guardada dele",
+ "objetivo": "Depois do Novo dia na mesma data, um pedido novo não pode apagar a memória de cálculo guardada. O peso e a chegada do pedido são preparo por código (importarRecs, a mesma função da importação do PDF).",
+ "tela": "#triagem",
+ "relogio": "2026-12-18T22:30:00",
+ "bibliotecas": false,
+ "prep": [
+  "amostra",
+  {
+   "js": "S.peso['1335241|640058']={H:312.5,M:30};mudou();desenhar();",
+   "nome": "peso"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 800
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Novo dia"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Novo dia mesmo assim"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "mostrar": "JSON.stringify([S.turno,Object.keys(M.memHist||{})])"
+  },
+  {
+   "js": "importarRecs([{pre:'999',orig:'5',dest:'1',cod:'640058',gtin:'640058',prod:'CONTRA FILE',qPed:100}]);mudou();desenhar();",
+   "nome": "chega um pedido no mesmo dia (preparo)"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "JSON.stringify([S.turno,Object.keys(M.memHist||{})])"
+  },
+  {
+   "conferir": {
+    "js": "!!(M.memHist||{})['2026-12-18']"
+   }
+  }
+ ]
+}

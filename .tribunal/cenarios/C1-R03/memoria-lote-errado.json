@@ -1,0 +1,64 @@
+{
+ "nome": "Memoria: líquido negativo e lote sem tara",
+ "objetivo": "Com um bruto digitado errado (31,25 no lugar de 312,5) e um lote sem tara de caixa, a tela Memória tem que avisar antes de gerar o PDF da loja. Pesos por preparo; o que se testa é o aviso e a geração.",
+ "tela": "#memoria",
+ "prep": [
+  "amostra",
+  {
+   "js": "const P=S.peso;P['1335241|640058']={H:'312,5',M:30};P['1338794|7702']={H:'200,4',pal:[{o:'a',kg:30},{o:'m',kg:25}]};P['1337105|697892']={H:'100',M:25,ext:[{forn:'Minerva',cx:2,pcx:1.1,pcs:40,emb:0.005}]};P['1331584|529433']={H:'150',M:30};P['1348743|640058']={H:'160,25',M:30};mudou();desenhar();",
+   "nome": "pesos por código: 4 lotes da loja 1 e 1 da loja 2 (preparo)"
+  },
+  {
+   "js": "S.peso['1335241|640058'].H='31,25';mudou();desenhar();",
+   "nome": "erro de digitação no bruto (preparo)"
+  }
+ ],
+ "relogio": "2026-12-18T22:30:00",
+ "passos": [
+  {
+   "mostrar": "JSON.stringify(linhasPeso()[0].linhas.map(x=>[x.prod,x.H,x.N,x.st]))"
+  },
+  {
+   "mostrar": "document.querySelector('#v-memoria').innerText.slice(0,900)",
+   "foto": "tela"
+  },
+  {
+   "conferir": {
+    "js": "document.querySelector('#v-memoria').innerText.includes(\"-11,170\")"
+   }
+  },
+  {
+   "conferir": {
+    "js": "/negativ/i.test(document.querySelector('#v-memoria').innerText)"
+   }
+  },
+  {
+   "conferir": {
+    "js": "/sem tara/i.test(document.querySelector('#v-memoria').innerText)"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "PDF das memórias"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "MEMORIA_CALCULO"
+    }
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "JSON.stringify([S.mcTs, document.querySelector('.modal,#mbox')&&document.querySelector('#mbox').innerText])"
+  }
+ ]
+}

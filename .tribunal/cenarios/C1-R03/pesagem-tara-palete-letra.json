@@ -1,0 +1,68 @@
+{
+ "nome": "Pesagem: letra na tara do conferente",
+ "objetivo": "Tara 2l,5 nao e gravada; avisa e a janela fica aberta",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "tara"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "nome": "conferente"
+    }
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "digitar": "2l,5"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 400,
+   "conferir": {
+    "aviso": {
+     "contem": "Digite a tara"
+    },
+    "janela": {
+     "contem": "Pallets"
+    },
+    "js": "!S.peso['1335241|640058'].pal"
+   }
+  }
+ ],
+ "tela": "#peso"
+}

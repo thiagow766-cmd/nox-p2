@@ -1,0 +1,183 @@
+{
+ "nome": "Pesagem: turno com duas lojas em sequencia, so teclado, liquidos conferidos a mao",
+ "objetivo": "Do Painel, Ctrl+K, pesar as lojas 1 e 2 com Enter (D-002), corrigir caixas voltando com as setas, F5 depois de 1,5 s e tudo continua",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "pesagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#peso'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "js": "document.activeElement.dataset.pk==='1331584|529433'&&document.activeElement.dataset.col==='H'"
+   }
+  },
+  {
+   "digitar": "101,4"
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "js": "document.activeElement.dataset.pk==='1338794|7702'&&document.activeElement.dataset.col==='H'"
+   }
+  },
+  {
+   "digitar": "210,3"
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "js": "document.activeElement.dataset.pk==='1337105|697892'&&document.activeElement.dataset.col==='H'"
+   }
+  },
+  {
+   "digitar": "58,75"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300,
+   "conferir": {
+    "js": "document.activeElement.dataset.pk==='1348743|640058'&&document.activeElement.dataset.col==='H'"
+   }
+  },
+  {
+   "foto": "loja2"
+  },
+  {
+   "digitar": "205,9"
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "js": "document.activeElement.dataset.pk==='1331585|529433'&&document.activeElement.dataset.col==='H'"
+   }
+  },
+  {
+   "digitar": "198"
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "js": "document.activeElement.dataset.pk==='1338795|7702'&&document.activeElement.dataset.col==='H'"
+   }
+  },
+  {
+   "digitar": "1.068,5"
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "js": "document.activeElement.dataset.pk==='1337106|697892'&&document.activeElement.dataset.col==='H'"
+   }
+  },
+  {
+   "digitar": "49,9+10"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "mostrar": "(document.activeElement.tagName+' '+(document.activeElement.dataset.pk||document.activeElement.dataset.pext||document.activeElement.dataset.pns||document.activeElement.id||'')+' '+(document.activeElement.dataset.col||'')+' \"'+(document.activeElement.value||document.activeElement.textContent||'').trim().slice(0,40)+'\"')"
+  },
+  {
+   "conferir": {
+    "js": "S.peso['1337106|697892'].H===59.9"
+   }
+  },
+  {
+   "conferir": {
+    "js": "Math.abs((k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1335241|640058').N-300.08)<0.0005&&Math.abs((k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1331584|529433').N-101.4)<0.0005&&Math.abs((k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1338794|7702').N-201.9)<0.0005&&Math.abs((k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1337105|697892').N-54.47)<0.0005&&Math.abs((k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1348743|640058').N-199.69)<0.0005&&Math.abs((k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1331585|529433').N-198)<0.0005&&Math.abs((k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1338795|7702').N-1064.3)<0.0005&&Math.abs((k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1337106|697892').N-55.62)<0.0005"
+   }
+  },
+  {
+   "anotar": "voltar ao 1o lote e trocar caixas 12 -> 11"
+  },
+  {
+   "tecla": "Home"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pk==='1335241|640058'&&document.activeElement.dataset.col==='H'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "ArrowRight",
+   "conferir": {
+    "js": "document.activeElement.dataset.pk==='1335241|640058'&&document.activeElement.dataset.col==='I'"
+   }
+  },
+  {
+   "digitar": "11"
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "js": "document.activeElement.dataset.pk==='1331584|529433'&&document.activeElement.dataset.col==='I'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "Math.abs((k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1335241|640058').N-301.115)<0.0005"
+   }
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#v-peso table tbody tr:nth-child(1) td:nth-child(11)",
+     "contem": "301,115"
+    }
+   }
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "conferir": {
+    "js": "Math.abs((k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1335241|640058').N-301.115)<0.0005&&Math.abs((k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1338795|7702').N-1064.3)<0.0005&&S.peso['1335241|640058'].I===11"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.getElementById('nPeso').textContent==='8/43'",
+    "semErros": true
+   }
+  },
+  {
+   "foto": "fim"
+  }
+ ],
+ "tela": "#painel"
+}

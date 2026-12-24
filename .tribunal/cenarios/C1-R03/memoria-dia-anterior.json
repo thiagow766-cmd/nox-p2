@@ -1,0 +1,115 @@
+{
+ "nome": "Memoria: reimprimir a memória de um dia já fechado",
+ "objetivo": "Depois do Novo dia, o encarregado tenta rever a memória do dia 18 pelo teclado: a tela Memória deveria oferecer o dia guardado (leitura); o Histórico recusa reabrir o dia fechado (D-011, esperado).",
+ "tela": "#triagem",
+ "prep": [
+  "amostra",
+  {
+   "js": "const P=S.peso;P['1335241|640058']={H:'312,5',M:30};P['1338794|7702']={H:'200,4',pal:[{o:'a',kg:30},{o:'m',kg:25}]};P['1337105|697892']={H:'100',M:25,ext:[{forn:'Minerva',cx:2,pcx:1.1,pcs:40,emb:0.005}]};P['1331584|529433']={H:'150',M:30};P['1348743|640058']={H:'160,25',M:30};mudou();desenhar();",
+   "nome": "pesos por código: 4 lotes da loja 1 e 1 da loja 2 (preparo)"
+  }
+ ],
+ "relogio": "2026-12-18T22:30:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Novo dia"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500,
+   "foto": "janela-novodia"
+  },
+  {
+   "mostrar": "document.querySelector('#mbox').innerText"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Novo dia mesmo assim"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "mostrar": "JSON.stringify([S.turno,S.recs.length,Object.keys(M.memHist||{}),M.hist.map(h=>[h.turno,h.mc])])"
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length===0 && !!M.memHist['2026-12-18']"
+   }
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "memoria"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#memoria'"
+   }
+  },
+  {
+   "mostrar": "document.querySelector('#v-memoria').innerText",
+   "foto": "vazia"
+  },
+  {
+   "conferir": {
+    "js": "document.querySelector('#v-memoria').innerText.includes('18/12/2026')"
+   }
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "historico"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#historico'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Abrir"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 600,
+   "foto": "abrir"
+  },
+  {
+   "mostrar": "JSON.stringify([location.hash,S.recs.length,[...document.querySelectorAll('.toast,#toast,#avisos')].map(e=>e.innerText)])"
+  },
+  {
+   "anotar": "Se o dia abriu ou há janela de senha, ver o rastro"
+  }
+ ]
+}

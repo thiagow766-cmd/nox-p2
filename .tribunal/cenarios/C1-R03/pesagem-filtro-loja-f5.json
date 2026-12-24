@@ -1,0 +1,46 @@
+{
+ "nome": "Pesagem: F5 mantem a loja do filtro",
+ "objetivo": "Escolhida a Loja 2, o F5 continua mostrando so a Loja 2 (como na Separacao, D-010/F-080)",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pesoLoja"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "ArrowDown",
+   "vezes": 2,
+   "pausa": 250
+  },
+  {
+   "conferir": {
+    "js": "pesoLoja==='2'"
+   }
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "mostrar": "pesoLoja+' / tabelas: '+document.querySelectorAll('#v-peso table.peso').length"
+  },
+  {
+   "conferir": {
+    "js": "pesoLoja==='2'"
+   }
+  }
+ ],
+ "tela": "#peso"
+}

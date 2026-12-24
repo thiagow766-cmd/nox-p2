@@ -1,0 +1,51 @@
+{
+ "nome": "Pesagem: letra em pecas",
+ "objetivo": "Letra no campo pecas tem de avisar, nao descartar calado",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "ArrowRight",
+   "vezes": 3,
+   "conferir": {
+    "js": "document.activeElement.dataset.pk==='1335241|640058'&&document.activeElement.dataset.col==='K'"
+   }
+  },
+  {
+   "digitar": "9l"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "mostrar": "JSON.stringify([S.peso,(k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1335241|640058').N,document.querySelector('[data-pk=\"1335241|640058\"][data-col=\"K\"]').value,document.getElementById('toast').hidden])"
+  },
+  {
+   "foto": "depois"
+  },
+  {
+   "conferir": {
+    "js": "!document.getElementById('toast').hidden"
+   }
+  }
+ ],
+ "tela": "#peso"
+}

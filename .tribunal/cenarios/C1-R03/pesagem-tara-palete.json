@@ -1,0 +1,124 @@
+{
+ "nome": "Pesagem: tara do palete pela janela, so teclado",
+ "objetivo": "Peso 312,5; + tara; Az 30 e conferente 27,5 com Enter; liquido 312,5-12,42-30-27,5=242,58; o cursor volta ao botao de tara",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "tara"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "Pallets"
+    }
+   }
+  },
+  {
+   "foto": "janela"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "nome": "azul"
+    }
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "nome": "conferente"
+    }
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "digitar": "27,5"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 400
+  },
+  {
+   "conferir": {
+    "semJanela": true,
+    "js": "Math.abs((k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1335241|640058').N-242.58)<0.0005&&S.peso['1335241|640058'].M===57.5&&document.activeElement.dataset.pal==='1335241|640058'"
+   }
+  },
+  {
+   "foto": "depois"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 2
+    }
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-pal='1335241|640058']"
+    }
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "tecla": "Escape",
+   "pausa": 300
+  },
+  {
+   "conferir": {
+    "semJanela": true,
+    "js": "document.activeElement.dataset.pal==='1335241|640058'&&S.peso['1335241|640058'].M===57.5"
+   }
+  }
+ ],
+ "tela": "#peso"
+}

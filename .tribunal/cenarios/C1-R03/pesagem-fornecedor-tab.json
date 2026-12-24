@@ -1,0 +1,107 @@
+{
+ "nome": "Pesagem: + fornecedor, escolher Frigol e Tab para Caixas",
+ "objetivo": "Digitar o fornecedor e Tab: o cursor tem de estar em Caixas, a tara vem do banco, e o liquido desconta os dois: 312,5 - 12x1,035 - 3x(1+6x0,016) = 296,792",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "nome": "fornecedor"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "Outro fornecedor"
+    }
+   }
+  },
+  {
+   "mostrar": "(document.activeElement.tagName+' '+(document.activeElement.dataset.pk||document.activeElement.dataset.pext||document.activeElement.dataset.pns||document.activeElement.id||'')+' '+(document.activeElement.dataset.col||'')+' \"'+(document.activeElement.value||document.activeElement.textContent||'').trim().slice(0,40)+'\"')"
+  },
+  {
+   "foto": "janela"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pf==='0.forn'"
+   },
+   "max": 12
+  },
+  {
+   "digitar": "Frigol"
+  },
+  {
+   "tecla": "Tab",
+   "pausa": 400
+  },
+  {
+   "mostrar": "(document.activeElement.tagName+' '+(document.activeElement.dataset.pk||document.activeElement.dataset.pext||document.activeElement.dataset.pns||document.activeElement.id||'')+' '+(document.activeElement.dataset.col||'')+' \"'+(document.activeElement.value||document.activeElement.textContent||'').trim().slice(0,40)+'\"')"
+  },
+  {
+   "foto": "depois-do-tab"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.pf==='0.cx'"
+   }
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "mostrar": "(document.activeElement.tagName+' '+(document.activeElement.dataset.pk||document.activeElement.dataset.pext||document.activeElement.dataset.pns||document.activeElement.id||'')+' '+(document.activeElement.dataset.col||'')+' \"'+(document.activeElement.value||document.activeElement.textContent||'').trim().slice(0,40)+'\"')"
+  },
+  {
+   "mostrar": "document.querySelector('[data-pf=\"0.cx\"]').value"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Salvar"
+    }
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 400
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso['1335241|640058'])"
+  },
+  {
+   "conferir": {
+    "js": "Math.abs((k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1335241|640058').N-296.792)<0.0005"
+   }
+  }
+ ],
+ "tela": "#peso"
+}

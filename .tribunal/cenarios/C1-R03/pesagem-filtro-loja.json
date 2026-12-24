@@ -1,0 +1,107 @@
+{
+ "nome": "Pesagem: filtro Loja pelo teclado",
+ "objetivo": "Escolher a Loja 2 no filtro, pesar os 4 lotes; Enter no ultimo com filtro; F5",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pesoLoja"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "ArrowDown",
+   "vezes": 2,
+   "pausa": 250
+  },
+  {
+   "mostrar": "(document.activeElement.tagName+' '+(document.activeElement.dataset.pk||document.activeElement.dataset.pext||document.activeElement.dataset.pns||document.activeElement.id||'')+' '+(document.activeElement.dataset.col||'')+' \"'+(document.activeElement.value||document.activeElement.textContent||'').trim().slice(0,40)+'\"')"
+  },
+  {
+   "conferir": {
+    "js": "pesoLoja==='2'&&document.activeElement.id==='pesoLoja'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 12
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.pk==='1348743|640058'&&document.activeElement.dataset.col==='H'"
+   }
+  },
+  {
+   "digitar": "205,9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "198"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "104,2"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "55"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "mostrar": "(document.activeElement.tagName+' '+(document.activeElement.dataset.pk||document.activeElement.dataset.pext||document.activeElement.dataset.pns||document.activeElement.id||'')+' '+(document.activeElement.dataset.col||'')+' \"'+(document.activeElement.value||document.activeElement.textContent||'').trim().slice(0,40)+'\"')"
+  },
+  {
+   "conferir": {
+    "js": "Object.keys(S.peso).length===4&&Math.abs((k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1348743|640058').N-199.69)<0.0005&&Math.abs((k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1338795|7702').N-100)<0.0005&&Math.abs((k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1337106|697892').N-50.72)<0.0005"
+   }
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Tab",
+   "pausa": 300
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso['1337106|697892'])"
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "mostrar": "pesoLoja+' / tabelas:'+document.querySelectorAll('#v-peso table.peso').length"
+  },
+  {
+   "conferir": {
+    "js": "Object.keys(S.peso).length===4"
+   }
+  }
+ ],
+ "tela": "#peso"
+}

@@ -1,0 +1,29 @@
+{
+ "nome": "Juiz: código do atacado grava Un/cx 1 e vale no dia seguinte",
+ "objetivo": "Sonda por código (sem teclado): amarração preenchida num item de atacado não pode trocar o Un/cx 12 guardado do mesmo código para o dia seguinte.",
+ "tela": "#triagem",
+ "relogio": "2026-12-18T22:30:00",
+ "bibliotecas": false,
+ "prep": "vazio",
+ "passos": [
+  {
+   "js": "M.pal['678736']={cod:'678736',prod:'HAMB',tipo:'unidade',forn:'',lay:'',alt:'',kgcx:'',uncx:12,data:''};M.mem['678736']={prod:'HAMB',tipo:'unidade',kg:'',kgcx:'',lay:'',alt:'',uncx:12,pf:''};atacImportar({pedido:'1',forn:'x',emissao:'',nomes:{},problemas:[],prods:[{plu:'678736',prod:'HAMB',pdf:{'12':5},totalPdf:5}]},'a.pdf');const d=dec('678736');d.lay=5;d.alt=4;mudou();gravarCadastros(itens(true).find(i=>i.cod==='678736'));",
+   "nome": "dia 1: so atacado com o codigo do HAMB, amarracao preenchida"
+  },
+  {
+   "mostrar": "'mem='+M.mem['678736'].uncx+' pal='+M.pal['678736'].uncx"
+  },
+  {
+   "js": "novoDia();importarRecs([{pre:'2',orig:'5',dest:'1',cod:'678736',gtin:'678736',prod:'HAMB',qPed:60}]);mudou();desenhar();",
+   "nome": "dia 2: o codigo vem na pre"
+  },
+  {
+   "mostrar": "JSON.stringify(itens().map(i=>[i.cod,i.uncx,unid(i),caixasUnit(i,'1')]))"
+  },
+  {
+   "conferir": {
+    "js": "Number(itens()[0].uncx)===12"
+   }
+  }
+ ]
+}

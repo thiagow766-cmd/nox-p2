@@ -1,0 +1,44 @@
+{
+ "nome": "Pesagem: peso com ponto de milhar sem virgula (1.068)",
+ "objetivo": "Digitar 1.068 (mil e sessenta e oito, como a tela escreve o total) no Peso bruto tem de gravar 1068 ou avisar",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "digitar": "1.068"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "mostrar": "JSON.stringify([S.peso,(k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1331584|529433').N,(k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1331584|529433').st])"
+  },
+  {
+   "foto": "milhar"
+  },
+  {
+   "conferir": {
+    "js": "(S.peso['1331584|529433']||{}).H===1068 || !S.peso['1331584|529433'] || !document.getElementById('toast').hidden"
+   }
+  }
+ ],
+ "tela": "#peso"
+}

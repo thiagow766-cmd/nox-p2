@@ -1,0 +1,95 @@
+{
+ "nome": "Pesagem: Só o que falta pesar + Enter",
+ "objetivo": "Com o botao ligado, Enter desce de lote em lote e passa de loja",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Só o que falta"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 12
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.pk==='1331584|529433'&&document.activeElement.dataset.col==='H'"
+   }
+  },
+  {
+   "digitar": "101,4"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.pk==='1338794|7702'&&document.activeElement.dataset.col==='H'"
+   }
+  },
+  {
+   "digitar": "210,3"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "digitar": "58,75"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "mostrar": "(document.activeElement.tagName+' '+(document.activeElement.dataset.pk||document.activeElement.dataset.pext||document.activeElement.dataset.pns||document.activeElement.id||'')+' '+(document.activeElement.dataset.col||'')+' \"'+(document.activeElement.value||document.activeElement.textContent||'').trim().slice(0,40)+'\"')"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.pk==='1348743|640058'&&document.activeElement.dataset.col==='H'"
+   }
+  },
+  {
+   "digitar": "205,9"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "conferir": {
+    "js": "Object.keys(S.peso).length===5&&S.peso['1348743|640058'].H===205.9",
+    "semErros": true
+   }
+  }
+ ],
+ "tela": "#peso"
+}

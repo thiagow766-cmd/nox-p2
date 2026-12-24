@@ -1,0 +1,63 @@
+{
+ "nome": "Pesagem: depois de + Az o cursor fica dentro da janela",
+ "objetivo": "Um toque por pallet: depois de Enter em + Az media o cursor tem de continuar num botao ou campo da janela",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "tara"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "nome": "azul"
+    }
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 400
+  },
+  {
+   "mostrar": "(document.activeElement.tagName+' '+(document.activeElement.dataset.pk||document.activeElement.dataset.pext||document.activeElement.dataset.pns||document.activeElement.id||'')+' '+(document.activeElement.dataset.col||'')+' \"'+(document.activeElement.value||document.activeElement.textContent||'').trim().slice(0,40)+'\"')"
+  },
+  {
+   "foto": "sem-cursor"
+  },
+  {
+   "conferir": {
+    "js": "!!document.activeElement.closest('#mbox')"
+   }
+  }
+ ],
+ "tela": "#peso"
+}

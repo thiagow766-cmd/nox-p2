@@ -1,0 +1,71 @@
+{
+ "nome": "Pesagem: Tab depois de corrigir Peso da cx nao pode voltar para o Peso bruto",
+ "objetivo": "Corrigir o Peso da cx e dar Tab leva a Pecas/cx; o numero seguinte (9 pecas) nao pode trocar o peso bruto de 312,5",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "ArrowRight"
+  },
+  {
+   "tecla": "ArrowRight",
+   "conferir": {
+    "js": "document.activeElement.dataset.pk==='1335241|640058'&&document.activeElement.dataset.col==='J'"
+   }
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Tab",
+   "pausa": 300
+  },
+  {
+   "mostrar": "(document.activeElement.tagName+' '+(document.activeElement.dataset.pk||document.activeElement.dataset.pext||document.activeElement.dataset.pns||document.activeElement.id||'')+' '+(document.activeElement.dataset.col||'')+' \"'+(document.activeElement.value||document.activeElement.textContent||'').trim().slice(0,40)+'\"')"
+  },
+  {
+   "foto": "depois-do-tab"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.pk==='1335241|640058'&&document.activeElement.dataset.col==='K'"
+   }
+  },
+  {
+   "digitar": "9"
+  },
+  {
+   "tecla": "Tab",
+   "pausa": 300
+  },
+  {
+   "mostrar": "JSON.stringify([S.peso,(k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1335241|640058').N,(k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1335241|640058').st])"
+  },
+  {
+   "foto": "peso-trocado"
+  },
+  {
+   "conferir": {
+    "js": "(S.peso['1335241|640058']||{}).H===312.5"
+   }
+  }
+ ],
+ "tela": "#peso"
+}

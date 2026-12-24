@@ -1,0 +1,58 @@
+{
+ "nome": "Pesagem: F5 no meio do preenchimento",
+ "objetivo": "Pesos, caixas e tara continuam depois do F5 (1,5 s depois de sair do campo); o peso ainda dentro do campo tambem e observado",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "101,4"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "210,3"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso)"
+  },
+  {
+   "conferir": {
+    "js": "S.peso['1335241|640058'].H===312.5&&S.peso['1331584|529433'].H===101.4"
+   }
+  },
+  {
+   "mostrar": "'peso ainda no campo depois do F5: '+JSON.stringify(S.peso['1338794|7702']||null)"
+  },
+  {
+   "foto": "depois"
+  }
+ ],
+ "tela": "#peso"
+}

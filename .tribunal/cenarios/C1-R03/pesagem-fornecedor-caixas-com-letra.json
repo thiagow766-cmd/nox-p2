@@ -1,0 +1,92 @@
+{
+ "nome": "Pesagem: + fornecedor com letra nas Caixas",
+ "objetivo": "Caixas 3o (letra): avisar e nao fechar a janela jogando fora o que foi digitado",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "nome": "fornecedor"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "Outro fornecedor"
+    }
+   }
+  },
+  {
+   "mostrar": "(document.activeElement.tagName+' '+(document.activeElement.dataset.pk||document.activeElement.dataset.pext||document.activeElement.dataset.pns||document.activeElement.id||'')+' '+(document.activeElement.dataset.col||'')+' \"'+(document.activeElement.value||document.activeElement.textContent||'').trim().slice(0,40)+'\"')"
+  },
+  {
+   "foto": "janela"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pf==='0.forn'"
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pf==='0.cx'"
+   },
+   "max": 6
+  },
+  {
+   "digitar": "3o"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Salvar"
+    }
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 400
+  },
+  {
+   "mostrar": "document.getElementById('toast').textContent+' | '+JSON.stringify(S.peso['1335241|640058'])"
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "Outro fornecedor"
+    }
+   }
+  }
+ ],
+ "tela": "#peso"
+}

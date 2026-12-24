@@ -1,0 +1,103 @@
+{
+ "nome": "Pesagem: Nao separou pelo teclado",
+ "objetivo": "Tirar a LING da loja 1; Enter no botao abre no Cancelar; confirmar com Shift+Tab; ver onde o cursor fica e continuar pesando o PATINHO",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Não separou"
+    }
+   },
+   "max": 10
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "Não separou"
+    },
+    "foco": {
+     "nome": "Cancelar"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "nome": "Tirar da loja"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 400
+  },
+  {
+   "mostrar": "(document.activeElement.tagName+' '+(document.activeElement.dataset.pk||document.activeElement.dataset.pext||document.activeElement.dataset.pns||document.activeElement.id||'')+' '+(document.activeElement.dataset.col||'')+' \"'+(document.activeElement.value||document.activeElement.textContent||'').trim().slice(0,40)+'\"')"
+  },
+  {
+   "foto": "depois"
+  },
+  {
+   "conferir": {
+    "semJanela": true,
+    "js": "!linhasPeso()[0].linhas.some(x=>x.k==='1331584|529433')&&linhasPeso()[0].linhas.length===3"
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "visivel": true
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pk==='1338794|7702'&&document.activeElement.dataset.col==='H'"
+   },
+   "max": 10
+  },
+  {
+   "digitar": "210,3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "conferir": {
+    "js": "Math.abs((k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1338794|7702').N-201.9)<0.0005"
+   }
+  }
+ ],
+ "tela": "#peso"
+}

@@ -1,0 +1,74 @@
+{
+ "nome": "Pesagem: Só o que falta pesar + Tab depois do peso",
+ "objetivo": "Com o botao ligado, digitar o peso e Tab: o cursor tem de ir para um campo (caixas do lote ou o proximo peso), nao se perder",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Só o que falta"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "conferir": {
+    "js": "pesoSoFalta===true"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 12
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab",
+   "pausa": 400
+  },
+  {
+   "mostrar": "(document.activeElement.tagName+' '+(document.activeElement.dataset.pk||document.activeElement.dataset.pext||document.activeElement.dataset.pns||document.activeElement.id||'')+' '+(document.activeElement.dataset.col||'')+' \"'+(document.activeElement.value||document.activeElement.textContent||'').trim().slice(0,40)+'\"')"
+  },
+  {
+   "foto": "depois-do-tab"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.tagName==='INPUT'"
+   }
+  },
+  {
+   "digitar": "101,4"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso)"
+  },
+  {
+   "conferir": {
+    "js": "(S.peso['1331584|529433']||{}).H===101.4"
+   }
+  }
+ ],
+ "tela": "#peso"
+}

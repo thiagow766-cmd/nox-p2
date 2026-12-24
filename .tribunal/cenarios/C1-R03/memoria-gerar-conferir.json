@@ -1,0 +1,148 @@
+{
+ "nome": "Memoria: gerar pelo teclado e conferir contas",
+ "objetivo": "Chega pela busca, confere bruto, taras, líquido, totais e resumo contra contas à mão, baixa os 3 arquivos com Enter/Tab, confere foco depois e F5. (relógio 22:30 é UTC no robô: o app mostra 19:30 local)",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "const P=S.peso;P['1335241|640058']={H:'312,5',M:30};P['1338794|7702']={H:'200,4',pal:[{o:'a',kg:30},{o:'m',kg:25}]};P['1337105|697892']={H:'100',M:25,ext:[{forn:'Minerva',cx:2,pcx:1.1,pcs:40,emb:0.005}]};P['1331584|529433']={H:'150',M:30};P['1348743|640058']={H:'160,25',M:30};mudou();desenhar();",
+   "nome": "pesos por código: 4 lotes da loja 1 e 1 da loja 2 (preparo)"
+  }
+ ],
+ "relogio": "2026-12-18T22:30:00",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "memoria"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#memoria'"
+   }
+  },
+  {
+   "mostrar": "document.querySelector('#v-memoria').innerText",
+   "foto": "tela"
+  },
+  {
+   "mostrar": "JSON.stringify((()=>{const t=[...document.querySelectorAll('#v-memoria table')].find(t=>t.querySelector('thead th:nth-child(2)')&&t.querySelector('thead th:nth-child(2)').textContent==='Lote 1');return [...t.rows].map(r=>[...r.cells].map(c=>c.textContent))})())"
+  },
+  {
+   "conferir": {
+    "js": "JSON.stringify((()=>{const t=[...document.querySelectorAll('#v-memoria table')].find(t=>t.querySelector('thead th:nth-child(2)')&&t.querySelector('thead th:nth-child(2)').textContent==='Lote 1');return [...t.rows].map(r=>[...r.cells].map(c=>c.textContent))})().slice(1).map(r=>r.join(';')))===JSON.stringify(['Peso Bruto;312,500;150,000;200,400;100,000','Qtd. de Caixas;12;5;8;4 + 2','Peso da Caixa;0,900;0,000;1,000;0,800 + 1,100','Tara das Caixas;10,800;0,000;8,000;5,400','Qtd. de Peças na Caixa;9;0;5;45 + 40','Peso da Embalagem;0,015;0,000;0,010;0,006 + 0,005','Tara das Embalagens;1,620;0,000;0,400;1,480','Tara do Palete;30,000;30,000;55,000;25,000','TARA TOTAL;42,420;30,000;63,400;31,880','PESO LÍQUIDO;270,080;120,000;137,000;68,120'])"
+   }
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const x=[...document.querySelectorAll('#v-memoria .grid2 tr.tot')].map(r=>r.textContent);return x.join('|')==='Total da loja 1595,200|Total da loja 2124,040'})()"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.querySelector('#v-memoria').innerText.includes(\"Ainda falta pesar\") && document.querySelector('#v-memoria').innerText.includes(\"fornecedores (na ordem das contas): Bordon (4 cx) + Minerva (2 cx)\")"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "PDF das memórias"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "MEMORIA_CALCULO_18122026.pdf"
+    }
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "foco": {
+     "nome": "PDF das memórias",
+     "visivel": true
+    },
+    "js": "S.mcTs==='18/12 19:30'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "nome": "resumo para nota"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "RESUMO_PARA_NOTA_18122026.pdf"
+    }
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "foco": {
+     "nome": "resumo para nota"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "nome": "Word"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "MEMORIA_CALCULO_18122026.docx"
+    }
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "foco": {
+     "nome": "Word",
+     "visivel": true
+    }
+   }
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "conferir": {
+    "js": "S.mcTs==='18/12 19:30' && document.querySelector('#v-memoria').innerText.includes('gerada em 18/12 19:30') && document.querySelector('#v-memoria').innerText.includes('595,200')",
+    "semErros": true
+   }
+  }
+ ]
+}

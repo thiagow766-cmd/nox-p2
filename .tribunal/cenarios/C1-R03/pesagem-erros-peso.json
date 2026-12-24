@@ -1,0 +1,81 @@
+{
+ "nome": "Pesagem: erros comuns no Peso bruto",
+ "objetivo": "Letra, zero, negativo e Enter repetido no Peso bruto nao gravam e avisam no mesmo instante",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "3l2,5"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300,
+   "conferir": {
+    "aviso": {
+     "contem": "invalid"
+    },
+    "js": "(S.peso['1335241|640058']||{}).H===undefined"
+   }
+  },
+  {
+   "digitar": "0"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300,
+   "conferir": {
+    "aviso": {
+     "contem": "maior que zero"
+    },
+    "js": "(S.peso['1331584|529433']||{}).H===undefined"
+   }
+  },
+  {
+   "esperar": 9500
+  },
+  {
+   "digitar": "-15"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300,
+   "conferir": {
+    "js": "(S.peso['1338794|7702']||{}).H===undefined&&!document.getElementById('toast').hidden&&/maior que zero/.test(document.getElementById('toast').textContent)"
+   }
+  },
+  {
+   "digitar": "58,75"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "conferir": {
+    "js": "(S.peso['1337105|697892']||{}).H===58.75&&Object.values(S.peso).filter(o=>!vaz(o.H)).length===1",
+    "semErros": true
+   }
+  }
+ ],
+ "tela": "#peso"
+}
