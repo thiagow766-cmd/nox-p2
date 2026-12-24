@@ -51,22 +51,19 @@
   },
   {
    "conferir": {
-    "js": "document.activeElement.tagName==='INPUT'"
+    "js": "document.activeElement.dataset.col==='I' && document.activeElement.dataset.pk==='1335241|640058'"
    }
   },
   {
-   "digitar": "101,4"
+   "anotar": "Ajuste (24/12): depois do peso, o Tab vai para as caixas do mesmo lote (como sem o filtro). A linha pesada fica na tela."
   },
   {
    "tecla": "Enter",
    "pausa": 300
   },
   {
-   "mostrar": "JSON.stringify(S.peso)"
-  },
-  {
    "conferir": {
-    "js": "(S.peso['1331584|529433']||{}).H===101.4"
+    "js": "(S.peso['1335241|640058']||{}).H===312.5 && document.activeElement.dataset.col==='I'"
    }
   }
  ],

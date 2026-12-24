@@ -1,22 +1,85 @@
 {
-  "nome": "Diabo: Empilhador, ressuprimento — depois de tirar a linha, o que uma tecla a mais faz no 'Quem desceu' marcado",
-  "objetivo": "Contra-cenário do F-058 (v0.29.9): depois de tirar a linha do ressuprimento o cursor vai para o 'Quem desceu' do produto com o nome marcado. Preparo (js): BATATA PRE-FRITA com CLEVERTON e ressuprimento WELLINGTON 5. Só teclado: tirar a linha pelo × (Shift+Tab até Tirar, Enter); (a) Enter a mais: não pode mudar nada; (b) quem quer lançar o ressuprimento certo e digita 'kel' + Tab achando que está numa linha nova troca quem desceu. Esperado do Diabo: o nome de quem começou não muda sem a pessoa ir até ele.",
-  "tela": "#empilhador",
-  "relogio": "2026-12-18T22:30:00",
-  "prep": ["amostra", {"js": "S.desceu = S.desceu || {}; S.desceu['789043'] = 'CLEVERTON'; S.desceuMais = {'789043': [{n: 'WELLINGTON', p: 5}]}; mudou(); desenhar();", "nome": "CLEVERTON desceu, WELLINGTON ressupriu 5 (preparo)"}],
-  "passos": [
-    {"tecla": "Tab", "espera": {"foco": {"seletor": "#pular"}}},
-    {"tecla": "Enter", "espera": {"foco": {"tela": "empilhador"}}},
-    {"tecla": "Tab", "ate": {"js": "document.activeElement.dataset.dmx === '789043|0'"}, "max": 40},
-    {"tecla": "Enter", "espera": {"janela": {"contem": "Tirar esta linha"}, "foco": {"nome": "Cancelar"}}},
-    {"tecla": "Shift+Tab", "espera": {"foco": {"seletor": "#mbox [data-mb=\"0\"]"}}},
-    {"tecla": "Enter", "espera": {"semJanela": true, "js": "!(S.desceuMais || {})['789043'] && document.activeElement.dataset.desc === '789043'"}},
-    {"mostrar": "'campo: ' + document.activeElement.value + ' · marcado: ' + (document.activeElement.selectionStart === 0 && document.activeElement.selectionEnd === document.activeElement.value.length)"},
-    {"anotar": "(b) digita o nome do ressuprimento certo achando que está numa linha nova"},
-    {"digitar": "kel"},
-    {"tecla": "Tab"},
-    {"esperar": 300},
-    {"mostrar": "'S.desceu[789043] = ' + S.desceu['789043'] + ' · ressuprimento: ' + JSON.stringify((S.desceuMais || {})['789043'] || null) + ' · avisos: ' + JSON.stringify((window.__avisos || []).slice(-2).map(a => a.texto))"},
-    {"conferir": {"js": "S.desceu['789043'] === 'CLEVERTON'", "semErros": true}}
-  ]
+ "nome": "Diabo: Empilhador, ressuprimento — depois de tirar a linha, o que uma tecla a mais faz no 'Quem desceu' marcado",
+ "objetivo": "Contra-cenário do F-058 (v0.29.9): depois de tirar a linha do ressuprimento o cursor vai para o 'Quem desceu' do produto com o nome marcado. Preparo (js): BATATA PRE-FRITA com CLEVERTON e ressuprimento WELLINGTON 5. Só teclado: tirar a linha pelo × (Shift+Tab até Tirar, Enter); (a) Enter a mais: não pode mudar nada; (b) quem quer lançar o ressuprimento certo e digita 'kel' + Tab achando que está numa linha nova troca quem desceu. Esperado do Diabo: o nome de quem começou não muda sem a pessoa ir até ele. Ajuste (24/12, F-109): o cursor vai agora para o + do produto, onde digitar não troca nada.",
+ "tela": "#empilhador",
+ "relogio": "2026-12-18T22:30:00",
+ "prep": [
+  "amostra",
+  {
+   "js": "S.desceu = S.desceu || {}; S.desceu['789043'] = 'CLEVERTON'; S.desceuMais = {'789043': [{n: 'WELLINGTON', p: 5}]}; mudou(); desenhar();",
+   "nome": "CLEVERTON desceu, WELLINGTON ressupriu 5 (preparo)"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#pular"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "tela": "empilhador"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.dmx === '789043|0'"
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Tirar esta linha"
+    },
+    "foco": {
+     "nome": "Cancelar"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#mbox [data-mb=\"0\"]"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true,
+    "js": "!(S.desceuMais || {})['789043'] && document.activeElement.dataset.dmadd === '789043'"
+   }
+  },
+  {
+   "anotar": "(b) digita o nome do ressuprimento certo achando que está numa linha nova"
+  },
+  {
+   "digitar": "kel"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "'S.desceu[789043] = ' + S.desceu['789043'] + ' · ressuprimento: ' + JSON.stringify((S.desceuMais || {})['789043'] || null) + ' · avisos: ' + JSON.stringify((window.__avisos || []).slice(-2).map(a => a.texto))"
+  },
+  {
+   "conferir": {
+    "js": "S.desceu['789043'] === 'CLEVERTON'",
+    "semErros": true
+   }
+  }
+ ]
 }

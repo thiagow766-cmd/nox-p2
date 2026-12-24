@@ -2,34 +2,34 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 24/12/2026, 17:17 · app v0.29.10 · ciclo 1 · 110 achado(s), 22 decisão(ões), 128 teste(s) salvos
+Atualizada em 24/12/2026, 18:04 · app v0.29.10 · ciclo 1 · 130 achado(s), 22 decisão(ões), 149 teste(s) salvos
 
 ## Onde paramos
 
-- **Rodada aberta:** C1-R03 · Pesagem + Memória de cálculo (começou 24/12/2026, 16:42)
-- **Última fechada:** C1-R02 · Pedidos de atacado, Empilhador e Separação testados só com teclado: 23 testes dos Testadores (20 válidos, 3 com ressalva) e 12 correções de teclado na v0.29.9 (branch). Graves abertos: F-061 e F-071 (críticos, dado errado), F-083 (Enter na última linha gruda o número, a validar), F-086, F-087, F-088, F-089, F-093, F-094.
-- **Rodadas do Tribunal no ciclo:** 2 de 10 · próxima: R03 (Pesagem + Memória de cálculo)
+- **Última fechada:** C1-R03 · Pesagem e Memória de cálculo testadas só com teclado. Consertos de teclado e de dia fechado na v0.29.11 (branch); o Diabo e o Juiz furaram alguns, que foram refeitos. Cálculos de dois fornecedores e peso digitado errado esperam decisão do dono.
+- **Rodadas do Tribunal no ciclo:** 3 de 10 · próxima: R04 (Pallets 3D + Folhas e PDFs)
 
-## Abertos (50)
+## Corrigidos aguardando re-teste (3)
+
+| ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
+|---|---|---|---|---|---|---|
+| F-116 | crítica | Memória de cálculo | não funciona como deveria | Memória de cálculo: na 2ª leva da mesma data (depois do Novo dia) o primeiro valor do lote fica congelado; a correção do peso e das caixas nunca é guardada | corrigido | C1-R03 |
+| F-128 | média | Pesagem | navegação por teclado | Pesagem, janela da Tara palete: Enter duas vezes em Tirar remove os dois pallets (o cursor vai para o Tirar vizinho) | corrigido | C1-R03 |
+| F-129 | baixa | Separação das lojas | navegação por teclado | Separação: Enter no título Pendentes da semana abre a lista, mas o cursor pula para depois dela (NF com problema) | corrigido | C1-R03 |
+
+## Abertos (49)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
 | F-036 | crítica | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: preencher a amarração de outro fornecedor troca a tara do produto de hoje e muda o líquido de lote já pesado, sem aviso | aberto | C1-R01 |
-| F-083 | crítica | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Enter na última linha de uma tabela não anda e deixa o cursor no fim do número: o número seguinte gruda no anterior — no atacado 4 caixas viraram 410 e na Pesagem 298 kg viraram 298.312,5 kg, sem aviso | aberto | C1-R02 |
 | F-092 | crítica | Pedidos de atacado | não funciona como deveria | Testar em dois dias: produto de atacado com Cód. interno igual ao de um produto do Bluesoft, com a amarração preenchida na Triagem, grava Un/cx 1 na Memória e na Paletização — no dia seguinte o mesmo código vindo na pré pode sair com 1 unidade por caixa | aberto | C1-R02 |
-| F-100 | crítica | Pesagem | não funciona como deveria | Pesagem: Tab depois de corrigir Peso da cx, Peças/cx ou Peso emb volta para o Peso bruto marcado, e o próximo número digitado troca o peso já pesado | aberto | C1-R03 |
 | F-101 | crítica | Pesagem | não funciona como deveria | Pesagem: Peso bruto digitado com ponto de milhar e sem vírgula (1.068) é gravado como 1,068 kg, com Situação ok e sem aviso | aberto | C1-R03 |
-| F-108 | crítica | Triagem | não funciona como deveria | Depois do Novo dia na mesma data, um pedido que chega apaga a memória de cálculo guardada do dia fechado, sem senha e sem aviso | aberto | C1-R03 |
 | F-007 | alta | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 6,5 caixas por camada e 77 camadas são gravados sem aviso, a linha some da lista na hora e o número errado passa a valer na Triagem | aberto | C1-R01 |
 | F-023 | alta | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | Ctrl+Z não tem volta e não diz o que desfez: um Ctrl+Z a mais apagou o pedido importado inteiro (157 linhas) e o Ctrl+Y não traz de volta | aberto | C1-R01 |
 | F-037 | alta | Triagem | não funciona como deveria | Triagem: mudar só as Camadas (ou só as Cx por camada) de um produto que já tem amarração não vale — o campo volta ao número antigo e os pallets seguem com a amarração velha | aberto | C1-R01 |
-| F-038 | alta | Triagem | não funciona como deveria | Novo dia, voltar o turno pelo Histórico de dias e fazer o Novo dia de novo conta a pesagem do mesmo dia duas vezes na média de caixa (kg médio do fornecedor muda sem aviso) | aberto | C1-R01 |
-| F-086 | alta | Separação das lojas | navegação por teclado | Separação, Pendentes da semana: Enter duas vezes em 'Separado' dá baixa também no produto de baixo — o cursor cai no 'Separado' da linha seguinte e o 2º Enter marca, sem aviso | aberto | C1-R02 |
-| F-093 | alta | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Conserto do F-055 só pega janela com botão vermelho: 'Restaurar a cópia', 'Restaurar backup', 'Abrir o turno' e 'Trocar pelo pedido de exemplo' trocam o dia inteiro e continuam abrindo no botão que troca — Enter duas vezes restaura uma cópia antiga | aberto | C1-R02 |
 | F-096 | alta | Memória de cálculo | não funciona como deveria | Memória de cálculo: lote com peso líquido negativo (bruto digitado errado) vai para o PDF e para o resumo da nota sem nenhum aviso | aberto | C1-R03 |
 | F-097 | alta | Memória de cálculo | não funciona como deveria | Memória de cálculo: lote sem tara de caixa sai com Peso da Caixa 0,000 e só o palete descontado, sem aviso | aberto | C1-R03 |
-| F-102 | alta | Pesagem | navegação por teclado | Pesagem, + fornecedor: Tab depois de digitar o fornecedor tira o cursor da janela e as Caixas digitadas se perdem | aberto | C1-R03 |
-| F-103 | alta | Pesagem | navegação por teclado | Pesagem com "Só o que falta pesar": Tab depois do peso joga o cursor no "+ fornecedor" do lote seguinte; o número seguinte some e o Enter abre uma janela | aberto | C1-R03 |
+| F-121 | alta | Pesagem | não funciona como deveria | Pesagem: mudar as caixas pelo '+ fornecedor' não desfaz o 'aceito' da linha | aberto | C1-R03 |
 | F-002 | média | Pesagem | não funciona como deveria | Pesagem: número inválido em Qtd cxs é descartado em silêncio (sem aviso) e o app volta ao valor da Triagem | aberto | - |
 | F-008 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: número com letra ('1o', '12 cx') é descartado sem aviso — e, se o campo já tinha número, o número gravado no Banco de tara é apagado | aberto | C1-R01 |
 | F-009 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: a coluna 'Cx por pallet' nunca mostra número — a linha sai da lista no instante em que Cx/camada e Camadas ficam preenchidas, e quem digitou não vê o resultado | aberto | C1-R01 |
@@ -53,10 +53,15 @@ Atualizada em 24/12/2026, 17:17 · app v0.29.10 · ciclo 1 · 110 achado(s), 22 
 | F-082 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Conferir no Chrome de verdade (aba comum e app instalado): o Tab no último campo da página volta para o item anterior? No robô, desde a v0.29.8, a Triagem com a aba vazia fica num ciclo (#busca ↔ 'Copiar códigos') e o Tab nunca sai da página | aberto | C1-R02 |
 | F-095 | média | Empilhador | ideia de teste | T-051 e T-074 passaram mas não provam o ↓ e o Enter no 'Quem desceu' do Chrome de verdade: com a lista de nomes aberta, o ↓ escolhe a sugestão e o Enter numa sugestão marcada não chega ao app | aberto | C1-R02 |
 | F-099 | média | Memória de cálculo | acréscimo para ficar mais eficiente | Memória de cálculo: depois do Novo dia não há como reimprimir a memória de ontem sem reabrir o turno com senha de administrador | aberto | C1-R03 |
-| F-104 | média | Pesagem | navegação por teclado | Pesagem, janela da Tara palete: depois de somar um pallet de média (+ Az ou + Mr) o cursor sai da janela | aberto | C1-R03 |
-| F-105 | média | Pesagem | navegação por teclado | Pesagem, + fornecedor: a janela abre no Salvar (7 Shift+Tab até o campo Fornecedor) e Enter nas Caixas não grava | aberto | C1-R03 |
 | F-106 | média | Pesagem | acréscimo para ficar mais eficiente | Pesagem sem média de caixa cadastrada: peso 100 vezes maior (31250 no lugar de 312,50) é aceito como ok, sem aviso | aberto | C1-R03 |
-| F-109 | média | Empilhador | navegação por teclado | Empilhador: depois de tirar a linha do ressuprimento o cursor fica no 'Quem desceu' com o nome marcado, e digitar outro nome troca quem começou | aberto | C1-R03 |
+| F-110 | média | Pesagem | acréscimo para ficar mais eficiente | Pesagem: comparar o líquido do lote com a Qtde pedida e avisar quando ficar muito longe (pega peso 1.000 ou 100 vezes errado mesmo sem média de caixa) | aberto | C1-R03 |
+| F-111 | média | Memória de cálculo | acréscimo para ficar mais eficiente | Memória de cálculo: quadro 'Conferir antes de gerar' com cada lote suspeito e Enter para ir direto ao campo dele na Pesagem | aberto | C1-R03 |
+| F-112 | média | Memória de cálculo | ideia de teste | Testar: peso corrigido depois de gerar a memória — Resumo para nota, Controle de pedidos e Divergências ficam com o número novo ou o velho? | aberto | C1-R03 |
+| F-120 | média | Pesagem | não funciona como deveria | Pesagem: em lote com dois fornecedores o aviso 'fora da média' mostra kg/cx errado (conta só as caixas do principal) | aberto | C1-R03 |
+| F-122 | média | Pesagem | não funciona como deveria | Pesagem, + fornecedor: aceita meia caixa (2,5) sem aviso | aberto | C1-R03 |
+| F-123 | média | Folhas e PDFs | não funciona como deveria | Folha 'Pesagem (aba Peso)' em PDF não mostra as caixas do outro fornecedor: a conta do líquido não fecha no papel | aberto | C1-R03 |
+| F-124 | média | Divergências | não funciona como deveria | Divergências: o quadro da memória de cálculo de lote com dois fornecedores mostra '4 × 0,9' e tara das caixas 5,800 (faltam as 2 cx do outro) | aberto | C1-R03 |
+| F-125 | média | Memória de cálculo | layout / visual | Memória de cálculo em PDF: loja com 11 lotes ou mais sai em 2 páginas, e a 2ª (legenda) não diz de qual loja é | aberto | C1-R03 |
 | F-005 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Esc não desfaz o que foi digitado no campo (Pesagem) | aberto | - |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | aberto | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | aberto | C1-R01 |
@@ -64,8 +69,9 @@ Atualizada em 24/12/2026, 17:17 · app v0.29.10 · ciclo 1 · 110 achado(s), 22 
 | F-052 | baixa | Triagem | layout / visual | Triagem: o botão 'Nunca separar' de cada cartão cai numa linha sozinho, embaixo da caixinha de marcar e com o visual padrão do navegador; cada cartão fica uns 40 px mais alto | aberto | C1-R01 |
 | F-098 | baixa | Memória de cálculo | não funciona como deveria | Memória de cálculo em Word: lote com dois fornecedores sai com ponto e vírgula misturados (0.800 + 1,100) | aberto | C1-R03 |
 | F-107 | baixa | Pesagem | não funciona como deveria | Pesagem: F5 perde a loja escolhida no filtro e volta a mostrar todas | aberto | C1-R03 |
+| F-127 | baixa | Memória de cálculo | ideia de teste | Memória em Word: conferir no Word de verdade loja com mais de 10 lotes (quebra de página e legenda) | aberto | C1-R03 |
 
-## Verificados (corrigidos e re-testados) (52)
+## Verificados (corrigidos e re-testados) (68)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -74,11 +80,16 @@ Atualizada em 24/12/2026, 17:17 · app v0.29.10 · ciclo 1 · 110 achado(s), 22 
 | F-045 | crítica | Triagem | não funciona como deveria | Triagem: escolher no Turno um dia que já foi fechado (ex.: ontem, por engano no calendário) junta o turno aberto com esse dia e apaga a memória de cálculo dele sem perguntar; o conserto do F-032 não cobre a data inteira, então pedir confirmação | verificado | C1-R01 |
 | F-061 | crítica | Pedidos de atacado | não funciona como deveria | Pedidos de atacado: Cód. interno igual ao de um produto da pré-transferência de hoje junta os dois e muda o Un/cx do outro para 1, sem aviso — o HAMB BOVINO da Loja 12 vai de 5 para 67 caixas, e corrigir o código não desfaz (fica 60) | verificado | C1-R02 |
 | F-071 | crítica | Separação das lojas | não funciona como deveria | Separação, NF com problema (SEFAZ): produto que está na pré e também entrou como item fora da pré na mesma loja divide uma Qtde separada só — as duas linhas mostram o mesmo número e a Folha de separação com NF imprime a quantidade duas vezes | verificado | C1-R02 |
+| F-083 | crítica | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Enter na última linha de uma tabela não anda e deixa o cursor no fim do número: o número seguinte gruda no anterior — no atacado 4 caixas viraram 410 e na Pesagem 298 kg viraram 298.312,5 kg, sem aviso | verificado | C1-R02 |
+| F-100 | crítica | Pesagem | não funciona como deveria | Pesagem: Tab depois de corrigir Peso da cx, Peças/cx ou Peso emb volta para o Peso bruto marcado, e o próximo número digitado troca o peso já pesado | verificado | C1-R03 |
+| F-108 | crítica | Triagem | não funciona como deveria | Depois do Novo dia na mesma data, um pedido que chega apaga a memória de cálculo guardada do dia fechado, sem senha e sem aviso | verificado | C1-R03 |
+| F-114 | crítica | Pesagem | não funciona como deveria | Pesagem, + fornecedor: Enter nas Caixas fecha a janela e descarta o que foi digitado (conserto do F-105 na v0.29.11) | verificado | C1-R03 |
 | F-003 | alta | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Falta 'Pular para o conteúdo': na Pesagem o primeiro campo só chega no 35º Tab (antes passam 23 itens do menu e 6 botões da barra de cima) | verificado | - |
 | F-015 | alta | Triagem | navegação por teclado | Triagem: o botão 'Importar PDFs (Bluesoft ou atacado)' não recebe foco — com o banco vazio não dá para começar o turno só com teclado | verificado | C1-R01 |
 | F-016 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Botões que o app esconde continuam na tela: 'Usar pedido de exemplo' (tirado na v0.25.0) segue na Triagem logo depois do Responsável, e 'Atalho do app' não some no app instalado | verificado | C1-R01 |
 | F-028 | alta | Triagem | não funciona como deveria | Novo dia: a janela abre com o foco em 'Novo dia mesmo assim'; Enter duas vezes (botão + janela) zera o turno | verificado | C1-R01 |
 | F-029 | alta | Triagem | não funciona como deveria | Triagem: Enter em Unitário/Peso/Não separar, num filtro ou em 'Abrir / fechar todos' tira o cursor do lugar; o Tab seguinte volta ao 1º cartão (36 Tab para voltar à LASANHA) | verificado | C1-R01 |
+| F-038 | alta | Triagem | não funciona como deveria | Novo dia, voltar o turno pelo Histórico de dias e fazer o Novo dia de novo conta a pesagem do mesmo dia duas vezes na média de caixa (kg médio do fornecedor muda sem aviso) | verificado | C1-R01 |
 | F-041 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Triagem: 'Caixas que desceram' digitado como a tela escreve (1.130) vira 1 caixa — o ponto de milhar é lido como vírgula | verificado | C1-R01 |
 | F-042 | alta | Triagem | ideia de teste | Testar junto com o conserto do F-029: na Triagem, um Enter a mais depois de classificar não pode desclassificar o produto (F-034) nem classificar o produto seguinte sem ninguém olhar — hoje isso não acontece só porque o cursor se perde | verificado | C1-R01 |
 | F-055 | alta | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Outras janelas perigosas abrem com o cursor no botão que apaga: Enter duas vezes em 'Nunca separar' (Triagem) tira o produto de hoje e das próximas importações; 'Zerar cadastros' apaga banco de tara, paletização e médias | verificado | C1-R01 |
@@ -91,10 +102,15 @@ Atualizada em 24/12/2026, 17:17 · app v0.29.10 · ciclo 1 · 110 achado(s), 22 
 | F-074 | alta | Separação das lojas | não funciona como deveria | Separação: 'Tirar loja' não tira a loja adicionada quando ela tem Frigorífico, Transferência ou observação — o botão some, a loja continua na tela e na Folha de separação ('Frigorífico: 5 caixas') e nada avisa | verificado | C1-R02 |
 | F-079 | alta | Separação das lojas | navegação por teclado | Separação: Enter duas vezes no 'Tirar' do item de peso tira o item e marca 'Frigorífico: palete fechado' na loja — depois de tirar, o cursor cai no botão 'Palete fechado' e a folha passa a pedir um palete que ninguém pediu, sem aviso | verificado | C1-R02 |
 | F-084 | alta | Empilhador | acréscimo para ficar mais eficiente | Empilhador: uma letra em 'Quem desceu' escolhe calado o 1º nome da equipe que começa com ela — 'c' vira CASSIO (não CLEVERTON), 'r' RODOLFO, 'e' EMERSON, 'g' GIULIANO — e os pallets contam ponto para a pessoa errada | verificado | C1-R02 |
+| F-086 | alta | Separação das lojas | navegação por teclado | Separação, Pendentes da semana: Enter duas vezes em 'Separado' dá baixa também no produto de baixo — o cursor cai no 'Separado' da linha seguinte e o 2º Enter marca, sem aviso | verificado | C1-R02 |
 | F-087 | alta | Triagem | não funciona como deveria | Triagem, Dividir por loja: com 'Dividir todas as caixas' ligado e todas as lojas em 'Fixar cx', a sobra não vai para loja nenhuma, mas o cartão diz 'divididas entre as lojas' — Separação e Pesagem somam 77 e o Empilhador manda descer 79 | verificado | C1-R02 |
 | F-088 | alta | Pedidos de atacado | não funciona como deveria | Pedidos de atacado: tirar o pedido do dia depois de desmarcar uma loja apaga o registro dessa loja — os 4 cx da Loja 3 somem de 'Pedido que não foi separado', da Expedição e dos Pendentes da semana | verificado | C1-R02 |
 | F-089 | alta | Pedidos de atacado | não funciona como deveria | Pedidos de atacado: importar de novo um pedido que foi tirado do dia traz o pedido de volta, mas as linhas continuam como 'pedido tirado do dia' na Expedição — vão para Pendentes da semana e relatórios como não separadas, sendo separadas | verificado | C1-R02 |
+| F-093 | alta | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Conserto do F-055 só pega janela com botão vermelho: 'Restaurar a cópia', 'Restaurar backup', 'Abrir o turno' e 'Trocar pelo pedido de exemplo' trocam o dia inteiro e continuam abrindo no botão que troca — Enter duas vezes restaura uma cópia antiga | verificado | C1-R02 |
 | F-094 | alta | Separação das lojas | não funciona como deveria | Separação: '+ Item de peso' de um produto que a loja já tem no pedido se junta à linha do pedido e fica sem 'Tirar' — 12 kg lançados por engano na Loja 31 só saem com 'Não separou', que tira também os 60 kg do pedido | verificado | C1-R02 |
+| F-102 | alta | Pesagem | navegação por teclado | Pesagem, + fornecedor: Tab depois de digitar o fornecedor tira o cursor da janela e as Caixas digitadas se perdem | verificado | C1-R03 |
+| F-103 | alta | Pesagem | navegação por teclado | Pesagem com "Só o que falta pesar": Tab depois do peso joga o cursor no "+ fornecedor" do lote seguinte; o número seguinte some e o Enter abre uma janela | verificado | C1-R03 |
+| F-117 | alta | Pesagem | não funciona como deveria | Pesagem, Tara palete: mudar a origem com a seta joga o cursor no '+ Az' e o Enter soma um pallet a mais (tara em dobro) | verificado | C1-R03 |
 | F-004 | média | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Depois de abrir uma tela pela busca rápida (Ctrl+K → Enter) o foco volta para o começo da página; o Tab seguinte cai no menu e um Enter ali abre outra tela | verificado | - |
 | F-006 | média | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Painel do dia, Empilhador (Unitário) e Expedição: depois de editar um campo e apertar Tab, o cursor se perde e o próximo Tab começa do menu | verificado | - |
 | F-011 | média | Painel do dia | navegação por teclado | Painel do dia: Enter no título 'Amarração por fornecedor' (fechar ou abrir) ou em 'Mostrar todas as 45 pendentes' tira o cursor do lugar — o próximo Tab começa no topo do Painel | verificado | C1-R01 |
@@ -116,11 +132,17 @@ Atualizada em 24/12/2026, 17:17 · app v0.29.10 · ciclo 1 · 110 achado(s), 22 
 | F-076 | média | Separação das lojas | acréscimo para ficar mais eficiente | Separação: com 'Todas' as lojas na tela não há como pular de uma loja para a seguinte — o Tab passa por todos os botões de cada linha (31 a 69 Tab entre lojas) e anotar quem separou nas 12 lojas do pedido de exemplo levou 840 teclas | verificado | C1-R02 |
 | F-077 | média | Separação das lojas | navegação por teclado | Separação, janela 'Quem fez este item': depois do Enter num nome o cursor some, e o Tab seguinte recomeça no 1º nome da lista | verificado | C1-R02 |
 | F-078 | média | Separação das lojas | navegação por teclado | Separação: Enter no último campo das janelas '+ Item fora da pré' e '+ Item de peso' não grava nem avisa — é preciso Tab até 'Salvar' ou 'Adicionar' e Enter | verificado | C1-R02 |
+| F-104 | média | Pesagem | navegação por teclado | Pesagem, janela da Tara palete: depois de somar um pallet de média (+ Az ou + Mr) o cursor sai da janela | verificado | C1-R03 |
+| F-105 | média | Pesagem | navegação por teclado | Pesagem, + fornecedor: a janela abre no Salvar (7 Shift+Tab até o campo Fornecedor) e Enter nas Caixas não grava | verificado | C1-R03 |
+| F-109 | média | Empilhador | navegação por teclado | Empilhador: depois de tirar a linha do ressuprimento o cursor fica no 'Quem desceu' com o nome marcado, e digitar outro nome troca quem começou | verificado | C1-R03 |
+| F-115 | média | Pesagem | não funciona como deveria | Pesagem com 'Só o que falta pesar': loja já toda pesada continua na tela como tabela vazia (regressão do conserto do F-103) | verificado | C1-R03 |
+| F-119 | média | Pesagem | não funciona como deveria | Pesagem com 'Só o que falta pesar': loja já toda pesada continua na tela só com o título e a tabela vazia | verificado | C1-R03 |
 | F-069 | baixa | Pedidos de atacado | layout / visual | Pedidos de atacado: o campo Cód. interno é estreito e corta o código de 13 dígitos ('78900000000…') — para conferir o código é preciso entrar no campo e andar com as setas | verificado | C1-R02 |
 | F-080 | baixa | Separação das lojas | acréscimo para ficar mais eficiente | Separação: F5 volta o filtro 'Loja' para 'Todas' — quem estava numa loja recomeça do topo da lista e precisa escolher a loja de novo | verificado | C1-R02 |
 | F-081 | baixa | Painel do dia | navegação por teclado | Painel do dia: depois do Enter em 'Mostrar todas as 45 pendentes' o cursor fica no botão (agora 'Mostrar só 8'), mas o botão desce para o fim da lista e a tela não rola: quem usa o teclado não vê onde está o cursor | verificado | C1-R02 |
 | F-090 | baixa | Separação das lojas | não funciona como deveria | Separação: o THIAGO (conferente automático) não sai de 'Separaram o peso' quando está sozinho — Enter no nome não faz nada e a Expedição continua com 'THIAGO 4' em Pesos | verificado | C1-R02 |
 | F-091 | baixa | Empilhador | não funciona como deveria | Empilhador: o 'Subtotal Unitário' da coluna Pedido soma unidades com caixas do atacado (40.638 un + 65 cx = '40.703'), na tela e na folha do Empilhador | verificado | C1-R02 |
+| F-126 | baixa | Pesagem | navegação por teclado | Pesagem, janela da Tara palete: depois de 'Tirar' um pallet o cursor sai para a página | verificado | C1-R03 |
 
 ## Decididos (o usuário escolheu manter) (4)
 
@@ -131,13 +153,15 @@ Atualizada em 24/12/2026, 17:17 · app v0.29.10 · ciclo 1 · 110 achado(s), 22 
 | F-059 | média | Empilhador | não funciona como deveria | Empilhador, ressuprimento: pallets digitados com letra ('5p') apagam os 5 pallets já gravados sem aviso — a linha fica sem número e os pallets voltam para quem começou | decidido | C1-R02 |
 | F-063 | média | Pedidos de atacado | não funciona como deveria | Pedidos de atacado: 'Adicionar loja' aceita meia caixa (2,5) sem aviso — a tela fica com '2.5' (com ponto) e 'Vai separar: 25,5 cx', e a Separação manda 3 caixas | decidido | C1-R02 |
 
-## Rejeitados pelo Juiz (3)
+## Rejeitados pelo Juiz (5)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
+| F-118 | crítica | Pesagem | não funciona como deveria | Pesagem, + fornecedor: Enter no campo recém-digitado (Caixas) joga o número fora e fecha a janela | rejeitado | C1-R03 |
 | F-027 | alta | Triagem | não funciona como deveria | Triagem: um Ctrl+Z a mais apaga o pedido importado inteiro (157 linhas) e não há como refazer; o aviso só diz 'Desfeito' | rejeitado | C1-R01 |
 | F-054 | alta | Painel do dia | não funciona como deveria | T-010 não prova o positivo 'o F5 mantém o que já saiu do campo' do Juiz do Painel: com Tab e F5 em seguida, os dois números da amarração somem | rejeitado | C1-R01 |
 | F-085 | média | Separação das lojas | ideia de teste | Testar 'Pendentes da semana' só com teclado: Enter duas vezes em 'Separado' pode dar baixa também no produto da linha de baixo — nenhum teste da rodada passou por esses botões | rejeitado | C1-R02 |
+| F-113 | média | Memória de cálculo | ideia de teste | Testar: memória de uma loja com muitos lotes continua legível no PDF de 1 página e nenhum lote se perde | rejeitado | C1-R03 |
 
 ## Segurança (1)
 
@@ -261,51 +285,72 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-081 | Separação das lojas | Separação das lojas: a janela 'Tirar <item> da loja' (item fora da pré) abre no Cancelar (F-055) — dois Enter não tiram o item | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R02-correcoes/separacao-tirar-item-fora-comeca-no-cancelar.json |
 | T-082 | Separação das lojas | Separação das lojas: a janela 'Tirar a NF' abre no Cancelar (F-055) — dois Enter não apagam a NF anotada | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R02-correcoes/separacao-tirar-nf-comeca-no-cancelar.json |
 | T-083 | Triagem | Triagem: a janela 'Nunca separar' abre no Cancelar (F-055) — dois Enter não mandam o produto para a lista fixa | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R02-correcoes/triagem-nunca-separar-comeca-no-cancelar.json |
-| T-084 | Separação das lojas | Diabo: Separação, Pendentes da semana — Enter duas vezes em 'Separado' dá baixa também no produto de baixo | falhou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R02/diabo-pendentes-enter-duas-vezes.json |
+| T-084 | Separação das lojas | Diabo: Separação, Pendentes da semana — Enter duas vezes em 'Separado' dá baixa também no produto de baixo | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R02/diabo-pendentes-enter-duas-vezes.json |
 | T-085 | Separação das lojas | Diabo: Separação, 'Tirar loja' (loja adicionada) — Enter a mais depois de tirar não muda outra loja | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R02/diabo-tirar-loja-enter-duas-vezes.json |
 | T-086 | Triagem | Auditor: Triagem — 'Dividir por loja' só com teclado: a soma das caixas das lojas fecha com as Caixas que desceram (Dividir todas, + / Limpar e todas as lojas fixas) | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R02/auditor-triagem-dividir-por-loja-soma.json |
 | T-087 | Pedidos de atacado | Auditor: Pedidos de atacado — tirar o pedido depois de desmarcar uma loja apaga o registro da loja desmarcada em 'Pedido que não foi separado' | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R02/auditor-atacado-tirar-pedido-perde-loja-desmarcada.json |
 | T-088 | Pedidos de atacado | Auditor: Pedidos de atacado — importar de novo um pedido que foi tirado do dia deixa as 8 linhas como 'pedido tirado do dia' na Expedição | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R02/auditor-atacado-reimportar-depois-de-tirar.json |
 | T-089 | Separação das lojas | Auditor: Separação — o THIAGO (conferente automático) não sai de 'Separaram o peso' quando está sozinho: Enter no nome não tira | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R02/auditor-separacao-tirar-thiago-do-peso.json |
 | T-090 | Empilhador | Auditor: Empilhador — a coluna Pedido do 'Subtotal Unitário' soma unidades com as caixas do atacado | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R02/auditor-empilhador-subtotal-mistura-unidades.json |
-| T-091 | Banco de tara e paletização | Diabo: Cadastros, cópias do navegador — Enter duas vezes em 'Restaurar' troca o dia por uma cópia antiga (F-055 não cobre botão azul) | falhou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R02/diabo-restaurar-copia-enter-duas-vezes.json |
+| T-091 | Banco de tara e paletização | Diabo: Cadastros, cópias do navegador — Enter duas vezes em 'Restaurar' troca o dia por uma cópia antiga (janela de trocar dados que o F-055 não cobriu) | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R02/diabo-restaurar-copia-enter-duas-vezes.json |
 | T-092 | Separação das lojas | Diabo: Separação, '+ Item de peso' de produto que a loja já tem no pedido — linha juntada sem 'Tirar' | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R02/diabo-item-de-peso-produto-ja-na-loja.json |
 | T-093 | Separação das lojas | Diabo: Separação com 'Todas' — tirar o item de peso da Loja 8 leva cursor e tela ao topo (F-079); voltar custa 200 Tab | falhou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R02/diabo-tirar-peso-com-todas-as-lojas.json |
-| T-094 | Empilhador | Diabo: Empilhador, ressuprimento — depois de tirar a linha, 'kel' + Tab no 'Quem desceu' marcado troca quem começou | falhou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R02/diabo-ressuprimento-depois-de-tirar.json |
-| T-095 | Pesagem | Pesagem: 12,5 e 1.130 em Qtd cxs avisam | passou | válido com ressalva | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-erro-caixas-quebradas.json |
-| T-096 | Pesagem | Pesagem: com media de caixa cadastrada, peso errado fica fora da media | passou | válido com ressalva | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-erro-fora-da-media.json |
-| T-097 | Pesagem | Pesagem: erros comuns no Peso bruto | passou | válido | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-erros-peso.json |
-| T-098 | Pesagem | Pesagem: F5 no meio do preenchimento | passou | válido | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-f5-no-meio.json |
-| T-099 | Pesagem | Pesagem: filtro Loja pelo teclado | invalido | refazer | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-filtro-loja.json |
-| T-100 | Pesagem | Pesagem: + fornecedor, caminho com as teclas que a janela exige | passou | válido | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-fornecedor-completo.json |
-| T-101 | Pesagem | Pesagem: Nao separou pelo teclado | passou | válido | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-nao-separou.json |
-| T-102 | Pesagem | Pesagem: Só o que falta pesar + Enter | passou | válido | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-so-falta-enter.json |
-| T-103 | Pesagem | Pesagem: letra na tara do conferente | passou | válido | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-tara-palete-letra.json |
-| T-104 | Pesagem | Pesagem: tara do palete pela janela, so teclado | passou | válido | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-tara-palete.json |
-| T-105 | Pesagem | Pesagem: turno com duas lojas em sequencia, so teclado, liquidos conferidos a mao | passou | válido | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-turno-duas-lojas.json |
-| T-106 | Pesagem | Pesagem: Enter no ultimo lote da ultima loja e continuar digitando | falhou | válido com ressalva | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-enter-ultimo-lote-do-dia.json |
-| T-107 | Pesagem | Pesagem: letra em pecas | falhou | válido com ressalva | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-erro-letra-pecas.json |
-| T-108 | Pesagem | Pesagem: letra em peso-da-cx | falhou | válido com ressalva | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-erro-letra-peso-da-cx.json |
-| T-109 | Pesagem | Pesagem: letra em peso-emb | falhou | válido com ressalva | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-erro-letra-peso-emb.json |
-| T-110 | Pesagem | Pesagem: virgula esquecida (31250 no lugar de 312,50) | falhou | válido | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-erro-peso-absurdo.json |
-| T-111 | Pesagem | Pesagem: peso com ponto de milhar sem virgula (1.068) | falhou | válido | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-erro-ponto-milhar.json |
-| T-112 | Pesagem | Pesagem: F5 mantem a loja do filtro | falhou | válido | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-filtro-loja-f5.json |
-| T-113 | Pesagem | Pesagem: + fornecedor com letra nas Caixas | falhou | válido | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-fornecedor-caixas-com-letra.json |
-| T-114 | Pesagem | Pesagem: + fornecedor, Enter no ultimo campo grava | falhou | válido | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-fornecedor-enter.json |
-| T-115 | Pesagem | Pesagem: + fornecedor, escolher Frigol e Tab para Caixas | falhou | válido | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-fornecedor-tab.json |
-| T-116 | Pesagem | Pesagem: Só o que falta pesar + Tab depois do peso | falhou | válido | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-so-falta-tab.json |
-| T-117 | Pesagem | Pesagem: Tab depois de corrigir pecas | falhou | válido com ressalva | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-tab-depois-de-pecas.json |
-| T-118 | Pesagem | Pesagem: Tab depois de corrigir peso-emb | falhou | válido com ressalva | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-tab-depois-de-peso-emb.json |
-| T-119 | Pesagem | Pesagem: Tab depois de corrigir Peso da cx nao pode voltar para o Peso bruto | falhou | válido | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-tab-depois-de-peso-da-cx.json |
-| T-120 | Pesagem | Pesagem: depois de + Az o cursor fica dentro da janela | falhou | válido | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-tara-janela-foco-apos-somar.json |
-| T-121 | Memória de cálculo | Memoria: reimprimir a memória de um dia já fechado | invalido | refazer | C1-R03 | .tribunal/cenarios/C1-R03/memoria-dia-anterior.json |
-| T-122 | Memória de cálculo | Memoria: gerar pelo teclado e conferir contas | passou | válido com ressalva | C1-R03 | .tribunal/cenarios/C1-R03/memoria-gerar-conferir.json |
-| T-123 | Memória de cálculo | Memoria: líquido negativo e lote sem tara | falhou | válido com ressalva | C1-R03 | .tribunal/cenarios/C1-R03/memoria-lote-errado.json |
-| T-124 | Memória de cálculo | Memoria: pesagem corrigida depois de gerada | falhou | válido com ressalva | C1-R03 | .tribunal/cenarios/C1-R03/memoria-mudou-depois.json |
-| T-125 | Memória de cálculo | Memoria: sem peso e Enter duas vezes | passou | válido com ressalva | C1-R03 | .tribunal/cenarios/C1-R03/memoria-vazia-e-enter-duas-vezes.json |
-| T-126 | Triagem | Dia fechado (F-045): mudar o Turno para um dia já fechado pede a senha do administrador | passou | válido | C1-R03 | .tribunal/cenarios/C1-R02/claude-dia-fechado-senha.json |
-| T-127 | Pesagem | Pesagem (D-002): ↓ e Enter no último lote da loja vão para o 1º lote da próxima, com o título à vista e aviso | passou | válido | C1-R03 | .tribunal/cenarios/C1-R02/claude-pesagem-entre-lojas.json |
-| T-128 | Separação das lojas | Separação (D-003): PageDown vai para a próxima loja e PageUp volta, com o cursor no 'escolher ▾' e o título à vista | passou | válido com ressalva | C1-R03 | .tribunal/cenarios/C1-R02/claude-separacao-pagedown.json |
+| T-094 | Empilhador | Diabo: Empilhador, ressuprimento — depois de tirar a linha, o que uma tecla a mais faz no 'Quem desceu' marcado | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R02/diabo-ressuprimento-depois-de-tirar.json |
+| T-095 | Pesagem | Pesagem: 12,5 e 1.130 em Qtd cxs avisam | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-erro-caixas-quebradas.json |
+| T-096 | Pesagem | Pesagem: com media de caixa cadastrada, peso errado fica fora da media | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-erro-fora-da-media.json |
+| T-097 | Pesagem | Pesagem: erros comuns no Peso bruto | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-erros-peso.json |
+| T-098 | Pesagem | Pesagem: F5 no meio do preenchimento | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-f5-no-meio.json |
+| T-099 | Pesagem | Pesagem: filtro Loja pelo teclado | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-filtro-loja.json |
+| T-100 | Pesagem | Pesagem: + fornecedor, caminho com as teclas que a janela exige | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-fornecedor-completo.json |
+| T-101 | Pesagem | Pesagem: Nao separou pelo teclado | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-nao-separou.json |
+| T-102 | Pesagem | Pesagem: Só o que falta pesar + Enter | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-so-falta-enter.json |
+| T-103 | Pesagem | Pesagem: letra na tara do conferente | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-tara-palete-letra.json |
+| T-104 | Pesagem | Pesagem: tara do palete pela janela, so teclado | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-tara-palete.json |
+| T-105 | Pesagem | Pesagem: turno com duas lojas em sequencia, so teclado, liquidos conferidos a mao | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-turno-duas-lojas.json |
+| T-106 | Pesagem | Pesagem: Enter no ultimo lote da ultima loja e continuar digitando | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-enter-ultimo-lote-do-dia.json |
+| T-107 | Pesagem | Pesagem: letra em pecas | falhou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-erro-letra-pecas.json |
+| T-108 | Pesagem | Pesagem: letra em peso-da-cx | falhou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-erro-letra-peso-da-cx.json |
+| T-109 | Pesagem | Pesagem: letra em peso-emb | falhou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-erro-letra-peso-emb.json |
+| T-110 | Pesagem | Pesagem: virgula esquecida (31250 no lugar de 312,50) | falhou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-erro-peso-absurdo.json |
+| T-111 | Pesagem | Pesagem: peso com ponto de milhar sem virgula (1.068) | falhou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-erro-ponto-milhar.json |
+| T-112 | Pesagem | Pesagem: F5 mantem a loja do filtro | falhou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-filtro-loja-f5.json |
+| T-113 | Pesagem | Pesagem: + fornecedor com letra nas Caixas | falhou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-fornecedor-caixas-com-letra.json |
+| T-114 | Pesagem | Pesagem: + fornecedor, Enter no ultimo campo grava | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-fornecedor-enter.json |
+| T-115 | Pesagem | Pesagem: + fornecedor, escolher Frigol e Tab para Caixas | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-fornecedor-tab.json |
+| T-116 | Pesagem | Pesagem: Só o que falta pesar + Tab depois do peso | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-so-falta-tab.json |
+| T-117 | Pesagem | Pesagem: Tab depois de corrigir pecas | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-tab-depois-de-pecas.json |
+| T-118 | Pesagem | Pesagem: Tab depois de corrigir peso-emb | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-tab-depois-de-peso-emb.json |
+| T-119 | Pesagem | Pesagem: Tab depois de corrigir Peso da cx nao pode voltar para o Peso bruto | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-tab-depois-de-peso-da-cx.json |
+| T-120 | Pesagem | Pesagem: depois de + Az o cursor fica dentro da janela | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-tara-janela-foco-apos-somar.json |
+| T-121 | Memória de cálculo | Memoria: reimprimir a memória de um dia já fechado | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/memoria-dia-anterior.json |
+| T-122 | Memória de cálculo | Memoria: gerar pelo teclado e conferir contas | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/memoria-gerar-conferir.json |
+| T-123 | Memória de cálculo | Memoria: líquido negativo e lote sem tara | falhou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/memoria-lote-errado.json |
+| T-124 | Memória de cálculo | Memoria: pesagem corrigida depois de gerada | falhou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/memoria-mudou-depois.json |
+| T-125 | Memória de cálculo | Memoria: sem peso e Enter duas vezes | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/memoria-vazia-e-enter-duas-vezes.json |
+| T-126 | Triagem | Dia fechado (F-045): mudar o Turno para um dia já fechado pede a senha do administrador | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R02/claude-dia-fechado-senha.json |
+| T-127 | Pesagem | Pesagem (D-002): ↓ e Enter no último lote da loja vão para o 1º lote da próxima, com o título à vista e aviso | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R02/claude-pesagem-entre-lojas.json |
+| T-128 | Separação das lojas | Separação (D-003): PageDown vai para a próxima loja e PageUp volta, com o cursor no 'escolher ▾' e o título à vista | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R02/claude-separacao-pagedown.json |
+| T-129 | Memória de cálculo | Diabo: 2ª leva na mesma data, a correção do peso não chega à memória | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/diabo-dia-fechado-memoria-congela.json |
+| T-130 | Pesagem | Diabo: Enter no último campo e digitar sem pausa | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/diabo-fim-tabela-enter.json |
+| T-131 | Pesagem | Diabo: ArrowDown no último campo e digitar sem pausa | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/diabo-fim-tabela-arrowdown.json |
+| T-132 | Pesagem | Diabo: + fornecedor, 3 caixas e Enter grava as caixas | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/diabo-fornecedor-enter-caixas.json |
+| T-133 | Pesagem | Diabo: mudar as caixas do outro fornecedor de 3 para 8 e Enter | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/diabo-fornecedor-enter-troca-caixas.json |
+| T-134 | Pesagem | Diabo: Só falta, 3 pesos seguidos com Enter | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/diabo-so-falta-3-lotes-enter.json |
+| T-135 | Pesagem | Diabo: Só falta, 3 pesos seguidos com ArrowDown | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/diabo-so-falta-3-lotes-arrowdown.json |
+| T-136 | Pesagem | Diabo: com Só o que falta pesar, loja 100% pesada não aparece | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/diabo-so-falta-loja-pesada.json |
+| T-137 | Pesagem | Diabo: trocar a origem da tara com a seta e Enter | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/diabo-tara-origem-setas.json |
+| T-138 | Pesagem | Auditor: mudar as caixas pelo + fornecedor desfaz o aceito | falhou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/auditor-aceito-depois-fornecedor.json |
+| T-139 | Divergências | Auditor: memória de cálculo dentro da Divergência fecha com dois fornecedores | falhou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/auditor-divergencia-memoria-dois-fornecedores.json |
+| T-140 | Folhas e PDFs | Auditor: Folha Pesagem fecha a conta do lote com dois fornecedores | falhou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/auditor-folha-pesagem-dois-fornecedores.json |
+| T-141 | Pesagem | Auditor: texto de fora da média com dois fornecedores | falhou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/auditor-fora-media-dois-fornecedores.json |
+| T-142 | Pesagem | Auditor: + fornecedor, corrigir 2 para 5 caixas e Enter | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/auditor-fornecedor-enter-corrigir.json |
+| T-143 | Pesagem | Auditor: + fornecedor, Enter no campo Caixas grava o que acabou de ser digitado | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/auditor-fornecedor-enter-perde-caixas.json |
+| T-144 | Pesagem | Auditor: + fornecedor aceita meia caixa | falhou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/auditor-fornecedor-meia-caixa.json |
+| T-145 | Memória de cálculo | Auditor: a partir de quantos lotes a loja passa de uma página no PDF da memória | falhou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/auditor-memoria-muitos-lotes.json |
+| T-146 | Pesagem | Auditor: Só o que falta pesar esconde a loja já toda pesada | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/auditor-so-falta-loja-completa.json |
+| T-147 | Pesagem | Auditor: Tirar pallet na janela da tara mantém o cursor na janela | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/auditor-tirar-pallet-foco.json |
+| T-148 | Memória de cálculo | Juiz: dia fechado sem peso, o pedido que chega depois congela o 1º peso na memória | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/juiz-dia-fechado-sem-peso-2a-leva-congela.json |
+| T-149 | Pesagem | Juiz: Enter duas vezes no Tirar pallet tira os dois | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/juiz-tirar-pallet-enter-duas-vezes.json |
 
 ## Teclado por tela (nota 0 a 5)
 
@@ -314,8 +359,9 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | Pedidos de atacado | 1 | F-083 | C1-R02 |
 | Empilhador | 1 | T-094 | C1-R02 |
 | App inteiro (menu, barra de cima, busca, login, tema) | 2 | v0.29.8: 'Pular para a tela' no 1º Tab, a busca leva à tela e devolve o cursor, janelas seguram o Tab e devolvem o cursor, Importar PDFs no Tab, menu só ícones abre com o teclado. Para o 3: escolher a tela no menu deixa o cursor no link (~30 Tabs até o 1º item da tela) e botões escondidos aparecem no Tab (F-016). Para o 4: Esc desfaz o campo (F-005). Para o 5: Copiar cód. pelo teclado (F-024) e lista de atalhos (Ctrl+/). | C1-R01 |
+| Memória de cálculo | 3 | 31 Tabs até o 1º botão; marca de cursor ao chegar pela busca | C1-R03 |
 | Painel do dia | 2 | v0.29.8: Enter no título da Amarração e em 'Mostrar todas' deixa o cursor no lugar (F-011); o Tab não se perde quando a linha completa sai da lista (F-006). Setas, Enter, Tab e marca de foco funcionam (tabelas 8/9). Para o 3: pelo menu o 1º campo (Cx/camada) fica a 39 Tabs (10 pelo 'Pular para a tela'). Para o 4: Esc desfaz (F-005) e o F5 não perde o número ainda no campo (F-013). | C1-R01 |
-| Pesagem | 1 | Provisória (preparação, régua de references/teclado.md): ↓ ou Enter logo depois de digitar o Peso bruto podem gravar caixas erradas (F-001, a validar). Setas, Tab e marca de foco funcionam; o 1º campo fica a ~35 Tabs (F-003); Esc não desfaz (F-005). | - |
+| Pesagem | 3 | Falta Esc no campo (F-005) e voltar de loja sem dezenas de Shift+Tab | C1-R03 |
 | Separação das lojas | 1 | F-086 | C1-R02 |
 | Triagem | 1 | v0.29.8: cursor fica no lugar depois do Enter (F-029), Enter repetido não desclassifica (F-034), Novo dia começa no Cancelar (F-028), Importar PDFs no Tab (F-015), data só vale com Enter (F-032), 1 Tab do 'Pular para a tela' até o Turno. Fica em 1 por causa do F-016: 'Usar pedido de exemplo' (escondido desde a v0.25.0) está no caminho do Tab e Enter duas vezes troca o dia pelo exemplo (T-040). Para o 2: esconder de verdade (F-016). Para o 3: abrir o cartão pelo teclado (F-035), setas entre cartões (F-048) e marca de foco no botão do calendário da data. | C1-R01 |
 
@@ -325,13 +371,13 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 |---|---|---|---|---|---|---|
 | C1-R01 | tribunal | Abertura e navegação geral + Painel do dia + Triagem | 33 (18 / 0) | F-003, F-004, F-005, F-006, F-007, F-008, F-009, F-010, F-011, F-012, F-013, F-014, F-015, F-016, F-017, F-018, F-019, F-020, F-021, F-022, F-023, F-024, F-025, F-026, F-027, F-028, F-029, F-030, F-031, F-032, F-033, F-034, F-035, F-036, F-037, F-038, F-039, F-040, F-041, F-042, F-043, F-044, F-045, F-046, F-047, F-048, F-049, F-050, F-051, F-052, F-053, F-054, F-055, S-001 | 18/12/2026, 18:34 | [C1-R01](rodadas/C1-R01.md) |
 | C1-R02 | tribunal | Pedidos de atacado + Empilhador + Separação das lojas | 23 (23 / 0) | F-056, F-057, F-058, F-059, F-060, F-061, F-062, F-063, F-064, F-065, F-066, F-067, F-068, F-069, F-070, F-071, F-072, F-073, F-074, F-075, F-076, F-077, F-078, F-079, F-080, F-081, F-082, F-083, F-084, F-085, F-086, F-087, F-088, F-089, F-090, F-091, F-092, F-093, F-094, F-095 | 20/12/2026, 01:23 | [C1-R02](rodadas/C1-R02.md) |
-| C1-R03 | tribunal | Pesagem + Memória de cálculo | - |  | aberta | - |
+| C1-R03 | tribunal | Pesagem + Memória de cálculo | 55 (0 / 0) | F-096, F-097, F-100, F-101, F-108, F-114, F-116, F-120, F-121, F-123, F-124, F-098, F-099, F-102, F-103, F-104, F-105, F-106, F-107, F-109, F-110, F-111, F-112, F-113, F-115, F-117, F-118, F-119, F-122, F-125, F-126, F-127, F-128, F-129 | 24/12/2026, 18:04 | [C1-R03](rodadas/C1-R03.md) |
 
 ## Plano do ciclo 1
 
 - ✅ R01: Abertura e navegação geral + Painel do dia + Triagem
 - ✅ R02: Pedidos de atacado + Empilhador + Separação das lojas
-- ⏳ R03: Pesagem + Memória de cálculo
+- ✅ R03: Pesagem + Memória de cálculo
 - ⬜ R04: Pallets 3D + Folhas e PDFs
 - ⬜ R05: Expedição (grade) + Painel da expedição + Modo TV
 - ⬜ R06: Divergências + Controle de pedidos

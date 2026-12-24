@@ -1,0 +1,44 @@
+{
+ "nome": "Juiz: Enter duas vezes no Tirar pallet tira os dois",
+ "tela": "#peso",
+ "prep": [
+  "amostra",
+  {
+   "js": "S.peso['1335241|640058']={H:312.5,pal:[{o:'a',kg:30},{o:'m',kg:25}],M:55};mudou();desenhar();"
+  }
+ ],
+ "bibliotecas": false,
+ "passos": [
+  {
+   "focar": "[data-pal=\"1335241|640058\"]"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "focar": "[data-tira=\"0\"]"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,120)"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "mostrar": "document.querySelectorAll('#palLista [data-i]').length+' pallets; tot '+document.querySelector('#palTot').textContent"
+  },
+  {
+   "conferir": {
+    "js": "document.querySelectorAll('#palLista [data-i]').length===1"
+   }
+  }
+ ],
+ "objetivo": "Conserto do F-126: depois de tirar um pallet, um Enter a mais não pode tirar o outro. focar pula a navegação até a janela e até o Tirar; a parte testada são os dois Enter.",
+ "relogio": "2026-12-18T22:30:00"
+}

@@ -1,0 +1,65 @@
+{
+ "nome": "Juiz: dia fechado sem peso, o pedido que chega depois congela o 1º peso na memória",
+ "tela": "#triagem",
+ "prep": [
+  "amostra"
+ ],
+ "relogio": "2026-12-18T22:30:00",
+ "bibliotecas": false,
+ "passos": [
+  {
+   "js": "novoDia()"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "'memHist apos fechar sem peso: '+JSON.stringify(Object.keys(M.memHist||{}))+' fechado='+diaFechado(S.turno)"
+  },
+  {
+   "js": "importarRecs([{pre:'999',orig:'5',dest:'1',cod:'640058',gtin:'640058',prod:'CONTRA FILE',qPed:100}]);dec('640058').tipo='peso';mudou();desenhar();"
+  },
+  {
+   "ir": "#peso"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 80
+  },
+  {
+   "digitar": "31,25"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 900
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 900
+  },
+  {
+   "mostrar": "JSON.stringify([S.peso,Object.values(M.memHist||{}).flatMap(h=>h.lojas).flatMap(g=>g.itens).map(i=>[i.pre,i.bruto,i.aberto||0])])"
+  },
+  {
+   "conferir": {
+    "js": "M.memHist[S.turno].lojas[0].itens[0].bruto===312.5"
+   }
+  }
+ ],
+ "objetivo": "F-116: linha nova, chegada depois do Novo dia, acompanha a correção do peso mesmo quando o dia fechou sem nenhum peso. O Novo dia, a chegada do pedido e a classificação como peso são preparo por código; peso e correção são digitados."
+}

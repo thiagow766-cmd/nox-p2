@@ -217,7 +217,7 @@ function turnoAplicar() {
   if (v === S.turno) return;
   const ano = Number(v.slice(0, 4));
   if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || !(ano >= 2000 && ano <= 2099)) { el.value = S.turno; aviso('Data do turno não aceita (' + v + '). Continua ' + turnoBR() + '.', 'bad'); return; }
-  const vale = () => { S.turno = v; S.turnoFixo = true; el.value = v; mudou(); desenhar(); };
+  const vale = () => { S.turno = v; S.turnoFixo = true; if (diaFechado(v)) S.diaLiberado = v; el.value = v; mudou(); desenhar(); };
   if (diaFechado(v)) { el.value = S.turno; autorizarDiaFechado(v).then(sim => { if (sim) vale(); }); return; }   // F-045 (D-011)
   vale();
 }
@@ -245,7 +245,7 @@ $('exemplo').addEventListener('click', () => {
     mudou(); itens().forEach(i => { const s = SEED[i.cod]; if (s && s.sobra !== undefined && i.calc.aviso) dec(i.cod).caixas = i.calc.aviso.precisa + s.sobra; });
     mudou(); aba = 'todos'; aberto = {}; marcados = {}; desenhar(); msgT('Pedido de exemplo carregado: 14 produtos, 12 lojas. Caixas que desceram e algumas taras são simuladas.', 'ok');
   };
-  if (S.recs.length) janela('Trocar pelo pedido de exemplo?', '<p>O dia atual (' + S.recs.length + ' linhas de pedido) vai ser substituído pelo exemplo, sem ir para o histórico. Os cadastros (banco de tara, paletização, médias) continuam.</p>', [['Usar o exemplo', 'pri', r], ['Cancelar', '', null]]); else r();
+  if (S.recs.length) janela('Trocar pelo pedido de exemplo?', '<p>O dia atual (' + S.recs.length + ' linhas de pedido) vai ser substituído pelo exemplo, sem ir para o histórico. Os cadastros (banco de tara, paletização, médias) continuam.</p>', [['Usar o exemplo', 'pri', r], ['Cancelar', '', null]], 1); else r();
 });
 /** Checklist do fim do turno (14/12): o que ainda falta antes do Novo dia. [{ok, txt, v (tela)}] */
 function checklistTurno() {

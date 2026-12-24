@@ -86,6 +86,15 @@
    "pausa": 300
   },
   {
+   "conferir": {
+    "js": "S.peso['1337106|697892'].H===12",
+    "semErros": true
+   }
+  },
+  {
+   "anotar": "24/12 (F-083): o número fica marcado no fim; o que se digita troca (12), nunca gruda (5512)."
+  },
+  {
    "mostrar": "JSON.stringify(S.peso['1337106|697892'])"
   },
   {

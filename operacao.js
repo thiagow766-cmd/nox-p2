@@ -190,7 +190,8 @@ function enterGrava() {
   const c = $('mcorpo'); if (!c) return;
   c.addEventListener('keydown', e => {
     const t = e.target; if (e.key !== 'Enter' || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey || t.tagName !== 'INPUT' || !/^(numeric|decimal)$/.test(t.inputMode)) return;
-    e.preventDefault(); setTimeout(() => { const b = $('mbox').querySelector('.mbtn .pri[data-mb]'); if (b) b.click(); });   // depois de o navegador terminar o Enter (sugestão escolhida)
+    e.preventDefault(); t.dispatchEvent(new Event('change', { bubbles: true }));   // F-114: sem isso o número recém-digitado se perdia
+    setTimeout(() => { const b = $('mbox').querySelector('.mbtn .pri[data-mb]'); if (b) b.click(); });   // depois de o navegador terminar o Enter (sugestão escolhida)
   });
 }
 /** + Item de peso (12/12): produto de peso que não veio no pedido. Entra como uma linha de pedido do turno (nº "PESO-…"),
@@ -335,10 +336,12 @@ $('v-separacao').addEventListener('click', e => {
   if (e.target.id === 'lojaAdd') { adicionarLoja(); return; }
   if (e.target.id === 'pesoAdd') { adicionarItemPeso(); return; }
   const mt = e.target.closest('[data-mtira]'); if (mt) { const [pre, l] = mt.dataset.mtira.split('|'); S.recs = S.recs.filter(r => !(r.manual && r.pre === pre && r.dest === l)); mudou(); desenhar(); focarBotao('pesoAdd'); aviso('Item de peso tirado da loja ' + l + '.'); return; }
-  const pb = e.target.closest('[data-pend]'); if (pb) { const v = pb.dataset.pend, acao = v.slice(v.lastIndexOf('|') + 1), ks = v.slice(0, v.lastIndexOf('|')).split('~'); M.pendSep = M.pendSep || {};
-    ks.forEach(k => { if (acao === 'desfaz') delete M.pendSep[k]; else if (!M.pendSep[k]) M.pendSep[k] = { como: acao, em: new Date().toISOString(), por: quemAgora() }; }); salvar(); desenhar(); return; }
+  const pb = e.target.closest('[data-pend]'); if (pb) { const tr0 = pb.closest('tr'), nLin = tr0 ? [...tr0.parentNode.children].indexOf(tr0) : -1, v = pb.dataset.pend, acao = v.slice(v.lastIndexOf('|') + 1), ks = v.slice(0, v.lastIndexOf('|')).split('~'); M.pendSep = M.pendSep || {};
+    ks.forEach(k => { if (acao === 'desfaz') delete M.pendSep[k]; else if (!M.pendSep[k]) M.pendSep[k] = { como: acao, em: new Date().toISOString(), por: quemAgora() }; }); salvar(); desenhar();
+    // F-086 (24/12): o cursor fica na LINHA que veio para o lugar, não no botão dela: um Enter a mais não faz nada; o Tab leva ao botão
+    setTimeout(() => { const R = document.querySelectorAll('#v-separacao .pendS tbody tr'), tr = nLin >= 0 && R[Math.min(nLin, R.length - 1)]; if (tr) { tr.tabIndex = -1; tr.focus(); } }, 0); return; }
   if (e.target.id === 'pendTodos') { pendTodos = e.target.checked; desenhar(); return; }
-  const sm = e.target.closest('.pendS > summary'); if (sm) { e.preventDefault(); pendAberto = !pendAberto; desenhar(); return; }
+  const sm = e.target.closest('.pendS > summary'); if (sm) { e.preventDefault(); pendAberto = !pendAberto; desenhar(); setTimeout(() => { const s = document.querySelector('#v-separacao .pendS > summary'); if (s) s.focus(); }, 0); return; }
   const lx = e.target.closest('[data-lojatira]'); if (lx) { const l = lx.dataset.lojatira;
     // F-074 (D-018, 20/12): com frigorífico, transferência ou observação a loja continua na folha; o app avisa em vez de só sumir com o botão
     if (obsLojaTxt(l).length) { aviso('A Loja ' + l + ' continua na folha: ela tem ' + obsLojaTxt(l).join(' · ') + '. Para tirar, desmarque ou apague isso antes.', 'bad'); return; }
@@ -370,7 +373,7 @@ $('v-separacao').addEventListener('click', e => {
 });
 
 /* ---------- Pesagem (aba Peso) ---------- */
-let pesoLoja = '*', pesoSoFalta = false;
+let pesoLoja = '*', pesoSoFalta = false, pesoManter = '';
 TELAS.peso = function () {
   const LP = linhasPeso(), tot = LP.reduce((t, g) => t + g.linhas.length, 0), ok = LP.reduce((t, g) => t + g.linhas.filter(x => !vaz(x.H)).length, 0);
   const neg = LP.reduce((t, g) => t + g.linhas.filter(x => x.st === 'neg').length, 0), fora = LP.reduce((t, g) => t + g.linhas.filter(x => x.st === 'fora').length, 0), aceitos = LP.reduce((t, g) => t + g.linhas.filter(x => x.st === 'aceito').length, 0);
@@ -384,7 +387,8 @@ TELAS.peso = function () {
     [(() => { const RT = resumoTaraTurno(), ls = Object.keys(RT); return ls.filter(l => RT[l].a || RT[l].m).length + ' de ' + ls.length; })(), 'lojas com tara por média'], [fkg(LP.reduce((t, g) => t + g.linhas.reduce((a, x) => a + (vaz(x.H) ? 0 : x.N), 0), 0)), 'peso líquido do dia'], [LP.length, 'lojas']]);
   h += '<p class="hint leg-peso"><span class="lp falta">Falta pesar</span><span class="lp fora">Fora da média (o kg por caixa passou 10% da média da caixa cheia — confira caixas e peso)</span><span class="lp neg">Líquido negativo</span> · Valor em cinza tracejado = veio da Triagem (pode trocar).<br>Tara palete: <b>•</b> tara do conferente · <b>Az</b> / <b>Mr</b> média do pallet azul / marrom · <b>B</b> pesado na balança do CD · clique na tara para marcar os pallets.</p>';
   LP.filter(g => pesoLoja === '*' || g.loja === pesoLoja).forEach(g => {
-    const L = g.linhas.filter(x => !pesoSoFalta || vaz(x.H)); if (!L.length) return;
+    // F-103: a linha em uso não some no meio do Tab
+    const L = g.linhas.filter(x => !pesoSoFalta || vaz(x.H) || x.k === pesoManter); if (!L.length) return;
     const liq = g.linhas.reduce((a, x) => a + (vaz(x.H) ? 0 : x.N), 0), rt = resumoTaraTurno()[g.loja];
     const rtTxt = rt ? ' · pallets: ' + ['c', 'a', 'm', 'p'].filter(o => rt[o]).map(o => rt[o] + ' ' + ORIG_PAL[o].marca).join(' + ') + (rt.s ? (rt.c + rt.a + rt.m + rt.p ? ' + ' : '') + rt.s + ' sem marca' : '') : '';
     h += '<h2>Loja destino ' + esc(g.loja) + ' <span class="hint">· ' + g.linhas.filter(x => !vaz(x.H)).length + '/' + g.linhas.length + ' pesadas · líquido ' + fkg(liq) + esc(rtTxt) + '</span></h2><div class="tw"><table class="lt peso"><thead><tr><th>Nº pré</th><th>Cód.</th><th>Produto</th><th class="n">Pedido</th><th>Peso bruto</th><th>Qtd cxs</th><th>Peso da cx</th><th>Peças/cx</th><th>Peso emb (kg)</th><th>Tara palete</th><th class="n">Peso líquido</th><th>Situação</th><th></th></tr></thead><tbody>' +
@@ -405,8 +409,9 @@ function editarFornPeso(k) {
   janela('Outro fornecedor no mesmo lote', '<div id="pfCorpo">' + corpo() + '</div>', [['Salvar', 'pri', () => { const v = L.filter(e => n_(e.cx) > 0).map(e => ({ forn: s_(e.forn).trim(), cx: n_(e.cx), pcx: n_(e.pcx), pcs: n_(e.pcs), emb: n_(e.emb) }));
     if (v.length) o.ext = v; else delete o.ext; mudou(); desenhar(); aviso(v.length ? 'Lote ' + x.pre + ': ' + v.length + ' fornecedor(es) a mais.' : 'Lote ' + x.pre + ' só com o fornecedor principal.'); }], ['Cancelar', '', null]]);
   const box = $('pfCorpo');
+  enterGrava(); setTimeout(() => { const f = box.querySelector('[data-pf="0.forn"]'); if (f) f.focus(); }, 30);
   box.addEventListener('change', ev => { const t = ev.target, p = t.dataset.pf; if (!p) return; const [j, c] = p.split('.'); L[j][c] = c === 'forn' ? t.value : numV(t.value);
-    if (c === 'forn') { const b = bl.find(y => normE(y.forn) === normE(t.value)); if (b) { L[j].pcx = n_(b.cx); L[j].pcs = n_(b.pcs); L[j].emb = n_(b.te) / 1000; box.innerHTML = corpo(); } } });
+    if (c === 'forn') { const b = bl.find(y => normE(y.forn) === normE(t.value)); if (b) { L[j].pcx = n_(b.cx); L[j].pcs = n_(b.pcs); L[j].emb = n_(b.te) / 1000; ['pcx', 'pcs', 'emb'].forEach(k2 => { const el = box.querySelector('[data-pf="' + j + '.' + k2 + '"]'); if (el) el.value = vaz(L[j][k2]) ? '' : String(L[j][k2]).replace('.', ','); }); } } });
   box.addEventListener('click', ev => { if (ev.target.id === 'pfMais') { L.push({ forn: '', cx: '', pcx: '', pcs: '', emb: '' }); box.innerHTML = corpo(); } const xx = ev.target.closest('[data-pfx]'); if (xx) { L.splice(Number(xx.dataset.pfx), 1); if (!L.length) L.push({ forn: '', cx: '', pcx: '', pcs: '', emb: '' }); box.innerHTML = corpo(); } });
 }
 $('v-peso').addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-pext]'); if (b) editarFornPeso(b.dataset.pext); });
@@ -424,9 +429,11 @@ $('v-peso').addEventListener('change', e => {
   // pula sozinho para a próxima coluna só quando saiu com Tab; com setas, Enter, Shift+Tab ou clique o cursor vai para
   // onde a pessoa mandou (o ui.js cuida disso) — antes ia para a Qtd cxs e o próximo número grudava nela (20012 caixas)
   const pula = typeof saiuComTab !== 'undefined' && saiuComTab;
-  mudou(); desenhar();
-  const prox = document.querySelector('[data-pk="' + CSS.escape(k) + '"][data-col="' + ({ H: 'I', I: 'M', M: 'H' }[col] || 'H') + '"]');
-  if (prox && col !== 'M' && pula) { prox.focus(); try { if (prox.select) prox.select(); } catch (er) {} }   // texto marcado: o que digitar troca a sugestão
+  pesoManter = k; mudou(); desenhar();
+  // F-100 (24/12): só do Peso bruto e da Qtd cxs o Tab pula; do Peso da cx, Peças e Emb ele segue a ordem normal (antes voltava
+  // ao Peso bruto marcado e o número seguinte trocava o peso)
+  const dest = { H: 'I', I: 'M' }[col], prox = dest && document.querySelector('[data-pk="' + CSS.escape(k) + '"][data-col="' + dest + '"]');
+  if (prox && pula) { prox.focus(); try { if (prox.select) prox.select(); } catch (er) {} }   // texto marcado: o que digitar troca a sugestão
 });
 /** Célula da Tara palete: total e a marca de cada pallet; clique abre os pallets. */
 function palCel(x) {
@@ -451,7 +458,7 @@ function editarPal(k) {
       '<div class="bar" style="margin:0 0 8px"><button type="button" class="bt" data-add="c">+ • Tara do conferente</button><button type="button" class="bt" data-add="a">+ Az média azul (' + nf(MP.a, 0) + ' kg)</button><button type="button" class="bt" data-add="m">+ Mr média marrom (' + nf(MP.m, 0) + ' kg)</button><button type="button" class="bt" data-add="p">+ B pesado na balança do CD</button></div>' +
       (lista.length ? '<table class="lt" id="palLista"><thead><tr><th></th><th>Origem da tara</th><th>Tara (kg)</th><th></th></tr></thead><tbody>' + lista.map(linha).join('') + '</tbody></table>' : '<p class="hint">Nenhum pallet marcado. Use os botões acima (um toque por pallet).</p>') +
       '<p>Tara do palete (soma): <b id="palTot">' + total() + '</b></p>';
-    if (foco !== undefined) { const tr = document.querySelector('#palLista [data-i="' + foco + '"]'), inp = tr && tr.querySelector('input:not([readonly])'); if (inp) inp.focus(); }
+    if (foco !== undefined) { const tr = document.querySelector('#palLista [data-i="' + foco + '"]'), inp = tr && tr.querySelector('input:not([readonly])'); if (inp) inp.focus(); else { const tipo = lista[foco] && lista[foco].o, bt = $('mcorpo').querySelector('[data-add="' + tipo + '"]'); if (bt) bt.focus(); } }
   };
   const gravarPal = () => {
     ler();
@@ -469,11 +476,11 @@ function editarPal(k) {
     const a = e.target.closest('[data-add]'), t = e.target.closest('[data-tira]'); if (!a && !t) return;
     ler();
     if (a) { const c = a.dataset.add; lista.push({ o: c, kg: c === 'a' ? MP.a : c === 'm' ? MP.m : '' }); pintar(lista.length - 1); }
-    else { lista.splice(Number(t.dataset.tira), 1); pintar(); }
+    else { const n = Number(t.dataset.tira); lista.splice(n, 1); pintar(); const bt = $('mcorpo').querySelector('#palLista [data-i="' + Math.min(n, lista.length - 1) + '"] select') || $('mcorpo').querySelector('[data-add]'); if (bt) bt.focus(); }   // F-126: o cursor fica na janela
   });
   $('mcorpo').addEventListener('change', e => {
     const sel = e.target.closest('select'); ler();
-    if (sel) { const i = Number(sel.closest('tr').dataset.i), c = sel.value; if (c === 'a' || c === 'm') lista[i].kg = MP[c]; else if (lista[i].kg === MP.a || lista[i].kg === MP.m) lista[i].kg = ''; pintar(i); return; }
+    if (sel) { const i = Number(sel.closest('tr').dataset.i), c = sel.value; if (c === 'a' || c === 'm') lista[i].kg = MP[c]; else if (lista[i].kg === MP.a || lista[i].kg === MP.m) lista[i].kg = ''; pintar(); const s2 = document.querySelector('#palLista [data-i="' + i + '"] select'); if (s2) s2.focus(); return; }   // F-117: o cursor fica na origem
     $('palTot').textContent = total();
   });
   $('mcorpo').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); if (gravarPal() !== false) fecharJanela(); } });
@@ -488,7 +495,7 @@ function sitPeso(x) {
   return '<span class="st ok">ok</span>';
 }
 $('v-peso').addEventListener('click', e => {
-  if (e.target.id === 'soFalta') { pesoSoFalta = !pesoSoFalta; desenhar(); return; }
+  if (e.target.id === 'soFalta') { pesoSoFalta = !pesoSoFalta; pesoManter = ''; desenhar(); return; }
   const pb = e.target.closest('[data-pal]'); if (pb) { editarPal(pb.dataset.pal); return; }
   const ok = e.target.closest('[data-pok]');
   if (ok) { const k = ok.dataset.pok, o = S.peso[k] = S.peso[k] || {}; if (ok.dataset.des) delete o.ok; else o.ok = { em: new Date().toISOString(), por: S.resp || RESP_PADRAO }; mudou(); desenhar(); aviso(ok.dataset.des ? 'Aceitação desfeita: a linha volta a ficar fora da média.' : 'Aceito: esta linha vai fora da média, autorizada por você.'); return; }

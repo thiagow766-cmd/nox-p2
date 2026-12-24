@@ -1,0 +1,67 @@
+{
+ "nome": "Diabo: + fornecedor, 3 caixas e Enter grava as caixas",
+ "objetivo": "Enter em Caixas (conserto F-105) tem de gravar o que foi digitado",
+ "tela": "#peso",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 80
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "nome": "fornecedor"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "mostrar": "(a=>a.tagName+' pk='+(a.dataset.pk||a.dataset.pext||a.dataset.pf||a.id||'')+' col='+(a.dataset.col||'')+' v='+(a.value||a.textContent||'').trim().slice(0,30))(document.activeElement)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pf==='0.cx'"
+   },
+   "max": 12
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 500
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso['1335241|640058'])"
+  },
+  {
+   "foto": "depois"
+  },
+  {
+   "conferir": {
+    "js": "!!S.peso['1335241|640058'].ext && S.peso['1335241|640058'].ext[0].cx===3"
+   }
+  }
+ ]
+}

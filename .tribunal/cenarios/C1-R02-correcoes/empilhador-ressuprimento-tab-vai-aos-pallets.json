@@ -1,248 +1,241 @@
 {
-  "nome": "Empilhador: no ressuprimento (+), o Tab do nome vai direto aos pallets (F-058) — \"nome, Tab, 5, Enter\" grava a divisão certa, e o × de uma linha preenchida pergunta antes, com o cursor no Cancelar",
-  "objetivo": "BATATA PRE-FRITA (1.130 cx ÷ 50 cx por pallet = 22,6 pallets): CLEVERTON desceu e WELLINGTON ressupriu 5 pallets (decisão v0.22.5: 17,6 para CLEVERTON e 5 para WELLINGTON). Só com teclado e do jeito natural de preencher — nome, Tab, número, Enter — o ressuprimento tem que ficar gravado e a divisão ir para os pontos. Antes do conserto o Tab do nome caía no × e o Enter apagava a linha. Depois confere a ordem do Tab na linha (nome → pallets → ×) e que o × de uma linha com nome ou pallets abre a pergunta com o cursor no Cancelar: Enter duas vezes não apaga nada (o Juiz pediu, porque com o × depois dos pallets 'pallets, Tab, Enter' apagaria a linha). Tirar de propósito: Shift+Tab até o botão vermelho e Enter. Uma linha vazia (sem nome nem pallets) sai direto, sem pergunta. Depois de tirar, o cursor vai para o 'Quem desceu' do mesmo produto (Enter a mais ali só desce de linha; antes caía na caixinha do Conferido e a marcava).",
-  "tela": "#empilhador",
-  "prep": "amostra",
-  "passos": [
-    {
-      "tecla": "Tab",
-      "espera": {
-        "foco": {
-          "nome": "Pular para a tela"
-        }
-      }
-    },
-    {
-      "tecla": "Enter",
-      "espera": {
-        "foco": {
-          "tela": "empilhador"
-        }
-      }
-    },
-    {
-      "tecla": "Tab",
-      "ate": {
-        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.desc !== undefined"
-      },
-      "max": 8
-    },
-    {
-      "tecla": "ArrowDown",
-      "ate": {
-        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.desc === '789043'"
-      },
-      "max": 6
-    },
-    {
-      "digitar": "cle"
-    },
-    {
-      "tecla": "Tab",
-      "espera": {
-        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmadd === '789043'"
-      }
-    },
-    {
-      "conferir": {
-        "js": "S.desceu['789043'] === 'CLEVERTON'"
-      }
-    },
-    {
-      "tecla": "Enter",
-      "espera": {
-        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmn === '789043|0'"
-      }
-    },
-    {
-      "anotar": "Jeito natural: nome, Tab, número, Enter."
-    },
-    {
-      "digitar": "wel"
-    },
-    {
-      "tecla": "Tab"
-    },
-    {
-      "conferir": {
-        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmp === '789043|0'"
-      }
-    },
-    {
-      "digitar": "5"
-    },
-    {
-      "tecla": "Enter"
-    },
-    {
-      "esperar": 700
-    },
-    {
-      "conferir": {
-        "js": "JSON.stringify(S.desceuMais['789043']) === JSON.stringify([{ n: 'WELLINGTON', p: 5 }])"
-      },
-      "foto": "ressuprimento-gravado"
-    },
-    {
-      "conferir": {
-        "texto": {
-          "seletor": "#v-empilhador .dmConta",
-          "contem": "CLEVERTON 17,6"
-        }
-      }
-    },
-    {
-      "conferir": {
-        "js": "(() => { const p = expDia(S.turno).pts.pux; return p.CLEVERTON === 17.6 && p.WELLINGTON === 5; })()"
-      }
-    },
-    {
-      "anotar": "Ordem do Tab na linha do ressuprimento: nome → pallets → ×."
-    },
-    {
-      "tecla": "Shift+Tab",
-      "ate": {
-        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmp === '789043|0'"
-      },
-      "max": 12
-    },
-    {
-      "tecla": "Shift+Tab",
-      "espera": {
-        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmn === '789043|0'"
-      }
-    },
-    {
-      "tecla": "Tab",
-      "espera": {
-        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmp === '789043|0'"
-      }
-    },
-    {
-      "tecla": "Tab",
-      "espera": {
-        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmx === '789043|0'"
-      }
-    },
-    {
-      "anotar": "Enter duas vezes no ×: a 1ª abre a pergunta com o cursor no Cancelar, a 2ª fecha; a linha continua."
-    },
-    {
-      "tecla": "Enter",
-      "espera": {
-        "janela": {
-          "contem": "Tirar esta linha do ressuprimento"
-        },
-        "foco": {
-          "tela": "janela",
-          "nome": "Cancelar"
-        }
-      },
-      "fotoDepois": "pergunta-no-cancelar"
-    },
-    {
-      "conferir": {
-        "texto": {
-          "seletor": "#mbox",
-          "contem": "WELLINGTON"
-        }
-      }
-    },
-    {
-      "tecla": "Enter",
-      "espera": {
-        "semJanela": true,
-        "js": "JSON.stringify(S.desceuMais['789043']) === JSON.stringify([{ n: 'WELLINGTON', p: 5 }]) && document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmx === '789043|0'"
-      }
-    },
-    {
-      "anotar": "Agora de propósito: Enter, Shift+Tab até o botão vermelho e Enter."
-    },
-    {
-      "tecla": "Enter",
-      "espera": {
-        "janela": {
-          "contem": "Tirar esta linha do ressuprimento"
-        }
-      }
-    },
-    {
-      "tecla": "Shift+Tab",
-      "ate": {
-        "foco": {
-          "seletor": "#mbox [data-mb=\"0\"]"
-        }
-      },
-      "max": 4
-    },
-    {
-      "conferir": {
-        "js": "document.activeElement.classList.contains('dng')"
-      }
-    },
-    {
-      "tecla": "Enter",
-      "espera": {
-        "semJanela": true,
-        "js": "!(S.desceuMais || {})['789043'] && S.desceu['789043'] === 'CLEVERTON'"
-      }
-    },
-    {
-      "esperar": 700
-    },
-    {
-      "mostrar": "'pontos de puxar depois de tirar a linha: ' + JSON.stringify(expDia(S.turno).pts.pux)"
-    },
-    {
-      "conferir": {
-        "js": "(() => { const p = expDia(S.turno).pts.pux; return p.CLEVERTON === 22.6 && !p.WELLINGTON; })()"
-      }
-    },
-    {
-      "conferir": {
-        "js": "!!document.activeElement && document.activeElement.dataset && document.activeElement.dataset.desc === '789043'"
-      }
-    },
-    {
-      "anotar": "Linha vazia: + e depois × sem preencher nada — sai direto, sem pergunta."
-    },
-    {
-      "tecla": "Tab",
-      "ate": {
-        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmadd === '789043'"
-      },
-      "max": 3
-    },
-    {
-      "tecla": "Enter",
-      "espera": {
-        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmn === '789043|0'"
-      }
-    },
-    {
-      "tecla": "Tab",
-      "espera": {
-        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmp === '789043|0'"
-      }
-    },
-    {
-      "tecla": "Tab",
-      "espera": {
-        "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmx === '789043|0'"
-      }
-    },
-    {
-      "tecla": "Enter",
-      "espera": {
-        "semJanela": true,
-        "js": "!(S.desceuMais || {})['789043'] && !!document.activeElement && document.activeElement.dataset && document.activeElement.dataset.desc === '789043'"
-      }
-    },
-    {
-      "conferir": {
-        "semJanela": true,
-        "semErros": true
-      }
+ "nome": "Empilhador: no ressuprimento (+), o Tab do nome vai direto aos pallets (F-058) — \"nome, Tab, 5, Enter\" grava a divisão certa, e o × de uma linha preenchida pergunta antes, com o cursor no Cancelar",
+ "objetivo": "BATATA PRE-FRITA (1.130 cx ÷ 50 cx por pallet = 22,6 pallets): CLEVERTON desceu e WELLINGTON ressupriu 5 pallets (decisão v0.22.5: 17,6 para CLEVERTON e 5 para WELLINGTON). Só com teclado e do jeito natural de preencher — nome, Tab, número, Enter — o ressuprimento tem que ficar gravado e a divisão ir para os pontos. Antes do conserto o Tab do nome caía no × e o Enter apagava a linha. Depois confere a ordem do Tab na linha (nome → pallets → ×) e que o × de uma linha com nome ou pallets abre a pergunta com o cursor no Cancelar: Enter duas vezes não apaga nada (o Juiz pediu, porque com o × depois dos pallets 'pallets, Tab, Enter' apagaria a linha). Tirar de propósito: Shift+Tab até o botão vermelho e Enter. Uma linha vazia (sem nome nem pallets) sai direto, sem pergunta. Depois de tirar, o cursor vai para o 'Quem desceu' do mesmo produto (Enter a mais ali só desce de linha; antes caía na caixinha do Conferido e a marcava). Ajuste (24/12, F-109): depois de tirar a linha o cursor fica no + do produto.",
+ "tela": "#empilhador",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "nome": "Pular para a tela"
     }
-  ]
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "tela": "empilhador"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.desc !== undefined"
+   },
+   "max": 8
+  },
+  {
+   "tecla": "ArrowDown",
+   "ate": {
+    "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.desc === '789043'"
+   },
+   "max": 6
+  },
+  {
+   "digitar": "cle"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmadd === '789043'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "S.desceu['789043'] === 'CLEVERTON'"
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmn === '789043|0'"
+   }
+  },
+  {
+   "anotar": "Jeito natural: nome, Tab, número, Enter."
+  },
+  {
+   "digitar": "wel"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmp === '789043|0'"
+   }
+  },
+  {
+   "digitar": "5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "conferir": {
+    "js": "JSON.stringify(S.desceuMais['789043']) === JSON.stringify([{ n: 'WELLINGTON', p: 5 }])"
+   },
+   "foto": "ressuprimento-gravado"
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#v-empilhador .dmConta",
+     "contem": "CLEVERTON 17,6"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "(() => { const p = expDia(S.turno).pts.pux; return p.CLEVERTON === 17.6 && p.WELLINGTON === 5; })()"
+   }
+  },
+  {
+   "anotar": "Ordem do Tab na linha do ressuprimento: nome → pallets → ×."
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmp === '789043|0'"
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Shift+Tab",
+   "espera": {
+    "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmn === '789043|0'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmp === '789043|0'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmx === '789043|0'"
+   }
+  },
+  {
+   "anotar": "Enter duas vezes no ×: a 1ª abre a pergunta com o cursor no Cancelar, a 2ª fecha; a linha continua."
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Tirar esta linha do ressuprimento"
+    },
+    "foco": {
+     "tela": "janela",
+     "nome": "Cancelar"
+    }
+   },
+   "fotoDepois": "pergunta-no-cancelar"
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#mbox",
+     "contem": "WELLINGTON"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true,
+    "js": "JSON.stringify(S.desceuMais['789043']) === JSON.stringify([{ n: 'WELLINGTON', p: 5 }]) && document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmx === '789043|0'"
+   }
+  },
+  {
+   "anotar": "Agora de propósito: Enter, Shift+Tab até o botão vermelho e Enter."
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Tirar esta linha do ressuprimento"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#mbox [data-mb=\"0\"]"
+    }
+   },
+   "max": 4
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.classList.contains('dng')"
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true,
+    "js": "!(S.desceuMais || {})['789043'] && S.desceu['789043'] === 'CLEVERTON'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "'pontos de puxar depois de tirar a linha: ' + JSON.stringify(expDia(S.turno).pts.pux)"
+  },
+  {
+   "conferir": {
+    "js": "(() => { const p = expDia(S.turno).pts.pux; return p.CLEVERTON === 22.6 && !p.WELLINGTON; })()"
+   }
+  },
+  {
+   "conferir": {
+    "js": "!!document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmadd === '789043'"
+   }
+  },
+  {
+   "anotar": "Linha vazia: + e depois × sem preencher nada — sai direto, sem pergunta."
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmn === '789043|0'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmp === '789043|0'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmx === '789043|0'"
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true,
+    "js": "!(S.desceuMais || {})['789043'] && !!document.activeElement && document.activeElement.dataset && document.activeElement.dataset.dmadd === '789043'"
+   }
+  },
+  {
+   "conferir": {
+    "semJanela": true,
+    "semErros": true
+   }
+  }
+ ]
 }

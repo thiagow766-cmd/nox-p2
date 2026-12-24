@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-24T20:17:39.614Z",
+ "atualizado": "2026-12-24T21:04:25.130Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.10",
@@ -260,8 +260,48 @@
     "memoria"
    ],
    "inicio": "2026-12-24T19:42:36.832Z",
-   "fim": null,
-   "appVersao": "v0.29.10"
+   "fim": "2026-12-24T21:04:25.130Z",
+   "appVersao": "v0.29.10",
+   "resumo": "Pesagem e Memória de cálculo testadas só com teclado. Consertos de teclado e de dia fechado na v0.29.11 (branch); o Diabo e o Juiz furaram alguns, que foram refeitos. Cálculos de dois fornecedores e peso digitado errado esperam decisão do dono.",
+   "testes": 55,
+   "proximos": "R04: Pallets 3D + Folhas e PDFs. Juiz confere F-116, F-128, F-129 e julga F-112, F-127.",
+   "achados": [
+    "F-096",
+    "F-097",
+    "F-100",
+    "F-101",
+    "F-108",
+    "F-114",
+    "F-116",
+    "F-120",
+    "F-121",
+    "F-123",
+    "F-124",
+    "F-098",
+    "F-099",
+    "F-102",
+    "F-103",
+    "F-104",
+    "F-105",
+    "F-106",
+    "F-107",
+    "F-109",
+    "F-110",
+    "F-111",
+    "F-112",
+    "F-113",
+    "F-115",
+    "F-117",
+    "F-118",
+    "F-119",
+    "F-122",
+    "F-125",
+    "F-126",
+    "F-127",
+    "F-128",
+    "F-129"
+   ],
+   "arquivo": "rodadas/C1-R03.md"
   }
  ],
  "achados": [
@@ -2200,11 +2240,11 @@
    "tela": "triagem",
    "titulo": "Novo dia, voltar o turno pelo Histórico de dias e fazer o Novo dia de novo conta a pesagem do mesmo dia duas vezes na média de caixa (kg médio do fornecedor muda sem aviso)",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "verificado",
    "origem": "auditor",
    "rodada": "C1-R01",
    "criado": "2026-12-18T15:18:43.850Z",
-   "atualizado": "2026-12-24T20:17:31.157Z",
+   "atualizado": "2026-12-24T20:43:44.467Z",
    "historico": [
     {
      "quando": "2026-12-18T15:18:43.850Z",
@@ -2247,6 +2287,22 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "Sem login a reabertura é recusada (T-043 passa, mas o cenário ajustado já não exercita o resto). Com a senha do administrador, reabrir e fazer o Novo dia de novo ainda conta o mesmo dia duas vezes: kg médio 24,975 passa a 25,463, 2 linhas em M.hm e 2 em M.hist. Causa: novoDia guarda o turno antes de aplicarMedias marcar S.mediasEm. Cenário C1-R03/juiz-dia-reaberto-com-senha-conta-media-duas-vezes.json."
+    },
+    {
+     "quando": "2026-12-24T20:27:13.671Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R03",
+     "nota": "v0.29.11 (C1-R03); cenário passa; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T20:43:44.467Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "Re-testado (C1-R03, 2ª passada, v0.29.11 em git diff). juiz-dia-reaberto-com-senha e auditor-triagem-novodia passam: kg médio fica 24,975 e M.hm com 1 linha. Sobra, fora do título: M.hist fica com 2 resumos de 18/12 (hist=2); a Previsão de caixas pula o mesmo dia."
     }
    ],
    "ref": [
@@ -4527,11 +4583,11 @@
    "tela": "geral",
    "titulo": "Enter na última linha de uma tabela não anda e deixa o cursor no fim do número: o número seguinte gruda no anterior — no atacado 4 caixas viraram 410 e na Pesagem 298 kg viraram 298.312,5 kg, sem aviso",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "verificado",
    "origem": "inovador",
    "rodada": "C1-R02",
    "criado": "2026-12-20T03:56:59.302Z",
-   "atualizado": "2026-12-24T20:17:31.316Z",
+   "atualizado": "2026-12-24T20:43:44.532Z",
    "historico": [
     {
      "quando": "2026-12-20T03:56:59.302Z",
@@ -4558,6 +4614,22 @@
       ]
      },
      "nota": "Reproduzido na v0.29.10 na Pesagem: 298 + Enter + 15 + Enter no último lote do dia grava 29815 (T-106); com filtro de loja, 55 + 12 = 5512 (rastro do pesagem-filtro-loja). Atacado e NF: pelo código (ui.js, sem destino o Enter não marca o texto), não re-testei."
+    },
+    {
+     "quando": "2026-12-24T20:27:13.307Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R03",
+     "nota": "v0.29.11 (C1-R03); cenário passa; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T20:43:44.532Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "Re-testado (C1-R03, 2ª passada, v0.29.11 em git diff). Pesagem (enter-ultimo-lote, filtro-loja, diabo-fim-tabela enter/arrowdown) e Atacado (sonda: 4 + Enter + 10 grava 10, não 410). NF conferido só pelo código (mesmo trecho em ui.js)."
     }
    ],
    "ref": [
@@ -4657,11 +4729,11 @@
    "tela": "separacao",
    "titulo": "Separação, Pendentes da semana: Enter duas vezes em 'Separado' dá baixa também no produto de baixo — o cursor cai no 'Separado' da linha seguinte e o 2º Enter marca, sem aviso",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "verificado",
    "origem": "diabo",
    "rodada": "C1-R02",
    "criado": "2026-12-20T03:57:31.001Z",
-   "atualizado": "2026-12-24T20:17:31.419Z",
+   "atualizado": "2026-12-24T20:43:44.594Z",
    "historico": [
     {
      "quando": "2026-12-20T03:57:31.001Z",
@@ -4676,6 +4748,22 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "Reproduzido: T-084 falha no passo 15 (baixa nos dois produtos)."
+    },
+    {
+     "quando": "2026-12-24T20:27:13.726Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R03",
+     "nota": "v0.29.11 (C1-R03); cenário passa; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T20:43:44.594Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "Re-testado (C1-R03, 2ª passada, v0.29.11 em git diff). diabo-pendentes passa: o 2º Enter cai na linha e não dá baixa. O Enter no título ainda pula para NF SEFAZ: achado separado."
     }
    ],
    "ref": [
@@ -4981,11 +5069,11 @@
    "tela": "geral",
    "titulo": "Conserto do F-055 só pega janela com botão vermelho: 'Restaurar a cópia', 'Restaurar backup', 'Abrir o turno' e 'Trocar pelo pedido de exemplo' trocam o dia inteiro e continuam abrindo no botão que troca — Enter duas vezes restaura uma cópia antiga",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "verificado",
    "origem": "diabo",
    "rodada": "C1-R02",
    "criado": "2026-12-20T04:00:58.426Z",
-   "atualizado": "2026-12-24T20:17:31.527Z",
+   "atualizado": "2026-12-24T20:43:44.651Z",
    "historico": [
     {
      "quando": "2026-12-20T04:00:58.426Z",
@@ -5000,6 +5088,22 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "Reproduzido: T-091 falha (cursor em 'Restaurar'; Enter, Enter troca o dia). As outras 3 janelas pelo código. A restauração também traz de volta um dia fechado sem pedir senha."
+    },
+    {
+     "quando": "2026-12-24T20:27:13.784Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R03",
+     "nota": "v0.29.11 (C1-R03); cenário passa; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T20:43:44.651Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "Re-testado (C1-R03, 2ª passada, v0.29.11 em git diff). Cópia do navegador (T-091 passa) e Abrir turno (juiz-dia-reaberto precisa de Shift+Tab a partir do Cancelar); Restaurar backup e pedido de exemplo pelo código (focoEm 1; o botão de exemplo está oculto)."
     }
    ],
    "ref": [
@@ -5205,7 +5309,7 @@
    "origem": "testador",
    "rodada": "C1-R03",
    "criado": "2026-12-24T19:46:11.615Z",
-   "atualizado": "2026-12-24T20:17:31.793Z",
+   "atualizado": "2026-12-24T20:27:27.039Z",
    "historico": [
     {
      "quando": "2026-12-24T19:46:11.615Z",
@@ -5226,6 +5330,12 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "Confirmado: depois do Novo dia a tela fica vazia e o Histórico recusa o dia fechado sem login. É melhoria (só leitura não contraria a D-011); decidir com o dono."
+    },
+    {
+     "quando": "2026-12-24T20:27:27.039Z",
+     "status": "aberto",
+     "por": "inovador",
+     "nota": "Inovador, desenho: lista 'Dia' na tela Memória, somente leitura, a partir de M.memHist (já guarda bruto, taras, fornecedor e ext; ~400 dias). Custo pequeno a médio. Cuidado: folhas.js:142 carimba Turno, Entrega e Responsável do turno ABERTO no PDF; reaproveitar pdfMemorias sem passar a data do dia escolhido sairia com a data errada. Marcar 'Reimpressão' e não chamar marcarMemoria/cpEnviar. Depende do F-108 (memória guardada não pode sumir)."
     }
    ],
    "ref": [
@@ -5242,11 +5352,11 @@
    "tela": "peso",
    "titulo": "Pesagem: Tab depois de corrigir Peso da cx, Peças/cx ou Peso emb volta para o Peso bruto marcado, e o próximo número digitado troca o peso já pesado",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C1-R03",
    "criado": "2026-12-24T19:50:51.227Z",
-   "atualizado": "2026-12-24T20:17:31.843Z",
+   "atualizado": "2026-12-24T20:43:44.712Z",
    "historico": [
     {
      "quando": "2026-12-24T19:50:51.227Z",
@@ -5261,6 +5371,22 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "Reproduzido (T-117 a T-119) e confirmado no código: no change de #v-peso, J, K e L caem em prox = H com o texto marcado. Primeiro da fila."
+    },
+    {
+     "quando": "2026-12-24T20:27:13.250Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R03",
+     "nota": "v0.29.11 (C1-R03); cenário passa; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T20:43:44.712Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "Re-testado (C1-R03, 2ª passada, v0.29.11 em git diff). 3 cenários pesagem-tab-depois-* passam."
     }
    ],
    "detalhe": "Peso bruto 312,5; ir com as setas até Peso da cx, digitar 1, Tab; o cursor volta ao Peso bruto da mesma linha com o 312,5 marcado. Digitar 9 (achando que está em Peças/cx) e Tab. O mesmo salto acontece saindo de Peças/cx e Peso emb com valor alterado.",
@@ -5308,11 +5434,11 @@
    "tela": "peso",
    "titulo": "Pesagem, + fornecedor: Tab depois de digitar o fornecedor tira o cursor da janela e as Caixas digitadas se perdem",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C1-R03",
    "criado": "2026-12-24T19:50:51.363Z",
-   "atualizado": "2026-12-24T20:17:31.948Z",
+   "atualizado": "2026-12-24T20:43:44.776Z",
    "historico": [
     {
      "quando": "2026-12-24T19:50:51.363Z",
@@ -5327,6 +5453,22 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "Reproduzido (T-115). Alta: o Salvar avisa só com o fornecedor principal, dá para perceber."
+    },
+    {
+     "quando": "2026-12-24T20:27:13.370Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R03",
+     "nota": "v0.29.11 (C1-R03); cenário passa; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T20:43:44.776Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "Re-testado (C1-R03, 2ª passada, v0.29.11 em git diff). pesagem-fornecedor-tab passa."
     }
    ],
    "detalhe": "Abrir + fornecedor, Shift+Tab 7 vezes até Fornecedor, digitar Frigol (nome do banco), Tab, digitar 3, ir a Salvar e Enter.",
@@ -5341,11 +5483,11 @@
    "tela": "peso",
    "titulo": "Pesagem com \"Só o que falta pesar\": Tab depois do peso joga o cursor no \"+ fornecedor\" do lote seguinte; o número seguinte some e o Enter abre uma janela",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C1-R03",
    "criado": "2026-12-24T19:50:51.430Z",
-   "atualizado": "2026-12-24T20:17:32.001Z",
+   "atualizado": "2026-12-24T20:43:44.839Z",
    "historico": [
     {
      "quando": "2026-12-24T19:50:51.430Z",
@@ -5360,6 +5502,38 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "Reproduzido (T-116)."
+    },
+    {
+     "quando": "2026-12-24T20:27:13.437Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R03",
+     "nota": "v0.29.11 (C1-R03); cenário passa; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T20:28:44.366Z",
+     "de": "corrigido",
+     "status": "contestado",
+     "por": "diabo",
+     "rodada": "C1-R03",
+     "nota": "o conserto engoliu o return das lojas sem linha (operacao.js:389). Cenários diabo-* em C1-R03."
+    },
+    {
+     "quando": "2026-12-24T20:31:10.769Z",
+     "de": "contestado",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R03",
+     "nota": "Consertado após a contestação do Diabo (v0.29.11); cenários diabo-* passam"
+    },
+    {
+     "quando": "2026-12-24T20:43:44.839Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "Re-testado (C1-R03, 2ª passada, v0.29.11 em git diff). pesagem-so-falta-tab/enter e diabo-so-falta-3-lotes passam. Ajuste do cenário honesto: o Tab vai para as caixas do mesmo lote, conferido por data-pk."
     }
    ],
    "detalhe": "Ligar o filtro, digitar 312,5, Tab, digitar 101,4, Enter. A linha pesada some antes de dar para conferir as caixas.",
@@ -5374,11 +5548,11 @@
    "tela": "peso",
    "titulo": "Pesagem, janela da Tara palete: depois de somar um pallet de média (+ Az ou + Mr) o cursor sai da janela",
    "severidade": "media",
-   "status": "aberto",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C1-R03",
    "criado": "2026-12-24T19:50:51.496Z",
-   "atualizado": "2026-12-24T20:17:32.052Z",
+   "atualizado": "2026-12-24T20:43:44.896Z",
    "historico": [
     {
      "quando": "2026-12-24T19:50:51.496Z",
@@ -5393,6 +5567,28 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "Reproduzido (T-120)."
+    },
+    {
+     "quando": "2026-12-24T20:27:13.494Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R03",
+     "nota": "v0.29.11 (C1-R03); cenário passa; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T20:28:44.483Z",
+     "status": "corrigido",
+     "por": "diabo",
+     "nota": "Diabo: o ramo novo de pintar() também foca o '+ Az' quando a origem muda pela lista; ver diabo-tara-origem-setas.json (achado separado)."
+    },
+    {
+     "quando": "2026-12-24T20:43:44.896Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "Re-testado (C1-R03, 2ª passada, v0.29.11 em git diff). pesagem-tara-janela-foco-apos-somar passa."
     }
    ],
    "detalhe": "Abrir + tara, Shift+Tab até \"+ Az média azul\", Enter.",
@@ -5407,11 +5603,11 @@
    "tela": "peso",
    "titulo": "Pesagem, + fornecedor: a janela abre no Salvar (7 Shift+Tab até o campo Fornecedor) e Enter nas Caixas não grava",
    "severidade": "media",
-   "status": "aberto",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C1-R03",
    "criado": "2026-12-24T19:50:51.559Z",
-   "atualizado": "2026-12-24T20:17:32.104Z",
+   "atualizado": "2026-12-24T20:43:44.953Z",
    "historico": [
     {
      "quando": "2026-12-24T19:50:51.559Z",
@@ -5426,6 +5622,38 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "Reproduzido (T-114)."
+    },
+    {
+     "quando": "2026-12-24T20:27:13.556Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R03",
+     "nota": "v0.29.11 (C1-R03); cenário passa; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T20:28:44.304Z",
+     "de": "corrigido",
+     "status": "contestado",
+     "por": "diabo",
+     "rodada": "C1-R03",
+     "nota": "o conserto troca um Enter que não fazia nada por um Enter que descarta as Caixas. Cenários diabo-* em C1-R03."
+    },
+    {
+     "quando": "2026-12-24T20:31:10.713Z",
+     "de": "contestado",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R03",
+     "nota": "Consertado após a contestação do Diabo (v0.29.11); cenários diabo-* passam"
+    },
+    {
+     "quando": "2026-12-24T20:43:44.953Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "Re-testado (C1-R03, 2ª passada, v0.29.11 em git diff). pesagem-fornecedor-enter passa."
     }
    ],
    "detalhe": "Enter no + fornecedor, 7 Shift+Tab, Tab, digitar 3, Enter.",
@@ -5506,11 +5734,11 @@
    "tela": "triagem",
    "titulo": "Depois do Novo dia na mesma data, um pedido que chega apaga a memória de cálculo guardada do dia fechado, sem senha e sem aviso",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C1-R03",
    "criado": "2026-12-24T20:17:29.148Z",
-   "atualizado": "2026-12-24T20:17:39.561Z",
+   "atualizado": "2026-12-24T20:43:45.014Z",
    "historico": [
     {
      "quando": "2026-12-24T20:17:29.148Z",
@@ -5525,6 +5753,38 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "reproduzido pelo próprio Juiz nesta rodada (cenário citado na evidência)"
+    },
+    {
+     "quando": "2026-12-24T20:27:13.616Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R03",
+     "nota": "v0.29.11 (C1-R03); cenário passa; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T20:28:44.422Z",
+     "de": "corrigido",
+     "status": "contestado",
+     "por": "diabo",
+     "rodada": "C1-R03",
+     "nota": "o conserto congela a linha da 2ª leva no primeiro valor. Cenários diabo-* em C1-R03."
+    },
+    {
+     "quando": "2026-12-24T20:31:10.829Z",
+     "de": "contestado",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R03",
+     "nota": "Consertado após a contestação do Diabo (v0.29.11); cenários diabo-* passam"
+    },
+    {
+     "quando": "2026-12-24T20:43:45.014Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "Re-testado (C1-R03, 2ª passada, v0.29.11 em git diff). juiz-pedido-na-mesma-data passa: a memória do dia fechado não some. O resto do caso da 2ª leva está no F-116."
     }
    ],
    "ref": [
@@ -5542,11 +5802,11 @@
    "tela": "empilhador",
    "titulo": "Empilhador: depois de tirar a linha do ressuprimento o cursor fica no 'Quem desceu' com o nome marcado, e digitar outro nome troca quem começou",
    "severidade": "media",
-   "status": "aberto",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C1-R03",
    "criado": "2026-12-24T20:17:29.207Z",
-   "atualizado": "2026-12-24T20:17:39.613Z",
+   "atualizado": "2026-12-24T20:43:45.082Z",
    "historico": [
     {
      "quando": "2026-12-24T20:17:29.207Z",
@@ -5561,6 +5821,22 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "reproduzido pelo próprio Juiz nesta rodada (cenário citado na evidência)"
+    },
+    {
+     "quando": "2026-12-24T20:27:13.841Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R03",
+     "nota": "v0.29.11 (C1-R03); cenário passa; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-24T20:43:45.082Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "Re-testado (C1-R03, 2ª passada, v0.29.11 em git diff). T-094 passa. Ajuste honesto: a conferência final (CLEVERTON) é a mesma, só mudou onde o cursor cai. Um Enter a mais no + só cria linha vazia."
     }
    ],
    "ref": [
@@ -5571,6 +5847,799 @@
    "esperado": "Depois de tirar a linha, o cursor vai para o + do produto ou outro lugar onde digitar não troca o nome.",
    "obtido": "S.desceu passa de CLEVERTON para KELVIN.",
    "evidencia": "cenário .tribunal/cenarios/C1-R02/diabo-ressuprimento-depois-de-tirar.json passo 13"
+  },
+  {
+   "id": "F-110",
+   "tipo": "melhoria",
+   "tela": "peso",
+   "titulo": "Pesagem: comparar o líquido do lote com a Qtde pedida e avisar quando ficar muito longe (pega peso 1.000 ou 100 vezes errado mesmo sem média de caixa)",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "inovador",
+   "rodada": "C1-R03",
+   "criado": "2026-12-24T20:27:26.904Z",
+   "atualizado": "2026-12-24T20:43:45.382Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:27:26.904Z",
+     "status": "a-validar",
+     "por": "inovador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T20:43:45.382Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "Evidência reproduzida (pesagem-erro-ponto-milhar e peso-absurdo falham: saem ok). É proposta, não está em ideias recusadas; limites a decidir com o dono."
+    }
+   ],
+   "ref": [
+    "F-101",
+    "F-106"
+   ],
+   "detalhe": "Problema: F-101 (1.068 vira 1,068 kg, Situação ok) e F-106 (31250 aceito como ok) passam porque só há referência quando existe média de caixa. Todo lote tem a coluna Pedido (kg), já na linha. Proposta: Situação 'longe do pedido' (aviso, não bloqueia) quando o líquido for menor que 50% ou maior que 150% do pedido, mesmos limites do 'fora do padrão' do Controle de pedidos (v0.6), e a diferença passar do peso de uma caixa. Custo: pequeno (linhasPeso em core.js, sitPeso em operacao.js). Risco: falso aviso quando desceram menos caixas que o pedido ou em pedido pequeno; produto em pacote (Pedido não é kg, ver T-047) fica de fora; limites a decidir com o dono. Não é recusada: difere do F-106, que sugere o kg médio do cadastro.",
+   "esperado": "Peso de outra ordem de grandeza não sai como ok.",
+   "obtido": "st ok para líquido 1,068 e 31237,580.",
+   "evidencia": "cenários .tribunal/cenarios/C1-R03/pesagem-erro-ponto-milhar.json e pesagem-erro-peso-absurdo.json; core.js:341-346 (ped está na linha e não entra na situação)"
+  },
+  {
+   "id": "F-111",
+   "tipo": "melhoria",
+   "tela": "memoria",
+   "titulo": "Memória de cálculo: quadro 'Conferir antes de gerar' com cada lote suspeito e Enter para ir direto ao campo dele na Pesagem",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "inovador",
+   "rodada": "C1-R03",
+   "criado": "2026-12-24T20:27:26.966Z",
+   "atualizado": "2026-12-24T20:43:45.440Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:27:26.966Z",
+     "status": "a-validar",
+     "por": "inovador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T20:43:45.440Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "Reproduzido: memoria-lote-errado falha (negativo e sem tara não aparecem na tela). Proposta de melhoria ligada a F-096/F-097."
+    }
+   ],
+   "ref": [
+    "F-096",
+    "F-097"
+   ],
+   "detalhe": "Problema: a Memória só avisa lote sem peso; negativo (F-096), sem tara (F-097) e fora da média saem no PDF calados, e para corrigir é preciso Ctrl+K, 'pesagem', Enter e Tab até o lote (cenário memoria-mudou-depois, até 60 Tab). Proposta: um só quadro no alto da Memória (loja, produto, motivo, líquido), cada linha um botão que abre a Pesagem com o cursor no campo do lote; a confirmação ao gerar mostra a mesma lista, com o cursor no Cancelar/Conferir. Sem pendência, o quadro não aparece e não há pergunta. Custo: médio (memoria.js usa x.st de linhasPeso; foco por data-pk/data-col). Risco: se aparecer sempre (produtos sem tara de propósito, lista SEM_TARA) vira clique automático: esses ficam fora da lista.",
+   "esperado": "Lote suspeito visível antes de o PDF ir para a loja, a poucas teclas da correção.",
+   "obtido": "Só o aviso de lote sem peso.",
+   "evidencia": "memoria.js:21-22; .tribunal/cenarios/C1-R03/memoria-lote-errado.json passos 3-7 e memoria-mudou-depois.json"
+  },
+  {
+   "id": "F-112",
+   "tipo": "ideia-teste",
+   "tela": "memoria",
+   "titulo": "Testar: peso corrigido depois de gerar a memória — Resumo para nota, Controle de pedidos e Divergências ficam com o número novo ou o velho?",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "inovador",
+   "rodada": "C1-R03",
+   "criado": "2026-12-24T20:27:27.110Z",
+   "atualizado": "2026-12-24T20:43:45.513Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:27:27.110Z",
+     "status": "a-validar",
+     "por": "inovador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T20:43:45.513Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "Teste ainda não feito; memoria-mudou-depois não olha Controle de pedidos nem Divergências. Fica para a próxima rodada."
+    }
+   ],
+   "ref": [
+    "F-047"
+   ],
+   "detalhe": "Cenário: preparar 4 lotes; PDF das memórias; corrigir um bruto na Pesagem (312,5 -> 321,5); conferir sem gerar de novo: tela Memória, PDF do resumo para nota, #cpedidos (enviado da loja/produto), M.memHist[turno] e Divergências; depois gerar de novo e conferir que o Controle de pedidos foi substituído, sem somar em dobro. cpEnviar só é chamado por marcarMemoria (PDF das memórias e Word), pelo botão e no Novo dia, não pelo resumo para nota. Custo: pequeno. Risco: nenhum (só teste).",
+   "esperado": "Os mesmos quilos em todos os lugares, ou aviso de desatualizado (v0.6: reenviar o mesmo turno substitui).",
+   "obtido": "não testado",
+   "evidencia": "memoria.js:34-41; .tribunal/cenarios/C1-R03/memoria-mudou-depois.json não olha o Controle de pedidos"
+  },
+  {
+   "id": "F-113",
+   "tipo": "ideia-teste",
+   "tela": "memoria",
+   "titulo": "Testar: memória de uma loja com muitos lotes continua legível no PDF de 1 página e nenhum lote se perde",
+   "severidade": "media",
+   "status": "rejeitado",
+   "origem": "inovador",
+   "rodada": "C1-R03",
+   "criado": "2026-12-24T20:27:27.175Z",
+   "atualizado": "2026-12-24T20:43:45.574Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:27:27.175Z",
+     "status": "a-validar",
+     "por": "inovador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T20:43:45.574Z",
+     "de": "a-validar",
+     "status": "rejeitado",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "Atendida: o Auditor fez o teste de muitos lotes (auditor-memoria-muitos-lotes), que virou F-125; o Word está no F-127."
+    }
+   ],
+   "ref": [
+    "T-122"
+   ],
+   "detalhe": "Cenário: loja com 25 lotes de peso (um com dois fornecedores e nome longo) e outra com 1; preencher por S.peso; gerar PDF das memórias, resumo para nota e Word. Conferir: nº de páginas = nº de lojas no PDF das memórias; menor tamanho de fonte depois da escala (folhaMemorias usa umaPagina) ainda legível em A4 (sugestão: 6 pt ou mais); todos os 'Lote 1..25' e a Legenda presentes; totais por loja iguais aos da tela. Custo: pequeno. Risco: nenhum (só teste).",
+   "esperado": "Todos os lotes legíveis; se não couber, quebrar em 2 páginas.",
+   "obtido": "não testado",
+   "evidencia": "folhas.js:83-91 (umaPagina: true); os cenários da C1-R03 usam 5 lotes"
+  },
+  {
+   "id": "F-114",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Pesagem, + fornecedor: Enter nas Caixas fecha a janela e descarta o que foi digitado (conserto do F-105 na v0.29.11)",
+   "severidade": "critica",
+   "status": "verificado",
+   "origem": "diabo",
+   "rodada": "C1-R03",
+   "criado": "2026-12-24T20:28:44.068Z",
+   "atualizado": "2026-12-24T20:43:45.138Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:28:44.068Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T20:31:10.481Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R03",
+     "nota": "Consertado após a contestação do Diabo (v0.29.11); cenários diabo-* passam"
+    },
+    {
+     "quando": "2026-12-24T20:43:45.138Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "Re-testado (C1-R03, 2ª passada, v0.29.11 em git diff). diabo e auditor de fornecedor-enter passam, também com --relogio e digitação sem atraso: o valor entra antes do Salvar."
+    }
+   ],
+   "ref": [
+    "F-105"
+   ],
+   "detalhe": "enterGrava() faz preventDefault no Enter, então o change do campo não dispara; o Salvar lê a lista L, que só é preenchida no change. Lançamento novo: 3 cx somem (aviso 'só com o fornecedor principal'). Editando um existente de 3 para 8: fica 3, com aviso de sucesso '1 fornecedor(es) a mais'. Diferente do F-105: antes o Enter não fazia nada e a janela ficava aberta.",
+   "esperado": "Enter grava o que está nos campos",
+   "obtido": "S.peso sem ext (novo) ou ext com cx antigo (edição); líquido errado",
+   "evidencia": ".tribunal/cenarios/C1-R03/diabo-fornecedor-enter-caixas.json passos 7-11; diabo-fornecedor-enter-troca-caixas.json; operacao.js:192-193 e 405-411",
+   "sugestao": "o Salvar ler os valores direto dos campos da janela"
+  },
+  {
+   "id": "F-115",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Pesagem com 'Só o que falta pesar': loja já toda pesada continua na tela como tabela vazia (regressão do conserto do F-103)",
+   "severidade": "media",
+   "status": "verificado",
+   "origem": "diabo",
+   "rodada": "C1-R03",
+   "criado": "2026-12-24T20:28:44.136Z",
+   "atualizado": "2026-12-24T20:43:45.194Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:28:44.136Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T20:31:10.542Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R03",
+     "nota": "Consertado após a contestação do Diabo (v0.29.11); cenários diabo-* passam"
+    },
+    {
+     "quando": "2026-12-24T20:43:45.194Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "Re-testado (C1-R03, 2ª passada, v0.29.11 em git diff). diabo-so-falta-loja-pesada e auditor-so-falta-loja-completa passam."
+    }
+   ],
+   "ref": [
+    "F-103"
+   ],
+   "detalhe": "operacao.js:389: o comentário // F-103 foi posto no meio da linha e engoliu o 'if (!L.length) return;'. Cada loja terminada vira um título com tabela só de cabeçalho; no fim do turno a tela são 12 tabelas vazias.",
+   "esperado": "loja sem linha a pesar não aparece (v0.29.10)",
+   "obtido": "linhas por tabela: 0,4,4,4,3,4,4,4,4,4,4",
+   "evidencia": ".tribunal/cenarios/C1-R03/diabo-so-falta-loja-pesada.json passos 4-5",
+   "sugestao": "mover o comentário para a linha de cima"
+  },
+  {
+   "id": "F-116",
+   "tipo": "falha",
+   "tela": "memoria",
+   "titulo": "Memória de cálculo: na 2ª leva da mesma data (depois do Novo dia) o primeiro valor do lote fica congelado; a correção do peso e das caixas nunca é guardada",
+   "severidade": "critica",
+   "status": "corrigido",
+   "origem": "diabo",
+   "rodada": "C1-R03",
+   "criado": "2026-12-24T20:28:44.195Z",
+   "atualizado": "2026-12-24T20:45:16.629Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:28:44.195Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T20:31:10.595Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R03",
+     "nota": "Consertado após a contestação do Diabo (v0.29.11); cenários diabo-* passam"
+    },
+    {
+     "quando": "2026-12-24T20:43:45.318Z",
+     "de": "corrigido",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "Conserto incompleto (D-011). diabo-dia-fechado-memoria-congela passa (dia fechado COM peso), mas se o dia foi fechado sem nenhum peso, a linha da 2ª leva entra em memHist sem a marca \"aberto\" (core.js, caminho final de guardarMemoriaDia) e congela no 1º valor: digitado 31,25, corrigido 312,5, memHist fica 31,25. Cenário C1-R03/juiz-dia-fechado-sem-peso-2a-leva-congela.json. Marcar \"aberto\" também nesse caminho quando o dia já está fechado, sem marcar as linhas no próprio Novo dia."
+    },
+    {
+     "quando": "2026-12-24T20:45:16.629Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R03",
+     "nota": "v0.29.11; cenário passa"
+    }
+   ],
+   "ref": [
+    "F-108"
+   ],
+   "detalhe": "Conserto do F-108: com o dia fechado, guardarMemoriaDia() pula toda linha que já está em memHist, inclusive as criadas pela própria leva aberta. A linha é gravada no 1º Enter (antes de conferir caixas e tara). Digitado 31,25, corrigido para 312,5 e 12 cx: memHist continua bruto 31,25, 4 cx. As Divergências leem memHist (divergencias.js:208).",
+   "esperado": "linhas da leva aberta continuam atualizáveis; só as do fechamento anterior ficam travadas",
+   "obtido": "S.peso {H:312.5,I:12}; memHist [31.25,4,0,27.11]",
+   "evidencia": ".tribunal/cenarios/C1-R03/diabo-dia-fechado-memoria-congela.json passos 10-23; core.js:393-398",
+   "sugestao": "guardar no fechamento a lista das chaves travadas e só proteger essas"
+  },
+  {
+   "id": "F-117",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Pesagem, Tara palete: mudar a origem com a seta joga o cursor no '+ Az' e o Enter soma um pallet a mais (tara em dobro)",
+   "severidade": "alta",
+   "status": "verificado",
+   "origem": "diabo",
+   "rodada": "C1-R03",
+   "criado": "2026-12-24T20:28:44.248Z",
+   "atualizado": "2026-12-24T20:43:45.259Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:28:44.248Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T20:31:10.651Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R03",
+     "nota": "Consertado após a contestação do Diabo (v0.29.11); cenários diabo-* passam"
+    },
+    {
+     "quando": "2026-12-24T20:43:45.259Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "Re-testado (C1-R03, 2ª passada, v0.29.11 em git diff). diabo-tara-origem-setas passa: fica 1 pallet."
+    }
+   ],
+   "ref": [
+    "F-104"
+   ],
+   "detalhe": "Pallet do conferente (25), Shift+Tab até a lista Origem, seta para baixo: vira azul (30), pintar(i) não acha campo de digitar e foca o botão '+ Az média azul'. Enter soma outro pallet azul: 2 pallets, 60 kg. Antes do conserto o cursor ia para a página e o Enter não somava.",
+   "esperado": "o cursor fica na lista Origem",
+   "obtido": "2 pallets, 60 kg",
+   "evidencia": ".tribunal/cenarios/C1-R03/diabo-tara-origem-setas.json passos 6-11; operacao.js:459",
+   "sugestao": "quando vier da lista (change), focar o próprio select; o botão só depois do clique em somar"
+  },
+  {
+   "id": "F-118",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Pesagem, + fornecedor: Enter no campo recém-digitado (Caixas) joga o número fora e fecha a janela",
+   "severidade": "critica",
+   "status": "rejeitado",
+   "origem": "auditor",
+   "rodada": "C1-R03",
+   "criado": "2026-12-24T20:29:21.945Z",
+   "atualizado": "2026-12-24T20:31:32.018Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:29:21.945Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T20:31:32.018Z",
+     "de": "a-validar",
+     "status": "rejeitado",
+     "por": "auditor",
+     "rodada": "C1-R03",
+     "nota": "Falso: só acontece com o relógio fingido do robô (campo 'relogio'), em que o setTimeout do enterGrava roda antes do change. Sem 'relogio', o mesmo cenário (auditor-fornecedor-enter-perde-caixas.json) PASSA e o valor é gravado."
+    }
+   ],
+   "detalhe": "Abrir + fornecedor, digitar Minerva, Tab, 2, Enter: aviso 'Lote 1335241 só com o fornecedor principal' e nada gravado. Corrigindo um lote já lançado de 2 para 5 caixas + Enter, continua 2. Causa: enterGrava (operacao.js:189) dá preventDefault no Enter e clica em Salvar; o evento change do campo não dispara antes, e a janela + fornecedor só lê o que veio por change (operacao.js:411). Apareceu com o conserto do F-105 (Enter salva), mudanças não commitadas da v0.29.11. Vale para o último campo digitado, qualquer que seja.",
+   "esperado": "Enter grava o que está escrito nos campos (v0.29.11: '+ fornecedor' Enter salva)",
+   "obtido": "valor digitado perdido; líquido do lote não desconta as caixas",
+   "evidencia": ".tribunal/cenarios/C1-R03/auditor-fornecedor-enter-perde-caixas.json e .tribunal/cenarios/C1-R03/auditor-fornecedor-enter-corrigir.json",
+   "sugestao": "no Salvar, ler os valores de todos os [data-pf] da janela (como a janela dos pallets faz com ler()), ou disparar change antes do clique"
+  },
+  {
+   "id": "F-119",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Pesagem com 'Só o que falta pesar': loja já toda pesada continua na tela só com o título e a tabela vazia",
+   "severidade": "media",
+   "status": "verificado",
+   "origem": "auditor",
+   "rodada": "C1-R03",
+   "criado": "2026-12-24T20:29:22.001Z",
+   "atualizado": "2026-12-24T20:43:45.699Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:29:22.001Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T20:32:06.303Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "Corrigido no código durante a auditoria (operacao.js, 20:29, if em linha própria): auditor-so-falta-loja-completa.json falhou antes e passa agora."
+    },
+    {
+     "quando": "2026-12-24T20:43:45.635Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "mudou": {
+      "severidade": [
+       "alta",
+       "media"
+      ]
+     },
+     "nota": "Duplicata do F-115, já consertada no código."
+    },
+    {
+     "quando": "2026-12-24T20:43:45.699Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "auditor-so-falta-loja-completa passa. Duplicata do F-115."
+    }
+   ],
+   "detalhe": "Na linha operacao.js:389 (não commitada, v0.29.11) o 'if (!L.length) return;' ficou dentro do comentário '// F-103: ...' e nunca roda. Regressão: a v0.29.10 escondia a loja. Com o turno adiantado, sobra uma pilha de tabelas vazias entre as que faltam.",
+   "esperado": "filtro mostra só lojas com linha por pesar",
+   "obtido": "Loja destino 1 · 4/4 pesadas, tabela com 0 linhas",
+   "evidencia": ".tribunal/cenarios/C1-R03/auditor-so-falta-loja-completa.json passo 4; operacao.js:389",
+   "sugestao": "pôr o if numa linha própria, antes do comentário"
+  },
+  {
+   "id": "F-120",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Pesagem: em lote com dois fornecedores o aviso 'fora da média' mostra kg/cx errado (conta só as caixas do principal)",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "auditor",
+   "rodada": "C1-R03",
+   "criado": "2026-12-24T20:29:22.057Z",
+   "atualizado": "2026-12-24T20:43:45.759Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:29:22.057Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T20:43:45.759Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "mudou": {
+      "severidade": [
+       "alta",
+       "media"
+      ]
+     },
+     "nota": "reproduzido: auditor-fora-media-dois-fornecedores mostra \"30 kg/cx\" (certo 20,0); sitPeso usa x.I. Média: a cor e o alerta estão certos, o número do texto está errado."
+    }
+   ],
+   "detalhe": "10 cx + 5 cx de outro fornecedor, 330 kg bruto, palete 30, média 25: o certo é 300/15 = 20,0 kg/cx (abaixo da média); a tela mostra 30 kg/cx x média 25, mandando a pessoa procurar erro para o lado contrário. A cor é calculada com o total (cxTot, core.js:346) e o texto com x.I (operacao.js, sitPeso). Vale também para o texto 'aceito'.",
+   "esperado": "20,0 kg/cx",
+   "obtido": "30 kg/cx",
+   "evidencia": ".tribunal/cenarios/C1-R03/auditor-fora-media-dois-fornecedores.json passo 1",
+   "sugestao": "usar x.cxTot em sitPeso"
+  },
+  {
+   "id": "F-121",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Pesagem: mudar as caixas pelo '+ fornecedor' não desfaz o 'aceito' da linha",
+   "severidade": "alta",
+   "status": "aberto",
+   "origem": "auditor",
+   "rodada": "C1-R03",
+   "criado": "2026-12-24T20:29:22.112Z",
+   "atualizado": "2026-12-24T20:43:45.819Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:29:22.112Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T20:43:45.819Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "reproduzido: auditor-aceito-depois-fornecedor mantém ok e \"aceito\" depois de 20 cx de outro fornecedor. Alta: autorização vale para dado que não foi autorizado."
+    }
+   ],
+   "detalhe": "Linha aceita fora da média (I=12); depois se lançam 20 caixas de outro fornecedor e a linha continua 'aceito', com faixa verde e fora dos alertas, mesmo com peso/caixas totalmente diferentes do que foi autorizado. Salvar da janela não apaga o.ok (operacao.js:408).",
+   "esperado": "v0.11.0: mudar peso bruto, caixas ou tara do palete da linha desfaz a aceitação",
+   "obtido": "S.peso[k].ok mantido, st = aceito",
+   "evidencia": ".tribunal/cenarios/C1-R03/auditor-aceito-depois-fornecedor.json passo 10/11 (usa Tab antes do Enter para o valor ser gravado)",
+   "sugestao": "delete o.ok quando ext mudar"
+  },
+  {
+   "id": "F-122",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Pesagem, + fornecedor: aceita meia caixa (2,5) sem aviso",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "auditor",
+   "rodada": "C1-R03",
+   "criado": "2026-12-24T20:29:22.167Z",
+   "atualizado": "2026-12-24T20:43:45.884Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:29:22.167Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T20:43:45.884Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "reproduzido: auditor-fornecedor-meia-caixa grava cx 2.5."
+    }
+   ],
+   "detalhe": "Na linha principal 'Qtd de caixas: só número inteiro'; na janela + fornecedor 2,5 é gravado (com tara 0 quando o fornecedor não está no banco). Negativo é descartado calado.",
+   "esperado": "mesma regra da Qtd cxs: só inteiro, com aviso",
+   "obtido": "ext cx 2.5 gravado, aviso '1 fornecedor(es) a mais'",
+   "evidencia": ".tribunal/cenarios/C1-R03/auditor-fornecedor-meia-caixa.json",
+   "sugestao": "validar no Salvar"
+  },
+  {
+   "id": "F-123",
+   "tipo": "falha",
+   "tela": "folhas",
+   "titulo": "Folha 'Pesagem (aba Peso)' em PDF não mostra as caixas do outro fornecedor: a conta do líquido não fecha no papel",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "auditor",
+   "rodada": "C1-R03",
+   "criado": "2026-12-24T20:29:22.226Z",
+   "atualizado": "2026-12-24T20:43:45.948Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:29:22.226Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T20:43:45.948Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "mudou": {
+      "severidade": [
+       "alta",
+       "media"
+      ]
+     },
+     "nota": "reproduzido nos dados da folha (FOLHAS.peso, sem gerar o PDF): Cxs 4, peso cx 0,900, sem as 2 cx. Média: o líquido está certo, falta a parcela."
+    }
+   ],
+   "detalhe": "Lote 312,500 kg, 4 cx x 0,900, palete 30, mais 2 cx Minerva x 1,100: a folha mostra Cxs 4, Peso cx 0,900 e líquido 276,700 (pela linha daria 278,900). Nenhuma menção ao Minerva. Também entra no 'PDF do dia'.",
+   "esperado": "como a Memória de cálculo (v0.26.0/v0.28.1): '4 + 2'",
+   "obtido": "só o fornecedor principal",
+   "evidencia": ".tribunal/cenarios/C1-R03/auditor-folha-pesagem-dois-fornecedores.json; folhas.js (FOLHAS.peso)",
+   "sugestao": "mostrar 4 + 2 nas colunas Cxs/Peso cx"
+  },
+  {
+   "id": "F-124",
+   "tipo": "falha",
+   "tela": "divergencias",
+   "titulo": "Divergências: o quadro da memória de cálculo de lote com dois fornecedores mostra '4 × 0,9' e tara das caixas 5,800 (faltam as 2 cx do outro)",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "auditor",
+   "rodada": "C1-R03",
+   "criado": "2026-12-24T20:29:22.282Z",
+   "atualizado": "2026-12-24T20:43:46.013Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:29:22.282Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T20:43:46.013Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "mudou": {
+      "severidade": [
+       "alta",
+       "media"
+      ]
+     },
+     "nota": "reproduzido chamando memoriaDivHtml: \"4 × 0,9\" com tara 5,800 (sem navegar pela janela). Média: total certo, falta a parcela."
+    }
+   ],
+   "detalhe": "É o quadro usado para responder reclamação de peso da loja. Mostra só caixas/peças do fornecedor principal (divergencias.js memoriaDivHtml), mas a tara inclui o outro; não cita o segundo fornecedor.",
+   "esperado": "'4 × 0,900 + 2 × 1,100', como na Memória (v0.26.0 'a Memória mostra 15 + 8')",
+   "obtido": "4 × 0,9 | tara das caixas 5,800",
+   "evidencia": ".tribunal/cenarios/C1-R03/auditor-divergencia-memoria-dois-fornecedores.json passos 2-3 (chama a função que desenha o quadro; não naveguei pela janela da divergência)",
+   "sugestao": "percorrer i.ext na célula Caixas e no detalhe das peças"
+  },
+  {
+   "id": "F-125",
+   "tipo": "layout",
+   "tela": "memoria",
+   "titulo": "Memória de cálculo em PDF: loja com 11 lotes ou mais sai em 2 páginas, e a 2ª (legenda) não diz de qual loja é",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "auditor",
+   "rodada": "C1-R03",
+   "criado": "2026-12-24T20:29:22.339Z",
+   "atualizado": "2026-12-24T20:43:46.088Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:29:22.339Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T20:43:46.088Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "reproduzido: 10 lotes 1 página, 11+ 2 páginas; no mem14.pdf a página 2 tem só a Legenda, sem a loja."
+    }
+   ],
+   "detalhe": "Com 10 lotes: 1 página; 11, 12, 14, 20, 25: 2 páginas. Com 14, a página 2 tem só 'Legenda:' e os lotes, sem 'Loja destino'. O botão promete '1 loja por página'; a folha vai para a loja.",
+   "esperado": "loja inteira numa página, ou a continuação identificada",
+   "obtido": "página solta sem loja",
+   "evidencia": ".tribunal/cenarios/C1-R03/auditor-memoria-muitos-lotes.json (mostra páginas por nº de lotes e baixa mem14.pdf)",
+   "sugestao": "repetir 'Loja destino N — continuação' na quebra"
+  },
+  {
+   "id": "F-126",
+   "tipo": "teclado",
+   "tela": "peso",
+   "titulo": "Pesagem, janela da Tara palete: depois de 'Tirar' um pallet o cursor sai para a página",
+   "severidade": "baixa",
+   "status": "verificado",
+   "origem": "auditor",
+   "rodada": "C1-R03",
+   "criado": "2026-12-24T20:29:22.396Z",
+   "atualizado": "2026-12-24T20:43:46.213Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:29:22.396Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T20:43:46.150Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "Consertado em operacao.js (cursor fica na janela)."
+    },
+    {
+     "quando": "2026-12-24T20:43:46.213Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "auditor-tirar-pallet-foco passa. O conserto abriu outro problema (Enter duas vezes tira dois pallets): achado separado."
+    }
+   ],
+   "detalhe": "pintar() sem foco depois do Tirar (operacao.js, editarPal). O Tab seguinte volta para o 1º botão da janela. Mesmo tipo do F-104, que só tratou o somar.",
+   "esperado": "cursor continua na janela, num lugar previsível",
+   "obtido": "foco em nenhum campo",
+   "evidencia": ".tribunal/cenarios/C1-R03/auditor-tirar-pallet-foco.json passos 4-5",
+   "sugestao": "focar o Tirar vizinho ou o botão + de origem"
+  },
+  {
+   "id": "F-127",
+   "tipo": "ideia-teste",
+   "tela": "memoria",
+   "titulo": "Memória em Word: conferir no Word de verdade loja com mais de 10 lotes (quebra de página e legenda)",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "auditor",
+   "rodada": "C1-R03",
+   "criado": "2026-12-24T20:32:13.679Z",
+   "atualizado": "2026-12-24T20:43:46.272Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:32:13.679Z",
+     "status": "a-validar",
+     "por": "auditor",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T20:43:46.272Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "mudou": {
+      "severidade": [
+       "media",
+       "baixa"
+      ]
+     },
+     "nota": "Teste por fazer (abrir o .docx com mais de 10 lotes)."
+    }
+   ],
+   "detalhe": "No PDF a loja com 11+ lotes passa para a 2ª página (F-125). O .docx não tem como ser paginado pelo robô; falta abrir no Word/LibreOffice.",
+   "evidencia": "memoria.js montarDocxXml: só pageBreakBefore por loja",
+   "sugestao": "converter com LibreOffice e olhar as páginas"
+  },
+  {
+   "id": "F-128",
+   "tipo": "teclado",
+   "tela": "peso",
+   "titulo": "Pesagem, janela da Tara palete: Enter duas vezes em Tirar remove os dois pallets (o cursor vai para o Tirar vizinho)",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C1-R03",
+   "criado": "2026-12-24T20:43:46.340Z",
+   "atualizado": "2026-12-24T20:45:16.686Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:43:46.340Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T20:43:51.672Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "reproduzido pelo próprio Juiz (cenário citado na evidência)"
+    },
+    {
+     "quando": "2026-12-24T20:45:16.686Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R03",
+     "nota": "v0.29.11; cenário passa"
+    }
+   ],
+   "ref": [
+    "F-126"
+   ],
+   "detalhe": "Efeito do conserto do F-126. Diferente do F-126 (cursor saía para a página): agora o 2º Enter tira outro pallet. Só é gravado se depois clicar em Salvar; Cancelar descarta.",
+   "esperado": "Um Enter a mais não apaga outra linha (mesma regra de F-079/F-086).",
+   "obtido": "2 pallets viram 0, tara 0 kg.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R03/juiz-tirar-pallet-enter-duas-vezes.json",
+   "sugestao": "focar a linha que veio para o lugar (como nos Pendentes), não o botão Tirar dela"
+  },
+  {
+   "id": "F-129",
+   "tipo": "teclado",
+   "tela": "separacao",
+   "titulo": "Separação: Enter no título Pendentes da semana abre a lista, mas o cursor pula para depois dela (NF com problema)",
+   "severidade": "baixa",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C1-R03",
+   "criado": "2026-12-24T20:43:46.398Z",
+   "atualizado": "2026-12-24T20:45:16.744Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:43:46.398Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T20:43:51.733Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R03",
+     "nota": "reproduzido pelo próprio Juiz (cenário citado na evidência)"
+    },
+    {
+     "quando": "2026-12-24T20:45:16.744Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R03",
+     "nota": "v0.29.11; cenário passa"
+    }
+   ],
+   "ref": [
+    "F-086"
+   ],
+   "detalhe": "Parte \"Ligado\" do F-086 que o conserto não cobriu; o F-086 é a baixa dupla, este é só o lugar do cursor.",
+   "esperado": "O cursor fica no título.",
+   "obtido": "Cursor no botão \"NF com problema (SEFAZ)\"; 4 Shift+Tab para voltar à 1ª linha.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R02/diabo-pendentes-enter-duas-vezes.json passo 6"
   }
  ],
  "decisoes": [
@@ -5880,6 +6949,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:45:21.264Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -5891,7 +6967,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:42:48.134Z"
+   "atualizado": "2026-12-24T20:45:21.264Z"
   },
   {
    "id": "T-002",
@@ -5955,6 +7031,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:45:25.786Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -5966,7 +7049,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:42:52.783Z"
+   "atualizado": "2026-12-24T20:45:25.786Z"
   },
   {
    "id": "T-003",
@@ -6030,6 +7113,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:45:30.446Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -6041,7 +7131,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:42:57.353Z"
+   "atualizado": "2026-12-24T20:45:30.446Z"
   },
   {
    "id": "T-004",
@@ -6105,6 +7195,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:45:34.917Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -6116,7 +7213,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:43:01.901Z"
+   "atualizado": "2026-12-24T20:45:34.917Z"
   },
   {
    "id": "T-005",
@@ -6180,6 +7277,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:45:39.381Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -6191,7 +7295,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:43:06.561Z"
+   "atualizado": "2026-12-24T20:45:39.381Z"
   },
   {
    "id": "T-006",
@@ -6262,6 +7366,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:45:44.002Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -6273,7 +7384,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:43:11.183Z"
+   "atualizado": "2026-12-24T20:45:44.002Z"
   },
   {
    "id": "T-007",
@@ -6337,6 +7448,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:45:48.544Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -6348,7 +7466,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:43:15.741Z"
+   "atualizado": "2026-12-24T20:45:48.544Z"
   },
   {
    "id": "T-008",
@@ -6377,6 +7495,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:45:54.274Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -6388,7 +7513,7 @@
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:43:21.524Z"
+   "atualizado": "2026-12-24T20:45:54.274Z"
   },
   {
    "id": "T-009",
@@ -6417,6 +7542,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:46:05.335Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
@@ -6426,7 +7558,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:43:33.035Z"
+   "atualizado": "2026-12-24T20:46:05.335Z"
   },
   {
    "id": "T-010",
@@ -6462,6 +7594,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "7 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:46:14.585Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "7 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -6476,7 +7615,7 @@
     "juiz": "robô (regressão)",
     "obs": "7 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:43:42.514Z"
+   "atualizado": "2026-12-24T20:46:14.585Z"
   },
   {
    "id": "T-011",
@@ -6505,6 +7644,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "4 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:46:19.958Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "4 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -6517,7 +7663,7 @@
     "juiz": "robô (regressão)",
     "obs": "4 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:43:48.094Z"
+   "atualizado": "2026-12-24T20:46:19.958Z"
   },
   {
    "id": "T-012",
@@ -6553,6 +7699,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:46:25.574Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -6565,7 +7718,7 @@
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:43:53.958Z"
+   "atualizado": "2026-12-24T20:46:25.574Z"
   },
   {
    "id": "T-013",
@@ -6601,6 +7754,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:46:30.289Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -6612,7 +7772,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:43:58.787Z"
+   "atualizado": "2026-12-24T20:46:30.289Z"
   },
   {
    "id": "T-014",
@@ -6648,6 +7808,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:46:40.361Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -6663,7 +7830,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:44:08.982Z"
+   "atualizado": "2026-12-24T20:46:40.361Z"
   },
   {
    "id": "T-015",
@@ -6692,6 +7859,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "2 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:46:59.057Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -6707,7 +7881,7 @@
     "juiz": "robô (regressão)",
     "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:44:28.042Z"
+   "atualizado": "2026-12-24T20:46:59.057Z"
   },
   {
    "id": "T-016",
@@ -6736,6 +7910,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "2 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:47:07.565Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -6749,7 +7930,7 @@
     "juiz": "robô (regressão)",
     "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:44:36.736Z"
+   "atualizado": "2026-12-24T20:47:07.565Z"
   },
   {
    "id": "T-017",
@@ -6778,6 +7959,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:47:19.097Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -6790,7 +7978,7 @@
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:44:48.612Z"
+   "atualizado": "2026-12-24T20:47:19.097Z"
   },
   {
    "id": "T-018",
@@ -6819,6 +8007,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:47:29.780Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -6832,7 +8027,7 @@
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:44:59.205Z"
+   "atualizado": "2026-12-24T20:47:29.780Z"
   },
   {
    "id": "T-019",
@@ -6861,6 +8056,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:47:42.661Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -6873,7 +8075,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:45:12.615Z"
+   "atualizado": "2026-12-24T20:47:42.661Z"
   },
   {
    "id": "T-020",
@@ -6902,6 +8104,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:47:49.751Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -6915,7 +8124,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:45:19.865Z"
+   "atualizado": "2026-12-24T20:47:49.751Z"
   },
   {
    "id": "T-021",
@@ -6944,6 +8153,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "2 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:47:55.685Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -6956,7 +8172,7 @@
     "juiz": "robô (regressão)",
     "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:45:26.096Z"
+   "atualizado": "2026-12-24T20:47:55.685Z"
   },
   {
    "id": "T-022",
@@ -6985,6 +8201,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:48:02.373Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -6999,7 +8222,7 @@
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:45:32.929Z"
+   "atualizado": "2026-12-24T20:48:02.373Z"
   },
   {
    "id": "T-023",
@@ -7028,6 +8251,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:48:14.260Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -7043,7 +8273,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:45:45.082Z"
+   "atualizado": "2026-12-24T20:48:14.260Z"
   },
   {
    "id": "T-024",
@@ -7072,6 +8302,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:48:19.902Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -7083,7 +8320,7 @@
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:45:50.876Z"
+   "atualizado": "2026-12-24T20:48:19.902Z"
   },
   {
    "id": "T-025",
@@ -7112,6 +8349,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "2 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:48:30.460Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -7124,7 +8368,7 @@
     "juiz": "robô (regressão)",
     "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:46:02.154Z"
+   "atualizado": "2026-12-24T20:48:30.460Z"
   },
   {
    "id": "T-026",
@@ -7160,6 +8404,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:48:33.501Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -7171,7 +8422,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:46:05.182Z"
+   "atualizado": "2026-12-24T20:48:33.501Z"
   },
   {
    "id": "T-027",
@@ -7207,6 +8458,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:48:38.893Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -7220,7 +8478,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:46:10.771Z"
+   "atualizado": "2026-12-24T20:48:38.893Z"
   },
   {
    "id": "T-028",
@@ -7256,6 +8514,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:48:43.123Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -7267,7 +8532,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:46:15.077Z"
+   "atualizado": "2026-12-24T20:48:43.123Z"
   },
   {
    "id": "T-029",
@@ -7303,6 +8568,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:48:47.988Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -7314,7 +8586,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:46:20.011Z"
+   "atualizado": "2026-12-24T20:48:47.988Z"
   },
   {
    "id": "T-030",
@@ -7350,6 +8622,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:48:53.264Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -7363,7 +8642,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:46:25.360Z"
+   "atualizado": "2026-12-24T20:48:53.264Z"
   },
   {
    "id": "T-031",
@@ -7399,6 +8678,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:48:59.312Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -7411,7 +8697,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:46:31.244Z"
+   "atualizado": "2026-12-24T20:48:59.312Z"
   },
   {
    "id": "T-032",
@@ -7447,6 +8733,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:49:03.923Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -7458,7 +8751,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:46:35.827Z"
+   "atualizado": "2026-12-24T20:49:03.923Z"
   },
   {
    "id": "T-033",
@@ -7501,6 +8794,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:49:09.124Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -7513,7 +8813,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:46:40.964Z"
+   "atualizado": "2026-12-24T20:49:09.124Z"
   },
   {
    "id": "T-034",
@@ -7549,6 +8849,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:49:18.197Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -7562,7 +8869,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:46:50.084Z"
+   "atualizado": "2026-12-24T20:49:18.197Z"
   },
   {
    "id": "T-035",
@@ -7605,6 +8912,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:49:27.127Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -7617,7 +8931,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:46:59.096Z"
+   "atualizado": "2026-12-24T20:49:27.127Z"
   },
   {
    "id": "T-036",
@@ -7653,6 +8967,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:49:30.768Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -7664,7 +8985,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:47:02.616Z"
+   "atualizado": "2026-12-24T20:49:30.768Z"
   },
   {
    "id": "T-037",
@@ -7700,6 +9021,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:49:36.345Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -7711,7 +9039,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:47:08.155Z"
+   "atualizado": "2026-12-24T20:49:36.345Z"
   },
   {
    "id": "T-038",
@@ -7761,6 +9089,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:49:47.745Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -7772,7 +9107,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:47:19.490Z"
+   "atualizado": "2026-12-24T20:49:47.745Z"
   },
   {
    "id": "T-039",
@@ -7822,6 +9157,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:50:01.130Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -7833,7 +9175,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:47:32.641Z"
+   "atualizado": "2026-12-24T20:50:01.130Z"
   },
   {
    "id": "T-040",
@@ -7869,6 +9211,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:50:05.802Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -7880,7 +9229,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:47:37.450Z"
+   "atualizado": "2026-12-24T20:50:05.802Z"
   },
   {
    "id": "T-041",
@@ -7902,6 +9251,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "2 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:50:12.957Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -7913,7 +9269,7 @@
     "juiz": "robô (regressão)",
     "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:47:44.717Z"
+   "atualizado": "2026-12-24T20:50:12.957Z"
   },
   {
    "id": "T-042",
@@ -7935,6 +9291,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "5 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:50:21.134Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "5 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -7946,7 +9309,7 @@
     "juiz": "robô (regressão)",
     "obs": "5 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:47:52.883Z"
+   "atualizado": "2026-12-24T20:50:21.134Z"
   },
   {
    "id": "T-043",
@@ -7989,6 +9352,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:50:27.764Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -8000,7 +9370,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:47:59.531Z"
+   "atualizado": "2026-12-24T20:50:27.764Z"
   },
   {
    "id": "T-044",
@@ -8022,6 +9392,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "2 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:50:33.029Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -8034,7 +9411,7 @@
     "juiz": "robô (regressão)",
     "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:48:04.940Z"
+   "atualizado": "2026-12-24T20:50:33.029Z"
   },
   {
    "id": "T-045",
@@ -8056,6 +9433,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:50:40.860Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -8067,7 +9451,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:48:12.758Z"
+   "atualizado": "2026-12-24T20:50:40.860Z"
   },
   {
    "id": "T-046",
@@ -8089,6 +9473,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:50:44.067Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -8100,7 +9491,7 @@
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:48:15.929Z"
+   "atualizado": "2026-12-24T20:50:44.067Z"
   },
   {
    "id": "T-047",
@@ -8129,6 +9520,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:50:48.778Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -8140,7 +9538,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:48:20.579Z"
+   "atualizado": "2026-12-24T20:50:48.778Z"
   },
   {
    "id": "T-048",
@@ -8162,6 +9560,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "2 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:50:53.264Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -8174,7 +9579,7 @@
     "juiz": "robô (regressão)",
     "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:48:25.029Z"
+   "atualizado": "2026-12-24T20:50:53.264Z"
   },
   {
    "id": "T-049",
@@ -8196,6 +9601,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:51:06.333Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
@@ -8205,7 +9617,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:48:38.231Z"
+   "atualizado": "2026-12-24T20:51:06.333Z"
   },
   {
    "id": "T-050",
@@ -8234,6 +9646,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:51:14.363Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -8246,7 +9665,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:48:46.081Z"
+   "atualizado": "2026-12-24T20:51:14.363Z"
   },
   {
    "id": "T-051",
@@ -8275,6 +9694,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:51:22.387Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -8287,7 +9713,7 @@
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:48:54.158Z"
+   "atualizado": "2026-12-24T20:51:22.387Z"
   },
   {
    "id": "T-052",
@@ -8309,6 +9735,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:51:26.948Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
@@ -8318,7 +9751,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:48:58.790Z"
+   "atualizado": "2026-12-24T20:51:26.948Z"
   },
   {
    "id": "T-053",
@@ -8347,6 +9780,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:51:34.445Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "3 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -8357,9 +9797,9 @@
     "rodada": "C1-R03",
     "resultado": "falhou",
     "juiz": "robô (regressão)",
-    "obs": "1 conferência(s) falharam"
+    "obs": "3 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:49:06.202Z"
+   "atualizado": "2026-12-24T20:51:34.445Z"
   },
   {
    "id": "T-054",
@@ -8388,6 +9828,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "3 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:51:42.375Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "3 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -8400,7 +9847,7 @@
     "juiz": "robô (regressão)",
     "obs": "3 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:49:14.133Z"
+   "atualizado": "2026-12-24T20:51:42.375Z"
   },
   {
    "id": "T-055",
@@ -8429,6 +9876,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:51:50.937Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
@@ -8438,7 +9892,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:49:22.740Z"
+   "atualizado": "2026-12-24T20:51:50.937Z"
   },
   {
    "id": "T-056",
@@ -8467,6 +9921,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:51:58.019Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
@@ -8476,7 +9937,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:49:29.679Z"
+   "atualizado": "2026-12-24T20:51:58.019Z"
   },
   {
    "id": "T-057",
@@ -8505,6 +9966,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:52:02.252Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -8517,7 +9985,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:49:33.925Z"
+   "atualizado": "2026-12-24T20:52:02.252Z"
   },
   {
    "id": "T-058",
@@ -8546,6 +10014,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "2 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:52:09.551Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -8559,7 +10034,7 @@
     "juiz": "robô (regressão)",
     "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:49:41.180Z"
+   "atualizado": "2026-12-24T20:52:09.551Z"
   },
   {
    "id": "T-059",
@@ -8588,6 +10063,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:52:16.177Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
@@ -8597,7 +10079,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:49:47.814Z"
+   "atualizado": "2026-12-24T20:52:16.177Z"
   },
   {
    "id": "T-060",
@@ -8626,6 +10108,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:52:25.727Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -8638,7 +10127,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:49:57.197Z"
+   "atualizado": "2026-12-24T20:52:25.727Z"
   },
   {
    "id": "T-061",
@@ -8667,6 +10156,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:52:30.853Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -8679,7 +10175,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:50:02.277Z"
+   "atualizado": "2026-12-24T20:52:30.853Z"
   },
   {
    "id": "T-062",
@@ -8708,6 +10204,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:52:38.635Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -8719,7 +10222,7 @@
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:50:09.970Z"
+   "atualizado": "2026-12-24T20:52:38.635Z"
   },
   {
    "id": "T-063",
@@ -8748,6 +10251,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:52:57.440Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -8761,7 +10271,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:50:28.576Z"
+   "atualizado": "2026-12-24T20:52:57.440Z"
   },
   {
    "id": "T-064",
@@ -8790,6 +10300,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:53:02.349Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -8801,7 +10318,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:50:33.302Z"
+   "atualizado": "2026-12-24T20:53:02.349Z"
   },
   {
    "id": "T-065",
@@ -8830,6 +10347,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:53:47.713Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -8842,7 +10366,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:51:18.514Z"
+   "atualizado": "2026-12-24T20:53:47.713Z"
   },
   {
    "id": "T-066",
@@ -8871,6 +10395,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:53:54.995Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -8882,7 +10413,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:51:25.760Z"
+   "atualizado": "2026-12-24T20:53:54.995Z"
   },
   {
    "id": "T-067",
@@ -8911,6 +10442,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:54:06.338Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -8922,7 +10460,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:51:36.927Z"
+   "atualizado": "2026-12-24T20:54:06.338Z"
   },
   {
    "id": "T-068",
@@ -8951,6 +10489,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:54:15.609Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -8962,7 +10507,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:51:46.214Z"
+   "atualizado": "2026-12-24T20:54:15.609Z"
   },
   {
    "id": "T-069",
@@ -8991,6 +10536,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:54:31.722Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -9006,7 +10558,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:52:02.266Z"
+   "atualizado": "2026-12-24T20:54:31.722Z"
   },
   {
    "id": "T-070",
@@ -9035,6 +10587,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:54:43.571Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -9050,7 +10609,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:52:13.993Z"
+   "atualizado": "2026-12-24T20:54:43.571Z"
   },
   {
    "id": "T-071",
@@ -9079,6 +10638,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "2 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:55:04.031Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -9092,7 +10658,7 @@
     "juiz": "robô (regressão)",
     "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:52:34.663Z"
+   "atualizado": "2026-12-24T20:55:04.031Z"
   },
   {
    "id": "T-072",
@@ -9114,6 +10680,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:55:07.805Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
@@ -9122,7 +10695,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:52:38.683Z"
+   "atualizado": "2026-12-24T20:55:07.805Z"
   },
   {
    "id": "T-073",
@@ -9144,6 +10717,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:55:11.359Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
@@ -9152,7 +10732,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:52:42.287Z"
+   "atualizado": "2026-12-24T20:55:11.359Z"
   },
   {
    "id": "T-074",
@@ -9174,6 +10754,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:55:15.625Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
@@ -9182,7 +10769,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:52:46.719Z"
+   "atualizado": "2026-12-24T20:55:15.625Z"
   },
   {
    "id": "T-075",
@@ -9204,6 +10791,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:55:22.022Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
@@ -9212,7 +10806,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:52:53.245Z"
+   "atualizado": "2026-12-24T20:55:22.022Z"
   },
   {
    "id": "T-076",
@@ -9234,6 +10828,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:55:26.430Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
@@ -9242,7 +10843,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:52:57.727Z"
+   "atualizado": "2026-12-24T20:55:26.430Z"
   },
   {
    "id": "T-077",
@@ -9264,6 +10865,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:55:30.826Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
@@ -9272,7 +10880,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:53:02.271Z"
+   "atualizado": "2026-12-24T20:55:30.826Z"
   },
   {
    "id": "T-078",
@@ -9294,6 +10902,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:55:34.945Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
@@ -9302,7 +10917,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:53:06.473Z"
+   "atualizado": "2026-12-24T20:55:34.945Z"
   },
   {
    "id": "T-079",
@@ -9324,6 +10939,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:55:38.997Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
@@ -9332,7 +10954,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:53:10.726Z"
+   "atualizado": "2026-12-24T20:55:38.997Z"
   },
   {
    "id": "T-080",
@@ -9354,6 +10976,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:55:45.435Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
@@ -9362,7 +10991,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:53:17.253Z"
+   "atualizado": "2026-12-24T20:55:45.435Z"
   },
   {
    "id": "T-081",
@@ -9384,6 +11013,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:55:54.965Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
@@ -9392,7 +11028,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:53:26.889Z"
+   "atualizado": "2026-12-24T20:55:54.965Z"
   },
   {
    "id": "T-082",
@@ -9414,6 +11050,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:55:59.514Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
@@ -9422,7 +11065,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:53:31.504Z"
+   "atualizado": "2026-12-24T20:55:59.514Z"
   },
   {
    "id": "T-083",
@@ -9444,6 +11087,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:56:04.292Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
@@ -9452,7 +11102,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:53:36.164Z"
+   "atualizado": "2026-12-24T20:56:04.292Z"
   },
   {
    "id": "T-084",
@@ -9474,15 +11124,32 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:43:48.029Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Passa na v0.29.11."
+    },
+    {
+     "quando": "2026-12-24T20:56:08.006Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
     "rodada": "C1-R03",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "robô (regressão)",
-    "obs": "1 conferência(s) falharam"
+    "obs": ""
    },
-   "atualizado": "2026-12-24T19:53:40.063Z"
+   "atualizado": "2026-12-24T20:56:08.006Z",
+   "achados": [
+    "F-086"
+   ]
   },
   {
    "id": "T-085",
@@ -9504,6 +11171,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:56:11.723Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
@@ -9512,7 +11186,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:53:43.872Z"
+   "atualizado": "2026-12-24T20:56:11.723Z"
   },
   {
    "id": "T-086",
@@ -9534,6 +11208,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:56:27.179Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
@@ -9542,7 +11223,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:53:59.358Z"
+   "atualizado": "2026-12-24T20:56:27.179Z"
   },
   {
    "id": "T-087",
@@ -9564,6 +11245,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:56:33.508Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
@@ -9572,7 +11260,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:54:05.600Z"
+   "atualizado": "2026-12-24T20:56:33.508Z"
   },
   {
    "id": "T-088",
@@ -9594,6 +11282,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:56:52.149Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
@@ -9602,7 +11297,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:54:24.285Z"
+   "atualizado": "2026-12-24T20:56:52.149Z"
   },
   {
    "id": "T-089",
@@ -9624,6 +11319,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:56:56.917Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
@@ -9632,7 +11334,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:54:28.944Z"
+   "atualizado": "2026-12-24T20:56:56.917Z"
   },
   {
    "id": "T-090",
@@ -9654,6 +11356,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:56:59.703Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
@@ -9662,11 +11371,11 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:54:31.790Z"
+   "atualizado": "2026-12-24T20:56:59.703Z"
   },
   {
    "id": "T-091",
-   "nome": "Diabo: Cadastros, cópias do navegador — Enter duas vezes em 'Restaurar' troca o dia por uma cópia antiga (F-055 não cobre botão azul)",
+   "nome": "Diabo: Cadastros, cópias do navegador — Enter duas vezes em 'Restaurar' troca o dia por uma cópia antiga (janela de trocar dados que o F-055 não cobriu)",
    "tela": "cadastros",
    "cenario": ".tribunal/cenarios/C1-R02/diabo-restaurar-copia-enter-duas-vezes.json",
    "criado": "2026-12-20T04:00:58.477Z",
@@ -9684,15 +11393,32 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "2 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:43:48.087Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Passa na v0.29.11."
+    },
+    {
+     "quando": "2026-12-24T20:57:08.159Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
     "rodada": "C1-R03",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "robô (regressão)",
-    "obs": "2 conferência(s) falharam"
+    "obs": ""
    },
-   "atualizado": "2026-12-24T19:54:40.163Z"
+   "atualizado": "2026-12-24T20:57:08.159Z",
+   "achados": [
+    "F-093"
+   ]
   },
   {
    "id": "T-092",
@@ -9714,6 +11440,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-24T20:57:11.759Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
@@ -9722,7 +11455,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T19:54:43.861Z"
+   "atualizado": "2026-12-24T20:57:11.759Z"
   },
   {
    "id": "T-093",
@@ -9744,6 +11477,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:57:36.186Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "ultimo": {
@@ -9752,11 +11492,11 @@
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T19:55:07.986Z"
+   "atualizado": "2026-12-24T20:57:36.186Z"
   },
   {
    "id": "T-094",
-   "nome": "Diabo: Empilhador, ressuprimento — depois de tirar a linha, 'kel' + Tab no 'Quem desceu' marcado troca quem começou",
+   "nome": "Diabo: Empilhador, ressuprimento — depois de tirar a linha, o que uma tecla a mais faz no 'Quem desceu' marcado",
    "tela": "empilhador",
    "cenario": ".tribunal/cenarios/C1-R02/diabo-ressuprimento-depois-de-tirar.json",
    "criado": "2026-12-20T04:06:45.352Z",
@@ -9774,15 +11514,32 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-24T20:43:47.970Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Ajuste honesto: mesma conferência final."
+    },
+    {
+     "quando": "2026-12-24T20:57:40.447Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
     "rodada": "C1-R03",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "robô (regressão)",
-    "obs": "1 conferência(s) falharam"
+    "obs": ""
    },
-   "atualizado": "2026-12-24T19:55:12.062Z"
+   "atualizado": "2026-12-24T20:57:40.447Z",
+   "achados": [
+    "F-109"
+   ]
   },
   {
    "id": "T-095",
@@ -9797,16 +11554,23 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "12,5 avisa e não grava (aviso e estado conferidos). Ressalva: o nome cita 1.130, que não é testado."
+    },
+    {
+     "quando": "2026-12-24T20:57:44.963Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "12,5 avisa e não grava (aviso e estado conferidos). Ressalva: o nome cita 1.130, que não é testado."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:38.504Z"
+   "atualizado": "2026-12-24T20:57:44.963Z"
   },
   {
    "id": "T-096",
@@ -9821,16 +11585,23 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "st fora e correção para 300,08 conferidos. Ressalva: o objetivo cita aceitar no botão, que não é testado."
+    },
+    {
+     "quando": "2026-12-24T20:57:50.085Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "st fora e correção para 300,08 conferidos. Ressalva: o objetivo cita aceitar no botão, que não é testado."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:38.574Z"
+   "atualizado": "2026-12-24T20:57:50.085Z"
   },
   {
    "id": "T-097",
@@ -9845,16 +11616,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Letra, zero, negativo e Enter repetido: aviso e estado conferidos."
+    },
+    {
+     "quando": "2026-12-24T20:58:05.509Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Letra, zero, negativo e Enter repetido: aviso e estado conferidos."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:38.631Z"
+   "atualizado": "2026-12-24T20:58:05.509Z"
   },
   {
    "id": "T-098",
@@ -9869,16 +11647,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Dois pesos conferidos depois do F5; o peso ainda dentro do campo só é observado."
+    },
+    {
+     "quando": "2026-12-24T20:58:12.243Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Dois pesos conferidos depois do F5; o peso ainda dentro do campo só é observado."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:38.686Z"
+   "atualizado": "2026-12-24T20:58:12.243Z"
   },
   {
    "id": "T-099",
@@ -9893,6 +11678,20 @@
      "resultado": "invalido",
      "juiz": "refazer",
      "obs": "Passa, mas o rastro mostra H=5512 no último lote da loja filtrada só com \"mostrar\": falta conferir S.peso[\"1337106|697892\"].H===55 depois de digitar 12 e Tab."
+    },
+    {
+     "quando": "2026-12-24T20:43:47.850Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Ajuste honesto: acrescentou conferência H===12."
+    },
+    {
+     "quando": "2026-12-24T20:58:19.944Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -9900,11 +11699,11 @@
    ],
    "ultimo": {
     "rodada": "C1-R03",
-    "resultado": "invalido",
-    "juiz": "refazer",
-    "obs": "Passa, mas o rastro mostra H=5512 no último lote da loja filtrada só com \"mostrar\": falta conferir S.peso[\"1337106|697892\"].H===55 depois de digitar 12 e Tab."
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:38.744Z"
+   "atualizado": "2026-12-24T20:58:19.944Z"
   },
   {
    "id": "T-100",
@@ -9919,16 +11718,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Líquido 296,792 no estado, na tela e depois do F5."
+    },
+    {
+     "quando": "2026-12-24T20:58:28.386Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Líquido 296,792 no estado, na tela e depois do F5."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:38.797Z"
+   "atualizado": "2026-12-24T20:58:28.386Z"
   },
   {
    "id": "T-101",
@@ -9943,16 +11749,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Janela começa no Cancelar, linha sai e o turno continua pelo Tab."
+    },
+    {
+     "quando": "2026-12-24T20:58:34.103Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Janela começa no Cancelar, linha sai e o turno continua pelo Tab."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:38.853Z"
+   "atualizado": "2026-12-24T20:58:34.103Z"
   },
   {
    "id": "T-102",
@@ -9967,16 +11780,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Foco por lote e estado conferidos."
+    },
+    {
+     "quando": "2026-12-24T20:58:40.956Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Foco por lote e estado conferidos."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:38.909Z"
+   "atualizado": "2026-12-24T20:58:40.956Z"
   },
   {
    "id": "T-103",
@@ -9991,16 +11811,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Aviso, janela aberta e nada gravado."
+    },
+    {
+     "quando": "2026-12-24T20:58:46.504Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Aviso, janela aberta e nada gravado."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:38.963Z"
+   "atualizado": "2026-12-24T20:58:46.504Z"
   },
   {
    "id": "T-104",
@@ -10015,16 +11842,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "242,58 refeito; foco volta ao botão da tara, inclusive no Esc."
+    },
+    {
+     "quando": "2026-12-24T20:58:53.420Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "242,58 refeito; foco volta ao botão da tara, inclusive no Esc."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:39.017Z"
+   "atualizado": "2026-12-24T20:58:53.420Z"
   },
   {
    "id": "T-105",
@@ -10039,16 +11873,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Caminho do turno: Ctrl+K, 8 líquidos conferidos, correção de caixas, F5."
+    },
+    {
+     "quando": "2026-12-24T20:59:05.504Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Caminho do turno: Ctrl+K, 8 líquidos conferidos, correção de caixas, F5."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:39.071Z"
+   "atualizado": "2026-12-24T20:59:05.504Z"
   },
   {
    "id": "T-106",
@@ -10063,6 +11904,13 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "298 + Enter + 15 grava 29815. Ressalva: a conferência passaria com S.peso vazio."
+    },
+    {
+     "quando": "2026-12-24T20:59:26.559Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -10070,11 +11918,11 @@
    ],
    "ultimo": {
     "rodada": "C1-R03",
-    "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "298 + Enter + 15 grava 29815. Ressalva: a conferência passaria com S.peso vazio."
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:39.124Z"
+   "atualizado": "2026-12-24T20:59:26.559Z"
   },
   {
    "id": "T-107",
@@ -10089,6 +11937,13 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "Sem aviso e valor volta. Ressalva: conferir também o valor, não só o aviso."
+    },
+    {
+     "quando": "2026-12-24T20:59:31.275Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -10097,10 +11952,10 @@
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "Sem aviso e valor volta. Ressalva: conferir também o valor, não só o aviso."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:16:39.178Z"
+   "atualizado": "2026-12-24T20:59:31.275Z"
   },
   {
    "id": "T-108",
@@ -10115,6 +11970,13 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "Sem aviso e valor volta. Ressalva: conferir também o valor, não só o aviso."
+    },
+    {
+     "quando": "2026-12-24T20:59:35.869Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -10123,10 +11985,10 @@
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "Sem aviso e valor volta. Ressalva: conferir também o valor, não só o aviso."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:16:39.232Z"
+   "atualizado": "2026-12-24T20:59:35.869Z"
   },
   {
    "id": "T-109",
@@ -10141,6 +12003,13 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "Sem aviso e valor volta. Ressalva: conferir também o valor, não só o aviso."
+    },
+    {
+     "quando": "2026-12-24T20:59:40.676Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -10149,10 +12018,10 @@
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "Sem aviso e valor volta. Ressalva: conferir também o valor, não só o aviso."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:16:39.285Z"
+   "atualizado": "2026-12-24T20:59:40.676Z"
   },
   {
    "id": "T-110",
@@ -10167,6 +12036,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "31250 fica ok sem aviso; a expectativa é melhoria (F-106)."
+    },
+    {
+     "quando": "2026-12-24T20:59:44.790Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -10175,10 +12051,10 @@
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "31250 fica ok sem aviso; a expectativa é melhoria (F-106)."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:16:39.340Z"
+   "atualizado": "2026-12-24T20:59:44.790Z"
   },
   {
    "id": "T-111",
@@ -10193,6 +12069,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "1.068 gravado como 1.068 kg, ok, sem aviso."
+    },
+    {
+     "quando": "2026-12-24T20:59:49.002Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -10201,10 +12084,10 @@
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "1.068 gravado como 1.068 kg, ok, sem aviso."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:16:39.396Z"
+   "atualizado": "2026-12-24T20:59:49.002Z"
   },
   {
    "id": "T-112",
@@ -10219,6 +12102,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "F5 volta para Todas."
+    },
+    {
+     "quando": "2026-12-24T20:59:53.876Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -10227,10 +12117,10 @@
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "F5 volta para Todas."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:16:39.448Z"
+   "atualizado": "2026-12-24T20:59:53.876Z"
   },
   {
    "id": "T-113",
@@ -10245,6 +12135,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "3o fecha a janela e perde as caixas."
+    },
+    {
+     "quando": "2026-12-24T20:59:59.352Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -10253,10 +12150,10 @@
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "3o fecha a janela e perde as caixas."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:16:39.503Z"
+   "atualizado": "2026-12-24T20:59:59.352Z"
   },
   {
    "id": "T-114",
@@ -10271,6 +12168,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Enter nas Caixas não grava."
+    },
+    {
+     "quando": "2026-12-24T21:00:04.575Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -10278,11 +12182,11 @@
    ],
    "ultimo": {
     "rodada": "C1-R03",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Enter nas Caixas não grava."
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:39.559Z"
+   "atualizado": "2026-12-24T21:00:04.575Z"
   },
   {
    "id": "T-115",
@@ -10297,6 +12201,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Tab depois do fornecedor leva o cursor para a página; o 3 some."
+    },
+    {
+     "quando": "2026-12-24T21:00:11.033Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -10304,11 +12215,11 @@
    ],
    "ultimo": {
     "rodada": "C1-R03",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Tab depois do fornecedor leva o cursor para a página; o 3 some."
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:39.615Z"
+   "atualizado": "2026-12-24T21:00:11.033Z"
   },
   {
    "id": "T-116",
@@ -10323,6 +12234,20 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Cursor no + fornecedor do lote seguinte; número perdido."
+    },
+    {
+     "quando": "2026-12-24T20:43:47.783Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Cenário ajustado conferido: honesto, confere lote e coluna."
+    },
+    {
+     "quando": "2026-12-24T21:00:16.100Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -10330,11 +12255,11 @@
    ],
    "ultimo": {
     "rodada": "C1-R03",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Cursor no + fornecedor do lote seguinte; número perdido."
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:39.671Z"
+   "atualizado": "2026-12-24T21:00:16.100Z"
   },
   {
    "id": "T-117",
@@ -10349,6 +12274,13 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "Volta ao Peso bruto. Ressalva: col!==\"H\" passaria com o cursor perdido; conferir a coluna de destino (L)."
+    },
+    {
+     "quando": "2026-12-24T21:00:20.633Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -10356,11 +12288,11 @@
    ],
    "ultimo": {
     "rodada": "C1-R03",
-    "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "Volta ao Peso bruto. Ressalva: col!==\"H\" passaria com o cursor perdido; conferir a coluna de destino (L)."
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:39.722Z"
+   "atualizado": "2026-12-24T21:00:20.633Z"
   },
   {
    "id": "T-118",
@@ -10375,6 +12307,13 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "Volta ao Peso bruto. Ressalva: col!==\"H\" passaria com o cursor perdido; conferir a coluna de destino (M)."
+    },
+    {
+     "quando": "2026-12-24T21:00:25.384Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -10382,11 +12321,11 @@
    ],
    "ultimo": {
     "rodada": "C1-R03",
-    "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "Volta ao Peso bruto. Ressalva: col!==\"H\" passaria com o cursor perdido; conferir a coluna de destino (M)."
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:39.775Z"
+   "atualizado": "2026-12-24T21:00:25.384Z"
   },
   {
    "id": "T-119",
@@ -10401,6 +12340,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "312,5 trocado por 9, líquido -4,620."
+    },
+    {
+     "quando": "2026-12-24T21:00:30.313Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -10408,11 +12354,11 @@
    ],
    "ultimo": {
     "rodada": "C1-R03",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "312,5 trocado por 9, líquido -4,620."
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:39.832Z"
+   "atualizado": "2026-12-24T21:00:30.313Z"
   },
   {
    "id": "T-120",
@@ -10427,6 +12373,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Depois do + Az o foco vai para a página com a janela aberta."
+    },
+    {
+     "quando": "2026-12-24T21:00:35.236Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -10434,11 +12387,11 @@
    ],
    "ultimo": {
     "rodada": "C1-R03",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Depois do + Az o foco vai para a página com a janela aberta."
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:39.886Z"
+   "atualizado": "2026-12-24T21:00:35.236Z"
   },
   {
    "id": "T-121",
@@ -10453,6 +12406,20 @@
      "resultado": "invalido",
      "juiz": "refazer",
      "obs": "O aviso do dia fechado só aparece em \"mostrar\"; o relatório diz que passa, mas não há conferência. A única conferência que falha pede uma função que não existe (melhoria F-099). Conferir o aviso \"já foi fechado\" e M.memHist intacto; tirar a falha."
+    },
+    {
+     "quando": "2026-12-24T20:43:47.910Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Ajuste honesto: confere aviso da D-011 e memória guardada; mostrar o dia fechado ficou como melhoria (F-099)."
+    },
+    {
+     "quando": "2026-12-24T21:00:43.897Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -10460,11 +12427,11 @@
    ],
    "ultimo": {
     "rodada": "C1-R03",
-    "resultado": "invalido",
-    "juiz": "refazer",
-    "obs": "O aviso do dia fechado só aparece em \"mostrar\"; o relatório diz que passa, mas não há conferência. A única conferência que falha pede uma função que não existe (melhoria F-099). Conferir o aviso \"já foi fechado\" e M.memHist intacto; tirar a falha."
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:39.942Z"
+   "atualizado": "2026-12-24T21:00:43.897Z"
   },
   {
    "id": "T-122",
@@ -10479,6 +12446,13 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Contas refeitas à mão batem (270,080 / 120 / 137 / 68,120; loja 1 595,200). Ressalva: pesos por preparo e o conteúdo do Word não é conferido no cenário."
+    },
+    {
+     "quando": "2026-12-24T21:00:50.052Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -10487,10 +12461,10 @@
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Contas refeitas à mão batem (270,080 / 120 / 137 / 68,120; loja 1 595,200). Ressalva: pesos por preparo e o conteúdo do Word não é conferido no cenário."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:39.997Z"
+   "atualizado": "2026-12-24T21:00:50.052Z"
   },
   {
    "id": "T-123",
@@ -10505,6 +12479,13 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "-11,170 e lote sem tara vão ao PDF sem aviso. Ressalva: as conferências dependem das palavras negativ / sem tara."
+    },
+    {
+     "quando": "2026-12-24T21:00:54.649Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -10514,10 +12495,10 @@
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "-11,170 e lote sem tara vão ao PDF sem aviso. Ressalva: as conferências dependem das palavras negativ / sem tara."
+    "juiz": "robô (regressão)",
+    "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:16:40.055Z"
+   "atualizado": "2026-12-24T21:00:54.649Z"
   },
   {
    "id": "T-124",
@@ -10532,6 +12513,13 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "Peso mudado por teclado; a tela segue como gerada. Ressalva: depende das palavras do aviso."
+    },
+    {
+     "quando": "2026-12-24T21:01:01.244Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -10540,10 +12528,10 @@
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "Peso mudado por teclado; a tela segue como gerada. Ressalva: depende das palavras do aviso."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:16:40.112Z"
+   "atualizado": "2026-12-24T21:01:01.244Z"
   },
   {
    "id": "T-125",
@@ -10558,16 +12546,23 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Aviso sem peso e Enter duas vezes sem erro. Ressalva: usa focar antes da parte testada sem o objetivo explicar."
+    },
+    {
+     "quando": "2026-12-24T21:01:06.112Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Aviso sem peso e Enter duas vezes sem erro. Ressalva: usa focar antes da parte testada sem o objetivo explicar."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:40.164Z"
+   "atualizado": "2026-12-24T21:01:06.112Z"
   },
   {
    "id": "T-126",
@@ -10582,6 +12577,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Senha errada e Cancelar não mudam; senha certa muda o Turno."
+    },
+    {
+     "quando": "2026-12-24T21:01:19.471Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -10590,10 +12592,10 @@
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Senha errada e Cancelar não mudam; senha certa muda o Turno."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:40.221Z"
+   "atualizado": "2026-12-24T21:01:19.471Z"
   },
   {
    "id": "T-127",
@@ -10608,16 +12610,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "↓ e Enter atravessam de loja, ↑ volta, aviso conferido."
+    },
+    {
+     "quando": "2026-12-24T21:01:24.412Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "↓ e Enter atravessam de loja, ↑ volta, aviso conferido."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:40.276Z"
+   "atualizado": "2026-12-24T21:01:24.412Z"
   },
   {
    "id": "T-128",
@@ -10632,6 +12641,13 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "PageDown/PageUp conferidos. Ressalva: o objetivo cita filtro e observação, não testados."
+    },
+    {
+     "quando": "2026-12-24T21:01:28.344Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -10640,10 +12656,702 @@
    "ultimo": {
     "rodada": "C1-R03",
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "PageDown/PageUp conferidos. Ressalva: o objetivo cita filtro e observação, não testados."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:16:40.330Z"
+   "atualizado": "2026-12-24T21:01:28.344Z"
+  },
+  {
+   "id": "T-129",
+   "nome": "Diabo: 2ª leva na mesma data, a correção do peso não chega à memória",
+   "tela": "memoria",
+   "cenario": ".tribunal/cenarios/C1-R03/diabo-dia-fechado-memoria-congela.json",
+   "criado": "2026-12-24T20:43:46.460Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:43:46.460Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Prova a correção com dia fechado com peso; usa focar no meio e não cobre dia fechado sem peso (juiz-dia-fechado-sem-peso)."
+    },
+    {
+     "quando": "2026-12-24T21:01:40.510Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-116"
+   ],
+   "ultimo": {
+    "rodada": "C1-R03",
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
+   },
+   "atualizado": "2026-12-24T21:01:40.510Z"
+  },
+  {
+   "id": "T-130",
+   "nome": "Diabo: Enter no último campo e digitar sem pausa",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C1-R03/diabo-fim-tabela-enter.json",
+   "criado": "2026-12-24T20:43:46.526Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:43:46.526Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Prova que não gruda; focar inicial não explicado e só o último valor é conferido."
+    },
+    {
+     "quando": "2026-12-24T21:01:43.336Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-083"
+   ],
+   "ultimo": {
+    "rodada": "C1-R03",
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
+   },
+   "atualizado": "2026-12-24T21:01:43.336Z"
+  },
+  {
+   "id": "T-131",
+   "nome": "Diabo: ArrowDown no último campo e digitar sem pausa",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C1-R03/diabo-fim-tabela-arrowdown.json",
+   "criado": "2026-12-24T20:43:46.590Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:43:46.590Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Idem, com seta para baixo."
+    },
+    {
+     "quando": "2026-12-24T21:01:46.050Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-083"
+   ],
+   "ultimo": {
+    "rodada": "C1-R03",
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
+   },
+   "atualizado": "2026-12-24T21:01:46.050Z"
+  },
+  {
+   "id": "T-132",
+   "nome": "Diabo: + fornecedor, 3 caixas e Enter grava as caixas",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C1-R03/diabo-fornecedor-enter-caixas.json",
+   "criado": "2026-12-24T20:43:46.659Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:43:46.659Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Só teclado, confere o estado."
+    },
+    {
+     "quando": "2026-12-24T21:01:50.952Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-114"
+   ],
+   "ultimo": {
+    "rodada": "C1-R03",
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
+   },
+   "atualizado": "2026-12-24T21:01:50.952Z"
+  },
+  {
+   "id": "T-133",
+   "nome": "Diabo: mudar as caixas do outro fornecedor de 3 para 8 e Enter",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C1-R03/diabo-fornecedor-enter-troca-caixas.json",
+   "criado": "2026-12-24T20:43:46.717Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:43:46.717Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Só teclado; preparo declarado."
+    },
+    {
+     "quando": "2026-12-24T21:01:55.839Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-114"
+   ],
+   "ultimo": {
+    "rodada": "C1-R03",
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
+   },
+   "atualizado": "2026-12-24T21:01:55.839Z"
+  },
+  {
+   "id": "T-134",
+   "nome": "Diabo: Só falta, 3 pesos seguidos com Enter",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C1-R03/diabo-so-falta-3-lotes-enter.json",
+   "criado": "2026-12-24T20:43:46.783Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:43:46.783Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Confere os 3 lotes no estado."
+    },
+    {
+     "quando": "2026-12-24T21:02:01.675Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-103"
+   ],
+   "ultimo": {
+    "rodada": "C1-R03",
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
+   },
+   "atualizado": "2026-12-24T21:02:01.675Z"
+  },
+  {
+   "id": "T-135",
+   "nome": "Diabo: Só falta, 3 pesos seguidos com ArrowDown",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C1-R03/diabo-so-falta-3-lotes-arrowdown.json",
+   "criado": "2026-12-24T20:43:46.844Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:43:46.844Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Confere os 3 lotes no estado."
+    },
+    {
+     "quando": "2026-12-24T21:02:07.453Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-103"
+   ],
+   "ultimo": {
+    "rodada": "C1-R03",
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
+   },
+   "atualizado": "2026-12-24T21:02:07.453Z"
+  },
+  {
+   "id": "T-136",
+   "nome": "Diabo: com Só o que falta pesar, loja 100% pesada não aparece",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C1-R03/diabo-so-falta-loja-pesada.json",
+   "criado": "2026-12-24T20:43:46.902Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:43:46.902Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Conta as linhas de cada tabela."
+    },
+    {
+     "quando": "2026-12-24T21:02:11.404Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-115"
+   ],
+   "ultimo": {
+    "rodada": "C1-R03",
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
+   },
+   "atualizado": "2026-12-24T21:02:11.404Z"
+  },
+  {
+   "id": "T-137",
+   "nome": "Diabo: trocar a origem da tara com a seta e Enter",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C1-R03/diabo-tara-origem-setas.json",
+   "criado": "2026-12-24T20:43:46.969Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:43:46.969Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Só teclado; confere que há 1 pallet."
+    },
+    {
+     "quando": "2026-12-24T21:02:17.279Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-117"
+   ],
+   "ultimo": {
+    "rodada": "C1-R03",
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
+   },
+   "atualizado": "2026-12-24T21:02:17.279Z"
+  },
+  {
+   "id": "T-138",
+   "nome": "Auditor: mudar as caixas pelo + fornecedor desfaz o aceito",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C1-R03/auditor-aceito-depois-fornecedor.json",
+   "criado": "2026-12-24T20:43:47.040Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:43:47.040Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "focar explicado; confere o.ok."
+    },
+    {
+     "quando": "2026-12-24T21:02:21.106Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
+    }
+   ],
+   "achados": [
+    "F-121"
+   ],
+   "ultimo": {
+    "rodada": "C1-R03",
+    "resultado": "falhou",
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
+   },
+   "atualizado": "2026-12-24T21:02:21.106Z"
+  },
+  {
+   "id": "T-139",
+   "nome": "Auditor: memória de cálculo dentro da Divergência fecha com dois fornecedores",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C1-R03/auditor-divergencia-memoria-dois-fornecedores.json",
+   "criado": "2026-12-24T20:43:47.100Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:43:47.100Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "Chama a função do quadro; não navega pela janela. Prova só o conteúdo."
+    },
+    {
+     "quando": "2026-12-24T21:02:24.037Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
+    }
+   ],
+   "achados": [
+    "F-124"
+   ],
+   "ultimo": {
+    "rodada": "C1-R03",
+    "resultado": "falhou",
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
+   },
+   "atualizado": "2026-12-24T21:02:24.037Z"
+  },
+  {
+   "id": "T-140",
+   "nome": "Auditor: Folha Pesagem fecha a conta do lote com dois fornecedores",
+   "tela": "folhas",
+   "cenario": ".tribunal/cenarios/C1-R03/auditor-folha-pesagem-dois-fornecedores.json",
+   "criado": "2026-12-24T20:43:47.157Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:43:47.157Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "Confere os dados da folha; não gera o PDF. Prova só o conteúdo."
+    },
+    {
+     "quando": "2026-12-24T21:02:26.193Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
+    }
+   ],
+   "achados": [
+    "F-123"
+   ],
+   "ultimo": {
+    "rodada": "C1-R03",
+    "resultado": "falhou",
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
+   },
+   "atualizado": "2026-12-24T21:02:26.193Z"
+  },
+  {
+   "id": "T-141",
+   "nome": "Auditor: texto de fora da média com dois fornecedores",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C1-R03/auditor-fora-media-dois-fornecedores.json",
+   "criado": "2026-12-24T20:43:47.225Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:43:47.225Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Teste de tela, sem teclado; confere o texto."
+    },
+    {
+     "quando": "2026-12-24T21:02:28.403Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
+    }
+   ],
+   "achados": [
+    "F-120"
+   ],
+   "ultimo": {
+    "rodada": "C1-R03",
+    "resultado": "falhou",
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
+   },
+   "atualizado": "2026-12-24T21:02:28.403Z"
+  },
+  {
+   "id": "T-142",
+   "nome": "Auditor: + fornecedor, corrigir 2 para 5 caixas e Enter",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C1-R03/auditor-fornecedor-enter-corrigir.json",
+   "criado": "2026-12-24T20:43:47.287Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:43:47.287Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "focar não explicado no objetivo."
+    },
+    {
+     "quando": "2026-12-24T21:02:31.642Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-114"
+   ],
+   "ultimo": {
+    "rodada": "C1-R03",
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
+   },
+   "atualizado": "2026-12-24T21:02:31.642Z"
+  },
+  {
+   "id": "T-143",
+   "nome": "Auditor: + fornecedor, Enter no campo Caixas grava o que acabou de ser digitado",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C1-R03/auditor-fornecedor-enter-perde-caixas.json",
+   "criado": "2026-12-24T20:43:47.351Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:43:47.351Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "focar não explicado; passa também com relógio fingido."
+    },
+    {
+     "quando": "2026-12-24T21:02:35.152Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-114"
+   ],
+   "ultimo": {
+    "rodada": "C1-R03",
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
+   },
+   "atualizado": "2026-12-24T21:02:35.152Z"
+  },
+  {
+   "id": "T-144",
+   "nome": "Auditor: + fornecedor aceita meia caixa",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C1-R03/auditor-fornecedor-meia-caixa.json",
+   "criado": "2026-12-24T20:43:47.423Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:43:47.423Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "focar não explicado no objetivo."
+    },
+    {
+     "quando": "2026-12-24T21:02:38.745Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
+    }
+   ],
+   "achados": [
+    "F-122"
+   ],
+   "ultimo": {
+    "rodada": "C1-R03",
+    "resultado": "falhou",
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
+   },
+   "atualizado": "2026-12-24T21:02:38.745Z"
+  },
+  {
+   "id": "T-145",
+   "nome": "Auditor: a partir de quantos lotes a loja passa de uma página no PDF da memória",
+   "tela": "memoria",
+   "cenario": ".tribunal/cenarios/C1-R03/auditor-memoria-muitos-lotes.json",
+   "criado": "2026-12-24T20:43:47.482Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:43:47.482Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "Chama pdfMemorias direto com lotes repetidos; PDF de 14 conferido pelo Juiz. Não avalia legibilidade."
+    },
+    {
+     "quando": "2026-12-24T21:02:46.291Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
+    }
+   ],
+   "achados": [
+    "F-125"
+   ],
+   "ultimo": {
+    "rodada": "C1-R03",
+    "resultado": "falhou",
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
+   },
+   "atualizado": "2026-12-24T21:02:46.291Z"
+  },
+  {
+   "id": "T-146",
+   "nome": "Auditor: Só o que falta pesar esconde a loja já toda pesada",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C1-R03/auditor-so-falta-loja-completa.json",
+   "criado": "2026-12-24T20:43:47.543Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:43:47.543Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "focar declarado pelo uso; conta linhas por tabela."
+    },
+    {
+     "quando": "2026-12-24T21:02:48.758Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-119",
+    "F-115"
+   ],
+   "ultimo": {
+    "rodada": "C1-R03",
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
+   },
+   "atualizado": "2026-12-24T21:02:48.758Z"
+  },
+  {
+   "id": "T-147",
+   "nome": "Auditor: Tirar pallet na janela da tara mantém o cursor na janela",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C1-R03/auditor-tirar-pallet-foco.json",
+   "criado": "2026-12-24T20:43:47.605Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:43:47.605Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Prova que o cursor fica na janela; não tenta o 2º Enter."
+    },
+    {
+     "quando": "2026-12-24T21:02:51.757Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-126"
+   ],
+   "ultimo": {
+    "rodada": "C1-R03",
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
+   },
+   "atualizado": "2026-12-24T21:02:51.757Z"
+  },
+  {
+   "id": "T-148",
+   "nome": "Juiz: dia fechado sem peso, o pedido que chega depois congela o 1º peso na memória",
+   "tela": "memoria",
+   "cenario": ".tribunal/cenarios/C1-R03/juiz-dia-fechado-sem-peso-2a-leva-congela.json",
+   "criado": "2026-12-24T20:43:47.664Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:43:47.664Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Sonda do Juiz; preparo por código, correção digitada."
+    },
+    {
+     "quando": "2026-12-24T21:03:00.562Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-116"
+   ],
+   "ultimo": {
+    "rodada": "C1-R03",
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
+   },
+   "atualizado": "2026-12-24T21:03:00.562Z"
+  },
+  {
+   "id": "T-149",
+   "nome": "Juiz: Enter duas vezes no Tirar pallet tira os dois",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C1-R03/juiz-tirar-pallet-enter-duas-vezes.json",
+   "criado": "2026-12-24T20:43:47.723Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T20:43:47.723Z",
+     "rodada": "C1-R03",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Sonda do Juiz."
+    },
+    {
+     "quando": "2026-12-24T21:03:03.747Z",
+     "rodada": "C1-R03",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R03",
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
+   },
+   "atualizado": "2026-12-24T21:03:03.747Z"
   }
  ],
  "teclado": {
@@ -10656,12 +13364,20 @@
     {
      "rodada": null,
      "nota": 1
+    },
+    {
+     "rodada": "C1-R03",
+     "nota": 3
+    },
+    {
+     "rodada": "C1-R03",
+     "nota": 3
     }
    ],
-   "nota": 1,
-   "obs": "Provisória (preparação, régua de references/teclado.md): ↓ ou Enter logo depois de digitar o Peso bruto podem gravar caixas erradas (F-001, a validar). Setas, Tab e marca de foco funcionam; o 1º campo fica a ~35 Tabs (F-003); Esc não desfaz (F-005).",
-   "rodada": null,
-   "atualizado": "2026-12-18T05:12:02.522Z"
+   "nota": 3,
+   "obs": "Falta Esc no campo (F-005) e voltar de loja sem dezenas de Shift+Tab",
+   "rodada": "C1-R03",
+   "atualizado": "2026-12-24T21:04:25.130Z"
   },
   "geral": {
    "historico": [
@@ -10746,6 +13462,22 @@
    "obs": "F-086",
    "rodada": "C1-R02",
    "atualizado": "2026-12-20T04:23:08.324Z"
+  },
+  "memoria": {
+   "historico": [
+    {
+     "rodada": "C1-R03",
+     "nota": 3
+    },
+    {
+     "rodada": "C1-R03",
+     "nota": 3
+    }
+   ],
+   "nota": 3,
+   "obs": "31 Tabs até o 1º botão; marca de cursor ao chegar pela busca",
+   "rodada": "C1-R03",
+   "atualizado": "2026-12-24T21:04:25.130Z"
   }
  },
  "diabo": {

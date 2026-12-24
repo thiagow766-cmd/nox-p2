@@ -1,0 +1,41 @@
+{
+ "nome": "Diabo: com Só o que falta pesar, loja 100% pesada não aparece",
+ "objetivo": "Loja sem linha a pesar não pode sobrar como tabela vazia",
+ "tela": "#peso",
+ "prep": [
+  "amostra",
+  {
+   "js": "const g=linhasPeso()[0];g.linhas.forEach(x=>S.peso[x.k]={H:100});mudou();desenhar();",
+   "nome": "1a loja toda pesada"
+  }
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Só o que falta"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "foto": "filtro"
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-peso table.peso')].map(t=>t.querySelectorAll('tbody tr').length).join(',')"
+  },
+  {
+   "conferir": {
+    "js": "[...document.querySelectorAll('#v-peso table.peso')].every(t=>t.querySelectorAll('tbody tr').length>0)"
+   }
+  }
+ ]
+}

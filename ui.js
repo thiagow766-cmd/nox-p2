@@ -161,7 +161,10 @@ document.addEventListener('keydown', e => {
     const box = t.closest('.flds, .card, section, .mbox') || document.body, L = [...box.querySelectorAll('input,select')].filter(campoNav), i = L.indexOf(t);
     alvo = L[i + (k === 'ArrowUp' || k === 'ArrowLeft' ? -1 : 1)] || null;
   }
-  if (!alvo) return;
+  if (!alvo) {   // F-083: fim da tabela — o número fica marcado; o que se digitar troca, não gruda
+    if (td && temTexto && (k === 'Enter' || k === 'ArrowDown')) { const ch = chaveFoco(t); setTimeout(() => { const a = t.isConnected ? t : ch && document.querySelector(ch); if (a && (document.activeElement === a || document.activeElement === document.body)) { a.focus(); try { a.select(); } catch (er) {} } }, 0); }
+    return;
+  }
   e.preventDefault();
   const outraLoja = !!(tab && t.closest('#v-peso') && alvo.closest('table') !== tab);
   // se a tela foi redesenhada ao sair do campo, o destino virou outro campo, igual: o cursor vai para ele já

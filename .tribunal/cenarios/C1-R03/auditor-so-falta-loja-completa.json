@@ -1,0 +1,30 @@
+{
+ "nome": "Auditor: Só o que falta pesar esconde a loja já toda pesada",
+ "objetivo": "Com a loja 1 toda pesada, o filtro Só o que falta pesar não deve mostrar o título e a tabela vazia dela (antes da v0.29.11 não mostrava)",
+ "tela": "#peso",
+ "prep": [
+  "amostra",
+  {
+   "js": "linhasPeso()[0].linhas.forEach(x=>{S.peso[x.k]={H:300,M:30}});mudou();desenhar();",
+   "nome": "preparo"
+  }
+ ],
+ "bibliotecas": false,
+ "passos": [
+  {
+   "focar": "#soFalta"
+  },
+  {
+   "tecla": "Enter",
+   "foto": "so-falta"
+  },
+  {
+   "mostrar": "JSON.stringify([...document.querySelectorAll('#v-peso h2')].map(h=>[h.textContent.slice(0,45),h.nextElementSibling.querySelectorAll('tbody tr').length]))"
+  },
+  {
+   "conferir": {
+    "js": "[...document.querySelectorAll('#v-peso h2')].every(h=>h.nextElementSibling.querySelectorAll('tbody tr').length>0)"
+   }
+  }
+ ]
+}

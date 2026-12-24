@@ -1,0 +1,61 @@
+{
+ "nome": "Auditor: mudar as caixas pelo + fornecedor desfaz o aceito",
+ "objetivo": "Linha aceita fora da média; acrescentar caixas pelo + fornecedor muda as caixas e tem de desfazer a autorização (v0.11.0). focar pula a navegação até os botões",
+ "tela": "#peso",
+ "prep": [
+  "amostra",
+  {
+   "js": "M.medias['640058']={cheia:25,final:25,cx:10};S.peso['1335241|640058']={H:390,I:12,M:30};mudou();desenhar();",
+   "nome": "preparo"
+  }
+ ],
+ "bibliotecas": false,
+ "passos": [
+  {
+   "focar": "[data-pok=\"1335241|640058\"]"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "!!S.peso['1335241|640058'].ok"
+   }
+  },
+  {
+   "focar": "[data-pext=\"1335241|640058\"]"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300,
+   "espera": {
+    "janela": {
+     "contem": "Outro fornecedor"
+    }
+   }
+  },
+  {
+   "digitar": "Minerva"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "20"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 400
+  },
+  {
+   "mostrar": "JSON.stringify([S.peso['1335241|640058'],linhasPeso()[0].linhas.find(x=>x.k==='1335241|640058').st,document.querySelector('[data-pok=\"1335241|640058\"]').textContent])",
+   "foto": "depois"
+  },
+  {
+   "conferir": {
+    "js": "S.peso['1335241|640058'].ext[0].cx===20 && !S.peso['1335241|640058'].ok"
+   }
+  }
+ ]
+}

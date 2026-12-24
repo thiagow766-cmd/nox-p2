@@ -1,6 +1,6 @@
 {
  "nome": "Memoria: reimprimir a memória de um dia já fechado",
- "objetivo": "Depois do Novo dia, o encarregado tenta rever a memória do dia 18 pelo teclado: a tela Memória deveria oferecer o dia guardado (leitura); o Histórico recusa reabrir o dia fechado (D-011, esperado).",
+ "objetivo": "Depois do Novo dia, o encarregado tenta rever a memória do dia 18 pelo teclado: a tela Memória deveria oferecer o dia guardado (leitura); o Histórico recusa reabrir o dia fechado (D-011, esperado). Ajuste (24/12, Juiz): confere o aviso da D-011 e a memória guardada; mostrar a memória de um dia fechado é melhoria (F-099), não se cobra aqui.",
  "tela": "#triagem",
  "prep": [
   "amostra",
@@ -70,11 +70,6 @@
    "foto": "vazia"
   },
   {
-   "conferir": {
-    "js": "document.querySelector('#v-memoria').innerText.includes('18/12/2026')"
-   }
-  },
-  {
    "tecla": "Control+k"
   },
   {
@@ -102,14 +97,13 @@
    "tecla": "Enter"
   },
   {
-   "esperar": 600,
-   "foto": "abrir"
+   "esperar": 600
   },
   {
-   "mostrar": "JSON.stringify([location.hash,S.recs.length,[...document.querySelectorAll('.toast,#toast,#avisos')].map(e=>e.innerText)])"
-  },
-  {
-   "anotar": "Se o dia abriu ou há janela de senha, ver o rastro"
+   "conferir": {
+    "js": "(document.querySelector('#toast')||{}).textContent.includes('já foi fechado') && !!M.memHist['2026-12-18'] && S.recs.length===0",
+    "semErros": true
+   }
   }
  ]
 }

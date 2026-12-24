@@ -1,0 +1,47 @@
+{
+ "nome": "Auditor: + fornecedor, Enter no campo Caixas grava o que acabou de ser digitado",
+ "objetivo": "Janela + fornecedor: digitar o fornecedor, Tab, 2 caixas e Enter tem de gravar as 2 caixas",
+ "tela": "#peso",
+ "prep": [
+  "amostra",
+  {
+   "js": "S.peso['1335241|640058']={H:312.5,I:4,M:30};mudou();desenhar();",
+   "nome": "preparo"
+  }
+ ],
+ "bibliotecas": false,
+ "passos": [
+  {
+   "focar": "[data-pext=\"1335241|640058\"]"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "digitar": "Minerva"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "foto": "antes"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 400,
+   "foto": "depois"
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso['1335241|640058'])"
+  },
+  {
+   "conferir": {
+    "js": "((S.peso['1335241|640058']||{}).ext||[]).some(e=>e.cx===2)"
+   }
+  }
+ ]
+}

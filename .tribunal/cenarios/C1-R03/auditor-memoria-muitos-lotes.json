@@ -1,0 +1,33 @@
+{
+ "nome": "Auditor: a partir de quantos lotes a loja passa de uma página no PDF da memória",
+ "objetivo": "Cada loja cabe em uma página do PDF (folhaMemorias, umaPagina); testa 14 lotes",
+ "tela": "#memoria",
+ "prep": [
+  "amostra",
+  {
+   "js": "S.peso['1335241|640058']={H:312.5,M:30};mudou();desenhar();",
+   "nome": "preparo"
+  }
+ ],
+ "bibliotecas": true,
+ "passos": [
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "JSON.stringify([10,11,12,14,20,25].map(n=>{const it=pesoPreenchido().lojas[0].itens[0];return [n,pdfMemorias([{loja:'1',itens:Array(n).fill(it)}]).getNumberOfPages()]}))"
+  },
+  {
+   "js": "const it=pesoPreenchido().lojas[0].itens[0];pdfMemorias([{loja:'1',itens:Array(14).fill(it)}]).save('mem14.pdf')",
+   "nome": "baixar para olhar"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const it=pesoPreenchido().lojas[0].itens[0];return pdfMemorias([{loja:'1',itens:Array(14).fill(it)}]).getNumberOfPages()===1})()"
+   }
+  }
+ ]
+}

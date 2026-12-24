@@ -390,9 +390,20 @@ function guardarMemoriaDia() {
   const P = pesoPreenchido(), L = P.lojas.map(g => ({ loja: g.loja, itens: g.itens.map(i => { const v = calcVals(i), x = (S.peso[i.pre + '|' + i.cod] || {});
     return Object.assign({}, i, { palO: Array.isArray(x.pal) ? x.pal.map(p => p.o + ':' + p.kg).join(' ') : '', tc: v.tc, te: v.te, tt: v.tt, liq: Math.round(v.liq * 1000) / 1000 }); }) }));
   M.memHist = M.memHist || {};
+  // F-108 (D-011, 24/12): dia já fechado (sem a liberação do administrador) só ganha linhas novas; nada é apagado nem trocado
+  if (M.memHist[S.turno] && S.diaLiberado !== S.turno && typeof diaFechado === 'function' && diaFechado(S.turno)) {
+    // as linhas do fechamento ficam como estão; as que chegaram depois (marcadas "aberto") continuam acompanhando a pesagem (F-116)
+    const h = M.memHist[S.turno], antes = JSON.stringify(h.lojas), de = g => i => g.loja + '|' + i.pre + '|' + i.cod;
+    const lojas = h.lojas.map(g => ({ loja: g.loja, itens: g.itens.filter(i => !i.aberto) })), ja = new Set([].concat(...lojas.map(g => g.itens.map(de(g)))));
+    L.forEach(g => g.itens.forEach(i => { if (ja.has(de(g)(i))) return; let d = lojas.find(x => x.loja === g.loja); if (!d) lojas.push(d = { loja: g.loja, itens: [] }); d.itens.push(Object.assign({}, i, { aberto: 1 })); }));
+    const depois = lojas.filter(g => g.itens.length);
+    if (JSON.stringify(depois) === antes) return false;
+    h.lojas = depois; return true;
+  }
   if (!L.length) { if (M.memHist[S.turno]) { delete M.memHist[S.turno]; return true; } return false; }
   const novo = JSON.stringify(L); if (M.memHist[S.turno] && JSON.stringify(M.memHist[S.turno].lojas) === novo) return false;
-  M.memHist[S.turno] = { em: new Date().toISOString(), lojas: L };
+  const depoisDoFechamento = !M.memHist[S.turno] && S.diaLiberado !== S.turno && typeof diaFechado === 'function' && diaFechado(S.turno);
+  M.memHist[S.turno] = { em: new Date().toISOString(), lojas: depoisDoFechamento ? L.map(g => ({ loja: g.loja, itens: g.itens.map(i => Object.assign({}, i, { aberto: 1 })) })) : L };
   const ds = Object.keys(M.memHist).sort(); ds.slice(0, Math.max(0, ds.length - 400)).forEach(d => delete M.memHist[d]);   // guarda ~400 dias
   return true;
 }
@@ -485,7 +496,7 @@ function aplicarMedias(lista, trocarAlertas) {
     M.hm.push([hoje, p.cod, p.prod, p.forn || '', p.cx, p.novo, p.ant > 0 ? p.ant : '', p.varL, p.cheiaNova, p.cheiaAnt > 0 ? p.cheiaAnt : '', p.varC,
       p.alerta ? 'caixa mudou mais de ' + Math.round(HM_LIMITE * 100) + '%' + (p.trocou ? ' — média trocada pelo valor do dia' : ' — média normal') : '']);
   });
-  if (lista.length && S) S.mediasEm = Date.now();
+  if (lista.length && S) { S.mediasEm = Date.now(); M.mediasDias = M.mediasDias || {}; M.mediasDias[S.turno] = S.mediasEm; }
   mudou();
 }
 
@@ -499,7 +510,7 @@ function arquivarDia() {
   if (M.hist.length > 400) M.hist = M.hist.slice(-400);
 }
 function lembrarGtin(recs) { M.gtin = M.gtin || {}; (recs || S.recs).forEach(r => { const g = cod_(r.gtin), c = cod_(r.cod); if (g && c && g !== c) M.gtin[g] = { cod: c, prod: s_(r.prod) }; }); }
-function novoDia(med) { if (typeof guardarTurno === 'function') guardarTurno('Novo dia'); lembrarGtin(); itens(true).forEach(bancarItem); if (med && med.L && med.L.length) { try { aplicarMedias(med.L, !!med.trocar); } catch (e) { console.error(e); } } if (S.recs.length && typeof cpEnviar === 'function') { try { cpEnviar(); } catch (e) { console.error(e); } } arquivarDia(); try { guardarMemoriaDia(); } catch (e) { console.error(e); } const r = S.resp; S = diaNovo(); S.resp = r; mudou(); salvarJa(); undoZerar(); }
+function novoDia(med) { if (typeof guardarTurno === 'function') guardarTurno('Novo dia'); (((M.memHist || {})[S.turno] || {}).lojas || []).forEach(g => g.itens.forEach(i => delete i.aberto)); lembrarGtin(); itens(true).forEach(i => bancarItem(S.mediasEm ? Object.assign({}, i, { kgcx: '' }) : i)); if (med && med.L && med.L.length) { try { aplicarMedias(med.L, !!med.trocar); } catch (e) { console.error(e); } } if (S.recs.length && typeof cpEnviar === 'function') { try { cpEnviar(); } catch (e) { console.error(e); } } arquivarDia(); try { guardarMemoriaDia(); } catch (e) { console.error(e); } const r = S.resp; S = diaNovo(); S.resp = r; mudou(); salvarJa(); undoZerar(); }
 
 /* ---------- importação ---------- */
 function importarRecs(recs) {

@@ -1,0 +1,113 @@
+{
+ "nome": "Diabo: 2ª leva na mesma data, a correção do peso não chega à memória",
+ "objetivo": "F-108: linha nova do dia fechado deve guardar o peso corrigido. Chegada do pedido é preparo (importarRecs).",
+ "tela": "#triagem",
+ "prep": [
+  "amostra",
+  {
+   "js": "S.peso['1335241|640058']={H:312.5,M:30};mudou();desenhar();",
+   "nome": "peso"
+  }
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "esperar": 800
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Novo dia"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Novo dia mesmo assim"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 1200
+  },
+  {
+   "js": "importarRecs([{pre:'999',orig:'5',dest:'1',cod:'640058',gtin:'640058',prod:'CONTRA FILE',qPed:100}]);mudou();desenhar();",
+   "nome": "2a leva do dia"
+  },
+  {
+   "ir": "#peso"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 80
+  },
+  {
+   "digitar": "31,25"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 900
+  },
+  {
+   "mostrar": "JSON.stringify(M.memHist[S.turno].lojas.flatMap(g=>g.itens).filter(i=>i.pre==='999').map(i=>[i.bruto,i.cx,i.pal,i.liq]))"
+  },
+  {
+   "focar": "#v-peso [data-col=\"H\"]"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 900
+  },
+  {
+   "focar": "#v-peso [data-col=\"I\"]"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 1200
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso)"
+  },
+  {
+   "mostrar": "JSON.stringify(M.memHist[S.turno].lojas.flatMap(g=>g.itens).filter(i=>i.pre==='999').map(i=>[i.bruto,i.cx,i.pal,i.liq]))"
+  },
+  {
+   "conferir": {
+    "js": "M.memHist[S.turno].lojas.flatMap(g=>g.itens).find(i=>i.pre==='999').bruto===312.5"
+   }
+  }
+ ]
+}

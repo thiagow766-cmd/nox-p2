@@ -1,0 +1,46 @@
+{
+ "nome": "Auditor: Tirar pallet na janela da tara mantém o cursor na janela",
+ "objetivo": "Depois de Tirar um dos dois pallets o cursor tem de continuar na janela",
+ "tela": "#peso",
+ "prep": [
+  "amostra",
+  {
+   "js": "S.peso['1335241|640058']={H:312.5,pal:[{o:'a',kg:30},{o:'m',kg:25}],M:55};mudou();desenhar();",
+   "nome": "preparo"
+  }
+ ],
+ "bibliotecas": false,
+ "passos": [
+  {
+   "focar": "[data-pal=\"1335241|640058\"]"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "focar": "[data-tira=\"1\"]"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300,
+   "foto": "depois"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "nome": ""
+    },
+    "js": "!!document.activeElement.closest('#mbox')"
+   }
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "conferir": {
+    "js": "!!document.activeElement.closest('#mbox')"
+   }
+  }
+ ]
+}

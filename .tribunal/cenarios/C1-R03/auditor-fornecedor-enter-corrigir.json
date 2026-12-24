@@ -1,0 +1,43 @@
+{
+ "nome": "Auditor: + fornecedor, corrigir 2 para 5 caixas e Enter",
+ "objetivo": "Lote já com 2 caixas de Minerva: trocar para 5 (digitando sobre o número marcado) e Enter tem de gravar 5",
+ "tela": "#peso",
+ "bibliotecas": false,
+ "prep": [
+  "amostra",
+  {
+   "js": "S.peso['1335241|640058']={H:312.5,I:4,M:30,ext:[{forn:'Minerva',cx:2,pcx:1.1,pcs:0,emb:0}]};mudou();desenhar();",
+   "nome": "preparo"
+  }
+ ],
+ "passos": [
+  {
+   "focar": "[data-pext=\"1335241|640058\"]"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "5"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 400
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso['1335241|640058'].ext)"
+  },
+  {
+   "conferir": {
+    "js": "S.peso['1335241|640058'].ext[0].cx===5"
+   }
+  }
+ ]
+}

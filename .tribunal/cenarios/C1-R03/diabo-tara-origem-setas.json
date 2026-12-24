@@ -1,0 +1,66 @@
+{
+ "nome": "Diabo: trocar a origem da tara com a seta e Enter",
+ "objetivo": "Depois de escolher a origem com a seta o cursor deve ficar na lista; Enter não pode somar outro pallet",
+ "tela": "#peso",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.col==='M'"
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 400
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.add==='c'"
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "digitar": "25"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "mostrar": "(a=>a.tagName+' pk='+(a.dataset.pk||a.dataset.pext||a.dataset.pf||a.id||'')+' col='+(a.dataset.col||'')+' v='+(a.value||a.textContent||'').trim().slice(0,30))(document.activeElement)"
+  },
+  {
+   "tecla": "ArrowDown",
+   "pausa": 400
+  },
+  {
+   "mostrar": "(a=>a.tagName+' pk='+(a.dataset.pk||a.dataset.pext||a.dataset.pf||a.id||'')+' col='+(a.dataset.col||'')+' v='+(a.value||a.textContent||'').trim().slice(0,30))(document.activeElement)"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 400
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#palLista [data-i]')].length+' '+document.querySelector('#palTot').textContent"
+  },
+  {
+   "foto": "tara"
+  },
+  {
+   "conferir": {
+    "js": "document.querySelectorAll('#palLista [data-i]').length===1"
+   }
+  }
+ ]
+}

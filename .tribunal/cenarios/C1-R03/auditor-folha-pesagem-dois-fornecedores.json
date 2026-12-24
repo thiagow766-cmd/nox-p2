@@ -1,0 +1,23 @@
+{
+ "nome": "Auditor: Folha Pesagem fecha a conta do lote com dois fornecedores",
+ "objetivo": "Na Folha Pesagem (PDF) a linha com outro fornecedor tem de mostrar as caixas dele",
+ "tela": "#peso",
+ "prep": [
+  "amostra",
+  {
+   "js": "S.peso['1335241|640058']={H:312.5,I:4,J:0.9,K:0,L:0,M:30,ext:[{forn:'Minerva',cx:2,pcx:1.1,pcs:0,emb:0}]};mudou();desenhar();",
+   "nome": "preparo"
+  }
+ ],
+ "bibliotecas": false,
+ "passos": [
+  {
+   "mostrar": "JSON.stringify(FOLHAS.peso.fazer().blocos[0].rows.find(r=>r.c[0]==='1335241').c)"
+  },
+  {
+   "conferir": {
+    "js": "/Minerva|\\+ *2/.test(FOLHAS.peso.fazer().blocos[0].rows.find(r=>r.c[0]==='1335241').c.join(';'))"
+   }
+  }
+ ]
+}

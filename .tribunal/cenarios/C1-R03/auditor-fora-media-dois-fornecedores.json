@@ -1,0 +1,24 @@
+{
+ "nome": "Auditor: texto de fora da média com dois fornecedores",
+ "objetivo": "Lote com 10 cx + 5 cx de outro fornecedor, 300 kg sem palete = 20 kg/cx; a Situação tem de dizer 20,0",
+ "tela": "#peso",
+ "prep": [
+  "amostra",
+  {
+   "js": "M.medias['640058']={cheia:25,final:25,cx:10};S.peso['1335241|640058']={H:330,I:10,M:30,ext:[{forn:'Minerva',cx:5,pcx:1,pcs:0,emb:0}]};mudou();desenhar();",
+   "nome": "preparo"
+  }
+ ],
+ "bibliotecas": false,
+ "passos": [
+  {
+   "mostrar": "document.querySelector('[data-pok=\"1335241|640058\"]').textContent",
+   "foto": "sit"
+  },
+  {
+   "conferir": {
+    "js": "document.querySelector('[data-pok=\"1335241|640058\"]').textContent.includes('20,0 kg/cx')"
+   }
+  }
+ ]
+}
