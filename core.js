@@ -406,13 +406,16 @@ function painel() {
   const T = itens(), nPre = new Set(S.recs.map(r => r.pre)).size, nL = new Set(S.recs.filter(r => n_(r.qPed) > 0).map(r => r.dest)).size, grp = { peso: [], unidade: [], fixo: [], nao_separar: [], vazio: [] };
   T.forEach(i => { if (i.tipo === 'peso') grp.peso.push(i); else if (i.tipo === 'unidade') (pesoFixo(i) ? grp.fixo : grp.unidade).push(i); else if (i.tipo === 'nao_separar') grp.nao_separar.push(i); else grp.vazio.push(i); });
   const tot = { cx: 0, cheios: 0, inc: 0 }, resumo = [];
+  // F-046 (D-022, 20/12): pedido em kg (pacote = pacotes × kg do pacote) e o peso que de fato vai para as lojas (líquido da Pesagem)
+  const kgPed = i => pos(i.kg) ? i.total * Number(i.kg) : i.total, LP = linhasPeso(), pesadas = LP.reduce((t, g) => t.concat(g.linhas.filter(x => !vaz(x.H))), []), pTot = LP.reduce((t, g) => t + g.linhas.length, 0);
   [['Peso', 'peso'], ['Unitário', 'unidade'], ['Unitário · peso fixo', 'fixo'], ['Não separar', 'nao_separar'], ['Sem classificar', 'vazio']].forEach(g => {
     const l = grp[g[1]]; let cx = 0, ch = 0, kg = 0; const temKg = g[1] === 'peso' || g[1] === 'fixo';
-    l.forEach(i => { if (g[1] === 'nao_separar' || g[1] === 'vazio') return; const c = i.calc; if (c.cx == null) { if (g[1] === 'peso') kg += i.total; return; }
-      cx += c.cx; if (c.P) { ch += c.n; if (c.rest) tot.inc++; } if (g[1] === 'peso') kg += i.total; else if (g[1] === 'fixo') kg += c.cx * Number(i.kgcx); });
-    tot.cx += cx; tot.cheios += ch; resumo.push([g[0], l.length, cx, ch, temKg ? kg : '']);
+    l.forEach(i => { if (g[1] === 'nao_separar' || g[1] === 'vazio') return; const c = i.calc; if (c.cx == null) { if (g[1] === 'peso') kg += kgPed(i); return; }
+      cx += c.cx; if (c.P) { ch += c.n; if (c.rest) tot.inc++; } if (g[1] === 'peso') kg += kgPed(i); else if (g[1] === 'fixo') kg += c.cx * Number(i.kgcx); });
+    const env = g[1] === 'peso' ? pesadas.reduce((t, x) => t + n_(x.N), 0) : temKg ? kg : '';
+    tot.cx += cx; tot.cheios += ch; resumo.push([g[0], l.length, cx, ch, temKg ? kg : '', env, g[1] === 'peso' && pesadas.length < pTot ? pesadas.length + ' de ' + pTot + ' pesadas' : '']);
   });
-  const cls = T.length - grp.vazio.length, LP = linhasPeso(), pTot = LP.reduce((t, g) => t + g.linhas.length, 0), pOk = LP.reduce((t, g) => t + g.linhas.filter(x => !vaz(x.H)).length, 0);
+  const cls = T.length - grp.vazio.length, pOk = pesadas.length;
   const empL = T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), cOk = empL.filter(i => S.emp[i.cod]).length;
   const passos = [
     { t: '1. Importou pedidos', ok: S.recs.length > 0, det: S.recs.length ? nPre + ' pré-transferências de ' + nL + ' lojas · ' + T.length + ' produtos' : 'nada importado', ir: 'triagem' },
