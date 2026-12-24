@@ -260,8 +260,12 @@ function alocar(o) {
     let base = 0; const fr = livres.map(l => { const q = rest * des[l] / soma, f = Math.floor(q); base += f; cx[l] = f; return { l, r: q - f }; }); fr.sort((a, b) => b.r - a.r);
     for (let x = 0; x < rest - base; x++) cx[fr[x % fr.length].l]++;
   }
+  // F-087 (20/12): com todas as lojas fixas (ou sem loja livre com pedido), a sobra não pode descer sem loja: vai para as lojas do pedido, proporcional
+  let sob = C - ls.reduce((t, l) => t + cx[l], 0), sobraFix = 0;
+  if (sob > 0 && !(soma > 0)) { const alvo = ls.filter(l => des[l] > 0), sd = alvo.reduce((t, l) => t + des[l], 0);
+    if (alvo.length && sd > 0) { sobraFix = sob; let base = 0; const fr = alvo.map(l => { const q = sob * des[l] / sd, f = Math.floor(q); base += f; cx[l] += f; return { l, r: q - f }; }); fr.sort((a, b) => b.r - a.r); for (let x = 0; x < sob - base; x++) cx[fr[x % fr.length].l]++; } }
   const ok = k > 0 || ls.every(l => fixo[l]);
-  return { cx, desejo: des, precisa: ok ? precisa : null, dif: ok ? C - precisa : null, difKg: ok && k ? (C - precisa) * k : null, modo: 'tudo' };
+  return { sobraFix, cx, desejo: des, precisa: ok ? precisa : null, dif: ok ? C - precisa : null, difKg: ok && k ? (C - precisa) * k : null, modo: 'tudo' };
 }
 function caixasUnit(i, l) { if (i._descPor && i._descPor[l] !== undefined) return i._descPor[l]; return caixasUnitBase(i, l); }
 function caixasUnitBase(i, l) { const u = Number(i.uncx); if (!(u > 0)) return null; const a = (i.aj && i.aj[l]) || {}; return Math.max(0, Math.ceil((Number(i.lojas[l]) || 0) / u) + Math.round(Number(a.c) || 0)); }

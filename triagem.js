@@ -27,7 +27,7 @@ function cardTri(i) {
     h += '<div class="flds">' + campo(i.cod, 'uncx', 'Unidades por caixa', i.uncx, { miss: !pos(i.uncx), dig: dg('uncx') }) + campo(i.cod, 'lay', 'Caixas por camada', i.lay, { miss: !pos(i.lay), dig: dg('lay') }) + campo(i.cod, 'alt', 'Camadas', i.alt, { miss: !pos(i.alt), dig: dg('alt') }) +
       campo(i.cod, 'kgcx', 'Kg da caixa (peso fixo, opcional)', i.kgcx, { dig: dg('kgcx'), tt: 'Preencha só se o produto tem peso fixo por caixa' }) + '</div>';
     const a = c.aviso, avU = !pos(i.uncx) ? '<span class="hint">Informe as unidades por caixa.</span>' : !a ? '<span class="hint">Pedido: ' + nf(c.cx) + ' cx' + (pesoFixo(i) ? ' (≈ ' + nf(c.cx * i.kgcx, 1) + ' kg)' : '') + '. Se descer outra quantidade, digite aqui.</span>' :
-      a.dif < 0 ? '<span class="st bad">FALTAM ' + (-a.dif) + ' cx — o pedido pede ' + a.precisa + '</span>' : '<span class="st ok">' + (a.dif ? 'OK — sobram ' + a.dif + ' cx ' + (a.modo === 'pedido' ? '(ficam no CD)' : '(divididas entre as lojas)') : 'OK — caixas exatas') + '</span>';
+      a.dif < 0 ? '<span class="st bad">FALTAM ' + (-a.dif) + ' cx — o pedido pede ' + a.precisa + '</span>' : '<span class="st ok">' + (a.dif ? 'OK — sobram ' + a.dif + ' cx ' + (a.modo === 'pedido' ? '(ficam no CD)' : a.sobraFix ? '(foram para as lojas fixas: nenhuma loja livre)' : '(divididas entre as lojas)') : 'OK — caixas exatas') + '</span>';
     h += caixasBox(i, 'desc', avU, divisaoUni(i));
   } else if (i.tipo === 'peso') {
     const t = d.tara, sug = i.taraSug && taraVazia(t), tv = sug ? i.taraSug : t, bl = bancoDe(i);
@@ -47,7 +47,7 @@ function cardTri(i) {
       campo(i.cod, 'kgcx', 'Kg médio da caixa', i.kgcx, { miss: !pos(i.kgcx), dig: dg('kgcx') }) + campo(i.cod, '_kcam', 'Peso da camada (kg)', kc, { tt: 'Ex.: 9 cx = 200 kg → o sistema calcula o kg da caixa' }) +
       campo(i.cod, 'lay', 'Caixas por camada', i.lay, { miss: !pos(i.lay), dig: dg('lay') }) + campo(i.cod, 'alt', 'Camadas', i.alt, { miss: !pos(i.alt), dig: dg('alt') }) + '</div>';
     const a = c.aviso; let av = '<span class="hint">Informe o kg médio e as caixas que desceram.</span>';
-    if (a && a.precisa != null) av = !pos(i.caixas) ? '<span class="hint">Precisa de ' + a.precisa + ' cx para o pedido.</span>' : a.dif < 0 ? '<span class="st bad">FALTAM ' + (-a.dif) + ' cx (≈ ' + nf(-a.dif * i.kgcx, 1) + ' kg) — precisa de ' + a.precisa + '</span>' : '<span class="st ok">' + (a.dif ? 'OK — sobram ' + a.dif + ' cx ' + (a.modo === 'pedido' ? '(ficam no CD)' : '(divididas entre as lojas)') : 'OK — caixas exatas') + '</span>';
+    if (a && a.precisa != null) av = !pos(i.caixas) ? '<span class="hint">Precisa de ' + a.precisa + ' cx para o pedido.</span>' : a.dif < 0 ? '<span class="st bad">FALTAM ' + (-a.dif) + ' cx (≈ ' + nf(-a.dif * i.kgcx, 1) + ' kg) — precisa de ' + a.precisa + '</span>' : '<span class="st ok">' + (a.dif ? 'OK — sobram ' + a.dif + ' cx ' + (a.modo === 'pedido' ? '(ficam no CD)' : a.sobraFix ? '(foram para as lojas fixas: nenhuma loja livre)' : '(divididas entre as lojas)') : 'OK — caixas exatas') + '</span>';
     h += caixasBox(i, 'caixas', av, divisaoPeso(i));
   } else if (!i.tipo) h += '<p class="hint">Escolha se o produto é Unitário (sai em caixas fechadas) ou Peso (pesado na balança por loja).</p>';
   h += '<div><div class="hint" style="margin-bottom:6px">Lojas — toque para marcar “não separar hoje para esta loja”.</div><div class="lojas">' + ordL(i.todas).map(l => {

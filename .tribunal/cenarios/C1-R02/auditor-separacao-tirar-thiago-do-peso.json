@@ -6,21 +6,92 @@
  "prep": "amostra",
  "bibliotecas": false,
  "passos": [
-  { "tecla": "Control+k", "espera": { "foco": { "seletor": "#qkIn" } } },
-  { "digitar": "loja 1 separacao" },
-  { "tecla": "Enter", "espera": { "js": "location.hash === '#separacao' && sepLoja === '1'" } },
-  { "tecla": "Tab", "ate": { "foco": { "seletor": "[data-sab='1|p']" } }, "max": 40 },
-  { "tecla": "Enter", "espera": { "js": "sepAberto['1|p'] === true" } },
-  { "mostrar": "'equipe do peso antes: ' + JSON.stringify(equipeSep('1','p')) + ' · S.colabP: ' + JSON.stringify(S.colabP || {})" },
-  { "tecla": "Tab", "ate": { "foco": { "seletor": "[data-seq='p'][data-l='1'][data-n='THIAGO']" } }, "max": 20 },
-  { "tecla": "Enter" },
-  { "esperar": 600 },
-  { "mostrar": "'depois do Enter no THIAGO: ' + JSON.stringify(equipeSep('1','p')) + ' · botão aceso: ' + document.querySelector(\"[data-seq='p'][data-l='1'][data-n='THIAGO']\").classList.contains('on') + ' · Pesos na Expedição: ' + JSON.stringify((expDia(S.turno) || {L:{}}).L['1'] && expDia(S.turno).L['1'].pesos)", "fotoDepois": "thiago-continua" },
-  { "conferir": { "js": "equipeSep('1','p').indexOf('THIAGO') < 0" } },
-  { "tecla": "Tab", "ate": { "foco": { "seletor": "[data-seq='p'][data-l='1'][data-n='ENZO']" } }, "max": 20 },
-  { "tecla": "Enter", "espera": { "js": "equipeSep('1','p').indexOf('ENZO') >= 0" } },
-  { "tecla": "Shift+Tab", "ate": { "foco": { "seletor": "[data-seq='p'][data-l='1'][data-n='THIAGO']" } }, "max": 20 },
-  { "tecla": "Enter", "espera": { "js": "JSON.stringify(equipeSep('1','p')) === '[\"ENZO\"]'" } },
-  { "conferir": { "semErros": true } }
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "loja 1 separacao"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#separacao' && sepLoja === '1'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sab='1|p']"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "sepAberto['1|p'] === true"
+   }
+  },
+  {
+   "mostrar": "'equipe do peso antes: ' + JSON.stringify(equipeSep('1','p')) + ' · S.colabP: ' + JSON.stringify(S.colabP || {})"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-seq='p'][data-l='1'][data-n='THIAGO']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "'depois do Enter no THIAGO: ' + JSON.stringify(equipeSep('1','p')) + ' · botão aceso: ' + document.querySelector(\"[data-seq='p'][data-l='1'][data-n='THIAGO']\").classList.contains('on') + ' · Pesos na Expedição: ' + JSON.stringify((expDia(S.turno) || {L:{}}).L['1'] && expDia(S.turno).L['1'].pesos)",
+   "fotoDepois": "thiago-continua"
+  },
+  {
+   "conferir": {
+    "js": "equipeSep('1','p').indexOf('THIAGO') < 0"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-seq='p'][data-l='1'][data-n='ENZO']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "equipeSep('1','p').indexOf('ENZO') >= 0"
+   }
+  },
+  {
+   "anotar": "Com o F-090 corrigido, o primeiro Enter já tirou o THIAGO: a equipe do peso tem que ficar só com o ENZO"
+  },
+  {
+   "conferir": {
+    "js": "JSON.stringify(equipeSep('1','p')) === '[\"ENZO\"]'"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
  ]
 }

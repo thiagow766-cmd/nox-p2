@@ -211,7 +211,31 @@ function desceuTd(cod) {
   return h + '</td>';
 }
 function dlDesceu() { return '<datalist id="dlDesceu">' + (expM().equipe || []).map(n => '<option value="' + esc(n) + '">').join('') + '</datalist>'; }
-function normNomes(txt) { const eq = expM().equipe || []; return s_(txt).split(/[,+;/]/).map(t => normE(t)).filter(Boolean).map(v => eq.find(x => normE(x) === v) || eq.find(x => normE(x).indexOf(v) === 0) || v).map(normE).filter((v, i, a) => a.indexOf(v) === i).join(', '); }
+/** Nomes de "Quem desceu" (20/12): o começo do nome completa só quando serve para UM nome da equipe (F-084: "c" não vira CASSIO
+    se também pode ser CLEVERTON); nome escrito errado (WELINGTON) vai para a pessoa da equipe mais parecida, com aviso (F-056);
+    "wel cle" (espaço no lugar da vírgula) vira os dois. normNomes.av = avisos; normNomes.amb = começo que serve para mais de um nome. */
+function distNome(a, b) { const m = a.length, n = b.length, d = []; for (let x = 0; x <= m; x++) { d[x] = [x]; } for (let y = 1; y <= n; y++) d[0][y] = y;
+  for (let x = 1; x <= m; x++) for (let y = 1; y <= n; y++) d[x][y] = Math.min(d[x - 1][y] + 1, d[x][y - 1] + 1, d[x - 1][y - 1] + (a[x - 1] === b[y - 1] ? 0 : 1)); return d[m][n]; }
+function acharNome(v, eq) {
+  const ex = eq.find(x => normE(x) === v); if (ex) return { n: normE(ex) };
+  const pre = eq.filter(x => normE(x).indexOf(v) === 0); if (pre.length === 1) return { n: normE(pre[0]) }; if (pre.length > 1) return { amb: pre.map(normE) };
+  const pri = eq.filter(x => normE(x).split(' ')[0] === v); if (pri.length === 1) return { n: normE(pri[0]) };
+  let mel = null, dm = 99, emp = false; eq.forEach(x => { const nx = normE(x), dd = Math.min(distNome(v, nx), distNome(v, nx.split(' ')[0])); if (dd < dm) { dm = dd; mel = nx; emp = false; } else if (dd === dm) emp = true; });
+  if (mel && !emp && dm <= Math.max(1, Math.floor(v.length / 4))) return { n: mel, perto: 1 };
+  return null;
+}
+function normNomes(txt) {
+  const eq = expM().equipe || [], av = [], out = []; normNomes.av = av; normNomes.amb = null;
+  s_(txt).split(/[,+;/]/).map(t => normE(t)).filter(Boolean).forEach(v => {
+    let r = eq.length ? acharNome(v, eq) : { n: v };
+    if (!r && / /.test(v)) { const ps = v.split(' ').map(w => acharNome(w, eq)); if (ps.every(p => p && p.n)) { ps.forEach(p => out.push(p.n)); av.push('"' + v + '" virou ' + ps.map(p => p.n).join(', ') + ' (use vírgula entre os nomes).'); return; } }
+    if (r && r.amb) { normNomes.amb = v; av.push(v + ': ' + r.amb.join(' ou ') + '? Digite mais letras.'); return; }
+    if (r && r.perto) av.push('"' + v + '" não é da equipe: contei para ' + r.n + '. Se não for, corrija.');
+    if (!r) { av.push(v + ' não é da equipe: os pallets não contam para ninguém. Confira o nome.'); out.push(v); return; }
+    out.push(r.n);
+  });
+  return out.filter((v, i, a) => a.indexOf(v) === i).join(', ');
+}
 // ressuprimento: + adiciona a linha "NOME desceu mais N pallets"; × tira
 $('v-empilhador').addEventListener('click', e => {
   const a = e.target.closest('[data-dmadd]'), x = e.target.closest('[data-dmx]');
@@ -228,8 +252,10 @@ $('v-empilhador').addEventListener('click', e => {
 });
 $('v-empilhador').addEventListener('change', e => {
   const t = e.target, an = t.dataset && (t.dataset.dmn || t.dataset.dmp); if (!an) return; const [c, k] = an.split('|'), o = ((S.desceuMais || {})[c] || [])[Number(k)]; if (!o) return;
-  if (t.dataset.dmn) o.n = normNomes(t.value).split(',')[0].trim();
+  if (t.dataset.dmn) { const nv = normNomes(t.value).split(',')[0].trim(); if (normNomes.amb) { aviso(normNomes.av.join(' '), 'bad'); const txt = t.value; desenhar(); const f = document.querySelector('[data-dmn="' + CSS.escape(an) + '"]'); if (f) { f.value = txt; f.focus(); try { f.select(); } catch (er) {} } return; } o.n = nv; if (normNomes.av.length) aviso(normNomes.av.join(' '), 'bad'); }
   else { const v = numV(t.value); if (v !== '' && !(v > 0)) { aviso('Pallets do ressuprimento: só número maior que zero.', 'bad'); desenhar(); return; } o.p = v; }
   mudou(); desenhar();
 });
-$('v-empilhador').addEventListener('change', e => { const c = e.target.dataset && e.target.dataset.desc; if (c === undefined) return; S.desceu = S.desceu || {}; const v = normNomes(e.target.value); if (v) S.desceu[c] = v; else delete S.desceu[c]; mudou(); desenhar(); });
+$('v-empilhador').addEventListener('change', e => { const c = e.target.dataset && e.target.dataset.desc; if (c === undefined) return; S.desceu = S.desceu || {}; const v = normNomes(e.target.value), av = normNomes.av;
+  if (normNomes.amb) { aviso(av.join(' '), 'bad'); const txt = e.target.value; desenhar(); const f = document.querySelector('#v-empilhador input[data-desc="' + CSS.escape(c) + '"]'); if (f) { f.value = txt; f.focus(); try { f.select(); } catch (er) {} } return; }   // F-084: não escolhe sozinho
+  if (v) S.desceu[c] = v; else delete S.desceu[c]; mudou(); desenhar(); if (av.length) aviso(av.join(' '), 'bad'); });

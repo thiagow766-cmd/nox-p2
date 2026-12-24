@@ -48,7 +48,7 @@
      "coluna": "Quem desceu",
      "linha": 2
     },
-    "js": "S.desceu['1222732'] === 'WELINGTON' && document.querySelector('#v-empilhador input[data-desc=\"1222732\"]').value === 'WELINGTON'"
+    "js": "S.desceu['1222732'] === 'WELLINGTON' && document.querySelector('#v-empilhador input[data-desc=\"1222732\"]').value === 'WELLINGTON'"
    },
    "fotoDepois": "welington"
   },
@@ -73,7 +73,7 @@
      "coluna": "Quem desceu",
      "linha": 3
     },
-    "js": "S.desceu['1120924'] === 'WEL CLE'"
+    "js": "S.desceu['1120924'] === 'WELLINGTON, CLEVERTON'"
    }
   },
   {
@@ -190,7 +190,7 @@
   },
   {
    "conferir": {
-    "js": "[...document.querySelectorAll('#v-empilhador input[data-desc]')].slice(0, 9).map(i => i.value).join('|') === 'WELINGTON|WEL CLE|JOAO|CLEVERTON||KELVIN|JORGE|ADRIANO, WELLINGTON|WELLINGTON, CLEVERTON'",
+    "js": "[...document.querySelectorAll('#v-empilhador input[data-desc]')].slice(0, 9).map(i => i.value).join('|') === 'WELLINGTON|WELLINGTON, CLEVERTON|JOAO|CLEVERTON||KELVIN|JORGE|ADRIANO, WELLINGTON|WELLINGTON, CLEVERTON'",
     "semErros": true
    },
    "foto": "nomes-gravados"
@@ -236,14 +236,14 @@
    "esperar": 700
   },
   {
-   "anotar": "Consequência nos pontos: os nomes errados entram como pessoas que não existem; conta à mão: IOG POLPA 751/374 = 2,01 para WELINGTON, SOBREMESA 431/168 = 2,57 para 'WEL CLE', BATATA PRE-FRITA 1130/50 = 22,6 para JOAO — 27,18 pallets que não contam para ninguém"
+   "anotar": "Consequência nos pontos (D-008): o nome parecido conta para quem é da equipe, com aviso; só quem não é da equipe (JOAO, 22,6 pallets) fica sem ponto"
   },
   {
    "mostrar": "JSON.stringify(expDia(S.turno).pts.pux)"
   },
   {
    "conferir": {
-    "js": "(() => { const p = expDia(S.turno).pts.pux; return p.WELINGTON === 2.01 && p['WEL CLE'] === 2.57 && p.JOAO === 22.6; })()"
+    "js": "(() => { const p = expDia(S.turno).pts.pux; return !('WELINGTON' in p) && !('WEL CLE' in p) && p.JOAO === 22.6; })()"
    }
   },
   {
@@ -273,9 +273,9 @@
    "conferir": {
     "texto": {
      "seletor": "#ptPerd",
-     "contem": "WELINGTON não está na lista da equipe"
+     "contem": "JOAO não está na lista da equipe"
     },
-    "js": "/JOAO não está na lista da equipe/.test(document.getElementById('ptPerd').textContent) && /WEL CLE não está na lista da equipe/.test(document.getElementById('ptPerd').textContent)",
+    "js": "!/WELINGTON não está|WEL CLE não está/.test(document.getElementById('ptPerd').textContent)",
     "semErros": true
    },
    "foto": "pallets-que-nao-contaram"
