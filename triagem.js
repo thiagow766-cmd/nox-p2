@@ -217,7 +217,9 @@ function turnoAplicar() {
   if (v === S.turno) return;
   const ano = Number(v.slice(0, 4));
   if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || !(ano >= 2000 && ano <= 2099)) { el.value = S.turno; aviso('Data do turno não aceita (' + v + '). Continua ' + turnoBR() + '.', 'bad'); return; }
-  S.turno = v; S.turnoFixo = true; mudou(); desenhar();
+  const vale = () => { S.turno = v; S.turnoFixo = true; el.value = v; mudou(); desenhar(); };
+  if (diaFechado(v)) { el.value = S.turno; autorizarDiaFechado(v).then(sim => { if (sim) vale(); }); return; }   // F-045 (D-011)
+  vale();
 }
 $('turno').addEventListener('keydown', e => {
   if (e.key === 'Enter') { e.preventDefault(); turnoAplicar(); }

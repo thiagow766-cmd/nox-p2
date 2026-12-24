@@ -1,0 +1,87 @@
+{
+ "nome": "Dia fechado (F-045): mudar o Turno para um dia já fechado pede a senha do administrador",
+ "objetivo": "D-011: senha errada não muda; Cancelar não muda; senha certa muda. O dia fechado e o login são preparo por código.",
+ "tela": "#triagem",
+ "relogio": "2026-12-18T22:30:00",
+ "prep": [
+  "amostra",
+  {
+   "nome": "dia 17/12 fechado e login ligado",
+   "js": "M.hist.push({ data: '18/12/2026 05:00', turno: '17/12/2026', linhas: 1, produtos: 1, lojas: 1, uni: 0, peso: 1, nao: 0, sem: 0, pesadas: '1/1', mc: '' }); segCriarMeta('CHEFE', 'senha-certa-1').then(r => { SEG.meta = r.meta; return segAtivarSessao(r).then(() => { mudou(); salvarJa(); }); });"
+  }
+ ],
+ "bibliotecas": false,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "12172026",
+   "atraso": 500
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "já fechado"
+    },
+    "js": "S.turno === '2026-12-18' && document.activeElement.id === 'dfS'"
+   }
+  },
+  {
+   "digitar": "errada"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "/Senha errada/.test($('dfMsg').textContent) && S.turno === '2026-12-18'"
+   }
+  },
+  {
+   "tecla": "Escape",
+   "espera": {
+    "js": "$('modal').hidden && S.turno === '2026-12-18'"
+   }
+  },
+  {
+   "tecla": "ArrowLeft",
+   "vezes": 3,
+   "conferir": {
+    "js": "document.activeElement.id === 'turno'"
+   }
+  },
+  {
+   "digitar": "12172026",
+   "atraso": 500
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "já fechado"
+    },
+    "js": "document.activeElement.id === 'dfS'"
+   }
+  },
+  {
+   "digitar": "senha-certa-1"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "S.turno === '2026-12-17'"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

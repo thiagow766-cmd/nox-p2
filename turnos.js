@@ -53,6 +53,23 @@ async function turnosJuntar(lista) {
   for (const ym of Object.keys(g)) { const L = await turnosLerMes(ym), tem = new Set(L.map(x => x.id)); let k = 0; g[ym].forEach(x => { if (!tem.has(x.id)) { L.push(x); k++; } }); if (k) { n += k; await turnosGravarMes(ym, L); } }
   return n;
 }
+/* F-045/F-038 (D-011, 20/12): dia já fechado (com Novo dia) só volta a ser mexido com a senha do administrador.
+   Sem login ligado não há senha para conferir: o app avisa e não mexe. */
+const diaFechado = iso => !!(M && (M.hist || []).some(h => h.turno === br(iso)));
+function autorizarDiaFechado(iso) {
+  if (!diaFechado(iso)) return Promise.resolve(true);
+  const dia = br(iso);
+  if (!(typeof SEG !== 'undefined' && SEG.on)) { aviso('O dia ' + dia + ' já foi fechado e não pode ser mudado. Para liberar, ligue o login (Segurança) e use a senha do administrador.', 'bad'); return Promise.resolve(false); }
+  const adms = SEG.meta.usuarios.filter(u => u.papel === 'admin');
+  return new Promise(ok => {
+    janela('Dia ' + dia + ' já fechado', '<p>O dia <b>' + esc(dia) + '</b> já foi fechado. Mexer nele muda a Expedição, a memória de cálculo e as médias daquele dia. Só com a senha do administrador.</p>' +
+      '<label class="f">Senha do administrador<input class="in" type="password" id="dfS" autocomplete="current-password"></label><p class="segmsg" id="dfMsg"></p>',
+      [['Liberar', 'dng', () => { const v = $('dfS').value; $('dfMsg').textContent = 'Conferindo…';
+        (async () => { for (const u of adms) { try { await segAbrirComSenha(SEG.meta, u.id, v); fecharJanela(); segLog('liberou o dia fechado ' + dia); salvarJa(); ok(true); return; } catch (e) {} } if ($('dfMsg')) $('dfMsg').textContent = 'Senha errada.'; segLog('dia fechado ' + dia + ' recusado (senha errada)'); salvarJa(); })();
+        return false; }], ['Cancelar', '', () => ok(false)]]);
+    setTimeout(() => { const i = $('dfS'); if (!i) return; i.focus(); i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const b = $('mbox').querySelector('.mbtn [data-mb="0"]'); if (b) b.click(); } }); }, 30);
+  });
+}
 /** Autorização para descartar: senha do administrador (login ligado) ou digitar DESCARTAR. */
 function autorizarDescarte(oque) {
   return new Promise((ok, falha) => {
@@ -92,7 +109,8 @@ document.addEventListener('change', e => { if (e.target && e.target.id === 'hsMe
 document.addEventListener('click', async e => {
   const a = e.target.closest && e.target.closest('#hsTurnos [data-tabre]'), d = e.target.closest && e.target.closest('#hsTurnos [data-tdx]'); if (!a && !d || !_tMesSel) return;
   const ym = _tMesSel, L = await turnosLerMes(ym), x = L.find(t => t.id === (a ? a.dataset.tabre : d.dataset.tdx)); if (!x) return;
-  if (a) { janela('Abrir o turno de ' + br(x.turno) + '?', '<p>O turno de ' + br(x.turno) + ' volta para a tela (Triagem, Separação, Pesagem…).' + (turnoTemDados(S) ? ' O turno que está aberto agora (' + esc(br(S.turno)) + ') é guardado antes, aqui no Histórico.' : '') + '</p>',
+  if (a) { if (!await autorizarDiaFechado(x.turno)) return;   // F-038 (D-011): reabrir um dia fechado pede o administrador
+    janela('Abrir o turno de ' + br(x.turno) + '?', '<p>O turno de ' + br(x.turno) + ' volta para a tela (Triagem, Separação, Pesagem…).' + (turnoTemDados(S) ? ' O turno que está aberto agora (' + esc(br(S.turno)) + ') é guardado antes, aqui no Histórico.' : '') + '</p>',
       [['Abrir', 'pri', async () => { await guardarTurno('antes de abrir o turno de ' + br(x.turno)); S = JSON.parse(JSON.stringify(x.S)); ['peso', 'emp', 'fs', 'dec'].forEach(k => { if (!S[k]) S[k] = {}; }); S.turnoFixo = true; mudou(); location.hash = '#triagem'; aviso('Turno de ' + br(x.turno) + ' aberto.'); }], ['Cancelar', '', null]]); return; }
   autorizarDescarte('o turno de ' + br(x.turno) + ' (guardado em ' + new Date(x.em).toLocaleString('pt-BR') + ')').then(async () => {
     await turnosGravarMes(ym, L.filter(t => t !== x)); if (typeof segLog === 'function' && SEG.on) { segLog('descartou o turno guardado de ' + br(x.turno)); salvarJa(); }
