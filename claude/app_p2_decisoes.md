@@ -318,6 +318,15 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
 - Dados do preview não vão sozinhos para o site do GitHub: levar por Cadastros → Backup (.json) e restaurar.
 - Código: repositório thiagow766-cmd/nox-p2 (index.html, app.css, seeds.js, parser.js, core.js, ui.js, triagem.js, atacado.js, operacao.js, memoria.js, cadastros.js, folhas.js, pallet3d.js, cpedidos.js, expedicao.js, divergencias.js, inicio.js, README.md; desde a v0.9.2 também sw.js, backup.js (v0.9.3), amarracao.js (v0.9.4), inventario.js (v0.9.5), manifest.webmanifest, icons/ e claude/app_p2_decisoes.md). Ordem dos scripts: seeds, parser, core, ui, triagem, atacado, operacao, memoria, cadastros, folhas, amarracao, pallet3d, cpedidos, expedicao, divergencias, inventario, backup, inicio.
 - Dados no navegador: desde a v0.12.0 no IndexedDB "noxp2-dados" (dia = S, o turno; cad = M: cadastros, cp, exp, div, gtin, inv…); localStorage só como reserva e para preferências (noxp2-tema, noxp2-menu). Cópias de backup no IndexedDB "noxp2-backup" (copias, cfg com a pasta escolhida).
+- v0.29.10 (24/12/2026) — Correções que o Thiago aprovou depois das rodadas C1-R01 e C1-R02 do Tribunal (só na branch de trabalho; não publicado):
+  - Quantidades: "1.130" digitado vale mil cento e trinta. Letra na quantidade separada ou no frigorífico avisa e o cursor não sai do campo (Esc volta).
+  - Separação: "+ Item de peso" fica em linha própria, com "Tirar"; item fora da pré tem a sua própria quantidade na folha com NF; "Tirar loja" avisa quando há frigorífico, transferência ou observação; loja sem pedido pede confirmação; o conferente automático do peso pode ser tirado; PageDown/PageUp mudam de loja.
+  - Pesagem: ↓ e Enter no último lote passam para a próxima loja, com o título à vista.
+  - Empilhador: nome parecido conta para quem é da equipe, com aviso; letra que serve para dois nomes não escolhe; os pallets de cada nome aparecem embaixo do campo.
+  - Atacado: caixas só número inteiro; tirar pedido guarda as lojas desmarcadas e reimportar desfaz; aviso quando o PDF substitui; produto com o mesmo código de um da pré fica separado, com aviso.
+  - Triagem: quando as lojas fixas tomam todas as caixas, a sobra é repartida e o app diz.
+  - Painel: "Kg pedido" (pacote somado em kg) e "Kg para as lojas" (peso líquido pesado).
+  - Dia já fechado (com Novo dia): mudar o Turno para ele, ou reabrir pelo Histórico, pede a senha do administrador. Sem login ligado, o app avisa e não muda.
 
 ## Nome e marca (escolhido em 26/11)
 - Nome: **NOX P2** (Nox = noite em latim). Assinatura: "EXPEDIÇÃO NOTURNA · CDP".
