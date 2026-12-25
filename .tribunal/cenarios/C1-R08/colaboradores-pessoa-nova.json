@@ -1,0 +1,113 @@
+{
+ "nome": "colaboradores-pessoa-nova",
+ "objetivo": "Adicionar um colaborador novo (Expedição > Equipe e lojas) pelo teclado e conferir que os pontos já lançados no nome dele passam a contar",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "(async()=>{const E=expM();Object.assign(E.dias,{\"2026-12-14\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 50\"}}}, \"2026-12-21\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 30, KELVIN 10\", \"cUni\": \"JORGE\", \"cTot\": \"CASSIO\"}, \"2\": {\"sep\": \"ADRIANO 20\", \"atac\": \"PEDRO 5\", \"pesos\": \"RENATO 5\", \"cPeso\": \"THIAGO\", \"cTot\": \"CASSIO\", \"kg\": 150.5, \"lotes\": 6}}}, \"2026-12-22\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 20\", \"cUni\": \"JORGE, CASSIO\"}, \"3\": {\"sep\": \"KELVIN 5\", \"fifo\": \"RENATO 15\", \"cUni\": \"JORGE\", \"kg\": 1068.5}}, \"pts\": {\"pux\": {\"ADRIANO\": 2.5}}}});M.contagem=Object.assign(M.contagem||{},{\"2026-12-21\": {\"lojas\": {\"1\": {\"pal\": \"4\"}, \"2\": {\"pal\": \"3\"}}, \"fech\": [{\"nome\": \"WELLINGTON\", \"reb\": \"10\", \"cont\": \"5\", \"pux\": \"\"}]}, \"2026-12-22\": {\"lojas\": {\"1\": {\"pal\": \"2\"}, \"3\": {\"pal\": \"4\"}}}});M.div=[{\"id\": \"d1\", \"turno\": \"2026-12-21\", \"dRec\": \"2026-12-22\", \"loja\": \"1\", \"tipo\": \"Falta\", \"prod\": \"LINGUICA TOSCANA\", \"nf\": \"1001\", \"env\": 10, \"rec\": 8, \"sep\": \"KELVIN\", \"conf\": \"JORGE\", \"status\": \"Aceita — erro do CD\", \"resolvido\": \"2026-12-22\"}, {\"id\": \"d2\", \"turno\": \"2026-12-21\", \"dRec\": \"2026-12-22\", \"loja\": \"2\", \"tipo\": \"Peso\", \"prod\": \"PERNIL\", \"nf\": \"1002\", \"env\": 100, \"rec\": 88, \"status\": \"Aceita — erro do CD\", \"resolvido\": \"2026-12-23\"}];await salvar();desenhar();})()",
+   "nome": "lança 14, 21 e 22/12 na Expedição, contagem de paletes e 2 divergências aceitas (dados de partida)"
+  },
+  {
+   "js": "(async()=>{expM().dias['2026-12-22'].L['8']={sep:'MARCOS VINICIUS 12'};M.contagem['2026-12-22'].lojas['8']={pal:'2'};await salvar();desenhar();})()",
+   "nome": "22/12 loja 8 já lançada com o nome novo (2 pallets)"
+  }
+ ],
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedi"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.matches('[data-ea=\"equipe\"]')"
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "existe": "#expEq"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.matches('#expEq')"
+   },
+   "max": 10
+  },
+  {
+   "tecla": "Control+End"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "marcos vinícius"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.matches('#expEqSalvar')"
+   },
+   "max": 10
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "salvas"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "expM().equipe.includes('MARCOS VINICIUS')&&expM().equipe.length===17"
+   }
+  },
+  {
+   "mostrar": "document.activeElement.id"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "colaboradores"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#colaboradores'"
+   }
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-colaboradores table tbody tr')].map(r=>[...r.cells].map(c=>c.textContent).join(';')).join(' | ')",
+   "fotoDepois": "col"
+  },
+  {
+   "conferir": {
+    "js": "[...document.querySelectorAll('#v-colaboradores [data-colp]')].some(b=>b.textContent==='MARCOS VINICIUS')"
+   }
+  }
+ ]
+}

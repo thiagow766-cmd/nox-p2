@@ -1,0 +1,71 @@
+{
+ "nome": "Cadastros: Apagar linha e Ctrl+Z",
+ "objetivo": "Apagar uma tara pelo teclado, ver onde fica o foco, desfazer com Ctrl+Z e conferir que volta; F5 mantém",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "banco"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Apagar"
+    }
+   },
+   "max": 90
+  },
+  {
+   "js": "window._n=Object.values(M.banco).flat().length",
+   "nome": "contar linhas"
+  },
+  {
+   "mostrar": "JSON.stringify([_n,document.activeElement.dataset.bc])"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "Object.values(M.banco).flat().length===_n-1"
+   }
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+document.activeElement.textContent.slice(0,30)+' bc='+document.activeElement.dataset.bc"
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "JSON.stringify([Object.values(M.banco).flat().length,_n])"
+  },
+  {
+   "conferir": {
+    "js": "Object.values(M.banco).flat().length===_n"
+   },
+   "fotoDepois": "desfeito"
+  },
+  {
+   "esperar": 1000
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+document.activeElement.textContent.slice(0,30)"
+  }
+ ]
+}

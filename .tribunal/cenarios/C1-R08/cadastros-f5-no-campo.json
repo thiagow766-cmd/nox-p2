@@ -1,0 +1,46 @@
+{
+ "nome": "Cadastros: F5 com número digitado e sem sair da célula",
+ "objetivo": "O que foi digitado numa célula do Banco de tara continua depois do F5",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "banco"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-bf=\"kgcx\"]"
+    }
+   },
+   "max": 90
+  },
+  {
+   "digitar": "24,5"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "mostrar": "JSON.stringify(M.banco['107'])"
+  },
+  {
+   "conferir": {
+    "js": "M.banco['107'][0].kgcx===24.5"
+   }
+  }
+ ]
+}

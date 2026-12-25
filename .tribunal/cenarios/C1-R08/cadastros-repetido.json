@@ -1,0 +1,88 @@
+{
+ "nome": "Cadastros: Adicionar tara de código+fornecedor que já existe, com dados errados",
+ "objetivo": "Adicionar uma tara para 107 SulBeef (já existe: 0,8 / 15 / 16) com vírgula esquecida (80) e sem peças: avisar antes de trocar a linha e não apagar os campos",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "banco"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Adicionar tara"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#nC"
+    }
+   },
+   "max": 10
+  },
+  {
+   "digitar": "107"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "Rabo"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "sulbeef"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "8o"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "nome": "Salvar"
+    }
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "JSON.stringify([!$('modal').hidden, $('mbox').textContent.slice(0,80), M.banco['107']])"
+  },
+  {
+   "conferir": {
+    "js": "M.banco['107'].some(b=>b.cx===0.8 && b.pcs===15 && b.te===16)"
+   },
+   "fotoDepois": "repetido"
+  }
+ ]
+}

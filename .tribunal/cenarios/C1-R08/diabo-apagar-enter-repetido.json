@@ -1,0 +1,69 @@
+{
+ "nome": "apagar-enter-repetido",
+ "objetivo": "Enter repetido no Apagar (depois do F-238) não deve apagar várias linhas",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "banco"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Apagar"
+    }
+   },
+   "max": 90
+  },
+  {
+   "js": "window._L=()=>Object.entries(M.banco).flatMap(([c,l])=>l.map(b=>c+'|'+b.forn)); window._a=_L(); window._f=()=>{const a=document.activeElement;return a.tagName+' '+(a.textContent||'').slice(0,12)+' '+(a.dataset.bc||'')+'|'+(a.dataset.bk||'')+' n='+_L().length}",
+   "nome": "guardar linhas"
+  },
+  {
+   "mostrar": "_f()"
+  },
+  {
+   "tecla": "Enter",
+   "vezes": 30,
+   "pausa": 33
+  },
+  {
+   "mostrar": "_f()"
+  },
+  {
+   "mostrar": "$('modal').hidden+' toasts='+[...document.querySelectorAll('.toast')].map(x=>x.textContent).join('/')"
+  },
+  {
+   "foto": "apos30"
+  },
+  {
+   "conferir": {
+    "js": "_L().length>=_a.length-1"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "mostrar": "_f()"
+  },
+  {
+   "conferir": {
+    "js": "_L().length===_a.length"
+   }
+  }
+ ]
+}

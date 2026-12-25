@@ -2,27 +2,32 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 24/12/2026, 22:11 · app v0.29.14 · ciclo 1 · 233 achado(s), 22 decisão(ões), 301 teste(s) salvos
+Atualizada em 24/12/2026, 22:36 · app v0.29.15 · ciclo 1 · 255 achado(s), 22 decisão(ões), 341 teste(s) salvos
 
 ## Onde paramos
 
+- **Rodada aberta:** C1-R08 · Cadastros + Médias + Sistema de pontuação + Colaboradores + Relatórios (começou 24/12/2026, 22:11)
 - **Última fechada:** C1-R07 · Contagem, Inventário e Rendimento. Teclado corrigido na v0.29.15. Restam críticos de dado (Ctrl+Z, contagem no turno errado após Novo dia, ponto de milhar) esperando o dono.
 - **Rodadas do Tribunal no ciclo:** 7 de 10 · próxima: R08 (Cadastros + Médias + Sistema de pontuação + Colaboradores + Relatórios)
 
-## Corrigidos aguardando re-teste (1)
+## Corrigidos aguardando re-teste (4)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
-| F-228 | crítica | Contagem de paletes | não funciona como deveria | Contagem: Tab depois de digitar deixa o cursor no mesmo campo, e o que se digita em seguida substitui o número de paletes ou o nome do caminhão | corrigido | C1-R07 |
+| F-240 | alta | Médias de caixa | navegação por teclado | Médias: já atualizadas hoje, a janela abre no botão que atualiza de novo — Enter Enter conta o mesmo dia duas vezes | corrigido | C1-R08 |
+| F-252 | alta | Banco de tara e paletização | navegação por teclado | Cadastros: depois do conserto do F-238, Enter repetido ou seguro no Apagar apaga uma tara atrás da outra, de produtos diferentes (30 Enter = 30 linhas) | corrigido | C1-R08 |
+| F-238 | média | Banco de tara e paletização | navegação por teclado | Cadastros: depois de Apagar uma tara o cursor cai no campo Fornecedor da linha de baixo e o Ctrl+Z não desfaz | corrigido | C1-R08 |
+| F-239 | média | Banco de tara e paletização | navegação por teclado | Cadastros: a janela Adicionar tara abre com o cursor em Salvar, não no código — o que se digita se perde e são 6 Shift+Tab para começar | corrigido | C1-R08 |
 
-## A validar pelo Juiz (2)
+## A validar pelo Juiz (3)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
 | F-153 | média | Folhas e PDFs | não funciona como deveria | Folhas e PDFs: seta, visto ou emoji digitados na observação da loja saem como lixo na Folha de separação (→ vira !’ e 👍 vira Ø=ÜM), sem aviso | a-validar | C1-R04 |
 | F-154 | média | Folhas e PDFs | não funciona como deveria | Resumo do dia (PDF): 'Volumes a separar hoje' soma unidades, caixas do atacado e quilos num número só (40.638 un + 65 cx + 7.960 kg = 48.663) | a-validar | C1-R04 |
+| F-253 | média | Médias de caixa | não funciona como deveria | Médias: lote pesado depois de clicar em Atualizar média nunca entra na média — o Novo dia pula o dia inteiro sem avisar | a-validar | C1-R08 |
 
-## Abertos (111)
+## Abertos (128)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -43,6 +48,9 @@ Atualizada em 24/12/2026, 22:11 · app v0.29.14 · ciclo 1 · 233 achado(s), 22 
 | F-215 | crítica | Rendimento carne | não funciona como deveria | Rendimento carne: Ctrl+Z depois de apagar um corte volta o cálculo inteiro para o padrão e o peso digitado some | aberto | C1-R07 |
 | F-216 | crítica | Inventário | não funciona como deveria | Inventário: peso com ponto de milhar e sem vírgula (1.068) vira 1,068 kg, líquido fica negativo e não há aviso | aberto | C1-R07 |
 | F-219 | crítica | Rendimento carne | não funciona como deveria | Rendimento carne: peso 1.284 (ponto de milhar) vira 1,284 kg sem aviso e segue para venda, PDF e Expedição | aberto | C1-R07 |
+| F-232 | crítica | Banco de tara e paletização | não funciona como deveria | Cadastros: Adicionar tara de um código e fornecedor que já existem troca a linha sem perguntar e apaga tara, peças e embalagem que ficarem vazias ou com letra | aberto | C1-R08 |
+| F-233 | crítica | Banco de tara e paletização | não funciona como deveria | Cadastros: letra ou ponto de milhar num número do Banco de tara ou da Paletização apaga o valor gravado sem aviso | aberto | C1-R08 |
+| F-235 | crítica | Banco de tara e paletização | não funciona como deveria | Cadastros: importar a planilha substitui o banco de tara inteiro na hora, sem perguntar — uma aba só com cabeçalho deixa o banco com 0 produtos | aberto | C1-R08 |
 | F-007 | alta | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 6,5 caixas por camada e 77 camadas são gravados sem aviso, a linha some da lista na hora e o número errado passa a valer na Triagem | aberto | C1-R01 |
 | F-023 | alta | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | Ctrl+Z não tem volta e não diz o que desfez: um Ctrl+Z a mais apagou o pedido importado inteiro (157 linhas) e o Ctrl+Y não traz de volta | aberto | C1-R01 |
 | F-037 | alta | Triagem | não funciona como deveria | Triagem: mudar só as Camadas (ou só as Cx por camada) de um produto que já tem amarração não vale — o campo volta ao número antigo e os pallets seguem com a amarração velha | aberto | C1-R01 |
@@ -56,6 +64,9 @@ Atualizada em 24/12/2026, 22:11 · app v0.29.14 · ciclo 1 · 233 achado(s), 22 
 | F-195 | alta | Controle de pedidos | não funciona como deveria | Controle de pedidos: Atendimento e Ranking contam o que ainda falta pesar como não enviado (CONTRA FILE 5,9% atendido, lojas 0% em kg, com 0 rupturas) | aberto | C1-R06 |
 | F-206 | alta | Contagem de paletes | não funciona como deveria | Contagem: letra digitada por engano em Paletes apaga o número que estava lá, sem aviso | aberto | C1-R07 |
 | F-220 | alta | Rendimento carne | não funciona como deveria | Rendimento carne: letra no Preço de venda apaga o preço sem aviso e a margem final muda de 13,3% para -10,4% | aberto | C1-R07 |
+| F-234 | alta | Banco de tara e paletização | não funciona como deveria | Cadastros: número negativo ou absurdo (tara -0,8 ou 800 kg, amarração -6,5) é gravado sem aviso | aberto | C1-R08 |
+| F-236 | alta | Banco de tara e paletização | não funciona como deveria | Cadastros: a busca come o espaço enquanto se digita ("contra file" vira "contrafile") e a tabela fica vazia | aberto | C1-R08 |
+| F-243 | alta | Sistema de pontuação | não funciona como deveria | Sistema de pontuação: a mudança de regra não entra no Ctrl+Z; um Ctrl+Z depois de pesar um lote volta a regra junto e apaga o registro da mudança, sem avisar | aberto | C1-R08 |
 | F-002 | média | Pesagem | não funciona como deveria | Pesagem: número inválido em Qtd cxs é descartado em silêncio (sem aviso) e o app volta ao valor da Triagem | aberto | - |
 | F-008 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: número com letra ('1o', '12 cx') é descartado sem aviso — e, se o campo já tinha número, o número gravado no Banco de tara é apagado | aberto | C1-R01 |
 | F-009 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: a coluna 'Cx por pallet' nunca mostra número — a linha sai da lista no instante em que Cx/camada e Camadas ficam preenchidas, e quem digitou não vê o resultado | aberto | C1-R01 |
@@ -118,6 +129,16 @@ Atualizada em 24/12/2026, 22:11 · app v0.29.14 · ciclo 1 · 233 achado(s), 22 
 | F-224 | média | Rendimento carne | não funciona como deveria | Rendimento carne: corte com Loja mas sem Quem separou fica fora do lançamento na Expedição sem aviso (o kg da loja some) | aberto | C1-R07 |
 | F-225 | média | Rendimento carne | não funciona como deveria | Rendimento carne: aceita loja que não existe (99) e lança o kg dela na Expedição | aberto | C1-R07 |
 | F-226 | média | Rendimento carne | não funciona como deveria | Rendimento carne: mudar o peso depois de lançar deixa a Expedição com o kg antigo, e a tela continua dizendo "Na Expedição" sem avisar que está diferente | aberto | C1-R07 |
+| F-237 | média | Banco de tara e paletização | não funciona como deveria | Cadastros: a busca não acha sem acento ("figado" não mostra Fígado) | aberto | C1-R08 |
+| F-241 | média | Médias de caixa | não funciona como deveria | Médias: Ctrl+Z depois de atualizar volta as médias mas deixa o Histórico de médias com as linhas desfeitas | aberto | C1-R08 |
+| F-242 | média | Médias de caixa | acréscimo para ficar mais eficiente | Médias: não dá para corrigir nem apagar uma média errada — depois que o Ctrl+Z não alcança, a caixa cheia errada continua valendo no alerta da Pesagem | aberto | C1-R08 |
+| F-244 | média | Sistema de pontuação | não funciona como deveria | Sistema de pontuação: nas Mudanças, unidades e saída aparecem com o mesmo nome ('Divergência aceita (erro do CD)'), não dá para saber qual foi mudada | aberto | C1-R08 |
+| F-245 | média | Sistema de pontuação | não funciona como deveria | Sistema de pontuação: quem tinha mudado o 'pallet' antigo não consegue voltar ao padrão; digitar 1 ou 'Voltar tudo ao padrão' continua em 2 | aberto | C1-R08 |
+| F-246 | média | Sistema de pontuação | não funciona como deveria | Sistema de pontuação: aceita 100 pontos por pallet (1,00 sem a vírgula) sem avisar e recalcula todos os dias anteriores | aberto | C1-R08 |
+| F-247 | média | Colaboradores | não funciona como deveria | Colaboradores: o PDF baixa vazio, sem aviso, quando a pessoa aberta não trabalhou no período escolhido | aberto | C1-R08 |
+| F-248 | média | Colaboradores | não funciona como deveria | Colaboradores: a soma do dia a dia não bate com os pontos do período; o bônus de sequência não aparece em nenhum dia | aberto | C1-R08 |
+| F-249 | média | Relatórios | não funciona como deveria | Relatórios: 'Voltar ao texto automático' apaga o texto escrito à mão sem perguntar, e não há como desfazer | aberto | C1-R08 |
+| F-250 | média | Relatórios | acréscimo para ficar mais eficiente | Relatórios: texto editado à mão não acompanha correção na Expedição; o PDF sai com 40 itens no texto e 100 nos quadros | aberto | C1-R08 |
 | F-005 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Esc não desfaz o que foi digitado no campo (Pesagem) | aberto | - |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | aberto | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | aberto | C1-R01 |
@@ -137,8 +158,9 @@ Atualizada em 24/12/2026, 22:11 · app v0.29.14 · ciclo 1 · 233 achado(s), 22 
 | F-174 | baixa | Expedição | ideia de teste | Testar: trazer de volta pelo app a planilha que o próprio app gerou | aberto | C1-R05 |
 | F-190 | baixa | Divergências | não funciona como deveria | Divergências, aba Painel: a dica das barras nunca mostra quantas foram aceitas (procura o status antigo) | aberto | C1-R06 |
 | F-227 | baixa | Rendimento carne | layout / visual | Rendimento carne: no monitor 1536x864 a coluna Quem separou fica cortada e o botão × fica fora da tela | aberto | C1-R07 |
+| F-251 | baixa | Relatórios | layout / visual | Relatórios: quando o período anterior não tem peso, o texto para a gerência sai com parênteses vazios: 'Peso: 1,22 t ()' | aberto | C1-R08 |
 
-## Verificados (corrigidos e re-testados) (105)
+## Verificados (corrigidos e re-testados) (106)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -158,6 +180,7 @@ Atualizada em 24/12/2026, 22:11 · app v0.29.14 · ciclo 1 · 233 achado(s), 22 
 | F-197 | crítica | Expedição | não funciona como deveria | Expedição: Tab depois do KG da última loja volta o cursor para a loja anterior, e o que se digita a seguir apaga o KG dela | verificado | C1-R06 |
 | F-202 | crítica | Contagem de paletes | navegação por teclado | Contagem: no quadro Frigorífico/transferência/peso o foco pula para os caminhões e o número de pallets é digitado nas 'Lojas' da viagem | verificado | C1-R07 |
 | F-203 | crítica | Contagem de paletes | navegação por teclado | Contagem: depois de usar 'Quem contou (todas)' o foco pula para a tabela, o resto do que se digita vai para Paletes e apaga a quantidade da loja | verificado | C1-R07 |
+| F-228 | crítica | Contagem de paletes | não funciona como deveria | Contagem: Tab depois de digitar deixa o cursor no mesmo campo, e o que se digita em seguida substitui o número de paletes ou o nome do caminhão | verificado | C1-R07 |
 | F-003 | alta | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Falta 'Pular para o conteúdo': na Pesagem o primeiro campo só chega no 35º Tab (antes passam 23 itens do menu e 6 botões da barra de cima) | verificado | - |
 | F-015 | alta | Triagem | navegação por teclado | Triagem: o botão 'Importar PDFs (Bluesoft ou atacado)' não recebe foco — com o banco vazio não dá para começar o turno só com teclado | verificado | C1-R01 |
 | F-016 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Botões que o app esconde continuam na tela: 'Usar pedido de exemplo' (tirado na v0.25.0) segue na Triagem logo depois do Responsável, e 'Atalho do app' não some no app instalado | verificado | C1-R01 |
@@ -611,6 +634,46 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-299 | Rendimento carne | Diabo: rend-enter-x | invalido | refazer | C1-R07 | .tribunal/cenarios/C1-R07/diabo-rend-enter-x.json |
 | T-300 | Contagem de paletes | Diabo: data-tab-sai | invalido | refazer | C1-R07 | .tribunal/cenarios/C1-R07/diabo-data-tab-sai.json |
 | T-301 | Divergências | diabo-nome-repetido | passou | válido | C1-R07 | .tribunal/cenarios/C1-R06/diabo-nome-repetido.json |
+| T-302 | Banco de tara e paletização | Cadastros: adicionar tara só com teclado | passou | válido | C1-R08 | .tribunal/cenarios/C1-R08/cadastros-adicionar.json |
+| T-303 | Banco de tara e paletização | Cadastros: janela Adicionar tara, digitar direto e Enter duplo | falhou | válido | C1-R08 | .tribunal/cenarios/C1-R08/cadastros-adicionar-enter.json |
+| T-304 | Banco de tara e paletização | Cadastros: Apagar linha e Ctrl+Z | falhou | válido | C1-R08 | .tribunal/cenarios/C1-R08/cadastros-apagar-desfazer.json |
+| T-305 | Banco de tara e paletização | Cadastros: desfazer o Apagar saindo do campo | passou | válido com ressalva | C1-R08 | .tribunal/cenarios/C1-R08/cadastros-apagar-desfazer-fora-campo.json |
+| T-306 | Banco de tara e paletização | Cadastros: baixar backup só com teclado | invalido | refazer | C1-R08 | .tribunal/cenarios/C1-R08/cadastros-backup-baixar.json |
+| T-307 | Banco de tara e paletização | Cadastros: busca com duas palavras | falhou | válido | C1-R08 | .tribunal/cenarios/C1-R08/cadastros-busca.json |
+| T-308 | Banco de tara e paletização | Cadastros: busca sem acento | falhou | válido | C1-R08 | .tribunal/cenarios/C1-R08/cadastros-busca-acento.json |
+| T-309 | Banco de tara e paletização | Cadastros: erro de digitação no Banco de tara | invalido | refazer | C1-R08 | .tribunal/cenarios/C1-R08/cadastros-erro-edicao.json |
+| T-310 | Banco de tara e paletização | Cadastros: F5 com número digitado e sem sair da célula | falhou | válido com ressalva | C1-R08 | .tribunal/cenarios/C1-R08/cadastros-f5-no-campo.json |
+| T-311 | Banco de tara e paletização | Cadastros: importar planilha com poucas linhas | falhou | válido | C1-R08 | .tribunal/cenarios/C1-R08/cadastros-importar-planilha.json |
+| T-312 | Banco de tara e paletização | Cadastros: importar planilha com a aba Banco de tara só com cabeçalho | falhou | válido | C1-R08 | .tribunal/cenarios/C1-R08/cadastros-importar-vazia.json |
+| T-313 | Banco de tara e paletização | Cadastros: Memória de produtos, Esquecer e desfazer | passou | válido | C1-R08 | .tribunal/cenarios/C1-R08/cadastros-memoria-esquecer.json |
+| T-314 | Banco de tara e paletização | Cadastros: Carregar amarração do arquivo e Juntar | passou | válido com ressalva | C1-R08 | .tribunal/cenarios/C1-R08/cadastros-paletizacao-arquivo.json |
+| T-315 | Banco de tara e paletização | Cadastros: Paletização, erro de digitação e Ctrl+Z | falhou | válido | C1-R08 | .tribunal/cenarios/C1-R08/cadastros-paletizacao.json |
+| T-316 | Banco de tara e paletização | Cadastros: Adicionar tara de código+fornecedor que já existe, com dados errados | falhou | válido | C1-R08 | .tribunal/cenarios/C1-R08/cadastros-repetido.json |
+| T-317 | Banco de tara e paletização | Cadastros: restaurar o backup baixado | passou | válido | C1-R08 | .tribunal/cenarios/C1-R08/cadastros-restaurar-backup.json |
+| T-318 | Médias de caixa | Médias: atualizar a partir da pesagem, F5 e gráfico | passou | válido | C1-R08 | .tribunal/cenarios/C1-R08/medias-atualizar.json |
+| T-319 | Médias de caixa | Médias: Ctrl+Z depois de atualizar | falhou | válido | C1-R08 | .tribunal/cenarios/C1-R08/medias-ctrlz.json |
+| T-320 | Médias de caixa | Médias: Enter Enter de novo no mesmo dia | falhou | válido | C1-R08 | .tribunal/cenarios/C1-R08/medias-duas-vezes.json |
+| T-321 | Médias de caixa | Médias: botão sem nada pesado | passou | válido | C1-R08 | .tribunal/cenarios/C1-R08/medias-sem-pesagem.json |
+| T-322 | Sistema de pontuação | pontuacao-ctrlz | falhou | válido | C1-R08 | .tribunal/cenarios/C1-R08/pontuacao-ctrlz.json |
+| T-323 | Sistema de pontuação | pontuacao-ctrlz-real | falhou | válido | C1-R08 | .tribunal/cenarios/C1-R08/pontuacao-ctrlz-real.json |
+| T-324 | Sistema de pontuação | pontuacao-ctrlz-junto | invalido | refazer | C1-R08 | .tribunal/cenarios/C1-R08/pontuacao-ctrlz-junto.json |
+| T-325 | Sistema de pontuação | pontuacao-erros | falhou | válido | C1-R08 | .tribunal/cenarios/C1-R08/pontuacao-erros.json |
+| T-326 | Sistema de pontuação | pontuacao-f5-imediato | falhou | válido com ressalva | C1-R08 | .tribunal/cenarios/C1-R08/pontuacao-f5-imediato.json |
+| T-327 | Sistema de pontuação | pontuacao-funcoes | passou | válido | C1-R08 | .tribunal/cenarios/C1-R08/pontuacao-funcoes.json |
+| T-328 | Sistema de pontuação | pontuacao-historico | falhou | válido | C1-R08 | .tribunal/cenarios/C1-R08/pontuacao-historico.json |
+| T-329 | Sistema de pontuação | pontuacao-mudar-regra | passou | válido | C1-R08 | .tribunal/cenarios/C1-R08/pontuacao-mudar-regra.json |
+| T-330 | Sistema de pontuação | pontuacao-padrao-antigo | falhou | válido | C1-R08 | .tribunal/cenarios/C1-R08/pontuacao-padrao-antigo.json |
+| T-331 | Sistema de pontuação | pontuacao-padrao-janela | passou | válido | C1-R08 | .tribunal/cenarios/C1-R08/pontuacao-padrao-janela.json |
+| T-332 | Colaboradores | colaboradores-busca-pessoa | passou | válido | C1-R08 | .tribunal/cenarios/C1-R08/colaboradores-busca-pessoa.json |
+| T-333 | Colaboradores | colaboradores-diaadia | falhou | válido | C1-R08 | .tribunal/cenarios/C1-R08/colaboradores-diaadia.json |
+| T-334 | Colaboradores | colaboradores-numeros | passou | válido | C1-R08 | .tribunal/cenarios/C1-R08/colaboradores-numeros.json |
+| T-335 | Colaboradores | colaboradores-periodo | falhou | válido | C1-R08 | .tribunal/cenarios/C1-R08/colaboradores-periodo.json |
+| T-336 | Colaboradores | colaboradores-pessoa-nova | passou | válido | C1-R08 | .tribunal/cenarios/C1-R08/colaboradores-pessoa-nova.json |
+| T-337 | Relatórios | relatorios-exportar | passou | válido com ressalva | C1-R08 | .tribunal/cenarios/C1-R08/relatorios-exportar.json |
+| T-338 | Relatórios | relatorios-secoes | passou | válido | C1-R08 | .tribunal/cenarios/C1-R08/relatorios-secoes.json |
+| T-339 | Relatórios | relatorios-semana | passou | válido | C1-R08 | .tribunal/cenarios/C1-R08/relatorios-semana.json |
+| T-340 | Relatórios | relatorios-texto-f5 | falhou | válido | C1-R08 | .tribunal/cenarios/C1-R08/relatorios-texto-f5.json |
+| T-341 | Relatórios | relatorios-texto-velho | invalido | refazer | C1-R08 | .tribunal/cenarios/C1-R08/relatorios-texto-velho.json |
 
 ## Teclado por tela (nota 0 a 5)
 
@@ -646,6 +709,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | C1-R05 | tribunal | Expedição (grade) + Painel da expedição + Modo TV | - | F-155, F-156, F-157, F-158, F-159, F-160, F-161, F-162, F-163, F-164, F-165, F-166, F-167, F-168, F-169, F-170, F-171, F-172, F-173, F-174, F-175, F-176, F-177, F-178, F-179, F-180, F-181, S-002, F-182 | 24/12/2026, 19:49 | [C1-R05](rodadas/C1-R05.md) |
 | C1-R06 | tribunal | Divergências + Controle de pedidos | - | F-183, F-184, F-185, F-186, F-187, F-188, F-189, F-190, F-191, F-192, F-193, F-194, F-195, F-196, F-197, F-198, F-199, F-200 | 24/12/2026, 20:50 | [C1-R06](rodadas/C1-R06.md) |
 | C1-R07 | tribunal | Contagem de paletes + Inventário + Rendimento carne | - | F-201, F-202, F-203, F-204, F-205, F-206, F-207, F-208, F-209, F-210, F-211, F-212, F-213, F-214, F-215, F-216, F-217, F-218, F-219, F-220, F-221, F-222, F-223, F-224, F-225, F-226, F-227, F-228, F-229, F-230, F-231 | 24/12/2026, 22:11 | [C1-R07](rodadas/C1-R07.md) |
+| C1-R08 | tribunal | Cadastros + Médias + Sistema de pontuação + Colaboradores + Relatórios | - |  | aberta | - |
 
 ## Plano do ciclo 1
 
@@ -656,7 +720,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 - ✅ R05: Expedição (grade) + Painel da expedição + Modo TV
 - ✅ R06: Divergências + Controle de pedidos
 - ✅ R07: Contagem de paletes + Inventário + Rendimento carne
-- ⬜ R08: Cadastros + Médias + Sistema de pontuação + Colaboradores + Relatórios
+- ⏳ R08: Cadastros + Médias + Sistema de pontuação + Colaboradores + Relatórios
 - ⬜ R09: Segurança e login + Histórico de dias + Backup + Novo dia
 - ⬜ R10: Turno inteiro de ponta a ponta só com teclado + re-teste do que foi corrigido ou contestado
 - ⬜ Red Team (segurança) · ⬜ Relatório final revisado

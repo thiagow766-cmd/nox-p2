@@ -1,0 +1,84 @@
+{
+ "nome": "Cadastros: desfazer o Apagar saindo do campo",
+ "objetivo": "Depois de Apagar o cursor cai num campo; medir o que é preciso para o Ctrl+Z trazer a linha de volta Ajuste (25/12, F-238): o cursor fica no Apagar, então o Ctrl+Z vale direto.",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "banco"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Apagar"
+    }
+   },
+   "max": 90
+  },
+  {
+   "js": "window._n=Object.values(M.banco).flat().length",
+   "nome": "contar"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' bc='+document.activeElement.dataset.bc"
+  },
+  {
+   "digitar": "X"
+  },
+  {
+   "mostrar": "JSON.stringify([document.activeElement.value, M.banco['151'][0].forn])"
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify([Object.values(M.banco).flat().length,_n])"
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify([Object.values(M.banco).flat().length,_n])"
+  },
+  {
+   "conferir": {
+    "js": "Object.values(M.banco).flat().length===_n"
+   },
+   "fotoDepois": "voltou"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "recarregar": true,
+   "conferir": {
+    "js": "!!M.banco['107']"
+   }
+  }
+ ]
+}

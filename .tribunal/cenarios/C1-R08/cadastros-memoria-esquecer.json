@@ -1,0 +1,71 @@
+{
+ "nome": "Cadastros: Memória de produtos, Esquecer e desfazer",
+ "objetivo": "Criar memória por preparo, Esquecer pelo teclado, ver o foco e Ctrl+Z",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "banco"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "js": "M.mem['640058']={prod:'CONTRA FILE',tipo:'peso',kg:'',kgcx:25,lay:5,alt:6,uncx:''}; M.mem['1222732']={prod:'IOG POLPA',tipo:'unidade',kg:'',kgcx:'',lay:10,alt:8,uncx:24}; mudou()",
+   "nome": "duas memórias"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Memória de produtos"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Esquecer"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "JSON.stringify([Object.keys(M.mem), document.activeElement.tagName+' '+document.activeElement.textContent])"
+  },
+  {
+   "conferir": {
+    "js": "Object.keys(M.mem).length===1"
+   }
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "Object.keys(M.mem).length===2"
+   },
+   "fotoDepois": "voltou"
+  }
+ ]
+}

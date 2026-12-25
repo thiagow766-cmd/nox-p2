@@ -1,0 +1,48 @@
+{
+ "nome": "colaboradores-diaadia",
+ "objetivo": "A soma dos pontos do dia a dia tem que bater com o total do período (11 turnos conferindo, sem meta antes de 15/12: 22 pallets + 2 de sequência = 24)",
+ "tela": "#painel",
+ "prep": {
+  "js": "(async()=>{Object.assign(expM().dias,{\"2026-12-01\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 10\", \"cTot\": \"CASSIO\"}}}, \"2026-12-02\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 10\", \"cTot\": \"CASSIO\"}}}, \"2026-12-03\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 10\", \"cTot\": \"CASSIO\"}}}, \"2026-12-04\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 10\", \"cTot\": \"CASSIO\"}}}, \"2026-12-05\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 10\", \"cTot\": \"CASSIO\"}}}, \"2026-12-07\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 10\", \"cTot\": \"CASSIO\"}}}, \"2026-12-08\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 10\", \"cTot\": \"CASSIO\"}}}, \"2026-12-09\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 10\", \"cTot\": \"CASSIO\"}}}, \"2026-12-10\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 10\", \"cTot\": \"CASSIO\"}}}, \"2026-12-11\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 10\", \"cTot\": \"CASSIO\"}}}, \"2026-12-12\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 10\", \"cTot\": \"CASSIO\"}}}});M.contagem={\"2026-12-01\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-02\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-03\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-04\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-05\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-07\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-08\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-09\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-10\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-11\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-12\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}};await salvar();desenhar();})()",
+  "nome": "11 turnos seguidos CASSIO conferindo 2 pallets (dados de partida)"
+ },
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "colaboradores"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#colaboradores'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.matches('[data-colp=\"CASSIO\"]')"
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-colaboradores .card')][1].innerText",
+   "fotoDepois": "cassio"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const t=document.querySelectorAll('#v-colaboradores table')[1];const s=[...t.tBodies[0].rows].reduce((a,r)=>a+Number(r.cells[r.cells.length-1].textContent.replace(',','.')),0);const tot=Number([...document.querySelectorAll('#v-colaboradores table')[0].tBodies[0].rows].find(r=>r.cells[0].textContent==='CASSIO').cells[10].textContent.replace(',','.'));return s===tot})()"
+   }
+  }
+ ]
+}

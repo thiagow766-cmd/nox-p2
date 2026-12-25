@@ -1,0 +1,76 @@
+{
+ "nome": "medias-pesa-depois-novodia",
+ "objetivo": "Lote pesado depois do Atualizar média entra nas médias no Novo dia",
+ "tela": "#medias",
+ "prep": "amostra",
+ "passos": [
+  {
+   "js": "const L=linhasPeso().flatMap(g=>g.linhas).filter(x=>!x.sem&&x.I>0); window._L=L; S.peso[L[0].k]={H:Math.round(L[0].I*25.4*10)/10}; mudou(); desenhar()",
+   "nome": "pesar 1 lote"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Atualizar média"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "js": "S.peso[_L[1].k]={H:Math.round(_L[1].I*25.4*10)/10}; mudou()",
+   "nome": "pesar outro lote depois"
+  },
+  {
+   "ir": "#triagem"
+  },
+  {
+   "focar": "#novodia"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "novo dia"
+    }
+   }
+  },
+  {
+   "mostrar": "$('mbox').textContent.includes('Médias de caixa:')+' '+document.activeElement.textContent"
+  },
+  {
+   "js": "window._h=M.hm.length; window._c=_L[1].cod||_L[1].i&&_L[1].i.cod",
+   "nome": "guardar histórico"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "js": "/^Novo dia( mesmo assim)?$/.test(document.activeElement.textContent)"
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "mostrar": "JSON.stringify([_h,M.hm.length,M.hm.map(r=>[r[1],r[4]]),Object.keys(M.medias)])"
+  },
+  {
+   "conferir": {
+    "js": "M.hm.length>_h"
+   }
+  }
+ ]
+}

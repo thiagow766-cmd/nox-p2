@@ -1,0 +1,137 @@
+{
+ "nome": "Cadastros: Paletização, erro de digitação e Ctrl+Z",
+ "objetivo": "Numa amarração preenchida, letra/decimal/negativo não podem apagar ou gravar lixo; valor certo grava e sobrevive ao F5",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "banco"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Paletização"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "document.activeElement.textContent.slice(0,30)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-pf=\"lay\"]"
+    }
+   },
+   "max": 90
+  },
+  {
+   "js": "window._c=document.activeElement.dataset.pc; window._v=M.pal[_c].lay",
+   "nome": "referência"
+  },
+  {
+   "mostrar": "JSON.stringify(M.pal[_c])"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "M.pal[_c].lay===8"
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "8cx"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify(M.pal[_c].lay)"
+  },
+  {
+   "conferir": {
+    "js": "M.pal[_c].lay===8"
+   },
+   "fotoDepois": "letra"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "-6,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify(M.pal[_c])"
+  },
+  {
+   "conferir": {
+    "js": "!(M.pal[_c].lay<0)"
+   },
+   "fotoDepois": "negativo"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "9"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 1000
+  },
+  {
+   "recarregar": true,
+   "conferir": {
+    "js": "M.pal[Object.keys(M.pal).find(k=>M.pal[k].lay===9)]!==undefined"
+   }
+  }
+ ]
+}

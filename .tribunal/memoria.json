@@ -1,10 +1,10 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T01:11:04.246Z",
+ "atualizado": "2026-12-25T01:36:51.335Z",
  "app": {
   "nome": "NOX P2",
-  "versao": "v0.29.14",
+  "versao": "v0.29.15",
   "rodaEm": "Navegador (Chrome no PC do trabalho), PWA estático no GitHub Pages; dados no IndexedDB do navegador; nuvem no Firebase e cópia no Google Drive",
   "endereco": "https://thiagow766-cmd.github.io/nox-p2",
   "repo": "thiagow766-cmd/nox-p2 (público)"
@@ -484,6 +484,23 @@
     "F-231"
    ],
    "arquivo": "rodadas/C1-R07.md"
+  },
+  {
+   "id": "C1-R08",
+   "ciclo": 1,
+   "n": 8,
+   "tipo": "tribunal",
+   "foco": "Cadastros + Médias + Sistema de pontuação + Colaboradores + Relatórios",
+   "telas": [
+    "cadastros",
+    "medias",
+    "pontuacao",
+    "colaboradores",
+    "relatorios"
+   ],
+   "inicio": "2026-12-25T01:11:06.643Z",
+   "fim": null,
+   "appVersao": "v0.29.15"
   }
  ],
  "achados": [
@@ -10764,11 +10781,11 @@
    "tela": "contagem",
    "titulo": "Contagem: Tab depois de digitar deixa o cursor no mesmo campo, e o que se digita em seguida substitui o número de paletes ou o nome do caminhão",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "diabo",
    "rodada": "C1-R07",
    "criado": "2026-12-25T00:18:30.539Z",
-   "atualizado": "2026-12-25T00:36:56.976Z",
+   "atualizado": "2026-12-25T01:29:02.882Z",
    "historico": [
     {
      "quando": "2026-12-25T00:18:30.539Z",
@@ -10799,6 +10816,14 @@
      "por": "claude",
      "rodada": "C1-R07",
      "nota": "ui.js: campo recebe o cursor nele mesmo; cenário juiz-shift-tab passa; Juiz re-verifica na R10"
+    },
+    {
+     "quando": "2026-12-25T01:29:02.882Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R08",
+     "nota": "v0.29.15: juiz-shift-tab, diabo-viagem-tab, grade-tab, frig-tab, todos-tab-sai passam; regressao contagem 25 testes, 0 piorou"
     }
    ],
    "detalhe": "Na tabela Lojas e nos campos das viagens (data-g): digitar e apertar Tab grava, mas o redesenho devolve o foco ao campo antigo, com o texto marcado. O próximo texto substitui. Caminhão ABC1234, Tab, '1 7': o caminhão vira '1 7' e Lojas fica vazio. Já acontecia no HEAD (v0.29.14), não veio deste conserto.",
@@ -10938,6 +10963,770 @@
    "obtido": "Janela 'Trocar a peça?' na tela recém-aberta",
    "evidencia": "cenário .tribunal/cenarios/C1-R07/diabo-rend-intacto.json; rendimento.js:100",
    "sugestao": "comparar com rendNovo(A.tipo) (ignorando data e tabela)"
+  },
+  {
+   "id": "F-232",
+   "tipo": "falha",
+   "tela": "cadastros",
+   "titulo": "Cadastros: Adicionar tara de um código e fornecedor que já existem troca a linha sem perguntar e apaga tara, peças e embalagem que ficarem vazias ou com letra",
+   "severidade": "critica",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R08",
+   "criado": "2026-12-25T01:16:43.225Z",
+   "atualizado": "2026-12-25T01:29:02.940Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:16:43.225Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T01:29:02.940Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R08",
+     "nota": "reproduzido: cadastros-repetido passo 19. core.js:122-134 (bancar troca l[k]; so preserva lay/alt/kgcx), cadastros.js:76-77 (Salvar sem checar)"
+    }
+   ],
+   "detalhe": "Janela Adicionar tara: 107, Rabo, sulbeef, tara \"8o\", peças e embalagem em branco, Salvar. A linha 107 SulBeef (0,8 / 15 / 16) fica toda vazia, com a data de hoje.",
+   "esperado": "Avisar que já existe (mostrar antigo e novo) antes de trocar; não trocar valor por vazio; recusar letra.",
+   "obtido": "cx, pcs e te = \"\" sem janela nem aviso.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R08/cadastros-repetido.json passo 19 (rastro: .tribunal/evidencias/20261225-011448-cadastros-adicionar-tara-de-codigo-fornecedor-que-/rastro.md)",
+   "sugestao": ""
+  },
+  {
+   "id": "F-233",
+   "tipo": "falha",
+   "tela": "cadastros",
+   "titulo": "Cadastros: letra ou ponto de milhar num número do Banco de tara ou da Paletização apaga o valor gravado sem aviso",
+   "severidade": "critica",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R08",
+   "criado": "2026-12-25T01:16:43.296Z",
+   "atualizado": "2026-12-25T01:29:02.998Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:16:43.296Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T01:29:02.998Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R08",
+     "nota": "reproduzido: cadastros-paletizacao passo 21 e cadastros-erro-edicao passos 12 e 26 (rastro; a conferencia 13 e frouxa). cadastros.js:95-96 + numV core.js:14. Contorno: Ctrl+Z fora do campo, na mesma sessao"
+    }
+   ],
+   "detalhe": "Banco de tara, 107 Tara cx 0,8: digitar \"0,8o\" e Tab grava vazio; \"1.068,5\" também (passo 26). Paletização: \"8cx\" no Cx/camada 8 grava vazio (cadastros-paletizacao passos 20-21). Diferente do F-008, que é o bloco do Painel.",
+   "esperado": "Recusar, avisar e manter o valor anterior (como a Pesagem faz).",
+   "obtido": "Campo vazio, data de hoje, nenhum aviso.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R08/cadastros-erro-edicao.json passo 12-13 (rastro: .tribunal/evidencias/20261225-011344-cadastros-erro-de-digitacao-no-banco-de-tara/rastro.md)",
+   "sugestao": "Validar no change de data-bf e data-pf (cadastros.js:95-96) como no data-amb (linha 25)."
+  },
+  {
+   "id": "F-234",
+   "tipo": "falha",
+   "tela": "cadastros",
+   "titulo": "Cadastros: número negativo ou absurdo (tara -0,8 ou 800 kg, amarração -6,5) é gravado sem aviso",
+   "severidade": "alta",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R08",
+   "criado": "2026-12-25T01:16:43.372Z",
+   "atualizado": "2026-12-25T01:29:03.055Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:16:43.372Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T01:29:03.055Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R08",
+     "nota": "reproduzido: cadastros-paletizacao passo 28, cadastros-erro-edicao passos 20 e 33. cadastros.js:95-96 sem faixa"
+    }
+   ],
+   "detalhe": "Banco de tara: \"-0,8\" e \"800\" na Tara cx gravam -0.8 e 800. Paletização: \"-6,5\" no Cx/camada grava -6.5 (cadastros-paletizacao passos 27-28).",
+   "esperado": "Só número maior que zero (como o bloco Amarração do Painel); avisar tara fora do razoável.",
+   "obtido": "Gravado como digitado.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R08/cadastros-erro-edicao.json passo 19-20 e 32-33 (rastro: .tribunal/evidencias/20261225-011344-cadastros-erro-de-digitacao-no-banco-de-tara/rastro.md)",
+   "sugestao": ""
+  },
+  {
+   "id": "F-235",
+   "tipo": "falha",
+   "tela": "cadastros",
+   "titulo": "Cadastros: importar a planilha substitui o banco de tara inteiro na hora, sem perguntar — uma aba só com cabeçalho deixa o banco com 0 produtos",
+   "severidade": "critica",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R08",
+   "criado": "2026-12-25T01:16:43.448Z",
+   "atualizado": "2026-12-25T01:29:03.112Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:16:43.448Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T01:29:03.112Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R08",
+     "nota": "reproduzido: cadastros-importar-vazia 50->0 e 0 apos F5; importar-planilha 50->2, Ctrl+Z volta 50. cadastros.js:105-117 sem janela nem copiaAntes; outras abas so pelo codigo"
+    }
+   ],
+   "detalhe": "Backup e importação, Enter em Escolher a planilha, escolher .xlsx. Com 2 linhas: 50 produtos viram 2; só cabeçalho: viram 0 e continua 0 depois do F5. Ctrl+Z desfaz só na mesma sessão. Pelo código (cadastros.js:105-116) Paletização, Memória e Médias também são trocadas e não há copiaAntes; essas três não testei.",
+   "esperado": "Janela com quantos produtos saem e entram, começando no Cancelar, com cópia antes (como Restaurar backup e Zerar).",
+   "obtido": "Aviso \"Importado: 0 produtos no banco de tara.\" sem janela.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R08/cadastros-importar-vazia.json passo 9-15 (rastro: .tribunal/evidencias/20261225-011511-cadastros-importar-planilha-com-a-aba-banco-de-tar/rastro.md)",
+   "sugestao": ""
+  },
+  {
+   "id": "F-236",
+   "tipo": "falha",
+   "tela": "cadastros",
+   "titulo": "Cadastros: a busca come o espaço enquanto se digita (\"contra file\" vira \"contrafile\") e a tabela fica vazia",
+   "severidade": "alta",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R08",
+   "criado": "2026-12-25T01:16:43.518Z",
+   "atualizado": "2026-12-25T01:29:03.172Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:16:43.518Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T01:29:03.172Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R08",
+     "nota": "reproduzido: cadastros-busca. cadastros.js:103 (trim+toLowerCase a cada tecla e redesenho)"
+    }
+   ],
+   "detalhe": "Mesmo erro do F-030 (Triagem) e F-191 (Controle de pedidos), em outra tela e outro código: cadastros.js:103 (trim a cada tecla e redesenho).",
+   "esperado": "Manter o que foi digitado e achar o produto.",
+   "obtido": "Campo \"contrafile\", 0 linhas, havendo Contra Filé no banco.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R08/cadastros-busca.json passo 5-8 (rastro: .tribunal/evidencias/20261225-011300-cadastros-busca-com-duas-palavras/rastro.md)",
+   "sugestao": ""
+  },
+  {
+   "id": "F-237",
+   "tipo": "falha",
+   "tela": "cadastros",
+   "titulo": "Cadastros: a busca não acha sem acento (\"figado\" não mostra Fígado)",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R08",
+   "criado": "2026-12-25T01:16:43.586Z",
+   "atualizado": "2026-12-25T01:29:03.231Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:16:43.586Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T01:29:03.231Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R08",
+     "nota": "reproduzido: cadastros-busca-acento. cadastros.js:31"
+    }
+   ],
+   "detalhe": "Mesmo tipo do F-031 (Triagem), em outra tela: filtroCad, cadastros.js:31.",
+   "esperado": "Ignorar acento, como o Ctrl+K.",
+   "obtido": "0 linhas para \"figado\" com 2 produtos Fígado no banco.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R08/cadastros-busca-acento.json passo 6-7 (rastro: .tribunal/evidencias/20261225-011611-cadastros-busca-sem-acento/rastro.md)",
+   "sugestao": ""
+  },
+  {
+   "id": "F-238",
+   "tipo": "teclado",
+   "tela": "cadastros",
+   "titulo": "Cadastros: depois de Apagar uma tara o cursor cai no campo Fornecedor da linha de baixo e o Ctrl+Z não desfaz",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C1-R08",
+   "criado": "2026-12-25T01:16:43.657Z",
+   "atualizado": "2026-12-25T01:32:41.488Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:16:43.657Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T01:29:03.288Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R08",
+     "nota": "reproduzido: cadastros-apagar-desfazer passo 14. Ressalva: o XFriboi ficou so no campo (M nao mudou, o Ctrl+Z do campo desfez); que gravaria ao sair e pelo codigo (cadastros.js:95). Contorno: Shift+Tab e Ctrl+Z"
+    },
+    {
+     "quando": "2026-12-25T01:32:41.488Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R08",
+     "nota": "v0.29.16; aguarda Juiz"
+    }
+   ],
+   "detalhe": "Apagar não pede confirmação; o cursor vai para um campo de texto, onde o Ctrl+Z é o do campo: nada volta e não há aviso. O que se digitar ali renomeia o fornecedor seguinte (virou XFriboi, cadastros-apagar-desfazer-fora-campo passo 10). Contorno: Shift+Tab 2 vezes e Ctrl+Z.",
+   "esperado": "Cursor num botão (ou aviso com Desfazer) e Ctrl+Z trazendo a linha.",
+   "obtido": "57 linhas antes e depois do Ctrl+Z.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R08/cadastros-apagar-desfazer.json passo 7-14 (rastro: .tribunal/evidencias/20261225-011311-cadastros-apagar-linha-e-ctrl-z/rastro.md)",
+   "sugestao": ""
+  },
+  {
+   "id": "F-239",
+   "tipo": "teclado",
+   "tela": "cadastros",
+   "titulo": "Cadastros: a janela Adicionar tara abre com o cursor em Salvar, não no código — o que se digita se perde e são 6 Shift+Tab para começar",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C1-R08",
+   "criado": "2026-12-25T01:16:43.728Z",
+   "atualizado": "2026-12-25T01:32:41.551Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:16:43.728Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T01:29:03.350Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R08",
+     "nota": "reproduzido: cadastros-adicionar-enter passo 8 e cadastros-adicionar passo 20. cadastros.js:76-77 sem foco inicial (ui.js:192)"
+    },
+    {
+     "quando": "2026-12-25T01:32:41.551Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R08",
+     "nota": "v0.29.16; aguarda Juiz"
+    }
+   ],
+   "detalhe": "Digitar o código logo ao abrir não entra em campo nenhum. Enter no último campo não salva.",
+   "esperado": "Abrir no Cód. interno e Enter salvar.",
+   "obtido": "Foco no botão Salvar; #nC vazio.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R08/cadastros-adicionar-enter.json passo 7-8 (rastro: .tribunal/evidencias/20261225-011404-cadastros-janela-adicionar-tara-digitar-direto-e-e/rastro.md)",
+   "sugestao": ""
+  },
+  {
+   "id": "F-240",
+   "tipo": "teclado",
+   "tela": "medias",
+   "titulo": "Médias: já atualizadas hoje, a janela abre no botão que atualiza de novo — Enter Enter conta o mesmo dia duas vezes",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C1-R08",
+   "criado": "2026-12-25T01:16:43.799Z",
+   "atualizado": "2026-12-25T01:32:41.612Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:16:43.799Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T01:29:03.410Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R08",
+     "mudou": {
+      "tipo": [
+       "falha",
+       "teclado"
+      ]
+     },
+     "nota": "reproduzido: medias-duas-vezes (historico 3->6). cadastros.js:157-160 janela sem focoEm; tipo teclado: a causa e o cursor inicial. Ha aviso na janela"
+    },
+    {
+     "quando": "2026-12-25T01:32:41.612Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R08",
+     "nota": "v0.29.16; aguarda Juiz"
+    }
+   ],
+   "detalhe": "A janela avisa que já contou, mas o cursor está em Atualizar (média normal). Histórico fica com linhas repetidas.",
+   "esperado": "Com o aviso de dia já contado, abrir no Cancelar (decisão v0.29.x sobre janelas que trocam cadastros; F-055).",
+   "obtido": "Histórico passou de 3 para 6 linhas.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R08/medias-duas-vezes.json passo 11-16 (rastro: .tribunal/evidencias/20261225-011551-medias-enter-enter-de-novo-no-mesmo-dia/rastro.md)",
+   "sugestao": ""
+  },
+  {
+   "id": "F-241",
+   "tipo": "falha",
+   "tela": "medias",
+   "titulo": "Médias: Ctrl+Z depois de atualizar volta as médias mas deixa o Histórico de médias com as linhas desfeitas",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R08",
+   "criado": "2026-12-25T01:16:43.889Z",
+   "atualizado": "2026-12-25T01:35:17.789Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:16:43.889Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T01:29:03.468Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R08",
+     "nota": "reproduzido: medias-ctrlz. core.js:159 (UNDO_FORA.hm)"
+    },
+    {
+     "quando": "2026-12-25T01:35:17.789Z",
+     "status": "aberto",
+     "por": "diabo",
+     "nota": "Diabo: confirmado o segundo efeito: depois do Ctrl+Z, S.mediasEm some, a janela volta a abrir em Atualizar sem aviso (correto para as médias) e Enter Enter repete as 3 linhas no Histórico. cenário .tribunal/cenarios/C1-R08/diabo-medias-ctrlz-reaplica.json passo 10-17. Não fura o F-240."
+    }
+   ],
+   "detalhe": "hm está em UNDO_FORA (core.js:159). A tela mostra histórico de uma atualização que não vale; atualizar de novo duplica.",
+   "esperado": "Voltar médias e histórico juntos.",
+   "obtido": "M.medias 0 produtos, M.hm 3 linhas.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R08/medias-ctrlz.json passo 11-15 (rastro: .tribunal/evidencias/20261225-011556-medias-ctrl-z-depois-de-atualizar/rastro.md)",
+   "sugestao": ""
+  },
+  {
+   "id": "F-242",
+   "tipo": "melhoria",
+   "tela": "medias",
+   "titulo": "Médias: não dá para corrigir nem apagar uma média errada — depois que o Ctrl+Z não alcança, a caixa cheia errada continua valendo no alerta da Pesagem",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R08",
+   "criado": "2026-12-25T01:16:43.956Z",
+   "atualizado": "2026-12-25T01:29:03.530Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:16:43.956Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T01:29:03.530Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R08",
+     "nota": "confirmado no codigo: M.medias so e gravado em core.js:494 e cadastros.js:112; tabela cadastros.js:127 so leitura"
+    }
+   ],
+   "detalhe": "A tabela Médias guardadas é só leitura (cadastros.js:127); os únicos que gravam M.medias são a atualização pela pesagem e a importação da planilha.",
+   "esperado": "Um jeito de editar ou esquecer a média de um produto+fornecedor.",
+   "obtido": "Só botão Atualizar e o seletor do gráfico.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R08/medias-atualizar.json passo 9-16 (rastro: .tribunal/evidencias/20261225-011546-medias-atualizar-a-partir-da-pesagem-f5-e-grafico/rastro.md)",
+   "sugestao": ""
+  },
+  {
+   "id": "F-243",
+   "tipo": "falha",
+   "tela": "pontuacao",
+   "titulo": "Sistema de pontuação: a mudança de regra não entra no Ctrl+Z; um Ctrl+Z depois de pesar um lote volta a regra junto e apaga o registro da mudança, sem avisar",
+   "severidade": "alta",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R08",
+   "criado": "2026-12-25T01:16:56.897Z",
+   "atualizado": "2026-12-25T01:29:03.592Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:16:56.897Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T01:29:03.592Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R08",
+     "nota": "reproduzido: pontuacao-ctrlz e ctrlz-real passo 22. colab.js:78 e 83 chamam salvar() em vez de mudou()"
+    }
+   ],
+   "detalhe": "ptsMudar e a chave 'Regras por função' chamam salvar() e não mudou() (colab.js:76-85). Mudei Conf. total para 0,5, pesei 312,5 e apertei Ctrl+Z uma vez: o peso sumiu, a regra voltou a 1 e a tabela Mudanças ficou vazia. Sozinho (sem outra mudança), Ctrl+Z diz 'Nada para desfazer' (cenário pontuacao-ctrlz passo 11). Diferente de F-183/F-201/F-214: aqui o que se perde é a regra dos pontos e a trilha de auditoria.",
+   "esperado": "Ctrl+Z volta só a última mudança; a regra entra como um passo próprio e o histórico não se apaga",
+   "obtido": "palCTot=1, histórico=0, peso vazio",
+   "evidencia": "cenário .tribunal/cenarios/C1-R08/pontuacao-ctrlz-real.json passo 21 (rastro: .tribunal/evidencias/20261225-011630-pontuacao-ctrlz-real/rastro.md)"
+  },
+  {
+   "id": "F-244",
+   "tipo": "falha",
+   "tela": "pontuacao",
+   "titulo": "Sistema de pontuação: nas Mudanças, unidades e saída aparecem com o mesmo nome ('Divergência aceita (erro do CD)'), não dá para saber qual foi mudada",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R08",
+   "criado": "2026-12-25T01:16:56.960Z",
+   "atualizado": "2026-12-25T01:29:03.649Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:16:56.960Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T01:29:03.649Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R08",
+     "nota": "reproduzido: pontuacao-historico. colab.js:83 grava so r[1]; rotulos iguais em colab.js:13 e 20"
+    }
+   ],
+   "detalhe": "O histórico grava só r[1] (colab.js:83); aceitaUni e aceitaTot têm o mesmo rótulo (colab.js:13 e 20), e a coluna não diz a função.",
+   "esperado": "O registro diz a função (ex.: 'Conferente de unidades: Divergência aceita')",
+   "obtido": "'Divergência aceita (erro do CD): 3->4 | Divergência aceita (erro do CD): 3->2'",
+   "evidencia": "cenário .tribunal/cenarios/C1-R08/pontuacao-historico.json passo 12 (rastro: .tribunal/evidencias/20261225-011403-pontuacao-historico/rastro.md)"
+  },
+  {
+   "id": "F-245",
+   "tipo": "falha",
+   "tela": "pontuacao",
+   "titulo": "Sistema de pontuação: quem tinha mudado o 'pallet' antigo não consegue voltar ao padrão; digitar 1 ou 'Voltar tudo ao padrão' continua em 2",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R08",
+   "criado": "2026-12-25T01:16:57.023Z",
+   "atualizado": "2026-12-25T01:29:03.708Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:16:57.023Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T01:29:03.708Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R08",
+     "nota": "reproduzido: pontuacao-padrao-antigo. colab.js:82 apaga a chave e colab.js:44 volta a herdar pal/aceita"
+    }
+   ],
+   "detalhe": "Com M.pontosCfg.pal=2 (chave anterior a 16/12), ptsMudar apaga a chave nova quando o valor é o padrão (colab.js:82) e ptsAplicar volta a herdar o 2 (colab.js:44). O app ainda avisa 'Pontuação atualizada'. Só afeta quem guardou a chave antiga 'pal' ou 'aceita'; não verifiquei se o PC do turno tem isso.",
+   "esperado": "Pallet separado = 1",
+   "obtido": "palSep=2, palCTot=2, pontosCfg={pal:2}",
+   "evidencia": "cenário .tribunal/cenarios/C1-R08/pontuacao-padrao-antigo.json passos 9 e 15 (rastro: .tribunal/evidencias/20261225-011413-pontuacao-padrao-antigo/rastro.md)"
+  },
+  {
+   "id": "F-246",
+   "tipo": "falha",
+   "tela": "pontuacao",
+   "titulo": "Sistema de pontuação: aceita 100 pontos por pallet (1,00 sem a vírgula) sem avisar e recalcula todos os dias anteriores",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R08",
+   "criado": "2026-12-25T01:16:57.086Z",
+   "atualizado": "2026-12-25T01:29:03.770Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:16:57.086Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T01:29:03.770Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R08",
+     "nota": "reproduzido: pontuacao-erros ({palSep:100}). colab.js:86 sem faixa"
+    }
+   ],
+   "detalhe": "Só recusa letra, vazio e negativo (colab.js:86). O aviso é o mesmo 'Pontuação atualizada'.",
+   "esperado": "Avisar ou pedir confirmação para valor muito fora do padrão",
+   "obtido": "{palSep:100} gravado",
+   "evidencia": "cenário .tribunal/cenarios/C1-R08/pontuacao-erros.json último mostrar e conferência (rastro: .tribunal/evidencias/20261225-011541-pontuacao-erros/rastro.md)"
+  },
+  {
+   "id": "F-247",
+   "tipo": "falha",
+   "tela": "colaboradores",
+   "titulo": "Colaboradores: o PDF baixa vazio, sem aviso, quando a pessoa aberta não trabalhou no período escolhido",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R08",
+   "criado": "2026-12-25T01:16:57.150Z",
+   "atualizado": "2026-12-25T01:29:03.830Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:16:57.150Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T01:29:03.830Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R08",
+     "nota": "reproduzido: colaboradores-periodo passo 14. colPessoa nao zera (colab.js:141) e colPdf filtra sem avisar (colab.js:130-137)"
+    }
+   ],
+   "detalhe": "Abri WELLINGTON no mês, troquei para Dia (22/12): o cartão da pessoa some, mas colPessoa continua; o PDF sai com nome dele no arquivo e 0 linhas (colab.js:132-137), e não mostra os outros.",
+   "esperado": "Fechar a seleção ou avisar que a pessoa não tem lançamento no período",
+   "obtido": "'Arquivo salvo: COLABORADORES_WELLINGTON_2026_12_22.pdf' com 0 linhas",
+   "evidencia": "cenário .tribunal/cenarios/C1-R08/colaboradores-periodo.json passos 12 a 14 (rastro: .tribunal/evidencias/20261225-011603-colaboradores-periodo/rastro.md)"
+  },
+  {
+   "id": "F-248",
+   "tipo": "falha",
+   "tela": "colaboradores",
+   "titulo": "Colaboradores: a soma do dia a dia não bate com os pontos do período; o bônus de sequência não aparece em nenhum dia",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R08",
+   "criado": "2026-12-25T01:16:57.213Z",
+   "atualizado": "2026-12-25T01:29:03.885Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:16:57.213Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T01:29:03.885Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R08",
+     "nota": "reproduzido: colaboradores-diaadia. colab.js:118-119 conta um dia por vez; sequencia so no periodo (pontos.js:118-119)"
+    }
+   ],
+   "detalhe": "11 turnos conferindo 2 pallets: total 24, dias somam 22. colDiaADia calcula um dia por vez (colab.js:119) e a sequência de 10 turnos só existe no período inteiro (pontos.js:119). O PDF usa a mesma conta.",
+   "esperado": "Dia a dia somando o total (ou linha 'bônus do período')",
+   "obtido": "CASSIO 24 pontos no total e 22 na soma dos dias",
+   "evidencia": "cenário .tribunal/cenarios/C1-R08/colaboradores-diaadia.json passos 6 e 7 (rastro: .tribunal/evidencias/20261225-011424-colaboradores-diaadia/rastro.md)"
+  },
+  {
+   "id": "F-249",
+   "tipo": "falha",
+   "tela": "relatorios",
+   "titulo": "Relatórios: 'Voltar ao texto automático' apaga o texto escrito à mão sem perguntar, e não há como desfazer",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R08",
+   "criado": "2026-12-25T01:16:57.277Z",
+   "atualizado": "2026-12-25T01:29:03.943Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:16:57.277Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T01:29:03.943Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R08",
+     "nota": "reproduzido: relatorios-texto-f5 passo 20. relatorios.js:256 apaga sem janela e usa salvar() sem mudou(). Pelo codigo (nao testei): a edicao tambem usa so salvar() (relatorios.js:270), entao um Ctrl+Z de outra coisa pode voltar o texto"
+    }
+   ],
+   "detalhe": "Um Enter no botão apaga M.relTxt (relatorios.js:256); Ctrl+Z responde 'Nada para desfazer'.",
+   "esperado": "Confirmar antes (janela com cursor no Cancelar) ou permitir desfazer",
+   "obtido": "Texto perdido",
+   "evidencia": "cenário .tribunal/cenarios/C1-R08/relatorios-texto-f5.json passos 14 a 20 (rastro: .tribunal/evidencias/20261225-011452-relatorios-texto-f5/rastro.md)"
+  },
+  {
+   "id": "F-250",
+   "tipo": "melhoria",
+   "tela": "relatorios",
+   "titulo": "Relatórios: texto editado à mão não acompanha correção na Expedição; o PDF sai com 40 itens no texto e 100 nos quadros",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R08",
+   "criado": "2026-12-25T01:16:57.341Z",
+   "atualizado": "2026-12-25T01:29:04.004Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:16:57.341Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T01:29:04.004Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R08",
+     "mudou": {
+      "tipo": [
+       "falha",
+       "melhoria"
+      ]
+     },
+     "nota": "confirmado no codigo: relatorios.js:155 (folhaRel) e a tela usam o texto editado. Manter o texto e proposital (etiqueta 'editado'); falta aviso de numeros mudados. O cenario sera refeito"
+    }
+   ],
+   "detalhe": "Editei o texto, o lançamento do dia foi corrigido (20 para 80). O texto continua 'Itens expedidos: 40', vai para Copiar e para o começo do PDF (relatorios.js:155), com os quadros em 100. A única marca é a etiqueta 'editado'. A correção foi feita por preparo (js) no cenário.",
+   "esperado": "Avisar que os números mudaram desde a edição",
+   "obtido": "Texto 40, quadros 100",
+   "evidencia": "cenário .tribunal/cenarios/C1-R08/relatorios-texto-velho.json passo 10 (rastro: .tribunal/evidencias/20261225-011502-relatorios-texto-velho/rastro.md)"
+  },
+  {
+   "id": "F-251",
+   "tipo": "layout",
+   "tela": "relatorios",
+   "titulo": "Relatórios: quando o período anterior não tem peso, o texto para a gerência sai com parênteses vazios: 'Peso: 1,22 t ()'",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R08",
+   "criado": "2026-12-25T01:16:57.404Z",
+   "atualizado": "2026-12-25T01:29:04.064Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:16:57.404Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T01:29:04.064Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R08",
+     "nota": "reproduzido: relatorios-semana passo 7 mostra '1,22 t ()'. relatorios.js:109"
+    }
+   ],
+   "detalhe": "relatorios.js:109 escreve os parênteses mesmo com setaTxt vazio.",
+   "esperado": "Omitir os parênteses",
+   "obtido": "'• Peso: 1,22 t ()'",
+   "evidencia": "cenário .tribunal/cenarios/C1-R08/relatorios-semana.json passo 7 (rastro: .tribunal/evidencias/20261225-011449-relatorios-semana/rastro.md)"
+  },
+  {
+   "id": "F-252",
+   "tipo": "teclado",
+   "tela": "cadastros",
+   "titulo": "Cadastros: depois do conserto do F-238, Enter repetido ou seguro no Apagar apaga uma tara atrás da outra, de produtos diferentes (30 Enter = 30 linhas)",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "diabo",
+   "rodada": "C1-R08",
+   "criado": "2026-12-25T01:35:17.652Z",
+   "atualizado": "2026-12-25T01:36:51.335Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:35:17.652Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T01:35:20.270Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "Correção de digitação no detalhe: onde se lê '60 0ms' leia-se '600 ms' (core.js:154)."
+    },
+    {
+     "quando": "2026-12-25T01:36:51.335Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R08",
+     "nota": "v0.29.16: cursor na linha; cenários diabo passam; Juiz verifica na R10"
+    }
+   ],
+   "ref": [
+    "F-238",
+    "T-304"
+   ],
+   "detalhe": "Regressão da v0.29.16: antes o cursor caía num campo e o 2º Enter não apagava nada; agora fica no Apagar da linha seguinte. 30 Enter a 33 ms: 58 -> 28 linhas, sem janela, um aviso 'Apagado.' no singular. Rápidos, um Ctrl+Z volta tudo (60 0ms do core.js:154 juntam num passo); com pausa, um Ctrl+Z volta só uma; depois do F5 não há o que desfazer (56 ficou 56). Após o Ctrl+Z o cursor fica no Apagar da linha seguinte à restaurada: outro Enter apaga essa outra. Na aba Memória o Esquecer já fazia o mesmo (2 memórias -> 0 com Enter repetido; o cursor termina na Busca). Alta e não média: perde cadastro de tara e fica permanente no F5; o aviso existe, por isso não é crítica. Simulado com toques separados, não com a tecla presa de verdade.",
+   "esperado": "Enter repetido não apaga mais de uma linha sem a pessoa ler (mesmo motivo do F-055).",
+   "obtido": "30 linhas apagadas.",
+   "evidencia": "cenários .tribunal/cenarios/C1-R08/diabo-apagar-enter-repetido.json passo 7-11, diabo-apagar-devagar-f5.json, diabo-esquecer-enter-repetido.json passo 9-12; cadastros.js:78-80",
+   "sugestao": "Só no conserto do F-238: deixar o cursor na linha seguinte (tr com tabindex -1), não no botão Apagar; o Ctrl+Z continua funcionando e o 2º Enter não faz nada."
+  },
+  {
+   "id": "F-253",
+   "tipo": "falha",
+   "tela": "medias",
+   "titulo": "Médias: lote pesado depois de clicar em Atualizar média nunca entra na média — o Novo dia pula o dia inteiro sem avisar",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "diabo",
+   "rodada": "C1-R08",
+   "criado": "2026-12-25T01:35:17.720Z",
+   "atualizado": "2026-12-25T01:35:17.720Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:35:17.720Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "T-318"
+   ],
+   "detalhe": "Atualizou com 1 lote, pesou outro (29433), fez Novo dia: a janela não fala de médias, hm continua com 1 linha e M.medias só tem 640058. O único jeito de incluir é Atualizar de novo, que recontaria o lote já contado. O T-318 passou com um só momento de pesagem e não cobre isto. Média e não alta: a média fica sem um dia de dado, não recebe número errado.",
+   "esperado": "Os lotes pesados depois entram (no Novo dia), ou a tela avisa que ficaram de fora.",
+   "obtido": "Lote 29433 fora das médias, sem aviso.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R08/diabo-medias-pesa-depois-novodia.json passo 9-15; triagem.js:275 (L=[] se S.mediasEm); core.js:513",
+   "sugestao": ""
   }
  ],
  "decisoes": [
@@ -21742,6 +22531,1020 @@
     "obs": "foco continua no grupo Pesos"
    },
    "atualizado": "2026-12-25T00:32:54.307Z"
+  },
+  {
+   "id": "T-302",
+   "nome": "Cadastros: adicionar tara só com teclado",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C1-R08/cadastros-adicionar.json",
+   "criado": "2026-12-25T01:29:04.146Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:04.146Z",
+     "rodada": "C1-R08",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "só teclado, confere M e F5"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "só teclado, confere M e F5"
+   },
+   "atualizado": "2026-12-25T01:29:04.146Z"
+  },
+  {
+   "id": "T-303",
+   "nome": "Cadastros: janela Adicionar tara, digitar direto e Enter duplo",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C1-R08/cadastros-adicionar-enter.json",
+   "criado": "2026-12-25T01:29:04.227Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:04.227Z",
+     "rodada": "C1-R08",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "cursor em Salvar, o digitado se perde"
+    }
+   ],
+   "achados": [
+    "F-239"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "cursor em Salvar, o digitado se perde"
+   },
+   "atualizado": "2026-12-25T01:29:04.227Z"
+  },
+  {
+   "id": "T-304",
+   "nome": "Cadastros: Apagar linha e Ctrl+Z",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C1-R08/cadastros-apagar-desfazer.json",
+   "criado": "2026-12-25T01:29:04.304Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:04.304Z",
+     "rodada": "C1-R08",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Ctrl+Z no campo não traz a linha"
+    }
+   ],
+   "achados": [
+    "F-238"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Ctrl+Z no campo não traz a linha"
+   },
+   "atualizado": "2026-12-25T01:29:04.304Z"
+  },
+  {
+   "id": "T-305",
+   "nome": "Cadastros: desfazer o Apagar saindo do campo",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C1-R08/cadastros-apagar-desfazer-fora-campo.json",
+   "criado": "2026-12-25T01:29:04.385Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:04.385Z",
+     "rodada": "C1-R08",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "prova o contorno; o XFriboi não chegou a ser gravado"
+    }
+   ],
+   "achados": [
+    "F-238"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "prova o contorno; o XFriboi não chegou a ser gravado"
+   },
+   "atualizado": "2026-12-25T01:29:04.385Z"
+  },
+  {
+   "id": "T-306",
+   "nome": "Cadastros: baixar backup só com teclado",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C1-R08/cadastros-backup-baixar.json",
+   "criado": "2026-12-25T01:29:04.468Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:04.468Z",
+     "rodada": "C1-R08",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "conferências só de navegação; falta conferir o aviso 'Arquivo salvo' no passo 7"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "conferências só de navegação; falta conferir o aviso 'Arquivo salvo' no passo 7"
+   },
+   "atualizado": "2026-12-25T01:29:04.468Z"
+  },
+  {
+   "id": "T-307",
+   "nome": "Cadastros: busca com duas palavras",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C1-R08/cadastros-busca.json",
+   "criado": "2026-12-25T01:29:04.551Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:04.551Z",
+     "rodada": "C1-R08",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "campo e linhas conferidos"
+    }
+   ],
+   "achados": [
+    "F-236"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "campo e linhas conferidos"
+   },
+   "atualizado": "2026-12-25T01:29:04.551Z"
+  },
+  {
+   "id": "T-308",
+   "nome": "Cadastros: busca sem acento",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C1-R08/cadastros-busca-acento.json",
+   "criado": "2026-12-25T01:29:04.632Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:04.632Z",
+     "rodada": "C1-R08",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "figado dá 0 linhas com o produto no banco"
+    }
+   ],
+   "achados": [
+    "F-237"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "figado dá 0 linhas com o produto no banco"
+   },
+   "atualizado": "2026-12-25T01:29:04.632Z"
+  },
+  {
+   "id": "T-309",
+   "nome": "Cadastros: erro de digitação no Banco de tara",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C1-R08/cadastros-erro-edicao.json",
+   "criado": "2026-12-25T01:29:04.719Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:04.719Z",
+     "rodada": "C1-R08",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "conferência 13 frouxa: .toast sempre existe (index.html:127); trocar por M.banco[_c][_k].cx===_v"
+    }
+   ],
+   "achados": [
+    "F-233",
+    "F-234"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "conferência 13 frouxa: .toast sempre existe (index.html:127); trocar por M.banco[_c][_k].cx===_v"
+   },
+   "atualizado": "2026-12-25T01:29:04.719Z"
+  },
+  {
+   "id": "T-310",
+   "nome": "Cadastros: F5 com número digitado e sem sair da célula",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C1-R08/cadastros-f5-no-campo.json",
+   "criado": "2026-12-25T01:29:04.797Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:04.797Z",
+     "rodada": "C1-R08",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "F5 com o cursor no campo: caso que o dono decidiu não mexer (D-007)"
+    }
+   ],
+   "achados": [
+    "F-013"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "F5 com o cursor no campo: caso que o dono decidiu não mexer (D-007)"
+   },
+   "atualizado": "2026-12-25T01:29:04.797Z"
+  },
+  {
+   "id": "T-311",
+   "nome": "Cadastros: importar planilha com poucas linhas",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C1-R08/cadastros-importar-planilha.json",
+   "criado": "2026-12-25T01:29:04.873Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:04.873Z",
+     "rodada": "C1-R08",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "50 viram 2 sem janela; Ctrl+Z volta"
+    }
+   ],
+   "achados": [
+    "F-235"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "50 viram 2 sem janela; Ctrl+Z volta"
+   },
+   "atualizado": "2026-12-25T01:29:04.873Z"
+  },
+  {
+   "id": "T-312",
+   "nome": "Cadastros: importar planilha com a aba Banco de tara só com cabeçalho",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C1-R08/cadastros-importar-vazia.json",
+   "criado": "2026-12-25T01:29:04.951Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:04.951Z",
+     "rodada": "C1-R08",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "50 viram 0 e continua após F5"
+    }
+   ],
+   "achados": [
+    "F-235"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "50 viram 0 e continua após F5"
+   },
+   "atualizado": "2026-12-25T01:29:04.951Z"
+  },
+  {
+   "id": "T-313",
+   "nome": "Cadastros: Memória de produtos, Esquecer e desfazer",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C1-R08/cadastros-memoria-esquecer.json",
+   "criado": "2026-12-25T01:29:05.033Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:05.033Z",
+     "rodada": "C1-R08",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "confere M antes e depois do Ctrl+Z"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "confere M antes e depois do Ctrl+Z"
+   },
+   "atualizado": "2026-12-25T01:29:05.033Z"
+  },
+  {
+   "id": "T-314",
+   "nome": "Cadastros: Carregar amarração do arquivo e Juntar",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C1-R08/cadastros-paletizacao-arquivo.json",
+   "criado": "2026-12-25T01:29:05.111Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:05.111Z",
+     "rodada": "C1-R08",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "nenhuma conferência de que carregou (só o rastro: 10->34); a janela de conflito do objetivo não apareceu"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "nenhuma conferência de que carregou (só o rastro: 10->34); a janela de conflito do objetivo não apareceu"
+   },
+   "atualizado": "2026-12-25T01:29:05.111Z"
+  },
+  {
+   "id": "T-315",
+   "nome": "Cadastros: Paletização, erro de digitação e Ctrl+Z",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C1-R08/cadastros-paletizacao.json",
+   "criado": "2026-12-25T01:29:05.188Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:05.188Z",
+     "rodada": "C1-R08",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "letra apaga e negativo grava"
+    }
+   ],
+   "achados": [
+    "F-233",
+    "F-234"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "letra apaga e negativo grava"
+   },
+   "atualizado": "2026-12-25T01:29:05.188Z"
+  },
+  {
+   "id": "T-316",
+   "nome": "Cadastros: Adicionar tara de código+fornecedor que já existe, com dados errados",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C1-R08/cadastros-repetido.json",
+   "criado": "2026-12-25T01:29:05.265Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:05.265Z",
+     "rodada": "C1-R08",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "linha trocada por vazios sem aviso"
+    }
+   ],
+   "achados": [
+    "F-232"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "linha trocada por vazios sem aviso"
+   },
+   "atualizado": "2026-12-25T01:29:05.265Z"
+  },
+  {
+   "id": "T-317",
+   "nome": "Cadastros: restaurar o backup baixado",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C1-R08/cadastros-restaurar-backup.json",
+   "criado": "2026-12-25T01:29:05.342Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:05.342Z",
+     "rodada": "C1-R08",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "janela no Cancelar e 7999 volta"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "janela no Cancelar e 7999 volta"
+   },
+   "atualizado": "2026-12-25T01:29:05.342Z"
+  },
+  {
+   "id": "T-318",
+   "nome": "Médias: atualizar a partir da pesagem, F5 e gráfico",
+   "tela": "medias",
+   "cenario": ".tribunal/cenarios/C1-R08/medias-atualizar.json",
+   "criado": "2026-12-25T01:29:05.418Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:05.418Z",
+     "rodada": "C1-R08",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "conta, foco, F5 e gráfico conferidos"
+    }
+   ],
+   "achados": [
+    "F-242"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "conta, foco, F5 e gráfico conferidos"
+   },
+   "atualizado": "2026-12-25T01:29:05.418Z"
+  },
+  {
+   "id": "T-319",
+   "nome": "Médias: Ctrl+Z depois de atualizar",
+   "tela": "medias",
+   "cenario": ".tribunal/cenarios/C1-R08/medias-ctrlz.json",
+   "criado": "2026-12-25T01:29:05.498Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:05.498Z",
+     "rodada": "C1-R08",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "médias voltam, histórico fica"
+    }
+   ],
+   "achados": [
+    "F-241"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "médias voltam, histórico fica"
+   },
+   "atualizado": "2026-12-25T01:29:05.498Z"
+  },
+  {
+   "id": "T-320",
+   "nome": "Médias: Enter Enter de novo no mesmo dia",
+   "tela": "medias",
+   "cenario": ".tribunal/cenarios/C1-R08/medias-duas-vezes.json",
+   "criado": "2026-12-25T01:29:05.575Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:05.575Z",
+     "rodada": "C1-R08",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "histórico 3->6 com Enter Enter"
+    }
+   ],
+   "achados": [
+    "F-240"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "histórico 3->6 com Enter Enter"
+   },
+   "atualizado": "2026-12-25T01:29:05.575Z"
+  },
+  {
+   "id": "T-321",
+   "nome": "Médias: botão sem nada pesado",
+   "tela": "medias",
+   "cenario": ".tribunal/cenarios/C1-R08/medias-sem-pesagem.json",
+   "criado": "2026-12-25T01:29:05.653Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:05.653Z",
+     "rodada": "C1-R08",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "aviso e nada gravado"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "aviso e nada gravado"
+   },
+   "atualizado": "2026-12-25T01:29:05.653Z"
+  },
+  {
+   "id": "T-322",
+   "nome": "pontuacao-ctrlz",
+   "tela": "pontuacao",
+   "cenario": ".tribunal/cenarios/C1-R08/pontuacao-ctrlz.json",
+   "criado": "2026-12-25T01:29:05.730Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:05.730Z",
+     "rodada": "C1-R08",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Ctrl+Z diz Nada para desfazer"
+    }
+   ],
+   "achados": [
+    "F-243"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Ctrl+Z diz Nada para desfazer"
+   },
+   "atualizado": "2026-12-25T01:29:05.730Z"
+  },
+  {
+   "id": "T-323",
+   "nome": "pontuacao-ctrlz-real",
+   "tela": "pontuacao",
+   "cenario": ".tribunal/cenarios/C1-R08/pontuacao-ctrlz-real.json",
+   "criado": "2026-12-25T01:29:05.809Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:05.809Z",
+     "rodada": "C1-R08",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "peso real por teclado; regra e histórico somem"
+    }
+   ],
+   "achados": [
+    "F-243"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "peso real por teclado; regra e histórico somem"
+   },
+   "atualizado": "2026-12-25T01:29:05.809Z"
+  },
+  {
+   "id": "T-324",
+   "nome": "pontuacao-ctrlz-junto",
+   "tela": "pontuacao",
+   "cenario": ".tribunal/cenarios/C1-R08/pontuacao-ctrlz-junto.json",
+   "criado": "2026-12-25T01:29:05.889Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:05.889Z",
+     "rodada": "C1-R08",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "js no meio da parte testada; duplica ctrlz-real: apagar ou trocar o passo 8 por teclado"
+    }
+   ],
+   "achados": [
+    "F-243"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "js no meio da parte testada; duplica ctrlz-real: apagar ou trocar o passo 8 por teclado"
+   },
+   "atualizado": "2026-12-25T01:29:05.889Z"
+  },
+  {
+   "id": "T-325",
+   "nome": "pontuacao-erros",
+   "tela": "pontuacao",
+   "cenario": ".tribunal/cenarios/C1-R08/pontuacao-erros.json",
+   "criado": "2026-12-25T01:29:05.966Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:05.966Z",
+     "rodada": "C1-R08",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "recusas conferidas; 100 aceito"
+    }
+   ],
+   "achados": [
+    "F-246"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "recusas conferidas; 100 aceito"
+   },
+   "atualizado": "2026-12-25T01:29:05.966Z"
+  },
+  {
+   "id": "T-326",
+   "nome": "pontuacao-f5-imediato",
+   "tela": "pontuacao",
+   "cenario": ".tribunal/cenarios/C1-R08/pontuacao-f5-imediato.json",
+   "criado": "2026-12-25T01:29:06.048Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:06.048Z",
+     "rodada": "C1-R08",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "F5 sem pausa: mesma classe que o dono decidiu não mexer (D-007)"
+    }
+   ],
+   "achados": [
+    "F-014"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "F5 sem pausa: mesma classe que o dono decidiu não mexer (D-007)"
+   },
+   "atualizado": "2026-12-25T01:29:06.048Z"
+  },
+  {
+   "id": "T-327",
+   "nome": "pontuacao-funcoes",
+   "tela": "pontuacao",
+   "cenario": ".tribunal/cenarios/C1-R08/pontuacao-funcoes.json",
+   "criado": "2026-12-25T01:29:06.126Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:06.126Z",
+     "rodada": "C1-R08",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Espaço liga e desliga, foco fica"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Espaço liga e desliga, foco fica"
+   },
+   "atualizado": "2026-12-25T01:29:06.126Z"
+  },
+  {
+   "id": "T-328",
+   "nome": "pontuacao-historico",
+   "tela": "pontuacao",
+   "cenario": ".tribunal/cenarios/C1-R08/pontuacao-historico.json",
+   "criado": "2026-12-25T01:29:06.204Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:06.204Z",
+     "rodada": "C1-R08",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "mesmo rótulo para duas regras"
+    }
+   ],
+   "achados": [
+    "F-244"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "mesmo rótulo para duas regras"
+   },
+   "atualizado": "2026-12-25T01:29:06.204Z"
+  },
+  {
+   "id": "T-329",
+   "nome": "pontuacao-mudar-regra",
+   "tela": "pontuacao",
+   "cenario": ".tribunal/cenarios/C1-R08/pontuacao-mudar-regra.json",
+   "criado": "2026-12-25T01:29:06.289Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:06.289Z",
+     "rodada": "C1-R08",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "recalcula, histórico e F5"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "recalcula, histórico e F5"
+   },
+   "atualizado": "2026-12-25T01:29:06.289Z"
+  },
+  {
+   "id": "T-330",
+   "nome": "pontuacao-padrao-antigo",
+   "tela": "pontuacao",
+   "cenario": ".tribunal/cenarios/C1-R08/pontuacao-padrao-antigo.json",
+   "criado": "2026-12-25T01:29:06.367Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:06.367Z",
+     "rodada": "C1-R08",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "preparo declarado antes da parte testada"
+    }
+   ],
+   "achados": [
+    "F-245"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "preparo declarado antes da parte testada"
+   },
+   "atualizado": "2026-12-25T01:29:06.367Z"
+  },
+  {
+   "id": "T-331",
+   "nome": "pontuacao-padrao-janela",
+   "tela": "pontuacao",
+   "cenario": ".tribunal/cenarios/C1-R08/pontuacao-padrao-janela.json",
+   "criado": "2026-12-25T01:29:06.444Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:06.444Z",
+     "rodada": "C1-R08",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "janela abre no Cancelar; Enter Enter não apaga"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "janela abre no Cancelar; Enter Enter não apaga"
+   },
+   "atualizado": "2026-12-25T01:29:06.444Z"
+  },
+  {
+   "id": "T-332",
+   "nome": "colaboradores-busca-pessoa",
+   "tela": "colaboradores",
+   "cenario": ".tribunal/cenarios/C1-R08/colaboradores-busca-pessoa.json",
+   "criado": "2026-12-25T01:29:06.520Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:06.520Z",
+     "rodada": "C1-R08",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Ctrl+K abre a pessoa"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Ctrl+K abre a pessoa"
+   },
+   "atualizado": "2026-12-25T01:29:06.520Z"
+  },
+  {
+   "id": "T-333",
+   "nome": "colaboradores-diaadia",
+   "tela": "colaboradores",
+   "cenario": ".tribunal/cenarios/C1-R08/colaboradores-diaadia.json",
+   "criado": "2026-12-25T01:29:06.599Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:06.599Z",
+     "rodada": "C1-R08",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "soma dos dias 22, total 24"
+    }
+   ],
+   "achados": [
+    "F-248"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "soma dos dias 22, total 24"
+   },
+   "atualizado": "2026-12-25T01:29:06.599Z"
+  },
+  {
+   "id": "T-334",
+   "nome": "colaboradores-numeros",
+   "tela": "colaboradores",
+   "cenario": ".tribunal/cenarios/C1-R08/colaboradores-numeros.json",
+   "criado": "2026-12-25T01:29:06.678Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:06.678Z",
+     "rodada": "C1-R08",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "pontos contra conta à mão"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "pontos contra conta à mão"
+   },
+   "atualizado": "2026-12-25T01:29:06.678Z"
+  },
+  {
+   "id": "T-335",
+   "nome": "colaboradores-periodo",
+   "tela": "colaboradores",
+   "cenario": ".tribunal/cenarios/C1-R08/colaboradores-periodo.json",
+   "criado": "2026-12-25T01:29:06.757Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:06.757Z",
+     "rodada": "C1-R08",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "PDF com 0 linhas sem aviso"
+    }
+   ],
+   "achados": [
+    "F-247"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "PDF com 0 linhas sem aviso"
+   },
+   "atualizado": "2026-12-25T01:29:06.757Z"
+  },
+  {
+   "id": "T-336",
+   "nome": "colaboradores-pessoa-nova",
+   "tela": "colaboradores",
+   "cenario": ".tribunal/cenarios/C1-R08/colaboradores-pessoa-nova.json",
+   "criado": "2026-12-25T01:29:06.834Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:06.834Z",
+     "rodada": "C1-R08",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "nome novo conta pontos"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "nome novo conta pontos"
+   },
+   "atualizado": "2026-12-25T01:29:06.834Z"
+  },
+  {
+   "id": "T-337",
+   "nome": "relatorios-exportar",
+   "tela": "relatorios",
+   "cenario": ".tribunal/cenarios/C1-R08/relatorios-exportar.json",
+   "criado": "2026-12-25T01:29:06.914Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:06.914Z",
+     "rodada": "C1-R08",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "'opi' também casa com o aviso de falha da cópia: usar 'Texto copiado'"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "'opi' também casa com o aviso de falha da cópia: usar 'Texto copiado'"
+   },
+   "atualizado": "2026-12-25T01:29:06.914Z"
+  },
+  {
+   "id": "T-338",
+   "nome": "relatorios-secoes",
+   "tela": "relatorios",
+   "cenario": ".tribunal/cenarios/C1-R08/relatorios-secoes.json",
+   "criado": "2026-12-25T01:29:06.992Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:06.992Z",
+     "rodada": "C1-R08",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Espaço e seta sem perder o foco"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Espaço e seta sem perder o foco"
+   },
+   "atualizado": "2026-12-25T01:29:06.992Z"
+  },
+  {
+   "id": "T-339",
+   "nome": "relatorios-semana",
+   "tela": "relatorios",
+   "cenario": ".tribunal/cenarios/C1-R08/relatorios-semana.json",
+   "criado": "2026-12-25T01:29:07.072Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:07.072Z",
+     "rodada": "C1-R08",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "números conferidos; o passo 7 mostra '()'"
+    }
+   ],
+   "achados": [
+    "F-251"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "números conferidos; o passo 7 mostra '()'"
+   },
+   "atualizado": "2026-12-25T01:29:07.072Z"
+  },
+  {
+   "id": "T-340",
+   "nome": "relatorios-texto-f5",
+   "tela": "relatorios",
+   "cenario": ".tribunal/cenarios/C1-R08/relatorios-texto-f5.json",
+   "criado": "2026-12-25T01:29:07.147Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:07.147Z",
+     "rodada": "C1-R08",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "texto sobrevive ao F5 e é apagado pelo botão"
+    }
+   ],
+   "achados": [
+    "F-249"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "texto sobrevive ao F5 e é apagado pelo botão"
+   },
+   "atualizado": "2026-12-25T01:29:07.147Z"
+  },
+  {
+   "id": "T-341",
+   "nome": "relatorios-texto-velho",
+   "tela": "relatorios",
+   "cenario": ".tribunal/cenarios/C1-R08/relatorios-texto-velho.json",
+   "criado": "2026-12-25T01:29:07.230Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T01:29:07.230Z",
+     "rodada": "C1-R08",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "correção feita por js no meio; conferir aviso, não troca do texto"
+    }
+   ],
+   "achados": [
+    "F-250"
+   ],
+   "ultimo": {
+    "rodada": "C1-R08",
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "correção feita por js no meio; conferir aviso, não troca do texto"
+   },
+   "atualizado": "2026-12-25T01:29:07.230Z"
   }
  ],
  "teclado": {

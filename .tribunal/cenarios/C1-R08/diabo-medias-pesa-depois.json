@@ -1,0 +1,50 @@
+{
+ "nome": "medias-pesa-depois",
+ "objetivo": "Atualiza a média no meio do turno, pesa mais e reabre: o lote novo entra?",
+ "tela": "#medias",
+ "prep": "amostra",
+ "passos": [
+  {
+   "js": "const L=linhasPeso().flatMap(g=>g.linhas).filter(x=>!x.sem&&x.I>0); window._L=L; S.peso[L[0].k]={H:Math.round(L[0].I*25.4*10)/10}; mudou(); desenhar()",
+   "nome": "pesar 1 lote"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Atualizar média"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "js": "S.peso[_L[1].k]={H:Math.round(_L[1].I*25.4*10)/10}; mudou()",
+   "nome": "pesar outro lote depois"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Atualizar a média"
+    }
+   }
+  },
+  {
+   "mostrar": "document.activeElement.textContent+' :: '+$('mbox').textContent.slice(0,400)"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

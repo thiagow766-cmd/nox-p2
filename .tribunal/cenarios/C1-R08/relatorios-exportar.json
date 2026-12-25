@@ -1,0 +1,91 @@
+{
+ "nome": "relatorios-exportar",
+ "objetivo": "Baixar PDF, planilha e copiar o texto só com teclado; foco fica no botão",
+ "tela": "#painel",
+ "prep": {
+  "js": "(async()=>{const E=expM();Object.assign(E.dias,{\"2026-12-14\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 50\"}}}, \"2026-12-21\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 30, KELVIN 10\", \"cUni\": \"JORGE\", \"cTot\": \"CASSIO\"}, \"2\": {\"sep\": \"ADRIANO 20\", \"atac\": \"PEDRO 5\", \"pesos\": \"RENATO 5\", \"cPeso\": \"THIAGO\", \"cTot\": \"CASSIO\", \"kg\": 150.5, \"lotes\": 6}}}, \"2026-12-22\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 20\", \"cUni\": \"JORGE, CASSIO\"}, \"3\": {\"sep\": \"KELVIN 5\", \"fifo\": \"RENATO 15\", \"cUni\": \"JORGE\", \"kg\": 1068.5}}, \"pts\": {\"pux\": {\"ADRIANO\": 2.5}}}});M.contagem=Object.assign(M.contagem||{},{\"2026-12-21\": {\"lojas\": {\"1\": {\"pal\": \"4\"}, \"2\": {\"pal\": \"3\"}}, \"fech\": [{\"nome\": \"WELLINGTON\", \"reb\": \"10\", \"cont\": \"5\", \"pux\": \"\"}]}, \"2026-12-22\": {\"lojas\": {\"1\": {\"pal\": \"2\"}, \"3\": {\"pal\": \"4\"}}}});M.div=[{\"id\": \"d1\", \"turno\": \"2026-12-21\", \"dRec\": \"2026-12-22\", \"loja\": \"1\", \"tipo\": \"Falta\", \"prod\": \"LINGUICA TOSCANA\", \"nf\": \"1001\", \"env\": 10, \"rec\": 8, \"sep\": \"KELVIN\", \"conf\": \"JORGE\", \"status\": \"Aceita — erro do CD\", \"resolvido\": \"2026-12-22\"}, {\"id\": \"d2\", \"turno\": \"2026-12-21\", \"dRec\": \"2026-12-22\", \"loja\": \"2\", \"tipo\": \"Peso\", \"prod\": \"PERNIL\", \"nf\": \"1002\", \"env\": 100, \"rec\": 88, \"status\": \"Aceita — erro do CD\", \"resolvido\": \"2026-12-23\"}];await salvar();desenhar();})()",
+  "nome": "lança 14, 21 e 22/12 na Expedição, contagem de paletes e 2 divergências aceitas (dados de partida)"
+ },
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "relat"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#relatorios'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.matches('#rlPdf')"
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": ".pdf"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#rlPdf"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#rlCopiar"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "opi"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#rlXls"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": ".xlsx"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#rlXls"
+    },
+    "semErros": true
+   }
+  }
+ ]
+}

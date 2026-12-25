@@ -318,6 +318,10 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
 - Dados do preview não vão sozinhos para o site do GitHub: levar por Cadastros → Backup (.json) e restaurar.
 - Código: repositório thiagow766-cmd/nox-p2 (index.html, app.css, seeds.js, parser.js, core.js, ui.js, triagem.js, atacado.js, operacao.js, memoria.js, cadastros.js, folhas.js, pallet3d.js, cpedidos.js, expedicao.js, divergencias.js, inicio.js, README.md; desde a v0.9.2 também sw.js, backup.js (v0.9.3), amarracao.js (v0.9.4), inventario.js (v0.9.5), manifest.webmanifest, icons/ e claude/app_p2_decisoes.md). Ordem dos scripts: seeds, parser, core, ui, triagem, atacado, operacao, memoria, cadastros, folhas, amarracao, pallet3d, cpedidos, expedicao, divergencias, inventario, backup, inicio.
 - Dados no navegador: desde a v0.12.0 no IndexedDB "noxp2-dados" (dia = S, o turno; cad = M: cadastros, cp, exp, div, gtin, inv…); localStorage só como reserva e para preferências (noxp2-tema, noxp2-menu). Cópias de backup no IndexedDB "noxp2-backup" (copias, cfg com a pasta escolhida).
+- v0.29.16 (25/12/2026) — Teclado em Cadastros e Médias (rodada C1-R08 do Tribunal; só na branch de trabalho; não publicado):
+  - "Adicionar tara" abre no campo do código.
+  - Depois de Apagar ou Esquecer, o cursor fica na linha seguinte (não no botão) e o aviso lembra do Ctrl+Z.
+  - "Atualizar média" num dia já contado abre no Cancelar.
 - v0.29.15 (25/12/2026) — Teclado na Contagem de paletes, no Rendimento e nas Divergências (rodada C1-R07 do Tribunal; só na branch de trabalho; não publicado):
   - Contagem: o cursor não pula mais para a tabela de lojas quando se está no Frigorífico, nos botões ou no alto da tela; "+ Colaborador" e "+ Caminhão" levam ao campo novo.
   - Contagem: a data e o "Quem contou (todas)", pelo teclado, valem no Enter ou ao sair do campo.

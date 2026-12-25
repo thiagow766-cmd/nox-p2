@@ -1,0 +1,124 @@
+{
+ "nome": "Cadastros: erro de digitação no Banco de tara",
+ "objetivo": "Letra no número ou milhar com ponto numa célula que já tem valor não pode apagar o valor gravado sem aviso",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "banco"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-bf=\"cx\"]"
+    }
+   },
+   "max": 90
+  },
+  {
+   "mostrar": "JSON.stringify(Object.values(M.banco).length)"
+  },
+  {
+   "js": "window._c=document.activeElement.dataset.bc; window._k=+document.activeElement.dataset.bk; window._v=M.banco[_c][_k].cx",
+   "nome": "guardar referência da linha"
+  },
+  {
+   "mostrar": "JSON.stringify([_c,_k,M.banco[_c][_k]])"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "0,8o"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify([_v, M.banco[_c][_k].cx])"
+  },
+  {
+   "conferir": {
+    "js": "M.banco[_c][_k].cx===_v || !!document.querySelector('.toast,#toast:not([hidden])')"
+   },
+   "fotoDepois": "letra"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "-0,8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify(M.banco[_c][_k].cx)"
+  },
+  {
+   "conferir": {
+    "js": "!(M.banco[_c][_k].cx<0)"
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1.068,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify(M.banco[_c][_k].cx)"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "800"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify(M.banco[_c][_k].cx)"
+  },
+  {
+   "conferir": {
+    "js": "M.banco[_c][_k].cx!==800"
+   }
+  }
+ ]
+}

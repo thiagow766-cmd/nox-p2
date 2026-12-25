@@ -1,0 +1,58 @@
+{
+ "nome": "apagar-editar-e-apagar",
+ "objetivo": "Editar um número e apagar logo em seguida: Ctrl+Z só deveria voltar o apagar",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "banco"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "focar": "#v-cadastros [data-bf=cx]"
+  },
+  {
+   "digitar": ""
+  },
+  {
+   "js": "document.activeElement.select()"
+  },
+  {
+   "digitar": "1,7"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Apagar"
+    }
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "mostrar": "document.querySelector('#v-cadastros [data-bf=cx]').value+' n='+Object.values(M.banco).flat().length"
+  },
+  {
+   "conferir": {
+    "js": "document.querySelector('#v-cadastros [data-bf=cx]').value==='1,7'"
+   }
+  }
+ ]
+}

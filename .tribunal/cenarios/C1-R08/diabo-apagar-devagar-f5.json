@@ -1,0 +1,83 @@
+{
+ "nome": "apagar-devagar-f5",
+ "objetivo": "Apagar duas vezes com pausa: um Ctrl+Z volta uma só; depois do F5 não volta",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "banco"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Apagar"
+    }
+   },
+   "max": 90
+  },
+  {
+   "js": "window._L=()=>Object.entries(M.banco).flatMap(([c,l])=>l.map(b=>c+'|'+b.forn)); window._a=_L(); window._f=()=>{const a=document.activeElement;return a.tagName+' '+(a.textContent||'').slice(0,12)+' '+(a.dataset.bc||'')+'|'+(a.dataset.bk||'')+' n='+_L().length}",
+   "nome": "guardar linhas"
+  },
+  {
+   "mostrar": "_f()"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "_f()"
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "mostrar": "_f()"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "_f()"
+  },
+  {
+   "js": "sessionStorage._n=_L().length"
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "mostrar": "Object.values(M.banco).flat().length+' antes do F5='+sessionStorage._n"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

@@ -71,12 +71,19 @@ function carregarArquivoAmarr(usarArq) {
       const m = M.mem[a.cod]; if (m) { m.lay = x.lay; m.alt = x.alt; if (x.uncx !== '') m.uncx = x.uncx; if (x.kgcx !== '') m.kgcx = x.kgcx; } } });
   mudou(); desenhar(); aviso(n ? n + ' produto(s) atualizados com a amarração do arquivo.' : 'Nada a mudar: a Paletização já está igual ao arquivo.');
 }
+/* F-238/F-252 (25/12): depois de apagar, o cursor para na LINHA seguinte, não no botão dela (30 Enter seguidos apagavam 30 linhas)
+   nem num campo (o Ctrl+Z não desfazia) */
+function cursorNaLinha(botao, k) {
+  const L = document.querySelectorAll('#v-cadastros ' + botao), b = L[Math.min(k, L.length - 1)], n = b ? b.closest('tr') : $('bNovo');
+  if (n) { if (n.tagName === 'TR') n.tabIndex = -1; n.focus(); }
+}
 $('v-cadastros').addEventListener('click', e => {
   const t = e.target, ca = t.closest('[data-ca]'); if (ca) { cadAba = ca.dataset.ca; desenhar(); return; }
   if (t.id === 'bNovo') { janela('Adicionar tara', '<div class="flds"><label class="f">Cód. interno<input class="in" id="nC"></label><label class="f">Produto<input class="in ww" id="nP"></label><label class="f">Fornecedor<input class="in w" id="nF" list="dlForn"></label><label class="f">Tara cx (kg)<input class="in" id="nX"></label><label class="f">Peças/cx<input class="in" id="nPc"></label><label class="f">Tara emb (g)<input class="in" id="nT"></label></div>',
-    [['Salvar', 'pri', () => { if (!cod_($('nC').value)) { aviso('Informe o código.', 'bad'); return false; } bancar([{ cod: $('nC').value, prod: $('nP').value, forn: $('nF').value, cx: $('nX').value, pcs: $('nPc').value, te: $('nT').value }]); mudou(); desenhar(); }], ['Cancelar', '', null]]); return; }
-  if (t.dataset.bdel) { const l = M.banco[t.dataset.bc]; l.splice(Number(t.dataset.bk), 1); if (!l.length) delete M.banco[t.dataset.bc]; mudou(); desenhar(); return; }
-  if (t.dataset.mdel) { delete M.mem[t.dataset.mdel]; mudou(); desenhar(); return; }
+    [['Salvar', 'pri', () => { if (!cod_($('nC').value)) { aviso('Informe o código.', 'bad'); return false; } bancar([{ cod: $('nC').value, prod: $('nP').value, forn: $('nF').value, cx: $('nX').value, pcs: $('nPc').value, te: $('nT').value }]); mudou(); desenhar(); }], ['Cancelar', '', null]]); $('nC').focus(); return; }   // F-239 (25/12): abre no código (Enter não salva de propósito: gravaria a linha pela metade)
+  if (t.dataset.bdel) { const k = [...document.querySelectorAll('#v-cadastros [data-bdel]')].indexOf(t), l = M.banco[t.dataset.bc]; l.splice(Number(t.dataset.bk), 1); if (!l.length) delete M.banco[t.dataset.bc]; mudou(); desenhar();
+    cursorNaLinha('[data-bdel]', k); aviso('Apagado. Ctrl+Z traz de volta.'); return; }
+  if (t.dataset.mdel) { const k = [...document.querySelectorAll('#v-cadastros [data-mdel]')].indexOf(t); delete M.mem[t.dataset.mdel]; mudou(); desenhar(); cursorNaLinha('[data-mdel]', k); aviso('Esquecido. Ctrl+Z traz de volta.'); return; }
   if (t.id === 'pSync') { syncPal(); mudou(); desenhar(); aviso('Paletização atualizada com Memória, Banco de tara e o dia.'); return; }
   if (t.id === 'pArq') {
     const conf = [], nv = v => vaz(v) ? '' : Number(v);
@@ -157,7 +164,7 @@ $('v-medias').addEventListener('click', e => {
   const bts = [['Atualizar (média normal)', 'pri', () => { aplicarMedias(L, false); desenhar(); aviso('Média de caixa atualizada para ' + L.length + ' produto(s).'); }]];
   if (al.length) bts.push(['Atualizar e trocar pelos valores de hoje nos ' + al.length + ' que mudaram', '', () => { aplicarMedias(L, true); desenhar(); aviso('Médias atualizadas; ' + al.length + ' trocadas pelo valor do dia.'); }]);
   bts.push(['Cancelar', '', null]);
-  janela('Atualizar a média de caixa?', html, bts);
+  janela('Atualizar a média de caixa?', html, bts, S.mediasEm ? bts.length - 1 : undefined);   // F-240 (25/12): já contado hoje, abre no Cancelar
 });
 
 /* ---------- Histórico de dias ---------- */
