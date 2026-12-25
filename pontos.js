@@ -19,7 +19,7 @@
 'use strict';
 const PTS = { pal: 1, fech: 0.2, aceita: 3, kgPasso: 5, aberta: 1, aut: 0, sep: 1, seqDias: 10, seqBonus: 2, metaEq: 1, constBonus: 3, constMin: 80, constDias: 10, funcao: 1,
   // peso de cada função (16/12, pedido do Thiago: “cada um tem seu peso”): pontos por pallet e desconto da divergência aceita
-  palSep: 1, palPux: 1, palCUni: 1, palCTot: 1, aceitaUni: 3, aceitaPeso: 3, aceitaTot: 3 };
+  palSep: 1, palPux: 1, palCUni: 1, palCTot: 1, aceitaUni: 3, aceitaPeso: 3, aceitaTot: 3, ajPal: 1, ajOrg: 1 };
 /** Valor de uma regra por função (se a chave nova não existir, usa a antiga). */
 const ptsF = (k, velho) => PTS[k] !== undefined ? PTS[k] : PTS[velho] !== undefined ? PTS[velho] : 1;   // funcao 1 = regras por função de 15/12 (FIFO, conf. unidades, divisão pelos itens); 0 = como era até 14/12
 /* Meta da equipe e constância (14/12): valem só a partir deste dia (não mexem nos pontos dos dias anteriores).
@@ -66,12 +66,14 @@ async function recalcularDescidos() {
   finally { S = S0; _cache = null; }
   M.migPux2 = 1; return n;
 }
-function ptsTurno() { const o = { pal: palCalcLojas(), pux: puxTurno(), aut: autTurno() }; return Object.keys(o.pal).length || Object.keys(o.pux).length || Object.keys(o.aut).length ? o : null; }
+/* Ajudante do empilhador (pedido do dono, 25/12): quem ajudou a puxar pallets ou a organizar o setor. Conta à parte de "Quem desceu". */
+function ajudaTurno() { const out = {}; (S.ajuda || []).forEach(a => { const n = normE(a.n); if (!n) return; const p = n_(a.p), o = a.org ? 1 : 0; if (!(p > 0) && !o) return; const x = out[n] = out[n] || { p: 0, org: 0 }; x.p += p; x.org = Math.max(x.org, o); }); return out; }
+function ptsTurno() { const o = { pal: palCalcLojas(), pux: puxTurno(), aut: autTurno() }, aj = ajudaTurno(); if (Object.keys(aj).length) o.aju = aj; return Object.keys(o.pal).length || Object.keys(o.pux).length || Object.keys(o.aut).length || o.aju ? o : null; }
 /* ---------- conta do período ---------- */
 function pallLoja(d, l) { const c = ((M.contagem || {})[d] || { lojas: {} }).lojas[l] || {}, real = n_(c.pal); if (real > 0) return { n: real, real: true }; const calc = n_((((expDia(d) || {}).pts || {}).pal || {})[l]); return { n: calc, real: false }; }
 function pontosPeriodo(datas, opt) {
   opt = opt || {}; const gd = {}, gD = (n, d, v) => { if (!(v > 0)) return; const o = gd[n] = gd[n] || {}; o[d] = (o[d] || 0) + v; }, diaRuim = {};
-  const P = {}, pes = n => P[n] = P[n] || { nome: n, nSep: 0, meta: 0, cons: 0, constancia: null, sepPal: 0, puxPal: 0, reb: 0, contF: 0, puxPeso: 0, confPal: 0, confUniPal: 0, confTotPal: 0, confLotes: 0, dAceita: 0, dGrav: 0, dAberta: 0, dSep: 0, dAut: 0, seq: 0, conf: new Set(), err: new Set(), dias: {}, det: [], dg: [] };
+  const P = {}, pes = n => P[n] = P[n] || { nome: n, nSep: 0, meta: 0, cons: 0, constancia: null, sepPal: 0, puxPal: 0, ajPal: 0, ajOrg: 0, reb: 0, contF: 0, puxPeso: 0, confPal: 0, confUniPal: 0, confTotPal: 0, confLotes: 0, dAceita: 0, dGrav: 0, dAberta: 0, dSep: 0, dAut: 0, seq: 0, conf: new Set(), err: new Set(), dias: {}, det: [], dg: [] };
   const eq = new Set((expM().equipe || []).map(normE)), ok = n => eq.has(n);
   const lojasPal = {}, perdidos = [];   // perdidos: pallets que não contaram para ninguém (controle pedido pelo Thiago, 09/12)
   datas.forEach(d => {
@@ -96,6 +98,8 @@ function pontosPeriodo(datas, opt) {
       cp.forEach(n => { const p = pes(n); if (lotes) { p.confLotes += lotes / cp.length; gD(n, d, (PTS.lote !== undefined ? PTS.lote : 1) * lotes / cp.length); p.dg.push({ c: 'lotes', d, t: 'Loja ' + l + ': conferiu ' + nf(lotes, 0) + ' lote(s) de peso' + (cp.length > 1 ? ' ÷ ' + cp.length + ' conferentes' : ''), v: lotes / cp.length }); } p.conf.add(d + '|' + l + '|p'); p.dias[d] = 1; if (aut && PTS.aut) { p.dAut += PTS.aut * aut; p.det.push({ d, t: 'Loja ' + l + ': ' + aut + ' lote(s) de peso autorizado(s) fora da média na Pesagem (−' + nf(PTS.aut, 1) + ' cada)', v: PTS.aut * aut }); } });
     });
     Object.keys(pt.pux || {}).forEach(n => { if (ok(n)) { pes(n).puxPal += n_(pt.pux[n]); gD(n, d, ptsF('palPux', 'pal') * n_(pt.pux[n])); pes(n).dg.push({ c: 'pux', d, t: 'Pallets descidos no Empilhador (caixas ÷ caixas por pallet, com ressuprimento)', v: n_(pt.pux[n]) }); } else if (n_(pt.pux[n]) > 0) perdidos.push({ d, l: '—', pal: n_(pt.pux[n]), o: 'Quem desceu', m: n + ' não está na lista da equipe' }); });
+    Object.keys(pt.aju || {}).forEach(n => { const a = pt.aju[n], v = PTS.ajPal * n_(a.p) + PTS.ajOrg * n_(a.org); if (!ok(n)) { perdidos.push({ d, l: '—', pal: n_(a.p), o: 'Ajudante do empilhador', m: n + ' não está na lista da equipe' }); return; }
+      const P1 = pes(n); P1.ajPal += n_(a.p); P1.ajOrg += n_(a.org); gD(n, d, v); P1.dg.push({ c: 'aju', d, t: 'Ajudou o empilhador: ' + nf(n_(a.p), 0) + ' pallet(s) puxados' + (a.org ? ' e organização do setor' : ''), v }); });
     (cont.fech || []).forEach(f => { const n = normE(f.nome); if (!n) return; pes(n).reb += n_(f.reb); pes(n).contF += n_(f.cont); pes(n).puxPeso += n_(f.pux); const q = n_(f.reb) + n_(f.cont) + n_(f.pux); gD(n, d, PTS.fech * q); if (q) pes(n).dg.push({ c: 'frig', d, t: 'Rebateu ' + nf(n_(f.reb), 0) + ' · contou frig./transf. ' + nf(n_(f.cont), 0) + ' · puxou peso ' + nf(n_(f.pux), 0) + ' pallet(s) × ' + nf(PTS.fech, 1), v: PTS.fech * q }); });
   });
   // divergências dos turnos do período
@@ -133,7 +137,7 @@ function pontosPeriodo(datas, opt) {
         p.dg.push({ c: 'cons', d: ult, t: 'Constância em ' + m.slice(5) + '/' + m.slice(0, 4) + ': ' + nf(c.c, 0) + '% em ' + c.n + ' dias', v: PTS.constBonus }); }); });
   }
   if (opt.soGd) return { gd };
-  const L = Object.values(P).map(p => { const ganho = ptsF('palSep', 'pal') * p.sepPal + ptsF('palPux', 'pal') * p.puxPal + ptsF('palCUni', 'pal') * p.confUniPal + ptsF('palCTot', 'pal') * p.confTotPal + (PTS.lote !== undefined ? PTS.lote : 1) * p.confLotes + PTS.fech * (p.reb + p.contF + p.puxPeso) + p.seq + p.meta + p.cons, desc = p.dAceita + p.dGrav + p.dAberta + p.dSep + p.dAut;
+  const L = Object.values(P).map(p => { const ganho = ptsF('palSep', 'pal') * p.sepPal + ptsF('palPux', 'pal') * p.puxPal + PTS.ajPal * p.ajPal + PTS.ajOrg * p.ajOrg + ptsF('palCUni', 'pal') * p.confUniPal + ptsF('palCTot', 'pal') * p.confTotPal + (PTS.lote !== undefined ? PTS.lote : 1) * p.confLotes + PTS.fech * (p.reb + p.contF + p.puxPeso) + p.seq + p.meta + p.cons, desc = p.dAceita + p.dGrav + p.dAberta + p.dSep + p.dAut;
     return Object.assign(p, { ganho, desc, pontos: Math.round((ganho - desc) * 10) / 10, lojasConf: p.conf.size, lojasErr: p.err.size, indice: p.conf.size ? (1 - p.err.size / p.conf.size) * 100 : null }); })
     .filter(p => p.ganho || p.desc).sort((a, b) => b.pontos - a.pontos);
   return { L, lojas: Object.values(lojasPal).sort((a, b) => Number(a.loja) - Number(b.loja)), perdidos };
@@ -144,8 +148,8 @@ let _ptsUlt = null;   // último quadro desenhado (para abrir o detalhe dos desc
 function quadroPontosHtml(R) {
   if (!R.L.length) return ''; _ptsUlt = R;
   const confs = R.L.filter(p => p.lojasConf);
-  return '<div class="card" style="margin-bottom:16px"><div class="hd"><h3>Pontos de pallets e conferência</h3><span class="sub">1 pallet = 1 ponto · frigorífico, transferência e peso = 0,2 por pallet · descontos só do conferente do dia · só o administrador vê</span></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Colaborador</th><th class="n">Pallets separados</th><th class="n">Pallets descidos</th><th class="n" title="rebateu o frigorífico / contou frigorífico e transferência / puxou pallets de peso">Frig. / transf. / peso</th><th class="n">Pallets conferidos</th><th class="n">Lotes de peso conferidos</th><th class="n" title="Sequência limpa + meta da equipe + constância">Bônus</th><th class="n">Descontos</th><th class="n">Pontos</th><th class="n">Acerto</th></tr></thead><tbody>' +
-    R.L.map(p => '<tr><td><b>' + esc(p.nome) + '</b></td><td class="n">' + ptBt(p, 'sep', f1(p.sepPal), p.sepPal) + '</td><td class="n">' + ptBt(p, 'pux', f1(p.puxPal), p.puxPal) + '</td><td class="n">' + ptBt(p, 'frig', nf(p.reb, 0) + ' / ' + nf(p.contF, 0) + ' / ' + nf(p.puxPeso, 0), p.reb || p.contF || p.puxPeso) + '</td><td class="n">' + ptBt(p, 'conf', f1(p.confPal), p.confPal) + '</td><td class="n">' + ptBt(p, 'lotes', f1(p.confLotes), p.confLotes) + '</td><td class="n">' + ptBt(p, 'bon', '+' + f1(p.seq + p.meta + p.cons), p.seq + p.meta + p.cons) + '</td>' +
+  return '<div class="card" style="margin-bottom:16px"><div class="hd"><h3>Pontos de pallets e conferência</h3><span class="sub">1 pallet = 1 ponto · frigorífico, transferência e peso = 0,2 por pallet · descontos só do conferente do dia · só o administrador vê</span></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Colaborador</th><th class="n">Pallets separados</th><th class="n">Pallets descidos</th><th class="n" title="pallets puxados / turnos em que organizou o setor">Ajuda ao empilhador</th><th class="n" title="rebateu o frigorífico / contou frigorífico e transferência / puxou pallets de peso">Frig. / transf. / peso</th><th class="n">Pallets conferidos</th><th class="n">Lotes de peso conferidos</th><th class="n" title="Sequência limpa + meta da equipe + constância">Bônus</th><th class="n">Descontos</th><th class="n">Pontos</th><th class="n">Acerto</th></tr></thead><tbody>' +
+    R.L.map(p => '<tr><td><b>' + esc(p.nome) + '</b></td><td class="n">' + ptBt(p, 'sep', f1(p.sepPal), p.sepPal) + '</td><td class="n">' + ptBt(p, 'pux', f1(p.puxPal), p.puxPal) + '</td><td class="n">' + ptBt(p, 'aju', nf(p.ajPal, 0) + ' / ' + nf(p.ajOrg, 0), p.ajPal || p.ajOrg) + '</td><td class="n">' + ptBt(p, 'frig', nf(p.reb, 0) + ' / ' + nf(p.contF, 0) + ' / ' + nf(p.puxPeso, 0), p.reb || p.contF || p.puxPeso) + '</td><td class="n">' + ptBt(p, 'conf', f1(p.confPal), p.confPal) + '</td><td class="n">' + ptBt(p, 'lotes', f1(p.confLotes), p.confLotes) + '</td><td class="n">' + ptBt(p, 'bon', '+' + f1(p.seq + p.meta + p.cons), p.seq + p.meta + p.cons) + '</td>' +
       '<td class="n"' + (p.desc ? ' title="' + esc(['aceitas −' + p.dAceita, p.dGrav ? 'gravidade −' + p.dGrav : '', p.dAberta ? 'abertas −' + p.dAberta : '', p.dAut ? 'peso autorizado −' + f1(p.dAut) : '', p.dSep ? 'separou item com divergência −' + p.dSep : ''].filter(x => x && !/−0$/.test(x)).join(' · ')) + '"' : '') + '>' + (p.desc ? '<button class="ac ptDesc" data-pdesc="' + esc(p.nome) + '" title="Ver de onde vem cada desconto">−' + f1(p.desc) + '</button>' : '—') + '</td><td class="n"><b>' + f1(p.pontos) + '</b></td>' +
       '<td class="n">' + (p.indice === null ? '—' : '<span class="st ' + (p.indice >= 99 ? 'ok' : p.indice >= 95 ? 'w' : 'bad') + '">' + nf(p.indice, 1) + '%</span> <span class="hint">' + p.lojasConf + ' lojas</span>') + '</td></tr>').join('') +
     '</tbody></table></div>' + (confs.length ? '<div class="bd hint">Acerto = lojas conferidas sem divergência aceita. Passe o mouse nos descontos para ver de onde vêm.</div>' : '') + '</div>';
@@ -166,8 +170,8 @@ function quadroPalLojasHtml(R) {
 }
 function blocosPontos(R) {
   const b = [];
-  if (R.L.length) b.push({ titulo: 'Pontos de pallets e conferência (1 pallet = 1 ponto; descontos do conferente do dia)', cols: ['Colaborador', 'Pallets separados', 'Pallets descidos', 'Frig. / transf. / peso', 'Pallets conferidos', 'Lotes de peso', 'Bônus', 'Descontos', 'Pontos', 'Acerto'], w: [92, 0, 0, 0, 0, 0, 0, 0, 0, 0], num: [1, 2, 3, 4, 5, 6, 7, 8, 9], fonte: 8.5,
-    rows: R.L.map(p => R_([p.nome, f1(p.sepPal), f1(p.puxPal), p.reb || p.contF || p.puxPeso ? nf(p.reb, 0) + '/' + nf(p.contF, 0) + '/' + nf(p.puxPeso, 0) : '', f1(p.confPal), f1(p.confLotes), p.seq + p.meta + p.cons ? '+' + f1(p.seq + p.meta + p.cons) : '', p.desc ? '−' + f1(p.desc) : '', f1(p.pontos), p.indice === null ? '' : nf(p.indice, 1) + '% (' + p.lojasConf + ')'])) });
+  if (R.L.length) b.push({ titulo: 'Pontos de pallets e conferência (1 pallet = 1 ponto; descontos do conferente do dia)', cols: ['Colaborador', 'Pallets separados', 'Pallets descidos', 'Ajuda (pal./org.)', 'Frig. / transf. / peso', 'Pallets conferidos', 'Lotes de peso', 'Bônus', 'Descontos', 'Pontos', 'Acerto'], w: [92, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], num: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], fonte: 8.5,
+    rows: R.L.map(p => R_([p.nome, f1(p.sepPal), f1(p.puxPal), p.ajPal || p.ajOrg ? nf(p.ajPal, 0) + '/' + nf(p.ajOrg, 0) : '', p.reb || p.contF || p.puxPeso ? nf(p.reb, 0) + '/' + nf(p.contF, 0) + '/' + nf(p.puxPeso, 0) : '', f1(p.confPal), f1(p.confLotes), p.seq + p.meta + p.cons ? '+' + f1(p.seq + p.meta + p.cons) : '', p.desc ? '−' + f1(p.desc) : '', f1(p.pontos), p.indice === null ? '' : nf(p.indice, 1) + '% (' + p.lojasConf + ')'])) });
   if ((R.perdidos || []).length) b.push({ titulo: 'Pallets que não contaram para ninguém (conferir o lançamento)', cols: ['Turno', 'Loja', 'Onde', 'Pallets', 'Por quê'], w: [48, 40, 66, 50, 0], num: [1, 3], fonte: 9,
     rows: R.perdidos.map(x => R_([br(x.d).slice(0, 5), x.l, x.o, x.pal ? f1(x.pal) : '—', x.m], x.pal ? 'pz' : '')) });
   if (R.lojas.length) b.push({ titulo: 'Pallets por loja (contados; sem contagem, pela amarração)', cols: ['Loja', 'Pallets', 'Contados', 'Pela amarração', 'Dias', 'Por dia'], w: [70, 0, 0, 0, 0, 0], num: [1, 2, 3, 4, 5], fonte: 9,
@@ -176,7 +180,7 @@ function blocosPontos(R) {
 }
 const R_ = (c, cls) => R(c, cls);
 /* detalhe de cada coluna dos pontos (pedido do Thiago, 11/12: igual ao dos descontos) */
-const PT_COL = { sep: 'Pallets separados', pux: 'Pallets descidos', frig: 'Frigorífico, transferência e peso', conf: 'Pallets conferidos', lotes: 'Lotes de peso conferidos', seq: 'Sequência limpa', bon: 'Bônus (sequência limpa, meta da equipe e constância)' };
+const PT_COL = { sep: 'Pallets separados', pux: 'Pallets descidos', aju: 'Ajuda ao empilhador', frig: 'Frigorífico, transferência e peso', conf: 'Pallets conferidos', lotes: 'Lotes de peso conferidos', seq: 'Sequência limpa', bon: 'Bônus (sequência limpa, meta da equipe e constância)' };
 const ptBt = (p, c, txt, tem) => tem ? '<button class="ac ptCol" data-pcol="' + esc(p.nome + '|' + c) + '" title="Ver de onde vem">' + txt + '</button>' : '—';
 function detalheColuna(nome, c) {
   const p = ((_ptsUlt || {}).L || []).find(x => x.nome === nome); if (!p) return;

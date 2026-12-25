@@ -83,12 +83,16 @@ function tvDesenhar() {
   TV.i = (TV.i + Q.length) % Q.length; const q = Q[TV.i];
   pararBarras3D($('tv3d'));
   el.querySelector('.tvt').textContent = q.t;
-  el.querySelector('.tvc').innerHTML = q.h;
+  const cx = el.querySelector('.tvc'); if (q.depois) cx.innerHTML = q.h; else { cx.innerHTML = '<div class="tvcaber">' + q.h + '</div>'; tvCaber(); }
   el.querySelector('.tvp').innerHTML = Q.map((_, k) => '<i class="' + (k === TV.i ? 'on' : '') + '"></i>').join('');
   const bar = el.querySelector('.tvbar'); bar.style.transition = 'none'; bar.style.width = '0'; if (!TV.pausa) { void bar.offsetWidth; bar.style.transition = 'width ' + TV.seg + 's linear'; bar.style.width = '100%'; }
   if (q.depois) setTimeout(q.depois, 50);
   clearTimeout(TV.timer); if (!TV.pausa) TV.timer = setTimeout(() => { TV.i++; tvDesenhar(); }, TV.seg * 1000);
 }
+/** item 19 (dono, 25/12): com muitas lojas o quadro passava da tela e as últimas sumiam; agora encolhe até caber. */
+function tvCaber() { const cx = document.querySelector('#tvTela .tvc'), d = cx && cx.querySelector('.tvcaber'); if (!d) return; d.style.zoom = 1;
+  for (let k = 0; k < 3 && d.getBoundingClientRect().height > cx.clientHeight + 1; k++) d.style.zoom = (Number(d.style.zoom) * cx.clientHeight / d.getBoundingClientRect().height * 0.99).toFixed(3); }
+window.addEventListener('resize', () => { if (TV.on) tvCaber(); });
 function tvAbrir(telaCheia) {
   let el = $('tvTela'); if (!el) { el = document.createElement('div'); el.id = 'tvTela'; document.body.appendChild(el); }
   el.innerHTML = '<div class="tvh"><div class="tvm">' + svgLogo(true).replace('width="192" height="192"', 'width="44" height="44"') + '<b>NOX<i> P2</i></b></div><div class="tvt"></div><div class="tvr2"><span class="tvclk"></span><button class="bt sm" id="tvPausa">Pausar</button><button class="bt sm" id="tvSair">Sair (Esc)</button></div></div><div class="tvbar"></div><div class="tvc"></div><div class="tvp"></div>';

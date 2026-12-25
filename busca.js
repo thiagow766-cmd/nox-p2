@@ -11,6 +11,7 @@ function qkResultados(txt) {
   if (!pal.length) return R;
   // telas
   (typeof AC_FUN !== 'undefined' ? AC_FUN : []).forEach(f => { if (f[0] !== 'pontos' && qkPode(f[0]) && bate(f[1] + ' ' + f[0])) R.push({ g: 'Tela', t: f[1], s: f[4], ir: () => { location.hash = '#' + f[0]; } }); });
+  if (typeof SEG !== 'undefined' && SEG.on && bate('Travar a tela agora bloquear')) R.push({ g: 'Tela', t: 'Travar a tela agora', s: 'Atalho: Alt+L', ir: () => segTravar() });
   if (qkPode('seguranca') && bate('Segurança e login senha')) R.push({ g: 'Tela', t: 'Segurança e login', s: 'Senha, usuários e permissões', ir: () => { location.hash = '#seguranca'; } });
   // produtos do turno de hoje
   const hoje = {}; let T = []; try { T = S && S.recs.length ? itens(true) : []; } catch (e) {}

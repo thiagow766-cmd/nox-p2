@@ -2,14 +2,14 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 25/12/2026, 14:07 · app v0.29.18 · ciclo 1 · 285 achado(s), 22 decisão(ões), 378 teste(s) salvos
+Atualizada em 25/12/2026, 16:00 · app v0.29.18 · ciclo 1 · 285 achado(s), 22 decisão(ões), 378 teste(s) salvos
 
 ## Onde paramos
 
 - **Última fechada:** C1-REL1 · Relatório final do ciclo 1 gerado, revisado pelo Juiz (no rascunho) e pelo Diabo, com as correções aplicadas. Versão pública em .tribunal/relatorios/C1-relatorio.md.
 - **Rodadas do Tribunal no ciclo:** 10 de 10 · próximas etapas: Red Team e relatório final
 
-## Corrigidos aguardando re-teste (106)
+## Corrigidos aguardando re-teste (122)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -61,19 +61,27 @@ Atualizada em 25/12/2026, 14:07 · app v0.29.18 · ciclo 1 · 285 achado(s), 22 
 | F-039 | média | Painel do dia | não funciona como deveria | Painel do dia: o passo '4. Separação das lojas' nunca fica feito quando alguma loja só pediu peso — ela não tem onde anotar 'quem separou (unidades)', e o passo conta só isso | corrigido | C1-R01 |
 | F-040 | média | Triagem | não funciona como deveria | Checklist do Novo dia acusa 'Sem quem separou: peso da loja …' em todas as lojas de peso, mesmo com o THIAGO marcado (padrão) na Separação e lançado em PESOS | corrigido | C1-R01 |
 | F-043 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida: produto de hoje que está em 'Nunca separar' aparece no Ctrl+K, mas o Enter abre a Triagem com 'Nada nesta aba' | corrigido | C1-R01 |
+| F-048 | média | Triagem | acréscimo para ficar mais eficiente | Triagem: setas para andar entre os cartões (↑ ↓ vão ao mesmo botão do cartão de cima ou de baixo, ← → entre os botões do cartão) e cada fileira de botões de loja vira uma parada só do Tab | corrigido | C1-R01 |
+| F-049 | média | Triagem | acréscimo para ficar mais eficiente | Triagem: Ctrl+Enter leva ao próximo produto pendente (a classificar ou com campo que falta), já com o cartão aberto e o cursor no campo amarelo; resolver uma pendência custou 87 teclas na R01 | corrigido | C1-R01 |
+| F-099 | média | Memória de cálculo | acréscimo para ficar mais eficiente | Memória de cálculo: depois do Novo dia não há como reimprimir a memória de ontem sem reabrir o turno com senha de administrador | corrigido | C1-R03 |
+| F-106 | média | Pesagem | acréscimo para ficar mais eficiente | Pesagem sem média de caixa cadastrada: peso 100 vezes maior (31250 no lugar de 312,50) é aceito como ok, sem aviso | corrigido | C1-R03 |
+| F-111 | média | Memória de cálculo | acréscimo para ficar mais eficiente | Memória de cálculo: quadro 'Conferir antes de gerar' com cada lote suspeito e Enter para ir direto ao campo dele na Pesagem | corrigido | C1-R03 |
 | F-120 | média | Pesagem | não funciona como deveria | Pesagem: em lote com dois fornecedores o aviso 'fora da média' mostra kg/cx errado (conta só as caixas do principal) | corrigido | C1-R03 |
 | F-122 | média | Pesagem | não funciona como deveria | Pesagem, + fornecedor: aceita meia caixa (2,5) sem aviso | corrigido | C1-R03 |
 | F-123 | média | Folhas e PDFs | não funciona como deveria | Folha 'Pesagem (aba Peso)' em PDF não mostra as caixas do outro fornecedor: a conta do líquido não fecha no papel | corrigido | C1-R03 |
 | F-124 | média | Divergências | não funciona como deveria | Divergências: o quadro da memória de cálculo de lote com dois fornecedores mostra '4 × 0,9' e tara das caixas 5,800 (faltam as 2 cx do outro) | corrigido | C1-R03 |
+| F-125 | média | Memória de cálculo | layout / visual | Memória de cálculo em PDF: loja com 11 lotes ou mais sai em 2 páginas, e a 2ª (legenda) não diz de qual loja é | corrigido | C1-R03 |
 | F-130 | média | Pallets 3D | não funciona como deveria | Pallets 3D: produto do pedido sem amarração fica fora da lista e do Dia inteiro sem aviso, e o total de pallets parece completo | corrigido | C1-R04 |
 | F-131 | média | Pallets 3D | não funciona como deveria | Pallets 3D: amarração digitada errada na Triagem (210 cx por camada e 80 camadas) é aceita sem aviso e os 431 cx viram 1 pallet só | corrigido | C1-R04 |
 | F-135 | média | Folhas e PDFs | não funciona como deveria | Folhas e PDFs: Contagem (2 folhas) e Inventário (3 folhas) baixam como 'undefined_data.pdf', sem dizer qual folha é | corrigido | C1-R04 |
 | F-136 | média | Folhas e PDFs | não funciona como deveria | Folhas e PDFs: baixar a Memória de cálculo de UMA loja marca a memória do dia inteiro como gerada no Painel | corrigido | C1-R04 |
+| F-138 | média | Folhas e PDFs | acréscimo para ficar mais eficiente | Folhas e PDFs: a Folha de separação sai sem o produto ainda não classificado (11 linhas, 11 lojas no exemplo) e nada avisa na hora de gerar | corrigido | C1-R04 |
 | F-142 | média | Folhas e PDFs | não funciona como deveria | Folha de separação: loja com mais linhas que a página continua em folhas sem o número da loja | corrigido | C1-R04 |
 | F-143 | média | Folhas e PDFs | não funciona como deveria | Resumo do dia: loja desmarcada no atacado não aparece e a folha afirma 'Nenhuma loja fora hoje' | corrigido | C1-R04 |
 | F-144 | média | Folhas e PDFs | não funciona como deveria | Folha 'Não separar hoje': se uma loja já tinha sido tirada antes, a quantidade e o nº de lojas saem menores que o pedido | corrigido | C1-R04 |
 | F-153 | média | Folhas e PDFs | não funciona como deveria | Folhas e PDFs: seta, visto ou emoji digitados na observação da loja saem como lixo na Folha de separação (→ vira !’ e 👍 vira Ø=ÜM), sem aviso | corrigido | C1-R04 |
 | F-154 | média | Folhas e PDFs | não funciona como deveria | Resumo do dia (PDF): 'Volumes a separar hoje' soma unidades, caixas do atacado e quilos num número só (40.638 un + 65 cx + 7.960 kg = 48.663) | corrigido | C1-R04 |
+| F-155 | média | Modo TV | layout / visual | Modo TV: no mês com as 32 lojas o mapa de calor é cortado embaixo e as últimas lojas não aparecem (a TV não rola) | corrigido | C1-R05 |
 | F-162 | média | Expedição | não funciona como deveria | Expedição: '1,5' no campo de itens do painel vira 15 sem aviso | corrigido | C1-R05 |
 | F-165 | média | Expedição | não funciona como deveria | Expedição: aceita 31.250.000 kg ou 1.500 itens numa loja sem avisar | corrigido | C1-R05 |
 | F-171 | média | Expedição | não funciona como deveria | Expedição: 'Aplicar em todas as lojas atendidas' em Conf. peso dá conferência de peso em loja que não teve peso | corrigido | C1-R05 |
@@ -94,70 +102,62 @@ Atualizada em 25/12/2026, 14:07 · app v0.29.18 · ciclo 1 · 285 achado(s), 22 
 | F-226 | média | Rendimento carne | não funciona como deveria | Rendimento carne: mudar o peso depois de lançar deixa a Expedição com o kg antigo, e a tela continua dizendo "Na Expedição" sem avisar que está diferente | corrigido | C1-R07 |
 | F-237 | média | Banco de tara e paletização | não funciona como deveria | Cadastros: a busca não acha sem acento ("figado" não mostra Fígado) | corrigido | C1-R08 |
 | F-241 | média | Médias de caixa | não funciona como deveria | Médias: Ctrl+Z depois de atualizar volta as médias mas deixa o Histórico de médias com as linhas desfeitas | corrigido | C1-R08 |
+| F-242 | média | Médias de caixa | acréscimo para ficar mais eficiente | Médias: não dá para corrigir nem apagar uma média errada — depois que o Ctrl+Z não alcança, a caixa cheia errada continua valendo no alerta da Pesagem | corrigido | C1-R08 |
 | F-244 | média | Sistema de pontuação | não funciona como deveria | Sistema de pontuação: nas Mudanças, unidades e saída aparecem com o mesmo nome ('Divergência aceita (erro do CD)'), não dá para saber qual foi mudada | corrigido | C1-R08 |
 | F-245 | média | Sistema de pontuação | não funciona como deveria | Sistema de pontuação: quem tinha mudado o 'pallet' antigo não consegue voltar ao padrão; digitar 1 ou 'Voltar tudo ao padrão' continua em 2 | corrigido | C1-R08 |
 | F-246 | média | Sistema de pontuação | não funciona como deveria | Sistema de pontuação: aceita 100 pontos por pallet (1,00 sem a vírgula) sem avisar e recalcula todos os dias anteriores | corrigido | C1-R08 |
 | F-247 | média | Colaboradores | não funciona como deveria | Colaboradores: o PDF baixa vazio, sem aviso, quando a pessoa aberta não trabalhou no período escolhido | corrigido | C1-R08 |
 | F-248 | média | Colaboradores | não funciona como deveria | Colaboradores: a soma do dia a dia não bate com os pontos do período; o bônus de sequência não aparece em nenhum dia | corrigido | C1-R08 |
 | F-249 | média | Relatórios | não funciona como deveria | Relatórios: 'Voltar ao texto automático' apaga o texto escrito à mão sem perguntar, e não há como desfazer | corrigido | C1-R08 |
+| F-250 | média | Relatórios | acréscimo para ficar mais eficiente | Relatórios: texto editado à mão não acompanha correção na Expedição; o PDF sai com 40 itens no texto e 100 nos quadros | corrigido | C1-R08 |
 | F-253 | média | Médias de caixa | não funciona como deveria | Médias: lote pesado depois de clicar em Atualizar média nunca entra na média — o Novo dia pula o dia inteiro sem avisar | corrigido | C1-R08 |
 | F-258 | média | Banco de tara e paletização | não funciona como deveria | Backup: arquivo com cabeçalho certo e sem dados é aceito e zera turno e cadastros, com erro de JavaScript; depois do F5 ficam os cadastros iniciais | corrigido | C1-R09 |
 | F-261 | média | Segurança e login | não funciona como deveria | Quem só consulta destrava a tela e recebe aviso vermelho de alteração, e o Registro de acesso anota que a pessoa tentou mudar a tela sem ela ter feito nada | corrigido | C1-R09 |
 | F-262 | média | Segurança e login | não funciona como deveria | Segurança: um Enter em "Gerar novo código de recuperação" invalida o código impresso sem confirmar, e Esc fecha o novo sem a pessoa anotar | corrigido | C1-R09 |
+| F-265 | média | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | PC dividido: não há atalho para travar a tela; pelo teclado são 23 a 32 Tab até o botão "Travar" e a busca Ctrl+K não o acha | corrigido | C1-R09 |
 | F-268 | média | Controle de pedidos | não funciona como deveria | Item fora da pré enviado à loja não entra no Controle de pedidos: o histórico mostra menos do que saiu | corrigido | C1-R10 |
 | F-275 | média | Banco de tara e paletização | não funciona como deveria | Restaurar backup aceita arquivo com formato errado: app não abre os dados ou o turno e os cadastros somem sem aviso | corrigido | C1-RT1 |
 | F-005 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Esc não desfaz o que foi digitado no campo (Pesagem) | corrigido | - |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | corrigido | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | corrigido | C1-R01 |
+| F-022 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | layout / visual | Caminho no alto mostra pedaço do contador do menu: 'Turno / Empilhador 0/' e 'Turno / Pesagem 0/' | corrigido | C1-R01 |
 | F-098 | baixa | Memória de cálculo | não funciona como deveria | Memória de cálculo em Word: lote com dois fornecedores sai com ponto e vírgula misturados (0.800 + 1,100) | corrigido | C1-R03 |
 | F-107 | baixa | Pesagem | não funciona como deveria | Pesagem: F5 perde a loja escolhida no filtro e volta a mostrar todas | corrigido | C1-R03 |
+| F-133 | baixa | Pallets 3D | layout / visual | Pallets 3D: a legenda de baixo é escrita por cima do desenho e tampa o pallet incompleto | corrigido | C1-R04 |
 | F-134 | baixa | Pallets 3D | não funciona como deveria | Pallets 3D: legenda escreve 'os outros 1 são iguais' quando há 2 pallets cheios | corrigido | C1-R04 |
 | F-137 | baixa | Folhas e PDFs | não funciona como deveria | Folhas e PDFs: sem pedido importado, 'Empilhador — pallets a descer' baixa um PDF zerado em vez de avisar | corrigido | C1-R04 |
+| F-139 | baixa | Folhas e PDFs | acréscimo para ficar mais eficiente | Folhas e PDFs: Ctrl+P imprime a tela do app (menu, botões e a prévia encolhida), não a folha | corrigido | C1-R04 |
 | F-145 | baixa | Folhas e PDFs | não funciona como deveria | Folha de tara: quantidade pedida quebrada sai arredondada (12,5 kg vira 13) | corrigido | C1-R04 |
 | F-158 | baixa | Painel da expedição | não funciona como deveria | Painel da expedição: mês que começa no fim de semana mostra a semana como '01/08 – 31/07' na tabela Por semana | corrigido | C1-R05 |
 | F-166 | baixa | Expedição | não funciona como deveria | Expedição: F5 perde o que ainda não teve Enter e o Lançar por colaborador volta para THIAGO / Separador / Junto | corrigido | C1-R05 |
 | F-173 | baixa | Expedição | não funciona como deveria | Abrir mês: a 'Planilha do mês' de um mês sem lançamento sai só com a aba CONFIG, mas a tela promete uma aba por dia | corrigido | C1-R05 |
 | F-190 | baixa | Divergências | não funciona como deveria | Divergências, aba Painel: a dica das barras nunca mostra quantas foram aceitas (procura o status antigo) | corrigido | C1-R06 |
+| F-227 | baixa | Rendimento carne | layout / visual | Rendimento carne: no monitor 1536x864 a coluna Quem separou fica cortada e o botão × fica fora da tela | corrigido | C1-R07 |
+| F-251 | baixa | Relatórios | layout / visual | Relatórios: quando o período anterior não tem peso, o texto para a gerência sai com parênteses vazios: 'Peso: 1,22 t ()' | corrigido | C1-R08 |
 | F-259 | baixa | Banco de tara e paletização | não funciona como deveria | Backup: arquivo cortado mostra o erro técnico em inglês (Expected ':' after property name in JSON...) | corrigido | C1-R09 |
 
-## Abertos (34)
+## Abertos (18)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
 | F-026 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Testar na R09 (com login): Ctrl+Z no Painel do dia e em outras telas 'só de ver' não faz nada, sem aviso, para quem não é administrador | aberto | C1-R01 |
 | F-044 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Testar junto com os consertos do F-003 e do F-004: o cursor nunca pode pousar sozinho no Turno da Triagem (um número digitado ali troca o dia do turno, como no F-032); a busca de produto tem que pousar dentro do cartão do produto | aberto | C1-R01 |
 | F-047 | média | Painel do dia | acréscimo para ficar mais eficiente | Painel do dia e checklist do Novo dia dão a Memória de cálculo como gerada mesmo depois que a pesagem muda: ninguém é avisado de que a memória que foi para a loja ficou velha | aberto | C1-R01 |
-| F-048 | média | Triagem | acréscimo para ficar mais eficiente | Triagem: setas para andar entre os cartões (↑ ↓ vão ao mesmo botão do cartão de cima ou de baixo, ← → entre os botões do cartão) e cada fileira de botões de loja vira uma parada só do Tab | aberto | C1-R01 |
-| F-049 | média | Triagem | acréscimo para ficar mais eficiente | Triagem: Ctrl+Enter leva ao próximo produto pendente (a classificar ou com campo que falta), já com o cartão aberto e o cursor no campo amarelo; resolver uma pendência custou 87 teclas na R01 | aberto | C1-R01 |
 | F-050 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Teste fixo para todas as telas: nada que o app esconde (atributo hidden) pode aparecer; o mesmo erro já apareceu no menu (v0.22.0) e em dois botões (F-016) | aberto | C1-R01 |
 | F-051 | média | Triagem | ideia de teste | Testar 'Dividir por loja' só com teclado e conferir que a soma das caixas das lojas fecha com as Caixas que desceram (Fixar cx, Mandar só o pedido, − / + repetido): nenhum teste cobre a divisão que decide quanto cada loja recebe | aberto | C1-R01 |
 | F-053 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Testar: no Ctrl+K, digitar só o número da loja (ex.: 3) num turno do tamanho real pode não mostrar a loja — os produtos vêm antes e a lista corta em 40 | aberto | C1-R01 |
 | F-082 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Conferir no Chrome de verdade (aba comum e app instalado): o Tab no último campo da página volta para o item anterior? No robô, desde a v0.29.8, a Triagem com a aba vazia fica num ciclo (#busca ↔ 'Copiar códigos') e o Tab nunca sai da página | aberto | C1-R02 |
 | F-095 | média | Empilhador | ideia de teste | T-051 e T-074 passaram mas não provam o ↓ e o Enter no 'Quem desceu' do Chrome de verdade: com a lista de nomes aberta, o ↓ escolhe a sugestão e o Enter numa sugestão marcada não chega ao app | aberto | C1-R02 |
-| F-099 | média | Memória de cálculo | acréscimo para ficar mais eficiente | Memória de cálculo: depois do Novo dia não há como reimprimir a memória de ontem sem reabrir o turno com senha de administrador | aberto | C1-R03 |
-| F-106 | média | Pesagem | acréscimo para ficar mais eficiente | Pesagem sem média de caixa cadastrada: peso 100 vezes maior (31250 no lugar de 312,50) é aceito como ok, sem aviso | aberto | C1-R03 |
 | F-110 | média | Pesagem | acréscimo para ficar mais eficiente | Pesagem: comparar o líquido do lote com a Qtde pedida e avisar quando ficar muito longe (pega peso 1.000 ou 100 vezes errado mesmo sem média de caixa) | aberto | C1-R03 |
-| F-111 | média | Memória de cálculo | acréscimo para ficar mais eficiente | Memória de cálculo: quadro 'Conferir antes de gerar' com cada lote suspeito e Enter para ir direto ao campo dele na Pesagem | aberto | C1-R03 |
-| F-125 | média | Memória de cálculo | layout / visual | Memória de cálculo em PDF: loja com 11 lotes ou mais sai em 2 páginas, e a 2ª (legenda) não diz de qual loja é | aberto | C1-R03 |
-| F-138 | média | Folhas e PDFs | acréscimo para ficar mais eficiente | Folhas e PDFs: a Folha de separação sai sem o produto ainda não classificado (11 linhas, 11 lojas no exemplo) e nada avisa na hora de gerar | aberto | C1-R04 |
 | F-146 | média | Folhas e PDFs | acréscimo para ficar mais eficiente | Empilhador: item fora da pré não entra nas folhas do Empilhador nem no total de caixas a descer | aberto | C1-R04 |
 | F-147 | média | Folhas e PDFs | ideia de teste | Testar o fechamento das contas: cada folha, PDF e Pallets 3D tem de somar o pedido ou dizer quanto ficou de fora | aberto | C1-R04 |
 | F-148 | média | Folhas e PDFs | acréscimo para ficar mais eficiente | Folhas e Pallets 3D: um quadro único 'Ficou de fora' antes de imprimir, com o que não entrou e o caminho para resolver | aberto | C1-R04 |
 | F-149 | média | Folhas e PDFs | organização da tela | Folhas e PDFs: o botão 'Baixar PDF do dia (tudo)' não leva a Folha de separação, e quem imprime por ele pode ficar sem ela | aberto | C1-R04 |
-| F-155 | média | Modo TV | layout / visual | Modo TV: no mês com as 32 lojas o mapa de calor é cortado embaixo e as últimas lojas não aparecem (a TV não rola) | aberto | C1-R05 |
-| F-242 | média | Médias de caixa | acréscimo para ficar mais eficiente | Médias: não dá para corrigir nem apagar uma média errada — depois que o Ctrl+Z não alcança, a caixa cheia errada continua valendo no alerta da Pesagem | aberto | C1-R08 |
-| F-250 | média | Relatórios | acréscimo para ficar mais eficiente | Relatórios: texto editado à mão não acompanha correção na Expedição; o PDF sai com 40 itens no texto e 100 nos quadros | aberto | C1-R08 |
-| F-265 | média | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | PC dividido: não há atalho para travar a tela; pelo teclado são 23 a 32 Tab até o botão "Travar" e a busca Ctrl+K não o acha | aberto | C1-R09 |
 | F-274 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | T-367 passou mas não prova que o turno grava os números certos: confere presença e somas, não os valores digitados | aberto | C1-R10 |
 | F-276 | média | Relatórios | organização da tela | Relatórios: o mesmo relatório dá dois placares diferentes para a mesma pessoa (texto 54 pts, tabela do PDF 96) | aberto | C1-RT1 |
-| F-022 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | layout / visual | Caminho no alto mostra pedaço do contador do menu: 'Turno / Empilhador 0/' e 'Turno / Pesagem 0/' | aberto | C1-R01 |
 | F-052 | baixa | Triagem | layout / visual | Triagem: o botão 'Nunca separar' de cada cartão cai numa linha sozinho, embaixo da caixinha de marcar e com o visual padrão do navegador; cada cartão fica uns 40 px mais alto | aberto | C1-R01 |
 | F-127 | baixa | Memória de cálculo | ideia de teste | Memória em Word: conferir no Word de verdade loja com mais de 10 lotes (quebra de página e legenda) | aberto | C1-R03 |
-| F-133 | baixa | Pallets 3D | layout / visual | Pallets 3D: a legenda de baixo é escrita por cima do desenho e tampa o pallet incompleto | aberto | C1-R04 |
-| F-139 | baixa | Folhas e PDFs | acréscimo para ficar mais eficiente | Folhas e PDFs: Ctrl+P imprime a tela do app (menu, botões e a prévia encolhida), não a folha | aberto | C1-R04 |
 | F-174 | baixa | Expedição | ideia de teste | Testar: trazer de volta pelo app a planilha que o próprio app gerou | aberto | C1-R05 |
-| F-227 | baixa | Rendimento carne | layout / visual | Rendimento carne: no monitor 1536x864 a coluna Quem separou fica cortada e o botão × fica fora da tela | aberto | C1-R07 |
-| F-251 | baixa | Relatórios | layout / visual | Relatórios: quando o período anterior não tem peso, o texto para a gerência sai com parênteses vazios: 'Peso: 1,22 t ()' | aberto | C1-R08 |
 
 ## Verificados (corrigidos e re-testados) (124)
 

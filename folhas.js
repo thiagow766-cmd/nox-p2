@@ -53,6 +53,7 @@ function estimativaPaletes(l) {
     if (cx) t.push((pal ? '+ ' : '') + nf(cx, 0) + ' caixa(s) soltas'); else if (marcadoCx) t.push('caixas soltas');
     partes.push(e[1] + ': ' + t.join(' '));
   });
+  estimativaPaletes.ult = { total, incompleto };
   return ['ESTIMATIVA de paletes (só para planejar a separação, não é a contagem): ' + (incompleto ? 'pelo menos ' : 'cerca de ') + total,
     'Por tipo — ' + partes.join(' · ')].concat(faltam.length ? ['Ficou fora da conta: ' + faltam.join('; ') + '.'] : []);
 }
@@ -83,8 +84,8 @@ const FOLHAS = {
     const P = itens().filter(i => i.tipo === 'peso' && !semTaraItem(i));
     return { titulo: 'Folha de tara', sub: 'Cx = peso da caixa (kg) · PÇ = peças por caixa · TE = tara da embalagem em gramas por peça', blocos: [{ cols: ['Cód.', 'Produto', 'Lojas (qtde pedida)', 'Última tara no banco', 'Fornecedor', 'Cx (kg)', 'PÇ / cx', 'TE (g/pç)', 'Lojas deste fornecedor'], w: [44, 150, 150, 140, 0, 46, 42, 50, 90], num: [], alto: 26,
       rows: P.flatMap(i => [R([i.cod, i.prod, ordL(i.lojas).map(l => l + ' (' + nf(i.lojas[l]) + ')').join(', '), bancoDe(i).slice(0, 2).map(taraTxt).join('\n'), '', '', '', '', ''], 'pz'), R(['', '', '', '', '', '', '', '', ''])]) }] }; } },
-  emp: { nome: 'Empilhador (separação e conferência)', ori: 'l', nota: 'Quantidade a descer em caixas e montagem dos pallets, com caixa de conferido.', fazer() {
-    const T = itens(), bl = []; let tC = 0;
+  emp: { nome: 'Empilhador (separação e conferência)', ori: 'l', nota: 'Caixas divididas entre as lojas e montagem dos pallets, com caixa de conferido.', fazer() {
+    const T = itens().map(soDividido), bl = []; let tC = 0;
     [['Unitário', T.filter(i => i.tipo === 'unidade')], ['Peso', T.filter(i => i.tipo === 'peso')]].forEach(g => { if (!g[1].length) return; let sP = 0, sC = 0;
       const rows = g[1].map(i => { sP += i.total; sC += i.calc.cx || 0; return R([i.cod, i.prod, nf(i.total) + ' ' + unid(i), i.calc.cx == null ? '—' : nf(i.calc.cx), i.calc.cx == null ? (i.tipo === 'peso' ? 'falta caixas que desceram ou kg/cx' : 'falta Un/cx') : palTxt(i.calc, i.lay, i.alt) || 'falta amarração', S.emp[i.cod] ? 'OK' : '']); });
       tC += sC; rows.push(R(['Subtotal ' + g[0], '', somaPedido(g[1]), nf(sC), '', ''], 'tot'));
@@ -92,7 +93,7 @@ const FOLHAS = {
     if (bl.length) bl[bl.length - 1].depois = ['TOTAL GERAL: ' + nf(tC) + ' caixas · Conferente: ______________________'];
     return { titulo: 'Relatório de separação e conferência', sub: 'Unitário e Peso · quantidade a descer em caixas e montagem dos pallets', blocos: bl }; } },
   ep: { nome: 'Empilhador — pallets a descer', ori: 'l', nota: 'Só código, produto e quantidade de pallets (maior primeiro).', fazer() {
-    const T = itens().filter(i => i.tipo === 'unidade' || i.tipo === 'peso').map(i => ({ i, t: palCurto(i.calc) })).sort((a, b) => (b.t === null ? -1 : b.i.calc.cx / b.i.calc.P) - (a.t === null ? -1 : a.i.calc.cx / a.i.calc.P));
+    const T = itens().filter(i => i.tipo === 'unidade' || i.tipo === 'peso').map(soDividido).map(i => ({ i, t: palCurto(i.calc) })).sort((a, b) => (b.t === null ? -1 : b.i.calc.cx / b.i.calc.P) - (a.t === null ? -1 : a.i.calc.cx / a.i.calc.P));
     const ch = T.reduce((t, x) => t + (x.t === null ? 0 : x.i.calc.n), 0), inc = T.filter(x => x.t !== null && x.i.calc.rest).length;
     return { titulo: 'Empilhador — pallets a descer', blocos: !T.length ? [] : [{ cols: ['Cód.', 'Produto', 'Pallets'], w: [70, 0, 220], num: [], fonte: 12, rows: T.map(x => R([x.i.cod, x.i.prod, x.t === null ? (x.i.calc.cx == null ? 'falta caixas ou Un/cx' : 'falta amarração/altura') : x.t])).concat([R(['TOTAL', T.length + ' produtos', ch + ' pallets' + (inc ? ' + ' + inc + ' incompletos' : '')], 'tot')]) }] }; } },
   res: { nome: 'Resumo do dia', ori: 'l', nota: 'Números do turno como estão agora: pedido, caixas a descer, kg pesado, o que ficou fora e os itens fora da pré.', fazer() {
@@ -162,6 +163,13 @@ function blocoPdf(doc, b, y, s, PW, PH) {
 }
 /** Altura que um grupo de blocos ocupa (medida numa folha comprida, sem quebra de página). */
 function medirGrupo(G, s, PW) { const d = new jspdf.jsPDF({ unit: 'pt', format: [PW, 30000] }); let y = 84; G.forEach(b => { y = blocoPdf(d, b, y, s, PW, 30000); }); return y - 84; }
+/* Pedido do dono (25/12): na folha do Empilhador sai só a quantidade dividida entre as lojas; o que ficou para separar depois não entra. */
+function soDividido(i) {
+  const c = i.calc || {}, L = Object.values(c.porLoja || {}); if (c.cx == null || !L.length) return i;
+  const cx = L.reduce((a, v) => a + n_(v), 0); if (cx === c.cx) return i;
+  const calc = Object.assign({}, c, { cx }); if (c.P) { calc.n = Math.floor(cx / c.P); calc.rest = cx % c.P; }
+  return Object.assign({}, i, { calc });
+}
 function desenharFolhaPdf(doc, F, primeira, semMarca) {
   if (F.desenho) { if (!primeira) doc.addPage(); F.desenho(doc); doc.__semMarca = Object.assign(doc.__semMarca || {}, { [doc.getNumberOfPages()]: 1 }); return; }
   const PW = doc.internal.pageSize.getWidth(), PH = doc.internal.pageSize.getHeight(), XR = PW - 32, util = PH - 36 - 84;
@@ -170,17 +178,20 @@ function desenharFolhaPdf(doc, F, primeira, semMarca) {
   // grupos: cada loja fica junta (a memória de uma loja = vários blocos); uma loja nunca começa no fim da página para ser cortada
   const grupos = []; F.blocos.forEach(b => { const cur = grupos[grupos.length - 1]; if (b.loja !== undefined || !cur || cur[0].loja === undefined || b.pag) grupos.push([b]); else cur.push(b); });
   let y = 84;
+  const cont = {};   // item 17 (dono, 25/12): página de continuação diz de qual loja é
   grupos.forEach((G, k) => {
     let s = 1, h = medirGrupo(G, 1, PW);
     if (F.umaPagina && h > util) { for (s = 0.95; s >= 0.5; s -= 0.05) { h = medirGrupo(G, s, PW); if (h <= util) break; } }   // memória: a loja inteira numa página
     if (k > 0 && (G[0].pag || (y + h > PH - 36 && y > 84))) { doc.addPage(); y = 84; }
+    const p0 = doc.getNumberOfPages();
     G.forEach(b => { y = blocoPdf(doc, b, y, s, PW, PH); });
+    if (G[0].loja !== undefined) for (let p = p0 + 1; p <= doc.getNumberOfPages(); p++) cont[p] = G[0].loja;
   });
   for (let p = inicioPag; p <= doc.getNumberOfPages(); p++) {   // cabeçalho em todas as páginas desta folha
     doc.setPage(p); doc.setTextColor(0);
     const x0 = semMarca ? 32 : 76;
     if (!semMarca && LOGO_PNG) doc.addImage(LOGO_PNG, 'PNG', 32, 26, 36, 36);
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(15); doc.text(F.titulo, x0, 44);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(15); doc.text(F.titulo + (cont[p] !== undefined ? ' — Loja ' + cont[p] + ' (continuação)' : ''), x0, 44);
     doc.setFont('helvetica', 'normal'); doc.setFontSize(9); if (F.sub) doc.text(F.sub, x0, 58, { maxWidth: XR - 300 });
     doc.text((semMarca ? [] : ['NOX P2']).concat(['Turno ' + turnoBR() + ' · Entrega ' + br(entrega()), 'Responsável: ' + S.resp]), XR, 36, { align: 'right' });
     doc.setLineWidth(1.2); doc.line(32, 70, XR, 70);
@@ -275,6 +286,22 @@ new ResizeObserver(() => { if (!$('v-folhas').hidden) escalaFolha(); }).observe(
 $('fTipo').addEventListener('change', () => { $('fLoja').value = ''; desenhar(); });
 $('fLoja').addEventListener('change', desenhar);
 $('fOri').addEventListener('change', () => { try { localStorage.setItem('noxp2-ori-' + $('fTipo').value, $('fOri').value); } catch (e) {} desenhar(); });
+/* item 13 (dono, 25/12): Ctrl+P em Folhas e PDFs imprime a folha escolhida, não a tela do app */
+function imprimirFolha() {
+  const k = $('fTipo').value, F0 = FOLHAS[k].fazer(); if (!F0.blocos.length || F0.blocos.every(b => !b.rows.length)) { aviso('Nada para imprimir ainda.', 'bad'); return; }
+  const lj = !FOLHAS[k].semFiltro && !$('fLojaL').hidden ? $('fLoja').value : '*', doc = gerarPdf([Object.assign({}, F0, { blocos: blocosDaLoja(F0.blocos, lj) })], $('fOri').value); if (!doc) return;
+  // as páginas do PDF viram imagens e só elas vão para a impressora (a proteção do app não deixa abrir o PDF num quadro)
+  const ir = async () => { try {
+    const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(doc.output('arraybuffer')) }).promise; let box = $('impArea'); if (box) box.remove(); box = document.createElement('div'); box.id = 'impArea';
+    let deitada = false;
+    for (let n = 1; n <= pdf.numPages; n++) { const pg = await pdf.getPage(n), vp = pg.getViewport({ scale: 2.2 }), cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height; if (n === 1) deitada = vp.width > vp.height;
+      await pg.render({ canvasContext: cv.getContext('2d'), viewport: vp, intent: 'print' }).promise; box.appendChild(cv); }
+    const st = document.createElement('style'); st.textContent = '@page{size:A4 ' + (deitada ? 'landscape' : 'portrait') + ';margin:0}'; box.appendChild(st); document.body.appendChild(box);
+    window.addEventListener('afterprint', () => box.remove(), { once: true }); window.print();
+  } catch (e) { console.error(e); aviso('Não consegui abrir a impressão: use Baixar PDF.', 'bad'); } };
+  if (k === 'mc') mcConferir(pesoPreenchido(), ir); else ir();
+}
+window.addEventListener('keydown', e => { if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || (e.key || '').toLowerCase() !== 'p' || telaAtual !== 'folhas' || !$('modal').hidden || !window.jspdf) return; e.preventDefault(); imprimirFolha(); }, true);
 function nomeArq(base) { return base + '_' + stamp() + '.pdf'; }
 $('baixar').addEventListener('click', async () => {
   const k = $('fTipo').value, F0 = FOLHAS[k].fazer(); if (!F0.blocos.length || F0.blocos.every(b => !b.rows.length)) { aviso('Nada para gerar ainda.', 'bad'); return; }

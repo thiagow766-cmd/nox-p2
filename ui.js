@@ -8,7 +8,7 @@ function rota() {
   if (typeof segPode === 'function' && !segPode(v)) { const p = typeof acPrimeira === 'function' ? acPrimeira() : 'painel'; if (v !== 'painel' || p !== 'painel') aviso('Você não tem permissão para esta tela.', 'bad'); v = p; if (location.hash !== '#' + v) { history.replaceState(null, '', '#' + v); } }
   telaAtual = v;
   const na = document.querySelector('#nav a[data-v="' + v + '"]'), gp = na ? (function (a) { let p = a.previousElementSibling; while (p && p.tagName !== 'H4') p = p.previousElementSibling; return p ? p.textContent : ''; })(na) : '';
-  $('crumb').innerHTML = esc(gp) + ' / <b>' + esc(na ? na.textContent.replace(/\s*\d+\s*$/, '').trim() : '') + '</b>';
+  $('crumb').innerHTML = esc(gp) + ' / <b>' + esc(na ? na.textContent.replace(/\s*\d+(\s*\/\s*\d+)?\s*$/, '').trim() : '') + '</b>';
   VIEWS.forEach(k => { $('v-' + k).hidden = k !== v; });
   document.querySelectorAll('#nav a[data-v]').forEach(a => a.classList.toggle('on', a.dataset.v === v));
   desenhar();

@@ -239,6 +239,22 @@ $('v-triagem').addEventListener('keydown', e => { const t = e.target; if ((e.key
   if (e.key.toLowerCase() === 'd' && t.dataset.mk) { e.preventDefault(); const c = t.dataset.mk, x = CSS.escape(c), nm = document.querySelector('#v-triagem .nm[data-c="' + x + '"]'); if (nm) nm.click(); const m = document.querySelector('#v-triagem input[data-mk="' + x + '"]'); if (m) m.focus(); return; }
   if (!t.classList.contains('nm') || !t.dataset.act || e.key.toLowerCase() === 'd') return;
   e.preventDefault(); const c = t.dataset.c; t.click(); const n = document.querySelector('#v-triagem .nm[data-c="' + CSS.escape(c) + '"]'); if (n) n.focus(); });
+/* item 7 (dono, 25/12): ↑ ↓ vão ao mesmo botão do cartão de cima ou de baixo; ← → andam entre os botões do cartão.
+   item 8: Ctrl+Enter vai para o próximo produto pendente, aberto, com o cursor no campo que falta. */
+function triPapel(t) { if (t.dataset.mk !== undefined) return 'input[data-mk]'; if (t.classList.contains('nm')) return '.nm'; if (t.dataset.act) return '[data-act="' + t.dataset.act + '"]' + (t.dataset.v ? '[data-v="' + t.dataset.v + '"]' : ''); return ''; }
+function triProximoPendente(de) {
+  const L = [...document.querySelectorAll('#v-triagem article.it')]; if (!L.length) return;
+  const i0 = L.indexOf(de), ordem = L.slice(i0 + 1).concat(L.slice(0, i0 + 1)), alvo = ordem.find(a => a.classList.contains('bad'));
+  if (!alvo) { aviso('Nenhum produto pendente nesta lista.'); return; }
+  const c = alvo.dataset.it; if (!aberto[c]) { aberto[c] = true; desenhar(); }
+  const a = document.querySelector('#v-triagem article.it[data-it="' + CSS.escape(c) + '"]'); if (!a) return;
+  const f = a.querySelector('.ib input.miss') || a.querySelector('.seg button.on') || a.querySelector('.seg button'); if (f) { a.scrollIntoView({ block: 'nearest' }); f.focus(); if (f.select) f.select(); }
+}
+$('v-triagem').addEventListener('keydown', e => { const t = e.target, art = t.closest && t.closest('article.it');
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.altKey) { e.preventDefault(); e.stopPropagation(); if (art && t.tagName === 'INPUT' && t.dataset.f) t.blur(); setTimeout(() => triProximoPendente(art ? document.querySelector('#v-triagem article.it[data-it="' + CSS.escape(art.dataset.it) + '"]') : null), 0); return; }
+  if (!art || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || !/^Arrow/.test(e.key)) return; const p = triPapel(t); if (!p) return;
+  if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { const L = [...document.querySelectorAll('#v-triagem article.it')], n = L[L.indexOf(art) + (e.key === 'ArrowDown' ? 1 : -1)]; e.preventDefault(); const f = n && (n.querySelector(p) || n.querySelector('input[data-mk]')); if (f) { n.scrollIntoView({ block: 'nearest' }); f.focus(); } return; }
+  const B = [...art.querySelector('.ih').querySelectorAll('input[data-mk], .nm, button')], k = B.indexOf(t); if (k < 0) return; e.preventDefault(); const f = B[k + (e.key === 'ArrowRight' ? 1 : -1)]; if (f) f.focus(); });
 $('v-triagem').addEventListener('input', e => { if (e.target.id !== 'busca') return; busca = e.target.value; const p = e.target.selectionStart; desenhar(); const b = $('busca'); b.focus(); try { b.setSelectionRange(p, p); } catch (x) {} });
 /* Data do Turno (F-032, 18/12): enquanto a pessoa digita, o navegador monta datas no meio do caminho (01/12, ano 0002,
    0020…). Gravar cada uma criava dias falsos na Expedição e chegou a regravar um dia já fechado. Agora a data digitada
@@ -285,7 +301,7 @@ $('exemplo').addEventListener('click', () => {
 /** Checklist do fim do turno (14/12): o que ainda falta antes do Novo dia. [{ok, txt, v (tela)}] */
 function checklistTurno() {
   const C = [], add = (ok, txt, v) => C.push({ ok, txt, v }); let T = []; try { T = itens(); } catch (e) {}
-  const cl = T.filter(i => !i.tipo).length; add(!cl, cl ? cl + ' produto(s) ainda a classificar' : 'Todos os produtos classificados', 'triagem');
+  const sc = T.filter(i => !i.tipo), cl = sc.length; add(!cl, cl ? cl + ' produto(s) ainda a classificar — ficaram de fora da Folha de separação: ' + sc.slice(0, 6).map(i => i.prod).join(', ') + (cl > 6 ? ' e mais ' + (cl - 6) : '') : 'Todos os produtos classificados', 'triagem');
   try { const P = pesoPreenchido(), sp = Object.values(P.semPeso).reduce((a, b) => a + b, 0), tem = P.lojas.length || sp;
     if (tem) { add(!sp, sp ? sp + ' linha(s) da pesagem sem peso bruto' : 'Pesagem completa', 'peso'); add(!!S.mcTs, S.mcTs ? 'Memória de cálculo gerada (' + S.mcTs + ')' : 'Memória de cálculo ainda não gerada (PDF ou Word)', 'memoria'); } } catch (e) {}
   try { const D = dadosSeparacao(), semU = D.filter(g => g.U.length && !equipeSep(g.loja, 'u').length).map(g => g.loja), semP = D.filter(g => g.P.length && !equipeSep(g.loja, 'p').length).map(g => g.loja);

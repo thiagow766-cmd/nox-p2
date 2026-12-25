@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T17:07:52.282Z",
+ "atualizado": "2026-12-25T19:00:59.401Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.18",
@@ -1876,11 +1876,11 @@
    "tela": "geral",
    "titulo": "Caminho no alto mostra pedaço do contador do menu: 'Turno / Empilhador 0/' e 'Turno / Pesagem 0/'",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T09:53:11.847Z",
-   "atualizado": "2026-12-19T02:29:59.063Z",
+   "atualizado": "2026-12-25T19:00:58.371Z",
    "historico": [
     {
      "quando": "2026-12-18T09:53:11.847Z",
@@ -1907,6 +1907,14 @@
      "status": "aberto",
      "por": "testador",
      "nota": "Prova do caminho parado: .tribunal/cenarios/C1-R02/empilhador-turno-completo.json foto 78-tudo-conferido (rastro .tribunal/evidencias/20261218-214431-empilhador-turno-completo-so-com-teclado-quem-desc/rastro.md passo 78): menu 'Empilhador 13/13', caminho 'Turno / Empilhador 0/'."
+    },
+    {
+     "quando": "2026-12-25T19:00:58.371Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.30, pedido do dono em 25/12"
     }
    ],
    "detalhe": "Com o pedido de exemplo, Enter no menu em Empilhador (passo 4 ❌) e em Pesagem (passo 6 ❌): o caminho no alto fica 'Turno / Empilhador 0/' e 'Turno / Pesagem 0/' (foto 04-empilhador-caminho-no-alto). rota() em ui.js tira só o último número do nome do link (replace(/\\s*\\d+\\s*$/, '')), e os contadores do Empilhador e da Pesagem são 'feitos/total' (0/13, 0/43). Na Triagem (contador '1') fica certo.",
@@ -3339,11 +3347,11 @@
    "tela": "triagem",
    "titulo": "Triagem: setas para andar entre os cartões (↑ ↓ vão ao mesmo botão do cartão de cima ou de baixo, ← → entre os botões do cartão) e cada fileira de botões de loja vira uma parada só do Tab",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "inovador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T20:59:31.109Z",
-   "atualizado": "2026-12-19T02:33:00.288Z",
+   "atualizado": "2026-12-25T19:00:58.471Z",
    "historico": [
     {
      "quando": "2026-12-18T20:59:31.109Z",
@@ -3358,6 +3366,14 @@
      "por": "juiz",
      "rodada": "C1-R02",
      "nota": "Procedente como melhoria: ligada a problema medido na R01 (rastro 20261218-100609: 42 Tab + Enter + 7 Tab + Enter + 36 Tab = 87 teclas até as caixas do CONTRA FILE; Triagem com nota 1 de teclado) e visível no código (triagem.js:19-22: 5 paradas de Tab por cartão fechado, mais as fileiras de botões por loja). Não contraria decisão: estende a v0.20.0 (setas em todo o app) aos botões do cartão; não está nas 'Ideias recusadas por agora' nem nas barradas. Média mantida."
+    },
+    {
+     "quando": "2026-12-25T19:00:58.471Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.30, pedido do dono em 25/12"
     }
    ],
    "ref": [
@@ -3378,11 +3394,11 @@
    "tela": "triagem",
    "titulo": "Triagem: Ctrl+Enter leva ao próximo produto pendente (a classificar ou com campo que falta), já com o cartão aberto e o cursor no campo amarelo; resolver uma pendência custou 87 teclas na R01",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "inovador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T20:59:31.173Z",
-   "atualizado": "2026-12-19T02:33:00.339Z",
+   "atualizado": "2026-12-25T19:00:58.537Z",
    "historico": [
     {
      "quando": "2026-12-18T20:59:31.173Z",
@@ -3397,6 +3413,14 @@
      "por": "juiz",
      "rodada": "C1-R02",
      "nota": "Procedente como melhoria: ligada às 87 teclas medidas na R01 para resolver uma pendência (rastro 20261218-100609, passos 1-6); o app já sabe o que falta (pend(i) e campos .miss). Ctrl+Enter não está em uso no app (ui.js:179 deixa passar Enter com Ctrl). Não contraria decisão nem ideia recusada. Média mantida. No conserto, o cursor deve pousar no nome ou na caixinha do cartão, nunca num botão de tipo (Enter a mais classifica; ver F-042)."
+    },
+    {
+     "quando": "2026-12-25T19:00:58.537Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.30, pedido do dono em 25/12"
     }
    ],
    "ref": [
@@ -5875,11 +5899,11 @@
    "tela": "memoria",
    "titulo": "Memória de cálculo: depois do Novo dia não há como reimprimir a memória de ontem sem reabrir o turno com senha de administrador",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R03",
    "criado": "2026-12-24T19:46:11.615Z",
-   "atualizado": "2026-12-24T20:27:27.039Z",
+   "atualizado": "2026-12-25T19:00:58.602Z",
    "historico": [
     {
      "quando": "2026-12-24T19:46:11.615Z",
@@ -5906,6 +5930,14 @@
      "status": "aberto",
      "por": "inovador",
      "nota": "Inovador, desenho: lista 'Dia' na tela Memória, somente leitura, a partir de M.memHist (já guarda bruto, taras, fornecedor e ext; ~400 dias). Custo pequeno a médio. Cuidado: folhas.js:142 carimba Turno, Entrega e Responsável do turno ABERTO no PDF; reaproveitar pdfMemorias sem passar a data do dia escolhido sairia com a data errada. Marcar 'Reimpressão' e não chamar marcarMemoria/cpEnviar. Depende do F-108 (memória guardada não pode sumir)."
+    },
+    {
+     "quando": "2026-12-25T19:00:58.602Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.30, pedido do dono em 25/12"
     }
    ],
    "ref": [
@@ -6252,11 +6284,11 @@
    "tela": "peso",
    "titulo": "Pesagem sem média de caixa cadastrada: peso 100 vezes maior (31250 no lugar de 312,50) é aceito como ok, sem aviso",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R03",
    "criado": "2026-12-24T19:50:51.631Z",
-   "atualizado": "2026-12-24T20:17:32.154Z",
+   "atualizado": "2026-12-25T19:00:58.666Z",
    "historico": [
     {
      "quando": "2026-12-24T19:50:51.631Z",
@@ -6271,6 +6303,14 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "Reproduzido (T-110). Melhoria: sem média não há referência definida."
+    },
+    {
+     "quando": "2026-12-25T19:00:58.666Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.30, pedido do dono em 25/12"
     }
    ],
    "detalhe": "Pedido de exemplo sem M.medias; 31250 + Enter no CONTRA FILE (12 cx). Com média cadastrada a linha fica \"fora da média\" (cenário pesagem-erro-fora-da-media, passou).",
@@ -6482,11 +6522,11 @@
    "tela": "memoria",
    "titulo": "Memória de cálculo: quadro 'Conferir antes de gerar' com cada lote suspeito e Enter para ir direto ao campo dele na Pesagem",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "inovador",
    "rodada": "C1-R03",
    "criado": "2026-12-24T20:27:26.966Z",
-   "atualizado": "2026-12-24T20:43:45.440Z",
+   "atualizado": "2026-12-25T19:00:58.733Z",
    "historico": [
     {
      "quando": "2026-12-24T20:27:26.966Z",
@@ -6501,6 +6541,14 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "Reproduzido: memoria-lote-errado falha (negativo e sem tara não aparecem na tela). Proposta de melhoria ligada a F-096/F-097."
+    },
+    {
+     "quando": "2026-12-25T19:00:58.733Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.30, pedido do dono em 25/12"
     }
    ],
    "ref": [
@@ -7097,11 +7145,11 @@
    "tela": "memoria",
    "titulo": "Memória de cálculo em PDF: loja com 11 lotes ou mais sai em 2 páginas, e a 2ª (legenda) não diz de qual loja é",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R03",
    "criado": "2026-12-24T20:29:22.339Z",
-   "atualizado": "2026-12-24T20:43:46.088Z",
+   "atualizado": "2026-12-25T19:00:58.796Z",
    "historico": [
     {
      "quando": "2026-12-24T20:29:22.339Z",
@@ -7116,6 +7164,14 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "reproduzido: 10 lotes 1 página, 11+ 2 páginas; no mem14.pdf a página 2 tem só a Legenda, sem a loja."
+    },
+    {
+     "quando": "2026-12-25T19:00:58.796Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.30, pedido do dono em 25/12"
     }
    ],
    "detalhe": "Com 10 lotes: 1 página; 11, 12, 14, 20, 25: 2 páginas. Com 14, a página 2 tem só 'Legenda:' e os lotes, sem 'Loja destino'. O botão promete '1 loja por página'; a folha vai para a loja.",
@@ -7455,11 +7511,11 @@
    "tela": "pallets",
    "titulo": "Pallets 3D: a legenda de baixo é escrita por cima do desenho e tampa o pallet incompleto",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:08:47.771Z",
-   "atualizado": "2026-12-24T21:27:19.255Z",
+   "atualizado": "2026-12-25T19:00:58.863Z",
    "historico": [
     {
      "quando": "2026-12-24T21:08:47.771Z",
@@ -7474,6 +7530,14 @@
      "por": "juiz",
      "rodada": "C1-R04",
      "nota": "Visto na foto final de pallets-navegacao: as duas linhas da legenda passam por cima do estrado do pallet incompleto (as caixas continuam visíveis)."
+    },
+    {
+     "quando": "2026-12-25T19:00:58.863Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.30, pedido do dono em 25/12"
     }
    ],
    "detalhe": "Em 1536×864, produto IOG (o primeiro da lista): 'na tela: 1 pallet cheio…' fica sobre o pallet incompleto.",
@@ -7672,11 +7736,11 @@
    "tela": "folhas",
    "titulo": "Folhas e PDFs: a Folha de separação sai sem o produto ainda não classificado (11 linhas, 11 lojas no exemplo) e nada avisa na hora de gerar",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:10:18.415Z",
-   "atualizado": "2026-12-24T21:27:19.575Z",
+   "atualizado": "2026-12-25T19:00:58.933Z",
    "historico": [
     {
      "quando": "2026-12-24T21:10:18.415Z",
@@ -7691,6 +7755,14 @@
      "por": "juiz",
      "rodada": "C1-R04",
      "nota": "Conferido: 157 pré no estado, 146 linhas no PDF, 0 LINGUICA; 11 pré em 11 lojas são dela. Ficar fora é o esperado; o pedido é só o aviso."
+    },
+    {
+     "quando": "2026-12-25T19:00:58.933Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.30, pedido do dono em 25/12"
     }
    ],
    "detalhe": "Pedido de exemplo: LINGUICA CHURRASCO SADIA KG (570043, 10.575 un) está sem classificar. A folha baixada tem 146 das 157 pré-transferências; as 11 que faltam são dela. Nem a tela nem o download avisam; só o Painel (13 de 14) e o Resumo do dia mostram.",
@@ -7704,11 +7776,11 @@
    "tela": "folhas",
    "titulo": "Folhas e PDFs: Ctrl+P imprime a tela do app (menu, botões e a prévia encolhida), não a folha",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:10:18.478Z",
-   "atualizado": "2026-12-24T21:27:19.637Z",
+   "atualizado": "2026-12-25T19:00:59.001Z",
    "historico": [
     {
      "quando": "2026-12-24T21:10:18.478Z",
@@ -7733,6 +7805,14 @@
       ]
      },
      "nota": "Confirmado no código: nenhum @media print nem window.print no app. As 7 páginas impressas não foram refeitas pelo Juiz. Baixada para baixa e melhoria: Baixar PDF é o caminho previsto e funciona."
+    },
+    {
+     "quando": "2026-12-25T19:00:59.001Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.30, pedido do dono em 25/12"
     }
    ],
    "detalhe": "Não há botão Imprimir nem CSS de impressão (app.css sem @media print). Com o pedido de exemplo, a impressão da tela (Chromium headless, page.pdf A4 paisagem) deu 7 páginas, com as 12 páginas da folha em miniatura ao lado do menu. O caminho que funciona é Baixar PDF e imprimir o arquivo. Ctrl+P no Chrome do PC do trabalho não foi testado.",
@@ -8353,11 +8433,11 @@
    "tela": "tv",
    "titulo": "Modo TV: no mês com as 32 lojas o mapa de calor é cortado embaixo e as últimas lojas não aparecem (a TV não rola)",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R05",
    "criado": "2026-12-24T21:56:58.686Z",
-   "atualizado": "2026-12-24T22:05:57.321Z",
+   "atualizado": "2026-12-25T19:00:59.073Z",
    "historico": [
     {
      "quando": "2026-12-24T21:56:58.686Z",
@@ -8372,6 +8452,14 @@
      "por": "juiz",
      "rodada": "C1-R05",
      "nota": "reproduzido em 864 e 1080; foto 09-mapa: última linha visível é a loja 30. app.css:306 e 314; tv.js:11-22"
+    },
+    {
+     "quando": "2026-12-25T19:00:59.073Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.30, pedido do dono em 25/12"
     }
    ],
    "detalhe": "32 lojas e 17 dias lançados. Em 1536x864 a lista visível termina na loja 30 (31 a 37 ficam fora); em 1920x1080 termina na 31 (32 a 37 fora). body.tvon tem overflow:hidden e não há rolagem nem segunda página. Fotos 09-mapa.png dos cenários tv-mes-cheio-864 e tv-mes-cheio-1080.",
@@ -11622,11 +11710,11 @@
    "tela": "rendimento",
    "titulo": "Rendimento carne: no monitor 1536x864 a coluna Quem separou fica cortada e o botão × fica fora da tela",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R07",
    "criado": "2026-12-24T23:59:02.205Z",
-   "atualizado": "2026-12-25T00:08:23.009Z",
+   "atualizado": "2026-12-25T19:00:59.143Z",
    "historico": [
     {
      "quando": "2026-12-24T23:59:02.205Z",
@@ -11641,6 +11729,14 @@
      "por": "juiz",
      "rodada": "C1-R07",
      "nota": "conferido na foto 32-desatualizado.png em 1536x864; rendimento.js:81-86"
+    },
+    {
+     "quando": "2026-12-25T19:00:59.143Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.30, pedido do dono em 25/12"
     }
    ],
    "detalhe": "Foto fotos/32-desatualizado.png: a tabela passa da largura; o rastro marca o × com foco como fora da tela.",
@@ -12289,11 +12385,11 @@
    "tela": "medias",
    "titulo": "Médias: não dá para corrigir nem apagar uma média errada — depois que o Ctrl+Z não alcança, a caixa cheia errada continua valendo no alerta da Pesagem",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R08",
    "criado": "2026-12-25T01:16:43.956Z",
-   "atualizado": "2026-12-25T01:29:03.530Z",
+   "atualizado": "2026-12-25T19:00:59.211Z",
    "historico": [
     {
      "quando": "2026-12-25T01:16:43.956Z",
@@ -12308,6 +12404,14 @@
      "por": "juiz",
      "rodada": "C1-R08",
      "nota": "confirmado no codigo: M.medias so e gravado em core.js:494 e cadastros.js:112; tabela cadastros.js:127 so leitura"
+    },
+    {
+     "quando": "2026-12-25T19:00:59.211Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.30, pedido do dono em 25/12"
     }
    ],
    "detalhe": "A tabela Médias guardadas é só leitura (cadastros.js:127); os únicos que gravam M.medias são a atualização pela pesagem e a importação da planilha.",
@@ -12602,11 +12706,11 @@
    "tela": "relatorios",
    "titulo": "Relatórios: texto editado à mão não acompanha correção na Expedição; o PDF sai com 40 itens no texto e 100 nos quadros",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R08",
    "criado": "2026-12-25T01:16:57.341Z",
-   "atualizado": "2026-12-25T01:29:04.004Z",
+   "atualizado": "2026-12-25T19:00:59.276Z",
    "historico": [
     {
      "quando": "2026-12-25T01:16:57.341Z",
@@ -12627,6 +12731,14 @@
       ]
      },
      "nota": "confirmado no codigo: relatorios.js:155 (folhaRel) e a tela usam o texto editado. Manter o texto e proposital (etiqueta 'editado'); falta aviso de numeros mudados. O cenario sera refeito"
+    },
+    {
+     "quando": "2026-12-25T19:00:59.276Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.30, pedido do dono em 25/12"
     }
    ],
    "detalhe": "Editei o texto, o lançamento do dia foi corrigido (20 para 80). O texto continua 'Itens expedidos: 40', vai para Copiar e para o começo do PDF (relatorios.js:155), com os quadros em 100. A única marca é a etiqueta 'editado'. A correção foi feita por preparo (js) no cenário.",
@@ -12640,11 +12752,11 @@
    "tela": "relatorios",
    "titulo": "Relatórios: quando o período anterior não tem peso, o texto para a gerência sai com parênteses vazios: 'Peso: 1,22 t ()'",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R08",
    "criado": "2026-12-25T01:16:57.404Z",
-   "atualizado": "2026-12-25T01:29:04.064Z",
+   "atualizado": "2026-12-25T19:00:59.335Z",
    "historico": [
     {
      "quando": "2026-12-25T01:16:57.404Z",
@@ -12659,6 +12771,14 @@
      "por": "juiz",
      "rodada": "C1-R08",
      "nota": "reproduzido: relatorios-semana passo 7 mostra '1,22 t ()'. relatorios.js:109"
+    },
+    {
+     "quando": "2026-12-25T19:00:59.335Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.30, pedido do dono em 25/12"
     }
    ],
    "detalhe": "relatorios.js:109 escreve os parênteses mesmo com setaTxt vazio.",
@@ -13290,11 +13410,11 @@
    "tela": "geral",
    "titulo": "PC dividido: não há atalho para travar a tela; pelo teclado são 23 a 32 Tab até o botão \"Travar\" e a busca Ctrl+K não o acha",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R09",
    "criado": "2026-12-25T02:31:16.037Z",
-   "atualizado": "2026-12-25T02:47:02.433Z",
+   "atualizado": "2026-12-25T19:00:59.400Z",
    "historico": [
     {
      "quando": "2026-12-25T02:31:16.037Z",
@@ -13315,6 +13435,14 @@
       ]
      },
      "nota": "confirmado: Ctrl+K 'travar' = Nada encontrado; 23 Tab (encarregado) e 29 Shift+Tab (administrador) do comeco da pagina. Nao e falha de teclado (chega-se ao botao): acrescimo. busca.js:9-13."
+    },
+    {
+     "quando": "2026-12-25T19:00:59.400Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.30, pedido do dono em 25/12"
     }
    ],
    "detalhe": "Quem sai do PC precisa travar. O caminho medido do começo da página até Travar foi de 31 e 32 Tab (administrador) e 23 (encarregado). A busca rápida só lista telas, produtos, lojas e pessoas (busca.js).",

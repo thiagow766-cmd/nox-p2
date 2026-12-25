@@ -404,3 +404,8 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
 - v0.29.27: corrige, antes de publicar, um erro da v0.29.26 em que as folhas PDF saíam sem as linhas; teste novo confere que as linhas saem.
 - v0.29.28: na Triagem, D na caixinha de marcar abre o cartão (o Tab não ganha parada no nome; Enter continua descendo).
 - v0.29.29 (pedido do dono, 25/12): Pesagem sem média de caixa cheia avisa peso absurdo (menos da metade ou mais do dobro do kg da caixa do cadastro; sem ele, mais de 60 kg por caixa); dá para aceitar.
+- v0.29.30 (pedidos do dono, 25/12): aviso no Novo dia com os produtos sem classificar; setas e Ctrl+Enter na Triagem; lista para conferir antes da memória, com atalho ao campo; Alt+L trava a tela; reimprimir memória de outro dia; corrigir/apagar média; Ctrl+P imprime a folha; aviso de relatório editado desatualizado; caminho no alto; loja nas páginas de continuação da memória; legenda ao lado no Pallets 3D; Modo TV encolhe o que não cabe; Rendimento sem coluna cortada; sem parênteses vazios.
+- v0.29.30: folha impressa do Empilhador sai só com a quantidade dividida entre as lojas (a tela continua mostrando o total a descer).
+- v0.29.30: quadro "Quem ajudou o empilhador", separado de "Quem desceu", 1 ponto por palete puxado e 1 por organizar o setor (editável em Pontuação).
+- v0.29.30: Pallets 3D com paletes estimados por loja e aviso de carregamento; caminhão de 15 paletes (editável).
+- Recusados por ora (25/12): aviso de peso longe do pedido, quadro "ficou de fora", mudar o botão "Nunca separar".

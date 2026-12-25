@@ -105,8 +105,8 @@ function textoRel(k, per, ant) {
   L.push('*' + tituloRel(k, per) + '*', 'Expedição noturna · CDP', '');
   if (relSec.exp) {
     L.push('*Expedição*');
-    L.push('• Itens expedidos: ' + nf(T.itens, 0) + (B ? ' (' + setaTxt(T.itens, B.T.itens) + ' vs. ' + (k === 'dia' ? 'dia' : k === 'semana' ? 'semana' : 'mês') + ' anterior)' : ''));
-    L.push('• Peso: ' + nf(T.kg / 1000, 2) + ' t' + (B ? ' (' + setaTxt(T.kg, B.T.kg) + ')' : ''));
+    L.push('• Itens expedidos: ' + nf(T.itens, 0) + (B && setaTxt(T.itens, B.T.itens) ? ' (' + setaTxt(T.itens, B.T.itens) + ' vs. ' + (k === 'dia' ? 'dia' : k === 'semana' ? 'semana' : 'mês') + ' anterior)' : ''));
+    L.push('• Peso: ' + nf(T.kg / 1000, 2) + ' t' + (B && setaTxt(T.kg, B.T.kg) ? ' (' + setaTxt(T.kg, B.T.kg) + ')' : ''));
     L.push('• Lojas separadas: ' + nf(T.lojas, 0) + (per.datas.length > 1 ? ' em ' + per.datas.length + ' dias' : ''));
     L.push('• Conferências: ' + nf(T.totConf, 0) + ' · Pendências: ' + (T.pend || 'nenhuma'));
     const ts = D.top('sep', 1)[0], tp = D.top('pesos', 1)[0], tc = D.top('totConf', 1)[0];
@@ -239,6 +239,8 @@ TELAS.relatorios = function () {
   const per = O[i], ant = O[i + 1] || null, F = folhaRel(relK, per, ant), ed = relTxtEditado(relK, per), txt = ed || textoRel(relK, per, ant);
   h += '<div class="bar"><button class="bt pri" id="rlPdf">' + ICO.pdf + 'Baixar PDF</button><button class="bt" id="rlCopiar">Copiar texto (WhatsApp / e-mail)</button><button class="bt" id="rlXls">' + ICO.xls + 'Planilha (.xlsx)</button><span class="hint">' + (ant ? 'Comparando com: ' + esc(ant.nome.trim()) : 'Sem período anterior para comparar.') + '</span></div>';
   h += '<div class="relg"><div class="sheetwrap" id="rlWrap"><div class="sheet pdfprev" id="rlPrev"><p class="hint" style="padding:16px">Montando o relatório…</p></div></div><div class="card"><div class="hd"><h3>Texto para copiar</h3><span class="sub">O que você mudar aqui vai para o PDF (tabela de texto no começo)</span><div class="r"><span class="st w" id="rlEdTag"' + (ed ? '' : ' hidden') + '>editado</span> <button class="bt sm" id="rlTxtAuto">Voltar ao texto automático</button></div></div><div class="bd"><textarea class="in" id="rlTxt" rows="24" style="width:100%;font:12.5px/1.45 ui-monospace,Consolas,monospace">' + esc(txt) + '</textarea></div></div></div>';
+  const base = ((M.relBase || {})[relChave(relK, per)]);
+  if (ed && base && base !== textoRel(relK, per, ant)) h = h.replace('<div class="relg">', '<p class="msg bad" id="rlVelho">Os números mudaram depois que você escreveu este texto: o PDF sai com o texto antigo. Confira, ou use “Voltar ao texto automático”.</p><div class="relg">');   // item 14 (dono, 25/12)
   $('v-relatorios').innerHTML = h;
   const doc = relatorioPdf(relK, per, ant); if (doc) pdfNaTela($('rlPrev'), doc, $('rlWrap').clientWidth - 40);
 };
@@ -253,7 +255,7 @@ $('v-relatorios').addEventListener('click', async e => {
   const O = opcoesPainel(relK), i = O.findIndex(o => o.id === relId), per = O[i], ant = O[i + 1] || null; if (!per) return;
   if (t.id === 'rlPdf') { const doc = relatorioPdf(relK, per, ant); if (doc) await baixarArquivo('RELATORIO_' + relK.toUpperCase() + '_' + s_(per.id).replace(/-/g, '') + '.pdf', doc.output('arraybuffer')); return; }
   if (t.id === 'rlXls') { if (!window.XLSX) { aviso(semLib('o gerador de planilha'), 'bad'); return; } await baixarArquivo('RELATORIO_' + relK.toUpperCase() + '_' + s_(per.id).replace(/-/g, '') + '.xlsx', planilhaRel(relK, per)); return; }
-  if (t.id === 'rlTxtAuto') { const volta = () => { if (M.relTxt) delete M.relTxt[relChave(relK, per)]; mudou(); desenhar(); aviso('Texto e PDF voltaram ao automático.'); };   // F-249: apagar o texto escrito à mão só confirmando
+  if (t.id === 'rlTxtAuto') { const volta = () => { if (M.relTxt) delete M.relTxt[relChave(relK, per)]; if (M.relBase) delete M.relBase[relChave(relK, per)]; mudou(); desenhar(); aviso('Texto e PDF voltaram ao automático.'); };   // F-249: apagar o texto escrito à mão só confirmando
     if (!relTxtEditado(relK, per)) { volta(); return; }
     janela('Apagar o texto escrito à mão?', '<p>Volta ao texto automático deste período.</p>', [['Apagar o meu texto', 'dng', volta], ['Cancelar', '', null]], 1); return; }
   if (t.id === 'rlCopiar') { const v = $('rlTxt').value; try { await navigator.clipboard.writeText(v); aviso('Texto copiado. Cole no WhatsApp ou no e-mail.'); } catch (err) { $('rlTxt').select(); aviso('Selecionei o texto: aperte Ctrl+C para copiar.'); } return; }
@@ -269,7 +271,8 @@ $('v-relatorios').addEventListener('input', e => {
   if (e.target.id !== 'rlTxt') return;
   const O = opcoesPainel(relK), i = O.findIndex(o => o.id === relId), per = O[i], ant = O[i + 1] || null; if (!per) return;
   M.relTxt = M.relTxt || {}; const auto = textoRel(relK, per, ant), v = e.target.value;
-  if (v.trim() === auto.trim()) delete M.relTxt[relChave(relK, per)]; else M.relTxt[relChave(relK, per)] = v;
+  M.relBase = M.relBase || {};
+  if (v.trim() === auto.trim()) { delete M.relTxt[relChave(relK, per)]; delete M.relBase[relChave(relK, per)]; } else { M.relTxt[relChave(relK, per)] = v; if (!M.relBase[relChave(relK, per)]) M.relBase[relChave(relK, per)] = auto; }
   salvar(); const lb = $('rlEdTag'); if (lb) lb.hidden = !relTxtEditado(relK, per);
   clearTimeout(_tRelTxt); _tRelTxt = setTimeout(() => { const doc = relatorioPdf(relK, per, ant); if (doc && $('rlPrev')) pdfNaTela($('rlPrev'), doc, $('rlWrap').clientWidth - 40); }, 700);
 });

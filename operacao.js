@@ -45,10 +45,24 @@ TELAS.empilhador = function () {
     });
     h += '<p><b>Total geral: ' + nf(tC) + ' caixas</b></p>';
   }
-  $('v-empilhador').innerHTML = h + dlDesceu() + '<p class="hint">Quem desceu: digite o nome (o começo basta; vírgula para mais de um). Os pallets do produto contam ponto para quem desceu. <b>+</b> = ressuprimento: quando outra pessoa precisou descer mais pallets para completar a demanda, anote “NOME desceu mais N pallets” — esses pallets vão para ela e saem da conta de quem começou.</p>';
+  $('v-empilhador').innerHTML = h + ajudaHtml() + dlDesceu() + '<p class="hint">Quem desceu: digite o nome (o começo basta; vírgula para mais de um). Os pallets do produto contam ponto para quem desceu. <b>+</b> = ressuprimento: quando outra pessoa precisou descer mais pallets para completar a demanda, anote “NOME desceu mais N pallets” — esses pallets vão para ela e saem da conta de quem começou.</p>';
 };
 $('v-empilhador').addEventListener('click', e => { if (e.target.closest('#empCp')) { const T = itens(); copiarCodigos(T.filter(i => i.tipo === 'unidade').concat(T.filter(i => i.tipo === 'peso')).map(i => i.cod), 'empilhador'); return; } const b = e.target.closest('#empModo [data-m]'); if (b) { empModo = b.dataset.m; desenhar(); } });
 $('v-empilhador').addEventListener('change', e => { const c = e.target.dataset.emp; if (!c) return; if (e.target.checked) S.emp[c] = 1; else delete S.emp[c]; mudou(); desenhar(); });
+
+/* Ajudante do empilhador (pedido do dono, 25/12): quadro separado de "Quem desceu", com pontuação própria. */
+function ajudaHtml() {
+  return '<div class="card" id="ajCard" style="margin-top:16px"><div class="hd"><h3>Quem ajudou o empilhador</h3><span class="sub">puxar pallets ou organizar o setor · conta ponto à parte</span></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Nome</th><th class="n">Pallets puxados</th><th>Organizou o setor</th><th></th></tr></thead><tbody>' +
+    (S.ajuda || []).map((a, k) => '<tr><td><input class="in t" list="dlDesceu" data-ajn="' + k + '" value="' + esc(a.n || '') + '" placeholder="nome"></td><td class="n"><input class="in" inputmode="decimal" data-ajp="' + k + '" value="' + esc(vaz(a.p) ? '' : String(a.p).replace('.', ',')) + '" placeholder="0"></td><td><input type="checkbox" data-ajo="' + k + '"' + (a.org ? ' checked' : '') + ' aria-label="Organizou o setor"></td><td><button class="ac" data-ajx="' + k + '" title="Tirar esta linha">×</button></td></tr>').join('') +
+    '</tbody></table></div><div class="bd"><button class="bt sm" id="ajAdd">+ Ajudante</button></div></div>';
+}
+$('v-empilhador').addEventListener('click', e => { const x = e.target.closest('[data-ajx]');
+  if (e.target.closest('#ajAdd')) { (S.ajuda = S.ajuda || []).push({ n: '', p: '', org: 0 }); mudou(); desenhar(); const n = document.querySelector('#v-empilhador [data-ajn="' + (S.ajuda.length - 1) + '"]'); if (n) n.focus(); return; }
+  if (x) { S.ajuda.splice(Number(x.dataset.ajx), 1); mudou(); desenhar(); const b = $('ajAdd'); if (b) b.focus(); } });
+$('v-empilhador').addEventListener('change', e => { const t = e.target, D = t.dataset, k = D.ajn !== undefined ? D.ajn : D.ajp !== undefined ? D.ajp : D.ajo; if (k === undefined) return; const a = (S.ajuda || [])[Number(k)]; if (!a) return;
+  if (D.ajn !== undefined) { a.n = normNomes(t.value); t.value = a.n; if (normNomes.av.length) aviso(normNomes.av.join(' '), 'bad'); }
+  else if (D.ajp !== undefined) { const v = numV(t.value); a.p = v === '' || !(v >= 0) || v > 200 ? '' : v; t.value = vaz(a.p) ? '' : String(a.p).replace('.', ','); } else a.org = t.checked ? 1 : 0;
+  mudou(); });
 
 /* ---------- Separação das lojas ---------- */
 let sepLoja = (() => { try { return sessionStorage.getItem('noxp2-sepLoja') || '*'; } catch (e) { return '*'; } })(), sepAberto = {};   // F-080 (20/12): o F5 mantém a loja escolhida   // seletores de equipe abertos (loja|tipo); fechados por padrão

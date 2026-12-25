@@ -189,6 +189,9 @@ function segMenu() {
   if (typeof treinoChecar === 'function') setTimeout(treinoChecar, 500);   // login novo: boas-vindas do treinamento
 }
 document.addEventListener('click', e => { if (e.target && e.target.id === 'segSair') segTravar(); });
+// item 10 (dono, 25/12): Alt+L trava a tela na hora (PC dividido)
+window.addEventListener('keydown', e => { if (!e.altKey || e.ctrlKey || e.metaKey || e.code !== 'KeyL') return; e.preventDefault();
+  if (!SEG.on) { aviso('Para travar a tela é preciso ligar a senha em Segurança e login.'); return; } segTravar(); }, true);
 /* ---------- tela "Segurança e login" ---------- */
 TELAS.seguranca = function () {
   let h = topo('Segurança e login', 'Login de cada pessoa da equipe, cargos e permissões, dados criptografados neste PC e trava automática.');

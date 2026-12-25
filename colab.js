@@ -9,6 +9,8 @@ const PTS_REGRAS = [
   ['palSep', 'Pallet separado', 'ponto(s) por pallet', 'Os pallets da loja divididos pelos itens que cada um lançou (separador, atacado, FIFO e pesos).'],
   ['sep', 'Separou o item da divergência aceita', 'pontos a menos', 'Quem separou o item.'],
   ['palPux', 'Pallet descido', 'ponto(s) por pallet', 'Quem desceu no Empilhador (caixas ÷ caixas por pallet, com ressuprimento).'],
+  ['ajPal', 'Ajudou: pallet puxado', 'ponto(s) por pallet', 'Quem ajudou o empilhador (quadro no fim da tela Empilhador).'],
+  ['ajOrg', 'Ajudou: organizou o setor', 'ponto(s) por turno', 'Uma vez por turno para cada pessoa.'],
   ['palCUni', 'Pallet conferido (unidades)', 'ponto(s) por pallet', 'Os pallets da loja divididos entre os conferentes de unidades.'],
   ['aceitaUni', 'Divergência aceita (erro do CD)', 'pontos a menos', 'Divergência que não é de peso, quando há conferente de unidades na loja.'],
   ['lote', 'Lote de peso conferido', 'ponto(s) por lote', 'Conferente do peso, por lote pesado.'],
@@ -31,6 +33,7 @@ const PTS_REGRAS = [
 const PTS_GRUPOS = [
   ['Separação', 'separador, atacado, FIFO e pesos', ['palSep', 'sep']],
   ['Empilhador', 'quem desceu os pallets', ['palPux']],
+  ['Ajudante do empilhador', 'quem ajudou a puxar pallets ou organizar o setor', ['ajPal', 'ajOrg']],
   ['Conferente de unidades', 'coluna Conf. unidades', ['palCUni', 'aceitaUni']],
   ['Conferente de peso', 'coluna Conf. peso', ['lote', 'aceitaPeso', 'kgPasso', 'tol', 'aut']],
   ['Conferente total', 'coluna Conf. total', ['palCTot', 'aceitaTot']],
