@@ -8,7 +8,7 @@
    Nada de senha em texto puro: no aparelho fica só o que é embrulhado/cifrado. Sem servidor: tudo acontece no navegador. */
 'use strict';
 const SEG = { on: false, meta: null, dek: null, dekRaw: null, admk: null, admkRaw: null, user: null, ultAcao: Date.now(), travado: false, erros: 0, esperaAte: 0 };
-const SEG_ITER = 310000, SEG_MIN = 15;
+const SEG_ITER = 600000, SEG_MIN = 15;
 // o que o administrador pode liberar para um encarregado (além do turno)
 const SEG_EXTRA = [['exppainel', 'Painel da expedição'], ['pontos', 'Pontos, índice de acerto e “Quem mais fez”'], ['relatorios', 'Relatórios'], ['divergencias', 'Divergências'], ['cpedidos', 'Controle de pedidos'], ['rendimento', 'Rendimento carne'], ['inventario', 'Inventário']];
 const SEG_TURNO = ['painel', 'triagem', 'atacado', 'empilhador', 'separacao', 'peso', 'memoria', 'pallets', 'folhas', 'expedicao', 'contagem'];
@@ -267,10 +267,11 @@ $('v-seguranca').addEventListener('click', async e => {
   if (t.dataset.sver) { const u = SEG.meta.usuarios.find(x => x.id === t.dataset.sver), el = $('sv_' + u.id); if (el.dataset.vis) { el.textContent = '••••••••'; delete el.dataset.vis; t.textContent = 'Ver'; return; }
     try { el.textContent = segBTxt(await segDecifra(SEG.admk, u.senha)); el.dataset.vis = 1; t.textContent = 'Esconder'; segLog('viu a senha de ' + u.nome); } catch (er) { aviso('Não consegui abrir a senha.', 'bad'); } return; }
   if (t.dataset.stroca) { segTrocarSenha(SEG.meta.usuarios.find(x => x.id === t.dataset.stroca)); return; }
-  if (t.dataset.stira) { const u = SEG.meta.usuarios.find(x => x.id === t.dataset.stira); janela('Tirar ' + u.nome + '?', '<p>' + esc(u.nome) + ' não consegue mais entrar neste PC.</p>', [['Tirar', 'dng', () => { if (typeof nuvemAtiva === 'function' && nuvemAtiva()) nuvemTirarMembro(u).catch(er => aviso('Nuvem: ' + er.message, 'bad')).then(() => salvarJa()); SEG.meta.usuarios = SEG.meta.usuarios.filter(x => x !== u); segLog('tirou o usuário ' + u.nome); salvarJa(); desenhar(); }], ['Cancelar', '', null]]); return; }
+  if (t.dataset.stira) { const u = SEG.meta.usuarios.find(x => x.id === t.dataset.stira); janela('Tirar ' + u.nome + '?', '<p>' + esc(u.nome) + ' não consegue mais entrar neste PC.</p>', [['Tirar', 'dng', () => { (async () => { if (typeof nuvemAtiva === 'function' && nuvemAtiva()) await nuvemTirarMembro(u); SEG.meta.usuarios = SEG.meta.usuarios.filter(x => x !== u); segLog('tirou o usuário ' + u.nome); salvarJa(); desenhar(); })()
+    .catch(er => aviso(u.nome + ' NÃO foi tirado(a): ' + er.message + '. Continuaria com acesso à nuvem. Conecte e tente de novo.', 'bad')); }], ['Cancelar', '', null]]); return; }
   if (t.id === 'snAdd') { const nome = $('snNome').value.trim().toUpperCase(); let s = $('snS').value; if (!nome) { aviso('Digite o nome.', 'bad'); return; }
     if (SEG.meta.usuarios.some(u => normE(u.nome) === normE(nome))) { aviso('Já existe um usuário com esse nome.', 'bad'); return; }
-    if (!s) s = segCodigo().slice(0, 4).toLowerCase() + String(segRnd(1)[0] % 90 + 10); if (s.length < 6) { aviso('A senha precisa de 6 caracteres ou mais.', 'bad'); return; }
+    if (!s) s = segCodigo().slice(0, 4).toLowerCase() + String(segRnd(1)[0] % 9000 + 1000); if (s.length < 8) { aviso('A senha precisa de 8 caracteres ou mais.', 'bad'); return; }
     const u = { id: 'u' + Date.now().toString(36), nome, papel: 'turno', cargo: $('snCargo').value, ajuste: {}, criado: new Date().toISOString(), por: SEG.user.nome };
     await segEmbrulhar(u, s, SEG.dekRaw, null); u.senha = await segCifra(SEG.admk, segTxtB(s)); SEG.meta.usuarios.push(u); segLog('criou o usuário ' + nome + ' (' + acNomeCargo(u.cargo) + ')'); salvarJa(); desenhar();
     if (typeof nuvemAtiva === 'function' && nuvemAtiva()) nuvemNovoMembro(u, s).then(() => { salvarJa(); aviso(nome + ' também já entra pela nuvem.'); }).catch(er => aviso('Nuvem: não consegui criar ' + nome + ' (' + er.message + ').', 'bad'));
@@ -292,11 +293,11 @@ async function segDesligar() {
   salvarJa(); segMenu(); desenhar(); aviso('Login desligado.');
 }
 function segTrocarSenha(u) {
-  const proprio = SEG.user && SEG.user.id === u.id, min = u.papel === 'admin' ? 8 : 6;
+  const proprio = SEG.user && SEG.user.id === u.id, min = 8;
   janela('Trocar a senha de ' + u.nome, '<div class="flds">' + (proprio ? '<label class="f">Senha atual<input class="in" type="password" id="stA" autocomplete="current-password"></label>' : '') + '<label class="f">Nova senha (' + min + ' ou mais)<input class="in" type="password" id="stS" autocomplete="new-password"></label><label class="f">Repita<input class="in" type="password" id="stS2" autocomplete="new-password"></label></div>',
     [['Trocar', 'pri', () => { const s = $('stS').value, atual = proprio ? $('stA').value : ''; if (proprio && !atual) { aviso('Digite a senha atual.', 'bad'); return false; } if (s.length < min) { aviso('A senha precisa de ' + min + ' caracteres ou mais.', 'bad'); return false; } if (s !== $('stS2').value) { aviso('As senhas não são iguais.', 'bad'); return false; }
       (async () => { if (proprio) { try { await segAbrirComSenha(SEG.meta, u.id, atual); } catch (e) { aviso('A senha atual está errada. Nada mudou.', 'bad'); return; } }
-        if (typeof nuvemAtiva === 'function' && nuvemAtiva()) { const antiga = !proprio && u.senha && SEG.admk ? segBTxt(await segDecifra(SEG.admk, u.senha)) : ''; await nuvemTrocarSenha(u, antiga, s).catch(er => aviso('Nuvem: a senha não foi trocada lá (' + er.message + ').', 'bad')); }
+        if (typeof nuvemAtiva === 'function' && nuvemAtiva()) { const antiga = !proprio && u.senha && SEG.admk ? segBTxt(await segDecifra(SEG.admk, u.senha)) : ''; if (u.papel !== 'admin' && !segAdmin()) throw new Error('com a nuvem ligada, quem troca a sua senha é o administrador'); await nuvemTrocarSenha(u, antiga, s); }
         await segEmbrulhar(u, s, SEG.dekRaw, u.papel === 'admin' ? SEG.admkRaw : null); if (u.papel !== 'admin' && SEG.admk) u.senha = await segCifra(SEG.admk, segTxtB(s)); segLog('trocou a senha de ' + u.nome); salvarJa(); desenhar(); aviso('Senha ' + (proprio ? 'trocada.' : 'de ' + u.nome + ' trocada.')); })().catch(er => aviso('Não consegui trocar: ' + er.message, 'bad')); }], ['Cancelar', '', null]]);
   // F-264 (25/12): abre no campo; Enter passa para "Repita" e depois confirma
   $(proprio ? 'stA' : 'stS').focus(); (proprio ? [['stA', () => $('stS').focus()]] : []).concat([['stS', () => $('stS2').focus()], ['stS2', () => { const b = $('mbox').querySelector('.mbtn [data-mb="0"]'); if (b) b.click(); }]]).forEach(([id, f]) => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) f(); } }));

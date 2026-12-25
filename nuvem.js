@@ -82,7 +82,10 @@ async function nuvemEnviar() {
   if (!NUV.sess || !navigator.onLine) { nuvemAgendar(30000); return; }
   NUV.enviando = true; const area = SEG.meta.nuvem.area;
   // só sai da fila depois de subir; se falhar, fica para a próxima tentativa (antes saía da fila antes e se perdia)
-  try { for (const k of ks) { const v = NUV.envio[k]; const em = await nuvemSobe(area, k, v); if (NUV.envio[k] === v) delete NUV.envio[k]; nuvemVer(k, em); }
+  try { for (const k of ks) {
+      // o login (contas e senhas) só o administrador grava na nuvem; sem ninguém logado, espera na fila
+      if (k === 'seg' && typeof SEG !== 'undefined' && SEG.on && !(SEG.user && SEG.user.papel === 'admin')) { if (SEG.user) delete NUV.envio[k]; continue; }
+      const v = NUV.envio[k]; const em = await nuvemSobe(area, k, v); if (NUV.envio[k] === v) delete NUV.envio[k]; nuvemVer(k, em); }
     NUV.ult = new Date().toLocaleTimeString('pt-BR').slice(0, 5); NUV.erro = ''; }
   catch (e) { console.warn('Nuvem (envio):', e); NUV.erro = e.message; nuvemAgendar(30000); }
   finally { NUV.enviando = false; nuvemUI(); }
@@ -153,13 +156,13 @@ async function nuvemNovoMembro(u, senha) {
 }
 /** Pessoa tirada: sai da equipe da área (não lê mais nada da nuvem). */
 async function nuvemTirarMembro(u) {
-  if (!nuvemAtiva() || !NUV.sess) return; const uid = ((SEG.meta.nuvem.uids) || {})[u.id]; if (!uid) return;
+  if (!nuvemAtiva()) return; if (!NUV.sess || !navigator.onLine) throw new Error('sem conexão com a nuvem'); const uid = ((SEG.meta.nuvem.uids) || {})[u.id]; if (!uid) return;
   const a = await nuvemAreaDoc(); await fsReq('PATCH', 'areas/' + SEG.meta.nuvem.area + '?updateMask.fieldPaths=membros', fsCampos({ membros: (a.membros || []).filter(x => x !== uid) }));
   delete SEG.meta.nuvem.uids[u.id];
 }
 /** Senha trocada no app: troca também na nuvem (precisa da senha antiga, que o app conhece). */
 async function nuvemTrocarSenha(u, antiga, nova) {
-  if (!nuvemAtiva() || !NUV.sess) return;
+  if (!nuvemAtiva()) return; if (!NUV.sess || !navigator.onLine) throw new Error('sem conexão com a nuvem');
   const s = (SEG.user && SEG.user.id === u.id && NUV.sess) ? NUV.sess : await nuvemEntrarConta(u.nome, antiga);
   const j = await nuvemAuth('update', { idToken: await nuvemToken(s), password: nova, returnSecureToken: true }); if (s === NUV.sess) NUV.sess = nuvemSessao(Object.assign({ localId: s.uid }, j));
 }

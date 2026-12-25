@@ -342,7 +342,7 @@ async function importarArquivos(fs) {
   if (!window.pdfjsLib) { msgT(semLib('o leitor de PDF'), 'bad'); return; }
   let tot = 0, dup = 0, nAt = 0; const av = [];
   for (const f of fs) {
-    try { msgT('Lendo ' + f.name + '…'); const doc = await pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise, pgs = [];
+    try { msgT('Lendo ' + f.name + '…'); const doc = await pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()), isEvalSupported: false }).promise, pgs = [];
       for (let p = 1; p <= doc.numPages; p++) { const tc = await (await doc.getPage(p)).getTextContent(); pgs.push(tc.items.map(t => ({ s: t.str, x: t.transform[4], y: t.transform[5], w: t.width }))); }
       if (ehAtacado(pgs)) { const r = extrairAtacado(pgs); if (!r.prods.length) { av.push(f.name + ': não achei produtos no pedido de atacado'); continue; }
         const ja = atacImportar(r, f.name); nAt++; if (r.problemas.length) av.push(f.name + ': ' + r.problemas.join(' · ')); if (ja) av.push('pedido ' + r.pedido + ' já estava no dia — foi substituído'); continue; }
