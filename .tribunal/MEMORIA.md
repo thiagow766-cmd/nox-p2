@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 25/12/2026, 03:09 · app v0.29.18 · ciclo 1 · 285 achado(s), 22 decisão(ões), 378 teste(s) salvos
+Atualizada em 25/12/2026, 10:25 · app v0.29.18 · ciclo 1 · 285 achado(s), 22 decisão(ões), 378 teste(s) salvos
 
 ## Onde paramos
 
@@ -352,9 +352,9 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 
 | ID | Tela | Teste | Resultado | Juiz | Rodada | Cenário |
 |---|---|---|---|---|---|---|
-| T-001 | Pesagem | Pesagem: ↓ depois de digitar o Peso bruto desce para o próximo lote e não mexe nas caixas | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/T-001-pesagem-seta-depois-de-digitar.json |
-| T-002 | Pesagem | Pesagem: Enter depois de digitar o Peso bruto desce para o próximo lote e não mexe nas caixas | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/F-001/enter-depois-de-digitar.json |
-| T-003 | Pesagem | Pesagem: ↑ depois de digitar o Peso bruto sobe para o lote de cima e não mexe nas caixas | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/F-001/seta-cima-depois-de-digitar.json |
+| T-001 | Pesagem | Pesagem: ↓ depois de digitar o Peso bruto desce para o próximo lote e não mexe nas caixas | passou | robô (regressão) | - | .tribunal/cenarios/T-001-pesagem-seta-depois-de-digitar.json |
+| T-002 | Pesagem | Pesagem: Enter depois de digitar o Peso bruto desce para o próximo lote e não mexe nas caixas | passou | robô (regressão) | - | .tribunal/cenarios/F-001/enter-depois-de-digitar.json |
+| T-003 | Pesagem | Pesagem: ↑ depois de digitar o Peso bruto sobe para o lote de cima e não mexe nas caixas | passou | robô (regressão) | - | .tribunal/cenarios/F-001/seta-cima-depois-de-digitar.json |
 | T-004 | Pesagem | Pesagem: → depois do Peso bruto vai para Qtd cxs com a sugestão marcada; digitar troca a sugestão; ↓ desce na mesma coluna | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/F-001/seta-direita-e-caixas.json |
 | T-005 | Pesagem | Pesagem: Tab depois do Peso bruto vai para Qtd cxs com a sugestão marcada; digitar troca a sugestão | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/F-001/tab-depois-de-digitar.json |
 | T-006 | Pesagem | Pesagem: clicar no Peso bruto de outro lote depois de digitar o peso leva o cursor para lá (não para a Qtd cxs) | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/F-001/clique-depois-de-digitar.json |

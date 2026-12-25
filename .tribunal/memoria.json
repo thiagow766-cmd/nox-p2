@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T06:09:19.338Z",
+ "atualizado": "2026-12-25T13:25:35.609Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.18",
@@ -13507,18 +13507,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:25:26.834Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-001"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:45:21.264Z"
+   "atualizado": "2026-12-25T13:25:26.834Z"
   },
   {
    "id": "T-002",
@@ -13589,18 +13596,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:25:31.218Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-001"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:45:25.786Z"
+   "atualizado": "2026-12-25T13:25:31.218Z"
   },
   {
    "id": "T-003",
@@ -13671,18 +13685,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:25:35.609Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-001"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:45:30.446Z"
+   "atualizado": "2026-12-25T13:25:35.609Z"
   },
   {
    "id": "T-004",
