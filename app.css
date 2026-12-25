@@ -422,3 +422,6 @@ input.in[aria-invalid="true"]{border-color:#c62828;box-shadow:0 0 0 2px rgba(198
 /* cabeçalho fixo nas tabelas longas (Pesagem e Cadastros) */
 #v-peso .tw,#v-cadastros .tw{max-height:72vh;overflow:auto}
 #v-peso .tw thead th,#v-cadastros .tw thead th{position:sticky;top:0;z-index:2;background:var(--pane)}
+
+/* celular: o menu vira uma faixa que arrasta para o lado, em vez de ocupar meia tela */
+@media(max-width:600px){.nav{flex-wrap:nowrap;overflow-x:auto}.nav>*{flex:none}.topbar{flex-wrap:wrap;height:auto}}

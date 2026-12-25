@@ -322,7 +322,7 @@ function lerEml(raw) {
   const d = new Date(hdr('Date')), dRec = isNaN(d) ? isoHoje() : isoD(d);
   let loja = ((/lj0*(\d+)@/i.exec(de) || /loja\s*0*(\d+)/i.exec(txt) || [])[1]) || ''; if (loja === '5') loja = ((/loja\s*0*(\d+)/i.exec(corpo) || [])[1]) || '';
   const nfN = ((/\bNF\s*(?:n|nº|n°|no|numero|número)?\.?\s*[°º:.-]*\s*(\d{3,})/i.exec(tudo) || /nota\s*fiscal\D{0,12}(\d{3,})/i.exec(tudo) || [])[1]) || '';
-  const gtins = [...new Set((tudo.match(/\b\d{8,14}\b/g) || []).filter(g => g !== nfN))];
+  const gtins = [...new Set((tudo.match(/\b(\d{12,14}|\d{8})\b/g) || []).filter(g => g !== nfN))];
   const tipo = /avari|quebrad|danific|rasgad|amassad|vencid/.test(sem) ? 'Avaria' : /nao (foi )?recebid|nao veio|nao chegou|nao consta/.test(sem) ? 'Não recebido' : /\bpeso\b|pesou|pesagem|balanca|kg a (menos|mais)/.test(sem) ? 'Peso' : /falt|sobr|quantidade|unidades? a (menos|mais)/.test(sem) ? 'Quantidade' : 'Peso';
   const obs = ('E-mail "' + assunto + '" (' + (de.replace(/.*<|>.*/g, '') || de) + '): ' + corpo.replace(/\s*\n\s*/g, ' · ').replace(/\s+/g, ' ')).slice(0, 600);
   return { dRec, loja, nf: nfN, gtin: gtins[0] || '', outros: gtins.slice(1), tipo, obs, link: 'E-mail: ' + assunto };

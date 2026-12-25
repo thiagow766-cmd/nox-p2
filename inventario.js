@@ -19,7 +19,7 @@ const invAtual = () => invM().atual;
 /** Número digitado no jeito brasileiro: "1.068,5" → 1068.5; "1068.5" → 1068.5; vazio → ''. */
 function numInv(v) {
   let t = s_(v).trim().replace(/\s/g, ''); if (!t) return '';
-  if (t.indexOf(',') >= 0) t = t.replace(/\./g, '').replace(',', '.');
+  if (t.indexOf(',') >= 0 || /^[1-9]\d{0,2}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '').replace(',', '.');   // "1.068" escrito como texto é mil e sessenta e oito
   const x = Number(t); return isNaN(x) ? '' : x;
 }
 const fmtN = (v, d) => vaz(v) || v === '' ? '' : String(Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).replace('.', ',');
