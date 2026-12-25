@@ -39,8 +39,8 @@ function decidirAlteracao(c, l, op) {
 function cardTri(i) {
   const c = i.calc, d = i.d, ec = esc(i.cod), u = unid(i), open = !!aberto[i.cod];
   const cls = i.tipo === 'nao_separar' ? 'ns' : (!i.tipo || pend(i)) ? 'bad' : 'done';
-  let h = '<article class="it ' + cls + '" data-it="' + ec + '"><div class="ih"><input type="checkbox" data-mk="' + ec + '"' + (marcados[i.cod] ? ' checked' : '') + ' aria-label="Marcar para ações em lote">' +
-    '<div class="nm" data-act="abrir" data-c="' + ec + '" tabindex="0" role="button" aria-expanded="' + !!aberto[i.cod] + '"><b>' + esc(i.prod) + '</b><small>Cód. <span class="cpc" title="Clique para copiar o código">' + ec + '</span>' + (i.gtin && i.gtin !== i.cod ? ' · GTIN <span class="cpc" title="Clique para copiar o GTIN">' + esc(i.gtin) + '</span>' : '') + ' · ' + nf(i.total) + ' ' + u + ' · ' + i.nLojas + ' lojas' + (i.ns.length ? ' · ' + i.ns.length + ' fora hoje' : '') + ' · ' + S.recs.filter(r => r.cod === i.cod).length + ' pré-transf.' + (semTaraItem(i) ? ' · sem tara (peso anotado já é líquido)' : '') + '</small></div>' + statusTri(i) +
+  let h = '<article class="it ' + cls + '" data-it="' + ec + '"><div class="ih"><input type="checkbox" data-mk="' + ec + '"' + (marcados[i.cod] ? ' checked' : '') + ' aria-label="Marcar para ações em lote" title="Espaço marca · D abre os detalhes do produto">' +
+    '<div class="nm" data-act="abrir" data-c="' + ec + '" tabindex="-1" role="button" aria-expanded="' + !!aberto[i.cod] + '"><b>' + esc(i.prod) + '</b><small>Cód. <span class="cpc" title="Clique para copiar o código">' + ec + '</span>' + (i.gtin && i.gtin !== i.cod ? ' · GTIN <span class="cpc" title="Clique para copiar o GTIN">' + esc(i.gtin) + '</span>' : '') + ' · ' + nf(i.total) + ' ' + u + ' · ' + i.nLojas + ' lojas' + (i.ns.length ? ' · ' + i.ns.length + ' fora hoje' : '') + ' · ' + S.recs.filter(r => r.cod === i.cod).length + ' pré-transf.' + (semTaraItem(i) ? ' · sem tara (peso anotado já é líquido)' : '') + '</small></div>' + statusTri(i) +
     (i.nunca ? '<button class="bt sm" data-act="nunca" data-c="' + ec + '" title="Tira da lista fixa: o produto volta a aparecer na Triagem">Voltar a separar</button></div>' :
     '<div class="seg" role="group" aria-label="Tipo">' + [['unidade', 'Unitário'], ['peso', 'Peso'], ['nao_separar', 'Não separar']].map(t => '<button data-act="tipo" data-c="' + ec + '" data-v="' + t[0] + '" class="' + (i.tipo === t[0] ? 'on' : '') + '">' + t[1] + '</button>').join('') + '</div><button class="ac" data-act="nunca" data-c="' + ec + '" title="Este produto nunca é separado: some da Triagem hoje e nas próximas importações">Nunca separar</button></div>');
   const AL = alteracoes(i), np = AL.filter(a => a.st === 'pendente').length;
@@ -234,7 +234,10 @@ $('v-triagem').addEventListener('change', e => {
   setCampo(c, f, t.value); depois(c);
 });
 $('v-triagem').addEventListener('toggle', e => { const d = e.target.closest && e.target.closest('[data-div]'); if (d) abertoDiv[d.dataset.div] = d.open; }, true);
-$('v-triagem').addEventListener('keydown', e => { const t = e.target; if ((e.key !== 'Enter' && e.key !== ' ') || e.ctrlKey || e.altKey || e.metaKey || !t.classList || !t.classList.contains('nm') || !t.dataset.act) return;
+$('v-triagem').addEventListener('keydown', e => { const t = e.target; if ((e.key !== 'Enter' && e.key !== ' ' && e.key.toLowerCase() !== 'd') || e.ctrlKey || e.altKey || e.metaKey || !t.classList) return;
+  // F-035: a tecla D na caixinha abre o cartão, sem um Tab a mais por produto (o Enter continua descendo para o de baixo)
+  if (e.key.toLowerCase() === 'd' && t.dataset.mk) { e.preventDefault(); const c = t.dataset.mk, x = CSS.escape(c), nm = document.querySelector('#v-triagem .nm[data-c="' + x + '"]'); if (nm) nm.click(); const m = document.querySelector('#v-triagem input[data-mk="' + x + '"]'); if (m) m.focus(); return; }
+  if (!t.classList.contains('nm') || !t.dataset.act || e.key.toLowerCase() === 'd') return;
   e.preventDefault(); const c = t.dataset.c; t.click(); const n = document.querySelector('#v-triagem .nm[data-c="' + CSS.escape(c) + '"]'); if (n) n.focus(); });
 $('v-triagem').addEventListener('input', e => { if (e.target.id !== 'busca') return; busca = e.target.value; const p = e.target.selectionStart; desenhar(); const b = $('busca'); b.focus(); try { b.setSelectionRange(p, p); } catch (x) {} });
 /* Data do Turno (F-032, 18/12): enquanto a pessoa digita, o navegador monta datas no meio do caminho (01/12, ano 0002,

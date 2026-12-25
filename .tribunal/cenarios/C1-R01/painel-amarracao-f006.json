@@ -1,24 +1,119 @@
 {
-  "nome": "Painel do dia: F-006 — depois de editar um campo da Amarração e sair com Tab ou Shift+Tab, o cursor continua na tabela (também quando a linha completa sai da lista)",
-  "objetivo": "Verificação do F-006 (corrigido na v0.29.7) no Painel: editar Cx/camada e Tab → Camadas da mesma linha; completar a linha pela Camadas e Tab → Cx/camada do próximo produto (a linha completa sai da lista); Tab sem editar → campo seguinte; editar Camadas e Shift+Tab → Cx/camada da mesma linha; completar a linha pela Cx/camada (Camadas já preenchida) e Tab → o cursor tem que ficar na tabela, no próximo produto pendente, e não voltar para o topo do Painel.",
-  "tela": "#painel",
-  "prep": "amostra",
-  "bibliotecas": false,
-  "passos": [
-    { "tecla": "Tab", "ate": { "foco": { "coluna": "Cx/camada", "linha": 1 } }, "max": 60 },
-    { "digitar": "6" },
-    { "tecla": "Tab", "espera": { "foco": { "tela": "painel", "coluna": "Camadas", "linha": 1 }, "js": "M.banco['7702'][1].lay === 6 && document.activeElement.dataset.amb === '7702|1|alt'" } },
-    { "digitar": "7" },
-    { "tecla": "Tab", "espera": { "foco": { "tela": "painel", "coluna": "Cx/camada", "linha": 1 }, "js": "M.banco['7702'][1].alt === 7 && document.activeElement.dataset.amb === '7702|2|lay'" } },
-    { "tecla": "Tab", "espera": { "foco": { "tela": "painel", "coluna": "Camadas", "linha": 1 }, "js": "document.activeElement.dataset.amb === '7702|2|alt'" } },
-    { "digitar": "8" },
-    { "tecla": "Shift+Tab", "espera": { "foco": { "tela": "painel", "coluna": "Cx/camada", "linha": 1 }, "js": "M.banco['7702'][2].alt === 8 && document.activeElement.dataset.amb === '7702|2|lay'" } },
-    { "anotar": "Agora a Camadas do Patinho Ramax já tem 8: digitar a Cx/camada completa a linha, que sai da lista" },
-    { "digitar": "5" },
-    { "tecla": "Tab", "fotoDepois": "depois-do-tab" },
-    { "mostrar": "'Ramax gravado: ' + JSON.stringify([M.banco['7702'][2].lay, M.banco['7702'][2].alt]) + ' · foco: ' + (document.activeElement.dataset && document.activeElement.dataset.amb || document.activeElement.tagName)" },
-    { "conferir": { "foco": { "tela": "painel", "coluna": "Cx/camada", "linha": 1 }, "js": "document.activeElement.dataset.amb === '77112|0|lay'" } },
-    { "tecla": "Tab" },
-    { "conferir": { "semErros": true } }
-  ]
+ "nome": "Painel do dia: F-006 — depois de editar um campo da Amarração e sair com Tab ou Shift+Tab, o cursor continua na tabela (também quando a linha completa sai da lista)",
+ "objetivo": "Verificação do F-006 (corrigido na v0.29.7) no Painel: editar Cx/camada e Tab → Camadas da mesma linha; completar a linha pela Camadas e Tab → Cx/camada do próximo produto (a linha completa sai da lista); Tab sem editar → campo seguinte; editar Camadas e Shift+Tab → Cx/camada da mesma linha; completar a linha pela Cx/camada (Camadas já preenchida) e Tab → o cursor tem que ficar na tabela, no próximo produto pendente, e não voltar para o topo do Painel.",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "(()=>{ const p=itens().map(i=>cod_(i.cod)); itens().forEach(i=>codigosDe(i).forEach(c=>{ if(!p.includes(cod_(c))) delete M.banco[cod_(c)]; })); mudou(); desenhar(); })()",
+   "nome": "sem as linhas que o F-010 passou a trazer para o topo"
+  }
+ ],
+ "bibliotecas": false,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Cx/camada",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "tela": "painel",
+     "coluna": "Camadas",
+     "linha": 1
+    },
+    "js": "M.banco['7702'][1].lay === 6 && document.activeElement.dataset.amb === '7702|1|alt'"
+   }
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "tela": "painel",
+     "coluna": "Cx/camada",
+     "linha": 2
+    },
+    "js": "M.banco['7702'][1].alt === 7 && document.activeElement.dataset.amb === '7702|2|lay'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "tela": "painel",
+     "coluna": "Camadas",
+     "linha": 2
+    },
+    "js": "document.activeElement.dataset.amb === '7702|2|alt'"
+   }
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "espera": {
+    "foco": {
+     "tela": "painel",
+     "coluna": "Cx/camada",
+     "linha": 2
+    },
+    "js": "M.banco['7702'][2].alt === 8 && document.activeElement.dataset.amb === '7702|2|lay'"
+   }
+  },
+  {
+   "anotar": "Agora a Camadas do Patinho Ramax já tem 8: digitar a Cx/camada completa a linha, que sai da lista"
+  },
+  {
+   "digitar": "5"
+  },
+  {
+   "tecla": "Tab",
+   "fotoDepois": "depois-do-tab"
+  },
+  {
+   "mostrar": "'Ramax gravado: ' + JSON.stringify([M.banco['7702'][2].lay, M.banco['7702'][2].alt]) + ' · foco: ' + (document.activeElement.dataset && document.activeElement.dataset.amb || document.activeElement.tagName)"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "tela": "painel",
+     "coluna": "Camadas",
+     "linha": 2
+    },
+    "js": "document.activeElement.dataset.amb === '7702|2|alt'"
+   }
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "tela": "painel",
+     "coluna": "Cx/camada",
+     "linha": 3
+    },
+    "js": "document.activeElement.dataset.amb === '77112|0|lay'"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
 }

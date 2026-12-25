@@ -2,7 +2,13 @@
  "nome": "Painel do dia: erros comuns de digitação na Amarração por fornecedor (vírgula, número absurdo, zero, letra no lugar do zero, 'cx' depois do número)",
  "objetivo": "Na Amarração do Painel, o que a equipe erra de verdade tem que ser recusado ou avisado, sem gravar lixo e sem apagar o que já estava certo: 6,5 caixas por camada (não existe meia caixa) e 77 camadas (era 7) não podem ser gravados calados; 0 é recusado com aviso; '1o' (letra o no lugar do zero) tem que avisar; '12 cx' por cima de um 12 já gravado não pode apagar o 12 sem avisar.",
  "tela": "#painel",
- "prep": "amostra",
+ "prep": [
+  "amostra",
+  {
+   "js": "(()=>{ const p=itens().map(i=>cod_(i.cod)); itens().forEach(i=>codigosDe(i).forEach(c=>{ if(!p.includes(cod_(c))) delete M.banco[cod_(c)]; })); mudou(); desenhar(); })()",
+   "nome": "sem as linhas que o F-010 passou a trazer para o topo"
+  }
+ ],
  "bibliotecas": false,
  "passos": [
   {
