@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T00:36:56.976Z",
+ "atualizado": "2026-12-25T01:11:04.246Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.14",
@@ -446,8 +446,44 @@
     "rendimento"
    ],
    "inicio": "2026-12-24T23:50:16.707Z",
-   "fim": null,
-   "appVersao": "v0.29.14"
+   "fim": "2026-12-25T01:11:04.246Z",
+   "appVersao": "v0.29.14",
+   "resumo": "Contagem, Inventário e Rendimento. Teclado corrigido na v0.29.15. Restam críticos de dado (Ctrl+Z, contagem no turno errado após Novo dia, ponto de milhar) esperando o dono.",
+   "proximos": "Juiz no F-228; R08 Cadastros, Médias, Pontuação, Colaboradores e Relatórios",
+   "achados": [
+    "F-201",
+    "F-202",
+    "F-203",
+    "F-204",
+    "F-205",
+    "F-206",
+    "F-207",
+    "F-208",
+    "F-209",
+    "F-210",
+    "F-211",
+    "F-212",
+    "F-213",
+    "F-214",
+    "F-215",
+    "F-216",
+    "F-217",
+    "F-218",
+    "F-219",
+    "F-220",
+    "F-221",
+    "F-222",
+    "F-223",
+    "F-224",
+    "F-225",
+    "F-226",
+    "F-227",
+    "F-228",
+    "F-229",
+    "F-230",
+    "F-231"
+   ],
+   "arquivo": "rodadas/C1-R07.md"
   }
  ],
  "achados": [
@@ -21924,6 +21960,42 @@
    "obs": "Abas, listas e botões pelo teclado; 31 Tab até o primeiro botão",
    "rodada": "C1-R06",
    "atualizado": "2026-12-24T23:50:13.880Z"
+  },
+  "contagem": {
+   "historico": [
+    {
+     "rodada": "C1-R07",
+     "nota": 3
+    }
+   ],
+   "nota": 3,
+   "obs": "Tab, Shift+Tab, setas e Enter gravam no lugar certo; falta Ctrl+Z desfazer só a última mudança (F-201) e Esc no número (F-005)",
+   "rodada": "C1-R07",
+   "atualizado": "2026-12-25T01:11:04.042Z"
+  },
+  "inventario": {
+   "historico": [
+    {
+     "rodada": "C1-R07",
+     "nota": 3
+    }
+   ],
+   "nota": 3,
+   "obs": "Setas e Enter em toda a grade; Ctrl+Z apaga o inventário (F-214); 35 Shift+Tab até o Resumo",
+   "rodada": "C1-R07",
+   "atualizado": "2026-12-25T01:11:04.105Z"
+  },
+  "rendimento": {
+   "historico": [
+    {
+     "rodada": "C1-R07",
+     "nota": 3
+    }
+   ],
+   "nota": 3,
+   "obs": "Confirmações no × e na troca de peça; Ctrl+Z não funciona como esperado (F-215)",
+   "rodada": "C1-R07",
+   "atualizado": "2026-12-25T01:11:04.175Z"
   }
  },
  "diabo": {

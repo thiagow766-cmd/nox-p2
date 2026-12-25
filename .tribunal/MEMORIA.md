@@ -2,13 +2,12 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 24/12/2026, 21:36 · app v0.29.14 · ciclo 1 · 233 achado(s), 22 decisão(ões), 301 teste(s) salvos
+Atualizada em 24/12/2026, 22:11 · app v0.29.14 · ciclo 1 · 233 achado(s), 22 decisão(ões), 301 teste(s) salvos
 
 ## Onde paramos
 
-- **Rodada aberta:** C1-R07 · Contagem de paletes + Inventário + Rendimento carne (começou 24/12/2026, 20:50)
-- **Última fechada:** C1-R06 · Divergências e Controle de pedidos. Teclado corrigido na v0.29.14. Restam achados críticos de dado (Ctrl+Z, letra no número, importação que substitui o turno) esperando o dono.
-- **Rodadas do Tribunal no ciclo:** 6 de 10 · próxima: R07 (Contagem de paletes + Inventário + Rendimento carne)
+- **Última fechada:** C1-R07 · Contagem, Inventário e Rendimento. Teclado corrigido na v0.29.15. Restam críticos de dado (Ctrl+Z, contagem no turno errado após Novo dia, ponto de milhar) esperando o dono.
+- **Rodadas do Tribunal no ciclo:** 7 de 10 · próxima: R08 (Cadastros + Médias + Sistema de pontuação + Colaboradores + Relatórios)
 
 ## Corrigidos aguardando re-teste (1)
 
@@ -618,6 +617,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | Tela | Nota | Observação | Rodada |
 |---|---|---|---|
 | Pedidos de atacado | 1 | F-083 | C1-R02 |
+| Contagem de paletes | 3 | Tab, Shift+Tab, setas e Enter gravam no lugar certo; falta Ctrl+Z desfazer só a última mudança (F-201) e Esc no número (F-005) | C1-R07 |
 | Controle de pedidos | 3 | Abas, listas e botões pelo teclado; 31 Tab até o primeiro botão | C1-R06 |
 | Divergências | 3 | Abre pela linha, Usar e botões de nome mantêm o cursor; falta desfazer (F-183) e Esc perguntar (F-189) | C1-R06 |
 | Empilhador | 1 | T-094 | C1-R02 |
@@ -625,10 +625,12 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | Painel da expedição | 3 | Filtros, exportações, justificar e mapa de calor pelo teclado; são 31 Tab até o primeiro controle | C1-R05 |
 | Folhas e PDFs | 4 | 31 Tabs até Folha sem a busca | C1-R04 |
 | App inteiro (menu, barra de cima, busca, login, tema) | 2 | v0.29.8: 'Pular para a tela' no 1º Tab, a busca leva à tela e devolve o cursor, janelas seguram o Tab e devolvem o cursor, Importar PDFs no Tab, menu só ícones abre com o teclado. Para o 3: escolher a tela no menu deixa o cursor no link (~30 Tabs até o 1º item da tela) e botões escondidos aparecem no Tab (F-016). Para o 4: Esc desfaz o campo (F-005). Para o 5: Copiar cód. pelo teclado (F-024) e lista de atalhos (Ctrl+/). | C1-R01 |
+| Inventário | 3 | Setas e Enter em toda a grade; Ctrl+Z apaga o inventário (F-214); 35 Shift+Tab até o Resumo | C1-R07 |
 | Memória de cálculo | 3 | 31 Tabs até o 1º botão; marca de cursor ao chegar pela busca | C1-R03 |
 | Painel do dia | 2 | v0.29.8: Enter no título da Amarração e em 'Mostrar todas' deixa o cursor no lugar (F-011); o Tab não se perde quando a linha completa sai da lista (F-006). Setas, Enter, Tab e marca de foco funcionam (tabelas 8/9). Para o 3: pelo menu o 1º campo (Cx/camada) fica a 39 Tabs (10 pelo 'Pular para a tela'). Para o 4: Esc desfaz (F-005) e o F5 não perde o número ainda no campo (F-013). | C1-R01 |
 | Pallets 3D | 3 | Lista só anda com Tab | C1-R04 |
 | Pesagem | 3 | Falta Esc no campo (F-005) e voltar de loja sem dezenas de Shift+Tab | C1-R03 |
+| Rendimento carne | 3 | Confirmações no × e na troca de peça; Ctrl+Z não funciona como esperado (F-215) | C1-R07 |
 | Separação das lojas | 1 | F-086 | C1-R02 |
 | Triagem | 1 | v0.29.8: cursor fica no lugar depois do Enter (F-029), Enter repetido não desclassifica (F-034), Novo dia começa no Cancelar (F-028), Importar PDFs no Tab (F-015), data só vale com Enter (F-032), 1 Tab do 'Pular para a tela' até o Turno. Fica em 1 por causa do F-016: 'Usar pedido de exemplo' (escondido desde a v0.25.0) está no caminho do Tab e Enter duas vezes troca o dia pelo exemplo (T-040). Para o 2: esconder de verdade (F-016). Para o 3: abrir o cartão pelo teclado (F-035), setas entre cartões (F-048) e marca de foco no botão do calendário da data. | C1-R01 |
 | Modo TV | 4 | Entra, sai e não deixa nada agir atrás; mês cheio corta lojas (F-155) | C1-R05 |
@@ -643,7 +645,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | C1-R04 | tribunal | Pallets 3D + Folhas e PDFs | 17 (0 / 0) | F-130, F-132, F-136, F-140, F-141, F-142, F-153, F-154, F-131, F-133, F-134, F-135, F-137, F-138, F-139, F-143, F-144, F-145, F-146, F-147, F-148, F-149, F-150, F-151, F-152 | 24/12/2026, 18:51 | [C1-R04](rodadas/C1-R04.md) |
 | C1-R05 | tribunal | Expedição (grade) + Painel da expedição + Modo TV | - | F-155, F-156, F-157, F-158, F-159, F-160, F-161, F-162, F-163, F-164, F-165, F-166, F-167, F-168, F-169, F-170, F-171, F-172, F-173, F-174, F-175, F-176, F-177, F-178, F-179, F-180, F-181, S-002, F-182 | 24/12/2026, 19:49 | [C1-R05](rodadas/C1-R05.md) |
 | C1-R06 | tribunal | Divergências + Controle de pedidos | - | F-183, F-184, F-185, F-186, F-187, F-188, F-189, F-190, F-191, F-192, F-193, F-194, F-195, F-196, F-197, F-198, F-199, F-200 | 24/12/2026, 20:50 | [C1-R06](rodadas/C1-R06.md) |
-| C1-R07 | tribunal | Contagem de paletes + Inventário + Rendimento carne | - |  | aberta | - |
+| C1-R07 | tribunal | Contagem de paletes + Inventário + Rendimento carne | - | F-201, F-202, F-203, F-204, F-205, F-206, F-207, F-208, F-209, F-210, F-211, F-212, F-213, F-214, F-215, F-216, F-217, F-218, F-219, F-220, F-221, F-222, F-223, F-224, F-225, F-226, F-227, F-228, F-229, F-230, F-231 | 24/12/2026, 22:11 | [C1-R07](rodadas/C1-R07.md) |
 
 ## Plano do ciclo 1
 
@@ -653,7 +655,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 - ✅ R04: Pallets 3D + Folhas e PDFs
 - ✅ R05: Expedição (grade) + Painel da expedição + Modo TV
 - ✅ R06: Divergências + Controle de pedidos
-- ⏳ R07: Contagem de paletes + Inventário + Rendimento carne
+- ✅ R07: Contagem de paletes + Inventário + Rendimento carne
 - ⬜ R08: Cadastros + Médias + Sistema de pontuação + Colaboradores + Relatórios
 - ⬜ R09: Segurança e login + Histórico de dias + Backup + Novo dia
 - ⬜ R10: Turno inteiro de ponta a ponta só com teclado + re-teste do que foi corrigido ou contestado
