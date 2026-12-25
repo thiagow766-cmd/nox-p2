@@ -1,0 +1,32 @@
+{
+  "nome": "Ctrl+Z desfaz só a tela atual, um passo, e diz o quê",
+  "objetivo": "Peso digitado na Pesagem e contagem digitada depois: Ctrl+Z na Pesagem tira só o peso; a contagem fica",
+  "tela": "#peso",
+  "prep": "amostra",
+  "passos": [
+    {"esperar": 800},
+    {"js": "(()=>{ const e=document.querySelector('#v-peso input[data-col=H]'); window.__k=e.dataset.pk; e.focus(); })()", "nome": "cursor no 1o peso bruto"},
+    {"digitar": "123"},
+    {"tecla": "Tab"},
+    {"esperar": 900},
+    {"ir": "#contagem"},
+    {"esperar": 500},
+    {"js": "(()=>{ const e=document.querySelector('#v-contagem [data-ctp]'); window.__l=e.dataset.ctp; e.focus(); })()", "nome": "cursor nos paletes da 1a loja"},
+    {"digitar": "7"},
+    {"tecla": "Tab"},
+    {"esperar": 900},
+    {"ir": "#peso"},
+    {"esperar": 500},
+    {"js": "document.activeElement.blur()", "nome": "fora de campo"},
+    {"tecla": "Control+z"},
+    {"conferir": {"js": "!((S.peso[__k]||{}).H) && String(contDia(S.turno).lojas[__l].pal)==='7'"}},
+    {"conferir": {"js": "document.body.textContent.includes('Desfeito nesta tela') && document.body.textContent.includes('peso bruto')"}},
+    {"tecla": "Control+z"},
+    {"conferir": {"js": "String(contDia(S.turno).lojas[__l].pal)==='7' && document.body.textContent.includes('Nada para desfazer nesta tela')"}},
+    {"ir": "#contagem"},
+    {"esperar": 500},
+    {"js": "document.activeElement.blur()", "nome": "fora de campo"},
+    {"tecla": "Control+z"},
+    {"conferir": {"js": "!((contDia(S.turno)||{lojas:{}}).lojas[__l]||{}).pal"}}
+  ]
+}

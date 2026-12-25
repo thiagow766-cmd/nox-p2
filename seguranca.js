@@ -56,6 +56,8 @@ async function segAbrirComCodigo(meta, codigo) {
 }
 async function segAtivarSessao(r) {
   SEG.dekRaw = r.dekRaw; SEG.dek = await segAes(r.dekRaw); SEG.admkRaw = r.admkRaw || null; SEG.admk = r.admkRaw ? await segAes(r.admkRaw) : null;
+  if (SEG.ultUser && SEG.ultUser !== r.user.id && typeof undoZerar === 'function') undoZerar();   // S-001 (25/12): o Ctrl+Z de um usuário não passa para outro
+  SEG.ultUser = r.user.id;
   SEG.user = r.user; SEG.on = true; SEG.travado = false; SEG.ultAcao = Date.now(); SEG.erros = 0;
 }
 /** Dados ⇄ envelope cifrado (o que vai para o IndexedDB). */

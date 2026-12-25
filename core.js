@@ -82,7 +82,9 @@ async function carregar() {
   }
 }
 let _tSalvar = null, _gravando = Promise.resolve();
-function salvar() { clearTimeout(_tSalvar); _tSalvar = setTimeout(salvarJa, 250); }
+function salvar() { clearTimeout(_tSalvar); _tSalvar = setTimeout(salvarJa, 250);
+  // toda gravação vira um passo do Ctrl+Z, marcado com a tela (a Contagem grava sem passar pelo mudou())
+  if (!UNDO.parado) { UNDO.tela = typeof telaAtual !== 'undefined' ? telaAtual : ''; clearTimeout(UNDO.t); UNDO.t = setTimeout(undoMarcar, 600); } }
 function salvarJa() {
   clearTimeout(_tSalvar); _tSalvar = null;
   if (ARMAZ === 'idb') {
@@ -153,26 +155,68 @@ function palAtualizar(lista) {
 /* ---------- itens do dia (equivale ao getEstado da planilha) ---------- */
 function dec(c) { const d = S.dec[c] = S.dec[c] || {}; if (!d.tara) d.tara = { forn: '', cx: '', pcs: '', te: '' }; if (!d.aj) d.aj = {}; if (!d.porLoja) d.porLoja = {}; if (!d.ns) d.ns = []; return d; }
 let _cache = null;
-function mudou() { _cache = null; salvar(); if (!UNDO.parado) { clearTimeout(UNDO.t); UNDO.t = setTimeout(undoMarcar, 600); } }
-/* ---------- Desfazer (Ctrl+Z), 14/12 ----------
-   Guarda o estado do turno (S) e dos cadastros (M, sem o histórico) depois de cada mudança; Ctrl+Z (fora de um campo
-   de texto) volta para o estado anterior. Até 30 passos, só nesta sessão. O Novo dia zera a lista (não dá para desfazer). */
-const UNDO = { pilha: [], base: null, t: null, parado: false };
+function mudou() { _cache = null; salvar(); }
+/* ---------- Desfazer (Ctrl+Z) ----------
+   Desde 25/12 (pedido do dono): desfaz UM passo por vez e SÓ da tela em que se está. Cada passo guarda apenas o que mudou
+   (antes e depois); o que foi mexido depois em outra tela fica como está. Só nesta sessão; Novo dia, entrar e travar zeram. */
+const UNDO = { pilha: [], base: null, t: null, parado: false, tela: '' };
 const UNDO_FORA = { hist: 1, hm: 1, trein: 1 };
 function undoFoto() { const m = {}; Object.keys(M || {}).forEach(k => { if (!UNDO_FORA[k]) m[k] = M[k]; }); return JSON.stringify({ S, m }); }
+const undoObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+const undoTxt = v => undoObj(v) ? '{' + Object.keys(v).sort().map(k => k + ':' + undoTxt(v[k])).join() + '}' : JSON.stringify(v);
+/** Lista o que mudou: [{ p: caminho, a: antes, d: depois }]. Listas contam como um valor só. */
+function undoDif(a, d, p, out) {
+  if (a === undefined && undoObj(d)) a = {}; else if (d === undefined && undoObj(a)) d = {};   // criado ou apagado: compara item por item
+  if (undoObj(a) && undoObj(d)) new Set(Object.keys(a).concat(Object.keys(d))).forEach(k => undoDif(a[k], d[k], p.concat(k), out));
+  else if (undoTxt(a) !== undoTxt(d)) out.push({ p, a, d });
+  return out;
+}
 function undoMarcar() { clearTimeout(UNDO.t); UNDO.t = null; if (!S || !M) return; let f; try { f = undoFoto(); } catch (e) { return; }
   if (UNDO.base === null) { UNDO.base = f; return; } if (f === UNDO.base) return;
-  UNDO.pilha.push(UNDO.base); if (UNDO.pilha.length > 30) UNDO.pilha.shift(); UNDO.base = f; }
+  const difs = undoDif(JSON.parse(UNDO.base), JSON.parse(f), [], []); UNDO.base = f; if (!difs.length) return;
+  UNDO.pilha.push({ tela: UNDO.tela, difs }); if (UNDO.pilha.length > 100) UNDO.pilha.shift(); }
 function undoZerar() { clearTimeout(UNDO.t); UNDO.t = null; UNDO.pilha = []; UNDO.base = null; try { UNDO.base = undoFoto(); } catch (e) {} }
+const UNDO_CAMPO = { H: 'peso bruto', I: 'quantidade de caixas', J: 'tara da caixa', K: 'peças por caixa', L: 'tara da embalagem', M: 'tara do palete', pal: 'tara do palete', uncx: 'unidades por caixa', lay: 'caixas por camada', alt: 'camadas', desc: 'caixas que desceram', caixas: 'caixas que desceram', tipo: 'tipo', aj: 'ajuste da loja', tara: 'tara', porLoja: 'tara da loja', ns: 'loja fora' };
+/** Frase curta do que o passo mexeu (para o aviso). */
+function undoDesc(difs) {
+  const nome = c => { const i = itens(true).find(x => x.cod === c); return i ? i.prod : c; }, out = [];
+  difs.forEach(x => {
+    const [r, k1, k2, k3] = x.p; let t = '';
+    if (r === 'S' && k1 === 'peso' && k2) t = nome(k2.split('|')[1]) + (UNDO_CAMPO[k3] ? ' (' + UNDO_CAMPO[k3] + ')' : ' (pesagem)');
+    else if (r === 'S' && k1 === 'dec' && k2) t = nome(k2) + (UNDO_CAMPO[k3] ? ' (' + UNDO_CAMPO[k3] + ')' : '');
+    else if (k1 === 'recs') t = 'itens do pedido';
+    else if (k1 === 'obs' && k2) t = 'marcação da loja ' + k2;
+    else if (k1 === 'emp' && k2) t = nome(k2) + ' (conferido)';
+    else if (k1 === 'contagem') t = 'contagem de paletes';
+    else if (k1 === 'inv') t = 'inventário';
+    if (t && out.indexOf(t) < 0) out.push(t);
+  });
+  return out.length ? ': ' + out.slice(0, 3).join(', ') + (out.length > 3 ? ' e mais ' + (out.length - 3) : '') : '';
+}
 function desfazer() {
   if (UNDO.t) undoMarcar();   // grava a última mudança antes de voltar
-  const f = UNDO.pilha.pop(); if (!f) { aviso('Nada para desfazer.'); return false; }
-  const o = JSON.parse(f); S = o.S; Object.keys(o.m).forEach(k => { M[k] = o.m[k]; }); Object.keys(M).forEach(k => { if (!UNDO_FORA[k] && !(k in o.m)) delete M[k]; });
-  UNDO.base = f; UNDO.parado = true; try { mudou(); } finally { UNDO.parado = false; }
+  const tela = typeof telaAtual !== 'undefined' ? telaAtual : '';
+  let k = UNDO.pilha.length - 1; while (k >= 0 && UNDO.pilha[k].tela !== tela) k--;
+  if (k < 0) { aviso('Nada para desfazer nesta tela.'); return false; }
+  const passo = UNDO.pilha.splice(k, 1)[0], raiz = { S, m: M }; let feitos = 0, pulados = 0;
+  passo.difs.forEach(x => {
+    let o = raiz;
+    for (let j = 0; j < x.p.length - 1; j++) { if (!undoObj(o[x.p[j]])) { if (x.a === undefined) return; o[x.p[j]] = {}; } o = o[x.p[j]]; }
+    const c = x.p[x.p.length - 1];
+    if (undoTxt(o[c]) !== undoTxt(x.d)) { pulados++; return; }   // mudou de novo depois: não mexe
+    if (x.a === undefined) delete o[c]; else o[c] = JSON.parse(JSON.stringify(x.a));
+    feitos++;
+  });
+  const desc = undoDesc(passo.difs);
+  UNDO.parado = true; try { mudou(); } finally { UNDO.parado = false; }
+  UNDO.base = undoFoto();
   if (typeof desenhar === 'function') desenhar();
-  aviso('Desfeito. ' + (UNDO.pilha.length ? 'Ctrl+Z de novo volta mais um passo (' + UNDO.pilha.length + ').' : 'Não há mais o que desfazer.'));
+  const mais = UNDO.pilha.filter(p => p.tela === tela).length;
+  if (!feitos) aviso('Não desfiz' + desc + ' — esses valores já foram mudados depois.', 'bad');
+  else aviso('Desfeito nesta tela' + desc + (pulados ? ' (o que foi mudado depois ficou como está)' : '') + (mais ? '. Ctrl+Z de novo volta mais um passo.' : '.'));
   return true;
 }
+window.addEventListener('hashchange', () => { if (UNDO.t) undoMarcar(); });   // o que ficou pendente é da tela anterior
 window.addEventListener('keydown', e => {
   if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || (e.key !== 'z' && e.key !== 'Z')) return;
   const a = document.activeElement; if (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return;   // dentro do campo: o desfazer do próprio campo
