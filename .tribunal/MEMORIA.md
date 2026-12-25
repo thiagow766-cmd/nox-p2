@@ -2,11 +2,11 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 25/12/2026, 03:07 · app v0.29.18 · ciclo 1 · 285 achado(s), 22 decisão(ões), 378 teste(s) salvos
+Atualizada em 25/12/2026, 03:09 · app v0.29.18 · ciclo 1 · 285 achado(s), 22 decisão(ões), 378 teste(s) salvos
 
 ## Onde paramos
 
-- **Última fechada:** C1-RT1 · Revisão de segurança só na cópia local. Cinco achados novos de segurança e dois de função; nada de segurança consertado, espera o dono.
+- **Última fechada:** C1-REL1 · Relatório final do ciclo 1 gerado, revisado pelo Juiz (no rascunho) e pelo Diabo, com as correções aplicadas. Versão pública em .tribunal/relatorios/C1-relatorio.md.
 - **Rodadas do Tribunal no ciclo:** 10 de 10 · próximas etapas: Red Team e relatório final
 
 ## Abertos (140)
@@ -777,6 +777,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | C1-R09 | tribunal | Segurança e login + Histórico de dias + Backup + Novo dia | - | F-254, F-255, F-256, F-257, F-258, F-259, F-260, F-261, F-262, F-263, F-264, F-265, S-003, S-004, F-266 | 25/12/2026, 00:48 | [C1-R09](rodadas/C1-R09.md) |
 | C1-R10 | tribunal | Turno inteiro de ponta a ponta só com teclado + re-teste do que foi corrigido ou contestado | - | F-267, F-268, F-269, F-270, F-271, F-272, F-273, F-274 | 25/12/2026, 02:36 | [C1-R10](rodadas/C1-R10.md) |
 | C1-RT1 | redteam |  | - | S-005, S-006, S-007, S-008, S-009, F-275, F-276 | 25/12/2026, 03:07 | [C1-RT1](rodadas/C1-RT1.md) |
+| C1-REL1 | relatorio |  | - |  | 25/12/2026, 03:09 | - |
 
 ## Plano do ciclo 1
 
