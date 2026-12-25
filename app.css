@@ -418,3 +418,7 @@ input.in[aria-invalid="true"]{border-color:#c62828;box-shadow:0 0 0 2px rgba(198
 /* Rendimento em tela de 1280: aperta as margens para a tabela caber e o nome não cortar */
 @media(max-width:1400px){.lt.rdTab td,.lt.rdTab th{padding-left:2px;padding-right:2px}.lt.rdTab input[data-rc$=".pct"],.lt.rdTab input[data-rc$=".coef"],.lt.rdTab input[data-rc$=".preco"]{width:58px!important}.lt.rdTab input[data-rc$=".cod"]{width:58px!important}.lt.rdTab input[data-rc$=".n"]{width:190px!important}.lt.rdTab input[data-rc$=".loja"]{width:40px!important}}
 @media(max-width:1700px){.lt.rdTab input[data-rc$=".quem"]{width:126px!important}}
+
+/* cabeçalho fixo nas tabelas longas (Pesagem e Cadastros) */
+#v-peso .tw,#v-cadastros .tw{max-height:72vh;overflow:auto}
+#v-peso .tw thead th,#v-cadastros .tw thead th{position:sticky;top:0;z-index:2;background:var(--pane)}

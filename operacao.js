@@ -149,10 +149,11 @@ TELAS.separacao = function () {
     const quem = (x, tipo) => { const eq = tipo === 'p' ? eqP : eqU, q = quemItem(g.loja, x.cod, tipo), nomes = eq.concat(q.filter(n => eq.indexOf(n) < 0)), at = ' data-l="' + esc(g.loja) + '" data-c="' + esc(x.cod) + '"';
       return '<td class="quem">' + (nomes.length ? nomes.map(n => '<button class="ac' + (q.indexOf(n) >= 0 ? ' on' : '') + '" data-sqi="' + tipo + '"' + at + ' data-n="' + esc(n) + '" title="' + esc(n) + (q.indexOf(n) >= 0 ? ' separou este item — toque para tirar' : ' não separou este item — toque para marcar') + '">' + esc(n.split(' ')[0]) + '</button>').join('') : '') +
         (!q.length ? '<span class="hint">ninguém</span>' : '') + '<button class="ac mais" data-sqo="' + tipo + '"' + at + ' title="Marcar outra pessoa neste item (ex.: quem fez o item antes de começar a separação)">+</button></td>'; };
-    h += '<h2>Loja ' + esc(g.loja) + ' <span class="hint">· ' + (g.extra ? 'sem itens no pedido de hoje' : tituloLoja(g)) + '</span>' + (g.extra && (S.lojasExtra || []).indexOf(g.loja) >= 0 ? ' <button class="ac" data-lojatira="' + el + '" title="Tirar esta loja da separação de hoje">Tirar loja</button>' : '') + ' <button class="ac' + (nfL ? ' on' : '') + '" data-nfon="' + el + '" title="A NF desta loja deu problema no envio à SEFAZ: separar com a folha que leva o número da NF e a quantidade separada">NF com problema (SEFAZ)</button></h2>' +
+    const ant = D[D.indexOf(g) - 1], temEq = l => CAMPOS_EQUIPE.some(c => (S[c] || {})[l]), repetir = ant && temEq(ant.loja) && !temEq(g.loja);
+    h += '<h2>Loja ' + esc(g.loja) + (repetir ? ' <button class="ac" data-repeq="' + esc(ant.loja) + '|' + el + '" title="Marca aqui as mesmas pessoas da loja ' + esc(ant.loja) + '">Mesma equipe da loja ' + esc(ant.loja) + '</button>' : '') + ' <span class="hint">· ' + (g.extra ? 'sem itens no pedido de hoje' : tituloLoja(g)) + '</span>' + (g.extra && (S.lojasExtra || []).indexOf(g.loja) >= 0 ? ' <button class="ac" data-lojatira="' + el + '" title="Tirar esta loja da separação de hoje">Tirar loja</button>' : '') + ' <button class="ac' + (nfL ? ' on' : '') + '" data-nfon="' + el + '" title="A NF desta loja deu problema no envio à SEFAZ: separar com a folha que leva o número da NF e a quantidade separada">NF com problema (SEFAZ)</button></h2>' +
       (nfL ? '<div class="nfbox"><label class="f">Nº da NF<input class="in" data-nfn="' + el + '" inputmode="numeric" value="' + esc(nfL.nf || '') + '" placeholder="número da nota"></label><span class="hint">' + (nfL.nf ? 'Digite a <b>quantidade separada</b> de cada item. A loja sai em Folhas e PDFs → <b>Folha de separação com NF</b>.' : 'Digite o número da NF para liberar a quantidade separada.') + '</span></div>' : '') +
       ((g.U.length || g.A.length || g.F.length) ? seletor('u', eqU, 'Separaram (unidades e atacado):') + seletorConf('U', 'Conf. unid. (separação, atacado e FIFO):') + seletorConf('T', 'Conf. total (só depois da conferência de saída):') : '') + (g.P.length ? seletor('p', eqP, 'Separaram o peso:') : '') +
-      ((eqU.length || eqP.length) ? '<p class="hint" style="margin:2px 0 6px">Em cada item, quem separou a loja começa marcado. Toque no nome para tirar daquele item; use o <b>+</b> para marcar outra pessoa (ex.: quem fez o item antes de começar a separação).</p>' : '') +
+      ((eqU.length || eqP.length) ? '<p class="hint" style="margin:2px 0 6px">Num nome, <b>Ctrl+Enter</b> marca, fecha a lista e vai para a próxima. Em cada item, quem separou a loja começa marcado. Toque no nome para tirar daquele item; use o <b>+</b> para marcar outra pessoa (ex.: quem fez o item antes de começar a separação).</p>' : '') +
       '<div class="tw"><table class="lt"><thead><tr><th>Nº pré-transf.</th><th>GTIN</th><th>Produto</th><th class="n">Pedido</th><th class="n">Un/cx</th><th class="n">Caixas</th><th class="n">Qtde final</th>' + (nfL ? '<th class="n">Qtde separada</th>' : '') + '<th>Quem separou</th><th></th></tr></thead><tbody>' +
       g.U.map(x => '<tr' + (x.rep ? ' class="mx"' : '') + '><td>' + esc(x.pre) + '</td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + '</td><td class="n">' + nf(x.ped) + ' un</td><td class="n">' + esc(x.un) + '</td><td class="n"><b class="big">' + esc(x.cx) + '</b></td><td class="n">' + (x.fin === '' ? '—' : nf(x.fin)) + '</td>' + nfTd(x) + quem(x, 'u') + '<td>' + bt(x.cod, g.loja) + '</td></tr>').join('') +
       (g.P.length ? '<tr class="ban"><td colspan="' + nc + '">Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)</td></tr>' + g.P.map(x => '<tr><td>' + esc(x.pre) + '</td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + '</td><td class="n">' + esc(x.ped) + '</td><td class="n">—</td><td class="n"><b class="big">' + (x.junto ? '<span class="hint">junto</span>' : x.cx == null ? '—' : nf(x.cx)) + '</b></td><td class="n">—</td>' + nfTd(x) + quem(x, 'p') + '<td>' + (/^PESO-/.test(x.pre) ? '<button class="ac" data-mtira="' + esc(x.pre + '|' + g.loja) + '" title="Item de peso adicionado à mão">Tirar</button>' : bt(x.cod, g.loja)) + '</td></tr>').join('') : '') +
@@ -331,6 +332,16 @@ $('v-separacao').addEventListener('keydown', e => {
     t.value = vaz(v) ? '' : String(v).replace('.', ','); t.removeAttribute('aria-invalid'); try { t.select(); } catch (er) {} return; }
   if (/^(Enter|ArrowUp|ArrowDown|Tab)$/.test(e.key)) { e.preventDefault(); e.stopPropagation(); t.setAttribute('aria-invalid', 'true'); aviso(qtdErro(t), 'bad'); try { t.select(); } catch (er) {} }
 }, true);
+/* Separação mais rápida (bateria às cegas, 25/12): num nome, Ctrl+Enter marca, fecha a lista e vai para a próxima "escolher ▾".
+   O Enter sozinho continua só marcando, porque uma loja pode ter mais de uma pessoa. */
+$('v-separacao').addEventListener('keydown', e => {
+  const t = e.target; if (e.key !== 'Enter' || !(e.ctrlKey || e.metaKey) || !t.matches || !t.matches('.sepeq [data-n]')) return;
+  e.preventDefault(); e.stopPropagation();
+  const chave = t.closest('.sepeq').querySelector('[data-sab]').dataset.sab, todas = () => [...document.querySelectorAll('#v-separacao [data-sab]')];
+  const i = todas().findIndex(b => b.dataset.sab === chave);
+  if (!t.classList.contains('on')) t.click();
+  sepAberto[chave] = false; desenhar(); const B = todas(), alvo = B[i + 1] || B[i]; if (alvo) alvo.focus();
+}, true);
 /* D-003 (F-076, 20/12): PageDown vai para a próxima loja e PageUp para a anterior, com o cursor no 'escolher ▾' dela e o
    título à vista. No filtro Loja e na observação as teclas continuam com o que já faziam. */
 document.addEventListener('keydown', e => {
@@ -352,7 +363,11 @@ function focarBotao(id) {
   b.focus({ preventScroll: true }); if (b.scrollIntoView) b.scrollIntoView({ block: 'nearest' });
   const r = b.getBoundingClientRect(), bar = document.querySelector('.topbar'), topo = bar ? bar.getBoundingClientRect().bottom : 0; if (r.top < topo) window.scrollBy(0, r.top - topo - 8);
 }
+const CAMPOS_EQUIPE = ['colab', 'colabP', 'confU', 'confT'];
 $('v-separacao').addEventListener('click', e => {
+  const rq = e.target.closest('[data-repeq]');
+  if (rq) { const [de, para] = rq.dataset.repeq.split('|'); CAMPOS_EQUIPE.forEach(c => { const v = (S[c] || {})[de]; if (v && !(S[c] || {})[para]) { S[c] = S[c] || {}; S[c][para] = v; } }); mudou(); desenhar(); aviso('Loja ' + para + ': mesma equipe da loja ' + de + '. Confira.');
+    const b = document.querySelector('#v-separacao [data-sab^="' + CSS.escape(para) + '|"]'); if (b) b.focus(); return; }
   if (e.target.id === 'foraAdd') { editarFora(null); return; }
   if (e.target.id === 'lojaAdd') { adicionarLoja(); return; }
   if (e.target.id === 'pesoAdd') { adicionarItemPeso(); return; }
