@@ -2,14 +2,14 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 25/12/2026, 12:10 · app v0.29.18 · ciclo 1 · 285 achado(s), 22 decisão(ões), 378 teste(s) salvos
+Atualizada em 25/12/2026, 13:05 · app v0.29.18 · ciclo 1 · 285 achado(s), 22 decisão(ões), 378 teste(s) salvos
 
 ## Onde paramos
 
 - **Última fechada:** C1-REL1 · Relatório final do ciclo 1 gerado, revisado pelo Juiz (no rascunho) e pelo Diabo, com as correções aplicadas. Versão pública em .tribunal/relatorios/C1-relatorio.md.
 - **Rodadas do Tribunal no ciclo:** 10 de 10 · próximas etapas: Red Team e relatório final
 
-## Corrigidos aguardando re-teste (37)
+## Corrigidos aguardando re-teste (38)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -49,13 +49,13 @@ Atualizada em 25/12/2026, 12:10 · app v0.29.18 · ciclo 1 · 285 achado(s), 22 
 | F-220 | alta | Rendimento carne | não funciona como deveria | Rendimento carne: letra no Preço de venda apaga o preço sem aviso e a margem final muda de 13,3% para -10,4% | corrigido | C1-R07 |
 | F-234 | alta | Banco de tara e paletização | não funciona como deveria | Cadastros: número negativo ou absurdo (tara -0,8 ou 800 kg, amarração -6,5) é gravado sem aviso | corrigido | C1-R08 |
 | F-236 | alta | Banco de tara e paletização | não funciona como deveria | Cadastros: a busca come o espaço enquanto se digita ("contra file" vira "contrafile") e a tabela fica vazia | corrigido | C1-R08 |
+| F-243 | alta | Sistema de pontuação | não funciona como deveria | Sistema de pontuação: a mudança de regra não entra no Ctrl+Z; um Ctrl+Z depois de pesar um lote volta a regra junto e apaga o registro da mudança, sem avisar | corrigido | C1-R08 |
 | F-268 | média | Controle de pedidos | não funciona como deveria | Item fora da pré enviado à loja não entra no Controle de pedidos: o histórico mostra menos do que saiu | corrigido | C1-R10 |
 
-## Abertos (103)
+## Abertos (102)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
-| F-243 | alta | Sistema de pontuação | não funciona como deveria | Sistema de pontuação: a mudança de regra não entra no Ctrl+Z; um Ctrl+Z depois de pesar um lote volta a regra junto e apaga o registro da mudança, sem avisar | aberto | C1-R08 |
 | F-008 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: número com letra ('1o', '12 cx') é descartado sem aviso — e, se o campo já tinha número, o número gravado no Banco de tara é apagado | aberto | C1-R01 |
 | F-009 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: a coluna 'Cx por pallet' nunca mostra número — a linha sai da lista no instante em que Cx/camada e Camadas ficam preenchidas, e quem digitou não vê o resultado | aberto | C1-R01 |
 | F-010 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 'do pedido de hoje' não reconhece produto de hoje que está no Banco de tara com outro código — com o pedido de exemplo o bloco diz 2, mas são 7 linhas (Contra Filé da Frigotil e Picanha da Bordon ficam fora) | aberto | C1-R01 |

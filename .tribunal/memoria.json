@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T15:10:46.093Z",
+ "atualizado": "2026-12-25T16:05:05.058Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.18",
@@ -11874,11 +11874,11 @@
    "tela": "pontuacao",
    "titulo": "Sistema de pontuação: a mudança de regra não entra no Ctrl+Z; um Ctrl+Z depois de pesar um lote volta a regra junto e apaga o registro da mudança, sem avisar",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R08",
    "criado": "2026-12-25T01:16:56.897Z",
-   "atualizado": "2026-12-25T01:29:03.592Z",
+   "atualizado": "2026-12-25T16:05:05.057Z",
    "historico": [
     {
      "quando": "2026-12-25T01:16:56.897Z",
@@ -11893,6 +11893,14 @@
      "por": "juiz",
      "rodada": "C1-R08",
      "nota": "reproduzido: pontuacao-ctrlz e ctrlz-real passo 22. colab.js:78 e 83 chamam salvar() em vez de mudou()"
+    },
+    {
+     "quando": "2026-12-25T16:05:05.057Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.25: pontosCfg e pontosCfgHist fora do Ctrl+Z"
     }
    ],
    "detalhe": "ptsMudar e a chave 'Regras por função' chamam salvar() e não mudou() (colab.js:76-85). Mudei Conf. total para 0,5, pesei 312,5 e apertei Ctrl+Z uma vez: o peso sumiu, a regra voltou a 1 e a tabela Mudanças ficou vazia. Sozinho (sem outra mudança), Ctrl+Z diz 'Nada para desfazer' (cenário pontuacao-ctrlz passo 11). Diferente de F-183/F-201/F-214: aqui o que se perde é a regra dos pontos e a trilha de auditoria.",
