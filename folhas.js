@@ -143,7 +143,8 @@ function blocoPdf(doc, b, y, s, PW, PH) {
   const cs = {}; b.w.forEach((w, j) => { if (w) cs[j] = { cellWidth: w }; if (b.num.indexOf(j) >= 0) (cs[j] = cs[j] || {}).halign = 'right'; });
   const alto = (b.alto || 18) * s, fonte = (b.fonte || 9) * Math.max(s, 0.7);
   doc.autoTable({ startY: y, margin: { left: 32, right: 32, top: 84, bottom: 36 }, head: [b.cols],
-    didDrawPage: h => { if (b.loja && h.pageNumber > 1) { doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(0); doc.text('Loja destino ' + b.loja + ' — continuação', 32, 76); } },   // F-142 body: b.rows.map(r => r.cls === 'sub' ? [{ content: r.c[0], colSpan: b.cols.length }] : r.c), theme: 'grid', columnStyles: cs, rowPageBreak: 'avoid',
+    didDrawPage: h => { if (b.loja && h.pageNumber > 1) { doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(0); doc.text('Loja destino ' + b.loja + ' — continuação', 32, 76); } },   // F-142
+    body: b.rows.map(r => r.cls === 'sub' ? [{ content: r.c[0], colSpan: b.cols.length }] : r.c), theme: 'grid', columnStyles: cs, rowPageBreak: 'avoid',
     styles: { font: 'helvetica', fontSize: fonte, textColor: 20, lineColor: 20, lineWidth: 0.5, cellPadding: alto < 16 ? 2 : 4 * s, minCellHeight: alto, valign: 'middle', overflow: 'linebreak' }, headStyles: { fillColor: 225, textColor: 0, fontStyle: 'bold' },
     didParseCell: h => { if (h.section !== 'body') return; const r = b.rows[h.row.index]; if (!r) return; if (r.cls === 'pz') { h.cell.styles.fillColor = 242; h.cell.styles.textColor = 85; } else if (r.cls === 'sub') { h.cell.styles.fillColor = 215; h.cell.styles.fontStyle = 'bold'; } else if (r.cls === 'tot') { h.cell.styles.fillColor = 230; h.cell.styles.fontStyle = 'bold'; }
       const c = r.cel && r.cel[h.column.index];   // célula em destaque (preto com letra branca) ou em cinza
