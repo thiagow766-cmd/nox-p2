@@ -1,0 +1,61 @@
+{
+ "nome": "Pallets 3D: capacidade do caminhão fica depois do F5",
+ "objetivo": "",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pallets"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#pallets'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='camCap'"
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "conferir": {
+    "js": "document.getElementById('camCap').value==='8'"
+   }
+  }
+ ]
+}

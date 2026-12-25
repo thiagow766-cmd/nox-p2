@@ -1,0 +1,188 @@
+{
+ "nome": "Triagem: resolver pendentes só com Ctrl+Enter e Tab",
+ "objetivo": "classifica, digita (com um erro de letra), grava e pula para o próximo pendente",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Control+Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.closest('article.it').dataset.it==='570043' && document.activeElement.dataset.v==='unidade'"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "dec('570043').tipo==='unidade'"
+   }
+  },
+  {
+   "mostrar": "JSON.stringify([document.activeElement.textContent,itens(true).find(i=>i.cod==='570043').calc.falta])"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f!==undefined"
+   },
+   "max": 20
+  },
+  {
+   "mostrar": "JSON.stringify([document.activeElement.dataset.f,document.activeElement.value,document.activeElement.closest('article.it').dataset.it])"
+  },
+  {
+   "digitar": "abc"
+  },
+  {
+   "tecla": "Control+Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "JSON.stringify([dec('570043').uncx,dec('570043').lay,document.activeElement.dataset.f||document.activeElement.textContent,document.activeElement.closest('article.it').dataset.it])"
+  },
+  {
+   "conferir": {
+    "js": "!(Number(dec('570043').lay)>0) && !(Number(dec('570043').uncx)>0)"
+   }
+  },
+  {
+   "foto": "depois-abc"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.closest('article.it').dataset.it==='570043' && document.activeElement.dataset.f==='uncx'"
+   }
+  },
+  {
+   "digitar": "24"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "5"
+  },
+  {
+   "tecla": "Control+Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "Number(dec('570043').uncx)===24 && Number(dec('570043').lay)===8 && Number(dec('570043').alt)===5"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.closest('article.it').dataset.it==='640058'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f==='caixas'"
+   },
+   "max": 60
+  },
+  {
+   "mostrar": "JSON.stringify(['tabs ate caixas 640058'])"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "40"
+  },
+  {
+   "tecla": "Control+Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "Number(dec('640058').caixas)===40"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.closest('article.it').dataset.it==='529433' && document.activeElement.dataset.f==='tara.cx'"
+   }
+  },
+  {
+   "digitar": "0,8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "1.5"
+  },
+  {
+   "tecla": "Control+Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "JSON.stringify([dec('529433').tara, document.activeElement.dataset.f||document.activeElement.textContent,document.activeElement.closest('article.it').dataset.it])"
+  },
+  {
+   "conferir": {
+    "js": "dec('529433').tara && Number(String(dec('529433').tara.cx).replace(',','.'))===0.8 && Number(dec('529433').tara.pcs)===12"
+   }
+  },
+  {
+   "foto": "fim"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

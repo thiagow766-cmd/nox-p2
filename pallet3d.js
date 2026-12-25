@@ -45,8 +45,9 @@ function palGeral() {
     (grande.length ? '<p class="msg bad">Risco no carregamento: ' + grande.map(x => 'a loja ' + esc(x.l) + ' tem ' + x.n + ' paletes e não cabe em um caminhão só').join('; ') + '.</p>' : '') + (inc ? '<p class="hint">“Pelo menos” = falta amarração, caixas, transferência ou frigorífico em alguma loja; os nomes estão no rodapé da Folha da balança.</p>' : '') + '</div>' +
     '<div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Loja</th><th class="n">Paletes</th><th class="n">Ocupa do caminhão</th></tr></thead><tbody>' + L.map(x => '<tr><td>' + esc(x.l) + '</td><td class="n">' + (x.inc ? '≥ ' : '') + x.n + '</td><td class="n">' + nf(x.n / cap * 100, 0) + '%</td></tr>').join('') + '</tbody></table></div></div>';
 }
-$('v-pallets').addEventListener('change', e => { if (e.target.id !== 'camCap') return; const v = Math.floor(n_(e.target.value)); if (v > 0 && v <= 60) (M.caminhao = M.caminhao || {}).max = v;
-  mudou(); palGeral(); const f = $('camCap'); if (f) f.focus(); });
+$('v-pallets').addEventListener('change', e => { if (e.target.id !== 'camCap') return; const v = numV(e.target.value);
+  if (Number.isInteger(v) && v >= 1 && v <= 60) { (M.caminhao = M.caminhao || {}).max = v; mudou(); } else aviso('Paletes que cabem no caminhão: um número inteiro de 1 a 60.', 'bad');
+  setTimeout(() => { const ali = document.activeElement && document.activeElement.id === 'camCap'; palGeral(); if (ali && $('camCap')) $('camCap').focus(); }, 0); });   // o Tab sai do campo antes de redesenhar
 $('plist').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; sel3d = b.dataset.p; modo3d = 'prod'; desenhar(); });
 $('modo3d').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; modo3d = b.dataset.m; desenhar(); });
 

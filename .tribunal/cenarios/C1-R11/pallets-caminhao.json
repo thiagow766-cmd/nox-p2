@@ -1,0 +1,105 @@
+{
+ "nome": "Pallets 3D: visão por loja, caminhão de 15 (editável), aviso de risco e Tab para sair do campo",
+ "objetivo": "o Tab depois de mudar o número tem que seguir adiante",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pallets"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#pallets'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "document.getElementById('palGeral').innerText"
+  },
+  {
+   "mostrar": "(()=>{const L=ordL(Object.fromEntries(itens().flatMap(i=>Object.keys(i.lojas)).map(l=>[l,1]))); return L.map(l=>{estimativaPaletes(l); return l+':'+estimativaPaletes.ult.total+(estimativaPaletes.ult.incompleto?'+':'')}).join(' ')})()"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='camCap'"
+   },
+   "max": 80
+  },
+  {
+   "conferir": {
+    "js": "document.getElementById('camCap').value==='15'"
+   }
+  },
+  {
+   "foto": "visao-15"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "M.caminhao.max===3 && document.activeElement.id==='camCap'"
+   }
+  },
+  {
+   "mostrar": "document.getElementById('palGeral').innerText"
+  },
+  {
+   "conferir": {
+    "js": "/Risco no carregamento/.test(document.getElementById('palGeral').innerText)"
+   }
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const rows=[...document.querySelectorAll('#palGeral tbody tr')].map(r=>[r.cells[0].textContent,Number(r.cells[1].textContent.replace(/\\D/g,''))]); const tot=rows.reduce((a,r)=>a+r[1],0); const t=document.getElementById('palGeral').innerText; return t.includes(tot+' paletes') && t.includes(Math.ceil(tot/3)+' caminh') && rows.filter(r=>r[1]>3).every(r=>t.includes('a loja '+r[0]+' tem '+r[1])) && rows.filter(r=>r[1]<=3).every(r=>!t.includes('a loja '+r[0]+' tem '))})()"
+   }
+  },
+  {
+   "foto": "visao-3"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "10"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "JSON.stringify([M.caminhao.max,document.activeElement.tagName,document.activeElement.id])"
+  },
+  {
+   "conferir": {
+    "js": "M.caminhao.max===10 && document.activeElement.id!=='camCap'"
+   }
+  }
+ ]
+}

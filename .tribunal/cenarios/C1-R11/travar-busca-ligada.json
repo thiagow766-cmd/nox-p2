@@ -1,0 +1,97 @@
+{
+ "nome": "travar-busca-ligada",
+ "objetivo": "Com login ligado, no meio de um peso digitado, Ctrl+K 'travar' + Enter trava; a senha volta à Pesagem com o peso gravado",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "(async()=>{await segAtivar('THIAGO','senhaAdm2026');SEG.user.trein={_ok:1,_pulou:1,_vistas:trNiveis()};salvarJa();await _gravando;segMenu();desenhar();})()",
+   "nome": "login ligado, admin entrado (preparo)"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 1500
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pesagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#peso'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "travar"
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#qk li,#qk [role=option]')].map(e=>e.textContent).join(' ; ')||document.querySelector('#qk').innerText",
+   "foto": "busca"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "conferir": {
+    "js": "document.body.classList.contains('segon')",
+    "visivel": "#segTela"
+   },
+   "foto": "travada"
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,80)"
+  },
+  {
+   "digitar": "senhaAdm2026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 3500
+  },
+  {
+   "conferir": {
+    "js": "!document.body.classList.contains('segon') && location.hash==='#peso' && Object.values(S.peso).some(x=>Number(String(x.H).replace(',','.'))===312.5)",
+    "semErros": true
+   },
+   "foto": "voltou"
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,100)"
+  }
+ ]
+}

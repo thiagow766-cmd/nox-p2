@@ -540,9 +540,9 @@ function guardarMemoriaDia() {
     h.lojas = depois; return true;
   }
   if (!L.length) { if (M.memHist[S.turno]) { delete M.memHist[S.turno]; return true; } return false; }
-  const novo = JSON.stringify(L); if (M.memHist[S.turno] && JSON.stringify(M.memHist[S.turno].lojas) === novo) return false;
+  const novo = JSON.stringify(L); if (M.memHist[S.turno] && JSON.stringify(M.memHist[S.turno].lojas) === novo) { if (M.memHist[S.turno].resp === S.resp) return false; M.memHist[S.turno].resp = S.resp; return true; }
   const depoisDoFechamento = !M.memHist[S.turno] && S.diaLiberado !== S.turno && typeof diaFechado === 'function' && diaFechado(S.turno);
-  M.memHist[S.turno] = { em: new Date().toISOString(), lojas: depoisDoFechamento ? L.map(g => ({ loja: g.loja, itens: g.itens.map(i => Object.assign({}, i, { aberto: 1 })) })) : L };
+  M.memHist[S.turno] = { em: new Date().toISOString(), resp: S.resp, lojas: depoisDoFechamento ? L.map(g => ({ loja: g.loja, itens: g.itens.map(i => Object.assign({}, i, { aberto: 1 })) })) : L };
   const ds = Object.keys(M.memHist).sort(); ds.slice(0, Math.max(0, ds.length - 400)).forEach(d => delete M.memHist[d]);   // guarda ~400 dias
   return true;
 }

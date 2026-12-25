@@ -410,3 +410,4 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
 - v0.29.30: Pallets 3D com paletes estimados por loja e aviso de carregamento; caminhão de 15 paletes (editável).
 - Recusados por ora (25/12): aviso de peso longe do pedido, quadro "ficou de fora", mudar o botão "Nunca separar".
 - v0.29.31: folha impressa do Empilhador, sem nada dividido ainda, sai com o total a descer (saía zerada no peso); estimativa de paletes conta o peso antes de informar o que desceu.
+- v0.29.32 (Tribunal C1-R11): atalho da conferência seleciona o peso; médias recusam valor impossível; reimpressão com o responsável do dia; avisos no quadro do ajudante e no campo do caminhão; Ctrl+Enter vai às caixas; texto certo ao travar com Alt+L; loja no resumo para nota; nomes de corte inteiros no Rendimento.

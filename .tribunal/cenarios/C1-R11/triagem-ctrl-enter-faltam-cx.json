@@ -1,0 +1,56 @@
+{
+ "nome": "Triagem: Ctrl+Enter em produto com 'faltam N cx' põe o cursor nas Caixas que desceram",
+ "objetivo": "o cursor deve cair no campo que resolve a pendência (decisões v0.29.30, item 8)",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Control+Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Control+Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.closest('article.it').dataset.it==='640058'"
+   }
+  },
+  {
+   "mostrar": "JSON.stringify([document.querySelector('#v-triagem article.it[data-it=\"640058\"] .ih .st').textContent, document.activeElement.textContent])"
+  },
+  {
+   "foto": "falta-cx"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.f==='caixas'"
+   }
+  }
+ ]
+}

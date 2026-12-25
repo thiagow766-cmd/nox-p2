@@ -126,7 +126,7 @@ function segTela(modo) {
     const us = SEG.meta.usuarios, ult = (() => { try { return localStorage.getItem('noxp2-ultuser'); } catch (e) { return null; } })(), sel = SEG.user ? SEG.user.id : (us.find(u => u.id === ult) || us[0]).id;
     const quem = (us.find(u => u.id === sel) || {}).nome;
     el.innerHTML = segCeu() + '<div class="segbox"><div class="segmarca">' + (typeof svgLogo === 'function' ? svgLogo(true).replace('width="192" height="192"', 'width="56" height="56"') : '') + '<b>NOX<i> P2</i></b></div>' +
-      '<p class="segOi" id="segOi">' + esc(segSaudacao(quem)) + '</p><h2>' + (modo === 'trava' ? 'Tela travada' : 'Entrar') + '</h2><p class="hint">' + (modo === 'trava' ? 'Ficou ' + (SEG.meta.min || SEG_MIN) + ' minutos sem uso. Digite a senha para continuar.' : 'Os dados deste PC estão protegidos.') + '</p>' +
+      '<p class="segOi" id="segOi">' + esc(segSaudacao(quem)) + '</p><h2>' + (modo === 'trava' ? 'Tela travada' : 'Entrar') + '</h2><p class="hint">' + (modo === 'trava' ? (sessionStorage.getItem('noxp2-travou-uso') ? 'Ficou ' + (SEG.meta.min || SEG_MIN) + ' minutos sem uso. ' : '') + 'Digite a senha para continuar.' : 'Os dados deste PC estão protegidos.') + '</p>' +
       '<form id="segForm" autocomplete="on"><label class="f">Usuário<select class="in" id="segU">' + us.map(u => '<option value="' + esc(u.id) + '"' + (u.id === sel ? ' selected' : '') + '>' + esc(u.nome) + '</option>'   /* tela de login: só o nome (pedido do Thiago, 09/12) */).join('') + '</select></label>' +
       '<label class="f">Senha<input class="in" type="password" id="segS" autocomplete="current-password" required></label><button class="bt pri" type="submit" id="segOk">Entrar</button><p class="segmsg" id="segMsg"></p></form>' +
       '<button class="lk" type="button" id="segEsq">Esqueci a senha</button></div>';
@@ -169,7 +169,8 @@ function segEsqueci(el, ok) {
 async function segLoginInicial(meta) { SEG.meta = meta; SEG.on = true; let travou = false; try { travou = sessionStorage.getItem('noxp2-travou') === '1'; sessionStorage.removeItem('noxp2-travou'); } catch (e) {} await segTela(travou ? 'trava' : 'entrar'); }
 /* S-008 (25/12, decisão do dono): travar = gravar e recarregar a página. Assim chaves e dados não ficam na memória.
    Volta na mesma tela, depois da senha. */
-function segTravar() { if (!SEG.on || SEG.travado) return;
+function segTravar(semUso) { if (!SEG.on || SEG.travado) return;
+  try { sessionStorage.setItem('noxp2-travou-uso', semUso === true ? '1' : ''); } catch (e) {}
   const a = document.activeElement; if (a && a.blur && a !== document.body) a.blur();   // o que estava digitado no campo é gravado antes
   SEG.travado = true; if (typeof driveEsquecerAcesso === 'function') driveEsquecerAcesso();   /* travou: o acesso ao Google deste PC é desfeito */
   const envio = typeof nuvemSair === 'function' ? nuvemSair() : null; segLog('travou');
@@ -179,7 +180,7 @@ function segTravar() { if (!SEG.on || SEG.travado) return;
   // espera gravar no PC e, com a nuvem ligada, o envio pendente (no máximo 5 s) antes de recarregar
   const vai = () => location.reload(), pronto = Promise.all([typeof _gravando !== 'undefined' ? _gravando : null, Promise.race([envio, new Promise(r => setTimeout(r, 5000))])]); pronto.then(vai, vai); }
 ['mousemove', 'mousedown', 'keydown', 'touchstart', 'wheel'].forEach(t => document.addEventListener(t, () => { SEG.ultAcao = Date.now(); }, { passive: true, capture: true }));
-setInterval(() => { if (SEG.on && !SEG.travado && Date.now() - SEG.ultAcao > (SEG.meta.min || SEG_MIN) * 60000) segTravar(); }, 20000);
+setInterval(() => { if (SEG.on && !SEG.travado && Date.now() - SEG.ultAcao > (SEG.meta.min || SEG_MIN) * 60000) segTravar(true); }, 20000);
 /* ---------- menu, permissões e quem está entrado ---------- */
 function segMenu() {
   document.querySelectorAll('#nav a[data-v]').forEach(a => { a.hidden = !segPode(a.dataset.v); });

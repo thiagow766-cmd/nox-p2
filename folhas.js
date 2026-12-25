@@ -134,7 +134,7 @@ function folhaMemorias(lojas) {
 }
 function folhaResumoNota(lojas) {
   return { titulo: 'Resumo para emissão de nota — peso líquido', blocos: lojas.map(l => { const t = l.itens.reduce((a, i) => a + calcVals(i).liq, 0);
-    return { titulo: 'Loja destino ' + l.loja, cols: ['Nº pré-transf.', 'Produto', 'Peso líquido (kg)'], w: [110, 0, 120], num: [2], fonte: 11, alto: 22, rows: l.itens.map(i => R([i.pre, i.prod, f3(calcVals(i).liq)])).concat([R(['TOTAL DA LOJA ' + l.loja, '', f3(t)], 'tot')]) }; }) };
+    return { lojaCab: l.loja, titulo: 'Loja destino ' + l.loja, cols: ['Nº pré-transf.', 'Produto', 'Peso líquido (kg)'], w: [110, 0, 120], num: [2], fonte: 11, alto: 22, rows: l.itens.map(i => R([i.pre, i.prod, f3(calcVals(i).liq)])).concat([R(['TOTAL DA LOJA ' + l.loja, '', f3(t)], 'tot')]) }; }) };
 }
 /* ---------- PDF ---------- */
 function novoPdf(ori) { const d = new jspdf.jsPDF({ unit: 'pt', format: 'a4', orientation: ori === 'l' ? 'landscape' : 'portrait' }), t0 = d.text.bind(d); d.text = (tx, ...r) => t0(winAnsi(tx), ...r); return d; }
@@ -179,7 +179,7 @@ function desenharFolhaPdf(doc, F, primeira, semMarca) {
   if (!primeira) doc.addPage();
   const inicioPag = doc.getNumberOfPages();
   // grupos: cada loja fica junta (a memória de uma loja = vários blocos); uma loja nunca começa no fim da página para ser cortada
-  const grupos = []; F.blocos.forEach(b => { const cur = grupos[grupos.length - 1]; if (b.loja !== undefined || !cur || cur[0].loja === undefined || b.pag) grupos.push([b]); else cur.push(b); });
+  const grupos = []; F.blocos.forEach(b => { const cur = grupos[grupos.length - 1]; if (b.loja !== undefined || !cur || cur[0].loja === undefined || b.pag || b.lojaCab !== undefined) grupos.push([b]); else cur.push(b); });
   let y = 84;
   const cont = {};   // item 17 (dono, 25/12): página de continuação diz de qual loja é
   grupos.forEach((G, k) => {
@@ -188,7 +188,7 @@ function desenharFolhaPdf(doc, F, primeira, semMarca) {
     if (k > 0 && (G[0].pag || (y + h > PH - 36 && y > 84))) { doc.addPage(); y = 84; }
     const p0 = doc.getNumberOfPages();
     G.forEach(b => { y = blocoPdf(doc, b, y, s, PW, PH); });
-    if (G[0].loja !== undefined) for (let p = p0 + 1; p <= doc.getNumberOfPages(); p++) cont[p] = G[0].loja;
+    const lj = G[0].loja !== undefined ? G[0].loja : G[0].lojaCab; if (lj !== undefined) for (let p = p0 + 1; p <= doc.getNumberOfPages(); p++) cont[p] = lj;
   });
   for (let p = inicioPag; p <= doc.getNumberOfPages(); p++) {   // cabeçalho em todas as páginas desta folha
     doc.setPage(p); doc.setTextColor(0);

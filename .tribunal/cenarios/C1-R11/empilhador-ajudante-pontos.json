@@ -1,0 +1,174 @@
+{
+ "nome": "Empilhador: quadro 'Quem ajudou' e pontos (1 por palete + 1 por organizar)",
+ "objetivo": "KELVIN 3+1=4, ADRIANO 2; F5 mantém",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='ajAdd'"
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.ajn!==undefined"
+   }
+  },
+  {
+   "digitar": "kel"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "conferir": {
+    "js": "S.ajuda[0].n==='KELVIN' && document.activeElement.dataset.ajp!==undefined"
+   }
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "conferir": {
+    "js": "S.ajuda[0].p===3 && document.activeElement.dataset.ajo!==undefined"
+   }
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "conferir": {
+    "js": "S.ajuda[0].org===1"
+   }
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.ajx!==undefined"
+   }
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.id==='ajAdd'"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "digitar": "adriano"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "conferir": {
+    "js": "S.ajuda[1].n==='ADRIANO' && S.ajuda[1].p===2 && !S.ajuda[1].org"
+   }
+  },
+  {
+   "foto": "quadro"
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "conferir": {
+    "js": "location.hash==='#empilhador' && S.ajuda.length===2 && S.ajuda[0].n==='KELVIN' && S.ajuda[0].p===3 && S.ajuda[0].org===1 && document.querySelector('[data-ajp=\"1\"]').value==='2'"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pontuacao"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#pontuacao'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "JSON.stringify((expM().dias[S.turno]||{}).pts&&expM().dias[S.turno].pts.aju)"
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-pontuacao tr')].filter(r=>/KELVIN|ADRIANO|Ajuda/.test(r.textContent)).map(r=>r.innerText.replace(/\\s+/g,' ')).join(' | ')"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const R=pontosPeriodo([S.turno]).L, g=n=>R.find(p=>p.nome===n); return g('KELVIN').pontos===4 && g('ADRIANO').pontos===2})()"
+   }
+  },
+  {
+   "foto": "pontuacao"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

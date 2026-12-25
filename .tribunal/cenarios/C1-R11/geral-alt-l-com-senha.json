@@ -1,0 +1,226 @@
+{
+ "nome": "Alt+L trava a tela na hora, grava o que estava no campo e volta com a senha",
+ "objetivo": "ativa o login local (senha de teste), digita um peso sem sair do campo e aperta Alt+L; também pela busca",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Segurança e login"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#seguranca'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#saS"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "turnoNoite2026"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#saS2"
+    }
+   }
+  },
+  {
+   "digitar": "turnoNoite2025"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#saAtivar"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "não são iguais"
+    }
+   }
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a.tagName+'#'+a.id+' '+(a.textContent||'').trim().slice(0,30)})()"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#saS2"
+    }
+   }
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "turnoNoite2026"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 4000,
+   "espera": {
+    "janela": {
+     "contem": "recupera"
+    }
+   },
+   "fotoDepois": "codigo"
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a.tagName+'#'+a.id+' '+(a.textContent||'').trim().slice(0,30)})()"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Já guardei"
+    }
+   },
+   "max": 4
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pesagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#peso'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pk==='1335241|640058' && document.activeElement.dataset.col==='H'"
+   },
+   "max": 60
+  },
+  {
+   "digitar": "287,5"
+  },
+  {
+   "tecla": "Alt+l"
+  },
+  {
+   "esperar": 4000
+  },
+  {
+   "conferir": {
+    "visivel": "#segTela"
+   }
+  },
+  {
+   "mostrar": "document.querySelector('#segTela').innerText"
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#segTela",
+     "naoContem": "minutos sem uso"
+    }
+   },
+   "nome": "quem travou na mão não pode ler que foi por inatividade"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#segS"
+    }
+   },
+   "foto": "travada"
+  },
+  {
+   "tecla": "Alt+l"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "visivel": "#segTela"
+   }
+  },
+  {
+   "digitar": "turnoNoite2026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 3500
+  },
+  {
+   "conferir": {
+    "js": "!document.body.classList.contains('segon') && SEG.user"
+   }
+  },
+  {
+   "conferir": {
+    "js": "S.peso['1335241|640058'] && S.peso['1335241|640058'].H===287.5"
+   }
+  },
+  {
+   "mostrar": "JSON.stringify([location.hash,document.activeElement.tagName,document.activeElement.id])"
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "travar"
+  },
+  {
+   "mostrar": "document.querySelector('#modal, #qk, body').innerText.match(/Travar a tela[^\\n]*/g)+''"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 4000
+  },
+  {
+   "conferir": {
+    "visivel": "#segTela"
+   }
+  }
+ ]
+}

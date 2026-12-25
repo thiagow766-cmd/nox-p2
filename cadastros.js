@@ -184,17 +184,21 @@ function mediaCorrigir(c, fk) {
   const m = M.medias[c]; if (!m) return; const x = fk ? (m.f || {})[fk] : m; if (!x) return; const nome = m.prod + (fk ? ' · ' + x.nome : '');
   const txt = v => vaz(v) ? '' : String(v).replace('.', ',');
   janela('Corrigir a média', '<p><b>' + esc(nome) + '</b></p><label class="f">Kg da caixa cheia (sem palete)<input class="in" id="mcxCheia" inputmode="decimal" value="' + esc(txt(x.cheia)) + '"></label><label class="f">Kg líquido por caixa<input class="in" id="mcxFinal" inputmode="decimal" value="' + esc(txt(x.final)) + '"></label>', [['Guardar', 'pri', () => {
-    const ch = numV($('mcxCheia').value), fi = numV($('mcxFinal').value); if (!(ch > 0) || !(fi > 0)) { aviso('Os dois valores precisam ser maiores que zero.', 'bad'); return; }
-    const antes = x.final; x.cheia = ch; x.final = fi; if (!fk) Object.values(m.f || {}).forEach(y => { y.cheia = ch; y.final = fi; });
-    else if (Object.keys(m.f).length === 1 || (m.cheia === antes)) { m.cheia = ch; m.final = fi; }
+    const ch = numV($('mcxCheia').value), fi = numV($('mcxFinal').value); if (!(ch > 0) || !(fi > 0)) { aviso('Os dois valores precisam ser maiores que zero.', 'bad'); return false; }
+    if (ch > 200) { aviso('Caixa de ' + nf(ch) + ' kg não existe: confira a vírgula.', 'bad'); return false; }
+    if (fi > ch) { aviso('O líquido não pode ser maior que o peso da caixa cheia.', 'bad'); return false; }
+    const antes = x.final, gCh = m.cheia, gFi = m.final, aCh = x.cheia; x.cheia = ch; x.final = fi; if (!fk) Object.values(m.f || {}).forEach(y => { y.cheia = ch; y.final = fi; });
+    else if (Object.keys(m.f).length === 1 || (gCh === aCh && gFi === antes)) { m.cheia = ch; m.final = fi; }
     (M.banco[c] || []).forEach(b => { if (!fk || normForn(b.forn) === fk) b.kgcx = fi; }); if (M.mem[c] && (!fk || Object.keys(m.f).length === 1)) M.mem[c].kgcx = fi;
     mudou(); desenhar(); aviso('Média corrigida: ' + nome + '.'); }], ['Cancelar', '', null]]);
+  const campos = ['mcxCheia', 'mcxFinal'].map($); campos.forEach(c => c.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('mbox').querySelector('[data-mb="0"]').click(); } })); campos[0].focus(); campos[0].select();
 }
 function mediaApagar(c, fk) {
   const m = M.medias[c]; if (!m) return; const nome = m.prod + (fk ? ' · ' + ((m.f || {})[fk] || {}).nome : '');
   janela('Apagar esta média?', '<p><b>' + esc(nome) + '</b></p><p>Ela deixa de valer no alerta da Pesagem. O histórico continua guardado.</p>', [['Apagar a média', 'dng', () => {
     if (fk) { delete m.f[fk]; const r = Object.values(m.f)[0]; if (!r) delete M.medias[c]; else { m.cheia = r.cheia; m.final = r.final; } } else delete M.medias[c];
-    mudou(); desenhar(); aviso('Média apagada: ' + nome + '.'); }], ['Cancelar', '', null]], 1);
+    const k = [...document.querySelectorAll('#v-medias [data-mapa]')].findIndex(b => b.dataset.mapa.split('|')[0] === String(c) && (!fk || b.dataset.mapa.split('|')[1] === fk));
+    mudou(); desenhar(); aviso('Média apagada: ' + nome + '.'); setTimeout(() => { const L = document.querySelectorAll('#v-medias [data-mapa]'), p = L[Math.min(Math.max(k, 0), L.length - 1)] || $('mAtual'); if (p) p.focus(); }, 0); }], ['Cancelar', '', null]], 1);
 }
 $('v-medias').addEventListener('click', e => { const b = e.target.closest('[data-mcor],[data-mapa]'); if (!b) return; const [c, fk] = (b.dataset.mcor || b.dataset.mapa).split('|'); if (b.dataset.mcor !== undefined) mediaCorrigir(c, fk); else mediaApagar(c, fk); });
 $('v-medias').addEventListener('click', e => {

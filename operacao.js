@@ -60,8 +60,9 @@ $('v-empilhador').addEventListener('click', e => { const x = e.target.closest('[
   if (e.target.closest('#ajAdd')) { (S.ajuda = S.ajuda || []).push({ n: '', p: '', org: 0 }); mudou(); desenhar(); const n = document.querySelector('#v-empilhador [data-ajn="' + (S.ajuda.length - 1) + '"]'); if (n) n.focus(); return; }
   if (x) { S.ajuda.splice(Number(x.dataset.ajx), 1); mudou(); desenhar(); const b = $('ajAdd'); if (b) b.focus(); } });
 $('v-empilhador').addEventListener('change', e => { const t = e.target, D = t.dataset, k = D.ajn !== undefined ? D.ajn : D.ajp !== undefined ? D.ajp : D.ajo; if (k === undefined) return; const a = (S.ajuda || [])[Number(k)]; if (!a) return;
-  if (D.ajn !== undefined) { a.n = normNomes(t.value); t.value = a.n; if (normNomes.av.length) aviso(normNomes.av.join(' '), 'bad'); }
-  else if (D.ajp !== undefined) { const v = numV(t.value); a.p = v === '' || !(v >= 0) || v > 200 ? '' : v; t.value = vaz(a.p) ? '' : String(a.p).replace('.', ','); } else a.org = t.checked ? 1 : 0;
+  if (D.ajn !== undefined) { const n = normNomes(t.value); if (/,/.test(n)) { aviso('Um nome por linha: use “+ Ajudante” para a outra pessoa.', 'bad'); t.value = a.n || ''; return; }
+    a.n = n; t.value = n; const rep = n && (S.ajuda || []).some(o => o !== a && o.n === n) ? [n + ' já está em outra linha: os paletes das duas vão somar.'] : []; const av = normNomes.av.concat(rep); if (av.length) aviso(av.join(' '), 'bad'); }
+  else if (D.ajp !== undefined) { const v = numV(t.value); a.p = v === '' || !(v >= 0) || v > 200 ? '' : v; if (t.value.trim() && a.p === '') aviso('“' + t.value + '” não vale em Pallets puxados: digite um número de 0 a 200.', 'bad'); t.value = vaz(a.p) ? '' : String(a.p).replace('.', ','); } else a.org = t.checked ? 1 : 0;
   mudou(); });
 
 /* ---------- Separação das lojas ---------- */

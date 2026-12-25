@@ -1,0 +1,99 @@
+{
+ "nome": "rendimento-largura-1280",
+ "objetivo": "Em 1280x720, a tabela do Rendimento cabe sem coluna cortada, o × fica visível e nenhum campo corta o texto",
+ "tela": "#painel",
+ "prep": "amostra",
+ "largura": 1280,
+ "altura": 720,
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "rendimento"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#rendimento'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Peso total"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "1284,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-rc='0.loja']"
+    }
+   },
+   "max": 150
+  },
+  {
+   "digitar": "31"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "WELLINGTON"
+  },
+  {
+   "tecla": "Tab",
+   "fotoDepois": "preenchido"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "(()=>{const l=[...document.querySelectorAll('[data-rcx]')];return document.activeElement===l[l.length-1]})()"
+   },
+   "max": 150
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "(()=>{const t=document.querySelector('#v-rendimento table.rdTab'),w=t.closest('.tw'),W=w.getBoundingClientRect();const fora=[...t.querySelectorAll('th,button')].filter(e=>{const r=e.getBoundingClientRect();return r.right>W.right+1||r.right>innerWidth+1}).map(e=>e.textContent.trim()||'×');const corta=[...t.querySelectorAll('input')].filter(i=>i.scrollWidth>i.clientWidth+1).map(i=>i.dataset.rc+'='+i.value);return JSON.stringify({janela:innerWidth,area:w.clientWidth,tabela:w.scrollWidth,fora:[...new Set(fora)],textoCortado:corta})})()",
+   "foto": "tabela"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "visivel": true
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const w=document.querySelector('#v-rendimento table.rdTab').closest('.tw');return w.scrollWidth<=w.clientWidth+1})()"
+   }
+  },
+  {
+   "conferir": {
+    "js": "[...document.querySelectorAll('#v-rendimento table.rdTab input')].every(i=>i.scrollWidth<=i.clientWidth+1)",
+    "semErros": true
+   }
+  }
+ ]
+}

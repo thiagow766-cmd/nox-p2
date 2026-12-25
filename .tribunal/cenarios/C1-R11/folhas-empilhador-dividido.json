@@ -1,0 +1,118 @@
+{
+ "nome": "Folha do Empilhador sai só com a quantidade dividida entre as lojas",
+ "objetivo": "um produto com 3 cx a menos e outro com 7 a mais que o pedido (o preparo lança as caixas por código); produto sem caixas lançadas (529433) sai com o que o pedido pede",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "(()=>{const U=itens().filter(i=>i.tipo==='unidade'&&i.calc.cx>5); window.__m=U[0].cod; window.__M=U[1].cod; dec(U[0].cod).desc=U[0].calc.cx-3; dec(U[1].cod).desc=U[1].calc.cx+7; _cache=null; mudou();})()",
+   "nome": "um produto desce 3 cx a menos, outro 7 a mais que o pedido"
+  }
+ ],
+ "passos": [
+  {
+   "js": "(()=>{const U=itens().filter(i=>i.tipo==='unidade'&&i.calc.cx>5); window.__m=U[0].cod; window.__M=U[1].cod})()",
+   "nome": "reaponta os dois códigos"
+  },
+  {
+   "mostrar": "JSON.stringify([__m,__M].map(c=>{const i=achar(c);return {c,desc:dec(c).desc,cx:i.calc.cx,div:Object.values(i.calc.porLoja).reduce((a,b)=>a+Number(b),0),P:i.calc.P,aviso:i.calc.aviso&&[i.calc.aviso.precisa,i.calc.aviso.modo,i.calc.aviso.dif]}}))"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify([__m,__M].map(c=>[...document.querySelectorAll('#v-empilhador tr')].find(r=>r.cells[0]&&r.cells[0].textContent===c).innerText.replace(/\\s+/g,' ')))"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "folhas"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#folhas'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='fTipo'"
+   },
+   "max": 40
+  },
+  {
+   "digitar": "Empilhador (sep"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "document.getElementById('fTipo').value==='emp'"
+   }
+  },
+  {
+   "js": "window.__txt=async k=>{const d=gerarPdf([FOLHAS[k].fazer()],'l'); const p=await pdfjsLib.getDocument({data:new Uint8Array(d.output('arraybuffer'))}).promise; let t=''; for(let n=1;n<=p.numPages;n++){const c=await (await p.getPage(n)).getTextContent(); t+=c.items.map(x=>x.str).join('|')+'\\n'} return t}",
+   "nome": "leitor do PDF"
+  },
+  {
+   "mostrar": "__txt('emp').then(t=>[__m,__M].map(c=>{const k=t.indexOf('|'+c+'|'); return t.slice(k,k+260)}).join(' ### ')+' @@ '+(t.match(/TOTAL GERAL[^|]*/)||[''])[0])"
+  },
+  {
+   "mostrar": "__txt('ep').then(t=>[__m,__M].map(c=>{const k=t.indexOf('|'+c+'|'); return t.slice(k,k+200)}).join(' ### '))"
+  },
+  {
+   "conferir": {
+    "js": "(async()=>{const t=await __txt('emp'); const tr=c=>t.slice(t.indexOf('|'+c+'|'),t.indexOf('|'+c+'|')+200); const div=c=>Object.values(achar(c).calc.porLoja).reduce((a,b)=>a+Number(b),0); const tot=itens().filter(i=>i.tipo==='unidade'||i.tipo==='peso').reduce((a,i)=>{const L=Object.values(i.calc.porLoja||{}); return a+(L.reduce((x,y)=>x+Number(y),0)||Number(i.calc.cx)||0)},0); return div(__M)===431 && achar(__M).calc.cx===438 && tr(__M).includes('|431|') && !tr(__M).includes('|438|') && tr(__M).includes('1 com 95 cx') && tr(__m).includes('|'+div(__m)+'|') && t.includes('TOTAL GERAL: '+nf(tot)+' caixas')})()"
+   }
+  },
+  {
+   "foto": "folha-emp"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='baixar'"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2000
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

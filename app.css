@@ -409,8 +409,8 @@ input.in[aria-invalid="true"]{border-color:#c62828;box-shadow:0 0 0 2px rgba(198
 
 /* item 20 (dono, 25/12): a tabela do Rendimento cabe em monitor de 1536 px */
 .lt.rdTab td,.lt.rdTab th{padding-left:4px;padding-right:4px}.lt.rdTab th{white-space:normal;line-height:1.2;vertical-align:bottom}.lt.rdTab .in{padding:3px 5px}
-.lt.rdTab input[data-rc$=".cod"]{width:66px!important}.lt.rdTab input[data-rc$=".pct"],.lt.rdTab input[data-rc$=".coef"],.lt.rdTab input[data-rc$=".preco"]{width:66px!important}.lt.rdTab input[data-rc$=".loja"]{width:44px!important}.lt.rdTab input[data-rc$=".quem"]{width:96px!important}
-@media(max-width:1700px){.lt.rdTab{font-size:12px}.lt.rdTab input[data-rc$=".n"]{width:124px!important}}
+.lt.rdTab input[data-rc$=".cod"]{width:66px!important}.lt.rdTab input[data-rc$=".pct"],.lt.rdTab input[data-rc$=".coef"],.lt.rdTab input[data-rc$=".preco"]{width:66px!important}.lt.rdTab input[data-rc$=".loja"]{width:44px!important}.lt.rdTab input[data-rc$=".quem"]{width:112px!important}
+@media(max-width:1700px){.lt.rdTab{font-size:12px}.lt.rdTab input[data-rc$=".n"]{width:192px!important}}
 /* item 18: no Pallets 3D a amarração fica num quadro ao lado, sem tampar o desenho */
 @media(min-width:900px){.stage.comLeg canvas{width:calc(100% - 314px)}.stage.comLeg .cap{right:328px}}
 /* item 13: Ctrl+P imprime só as páginas da folha */

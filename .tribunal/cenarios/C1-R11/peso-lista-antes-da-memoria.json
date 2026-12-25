@@ -1,0 +1,217 @@
+{
+ "nome": "Pesagem e Memória: lista para conferir e atalho até o campo",
+ "objetivo": "peso absurdo aparece na lista; Enter no lote leva ao campo e o que se digita substitui o valor",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pesagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#peso'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pk==='1335241|640058' && document.activeElement.dataset.col==='H'"
+   },
+   "max": 60
+  },
+  {
+   "digitar": "31250"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').st==='fora'"
+   }
+  },
+  {
+   "mostrar": "document.querySelector('[data-pok=\"1335241|640058\"]').innerText"
+  },
+  {
+   "foto": "absurdo"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pk==='1331584|529433' && document.activeElement.dataset.col==='H'"
+   },
+   "max": 60
+  },
+  {
+   "digitar": "1068,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pk==='1337105|697892' && document.activeElement.dataset.col==='H'"
+   },
+   "max": 60
+  },
+  {
+   "digitar": "49,9"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1337105|697892').st==='ok'"
+   }
+  },
+  {
+   "mostrar": "JSON.stringify([linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').st,linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1331584|529433').st,linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1337105|697892').st])"
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-peso [data-pok]')].map(x=>x.innerText).join(' | ')"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "mem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#memoria'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.mc==='pdf'"
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "Conferir antes"
+    }
+   }
+  },
+  {
+   "mostrar": "document.querySelector('#modal').innerText"
+  },
+  {
+   "mostrar": "document.activeElement.textContent"
+  },
+  {
+   "foto": "lista"
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "conferir": {
+    "semJanela": true
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.mc==='pdf'"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.mcir==='1331584|529433'"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "location.hash==='#peso' && document.activeElement.dataset.pk==='1331584|529433' && document.activeElement.dataset.col==='H'"
+   }
+  },
+  {
+   "mostrar": "JSON.stringify([document.activeElement.value,document.activeElement.selectionStart,document.activeElement.selectionEnd])"
+  },
+  {
+   "foto": "chegou-no-campo"
+  },
+  {
+   "conferir": {
+    "semJanela": true
+   }
+  },
+  {
+   "digitar": "106,8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "JSON.stringify([S.peso['1331584|529433'].H,linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1331584|529433').st])"
+  },
+  {
+   "conferir": {
+    "js": "S.peso['1331584|529433'].H===106.8"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

@@ -248,7 +248,7 @@ function triProximoPendente(de) {
   if (!alvo) { aviso('Nenhum produto pendente nesta lista.'); return; }
   const c = alvo.dataset.it; if (!aberto[c]) { aberto[c] = true; desenhar(); }
   const a = document.querySelector('#v-triagem article.it[data-it="' + CSS.escape(c) + '"]'); if (!a) return;
-  const f = a.querySelector('.ib input.miss') || a.querySelector('.seg button.on') || a.querySelector('.seg button'); if (f) { a.scrollIntoView({ block: 'nearest' }); f.focus(); if (f.select) f.select(); }
+  const f = a.querySelector('.ib input.miss') || (/faltam \d+ cx/.test((a.querySelector('.ih') || a).textContent) && a.querySelector('.cxbox input')) || a.querySelector('.seg button.on') || a.querySelector('.seg button'); if (f) { a.scrollIntoView({ block: 'nearest' }); f.focus(); if (f.select) f.select(); }
 }
 $('v-triagem').addEventListener('keydown', e => { const t = e.target, art = t.closest && t.closest('article.it');
   if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.altKey) { e.preventDefault(); e.stopPropagation(); if (art && t.tagName === 'INPUT' && t.dataset.f) t.blur(); setTimeout(() => triProximoPendente(art ? document.querySelector('#v-triagem article.it[data-it="' + CSS.escape(art.dataset.it) + '"]') : null), 0); return; }

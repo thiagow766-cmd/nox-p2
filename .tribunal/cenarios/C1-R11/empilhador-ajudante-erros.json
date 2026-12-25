@@ -1,0 +1,118 @@
+{
+ "nome": "Empilhador: erros no 'Pallets puxados'",
+ "objetivo": "letra, negativo, decimal, absurdo; observa o aviso",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='ajAdd'"
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "digitar": "kelvin"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "abc"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "JSON.stringify([S.ajuda,document.querySelector('[data-ajp=\"0\"]').value])"
+  },
+  {
+   "conferir": {
+    "js": "S.ajuda[0].p===''"
+   }
+  },
+  {
+   "foto": "letra"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "digitar": "-2"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "JSON.stringify(S.ajuda)"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "digitar": "2,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "JSON.stringify(S.ajuda)"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "250"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "JSON.stringify([S.ajuda,document.querySelector('[data-ajp=\"0\"]').value])"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1.000"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "JSON.stringify([S.ajuda,document.querySelector('[data-ajp=\"0\"]').value])"
+  }
+ ]
+}

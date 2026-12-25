@@ -1,0 +1,84 @@
+{
+ "nome": "Pesagem: aceitar e desfazer o peso estranho pelo teclado",
+ "objetivo": "o foco fica no botão",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pesagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#peso'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pk==='1335241|640058' && document.activeElement.dataset.col==='H'"
+   },
+   "max": 60
+  },
+  {
+   "digitar": "31250"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pok==='1335241|640058'"
+   },
+   "max": 30
+  },
+  {
+   "mostrar": "document.activeElement.innerText"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').st==='aceito'"
+   }
+  },
+  {
+   "mostrar": "JSON.stringify([document.activeElement.innerText.slice(0,80),document.activeElement.dataset.pok])"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.pok==='1335241|640058'"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').st==='fora'"
+   }
+  }
+ ]
+}

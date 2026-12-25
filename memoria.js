@@ -21,7 +21,7 @@ function mcProblemas(D) { const out = []; D.lojas.forEach(l => l.itens.forEach(i
 /** item 9 (dono, 25/12): lotes suspeitos, cada um com o campo da Pesagem para ir direto. */
 function mcSuspeitos() { const out = []; linhasPeso().forEach(g => g.linhas.forEach(x => { if (vaz(x.H)) return; const onde = 'Loja ' + g.loja + ' · ' + x.prod + ': ';
   if (x.st === 'fora') out.push({ k: x.k, col: 'H', t: onde + 'peso fora do esperado' }); else if (n_(x.N) < 0) out.push({ k: x.k, col: 'H', t: onde + 'peso líquido negativo' }); else if (!x.sem && n_(x.I) > 0 && !(n_(x.J) > 0)) out.push({ k: x.k, col: 'J', t: onde + 'sem tara de caixa' }); })); return out; }
-function mcIr(k, col) { fecharJanela(); location.hash = '#peso'; setTimeout(() => { const c = document.querySelector('#v-peso [data-pk="' + CSS.escape(k) + '"][data-col="' + col + '"]'); if (c) { c.scrollIntoView({ block: 'center' }); c.focus(); } }, 300); }
+function mcIr(k, col) { fecharJanela(); location.hash = '#peso'; setTimeout(() => { const c = document.querySelector('#v-peso [data-pk="' + CSS.escape(k) + '"][data-col="' + col + '"]'); if (c) { c.scrollIntoView({ block: 'center' }); c.focus(); if (c.select) c.select(); } }, 300); }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-mcir]'); if (b) mcIr(b.dataset.mcir, b.dataset.col); });
 function mcConferir(D, fazer) { const P = mcProblemas(D), Q = mcSuspeitos(), Qt = Q.map(q => q.t), extra = P.filter(p => !Qt.some(t => p.indexOf(t.split(':')[0]) === 0)); if (!P.length && !Q.length) return fazer();
   janela('Conferir antes de gerar', '<p class="hint">Aperte Enter num lote para ir direto ao campo dele na Pesagem.</p>' + Q.slice(0, 12).map(q => '<p><button class="bt sm" data-mcir="' + esc(q.k) + '" data-col="' + q.col + '">' + esc(q.t) + '</button></p>').join('') + (Q.length > 12 ? '<p>e mais ' + (Q.length - 12) + '.</p>' : '') + (extra.length ? '<p>' + extra.slice(0, 6).map(esc).join('<br>') + '</p>' : ''), [['Gerar mesmo assim', 'dng', () => { fazer(); }], ['Cancelar', '', null]], 1); }
@@ -47,12 +47,12 @@ TELAS.memoria = function () {
 };
 /** item 11 (dono, 25/12): a memória de um dia já encerrado pode ser impressa de novo, sem reabrir o turno. */
 function mcAnteriores() {
-  const H = (M && M.memHist) || {}, dias = Object.keys(H).filter(d => d !== S.turno && H[d].lojas && H[d].lojas.length).sort().reverse(); if (!dias.length) return '';
+  const H = (M && M.memHist) || {}, dias = Object.keys(H).filter(d => (d !== S.turno || !pesoPreenchido().lojas.length) && H[d].lojas && H[d].lojas.length).sort().reverse(); if (!dias.length) return '';
   return '<div class="bar" id="mcAnt"><label class="f">Reimprimir a memória de outro dia<select class="in" id="mcDia">' + dias.map(d => '<option value="' + esc(d) + '">' + esc(br(d)) + '</option>').join('') + '</select></label><button class="bt" data-mcant="pdf">PDF da memória</button><button class="bt" data-mcant="nota">PDF do resumo para nota</button></div>';
 }
 $('v-memoria').addEventListener('click', async e => {
   const b = e.target.closest('[data-mcant]'); if (!b) return; const d = $('mcDia').value, H = ((M && M.memHist) || {})[d]; if (!H) return;
-  const t0 = S.turno; let doc = null; try { S.turno = d; doc = b.dataset.mcant === 'pdf' ? pdfMemorias(H.lojas) : pdfResumoNota(H.lojas); } finally { S.turno = t0; }
+  const t0 = S.turno, r0 = S.resp; let doc = null; try { S.turno = d; S.resp = H.resp || ''; doc = b.dataset.mcant === 'pdf' ? pdfMemorias(H.lojas) : pdfResumoNota(H.lojas); } finally { S.turno = t0; S.resp = r0; }
   if (doc) await baixarArquivo((b.dataset.mcant === 'pdf' ? 'MEMORIA_CALCULO_' : 'RESUMO_PARA_NOTA_') + d.split('-').reverse().join('') + '.pdf', doc.output('arraybuffer'));
 });
 function marcarMemoria() { const d = new Date(); if (typeof cpEnviar === 'function') { try { cpEnviar(); } catch (e) { console.error(e); } } S.mcTs = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); mudou(); }

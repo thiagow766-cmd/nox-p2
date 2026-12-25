@@ -1,0 +1,64 @@
+{
+ "nome": "Alt+L sem login avisa e não tira o foco",
+ "objetivo": "",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Alt+l",
+   "espera": {
+    "aviso": {
+     "contem": "preciso ligar a senha"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "!document.getElementById('segTela') || document.getElementById('segTela').hidden"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pesagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#peso'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.col==='H'"
+   },
+   "max": 60
+  },
+  {
+   "digitar": "287,5"
+  },
+  {
+   "tecla": "Alt+l"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.col==='H' && document.activeElement.value==='287,5'"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

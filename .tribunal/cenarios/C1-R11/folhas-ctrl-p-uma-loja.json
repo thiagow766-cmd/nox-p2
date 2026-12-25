@@ -1,0 +1,99 @@
+{
+ "nome": "Ctrl+P com uma loja escolhida imprime só a página dela; fora de Folhas o app não intercepta",
+ "objetivo": "",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "folhas"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#folhas'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "js": "window.__pr=[]; window.print=()=>{const b=document.getElementById('impArea'); const cv=b?[...b.querySelectorAll('canvas')]:[]; window.__pr.push({n:cv.length,w:cv[0]&&cv[0].width,h:cv[0]&&cv[0].height,boxes:document.querySelectorAll('#impArea').length,pai:b&&b.parentElement.tagName,css:b&&(b.querySelector('style')||{}).textContent,tinta:cv.map(c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=0;i<d.length;i+=400)if(d[i]<120&&d[i+3]>0)n++;return n})})}",
+   "nome": "troca window.print por um registrador"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='fLoja'"
+   },
+   "max": 40
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "JSON.stringify([document.getElementById('fTipo').value,document.getElementById('fLoja').value])"
+  },
+  {
+   "tecla": "Control+p"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "JSON.stringify(__pr)"
+  },
+  {
+   "conferir": {
+    "js": "__pr.length===1 && __pr[0].n===1"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pesagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#peso'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "String(!!document.getElementById('impArea'))"
+  },
+  {
+   "tecla": "Control+p"
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "conferir": {
+    "js": "__pr.length===1"
+   }
+  }
+ ]
+}

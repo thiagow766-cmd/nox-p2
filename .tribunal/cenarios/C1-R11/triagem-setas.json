@@ -1,0 +1,129 @@
+{
+ "nome": "Triagem: setas entre botões dos cartões",
+ "objetivo": "↑↓ mesmo botão no cartão vizinho, ←→ entre botões do cartão; chega pela busca",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.mk!==undefined"
+   },
+   "max": 90
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.mk!==undefined && [...document.querySelectorAll('#v-triagem article.it')].indexOf(document.activeElement.closest('article.it'))===1"
+   }
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "conferir": {
+    "js": "[...document.querySelectorAll('#v-triagem article.it')].indexOf(document.activeElement.closest('article.it'))===2"
+   }
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "conferir": {
+    "js": "[...document.querySelectorAll('#v-triagem article.it')].indexOf(document.activeElement.closest('article.it'))===0"
+   }
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "conferir": {
+    "js": "[...document.querySelectorAll('#v-triagem article.it')].indexOf(document.activeElement.closest('article.it'))===0 && document.activeElement.dataset.mk!==undefined"
+   }
+  },
+  {
+   "tecla": "ArrowRight"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.classList.contains('nm')"
+   }
+  },
+  {
+   "tecla": "ArrowRight"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.v==='unidade'"
+   }
+  },
+  {
+   "tecla": "ArrowRight"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.v==='peso'"
+   }
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.v==='peso' && [...document.querySelectorAll('#v-triagem article.it')].indexOf(document.activeElement.closest('article.it'))===1"
+   }
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.v==='peso' && [...document.querySelectorAll('#v-triagem article.it')].indexOf(document.activeElement.closest('article.it'))===0"
+   }
+  },
+  {
+   "tecla": "ArrowLeft"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.v==='unidade'"
+   }
+  },
+  {
+   "mostrar": "JSON.stringify([...document.querySelectorAll('#v-triagem article.it')].slice(0,5).map(a=>a.className+' '+a.querySelector('.nm b').textContent))"
+  },
+  {
+   "foto": "setas"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

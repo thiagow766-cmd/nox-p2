@@ -1,0 +1,79 @@
+{
+ "nome": "memoria-mesma-data",
+ "objetivo": "Depois do Novo dia na mesma noite (turno continua a mesma data), a memória do dia que acabou de fechar continua disponível para reimprimir",
+ "tela": "#triagem",
+ "prep": [
+  "amostra",
+  {
+   "js": "(async()=>{S.turno='2026-12-18';S.turnoFixo=false;S.resp='MARCOS';const P=S.peso;P['1335241|640058']={H:'312,5',M:30};P['1338794|7702']={H:'200,4',pal:[{o:'a',kg:30},{o:'m',kg:25}]};P['1348743|640058']={H:'160,25',M:30};mudou();desenhar();await salvar();})()",
+   "nome": "turno de 18/12 (responsável MARCOS) com 3 lotes pesados"
+  }
+ ],
+ "relogio": "2026-12-18T23:30:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Novo dia"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Novo dia mesmo assim"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "JSON.stringify([S.turno,S.resp,Object.keys(M.memHist||{})])"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "memoria"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#memoria'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "foto": "memoria"
+  },
+  {
+   "mostrar": "document.querySelector('#v-memoria').innerText.slice(0,400)"
+  },
+  {
+   "conferir": {
+    "visivel": "#mcDia"
+   }
+  }
+ ]
+}

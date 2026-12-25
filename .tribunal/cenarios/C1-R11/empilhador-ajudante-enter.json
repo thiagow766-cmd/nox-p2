@@ -1,0 +1,78 @@
+{
+ "nome": "Empilhador: Enter no nome e no número do ajudante",
+ "objetivo": "grava e mostra para onde o foco vai",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='ajAdd'"
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "digitar": "kelvin"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.ajn!==undefined"
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(S.ajuda)"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "JSON.stringify([S.ajuda,document.activeElement.outerHTML.slice(0,100)])"
+  },
+  {
+   "conferir": {
+    "js": "S.ajuda[0].p===3"
+   }
+  }
+ ]
+}

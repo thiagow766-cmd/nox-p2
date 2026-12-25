@@ -1,0 +1,17 @@
+{"nome":"C1-R11 ajudante: dois nomes, repetido, negativo, enorme","objetivo":"nomes e números estranhos no quadro Quem ajudou não somem nem pontuam errado sem aviso (foco inicial no botão por atalho do robô)","tela":"#empilhador","prep":"amostra",
+"passos":[
+{"mostrar":"JSON.stringify(expM().equipe)"},
+{"focar":"#ajAdd"},{"tecla":"Enter"},
+{"digitar":"Kelvin, Thiago"},{"tecla":"Tab"},{"digitar":"4"},{"tecla":"Tab"},{"tecla":"Space"},{"tecla":"Tab"},{"esperar":900},
+{"mostrar":"JSON.stringify(S.ajuda)+' | '+JSON.stringify((expDia(S.turno)||{}).pts.aju||null)"},
+{"mostrar":"(()=>{const R=pontosPeriodo([S.turno]);return JSON.stringify([R.L.filter(p=>p.ajPal||p.ajOrg).map(p=>[p.nome,p.ajPal,p.ajOrg]),R.perdidos])})()"},
+{"foto":"dois-nomes"},
+{"focar":"#ajAdd"},{"tecla":"Enter"},{"digitar":"kelv"},{"tecla":"Tab"},{"digitar":"-3"},{"tecla":"Tab"},
+{"mostrar":"JSON.stringify(S.ajuda)"},{"foto":"negativo"},
+{"focar":"[data-ajp='1']"},{"tecla":"Control+a"},{"digitar":"1.068,5"},{"tecla":"Tab"},{"mostrar":"JSON.stringify(S.ajuda)"},
+{"focar":"[data-ajp='1']"},{"tecla":"Control+a"},{"digitar":"200"},{"tecla":"Tab"},{"esperar":900},
+{"focar":"#ajAdd"},{"tecla":"Enter"},{"digitar":"kelv"},{"tecla":"Tab"},{"digitar":"200"},{"tecla":"Tab"},{"esperar":900},
+{"mostrar":"JSON.stringify(S.ajuda)+' | '+JSON.stringify((expDia(S.turno)||{}).pts.aju||null)"},
+{"foto":"repetido"},
+{"conferir":{"js":"Object.keys((expDia(S.turno)||{}).pts.aju||{}).every(n=>!n.includes(','))"}}
+]}

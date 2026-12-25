@@ -1,0 +1,67 @@
+{
+ "nome": "Empilhador: F5 com o número ainda no campo",
+ "objetivo": "não perder o que foi digitado",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='ajAdd'"
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "digitar": "kel"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "mostrar": "JSON.stringify(S.ajuda)"
+  },
+  {
+   "conferir": {
+    "js": "S.ajuda[0].n==='KELVIN' && S.ajuda[0].p===3"
+   }
+  }
+ ]
+}

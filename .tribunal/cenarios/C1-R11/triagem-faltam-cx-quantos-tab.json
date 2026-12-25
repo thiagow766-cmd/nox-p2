@@ -1,0 +1,52 @@
+{
+ "nome": "Triagem: quantos Tab do cursor do Ctrl+Enter até as Caixas que desceram",
+ "objetivo": "mede o esforço",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Control+Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Control+Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.closest('article.it').dataset.it==='640058'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f==='caixas'"
+   },
+   "max": 60
+  }
+ ]
+}

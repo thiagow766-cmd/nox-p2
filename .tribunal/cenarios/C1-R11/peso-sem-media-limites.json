@@ -1,0 +1,196 @@
+{
+ "nome": "Pesagem sem média: metade e dobro do kg da caixa do cadastro",
+ "objetivo": "12 cx de 22 kg = 264; aceita de 132 a 528",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pesagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#peso'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pk==='1335241|640058' && document.activeElement.dataset.col==='H'"
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "31,25"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify(['31,25',linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').H,linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').st])"
+  },
+  {
+   "conferir": {
+    "js": "linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').st==='fora'"
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "3125"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify(['3125',linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').H,linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').st])"
+  },
+  {
+   "conferir": {
+    "js": "linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').st==='fora'"
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "264"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify(['264',linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').H,linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').st])"
+  },
+  {
+   "conferir": {
+    "js": "linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').st==='ok'"
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "527"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify(['527',linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').H,linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').st])"
+  },
+  {
+   "conferir": {
+    "js": "linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').st==='ok'"
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "530"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify(['530',linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').H,linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').st])"
+  },
+  {
+   "conferir": {
+    "js": "linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').st==='fora'"
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "140"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify(['140',linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').H,linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').st])"
+  },
+  {
+   "conferir": {
+    "js": "linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').st==='ok'"
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "130"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify(['130',linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').H,linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').st])"
+  },
+  {
+   "conferir": {
+    "js": "linhasPeso().flatMap(g=>g.linhas).find(x=>x.k==='1335241|640058').st==='fora'"
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  }
+ ]
+}
