@@ -478,6 +478,10 @@ function linhasPeso() {
       x.ext = sem ? [] : (Array.isArray(dg.ext) ? dg.ext.filter(e => n_(e.cx) > 0) : []); x.extTara = x.ext.reduce((a, e) => a + n_(e.cx) * (n_(e.pcx) + n_(e.pcs) * n_(e.emb)), 0); x.cxTot = n_(x.I) + x.ext.reduce((a, e) => a + n_(e.cx), 0);
       x.N = vaz(x.H) ? '' : sem ? n_(x.H) : n_(x.H) - n_(x.I) * (n_(x.J) + n_(x.K) * n_(x.L)) - x.extTara - n_(x.M);
       x.st = vaz(x.H) ? 'falta' : x.N < 0 ? 'neg' : (x.cxTot > 0 && pos(x.media) && Math.abs(n_(x.H) - n_(x.M) - x.cxTot * x.media) * 10 > x.cxTot * x.media) ? 'fora' : 'ok';
+      // F-106 (pedido do dono, 25/12): sem média da caixa cheia, um peso absurdo passava como ok. Compara com o kg da caixa do
+      // cadastro (folga de metade ou dobro, para não incomodar); sem nenhum dos dois, só acusa mais de 60 kg por caixa.
+      if (x.st === 'ok' && !sem && !pos(x.media) && x.cxTot > 0) { const por = (n_(x.H) - n_(x.M)) / x.cxTot, ref = pos(i.kgcx) ? Number(i.kgcx) : 0;
+        if (ref ? por > ref * 2 || por < ref / 2 : por > 60) { x.st = 'fora'; x.semMedia = ref ? 'esperado perto de ' + nf(ref, 1) : 'muito para uma caixa'; } }
       if (x.st === 'fora' && dg.ok) x.st = 'aceito';
       if (x.parcial && !dg.ok && x.st !== 'falta' && x.st !== 'neg') x.st = 'fora';   // juntou transferências e só uma parte estava pesada   // fora da média, mas autorizado pelo responsável (clique na situação)
       (porLoja[r.dest] = porLoja[r.dest] || []).push(x);
@@ -584,7 +588,7 @@ function painel() {
   const ult = M.hm.length ? M.hm[M.hm.length - 1][0] : '', visto = {};
   M.hm.slice().reverse().forEach(r => { if (r[0] === ult && r[11] && !visto[r[1]]) { visto[r[1]] = 1; const v = r[7] !== '' && Number(r[7]) !== 0 ? Number(r[7]) : Number(r[10]); alertas.push(['bad', 'Caixa mudou ' + (v > 0 ? '+' : '') + Math.round(v * 100) + '%', r[1] + ' ' + r[2], 'Conferir com o fornecedor; se for caixa nova, trocar a média (' + ult + ')']); } });
   LP.forEach(g => g.linhas.forEach(x => { const q = 'Loja ' + x.loja + ' · pré ' + x.pre + ' · ' + x.cod + ' ' + x.prod;
-    if (x.st === 'neg') alertas.push(['bad', 'Peso líquido negativo', q, 'Conferir tara do palete, da caixa e da embalagem']); else if (x.st === 'fora') alertas.push(['warn', 'Peso fora de 10%', q, 'Pesar de novo ou conferir a quantidade de caixas']); }));
+    if (x.st === 'neg') alertas.push(['bad', 'Peso líquido negativo', q, 'Conferir tara do palete, da caixa e da embalagem']); else if (x.st === 'fora') alertas.push(['warn', x.semMedia ? 'Peso estranho por caixa' : 'Peso fora de 10%', q, 'Pesar de novo ou conferir a quantidade de caixas']); }));
   grp.peso.forEach(i => { if (vaz(i.caixas) || !pos(i.kgcx)) return; const a = alocar({ lojas: i.lojas, kg: i.kg, aj: i.aj, kgcx: i.kgcx, caixas: 0, lay: 0 }); if (a.precisa > Number(i.caixas)) alertas.push(['warn', 'Faltam ' + (a.precisa - Number(i.caixas)) + ' cx', i.cod + ' ' + i.prod, 'Desceram ' + Number(i.caixas) + ' de ' + a.precisa + ' caixas do pedido']); });
   const pend = []; T.forEach(i => { if (i.tipo !== 'peso' && i.tipo !== 'unidade') return; const f = faltaCadastro(i); if (f) pend.push([i.cod, i.prod, i.tipo === 'peso' ? 'Peso' : pesoFixo(i) ? 'Unitário · peso fixo' : 'Unitário', f]); });
   return { nPre, nL, nP: T.length, resumo, tot, passos, alertas, pend, grp };
