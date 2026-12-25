@@ -390,7 +390,8 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
 - Toda diferença entre caixas × Un/cx e o pedido conta como alteração. Triagem: aba "Alterados", Aceitar / Recusar. Recusar volta para as caixas que não passam do pedido; pedido menor que 1 caixa não dá para recusar (vai 1 caixa).
 - Pesagem, Folha da balança, memória e nota: mesmo código de 2 transferências na mesma loja = 1 linha ("123 + 456"). "+ Item de peso" continua em linha própria.
 - Folha da balança: rodapé com estimativa de paletes (unitária, atacado, peso, transferência, frigorífico). Transferência e frigorífico vêm do que foi marcado na Separação.
-- Ctrl+Z (aprovado, a fazer): desfaz só a tela atual, um passo por vez, avisando o quê.
-- Item fora da pré no Controle de pedidos (aprovado, a fazer): linha própria.
+- Ctrl+Z (feito na v0.29.19): desfaz só a tela atual, um passo por vez, avisando o quê.
+- Item fora da pré no Controle de pedidos (feito na v0.29.20): linha própria.
 - Publicar só junto, depois que o dono conferir. Restaurar "Antes de: Novo dia" sem login: manter como está.
 - v0.29.20: item fora da pré em linha própria no Controle de pedidos; amarração preenchida no Painel não troca a tara do dia; desligar o login preserva turnos e fotos; tela travada segura o teclado; espera de senha errada sobrevive ao F5; trocar a própria senha pede a atual; nuvem nova tem "código da equipe" (antigas continuam como antes; não testado na nuvem real).
+- v0.29.21 (decisões do dono, 25/12): ponto seguido de 3 algarismos num campo de peso ou valor ("1.068") pergunta e não grava; letra num número avisa e fica o valor anterior (campos que já prendiam o cursor continuam prendendo); travar a tela grava e recarrega a página (volta na mesma tela depois da senha; o cursor e o Ctrl+Z não voltam). No KG da Expedição e nas quantidades em caixas, "1.130" continua valendo mil cento e trinta.

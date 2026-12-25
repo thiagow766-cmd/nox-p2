@@ -418,6 +418,7 @@ function editarFornPeso(k) {
    baixo quando o aviso aparecia); Esc volta ao que estava gravado. Mesmo jeito da quantidade na Separação (F-072). */
 function pesoErro(t) {
   const col = t.dataset && t.dataset.col; if (!t.dataset.pk || vaz(s_(t.value).trim())) return '';
+  if (col !== 'I' && MILHAR.test(t.value.trim())) return milharTxt(t.value.trim()) + ' Corrija ou aperte Esc.';
   if (col === 'H') { const v = contaV(t.value); return v === '' ? 'Conta inválida no peso bruto: use números com + − * / (ex.: 120,5+98,3). Corrija ou aperte Esc.' : v > 0 ? '' : 'Peso bruto: só número maior que zero. Corrija ou aperte Esc.'; }
   const v = numV(t.value);
   if (col === 'I') return v !== '' && v >= 0 && Number.isInteger(v) ? '' : 'Qtd de caixas: só número inteiro. Corrija ou aperte Esc.';

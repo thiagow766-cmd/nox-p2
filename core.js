@@ -14,6 +14,34 @@ const vaz = v => v === '' || v === null || v === undefined;
 const numV = v => { if (vaz(v)) return ''; const x = Number(String(v).replace(',', '.')); return isNaN(x) ? '' : x; };
 /** Quantidade digitada (caixas, unidades): '1.130' é mil cento e trinta, como a tela escreve (F-041, 20/12). Só para texto de campo de contagem; peso continua com numV. */
 const numQ = v => { if (typeof v === 'string' && /^\s*-?\d{1,3}(\.\d{3})+(,\d*)?\s*$/.test(v)) v = v.replace(/\./g, ''); return numV(v); };
+/* ---------- guarda dos campos de número (25/12, decisões do dono) ----------
+   Letra num número: avisa, não grava e fica o valor anterior. Ponto seguido de 3 algarismos num campo de peso/valor
+   ("1.068"): pergunta, não grava. Em campo de contagem, "1.130" é mil cento e trinta (F-041). Campos que já prendem o
+   cursor até corrigir (Pesagem, quantidade separada) usam a própria conferência. */
+const MILHAR = /(^|[^\d.,])[1-9]\d{0,2}(\.\d{3})+(?![\d,.])/;
+const milharTxt = v => 'Ficou em dúvida: "' + v + '" é ' + v.replace(/\./g, '') + ' ou ' + v.replace('.', ',') + '? Digite sem o ponto (milhar) ou com vírgula (decimal).';
+const numAntes = new WeakMap();
+function numErro(t) {
+  if (!t || !t.matches || !t.matches('input[inputmode="decimal"], input[inputmode="numeric"]') || t.matches('[data-pk], [data-obq], [data-nfq], [type="password"]')) return '';
+  const v = String(t.value).trim(); if (!v || t.value === t.defaultValue) return '';
+  if (/[^\d\s.,+\-*\/xX×÷()=R$%]/.test(v)) return '"' + v + '" tem letra: não gravei.';
+  if (t.inputMode === 'decimal' && !t.matches('[data-kg]') && MILHAR.test(v)) return milharTxt(v) + ' Não gravei.';
+  return '';
+}
+function numGuarda(e) {
+  const t = e.target, erro = numErro(t);
+  if (!erro) { if (e.type === 'change' && t.matches && t.matches('input[inputmode]')) numAntes.set(t, t.value); return; }
+  if (e.type === 'input') { e.stopImmediatePropagation(); return; }   // ainda digitando: só não grava
+  if (e.type === 'keydown') { if (e.key !== 'Enter') return; e.preventDefault(); }
+  e.stopImmediatePropagation();
+  t.value = numAntes.has(t) ? numAntes.get(t) : t.defaultValue;
+  if (t.dataset.ik) t.dispatchEvent(new Event('input', { bubbles: true }));   // Inventário grava enquanto digita: volta o anterior
+  aviso(erro + (t.value ? ' Continua ' + t.value + '.' : ''), 'bad'); try { t.select(); } catch (x) {}
+}
+if (typeof window !== 'undefined' && window.addEventListener) {
+  window.addEventListener('focusin', e => { const t = e.target; if (t && t.matches && t.matches('input[inputmode]')) numAntes.set(t, t.value); }, true);
+  ['input', 'change', 'keydown'].forEach(n => window.addEventListener(n, numGuarda, true));
+}
 /** Campo que funciona como calculadora: "24,9+101,1", "3*25", "=(10+5)/2". Número com vírgula = jeito brasileiro (1.068,5).
     Sem conta, igual a numV. Sem eval: só números, + − * / x e parênteses. Conta inválida → ''. */
 function contaV(v) {

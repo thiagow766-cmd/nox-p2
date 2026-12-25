@@ -79,7 +79,7 @@ TELAS.inventario = function () {
 };
 function tabelaLancInv(A) {
   const cods = Object.keys(M.pal).concat(Object.keys(M.mem), Object.keys(M.banco)).filter((c, k, a) => a.indexOf(c) === k).slice(0, 1500);
-  const inp = (k, i, v, cls, extra) => '<input class="in ' + (cls || '') + '" data-ik="' + k + '" data-ii="' + i + '" value="' + esc(v === '' || vaz(v) ? '' : (INV_NUM.indexOf(k) >= 0 ? fmtN(v, 3) : v)) + '"' + (extra || '') + '>';
+  const inp = (k, i, v, cls, extra) => '<input class="in ' + (cls || '') + '" data-ik="' + k + '" data-ii="' + i + '"' + (INV_NUM.indexOf(k) >= 0 ? ' inputmode="decimal"' : '') + ' value="' + esc(v === '' || vaz(v) ? '' : (INV_NUM.indexOf(k) >= 0 ? fmtN(v, 3) : v)) + '"' + (extra || '') + '>';
   let h = '<datalist id="ivCods">' + cods.map(c => '<option value="' + esc(c) + '">' + esc(prodDeCod(c)) + '</option>').join('') + '</datalist><datalist id="ivForns">' + fornecedores().map(f => '<option value="' + esc(f) + '">').join('') + '</datalist>';
   h += '<div class="tw"><table class="lt inv"><thead><tr><th class="n">Pallet</th><th>Cód. interno</th><th>Produto</th><th>Fornecedor</th><th class="n">Peso bruto (kg)</th><th class="n">Caixas</th><th class="n au">Tara caixa (kg)</th><th class="n au">Peças/cx</th><th class="n au">Tara emb (g/peça)</th><th class="n">Tara do palete (kg)</th><th class="n">Peso líquido (kg)</th><th class="n">Kg líquido/cx</th><th>Observação</th><th></th></tr></thead><tbody>' +
     A.linhas.map((r, i) => { const c = calcInv(r), m = r.man || {};

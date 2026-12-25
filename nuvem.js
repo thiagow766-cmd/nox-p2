@@ -123,7 +123,7 @@ async function nuvemAoEntrar(u, senha) {
   catch (e) { NUV.sess = null; NUV.erro = e.message; console.warn('Nuvem (entrar):', e); nuvemUI(); }
 }
 /** Travou a tela ou saiu: esquece o acesso à nuvem (volta no próximo login). */
-function nuvemSair() { if (Object.keys(NUV.envio).length && NUV.sess) nuvemEnviar(); setTimeout(() => { NUV.sess = null; nuvemUI(); }, 15000); }
+function nuvemSair() { const p = Object.keys(NUV.envio).length && NUV.sess ? nuvemEnviar() : null; setTimeout(() => { NUV.sess = null; nuvemUI(); }, 15000); return p; }
 
 /* ---------- ligar a nuvem (administrador) e cuidar da equipe ---------- */
 /** Para qual área (nuvem) a conta de quem entrou aponta hoje. */

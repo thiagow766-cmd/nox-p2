@@ -18,7 +18,15 @@
    "nome": "trava"
   },
   {
+   "esperar": 7000
+  },
+  {
    "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "SEG.travado===false && !SEG.user && !SEG.dek && !!document.getElementById('segS') && $('segTela').textContent.includes('Tela travada')"
+   }
   },
   {
    "tecla": "Tab",
@@ -83,6 +91,9 @@
   {
    "js": "(()=>{ localStorage.setItem('noxp2-segerro', JSON.stringify({n:5,ate:Date.now()+60000})); SEG.erros=0; SEG.esperaAte=0; segTravar(); })()",
    "nome": "como depois de um F5: memória zerada, 5 erros guardados"
+  },
+  {
+   "esperar": 7000
   },
   {
    "esperar": 600

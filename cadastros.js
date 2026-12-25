@@ -29,7 +29,7 @@ document.addEventListener('click', e => { const t = e.target;
   if (t.id === 'amBanco') { cadAba = 'banco'; cadPend = true; } });
 const CADABAS = [['banco', 'Banco de tara'], ['pal', 'Paletização (amarração)'], ['mem', 'Memória de produtos'], ['backup', 'Backup e importação']];
 function filtroCad(txt) { return !cadBusca || txt.toLowerCase().includes(cadBusca); }
-function cIn(attr, v, w) { return '<input class="in" ' + attr + ' value="' + esc(vaz(v) ? '' : String(v).replace(/^(-?\d+)\.(\d+)$/, '$1,$2')) + '" style="width:' + (w || 80) + 'px">'; }
+function cIn(attr, v, w) { return '<input class="in" inputmode="decimal" ' + attr + ' value="' + esc(vaz(v) ? '' : String(v).replace(/^(-?\d+)\.(\d+)$/, '$1,$2')) + '" style="width:' + (w || 80) + 'px">'; }
 TELAS.cadastros = function () {
   let h = topo('Cadastros', 'Ficam guardados de um dia para o outro. A Triagem usa: o que você digitou hoje → Paletização → Memória de produtos. A tara vem do Banco de tara.');
   if (cadAba === 'backup' && typeof segAdmin === 'function' && !segAdmin()) cadAba = 'banco';
@@ -79,7 +79,7 @@ function cursorNaLinha(botao, k) {
 }
 $('v-cadastros').addEventListener('click', e => {
   const t = e.target, ca = t.closest('[data-ca]'); if (ca) { cadAba = ca.dataset.ca; desenhar(); return; }
-  if (t.id === 'bNovo') { janela('Adicionar tara', '<div class="flds"><label class="f">Cód. interno<input class="in" id="nC"></label><label class="f">Produto<input class="in ww" id="nP"></label><label class="f">Fornecedor<input class="in w" id="nF" list="dlForn"></label><label class="f">Tara cx (kg)<input class="in" id="nX"></label><label class="f">Peças/cx<input class="in" id="nPc"></label><label class="f">Tara emb (g)<input class="in" id="nT"></label></div>',
+  if (t.id === 'bNovo') { janela('Adicionar tara', '<div class="flds"><label class="f">Cód. interno<input class="in" id="nC"></label><label class="f">Produto<input class="in ww" id="nP"></label><label class="f">Fornecedor<input class="in w" id="nF" list="dlForn"></label><label class="f">Tara cx (kg)<input class="in" inputmode="decimal" id="nX"></label><label class="f">Peças/cx<input class="in" inputmode="decimal" id="nPc"></label><label class="f">Tara emb (g)<input class="in" inputmode="decimal" id="nT"></label></div>',
     [['Salvar', 'pri', () => { if (!cod_($('nC').value)) { aviso('Informe o código.', 'bad'); return false; } bancar([{ cod: $('nC').value, prod: $('nP').value, forn: $('nF').value, cx: $('nX').value, pcs: $('nPc').value, te: $('nT').value }]); mudou(); desenhar(); }], ['Cancelar', '', null]]); $('nC').focus(); return; }   // F-239 (25/12): abre no código (Enter não salva de propósito: gravaria a linha pela metade)
   if (t.dataset.bdel) { const k = [...document.querySelectorAll('#v-cadastros [data-bdel]')].indexOf(t), l = M.banco[t.dataset.bc]; l.splice(Number(t.dataset.bk), 1); if (!l.length) delete M.banco[t.dataset.bc]; mudou(); desenhar();
     cursorNaLinha('[data-bdel]', k); aviso('Apagado. Ctrl+Z traz de volta.'); return; }

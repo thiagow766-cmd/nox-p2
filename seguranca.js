@@ -159,12 +159,18 @@ function segEsqueci(el, ok) {
   };
 }
 /** Chamado pelo carregar(): se há login, pede antes de abrir os dados. */
-async function segLoginInicial(meta) { SEG.meta = meta; SEG.on = true; await segTela('entrar'); }
-function segTravar() { if (!SEG.on || SEG.travado) return; if (typeof salvarJa === 'function' && S && M) salvarJa(); SEG.travado = true; if (typeof driveEsquecerAcesso === 'function') driveEsquecerAcesso();   /* travou: o acesso ao Google deste PC é desfeito */ if (typeof nuvemSair === 'function') nuvemSair(); segLog('travou'); if (typeof qkFechar === 'function' && $('qk') && !$('qk').hidden) qkFechar();   // F-266: a busca não fica por cima depois de destravar
-  fecharJanela && fecharJanela(); if (typeof TR !== 'undefined' && TR.on) trFechar(true);   // F-260: o treinamento não fica por baixo da trava
-  // F-263 (25/12): ao destravar, a mesma pessoa volta ao campo em que estava
-  const a = document.activeElement, volta = a && a.closest && a.closest('main') ? { el: a, chaves: chavesAdiante(a, false) } : null, quem = SEG.user && SEG.user.id;
-  segTela('trava').then(() => { if (!segPode(telaAtual)) { location.hash = '#painel'; return; } desenhar(); setTimeout(() => { if (volta && SEG.user && SEG.user.id === quem) devolverCursor(volta); else if (document.activeElement === document.body) focarTela(); }, 60); }); }
+async function segLoginInicial(meta) { SEG.meta = meta; SEG.on = true; let travou = false; try { travou = sessionStorage.getItem('noxp2-travou') === '1'; sessionStorage.removeItem('noxp2-travou'); } catch (e) {} await segTela(travou ? 'trava' : 'entrar'); }
+/* S-008 (25/12, decisão do dono): travar = gravar e recarregar a página. Assim chaves e dados não ficam na memória.
+   Volta na mesma tela, depois da senha. */
+function segTravar() { if (!SEG.on || SEG.travado) return;
+  const a = document.activeElement; if (a && a.blur && a !== document.body) a.blur();   // o que estava digitado no campo é gravado antes
+  SEG.travado = true; if (typeof driveEsquecerAcesso === 'function') driveEsquecerAcesso();   /* travou: o acesso ao Google deste PC é desfeito */
+  const envio = typeof nuvemSair === 'function' ? nuvemSair() : null; segLog('travou');
+  segInerte(true); document.body.classList.add('segon');
+  if (typeof salvarJa === 'function' && S && M) salvarJa();
+  try { sessionStorage.setItem('noxp2-travou', '1'); } catch (e) {}
+  // espera gravar no PC e, com a nuvem ligada, o envio pendente (no máximo 5 s) antes de recarregar
+  const vai = () => location.reload(), pronto = Promise.all([typeof _gravando !== 'undefined' ? _gravando : null, Promise.race([envio, new Promise(r => setTimeout(r, 5000))])]); pronto.then(vai, vai); }
 ['mousemove', 'mousedown', 'keydown', 'touchstart', 'wheel'].forEach(t => document.addEventListener(t, () => { SEG.ultAcao = Date.now(); }, { passive: true, capture: true }));
 setInterval(() => { if (SEG.on && !SEG.travado && Date.now() - SEG.ultAcao > (SEG.meta.min || SEG_MIN) * 60000) segTravar(); }, 20000);
 /* ---------- menu, permissões e quem está entrado ---------- */
