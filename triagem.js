@@ -270,7 +270,7 @@ $('exemplo').addEventListener('click', () => {
     Object.keys(SEED).forEach(c => { const s = SEED[c], d = dec(c); Object.keys(s).forEach(k => { if (k !== 'sobra') d[k] = JSON.parse(JSON.stringify(s[k])); }); });
     AMARR_ARQ.forEach(a => { if (SEED[a.cod] && !M.pal[a.cod]) M.pal[a.cod] = { cod: a.cod, prod: a.prod, tipo: a.tipo, forn: '', lay: a.lay, alt: a.alt, kgcx: a.kgcx, uncx: a.uncx, data: hojeBR() }; });
     mudou(); itens().forEach(i => { const s = SEED[i.cod]; if (s && s.sobra !== undefined && i.calc.aviso) dec(i.cod).caixas = i.calc.aviso.precisa + s.sobra; });
-    mudou(); aba = 'todos'; aberto = {}; marcados = {}; desenhar(); msgT('Pedido de exemplo carregado: 14 produtos, 12 lojas. Caixas que desceram e algumas taras são simuladas.', 'ok');
+    mudou(); undoZerar(); aba = 'todos'; aberto = {}; marcados = {}; desenhar(); msgT('Pedido de exemplo carregado: 14 produtos, 12 lojas. Caixas que desceram e algumas taras são simuladas.', 'ok');
   };
   if (S.recs.length) janela('Trocar pelo pedido de exemplo?', '<p>O dia atual (' + S.recs.length + ' linhas de pedido) vai ser substituído pelo exemplo, sem ir para o histórico. Os cadastros (banco de tara, paletização, médias) continuam.</p>', [['Usar o exemplo', 'pri', r], ['Cancelar', '', null]], 1); else r();
 });
@@ -326,6 +326,7 @@ async function importarArquivos(fs) {
       const x = importarRecs(r.recs); tot += x.n; dup += x.dup;
     } catch (err) { av.push(f.name + ': ' + err.message); }
   }
+  if (tot || nAt) { mudou(); undoZerar(); }
   desenhar(); msgT((tot ? tot + ' registros novos' : '') + (nAt ? (tot ? ' · ' : '') + nAt + ' pedido(s) de atacado — confira em Pedidos de atacado' : '') + (!tot && !nAt ? 'Nada novo' : '') + (dup ? ' · ' + dup + ' repetidos ignorados' : '') + (av.length ? ' · ATENÇÃO: ' + av.join(' | ') : ' · totais conferidos'), av.length ? 'bad' : 'ok');
   if (nAt) aviso(nAt + ' pedido(s) de atacado lido(s). Confira as caixas por loja em Pedidos de atacado.' + (av.length ? ' ATENÇÃO: ' + av.join(' | ') : ''), av.length ? 'bad' : '');   // F-068 (20/12): o aviso diz o que foi, inclusive 'foi substituído'
 }

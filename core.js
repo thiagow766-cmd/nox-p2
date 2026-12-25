@@ -154,16 +154,16 @@ function taraTxt(b) { return (b.forn || 's/ fornecedor') + ': ' + (vaz(b.cx) ? '
 function bancar(lista) {
   const hoje = hojeBR(), grafia = {};
   Object.keys(M.banco).forEach(c => M.banco[c].forEach(b => { const n = normForn(b.forn); if (n && !grafia[n]) grafia[n] = b.forn; }));
-  const tocado = {};
+  // F-232 (25/12, decisão do dono): tara diferente do mesmo produto e fornecedor vira MAIS UMA linha; nada é trocado.
+  // É a mesma linha quando nenhum número preenchido dos dois lados é diferente (só completa o que faltava).
+  const num = (b, f) => numV(b[f]), mesma = (a, b) => ['cx', 'pcs', 'te'].every(f => vaz(num(a, f)) || vaz(num(b, f)) || num(a, f) === num(b, f));
   lista.forEach(t => {
     const c = cod_(t.cod), nf_ = normForn(t.forn), forn = nf_ ? (grafia[nf_] || s_(t.forn)) : '', l = M.banco[c] = M.banco[c] || [];
-    const vals = [numV(t.cx), numV(t.pcs), numV(t.te)].join('|'), base = c + '|' + nf_;
-    let k = l.findIndex(b => normForn(b.forn) === nf_ && [numV(b.cx), numV(b.pcs), numV(b.te)].join('|') === vals);
-    if (k < 0 && !(tocado[base] && tocado[base] !== vals)) k = l.findIndex(b => normForn(b.forn) === nf_);
     const nova = { prod: t.prod, forn: forn, cx: numV(t.cx), pcs: numV(t.pcs), te: numV(t.te), data: hoje, lay: numV(t.lay), alt: numV(t.alt), kgcx: numV(t.kgcx) };
-    if (k >= 0) ['lay', 'alt', 'kgcx'].forEach(f => { if (vaz(nova[f]) && !vaz(l[k][f])) nova[f] = l[k][f]; });   // não apaga o que o banco já sabia
-    if (k < 0) l.unshift(nova); else l[k] = nova;
-    if (!tocado[base]) tocado[base] = vals;
+    const doForn = l.filter(b => normForn(b.forn) === nf_), igual = x => ['cx', 'pcs', 'te'].every(f => num(x, f) === num(nova, f));
+    const velha = doForn.find(igual) || doForn.find(b => mesma(b, nova));
+    if (velha) { ['cx', 'pcs', 'te', 'lay', 'alt', 'kgcx'].forEach(f => { if (vaz(nova[f]) && !vaz(velha[f])) nova[f] = velha[f]; }); l[l.indexOf(velha)] = nova; }
+    else { ['lay', 'alt', 'kgcx'].forEach(f => { const b = doForn.find(x => !vaz(x[f])); if (vaz(nova[f]) && b) nova[f] = b[f]; }); l.unshift(nova); }
   });
 }
 
@@ -654,7 +654,8 @@ function importarRecs(recs) {
     S.recs.push({ pre: s_(r.pre), orig: s_(r.orig), dest: s_(r.dest), cod: s_(r.cod), gtin: s_(r.gtin), prod: s_(r.prod), qPed: n_(r.qPed) }); n++;
     const d = dec(s_(r.cod)); if (!d.tipo && M.mem[s_(r.cod)] && M.mem[s_(r.cod)].tipo) { d.tipo = M.mem[s_(r.cod)].tipo; if (d.tipo === 'peso' && !vaz(M.mem[s_(r.cod)].kg)) d.kg = M.mem[s_(r.cod)].kg; if (M.mem[s_(r.cod)].pf) d.pf = 1; } });
   if (n && !S.turnoFixo) { S.turno = turnoHoje(); S.turnoFixo = true; }
-  lembrarGtin(); mudou(); return { n, dup };
+  lembrarGtin(); mudou(); if (n) undoZerar();   // F-023 (25/12, decisão do dono): Ctrl+Z não desfaz importação; para tirar, só pelo Novo dia
+  return { n, dup };
 }
 
 /* ---------- conferência de fornecedor e tara com o banco ---------- */

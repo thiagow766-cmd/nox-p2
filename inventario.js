@@ -28,15 +28,16 @@ function prodDeCod(c) { c = cod_(c); if (!c) return ''; return (M.pal[c] && M.pa
 /** Tara do banco para código + fornecedor (se o produto só tem um fornecedor no banco, usa ele). */
 function taraInv(c, forn) {
   const l = M.banco[cod_(c)] || []; if (!l.length) return null;
-  const nfo = normForn(forn); let b = nfo ? l.find(x => normForn(x.forn) === nfo) : null;
-  if (!b && !nfo && l.length === 1) b = l[0];
+  const nfo = normForn(forn); const rec = L => L.slice().sort((a, b) => dnum(b.data) - dnum(a.data))[0];   // a tara mais recente
+  let b = nfo ? rec(l.filter(x => normForn(x.forn) === nfo)) : null;
+  if (!b && !nfo && new Set(l.map(x => normForn(x.forn))).size === 1) b = rec(l);
   return b || null;
 }
 /** Preenche o que é automático (sem passar por cima do que foi digitado à mão). */
 function autoInv(r) {
   r.man = r.man || {};
   if (!r.man.prod) r.prod = prodDeCod(r.cod) || r.prod || '';
-  if (r.cod && !r.forn) { const l = M.banco[cod_(r.cod)] || []; if (l.length === 1) r.forn = l[0].forn; }
+  if (r.cod && !r.forn) { const l = M.banco[cod_(r.cod)] || []; if (l.length && new Set(l.map(x => normForn(x.forn))).size === 1) r.forn = l[0].forn; }
   const b = taraInv(r.cod, r.forn);
   if (!r.man.taraCx) r.taraCx = b && !vaz(b.cx) ? n_(b.cx) : '';
   if (!r.man.pcs) r.pcs = b && !vaz(b.pcs) ? n_(b.pcs) : '';

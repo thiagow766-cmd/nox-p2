@@ -58,14 +58,15 @@ function cpAnalises(todas) {
   const ult = lin.reduce((a, x) => x.dn > a.dn ? x : a, lin[0]).t, dUlt = txtData(ult), lim = new Date(dUlt.getTime() - (CP_DIAS - 1) * 86400000), limN = ymd(lim), jan = lin.filter(x => x.dn >= limN);
   const periodo = 'Período: ' + dataTxt(lim) + ' a ' + ult + ' (últimas ' + (CP_DIAS / 7) + ' semanas).';
   const falta = x => x.sit === 'Parcial' || x.sit === 'Não enviado', kg = x => x.un === 'kg';
+  const sabe = x => x.sit !== 'Falta pesar' && x.sit !== 'Sem Un/cx';   // F-195: o que ainda não se sabe fica fora do %
   const nomeP = {}; lin.forEach(x => { nomeP[x.cod] = x.prod; });
   const numLoja = (a, b) => Number(a) - Number(b) || (a < b ? -1 : a > b ? 1 : 0), pct = (a, b) => b > 0 ? Math.round(a / b * 1000) / 1000 : '';
   const R = {};
   // 1) Ranking de lojas
-  const L = {}; jan.forEach(x => { const o = L[x.loja] = L[x.loja] || { t: {}, pk: 0, ek: 0, pu: 0, eu: 0, n: 0, f: 0 }; o.t[x.t] = 1; o.n++; if (falta(x)) o.f++; if (kg(x)) { o.pk += x.ped; o.ek += x.env || 0; } else { o.pu += x.ped; o.eu += x.env || 0; } });
-  const rk = Object.keys(L).map(l => { const o = L[l]; return [l, Object.keys(o.t).length, r3(o.pk), r3(o.ek), pct(o.ek, o.pk), o.pu, o.eu, pct(o.eu, o.pu), o.n, o.f, pct(o.f, o.n)]; }).sort((a, b) => b[2] - a[2] || b[5] - a[5]);
+  const L = {}; jan.forEach(x => { const o = L[x.loja] = L[x.loja] || { t: {}, pk: 0, ek: 0, pu: 0, eu: 0, n: 0, f: 0, sk: 0, se: 0, tk: 0, te: 0 }; o.t[x.t] = 1; o.n++; if (falta(x)) o.f++; if (kg(x)) { o.pk += x.ped; o.ek += x.env || 0; } else { o.pu += x.ped; o.eu += x.env || 0; } if (sabe(x)) { if (kg(x)) { o.sk += x.ped; o.se += x.env || 0; } else { o.tk += x.ped; o.te += x.env || 0; } } });
+  const rk = Object.keys(L).map(l => { const o = L[l]; return [l, Object.keys(o.t).length, r3(o.pk), r3(o.ek), pct(o.se, o.sk), o.pu, o.eu, pct(o.te, o.tk), o.n, o.f, pct(o.f, o.n)]; }).sort((a, b) => b[2] - a[2] || b[5] - a[5]);
   rk.forEach((r, k) => r.unshift(k + 1));
-  R.rank = { titulo: 'Ranking de lojas — quem mais pede', nota: periodo + ' Ordem: kg pedido; depois unidades e caixas.', blocos: [{ cab: ['Posição', 'Loja', 'Turnos com pedido', 'Pedido (kg)', 'Enviado (kg)', '% kg', 'Pedido (un/cx)', 'Enviado (un/cx)', '% un/cx', 'Linhas', 'Linhas com falta', '% com falta'], linhas: rk, fmt: { 3: 'n0', 4: 'n0', 5: 'p', 6: 'n0', 7: 'n0', 8: 'p', 11: 'p' } }] };
+  R.rank = { titulo: 'Ranking de lojas — quem mais pede', nota: periodo + ' Ordem: kg pedido; depois unidades e caixas. O que ainda falta pesar fica fora do %.', blocos: [{ cab: ['Posição', 'Loja', 'Turnos com pedido', 'Pedido (kg)', 'Enviado (kg)', '% kg', 'Pedido (un/cx)', 'Enviado (un/cx)', '% un/cx', 'Linhas', 'Linhas com falta', '% com falta'], linhas: rk, fmt: { 3: 'n0', 4: 'n0', 5: 'p', 6: 'n0', 7: 'n0', 8: 'p', 11: 'p' } }] };
   // 2) Dia da semana
   const turnosDia = {}; jan.forEach(x => { (turnosDia[x.dia] = turnosDia[x.dia] || {})[x.t] = 1; });
   const diasP = DIAS_SEM.filter(d => turnosDia[d]), nT = {}; diasP.forEach(d => { nT[d] = Object.keys(turnosDia[d]).length; });
@@ -78,9 +79,9 @@ function cpAnalises(todas) {
     { titulo: 'Por loja — unidades e caixas', cab: ['Loja'].concat(cabD), linhas: media(x => x.loja, x => !kg(x)).sort((a, b) => numLoja(a.k, b.k)).map(o => [o.k].concat(o.l)), fmt: fD },
     { titulo: 'Por produto (todas as lojas)', cab: ['Cód.', 'Produto', 'Unid.'].concat(cabD), linhas: media(x => x.cod, () => true).sort((a, b) => (unOf[a.k] === 'kg' ? 0 : 1) - (unOf[b.k] === 'kg' ? 0 : 1) || b.tot - a.tot).map(o => [o.k, nomeP[o.k], unOf[o.k]].concat(o.l)), fmt: fD2 }] };
   // 3) Atendimento
-  const P = {}; jan.forEach(x => { const o = P[x.cod] = P[x.cod] || { un: x.un, n: 0, ped: 0, env: 0, f: 0, lf: {} }; o.n++; o.ped += x.ped; o.env += x.env || 0; if (falta(x)) { o.f++; o.lf[x.loja] = (o.lf[x.loja] || 0) + 1; } });
-  R.at = { titulo: '% atendido e ruptura por produto', nota: periodo + ' Ruptura = linha "Parcial" ou "Não enviado". Primeiro os produtos com mais rupturas.', blocos: [{ cab: ['Cód.', 'Produto', 'Unid.', 'Vezes pedido (loja × turno)', 'Pedido', 'Enviado', '% atendido', 'Rupturas', 'Lojas com mais ruptura'],
-    linhas: Object.keys(P).map(c => { const o = P[c], top = Object.keys(o.lf).sort((a, b) => o.lf[b] - o.lf[a] || numLoja(a, b)).slice(0, 3).map(l => 'loja ' + l + ' (' + o.lf[l] + 'x)').join(', '); return [c, nomeP[c], o.un, o.n, r3(o.ped), r3(o.env), pct(o.env, o.ped), o.f, top]; })
+  const P = {}; jan.forEach(x => { const o = P[x.cod] = P[x.cod] || { un: x.un, n: 0, ped: 0, env: 0, f: 0, lf: {}, sp: 0, se: 0 }; o.n++; o.ped += x.ped; o.env += x.env || 0; if (sabe(x)) { o.sp += x.ped; o.se += x.env || 0; } if (falta(x)) { o.f++; o.lf[x.loja] = (o.lf[x.loja] || 0) + 1; } });
+  R.at = { titulo: '% atendido e ruptura por produto', nota: periodo + ' Ruptura = linha "Parcial" ou "Não enviado". O que ainda falta pesar fica fora do %. Primeiro os produtos com mais rupturas.', blocos: [{ cab: ['Cód.', 'Produto', 'Unid.', 'Vezes pedido (loja × turno)', 'Pedido', 'Enviado', '% atendido', 'Rupturas', 'Lojas com mais ruptura'],
+    linhas: Object.keys(P).map(c => { const o = P[c], top = Object.keys(o.lf).sort((a, b) => o.lf[b] - o.lf[a] || numLoja(a, b)).slice(0, 3).map(l => 'loja ' + l + ' (' + o.lf[l] + 'x)').join(', '); return [c, nomeP[c], o.un, o.n, r3(o.ped), r3(o.env), pct(o.se, o.sp), o.f, top]; })
       .sort((a, b) => b[7] - a[7] || (a[6] === '' ? 9 : a[6]) - (b[6] === '' ? 9 : b[6])), fmt: { 4: 'n1', 5: 'n1', 6: 'p' } }] };
   // 4) Fora do padrão
   const turnos = [...new Set(lin.map(x => x.dn))].sort((a, b) => b - a), ult5 = turnos.slice(0, 5);

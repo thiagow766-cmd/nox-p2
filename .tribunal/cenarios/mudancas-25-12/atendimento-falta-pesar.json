@@ -1,0 +1,17 @@
+{
+ "nome": "Falta pesar fica fora do % de atendimento",
+ "objetivo": "F-195",
+ "prep": "amostra",
+ "passos": [
+  {
+   "js": "(()=>{const l=(cod,ped,env,sit)=>['18/12/2026','Sex','','','1','1',cod,'PROD '+cod,'Peso','F','kg',ped,env,'','',sit,'','']; M.cp=[l('1',100,100,'Atendido'),l('1',100,'','Falta pesar')];})()",
+   "nome": "duas linhas, uma sem pesar"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const R=cpAnalises(M.cp).R; const a=R.at.blocos[0].linhas[0], r=R.rank.blocos[0].linhas[0]; return a[6]===1 && a[4]===200 && r[5]===1;})()",
+    "nome": "100% atendido, pedido continua 200"
+   }
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "nome": "Ctrl+Z não apaga o pedido importado",
+ "objetivo": "F-023",
+ "prep": "amostra",
+ "passos": [
+  {
+   "ir": "#triagem"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length===157 && document.body.textContent.includes('Nada para desfazer nesta tela')",
+    "nome": ""
+   }
+  }
+ ]
+}
