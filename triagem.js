@@ -189,7 +189,7 @@ $('v-triagem').addEventListener('click', e => {
   const lt = e.target.closest('[data-lt]');
   if (lt) { const sel = Object.keys(marcados).filter(c => marcados[c]), v = lt.dataset.v;
     if (lt.dataset.lt === 'nada') marcados = {};
-    else if (lt.dataset.lt === 'tipo') sel.forEach(c => { dec(c).tipo = v; });
+    else if (lt.dataset.lt === 'tipo') sel.forEach(c => { dec(c).tipo = v; marcarQuem('tipo|' + c, v === 'nao_separar'); });   // F-033
     else { const gl = $('ltLoja').value; let n = 0; sel.forEach(c => { const i = achar(c); if (!i || i.tipo !== 'peso') return; n++; Object.keys(i.lojas).forEach(l => { if (gl === '*' || gl === l) aplicarAj(c, l, v); }); }); if (!n) aviso('Os ajustes em lote valem para itens de Peso marcados.', 'bad'); }
     mudou(); sel.forEach(c => { const i = achar(c); if (i) gravarCadastros(i); }); mudou(); desenhar(); return; }
   const t = e.target.closest('[data-act],[data-tab]'); if (!t) return;

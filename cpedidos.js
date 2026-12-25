@@ -158,7 +158,7 @@ TELAS.cpedidos = function () {
   h += '<div class="tabs">' + CP_ABAS.map(a => '<button data-cpa="' + a[0] + '" class="' + (cpAba === a[0] ? 'on' : '') + '">' + a[1] + '</button>').join('') + '</div>';
   if (cpAba === 'dados') {
     if (!cpTurno || turnos.indexOf(cpTurno) < 0) cpTurno = turnos[0];
-    const L = D.filter(r => (cpTurno === '*' || r[0] === cpTurno) && (cpLoja === '*' || r[4] === cpLoja) && (cpSit === '*' || r[15] === cpSit) && (!cpBusca || (r[6] + ' ' + r[7]).toLowerCase().includes(cpBusca)));
+    const L = D.filter(r => (cpTurno === '*' || r[0] === cpTurno) && (cpLoja === '*' || r[4] === cpLoja) && (cpSit === '*' || r[15] === cpSit) && (!cpBusca || semAcento(cpBusca).split(/\s+/).every(p => semAcento(r[6] + ' ' + r[7]).includes(p))));
     const lojas = [...new Set(D.map(r => r[4]))].sort((a, b) => Number(a) - Number(b)), sits = [...new Set(D.map(r => r[15]).filter(Boolean))].sort();
     h += '<div class="flds" style="margin-bottom:10px"><label class="f">Turno<select class="in" id="cpT" style="min-width:150px"><option value="*">Todos</option>' + turnos.map(t => '<option' + (t === cpTurno ? ' selected' : '') + '>' + esc(t) + '</option>').join('') + '</select></label>' +
       '<label class="f">Loja<select class="in" id="cpL"><option value="*">Todas</option>' + lojas.map(l => '<option value="' + esc(l) + '"' + (l === cpLoja ? ' selected' : '') + '>Loja ' + esc(l) + '</option>').join('') + '</select></label>' +
@@ -173,7 +173,7 @@ TELAS.cpedidos = function () {
 };
 $('v-cpedidos').addEventListener('click', async e => {
   const t = e.target, a = t.closest('[data-cpa]'); if (a) { cpAba = a.dataset.cpa; desenhar(); return; }
-  if (t.id === 'cpEnviar') { const r = cpEnviar(); desenhar(); aviso(r.msg, r.n ? '' : 'bad'); return; }
+  if (t.id === 'cpEnviar') { const r = cpEnviar(); if (r.n) cpTurno = turnoBR(); desenhar(); aviso(r.msg, r.n ? '' : 'bad'); return; }
   if (t.id === 'cpBaixar') { if (!window.XLSX) { aviso(semLib('o gerador de planilha'), 'bad'); return; }
     await baixarArquivo('CONTROLE_DE_PEDIDOS_' + stamp() + '.xlsx', planilhaCp()); }
 });
@@ -204,4 +204,4 @@ $('v-cpedidos').addEventListener('change', async e => {
   else return;
   desenhar();
 });
-$('v-cpedidos').addEventListener('input', e => { if (e.target.id !== 'cpB') return; cpBusca = e.target.value.trim().toLowerCase(); const p = e.target.selectionStart; desenhar(); const b = $('cpB'); b.focus(); try { b.setSelectionRange(p, p); } catch (x) {} });
+$('v-cpedidos').addEventListener('input', e => { if (e.target.id !== 'cpB') return; cpBusca = e.target.value; const p = e.target.selectionStart; desenhar(); const b = $('cpB'); b.focus(); try { b.setSelectionRange(p, p); } catch (x) {} });

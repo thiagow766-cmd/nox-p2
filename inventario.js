@@ -130,15 +130,17 @@ $('v-inventario').addEventListener('change', e => {
   if (t.id === 'ivData') { invAtual().data = t.value; salvar(); return; }
   if (t.id === 'ivResp') { invAtual().resp = s_(t.value).trim(); salvar(); return; }
   if (t.id === 'ivXl' && t.files[0]) { const f = t.files[0]; t.value = ''; f.arrayBuffer().then(b => importarInvXlsx(b)).catch(err => aviso('Não consegui ler a planilha: ' + err.message, 'bad')); return; }
-  if (t.dataset.ik) desenharKpisInv();
+  if (t.dataset.ik) { const r = invAtual().linhas[Number(t.dataset.ii)], er = r && invErro(r); if (er) aviso('Linha ' + (Number(t.dataset.ii) + 1) + ': ' + er + '.', 'bad'); desenharKpisInv(); }
 });
 /** Depois de sair de um campo, atualiza só os indicadores (a tabela fica como está, o cursor não sai do lugar). */
 function desenharKpisInv() { const k = document.querySelector('#v-inventario .kpis'); if (!k) return; const d = document.createElement('div'); d.innerHTML = kpisInv(); k.replaceWith(d.firstElementChild); }
 /** F-141 (25/12): pallet com peso mas sem código não entra no total; a tela e o download avisam. */
 const invSemCod = A => A.linhas.filter(r => !r.cod && !vaz(r.bruto)).length;
+/** F-218: líquido zero ou negativo, ou caixas demais num pallet, é erro de digitação: avisa. */
+const invErro = r => { const c = calcInv(r); return c.liq !== null && c.liq <= 0 ? 'peso líquido ' + nf(c.liq, 3) + ' kg (confira bruto, caixas e taras)' : c.cx > 500 ? nf(c.cx, 0) + ' caixas num pallet só' : ''; };
 function kpisInv() { const A = invAtual(), Rs = resumoInv(A.linhas);
   const sc = invSemCod(A);
-  return kpiStrip([['Pallets', A.linhas.filter(r => r.cod).length, sc ? '<b class="bad">' + sc + ' com peso e sem código (fora do total)</b>' : Rs.L.length + ' produto(s)/fornecedor(es)'], ['Caixas', nf(Rs.T.cx, 0), ''], ['Peso bruto', nf(Rs.T.bruto, 1) + ' kg', ''], ['Taras', nf(Rs.T.taraCE + Rs.T.taraPal, 1) + ' kg', 'caixas + emb. + paletes'], ['Peso líquido', nf(Rs.T.liq, 1) + ' kg', Rs.T.cxP ? nf(Rs.T.liq / Rs.T.cxP, 3) + ' kg/cx' : ''], ['Falta pesar', Rs.T.falta, Rs.T.falta ? 'pallet(s) sem peso bruto' : 'tudo pesado', Rs.T.falta ? 'warn' : '']]); }
+  return kpiStrip([['Pallets', A.linhas.filter(r => r.cod).length, sc ? '<b class="bad">' + sc + ' com peso e sem código (fora do total)</b>' : A.linhas.some(invErro) ? '<b class="bad">' + A.linhas.filter(invErro).length + ' com peso ou caixas impossíveis: confira</b>' : Rs.L.length + ' produto(s)/fornecedor(es)'], ['Caixas', nf(Rs.T.cx, 0), ''], ['Peso bruto', nf(Rs.T.bruto, 1) + ' kg', ''], ['Taras', nf(Rs.T.taraCE + Rs.T.taraPal, 1) + ' kg', 'caixas + emb. + paletes'], ['Peso líquido', nf(Rs.T.liq, 1) + ' kg', Rs.T.cxP ? nf(Rs.T.liq / Rs.T.cxP, 3) + ' kg/cx' : ''], ['Falta pesar', Rs.T.falta, Rs.T.falta ? 'pallet(s) sem peso bruto' : 'tudo pesado', Rs.T.falta ? 'warn' : '']]); }
 $('v-inventario').addEventListener('keydown', e => {
   const t = e.target; if (e.key !== 'Enter' || !t.dataset.ik) return; e.preventDefault();
   const i = Number(t.dataset.ii), k = t.dataset.ik, A = invAtual();
