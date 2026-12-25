@@ -1,0 +1,74 @@
+{
+ "relogio": "2026-12-18T22:30:00",
+ "bibliotecas": false,
+ "objetivo": "Enter repetido depois de confirmar o descarte não apaga outro turno; o cursor fica visível numa linha",
+ "tela": "#historico",
+ "prep": [
+  "amostra",
+  {
+   "js": "(async()=>{const s=JSON.parse(JSON.stringify(S)); for(const t of ['2026-10-10','2026-11-25','2026-12-15','2026-12-16']){S.turno=t; await guardarTurno('antes de restaurar backup');} S=s; mudou(); desenhar();})()",
+   "nome": "turnos guardados em out, nov e dez"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 800
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-tdx]"
+    }
+   },
+   "max": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "digitar": "DESCARTAR"
+  },
+  {
+   "tecla": "Enter",
+   "vezes": 5,
+   "pausa": 0
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a===document.body?'PAGINA':a.tagName+'#'+a.id+' '+[...a.attributes].filter(x=>x.name.startsWith('data-')).map(x=>x.name+'='+x.value).join()+' '+(a.textContent||a.value||'').trim().slice(0,30)})()"
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden && document.querySelectorAll('[data-tdx]').length===1"
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "visivel": true
+    }
+   },
+   "foto": "linha"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a===document.body?'PAGINA':a.tagName+'#'+a.id+' '+[...a.attributes].filter(x=>x.name.startsWith('data-')).map(x=>x.name+'='+x.value).join()+' '+(a.textContent||a.value||'').trim().slice(0,30)})()"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "vezes": 2
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a===document.body?'PAGINA':a.tagName+'#'+a.id+' '+[...a.attributes].filter(x=>x.name.startsWith('data-')).map(x=>x.name+'='+x.value).join()+' '+(a.textContent||a.value||'').trim().slice(0,30)})()"
+  }
+ ],
+ "nome": "diabo-historico-descartar-enter-repetido"
+}

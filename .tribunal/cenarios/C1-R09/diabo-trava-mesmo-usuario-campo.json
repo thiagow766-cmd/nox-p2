@@ -1,0 +1,71 @@
+{
+ "objetivo": "Mesma pessoa destrava na Pesagem e volta ao mesmo campo, com o valor marcado; o que digita troca o valor certo",
+ "prep": [
+  "amostra",
+  {
+   "js": "(async()=>{await segAtivar('THIAGO','senhaAdm2026');const add=async(nome,s,cargo,id)=>{const u={id,nome,papel:'turno',cargo,ajuste:{},criado:new Date().toISOString(),por:'THIAGO'};await segEmbrulhar(u,s,SEG.dekRaw,null);u.senha=await segCifra(SEG.admk,segTxtB(s));SEG.meta.usuarios.push(u);};await add('KELVIN','kelvin12','encarregado','uk');await add('WELLINGTON','well1234','separacao','uw');await add('ADRIANO','adri1234','conferente','ua');salvarJa();await _gravando;segMenu();})()",
+   "nome": "login ativado com admin e 3 pessoas fictícias"
+  }
+ ],
+ "tela": "#peso",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 80
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "js": "segTravar()",
+   "nome": "trava (como a automática)"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "digitar": "senhaAdm2026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 3000
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a===document.body?'PAGINA':a.tagName+'#'+a.id+' '+[...a.attributes].filter(x=>x.name.startsWith('data-')).map(x=>x.name+'='+x.value).join()+' '+(a.textContent||a.value||'').trim().slice(0,30)})()"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   }
+  },
+  {
+   "digitar": "298"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso)"
+  },
+  {
+   "conferir": {
+    "js": "Object.values(S.peso).filter(x=>x.H!=null).map(x=>x.H).join()==='298'"
+   }
+  }
+ ],
+ "nome": "diabo-trava-mesmo-usuario-campo"
+}

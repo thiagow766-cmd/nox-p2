@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T02:58:18.069Z",
+ "atualizado": "2026-12-25T03:06:38.792Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.16",
@@ -12165,7 +12165,7 @@
    "origem": "testador",
    "rodada": "C1-R09",
    "criado": "2026-12-25T02:31:15.908Z",
-   "atualizado": "2026-12-25T02:58:18.001Z",
+   "atualizado": "2026-12-25T03:06:38.791Z",
    "historico": [
     {
      "quando": "2026-12-25T02:31:15.908Z",
@@ -12188,6 +12188,22 @@
      "por": "claude",
      "rodada": "C1-R09",
      "nota": "v0.29.17; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T03:03:24.835Z",
+     "de": "corrigido",
+     "status": "contestado",
+     "por": "diabo",
+     "rodada": "C1-R09",
+     "nota": "Conserto parcial: o titulo inclui 'Ja guardei' e 'Entrar', e os dois continuam no comeco da pagina. .tribunal/cenarios/C1-R09/seguranca-ativar.json: passo 18 (Enter em Ja guardei) e 19 mostram BODY; passo 29 (Enter em Entrar) e 31 idem; o cenario da PASSOU porque nao confere o foco nesses pontos. travar-entrar passo 32 (Mais tarde nas boas-vindas) tambem cai na pagina. Codigo: seguranca.js:204-207 (janela aberta com o foco no body, nada a devolver) e seguranca.js:154. Resistiu: mesma pessoa destrava na Pesagem e volta ao campo (diabo-trava-mesmo-usuario-campo); #srC recebe o cursor em Esqueci a senha."
+    },
+    {
+     "quando": "2026-12-25T03:06:38.791Z",
+     "de": "contestado",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R09",
+     "nota": "v0.29.17: 'Já guardei' e destravar sem campo anterior focam a tela. Ficam como estão: 'Entrar' ao abrir (igual a abrir sem login) e 'Mais tarde' das boas-vindas"
     }
    ],
    "detalhe": "Depois da trava automática no meio da Pesagem o número digitado fica gravado, mas o foco vai para o começo da página (eram 37 Tab até o Peso bruto da linha 1). O mesmo depois de entrar (ativar, F5) e ao fechar o código de recuperação. \"Esqueci a senha\" abre sem foco no campo do código.",
@@ -12337,6 +12353,43 @@
      "nota": "(nota no relatório privado)"
     }
    ]
+  },
+  {
+   "id": "F-266",
+   "tipo": "teclado",
+   "tela": "geral",
+   "titulo": "Tela trava com a busca Ctrl+K aberta: ao destravar a busca continua por cima, sem cursor, e o Esc não fecha",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "diabo",
+   "rodada": "C1-R09",
+   "criado": "2026-12-25T03:03:24.899Z",
+   "atualizado": "2026-12-25T03:06:38.721Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T03:03:24.899Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T03:06:38.721Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R09",
+     "nota": "v0.29.17: a busca fecha ao travar; cenário passa"
+    }
+   ],
+   "ref": [
+    "F-260",
+    "F-263"
+   ],
+   "detalhe": "Na Pesagem, abrir Ctrl+K, digitar, deixar travar (o cenário chama segTravar, como o relógio faz), digitar a senha e Enter. A caixa de busca continua aberta cobrindo a tela, o cursor fica na página e Esc não faz nada (o Esc só é tratado com o cursor dentro da caixa, busca.js:47-58). Sai com Ctrl+K de novo (não testado) ou mouse. segTravar fecha a janela e, desde a v0.29.17, o treinamento, mas não a busca (seguranca.js:155).",
+   "esperado": "Travar fecha a busca, como já fecha janela e treinamento (mesma família do F-260)",
+   "obtido": "busca aberta, foco na página, Esc sem efeito",
+   "evidencia": ".tribunal/cenarios/C1-R09/diabo-trava-com-busca.json passos 8-15",
+   "sugestao": "chamar qkFechar(true) em segTravar"
   }
  ],
  "decisoes": [

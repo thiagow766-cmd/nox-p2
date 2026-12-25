@@ -152,10 +152,11 @@ function segEsqueci(el, ok) {
 }
 /** Chamado pelo carregar(): se há login, pede antes de abrir os dados. */
 async function segLoginInicial(meta) { SEG.meta = meta; SEG.on = true; await segTela('entrar'); }
-function segTravar() { if (!SEG.on || SEG.travado) return; if (typeof salvarJa === 'function' && S && M) salvarJa(); SEG.travado = true; if (typeof driveEsquecerAcesso === 'function') driveEsquecerAcesso();   /* travou: o acesso ao Google deste PC é desfeito */ if (typeof nuvemSair === 'function') nuvemSair(); segLog('travou'); fecharJanela && fecharJanela(); if (typeof TR !== 'undefined' && TR.on) trFechar(true);   // F-260: o treinamento não fica por baixo da trava
+function segTravar() { if (!SEG.on || SEG.travado) return; if (typeof salvarJa === 'function' && S && M) salvarJa(); SEG.travado = true; if (typeof driveEsquecerAcesso === 'function') driveEsquecerAcesso();   /* travou: o acesso ao Google deste PC é desfeito */ if (typeof nuvemSair === 'function') nuvemSair(); segLog('travou'); if (typeof qkFechar === 'function' && $('qk') && !$('qk').hidden) qkFechar();   // F-266: a busca não fica por cima depois de destravar
+  fecharJanela && fecharJanela(); if (typeof TR !== 'undefined' && TR.on) trFechar(true);   // F-260: o treinamento não fica por baixo da trava
   // F-263 (25/12): ao destravar, a mesma pessoa volta ao campo em que estava
   const a = document.activeElement, volta = a && a.closest && a.closest('main') ? { el: a, chaves: chavesAdiante(a, false) } : null, quem = SEG.user && SEG.user.id;
-  segTela('trava').then(() => { if (!segPode(telaAtual)) { location.hash = '#painel'; return; } desenhar(); if (volta && SEG.user && SEG.user.id === quem) setTimeout(() => devolverCursor(volta), 60); }); }
+  segTela('trava').then(() => { if (!segPode(telaAtual)) { location.hash = '#painel'; return; } desenhar(); setTimeout(() => { if (volta && SEG.user && SEG.user.id === quem) devolverCursor(volta); else if (document.activeElement === document.body) focarTela(); }, 60); }); }
 ['mousemove', 'mousedown', 'keydown', 'touchstart', 'wheel'].forEach(t => document.addEventListener(t, () => { SEG.ultAcao = Date.now(); }, { passive: true, capture: true }));
 setInterval(() => { if (SEG.on && !SEG.travado && Date.now() - SEG.ultAcao > (SEG.meta.min || SEG_MIN) * 60000) segTravar(); }, 20000);
 /* ---------- menu, permissões e quem está entrado ---------- */
@@ -204,7 +205,7 @@ TELAS.seguranca = function () {
 function segMostrarCodigo(codigo) {
   janela('Código de recuperação', '<p>Guarde este código num lugar seguro (imprima ou anote). Ele é o <b>único jeito</b> de entrar se o administrador esquecer a senha. Ele não aparece de novo.</p><p style="font:700 26px/1.4 ui-monospace,Consolas,monospace;letter-spacing:3px;text-align:center;margin:16px 0">' + esc(codigo) + '</p>',
     [['Imprimir', '', () => { const w = window.open('', '_blank', 'width=480,height=320'); if (w) { const d = w.document, p = (txt, css) => { const e = d.createElement('p'); e.textContent = txt; e.style.cssText = css; d.body.appendChild(e); };
-      d.title = 'NOX P2'; p('NOX P2 — código de recuperação do administrador', 'font:16px sans-serif'); p(codigo, 'font:700 28px monospace;letter-spacing:3px'); p('Gerado em ' + new Date().toLocaleString('pt-BR'), 'font:12px sans-serif'); w.print(); } return false; }], ['Já guardei', 'pri', null]]);
+      d.title = 'NOX P2'; p('NOX P2 — código de recuperação do administrador', 'font:16px sans-serif'); p(codigo, 'font:700 28px monospace;letter-spacing:3px'); p('Gerado em ' + new Date().toLocaleString('pt-BR'), 'font:12px sans-serif'); w.print(); } return false; }], ['Já guardei', 'pri', () => { setTimeout(() => { if (document.activeElement === document.body) focarTela(); }, 60); }   /* F-263: o cursor não fica no começo da página */]]);
 }
 async function segAtivar(nome, senha) {
   const r = await segCriarMeta(nome, senha);

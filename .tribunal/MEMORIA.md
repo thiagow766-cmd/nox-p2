@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 24/12/2026, 23:58 · app v0.29.16 · ciclo 1 · 269 achado(s), 22 decisão(ões), 366 teste(s) salvos
+Atualizada em 25/12/2026, 00:06 · app v0.29.16 · ciclo 1 · 270 achado(s), 22 decisão(ões), 366 teste(s) salvos
 
 ## Onde paramos
 
@@ -10,7 +10,7 @@ Atualizada em 24/12/2026, 23:58 · app v0.29.16 · ciclo 1 · 269 achado(s), 22 
 - **Última fechada:** C1-R08 · Cadastros, Médias, Pontuação, Colaboradores e Relatórios. Teclado corrigido na v0.29.16. Restam críticos de dado no Banco de tara esperando o dono.
 - **Rodadas do Tribunal no ciclo:** 8 de 10 · próxima: R09 (Segurança e login + Histórico de dias + Backup + Novo dia)
 
-## Corrigidos aguardando re-teste (7)
+## Corrigidos aguardando re-teste (8)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -20,6 +20,7 @@ Atualizada em 24/12/2026, 23:58 · app v0.29.16 · ciclo 1 · 269 achado(s), 22 
 | F-257 | média | Histórico de dias | navegação por teclado | Histórico: depois de Descartar (ou Abrir) um turno o cursor cai no começo da página | corrigido | C1-R09 |
 | F-260 | média | Segurança e login | navegação por teclado | Tela travada com o treinamento aberto: Enter não destrava (vai para o treinamento escondido) e a pessoa fica presa na senha | corrigido | C1-R09 |
 | F-263 | média | Segurança e login | navegação por teclado | Entrar, destravar, "Esqueci a senha" e "Já guardei" deixam o cursor no começo da página: quem estava pesando perde o lugar (37 Tab para voltar) | corrigido | C1-R09 |
+| F-266 | média | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Tela trava com a busca Ctrl+K aberta: ao destravar a busca continua por cima, sem cursor, e o Esc não fecha | corrigido | C1-R09 |
 | F-264 | baixa | Segurança e login | navegação por teclado | Segurança, janela "Trocar a senha": Enter no campo "Repita" não faz nada, e a janela abre com o cursor no botão e não no campo da nova senha | corrigido | C1-R09 |
 
 ## A validar pelo Juiz (3)

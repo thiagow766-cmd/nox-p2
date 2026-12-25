@@ -1,0 +1,52 @@
+{
+ "objetivo": "Administrador troca a senha de outra pessoa com Enter; o cursor volta ao botão depois que a tela é redesenhada",
+ "prep": [
+  "amostra",
+  {
+   "js": "(async()=>{await segAtivar('THIAGO','senhaAdm2026');const add=async(nome,s,cargo,id)=>{const u={id,nome,papel:'turno',cargo,ajuste:{},criado:new Date().toISOString(),por:'THIAGO'};await segEmbrulhar(u,s,SEG.dekRaw,null);u.senha=await segCifra(SEG.admk,segTxtB(s));SEG.meta.usuarios.push(u);};await add('KELVIN','kelvin12','encarregado','uk');await add('WELLINGTON','well1234','separacao','uw');await add('ADRIANO','adri1234','conferente','ua');salvarJa();await _gravando;segMenu();})()",
+   "nome": "login ativado com admin e 3 pessoas fictícias"
+  }
+ ],
+ "tela": "#seguranca",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-stroca=\"uk\"]"
+    }
+   },
+   "max": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "digitar": "kelvin2027"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "kelvin2027"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a===document.body?'PAGINA':a.tagName+'#'+a.id+' '+[...a.attributes].filter(x=>x.name.startsWith('data-')).map(x=>x.name+'='+x.value).join()+' '+(a.textContent||a.value||'').trim().slice(0,30)})()"
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden && document.activeElement.dataset.stroca==='uk'"
+   }
+  }
+ ],
+ "nome": "diabo-trocar-senha-outro-foco"
+}

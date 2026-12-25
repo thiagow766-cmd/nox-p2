@@ -1,0 +1,61 @@
+{
+ "objetivo": "Peso digitado sem Enter, tela trava, o PC é recarregado: o número fica gravado",
+ "prep": [
+  "amostra",
+  {
+   "js": "(async()=>{await segAtivar('THIAGO','senhaAdm2026');const add=async(nome,s,cargo,id)=>{const u={id,nome,papel:'turno',cargo,ajuste:{},criado:new Date().toISOString(),por:'THIAGO'};await segEmbrulhar(u,s,SEG.dekRaw,null);u.senha=await segCifra(SEG.admk,segTxtB(s));SEG.meta.usuarios.push(u);};await add('KELVIN','kelvin12','encarregado','uk');await add('WELLINGTON','well1234','separacao','uw');await add('ADRIANO','adri1234','conferente','ua');salvarJa();await _gravando;segMenu();})()",
+   "nome": "login ativado com admin e 3 pessoas fictícias"
+  }
+ ],
+ "tela": "#peso",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 80
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "js": "segTravar()",
+   "nome": "trava (como a automática)"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "js": "setTimeout(()=>location.reload(),50)",
+   "nome": "recarregar"
+  },
+  {
+   "esperar": 5000
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "digitar": "senhaAdm2026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 3000
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso)"
+  },
+  {
+   "conferir": {
+    "js": "Object.values(S.peso).some(x=>x.H===312.5)"
+   }
+  }
+ ],
+ "nome": "diabo-trava-numero-f5"
+}
