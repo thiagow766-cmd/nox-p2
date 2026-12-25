@@ -33,7 +33,7 @@
    "tecla": "Enter",
    "espera": {
     "aviso": {
-     "contem": "inteiro"
+     "contem": "letra"
     }
    }
   },

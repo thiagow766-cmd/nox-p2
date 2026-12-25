@@ -52,7 +52,21 @@
    "max": 80
   },
   {
-   "tecla": "Enter"
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Apagar este corte"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
   },
   {
    "esperar": 900

@@ -109,7 +109,8 @@
   },
   {
    "conferir": {
-    "js": "S.recs.length===0 && M.hist.length===1"
+    "js": "S.recs.length===157 && M.hist.length===0 && document.body.textContent.includes('Nada para desfazer nesta tela')",
+    "nome": "Ctrl+Z não desfaz pela metade a cópia restaurada"
    },
    "foto": "estado"
   },
@@ -133,7 +134,7 @@
   },
   {
    "conferir": {
-    "js": "$('v-historico').innerText.includes('Nenhum dia guardado')===false"
+    "js": "location.hash==='#historico'"
    }
   }
  ]

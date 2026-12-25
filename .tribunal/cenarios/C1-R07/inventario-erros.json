@@ -72,7 +72,8 @@
   },
   {
    "conferir": {
-    "js": "M.inv.atual.linhas[0].bruto===1068"
+    "js": "M.inv.atual.linhas[0].bruto==='' && document.body.textContent.includes('Ficou em dúvida')",
+    "nome": "1.068 pergunta e não grava (decisão de 25/12)"
    },
    "foto": "ponto"
   },

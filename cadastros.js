@@ -28,7 +28,8 @@ document.addEventListener('click', e => { const t = e.target;
   if (t.id === 'amTodos') { amTodos = !amTodos; desenhar(); return; }
   if (t.id === 'amBanco') { cadAba = 'banco'; cadPend = true; } });
 const CADABAS = [['banco', 'Banco de tara'], ['pal', 'Paletização (amarração)'], ['mem', 'Memória de produtos'], ['backup', 'Backup e importação']];
-function filtroCad(txt) { return !cadBusca || txt.toLowerCase().includes(cadBusca); }
+const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function filtroCad(txt) { return !cadBusca || semAcento(txt).includes(semAcento(cadBusca)); }
 /** F-007/F-234 (25/12): número impossível não entra no cadastro. Campo vazio continua valendo (apaga). */
 function cadNumErro(campo, v) {
   if (v === '') return '';

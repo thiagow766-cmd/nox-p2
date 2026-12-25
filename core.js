@@ -22,7 +22,7 @@ const MILHAR = /(^|[^\d.,])[1-9]\d{0,2}(\.\d{3})+(?![\d,.])/;
 const milharTxt = v => 'Ficou em dúvida: "' + v + '" é ' + v.replace(/\./g, '') + ' ou ' + v.replace('.', ',') + '? Digite sem o ponto (milhar) ou com vírgula (decimal).';
 const numAntes = new WeakMap();
 function numErro(t) {
-  if (!t || !t.matches || !t.matches('input[inputmode="decimal"], input[inputmode="numeric"]') || t.matches('[data-pk], [data-obq], [data-nfq], [data-af], [type="password"]')) return '';   // estes já avisam e mantêm o anterior do jeito deles
+  if (!t || !t.matches || !t.matches('input[inputmode="decimal"], input[inputmode="numeric"], input[data-kg]') || t.matches('[data-pk], [data-obq], [data-nfq], [data-af], [type="password"]')) return '';   // estes já avisam e mantêm o anterior do jeito deles
   const v = String(t.value).trim(); if (!v || t.value === t.defaultValue) return '';
   if (/[^\d\s.,+\-*\/xX×÷()=R$%]/.test(v)) return '"' + v + '" tem letra: não gravei.';
   if (t.inputMode === 'decimal' && !t.matches('[data-kg], [data-df]') && MILHAR.test(v)) return milharTxt(v) + ' Não gravei.';   // Expedição e Divergências já leem '1.068' como mil e sessenta e oito
@@ -200,11 +200,13 @@ function undoDif(a, d, p, out, dentro) {
   else if (undoTxt(a) !== undoTxt(d)) out.push({ p, a, d });
   return out;
 }
+// cada campo é um passo: ao sair dele, o que mudou é marcado na hora (sem isso, digitar depressa juntava linhas num passo só)
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('focusout', () => { if (UNDO.t) undoMarcar(); });
 const undoVazio = v => undoObj(v) && Object.values(v).every(undoVazio);
 function undoMarcar() { clearTimeout(UNDO.t); UNDO.t = null; if (!S || !M) return; let f; try { f = undoFoto(); } catch (e) { return; }
   if (UNDO.base === null) { UNDO.base = f; return; } if (f === UNDO.base) return;
   // o que o app calcula sozinho não vira passo: memória de cálculo guardada e, fora da Expedição, a cópia que ela faz da Pesagem
-  const difs = undoDif(JSON.parse(UNDO.base), JSON.parse(f), [], []).filter(x => !(x.p[0] === 'm' && (x.p[1] === 'memHist' || (x.p[1] === 'exp' && !/^exp/.test(UNDO.tela))))); UNDO.base = f; if (!difs.length) return;
+  const difs = undoDif(JSON.parse(UNDO.base), JSON.parse(f), [], []).filter(x => !(x.p[0] === 'm' && (x.p[1] === 'memHist' || x.p[1] === 'drive' || (x.p[1] === 'exp' && !/^exp/.test(UNDO.tela))))); UNDO.base = f; if (!difs.length) return;
   UNDO.pilha.push({ tela: UNDO.tela, difs }); if (UNDO.pilha.length > 100) UNDO.pilha.shift(); }
 function undoZerar() { clearTimeout(UNDO.t); UNDO.t = null; UNDO.pilha = []; UNDO.base = null; try { UNDO.base = undoFoto(); } catch (e) {} }
 const UNDO_CAMPO = { H: 'peso bruto', I: 'quantidade de caixas', J: 'tara da caixa', K: 'peças por caixa', L: 'tara da embalagem', M: 'tara do palete', pal: 'tara do palete', uncx: 'unidades por caixa', lay: 'caixas por camada', alt: 'camadas', desc: 'caixas que desceram', caixas: 'caixas que desceram', tipo: 'tipo', aj: 'ajuste da loja', tara: 'tara', porLoja: 'tara da loja', ns: 'loja fora' };

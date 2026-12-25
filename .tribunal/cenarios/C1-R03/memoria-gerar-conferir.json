@@ -62,6 +62,17 @@
   {
    "tecla": "Enter",
    "espera": {
+    "janela": {
+     "contem": "Conferir antes de gerar"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
     "aviso": {
      "contem": "MEMORIA_CALCULO_18122026.pdf"
     }
@@ -90,6 +101,17 @@
   {
    "tecla": "Enter",
    "espera": {
+    "janela": {
+     "contem": "Conferir antes de gerar"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
     "aviso": {
      "contem": "RESUMO_PARA_NOTA_18122026.pdf"
     }
@@ -112,6 +134,17 @@
      "nome": "Word"
     }
    }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Conferir antes de gerar"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
   },
   {
    "tecla": "Enter",
