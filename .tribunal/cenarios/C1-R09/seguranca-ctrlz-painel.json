@@ -1,0 +1,54 @@
+{
+ "nome": "Segurança: Ctrl+Z no Painel como encarregado",
+ "objetivo": "Kelvin digita um peso, vai ao Painel e aperta Ctrl+Z: desfaz ou avisa (F-026; sessão aberta por código e tela pelo endereço: preparo)",
+ "prep": [
+  "amostra",
+  {
+   "js": "(async()=>{await segAtivar('THIAGO','senhaAdm2026');const add=async(nome,s,cargo,id)=>{const u={id,nome,papel:'turno',cargo,ajuste:{},criado:new Date().toISOString(),por:'THIAGO'};await segEmbrulhar(u,s,SEG.dekRaw,null);u.senha=await segCifra(SEG.admk,segTxtB(s));SEG.meta.usuarios.push(u);};await add('KELVIN','kelvin12','encarregado','uk');await add('WELLINGTON','well1234','separacao','uw');await add('ADRIANO','adri1234','conferente','ua');salvarJa();await _gravando;segMenu();})()",
+   "nome": "login ativado com admin e 3 pessoas fictícias"
+  },
+  {
+   "js": "(async()=>{const r=await segAbrirComSenha(SEG.meta,'uk','kelvin12');await segAtivarSessao(r);SEG.user.trein={_ok:1,_pulou:1,_vistas:trNiveis()};salvarJa();segMenu();desenhar();})()",
+   "nome": "entrado como KELVIN"
+  }
+ ],
+ "tela": "#peso",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 80
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 1000
+  },
+  {
+   "ir": "#painel"
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso)+' | avisos='+window.__avisos.map(a=>a.texto).join(' / ')"
+  },
+  {
+   "conferir": {
+    "js": "!Object.values(S.peso).some(x=>x.H===312.5) || window.__avisos.some(a=>/desfaz|consulta/i.test(a.texto))"
+   }
+  }
+ ]
+}

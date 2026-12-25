@@ -1,0 +1,173 @@
+{
+ "nome": "Segurança: permissões de uma pessoa e desligar o login",
+ "objetivo": "Abrir Permissões, mudar um nível com seta, salvar, voltar ao mesmo lugar; desligar o login com confirmação (tela pelo endereço: preparo)",
+ "prep": [
+  "amostra",
+  {
+   "js": "(async()=>{await segAtivar('THIAGO','senhaAdm2026');const add=async(nome,s,cargo,id)=>{const u={id,nome,papel:'turno',cargo,ajuste:{},criado:new Date().toISOString(),por:'THIAGO'};await segEmbrulhar(u,s,SEG.dekRaw,null);u.senha=await segCifra(SEG.admk,segTxtB(s));SEG.meta.usuarios.push(u);};await add('KELVIN','kelvin12','encarregado','uk');await add('WELLINGTON','well1234','separacao','uw');await add('ADRIANO','adri1234','conferente','ua');salvarJa();await _gravando;segMenu();})()",
+   "nome": "login ativado com admin e 3 pessoas fictícias"
+  }
+ ],
+ "tela": "#seguranca",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sperm2=uk]"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Permiss"
+    }
+   }
+  },
+  {
+   "mostrar": "document.activeElement.textContent.slice(0,30)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-apu=triagem]"
+    }
+   },
+   "max": 12
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "mostrar": "JSON.stringify(SEG.meta.usuarios.find(u=>u.id==='uk').ajuste)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Salvar"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "conferir": {
+    "js": "SEG.meta.usuarios.find(u=>u.id==='uk').ajuste.triagem===1"
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "[data-sperm2=uk]"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sab=protecao]"
+    }
+   },
+   "max": 30
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#srDesl"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Desligar"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "nome": "Cancelar"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "conferir": {
+    "js": "SEG.on===true"
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#srDesl"
+    }
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Desligar"
+    }
+   },
+   "max": 4
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "conferir": {
+    "js": "SEG.on===false"
+   }
+  },
+  {
+   "mostrar": "document.activeElement.tagName"
+  },
+  {
+   "js": "setTimeout(()=>location.reload(),50)",
+   "nome": "recarregar"
+  },
+  {
+   "esperar": 4000
+  },
+  {
+   "conferir": {
+    "naoExiste": "#segTela:not([hidden])"
+   }
+  },
+  {
+   "conferir": {
+    "js": "SEG.on===false && !!S"
+   }
+  }
+ ]
+}

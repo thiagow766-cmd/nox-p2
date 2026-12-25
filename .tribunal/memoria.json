@@ -1,10 +1,10 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T02:15:12.016Z",
+ "atualizado": "2026-12-25T02:58:18.069Z",
  "app": {
   "nome": "NOX P2",
-  "versao": "v0.29.15",
+  "versao": "v0.29.16",
   "rodaEm": "Navegador (Chrome no PC do trabalho), PWA estático no GitHub Pages; dados no IndexedDB do navegador; nuvem no Firebase e cópia no Google Drive",
   "endereco": "https://thiagow766-cmd.github.io/nox-p2",
   "repo": "thiagow766-cmd/nox-p2 (público)"
@@ -528,6 +528,21 @@
     "F-253"
    ],
    "arquivo": "rodadas/C1-R08.md"
+  },
+  {
+   "id": "C1-R09",
+   "ciclo": 1,
+   "n": 9,
+   "tipo": "tribunal",
+   "foco": "Segurança e login + Histórico de dias + Backup + Novo dia",
+   "telas": [
+    "seguranca",
+    "historico",
+    "geral"
+   ],
+   "inicio": "2026-12-25T02:15:14.448Z",
+   "fim": null,
+   "appVersao": "v0.29.16"
   }
  ],
  "achados": [
@@ -1913,7 +1928,7 @@
    "origem": "testador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T09:54:26.562Z",
-   "atualizado": "2026-12-18T15:00:08.632Z",
+   "atualizado": "2026-12-25T02:47:02.701Z",
    "historico": [
     {
      "quando": "2026-12-18T09:54:26.562Z",
@@ -1928,6 +1943,18 @@
      "por": "juiz",
      "rodada": "C1-R01",
      "nota": "Ideia de teste aceita para a R09 (com login). core.js:176 sai sem aviso quando acNivel(telaAtual) < 2, e para quem não é administrador as telas de nível máximo 1 (acesso.js:12-34: Painel do dia, Pallets 3D, Folhas, Painel da expedição, Relatórios, Histórico, Colaboradores) dão no máximo 1 (acesso.js:61-72). Ainda não é falha: precisa do teste com login."
+    },
+    {
+     "quando": "2026-12-25T02:31:16.284Z",
+     "status": "aberto",
+     "por": "testador",
+     "nota": "R09: confirmado com login de encarregado: peso na Pesagem, ir ao Painel, Ctrl+Z não desfaz e não avisa. Cenário .tribunal/cenarios/C1-R09/seguranca-ctrlz-painel.json, rastro .tribunal/evidencias/20261225-023041-seguranca-ctrl-z-no-painel-como-encarregado/rastro.md"
+    },
+    {
+     "quando": "2026-12-25T02:47:02.701Z",
+     "status": "aberto",
+     "por": "juiz",
+     "nota": "Juiz R09: testado com login (seguranca-ctrlz-painel passo 9): Ctrl+Z no Painel como encarregado nao desfaz e nao avisa (core.js, ouvinte de Ctrl+Z: retorno sem aviso quando acNivel < 2). Peso mantido."
     }
    ],
    "detalhe": "Lido no código, não testado (o robô roda sem login): core.js, no keydown do Ctrl+Z, sai sem fazer nada quando acNivel(telaAtual) < 2. Para quem não é administrador, telas com nível máximo 1 em AC_FUN (acesso.js:12-34: Painel do dia, Pallets 3D, Folhas e PDFs, Painel da expedição, Relatórios, Histórico de dias, Colaboradores) dão sempre < 2. Quem classificou na Triagem e foi ao Painel não consegue desfazer de lá, e não aparece aviso. No cenário geral-desfazer.json (sem login) o Ctrl+Z no Painel funcionou (passo 14).",
@@ -3021,7 +3048,7 @@
    "origem": "auditor",
    "rodada": "C1-R01",
    "criado": "2026-12-18T20:59:23.745Z",
-   "atualizado": "2026-12-19T02:33:16.060Z",
+   "atualizado": "2026-12-25T02:47:02.634Z",
    "historico": [
     {
      "quando": "2026-12-18T20:59:23.745Z",
@@ -3035,6 +3062,18 @@
      "status": "aberto",
      "por": "juiz",
      "rodada": "C1-R02",
+     "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2026-12-25T02:31:16.222Z",
+     "status": "aberto",
+     "por": "testador",
+     "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2026-12-25T02:47:02.634Z",
+     "status": "aberto",
+     "por": "juiz",
      "nota": "(nota no relatório privado)"
     }
    ]
@@ -11195,11 +11234,11 @@
    "tela": "cadastros",
    "titulo": "Cadastros: depois de Apagar uma tara o cursor cai no campo Fornecedor da linha de baixo e o Ctrl+Z não desfaz",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C1-R08",
    "criado": "2026-12-25T01:16:43.657Z",
-   "atualizado": "2026-12-25T01:32:41.488Z",
+   "atualizado": "2026-12-25T02:47:02.830Z",
    "historico": [
     {
      "quando": "2026-12-25T01:16:43.657Z",
@@ -11222,6 +11261,14 @@
      "por": "claude",
      "rodada": "C1-R08",
      "nota": "v0.29.16; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T02:47:02.830Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R09",
+     "nota": "cadastros-apagar-desfazer e -fora-campo passam; regressao cadastros 0 piorou"
     }
    ],
    "detalhe": "Apagar não pede confirmação; o cursor vai para um campo de texto, onde o Ctrl+Z é o do campo: nada volta e não há aviso. O que se digitar ali renomeia o fornecedor seguinte (virou XFriboi, cadastros-apagar-desfazer-fora-campo passo 10). Contorno: Shift+Tab 2 vezes e Ctrl+Z.",
@@ -11236,11 +11283,11 @@
    "tela": "cadastros",
    "titulo": "Cadastros: a janela Adicionar tara abre com o cursor em Salvar, não no código — o que se digita se perde e são 6 Shift+Tab para começar",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C1-R08",
    "criado": "2026-12-25T01:16:43.728Z",
-   "atualizado": "2026-12-25T01:32:41.551Z",
+   "atualizado": "2026-12-25T02:47:02.892Z",
    "historico": [
     {
      "quando": "2026-12-25T01:16:43.728Z",
@@ -11263,6 +11310,14 @@
      "por": "claude",
      "rodada": "C1-R08",
      "nota": "v0.29.16; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T02:47:02.892Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R09",
+     "nota": "cadastros-adicionar-enter passa (abre no codigo); regressao cadastros 0 piorou"
     }
    ],
    "detalhe": "Digitar o código logo ao abrir não entra em campo nenhum. Enter no último campo não salva.",
@@ -11690,11 +11745,11 @@
    "tela": "cadastros",
    "titulo": "Cadastros: depois do conserto do F-238, Enter repetido ou seguro no Apagar apaga uma tara atrás da outra, de produtos diferentes (30 Enter = 30 linhas)",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "diabo",
    "rodada": "C1-R08",
    "criado": "2026-12-25T01:35:17.652Z",
-   "atualizado": "2026-12-25T01:36:51.335Z",
+   "atualizado": "2026-12-25T02:47:02.765Z",
    "historico": [
     {
      "quando": "2026-12-25T01:35:17.652Z",
@@ -11715,6 +11770,14 @@
      "por": "claude",
      "rodada": "C1-R08",
      "nota": "v0.29.16: cursor na linha; cenários diabo passam; Juiz verifica na R10"
+    },
+    {
+     "quando": "2026-12-25T02:47:02.765Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R09",
+     "nota": "v0.29.16: diabo-apagar-enter-repetido (30 Enter = 1 linha), diabo-apagar-devagar-f5 e diabo-esquecer-enter-repetido passam; regressao cadastros 0 piorou"
     }
    ],
    "ref": [
@@ -11754,6 +11817,526 @@
    "obtido": "Lote 29433 fora das médias, sem aviso.",
    "evidencia": "cenário .tribunal/cenarios/C1-R08/diabo-medias-pesa-depois-novodia.json passo 9-15; triagem.js:275 (L=[] se S.mediasEm); core.js:513",
    "sugestao": ""
+  },
+  {
+   "id": "F-254",
+   "tipo": "falha",
+   "tela": "historico",
+   "titulo": "Backup: Ctrl+Z depois de restaurar uma cópia volta o turno mas não o Histórico de dias — o dia fechado some do resumo e deixa de ser protegido",
+   "severidade": "critica",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R09",
+   "criado": "2026-12-25T02:20:28.329Z",
+   "atualizado": "2026-12-25T02:47:01.737Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:20:28.329Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T02:47:01.737Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R09",
+     "nota": "reproduzido na v0.29.16 (backup-restaurar-ctrlz passos 17-28: [157,0] e depois [0,0]). Causa: core.js:159 (hist/hm/trein fora do desfazer) + backup.js:167 e cadastros.js:105 trocam M sem undoZerar(); cadastros.js:98 (Zerar) tem o mesmo, visto so no codigo. Recupera-se restaurando a copia 'Antes de: restaurar'. Conserto: apos restaurar, salvarJa(); undoZerar() como no novoDia (core.js:513). Pergunta a parte para o dono: restaurar 'Antes de: Novo dia' sem login reabre o dia fechado sem senha (e o desfazer de um Novo dia por engano, previsto); nao e falha deste achado."
+    }
+   ],
+   "detalhe": "Novo dia, Cadastros > Backup, restaurar \"Antes de: Novo dia\" (M.hist volta a 0, certo), Ctrl+Z: o turno volta a vazio (estado pós Novo dia), mas M.hist fica em 0 porque hist/hm/trein ficam fora do desfazer (core.js:159). memHist de 18/12 continua. Como diaFechado olha M.hist (turnos.js:58), o dia perde a proteção D-011. O turno segue em Turnos guardados. Vale para qualquer restauração (cópia, arquivo) e Zerar cadastros, por leitura do código; só a cópia foi testada. Parente de F-241 (médias), mas aqui é a restauração.",
+   "esperado": "Ctrl+Z desfaz a restauração inteira, ou restaurar zera a pilha do desfazer (como o Novo dia)",
+   "obtido": "Aviso \"Desfeito\"; S.recs=0, M.hist=0; Histórico: nenhum dia guardado",
+   "evidencia": "cenário .tribunal/cenarios/C1-R09/backup-restaurar-ctrlz.json passo 22 e 28 (rastro: .tribunal/evidencias/20261225-021827-backup-restaurar-ctrlz/rastro.md)",
+   "sugestao": "undoZerar() ao restaurar, ou incluir hist/hm na foto do desfazer nesses casos"
+  },
+  {
+   "id": "F-255",
+   "tipo": "teclado",
+   "tela": "historico",
+   "titulo": "Histórico: trocar o mês pelas setas joga o cursor para a página — são cerca de 31 Tab para voltar à lista de meses",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C1-R09",
+   "criado": "2026-12-25T02:20:28.388Z",
+   "atualizado": "2026-12-25T02:58:17.746Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:20:28.388Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T02:47:01.804Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R09",
+     "nota": "reproduzido (historico-mes passo 7). turnos.js:102 redesenha o select; turnos.js:108 nao devolve o foco."
+    },
+    {
+     "quando": "2026-12-25T02:58:17.746Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R09",
+     "nota": "v0.29.17; aguarda Juiz"
+    }
+   ],
+   "detalhe": "desenharTurnosGuardados redesenha a caixa inteira, inclusive o select (turnos.js).",
+   "esperado": "foco continua no #hsMes",
+   "obtido": "foco em página; o mês trocou",
+   "evidencia": "cenário .tribunal/cenarios/C1-R09/historico-mes.json passo 3 a 7 (rastro: .tribunal/evidencias/20261225-021706-historico-mes/rastro.md)"
+  },
+  {
+   "id": "F-256",
+   "tipo": "teclado",
+   "tela": "historico",
+   "titulo": "Histórico: Descartar turno — Enter no campo \"digite DESCARTAR\" não faz nada e nem avisa; é preciso Tab até o botão",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C1-R09",
+   "criado": "2026-12-25T02:20:28.447Z",
+   "atualizado": "2026-12-25T02:58:17.813Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:20:28.447Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T02:47:01.863Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R09",
+     "nota": "reproduzido (historico-ver-descartar passo 14: janela aberta, mensagem vazia). turnos.js:84 foca o campo sem tratar Enter (turnos.js:70 trata)."
+    },
+    {
+     "quando": "2026-12-25T02:58:17.813Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R09",
+     "nota": "v0.29.17; aguarda Juiz"
+    }
+   ],
+   "detalhe": "O campo #adS não trata Enter (turnos.js, autorizarDescarte); o campo da senha do dia fechado trata. Testado sem login, com \"descartra\"+Enter: janela igual, mensagem vazia. O caminho Tab, Enter funciona.",
+   "esperado": "Enter confirma ou mostra \"Digite DESCARTAR\"",
+   "obtido": "nada acontece",
+   "evidencia": "cenário .tribunal/cenarios/C1-R09/historico-ver-descartar.json passo 11 a 14 (rastro: .tribunal/evidencias/20261225-021711-historico-ver-descartar/rastro.md)"
+  },
+  {
+   "id": "F-257",
+   "tipo": "teclado",
+   "tela": "historico",
+   "titulo": "Histórico: depois de Descartar (ou Abrir) um turno o cursor cai no começo da página",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C1-R09",
+   "criado": "2026-12-25T02:20:28.506Z",
+   "atualizado": "2026-12-25T02:58:17.875Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:20:28.506Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T02:47:01.922Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R09",
+     "nota": "reproduzido (ver-descartar passo 29; historico-abrir-antigo passo 11: PAGINA). turnos.js:117 e turnos.js:114."
+    },
+    {
+     "quando": "2026-12-25T02:58:17.875Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R09",
+     "nota": "v0.29.17; aguarda Juiz"
+    }
+   ],
+   "detalhe": "Descartar: a tabela é redesenhada depois de fechar a janela. Abrir: vai para a Triagem e o foco fica na página (historico-abrir-antigo passo 11).",
+   "esperado": "foco na linha vizinha ou na tela",
+   "obtido": "document.body",
+   "evidencia": "cenário .tribunal/cenarios/C1-R09/historico-ver-descartar.json passo 25 a 29 (rastro: .tribunal/evidencias/20261225-021711-historico-ver-descartar/rastro.md)"
+  },
+  {
+   "id": "F-258",
+   "tipo": "falha",
+   "tela": "cadastros",
+   "titulo": "Backup: arquivo com cabeçalho certo e sem dados é aceito e zera turno e cadastros, com erro de JavaScript; depois do F5 ficam os cadastros iniciais",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R09",
+   "criado": "2026-12-25T02:20:28.568Z",
+   "atualizado": "2026-12-25T02:47:01.983Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:20:28.568Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T02:20:31.527Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "Correção de alcance: o trecho 'depois do F5 ficam os cadastros iniciais' vem da leitura de core.js:75 (M sem banco vira cadNovo()), não de conferência no cenário. O cenário prova: S={}, M={} e erro de JavaScript; depois do F5 o turno continua perdido."
+    },
+    {
+     "quando": "2026-12-25T02:47:01.983Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R09",
+     "nota": "reproduzido (backup-incompleto passos 16-21: S e M vazios, erro JS, apos F5 o turno continua perdido). cadastros.js:104 aceita {} como dia e cad. Ha janela de confirmacao e copia antes."
+    }
+   ],
+   "detalhe": "Arquivo feito à mão {app:\"NOX P2\", dia:{}, cad:{}} (não é um estrago comum: arquivo cortado é recusado). Há janela de confirmação e cópia \"Antes de: restaurar\". Gravidade média por isso.",
+   "esperado": "recusar backup sem recs/banco",
+   "obtido": "S e M vazios; \"Cannot read properties of undefined (reading 'filter')\"",
+   "evidencia": "cenário .tribunal/cenarios/C1-R09/backup-incompleto.json passo 14 a 21 (rastro: .tribunal/evidencias/20261225-022003-backup-incompleto/rastro.md)",
+   "sugestao": "exigir Array dia.recs e objeto cad.banco"
+  },
+  {
+   "id": "F-259",
+   "tipo": "falha",
+   "tela": "cadastros",
+   "titulo": "Backup: arquivo cortado mostra o erro técnico em inglês (Expected ':' after property name in JSON...)",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R09",
+   "criado": "2026-12-25T02:20:28.629Z",
+   "atualizado": "2026-12-25T02:47:02.045Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:20:28.629Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T02:47:02.045Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R09",
+     "nota": "reproduzido (backup-estragado passo 9). cadastros.js:106 mostra err.message."
+    }
+   ],
+   "detalhe": "Nada é alterado; só o texto.",
+   "esperado": "\"arquivo estragado ou incompleto; escolha outro\"",
+   "obtido": "mensagem do navegador em inglês",
+   "evidencia": "cenário .tribunal/cenarios/C1-R09/backup-estragado.json passo 11 (rastro: .tribunal/evidencias/20261225-021736-backup-estragado/rastro.md)"
+  },
+  {
+   "id": "F-260",
+   "tipo": "teclado",
+   "tela": "seguranca",
+   "titulo": "Tela travada com o treinamento aberto: Enter não destrava (vai para o treinamento escondido) e a pessoa fica presa na senha",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C1-R09",
+   "criado": "2026-12-25T02:31:15.712Z",
+   "atualizado": "2026-12-25T02:58:17.938Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:31:15.712Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T02:47:02.109Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R09",
+     "mudou": {
+      "severidade": [
+       "alta",
+       "media"
+      ]
+     },
+     "nota": "reproduzido (trava-durante-treino passos 9-12). treino.js:259-265 nao olha body.segon; seguranca.js:154 nao fecha o treino. Gravidade de alta para media: ha saida so de teclado nao anunciada (Esc fecha o treino e marca como pulado, depois Tab, Tab, Enter destrava). Rascunho do Juiz no scratchpad juiz/esc-fw.json."
+    },
+    {
+     "quando": "2026-12-25T02:58:17.938Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R09",
+     "nota": "v0.29.17; aguarda Juiz"
+    }
+   ],
+   "detalhe": "Encarregado no treinamento de uma tela, o PC fica parado e trava. Ao digitar a senha certa e apertar Enter, quem avança é o passo do treinamento, atrás da trava; o foco sai do campo da senha e vai para o botão Próximo. Pelo código (treino.js, keydown em captura) o Tab também fica bloqueado enquanto o treino está aberto.",
+   "esperado": "Na tela travada o teclado só vale para a tela de entrar: Enter destrava.",
+   "obtido": "SEG.travado continua true depois de Enter; passo do treino foi de 0 para 1.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R09/seguranca-trava-durante-treino.json passos 9 a 12 (rastro: .tribunal/evidencias/20261225-022750-seguranca-tela-trava-com-o-treinamento-aberto/rastro.md); treino.js keydown do treinamento; 16 min simulados por código",
+   "sugestao": "Ao travar, fechar o treinamento (trFechar) ou o keydown dele ignorar quando body.segon."
+  },
+  {
+   "id": "F-261",
+   "tipo": "falha",
+   "tela": "seguranca",
+   "titulo": "Quem só consulta destrava a tela e recebe aviso vermelho de alteração, e o Registro de acesso anota que a pessoa tentou mudar a tela sem ela ter feito nada",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R09",
+   "criado": "2026-12-25T02:31:15.778Z",
+   "atualizado": "2026-12-25T02:47:02.174Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:31:15.778Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T02:47:02.174Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R09",
+     "nota": "reproduzido (destravar-so-ver passo 10). Causa confirmada por controle: seguranca.js:154 -> drive.js:122 -> drive.js:148 -> drive.js:15 cria M.drive depois da foto; acesso.js:150 compara M inteiro. Com M.drive ja criado antes, nao ha aviso. So acontece enquanto os dados nao tem M.drive guardado (PC novo, cadastros zerados/restaurados)."
+    }
+   ],
+   "detalhe": "Encarregado (Painel do dia, só consulta) trava e destrava sem mexer em nada. Aparece \"Esta tela é somente consulta: nada foi alterado.\" e o registro grava \"tentou mudar a tela Painel do dia (só ver) — desfeito\". A diferença detectada é M.drive, criado pelo próprio app ao entrar.",
+   "esperado": "Sem ação da pessoa, nenhum aviso e nenhuma linha no registro.",
+   "obtido": "Aviso e registro falsos.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R09/seguranca-destravar-so-ver.json passos 7 a 10 (rastro: .tribunal/evidencias/20261225-023030-seguranca-destravar-numa-tela-de-so-ver/rastro.md); acesso.js acFotoConferir",
+   "sugestao": "Criar M.drive no carregamento, antes da foto, ou tirar M.drive da comparação."
+  },
+  {
+   "id": "F-262",
+   "tipo": "falha",
+   "tela": "seguranca",
+   "titulo": "Segurança: um Enter em \"Gerar novo código de recuperação\" invalida o código impresso sem confirmar, e Esc fecha o novo sem a pessoa anotar",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R09",
+   "criado": "2026-12-25T02:31:15.843Z",
+   "atualizado": "2026-12-25T02:47:02.235Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:31:15.843Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T02:47:02.235Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R09",
+     "nota": "reproduzido (codigo-novo passos 5-11). seguranca.js:245 troca sem confirmar; ui.js:213 Esc fecha a janela do codigo (ui.js:212 clique fora tambem, pelo codigo)."
+    }
+   ],
+   "detalhe": "O botão troca o código na hora. A janela do código novo fecha com Esc e ele não aparece de novo. Se o administrador esquecer a senha, o papel guardado já não serve. Esc também fecha a janela do código na ativação (mesma janela).",
+   "esperado": "Confirmar antes de trocar o código (cursor em Cancelar, como as outras janelas que apagam) e a janela do código só fechar pelo botão \"Já guardei\".",
+   "obtido": "SEG.meta.rec muda com um Enter; Esc fecha.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R09/seguranca-codigo-novo.json passos 8 a 11 (rastro: .tribunal/evidencias/20261225-022545-seguranca-novo-codigo-de-recuperacao-por-enter-esc/rastro.md); seguranca.js srNovo e segMostrarCodigo",
+   "sugestao": "Janela de confirmação com classe dng e bloquear Esc na janela do código."
+  },
+  {
+   "id": "F-263",
+   "tipo": "teclado",
+   "tela": "seguranca",
+   "titulo": "Entrar, destravar, \"Esqueci a senha\" e \"Já guardei\" deixam o cursor no começo da página: quem estava pesando perde o lugar (37 Tab para voltar)",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C1-R09",
+   "criado": "2026-12-25T02:31:15.908Z",
+   "atualizado": "2026-12-25T02:58:18.001Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:31:15.908Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T02:47:02.305Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R09",
+     "nota": "reproduzido (trava-automatica passo 12; esqueci passo 8; travar-entrar passo 16). seguranca.js:154 nao guarda o lugar (fecharJanela + segTela); seguranca.js:136-140 segEsqueci nao foca #srC. No F5 seguido de Entrar, foco na pagina e o mesmo de abrir sem login: pesa menos."
+    },
+    {
+     "quando": "2026-12-25T02:58:18.001Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R09",
+     "nota": "v0.29.17; aguarda Juiz"
+    }
+   ],
+   "detalhe": "Depois da trava automática no meio da Pesagem o número digitado fica gravado, mas o foco vai para o começo da página (eram 37 Tab até o Peso bruto da linha 1). O mesmo depois de entrar (ativar, F5) e ao fechar o código de recuperação. \"Esqueci a senha\" abre sem foco no campo do código.",
+   "esperado": "Destravar devolve o cursor ao campo onde estava; Esqueci a senha abre com o cursor no código.",
+   "obtido": "Foco em (nenhum campo: página).",
+   "evidencia": "cenário .tribunal/cenarios/C1-R09/seguranca-trava-automatica.json passos 7 a 12 (rastro: .tribunal/evidencias/20261225-022059-seguranca-trava-por-inatividade-no-meio-da-digitac/rastro.md); .tribunal/cenarios/C1-R09/seguranca-esqueci.json passos 5 a 8 (rastro: .tribunal/evidencias/20261225-022430-seguranca-esqueci-a-senha-pelo-teclado/rastro.md)",
+   "sugestao": "segTravar guardar chaveFoco(document.activeElement) e devolver depois; segEsqueci focar #srC."
+  },
+  {
+   "id": "F-264",
+   "tipo": "teclado",
+   "tela": "seguranca",
+   "titulo": "Segurança, janela \"Trocar a senha\": Enter no campo \"Repita\" não faz nada, e a janela abre com o cursor no botão e não no campo da nova senha",
+   "severidade": "baixa",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C1-R09",
+   "criado": "2026-12-25T02:31:15.971Z",
+   "atualizado": "2026-12-25T02:58:18.068Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:31:15.971Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T02:47:02.371Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R09",
+     "nota": "reproduzido (pessoas-botoes passos 10 e 16-19). seguranca.js:249-254; a janela() foca um botao e nao ha Enter nos campos."
+    },
+    {
+     "quando": "2026-12-25T02:58:18.068Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R09",
+     "nota": "v0.29.17; aguarda Juiz"
+    }
+   ],
+   "detalhe": "Precisa de 2 Tab para chegar ao campo Nova senha e de Tab + Enter para confirmar. Enter no campo não troca nem avisa.",
+   "esperado": "Janela abre no 1º campo; Enter no 2º confirma, como na tela de entrar.",
+   "obtido": "Janela continua aberta, sem aviso.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R09/seguranca-pessoas-botoes.json passos 9 a 22 (rastro: .tribunal/evidencias/20261225-022332-seguranca-ver-senha-trocar-senha-tirar-e-cargo/rastro.md)",
+   "sugestao": "Passar o foco para #stS e tratar Enter nos campos."
+  },
+  {
+   "id": "F-265",
+   "tipo": "melhoria",
+   "tela": "geral",
+   "titulo": "PC dividido: não há atalho para travar a tela; pelo teclado são 23 a 32 Tab até o botão \"Travar\" e a busca Ctrl+K não o acha",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R09",
+   "criado": "2026-12-25T02:31:16.037Z",
+   "atualizado": "2026-12-25T02:47:02.433Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:31:16.037Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T02:47:02.433Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R09",
+     "mudou": {
+      "tipo": [
+       "teclado",
+       "melhoria"
+      ]
+     },
+     "nota": "confirmado: Ctrl+K 'travar' = Nada encontrado; 23 Tab (encarregado) e 29 Shift+Tab (administrador) do comeco da pagina. Nao e falha de teclado (chega-se ao botao): acrescimo. busca.js:9-13."
+    }
+   ],
+   "detalhe": "Quem sai do PC precisa travar. O caminho medido do começo da página até Travar foi de 31 e 32 Tab (administrador) e 23 (encarregado). A busca rápida só lista telas, produtos, lojas e pessoas (busca.js).",
+   "esperado": "Travar em poucas teclas (atalho ou opção na busca).",
+   "obtido": "23 a 32 Tab.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R09/seguranca-travar-entrar.json passos 1 e 18 (rastro: .tribunal/evidencias/20261225-022129-seguranca-travar-errar-a-senha-e-entrar-como-outra/rastro.md); .tribunal/cenarios/C1-R09/seguranca-destravar-so-ver.json passo 2; busca.js qkResultados",
+   "sugestao": "\"Travar\" como resultado da busca e um atalho de teclado."
+  },
+  {
+   "id": "S-003",
+   "tipo": "seguranca",
+   "tela": "seguranca",
+   "titulo": "Achado de segurança (detalhes no relatório privado)",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R09",
+   "criado": "2026-12-25T02:31:16.097Z",
+   "atualizado": "2026-12-25T02:47:02.504Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:31:16.097Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T02:47:02.504Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R09",
+     "nota": "(nota no relatório privado)"
+    }
+   ]
+  },
+  {
+   "id": "S-004",
+   "tipo": "seguranca",
+   "tela": "seguranca",
+   "titulo": "Achado de segurança (detalhes no relatório privado)",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R09",
+   "criado": "2026-12-25T02:31:16.158Z",
+   "atualizado": "2026-12-25T02:47:02.574Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:31:16.158Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T02:47:02.574Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R09",
+     "mudou": {
+      "severidade": [
+       "baixa",
+       "media"
+      ]
+     },
+     "nota": "(nota no relatório privado)"
+    }
+   ]
   }
  ],
  "decisoes": [
@@ -23572,6 +24155,643 @@
     "obs": "correção feita por js no meio; conferir aviso, não troca do texto"
    },
    "atualizado": "2026-12-25T01:29:07.230Z"
+  },
+  {
+   "id": "T-342",
+   "nome": "Backup: baixar com turnos guardados",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C1-R09/backup-baixar-meses.json",
+   "criado": "2026-12-25T02:47:02.958Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:02.958Z",
+     "rodada": "C1-R09",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "arquivo nao conferido no cenario; o Juiz abriu o download: 157 linhas e 2 turnos"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "arquivo nao conferido no cenario; o Juiz abriu o download: 157 linhas e 2 turnos"
+   },
+   "atualizado": "2026-12-25T02:47:02.958Z"
+  },
+  {
+   "id": "T-343",
+   "nome": "Backup: fazer copia agora",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C1-R09/backup-copia-agora.json",
+   "criado": "2026-12-25T02:47:03.031Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:03.031Z",
+     "rodada": "C1-R09",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "conferencia 11 (lista com algum item) nao prova que a copia e nova; o foco esta provado"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "conferencia 11 (lista com algum item) nao prova que a copia e nova; o foco esta provado"
+   },
+   "atualizado": "2026-12-25T02:47:03.031Z"
+  },
+  {
+   "id": "T-344",
+   "nome": "Backup: desfazer um Novo dia pela copia Antes de",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C1-R09/backup-desfazer-novodia.json",
+   "criado": "2026-12-25T02:47:03.095Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:03.095Z",
+     "rodada": "C1-R09",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "estado, F5 e foco conferidos"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "estado, F5 e foco conferidos"
+   },
+   "atualizado": "2026-12-25T02:47:03.095Z"
+  },
+  {
+   "id": "T-345",
+   "nome": "Backup: arquivo cortado ou de outro app nao muda nada",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C1-R09/backup-estragado.json",
+   "criado": "2026-12-25T02:47:03.161Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:03.161Z",
+     "rodada": "C1-R09",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "janela fechada e turno intacto nos dois arquivos"
+    }
+   ],
+   "achados": [
+    "F-259"
+   ],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "janela fechada e turno intacto nos dois arquivos"
+   },
+   "atualizado": "2026-12-25T02:47:03.161Z"
+  },
+  {
+   "id": "T-346",
+   "nome": "Backup: arquivo sem dados nao pode ser restaurado",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C1-R09/backup-incompleto.json",
+   "criado": "2026-12-25T02:47:03.227Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:03.227Z",
+     "rodada": "C1-R09",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "S e M vazios, erro JS"
+    }
+   ],
+   "achados": [
+    "F-258"
+   ],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "S e M vazios, erro JS"
+   },
+   "atualizado": "2026-12-25T02:47:03.227Z"
+  },
+  {
+   "id": "T-347",
+   "nome": "Backup: Ctrl+Z depois de restaurar a copia",
+   "tela": "historico",
+   "cenario": ".tribunal/cenarios/C1-R09/backup-restaurar-ctrlz.json",
+   "criado": "2026-12-25T02:47:03.292Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:03.292Z",
+     "rodada": "C1-R09",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "M.hist nao volta"
+    }
+   ],
+   "achados": [
+    "F-254"
+   ],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "M.hist nao volta"
+   },
+   "atualizado": "2026-12-25T02:47:03.292Z"
+  },
+  {
+   "id": "T-348",
+   "nome": "Historico: abrir turno antigo, Ctrl+Z, F5",
+   "tela": "historico",
+   "cenario": ".tribunal/cenarios/C1-R09/historico-abrir-antigo.json",
+   "criado": "2026-12-25T02:47:03.365Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:03.365Z",
+     "rodada": "C1-R09",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "turno, responsavel e turno guardado conferidos"
+    }
+   ],
+   "achados": [
+    "F-257"
+   ],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "turno, responsavel e turno guardado conferidos"
+   },
+   "atualizado": "2026-12-25T02:47:03.365Z"
+  },
+  {
+   "id": "T-349",
+   "nome": "Historico: trocar o mes pelas setas",
+   "tela": "historico",
+   "cenario": ".tribunal/cenarios/C1-R09/historico-mes.json",
+   "criado": "2026-12-25T02:47:03.440Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:03.440Z",
+     "rodada": "C1-R09",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "foco vai para a pagina"
+    }
+   ],
+   "achados": [
+    "F-255"
+   ],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "foco vai para a pagina"
+   },
+   "atualizado": "2026-12-25T02:47:03.440Z"
+  },
+  {
+   "id": "T-350",
+   "nome": "Historico: ver produtos e Descartar",
+   "tela": "historico",
+   "cenario": ".tribunal/cenarios/C1-R09/historico-ver-descartar.json",
+   "criado": "2026-12-25T02:47:03.502Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:03.502Z",
+     "rodada": "C1-R09",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "o Enter no campo (passo 12-14) so tem mostrar; o rastro mostra, falta conferencia"
+    }
+   ],
+   "achados": [
+    "F-256",
+    "F-257"
+   ],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "o Enter no campo (passo 12-14) so tem mostrar; o rastro mostra, falta conferencia"
+   },
+   "atualizado": "2026-12-25T02:47:03.502Z"
+  },
+  {
+   "id": "T-351",
+   "nome": "Novo dia completo so com teclado",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C1-R09/novodia-completo.json",
+   "criado": "2026-12-25T02:47:03.564Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:03.564Z",
+     "rodada": "C1-R09",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Cancelar, Esc, Enter duplo, estado, F5 e Historico conferidos"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Cancelar, Esc, Enter duplo, estado, F5 e Historico conferidos"
+   },
+   "atualizado": "2026-12-25T02:47:03.564Z"
+  },
+  {
+   "id": "T-352",
+   "nome": "Seguranca: abas e nivel de cargo pelo teclado",
+   "tela": "seguranca",
+   "cenario": ".tribunal/cenarios/C1-R09/seguranca-abas-cargos.json",
+   "criado": "2026-12-25T02:47:03.628Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:03.628Z",
+     "rodada": "C1-R09",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "nivel e foco conferidos"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "nivel e foco conferidos"
+   },
+   "atualizado": "2026-12-25T02:47:03.628Z"
+  },
+  {
+   "id": "T-353",
+   "nome": "Seguranca: ativar o login",
+   "tela": "seguranca",
+   "cenario": ".tribunal/cenarios/C1-R09/seguranca-ativar.json",
+   "criado": "2026-12-25T02:47:03.692Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:03.692Z",
+     "rodada": "C1-R09",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "o objetivo diz que ficou criptografado e nenhuma conferencia prova"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "o objetivo diz que ficou criptografado e nenhuma conferencia prova"
+   },
+   "atualizado": "2026-12-25T02:47:03.692Z"
+  },
+  {
+   "id": "T-354",
+   "nome": "Seguranca: novo codigo de recuperacao por Enter e Esc",
+   "tela": "seguranca",
+   "cenario": ".tribunal/cenarios/C1-R09/seguranca-codigo-novo.json",
+   "criado": "2026-12-25T02:47:03.759Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:03.759Z",
+     "rodada": "C1-R09",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "um Enter troca o codigo"
+    }
+   ],
+   "achados": [
+    "F-262"
+   ],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "um Enter troca o codigo"
+   },
+   "atualizado": "2026-12-25T02:47:03.759Z"
+  },
+  {
+   "id": "T-355",
+   "nome": "Seguranca: criar pessoa",
+   "tela": "seguranca",
+   "cenario": ".tribunal/cenarios/C1-R09/seguranca-criar-usuario.json",
+   "criado": "2026-12-25T02:47:03.832Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:03.832Z",
+     "rodada": "C1-R09",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "foco depois de fechar so no mostrar (passo 24: #snAdd)"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "foco depois de fechar so no mostrar (passo 24: #snAdd)"
+   },
+   "atualizado": "2026-12-25T02:47:03.832Z"
+  },
+  {
+   "id": "T-356",
+   "nome": "Seguranca: Ctrl+Z no Painel como encarregado",
+   "tela": "seguranca",
+   "cenario": ".tribunal/cenarios/C1-R09/seguranca-ctrlz-painel.json",
+   "criado": "2026-12-25T02:47:03.895Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:03.895Z",
+     "rodada": "C1-R09",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "nao desfaz e nao avisa"
+    }
+   ],
+   "achados": [
+    "F-026"
+   ],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "nao desfaz e nao avisa"
+   },
+   "atualizado": "2026-12-25T02:47:03.895Z"
+  },
+  {
+   "id": "T-357",
+   "nome": "Seguranca: destravar numa tela de so ver",
+   "tela": "seguranca",
+   "cenario": ".tribunal/cenarios/C1-R09/seguranca-destravar-so-ver.json",
+   "criado": "2026-12-25T02:47:03.971Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:03.971Z",
+     "rodada": "C1-R09",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "aviso falso reproduzido"
+    }
+   ],
+   "achados": [
+    "F-261"
+   ],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "aviso falso reproduzido"
+   },
+   "atualizado": "2026-12-25T02:47:03.971Z"
+  },
+  {
+   "id": "T-358",
+   "nome": "Seguranca: Esqueci a senha pelo teclado",
+   "tela": "seguranca",
+   "cenario": ".tribunal/cenarios/C1-R09/seguranca-esqueci.json",
+   "criado": "2026-12-25T02:47:04.036Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:04.036Z",
+     "rodada": "C1-R09",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "abre sem foco no codigo"
+    }
+   ],
+   "achados": [
+    "F-263"
+   ],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "abre sem foco no codigo"
+   },
+   "atualizado": "2026-12-25T02:47:04.036Z"
+  },
+  {
+   "id": "T-359",
+   "nome": "Seguranca: peso continua apos F5 e login",
+   "tela": "seguranca",
+   "cenario": ".tribunal/cenarios/C1-R09/seguranca-f5-pesagem.json",
+   "criado": "2026-12-25T02:47:04.105Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:04.105Z",
+     "rodada": "C1-R09",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "H=312,5 apos novo login"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "H=312,5 apos novo login"
+   },
+   "atualizado": "2026-12-25T02:47:04.105Z"
+  },
+  {
+   "id": "T-360",
+   "nome": "Seguranca: permissoes de uma pessoa e desligar o login",
+   "tela": "seguranca",
+   "cenario": ".tribunal/cenarios/C1-R09/seguranca-permissoes-desligar.json",
+   "criado": "2026-12-25T02:47:04.168Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:04.168Z",
+     "rodada": "C1-R09",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "ajuste, Cancelar, foco e F5 conferidos"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "ajuste, Cancelar, foco e F5 conferidos"
+   },
+   "atualizado": "2026-12-25T02:47:04.168Z"
+  },
+  {
+   "id": "T-361",
+   "nome": "Seguranca: botoes da tabela de pessoas",
+   "tela": "seguranca",
+   "cenario": ".tribunal/cenarios/C1-R09/seguranca-pessoas-botoes.json",
+   "criado": "2026-12-25T02:47:04.241Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:04.241Z",
+     "rodada": "C1-R09",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "conferencia 20 e sempre verdadeira; nao guarda o F-264"
+    }
+   ],
+   "achados": [
+    "F-264"
+   ],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "conferencia 20 e sempre verdadeira; nao guarda o F-264"
+   },
+   "atualizado": "2026-12-25T02:47:04.241Z"
+  },
+  {
+   "id": "T-362",
+   "nome": "Seguranca: trava automatica na Pesagem",
+   "tela": "seguranca",
+   "cenario": ".tribunal/cenarios/C1-R09/seguranca-trava-automatica.json",
+   "criado": "2026-12-25T02:47:04.313Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:04.313Z",
+     "rodada": "C1-R09",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "numero mantido; cursor nao volta"
+    }
+   ],
+   "achados": [
+    "F-263"
+   ],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "numero mantido; cursor nao volta"
+   },
+   "atualizado": "2026-12-25T02:47:04.313Z"
+  },
+  {
+   "id": "T-363",
+   "nome": "Seguranca: trava automatica com janela aberta",
+   "tela": "seguranca",
+   "cenario": ".tribunal/cenarios/C1-R09/seguranca-trava-com-janela.json",
+   "criado": "2026-12-25T02:47:04.380Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:04.380Z",
+     "rodada": "C1-R09",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "janela fechada apos destravar"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "janela fechada apos destravar"
+   },
+   "atualizado": "2026-12-25T02:47:04.380Z"
+  },
+  {
+   "id": "T-364",
+   "nome": "Seguranca: trava com o treinamento aberto",
+   "tela": "seguranca",
+   "cenario": ".tribunal/cenarios/C1-R09/seguranca-trava-durante-treino.json",
+   "criado": "2026-12-25T02:47:04.442Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:04.442Z",
+     "rodada": "C1-R09",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Enter nao destrava"
+    }
+   ],
+   "achados": [
+    "F-260"
+   ],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Enter nao destrava"
+   },
+   "atualizado": "2026-12-25T02:47:04.442Z"
+  },
+  {
+   "id": "T-365",
+   "nome": "Seguranca: travar, errar a senha e trocar de usuario",
+   "tela": "seguranca",
+   "cenario": ".tribunal/cenarios/C1-R09/seguranca-travar-entrar.json",
+   "criado": "2026-12-25T02:47:04.508Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:04.508Z",
+     "rodada": "C1-R09",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "usuario, mensagem e foco conferidos"
+    }
+   ],
+   "achados": [
+    "F-263",
+    "F-265"
+   ],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "usuario, mensagem e foco conferidos"
+   },
+   "atualizado": "2026-12-25T02:47:04.508Z"
+  },
+  {
+   "id": "T-366",
+   "nome": "Seguranca: encarregado troca a propria senha",
+   "tela": "seguranca",
+   "cenario": ".tribunal/cenarios/C1-R09/seguranca-trocar-minha-senha.json",
+   "criado": "2026-12-25T02:47:04.571Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T02:47:04.571Z",
+     "rodada": "C1-R09",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "senha nova entra apos recarregar"
+    },
+    {
+     "quando": "2026-12-25T02:47:14.516Z",
+     "rodada": "C1-R09",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "senha nova entra apos recarregar"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R09",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "senha nova entra apos recarregar"
+   },
+   "atualizado": "2026-12-25T02:47:14.516Z"
   }
  ],
  "teclado": {

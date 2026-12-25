@@ -1,0 +1,154 @@
+{
+ "nome": "novodia-completo",
+ "relogio": "2026-12-18T22:30:00",
+ "bibliotecas": false,
+ "objetivo": "Fechar o turno só com teclado, conferir o que limpa e o que sobrevive, F5 e Histórico",
+ "tela": "#triagem",
+ "prep": [
+  "amostra",
+  {
+   "js": "(()=>{linhasPeso().flatMap(g=>g.linhas).forEach(x=>{S.peso[x.k]={H:Math.round(n_(x.I)*27*10)/10}}); S.emp[itens()[0].cod]=true; S.resp='Kelvin'; M.contagem={}; M.contagem[S.turno]={lojas:{'1':{pal:3}}}; mudou(); desenhar();})()",
+   "nome": "turno com pesagem, conferência, responsável e contagem"
+  }
+ ],
+ "passos": [
+  {
+   "mostrar": "JSON.stringify({turno:S.turno,recs:S.recs.length,peso:Object.keys(S.peso).length,hist:M.hist.length})"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#novodia"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Começar um novo dia"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.textContent==='Cancelar'"
+   },
+   "foto": "janela"
+  },
+  {
+   "mostrar": "$('mbox').innerText.replace(/\\s+/g,' ').slice(0,700)"
+  },
+  {
+   "tecla": "Escape",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.id==='novodia' && S.recs.length>0"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden && S.recs.length>0"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#mbox [data-mb=\"0\"]"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "(document.activeElement===document.body?'PAGINA':document.activeElement.tagName+'#'+document.activeElement.id+' '+(document.activeElement.textContent||document.activeElement.value||'').trim().slice(0,30))"
+  },
+  {
+   "mostrar": "JSON.stringify({turno:S.turno,recs:S.recs.length,peso:S.peso,resp:S.resp,hist:M.hist.map(h=>[h.turno,h.pesadas]),memHist:Object.keys(M.memHist||{}),cp:(M.cp||[]).length,contagem:M.contagem})"
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length===0 && Object.keys(S.peso).length===0 && S.resp==='Kelvin' && M.hist.length===1 && !!M.memHist['2026-12-18']"
+   },
+   "foto": "depois"
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length===0 && M.hist.length===1"
+   }
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "historico"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#historico'"
+   }
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "foto": "historico"
+  },
+  {
+   "conferir": {
+    "js": "$('v-historico').innerText.includes('18/12/2026') && document.querySelectorAll('[data-tabre]').length===1"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#hsTurnos [data-tabre]"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "JSON.stringify([!$('modal').hidden,S.recs.length])+' '+(document.activeElement===document.body?'PAGINA':document.activeElement.tagName+'#'+document.activeElement.id+' '+(document.activeElement.textContent||document.activeElement.value||'').trim().slice(0,30))"
+  },
+  {
+   "foto": "abrir-fechado"
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length===0 && $('modal').hidden"
+   }
+  }
+ ]
+}

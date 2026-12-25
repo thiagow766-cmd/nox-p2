@@ -1,0 +1,67 @@
+{
+ "nome": "backup-copia-agora",
+ "relogio": "2026-12-18T22:30:00",
+ "bibliotecas": false,
+ "objetivo": "Fazer cópia agora pelo teclado e continuar no lugar",
+ "tela": "#painel",
+ "prep": [
+  "amostra"
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "banco de tara"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Backup e importação"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#bkAgora"
+    }
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "(document.activeElement===document.body?'PAGINA':document.activeElement.tagName+'#'+document.activeElement.id+' '+(document.activeElement.textContent||document.activeElement.value||'').trim().slice(0,30))"
+  },
+  {
+   "conferir": {
+    "js": "document.querySelectorAll('#bkLista [data-bkr]').length>0"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.id==='bkAgora'"
+   }
+  }
+ ]
+}

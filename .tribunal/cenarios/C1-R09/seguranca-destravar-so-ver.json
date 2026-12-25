@@ -1,0 +1,58 @@
+{
+ "nome": "Segurança: destravar numa tela de só ver",
+ "objetivo": "Kelvin (Painel do dia, só consulta) trava e destrava sem mexer em nada: não pode aparecer aviso de alteração (sessão aberta por código, treinamento já feito: preparo)",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "(async()=>{await segAtivar('THIAGO','senhaAdm2026');const add=async(nome,s,cargo,id)=>{const u={id,nome,papel:'turno',cargo,ajuste:{},criado:new Date().toISOString(),por:'THIAGO'};await segEmbrulhar(u,s,SEG.dekRaw,null);u.senha=await segCifra(SEG.admk,segTxtB(s));SEG.meta.usuarios.push(u);};await add('KELVIN','kelvin12','encarregado','uk');await add('WELLINGTON','well1234','separacao','uw');await add('ADRIANO','adri1234','conferente','ua');salvarJa();await _gravando;segMenu();})()",
+   "nome": "login ativado com admin e 3 pessoas fictícias"
+  },
+  {
+   "js": "(async()=>{const r=await segAbrirComSenha(SEG.meta,'uk','kelvin12');await segAtivarSessao(r);SEG.user.trein={_ok:1,_pulou:1,_vistas:trNiveis()};salvarJa();segMenu();desenhar();})()",
+   "nome": "entrado como KELVIN"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 1500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#segSair"
+    }
+   },
+   "max": 90
+  },
+  {
+   "js": "window.__a=JSON.stringify(S);window.__b=JSON.stringify(M)",
+   "nome": "foto dos dados"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "digitar": "kelvin12"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 3000
+  },
+  {
+   "mostrar": "(()=>{const d=(a,b)=>Object.keys(Object.assign({},a,b)).filter(k=>JSON.stringify(a[k])!==JSON.stringify(b[k]));return 'S: '+d(JSON.parse(window.__a),S)+' | M: '+d(JSON.parse(window.__b),M)+' | avisos: '+window.__avisos.map(a=>a.texto).join(' / ')+' | log: '+SEG.meta.log.slice(-4).map(l=>l.tipo).join(' / ')})()"
+  },
+  {
+   "conferir": {
+    "js": "!window.__avisos.some(a=>/somente consulta/.test(a.texto))"
+   },
+   "foto": "depois"
+  }
+ ]
+}

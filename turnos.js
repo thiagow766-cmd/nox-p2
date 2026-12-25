@@ -81,7 +81,8 @@ function autorizarDescarte(oque) {
         if (!comLogin) { if (v.trim().toUpperCase() === 'DESCARTAR') { fecharJanela(); ok(); } else $('adMsg').textContent = 'Digite DESCARTAR.'; return false; }
         $('adMsg').textContent = 'Conferindo…'; segAbrirComSenha(SEG.meta, adm.id, v).then(() => { fecharJanela(); ok(); }).catch(() => { $('adMsg').textContent = 'Senha errada.'; if (typeof segLog === 'function') segLog('descarte recusado (senha errada)'); });
         return false; }], ['Cancelar', '', () => falha(new Error('cancelado'))]]);
-    setTimeout(() => $('adS') && $('adS').focus(), 30);
+    // F-256 (25/12): Enter no campo aciona o Descartar (segurar o Enter que abriu a janela não conta)
+    setTimeout(() => { const i = $('adS'); if (!i) return; i.focus(); i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) { const b = $('mbox').querySelector('.mbtn [data-mb="0"]'); if (b) b.click(); } } }); }, 30);
   });
 }
 /** Escolher quais meses de turnos vão no backup (padrão: os 2 mais recentes). Resolve com a lista de turnos. */
@@ -105,14 +106,17 @@ async function desenharTurnosGuardados() {
       L.map(x => '<tr><td><b>' + esc(br(x.turno)) + '</b></td><td>' + esc(new Date(x.em).toLocaleString('pt-BR')) + '</td><td>' + esc(x.por || '') + '</td><td>' + esc(x.motivo || '') + '</td><td class="n">' + x.linhas + '</td><td class="n">' + x.produtos + '</td><td class="n">' + x.lojas + '</td><td><button class="ac" data-tabre="' + esc(x.id) + '">Abrir</button> <button class="ac" data-tdx="' + esc(x.id) + '">Descartar</button></td></tr>').join('') + '</tbody></table></div>'
       : '<div class="bd hint">Nenhum turno guardado ainda. O próximo "Novo dia" guarda o turno inteiro aqui.</div>') + '</div>';
 }
-document.addEventListener('change', e => { if (e.target && e.target.id === 'hsMes') { _tMesSel = e.target.value; desenharTurnosGuardados(); } });
+document.addEventListener('change', e => { if (e.target && e.target.id === 'hsMes') { const tinha = document.activeElement === e.target; _tMesSel = e.target.value;
+  desenharTurnosGuardados().then(() => { if (tinha && $('hsMes')) $('hsMes').focus(); }); } });   // F-255 (25/12): as setas no mês não tiram o cursor do seletor
 document.addEventListener('click', async e => {
   const a = e.target.closest && e.target.closest('#hsTurnos [data-tabre]'), d = e.target.closest && e.target.closest('#hsTurnos [data-tdx]'); if (!a && !d || !_tMesSel) return;
   const ym = _tMesSel, L = await turnosLerMes(ym), x = L.find(t => t.id === (a ? a.dataset.tabre : d.dataset.tdx)); if (!x) return;
   if (a) { if (!await autorizarDiaFechado(x.turno)) return;   // F-038 (D-011): reabrir um dia fechado pede o administrador
     janela('Abrir o turno de ' + br(x.turno) + '?', '<p>O turno de ' + br(x.turno) + ' volta para a tela (Triagem, Separação, Pesagem…).' + (turnoTemDados(S) ? ' O turno que está aberto agora (' + esc(br(S.turno)) + ') é guardado antes, aqui no Histórico.' : '') + '</p>',
-      [['Abrir', 'pri', async () => { await guardarTurno('antes de abrir o turno de ' + br(x.turno)); S = JSON.parse(JSON.stringify(x.S)); ['peso', 'emp', 'fs', 'dec'].forEach(k => { if (!S[k]) S[k] = {}; }); S.turnoFixo = true; if (diaFechado(x.turno)) S.diaLiberado = x.turno; if (M.mediasDias && M.mediasDias[x.turno]) S.mediasEm = M.mediasDias[x.turno]; mudou(); location.hash = '#triagem'; aviso('Turno de ' + br(x.turno) + ' aberto.'); }], ['Cancelar', '', null]], 1); return; }
+      [['Abrir', 'pri', async () => { await guardarTurno('antes de abrir o turno de ' + br(x.turno)); S = JSON.parse(JSON.stringify(x.S)); ['peso', 'emp', 'fs', 'dec'].forEach(k => { if (!S[k]) S[k] = {}; }); S.turnoFixo = true; if (diaFechado(x.turno)) S.diaLiberado = x.turno; if (M.mediasDias && M.mediasDias[x.turno]) S.mediasEm = M.mediasDias[x.turno]; mudou(); location.hash = '#triagem'; setTimeout(() => { const v = $('v-triagem'), a = document.activeElement; if (v && (!a || a === document.body || !a.getClientRects().length)) { v.tabIndex = -1; v.focus(); } }, 50); aviso('Turno de ' + br(x.turno) + ' aberto.'); }], ['Cancelar', '', null]], 1); return; }
   autorizarDescarte('o turno de ' + br(x.turno) + ' (guardado em ' + new Date(x.em).toLocaleString('pt-BR') + ')').then(async () => {
-    await turnosGravarMes(ym, L.filter(t => t !== x)); if (typeof segLog === 'function' && SEG.on) { segLog('descartou o turno guardado de ' + br(x.turno)); salvarJa(); }
-    desenharTurnosGuardados(); aviso('Turno de ' + br(x.turno) + ' descartado.'); }).catch(() => {});
+    const k = [...document.querySelectorAll('#hsTurnos [data-tdx]')].indexOf(d); await turnosGravarMes(ym, L.filter(t => t !== x)); if (typeof segLog === 'function' && SEG.on) { segLog('descartou o turno guardado de ' + br(x.turno)); salvarJa(); }
+    await desenharTurnosGuardados(); aviso('Turno de ' + br(x.turno) + ' descartado.');
+    // F-257 (25/12): o cursor para na linha seguinte (não no botão dela: Enter repetido não descarta outro)
+    const R = document.querySelectorAll('#hsTurnos [data-tdx]'), n = R.length ? R[Math.min(k, R.length - 1)].closest('tr') : $('v-historico'); if (n) { n.tabIndex = -1; n.focus(); } }).catch(() => {});
 });

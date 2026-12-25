@@ -1,0 +1,179 @@
+{
+ "nome": "Segurança: travar, errar a senha e entrar como outra pessoa",
+ "objetivo": "Travar pelo teclado, Enter com campo vazio, senha errada, senha certa, travar de novo, trocar de usuário e entrar como encarregado, passar pelas boas-vindas",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#segSair"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "visivel": "#segTela"
+   }
+  },
+  {
+   "esperar": 500,
+   "espera": {
+    "foco": {
+     "seletor": "#segS"
+    }
+   }
+  },
+  {
+   "foto": "travada"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "$('segMsg').textContent+' | '+document.activeElement.id"
+  },
+  {
+   "digitar": "senhaErrada"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2000
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#segMsg",
+     "contem": "errada"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#segS"
+    }
+   }
+  },
+  {
+   "digitar": "senhaAdm2026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500,
+   "espera": {
+    "naoExiste": "#segTela:not([hidden])"
+   }
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a.tagName+'#'+a.id+' '+(a.textContent||'').trim().slice(0,30)})()"
+  },
+  {
+   "anotar": "onde o foco ficou depois de destravar"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#segSair"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700,
+   "espera": {
+    "foco": {
+     "seletor": "#segS"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#segU"
+    }
+   }
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "mostrar": "$('segU').value+' | '+$('segOi').textContent"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#segS"
+    }
+   }
+  },
+  {
+   "digitar": "kelvin12"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 3500
+  },
+  {
+   "conferir": {
+    "js": "SEG.user.nome==='KELVIN'"
+   }
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "Bem-vindo"
+    }
+   },
+   "foto": "boas-vindas"
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a.tagName+'#'+a.id+' '+(a.textContent||'').trim().slice(0,30)})()"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Mais tarde"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a.tagName+'#'+a.id+' '+(a.textContent||'').trim().slice(0,30)})()"
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#nav a[data-v]')].filter(a=>!a.hidden).map(a=>a.dataset.v).join()"
+  }
+ ],
+ "prep": [
+  "amostra",
+  {
+   "js": "(async()=>{await segAtivar('THIAGO','senhaAdm2026');const add=async(nome,s,cargo,id)=>{const u={id,nome,papel:'turno',cargo,ajuste:{},criado:new Date().toISOString(),por:'THIAGO'};await segEmbrulhar(u,s,SEG.dekRaw,null);u.senha=await segCifra(SEG.admk,segTxtB(s));SEG.meta.usuarios.push(u);};await add('KELVIN','kelvin12','encarregado','uk');await add('WELLINGTON','well1234','separacao','uw');await add('ADRIANO','adri1234','conferente','ua');salvarJa();await _gravando;segMenu();})()",
+   "nome": "login ativado com admin e 3 pessoas fictícias"
+  }
+ ],
+ "tela": "#painel"
+}

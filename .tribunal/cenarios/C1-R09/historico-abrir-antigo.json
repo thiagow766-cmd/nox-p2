@@ -1,0 +1,155 @@
+{
+ "nome": "historico-abrir-antigo",
+ "relogio": "2026-12-18T22:30:00",
+ "bibliotecas": false,
+ "objetivo": "Abrir turno antigo não fechado pelo teclado; Ctrl+Z volta ao turno atual; reabrir; F5; o atual fica guardado",
+ "tela": "#historico",
+ "prep": [
+  "amostra",
+  {
+   "js": "(()=>{linhasPeso().flatMap(g=>g.linhas).forEach(x=>{S.peso[x.k]={H:Math.round(n_(x.I)*27*10)/10}}); S.emp[itens()[0].cod]=true; S.resp='Kelvin'; M.contagem={}; M.contagem[S.turno]={lojas:{'1':{pal:3}}}; mudou(); desenhar();})()",
+   "nome": "turno com pesagem, conferência, responsável e contagem"
+  },
+  {
+   "js": "(async()=>{const s=JSON.parse(JSON.stringify(S)); S.turno='2026-12-16'; S.resp='Turno antigo'; await guardarTurno('antes de restaurar backup'); S=s; mudou(); desenhar();})()",
+   "nome": "um turno de 16/12 guardado, sem Novo dia"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 800
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#hsTurnos [data-tabre]"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Abrir o turno"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.textContent==='Cancelar'"
+   }
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.hasAttribute('data-tabre') && S.turno==='2026-12-18'"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "JSON.stringify([location.hash,S.turno,S.resp,S.turnoFixo])+' '+(document.activeElement===document.body?'PAGINA':document.activeElement.tagName+'#'+document.activeElement.id+' '+(document.activeElement.textContent||document.activeElement.value||'').trim().slice(0,30))"
+  },
+  {
+   "conferir": {
+    "js": "S.turno==='2026-12-16' && S.resp==='Turno antigo' && location.hash==='#triagem'"
+   }
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "JSON.stringify([S.turno,S.resp,S.recs.length])"
+  },
+  {
+   "conferir": {
+    "js": "S.turno==='2026-12-18' && S.resp==='Kelvin'"
+   }
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "historico"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#historico'"
+   }
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#hsTurnos tbody tr:last-child [data-tabre]"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "conferir": {
+    "js": "S.turno==='2026-12-16' && S.resp==='Turno antigo'"
+   }
+  },
+  {
+   "mostrar": "S.turno"
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "historico"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#historico'"
+   }
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "conferir": {
+    "js": "$('v-historico').innerText.includes('18/12/2026')"
+   },
+   "foto": "atual-guardado"
+  }
+ ]
+}

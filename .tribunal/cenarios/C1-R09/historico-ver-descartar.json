@@ -1,0 +1,141 @@
+{
+ "nome": "historico-ver-descartar",
+ "relogio": "2026-12-18T22:30:00",
+ "bibliotecas": false,
+ "objetivo": "Ver produtos e Descartar pelo teclado, para onde o foco volta (dia fechado preparado por código)",
+ "tela": "#historico",
+ "prep": [
+  "amostra",
+  {
+   "js": "(()=>{linhasPeso().flatMap(g=>g.linhas).forEach(x=>{S.peso[x.k]={H:Math.round(n_(x.I)*27*10)/10}}); S.emp[itens()[0].cod]=true; S.resp='Kelvin'; M.contagem={}; M.contagem[S.turno]={lojas:{'1':{pal:3}}}; mudou(); desenhar();})()",
+   "nome": "turno com pesagem, conferência, responsável e contagem"
+  },
+  {
+   "js": "novoDia(null); desenhar()",
+   "nome": "Novo dia"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 800
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-historico [data-hv]"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "produtos"
+    }
+   }
+  },
+  {
+   "mostrar": "(document.activeElement===document.body?'PAGINA':document.activeElement.tagName+'#'+document.activeElement.id+' '+(document.activeElement.textContent||document.activeElement.value||'').trim().slice(0,30))"
+  },
+  {
+   "tecla": "Escape",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.hasAttribute('data-hv')"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-tdx]"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.id==='adS'"
+   }
+  },
+  {
+   "digitar": "descartra"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "JSON.stringify([!$('modal').hidden,($('adMsg')||{}).textContent])"
+  },
+  {
+   "foto": "erro-digitacao"
+  },
+  {
+   "mostrar": "(document.activeElement===document.body?'PAGINA':document.activeElement.tagName+'#'+document.activeElement.id+' '+(document.activeElement.textContent||document.activeElement.value||'').trim().slice(0,30))"
+  },
+  {
+   "tecla": "Escape",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "mostrar": "(document.activeElement===document.body?'PAGINA':document.activeElement.tagName+'#'+document.activeElement.id+' '+(document.activeElement.textContent||document.activeElement.value||'').trim().slice(0,30))"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.hasAttribute('data-tdx')"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "digitar": "descartar"
+  },
+  {
+   "mostrar": "(document.activeElement===document.body?'PAGINA':document.activeElement.tagName+'#'+document.activeElement.id+' '+(document.activeElement.textContent||document.activeElement.value||'').trim().slice(0,30))"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "(document.activeElement===document.body?'PAGINA':document.activeElement.tagName+'#'+document.activeElement.id+' '+(document.activeElement.textContent||document.activeElement.value||'').trim().slice(0,30))"
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden && !document.querySelector('[data-tdx]')"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement!==document.body"
+   },
+   "foto": "foco-depois-descartar"
+  }
+ ]
+}

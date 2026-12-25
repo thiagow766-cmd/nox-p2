@@ -138,6 +138,7 @@ function segEsqueci(el, ok) {
     '<form id="segRec"><label class="f">Código de recuperação<input class="in" id="srC" placeholder="XXXX-XXXX-XXXX" autocomplete="off" required></label><label class="f">Nova senha do administrador<input class="in" type="password" id="srS" autocomplete="new-password" minlength="8" required></label><label class="f">Repita a nova senha<input class="in" type="password" id="srS2" autocomplete="new-password" required></label>' +
     '<button class="bt pri" type="submit">Trocar a senha e entrar</button><p class="segmsg" id="srMsg"></p></form><button class="lk" type="button" id="srVolta">Voltar</button>';
   $('srVolta').onclick = () => segTela(SEG.user ? 'trava' : 'entrar').then(ok);
+  $('srC').focus();   // F-263
   $('segRec').onsubmit = async ev => {
     ev.preventDefault(); const m = $('srMsg');
     if ($('srS').value !== $('srS2').value) { m.textContent = 'As senhas não são iguais.'; return; }
@@ -151,7 +152,10 @@ function segEsqueci(el, ok) {
 }
 /** Chamado pelo carregar(): se há login, pede antes de abrir os dados. */
 async function segLoginInicial(meta) { SEG.meta = meta; SEG.on = true; await segTela('entrar'); }
-function segTravar() { if (!SEG.on || SEG.travado) return; if (typeof salvarJa === 'function' && S && M) salvarJa(); SEG.travado = true; if (typeof driveEsquecerAcesso === 'function') driveEsquecerAcesso();   /* travou: o acesso ao Google deste PC é desfeito */ if (typeof nuvemSair === 'function') nuvemSair(); segLog('travou'); fecharJanela && fecharJanela(); segTela('trava').then(() => { if (!segPode(telaAtual)) location.hash = '#painel'; else desenhar(); }); }
+function segTravar() { if (!SEG.on || SEG.travado) return; if (typeof salvarJa === 'function' && S && M) salvarJa(); SEG.travado = true; if (typeof driveEsquecerAcesso === 'function') driveEsquecerAcesso();   /* travou: o acesso ao Google deste PC é desfeito */ if (typeof nuvemSair === 'function') nuvemSair(); segLog('travou'); fecharJanela && fecharJanela(); if (typeof TR !== 'undefined' && TR.on) trFechar(true);   // F-260: o treinamento não fica por baixo da trava
+  // F-263 (25/12): ao destravar, a mesma pessoa volta ao campo em que estava
+  const a = document.activeElement, volta = a && a.closest && a.closest('main') ? { el: a, chaves: chavesAdiante(a, false) } : null, quem = SEG.user && SEG.user.id;
+  segTela('trava').then(() => { if (!segPode(telaAtual)) { location.hash = '#painel'; return; } desenhar(); if (volta && SEG.user && SEG.user.id === quem) setTimeout(() => devolverCursor(volta), 60); }); }
 ['mousemove', 'mousedown', 'keydown', 'touchstart', 'wheel'].forEach(t => document.addEventListener(t, () => { SEG.ultAcao = Date.now(); }, { passive: true, capture: true }));
 setInterval(() => { if (SEG.on && !SEG.travado && Date.now() - SEG.ultAcao > (SEG.meta.min || SEG_MIN) * 60000) segTravar(); }, 20000);
 /* ---------- menu, permissões e quem está entrado ---------- */
@@ -252,4 +256,6 @@ function segTrocarSenha(u) {
     [['Trocar', 'pri', () => { const s = $('stS').value; if (s.length < min) { aviso('A senha precisa de ' + min + ' caracteres ou mais.', 'bad'); return false; } if (s !== $('stS2').value) { aviso('As senhas não são iguais.', 'bad'); return false; }
       (async () => { if (typeof nuvemAtiva === 'function' && nuvemAtiva()) { const antiga = !proprio && u.senha && SEG.admk ? segBTxt(await segDecifra(SEG.admk, u.senha)) : ''; await nuvemTrocarSenha(u, antiga, s).catch(er => aviso('Nuvem: a senha não foi trocada lá (' + er.message + ').', 'bad')); }
         await segEmbrulhar(u, s, SEG.dekRaw, u.papel === 'admin' ? SEG.admkRaw : null); if (u.papel !== 'admin' && SEG.admk) u.senha = await segCifra(SEG.admk, segTxtB(s)); segLog('trocou a senha de ' + u.nome); salvarJa(); desenhar(); aviso('Senha ' + (proprio ? 'trocada.' : 'de ' + u.nome + ' trocada.')); })().catch(er => aviso('Não consegui trocar: ' + er.message, 'bad')); }], ['Cancelar', '', null]]);
+  // F-264 (25/12): abre no campo; Enter passa para "Repita" e depois confirma
+  $('stS').focus(); [['stS', () => $('stS2').focus()], ['stS2', () => { const b = $('mbox').querySelector('.mbtn [data-mb="0"]'); if (b) b.click(); }]].forEach(([id, f]) => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) f(); } }));
 }

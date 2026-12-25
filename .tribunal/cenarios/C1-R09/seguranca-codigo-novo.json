@@ -1,0 +1,62 @@
+{
+ "nome": "Segurança: novo código de recuperação por Enter/Esc",
+ "objetivo": "Um Enter em Gerar novo código não pode trocar o código impresso sem confirmar (tela pelo endereço: preparo)",
+ "prep": [
+  "amostra",
+  {
+   "js": "(async()=>{await segAtivar('THIAGO','senhaAdm2026');const add=async(nome,s,cargo,id)=>{const u={id,nome,papel:'turno',cargo,ajuste:{},criado:new Date().toISOString(),por:'THIAGO'};await segEmbrulhar(u,s,SEG.dekRaw,null);u.senha=await segCifra(SEG.admk,segTxtB(s));SEG.meta.usuarios.push(u);};await add('KELVIN','kelvin12','encarregado','uk');await add('WELLINGTON','well1234','separacao','uw');await add('ADRIANO','adri1234','conferente','ua');salvarJa();await _gravando;segMenu();})()",
+   "nome": "login ativado com admin e 3 pessoas fictícias"
+  }
+ ],
+ "tela": "#seguranca",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sab=protecao]"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#srNovo"
+    }
+   },
+   "max": 20
+  },
+  {
+   "js": "window.__rec=JSON.stringify(SEG.meta.rec)",
+   "nome": "guardar o código atual para comparar"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "foto": "novo-codigo"
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+document.activeElement.id"
+  },
+  {
+   "conferir": {
+    "js": "JSON.stringify(SEG.meta.rec)===window.__rec"
+   }
+  }
+ ]
+}

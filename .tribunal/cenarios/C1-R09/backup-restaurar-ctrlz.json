@@ -1,0 +1,140 @@
+{
+ "nome": "backup-restaurar-ctrlz",
+ "relogio": "2026-12-18T22:30:00",
+ "bibliotecas": false,
+ "objetivo": "Ctrl+Z logo depois de restaurar a cópia deve voltar tudo, inclusive o Histórico de dias",
+ "tela": "#triagem",
+ "prep": [
+  "amostra",
+  {
+   "js": "(()=>{linhasPeso().flatMap(g=>g.linhas).forEach(x=>{S.peso[x.k]={H:Math.round(n_(x.I)*27*10)/10}}); S.emp[itens()[0].cod]=true; S.resp='Kelvin'; M.contagem={}; M.contagem[S.turno]={lojas:{'1':{pal:3}}}; mudou(); desenhar();})()",
+   "nome": "turno com pesagem, conferência, responsável e contagem"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#novodia"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Começar um novo dia"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#mbox [data-mb=\"0\"]"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "banco de tara"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Backup e importação"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#bkLista tbody tr:nth-child(2) [data-bkr]"
+    }
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "JSON.stringify([S.recs.length,M.hist.length])"
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "mostrar": "JSON.stringify([S.recs.length,M.hist.length,Object.keys(M.memHist||{})])+' '+(document.activeElement===document.body?'PAGINA':document.activeElement.tagName+'#'+document.activeElement.id+' '+(document.activeElement.textContent||document.activeElement.value||'').trim().slice(0,30))"
+  },
+  {
+   "foto": "apos-ctrlz"
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length===0 && M.hist.length===1"
+   },
+   "foto": "estado"
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "historico"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#historico'"
+   }
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "foto": "hist-apos-ctrlz"
+  },
+  {
+   "conferir": {
+    "js": "$('v-historico').innerText.includes('Nenhum dia guardado')===false"
+   }
+  }
+ ]
+}

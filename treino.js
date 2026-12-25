@@ -257,7 +257,7 @@ function trNovas(novas, vis) {
 }
 // teclado durante o treinamento: Enter/→ próximo, ← volta, Esc pausa
 window.addEventListener('keydown', e => {
-  if (!TR.on) return; const k = e.key;
+  if (!TR.on || document.body.classList.contains('segon')) return; const k = e.key;   // F-260: com a tela travada, as teclas são da trava
   if (k === 'Enter' || k === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); trIr(1); }
   else if (k === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); trIr(-1); }
   else if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); trPular(); }

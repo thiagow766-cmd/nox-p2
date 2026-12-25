@@ -1,0 +1,172 @@
+{
+ "nome": "Segurança: criar pessoa só com teclado",
+ "objetivo": "Administrador cria uma pessoa (nome, cargo por seta, senha curta, correção), fecha a janela e não perde o lugar (chega na tela pelo endereço: preparo)",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#snNome"
+    }
+   },
+   "max": 90
+  },
+  {
+   "digitar": "cleverton"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "seletor": "#snCargo"
+    }
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a.tagName+'#'+a.id+' '+(a.textContent||'').trim().slice(0,30)})()"
+  },
+  {
+   "anotar": "Enter no campo Nome: adiciona?"
+  },
+  {
+   "mostrar": "SEG.meta.usuarios.map(u=>u.nome)"
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a.tagName+'#'+a.id+' '+(a.textContent||'').trim().slice(0,30)})()"
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "mostrar": "$('snCargo').value+' | nome='+$('snNome').value"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#snS"
+    }
+   }
+  },
+  {
+   "digitar": "1234"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#snAdd"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "6 caracteres"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#snS"
+    }
+   }
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "clever12"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2000,
+   "espera": {
+    "janela": {
+     "contem": "Pessoa criada"
+    }
+   },
+   "fotoDepois": "criada"
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a.tagName+'#'+a.id+' '+(a.textContent||'').trim().slice(0,30)})()"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a.tagName+'#'+a.id+' '+(a.textContent||'').trim().slice(0,30)})()"
+  },
+  {
+   "conferir": {
+    "js": "SEG.meta.usuarios.some(u=>u.nome==='CLEVERTON'&&u.cargo==='separacao')"
+   }
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a.tagName+'#'+a.id+' '+(a.textContent||'').trim().slice(0,30)})()"
+  },
+  {
+   "anotar": "nome repetido"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#snNome"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "kelvin"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#snAdd"
+    }
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "Já existe"
+    }
+   }
+  },
+  {
+   "mostrar": "$('snNome').value+' / '+SEG.meta.usuarios.length"
+  }
+ ],
+ "prep": [
+  "amostra",
+  {
+   "js": "(async()=>{await segAtivar('THIAGO','senhaAdm2026');const add=async(nome,s,cargo,id)=>{const u={id,nome,papel:'turno',cargo,ajuste:{},criado:new Date().toISOString(),por:'THIAGO'};await segEmbrulhar(u,s,SEG.dekRaw,null);u.senha=await segCifra(SEG.admk,segTxtB(s));SEG.meta.usuarios.push(u);};await add('KELVIN','kelvin12','encarregado','uk');await add('WELLINGTON','well1234','separacao','uw');await add('ADRIANO','adri1234','conferente','ua');salvarJa();await _gravando;segMenu();})()",
+   "nome": "login ativado com admin e 3 pessoas fictícias"
+  }
+ ],
+ "tela": "#seguranca"
+}
