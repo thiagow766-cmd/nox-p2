@@ -2,19 +2,55 @@
 'use strict';
 let LOGO_PNG = null;
 (function () { const im = new Image(); im.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 192; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 192, 192); x.drawImage(im, 0, 0); LOGO_PNG = c.toDataURL('image/png'); } catch (e) {} }; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgLogo(true)); })();
-const R = (c, cls) => ({ c, cls });
+const R = (c, cls, cel) => ({ c, cls, cel });   // cel = estilo por célula: 'alt' (destaque) ou 'cz' (cinza)
+/** Quantidade na folha de separação (pedido do dono, 25/12): alterada em destaque e o pedido do sistema em cinza ao lado;
+    sem alteração, só o pedido em cinza. */
+function qtdSep(ped, fin) {
+  const mudou = fin !== '' && fin != null && (ped === '' || Number(fin) !== Number(ped));
+  return { a: mudou ? nf(fin) + ' un' : '', p: ped === '' ? '—' : nf(ped) + ' un', cel: mudou ? { 3: 'alt', 4: 'cz' } : { 4: 'cz' } };
+}
 /** Bloco de uma loja na folha de separação. nfL = { nf, qs } quando é a folha com NF (problema na SEFAZ). */
 function blocoSepLoja(g, k, nfL) {
   const L = '______________________________________________', qs = (nfL && nfL.qs) || {}, q = (x, padrao) => nfL ? (vaz(qs[x.k || x.cod]) ? '' : nf(qs[x.k || x.cod])) : padrao;
   const col7 = nfL ? 'Qtde separada' : 'Separado (estoquista)', sub = t => R([t, '', '', '', '', '', '', '', ''], 'sub');
   return { pag: k > 0, loja: g.loja, titulo: 'Loja destino ' + g.loja + (nfL ? ' · NF nº ' + (nfL.nf || '____________') : '') + ' · ' + tituloLoja(g),
     antes: ['Separaram (unidades e atacado): ' + (equipeSep(g.loja, 'u').join(', ') || L), 'Conf. unid.: ' + (nomesSep((S.confU || {})[g.loja]).join(', ') || '____________________') + '     Conf. total: ' + (nomesSep((S.confT || {})[g.loja]).join(', ') || '____________________')].concat(g.P.length ? ['Separaram o peso: ' + (equipeSep(g.loja, 'p').join(', ') || L)] : []),
-    cols: ['Nº pré-transf.', 'GTIN', 'Produto', 'Pedido', 'Un/cx', 'Caixas', 'Qtde final', col7, 'Conferido (conferente)'], w: [78, 84, 0, 62, 40, 46, 60, 82, 82], num: [3, 4, 5, 6, 7], alto: 22,
-    rows: (g.extra ? [sub('Sem itens no pedido de hoje — o que puxar está embaixo (frigorífico, transferência e observação)')] : []).concat(g.U.map(x => R([x.pre, x.gtin, x.prod, nf(x.ped) + ' un', String(x.un), String(x.cx), x.fin === '' ? '—' : nf(x.fin), q(x, ''), ''], x.rep ? 'pz' : '')))
-      .concat(g.P.length ? [sub('Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)')].concat(g.P.map(x => R([x.pre, x.gtin, x.prod, x.ped, '—', x.junto ? 'junto' : x.cx == null ? '—' : String(x.cx), '—', q(x, '-'), '-'], 'pz'))) : [])
-      .concat(g.F && g.F.length ? [sub('Fora da pré-transferência — item forçado (sem nº de pré)')].concat(g.F.map(x => R(['sem pré', x.gtin, x.prod, x.ped === '' ? '—' : nf(x.ped) + ' un', String(x.un || '—'), String(x.cx), x.fin === '' ? '—' : nf(x.fin), q(x, ''), '']))) : [])
-      .concat(g.A.length ? [sub('Pedido do atacado — separação por caixa')].concat(g.A.map(x => R([x.pre, x.gtin, x.prod, nf(x.cx) + ' cx', '—', String(x.cx), nf(x.cx) + ' cx', q(x, ''), '']))) : []),
+    cols: ['Nº pré-transf.', 'GTIN', 'Produto', 'Qtde ALTERADA', 'Pedido', 'Un/cx', 'Caixas', col7, 'Conferido (conferente)'], w: [78, 84, 0, 64, 56, 40, 46, 80, 80], num: [3, 4, 5, 6], alto: 22,
+    rows: (g.extra ? [sub('Sem itens no pedido de hoje — o que puxar está embaixo (frigorífico, transferência e observação)')] : []).concat(g.U.map(x => { const t = qtdSep(x.ped, x.fin); return R([x.pre, x.gtin, x.prod, t.a, t.p, String(x.un), String(x.cx), q(x, ''), ''], x.rep ? 'pz' : '', t.cel); }))
+      .concat(g.P.length ? [sub('Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)')].concat(g.P.map(x => R([x.pre, x.gtin, x.prod, '', x.ped, '—', x.junto ? 'junto' : x.cx == null ? '—' : String(x.cx), q(x, '-'), '-'], 'pz'))) : [])
+      .concat(g.F && g.F.length ? [sub('Fora da pré-transferência — item forçado (sem nº de pré)')].concat(g.F.map(x => { const t = qtdSep(x.ped, x.fin); return R(['sem pré', x.gtin, x.prod, t.a, t.p, String(x.un || '—'), String(x.cx), q(x, ''), ''], '', t.cel); })) : [])
+      .concat(g.A.length ? [sub('Pedido do atacado — separação por caixa')].concat(g.A.map(x => R([x.pre, x.gtin, x.prod, '', nf(x.cx) + ' cx', '—', String(x.cx), q(x, ''), ''], '', { 4: 'cz' }))) : []),
     depois: obsLojaTxt(g.loja).concat(g.U.some(x => x.rep) ? ['Linha cinza = produto repetido na loja: apague as pré-transferências no sistema e lance a quantidade final numa só.'] : []).concat(nfL ? ['NF com problema no envio à SEFAZ. Conferido por: ______________________   Assinatura: ______________________'] : []) };
+}
+/* Estimativa de paletes da loja para o rodapé da Folha da balança (pedido do dono, 25/12).
+   Unitária, atacado e peso: caixas da loja ÷ (amarração × camadas). Transferência e frigorífico não vêm no pedido: usa o que
+   foi marcado na Separação (o mesmo da Contagem completa). O que falta é avisado pelo nome, nunca chutado. */
+function estimativaPaletes(l) {
+  const soma = { uni: 0, atac: 0, peso: 0 }, tem = {}, faltam = [];
+  itens().forEach(i => {
+    if (!(n_(i.lojas[l]) > 0) || i.tipo === 'nao_separar') return;
+    const c = i.calc, cx = c && c.porLoja ? c.porLoja[l] : null;
+    if (i.tipo !== 'unidade' && i.tipo !== 'peso') { faltam.push(i.prod + ' (a classificar na Triagem)'); return; }
+    const g = i.tipo === 'peso' ? 'peso' : i.d && i.d.atac ? 'atac' : 'uni'; tem[g] = 1;
+    if (cx === 0) return;
+    const f = [!pos(i.lay) || !pos(i.alt) ? 'amarração' : '', cx == null || cx === undefined ? (i.tipo === 'peso' ? 'caixas ou kg da caixa' : 'Un/cx') : ''].filter(Boolean);
+    if (f.length) faltam.push(i.prod + ' (falta ' + f.join(' e ') + ')'); else soma[g] += cx / (i.lay * i.alt);
+  });
+  const arred = v => Math.ceil(v - 1e-9), falta = g => faltam.length && tem[g];
+  let total = 0, incompleto = faltam.length > 0;
+  const parte = (g, rot) => { if (!tem[g]) return rot + ': 0'; const n = arred(soma[g]); total += n; return rot + ': ' + n; };
+  const partes = [parte('uni', 'unitária'), parte('atac', 'atacado'), parte('peso', 'peso')];
+  const o = (S.obs || {})[l] || {};
+  [['transf', 'transferência'], ['frig', 'frigorífico']].forEach(e => {
+    const q = o.q || {}, pal = n_(q[e[0] + '.pal']), cx = n_(q[e[0] + '.cx']), marcadoPal = obsTem(o[e[0]], 'pal'), marcadoCx = obsTem(o[e[0]], 'cx');
+    if (!marcadoPal && !marcadoCx && !pal && !cx) { partes.push(e[1] + ': não informado'); incompleto = true; return; }
+    const t = []; total += pal;
+    if (pal) t.push(nf(pal, 0)); else if (marcadoPal) { t.push('palete sem quantidade'); incompleto = true; }
+    if (cx) t.push((pal ? '+ ' : '') + nf(cx, 0) + ' caixa(s) soltas'); else if (marcadoCx) t.push('caixas soltas');
+    partes.push(e[1] + ': ' + t.join(' '));
+  });
+  return ['ESTIMATIVA de paletes (só para planejar a separação, não é a contagem): ' + (incompleto ? 'pelo menos ' : 'cerca de ') + total,
+    'Por tipo — ' + partes.join(' · ')].concat(faltam.length ? ['Ficou fora da conta: ' + faltam.join('; ') + '.'] : []);
 }
 /** Só os blocos da loja escolhida (quando a folha tem filtro por loja). */
 function blocosDaLoja(blocos, lj) {
@@ -35,11 +71,10 @@ const FOLHAS = {
     const N = S.nf || {}, D = dadosSeparacao().filter(g => N[g.loja] && (g.U.length || g.P.length || g.A.length || g.F.length));
     return { titulo: 'Folha de separação com NF', sub: 'NF com problema no envio à SEFAZ', blocos: D.map((g, k) => blocoSepLoja(g, k, N[g.loja])) }; } },
   bal: { nome: 'Folha da balança (todas as lojas)', ori: 'l', semFiltro: true, nota: 'Todas as lojas seguidas; uma loja nunca fica cortada entre duas páginas.', fazer() {
-    const P = itens().filter(i => i.tipo === 'peso'), prev = {}; P.forEach(i => Object.assign(prev, caixasPrevistas(i)));
-    const porLoja = {}; S.recs.forEach(r => { const i = P.find(x => x.cod === r.cod); if (!i || !i.lojas[r.dest]) return; (porLoja[r.dest] = porLoja[r.dest] || []).push(r); });
+    const porLoja = {}; linhasPeso().forEach(g => { porLoja[g.loja] = g.linhas.slice(); });
     return { titulo: 'Folha da balança', sub: 'Preencha na pesagem: peso bruto, quantidade de caixas e tara do palete · na tara marque • tara do conferente, — média (azul ' + nf(mediasPal().a, 0) + ' kg / marrom ' + nf(mediasPal().m, 0) + ' kg) ou B pesado na balança do CD', blocos: ordL(porLoja).map((l, k) => ({ loja: l, titulo: 'Loja destino ' + l + ' · ' + porLoja[l].length + ' item(ns)', antes: ['Colaboradores que ajudaram: ______________________________________________'],
       cols: ['Nº pré-transf.', 'Loja', 'Cód.', 'Produto', 'Qtde pedida', 'Caixas previstas', 'Peso bruto (kg)', 'Qtd de caixas', 'Tara do palete (kg) · • — B'], w: [80, 34, 50, 0, 62, 62, 88, 70, 110], num: [4, 5], alto: 30,
-      rows: porLoja[l].sort((a, b) => a.prod < b.prod ? -1 : 1).map(r => { const pv = prev[r.pre + '|' + r.cod]; return R([r.pre, r.dest, r.cod, r.prod, nf(r.qPed), pv === undefined ? '' : String(pv), '', '', '']); }) })) }; } },
+      rows: porLoja[l].sort((a, b) => a.prod < b.prod ? -1 : 1).map(x => R([x.pre, x.loja, x.cod, x.prod, nf(x.ped), x.padrao.I === '' ? '' : String(x.padrao.I), '', '', ''])), depois: estimativaPaletes(l) })) }; } },
   tara: { nome: 'Folha de tara (para preencher)', ori: 'l', nota: 'Produtos de peso com a última tara do banco como referência e uma linha em branco para anotar.', fazer() {
     const P = itens().filter(i => i.tipo === 'peso' && !semTaraItem(i));
     return { titulo: 'Folha de tara', sub: 'Cx = peso da caixa (kg) · PÇ = peças por caixa · TE = tara da embalagem em gramas por peça', blocos: [{ cols: ['Cód.', 'Produto', 'Lojas (qtde pedida)', 'Última tara no banco', 'Fornecedor', 'Cx (kg)', 'PÇ / cx', 'TE (g/pç)', 'Lojas deste fornecedor'], w: [44, 150, 150, 140, 0, 46, 42, 50, 90], num: [], alto: 26,
@@ -105,7 +140,9 @@ function blocoPdf(doc, b, y, s, PW, PH) {
   const alto = (b.alto || 18) * s, fonte = (b.fonte || 9) * Math.max(s, 0.7);
   doc.autoTable({ startY: y, margin: { left: 32, right: 32, top: 84, bottom: 36 }, head: [b.cols], body: b.rows.map(r => r.cls === 'sub' ? [{ content: r.c[0], colSpan: b.cols.length }] : r.c), theme: 'grid', columnStyles: cs, rowPageBreak: 'avoid',
     styles: { font: 'helvetica', fontSize: fonte, textColor: 20, lineColor: 20, lineWidth: 0.5, cellPadding: alto < 16 ? 2 : 4 * s, minCellHeight: alto, valign: 'middle', overflow: 'linebreak' }, headStyles: { fillColor: 225, textColor: 0, fontStyle: 'bold' },
-    didParseCell: h => { if (h.section !== 'body') return; const r = b.rows[h.row.index]; if (!r) return; if (r.cls === 'pz') { h.cell.styles.fillColor = 242; h.cell.styles.textColor = 85; } else if (r.cls === 'sub') { h.cell.styles.fillColor = 215; h.cell.styles.fontStyle = 'bold'; } else if (r.cls === 'tot') { h.cell.styles.fillColor = 230; h.cell.styles.fontStyle = 'bold'; } } });
+    didParseCell: h => { if (h.section !== 'body') return; const r = b.rows[h.row.index]; if (!r) return; if (r.cls === 'pz') { h.cell.styles.fillColor = 242; h.cell.styles.textColor = 85; } else if (r.cls === 'sub') { h.cell.styles.fillColor = 215; h.cell.styles.fontStyle = 'bold'; } else if (r.cls === 'tot') { h.cell.styles.fillColor = 230; h.cell.styles.fontStyle = 'bold'; }
+      const c = r.cel && r.cel[h.column.index];   // célula em destaque (preto com letra branca) ou em cinza
+      if (c === 'alt') { h.cell.styles.fillColor = 30; h.cell.styles.textColor = 255; h.cell.styles.fontStyle = 'bold'; h.cell.styles.fontSize = fonte + 1.5; } else if (c === 'cz') h.cell.styles.textColor = 125; } });
   y = doc.lastAutoTable.finalY + 8 * s;
   (b.depois || []).forEach((t, j) => {
     // avisos de Frigorífico / Transferência e a Observação da loja: maiores, em negrito e com fundo, para destacar na folha
@@ -187,7 +224,7 @@ TELAS.folhas = function () {
   $('sheet').innerHTML = vazio ?'<h3>Nada para mostrar nesta folha ainda</h3><p>' + (FOLHAS[atual].vazio || (S.recs.length ? 'Complete a Triagem (e a Pesagem, para a memória de cálculo e o resumo).' : 'Esta folha sai do turno do dia: importe os pedidos na Triagem primeiro.')) + '</p>' + (S.recs.length || FOLHAS[atual].vazio ? '' : '<p><a class="bt pri" href="#triagem">Ir para a Triagem</a></p>') + '<p class="hint">Folhas que não dependem do turno: Inventário — folha em branco (escolha em “Folha”).</p>' :
     '<div class="hd">' + (F.semMarca ? '' : svgLogo(true).replace('width="192" height="192"', 'width="42" height="42"')) + '<div><h2>' + esc(F.titulo) + '</h2><div>' + esc(F.sub || '') + '</div></div><div class="meta">' + (F.semMarca ? '' : '<b>NOX P2</b><br>') + 'Turno ' + turnoBR() + ' · Entrega ' + br(entrega()) + '<br>Responsável: ' + esc(S.resp) + '</div></div>' +
     blocos.map((b, k) => (b.pag && k > 0 ? '<hr style="border:0;border-top:2px dashed #999;margin:18px 0">' : '') + (b.grande ? '<h2 style="text-align:center;font:700 16px Space Grotesk,Arial">' + esc(b.grande) + '</h2>' : '') + (b.titulo ? '<h3>' + esc(b.titulo) + '</h3>' : '') + (b.antes || []).map(t => '<p>' + esc(t) + '</p>').join('') +
-      '<table><thead><tr>' + b.cols.map(c => '<th>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' + b.rows.map(r => '<tr class="' + (r.cls || '') + '">' + (r.cls === 'sub' ? '<td colspan="' + b.cols.length + '">' + esc(r.c[0]) + '</td>' : r.c.map((v, j) => '<td' + (b.num.indexOf(j) >= 0 ? ' class="n"' : '') + (b.alto ? ' style="height:' + b.alto + 'px"' : '') + '>' + esc(v).replace(/\n/g, '<br>') + '</td>').join('')) + '</tr>').join('') + '</tbody></table>' +
+      '<table><thead><tr>' + b.cols.map(c => '<th>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' + b.rows.map(r => '<tr class="' + (r.cls || '') + '">' + (r.cls === 'sub' ? '<td colspan="' + b.cols.length + '">' + esc(r.c[0]) + '</td>' : r.c.map((v, j) => '<td class="' + (b.num.indexOf(j) >= 0 ? 'n ' : '') + ((r.cel && r.cel[j]) || '') + '"' + (b.alto ? ' style="height:' + b.alto + 'px"' : '') + '>' + esc(v).replace(/\n/g, '<br>') + '</td>').join('')) + '</tr>').join('') + '</tbody></table>' +
       (b.depois || []).map(t => OBS_DESTAQUE.test(t) ? '<p style="margin:6px 0;padding:5px 8px;border:1px solid #3c3c3c;background:#e8e8e8;font-weight:700;font-size:15px">' + esc(t) + '</p>' : '<p style="margin:2px 0">' + esc(t) + '</p>').join('')).join('') + '<div class="ft"><span>' + (F.semMarca ? 'Prévia da folha' : 'NOX P2 · prévia da folha') + '</span><span>Assinatura: ______________________</span></div>';
   escalaFolha();
 };

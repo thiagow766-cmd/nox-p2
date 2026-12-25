@@ -1,0 +1,25 @@
+{
+  "nome": "Quantidade alterada: folha de separação e aceitar/recusar na Triagem",
+  "objetivo": "Loja em que caixas x un/cx difere do pedido aparece na aba Alterados com as duas quantidades e a diferença; recusar volta para não passar do pedido; a folha destaca a alterada e mostra o pedido em cinza",
+  "tela": "#triagem",
+  "prep": ["amostra", {"js": "(()=>{ const i=itens().find(x=>x.tipo==='unidade'&&x.calc.cx!=null); const l=ordL(i.lojas)[0]; const d=dec(i.cod); window.__c=i.cod; window.__l=l; const u=Number(i.uncx); S.recs.filter(r=>r.cod===i.cod&&r.dest===l).forEach((r,k)=>r.qPed=k?0:u*4+2); mudou(); desenhar(); })()", "nome": "pedido de 4 caixas e 2 unidades"}],
+  "passos": [
+    {"esperar": 600},
+    {"tecla": "Tab", "ate": {"js": "document.activeElement.dataset.tab==='alt'"}, "max": 60},
+    {"tecla": "Enter"},
+    {"conferir": {"js": "(()=>{ const a=alteracoes(achar(__c)).find(x=>x.l===__l); const q=document.querySelector('[data-it=\"'+__c+'\"] .altq'); return a.st==='pendente' && a.dif===a.fin-a.ped && a.dif>0 && !!q && q.textContent.includes(nf(a.ped)) && q.textContent.includes(nf(a.fin)); })()"}},
+    {"tecla": "Tab", "ate": {"js": "document.activeElement.dataset.act==='alt'&&document.activeElement.dataset.c===__c&&document.activeElement.dataset.l===__l&&document.activeElement.dataset.op==='nao'"}, "max": 80},
+    {"tecla": "Enter"},
+    {"conferir": {"js": "(()=>{ const i=achar(__c); const a=alteracoes(i).find(x=>x.l===__l); return a.st==='recusada' && a.cx===4 && a.fin<=a.ped; })()"}},
+    {"conferir": {"js": "document.activeElement.dataset.act==='alt' && document.activeElement.dataset.op==='nao' && document.activeElement.dataset.l===__l"}},
+    {"tecla": "Enter"},
+    {"conferir": {"js": "(()=>{ const a=alteracoes(achar(__c)).find(x=>x.l===__l); return a.st==='pendente' && a.cx===5; })()"}},
+    {"tecla": "Shift+Tab"},
+    {"tecla": "Enter"},
+    {"conferir": {"js": "(()=>{ const a=alteracoes(achar(__c)).find(x=>x.l===__l); return a.st==='aceita' && a.cx===5; })()"}},
+    {"conferir": {"js": "(()=>{ const g=dadosSeparacao().find(x=>x.loja===__l); const b=blocoSepLoja(g,0,null); const x=g.U.find(y=>y.cod===__c); const r=b.rows.find(r=>r.c[2]===x.prod&&r.cel&&r.cel[3]==='alt'); const igual=b.rows.find(r=>r.cel&&!r.cel[3]&&r.cel[4]==='cz'); return b.cols[3]==='Qtde ALTERADA' && r.c[3]===nf(x.fin)+' un' && r.c[4]===nf(x.ped)+' un' && !!igual && igual.c[3]===''; })()"}},
+    {"ir": "#folhas"},
+    {"js": "(()=>{ const d=gerarPdf([FOLHAS.sep.fazer()],'l'); window.__pdf=!!d; })()", "nome": "gera o PDF"},
+    {"conferir": {"js": "window.__pdf===true"}}
+  ]
+}

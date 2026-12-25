@@ -101,6 +101,7 @@ table.lt{width:100%;border-collapse:collapse;font-size:13px}
 .st.fora{color:var(--fora);background:var(--foraSoft);border-color:var(--fora);white-space:normal}td.sit{min-width:150px;white-space:normal}
 .leg-peso{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lp{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:4px}.lp::before{content:"";width:10px;height:10px;border-radius:2px}.lp.falta{background:var(--y)}.lp.falta::before{background:var(--amb)}.lp.fora{background:var(--foraSoft)}.lp.fora::before{background:var(--fora)}.lp.neg{background:var(--badSoft)}.lp.neg::before{background:var(--bad)}
 .lt tr.tot td{font-weight:600;background:var(--pane2)}
+.altq,.altav{padding:6px 14px 10px}
 .lt td.ok{color:var(--ok);font-weight:600}.lt td.bd{color:var(--bad);font-weight:600}
 .lt.inv .in{text-align:left;padding:3px 6px}.lt.inv .in.nm{text-align:right}.lt.inv .in.auto{background:var(--pane2);color:var(--mute);border-style:dashed}.lt.inv td{padding:3px 4px}.lt.inv th{white-space:normal;line-height:1.25;vertical-align:bottom;padding:6px 4px;max-width:90px}
 .lt input[type=checkbox]{width:16px;height:16px;accent-color:var(--acc)}
@@ -137,7 +138,7 @@ div.al{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1p
 .sheet table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:8px}
 .sheet th{background:#e6e6e6;border:1px solid #111;padding:4px 6px;text-align:left}
 .sheet td{border:1px solid #111;padding:5px 6px;height:24px}.sheet td.n{text-align:right;white-space:nowrap}
-.sheet tr.pz td{background:#f2f2f2;color:#555}.sheet tr.sub td{background:#d9d9d9;font-weight:700}
+.sheet tr td.alt{background:#1e1e1e;color:#fff;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sheet tr td.cz{color:#7a7a7a}.sheet tr.pz td{background:#f2f2f2;color:#555}.sheet tr.sub td{background:#d9d9d9;font-weight:700}
 .sheet .ft{margin-top:14px;font-size:10px;color:#444;display:flex;justify-content:space-between}
 .note{font-size:12px;color:var(--mute);margin-top:8px}
 /* janelas e avisos */

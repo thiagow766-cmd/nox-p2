@@ -117,7 +117,7 @@
     S.fora = [{ id: 1, loja: '5', prod: 'BATATA TESTE', cod: '', uncx: 6, cx: 3, un: 18 }]; S.colab = { '5': 'KELVIN' };
     const g = dadosSeparacao().find(x => x.loja === '5'), F = FOLHAS.sep.fazer(), txt = textoSep('5', g.U.concat(g.F), 'u');
     const linha = F.blocos[0].rows.find(r => r.c[2] === 'BATATA TESTE');
-    return { ok: g && g.F.length === 1 && txt === 'KELVIN 1' && linha && linha.c[0] === 'sem pré' && linha.c[5] === '3', det: 'separador ' + txt + ' · linha ' + (linha ? linha.c.join(' | ') : 'não achou') };
+    return { ok: g && g.F.length === 1 && txt === 'KELVIN 1' && linha && linha.c[0] === 'sem pré' && linha.c[6] === '3', det: 'separador ' + txt + ' · linha ' + (linha ? linha.c.join(' | ') : 'não achou') };
   });
   await caso('Triagem: produto em "Nunca separar" vira não separar sozinho e some da lista do dia', () => {
     S = diaNovo(); S.turno = '2026-12-07'; S.turnoFixo = true; importarRecs([{ pre: '930001', orig: '5', dest: '1', cod: '444', gtin: '444', prod: 'PRODUTO NUNCA', qPed: 10 }]);

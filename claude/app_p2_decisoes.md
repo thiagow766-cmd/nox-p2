@@ -384,3 +384,12 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
 ## Folhas e PDFs (A4, preto e branco)
 - Cabeçalho: logo NOX P2 + só o nome do Thiago (memória de cálculo sem logo e sem NOX P2).
 - Nenhuma loja cortada entre páginas.
+
+## Decisões de 25/12 (v0.29.19)
+- Folha de separação: coluna "Qtde ALTERADA" (destaque preto) ao lado de "Pedido" (cinza). Sem alteração, só o pedido em cinza. A coluna "Qtde final" saiu.
+- Toda diferença entre caixas × Un/cx e o pedido conta como alteração. Triagem: aba "Alterados", Aceitar / Recusar. Recusar volta para as caixas que não passam do pedido; pedido menor que 1 caixa não dá para recusar (vai 1 caixa).
+- Pesagem, Folha da balança, memória e nota: mesmo código de 2 transferências na mesma loja = 1 linha ("123 + 456"). "+ Item de peso" continua em linha própria.
+- Folha da balança: rodapé com estimativa de paletes (unitária, atacado, peso, transferência, frigorífico). Transferência e frigorífico vêm do que foi marcado na Separação.
+- Ctrl+Z (aprovado, a fazer): desfaz só a tela atual, um passo por vez, avisando o quê.
+- Item fora da pré no Controle de pedidos (aprovado, a fazer): linha própria.
+- Publicar só junto, depois que o dono conferir. Restaurar "Antes de: Novo dia" sem login: manter como está.

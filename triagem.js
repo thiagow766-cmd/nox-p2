@@ -1,7 +1,7 @@
 /* NOX P2 — tela da Triagem: classificar, taras, caixas, amarração, divisão por loja, "não separar". */
 'use strict';
 let aba = 'todos', busca = '', aberto = {}, passo = 100, marcados = {};
-const TABS = [['todos', 'Todos'], ['', 'A classificar'], ['unidade', 'Unitário'], ['peso', 'Peso'], ['nao_separar', 'Não separar'], ['pend', 'Com pendência'], ['nunca', 'Nunca separar']];
+const TABS = [['todos', 'Todos'], ['', 'A classificar'], ['unidade', 'Unitário'], ['peso', 'Peso'], ['nao_separar', 'Não separar'], ['pend', 'Com pendência'], ['alt', 'Alterados'], ['nunca', 'Nunca separar']];
 function pend(i) { return i.tipo && i.tipo !== 'nao_separar' && (i.calc.falta.length || (i.calc.aviso && i.calc.aviso.dif < 0)); }
 function campo(c, f, rot, v, o) {
   o = o || {}; const cl = ['in', o.cls || '', o.miss ? 'miss' : '', o.dig ? 'dig' : '', o.sug ? 'sug' : ''].join(' ');
@@ -13,6 +13,29 @@ function statusTri(i) {
   const c = i.calc; if (c.falta.length) return '<span class="st w">falta ' + esc(c.falta[0]) + (c.falta.length > 1 ? ' +' + (c.falta.length - 1) : '') + '</span>';
   if (c.aviso && c.aviso.dif < 0) return '<span class="st bad">faltam ' + (-c.aviso.dif) + ' cx</span>'; return '<span class="st ok">pronto · ' + nf(c.cx) + ' cx</span>';
 }
+/** Quadro do produto: lojas em que a quantidade registrada é diferente da pedida no sistema. */
+function alteracoesHtml(i, AL, u) {
+  const ec = esc(i.cod), bt = (a, op, rot, on, extra) => '<button class="ac' + (on ? ' on' : '') + '" data-act="alt" data-op="' + op + '" data-c="' + ec + '" data-l="' + esc(a.l) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + rot + ' a alteração da loja ' + esc(a.l) + '"' + (extra || '') + '>' + rot + '</button>';
+  return '<div class="altq"><div class="tw"><table class="lt"><thead><tr><th>Loja</th><th class="n">Pedido no sistema</th><th class="n">Vai no app</th><th class="n">Diferença</th><th>Situação</th><th></th></tr></thead><tbody>' +
+    AL.map(a => '<tr><td>Loja ' + esc(a.l) + '</td><td class="n">' + nf(a.ped) + ' ' + u + '</td><td class="n"><b>' + nf(a.fin) + ' ' + u + '</b> <span class="hint">(' + nf(a.cx) + ' cx)</span></td><td class="n"><b>' + (a.dif > 0 ? '+' : '') + nf(a.dif) + '</b></td><td>' +
+      (a.st === 'pendente' ? '<span class="st bad">a decidir</span>' : a.st === 'aceita' ? '<span class="st ok">aceita</span>' : '<span class="st ok">recusada</span>') + (a.menorQueCaixa ? ' <span class="hint">pedido menor que 1 caixa: vai 1 caixa</span>' : '') + '</td><td>' +
+      bt(a, 'ok', 'Aceitar', a.st === 'aceita') + ' ' + bt(a, 'nao', 'Recusar', a.st === 'recusada', a.menorQueCaixa ? ' aria-disabled="true" title="O pedido é menor que uma caixa: vai 1 caixa"' : '') + '</td></tr>').join('') +
+    '</tbody></table></div></div>';
+}
+/** Aceitar / Recusar (apertar de novo no que já está marcado desfaz). */
+function decidirAlteracao(c, l, op) {
+  const d = dec(c), o = d.aj[l] = d.aj[l] || {}, atual = () => alteracoes(achar(c)).find(x => x.l === l);
+  const soltar = () => { o.c = o.cAnt || 0; delete o.rec; delete o.cAnt; };
+  const antes = atual();
+  if (op === 'ok') {
+    if (antes && antes.st === 'aceita') delete o.ace;
+    else { if (o.rec) { soltar(); mudou(); } const a = atual(); if (a) o.ace = { cx: a.cx, ped: a.ped, un: a.un, por: quemAgora() }; }
+  } else if (o.rec) soltar();
+  else if (antes && antes.menorQueCaixa) aviso('Loja ' + l + ': o pedido é menor que uma caixa, então não dá para recusar — vai 1 caixa.');
+  else if (antes) { delete o.ace; o.cAnt = o.c || 0; o.c = Math.max(1, Math.floor(antes.ped / antes.un)) - Math.ceil(antes.ped / antes.un); o.rec = 1; }
+  if (!o.d && !o.ex && vaz(o.fix) && !o.c && vaz(o.lay) && !o.rec && !o.ace) delete d.aj[l];
+  depois(c);
+}
 function cardTri(i) {
   const c = i.calc, d = i.d, ec = esc(i.cod), u = unid(i), open = !!aberto[i.cod];
   const cls = i.tipo === 'nao_separar' ? 'ns' : (!i.tipo || pend(i)) ? 'bad' : 'done';
@@ -20,6 +43,9 @@ function cardTri(i) {
     '<div class="nm" data-act="abrir" data-c="' + ec + '"><b>' + esc(i.prod) + '</b><small>Cód. <span class="cpc" title="Clique para copiar o código">' + ec + '</span>' + (i.gtin && i.gtin !== i.cod ? ' · GTIN <span class="cpc" title="Clique para copiar o GTIN">' + esc(i.gtin) + '</span>' : '') + ' · ' + nf(i.total) + ' ' + u + ' · ' + i.nLojas + ' lojas' + (i.ns.length ? ' · ' + i.ns.length + ' fora hoje' : '') + ' · ' + S.recs.filter(r => r.cod === i.cod).length + ' pré-transf.' + (semTaraItem(i) ? ' · sem tara (peso anotado já é líquido)' : '') + '</small></div>' + statusTri(i) +
     (i.nunca ? '<button class="bt sm" data-act="nunca" data-c="' + ec + '" title="Tira da lista fixa: o produto volta a aparecer na Triagem">Voltar a separar</button></div>' :
     '<div class="seg" role="group" aria-label="Tipo">' + [['unidade', 'Unitário'], ['peso', 'Peso'], ['nao_separar', 'Não separar']].map(t => '<button data-act="tipo" data-c="' + ec + '" data-v="' + t[0] + '" class="' + (i.tipo === t[0] ? 'on' : '') + '">' + t[1] + '</button>').join('') + '</div><button class="ac" data-act="nunca" data-c="' + ec + '" title="Este produto nunca é separado: some da Triagem hoje e nas próximas importações">Nunca separar</button></div>');
+  const AL = alteracoes(i), np = AL.filter(a => a.st === 'pendente').length;
+  if (AL.length && (open || aba === 'alt')) h += alteracoesHtml(i, AL, u);
+  else if (AL.length) h += '<div class="altav"><span class="st ' + (np ? 'bad' : 'ok') + '">' + AL.length + (AL.length === 1 ? ' loja com quantidade diferente do pedido' : ' lojas com quantidade diferente do pedido') + (np ? ' · ' + np + ' a decidir (aba Alterados)' : ' · decidido') + '</span></div>';
   if (!open) return h + '</article>';
   h += '<div class="ib">';
   const dg = k => !vaz(d[k]);
@@ -88,14 +114,14 @@ function divisaoPeso(i) {
         '<td><button class="ac' + (o.ex ? ' on' : '') + '" data-act="aj" data-op="ex" data-c="' + ec + '" data-l="' + el + '">' + (o.ex ? 'Mandando o pedido' : 'Mandar só o pedido') + '</button> <button class="ac" data-act="aj" data-op="0" data-c="' + ec + '" data-l="' + el + '">Limpar</button></td></tr>'; }).join('') + '</tbody></table></div>';
   return h + '<span class="hint">“Mandar só o pedido” trava a loja no pedido dela; “Fixar cx” trava a quantidade de caixas; “Alterar” troca a tara ou o pallet só daquela loja. As outras lojas se ajustam.</span></div>';
 }
-function filtraTri(L) { return L.filter(i => (aba === 'nunca' ? i.nunca : !i.nunca) && (aba === 'nunca' || aba === 'todos' || (aba === 'pend' ? pend(i) : i.tipo === aba)) && (!busca || (i.prod + ' ' + i.cod + ' ' + i.gtin).toLowerCase().includes(busca))); }
+function filtraTri(L) { return L.filter(i => (aba === 'nunca' ? i.nunca : !i.nunca) && (aba === 'nunca' || aba === 'todos' || (aba === 'pend' ? pend(i) : aba === 'alt' ? alteracoes(i).length : i.tipo === aba)) && (!busca || (i.prod + ' ' + i.cod + ' ' + i.gtin).toLowerCase().includes(busca))); }
 TELAS.triagem = function () {
   const L0 = itens(true), L = L0.filter(i => !i.nunca), nNunca = L0.length - L.length;
   if (!(turnoDigitando && document.activeElement === $('turno'))) $('turno').value = S.turno;   // não atropela quem está digitando a data
   $('entrega').value = br(entrega()); $('resp').value = S.resp;
-  const lojas = new Set(S.recs.filter(r => n_(r.qPed) > 0).map(r => r.dest)), ativos = L.filter(i => i.tipo && i.tipo !== 'nao_separar'), cx = ativos.reduce((t, i) => t + (i.calc.cx || 0), 0), cl = L.filter(i => !i.tipo).length, pd = ativos.filter(pend).length;
-  $('kpis').outerHTML = kpis([[L.length, 'produtos'], [lojas.size, 'lojas'], [new Set(S.recs.map(r => r.pre)).size, 'pré-transferências'], [cl, 'a classificar', cl > 0], [pd, 'com pendência', pd > 0], [nf(cx), 'caixas a descer']]).replace('<div class="kpis">', '<div class="kpis" id="kpis">');
-  $('tabs').innerHTML = TABS.map(t => { const n = t[0] === 'todos' ? L.length : t[0] === 'pend' ? pd : t[0] === 'nunca' ? nNunca : L.filter(i => i.tipo === t[0]).length; if (t[0] === 'nunca' && !n && aba !== 'nunca') return ''; return '<button data-tab="' + t[0] + '" class="' + (aba === t[0] ? 'on' : '') + '">' + t[1] + ' · ' + n + '</button>'; }).join('') +
+  const lojas = new Set(S.recs.filter(r => n_(r.qPed) > 0).map(r => r.dest)), ativos = L.filter(i => i.tipo && i.tipo !== 'nao_separar'), cx = ativos.reduce((t, i) => t + (i.calc.cx || 0), 0), cl = L.filter(i => !i.tipo).length, pd = ativos.filter(pend).length, nAlt = ativos.reduce((t, i) => t + alteracoes(i).filter(a => a.st === 'pendente').length, 0);
+  $('kpis').outerHTML = kpis([[L.length, 'produtos'], [lojas.size, 'lojas'], [new Set(S.recs.map(r => r.pre)).size, 'pré-transferências'], [cl, 'a classificar', cl > 0], [pd, 'com pendência', pd > 0], [nAlt, 'alterações a decidir', nAlt > 0], [nf(cx), 'caixas a descer']]).replace('<div class="kpis">', '<div class="kpis" id="kpis">');
+  $('tabs').innerHTML = TABS.map(t => { const n = t[0] === 'todos' ? L.length : t[0] === 'pend' ? pd : t[0] === 'nunca' ? nNunca : t[0] === 'alt' ? L.filter(i => alteracoes(i).length).length : L.filter(i => i.tipo === t[0]).length; if (t[0] === 'nunca' && !n && aba !== 'nunca') return ''; return '<button data-tab="' + t[0] + '" class="' + (aba === t[0] ? 'on' : '') + '">' + t[1] + ' · ' + n + '</button>'; }).join('') +
     '<button data-act="abrirTodos">Abrir / fechar todos</button><button data-act="cpCods" title="Copia os códigos dos produtos desta aba (um por linha)">Copiar códigos</button><input class="in" id="busca" type="search" placeholder="Buscar produto, código ou GTIN" value="' + esc(busca) + '">';
   const nm = Object.keys(marcados).filter(c => marcados[c]).length;
   $('lote').hidden = !nm;
@@ -178,7 +204,8 @@ $('v-triagem').addEventListener('click', e => {
   else if (a === 'tudo') { const d = dec(c); if (d.aj._tudo) delete d.aj._tudo; else d.aj._tudo = 1; depois(c); }
   else if (a === 'passo') { passo = Number(t.dataset.v); desenhar(); }
   else if (a === 'aj') { aplicarAj(c, t.dataset.l, t.dataset.op); depois(c); }
-  else if (a === 'uc') { const d = dec(c), o = d.aj[t.dataset.l] = d.aj[t.dataset.l] || {}; o.c = Math.round(Number(o.c) || 0) + (t.dataset.op === '+' ? 1 : -1); if (!o.c) delete d.aj[t.dataset.l]; depois(c); }
+  else if (a === 'alt') decidirAlteracao(c, t.dataset.l, t.dataset.op);
+  else if (a === 'uc') { const d = dec(c), o = d.aj[t.dataset.l] = d.aj[t.dataset.l] || {}; delete o.rec; delete o.cAnt; delete o.ace; o.c = Math.round(Number(o.c) || 0) + (t.dataset.op === '+' ? 1 : -1); if (!o.c) delete d.aj[t.dataset.l]; depois(c); }
   else if (a === 'usarSug') { const i = achar(c); dec(c).tara = Object.assign({}, i.taraSug); dec(c).semSug = false; depois(c); }
   else if (a === 'taraLoja') taraDaLoja(c, t.dataset.l);
   else if (a === 'nunca') { const i = achar(c); M.nunca = M.nunca || {};

@@ -1,0 +1,15 @@
+{
+  "nome": "Folha da balança: estimativa de paletes no rodapé",
+  "objetivo": "Rodapé por loja com unitária, atacado, peso, transferência e frigorífico; soma confere com a amarração; sem amarração avisa o nome; sem marcação diz não informado",
+  "tela": "#folhas",
+  "prep": ["amostra", {"js": "(()=>{ const P=itens().filter(x=>x.tipo==='peso'&&x.calc.porLoja); const l=ordL(P[0].lojas)[0]; window.__l=l; const U=itens().filter(x=>x.tipo==='unidade'&&x.lojas[l]); U.forEach(x=>{dec(x.cod).lay=2; dec(x.cod).alt=2;}); window.__sem=U[0].prod; window.__c=U[0].cod; dec(U[0].cod).lay=''; M.mem[U[0].cod]=Object.assign({},M.mem[U[0].cod],{lay:'',alt:''}); if(M.pal) delete M.pal[U[0].cod]; S.obs={}; mudou(); desenhar(); })()", "nome": "amarração 2x2 nos unitários da loja, menos um"}],
+  "passos": [
+    {"esperar": 600},
+    {"conferir": {"js": "(()=>{ const t=FOLHAS.bal.fazer().blocos.find(b=>b.loja===__l).depois; return t[0].startsWith('ESTIMATIVA') && t[0].includes('pelo menos') && /unitária: \\d+ · atacado: \\d+ · peso: \\d+ · transferência: não informado · frigorífico: não informado/.test(t[1]); })()"}},
+    {"conferir": {"js": "(()=>{ const i=achar(__c); return pos(i.lay) ? true : FOLHAS.bal.fazer().blocos.find(b=>b.loja===__l).depois[2].includes(__sem); })()"}},
+    {"conferir": {"js": "(()=>{ let s=0; itens().forEach(i=>{ if(i.tipo==='unidade'&&!(i.d&&i.d.atac)&&i.lojas[__l]&&pos(i.lay)&&pos(i.alt)&&i.calc.porLoja[__l]) s+=i.calc.porLoja[__l]/(i.lay*i.alt); }); return estimativaPaletes(__l)[1].includes('unitária: '+Math.ceil(s-1e-9)+' '); })()"}},
+    {"js": "(()=>{ S.obs={}; S.obs[__l]={transf:'pal',frig:'cx',q:{'transf.pal':2,'frig.cx':7}}; })()", "nome": "marcação feita na Separação"},
+    {"conferir": {"js": "(()=>{ const t=estimativaPaletes(__l); return t[1].includes('transferência: 2') && t[1].includes('frigorífico: 7 caixa(s) soltas'); })()"}},
+    {"conferir": {"js": "!!gerarPdf([FOLHAS.bal.fazer()],'l')"}}
+  ]
+}
