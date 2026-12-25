@@ -214,6 +214,7 @@ async function segAtivar(nome, senha) {
   salvarJa(); await _gravando;
   if (typeof bkCifrarCopias === 'function') await bkCifrarCopias();
   if (typeof turnosLer === 'function') await turnosGravar(await turnosLer());
+  for (const k of await idbChaves('df_')) { const v = (await idbLer([k]))[k]; if (v && !v.enc) await idbGravar({ [k]: await segFechar(v) }); }   // S-009 (25/12): fotos anexadas antes também
   return r.codigo;
 }
 $('v-seguranca').addEventListener('change', e => {
@@ -249,8 +250,20 @@ $('v-seguranca').addEventListener('click', async e => {
     janela('Pessoa criada', '<p><b>' + esc(nome) + '</b> (' + esc(acNomeCargo(u.cargo)) + ') já pode entrar neste PC com a senha:</p><p style="font:700 22px ui-monospace,Consolas,monospace;text-align:center">' + esc(s) + '</p><p class="hint">Você vê essa senha de novo em Usuários → Ver.</p>'); return; }
   if (t.id === 'srNovo') { const cod = segCodigo(), salt = segRnd(16), K = await segKek(segNormCod(cod), salt, SEG_ITER); SEG.meta.rec = { salt: b64e(salt), iter: SEG_ITER, dek: await segCifra(K, SEG.dekRaw), admk: await segCifra(K, SEG.admkRaw) }; segLog('gerou novo código de recuperação'); salvarJa(); segMostrarCodigo(cod); return; }
   if (t.id === 'srTravar') { segTravar(); return; }
-  if (t.id === 'srDesl') { janela('Desligar o login?', '<p>Os dados deste PC voltam a ficar <b>sem criptografia</b> e o app abre sem senha. Os backups novos também saem sem proteção.</p>', [['Desligar', 'dng', async () => { segLog('desligou o login'); SEG.on = false; SEG.meta = null; SEG.dek = SEG.dekRaw = SEG.admk = SEG.admkRaw = null; SEG.user = null; try { (await idbDados()); } catch (er) {} if (typeof idbGravar === 'function') await idbGravar({ seg: null }).catch(() => {}); if (typeof turnosLer === 'function') await turnosGravar(await turnosLer()); salvarJa(); segMenu(); desenhar(); aviso('Login desligado.'); }], ['Cancelar', '', null]]); return; }
+  if (t.id === 'srDesl') { janela('Desligar o login?', '<p>Os dados deste PC voltam a ficar <b>sem criptografia</b> e o app abre sem senha. Os backups novos também saem sem proteção.</p>', [['Desligar', 'dng', () => { segDesligar().catch(er => { console.error(er); aviso('Não desliguei o login: não consegui ler os dados guardados (' + er.message + '). Nada foi apagado.', 'bad'); }); }], ['Cancelar', '', null]]); return; }
 });
+/* S-007 (25/12): desligar o login. Primeiro LÊ tudo o que está criptografado (turnos guardados e fotos) e só depois
+   descarta a chave; tudo é regravado numa transação só. Se qualquer leitura falhar, nada muda e o login continua ligado. */
+async function segDesligar() {
+  salvarJa(); await _gravando;
+  const claro = {};
+  for (const ym of await turnosMeses()) { const v = (await idbLer(['turnos-' + ym]))['turnos-' + ym]; if (v) claro['turnos-' + ym] = await segAbrir(v); }
+  for (const k of await idbChaves('df_')) { const v = (await idbLer([k]))[k]; if (v) claro[k] = await segAbrir(v); }
+  segLog('desligou o login');
+  await idbGravar(Object.assign(claro, { seg: null, dia: JSON.parse(JSON.stringify(S)), cad: JSON.parse(JSON.stringify(M)) }));
+  SEG.on = false; SEG.meta = null; SEG.dek = SEG.dekRaw = SEG.admk = SEG.admkRaw = null; SEG.user = null;
+  salvarJa(); segMenu(); desenhar(); aviso('Login desligado.');
+}
 function segTrocarSenha(u) {
   const proprio = SEG.user && SEG.user.id === u.id, min = u.papel === 'admin' ? 8 : 6;
   janela('Trocar a senha de ' + u.nome, '<div class="flds"><label class="f">Nova senha (' + min + ' ou mais)<input class="in" type="password" id="stS" autocomplete="new-password"></label><label class="f">Repita<input class="in" type="password" id="stS2" autocomplete="new-password"></label></div>',

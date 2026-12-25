@@ -62,6 +62,8 @@ let _db = null;
 /** Transação de escrita com durability 'strict': o navegador só confirma depois de gravar no disco (sem isso, se o PC desligar de repente, o que estava só na memória do Windows se perde). */
 function idbTxForte(db, loja) { try { return db.transaction(loja, 'readwrite', { durability: 'strict' }); } catch (e) { return db.transaction(loja, 'readwrite'); } }
 async function idbLer(chaves) { const db = _db || (_db = await idbDados()); return new Promise((ok, falha) => { const tx = db.transaction('kv', 'readonly'), st = tx.objectStore('kv'), out = {}; chaves.forEach(k => { const q = st.get(k); q.onsuccess = () => { out[k] = q.result; }; }); tx.oncomplete = () => ok(out); tx.onerror = () => falha(tx.error); }); }
+/** Todas as chaves do banco que começam com um prefixo (ex.: 'df_', as fotos das divergências). */
+async function idbChaves(prefixo) { const db = _db || (_db = await idbDados()); return new Promise((ok, falha) => { const tx = db.transaction('kv', 'readonly'), q = tx.objectStore('kv').getAllKeys(); tx.oncomplete = () => ok((q.result || []).filter(k => String(k).indexOf(prefixo) === 0)); tx.onerror = () => falha(tx.error); }); }
 async function idbGravar(pares) { const db = _db || (_db = await idbDados()); return new Promise((ok, falha) => { const tx = idbTxForte(db, 'kv'), st = tx.objectStore('kv'); Object.keys(pares).forEach(k => st.put(pares[k], k)); tx.oncomplete = () => ok(); tx.onerror = () => falha(tx.error); tx.onabort = () => falha(tx.error || new Error('gravação cancelada')); }); }
 /** Carrega o turno (S) e os cadastros (M). Na primeira vez traz os dados que estavam no localStorage para o IndexedDB. */
 async function carregar() {

@@ -5,7 +5,7 @@
    então o app continua rápido mesmo com anos de turnos. Só sai com autorização: senha do administrador (com login) ou DESCARTAR.
    O "Baixar backup" pergunta quais meses de turnos levar. */
 'use strict';
-const _tMes = {}; let _tIdx = null, _tMesSel = null;
+const _tMes = {}, _tFalha = {}; let _tIdx = null, _tMesSel = null;
 const ymTurno = x => (s_(x && x.turno).slice(0, 7) || 'sem-data');
 const nomeMesCurto = ym => ym === 'sem-data' ? 'Sem data' : (typeof nomeMes === 'function' ? nomeMes(ym) : ym);
 /** Índice { 'AAAA-MM': quantidade }. Na primeira vez leva os turnos do formato antigo (uma chave só) para os meses. */
@@ -22,10 +22,12 @@ async function turnosIndice() {
 async function turnosMeses() { const I = await turnosIndice(); return Object.keys(I).filter(k => I[k] > 0).sort().reverse(); }
 async function turnosLerMes(ym) {
   if (_tMes[ym]) return _tMes[ym];
-  let v = null; try { v = (await idbLer(['turnos-' + ym]))['turnos-' + ym] || null; v = typeof segAbrir === 'function' ? await segAbrir(v) : v; } catch (e) { console.warn('Turnos de ' + ym + ':', e); }
+  let v = null; try { v = (await idbLer(['turnos-' + ym]))['turnos-' + ym] || null; v = typeof segAbrir === 'function' ? await segAbrir(v) : v; } catch (e) { console.warn('Turnos de ' + ym + ':', e); _tFalha[ym] = 1; return []; }   // 25/12: não guarda a falha como "mês vazio"
+  delete _tFalha[ym];
   return (_tMes[ym] = Array.isArray(v) ? v : []);
 }
 async function turnosGravarMes(ym, L) {
+  if (_tFalha[ym]) throw new Error('não consegui ler os turnos de ' + ym + ', então não gravo por cima');
   _tMes[ym] = L; const I = await turnosIndice(); if (L.length) I[ym] = L.length; else delete I[ym];
   await idbGravar({ ['turnos-' + ym]: L.length ? (typeof segFechar === 'function' ? await segFechar(L) : L) : null, turnosIdx: I });
 }
