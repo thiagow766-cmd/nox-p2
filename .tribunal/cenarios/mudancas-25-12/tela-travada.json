@@ -1,0 +1,109 @@
+{
+ "nome": "Tela travada segura o teclado, a espera continua depois do F5 e trocar a própria senha pede a atual",
+ "objetivo": "S-002, S-003, S-004",
+ "prep": "amostra",
+ "passos": [
+  {
+   "esperar": 600
+  },
+  {
+   "js": "(async()=>{ await segAtivar('CHEFE','senhateste1'); segMenu(); desenhar(); })()",
+   "nome": "liga o login"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "js": "segTravar()",
+   "nome": "trava"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "vezes": 8
+  },
+  {
+   "conferir": {
+    "js": "!document.activeElement.closest('main,nav,.app') && document.querySelector('.app').inert===true"
+   }
+  },
+  {
+   "js": "$('segS').focus()",
+   "nome": "senha"
+  },
+  {
+   "digitar": "senhateste1"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "conferir": {
+    "js": "!document.querySelector('.app').inert && !document.body.classList.contains('segon')"
+   }
+  },
+  {
+   "js": "segTrocarSenha(SEG.user)",
+   "nome": "abre trocar senha"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "digitar": "errada999"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "outrasenha9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "outrasenha9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "conferir": {
+    "js": "document.body.textContent.includes('A senha atual está errada')"
+   }
+  },
+  {
+   "js": "(()=>{ localStorage.setItem('noxp2-segerro', JSON.stringify({n:5,ate:Date.now()+60000})); SEG.erros=0; SEG.esperaAte=0; segTravar(); })()",
+   "nome": "como depois de um F5: memória zerada, 5 erros guardados"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "js": "$('segS').focus()",
+   "nome": "senha"
+  },
+  {
+   "digitar": "senhateste1"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "conferir": {
+    "js": "$('segMsg') && $('segMsg').textContent.includes('Muitas tentativas')"
+   }
+  }
+ ]
+}

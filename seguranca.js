@@ -108,6 +108,11 @@ function segSaudacao(nome) {
   const h = new Date().getHours(), oi = h >= 5 && h < 12 ? 'Bom dia' : h >= 12 && h < 18 ? 'Boa tarde' : 'Boa noite';
   const p = s_(nome).trim().split(/\s+/)[0] || ''; return oi + (p ? ', ' + p.charAt(0).toUpperCase() + p.slice(1).toLowerCase() : '');
 }
+/* S-002 (25/12): com a tela de senha na frente, o resto do app fica inerte — nem Tab nem Enter chegam atrás dela. */
+function segInerte(liga) { [...document.body.children].forEach(x => { if (x.id === 'segTela' || x.tagName === 'SCRIPT') return; if (liga) { if (!x.inert) { x.inert = true; x.dataset.segInerte = 1; } } else if (x.dataset.segInerte) { x.inert = false; delete x.dataset.segInerte; } }); }
+/* S-003 (25/12): a espera por senha errada continua depois do F5. */
+function segErrosLer() { try { const e = JSON.parse(localStorage.getItem('noxp2-segerro')) || {}; SEG.erros = Number(e.n) || 0; SEG.esperaAte = Number(e.ate) || 0; } catch (x) {} }
+function segErrosGravar() { try { if (SEG.erros) localStorage.setItem('noxp2-segerro', JSON.stringify({ n: SEG.erros, ate: SEG.esperaAte })); else localStorage.removeItem('noxp2-segerro'); } catch (x) {} }
 function segTela(modo) {
   return new Promise(ok => {
     let el = $('segTela'); if (!el) { el = document.createElement('div'); el.id = 'segTela'; document.body.appendChild(el); }
@@ -118,18 +123,19 @@ function segTela(modo) {
       '<form id="segForm" autocomplete="on"><label class="f">Usuário<select class="in" id="segU">' + us.map(u => '<option value="' + esc(u.id) + '"' + (u.id === sel ? ' selected' : '') + '>' + esc(u.nome) + '</option>'   /* tela de login: só o nome (pedido do Thiago, 09/12) */).join('') + '</select></label>' +
       '<label class="f">Senha<input class="in" type="password" id="segS" autocomplete="current-password" required></label><button class="bt pri" type="submit" id="segOk">Entrar</button><p class="segmsg" id="segMsg"></p></form>' +
       '<button class="lk" type="button" id="segEsq">Esqueci a senha</button></div>';
-    el.hidden = false; document.body.classList.add('segon');
+    el.hidden = false; document.body.classList.add('segon'); segInerte(true); segErrosLer();
+    if (typeof TV !== 'undefined' && TV.on) tvSair();
     setTimeout(() => $('segS').focus(), 30);
     $('segU').onchange = () => { const u = us.find(x => x.id === $('segU').value); $('segOi').textContent = segSaudacao(u && u.nome); };
     $('segForm').onsubmit = async ev => {
       ev.preventDefault(); const msg = $('segMsg');
       if (Date.now() < SEG.esperaAte) { msg.textContent = 'Muitas tentativas. Espere ' + Math.ceil((SEG.esperaAte - Date.now()) / 1000) + ' s.'; return; }
       $('segOk').disabled = true; msg.textContent = 'Conferindo…'; const senhaDig = $('segS').value;
-      try { const r = await segAbrirComSenha(SEG.meta, $('segU').value, senhaDig); await segAtivarSessao(r); segLog(modo === 'trava' ? 'destravou' : 'entrou');
+      try { const r = await segAbrirComSenha(SEG.meta, $('segU').value, senhaDig); await segAtivarSessao(r); segErrosGravar(); segLog(modo === 'trava' ? 'destravou' : 'entrou');
         if (typeof nuvemAoEntrar === 'function') nuvemAoEntrar(r.user, senhaDig);   /* nuvem: mesma senha, traz o que mudou em outro PC */
         try { localStorage.setItem('noxp2-ultuser', r.user.id); } catch (e) {}
-        el.hidden = true; el.innerHTML = ''; document.body.classList.remove('segon'); segMenu(); ok(r); }
-      catch (e) { SEG.erros++; if (SEG.erros >= 5) SEG.esperaAte = Date.now() + Math.min(300, 15 * Math.pow(2, SEG.erros - 5)) * 1000; segLog('senha errada', (SEG.meta.usuarios.find(u => u.id === $('segU').value) || {}).nome);
+        el.hidden = true; el.innerHTML = ''; document.body.classList.remove('segon'); segInerte(false); segMenu(); ok(r); }
+      catch (e) { SEG.erros++; if (SEG.erros >= 5) SEG.esperaAte = Date.now() + Math.min(300, 15 * Math.pow(2, SEG.erros - 5)) * 1000; segErrosGravar(); segLog('senha errada', (SEG.meta.usuarios.find(u => u.id === $('segU').value) || {}).nome);
         msg.textContent = 'Senha errada.' + (SEG.erros >= 5 ? ' Espere um pouco para tentar de novo.' : ''); $('segOk').disabled = false; $('segS').select(); }
     };
     $('segEsq').onclick = () => segEsqueci(el, ok);
@@ -148,7 +154,7 @@ function segEsqueci(el, ok) {
     m.textContent = 'Conferindo o código…';
     try { const r = await segAbrirComCodigo(SEG.meta, $('srC').value), adm = SEG.meta.usuarios.find(u => u.papel === 'admin');
       await segEmbrulhar(adm, $('srS').value, r.dekRaw, r.admkRaw); await segAtivarSessao({ user: adm, dekRaw: r.dekRaw, admkRaw: r.admkRaw }); segLog('trocou a senha pelo código de recuperação');
-      el.hidden = true; el.innerHTML = ''; document.body.classList.remove('segon'); segMenu(); if (S && M) salvarJa(); aviso('Senha do administrador trocada.'); ok({ user: adm }); }
+      el.hidden = true; el.innerHTML = ''; document.body.classList.remove('segon'); segInerte(false); segMenu(); if (S && M) salvarJa(); aviso('Senha do administrador trocada.'); ok({ user: adm }); }
     catch (e) { m.textContent = 'Código errado.'; }
   };
 }
@@ -268,10 +274,11 @@ async function segDesligar() {
 }
 function segTrocarSenha(u) {
   const proprio = SEG.user && SEG.user.id === u.id, min = u.papel === 'admin' ? 8 : 6;
-  janela('Trocar a senha de ' + u.nome, '<div class="flds"><label class="f">Nova senha (' + min + ' ou mais)<input class="in" type="password" id="stS" autocomplete="new-password"></label><label class="f">Repita<input class="in" type="password" id="stS2" autocomplete="new-password"></label></div>',
-    [['Trocar', 'pri', () => { const s = $('stS').value; if (s.length < min) { aviso('A senha precisa de ' + min + ' caracteres ou mais.', 'bad'); return false; } if (s !== $('stS2').value) { aviso('As senhas não são iguais.', 'bad'); return false; }
-      (async () => { if (typeof nuvemAtiva === 'function' && nuvemAtiva()) { const antiga = !proprio && u.senha && SEG.admk ? segBTxt(await segDecifra(SEG.admk, u.senha)) : ''; await nuvemTrocarSenha(u, antiga, s).catch(er => aviso('Nuvem: a senha não foi trocada lá (' + er.message + ').', 'bad')); }
+  janela('Trocar a senha de ' + u.nome, '<div class="flds">' + (proprio ? '<label class="f">Senha atual<input class="in" type="password" id="stA" autocomplete="current-password"></label>' : '') + '<label class="f">Nova senha (' + min + ' ou mais)<input class="in" type="password" id="stS" autocomplete="new-password"></label><label class="f">Repita<input class="in" type="password" id="stS2" autocomplete="new-password"></label></div>',
+    [['Trocar', 'pri', () => { const s = $('stS').value, atual = proprio ? $('stA').value : ''; if (proprio && !atual) { aviso('Digite a senha atual.', 'bad'); return false; } if (s.length < min) { aviso('A senha precisa de ' + min + ' caracteres ou mais.', 'bad'); return false; } if (s !== $('stS2').value) { aviso('As senhas não são iguais.', 'bad'); return false; }
+      (async () => { if (proprio) { try { await segAbrirComSenha(SEG.meta, u.id, atual); } catch (e) { aviso('A senha atual está errada. Nada mudou.', 'bad'); return; } }
+        if (typeof nuvemAtiva === 'function' && nuvemAtiva()) { const antiga = !proprio && u.senha && SEG.admk ? segBTxt(await segDecifra(SEG.admk, u.senha)) : ''; await nuvemTrocarSenha(u, antiga, s).catch(er => aviso('Nuvem: a senha não foi trocada lá (' + er.message + ').', 'bad')); }
         await segEmbrulhar(u, s, SEG.dekRaw, u.papel === 'admin' ? SEG.admkRaw : null); if (u.papel !== 'admin' && SEG.admk) u.senha = await segCifra(SEG.admk, segTxtB(s)); segLog('trocou a senha de ' + u.nome); salvarJa(); desenhar(); aviso('Senha ' + (proprio ? 'trocada.' : 'de ' + u.nome + ' trocada.')); })().catch(er => aviso('Não consegui trocar: ' + er.message, 'bad')); }], ['Cancelar', '', null]]);
   // F-264 (25/12): abre no campo; Enter passa para "Repita" e depois confirma
-  $('stS').focus(); [['stS', () => $('stS2').focus()], ['stS2', () => { const b = $('mbox').querySelector('.mbtn [data-mb="0"]'); if (b) b.click(); }]].forEach(([id, f]) => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) f(); } }));
+  $(proprio ? 'stA' : 'stS').focus(); (proprio ? [['stA', () => $('stS').focus()]] : []).concat([['stS', () => $('stS2').focus()], ['stS2', () => { const b = $('mbox').querySelector('.mbtn [data-mb="0"]'); if (b) b.click(); }]]).forEach(([id, f]) => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) f(); } }));
 }
