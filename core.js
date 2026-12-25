@@ -188,7 +188,7 @@ function mudou() { _cache = null; salvar(); }
    Desde 25/12 (pedido do dono): desfaz UM passo por vez e SÓ da tela em que se está. Cada passo guarda apenas o que mudou
    (antes e depois); o que foi mexido depois em outra tela fica como está. Só nesta sessão; Novo dia, entrar e travar zeram. */
 const UNDO = { pilha: [], base: null, t: null, parado: false, tela: '' };
-const UNDO_FORA = { hist: 1, hm: 1, trein: 1 };
+const UNDO_FORA = { hist: 1, hm: 1, trein: 1, pontosCfg: 1, pontosCfgHist: 1 };   // F-243: Ctrl+Z não mexe na regra dos pontos nem apaga o registro das mudanças
 function undoFoto() { const m = {}; Object.keys(M || {}).forEach(k => { if (!UNDO_FORA[k]) m[k] = M[k]; }); return JSON.stringify({ S, m }); }
 const undoObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const undoTxt = v => undoObj(v) ? '{' + Object.keys(v).sort().map(k => k + ':' + undoTxt(v[k])).join() + '}' : JSON.stringify(v);

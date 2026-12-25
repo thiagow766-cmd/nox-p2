@@ -112,7 +112,7 @@
    "tecla": "Control+z",
    "espera": {
     "aviso": {
-     "contem": "Desfeito"
+     "contem": "Nada para desfazer nesta tela"
     }
    }
   },

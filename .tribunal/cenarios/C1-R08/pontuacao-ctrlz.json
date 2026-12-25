@@ -64,7 +64,7 @@
   },
   {
    "conferir": {
-    "js": "PTS.palCTot===1"
+    "js": "PTS.palCTot===5"
    },
    "fotoDepois": "ctrlz"
   }
