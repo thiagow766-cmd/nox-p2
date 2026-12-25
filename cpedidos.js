@@ -31,15 +31,19 @@ function linhasControleDia() {
       out.push([t, dia, ent, rec, l, ((i.presT || {})[l] || []).join(' + '), i.cod, i.prod, tipo, fornCP(i, l), i.tipo === 'peso' ? 'kg' : unid(i), r3(ped), 0, r3(-ped), 0, 'Não separado (decisão)', '', agora]);
     });
   });
+  // item forçado "fora da pré" (F-268, aprovado 25/12): linha própria, sem pedido do sistema e sem somar com o produto
+  dadosSeparacao().forEach(g => (g.F || []).forEach(x => { const emUn = x.fin !== '' && x.fin != null;
+    out.push([t, dia, ent, rec, g.loja, 'sem pré', x.cod, x.prod, CP_FORA_PRE, '', emUn ? 'un' : 'cx', '', r3(n_(emUn ? x.fin : x.cx)), '', '', CP_FORA_PRE, '', agora]); }));
   return out;
 }
+const CP_FORA_PRE = 'Fora da pré';
 /** Envia o turno atual: substitui as linhas do mesmo turno e marca os pedidos fora do padrão. */
 function cpEnviar() {
   const novas = linhasControleDia(); if (!novas.length) return { msg: 'Nada para enviar (nenhum produto de Peso ou Unitário).', n: 0 };
   const t = novas[0][0], dn = dnum(t), velhas = (M.cp || []).filter(r => s_(r[0]) && r[0] !== t), hist = {};
-  velhas.forEach(r => { if (dnum(r[0]) < dn) (hist[r[4] + '|' + r[6]] = hist[r[4] + '|' + r[6]] || []).push([dnum(r[0]), n_(r[11])]); });
+  velhas.forEach(r => { if (r[8] !== CP_FORA_PRE && dnum(r[0]) < dn) (hist[r[4] + '|' + r[6]] = hist[r[4] + '|' + r[6]] || []).push([dnum(r[0]), n_(r[11])]); });
   let nFora = 0;
-  novas.forEach(r => { const h = (hist[r[4] + '|' + r[6]] || []).sort((a, b) => b[0] - a[0]).slice(0, CP_FORA.ult); if (h.length < CP_FORA.min) return;
+  novas.forEach(r => { if (r[8] === CP_FORA_PRE) return; const h = (hist[r[4] + '|' + r[6]] || []).sort((a, b) => b[0] - a[0]).slice(0, CP_FORA.ult); if (h.length < CP_FORA.min) return;
     const med = h.reduce((a, x) => a + x[1], 0) / h.length; if (!(med > 0)) return; const q = r[11] / med;
     if (q >= CP_FORA.alto || q <= CP_FORA.baixo) { r[16] = (q >= 1 ? '▲ +' : '▼ ') + Math.round((q - 1) * 100) + '% (média ' + nf(r3(med)) + ' ' + r[10] + ')'; nFora++; } });
   M.cp = velhas.concat(novas).sort((a, b) => dnum(a[0]) - dnum(b[0]) || Number(a[4]) - Number(b[4]) || s_(a[7]).localeCompare(s_(b[7])));
@@ -49,7 +53,7 @@ function cpEnviar() {
 }
 /* ---------- análises ---------- */
 function cpAnalises(todas) {
-  const lin = todas.map(r => ({ t: s_(r[0]), dn: dnum(r[0]), dia: s_(r[1]), loja: s_(r[4]), cod: s_(r[6]), prod: s_(r[7]), un: s_(r[10]), ped: n_(r[11]), env: r[12] === '' || r[12] == null ? null : n_(r[12]), sit: s_(r[15]), fora: s_(r[16]) }));
+  const lin = todas.filter(r => r[8] !== CP_FORA_PRE).map(r => ({ t: s_(r[0]), dn: dnum(r[0]), dia: s_(r[1]), loja: s_(r[4]), cod: s_(r[6]), prod: s_(r[7]), un: s_(r[10]), ped: n_(r[11]), env: r[12] === '' || r[12] == null ? null : n_(r[12]), sit: s_(r[15]), fora: s_(r[16]) }));
   if (!lin.length) return null;
   const ult = lin.reduce((a, x) => x.dn > a.dn ? x : a, lin[0]).t, dUlt = txtData(ult), lim = new Date(dUlt.getTime() - (CP_DIAS - 1) * 86400000), limN = ymd(lim), jan = lin.filter(x => x.dn >= limN);
   const periodo = 'Período: ' + dataTxt(lim) + ' a ' + ult + ' (últimas ' + (CP_DIAS / 7) + ' semanas).';

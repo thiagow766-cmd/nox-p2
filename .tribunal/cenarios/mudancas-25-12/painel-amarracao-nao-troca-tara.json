@@ -1,0 +1,15 @@
+{
+  "nome": "Painel: amarração de outro fornecedor não troca a tara de hoje",
+  "objetivo": "F-036: preencher Cx/camada e Camadas de um fornecedor no Painel não muda a tara sugerida nem a data da tara",
+  "tela": "#painel",
+  "prep": ["amostra", {"js": "(()=>{ const i=itens().find(x=>x.tipo==='peso'&&x.taraEf); window.__c=i.cod; const d=dec(i.cod); d.tara={forn:'',cx:'',pcs:'',te:''}; M.banco[i.cod]=[{cod:i.cod,prod:i.prod,forn:'AAA',cx:1,pcs:10,te:5,lay:5,alt:5,data:'20/12/2026'},{cod:i.cod,prod:i.prod,forn:'BBB',cx:3,pcs:10,te:5,lay:'',alt:'',data:'01/12/2026'}]; mudou(); desenhar(); })()", "nome": "duas taras; BBB sem amarração"}],
+  "passos": [
+    {"esperar": 600},
+    {"js": "(()=>{ window.__antes=achar(__c).taraSug.forn; const e=document.querySelector('[data-amb=\"'+__c+'|1|lay\"]'); if(!e){const b=document.getElementById('amTodos'); if(b) b.click();} })()", "nome": "guarda a tara de hoje"},
+    {"js": "document.querySelector('[data-amb=\"'+__c+'|1|lay\"]').focus()", "nome": "cursor na amarração do BBB"},
+    {"digitar": "6"},
+    {"tecla": "Tab"},
+    {"esperar": 400},
+    {"conferir": {"js": "__antes==='AAA' && achar(__c).taraSug.forn==='AAA' && M.banco[__c][1].lay===6 && M.banco[__c][1].data==='01/12/2026'"}}
+  ]
+}

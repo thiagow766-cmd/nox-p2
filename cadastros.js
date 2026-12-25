@@ -22,7 +22,7 @@ function amarrPainelHtml() {
   return h;
 }
 document.addEventListener('change', e => { const t = e.target; if (!t.dataset || !t.dataset.amb) return; const [c, k, f] = t.dataset.amb.split('|'), b = ((M.banco || {})[c] || [])[Number(k)]; if (!b) return;
-  const v = numV(t.value); if (v !== '' && !(v > 0)) { aviso('Só número maior que zero.', 'bad'); desenhar(); return; } b[f] = v; b.data = hojeBR(); mudou(); desenhar(); });
+  const v = numV(t.value); if (v !== '' && !(v > 0)) { aviso('Só número maior que zero.', 'bad'); desenhar(); return; } b[f] = v; mudou(); desenhar(); });   // F-036 (25/12): não muda a data da tara — senão este fornecedor virava a tara sugerida de hoje e mudava peso já lançado
 document.addEventListener('click', e => { const t = e.target;
   if (t.closest && t.closest('#amPainel > summary')) { e.preventDefault(); amAberto = !amAberto; desenhar(); return; }
   if (t.id === 'amTodos') { amTodos = !amTodos; desenhar(); return; }
