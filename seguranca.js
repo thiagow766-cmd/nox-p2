@@ -79,14 +79,21 @@ async function segEnvelope(dia, cad, turnos) {
   return JSON.stringify(Object.assign(base, { versao: 2, enc: 1, seg: segMetaPublica(), dados: await segCifra(SEG.dek, segTxtB(JSON.stringify(Object.assign({ dia, cad }, extra)))) }));
 }
 /** Abre um backup (texto ou objeto). Cifrado: usa a chave aberta (mesmo login) ou pede a senha de um usuário daquele backup. */
+/** F-258/F-275 (25/12): só entra o que tem o formato de um dia e de cadastros; arquivo vazio ou torto é recusado antes de trocar qualquer coisa. */
+function bkFormato(o) {
+  const obj = x => !!x && typeof x === 'object' && !Array.isArray(x), L = a => Array.isArray(a) && a.every(obj);
+  if (!(obj(o.dia) && L(o.dia.recs) && obj(o.cad) && obj(o.cad.banco) && Object.values(o.cad.banco).every(L) && (o.cad.hm === undefined || Array.isArray(o.cad.hm)) && ['dec', 'peso', 'colab'].every(k => o.dia[k] === undefined || obj(o.dia[k]))))
+    throw new Error('o arquivo está incompleto ou não tem os dados do NOX P2. Nada foi alterado');
+  return o;
+}
 async function segAbrirBackup(j) {
   if (typeof j === 'string') j = JSON.parse(j);
-  if (!j.enc) return { dia: j.dia, cad: j.cad, em: j.em, turnos: j.turnos };
+  if (!j.enc) return bkFormato({ dia: j.dia, cad: j.cad, em: j.em, turnos: j.turnos });
   let key = SEG.on && SEG.meta && j.seg && j.seg.id === SEG.meta.id ? SEG.dek : null, abriu = null;
   if (!key) { abriu = await segPedirSenhaBackup(j.seg); key = await segAes(abriu.dekRaw); }
   const o = JSON.parse(segBTxt(await segDecifra(key, j.dados)));
   if (abriu && !SEG.on) { SEG.meta = j.seg; SEG.meta.log = []; await segAtivarSessao(abriu); segMenu(); }   // backup de outro PC: este PC passa a usar o mesmo login
-  return { dia: o.dia, cad: o.cad, em: j.em, turnos: o.turnos };
+  return bkFormato({ dia: o.dia, cad: o.cad, em: j.em, turnos: o.turnos });
 }
 function segPedirSenhaBackup(meta) {
   return new Promise((ok, falha) => {
@@ -216,10 +223,12 @@ TELAS.seguranca = function () {
   h += '<div class="card" style="margin-top:16px"><div class="hd"><h3>Registro de acesso</h3><span class="sub">Últimas entradas, travas e senhas erradas neste PC</span></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Quando</th><th>Quem</th><th>O quê</th></tr></thead><tbody>' + (lg.length ? lg.map(x => '<tr' + (/errada/.test(x.tipo) ? ' class="pz"' : '') + '><td>' + esc(new Date(x.em).toLocaleString('pt-BR')) + '</td><td>' + esc(x.nome) + '</td><td>' + esc(x.tipo) + '</td></tr>').join('') : '<tr><td colspan="3" class="hint">Nada ainda.</td></tr>') + '</tbody></table></div></div>';
   $('v-seguranca').innerHTML = h;
 };
+async function segCodigoNovo() { const cod = segCodigo(), salt = segRnd(16), K = await segKek(segNormCod(cod), salt, SEG_ITER); SEG.meta.rec = { salt: b64e(salt), iter: SEG_ITER, dek: await segCifra(K, SEG.dekRaw), admk: await segCifra(K, SEG.admkRaw) }; segLog('gerou novo código de recuperação'); salvarJa(); segMostrarCodigo(cod); }   // F-262: só depois de confirmar
 function segMostrarCodigo(codigo) {
   janela('Código de recuperação', '<p>Guarde este código num lugar seguro (imprima ou anote). Ele é o <b>único jeito</b> de entrar se o administrador esquecer a senha. Ele não aparece de novo.</p><p style="font:700 26px/1.4 ui-monospace,Consolas,monospace;letter-spacing:3px;text-align:center;margin:16px 0">' + esc(codigo) + '</p>',
     [['Imprimir', '', () => { const w = window.open('', '_blank', 'width=480,height=320'); if (w) { const d = w.document, p = (txt, css) => { const e = d.createElement('p'); e.textContent = txt; e.style.cssText = css; d.body.appendChild(e); };
       d.title = 'NOX P2'; p('NOX P2 — código de recuperação do administrador', 'font:16px sans-serif'); p(codigo, 'font:700 28px monospace;letter-spacing:3px'); p('Gerado em ' + new Date().toLocaleString('pt-BR'), 'font:12px sans-serif'); w.print(); } return false; }], ['Já guardei', 'pri', () => { setTimeout(() => { if (document.activeElement === document.body) focarTela(); }, 60); }   /* F-263: o cursor não fica no começo da página */]]);
+  $('modal').dataset.preso = '1';   // F-262: só fecha pelo "Já guardei" (Esc ou clique fora não somem com o código)
 }
 async function segAtivar(nome, senha) {
   const r = await segCriarMeta(nome, senha);
@@ -262,7 +271,7 @@ $('v-seguranca').addEventListener('click', async e => {
     await segEmbrulhar(u, s, SEG.dekRaw, null); u.senha = await segCifra(SEG.admk, segTxtB(s)); SEG.meta.usuarios.push(u); segLog('criou o usuário ' + nome + ' (' + acNomeCargo(u.cargo) + ')'); salvarJa(); desenhar();
     if (typeof nuvemAtiva === 'function' && nuvemAtiva()) nuvemNovoMembro(u, s).then(() => { salvarJa(); aviso(nome + ' também já entra pela nuvem.'); }).catch(er => aviso('Nuvem: não consegui criar ' + nome + ' (' + er.message + ').', 'bad'));
     janela('Pessoa criada', '<p><b>' + esc(nome) + '</b> (' + esc(acNomeCargo(u.cargo)) + ') já pode entrar neste PC com a senha:</p><p style="font:700 22px ui-monospace,Consolas,monospace;text-align:center">' + esc(s) + '</p><p class="hint">Você vê essa senha de novo em Usuários → Ver.</p>'); return; }
-  if (t.id === 'srNovo') { const cod = segCodigo(), salt = segRnd(16), K = await segKek(segNormCod(cod), salt, SEG_ITER); SEG.meta.rec = { salt: b64e(salt), iter: SEG_ITER, dek: await segCifra(K, SEG.dekRaw), admk: await segCifra(K, SEG.admkRaw) }; segLog('gerou novo código de recuperação'); salvarJa(); segMostrarCodigo(cod); return; }
+  if (t.id === 'srNovo') { janela('Gerar um código novo?', '<p>O código que você guardou <b>deixa de valer</b>. Só gere se for anotar o novo agora.</p>', [['Gerar código novo', 'dng', () => { segCodigoNovo(); return false; }], ['Cancelar', '', null]], 1); return; }
   if (t.id === 'srTravar') { segTravar(); return; }
   if (t.id === 'srDesl') { janela('Desligar o login?', '<p>Os dados deste PC voltam a ficar <b>sem criptografia</b> e o app abre sem senha. Os backups novos também saem sem proteção.</p>', [['Desligar', 'dng', () => { segDesligar().catch(er => { console.error(er); aviso('Não desliguei o login: não consegui ler os dados guardados (' + er.message + '). Nada foi apagado.', 'bad'); }); }], ['Cancelar', '', null]]); return; }
 });

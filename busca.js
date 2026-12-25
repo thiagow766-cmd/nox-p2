@@ -11,11 +11,12 @@ function qkResultados(txt) {
   if (!pal.length) return R;
   // telas
   (typeof AC_FUN !== 'undefined' ? AC_FUN : []).forEach(f => { if (f[0] !== 'pontos' && qkPode(f[0]) && bate(f[1] + ' ' + f[0])) R.push({ g: 'Tela', t: f[1], s: f[4], ir: () => { location.hash = '#' + f[0]; } }); });
+  if (qkPode('seguranca') && bate('Segurança e login senha')) R.push({ g: 'Tela', t: 'Segurança e login', s: 'Senha, usuários e permissões', ir: () => { location.hash = '#seguranca'; } });
   // produtos do turno de hoje
   const hoje = {}; let T = []; try { T = S && S.recs.length ? itens(true) : []; } catch (e) {}
   T.forEach(i => { hoje[i.cod] = 1; if (!bate(i.prod + ' ' + i.cod + ' ' + (i.gtin || ''))) return;
-    R.push({ g: 'Produto de hoje', t: i.prod, s: 'Cód. ' + i.cod + ' · ' + nf(i.total) + ' ' + unid(i) + ' · ' + i.nLojas + ' lojas' + (i.tipo ? ' · ' + ({ unidade: 'Unitário', peso: 'Peso', nao_separar: 'Não separar' }[i.tipo] || '') : ' · a classificar'),
-      ir: () => { if (qkPode('triagem')) { aba = 'todos'; busca = qkNorm(i.cod); aberto[i.cod] = true; location.hash = '#triagem'; if (telaAtual === 'triagem') desenhar(); } else if (qkPode('separacao')) location.hash = '#separacao'; }, foco: '[data-it="' + CSS.escape(i.cod) + '"]' }); });
+    R.push({ g: 'Produto de hoje', t: i.prod, s: 'Cód. ' + i.cod + ' · ' + nf(i.total) + ' ' + unid(i) + ' · ' + i.nLojas + ' lojas' + (i.tipo ? ' · ' + ({ unidade: 'Unitário', peso: 'Peso', nao_separar: 'Não separar' }[i.tipo] || '') : ' · a classificar') + (i.nunca ? ' · Nunca separar' : ''),
+      ir: () => { if (qkPode('triagem')) { aba = i.nunca ? 'nunca' : 'todos'; busca = qkNorm(i.cod); aberto[i.cod] = true; location.hash = '#triagem'; if (telaAtual === 'triagem') desenhar(); } else if (qkPode('separacao')) location.hash = '#separacao'; }, foco: '[data-it="' + CSS.escape(i.cod) + '"]' }); });
   // produtos dos cadastros (não vieram hoje)
   if (qkPode('cadastros')) { const vistos = {}, add = (c, nome) => { c = cod_(c); if (!c || hoje[c] || vistos[c] || !nome || !bate(nome + ' ' + c)) return; vistos[c] = 1;
       R.push({ g: 'Produto (cadastro)', t: nome, s: 'Cód. ' + c + ' · Banco de tara e paletização', ir: () => { cadAba = 'banco'; cadBusca = qkNorm(c); location.hash = '#cadastros'; if (telaAtual === 'cadastros') desenhar(); } }); };

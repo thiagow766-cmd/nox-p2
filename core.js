@@ -188,7 +188,7 @@ function mudou() { _cache = null; salvar(); }
    Desde 25/12 (pedido do dono): desfaz UM passo por vez e SÓ da tela em que se está. Cada passo guarda apenas o que mudou
    (antes e depois); o que foi mexido depois em outra tela fica como está. Só nesta sessão; Novo dia, entrar e travar zeram. */
 const UNDO = { pilha: [], base: null, t: null, parado: false, tela: '' };
-const UNDO_FORA = { hist: 1, hm: 1, trein: 1, pontosCfg: 1, pontosCfgHist: 1 };   // F-243: Ctrl+Z não mexe na regra dos pontos nem apaga o registro das mudanças
+const UNDO_FORA = { hist: 1, trein: 1, pontosCfg: 1, pontosCfgHist: 1 };   // F-243: Ctrl+Z não mexe na regra dos pontos nem apaga o registro das mudanças
 function undoFoto() { const m = {}; Object.keys(M || {}).forEach(k => { if (!UNDO_FORA[k]) m[k] = M[k]; }); return JSON.stringify({ S, m }); }
 const undoObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const undoTxt = v => undoObj(v) ? '{' + Object.keys(v).sort().map(k => k + ':' + undoTxt(v[k])).join() + '}' : JSON.stringify(v);
@@ -575,9 +575,10 @@ function painel() {
     { t: '2. Classificou', ok: T.length > 0 && cls >= T.length, and: cls > 0 && cls < T.length, det: T.length ? cls + ' de ' + T.length + ' produtos (Peso ' + grp.peso.length + ' · Unitário ' + grp.unidade.length + ' · peso fixo ' + grp.fixo.length + ' · Não separar ' + grp.nao_separar.length + ')' : '—', ir: 'triagem' },
     { t: '3. Empilhador conferiu', ok: empL.length > 0 && cOk >= empL.length, and: cOk > 0 && cOk < empL.length, det: empL.length ? cOk + ' de ' + empL.length + ' produtos conferidos' : '—', ir: 'empilhador' },
     { t: '4. Separação das lojas', ok: false, and: Object.keys(S.fs).length > 0, det: Object.keys(S.fs).length ? Object.keys(S.fs).length + ' linhas anotadas' : 'anote na tela Separação ou imprima a folha', ir: 'separacao' },
-    { t: '5. Pesou', ok: (pTot > 0 && pOk >= pTot) || (cls > 0 && !grp.peso.length), and: pOk > 0 && pOk < pTot, det: pTot ? pOk + ' de ' + pTot + ' linhas da pesagem' : (grp.peso.length ? '—' : 'sem produtos de peso hoje'), ir: 'peso' },
+    { t: '5. Pesou', ok: (pTot > 0 && pOk >= pTot) || (cls > 0 && !grp.peso.length), and: pOk > 0 && pOk < pTot, det: !T.length ? '—' : pTot ? pOk + ' de ' + pTot + ' linhas da pesagem' : (grp.peso.length ? '—' : 'sem produtos de peso hoje'), ir: 'peso' },
     { t: '6. Gerou a memória', ok: !!S.mcTs, det: S.mcTs ? 'gerada em ' + S.mcTs : 'depois que a pesagem estiver completa', ir: 'memoria' }];
-  { const L = new Set(T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso').flatMap(i => Object.keys(i.lojas))), ok = [...L].filter(l => (S.colab || {})[l]).length;
+  { const L = new Set(T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso').flatMap(i => Object.keys(i.lojas))), comU = new Set(T.filter(i => i.tipo === 'unidade').flatMap(i => Object.keys(i.lojas))),
+      ok = [...L].filter(l => (S.colab || {})[l] || (!comU.has(l) && typeof equipeSep === 'function' && equipeSep(l, 'p').length)).length;   // F-039: loja só de peso conta pelo peso
     passos[3].ok = L.size > 0 && ok >= L.size; passos[3].and = ok > 0 && ok < L.size; passos[3].det = L.size ? ok + ' de ' + L.size + ' lojas com colaborador anotado' : '—'; }
   const alertas = [];
   const ult = M.hm.length ? M.hm[M.hm.length - 1][0] : '', visto = {};
@@ -595,11 +596,13 @@ function painel() {
    a Pesagem usa a caixa cheia do fornecedor da loja. Lote com caixas de outro fornecedor junto fica fora da conta
    (não dá para separar o peso de cada um). No "Novo dia" a média atualiza sozinha (as que mudaram >10% pedem decisão). */
 function mediaForn(cod, forn) { const m = M.medias[cod_(cod)], k = normForn(forn || ''); return m && m.f && k && m.f[k] ? m.f[k] : null; }
-function propostaMedias() {
+const chaveLote = (loja, i) => [loja, cod_(i.cod), normForn(i.forn), i.cx, i.bruto].join('|');
+/** fora: lotes que já entraram numa atualização de hoje (F-253): não contam de novo. */
+function propostaMedias(fora) {
   const P = {}, fornDia = {};
   itens().forEach(i => { fornDia[cod_(i.cod)] = s_((i.taraEf || {}).forn).trim(); });
   pesoPreenchido().lojas.forEach(L => L.itens.forEach(i => {
-    if (calcVals(i).sem || !(i.cx > 0) || !(i.bruto > 0) || (i.ext && i.ext.length)) return;
+    if (calcVals(i).sem || !(i.cx > 0) || !(i.bruto > 0) || (i.ext && i.ext.length) || (fora && fora[chaveLote(L.loja, i)])) return;
     const c = cod_(i.cod), f = s_(i.forn).trim() || fornDia[c] || '', key = c + '|' + normForn(f), v = calcVals(i);
     const p = P[key] = P[key] || { cod: c, prod: i.prod, forn: f, cx: 0, bruto: 0, liq: 0, pal: 0, lojas: [] };
     p.cx += i.cx; p.bruto += i.bruto; p.liq += v.liq; p.pal += i.pal || 0; p.lojas.push({ loja: L.loja, cx: i.cx, bruto: i.bruto, liq: v.liq });
@@ -631,7 +634,8 @@ function aplicarMedias(lista, trocarAlertas) {
     M.hm.push([hoje, p.cod, p.prod, p.forn || '', p.cx, p.novo, p.ant > 0 ? p.ant : '', p.varL, p.cheiaNova, p.cheiaAnt > 0 ? p.cheiaAnt : '', p.varC,
       p.alerta ? 'caixa mudou mais de ' + Math.round(HM_LIMITE * 100) + '%' + (p.trocou ? ' — média trocada pelo valor do dia' : ' — média normal') : '']);
   });
-  if (lista.length && S) { S.mediasEm = Date.now(); M.mediasDias = M.mediasDias || {}; M.mediasDias[S.turno] = S.mediasEm; }
+  if (lista.length && S) { S.mediasLotes = S.mediasLotes || {}; pesoPreenchido().lojas.forEach(L => L.itens.forEach(i => { S.mediasLotes[chaveLote(L.loja, i)] = 1; }));
+    S.mediasEm = Date.now(); M.mediasDias = M.mediasDias || {}; M.mediasDias[S.turno] = S.mediasEm; }
   mudou();
 }
 

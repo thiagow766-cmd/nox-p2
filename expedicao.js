@@ -215,7 +215,7 @@ function rankingFuncoes(C) {
 function periodosExp() {
   const ds = datasExp(), meses = [...new Set(ds.map(d => d.slice(0, 7)))].reverse(), out = [];
   meses.forEach(m => { out.push({ id: 'm' + m, nome: 'Mês de ' + EXP_MESES[Number(m.slice(5)) - 1].toLowerCase() + ' de ' + m.slice(0, 4), datas: ds.filter(d => d.slice(0, 7) === m) });
-    [...new Set(ds.filter(d => d.slice(0, 7) === m).map(semanaMes))].reverse().forEach((s, k, arr) => { const sx = isoD(new Date(new Date(semanaDe(s) + 'T12:00:00').getTime() + 4 * 864e5)), f = fimSemanaMes(s), fim = sx < f ? sx : f; out.push({ id: 's' + m + s, nome: '  Semana ' + (arr.length - k) + ' (' + br(s).slice(0, 5) + ' a ' + br(fim).slice(0, 5) + ')', datas: ds.filter(d => d.slice(0, 7) === m && semanaMes(d) === s) }); }); });
+    [...new Set(ds.filter(d => d.slice(0, 7) === m).map(semanaMes))].reverse().forEach((s, k, arr) => { const sx = isoD(new Date(new Date(semanaDe(s) + 'T12:00:00').getTime() + 4 * 864e5)), f = fimSemanaMes(s), fim = sx >= s && sx < f ? sx : f; out.push({ id: 's' + m + s, nome: '  Semana ' + (arr.length - k) + ' (' + br(s).slice(0, 5) + ' a ' + br(fim).slice(0, 5) + ')', datas: ds.filter(d => d.slice(0, 7) === m && semanaMes(d) === s) }); }); });
   return out;
 }
 /* ---------- PDF, planilha e comunicado ---------- */
@@ -370,7 +370,8 @@ function tagsCel(k, txt) {
 }
 
 /* ================= tela: Expedição ================= */
-let expData = null, expAba = 'dia', expSel = null, expMes = null, expPn = { modo: 'junto' }, expQk = { n: '', k: 'sep', modo: 'junto', q: '' };
+let expData = null, expAba = 'dia', expSel = null, expMes = null, expPn = { modo: 'junto' }, expQk = (() => { try { const q = JSON.parse(sessionStorage.getItem('noxp2-expQk')); if (q && q.k) return q; } catch (e) {} return { n: '', k: 'sep', modo: 'junto', q: '' }; })();   // F-166: o F5 mantém quem e qual coluna
+window.addEventListener('beforeunload', () => { try { sessionStorage.setItem('noxp2-expQk', JSON.stringify(expQk)); } catch (e) {} });
 const EXP_CURTO = { sep: 'Separador', atac: 'Atacado', fifo: 'FIFO', pesos: 'Pesos', cUni: 'Conf. unid.', cPeso: 'Conf. peso', cTot: 'Conf. total' };
 const ICO = { down: '<svg viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>', doc: '<svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4"/></svg>', rep: '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg>', pdf: '<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>', xls: '<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M10 4v16"/></svg>', mail: '<svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>', cal: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>' };
 function escolherDiaPadrao() {
@@ -453,7 +454,7 @@ function lerPainel(refazer) {
   const { k } = expSel, conf = EXP_CONF.indexOf(k) >= 0, nomes = [];
   document.querySelectorAll('#pnL [data-pn]').forEach(c => { if (c.checked) nomes.push(c.dataset.pn); });
   if (conf) return nomes.join(', ');
-  const q = n => { const el = document.querySelector('#pnL [data-pq="' + n + '"]'); return el && el.value.replace(/\D/g, '') ? Number(el.value.replace(/\D/g, '')) : null; };
+  const q = n => { const el = document.querySelector('#pnL [data-pq="' + n + '"]'); return el && /^\d+$/.test(el.value) ? Number(el.value) : null; };
   const it = nomes.map(n => ({ n, q: q(n) }));
   // F-167 (25/12): célula com grupos diferentes (ex.: "A 10, B 8 + C 5") não é remontada; só muda o nome mexido
   const G = gruposDe(expLinha(expDia(expData), expSel.l)[k] || '');
@@ -485,6 +486,8 @@ function lancarRapido() {
   itens.forEach(x => { if (lojas.indexOf(x.l) < 0) { err.push('loja ' + x.l); return; } if (!conf && x.q == null) { err.push(x.l + ' sem itens'); return; }
     const r = dia.L[x.l] || {}; gravarCel(expData, x.l, k, addNome(r[k] || '', nome, x.q, expQk.modo, conf)); feitas.push(x.l); });
   if (feitas.length) { $('qkT').value = ''; atualizarDia(); desenharPainel(); }
+  const alto = itens.filter(x => x.q > 500 && feitas.includes(x.l));
+  if (alto.length) err.push('CONFIRA a quantidade muito alta: ' + alto.map(x => x.l + ':' + x.q).join(', '));
   aviso((feitas.length ? nome + ' lançado em ' + feitas.length + ' loja(s) · ' + EXP_CURTO[k] : 'Nada lançado') + (err.length ? '. Não entendi: ' + err.join(', ') : '.'), err.length ? 'bad' : undefined);
 }
 function repetirConferentes() {
@@ -540,7 +543,8 @@ $('v-expedicao').addEventListener('click', async e => {
   if (t.id === 'pnLimpa' && expSel) { gravarCel(expData, expSel.l, expSel.k, ''); atualizarDia(); desenharPainel(); return; }
   if (t.id === 'pnFecha') { expSel = null; atualizarDia(); desenharPainel(); return; }
   if (t.id === 'pnTodas' && expSel) { const v = expLinha(expDia(expData), expSel.l)[expSel.k] || ''; if (!v) { aviso('Marque os conferentes primeiro.', 'bad'); return; }
-    const ls = calcExp(expDia(expData)).L.filter(x => x.itens !== '' || x.kg).map(x => x.loja); ls.forEach(l => gravarCel(expData, l, expSel.k, addNomes(expLinha(expDia(expData), l)[expSel.k] || '', v)));
+    const k = expSel.k, ls = calcExp(expDia(expData)).L.filter(x => k === 'cPeso' ? (x.r.pesos || x.kg) : k === 'cUni' ? (x.r.sep || x.r.atac || x.r.fifo) : (x.itens !== '' || x.kg)).map(x => x.loja);   // F-171: peso só onde teve peso, unidades só onde teve unidades
+    ls.forEach(l => gravarCel(expData, l, expSel.k, addNomes(expLinha(expDia(expData), l)[expSel.k] || '', v)));
     atualizarDia(); aviso(EXP_CURTO[expSel.k] + ' aplicado em ' + ls.length + ' loja(s).'); return; }
   if (t.id === 'expPrevD' || t.id === 'expProxD') { const ds = diasDisponiveis(), i = ds.indexOf(expData) + (t.id === 'expPrevD' ? -1 : 1); if (ds[i]) { expData = ds[i]; expSel = null; desenhar(); } return; }
   if (t.id === 'expRep') { repetirConferentes(); return; }
@@ -561,7 +565,7 @@ $('v-expedicao').addEventListener('click', async e => {
   if (t.id === 'mesXls') { if (!window.XLSX) { aviso(semLib('o gerador de planilha'), 'bad'); return; } await baixarArquivo('CONTROLE_DE_EXPEDICAO_' + nomeMes(expMes).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\W+/g, '_') + '.xlsx', planilhaMes(expMes)); return; }
   if (t.id === 'expEqSalvar') { const E = expM(), eq = [], lj = [];
     $('expEq').value.split('\n').forEach(n => { n = normE(n); if (n && n !== '-' && eq.indexOf(n) < 0) eq.push(n); });
-    $('expLj').value.split(/[\n,;]/).forEach(n => { n = n.replace(/\D/g, ''); if (n && lj.indexOf(n) < 0) lj.push(n); });
+    $('expLj').value.split(/[\s,;]+/).forEach(n => { n = n.replace(/\D/g, ''); if (n && lj.indexOf(n) < 0) lj.push(n); });
     if (!eq.length) { aviso('A equipe não pode ficar vazia.', 'bad'); return; }
     expTrocarEquipe(E, eq); E.lojas = lj.sort((a, b) => Number(a) - Number(b)); E.confAuto = normE($('expCA').value); salvar(); desenhar(); aviso('Equipe e lojas salvas.'); }
 });
@@ -571,11 +575,12 @@ $('v-expedicao').addEventListener('change', e => {
   if (t.dataset.pn !== undefined) { const lb = t.closest('label'); lb.classList.toggle('on', t.checked); const q = lb.querySelector('[data-pq]');
     if (t.checked && q && !q.value) { const outros = [...document.querySelectorAll('#pnL [data-pq]')].map(x => x.value).filter(Boolean); if (outros.length && expPn.modo === 'junto') q.value = outros[outros.length - 1]; setTimeout(() => q.focus(), 0); }
     salvarPainel(); return; }
-  if (t.dataset.pq !== undefined) { salvarPainel(); return; }
+  if (t.dataset.pq !== undefined) { if (/\D/.test(t.value)) { aviso('Itens: só número inteiro. ' + t.value + ' não foi lançado.', 'bad'); t.value = ''; } salvarPainel(); return; }
   if (t.id === 'pnTxt' && expSel) { gravarCel(expData, expSel.l, expSel.k, t.value); atualizarDia(); desenharPainel(); return; }
   if (t.dataset.kg !== undefined) { const dia = expDia(expData, true), l = t.dataset.kg, r = dia.L[l] = dia.L[l] || {}, raw = t.value.trim(), conta = /[-+*/xX×()]/.test(raw.replace(/^[-=]/, ''));
     if (conta && contaV(raw) === '') { aviso('Conta inválida no KG: use números com + − * / (ex.: 24,9+101,1).', 'bad'); atualizarDia(); return; }
     const v = conta ? n_(contaV(raw)) : n_(raw.replace(/\.(?=\d{3}(\D|$))/g, ''));
+    if (v > 50000) aviso('KG muito alto para uma loja: ' + nf(v, 0) + ' kg. Confira.', 'bad');   // F-165
     if (v > 0) r.kg = Math.round(v * 1000) / 1000; else { delete r.kg; delete r.lotes; delete r.arqs; delete r.nota; } if (!Object.keys(r).length) delete dia.L[l]; salvar(); atualizarDia(); return; }
   if (t.id === 'expDs') { expData = t.value; expSel = null; desenhar(); return; }
   if (t.id === 'mesSel') { expMes = t.value; desenhar(); return; }
@@ -584,7 +589,7 @@ $('v-expedicao').addEventListener('change', e => {
   if (t.id === 'qkK') { expQk.k = t.value; const conf = EXP_CONF.indexOf(expQk.k) >= 0;
     $('qkLb').textContent = conf ? 'Lojas (ou “todas”)' : 'Lojas e itens — loja:itens'; $('qkT').placeholder = conf ? '1 2 3 6 7  ou  todas' : '12:2  15:1  16:2';
     $('qkHint').textContent = conf ? 'Números das lojas separados por espaço. “todas” = lojas atendidas no dia.' : 'Loja sem “:itens” usa a quantidade padrão →'; $('qkExtra').style.display = conf ? 'none' : 'contents'; return; }
-  if (t.id === 'qkQ') { expQk.q = t.value.replace(/\D/g, ''); return; }
+  if (t.id === 'qkQ') { if (/\D/.test(t.value.trim())) { aviso('Quantidade padrão: só número inteiro.', 'bad'); t.value = ''; } expQk.q = t.value.trim(); return; }
   if (t.id === 'expDocx' && t.files.length) { const fs = [...t.files]; t.value = ''; importarDocxExp(fs); return; }
   if (/^expXl/.test(t.id) && t.files.length) { const f = t.files[0]; t.value = ''; trazerMesArquivo(f); }
 });
@@ -600,7 +605,8 @@ function trazerMesArquivo(f) {
     aviso(nomeMes(expMes) + ': ' + r.nd + ' dia(s) e ' + r.nl + ' linha(s) de loja trazidos' + (r.eq ? ' · equipe com ' + r.eq + ' nomes' : '') + '. Aberto no dia ' + br(expData) + (lanc.indexOf(expData) < 0 ? ' (ainda sem lançamento)' : '') + '. Relatórios em Painel da expedição.'); })
     .catch(er => aviso('Não consegui ler a planilha: ' + er.message, 'bad'));
 }
-$('v-expedicao').addEventListener('input', e => { if (e.target.dataset.pq !== undefined && expSel) { e.target.value = e.target.value.replace(/\D/g, ''); const cb = e.target.closest('label').querySelector('[data-pn]'); if (e.target.value && !cb.checked) { cb.checked = true; cb.closest('label').classList.add('on'); } salvarPainel(); } });
+$('v-expedicao').addEventListener('input', e => { if (e.target.dataset.pq !== undefined && expSel) { if (/\D/.test(e.target.value)) { aviso('Itens: só número inteiro (ex.: 15).', 'bad'); e.target.setAttribute('aria-invalid', 'true'); return; }   // F-162: "1,5" não vira 15
+    e.target.removeAttribute('aria-invalid'); const cb = e.target.closest('label').querySelector('[data-pn]'); if (e.target.value && !cb.checked) { cb.checked = true; cb.closest('label').classList.add('on'); } salvarPainel(); } });
 $('v-expedicao').addEventListener('keydown', e => { if (e.target.id === 'qkT' && e.key === 'Enter') { e.preventDefault(); lancarRapido(); } if (e.target.dataset && e.target.dataset.pq !== undefined && e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
 document.addEventListener('keydown', e => {
   if (telaAtual !== 'expedicao' || expAba !== 'dia' || !expData) return;
@@ -618,7 +624,7 @@ document.addEventListener('keydown', e => {
     if (era) aviso('Apagado · loja ' + expSel.l + ' · ' + EXP_CURTO[expSel.k] + ': estava "' + era + '".' + (cp && !expLinha(expDia(expData), expSel.l).cPeso ? ' O Conf. peso saiu junto.' : ''), 'bad'); }
   else if (e.key === 'Enter') { e.preventDefault(); const f = document.querySelector('#pnL input'); if (f) f.focus(); }
 });
-function planilhaMes(ym) { const ds = datasExp().filter(d => d.slice(0, 7) === ym); return planilhaExp(ds.length ? ds : []); }
+function planilhaMes(ym) { const ds = [...new Set(diasTrab(ym).concat(datasExp().filter(d => d.slice(0, 7) === ym)))].sort(); return planilhaExp(ds); }   // F-173: uma aba por dia de trabalho
 
 /* ================= tela: Painel da expedição ================= */
 let ppKind = 'mes', ppId = null;
@@ -659,7 +665,7 @@ TELAS.exppainel = function () {
   h += '<div class="g2" style="margin-bottom:16px"><div class="card"><div class="hd"><h3>' + evo.t + '</h3><div class="r leg"><span><i style="background:var(--acc)"></i>Itens</span><span><i style="background:var(--amb)"></i>Toneladas</span></div></div><div class="bd">' + evo.g + '</div></div>' +
     '<div class="card"><div class="hd"><h3>Ranking de separação</h3><span class="sub">itens</span></div><div class="bd">' + (rk.map(c => hbar(c.nome, c.itens, rk[0].itens, nf(c.itens, 0))).join('') || '<span class="hint">Sem lançamentos.</span>') + '</div></div></div>';
   let meio;
-  if (ppKind === 'mes' || ppKind === 'ano') { const grp = ppKind === 'mes' ? [...new Set(per.datas.map(semanaMes))].map(w => { const sx = isoD(new Date(new Date(semanaDe(w) + 'T12:00:00').getTime() + 4 * 864e5)), f = fimSemanaMes(w); return { n: br(w).slice(0, 5) + ' – ' + br(sx < f ? sx : f).slice(0, 5), ds: per.datas.filter(d => semanaMes(d) === w) }; }) : [...new Set(per.datas.map(d => d.slice(0, 7)))].map(m => ({ n: nomeMes(m).split(' ')[0], ds: per.datas.filter(d => d.slice(0, 7) === m) }));
+  if (ppKind === 'mes' || ppKind === 'ano') { const grp = ppKind === 'mes' ? [...new Set(per.datas.map(semanaMes))].map(w => { const sx = isoD(new Date(new Date(semanaDe(w) + 'T12:00:00').getTime() + 4 * 864e5)), f = fimSemanaMes(w); return { n: br(w).slice(0, 5) + ' – ' + br(sx >= w && sx < f ? sx : f).slice(0, 5), ds: per.datas.filter(d => semanaMes(d) === w) }; }) : [...new Set(per.datas.map(d => d.slice(0, 7)))].map(m => ({ n: nomeMes(m).split(' ')[0], ds: per.datas.filter(d => d.slice(0, 7) === m) }));
     meio = { t: ppKind === 'mes' ? 'Por semana' : 'Por mês', b: '<div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>' + (ppKind === 'mes' ? 'Semana' : 'Mês') + '</th><th class="n">Itens</th><th class="n">Toneladas</th><th class="n">Lojas</th><th class="n">Conf.</th></tr></thead><tbody>' + grp.map(g => { const Q = agregarExp(g.ds).T; return '<tr><td>' + esc(g.n) + '</td><td class="n">' + nf(Q.itens, 0) + '</td><td class="n">' + nf(Q.kg / 1000, 1) + '</td><td class="n">' + Q.lojas + '</td><td class="n">' + Q.totConf + '</td></tr>'; }).join('') + '</tbody></table></div>' }; }
   else meio = { t: 'Por dia', b: '<div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Dia</th><th class="n">Itens</th><th class="n">Toneladas</th><th class="n">Lojas</th><th class="n">Conf.</th></tr></thead><tbody>' + A.porDia.map(x => '<tr><td title="' + esc(dataLonga(x.d)) + '">' + esc(EXP_DSEM[new Date(x.d + 'T12:00:00').getDay()].slice(0, 3) + ' ' + br(x.d).slice(0, 5)) + '</td><td class="n">' + nf(x.itens, 0) + '</td><td class="n">' + nf(x.kg / 1000, 1) + '</td><td class="n">' + x.lojas + '</td><td class="n">' + x.totConf + '</td></tr>').join('') + '</tbody></table></div>' };
   const lj = A.porLoja.slice().sort((a, b) => b.kg - a.kg).slice(0, 8);

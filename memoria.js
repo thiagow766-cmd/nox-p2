@@ -70,7 +70,7 @@ function montarDocxXml(lojas, data) {
     corpo.push(wPar('', { sz: 12, dep: 60 }));
     fatias(l.itens).forEach((fat, fi) => {
       if (fi === 0) corpo.push(wPar('Memória de Cálculo do Peso Líquido', { b: 1, sz: 20, dep: 40 }));
-      const a0 = 2600, cw = Math.min(1800, Math.floor((14000 - a0) / fat.length)), lin = linhasCalculo(fat, fi).map(r => r.map(c => String(c).replace(',', '.')));
+      const a0 = 2600, cw = Math.min(1800, Math.floor((14000 - a0) / fat.length)), lin = linhasCalculo(fat, fi).map(r => r.map(c => String(c).replace(/,/g, '.')));
       const larg = [a0]; fat.forEach(() => larg.push(cw));
       corpo.push(wTab(larg, lin, (r, c) => ({ sz: 16, b: r === 0 || c === 0 || r >= 9, cor: r === 0 ? 'FFFFFF' : '', fill: r === 0 ? '111111' : r >= 9 ? 'D9D9D9' : '', esq: c === 0 })));
       corpo.push(wPar('', { sz: 12, dep: 60 }));

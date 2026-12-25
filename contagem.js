@@ -91,6 +91,14 @@ let ctApertado = false;
 document.addEventListener('pointerdown', () => { ctApertado = true; }, true);
 document.addEventListener('pointerup', () => { ctApertado = false; if (ctPendente && ctPendente !== document.activeElement) setTimeout(ctValer); }, true);
 $('v-contagem').addEventListener('focusout', e => { if (ctPendente === e.target && !ctApertado) setTimeout(ctValer); });
+/** F-207 (25/12): completa pelo começo do nome (pedido de 10/12), mas não adivinha quando serve a duas pessoas e avisa nome de fora. */
+function ctNome(txt) {
+  const v = normE(txt); if (!v) return '';
+  const eq = expM().equipe, igual = eq.find(x => normE(x) === v); if (igual) return igual;
+  const L = eq.filter(x => normE(x).indexOf(v) === 0); if (L.length === 1) return L[0];
+  if (L.length > 1) { aviso('"' + txt.trim() + '" serve para ' + L.join(' e ') + ': escreva mais letras.', 'bad'); return null; }
+  const n = txt.trim().toUpperCase(); aviso(n + ' não está na equipe. Se foi erro de digitação, corrija.', 'bad'); return n;
+}
 $('v-contagem').addEventListener('change', e => {
   const t = e.target;
   if (ctAdiado(t) && t.dataset.tecla && e.detail !== 'ja') { ctPendente = t; return; }
@@ -98,11 +106,16 @@ $('v-contagem').addEventListener('change', e => {
   if (t.id === 'ctDia') { contData = t.value || S.turno; desenhar(); return; }
   const c = contDia(contData, true);
   if (t.id === 'ctTodos') { if (!t.value) return; contLojas(contData).forEach(l => { const o = c.lojas[l] = c.lojas[l] || {}; if (n_(o.pal) > 0 && !o.quem) o.quem = t.value; }); salvar(); desenhar(); aviso(t.value + ' marcado nas lojas com paletes que estavam sem nome.'); return; }
-  if (t.dataset.ctp !== undefined) { const v = numV(t.value); if (v !== '' && !(v >= 0 && Number.isInteger(v))) { aviso('Paletes: só número inteiro.', 'bad'); desenhar(); return; } const o = c.lojas[t.dataset.ctp] = c.lojas[t.dataset.ctp] || {}; o.pal = v; }
-  else if (t.dataset.ctq !== undefined || t.dataset.ctk !== undefined) { const l = t.dataset.ctq !== undefined ? t.dataset.ctq : t.dataset.ctk, o = c.lojas[l] = c.lojas[l] || {}, v = normE(t.value), eq = expM().equipe, n = eq.find(x => normE(x) === v) || eq.find(x => v && normE(x).indexOf(v) === 0);
-    o[t.dataset.ctq !== undefined ? 'quem' : 'conf'] = n || (v ? t.value.trim().toUpperCase() : ''); }
-  else if (t.dataset.cff !== undefined) { const [k, f] = t.dataset.cff.split('.'), o = (c.fech = c.fech || [])[Number(k)]; if (!o) return; if (f === 'nome') { const v = normE(t.value), eq = expM().equipe; o.nome = eq.find(x => normE(x) === v) || eq.find(x => v && normE(x).indexOf(v) === 0) || (v ? t.value.trim().toUpperCase() : ''); } else { const v = numV(t.value); if (v !== '' && !(v >= 0 && Number.isInteger(v))) { aviso('Só número inteiro de pallets.', 'bad'); desenhar(); return; } o[f] = v; } }
-  else if (t.dataset.ctc !== undefined || t.dataset.ctl !== undefined) { const [k, j] = (t.dataset.ctc || t.dataset.ctl).split('.').map(Number); c.viagens[k][j][t.dataset.ctc !== undefined ? 'cam' : 'lojas'] = t.value.trim(); }
+  if (t.dataset.ctp !== undefined) { const v = numV(t.value); if (v !== '' && !(/^\d+$/.test(t.value.trim()) && v >= 0)) { aviso('Paletes: só número inteiro.', 'bad'); desenhar(); return; }   // F-210: "1e3" não vira 1000
+    if (v > 40) aviso('Loja ' + t.dataset.ctp + ' com ' + v + ' paletes: confira, é muito.', 'bad');
+    const o = c.lojas[t.dataset.ctp] = c.lojas[t.dataset.ctp] || {}; o.pal = v; }
+  else if (t.dataset.ctq !== undefined || t.dataset.ctk !== undefined) { const l = t.dataset.ctq !== undefined ? t.dataset.ctq : t.dataset.ctk, o = c.lojas[l] = c.lojas[l] || {}, n = ctNome(t.value); if (n === null) { desenhar(); return; }
+    o[t.dataset.ctq !== undefined ? 'quem' : 'conf'] = n; }
+  else if (t.dataset.cff !== undefined) { const [k, f] = t.dataset.cff.split('.'), o = (c.fech = c.fech || [])[Number(k)]; if (!o) return; if (f === 'nome') { const n = ctNome(t.value); if (n === null) { desenhar(); return; } o.nome = n; } else { const v = numV(t.value); if (v !== '' && !(v >= 0 && Number.isInteger(v))) { aviso('Só número inteiro de pallets.', 'bad'); desenhar(); return; } o[f] = v; } }
+  else if (t.dataset.ctc !== undefined || t.dataset.ctl !== undefined) { const [k, j] = (t.dataset.ctc || t.dataset.ctl).split('.').map(Number); c.viagens[k][j][t.dataset.ctc !== undefined ? 'cam' : 'lojas'] = t.value.trim();
+    if (t.dataset.ctl !== undefined) { const todas = contLojas(contData).map(String), ls = lojasDoTexto(t.value), ruins = ls.filter(l => !todas.includes(String(l))), outras = c.viagens[k].filter((x, i) => i !== j).flatMap(x => lojasDoTexto(x.lojas)).map(String), rep = ls.filter(l => outras.includes(String(l)));   // F-209
+      if (ruins.length || rep.length) aviso([ruins.length ? 'Loja que não existe: ' + ruins.join(', ') : '', rep.length ? 'Loja em dois caminhões da mesma viagem: ' + rep.join(', ') : ''].filter(Boolean).join('. ') + '.', 'bad'); } }
+  else if (t.id === 'ctConf') { c.confCracha = t.value.trim(); salvar(); return; }   // F-211: o nome digitado fica
   else return;
   Object.keys(c.lojas).forEach(l => { const o = c.lojas[l]; if (vaz(o.pal) && !o.quem && !o.conf) delete c.lojas[l]; });
   salvar(); desenhar();

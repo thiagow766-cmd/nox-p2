@@ -147,14 +147,15 @@ function acDestravarEm(el) {
 }
 /* camada 3: foto dos dados */
 let AC_FOTO = null, _acVoltando = false;
-const acJson = () => { try { return JSON.stringify(S) + '\u0001' + JSON.stringify(M); } catch (e) { return null; } };
+const acSemDrive = (k, v) => k === 'drive' ? undefined : v;   // F-261: o controle da cópia no Drive é do app, não é alteração da pessoa
+const acJson = () => { try { return JSON.stringify(S) + '\u0001' + JSON.stringify(M, acSemDrive); } catch (e) { return null; } };
 function acFotoTirar() { AC_FOTO = { v: telaAtual, u: SEG.user && SEG.user.id, d: acJson() }; }
 /** Se algo mudou numa tela de "só ver", volta os dados como estavam. Devolve true se precisou voltar. */
 function acFotoConferir() {
   if (!AC_FOTO || _acVoltando) return false;
   const agora = acJson(); if (agora === null || agora === AC_FOTO.d) return false;
   const k = AC_FOTO.d.indexOf('\u0001'); _acVoltando = true;
-  try { S = JSON.parse(AC_FOTO.d.slice(0, k)); M = JSON.parse(AC_FOTO.d.slice(k + 1)); _cache = null; } finally { _acVoltando = false; }
+  try { const drive = M.drive; S = JSON.parse(AC_FOTO.d.slice(0, k)); M = JSON.parse(AC_FOTO.d.slice(k + 1)); if (drive) M.drive = drive; _cache = null; } finally { _acVoltando = false; }
   aviso('Esta tela é somente consulta: nada foi alterado.', 'bad'); if (typeof segLog === 'function') segLog('tentou mudar a tela ' + ((acFun(AC_FOTO.v) || [AC_FOTO.v, AC_FOTO.v])[1]) + ' (só ver) — desfeito');
   return true;
 }

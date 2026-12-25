@@ -192,7 +192,7 @@ let janelaVolta = null;
 function janela(titulo, html, botoes, focoEm) {
   if ($('modal').hidden) { const a = document.activeElement; janelaVolta = a && a !== document.body ? { el: a, chaves: chavesAdiante(a, false) } : null; }
   $('mbox').innerHTML = '<h3>' + esc(titulo) + '</h3><div id="mcorpo">' + html + '</div><div class="mbtn">' + (botoes || [['Fechar', '', null]]).map((b, k) => '<button class="bt ' + (b[1] || '') + '" data-mb="' + k + '">' + esc(b[0]) + '</button>').join('') + '</div>';
-  $('modal').hidden = false; rotulosTeclado($('mbox'));
+  $('modal').hidden = false; delete $('modal').dataset.preso; delete $('modal').dataset.avisado; rotulosTeclado($('mbox'));
   $('mbox').onclick = e => { const b = e.target.closest('[data-mb]'); if (!b) return; const f = (botoes || [])[Number(b.dataset.mb)]; const r = f && f[2] ? f[2]() : undefined; if (r !== false) fecharJanela(); };
   if (focoEm === undefined) focoEm = focoSeguro(botoes);
   const bs = $('mbox').querySelectorAll('[data-mb]'), p = bs[focoEm || 0] || bs[0]; if (p) p.focus();
@@ -205,12 +205,18 @@ function focoSeguro(botoes) {
   const k = L.findIndex(b => !b[2]); return k >= 0 ? k : L.length - 1;
 }
 function fecharJanela() {
-  $('modal').hidden = true; $('mbox').innerHTML = '';
+  $('modal').hidden = true; delete $('modal').dataset.preso; $('mbox').innerHTML = '';
   const v = janelaVolta; janelaVolta = null; if (!v || !$('modal').hidden) return;
   devolverCursor(v);   // se quem fechou já pôs o cursor em outro lugar, ele fica lá
 }
-$('modal').addEventListener('click', e => { if (e.target.id === 'modal') fecharJanela(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').hidden) fecharJanela(); });
+/** preso: '1' só fecha pelo botão; '2' tem coisa digitada — o segundo Esc (ou clique fora) descarta. */
+function podeFechar() {
+  const m = $('modal'); if (!m.dataset.preso) return true; if (m.dataset.preso !== '2') return false;
+  if (Date.now() - Number(m.dataset.avisado || 0) < 5000) return true;
+  m.dataset.avisado = Date.now(); aviso('O que você digitou será perdido. Aperte Esc de novo para descartar.', 'bad'); return false;
+}
+$('modal').addEventListener('click', e => { if (e.target.id === 'modal' && podeFechar()) fecharJanela(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').hidden && podeFechar()) fecharJanela(); });
 document.addEventListener('keydown', e => {   // Tab e Shift+Tab giram dentro da janela aberta
   if (e.key !== 'Tab' || $('modal').hidden || e.ctrlKey || e.altKey || e.metaKey) return;
   if ($('qk') && !$('qk').hidden) return;   // a busca rápida por cima cuida do próprio Tab
@@ -273,6 +279,15 @@ function aplicarTema(n) { n = n === 'dark' ? 'dark' : 'light'; const r = documen
 function temaBotao(n) { const b = $('temaSeg'); if (!b) return; const t = n === 'dark' ? 'Claro' : 'Escuro', d = 'Trocar para o tema ' + t.toLowerCase(); $('temaTx').textContent = t; b.title = d; b.setAttribute('aria-label', d); }
 $('temaSeg').addEventListener('click', e => { const b = e.target.closest('[data-t]'); aplicarTema(b ? b.dataset.t : document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); });
 temaBotao(document.documentElement.dataset.theme);
+/* F-005 (25/12): Esc num campo devolve o valor que tinha quando o cursor chegou (como no Excel). */
+const escAntes = new WeakMap();
+const escCampo = t => t && t.matches && t.matches('input,textarea') && !['checkbox', 'radio', 'file', 'password', 'search', 'button'].includes(t.type);
+document.addEventListener('focusin', e => { if (escCampo(e.target)) escAntes.set(e.target, e.target.value); });
+window.addEventListener('keydown', e => {
+  const t = e.target; if (e.key !== 'Escape' || e.defaultPrevented || !escCampo(t) || !$('modal').hidden || !escAntes.has(t) || t.value === escAntes.get(t)) return;
+  e.preventDefault(); t.value = escAntes.get(t); t.dispatchEvent(new Event('input', { bubbles: true })); if (t.isConnected) t.dispatchEvent(new Event('change', { bubbles: true }));
+});
+
 /* ---------- Copiar códigos (pedido 14/12) ----------
    Clicar num código (coluna Cód./GTIN de qualquer tabela, ou no "Cód." da Triagem) copia na hora.
    O botão "Copiar cód." no alto liga/desliga (fica guardado neste PC). Triagem e Empilhador têm "Copiar códigos" (a lista toda). */
@@ -297,7 +312,15 @@ document.addEventListener('click', e => {
   const td = e.target.closest && e.target.closest('td'); if (!td || e.target.closest('input,select,button,a,textarea,label') || !cpCelula(td)) return;
   const t = td.textContent.trim(); if (t && t.length <= 20) copiarTexto(t);
 }, true);
+/* F-024 (25/12): Alt+C copia o código da linha (ou do cartão) onde o cursor está — sem mouse. */
+document.addEventListener('keydown', e => {
+  if (!e.altKey || e.ctrlKey || e.metaKey || e.code !== 'KeyC' || !cpLigado()) return;
+  const t = e.target, tr = t.closest && t.closest('tr'), cx = tr || (t.closest && t.closest('[data-it]')); if (!cx) return;
+  let cod = ''; const s = cx.querySelector('.cpc'); if (s) cod = s.dataset.cp || s.textContent.trim();
+  else if (tr) { const td = [...tr.children].find(cpCelula); if (td) cod = td.textContent.trim(); }
+  if (!cod) return; e.preventDefault(); copiarTexto(cod);
+});
 document.addEventListener('mouseover', e => { const td = e.target.closest && e.target.closest('td'); if (!td || td.dataset.cpv) return; td.dataset.cpv = cpCelula(td) ? '1' : '0'; if (td.dataset.cpv === '1') td.classList.add('cpTd'); });
-function cpDesenhar() { const b = $('cpTog'); if (!b) return; const on = cpLigado(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.title = on ? 'Copiar código: LIGADO. Clique num código (Cód./GTIN) para copiar. Clique aqui para desligar.' : 'Copiar código: desligado. Clique para ligar.'; document.documentElement.classList.toggle('cpOn', on); }
+function cpDesenhar() { const b = $('cpTog'); if (!b) return; const on = cpLigado(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.title = on ? 'Copiar código: LIGADO. Clique num código (Cód./GTIN) ou aperte Alt+C na linha para copiar. Clique aqui para desligar.' : 'Copiar código: desligado. Clique para ligar.'; document.documentElement.classList.toggle('cpOn', on); }
 if ($('cpTog')) $('cpTog').addEventListener('click', () => { try { localStorage.setItem(CP_KEY, cpLigado() ? '0' : '1'); } catch (e) {} cpDesenhar(); aviso(cpLigado() ? 'Copiar código ligado: clique num código para copiar.' : 'Copiar código desligado.'); });
 cpDesenhar();

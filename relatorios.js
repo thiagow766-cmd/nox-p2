@@ -253,7 +253,9 @@ $('v-relatorios').addEventListener('click', async e => {
   const O = opcoesPainel(relK), i = O.findIndex(o => o.id === relId), per = O[i], ant = O[i + 1] || null; if (!per) return;
   if (t.id === 'rlPdf') { const doc = relatorioPdf(relK, per, ant); if (doc) await baixarArquivo('RELATORIO_' + relK.toUpperCase() + '_' + s_(per.id).replace(/-/g, '') + '.pdf', doc.output('arraybuffer')); return; }
   if (t.id === 'rlXls') { if (!window.XLSX) { aviso(semLib('o gerador de planilha'), 'bad'); return; } await baixarArquivo('RELATORIO_' + relK.toUpperCase() + '_' + s_(per.id).replace(/-/g, '') + '.xlsx', planilhaRel(relK, per)); return; }
-  if (t.id === 'rlTxtAuto') { if (M.relTxt) delete M.relTxt[relChave(relK, per)]; salvar(); desenhar(); aviso('Texto e PDF voltaram ao automático.'); return; }
+  if (t.id === 'rlTxtAuto') { const volta = () => { if (M.relTxt) delete M.relTxt[relChave(relK, per)]; mudou(); desenhar(); aviso('Texto e PDF voltaram ao automático.'); };   // F-249: apagar o texto escrito à mão só confirmando
+    if (!relTxtEditado(relK, per)) { volta(); return; }
+    janela('Apagar o texto escrito à mão?', '<p>Volta ao texto automático deste período.</p>', [['Apagar o meu texto', 'dng', volta], ['Cancelar', '', null]], 1); return; }
   if (t.id === 'rlCopiar') { const v = $('rlTxt').value; try { await navigator.clipboard.writeText(v); aviso('Texto copiado. Cole no WhatsApp ou no e-mail.'); } catch (err) { $('rlTxt').select(); aviso('Selecionei o texto: aperte Ctrl+C para copiar.'); } return; }
 });
 $('v-relatorios').addEventListener('change', e => {

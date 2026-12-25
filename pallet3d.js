@@ -8,6 +8,8 @@ function paraPallet() { return itens().filter(i => (i.tipo === 'unidade' || i.ti
 TELAS.pallets = function () {
   const L = paraPallet(); if (!sel3d || !L.find(i => i.cod === sel3d)) sel3d = L[0] ? L[0].cod : null;
   $('plist').innerHTML = L.length ? L.map((i, k) => { const a = amarracao(i.lay); return '<button data-p="' + esc(i.cod) + '" class="' + (i.cod === sel3d && modo3d === 'prod' ? 'on' : '') + '"><span class="sw" style="background:' + CORES3D[k % CORES3D.length] + '"></span><span><b>' + esc(i.prod) + '</b><br><small class="hint">' + nf(i.calc.cx) + ' cx · ' + esc(palTxt(i.calc)) + ' · ' + (a.amarrada ? 'amarrada' : 'colunar') + '</small></span></button>'; }).join('') : '<div class="empty">Nenhum produto com amarração e caixas. Complete a Triagem primeiro.</div>';
+  { const fora = itens().filter(i => (i.tipo === 'unidade' || i.tipo === 'peso') && !L.some(x => x.cod === i.cod));   // F-130: dizer o que não entrou na conta
+    if (fora.length) $('plist').innerHTML += '<div class="hint" style="padding:10px"><b>' + fora.length + ' produto(s) fora da conta</b> (falta amarração ou caixas; complete na <a href="#triagem">Triagem</a>): ' + fora.map(i => esc(i.prod)).join(', ') + '</div>'; }
   document.querySelectorAll('#modo3d button').forEach(b => b.classList.toggle('on', b.dataset.m === modo3d));
   let leg = $('amarrLeg'); if (!leg) { leg = document.createElement('div'); leg.id = 'amarrLeg'; leg.className = 'amarr'; $('stage').appendChild(leg); }
   if (!window.THREE) { $('cap1').textContent = semLib('o 3D'); return; }
@@ -17,7 +19,7 @@ TELAS.pallets = function () {
   if (modo3d === 'prod' && grupos[0]) {
     const g = grupos[0], a = amarracao(g.lay), cor = CORES3D[L.indexOf(g) % CORES3D.length];
     $('cap1').innerHTML = '<b>' + esc(g.prod) + '</b> · ' + nf(g.calc.cx) + ' cx';
-    $('cap2').textContent = palTxt(g.calc) + ' · ' + Math.floor(g.lay) + ' cx por camada × ' + Math.floor(g.alt) + ' camadas' + (g.calc.n > 1 ? ' · na tela: 1 pallet cheio (os outros ' + (g.calc.n - 1) + ' são iguais)' + (g.calc.rest ? ' + o incompleto' : '') : '');
+    $('cap2').textContent = palTxt(g.calc) + ' · ' + Math.floor(g.lay) + ' cx por camada × ' + Math.floor(g.alt) + ' camadas' + (g.calc.n > 1 ? ' · na tela: 1 pallet cheio ' + (g.calc.n === 2 ? '(o outro é igual)' : '(os outros ' + (g.calc.n - 1) + ' são iguais)') + (g.calc.rest ? ' + o incompleto' : '') : '');
     leg.hidden = false;
     leg.innerHTML = '<b>' + a.nome + '</b><span class="hint">' + esc(a.desc) + '</span>' +
       '<div class="amarr-c"><figure>' + amarrSvg(a.A, 120, cor) + '<figcaption>Camadas 1, 3, 5…</figcaption></figure>' +

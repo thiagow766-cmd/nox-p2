@@ -1,28 +1,30 @@
 /* NOX P2 — Cadastros: banco de tara, paletização, memória de produtos, backup; médias de caixa; histórico de dias. */
 'use strict';
 let cadAba = 'banco', cadBusca = ''; let cadPend = false, amAberto = true, amTodos = false;
+const amVistos = new Set();   // F-009 (25/12): linhas completadas nesta visita ao Painel
+window.addEventListener('hashchange', () => { if (location.hash !== '#painel' && location.hash !== '') amVistos.clear(); });
 /** Amarração por fornecedor (13/12): cada linha do Banco de tara (produto + fornecedor) precisa de Cx/camada e Camadas.
     Pendente = falta um dos dois. Os produtos do pedido de hoje vêm primeiro. */
 function amarrPend() {
-  const hoje = {}; try { itens().forEach(i => { hoje[cod_(i.cod)] = 1; }); } catch (e) {}
+  const hoje = {}; try { itens().forEach(i => { codigosDe(i).forEach(c => { hoje[cod_(c)] = 1; }); }); } catch (e) {}   // F-010: código, GTIN e código no nome, como a Triagem
   const L = []; Object.keys(M.banco || {}).forEach(c => (M.banco[c] || []).forEach((b, k) => { if (!s_(b.forn).trim()) return; L.push({ c, k, b, hoje: !!hoje[cod_(c)], ok: !vaz(b.lay) && !vaz(b.alt) }); }));
   L.sort((x, y) => (y.hoje - x.hoje) || s_(x.b.prod).localeCompare(s_(y.b.prod)));
-  return { L, pend: L.filter(x => !x.ok), feitos: L.filter(x => x.ok).length };
+  return { L, pend: L.filter(x => !x.ok || amVistos.has(x.c + '|' + x.k)), feitos: L.filter(x => x.ok).length };
 }
 function amarrPainelHtml() {
   const A = amarrPend(); if (!A.L.length) return '';
-  const lim = amTodos ? A.pend.length : 8, P = A.pend.slice(0, lim), pct = Math.round(A.feitos / A.L.length * 100), nHoje = A.pend.filter(x => x.hoje).length;
+  const lim = amTodos ? A.pend.length : 8, P = A.pend.slice(0, lim), pct = Math.round(A.feitos / A.L.length * 100), nHoje = A.pend.filter(x => x.hoje && !x.ok).length;
   let h = '<details class="card pendS" id="amPainel"' + (amAberto ? ' open' : '') + '><summary id="amSum"><b>Amarração por fornecedor</b> <span class="' + (A.pend.length ? 'st w' : 'st ok') + '">' + A.feitos + ' de ' + A.L.length + ' preenchidas (' + pct + '%)</span>' + (nHoje ? ' <span class="st bad">' + nHoje + ' do pedido de hoje</span>' : '') + ' <span class="hint">vá preenchendo conforme confere no galpão — vale na Triagem para aquele fornecedor</span></summary>';
   if (!amAberto) return h + '</details>';
   h += '<div class="prog" style="margin:0 14px 8px"><i style="width:' + pct + '%"></i></div>';
   if (!A.pend.length) return h + '<p class="hint" style="padding:0 14px 12px">Tudo preenchido.</p></details>';
   h += '<div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th>Fornecedor</th><th>Cx/camada</th><th>Camadas</th><th class="n">Cx por pallet</th></tr></thead><tbody>' +
     P.map(x => { const a = 'data-amb="' + esc(x.c) + '|' + x.k + '|'; return '<tr><td>' + esc(x.c) + '</td><td class="w">' + esc(x.b.prod) + (x.hoje ? ' <span class="st bad">hoje</span>' : '') + '</td><td>' + esc(x.b.forn) + '</td><td>' + cIn(a + 'lay"', x.b.lay, 64) + '</td><td>' + cIn(a + 'alt"', x.b.alt, 64) + '</td><td class="n">' + (!vaz(x.b.lay) && !vaz(x.b.alt) ? nf(n_(x.b.lay) * n_(x.b.alt), 0) : '—') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
-    '<div class="bar" style="margin:8px 14px 12px">' + (A.pend.length > 8 ? '<button class="bt sm" id="amTodos">' + (amTodos ? 'Mostrar só 8' : 'Mostrar todas as ' + A.pend.length + ' pendentes') + '</button>' : '') + '<a class="bt sm" href="#cadastros" id="amBanco">Abrir no Banco de tara</a></div></details>';
+    '<div class="bar" style="margin:8px 14px 12px">' + (A.pend.length > 8 ? '<button class="bt sm" id="amTodos">' + (amTodos ? 'Mostrar só 8' : 'Mostrar todas as ' + A.pend.length + ' linhas') + '</button>' : '') + '<a class="bt sm" href="#cadastros" id="amBanco">Abrir no Banco de tara</a></div></details>';
   return h;
 }
 document.addEventListener('change', e => { const t = e.target; if (!t.dataset || !t.dataset.amb) return; const [c, k, f] = t.dataset.amb.split('|'), b = ((M.banco || {})[c] || [])[Number(k)]; if (!b) return;
-  const v = numV(t.value), erro = v !== '' && !(v > 0) ? 'Só número maior que zero.' : cadNumErro(f, v); if (erro) { aviso(erro, 'bad'); t.value = t.defaultValue; return; } b[f] = v; mudou(); desenhar(); });   // F-036 (25/12): não muda a data da tara — senão este fornecedor virava a tara sugerida de hoje e mudava peso já lançado
+  const v = numV(t.value), erro = v !== '' && !(v > 0) ? 'Só número maior que zero.' : cadNumErro(f, v); if (erro) { aviso(erro, 'bad'); t.value = t.defaultValue; return; } amVistos.add(c + '|' + k); b[f] = v; mudou(); desenhar(); });   // F-036 (25/12): não muda a data da tara — senão este fornecedor virava a tara sugerida de hoje e mudava peso já lançado
 document.addEventListener('click', e => { const t = e.target;
   if (t.closest && t.closest('#amPainel > summary')) { e.preventDefault(); amAberto = !amAberto; desenhar(); return; }
   if (t.id === 'amTodos') { amTodos = !amTodos; desenhar(); return; }
@@ -123,7 +125,7 @@ $('v-cadastros').addEventListener('change', async e => {
   if (t.dataset.pf) { const x = M.pal[t.dataset.pc]; x[t.dataset.pf] = numV(t.value); x.data = hojeBR(); mudou(); desenhar(); return; }
   if (t.id === 'bkArq' && t.files[0]) { try { const j0 = JSON.parse(await t.files[0].text()); if (j0.app !== 'NOX P2' || !(j0.enc || (j0.cad && j0.dia))) throw new Error('arquivo não é um backup do NOX P2'); const j = typeof segAbrirBackup === 'function' ? await segAbrirBackup(j0) : j0; if (!j.cad || !j.dia) throw new Error('backup vazio');
       janela('Restaurar backup de ' + esc(new Date(j.em).toLocaleString('pt-BR')) + '?', '<p>Substitui o dia e os cadastros deste navegador pelo backup.</p>', [['Restaurar', 'pri', async () => { if (typeof copiaAntes === 'function') await copiaAntes('restaurar backup de arquivo'); if (typeof guardarTurno === 'function') await guardarTurno('antes de restaurar backup'); S = j.dia; M = j.cad; const nt = typeof turnosJuntar === 'function' ? await turnosJuntar(j.turnos) : 0; mudou(); desenhar(); aviso('Backup restaurado.' + (nt ? ' ' + nt + ' turno(s) guardado(s) voltaram para o Histórico.' : '')); }], ['Cancelar', '', null]], 1); }
-    catch (err) { aviso('Não consegui ler o backup: ' + err.message, 'bad'); } t.value = ''; return; }
+    catch (err) { aviso('Não consegui ler o backup: ' + (err instanceof SyntaxError ? 'o arquivo está estragado ou incompleto. Escolha outro' : err.message) + '.', 'bad'); } t.value = ''; return; }
   if (t.id === 'xlArq' && t.files[0]) { try { importarPlanilha(XLSX.read(await t.files[0].arrayBuffer(), { type: 'array' })); } catch (err) { aviso('Não consegui ler a planilha: ' + err.message, 'bad'); } t.value = ''; }
 });
 $('v-cadastros').addEventListener('change', e => { if (e.target.id === 'cadPend') { cadPend = e.target.checked; desenhar(); } });

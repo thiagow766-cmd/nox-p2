@@ -40,7 +40,7 @@ function cardTri(i) {
   const c = i.calc, d = i.d, ec = esc(i.cod), u = unid(i), open = !!aberto[i.cod];
   const cls = i.tipo === 'nao_separar' ? 'ns' : (!i.tipo || pend(i)) ? 'bad' : 'done';
   let h = '<article class="it ' + cls + '" data-it="' + ec + '"><div class="ih"><input type="checkbox" data-mk="' + ec + '"' + (marcados[i.cod] ? ' checked' : '') + ' aria-label="Marcar para ações em lote">' +
-    '<div class="nm" data-act="abrir" data-c="' + ec + '"><b>' + esc(i.prod) + '</b><small>Cód. <span class="cpc" title="Clique para copiar o código">' + ec + '</span>' + (i.gtin && i.gtin !== i.cod ? ' · GTIN <span class="cpc" title="Clique para copiar o GTIN">' + esc(i.gtin) + '</span>' : '') + ' · ' + nf(i.total) + ' ' + u + ' · ' + i.nLojas + ' lojas' + (i.ns.length ? ' · ' + i.ns.length + ' fora hoje' : '') + ' · ' + S.recs.filter(r => r.cod === i.cod).length + ' pré-transf.' + (semTaraItem(i) ? ' · sem tara (peso anotado já é líquido)' : '') + '</small></div>' + statusTri(i) +
+    '<div class="nm" data-act="abrir" data-c="' + ec + '" tabindex="0" role="button" aria-expanded="' + !!aberto[i.cod] + '"><b>' + esc(i.prod) + '</b><small>Cód. <span class="cpc" title="Clique para copiar o código">' + ec + '</span>' + (i.gtin && i.gtin !== i.cod ? ' · GTIN <span class="cpc" title="Clique para copiar o GTIN">' + esc(i.gtin) + '</span>' : '') + ' · ' + nf(i.total) + ' ' + u + ' · ' + i.nLojas + ' lojas' + (i.ns.length ? ' · ' + i.ns.length + ' fora hoje' : '') + ' · ' + S.recs.filter(r => r.cod === i.cod).length + ' pré-transf.' + (semTaraItem(i) ? ' · sem tara (peso anotado já é líquido)' : '') + '</small></div>' + statusTri(i) +
     (i.nunca ? '<button class="bt sm" data-act="nunca" data-c="' + ec + '" title="Tira da lista fixa: o produto volta a aparecer na Triagem">Voltar a separar</button></div>' :
     '<div class="seg" role="group" aria-label="Tipo">' + [['unidade', 'Unitário'], ['peso', 'Peso'], ['nao_separar', 'Não separar']].map(t => '<button data-act="tipo" data-c="' + ec + '" data-v="' + t[0] + '" class="' + (i.tipo === t[0] ? 'on' : '') + '">' + t[1] + '</button>').join('') + '</div><button class="ac" data-act="nunca" data-c="' + ec + '" title="Este produto nunca é separado: some da Triagem hoje e nas próximas importações">Nunca separar</button></div>');
   const AL = alteracoes(i), np = AL.filter(a => a.st === 'pendente').length;
@@ -114,7 +114,9 @@ function divisaoPeso(i) {
         '<td><button class="ac' + (o.ex ? ' on' : '') + '" data-act="aj" data-op="ex" data-c="' + ec + '" data-l="' + el + '">' + (o.ex ? 'Mandando o pedido' : 'Mandar só o pedido') + '</button> <button class="ac" data-act="aj" data-op="0" data-c="' + ec + '" data-l="' + el + '">Limpar</button></td></tr>'; }).join('') + '</tbody></table></div>';
   return h + '<span class="hint">“Mandar só o pedido” trava a loja no pedido dela; “Fixar cx” trava a quantidade de caixas; “Alterar” troca a tara ou o pallet só daquela loja. As outras lojas se ajustam.</span></div>';
 }
-function filtraTri(L) { return L.filter(i => (aba === 'nunca' ? i.nunca : !i.nunca) && (aba === 'nunca' || aba === 'todos' || (aba === 'pend' ? pend(i) : aba === 'alt' ? alteracoes(i).length : i.tipo === aba)) && (!busca || (i.prod + ' ' + i.cod + ' ' + i.gtin).toLowerCase().includes(busca))); }
+/** F-030/F-031 (25/12): a busca ignora acento e aceita várias palavras, como o Ctrl+K. */
+function buscaBate(s) { const n = semAcento(s); return semAcento(busca).split(/\s+/).filter(Boolean).every(p => n.includes(p)); }
+function filtraTri(L) { return L.filter(i => (aba === 'nunca' ? i.nunca : !i.nunca) && (aba === 'nunca' || aba === 'todos' || (aba === 'pend' ? pend(i) : aba === 'alt' ? alteracoes(i).length : i.tipo === aba)) && buscaBate(i.prod + ' ' + i.cod + ' ' + (i.gtin || ''))); }
 TELAS.triagem = function () {
   const L0 = itens(true), L = L0.filter(i => !i.nunca), nNunca = L0.length - L.length;
   if (!(turnoDigitando && document.activeElement === $('turno'))) $('turno').value = S.turno;   // não atropela quem está digitando a data
@@ -228,10 +230,13 @@ $('v-triagem').addEventListener('change', e => {
   if (f.indexOf('aj.') === 0) { const d = dec(c), l = t.dataset.l, o = d.aj[l] = d.aj[l] || { d: 0, ex: 0 }, v = numV(t.value);
     if (f === 'aj.d') { o.d = v === '' ? 0 : v; if (o.d) o.ex = 0; } else { o.fix = v === '' ? '' : Math.max(0, Math.floor(v)); if (o.fix !== '') o.ex = 0; }
     if (!o.d && !o.ex && o.fix === '' && !o.c && vaz(o.lay)) delete d.aj[l]; depois(c); return; }
+  if (f === 'lay' || f === 'alt') { const v = numV(t.value), erro = v !== '' && !(v > 0) ? 'Só número maior que zero.' : cadNumErro(f, v); if (erro) { aviso(erro, 'bad'); t.value = t.defaultValue; return; } }   // F-131
   setCampo(c, f, t.value); depois(c);
 });
 $('v-triagem').addEventListener('toggle', e => { const d = e.target.closest && e.target.closest('[data-div]'); if (d) abertoDiv[d.dataset.div] = d.open; }, true);
-$('v-triagem').addEventListener('input', e => { if (e.target.id !== 'busca') return; busca = e.target.value.trim().toLowerCase(); const p = e.target.selectionStart; desenhar(); const b = $('busca'); b.focus(); try { b.setSelectionRange(p, p); } catch (x) {} });
+$('v-triagem').addEventListener('keydown', e => { const t = e.target; if ((e.key !== 'Enter' && e.key !== ' ') || e.ctrlKey || e.altKey || e.metaKey || !t.classList || !t.classList.contains('nm') || !t.dataset.act) return;
+  e.preventDefault(); const c = t.dataset.c; t.click(); const n = document.querySelector('#v-triagem .nm[data-c="' + CSS.escape(c) + '"]'); if (n) n.focus(); });
+$('v-triagem').addEventListener('input', e => { if (e.target.id !== 'busca') return; busca = e.target.value; const p = e.target.selectionStart; desenhar(); const b = $('busca'); b.focus(); try { b.setSelectionRange(p, p); } catch (x) {} });
 /* Data do Turno (F-032, 18/12): enquanto a pessoa digita, o navegador monta datas no meio do caminho (01/12, ano 0002,
    0020…). Gravar cada uma criava dias falsos na Expedição e chegou a regravar um dia já fechado. Agora a data digitada
    só vale com Enter. Sair do campo antes (Tab, clique, Ctrl+K, outra janela) volta para a data que estava, com aviso:
@@ -280,7 +285,7 @@ function checklistTurno() {
   const cl = T.filter(i => !i.tipo).length; add(!cl, cl ? cl + ' produto(s) ainda a classificar' : 'Todos os produtos classificados', 'triagem');
   try { const P = pesoPreenchido(), sp = Object.values(P.semPeso).reduce((a, b) => a + b, 0), tem = P.lojas.length || sp;
     if (tem) { add(!sp, sp ? sp + ' linha(s) da pesagem sem peso bruto' : 'Pesagem completa', 'peso'); add(!!S.mcTs, S.mcTs ? 'Memória de cálculo gerada (' + S.mcTs + ')' : 'Memória de cálculo ainda não gerada (PDF ou Word)', 'memoria'); } } catch (e) {}
-  try { const D = dadosSeparacao(), semU = D.filter(g => g.U.length && !equipeSep(g.loja, 'u').length).map(g => g.loja), semP = D.filter(g => g.P.length && !equipeSep(g.loja, 'p', true).length).map(g => g.loja);
+  try { const D = dadosSeparacao(), semU = D.filter(g => g.U.length && !equipeSep(g.loja, 'u').length).map(g => g.loja), semP = D.filter(g => g.P.length && !equipeSep(g.loja, 'p').length).map(g => g.loja);
     add(!semU.length && !semP.length, semU.length || semP.length ? 'Sem “quem separou”: ' + [semU.length ? 'loja ' + semU.join(', ') : '', semP.length ? 'peso da loja ' + semP.join(', ') : ''].filter(Boolean).join(' · ') : 'Quem separou cada loja anotado', 'separacao'); } catch (e) {}
   const desc = T.filter(i => (i.tipo === 'unidade' || i.tipo === 'peso') && i.calc && i.calc.P > 0), semD = desc.filter(i => !s_((S.desceu || {})[i.cod]).trim());
   if (desc.length) add(!semD.length, semD.length ? semD.length + ' produto(s) sem “quem desceu” no Empilhador' : 'Quem desceu anotado em todos os produtos', 'empilhador');
@@ -299,7 +304,7 @@ document.addEventListener('click', e => { if (e.target.closest && e.target.close
 $('novodia').addEventListener('click', () => {
   if (!S.recs.length) { aviso('O dia já está vazio.'); return; }
   // médias de caixa (14/12): atualizam sozinhas no Novo dia, por fornecedor; as que mudaram >10% pedem decisão aqui
-  let L = []; try { L = S.mediasEm ? [] : propostaMedias(); } catch (e) { console.error(e); }
+  let L = []; try { L = S.mediasEm ? (S.mediasLotes ? propostaMedias(S.mediasLotes) : []) : propostaMedias(); } catch (e) { console.error(e); }   // F-253: o que foi pesado depois de atualizar entra agora
   const al = L.filter(p => p.alerta), pc = v => v === '' ? '—' : (v > 0 ? '+' : '') + nf(v * 100, 1) + '%';
   const med = !L.length ? '' : '<p>Médias de caixa: <b>' + L.length + '</b> produto(s)/fornecedor(es) pesados hoje vão atualizar a média sozinhos.</p>' +
     (al.length ? '<p class="msg bad"><b>' + al.length + ' mudaram mais de ' + Math.round(HM_LIMITE * 100) + '%</b> (o fornecedor pode ter trocado a caixa). Escolha abaixo se ficam na média normal ou se trocam pelo valor de hoje.</p><div class="tw"><table class="lt"><thead><tr><th>Produto</th><th>Fornecedor</th><th class="n">Guardada</th><th class="n">Hoje</th><th class="n">Var.</th><th class="n">Cx cheia var.</th></tr></thead><tbody>' +
