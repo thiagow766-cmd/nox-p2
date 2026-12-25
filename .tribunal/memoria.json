@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T13:39:55.514Z",
+ "atualizado": "2026-12-25T14:11:37.205Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.18",
@@ -19767,18 +19767,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:40:00.603Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-100"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:00:30.313Z"
+   "atualizado": "2026-12-25T13:40:00.603Z"
   },
   {
    "id": "T-120",
@@ -19800,18 +19807,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:40:05.665Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-104"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:00:35.236Z"
+   "atualizado": "2026-12-25T13:40:05.665Z"
   },
   {
    "id": "T-121",
@@ -19840,18 +19854,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:40:14.485Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-099"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:00:43.897Z"
+   "atualizado": "2026-12-25T13:40:14.485Z"
   },
   {
    "id": "T-122",
@@ -19873,18 +19894,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:40:20.880Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-098"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:00:50.052Z"
+   "atualizado": "2026-12-25T13:40:20.880Z"
   },
   {
    "id": "T-123",
@@ -19906,6 +19934,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "2 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:40:25.752Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -19913,12 +19948,12 @@
     "F-097"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T21:00:54.649Z"
+   "atualizado": "2026-12-25T13:40:25.752Z"
   },
   {
    "id": "T-124",
@@ -19940,18 +19975,25 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:40:32.572Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-047"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T21:01:01.244Z"
+   "atualizado": "2026-12-25T13:40:32.572Z"
   },
   {
    "id": "T-125",
@@ -19973,16 +20015,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:40:37.512Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:01:06.112Z"
+   "atualizado": "2026-12-25T13:40:37.512Z"
   },
   {
    "id": "T-126",
@@ -20004,18 +20053,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:40:51.084Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-045"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:01:19.471Z"
+   "atualizado": "2026-12-25T13:40:51.084Z"
   },
   {
    "id": "T-127",
@@ -20037,16 +20093,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:40:56.086Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:01:24.412Z"
+   "atualizado": "2026-12-25T13:40:56.086Z"
   },
   {
    "id": "T-128",
@@ -20068,18 +20131,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:41:00.041Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-076"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:01:28.344Z"
+   "atualizado": "2026-12-25T13:41:00.041Z"
   },
   {
    "id": "T-129",
@@ -20101,18 +20171,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:41:12.332Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-116"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:01:40.510Z"
+   "atualizado": "2026-12-25T13:41:12.332Z"
   },
   {
    "id": "T-130",
@@ -20134,18 +20211,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:41:15.200Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-083"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:01:43.336Z"
+   "atualizado": "2026-12-25T13:41:15.200Z"
   },
   {
    "id": "T-131",
@@ -20167,18 +20251,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:41:18.017Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-083"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:01:46.050Z"
+   "atualizado": "2026-12-25T13:41:18.017Z"
   },
   {
    "id": "T-132",
@@ -20200,18 +20291,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:41:23.143Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-114"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:01:50.952Z"
+   "atualizado": "2026-12-25T13:41:23.143Z"
   },
   {
    "id": "T-133",
@@ -20233,18 +20331,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:41:28.165Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-114"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:01:55.839Z"
+   "atualizado": "2026-12-25T13:41:28.165Z"
   },
   {
    "id": "T-134",
@@ -20266,18 +20371,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:41:34.047Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-103"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:02:01.675Z"
+   "atualizado": "2026-12-25T13:41:34.047Z"
   },
   {
    "id": "T-135",
@@ -20299,18 +20411,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:41:40.010Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-103"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:02:07.453Z"
+   "atualizado": "2026-12-25T13:41:40.010Z"
   },
   {
    "id": "T-136",
@@ -20332,18 +20451,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:41:44.139Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-115"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:02:11.404Z"
+   "atualizado": "2026-12-25T13:41:44.139Z"
   },
   {
    "id": "T-137",
@@ -20365,18 +20491,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:41:50.058Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-117"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:02:17.279Z"
+   "atualizado": "2026-12-25T13:41:50.058Z"
   },
   {
    "id": "T-138",
@@ -20398,18 +20531,25 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:41:53.898Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-121"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T21:02:21.106Z"
+   "atualizado": "2026-12-25T13:41:53.898Z"
   },
   {
    "id": "T-139",
@@ -20431,18 +20571,25 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:41:56.887Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-124"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T21:02:24.037Z"
+   "atualizado": "2026-12-25T13:41:56.887Z"
   },
   {
    "id": "T-140",
@@ -20464,18 +20611,25 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:41:59.037Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-123"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T21:02:26.193Z"
+   "atualizado": "2026-12-25T13:41:59.037Z"
   },
   {
    "id": "T-141",
@@ -20497,18 +20651,25 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:42:01.274Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-120"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T21:02:28.403Z"
+   "atualizado": "2026-12-25T13:42:01.274Z"
   },
   {
    "id": "T-142",
@@ -20530,18 +20691,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:42:04.605Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-114"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:02:31.642Z"
+   "atualizado": "2026-12-25T13:42:04.605Z"
   },
   {
    "id": "T-143",
@@ -20563,18 +20731,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:42:08.179Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-114"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:02:35.152Z"
+   "atualizado": "2026-12-25T13:42:08.179Z"
   },
   {
    "id": "T-144",
@@ -20596,18 +20771,25 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:42:11.853Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-122"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T21:02:38.745Z"
+   "atualizado": "2026-12-25T13:42:11.853Z"
   },
   {
    "id": "T-145",
@@ -20629,18 +20811,25 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:42:19.145Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-125"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T21:02:46.291Z"
+   "atualizado": "2026-12-25T13:42:19.145Z"
   },
   {
    "id": "T-146",
@@ -20662,6 +20851,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:42:21.663Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -20669,12 +20865,12 @@
     "F-115"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:02:48.758Z"
+   "atualizado": "2026-12-25T13:42:21.663Z"
   },
   {
    "id": "T-147",
@@ -20696,18 +20892,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:42:24.916Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-126"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:02:51.757Z"
+   "atualizado": "2026-12-25T13:42:24.916Z"
   },
   {
    "id": "T-148",
@@ -20729,18 +20932,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:42:33.829Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-116"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:03:00.562Z"
+   "atualizado": "2026-12-25T13:42:33.829Z"
   },
   {
    "id": "T-149",
@@ -20762,16 +20972,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:42:36.953Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:03:03.747Z"
+   "atualizado": "2026-12-25T13:42:36.953Z"
   },
   {
    "id": "T-150",
@@ -20786,6 +21003,13 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Busca, Tab e Enter conferidos. O passo ArrowDown e o F5 só registram valores (sem conferência): não contam como prova. Legenda \"outros 1\" e sobreposição vistas no rastro e na foto."
+    },
+    {
+     "quando": "2026-12-25T13:42:44.058Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -20793,12 +21017,12 @@
     "F-134"
    ],
    "ultimo": {
-    "rodada": "C1-R04",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Busca, Tab e Enter conferidos. O passo ArrowDown e o F5 só registram valores (sem conferência): não contam como prova. Legenda \"outros 1\" e sobreposição vistas no rastro e na foto."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T21:27:18.238Z"
+   "atualizado": "2026-12-25T13:42:44.058Z"
   },
   {
    "id": "T-151",
@@ -20813,16 +21037,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Digitado por teclado; estado e legenda conferidos (3 x 120 + 71), mantém depois do F5."
+    },
+    {
+     "quando": "2026-12-25T13:42:55.334Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R04",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Digitado por teclado; estado e legenda conferidos (3 x 120 + 71), mantém depois do F5."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T21:27:18.302Z"
+   "atualizado": "2026-12-25T13:42:55.334Z"
   },
   {
    "id": "T-152",
@@ -20837,18 +21068,25 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "Conferência procura só algumas palavras de aviso; o Juiz confirmou no rastro que nenhum aviso aparece e que o código não limita o valor."
+    },
+    {
+     "quando": "2026-12-25T13:43:04.071Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-131"
    ],
    "ultimo": {
-    "rodada": "C1-R04",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "Conferência procura só algumas palavras de aviso; o Juiz confirmou no rastro que nenhum aviso aparece e que o código não limita o valor."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T21:27:18.366Z"
+   "atualizado": "2026-12-25T13:43:04.071Z"
   },
   {
    "id": "T-153",
@@ -20863,18 +21101,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Classificado e digitado por teclado; Dia inteiro mostra 13 produtos sem citar o que ficou fora."
+    },
+    {
+     "quando": "2026-12-25T13:43:10.307Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-130"
    ],
    "ultimo": {
-    "rodada": "C1-R04",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Classificado e digitado por teclado; Dia inteiro mostra 13 produtos sem citar o que ficou fora."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T21:27:18.426Z"
+   "atualizado": "2026-12-25T13:43:10.307Z"
   },
   {
    "id": "T-154",
@@ -20896,18 +21141,25 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Chega ao desenho por Tab e a imagem muda. Ressalva: a conferência é única para setas, + e - (3 de + e 3 de - se anulam), não prova o zoom sozinha; o Juiz conferiu tecla a tecla à parte."
+    },
+    {
+     "quando": "2026-12-25T13:43:18.134Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-132"
    ],
    "ultimo": {
-    "rodada": "C1-R04",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Chega ao desenho por Tab e a imagem muda. Ressalva: a conferência é única para setas, + e - (3 de + e 3 de - se anulam), não prova o zoom sozinha; o Juiz conferiu tecla a tecla à parte."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T21:31:01.387Z"
+   "atualizado": "2026-12-25T13:43:18.134Z"
   },
   {
    "id": "T-155",
@@ -20922,18 +21174,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Só teclado, três arquivos conferidos pelo aviso e foco conferido depois de cada um."
+    },
+    {
+     "quando": "2026-12-25T13:43:21.843Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-138"
    ],
    "ultimo": {
-    "rodada": "C1-R04",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Só teclado, três arquivos conferidos pelo aviso e foco conferido depois de cada um."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T21:27:18.554Z"
+   "atualizado": "2026-12-25T13:43:21.843Z"
   },
   {
    "id": "T-156",
@@ -20948,16 +21207,23 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Juiz conferiu no PDF que só há a loja 3 e nos downloads os 2 arquivos (o 2º Enter não tem conferência). Depois do F5 só há registro (mostra sep / *): não prova o filtro depois do F5."
+    },
+    {
+     "quando": "2026-12-25T13:43:34.228Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R04",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Juiz conferiu no PDF que só há a loja 3 e nos downloads os 2 arquivos (o 2º Enter não tem conferência). Depois do F5 só há registro (mostra sep / *): não prova o filtro depois do F5."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T21:27:18.613Z"
+   "atualizado": "2026-12-25T13:43:34.228Z"
   },
   {
    "id": "T-157",
@@ -20972,16 +21238,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "12 downloads com nomes conferidos e sem erro. Não confere o conteúdo dos PDFs."
+    },
+    {
+     "quando": "2026-12-25T13:43:53.079Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R04",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "12 downloads com nomes conferidos e sem erro. Não confere o conteúdo dos PDFs."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T21:27:18.673Z"
+   "atualizado": "2026-12-25T13:43:53.079Z"
   },
   {
    "id": "T-158",
@@ -20996,16 +21269,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Valor conferido depois do F5 e nome do arquivo com _retrato."
+    },
+    {
+     "quando": "2026-12-25T13:44:00.188Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R04",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Valor conferido depois do F5 e nome do arquivo com _retrato."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T21:27:18.738Z"
+   "atualizado": "2026-12-25T13:44:00.188Z"
   },
   {
    "id": "T-159",
@@ -21020,16 +21300,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "PageDown rola a página (scrollY 3024); o botão sai da vista, o que é esperado."
+    },
+    {
+     "quando": "2026-12-25T13:44:06.558Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R04",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "PageDown rola a página (scrollY 3024); o botão sai da vista, o que é esperado."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T21:27:18.807Z"
+   "atualizado": "2026-12-25T13:44:06.558Z"
   },
   {
    "id": "T-160",
@@ -21044,18 +21331,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Separação e PDF do dia avisam; Empilhador pallets baixa PDF com TOTAL 0 (conferido no PDF). A marca no registro de avisos só afeta o robô e deixa a conferência mais exigente. Resumo do dia e Não separar não testados."
+    },
+    {
+     "quando": "2026-12-25T13:44:19.774Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-137"
    ],
    "ultimo": {
-    "rodada": "C1-R04",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Separação e PDF do dia avisam; Empilhador pallets baixa PDF com TOTAL 0 (conferido no PDF). A marca no registro de avisos só afeta o robô e deixa a conferência mais exigente. Resumo do dia e Não separar não testados."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T21:27:18.869Z"
+   "atualizado": "2026-12-25T13:44:19.774Z"
   },
   {
    "id": "T-161",
@@ -21070,18 +21364,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Pesos por preparo; S.mcTs falso antes e preenchido depois do download só da loja 1; Painel mostra feito."
+    },
+    {
+     "quando": "2026-12-25T13:44:26.044Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-136"
    ],
    "ultimo": {
-    "rodada": "C1-R04",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Pesos por preparo; S.mcTs falso antes e preenchido depois do download só da loja 1; Painel mostra feito."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T21:27:18.929Z"
+   "atualizado": "2026-12-25T13:44:26.044Z"
   },
   {
    "id": "T-162",
@@ -21096,18 +21397,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Três downloads undefined_data.pdf. A marca no registro de avisos só permite ver o aviso repetido; não toca o app."
+    },
+    {
+     "quando": "2026-12-25T13:44:45.248Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "3 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-135"
    ],
    "ultimo": {
-    "rodada": "C1-R04",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Três downloads undefined_data.pdf. A marca no registro de avisos só permite ver o aviso repetido; não toca o app."
+    "juiz": "robô (regressão)",
+    "obs": "3 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T21:27:18.991Z"
+   "atualizado": "2026-12-25T13:44:45.248Z"
   },
   {
    "id": "T-163",
@@ -21235,18 +21543,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "confere a célula depois do Backspace"
+    },
+    {
+     "quando": "2026-12-25T13:44:52.398Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-159"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "confere a célula depois do Backspace"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:26:55.340Z"
+   "atualizado": "2026-12-25T13:44:52.398Z"
   },
   {
    "id": "T-168",
@@ -21268,18 +21583,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Delete no botão não apaga"
+    },
+    {
+     "quando": "2026-12-25T13:44:57.746Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-159"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Delete no botão não apaga"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:27:06.707Z"
+   "atualizado": "2026-12-25T13:44:57.746Z"
   },
   {
    "id": "T-169",
@@ -21301,18 +21623,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "conferente gravado e setas voltam à grade"
+    },
+    {
+     "quando": "2026-12-25T13:45:04.588Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-164"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "conferente gravado e setas voltam à grade"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:26:55.609Z"
+   "atualizado": "2026-12-25T13:45:04.588Z"
   },
   {
    "id": "T-170",
@@ -21327,18 +21656,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Pesagem e Expedição só por teclado; confere os dois estados"
+    },
+    {
+     "quando": "2026-12-25T13:45:18.236Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-160"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Pesagem e Expedição só por teclado; confere os dois estados"
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:05:58.351Z"
+   "atualizado": "2026-12-25T13:45:18.236Z"
   },
   {
    "id": "T-171",
@@ -21360,18 +21696,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Grupos separados e Fechar conferidos no estado e na tela"
+    },
+    {
+     "quando": "2026-12-25T13:45:25.207Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-163"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Grupos separados e Fechar conferidos no estado e na tela"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:26:55.504Z"
+   "atualizado": "2026-12-25T13:45:25.207Z"
   },
   {
    "id": "T-172",
@@ -21393,18 +21736,25 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "o PDF aparece nos arquivos baixados do rastro, mas a conferência só olha o foco"
+    },
+    {
+     "quando": "2026-12-25T13:45:31.823Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-163"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "o PDF aparece nos arquivos baixados do rastro, mas a conferência só olha o foco"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:27:06.833Z"
+   "atualizado": "2026-12-25T13:45:31.823Z"
   },
   {
    "id": "T-173",
@@ -21426,18 +21776,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "modo e texto somado conferidos"
+    },
+    {
+     "quando": "2026-12-25T13:45:39.190Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-163"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "modo e texto somado conferidos"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:27:06.767Z"
+   "atualizado": "2026-12-25T13:45:39.190Z"
   },
   {
    "id": "T-174",
@@ -21459,18 +21816,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Esc volta à grade"
+    },
+    {
+     "quando": "2026-12-25T13:45:44.648Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-164"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Esc volta à grade"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:26:55.675Z"
+   "atualizado": "2026-12-25T13:45:44.648Z"
   },
   {
    "id": "T-175",
@@ -21485,18 +21849,25 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "o app não promete um limite; vale como falta de aviso"
+    },
+    {
+     "quando": "2026-12-25T13:45:50.274Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-165"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "o app não promete um limite; vale como falta de aviso"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T22:05:58.718Z"
+   "atualizado": "2026-12-25T13:45:50.274Z"
   },
   {
    "id": "T-176",
@@ -21537,18 +21908,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "erro realista (o no lugar de 0); confere estado e aviso"
+    },
+    {
+     "quando": "2026-12-25T13:45:57.338Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-161"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "erro realista (o no lugar de 0); confere estado e aviso"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T22:05:58.870Z"
+   "atualizado": "2026-12-25T13:45:57.338Z"
   },
   {
    "id": "T-178",
@@ -21563,18 +21941,25 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "prova o comportamento; entrada rara para contagem inteira"
+    },
+    {
+     "quando": "2026-12-25T13:46:02.632Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-162"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "prova o comportamento; entrada rara para contagem inteira"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T22:05:58.947Z"
+   "atualizado": "2026-12-25T13:46:02.632Z"
   },
   {
    "id": "T-179",
@@ -21589,18 +21974,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "avisos e estado conferidos; 2:1500 é aceito (F-165)"
+    },
+    {
+     "quando": "2026-12-25T13:46:09.952Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-165"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "avisos e estado conferidos; 2:1500 é aceito (F-165)"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:05:59.013Z"
+   "atualizado": "2026-12-25T13:46:09.952Z"
   },
   {
    "id": "T-180",
@@ -21615,18 +22007,25 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "16 conferências de dia e foco passam; a última deveria conferir o colaborador, não o texto não enviado"
+    },
+    {
+     "quando": "2026-12-25T13:46:20.114Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-166"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "16 conferências de dia e foco passam; a última deveria conferir o colaborador, não o texto não enviado"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T22:05:59.079Z"
+   "atualizado": "2026-12-25T13:46:20.114Z"
   },
   {
    "id": "T-181",
@@ -21641,16 +22040,23 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "gravação e F5 provados; o PDF final só confere foco (o Juiz viu o arquivo baixado)"
+    },
+    {
+     "quando": "2026-12-25T13:46:40.599Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "gravação e F5 provados; o PDF final só confere foco (o Juiz viu o arquivo baixado)"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:05:59.147Z"
+   "atualizado": "2026-12-25T13:46:40.599Z"
   },
   {
    "id": "T-182",
@@ -21665,16 +22071,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "66+9=75 conferido"
+    },
+    {
+     "quando": "2026-12-25T13:46:44.598Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "66+9=75 conferido"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:05:59.210Z"
+   "atualizado": "2026-12-25T13:46:44.598Z"
   },
   {
    "id": "T-183",
@@ -21689,16 +22102,23 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Comunicado provado; PDF e planilha só conferem foco (o Juiz viu os dois arquivos)"
+    },
+    {
+     "quando": "2026-12-25T13:46:54.192Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Comunicado provado; PDF e planilha só conferem foco (o Juiz viu os dois arquivos)"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:05:59.276Z"
+   "atualizado": "2026-12-25T13:46:54.192Z"
   },
   {
    "id": "T-184",
@@ -21713,16 +22133,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "números e foco conferidos"
+    },
+    {
+     "quando": "2026-12-25T13:46:59.865Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "números e foco conferidos"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:05:59.336Z"
+   "atualizado": "2026-12-25T13:46:59.865Z"
   },
   {
    "id": "T-185",
@@ -21737,16 +22164,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "erro, gravação, foco e F5"
+    },
+    {
+     "quando": "2026-12-25T13:47:08.149Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "erro, gravação, foco e F5"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:05:59.401Z"
+   "atualizado": "2026-12-25T13:47:08.149Z"
   },
   {
    "id": "T-186",
@@ -21768,18 +22202,25 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "prova chegar ao quadrado, não o Enter; o Enter foi conferido pelo Juiz"
+    },
+    {
+     "quando": "2026-12-25T13:47:12.414Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-157"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "prova chegar ao quadrado, não o Enter; o Enter foi conferido pelo Juiz"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:26:55.272Z"
+   "atualizado": "2026-12-25T13:47:12.414Z"
   },
   {
    "id": "T-187",
@@ -21794,16 +22235,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "indicadores contra a conta e F5"
+    },
+    {
+     "quando": "2026-12-25T13:47:16.235Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "indicadores contra a conta e F5"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:05:59.531Z"
+   "atualizado": "2026-12-25T13:47:16.235Z"
   },
   {
    "id": "T-188",
@@ -21818,16 +22266,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "foco volta ao mesmo botão"
+    },
+    {
+     "quando": "2026-12-25T13:47:20.913Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "foco volta ao mesmo botão"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:05:59.602Z"
+   "atualizado": "2026-12-25T13:47:20.913Z"
   },
   {
    "id": "T-189",
@@ -21842,18 +22297,25 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "teste de tela, sem teclado; sábado extra posto no preparo"
+    },
+    {
+     "quando": "2026-12-25T13:47:22.846Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-158"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "teste de tela, sem teclado; sábado extra posto no preparo"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T22:05:59.683Z"
+   "atualizado": "2026-12-25T13:47:22.846Z"
   },
   {
    "id": "T-190",
@@ -21868,16 +22330,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "quadro e foco de volta conferidos"
+    },
+    {
+     "quando": "2026-12-25T13:47:27.117Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "quadro e foco de volta conferidos"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:05:59.757Z"
+   "atualizado": "2026-12-25T13:47:27.117Z"
   },
   {
    "id": "T-191",
@@ -21892,16 +22361,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "o endereço é o próprio assunto"
+    },
+    {
+     "quando": "2026-12-25T13:47:34.061Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "o endereço é o próprio assunto"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:05:59.828Z"
+   "atualizado": "2026-12-25T13:47:34.061Z"
   },
   {
    "id": "T-192",
@@ -21930,18 +22406,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Ctrl+K não abre nada atrás da TV"
+    },
+    {
+     "quando": "2026-12-25T13:47:39.421Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-156"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Ctrl+K não abre nada atrás da TV"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:27:06.642Z"
+   "atualizado": "2026-12-25T13:47:39.421Z"
   },
   {
    "id": "T-193",
@@ -21956,16 +22439,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "mudança simulada declarada no objetivo"
+    },
+    {
+     "quando": "2026-12-25T13:47:43.740Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "mudança simulada declarada no objetivo"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:05:59.964Z"
+   "atualizado": "2026-12-25T13:47:43.740Z"
   },
   {
    "id": "T-194",
@@ -21987,18 +22477,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Tab fica na TV e Sair devolve o cursor ao botão"
+    },
+    {
+     "quando": "2026-12-25T13:47:48.624Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-156"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Tab fica na TV e Sair devolve o cursor ao botão"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:27:06.567Z"
+   "atualizado": "2026-12-25T13:47:48.624Z"
   },
   {
    "id": "T-195",
@@ -22013,18 +22510,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "32 linhas medidas contra a tela e foto"
+    },
+    {
+     "quando": "2026-12-25T13:47:54.281Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-155"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "32 linhas medidas contra a tela e foto"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T22:06:00.105Z"
+   "atualizado": "2026-12-25T13:47:54.281Z"
   },
   {
    "id": "T-196",
@@ -22039,18 +22543,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "32 linhas medidas contra a tela e foto"
+    },
+    {
+     "quando": "2026-12-25T13:47:59.952Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-155"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "32 linhas medidas contra a tela e foto"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T22:06:00.174Z"
+   "atualizado": "2026-12-25T13:47:59.952Z"
   },
   {
    "id": "T-197",
@@ -22065,16 +22576,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "texto e Esc"
+    },
+    {
+     "quando": "2026-12-25T13:48:03.355Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "texto e Esc"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:06:00.239Z"
+   "atualizado": "2026-12-25T13:48:03.355Z"
   },
   {
    "id": "T-198",
@@ -22089,16 +22607,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "espera real de 20 s"
+    },
+    {
+     "quando": "2026-12-25T13:48:49.581Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "espera real de 20 s"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:06:00.314Z"
+   "atualizado": "2026-12-25T13:48:49.581Z"
   },
   {
    "id": "T-199",
@@ -22113,18 +22638,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "peso conferido no estado"
+    },
+    {
+     "quando": "2026-12-25T13:48:57.554Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-175"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "peso conferido no estado"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:26:55.736Z"
+   "atualizado": "2026-12-25T13:48:57.554Z"
   },
   {
    "id": "T-200",
@@ -22139,18 +22671,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "célula conferida no estado; Voltar por history.back"
+    },
+    {
+     "quando": "2026-12-25T13:49:05.622Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-176"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "célula conferida no estado; Voltar por history.back"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:26:55.800Z"
+   "atualizado": "2026-12-25T13:49:05.622Z"
   },
   {
    "id": "T-201",
@@ -22165,18 +22704,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "célula conferida no estado; Voltar por history.back"
+    },
+    {
+     "quando": "2026-12-25T13:49:13.332Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-176"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "célula conferida no estado; Voltar por history.back"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:26:55.863Z"
+   "atualizado": "2026-12-25T13:49:13.332Z"
   },
   {
    "id": "T-202",
@@ -22191,18 +22737,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "texto da célula conferido"
+    },
+    {
+     "quando": "2026-12-25T13:49:19.826Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-177"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "texto da célula conferido"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:26:55.939Z"
+   "atualizado": "2026-12-25T13:49:19.826Z"
   },
   {
    "id": "T-203",
@@ -22217,18 +22770,25 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "alcance medido com eventos de tecla gerados por código"
+    },
+    {
+     "quando": "2026-12-25T13:49:24.334Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-178"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "alcance medido com eventos de tecla gerados por código"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:26:56.008Z"
+   "atualizado": "2026-12-25T13:49:24.334Z"
   },
   {
    "id": "T-204",
@@ -22243,18 +22803,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "compara o estilo e a foto confirma"
+    },
+    {
+     "quando": "2026-12-25T13:49:28.263Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-179"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "compara o estilo e a foto confirma"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:26:56.078Z"
+   "atualizado": "2026-12-25T13:49:28.263Z"
   },
   {
    "id": "T-205",
@@ -22276,18 +22843,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "C1-R10: refeito como pedido (confere TV desligada e foco na janela antes do Esc)"
+    },
+    {
+     "quando": "2026-12-25T13:49:33.257Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-180"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "C1-R10: refeito como pedido (confere TV desligada e foco na janela antes do Esc)"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T04:34:43.731Z"
+   "atualizado": "2026-12-25T13:49:33.257Z"
   },
   {
    "id": "T-206",
@@ -22309,18 +22883,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "C1-R10: refeito como pedido (aviso com 'Conf. peso saiu junto' e campos vazios)"
+    },
+    {
+     "quando": "2026-12-25T13:49:37.875Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-181"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "C1-R10: refeito como pedido (aviso com 'Conf. peso saiu junto' e campos vazios)"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T04:34:43.792Z"
+   "atualizado": "2026-12-25T13:49:37.875Z"
   },
   {
    "id": "T-207",
@@ -22342,18 +22923,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Rodado de novo e passa na v0.29.13; regressão da Expedição sem piora."
+    },
+    {
+     "quando": "2026-12-25T13:49:43.579Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-182"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Rodado de novo e passa na v0.29.13; regressão da Expedição sem piora."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T23:04:07.651Z"
+   "atualizado": "2026-12-25T13:49:43.579Z"
   },
   {
    "id": "T-208",
@@ -22375,18 +22963,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Rodado de novo e passa na v0.29.13; regressão da Expedição sem piora."
+    },
+    {
+     "quando": "2026-12-25T13:49:48.642Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-182"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Rodado de novo e passa na v0.29.13; regressão da Expedição sem piora."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T23:04:07.714Z"
+   "atualizado": "2026-12-25T13:49:48.642Z"
   },
   {
    "id": "T-209",
@@ -22401,18 +22996,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "total conferido no estado"
+    },
+    {
+     "quando": "2026-12-25T13:49:53.486Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-167"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "total conferido no estado"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T22:26:56.446Z"
+   "atualizado": "2026-12-25T13:49:53.486Z"
   },
   {
    "id": "T-210",
@@ -22427,18 +23029,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "kg do dia anterior conferido no estado"
+    },
+    {
+     "quando": "2026-12-25T13:49:59.040Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-168"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "kg do dia anterior conferido no estado"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T22:26:56.518Z"
+   "atualizado": "2026-12-25T13:49:59.040Z"
   },
   {
    "id": "T-211",
@@ -22453,18 +23062,25 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "prova a soma com .docx de outro peso; o mesmo peso duas vezes vem do código"
+    },
+    {
+     "quando": "2026-12-25T13:50:05.470Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-169"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "prova a soma com .docx de outro peso; o mesmo peso duas vezes vem do código"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T22:26:56.585Z"
+   "atualizado": "2026-12-25T13:50:05.470Z"
   },
   {
    "id": "T-212",
@@ -22486,18 +23102,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "lojas sem Pesos listadas"
+    },
+    {
+     "quando": "2026-12-25T13:50:09.172Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-171"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "lojas sem Pesos listadas"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T22:27:06.976Z"
+   "atualizado": "2026-12-25T13:50:09.172Z"
   },
   {
    "id": "T-213",
@@ -22512,18 +23135,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "abas lidas da própria planilha"
+    },
+    {
+     "quando": "2026-12-25T13:50:12.165Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-173"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "abas lidas da própria planilha"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T22:26:56.765Z"
+   "atualizado": "2026-12-25T13:50:12.165Z"
   },
   {
    "id": "T-214",
@@ -22538,18 +23168,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "janela no topo"
+    },
+    {
+     "quando": "2026-12-25T13:50:16.630Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-180"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "janela no topo"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T22:27:06.905Z"
+   "atualizado": "2026-12-25T13:50:16.630Z"
   },
   {
    "id": "T-215",
@@ -22564,18 +23201,25 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "o nome é tirado por preparo, não digitado; o salvar é por teclado"
+    },
+    {
+     "quando": "2026-12-25T13:50:21.423Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-170"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "o nome é tirado por preparo, não digitado; o salvar é por teclado"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T22:27:13.575Z"
+   "atualizado": "2026-12-25T13:50:21.423Z"
   },
   {
    "id": "T-216",
@@ -22590,18 +23234,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Peso e 2 divergências digitados; um Ctrl+Z zera M.div e S.peso. Rodado de novo, igual."
+    },
+    {
+     "quando": "2026-12-25T13:50:37.270Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-183"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Peso e 2 divergências digitados; um Ctrl+Z zera M.div e S.peso. Rodado de novo, igual."
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T23:04:05.900Z"
+   "atualizado": "2026-12-25T13:50:37.270Z"
   },
   {
    "id": "T-217",
@@ -22616,16 +23267,23 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Prova que Enter repetido em Salvar não duplica; \"Salvar e lançar outro\", citado no objetivo, não foi testado."
+    },
+    {
+     "quando": "2026-12-25T13:50:44.572Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Prova que Enter repetido em Salvar não duplica; \"Salvar e lançar outro\", citado no objetivo, não foi testado."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T23:04:05.964Z"
+   "atualizado": "2026-12-25T13:50:44.572Z"
   },
   {
    "id": "T-218",
@@ -22640,18 +23298,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Loja 999 e recebido -5000 gravados (estado no passo 14)."
+    },
+    {
+     "quando": "2026-12-25T13:50:51.539Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-188"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Loja 999 e recebido -5000 gravados (estado no passo 14)."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T23:04:06.026Z"
+   "atualizado": "2026-12-25T13:50:51.539Z"
   },
   {
    "id": "T-219",
@@ -22666,18 +23331,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "29O,5 gravado como rec 0 (passos 14-15)."
+    },
+    {
+     "quando": "2026-12-25T13:50:59.022Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-184"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "29O,5 gravado como rec 0 (passos 14-15)."
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T23:04:06.088Z"
+   "atualizado": "2026-12-25T13:50:59.022Z"
   },
   {
    "id": "T-220",
@@ -22692,16 +23364,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Conferido no estado: 1.068,5 e 1.062 entram como 1068,5 e 1062."
+    },
+    {
+     "quando": "2026-12-25T13:51:06.451Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R06",
-    "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Conferido no estado: 1.068,5 e 1.062 entram como 1068,5 e 1062."
+    "rodada": null,
+    "resultado": "falhou",
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T23:04:06.160Z"
+   "atualizado": "2026-12-25T13:51:06.451Z"
   },
   {
    "id": "T-221",
@@ -22716,18 +23395,25 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "Foco volta ao botão (bom) e o digitado some. Guardar rascunho é proposta, não decisão do dono."
+    },
+    {
+     "quando": "2026-12-25T13:51:11.115Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-189"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "Foco volta ao botão (bom) e o digitado some. Guardar rascunho é proposta, não decisão do dono."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T23:04:06.224Z"
+   "atualizado": "2026-12-25T13:51:11.115Z"
   },
   {
    "id": "T-222",
@@ -22742,18 +23428,25 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "Perda no F5 comprovada; F5 logo depois de digitar o dono já mandou não mexer (D-007)."
+    },
+    {
+     "quando": "2026-12-25T13:51:18.058Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-189"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "Perda no F5 comprovada; F5 logo depois de digitar o dono já mandou não mexer (D-007)."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T23:04:06.292Z"
+   "atualizado": "2026-12-25T13:51:18.058Z"
   },
   {
    "id": "T-223",
@@ -22768,16 +23461,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Registro, recebido 290 e contador do menu conferidos depois do F5."
+    },
+    {
+     "quando": "2026-12-25T13:51:27.003Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Registro, recebido 290 e contador do menu conferidos depois do F5."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T23:04:06.353Z"
+   "atualizado": "2026-12-25T13:51:27.003Z"
   },
   {
    "id": "T-224",
@@ -22799,18 +23499,25 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Passa na v0.29.14; quadros do alto só mostrados, não conferidos."
+    },
+    {
+     "quando": "2026-12-25T13:51:33.460Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-186"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Passa na v0.29.14; quadros do alto só mostrados, não conferidos."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T23:19:59.448Z"
+   "atualizado": "2026-12-25T13:51:33.460Z"
   },
   {
    "id": "T-225",
@@ -22832,18 +23539,25 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Cursor no Recebido depois do Usar (passo 12, só mostrado); 290,2 em item de unidades não é dado realista."
+    },
+    {
+     "quando": "2026-12-25T13:51:41.350Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-187"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Cursor no Recebido depois do Usar (passo 12, só mostrado); 290,2 em item de unidades não é dado realista."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T23:19:59.509Z"
+   "atualizado": "2026-12-25T13:51:41.350Z"
   },
   {
    "id": "T-226",
@@ -22858,18 +23572,25 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "Dica sem a contagem de aceitas comprovada. A geração de PDF e planilha só tem semErros como conferência (o aviso \"Arquivo salvo\" está no rastro)."
+    },
+    {
+     "quando": "2026-12-25T13:51:49.016Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-190"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "Dica sem a contagem de aceitas comprovada. A geração de PDF e planilha só tem semErros como conferência (o aviso \"Arquivo salvo\" está no rastro)."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T23:04:06.557Z"
+   "atualizado": "2026-12-25T13:51:49.016Z"
   },
   {
    "id": "T-227",
@@ -22891,18 +23612,25 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Com linhas na lista o Tab chega a + Nova. Lista vazia e aba Painel foram conferidas à parte pelo Juiz (vai ao menu)."
+    },
+    {
+     "quando": "2026-12-25T13:51:55.098Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-186"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Com linhas na lista o Tab chega a + Nova. Lista vazia e aba Painel foram conferidas à parte pelo Juiz (vai ao menu)."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T23:19:59.389Z"
+   "atualizado": "2026-12-25T13:51:55.098Z"
   },
   {
    "id": "T-228",
@@ -22924,18 +23652,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Refeito: Tab chega à linha, Enter abre, status aceito e salvo conferidos no estado."
+    },
+    {
+     "quando": "2026-12-25T13:52:02.469Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-185"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Refeito: Tab chega à linha, Enter abre, status aceito e salvo conferidos no estado."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T23:19:59.143Z"
+   "atualizado": "2026-12-25T13:52:02.469Z"
   },
   {
    "id": "T-229",
@@ -22950,16 +23685,23 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Foco e ausência de erro conferidos nas 8 abas trocadas; conteúdo só conferido no Ranking."
+    },
+    {
+     "quando": "2026-12-25T13:52:08.466Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Foco e ausência de erro conferidos nas 8 abas trocadas; conteúdo só conferido no Ranking."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T23:04:06.749Z"
+   "atualizado": "2026-12-25T13:52:08.466Z"
   },
   {
    "id": "T-230",
@@ -22974,18 +23716,25 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "Falta pesar no denominador comprovado. Se a decisão do CD deve sair do % atendido ainda não foi decidido pelo dono."
+    },
+    {
+     "quando": "2026-12-25T13:52:13.152Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-195"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "Falta pesar no denominador comprovado. Se a decisão do CD deve sair do % atendido ainda não foi decidido pelo dono."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T23:04:06.819Z"
+   "atualizado": "2026-12-25T13:52:13.152Z"
   },
   {
    "id": "T-231",
@@ -23000,18 +23749,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Campo fica \"contrafile\" e a tabela vazia."
+    },
+    {
+     "quando": "2026-12-25T13:52:18.712Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-191"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Campo fica \"contrafile\" e a tabela vazia."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T23:04:06.882Z"
+   "atualizado": "2026-12-25T13:52:18.712Z"
   },
   {
    "id": "T-232",
@@ -23057,16 +23813,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Ctrl+Z tira as 146 linhas e mantém a pesagem."
+    },
+    {
+     "quando": "2026-12-25T13:52:24.666Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Ctrl+Z tira as 146 linhas e mantém a pesagem."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T23:04:07.016Z"
+   "atualizado": "2026-12-25T13:52:24.666Z"
   },
   {
    "id": "T-234",
@@ -23081,16 +23844,23 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Envio pelo teclado, sem duplicar; a conferência compara a quantidade de linhas, não os valores."
+    },
+    {
+     "quando": "2026-12-25T13:52:27.483Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Envio pelo teclado, sem duplicar; a conferência compara a quantidade de linhas, não os valores."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T23:04:07.084Z"
+   "atualizado": "2026-12-25T13:52:27.483Z"
   },
   {
    "id": "T-235",
@@ -23105,18 +23875,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Envio perdido com F5 imediato: mesma raiz do F-014 (dono decidiu não mexer, D-007)."
+    },
+    {
+     "quando": "2026-12-25T13:52:34.100Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-014"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Envio perdido com F5 imediato: mesma raiz do F-014 (dono decidiu não mexer, D-007)."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T23:04:07.148Z"
+   "atualizado": "2026-12-25T13:52:34.100Z"
   },
   {
    "id": "T-236",
@@ -23131,16 +23908,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "146 linhas continuam depois do F5 e o reenvio não duplica."
+    },
+    {
+     "quando": "2026-12-25T13:52:43.974Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "146 linhas continuam depois do F5 e o reenvio não duplica."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T23:04:07.215Z"
+   "atualizado": "2026-12-25T13:52:43.974Z"
   },
   {
    "id": "T-237",
@@ -23155,16 +23939,23 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Turno e loja conferidos; em Situação só foco e ausência de erro."
+    },
+    {
+     "quando": "2026-12-25T13:52:49.448Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Turno e loja conferidos; em Situação só foco e ausência de erro."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T23:04:07.274Z"
+   "atualizado": "2026-12-25T13:52:49.448Z"
   },
   {
    "id": "T-238",
@@ -23179,16 +23970,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Aviso e linha +100% conferidos."
+    },
+    {
+     "quando": "2026-12-25T13:52:53.950Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Aviso e linha +100% conferidos."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T23:04:07.339Z"
+   "atualizado": "2026-12-25T13:52:53.950Z"
   },
   {
    "id": "T-239",
@@ -23203,18 +24001,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Lista Turno segue em 17/12 depois de enviar 18/12."
+    },
+    {
+     "quando": "2026-12-25T13:52:58.083Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-194"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Lista Turno segue em 17/12 depois de enviar 18/12."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T23:04:07.402Z"
+   "atualizado": "2026-12-25T13:52:58.083Z"
   },
   {
    "id": "T-240",
@@ -23229,18 +24034,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "146 linhas viram 1 sem janela nem menção; Ctrl+Z recupera na mesma sessão."
+    },
+    {
+     "quando": "2026-12-25T13:53:04.371Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-192"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "146 linhas viram 1 sem janela nem menção; Ctrl+Z recupera na mesma sessão."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T23:04:07.464Z"
+   "atualizado": "2026-12-25T13:53:04.371Z"
   },
   {
    "id": "T-241",
@@ -23255,18 +24067,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Célula de texto 1.068,5 aparece como 0 kg."
+    },
+    {
+     "quando": "2026-12-25T13:53:09.069Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-193"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Célula de texto 1.068,5 aparece como 0 kg."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T23:04:07.526Z"
+   "atualizado": "2026-12-25T13:53:09.069Z"
   },
   {
    "id": "T-242",
@@ -23312,18 +24131,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Foco conferido na mesma linha depois de Esc e de Salvar."
+    },
+    {
+     "quando": "2026-12-25T13:53:15.842Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-185"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Foco conferido na mesma linha depois de Esc e de Salvar."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T23:19:59.207Z"
+   "atualizado": "2026-12-25T13:53:15.842Z"
   },
   {
    "id": "T-244",
@@ -23338,18 +24164,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Registro, enviado e janela conferidos."
+    },
+    {
+     "quando": "2026-12-25T13:53:20.445Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-185"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Registro, enviado e janela conferidos."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T23:19:59.269Z"
+   "atualizado": "2026-12-25T13:53:20.445Z"
   },
   {
    "id": "T-245",
@@ -23364,18 +24197,25 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Confere que sobram 2 registros e que há foco; não confere qual saiu."
+    },
+    {
+     "quando": "2026-12-25T13:53:27.533Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-185"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Confere que sobram 2 registros e que há foco; não confere qual saiu."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T23:19:59.330Z"
+   "atualizado": "2026-12-25T13:53:27.533Z"
   },
   {
    "id": "T-246",
@@ -23390,6 +24230,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "rec marcado (sel 0-3) e gravado 285, conferido no estado."
+    },
+    {
+     "quando": "2026-12-25T13:53:33.849Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -23397,12 +24244,12 @@
     "F-187"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "rec marcado (sel 0-3) e gravado 285, conferido no estado."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T23:19:59.567Z"
+   "atualizado": "2026-12-25T13:53:33.849Z"
   },
   {
    "id": "T-247",
@@ -23417,18 +24264,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Foco direto só até o 1º campo; confere que a linha 31 segue 850,000."
+    },
+    {
+     "quando": "2026-12-25T13:53:37.638Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-197"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Foco direto só até o 1º campo; confere que a linha 31 segue 850,000."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T23:19:59.625Z"
+   "atualizado": "2026-12-25T13:53:37.638Z"
   },
   {
    "id": "T-248",
@@ -23443,18 +24297,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Aperta data-mb=1 duas vezes; 1 registro conferido. Cobre o que faltava no T-217."
+    },
+    {
+     "quando": "2026-12-25T13:53:44.695Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-198"
    ],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Aperta data-mb=1 duas vezes; 1 registro conferido. Cobre o que faltava no T-217."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-24T23:19:59.686Z"
+   "atualizado": "2026-12-25T13:53:44.695Z"
   },
   {
    "id": "T-249",
@@ -23574,18 +24435,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Teclado desde o começo; confere o valor no estado."
+    },
+    {
+     "quando": "2026-12-25T13:53:49.178Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-206"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Teclado desde o começo; confere o valor no estado."
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:08:23.398Z"
+   "atualizado": "2026-12-25T13:53:49.178Z"
   },
   {
    "id": "T-254",
@@ -23600,16 +24468,23 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Turno completo por Ctrl+K. A conferência do passo 21 é sempre verdadeira; os passos 42, 49, 59 e 65 cobrem estado e totais."
+    },
+    {
+     "quando": "2026-12-25T13:54:06.675Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Turno completo por Ctrl+K. A conferência do passo 21 é sempre verdadeira; os passos 42, 49, 59 e 65 cobrem estado e totais."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:08:23.460Z"
+   "atualizado": "2026-12-25T13:54:06.675Z"
   },
   {
    "id": "T-255",
@@ -23624,18 +24499,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Confere o valor do campo depois de lançar."
+    },
+    {
+     "quando": "2026-12-25T13:54:10.959Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-211"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Confere o valor do campo depois de lançar."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T00:08:23.531Z"
+   "atualizado": "2026-12-25T13:54:10.959Z"
   },
   {
    "id": "T-256",
@@ -23650,18 +24532,25 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "Reproduzido. Não mostra que o Ctrl+Z também levou o pedido (157 itens para 0)."
+    },
+    {
+     "quando": "2026-12-25T13:54:17.477Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-201"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
-    "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "Reproduzido. Não mostra que o Ctrl+Z também levou o pedido (157 itens para 0)."
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:08:23.597Z"
+   "atualizado": "2026-12-25T13:54:17.477Z"
   },
   {
    "id": "T-257",
@@ -23676,18 +24565,25 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "Justo em pt-BR (rodei). Preparo do turno anterior por js, declarado. A 3a falha (passo 17) é efeito do F-202."
+    },
+    {
+     "quando": "2026-12-25T13:54:26.954Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "3 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-205"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "Justo em pt-BR (rodei). Preparo do turno anterior por js, declarado. A 3a falha (passo 17) é efeito do F-202."
+    "juiz": "robô (regressão)",
+    "obs": "3 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T00:08:23.660Z"
+   "atualizado": "2026-12-25T13:54:26.954Z"
   },
   {
    "id": "T-258",
@@ -23709,18 +24605,25 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "ajuste (Enter) honesto; ordem mês/dia do navegador do robô, dd/mm não testada"
+    },
+    {
+     "quando": "2026-12-25T13:54:31.260Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-208"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "ajuste (Enter) honesto; ordem mês/dia do navegador do robô, dd/mm não testada"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:32:53.262Z"
+   "atualizado": "2026-12-25T13:54:31.260Z"
   },
   {
    "id": "T-259",
@@ -23735,6 +24638,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Confere o estado após cada valor inválido."
+    },
+    {
+     "quando": "2026-12-25T13:54:36.992Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -23742,12 +24652,12 @@
     "F-206"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Confere o estado após cada valor inválido."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T00:08:23.798Z"
+   "atualizado": "2026-12-25T13:54:36.992Z"
   },
   {
    "id": "T-260",
@@ -23762,18 +24672,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Confere campo e estado."
+    },
+    {
+     "quando": "2026-12-25T13:54:41.579Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-005"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Confere campo e estado."
+    "juiz": "robô (regressão)",
+    "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T00:08:23.870Z"
+   "atualizado": "2026-12-25T13:54:41.579Z"
   },
   {
    "id": "T-261",
@@ -23788,16 +24705,23 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "A expectativa do número ainda no campo contraria D-007; não é achado."
+    },
+    {
+     "quando": "2026-12-25T13:54:47.618Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "A expectativa do número ainda no campo contraria D-007; não é achado."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T00:08:23.935Z"
+   "atualizado": "2026-12-25T13:54:47.618Z"
   },
   {
    "id": "T-262",
@@ -23819,18 +24743,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "foco no nome da linha nova"
+    },
+    {
+     "quando": "2026-12-25T13:54:57.293Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-202"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "foco no nome da linha nova"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:32:53.037Z"
+   "atualizado": "2026-12-25T13:54:57.293Z"
   },
   {
    "id": "T-263",
@@ -23852,18 +24783,25 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Ajuste honesto: tirou o atalho focar e confere o foco. Saíram as conferências nome KELVIN e lojas pal=6 (o rastro mostra KELVIN)."
+    },
+    {
+     "quando": "2026-12-25T13:55:07.592Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-202"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Ajuste honesto: tirou o atalho focar e confere o foco. Saíram as conferências nome KELVIN e lojas pal=6 (o rastro mostra KELVIN)."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:32:52.975Z"
+   "atualizado": "2026-12-25T13:55:07.592Z"
   },
   {
    "id": "T-264",
@@ -23878,18 +24816,25 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "Completar pelo começo do nome é pedido do dono; vale o nome desconhecido e o prefixo ambíguo."
+    },
+    {
+     "quando": "2026-12-25T13:55:12.393Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-207"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "Completar pelo começo do nome é pedido do dono; vale o nome desconhecido e o prefixo ambíguo."
+    "juiz": "robô (regressão)",
+    "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T00:08:24.134Z"
+   "atualizado": "2026-12-25T13:55:12.393Z"
   },
   {
    "id": "T-265",
@@ -23935,6 +24880,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "ajuste (Enter) honesto; mesma conferência"
+    },
+    {
+     "quando": "2026-12-25T13:55:17.840Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -23942,12 +24894,12 @@
     "F-204"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "ajuste (Enter) honesto; mesma conferência"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:32:53.153Z"
+   "atualizado": "2026-12-25T13:55:17.840Z"
   },
   {
    "id": "T-267",
@@ -23969,18 +24921,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "ajuste (Enter) honesto; mesma conferência"
+    },
+    {
+     "quando": "2026-12-25T13:55:23.655Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-204"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "ajuste (Enter) honesto; mesma conferência"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:32:53.208Z"
+   "atualizado": "2026-12-25T13:55:23.655Z"
   },
   {
    "id": "T-268",
@@ -24002,18 +24961,25 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "foco e pal=6 conferidos; KELVIN marcado só aparece no rastro"
+    },
+    {
+     "quando": "2026-12-25T13:55:28.449Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-203"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "foco e pal=6 conferidos; KELVIN marcado só aparece no rastro"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:32:53.096Z"
+   "atualizado": "2026-12-25T13:55:28.449Z"
   },
   {
    "id": "T-269",
@@ -24035,18 +25001,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "C1-R10: passa; o achado ligado já estava verificado"
+    },
+    {
+     "quando": "2026-12-25T13:55:36.869Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-202"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "C1-R10: passa; o achado ligado já estava verificado"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T04:34:43.139Z"
+   "atualizado": "2026-12-25T13:55:36.869Z"
   },
   {
    "id": "T-270",
@@ -24061,18 +25034,25 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "A conferência do texto 71 é frouxa; a do passo 12 prova a falta de aviso."
+    },
+    {
+     "quando": "2026-12-25T13:55:46.075Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-209"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "A conferência do texto 71 é frouxa; a do passo 12 prova a falta de aviso."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T00:08:24.541Z"
+   "atualizado": "2026-12-25T13:55:46.075Z"
   },
   {
    "id": "T-271",
@@ -24087,18 +25067,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Mostra 0 pallets e S.peso vazio após Ctrl+Z."
+    },
+    {
+     "quando": "2026-12-25T13:55:58.480Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-214"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Mostra 0 pallets e S.peso vazio após Ctrl+Z."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T00:08:24.607Z"
+   "atualizado": "2026-12-25T13:55:58.480Z"
   },
   {
    "id": "T-272",
@@ -24113,6 +25100,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Confere o estado e o aviso."
+    },
+    {
+     "quando": "2026-12-25T13:56:04.732Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -24121,12 +25115,12 @@
     "F-218"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Confere o estado e o aviso."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T00:08:24.675Z"
+   "atualizado": "2026-12-25T13:56:04.732Z"
   },
   {
    "id": "T-273",
@@ -24141,18 +25135,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Confere janela, quantidade de linhas e desfazer."
+    },
+    {
+     "quando": "2026-12-25T13:56:16.454Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-214"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Confere janela, quantidade de linhas e desfazer."
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:08:24.753Z"
+   "atualizado": "2026-12-25T13:56:16.454Z"
   },
   {
    "id": "T-274",
@@ -24167,16 +25168,23 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Estado dos guardados conferido; os downloads não têm conferência e a folha em branco foi só aberta e fechada com Esc, não baixada."
+    },
+    {
+     "quando": "2026-12-25T13:56:32.773Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Estado dos guardados conferido; os downloads não têm conferência e a folha em branco foi só aberta e fechada com Esc, não baixada."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:08:24.821Z"
+   "atualizado": "2026-12-25T13:56:32.773Z"
   },
   {
    "id": "T-275",
@@ -24191,18 +25199,25 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "F5 imediato perde o peso: comportamento já decidido (D-007, F-014). O relatório do Testador não o citou."
+    },
+    {
+     "quando": "2026-12-25T13:56:39.085Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-014"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "F5 imediato perde o peso: comportamento já decidido (D-007, F-014). O relatório do Testador não o citou."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T00:08:24.891Z"
+   "atualizado": "2026-12-25T13:56:39.085Z"
   },
   {
    "id": "T-276",
@@ -24217,16 +25232,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Confere líquido total e valor após F5."
+    },
+    {
+     "quando": "2026-12-25T13:56:47.374Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Confere líquido total e valor após F5."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:08:24.956Z"
+   "atualizado": "2026-12-25T13:56:47.374Z"
   },
   {
    "id": "T-277",
@@ -24241,16 +25263,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Teclado do Painel; contas e indicador conferidos."
+    },
+    {
+     "quando": "2026-12-25T13:56:58.242Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Teclado do Painel; contas e indicador conferidos."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:08:25.021Z"
+   "atualizado": "2026-12-25T13:56:58.242Z"
   },
   {
    "id": "T-278",
@@ -24272,16 +25301,23 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Prova setas e Enter. Não prova o Esc: depois dele só conta linhas. Juiz (20261225-060527-juiz-esc-inv): Esc não desfaz o valor digitado em Tara do palete."
+    },
+    {
+     "quando": "2026-12-25T13:57:06.945Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-RT1",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Prova setas e Enter. Não prova o Esc: depois dele só conta linhas. Juiz (20261225-060527-juiz-esc-inv): Esc não desfaz o valor digitado em Tara do palete."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T06:06:23.746Z"
+   "atualizado": "2026-12-25T13:57:06.945Z"
   },
   {
    "id": "T-279",
@@ -24296,16 +25332,23 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Estado, salvar e F5 conferidos; o conteúdo do PDF não."
+    },
+    {
+     "quando": "2026-12-25T13:57:14.855Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Estado, salvar e F5 conferidos; o conteúdo do PDF não."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:08:25.165Z"
+   "atualizado": "2026-12-25T13:57:14.855Z"
   },
   {
    "id": "T-280",
@@ -24320,18 +25363,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Confere cortes e peso."
+    },
+    {
+     "quando": "2026-12-25T13:57:22.592Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-215"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Confere cortes e peso."
+    "juiz": "robô (regressão)",
+    "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T00:08:25.225Z"
+   "atualizado": "2026-12-25T13:57:22.592Z"
   },
   {
    "id": "T-281",
@@ -24353,18 +25403,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "14 cortes depois de dois Enter"
+    },
+    {
+     "quando": "2026-12-25T13:57:27.263Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-223"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "14 cortes depois de dois Enter"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:32:53.380Z"
+   "atualizado": "2026-12-25T13:57:27.263Z"
   },
   {
    "id": "T-282",
@@ -24379,18 +25436,25 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "O passo 15 aceita 1,284 ou 1284 e não prova nada sobre milhar (rendimento-milhar prova)."
+    },
+    {
+     "quando": "2026-12-25T13:57:33.094Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "3 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-221"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "O passo 15 aceita 1,284 ou 1284 e não prova nada sobre milhar (rendimento-milhar prova)."
+    "juiz": "robô (regressão)",
+    "obs": "3 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T00:08:25.373Z"
+   "atualizado": "2026-12-25T13:57:33.094Z"
   },
   {
    "id": "T-283",
@@ -24405,6 +25469,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Aviso, lista de lojas e lançamento aparecem no rastro."
+    },
+    {
+     "quando": "2026-12-25T13:57:40.124Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -24412,12 +25483,12 @@
     "F-225"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Aviso, lista de lojas e lançamento aparecem no rastro."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T00:08:25.441Z"
+   "atualizado": "2026-12-25T13:57:40.124Z"
   },
   {
    "id": "T-284",
@@ -24432,6 +25503,13 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Lançar e tirar conferidos; F-226 aparece só em mostrar, sem conferência; F-227 pela foto."
+    },
+    {
+     "quando": "2026-12-25T13:57:52.076Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -24439,12 +25517,12 @@
     "F-227"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Lançar e tirar conferidos; F-226 aparece só em mostrar, sem conferência; F-227 pela foto."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:08:25.501Z"
+   "atualizado": "2026-12-25T13:57:52.076Z"
   },
   {
    "id": "T-285",
@@ -24459,18 +25537,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Confere valor gravado e aviso."
+    },
+    {
+     "quando": "2026-12-25T13:57:55.987Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-219"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Confere valor gravado e aviso."
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:08:25.573Z"
+   "atualizado": "2026-12-25T13:57:55.987Z"
   },
   {
    "id": "T-286",
@@ -24485,18 +25570,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Confere aviso e preço."
+    },
+    {
+     "quando": "2026-12-25T13:58:00.759Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-220"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Confere aviso e preço."
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T00:08:25.637Z"
+   "atualizado": "2026-12-25T13:58:00.759Z"
   },
   {
    "id": "T-287",
@@ -24518,18 +25610,25 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "dados preservados; a janela só aparece no rastro, sem conferência"
+    },
+    {
+     "quando": "2026-12-25T13:58:07.298Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-222"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "dados preservados; a janela só aparece no rastro, sem conferência"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:32:53.322Z"
+   "atualizado": "2026-12-25T13:58:07.298Z"
   },
   {
    "id": "T-288",
@@ -24544,18 +25643,25 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "prova Tab; focar de preparo sem explicação no objetivo"
+    },
+    {
+     "quando": "2026-12-25T13:58:10.439Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-228"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "prova Tab; focar de preparo sem explicação no objetivo"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:32:53.441Z"
+   "atualizado": "2026-12-25T13:58:10.439Z"
   },
   {
    "id": "T-289",
@@ -24570,18 +25676,25 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Tab para a frente provado; o Shift+Tab final não tem conferência e o rastro mostra o defeito (F-228 reaberto)"
+    },
+    {
+     "quando": "2026-12-25T13:58:15.775Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-228"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Tab para a frente provado; o Shift+Tab final não tem conferência e o rastro mostra o defeito (F-228 reaberto)"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:32:53.504Z"
+   "atualizado": "2026-12-25T13:58:15.775Z"
   },
   {
    "id": "T-290",
@@ -24596,18 +25709,25 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "reb=5 conferido; focar de preparo sem explicação"
+    },
+    {
+     "quando": "2026-12-25T13:58:19.059Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-202"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "reb=5 conferido; focar de preparo sem explicação"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:32:53.561Z"
+   "atualizado": "2026-12-25T13:58:19.059Z"
   },
   {
    "id": "T-291",
@@ -24622,18 +25742,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "loja sem nome depois de Esc e Tab"
+    },
+    {
+     "quando": "2026-12-25T13:58:24.718Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-230"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "loja sem nome depois de Esc e Tab"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:32:53.619Z"
+   "atualizado": "2026-12-25T13:58:24.718Z"
   },
   {
    "id": "T-292",
@@ -24648,18 +25775,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "mouse declarado; pal=12 na célula clicada"
+    },
+    {
+     "quando": "2026-12-25T13:58:30.722Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-229"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "mouse declarado; pal=12 na célula clicada"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:32:53.682Z"
+   "atualizado": "2026-12-25T13:58:30.722Z"
   },
   {
    "id": "T-293",
@@ -24674,18 +25808,25 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "clique instantâneo não prova F-229 sozinho; a prova é diabo-clique-segurado.js (rodado, 0 e 120 ms)"
+    },
+    {
+     "quando": "2026-12-25T13:58:37.946Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-229"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "clique instantâneo não prova F-229 sozinho; a prova é diabo-clique-segurado.js (rodado, 0 e 120 ms)"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:32:53.742Z"
+   "atualizado": "2026-12-25T13:58:37.946Z"
   },
   {
    "id": "T-294",
@@ -24700,18 +25841,25 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "foco no botão da folha; KELVIN só no rastro"
+    },
+    {
+     "quando": "2026-12-25T13:58:43.617Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-204"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "foco no botão da folha; KELVIN só no rastro"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:32:53.805Z"
+   "atualizado": "2026-12-25T13:58:43.617Z"
   },
   {
    "id": "T-295",
@@ -24726,16 +25874,23 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "só confere a troca de tela; o dado aparece só no rastro"
+    },
+    {
+     "quando": "2026-12-25T13:58:49.787Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "só confere a troca de tela; o dado aparece só no rastro"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:32:53.866Z"
+   "atualizado": "2026-12-25T13:58:49.787Z"
   },
   {
    "id": "T-296",
@@ -24750,18 +25905,25 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "sem janela; a troca de peça só no rastro (dianteiro)"
+    },
+    {
+     "quando": "2026-12-25T13:58:54.139Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-231"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "sem janela; a troca de peça só no rastro (dianteiro)"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:32:53.924Z"
+   "atualizado": "2026-12-25T13:58:54.139Z"
   },
   {
    "id": "T-297",
@@ -24776,18 +25938,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "loja 31 preservada"
+    },
+    {
+     "quando": "2026-12-25T13:59:00.097Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-222"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "loja 31 preservada"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:32:53.983Z"
+   "atualizado": "2026-12-25T13:59:00.097Z"
   },
   {
    "id": "T-298",
@@ -24802,18 +25971,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "foco conferido; peça e peso no rastro"
+    },
+    {
+     "quando": "2026-12-25T13:59:06.155Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-222"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "foco conferido; peça e peso no rastro"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:32:54.046Z"
+   "atualizado": "2026-12-25T13:59:06.155Z"
   },
   {
    "id": "T-299",
@@ -24880,18 +26056,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "foco continua no grupo Pesos"
+    },
+    {
+     "quando": "2026-12-25T13:59:12.447Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-199"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "foco continua no grupo Pesos"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T00:32:54.307Z"
+   "atualizado": "2026-12-25T13:59:12.447Z"
   },
   {
    "id": "T-302",
@@ -24906,16 +26089,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "só teclado, confere M e F5"
+    },
+    {
+     "quando": "2026-12-25T13:59:19.441Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "só teclado, confere M e F5"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T01:29:04.146Z"
+   "atualizado": "2026-12-25T13:59:19.441Z"
   },
   {
    "id": "T-303",
@@ -24937,18 +26127,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "C1-R10: passa; o achado ligado já estava verificado"
+    },
+    {
+     "quando": "2026-12-25T13:59:22.709Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-239"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "C1-R10: passa; o achado ligado já estava verificado"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T04:34:43.204Z"
+   "atualizado": "2026-12-25T13:59:22.709Z"
   },
   {
    "id": "T-304",
@@ -24970,18 +26167,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "C1-R10: passa; o achado ligado já estava verificado"
+    },
+    {
+     "quando": "2026-12-25T13:59:28.868Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-238"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "C1-R10: passa; o achado ligado já estava verificado"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T04:34:43.271Z"
+   "atualizado": "2026-12-25T13:59:28.868Z"
   },
   {
    "id": "T-305",
@@ -24996,18 +26200,25 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "prova o contorno; o XFriboi não chegou a ser gravado"
+    },
+    {
+     "quando": "2026-12-25T13:59:35.787Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-238"
    ],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "prova o contorno; o XFriboi não chegou a ser gravado"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T01:29:04.385Z"
+   "atualizado": "2026-12-25T13:59:35.787Z"
   },
   {
    "id": "T-306",
@@ -25046,18 +26257,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "campo e linhas conferidos"
+    },
+    {
+     "quando": "2026-12-25T13:59:39.114Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-236"
    ],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "campo e linhas conferidos"
+    "juiz": "robô (regressão)",
+    "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T01:29:04.551Z"
+   "atualizado": "2026-12-25T13:59:39.114Z"
   },
   {
    "id": "T-308",
@@ -25072,18 +26290,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "figado dá 0 linhas com o produto no banco"
+    },
+    {
+     "quando": "2026-12-25T13:59:42.180Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-237"
    ],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "figado dá 0 linhas com o produto no banco"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T01:29:04.632Z"
+   "atualizado": "2026-12-25T13:59:42.180Z"
   },
   {
    "id": "T-309",
@@ -25125,18 +26350,25 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "F5 com o cursor no campo: caso que o dono decidiu não mexer (D-007)"
+    },
+    {
+     "quando": "2026-12-25T13:59:47.557Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-013"
    ],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "F5 com o cursor no campo: caso que o dono decidiu não mexer (D-007)"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T01:29:04.797Z"
+   "atualizado": "2026-12-25T13:59:47.557Z"
   },
   {
    "id": "T-311",
@@ -25151,18 +26383,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "50 viram 2 sem janela; Ctrl+Z volta"
+    },
+    {
+     "quando": "2026-12-25T13:59:53.163Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-235"
    ],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "50 viram 2 sem janela; Ctrl+Z volta"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T01:29:04.873Z"
+   "atualizado": "2026-12-25T13:59:53.163Z"
   },
   {
    "id": "T-312",
@@ -25177,18 +26416,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "50 viram 0 e continua após F5"
+    },
+    {
+     "quando": "2026-12-25T13:59:59.554Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-235"
    ],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "50 viram 0 e continua após F5"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T01:29:04.951Z"
+   "atualizado": "2026-12-25T13:59:59.554Z"
   },
   {
    "id": "T-313",
@@ -25203,16 +26449,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "confere M antes e depois do Ctrl+Z"
+    },
+    {
+     "quando": "2026-12-25T14:00:05.070Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "confere M antes e depois do Ctrl+Z"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T01:29:05.033Z"
+   "atualizado": "2026-12-25T14:00:05.070Z"
   },
   {
    "id": "T-314",
@@ -25227,16 +26480,23 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "nenhuma conferência de que carregou (só o rastro: 10->34); a janela de conflito do objetivo não apareceu"
+    },
+    {
+     "quando": "2026-12-25T14:00:09.614Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "nenhuma conferência de que carregou (só o rastro: 10->34); a janela de conflito do objetivo não apareceu"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T01:29:05.111Z"
+   "atualizado": "2026-12-25T14:00:09.614Z"
   },
   {
    "id": "T-315",
@@ -25251,6 +26511,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "letra apaga e negativo grava"
+    },
+    {
+     "quando": "2026-12-25T14:00:17.549Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -25258,12 +26525,12 @@
     "F-234"
    ],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "letra apaga e negativo grava"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T01:29:05.188Z"
+   "atualizado": "2026-12-25T14:00:17.549Z"
   },
   {
    "id": "T-316",
@@ -25278,18 +26545,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "linha trocada por vazios sem aviso"
+    },
+    {
+     "quando": "2026-12-25T14:00:22.446Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-232"
    ],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "linha trocada por vazios sem aviso"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T01:29:05.265Z"
+   "atualizado": "2026-12-25T14:00:22.446Z"
   },
   {
    "id": "T-317",
@@ -25304,16 +26578,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "janela no Cancelar e 7999 volta"
+    },
+    {
+     "quando": "2026-12-25T14:00:28.711Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "janela no Cancelar e 7999 volta"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T01:29:05.342Z"
+   "atualizado": "2026-12-25T14:00:28.711Z"
   },
   {
    "id": "T-318",
@@ -25328,18 +26609,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "conta, foco, F5 e gráfico conferidos"
+    },
+    {
+     "quando": "2026-12-25T14:00:33.613Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-242"
    ],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "conta, foco, F5 e gráfico conferidos"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T01:29:05.418Z"
+   "atualizado": "2026-12-25T14:00:33.613Z"
   },
   {
    "id": "T-319",
@@ -25354,18 +26642,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "médias voltam, histórico fica"
+    },
+    {
+     "quando": "2026-12-25T14:00:38.523Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-241"
    ],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "médias voltam, histórico fica"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T01:29:05.498Z"
+   "atualizado": "2026-12-25T14:00:38.523Z"
   },
   {
    "id": "T-320",
@@ -25387,18 +26682,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "C1-R10: passa na v0.29.17; prova a correção"
+    },
+    {
+     "quando": "2026-12-25T14:00:43.297Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-240"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "C1-R10: passa na v0.29.17; prova a correção"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T04:34:43.337Z"
+   "atualizado": "2026-12-25T14:00:43.297Z"
   },
   {
    "id": "T-321",
@@ -25413,16 +26715,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "aviso e nada gravado"
+    },
+    {
+     "quando": "2026-12-25T14:00:46.007Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "aviso e nada gravado"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T01:29:05.653Z"
+   "atualizado": "2026-12-25T14:00:46.007Z"
   },
   {
    "id": "T-322",
@@ -25437,18 +26746,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Ctrl+Z diz Nada para desfazer"
+    },
+    {
+     "quando": "2026-12-25T14:00:50.727Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-243"
    ],
    "ultimo": {
-    "rodada": "C1-R08",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "Ctrl+Z diz Nada para desfazer"
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T01:29:05.730Z"
+   "atualizado": "2026-12-25T14:00:50.727Z"
   },
   {
    "id": "T-323",
@@ -25463,18 +26779,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "peso real por teclado; regra e histórico somem"
+    },
+    {
+     "quando": "2026-12-25T14:00:58.141Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-243"
    ],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "peso real por teclado; regra e histórico somem"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T01:29:05.809Z"
+   "atualizado": "2026-12-25T14:00:58.141Z"
   },
   {
    "id": "T-324",
@@ -25515,18 +26838,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "recusas conferidas; 100 aceito"
+    },
+    {
+     "quando": "2026-12-25T14:01:05.002Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "3 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-246"
    ],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "recusas conferidas; 100 aceito"
+    "juiz": "robô (regressão)",
+    "obs": "3 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T01:29:05.966Z"
+   "atualizado": "2026-12-25T14:01:05.002Z"
   },
   {
    "id": "T-326",
@@ -25541,18 +26871,25 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "F5 sem pausa: mesma classe que o dono decidiu não mexer (D-007)"
+    },
+    {
+     "quando": "2026-12-25T14:01:10.251Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-014"
    ],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "F5 sem pausa: mesma classe que o dono decidiu não mexer (D-007)"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T01:29:06.048Z"
+   "atualizado": "2026-12-25T14:01:10.251Z"
   },
   {
    "id": "T-327",
@@ -25567,16 +26904,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Espaço liga e desliga, foco fica"
+    },
+    {
+     "quando": "2026-12-25T14:01:14.001Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Espaço liga e desliga, foco fica"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T01:29:06.126Z"
+   "atualizado": "2026-12-25T14:01:14.001Z"
   },
   {
    "id": "T-328",
@@ -25591,18 +26935,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "mesmo rótulo para duas regras"
+    },
+    {
+     "quando": "2026-12-25T14:01:17.608Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-244"
    ],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "mesmo rótulo para duas regras"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T01:29:06.204Z"
+   "atualizado": "2026-12-25T14:01:17.608Z"
   },
   {
    "id": "T-329",
@@ -25617,16 +26968,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "recalcula, histórico e F5"
+    },
+    {
+     "quando": "2026-12-25T14:01:23.886Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "recalcula, histórico e F5"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T01:29:06.289Z"
+   "atualizado": "2026-12-25T14:01:23.886Z"
   },
   {
    "id": "T-330",
@@ -25641,18 +26999,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "preparo declarado antes da parte testada"
+    },
+    {
+     "quando": "2026-12-25T14:01:27.868Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-245"
    ],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "preparo declarado antes da parte testada"
+    "juiz": "robô (regressão)",
+    "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T01:29:06.367Z"
+   "atualizado": "2026-12-25T14:01:27.868Z"
   },
   {
    "id": "T-331",
@@ -25667,16 +27032,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "janela abre no Cancelar; Enter Enter não apaga"
+    },
+    {
+     "quando": "2026-12-25T14:01:31.922Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "janela abre no Cancelar; Enter Enter não apaga"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T01:29:06.444Z"
+   "atualizado": "2026-12-25T14:01:31.922Z"
   },
   {
    "id": "T-332",
@@ -25691,16 +27063,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Ctrl+K abre a pessoa"
+    },
+    {
+     "quando": "2026-12-25T14:01:34.245Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Ctrl+K abre a pessoa"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T01:29:06.520Z"
+   "atualizado": "2026-12-25T14:01:34.245Z"
   },
   {
    "id": "T-333",
@@ -25715,18 +27094,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "soma dos dias 22, total 24"
+    },
+    {
+     "quando": "2026-12-25T14:01:37.224Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-248"
    ],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "soma dos dias 22, total 24"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T01:29:06.599Z"
+   "atualizado": "2026-12-25T14:01:37.224Z"
   },
   {
    "id": "T-334",
@@ -25741,16 +27127,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "pontos contra conta à mão"
+    },
+    {
+     "quando": "2026-12-25T14:01:41.782Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "pontos contra conta à mão"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T01:29:06.678Z"
+   "atualizado": "2026-12-25T14:01:41.782Z"
   },
   {
    "id": "T-335",
@@ -25765,18 +27158,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "PDF com 0 linhas sem aviso"
+    },
+    {
+     "quando": "2026-12-25T14:01:46.349Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-247"
    ],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "PDF com 0 linhas sem aviso"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T01:29:06.757Z"
+   "atualizado": "2026-12-25T14:01:46.349Z"
   },
   {
    "id": "T-336",
@@ -25791,16 +27191,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "nome novo conta pontos"
+    },
+    {
+     "quando": "2026-12-25T14:01:51.033Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "nome novo conta pontos"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T01:29:06.834Z"
+   "atualizado": "2026-12-25T14:01:51.033Z"
   },
   {
    "id": "T-337",
@@ -25815,16 +27222,23 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "'opi' também casa com o aviso de falha da cópia: usar 'Texto copiado'"
+    },
+    {
+     "quando": "2026-12-25T14:01:54.302Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "'opi' também casa com o aviso de falha da cópia: usar 'Texto copiado'"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T01:29:06.914Z"
+   "atualizado": "2026-12-25T14:01:54.302Z"
   },
   {
    "id": "T-338",
@@ -25839,16 +27253,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Espaço e seta sem perder o foco"
+    },
+    {
+     "quando": "2026-12-25T14:01:57.570Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Espaço e seta sem perder o foco"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T01:29:06.992Z"
+   "atualizado": "2026-12-25T14:01:57.570Z"
   },
   {
    "id": "T-339",
@@ -25863,18 +27284,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "números conferidos; o passo 7 mostra '()'"
+    },
+    {
+     "quando": "2026-12-25T14:02:00.591Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-251"
    ],
    "ultimo": {
-    "rodada": "C1-R08",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "números conferidos; o passo 7 mostra '()'"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T01:29:07.072Z"
+   "atualizado": "2026-12-25T14:02:00.591Z"
   },
   {
    "id": "T-340",
@@ -25889,18 +27317,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "texto sobrevive ao F5 e é apagado pelo botão"
+    },
+    {
+     "quando": "2026-12-25T14:02:10.560Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-249"
    ],
    "ultimo": {
-    "rodada": "C1-R08",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "texto sobrevive ao F5 e é apagado pelo botão"
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T01:29:07.147Z"
+   "atualizado": "2026-12-25T14:02:10.560Z"
   },
   {
    "id": "T-341",
@@ -25941,16 +27376,23 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "arquivo nao conferido no cenario; o Juiz abriu o download: 157 linhas e 2 turnos"
+    },
+    {
+     "quando": "2026-12-25T14:02:17.021Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R09",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "arquivo nao conferido no cenario; o Juiz abriu o download: 157 linhas e 2 turnos"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T02:47:02.958Z"
+   "atualizado": "2026-12-25T14:02:17.021Z"
   },
   {
    "id": "T-343",
@@ -25965,16 +27407,23 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "conferencia 11 (lista com algum item) nao prova que a copia e nova; o foco esta provado"
+    },
+    {
+     "quando": "2026-12-25T14:02:22.473Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R09",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "conferencia 11 (lista com algum item) nao prova que a copia e nova; o foco esta provado"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T02:47:03.031Z"
+   "atualizado": "2026-12-25T14:02:22.473Z"
   },
   {
    "id": "T-344",
@@ -25989,16 +27438,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "estado, F5 e foco conferidos"
+    },
+    {
+     "quando": "2026-12-25T14:02:34.020Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R09",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "estado, F5 e foco conferidos"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T02:47:03.095Z"
+   "atualizado": "2026-12-25T14:02:34.020Z"
   },
   {
    "id": "T-345",
@@ -26013,18 +27469,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "janela fechada e turno intacto nos dois arquivos"
+    },
+    {
+     "quando": "2026-12-25T14:02:40.845Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-259"
    ],
    "ultimo": {
-    "rodada": "C1-R09",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "janela fechada e turno intacto nos dois arquivos"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T02:47:03.161Z"
+   "atualizado": "2026-12-25T14:02:40.845Z"
   },
   {
    "id": "T-346",
@@ -26039,18 +27502,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "S e M vazios, erro JS"
+    },
+    {
+     "quando": "2026-12-25T14:02:49.123Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "3 conferência(s) falharam; 1 erro(s) de JavaScript na página"
     }
    ],
    "achados": [
     "F-258"
    ],
    "ultimo": {
-    "rodada": "C1-R09",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "S e M vazios, erro JS"
+    "juiz": "robô (regressão)",
+    "obs": "3 conferência(s) falharam; 1 erro(s) de JavaScript na página"
    },
-   "atualizado": "2026-12-25T02:47:03.227Z"
+   "atualizado": "2026-12-25T14:02:49.123Z"
   },
   {
    "id": "T-347",
@@ -26065,18 +27535,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "M.hist nao volta"
+    },
+    {
+     "quando": "2026-12-25T14:03:00.922Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-254"
    ],
    "ultimo": {
-    "rodada": "C1-R09",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "M.hist nao volta"
+    "juiz": "robô (regressão)",
+    "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T02:47:03.292Z"
+   "atualizado": "2026-12-25T14:03:00.922Z"
   },
   {
    "id": "T-348",
@@ -26091,18 +27568,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "turno, responsavel e turno guardado conferidos"
+    },
+    {
+     "quando": "2026-12-25T14:03:13.896Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-257"
    ],
    "ultimo": {
-    "rodada": "C1-R09",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "turno, responsavel e turno guardado conferidos"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T02:47:03.365Z"
+   "atualizado": "2026-12-25T14:03:13.896Z"
   },
   {
    "id": "T-349",
@@ -26124,18 +27608,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "C1-R10: passa na v0.29.17; prova a correção"
+    },
+    {
+     "quando": "2026-12-25T14:03:18.943Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-255"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "C1-R10: passa na v0.29.17; prova a correção"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T04:34:43.400Z"
+   "atualizado": "2026-12-25T14:03:18.943Z"
   },
   {
    "id": "T-350",
@@ -26157,6 +27648,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "C1-R10: passa na v0.29.17; prova a correção"
+    },
+    {
+     "quando": "2026-12-25T14:03:27.444Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -26164,12 +27662,12 @@
     "F-257"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "C1-R10: passa na v0.29.17; prova a correção"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T04:34:43.466Z"
+   "atualizado": "2026-12-25T14:03:27.444Z"
   },
   {
    "id": "T-351",
@@ -26184,16 +27682,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Cancelar, Esc, Enter duplo, estado, F5 e Historico conferidos"
+    },
+    {
+     "quando": "2026-12-25T14:03:36.314Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R09",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Cancelar, Esc, Enter duplo, estado, F5 e Historico conferidos"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T02:47:03.564Z"
+   "atualizado": "2026-12-25T14:03:36.314Z"
   },
   {
    "id": "T-352",
@@ -26208,16 +27713,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "nivel e foco conferidos"
+    },
+    {
+     "quando": "2026-12-25T14:03:43.023Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R09",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "nivel e foco conferidos"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T02:47:03.628Z"
+   "atualizado": "2026-12-25T14:03:43.023Z"
   },
   {
    "id": "T-353",
@@ -26239,16 +27751,23 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "C1-R10: agora confere enc===1 nos dois registros e a tela de entrar depois de recarregar"
+    },
+    {
+     "quando": "2026-12-25T14:04:03.797Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "C1-R10: agora confere enc===1 nos dois registros e a tela de entrar depois de recarregar"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T04:34:43.854Z"
+   "atualizado": "2026-12-25T14:04:03.797Z"
   },
   {
    "id": "T-354",
@@ -26263,18 +27782,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "um Enter troca o codigo"
+    },
+    {
+     "quando": "2026-12-25T14:04:11.509Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-262"
    ],
    "ultimo": {
-    "rodada": "C1-R09",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "um Enter troca o codigo"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T02:47:03.759Z"
+   "atualizado": "2026-12-25T14:04:11.509Z"
   },
   {
    "id": "T-355",
@@ -26289,16 +27815,23 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "foco depois de fechar so no mostrar (passo 24: #snAdd)"
+    },
+    {
+     "quando": "2026-12-25T14:04:21.643Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R09",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "foco depois de fechar so no mostrar (passo 24: #snAdd)"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T02:47:03.832Z"
+   "atualizado": "2026-12-25T14:04:21.643Z"
   },
   {
    "id": "T-356",
@@ -26313,18 +27846,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "nao desfaz e nao avisa"
+    },
+    {
+     "quando": "2026-12-25T14:04:28.699Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-026"
    ],
    "ultimo": {
-    "rodada": "C1-R09",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "nao desfaz e nao avisa"
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T02:47:03.895Z"
+   "atualizado": "2026-12-25T14:04:28.699Z"
   },
   {
    "id": "T-357",
@@ -26339,18 +27879,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "aviso falso reproduzido"
+    },
+    {
+     "quando": "2026-12-25T14:04:39.661Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-261"
    ],
    "ultimo": {
-    "rodada": "C1-R09",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "aviso falso reproduzido"
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T02:47:03.971Z"
+   "atualizado": "2026-12-25T14:04:39.661Z"
   },
   {
    "id": "T-358",
@@ -26372,18 +27919,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "C1-R10: passa na v0.29.17; prova a correção"
+    },
+    {
+     "quando": "2026-12-25T14:04:53.788Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-263"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "C1-R10: passa na v0.29.17; prova a correção"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T04:34:43.533Z"
+   "atualizado": "2026-12-25T14:04:53.788Z"
   },
   {
    "id": "T-359",
@@ -26398,16 +27952,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "H=312,5 apos novo login"
+    },
+    {
+     "quando": "2026-12-25T14:05:11.133Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R09",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "H=312,5 apos novo login"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T02:47:04.105Z"
+   "atualizado": "2026-12-25T14:05:11.133Z"
   },
   {
    "id": "T-360",
@@ -26422,16 +27983,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "ajuste, Cancelar, foco e F5 conferidos"
+    },
+    {
+     "quando": "2026-12-25T14:05:25.029Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R09",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "ajuste, Cancelar, foco e F5 conferidos"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T02:47:04.168Z"
+   "atualizado": "2026-12-25T14:05:25.029Z"
   },
   {
    "id": "T-361",
@@ -26446,18 +28014,25 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "conferencia 20 e sempre verdadeira; nao guarda o F-264"
+    },
+    {
+     "quando": "2026-12-25T14:05:34.255Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-264"
    ],
    "ultimo": {
-    "rodada": "C1-R09",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "conferencia 20 e sempre verdadeira; nao guarda o F-264"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T02:47:04.241Z"
+   "atualizado": "2026-12-25T14:05:34.255Z"
   },
   {
    "id": "T-362",
@@ -26479,18 +28054,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "C1-R10: passa na v0.29.17; prova a correção"
+    },
+    {
+     "quando": "2026-12-25T14:06:04.221Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-263"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
-    "resultado": "passou",
-    "juiz": "válido",
-    "obs": "C1-R10: passa na v0.29.17; prova a correção"
+    "rodada": null,
+    "resultado": "falhou",
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T04:34:43.599Z"
+   "atualizado": "2026-12-25T14:06:04.221Z"
   },
   {
    "id": "T-363",
@@ -26505,16 +28087,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "janela fechada apos destravar"
+    },
+    {
+     "quando": "2026-12-25T14:06:34.492Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R09",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "janela fechada apos destravar"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T02:47:04.380Z"
+   "atualizado": "2026-12-25T14:06:34.492Z"
   },
   {
    "id": "T-364",
@@ -26536,18 +28125,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "C1-R10: passa na v0.29.17; prova a correção"
+    },
+    {
+     "quando": "2026-12-25T14:07:06.876Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-260"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "C1-R10: passa na v0.29.17; prova a correção"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T04:34:43.663Z"
+   "atualizado": "2026-12-25T14:07:06.876Z"
   },
   {
    "id": "T-365",
@@ -26562,6 +28158,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "usuario, mensagem e foco conferidos"
+    },
+    {
+     "quando": "2026-12-25T14:07:24.280Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -26569,12 +28172,12 @@
     "F-265"
    ],
    "ultimo": {
-    "rodada": "C1-R09",
-    "resultado": "passou",
-    "juiz": "válido",
-    "obs": "usuario, mensagem e foco conferidos"
+    "rodada": null,
+    "resultado": "falhou",
+    "juiz": "robô (regressão)",
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T02:47:04.508Z"
+   "atualizado": "2026-12-25T14:07:24.280Z"
   },
   {
    "id": "T-366",
@@ -26596,16 +28199,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "senha nova entra apos recarregar"
+    },
+    {
+     "quando": "2026-12-25T14:07:42.416Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R09",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "senha nova entra apos recarregar"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T02:47:14.516Z"
+   "atualizado": "2026-12-25T14:07:42.416Z"
   },
   {
    "id": "T-367",
@@ -26620,16 +28230,23 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Juiz rodou de novo: 2257 teclas, 0 mouse, 168 conferências, 0 erros JS, 177 s; sem focar/ir/clicar; js só lê os totais antes do Novo dia. Prova o caminho com teclado e que expedição, contagem (77 paletes), 1 divergência e histórico sobrevivem a Novo dia e F5. Ressalva: memória, pallets 3D, folhas, relatório e os pesos um a um não têm conferência própria (só aviso/mostrar); não usar como prova desses valores."
+    },
+    {
+     "quando": "2026-12-25T14:10:45.727Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Juiz rodou de novo: 2257 teclas, 0 mouse, 168 conferências, 0 erros JS, 177 s; sem focar/ir/clicar; js só lê os totais antes do Novo dia. Prova o caminho com teclado e que expedição, contagem (77 paletes), 1 divergência e histórico sobrevivem a Novo dia e F5. Ressalva: memória, pallets 3D, folhas, relatório e os pesos um a um não têm conferência própria (só aviso/mostrar); não usar como prova desses valores."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T04:40:13.990Z"
+   "atualizado": "2026-12-25T14:10:45.727Z"
   },
   {
    "id": "T-368",
@@ -26651,18 +28268,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Juiz rodou de novo na v0.29.18: passa."
+    },
+    {
+     "quando": "2026-12-25T14:10:49.092Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-267"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Juiz rodou de novo na v0.29.18: passa."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T05:08:36.682Z"
+   "atualizado": "2026-12-25T14:10:49.092Z"
   },
   {
    "id": "T-369",
@@ -26677,18 +28301,25 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "reproduzido: só [1342812,180,180]. Ressalva: a conferência exige mais de 1 linha; um conserto que some na linha existente (192) ainda falharia. Trocar por soma do Enviado === 192 quando o dono decidir o formato."
+    },
+    {
+     "quando": "2026-12-25T14:10:57.129Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-268"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
-    "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "reproduzido: só [1342812,180,180]. Ressalva: a conferência exige mais de 1 linha; um conserto que some na linha existente (192) ainda falharia. Trocar por soma do Enviado === 192 quando o dono decidir o formato."
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T04:40:14.132Z"
+   "atualizado": "2026-12-25T14:10:57.129Z"
   },
   {
    "id": "T-370",
@@ -26710,18 +28341,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Juiz rodou de novo na v0.29.18: passa."
+    },
+    {
+     "quando": "2026-12-25T14:11:01.014Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-270"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Juiz rodou de novo na v0.29.18: passa."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T05:08:36.739Z"
+   "atualizado": "2026-12-25T14:11:01.014Z"
   },
   {
    "id": "T-371",
@@ -26743,18 +28381,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Juiz rodou de novo na v0.29.18: passa."
+    },
+    {
+     "quando": "2026-12-25T14:11:04.108Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-269"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Juiz rodou de novo na v0.29.18: passa."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T05:08:36.795Z"
+   "atualizado": "2026-12-25T14:11:04.108Z"
   },
   {
    "id": "T-372",
@@ -26769,18 +28414,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Juiz rodou: confere coluna escolhida e o lançamento em expDia."
+    },
+    {
+     "quando": "2026-12-25T14:11:14.796Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-270"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Juiz rodou: confere coluna escolhida e o lançamento em expDia."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T05:08:26.037Z"
+   "atualizado": "2026-12-25T14:11:14.796Z"
   },
   {
    "id": "T-373",
@@ -26795,18 +28447,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Juiz rodou: foco no caminhão e 12 gravado; falha na versão anterior (791be50)."
+    },
+    {
+     "quando": "2026-12-25T14:11:18.874Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-271"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Juiz rodou: foco no caminhão e 12 gravado; falha na versão anterior (791be50)."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T05:08:26.096Z"
+   "atualizado": "2026-12-25T14:11:18.874Z"
   },
   {
    "id": "T-374",
@@ -26821,18 +28480,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Juiz rodou: loja fica com 12; falha na versão anterior (791be50)."
+    },
+    {
+     "quando": "2026-12-25T14:11:22.845Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-271"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Juiz rodou: loja fica com 12; falha na versão anterior (791be50)."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T05:08:26.155Z"
+   "atualizado": "2026-12-25T14:11:22.845Z"
   },
   {
    "id": "T-375",
@@ -26847,18 +28513,25 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Prova que o foco volta às Lojas (falha na versão anterior); não confere que 1 7 12 ficou gravado."
+    },
+    {
+     "quando": "2026-12-25T14:11:26.465Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-271"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Prova que o foco volta às Lojas (falha na versão anterior); não confere que 1 7 12 ficou gravado."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T05:08:26.211Z"
+   "atualizado": "2026-12-25T14:11:26.465Z"
   },
   {
    "id": "T-376",
@@ -26873,18 +28546,25 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Conferência só de foco; o texto 3o2,5 mantido e S.peso vazio aparecem no rastro (mostrar), sem conferir. Falha na versão anterior."
+    },
+    {
+     "quando": "2026-12-25T14:11:30.180Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-267"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Conferência só de foco; o texto 3o2,5 mantido e S.peso vazio aparecem no rastro (mostrar), sem conferir. Falha na versão anterior."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T05:08:26.268Z"
+   "atualizado": "2026-12-25T14:11:30.180Z"
   },
   {
    "id": "T-377",
@@ -26899,6 +28579,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Confere 302,5 após Esc, sem aria-invalid, e H=302.5 após F5; falha na versão anterior."
+    },
+    {
+     "quando": "2026-12-25T14:11:37.205Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -26906,12 +28593,12 @@
     "F-273"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Confere 302,5 após Esc, sem aria-invalid, e H=302.5 após F5; falha na versão anterior."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T05:08:26.330Z"
+   "atualizado": "2026-12-25T14:11:37.205Z"
   },
   {
    "id": "T-378",
