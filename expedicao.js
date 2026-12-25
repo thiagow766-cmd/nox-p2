@@ -151,6 +151,11 @@ function celAuto(d, l, k) { const a = ((expDia(d) || {}).auto || {})[l]; if (!a)
   const m0 = mudou; let t = null;
   mudou = function () { m0.apply(this, arguments); clearTimeout(t); t = setTimeout(() => { if (syncExpTurno()) salvar(); }, 400); };
 })();
+/** O Word da memória escreve o ponto como decimal ("1520.080"); arquivos à mão podem vir com vírgula ("1.520,080"). */
+function pesoDoWord(v) {
+  const s = String(v).trim();
+  return parseFloat(s.indexOf(',') >= 0 ? s.replace(/\./g, '').replace(',', '.') : s.replace(/\.(?=.*\.)/g, ''));
+}
 function lerMemoriaXml(xml) {
   const ent = s => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'");
   const texto = f => ent((f.match(/<w:t(?:\s[^>]*)?>[^<]*<\/w:t>/g) || []).map(t => t.replace(/<[^>]+>/g, '')).join('')).trim();
@@ -158,7 +163,7 @@ function lerMemoriaXml(xml) {
   (xml.match(/<w:tbl>[\s\S]*?<\/w:tbl>|<w:p[\s>][\s\S]*?<\/w:p>/g) || []).forEach(b => {
     if (b.indexOf('<w:tbl>') === 0) { if (loja === null) return;
       (b.match(/<w:tr[\s>][\s\S]*?<\/w:tr>/g) || []).forEach(tr => { const cel = (tr.match(/<w:tc>[\s\S]*?<\/w:tc>|<w:tc\s[\s\S]*?<\/w:tc>/g) || []).map(texto);
-        if (cel.length && /^PESO LIQUIDO/.test(normE(cel[0]))) cel.slice(1).forEach((v, i) => { const n = parseFloat(s_(v).replace(/\./g, '').replace(',', '.')); if (!isNaN(n)) out.lojas[loja].push({ lote: i + 1, produto: prods[i + 1] || '', peso: n }); }); });
+        if (cel.length && /^PESO LIQUIDO/.test(normE(cel[0]))) cel.slice(1).forEach((v, i) => { const n = pesoDoWord(s_(v)); if (!isNaN(n)) out.lojas[loja].push({ lote: i + 1, produto: prods[i + 1] || '', peso: n }); }); });
       return; }
     const t = texto(b); let m = t.match(/LOJA DESTINO\s+(\d+)/i);
     if (m) { loja = m[1]; out.lojas[loja] = out.lojas[loja] || []; prods = {}; return; }
