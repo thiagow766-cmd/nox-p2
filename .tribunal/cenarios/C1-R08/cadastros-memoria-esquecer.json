@@ -21,6 +21,9 @@
    "nome": "duas memórias"
   },
   {
+   "esperar": 900
+  },
+  {
    "tecla": "Tab",
    "ate": {
     "foco": {

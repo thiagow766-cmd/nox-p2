@@ -112,6 +112,9 @@
    }
   },
   {
+   "esperar": 900
+  },
+  {
    "recarregar": true
   },
   {

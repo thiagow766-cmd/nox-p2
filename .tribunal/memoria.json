@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T01:36:51.335Z",
+ "atualizado": "2026-12-25T02:15:12.016Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.15",
@@ -499,8 +499,35 @@
     "relatorios"
    ],
    "inicio": "2026-12-25T01:11:06.643Z",
-   "fim": null,
-   "appVersao": "v0.29.15"
+   "fim": "2026-12-25T02:15:12.016Z",
+   "appVersao": "v0.29.15",
+   "resumo": "Cadastros, Médias, Pontuação, Colaboradores e Relatórios. Teclado corrigido na v0.29.16. Restam críticos de dado no Banco de tara esperando o dono.",
+   "proximos": "Juiz no F-252; R09 segurança/login, histórico, backup e Novo dia",
+   "achados": [
+    "F-232",
+    "F-233",
+    "F-234",
+    "F-235",
+    "F-236",
+    "F-237",
+    "F-238",
+    "F-239",
+    "F-240",
+    "F-241",
+    "F-242",
+    "F-243",
+    "F-244",
+    "F-245",
+    "F-246",
+    "F-247",
+    "F-248",
+    "F-249",
+    "F-250",
+    "F-251",
+    "F-252",
+    "F-253"
+   ],
+   "arquivo": "rodadas/C1-R08.md"
   }
  ],
  "achados": [
@@ -23799,6 +23826,66 @@
    "obs": "Confirmações no × e na troca de peça; Ctrl+Z não funciona como esperado (F-215)",
    "rodada": "C1-R07",
    "atualizado": "2026-12-25T01:11:04.175Z"
+  },
+  "cadastros": {
+   "historico": [
+    {
+     "rodada": "C1-R08",
+     "nota": 3
+    }
+   ],
+   "nota": 3,
+   "obs": "Adicionar, Apagar e Esquecer pelo teclado sem apagar em série; falta recusar letra (F-233) e busca com espaço (F-236)",
+   "rodada": "C1-R08",
+   "atualizado": "2026-12-25T02:15:11.722Z"
+  },
+  "medias": {
+   "historico": [
+    {
+     "rodada": "C1-R08",
+     "nota": 4
+    }
+   ],
+   "nota": 4,
+   "obs": "Um botão; não conta o dia duas vezes por Enter repetido",
+   "rodada": "C1-R08",
+   "atualizado": "2026-12-25T02:15:11.782Z"
+  },
+  "pontuacao": {
+   "historico": [
+    {
+     "rodada": "C1-R08",
+     "nota": 3
+    }
+   ],
+   "nota": 3,
+   "obs": "Valores e funções pelo teclado; regra fora do Ctrl+Z (F-243)",
+   "rodada": "C1-R08",
+   "atualizado": "2026-12-25T02:15:11.840Z"
+  },
+  "colaboradores": {
+   "historico": [
+    {
+     "rodada": "C1-R08",
+     "nota": 3
+    }
+   ],
+   "nota": 3,
+   "obs": "Períodos, busca e relatório por pessoa pelo teclado",
+   "rodada": "C1-R08",
+   "atualizado": "2026-12-25T02:15:11.897Z"
+  },
+  "relatorios": {
+   "historico": [
+    {
+     "rodada": "C1-R08",
+     "nota": 3
+    }
+   ],
+   "nota": 3,
+   "obs": "Seções, PDF, copiar e planilha pelo teclado; texto automático sem confirmação (F-249)",
+   "rodada": "C1-R08",
+   "atualizado": "2026-12-25T02:15:11.955Z"
   }
  },
  "diabo": {
