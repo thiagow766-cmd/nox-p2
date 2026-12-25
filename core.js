@@ -92,10 +92,11 @@ function idbTxForte(db, loja) { try { return db.transaction(loja, 'readwrite', {
 async function idbLer(chaves) { const db = _db || (_db = await idbDados()); return new Promise((ok, falha) => { const tx = db.transaction('kv', 'readonly'), st = tx.objectStore('kv'), out = {}; chaves.forEach(k => { const q = st.get(k); q.onsuccess = () => { out[k] = q.result; }; }); tx.oncomplete = () => ok(out); tx.onerror = () => falha(tx.error); }); }
 /** Todas as chaves do banco que começam com um prefixo (ex.: 'df_', as fotos das divergências). */
 async function idbChaves(prefixo) { const db = _db || (_db = await idbDados()); return new Promise((ok, falha) => { const tx = db.transaction('kv', 'readonly'), q = tx.objectStore('kv').getAllKeys(); tx.oncomplete = () => ok((q.result || []).filter(k => String(k).indexOf(prefixo) === 0)); tx.onerror = () => falha(tx.error); }); }
-async function idbGravar(pares) { const db = _db || (_db = await idbDados()); return new Promise((ok, falha) => { const tx = idbTxForte(db, 'kv'), st = tx.objectStore('kv'); Object.keys(pares).forEach(k => st.put(pares[k], k)); tx.oncomplete = () => ok(); tx.onerror = () => falha(tx.error); tx.onabort = () => falha(tx.error || new Error('gravação cancelada')); }); }
+async function idbGravar(pares) { if (janelaPerdeu()) return; const db = _db || (_db = await idbDados()); return new Promise((ok, falha) => { const tx = idbTxForte(db, 'kv'), st = tx.objectStore('kv'); Object.keys(pares).forEach(k => st.put(pares[k], k)); tx.oncomplete = () => ok(); tx.onerror = () => falha(tx.error); tx.onabort = () => falha(tx.error || new Error('gravação cancelada')); }); }
 /** Carrega o turno (S) e os cadastros (M). Na primeira vez traz os dados que estavam no localStorage para o IndexedDB. */
 async function carregar() {
   let dia = null, cad = null, veioDoLs = false;
+  janelaTomarVez();
   try { const r = await idbLer(['dia', 'cad', 'seg']); dia = r.dia || null; cad = r.cad || null; ARMAZ = 'idb';
     if (r.seg && typeof segLoginInicial === 'function') { await segLoginInicial(r.seg); dia = await segAbrir(dia); cad = await segAbrir(cad); } }
   catch (e) { if (typeof SEG !== 'undefined' && SEG.on) throw e; console.warn('IndexedDB indisponível, usando localStorage:', e); ARMAZ = 'ls'; }
@@ -110,11 +111,30 @@ async function carregar() {
   }
 }
 let _tSalvar = null, _gravando = Promise.resolve();
+/* Só a última janela aberta grava (25/12): com duas abertas, quem gravava por último apagava o que a outra tinha feito,
+   e uma janela parada trazia de volta o turno fechado. O Modo TV (#tv) só mostra: abrir nele não toma a vez. */
+const KEY_JANELA = 'noxp2-janela' + NS_, JANELA_ID = Date.now() + '-' + Math.random().toString(36).slice(2);
+let janelaParada = false, janelaTV = location.hash === '#tv';   // aberta pelo atalho do Modo TV
+const emModoTV = () => janelaTV || (typeof TV !== 'undefined' && !!TV.on);
+function janelaTomarVez() { if (janelaTV) { janelaParada = true; return; } try { localStorage.setItem(KEY_JANELA, JANELA_ID); janelaParada = false; } catch (e) {} }
+function janelaPerdeu() {
+  if (!janelaParada) { let dono = null; try { dono = localStorage.getItem(KEY_JANELA); } catch (e) {} if (!dono || dono === JANELA_ID) return false; janelaParada = true; }
+  if (!emModoTV() && !document.getElementById('janelaParada')) {
+    const d = document.createElement('div'); d.id = 'janelaParada'; d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-modal', 'true');
+    d.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font-size:18px';
+    d.innerHTML = '<b style="font-size:22px">O app foi aberto em outra janela</b><span>Esta janela parou de gravar, para não apagar o que a outra fizer.<br>Continue na outra, ou traga o trabalho para cá.</span><button type="button" class="bt pri">Usar esta janela</button>';
+    d.querySelector('button').onclick = () => location.reload(); document.body.appendChild(d); d.querySelector('button').focus();
+    document.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  }
+  return true;
+}
+window.addEventListener('storage', e => { if (e.key === KEY_JANELA) janelaPerdeu(); });
 function salvar() { clearTimeout(_tSalvar); _tSalvar = setTimeout(salvarJa, 250);
   // toda gravação vira um passo do Ctrl+Z, marcado com a tela (a Contagem grava sem passar pelo mudou())
   if (!UNDO.parado) { UNDO.tela = typeof telaAtual !== 'undefined' ? telaAtual : ''; clearTimeout(UNDO.t); UNDO.t = setTimeout(undoMarcar, 600); } }
 function salvarJa() {
   clearTimeout(_tSalvar); _tSalvar = null;
+  if (janelaPerdeu()) return;
   if (ARMAZ === 'idb') {
     let dia, cad; try { dia = JSON.parse(JSON.stringify(S)); cad = JSON.parse(JSON.stringify(M)); } catch (e) { aviso('Não consegui preparar os dados para guardar: ' + e.message, 'bad'); return; }
     const seg = typeof SEG !== 'undefined' && SEG.on;
@@ -656,12 +676,21 @@ function lembrarGtin(recs) { M.gtin = M.gtin || {}; (recs || S.recs).forEach(r =
 function novoDia(med) { if (typeof guardarTurno === 'function') guardarTurno('Novo dia'); (((M.memHist || {})[S.turno] || {}).lojas || []).forEach(g => g.itens.forEach(i => delete i.aberto)); lembrarGtin(); itens(true).forEach(i => bancarItem(S.mediasEm ? Object.assign({}, i, { kgcx: '' }) : i)); if (med && med.L && med.L.length) { try { aplicarMedias(med.L, !!med.trocar); } catch (e) { console.error(e); } } if (S.recs.length && typeof cpEnviar === 'function') { try { cpEnviar(); } catch (e) { console.error(e); } } arquivarDia(); try { guardarMemoriaDia(); } catch (e) { console.error(e); } const r = S.resp; S = diaNovo(); S.resp = r; mudou(); salvarJa(); undoZerar(); }
 
 /* ---------- importação ---------- */
+/* Novo dia e o pedido seguinte antes das 6h: o turno novo pegava a data do que acabou de fechar, e o Controle de pedidos
+   dele era substituído no próximo Novo dia (25/12). Quando a data já foi fechada, o app pergunta. */
+function turnoJaFechado(t) { return (M.hist || []).some(h => h.turno === br(t)); }
+function diaSeguinte(iso) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10); }
+function perguntarTurno() {
+  const atual = S.turno; let novo = diaSeguinte(atual); for (let k = 0; k < 7 && turnoJaFechado(novo); k++) novo = diaSeguinte(novo);
+  janela('Que turno é este?', '<p>O turno de <b>' + br(atual) + '</b> já foi fechado com o Novo dia.</p><p class="hint">Se este pedido é da próxima noite, escolha o turno novo. Se for o mesmo turno sendo refeito, a memória guardada no fechamento não muda sem a senha do administrador.</p>',
+    [['Turno novo: ' + br(novo), 'pri', () => { S.turno = novo; mudou(); desenhar(); }], ['É o mesmo turno de ' + br(atual), '', null]], 0);
+}
 function importarRecs(recs) {
   const tem = {}; S.recs.forEach(r => { tem[r.pre + '|' + r.cod] = 1; }); let n = 0, dup = 0;
   recs.forEach(r => { const k = s_(r.pre) + '|' + s_(r.cod); if (tem[k]) { dup++; return; } if (!(n_(r.qPed) > 0)) return; tem[k] = 1;
     S.recs.push({ pre: s_(r.pre), orig: s_(r.orig), dest: s_(r.dest), cod: s_(r.cod), gtin: s_(r.gtin), prod: s_(r.prod), qPed: n_(r.qPed) }); n++;
     const d = dec(s_(r.cod)); if (!d.tipo && M.mem[s_(r.cod)] && M.mem[s_(r.cod)].tipo) { d.tipo = M.mem[s_(r.cod)].tipo; if (d.tipo === 'peso' && !vaz(M.mem[s_(r.cod)].kg)) d.kg = M.mem[s_(r.cod)].kg; if (M.mem[s_(r.cod)].pf) d.pf = 1; } });
-  if (n && !S.turnoFixo) { S.turno = turnoHoje(); S.turnoFixo = true; }
+  if (n && !S.turnoFixo) { S.turno = turnoHoje(); S.turnoFixo = true; if (turnoJaFechado(S.turno)) setTimeout(perguntarTurno, 0); }
   lembrarGtin(); mudou(); if (n) undoZerar();   // F-023 (25/12, decisão do dono): Ctrl+Z não desfaz importação; para tirar, só pelo Novo dia
   return { n, dup };
 }

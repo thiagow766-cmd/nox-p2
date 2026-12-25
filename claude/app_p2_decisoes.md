@@ -416,3 +416,5 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
 - v0.29.35 (25/12, dono): Modo TV só com duas telas — resumo do turno e ranking de separação do mês.
 - v0.29.36 (25/12): Rendimento cabe em 1280 sem cortar nome de corte nem de quem separou.
 - v0.29.37 (25/12): aba Nunca separar volta a listar; Atendimento deixa fora o não separado por decisão; PDF de colaboradores sem lançamento nenhum avisa e não salva; Ctrl+Z de quem só consulta avisa.
+
+- v0.29.38 (25/12/2026) — Bateria às cegas, prioridade 1: (1) Word da memória importado na Expedição entrava com o peso 1000 vezes maior (a leitura tratava o ponto como milhar); (2) com o app em duas janelas, só a última grava; a outra avisa e oferece "Usar esta janela" (o Modo TV pelo atalho não toma a vez); (3) pedido importado antes das 6h depois do Novo dia pergunta se é turno novo ou o mesmo; (4) lote sem caixas/tara aparece na Situação da Pesagem e em "Conferir antes de gerar".

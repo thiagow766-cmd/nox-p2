@@ -98,6 +98,7 @@ function tvAbrir(telaCheia) {
   const b = $('tvPausa'); if (b) b.focus();
 }
 function tvSair() {
+  if (janelaParada) { janelaTV = false; setTimeout(() => location.reload(), 0); }   // janela que só mostrava: ao sair da TV, carrega o que há de novo
   if (!TV.on) return; TV.on = false; clearTimeout(TV.timer); clearInterval(TV.relogio);
   const el = $('tvTela'); if (el) { el.hidden = true; el.innerHTML = ''; } document.body.classList.remove('tvon');
   document.querySelectorAll('[data-tv-inert]').forEach(x => { x.inert = false; delete x.dataset.tvInert; });

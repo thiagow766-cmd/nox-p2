@@ -439,6 +439,11 @@
       return { ok: am === '7x6' && perto(x.N, esp, 0.001) && x.cxTot === 15 && perto(v.liq, esp, 0.001), det: 'amarração ' + am + ' · líquido ' + nf(x.N, 3) + ' (esperado ' + nf(esp, 3) + ') · memória ' + nf(v.liq, 3) }; }
     finally { M.banco['7702'] = b0; } });
 
+  await caso('Word da memória: o peso escrito no Word volta igual na Expedição (nunca mil vezes maior)', () => {
+    const lote = (forn, H) => ({ pre: '980001', prod: 'PICANHA TESTE KG', cod: '1', gtin: '1', forn, ped: 1500, H, linhas: [], cxTot: 0, comPcs: 0, bruto: H, tc: 0, te: 0, pal: 0, liq: H });
+    const x = ['1520,080', '1.520,080', '312,500', '1520.080', '1.520.080'].map(pesoDoWord);
+    return igual(x, [1520.08, 1520.08, 312.5, 1520.08, 1520.08]); });
+
   /* ---------- Relatório e armazenamento ---------- */
   await caso('Relatório: o PDF colorido do dia é gerado', () => { const per = { id: '2026-11-02', nome: 'Segunda-feira, 02/11/2026', datas: ['2026-11-02'] }; const doc = relatorioPdf('dia', per, null); return { ok: !!doc && doc.getNumberOfPages() >= 1, det: doc ? doc.getNumberOfPages() + ' página(s)' : 'sem PDF' }; });
   await caso('Segurança: os testes usam bancos separados e não fazem backup', () => ({ ok: DB_DADOS === 'noxp2-dados-testes' && BK_DB === 'noxp2-backup-testes' && !bkEstado.pasta, det: DB_DADOS + ' · ' + BK_DB }));

@@ -532,6 +532,8 @@ function sitPeso(x) {
   if (x.semMedia && (x.st === 'fora' || x.st === 'aceito')) { const ac = x.st === 'aceito'; return '<button type="button" class="st ' + (ac ? 'ok' : 'fora') + ' sitbt" data-pok="' + esc(x.k) + '"' + (ac ? ' data-des="1"' : '') + ' title="Sem média de caixa cheia: compara o bruto ÷ caixas com o kg da caixa do cadastro.">' + (ac ? 'aceito: ' : 'confira o peso: ') + nf(kgcx, 1) + ' kg/cx, ' + x.semMedia + ' · <u>' + (ac ? 'desfazer' : 'aceitar') + '</u></button>'; }
   if (x.st === 'fora') return '<button type="button" class="st fora sitbt" data-pok="' + esc(x.k) + '" title="Bruto ÷ caixas (sem a tara do palete) comparado com a média da caixa cheia. Clique para aceitar: você autoriza mandar assim.">fora da média: ' + nf(kgcx, 1) + ' kg/cx × média ' + nf(x.media, 1) + ' · <u>aceitar</u></button>';
   if (x.st === 'aceito') return '<button type="button" class="st ok sitbt" data-pok="' + esc(x.k) + '" data-des="1" title="Você autorizou mandar fora da média. Clique para desfazer.">aceito: ' + nf(kgcx, 1) + ' kg/cx × média ' + nf(x.media, 1) + ' · <u>desfazer</u></button>';
+  if (!x.sem && !(n_(x.cxTot) > 0)) return '<span class="st fora">sem caixas: conta o bruto</span>';
+  if (!x.sem && !(n_(x.J) > 0) && !x.extTara) return '<span class="st fora">sem tara de caixa</span>';
   return '<span class="st ok">ok</span>';
 }
 $('v-peso').addEventListener('click', e => {
