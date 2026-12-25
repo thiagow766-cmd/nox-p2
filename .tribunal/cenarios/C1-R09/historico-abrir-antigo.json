@@ -80,7 +80,7 @@
   },
   {
    "conferir": {
-    "js": "S.turno==='2026-12-18' && S.resp==='Kelvin'"
+    "js": "S.turno==='2026-12-16' && S.resp==='Turno antigo' && document.body.textContent.includes('Nada para desfazer nesta tela')"
    }
   },
   {

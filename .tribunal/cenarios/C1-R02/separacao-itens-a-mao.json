@@ -130,7 +130,7 @@
   },
   {
    "conferir": {
-    "js": "FOLHAS.sep.fazer().blocos.find(b => b.loja === '8').rows.some(r => r.c[0] === 'sem pré' && /LASANHA/.test(r.c[2]) && r.c[5] === '4' && r.c[6] === '24')"
+    "js": "FOLHAS.sep.fazer().blocos.find(b => b.loja === '8').rows.some(r => r.c[0] === 'sem pré' && /LASANHA/.test(r.c[2]) && r.c[6] === '4' && r.c[3] === '24 un')"
    }
   },
   {

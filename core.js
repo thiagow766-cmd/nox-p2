@@ -165,15 +165,18 @@ function undoFoto() { const m = {}; Object.keys(M || {}).forEach(k => { if (!UND
 const undoObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const undoTxt = v => undoObj(v) ? '{' + Object.keys(v).sort().map(k => k + ':' + undoTxt(v[k])).join() + '}' : JSON.stringify(v);
 /** Lista o que mudou: [{ p: caminho, a: antes, d: depois }]. Listas contam como um valor só. */
-function undoDif(a, d, p, out) {
-  if (a === undefined && undoObj(d)) a = {}; else if (d === undefined && undoObj(a)) d = {};   // criado ou apagado: compara item por item
+function undoDif(a, d, p, out, dentro) {
+  if (a === undefined && undoObj(d)) {   // criado neste passo: item por item (o que outra tela mudar depois fica) e, se sobrar vazio, sai
+    Object.keys(d).forEach(k => undoDif(undefined, d[k], p.concat(k), out, true)); if (!dentro) out.push({ p, some: true }); return out; }
   if (undoObj(a) && undoObj(d)) new Set(Object.keys(a).concat(Object.keys(d))).forEach(k => undoDif(a[k], d[k], p.concat(k), out));
   else if (undoTxt(a) !== undoTxt(d)) out.push({ p, a, d });
   return out;
 }
+const undoVazio = v => undoObj(v) && Object.values(v).every(undoVazio);
 function undoMarcar() { clearTimeout(UNDO.t); UNDO.t = null; if (!S || !M) return; let f; try { f = undoFoto(); } catch (e) { return; }
   if (UNDO.base === null) { UNDO.base = f; return; } if (f === UNDO.base) return;
-  const difs = undoDif(JSON.parse(UNDO.base), JSON.parse(f), [], []); UNDO.base = f; if (!difs.length) return;
+  // o que o app calcula sozinho não vira passo: memória de cálculo guardada e, fora da Expedição, a cópia que ela faz da Pesagem
+  const difs = undoDif(JSON.parse(UNDO.base), JSON.parse(f), [], []).filter(x => !(x.p[0] === 'm' && (x.p[1] === 'memHist' || (x.p[1] === 'exp' && !/^exp/.test(UNDO.tela))))); UNDO.base = f; if (!difs.length) return;
   UNDO.pilha.push({ tela: UNDO.tela, difs }); if (UNDO.pilha.length > 100) UNDO.pilha.shift(); }
 function undoZerar() { clearTimeout(UNDO.t); UNDO.t = null; UNDO.pilha = []; UNDO.base = null; try { UNDO.base = undoFoto(); } catch (e) {} }
 const UNDO_CAMPO = { H: 'peso bruto', I: 'quantidade de caixas', J: 'tara da caixa', K: 'peças por caixa', L: 'tara da embalagem', M: 'tara do palete', pal: 'tara do palete', uncx: 'unidades por caixa', lay: 'caixas por camada', alt: 'camadas', desc: 'caixas que desceram', caixas: 'caixas que desceram', tipo: 'tipo', aj: 'ajuste da loja', tara: 'tara', porLoja: 'tara da loja', ns: 'loja fora' };
@@ -203,6 +206,7 @@ function desfazer() {
     let o = raiz;
     for (let j = 0; j < x.p.length - 1; j++) { if (!undoObj(o[x.p[j]])) { if (x.a === undefined) return; o[x.p[j]] = {}; } o = o[x.p[j]]; }
     const c = x.p[x.p.length - 1];
+    if (x.some) { if (undoObj(o[c]) && undoVazio(o[c])) delete o[c]; return; }
     if (undoTxt(o[c]) !== undoTxt(x.d)) { pulados++; return; }   // mudou de novo depois: não mexe
     if (x.a === undefined) delete o[c]; else o[c] = JSON.parse(JSON.stringify(x.a));
     feitos++;

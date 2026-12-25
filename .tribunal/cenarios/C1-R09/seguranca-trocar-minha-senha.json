@@ -23,6 +23,9 @@
    "mostrar": "(()=>{const a=document.activeElement;return a.tagName+'#'+a.id+' '+(a.textContent||'').trim().slice(0,30)})()"
   },
   {
+   "digitar": "kelvin12"
+  },
+  {
    "tecla": "Tab",
    "ate": {
     "foco": {
