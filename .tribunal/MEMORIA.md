@@ -2,13 +2,12 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 25/12/2026, 00:06 · app v0.29.16 · ciclo 1 · 270 achado(s), 22 decisão(ões), 366 teste(s) salvos
+Atualizada em 25/12/2026, 00:48 · app v0.29.16 · ciclo 1 · 270 achado(s), 22 decisão(ões), 366 teste(s) salvos
 
 ## Onde paramos
 
-- **Rodada aberta:** C1-R09 · Segurança e login + Histórico de dias + Backup + Novo dia (começou 24/12/2026, 23:15)
-- **Última fechada:** C1-R08 · Cadastros, Médias, Pontuação, Colaboradores e Relatórios. Teclado corrigido na v0.29.16. Restam críticos de dado no Banco de tara esperando o dono.
-- **Rodadas do Tribunal no ciclo:** 8 de 10 · próxima: R09 (Segurança e login + Histórico de dias + Backup + Novo dia)
+- **Última fechada:** C1-R09 · Segurança, Histórico, Backup e Novo dia. Teclado corrigido na v0.29.17, regressão sem piora. Aberto para o dono: Ctrl+Z depois de restaurar apaga histórico.
+- **Rodadas do Tribunal no ciclo:** 9 de 10 · próxima: R10 (Turno inteiro de ponta a ponta só com teclado + re-teste do que foi corrigido ou contestado)
 
 ## Corrigidos aguardando re-teste (8)
 
@@ -720,6 +719,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | Tela | Nota | Observação | Rodada |
 |---|---|---|---|
 | Pedidos de atacado | 1 | F-083 | C1-R02 |
+| backup | 3 | Copiar, baixar e restaurar pelo teclado; Ctrl+Z depois de restaurar apaga histórico (F-254) | C1-R09 |
 | Banco de tara e paletização | 3 | Adicionar, Apagar e Esquecer pelo teclado sem apagar em série; falta recusar letra (F-233) e busca com espaço (F-236) | C1-R08 |
 | Colaboradores | 3 | Períodos, busca e relatório por pessoa pelo teclado | C1-R08 |
 | Contagem de paletes | 3 | Tab, Shift+Tab, setas e Enter gravam no lugar certo; falta Ctrl+Z desfazer só a última mudança (F-201) e Esc no número (F-005) | C1-R07 |
@@ -730,6 +730,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | Painel da expedição | 3 | Filtros, exportações, justificar e mapa de calor pelo teclado; são 31 Tab até o primeiro controle | C1-R05 |
 | Folhas e PDFs | 4 | 31 Tabs até Folha sem a busca | C1-R04 |
 | App inteiro (menu, barra de cima, busca, login, tema) | 2 | v0.29.8: 'Pular para a tela' no 1º Tab, a busca leva à tela e devolve o cursor, janelas seguram o Tab e devolvem o cursor, Importar PDFs no Tab, menu só ícones abre com o teclado. Para o 3: escolher a tela no menu deixa o cursor no link (~30 Tabs até o 1º item da tela) e botões escondidos aparecem no Tab (F-016). Para o 4: Esc desfaz o campo (F-005). Para o 5: Copiar cód. pelo teclado (F-024) e lista de atalhos (Ctrl+/). | C1-R01 |
+| Histórico de dias | 3 | Mês, descartar e abrir pelo teclado; 30+ Tab até o primeiro campo | C1-R09 |
 | Inventário | 3 | Setas e Enter em toda a grade; Ctrl+Z apaga o inventário (F-214); 35 Shift+Tab até o Resumo | C1-R07 |
 | Médias de caixa | 4 | Um botão; não conta o dia duas vezes por Enter repetido | C1-R08 |
 | Memória de cálculo | 3 | 31 Tabs até o 1º botão; marca de cursor ao chegar pela busca | C1-R03 |
@@ -739,6 +740,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | Sistema de pontuação | 3 | Valores e funções pelo teclado; regra fora do Ctrl+Z (F-243) | C1-R08 |
 | Relatórios | 3 | Seções, PDF, copiar e planilha pelo teclado; texto automático sem confirmação (F-249) | C1-R08 |
 | Rendimento carne | 3 | Confirmações no × e na troca de peça; Ctrl+Z não funciona como esperado (F-215) | C1-R07 |
+| Segurança e login | 3 | Entrar, travar, destravar e cargos pelo teclado; sem atalho para travar (F-265) e novo código sem confirmar (F-262) | C1-R09 |
 | Separação das lojas | 1 | F-086 | C1-R02 |
 | Triagem | 1 | v0.29.8: cursor fica no lugar depois do Enter (F-029), Enter repetido não desclassifica (F-034), Novo dia começa no Cancelar (F-028), Importar PDFs no Tab (F-015), data só vale com Enter (F-032), 1 Tab do 'Pular para a tela' até o Turno. Fica em 1 por causa do F-016: 'Usar pedido de exemplo' (escondido desde a v0.25.0) está no caminho do Tab e Enter duas vezes troca o dia pelo exemplo (T-040). Para o 2: esconder de verdade (F-016). Para o 3: abrir o cartão pelo teclado (F-035), setas entre cartões (F-048) e marca de foco no botão do calendário da data. | C1-R01 |
 | Modo TV | 4 | Entra, sai e não deixa nada agir atrás; mês cheio corta lojas (F-155) | C1-R05 |
@@ -755,7 +757,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | C1-R06 | tribunal | Divergências + Controle de pedidos | - | F-183, F-184, F-185, F-186, F-187, F-188, F-189, F-190, F-191, F-192, F-193, F-194, F-195, F-196, F-197, F-198, F-199, F-200 | 24/12/2026, 20:50 | [C1-R06](rodadas/C1-R06.md) |
 | C1-R07 | tribunal | Contagem de paletes + Inventário + Rendimento carne | - | F-201, F-202, F-203, F-204, F-205, F-206, F-207, F-208, F-209, F-210, F-211, F-212, F-213, F-214, F-215, F-216, F-217, F-218, F-219, F-220, F-221, F-222, F-223, F-224, F-225, F-226, F-227, F-228, F-229, F-230, F-231 | 24/12/2026, 22:11 | [C1-R07](rodadas/C1-R07.md) |
 | C1-R08 | tribunal | Cadastros + Médias + Sistema de pontuação + Colaboradores + Relatórios | - | F-232, F-233, F-234, F-235, F-236, F-237, F-238, F-239, F-240, F-241, F-242, F-243, F-244, F-245, F-246, F-247, F-248, F-249, F-250, F-251, F-252, F-253 | 24/12/2026, 23:15 | [C1-R08](rodadas/C1-R08.md) |
-| C1-R09 | tribunal | Segurança e login + Histórico de dias + Backup + Novo dia | - |  | aberta | - |
+| C1-R09 | tribunal | Segurança e login + Histórico de dias + Backup + Novo dia | - | F-254, F-255, F-256, F-257, F-258, F-259, F-260, F-261, F-262, F-263, F-264, F-265, S-003, S-004, F-266 | 25/12/2026, 00:48 | [C1-R09](rodadas/C1-R09.md) |
 
 ## Plano do ciclo 1
 
@@ -767,6 +769,6 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 - ✅ R06: Divergências + Controle de pedidos
 - ✅ R07: Contagem de paletes + Inventário + Rendimento carne
 - ✅ R08: Cadastros + Médias + Sistema de pontuação + Colaboradores + Relatórios
-- ⏳ R09: Segurança e login + Histórico de dias + Backup + Novo dia
+- ✅ R09: Segurança e login + Histórico de dias + Backup + Novo dia
 - ⬜ R10: Turno inteiro de ponta a ponta só com teclado + re-teste do que foi corrigido ou contestado
 - ⬜ Red Team (segurança) · ⬜ Relatório final revisado

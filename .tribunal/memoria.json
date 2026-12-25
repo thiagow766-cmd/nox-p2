@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T03:06:38.792Z",
+ "atualizado": "2026-12-25T03:48:44.562Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.16",
@@ -541,8 +541,28 @@
     "geral"
    ],
    "inicio": "2026-12-25T02:15:14.448Z",
-   "fim": null,
-   "appVersao": "v0.29.16"
+   "fim": "2026-12-25T03:48:44.562Z",
+   "appVersao": "v0.29.16",
+   "resumo": "Segurança, Histórico, Backup e Novo dia. Teclado corrigido na v0.29.17, regressão sem piora. Aberto para o dono: Ctrl+Z depois de restaurar apaga histórico.",
+   "proximos": "R10: turno inteiro só no teclado, Juiz verifica corrigidos, refazer cenários fracos",
+   "achados": [
+    "F-254",
+    "F-255",
+    "F-256",
+    "F-257",
+    "F-258",
+    "F-259",
+    "F-260",
+    "F-261",
+    "F-262",
+    "F-263",
+    "F-264",
+    "F-265",
+    "S-003",
+    "S-004",
+    "F-266"
+   ],
+   "arquivo": "rodadas/C1-R09.md"
   }
  ],
  "achados": [
@@ -25159,6 +25179,42 @@
    "obs": "Seções, PDF, copiar e planilha pelo teclado; texto automático sem confirmação (F-249)",
    "rodada": "C1-R08",
    "atualizado": "2026-12-25T02:15:11.955Z"
+  },
+  "seguranca": {
+   "historico": [
+    {
+     "rodada": "C1-R09",
+     "nota": 3
+    }
+   ],
+   "nota": 3,
+   "obs": "Entrar, travar, destravar e cargos pelo teclado; sem atalho para travar (F-265) e novo código sem confirmar (F-262)",
+   "rodada": "C1-R09",
+   "atualizado": "2026-12-25T03:48:44.361Z"
+  },
+  "historico": {
+   "historico": [
+    {
+     "rodada": "C1-R09",
+     "nota": 3
+    }
+   ],
+   "nota": 3,
+   "obs": "Mês, descartar e abrir pelo teclado; 30+ Tab até o primeiro campo",
+   "rodada": "C1-R09",
+   "atualizado": "2026-12-25T03:48:44.425Z"
+  },
+  "backup": {
+   "historico": [
+    {
+     "rodada": "C1-R09",
+     "nota": 3
+    }
+   ],
+   "nota": 3,
+   "obs": "Copiar, baixar e restaurar pelo teclado; Ctrl+Z depois de restaurar apaga histórico (F-254)",
+   "rodada": "C1-R09",
+   "atualizado": "2026-12-25T03:48:44.492Z"
   }
  },
  "diabo": {
