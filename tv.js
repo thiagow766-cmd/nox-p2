@@ -6,16 +6,18 @@
    - App instalado: botão "Instalar app" quando o Chrome oferece; atalhos no manifesto. */
 'use strict';
 /* ---------- mapa de calor lojas × dias ---------- */
-function mapaCalor(datas, clicavel) {
+function mapaCalor(datas, clicavel, colunas) {
   const ds = datas.slice().sort(), X = {}, lojas = new Set(); let max = 0;
   ds.forEach(d => calcExp(expDia(d)).L.forEach(x => { if (x.itens === '' && !x.kg) return; lojas.add(x.loja); (X[x.loja] = X[x.loja] || {})[d] = x; if (x.itens > max) max = x.itens; }));
   const L = [...lojas].sort((a, b) => Number(a) - Number(b));
   if (!L.length) return '<p class="hint">Sem lançamentos.</p>';
-  return '<div class="hm"><table><thead><tr><th>Loja</th>' + ds.map(d => '<th title="' + esc(dataLonga(d)) + '">' + d.slice(8) + '</th>').join('') + '</tr></thead><tbody>' +
+  const tab = L => '<table><thead><tr><th>Loja</th>' + ds.map(d => '<th title="' + esc(dataLonga(d)) + '">' + d.slice(8) + '</th>').join('') + '</tr></thead><tbody>' +
     L.map(l => '<tr><th>' + esc(l) + '</th>' + ds.map(d => { const x = (X[l] || {})[d]; if (!x) return '<td></td>';
       const p = max ? Math.max(0.12, (x.itens || 0) / max) : 0, al = x.alertas.length;
       return '<td' + (clicavel ? ' data-hm="' + d + '" tabindex="-1"' : '') + ' style="background:color-mix(in srgb,var(--acc) ' + Math.round(p * 100) + '%,transparent)' + (al ? ';outline:2px solid var(--bad);outline-offset:-2px' : '') + '" title="Loja ' + esc(l) + ' · ' + esc(br(d)) + ': ' + nf(x.itens || 0, 0) + ' itens · ' + nf(x.kg, 0) + ' kg' + (al ? ' · ' + al + ' alerta(s)' : '') + '">' + (x.itens || '') + '</td>'; }).join('') + '</tr>').join('') +
-    '</tbody></table></div><p class="hint" style="margin:6px 0 0">Mais escuro = mais itens. Borda vermelha = loja com alerta naquele dia.' + (clicavel ? ' Clique para abrir o dia.' : '') + '</p>';
+    '</tbody></table>';
+  const meio = Math.ceil(L.length / 2), tabs = colunas === 2 && L.length > 16 ? tab(L.slice(0, meio)) + tab(L.slice(meio)) : tab(L);
+  return '<div class="hm' + (colunas === 2 ? ' duas' : '') + '">' + tabs + '</div><p class="hint" style="margin:6px 0 0">Mais escuro = mais itens. Borda vermelha = loja com alerta naquele dia.' + (clicavel ? ' Clique para abrir o dia.' : '') + '</p>';
 }
 // F-157 (24/12): uma parada de Tab no mapa; setas andam entre os quadrados com lançamento, Enter abre o dia
 function hmParada() { document.querySelectorAll('.hm').forEach(h => { if (!h.querySelector('td[data-hm][tabindex="0"]')) { const c = h.querySelector('td[data-hm]'); if (c) c.tabIndex = 0; } }); }
@@ -68,11 +70,11 @@ function tvQuadros() {
     { t: 'Turno de ' + dataLonga(ult), h: '<div class="tvks">' + big('Itens expedidos', nf(Xd.T.itens, 0)) + big('Peso', nf(Xd.T.kg / 1000, 1) + ' t', nf(Xd.T.kg, 0) + ' kg') + big('Lojas separadas', Xd.T.lojas) + big('Lojas conferidas', Xd.T.conf, 'conferência total') + big('Pendências', Xd.T.pend || '0', Xd.T.pend ? 'ver na Expedição' : 'nenhuma') + '</div>' },
     rk.length ? { t: 'Ranking de separação — ' + nomeMes(mes), h: barras(rk, 'itens', v => nf(v, 0) + ' itens') } : null,
     rc.length ? { t: 'Conferências — ' + nomeMes(mes), h: barras(rc, 'totConf', v => nf(v, 0), 'var(--ok)') } : null,
-    (() => { if (typeof segVePontos === 'function' && !segVePontos()) return null; const rf = rankingFuncoes(A.C).slice(0, 8); return rf.length ? { t: 'Quem mais fez — ' + nomeMes(mes) + ' (pontos e funções)', h: barras(rf.map(c => Object.assign({}, c, { nome: c.nome + '  ·  ' + c.nFunc + '/7 funções' })), 'pontos', v => nf(v, 0) + ' pts', 'var(--amb)') } : null; })(),
+    (() => { if (typeof segVePontos === 'function' && !segVePontos()) return null; const rf = rankingFuncoes(A.C).slice(0, 8); return rf.length ? { t: 'Quem mais fez — ' + nomeMes(mes) + ' (itens, conferências e funções)', h: barras(rf.map(c => Object.assign({}, c, { nome: c.nome + '  ·  ' + c.nFunc + '/7 funções' })), 'pontos', v => nf(v, 0) + ' pts', 'var(--amb)') } : null; })(),
     (() => { if (typeof pontosPeriodo !== 'function' || (typeof segVePontos === 'function' && !segVePontos())) return null; const RP = pontosPeriodo(dm).L.map(p => Object.assign({}, p, { pt: Math.round((p.sepPal + p.puxPal) * 10) / 10 })).filter(p => p.pt > 0).sort((a, b) => b.pt - a.pt).slice(0, 8); return RP.length ? { t: 'Pallets — separados e descidos — ' + nomeMes(mes), h: barras(RP, 'pt', v => nf(v, 1) + ' pallets', 'var(--acc)') } : null; })(),
     lj.length ? { t: 'Lojas que mais recebem — ' + nomeMes(mes), h: barras(lj, 'kg', v => v >= 1000 ? nf(v / 1000, 1) + ' t' : nf(v, 0) + ' kg', 'var(--amb)') } : null,
     Ld.length ? { t: 'Kg por loja em 3D — turno de ' + br(ult), h: '<div class="tv3d" id="tv3d"></div>', depois: () => barras3D($('tv3d'), Ld.map(x => x.loja), Ld.map(x => x.kg), { fmt: v => v >= 1000 ? nf(v / 1000, 1) + 't' : nf(v, 0) }) } : null,
-    { t: 'Mapa de calor — ' + nomeMes(mes), h: mapaCalor(dm, false) },
+    { t: 'Mapa de calor — ' + nomeMes(mes), h: mapaCalor(dm, false, 2) },
     dm.length > 1 ? { t: 'Evolução diária — ' + nomeMes(mes), h: '<div class="tvg">' + graficoBarras(A.porDia.map(x => x.d.slice(8)), A.porDia.map(x => x.itens), A.porDia.map(x => x.kg / 1000), 'itens', 't') + '</div>' } : null
   ];
   return Q.filter(Boolean);

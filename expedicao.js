@@ -125,27 +125,34 @@ function syncExpTurno() {
   let P; try { P = expDoApp(); } catch (e) { console.warn('Ligação Expedição:', e); return 0; }
   const d = S.turno, dia = expDia(d, true), A = dia.auto = dia.auto || {}, lojas = new Set(Object.keys(P).concat(Object.keys(A)));
   let n = 0;
+  const fech = S.diaLiberado !== d && typeof diaFechado === 'function' && diaFechado(d);   // F-281: num dia fechado, pedido que chega depois só preenche o que estava vazio
   lojas.forEach(l => { const p = P[l] || {}, a = A[l] = A[l] || {}, r = dia.L[l] = dia.L[l] || {};
     const novo = { sep: p.sepTxt || '', atac: p.atacTxt || '', pesos: p.pesosTxt || '', cUni: p.cUniTxt || '', cTot: p.cTotTxt || '', kg: p.kg ? Math.round(p.kg * 1000) / 1000 : '' };
-    ['sep', 'atac', 'pesos', 'cUni', 'cTot'].forEach(k => { const atual = normE(r[k] || ''); if (!atual || atual === normE(a[k] || '')) { if (normE(novo[k]) !== atual) { if (novo[k]) r[k] = novo[k]; else delete r[k]; n++; } a[k] = novo[k]; } });
-    if (vaz(r.kg) || r.kg === a.kg) { if (r.kg !== novo.kg) { if (novo.kg !== '') { r.kg = novo.kg; r.lotes = p.lotes || 0; r.arqs = [p.arq]; r.nota = p.arq + '\n' + (p.linhas || []).join('\n'); } else { delete r.kg; delete r.lotes; delete r.arqs; delete r.nota; } n++; } a.kg = novo.kg; }
+    ['sep', 'atac', 'pesos', 'cUni', 'cTot'].forEach(k => { const atual = normE(r[k] || ''); if (!atual || (!fech && atual === normE(a[k] || ''))) { if (normE(novo[k]) !== atual) { if (novo[k]) r[k] = novo[k]; else delete r[k]; n++; } a[k] = novo[k]; } });
+    if (vaz(r.kg) || (!fech && r.kg === a.kg)) { if (r.kg !== novo.kg) { if (novo.kg !== '') { r.kg = novo.kg; r.lotes = p.lotes || 0; r.arqs = [p.arq]; r.nota = p.arq + '\n' + (p.linhas || []).join('\n'); } else { delete r.kg; delete r.lotes; delete r.arqs; delete r.nota; } n++; } a.kg = novo.kg; }
     syncConfPeso(r);
     if (!Object.keys(r).length) delete dia.L[l]; if (!Object.values(a).some(v => v !== '' && v !== undefined)) delete A[l]; });
   if (!Object.keys(A).length) delete dia.auto;
   // pallets por loja (amarração), quem desceu e pesos autorizados — base dos pontos
-  try { const pt = ptsTurno(); if (JSON.stringify(dia.pts || null) !== JSON.stringify(pt)) { if (pt) dia.pts = pt; else delete dia.pts; n++; } } catch (e) { console.warn('Pontos do dia:', e); }
+  try { let pt = ptsTurno(); if (fech) pt = somarSemTrocar(dia.pts, pt); if (JSON.stringify(dia.pts || null) !== JSON.stringify(pt)) { if (pt) dia.pts = pt; else delete dia.pts; n++; } } catch (e) { console.warn('Pontos do dia:', e); }
   // memória de cálculo do dia guardada (não some no Novo dia)
   try { if (guardarMemoriaDia()) n++; } catch (e) { console.warn('Memória do dia:', e); }
   // tara dos pallets de peso por loja (conferente / média / pesei) para os relatórios
   // lojas do pedido de hoje que não estão na lista da Expedição entram no dia, na ordem dos números
   const novas = [...new Set(S.recs.filter(r => n_(r.qPed) > 0).map(r => r.dest))].filter(l => expM().lojas.indexOf(l) < 0).sort((a, b) => Number(a) - Number(b));
+  if (fech) (dia.lojasPed || []).forEach(l => { if (novas.indexOf(l) < 0) novas.push(l); });
   if (JSON.stringify(dia.lojasPed || []) !== JSON.stringify(novas)) { if (novas.length) dia.lojasPed = novas; else delete dia.lojasPed; n++; }
   // o que foi pedido e não foi (Não separar, não separou, atacado desmarcado/tirado), com quem decidiu
   const ns = naoSeparadosTurno();
-  if (JSON.stringify(dia.naoSep || []) !== JSON.stringify(ns)) { if (ns.length) dia.naoSep = ns; else delete dia.naoSep; n++; }
+  if (!(fech && dia.naoSep) && JSON.stringify(dia.naoSep || []) !== JSON.stringify(ns)) { if (ns.length) dia.naoSep = ns; else delete dia.naoSep; n++; }
   const rt = resumoTaraTurno();
-  if (Object.keys(rt).length) { if (JSON.stringify(dia.tara || {}) !== JSON.stringify(rt)) { dia.tara = rt; n++; } } else if (dia.tara) { delete dia.tara; n++; }
+  if (!(fech && dia.tara)) if (Object.keys(rt).length) { if (JSON.stringify(dia.tara || {}) !== JSON.stringify(rt)) { dia.tara = rt; n++; } } else if (dia.tara) { delete dia.tara; n++; }
   return n;
+}
+/** Junta os pontos sem trocar nem apagar o que o dia fechado já tinha (loja ou pessoa que já existe fica como está). */
+function somarSemTrocar(antigo, novo) {
+  if (!antigo) return novo; if (!novo) return antigo; const o = Object.assign({}, antigo);
+  Object.keys(novo).forEach(k => { o[k] = Object.assign({}, novo[k], antigo[k] || {}); }); return o;
 }
 /** Célula ainda ligada à Separação (valor automático). */
 function celAuto(d, l, k) { const a = ((expDia(d) || {}).auto || {})[l]; if (!a) return false; const r = expLinha(expDia(d), l); return k === 'kg' ? !vaz(r.kg) && r.kg === a.kg : !!r[k] && normE(r[k]) === normE(a[k] || ''); }
@@ -677,7 +684,7 @@ TELAS.exppainel = function () {
   if (typeof quadroRegistrosHtml === 'function') h += quadroRegistrosHtml(per.datas);   // o que foi registrado em cada dia + justificativas
   if (typeof pontosPeriodo === 'function' && vePts) { const RP = pontosPeriodo(per.datas); h += quadroPontosHtml(RP) + (typeof quadroPerdidosHtml === 'function' ? quadroPerdidosHtml(RP) : '') + quadroPalLojasHtml(RP); }
   const rf = rankingFuncoes(A.C), maisPoli = rf.slice().sort((a, b) => b.nFunc - a.nFunc || b.pontos - a.pontos)[0];
-  if (rf.length && vePts) h += '<div class="card" style="margin-bottom:16px"><div class="hd"><h3>Quem mais fez</h3><span class="sub">pontos = itens separados + lojas conferidas · funções = quantas das 7 a pessoa fez</span>' + (maisPoli ? '<div class="r"><span class="st ok">Mais polivalente: ' + esc(maisPoli.nome) + ' (' + maisPoli.nFunc + ' de 7)</span></div>' : '') + '</div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>#</th><th>Colaborador</th><th class="n">Pontos</th><th class="n">Itens</th><th class="n">Conferências</th><th class="n">Funções</th><th>Quais</th></tr></thead><tbody>' +
+  if (rf.length && vePts) h += '<div class="card" style="margin-bottom:16px"><div class="hd"><h3>Quem mais fez</h3><span class="sub">total = itens separados + lojas conferidas (não são os pontos) · funções = quantas das 7 a pessoa fez</span>' + (maisPoli ? '<div class="r"><span class="st ok">Mais polivalente: ' + esc(maisPoli.nome) + ' (' + maisPoli.nFunc + ' de 7)</span></div>' : '') + '</div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>#</th><th>Colaborador</th><th class="n">Pontos</th><th class="n">Itens</th><th class="n">Conferências</th><th class="n">Funções</th><th>Quais</th></tr></thead><tbody>' +
     rf.map((c, k) => '<tr><td>' + (k + 1) + 'º</td><td><b>' + esc(c.nome) + '</b></td><td class="n"><b>' + nf(c.pontos, 0) + '</b></td><td class="n">' + nf(c.itens, 0) + '</td><td class="n">' + nf(c.totConf, 0) + '</td><td class="n">' + c.nFunc + '/7</td><td>' + c.funcoes.map(f => '<span class="fnc">' + esc(f) + '</span>').join('') + '</td></tr>').join('') + '</tbody></table></div></div>';
   h += '<div class="card" style="margin-bottom:16px"><div class="hd"><h3>Por colaborador</h3></div>' + tabelaColab(A.C.filter(c => c.itens || c.totConf), ppKind !== 'dia').replace('class="tw"', 'class="tw" style="border:0;box-shadow:none"') + '</div>';
   h += '<div class="card"><div class="hd"><h3>Por loja</h3></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Loja</th><th class="n">Itens</th><th class="n">Itens de pesos</th><th class="n">KG</th><th class="n">KG por item de pesos</th><th class="n">Dias atendida</th><th class="n">Itens por dia</th></tr></thead><tbody>' +

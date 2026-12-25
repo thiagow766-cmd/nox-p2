@@ -26,7 +26,7 @@ let empModo = 'det';
 TELAS.empilhador = function () {
   const T = itens(), U = T.filter(i => i.tipo === 'unidade'), P = T.filter(i => i.tipo === 'peso'), todos = U.concat(P), ok = todos.filter(i => S.emp[i.cod]).length;
   let h = topo('Empilhador', 'Relatório de separação e conferência: quantidade a descer em caixas e montagem dos pallets.',
-    '<div class="bar" style="margin:0"><button class="bt" id="empCp" title="Copia os códigos de todos os produtos do empilhador (um por linha)">Copiar códigos</button><div class="seg" id="empModo"><button data-m="det" class="' + (empModo === 'det' ? 'on' : '') + '">Detalhado</button><button data-m="pal" class="' + (empModo === 'pal' ? 'on' : '') + '">Só pallets</button></div></div>');
+    '<div class="bar" style="margin:0"><button class="bt" id="empCp" title="Copia os códigos de todos os produtos do empilhador (um por linha)">Copiar códigos</button><button class="bt" id="ajTopo">+ Ajudante do empilhador</button><div class="seg" id="empModo"><button data-m="det" class="' + (empModo === 'det' ? 'on' : '') + '">Detalhado</button><button data-m="pal" class="' + (empModo === 'pal' ? 'on' : '') + '">Só pallets</button></div></div>');
   if (!todos.length) { $('v-empilhador').innerHTML = h + semDados(S.recs.length ? 'Classifique os produtos como Unitário ou Peso na Triagem.' : undefined); return; }
   h += '<p><b class="' + (ok >= todos.length ? '' : '') + '">Conferidos pelo empilhador: ' + ok + ' de ' + todos.length + ' produtos</b></p>';
   if (empModo === 'pal') {
@@ -57,7 +57,7 @@ function ajudaHtml() {
     '</tbody></table></div><div class="bd"><button class="bt sm" id="ajAdd">+ Ajudante</button></div></div>';
 }
 $('v-empilhador').addEventListener('click', e => { const x = e.target.closest('[data-ajx]');
-  if (e.target.closest('#ajAdd')) { (S.ajuda = S.ajuda || []).push({ n: '', p: '', org: 0 }); mudou(); desenhar(); const n = document.querySelector('#v-empilhador [data-ajn="' + (S.ajuda.length - 1) + '"]'); if (n) n.focus(); return; }
+  if (e.target.closest('#ajAdd, #ajTopo')) { (S.ajuda = S.ajuda || []).push({ n: '', p: '', org: 0 }); mudou(); desenhar(); const n = document.querySelector('#v-empilhador [data-ajn="' + (S.ajuda.length - 1) + '"]'); if (n) { n.scrollIntoView({ block: 'center' }); n.focus(); } return; }
   if (x) { S.ajuda.splice(Number(x.dataset.ajx), 1); mudou(); desenhar(); const b = $('ajAdd'); if (b) b.focus(); } });
 $('v-empilhador').addEventListener('change', e => { const t = e.target, D = t.dataset, k = D.ajn !== undefined ? D.ajn : D.ajp !== undefined ? D.ajp : D.ajo; if (k === undefined) return; const a = (S.ajuda || [])[Number(k)]; if (!a) return;
   if (D.ajn !== undefined) { const n = normNomes(t.value); if (/,/.test(n)) { aviso('Um nome por linha: use “+ Ajudante” para a outra pessoa.', 'bad'); t.value = a.n || ''; return; }
