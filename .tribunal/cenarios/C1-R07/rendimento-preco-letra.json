@@ -1,0 +1,83 @@
+{
+ "nome": "Rendimento: letra no preço de venda apaga o preço",
+ "objetivo": "Preço do Contra filé digitado com letra tem que avisar e não apagar o preço",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "rendimento"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#rendimento'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Peso total"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "128,4"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-rc='0.preco']"
+    }
+   },
+   "max": 60
+  },
+  {
+   "mostrar": "(()=>{const A=M.rend.atual,C=rendCalc(A);return JSON.stringify([A.tipo,A.peso,A.custo,A.quebra,A.loja,A.quem,Math.round(C.custo*100)/100,Math.round(C.venda*100)/100,C.margem&&Math.round(C.margem*100)/100])})()"
+  },
+  {
+   "digitar": "8,9o"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "aviso": {
+     "contem": "numero"
+    }
+   }
+  },
+  {
+   "mostrar": "(()=>{const A=M.rend.atual,C=rendCalc(A);return JSON.stringify([A.tipo,A.peso,A.custo,A.quebra,A.loja,A.quem,Math.round(C.custo*100)/100,Math.round(C.venda*100)/100,C.margem&&Math.round(C.margem*100)/100])})()"
+  },
+  {
+   "mostrar": "JSON.stringify(M.rend.atual.cortes[0])"
+  },
+  {
+   "foto": "depois"
+  },
+  {
+   "conferir": {
+    "js": "M.rend.atual.cortes[0].preco===8.99"
+   }
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "nome": "Contagem: três PDFs pelo teclado",
+ "objetivo": "Os três PDFs baixam com os totais digitados (3 e 2 paletes).",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ctPdf"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,100)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ctCam"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ctCracha"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,100)"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

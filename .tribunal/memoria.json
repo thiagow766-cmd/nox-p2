@@ -1,10 +1,10 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-24T23:50:13.939Z",
+ "atualizado": "2026-12-25T00:36:56.976Z",
  "app": {
   "nome": "NOX P2",
-  "versao": "v0.29.13",
+  "versao": "v0.29.14",
   "rodaEm": "Navegador (Chrome no PC do trabalho), PWA estático no GitHub Pages; dados no IndexedDB do navegador; nuvem no Firebase e cópia no Google Drive",
   "endereco": "https://thiagow766-cmd.github.io/nox-p2",
   "repo": "thiagow766-cmd/nox-p2 (público)"
@@ -433,6 +433,21 @@
     "F-200"
    ],
    "arquivo": "rodadas/C1-R06.md"
+  },
+  {
+   "id": "C1-R07",
+   "ciclo": 1,
+   "n": 7,
+   "tipo": "tribunal",
+   "foco": "Contagem de paletes + Inventário + Rendimento carne",
+   "telas": [
+    "contagem",
+    "inventario",
+    "rendimento"
+   ],
+   "inicio": "2026-12-24T23:50:16.707Z",
+   "fim": null,
+   "appVersao": "v0.29.14"
   }
  ],
  "achados": [
@@ -669,7 +684,7 @@
    "origem": "preparacao",
    "rodada": null,
    "criado": "2026-12-18T04:52:49.739Z",
-   "atualizado": "2026-12-19T02:29:45.569Z",
+   "atualizado": "2026-12-25T00:08:22.018Z",
    "historico": [
     {
      "quando": "2026-12-18T04:52:49.739Z",
@@ -710,6 +725,12 @@
      "status": "aberto",
      "por": "testador",
      "nota": "C1-R02, Empilhador (Testador): reproduzido. Em Quem desceu do PAO DE ALHO, 'kel' + Esc: o campo continua com 'kel' e nada é desfeito; a seta ↓ seguinte grava KELVIN. Cenário .tribunal/cenarios/C1-R02/empilhador-teclado-tabela.json passos 20-25 (passo 23 falha; passo 25 mostra KELVIN gravado) — rastro: .tribunal/evidencias/20261219-022008-empilhador-teclado-na-tabela-chegar-pelo-menu-seta/rastro.md. É o 'Esc desfaz ✗' do robo.cjs tabelas no reconhecimento da C1-R02."
+    },
+    {
+     "quando": "2026-12-25T00:08:22.018Z",
+     "status": "aberto",
+     "por": "juiz",
+     "nota": "Também na Contagem de paletes (C1-R07, contagem-esc.json: 12 vira 99 mesmo com Esc; contagem.js:59-66 não trata Esc)"
     }
    ],
    "detalhe": "robo.cjs tabelas '#peso': digitar 9 no fim do Peso bruto e apertar Esc deixa o 9 lá.",
@@ -9574,17 +9595,41 @@
    "tela": "divergencias",
    "titulo": "Divergências: com a mesma pessoa em Separador e Pesos, Enter no botão de Pesos leva o cursor para o botão de Separador",
    "severidade": "baixa",
-   "status": "a-validar",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C1-R06",
    "criado": "2026-12-24T23:19:59.996Z",
-   "atualizado": "2026-12-24T23:19:59.996Z",
+   "atualizado": "2026-12-25T00:32:54.371Z",
    "historico": [
     {
      "quando": "2026-12-24T23:19:59.996Z",
      "status": "a-validar",
      "por": "juiz",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:21.098Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "reproduzido: diabo-nome-repetido passo 18; divergencias.js:165 e :195"
+    },
+    {
+     "quando": "2026-12-25T00:15:10.825Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R07",
+     "nota": "v0.29.15; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T00:32:54.371Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "diabo-nome-repetido passa; regressão divergencias 0 piorou"
     }
    ],
    "ref": [
@@ -9601,23 +9646,1262 @@
    "tela": "divergencias",
    "titulo": "Divergências: digitar na busca e apertar Tab logo em seguida traz o cursor de volta para a busca",
    "severidade": "baixa",
-   "status": "a-validar",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C1-R06",
    "criado": "2026-12-24T23:20:00.058Z",
-   "atualizado": "2026-12-24T23:20:00.058Z",
+   "atualizado": "2026-12-25T00:32:54.436Z",
    "historico": [
     {
      "quando": "2026-12-24T23:20:00.058Z",
      "status": "a-validar",
      "por": "juiz",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:21.169Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "reproduzido: diabo-tab-divergencias passos 3-6 (foco volta em 500 ms, o 7 entra na busca); divergencias.js:302"
+    },
+    {
+     "quando": "2026-12-25T00:15:10.895Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R07",
+     "nota": "v0.29.15; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T00:32:54.436Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "rastro de diabo-tab-divergencias passo 5: foco não volta à busca; divergencias.js:302 só refoca se estava na busca. O cenário em si não confere (refazer); regressão 0 piorou"
     }
    ],
    "detalhe": "O redesenho da busca roda 250 ms depois da última tecla e faz q.focus() mesmo que o usuário já tenha saído do campo (divergencias.js:302). O segundo Tab sai normalmente. Visto no robô, que aperta o Tab em menos de 250 ms.",
    "esperado": "O cursor segue adiante",
    "obtido": "Volta para a busca; o que se digitar entra na busca",
    "evidencia": "cenário .tribunal/cenarios/C1-R06/diabo-tab-divergencias.json passos 3-6 (mostrado no rastro, sem conferência)"
+  },
+  {
+   "id": "F-201",
+   "tipo": "falha",
+   "tela": "contagem",
+   "titulo": "Contagem: Ctrl+Z para desfazer um número apaga a contagem inteira do dia",
+   "severidade": "critica",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:56:52.089Z",
+   "atualizado": "2026-12-25T00:08:21.227Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:56:52.089Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-24T23:57:03.785Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "Ressalva: a parte 'levaria junto a última mudança de outra tela' é leitura do código (core.js:154-171), não foi testada em cenário. Testado: a contagem do dia inteira some."
+    },
+    {
+     "quando": "2026-12-25T00:08:21.227Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "reproduzido. Também leva o que veio antes: no meu teste S.recs foi de 157 para 0 junto. Se a sessão não tinha mudança anterior, responde 'Nada para desfazer' e nada some. Causa contagem.js:80 salvar() sem mudou(); core.js:154-171"
+    }
+   ],
+   "detalhe": "Lojas 1 = 6 e 2 = 4 (com 800 ms entre elas), Shift+Tab até 'Folha da contagem', Ctrl+Z. contagem.js grava só com salvar() e nunca chama mudou(), então o desfazer não tem passos da Contagem e volta ao estado anterior a ela. Aviso: 'Desfeito. Não há mais o que desfazer.'",
+   "esperado": "Ctrl+Z volta só a última quantidade (desfazer de 14/12, até 30 passos)",
+   "obtido": "M.contagem do dia some (as duas lojas); pelo mesmo mecanismo levaria junto a última mudança de outra tela",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/contagem-ctrlz.json passo 9-10 (rastro: .tribunal/evidencias/20261224-235527-contagem-ctrl-z-desfaz-a-ultima-quantidade/rastro.md)",
+   "sugestao": "usar mudou() nas gravações de contagem.js"
+  },
+  {
+   "id": "F-202",
+   "tipo": "teclado",
+   "tela": "contagem",
+   "titulo": "Contagem: no quadro Frigorífico/transferência/peso o foco pula para os caminhões e o número de pallets é digitado nas 'Lojas' da viagem",
+   "severidade": "critica",
+   "status": "verificado",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:56:52.153Z",
+   "atualizado": "2026-12-25T00:32:54.498Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:56:52.153Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:21.291Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "mudou": {
+      "tipo": [
+       "falha",
+       "teclado"
+      ]
+     },
+     "nota": "reproduzido, também com o navegador em pt-BR; contagem.js:57"
+    },
+    {
+     "quando": "2026-12-25T00:15:10.959Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R07",
+     "nota": "v0.29.15; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T00:32:54.498Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "frig-tab e frig-botao passam; + Caminhão (T-269) melhorou; regressão contagem 0 piorou. Shift+Tab na grade: ver F-228"
+    }
+   ],
+   "detalhe": "+ Colaborador (Enter): o foco vai para o último campo de grade usado (viagem), não para o nome novo. No nome, 'kel' + Tab: o nome grava KELVIN mas o foco salta de novo para 'Lojas' da 2ª viagem, caminhão 5; o '4' cai ali. Causa: desenhar() devolve o foco a ctFoco (contagem.js:57), e os campos data-cff não atualizam ctFoco. + Caminhão e + Viagem também jogam o foco na última célula usada (contagem-viagem-botao.json passo 5).",
+   "esperado": "Tab vai para 'Rebateu frigorífico' do mesmo colaborador; botão leva ao campo novo",
+   "obtido": "fech[0].reb vazio e viagens[1][4].lojas = '4'; sem aviso. Se o último campo foi Paletes, o número vai para uma loja",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/contagem-frig-tab.json passo 9-13 (rastro: .tribunal/evidencias/20261224-235539-contagem-frigorifico-digitar-nome-tab-4-pallets/rastro.md)",
+   "sugestao": "restaurar o foco pelo campo ativo (data-cff, botão), não por ctFoco"
+  },
+  {
+   "id": "F-203",
+   "tipo": "teclado",
+   "tela": "contagem",
+   "titulo": "Contagem: depois de usar 'Quem contou (todas)' o foco pula para a tabela, o resto do que se digita vai para Paletes e apaga a quantidade da loja",
+   "severidade": "critica",
+   "status": "verificado",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:56:52.209Z",
+   "atualizado": "2026-12-25T00:32:54.566Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:56:52.209Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:21.358Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "mudou": {
+      "tipo": [
+       "falha",
+       "teclado"
+      ]
+     },
+     "nota": "reproduzido; contagem.js:57 e :72. Vale também quando se digita o nome na lista (contagem-todos-digitando: foco em Paletes com 'elvin')"
+    },
+    {
+     "quando": "2026-12-25T00:15:11.021Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R07",
+     "nota": "v0.29.15; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T00:32:54.566Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "todos-tab e todos-digitando passam; regressão contagem 0 piorou"
+    }
+   ],
+   "detalhe": "Loja 1 = 6, Shift+Tab até Quem contou (todas), digitar 'kelvin': no 'k' a lista muda, a tela redesenha e o foco vai para Paletes da linha 1 com 'elvin'. Tab: paletes da loja 1 ficam vazios, sem aviso.",
+   "esperado": "O foco fica na lista; letra em Paletes não apaga o valor",
+   "obtido": "lojas['1'] = {pal:'', quem:'KELVIN'}",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/contagem-todos-tab.json passo 6-9 (rastro: .tribunal/evidencias/20261224-235534-contagem-tab-a-partir-do-cabecalho-depois-de-usar-/rastro.md)",
+   "sugestao": "não devolver o foco à tabela quando a mudança veio do cabeçalho"
+  },
+  {
+   "id": "F-204",
+   "tipo": "teclado",
+   "tela": "contagem",
+   "titulo": "Contagem: escolher 'Quem contou (todas)' com as setas marca o 1º nome da lista (THIAGO) em todas as lojas, não o escolhido",
+   "severidade": "alta",
+   "status": "verificado",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:56:52.273Z",
+   "atualizado": "2026-12-25T00:32:54.626Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:56:52.273Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:21.426Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "reproduzido em pt-BR; contagem.js:72"
+    },
+    {
+     "quando": "2026-12-25T00:15:11.089Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R07",
+     "nota": "v0.29.15; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T00:32:54.626Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "todos-setas passa (KELVIN)"
+    }
+   ],
+   "detalhe": "Lojas 1 e 2 com paletes; foco na lista; 4 vezes seta para baixo para chegar em KELVIN. A 1ª seta já aplica THIAGO, o foco sai da lista e as outras 3 setas andam na tabela. Como só preenche vazio, escolher outro depois não troca.",
+   "esperado": "Aplicar o nome só ao confirmar (Enter ou botão)",
+   "obtido": "quem = THIAGO nas lojas 1 e 2 (ponto para a pessoa errada)",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/contagem-todos-setas.json passo 8-10 (rastro: .tribunal/evidencias/20261224-235311-contagem-quem-contou-todas-escolhido-com-as-setas/rastro.md)",
+   "sugestao": "aplicar no Enter/botão"
+  },
+  {
+   "id": "F-205",
+   "tipo": "falha",
+   "tela": "contagem",
+   "titulo": "Contagem: depois do Novo dia, com o app aberto, a tela continua no turno anterior e a contagem de hoje é gravada no dia de ontem",
+   "severidade": "critica",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:56:52.329Z",
+   "atualizado": "2026-12-25T00:08:21.488Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:56:52.329Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:21.488Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "reproduzido com o navegador em pt-BR (conferências 16 e 21); contagem.js:5 e :26. A 3a falha (passo 17) é efeito do F-202"
+    }
+   ],
+   "detalhe": "App no turno 22/12 (preparo), loja 1 = 6 na Contagem; Triagem > Novo dia (teclado); voltar à Contagem: campo 'Dia do turno' mostra 22/12 com S.turno = 23/12. O 9 digitado vai para 22/12. contData só é definido na 1ª abertura (contagem.js:26). F5 corrige.",
+   "esperado": "Depois do Novo dia a Contagem abre no turno novo",
+   "obtido": "M.contagem tem só 2026-12-22 com o 9 de hoje",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/contagem-dia-novo.json passo 15-21 (rastro: .tribunal/evidencias/20261224-235603-contagem-depois-do-novo-dia-a-tela-mostra-o-turno-/rastro.md)",
+   "sugestao": "zerar contData quando S.turno mudar"
+  },
+  {
+   "id": "F-206",
+   "tipo": "falha",
+   "tela": "contagem",
+   "titulo": "Contagem: letra digitada por engano em Paletes apaga o número que estava lá, sem aviso",
+   "severidade": "alta",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:56:52.385Z",
+   "atualizado": "2026-12-25T00:08:21.555Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:56:52.385Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:21.555Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "reproduzido; contagem.js:73 (mesma regra em :76)"
+    }
+   ],
+   "detalhe": "Loja 1 = 12; voltar e digitar '1o' + Enter: o 12 é apagado, nenhum aviso, o foco segue para a loja 2. numV devolve '' para texto inválido (contagem.js:73). Também na linha vazia o '1o' some calado (contagem-erros-paletes passo 6).",
+   "esperado": "Avisar 'só número inteiro' e manter o valor, como já faz com 2,5",
+   "obtido": "lojas sem a loja 1",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/contagem-apaga-letra.json passo 5-8 (rastro: .tribunal/evidencias/20261224-235553-contagem-letra-digitada-por-engano-sobre-um-numero/rastro.md)",
+   "sugestao": "tratar texto não vazio que não é número como inválido"
+  },
+  {
+   "id": "F-207",
+   "tipo": "falha",
+   "tela": "contagem",
+   "titulo": "Contagem: nome digitado errado em 'Contou' é gravado como pessoa nova e nome pela metade escolhe um colega sem avisar",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:56:52.444Z",
+   "atualizado": "2026-12-25T00:08:21.619Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:56:52.444Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:21.619Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "mudou": {
+      "severidade": [
+       "alta",
+       "media"
+      ]
+     },
+     "nota": "reproduzido; contagem.js:74. Completar pelo começo do nome foi pedido pelo dono (10/12), não é o problema; ficam abertos o prefixo que serve a duas pessoas e o nome fora da equipe sem aviso"
+    }
+   ],
+   "detalhe": "'Clevreton' + Enter grava CLEVRETON (fora da equipe); 'g' grava GIULIANO (há também GABRIEL). Mesma regra em Conferiu a saída e Frigorífico (contagem.js:74-76). pontos.js credita ponto pelo nome gravado.",
+   "esperado": "Avisar nome fora da equipe e prefixo que serve a dois",
+   "obtido": "quem = CLEVRETON e GIULIANO, sem aviso",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/contagem-nomes.json passo 4-11 (rastro: .tribunal/evidencias/20261224-235251-contagem-nome-digitado-errado-ou-ambiguo-em-contou/rastro.md)",
+   "sugestao": "avisar e pedir confirmação"
+  },
+  {
+   "id": "F-208",
+   "tipo": "teclado",
+   "tela": "contagem",
+   "titulo": "Contagem: ao digitar o mês (ou dia) com 2 algarismos no 'Dia do turno', a data muda no 1º e o foco sai do campo",
+   "severidade": "alta",
+   "status": "verificado",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:56:52.502Z",
+   "atualizado": "2026-12-25T00:32:54.690Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:56:52.502Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:21.695Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "mudou": {
+      "tipo": [
+       "falha",
+       "teclado"
+      ]
+     },
+     "nota": "reproduzido em pt-BR (dia/mês/ano): digitar 22 no dia não grava 22 (terminou em 21/12, foco na página); mês 11 também falha; contagem.js:70"
+    },
+    {
+     "quando": "2026-12-25T00:15:11.150Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R07",
+     "nota": "v0.29.15; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T00:32:54.690Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "contagem-dia passa; repetido com 11222026 = 2026-11-22 e foco no campo. Ordem dd/mm não testada"
+    }
+   ],
+   "detalhe": "Campo do robô em mês/dia/ano: '1' muda para janeiro, '2' vira fevereiro (não 12) e o foco vai para a página; o resto se perde e a tela mostra 23/02/2026. Cada tecla dispara change e a tela é redesenhada (contagem.js:70). No Chrome em português a ordem é dia/mês; não testei nessa ordem.",
+   "esperado": "Trocar de dia só com a data completa (ao sair ou Enter)",
+   "obtido": "contData = 2026-02-23, foco na página",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/contagem-dia.json passo 2-9 (rastro: .tribunal/evidencias/20261224-235549-contagem-digitar-o-dia-do-turno-algarismo-por-alga/rastro.md)",
+   "sugestao": "aplicar no blur/Enter"
+  },
+  {
+   "id": "F-209",
+   "tipo": "falha",
+   "tela": "contagem",
+   "titulo": "Contagem: loja que não existe (71) e loja repetida em dois caminhões são aceitas sem aviso e os paletes aparecem contados duas vezes",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:56:52.560Z",
+   "atualizado": "2026-12-25T00:08:21.765Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:56:52.560Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:21.765Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "reproduzido; contagem.js:48 e :77"
+    }
+   ],
+   "detalhe": "1ª viagem: caminhão 1 '1 71', caminhão 2 '1'. Os dois mostram '3 palete(s)' da loja 1; nada sobre 71.",
+   "esperado": "Avisar loja fora da lista e loja repetida na mesma viagem",
+   "obtido": "sem aviso",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/contagem-viagem-erros.json passo 8-12 (rastro: .tribunal/evidencias/20261224-235317-contagem-loja-que-nao-existe-e-loja-repetida-em-do/rastro.md)",
+   "sugestao": ""
+  },
+  {
+   "id": "F-210",
+   "tipo": "falha",
+   "tela": "contagem",
+   "titulo": "Contagem: Paletes aceita 120 e '1e3' (vira 1000) sem perguntar",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:56:52.614Z",
+   "atualizado": "2026-12-25T00:08:21.830Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:56:52.614Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:21.830Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "reproduzido; contagem.js:73"
+    }
+   ],
+   "detalhe": "Valores gravados: loja 8 = 120, loja 10 = 1000. Cada palete vira uma folha de crachá e ponto.",
+   "esperado": "Recusar 1e3 e confirmar quantidade fora do normal",
+   "obtido": "pal 120 e 1000",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/contagem-erros-paletes.json passo 17-23 (rastro: .tribunal/evidencias/20261224-235221-contagem-letra-virgula-negativo-e-absurdo-em-palet/rastro.md)",
+   "sugestao": ""
+  },
+  {
+   "id": "F-211",
+   "tipo": "falha",
+   "tela": "contagem",
+   "titulo": "Contagem: nome em 'Conferido por' do crachá some ao lançar um palete, e o crachá sai sem nome",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:56:52.670Z",
+   "atualizado": "2026-12-25T00:08:21.894Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:56:52.670Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:21.894Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "reproduzido; contagem.js:39 e :90; #ctConf sai no :78 sem gravar. Decisão de 07/12: o app lembra por dia"
+    }
+   ],
+   "detalhe": "Digitar Jorge em Conferido por, ir a Paletes, 6 + Enter: o campo volta vazio (só é guardado ao gerar o PDF, contagem.js:90).",
+   "esperado": "O nome digitado fica",
+   "obtido": "campo vazio",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/contagem-conferido-por.json passo 3-7 (rastro: .tribunal/evidencias/20261224-235206-contagem-conferido-por-do-cracha-continua-depois-d/rastro.md)",
+   "sugestao": "guardar no change"
+  },
+  {
+   "id": "F-212",
+   "tipo": "teclado",
+   "tela": "contagem",
+   "titulo": "Contagem: Esc não desfaz o número que está sendo trocado",
+   "severidade": "baixa",
+   "status": "rejeitado",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:56:52.727Z",
+   "atualizado": "2026-12-25T00:08:21.955Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:56:52.727Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:21.955Z",
+     "de": "a-validar",
+     "status": "rejeitado",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "repetido: é o mesmo comportamento do F-005 (Esc não desfaz o digitado), anotado lá"
+    }
+   ],
+   "detalhe": "12 gravado; voltar, digitar 99, Esc, Enter: grava 99.",
+   "esperado": "Esc volta a 12",
+   "obtido": "99",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/contagem-esc.json passo 6-9 (rastro: .tribunal/evidencias/20261224-235558-contagem-esc-desfaz-o-que-esta-sendo-digitado/rastro.md)",
+   "sugestao": ""
+  },
+  {
+   "id": "F-213",
+   "tipo": "falha",
+   "tela": "contagem",
+   "titulo": "Contagem: F5 com número digitado e ainda sem Enter perde esse número",
+   "severidade": "baixa",
+   "status": "rejeitado",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:56:59.421Z",
+   "atualizado": "2026-12-25T00:08:22.078Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:56:59.421Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:22.078Z",
+     "de": "a-validar",
+     "status": "rejeitado",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "comportamento já decidido pelo dono: D-007 (F5 logo depois de digitar / número ainda no campo, F-013 e F-014)"
+    }
+   ],
+   "detalhe": "6 + Enter, esperar 1,5 s, digitar 4 na loja 2 sem Enter, F5: a loja 1 fica, o 4 some (o campo só grava no change).",
+   "esperado": "o digitado continua depois do F5",
+   "obtido": "só a loja 1",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/contagem-f5.json passo 9 (rastro: .tribunal/evidencias/20261224-235521-contagem-f5-com-o-segundo-numero-digitado-e-sem-en/rastro.md)"
+  },
+  {
+   "id": "F-214",
+   "tipo": "falha",
+   "tela": "inventario",
+   "titulo": "Inventário: Ctrl+Z apaga o inventário inteiro (não só a última mudança) e ainda pode levar o peso da Pesagem",
+   "severidade": "critica",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:59:01.355Z",
+   "atualizado": "2026-12-25T00:08:22.143Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:59:01.355Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:22.143Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "reproduzido: [0 pallets, S.peso=[]]; inventario.js:115 e :125 usam salvar(); core.js:154-171"
+    }
+   ],
+   "ref": [
+    "F-160",
+    "F-183"
+   ],
+   "detalhe": "Depois de lançar 3 pallets e apagar um, Ctrl+Z (foco num botão) deixa 0 pallets; aviso \"Desfeito. Não há mais o que desfazer.\" Com um peso antes na Pesagem, some os pallets E o peso. O Inventário grava com salvar() e não com mudou() (inventario.js:115,125), então o desfazer volta para uma foto de antes de tudo. Mesma causa de F-160/F-183, outra tela.",
+   "esperado": "Ctrl+Z volta só a última mudança (o pallet apagado).",
+   "obtido": "M.inv.atual.linhas = [] ; no cenário inventario-ctrlz também S.peso = [].",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/inventario-excluir.json passo 55-59 (e inventario-ctrlz passos 39-43)"
+  },
+  {
+   "id": "F-215",
+   "tipo": "falha",
+   "tela": "rendimento",
+   "titulo": "Rendimento carne: Ctrl+Z depois de apagar um corte volta o cálculo inteiro para o padrão e o peso digitado some",
+   "severidade": "critica",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:59:01.415Z",
+   "atualizado": "2026-12-25T00:08:22.205Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:59:01.415Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:22.205Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "reproduzido; rendimento.js:96-115 usa salvar(); core.js:154-171"
+    }
+   ],
+   "ref": [
+    "F-160"
+   ],
+   "detalhe": "Peso 128,4 digitado, corte apagado no ×, Ctrl+Z: o corte volta, mas o peso volta para 124,3; aviso \"Desfeito. Não há mais o que desfazer.\" rendimento.js grava com salvar() e não com mudou().",
+   "esperado": "Ctrl+Z devolve o corte e mantém o peso 128,4.",
+   "obtido": "14 cortes, peso 124,3.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/rendimento-ctrlz.json passo 14-17"
+  },
+  {
+   "id": "F-216",
+   "tipo": "falha",
+   "tela": "inventario",
+   "titulo": "Inventário: peso com ponto de milhar e sem vírgula (1.068) vira 1,068 kg, líquido fica negativo e não há aviso",
+   "severidade": "critica",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:59:01.481Z",
+   "atualizado": "2026-12-25T00:08:22.278Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:59:01.481Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:22.278Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "reproduzido; inventario.js:20-23. Como no F-101, precisa da decisão do dono sobre ponto no peso"
+    }
+   ],
+   "ref": [
+    "F-101",
+    "F-041"
+   ],
+   "detalhe": "Peso bruto \"1.068\" com 40 caixas de Fígado (151 Friboi): grava 1.068 (um quilo e 68 g), líquido -31,572, segue para indicadores, PDF e planilha. numInv (inventario.js:20). Mesmo erro de F-101 na Pesagem, outra função.",
+   "esperado": "1068 kg, ou aviso.",
+   "obtido": "bruto=1.068, líquido -31,572, sem aviso.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/inventario-erros.json passo 12-14"
+  },
+  {
+   "id": "F-217",
+   "tipo": "falha",
+   "tela": "inventario",
+   "titulo": "Inventário: letra no Peso bruto (1o68,5) apaga o peso sem aviso e o texto errado continua no campo",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:59:01.544Z",
+   "atualizado": "2026-12-25T00:08:22.347Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:59:01.544Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:22.347Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "reproduzido; inventario.js:20-23 e :115"
+    }
+   ],
+   "detalhe": "Digitar \"1o68,5\": o estado fica vazio (linha vira \"falta pesar\", líquido —), o campo continua mostrando 1o68,5, nenhum aviso.",
+   "esperado": "Avisar \"só número\" ou limpar o campo.",
+   "obtido": "bruto=\"\" , campo \"1o68,5\", toast oculto.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/inventario-erros.json passo 18-21"
+  },
+  {
+   "id": "F-218",
+   "tipo": "falha",
+   "tela": "inventario",
+   "titulo": "Inventário: peso líquido negativo ou quantidade de caixas absurda (400000) entra nos totais sem nenhum aviso",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:59:01.617Z",
+   "atualizado": "2026-12-25T00:08:22.418Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:59:01.617Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:22.418Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "mudou": {
+      "severidade": [
+       "alta",
+       "media"
+      ]
+     },
+     "nota": "reproduzido; inventario.js:43-47. Falta de aviso = média pela régua"
+    }
+   ],
+   "detalhe": "Bruto 10,685 com 40 cx: líquido -21,955; indicador mostra PESO LÍQUIDO -22 kg e \"tudo pesado\". Caixas 400000: líquido -326.389,315 kg. Nada marcado.",
+   "esperado": "Linha marcada/aviso quando líquido <= 0 ou número fora do possível.",
+   "obtido": "Totais negativos, sem aviso.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/inventario-erros.json passo 25-27 e 35"
+  },
+  {
+   "id": "F-219",
+   "tipo": "falha",
+   "tela": "rendimento",
+   "titulo": "Rendimento carne: peso 1.284 (ponto de milhar) vira 1,284 kg sem aviso e segue para venda, PDF e Expedição",
+   "severidade": "critica",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:59:01.680Z",
+   "atualizado": "2026-12-25T00:08:22.476Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:59:01.680Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:22.476Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "reproduzido; core.js:27 (contaV) e rendimento.js:100. Mesma decisão pendente do F-101"
+    }
+   ],
+   "ref": [
+    "F-101"
+   ],
+   "detalhe": "Peso total \"1.284\": grava 1.284; venda R$ 7,19 em vez de milhares; a margem não muda (13,32%), então não chama atenção. contaV (core.js) lê ponto como decimal quando não há vírgula. Lançar na Expedição usaria esse kg.",
+   "esperado": "1284 kg ou aviso.",
+   "obtido": "peso=1.284, campo mostra 1,284.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/rendimento-milhar.json passo 8-10"
+  },
+  {
+   "id": "F-220",
+   "tipo": "falha",
+   "tela": "rendimento",
+   "titulo": "Rendimento carne: letra no Preço de venda apaga o preço sem aviso e a margem final muda de 13,3% para -10,4%",
+   "severidade": "alta",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:59:01.747Z",
+   "atualizado": "2026-12-25T00:08:22.540Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:59:01.747Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:22.540Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "reproduzido; rendimento.js:101"
+    }
+   ],
+   "detalhe": "Contra filé: digitar \"8,9o\" e Tab. Preço fica vazio, linha vira \"sem preço\", venda cai de R$ 718,54 para R$ 564,33, margem 13,32% -> -10,36%. Nenhum aviso (rendimento.js, ramo f===\"preco\" aceita vazio inclusive quando a conta é inválida).",
+   "esperado": "Aviso \"Só número\" e preço anterior mantido, como no peso.",
+   "obtido": "preco=\"\", sem aviso.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/rendimento-preco-letra.json passo 12-16"
+  },
+  {
+   "id": "F-221",
+   "tipo": "falha",
+   "tela": "rendimento",
+   "titulo": "Rendimento carne: aceita % de rendimento negativo (-5) e de 133,6 num corte sem recusar",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:59:01.815Z",
+   "atualizado": "2026-12-25T00:08:22.610Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:59:01.815Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:22.610Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "reproduzido; rendimento.js:101"
+    }
+   ],
+   "detalhe": "% -5 grava kg negativo e entra no custo; 133,6 leva a margem a -219,87%. Só há a nota cinza \"soma dos % = ...\" acima dos indicadores.",
+   "esperado": "Recusar % fora de 0 a 100.",
+   "obtido": "pct=-5 gravado.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/rendimento-erros.json passo 23-34"
+  },
+  {
+   "id": "F-222",
+   "tipo": "teclado",
+   "tela": "rendimento",
+   "titulo": "Rendimento carne: uma seta no campo Peça descarta o cálculo digitado (peso, loja, quem separou) sem perguntar",
+   "severidade": "alta",
+   "status": "verificado",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:59:01.877Z",
+   "atualizado": "2026-12-25T00:32:54.753Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:59:01.877Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:22.675Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "reproduzido; rendimento.js:96. O histórico de decisões registra que trocar a peça zera o cálculo, mas não há pedido do dono para zerar sem perguntar"
+    },
+    {
+     "quando": "2026-12-25T00:15:11.232Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R07",
+     "nota": "v0.29.15; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T00:32:54.753Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "rendimento-trocar, trocar-enter e sem-peso passam; regressão rendimento 0 piorou"
+    }
+   ],
+   "detalhe": "Com peso 128,4 e loja/pessoa no Contra filé, foco em Peça, seta para baixo (dianteiro) e seta para cima (volta traseiro): peso 124,3, loja e nome vazios; nada salvo na lista. Gravidade alta e não critica porque o cálculo ainda não estava salvo e pode ser redigitado; o Juiz pode subir.",
+   "esperado": "Perguntar antes, ou guardar o que foi digitado por peça.",
+   "obtido": "traseiro, 124.3, loja \"\", 0 cálculos salvos.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/rendimento-trocar.json passo 16-20"
+  },
+  {
+   "id": "F-223",
+   "tipo": "teclado",
+   "tela": "rendimento",
+   "titulo": "Rendimento carne: Enter duas vezes no × apaga dois cortes (sem confirmação e o cursor cai no × do corte seguinte)",
+   "severidade": "alta",
+   "status": "verificado",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:59:01.938Z",
+   "atualizado": "2026-12-25T00:32:54.816Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:59:01.938Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:22.750Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "reproduzido; rendimento.js:110"
+    },
+    {
+     "quando": "2026-12-25T00:15:11.297Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R07",
+     "nota": "v0.29.15; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T00:32:54.816Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "enter-duplo passa (14 cortes); no rastro de rend-enter-x, Apagar confirmado tira 1 só"
+    }
+   ],
+   "ref": [
+    "F-086"
+   ],
+   "detalhe": "Tab até o × do Contra filé, Enter, Enter: somem Contra filé e Filé mignon. Voltar ao padrão da planilha recupera os cortes mas perde o que foi ajustado.",
+   "esperado": "Confirmar, ou o cursor não ficar em outro ×.",
+   "obtido": "12 cortes de 14.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/rendimento-enter-duplo.json passo 7-14"
+  },
+  {
+   "id": "F-224",
+   "tipo": "falha",
+   "tela": "rendimento",
+   "titulo": "Rendimento carne: corte com Loja mas sem Quem separou fica fora do lançamento na Expedição sem aviso (o kg da loja some)",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:59:02.005Z",
+   "atualizado": "2026-12-25T00:08:22.812Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:59:02.005Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:22.812Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "mudou": {
+      "severidade": [
+       "alta",
+       "media"
+      ]
+     },
+     "nota": "reproduzido; rendimento.js:58 e :106. Pular corte sem Loja/Quem é a regra decidida; o que falta é o aviso: média"
+    }
+   ],
+   "detalhe": "Contra filé loja 99 + ADRIANO; Filé mignon loja 31 sem nome. \"Lançar na Expedição\" responde \"1 corte(s) lançados\" e a loja 31 não recebe nada. rendimento.js rendLancar pula sem avisar.",
+   "esperado": "Dizer quais cortes ficaram de fora e por quê.",
+   "obtido": "só loja 99 no lançamento.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/rendimento-lancar-parcial.json passo 18-22"
+  },
+  {
+   "id": "F-225",
+   "tipo": "falha",
+   "tela": "rendimento",
+   "titulo": "Rendimento carne: aceita loja que não existe (99) e lança o kg dela na Expedição",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:59:02.077Z",
+   "atualizado": "2026-12-25T00:08:22.884Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:59:02.077Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:22.884Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "reproduzido; rendimento.js:58, :98, :101"
+    }
+   ],
+   "ref": [
+    "F-188"
+   ],
+   "detalhe": "Loja 99 não está em expM().lojas (1 a 37). Lançamento grava lojas {\"99\": 17,154 kg} sem aviso.",
+   "esperado": "Avisar loja fora da lista.",
+   "obtido": "Gravado na loja 99.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/rendimento-lancar-parcial.json passo 19-20"
+  },
+  {
+   "id": "F-226",
+   "tipo": "falha",
+   "tela": "rendimento",
+   "titulo": "Rendimento carne: mudar o peso depois de lançar deixa a Expedição com o kg antigo, e a tela continua dizendo \"Na Expedição\" sem avisar que está diferente",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:59:02.143Z",
+   "atualizado": "2026-12-25T00:08:22.945Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:59:02.143Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:22.945Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "reproduzido (rastro: Expedição 21,751 com peso 100); rendimento.js:52 e :69"
+    }
+   ],
+   "detalhe": "Lançado 21,751 kg (peso 128,4). Peso mudado para 100: a Expedição continua 21,751 (o certo seria 16,94) e o selo segue verde. Há o botão \"Atualizar na Expedição\", mas nada diz que precisa.",
+   "esperado": "Selo \"desatualizado\" quando os valores diferem.",
+   "obtido": "Expedição 21,751 com peso 100.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/rendimento-lancar.json passo 28-32"
+  },
+  {
+   "id": "F-227",
+   "tipo": "layout",
+   "tela": "rendimento",
+   "titulo": "Rendimento carne: no monitor 1536x864 a coluna Quem separou fica cortada e o botão × fica fora da tela",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "testador",
+   "rodada": "C1-R07",
+   "criado": "2026-12-24T23:59:02.205Z",
+   "atualizado": "2026-12-25T00:08:23.009Z",
+   "historico": [
+    {
+     "quando": "2026-12-24T23:59:02.205Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:08:23.009Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "conferido na foto 32-desatualizado.png em 1536x864; rendimento.js:81-86"
+    }
+   ],
+   "detalhe": "Foto fotos/32-desatualizado.png: a tabela passa da largura; o rastro marca o × com foco como fora da tela.",
+   "esperado": "Tabela inteira visível na largura do PC do trabalho.",
+   "obtido": "Coluna cortada; × invisível sem rolar.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/rendimento-lancar.json passo 28 (foto)"
+  },
+  {
+   "id": "F-228",
+   "tipo": "falha",
+   "tela": "contagem",
+   "titulo": "Contagem: Tab depois de digitar deixa o cursor no mesmo campo, e o que se digita em seguida substitui o número de paletes ou o nome do caminhão",
+   "severidade": "critica",
+   "status": "corrigido",
+   "origem": "diabo",
+   "rodada": "C1-R07",
+   "criado": "2026-12-25T00:18:30.539Z",
+   "atualizado": "2026-12-25T00:36:56.976Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:18:30.539Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:22:47.036Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R07",
+     "nota": "v0.29.15; cenários diabo passam; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T00:32:55.056Z",
+     "de": "corrigido",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "Tab para a frente corrigido (diabo-viagem-tab e grade-tab passam), mas Shift+Tab depois de digitar em Paletes da linha N cai em Paletes da linha N-1 (devia ir para Conferiu da linha N-1), marcado: Paletes loja 1 = 6, Ctrl+A e 9 em Paletes da loja 2, Shift+Tab, 7, Enter: loja 1 vira 7 sem aviso. Na v0.29.14 a loja 1 ficava 6. Causa provável: com ctFoco nulo, ui.js (focarPrimeiro, regra fora) leva ao começo da outra linha quando o redesenho perde o foco. Visto também no rastro de diabo-grade-tab passo 17."
+    },
+    {
+     "quando": "2026-12-25T00:36:56.976Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R07",
+     "nota": "ui.js: campo recebe o cursor nele mesmo; cenário juiz-shift-tab passa; Juiz re-verifica na R10"
+    }
+   ],
+   "detalhe": "Na tabela Lojas e nos campos das viagens (data-g): digitar e apertar Tab grava, mas o redesenho devolve o foco ao campo antigo, com o texto marcado. O próximo texto substitui. Caminhão ABC1234, Tab, '1 7': o caminhão vira '1 7' e Lojas fica vazio. Já acontecia no HEAD (v0.29.14), não veio deste conserto.",
+   "esperado": "Tab leva ao campo seguinte (no quadro Frigorífico funciona)",
+   "obtido": "Cursor fica em Paletes/Contou/Caminhão; o valor é sobrescrito",
+   "evidencia": "cenários .tribunal/cenarios/C1-R07/diabo-viagem-tab.json e diabo-grade-tab.json (passos 3-6); contagem.js:88 (keydown/focusin) e a última linha de TELAS.contagem, que refoca ctFoco",
+   "sugestao": "no Tab, deixar o navegador/ui.js levarem o foco (não restaurar ctFoco quando a saída é por Tab)"
+  },
+  {
+   "id": "F-229",
+   "tipo": "falha",
+   "tela": "contagem",
+   "titulo": "Contagem: depois de escolher a data ou 'Quem contou (todas)' pelo teclado, o 1º clique de mouse num botão (ex.: Folha PDF) não faz nada",
+   "severidade": "media",
+   "status": "verificado",
+   "origem": "diabo",
+   "rodada": "C1-R07",
+   "criado": "2026-12-25T00:18:30.602Z",
+   "atualizado": "2026-12-25T00:32:54.875Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:18:30.602Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:22:47.099Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R07",
+     "nota": "v0.29.15; cenários diabo passam; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T00:32:54.875Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "diabo-clique-segurado.js: 1 download com 0 e 120 ms; clique na célula grava 12 na loja 7"
+    }
+   ],
+   "ref": [
+    "F-204",
+    "F-208"
+   ],
+   "detalhe": "Efeito do conserto de F-204/F-208: o valor pendente é aplicado no focusout (setTimeout), que redesenha a tela entre o apertar e o soltar do mouse; o botão clicado some. Com clique instantâneo (robô) passa; segurando 120 ms, como gente, não sai o PDF.",
+   "esperado": "O clique gera o PDF",
+   "obtido": "downloads 0; o nome é marcado, o PDF não sai, sem aviso de erro",
+   "evidencia": "node .tribunal/cenarios/C1-R07/diabo-clique-segurado.js ('segurando 120 ms -> downloads 0'); contagem.js, listener focusout/ctValer",
+   "sugestao": "aplicar no pointerdown de fora ou adiar o redesenho até o click/pointerup"
+  },
+  {
+   "id": "F-230",
+   "tipo": "teclado",
+   "tela": "contagem",
+   "titulo": "Contagem: Esc em 'Quem contou (todas)' não desiste, e ao sair do campo o nome é marcado em todas as lojas sem nome",
+   "severidade": "media",
+   "status": "verificado",
+   "origem": "diabo",
+   "rodada": "C1-R07",
+   "criado": "2026-12-25T00:18:30.669Z",
+   "atualizado": "2026-12-25T00:32:54.936Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:18:30.669Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:22:47.165Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R07",
+     "nota": "v0.29.15; cenários diabo passam; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T00:32:54.936Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "diabo-todos-esc passa"
+    }
+   ],
+   "ref": [
+    "F-204"
+   ],
+   "detalhe": "Agora a escolha fica pendente até Enter ou sair. Escolher, apertar Esc e Tab aplica do mesmo jeito. Para desistir é preciso voltar a lista à linha em branco.",
+   "esperado": "Esc volta a lista para vazio e nada é marcado",
+   "obtido": "Aviso 'KELVIN marcado nas lojas...' no Tab",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/diabo-todos-esc.json"
+  },
+  {
+   "id": "F-231",
+   "tipo": "teclado",
+   "tela": "rendimento",
+   "titulo": "Rendimento carne: sem digitar nada, uma seta na lista Peça já abre 'O cálculo não foi salvo e será descartado'",
+   "severidade": "baixa",
+   "status": "verificado",
+   "origem": "diabo",
+   "rodada": "C1-R07",
+   "criado": "2026-12-25T00:18:30.733Z",
+   "atualizado": "2026-12-25T00:32:54.995Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:18:30.733Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T00:22:47.226Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R07",
+     "nota": "v0.29.15; cenários diabo passam; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T00:32:54.995Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R07",
+     "nota": "diabo-rend-intacto: troca para dianteiro sem janela"
+    }
+   ],
+   "ref": [
+    "F-222"
+   ],
+   "detalhe": "O conserto de F-222 decide pelo peso maior que 0, mas toda peça já vem com o peso da planilha preenchido.",
+   "esperado": "Só perguntar quando algo foi digitado",
+   "obtido": "Janela 'Trocar a peça?' na tela recém-aberta",
+   "evidencia": "cenário .tribunal/cenarios/C1-R07/diabo-rend-intacto.json; rendimento.js:100",
+   "sugestao": "comparar com rendNovo(A.tipo) (ignorando data e tabela)"
   }
  ],
  "decisoes": [
@@ -19002,7 +20286,7 @@
   },
   {
    "id": "T-249",
-   "nome": "Tab no último campo: divergencias",
+   "nome": "diabo tab ultimo divergencias",
    "tela": "divergencias",
    "cenario": ".tribunal/cenarios/C1-R06/diabo-tab-divergencias.json",
    "criado": "2026-12-24T23:19:59.744Z",
@@ -19013,16 +20297,25 @@
      "resultado": "invalido",
      "juiz": "refazer",
      "obs": "Só confere \"sem erros\": não prova que o cursor não voltou ao campo anterior. Falta conferir activeElement e o valor do campo."
+    },
+    {
+     "quando": "2026-12-25T00:32:54.240Z",
+     "rodada": "C1-R07",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "só semErros: conferir que o foco não voltou a #dvQ e que #dvQ continua zzz"
     }
    ],
-   "achados": [],
+   "achados": [
+    "F-200"
+   ],
    "ultimo": {
-    "rodada": "C1-R06",
+    "rodada": "C1-R07",
     "resultado": "invalido",
     "juiz": "refazer",
-    "obs": "Só confere \"sem erros\": não prova que o cursor não voltou ao campo anterior. Falta conferir activeElement e o valor do campo."
+    "obs": "só semErros: conferir que o foco não voltou a #dvQ e que #dvQ continua zzz"
    },
-   "atualizado": "2026-12-24T23:19:59.744Z"
+   "atualizado": "2026-12-25T00:32:54.240Z"
   },
   {
    "id": "T-250",
@@ -19095,6 +20388,1324 @@
     "obs": "Só confere \"sem erros\": não prova que o cursor não voltou ao campo anterior. Falta conferir activeElement e o valor do campo."
    },
    "atualizado": "2026-12-24T23:19:59.935Z"
+  },
+  {
+   "id": "T-253",
+   "nome": "Contagem: letra digitada por engano sobre um número já lançado",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/contagem-apaga-letra.json",
+   "criado": "2026-12-25T00:08:23.398Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:23.398Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Teclado desde o começo; confere o valor no estado."
+    }
+   ],
+   "achados": [
+    "F-206"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Teclado desde o começo; confere o valor no estado."
+   },
+   "atualizado": "2026-12-25T00:08:23.398Z"
+  },
+  {
+   "id": "T-254",
+   "nome": "Contagem: contagem de 8 lojas e 2 caminhões só com teclado",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/contagem-caminho.json",
+   "criado": "2026-12-25T00:08:23.460Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:23.460Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Turno completo por Ctrl+K. A conferência do passo 21 é sempre verdadeira; os passos 42, 49, 59 e 65 cobrem estado e totais."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Turno completo por Ctrl+K. A conferência do passo 21 é sempre verdadeira; os passos 42, 49, 59 e 65 cobrem estado e totais."
+   },
+   "atualizado": "2026-12-25T00:08:23.460Z"
+  },
+  {
+   "id": "T-255",
+   "nome": "Contagem: 'Conferido por' do crachá continua depois de lançar paletes",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/contagem-conferido-por.json",
+   "criado": "2026-12-25T00:08:23.531Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:23.531Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Confere o valor do campo depois de lançar."
+    }
+   ],
+   "achados": [
+    "F-211"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Confere o valor do campo depois de lançar."
+   },
+   "atualizado": "2026-12-25T00:08:23.531Z"
+  },
+  {
+   "id": "T-256",
+   "nome": "Contagem: Ctrl+Z desfaz a última quantidade",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/contagem-ctrlz.json",
+   "criado": "2026-12-25T00:08:23.597Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:23.597Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "Reproduzido. Não mostra que o Ctrl+Z também levou o pedido (157 itens para 0)."
+    }
+   ],
+   "achados": [
+    "F-201"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "Reproduzido. Não mostra que o Ctrl+Z também levou o pedido (157 itens para 0)."
+   },
+   "atualizado": "2026-12-25T00:08:23.597Z"
+  },
+  {
+   "id": "T-257",
+   "nome": "Contagem: depois do Novo dia a tela mostra o turno novo",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/contagem-dia-novo.json",
+   "criado": "2026-12-25T00:08:23.660Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:23.660Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "Justo em pt-BR (rodei). Preparo do turno anterior por js, declarado. A 3a falha (passo 17) é efeito do F-202."
+    }
+   ],
+   "achados": [
+    "F-205"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "Justo em pt-BR (rodei). Preparo do turno anterior por js, declarado. A 3a falha (passo 17) é efeito do F-202."
+   },
+   "atualizado": "2026-12-25T00:08:23.660Z"
+  },
+  {
+   "id": "T-258",
+   "nome": "Contagem: digitar o Dia do turno algarismo por algarismo",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/contagem-dia.json",
+   "criado": "2026-12-25T00:08:23.733Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:23.733Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "Feito na ordem mês/dia/ano do robô; confirmei em pt-BR (dia/mês/ano) que a falha também ocorre."
+    },
+    {
+     "quando": "2026-12-25T00:32:53.262Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "ajuste (Enter) honesto; ordem mês/dia do navegador do robô, dd/mm não testada"
+    }
+   ],
+   "achados": [
+    "F-208"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "ajuste (Enter) honesto; ordem mês/dia do navegador do robô, dd/mm não testada"
+   },
+   "atualizado": "2026-12-25T00:32:53.262Z"
+  },
+  {
+   "id": "T-259",
+   "nome": "Contagem: letra, vírgula, negativo e absurdo em Paletes",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/contagem-erros-paletes.json",
+   "criado": "2026-12-25T00:08:23.798Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:23.798Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Confere o estado após cada valor inválido."
+    }
+   ],
+   "achados": [
+    "F-210",
+    "F-206"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Confere o estado após cada valor inválido."
+   },
+   "atualizado": "2026-12-25T00:08:23.798Z"
+  },
+  {
+   "id": "T-260",
+   "nome": "Contagem: Esc desfaz o que está sendo digitado",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/contagem-esc.json",
+   "criado": "2026-12-25T00:08:23.870Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:23.870Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Confere campo e estado."
+    }
+   ],
+   "achados": [
+    "F-005"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Confere campo e estado."
+   },
+   "atualizado": "2026-12-25T00:08:23.870Z"
+  },
+  {
+   "id": "T-261",
+   "nome": "Contagem: F5 com o segundo número digitado e sem Enter",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/contagem-f5.json",
+   "criado": "2026-12-25T00:08:23.935Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:23.935Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "A expectativa do número ainda no campo contraria D-007; não é achado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "A expectativa do número ainda no campo contraria D-007; não é achado."
+   },
+   "atualizado": "2026-12-25T00:08:23.935Z"
+  },
+  {
+   "id": "T-262",
+   "nome": "Contagem: + Colaborador pelo teclado deve levar ao campo novo",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/contagem-frig-botao.json",
+   "criado": "2026-12-25T00:08:23.999Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:23.999Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "O objetivo é o foco e a conferência é de foco."
+    },
+    {
+     "quando": "2026-12-25T00:32:53.037Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "foco no nome da linha nova"
+    }
+   ],
+   "achados": [
+    "F-202"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "foco no nome da linha nova"
+   },
+   "atualizado": "2026-12-25T00:32:53.037Z"
+  },
+  {
+   "id": "T-263",
+   "nome": "Contagem: Frigorífico, digitar nome, Tab, 4 pallets",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/contagem-frig-tab.json",
+   "criado": "2026-12-25T00:08:24.073Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:24.073Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Confere onde o 4 foi parar no estado; repetido em pt-BR."
+    },
+    {
+     "quando": "2026-12-25T00:32:52.975Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Ajuste honesto: tirou o atalho focar e confere o foco. Saíram as conferências nome KELVIN e lojas pal=6 (o rastro mostra KELVIN)."
+    }
+   ],
+   "achados": [
+    "F-202"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Ajuste honesto: tirou o atalho focar e confere o foco. Saíram as conferências nome KELVIN e lojas pal=6 (o rastro mostra KELVIN)."
+   },
+   "atualizado": "2026-12-25T00:32:52.975Z"
+  },
+  {
+   "id": "T-264",
+   "nome": "Contagem: nome digitado errado ou ambíguo em Contou",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/contagem-nomes.json",
+   "criado": "2026-12-25T00:08:24.134Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:24.134Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "Completar pelo começo do nome é pedido do dono; vale o nome desconhecido e o prefixo ambíguo."
+    }
+   ],
+   "achados": [
+    "F-207"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "Completar pelo começo do nome é pedido do dono; vale o nome desconhecido e o prefixo ambíguo."
+   },
+   "atualizado": "2026-12-25T00:08:24.134Z"
+  },
+  {
+   "id": "T-265",
+   "nome": "Contagem: três PDFs pelo teclado",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/contagem-pdfs.json",
+   "criado": "2026-12-25T00:08:24.198Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:24.198Z",
+     "rodada": "C1-R07",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "Diz que os PDFs baixam com os totais 3 e 2, mas só confere semErros. Conferir folhaContagem('2026-12-23').sub e folhaCamara('2026-12-23').sub com \"5 paletes em 2 lojas\"."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "Diz que os PDFs baixam com os totais 3 e 2, mas só confere semErros. Conferir folhaContagem('2026-12-23').sub e folhaCamara('2026-12-23').sub com \"5 paletes em 2 lojas\"."
+   },
+   "atualizado": "2026-12-25T00:08:24.198Z"
+  },
+  {
+   "id": "T-266",
+   "nome": "Contagem: Quem contou (todas) escolhido digitando o nome",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/contagem-todos-digitando.json",
+   "criado": "2026-12-25T00:08:24.260Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:24.260Z",
+     "rodada": "C1-R07",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "Passa mas não olha Paletes: depois do k o foco vai para Paletes com \"elvin\". Acrescentar Tab e conferir lojas 1.pal===6 e 2.pal===4."
+    },
+    {
+     "quando": "2026-12-25T00:32:53.153Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "ajuste (Enter) honesto; mesma conferência"
+    }
+   ],
+   "achados": [
+    "F-203",
+    "F-204"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "ajuste (Enter) honesto; mesma conferência"
+   },
+   "atualizado": "2026-12-25T00:32:53.153Z"
+  },
+  {
+   "id": "T-267",
+   "nome": "Contagem: Quem contou (todas) escolhido com as setas",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/contagem-todos-setas.json",
+   "criado": "2026-12-25T00:08:24.336Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:24.336Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Confere o nome gravado; repetido em pt-BR."
+    },
+    {
+     "quando": "2026-12-25T00:32:53.208Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "ajuste (Enter) honesto; mesma conferência"
+    }
+   ],
+   "achados": [
+    "F-204"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "ajuste (Enter) honesto; mesma conferência"
+   },
+   "atualizado": "2026-12-25T00:32:53.208Z"
+  },
+  {
+   "id": "T-268",
+   "nome": "Contagem: Tab a partir do cabeçalho depois de usar Quem contou (todas)",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/contagem-todos-tab.json",
+   "criado": "2026-12-25T00:08:24.400Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:24.400Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Confere foco e quantidade no estado; repetido em pt-BR."
+    },
+    {
+     "quando": "2026-12-25T00:32:53.096Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "foco e pal=6 conferidos; KELVIN marcado só aparece no rastro"
+    }
+   ],
+   "achados": [
+    "F-203"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "foco e pal=6 conferidos; KELVIN marcado só aparece no rastro"
+   },
+   "atualizado": "2026-12-25T00:32:53.096Z"
+  },
+  {
+   "id": "T-269",
+   "nome": "Contagem: + Caminhão pelo teclado leva ao caminhão novo",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/contagem-viagem-botao.json",
+   "criado": "2026-12-25T00:08:24.462Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:24.462Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "O objetivo é o foco e a conferência é de foco."
+    }
+   ],
+   "achados": [
+    "F-202"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "O objetivo é o foco e a conferência é de foco."
+   },
+   "atualizado": "2026-12-25T00:08:24.462Z"
+  },
+  {
+   "id": "T-270",
+   "nome": "Contagem: loja que não existe e loja repetida em dois caminhões",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/contagem-viagem-erros.json",
+   "criado": "2026-12-25T00:08:24.541Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:24.541Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "A conferência do texto 71 é frouxa; a do passo 12 prova a falta de aviso."
+    }
+   ],
+   "achados": [
+    "F-209"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "A conferência do texto 71 é frouxa; a do passo 12 prova a falta de aviso."
+   },
+   "atualizado": "2026-12-25T00:08:24.541Z"
+  },
+  {
+   "id": "T-271",
+   "nome": "Inventário: Ctrl+Z depois de trabalho na Pesagem",
+   "tela": "inventario",
+   "cenario": ".tribunal/cenarios/C1-R07/inventario-ctrlz.json",
+   "criado": "2026-12-25T00:08:24.607Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:24.607Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Mostra 0 pallets e S.peso vazio após Ctrl+Z."
+    }
+   ],
+   "achados": [
+    "F-214"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Mostra 0 pallets e S.peso vazio após Ctrl+Z."
+   },
+   "atualizado": "2026-12-25T00:08:24.607Z"
+  },
+  {
+   "id": "T-272",
+   "nome": "Inventário: erros de digitação",
+   "tela": "inventario",
+   "cenario": ".tribunal/cenarios/C1-R07/inventario-erros.json",
+   "criado": "2026-12-25T00:08:24.675Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:24.675Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Confere o estado e o aviso."
+    }
+   ],
+   "achados": [
+    "F-216",
+    "F-217",
+    "F-218"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Confere o estado e o aviso."
+   },
+   "atualizado": "2026-12-25T00:08:24.675Z"
+  },
+  {
+   "id": "T-273",
+   "nome": "Inventário: repetir, excluir e desfazer",
+   "tela": "inventario",
+   "cenario": ".tribunal/cenarios/C1-R07/inventario-excluir.json",
+   "criado": "2026-12-25T00:08:24.753Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:24.753Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Confere janela, quantidade de linhas e desfazer."
+    }
+   ],
+   "achados": [
+    "F-214"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Confere janela, quantidade de linhas e desfazer."
+   },
+   "atualizado": "2026-12-25T00:08:24.753Z"
+  },
+  {
+   "id": "T-274",
+   "nome": "Inventário: PDF, planilha, folha em branco, guardar e reabrir",
+   "tela": "inventario",
+   "cenario": ".tribunal/cenarios/C1-R07/inventario-exportar.json",
+   "criado": "2026-12-25T00:08:24.821Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:24.821Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Estado dos guardados conferido; os downloads não têm conferência e a folha em branco foi só aberta e fechada com Esc, não baixada."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Estado dos guardados conferido; os downloads não têm conferência e a folha em branco foi só aberta e fechada com Esc, não baixada."
+   },
+   "atualizado": "2026-12-25T00:08:24.821Z"
+  },
+  {
+   "id": "T-275",
+   "nome": "Inventário: F5 logo depois de digitar",
+   "tela": "inventario",
+   "cenario": ".tribunal/cenarios/C1-R07/inventario-f5-imediato.json",
+   "criado": "2026-12-25T00:08:24.891Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:24.891Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "F5 imediato perde o peso: comportamento já decidido (D-007, F-014). O relatório do Testador não o citou."
+    }
+   ],
+   "achados": [
+    "F-014"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "F5 imediato perde o peso: comportamento já decidido (D-007, F-014). O relatório do Testador não o citou."
+   },
+   "atualizado": "2026-12-25T00:08:24.891Z"
+  },
+  {
+   "id": "T-276",
+   "nome": "Inventário: trazer da planilha pelo teclado e F5 no meio da digitação",
+   "tela": "inventario",
+   "cenario": ".tribunal/cenarios/C1-R07/inventario-importar-f5.json",
+   "criado": "2026-12-25T00:08:24.956Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:24.956Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Confere líquido total e valor após F5."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Confere líquido total e valor após F5."
+   },
+   "atualizado": "2026-12-25T00:08:24.956Z"
+  },
+  {
+   "id": "T-277",
+   "nome": "Inventário: lançar 3 pallets pelo teclado e conferir as contas",
+   "tela": "inventario",
+   "cenario": ".tribunal/cenarios/C1-R07/inventario-lancar.json",
+   "criado": "2026-12-25T00:08:25.021Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:25.021Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Teclado do Painel; contas e indicador conferidos."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Teclado do Painel; contas e indicador conferidos."
+   },
+   "atualizado": "2026-12-25T00:08:25.021Z"
+  },
+  {
+   "id": "T-278",
+   "nome": "Inventário: setas, Enter e Esc nas células",
+   "tela": "inventario",
+   "cenario": ".tribunal/cenarios/C1-R07/inventario-setas.json",
+   "criado": "2026-12-25T00:08:25.096Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:25.096Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Foco e estado conferidos."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Foco e estado conferidos."
+   },
+   "atualizado": "2026-12-25T00:08:25.096Z"
+  },
+  {
+   "id": "T-279",
+   "nome": "Rendimento: calcular um traseiro, salvar, PDF, F5",
+   "tela": "rendimento",
+   "cenario": ".tribunal/cenarios/C1-R07/rendimento-calculo.json",
+   "criado": "2026-12-25T00:08:25.165Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:25.165Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Estado, salvar e F5 conferidos; o conteúdo do PDF não."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Estado, salvar e F5 conferidos; o conteúdo do PDF não."
+   },
+   "atualizado": "2026-12-25T00:08:25.165Z"
+  },
+  {
+   "id": "T-280",
+   "nome": "Rendimento: Ctrl+Z depois de apagar um corte e de digitar",
+   "tela": "rendimento",
+   "cenario": ".tribunal/cenarios/C1-R07/rendimento-ctrlz.json",
+   "criado": "2026-12-25T00:08:25.225Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:25.225Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Confere cortes e peso."
+    }
+   ],
+   "achados": [
+    "F-215"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Confere cortes e peso."
+   },
+   "atualizado": "2026-12-25T00:08:25.225Z"
+  },
+  {
+   "id": "T-281",
+   "nome": "Rendimento: Enter duas vezes no × do corte",
+   "tela": "rendimento",
+   "cenario": ".tribunal/cenarios/C1-R07/rendimento-enter-duplo.json",
+   "criado": "2026-12-25T00:08:25.294Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:25.294Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Confere o número de cortes."
+    },
+    {
+     "quando": "2026-12-25T00:32:53.380Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "14 cortes depois de dois Enter"
+    }
+   ],
+   "achados": [
+    "F-223"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "14 cortes depois de dois Enter"
+   },
+   "atualizado": "2026-12-25T00:32:53.380Z"
+  },
+  {
+   "id": "T-282",
+   "nome": "Rendimento: erros de digitação nos campos",
+   "tela": "rendimento",
+   "cenario": ".tribunal/cenarios/C1-R07/rendimento-erros.json",
+   "criado": "2026-12-25T00:08:25.373Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:25.373Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "O passo 15 aceita 1,284 ou 1284 e não prova nada sobre milhar (rendimento-milhar prova)."
+    }
+   ],
+   "achados": [
+    "F-221"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "O passo 15 aceita 1,284 ou 1284 e não prova nada sobre milhar (rendimento-milhar prova)."
+   },
+   "atualizado": "2026-12-25T00:08:25.373Z"
+  },
+  {
+   "id": "T-283",
+   "nome": "Rendimento: corte sem Quem separou e loja que não existe",
+   "tela": "rendimento",
+   "cenario": ".tribunal/cenarios/C1-R07/rendimento-lancar-parcial.json",
+   "criado": "2026-12-25T00:08:25.441Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:25.441Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Aviso, lista de lojas e lançamento aparecem no rastro."
+    }
+   ],
+   "achados": [
+    "F-224",
+    "F-225"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Aviso, lista de lojas e lançamento aparecem no rastro."
+   },
+   "atualizado": "2026-12-25T00:08:25.441Z"
+  },
+  {
+   "id": "T-284",
+   "nome": "Rendimento: lançar na Expedição, atualizar, tirar, excluir corte e desfazer",
+   "tela": "rendimento",
+   "cenario": ".tribunal/cenarios/C1-R07/rendimento-lancar.json",
+   "criado": "2026-12-25T00:08:25.501Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:25.501Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Lançar e tirar conferidos; F-226 aparece só em mostrar, sem conferência; F-227 pela foto."
+    }
+   ],
+   "achados": [
+    "F-226",
+    "F-227"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Lançar e tirar conferidos; F-226 aparece só em mostrar, sem conferência; F-227 pela foto."
+   },
+   "atualizado": "2026-12-25T00:08:25.501Z"
+  },
+  {
+   "id": "T-285",
+   "nome": "Rendimento: ponto de milhar no peso",
+   "tela": "rendimento",
+   "cenario": ".tribunal/cenarios/C1-R07/rendimento-milhar.json",
+   "criado": "2026-12-25T00:08:25.573Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:25.573Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Confere valor gravado e aviso."
+    }
+   ],
+   "achados": [
+    "F-219"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Confere valor gravado e aviso."
+   },
+   "atualizado": "2026-12-25T00:08:25.573Z"
+  },
+  {
+   "id": "T-286",
+   "nome": "Rendimento: letra no preço de venda apaga o preço",
+   "tela": "rendimento",
+   "cenario": ".tribunal/cenarios/C1-R07/rendimento-preco-letra.json",
+   "criado": "2026-12-25T00:08:25.637Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:25.637Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Confere aviso e preço."
+    }
+   ],
+   "achados": [
+    "F-220"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Confere aviso e preço."
+   },
+   "atualizado": "2026-12-25T00:08:25.637Z"
+  },
+  {
+   "id": "T-287",
+   "nome": "Rendimento: trocar de peça com cálculo digitado",
+   "tela": "rendimento",
+   "cenario": ".tribunal/cenarios/C1-R07/rendimento-trocar.json",
+   "criado": "2026-12-25T00:08:25.710Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:08:25.710Z",
+     "rodada": "C1-R07",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Confere peso e loja depois das setas."
+    },
+    {
+     "quando": "2026-12-25T00:32:53.322Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "dados preservados; a janela só aparece no rastro, sem conferência"
+    }
+   ],
+   "achados": [
+    "F-222"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "dados preservados; a janela só aparece no rastro, sem conferência"
+   },
+   "atualizado": "2026-12-25T00:32:53.322Z"
+  },
+  {
+   "id": "T-288",
+   "nome": "Diabo: viagem-tab",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/diabo-viagem-tab.json",
+   "criado": "2026-12-25T00:32:53.441Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:32:53.441Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "prova Tab; focar de preparo sem explicação no objetivo"
+    }
+   ],
+   "achados": [
+    "F-228"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "prova Tab; focar de preparo sem explicação no objetivo"
+   },
+   "atualizado": "2026-12-25T00:32:53.441Z"
+  },
+  {
+   "id": "T-289",
+   "nome": "Diabo: grade-tab",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/diabo-grade-tab.json",
+   "criado": "2026-12-25T00:32:53.504Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:32:53.504Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Tab para a frente provado; o Shift+Tab final não tem conferência e o rastro mostra o defeito (F-228 reaberto)"
+    }
+   ],
+   "achados": [
+    "F-228"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Tab para a frente provado; o Shift+Tab final não tem conferência e o rastro mostra o defeito (F-228 reaberto)"
+   },
+   "atualizado": "2026-12-25T00:32:53.504Z"
+  },
+  {
+   "id": "T-290",
+   "nome": "Diabo: frig-tab",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/diabo-frig-tab.json",
+   "criado": "2026-12-25T00:32:53.561Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:32:53.561Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "reb=5 conferido; focar de preparo sem explicação"
+    }
+   ],
+   "achados": [
+    "F-202"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "reb=5 conferido; focar de preparo sem explicação"
+   },
+   "atualizado": "2026-12-25T00:32:53.561Z"
+  },
+  {
+   "id": "T-291",
+   "nome": "Diabo: todos-esc",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/diabo-todos-esc.json",
+   "criado": "2026-12-25T00:32:53.619Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:32:53.619Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "loja sem nome depois de Esc e Tab"
+    }
+   ],
+   "achados": [
+    "F-230"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "loja sem nome depois de Esc e Tab"
+   },
+   "atualizado": "2026-12-25T00:32:53.619Z"
+  },
+  {
+   "id": "T-292",
+   "nome": "Diabo: todos-mouse-celula",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/diabo-todos-mouse-celula.json",
+   "criado": "2026-12-25T00:32:53.682Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:32:53.682Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "mouse declarado; pal=12 na célula clicada"
+    }
+   ],
+   "achados": [
+    "F-229"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "mouse declarado; pal=12 na célula clicada"
+   },
+   "atualizado": "2026-12-25T00:32:53.682Z"
+  },
+  {
+   "id": "T-293",
+   "nome": "Diabo: todos-mouse-botao",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/diabo-todos-mouse-botao.json",
+   "criado": "2026-12-25T00:32:53.742Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:32:53.742Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "clique instantâneo não prova F-229 sozinho; a prova é diabo-clique-segurado.js (rodado, 0 e 120 ms)"
+    }
+   ],
+   "achados": [
+    "F-229"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "clique instantâneo não prova F-229 sozinho; a prova é diabo-clique-segurado.js (rodado, 0 e 120 ms)"
+   },
+   "atualizado": "2026-12-25T00:32:53.742Z"
+  },
+  {
+   "id": "T-294",
+   "nome": "Diabo: todos-tab-sai",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/diabo-todos-tab-sai.json",
+   "criado": "2026-12-25T00:32:53.805Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:32:53.805Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "foco no botão da folha; KELVIN só no rastro"
+    }
+   ],
+   "achados": [
+    "F-204"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "foco no botão da folha; KELVIN só no rastro"
+   },
+   "atualizado": "2026-12-25T00:32:53.805Z"
+  },
+  {
+   "id": "T-295",
+   "nome": "Diabo: todos-ctrlk",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/diabo-todos-ctrlk.json",
+   "criado": "2026-12-25T00:32:53.866Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:32:53.866Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "só confere a troca de tela; o dado aparece só no rastro"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "só confere a troca de tela; o dado aparece só no rastro"
+   },
+   "atualizado": "2026-12-25T00:32:53.866Z"
+  },
+  {
+   "id": "T-296",
+   "nome": "Diabo: rend-intacto",
+   "tela": "rendimento",
+   "cenario": ".tribunal/cenarios/C1-R07/diabo-rend-intacto.json",
+   "criado": "2026-12-25T00:32:53.924Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:32:53.924Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "sem janela; a troca de peça só no rastro (dianteiro)"
+    }
+   ],
+   "achados": [
+    "F-231"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "sem janela; a troca de peça só no rastro (dianteiro)"
+   },
+   "atualizado": "2026-12-25T00:32:53.924Z"
+  },
+  {
+   "id": "T-297",
+   "nome": "Diabo: rend-sem-peso",
+   "tela": "rendimento",
+   "cenario": ".tribunal/cenarios/C1-R07/diabo-rend-sem-peso.json",
+   "criado": "2026-12-25T00:32:53.983Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:32:53.983Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "loja 31 preservada"
+    }
+   ],
+   "achados": [
+    "F-222"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "loja 31 preservada"
+   },
+   "atualizado": "2026-12-25T00:32:53.983Z"
+  },
+  {
+   "id": "T-298",
+   "nome": "Diabo: rend-trocar-enter",
+   "tela": "rendimento",
+   "cenario": ".tribunal/cenarios/C1-R07/diabo-rend-trocar-enter.json",
+   "criado": "2026-12-25T00:32:54.046Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:32:54.046Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "foco conferido; peça e peso no rastro"
+    }
+   ],
+   "achados": [
+    "F-222"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "foco conferido; peça e peso no rastro"
+   },
+   "atualizado": "2026-12-25T00:32:54.046Z"
+  },
+  {
+   "id": "T-299",
+   "nome": "Diabo: rend-enter-x",
+   "tela": "rendimento",
+   "cenario": ".tribunal/cenarios/C1-R07/diabo-rend-enter-x.json",
+   "criado": "2026-12-25T00:32:54.110Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:32:54.110Z",
+     "rodada": "C1-R07",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "número de cortes só em mostrar: conferir length===14 no passo 9 e ===13 no passo 15"
+    }
+   ],
+   "achados": [
+    "F-223"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "número de cortes só em mostrar: conferir length===14 no passo 9 e ===13 no passo 15"
+   },
+   "atualizado": "2026-12-25T00:32:54.110Z"
+  },
+  {
+   "id": "T-300",
+   "nome": "Diabo: data-tab-sai",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R07/diabo-data-tab-sai.json",
+   "criado": "2026-12-25T00:32:54.174Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:32:54.174Z",
+     "rodada": "C1-R07",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "conferência frouxa (só != body): conferir o foco em Quem contou e o contData esperado"
+    }
+   ],
+   "achados": [
+    "F-208"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "conferência frouxa (só != body): conferir o foco em Quem contou e o contData esperado"
+   },
+   "atualizado": "2026-12-25T00:32:54.174Z"
+  },
+  {
+   "id": "T-301",
+   "nome": "diabo-nome-repetido",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C1-R06/diabo-nome-repetido.json",
+   "criado": "2026-12-25T00:32:54.307Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T00:32:54.307Z",
+     "rodada": "C1-R07",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "foco continua no grupo Pesos"
+    }
+   ],
+   "achados": [
+    "F-199"
+   ],
+   "ultimo": {
+    "rodada": "C1-R07",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "foco continua no grupo Pesos"
+   },
+   "atualizado": "2026-12-25T00:32:54.307Z"
   }
  ],
  "teclado": {

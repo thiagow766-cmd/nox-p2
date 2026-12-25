@@ -1,0 +1,78 @@
+{
+ "nome": "Inventário: F5 logo depois de digitar",
+ "objetivo": "F5 sem pausa logo após digitar o peso: o que fica",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "inventario"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#inventario'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "+ Adicionar pallet"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "coluna": "Cód. interno",
+     "linha": 1
+    }
+   }
+  },
+  {
+   "digitar": "151"
+  },
+  {
+   "tecla": "Tab",
+   "vezes": 3
+  },
+  {
+   "esperar": 1000
+  },
+  {
+   "digitar": "998,4"
+  },
+  {
+   "conferir": {
+    "js": "M.inv.atual.linhas[0].bruto===998.4"
+   }
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "mostrar": "JSON.stringify(M.inv.atual.linhas.map(r=>[r.cod,r.forn,r.bruto,r.cx,r.taraCx,r.pcs,r.te,r.taraPal,calcInv(r).liq,calcInv(r).kgcx]))"
+  },
+  {
+   "conferir": {
+    "js": "M.inv.atual.linhas[0].bruto===998.4"
+   }
+  }
+ ]
+}

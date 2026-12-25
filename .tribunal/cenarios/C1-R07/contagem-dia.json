@@ -1,0 +1,54 @@
+{
+ "nome": "Contagem: digitar o Dia do turno algarismo por algarismo",
+ "objetivo": "Digitar a data inteira no Dia do turno (campo em formato mês/dia/ano no navegador do robô: 12 22 2026) deixa 22/12/2026, sem perder o foco. Ajuste (25/12): a data vale no Enter ou ao sair do campo (F-208).",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ctDia"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "mostrar": "contData+' | '+document.activeElement.tagName+'#'+document.activeElement.id"
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "digitar": "22"
+  },
+  {
+   "digitar": "2026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "contData+' | '+document.activeElement.tagName+'#'+document.activeElement.id"
+  },
+  {
+   "conferir": {
+    "js": "contData==='2026-12-22'"
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#ctDia"
+    }
+   }
+  }
+ ]
+}

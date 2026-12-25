@@ -1,0 +1,53 @@
+{
+ "nome": "Contagem: nome digitado errado ou ambíguo em Contou",
+ "objetivo": "Nome fora da equipe ou prefixo de dois nomes não pode ser gravado calado.",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "ArrowRight"
+  },
+  {
+   "digitar": "Clevreton"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "JSON.stringify(M.contagem['2026-12-23'].lojas)"
+  },
+  {
+   "digitar": "g"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "JSON.stringify(M.contagem['2026-12-23'].lojas)"
+  },
+  {
+   "anotar": "Nome errado (letras trocadas) deveria ser avisado ou recusado; 'g' serve a GIULIANO e GABRIEL"
+  },
+  {
+   "conferir": {
+    "js": "!M.contagem['2026-12-23'].lojas['1']||M.contagem['2026-12-23'].lojas['1'].quem!=='CLEVRETON'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "!M.contagem['2026-12-23'].lojas['2']||!M.contagem['2026-12-23'].lojas['2'].quem||M.contagem['2026-12-23'].lojas['2'].quem==='G'"
+   }
+  }
+ ]
+}

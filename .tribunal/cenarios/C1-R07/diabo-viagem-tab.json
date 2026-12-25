@@ -1,0 +1,44 @@
+{
+ "nome": "Diabo: viagem-tab",
+ "objetivo": "Caminhão preenchido e Tab: o cursor vai para Lojas",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "focar": "[data-ctc='0.0']"
+  },
+  {
+   "digitar": "ABC1234"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+(document.activeElement.id||'')+' '+Object.entries(document.activeElement.dataset||{}).join(';')+' '+(document.activeElement.textContent||'').slice(0,20)"
+  },
+  {
+   "digitar": "1 7"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+(document.activeElement.id||'')+' '+Object.entries(document.activeElement.dataset||{}).join(';')+' '+(document.activeElement.textContent||'').slice(0,20)"
+  },
+  {
+   "mostrar": "JSON.stringify((M.contagem||{})['2026-12-23'])"
+  },
+  {
+   "conferir": {
+    "js": "M.contagem['2026-12-23'].viagens[0][0].lojas==='1 7'"
+   }
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "nome": "Diabo: rend-enter-x",
+ "objetivo": "Enter repetido no x não apaga; apagar pelo Tab e ver onde o cursor para",
+ "tela": "#rendimento",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-rcx='0']"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "JSON.stringify([M.rend.atual.tipo,M.rend.atual.peso,M.rend.atual.loja,M.rend.atual.quem,M.rend.atual.cortes.length,M.rend.atual.cortes[0].loja,M.rend.atual.cortes[0].quem])"
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+(document.activeElement.id||'')+' '+Object.entries(document.activeElement.dataset||{}).join(';')+' '+(document.activeElement.textContent||'').slice(0,20)"
+  },
+  {
+   "conferir": {
+    "semJanela": true
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+(document.activeElement.id||'')+' '+Object.entries(document.activeElement.dataset||{}).join(';')+' '+(document.activeElement.textContent||'').slice(0,20)"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "JSON.stringify([M.rend.atual.tipo,M.rend.atual.peso,M.rend.atual.loja,M.rend.atual.quem,M.rend.atual.cortes.length,M.rend.atual.cortes[0].loja,M.rend.atual.cortes[0].quem])"
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+(document.activeElement.id||'')+' '+Object.entries(document.activeElement.dataset||{}).join(';')+' '+(document.activeElement.textContent||'').slice(0,20)"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement!==document.body"
+   }
+  }
+ ]
+}

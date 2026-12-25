@@ -1,0 +1,147 @@
+{
+ "nome": "Rendimento: erros de digitação nos campos",
+ "objetivo": "Letra, ponto de milhar, vazio, negativo, absurdo e texto na célula",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "rendimento"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#rendimento'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Peso total"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "1.284"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "(()=>{const A=M.rend.atual,C=rendCalc(A);return JSON.stringify([A.tipo,A.peso,A.custo,A.quebra,A.loja,A.quem,Math.round(C.custo*100)/100,Math.round(C.venda*100)/100,C.margem&&Math.round(C.margem*100)/100])})()"
+  },
+  {
+   "mostrar": "document.getElementById('toast').hidden"
+  },
+  {
+   "foto": "milhar"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "mostrar": "document.activeElement.dataset.rd"
+  },
+  {
+   "digitar": "12a"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "aviso": {
+     "contem": "Só número"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "M.rend.atual.peso===1.284 || M.rend.atual.peso===1284"
+   }
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,100)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-rc='0.preco']"
+    }
+   },
+   "max": 40
+  },
+  {
+   "digitar": "8,9o"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "JSON.stringify(M.rend.atual.cortes[0])+' toast='+document.getElementById('toast').textContent+' oculto='+document.getElementById('toast').hidden"
+  },
+  {
+   "foto": "preco"
+  },
+  {
+   "conferir": {
+    "js": "M.rend.atual.cortes[0].preco!=='' || !document.getElementById('toast').hidden"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-rc='0.pct']"
+    }
+   },
+   "max": 10
+  },
+  {
+   "digitar": "133,6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "(()=>{const A=M.rend.atual,C=rendCalc(A);return JSON.stringify([A.tipo,A.peso,A.custo,A.quebra,A.loja,A.quem,Math.round(C.custo*100)/100,Math.round(C.venda*100)/100,C.margem&&Math.round(C.margem*100)/100])})()"
+  },
+  {
+   "foto": "pct"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "digitar": "-5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "M.rend.atual.cortes[0].pct+' '+M.rend.atual.cortes[0].coef"
+  },
+  {
+   "mostrar": "(()=>{const A=M.rend.atual,C=rendCalc(A);return JSON.stringify([A.tipo,A.peso,A.custo,A.quebra,A.loja,A.quem,Math.round(C.custo*100)/100,Math.round(C.venda*100)/100,C.margem&&Math.round(C.margem*100)/100])})()"
+  },
+  {
+   "foto": "neg"
+  },
+  {
+   "conferir": {
+    "js": "M.rend.atual.cortes[0].pct>=0"
+   }
+  }
+ ]
+}

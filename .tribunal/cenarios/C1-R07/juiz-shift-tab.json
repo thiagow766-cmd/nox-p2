@@ -1,0 +1,58 @@
+{
+ "nome": "juiz: Shift+Tab depois de digitar na Contagem",
+ "objetivo": "Depois de digitar em Paletes da loja 2, Shift+Tab vai para Conferiu da loja 1 e o Paletes da loja 1 fica como estava (F-228).",
+ "tela": "#contagem",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "9"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "foco": {
+     "coluna": "Conferiu a saída",
+     "linha": 1
+    }
+   }
+  },
+  {
+   "digitar": "mat"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const L=M.contagem[S.turno||isoHoje()].lojas, k=Object.keys(L).sort((a,b)=>a-b); return L[k[0]].pal===6 && L[k[1]].pal===9})()",
+    "semErros": true
+   }
+  }
+ ]
+}

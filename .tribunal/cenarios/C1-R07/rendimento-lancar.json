@@ -1,0 +1,213 @@
+{
+ "nome": "Rendimento: lançar na Expedição, atualizar, tirar, excluir corte e desfazer",
+ "objetivo": "Lançar 2 cortes por loja/pessoa, conferir na Expedição, mudar peso, tirar; × no corte e Ctrl+Z Ajuste (25/12): apagar corte pede confirmação (F-223).",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "rendimento"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#rendimento'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Peso total"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "128,4"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-rc='0.loja']"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "31"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "ADRIANO"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-rc='1.loja']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "digitar": "31"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "ADRIANO"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "(()=>{const A=M.rend.atual,C=rendCalc(A);return JSON.stringify([A.tipo,A.peso,A.custo,A.quebra,A.loja,A.quem,Math.round(C.custo*100)/100,Math.round(C.venda*100)/100,C.margem&&Math.round(C.margem*100)/100])})()"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "nome": "Lançar na Expedição"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "document.getElementById('toast').textContent+' || '+document.activeElement.outerHTML.slice(0,80)"
+  },
+  {
+   "mostrar": "JSON.stringify(expDia(M.rend.atual.data).rend)"
+  },
+  {
+   "conferir": {
+    "js": "Math.abs(Object.values(expDia(M.rend.atual.data).rend)[0].lojas['31'].kg-(128.4*0.1336+128.4*0.0358))<0.002"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Peso total"
+    }
+   },
+   "max": 20
+  },
+  {
+   "digitar": "100"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "anotar": "mudei o peso depois de lançar"
+  },
+  {
+   "conferir": {
+    "js": "M.rend.atual.peso===100"
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(Object.values(expDia(M.rend.atual.data).rend)[0].lojas)"
+  },
+  {
+   "mostrar": "document.querySelector('#v-rendimento .st.ok').textContent"
+  },
+  {
+   "foto": "desatualizado"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "nome": "Tirar da Expedição"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "!(expDia(M.rend.atual.data)||{}).rend"
+   }
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,80)"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-rcx='0']"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "conferir": {
+    "js": "M.rend.atual.cortes.length===13"
+   }
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,100)"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,100)"
+  }
+ ]
+}

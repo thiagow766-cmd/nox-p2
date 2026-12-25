@@ -1,0 +1,47 @@
+{
+ "nome": "Contagem: + Colaborador pelo teclado deve levar ao campo novo",
+ "objetivo": "Depois de Enter em + Colaborador o foco vai para o nome da linha nova.",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ctAddF"
+    }
+   },
+   "max": 140
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "(document.activeElement.outerHTML||'').slice(0,160)"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "[data-cff=\"0.nome\"]"
+    }
+   }
+  }
+ ]
+}

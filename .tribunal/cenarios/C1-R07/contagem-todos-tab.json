@@ -1,0 +1,55 @@
+{
+ "nome": "Contagem: Tab a partir do cabeçalho depois de usar Quem contou (todas)",
+ "objetivo": "Depois de escolher o nome, o foco continua em Quem contou (todas).",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ctTodos"
+    }
+   },
+   "max": 20
+  },
+  {
+   "digitar": "kelvin"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#ctTodos"
+    }
+   }
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "JSON.stringify(M.contagem['2026-12-23'].lojas['1'])+' | '+document.activeElement.outerHTML.slice(0,100)"
+  },
+  {
+   "conferir": {
+    "js": "M.contagem['2026-12-23'].lojas['1'].pal===6"
+   }
+  }
+ ]
+}

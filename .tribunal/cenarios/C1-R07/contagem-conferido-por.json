@@ -1,0 +1,48 @@
+{
+ "nome": "Contagem: 'Conferido por' do crachá continua depois de lançar paletes",
+ "objetivo": "Nome digitado antes de contar não pode sumir.",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ctConf"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "Jorge"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 20
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "$('ctConf').value"
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#ctConf",
+     "igual": "Jorge"
+    }
+   }
+  }
+ ]
+}

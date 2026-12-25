@@ -1,0 +1,267 @@
+{
+ "nome": "Contagem: contagem de 8 lojas e 2 caminhões só com teclado",
+ "objetivo": "Abrir por Ctrl+K, preencher paletes, contou, conferiu e viagem pelo teclado; conferir estado, totais e F5.",
+ "tela": "#painel",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "contagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#contagem'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "0"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "conferir": {
+    "js": "M.contagem['2026-12-23']&&['1','2','3','6','7','8','11'].map(l=>M.contagem['2026-12-23'].lojas[l]&&M.contagem['2026-12-23'].lojas[l].pal).join()!==''"
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(M.contagem['2026-12-23'].lojas)"
+  },
+  {
+   "tecla": "ArrowUp",
+   "vezes": 8
+  },
+  {
+   "tecla": "ArrowRight",
+   "espera": {
+    "foco": {
+     "coluna": "Contou",
+     "linha": 1
+    }
+   }
+  },
+  {
+   "digitar": "kel"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "WELL"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "adri"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "jorge"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "cass"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "ped"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "ren"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "matheus"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "JSON.stringify(M.contagem['2026-12-23'].lojas)"
+  },
+  {
+   "conferir": {
+    "js": "M.contagem['2026-12-23'].lojas['1'].quem==='KELVIN'&&M.contagem['2026-12-23'].lojas['2'].quem==='WELLINGTON'&&M.contagem['2026-12-23'].lojas['11'].quem==='MATHEUS LIMA'"
+   }
+  },
+  {
+   "tecla": "ArrowUp",
+   "vezes": 8
+  },
+  {
+   "tecla": "ArrowRight",
+   "espera": {
+    "foco": {
+     "coluna": "Conferiu",
+     "linha": 1
+    }
+   }
+  },
+  {
+   "digitar": "thi"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "rod"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "coluna": "Conferiu",
+     "linha": 3
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "M.contagem['2026-12-23'].lojas['1'].conf==='THIAGO'&&M.contagem['2026-12-23'].lojas['2'].conf==='RODOLFO'"
+   }
+  },
+  {
+   "foto": "lojas"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-ctc=\"0.0\"]"
+    }
+   },
+   "max": 120
+  },
+  {
+   "digitar": "ABC1D23 Zé"
+  },
+  {
+   "tecla": "ArrowRight",
+   "espera": {
+    "foco": {
+     "seletor": "[data-ctl=\"0.0\"]"
+    }
+   }
+  },
+  {
+   "digitar": "1 2 3"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "seletor": "[data-ctl=\"0.1\"]"
+    }
+   }
+  },
+  {
+   "digitar": "6,7,8"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "conferir": {
+    "js": "M.contagem['2026-12-23'].viagens[0][0].lojas==='1 2 3'&&M.contagem['2026-12-23'].viagens[0][1].lojas==='6,7,8'&&M.contagem['2026-12-23'].viagens[0][0].cam==='ABC1D23 Zé'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "contTotais('2026-12-23').pal===35&&contTotais('2026-12-23').lojas===7&&contTotais('2026-12-23').semQuem===0"
+   }
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#v-contagem",
+     "contem": "13 palete(s)"
+    }
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(contTotais('2026-12-23'))"
+  },
+  {
+   "foto": "viagens"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "conferir": {
+    "js": "M.contagem['2026-12-23'].lojas['1'].pal===6&&M.contagem['2026-12-23'].lojas['1'].quem==='KELVIN'&&M.contagem['2026-12-23'].viagens[0][1].lojas==='6,7,8'"
+   }
+  }
+ ]
+}

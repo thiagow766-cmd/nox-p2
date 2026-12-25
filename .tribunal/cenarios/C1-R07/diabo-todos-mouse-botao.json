@@ -1,0 +1,61 @@
+{
+ "nome": "Diabo: todos-mouse-botao",
+ "objetivo": "Nome escolhido pelo teclado e clique no botão da folha: o PDF sai",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 90
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ctTodos"
+    }
+   },
+   "max": 90
+  },
+  {
+   "digitar": "kelvin"
+  },
+  {
+   "js": "window.__n=0;const o=window.baixarArquivo;window.baixarArquivo=(...a)=>{window.__n++;return o(...a)}"
+  },
+  {
+   "clicar": "#ctPdf"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "window.__n+' '+JSON.stringify((M.contagem||{})['2026-12-23'])"
+  },
+  {
+   "conferir": {
+    "js": "window.__n===1"
+   }
+  }
+ ],
+ "soTeclado": false
+}

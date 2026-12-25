@@ -1,0 +1,89 @@
+{
+ "nome": "Rendimento: Ctrl+Z depois de apagar um corte e de digitar",
+ "objetivo": "Ctrl+Z devolve o corte apagado sem levar o resto",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "rendimento"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#rendimento'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Peso total"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "128,4"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-rcx='0']"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "M.rend.atual.cortes.length===13"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento button[data-rcx]"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "M.rend&&M.rend.atual&&M.rend.atual.cortes.length+' peso='+M.rend.atual.peso+' toast='+document.getElementById('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "M.rend.atual.cortes.length===14 && M.rend.atual.peso===128.4"
+   }
+  }
+ ]
+}

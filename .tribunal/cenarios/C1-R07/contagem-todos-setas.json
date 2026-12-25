@@ -1,0 +1,62 @@
+{
+ "nome": "Contagem: Quem contou (todas) escolhido com as setas",
+ "objetivo": "Escolher o 4º nome com ↓ tem que marcar esse nome, não o 1º. Ajuste (25/12): o nome vale no Enter (F-204).",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ctTodos"
+    }
+   },
+   "max": 20
+  },
+  {
+   "anotar": "Quer KELVIN (4º da lista). Escolhe com a seta para baixo, como em qualquer lista fechada."
+  },
+  {
+   "tecla": "ArrowDown",
+   "vezes": 4,
+   "pausa": 150
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "($('ctTodos')||{}).value+' | '+JSON.stringify(M.contagem['2026-12-23'].lojas)+' | foco='+document.activeElement.outerHTML.slice(0,120)"
+  },
+  {
+   "conferir": {
+    "js": "M.contagem['2026-12-23'].lojas['1'].quem==='KELVIN'&&M.contagem['2026-12-23'].lojas['2'].quem==='KELVIN'"
+   }
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "nome": "Rendimento: trocar de peça com cálculo digitado",
+ "objetivo": "Seta no seletor de peça não pode apagar o que foi digitado sem aviso",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "rendimento"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#rendimento'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Peso total"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "128,4"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-rc='0.loja']"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "31"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "ADRIANO"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#rdTipo"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "M.rend.atual.tipo+' '+M.rend.atual.peso"
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify([M.rend.atual.tipo,M.rend.atual.peso,M.rend.atual.cortes[0].loja,M.rend.hist.length])+document.activeElement.id"
+  },
+  {
+   "conferir": {
+    "js": "M.rend.atual.peso===128.4 && M.rend.atual.cortes[0].loja==='31'"
+   }
+  }
+ ]
+}

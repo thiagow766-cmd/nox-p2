@@ -1,0 +1,50 @@
+{
+ "nome": "Diabo: frig-tab",
+ "objetivo": "Campo do frigorífico preenchido e Tab: o cursor vai para o campo seguinte",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "focar": "#ctAddF"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "adriano"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+(document.activeElement.id||'')+' '+Object.entries(document.activeElement.dataset||{}).join(';')+' '+(document.activeElement.textContent||'').slice(0,20)"
+  },
+  {
+   "digitar": "5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+(document.activeElement.id||'')+' '+Object.entries(document.activeElement.dataset||{}).join(';')+' '+(document.activeElement.textContent||'').slice(0,20)"
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "mostrar": "JSON.stringify((M.contagem||{})['2026-12-23'])"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const f=M.contagem['2026-12-23'].fech[0];return f.reb===5})()"
+   }
+  }
+ ]
+}

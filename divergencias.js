@@ -162,7 +162,7 @@ function abrirDiv(x, manter) {
     if (f === 'loja' || f === 'dRec' || f === 'turno' || f === 'gtin' || f === 'cod') { if (f === 'turno') divEdit._pxT = ''; desenharPuxa(); } };
   $('mcorpo').addEventListener('click', e => {
     const p = e.target.closest('[data-pxi]'); if (p) { escolherEnvio(Number(p.dataset.pxi)); return; }
-    const n = e.target.closest('[data-pxn]'); if (n) { const f = n.dataset.pxc, el = document.querySelector('[data-df="' + f + '"]'), L = nomesSep(divEdit[f]), k = L.indexOf(n.dataset.pxn); if (k >= 0) L.splice(k, 1); else L.push(n.dataset.pxn); divEdit[f] = L.join(', '); if (el) { el.value = divEdit[f]; el.dataset.man = '1'; } desenharPuxa(true); prevDiv(); const de = document.querySelector('[data-pxn="' + CSS.escape(n.dataset.pxn) + '"][data-pxc="' + f + '"]'); if (de) de.focus(); }   // F-187
+    const n = e.target.closest('[data-pxn]'); if (n) { const f = n.dataset.pxc, el = document.querySelector('[data-df="' + f + '"]'), L = nomesSep(divEdit[f]), k = L.indexOf(n.dataset.pxn); if (k >= 0) L.splice(k, 1); else L.push(n.dataset.pxn); divEdit[f] = L.join(', '); if (el) { el.value = divEdit[f]; el.dataset.man = '1'; } desenharPuxa(true); prevDiv(); const de = document.querySelector('[data-pxn="' + CSS.escape(n.dataset.pxn) + '"][data-pxg="' + CSS.escape(n.dataset.pxg) + '"]'); if (de) de.focus(); }   // F-187/F-199
   });
   $('mcorpo').onchange = $('mcorpo').oninput;
   $('mcorpo').addEventListener('click', e => { const b = e.target.closest('[data-fs] button'); if (!b) return; const f = b.closest('[data-fs]').dataset.fs; divEdit[f] = divEdit[f] === b.dataset.v && f !== 'tipo' ? '' : b.dataset.v; const inp = document.querySelector('[data-df="' + f + '"]'); if (inp) inp.value = divEdit[f] || ''; marcarSug(f);
@@ -192,7 +192,7 @@ function desenharPuxa(soCorpo) {
   const q = normE(x._pxQ || ''), env = cpEnvios().filter(e => e.loja === x.loja && e.turno === turno).filter(e => !q || normE(e.prod + ' ' + e.cod + ' ' + gtinDeCod(e.cod) + ' ' + e.forn).indexOf(q) >= 0).sort((a, b) => a.prod.localeCompare(b.prod));
   _pxLista = env;
   const r = typeof expDia === 'function' ? expLinha(expDia(turno), x.loja) : {}, nomesDe = t => [...new Set(gruposDe(t || '').flat().map(y => y.n))];
-  const fx = (rot, nomes, campo) => nomes.length ? '<div class="pxg"><span class="hint">' + rot + '</span>' + nomes.map(n => '<button type="button" class="ac' + (nomesSep(x[campo]).indexOf(n) >= 0 ? ' on' : '') + '" data-pxn="' + esc(n) + '" data-pxc="' + campo + '">' + esc(n) + '</button>').join('') + '</div>' : '';
+  const fx = (rot, nomes, campo) => nomes.length ? '<div class="pxg"><span class="hint">' + rot + '</span>' + nomes.map(n => '<button type="button" class="ac' + (nomesSep(x[campo]).indexOf(n) >= 0 ? ' on' : '') + '" data-pxn="' + esc(n) + '" data-pxc="' + campo + '" data-pxg="' + esc(rot) + '">' + esc(n) + '</button>').join('') + '</div>' : '';
   // se o turno é o de hoje, a Separação sabe quem fez cada item
   const doItem = x.cod && S.turno === turno && typeof quemItem === 'function' ? quemItem(x.loja, x.cod, x.tipo === 'Peso' ? 'p' : 'u') : [];
   const pessoas = fx('Separador:', nomesDe(r.sep), 'sep') + fx('Atacado:', nomesDe(r.atac), 'sep') + fx('Pesos:', nomesDe(r.pesos), 'sep') + fx('Conf. unidades:', lerConf(r.cUni), 'conf') + fx('Conf. peso:', lerConf(r.cPeso), 'conf') + fx('Conf. total:', lerConf(r.cTot), 'conf');
@@ -299,7 +299,7 @@ $('v-divergencias').addEventListener('change', e => {
   if (t.id === 'dvXl' && t.files.length) { const f = t.files[0]; t.value = ''; f.arrayBuffer().then(b => { const r = importarDivXlsx(b); desenhar(); divBadge(); aviso(r.n + ' divergência(s) trazida(s)' + (r.rep ? ' · ' + r.rep + ' já existiam' : '') + '.'); }).catch(er => aviso('Não consegui ler: ' + er.message, 'bad')); }
 });
 let _dvQ = null;
-$('v-divergencias').addEventListener('input', e => { if (e.target.id !== 'dvQ') return; divF.q = e.target.value; clearTimeout(_dvQ); _dvQ = setTimeout(() => { const p = e.target.selectionStart; desenhar(); const q = $('dvQ'); if (q) { q.focus(); q.setSelectionRange(p, p); } }, 250); });
+$('v-divergencias').addEventListener('input', e => { if (e.target.id !== 'dvQ') return; divF.q = e.target.value; clearTimeout(_dvQ); _dvQ = setTimeout(() => { const p = e.target.selectionStart, tinha = document.activeElement === e.target; desenhar(); const q = $('dvQ'); if (q && tinha) { q.focus(); q.setSelectionRange(p, p); } }, 250); });
 
 /* ================= e-mail da loja (.eml) → divergência pré-preenchida ================= */
 function bytesDe(s) { const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i) & 255; return b; }

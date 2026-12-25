@@ -2,23 +2,28 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 24/12/2026, 20:50 · app v0.29.13 · ciclo 1 · 202 achado(s), 22 decisão(ões), 252 teste(s) salvos
+Atualizada em 24/12/2026, 21:36 · app v0.29.14 · ciclo 1 · 233 achado(s), 22 decisão(ões), 301 teste(s) salvos
 
 ## Onde paramos
 
+- **Rodada aberta:** C1-R07 · Contagem de paletes + Inventário + Rendimento carne (começou 24/12/2026, 20:50)
 - **Última fechada:** C1-R06 · Divergências e Controle de pedidos. Teclado corrigido na v0.29.14. Restam achados críticos de dado (Ctrl+Z, letra no número, importação que substitui o turno) esperando o dono.
 - **Rodadas do Tribunal no ciclo:** 6 de 10 · próxima: R07 (Contagem de paletes + Inventário + Rendimento carne)
 
-## A validar pelo Juiz (4)
+## Corrigidos aguardando re-teste (1)
+
+| ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
+|---|---|---|---|---|---|---|
+| F-228 | crítica | Contagem de paletes | não funciona como deveria | Contagem: Tab depois de digitar deixa o cursor no mesmo campo, e o que se digita em seguida substitui o número de paletes ou o nome do caminhão | corrigido | C1-R07 |
+
+## A validar pelo Juiz (2)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
 | F-153 | média | Folhas e PDFs | não funciona como deveria | Folhas e PDFs: seta, visto ou emoji digitados na observação da loja saem como lixo na Folha de separação (→ vira !’ e 👍 vira Ø=ÜM), sem aviso | a-validar | C1-R04 |
 | F-154 | média | Folhas e PDFs | não funciona como deveria | Resumo do dia (PDF): 'Volumes a separar hoje' soma unidades, caixas do atacado e quilos num número só (40.638 un + 65 cx + 7.960 kg = 48.663) | a-validar | C1-R04 |
-| F-199 | baixa | Divergências | navegação por teclado | Divergências: com a mesma pessoa em Separador e Pesos, Enter no botão de Pesos leva o cursor para o botão de Separador | a-validar | C1-R06 |
-| F-200 | baixa | Divergências | navegação por teclado | Divergências: digitar na busca e apertar Tab logo em seguida traz o cursor de volta para a busca | a-validar | C1-R06 |
 
-## Abertos (92)
+## Abertos (111)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -33,6 +38,12 @@ Atualizada em 24/12/2026, 20:50 · app v0.29.13 · ciclo 1 · 202 achado(s), 22 
 | F-183 | crítica | Divergências | não funciona como deveria | Divergências: Ctrl+Z depois de lançar divergências apaga todas elas e ainda o trabalho anterior (peso da Pesagem) | aberto | C1-R06 |
 | F-184 | crítica | Divergências | não funciona como deveria | Divergências: letra no número (29O,5) é gravada como 0 sem aviso e vira falta do peso inteiro | aberto | C1-R06 |
 | F-192 | crítica | Controle de pedidos | não funciona como deveria | Controle de pedidos: trazer a planilha apaga, sem avisar, as linhas já guardadas do mesmo turno (146 linhas viraram 1) | aberto | C1-R06 |
+| F-201 | crítica | Contagem de paletes | não funciona como deveria | Contagem: Ctrl+Z para desfazer um número apaga a contagem inteira do dia | aberto | C1-R07 |
+| F-205 | crítica | Contagem de paletes | não funciona como deveria | Contagem: depois do Novo dia, com o app aberto, a tela continua no turno anterior e a contagem de hoje é gravada no dia de ontem | aberto | C1-R07 |
+| F-214 | crítica | Inventário | não funciona como deveria | Inventário: Ctrl+Z apaga o inventário inteiro (não só a última mudança) e ainda pode levar o peso da Pesagem | aberto | C1-R07 |
+| F-215 | crítica | Rendimento carne | não funciona como deveria | Rendimento carne: Ctrl+Z depois de apagar um corte volta o cálculo inteiro para o padrão e o peso digitado some | aberto | C1-R07 |
+| F-216 | crítica | Inventário | não funciona como deveria | Inventário: peso com ponto de milhar e sem vírgula (1.068) vira 1,068 kg, líquido fica negativo e não há aviso | aberto | C1-R07 |
+| F-219 | crítica | Rendimento carne | não funciona como deveria | Rendimento carne: peso 1.284 (ponto de milhar) vira 1,284 kg sem aviso e segue para venda, PDF e Expedição | aberto | C1-R07 |
 | F-007 | alta | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 6,5 caixas por camada e 77 camadas são gravados sem aviso, a linha some da lista na hora e o número errado passa a valer na Triagem | aberto | C1-R01 |
 | F-023 | alta | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | Ctrl+Z não tem volta e não diz o que desfez: um Ctrl+Z a mais apagou o pedido importado inteiro (157 linhas) e o Ctrl+Y não traz de volta | aberto | C1-R01 |
 | F-037 | alta | Triagem | não funciona como deveria | Triagem: mudar só as Camadas (ou só as Cx por camada) de um produto que já tem amarração não vale — o campo volta ao número antigo e os pallets seguem com a amarração velha | aberto | C1-R01 |
@@ -44,6 +55,8 @@ Atualizada em 24/12/2026, 20:50 · app v0.29.13 · ciclo 1 · 202 achado(s), 22 
 | F-170 | alta | Expedição | não funciona como deveria | Equipe e lojas: tirar um nome da equipe apaga os itens e conferências dele dos meses já lançados (ranking, Por colaborador, comunicado) | aberto | C1-R05 |
 | F-193 | alta | Controle de pedidos | não funciona como deveria | Controle de pedidos: número escrito como texto na planilha (1.068,5) entra como 0 kg no histórico, sem aviso | aberto | C1-R06 |
 | F-195 | alta | Controle de pedidos | não funciona como deveria | Controle de pedidos: Atendimento e Ranking contam o que ainda falta pesar como não enviado (CONTRA FILE 5,9% atendido, lojas 0% em kg, com 0 rupturas) | aberto | C1-R06 |
+| F-206 | alta | Contagem de paletes | não funciona como deveria | Contagem: letra digitada por engano em Paletes apaga o número que estava lá, sem aviso | aberto | C1-R07 |
+| F-220 | alta | Rendimento carne | não funciona como deveria | Rendimento carne: letra no Preço de venda apaga o preço sem aviso e a margem final muda de 13,3% para -10,4% | aberto | C1-R07 |
 | F-002 | média | Pesagem | não funciona como deveria | Pesagem: número inválido em Qtd cxs é descartado em silêncio (sem aviso) e o app volta ao valor da Triagem | aberto | - |
 | F-008 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: número com letra ('1o', '12 cx') é descartado sem aviso — e, se o campo já tinha número, o número gravado no Banco de tara é apagado | aberto | C1-R01 |
 | F-009 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: a coluna 'Cx por pallet' nunca mostra número — a linha sai da lista no instante em que Cx/camada e Camadas ficam preenchidas, e quem digitou não vê o resultado | aberto | C1-R01 |
@@ -96,6 +109,16 @@ Atualizada em 24/12/2026, 20:50 · app v0.29.13 · ciclo 1 · 202 achado(s), 22 
 | F-189 | média | Divergências | não funciona como deveria | Divergências: F5 ou Esc no meio do preenchimento jogam fora tudo que foi digitado, sem perguntar | aberto | C1-R06 |
 | F-191 | média | Controle de pedidos | não funciona como deveria | Controle de pedidos: a busca come o espaço enquanto se digita ('contra file' vira 'contrafile') e a tabela fica vazia | aberto | C1-R06 |
 | F-194 | média | Controle de pedidos | não funciona como deveria | Controle de pedidos: depois de 'Enviar o dia de hoje' a tabela continua mostrando o turno anterior | aberto | C1-R06 |
+| F-207 | média | Contagem de paletes | não funciona como deveria | Contagem: nome digitado errado em 'Contou' é gravado como pessoa nova e nome pela metade escolhe um colega sem avisar | aberto | C1-R07 |
+| F-209 | média | Contagem de paletes | não funciona como deveria | Contagem: loja que não existe (71) e loja repetida em dois caminhões são aceitas sem aviso e os paletes aparecem contados duas vezes | aberto | C1-R07 |
+| F-210 | média | Contagem de paletes | não funciona como deveria | Contagem: Paletes aceita 120 e '1e3' (vira 1000) sem perguntar | aberto | C1-R07 |
+| F-211 | média | Contagem de paletes | não funciona como deveria | Contagem: nome em 'Conferido por' do crachá some ao lançar um palete, e o crachá sai sem nome | aberto | C1-R07 |
+| F-217 | média | Inventário | não funciona como deveria | Inventário: letra no Peso bruto (1o68,5) apaga o peso sem aviso e o texto errado continua no campo | aberto | C1-R07 |
+| F-218 | média | Inventário | não funciona como deveria | Inventário: peso líquido negativo ou quantidade de caixas absurda (400000) entra nos totais sem nenhum aviso | aberto | C1-R07 |
+| F-221 | média | Rendimento carne | não funciona como deveria | Rendimento carne: aceita % de rendimento negativo (-5) e de 133,6 num corte sem recusar | aberto | C1-R07 |
+| F-224 | média | Rendimento carne | não funciona como deveria | Rendimento carne: corte com Loja mas sem Quem separou fica fora do lançamento na Expedição sem aviso (o kg da loja some) | aberto | C1-R07 |
+| F-225 | média | Rendimento carne | não funciona como deveria | Rendimento carne: aceita loja que não existe (99) e lança o kg dela na Expedição | aberto | C1-R07 |
+| F-226 | média | Rendimento carne | não funciona como deveria | Rendimento carne: mudar o peso depois de lançar deixa a Expedição com o kg antigo, e a tela continua dizendo "Na Expedição" sem avisar que está diferente | aberto | C1-R07 |
 | F-005 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Esc não desfaz o que foi digitado no campo (Pesagem) | aberto | - |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | aberto | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | aberto | C1-R01 |
@@ -114,8 +137,9 @@ Atualizada em 24/12/2026, 20:50 · app v0.29.13 · ciclo 1 · 202 achado(s), 22 
 | F-173 | baixa | Expedição | não funciona como deveria | Abrir mês: a 'Planilha do mês' de um mês sem lançamento sai só com a aba CONFIG, mas a tela promete uma aba por dia | aberto | C1-R05 |
 | F-174 | baixa | Expedição | ideia de teste | Testar: trazer de volta pelo app a planilha que o próprio app gerou | aberto | C1-R05 |
 | F-190 | baixa | Divergências | não funciona como deveria | Divergências, aba Painel: a dica das barras nunca mostra quantas foram aceitas (procura o status antigo) | aberto | C1-R06 |
+| F-227 | baixa | Rendimento carne | layout / visual | Rendimento carne: no monitor 1536x864 a coluna Quem separou fica cortada e o botão × fica fora da tela | aberto | C1-R07 |
 
-## Verificados (corrigidos e re-testados) (94)
+## Verificados (corrigidos e re-testados) (105)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -133,6 +157,8 @@ Atualizada em 24/12/2026, 20:50 · app v0.29.13 · ciclo 1 · 202 achado(s), 22 
 | F-175 | crítica | Modo TV | não funciona como deveria | Modo TV: Ctrl+Z com a TV aberta desfaz o trabalho do turno (o peso digitado sumiu) sem que se veja nada | verificado | C1-R05 |
 | F-196 | crítica | Divergências | não funciona como deveria | Divergências: ao editar, depois do Usar o número digitado no Recebido gruda no antigo (290 + 285 vira 285290) e salva sem aviso | verificado | C1-R06 |
 | F-197 | crítica | Expedição | não funciona como deveria | Expedição: Tab depois do KG da última loja volta o cursor para a loja anterior, e o que se digita a seguir apaga o KG dela | verificado | C1-R06 |
+| F-202 | crítica | Contagem de paletes | navegação por teclado | Contagem: no quadro Frigorífico/transferência/peso o foco pula para os caminhões e o número de pallets é digitado nas 'Lojas' da viagem | verificado | C1-R07 |
+| F-203 | crítica | Contagem de paletes | navegação por teclado | Contagem: depois de usar 'Quem contou (todas)' o foco pula para a tabela, o resto do que se digita vai para Paletes e apaga a quantidade da loja | verificado | C1-R07 |
 | F-003 | alta | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Falta 'Pular para o conteúdo': na Pesagem o primeiro campo só chega no 35º Tab (antes passam 23 itens do menu e 6 botões da barra de cima) | verificado | - |
 | F-015 | alta | Triagem | navegação por teclado | Triagem: o botão 'Importar PDFs (Bluesoft ou atacado)' não recebe foco — com o banco vazio não dá para começar o turno só com teclado | verificado | C1-R01 |
 | F-016 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Botões que o app esconde continuam na tela: 'Usar pedido de exemplo' (tirado na v0.25.0) segue na Triagem logo depois do Responsável, e 'Atalho do app' não some no app instalado | verificado | C1-R01 |
@@ -164,6 +190,10 @@ Atualizada em 24/12/2026, 20:50 · app v0.29.13 · ciclo 1 · 202 achado(s), 22 
 | F-176 | alta | Modo TV | não funciona como deveria | Modo TV: o Voltar do navegador troca a tela por baixo, a TV continua na frente e Delete apaga a célula escondida da Expedição | verificado | C1-R05 |
 | F-177 | alta | Expedição | não funciona como deveria | Expedição: Esc no campo 'Fica registrado como' grava o texto pela metade em vez de desistir (três separadores viraram 'KEL') | verificado | C1-R05 |
 | F-185 | alta | Divergências | navegação por teclado | Divergências: não dá para abrir uma divergência da lista pelo teclado (ver, aceitar, justificar e excluir só com mouse) | verificado | C1-R06 |
+| F-204 | alta | Contagem de paletes | navegação por teclado | Contagem: escolher 'Quem contou (todas)' com as setas marca o 1º nome da lista (THIAGO) em todas as lojas, não o escolhido | verificado | C1-R07 |
+| F-208 | alta | Contagem de paletes | navegação por teclado | Contagem: ao digitar o mês (ou dia) com 2 algarismos no 'Dia do turno', a data muda no 1º e o foco sai do campo | verificado | C1-R07 |
+| F-222 | alta | Rendimento carne | navegação por teclado | Rendimento carne: uma seta no campo Peça descarta o cálculo digitado (peso, loja, quem separou) sem perguntar | verificado | C1-R07 |
+| F-223 | alta | Rendimento carne | navegação por teclado | Rendimento carne: Enter duas vezes no × apaga dois cortes (sem confirmação e o cursor cai no × do corte seguinte) | verificado | C1-R07 |
 | F-004 | média | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Depois de abrir uma tela pela busca rápida (Ctrl+K → Enter) o foco volta para o começo da página; o Tab seguinte cai no menu e um Enter ali abre outra tela | verificado | - |
 | F-006 | média | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Painel do dia, Empilhador (Unitário) e Expedição: depois de editar um campo e apertar Tab, o cursor se perde e o próximo Tab começa do menu | verificado | - |
 | F-011 | média | Painel do dia | navegação por teclado | Painel do dia: Enter no título 'Amarração por fornecedor' (fechar ou abrir) ou em 'Mostrar todas as 45 pendentes' tira o cursor do lugar — o próximo Tab começa no topo do Painel | verificado | C1-R01 |
@@ -201,6 +231,8 @@ Atualizada em 24/12/2026, 20:50 · app v0.29.13 · ciclo 1 · 202 achado(s), 22 
 | F-182 | média | Expedição | navegação por teclado | Expedição: depois de usar um botão pelo teclado, as setas andam na grade mas Enter repete o botão e Delete não apaga | verificado | C1-R05 |
 | F-186 | média | Divergências | navegação por teclado | Divergências: Tab no fim da tela fica preso entre o filtro de mês e a busca e não volta ao menu nem aos botões de cima | verificado | C1-R06 |
 | F-187 | média | Divergências | navegação por teclado | Divergências: Enter em 'Usar' no Puxar do turno joga o cursor para fora da janela (volta ao começo dela) | verificado | C1-R06 |
+| F-229 | média | Contagem de paletes | não funciona como deveria | Contagem: depois de escolher a data ou 'Quem contou (todas)' pelo teclado, o 1º clique de mouse num botão (ex.: Folha PDF) não faz nada | verificado | C1-R07 |
+| F-230 | média | Contagem de paletes | navegação por teclado | Contagem: Esc em 'Quem contou (todas)' não desiste, e ao sair do campo o nome é marcado em todas as lojas sem nome | verificado | C1-R07 |
 | F-069 | baixa | Pedidos de atacado | layout / visual | Pedidos de atacado: o campo Cód. interno é estreito e corta o código de 13 dígitos ('78900000000…') — para conferir o código é preciso entrar no campo e andar com as setas | verificado | C1-R02 |
 | F-080 | baixa | Separação das lojas | acréscimo para ficar mais eficiente | Separação: F5 volta o filtro 'Loja' para 'Todas' — quem estava numa loja recomeça do topo da lista e precisa escolher a loja de novo | verificado | C1-R02 |
 | F-081 | baixa | Painel do dia | navegação por teclado | Painel do dia: depois do Enter em 'Mostrar todas as 45 pendentes' o cursor fica no botão (agora 'Mostrar só 8'), mas o botão desce para o fim da lista e a tela não rola: quem usa o teclado não vê onde está o cursor | verificado | C1-R02 |
@@ -213,6 +245,9 @@ Atualizada em 24/12/2026, 20:50 · app v0.29.13 · ciclo 1 · 202 achado(s), 22 
 | F-180 | baixa | Modo TV | não funciona como deveria | Modo TV: aviso em janela que surge com a TV aberta fica escondido, e ao sair o cursor vai para o botão de trás, não para a janela | verificado | C1-R05 |
 | F-181 | baixa | Expedição | não funciona como deveria | Expedição: apagar Pesos com Delete tira também o Conf. peso e o aviso só fala de Pesos | verificado | C1-R05 |
 | F-198 | baixa | Divergências | ideia de teste | T-217 passou mas não prova o Enter duplo em Salvar e lançar outro | verificado | C1-R06 |
+| F-199 | baixa | Divergências | navegação por teclado | Divergências: com a mesma pessoa em Separador e Pesos, Enter no botão de Pesos leva o cursor para o botão de Separador | verificado | C1-R06 |
+| F-200 | baixa | Divergências | navegação por teclado | Divergências: digitar na busca e apertar Tab logo em seguida traz o cursor de volta para a busca | verificado | C1-R06 |
+| F-231 | baixa | Rendimento carne | navegação por teclado | Rendimento carne: sem digitar nada, uma seta na lista Peça já abre 'O cálculo não foi salvo e será descartado' | verificado | C1-R07 |
 
 ## Decididos (o usuário escolheu manter) (4)
 
@@ -223,7 +258,7 @@ Atualizada em 24/12/2026, 20:50 · app v0.29.13 · ciclo 1 · 202 achado(s), 22 
 | F-059 | média | Empilhador | não funciona como deveria | Empilhador, ressuprimento: pallets digitados com letra ('5p') apagam os 5 pallets já gravados sem aviso — a linha fica sem número e os pallets voltam para quem começou | decidido | C1-R02 |
 | F-063 | média | Pedidos de atacado | não funciona como deveria | Pedidos de atacado: 'Adicionar loja' aceita meia caixa (2,5) sem aviso — a tela fica com '2.5' (com ponto) e 'Vai separar: 25,5 cx', e a Separação manda 3 caixas | decidido | C1-R02 |
 
-## Rejeitados pelo Juiz (6)
+## Rejeitados pelo Juiz (8)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -233,6 +268,8 @@ Atualizada em 24/12/2026, 20:50 · app v0.29.13 · ciclo 1 · 202 achado(s), 22 
 | F-085 | média | Separação das lojas | ideia de teste | Testar 'Pendentes da semana' só com teclado: Enter duas vezes em 'Separado' pode dar baixa também no produto da linha de baixo — nenhum teste da rodada passou por esses botões | rejeitado | C1-R02 |
 | F-112 | média | Memória de cálculo | ideia de teste | Testar: peso corrigido depois de gerar a memória — Resumo para nota, Controle de pedidos e Divergências ficam com o número novo ou o velho? | rejeitado | C1-R03 |
 | F-113 | média | Memória de cálculo | ideia de teste | Testar: memória de uma loja com muitos lotes continua legível no PDF de 1 página e nenhum lote se perde | rejeitado | C1-R03 |
+| F-212 | baixa | Contagem de paletes | navegação por teclado | Contagem: Esc não desfaz o número que está sendo trocado | rejeitado | C1-R07 |
+| F-213 | baixa | Contagem de paletes | não funciona como deveria | Contagem: F5 com número digitado e ainda sem Enter perde esse número | rejeitado | C1-R07 |
 
 ## Segurança (2)
 
@@ -522,10 +559,59 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-246 | Divergências | Divergências: editar, Usar e digitar o Recebido troca o valor | passou | válido | C1-R06 | .tribunal/cenarios/C1-R06/diabo-usar-em-edicao.json |
 | T-247 | Expedição | Expedição: Tab depois do KG da última loja não volta à anterior | passou | válido | C1-R06 | .tribunal/cenarios/C1-R06/diabo-expedicao-tab-ultimo.json |
 | T-248 | Divergências | Divergências: Enter duplo em Salvar e lançar outro não grava duas | passou | válido | C1-R06 | .tribunal/cenarios/C1-R06/diabo-salvar-e-outro-duplo.json |
-| T-249 | Divergências | Tab no último campo: divergencias | invalido | refazer | C1-R06 | .tribunal/cenarios/C1-R06/diabo-tab-divergencias.json |
+| T-249 | Divergências | diabo tab ultimo divergencias | invalido | refazer | C1-R07 | .tribunal/cenarios/C1-R06/diabo-tab-divergencias.json |
 | T-250 | Expedição | Tab no último campo: expedicao | invalido | refazer | C1-R06 | .tribunal/cenarios/C1-R06/diabo-tab-expedicao.json |
 | T-251 | Relatórios | Tab no último campo: relatorios | invalido | refazer | C1-R06 | .tribunal/cenarios/C1-R06/diabo-tab-relatorios.json |
 | T-252 | Separação das lojas | Tab no último campo: separacao | invalido | refazer | C1-R06 | .tribunal/cenarios/C1-R06/diabo-tab-separacao.json |
+| T-253 | Contagem de paletes | Contagem: letra digitada por engano sobre um número já lançado | falhou | válido | C1-R07 | .tribunal/cenarios/C1-R07/contagem-apaga-letra.json |
+| T-254 | Contagem de paletes | Contagem: contagem de 8 lojas e 2 caminhões só com teclado | passou | válido com ressalva | C1-R07 | .tribunal/cenarios/C1-R07/contagem-caminho.json |
+| T-255 | Contagem de paletes | Contagem: 'Conferido por' do crachá continua depois de lançar paletes | falhou | válido | C1-R07 | .tribunal/cenarios/C1-R07/contagem-conferido-por.json |
+| T-256 | Contagem de paletes | Contagem: Ctrl+Z desfaz a última quantidade | falhou | válido com ressalva | C1-R07 | .tribunal/cenarios/C1-R07/contagem-ctrlz.json |
+| T-257 | Contagem de paletes | Contagem: depois do Novo dia a tela mostra o turno novo | falhou | válido com ressalva | C1-R07 | .tribunal/cenarios/C1-R07/contagem-dia-novo.json |
+| T-258 | Contagem de paletes | Contagem: digitar o Dia do turno algarismo por algarismo | passou | válido com ressalva | C1-R07 | .tribunal/cenarios/C1-R07/contagem-dia.json |
+| T-259 | Contagem de paletes | Contagem: letra, vírgula, negativo e absurdo em Paletes | falhou | válido | C1-R07 | .tribunal/cenarios/C1-R07/contagem-erros-paletes.json |
+| T-260 | Contagem de paletes | Contagem: Esc desfaz o que está sendo digitado | falhou | válido | C1-R07 | .tribunal/cenarios/C1-R07/contagem-esc.json |
+| T-261 | Contagem de paletes | Contagem: F5 com o segundo número digitado e sem Enter | falhou | válido com ressalva | C1-R07 | .tribunal/cenarios/C1-R07/contagem-f5.json |
+| T-262 | Contagem de paletes | Contagem: + Colaborador pelo teclado deve levar ao campo novo | passou | válido | C1-R07 | .tribunal/cenarios/C1-R07/contagem-frig-botao.json |
+| T-263 | Contagem de paletes | Contagem: Frigorífico, digitar nome, Tab, 4 pallets | passou | válido com ressalva | C1-R07 | .tribunal/cenarios/C1-R07/contagem-frig-tab.json |
+| T-264 | Contagem de paletes | Contagem: nome digitado errado ou ambíguo em Contou | falhou | válido com ressalva | C1-R07 | .tribunal/cenarios/C1-R07/contagem-nomes.json |
+| T-265 | Contagem de paletes | Contagem: três PDFs pelo teclado | invalido | refazer | C1-R07 | .tribunal/cenarios/C1-R07/contagem-pdfs.json |
+| T-266 | Contagem de paletes | Contagem: Quem contou (todas) escolhido digitando o nome | passou | válido | C1-R07 | .tribunal/cenarios/C1-R07/contagem-todos-digitando.json |
+| T-267 | Contagem de paletes | Contagem: Quem contou (todas) escolhido com as setas | passou | válido | C1-R07 | .tribunal/cenarios/C1-R07/contagem-todos-setas.json |
+| T-268 | Contagem de paletes | Contagem: Tab a partir do cabeçalho depois de usar Quem contou (todas) | passou | válido com ressalva | C1-R07 | .tribunal/cenarios/C1-R07/contagem-todos-tab.json |
+| T-269 | Contagem de paletes | Contagem: + Caminhão pelo teclado leva ao caminhão novo | falhou | válido | C1-R07 | .tribunal/cenarios/C1-R07/contagem-viagem-botao.json |
+| T-270 | Contagem de paletes | Contagem: loja que não existe e loja repetida em dois caminhões | falhou | válido com ressalva | C1-R07 | .tribunal/cenarios/C1-R07/contagem-viagem-erros.json |
+| T-271 | Inventário | Inventário: Ctrl+Z depois de trabalho na Pesagem | falhou | válido | C1-R07 | .tribunal/cenarios/C1-R07/inventario-ctrlz.json |
+| T-272 | Inventário | Inventário: erros de digitação | falhou | válido | C1-R07 | .tribunal/cenarios/C1-R07/inventario-erros.json |
+| T-273 | Inventário | Inventário: repetir, excluir e desfazer | falhou | válido | C1-R07 | .tribunal/cenarios/C1-R07/inventario-excluir.json |
+| T-274 | Inventário | Inventário: PDF, planilha, folha em branco, guardar e reabrir | passou | válido com ressalva | C1-R07 | .tribunal/cenarios/C1-R07/inventario-exportar.json |
+| T-275 | Inventário | Inventário: F5 logo depois de digitar | falhou | válido com ressalva | C1-R07 | .tribunal/cenarios/C1-R07/inventario-f5-imediato.json |
+| T-276 | Inventário | Inventário: trazer da planilha pelo teclado e F5 no meio da digitação | passou | válido | C1-R07 | .tribunal/cenarios/C1-R07/inventario-importar-f5.json |
+| T-277 | Inventário | Inventário: lançar 3 pallets pelo teclado e conferir as contas | passou | válido | C1-R07 | .tribunal/cenarios/C1-R07/inventario-lancar.json |
+| T-278 | Inventário | Inventário: setas, Enter e Esc nas células | passou | válido | C1-R07 | .tribunal/cenarios/C1-R07/inventario-setas.json |
+| T-279 | Rendimento carne | Rendimento: calcular um traseiro, salvar, PDF, F5 | passou | válido com ressalva | C1-R07 | .tribunal/cenarios/C1-R07/rendimento-calculo.json |
+| T-280 | Rendimento carne | Rendimento: Ctrl+Z depois de apagar um corte e de digitar | falhou | válido | C1-R07 | .tribunal/cenarios/C1-R07/rendimento-ctrlz.json |
+| T-281 | Rendimento carne | Rendimento: Enter duas vezes no × do corte | passou | válido | C1-R07 | .tribunal/cenarios/C1-R07/rendimento-enter-duplo.json |
+| T-282 | Rendimento carne | Rendimento: erros de digitação nos campos | falhou | válido com ressalva | C1-R07 | .tribunal/cenarios/C1-R07/rendimento-erros.json |
+| T-283 | Rendimento carne | Rendimento: corte sem Quem separou e loja que não existe | falhou | válido | C1-R07 | .tribunal/cenarios/C1-R07/rendimento-lancar-parcial.json |
+| T-284 | Rendimento carne | Rendimento: lançar na Expedição, atualizar, tirar, excluir corte e desfazer | passou | válido com ressalva | C1-R07 | .tribunal/cenarios/C1-R07/rendimento-lancar.json |
+| T-285 | Rendimento carne | Rendimento: ponto de milhar no peso | falhou | válido | C1-R07 | .tribunal/cenarios/C1-R07/rendimento-milhar.json |
+| T-286 | Rendimento carne | Rendimento: letra no preço de venda apaga o preço | falhou | válido | C1-R07 | .tribunal/cenarios/C1-R07/rendimento-preco-letra.json |
+| T-287 | Rendimento carne | Rendimento: trocar de peça com cálculo digitado | passou | válido com ressalva | C1-R07 | .tribunal/cenarios/C1-R07/rendimento-trocar.json |
+| T-288 | Contagem de paletes | Diabo: viagem-tab | passou | válido com ressalva | C1-R07 | .tribunal/cenarios/C1-R07/diabo-viagem-tab.json |
+| T-289 | Contagem de paletes | Diabo: grade-tab | passou | válido com ressalva | C1-R07 | .tribunal/cenarios/C1-R07/diabo-grade-tab.json |
+| T-290 | Contagem de paletes | Diabo: frig-tab | passou | válido com ressalva | C1-R07 | .tribunal/cenarios/C1-R07/diabo-frig-tab.json |
+| T-291 | Contagem de paletes | Diabo: todos-esc | passou | válido | C1-R07 | .tribunal/cenarios/C1-R07/diabo-todos-esc.json |
+| T-292 | Contagem de paletes | Diabo: todos-mouse-celula | passou | válido | C1-R07 | .tribunal/cenarios/C1-R07/diabo-todos-mouse-celula.json |
+| T-293 | Contagem de paletes | Diabo: todos-mouse-botao | passou | válido com ressalva | C1-R07 | .tribunal/cenarios/C1-R07/diabo-todos-mouse-botao.json |
+| T-294 | Contagem de paletes | Diabo: todos-tab-sai | passou | válido com ressalva | C1-R07 | .tribunal/cenarios/C1-R07/diabo-todos-tab-sai.json |
+| T-295 | Contagem de paletes | Diabo: todos-ctrlk | passou | válido com ressalva | C1-R07 | .tribunal/cenarios/C1-R07/diabo-todos-ctrlk.json |
+| T-296 | Rendimento carne | Diabo: rend-intacto | passou | válido com ressalva | C1-R07 | .tribunal/cenarios/C1-R07/diabo-rend-intacto.json |
+| T-297 | Rendimento carne | Diabo: rend-sem-peso | passou | válido | C1-R07 | .tribunal/cenarios/C1-R07/diabo-rend-sem-peso.json |
+| T-298 | Rendimento carne | Diabo: rend-trocar-enter | passou | válido | C1-R07 | .tribunal/cenarios/C1-R07/diabo-rend-trocar-enter.json |
+| T-299 | Rendimento carne | Diabo: rend-enter-x | invalido | refazer | C1-R07 | .tribunal/cenarios/C1-R07/diabo-rend-enter-x.json |
+| T-300 | Contagem de paletes | Diabo: data-tab-sai | invalido | refazer | C1-R07 | .tribunal/cenarios/C1-R07/diabo-data-tab-sai.json |
+| T-301 | Divergências | diabo-nome-repetido | passou | válido | C1-R07 | .tribunal/cenarios/C1-R06/diabo-nome-repetido.json |
 
 ## Teclado por tela (nota 0 a 5)
 
@@ -557,6 +643,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | C1-R04 | tribunal | Pallets 3D + Folhas e PDFs | 17 (0 / 0) | F-130, F-132, F-136, F-140, F-141, F-142, F-153, F-154, F-131, F-133, F-134, F-135, F-137, F-138, F-139, F-143, F-144, F-145, F-146, F-147, F-148, F-149, F-150, F-151, F-152 | 24/12/2026, 18:51 | [C1-R04](rodadas/C1-R04.md) |
 | C1-R05 | tribunal | Expedição (grade) + Painel da expedição + Modo TV | - | F-155, F-156, F-157, F-158, F-159, F-160, F-161, F-162, F-163, F-164, F-165, F-166, F-167, F-168, F-169, F-170, F-171, F-172, F-173, F-174, F-175, F-176, F-177, F-178, F-179, F-180, F-181, S-002, F-182 | 24/12/2026, 19:49 | [C1-R05](rodadas/C1-R05.md) |
 | C1-R06 | tribunal | Divergências + Controle de pedidos | - | F-183, F-184, F-185, F-186, F-187, F-188, F-189, F-190, F-191, F-192, F-193, F-194, F-195, F-196, F-197, F-198, F-199, F-200 | 24/12/2026, 20:50 | [C1-R06](rodadas/C1-R06.md) |
+| C1-R07 | tribunal | Contagem de paletes + Inventário + Rendimento carne | - |  | aberta | - |
 
 ## Plano do ciclo 1
 
@@ -566,7 +653,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 - ✅ R04: Pallets 3D + Folhas e PDFs
 - ✅ R05: Expedição (grade) + Painel da expedição + Modo TV
 - ✅ R06: Divergências + Controle de pedidos
-- ⬜ R07: Contagem de paletes + Inventário + Rendimento carne
+- ⏳ R07: Contagem de paletes + Inventário + Rendimento carne
 - ⬜ R08: Cadastros + Médias + Sistema de pontuação + Colaboradores + Relatórios
 - ⬜ R09: Segurança e login + Histórico de dias + Backup + Novo dia
 - ⬜ R10: Turno inteiro de ponta a ponta só com teclado + re-teste do que foi corrigido ou contestado

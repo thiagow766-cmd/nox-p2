@@ -1,0 +1,80 @@
+{
+ "nome": "Diabo: grade-tab",
+ "objetivo": "Tab e Shift+Tab na grade depois de digitar",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 90
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+(document.activeElement.id||'')+' '+Object.entries(document.activeElement.dataset||{}).join(';')+' '+(document.activeElement.textContent||'').slice(0,20)"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "coluna": "Contou",
+     "linha": 1
+    }
+   }
+  },
+  {
+   "digitar": "kel"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+(document.activeElement.id||'')+' '+Object.entries(document.activeElement.dataset||{}).join(';')+' '+(document.activeElement.textContent||'').slice(0,20)"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "coluna": "Conferiu",
+     "linha": 1
+    }
+   }
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+(document.activeElement.id||'')+' '+Object.entries(document.activeElement.dataset||{}).join(';')+' '+(document.activeElement.textContent||'').slice(0,20)"
+  },
+  {
+   "digitar": "9"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+(document.activeElement.id||'')+' '+Object.entries(document.activeElement.dataset||{}).join(';')+' '+(document.activeElement.textContent||'').slice(0,20)"
+  },
+  {
+   "mostrar": "JSON.stringify((M.contagem||{})['2026-12-23'])"
+  }
+ ]
+}

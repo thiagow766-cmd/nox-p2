@@ -1,0 +1,54 @@
+{
+ "nome": "Rendimento: ponto de milhar no peso",
+ "objetivo": "1.284 digitado como mil duzentos e oitenta e quatro não pode virar 1,284 kg calado",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "rendimento"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#rendimento'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Peso total"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "1.284"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "(()=>{const A=M.rend.atual,C=rendCalc(A);return JSON.stringify([A.tipo,A.peso,A.custo,A.quebra,A.loja,A.quem,Math.round(C.custo*100)/100,Math.round(C.venda*100)/100,C.margem&&Math.round(C.margem*100)/100])})()"
+  },
+  {
+   "foto": "milhar"
+  },
+  {
+   "conferir": {
+    "js": "M.rend.atual.peso===1284 || !document.getElementById('toast').hidden"
+   }
+  }
+ ]
+}

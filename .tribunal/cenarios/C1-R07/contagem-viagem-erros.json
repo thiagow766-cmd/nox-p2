@@ -1,0 +1,65 @@
+{
+ "nome": "Contagem: loja que não existe e loja repetida em dois caminhões",
+ "objetivo": "O app deve avisar loja 71 (não existe) e loja 1 em dois caminhões.",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-ctl=\"0.0\"]"
+    }
+   },
+   "max": 140
+  },
+  {
+   "digitar": "1 71"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "JSON.stringify(M.contagem['2026-12-23'].viagens[0].slice(0,2))+' | '+$('v-contagem').innerText.match(/[^\\n]*palete\\(s\\)[^\\n]*/g)"
+  },
+  {
+   "foto": "viagem-repetida"
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#v-contagem",
+     "contem": "71"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "/repetid|duas vezes|n[aã]o existe|sem paletes/i.test($('v-contagem').innerText)"
+   }
+  }
+ ]
+}

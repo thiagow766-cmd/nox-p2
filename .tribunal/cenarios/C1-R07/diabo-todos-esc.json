@@ -1,0 +1,60 @@
+{
+ "nome": "Diabo: todos-esc",
+ "objetivo": "Esc em Quem contou (todas) desiste da escolha",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 90
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ctTodos"
+    }
+   },
+   "max": 90
+  },
+  {
+   "digitar": "kelvin"
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify((M.contagem||{})['2026-12-23'])"
+  },
+  {
+   "conferir": {
+    "js": "!M.contagem['2026-12-23'].lojas['1'].quem"
+   }
+  }
+ ]
+}

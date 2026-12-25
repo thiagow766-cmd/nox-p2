@@ -1,0 +1,149 @@
+{
+ "nome": "Rendimento: calcular um traseiro, salvar, PDF, F5",
+ "objetivo": "Do Painel: peso 128,4, loja 31, quem separou, conferir conta à mão, salvar, PDF, F5",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "rendimento"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#rendimento'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Peso total"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "128,4"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "conferir": {
+    "js": "M.rend.atual.peso===128.4"
+   }
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,100)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "nº"
+    }
+   },
+   "max": 10
+  },
+  {
+   "digitar": "31"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,100)"
+  },
+  {
+   "digitar": "adr"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "JSON.stringify(expM().equipe)"
+  },
+  {
+   "mostrar": "(()=>{const A=M.rend.atual,C=rendCalc(A);return JSON.stringify([A.tipo,A.peso,A.custo,A.quebra,A.loja,A.quem,Math.round(C.custo*100)/100,Math.round(C.venda*100)/100,C.margem&&Math.round(C.margem*100)/100])})()"
+  },
+  {
+   "conferir": {
+    "js": "M.rend.atual.loja==='31'"
+   }
+  },
+  {
+   "mostrar": "(()=>{const A=M.rend.atual;let c=0,v=0;A.cortes.forEach(x=>{const kg=128.4*x.pct/100,k=kg*4.85/0.76*x.coef;c+=k;if(x.preco>0)v+=kg*x.preco});return 'refeito: custo '+c.toFixed(2)+' venda '+v.toFixed(2)+' margem '+((1-c/v)*100).toFixed(2)})()"
+  },
+  {
+   "foto": "calc"
+  },
+  {
+   "mostrar": "document.querySelector('#v-rendimento .kpis')&&document.querySelector('#v-rendimento .kpis').innerText"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "nome": "Salvar cálculo"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "salvo"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "M.rend.hist.length===1"
+   }
+  },
+  {
+   "mostrar": "document.activeElement.textContent"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "nome": "PDF do cálculo"
+    }
+   },
+   "max": 5
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "document.getElementById('toast').textContent"
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "conferir": {
+    "js": "M.rend.atual.peso===128.4 && M.rend.atual.loja==='31' && M.rend.hist.length===1"
+   }
+  }
+ ]
+}

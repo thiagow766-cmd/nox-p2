@@ -1,0 +1,62 @@
+{
+ "nome": "Diabo: todos-tab-sai",
+ "objetivo": "Tab para fora de Quem contou (todas) sem Enter: aplica e o cursor segue para o próximo",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 90
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ctTodos"
+    }
+   },
+   "max": 90
+  },
+  {
+   "digitar": "kelvin"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+(document.activeElement.id||'')+' '+Object.entries(document.activeElement.dataset||{}).join(';')+' '+(document.activeElement.textContent||'').slice(0,20)"
+  },
+  {
+   "mostrar": "JSON.stringify((M.contagem||{})['2026-12-23'])"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "nome": "Folha da contagem"
+    }
+   }
+  }
+ ]
+}

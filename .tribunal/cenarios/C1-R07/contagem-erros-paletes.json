@@ -1,0 +1,96 @@
+{
+ "nome": "Contagem: letra, vírgula, negativo e absurdo em Paletes",
+ "objetivo": "Valores inválidos não são gravados; '1e3' não pode virar 1000 paletes. Parte de #contagem.",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "conferir": {
+    "js": "M.contagem['2026-12-23'].lojas['1'].pal===12"
+   }
+  },
+  {
+   "digitar": "1o"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "inteiro"
+    }
+   }
+  },
+  {
+   "mostrar": "document.activeElement.dataset.r+' | '+JSON.stringify(M.contagem['2026-12-23'].lojas)"
+  },
+  {
+   "digitar": "2,5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "document.activeElement.dataset.r+' | '+JSON.stringify(M.contagem['2026-12-23'].lojas)"
+  },
+  {
+   "digitar": "-3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "1.068"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "conferir": {
+    "js": "Object.keys(M.contagem['2026-12-23'].lojas).join()==='1'"
+   }
+  },
+  {
+   "anotar": "valor absurdo: 120 paletes numa loja (queria 12)"
+  },
+  {
+   "digitar": "120"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "JSON.stringify(M.contagem['2026-12-23'].lojas)"
+  },
+  {
+   "digitar": "1e3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "JSON.stringify(M.contagem['2026-12-23'].lojas)"
+  },
+  {
+   "conferir": {
+    "js": "!Object.values(M.contagem['2026-12-23'].lojas).some(o=>o.pal>=1000)"
+   }
+  }
+ ]
+}

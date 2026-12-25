@@ -1,0 +1,72 @@
+{
+ "nome": "Contagem: Frigorífico, digitar nome, Tab, 4 pallets",
+ "objetivo": "Só teclado: + Colaborador, Tab até o nome, KEL, Tab, 4, Tab. O 4 tem que ir para Rebateu frigorífico de KELVIN, não para a viagem. Ajuste (25/12): + Colaborador já leva o cursor ao nome (F-202).",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ctAddF"
+    }
+   },
+   "max": 140
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "[data-cff=\"0.nome\"]"
+    }
+   }
+  },
+  {
+   "digitar": "kel"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,140)"
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "mostrar": "JSON.stringify(M.contagem['2026-12-23'].fech)+' viagem2cam5='+JSON.stringify(M.contagem['2026-12-23'].viagens[1][4])"
+  },
+  {
+   "conferir": {
+    "js": "M.contagem['2026-12-23'].fech[0].reb===4"
+   }
+  },
+  {
+   "conferir": {
+    "js": "M.contagem['2026-12-23'].viagens[1][4].lojas===''"
+   }
+  }
+ ]
+}

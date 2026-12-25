@@ -106,7 +106,8 @@ function focarPrimeiro(chaves, marcar, onde) {
   const pre = onde === undefined ? 'main ' : onde;
   for (const k of chaves) { const L = document.querySelectorAll(pre + (typeof k === 'string' ? k : k.c)); if (L.length !== 1) continue;
     let n = L[0]; if (n.disabled || !n.getClientRects().length) continue;
-    if (k.fora) { const it = n.closest(ITEM); if (it) n = focaveis(it)[0] || n; }
+    // F-228 (25/12): a regra do começo da linha vale para botão; campo de preencher recebe o cursor nele mesmo (o Shift+Tab caía no 1º campo da linha de cima)
+    if (k.fora && !/^(INPUT|SELECT|TEXTAREA)$/.test(n.tagName)) { const it = n.closest(ITEM); if (it) n = focaveis(it)[0] || n; }
     n.focus({ preventScroll: !marcar }); if (document.activeElement !== n) continue;
     try { if (marcar && n.select && n.type !== 'checkbox' && n.type !== 'radio') n.select(); } catch (er) {} return true; }
   return false;

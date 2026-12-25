@@ -1,0 +1,108 @@
+{
+ "nome": "Rendimento: corte sem Quem separou e loja que não existe",
+ "objetivo": "Lançar com um corte incompleto e loja 99: o app avisa?",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "rendimento"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#rendimento'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Peso total"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "128,4"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-rc='0.loja']"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "99"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "ADRIANO"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-rc='1.loja']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "digitar": "31"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "nome": "Lançar na Expedição"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "document.getElementById('toast').textContent"
+  },
+  {
+   "mostrar": "JSON.stringify([expM().lojas,expDia(M.rend.atual.data).rend])"
+  },
+  {
+   "foto": "parcial"
+  },
+  {
+   "conferir": {
+    "js": "/incomplet|sem quem|faltou|nao existe|não existe/i.test(document.getElementById('toast').textContent)"
+   }
+  }
+ ]
+}

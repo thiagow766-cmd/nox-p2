@@ -1,0 +1,124 @@
+{
+ "nome": "Contagem: depois do Novo dia a tela mostra o turno novo",
+ "objetivo": "App aberto desde o turno anterior (preparo: turno 22/12). Novo dia pelo teclado e voltar à Contagem: a tela tem que estar em 23/12 e o que se conta vai para 23/12.",
+ "tela": "#contagem",
+ "prep": [
+  "amostra",
+  {
+   "js": "S.turno='2026-12-22';mudou()",
+   "nome": "o app está no turno de ontem"
+  }
+ ],
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#novodia"
+    }
+   },
+   "max": 200
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "novo dia"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "nome": "Novo dia"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "Novo dia pronto"
+    }
+   }
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "contagem"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "S.turno+' | tela='+$('ctDia').value"
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#ctDia",
+     "igual": "2026-12-23"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "JSON.stringify(Object.entries(M.contagem).map(([d,c])=>[d,c.lojas]))"
+  },
+  {
+   "conferir": {
+    "js": "!!(M.contagem['2026-12-23']&&M.contagem['2026-12-23'].lojas['1'])"
+   }
+  }
+ ]
+}

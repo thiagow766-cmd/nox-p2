@@ -1,0 +1,97 @@
+{
+ "nome": "Inventário: trazer da planilha pelo teclado e F5 no meio da digitação",
+ "objetivo": "Planilha baixada daqui volta igual; F5 logo após digitar não perde",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "inventario"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#inventario'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "arquivos": [
+    "inventario-exemplo.xlsx"
+   ]
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Trazer da planilha"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "document.getElementById('toast').textContent+' | '+document.activeElement.textContent"
+  },
+  {
+   "mostrar": "JSON.stringify(M.inv.atual.linhas.map(r=>[r.cod,r.forn,r.bruto,r.cx,r.taraCx,r.pcs,r.te,r.taraPal,calcInv(r).liq,calcInv(r).kgcx]))"
+  },
+  {
+   "conferir": {
+    "js": "M.inv.atual.linhas.length===3 && Math.abs(M.inv.atual.linhas.reduce((t,r)=>t+calcInv(r).liq,0)-2431.096)<0.001"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 2
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1002,7"
+  },
+  {
+   "conferir": {
+    "js": "M.inv.atual.linhas.length===3 && M.inv.atual.linhas[1].bruto===1002.7"
+   }
+  },
+  {
+   "esperar": 1000
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "mostrar": "JSON.stringify(M.inv.atual.linhas.map(r=>[r.cod,r.forn,r.bruto,r.cx,r.taraCx,r.pcs,r.te,r.taraPal,calcInv(r).liq,calcInv(r).kgcx]))"
+  },
+  {
+   "conferir": {
+    "js": "M.inv.atual.linhas[1].bruto===1002.7"
+   }
+  }
+ ]
+}

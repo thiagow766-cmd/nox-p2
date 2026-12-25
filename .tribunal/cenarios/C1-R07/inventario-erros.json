@@ -1,0 +1,150 @@
+{
+ "nome": "Inventário: erros de digitação",
+ "objetivo": "Vírgula/ponto, letra no número, valor absurdo: o app impede ou avisa?",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "inventario"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#inventario'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "+ Adicionar pallet"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "coluna": "Cód. interno",
+     "linha": 1
+    }
+   }
+  },
+  {
+   "digitar": "151"
+  },
+  {
+   "tecla": "Tab",
+   "vezes": 3
+  },
+  {
+   "digitar": "1.068",
+   "conferir": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   }
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "40"
+  },
+  {
+   "mostrar": "JSON.stringify(M.inv.atual.linhas.map(r=>[r.cod,r.forn,r.bruto,r.cx,r.taraCx,r.pcs,r.te,r.taraPal,calcInv(r).liq,calcInv(r).kgcx]))"
+  },
+  {
+   "anotar": "1.068 sem vírgula = mil e sessenta e oito kg para quem digita"
+  },
+  {
+   "conferir": {
+    "js": "M.inv.atual.linhas[0].bruto===1068"
+   },
+   "foto": "ponto"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "digitar": "1o68,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "JSON.stringify(M.inv.atual.linhas.map(r=>[r.cod,r.forn,r.bruto,r.cx,r.taraCx,r.pcs,r.te,r.taraPal,calcInv(r).liq,calcInv(r).kgcx]))"
+  },
+  {
+   "foto": "letra"
+  },
+  {
+   "mostrar": "document.querySelector('[data-ik=bruto]').value+' | toast oculto='+document.getElementById('toast').hidden"
+  },
+  {
+   "conferir": {
+    "js": "document.querySelector('[data-ik=bruto]').value==='' || !document.getElementById('toast').hidden"
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "digitar": "10,685"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "JSON.stringify(M.inv.atual.linhas.map(r=>[r.cod,r.forn,r.bruto,r.cx,r.taraCx,r.pcs,r.te,r.taraPal,calcInv(r).liq,calcInv(r).kgcx]))"
+  },
+  {
+   "foto": "negativo"
+  },
+  {
+   "conferir": {
+    "js": "calcInv(M.inv.atual.linhas[0]).liq>0 || !document.getElementById('toast').hidden"
+   }
+  },
+  {
+   "digitar": "4o"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "JSON.stringify(M.inv.atual.linhas.map(r=>[r.cod,r.forn,r.bruto,r.cx,r.taraCx,r.pcs,r.te,r.taraPal,calcInv(r).liq,calcInv(r).kgcx]))"
+  },
+  {
+   "mostrar": "document.querySelector('#v-inventario .kpis').innerText"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "digitar": "400000"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "JSON.stringify(M.inv.atual.linhas.map(r=>[r.cod,r.forn,r.bruto,r.cx,r.taraCx,r.pcs,r.te,r.taraPal,calcInv(r).liq,calcInv(r).kgcx]))"
+  },
+  {
+   "foto": "absurdo"
+  }
+ ]
+}

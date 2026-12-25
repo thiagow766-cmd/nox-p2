@@ -1,0 +1,70 @@
+{
+ "nome": "Contagem: Ctrl+Z desfaz a última quantidade",
+ "objetivo": "Ctrl+Z fora de campo volta só a loja 2.",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ctPdf"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Control+z",
+   "espera": {
+    "aviso": {
+     "contem": "Desfeito"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "((((M.contagem['2026-12-23']||{}).lojas||{})['1']||{}).pal===6)&&!(M.contagem['2026-12-23']||{lojas:{}}).lojas['2']"
+   }
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "[data-ctp=\"2\"]",
+     "igual": ""
+    }
+   }
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,120)"
+  }
+ ]
+}
