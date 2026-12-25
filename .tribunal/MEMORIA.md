@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 25/12/2026, 01:52 · app v0.29.17 · ciclo 1 · 278 achado(s), 22 decisão(ões), 371 teste(s) salvos
+Atualizada em 25/12/2026, 02:08 · app v0.29.17 · ciclo 1 · 278 achado(s), 22 decisão(ões), 378 teste(s) salvos
 
 ## Onde paramos
 
@@ -10,24 +10,7 @@ Atualizada em 25/12/2026, 01:52 · app v0.29.17 · ciclo 1 · 278 achado(s), 22 
 - **Última fechada:** C1-R09 · Segurança, Histórico, Backup e Novo dia. Teclado corrigido na v0.29.17, regressão sem piora. Aberto para o dono: Ctrl+Z depois de restaurar apaga histórico.
 - **Rodadas do Tribunal no ciclo:** 9 de 10 · próxima: R10 (Turno inteiro de ponta a ponta só com teclado + re-teste do que foi corrigido ou contestado)
 
-## Contestados (julgar de novo) (1)
-
-| ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
-|---|---|---|---|---|---|---|
-| F-274 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | T-367 passou mas não prova que o turno grava os números certos: confere presença e somas, não os valores digitados | contestado | C1-R10 |
-
-## Corrigidos aguardando re-teste (6)
-
-| ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
-|---|---|---|---|---|---|---|
-| F-271 | crítica | Contagem de paletes | não funciona como deveria | Contagem: PageDown logo depois de digitar os paletes não sai do campo, e o próximo número digitado troca o da loja sem aviso | corrigido | C1-R10 |
-| F-267 | média | Pesagem | navegação por teclado | Pesagem: conta inválida no peso bruto (letra) descarta o número e o cursor segue para o lote de baixo | corrigido | C1-R10 |
-| F-269 | média | Contagem de paletes | navegação por teclado | Contagem: do alto da tela até o 1º caminhão da viagem são 108 Tab, passando por todas as lojas | corrigido | C1-R10 |
-| F-270 | média | Expedição | navegação por teclado | Expedição: digitar o nome na lista 'Coluna' para em 'Conf. unidades' e o lançamento em lote vai para a coluna errada | corrigido | C1-R10 |
-| F-272 | média | Pesagem | não funciona como deveria | Pesagem: letra no Peso da cx é descartada sem aviso, o cursor desce e a conta usa o peso antigo | corrigido | C1-R10 |
-| F-273 | baixa | Pesagem | layout / visual | Pesagem: depois do Esc o campo volta ao peso gravado mas continua com a borda vermelha de inválido | corrigido | C1-R10 |
-
-## Abertos (138)
+## Abertos (139)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -148,6 +131,7 @@ Atualizada em 25/12/2026, 01:52 · app v0.29.17 · ciclo 1 · 278 achado(s), 22 
 | F-262 | média | Segurança e login | não funciona como deveria | Segurança: um Enter em "Gerar novo código de recuperação" invalida o código impresso sem confirmar, e Esc fecha o novo sem a pessoa anotar | aberto | C1-R09 |
 | F-265 | média | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | PC dividido: não há atalho para travar a tela; pelo teclado são 23 a 32 Tab até o botão "Travar" e a busca Ctrl+K não o acha | aberto | C1-R09 |
 | F-268 | média | Controle de pedidos | não funciona como deveria | Item fora da pré enviado à loja não entra no Controle de pedidos: o histórico mostra menos do que saiu | aberto | C1-R10 |
+| F-274 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | T-367 passou mas não prova que o turno grava os números certos: confere presença e somas, não os valores digitados | aberto | C1-R10 |
 | F-005 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Esc não desfaz o que foi digitado no campo (Pesagem) | aberto | - |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | aberto | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | aberto | C1-R01 |
@@ -170,7 +154,7 @@ Atualizada em 25/12/2026, 01:52 · app v0.29.17 · ciclo 1 · 278 achado(s), 22 
 | F-251 | baixa | Relatórios | layout / visual | Relatórios: quando o período anterior não tem peso, o texto para a gerência sai com parênteses vazios: 'Peso: 1,22 t ()' | aberto | C1-R08 |
 | F-259 | baixa | Banco de tara e paletização | não funciona como deveria | Backup: arquivo cortado mostra o erro técnico em inglês (Expected ':' after property name in JSON...) | aberto | C1-R09 |
 
-## Verificados (corrigidos e re-testados) (117)
+## Verificados (corrigidos e re-testados) (123)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -191,6 +175,7 @@ Atualizada em 25/12/2026, 01:52 · app v0.29.17 · ciclo 1 · 278 achado(s), 22 
 | F-202 | crítica | Contagem de paletes | navegação por teclado | Contagem: no quadro Frigorífico/transferência/peso o foco pula para os caminhões e o número de pallets é digitado nas 'Lojas' da viagem | verificado | C1-R07 |
 | F-203 | crítica | Contagem de paletes | navegação por teclado | Contagem: depois de usar 'Quem contou (todas)' o foco pula para a tabela, o resto do que se digita vai para Paletes e apaga a quantidade da loja | verificado | C1-R07 |
 | F-228 | crítica | Contagem de paletes | não funciona como deveria | Contagem: Tab depois de digitar deixa o cursor no mesmo campo, e o que se digita em seguida substitui o número de paletes ou o nome do caminhão | verificado | C1-R07 |
+| F-271 | crítica | Contagem de paletes | não funciona como deveria | Contagem: PageDown logo depois de digitar os paletes não sai do campo, e o próximo número digitado troca o da loja sem aviso | verificado | C1-R10 |
 | F-003 | alta | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Falta 'Pular para o conteúdo': na Pesagem o primeiro campo só chega no 35º Tab (antes passam 23 itens do menu e 6 botões da barra de cima) | verificado | - |
 | F-015 | alta | Triagem | navegação por teclado | Triagem: o botão 'Importar PDFs (Bluesoft ou atacado)' não recebe foco — com o banco vazio não dá para começar o turno só com teclado | verificado | C1-R01 |
 | F-016 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Botões que o app esconde continuam na tela: 'Usar pedido de exemplo' (tirado na v0.25.0) segue na Triagem logo depois do Responsável, e 'Atalho do app' não some no app instalado | verificado | C1-R01 |
@@ -275,6 +260,10 @@ Atualizada em 25/12/2026, 01:52 · app v0.29.17 · ciclo 1 · 278 achado(s), 22 
 | F-260 | média | Segurança e login | navegação por teclado | Tela travada com o treinamento aberto: Enter não destrava (vai para o treinamento escondido) e a pessoa fica presa na senha | verificado | C1-R09 |
 | F-263 | média | Segurança e login | navegação por teclado | Entrar, destravar, "Esqueci a senha" e "Já guardei" deixam o cursor no começo da página: quem estava pesando perde o lugar (37 Tab para voltar) | verificado | C1-R09 |
 | F-266 | média | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Tela trava com a busca Ctrl+K aberta: ao destravar a busca continua por cima, sem cursor, e o Esc não fecha | verificado | C1-R09 |
+| F-267 | média | Pesagem | navegação por teclado | Pesagem: conta inválida no peso bruto (letra) descarta o número e o cursor segue para o lote de baixo | verificado | C1-R10 |
+| F-269 | média | Contagem de paletes | navegação por teclado | Contagem: do alto da tela até o 1º caminhão da viagem são 108 Tab, passando por todas as lojas | verificado | C1-R10 |
+| F-270 | média | Expedição | navegação por teclado | Expedição: digitar o nome na lista 'Coluna' para em 'Conf. unidades' e o lançamento em lote vai para a coluna errada | verificado | C1-R10 |
+| F-272 | média | Pesagem | não funciona como deveria | Pesagem: letra no Peso da cx é descartada sem aviso, o cursor desce e a conta usa o peso antigo | verificado | C1-R10 |
 | F-069 | baixa | Pedidos de atacado | layout / visual | Pedidos de atacado: o campo Cód. interno é estreito e corta o código de 13 dígitos ('78900000000…') — para conferir o código é preciso entrar no campo e andar com as setas | verificado | C1-R02 |
 | F-080 | baixa | Separação das lojas | acréscimo para ficar mais eficiente | Separação: F5 volta o filtro 'Loja' para 'Todas' — quem estava numa loja recomeça do topo da lista e precisa escolher a loja de novo | verificado | C1-R02 |
 | F-081 | baixa | Painel do dia | navegação por teclado | Painel do dia: depois do Enter em 'Mostrar todas as 45 pendentes' o cursor fica no botão (agora 'Mostrar só 8'), mas o botão desce para o fim da lista e a tela não rola: quem usa o teclado não vê onde está o cursor | verificado | C1-R02 |
@@ -291,6 +280,7 @@ Atualizada em 25/12/2026, 01:52 · app v0.29.17 · ciclo 1 · 278 achado(s), 22 
 | F-200 | baixa | Divergências | navegação por teclado | Divergências: digitar na busca e apertar Tab logo em seguida traz o cursor de volta para a busca | verificado | C1-R06 |
 | F-231 | baixa | Rendimento carne | navegação por teclado | Rendimento carne: sem digitar nada, uma seta na lista Peça já abre 'O cálculo não foi salvo e será descartado' | verificado | C1-R07 |
 | F-264 | baixa | Segurança e login | navegação por teclado | Segurança, janela "Trocar a senha": Enter no campo "Repita" não faz nada, e a janela abre com o cursor no botão e não no campo da nova senha | verificado | C1-R09 |
+| F-273 | baixa | Pesagem | layout / visual | Pesagem: depois do Esc o campo volta ao peso gravado mas continua com a borda vermelha de inválido | verificado | C1-R10 |
 
 ## Decididos (o usuário escolheu manter) (4)
 
@@ -452,7 +442,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-094 | Empilhador | Diabo: Empilhador, ressuprimento — depois de tirar a linha, o que uma tecla a mais faz no 'Quem desceu' marcado | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R02/diabo-ressuprimento-depois-de-tirar.json |
 | T-095 | Pesagem | Pesagem: 12,5 e 1.130 em Qtd cxs avisam | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-erro-caixas-quebradas.json |
 | T-096 | Pesagem | Pesagem: com media de caixa cadastrada, peso errado fica fora da media | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-erro-fora-da-media.json |
-| T-097 | Pesagem | Pesagem: erros comuns no Peso bruto | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-erros-peso.json |
+| T-097 | Pesagem | Pesagem: erros comuns no Peso bruto | invalido | refazer | C1-R10 | .tribunal/cenarios/C1-R03/pesagem-erros-peso.json |
 | T-098 | Pesagem | Pesagem: F5 no meio do preenchimento | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-f5-no-meio.json |
 | T-099 | Pesagem | Pesagem: filtro Loja pelo teclado | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-filtro-loja.json |
 | T-100 | Pesagem | Pesagem: + fornecedor, caminho com as teclas que a janela exige | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-fornecedor-completo.json |
@@ -723,10 +713,17 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-365 | Segurança e login | Seguranca: travar, errar a senha e trocar de usuario | passou | válido | C1-R09 | .tribunal/cenarios/C1-R09/seguranca-travar-entrar.json |
 | T-366 | Segurança e login | Seguranca: encarregado troca a propria senha | passou | válido | C1-R09 | .tribunal/cenarios/C1-R09/seguranca-trocar-minha-senha.json |
 | T-367 | App inteiro (menu, barra de cima, busca, login, tema) | Turno inteiro só com teclado | passou | válido com ressalva | C1-R10 | .tribunal/cenarios/C1-R10/turno-completo.json |
-| T-368 | Pesagem | Turno: letra no Peso bruto e Enter | falhou | válido | C1-R10 | .tribunal/cenarios/C1-R10/turno-peso-letra.json |
+| T-368 | Pesagem | Turno: letra no Peso bruto e Enter | passou | válido | C1-R10 | .tribunal/cenarios/C1-R10/turno-peso-letra.json |
 | T-369 | Controle de pedidos | Turno: item fora da pré no Controle de pedidos | falhou | válido com ressalva | C1-R10 | .tribunal/cenarios/C1-R10/turno-cp-fora.json |
-| T-370 | Expedição | Turno: escolher a Coluna do Lançar por colaborador digitando | falhou | válido | C1-R10 | .tribunal/cenarios/C1-R10/turno-exp-coluna.json |
-| T-371 | Contagem de paletes | Turno: Tabs da Contagem até o 1º caminhão | falhou | válido com ressalva | C1-R10 | .tribunal/cenarios/C1-R10/turno-contagem-caminho.json |
+| T-370 | Expedição | Turno: escolher a Coluna do Lançar por colaborador digitando | passou | válido | C1-R10 | .tribunal/cenarios/C1-R10/turno-exp-coluna.json |
+| T-371 | Contagem de paletes | Turno: Tabs da Contagem até o 1º caminhão | passou | válido | C1-R10 | .tribunal/cenarios/C1-R10/turno-contagem-caminho.json |
+| T-372 | Expedição | Diabo: trocar a Coluna várias vezes e Lançar | passou | válido | C1-R10 | .tribunal/cenarios/C1-R10/diabo-exp-troca.json |
+| T-373 | Contagem de paletes | Diabo: PageDown logo depois de digitar os paletes | passou | válido | C1-R10 | .tribunal/cenarios/C1-R10/diabo-pagedown-digitou.json |
+| T-374 | Contagem de paletes | Diabo: PageDown depois de digitar troca o número de paletes | passou | válido | C1-R10 | .tribunal/cenarios/C1-R10/diabo-pagedown-troca-numero.json |
+| T-375 | Contagem de paletes | Diabo: PageUp logo depois de digitar as lojas do caminhão | passou | válido com ressalva | C1-R10 | .tribunal/cenarios/C1-R10/diabo-pageup-digitou.json |
+| T-376 | Pesagem | Diabo: seta para a direita depois do erro | passou | válido com ressalva | C1-R10 | .tribunal/cenarios/C1-R10/diabo-peso-seta.json |
+| T-377 | Pesagem | Diabo: Esc, Ctrl+Z, Ctrl+K e F5 com peso inválido | passou | válido | C1-R10 | .tribunal/cenarios/C1-R10/diabo-peso-saidas.json |
+| T-378 | Pesagem | Diabo: letra no Peso da cx e Ctrl+K com peso inválido | invalido | refazer | C1-R10 | .tribunal/cenarios/C1-R10/diabo-peso-outras-colunas.json |
 
 ## Teclado por tela (nota 0 a 5)
 

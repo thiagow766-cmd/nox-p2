@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T04:52:14.873Z",
+ "atualizado": "2026-12-25T05:08:36.795Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.17",
@@ -12524,11 +12524,11 @@
    "tela": "peso",
    "titulo": "Pesagem: conta inválida no peso bruto (letra) descarta o número e o cursor segue para o lote de baixo",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C1-R10",
    "criado": "2026-12-25T04:27:23.011Z",
-   "atualizado": "2026-12-25T04:52:14.641Z",
+   "atualizado": "2026-12-25T05:08:26.503Z",
    "historico": [
     {
      "quando": "2026-12-25T04:27:23.011Z",
@@ -12567,6 +12567,14 @@
      "por": "claude",
      "rodada": "C1-R10",
      "nota": "v0.29.18 (2º conserto): cenários diabo passam; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T05:08:26.503Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R10",
+     "nota": "reproduzido: turno-peso-letra, diabo-peso-seta e diabo-peso-saidas passam; seta e saidas falham em 791be50. Contestação do Diabo: seta agora segura (rastro: fica em 3o2,5, S.peso vazio); Tab e Shift+Tab seguram; o focusout não foi copiado e não é preciso no teclado (Ctrl+K sai com aviso, nada gravado, e F5 mantém 302,5)."
     }
    ],
    "detalhe": "Digitar 3o2,5 no Peso bruto da 1ª linha e apertar Enter: aparece o aviso 'Conta inválida', o campo fica vazio e o cursor já está no Peso bruto da linha 2 (outro produto). Quem está olhando o pallet e não a tela segue digitando nos lotes de baixo. Diferente do F-002 (Qtd cxs, sem aviso).",
@@ -12612,11 +12620,11 @@
    "tela": "contagem",
    "titulo": "Contagem: do alto da tela até o 1º caminhão da viagem são 108 Tab, passando por todas as lojas",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C1-R10",
    "criado": "2026-12-25T04:27:23.148Z",
-   "atualizado": "2026-12-25T04:52:14.700Z",
+   "atualizado": "2026-12-25T05:08:26.561Z",
    "historico": [
     {
      "quando": "2026-12-25T04:27:23.148Z",
@@ -12655,6 +12663,14 @@
      "por": "claude",
      "rodada": "C1-R10",
      "nota": "v0.29.18 (2º conserto): cenários diabo passam; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T05:08:26.561Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R10",
+     "nota": "reproduzido: turno-contagem-caminho passa (PageDown/PageUp). A perda de número apontada pelo Diabo (F-271) não acontece mais."
     }
    ],
    "detalhe": "Depois do Ctrl+K, a grade Lojas (33 linhas x 3 campos) vem antes das Viagens no Tab e as setas não passam de uma grade para a outra. No turno completo: 108 Tab até o caminhão 1, 84 Shift+Tab da última loja até 'Quem contou (todas)' e 106 Shift+Tab até o botão da folha PDF.",
@@ -12668,11 +12684,11 @@
    "tela": "expedicao",
    "titulo": "Expedição: digitar o nome na lista 'Coluna' para em 'Conf. unidades' e o lançamento em lote vai para a coluna errada",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C1-R10",
    "criado": "2026-12-25T04:27:23.215Z",
-   "atualizado": "2026-12-25T04:44:22.751Z",
+   "atualizado": "2026-12-25T05:08:26.680Z",
    "historico": [
     {
      "quando": "2026-12-25T04:27:23.215Z",
@@ -12695,6 +12711,14 @@
      "por": "claude",
      "rodada": "C1-R10",
      "nota": "v0.29.18; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T05:08:26.680Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R10",
+     "nota": "reproduzido: turno-exp-coluna e diabo-exp-troca passam (cTot, lançamento na coluna certa); regressão da Expedição sem piora. Falta só conferir no Chrome do Windows."
     }
    ],
    "detalhe": "Em Lançar por colaborador, digitar 'conf. total' com o cursor na lista Coluna deixa 'Conf. unidades': cada mudança redesenha a tela (expedicao.js:570) e a busca por digitação da lista recomeça. No turno completo o 'todas' + Enter foi para Conf. unidades (o aviso diz a coluna; Conf. total ficou vazio). Pelas setas funciona. Visto no Chromium do robô; falta conferir no Chrome do Windows.",
@@ -12708,11 +12732,11 @@
    "tela": "contagem",
    "titulo": "Contagem: PageDown logo depois de digitar os paletes não sai do campo, e o próximo número digitado troca o da loja sem aviso",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "diabo",
    "rodada": "C1-R10",
    "criado": "2026-12-25T04:46:26.845Z",
-   "atualizado": "2026-12-25T04:52:14.757Z",
+   "atualizado": "2026-12-25T05:08:26.616Z",
    "historico": [
     {
      "quando": "2026-12-25T04:46:26.845Z",
@@ -12727,6 +12751,14 @@
      "por": "claude",
      "rodada": "C1-R10",
      "nota": "v0.29.18 (2º conserto): cenários diabo passam; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T05:08:26.616Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R10",
+     "nota": "reproduzido: os 3 cenários diabo de PageDown/PageUp passam e falham em 791be50; loja fica com 12. Gravidade crítica estava correta para a regressão."
     }
    ],
    "ref": [
@@ -12744,11 +12776,11 @@
    "tela": "peso",
    "titulo": "Pesagem: letra no Peso da cx é descartada sem aviso, o cursor desce e a conta usa o peso antigo",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "diabo",
    "rodada": "C1-R10",
    "criado": "2026-12-25T04:46:26.907Z",
-   "atualizado": "2026-12-25T04:52:14.815Z",
+   "atualizado": "2026-12-25T05:08:26.735Z",
    "historico": [
     {
      "quando": "2026-12-25T04:46:26.907Z",
@@ -12763,6 +12795,14 @@
      "por": "claude",
      "rodada": "C1-R10",
      "nota": "v0.29.18 (2º conserto): cenários diabo passam; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T05:08:26.735Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R10",
+     "nota": "reproduzido no rastro de diabo-peso-outras-colunas (passos 5 a 10): 7o no Peso da cx avisa, fica no campo, Esc volta 0,9. Peças e embalagem: só pelo código (operacao.js pesoErro). O cenário em si precisa ser refeito."
     }
    ],
    "ref": [
@@ -12779,11 +12819,11 @@
    "tela": "peso",
    "titulo": "Pesagem: depois do Esc o campo volta ao peso gravado mas continua com a borda vermelha de inválido",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "diabo",
    "rodada": "C1-R10",
    "criado": "2026-12-25T04:46:26.970Z",
-   "atualizado": "2026-12-25T04:52:14.873Z",
+   "atualizado": "2026-12-25T05:08:26.794Z",
    "historico": [
     {
      "quando": "2026-12-25T04:46:26.970Z",
@@ -12798,6 +12838,14 @@
      "por": "claude",
      "rodada": "C1-R10",
      "nota": "v0.29.18 (2º conserto): cenários diabo passam; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T05:08:26.794Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R10",
+     "nota": "reproduzido: diabo-peso-saidas passos 13 a 16, aria-invalid sai no Esc; falha em 791be50."
     }
    ],
    "ref": [
@@ -12814,17 +12862,25 @@
    "tela": "geral",
    "titulo": "T-367 passou mas não prova que o turno grava os números certos: confere presença e somas, não os valores digitados",
    "severidade": "media",
-   "status": "contestado",
+   "status": "aberto",
    "origem": "diabo",
    "rodada": "C1-R10",
    "criado": "2026-12-25T04:46:31.431Z",
-   "atualizado": "2026-12-25T04:46:31.431Z",
+   "atualizado": "2026-12-25T05:08:26.853Z",
    "historico": [
     {
      "quando": "2026-12-25T04:46:31.431Z",
      "status": "contestado",
      "por": "diabo",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T05:08:26.853Z",
+     "de": "contestado",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R10",
+     "nota": "aceito como ideia-teste. Confere: passo 811 só vê H preenchido; 996 só soma e quem contou; memória, pallets, folhas, divergências e relatório só o endereço; 1042 compara o depois com o antes. É a mesma ressalva já gravada no T-367, que não muda (o objetivo dele é o caminho por teclado). Próxima rodada: conferir peso líquido e caixas por lote, paletes por loja e coluna da conferência contra o digitado."
     }
    ],
    "ref": [
@@ -17844,16 +17900,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T05:08:26.447Z",
+     "rodada": "C1-R10",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "Roteiro supõe que o Enter com valor inválido desce de linha; desde o F-267 o cursor fica. O app está certo (58,75 entra na linha 1). Atualizar os passos 4 a 13."
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R03",
-    "resultado": "passou",
-    "juiz": "robô (regressão)",
-    "obs": ""
+    "rodada": "C1-R10",
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "Roteiro supõe que o Enter com valor inválido desce de linha; desde o F-267 o cursor fica. O app está certo (58,75 entra na linha 1). Atualizar os passos 4 a 13."
    },
-   "atualizado": "2026-12-24T20:58:05.509Z"
+   "atualizado": "2026-12-25T05:08:26.447Z"
   },
   {
    "id": "T-098",
@@ -25438,6 +25501,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "reproduzido: foco termina no Peso bruto da linha 2"
+    },
+    {
+     "quando": "2026-12-25T05:08:36.682Z",
+     "rodada": "C1-R10",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Juiz rodou de novo na v0.29.18: passa."
     }
    ],
    "achados": [
@@ -25445,11 +25515,11 @@
    ],
    "ultimo": {
     "rodada": "C1-R10",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "reproduzido: foco termina no Peso bruto da linha 2"
+    "obs": "Juiz rodou de novo na v0.29.18: passa."
    },
-   "atualizado": "2026-12-25T04:40:14.063Z"
+   "atualizado": "2026-12-25T05:08:36.682Z"
   },
   {
    "id": "T-369",
@@ -25490,6 +25560,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "reproduzido: qkK = cUni após digitar conf. total"
+    },
+    {
+     "quando": "2026-12-25T05:08:36.739Z",
+     "rodada": "C1-R10",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Juiz rodou de novo na v0.29.18: passa."
     }
    ],
    "achados": [
@@ -25497,11 +25574,11 @@
    ],
    "ultimo": {
     "rodada": "C1-R10",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "reproduzido: qkK = cUni após digitar conf. total"
+    "obs": "Juiz rodou de novo na v0.29.18: passa."
    },
-   "atualizado": "2026-12-25T04:40:14.194Z"
+   "atualizado": "2026-12-25T05:08:36.739Z"
   },
   {
    "id": "T-371",
@@ -25516,6 +25593,13 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "40 Tab param na linha 11 de Paletes; os 108 Tab foram medidos no turno-completo. O limite de 40 é escolha do teste, não regra do app."
+    },
+    {
+     "quando": "2026-12-25T05:08:36.795Z",
+     "rodada": "C1-R10",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Juiz rodou de novo na v0.29.18: passa."
     }
    ],
    "achados": [
@@ -25523,11 +25607,194 @@
    ],
    "ultimo": {
     "rodada": "C1-R10",
-    "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "40 Tab param na linha 11 de Paletes; os 108 Tab foram medidos no turno-completo. O limite de 40 é escolha do teste, não regra do app."
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Juiz rodou de novo na v0.29.18: passa."
    },
-   "atualizado": "2026-12-25T04:40:14.254Z"
+   "atualizado": "2026-12-25T05:08:36.795Z"
+  },
+  {
+   "id": "T-372",
+   "nome": "Diabo: trocar a Coluna várias vezes e Lançar",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R10/diabo-exp-troca.json",
+   "criado": "2026-12-25T05:08:26.037Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T05:08:26.037Z",
+     "rodada": "C1-R10",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Juiz rodou: confere coluna escolhida e o lançamento em expDia."
+    }
+   ],
+   "achados": [
+    "F-270"
+   ],
+   "ultimo": {
+    "rodada": "C1-R10",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Juiz rodou: confere coluna escolhida e o lançamento em expDia."
+   },
+   "atualizado": "2026-12-25T05:08:26.037Z"
+  },
+  {
+   "id": "T-373",
+   "nome": "Diabo: PageDown logo depois de digitar os paletes",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R10/diabo-pagedown-digitou.json",
+   "criado": "2026-12-25T05:08:26.096Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T05:08:26.096Z",
+     "rodada": "C1-R10",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Juiz rodou: foco no caminhão e 12 gravado; falha na versão anterior (791be50)."
+    }
+   ],
+   "achados": [
+    "F-271"
+   ],
+   "ultimo": {
+    "rodada": "C1-R10",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Juiz rodou: foco no caminhão e 12 gravado; falha na versão anterior (791be50)."
+   },
+   "atualizado": "2026-12-25T05:08:26.096Z"
+  },
+  {
+   "id": "T-374",
+   "nome": "Diabo: PageDown depois de digitar troca o número de paletes",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R10/diabo-pagedown-troca-numero.json",
+   "criado": "2026-12-25T05:08:26.155Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T05:08:26.155Z",
+     "rodada": "C1-R10",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Juiz rodou: loja fica com 12; falha na versão anterior (791be50)."
+    }
+   ],
+   "achados": [
+    "F-271"
+   ],
+   "ultimo": {
+    "rodada": "C1-R10",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Juiz rodou: loja fica com 12; falha na versão anterior (791be50)."
+   },
+   "atualizado": "2026-12-25T05:08:26.155Z"
+  },
+  {
+   "id": "T-375",
+   "nome": "Diabo: PageUp logo depois de digitar as lojas do caminhão",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R10/diabo-pageup-digitou.json",
+   "criado": "2026-12-25T05:08:26.211Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T05:08:26.211Z",
+     "rodada": "C1-R10",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Prova que o foco volta às Lojas (falha na versão anterior); não confere que 1 7 12 ficou gravado."
+    }
+   ],
+   "achados": [
+    "F-271"
+   ],
+   "ultimo": {
+    "rodada": "C1-R10",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Prova que o foco volta às Lojas (falha na versão anterior); não confere que 1 7 12 ficou gravado."
+   },
+   "atualizado": "2026-12-25T05:08:26.211Z"
+  },
+  {
+   "id": "T-376",
+   "nome": "Diabo: seta para a direita depois do erro",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C1-R10/diabo-peso-seta.json",
+   "criado": "2026-12-25T05:08:26.268Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T05:08:26.268Z",
+     "rodada": "C1-R10",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Conferência só de foco; o texto 3o2,5 mantido e S.peso vazio aparecem no rastro (mostrar), sem conferir. Falha na versão anterior."
+    }
+   ],
+   "achados": [
+    "F-267"
+   ],
+   "ultimo": {
+    "rodada": "C1-R10",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Conferência só de foco; o texto 3o2,5 mantido e S.peso vazio aparecem no rastro (mostrar), sem conferir. Falha na versão anterior."
+   },
+   "atualizado": "2026-12-25T05:08:26.268Z"
+  },
+  {
+   "id": "T-377",
+   "nome": "Diabo: Esc, Ctrl+Z, Ctrl+K e F5 com peso inválido",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C1-R10/diabo-peso-saidas.json",
+   "criado": "2026-12-25T05:08:26.330Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T05:08:26.330Z",
+     "rodada": "C1-R10",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Confere 302,5 após Esc, sem aria-invalid, e H=302.5 após F5; falha na versão anterior."
+    }
+   ],
+   "achados": [
+    "F-267",
+    "F-273"
+   ],
+   "ultimo": {
+    "rodada": "C1-R10",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Confere 302,5 após Esc, sem aria-invalid, e H=302.5 após F5; falha na versão anterior."
+   },
+   "atualizado": "2026-12-25T05:08:26.330Z"
+  },
+  {
+   "id": "T-378",
+   "nome": "Diabo: letra no Peso da cx e Ctrl+K com peso inválido",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C1-R10/diabo-peso-outras-colunas.json",
+   "criado": "2026-12-25T05:08:26.388Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T05:08:26.388Z",
+     "rodada": "C1-R10",
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "Nenhuma conferência de aviso nem de foco no Peso da cx: passa também na versão sem o conserto (791be50)."
+    }
+   ],
+   "achados": [
+    "F-272"
+   ],
+   "ultimo": {
+    "rodada": "C1-R10",
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "Nenhuma conferência de aviso nem de foco no Peso da cx: passa também na versão sem o conserto (791be50)."
+   },
+   "atualizado": "2026-12-25T05:08:26.388Z"
   }
  ],
  "teclado": {

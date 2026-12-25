@@ -1,6 +1,6 @@
 {
  "nome": "Diabo: letra no Peso da cx e Ctrl+K com peso inválido",
- "objetivo": "Letra nas outras colunas do peso avisa; Ctrl+K com valor inválido não prende. Ajuste (25/12, F-272): com letra o cursor fica no campo; Esc sai.",
+ "objetivo": "Letra nas outras colunas do peso avisa; Ctrl+K com valor inválido não prende. Ajuste (25/12, F-272): com letra o cursor fica no campo; Esc sai. Refeito (25/12): confere o aviso e o cursor no campo.",
  "prep": "amostra",
  "tela": "#peso",
  "relogio": "2026-12-18T22:30:00",
@@ -31,7 +31,17 @@
    "digitar": "7o"
   },
   {
-   "tecla": "Enter"
+   "tecla": "Enter",
+   "pausa": 300,
+   "conferir": {
+    "aviso": {
+     "contem": "Só número"
+    },
+    "foco": {
+     "coluna": "Peso da cx",
+     "linha": 1
+    }
+   }
   },
   {
    "esperar": 300

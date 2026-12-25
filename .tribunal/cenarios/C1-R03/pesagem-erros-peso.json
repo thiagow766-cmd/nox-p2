@@ -1,6 +1,6 @@
 {
  "nome": "Pesagem: erros comuns no Peso bruto",
- "objetivo": "Letra, zero, negativo e Enter repetido no Peso bruto nao gravam e avisam no mesmo instante",
+ "objetivo": "Letra, zero, negativo e Enter repetido no Peso bruto nao gravam e avisam no mesmo instante. Ajuste (25/12, F-267): com valor invalido o cursor fica na linha; Esc e Enter descem.",
  "prep": [
   "amostra"
  ],
@@ -32,6 +32,27 @@
    }
   },
   {
+   "conferir": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   }
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 200,
+   "conferir": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 2
+    }
+   }
+  },
+  {
    "digitar": "0"
   },
   {
@@ -45,6 +66,27 @@
    }
   },
   {
+   "conferir": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 2
+    }
+   }
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 200,
+   "conferir": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 3
+    }
+   }
+  },
+  {
    "esperar": 9500
   },
   {
@@ -55,6 +97,27 @@
    "pausa": 300,
    "conferir": {
     "js": "(S.peso['1338794|7702']||{}).H===undefined&&!document.getElementById('toast').hidden&&/maior que zero/.test(document.getElementById('toast').textContent)"
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 3
+    }
+   }
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 200,
+   "conferir": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 4
+    }
    }
   },
   {
