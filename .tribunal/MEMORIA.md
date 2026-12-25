@@ -467,9 +467,9 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-113 | Pesagem | Pesagem: + fornecedor com letra nas Caixas | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R03/pesagem-fornecedor-caixas-com-letra.json |
 | T-114 | Pesagem | Pesagem: + fornecedor, Enter no ultimo campo grava | passou | robô (regressão) | - | .tribunal/cenarios/C1-R03/pesagem-fornecedor-enter.json |
 | T-115 | Pesagem | Pesagem: + fornecedor, escolher Frigol e Tab para Caixas | passou | robô (regressão) | - | .tribunal/cenarios/C1-R03/pesagem-fornecedor-tab.json |
-| T-116 | Pesagem | Pesagem: Só o que falta pesar + Tab depois do peso | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-so-falta-tab.json |
-| T-117 | Pesagem | Pesagem: Tab depois de corrigir pecas | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-tab-depois-de-pecas.json |
-| T-118 | Pesagem | Pesagem: Tab depois de corrigir peso-emb | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-tab-depois-de-peso-emb.json |
+| T-116 | Pesagem | Pesagem: Só o que falta pesar + Tab depois do peso | passou | robô (regressão) | - | .tribunal/cenarios/C1-R03/pesagem-so-falta-tab.json |
+| T-117 | Pesagem | Pesagem: Tab depois de corrigir pecas | passou | robô (regressão) | - | .tribunal/cenarios/C1-R03/pesagem-tab-depois-de-pecas.json |
+| T-118 | Pesagem | Pesagem: Tab depois de corrigir peso-emb | passou | robô (regressão) | - | .tribunal/cenarios/C1-R03/pesagem-tab-depois-de-peso-emb.json |
 | T-119 | Pesagem | Pesagem: Tab depois de corrigir Peso da cx nao pode voltar para o Peso bruto | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-tab-depois-de-peso-da-cx.json |
 | T-120 | Pesagem | Pesagem: depois de + Az o cursor fica dentro da janela | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/pesagem-tara-janela-foco-apos-somar.json |
 | T-121 | Memória de cálculo | Memoria: reimprimir a memória de um dia já fechado | passou | robô (regressão) | C1-R03 | .tribunal/cenarios/C1-R03/memoria-dia-anterior.json |
