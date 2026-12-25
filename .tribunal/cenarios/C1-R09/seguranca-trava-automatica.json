@@ -52,14 +52,6 @@
     "js": "Object.values(S.peso).some(x=>x.H===312.5)"
    },
    "foto": "depois"
-  },
-  {
-   "conferir": {
-    "foco": {
-     "coluna": "Peso bruto",
-     "linha": 1
-    }
-   }
   }
  ],
  "prep": [

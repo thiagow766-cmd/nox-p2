@@ -276,7 +276,8 @@ $('baixar').addEventListener('click', async () => {
   const lj = !FOLHAS[k].semFiltro && !$('fLojaL').hidden ? $('fLoja').value : '*', F = Object.assign({}, F0, { blocos: blocosDaLoja(F0.blocos, lj) });
   const doc = gerarPdf([F], $('fOri').value); if (!doc) return;
   const nomes = { nf: 'FOLHA_SEPARACAO_COM_NF', id: 'IDENTIFICACAO_TURNO_' + (S.turno || '').split('-').reverse().join('-'), sep: 'FOLHA_DE_SEPARACAO', bal: 'FOLHA_DA_BALANCA', tara: 'FOLHA_DE_TARA', emp: 'EMPILHADOR', ep: 'EMPILHADOR_PALLETS', res: 'RESUMO_DO_DIA', peso: 'PESAGEM', nao: 'NAO_SEPARAR', mc: 'MEMORIA_CALCULO', rn: 'RESUMO_PARA_NOTA' };
-  if (await baixarArquivo(nomeArq(nomes[k] + (lj !== '*' ? '_LOJA_' + lj : '') + ($('fOri').value === 'l' && FOLHAS[k].ori !== 'l' ? '_paisagem' : $('fOri').value === 'p' && FOLHAS[k].ori !== 'p' ? '_retrato' : '')), doc.output('arraybuffer')) && k === 'mc') { marcarMemoria(); }
+  const baixar = async () => { if (await baixarArquivo(nomeArq(nomes[k] + (lj !== '*' ? '_LOJA_' + lj : '') + ($('fOri').value === 'l' && FOLHAS[k].ori !== 'l' ? '_paisagem' : $('fOri').value === 'p' && FOLHAS[k].ori !== 'p' ? '_retrato' : '')), doc.output('arraybuffer')) && k === 'mc') { marcarMemoria(); } };
+  if (k === 'mc') mcConferir(pesoPreenchido(), baixar); else await baixar();
 });
 $('baixarId').addEventListener('click', async () => { const doc = gerarPdf([FOLHAS.id.fazer()], oriFolha('id')); if (doc) await baixarArquivo(nomeArq('IDENTIFICACAO_TURNO_' + (S.turno || '').split('-').reverse().join('-')), doc.output('arraybuffer')); });
 $('baixarDia').addEventListener('click', async () => {

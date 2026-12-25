@@ -49,6 +49,17 @@
   {
    "tecla": "Enter",
    "espera": {
+    "janela": {
+     "contem": "Conferir antes de gerar"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
     "aviso": {
      "contem": "MEMORIA_CALCULO"
     }

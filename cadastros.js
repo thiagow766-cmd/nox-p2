@@ -22,13 +22,21 @@ function amarrPainelHtml() {
   return h;
 }
 document.addEventListener('change', e => { const t = e.target; if (!t.dataset || !t.dataset.amb) return; const [c, k, f] = t.dataset.amb.split('|'), b = ((M.banco || {})[c] || [])[Number(k)]; if (!b) return;
-  const v = numV(t.value); if (v !== '' && !(v > 0)) { aviso('Só número maior que zero.', 'bad'); desenhar(); return; } b[f] = v; mudou(); desenhar(); });   // F-036 (25/12): não muda a data da tara — senão este fornecedor virava a tara sugerida de hoje e mudava peso já lançado
+  const v = numV(t.value), erro = v !== '' && !(v > 0) ? 'Só número maior que zero.' : cadNumErro(f, v); if (erro) { aviso(erro, 'bad'); t.value = t.defaultValue; return; } b[f] = v; mudou(); desenhar(); });   // F-036 (25/12): não muda a data da tara — senão este fornecedor virava a tara sugerida de hoje e mudava peso já lançado
 document.addEventListener('click', e => { const t = e.target;
   if (t.closest && t.closest('#amPainel > summary')) { e.preventDefault(); amAberto = !amAberto; desenhar(); return; }
   if (t.id === 'amTodos') { amTodos = !amTodos; desenhar(); return; }
   if (t.id === 'amBanco') { cadAba = 'banco'; cadPend = true; } });
 const CADABAS = [['banco', 'Banco de tara'], ['pal', 'Paletização (amarração)'], ['mem', 'Memória de produtos'], ['backup', 'Backup e importação']];
 function filtroCad(txt) { return !cadBusca || txt.toLowerCase().includes(cadBusca); }
+/** F-007/F-234 (25/12): número impossível não entra no cadastro. Campo vazio continua valendo (apaga). */
+function cadNumErro(campo, v) {
+  if (v === '') return '';
+  if (campo === 'lay' || campo === 'alt') { const m = campo === 'lay' ? 60 : 30; return Number.isInteger(v) && v >= 1 && v <= m ? '' : (campo === 'lay' ? 'Caixas por camada' : 'Camadas') + ': número inteiro de 1 a ' + m + '.'; }
+  if (v < 0) return 'Não pode ser número negativo.';
+  if (campo === 'cx' && v > 50) return 'Tara da caixa é em quilos: ' + String(v).replace('.', ',') + ' kg é demais. Confira.';
+  return '';
+}
 function cIn(attr, v, w) { return '<input class="in" inputmode="decimal" ' + attr + ' value="' + esc(vaz(v) ? '' : String(v).replace(/^(-?\d+)\.(\d+)$/, '$1,$2')) + '" style="width:' + (w || 80) + 'px">'; }
 TELAS.cadastros = function () {
   let h = topo('Cadastros', 'Ficam guardados de um dia para o outro. A Triagem usa: o que você digitou hoje → Paletização → Memória de produtos. A tara vem do Banco de tara.');
@@ -99,6 +107,8 @@ $('v-cadastros').addEventListener('click', e => {
 });
 $('v-cadastros').addEventListener('change', async e => {
   const t = e.target;
+  if (t.dataset.bf && t.dataset.bf !== 'forn') { const erro = cadNumErro(t.dataset.bf, numV(t.value)); if (erro) { aviso(erro, 'bad'); t.value = t.defaultValue; return; } }
+  if (t.dataset.pf) { const erro = cadNumErro(t.dataset.pf, numV(t.value)); if (erro) { aviso(erro, 'bad'); t.value = t.defaultValue; return; } }
   if (t.dataset.bf) { const b = M.banco[t.dataset.bc][Number(t.dataset.bk)]; b[t.dataset.bf] = t.dataset.bf === 'forn' ? s_(t.value).trim() : numV(t.value); b.data = hojeBR(); mudou(); desenhar(); return; }
   if (t.dataset.pf) { const x = M.pal[t.dataset.pc]; x[t.dataset.pf] = numV(t.value); x.data = hojeBR(); mudou(); desenhar(); return; }
   if (t.id === 'bkArq' && t.files[0]) { try { const j0 = JSON.parse(await t.files[0].text()); if (j0.app !== 'NOX P2' || !(j0.enc || (j0.cad && j0.dia))) throw new Error('arquivo não é um backup do NOX P2'); const j = typeof segAbrirBackup === 'function' ? await segAbrirBackup(j0) : j0; if (!j.cad || !j.dia) throw new Error('backup vazio');
@@ -107,7 +117,7 @@ $('v-cadastros').addEventListener('change', async e => {
   if (t.id === 'xlArq' && t.files[0]) { try { importarPlanilha(XLSX.read(await t.files[0].arrayBuffer(), { type: 'array' })); } catch (err) { aviso('Não consegui ler a planilha: ' + err.message, 'bad'); } t.value = ''; }
 });
 $('v-cadastros').addEventListener('change', e => { if (e.target.id === 'cadPend') { cadPend = e.target.checked; desenhar(); } });
-$('v-cadastros').addEventListener('input', e => { if (e.target.id !== 'cadBusca') return; cadBusca = e.target.value.trim().toLowerCase(); const p = e.target.selectionStart; desenhar(); const b = $('cadBusca'); b.focus(); try { b.setSelectionRange(p, p); } catch (x) {} });
+$('v-cadastros').addEventListener('input', e => { if (e.target.id !== 'cadBusca') return; cadBusca = e.target.value.toLowerCase(); const p = e.target.selectionStart; desenhar(); const b = $('cadBusca'); b.focus(); try { b.setSelectionRange(p, p); } catch (x) {} });
 /** Lê as abas de cadastro da planilha de Triagem (.xlsx exportado do Google Planilhas). */
 function importarPlanilha(wb) {
   const aba = n => { const k = wb.SheetNames.find(x => normForn(x) === normForn(n)); return k ? XLSX.utils.sheet_to_json(wb.Sheets[k], { header: 1, raw: true, defval: '' }) : null; };

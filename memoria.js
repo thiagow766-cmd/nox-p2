@@ -14,12 +14,19 @@ function linhasCalculo(fat, fi) {
     lin[5].push(sem ? '—' : j(String(i.pcs), e => String(e.pcs))); lin[6].push(sem ? '—' : j(f3(i.emb), e => f3(e.emb))); lin[7].push(f3(v.te)); lin[8].push(f3(v.pal)); lin[9].push(f3(v.tt)); lin[10].push(f3(v.liq)); });
   return lin;
 }
+/** F-096/F-097 (25/12): lotes que não podem ir para a nota sem alguém olhar. */
+function mcProblemas(D) { const out = []; D.lojas.forEach(l => l.itens.forEach(i => { const v = calcVals(i);
+  if (v.liq < 0) out.push('Loja ' + l.loja + ' · ' + i.prod + ': peso líquido negativo (' + f3(v.liq) + ' kg)');
+  else if (!v.sem && i.cx > 0 && !(i.pcx > 0)) out.push('Loja ' + l.loja + ' · ' + i.prod + ': sem tara de caixa (só o palete foi descontado)'); })); return out; }
+function mcConferir(D, fazer) { const P = mcProblemas(D); if (!P.length) return fazer();
+  janela('Conferir antes de gerar', '<p>' + P.slice(0, 10).map(esc).join('<br>') + (P.length > 10 ? '<br>e mais ' + (P.length - 10) + '.' : '') + '</p>', [['Gerar mesmo assim', 'dng', () => { fazer(); }], ['Cancelar', '', null]], 1); }
 TELAS.memoria = function () {
   const D = pesoPreenchido(), sp = Object.keys(D.semPeso);
   let h = topo('Memória de cálculo', 'Uma memória por loja (padrão antigo: Pedido, Memória de Cálculo do Peso Líquido por lote e Legenda) e o Resumo para emissão de nota.',
     '<div class="bar" style="margin:0"><button class="bt pri" data-mc="pdf">PDF das memórias (1 loja por página)</button><button class="bt" data-mc="nota">PDF do resumo para nota</button><button class="bt" data-mc="docx">Word (.docx)</button></div>');
   if (!D.lojas.length) { $('v-memoria').innerHTML = h + semDados(S.recs.length ? 'Nenhum peso bruto digitado ainda. Preencha a <a href="#peso">Pesagem</a> primeiro.' : undefined); return; }
   if (sp.length) h += '<p class="msg bad">Ainda falta pesar: ' + sp.map(l => 'Loja ' + esc(l) + ' (' + D.semPeso[l] + ')').join(', ') + '. Essas linhas ficam fora da memória.</p>';
+  const P = mcProblemas(D); if (P.length) h += '<p class="msg bad">Confira antes de emitir a nota:<br>' + P.slice(0, 10).map(esc).join('<br>') + (P.length > 10 ? '<br>e mais ' + (P.length - 10) : '') + '</p>';
   if (S.mcTs) h += '<p class="hint">Memória marcada como gerada em ' + esc(S.mcTs) + '.</p>';
   h += '<h2>Resumo para emissão de nota — peso líquido</h2><div class="grid2">' + D.lojas.map(l => { const t = l.itens.reduce((a, i) => a + calcVals(i).liq, 0);
     return '<div class="tw"><table class="lt"><thead><tr><th colspan="3">Loja destino ' + esc(l.loja) + '</th></tr><tr><th>Nº pré-transf.</th><th>Produto</th><th class="n">Peso líquido</th></tr></thead><tbody>' + l.itens.map(i => '<tr><td>' + esc(i.pre) + '</td><td class="w">' + esc(i.prod) + '</td><td class="n">' + f3(calcVals(i).liq) + '</td></tr>').join('') + '<tr class="tot"><td>Total da loja ' + esc(l.loja) + '</td><td></td><td class="n">' + f3(t) + '</td></tr></tbody></table></div>'; }).join('') + '</div>';
@@ -34,10 +41,12 @@ TELAS.memoria = function () {
 function marcarMemoria() { const d = new Date(); if (typeof cpEnviar === 'function') { try { cpEnviar(); } catch (e) { console.error(e); } } S.mcTs = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); mudou(); }
 $('v-memoria').addEventListener('click', async e => {
   const b = e.target.closest('[data-mc]'); if (!b) return; const D = pesoPreenchido(); if (!D.lojas.length) { aviso('Nenhum peso bruto digitado.', 'bad'); return; }
+  mcConferir(D, async () => {
   const dia = stamp().slice(6, 8) + stamp().slice(4, 6) + stamp().slice(0, 4);
   if (b.dataset.mc === 'pdf') { const doc = pdfMemorias(D.lojas); if (doc && await baixarArquivo('MEMORIA_CALCULO_' + dia + '.pdf', doc.output('arraybuffer'))) { marcarMemoria(); desenhar(); } }
   else if (b.dataset.mc === 'nota') { const doc = pdfResumoNota(D.lojas); if (doc) await baixarArquivo('RESUMO_PARA_NOTA_' + dia + '.pdf', doc.output('arraybuffer')); }
   else if (b.dataset.mc === 'docx') { if (!window.JSZip) { aviso(semLib('o gerador de Word'), 'bad'); return; } const blob = await montarDocx(montarDocxXml(D.lojas, turnoBR())); if (await baixarArquivo('MEMORIA_CALCULO_' + dia + '.docx', blob)) { marcarMemoria(); desenhar(); } }
+  });
 });
 /* ---------- Word (.docx) montado em XML, igual à planilha: paisagem, uma loja por página ---------- */
 function xe(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }

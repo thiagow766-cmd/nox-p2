@@ -22,10 +22,10 @@ const MILHAR = /(^|[^\d.,])[1-9]\d{0,2}(\.\d{3})+(?![\d,.])/;
 const milharTxt = v => 'Ficou em dúvida: "' + v + '" é ' + v.replace(/\./g, '') + ' ou ' + v.replace('.', ',') + '? Digite sem o ponto (milhar) ou com vírgula (decimal).';
 const numAntes = new WeakMap();
 function numErro(t) {
-  if (!t || !t.matches || !t.matches('input[inputmode="decimal"], input[inputmode="numeric"]') || t.matches('[data-pk], [data-obq], [data-nfq], [type="password"]')) return '';
+  if (!t || !t.matches || !t.matches('input[inputmode="decimal"], input[inputmode="numeric"]') || t.matches('[data-pk], [data-obq], [data-nfq], [data-af], [type="password"]')) return '';   // estes já avisam e mantêm o anterior do jeito deles
   const v = String(t.value).trim(); if (!v || t.value === t.defaultValue) return '';
   if (/[^\d\s.,+\-*\/xX×÷()=R$%]/.test(v)) return '"' + v + '" tem letra: não gravei.';
-  if (t.inputMode === 'decimal' && !t.matches('[data-kg]') && MILHAR.test(v)) return milharTxt(v) + ' Não gravei.';
+  if (t.inputMode === 'decimal' && !t.matches('[data-kg], [data-df]') && MILHAR.test(v)) return milharTxt(v) + ' Não gravei.';   // Expedição e Divergências já leem '1.068' como mil e sessenta e oito
   return '';
 }
 function numGuarda(e) {
@@ -36,7 +36,7 @@ function numGuarda(e) {
   e.stopImmediatePropagation();
   t.value = numAntes.has(t) ? numAntes.get(t) : t.defaultValue;
   if (t.dataset.ik) t.dispatchEvent(new Event('input', { bubbles: true }));   // Inventário grava enquanto digita: volta o anterior
-  aviso(erro + (t.value ? ' Continua ' + t.value + '.' : ''), 'bad'); try { t.select(); } catch (x) {}
+  aviso(erro + (t.value ? ' Continua ' + t.value + '.' : ''), 'bad'); if (e.type === 'keydown') try { t.select(); } catch (x) {}   // no Tab/clique o cursor segue
 }
 if (typeof window !== 'undefined' && window.addEventListener) {
   window.addEventListener('focusin', e => { const t = e.target; if (t && t.matches && t.matches('input[inputmode]')) numAntes.set(t, t.value); }, true);
@@ -287,7 +287,7 @@ function montarItens() {
       kgcx: pick('kgcx'), lay: pick('lay'), alt: pick('alt'), uncx: pick('uncx'), semSug: !!d.semSug, origem: {} };
     const p = palDe(i);   // o que foi digitado HOJE vale mais; depois a Paletização (mestre); depois a Memória
     if (p) {
-      if ((vaz(d.lay) || vaz(d.alt)) && !vaz(p.lay) && !vaz(p.alt)) { i.lay = p.lay; i.alt = p.alt; i.origem.lay = 'pal'; }
+      if ((vaz(d.lay) || vaz(d.alt)) && !vaz(p.lay) && !vaz(p.alt)) { if (vaz(d.lay)) i.lay = p.lay; if (vaz(d.alt)) i.alt = p.alt; i.origem.lay = 'pal'; }   // F-037: campo a campo, o digitado hoje vale
       if (vaz(d.uncx) && !vaz(p.uncx)) { i.uncx = p.uncx; i.origem.uncx = 'pal'; }
       if (vaz(i.kgcx) && !vaz(p.kgcx)) { i.kgcx = p.kgcx; i.origem.kgcx = 'pal'; }
     }
@@ -300,7 +300,7 @@ function montarItens() {
     // Se o banco tem a amarração deste fornecedor e hoje ninguém digitou outra, vale a dele (em vez da Paletização geral).
     // kg médio da caixa do FORNECEDOR do dia (14/12): se hoje ninguém digitou, vale a média deste fornecedor (banco ou médias)
     if (i.tipo === 'peso' && vaz(d.kgcx) && i.taraEf && s_(i.taraEf.forn).trim()) { const fb = bancoDe(i).find(b => normForn(b.forn) === normForn(i.taraEf.forn) && pos(b.kgcx)), mf = mediaForn(i.cod, i.taraEf.forn), kf = fb ? fb.kgcx : mf && pos(mf.final) ? mf.final : ''; if (pos(kf)) { i.kgcx = Number(kf); i.origem.kgcx = 'forn'; } }
-    if (i.tipo === 'peso' && (vaz(d.lay) || vaz(d.alt)) && i.taraEf && s_(i.taraEf.forn).trim()) { const bf = bancoDe(i).find(b => normForn(b.forn) === normForn(i.taraEf.forn) && pos(b.lay) && pos(b.alt)); if (bf) { i.lay = bf.lay; i.alt = bf.alt; i.origem.lay = 'forn'; } }
+    if (i.tipo === 'peso' && (vaz(d.lay) || vaz(d.alt)) && i.taraEf && s_(i.taraEf.forn).trim()) { const bf = bancoDe(i).find(b => normForn(b.forn) === normForn(i.taraEf.forn) && pos(b.lay) && pos(b.alt)); if (bf) { if (vaz(d.lay)) i.lay = bf.lay; if (vaz(d.alt)) i.alt = bf.alt; i.origem.lay = 'forn'; } }
     i.calc = calc(i);
     return i;
   });
@@ -309,8 +309,10 @@ function montarItens() {
 /** Ao mexer na Triagem: grava Memória, Banco de tara e Paletização (como o "Salvar" da planilha). */
 function gravarCadastros(i) {
   const d = i.d, t = i.tipo; if (t !== 'unidade' && t !== 'peso') return;
-  M.mem[i.cod] = { prod: i.prod, tipo: t, kg: t === 'peso' ? numV(d.kg) : '', kgcx: t === 'peso' ? numV(i.kgcx) : numV(M.mem[i.cod] && M.mem[i.cod].kgcx), lay: numV(i.lay), alt: numV(i.alt), uncx: numV(i.uncx), pf: d.pf ? 1 : '' };
-  if (!vaz(d.lay) || !vaz(d.uncx) || (t === 'peso' && !vaz(d.kgcx))) palAtualizar([{ cod: i.cod, prod: i.prod, tipo: t, forn: (d.tara || {}).forn, lay: d.lay, alt: d.alt, kgcx: t === 'peso' ? d.kgcx : '', uncx: d.uncx }]);
+  // F-092 (25/12): o "1 por caixa" do atacado vale só para o pedido do atacado; não vira o Un/cx do produto
+  const um = d.atac && numV(i.uncx) === 1, uncxCad = um ? numV(M.mem[i.cod] && M.mem[i.cod].uncx) : numV(i.uncx);
+  M.mem[i.cod] = { prod: i.prod, tipo: t, kg: t === 'peso' ? numV(d.kg) : '', kgcx: t === 'peso' ? numV(i.kgcx) : numV(M.mem[i.cod] && M.mem[i.cod].kgcx), lay: numV(i.lay), alt: numV(i.alt), uncx: uncxCad, pf: d.pf ? 1 : '' };
+  if (!vaz(d.lay) || !vaz(d.uncx) || (t === 'peso' && !vaz(d.kgcx))) palAtualizar([{ cod: i.cod, prod: i.prod, tipo: t, forn: (d.tara || {}).forn, lay: d.lay, alt: d.alt, kgcx: t === 'peso' ? d.kgcx : '', uncx: um ? '' : d.uncx }]);
 }
 /** Grava no Banco de tara as taras digitadas no produto (no Novo dia ou pelo botão "Salvar no banco"). */
 function bancarItem(i) {

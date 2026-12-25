@@ -63,11 +63,13 @@ function rendDia(dia, l) {
 /** Texto da coluna PESOS com o açougue junto (tela, PDF e planilha). */
 const pesosTxt = x => [s_(x.r.pesos).trim(), x.rend && x.rend.tot ? x.rend.txt + ' (açougue)' : ''].filter(Boolean).join(' + ');
 /** Números do dia: por loja, por colaborador e totais (as fórmulas das abas DIA). */
+function expTrocarEquipe(E, nova) { const tem = new Set(nova.map(normE)); E.saiu = (E.saiu || []).concat(E.equipe || []).filter((n, i, L) => !tem.has(normE(n)) && L.findIndex(x => normE(x) === normE(n)) === i); E.equipe = nova; }
 function calcExp(dia) {
-  const E = expM(), eq = new Set(E.equipe.map(normE)), lojas = E.lojas.slice();
+  const E = expM(), sai = (E.saiu || []).filter(n => !E.equipe.some(x => normE(x) === normE(n))), eq = new Set(E.equipe.concat(sai).map(normE)), lojas = E.lojas.slice();
   Object.keys((dia && dia.L) || {}).concat((dia && dia.lojasPed) || [], Object.values((dia && dia.rend) || {}).flatMap(c => Object.keys(c.lojas || {}))).forEach(l => { if (lojas.indexOf(l) < 0) lojas.push(l); });
   lojas.sort((a, b) => Number(a) - Number(b));
-  const col = {}; E.equipe.forEach(n => { col[normE(n)] = { nome: n, sep: 0, atac: 0, fifo: 0, pesos: 0, cUni: 0, cPeso: 0, cTot: 0 }; });
+  // F-170 (25/12): quem saiu da equipe continua contando no que já foi lançado; só some se não tiver nada no período
+  const col = {}; E.equipe.concat(sai).forEach((n, i) => { col[normE(n)] = { nome: n, saiu: i >= E.equipe.length, sep: 0, atac: 0, fifo: 0, pesos: 0, cUni: 0, cPeso: 0, cTot: 0 }; });
   const T = { itens: 0, kg: 0, lojas: 0, atac: 0, fifo: 0, conf: 0, atend: 0, pend: 0, lotes: 0, itPesos: 0 };
   const L = lojas.map(l => { const r = expLinha(dia, l), al = [], lidos = {};
     EXP_LANC.forEach((k, j) => { const x = lidos[k] = lerCelula(r[k]);
@@ -91,7 +93,7 @@ function calcExp(dia) {
     if (normE(r.sep)) T.lojas++; if (normE(r.atac)) T.atac++; T.fifo += lidos.fifo.total; if (lerConf(r.cTot).length) T.conf++; if (!vazia) T.atend++;
     const alertas = [...new Set(al)]; if (alertas.length) T.pend++;
     return { loja: l, r, itens, kg, alertas, info, rend: rd }; });
-  const C = Object.values(col).map(c => Object.assign(c, { totConf: c.cUni + c.cPeso + c.cTot, itens: c.sep + c.atac + c.fifo + c.pesos }));
+  const C = Object.values(col).map(c => Object.assign(c, { totConf: c.cUni + c.cPeso + c.cTot, itens: c.sep + c.atac + c.fifo + c.pesos })).filter(c => !c.saiu || c.itens || c.totConf);
   return { L, C, T };
 }
 function datasExp() { return Object.keys(expM().dias).filter(d => { const x = expM().dias[d]; return x && (Object.keys(x.L).some(l => Object.values(x.L[l]).some(v => !vaz(v))) || Object.keys(x.rend || {}).length); }).sort(); }
@@ -191,7 +193,7 @@ function tabelaColab(C, comDias) {
 /** Soma dias: por colaborador, por dia e por loja. */
 function agregarExp(datas) {
   const E = expM(), col = {}, porDia = [], porLoja = {};
-  E.equipe.forEach(n => { col[normE(n)] = { nome: n, sep: 0, atac: 0, fifo: 0, pesos: 0, cUni: 0, cPeso: 0, cTot: 0, totConf: 0, itens: 0, dias: 0 }; });
+  E.equipe.concat((E.saiu || []).filter(n => !E.equipe.some(x => normE(x) === normE(n)))).forEach((n, i) => { col[normE(n)] = { nome: n, saiu: i >= E.equipe.length, sep: 0, atac: 0, fifo: 0, pesos: 0, cUni: 0, cPeso: 0, cTot: 0, totConf: 0, itens: 0, dias: 0 }; });
   const T = { itens: 0, kg: 0, lojas: 0, conf: 0, atend: 0, pend: 0, itPesos: 0, totConf: 0 };
   datas.forEach(d => { const X = calcExp(expDia(d));
     X.C.forEach(c => { const o = col[normE(c.nome)]; ['sep', 'atac', 'fifo', 'pesos', 'cUni', 'cPeso', 'cTot', 'totConf', 'itens'].forEach(k => { o[k] += c[k]; }); if (c.itens || c.totConf) o.dias++; });
@@ -200,7 +202,7 @@ function agregarExp(datas) {
     ['itens', 'kg', 'lojas', 'conf', 'atend', 'pend', 'itPesos'].forEach(k => { T[k] += X.T[k]; }); T.totConf += tc;
     X.L.forEach(x => { if (x.itens === '' && !x.kg) return; const p = porLoja[x.loja] = porLoja[x.loja] || { loja: x.loja, itens: 0, itP: 0, kg: 0, dias: 0 };
       p.itens += x.itens || 0; p.itP += lerCelula(x.r.pesos).total + (x.rend ? x.rend.tot : 0); p.kg += x.kg; p.dias++; }); });
-  return { C: Object.values(col), porDia, porLoja: ordL(porLoja).map(l => porLoja[l]), T };
+  return { C: Object.values(col).filter(c => !c.saiu || c.itens || c.totConf), porDia, porLoja: ordL(porLoja).map(l => porLoja[l]), T };
 }
 /* ---------- quem mais fez: pontos e polivalência (item 10, 06/12) ----------
    Pontos = 1 por item separado (Separador, Atacado, FIFO, Pesos) + 1 por loja conferida (Conf. unid., Conf. peso, Conf. total).
@@ -279,7 +281,7 @@ function importarPlanilhaExp(buf) {
   const wb = XLSX.read(buf, { type: 'array' }), E = expM(); let nd = 0, nl = 0; const eq = [], datas = [];
   const cfg = wb.Sheets.CONFIG; if (cfg) { const v = XLSX.utils.sheet_to_json(cfg, { header: 1, raw: false, defval: '' });
     v.slice(1, 61).forEach(r => { const n = s_(r[0]).trim(); if (n && n !== '-' && eq.indexOf(n) < 0) eq.push(n); }); if (v[3] && s_(v[3][2]).trim()) E.confAuto = s_(v[3][2]).trim(); }
-  if (eq.length) E.equipe = eq;
+  if (eq.length) expTrocarEquipe(E, eq);
   wb.SheetNames.filter(n => /^DIA \d+$/.test(n)).forEach(n => { const v = XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: '' });
     const m = /(\d{2})\/(\d{2})\/(\d{4})/.exec(s_(v[0] && v[0][0])); if (!m) return; const d = m[3] + '-' + m[2] + '-' + m[1], dia = E.dias[d] = E.dias[d] || { L: {} }; nd++; datas.push(d);
     // Mescla: célula preenchida na planilha substitui; célula vazia na planilha NÃO apaga o que já está no app (ex.: o dia do turno).
@@ -296,8 +298,9 @@ function importarPlanilhaExp(buf) {
   return { nd, nl, eq: eq.length, datas };
 }
 
-function escolherModo(titulo, txt, fazer) {
-  janela(titulo, '<p>' + txt + '</p><label class="f">Quando a loja já tem KG<select class="in" id="expModo"><option value="somar">Somar ao KG que já está no dia</option><option value="subst">Substituir</option><option value="vazias">Lançar só nas lojas sem KG</option></select></label>',
+function escolherModo(titulo, txt, fazer, lojas) {
+  const dia = expDia(expData), com = (lojas || []).filter(l => pos(expLinha(dia, l).kg));   // F-169 (25/12): quem já tem KG não é somado sem pedir
+  janela(titulo, '<p>' + txt + '</p>' + (com.length ? '<p><b>Já têm KG neste dia:</b> loja ' + esc(com.join(', ')) + '. "Somar" soma de novo por cima.</p>' : '') + '<label class="f">Quando a loja já tem KG<select class="in" id="expModo"><option value="somar">Somar ao KG que já está no dia</option><option value="subst">Substituir</option><option value="vazias"' + (com.length ? ' selected' : '') + '>Lançar só nas lojas sem KG</option></select></label>',
     [['Lançar', 'pri', () => fazer($('expModo').value)], ['Cancelar']]);
 }
 function importarDocxExp(fs) {
@@ -310,7 +313,7 @@ function importarDocxExp(fs) {
       escolherModo('Importar memória de cálculo', ks.length + ' loja(s) em ' + lst.length + ' arquivo(s) para ' + esc(dataLonga(expData)) + '.' + (datas.length ? '<br><span class="hint">Data nos arquivos: ' + esc(datas.join(' · ')) + '</span>' : ''), modo => {
         const res = { ok: [], pul: [], rep: [] };
         lst.forEach(a => { const sub = {}; ks.filter(k => por[k].arq === a.nome).forEach(k => { sub[por[k].loja] = por[k]; }); const r = lancarKg(expData, sub, modo); ['ok', 'pul', 'rep'].forEach(x => res[x].push(...r[x])); });
-        desenhar(); aviso(resumoLanc(res)); }); })
+        desenhar(); aviso(resumoLanc(res)); }, [...new Set(ks.map(k => por[k].loja))]); })
     .catch(er => aviso('Não consegui ler: ' + er.message, 'bad'));
 }
 
@@ -446,15 +449,23 @@ function desenharPainel() {
     '<div class="hint" style="margin-top:' + (conf ? '12px' : '0') + '">Fica registrado como (pode editar):</div><input class="in prev" id="pnTxt" value="' + esc(v) + '">' +
     '<div class="bar" style="margin:0"><button class="bt sm" id="pnLimpa">Limpar célula</button><button class="bt sm" id="pnFecha">Fechar</button></div></div>';
 }
-function lerPainel() {
+function lerPainel(refazer) {
   const { k } = expSel, conf = EXP_CONF.indexOf(k) >= 0, nomes = [];
   document.querySelectorAll('#pnL [data-pn]').forEach(c => { if (c.checked) nomes.push(c.dataset.pn); });
   if (conf) return nomes.join(', ');
   const q = n => { const el = document.querySelector('#pnL [data-pq="' + n + '"]'); return el && el.value.replace(/\D/g, '') ? Number(el.value.replace(/\D/g, '')) : null; };
   const it = nomes.map(n => ({ n, q: q(n) }));
+  // F-167 (25/12): célula com grupos diferentes (ex.: "A 10, B 8 + C 5") não é remontada; só muda o nome mexido
+  const G = gruposDe(expLinha(expDia(expData), expSel.l)[k] || '');
+  if (!refazer && G.length > 1 && G.some(g => g.length > 1)) {
+    const novo = new Map(it.map(x => [x.n, x.q])), ja = new Set();
+    const F = G.map(g => g.filter(x => novo.has(x.n)).map(x => { ja.add(x.n); return { n: x.n, q: novo.get(x.n) }; })).filter(g => g.length);
+    it.filter(x => !ja.has(x.n)).forEach(x => F.push([x]));
+    return textoGrupos(F);
+  }
   return textoGrupos(expPn.modo === 'sep' ? it.map(x => [x]) : [it]);
 }
-function salvarPainel() { if (!expSel) return; const v = lerPainel(); gravarCel(expData, expSel.l, expSel.k, v); const r = expLinha(expDia(expData), expSel.l); $('pnTxt').value = r[expSel.k] || ''; atualizarDia(); }
+function salvarPainel(refazer) { if (!expSel) return; const v = lerPainel(refazer); gravarCel(expData, expSel.l, expSel.k, v); const r = expLinha(expDia(expData), expSel.l); $('pnTxt').value = r[expSel.k] || ''; atualizarDia(); }
 function moverSel(dl, dk) {
   const L = calcExp(expDia(expData)).L.map(x => x.loja), K = EXP_COLS.map(c => c[0]);
   if (!expSel) expSel = { l: L[0], k: K[0] };
@@ -523,7 +534,7 @@ $('v-expedicao').addEventListener('click', async e => {
     if (fds) { if (at === 'x') delete cfg.dias[d]; else cfg.dias[d] = 'x'; } else cfg.dias[d] = at === 'u' ? 'f' : 'u';
     if (mesCfg(ym)) salvar(); desenhar(); return; }
   const cel = t.closest('[data-cl]'); if (cel) { expSel = { l: cel.dataset.cl, k: cel.dataset.ck }; atualizarDia(); desenharPainel(); return; }
-  const rr = t.closest('[data-r]'); if (rr && expSel) { expPn.modo = rr.dataset.r; document.querySelectorAll('#pnR button').forEach(b => b.classList.toggle('on', b === rr)); salvarPainel(); return; }
+  const rr = t.closest('[data-r]'); if (rr && expSel) { expPn.modo = rr.dataset.r; document.querySelectorAll('#pnR button').forEach(b => b.classList.toggle('on', b === rr)); salvarPainel(true); return; }
   const qm = t.closest('#qkM [data-m]'); if (qm) { expQk.modo = qm.dataset.m; document.querySelectorAll('#qkM button').forEach(b => b.classList.toggle('on', b === qm)); return; }
   if (t.id === 'qkGo') { lancarRapido(); return; }
   if (t.id === 'pnLimpa' && expSel) { gravarCel(expData, expSel.l, expSel.k, ''); atualizarDia(); desenharPainel(); return; }
@@ -533,7 +544,9 @@ $('v-expedicao').addEventListener('click', async e => {
     atualizarDia(); aviso(EXP_CURTO[expSel.k] + ' aplicado em ' + ls.length + ' loja(s).'); return; }
   if (t.id === 'expPrevD' || t.id === 'expProxD') { const ds = diasDisponiveis(), i = ds.indexOf(expData) + (t.id === 'expPrevD' ? -1 : 1); if (ds[i]) { expData = ds[i]; expSel = null; desenhar(); } return; }
   if (t.id === 'expRep') { repetirConferentes(); return; }
-  if (t.id === 'expApp') { const P = expDoApp(), kgL = {}; ordL(P).forEach(l => { if (P[l].kg) kgL[l] = P[l]; });
+  // F-168 (25/12): o peso do app é do turno aberto; vai para o dia dele, não para o dia que está na tela
+  if (t.id === 'expApp') { if (S.turno && expData !== S.turno) { expData = S.turno; expSel = null; desenhar(); aviso('Mostrando o dia ' + br(S.turno) + ', que é o do turno aberto no app.'); }
+    const P = expDoApp(), kgL = {}; ordL(P).forEach(l => { if (P[l].kg) kgL[l] = P[l]; });
     const quemPesa = normE(expM().confAuto) || normE(expM().equipe[0] || '');
     escolherModo('Puxar do dia do app (' + turnoBR() + ')', Object.keys(kgL).length + ' loja(s) com peso líquido na memória de cálculo do app. Também preenche Pesos com “' + (quemPesa || '—') + ' + nº de lotes” e, só onde estiver vazio, Separador com os colaboradores anotados na Separação (nº de produtos unitários) e Atacado (nº de produtos do atacado).', modo => {
       // Pesos automático: só se estiver vazio ou se ainda for o próprio valor automático anterior ("NOME n" com n = lotes de antes).
@@ -543,14 +556,14 @@ $('v-expedicao').addEventListener('click', async e => {
         if (!a.pesos || a.pesos === quemPesa + ' ' + a.lotes) { const novo = quemPesa + ' ' + r.lotes; if (normE(r.pesos) !== novo) { r.pesos = novo; syncConfPeso(r); np++; } } });
       ordL(P).forEach(l => { const p = P[l]; if (!p.colab) return; const nomes = lerConf(normLanc(p.colab, true)); if (!nomes.length) return; const r = dia.L[l] = dia.L[l] || {};
         if (!r.sep && p.nU) { r.sep = nomes.map(n => n + ' ' + p.nU).join(', '); ns++; } if (!r.atac && p.nA) r.atac = nomes.map(n => n + ' ' + p.nA).join(', '); });
-      salvar(); desenhar(); aviso(resumoLanc(res) + (np ? ' Pesos preenchido em ' + np + ' loja(s).' : '') + (ns ? ' Separador preenchido em ' + ns + ' loja(s).' : '')); }); return; }
+      salvar(); desenhar(); aviso(resumoLanc(res) + (np ? ' Pesos preenchido em ' + np + ' loja(s).' : '') + (ns ? ' Separador preenchido em ' + ns + ' loja(s).' : '')); }, Object.keys(kgL)); return; }
   if (t.id === 'expPdf') { const doc = gerarPdf([folhaExpDia(expData)], 'l'); if (doc) await baixarArquivo('EXPEDICAO_' + expData.replace(/-/g, '') + '.pdf', doc.output('arraybuffer')); return; }
   if (t.id === 'mesXls') { if (!window.XLSX) { aviso(semLib('o gerador de planilha'), 'bad'); return; } await baixarArquivo('CONTROLE_DE_EXPEDICAO_' + nomeMes(expMes).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\W+/g, '_') + '.xlsx', planilhaMes(expMes)); return; }
   if (t.id === 'expEqSalvar') { const E = expM(), eq = [], lj = [];
     $('expEq').value.split('\n').forEach(n => { n = normE(n); if (n && n !== '-' && eq.indexOf(n) < 0) eq.push(n); });
     $('expLj').value.split(/[\n,;]/).forEach(n => { n = n.replace(/\D/g, ''); if (n && lj.indexOf(n) < 0) lj.push(n); });
     if (!eq.length) { aviso('A equipe não pode ficar vazia.', 'bad'); return; }
-    E.equipe = eq; E.lojas = lj.sort((a, b) => Number(a) - Number(b)); E.confAuto = normE($('expCA').value); salvar(); desenhar(); aviso('Equipe e lojas salvas.'); }
+    expTrocarEquipe(E, eq); E.lojas = lj.sort((a, b) => Number(a) - Number(b)); E.confAuto = normE($('expCA').value); salvar(); desenhar(); aviso('Equipe e lojas salvas.'); }
 });
 function addNomes(txt, novos) { let v = txt; lerConf(novos).forEach(n => { v = addNome(v, n, null, 'junto', true); }); return v; }
 $('v-expedicao').addEventListener('change', e => {

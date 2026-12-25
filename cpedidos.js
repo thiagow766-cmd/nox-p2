@@ -191,9 +191,14 @@ $('v-cpedidos').addEventListener('change', async e => {
   else if (t.id === 'cpXl' && t.files[0]) { try { const wb = XLSX.read(await t.files[0].arrayBuffer(), { type: 'array' }), nome = wb.SheetNames.find(n => normForn(n) === normForn('Pedido x Enviado'));
       if (!nome) throw new Error('não achei a aba "Pedido x Enviado"');
       const dt = v => typeof v === 'number' ? (() => { const d = XLSX.SSF.parse_date_code(v); return String(d.d).padStart(2, '0') + '/' + String(d.m).padStart(2, '0') + '/' + d.y; })() : s_(v);
-      const rows = XLSX.utils.sheet_to_json(wb.Sheets[nome], { header: 1, raw: true, defval: '' }).slice(1).filter(r => dnum(dt(r[0]))).map(r => { const x = r.slice(0, 18); while (x.length < 18) x.push(''); x[0] = dt(x[0]); x[2] = dt(x[2]); x[3] = dt(x[3]); [4, 5, 6].forEach(k => { x[k] = s_(x[k]); }); return x; });
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[nome], { header: 1, raw: true, defval: '' }).slice(1).filter(r => dnum(dt(r[0]))).map(r => { const x = r.slice(0, 18); while (x.length < 18) x.push(''); x[0] = dt(x[0]); x[2] = dt(x[2]); x[3] = dt(x[3]); [4, 5, 6].forEach(k => { x[k] = s_(x[k]); });
+        // F-193 (25/12): número escrito como texto na planilha ("1.068,5") não pode virar 0
+        [11, 12, 13, 14].forEach(k => { if (typeof x[k] !== 'string' || !x[k].trim()) return; let v = x[k].trim().replace(/\s|%/g, ''); v = /,/.test(v) ? v.replace(/\./g, '').replace(',', '.') : /^-?\d{1,3}(\.\d{3})+$/.test(v) ? v.replace(/\./g, '') : v; if (v !== '' && !isNaN(Number(v))) x[k] = Number(v); }); return x; });
       const turnosNovos = new Set(rows.map(r => r[0])), mant = (M.cp || []).filter(r => !turnosNovos.has(r[0]));
-      M.cp = mant.concat(rows).sort((a, b) => dnum(a[0]) - dnum(b[0]) || Number(a[4]) - Number(b[4]) || s_(a[7]).localeCompare(s_(b[7]))); mudou(); aviso(rows.length + ' linhas de ' + turnosNovos.size + ' turnos trazidas da planilha.');
+      const gravar = () => { M.cp = mant.concat(rows).sort((a, b) => dnum(a[0]) - dnum(b[0]) || Number(a[4]) - Number(b[4]) || s_(a[7]).localeCompare(s_(b[7]))); mudou(); aviso(rows.length + ' linhas de ' + turnosNovos.size + ' turnos trazidas da planilha.'); desenhar(); };
+      // F-192 (25/12): turno que já está no controle só é trocado depois de confirmar
+      const antes = (M.cp || []).filter(r => turnosNovos.has(r[0])), dos = [...new Set(antes.map(r => r[0]))];
+      if (!dos.length) gravar(); else janela('Trocar turno(s) já guardado(s)?', '<p>A planilha substitui estes turnos:</p><p>' + dos.slice(0, 12).map(d => '<b>' + esc(d) + '</b>: ' + antes.filter(r => r[0] === d).length + ' linha(s) guardada(s), a planilha traz ' + rows.filter(r => r[0] === d).length).join('<br>') + (dos.length > 12 ? '<br>e mais ' + (dos.length - 12) + ' turno(s).' : '') + '</p>', [['Trocar', 'dng', gravar], ['Cancelar', '', null]], 1);
     } catch (err) { aviso('Não consegui ler a planilha: ' + err.message, 'bad'); } t.value = ''; }
   else return;
   desenhar();

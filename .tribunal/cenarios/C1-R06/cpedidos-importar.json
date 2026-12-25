@@ -31,6 +31,17 @@
   {
    "tecla": "Enter",
    "espera": {
+    "janela": {
+     "contem": "Trocar turno"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
     "js": "(M.cp||[]).some(r=>r[0]==='10/12/2026')"
    }
   },

@@ -41,7 +41,9 @@
   {
    "tecla": "Enter",
    "espera": {
-    "js": "(M.cp||[]).some(r=>r[0]==='10/12/2026')"
+    "janela": {
+     "contem": "Trocar turno"
+    }
    }
   },
   {
@@ -56,9 +58,15 @@
    "esperar": 900
   },
   {
-   "tecla": "Control+z",
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
    "conferir": {
-    "js": "M.cp.filter(r=>r[0]==='17/12/2026').length>100"
+    "js": "M.cp.filter(r=>r[0]==='17/12/2026').length>100",
+    "nome": "cancelar não troca nada"
    }
   }
  ],

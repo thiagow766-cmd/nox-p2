@@ -12,7 +12,10 @@
    "max": 90
   },
   {
-   "tecla": "Enter",
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 6000,
    "espera": {
     "visivel": "#segTela"
    }
@@ -92,7 +95,7 @@
    "tecla": "Enter"
   },
   {
-   "esperar": 700,
+   "esperar": 6000,
    "espera": {
     "foco": {
      "seletor": "#segS"

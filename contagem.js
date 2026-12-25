@@ -2,7 +2,7 @@
    quantos paletes saíram para cada loja, quem contou e quem conferiu a saída (duas colunas, 09/12), e as viagens (1ª e 2ª, até 5 caminhões cada).
    Fica guardada por dia em M.contagem[turno] (não some no Novo dia). */
 'use strict';
-let contData = null, ctFoco = null;   // célula com o foco (para continuar nela depois de redesenhar)
+let contData = null, contTurno = null, ctFoco = null;   // célula com o foco (para continuar nela depois de redesenhar)
 const CONT_VIAGENS = 2, CONT_CAMINHOES = 5;
 function contDia(d, criar) {
   M.contagem = M.contagem || {};
@@ -23,7 +23,7 @@ function contTotais(d) {
   return { lojas: L.length, pal, semQuem, foraViagem: L.filter(l => !nasViagens.has(l)) };
 }
 TELAS.contagem = function () {
-  if (!contData) contData = S.turno || isoHoje();
+  if (!contData || contTurno !== S.turno) { contData = S.turno || isoHoje(); contTurno = S.turno; ctFoco = null; }   // F-205: depois do Novo dia a contagem vai para o turno novo
   const d = contData, c = contDia(d) || { lojas: {}, viagens: Array.from({ length: CONT_VIAGENS }, () => Array.from({ length: CONT_CAMINHOES }, () => ({ cam: '', lojas: '' }))) };
   const eq = typeof expM === 'function' ? expM().equipe : [], T = contTotais(d);
   const opt = v => '<option value=""></option>' + eq.map(n => '<option' + (normE(n) === normE(v) ? ' selected' : '') + '>' + esc(n) + '</option>').join('');
