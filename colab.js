@@ -52,7 +52,7 @@ const ptsValor = k => k === 'tol' ? DIV_TOL_KG : PTS[k], ptsPadrao = k => k === 
 if (typeof calcDiv === 'function') { const _cd = calcDiv; calcDiv = function () { ptsAplicar(); return _cd.apply(this, arguments); }; }
 TELAS.pontuacao = function () {
   ptsAplicar(); const H = ((M && M.pontosCfgHist) || []).slice(-30).reverse();
-  let h = topo('Sistema de pontuação', 'O valor de cada regra dos pontos. Ao mudar, todos os quadros (Painel da expedição, Relatórios, Modo TV, Colaboradores) passam a contar com o valor novo, inclusive os dias anteriores.');
+  let h = topo('Sistema de pontuação', 'O valor de cada regra dos pontos. Ao mudar, todos os quadros (Painel da expedição, Relatórios, Colaboradores) passam a contar com o valor novo, inclusive os dias anteriores.');
   const linha = r => { const v = ptsValor(r[0]), p = ptsPadrao(r[0]); return '<tr><td><b>' + esc(r[1]) + '</b></td><td class="n"><input class="in" inputmode="decimal" data-ptcfg="' + r[0] + '" value="' + esc(String(v).replace('.', ',')) + '" style="width:80px' + (v !== p ? ';outline:2px solid var(--amb)' : '') + '"></td><td class="hint">' + esc(r[2]) + '</td><td class="n hint">' + esc(String(p).replace('.', ',')) + '</td><td class="hint">' + esc(r[3]) + '</td></tr>'; };
   h += '<div class="card"><div class="tw" style="border:0;box-shadow:none"><table class="lt ptDet"><thead><tr><th>Regra</th><th class="n">Valor</th><th>Unidade</th><th class="n">Padrão</th><th>Para quem / quando</th></tr></thead>' +
     PTS_GRUPOS.map(g => '<tbody class="ptGr"><tr class="ptGrT"><td colspan="5"><b>' + esc(g[0]) + '</b> <span class="hint">· ' + esc(g[1]) + '</span></td></tr>' + g[2].map(k => linha(PTS_REGRAS.find(r => r[0] === k))).join('') + '</tbody>').join('') +

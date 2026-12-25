@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 25/12/2026, 16:55 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 decisão(ões), 436 teste(s) salvos
+Atualizada em 25/12/2026, 17:03 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 decisão(ões), 436 teste(s) salvos
 
 ## Onde paramos
 
@@ -10,7 +10,7 @@ Atualizada em 25/12/2026, 16:55 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 
 - **Última fechada:** C1-REL1 · Relatório final do ciclo 1 gerado, revisado pelo Juiz (no rascunho) e pelo Diabo, com as correções aplicadas. Versão pública em .tribunal/relatorios/C1-relatorio.md.
 - **Rodadas do Tribunal no ciclo:** 10 de 10 · próximas etapas: Red Team e relatório final
 
-## Corrigidos aguardando re-teste (144)
+## Corrigidos aguardando re-teste (145)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -151,6 +151,7 @@ Atualizada em 25/12/2026, 16:55 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 
 | F-227 | baixa | Rendimento carne | layout / visual | Rendimento carne: no monitor 1536x864 a coluna Quem separou fica cortada e o botão × fica fora da tela | corrigido | C1-R07 |
 | F-251 | baixa | Relatórios | layout / visual | Relatórios: quando o período anterior não tem peso, o texto para a gerência sai com parênteses vazios: 'Peso: 1,22 t ()' | corrigido | C1-R08 |
 | F-259 | baixa | Banco de tara e paletização | não funciona como deveria | Backup: arquivo cortado mostra o erro técnico em inglês (Expected ':' after property name in JSON...) | corrigido | C1-R09 |
+| F-282 | baixa | Modo TV | utilidade duvidosa | Modo TV: pouco uso provável e custo de manutenção; proposta é tirar (dono decide) | corrigido | C1-R11 |
 | F-287 | baixa | Médias de caixa | navegação por teclado | Médias: na janela Corrigir, o cursor abre no botão Guardar, Enter no campo não faz nada, e com campo vazio ou zero a janela fecha e perde o que foi digitado | corrigido | C1-R11 |
 | F-288 | baixa | Médias de caixa | navegação por teclado | Médias: depois de apagar uma média o cursor vai para a tela inteira, sem marca, e a pessoa perde o lugar | corrigido | C1-R11 |
 | F-289 | baixa | Relatórios | não funciona como deveria | Relatórios: o aviso "os números mudaram" continua mesmo depois de reescrever o texto com os números novos; só some apagando o texto | corrigido | C1-R11 |
@@ -159,7 +160,7 @@ Atualizada em 25/12/2026, 16:55 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 
 | F-299 | baixa | Segurança e login | não funciona como deveria | Tela travada pelo Alt+L diz 'Ficou 15 minutos sem uso', mesmo tendo sido travada na hora | corrigido | C1-R11 |
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
 
-## Abertos (16)
+## Abertos (15)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -178,7 +179,6 @@ Atualizada em 25/12/2026, 16:55 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 
 | F-052 | baixa | Triagem | layout / visual | Triagem: o botão 'Nunca separar' de cada cartão cai numa linha sozinho, embaixo da caixinha de marcar e com o visual padrão do navegador; cada cartão fica uns 40 px mais alto | aberto | C1-R01 |
 | F-127 | baixa | Memória de cálculo | ideia de teste | Memória em Word: conferir no Word de verdade loja com mais de 10 lotes (quebra de página e legenda) | aberto | C1-R03 |
 | F-174 | baixa | Expedição | ideia de teste | Testar: trazer de volta pelo app a planilha que o próprio app gerou | aberto | C1-R05 |
-| F-282 | baixa | Modo TV | utilidade duvidosa | Modo TV: pouco uso provável e custo de manutenção; proposta é tirar (dono decide) | aberto | C1-R11 |
 
 ## Verificados (corrigidos e re-testados) (126)
 
@@ -389,7 +389,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-005 | Pesagem | Pesagem: Tab depois do Peso bruto vai para Qtd cxs com a sugestão marcada; digitar troca a sugestão | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/F-001/tab-depois-de-digitar.json |
 | T-006 | Pesagem | Pesagem: clicar no Peso bruto de outro lote depois de digitar o peso leva o cursor para lá (não para a Qtd cxs) | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/F-001/clique-depois-de-digitar.json |
 | T-007 | Pesagem | Pesagem: Shift+Tab depois de digitar o Peso bruto volta para o campo anterior (não pula para a Qtd cxs) | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/F-001/shift-tab-depois-de-digitar.json |
-| T-008 | Painel do dia | Painel do dia: os números dos 6 passos batem com o estado e com as outras telas (sem pedido, com o pedido de exemplo e depois de conferir no Empilhador) | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R01/painel-passos-numeros.json |
+| T-008 | Painel do dia | Painel do dia: os números dos 6 passos batem com o estado e com as outras telas (sem pedido, com o pedido de exemplo e depois de conferir no Empilhador) | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R01/painel-passos-numeros.json |
 | T-009 | Painel do dia | Painel do dia: os 8 links (Ir para a Triagem, Folhas e PDFs e os 6 passos) abrem a tela certa com Enter | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R01/painel-passos-links.json |
 | T-010 | Painel do dia | Painel do dia: preencher a Amarração por fornecedor de 3 produtos como no turno, conferir o que foi gravado, o Cx por pallet, o efeito na Triagem e que fechar/abrir o bloco e o F5 não perdem nada | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R01/painel-amarracao-turno.json |
 | T-011 | Painel do dia | Painel do dia: erros comuns de digitação na Amarração por fornecedor (vírgula, número absurdo, zero, letra no lugar do zero, 'cx' depois do número) | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R01/painel-amarracao-erros.json |
@@ -436,7 +436,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-052 | Empilhador | Empilhador: visões Detalhado e Só pallets pelo teclado — cursor no botão, ordem, TOTAL igual ao Painel, preencher numa visão e ver na outra | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R02/empilhador-visoes.json |
 | T-053 | Empilhador | Empilhador: ressuprimento (+) pelo teclado — exemplo da decisão v0.22.5, ordem do Tab, 0, '5p', 30, × e Enter duas vezes | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R02/empilhador-ressuprimento.json |
 | T-054 | Empilhador | Empilhador: F5 no meio do preenchimento — o que saiu do campo fica; nome ainda no campo; F5 logo depois do Tab | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R02/empilhador-f5.json |
-| T-055 | Empilhador | Empilhador: 'Copiar códigos' pelo teclado com o pedido de atacado (16 códigos), Enter e Espaço, cursor no botão | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R02/empilhador-copiar-codigos.json |
+| T-055 | Empilhador | Empilhador: 'Copiar códigos' pelo teclado com o pedido de atacado (16 códigos), Enter e Espaço, cursor no botão | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R02/empilhador-copiar-codigos.json |
 | T-056 | Pedidos de atacado | Pedidos de atacado: corrigir as caixas de várias lojas só com teclado e conferir na Triagem, na Separação e no Empilhador | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R02/atacado-turno-caixas.json |
 | T-057 | Pedidos de atacado | Pedidos de atacado: erros comuns no campo Caixas ('12 cx', '1o', '-3', '7,5', '1.068') e 'Voltar tudo ao PDF' | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R02/atacado-erros-caixas.json |
 | T-058 | Pedidos de atacado | Pedidos de atacado: 'Adicionar loja' só com teclado — loja 0, meia caixa, loja fora da lista, Enter duas vezes e Enter no campo Caixas | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R02/atacado-adicionar-loja.json |

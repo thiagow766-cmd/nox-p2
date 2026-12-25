@@ -20,7 +20,7 @@ const AC_FUN = [
   ['folhas', 'Folhas e PDFs', 'Turno', 1, 'Imprimir as folhas do turno (separação, balança, empilhador…).'],
   ['expedicao', 'Expedição do dia', 'Controle', 2, 'Lançamento da expedição: separadores, caixas, peso e pallets por loja.'],
   ['exppainel', 'Painel da expedição', 'Controle', 1, 'Gráficos e números da expedição do mês.'],
-  ['pontos', 'Pontos e índice de acerto', 'Controle', 1, 'Pontos da equipe, índice de acerto e “Quem mais fez” (no Painel da expedição, Relatórios e Modo TV).'],
+  ['pontos', 'Pontos e índice de acerto', 'Controle', 1, 'Pontos da equipe, índice de acerto e “Quem mais fez” (no Painel da expedição e Relatórios).'],
   ['cpedidos', 'Controle de pedidos', 'Controle', 2, 'Pedido × enviado por loja e produto.'],
   ['divergencias', 'Divergências', 'Controle', 2, 'Reclamações das lojas por NF e produto.'],
   ['relatorios', 'Relatórios', 'Controle', 1, 'Relatórios do dia, da semana e do mês.'],

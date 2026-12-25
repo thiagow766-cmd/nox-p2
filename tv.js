@@ -6,7 +6,7 @@
    - App instalado: botão "Instalar app" quando o Chrome oferece; atalhos no manifesto. */
 'use strict';
 /* ---------- mapa de calor lojas × dias ---------- */
-function mapaCalor(datas, clicavel, colunas) {
+function mapaCalor(datas, clicavel) {
   const ds = datas.slice().sort(), X = {}, lojas = new Set(); let max = 0;
   ds.forEach(d => calcExp(expDia(d)).L.forEach(x => { if (x.itens === '' && !x.kg) return; lojas.add(x.loja); (X[x.loja] = X[x.loja] || {})[d] = x; if (x.itens > max) max = x.itens; }));
   const L = [...lojas].sort((a, b) => Number(a) - Number(b));
@@ -16,8 +16,7 @@ function mapaCalor(datas, clicavel, colunas) {
       const p = max ? Math.max(0.12, (x.itens || 0) / max) : 0, al = x.alertas.length;
       return '<td' + (clicavel ? ' data-hm="' + d + '" tabindex="-1"' : '') + ' style="background:color-mix(in srgb,var(--acc) ' + Math.round(p * 100) + '%,transparent)' + (al ? ';outline:2px solid var(--bad);outline-offset:-2px' : '') + '" title="Loja ' + esc(l) + ' · ' + esc(br(d)) + ': ' + nf(x.itens || 0, 0) + ' itens · ' + nf(x.kg, 0) + ' kg' + (al ? ' · ' + al + ' alerta(s)' : '') + '">' + (x.itens || '') + '</td>'; }).join('') + '</tr>').join('') +
     '</tbody></table>';
-  const meio = Math.ceil(L.length / 2), tabs = colunas === 2 && L.length > 16 ? tab(L.slice(0, meio)) + tab(L.slice(meio)) : tab(L);
-  return '<div class="hm' + (colunas === 2 ? ' duas' : '') + '">' + tabs + '</div><p class="hint" style="margin:6px 0 0">Mais escuro = mais itens. Borda vermelha = loja com alerta naquele dia.' + (clicavel ? ' Clique para abrir o dia.' : '') + '</p>';
+  return '<div class="hm">' + tab(L) + '</div><p class="hint" style="margin:6px 0 0">Mais escuro = mais itens. Borda vermelha = loja com alerta naquele dia.' + (clicavel ? ' Clique para abrir o dia.' : '') + '</p>';
 }
 // F-157 (24/12): uma parada de Tab no mapa; setas andam entre os quadrados com lançamento, Enter abre o dia
 function hmParada() { document.querySelectorAll('.hm').forEach(h => { if (!h.querySelector('td[data-hm][tabindex="0"]')) { const c = h.querySelector('td[data-hm]'); if (c) c.tabIndex = 0; } }); }
@@ -59,23 +58,16 @@ function barras3D(el, rot, val, opts) {
 function pararBarras3D(el) { if (el && _b3d.has(el)) { _b3d.get(el)(); _b3d.delete(el); } }
 /* ---------- Modo TV ---------- */
 const TV = { on: false, i: 0, pausa: false, timer: null, relogio: null, seg: 20 };
+/* Pedido do dono (25/12): só duas telas — o resumo do turno e o ranking de separação do mês. */
 function tvQuadros() {
   const ds = datasExp(); if (!ds.length) return [];
-  const ult = ds[ds.length - 1], mes = ult.slice(0, 7), dm = ds.filter(d => d.slice(0, 7) === mes), Xd = calcExp(expDia(ult)), A = agregarExp(dm);
-  const rk = A.C.filter(c => c.itens).sort((a, b) => b.itens - a.itens).slice(0, 8), rc = A.C.filter(c => c.totConf).sort((a, b) => b.totConf - a.totConf).slice(0, 8);
-  const lj = A.porLoja.slice().sort((a, b) => b.kg - a.kg).slice(0, 10), Ld = Xd.L.filter(x => x.kg > 0).sort((a, b) => Number(a.loja) - Number(b.loja));
+  const ult = ds[ds.length - 1], mes = ult.slice(0, 7), Xd = calcExp(expDia(ult)), A = agregarExp(ds.filter(d => d.slice(0, 7) === mes));
+  const rk = A.C.filter(c => c.itens).sort((a, b) => b.itens - a.itens).slice(0, 8);
   const big = (rot, v, sub) => '<div class="tvk"><span>' + rot + '</span><b>' + v + '</b>' + (sub ? '<i>' + sub + '</i>' : '') + '</div>';
-  const barras = (L, campo, fmt, cor) => '<div class="tvb">' + L.map((c, k) => '<div class="tvr"><span class="p">' + (k + 1) + 'º</span><span class="n">' + esc(c.nome || ('Loja ' + c.loja)) + '</span><div class="t"><i style="width:' + (L[0][campo] ? c[campo] / L[0][campo] * 100 : 0) + '%;background:' + (cor || 'var(--acc)') + '"></i></div><span class="v">' + fmt(c[campo]) + '</span></div>').join('') + '</div>';
+  const barras = (L, campo, fmt) => '<div class="tvb">' + L.map((c, k) => '<div class="tvr"><span class="p">' + (k + 1) + 'º</span><span class="n">' + esc(c.nome) + '</span><div class="t"><i style="width:' + (L[0][campo] ? c[campo] / L[0][campo] * 100 : 0) + '%;background:var(--acc)"></i></div><span class="v">' + fmt(c[campo]) + '</span></div>').join('') + '</div>';
   const Q = [
     { t: 'Turno de ' + dataLonga(ult), h: '<div class="tvks">' + big('Itens expedidos', nf(Xd.T.itens, 0)) + big('Peso', nf(Xd.T.kg / 1000, 1) + ' t', nf(Xd.T.kg, 0) + ' kg') + big('Lojas separadas', Xd.T.lojas) + big('Lojas conferidas', Xd.T.conf, 'conferência total') + big('Pendências', Xd.T.pend || '0', Xd.T.pend ? 'ver na Expedição' : 'nenhuma') + '</div>' },
-    rk.length ? { t: 'Ranking de separação — ' + nomeMes(mes), h: barras(rk, 'itens', v => nf(v, 0) + ' itens') } : null,
-    rc.length ? { t: 'Conferências — ' + nomeMes(mes), h: barras(rc, 'totConf', v => nf(v, 0), 'var(--ok)') } : null,
-    (() => { if (typeof segVePontos === 'function' && !segVePontos()) return null; const rf = rankingFuncoes(A.C).slice(0, 8); return rf.length ? { t: 'Quem mais fez — ' + nomeMes(mes) + ' (itens, conferências e funções)', h: barras(rf.map(c => Object.assign({}, c, { nome: c.nome + '  ·  ' + c.nFunc + '/7 funções' })), 'pontos', v => nf(v, 0) + ' pts', 'var(--amb)') } : null; })(),
-    (() => { if (typeof pontosPeriodo !== 'function' || (typeof segVePontos === 'function' && !segVePontos())) return null; const RP = pontosPeriodo(dm).L.map(p => Object.assign({}, p, { pt: Math.round((p.sepPal + p.puxPal) * 10) / 10 })).filter(p => p.pt > 0).sort((a, b) => b.pt - a.pt).slice(0, 8); return RP.length ? { t: 'Pallets — separados e descidos — ' + nomeMes(mes), h: barras(RP, 'pt', v => nf(v, 1) + ' pallets', 'var(--acc)') } : null; })(),
-    lj.length ? { t: 'Lojas que mais recebem — ' + nomeMes(mes), h: barras(lj, 'kg', v => v >= 1000 ? nf(v / 1000, 1) + ' t' : nf(v, 0) + ' kg', 'var(--amb)') } : null,
-    Ld.length ? { t: 'Kg por loja em 3D — turno de ' + br(ult), h: '<div class="tv3d" id="tv3d"></div>', depois: () => barras3D($('tv3d'), Ld.map(x => x.loja), Ld.map(x => x.kg), { fmt: v => v >= 1000 ? nf(v / 1000, 1) + 't' : nf(v, 0) }) } : null,
-    { t: 'Mapa de calor — ' + nomeMes(mes), h: mapaCalor(dm, false, 2) },
-    dm.length > 1 ? { t: 'Evolução diária — ' + nomeMes(mes), h: '<div class="tvg">' + graficoBarras(A.porDia.map(x => x.d.slice(8)), A.porDia.map(x => x.itens), A.porDia.map(x => x.kg / 1000), 'itens', 't') + '</div>' } : null
+    rk.length ? { t: 'Ranking de separação — ' + nomeMes(mes), h: barras(rk, 'itens', v => nf(v, 0) + ' itens') } : null
   ];
   return Q.filter(Boolean);
 }
@@ -83,12 +75,10 @@ function tvDesenhar() {
   const el = $('tvTela'); if (!el || !TV.on) return; const Q = tvQuadros();
   if (!Q.length) { el.querySelector('.tvc').innerHTML = '<p class="tvvz">Ainda não há dias lançados na Expedição.</p>'; return; }
   TV.i = (TV.i + Q.length) % Q.length; const q = Q[TV.i];
-  pararBarras3D($('tv3d'));
   el.querySelector('.tvt').textContent = q.t;
-  const cx = el.querySelector('.tvc'); if (q.depois) cx.innerHTML = q.h; else { cx.innerHTML = '<div class="tvcaber">' + q.h + '</div>'; tvCaber(); }
+  el.querySelector('.tvc').innerHTML = '<div class="tvcaber">' + q.h + '</div>'; tvCaber();
   el.querySelector('.tvp').innerHTML = Q.map((_, k) => '<i class="' + (k === TV.i ? 'on' : '') + '"></i>').join('');
   const bar = el.querySelector('.tvbar'); bar.style.transition = 'none'; bar.style.width = '0'; if (!TV.pausa) { void bar.offsetWidth; bar.style.transition = 'width ' + TV.seg + 's linear'; bar.style.width = '100%'; }
-  if (q.depois) setTimeout(q.depois, 50);
   clearTimeout(TV.timer); if (!TV.pausa) TV.timer = setTimeout(() => { TV.i++; tvDesenhar(); }, TV.seg * 1000);
 }
 /** item 19 (dono, 25/12): com muitas lojas o quadro passava da tela e as últimas sumiam; agora encolhe até caber. */
@@ -108,7 +98,7 @@ function tvAbrir(telaCheia) {
   const b = $('tvPausa'); if (b) b.focus();
 }
 function tvSair() {
-  if (!TV.on) return; TV.on = false; clearTimeout(TV.timer); clearInterval(TV.relogio); pararBarras3D($('tv3d'));
+  if (!TV.on) return; TV.on = false; clearTimeout(TV.timer); clearInterval(TV.relogio);
   const el = $('tvTela'); if (el) { el.hidden = true; el.innerHTML = ''; } document.body.classList.remove('tvon');
   document.querySelectorAll('[data-tv-inert]').forEach(x => { x.inert = false; delete x.dataset.tvInert; });
   const v = TV.volta; TV.volta = null; if (v && v.isConnected && v.focus && !document.body.classList.contains('segon') && $('modal').hidden) v.focus();
