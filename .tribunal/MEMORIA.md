@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 25/12/2026, 02:49 · app v0.29.18 · ciclo 1 · 280 achado(s), 22 decisão(ões), 378 teste(s) salvos
+Atualizada em 25/12/2026, 02:58 · app v0.29.18 · ciclo 1 · 284 achado(s), 22 decisão(ões), 378 teste(s) salvos
 
 ## Onde paramos
 
@@ -10,7 +10,7 @@ Atualizada em 25/12/2026, 02:49 · app v0.29.18 · ciclo 1 · 280 achado(s), 22 
 - **Última fechada:** C1-R10 · Turno inteiro só com teclado fecha e as contas batem. Consertos da R09 e R10 verificados. 10 rodadas concluídas.
 - **Rodadas do Tribunal no ciclo:** 10 de 10 · próximas etapas: Red Team e relatório final
 
-## Abertos (139)
+## Abertos (140)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -132,6 +132,7 @@ Atualizada em 25/12/2026, 02:49 · app v0.29.18 · ciclo 1 · 280 achado(s), 22 
 | F-265 | média | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | PC dividido: não há atalho para travar a tela; pelo teclado são 23 a 32 Tab até o botão "Travar" e a busca Ctrl+K não o acha | aberto | C1-R09 |
 | F-268 | média | Controle de pedidos | não funciona como deveria | Item fora da pré enviado à loja não entra no Controle de pedidos: o histórico mostra menos do que saiu | aberto | C1-R10 |
 | F-274 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | T-367 passou mas não prova que o turno grava os números certos: confere presença e somas, não os valores digitados | aberto | C1-R10 |
+| F-275 | média | Banco de tara e paletização | não funciona como deveria | Restaurar backup aceita arquivo com formato errado: app não abre os dados ou o turno e os cadastros somem sem aviso | aberto | C1-RT1 |
 | F-005 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Esc não desfaz o que foi digitado no campo (Pesagem) | aberto | - |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | aberto | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | aberto | C1-R01 |
@@ -304,7 +305,7 @@ Atualizada em 25/12/2026, 02:49 · app v0.29.18 · ciclo 1 · 280 achado(s), 22 
 | F-212 | baixa | Contagem de paletes | navegação por teclado | Contagem: Esc não desfaz o número que está sendo trocado | rejeitado | C1-R07 |
 | F-213 | baixa | Contagem de paletes | não funciona como deveria | Contagem: F5 com número digitado e ainda sem Enter perde esse número | rejeitado | C1-R07 |
 
-## Segurança (6)
+## Segurança (9)
 
 Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e correção ficam em `.tribunal/privado/` (fora do git) e no relatório entregue ao dono do app.
 
@@ -312,10 +313,13 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 |---|---|---|---|---|
 | S-002 | crítica | geral | aberto | C1-R05 |
 | S-005 | crítica | divergencias | aberto | C1-RT1 |
+| S-007 | crítica | seguranca | a-validar | C1-RT1 |
 | S-001 | alta | geral | aberto | C1-R01 |
 | S-006 | alta | seguranca | aberto | C1-RT1 |
+| S-008 | alta | seguranca | a-validar | C1-RT1 |
 | S-003 | média | seguranca | aberto | C1-R09 |
 | S-004 | média | seguranca | aberto | C1-R09 |
+| S-009 | média | divergencias | a-validar | C1-RT1 |
 
 ## Decisões
 

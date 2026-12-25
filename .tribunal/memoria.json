@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T05:49:49.021Z",
+ "atualizado": "2026-12-25T05:58:18.951Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.18",
@@ -12981,6 +12981,99 @@
      "nota": "(nota no relatório privado)"
     }
    ]
+  },
+  {
+   "id": "S-007",
+   "tipo": "seguranca",
+   "tela": "seguranca",
+   "titulo": "Achado na proteção dos dados guardados (perda de dados)",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "diabo",
+   "rodada": "C1-RT1",
+   "criado": "2026-12-25T05:58:13.045Z",
+   "atualizado": "2026-12-25T05:58:13.045Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T05:58:13.045Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    }
+   ]
+  },
+  {
+   "id": "S-008",
+   "tipo": "seguranca",
+   "tela": "seguranca",
+   "titulo": "Achado de segurança na tela travada",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "diabo",
+   "rodada": "C1-RT1",
+   "criado": "2026-12-25T05:58:13.114Z",
+   "atualizado": "2026-12-25T05:58:13.114Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T05:58:13.114Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    }
+   ]
+  },
+  {
+   "id": "S-009",
+   "tipo": "seguranca",
+   "tela": "divergencias",
+   "titulo": "Achado de segurança nos anexos guardados",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "diabo",
+   "rodada": "C1-RT1",
+   "criado": "2026-12-25T05:58:13.192Z",
+   "atualizado": "2026-12-25T05:58:13.192Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T05:58:13.192Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    }
+   ]
+  },
+  {
+   "id": "F-275",
+   "tipo": "falha",
+   "tela": "cadastros",
+   "titulo": "Restaurar backup aceita arquivo com formato errado: app não abre os dados ou o turno e os cadastros somem sem aviso",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "diabo",
+   "rodada": "C1-RT1",
+   "criado": "2026-12-25T05:58:13.259Z",
+   "atualizado": "2026-12-25T05:58:18.951Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T05:58:13.259Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T05:58:18.951Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "diabo",
+     "rodada": "C1-RT1",
+     "nota": "Parente do F-258 (caso 2 é o mesmo). O novo aqui é o caso 1: depois do F5 o app não abre os dados."
+    }
+   ],
+   "detalhe": "Com um .json montado para o teste (tem app, cad e dia, mas com conteúdo inválido) o app restaura. Caso 1: depois do F5 aparece 'Não consegui abrir os dados do navegador' e a tela não desenha; as cópias continuam listadas em Cadastros. Caso 2: turno e banco ficam vazios sem aviso.",
+   "esperado": "Conferir o formato (recs lista de objetos, cad.banco objeto) antes de substituir.",
+   "obtido": "Substitui sem conferir.",
+   "evidencia": "cadastros.js:104; .tribunal/evidencias/20261225-055648-diabo-ruim1-volta/rastro.md; .tribunal/evidencias/20261225-055419-diabo-ruim2/rastro.md",
+   "sugestao": "Validar em segAbrirBackup e recusar."
   }
  ],
  "decisoes": [
