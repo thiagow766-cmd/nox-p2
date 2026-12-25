@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T19:39:52.973Z",
+ "atualizado": "2026-12-25T19:40:37.085Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.30",
@@ -15559,6 +15559,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T19:40:23.776Z",
+     "rodada": "C1-R11",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -15570,7 +15577,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-25T19:03:43.791Z"
+   "atualizado": "2026-12-25T19:40:23.776Z"
   },
   {
    "id": "T-002",
@@ -15662,6 +15669,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T19:40:28.191Z",
+     "rodada": "C1-R11",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -15673,7 +15687,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-25T19:03:48.170Z"
+   "atualizado": "2026-12-25T19:40:28.191Z"
   },
   {
    "id": "T-003",
@@ -15765,6 +15779,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T19:40:32.665Z",
+     "rodada": "C1-R11",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -15776,7 +15797,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-25T19:03:52.947Z"
+   "atualizado": "2026-12-25T19:40:32.665Z"
   },
   {
    "id": "T-004",
@@ -15868,6 +15889,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T19:40:37.085Z",
+     "rodada": "C1-R11",
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -15879,7 +15907,7 @@
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-25T19:03:57.976Z"
+   "atualizado": "2026-12-25T19:40:37.085Z"
   },
   {
    "id": "T-005",
