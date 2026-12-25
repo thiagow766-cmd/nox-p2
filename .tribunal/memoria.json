@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T16:05:05.058Z",
+ "atualizado": "2026-12-25T17:07:52.282Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.18",
@@ -866,11 +866,11 @@
    "tela": "geral",
    "titulo": "Esc não desfaz o que foi digitado no campo (Pesagem)",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "preparacao",
    "rodada": null,
    "criado": "2026-12-18T04:52:49.739Z",
-   "atualizado": "2026-12-25T06:06:23.814Z",
+   "atualizado": "2026-12-25T17:07:50.121Z",
    "historico": [
     {
      "quando": "2026-12-18T04:52:49.739Z",
@@ -923,6 +923,14 @@
      "status": "aberto",
      "por": "juiz",
      "nota": "Juiz: o mesmo vale no Inventario, Tara do palete (20261225-060527-juiz-esc-inv: depois do Esc o valor digitado fica na tela e no estado)."
+    },
+    {
+     "quando": "2026-12-25T17:07:50.121Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "robo.cjs tabelas '#peso': digitar 9 no fim do Peso bruto e apertar Esc deixa o 9 lá.",
@@ -1062,11 +1070,11 @@
    "tela": "painel",
    "titulo": "Painel do dia, Amarração por fornecedor: número com letra ('1o', '12 cx') é descartado sem aviso — e, se o campo já tinha número, o número gravado no Banco de tara é apagado",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T09:49:02.667Z",
-   "atualizado": "2026-12-18T14:55:34.301Z",
+   "atualizado": "2026-12-25T17:07:50.690Z",
    "historico": [
     {
      "quando": "2026-12-18T09:49:02.667Z",
@@ -1081,6 +1089,14 @@
      "por": "juiz",
      "rodada": "C1-R01",
      "nota": "Reproduzido pelo Juiz às 10:03 (painel-amarracao-erros.json passo 18: '1o' sem aviso e nada gravado; passos 26-28: '12 cx' por cima do 12 deixou M.banco['77112'][0].lay vazio, sem aviso). core.js:14 (numV) devolve vazio para texto que não é número e cadastros.js:25 trata vazio como apagar. Média mantida (régua: valor inválido descartado sem aviso): o apagado só acontece em linha meio preenchida, porque linha completa não aparece no Painel, e o campo fica vazio na tela depois do Tab. Mesma raiz do F-002 (numV vazio tratado como campo vazio), em outro código; uma correção que separe campo vazio de texto que não é número resolve os dois."
+    },
+    {
+     "quando": "2026-12-25T17:07:50.690Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "ref": [
@@ -1098,11 +1114,11 @@
    "tela": "painel",
    "titulo": "Painel do dia, Amarração por fornecedor: a coluna 'Cx por pallet' nunca mostra número — a linha sai da lista no instante em que Cx/camada e Camadas ficam preenchidas, e quem digitou não vê o resultado",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T09:49:18.682Z",
-   "atualizado": "2026-12-18T14:55:34.368Z",
+   "atualizado": "2026-12-25T17:07:50.751Z",
    "historico": [
     {
      "quando": "2026-12-18T09:49:18.682Z",
@@ -1117,6 +1133,14 @@
      "por": "juiz",
      "rodada": "C1-R01",
      "nota": "Reproduzido pelo Juiz às 10:02 (painel-amarracao-turno.json passo 13; foto 01-antes: a coluna Cx por pallet só tem '—' nas 8 linhas). No código: cadastros.js:10 e 14 listam só linhas pendentes, e cadastros.js:20 só mostra o número quando as duas casas estão preenchidas, o que numa linha pendente nunca acontece (as linhas 9 e 18 citadas no achado são 10 e 20). Média mantida (falta mostrar o que foi gravado). É outro problema que o F-007: lá é aceitar número impossível; aqui é não mostrar o resultado, o que deixa passar também número possível e errado (6×8 no lugar de 6×7)."
+    },
+    {
+     "quando": "2026-12-25T17:07:50.751Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Patinho · Frijob: 6 em Cx/camada, Tab, 7 em Camadas, Tab. O banco grava 6 e 7 e o contador vai a '1 de 45 preenchidas', mas a linha sai da lista e o 42 (6 × 7) não aparece em lugar nenhum do Painel. O cálculo existe (cadastros.js:18 só mostra o número quando as duas casas estão preenchidas), mas a lista só tem linhas pendentes (cadastros.js:9 e 14), então na coluna sempre aparece '—'. Junto com o F-007, um erro de digitação passa sem ninguém ver.",
@@ -1131,11 +1155,11 @@
    "tela": "painel",
    "titulo": "Painel do dia, Amarração por fornecedor: 'do pedido de hoje' não reconhece produto de hoje que está no Banco de tara com outro código — com o pedido de exemplo o bloco diz 2, mas são 7 linhas (Contra Filé da Frigotil e Picanha da Bordon ficam fora)",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T09:49:19.174Z",
-   "atualizado": "2026-12-18T14:55:34.429Z",
+   "atualizado": "2026-12-25T17:07:50.816Z",
    "historico": [
     {
      "quando": "2026-12-18T09:49:19.174Z",
@@ -1150,6 +1174,14 @@
      "por": "juiz",
      "rodada": "C1-R01",
      "nota": "Reproduzido pelo Juiz às 10:02 (painel-amarracao-turno.json passo 4; foto 01-antes: as 4 linhas do 7473 Contra Filé, Cooperfrigo, Frigol, Frigotil na 7ª e Plena, sem 'hoje', e o resumo diz '2 do pedido de hoje'). Conta conferida nos dados do exemplo (seeds.js): 4 linhas com fornecedor no 7473, 2 no 7702 e 1 no 26027 (Bordon) = 7. cadastros.js:7 marca hoje só pelo código do pedido; a Triagem liga o produto ao Banco de tara por codigosDe (core.js:107: código, GTIN e código no nome). Contraria a v0.27.0 (produtos do pedido de hoje primeiro). Média mantida: dá para contornar com 'Mostrar todas' ou com o filtro do Banco de tara."
+    },
+    {
+     "quando": "2026-12-25T17:07:50.816Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Pedido de exemplo: o CONTRA FILE BOVINO PECA A VACUO KG 7473 (cód. 640058) usa hoje a tara da Frigotil, que a Triagem puxa do Banco de tara 7473; a PICANHA FATIADA ... BORDON KG (697892) usa a da Bordon, do Banco 26027. A Triagem, a Pesagem e as folhas ligam o produto ao banco pelo código, pelo GTIN e pelo código no nome (codigosDe/bancoDe, core.js:104–113; triagem.js:33). O bloco do Painel marca 'hoje' só pelo código do pedido (cadastros.js:7: hoje[cod_(i.cod)]). Resultado: 'Contra Filé · Frigotil' aparece na 7ª linha sem a marca 'hoje', a Picanha · Bordon fica fora das 8 primeiras, e o resumo diz '2 do pedido de hoje' (só as 2 do Patinho 7702). Pelo vínculo que a Triagem usa são 7 linhas pendentes de produtos de hoje (4 do 7473, 2 do 7702, 1 do 26027). Depois de preencher as 2 do Patinho, a marca 'do pedido de hoje' some do resumo, embora o Contra Filé e a Picanha de hoje continuem sem amarração.",
@@ -1222,11 +1254,11 @@
    "tela": "painel",
    "titulo": "Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T09:49:43.011Z",
-   "atualizado": "2026-12-18T14:55:42.579Z",
+   "atualizado": "2026-12-25T17:07:50.885Z",
    "historico": [
     {
      "quando": "2026-12-18T09:49:43.011Z",
@@ -1241,6 +1273,14 @@
      "por": "juiz",
      "rodada": "C1-R01",
      "nota": "Reproduzido pelo Juiz às 10:02 (painel-passos-numeros.json passo 5: 'sem produtos de peso hoje' com o dia vazio). core.js:414 escolhe o texto só por grp.peso.length; no mesmo caso os passos 3 e 4 dão '—' (core.js:412 e 417). Não há decisão sobre esse texto em claude/app_p2_decisoes.md. Baixa mantida (texto)."
+    },
+    {
+     "quando": "2026-12-25T17:07:50.885Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Com o dia vazio, os passos 2, 3 e 4 mostram '—', mas o 5 afirma 'sem produtos de peso hoje'. Quem abre o Painel no começo do turno pode entender que hoje não tem pesagem. Causa: core.js (passo 5 de painel()) escolhe o texto só por grp.peso.length, sem olhar se há produto no dia.",
@@ -1795,11 +1835,11 @@
    "tela": "geral",
    "titulo": "Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado'",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T09:53:11.422Z",
-   "atualizado": "2026-12-18T14:59:59.226Z",
+   "atualizado": "2026-12-25T17:07:50.181Z",
    "historico": [
     {
      "quando": "2026-12-18T09:53:11.422Z",
@@ -1814,6 +1854,14 @@
      "por": "juiz",
      "rodada": "C1-R01",
      "nota": "Reproduzido: geral-busca-rapida.json passo 9 ('seguranca' dá Nada encontrado). busca.js:12 monta as telas só de AC_FUN, e AC_FUN (acesso.js:11-35) não tem 'seguranca'; todos abrem a tela (acesso.js:71: nível 1 para trocar a senha). É a única tela do menu que fica fora da busca. Baixa mantida."
+    },
+    {
+     "quando": "2026-12-25T17:07:50.181Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Ctrl+K e 'seguranca' (passo 9 ❌, foto 09-busca-seguranca): a lista diz 'Nada encontrado', mas a tela está no menu e todos podem abri-la (o administrador inteira; os outros para trocar a senha). A busca monta as telas a partir de AC_FUN (acesso.js:11-35), que não tem 'seguranca'.",
@@ -1949,11 +1997,11 @@
    "tela": "geral",
    "titulo": "Copiar cód. só funciona com o mouse: o botão liga e desliga pelo teclado, mas não há como copiar o código de uma linha só com teclado",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T09:53:31.134Z",
-   "atualizado": "2026-12-18T20:59:46.138Z",
+   "atualizado": "2026-12-25T17:07:50.244Z",
    "historico": [
     {
      "quando": "2026-12-18T09:53:31.134Z",
@@ -1974,6 +2022,14 @@
      "status": "aberto",
      "por": "inovador",
      "nota": "Inovador (C1-R01): não usar Ctrl+Shift+C (sugestão deste achado): no Chrome ele abre o inspetor do DevTools (https://developer.chrome.com/docs/devtools/inspect-mode). Recomendo: na busca rápida, Ctrl+C com um produto escolhido copia o código dele (só quando não há texto selecionado na caixa); vale de qualquer tela e não cria parada de Tab. Quando vierem as setas da Triagem (F-048), o código vira um dos botões do cartão."
+    },
+    {
+     "quando": "2026-12-25T17:07:50.244Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Enter no 'Copiar cód.' liga e desliga com aviso e o foco fica no botão (barra de cima, passos 14-15 ✅). Mas o recurso é 'clique num código para copiar': ui.js:169-175 só escuta clique (em .cpc e nas células Cód./GTIN), e essas células não recebem foco: no Painel o Tab passa só pelos campos Cx/camada e Camadas (reconhecimento, mapa #painel, paradas 39-54). Contorno parcial: 'Copiar códigos' (a lista inteira da aba) na Triagem e no Empilhador. Por que média e não alta: é utilidade, não função principal do turno, e tem contorno parcial.",
@@ -2249,11 +2305,11 @@
    "tela": "triagem",
    "titulo": "Busca da Triagem come o espaço: 'picanha fatiada' vira 'picanhafatiada' no campo e não acha nada",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T09:58:14.050Z",
-   "atualizado": "2026-12-18T14:58:23.707Z",
+   "atualizado": "2026-12-25T17:07:52.023Z",
    "historico": [
     {
      "quando": "2026-12-18T09:58:14.050Z",
@@ -2268,6 +2324,14 @@
      "por": "juiz",
      "rodada": "C1-R01",
      "nota": "Reproduzido: triagem-busca-filtros.json de novo (rastro 20261218-100632) passo 21: campo com 'picanhafatiada'; passo 22 falha. Causa confirmada: triagem.js:203 guarda busca = value.trim() e redesenha; triagem.js:98 recria o campo com o valor aparado, então o espaço digitado no fim some antes da próxima letra. A comparação (triagem.js:91, includes) acharia 'picanha fatiada' se o espaço ficasse. Gravidade conferida: MÉDIA (mantida): a busca falha para quem digita duas palavras, mas dá para contornar buscando uma palavra só."
+    },
+    {
+     "quando": "2026-12-25T17:07:52.023Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "No campo 'Buscar produto, código ou GTIN' da Triagem, cada tecla redesenha a lista e o valor é guardado com trim(); o espaço digitado no fim some antes da palavra seguinte. Digitando 'picanha fatiada' (como a equipe procura), o campo fica 'picanhafatiada' e a lista mostra 'Nada nesta aba', embora exista PICANHA FATIADA. Só dá para buscar por uma palavra.",
@@ -2282,11 +2346,11 @@
    "tela": "triagem",
    "titulo": "Busca da Triagem não acha com acento: 'linguiça' não mostra LINGUICA CHURRASCO SADIA KG (no Ctrl+K acha)",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T09:58:14.123Z",
-   "atualizado": "2026-12-18T14:59:18.013Z",
+   "atualizado": "2026-12-25T17:07:52.084Z",
    "historico": [
     {
      "quando": "2026-12-18T09:58:14.123Z",
@@ -2315,6 +2379,14 @@
       ]
      },
      "nota": "Gravidade reclassificada para média: a busca diz 'Nada nesta aba' para um produto que está no pedido; tem contorno (digitar sem acento)."
+    },
+    {
+     "quando": "2026-12-25T17:07:52.084Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Os nomes do Bluesoft vêm sem acento (LINGUICA, PAO DE ALHO). No teclado brasileiro a pessoa digita 'linguiça' ou 'pão' e a busca da Triagem compara letra por letra, então não acha nada. A busca rápida (Ctrl+K) ignora acento e acha o mesmo produto, o que deixa as duas buscas do app com regras diferentes.",
@@ -2410,11 +2482,11 @@
    "tela": "triagem",
    "titulo": "'Não separar' em lote não registra quem decidiu nem a hora (feito cartão por cartão, registra)",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T09:58:42.085Z",
-   "atualizado": "2026-12-18T14:58:43.738Z",
+   "atualizado": "2026-12-25T17:07:52.150Z",
    "historico": [
     {
      "quando": "2026-12-18T09:58:42.085Z",
@@ -2429,6 +2501,14 @@
      "por": "juiz",
      "rodada": "C1-R01",
      "nota": "Reproduzido: triagem-lote.json de novo (rastro 20261218-100641) passo 11 (S.quem = {}) e passo 13; o 'Não separar' do cartão registra (passo 15). Causa confirmada: triagem.js:163 (lote: dec(c).tipo = v, sem marcarQuem) e triagem.js:172 (cartão: marcarQuem). Correção da referência: a decisão é a v0.15.0 (claude/app_p2_decisoes.md:136), não a v0.14. Consequência pelo código: naoSeparadosTurno (core.js:359) usa quemAgora() e hora vazia quando falta o registro, então na Expedição ('Pedido que não foi separado') e nos Relatórios os produtos do lote saem com quem estiver como Responsável na hora do relatório, sem a hora da decisão. Gravidade conferida: MÉDIA (mantida): o produto aparece como não separado, mas o registro de quem decidiu e quando, pedido na v0.15.0, falta."
+    },
+    {
+     "quando": "2026-12-25T17:07:52.150Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "A decisão da v0.14 diz que todo 'Não separar hoje' da Triagem fica registrado com quem decidiu e a hora. Marcando 3 produtos (PAO DE ALHO 974335, BATATA MCCAIN 684563, MANTEIGA 915231) com Espaço e apertando 'Não separar' na barra de lote, os 3 ficam 'nao_separar', mas S.quem continua vazio. O mesmo 'Não separar' apertado no cartão da SOBREMESA registra S.quem['tipo|1120924']. O caminho do lote (triagem.js: sel.forEach → dec(c).tipo = v) não chama marcarQuem, ao contrário do caminho de um cartão só.",
@@ -2512,11 +2592,11 @@
    "tela": "triagem",
    "titulo": "Cartão do produto da Triagem só abre com o mouse (clique no nome); pelo teclado não dá para abrir um cartão só",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T09:59:08.383Z",
-   "atualizado": "2026-12-18T14:58:43.877Z",
+   "atualizado": "2026-12-25T17:07:52.215Z",
    "historico": [
     {
      "quando": "2026-12-18T09:59:08.383Z",
@@ -2531,6 +2611,14 @@
      "por": "juiz",
      "rodada": "C1-R01",
      "nota": "Reproduzido: triagem-nome-produto-mouse.json de novo (rastro 20261218-100707): PASSOU com os mesmos números (73 Tab depois do Ctrl+K, 143 depois de 'Abrir / fechar todos'). Causa: triagem.js:20 (div.nm com data-act='abrir', sem tabindex) e triagem.js:169. O título exagera: pelo Ctrl+K dá para abrir um cartão só (passo 7: lista filtrada e só o CONTRA FILE aberto); o que falta é abrir o cartão onde a pessoa está, e o caminho do Ctrl+K custa 73 Tab por causa do F-004. Pelo código, classificar como Unitário ou Peso já abre o cartão (triagem.js:172), então o problema é para produto já classificado (pendência, correção). Gravidade conferida: MÉDIA (mantida): há caminho pelo teclado, mas longo."
+    },
+    {
+     "quando": "2026-12-25T17:07:52.215Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "O nome do produto (div.nm, data-act='abrir') abre e fecha os detalhes do cartão (Caixas que desceram, taras, por loja), mas não recebe foco (tabIndex -1) e não é botão, então Tab, Enter e Espaço não chegam nele. Pelo teclado sobram dois caminhos longos: (1) Ctrl+K 'contra file' → Enter abre a Triagem filtrada e com o cartão aberto, mas o cursor volta ao começo da página (F-004): 73 Tab até 'Caixas que desceram'; (2) 'Abrir / fechar todos' abre os 14 cartões de uma vez: 143 Tab até as caixas do CONTRA FILE. Com o filtro 'Com pendência' (2 cartões) são 7 Tab + Enter + 36 Tab.",
@@ -2714,11 +2802,11 @@
    "tela": "painel",
    "titulo": "Painel do dia: o passo '4. Separação das lojas' nunca fica feito quando alguma loja só pediu peso — ela não tem onde anotar 'quem separou (unidades)', e o passo conta só isso",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R01",
    "criado": "2026-12-18T15:19:01.659Z",
-   "atualizado": "2026-12-19T02:32:21.034Z",
+   "atualizado": "2026-12-25T17:07:50.947Z",
    "historico": [
     {
      "quando": "2026-12-18T15:19:01.659Z",
@@ -2733,6 +2821,14 @@
      "por": "juiz",
      "rodada": "C1-R02",
      "nota": "Reproduzido na v0.29.8 (auditor-painel-passo4-loja-so-peso.json: passo 11 falhou com '4. Separação das lojas 12 de 13 lojas com colaborador anotado'). A loja 40 (só PATINHO) mostra na Separação só 'Separaram o peso: THIAGO' (passo 3) e a Expedição recebe 'THIAGO 1' em PESOS (passo 5), mas o passo 4 conta só S.colab (core.js:416-417), e a Separação não oferece esse seletor para loja sem unidades, atacado ou item fora da pré (operacao.js:127). Contraria a decisão de 29/11 (loja que só recebeu peso não é pendência de separador). Média mantida: o indicador do Painel nunca fecha, mas nenhum dado muda."
+    },
+    {
+     "quando": "2026-12-25T17:07:50.947Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "O passo 4 conta só as lojas com nome em 'Separaram (unidades e atacado)' (S.colab, core.js:416-417), mas inclui no total todas as lojas com produto de Peso ou Unitário. A Separação só mostra esse seletor para loja com unidades, atacado ou item fora da pré (operacao.js:127); loja só com peso tem apenas 'Separaram o peso' (S.colabP), que o passo ignora. No cenário: loja 40 só com PATINHO, KELVIN anotado nas 12 lojas com unidades, peso com THIAGO (marcado por padrão na Separação e lançado em PESOS da Expedição: loja 40 = 'THIAGO 1'). O Painel fica em '12 de 13 lojas com colaborador anotado', e o passo 4 segue como 'próximo' até o fim do turno. Lojas só de peso existem no turno real (decisão de 29/11: 'lojas que só receberam peso/FIFO'). Os testes não pegaram: o pedido de exemplo tem unidades em todas as 12 lojas.",
@@ -2747,11 +2843,11 @@
    "tela": "triagem",
    "titulo": "Checklist do Novo dia acusa 'Sem quem separou: peso da loja …' em todas as lojas de peso, mesmo com o THIAGO marcado (padrão) na Separação e lançado em PESOS",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R01",
    "criado": "2026-12-18T15:19:01.728Z",
-   "atualizado": "2026-12-25T04:27:29.756Z",
+   "atualizado": "2026-12-25T17:07:52.282Z",
    "historico": [
     {
      "quando": "2026-12-18T15:19:01.728Z",
@@ -2772,6 +2868,14 @@
      "status": "aberto",
      "por": "testador",
      "nota": "Reproduzido no turno completo C1-R10 (v0.29.17): todas as lojas de peso aparecem como 'Sem quem separou: peso da loja' no checklist do Novo dia com THIAGO no padrão. Cenário .tribunal/cenarios/C1-R10/turno-completo.json, etapa 11."
+    },
+    {
+     "quando": "2026-12-25T17:07:52.282Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "ref": [
@@ -2928,11 +3032,11 @@
    "tela": "geral",
    "titulo": "Busca rápida: produto de hoje que está em 'Nunca separar' aparece no Ctrl+K, mas o Enter abre a Triagem com 'Nada nesta aba'",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R01",
    "criado": "2026-12-18T15:19:17.505Z",
-   "atualizado": "2026-12-19T02:32:34.365Z",
+   "atualizado": "2026-12-25T17:07:50.310Z",
    "historico": [
     {
      "quando": "2026-12-18T15:19:17.505Z",
@@ -2953,6 +3057,14 @@
       ]
      },
      "nota": "Reproduzido na v0.29.8 (auditor-busca-nunca-separar.json: passo 8 falhou). O resultado diz 'Produto de hoje · LASANHA … · Não separar'; o Enter abre a Triagem na aba Todos com a busca 801224 e 'Nada nesta aba.' (a aba 'Nunca separar · 1' só aparece na fileira de abas). Código: busca.js:18 abre sempre com aba = 'todos'; triagem.js:91 tira da aba Todos os produtos da lista Nunca separar. Com a v0.29.8 mudou só o lugar do cursor: sem cartão onde pousar, ele vai para a própria Triagem. GRAVIDADE: baixa → média, porque não é texto nem visual: o Enter leva a uma lista vazia e a pessoa precisa achar a aba certa (passo a mais, régua da média); na dúvida, a maior."
+    },
+    {
+     "quando": "2026-12-25T17:07:50.310Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "O Ctrl+K lista os produtos de hoje com itens(true), que inclui os da lista Nunca separar (resultado 'Produto de hoje · LASANHA … · Não separar'). O Enter abre a Triagem na aba Todos filtrada pelo código (busca.js:18), mas a aba Todos esconde os produtos Nunca separar (triagem.js:91). Resultado: 'Nada nesta aba.' para um produto que a busca acabou de achar; ele só aparece na aba 'Nunca separar · 1'. Os testes não pegaram: ninguém buscou um produto da lista Nunca separar.",
@@ -5722,11 +5834,11 @@
    "tela": "memoria",
    "titulo": "Memória de cálculo em Word: lote com dois fornecedores sai com ponto e vírgula misturados (0.800 + 1,100)",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R03",
    "criado": "2026-12-24T19:46:11.554Z",
-   "atualizado": "2026-12-24T20:17:31.741Z",
+   "atualizado": "2026-12-25T17:07:50.628Z",
    "historico": [
     {
      "quando": "2026-12-24T19:46:11.554Z",
@@ -5741,6 +5853,14 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "Confirmado no .docx gerado agora (0.800 + 1,100 e 0.006 + 0,005) e em memoria.js (replace só da 1ª vírgula)."
+    },
+    {
+     "quando": "2026-12-25T17:07:50.628Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "memoria.js:64 usa String(c).replace(',', '.'), que troca só a primeira vírgula. No .docx: 'Peso da Caixa 0.800 + 1,100' e 'Peso da Embalagem 0.006 + 0,005'. O PDF sai certo (vírgulas).",
@@ -6165,11 +6285,11 @@
    "tela": "peso",
    "titulo": "Pesagem: F5 perde a loja escolhida no filtro e volta a mostrar todas",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R03",
    "criado": "2026-12-24T19:50:51.696Z",
-   "atualizado": "2026-12-24T20:17:32.210Z",
+   "atualizado": "2026-12-25T17:07:51.197Z",
    "historico": [
     {
      "quando": "2026-12-24T19:50:51.696Z",
@@ -6184,6 +6304,14 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "Reproduzido (T-112)."
+    },
+    {
+     "quando": "2026-12-25T17:07:51.197Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Filtro Loja 2 pelas setas, F5.",
@@ -6746,11 +6874,11 @@
    "tela": "peso",
    "titulo": "Pesagem: em lote com dois fornecedores o aviso 'fora da média' mostra kg/cx errado (conta só as caixas do principal)",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R03",
    "criado": "2026-12-24T20:29:22.057Z",
-   "atualizado": "2026-12-24T20:43:45.759Z",
+   "atualizado": "2026-12-25T17:07:51.271Z",
    "historico": [
     {
      "quando": "2026-12-24T20:29:22.057Z",
@@ -6771,6 +6899,14 @@
       ]
      },
      "nota": "reproduzido: auditor-fora-media-dois-fornecedores mostra \"30 kg/cx\" (certo 20,0); sitPeso usa x.I. Média: a cor e o alerta estão certos, o número do texto está errado."
+    },
+    {
+     "quando": "2026-12-25T17:07:51.271Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "10 cx + 5 cx de outro fornecedor, 330 kg bruto, palete 30, média 25: o certo é 300/15 = 20,0 kg/cx (abaixo da média); a tela mostra 30 kg/cx x média 25, mandando a pessoa procurar erro para o lado contrário. A cor é calculada com o total (cxTot, core.js:346) e o texto com x.I (operacao.js, sitPeso). Vale também para o texto 'aceito'.",
@@ -6826,11 +6962,11 @@
    "tela": "peso",
    "titulo": "Pesagem, + fornecedor: aceita meia caixa (2,5) sem aviso",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R03",
    "criado": "2026-12-24T20:29:22.167Z",
-   "atualizado": "2026-12-24T20:43:45.884Z",
+   "atualizado": "2026-12-25T17:07:51.334Z",
    "historico": [
     {
      "quando": "2026-12-24T20:29:22.167Z",
@@ -6845,6 +6981,14 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "reproduzido: auditor-fornecedor-meia-caixa grava cx 2.5."
+    },
+    {
+     "quando": "2026-12-25T17:07:51.334Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Na linha principal 'Qtd de caixas: só número inteiro'; na janela + fornecedor 2,5 é gravado (com tara 0 quando o fornecedor não está no banco). Negativo é descartado calado.",
@@ -6859,11 +7003,11 @@
    "tela": "folhas",
    "titulo": "Folha 'Pesagem (aba Peso)' em PDF não mostra as caixas do outro fornecedor: a conta do líquido não fecha no papel",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R03",
    "criado": "2026-12-24T20:29:22.226Z",
-   "atualizado": "2026-12-24T20:43:45.948Z",
+   "atualizado": "2026-12-25T17:07:49.492Z",
    "historico": [
     {
      "quando": "2026-12-24T20:29:22.226Z",
@@ -6884,6 +7028,14 @@
       ]
      },
      "nota": "reproduzido nos dados da folha (FOLHAS.peso, sem gerar o PDF): Cxs 4, peso cx 0,900, sem as 2 cx. Média: o líquido está certo, falta a parcela."
+    },
+    {
+     "quando": "2026-12-25T17:07:49.492Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Lote 312,500 kg, 4 cx x 0,900, palete 30, mais 2 cx Minerva x 1,100: a folha mostra Cxs 4, Peso cx 0,900 e líquido 276,700 (pela linha daria 278,900). Nenhuma menção ao Minerva. Também entra no 'PDF do dia'.",
@@ -6898,11 +7050,11 @@
    "tela": "divergencias",
    "titulo": "Divergências: o quadro da memória de cálculo de lote com dois fornecedores mostra '4 × 0,9' e tara das caixas 5,800 (faltam as 2 cx do outro)",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R03",
    "criado": "2026-12-24T20:29:22.282Z",
-   "atualizado": "2026-12-24T20:43:46.013Z",
+   "atualizado": "2026-12-25T17:07:48.806Z",
    "historico": [
     {
      "quando": "2026-12-24T20:29:22.282Z",
@@ -6923,6 +7075,14 @@
       ]
      },
      "nota": "reproduzido chamando memoriaDivHtml: \"4 × 0,9\" com tara 5,800 (sem navegar pela janela). Média: total certo, falta a parcela."
+    },
+    {
+     "quando": "2026-12-25T17:07:48.806Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "É o quadro usado para responder reclamação de peso da loja. Mostra só caixas/peças do fornecedor principal (divergencias.js memoriaDivHtml), mas a tara inclui o outro; não cita o segundo fornecedor.",
@@ -7157,11 +7317,11 @@
    "tela": "pallets",
    "titulo": "Pallets 3D: produto do pedido sem amarração fica fora da lista e do Dia inteiro sem aviso, e o total de pallets parece completo",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:08:47.574Z",
-   "atualizado": "2026-12-24T21:27:19.056Z",
+   "atualizado": "2026-12-25T17:07:51.009Z",
    "historico": [
     {
      "quando": "2026-12-24T21:08:47.574Z",
@@ -7176,6 +7336,14 @@
      "por": "juiz",
      "rodada": "C1-R04",
      "nota": "Reproduzido: cenário pallets-sem-amarracao-some falha; pallet3d.js paraPallet() filtra sem avisar. Teclado não é o problema."
+    },
+    {
+     "quando": "2026-12-25T17:07:51.009Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "LINGUICA 570043 classificada como Unitário com 10 un/cx (1.060 cx), sem caixas por camada e camadas. A tela mostra 'Dia inteiro · 13 produtos · 59 pallets · 3.742 caixas' sem citar que há um produto de fora. O aviso 'Complete a Triagem primeiro' só existe quando a lista fica vazia.",
@@ -7190,11 +7358,11 @@
    "tela": "pallets",
    "titulo": "Pallets 3D: amarração digitada errada na Triagem (210 cx por camada e 80 camadas) é aceita sem aviso e os 431 cx viram 1 pallet só",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:08:47.638Z",
-   "atualizado": "2026-12-24T21:27:19.125Z",
+   "atualizado": "2026-12-25T17:07:51.075Z",
    "historico": [
     {
      "quando": "2026-12-24T21:08:47.638Z",
@@ -7209,6 +7377,14 @@
      "por": "juiz",
      "rodada": "C1-R04",
      "nota": "Reproduzido: 210 x 80 aceito, sem aviso, 1 pallet com 431 cx. Mesma família do F-007, outro campo e outra tela."
+    },
+    {
+     "quando": "2026-12-25T17:07:51.075Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "ref": [
@@ -7309,11 +7485,11 @@
    "tela": "pallets",
    "titulo": "Pallets 3D: legenda escreve 'os outros 1 são iguais' quando há 2 pallets cheios",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:08:47.830Z",
-   "atualizado": "2026-12-24T21:27:19.326Z",
+   "atualizado": "2026-12-25T17:07:51.136Z",
    "historico": [
     {
      "quando": "2026-12-24T21:08:47.830Z",
@@ -7328,6 +7504,14 @@
      "por": "juiz",
      "rodada": "C1-R04",
      "nota": "Reproduzido: passo 5 de pallets-navegacao mostra \"os outros 1 são iguais\"."
+    },
+    {
+     "quando": "2026-12-25T17:07:51.136Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Plural fixo na legenda do modo Produto quando n = 2.",
@@ -7339,11 +7523,11 @@
    "tela": "folhas",
    "titulo": "Folhas e PDFs: Contagem (2 folhas) e Inventário (3 folhas) baixam como 'undefined_data.pdf', sem dizer qual folha é",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:10:18.198Z",
-   "atualizado": "2026-12-24T21:27:19.386Z",
+   "atualizado": "2026-12-25T17:07:49.557Z",
    "historico": [
     {
      "quando": "2026-12-24T21:10:18.198Z",
@@ -7364,6 +7548,14 @@
      "por": "juiz",
      "rodada": "C1-R04",
      "nota": "Reproduzido: 3 downloads undefined_20261224.pdf. A lista nomes em folhas.js não tem invBranco, inv, invRes, cont, contDet."
+    },
+    {
+     "quando": "2026-12-25T17:07:49.557Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Na tela Folhas, escolher com as setas Inventário — folha em branco, Contagem completa por loja ou Contagem de paletes e dar Enter em Baixar PDF: as três saem com o mesmo nome undefined_20261224.pdf. A lista 'nomes' em folhas.js:241 não tem invBranco, inv, invRes, cont, contDet (inv e invRes: pela leitura do código).",
@@ -7378,11 +7570,11 @@
    "tela": "folhas",
    "titulo": "Folhas e PDFs: baixar a Memória de cálculo de UMA loja marca a memória do dia inteiro como gerada no Painel",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:10:18.272Z",
-   "atualizado": "2026-12-24T21:27:19.450Z",
+   "atualizado": "2026-12-25T17:07:49.624Z",
    "historico": [
     {
      "quando": "2026-12-24T21:10:18.272Z",
@@ -7409,6 +7601,14 @@
       ]
      },
      "nota": "Reproduzido: PDF só da loja 1 grava S.mcTs. Baixada para média: é marca de checklist (não troca peso nem tara) e a memória pode ser gerada depois; o efeito é o passo 6 e o Novo dia deixarem de cobrar. Relacionado ao F-047."
+    },
+    {
+     "quando": "2026-12-25T17:07:49.624Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "ref": [
@@ -7426,11 +7626,11 @@
    "tela": "folhas",
    "titulo": "Folhas e PDFs: sem pedido importado, 'Empilhador — pallets a descer' baixa um PDF zerado em vez de avisar",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:10:18.345Z",
-   "atualizado": "2026-12-24T21:27:19.510Z",
+   "atualizado": "2026-12-25T17:07:49.686Z",
    "historico": [
     {
      "quando": "2026-12-24T21:10:18.345Z",
@@ -7451,6 +7651,14 @@
      "por": "juiz",
      "rodada": "C1-R04",
      "nota": "Reproduzido: PDF com TOTAL 0 produtos (conferido com pdftotext). Resumo do dia e Não separar hoje seguem não testados."
+    },
+    {
+     "quando": "2026-12-25T17:07:49.686Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Banco vazio, Folha = Empilhador — pallets a descer: a prévia mostra Página 1 de 1 e Baixar PDF salva EMPILHADOR_PALLETS com TOTAL 0 produtos. As outras (separação, empilhador) mostram 'Nada para mostrar'. Resumo do dia e Não separar hoje têm linhas fixas e, pelo código, fazem o mesmo (não conferido).",
@@ -7621,11 +7829,11 @@
    "tela": "folhas",
    "titulo": "Folha de separação: loja com mais linhas que a página continua em folhas sem o número da loja",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:14:18.561Z",
-   "atualizado": "2026-12-24T21:31:01.018Z",
+   "atualizado": "2026-12-25T17:07:49.754Z",
    "historico": [
     {
      "quando": "2026-12-24T21:14:18.561Z",
@@ -7640,6 +7848,14 @@
      "por": "juiz",
      "rodada": "C1-R04",
      "nota": "reproduzido: PDF da loja 1 com 3 páginas; 2 e 3 sem o número da loja (pdftotext). Precisa de loja com muitas linhas. Mantida média."
+    },
+    {
+     "quando": "2026-12-25T17:07:49.754Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "ref": [
@@ -7656,11 +7872,11 @@
    "tela": "folhas",
    "titulo": "Resumo do dia: loja desmarcada no atacado não aparece e a folha afirma 'Nenhuma loja fora hoje'",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:14:18.631Z",
-   "atualizado": "2026-12-24T21:31:01.081Z",
+   "atualizado": "2026-12-25T17:07:49.816Z",
    "historico": [
     {
      "quando": "2026-12-24T21:14:18.631Z",
@@ -7675,6 +7891,14 @@
      "por": "juiz",
      "rodada": "C1-R04",
      "nota": "reproduzido: estado lista a loja 3 (atacado desmarcado) e o PDF do Resumo diz 'Nenhuma loja fora hoje'. A parte do pedido de atacado tirado do dia (S.excl) vem do código, não foi rodada. Mantida média."
+    },
+    {
+     "quando": "2026-12-25T17:07:49.816Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Pedido de atacado com a loja 3 desmarcada: naoSeparadosTurno() (Expedição/Relatórios) lista a loja 3, mas o Resumo do dia não. A folha monta a lista só com lojasExcl dos produtos (folhas.js:69); pelo código, também ignora pedido de atacado tirado do dia (S.excl).",
@@ -7689,11 +7913,11 @@
    "tela": "folhas",
    "titulo": "Folha 'Não separar hoje': se uma loja já tinha sido tirada antes, a quantidade e o nº de lojas saem menores que o pedido",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:14:18.699Z",
-   "atualizado": "2026-12-24T21:31:01.136Z",
+   "atualizado": "2026-12-25T17:07:49.878Z",
    "historico": [
     {
      "quando": "2026-12-24T21:14:18.699Z",
@@ -7708,6 +7932,14 @@
      "por": "juiz",
      "rodada": "C1-R04",
      "nota": "reproduzido: cenário auditor-nao-separar-loja-tirada; estado alcançável pela Triagem (botão da loja e depois Não separar; triagem.js:176-177 não limpa d.ns). Mantida média."
+    },
+    {
+     "quando": "2026-12-25T17:07:49.878Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Produto com a 1ª loja tirada e depois marcado 'Não separar': a folha mostra o total menos aquela loja; a Expedição (naoSeparadosTurno) conta todas. A folha usa i.total/i.nLojas (folhas.js:79; o Resumo, linhas 65 e 73, também usa i.total).",
@@ -7721,11 +7953,11 @@
    "tela": "folhas",
    "titulo": "Folha de tara: quantidade pedida quebrada sai arredondada (12,5 kg vira 13)",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:14:18.772Z",
-   "atualizado": "2026-12-24T21:31:01.192Z",
+   "atualizado": "2026-12-25T17:07:49.940Z",
    "historico": [
     {
      "quando": "2026-12-24T21:14:18.772Z",
@@ -7740,6 +7972,14 @@
      "por": "juiz",
      "rodada": "C1-R04",
      "nota": "reproduzido: item com 12,5 kg sai '(13)' na coluna Lojas da Folha de tara (FOLHAS.tara.fazer, preparo por js; PDF não baixado). folhas.js:46. Baixa."
+    },
+    {
+     "quando": "2026-12-25T17:07:49.940Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "A coluna 'Lojas (qtde pedida)' usa nf(x, 0) (folhas.js:46). '+ Item de peso' aceita kg com vírgula.",
@@ -8028,11 +8268,11 @@
    "tela": "folhas",
    "titulo": "Folhas e PDFs: seta, visto ou emoji digitados na observação da loja saem como lixo na Folha de separação (→ vira !’ e 👍 vira Ø=ÜM), sem aviso",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:31:39.362Z",
-   "atualizado": "2026-12-25T04:34:42.945Z",
+   "atualizado": "2026-12-25T17:07:50.002Z",
    "historico": [
     {
      "quando": "2026-12-24T21:31:39.362Z",
@@ -8047,6 +8287,14 @@
      "por": "juiz",
      "rodada": "C1-R10",
      "nota": "reproduzido: diabo-folhas-obs-e-resumo, pdftotext da Folha de separacao mostra \"Levar 2 caixas !' camara fria ' Ø=ÜM\"; o cenario so confere o download"
+    },
+    {
+     "quando": "2026-12-25T17:07:50.002Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Observação 'Levar 2 caixas → câmara fria ✔ 👍' na Loja 3 sai no PDF como \"Levar 2 caixas !’ câmara fria ' Ø=ÜM\". A fonte helvetica do jsPDF só tem os caracteres WinAnsi. Texto colado do WhatsApp traz emoji. A observação da Loja 4, só com texto comum, sai certa. Vale para qualquer texto livre que vá para PDF (testei só a observação).",
@@ -8061,11 +8309,11 @@
    "tela": "folhas",
    "titulo": "Resumo do dia (PDF): 'Volumes a separar hoje' soma unidades, caixas do atacado e quilos num número só (40.638 un + 65 cx + 7.960 kg = 48.663)",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:31:39.422Z",
-   "atualizado": "2026-12-25T04:34:43.007Z",
+   "atualizado": "2026-12-25T17:07:50.059Z",
    "historico": [
     {
      "quando": "2026-12-24T21:31:39.422Z",
@@ -8080,6 +8328,14 @@
      "por": "juiz",
      "rodada": "C1-R10",
      "nota": "reproduzido: pdftotext do Resumo do dia mostra UNITARIO 40.703 e total 48.663 sem unidade (inclui 7.960 kg); folhas.js:60-68"
+    },
+    {
+     "quando": "2026-12-25T17:07:50.059Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "ref": [
@@ -8255,11 +8511,11 @@
    "tela": "exppainel",
    "titulo": "Painel da expedição: mês que começa no fim de semana mostra a semana como '01/08 – 31/07' na tabela Por semana",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R05",
    "criado": "2026-12-24T21:56:58.866Z",
-   "atualizado": "2026-12-24T22:05:57.529Z",
+   "atualizado": "2026-12-25T17:07:49.428Z",
    "historico": [
     {
      "quando": "2026-12-24T21:56:58.866Z",
@@ -8274,6 +8530,14 @@
      "por": "juiz",
      "rodada": "C1-R05",
      "nota": "reproduzido: '01/08 – 31/07'; rótulo usa segunda+4 em expedicao.js (tabela Por semana). Só com expedição em fim de semana no começo do mês"
+    },
+    {
+     "quando": "2026-12-25T17:07:49.428Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Com lançamento extra no sábado 01/08/2026. O fim do rótulo é segunda+4 (sexta, 31/07), anterior ao início cortado no dia 1 (expedicao.js, TELAS.exppainel, 'Por semana'). Só acontece com expedição em fim de semana no começo do mês.",
@@ -8422,11 +8686,11 @@
    "tela": "expedicao",
    "titulo": "Expedição: '1,5' no campo de itens do painel vira 15 sem aviso",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R05",
    "criado": "2026-12-24T21:57:07.607Z",
-   "atualizado": "2026-12-24T22:05:57.791Z",
+   "atualizado": "2026-12-25T17:07:49.059Z",
    "historico": [
     {
      "quando": "2026-12-24T21:57:07.607Z",
@@ -8447,6 +8711,14 @@
       ]
      },
      "nota": "reproduzido; expedicao.js:453 e 585 removem a vírgula. Rebaixado de crítica para média: a quantidade é contagem inteira, ninguém lança meio item, e o 15 aparece na hora no campo e na célula; é erro de digitação raro, sem aviso"
+    },
+    {
+     "quando": "2026-12-25T17:07:49.059Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Selecionar a célula, marcar KELVIN, digitar 1,5 e Enter: grava KELVIN 15. O campo apaga qualquer caractere que não é dígito (expedicao.js:453 e 585), então vírgula ou ponto multiplicam a contagem. Critica: grava dado errado sem avisar.",
@@ -8568,11 +8840,11 @@
    "tela": "expedicao",
    "titulo": "Expedição: aceita 31.250.000 kg ou 1.500 itens numa loja sem avisar",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R05",
    "criado": "2026-12-24T21:57:07.774Z",
-   "atualizado": "2026-12-24T22:05:58.007Z",
+   "atualizado": "2026-12-25T17:07:49.125Z",
    "historico": [
     {
      "quando": "2026-12-24T21:57:07.774Z",
@@ -8587,6 +8859,14 @@
      "por": "juiz",
      "rodada": "C1-R05",
      "nota": "reproduzido: 31250000 kg e 1500 itens gravados sem aviso; expedicao.js:564 e 507-509"
+    },
+    {
+     "quando": "2026-12-25T17:07:49.125Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "KG: 31250000 + Enter grava sem aviso. Lançar por colaborador: '2:1500' grava THIAGO 1500 sem aviso (rapido-erros.json passo 19).",
@@ -8600,11 +8880,11 @@
    "tela": "expedicao",
    "titulo": "Expedição: F5 perde o que ainda não teve Enter e o Lançar por colaborador volta para THIAGO / Separador / Junto",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R05",
    "criado": "2026-12-24T21:57:07.832Z",
-   "atualizado": "2026-12-24T22:05:58.078Z",
+   "atualizado": "2026-12-25T17:07:49.183Z",
    "historico": [
     {
      "quando": "2026-12-24T21:57:07.832Z",
@@ -8619,6 +8899,14 @@
      "por": "juiz",
      "rodada": "C1-R05",
      "nota": "reproduzido. Vale o colaborador/coluna voltarem ao padrão (expQk só na memória, expedicao.js:364). O número não confirmado sumir com F5 é o comportamento normal do navegador e não conta como falha"
+    },
+    {
+     "quando": "2026-12-25T17:07:49.183Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "F5 com 312,5 no KG sem Enter: não grava. F5 com RENATO escolhido e '1:4 2:6' digitado: o texto some e o colaborador volta para THIAGO, então quem continuar digitando lança no nome errado.",
@@ -8796,11 +9084,11 @@
    "tela": "expedicao",
    "titulo": "Expedição: 'Aplicar em todas as lojas atendidas' em Conf. peso dá conferência de peso em loja que não teve peso",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R05",
    "criado": "2026-12-24T22:14:34.825Z",
-   "atualizado": "2026-12-24T22:26:54.815Z",
+   "atualizado": "2026-12-25T17:07:49.244Z",
    "historico": [
     {
      "quando": "2026-12-24T22:14:34.825Z",
@@ -8815,6 +9103,14 @@
      "por": "juiz",
      "rodada": "C1-R05",
      "nota": "reproduzido: Conf. peso para PEDRO nas lojas 2, 3 e 6, sem Pesos"
+    },
+    {
+     "quando": "2026-12-25T17:07:49.244Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Aplica em toda loja atendida, inclusive só de unidades. Cada uma vira 1 conferência (e ponto) para a pessoa. O botão é o mesmo para Conf. unidades, onde o inverso acontece com loja só de peso (não provado).",
@@ -8829,11 +9125,11 @@
    "tela": "expedicao",
    "titulo": "Equipe e lojas: lojas digitadas na mesma linha com espaço viram um número só ('1 2 3' salva a loja 123)",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R05",
    "criado": "2026-12-24T22:14:34.891Z",
-   "atualizado": "2026-12-24T22:26:54.878Z",
+   "atualizado": "2026-12-25T17:07:49.304Z",
    "historico": [
     {
      "quando": "2026-12-24T22:14:34.891Z",
@@ -8848,6 +9144,14 @@
      "por": "juiz",
      "rodada": "C1-R05",
      "nota": "reproduzido pelo Juiz: digitar '1 2 3' e salvar grava a lista [123]"
+    },
+    {
+     "quando": "2026-12-25T17:07:49.304Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "O campo separa por linha, vírgula ou ponto e vírgula e depois apaga tudo o que não é número, inclusive o espaço.",
@@ -8862,11 +9166,11 @@
    "tela": "expedicao",
    "titulo": "Abrir mês: a 'Planilha do mês' de um mês sem lançamento sai só com a aba CONFIG, mas a tela promete uma aba por dia",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R05",
    "criado": "2026-12-24T22:14:34.954Z",
-   "atualizado": "2026-12-24T22:26:54.942Z",
+   "atualizado": "2026-12-25T17:07:49.367Z",
    "historico": [
     {
      "quando": "2026-12-24T22:14:34.954Z",
@@ -8881,6 +9185,14 @@
      "por": "juiz",
      "rodada": "C1-R05",
      "nota": "reproduzido: janeiro/2027 aberto, planilha só com a aba CONFIG"
+    },
+    {
+     "quando": "2026-12-25T17:07:49.367Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "planilhaExp só cria abas para dias com dados.",
@@ -9612,11 +9924,11 @@
    "tela": "divergencias",
    "titulo": "Divergências: loja inexistente (999) e recebido negativo (-5000) são gravados sem aviso",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R06",
    "criado": "2026-12-24T22:54:11.011Z",
-   "atualizado": "2026-12-24T23:04:08.151Z",
+   "atualizado": "2026-12-25T17:07:48.873Z",
    "historico": [
     {
      "quando": "2026-12-24T22:54:11.011Z",
@@ -9631,6 +9943,14 @@
      "por": "juiz",
      "rodada": "C1-R06",
      "nota": "reproduzido: divergencias-erro-absurdo.json. salvarDiv (divergencias.js:249-260) não confere loja nem sinal. Gravidade média mantida: grava o que foi digitado, falta aviso"
+    },
+    {
+     "quando": "2026-12-25T17:07:48.873Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Salva loja 999, rec -5000 para enviado 298,4, só com 'Divergência salva'.",
@@ -9644,11 +9964,11 @@
    "tela": "divergencias",
    "titulo": "Divergências: F5 ou Esc no meio do preenchimento jogam fora tudo que foi digitado, sem perguntar",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R06",
    "criado": "2026-12-24T22:54:11.073Z",
-   "atualizado": "2026-12-24T23:04:08.210Z",
+   "atualizado": "2026-12-25T17:07:48.933Z",
    "historico": [
     {
      "quando": "2026-12-24T22:54:11.073Z",
@@ -9663,6 +9983,14 @@
      "por": "juiz",
      "rodada": "C1-R06",
      "nota": "reproduzido: divergencias-esc.json e -f5-meio.json (ui.js:211 fecha a janela sem perguntar). A parte do F5 está coberta pela decisão D-007 (não mexer); resta o Esc"
+    },
+    {
+     "quando": "2026-12-25T17:07:48.933Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "F5: janela fecha, 0 registros. Esc: fecha direto; reabrindo, NF vazia (cenário divergencias-esc.json passo 9).",
@@ -9676,11 +10004,11 @@
    "tela": "divergencias",
    "titulo": "Divergências, aba Painel: a dica das barras nunca mostra quantas foram aceitas (procura o status antigo)",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R06",
    "criado": "2026-12-24T22:54:11.145Z",
-   "atualizado": "2026-12-24T23:04:08.273Z",
+   "atualizado": "2026-12-25T17:07:48.995Z",
    "historico": [
     {
      "quando": "2026-12-24T22:54:11.145Z",
@@ -9695,6 +10023,14 @@
      "por": "juiz",
      "rodada": "C1-R06",
      "nota": "reproduzido: divergencias-painel-exportar.json; divergencias.js:95 compara com o nome antigo (trocado na v0.22.9)"
+    },
+    {
+     "quando": "2026-12-25T17:07:48.995Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "grupoDiv (divergencias.js 96) compara com 'Resolvida — procedente', nome trocado na v0.22.9; com 1 aceita, nenhum title traz a contagem.",
@@ -9708,11 +10044,11 @@
    "tela": "cpedidos",
    "titulo": "Controle de pedidos: a busca come o espaço enquanto se digita ('contra file' vira 'contrafile') e a tabela fica vazia",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R06",
    "criado": "2026-12-24T22:55:32.168Z",
-   "atualizado": "2026-12-24T23:04:08.334Z",
+   "atualizado": "2026-12-25T17:07:48.679Z",
    "historico": [
     {
      "quando": "2026-12-24T22:55:32.168Z",
@@ -9727,6 +10063,14 @@
      "por": "juiz",
      "rodada": "C1-R06",
      "nota": "reproduzido: cpedidos-busca.json; cpedidos.js:197 faz trim() no texto que volta ao campo"
+    },
+    {
+     "quando": "2026-12-25T17:07:48.679Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "No campo Buscar, digitar CONTRA FILE letra por letra. O evento input faz trim() e redesenha o campo (cpedidos.js:197), apagando o espaço antes da letra seguinte.",
@@ -9829,11 +10173,11 @@
    "tela": "cpedidos",
    "titulo": "Controle de pedidos: depois de 'Enviar o dia de hoje' a tabela continua mostrando o turno anterior",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R06",
    "criado": "2026-12-24T22:55:32.363Z",
-   "atualizado": "2026-12-24T23:04:08.532Z",
+   "atualizado": "2026-12-25T17:07:48.745Z",
    "historico": [
     {
      "quando": "2026-12-24T22:55:32.363Z",
@@ -9848,6 +10192,14 @@
      "por": "juiz",
      "rodada": "C1-R06",
      "nota": "reproduzido: cpedidos-hoje-depois-de-enviar.json; cpedidos.js:155 mantém o cpTurno antigo e :171 não o troca"
+    },
+    {
+     "quando": "2026-12-25T17:07:48.745Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Com turnos anteriores guardados, abrir a tela e enviar o dia. cpTurno já foi fixado no turno mais novo de antes (cpedidos.js:155) e não muda no envio.",
@@ -10412,11 +10764,11 @@
    "tela": "contagem",
    "titulo": "Contagem: nome digitado errado em 'Contou' é gravado como pessoa nova e nome pela metade escolhe um colega sem avisar",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R07",
    "criado": "2026-12-24T23:56:52.444Z",
-   "atualizado": "2026-12-25T00:08:21.619Z",
+   "atualizado": "2026-12-25T17:07:48.421Z",
    "historico": [
     {
      "quando": "2026-12-24T23:56:52.444Z",
@@ -10437,6 +10789,14 @@
       ]
      },
      "nota": "reproduzido; contagem.js:74. Completar pelo começo do nome foi pedido pelo dono (10/12), não é o problema; ficam abertos o prefixo que serve a duas pessoas e o nome fora da equipe sem aviso"
+    },
+    {
+     "quando": "2026-12-25T17:07:48.421Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "'Clevreton' + Enter grava CLEVRETON (fora da equipe); 'g' grava GIULIANO (há também GABRIEL). Mesma regra em Conferiu a saída e Frigorífico (contagem.js:74-76). pontos.js credita ponto pelo nome gravado.",
@@ -10506,11 +10866,11 @@
    "tela": "contagem",
    "titulo": "Contagem: loja que não existe (71) e loja repetida em dois caminhões são aceitas sem aviso e os paletes aparecem contados duas vezes",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R07",
    "criado": "2026-12-24T23:56:52.560Z",
-   "atualizado": "2026-12-25T00:08:21.765Z",
+   "atualizado": "2026-12-25T17:07:48.487Z",
    "historico": [
     {
      "quando": "2026-12-24T23:56:52.560Z",
@@ -10525,6 +10885,14 @@
      "por": "juiz",
      "rodada": "C1-R07",
      "nota": "reproduzido; contagem.js:48 e :77"
+    },
+    {
+     "quando": "2026-12-25T17:07:48.487Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "1ª viagem: caminhão 1 '1 71', caminhão 2 '1'. Os dois mostram '3 palete(s)' da loja 1; nada sobre 71.",
@@ -10539,11 +10907,11 @@
    "tela": "contagem",
    "titulo": "Contagem: Paletes aceita 120 e '1e3' (vira 1000) sem perguntar",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R07",
    "criado": "2026-12-24T23:56:52.614Z",
-   "atualizado": "2026-12-25T00:08:21.830Z",
+   "atualizado": "2026-12-25T17:07:48.553Z",
    "historico": [
     {
      "quando": "2026-12-24T23:56:52.614Z",
@@ -10558,6 +10926,14 @@
      "por": "juiz",
      "rodada": "C1-R07",
      "nota": "reproduzido; contagem.js:73"
+    },
+    {
+     "quando": "2026-12-25T17:07:48.553Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Valores gravados: loja 8 = 120, loja 10 = 1000. Cada palete vira uma folha de crachá e ponto.",
@@ -10572,11 +10948,11 @@
    "tela": "contagem",
    "titulo": "Contagem: nome em 'Conferido por' do crachá some ao lançar um palete, e o crachá sai sem nome",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R07",
    "criado": "2026-12-24T23:56:52.670Z",
-   "atualizado": "2026-12-25T00:08:21.894Z",
+   "atualizado": "2026-12-25T17:07:48.616Z",
    "historico": [
     {
      "quando": "2026-12-24T23:56:52.670Z",
@@ -10591,6 +10967,14 @@
      "por": "juiz",
      "rodada": "C1-R07",
      "nota": "reproduzido; contagem.js:39 e :90; #ctConf sai no :78 sem gravar. Decisão de 07/12: o app lembra por dia"
+    },
+    {
+     "quando": "2026-12-25T17:07:48.616Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Digitar Jorge em Conferido por, ir a Paletes, 6 + Enter: o campo volta vazio (só é guardado ao gerar o PDF, contagem.js:90).",
@@ -10801,11 +11185,11 @@
    "tela": "inventario",
    "titulo": "Inventário: letra no Peso bruto (1o68,5) apaga o peso sem aviso e o texto errado continua no campo",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R07",
    "criado": "2026-12-24T23:59:01.544Z",
-   "atualizado": "2026-12-25T00:08:22.347Z",
+   "atualizado": "2026-12-25T17:07:50.375Z",
    "historico": [
     {
      "quando": "2026-12-24T23:59:01.544Z",
@@ -10820,6 +11204,14 @@
      "por": "juiz",
      "rodada": "C1-R07",
      "nota": "reproduzido; inventario.js:20-23 e :115"
+    },
+    {
+     "quando": "2026-12-25T17:07:50.375Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Digitar \"1o68,5\": o estado fica vazio (linha vira \"falta pesar\", líquido —), o campo continua mostrando 1o68,5, nenhum aviso.",
@@ -10833,11 +11225,11 @@
    "tela": "inventario",
    "titulo": "Inventário: peso líquido negativo ou quantidade de caixas absurda (400000) entra nos totais sem nenhum aviso",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R07",
    "criado": "2026-12-24T23:59:01.617Z",
-   "atualizado": "2026-12-25T00:08:22.418Z",
+   "atualizado": "2026-12-25T17:07:50.438Z",
    "historico": [
     {
      "quando": "2026-12-24T23:59:01.617Z",
@@ -10858,6 +11250,14 @@
       ]
      },
      "nota": "reproduzido; inventario.js:43-47. Falta de aviso = média pela régua"
+    },
+    {
+     "quando": "2026-12-25T17:07:50.438Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Bruto 10,685 com 40 cx: líquido -21,955; indicador mostra PESO LÍQUIDO -22 kg e \"tudo pesado\". Caixas 400000: líquido -326.389,315 kg. Nada marcado.",
@@ -10954,11 +11354,11 @@
    "tela": "rendimento",
    "titulo": "Rendimento carne: aceita % de rendimento negativo (-5) e de 133,6 num corte sem recusar",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R07",
    "criado": "2026-12-24T23:59:01.815Z",
-   "atualizado": "2026-12-25T00:08:22.610Z",
+   "atualizado": "2026-12-25T17:07:51.652Z",
    "historico": [
     {
      "quando": "2026-12-24T23:59:01.815Z",
@@ -10973,6 +11373,14 @@
      "por": "juiz",
      "rodada": "C1-R07",
      "nota": "reproduzido; rendimento.js:101"
+    },
+    {
+     "quando": "2026-12-25T17:07:51.652Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "% -5 grava kg negativo e entra no custo; 133,6 leva a margem a -219,87%. Só há a nota cinza \"soma dos % = ...\" acima dos indicadores.",
@@ -11085,11 +11493,11 @@
    "tela": "rendimento",
    "titulo": "Rendimento carne: corte com Loja mas sem Quem separou fica fora do lançamento na Expedição sem aviso (o kg da loja some)",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R07",
    "criado": "2026-12-24T23:59:02.005Z",
-   "atualizado": "2026-12-25T00:08:22.812Z",
+   "atualizado": "2026-12-25T17:07:51.715Z",
    "historico": [
     {
      "quando": "2026-12-24T23:59:02.005Z",
@@ -11110,6 +11518,14 @@
       ]
      },
      "nota": "reproduzido; rendimento.js:58 e :106. Pular corte sem Loja/Quem é a regra decidida; o que falta é o aviso: média"
+    },
+    {
+     "quando": "2026-12-25T17:07:51.715Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Contra filé loja 99 + ADRIANO; Filé mignon loja 31 sem nome. \"Lançar na Expedição\" responde \"1 corte(s) lançados\" e a loja 31 não recebe nada. rendimento.js rendLancar pula sem avisar.",
@@ -11123,11 +11539,11 @@
    "tela": "rendimento",
    "titulo": "Rendimento carne: aceita loja que não existe (99) e lança o kg dela na Expedição",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R07",
    "criado": "2026-12-24T23:59:02.077Z",
-   "atualizado": "2026-12-25T00:08:22.884Z",
+   "atualizado": "2026-12-25T17:07:51.778Z",
    "historico": [
     {
      "quando": "2026-12-24T23:59:02.077Z",
@@ -11142,6 +11558,14 @@
      "por": "juiz",
      "rodada": "C1-R07",
      "nota": "reproduzido; rendimento.js:58, :98, :101"
+    },
+    {
+     "quando": "2026-12-25T17:07:51.778Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "ref": [
@@ -11158,11 +11582,11 @@
    "tela": "rendimento",
    "titulo": "Rendimento carne: mudar o peso depois de lançar deixa a Expedição com o kg antigo, e a tela continua dizendo \"Na Expedição\" sem avisar que está diferente",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R07",
    "criado": "2026-12-24T23:59:02.143Z",
-   "atualizado": "2026-12-25T00:08:22.945Z",
+   "atualizado": "2026-12-25T17:07:51.840Z",
    "historico": [
     {
      "quando": "2026-12-24T23:59:02.143Z",
@@ -11177,6 +11601,14 @@
      "por": "juiz",
      "rodada": "C1-R07",
      "nota": "reproduzido (rastro: Expedição 21,751 com peso 100); rendimento.js:52 e :69"
+    },
+    {
+     "quando": "2026-12-25T17:07:51.840Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Lançado 21,751 kg (peso 128,4). Peso mudado para 100: a Expedição continua 21,751 (o certo seria 16,94) e o selo segue verde. Há o botão \"Atualizar na Expedição\", mas nada diz que precisa.",
@@ -11616,11 +12048,11 @@
    "tela": "cadastros",
    "titulo": "Cadastros: a busca não acha sem acento (\"figado\" não mostra Fígado)",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R08",
    "criado": "2026-12-25T01:16:43.586Z",
-   "atualizado": "2026-12-25T01:29:03.231Z",
+   "atualizado": "2026-12-25T17:07:48.032Z",
    "historico": [
     {
      "quando": "2026-12-25T01:16:43.586Z",
@@ -11635,6 +12067,14 @@
      "por": "juiz",
      "rodada": "C1-R08",
      "nota": "reproduzido: cadastros-busca-acento. cadastros.js:31"
+    },
+    {
+     "quando": "2026-12-25T17:07:48.032Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Mesmo tipo do F-031 (Triagem), em outra tela: filtroCad, cadastros.js:31.",
@@ -11802,11 +12242,11 @@
    "tela": "medias",
    "titulo": "Médias: Ctrl+Z depois de atualizar volta as médias mas deixa o Histórico de médias com as linhas desfeitas",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R08",
    "criado": "2026-12-25T01:16:43.889Z",
-   "atualizado": "2026-12-25T01:35:17.789Z",
+   "atualizado": "2026-12-25T17:07:50.499Z",
    "historico": [
     {
      "quando": "2026-12-25T01:16:43.889Z",
@@ -11827,6 +12267,14 @@
      "status": "aberto",
      "por": "diabo",
      "nota": "Diabo: confirmado o segundo efeito: depois do Ctrl+Z, S.mediasEm some, a janela volta a abrir em Atualizar sem aviso (correto para as médias) e Enter Enter repete as 3 linhas no Histórico. cenário .tribunal/cenarios/C1-R08/diabo-medias-ctrlz-reaplica.json passo 10-17. Não fura o F-240."
+    },
+    {
+     "quando": "2026-12-25T17:07:50.499Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "hm está em UNDO_FORA (core.js:159). A tela mostra histórico de uma atualização que não vale; atualizar de novo duplica.",
@@ -11914,11 +12362,11 @@
    "tela": "pontuacao",
    "titulo": "Sistema de pontuação: nas Mudanças, unidades e saída aparecem com o mesmo nome ('Divergência aceita (erro do CD)'), não dá para saber qual foi mudada",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R08",
    "criado": "2026-12-25T01:16:56.960Z",
-   "atualizado": "2026-12-25T01:29:03.649Z",
+   "atualizado": "2026-12-25T17:07:51.398Z",
    "historico": [
     {
      "quando": "2026-12-25T01:16:56.960Z",
@@ -11933,6 +12381,14 @@
      "por": "juiz",
      "rodada": "C1-R08",
      "nota": "reproduzido: pontuacao-historico. colab.js:83 grava so r[1]; rotulos iguais em colab.js:13 e 20"
+    },
+    {
+     "quando": "2026-12-25T17:07:51.398Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "O histórico grava só r[1] (colab.js:83); aceitaUni e aceitaTot têm o mesmo rótulo (colab.js:13 e 20), e a coluna não diz a função.",
@@ -11946,11 +12402,11 @@
    "tela": "pontuacao",
    "titulo": "Sistema de pontuação: quem tinha mudado o 'pallet' antigo não consegue voltar ao padrão; digitar 1 ou 'Voltar tudo ao padrão' continua em 2",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R08",
    "criado": "2026-12-25T01:16:57.023Z",
-   "atualizado": "2026-12-25T01:29:03.708Z",
+   "atualizado": "2026-12-25T17:07:51.463Z",
    "historico": [
     {
      "quando": "2026-12-25T01:16:57.023Z",
@@ -11965,6 +12421,14 @@
      "por": "juiz",
      "rodada": "C1-R08",
      "nota": "reproduzido: pontuacao-padrao-antigo. colab.js:82 apaga a chave e colab.js:44 volta a herdar pal/aceita"
+    },
+    {
+     "quando": "2026-12-25T17:07:51.463Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Com M.pontosCfg.pal=2 (chave anterior a 16/12), ptsMudar apaga a chave nova quando o valor é o padrão (colab.js:82) e ptsAplicar volta a herdar o 2 (colab.js:44). O app ainda avisa 'Pontuação atualizada'. Só afeta quem guardou a chave antiga 'pal' ou 'aceita'; não verifiquei se o PC do turno tem isso.",
@@ -11978,11 +12442,11 @@
    "tela": "pontuacao",
    "titulo": "Sistema de pontuação: aceita 100 pontos por pallet (1,00 sem a vírgula) sem avisar e recalcula todos os dias anteriores",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R08",
    "criado": "2026-12-25T01:16:57.086Z",
-   "atualizado": "2026-12-25T01:29:03.770Z",
+   "atualizado": "2026-12-25T17:07:51.526Z",
    "historico": [
     {
      "quando": "2026-12-25T01:16:57.086Z",
@@ -11997,6 +12461,14 @@
      "por": "juiz",
      "rodada": "C1-R08",
      "nota": "reproduzido: pontuacao-erros ({palSep:100}). colab.js:86 sem faixa"
+    },
+    {
+     "quando": "2026-12-25T17:07:51.526Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Só recusa letra, vazio e negativo (colab.js:86). O aviso é o mesmo 'Pontuação atualizada'.",
@@ -12010,11 +12482,11 @@
    "tela": "colaboradores",
    "titulo": "Colaboradores: o PDF baixa vazio, sem aviso, quando a pessoa aberta não trabalhou no período escolhido",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R08",
    "criado": "2026-12-25T01:16:57.150Z",
-   "atualizado": "2026-12-25T01:29:03.830Z",
+   "atualizado": "2026-12-25T17:07:48.293Z",
    "historico": [
     {
      "quando": "2026-12-25T01:16:57.150Z",
@@ -12029,6 +12501,14 @@
      "por": "juiz",
      "rodada": "C1-R08",
      "nota": "reproduzido: colaboradores-periodo passo 14. colPessoa nao zera (colab.js:141) e colPdf filtra sem avisar (colab.js:130-137)"
+    },
+    {
+     "quando": "2026-12-25T17:07:48.293Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Abri WELLINGTON no mês, troquei para Dia (22/12): o cartão da pessoa some, mas colPessoa continua; o PDF sai com nome dele no arquivo e 0 linhas (colab.js:132-137), e não mostra os outros.",
@@ -12042,11 +12522,11 @@
    "tela": "colaboradores",
    "titulo": "Colaboradores: a soma do dia a dia não bate com os pontos do período; o bônus de sequência não aparece em nenhum dia",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R08",
    "criado": "2026-12-25T01:16:57.213Z",
-   "atualizado": "2026-12-25T01:29:03.885Z",
+   "atualizado": "2026-12-25T17:07:48.355Z",
    "historico": [
     {
      "quando": "2026-12-25T01:16:57.213Z",
@@ -12061,6 +12541,14 @@
      "por": "juiz",
      "rodada": "C1-R08",
      "nota": "reproduzido: colaboradores-diaadia. colab.js:118-119 conta um dia por vez; sequencia so no periodo (pontos.js:118-119)"
+    },
+    {
+     "quando": "2026-12-25T17:07:48.355Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "11 turnos conferindo 2 pallets: total 24, dias somam 22. colDiaADia calcula um dia por vez (colab.js:119) e a sequência de 10 turnos só existe no período inteiro (pontos.js:119). O PDF usa a mesma conta.",
@@ -12074,11 +12562,11 @@
    "tela": "relatorios",
    "titulo": "Relatórios: 'Voltar ao texto automático' apaga o texto escrito à mão sem perguntar, e não há como desfazer",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R08",
    "criado": "2026-12-25T01:16:57.277Z",
-   "atualizado": "2026-12-25T01:29:03.943Z",
+   "atualizado": "2026-12-25T17:07:51.588Z",
    "historico": [
     {
      "quando": "2026-12-25T01:16:57.277Z",
@@ -12093,6 +12581,14 @@
      "por": "juiz",
      "rodada": "C1-R08",
      "nota": "reproduzido: relatorios-texto-f5 passo 20. relatorios.js:256 apaga sem janela e usa salvar() sem mudou(). Pelo codigo (nao testei): a edicao tambem usa so salvar() (relatorios.js:270), entao um Ctrl+Z de outra coisa pode voltar o texto"
+    },
+    {
+     "quando": "2026-12-25T17:07:51.588Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Um Enter no botão apaga M.relTxt (relatorios.js:256); Ctrl+Z responde 'Nada para desfazer'.",
@@ -12227,11 +12723,11 @@
    "tela": "medias",
    "titulo": "Médias: lote pesado depois de clicar em Atualizar média nunca entra na média — o Novo dia pula o dia inteiro sem avisar",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C1-R08",
    "criado": "2026-12-25T01:35:17.720Z",
-   "atualizado": "2026-12-25T04:34:43.071Z",
+   "atualizado": "2026-12-25T17:07:50.563Z",
    "historico": [
     {
      "quando": "2026-12-25T01:35:17.720Z",
@@ -12246,6 +12742,14 @@
      "por": "juiz",
      "rodada": "C1-R10",
      "nota": "reproduzido: diabo-medias-pesa-depois-novodia passo 15 falha (M.hm continua com 1 linha e a janela do Novo dia nao fala de medias); triagem.js:275"
+    },
+    {
+     "quando": "2026-12-25T17:07:50.563Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "ref": [
@@ -12448,11 +12952,11 @@
    "tela": "cadastros",
    "titulo": "Backup: arquivo com cabeçalho certo e sem dados é aceito e zera turno e cadastros, com erro de JavaScript; depois do F5 ficam os cadastros iniciais",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R09",
    "criado": "2026-12-25T02:20:28.568Z",
-   "atualizado": "2026-12-25T02:47:01.983Z",
+   "atualizado": "2026-12-25T17:07:48.099Z",
    "historico": [
     {
      "quando": "2026-12-25T02:20:28.568Z",
@@ -12473,6 +12977,14 @@
      "por": "juiz",
      "rodada": "C1-R09",
      "nota": "reproduzido (backup-incompleto passos 16-21: S e M vazios, erro JS, apos F5 o turno continua perdido). cadastros.js:104 aceita {} como dia e cad. Ha janela de confirmacao e copia antes."
+    },
+    {
+     "quando": "2026-12-25T17:07:48.099Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Arquivo feito à mão {app:\"NOX P2\", dia:{}, cad:{}} (não é um estrago comum: arquivo cortado é recusado). Há janela de confirmação e cópia \"Antes de: restaurar\". Gravidade média por isso.",
@@ -12487,11 +12999,11 @@
    "tela": "cadastros",
    "titulo": "Backup: arquivo cortado mostra o erro técnico em inglês (Expected ':' after property name in JSON...)",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R09",
    "criado": "2026-12-25T02:20:28.629Z",
-   "atualizado": "2026-12-25T02:47:02.045Z",
+   "atualizado": "2026-12-25T17:07:48.164Z",
    "historico": [
     {
      "quando": "2026-12-25T02:20:28.629Z",
@@ -12506,6 +13018,14 @@
      "por": "juiz",
      "rodada": "C1-R09",
      "nota": "reproduzido (backup-estragado passo 9). cadastros.js:106 mostra err.message."
+    },
+    {
+     "quando": "2026-12-25T17:07:48.164Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Nada é alterado; só o texto.",
@@ -12574,11 +13094,11 @@
    "tela": "seguranca",
    "titulo": "Quem só consulta destrava a tela e recebe aviso vermelho de alteração, e o Registro de acesso anota que a pessoa tentou mudar a tela sem ela ter feito nada",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R09",
    "criado": "2026-12-25T02:31:15.778Z",
-   "atualizado": "2026-12-25T02:47:02.174Z",
+   "atualizado": "2026-12-25T17:07:51.900Z",
    "historico": [
     {
      "quando": "2026-12-25T02:31:15.778Z",
@@ -12593,6 +13113,14 @@
      "por": "juiz",
      "rodada": "C1-R09",
      "nota": "reproduzido (destravar-so-ver passo 10). Causa confirmada por controle: seguranca.js:154 -> drive.js:122 -> drive.js:148 -> drive.js:15 cria M.drive depois da foto; acesso.js:150 compara M inteiro. Com M.drive ja criado antes, nao ha aviso. So acontece enquanto os dados nao tem M.drive guardado (PC novo, cadastros zerados/restaurados)."
+    },
+    {
+     "quando": "2026-12-25T17:07:51.900Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Encarregado (Painel do dia, só consulta) trava e destrava sem mexer em nada. Aparece \"Esta tela é somente consulta: nada foi alterado.\" e o registro grava \"tentou mudar a tela Painel do dia (só ver) — desfeito\". A diferença detectada é M.drive, criado pelo próprio app ao entrar.",
@@ -12607,11 +13135,11 @@
    "tela": "seguranca",
    "titulo": "Segurança: um Enter em \"Gerar novo código de recuperação\" invalida o código impresso sem confirmar, e Esc fecha o novo sem a pessoa anotar",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R09",
    "criado": "2026-12-25T02:31:15.843Z",
-   "atualizado": "2026-12-25T02:47:02.235Z",
+   "atualizado": "2026-12-25T17:07:51.963Z",
    "historico": [
     {
      "quando": "2026-12-25T02:31:15.843Z",
@@ -12626,6 +13154,14 @@
      "por": "juiz",
      "rodada": "C1-R09",
      "nota": "reproduzido (codigo-novo passos 5-11). seguranca.js:245 troca sem confirmar; ui.js:213 Esc fecha a janela do codigo (ui.js:212 clique fora tambem, pelo codigo)."
+    },
+    {
+     "quando": "2026-12-25T17:07:51.963Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "O botão troca o código na hora. A janela do código novo fecha com Esc e ele não aparece de novo. Se o administrador esquecer a senha, o papel guardado já não serve. Esc também fecha a janela do código na ativação (mesma janela).",
@@ -13494,11 +14030,11 @@
    "tela": "cadastros",
    "titulo": "Restaurar backup aceita arquivo com formato errado: app não abre os dados ou o turno e os cadastros somem sem aviso",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C1-RT1",
    "criado": "2026-12-25T05:58:13.259Z",
-   "atualizado": "2026-12-25T06:03:47.869Z",
+   "atualizado": "2026-12-25T17:07:48.231Z",
    "historico": [
     {
      "quando": "2026-12-25T05:58:13.259Z",
@@ -13519,6 +14055,14 @@
      "status": "aberto",
      "por": "juiz",
      "nota": "Juiz: reproduzido (20261225-060222-diabo-ruim1-volta passo 12: nao abre os dados apos F5; 20261225-060233-diabo-ruim2 passo 12: recs 0 e banco some). Media: so com arquivo montado a mao, ha confirmacao. Nao testei se Restaurar uma copia funciona depois do caso 1 (o redesenho da aba deu erro no passo 14). Caso 2 repete o F-258."
+    },
+    {
+     "quando": "2026-12-25T17:07:48.231Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
    "detalhe": "Com um .json montado para o teste (tem app, cad e dia, mas com conteúdo inválido) o app restaura. Caso 1: depois do F5 aparece 'Não consegui abrir os dados do navegador' e a tela não desenha; as cópias continuam listadas em Cadastros. Caso 2: turno e banco ficam vazios sem aviso.",
