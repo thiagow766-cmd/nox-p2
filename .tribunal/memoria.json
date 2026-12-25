@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T05:58:18.951Z",
+ "atualizado": "2026-12-25T06:07:38.208Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.18",
@@ -598,8 +598,20 @@
    "foco": "",
    "telas": [],
    "inicio": "2026-12-25T05:36:32.013Z",
-   "fim": null,
-   "appVersao": "v0.29.18"
+   "fim": "2026-12-25T06:07:38.208Z",
+   "appVersao": "v0.29.18",
+   "resumo": "Revisão de segurança só na cópia local. Cinco achados novos de segurança e dois de função; nada de segurança consertado, espera o dono.",
+   "proximos": "Relatório final do ciclo 1.",
+   "achados": [
+    "S-005",
+    "S-006",
+    "S-007",
+    "S-008",
+    "S-009",
+    "F-275",
+    "F-276"
+   ],
+   "arquivo": "rodadas/C1-RT1.md"
   }
  ],
  "achados": [
@@ -659,11 +671,11 @@
    "tela": "peso",
    "titulo": "Pesagem: número inválido em Qtd cxs é descartado em silêncio (sem aviso) e o app volta ao valor da Triagem",
    "severidade": "media",
-   "status": "aberto",
+   "status": "verificado",
    "origem": "preparacao",
    "rodada": null,
    "criado": "2026-12-18T04:52:49.591Z",
-   "atualizado": "2026-12-24T20:17:32.320Z",
+   "atualizado": "2026-12-25T06:05:49.624Z",
    "historico": [
     {
      "quando": "2026-12-18T04:52:49.591Z",
@@ -690,6 +702,14 @@
      "status": "aberto",
      "por": "juiz",
      "nota": "Juiz: confirmado em Peso da cx, Peças/cx, Peso emb (T-107 a T-109) e nas Caixas do + fornecedor (T-113)."
+    },
+    {
+     "quando": "2026-12-25T06:05:49.624Z",
+     "de": "aberto",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-RT1",
+     "nota": "reproduzido o conserto na v0.29.18 (20261225-060523-juiz-f002 passo 6: '9l' em Qtd cxs mostra o aviso 'Qtd de caixas: só número inteiro', o cursor fica no campo e nada é gravado)."
     }
    ],
    "detalhe": "Digitar '1.068,51212' em Qtd cxs e sair do campo: numV devolve vazio, o app grava I = '' e não mostra aviso; a pessoa acha que gravou.",
@@ -836,7 +856,7 @@
    "origem": "preparacao",
    "rodada": null,
    "criado": "2026-12-18T04:52:49.739Z",
-   "atualizado": "2026-12-25T00:08:22.018Z",
+   "atualizado": "2026-12-25T06:06:23.814Z",
    "historico": [
     {
      "quando": "2026-12-18T04:52:49.739Z",
@@ -883,6 +903,12 @@
      "status": "aberto",
      "por": "juiz",
      "nota": "Também na Contagem de paletes (C1-R07, contagem-esc.json: 12 vira 99 mesmo com Esc; contagem.js:59-66 não trata Esc)"
+    },
+    {
+     "quando": "2026-12-25T06:06:23.814Z",
+     "status": "aberto",
+     "por": "juiz",
+     "nota": "Juiz: o mesmo vale no Inventario, Tara do palete (20261225-060527-juiz-esc-inv: depois do Esc o valor digitado fica na tela e no estado)."
     }
    ],
    "detalhe": "robo.cjs tabelas '#peso': digitar 9 no fim do Peso bruto e apertar Esc deixa o 9 lá.",
@@ -12988,17 +13014,25 @@
    "tela": "seguranca",
    "titulo": "Achado na proteção dos dados guardados (perda de dados)",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "aberto",
    "origem": "diabo",
    "rodada": "C1-RT1",
    "criado": "2026-12-25T05:58:13.045Z",
-   "atualizado": "2026-12-25T05:58:13.045Z",
+   "atualizado": "2026-12-25T06:03:47.637Z",
    "historico": [
     {
      "quando": "2026-12-25T05:58:13.045Z",
      "status": "a-validar",
      "por": "diabo",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T06:03:47.637Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-RT1",
+     "nota": "(nota no relatório privado)"
     }
    ]
   },
@@ -13007,18 +13041,32 @@
    "tipo": "seguranca",
    "tela": "seguranca",
    "titulo": "Achado de segurança na tela travada",
-   "severidade": "alta",
-   "status": "a-validar",
+   "severidade": "critica",
+   "status": "aberto",
    "origem": "diabo",
    "rodada": "C1-RT1",
    "criado": "2026-12-25T05:58:13.114Z",
-   "atualizado": "2026-12-25T05:58:13.114Z",
+   "atualizado": "2026-12-25T06:03:47.697Z",
    "historico": [
     {
      "quando": "2026-12-25T05:58:13.114Z",
      "status": "a-validar",
      "por": "diabo",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T06:03:47.697Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-RT1",
+     "mudou": {
+      "severidade": [
+       "alta",
+       "critica"
+      ]
+     },
+     "nota": "(nota no relatório privado)"
     }
    ]
   },
@@ -13028,17 +13076,25 @@
    "tela": "divergencias",
    "titulo": "Achado de segurança nos anexos guardados",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "aberto",
    "origem": "diabo",
    "rodada": "C1-RT1",
    "criado": "2026-12-25T05:58:13.192Z",
-   "atualizado": "2026-12-25T05:58:13.192Z",
+   "atualizado": "2026-12-25T06:03:47.755Z",
    "historico": [
     {
      "quando": "2026-12-25T05:58:13.192Z",
      "status": "a-validar",
      "por": "diabo",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T06:03:47.755Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-RT1",
+     "nota": "(nota no relatório privado)"
     }
    ]
   },
@@ -13052,7 +13108,7 @@
    "origem": "diabo",
    "rodada": "C1-RT1",
    "criado": "2026-12-25T05:58:13.259Z",
-   "atualizado": "2026-12-25T05:58:18.951Z",
+   "atualizado": "2026-12-25T06:03:47.869Z",
    "historico": [
     {
      "quando": "2026-12-25T05:58:13.259Z",
@@ -13067,6 +13123,12 @@
      "por": "diabo",
      "rodada": "C1-RT1",
      "nota": "Parente do F-258 (caso 2 é o mesmo). O novo aqui é o caso 1: depois do F5 o app não abre os dados."
+    },
+    {
+     "quando": "2026-12-25T06:03:47.869Z",
+     "status": "aberto",
+     "por": "juiz",
+     "nota": "Juiz: reproduzido (20261225-060222-diabo-ruim1-volta passo 12: nao abre os dados apos F5; 20261225-060233-diabo-ruim2 passo 12: recs 0 e banco some). Media: so com arquivo montado a mao, ha confirmacao. Nao testei se Restaurar uma copia funciona depois do caso 1 (o redesenho da aba deu erro no passo 14). Caso 2 repete o F-258."
     }
    ],
    "detalhe": "Com um .json montado para o teste (tem app, cad e dia, mas com conteúdo inválido) o app restaura. Caso 1: depois do F5 aparece 'Não consegui abrir os dados do navegador' e a tela não desenha; as cópias continuam listadas em Cadastros. Caso 2: turno e banco ficam vazios sem aviso.",
@@ -13074,6 +13136,47 @@
    "obtido": "Substitui sem conferir.",
    "evidencia": "cadastros.js:104; .tribunal/evidencias/20261225-055648-diabo-ruim1-volta/rastro.md; .tribunal/evidencias/20261225-055419-diabo-ruim2/rastro.md",
    "sugestao": "Validar em segAbrirBackup e recusar."
+  },
+  {
+   "id": "F-276",
+   "tipo": "organizacao",
+   "tela": "relatorios",
+   "titulo": "Relatórios: o mesmo relatório dá dois placares diferentes para a mesma pessoa (texto 54 pts, tabela do PDF 96)",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "claude",
+   "rodada": "C1-RT1",
+   "criado": "2026-12-25T05:58:59.567Z",
+   "atualizado": "2026-12-25T06:03:47.813Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T05:58:59.567Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T06:03:47.813Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-RT1",
+     "mudou": {
+      "severidade": [
+       "alta",
+       "media"
+      ],
+      "tipo": [
+       "falha",
+       "organizacao"
+      ]
+     },
+     "nota": "reproduzido (20261225-060326-juiz-f276 passo 3: no mesmo relatorio, Rodolfo 20 pts e 1o em Quem mais fez, 3 pts e 4o na tabela Pontos; Jorge 2 contra 6). Media, nao alta: os dois calculos seguem o especificado (decisoes, item 10) e cada quadro diz sua formula; o problema e o mesmo nome 'pontos' para duas contas, no texto que vai para a gerencia. Painel da expedicao: mesmo par so por leitura (expedicao.js:659-661)."
+    }
+   ],
+   "evidencia": "relatorios.js:114 e :168 usam rankingFuncoes (expedicao.js:210); relatorios.js:165 usa pontosPeriodo. O Painel da expedição tem o mesmo par (expedicao.js:659-661). Foto da cópia local.",
+   "sugestao": "Um só número chamado 'pontos'; no outro quadro, chamar de 'itens + conferências'.",
+   "reproducao": "Com o pedido de exemplo, abrir #relatorios: o texto traz 'Quem mais fez (pontos = itens + lojas conferidas) 1º Thiago 54 pts' e a tabela 'Pontos de pallets e conferência' mostra 96."
   }
  ],
  "decisoes": [
@@ -18413,18 +18516,23 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T06:05:57.864Z",
+     "rodada": "C1-RT1",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Juiz rodou de novo na v0.29.18: passou (aviso e estado conferidos)."
     }
    ],
-   "achados": [
-    "F-002"
-   ],
+   "achados": [],
    "ultimo": {
-    "rodada": "C1-R03",
-    "resultado": "falhou",
-    "juiz": "robô (regressão)",
-    "obs": "1 conferência(s) falharam"
+    "rodada": "C1-RT1",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Juiz rodou de novo na v0.29.18: passou (aviso e estado conferidos)."
    },
-   "atualizado": "2026-12-24T20:59:31.275Z"
+   "atualizado": "2026-12-25T06:05:57.864Z"
   },
   {
    "id": "T-108",
@@ -18446,18 +18554,23 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T06:05:57.928Z",
+     "rodada": "C1-RT1",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Juiz rodou de novo na v0.29.18: passou (aviso e estado conferidos)."
     }
    ],
-   "achados": [
-    "F-002"
-   ],
+   "achados": [],
    "ultimo": {
-    "rodada": "C1-R03",
-    "resultado": "falhou",
-    "juiz": "robô (regressão)",
-    "obs": "1 conferência(s) falharam"
+    "rodada": "C1-RT1",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Juiz rodou de novo na v0.29.18: passou (aviso e estado conferidos)."
    },
-   "atualizado": "2026-12-24T20:59:35.869Z"
+   "atualizado": "2026-12-25T06:05:57.928Z"
   },
   {
    "id": "T-109",
@@ -18479,18 +18592,23 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T06:05:49.750Z",
+     "rodada": "C1-RT1",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Juiz rodou de novo na v0.29.18: passou (aviso e estado conferidos)."
     }
    ],
-   "achados": [
-    "F-002"
-   ],
+   "achados": [],
    "ultimo": {
-    "rodada": "C1-R03",
-    "resultado": "falhou",
-    "juiz": "robô (regressão)",
-    "obs": "1 conferência(s) falharam"
+    "rodada": "C1-RT1",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Juiz rodou de novo na v0.29.18: passou (aviso e estado conferidos)."
    },
-   "atualizado": "2026-12-24T20:59:40.676Z"
+   "atualizado": "2026-12-25T06:05:49.750Z"
   },
   {
    "id": "T-110",
@@ -23314,16 +23432,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Foco e estado conferidos."
+    },
+    {
+     "quando": "2026-12-25T06:06:23.746Z",
+     "rodada": "C1-RT1",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Prova setas e Enter. Não prova o Esc: depois dele só conta linhas. Juiz (20261225-060527-juiz-esc-inv): Esc não desfaz o valor digitado em Tara do palete."
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R07",
+    "rodada": "C1-RT1",
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Foco e estado conferidos."
+    "juiz": "válido com ressalva",
+    "obs": "Prova setas e Enter. Não prova o Esc: depois dele só conta linhas. Juiz (20261225-060527-juiz-esc-inv): Esc não desfaz o valor digitado em Tara do palete."
    },
-   "atualizado": "2026-12-25T00:08:25.096Z"
+   "atualizado": "2026-12-25T06:06:23.746Z"
   },
   {
    "id": "T-279",
@@ -26024,24 +26149,32 @@
     {
      "rodada": "C1-R01",
      "nota": 2
+    },
+    {
+     "rodada": "C1-RT1",
+     "nota": 2
     }
    ],
    "nota": 2,
-   "obs": "v0.29.8: Enter no título da Amarração e em 'Mostrar todas' deixa o cursor no lugar (F-011); o Tab não se perde quando a linha completa sai da lista (F-006). Setas, Enter, Tab e marca de foco funcionam (tabelas 8/9). Para o 3: pelo menu o 1º campo (Cx/camada) fica a 39 Tabs (10 pelo 'Pular para a tela'). Para o 4: Esc desfaz (F-005) e o F5 não perde o número ainda no campo (F-013).",
-   "rodada": "C1-R01",
-   "atualizado": "2026-12-18T21:33:02.469Z"
+   "obs": "reavaliado em v0.29.18 pelo mapa e tabelas do robô e pelos achados verificados; nota do Claude, sem revisão do Juiz; falta Esc (F-005)",
+   "rodada": "C1-RT1",
+   "atualizado": "2026-12-25T06:06:49.892Z"
   },
   "triagem": {
    "historico": [
     {
      "rodada": "C1-R01",
      "nota": 1
+    },
+    {
+     "rodada": "C1-RT1",
+     "nota": 2
     }
    ],
-   "nota": 1,
-   "obs": "v0.29.8: cursor fica no lugar depois do Enter (F-029), Enter repetido não desclassifica (F-034), Novo dia começa no Cancelar (F-028), Importar PDFs no Tab (F-015), data só vale com Enter (F-032), 1 Tab do 'Pular para a tela' até o Turno. Fica em 1 por causa do F-016: 'Usar pedido de exemplo' (escondido desde a v0.25.0) está no caminho do Tab e Enter duas vezes troca o dia pelo exemplo (T-040). Para o 2: esconder de verdade (F-016). Para o 3: abrir o cartão pelo teclado (F-035), setas entre cartões (F-048) e marca de foco no botão do calendário da data.",
-   "rodada": "C1-R01",
-   "atualizado": "2026-12-18T21:33:02.532Z"
+   "nota": 2,
+   "obs": "reavaliado em v0.29.18 pelo mapa e tabelas do robô e pelos achados verificados; nota do Claude, sem revisão do Juiz; falta Esc (F-005)",
+   "rodada": "C1-RT1",
+   "atualizado": "2026-12-25T06:06:49.949Z"
   },
   "atacado": {
    "historico": [
@@ -26052,12 +26185,16 @@
     {
      "rodada": "C1-R02",
      "nota": 1
+    },
+    {
+     "rodada": "C1-RT1",
+     "nota": 2
     }
    ],
-   "nota": 1,
-   "obs": "F-083",
-   "rodada": "C1-R02",
-   "atualizado": "2026-12-20T04:23:08.324Z"
+   "nota": 2,
+   "obs": "reavaliado em v0.29.18 pelo mapa e tabelas do robô e pelos achados verificados; nota do Claude, sem revisão do Juiz; falta Esc (F-005)",
+   "rodada": "C1-RT1",
+   "atualizado": "2026-12-25T06:06:50.005Z"
   },
   "empilhador": {
    "historico": [
@@ -26068,12 +26205,16 @@
     {
      "rodada": "C1-R02",
      "nota": 1
+    },
+    {
+     "rodada": "C1-RT1",
+     "nota": 3
     }
    ],
-   "nota": 1,
-   "obs": "T-094",
-   "rodada": "C1-R02",
-   "atualizado": "2026-12-20T04:23:08.324Z"
+   "nota": 3,
+   "obs": "reavaliado em v0.29.18 pelo mapa e tabelas do robô e pelos achados verificados; nota do Claude, sem revisão do Juiz; falta Esc (F-005)",
+   "rodada": "C1-RT1",
+   "atualizado": "2026-12-25T06:06:50.063Z"
   },
   "separacao": {
    "historico": [
@@ -26084,12 +26225,16 @@
     {
      "rodada": "C1-R02",
      "nota": 1
+    },
+    {
+     "rodada": "C1-RT1",
+     "nota": 3
     }
    ],
-   "nota": 1,
-   "obs": "F-086",
-   "rodada": "C1-R02",
-   "atualizado": "2026-12-20T04:23:08.324Z"
+   "nota": 3,
+   "obs": "reavaliado em v0.29.18 pelo mapa e tabelas do robô e pelos achados verificados; nota do Claude, sem revisão do Juiz; falta Esc (F-005)",
+   "rodada": "C1-RT1",
+   "atualizado": "2026-12-25T06:06:50.122Z"
   },
   "memoria": {
    "historico": [
