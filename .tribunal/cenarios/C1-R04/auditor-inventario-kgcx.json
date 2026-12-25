@@ -1,32 +1,125 @@
 {
  "nome": "Auditor: Inventário com pallet sem peso bruto e pallet sem código",
- "objetivo": "kg líquido/cx do resumo com um pallet ainda não pesado; pallet pesado sem Cód. some do PDF e do total. Tela aberta por endereço; o resto pelo teclado.",
+ "objetivo": "kg líquido/cx do resumo com um pallet ainda não pesado; pallet pesado sem Cód. some do PDF e do total. Tela aberta por endereço; o resto pelo teclado. Refeito (25/12): conferências pelo valor correto (F-140, F-141); falha enquanto o defeito existir.",
  "tela": "#inventario",
  "passos": [
-  {"focar": "#ivNovo"},
-  {"tecla": "Enter"},
-  {"esperar": 200},
-  {"digitar": "7111"},
-  {"tecla": "Tab"}, {"tecla": "Tab"}, {"tecla": "Tab"},
-  {"digitar": "1000"},
-  {"tecla": "Tab"},
-  {"digitar": "40"},
-  {"tecla": "Enter", "conferir": {"js": "invAtual().linhas.length===2 && invAtual().linhas[1].cx===40"}},
-  {"esperar": 200},
-  {"mostrar": "JSON.stringify(resumoInv(invAtual().linhas).L)"},
-  {"js": "1", "nome": "nada"},
-  {"focar": "#ivNovo"},
-  {"tecla": "Enter"},
-  {"esperar": 200},
-  {"tecla": "Tab"}, {"tecla": "Tab"}, {"tecla": "Tab"},
-  {"digitar": "500"},
-  {"tecla": "Tab"},
-  {"digitar": "20"},
-  {"mostrar": "JSON.stringify(invAtual().linhas.map(r=>[r.cod,r.bruto,r.cx,calcInv(r).liq]))"},
-  {"mostrar": "document.querySelector('#v-inventario .kpis').innerText.replace(/\\n/g,' | ')"},
-  {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "#ivPdf"}}, "max": 80},
-  {"tecla": "Enter", "conferir": {"aviso": {"contem": "INVENTARIO"}}},
-  {"esperar": 500},
-  {"foto": "inv"}
+  {
+   "focar": "#ivNovo"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "7111"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "1000"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "40"
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "js": "invAtual().linhas.length===2 && invAtual().linhas[1].cx===40"
+   }
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "JSON.stringify(resumoInv(invAtual().linhas).L)"
+  },
+  {
+   "js": "1",
+   "nome": "nada"
+  },
+  {
+   "focar": "#ivNovo"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "500"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "20"
+  },
+  {
+   "mostrar": "JSON.stringify(invAtual().linhas.map(r=>[r.cod,r.bruto,r.cx,calcInv(r).liq]))"
+  },
+  {
+   "mostrar": "document.querySelector('#v-inventario .kpis').innerText.replace(/\\n/g,' | ')"
+  },
+  {
+   "anotar": "F-140: só o 1º pallet está pesado entre os do cód. 7111 (1.000 kg / 40 cx = 25); o sem peso não pode entrar no divisor"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const o=resumoInv(invAtual().linhas).L.find(x=>x.cod==='7111');return !!o&&(o.kgcx===null||Math.abs(o.kgcx-25)<0.001)})()"
+   }
+  },
+  {
+   "anotar": "F-141: o pallet de 500 kg sem código tem de entrar no total (1.500) ou a tela avisar que há pallet sem código"
+  },
+  {
+   "conferir": {
+    "js": "Math.abs(resumoInv(invAtual().linhas).T.liq-1500)<0.001 || /sem c[óo]d/i.test(document.querySelector('#v-inventario').innerText)"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ivPdf"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "aviso": {
+     "contem": "INVENTARIO"
+    }
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "foto": "inv"
+  }
  ]
 }

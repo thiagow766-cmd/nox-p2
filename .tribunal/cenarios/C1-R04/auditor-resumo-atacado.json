@@ -1,17 +1,71 @@
 {
  "nome": "Auditor: Resumo do dia x loja desmarcada no atacado",
- "objetivo": "loja desmarcada no atacado aparece no que não foi separado (estado) e também no Resumo do dia? (atacado injetado por preparo)",
+ "objetivo": "Loja desmarcada no atacado aparece no que não foi separado e tem de aparecer no Resumo do dia (atacado injetado por preparo). Refeito (25/12): conferência invertida (F-143); falha enquanto o defeito existir.",
  "tela": "#folhas",
- "prep": ["amostra", {"nome": "pedido de atacado com loja 3 desmarcada", "js": "(()=>{atacImportar({pedido:'7777',forn:'FORN X',emissao:'',nomes:{},prods:[{plu:'5555',ref:'',prod:'LINGUICA ATACADO TESTE',emb:'',totalPdf:30,pdf:{'3':10,'12':20}}]},'t.pdf');S.atac['7777'].itens[0].fora['3']=1;marcarQuem('af|7777|0|3',true);atacAplicar('7777');desenhar();})()"}],
+ "prep": [
+  "amostra",
+  {
+   "nome": "pedido de atacado com loja 3 desmarcada",
+   "js": "(()=>{atacImportar({pedido:'7777',forn:'FORN X',emissao:'',nomes:{},prods:[{plu:'5555',ref:'',prod:'LINGUICA ATACADO TESTE',emb:'',totalPdf:30,pdf:{'3':10,'12':20}}]},'t.pdf');S.atac['7777'].itens[0].fora['3']=1;marcarQuem('af|7777|0|3',true);atacAplicar('7777');desenhar();})()"
+  }
+ ],
  "passos": [
-  {"mostrar": "JSON.stringify(naoSeparadosTurno())", "conferir": {"js": "naoSeparadosTurno().some(x=>x.loja==='3'&&x.cod==='5555')"}},
-  {"mostrar": "JSON.stringify(FOLHAS.res.fazer().blocos.map(b=>[b.titulo,b.rows.map(r=>r.c)]))", "conferir": {"js": "!JSON.stringify(FOLHAS.res.fazer().blocos).includes('Loja 3 (') && JSON.stringify(FOLHAS.res.fazer().blocos).includes('Nenhuma loja fora hoje')"}},
-  {"tecla": "Tab", "ate": {"foco": {"seletor": "#fTipo"}}, "max": 60},
-  {"tecla": "Home"},
-  {"tecla": "ArrowDown", "ate": {"valor": {"seletor": "#fTipo", "igual": "res"}}, "max": 12},
-  {"tecla": "Tab", "ate": {"foco": {"seletor": "#baixar"}}, "max": 10},
-  {"tecla": "Enter", "conferir": {"aviso": {"contem": "RESUMO"}}},
-  {"esperar": 1000},
-  {"foto": "res"}
+  {
+   "mostrar": "JSON.stringify(naoSeparadosTurno())",
+   "conferir": {
+    "js": "naoSeparadosTurno().some(x=>x.loja==='3'&&x.cod==='5555')"
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(FOLHAS.res.fazer().blocos.map(b=>[b.titulo,b.rows.map(r=>r.c)]))",
+   "conferir": {
+    "js": "JSON.stringify(FOLHAS.res.fazer().blocos).includes('Loja 3 (')"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Home"
+  },
+  {
+   "tecla": "ArrowDown",
+   "ate": {
+    "valor": {
+     "seletor": "#fTipo",
+     "igual": "res"
+    }
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 10
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "aviso": {
+     "contem": "RESUMO"
+    }
+   }
+  },
+  {
+   "esperar": 1000
+  },
+  {
+   "foto": "res"
+  }
  ]
 }

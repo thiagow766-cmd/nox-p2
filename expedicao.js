@@ -402,8 +402,8 @@ function telaExpDia() {
     '<label class="f"><span id="qkLb">' + (EXP_CONF.indexOf(expQk.k) >= 0 ? 'Lojas (ou “todas”)' : 'Lojas e itens — loja:itens') + '</span><input class="in mono" id="qkT" placeholder="' + (EXP_CONF.indexOf(expQk.k) >= 0 ? '1 2 3 6 7  ou  todas' : '12:2  15:1  16:2') + '" autocomplete="off"></label>' +
     '<button class="bt pri" id="qkGo">Lançar</button></div>' +
     '<div class="bar" style="margin:8px 0 0;gap:14px"><span class="hint" id="qkHint">' + (EXP_CONF.indexOf(expQk.k) >= 0 ? 'Números das lojas separados por espaço. “todas” = lojas atendidas no dia.' : 'Loja sem “:itens” usa a quantidade padrão →') + '</span>' +
-    (EXP_CONF.indexOf(expQk.k) >= 0 ? '' : '<label class="f" style="flex-direction:row;align-items:center;gap:6px">Itens padrão<input class="in" id="qkQ" inputmode="numeric" style="width:64px" value="' + esc(expQk.q) + '"></label>' +
-      '<span class="seg" id="qkM"><button data-m="junto" class="' + (expQk.modo === 'junto' ? 'on' : '') + '">Junto com quem já está (vírgula)</button><button data-m="sep" class="' + (expQk.modo === 'sep' ? 'on' : '') + '">Separado (+)</button></span>') + '</div></div></div>';
+    ('<span id="qkExtra" style="display:' + (EXP_CONF.indexOf(expQk.k) >= 0 ? 'none' : 'contents') + '"><label class="f" style="flex-direction:row;align-items:center;gap:6px">Itens padrão<input class="in" id="qkQ" inputmode="numeric" style="width:64px" value="' + esc(expQk.q) + '"></label>' +
+      '<span class="seg" id="qkM"><button data-m="junto" class="' + (expQk.modo === 'junto' ? 'on' : '') + '">Junto com quem já está (vírgula)</button><button data-m="sep" class="' + (expQk.modo === 'sep' ? 'on' : '') + '">Separado (+)</button></span></span>') + '</div></div></div>';
   h += '<div class="xsplit"><div class="card"><div class="hd"><h3>Lojas</h3><span class="sub">Clique numa célula para lançar · setas movem · Delete apaga</span><div class="r" id="expPills"></div></div><div class="tw" style="border:0;border-radius:0 0 8px 8px;box-shadow:none"><table class="lt ex"><thead><tr><th>Loja</th>' +
     EXP_COLS.map(c => '<th>' + EXP_CURTO[c[0]] + '</th>').join('') + '<th class="n">Itens</th><th class="n">KG</th><th title="Passe o mouse no ● para ver o alerta">!</th></tr></thead><tbody id="expTb"></tbody></table></div></div>' +
     '<div class="card pn" id="expPn"></div></div>';
@@ -567,7 +567,10 @@ $('v-expedicao').addEventListener('change', e => {
   if (t.id === 'expDs') { expData = t.value; expSel = null; desenhar(); return; }
   if (t.id === 'mesSel') { expMes = t.value; desenhar(); return; }
   if (t.id === 'qkN') { expQk.n = t.value; return; }
-  if (t.id === 'qkK') { expQk.k = t.value; desenhar(); return; }
+  // F-270 (25/12): muda no lugar, sem redesenhar — redesenhar a cada letra digitada na lista zerava a busca ("conf. total" parava em "Conf. unidades")
+  if (t.id === 'qkK') { expQk.k = t.value; const conf = EXP_CONF.indexOf(expQk.k) >= 0;
+    $('qkLb').textContent = conf ? 'Lojas (ou “todas”)' : 'Lojas e itens — loja:itens'; $('qkT').placeholder = conf ? '1 2 3 6 7  ou  todas' : '12:2  15:1  16:2';
+    $('qkHint').textContent = conf ? 'Números das lojas separados por espaço. “todas” = lojas atendidas no dia.' : 'Loja sem “:itens” usa a quantidade padrão →'; $('qkExtra').style.display = conf ? 'none' : 'contents'; return; }
   if (t.id === 'qkQ') { expQk.q = t.value.replace(/\D/g, ''); return; }
   if (t.id === 'expDocx' && t.files.length) { const fs = [...t.files]; t.value = ''; importarDocxExp(fs); return; }
   if (/^expXl/.test(t.id) && t.files.length) { const f = t.files[0]; t.value = ''; trazerMesArquivo(f); }

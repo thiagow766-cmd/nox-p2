@@ -1,6 +1,6 @@
 {
  "nome": "Controle de pedidos: contas",
- "objetivo": "Depois de enviar pelo teclado, cada linha guardada bate com o pedido (unitário: caixas x Un/cx) e com a pesagem (peso líquido por loja e produto; sem peso = Falta pesar)",
+ "objetivo": "Depois de enviar pelo teclado, cada linha guardada bate com o pedido (unitário: caixas x Un/cx) e com a pesagem (peso líquido por loja e produto; sem peso = Falta pesar). Refeito (25/12): linhas de peso comparadas com a soma do peso líquido por loja e código (tolerância 0,01).",
  "prep": [
   "amostra",
   {
@@ -33,7 +33,7 @@
   },
   {
    "conferir": {
-    "js": "linhasPeso().every(g=>g.linhas.every(x=>{const r=M.cp.find(r=>r[4]==g.loja&&r[6]==x.cod&&r[10]=='kg');return !!r&&(x.H===''?r[15]==='Falta pesar':r[12]>0)})) && itens(true).filter(i=>i.tipo==='unidade').every(i=>Object.keys(i.lojas).every(l=>{const r=M.cp.find(r=>r[4]==l&&r[6]==i.cod);return r&&r[11]===Number(i.lojas[l])&&r[12]===caixasUnit(i,l)*Number(i.uncx)}))",
+    "js": "linhasPeso().every(g=>g.linhas.every(x=>{const r=M.cp.find(r=>r[4]==g.loja&&r[6]==x.cod&&r[10]=='kg');return !!r&&(x.H===''?r[15]==='Falta pesar':Math.abs(r[12]-g.linhas.filter(y=>y.cod===x.cod&&y.H!=='').reduce((a,y)=>a+y.N,0))<=0.01)})) && itens(true).filter(i=>i.tipo==='unidade').every(i=>Object.keys(i.lojas).every(l=>{const r=M.cp.find(r=>r[4]==l&&r[6]==i.cod);return r&&r[11]===Number(i.lojas[l])&&r[12]===caixasUnit(i,l)*Number(i.uncx)}))",
     "semErros": true
    }
   }

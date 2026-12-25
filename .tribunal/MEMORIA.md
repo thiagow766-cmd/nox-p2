@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 25/12/2026, 01:34 · app v0.29.17 · ciclo 1 · 274 achado(s), 22 decisão(ões), 366 teste(s) salvos
+Atualizada em 25/12/2026, 01:44 · app v0.29.17 · ciclo 1 · 274 achado(s), 22 decisão(ões), 371 teste(s) salvos
 
 ## Onde paramos
 
@@ -10,16 +10,15 @@ Atualizada em 25/12/2026, 01:34 · app v0.29.17 · ciclo 1 · 274 achado(s), 22 
 - **Última fechada:** C1-R09 · Segurança, Histórico, Backup e Novo dia. Teclado corrigido na v0.29.17, regressão sem piora. Aberto para o dono: Ctrl+Z depois de restaurar apaga histórico.
 - **Rodadas do Tribunal no ciclo:** 9 de 10 · próxima: R10 (Turno inteiro de ponta a ponta só com teclado + re-teste do que foi corrigido ou contestado)
 
-## A validar pelo Juiz (4)
+## Corrigidos aguardando re-teste (3)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
-| F-267 | média | Pesagem | navegação por teclado | Pesagem: conta inválida no peso bruto (letra) descarta o número e o cursor segue para o lote de baixo | a-validar | C1-R10 |
-| F-268 | média | Controle de pedidos | não funciona como deveria | Item fora da pré enviado à loja não entra no Controle de pedidos: o histórico mostra menos do que saiu | a-validar | C1-R10 |
-| F-269 | média | Contagem de paletes | navegação por teclado | Contagem: do alto da tela até o 1º caminhão da viagem são 108 Tab, passando por todas as lojas | a-validar | C1-R10 |
-| F-270 | média | Expedição | navegação por teclado | Expedição: digitar o nome na lista 'Coluna' para em 'Conf. unidades' e o lançamento em lote vai para a coluna errada | a-validar | C1-R10 |
+| F-267 | média | Pesagem | navegação por teclado | Pesagem: conta inválida no peso bruto (letra) descarta o número e o cursor segue para o lote de baixo | corrigido | C1-R10 |
+| F-269 | média | Contagem de paletes | navegação por teclado | Contagem: do alto da tela até o 1º caminhão da viagem são 108 Tab, passando por todas as lojas | corrigido | C1-R10 |
+| F-270 | média | Expedição | navegação por teclado | Expedição: digitar o nome na lista 'Coluna' para em 'Conf. unidades' e o lançamento em lote vai para a coluna errada | corrigido | C1-R10 |
 
-## Abertos (137)
+## Abertos (138)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -139,6 +138,7 @@ Atualizada em 25/12/2026, 01:34 · app v0.29.17 · ciclo 1 · 274 achado(s), 22 
 | F-261 | média | Segurança e login | não funciona como deveria | Quem só consulta destrava a tela e recebe aviso vermelho de alteração, e o Registro de acesso anota que a pessoa tentou mudar a tela sem ela ter feito nada | aberto | C1-R09 |
 | F-262 | média | Segurança e login | não funciona como deveria | Segurança: um Enter em "Gerar novo código de recuperação" invalida o código impresso sem confirmar, e Esc fecha o novo sem a pessoa anotar | aberto | C1-R09 |
 | F-265 | média | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | PC dividido: não há atalho para travar a tela; pelo teclado são 23 a 32 Tab até o botão "Travar" e a busca Ctrl+K não o acha | aberto | C1-R09 |
+| F-268 | média | Controle de pedidos | não funciona como deveria | Item fora da pré enviado à loja não entra no Controle de pedidos: o histórico mostra menos do que saiu | aberto | C1-R10 |
 | F-005 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Esc não desfaz o que foi digitado no campo (Pesagem) | aberto | - |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | aberto | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | aberto | C1-R01 |
@@ -713,6 +713,11 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-364 | Segurança e login | Seguranca: trava com o treinamento aberto | passou | válido | C1-R10 | .tribunal/cenarios/C1-R09/seguranca-trava-durante-treino.json |
 | T-365 | Segurança e login | Seguranca: travar, errar a senha e trocar de usuario | passou | válido | C1-R09 | .tribunal/cenarios/C1-R09/seguranca-travar-entrar.json |
 | T-366 | Segurança e login | Seguranca: encarregado troca a propria senha | passou | válido | C1-R09 | .tribunal/cenarios/C1-R09/seguranca-trocar-minha-senha.json |
+| T-367 | App inteiro (menu, barra de cima, busca, login, tema) | Turno inteiro só com teclado | passou | válido com ressalva | C1-R10 | .tribunal/cenarios/C1-R10/turno-completo.json |
+| T-368 | Pesagem | Turno: letra no Peso bruto e Enter | falhou | válido | C1-R10 | .tribunal/cenarios/C1-R10/turno-peso-letra.json |
+| T-369 | Controle de pedidos | Turno: item fora da pré no Controle de pedidos | falhou | válido com ressalva | C1-R10 | .tribunal/cenarios/C1-R10/turno-cp-fora.json |
+| T-370 | Expedição | Turno: escolher a Coluna do Lançar por colaborador digitando | falhou | válido | C1-R10 | .tribunal/cenarios/C1-R10/turno-exp-coluna.json |
+| T-371 | Contagem de paletes | Turno: Tabs da Contagem até o 1º caminhão | falhou | válido com ressalva | C1-R10 | .tribunal/cenarios/C1-R10/turno-contagem-caminho.json |
 
 ## Teclado por tela (nota 0 a 5)
 

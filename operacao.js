@@ -414,6 +414,19 @@ function editarFornPeso(k) {
     if (c === 'forn') { const b = bl.find(y => normE(y.forn) === normE(t.value)); if (b) { L[j].pcx = n_(b.cx); L[j].pcs = n_(b.pcs); L[j].emb = n_(b.te) / 1000; ['pcx', 'pcs', 'emb'].forEach(k2 => { const el = box.querySelector('[data-pf="' + j + '.' + k2 + '"]'); if (el) el.value = vaz(L[j][k2]) ? '' : String(L[j][k2]).replace('.', ','); }); } } });
   box.addEventListener('click', ev => { if (ev.target.id === 'pfMais') { L.push({ forn: '', cx: '', pcx: '', pcs: '', emb: '' }); box.innerHTML = corpo(); } const xx = ev.target.closest('[data-pfx]'); if (xx) { L.splice(Number(xx.dataset.pfx), 1); if (!L.length) L.push({ forn: '', cx: '', pcx: '', pcs: '', emb: '' }); box.innerHTML = corpo(); } });
 }
+/* F-267 (25/12): conta inválida no peso não deixa o Enter, as setas e o Tab saírem do campo (antes o cursor já estava no lote de
+   baixo quando o aviso aparecia); Esc volta ao que estava gravado. Mesmo jeito da quantidade na Separação (F-072). */
+function pesoErro(t) {
+  const col = t.dataset && t.dataset.col; if (!t.dataset.pk || vaz(s_(t.value).trim())) return '';
+  if (col === 'H') { const v = contaV(t.value); return v === '' ? 'Conta inválida no peso bruto: use números com + − * / (ex.: 120,5+98,3). Corrija ou aperte Esc.' : v > 0 ? '' : 'Peso bruto: só número maior que zero. Corrija ou aperte Esc.'; }
+  if (col === 'I') { const v = numV(t.value); return v !== '' && v >= 0 && Number.isInteger(v) ? '' : 'Qtd de caixas: só número inteiro. Corrija ou aperte Esc.'; }
+  return '';
+}
+$('v-peso').addEventListener('keydown', e => {
+  const t = e.target; if (!t.dataset || !t.dataset.pk || e.ctrlKey || e.altKey || e.metaKey) return; const erro = pesoErro(t); if (!erro) return;
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); t.value = t.defaultValue; try { t.select(); } catch (er) {} return; }
+  if (/^(Enter|ArrowUp|ArrowDown|Tab)$/.test(e.key)) { e.preventDefault(); e.stopPropagation(); t.setAttribute('aria-invalid', 'true'); aviso(erro, 'bad'); try { t.select(); } catch (er) {} }
+}, true);
 $('v-peso').addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-pext]'); if (b) editarFornPeso(b.dataset.pext); });
 $('v-peso').addEventListener('change', e => {
   const t = e.target; if (t.id === 'pesoLoja') { pesoLoja = t.value; desenhar(); return; }

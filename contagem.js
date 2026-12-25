@@ -47,7 +47,7 @@ TELAS.contagem = function () {
     (() => { let r = -1; return c.viagens.map((v, k) => '<div class="card" style="margin-bottom:14px"><div class="hd"><h3>' + (k + 1) + 'ª viagem</h3><span class="sub">Caminhão (placa ou motorista) e as lojas que ele levou</span><div class="r"><button class="bt sm" data-ctaddc="' + k + '">+ Caminhão</button>' + (k >= CONT_VIAGENS && v.every(x => !x.cam && !x.lojas) ? ' <button class="bt sm" data-ctdelv="' + k + '">Tirar viagem</button>' : '') + '</div></div><div class="bd">' +
       v.map((x, j) => { const ls = lojasDoTexto(x.lojas), pal = ls.reduce((a, l) => a + n_((c.lojas[l] || {}).pal), 0); r++;
         return '<div class="flds ctcam"><label class="f">Caminhão ' + (j + 1) + '<input class="in" data-ctc="' + k + '.' + j + '"' + cel('V', r, 0) + ' value="' + esc(x.cam) + '" placeholder="placa / motorista"></label><label class="f" style="flex:1 1 200px">Lojas<input class="in" data-ctl="' + k + '.' + j + '"' + cel('V', r, 1) + ' value="' + esc(x.lojas) + '" placeholder="ex.: 1 7 12"></label><span class="hint">' + (ls.length ? nf(pal) + ' palete(s)' : '') + '</span></div>'; }).join('') + '</div></div>').join(''); })() +
-    '<div class="bar"><button class="bt" id="ctAddV">+ Viagem</button><span class="hint">Setas ↑ ↓ e Enter andam entre as linhas; ← → trocam de coluna.</span></div>' +
+    '<div class="bar"><button class="bt" id="ctAddV">+ Viagem</button><span class="hint">Setas ↑ ↓ e Enter andam entre as linhas; ← → trocam de coluna; PageDown vem das Lojas para cá e PageUp volta.</span></div>' +
     '<div class="card" style="margin-bottom:14px"><div class="hd"><h3>Frigorífico, transferência e peso</h3><span class="sub">quantos pallets cada um rebateu, contou e puxou · 0,2 ponto por pallet</span></div><div class="bd"><div style="overflow-x:auto"><table class="lt ctFrig"><thead><tr><th>Colaborador</th><th class="n" title="Pallets que rebateu do frigorífico">Rebateu<br>frigorífico</th><th class="n" title="Pallets que contou do frigorífico e pallets de transferência">Contou frig.<br>e transf.</th><th class="n" title="Pallets de peso que puxou">Puxou<br>peso</th><th></th></tr></thead><tbody>' +
       (c.fech || []).map((f, k) => '<tr><td><input class="in" list="dlCtEq" data-cff="' + k + '.nome" value="' + esc(f.nome || '') + '" placeholder="nome" style="width:150px"></td><td class="n"><input class="in" inputmode="numeric" data-cff="' + k + '.reb" value="' + esc(vaz(f.reb) ? '' : f.reb) + '" style="width:62px"></td><td class="n"><input class="in" inputmode="numeric" data-cff="' + k + '.cont" value="' + esc(vaz(f.cont) ? '' : f.cont) + '" style="width:62px"></td><td class="n"><input class="in" inputmode="numeric" data-cff="' + k + '.pux" value="' + esc(vaz(f.pux) ? '' : f.pux) + '" style="width:62px"></td><td><button class="ac" data-cfx="' + k + '">×</button></td></tr>').join('') +
       '</tbody></table></div><div class="bar" style="margin:8px 0 0"><button class="bt sm" id="ctAddF">+ Colaborador</button></div></div></div>' +
@@ -56,6 +56,13 @@ TELAS.contagem = function () {
   $('v-contagem').innerHTML = h;
   if (ctFoco) { const f = document.querySelector('#v-contagem [data-g="' + ctFoco.g + '"][data-r="' + ctFoco.r + '"][data-c="' + ctFoco.c + '"]'); if (f) { f.focus(); if (f.select) f.select(); } }
 };
+// F-269 (25/12): PageDown vai das Lojas para as Viagens e PageUp volta (eram 108 Tab até o 1º caminhão)
+$('v-contagem').addEventListener('keydown', e => {
+  const t = e.target; if ((e.key !== 'PageDown' && e.key !== 'PageUp') || !t.dataset || !t.dataset.g || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+  const g = e.key === 'PageDown' ? 'V' : 'L'; if (t.dataset.g === g) return;
+  const alvo = document.querySelector('#v-contagem [data-g="' + g + '"][data-r="0"][data-c="0"]'); if (!alvo) return;
+  e.preventDefault(); alvo.focus(); if (alvo.select) alvo.select(); alvo.scrollIntoView({ block: 'nearest' });
+});
 // teclado: ↑ ↓ Enter mudam de linha; ← → mudam de coluna (no começo/fim do texto)
 $('v-contagem').addEventListener('keydown', e => {
   const t = e.target; if (!t.dataset || !t.dataset.g) return;

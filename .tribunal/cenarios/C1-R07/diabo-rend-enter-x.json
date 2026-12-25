@@ -1,6 +1,6 @@
 {
  "nome": "Diabo: rend-enter-x",
- "objetivo": "Enter repetido no x não apaga; apagar pelo Tab e ver onde o cursor para",
+ "objetivo": "Enter repetido no x não apaga; apagar pelo Tab e ver onde o cursor para. Refeito (25/12): exige 14 cortes no passo 9 e 13 no passo 15.",
  "tela": "#rendimento",
  "prep": "amostra",
  "relogio": "2026-12-23T23:40:00",
@@ -37,7 +37,8 @@
   },
   {
    "conferir": {
-    "semJanela": true
+    "semJanela": true,
+    "js": "M.rend.atual.cortes.length===14"
    }
   },
   {
@@ -56,7 +57,10 @@
    "esperar": 200
   },
   {
-   "mostrar": "JSON.stringify([M.rend.atual.tipo,M.rend.atual.peso,M.rend.atual.loja,M.rend.atual.quem,M.rend.atual.cortes.length,M.rend.atual.cortes[0].loja,M.rend.atual.cortes[0].quem])"
+   "mostrar": "JSON.stringify([M.rend.atual.tipo,M.rend.atual.peso,M.rend.atual.loja,M.rend.atual.quem,M.rend.atual.cortes.length,M.rend.atual.cortes[0].loja,M.rend.atual.cortes[0].quem])",
+   "conferir": {
+    "js": "M.rend.atual.cortes.length===13"
+   }
   },
   {
    "mostrar": "document.activeElement.tagName+' '+(document.activeElement.id||'')+' '+Object.entries(document.activeElement.dataset||{}).join(';')+' '+(document.activeElement.textContent||'').slice(0,20)"

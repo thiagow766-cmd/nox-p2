@@ -1,10 +1,30 @@
 {
  "nome": "Auditor: folha Não separar com loja já tirada; kg quebrado na Folha de tara",
- "objetivo": "produto com 1 loja tirada e depois marcado Não separar: quantidade e lojas da folha x o pedido real (estado montado por preparo); e nf de 12,5 kg sem casa decimal",
+ "objetivo": "Produto com 1 loja tirada e depois marcado Não separar: a folha traz o pedido inteiro e todas as lojas; a Folha de tara mostra 12,5 kg como 12,5 (estado montado por preparo). Refeito (25/12): afirma o esperado (F-144, F-145) e testa a Folha de tara; falha enquanto o defeito existir.",
  "tela": "#folhas",
- "prep": ["amostra", {"nome": "tira a 1a loja do 1o produto e marca Não separar", "js": "(()=>{const i=itens()[0];window.__c=i.cod;window.__t=i.total;const l=Object.keys(i.lojas)[0];window.__q=i.lojas[l];dec(i.cod).ns=[l];dec(i.cod).tipo='nao_separar';mudou();desenhar();})()"}],
+ "prep": [
+  "amostra",
+  {
+   "nome": "tira a 1a loja do 1o produto e marca Não separar",
+   "js": "(()=>{const i=itens()[0];window.__c=i.cod;window.__t=i.total;const l=Object.keys(i.lojas)[0];window.__q=i.lojas[l];dec(i.cod).ns=[l];dec(i.cod).tipo='nao_separar';mudou();desenhar();})()"
+  },
+  {
+   "nome": "1º produto de peso com 12,5 kg numa loja",
+   "js": "(()=>{const i=itens().find(i=>i.tipo==='peso'&&!semTaraItem(i));const l=Object.keys(i.lojas)[0];const R=S.recs.filter(r=>r.cod===i.cod&&r.dest===l);R.forEach((r,k)=>r.qPed=k?0:12.5);window.__pc=i.cod;window.__pl=l;mudou();desenhar();})()"
+  }
+ ],
  "passos": [
-  {"mostrar": "JSON.stringify({pedidoTotal:__t,lojaTirada:__q,folha:FOLHAS.nao.fazer().blocos[0].rows.map(r=>r.c),naoSeparados:naoSeparadosTurno().filter(x=>x.cod===__c).length})", "conferir": {"js": "FOLHAS.nao.fazer().blocos[0].rows[0].c[2]===nf(__t-__q) && naoSeparadosTurno().filter(x=>x.cod===__c).length===Object.keys(itens(true).find(i=>i.cod===__c).todas).length"}},
-  {"mostrar": "nf(12.5,0)", "conferir": {"js": "nf(12.5,0)==='13'"}}
+  {
+   "mostrar": "JSON.stringify({pedidoTotal:__t,lojaTirada:__q,lojas:Object.keys(itens(true).find(i=>i.cod===__c).todas).length,folha:FOLHAS.nao.fazer().blocos[0].rows.map(r=>r.c)})",
+   "conferir": {
+    "js": "(()=>{const r=FOLHAS.nao.fazer().blocos[0].rows.map(x=>x.c).find(c=>c[0]===__c);return !!r&&r[2]===nf(__t)&&r[3]===String(Object.keys(itens(true).find(i=>i.cod===__c).todas).length)})()"
+   }
+  },
+  {
+   "mostrar": "JSON.stringify([__pc,__pl,FOLHAS.tara.fazer().blocos[0].rows.map(x=>x.c).find(c=>c[0]===__pc).slice(0,3)])",
+   "conferir": {
+    "js": "FOLHAS.tara.fazer().blocos[0].rows.map(x=>x.c).find(c=>c[0]===__pc)[2].split(', ').includes(__pl+' (12,5)')"
+   }
+  }
  ]
 }

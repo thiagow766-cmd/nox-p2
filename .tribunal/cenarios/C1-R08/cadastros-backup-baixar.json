@@ -1,6 +1,6 @@
 {
  "nome": "Cadastros: baixar backup só com teclado",
- "objetivo": "Chegar à aba Backup, baixar o .json, ver o foco",
+ "objetivo": "Chegar à aba Backup, baixar o .json, ver o foco. Refeito (25/12): exige o aviso \"Arquivo salvo\" no passo 7.",
  "tela": "#painel",
  "prep": "amostra",
  "passos": [
@@ -38,7 +38,12 @@
    "max": 90
   },
   {
-   "tecla": "Enter"
+   "tecla": "Enter",
+   "conferir": {
+    "aviso": {
+     "contem": "Arquivo salvo"
+    }
+   }
   },
   {
    "esperar": 1500

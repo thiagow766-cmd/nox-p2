@@ -1,6 +1,6 @@
 {
  "nome": "relatorios-texto-velho",
- "objetivo": "Texto editado à mão e depois um lançamento corrigido na Expedição: a tela tem que avisar que o texto não acompanha os números",
+ "objetivo": "Texto editado à mão e depois um lançamento corrigido na Expedição: a tela tem que avisar que o texto não acompanha os números. Refeito (25/12): correção de 22/12 feita na Expedição pelo teclado e conferência do aviso de texto desatualizado (F-250); falha enquanto o aviso não existir.",
  "tela": "#painel",
  "prep": {
   "js": "(async()=>{const E=expM();Object.assign(E.dias,{\"2026-12-14\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 50\"}}}, \"2026-12-21\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 30, KELVIN 10\", \"cUni\": \"JORGE\", \"cTot\": \"CASSIO\"}, \"2\": {\"sep\": \"ADRIANO 20\", \"atac\": \"PEDRO 5\", \"pesos\": \"RENATO 5\", \"cPeso\": \"THIAGO\", \"cTot\": \"CASSIO\", \"kg\": 150.5, \"lotes\": 6}}}, \"2026-12-22\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 20\", \"cUni\": \"JORGE, CASSIO\"}, \"3\": {\"sep\": \"KELVIN 5\", \"fifo\": \"RENATO 15\", \"cUni\": \"JORGE\", \"kg\": 1068.5}}, \"pts\": {\"pux\": {\"ADRIANO\": 2.5}}}});M.contagem=Object.assign(M.contagem||{},{\"2026-12-21\": {\"lojas\": {\"1\": {\"pal\": \"4\"}, \"2\": {\"pal\": \"3\"}}, \"fech\": [{\"nome\": \"WELLINGTON\", \"reb\": \"10\", \"cont\": \"5\", \"pux\": \"\"}]}, \"2026-12-22\": {\"lojas\": {\"1\": {\"pal\": \"2\"}, \"3\": {\"pal\": \"4\"}}}});M.div=[{\"id\": \"d1\", \"turno\": \"2026-12-21\", \"dRec\": \"2026-12-22\", \"loja\": \"1\", \"tipo\": \"Falta\", \"prod\": \"LINGUICA TOSCANA\", \"nf\": \"1001\", \"env\": 10, \"rec\": 8, \"sep\": \"KELVIN\", \"conf\": \"JORGE\", \"status\": \"Aceita — erro do CD\", \"resolvido\": \"2026-12-22\"}, {\"id\": \"d2\", \"turno\": \"2026-12-21\", \"dRec\": \"2026-12-22\", \"loja\": \"2\", \"tipo\": \"Peso\", \"prod\": \"PERNIL\", \"nf\": \"1002\", \"env\": 100, \"rec\": 88, \"status\": \"Aceita — erro do CD\", \"resolvido\": \"2026-12-23\"}];await salvar();desenhar();})()",
@@ -45,17 +45,94 @@
    "esperar": 900
   },
   {
-   "js": "expM().dias['2026-12-22'].L['1'].sep='RODOLFO 80';salvar();desenhar();",
-   "nome": "o lançamento de 22/12 é corrigido na Expedição (20 -> 80 itens)"
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
   },
   {
-   "mostrar": "document.querySelector('#rlTxt').value.split('\\n').filter(l=>/Itens/.test(l)).join()+' | PDF quadro: '+dadosRel('dia',opcoesPainel('dia')[0]).T.itens+' | etiqueta: '+document.querySelector('#rlEdTag').textContent",
-   "fotoDepois": "velho"
+   "digitar": "expedi"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "ArrowRight",
+   "conferir": {
+    "js": "expData==='2026-12-22'&&!!document.querySelector('#expTb .cell.sel[data-cl=\"1\"][data-ck=\"sep\"]')"
+   }
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "foco": {
+     "tela": "expedicao"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pnTxt"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "RODOLFO 80"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900,
+   "conferir": {
+    "js": "expM().dias['2026-12-22'].L['1'].sep==='RODOLFO 80'"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "relat"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#relatorios'"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "document.querySelector('#rlTxt').value.split('\\n').filter(l=>/Itens/.test(l)).join()+' | PDF quadro: '+dadosRel('dia',opcoesPainel('dia')[0]).T.itens+' | etiqueta: '+document.querySelector('#rlEdTag').textContent"
+  },
+  {
+   "anotar": "Esperado (F-250): com texto editado à mão e números mudados, a tela avisa que o texto ficou desatualizado. O rótulo \"editado\" sozinho não diz isso."
   },
   {
    "conferir": {
-    "js": "/Itens expedidos: 100\\b/.test(document.querySelector('#rlTxt').value)"
-   }
+    "js": "/desatualiz|n[aã]o acompanha|n[uú]meros mudaram|lan[cç]amentos mudaram/i.test(document.querySelector('#v-relatorios #rlTxt').closest('.card').innerText+' '+[...document.querySelectorAll('.toast,#toast')].map(e=>e.textContent).join(' '))"
+   },
+   "fotoDepois": "velho"
   }
  ]
 }

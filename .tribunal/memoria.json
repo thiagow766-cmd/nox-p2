@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T04:34:44.125Z",
+ "atualizado": "2026-12-25T04:44:22.751Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.17",
@@ -12524,17 +12524,33 @@
    "tela": "peso",
    "titulo": "Pesagem: conta inválida no peso bruto (letra) descarta o número e o cursor segue para o lote de baixo",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R10",
    "criado": "2026-12-25T04:27:23.011Z",
-   "atualizado": "2026-12-25T04:27:23.011Z",
+   "atualizado": "2026-12-25T04:44:22.619Z",
    "historico": [
     {
      "quando": "2026-12-25T04:27:23.011Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T04:40:14.316Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R10",
+     "nota": "reproduzido (turno-peso-letra passo 7: foco na linha 2). Causa: operacao.js:423 só avisa e redesenha no change, que dispara quando o Enter (ui.js:142) já levou o cursor. Teclado. Conserto: keydown em captura no v-peso como o F-072 (operacao.js:304)."
+    },
+    {
+     "quando": "2026-12-25T04:44:22.619Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R10",
+     "nota": "v0.29.18; aguarda Juiz"
     }
    ],
    "detalhe": "Digitar 3o2,5 no Peso bruto da 1ª linha e apertar Enter: aparece o aviso 'Conta inválida', o campo fica vazio e o cursor já está no Peso bruto da linha 2 (outro produto). Quem está olhando o pallet e não a tela segue digitando nos lotes de baixo. Diferente do F-002 (Qtd cxs, sem aviso).",
@@ -12548,17 +12564,25 @@
    "tela": "cpedidos",
    "titulo": "Item fora da pré enviado à loja não entra no Controle de pedidos: o histórico mostra menos do que saiu",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "aberto",
    "origem": "testador",
    "rodada": "C1-R10",
    "criado": "2026-12-25T04:27:23.080Z",
-   "atualizado": "2026-12-25T04:27:23.080Z",
+   "atualizado": "2026-12-25T04:40:14.374Z",
    "historico": [
     {
      "quando": "2026-12-25T04:27:23.080Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T04:40:14.374Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R10",
+     "nota": "reproduzido (turno-cp-fora: só a linha da pré, 180). Causa: cpedidos.js:16 percorre só itens(true), ignora S.fora. Não é de teclado. Nenhuma decisão exclui o item do histórico (linha 161). Formato (somar na linha ou linha própria) é decisão do dono. O efeito nas Divergências não foi testado."
     }
    ],
    "detalhe": "Com o pedido de exemplo: + Item fora da pré, loja 3, LASANHA 801224, 2 caixas (12 un). Novo dia. No Controle de pedidos a loja 3 tem só a linha da pré (180 enviados); as 12 un não aparecem em linha nenhuma. A Expedição conta o item no separador. linhasControleDia (cpedidos.js:16) percorre só itens(), não S.fora. Nenhuma decisão diz que o item forçado fica fora do histórico; consequência: reclamação sobre ele nas Divergências não acha o enviado (inferido do código, não testado).",
@@ -12572,17 +12596,33 @@
    "tela": "contagem",
    "titulo": "Contagem: do alto da tela até o 1º caminhão da viagem são 108 Tab, passando por todas as lojas",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R10",
    "criado": "2026-12-25T04:27:23.148Z",
-   "atualizado": "2026-12-25T04:27:23.148Z",
+   "atualizado": "2026-12-25T04:44:22.685Z",
    "historico": [
     {
      "quando": "2026-12-25T04:27:23.148Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T04:40:14.433Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R10",
+     "nota": "reproduzido (turno-completo: 108 Tab até o caminhão 1). Causa: contagem.js:44-47 põe Lojas antes das Viagens e as setas ficam dentro da grade (contagem.js:60-65). Teclado. Conserto: PageDown/PageUp entre as grades, como D-003."
+    },
+    {
+     "quando": "2026-12-25T04:44:22.685Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R10",
+     "nota": "v0.29.18; aguarda Juiz"
     }
    ],
    "detalhe": "Depois do Ctrl+K, a grade Lojas (33 linhas x 3 campos) vem antes das Viagens no Tab e as setas não passam de uma grade para a outra. No turno completo: 108 Tab até o caminhão 1, 84 Shift+Tab da última loja até 'Quem contou (todas)' e 106 Shift+Tab até o botão da folha PDF.",
@@ -12596,17 +12636,33 @@
    "tela": "expedicao",
    "titulo": "Expedição: digitar o nome na lista 'Coluna' para em 'Conf. unidades' e o lançamento em lote vai para a coluna errada",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R10",
    "criado": "2026-12-25T04:27:23.215Z",
-   "atualizado": "2026-12-25T04:27:23.215Z",
+   "atualizado": "2026-12-25T04:44:22.751Z",
    "historico": [
     {
      "quando": "2026-12-25T04:27:23.215Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T04:40:14.503Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R10",
+     "nota": "reproduzido no Chromium do robô (turno-exp-coluna: cUni). Causa: expedicao.js:570 chama desenhar() a cada change de #qkK e recria a lista. Teclado. Falta conferir no Chrome do Windows."
+    },
+    {
+     "quando": "2026-12-25T04:44:22.751Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R10",
+     "nota": "v0.29.18; aguarda Juiz"
     }
    ],
    "detalhe": "Em Lançar por colaborador, digitar 'conf. total' com o cursor na lista Coluna deixa 'Conf. unidades': cada mudança redesenha a tela (expedicao.js:570) e a busca por digitação da lista recomeça. No turno completo o 'todas' + Enter foi para Conf. unidades (o aviso diz a coluna; Conf. total ficou vazio). Pelas setas funciona. Visto no Chromium do robô; falta conferir no Chrome do Windows.",
@@ -25180,6 +25236,134 @@
     "obs": "senha nova entra apos recarregar"
    },
    "atualizado": "2026-12-25T02:47:14.516Z"
+  },
+  {
+   "id": "T-367",
+   "nome": "Turno inteiro só com teclado",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C1-R10/turno-completo.json",
+   "criado": "2026-12-25T04:40:13.990Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T04:40:13.990Z",
+     "rodada": "C1-R10",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Juiz rodou de novo: 2257 teclas, 0 mouse, 168 conferências, 0 erros JS, 177 s; sem focar/ir/clicar; js só lê os totais antes do Novo dia. Prova o caminho com teclado e que expedição, contagem (77 paletes), 1 divergência e histórico sobrevivem a Novo dia e F5. Ressalva: memória, pallets 3D, folhas, relatório e os pesos um a um não têm conferência própria (só aviso/mostrar); não usar como prova desses valores."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C1-R10",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Juiz rodou de novo: 2257 teclas, 0 mouse, 168 conferências, 0 erros JS, 177 s; sem focar/ir/clicar; js só lê os totais antes do Novo dia. Prova o caminho com teclado e que expedição, contagem (77 paletes), 1 divergência e histórico sobrevivem a Novo dia e F5. Ressalva: memória, pallets 3D, folhas, relatório e os pesos um a um não têm conferência própria (só aviso/mostrar); não usar como prova desses valores."
+   },
+   "atualizado": "2026-12-25T04:40:13.990Z"
+  },
+  {
+   "id": "T-368",
+   "nome": "Turno: letra no Peso bruto e Enter",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C1-R10/turno-peso-letra.json",
+   "criado": "2026-12-25T04:40:14.063Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T04:40:14.063Z",
+     "rodada": "C1-R10",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "reproduzido: foco termina no Peso bruto da linha 2"
+    }
+   ],
+   "achados": [
+    "F-267"
+   ],
+   "ultimo": {
+    "rodada": "C1-R10",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "reproduzido: foco termina no Peso bruto da linha 2"
+   },
+   "atualizado": "2026-12-25T04:40:14.063Z"
+  },
+  {
+   "id": "T-369",
+   "nome": "Turno: item fora da pré no Controle de pedidos",
+   "tela": "cpedidos",
+   "cenario": ".tribunal/cenarios/C1-R10/turno-cp-fora.json",
+   "criado": "2026-12-25T04:40:14.132Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T04:40:14.132Z",
+     "rodada": "C1-R10",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "reproduzido: só [1342812,180,180]. Ressalva: a conferência exige mais de 1 linha; um conserto que some na linha existente (192) ainda falharia. Trocar por soma do Enviado === 192 quando o dono decidir o formato."
+    }
+   ],
+   "achados": [
+    "F-268"
+   ],
+   "ultimo": {
+    "rodada": "C1-R10",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "reproduzido: só [1342812,180,180]. Ressalva: a conferência exige mais de 1 linha; um conserto que some na linha existente (192) ainda falharia. Trocar por soma do Enviado === 192 quando o dono decidir o formato."
+   },
+   "atualizado": "2026-12-25T04:40:14.132Z"
+  },
+  {
+   "id": "T-370",
+   "nome": "Turno: escolher a Coluna do Lançar por colaborador digitando",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C1-R10/turno-exp-coluna.json",
+   "criado": "2026-12-25T04:40:14.194Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T04:40:14.194Z",
+     "rodada": "C1-R10",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "reproduzido: qkK = cUni após digitar conf. total"
+    }
+   ],
+   "achados": [
+    "F-270"
+   ],
+   "ultimo": {
+    "rodada": "C1-R10",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "reproduzido: qkK = cUni após digitar conf. total"
+   },
+   "atualizado": "2026-12-25T04:40:14.194Z"
+  },
+  {
+   "id": "T-371",
+   "nome": "Turno: Tabs da Contagem até o 1º caminhão",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C1-R10/turno-contagem-caminho.json",
+   "criado": "2026-12-25T04:40:14.254Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T04:40:14.254Z",
+     "rodada": "C1-R10",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "40 Tab param na linha 11 de Paletes; os 108 Tab foram medidos no turno-completo. O limite de 40 é escolha do teste, não regra do app."
+    }
+   ],
+   "achados": [
+    "F-269"
+   ],
+   "ultimo": {
+    "rodada": "C1-R10",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "40 Tab param na linha 11 de Paletes; os 108 Tab foram medidos no turno-completo. O limite de 40 é escolha do teste, não regra do app."
+   },
+   "atualizado": "2026-12-25T04:40:14.254Z"
   }
  ],
  "teclado": {

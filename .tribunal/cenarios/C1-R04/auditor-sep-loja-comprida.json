@@ -1,15 +1,64 @@
 {
  "nome": "Auditor: folha de separação de loja com muitas linhas",
- "objetivo": "2a página da loja identifica a loja? (25 itens fora da pré lançados por preparo na loja 1)",
+ "objetivo": "As páginas 2 e 3 da folha de separação da loja 1 trazem o número da loja (25 itens fora da pré lançados por preparo). Refeito (25/12): confere o texto de cada página do PDF montado como o botão Baixar monta (F-142).",
  "tela": "#folhas",
- "prep": ["amostra", {"nome": "25 itens fora da pré na loja 1", "js": "(()=>{S.fora=S.fora||[];for(let k=1;k<=25;k++)S.fora.push({id:900+k,loja:'1',cod:String(8000+k),prod:'PRODUTO EXTRA '+String(k).padStart(2,'0'),uncx:1,cx:2,un:2});mudou();desenhar();})()"}],
+ "prep": [
+  "amostra",
+  {
+   "nome": "25 itens fora da pré na loja 1",
+   "js": "(()=>{S.fora=S.fora||[];for(let k=1;k<=25;k++)S.fora.push({id:900+k,loja:'1',cod:String(8000+k),prod:'PRODUTO EXTRA '+String(k).padStart(2,'0'),uncx:1,cx:2,un:2});mudou();desenhar();})()"
+  }
+ ],
  "passos": [
-  {"esperar": 1200},
-  {"tecla": "Tab", "ate": {"foco": {"seletor": "#fLoja"}}, "max": 60},
-  {"tecla": "ArrowDown", "conferir": {"valor": {"seletor": "#fLoja", "igual": "1"}}},
-  {"tecla": "Tab", "ate": {"foco": {"seletor": "#baixar"}}, "max": 10},
-  {"tecla": "Enter", "conferir": {"aviso": {"contem": "LOJA_1"}}},
-  {"esperar": 1200},
-  {"foto": "sep"}
+  {
+   "esperar": 1200
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fLoja"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "ArrowDown",
+   "conferir": {
+    "valor": {
+     "seletor": "#fLoja",
+     "igual": "1"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 10
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "aviso": {
+     "contem": "LOJA_1"
+    }
+   }
+  },
+  {
+   "mostrar": "JSON.stringify((()=>{const F0=FOLHAS.sep.fazer(),F=Object.assign({},F0,{blocos:blocosDaLoja(F0.blocos,'1')});const doc=gerarPdf([F],document.querySelector('#fOri').value);return doc.internal.pages.slice(1).map(p=>/Loja destino 1(?![0-9])/.test(p.join('\\n')))})())",
+   "conferir": {
+    "js": "(()=>{const L=(()=>{const F0=FOLHAS.sep.fazer(),F=Object.assign({},F0,{blocos:blocosDaLoja(F0.blocos,'1')});const doc=gerarPdf([F],document.querySelector('#fOri').value);return doc.internal.pages.slice(1).map(p=>/Loja destino 1(?![0-9])/.test(p.join('\\n')))})();return L.length>=3&&L[1]&&L[2]})()"
+   }
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "foto": "sep"
+  }
  ]
 }

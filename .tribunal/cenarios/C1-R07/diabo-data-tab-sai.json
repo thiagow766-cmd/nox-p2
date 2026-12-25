@@ -1,6 +1,6 @@
 {
  "nome": "Diabo: data-tab-sai",
- "objetivo": "Data digitada e Tab para fora sem Enter: o cursor não se perde",
+ "objetivo": "Data digitada e Tab para fora sem Enter: o cursor não se perde. Refeito (25/12): foco em \"Quem contou\" e contData 2026-02-01 (no campo mm/dd/aaaa do robô, \"2\" vira o mês e \"0\" o dia, que o Chrome ajusta para 01).",
  "tela": "#contagem",
  "prep": "amostra",
  "relogio": "2026-12-23T23:40:00",
@@ -46,7 +46,7 @@
   },
   {
    "conferir": {
-    "js": "document.activeElement!==document.body"
+    "js": "document.activeElement.id==='ctTodos'&&contData==='2026-02-01'"
    }
   }
  ]

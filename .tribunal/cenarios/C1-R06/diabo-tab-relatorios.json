@@ -1,6 +1,6 @@
 {
  "nome": "diabo tab ultimo relatorios",
- "objetivo": "Tab no último campo da página não volta ao anterior; foco direto só para chegar.",
+ "objetivo": "Tab no último campo da página não volta ao anterior; foco direto só para chegar. Refeito (25/12): confere que o foco não voltou ao campo e que o valor não ganhou o \"7\".",
  "tela": "#relatorios",
  "prep": "amostra",
  "passos": [
@@ -25,6 +25,7 @@
   {
    "mostrar": "(()=>{const a=document.activeElement;return a.tagName+' '+[...a.attributes].map(x=>x.name+'='+x.value.slice(0,20)).filter(x=>/^(id|data-)/.test(x)).join(' ')+' val='+(a.value||'')})()",
    "conferir": {
+    "js": "!document.activeElement.matches('#rlTxt')&&(v=>v.includes('abc')&&!v.includes('abc7')&&!v.endsWith('7'))(document.querySelector('#rlTxt').value)",
     "semErros": true
    }
   }

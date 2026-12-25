@@ -1,6 +1,6 @@
 {
  "nome": "Cadastros: erro de digitação no Banco de tara",
- "objetivo": "Letra no número ou milhar com ponto numa célula que já tem valor não pode apagar o valor gravado sem aviso",
+ "objetivo": "Letra no número ou milhar com ponto numa célula que já tem valor não pode apagar o valor gravado sem aviso. Refeito (25/12): passo 13 exige o valor anterior mantido (F-233).",
  "tela": "#painel",
  "prep": "amostra",
  "passos": [
@@ -52,7 +52,7 @@
   },
   {
    "conferir": {
-    "js": "M.banco[_c][_k].cx===_v || !!document.querySelector('.toast,#toast:not([hidden])')"
+    "js": "M.banco[_c][_k].cx===_v"
    },
    "fotoDepois": "letra"
   },

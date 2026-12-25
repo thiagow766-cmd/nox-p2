@@ -1,6 +1,6 @@
 {
  "nome": "Contagem: três PDFs pelo teclado",
- "objetivo": "Os três PDFs baixam com os totais digitados (3 e 2 paletes).",
+ "objetivo": "Os três PDFs baixam com os totais digitados (3 e 2 paletes). Refeito (25/12): folha de contagem com \"5 paletes em 2 lojas\"; na folha de câmaras só as 2 lojas contadas saem sem \"~\" (3 e 2). O subtítulo dela soma também as estimativas (52 em 12 lojas), por isso não se exige 5 ali.",
  "tela": "#contagem",
  "prep": "amostra",
  "relogio": "2026-12-23T23:40:00",
@@ -79,7 +79,11 @@
    "mostrar": "document.activeElement.outerHTML.slice(0,100)"
   },
   {
+   "mostrar": "JSON.stringify([folhaContagem('2026-12-23').sub,folhaCamara('2026-12-23').sub])"
+  },
+  {
    "conferir": {
+    "js": "folhaContagem('2026-12-23').sub.includes('5 paletes em 2 lojas')&&JSON.stringify(folhaCamara('2026-12-23').blocos[0].rows.map(r=>r.c).filter(c=>c[1]&&!c[1].startsWith('~')).map(c=>c[1]))==='[\"3\",\"2\"]'",
     "semErros": true
    }
   }
