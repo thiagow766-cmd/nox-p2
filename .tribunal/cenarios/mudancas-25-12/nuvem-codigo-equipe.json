@@ -1,0 +1,11 @@
+{
+  "nome": "Nuvem: conta nova leva o código da equipe e a antiga fica igual",
+  "objetivo": "S-006: sem código o endereço é o mesmo de antes; com código, duas equipes com o mesmo nome têm contas diferentes (sem falar com a nuvem)",
+  "prep": "vazio",
+  "passos": [
+    {"esperar": 500},
+    {"conferir": {"js": "nuvemEmail('João da Silva')==='joao.da.silva@nox-p2.app' && nuvemEmail('João da Silva','')===nuvemEmail('João da Silva')"}},
+    {"conferir": {"js": "nuvemEmail('João','abc234')==='joao.abc234@nox-p2.app' && nuvemEmail('João',' ABC-234 ')==='joao.abc234@nox-p2.app' && nuvemCodNovo().length===6 && nuvemCodNovo()!==nuvemCodNovo()"}},
+    {"conferir": {"js": "nuvemEntrarHtml().includes('id=\"nvCod\"')"}}
+  ]
+}

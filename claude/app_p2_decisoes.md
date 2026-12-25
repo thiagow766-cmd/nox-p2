@@ -393,3 +393,4 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
 - Ctrl+Z (aprovado, a fazer): desfaz só a tela atual, um passo por vez, avisando o quê.
 - Item fora da pré no Controle de pedidos (aprovado, a fazer): linha própria.
 - Publicar só junto, depois que o dono conferir. Restaurar "Antes de: Novo dia" sem login: manter como está.
+- v0.29.20: item fora da pré em linha própria no Controle de pedidos; amarração preenchida no Painel não troca a tara do dia; desligar o login preserva turnos e fotos; tela travada segura o teclado; espera de senha errada sobrevive ao F5; trocar a própria senha pede a atual; nuvem nova tem "código da equipe" (antigas continuam como antes; não testado na nuvem real).
