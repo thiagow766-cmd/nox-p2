@@ -1,6 +1,6 @@
 {
   "nome": "Painel do dia: preencher a Amarração por fornecedor de 3 produtos como no turno, conferir o que foi gravado, o Cx por pallet, o efeito na Triagem e que fechar/abrir o bloco e o F5 não perdem nada",
-  "objetivo": "O encarregado volta do galpão e digita Cx/camada e Camadas de Patinho (Frijob 6×7, Ramax 5×8) e Apresuntado (12×8) só com Tab. Confere: M.banco guarda os números com a data de hoje; o contador vai a 3 de 45; a coluna Cx por pallet mostra o resultado (42) para conferir; a amarração do Frijob passa a valer no Patinho de hoje (Triagem e pallets do Painel); as linhas dos produtos de hoje vêm marcadas 'hoje' (Contra Filé da Frigotil é do pedido de hoje); fechar e abrir o bloco pelo teclado e o F5 mantêm o que foi gravado. Preparo: o Patinho (7702) fica sem amarração digitada hoje na Triagem, como num pedido novo.",
+  "objetivo": "O encarregado volta do galpão e digita Cx/camada e Camadas de Patinho (Frijob 6×7, Ramax 5×8) e Apresuntado (12×8) só com Tab. Confere: M.banco guarda os números com a data de hoje; o contador vai a 3 de 45; a coluna Cx por pallet mostra o resultado (42) para conferir; a amarração do Frijob passa a valer no Patinho de hoje (Triagem e pallets do Painel); as linhas dos produtos de hoje vêm marcadas 'hoje' (Contra Filé da Frigotil é do pedido de hoje); fechar e abrir o bloco pelo teclado e o F5 mantêm o que foi gravado. Preparo: o Patinho (7702) fica sem amarração digitada hoje na Triagem, como num pedido novo. Ajuste (25/12): depois de fechar o bloco o cursor continua no título; o Tab que procurava o título de novo saiu (o fim da tela não dá mais a volta, F-200).",
   "tela": "#painel",
   "prep": ["amostra", { "js": "S.dec['7702'].lay = ''; S.dec['7702'].alt = ''; mudou(); desenhar();", "nome": "Patinho 7702 sem amarração digitada hoje na Triagem" }],
   "bibliotecas": false,
@@ -33,7 +33,7 @@
     { "anotar": "Fecha e abre o bloco pelo teclado: volta ao título com Shift+Tab e Enter" },
     { "tecla": "Shift+Tab", "ate": { "foco": { "nome": "Amarração por fornecedor" } }, "max": 20 },
     { "tecla": "Enter", "espera": { "js": "amAberto === false && !document.querySelector('#amPainel tbody')" } },
-    { "tecla": "Tab", "ate": { "foco": { "nome": "Amarração por fornecedor" } }, "max": 40 },
+    { "conferir": { "foco": { "nome": "Amarração por fornecedor" } } },
     { "tecla": "Enter", "espera": { "js": "amAberto === true && !!document.querySelector('#amPainel tbody')" } },
     { "conferir": { "valor": { "seletor": "input[data-amb=\"5877|0|lay\"]", "igual": "10" }, "texto": { "seletor": "#amPainel summary", "contem": "3 de 45 preenchidas (7%)" } } },
     { "tecla": "Tab", "ate": { "foco": { "coluna": "Camadas", "linha": 1 } }, "max": 20 },

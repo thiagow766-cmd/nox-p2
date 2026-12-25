@@ -1,6 +1,6 @@
 {
  "nome": "Empilhador: ressuprimento pelo teclado (botão +) — o exemplo da decisão (22,6 → CLEVERTON 17,6 · WELLINGTON 5), ordem do Tab, número errado, tirar a linha e Enter duas vezes",
- "objetivo": "Pelo teclado, anota que CLEVERTON desceu a BATATA PRE-FRITA e WELLINGTON ressupriu 5 pallets: Enter no + abre a linha com o cursor no nome; o preenchimento natural (nome, Tab, número, Enter) tem que gravar WELLINGTON 5; a divisão tem que aparecer como na decisão v0.22.5 e ir para os pontos; 0 e '5p' não podem ser gravados nem apagar o 5 em silêncio; mais que a conta mostra o alerta; × tira a linha sem perder o cursor; Enter duas vezes no + não cria lixo. A tela é aberta pelo endereço (preparo) e o teste começa no 'Pular para a tela'. (Ajustado pelo Claude na C1-R02 à ordem nova do Tab e à pergunta antes de tirar a linha, F-058.)",
+ "objetivo": "Pelo teclado, anota que CLEVERTON desceu a BATATA PRE-FRITA e WELLINGTON ressupriu 5 pallets: Enter no + abre a linha com o cursor no nome; o preenchimento natural (nome, Tab, número, Enter) tem que gravar WELLINGTON 5; a divisão tem que aparecer como na decisão v0.22.5 e ir para os pontos; 0 e '5p' não podem ser gravados nem apagar o 5 em silêncio; mais que a conta mostra o alerta; × tira a linha sem perder o cursor; Enter duas vezes no + não cria lixo. A tela é aberta pelo endereço (preparo) e o teste começa no 'Pular para a tela'. (Ajustado pelo Claude na C1-R02 à ordem nova do Tab e à pergunta antes de tirar a linha, F-058.) Ajuste (25/12): depois de tirar a linha o cursor já está no + do produto (F-058); o Tab que saía dele virou conferência.",
  "tela": "#empilhador",
  "prep": "amostra",
  "bibliotecas": false,
@@ -256,11 +256,9 @@
    "anotar": "Enter duas vezes no +: cria uma linha só e o 2º Enter desce para o próximo produto (a linha vazia fica, sem efeito na conta)"
   },
   {
-   "tecla": "Tab",
-   "ate": {
+   "conferir": {
     "js": "document.activeElement.dataset.dmadd === '789043'"
-   },
-   "max": 3
+   }
   },
   {
    "tecla": "Enter",

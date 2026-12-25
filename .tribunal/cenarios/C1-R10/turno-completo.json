@@ -1,0 +1,4180 @@
+{
+ "nome": "Turno inteiro só com teclado",
+ "objetivo": "turno noturno de ponta a ponta: importar, triagem, empilhador, separação, pesagem, memória/pallets/folhas, divergência, expedição, contagem, relatório, Novo dia, Histórico e F5",
+ "prep": "vazio",
+ "relogio": "2026-12-18T22:30:00",
+ "largura": 1536,
+ "altura": 864,
+ "soTeclado": true,
+ "passos": [
+  {
+   "anotar": "=== ETAPA 1 importar ==="
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "arquivos": [
+    "turno-pedido.pdf"
+   ]
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "label[for=arq]"
+    }
+   },
+   "max": 200,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "document.getElementById('msg').textContent"
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length===157",
+    "semErros": true
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(itens().map(i=>({c:i.cod,t:i.tipo,tot:i.total,un:i.uncx,cx:i.calc&&i.calc.cx,P:i.calc&&i.calc.P,aviso:i.calc&&i.calc.aviso,tara:i.d&&i.d.tara,kg:i.kgcx,lay:i.lay,alt:i.alt})))"
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-triagem [data-act],#v-triagem [data-f],#v-triagem [data-tab]')].slice(0,60).map(e=>e.tagName+' '+[...e.attributes].filter(a=>a.name.startsWith('data-')).map(a=>a.name+'='+a.value).join(',')+' '+e.textContent.slice(0,20)).join(' | ')"
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,100)"
+  },
+  {
+   "foto": "importado"
+  },
+  {
+   "anotar": "=== ETAPA 2 triagem ==="
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-act=tipo][data-c=\"1222732\"][data-v=unidade]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-c=\"1222732\"][data-f=\"uncx\"]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "digitar": "16"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "10"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "mostrar": "'1222732 '+JSON.stringify((i=>({t:i.tipo,uncx:i.uncx,lay:i.lay,alt:i.alt,kg:i.kgcx,cxs:i.caixas,tara:i.tipo==='peso'?i.d.tara:0,cx:i.calc.cx,P:i.calc.P,n:i.calc.n,rest:i.calc.rest}))(itens().find(i=>i.cod==='1222732')))"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-act=tipo][data-c=\"570043\"][data-v=peso]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-c=\"570043\"][data-f=\"tara.forn\"]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "digitar": "Sadia"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "0,8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "mostrar": "'tara 570043 '+JSON.stringify(S.dec&&S.dec['570043']&&S.dec['570043'].tara)+' / '+JSON.stringify(itens().find(i=>i.cod==='570043').d.tara)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-c=\"570043\"][data-f=\"kgcx\"]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "digitar": "15"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "705"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "mostrar": "'570043 '+JSON.stringify((i=>({t:i.tipo,uncx:i.uncx,lay:i.lay,alt:i.alt,kg:i.kgcx,cxs:i.caixas,tara:i.tipo==='peso'?i.d.tara:0,cx:i.calc.cx,P:i.calc.P,n:i.calc.n,rest:i.calc.rest}))(itens().find(i=>i.cod==='570043')))"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-act=tipo][data-c=\"1120924\"][data-v=unidade]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-c=\"1120924\"][data-f=\"uncx\"]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "digitar": "24"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "10"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "mostrar": "'1120924 '+JSON.stringify((i=>({t:i.tipo,uncx:i.uncx,lay:i.lay,alt:i.alt,kg:i.kgcx,cxs:i.caixas,tara:i.tipo==='peso'?i.d.tara:0,cx:i.calc.cx,P:i.calc.P,n:i.calc.n,rest:i.calc.rest}))(itens().find(i=>i.cod==='1120924')))"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-act=tipo][data-c=\"789043\"][data-v=unidade]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-c=\"789043\"][data-f=\"uncx\"]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "mostrar": "'789043 '+JSON.stringify((i=>({t:i.tipo,uncx:i.uncx,lay:i.lay,alt:i.alt,kg:i.kgcx,cxs:i.caixas,tara:i.tipo==='peso'?i.d.tara:0,cx:i.calc.cx,P:i.calc.P,n:i.calc.n,rest:i.calc.rest}))(itens().find(i=>i.cod==='789043')))"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-act=tipo][data-c=\"974335\"][data-v=unidade]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-c=\"974335\"][data-f=\"uncx\"]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "mostrar": "'974335 '+JSON.stringify((i=>({t:i.tipo,uncx:i.uncx,lay:i.lay,alt:i.alt,kg:i.kgcx,cxs:i.caixas,tara:i.tipo==='peso'?i.d.tara:0,cx:i.calc.cx,P:i.calc.P,n:i.calc.n,rest:i.calc.rest}))(itens().find(i=>i.cod==='974335')))"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-act=tipo][data-c=\"640058\"][data-v=peso]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-c=\"640058\"][data-f=\"tara.forn\"]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "digitar": "Frigotil"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "0,9"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "9"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "15"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "mostrar": "'tara 640058 '+JSON.stringify(S.dec&&S.dec['640058']&&S.dec['640058'].tara)+' / '+JSON.stringify(itens().find(i=>i.cod==='640058').d.tara)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-c=\"640058\"][data-f=\"kgcx\"]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "digitar": "22"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "182"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "mostrar": "'640058 '+JSON.stringify((i=>({t:i.tipo,uncx:i.uncx,lay:i.lay,alt:i.alt,kg:i.kgcx,cxs:i.caixas,tara:i.tipo==='peso'?i.d.tara:0,cx:i.calc.cx,P:i.calc.P,n:i.calc.n,rest:i.calc.rest}))(itens().find(i=>i.cod==='640058')))"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-act=tipo][data-c=\"529433\"][data-v=peso]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-c=\"529433\"][data-f=\"tara.forn\"]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "digitar": "Frimesa"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "0,9"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "10"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "mostrar": "'tara 529433 '+JSON.stringify(S.dec&&S.dec['529433']&&S.dec['529433'].tara)+' / '+JSON.stringify(itens().find(i=>i.cod==='529433').d.tara)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-c=\"529433\"][data-f=\"kgcx\"]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "digitar": "20"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "100"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "mostrar": "'529433 '+JSON.stringify((i=>({t:i.tipo,uncx:i.uncx,lay:i.lay,alt:i.alt,kg:i.kgcx,cxs:i.caixas,tara:i.tipo==='peso'?i.d.tara:0,cx:i.calc.cx,P:i.calc.P,n:i.calc.n,rest:i.calc.rest}))(itens().find(i=>i.cod==='529433')))"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-act=tipo][data-c=\"801224\"][data-v=unidade]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-c=\"801224\"][data-f=\"uncx\"]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "mostrar": "'801224 '+JSON.stringify((i=>({t:i.tipo,uncx:i.uncx,lay:i.lay,alt:i.alt,kg:i.kgcx,cxs:i.caixas,tara:i.tipo==='peso'?i.d.tara:0,cx:i.calc.cx,P:i.calc.P,n:i.calc.n,rest:i.calc.rest}))(itens().find(i=>i.cod==='801224')))"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-act=tipo][data-c=\"684563\"][data-v=unidade]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-c=\"684563\"][data-f=\"uncx\"]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "digitar": "10"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "mostrar": "'684563 '+JSON.stringify((i=>({t:i.tipo,uncx:i.uncx,lay:i.lay,alt:i.alt,kg:i.kgcx,cxs:i.caixas,tara:i.tipo==='peso'?i.d.tara:0,cx:i.calc.cx,P:i.calc.P,n:i.calc.n,rest:i.calc.rest}))(itens().find(i=>i.cod==='684563')))"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-act=tipo][data-c=\"691093\"][data-v=unidade]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-c=\"691093\"][data-f=\"uncx\"]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "10"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "mostrar": "'691093 '+JSON.stringify((i=>({t:i.tipo,uncx:i.uncx,lay:i.lay,alt:i.alt,kg:i.kgcx,cxs:i.caixas,tara:i.tipo==='peso'?i.d.tara:0,cx:i.calc.cx,P:i.calc.P,n:i.calc.n,rest:i.calc.rest}))(itens().find(i=>i.cod==='691093')))"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-act=tipo][data-c=\"915231\"][data-v=unidade]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-c=\"915231\"][data-f=\"uncx\"]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "digitar": "15"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "10"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "mostrar": "'915231 '+JSON.stringify((i=>({t:i.tipo,uncx:i.uncx,lay:i.lay,alt:i.alt,kg:i.kgcx,cxs:i.caixas,tara:i.tipo==='peso'?i.d.tara:0,cx:i.calc.cx,P:i.calc.P,n:i.calc.n,rest:i.calc.rest}))(itens().find(i=>i.cod==='915231')))"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-act=tipo][data-c=\"7702\"][data-v=peso]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-c=\"7702\"][data-f=\"tara.forn\"]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "digitar": "Frijob"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "10"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "mostrar": "'tara 7702 '+JSON.stringify(S.dec&&S.dec['7702']&&S.dec['7702'].tara)+' / '+JSON.stringify(itens().find(i=>i.cod==='7702').d.tara)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-c=\"7702\"][data-f=\"kgcx\"]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "digitar": "25"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "40"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "mostrar": "'7702 '+JSON.stringify((i=>({t:i.tipo,uncx:i.uncx,lay:i.lay,alt:i.alt,kg:i.kgcx,cxs:i.caixas,tara:i.tipo==='peso'?i.d.tara:0,cx:i.calc.cx,P:i.calc.P,n:i.calc.n,rest:i.calc.rest}))(itens().find(i=>i.cod==='7702')))"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-act=tipo][data-c=\"697892\"][data-v=peso]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-c=\"697892\"][data-f=\"tara.forn\"]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "digitar": "Bordon"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "0,8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "45"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "mostrar": "'tara 697892 '+JSON.stringify(S.dec&&S.dec['697892']&&S.dec['697892'].tara)+' / '+JSON.stringify(itens().find(i=>i.cod==='697892').d.tara)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-c=\"697892\"][data-f=\"kgcx\"]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "80"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "mostrar": "'697892 '+JSON.stringify((i=>({t:i.tipo,uncx:i.uncx,lay:i.lay,alt:i.alt,kg:i.kgcx,cxs:i.caixas,tara:i.tipo==='peso'?i.d.tara:0,cx:i.calc.cx,P:i.calc.P,n:i.calc.n,rest:i.calc.rest}))(itens().find(i=>i.cod==='697892')))"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-act=tipo][data-c=\"678736\"][data-v=unidade]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-c=\"678736\"][data-f=\"uncx\"]"
+    }
+   },
+   "max": 600,
+   "pausa": 15
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "10"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80
+  },
+  {
+   "mostrar": "'678736 '+JSON.stringify((i=>({t:i.tipo,uncx:i.uncx,lay:i.lay,alt:i.alt,kg:i.kgcx,cxs:i.caixas,tara:i.tipo==='peso'?i.d.tara:0,cx:i.calc.cx,P:i.calc.P,n:i.calc.n,rest:i.calc.rest}))(itens().find(i=>i.cod==='678736')))"
+  },
+  {
+   "conferir": {
+    "js": "itens().every(i=>i.tipo)"
+   }
+  },
+  {
+   "mostrar": "document.getElementById('kpis').textContent+' | tabs: '+document.getElementById('tabs').textContent"
+  },
+  {
+   "foto": "triado"
+  },
+  {
+   "anotar": "=== ETAPA 3 empilhador ==="
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "expM().equipe.join(',')+' | ordem: '+[...document.querySelectorAll('#v-empilhador [data-desc]')].map(e=>e.dataset.desc).join(',')"
+  },
+  {
+   "mostrar": "JSON.stringify(itens().filter(i=>i.calc.aviso||!i.calc.P).map(i=>[i.cod,i.calc.cx,i.calc.aviso]))"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-empilhador [data-desc]"
+    }
+   },
+   "max": 80,
+   "pausa": 15
+  },
+  {
+   "digitar": "adr"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "digitar": "welington"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "digitar": "kelvin"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "digitar": "adr"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "digitar": "cass"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "digitar": "wel cle"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "digitar": "adriano, kelvin"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "digitar": "adr"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "digitar": "kelvin"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "digitar": "adr"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "digitar": "welington"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "digitar": "kelvin"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "digitar": "adr"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "digitar": "kelvin"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "mostrar": "JSON.stringify(S.desceu)"
+  },
+  {
+   "foto": "emp-nomes"
+  },
+  {
+   "tecla": "ArrowRight",
+   "espera": {
+    "foco": {
+     "seletor": "input[data-emp]"
+    }
+   }
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "esperar": 60
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "esperar": 60
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "esperar": 60
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "esperar": 60
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "esperar": 60
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "esperar": 60
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "esperar": 60
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "esperar": 60
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "esperar": 60
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "esperar": 60
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "esperar": 60
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "esperar": 60
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "esperar": 60
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "esperar": 60
+  },
+  {
+   "mostrar": "JSON.stringify(S.emp)+' / '+document.activeElement.outerHTML.slice(0,90)"
+  },
+  {
+   "conferir": {
+    "js": "Object.keys(S.emp).length===14 && Object.keys(S.desceu).length===14",
+    "semErros": true
+   }
+  },
+  {
+   "anotar": "=== ETAPA 4 separacao ==="
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separacao"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-separacao [data-sab]')].map(e=>e.dataset.sab).join(' ')"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sab=\"1|u\"]"
+    }
+   },
+   "max": 200,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-seq=\"u\"][data-l=\"1\"][data-n=\"KELVIN\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sab=\"1|cU\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sconf=\"U\"][data-l=\"1\"][data-n=\"RODOLFO\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "PageDown",
+   "espera": {
+    "foco": {
+     "seletor": "[data-sab=\"2|u\"]"
+    }
+   }
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-seq=\"u\"][data-l=\"2\"][data-n=\"JORGE\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sab=\"2|cU\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sconf=\"U\"][data-l=\"2\"][data-n=\"RODOLFO\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-obe=\"frig\"][data-obt=\"pal\"][data-l=\"2\"]"
+    }
+   },
+   "max": 400,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-obq=\"2|frig.pal\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "textarea[data-obs=\"2\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "digitar": "Puxar queijo do frigorifico"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "PageDown",
+   "espera": {
+    "foco": {
+     "seletor": "[data-sab=\"3|u\"]"
+    }
+   }
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-seq=\"u\"][data-l=\"3\"][data-n=\"GIULIANO\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sab=\"3|cU\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sconf=\"U\"][data-l=\"3\"][data-n=\"RODOLFO\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "PageDown",
+   "espera": {
+    "foco": {
+     "seletor": "[data-sab=\"6|u\"]"
+    }
+   }
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-seq=\"u\"][data-l=\"6\"][data-n=\"PEDRO\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sab=\"6|cU\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sconf=\"U\"][data-l=\"6\"][data-n=\"RODOLFO\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "PageDown",
+   "espera": {
+    "foco": {
+     "seletor": "[data-sab=\"7|u\"]"
+    }
+   }
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-seq=\"u\"][data-l=\"7\"][data-n=\"KELVIN\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sab=\"7|cU\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sconf=\"U\"][data-l=\"7\"][data-n=\"RODOLFO\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "PageDown",
+   "espera": {
+    "foco": {
+     "seletor": "[data-sab=\"8|u\"]"
+    }
+   }
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-seq=\"u\"][data-l=\"8\"][data-n=\"JORGE\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sab=\"8|cU\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sconf=\"U\"][data-l=\"8\"][data-n=\"RODOLFO\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "PageDown",
+   "espera": {
+    "foco": {
+     "seletor": "[data-sab=\"12|u\"]"
+    }
+   }
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-seq=\"u\"][data-l=\"12\"][data-n=\"GIULIANO\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sab=\"12|cU\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sconf=\"U\"][data-l=\"12\"][data-n=\"RODOLFO\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "PageDown",
+   "espera": {
+    "foco": {
+     "seletor": "[data-sab=\"15|u\"]"
+    }
+   }
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-seq=\"u\"][data-l=\"15\"][data-n=\"PEDRO\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sab=\"15|cU\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sconf=\"U\"][data-l=\"15\"][data-n=\"RODOLFO\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "PageDown",
+   "espera": {
+    "foco": {
+     "seletor": "[data-sab=\"20|u\"]"
+    }
+   }
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-seq=\"u\"][data-l=\"20\"][data-n=\"KELVIN\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sab=\"20|cU\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sconf=\"U\"][data-l=\"20\"][data-n=\"RODOLFO\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "PageDown",
+   "espera": {
+    "foco": {
+     "seletor": "[data-sab=\"21|u\"]"
+    }
+   }
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-seq=\"u\"][data-l=\"21\"][data-n=\"JORGE\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sab=\"21|cU\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sconf=\"U\"][data-l=\"21\"][data-n=\"RODOLFO\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "PageDown",
+   "espera": {
+    "foco": {
+     "seletor": "[data-sab=\"29|u\"]"
+    }
+   }
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-seq=\"u\"][data-l=\"29\"][data-n=\"GIULIANO\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sab=\"29|cU\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sconf=\"U\"][data-l=\"29\"][data-n=\"RODOLFO\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-nsep=\"915231\"][data-l=\"29\"]"
+    }
+   },
+   "max": 300,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "tecla": "PageDown",
+   "espera": {
+    "foco": {
+     "seletor": "[data-sab=\"31|u\"]"
+    }
+   }
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-seq=\"u\"][data-l=\"31\"][data-n=\"PEDRO\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sab=\"31|cU\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sconf=\"U\"][data-l=\"31\"][data-n=\"RODOLFO\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "mostrar": "JSON.stringify({colab:S.colab,confU:S.confU,obs:S.obs,ns:S.dec['915231'].ns})+' | foco: '+document.activeElement.outerHTML.slice(0,120)"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separacao"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#foraAdd"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "fora"
+    }
+   }
+  },
+  {
+   "mostrar": "document.activeElement.id"
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "LASANHA FORNO MINAS 600G BOLONHESA"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fCx"
+    }
+   },
+   "max": 20,
+   "pausa": 15
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "mostrar": "document.getElementById('fUn').value+' uc='+document.getElementById('fUc').value+' cod='+document.getElementById('fCd').value"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200,
+   "conferir": {
+    "semJanela": true
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(S.fora)+' | foco: '+document.activeElement.outerHTML.slice(0,80)"
+  },
+  {
+   "conferir": {
+    "js": "Object.keys(S.colab).length===12 && Object.keys(S.confU).length===12",
+    "semErros": true
+   }
+  },
+  {
+   "foto": "separacao"
+  },
+  {
+   "anotar": "=== ETAPA 5 pesagem ==="
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pesagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#peso'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "JSON.stringify(linhasPeso().flatMap(x=>x.linhas).map(l=>[l.loja,l.cod,l.ped,+(vaz(l.dg.I)?l.padrao.I:l.dg.I),+l.padrao.J||l.J,+l.padrao.K||l.K,l.padrao.L]))+' | DOM: '+[...document.querySelectorAll('#v-peso [data-col=H]')].length"
+  },
+  {
+   "mostrar": "JSON.stringify(linhasPeso()[0].linhas[0])"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-peso [data-col=H]"
+    }
+   },
+   "max": 80,
+   "pausa": 15
+  },
+  {
+   "digitar": "476,9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "213,1"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "105,8"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "209,1"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "55,0"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "476,9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "206,9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "105+105,9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "104,9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "55,0"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "476,9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "527,6"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "1o4,5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "'apos letra: foco='+document.activeElement.dataset.pk+' '+document.activeElement.dataset.col+' valor='+document.activeElement.value+' | toast='+document.getElementById('toast').textContent"
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "digitar": "210,9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "104,9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "55,0"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "2.064,1"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "525,5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "316,0"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "104,9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "109,3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "2.064,1"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "525,5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "210,9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "109,3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "1.032,4"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "313,1"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "210,9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "104,9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "109,3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "1.032,4"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "419,3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "210,9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "104,9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "109,3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "1.032,4"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "419,3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "210,9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "104,9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "55,0"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "1.032,4"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "206,9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "105,8"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "52,8"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "164,6"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "1.032,4"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "313,1"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "210,9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "104,9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "109,3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "476,9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "525,5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "105,8"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "62,8"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "digitar": "109,3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 90
+  },
+  {
+   "mostrar": "'foco no fim='+document.activeElement.dataset.pk+' '+document.activeElement.dataset.col"
+  },
+  {
+   "mostrar": "window.__e=[{\"loja\":\"1\",\"cod\":\"570043\",\"H\":476.9,\"I\":30,\"tara\":26.160000000000004,\"N\":450.73999999999995},{\"loja\":\"1\",\"cod\":\"640058\",\"H\":213.1,\"I\":12,\"tara\":12.420000000000002,\"N\":200.68},{\"loja\":\"1\",\"cod\":\"529433\",\"H\":105.8,\"I\":5,\"tara\":5.1,\"N\":100.7},{\"loja\":\"1\",\"cod\":\"7702\",\"H\":209.1,\"I\":8,\"tara\":8.4,\"N\":200.7},{\"loja\":\"1\",\"cod\":\"697892\",\"H\":55,\"I\":4,\"tara\":4.28,\"N\":50.72},{\"loja\":\"2\",\"cod\":\"570043\",\"H\":476.9,\"I\":30,\"tara\":26.160000000000004,\"N\":450.73999999999995},{\"loja\":\"2\",\"cod\":\"640058\",\"H\":206.9,\"I\":6,\"tara\":6.210000000000001,\"N\":200.69},{\"loja\":\"2\",\"cod\":\"529433\",\"H\":210.9,\"I\":10,\"tara\":10.2,\"N\":200.70000000000002},{\"loja\":\"2\",\"cod\":\"7702\",\"H\":104.9,\"I\":4,\"tara\":4.2,\"N\":100.7},{\"loja\":\"2\",\"cod\":\"697892\",\"H\":55,\"I\":4,\"tara\":4.28,\"N\":50.72},{\"loja\":\"3\",\"cod\":\"570043\",\"H\":476.9,\"I\":30,\"tara\":26.160000000000004,\"N\":450.73999999999995},{\"loja\":\"3\",\"cod\":\"640058\",\"H\":527.6,\"I\":26,\"tara\":26.910000000000004,\"N\":500.69},{\"loja\":\"3\",\"cod\":\"529433\",\"H\":210.9,\"I\":10,\"tara\":10.2,\"N\":200.70000000000002},{\"loja\":\"3\",\"cod\":\"7702\",\"H\":104.9,\"I\":4,\"tara\":4.2,\"N\":100.7},{\"loja\":\"3\",\"cod\":\"697892\",\"H\":55,\"I\":4,\"tara\":4.28,\"N\":50.72},{\"loja\":\"6\",\"cod\":\"570043\",\"H\":2064.1,\"I\":130,\"tara\":113.36000000000001,\"N\":1950.7399999999998},{\"loja\":\"6\",\"cod\":\"640058\",\"H\":525.5,\"I\":24,\"tara\":24.840000000000003,\"N\":500.65999999999997},{\"loja\":\"6\",\"cod\":\"529433\",\"H\":316,\"I\":15,\"tara\":15.3,\"N\":300.7},{\"loja\":\"6\",\"cod\":\"7702\",\"H\":104.9,\"I\":4,\"tara\":4.2,\"N\":100.7},{\"loja\":\"6\",\"cod\":\"697892\",\"H\":109.3,\"I\":8,\"tara\":8.56,\"N\":100.74},{\"loja\":\"7\",\"cod\":\"570043\",\"H\":2064.1,\"I\":130,\"tara\":113.36000000000001,\"N\":1950.7399999999998},{\"loja\":\"7\",\"cod\":\"640058\",\"H\":525.5,\"I\":24,\"tara\":24.840000000000003,\"N\":500.65999999999997},{\"loja\":\"7\",\"cod\":\"529433\",\"H\":210.9,\"I\":10,\"tara\":10.2,\"N\":200.70000000000002},{\"loja\":\"7\",\"cod\":\"697892\",\"H\":109.3,\"I\":8,\"tara\":8.56,\"N\":100.74},{\"loja\":\"12\",\"cod\":\"570043\",\"H\":1032.4,\"I\":65,\"tara\":56.68000000000001,\"N\":975.72},{\"loja\":\"12\",\"cod\":\"640058\",\"H\":313.1,\"I\":12,\"tara\":12.420000000000002,\"N\":300.68},{\"loja\":\"12\",\"cod\":\"529433\",\"H\":210.9,\"I\":10,\"tara\":10.2,\"N\":200.70000000000002},{\"loja\":\"12\",\"cod\":\"7702\",\"H\":104.9,\"I\":4,\"tara\":4.2,\"N\":100.7},{\"loja\":\"12\",\"cod\":\"697892\",\"H\":109.3,\"I\":8,\"tara\":8.56,\"N\":100.74},{\"loja\":\"15\",\"cod\":\"570043\",\"H\":1032.4,\"I\":65,\"tara\":56.68000000000001,\"N\":975.72},{\"loja\":\"15\",\"cod\":\"640058\",\"H\":419.3,\"I\":18,\"tara\":18.630000000000003,\"N\":400.67},{\"loja\":\"15\",\"cod\":\"529433\",\"H\":210.9,\"I\":10,\"tara\":10.2,\"N\":200.70000000000002},{\"loja\":\"15\",\"cod\":\"7702\",\"H\":104.9,\"I\":4,\"tara\":4.2,\"N\":100.7},{\"loja\":\"15\",\"cod\":\"697892\",\"H\":109.3,\"I\":8,\"tara\":8.56,\"N\":100.74},{\"loja\":\"20\",\"cod\":\"570043\",\"H\":1032.4,\"I\":65,\"tara\":56.68000000000001,\"N\":975.72},{\"loja\":\"20\",\"cod\":\"640058\",\"H\":419.3,\"I\":18,\"tara\":18.630000000000003,\"N\":400.67},{\"loja\":\"20\",\"cod\":\"529433\",\"H\":210.9,\"I\":10,\"tara\":10.2,\"N\":200.70000000000002},{\"loja\":\"20\",\"cod\":\"7702\",\"H\":104.9,\"I\":4,\"tara\":4.2,\"N\":100.7},{\"loja\":\"20\",\"cod\":\"697892\",\"H\":55,\"I\":4,\"tara\":4.28,\"N\":50.72},{\"loja\":\"21\",\"cod\":\"570043\",\"H\":1032.4,\"I\":65,\"tara\":56.68000000000001,\"N\":975.72},{\"loja\":\"21\",\"cod\":\"640058\",\"H\":206.9,\"I\":6,\"tara\":6.210000000000001,\"N\":200.69},{\"loja\":\"21\",\"cod\":\"529433\",\"H\":105.8,\"I\":5,\"tara\":5.1,\"N\":100.7},{\"loja\":\"21\",\"cod\":\"7702\",\"H\":52.8,\"I\":2,\"tara\":2.1,\"N\":50.699999999999996},{\"loja\":\"21\",\"cod\":\"697892\",\"H\":164.6,\"I\":13,\"tara\":13.91,\"N\":150.69},{\"loja\":\"29\",\"cod\":\"570043\",\"H\":1032.4,\"I\":65,\"tara\":56.68000000000001,\"N\":975.72},{\"loja\":\"29\",\"cod\":\"640058\",\"H\":313.1,\"I\":12,\"tara\":12.420000000000002,\"N\":300.68},{\"loja\":\"29\",\"cod\":\"529433\",\"H\":210.9,\"I\":10,\"tara\":10.2,\"N\":200.70000000000002},{\"loja\":\"29\",\"cod\":\"7702\",\"H\":104.9,\"I\":4,\"tara\":4.2,\"N\":100.7},{\"loja\":\"29\",\"cod\":\"697892\",\"H\":109.3,\"I\":8,\"tara\":8.56,\"N\":100.74},{\"loja\":\"31\",\"cod\":\"570043\",\"H\":476.9,\"I\":30,\"tara\":26.160000000000004,\"N\":450.73999999999995},{\"loja\":\"31\",\"cod\":\"640058\",\"H\":525.5,\"I\":24,\"tara\":24.840000000000003,\"N\":500.65999999999997},{\"loja\":\"31\",\"cod\":\"529433\",\"H\":105.8,\"I\":5,\"tara\":5.1,\"N\":100.7},{\"loja\":\"31\",\"cod\":\"7702\",\"H\":62.8,\"I\":2,\"tara\":2.1,\"N\":60.699999999999996},{\"loja\":\"31\",\"cod\":\"697892\",\"H\":109.3,\"I\":8,\"tara\":8.56,\"N\":100.74}],''"
+  },
+  {
+   "mostrar": "(()=>{const A=linhasPeso().flatMap(g=>g.linhas);const d=A.map((x,i)=>[x.loja,x.cod,x.H,__e[i].H,+(x.N).toFixed?+Number(x.N).toFixed(3):x.N,+__e[i].N.toFixed(3),x.st]).filter(r=>Math.abs(r[2]-r[3])>1e-6||Math.abs(r[4]-r[5])>1e-3||r[6]!=='ok');return JSON.stringify(d)+' | soma app='+A.reduce((s,x)=>s+(vaz(x.H)?0:x.N),0).toFixed(3)+' soma minha='+__e.reduce((s,x)=>s+x.N,0).toFixed(3)+' linhas='+A.length+' sem='+A.filter(x=>vaz(x.H)).length+' kpi='+[...document.querySelectorAll('#v-peso .kpi')].map(k=>k.innerText.replace(/\\n/g,':')).join(' ; ')})()"
+  },
+  {
+   "foto": "pesado"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pesagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#peso'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-peso [data-pal]"
+    }
+   },
+   "max": 80,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Pallets"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#mcorpo [data-add=\"a\"]"
+    }
+   },
+   "max": 10,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "mostrar": "'janela pallet foco='+document.activeElement.outerHTML.slice(0,80)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#mbox .mbtn .pri"
+    }
+   },
+   "max": 15,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200,
+   "conferir": {
+    "semJanela": true
+   }
+  },
+  {
+   "mostrar": "(x=>'lote1: H='+x.H+' M='+x.M+' N='+x.N+' foco='+document.activeElement.outerHTML.slice(0,90))(linhasPeso()[0].linhas[0])"
+  },
+  {
+   "conferir": {
+    "js": "linhasPeso().flatMap(g=>g.linhas).every(x=>!vaz(x.H))",
+    "semErros": true
+   }
+  },
+  {
+   "anotar": "=== ETAPA 6 memoria, pallets e folhas ==="
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "memoria"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#memoria'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-mc=\"pdf\"]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "'mcTs='+S.mcTs+' toast='+document.getElementById('toast').textContent"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pallets 3d"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#pallets'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#plist button, #plist [tabindex]"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "'plist='+document.querySelectorAll('#plist>*').length+' cap='+document.getElementById('cap1').textContent+' | '+document.getElementById('cap2').textContent"
+  },
+  {
+   "foto": "pallets"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "folhas"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#folhas'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2000
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixarDia"
+    }
+   },
+   "max": 20,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "'fmsg='+document.getElementById('fmsg').textContent+' toast='+document.getElementById('toast').textContent"
+  },
+  {
+   "anotar": "=== ETAPA 7 divergencias ==="
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "divergencias"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#divergencias'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#dvNova"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Nova diverg"
+    }
+   }
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "'foco='+document.activeElement.dataset.df+' campos='+[...document.querySelectorAll('#mcorpo input,#mcorpo button,#mcorpo select')].map(e=>e.dataset.df||e.dataset.v||e.id||e.textContent.slice(0,10)).join(',')"
+  },
+  {
+   "digitar": "45871"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "43000"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "'apos gtin: '+[...document.querySelectorAll('#mcorpo [data-df]')].map(e=>e.dataset.df+'='+e.value).join(' ; ')"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-df=\"env\"]"
+    }
+   },
+   "max": 40,
+   "pausa": 15
+  },
+  {
+   "digitar": "1.950,0"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "1.932,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#mbox .mbtn .pri"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300,
+   "conferir": {
+    "semJanela": true
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(M.div)+' dif='+JSON.stringify(calcDiv(M.div[0],cpEnvios()).dif)"
+  },
+  {
+   "mostrar": "'foco apos salvar='+document.activeElement.outerHTML.slice(0,80)"
+  },
+  {
+   "anotar": "=== ETAPA 8 expedicao ==="
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedicao"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "mostrar": "(()=>{const X=calcExp(expDia(S.turno));return JSON.stringify(X.L.filter(x=>x.itens!==''||x.kg).map(x=>[x.loja,x.itens,+(+x.kg).toFixed(2),x.alertas.join('/')]))+' T='+JSON.stringify({i:X.T.itens,kg:+X.T.kg.toFixed(2),l:X.T.lojas})})()"
+  },
+  {
+   "mostrar": "JSON.stringify((expDia(S.turno).L['1'])||{})+' | '+JSON.stringify(expDia(S.turno).L['3'])"
+  },
+  {
+   "mostrar": "JSON.stringify(expDia(S.turno).L['29'])+' | '+[...new Set(contLojas(S.turno))].join(',')"
+  },
+  {
+   "mostrar": "(()=>{const L={};linhasPeso().forEach(g=>L[g.loja]=+g.linhas.reduce((a,x)=>a+x.N,0).toFixed(2));return JSON.stringify(L)})()"
+  },
+  {
+   "foto": "expedicao"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkN"
+    }
+   },
+   "max": 80,
+   "pausa": 15
+  },
+  {
+   "digitar": "rodolfo"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkK"
+    }
+   },
+   "max": 10,
+   "pausa": 15
+  },
+  {
+   "digitar": "conf. total"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "'qkN='+document.getElementById('qkN').value+' qkK='+document.getElementById('qkK').value+' foco='+document.activeElement.id"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkT"
+    }
+   },
+   "max": 15,
+   "pausa": 15
+  },
+  {
+   "digitar": "todas"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "'toast='+document.getElementById('toast').textContent+' foco='+document.activeElement.id+' cTot='+Object.values(expDia(S.turno).L).filter(r=>r.cTot).length+' val='+document.getElementById('qkT').value"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkK"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "esperar": 250
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "esperar": 250
+  },
+  {
+   "mostrar": "'apos setas qkK='+document.getElementById('qkK').value+' foco='+document.activeElement.id"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkT"
+    }
+   },
+   "max": 15,
+   "pausa": 15
+  },
+  {
+   "digitar": "todas"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "'toast='+document.getElementById('toast').textContent+' cTot='+Object.values(expDia(S.turno).L).filter(r=>r.cTot).length"
+  },
+  {
+   "anotar": "=== ETAPA 9 contagem ==="
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "contagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#contagem'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-contagem [data-ctp=\"1\"]"
+    }
+   },
+   "max": 80,
+   "pausa": 15
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "digitar": "5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "digitar": "9"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "digitar": "5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ctTodos"
+    }
+   },
+   "max": 300,
+   "pausa": 15
+  },
+  {
+   "digitar": "kelvin"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "'foco apos quem contou='+document.activeElement.id+' '+[...Object.values(contDia(S.turno).lojas)].map(o=>o.pal+':'+o.quem).join(',')"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "contagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#contagem'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-contagem [data-ctc=\"0.0\"]"
+    }
+   },
+   "max": 300,
+   "pausa": 15
+  },
+  {
+   "digitar": "FHK2B31"
+  },
+  {
+   "tecla": "ArrowRight"
+  },
+  {
+   "digitar": "1 2 3 6 7 8"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "mostrar": "'foco apos lojas='+document.activeElement.dataset.ctl+'/'+document.activeElement.dataset.ctc"
+  },
+  {
+   "tecla": "ArrowLeft"
+  },
+  {
+   "digitar": "QPR9C44"
+  },
+  {
+   "tecla": "ArrowRight"
+  },
+  {
+   "digitar": "12 15 20 21 29 31"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "JSON.stringify(contDia(S.turno).viagens[0].slice(0,3))+' | '+JSON.stringify(contTotais(S.turno))+' | '+[...document.querySelectorAll('#v-contagem .kpi')].map(k=>k.innerText.replace(/\\n/g,':')).join(' ; ')"
+  },
+  {
+   "conferir": {
+    "js": "contTotais(S.turno).pal===77 && contTotais(S.turno).semQuem===0 && contTotais(S.turno).foraViagem.length===0"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ctPdf"
+    }
+   },
+   "max": 300,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ctCracha"
+    }
+   },
+   "max": 40,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "anotar": "=== ETAPA 10 relatorio ==="
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "relatorios"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#relatorios'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "esperar": 1000
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#rlPdf"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2000
+  },
+  {
+   "mostrar": "'toast='+document.getElementById('toast').textContent+' | '+document.getElementById('rlTxt').value.replace(/\\n+/g,' / ').slice(0,560)"
+  },
+  {
+   "mostrar": "document.getElementById('rlTxt').value.replace(/\\n+/g,' / ').slice(560,1100)"
+  },
+  {
+   "js": "window.__antes={peso:linhasPeso().flatMap(x=>x.linhas).reduce((a,x)=>a+x.N,0),exp:JSON.stringify(expDia(S.turno).L),itens:calcExp(expDia(S.turno)).T.itens}; localStorage.setItem('__antes',JSON.stringify(window.__antes))",
+   "nome": "guardar totais antes do Novo dia (só leitura, para comparar)"
+  },
+  {
+   "anotar": "=== ETAPA 11 novo dia ==="
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#novodia"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "novo dia"
+    }
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "'foco='+document.activeElement.textContent+' || '+[...document.querySelectorAll('#mbox .ckL li')].map(l=>l.textContent).join(' ; ')"
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#mbox p,#mbox .mbtn button')].map(l=>l.textContent.slice(0,150)).join(' ; ')"
+  },
+  {
+   "foto": "checklist"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#mbox .mbtn .pri"
+    }
+   },
+   "max": 10,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2000,
+   "conferir": {
+    "semJanela": true
+   }
+  },
+  {
+   "mostrar": "'toast='+document.getElementById('toast').textContent+' recs='+S.recs.length+' turno='+S.turno+' foco='+document.activeElement.outerHTML.slice(0,70)"
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length===0",
+    "semErros": true
+   }
+  },
+  {
+   "anotar": "=== ETAPA 12 historico e F5 ==="
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "historico"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#historico'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "mostrar": "'hist='+JSON.stringify(M.hist.map(h=>({t:h.turno,l:h.linhas,p:h.produtos,lj:h.lojas,u:h.unit,pe:h.peso,cx:h.cx,kg:h.kg})))"
+  },
+  {
+   "mostrar": "document.getElementById('v-historico').innerText.replace(/\\s+/g,' ').slice(0,560)"
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "(()=>{const a=JSON.parse(localStorage.getItem('__antes'));const d=(M.hist[0]||{}).turno;const iso=d&&d.includes('/')?d.split('/').reverse().join('-'):d;const x=expDia(iso);return 'turnoHist='+d+' expIgual='+(JSON.stringify(x.L)===a.exp)+' itens='+calcExp(x).T.itens+'/'+a.itens+' kg='+calcExp(x).T.kg.toFixed(2)+' cont='+JSON.stringify(contTotais(iso))+' div='+M.div.length+' divEnv='+M.div[0].env+'/'+M.div[0].rec+' cp='+(M.cp||[]).filter(r=>String(r[0]).includes('18/12')||String(r[0]).startsWith('2026-12-18')).length+' recs='+S.recs.length+' medias='+Object.keys(M.memHist||{}).join()+' hist='+M.hist.length})()"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const a=JSON.parse(localStorage.getItem('__antes'));const x=expDia('2026-12-18');return JSON.stringify(x.L)===a.exp&&calcExp(x).T.itens===157&&contTotais('2026-12-18').pal===77&&M.div.length===1&&M.hist.length===1})()",
+    "semErros": true
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "historico"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#historico'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "esperar": 1000
+  },
+  {
+   "mostrar": "document.getElementById('v-historico').innerText.replace(/\\s+/g,' ').slice(0,560)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#hsTurnos [data-tabre]"
+    }
+   },
+   "max": 80,
+   "pausa": 15
+  },
+  {
+   "mostrar": "'ate Abrir turno'"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-historico [data-hv]"
+    }
+   },
+   "max": 40,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "produtos"
+    }
+   }
+  },
+  {
+   "mostrar": "document.getElementById('mcorpo').innerText.replace(/\\s+/g,' ').slice(0,560)"
+  },
+  {
+   "tecla": "Escape",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "mostrar": "'foco apos Esc='+document.activeElement.outerHTML.slice(0,70)"
+  },
+  {
+   "mostrar": "(M.cp||[]).length+' cp; primeira='+JSON.stringify((M.cp||[])[0])"
+  },
+  {
+   "mostrar": "(()=>{const C=M.cp||[];const T={};C.forEach(r=>{const k=r[8];const t=T[k]||(T[k]={n:0,ped:0,env:0});t.n++;t.ped+=+r[11]||0;t.env+=+r[12]||0});return JSON.stringify(T,(k,v)=>typeof v==='number'?+v.toFixed(2):v)})()"
+  },
+  {
+   "mostrar": "JSON.stringify((M.cp||[]).filter(r=>r[14]||r[16]!=='Atendido').map(r=>[r[4],r[6],r[10],r[11],r[12],r[13],r[14],r[16]]).slice(0,4))+' n='+(M.cp||[]).filter(r=>r[16]!=='Atendido').length"
+  },
+  {
+   "mostrar": "JSON.stringify((M.cp||[]).filter(r=>String(r[6])==='801224'&&r[4]==='3'))"
+  },
+  {
+   "mostrar": "JSON.stringify((M.cp||[]).filter(r=>r[4]==='1'&&r[10]==='kg').map(r=>[r[6],r[11],r[12]]))"
+  }
+ ]
+}

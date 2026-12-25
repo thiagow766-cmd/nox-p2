@@ -1,10 +1,10 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T03:48:44.562Z",
+ "atualizado": "2026-12-25T04:34:44.125Z",
  "app": {
   "nome": "NOX P2",
-  "versao": "v0.29.16",
+  "versao": "v0.29.17",
   "rodaEm": "Navegador (Chrome no PC do trabalho), PWA estático no GitHub Pages; dados no IndexedDB do navegador; nuvem no Firebase e cópia no Google Drive",
   "endereco": "https://thiagow766-cmd.github.io/nox-p2",
   "repo": "thiagow766-cmd/nox-p2 (público)"
@@ -563,6 +563,19 @@
     "F-266"
    ],
    "arquivo": "rodadas/C1-R09.md"
+  },
+  {
+   "id": "C1-R10",
+   "ciclo": 1,
+   "n": 10,
+   "tipo": "tribunal",
+   "foco": "Turno inteiro de ponta a ponta só com teclado + re-teste do que foi corrigido ou contestado",
+   "telas": [
+    "geral"
+   ],
+   "inicio": "2026-12-25T03:48:47.064Z",
+   "fim": null,
+   "appVersao": "v0.29.17"
   }
  ],
  "achados": [
@@ -2642,7 +2655,7 @@
    "origem": "auditor",
    "rodada": "C1-R01",
    "criado": "2026-12-18T15:19:01.728Z",
-   "atualizado": "2026-12-19T02:32:25.301Z",
+   "atualizado": "2026-12-25T04:27:29.756Z",
    "historico": [
     {
      "quando": "2026-12-18T15:19:01.728Z",
@@ -2657,6 +2670,12 @@
      "por": "juiz",
      "rodada": "C1-R02",
      "nota": "Reproduzido na v0.29.8 (mesmo cenário, passo 20 falhou): a checklist do Novo dia diz '! Sem quem separou: peso da loja 1, 2, 3, 6, 7, 12, 15, 20, 21, 29, 31, 40' com o THIAGO marcado por padrão na Separação e 'THIAGO 4' em PESOS da Expedição (S.colabP vazio). Código: triagem.js:254 (era :227) chama equipeSep(g.loja, 'p', true), que ignora o conferente automático (operacao.js:80); contraria a v0.9.9 ('o conferente automático de PESOS, THIAGO, já vem marcado no peso'). Mudou com a v0.29.8: a janela agora abre no Cancelar (F-028), então a parte 'o foco já está nesse botão' não vale mais; a pendência falsa continua e ensina a ignorar a checklist. Média mantida."
+    },
+    {
+     "quando": "2026-12-25T04:27:29.756Z",
+     "status": "aberto",
+     "por": "testador",
+     "nota": "Reproduzido no turno completo C1-R10 (v0.29.17): todas as lojas de peso aparecem como 'Sem quem separou: peso da loja' no checklist do Novo dia com THIAGO no padrão. Cenário .tribunal/cenarios/C1-R10/turno-completo.json, etapa 11."
     }
    ],
    "ref": [
@@ -7849,17 +7868,25 @@
    "tela": "folhas",
    "titulo": "Folhas e PDFs: seta, visto ou emoji digitados na observação da loja saem como lixo na Folha de separação (→ vira !’ e 👍 vira Ø=ÜM), sem aviso",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "aberto",
    "origem": "diabo",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:31:39.362Z",
-   "atualizado": "2026-12-24T21:31:39.362Z",
+   "atualizado": "2026-12-25T04:34:42.945Z",
    "historico": [
     {
      "quando": "2026-12-24T21:31:39.362Z",
      "status": "a-validar",
      "por": "diabo",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T04:34:42.945Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R10",
+     "nota": "reproduzido: diabo-folhas-obs-e-resumo, pdftotext da Folha de separacao mostra \"Levar 2 caixas !' camara fria ' Ø=ÜM\"; o cenario so confere o download"
     }
    ],
    "detalhe": "Observação 'Levar 2 caixas → câmara fria ✔ 👍' na Loja 3 sai no PDF como \"Levar 2 caixas !’ câmara fria ' Ø=ÜM\". A fonte helvetica do jsPDF só tem os caracteres WinAnsi. Texto colado do WhatsApp traz emoji. A observação da Loja 4, só com texto comum, sai certa. Vale para qualquer texto livre que vá para PDF (testei só a observação).",
@@ -7874,17 +7901,25 @@
    "tela": "folhas",
    "titulo": "Resumo do dia (PDF): 'Volumes a separar hoje' soma unidades, caixas do atacado e quilos num número só (40.638 un + 65 cx + 7.960 kg = 48.663)",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "aberto",
    "origem": "diabo",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:31:39.422Z",
-   "atualizado": "2026-12-24T21:31:39.422Z",
+   "atualizado": "2026-12-25T04:34:43.007Z",
    "historico": [
     {
      "quando": "2026-12-24T21:31:39.422Z",
      "status": "a-validar",
      "por": "diabo",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T04:34:43.007Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R10",
+     "nota": "reproduzido: pdftotext do Resumo do dia mostra UNITARIO 40.703 e total 48.663 sem unidade (inclui 7.960 kg); folhas.js:60-68"
     }
    ],
    "ref": [
@@ -11352,11 +11387,11 @@
    "tela": "medias",
    "titulo": "Médias: já atualizadas hoje, a janela abre no botão que atualiza de novo — Enter Enter conta o mesmo dia duas vezes",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C1-R08",
    "criado": "2026-12-25T01:16:43.799Z",
-   "atualizado": "2026-12-25T01:32:41.612Z",
+   "atualizado": "2026-12-25T04:34:42.416Z",
    "historico": [
     {
      "quando": "2026-12-25T01:16:43.799Z",
@@ -11385,6 +11420,14 @@
      "por": "claude",
      "rodada": "C1-R08",
      "nota": "v0.29.16; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T04:34:42.416Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R10",
+     "nota": "v0.29.17: medias-duas-vezes passa; a janela do 2o pedido abre no Cancelar e M.hm nao cresce"
     }
    ],
    "detalhe": "A janela avisa que já contou, mas o cursor está em Atualizar (média normal). Histórico fica com linhas repetidas.",
@@ -11816,17 +11859,25 @@
    "tela": "medias",
    "titulo": "Médias: lote pesado depois de clicar em Atualizar média nunca entra na média — o Novo dia pula o dia inteiro sem avisar",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "aberto",
    "origem": "diabo",
    "rodada": "C1-R08",
    "criado": "2026-12-25T01:35:17.720Z",
-   "atualizado": "2026-12-25T01:35:17.720Z",
+   "atualizado": "2026-12-25T04:34:43.071Z",
    "historico": [
     {
      "quando": "2026-12-25T01:35:17.720Z",
      "status": "a-validar",
      "por": "diabo",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T04:34:43.071Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-R10",
+     "nota": "reproduzido: diabo-medias-pesa-depois-novodia passo 15 falha (M.hm continua com 1 linha e a janela do Novo dia nao fala de medias); triagem.js:275"
     }
    ],
    "ref": [
@@ -11877,11 +11928,11 @@
    "tela": "historico",
    "titulo": "Histórico: trocar o mês pelas setas joga o cursor para a página — são cerca de 31 Tab para voltar à lista de meses",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C1-R09",
    "criado": "2026-12-25T02:20:28.388Z",
-   "atualizado": "2026-12-25T02:58:17.746Z",
+   "atualizado": "2026-12-25T04:34:42.478Z",
    "historico": [
     {
      "quando": "2026-12-25T02:20:28.388Z",
@@ -11904,6 +11955,14 @@
      "por": "claude",
      "rodada": "C1-R09",
      "nota": "v0.29.17; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T04:34:42.478Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R10",
+     "nota": "v0.29.17: historico-mes e diabo-historico-mes-rapido passam; o cursor fica em #hsMes"
     }
    ],
    "detalhe": "desenharTurnosGuardados redesenha a caixa inteira, inclusive o select (turnos.js).",
@@ -11917,11 +11976,11 @@
    "tela": "historico",
    "titulo": "Histórico: Descartar turno — Enter no campo \"digite DESCARTAR\" não faz nada e nem avisa; é preciso Tab até o botão",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C1-R09",
    "criado": "2026-12-25T02:20:28.447Z",
-   "atualizado": "2026-12-25T02:58:17.813Z",
+   "atualizado": "2026-12-25T04:34:42.541Z",
    "historico": [
     {
      "quando": "2026-12-25T02:20:28.447Z",
@@ -11944,6 +12003,14 @@
      "por": "claude",
      "rodada": "C1-R09",
      "nota": "v0.29.17; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T04:34:42.541Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R10",
+     "nota": "v0.29.17: texto errado + Enter mostra 'Digite DESCARTAR.' (historico-ver-descartar passo 14); DESCARTAR + Enter x5 descarta so um (diabo-historico-descartar-enter-repetido)"
     }
    ],
    "detalhe": "O campo #adS não trata Enter (turnos.js, autorizarDescarte); o campo da senha do dia fechado trata. Testado sem login, com \"descartra\"+Enter: janela igual, mensagem vazia. O caminho Tab, Enter funciona.",
@@ -11957,11 +12024,11 @@
    "tela": "historico",
    "titulo": "Histórico: depois de Descartar (ou Abrir) um turno o cursor cai no começo da página",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C1-R09",
    "criado": "2026-12-25T02:20:28.506Z",
-   "atualizado": "2026-12-25T02:58:17.875Z",
+   "atualizado": "2026-12-25T04:34:42.606Z",
    "historico": [
     {
      "quando": "2026-12-25T02:20:28.506Z",
@@ -11984,6 +12051,14 @@
      "por": "claude",
      "rodada": "C1-R09",
      "nota": "v0.29.17; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T04:34:42.606Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R10",
+     "nota": "v0.29.17: depois de Descartar o cursor vai para a linha seguinte ou para a tela; depois de Abrir, para a Triagem (historico-ver-descartar, historico-abrir-antigo, diabo)"
     }
    ],
    "detalhe": "Descartar: a tabela é redesenhada depois de fechar a janela. Abrir: vai para a Triagem e o foco fica na página (historico-abrir-antigo passo 11).",
@@ -12068,11 +12143,11 @@
    "tela": "seguranca",
    "titulo": "Tela travada com o treinamento aberto: Enter não destrava (vai para o treinamento escondido) e a pessoa fica presa na senha",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C1-R09",
    "criado": "2026-12-25T02:31:15.712Z",
-   "atualizado": "2026-12-25T02:58:17.938Z",
+   "atualizado": "2026-12-25T04:34:42.673Z",
    "historico": [
     {
      "quando": "2026-12-25T02:31:15.712Z",
@@ -12101,6 +12176,14 @@
      "por": "claude",
      "rodada": "C1-R09",
      "nota": "v0.29.17; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T04:34:42.673Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R10",
+     "nota": "v0.29.17: seguranca-trava-durante-treino passa; Enter destrava"
     }
    ],
    "detalhe": "Encarregado no treinamento de uma tela, o PC fica parado e trava. Ao digitar a senha certa e apertar Enter, quem avança é o passo do treinamento, atrás da trava; o foco sai do campo da senha e vai para o botão Próximo. Pelo código (treino.js, keydown em captura) o Tab também fica bloqueado enquanto o treino está aberto.",
@@ -12181,11 +12264,11 @@
    "tela": "seguranca",
    "titulo": "Entrar, destravar, \"Esqueci a senha\" e \"Já guardei\" deixam o cursor no começo da página: quem estava pesando perde o lugar (37 Tab para voltar)",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C1-R09",
    "criado": "2026-12-25T02:31:15.908Z",
-   "atualizado": "2026-12-25T03:06:38.791Z",
+   "atualizado": "2026-12-25T04:34:42.743Z",
    "historico": [
     {
      "quando": "2026-12-25T02:31:15.908Z",
@@ -12224,6 +12307,14 @@
      "por": "claude",
      "rodada": "C1-R09",
      "nota": "v0.29.17: 'Já guardei' e destravar sem campo anterior focam a tela. Ficam como estão: 'Entrar' ao abrir (igual a abrir sem login) e 'Mais tarde' das boas-vindas"
+    },
+    {
+     "quando": "2026-12-25T04:34:42.743Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R10",
+     "nota": "v0.29.17. Resposta ao Diabo, ponto a ponto: (1) 'Ja guardei' no corpo da pagina: corrigido, seguranca-ativar passo 19 agora cai em #v-seguranca; (2) 'Entrar' ao abrir o app (passos 29-31) continua na pagina: verdade, mas e o mesmo que abrir sem login e nao ha lugar a perder, ressalva aceita; (3) 'Mais tarde' das boas-vindas: agora cai em #v-painel (travar-entrar passo 32). Destravar volta ao Peso bruto (trava-automatica passo 12); Esqueci a senha abre em #srC. Ressalva: a tela focada nao tem marca visivel."
     }
    ],
    "detalhe": "Depois da trava automática no meio da Pesagem o número digitado fica gravado, mas o foco vai para o começo da página (eram 37 Tab até o Peso bruto da linha 1). O mesmo depois de entrar (ativar, F5) e ao fechar o código de recuperação. \"Esqueci a senha\" abre sem foco no campo do código.",
@@ -12238,11 +12329,11 @@
    "tela": "seguranca",
    "titulo": "Segurança, janela \"Trocar a senha\": Enter no campo \"Repita\" não faz nada, e a janela abre com o cursor no botão e não no campo da nova senha",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C1-R09",
    "criado": "2026-12-25T02:31:15.971Z",
-   "atualizado": "2026-12-25T02:58:18.068Z",
+   "atualizado": "2026-12-25T04:34:42.807Z",
    "historico": [
     {
      "quando": "2026-12-25T02:31:15.971Z",
@@ -12265,6 +12356,14 @@
      "por": "claude",
      "rodada": "C1-R09",
      "nota": "v0.29.17; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T04:34:42.807Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R10",
+     "nota": "v0.29.17: a janela abre em #stS e Enter em 'Repita' confirma e volta a 'Trocar senha' (seguranca-pessoas-botoes, diabo-trocar-senha-outro-foco)"
     }
    ],
    "detalhe": "Precisa de 2 Tab para chegar ao campo Nova senha e de Tab + Enter para confirmar. Enter no campo não troca nem avisa.",
@@ -12380,11 +12479,11 @@
    "tela": "geral",
    "titulo": "Tela trava com a busca Ctrl+K aberta: ao destravar a busca continua por cima, sem cursor, e o Esc não fecha",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "diabo",
    "rodada": "C1-R09",
    "criado": "2026-12-25T03:03:24.899Z",
-   "atualizado": "2026-12-25T03:06:38.721Z",
+   "atualizado": "2026-12-25T04:34:42.879Z",
    "historico": [
     {
      "quando": "2026-12-25T03:03:24.899Z",
@@ -12399,6 +12498,14 @@
      "por": "claude",
      "rodada": "C1-R09",
      "nota": "v0.29.17: a busca fecha ao travar; cenário passa"
+    },
+    {
+     "quando": "2026-12-25T04:34:42.879Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C1-R10",
+     "nota": "v0.29.17: diabo-trava-com-busca passa; a busca fecha ao travar e o cursor volta ao Peso bruto"
     }
    ],
    "ref": [
@@ -12410,6 +12517,102 @@
    "obtido": "busca aberta, foco na página, Esc sem efeito",
    "evidencia": ".tribunal/cenarios/C1-R09/diabo-trava-com-busca.json passos 8-15",
    "sugestao": "chamar qkFechar(true) em segTravar"
+  },
+  {
+   "id": "F-267",
+   "tipo": "teclado",
+   "tela": "peso",
+   "titulo": "Pesagem: conta inválida no peso bruto (letra) descarta o número e o cursor segue para o lote de baixo",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C1-R10",
+   "criado": "2026-12-25T04:27:23.011Z",
+   "atualizado": "2026-12-25T04:27:23.011Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T04:27:23.011Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Digitar 3o2,5 no Peso bruto da 1ª linha e apertar Enter: aparece o aviso 'Conta inválida', o campo fica vazio e o cursor já está no Peso bruto da linha 2 (outro produto). Quem está olhando o pallet e não a tela segue digitando nos lotes de baixo. Diferente do F-002 (Qtd cxs, sem aviso).",
+   "esperado": "O cursor fica no campo com o texto marcado até corrigir ou Esc, como a Separação faz com a quantidade (F-072, D-014).",
+   "obtido": "Cursor na linha 2, linha 1 vazia.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R10/turno-peso-letra.json passo 7; no turno completo, passo da etapa 5 'apos letra'"
+  },
+  {
+   "id": "F-268",
+   "tipo": "falha",
+   "tela": "cpedidos",
+   "titulo": "Item fora da pré enviado à loja não entra no Controle de pedidos: o histórico mostra menos do que saiu",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C1-R10",
+   "criado": "2026-12-25T04:27:23.080Z",
+   "atualizado": "2026-12-25T04:27:23.080Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T04:27:23.080Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Com o pedido de exemplo: + Item fora da pré, loja 3, LASANHA 801224, 2 caixas (12 un). Novo dia. No Controle de pedidos a loja 3 tem só a linha da pré (180 enviados); as 12 un não aparecem em linha nenhuma. A Expedição conta o item no separador. linhasControleDia (cpedidos.js:16) percorre só itens(), não S.fora. Nenhuma decisão diz que o item forçado fica fora do histórico; consequência: reclamação sobre ele nas Divergências não acha o enviado (inferido do código, não testado).",
+   "esperado": "O que foi mandado à loja aparece no histórico de envios (ou a tela avisa que o fora da pré não entra).",
+   "obtido": "Só a linha da pré: [1342812, pedido 180, enviado 180].",
+   "evidencia": "cenário .tribunal/cenarios/C1-R10/turno-cp-fora.json passos 16, 27 e 29"
+  },
+  {
+   "id": "F-269",
+   "tipo": "teclado",
+   "tela": "contagem",
+   "titulo": "Contagem: do alto da tela até o 1º caminhão da viagem são 108 Tab, passando por todas as lojas",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C1-R10",
+   "criado": "2026-12-25T04:27:23.148Z",
+   "atualizado": "2026-12-25T04:27:23.148Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T04:27:23.148Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Depois do Ctrl+K, a grade Lojas (33 linhas x 3 campos) vem antes das Viagens no Tab e as setas não passam de uma grade para a outra. No turno completo: 108 Tab até o caminhão 1, 84 Shift+Tab da última loja até 'Quem contou (todas)' e 106 Shift+Tab até o botão da folha PDF.",
+   "esperado": "Um salto para as Viagens (ex.: PageDown como na Separação, D-003).",
+   "obtido": "Com 40 Tab o cursor ainda está na linha 11 de Paletes.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R10/turno-contagem-caminho.json passo 5; turno-completo.json etapa 9"
+  },
+  {
+   "id": "F-270",
+   "tipo": "teclado",
+   "tela": "expedicao",
+   "titulo": "Expedição: digitar o nome na lista 'Coluna' para em 'Conf. unidades' e o lançamento em lote vai para a coluna errada",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C1-R10",
+   "criado": "2026-12-25T04:27:23.215Z",
+   "atualizado": "2026-12-25T04:27:23.215Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T04:27:23.215Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Em Lançar por colaborador, digitar 'conf. total' com o cursor na lista Coluna deixa 'Conf. unidades': cada mudança redesenha a tela (expedicao.js:570) e a busca por digitação da lista recomeça. No turno completo o 'todas' + Enter foi para Conf. unidades (o aviso diz a coluna; Conf. total ficou vazio). Pelas setas funciona. Visto no Chromium do robô; falta conferir no Chrome do Windows.",
+   "esperado": "A lista escolhe a coluna digitada, como a lista Colaborador faz.",
+   "obtido": "qkK = cUni",
+   "evidencia": "cenário .tribunal/cenarios/C1-R10/turno-exp-coluna.json passo 5; turno-completo.json etapa 8"
   }
  ],
  "decisoes": [
@@ -13371,6 +13574,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "7 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T04:34:43.984Z",
+     "rodada": "C1-R10",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "C1-R10: ajuste (25/12) no passo do Tab; sobram F-010 (passos 4 e 13) e F-013/D-007 (37); 3x igual"
     }
    ],
    "achados": [
@@ -13380,12 +13590,12 @@
     "F-011"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": "C1-R10",
     "resultado": "falhou",
-    "juiz": "robô (regressão)",
-    "obs": "7 conferência(s) falharam"
+    "juiz": "válido com ressalva",
+    "obs": "C1-R10: ajuste (25/12) no passo do Tab; sobram F-010 (passos 4 e 13) e F-013/D-007 (37); 3x igual"
    },
-   "atualizado": "2026-12-24T20:46:14.585Z"
+   "atualizado": "2026-12-25T04:34:43.984Z"
   },
   {
    "id": "T-011",
@@ -15557,6 +15767,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "3 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T04:34:44.052Z",
+     "rodada": "C1-R10",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "C1-R10: ajuste (25/12) no passo do Tab; sobra F-059/D-007 (passo 34); 3x igual"
     }
    ],
    "achados": [
@@ -15564,12 +15781,12 @@
     "F-059"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": "C1-R10",
     "resultado": "falhou",
-    "juiz": "robô (regressão)",
-    "obs": "3 conferência(s) falharam"
+    "juiz": "válido com ressalva",
+    "obs": "C1-R10: ajuste (25/12) no passo do Tab; sobra F-059/D-007 (passo 34); 3x igual"
    },
-   "atualizado": "2026-12-24T20:51:34.445Z"
+   "atualizado": "2026-12-25T04:34:44.052Z"
   },
   {
    "id": "T-054",
@@ -15605,6 +15822,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "3 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T04:34:44.125Z",
+     "rodada": "C1-R10",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "C1-R10: ajuste (25/12) na conferência da conta; sobra F-013/F-014 (D-007); 3x igual"
     }
    ],
    "achados": [
@@ -15612,12 +15836,12 @@
     "F-014"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": "C1-R10",
     "resultado": "falhou",
-    "juiz": "robô (regressão)",
-    "obs": "3 conferência(s) falharam"
+    "juiz": "válido",
+    "obs": "C1-R10: ajuste (25/12) na conferência da conta; sobra F-013/F-014 (D-007); 3x igual"
    },
-   "atualizado": "2026-12-24T20:51:42.375Z"
+   "atualizado": "2026-12-25T04:34:44.125Z"
   },
   {
    "id": "T-055",
@@ -17254,15 +17478,22 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T04:34:43.918Z",
+     "rodada": "C1-R10",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "C1-R10: ajuste (25/12) ao esperado aprovado (F-079); 3x igual"
     }
    ],
    "ultimo": {
-    "rodada": "C1-R03",
-    "resultado": "falhou",
-    "juiz": "robô (regressão)",
-    "obs": "1 conferência(s) falharam"
+    "rodada": "C1-R10",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "C1-R10: ajuste (25/12) ao esperado aprovado (F-079); 3x igual"
    },
-   "atualizado": "2026-12-24T20:57:36.186Z"
+   "atualizado": "2026-12-25T04:34:43.918Z"
   },
   {
    "id": "T-094",
@@ -20619,18 +20850,25 @@
      "resultado": "invalido",
      "juiz": "refazer",
      "obs": "tirar o Escape antes da conferência: a TV já fechou sozinha e o Esc fecha a janela. Conferir !TV.on e foco dentro de #modal; depois Esc e #modal escondido"
+    },
+    {
+     "quando": "2026-12-25T04:34:43.731Z",
+     "rodada": "C1-R10",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "C1-R10: refeito como pedido (confere TV desligada e foco na janela antes do Esc)"
     }
    ],
    "achados": [
     "F-180"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
-    "resultado": "invalido",
-    "juiz": "refazer",
-    "obs": "tirar o Escape antes da conferência: a TV já fechou sozinha e o Esc fecha a janela. Conferir !TV.on e foco dentro de #modal; depois Esc e #modal escondido"
+    "rodada": "C1-R10",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "C1-R10: refeito como pedido (confere TV desligada e foco na janela antes do Esc)"
    },
-   "atualizado": "2026-12-24T22:26:56.172Z"
+   "atualizado": "2026-12-25T04:34:43.731Z"
   },
   {
    "id": "T-206",
@@ -20645,18 +20883,25 @@
      "resultado": "invalido",
      "juiz": "refazer",
      "obs": "conferir que o aviso contém 'Conf. peso saiu junto' e que pesos e cPeso ficaram vazios; ajustar o objetivo (só há um Delete)"
+    },
+    {
+     "quando": "2026-12-25T04:34:43.792Z",
+     "rodada": "C1-R10",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "C1-R10: refeito como pedido (aviso com 'Conf. peso saiu junto' e campos vazios)"
     }
    ],
    "achados": [
     "F-181"
    ],
    "ultimo": {
-    "rodada": "C1-R05",
-    "resultado": "invalido",
-    "juiz": "refazer",
-    "obs": "conferir que o aviso contém 'Conf. peso saiu junto' e que pesos e cPeso ficaram vazios; ajustar o objetivo (só há um Delete)"
+    "rodada": "C1-R10",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "C1-R10: refeito como pedido (aviso com 'Conf. peso saiu junto' e campos vazios)"
    },
-   "atualizado": "2026-12-24T22:26:56.235Z"
+   "atualizado": "2026-12-25T04:34:43.792Z"
   },
   {
    "id": "T-207",
@@ -22364,18 +22609,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "O objetivo é o foco e a conferência é de foco."
+    },
+    {
+     "quando": "2026-12-25T04:34:43.139Z",
+     "rodada": "C1-R10",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "C1-R10: passa; o achado ligado já estava verificado"
     }
    ],
    "achados": [
     "F-202"
    ],
    "ultimo": {
-    "rodada": "C1-R07",
-    "resultado": "falhou",
+    "rodada": "C1-R10",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "O objetivo é o foco e a conferência é de foco."
+    "obs": "C1-R10: passa; o achado ligado já estava verificado"
    },
-   "atualizado": "2026-12-25T00:08:24.462Z"
+   "atualizado": "2026-12-25T04:34:43.139Z"
   },
   {
    "id": "T-270",
@@ -23252,18 +23504,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "cursor em Salvar, o digitado se perde"
+    },
+    {
+     "quando": "2026-12-25T04:34:43.204Z",
+     "rodada": "C1-R10",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "C1-R10: passa; o achado ligado já estava verificado"
     }
    ],
    "achados": [
     "F-239"
    ],
    "ultimo": {
-    "rodada": "C1-R08",
-    "resultado": "falhou",
+    "rodada": "C1-R10",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "cursor em Salvar, o digitado se perde"
+    "obs": "C1-R10: passa; o achado ligado já estava verificado"
    },
-   "atualizado": "2026-12-25T01:29:04.227Z"
+   "atualizado": "2026-12-25T04:34:43.204Z"
   },
   {
    "id": "T-304",
@@ -23278,18 +23537,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Ctrl+Z no campo não traz a linha"
+    },
+    {
+     "quando": "2026-12-25T04:34:43.271Z",
+     "rodada": "C1-R10",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "C1-R10: passa; o achado ligado já estava verificado"
     }
    ],
    "achados": [
     "F-238"
    ],
    "ultimo": {
-    "rodada": "C1-R08",
-    "resultado": "falhou",
+    "rodada": "C1-R10",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "Ctrl+Z no campo não traz a linha"
+    "obs": "C1-R10: passa; o achado ligado já estava verificado"
    },
-   "atualizado": "2026-12-25T01:29:04.304Z"
+   "atualizado": "2026-12-25T04:34:43.271Z"
   },
   {
    "id": "T-305",
@@ -23688,18 +23954,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "histórico 3->6 com Enter Enter"
+    },
+    {
+     "quando": "2026-12-25T04:34:43.337Z",
+     "rodada": "C1-R10",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "C1-R10: passa na v0.29.17; prova a correção"
     }
    ],
    "achados": [
     "F-240"
    ],
    "ultimo": {
-    "rodada": "C1-R08",
-    "resultado": "falhou",
+    "rodada": "C1-R10",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "histórico 3->6 com Enter Enter"
+    "obs": "C1-R10: passa na v0.29.17; prova a correção"
    },
-   "atualizado": "2026-12-25T01:29:05.575Z"
+   "atualizado": "2026-12-25T04:34:43.337Z"
   },
   {
    "id": "T-321",
@@ -24418,18 +24691,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "foco vai para a pagina"
+    },
+    {
+     "quando": "2026-12-25T04:34:43.400Z",
+     "rodada": "C1-R10",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "C1-R10: passa na v0.29.17; prova a correção"
     }
    ],
    "achados": [
     "F-255"
    ],
    "ultimo": {
-    "rodada": "C1-R09",
-    "resultado": "falhou",
+    "rodada": "C1-R10",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "foco vai para a pagina"
+    "obs": "C1-R10: passa na v0.29.17; prova a correção"
    },
-   "atualizado": "2026-12-25T02:47:03.440Z"
+   "atualizado": "2026-12-25T04:34:43.400Z"
   },
   {
    "id": "T-350",
@@ -24444,6 +24724,13 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "o Enter no campo (passo 12-14) so tem mostrar; o rastro mostra, falta conferencia"
+    },
+    {
+     "quando": "2026-12-25T04:34:43.466Z",
+     "rodada": "C1-R10",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "C1-R10: passa na v0.29.17; prova a correção"
     }
    ],
    "achados": [
@@ -24451,12 +24738,12 @@
     "F-257"
    ],
    "ultimo": {
-    "rodada": "C1-R09",
-    "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "o Enter no campo (passo 12-14) so tem mostrar; o rastro mostra, falta conferencia"
+    "rodada": "C1-R10",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "C1-R10: passa na v0.29.17; prova a correção"
    },
-   "atualizado": "2026-12-25T02:47:03.502Z"
+   "atualizado": "2026-12-25T04:34:43.466Z"
   },
   {
    "id": "T-351",
@@ -24519,16 +24806,23 @@
      "resultado": "invalido",
      "juiz": "refazer",
      "obs": "o objetivo diz que ficou criptografado e nenhuma conferencia prova"
+    },
+    {
+     "quando": "2026-12-25T04:34:43.854Z",
+     "rodada": "C1-R10",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "C1-R10: agora confere enc===1 nos dois registros e a tela de entrar depois de recarregar"
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R09",
-    "resultado": "invalido",
-    "juiz": "refazer",
-    "obs": "o objetivo diz que ficou criptografado e nenhuma conferencia prova"
+    "rodada": "C1-R10",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "C1-R10: agora confere enc===1 nos dois registros e a tela de entrar depois de recarregar"
    },
-   "atualizado": "2026-12-25T02:47:03.692Z"
+   "atualizado": "2026-12-25T04:34:43.854Z"
   },
   {
    "id": "T-354",
@@ -24645,18 +24939,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "abre sem foco no codigo"
+    },
+    {
+     "quando": "2026-12-25T04:34:43.533Z",
+     "rodada": "C1-R10",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "C1-R10: passa na v0.29.17; prova a correção"
     }
    ],
    "achados": [
     "F-263"
    ],
    "ultimo": {
-    "rodada": "C1-R09",
-    "resultado": "falhou",
+    "rodada": "C1-R10",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "abre sem foco no codigo"
+    "obs": "C1-R10: passa na v0.29.17; prova a correção"
    },
-   "atualizado": "2026-12-25T02:47:04.036Z"
+   "atualizado": "2026-12-25T04:34:43.533Z"
   },
   {
    "id": "T-359",
@@ -24745,18 +25046,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "numero mantido; cursor nao volta"
+    },
+    {
+     "quando": "2026-12-25T04:34:43.599Z",
+     "rodada": "C1-R10",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "C1-R10: passa na v0.29.17; prova a correção"
     }
    ],
    "achados": [
     "F-263"
    ],
    "ultimo": {
-    "rodada": "C1-R09",
-    "resultado": "falhou",
+    "rodada": "C1-R10",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "numero mantido; cursor nao volta"
+    "obs": "C1-R10: passa na v0.29.17; prova a correção"
    },
-   "atualizado": "2026-12-25T02:47:04.313Z"
+   "atualizado": "2026-12-25T04:34:43.599Z"
   },
   {
    "id": "T-363",
@@ -24795,18 +25103,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Enter nao destrava"
+    },
+    {
+     "quando": "2026-12-25T04:34:43.663Z",
+     "rodada": "C1-R10",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "C1-R10: passa na v0.29.17; prova a correção"
     }
    ],
    "achados": [
     "F-260"
    ],
    "ultimo": {
-    "rodada": "C1-R09",
-    "resultado": "falhou",
+    "rodada": "C1-R10",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "Enter nao destrava"
+    "obs": "C1-R10: passa na v0.29.17; prova a correção"
    },
-   "atualizado": "2026-12-25T02:47:04.442Z"
+   "atualizado": "2026-12-25T04:34:43.663Z"
   },
   {
    "id": "T-365",

@@ -1,6 +1,6 @@
 {
  "nome": "Empilhador: F5 no meio do preenchimento — nomes, ressuprimento e Conferido ficam; nome ainda no campo; F5 logo depois do Tab",
- "objetivo": "No meio do turno a página é recarregada (F5, queda, app fechado sem querer). O que já saiu do campo há 1,5 s (2 nomes, 1 ressuprimento, 2 Conferido) tem que voltar igual, com os contadores; o nome ainda no campo (F-013) e o nome confirmado com Tab logo antes do F5 (F-014) também não deveriam sumir. A tela é aberta pelo endereço (preparo) e o teste começa no 'Pular para a tela'. (Ajustado pelo Claude na C1-R02 à ordem nova do Tab no ressuprimento, F-058.)",
+ "objetivo": "No meio do turno a página é recarregada (F5, queda, app fechado sem querer). O que já saiu do campo há 1,5 s (2 nomes, 1 ressuprimento, 2 Conferido) tem que voltar igual, com os contadores; o nome ainda no campo (F-013) e o nome confirmado com Tab logo antes do F5 (F-014) também não deveriam sumir. A tela é aberta pelo endereço (preparo) e o teste começa no 'Pular para a tela'. (Ajustado pelo Claude na C1-R02 à ordem nova do Tab no ressuprimento, F-058.) Ajuste (25/12): há mais de uma linha de conta na tela (D-021); a conferência procura o mesmo texto em todas, não só na primeira.",
  "tela": "#empilhador",
  "prep": "amostra",
  "bibliotecas": false,
@@ -137,11 +137,7 @@
      "seletor": "#v-empilhador input[data-desc=\"1120924\"]",
      "igual": "CLEVERTON"
     },
-    "texto": {
-     "seletor": "#v-empilhador .dmConta",
-     "contem": "2,57 pallet(s) pela amarração → CLEVERTON 0,57 · KELVIN 2"
-    },
-    "js": "document.querySelector('#v-empilhador input[data-desc=\"1222732\"]').value === 'WELLINGTON' && document.querySelector('#v-empilhador input[data-emp=\"1120924\"]').checked && document.getElementById('nEmp').textContent === '2/13'"
+    "js": "[...document.querySelectorAll('#v-empilhador .dmConta')].some(e => e.textContent.includes('2,57 pallet(s) pela amarração → CLEVERTON 0,57 · KELVIN 2')) && document.querySelector('#v-empilhador input[data-desc=\"1222732\"]').value === 'WELLINGTON' && document.querySelector('#v-empilhador input[data-emp=\"1120924\"]').checked && document.getElementById('nEmp').textContent === '2/13'"
    }
   },
   {

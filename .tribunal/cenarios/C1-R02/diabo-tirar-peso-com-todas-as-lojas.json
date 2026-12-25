@@ -1,6 +1,6 @@
 {
  "nome": "Diabo: Separação com 'Todas' as lojas — tirar o item de peso da 6ª loja leva o cursor e a tela para o topo (F-079) e o caminho de volta custa dezenas de Tab",
- "objetivo": "Pior cenário do conserto do F-079: depois de tirar o item de peso o cursor vai para '+ Item de peso', no alto da tela. Com o filtro em 'Todas' (é como a tela fica depois de um F5, F-080), quem tirou o item da Loja 8, a 6ª de 12, é levado para o topo. Só teclado: Ctrl+K, '+ Item de peso' na Loja 8 (PATINHO 7702, 12 kg, Enter grava), filtro 'Todas' pelas setas, Tab até o 'Tirar' do item e Enter. Mede a rolagem e quantos Tab custa voltar ao 'escolher ▾' da Loja 8. Esperado do Diabo: a pessoa não perde o lugar (o cursor fica na loja de onde tirou).",
+ "objetivo": "Pior cenário do conserto do F-079: depois de tirar o item de peso o cursor vai para '+ Item de peso', no alto da tela. Com o filtro em 'Todas' (é como a tela fica depois de um F5, F-080), quem tirou o item da Loja 8, a 6ª de 12, é levado para o topo. Só teclado: Ctrl+K, '+ Item de peso' na Loja 8 (PATINHO 7702, 12 kg, Enter grava), filtro 'Todas' pelas setas, Tab até o 'Tirar' do item e Enter. Mede a rolagem e quantos Tab custa voltar ao 'escolher ▾' da Loja 8. Esperado do Diabo: a pessoa não perde o lugar (o cursor fica na loja de onde tirou). Ajuste (25/12): o esperado aprovado (F-079, decisões v0.29.9) é o cursor em '+ Item de peso' sem marcar nada na Loja 8; a rolagem fica só registrada.",
  "tela": "#painel",
  "relogio": "2026-12-18T22:30:00",
  "prep": "amostra",
@@ -123,7 +123,7 @@
   {
    "mostrar": "'cursor: ' + document.activeElement.textContent.trim() + ' · rolagem depois: ' + Math.round(scrollY) + ' px (antes ' + Math.round(window._y0) + ')'",
    "conferir": {
-    "js": "Math.abs(scrollY - window._y0) < 900"
+    "js": "document.activeElement.id === 'pesoAdd' && !((S.obs || {})['8'] || {}).frig"
    }
   },
   {

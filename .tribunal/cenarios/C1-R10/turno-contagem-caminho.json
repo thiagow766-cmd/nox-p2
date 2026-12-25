@@ -1,0 +1,41 @@
+{
+ "nome": "Turno: Tabs da Contagem até o 1º caminhão",
+ "objetivo": "Abrir a Contagem pelo Ctrl+K e chegar ao campo do 1º caminhão em até 40 Tabs (mede o esforço).",
+ "prep": "amostra",
+ "relogio": "2026-12-18T22:30:00",
+ "largura": 1536,
+ "altura": 864,
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "contagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#contagem'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-contagem [data-ctc=\"0.0\"]"
+    }
+   },
+   "max": 40,
+   "pausa": 15
+  }
+ ]
+}

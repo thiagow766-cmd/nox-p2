@@ -1,0 +1,36 @@
+{
+ "nome": "Turno: escolher a Coluna do Lançar por colaborador digitando",
+ "objetivo": "Com a Expedição aberta pelo endereço (pedido de exemplo como preparo): digitar o nome da coluna na lista Coluna deve escolher a coluna digitada.",
+ "prep": "amostra",
+ "relogio": "2026-12-18T22:30:00",
+ "largura": 1536,
+ "altura": 864,
+ "soTeclado": true,
+ "tela": "#expedicao",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkK"
+    }
+   },
+   "max": 80,
+   "pausa": 15
+  },
+  {
+   "digitar": "conf. total"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "document.getElementById('qkK').value"
+  },
+  {
+   "conferir": {
+    "js": "document.getElementById('qkK').value==='cTot'"
+   }
+  }
+ ]
+}

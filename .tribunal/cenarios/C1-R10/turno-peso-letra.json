@@ -1,0 +1,50 @@
+{
+ "nome": "Turno: letra no Peso bruto e Enter",
+ "objetivo": "Com o pedido de exemplo (preparo) e a tela aberta pelo endereço: um erro de digitação (letra o) no Peso bruto da 1ª linha deve deixar o cursor no próprio campo para corrigir.",
+ "prep": "amostra",
+ "relogio": "2026-12-18T22:30:00",
+ "largura": 1536,
+ "altura": 864,
+ "soTeclado": true,
+ "tela": "#peso",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-peso [data-col=H]"
+    }
+   },
+   "max": 80,
+   "pausa": 15
+  },
+  {
+   "digitar": "3o2,5"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "Conta inválida"
+    }
+   }
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "document.activeElement.dataset.pk+' '+document.activeElement.dataset.col"
+  },
+  {
+   "foto": "depois"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   }
+  }
+ ]
+}
