@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T13:25:35.609Z",
+ "atualizado": "2026-12-25T13:39:40.726Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.18",
@@ -13774,18 +13774,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:25:39.951Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-001"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:45:34.917Z"
+   "atualizado": "2026-12-25T13:25:39.951Z"
   },
   {
    "id": "T-005",
@@ -13856,18 +13863,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:25:44.478Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-001"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:45:39.381Z"
+   "atualizado": "2026-12-25T13:25:44.478Z"
   },
   {
    "id": "T-006",
@@ -13945,18 +13959,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:25:48.932Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-001"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:45:44.002Z"
+   "atualizado": "2026-12-25T13:25:48.932Z"
   },
   {
    "id": "T-007",
@@ -14027,18 +14048,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:25:53.360Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-001"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:45:48.544Z"
+   "atualizado": "2026-12-25T13:25:53.360Z"
   },
   {
    "id": "T-008",
@@ -14074,18 +14102,25 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:25:59.022Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-012"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:45:54.274Z"
+   "atualizado": "2026-12-25T13:25:59.022Z"
   },
   {
    "id": "T-009",
@@ -14121,16 +14156,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:26:10.066Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:46:05.335Z"
+   "atualizado": "2026-12-25T13:26:10.066Z"
   },
   {
    "id": "T-010",
@@ -14180,6 +14222,13 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "C1-R10: ajuste (25/12) no passo do Tab; sobram F-010 (passos 4 e 13) e F-013/D-007 (37); 3x igual"
+    },
+    {
+     "quando": "2026-12-25T13:26:16.807Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "4 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -14189,12 +14238,12 @@
     "F-011"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "C1-R10: ajuste (25/12) no passo do Tab; sobram F-010 (passos 4 e 13) e F-013/D-007 (37); 3x igual"
+    "juiz": "robô (regressão)",
+    "obs": "4 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T04:34:43.984Z"
+   "atualizado": "2026-12-25T13:26:16.807Z"
   },
   {
    "id": "T-011",
@@ -14230,6 +14279,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "4 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:26:22.175Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "7 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -14237,12 +14293,12 @@
     "F-008"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
-    "obs": "4 conferência(s) falharam"
+    "obs": "7 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:46:19.958Z"
+   "atualizado": "2026-12-25T13:26:22.175Z"
   },
   {
    "id": "T-012",
@@ -14285,6 +14341,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:26:27.689Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -14292,12 +14355,12 @@
     "F-005"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:46:25.574Z"
+   "atualizado": "2026-12-25T13:26:27.689Z"
   },
   {
    "id": "T-013",
@@ -14340,18 +14403,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:26:32.413Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-006"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:46:30.289Z"
+   "atualizado": "2026-12-25T13:26:32.413Z"
   },
   {
    "id": "T-014",
@@ -14394,6 +14464,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:26:42.575Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -14404,12 +14481,12 @@
     "F-004"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:46:40.361Z"
+   "atualizado": "2026-12-25T13:26:42.575Z"
   },
   {
    "id": "T-015",
@@ -14445,6 +14522,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "2 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:27:00.615Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -14455,12 +14539,12 @@
     "F-035"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:46:59.057Z"
+   "atualizado": "2026-12-25T13:27:00.615Z"
   },
   {
    "id": "T-016",
@@ -14496,6 +14580,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "2 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:27:08.814Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -14504,12 +14595,12 @@
     "F-031"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:47:07.565Z"
+   "atualizado": "2026-12-25T13:27:08.814Z"
   },
   {
    "id": "T-017",
@@ -14545,6 +14636,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:27:19.957Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -14552,12 +14650,12 @@
     "F-029"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:47:19.097Z"
+   "atualizado": "2026-12-25T13:27:19.957Z"
   },
   {
    "id": "T-018",
@@ -14593,6 +14691,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:27:30.330Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -14601,12 +14706,12 @@
     "F-023"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
-    "resultado": "falhou",
+    "rodada": null,
+    "resultado": "passou",
     "juiz": "robô (regressão)",
-    "obs": "1 conferência(s) falharam"
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:47:29.780Z"
+   "atualizado": "2026-12-25T13:27:30.330Z"
   },
   {
    "id": "T-019",
@@ -14642,6 +14747,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:27:42.705Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -14649,12 +14761,12 @@
     "F-004"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:47:42.661Z"
+   "atualizado": "2026-12-25T13:27:42.705Z"
   },
   {
    "id": "T-020",
@@ -14690,6 +14802,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:27:49.485Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -14698,12 +14817,12 @@
     "F-003"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:47:49.751Z"
+   "atualizado": "2026-12-25T13:27:49.485Z"
   },
   {
    "id": "T-021",
@@ -14739,6 +14858,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "2 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:27:55.110Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -14746,12 +14872,12 @@
     "F-003"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:47:55.685Z"
+   "atualizado": "2026-12-25T13:27:55.110Z"
   },
   {
    "id": "T-022",
@@ -14787,6 +14913,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:28:01.653Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -14796,12 +14929,12 @@
     "F-020"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:48:02.373Z"
+   "atualizado": "2026-12-25T13:28:01.653Z"
   },
   {
    "id": "T-023",
@@ -14837,6 +14970,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:28:13.431Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -14847,12 +14987,12 @@
     "F-025"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:48:14.260Z"
+   "atualizado": "2026-12-25T13:28:13.431Z"
   },
   {
    "id": "T-024",
@@ -14888,18 +15028,25 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:28:18.904Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-023"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
-    "obs": "1 conferência(s) falharam"
+    "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:48:19.902Z"
+   "atualizado": "2026-12-25T13:28:18.904Z"
   },
   {
    "id": "T-025",
@@ -14935,6 +15082,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "2 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:28:29.063Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -14942,12 +15096,12 @@
     "F-013"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:48:30.460Z"
+   "atualizado": "2026-12-25T13:28:29.063Z"
   },
   {
    "id": "T-026",
@@ -14990,18 +15144,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:28:31.903Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-003"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:48:33.501Z"
+   "atualizado": "2026-12-25T13:28:31.903Z"
   },
   {
    "id": "T-027",
@@ -15044,6 +15205,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:28:37.185Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -15052,12 +15220,12 @@
     "F-020"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:48:38.893Z"
+   "atualizado": "2026-12-25T13:28:37.185Z"
   },
   {
    "id": "T-028",
@@ -15100,18 +15268,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:28:41.291Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-004"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:48:43.123Z"
+   "atualizado": "2026-12-25T13:28:41.291Z"
   },
   {
    "id": "T-029",
@@ -15154,18 +15329,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:28:45.954Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-019"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:48:47.988Z"
+   "atualizado": "2026-12-25T13:28:45.954Z"
   },
   {
    "id": "T-030",
@@ -15208,6 +15390,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:28:51.106Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -15216,12 +15405,12 @@
     "F-028"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:48:53.264Z"
+   "atualizado": "2026-12-25T13:28:51.106Z"
   },
   {
    "id": "T-031",
@@ -15264,6 +15453,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:28:56.963Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -15271,12 +15467,12 @@
     "F-018"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:48:59.312Z"
+   "atualizado": "2026-12-25T13:28:56.963Z"
   },
   {
    "id": "T-032",
@@ -15319,18 +15515,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:29:01.519Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-025"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:49:03.923Z"
+   "atualizado": "2026-12-25T13:29:01.519Z"
   },
   {
    "id": "T-033",
@@ -15380,6 +15583,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:29:06.514Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -15387,12 +15597,12 @@
     "F-081"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:49:09.124Z"
+   "atualizado": "2026-12-25T13:29:06.514Z"
   },
   {
    "id": "T-034",
@@ -15435,6 +15645,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:29:15.414Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -15443,12 +15660,12 @@
     "F-042"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:49:18.197Z"
+   "atualizado": "2026-12-25T13:29:15.414Z"
   },
   {
    "id": "T-035",
@@ -15498,6 +15715,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:29:24.183Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -15505,12 +15729,12 @@
     "F-042"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:49:27.127Z"
+   "atualizado": "2026-12-25T13:29:24.183Z"
   },
   {
    "id": "T-036",
@@ -15553,18 +15777,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:29:27.597Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-015"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:49:30.768Z"
+   "atualizado": "2026-12-25T13:29:27.597Z"
   },
   {
    "id": "T-037",
@@ -15607,18 +15838,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:29:33.014Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-028"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:49:36.345Z"
+   "atualizado": "2026-12-25T13:29:33.014Z"
   },
   {
    "id": "T-038",
@@ -15675,18 +15913,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:29:44.304Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-032"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:49:47.745Z"
+   "atualizado": "2026-12-25T13:29:44.304Z"
   },
   {
    "id": "T-039",
@@ -15743,18 +15988,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:29:57.488Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-032"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:50:01.130Z"
+   "atualizado": "2026-12-25T13:29:57.488Z"
   },
   {
    "id": "T-040",
@@ -15797,18 +16049,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:30:02.097Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-016"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:50:05.802Z"
+   "atualizado": "2026-12-25T13:30:02.097Z"
   },
   {
    "id": "T-041",
@@ -15837,18 +16096,25 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "2 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:30:09.138Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-036"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
-    "resultado": "falhou",
+    "rodada": null,
+    "resultado": "passou",
     "juiz": "robô (regressão)",
-    "obs": "2 conferência(s) falharam"
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:50:12.957Z"
+   "atualizado": "2026-12-25T13:30:09.138Z"
   },
   {
    "id": "T-042",
@@ -15877,18 +16143,25 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "5 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:30:17.168Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "5 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-037"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "5 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:50:21.134Z"
+   "atualizado": "2026-12-25T13:30:17.168Z"
   },
   {
    "id": "T-043",
@@ -15938,18 +16211,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:30:23.783Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-038"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:50:27.764Z"
+   "atualizado": "2026-12-25T13:30:23.783Z"
   },
   {
    "id": "T-044",
@@ -15978,6 +16258,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "2 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:30:29.032Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -15985,12 +16272,12 @@
     "F-040"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:50:33.029Z"
+   "atualizado": "2026-12-25T13:30:29.032Z"
   },
   {
    "id": "T-045",
@@ -16019,18 +16306,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:30:36.616Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-041"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:50:40.860Z"
+   "atualizado": "2026-12-25T13:30:36.616Z"
   },
   {
    "id": "T-046",
@@ -16059,18 +16353,25 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:30:39.725Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-043"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:50:44.067Z"
+   "atualizado": "2026-12-25T13:30:39.725Z"
   },
   {
    "id": "T-047",
@@ -16106,18 +16407,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:30:44.346Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-046"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:50:48.778Z"
+   "atualizado": "2026-12-25T13:30:44.346Z"
   },
   {
    "id": "T-048",
@@ -16146,6 +16454,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "2 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:30:48.719Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -16153,12 +16468,12 @@
     "F-054"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:50:53.264Z"
+   "atualizado": "2026-12-25T13:30:48.719Z"
   },
   {
    "id": "T-049",
@@ -16187,16 +16502,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:31:01.551Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:51:06.333Z"
+   "atualizado": "2026-12-25T13:31:01.551Z"
   },
   {
    "id": "T-050",
@@ -16232,6 +16554,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:31:09.316Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -16239,12 +16568,12 @@
     "F-057"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:51:14.363Z"
+   "atualizado": "2026-12-25T13:31:09.316Z"
   },
   {
    "id": "T-051",
@@ -16280,6 +16609,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:31:17.160Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -16287,12 +16623,12 @@
     "F-060"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:51:22.387Z"
+   "atualizado": "2026-12-25T13:31:17.160Z"
   },
   {
    "id": "T-052",
@@ -16321,16 +16657,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:31:21.565Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:51:26.948Z"
+   "atualizado": "2026-12-25T13:31:21.565Z"
   },
   {
    "id": "T-053",
@@ -16373,6 +16716,13 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "C1-R10: ajuste (25/12) no passo do Tab; sobra F-059/D-007 (passo 34); 3x igual"
+    },
+    {
+     "quando": "2026-12-25T13:31:28.836Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "10 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -16380,12 +16730,12 @@
     "F-059"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "C1-R10: ajuste (25/12) no passo do Tab; sobra F-059/D-007 (passo 34); 3x igual"
+    "juiz": "robô (regressão)",
+    "obs": "10 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T04:34:44.052Z"
+   "atualizado": "2026-12-25T13:31:28.836Z"
   },
   {
    "id": "T-054",
@@ -16428,6 +16778,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "C1-R10: ajuste (25/12) na conferência da conta; sobra F-013/F-014 (D-007); 3x igual"
+    },
+    {
+     "quando": "2026-12-25T13:31:36.796Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -16435,12 +16792,12 @@
     "F-014"
    ],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "C1-R10: ajuste (25/12) na conferência da conta; sobra F-013/F-014 (D-007); 3x igual"
+    "juiz": "robô (regressão)",
+    "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-25T04:34:44.125Z"
+   "atualizado": "2026-12-25T13:31:36.796Z"
   },
   {
    "id": "T-055",
@@ -16476,16 +16833,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:31:45.431Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:51:50.937Z"
+   "atualizado": "2026-12-25T13:31:45.431Z"
   },
   {
    "id": "T-056",
@@ -16521,16 +16885,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:31:52.272Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:51:58.019Z"
+   "atualizado": "2026-12-25T13:31:52.272Z"
   },
   {
    "id": "T-057",
@@ -16566,6 +16937,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:31:56.646Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "5 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -16573,12 +16951,12 @@
     "F-041"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
-    "resultado": "passou",
+    "rodada": null,
+    "resultado": "falhou",
     "juiz": "robô (regressão)",
-    "obs": ""
+    "obs": "5 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:52:02.252Z"
+   "atualizado": "2026-12-25T13:31:56.646Z"
   },
   {
    "id": "T-058",
@@ -16614,6 +16992,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "2 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:32:03.733Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -16622,12 +17007,12 @@
     "F-065"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:52:09.551Z"
+   "atualizado": "2026-12-25T13:32:03.733Z"
   },
   {
    "id": "T-059",
@@ -16663,16 +17048,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:32:10.032Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:52:16.177Z"
+   "atualizado": "2026-12-25T13:32:10.032Z"
   },
   {
    "id": "T-060",
@@ -16708,6 +17100,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:32:19.318Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -16715,12 +17114,12 @@
     "F-069"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:52:25.727Z"
+   "atualizado": "2026-12-25T13:32:19.318Z"
   },
   {
    "id": "T-061",
@@ -16756,6 +17155,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:32:24.226Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -16763,12 +17169,12 @@
     "F-066"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:52:30.853Z"
+   "atualizado": "2026-12-25T13:32:24.226Z"
   },
   {
    "id": "T-062",
@@ -16804,18 +17210,25 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:32:31.688Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-013"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:52:38.635Z"
+   "atualizado": "2026-12-25T13:32:31.688Z"
   },
   {
    "id": "T-063",
@@ -16851,6 +17264,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:32:50.024Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -16859,12 +17279,12 @@
     "F-055"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:52:57.440Z"
+   "atualizado": "2026-12-25T13:32:50.024Z"
   },
   {
    "id": "T-064",
@@ -16900,18 +17320,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:32:54.685Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-075"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:53:02.349Z"
+   "atualizado": "2026-12-25T13:32:54.685Z"
   },
   {
    "id": "T-065",
@@ -16947,6 +17374,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:33:38.573Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -16954,12 +17388,12 @@
     "F-076"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:53:47.713Z"
+   "atualizado": "2026-12-25T13:33:38.573Z"
   },
   {
    "id": "T-066",
@@ -16995,18 +17429,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:33:45.851Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-077"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:53:54.995Z"
+   "atualizado": "2026-12-25T13:33:45.851Z"
   },
   {
    "id": "T-067",
@@ -17042,18 +17483,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:33:56.847Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-073"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:54:06.338Z"
+   "atualizado": "2026-12-25T13:33:56.847Z"
   },
   {
    "id": "T-068",
@@ -17089,18 +17537,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:34:05.694Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-055"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:54:15.609Z"
+   "atualizado": "2026-12-25T13:34:05.694Z"
   },
   {
    "id": "T-069",
@@ -17136,6 +17591,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:34:21.261Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -17146,12 +17608,12 @@
     "F-073"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:54:31.722Z"
+   "atualizado": "2026-12-25T13:34:21.261Z"
   },
   {
    "id": "T-070",
@@ -17187,6 +17649,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:34:32.494Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
@@ -17197,12 +17666,12 @@
     "F-076"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:54:43.571Z"
+   "atualizado": "2026-12-25T13:34:32.494Z"
   },
   {
    "id": "T-071",
@@ -17238,6 +17707,13 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "2 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:34:52.398Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "2 conferência(s) falharam"
     }
    ],
    "achados": [
@@ -17246,12 +17722,12 @@
     "F-080"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "2 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:55:04.031Z"
+   "atualizado": "2026-12-25T13:34:52.398Z"
   },
   {
    "id": "T-072",
@@ -17280,15 +17756,22 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:34:56.012Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:55:07.805Z"
+   "atualizado": "2026-12-25T13:34:56.012Z"
   },
   {
    "id": "T-073",
@@ -17317,15 +17800,22 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:34:59.486Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:55:11.359Z"
+   "atualizado": "2026-12-25T13:34:59.486Z"
   },
   {
    "id": "T-074",
@@ -17354,15 +17844,22 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:35:03.702Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:55:15.625Z"
+   "atualizado": "2026-12-25T13:35:03.702Z"
   },
   {
    "id": "T-075",
@@ -17391,15 +17888,22 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:35:09.962Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:55:22.022Z"
+   "atualizado": "2026-12-25T13:35:09.962Z"
   },
   {
    "id": "T-076",
@@ -17428,15 +17932,22 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:35:14.258Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:55:26.430Z"
+   "atualizado": "2026-12-25T13:35:14.258Z"
   },
   {
    "id": "T-077",
@@ -17465,15 +17976,22 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:35:18.708Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:55:30.826Z"
+   "atualizado": "2026-12-25T13:35:18.708Z"
   },
   {
    "id": "T-078",
@@ -17502,15 +18020,22 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:35:22.880Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:55:34.945Z"
+   "atualizado": "2026-12-25T13:35:22.880Z"
   },
   {
    "id": "T-079",
@@ -17539,15 +18064,22 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:35:26.910Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:55:38.997Z"
+   "atualizado": "2026-12-25T13:35:26.910Z"
   },
   {
    "id": "T-080",
@@ -17576,15 +18108,22 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:35:33.355Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:55:45.435Z"
+   "atualizado": "2026-12-25T13:35:33.355Z"
   },
   {
    "id": "T-081",
@@ -17613,15 +18152,22 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:35:42.874Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:55:54.965Z"
+   "atualizado": "2026-12-25T13:35:42.874Z"
   },
   {
    "id": "T-082",
@@ -17650,15 +18196,22 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:35:47.413Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:55:59.514Z"
+   "atualizado": "2026-12-25T13:35:47.413Z"
   },
   {
    "id": "T-083",
@@ -17687,15 +18240,22 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:35:52.032Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:56:04.292Z"
+   "atualizado": "2026-12-25T13:35:52.032Z"
   },
   {
    "id": "T-084",
@@ -17731,15 +18291,22 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:35:55.626Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:56:08.006Z",
+   "atualizado": "2026-12-25T13:35:55.626Z",
    "achados": [
     "F-086"
    ]
@@ -17771,15 +18338,22 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:35:59.229Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:56:11.723Z"
+   "atualizado": "2026-12-25T13:35:59.229Z"
   },
   {
    "id": "T-086",
@@ -17808,15 +18382,22 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:36:14.440Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:56:27.179Z"
+   "atualizado": "2026-12-25T13:36:14.440Z"
   },
   {
    "id": "T-087",
@@ -17845,15 +18426,22 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:36:20.440Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:56:33.508Z"
+   "atualizado": "2026-12-25T13:36:20.440Z"
   },
   {
    "id": "T-088",
@@ -17882,15 +18470,22 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:36:38.965Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:56:52.149Z"
+   "atualizado": "2026-12-25T13:36:38.965Z"
   },
   {
    "id": "T-089",
@@ -17919,15 +18514,22 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:36:43.839Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:56:56.917Z"
+   "atualizado": "2026-12-25T13:36:43.839Z"
   },
   {
    "id": "T-090",
@@ -17956,15 +18558,22 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:36:46.572Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:56:59.703Z"
+   "atualizado": "2026-12-25T13:36:46.572Z"
   },
   {
    "id": "T-091",
@@ -18000,15 +18609,22 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:36:54.952Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:57:08.159Z",
+   "atualizado": "2026-12-25T13:36:54.952Z",
    "achados": [
     "F-093"
    ]
@@ -18040,15 +18656,22 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:36:58.635Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:57:11.759Z"
+   "atualizado": "2026-12-25T13:36:58.635Z"
   },
   {
    "id": "T-093",
@@ -18084,15 +18707,22 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "C1-R10: ajuste (25/12) ao esperado aprovado (F-079); 3x igual"
+    },
+    {
+     "quando": "2026-12-25T13:37:23.124Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
-    "rodada": "C1-R10",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "C1-R10: ajuste (25/12) ao esperado aprovado (F-079); 3x igual"
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T04:34:43.918Z"
+   "atualizado": "2026-12-25T13:37:23.124Z"
   },
   {
    "id": "T-094",
@@ -18128,15 +18758,22 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:37:27.207Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:57:40.447Z",
+   "atualizado": "2026-12-25T13:37:27.207Z",
    "achados": [
     "F-109"
    ]
@@ -18161,16 +18798,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:37:31.523Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:57:44.963Z"
+   "atualizado": "2026-12-25T13:37:31.523Z"
   },
   {
    "id": "T-096",
@@ -18192,16 +18836,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:37:36.540Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:57:50.085Z"
+   "atualizado": "2026-12-25T13:37:36.540Z"
   },
   {
    "id": "T-097",
@@ -18261,16 +18912,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:37:42.906Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:58:12.243Z"
+   "atualizado": "2026-12-25T13:37:42.906Z"
   },
   {
    "id": "T-099",
@@ -18299,18 +18957,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:37:50.419Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-083"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:58:19.944Z"
+   "atualizado": "2026-12-25T13:37:50.419Z"
   },
   {
    "id": "T-100",
@@ -18332,16 +18997,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:37:58.682Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:58:28.386Z"
+   "atualizado": "2026-12-25T13:37:58.682Z"
   },
   {
    "id": "T-101",
@@ -18363,16 +19035,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:38:04.275Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:58:34.103Z"
+   "atualizado": "2026-12-25T13:38:04.275Z"
   },
   {
    "id": "T-102",
@@ -18394,16 +19073,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:38:11.118Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:58:40.956Z"
+   "atualizado": "2026-12-25T13:38:11.118Z"
   },
   {
    "id": "T-103",
@@ -18425,16 +19111,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:38:16.569Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R03",
-    "resultado": "passou",
+    "rodada": null,
+    "resultado": "falhou",
     "juiz": "robô (regressão)",
-    "obs": ""
+    "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:58:46.504Z"
+   "atualizado": "2026-12-25T13:38:16.569Z"
   },
   {
    "id": "T-104",
@@ -18456,16 +19149,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:38:23.365Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:58:53.420Z"
+   "atualizado": "2026-12-25T13:38:23.365Z"
   },
   {
    "id": "T-105",
@@ -18487,16 +19187,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:38:35.054Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:59:05.504Z"
+   "atualizado": "2026-12-25T13:38:35.054Z"
   },
   {
    "id": "T-106",
@@ -18518,18 +19225,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:38:55.633Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-083"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T20:59:26.559Z"
+   "atualizado": "2026-12-25T13:38:55.633Z"
   },
   {
    "id": "T-107",
@@ -18558,16 +19272,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Juiz rodou de novo na v0.29.18: passou (aviso e estado conferidos)."
+    },
+    {
+     "quando": "2026-12-25T13:39:00.203Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-RT1",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Juiz rodou de novo na v0.29.18: passou (aviso e estado conferidos)."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T06:05:57.864Z"
+   "atualizado": "2026-12-25T13:39:00.203Z"
   },
   {
    "id": "T-108",
@@ -18596,16 +19317,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Juiz rodou de novo na v0.29.18: passou (aviso e estado conferidos)."
+    },
+    {
+     "quando": "2026-12-25T13:39:05.011Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-RT1",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Juiz rodou de novo na v0.29.18: passou (aviso e estado conferidos)."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T06:05:57.928Z"
+   "atualizado": "2026-12-25T13:39:05.011Z"
   },
   {
    "id": "T-109",
@@ -18634,16 +19362,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Juiz rodou de novo na v0.29.18: passou (aviso e estado conferidos)."
+    },
+    {
+     "quando": "2026-12-25T13:39:09.808Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C1-RT1",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Juiz rodou de novo na v0.29.18: passou (aviso e estado conferidos)."
+    "juiz": "robô (regressão)",
+    "obs": ""
    },
-   "atualizado": "2026-12-25T06:05:49.750Z"
+   "atualizado": "2026-12-25T13:39:09.808Z"
   },
   {
    "id": "T-110",
@@ -18665,18 +19400,25 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:39:13.926Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-106"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:59:44.790Z"
+   "atualizado": "2026-12-25T13:39:13.926Z"
   },
   {
    "id": "T-111",
@@ -18698,18 +19440,25 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:39:18.193Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-101"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
-    "resultado": "falhou",
+    "rodada": null,
+    "resultado": "passou",
     "juiz": "robô (regressão)",
-    "obs": "1 conferência(s) falharam"
+    "obs": ""
    },
-   "atualizado": "2026-12-24T20:59:49.002Z"
+   "atualizado": "2026-12-25T13:39:18.193Z"
   },
   {
    "id": "T-112",
@@ -18731,18 +19480,25 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:39:23.365Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-107"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:59:53.876Z"
+   "atualizado": "2026-12-25T13:39:23.365Z"
   },
   {
    "id": "T-113",
@@ -18764,18 +19520,25 @@
      "resultado": "falhou",
      "juiz": "robô (regressão)",
      "obs": "1 conferência(s) falharam"
+    },
+    {
+     "quando": "2026-12-25T13:39:28.966Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "robô (regressão)",
+     "obs": "1 conferência(s) falharam"
     }
    ],
    "achados": [
     "F-002"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "falhou",
     "juiz": "robô (regressão)",
     "obs": "1 conferência(s) falharam"
    },
-   "atualizado": "2026-12-24T20:59:59.352Z"
+   "atualizado": "2026-12-25T13:39:28.966Z"
   },
   {
    "id": "T-114",
@@ -18797,18 +19560,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:39:34.316Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-105"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:00:04.575Z"
+   "atualizado": "2026-12-25T13:39:34.316Z"
   },
   {
    "id": "T-115",
@@ -18830,18 +19600,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": ""
+    },
+    {
+     "quando": "2026-12-25T13:39:40.725Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "robô (regressão)",
+     "obs": ""
     }
    ],
    "achados": [
     "F-102"
    ],
    "ultimo": {
-    "rodada": "C1-R03",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "robô (regressão)",
     "obs": ""
    },
-   "atualizado": "2026-12-24T21:00:11.033Z"
+   "atualizado": "2026-12-25T13:39:40.725Z"
   },
   {
    "id": "T-116",
