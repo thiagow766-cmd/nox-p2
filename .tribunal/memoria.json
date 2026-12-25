@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T15:06:00.257Z",
+ "atualizado": "2026-12-25T15:10:46.093Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.18",
@@ -1873,11 +1873,11 @@
    "tela": "geral",
    "titulo": "Ctrl+Z não tem volta e não diz o que desfez: um Ctrl+Z a mais apagou o pedido importado inteiro (157 linhas) e o Ctrl+Y não traz de volta",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T09:53:30.782Z",
-   "atualizado": "2026-12-18T15:00:32.285Z",
+   "atualizado": "2026-12-25T15:10:45.912Z",
    "historico": [
     {
      "quando": "2026-12-18T09:53:30.782Z",
@@ -1924,6 +1924,14 @@
       ]
      },
      "nota": "Reclassificado: média para alta (motivo na nota anterior: um Ctrl+Z a mais tira o pedido inteiro, sem refazer e sem volta pelo teclado, F-015). Tipo melhoria mantido: o app faz o que a v0.29.0 decidiu; o que falta é acrescentar refazer, aviso do que foi desfeito e confirmação antes de desfazer uma importação."
+    },
+    {
+     "quando": "2026-12-25T15:10:45.912Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido na v0.29.24 conforme decisão do dono de 25/12"
     }
    ],
    "ref": [
@@ -9854,11 +9862,11 @@
    "tela": "cpedidos",
    "titulo": "Controle de pedidos: Atendimento e Ranking contam o que ainda falta pesar como não enviado (CONTRA FILE 5,9% atendido, lojas 0% em kg, com 0 rupturas)",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R06",
    "criado": "2026-12-24T22:55:32.432Z",
-   "atualizado": "2026-12-24T23:04:08.598Z",
+   "atualizado": "2026-12-25T15:10:45.973Z",
    "historico": [
     {
      "quando": "2026-12-24T22:55:32.432Z",
@@ -9873,6 +9881,14 @@
      "por": "juiz",
      "rodada": "C1-R06",
      "nota": "reproduzido: cpedidos-atendimento-parcial.json; cpedidos.js:61 e :77 somam o pedido de linhas sem enviado. Confirmado para Falta pesar e Sem Un/cx; tirar do % a linha \"Não separado (decisão)\" é escolha do dono"
+    },
+    {
+     "quando": "2026-12-25T15:10:45.973Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido na v0.29.24 conforme decisão do dono de 25/12"
     }
    ],
    "detalhe": "Enviar o dia com só 1 loja pesada (ou ao gerar a memória parcial). Em Atendimento e Ranking o pedido das linhas 'Falta pesar' entra no denominador com enviado 0 (cpedidos.js:61 e 77). O quadro 'linhas atendidas' do alto exclui essas linhas, e os dois números se contradizem. Também: linha 'Não separado (decisão)' entra no % atendido do produto (IOG 94,7% com 0 rupturas).",
@@ -11395,11 +11411,11 @@
    "tela": "cadastros",
    "titulo": "Cadastros: Adicionar tara de um código e fornecedor que já existem troca a linha sem perguntar e apaga tara, peças e embalagem que ficarem vazias ou com letra",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R08",
    "criado": "2026-12-25T01:16:43.225Z",
-   "atualizado": "2026-12-25T01:29:02.940Z",
+   "atualizado": "2026-12-25T15:10:46.034Z",
    "historico": [
     {
      "quando": "2026-12-25T01:16:43.225Z",
@@ -11414,6 +11430,14 @@
      "por": "juiz",
      "rodada": "C1-R08",
      "nota": "reproduzido: cadastros-repetido passo 19. core.js:122-134 (bancar troca l[k]; so preserva lay/alt/kgcx), cadastros.js:76-77 (Salvar sem checar)"
+    },
+    {
+     "quando": "2026-12-25T15:10:46.034Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido na v0.29.24 conforme decisão do dono de 25/12"
     }
    ],
    "detalhe": "Janela Adicionar tara: 107, Rabo, sulbeef, tara \"8o\", peças e embalagem em branco, Salvar. A linha 107 SulBeef (0,8 / 15 / 16) fica toda vazia, com a data de hoje.",
@@ -11510,11 +11534,11 @@
    "tela": "cadastros",
    "titulo": "Cadastros: importar a planilha substitui o banco de tara inteiro na hora, sem perguntar — uma aba só com cabeçalho deixa o banco com 0 produtos",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R08",
    "criado": "2026-12-25T01:16:43.448Z",
-   "atualizado": "2026-12-25T01:29:03.112Z",
+   "atualizado": "2026-12-25T15:10:46.093Z",
    "historico": [
     {
      "quando": "2026-12-25T01:16:43.448Z",
@@ -11529,6 +11553,14 @@
      "por": "juiz",
      "rodada": "C1-R08",
      "nota": "reproduzido: cadastros-importar-vazia 50->0 e 0 apos F5; importar-planilha 50->2, Ctrl+Z volta 50. cadastros.js:105-117 sem janela nem copiaAntes; outras abas so pelo codigo"
+    },
+    {
+     "quando": "2026-12-25T15:10:46.093Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido na v0.29.24 conforme decisão do dono de 25/12"
     }
    ],
    "detalhe": "Backup e importação, Enter em Escolher a planilha, escolher .xlsx. Com 2 linhas: 50 produtos viram 2; só cabeçalho: viram 0 e continua 0 depois do F5. Ctrl+Z desfaz só na mesma sessão. Pelo código (cadastros.js:105-116) Paletização, Memória e Médias também são trocadas e não há copiaAntes; essas três não testei.",

@@ -2,14 +2,14 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 25/12/2026, 12:06 · app v0.29.18 · ciclo 1 · 285 achado(s), 22 decisão(ões), 378 teste(s) salvos
+Atualizada em 25/12/2026, 12:10 · app v0.29.18 · ciclo 1 · 285 achado(s), 22 decisão(ões), 378 teste(s) salvos
 
 ## Onde paramos
 
 - **Última fechada:** C1-REL1 · Relatório final do ciclo 1 gerado, revisado pelo Juiz (no rascunho) e pelo Diabo, com as correções aplicadas. Versão pública em .tribunal/relatorios/C1-relatorio.md.
 - **Rodadas do Tribunal no ciclo:** 10 de 10 · próximas etapas: Red Team e relatório final
 
-## Corrigidos aguardando re-teste (33)
+## Corrigidos aguardando re-teste (37)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -30,9 +30,12 @@ Atualizada em 25/12/2026, 12:06 · app v0.29.18 · ciclo 1 · 285 achado(s), 22 
 | F-215 | crítica | Rendimento carne | não funciona como deveria | Rendimento carne: Ctrl+Z depois de apagar um corte volta o cálculo inteiro para o padrão e o peso digitado some | corrigido | C1-R07 |
 | F-216 | crítica | Inventário | não funciona como deveria | Inventário: peso com ponto de milhar e sem vírgula (1.068) vira 1,068 kg, líquido fica negativo e não há aviso | corrigido | C1-R07 |
 | F-219 | crítica | Rendimento carne | não funciona como deveria | Rendimento carne: peso 1.284 (ponto de milhar) vira 1,284 kg sem aviso e segue para venda, PDF e Expedição | corrigido | C1-R07 |
+| F-232 | crítica | Banco de tara e paletização | não funciona como deveria | Cadastros: Adicionar tara de um código e fornecedor que já existem troca a linha sem perguntar e apaga tara, peças e embalagem que ficarem vazias ou com letra | corrigido | C1-R08 |
 | F-233 | crítica | Banco de tara e paletização | não funciona como deveria | Cadastros: letra ou ponto de milhar num número do Banco de tara ou da Paletização apaga o valor gravado sem aviso | corrigido | C1-R08 |
+| F-235 | crítica | Banco de tara e paletização | não funciona como deveria | Cadastros: importar a planilha substitui o banco de tara inteiro na hora, sem perguntar — uma aba só com cabeçalho deixa o banco com 0 produtos | corrigido | C1-R08 |
 | F-254 | crítica | Histórico de dias | não funciona como deveria | Backup: Ctrl+Z depois de restaurar uma cópia volta o turno mas não o Histórico de dias — o dia fechado some do resumo e deixa de ser protegido | corrigido | C1-R09 |
 | F-007 | alta | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 6,5 caixas por camada e 77 camadas são gravados sem aviso, a linha some da lista na hora e o número errado passa a valer na Triagem | corrigido | C1-R01 |
+| F-023 | alta | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | Ctrl+Z não tem volta e não diz o que desfez: um Ctrl+Z a mais apagou o pedido importado inteiro (157 linhas) e o Ctrl+Y não traz de volta | corrigido | C1-R01 |
 | F-037 | alta | Triagem | não funciona como deveria | Triagem: mudar só as Camadas (ou só as Cx por camada) de um produto que já tem amarração não vale — o campo volta ao número antigo e os pallets seguem com a amarração velha | corrigido | C1-R01 |
 | F-096 | alta | Memória de cálculo | não funciona como deveria | Memória de cálculo: lote com peso líquido negativo (bruto digitado errado) vai para o PDF e para o resumo da nota sem nenhum aviso | corrigido | C1-R03 |
 | F-097 | alta | Memória de cálculo | não funciona como deveria | Memória de cálculo: lote sem tara de caixa sai com Peso da Caixa 0,000 e só o palete descontado, sem aviso | corrigido | C1-R03 |
@@ -41,20 +44,17 @@ Atualizada em 25/12/2026, 12:06 · app v0.29.18 · ciclo 1 · 285 achado(s), 22 
 | F-141 | alta | Inventário | não funciona como deveria | Inventário: pallet pesado sem Cód. interno some do total, do PDF e da planilha sem aviso | corrigido | C1-R04 |
 | F-170 | alta | Expedição | não funciona como deveria | Equipe e lojas: tirar um nome da equipe apaga os itens e conferências dele dos meses já lançados (ranking, Por colaborador, comunicado) | corrigido | C1-R05 |
 | F-193 | alta | Controle de pedidos | não funciona como deveria | Controle de pedidos: número escrito como texto na planilha (1.068,5) entra como 0 kg no histórico, sem aviso | corrigido | C1-R06 |
+| F-195 | alta | Controle de pedidos | não funciona como deveria | Controle de pedidos: Atendimento e Ranking contam o que ainda falta pesar como não enviado (CONTRA FILE 5,9% atendido, lojas 0% em kg, com 0 rupturas) | corrigido | C1-R06 |
 | F-206 | alta | Contagem de paletes | não funciona como deveria | Contagem: letra digitada por engano em Paletes apaga o número que estava lá, sem aviso | corrigido | C1-R07 |
 | F-220 | alta | Rendimento carne | não funciona como deveria | Rendimento carne: letra no Preço de venda apaga o preço sem aviso e a margem final muda de 13,3% para -10,4% | corrigido | C1-R07 |
 | F-234 | alta | Banco de tara e paletização | não funciona como deveria | Cadastros: número negativo ou absurdo (tara -0,8 ou 800 kg, amarração -6,5) é gravado sem aviso | corrigido | C1-R08 |
 | F-236 | alta | Banco de tara e paletização | não funciona como deveria | Cadastros: a busca come o espaço enquanto se digita ("contra file" vira "contrafile") e a tabela fica vazia | corrigido | C1-R08 |
 | F-268 | média | Controle de pedidos | não funciona como deveria | Item fora da pré enviado à loja não entra no Controle de pedidos: o histórico mostra menos do que saiu | corrigido | C1-R10 |
 
-## Abertos (107)
+## Abertos (103)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
-| F-232 | crítica | Banco de tara e paletização | não funciona como deveria | Cadastros: Adicionar tara de um código e fornecedor que já existem troca a linha sem perguntar e apaga tara, peças e embalagem que ficarem vazias ou com letra | aberto | C1-R08 |
-| F-235 | crítica | Banco de tara e paletização | não funciona como deveria | Cadastros: importar a planilha substitui o banco de tara inteiro na hora, sem perguntar — uma aba só com cabeçalho deixa o banco com 0 produtos | aberto | C1-R08 |
-| F-023 | alta | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | Ctrl+Z não tem volta e não diz o que desfez: um Ctrl+Z a mais apagou o pedido importado inteiro (157 linhas) e o Ctrl+Y não traz de volta | aberto | C1-R01 |
-| F-195 | alta | Controle de pedidos | não funciona como deveria | Controle de pedidos: Atendimento e Ranking contam o que ainda falta pesar como não enviado (CONTRA FILE 5,9% atendido, lojas 0% em kg, com 0 rupturas) | aberto | C1-R06 |
 | F-243 | alta | Sistema de pontuação | não funciona como deveria | Sistema de pontuação: a mudança de regra não entra no Ctrl+Z; um Ctrl+Z depois de pesar um lote volta a regra junto e apaga o registro da mudança, sem avisar | aberto | C1-R08 |
 | F-008 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: número com letra ('1o', '12 cx') é descartado sem aviso — e, se o campo já tinha número, o número gravado no Banco de tara é apagado | aberto | C1-R01 |
 | F-009 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: a coluna 'Cx por pallet' nunca mostra número — a linha sai da lista no instante em que Cx/camada e Camadas ficam preenchidas, e quem digitou não vê o resultado | aberto | C1-R01 |
