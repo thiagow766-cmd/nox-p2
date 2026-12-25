@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T20:58:30.652Z",
+ "atualizado": "2026-12-25T21:10:07.209Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.30",
@@ -2123,11 +2123,11 @@
    "tela": "geral",
    "titulo": "Testar na R09 (com login): Ctrl+Z no Painel do dia e em outras telas 'só de ver' não faz nada, sem aviso, para quem não é administrador",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T09:54:26.562Z",
-   "atualizado": "2026-12-25T02:47:02.701Z",
+   "atualizado": "2026-12-25T21:10:07.209Z",
    "historico": [
     {
      "quando": "2026-12-18T09:54:26.562Z",
@@ -2154,6 +2154,14 @@
      "status": "aberto",
      "por": "juiz",
      "nota": "Juiz R09: testado com login (seguranca-ctrlz-painel passo 9): Ctrl+Z no Painel como encarregado nao desfaz e nao avisa (core.js, ouvinte de Ctrl+Z: retorno sem aviso quando acNivel < 2). Peso mantido."
+    },
+    {
+     "quando": "2026-12-25T21:10:07.209Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R11",
+     "nota": "v0.29.37: avisa"
     }
    ],
    "detalhe": "Lido no código, não testado (o robô roda sem login): core.js, no keydown do Ctrl+Z, sai sem fazer nada quando acNivel(telaAtual) < 2. Para quem não é administrador, telas com nível máximo 1 em AC_FUN (acesso.js:12-34: Painel do dia, Pallets 3D, Folhas e PDFs, Painel da expedição, Relatórios, Histórico de dias, Colaboradores) dão sempre < 2. Quem classificou na Triagem e foi ao Painel não consegue desfazer de lá, e não aparece aviso. No cenário geral-desfazer.json (sem login) o Ctrl+Z no Painel funcionou (passo 14).",

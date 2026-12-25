@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 25/12/2026, 17:58 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 decisão(ões), 436 teste(s) salvos
+Atualizada em 25/12/2026, 18:10 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 decisão(ões), 436 teste(s) salvos
 
 ## Onde paramos
 
@@ -10,7 +10,7 @@ Atualizada em 25/12/2026, 17:58 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 
 - **Última fechada:** C1-REL1 · Relatório final do ciclo 1 gerado, revisado pelo Juiz (no rascunho) e pelo Diabo, com as correções aplicadas. Versão pública em .tribunal/relatorios/C1-relatorio.md.
 - **Rodadas do Tribunal no ciclo:** 10 de 10 · próximas etapas: Red Team e relatório final
 
-## Corrigidos aguardando re-teste (145)
+## Corrigidos aguardando re-teste (146)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -58,6 +58,7 @@ Atualizada em 25/12/2026, 17:58 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 
 | F-009 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: a coluna 'Cx por pallet' nunca mostra número — a linha sai da lista no instante em que Cx/camada e Camadas ficam preenchidas, e quem digitou não vê o resultado | corrigido | C1-R01 |
 | F-010 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 'do pedido de hoje' não reconhece produto de hoje que está no Banco de tara com outro código — com o pedido de exemplo o bloco diz 2, mas são 7 linhas (Contra Filé da Frigotil e Picanha da Bordon ficam fora) | corrigido | C1-R01 |
 | F-024 | média | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Copiar cód. só funciona com o mouse: o botão liga e desliga pelo teclado, mas não há como copiar o código de uma linha só com teclado | corrigido | C1-R01 |
+| F-026 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Testar na R09 (com login): Ctrl+Z no Painel do dia e em outras telas 'só de ver' não faz nada, sem aviso, para quem não é administrador | corrigido | C1-R01 |
 | F-030 | média | Triagem | não funciona como deveria | Busca da Triagem come o espaço: 'picanha fatiada' vira 'picanhafatiada' no campo e não acha nada | corrigido | C1-R01 |
 | F-031 | média | Triagem | não funciona como deveria | Busca da Triagem não acha com acento: 'linguiça' não mostra LINGUICA CHURRASCO SADIA KG (no Ctrl+K acha) | corrigido | C1-R01 |
 | F-033 | média | Triagem | não funciona como deveria | 'Não separar' em lote não registra quem decidiu nem a hora (feito cartão por cartão, registra) | corrigido | C1-R01 |
@@ -160,11 +161,10 @@ Atualizada em 25/12/2026, 17:58 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 
 | F-299 | baixa | Segurança e login | não funciona como deveria | Tela travada pelo Alt+L diz 'Ficou 15 minutos sem uso', mesmo tendo sido travada na hora | corrigido | C1-R11 |
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
 
-## Abertos (15)
+## Abertos (14)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
-| F-026 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Testar na R09 (com login): Ctrl+Z no Painel do dia e em outras telas 'só de ver' não faz nada, sem aviso, para quem não é administrador | aberto | C1-R01 |
 | F-044 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Testar junto com os consertos do F-003 e do F-004: o cursor nunca pode pousar sozinho no Turno da Triagem (um número digitado ali troca o dia do turno, como no F-032); a busca de produto tem que pousar dentro do cartão do produto | aberto | C1-R01 |
 | F-050 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Teste fixo para todas as telas: nada que o app esconde (atributo hidden) pode aparecer; o mesmo erro já apareceu no menu (v0.22.0) e em dois botões (F-016) | aberto | C1-R01 |
 | F-051 | média | Triagem | ideia de teste | Testar 'Dividir por loja' só com teclado e conferir que a soma das caixas das lojas fecha com as Caixas que desceram (Fixar cx, Mandar só o pedido, − / + repetido): nenhum teste cobre a divisão que decide quanto cada loja recebe | aberto | C1-R01 |

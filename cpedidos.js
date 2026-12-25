@@ -58,7 +58,7 @@ function cpAnalises(todas) {
   const ult = lin.reduce((a, x) => x.dn > a.dn ? x : a, lin[0]).t, dUlt = txtData(ult), lim = new Date(dUlt.getTime() - (CP_DIAS - 1) * 86400000), limN = ymd(lim), jan = lin.filter(x => x.dn >= limN);
   const periodo = 'Período: ' + dataTxt(lim) + ' a ' + ult + ' (últimas ' + (CP_DIAS / 7) + ' semanas).';
   const falta = x => x.sit === 'Parcial' || x.sit === 'Não enviado', kg = x => x.un === 'kg';
-  const sabe = x => x.sit !== 'Falta pesar' && x.sit !== 'Sem Un/cx';   // F-195: o que ainda não se sabe fica fora do %
+  const sabe = x => x.sit !== 'Falta pesar' && x.sit !== 'Sem Un/cx' && x.sit !== 'Não separado (decisão)';   // F-195: o que não se sabe, ou foi decidido não separar, fica fora do %
   const nomeP = {}; lin.forEach(x => { nomeP[x.cod] = x.prod; });
   const numLoja = (a, b) => Number(a) - Number(b) || (a < b ? -1 : a > b ? 1 : 0), pct = (a, b) => b > 0 ? Math.round(a / b * 1000) / 1000 : '';
   const R = {};

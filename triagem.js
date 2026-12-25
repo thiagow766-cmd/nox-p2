@@ -130,7 +130,7 @@ TELAS.triagem = function () {
   if (nm) $('lote').innerHTML = '<div class="dvh"><b>' + nm + ' marcado(s)</b><span class="hint">Tipo:</span><button class="chip" data-lt="tipo" data-v="unidade">Unitário</button><button class="chip" data-lt="tipo" data-v="peso">Peso</button><button class="chip" data-lt="tipo" data-v="nao_separar">Não separar</button>' +
     '<span class="hint">Peso — loja</span><select class="in" id="ltLoja"><option value="*">todas</option>' + [...lojas].sort((a, b) => a - b).map(l => '<option>' + esc(l) + '</option>').join('') + '</select><span class="hint">passo ' + passo + ' kg</span>' +
     '<button class="chip" data-lt="aj" data-v="-">− passo</button><button class="chip" data-lt="aj" data-v="+">+ passo</button><button class="chip" data-lt="aj" data-v="ex">Mandar o pedido</button><button class="chip" data-lt="aj" data-v="0">Limpar ajustes</button><button class="chip" data-lt="nada">Desmarcar</button></div>';
-  const F = filtraTri(L);
+  const F = filtraTri(L0);   // L não tem os “Nunca separar”: a aba deles saía sempre vazia
   $('list').innerHTML = S.recs.length ? (F.length ? F.map(cardTri).join('') : '<div class="empty">Nada nesta aba.</div>') : semDados('Nenhum pedido importado. Use <b>Importar PDFs do Bluesoft</b> .');
   $('sub').textContent = S.recs.length ? 'Turno de ' + turnoBR() + ' · entrega ' + br(entrega()) + ' · ' + L.length + ' produtos para ' + lojas.size + ' lojas' : 'Importe os PDFs do Bluesoft.';
   $('dlForn').innerHTML = fornecedores().map(f => '<option value="' + esc(f) + '">').join('');

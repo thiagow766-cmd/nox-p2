@@ -138,9 +138,12 @@ function colPessoaHtml(nome, per, vePts) {
     D.map(x => { const q = x.o.pt || {}; return '<tr><td>' + esc(dataLonga(x.d)) + '</td><td class="n">' + nf(x.o.itens || 0, 0) + '</td><td class="n">' + nf(x.o.totConf || 0, 0) + '</td><td class="n">' + f1(q.sepPal || 0) + '</td><td class="n">' + f1(q.puxPal || 0) + '</td><td class="n">' + f1(q.confPal || 0) + '</td>' + (vePts ? '<td class="n">' + (q.desc ? '−' + f1(q.desc) : '—') + '</td><td class="n"><b>' + f1(q.pontos || 0) + '</b></td>' : '') + '</tr>'; }).join('') +
     '</tbody></table></div>' + (vePts && p.det && p.det.length ? '<div class="bd hint">Descontos: ' + p.det.map(x => br(x.d).slice(0, 5) + ' ' + esc(x.t) + ' (−' + f1(x.v) + ')').join(' · ') + '</div>' : '') + '</div>';
 }
+let colSemLanc = '';   // o aviso vem depois de salvar, senão o “Arquivo salvo” cobre
 function colPdf() {
   const O = opcoesPainel(colKind), per = O.find(o => o.id === colId); if (!per) return null;
-  if (colPessoa !== '*' && !colDados(per.datas).some(o => o.nome === colPessoa)) { aviso(colPessoa + ' não tem lançamento neste período: o PDF saiu com todos.'); colPessoa = '*'; }   // F-247
+  if (!colDados(per.datas).length) { aviso('Ninguém tem lançamento neste período: não há o que salvar.', 'bad'); return null; }
+  colSemLanc = '';
+  if (colPessoa !== '*' && !colDados(per.datas).some(o => o.nome === colPessoa)) { colSemLanc = colPessoa; colPessoa = '*'; }   // F-247
   const vePts = typeof segVePontos !== 'function' || segVePontos(), L = colDados(per.datas).filter(o => colPessoa === '*' || o.nome === colPessoa);
   const bl = [{ titulo: 'Resumo por colaborador', cols: ['Colaborador', 'Dias', 'Itens', 'Conferências', 'Pallets sep.', 'Pallets desc.', 'Pallets conf.', 'Div./1.000 itens'].concat(vePts ? ['Constância', 'Descontos', 'Pontos', 'Acerto'] : []), w: [0, 36, 46, 62, 52, 52, 52, 56].concat(vePts ? [52, 54, 46, 46] : []), num: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], fonte: 8.5,
     rows: L.map(o => { const p = o.pt || {}; return R([o.nome, String(o.dias || ''), nf(o.itens || 0, 0), nf(o.totConf || 0, 0), f1(p.sepPal || 0), f1(p.puxPal || 0), f1(p.confPal || 0), colPrec(o) === null ? '' : nf(colPrec(o), 1)].concat(vePts ? [p.constancia === null || p.constancia === undefined ? '' : nf(p.constancia, 0) + '%', p.desc ? '−' + f1(p.desc) : '', f1(p.pontos || 0), p.indice === null || p.indice === undefined ? '' : nf(p.indice, 1) + '%'] : [])); }) }];
@@ -152,6 +155,6 @@ function colPdf() {
 $('v-colaboradores').addEventListener('click', async e => {
   const k = e.target.closest('[data-colk]'); if (k) { colKind = k.dataset.colk; colId = null; desenhar(); return; }
   const p = e.target.closest('[data-colp]'); if (p) { colPessoa = p.dataset.colp === colPessoa ? '*' : p.dataset.colp; desenhar(); return; }
-  if (e.target.closest('#colPdf')) { const doc = colPdf(); if (doc) await baixarArquivo('COLABORADORES_' + (colPessoa !== '*' ? colPessoa.replace(/\W+/g, '_') + '_' : '') + String(colId).replace(/\W+/g, '_') + '.pdf', doc.output('arraybuffer')); }
+  if (e.target.closest('#colPdf')) { const doc = colPdf(); if (doc) await baixarArquivo('COLABORADORES_' + (colPessoa !== '*' ? colPessoa.replace(/\W+/g, '_') + '_' : '') + String(colId).replace(/\W+/g, '_') + '.pdf', doc.output('arraybuffer')); if (doc && colSemLanc) aviso(colSemLanc + ' não tem lançamento neste período: o PDF saiu com todos.'); }
 });
 $('v-colaboradores').addEventListener('change', e => { if (e.target.id === 'colSel') { colId = e.target.value; desenhar(); } });

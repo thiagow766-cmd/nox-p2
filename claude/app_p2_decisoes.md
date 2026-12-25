@@ -415,3 +415,4 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
 - v0.29.34 (25/12, dono): aviso quando a pesagem muda depois de gerada a memória; item fora da pré entra no Empilhador (tela e folhas), sem 'Quem desceu'; a tela do Empilhador mostra só o dividido, como a folha. Modo TV mantido.
 - v0.29.35 (25/12, dono): Modo TV só com duas telas — resumo do turno e ranking de separação do mês.
 - v0.29.36 (25/12): Rendimento cabe em 1280 sem cortar nome de corte nem de quem separou.
+- v0.29.37 (25/12): aba Nunca separar volta a listar; Atendimento deixa fora o não separado por decisão; PDF de colaboradores sem lançamento avisa; Ctrl+Z de quem só consulta avisa.
