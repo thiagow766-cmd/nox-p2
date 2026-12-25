@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T05:08:36.795Z",
+ "atualizado": "2026-12-25T05:36:29.745Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.17",
@@ -574,8 +574,21 @@
     "geral"
    ],
    "inicio": "2026-12-25T03:48:47.064Z",
-   "fim": null,
-   "appVersao": "v0.29.17"
+   "fim": "2026-12-25T05:36:29.745Z",
+   "appVersao": "v0.29.17",
+   "resumo": "Turno inteiro só com teclado fecha e as contas batem. Consertos da R09 e R10 verificados. 10 rodadas concluídas.",
+   "proximos": "Red Team na cópia local e relatório final",
+   "achados": [
+    "F-267",
+    "F-268",
+    "F-269",
+    "F-270",
+    "F-271",
+    "F-272",
+    "F-273",
+    "F-274"
+   ],
+   "arquivo": "rodadas/C1-R10.md"
   }
  ],
  "achados": [

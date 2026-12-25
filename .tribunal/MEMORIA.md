@@ -2,13 +2,12 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 25/12/2026, 02:08 · app v0.29.17 · ciclo 1 · 278 achado(s), 22 decisão(ões), 378 teste(s) salvos
+Atualizada em 25/12/2026, 02:36 · app v0.29.17 · ciclo 1 · 278 achado(s), 22 decisão(ões), 378 teste(s) salvos
 
 ## Onde paramos
 
-- **Rodada aberta:** C1-R10 · Turno inteiro de ponta a ponta só com teclado + re-teste do que foi corrigido ou contestado (começou 25/12/2026, 00:48)
-- **Última fechada:** C1-R09 · Segurança, Histórico, Backup e Novo dia. Teclado corrigido na v0.29.17, regressão sem piora. Aberto para o dono: Ctrl+Z depois de restaurar apaga histórico.
-- **Rodadas do Tribunal no ciclo:** 9 de 10 · próxima: R10 (Turno inteiro de ponta a ponta só com teclado + re-teste do que foi corrigido ou contestado)
+- **Última fechada:** C1-R10 · Turno inteiro só com teclado fecha e as contas batem. Consertos da R09 e R10 verificados. 10 rodadas concluídas.
+- **Rodadas do Tribunal no ciclo:** 10 de 10 · próximas etapas: Red Team e relatório final
 
 ## Abertos (139)
 
@@ -769,7 +768,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | C1-R07 | tribunal | Contagem de paletes + Inventário + Rendimento carne | - | F-201, F-202, F-203, F-204, F-205, F-206, F-207, F-208, F-209, F-210, F-211, F-212, F-213, F-214, F-215, F-216, F-217, F-218, F-219, F-220, F-221, F-222, F-223, F-224, F-225, F-226, F-227, F-228, F-229, F-230, F-231 | 24/12/2026, 22:11 | [C1-R07](rodadas/C1-R07.md) |
 | C1-R08 | tribunal | Cadastros + Médias + Sistema de pontuação + Colaboradores + Relatórios | - | F-232, F-233, F-234, F-235, F-236, F-237, F-238, F-239, F-240, F-241, F-242, F-243, F-244, F-245, F-246, F-247, F-248, F-249, F-250, F-251, F-252, F-253 | 24/12/2026, 23:15 | [C1-R08](rodadas/C1-R08.md) |
 | C1-R09 | tribunal | Segurança e login + Histórico de dias + Backup + Novo dia | - | F-254, F-255, F-256, F-257, F-258, F-259, F-260, F-261, F-262, F-263, F-264, F-265, S-003, S-004, F-266 | 25/12/2026, 00:48 | [C1-R09](rodadas/C1-R09.md) |
-| C1-R10 | tribunal | Turno inteiro de ponta a ponta só com teclado + re-teste do que foi corrigido ou contestado | - |  | aberta | - |
+| C1-R10 | tribunal | Turno inteiro de ponta a ponta só com teclado + re-teste do que foi corrigido ou contestado | - | F-267, F-268, F-269, F-270, F-271, F-272, F-273, F-274 | 25/12/2026, 02:36 | [C1-R10](rodadas/C1-R10.md) |
 
 ## Plano do ciclo 1
 
@@ -782,5 +781,5 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 - ✅ R07: Contagem de paletes + Inventário + Rendimento carne
 - ✅ R08: Cadastros + Médias + Sistema de pontuação + Colaboradores + Relatórios
 - ✅ R09: Segurança e login + Histórico de dias + Backup + Novo dia
-- ⏳ R10: Turno inteiro de ponta a ponta só com teclado + re-teste do que foi corrigido ou contestado
+- ✅ R10: Turno inteiro de ponta a ponta só com teclado + re-teste do que foi corrigido ou contestado
 - ⬜ Red Team (segurança) · ⬜ Relatório final revisado
