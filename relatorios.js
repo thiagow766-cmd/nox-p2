@@ -285,7 +285,7 @@ const RC = { navy: [15, 27, 51], azul: [31, 78, 140], ambar: [217, 149, 42], cin
 function relatorioPdf(k, per, ant) {
   if (!window.jspdf) { aviso(semLib('o gerador de PDF'), 'bad'); return null; }
   const D = dadosRel(k, per), B = ant ? dadosRel(k, ant) : null, F = folhaRel(k, per, ant), T = D.T;
-  const doc = new jspdf.jsPDF({ unit: 'pt', format: 'a4' }), PW = doc.internal.pageSize.getWidth(), PH = doc.internal.pageSize.getHeight(), ML = 36, MR = 36, W = PW - ML - MR;
+  const doc = novoPdf('p'), PW = doc.internal.pageSize.getWidth(), PH = doc.internal.pageSize.getHeight(), ML = 36, MR = 36, W = PW - ML - MR;
   const cor = (c, tipo) => tipo === 'f' ? doc.setFillColor(c[0], c[1], c[2]) : tipo === 'd' ? doc.setDrawColor(c[0], c[1], c[2]) : doc.setTextColor(c[0], c[1], c[2]);
   // cabeçalho (1ª página): faixa azul-escura com o nome e o período
   cor(RC.navy, 'f'); doc.rect(0, 0, PW, 86, 'F'); cor(RC.ambar, 'f'); doc.rect(0, 86, PW, 3, 'F');

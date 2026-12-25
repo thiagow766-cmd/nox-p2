@@ -177,7 +177,7 @@ document.addEventListener('keydown', e => {
   if (outraLoja && document.activeElement === alvo) { const tw = alvo.closest('.tw'), h2 = tw && tw.previousElementSibling; if (h2) { mostrarTitulo(h2); aviso(h2.firstChild.textContent.trim()); } }
 });
 function contadores() {
-  const T = itens(), cl = T.filter(i => !i.tipo).length, emp = T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), ok = emp.filter(i => S.emp[i.cod]).length;
+  const T = itens(), cl = T.filter(i => !i.tipo).length, emp = T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), ok = emp.filter(empOk).length;
   $('nTri').textContent = cl ? cl : ''; $('nEmp').textContent = emp.length ? ok + '/' + emp.length : '';
   const LP = linhasPeso(), pt = LP.reduce((t, g) => t + g.linhas.length, 0), po = LP.reduce((t, g) => t + g.linhas.filter(x => !vaz(x.H)).length, 0);
   $('nPeso').textContent = pt ? po + '/' + pt : '';

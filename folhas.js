@@ -90,12 +90,12 @@ const FOLHAS = {
   emp: { nome: 'Empilhador (separação e conferência)', ori: 'l', nota: 'Caixas divididas entre as lojas e montagem dos pallets, com caixa de conferido.', fazer() {
     const T = itens().map(soDividido), bl = []; let tC = 0;
     [['Unitário', T.filter(i => i.tipo === 'unidade')], ['Peso', T.filter(i => i.tipo === 'peso')]].forEach(g => { if (!g[1].length) return; let sP = 0, sC = 0;
-      const rows = g[1].map(i => { sP += i.total; sC += i.calc.cx || 0; return R([i.cod, i.prod, nf(i.total) + ' ' + unid(i), i.calc.cx == null ? '—' : nf(i.calc.cx), i.calc.cx == null ? (i.tipo === 'peso' ? 'falta caixas que desceram ou kg/cx' : 'falta Un/cx') : palTxt(i.calc, i.lay, i.alt) || 'falta amarração', S.emp[i.cod] ? 'OK' : '']); });
+      const rows = g[1].map(i => { sP += i.total; sC += i.calc.cx || 0; return R([i.cod, i.prod, nf(i.total) + ' ' + unid(i), i.calc.cx == null ? '—' : nf(i.calc.cx), i.calc.cx == null ? (i.tipo === 'peso' ? 'falta caixas que desceram ou kg/cx' : 'falta Un/cx') : palTxt(i.calc, i.lay, i.alt) || 'falta amarração', empOk(i) ? 'OK' : '']); });
       tC += sC; rows.push(R(['Subtotal ' + g[0], '', somaPedido(g[1]), nf(sC), '', ''], 'tot'));
       bl.push({ titulo: g[0], cols: ['Cód.', 'Produto', 'Pedido', 'Caixas a descer', 'Pallets (amarração)', 'Conferido'], w: [50, 0, 70, 70, 190, 60], num: [2, 3], rows }); });
     const F = empFora();
     if (F.length) { const sc = F.reduce((a, o) => a + (o.calc.cx || 0), 0); tC += sc;
-      bl.push({ titulo: 'Fora da pré', cols: ['Cód.', 'Produto', 'Pedido', 'Caixas a descer', 'Pallets (amarração)', 'Conferido'], w: [50, 0, 70, 70, 190, 60], num: [3], rows: F.map(o => R([o.cod, o.prod, foraPedido(o), o.calc.cx == null ? '—' : nf(o.calc.cx), foraPallets(o), S.emp[o.chave] ? 'OK' : ''])).concat([R(['Subtotal Fora da pré', '', '', nf(sc), '', ''], 'tot')]) }); }
+      bl.push({ titulo: 'Fora da pré', cols: ['Cód.', 'Produto', 'Pedido', 'Caixas a descer', 'Pallets (amarração)', 'Conferido'], w: [50, 0, 70, 70, 190, 60], num: [3], rows: F.map(o => R([o.cod, o.prod, foraPedido(o), o.calc.cx == null ? '—' : nf(o.calc.cx), foraPallets(o), empOk(o) ? 'OK' : ''])).concat([R(['Subtotal Fora da pré', '', '', nf(sc), '', ''], 'tot')]) }); }
     if (bl.length) bl[bl.length - 1].depois = ['TOTAL GERAL: ' + nf(tC) + ' caixas · Conferente: ______________________'];
     return { titulo: 'Relatório de separação e conferência', sub: 'Unitário e Peso · quantidade a descer em caixas e montagem dos pallets', blocos: bl }; } },
   ep: { nome: 'Empilhador — pallets a descer', ori: 'l', nota: 'Só código, produto e quantidade de pallets (maior primeiro).', fazer() {
@@ -183,6 +183,9 @@ function empFora() {
     const u = n_(a.uncx) || n_(p.uncx); o.lojas.push(a.loja); o.un += n_(a.un); o.cx += n_(a.cx) || (u > 0 ? Math.ceil(n_(a.un) / u) : 0); });
   return Object.values(out).map(o => { const P = pos(o.lay) && pos(o.alt) ? o.lay * o.alt : null, c = { cx: o.cx || null, P: P && o.cx ? P : null, n: 0, rest: 0 }; if (c.P) { c.n = Math.floor(o.cx / P); c.rest = o.cx % P; } return Object.assign(o, { calc: c }); });
 }
+/* "Conferido" vale para a quantidade que foi conferida: se o pedido mudar, desmarca sozinho (bateria às cegas, 25/12). Marca antiga (1) continua valendo. */
+const empSig = x => 'q' + (x.chave ? n_(x.un) + '/' + n_(x.cx) : n_(x.total));
+const empOk = x => { const v = S.emp[x.chave || x.cod]; return !!v && (v === 1 || v === empSig(x)); };
 const foraPedido = o => (o.un ? nf(o.un) + ' un' : nf(o.cx) + ' cx') + ' · loja ' + ordL(Object.fromEntries(o.lojas.map(l => [l, 1]))).join(', ');
 const foraPallets = o => o.calc.cx == null ? 'falta a quantidade de caixas' : palTxt(o.calc, o.lay, o.alt) || 'falta amarração';
 function desenharFolhaPdf(doc, F, primeira, semMarca) {

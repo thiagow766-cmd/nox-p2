@@ -609,7 +609,7 @@ function painel() {
     tot.cx += cx; tot.cheios += ch; resumo.push([g[0], l.length, cx, ch, temKg ? kg : '', env, g[1] === 'peso' && pesadas.length < pTot ? pesadas.length + ' de ' + pTot + ' pesadas' : '']);
   });
   const cls = T.length - grp.vazio.length, pOk = pesadas.length;
-  const empL = T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), cOk = empL.filter(i => S.emp[i.cod]).length;
+  const empL = T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), cOk = empL.filter(empOk).length;
   const passos = [
     { t: '1. Importou pedidos', ok: S.recs.length > 0, det: S.recs.length ? nPre + ' pré-transferências de ' + nL + ' lojas · ' + T.length + ' produtos' : 'nada importado', ir: 'triagem' },
     { t: '2. Classificou', ok: T.length > 0 && cls >= T.length, and: cls > 0 && cls < T.length, det: T.length ? cls + ' de ' + T.length + ' produtos (Peso ' + grp.peso.length + ' · Unitário ' + grp.unidade.length + ' · peso fixo ' + grp.fixo.length + ' · Não separar ' + grp.nao_separar.length + ')' : '—', ir: 'triagem' },
