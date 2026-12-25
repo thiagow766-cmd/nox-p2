@@ -2,53 +2,59 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 25/12/2026, 12:02 · app v0.29.18 · ciclo 1 · 285 achado(s), 22 decisão(ões), 378 teste(s) salvos
+Atualizada em 25/12/2026, 12:06 · app v0.29.18 · ciclo 1 · 285 achado(s), 22 decisão(ões), 378 teste(s) salvos
 
 ## Onde paramos
 
 - **Última fechada:** C1-REL1 · Relatório final do ciclo 1 gerado, revisado pelo Juiz (no rascunho) e pelo Diabo, com as correções aplicadas. Versão pública em .tribunal/relatorios/C1-relatorio.md.
 - **Rodadas do Tribunal no ciclo:** 10 de 10 · próximas etapas: Red Team e relatório final
 
-## Abertos (140)
+## Corrigidos aguardando re-teste (33)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
-| F-036 | crítica | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: preencher a amarração de outro fornecedor troca a tara do produto de hoje e muda o líquido de lote já pesado, sem aviso | aberto | C1-R01 |
-| F-092 | crítica | Pedidos de atacado | não funciona como deveria | Testar em dois dias: produto de atacado com Cód. interno igual ao de um produto do Bluesoft, com a amarração preenchida na Triagem, grava Un/cx 1 na Memória e na Paletização — no dia seguinte o mesmo código vindo na pré pode sair com 1 unidade por caixa | aberto | C1-R02 |
-| F-101 | crítica | Pesagem | não funciona como deveria | Pesagem: Peso bruto digitado com ponto de milhar e sem vírgula (1.068) é gravado como 1,068 kg, com Situação ok e sem aviso | aberto | C1-R03 |
-| F-160 | crítica | Expedição | não funciona como deveria | Expedição: Ctrl+Z não desfaz o que foi lançado na tela e, no lugar, desfaz o trabalho anterior (apagou o peso da Pesagem) | aberto | C1-R05 |
-| F-161 | crítica | Expedição | não funciona como deveria | Expedição: letra digitada no KG apaga o peso da loja sem aviso | aberto | C1-R05 |
-| F-167 | crítica | Expedição | não funciona como deveria | Expedição: mudar a quantidade de uma pessoa no painel da célula desfaz os grupos das outras e muda o total de itens sem aviso | aberto | C1-R05 |
-| F-168 | crítica | Expedição | não funciona como deveria | Expedição: 'Puxar do dia do app' com outro dia na tela soma o peso de hoje no dia que está aberto (ontem ficou com 8.389 kg em vez de 100) | aberto | C1-R05 |
-| F-169 | crítica | Expedição | não funciona como deveria | Expedição: 'Importar memória' num dia já ligado à Pesagem soma o mesmo peso de novo (opção 'Somar' vem marcada) | aberto | C1-R05 |
-| F-183 | crítica | Divergências | não funciona como deveria | Divergências: Ctrl+Z depois de lançar divergências apaga todas elas e ainda o trabalho anterior (peso da Pesagem) | aberto | C1-R06 |
-| F-184 | crítica | Divergências | não funciona como deveria | Divergências: letra no número (29O,5) é gravada como 0 sem aviso e vira falta do peso inteiro | aberto | C1-R06 |
-| F-192 | crítica | Controle de pedidos | não funciona como deveria | Controle de pedidos: trazer a planilha apaga, sem avisar, as linhas já guardadas do mesmo turno (146 linhas viraram 1) | aberto | C1-R06 |
-| F-201 | crítica | Contagem de paletes | não funciona como deveria | Contagem: Ctrl+Z para desfazer um número apaga a contagem inteira do dia | aberto | C1-R07 |
-| F-205 | crítica | Contagem de paletes | não funciona como deveria | Contagem: depois do Novo dia, com o app aberto, a tela continua no turno anterior e a contagem de hoje é gravada no dia de ontem | aberto | C1-R07 |
-| F-214 | crítica | Inventário | não funciona como deveria | Inventário: Ctrl+Z apaga o inventário inteiro (não só a última mudança) e ainda pode levar o peso da Pesagem | aberto | C1-R07 |
-| F-215 | crítica | Rendimento carne | não funciona como deveria | Rendimento carne: Ctrl+Z depois de apagar um corte volta o cálculo inteiro para o padrão e o peso digitado some | aberto | C1-R07 |
-| F-216 | crítica | Inventário | não funciona como deveria | Inventário: peso com ponto de milhar e sem vírgula (1.068) vira 1,068 kg, líquido fica negativo e não há aviso | aberto | C1-R07 |
-| F-219 | crítica | Rendimento carne | não funciona como deveria | Rendimento carne: peso 1.284 (ponto de milhar) vira 1,284 kg sem aviso e segue para venda, PDF e Expedição | aberto | C1-R07 |
+| F-036 | crítica | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: preencher a amarração de outro fornecedor troca a tara do produto de hoje e muda o líquido de lote já pesado, sem aviso | corrigido | C1-R01 |
+| F-092 | crítica | Pedidos de atacado | não funciona como deveria | Testar em dois dias: produto de atacado com Cód. interno igual ao de um produto do Bluesoft, com a amarração preenchida na Triagem, grava Un/cx 1 na Memória e na Paletização — no dia seguinte o mesmo código vindo na pré pode sair com 1 unidade por caixa | corrigido | C1-R02 |
+| F-101 | crítica | Pesagem | não funciona como deveria | Pesagem: Peso bruto digitado com ponto de milhar e sem vírgula (1.068) é gravado como 1,068 kg, com Situação ok e sem aviso | corrigido | C1-R03 |
+| F-160 | crítica | Expedição | não funciona como deveria | Expedição: Ctrl+Z não desfaz o que foi lançado na tela e, no lugar, desfaz o trabalho anterior (apagou o peso da Pesagem) | corrigido | C1-R05 |
+| F-161 | crítica | Expedição | não funciona como deveria | Expedição: letra digitada no KG apaga o peso da loja sem aviso | corrigido | C1-R05 |
+| F-167 | crítica | Expedição | não funciona como deveria | Expedição: mudar a quantidade de uma pessoa no painel da célula desfaz os grupos das outras e muda o total de itens sem aviso | corrigido | C1-R05 |
+| F-168 | crítica | Expedição | não funciona como deveria | Expedição: 'Puxar do dia do app' com outro dia na tela soma o peso de hoje no dia que está aberto (ontem ficou com 8.389 kg em vez de 100) | corrigido | C1-R05 |
+| F-169 | crítica | Expedição | não funciona como deveria | Expedição: 'Importar memória' num dia já ligado à Pesagem soma o mesmo peso de novo (opção 'Somar' vem marcada) | corrigido | C1-R05 |
+| F-183 | crítica | Divergências | não funciona como deveria | Divergências: Ctrl+Z depois de lançar divergências apaga todas elas e ainda o trabalho anterior (peso da Pesagem) | corrigido | C1-R06 |
+| F-184 | crítica | Divergências | não funciona como deveria | Divergências: letra no número (29O,5) é gravada como 0 sem aviso e vira falta do peso inteiro | corrigido | C1-R06 |
+| F-192 | crítica | Controle de pedidos | não funciona como deveria | Controle de pedidos: trazer a planilha apaga, sem avisar, as linhas já guardadas do mesmo turno (146 linhas viraram 1) | corrigido | C1-R06 |
+| F-201 | crítica | Contagem de paletes | não funciona como deveria | Contagem: Ctrl+Z para desfazer um número apaga a contagem inteira do dia | corrigido | C1-R07 |
+| F-205 | crítica | Contagem de paletes | não funciona como deveria | Contagem: depois do Novo dia, com o app aberto, a tela continua no turno anterior e a contagem de hoje é gravada no dia de ontem | corrigido | C1-R07 |
+| F-214 | crítica | Inventário | não funciona como deveria | Inventário: Ctrl+Z apaga o inventário inteiro (não só a última mudança) e ainda pode levar o peso da Pesagem | corrigido | C1-R07 |
+| F-215 | crítica | Rendimento carne | não funciona como deveria | Rendimento carne: Ctrl+Z depois de apagar um corte volta o cálculo inteiro para o padrão e o peso digitado some | corrigido | C1-R07 |
+| F-216 | crítica | Inventário | não funciona como deveria | Inventário: peso com ponto de milhar e sem vírgula (1.068) vira 1,068 kg, líquido fica negativo e não há aviso | corrigido | C1-R07 |
+| F-219 | crítica | Rendimento carne | não funciona como deveria | Rendimento carne: peso 1.284 (ponto de milhar) vira 1,284 kg sem aviso e segue para venda, PDF e Expedição | corrigido | C1-R07 |
+| F-233 | crítica | Banco de tara e paletização | não funciona como deveria | Cadastros: letra ou ponto de milhar num número do Banco de tara ou da Paletização apaga o valor gravado sem aviso | corrigido | C1-R08 |
+| F-254 | crítica | Histórico de dias | não funciona como deveria | Backup: Ctrl+Z depois de restaurar uma cópia volta o turno mas não o Histórico de dias — o dia fechado some do resumo e deixa de ser protegido | corrigido | C1-R09 |
+| F-007 | alta | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 6,5 caixas por camada e 77 camadas são gravados sem aviso, a linha some da lista na hora e o número errado passa a valer na Triagem | corrigido | C1-R01 |
+| F-037 | alta | Triagem | não funciona como deveria | Triagem: mudar só as Camadas (ou só as Cx por camada) de um produto que já tem amarração não vale — o campo volta ao número antigo e os pallets seguem com a amarração velha | corrigido | C1-R01 |
+| F-096 | alta | Memória de cálculo | não funciona como deveria | Memória de cálculo: lote com peso líquido negativo (bruto digitado errado) vai para o PDF e para o resumo da nota sem nenhum aviso | corrigido | C1-R03 |
+| F-097 | alta | Memória de cálculo | não funciona como deveria | Memória de cálculo: lote sem tara de caixa sai com Peso da Caixa 0,000 e só o palete descontado, sem aviso | corrigido | C1-R03 |
+| F-121 | alta | Pesagem | não funciona como deveria | Pesagem: mudar as caixas pelo '+ fornecedor' não desfaz o 'aceito' da linha | corrigido | C1-R03 |
+| F-140 | alta | Inventário | não funciona como deveria | Inventário: pallet ainda sem peso bruto entra nas caixas do Kg líquido/cx e a média sai pela metade no Resumo, no indicador, no PDF e na planilha | corrigido | C1-R04 |
+| F-141 | alta | Inventário | não funciona como deveria | Inventário: pallet pesado sem Cód. interno some do total, do PDF e da planilha sem aviso | corrigido | C1-R04 |
+| F-170 | alta | Expedição | não funciona como deveria | Equipe e lojas: tirar um nome da equipe apaga os itens e conferências dele dos meses já lançados (ranking, Por colaborador, comunicado) | corrigido | C1-R05 |
+| F-193 | alta | Controle de pedidos | não funciona como deveria | Controle de pedidos: número escrito como texto na planilha (1.068,5) entra como 0 kg no histórico, sem aviso | corrigido | C1-R06 |
+| F-206 | alta | Contagem de paletes | não funciona como deveria | Contagem: letra digitada por engano em Paletes apaga o número que estava lá, sem aviso | corrigido | C1-R07 |
+| F-220 | alta | Rendimento carne | não funciona como deveria | Rendimento carne: letra no Preço de venda apaga o preço sem aviso e a margem final muda de 13,3% para -10,4% | corrigido | C1-R07 |
+| F-234 | alta | Banco de tara e paletização | não funciona como deveria | Cadastros: número negativo ou absurdo (tara -0,8 ou 800 kg, amarração -6,5) é gravado sem aviso | corrigido | C1-R08 |
+| F-236 | alta | Banco de tara e paletização | não funciona como deveria | Cadastros: a busca come o espaço enquanto se digita ("contra file" vira "contrafile") e a tabela fica vazia | corrigido | C1-R08 |
+| F-268 | média | Controle de pedidos | não funciona como deveria | Item fora da pré enviado à loja não entra no Controle de pedidos: o histórico mostra menos do que saiu | corrigido | C1-R10 |
+
+## Abertos (107)
+
+| ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
+|---|---|---|---|---|---|---|
 | F-232 | crítica | Banco de tara e paletização | não funciona como deveria | Cadastros: Adicionar tara de um código e fornecedor que já existem troca a linha sem perguntar e apaga tara, peças e embalagem que ficarem vazias ou com letra | aberto | C1-R08 |
-| F-233 | crítica | Banco de tara e paletização | não funciona como deveria | Cadastros: letra ou ponto de milhar num número do Banco de tara ou da Paletização apaga o valor gravado sem aviso | aberto | C1-R08 |
 | F-235 | crítica | Banco de tara e paletização | não funciona como deveria | Cadastros: importar a planilha substitui o banco de tara inteiro na hora, sem perguntar — uma aba só com cabeçalho deixa o banco com 0 produtos | aberto | C1-R08 |
-| F-254 | crítica | Histórico de dias | não funciona como deveria | Backup: Ctrl+Z depois de restaurar uma cópia volta o turno mas não o Histórico de dias — o dia fechado some do resumo e deixa de ser protegido | aberto | C1-R09 |
-| F-007 | alta | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 6,5 caixas por camada e 77 camadas são gravados sem aviso, a linha some da lista na hora e o número errado passa a valer na Triagem | aberto | C1-R01 |
 | F-023 | alta | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | Ctrl+Z não tem volta e não diz o que desfez: um Ctrl+Z a mais apagou o pedido importado inteiro (157 linhas) e o Ctrl+Y não traz de volta | aberto | C1-R01 |
-| F-037 | alta | Triagem | não funciona como deveria | Triagem: mudar só as Camadas (ou só as Cx por camada) de um produto que já tem amarração não vale — o campo volta ao número antigo e os pallets seguem com a amarração velha | aberto | C1-R01 |
-| F-096 | alta | Memória de cálculo | não funciona como deveria | Memória de cálculo: lote com peso líquido negativo (bruto digitado errado) vai para o PDF e para o resumo da nota sem nenhum aviso | aberto | C1-R03 |
-| F-097 | alta | Memória de cálculo | não funciona como deveria | Memória de cálculo: lote sem tara de caixa sai com Peso da Caixa 0,000 e só o palete descontado, sem aviso | aberto | C1-R03 |
-| F-121 | alta | Pesagem | não funciona como deveria | Pesagem: mudar as caixas pelo '+ fornecedor' não desfaz o 'aceito' da linha | aberto | C1-R03 |
-| F-140 | alta | Inventário | não funciona como deveria | Inventário: pallet ainda sem peso bruto entra nas caixas do Kg líquido/cx e a média sai pela metade no Resumo, no indicador, no PDF e na planilha | aberto | C1-R04 |
-| F-141 | alta | Inventário | não funciona como deveria | Inventário: pallet pesado sem Cód. interno some do total, do PDF e da planilha sem aviso | aberto | C1-R04 |
-| F-170 | alta | Expedição | não funciona como deveria | Equipe e lojas: tirar um nome da equipe apaga os itens e conferências dele dos meses já lançados (ranking, Por colaborador, comunicado) | aberto | C1-R05 |
-| F-193 | alta | Controle de pedidos | não funciona como deveria | Controle de pedidos: número escrito como texto na planilha (1.068,5) entra como 0 kg no histórico, sem aviso | aberto | C1-R06 |
 | F-195 | alta | Controle de pedidos | não funciona como deveria | Controle de pedidos: Atendimento e Ranking contam o que ainda falta pesar como não enviado (CONTRA FILE 5,9% atendido, lojas 0% em kg, com 0 rupturas) | aberto | C1-R06 |
-| F-206 | alta | Contagem de paletes | não funciona como deveria | Contagem: letra digitada por engano em Paletes apaga o número que estava lá, sem aviso | aberto | C1-R07 |
-| F-220 | alta | Rendimento carne | não funciona como deveria | Rendimento carne: letra no Preço de venda apaga o preço sem aviso e a margem final muda de 13,3% para -10,4% | aberto | C1-R07 |
-| F-234 | alta | Banco de tara e paletização | não funciona como deveria | Cadastros: número negativo ou absurdo (tara -0,8 ou 800 kg, amarração -6,5) é gravado sem aviso | aberto | C1-R08 |
-| F-236 | alta | Banco de tara e paletização | não funciona como deveria | Cadastros: a busca come o espaço enquanto se digita ("contra file" vira "contrafile") e a tabela fica vazia | aberto | C1-R08 |
 | F-243 | alta | Sistema de pontuação | não funciona como deveria | Sistema de pontuação: a mudança de regra não entra no Ctrl+Z; um Ctrl+Z depois de pesar um lote volta a regra junto e apaga o registro da mudança, sem avisar | aberto | C1-R08 |
 | F-008 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: número com letra ('1o', '12 cx') é descartado sem aviso — e, se o campo já tinha número, o número gravado no Banco de tara é apagado | aberto | C1-R01 |
 | F-009 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: a coluna 'Cx por pallet' nunca mostra número — a linha sai da lista no instante em que Cx/camada e Camadas ficam preenchidas, e quem digitou não vê o resultado | aberto | C1-R01 |
@@ -128,7 +134,6 @@ Atualizada em 25/12/2026, 12:02 · app v0.29.18 · ciclo 1 · 285 achado(s), 22 
 | F-261 | média | Segurança e login | não funciona como deveria | Quem só consulta destrava a tela e recebe aviso vermelho de alteração, e o Registro de acesso anota que a pessoa tentou mudar a tela sem ela ter feito nada | aberto | C1-R09 |
 | F-262 | média | Segurança e login | não funciona como deveria | Segurança: um Enter em "Gerar novo código de recuperação" invalida o código impresso sem confirmar, e Esc fecha o novo sem a pessoa anotar | aberto | C1-R09 |
 | F-265 | média | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | PC dividido: não há atalho para travar a tela; pelo teclado são 23 a 32 Tab até o botão "Travar" e a busca Ctrl+K não o acha | aberto | C1-R09 |
-| F-268 | média | Controle de pedidos | não funciona como deveria | Item fora da pré enviado à loja não entra no Controle de pedidos: o histórico mostra menos do que saiu | aberto | C1-R10 |
 | F-274 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | T-367 passou mas não prova que o turno grava os números certos: confere presença e somas, não os valores digitados | aberto | C1-R10 |
 | F-275 | média | Banco de tara e paletização | não funciona como deveria | Restaurar backup aceita arquivo com formato errado: app não abre os dados ou o turno e os cadastros somem sem aviso | aberto | C1-RT1 |
 | F-276 | média | Relatórios | organização da tela | Relatórios: o mesmo relatório dá dois placares diferentes para a mesma pessoa (texto 54 pts, tabela do PDF 96) | aberto | C1-RT1 |
@@ -311,15 +316,15 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 
 | ID | Gravidade | Área | Status | Rodada |
 |---|---|---|---|---|
-| S-002 | crítica | geral | aberto | C1-R05 |
-| S-005 | crítica | divergencias | aberto | C1-RT1 |
-| S-007 | crítica | seguranca | aberto | C1-RT1 |
-| S-008 | crítica | seguranca | aberto | C1-RT1 |
-| S-001 | alta | geral | aberto | C1-R01 |
-| S-006 | alta | seguranca | aberto | C1-RT1 |
-| S-003 | média | seguranca | aberto | C1-R09 |
-| S-004 | média | seguranca | aberto | C1-R09 |
-| S-009 | média | divergencias | aberto | C1-RT1 |
+| S-002 | crítica | geral | corrigido | C1-R05 |
+| S-005 | crítica | divergencias | corrigido | C1-RT1 |
+| S-007 | crítica | seguranca | corrigido | C1-RT1 |
+| S-008 | crítica | seguranca | corrigido | C1-RT1 |
+| S-001 | alta | geral | corrigido | C1-R01 |
+| S-006 | alta | seguranca | corrigido | C1-RT1 |
+| S-003 | média | seguranca | corrigido | C1-R09 |
+| S-004 | média | seguranca | corrigido | C1-R09 |
+| S-009 | média | divergencias | corrigido | C1-RT1 |
 
 ## Decisões
 

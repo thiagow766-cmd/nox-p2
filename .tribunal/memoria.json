@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T15:02:11.804Z",
+ "atualizado": "2026-12-25T15:06:00.257Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.18",
@@ -1015,11 +1015,11 @@
    "tela": "painel",
    "titulo": "Painel do dia, Amarração por fornecedor: 6,5 caixas por camada e 77 camadas são gravados sem aviso, a linha some da lista na hora e o número errado passa a valer na Triagem",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T09:48:55.624Z",
-   "atualizado": "2026-12-18T20:59:31.571Z",
+   "atualizado": "2026-12-25T15:05:57.724Z",
    "historico": [
     {
      "quando": "2026-12-18T09:48:55.624Z",
@@ -1040,6 +1040,14 @@
      "status": "aberto",
      "por": "auditor",
      "nota": "Auditor: mais dois efeitos da amarração ligados a este bloco. F-036: gravar Cx/camada ou Camadas troca a data da linha do Banco de tara para hoje (cadastros.js:25), ela vira a tara 'mais recente' e passa a ser a tara sugerida do produto de hoje; o líquido de lote já pesado muda (Contra Filé: 238,576 → 241,360 kg). F-037: na Triagem, digitar só um dos dois campos (Camadas ou Cx por camada) de produto que já tem amarração não vale, o campo volta ao número do cadastro."
+    },
+    {
+     "quando": "2026-12-25T15:05:57.724Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "Na 1ª linha (Patinho · Frijob) digitar 6,5 em Cx/camada e Tab: grava 6.5 em M.banco['7702'][1].lay, sem aviso. Digitar 77 em Camadas (era 7) e Tab: grava 77, a linha sai da lista (conta como '1 de 45 preenchidas') e ninguém vê o 6,5 × 77. Só o zero é recusado ('Só número maior que zero.'). O handler (cadastros.js:24) só confere v > 0. A amarração do Banco de tara vale na Triagem para o fornecedor do dia (core.js:216): no cenário do turno, 6 × 7 digitado no Painel virou a amarração do Patinho de hoje e mudou os pallets do Painel (46 + 11 → 46 + 12), então um 77 entraria do mesmo jeito na conta de pallets (e nos pontos de quem desceu). Alta e não média porque o valor some da tela no mesmo instante e não há onde conferir.",
@@ -2529,11 +2537,11 @@
    "tela": "painel",
    "titulo": "Painel do dia, Amarração por fornecedor: preencher a amarração de outro fornecedor troca a tara do produto de hoje e muda o líquido de lote já pesado, sem aviso",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R01",
    "criado": "2026-12-18T15:18:21.280Z",
-   "atualizado": "2026-12-19T02:32:06.070Z",
+   "atualizado": "2026-12-25T15:05:57.779Z",
    "historico": [
     {
      "quando": "2026-12-18T15:18:21.280Z",
@@ -2548,6 +2556,14 @@
      "por": "juiz",
      "rodada": "C1-R02",
      "nota": "Reproduzido na v0.29.8 (auditor-painel-amarracao-troca-tara.json rodado de novo: FALHOU 2/7 nos passos 12 e 13, iguais ao Auditor). Depois de 5 e 8 digitados na linha 'Contra Filé · Plena' do Painel, a linha passa de 24/07/2026 para 18/12/2026, a tara usada no Contra Filé de hoje vira Plena 0,6 kg · 12 pç · 10 g e o lote 1335241 passa de 238,576 para 241,36 kg (conta refeita: 250 − 12×0,8 − 96×0,019 = 238,576; 250 − 12×0,6 − 144×0,010 = 241,36). A Pesagem mostra 241,360 'ok', sem aviso. Código conferido: cadastros.js:25 (Painel) e :95 (Banco de tara) trocam b.data ao mexer em qualquer campo; core.js:108-110 ordena por data; core.js:207-211 usa a sugerida quando a tara não foi confirmada; core.js:322 (tara da Pesagem) e :330 (líquido). Só pega produto com tara sugerida e não confirmada, estado que o app aceita sem pendência (só a Triagem olha a taraSug). Crítica mantida: muda o líquido de lote já pesado sem aviso, e isso vai para a Memória de cálculo da loja e para as médias."
+    },
+    {
+     "quando": "2026-12-25T15:05:57.779Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "ref": [
@@ -2566,11 +2582,11 @@
    "tela": "triagem",
    "titulo": "Triagem: mudar só as Camadas (ou só as Cx por camada) de um produto que já tem amarração não vale — o campo volta ao número antigo e os pallets seguem com a amarração velha",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R01",
    "criado": "2026-12-18T15:18:32.775Z",
-   "atualizado": "2026-12-19T02:32:10.882Z",
+   "atualizado": "2026-12-25T15:05:57.837Z",
    "historico": [
     {
      "quando": "2026-12-18T15:18:32.775Z",
@@ -2585,6 +2601,14 @@
      "por": "juiz",
      "rodada": "C1-R02",
      "nota": "Reproduzido na v0.29.8 (auditor-triagem-amarracao-meia.json: FALHOU 5/17 nos passos 14, 15, 22, 36 e 37, iguais ao Auditor). LASANHA: 12 nas Camadas grava S.dec.alt = 12, mas o campo volta a 11 e o pallet fica 16×11 = 176 (origem pal); redigitar o mesmo 16 nas Cx por camada não grava nada (valor igual não dispara a mudança). PATINHO: 8 nas Cx por camada grava S.dec.lay = 8, o campo volta a 6 e o pallet fica 6×7 = 42 (origem forn); e M.pal['7702'] ganha lay 8 com Camadas vazia, sem ninguém ver. Código: core.js:203 (Paletização) e core.js:216 (fornecedor do dia) trocam os dois campos pelo cadastro quando um deles está vazio. Alta mantida: a mudança não vale e o contorno não é óbvio; o campo que volta ao número antigo deixa quem presta atenção ver o erro."
+    },
+    {
+     "quando": "2026-12-25T15:05:57.837Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "ref": [
@@ -3147,11 +3171,11 @@
    "tela": "geral",
    "titulo": "Achado de segurança (detalhes no relatório privado)",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R01",
    "criado": "2026-12-18T20:59:23.745Z",
-   "atualizado": "2026-12-25T02:47:02.634Z",
+   "atualizado": "2026-12-25T15:05:59.764Z",
    "historico": [
     {
      "quando": "2026-12-18T20:59:23.745Z",
@@ -3177,6 +3201,14 @@
      "quando": "2026-12-25T02:47:02.634Z",
      "status": "aberto",
      "por": "juiz",
+     "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2026-12-25T15:05:59.764Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
      "nota": "(nota no relatório privado)"
     }
    ]
@@ -5409,11 +5441,11 @@
    "tela": "atacado",
    "titulo": "Testar em dois dias: produto de atacado com Cód. interno igual ao de um produto do Bluesoft, com a amarração preenchida na Triagem, grava Un/cx 1 na Memória e na Paletização — no dia seguinte o mesmo código vindo na pré pode sair com 1 unidade por caixa",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R02",
    "criado": "2026-12-20T04:00:20.724Z",
-   "atualizado": "2026-12-24T20:17:31.472Z",
+   "atualizado": "2026-12-25T15:05:59.706Z",
    "historico": [
     {
      "quando": "2026-12-20T04:00:20.724Z",
@@ -5438,6 +5470,14 @@
       ]
      },
      "nota": "Reproduzido por sonda de código (C1-R03/juiz-atacado-grava-un-cx-1-para-o-dia-seguinte.json): amarração preenchida no item de atacado troca Un/cx 12 por 1 na Memória e na Paletização; no dia seguinte a Loja 1 fica com 60 caixas em vez de 5. Caixas erradas sem aviso: crítica."
+    },
+    {
+     "quando": "2026-12-25T15:05:59.706Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido no código na v0.29.22; sem cenário de dois dias, falta testar"
     }
    ],
    "ref": [
@@ -5593,11 +5633,11 @@
    "tela": "memoria",
    "titulo": "Memória de cálculo: lote com peso líquido negativo (bruto digitado errado) vai para o PDF e para o resumo da nota sem nenhum aviso",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R03",
    "criado": "2026-12-24T19:46:11.409Z",
-   "atualizado": "2026-12-24T20:17:31.634Z",
+   "atualizado": "2026-12-25T15:05:57.899Z",
    "historico": [
     {
      "quando": "2026-12-24T19:46:11.409Z",
@@ -5612,6 +5652,14 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "Reproduzido (T-123): líquido -11,170 no resumo e PDF gerado sem aviso."
+    },
+    {
+     "quando": "2026-12-25T15:05:57.899Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "Bruto do Contra Filé da loja 1 como 31,25 em vez de 312,5. A Pesagem marca o lote como 'neg', mas a tela Memória mostra -11,170 no resumo para nota sem aviso, e o PDF é gerado e marcado como gerado (S.mcTs). Só há o aviso de lote sem peso ('Ainda falta pesar').",
@@ -5626,11 +5674,11 @@
    "tela": "memoria",
    "titulo": "Memória de cálculo: lote sem tara de caixa sai com Peso da Caixa 0,000 e só o palete descontado, sem aviso",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R03",
    "criado": "2026-12-24T19:46:11.470Z",
-   "atualizado": "2026-12-24T20:17:31.687Z",
+   "atualizado": "2026-12-25T15:05:57.957Z",
    "historico": [
     {
      "quando": "2026-12-24T19:46:11.470Z",
@@ -5645,6 +5693,14 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "Reproduzido (T-123): lote sem tara sai com Peso da Caixa 0,000 sem aviso."
+    },
+    {
+     "quando": "2026-12-25T15:05:57.957Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "Ling Toscana Frimesa (pedido de exemplo, sem tara no banco): 5 caixas, bruto 150, palete 30. A memória e o resumo para nota dão 120,000 líquido com Peso da Caixa, peças e embalagem 0; a Pesagem deixa o lote como 'ok'. Gravidade alta porque o líquido da nota fica maior que o real e nada avisa na geração. Não é produto da lista SEM_TARA (7111/7139).",
@@ -5787,11 +5843,11 @@
    "tela": "peso",
    "titulo": "Pesagem: Peso bruto digitado com ponto de milhar e sem vírgula (1.068) é gravado como 1,068 kg, com Situação ok e sem aviso",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R03",
    "criado": "2026-12-24T19:50:51.296Z",
-   "atualizado": "2026-12-24T21:14:18.907Z",
+   "atualizado": "2026-12-25T15:05:58.020Z",
    "historico": [
     {
      "quando": "2026-12-24T19:50:51.296Z",
@@ -5812,6 +5868,14 @@
      "status": "aberto",
      "por": "auditor",
      "nota": "Mesmo efeito no Inventário: numInv só trata o ponto como milhar quando há vírgula (inventario.js:29-33), então '1.068' no Peso bruto vira 1,068 kg. Vi no código, não rodei."
+    },
+    {
+     "quando": "2026-12-25T15:05:58.020Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "LING TOSCANA (sem tara no exemplo), Peso bruto 1.068 + Enter. A própria tela escreve totais com ponto de milhar. Diferente do F-041, que tratou só campos de contagem: contaV sem vírgula usa o ponto como decimal.",
@@ -6713,11 +6777,11 @@
    "tela": "peso",
    "titulo": "Pesagem: mudar as caixas pelo '+ fornecedor' não desfaz o 'aceito' da linha",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R03",
    "criado": "2026-12-24T20:29:22.112Z",
-   "atualizado": "2026-12-24T20:43:45.819Z",
+   "atualizado": "2026-12-25T15:05:58.081Z",
    "historico": [
     {
      "quando": "2026-12-24T20:29:22.112Z",
@@ -6732,6 +6796,14 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "reproduzido: auditor-aceito-depois-fornecedor mantém ok e \"aceito\" depois de 20 cx de outro fornecedor. Alta: autorização vale para dado que não foi autorizado."
+    },
+    {
+     "quando": "2026-12-25T15:05:58.081Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "Linha aceita fora da média (I=12); depois se lançam 20 caixas de outro fornecedor e a linha continua 'aceito', com faixa verde e fora dos alertas, mesmo com peso/caixas totalmente diferentes do que foi autorizado. Salvar da janela não apaga o.ok (operacao.js:408).",
@@ -7459,11 +7531,11 @@
    "tela": "inventario",
    "titulo": "Inventário: pallet ainda sem peso bruto entra nas caixas do Kg líquido/cx e a média sai pela metade no Resumo, no indicador, no PDF e na planilha",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:14:18.431Z",
-   "atualizado": "2026-12-24T21:31:00.897Z",
+   "atualizado": "2026-12-25T15:05:58.139Z",
    "historico": [
     {
      "quando": "2026-12-24T21:14:18.431Z",
@@ -7478,6 +7550,14 @@
      "por": "juiz",
      "rodada": "C1-R04",
      "nota": "reproduzido: cenário auditor-inventario-kgcx e PDF lido com pdftotext (linha 25; Resumo e TOTAL 12,5; indicador 12,5 kg/cx); inventario.js:58-61. Agravante: o pallet sem peso é o que o Enter na última linha cria sozinho (copia cód. e caixas), então 1 pallet pesado + Enter já dá 2 pallets, 80 cx e 12,5. Mantida alta."
+    },
+    {
+     "quando": "2026-12-25T15:05:58.139Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "Dois pallets do cód. 7111: um com 1.000 kg e 40 cx, outro com 40 cx ainda sem peso. A linha mostra 25 kg/cx; Resumo e TOTAL mostram 12,5 kg/cx. inventario.js:58-61 soma as caixas de todas as linhas e o líquido só das pesadas.",
@@ -7492,11 +7572,11 @@
    "tela": "inventario",
    "titulo": "Inventário: pallet pesado sem Cód. interno some do total, do PDF e da planilha sem aviso",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:14:18.494Z",
-   "atualizado": "2026-12-24T21:31:00.965Z",
+   "atualizado": "2026-12-25T15:05:58.199Z",
    "historico": [
     {
      "quando": "2026-12-24T21:14:18.494Z",
@@ -7511,6 +7591,14 @@
      "por": "juiz",
      "rodada": "C1-R04",
      "nota": "reproduzido: trace (linhas com 500 kg sem código; indicador 2 pallets / 1.000 kg) e PDF sem a linha. Numeração também confirmada: com a linha sem código no meio, o 3º pallet sai como 2 no PDF (preparo por js). Mantida alta."
+    },
+    {
+     "quando": "2026-12-25T15:05:58.199Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "Linha com 500 kg e 20 cx sem código: a própria linha mostra líquido 500, mas os indicadores continuam em 2 pallets / 1.000 kg e o PDF sai com 2 pallets. resumoInv, folhaInv e planilhaInv filtram r.cod (inventario.js:56, 183, 195). Pelo código (inventario.js:186), a numeração do PDF é refeita depois do filtro, então uma linha sem código no meio muda o número dos pallets seguintes (não rodei esse caso).",
@@ -8246,11 +8334,11 @@
    "tela": "expedicao",
    "titulo": "Expedição: Ctrl+Z não desfaz o que foi lançado na tela e, no lugar, desfaz o trabalho anterior (apagou o peso da Pesagem)",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R05",
    "criado": "2026-12-24T21:57:07.485Z",
-   "atualizado": "2026-12-24T22:05:57.653Z",
+   "atualizado": "2026-12-25T15:05:58.259Z",
    "historico": [
     {
      "quando": "2026-12-24T21:57:07.485Z",
@@ -8265,6 +8353,14 @@
      "por": "juiz",
      "rodada": "C1-R05",
      "nota": "reproduzido: expedicao.js não chama mudou() nenhuma vez (gravarCel 358, KG 564). O alcance é maior: um Ctrl+Z leva embora todo o lançamento da Expedição desde a última mudança de outra tela (no cenário do Backspace o dia inteiro sumiu)"
+    },
+    {
+     "quando": "2026-12-25T15:05:58.259Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "Pesar um lote (312,5), lançar KELVIN 12 na Expedição, apagar a célula e apertar Ctrl+Z: a célula não volta, o peso da Pesagem some e a Expedição do dia volta ao estado antigo; aviso diz só 'Desfeito'. Causa: gravarCel (expedicao.js:352-359), KG (linha 564) e lancarKg chamam salvar() e não mudou(), então não entram na pilha do Desfazer (core.js:154-172). Diferente do F-023 (aviso não diz o que desfez): aqui a mudança da Expedição nem entra na pilha.",
@@ -8278,11 +8374,11 @@
    "tela": "expedicao",
    "titulo": "Expedição: letra digitada no KG apaga o peso da loja sem aviso",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R05",
    "criado": "2026-12-24T21:57:07.544Z",
-   "atualizado": "2026-12-24T22:05:57.725Z",
+   "atualizado": "2026-12-25T15:05:58.324Z",
    "historico": [
     {
      "quando": "2026-12-24T21:57:07.544Z",
@@ -8297,6 +8393,14 @@
      "por": "juiz",
      "rodada": "C1-R05",
      "nota": "reproduzido; expedicao.js:562-564 com n_ (core.js:12). Também '312,5 kg' vira 0 e apagaria o peso, os lotes e a nota"
+    },
+    {
+     "quando": "2026-12-25T15:05:58.324Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "Loja 1 com 312,5 no KG; voltar ao campo e digitar '31o,5' e Tab: o peso é apagado (junto com lotes e nota) e nenhum aviso aparece. n_() devolve 0 e a linha 564 de expedicao.js trata como limpar. Conta inválida avisa, letra não.",
@@ -8520,11 +8624,11 @@
    "tela": "expedicao",
    "titulo": "Expedição: mudar a quantidade de uma pessoa no painel da célula desfaz os grupos das outras e muda o total de itens sem aviso",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R05",
    "criado": "2026-12-24T22:14:34.565Z",
-   "atualizado": "2026-12-24T22:26:54.531Z",
+   "atualizado": "2026-12-25T15:05:58.387Z",
    "historico": [
     {
      "quando": "2026-12-24T22:14:34.565Z",
@@ -8539,6 +8643,14 @@
      "por": "juiz",
      "rodada": "C1-R05",
      "nota": "reproduzido: KELVIN 5, JORGE 5 + PEDRO 3 (8 itens) vira 14 ao mudar só o PEDRO"
+    },
+    {
+     "quando": "2026-12-25T15:05:58.387Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "O painel só sabe 'mesmo grupo' ou 'grupos separados'. Célula com os dois (KELVIN 5, JORGE 5 + PEDRO 3 = 8 itens): ao trocar PEDRO para 4, tudo vira grupo separado. Célula com o mesmo nome em 2 grupos (formato que a própria Separação gera, decisão linha 92) também se perde: lerPainel guarda 1 número por nome.",
@@ -8553,11 +8665,11 @@
    "tela": "expedicao",
    "titulo": "Expedição: 'Puxar do dia do app' com outro dia na tela soma o peso de hoje no dia que está aberto (ontem ficou com 8.389 kg em vez de 100)",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R05",
    "criado": "2026-12-24T22:14:34.631Z",
-   "atualizado": "2026-12-24T22:26:54.600Z",
+   "atualizado": "2026-12-25T15:05:58.449Z",
    "historico": [
     {
      "quando": "2026-12-24T22:14:34.631Z",
@@ -8572,6 +8684,14 @@
      "por": "juiz",
      "rodada": "C1-R05",
      "nota": "reproduzido: dia 17/12 vai de 100 kg para 8.389,31 kg; a janela mostra só a data do turno"
+    },
+    {
+     "quando": "2026-12-25T15:05:58.449Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "Puxa o turno atual (S) e grava em expData (o dia escolhido na lista), sem conferir se são o mesmo. A janela mostra a data do turno, não a data de destino, e vem marcada 'Somar'. Também preenche Pesos (THIAGO n) no dia errado.",
@@ -8586,11 +8706,11 @@
    "tela": "expedicao",
    "titulo": "Expedição: 'Importar memória' num dia já ligado à Pesagem soma o mesmo peso de novo (opção 'Somar' vem marcada)",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R05",
    "criado": "2026-12-24T22:14:34.698Z",
-   "atualizado": "2026-12-24T22:26:54.678Z",
+   "atualizado": "2026-12-25T15:05:58.509Z",
    "historico": [
     {
      "quando": "2026-12-24T22:14:34.698Z",
@@ -8605,6 +8725,14 @@
      "por": "juiz",
      "rodada": "C1-R05",
      "nota": "reproduzido com ressalva: 774,9 + 150 = 924,9 kg. O .docx do cenário tem peso diferente, então prova a soma, não o mesmo peso duas vezes; a duplicação sai do código (lancarKg compara só o nome do arquivo, expedicao.js:172-184)"
+    },
+    {
+     "quando": "2026-12-25T15:05:58.509Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "O KG já veio sozinho da Pesagem (arqs = 'Memória do app dd/mm'); o .docx tem outro nome, então a trava de arquivo repetido não pega. O mesmo vale para KG digitado à mão (sem arqs), também no Puxar.",
@@ -8619,11 +8747,11 @@
    "tela": "expedicao",
    "titulo": "Equipe e lojas: tirar um nome da equipe apaga os itens e conferências dele dos meses já lançados (ranking, Por colaborador, comunicado)",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C1-R05",
    "criado": "2026-12-24T22:14:34.760Z",
-   "atualizado": "2026-12-24T22:26:54.748Z",
+   "atualizado": "2026-12-25T15:05:58.568Z",
    "historico": [
     {
      "quando": "2026-12-24T22:14:34.760Z",
@@ -8638,6 +8766,14 @@
      "por": "juiz",
      "rodada": "C1-R05",
      "nota": "reproduzido: KELVIN some do ranking (24 itens) e dia 16/12 mostra FORA DA EQUIPE. Os lançamentos das células ficam e voltam ao recolocar o nome. A decisão linha 48 não fala do histórico: confirmar o esperado com o dono"
+    },
+    {
+     "quando": "2026-12-25T15:05:58.568Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "calcExp só credita quem está na equipe atual. Quem saiu some dos períodos passados e os dias antigos ganham alerta 'FORA DA EQUIPE' (pendências). Salva sem aviso. 'Trazer planilha' também troca a equipe inteira pela da aba CONFIG (expedicao.js importarPlanilhaExp). Volta se o nome for recolocado igual.",
@@ -9092,11 +9228,11 @@
    "tela": "geral",
    "titulo": "Achado de segurança (detalhes no relatório privado)",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C1-R05",
    "criado": "2026-12-24T22:15:49.793Z",
-   "atualizado": "2026-12-24T22:26:55.073Z",
+   "atualizado": "2026-12-25T15:05:59.820Z",
    "historico": [
     {
      "quando": "2026-12-24T22:15:49.793Z",
@@ -9116,6 +9252,14 @@
      "status": "aberto",
      "por": "juiz",
      "rodada": "C1-R05",
+     "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2026-12-25T15:05:59.820Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
      "nota": "(nota no relatório privado)"
     }
    ],
@@ -9198,11 +9342,11 @@
    "tela": "divergencias",
    "titulo": "Divergências: Ctrl+Z depois de lançar divergências apaga todas elas e ainda o trabalho anterior (peso da Pesagem)",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R06",
    "criado": "2026-12-24T22:54:10.666Z",
-   "atualizado": "2026-12-24T23:04:07.840Z",
+   "atualizado": "2026-12-25T15:05:58.630Z",
    "historico": [
     {
      "quando": "2026-12-24T22:54:10.666Z",
@@ -9217,6 +9361,14 @@
      "por": "juiz",
      "rodada": "C1-R06",
      "nota": "reproduzido: divergencias-ctrlz.json passos 39-43. Causa: divergencias.js:153 (Excluir), 260 (salvarDiv) e 280 (importar) chamam salvar() e não mudou() (core.js:154), então o Desfazer não marca o passo"
+    },
+    {
+     "quando": "2026-12-25T15:05:58.630Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "Peso 312,5 na Pesagem, depois 2 divergências salvas; um Ctrl+Z: M.div fica [] e S.peso fica {}. salvarDiv, Excluir e a importação usam salvar() e não mudou() (divergencias.js 154, 261, 281), então o Desfazer não guarda o passo e volta a foto anterior inteira.",
@@ -9230,11 +9382,11 @@
    "tela": "divergencias",
    "titulo": "Divergências: letra no número (29O,5) é gravada como 0 sem aviso e vira falta do peso inteiro",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R06",
    "criado": "2026-12-24T22:54:10.734Z",
-   "atualizado": "2026-12-24T23:04:07.901Z",
+   "atualizado": "2026-12-25T15:05:58.693Z",
    "historico": [
     {
      "quando": "2026-12-24T22:54:10.734Z",
@@ -9249,6 +9401,14 @@
      "por": "juiz",
      "rodada": "C1-R06",
      "nota": "reproduzido: divergencias-erro-letra.json. Causa: divergencias.js:174 usa n_(), que devolve 0 para texto inválido (core.js:12). A prévia da janela mostra a diferença, mas não há aviso de número inválido"
+    },
+    {
+     "quando": "2026-12-25T15:05:58.693Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "Recebido digitado 29O,5 (letra O): grava rec=0, aviso 'Divergência salva'. n_() devolve 0 para texto inválido (core.js 12; divergencias.js 175).",
@@ -9573,11 +9733,11 @@
    "tela": "cpedidos",
    "titulo": "Controle de pedidos: trazer a planilha apaga, sem avisar, as linhas já guardadas do mesmo turno (146 linhas viraram 1)",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R06",
    "criado": "2026-12-24T22:55:32.235Z",
-   "atualizado": "2026-12-24T23:04:08.397Z",
+   "atualizado": "2026-12-25T15:05:58.755Z",
    "historico": [
     {
      "quando": "2026-12-24T22:55:32.235Z",
@@ -9598,6 +9758,14 @@
       ]
      },
      "nota": "reproduzido: cpedidos-importar-substitui.json (146 para 1); cpedidos.js:191-192. Subida para crítica pela régua: perde pedido e enviado guardados sem aviso, e depois de fechar o app não há Ctrl+Z"
+    },
+    {
+     "quando": "2026-12-25T15:05:58.755Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "Controle com o turno 17/12 enviado pelo app (146 linhas). Trazer .xlsx que tem 1 linha desse turno. cpedidos.js:191-192 troca o turno inteiro; o aviso só diz '3 linhas de 2 turnos trazidas'. Ctrl+Z na mesma sessão recupera (passo 10); depois de fechar o app não há Ctrl+Z.",
@@ -9612,11 +9780,11 @@
    "tela": "cpedidos",
    "titulo": "Controle de pedidos: número escrito como texto na planilha (1.068,5) entra como 0 kg no histórico, sem aviso",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R06",
    "criado": "2026-12-24T22:55:32.302Z",
-   "atualizado": "2026-12-24T23:04:08.460Z",
+   "atualizado": "2026-12-25T15:05:58.818Z",
    "historico": [
     {
      "quando": "2026-12-24T22:55:32.302Z",
@@ -9631,6 +9799,14 @@
      "por": "juiz",
      "rodada": "C1-R06",
      "nota": "reproduzido: cpedidos-importar.json; cpedidos.js:190 guarda o texto e n_() (core.js:12) dá 0. Alta mantida: depende de célula de texto, e não se sabe se a planilha real do dono sai assim"
+    },
+    {
+     "quando": "2026-12-25T15:05:58.818Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "Trazer .xlsx com a célula Pedido em texto '1.068,5'. A linha é guardada como texto e n_() (core.js:12) só troca a vírgula: '1.068.5' vira NaN, ou seja 0. A tela mostra Pedido 0 kg; '312,5' entra certo. Só ocorre com célula de texto; não testei se a planilha real do dono exporta assim.",
@@ -9932,11 +10108,11 @@
    "tela": "contagem",
    "titulo": "Contagem: Ctrl+Z para desfazer um número apaga a contagem inteira do dia",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R07",
    "criado": "2026-12-24T23:56:52.089Z",
-   "atualizado": "2026-12-25T00:08:21.227Z",
+   "atualizado": "2026-12-25T15:05:58.879Z",
    "historico": [
     {
      "quando": "2026-12-24T23:56:52.089Z",
@@ -9957,6 +10133,14 @@
      "por": "juiz",
      "rodada": "C1-R07",
      "nota": "reproduzido. Também leva o que veio antes: no meu teste S.recs foi de 157 para 0 junto. Se a sessão não tinha mudança anterior, responde 'Nada para desfazer' e nada some. Causa contagem.js:80 salvar() sem mudou(); core.js:154-171"
+    },
+    {
+     "quando": "2026-12-25T15:05:58.879Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "Lojas 1 = 6 e 2 = 4 (com 800 ms entre elas), Shift+Tab até 'Folha da contagem', Ctrl+Z. contagem.js grava só com salvar() e nunca chama mudou(), então o desfazer não tem passos da Contagem e volta ao estado anterior a ela. Aviso: 'Desfeito. Não há mais o que desfazer.'",
@@ -10130,11 +10314,11 @@
    "tela": "contagem",
    "titulo": "Contagem: depois do Novo dia, com o app aberto, a tela continua no turno anterior e a contagem de hoje é gravada no dia de ontem",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R07",
    "criado": "2026-12-24T23:56:52.329Z",
-   "atualizado": "2026-12-25T00:08:21.488Z",
+   "atualizado": "2026-12-25T15:05:58.945Z",
    "historico": [
     {
      "quando": "2026-12-24T23:56:52.329Z",
@@ -10149,6 +10333,14 @@
      "por": "juiz",
      "rodada": "C1-R07",
      "nota": "reproduzido com o navegador em pt-BR (conferências 16 e 21); contagem.js:5 e :26. A 3a falha (passo 17) é efeito do F-202"
+    },
+    {
+     "quando": "2026-12-25T15:05:58.945Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "App no turno 22/12 (preparo), loja 1 = 6 na Contagem; Triagem > Novo dia (teclado); voltar à Contagem: campo 'Dia do turno' mostra 22/12 com S.turno = 23/12. O 9 digitado vai para 22/12. contData só é definido na 1ª abertura (contagem.js:26). F5 corrige.",
@@ -10163,11 +10355,11 @@
    "tela": "contagem",
    "titulo": "Contagem: letra digitada por engano em Paletes apaga o número que estava lá, sem aviso",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R07",
    "criado": "2026-12-24T23:56:52.385Z",
-   "atualizado": "2026-12-25T00:08:21.555Z",
+   "atualizado": "2026-12-25T15:05:59.010Z",
    "historico": [
     {
      "quando": "2026-12-24T23:56:52.385Z",
@@ -10182,6 +10374,14 @@
      "por": "juiz",
      "rodada": "C1-R07",
      "nota": "reproduzido; contagem.js:73 (mesma regra em :76)"
+    },
+    {
+     "quando": "2026-12-25T15:05:59.010Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "Loja 1 = 12; voltar e digitar '1o' + Enter: o 12 é apagado, nenhum aviso, o foco segue para a loja 2. numV devolve '' para texto inválido (contagem.js:73). Também na linha vazia o '1o' some calado (contagem-erros-paletes passo 6).",
@@ -10454,11 +10654,11 @@
    "tela": "inventario",
    "titulo": "Inventário: Ctrl+Z apaga o inventário inteiro (não só a última mudança) e ainda pode levar o peso da Pesagem",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R07",
    "criado": "2026-12-24T23:59:01.355Z",
-   "atualizado": "2026-12-25T00:08:22.143Z",
+   "atualizado": "2026-12-25T15:05:59.077Z",
    "historico": [
     {
      "quando": "2026-12-24T23:59:01.355Z",
@@ -10473,6 +10673,14 @@
      "por": "juiz",
      "rodada": "C1-R07",
      "nota": "reproduzido: [0 pallets, S.peso=[]]; inventario.js:115 e :125 usam salvar(); core.js:154-171"
+    },
+    {
+     "quando": "2026-12-25T15:05:59.077Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "ref": [
@@ -10490,11 +10698,11 @@
    "tela": "rendimento",
    "titulo": "Rendimento carne: Ctrl+Z depois de apagar um corte volta o cálculo inteiro para o padrão e o peso digitado some",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R07",
    "criado": "2026-12-24T23:59:01.415Z",
-   "atualizado": "2026-12-25T00:08:22.205Z",
+   "atualizado": "2026-12-25T15:05:59.141Z",
    "historico": [
     {
      "quando": "2026-12-24T23:59:01.415Z",
@@ -10509,6 +10717,14 @@
      "por": "juiz",
      "rodada": "C1-R07",
      "nota": "reproduzido; rendimento.js:96-115 usa salvar(); core.js:154-171"
+    },
+    {
+     "quando": "2026-12-25T15:05:59.141Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "ref": [
@@ -10525,11 +10741,11 @@
    "tela": "inventario",
    "titulo": "Inventário: peso com ponto de milhar e sem vírgula (1.068) vira 1,068 kg, líquido fica negativo e não há aviso",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R07",
    "criado": "2026-12-24T23:59:01.481Z",
-   "atualizado": "2026-12-25T00:08:22.278Z",
+   "atualizado": "2026-12-25T15:05:59.205Z",
    "historico": [
     {
      "quando": "2026-12-24T23:59:01.481Z",
@@ -10544,6 +10760,14 @@
      "por": "juiz",
      "rodada": "C1-R07",
      "nota": "reproduzido; inventario.js:20-23. Como no F-101, precisa da decisão do dono sobre ponto no peso"
+    },
+    {
+     "quando": "2026-12-25T15:05:59.205Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "ref": [
@@ -10631,11 +10855,11 @@
    "tela": "rendimento",
    "titulo": "Rendimento carne: peso 1.284 (ponto de milhar) vira 1,284 kg sem aviso e segue para venda, PDF e Expedição",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R07",
    "criado": "2026-12-24T23:59:01.680Z",
-   "atualizado": "2026-12-25T00:08:22.476Z",
+   "atualizado": "2026-12-25T15:05:59.270Z",
    "historico": [
     {
      "quando": "2026-12-24T23:59:01.680Z",
@@ -10650,6 +10874,14 @@
      "por": "juiz",
      "rodada": "C1-R07",
      "nota": "reproduzido; core.js:27 (contaV) e rendimento.js:100. Mesma decisão pendente do F-101"
+    },
+    {
+     "quando": "2026-12-25T15:05:59.270Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "ref": [
@@ -10666,11 +10898,11 @@
    "tela": "rendimento",
    "titulo": "Rendimento carne: letra no Preço de venda apaga o preço sem aviso e a margem final muda de 13,3% para -10,4%",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R07",
    "criado": "2026-12-24T23:59:01.747Z",
-   "atualizado": "2026-12-25T00:08:22.540Z",
+   "atualizado": "2026-12-25T15:05:59.337Z",
    "historico": [
     {
      "quando": "2026-12-24T23:59:01.747Z",
@@ -10685,6 +10917,14 @@
      "por": "juiz",
      "rodada": "C1-R07",
      "nota": "reproduzido; rendimento.js:101"
+    },
+    {
+     "quando": "2026-12-25T15:05:59.337Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "Contra filé: digitar \"8,9o\" e Tab. Preço fica vazio, linha vira \"sem preço\", venda cai de R$ 718,54 para R$ 564,33, margem 13,32% -> -10,36%. Nenhum aviso (rendimento.js, ramo f===\"preco\" aceita vazio inclusive quando a conta é inválida).",
@@ -11188,11 +11428,11 @@
    "tela": "cadastros",
    "titulo": "Cadastros: letra ou ponto de milhar num número do Banco de tara ou da Paletização apaga o valor gravado sem aviso",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R08",
    "criado": "2026-12-25T01:16:43.296Z",
-   "atualizado": "2026-12-25T01:29:02.998Z",
+   "atualizado": "2026-12-25T15:05:59.398Z",
    "historico": [
     {
      "quando": "2026-12-25T01:16:43.296Z",
@@ -11207,6 +11447,14 @@
      "por": "juiz",
      "rodada": "C1-R08",
      "nota": "reproduzido: cadastros-paletizacao passo 21 e cadastros-erro-edicao passos 12 e 26 (rastro; a conferencia 13 e frouxa). cadastros.js:95-96 + numV core.js:14. Contorno: Ctrl+Z fora do campo, na mesma sessao"
+    },
+    {
+     "quando": "2026-12-25T15:05:59.398Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "Banco de tara, 107 Tara cx 0,8: digitar \"0,8o\" e Tab grava vazio; \"1.068,5\" também (passo 26). Paletização: \"8cx\" no Cx/camada 8 grava vazio (cadastros-paletizacao passos 20-21). Diferente do F-008, que é o bloco do Painel.",
@@ -11221,11 +11469,11 @@
    "tela": "cadastros",
    "titulo": "Cadastros: número negativo ou absurdo (tara -0,8 ou 800 kg, amarração -6,5) é gravado sem aviso",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R08",
    "criado": "2026-12-25T01:16:43.372Z",
-   "atualizado": "2026-12-25T01:29:03.055Z",
+   "atualizado": "2026-12-25T15:05:59.461Z",
    "historico": [
     {
      "quando": "2026-12-25T01:16:43.372Z",
@@ -11240,6 +11488,14 @@
      "por": "juiz",
      "rodada": "C1-R08",
      "nota": "reproduzido: cadastros-paletizacao passo 28, cadastros-erro-edicao passos 20 e 33. cadastros.js:95-96 sem faixa"
+    },
+    {
+     "quando": "2026-12-25T15:05:59.461Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "Banco de tara: \"-0,8\" e \"800\" na Tara cx gravam -0.8 e 800. Paletização: \"-6,5\" no Cx/camada grava -6.5 (cadastros-paletizacao passos 27-28).",
@@ -11287,11 +11543,11 @@
    "tela": "cadastros",
    "titulo": "Cadastros: a busca come o espaço enquanto se digita (\"contra file\" vira \"contrafile\") e a tabela fica vazia",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R08",
    "criado": "2026-12-25T01:16:43.518Z",
-   "atualizado": "2026-12-25T01:29:03.172Z",
+   "atualizado": "2026-12-25T15:05:59.527Z",
    "historico": [
     {
      "quando": "2026-12-25T01:16:43.518Z",
@@ -11306,6 +11562,14 @@
      "por": "juiz",
      "rodada": "C1-R08",
      "nota": "reproduzido: cadastros-busca. cadastros.js:103 (trim+toLowerCase a cada tecla e redesenho)"
+    },
+    {
+     "quando": "2026-12-25T15:05:59.527Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "Mesmo erro do F-030 (Triagem) e F-191 (Controle de pedidos), em outra tela e outro código: cadastros.js:103 (trim a cada tecla e redesenho).",
@@ -11959,11 +12223,11 @@
    "tela": "historico",
    "titulo": "Backup: Ctrl+Z depois de restaurar uma cópia volta o turno mas não o Histórico de dias — o dia fechado some do resumo e deixa de ser protegido",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R09",
    "criado": "2026-12-25T02:20:28.329Z",
-   "atualizado": "2026-12-25T02:47:01.737Z",
+   "atualizado": "2026-12-25T15:05:59.587Z",
    "historico": [
     {
      "quando": "2026-12-25T02:20:28.329Z",
@@ -11978,6 +12242,14 @@
      "por": "juiz",
      "rodada": "C1-R09",
      "nota": "reproduzido na v0.29.16 (backup-restaurar-ctrlz passos 17-28: [157,0] e depois [0,0]). Causa: core.js:159 (hist/hm/trein fora do desfazer) + backup.js:167 e cadastros.js:105 trocam M sem undoZerar(); cadastros.js:98 (Zerar) tem o mesmo, visto so no codigo. Recupera-se restaurando a copia 'Antes de: restaurar'. Conserto: apos restaurar, salvarJa(); undoZerar() como no novoDia (core.js:513). Pergunta a parte para o dono: restaurar 'Antes de: Novo dia' sem login reabre o dia fechado sem senha (e o desfazer de um Novo dia por engano, previsto); nao e falha deste achado."
+    },
+    {
+     "quando": "2026-12-25T15:05:59.587Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "Novo dia, Cadastros > Backup, restaurar \"Antes de: Novo dia\" (M.hist volta a 0, certo), Ctrl+Z: o turno volta a vazio (estado pós Novo dia), mas M.hist fica em 0 porque hist/hm/trein ficam fora do desfazer (core.js:159). memHist de 18/12 continua. Como diaFechado olha M.hist (turnos.js:58), o dia perde a proteção D-011. O turno segue em Turnos guardados. Vale para qualquer restauração (cópia, arquivo) e Zerar cadastros, por leitura do código; só a cópia foi testada. Parente de F-241 (médias), mas aqui é a restauração.",
@@ -12481,11 +12753,11 @@
    "tela": "seguranca",
    "titulo": "Achado de segurança (detalhes no relatório privado)",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R09",
    "criado": "2026-12-25T02:31:16.097Z",
-   "atualizado": "2026-12-25T02:47:02.504Z",
+   "atualizado": "2026-12-25T15:05:59.885Z",
    "historico": [
     {
      "quando": "2026-12-25T02:31:16.097Z",
@@ -12500,6 +12772,14 @@
      "por": "juiz",
      "rodada": "C1-R09",
      "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2026-12-25T15:05:59.885Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "(nota no relatório privado)"
     }
    ]
   },
@@ -12509,11 +12789,11 @@
    "tela": "seguranca",
    "titulo": "Achado de segurança (detalhes no relatório privado)",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R09",
    "criado": "2026-12-25T02:31:16.158Z",
-   "atualizado": "2026-12-25T02:47:02.574Z",
+   "atualizado": "2026-12-25T15:05:59.942Z",
    "historico": [
     {
      "quando": "2026-12-25T02:31:16.158Z",
@@ -12533,6 +12813,14 @@
        "media"
       ]
      },
+     "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2026-12-25T15:05:59.942Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
      "nota": "(nota no relatório privado)"
     }
    ]
@@ -12652,11 +12940,11 @@
    "tela": "cpedidos",
    "titulo": "Item fora da pré enviado à loja não entra no Controle de pedidos: o histórico mostra menos do que saiu",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R10",
    "criado": "2026-12-25T04:27:23.080Z",
-   "atualizado": "2026-12-25T04:40:14.374Z",
+   "atualizado": "2026-12-25T15:05:59.650Z",
    "historico": [
     {
      "quando": "2026-12-25T04:27:23.080Z",
@@ -12671,6 +12959,14 @@
      "por": "juiz",
      "rodada": "C1-R10",
      "nota": "reproduzido (turno-cp-fora: só a linha da pré, 180). Causa: cpedidos.js:16 percorre só itens(true), ignora S.fora. Não é de teclado. Nenhuma decisão exclui o item do histórico (linha 161). Formato (somar na linha ou linha própria) é decisão do dono. O efeito nas Divergências não foi testado."
+    },
+    {
+     "quando": "2026-12-25T15:05:59.650Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
    "detalhe": "Com o pedido de exemplo: + Item fora da pré, loja 3, LASANHA 801224, 2 caixas (12 un). Novo dia. No Controle de pedidos a loja 3 tem só a linha da pré (180 enviados); as 12 un não aparecem em linha nenhuma. A Expedição conta o item no separador. linhasControleDia (cpedidos.js:16) percorre só itens(), não S.fora. Nenhuma decisão diz que o item forçado fica fora do histórico; consequência: reclamação sobre ele nas Divergências não acha o enviado (inferido do código, não testado).",
@@ -12960,11 +13256,11 @@
    "tela": "divergencias",
    "titulo": "Achado de segurança (detalhes no relatório privado)",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "redteam",
    "rodada": "C1-RT1",
    "criado": "2026-12-25T05:42:53.968Z",
-   "atualizado": "2026-12-25T05:49:49.020Z",
+   "atualizado": "2026-12-25T15:06:00.000Z",
    "historico": [
     {
      "quando": "2026-12-25T05:42:53.968Z",
@@ -12991,6 +13287,14 @@
      "status": "aberto",
      "por": "claude",
      "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2026-12-25T15:06:00.000Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "(nota no relatório privado)"
     }
    ]
   },
@@ -13000,11 +13304,11 @@
    "tela": "seguranca",
    "titulo": "Achado de segurança (detalhes no relatório privado)",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "redteam",
    "rodada": "C1-RT1",
    "criado": "2026-12-25T05:43:15.131Z",
-   "atualizado": "2026-12-25T05:47:57.759Z",
+   "atualizado": "2026-12-25T15:06:00.256Z",
    "historico": [
     {
      "quando": "2026-12-25T05:43:15.131Z",
@@ -13019,6 +13323,14 @@
      "por": "juiz",
      "rodada": "C1-RT1",
      "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2026-12-25T15:06:00.256Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "(nota no relatório privado)"
     }
    ]
   },
@@ -13028,11 +13340,11 @@
    "tela": "seguranca",
    "titulo": "Achado na proteção dos dados guardados (perda de dados)",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C1-RT1",
    "criado": "2026-12-25T05:58:13.045Z",
-   "atualizado": "2026-12-25T06:03:47.637Z",
+   "atualizado": "2026-12-25T15:06:00.064Z",
    "historico": [
     {
      "quando": "2026-12-25T05:58:13.045Z",
@@ -13047,6 +13359,14 @@
      "por": "juiz",
      "rodada": "C1-RT1",
      "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2026-12-25T15:06:00.064Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "(nota no relatório privado)"
     }
    ]
   },
@@ -13056,11 +13376,11 @@
    "tela": "seguranca",
    "titulo": "Achado de segurança na tela travada",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C1-RT1",
    "criado": "2026-12-25T05:58:13.114Z",
-   "atualizado": "2026-12-25T06:03:47.697Z",
+   "atualizado": "2026-12-25T15:06:00.127Z",
    "historico": [
     {
      "quando": "2026-12-25T05:58:13.114Z",
@@ -13081,6 +13401,14 @@
       ]
      },
      "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2026-12-25T15:06:00.127Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "(nota no relatório privado)"
     }
    ]
   },
@@ -13090,11 +13418,11 @@
    "tela": "divergencias",
    "titulo": "Achado de segurança nos anexos guardados",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C1-RT1",
    "criado": "2026-12-25T05:58:13.192Z",
-   "atualizado": "2026-12-25T06:03:47.755Z",
+   "atualizado": "2026-12-25T15:06:00.192Z",
    "historico": [
     {
      "quando": "2026-12-25T05:58:13.192Z",
@@ -13108,6 +13436,14 @@
      "status": "aberto",
      "por": "juiz",
      "rodada": "C1-RT1",
+     "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2026-12-25T15:06:00.192Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
      "nota": "(nota no relatório privado)"
     }
    ]
