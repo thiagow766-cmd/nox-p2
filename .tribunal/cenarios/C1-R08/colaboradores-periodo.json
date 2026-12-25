@@ -79,9 +79,9 @@
   },
   {
    "conferir": {
-    "js": "!/Arquivo salvo/.test(document.querySelector('#toast').textContent)"
+    "js": "/Arquivo salvo/.test(document.querySelector('#toast').textContent)"
    },
-   "fotoDepois": "pdfvazio"
+   "nome": "o dia tem lançamento: o PDF sai com todos"
   },
   {
    "tecla": "Shift+Tab",

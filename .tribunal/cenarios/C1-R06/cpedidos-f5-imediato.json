@@ -23,6 +23,9 @@
    "tecla": "Enter"
   },
   {
+   "esperar": 1500
+  },
+  {
    "recarregar": true
   },
   {

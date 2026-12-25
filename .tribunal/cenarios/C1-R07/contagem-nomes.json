@@ -41,8 +41,9 @@
   },
   {
    "conferir": {
-    "js": "!M.contagem['2026-12-23'].lojas['1']||M.contagem['2026-12-23'].lojas['1'].quem!=='CLEVRETON'"
-   }
+    "js": "M.contagem['2026-12-23'].lojas['1'].quem==='CLEVRETON' && window.__avisos.some(a => /não está na equipe/.test(a.texto))"
+   },
+   "nome": "nome fora da equipe fica, com aviso"
   },
   {
    "conferir": {

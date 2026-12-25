@@ -51,13 +51,10 @@
    "esperar": 600
   },
   {
-   "mostrar": "'modal '+!document.getElementById('modal').hidden+' registros '+(M.div||[]).length"
-  },
-  {
    "conferir": {
-    "js": "(M.div||[]).length===1 || (!document.getElementById('modal').hidden)"
+    "js": "(M.div||[]).length === 0"
    },
-   "fotoDepois": "f5"
+   "nome": "D-007: o F5 no meio da janela não grava"
   }
  ]
 }

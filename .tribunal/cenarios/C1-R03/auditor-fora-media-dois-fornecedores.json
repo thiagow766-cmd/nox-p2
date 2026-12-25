@@ -17,7 +17,7 @@
   },
   {
    "conferir": {
-    "js": "document.querySelector('[data-pok=\"1335241|640058\"]').textContent.includes('20,0 kg/cx')"
+    "js": "document.querySelector('[data-pok=\"1335241|640058\"]').textContent.includes('20 kg/cx')"
    }
   }
  ]

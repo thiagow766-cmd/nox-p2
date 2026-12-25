@@ -80,7 +80,7 @@
   },
   {
    "tecla": "Tab",
-   "vezes": 2,
+   "vezes": 3,
    "espera": {
     "foco": {
      "nome": "Só pallets"
@@ -95,7 +95,7 @@
   },
   {
    "tecla": "Shift+Tab",
-   "vezes": 2,
+   "vezes": 3,
    "espera": {
     "foco": {
      "seletor": "#empCp"

@@ -120,6 +120,9 @@
    "mostrar": "JSON.stringify({ desceu: S.desceu, mais: S.desceuMais, emp: S.emp })"
   },
   {
+   "esperar": 1500
+  },
+  {
    "recarregar": true,
    "fotoDepois": "depois-do-f5"
   },
@@ -148,8 +151,9 @@
   },
   {
    "conferir": {
-    "js": "S.desceu['789043'] === 'JORGE' || document.querySelector('#v-empilhador input[data-desc=\"789043\"]').value.toLowerCase() === 'jor'"
-   }
+    "js": "S.desceu['789043'] !== 'JORGE'"
+   },
+   "nome": "D-007: nome ainda no campo no F5 não grava"
   },
   {
    "anotar": "F5 logo depois do Tab (sem esperar) — F-014 diz que o último se perde"
@@ -186,6 +190,9 @@
    "espera": {
     "js": "S.desceu['974335'] === 'ADRIANO'"
    }
+  },
+  {
+   "esperar": 1500
   },
   {
    "recarregar": true

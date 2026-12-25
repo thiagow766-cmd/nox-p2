@@ -168,6 +168,21 @@
    "mostrar": "(document.querySelector('#rlVelho')||{}).textContent||'sem aviso'"
   },
   {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#rlConferi"
+    }
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
    "conferir": {
     "naoExiste": "#rlVelho"
    },

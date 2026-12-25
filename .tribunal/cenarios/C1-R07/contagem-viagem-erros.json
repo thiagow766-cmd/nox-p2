@@ -58,8 +58,9 @@
   },
   {
    "conferir": {
-    "js": "/repetid|duas vezes|n[aã]o existe|sem paletes/i.test($('v-contagem').innerText)"
-   }
+    "js": "window.__avisos.some(a => /dois caminhões|não existe/.test(a.texto))"
+   },
+   "nome": "o aviso sai no rodapé"
   }
  ]
 }

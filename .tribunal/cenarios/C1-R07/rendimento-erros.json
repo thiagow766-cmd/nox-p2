@@ -61,14 +61,15 @@
    "tecla": "Tab",
    "espera": {
     "aviso": {
-     "contem": "Só número"
+     "contem": "não gravei"
     }
    }
   },
   {
    "conferir": {
-    "js": "M.rend.atual.peso===1.284 || M.rend.atual.peso===1284"
-   }
+    "js": "Number(M.rend.atual.peso)===124.3"
+   },
+   "nome": "o valor anterior fica"
   },
   {
    "mostrar": "document.activeElement.outerHTML.slice(0,100)"

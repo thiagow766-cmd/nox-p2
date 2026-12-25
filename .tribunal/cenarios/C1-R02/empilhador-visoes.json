@@ -40,7 +40,7 @@
     "foco": {
      "nome": "Só pallets"
     },
-    "js": "empModo === 'pal' && document.querySelector('#empModo [data-m=\"pal\"]').classList.contains('on') && document.querySelectorAll('#v-empilhador table').length === 1"
+    "js": "empModo === 'pal' && document.querySelector('#empModo [data-m=\"pal\"]').classList.contains('on') && document.querySelectorAll('#v-empilhador table').length === 2"
    },
    "fotoDepois": "so-pallets"
   },
@@ -168,7 +168,7 @@
     "foco": {
      "nome": "Detalhado"
     },
-    "js": "empModo === 'det' && document.querySelectorAll('#v-empilhador table').length === 2"
+    "js": "empModo === 'det' && document.querySelectorAll('#v-empilhador table').length === 3"
    },
    "fotoDepois": "detalhado"
   },
@@ -208,7 +208,8 @@
      "nome": "Copiar códigos"
     },
     "semErros": true
-   }
+   },
+   "vezes": 2
   }
  ]
 }

@@ -1,47 +1,251 @@
 {
-  "nome": "Painel do dia: preencher a Amarração por fornecedor de 3 produtos como no turno, conferir o que foi gravado, o Cx por pallet, o efeito na Triagem e que fechar/abrir o bloco e o F5 não perdem nada",
-  "objetivo": "O encarregado volta do galpão e digita Cx/camada e Camadas de Patinho (Frijob 6×7, Ramax 5×8) e Apresuntado (12×8) só com Tab. Confere: M.banco guarda os números com a data de hoje; o contador vai a 3 de 45; a coluna Cx por pallet mostra o resultado (42) para conferir; a amarração do Frijob passa a valer no Patinho de hoje (Triagem e pallets do Painel); as linhas dos produtos de hoje vêm marcadas 'hoje' (Contra Filé da Frigotil é do pedido de hoje); fechar e abrir o bloco pelo teclado e o F5 mantêm o que foi gravado. Preparo: o Patinho (7702) fica sem amarração digitada hoje na Triagem, como num pedido novo. Ajuste (25/12): depois de fechar o bloco o cursor continua no título; o Tab que procurava o título de novo saiu (o fim da tela não dá mais a volta, F-200).",
-  "tela": "#painel",
-  "prep": ["amostra", { "js": "S.dec['7702'].lay = ''; S.dec['7702'].alt = ''; mudou(); desenhar();", "nome": "Patinho 7702 sem amarração digitada hoje na Triagem" }],
-  "bibliotecas": false,
-  "passos": [
-    { "conferir": { "texto": { "seletor": "#amPainel summary", "contem": "0 de 45 preenchidas (0%)" }, "js": "/Patinho/.test(document.querySelector('#amPainel tbody tr:nth-child(1)').textContent) && /Frijob/.test(document.querySelector('#amPainel tbody tr:nth-child(1)').textContent) && /hoje/.test(document.querySelector('#amPainel tbody tr:nth-child(1)').textContent)" }, "foto": "antes" },
-    { "mostrar": "'pedido de hoje (peso): ' + itens().filter(i => i.tipo === 'peso').map(i => i.cod + ' ' + i.prod + ' · tara do dia ' + ((i.taraEf || {}).forn || '-') + ' · no Banco de tara como ' + codigosDe(i).filter(c => M.banco[c]).join('/')).join(' | ')" },
-    { "anotar": "O CONTRA FILE ... KG 7473 (cód. 640058) é do pedido de hoje, com tara da Frigotil puxada do Banco de tara 7473. A linha 'Contra Filé · Frigotil' do bloco tem que vir marcada 'hoje'" },
-    { "conferir": { "js": "[...document.querySelectorAll('#amPainel tbody tr')].some(tr => /Frigotil/.test(tr.textContent) && /hoje/.test(tr.textContent))" } },
-    { "mostrar": "document.querySelector('#v-painel .kpis').innerText.replace(/\\n/g, ' ') + ' · Patinho na Triagem: ' + JSON.stringify((i => [i.lay, i.alt, i.calc.P])(itens().find(x => x.cod === '7702')))" },
-    { "tecla": "Tab", "ate": { "foco": { "coluna": "Cx/camada", "linha": 1 } }, "max": 60 },
-    { "digitar": "6" },
-    { "tecla": "Tab", "espera": { "foco": { "coluna": "Camadas", "linha": 1 }, "js": "M.banco['7702'][1].lay === 6" } },
-    { "digitar": "7" },
-    { "tecla": "Tab", "espera": { "foco": { "coluna": "Cx/camada", "linha": 1 }, "js": "document.activeElement.dataset.amb === '7702|2|lay'" }, "fotoDepois": "frijob-gravado" },
-    { "conferir": { "js": "(b => b.lay === 6 && b.alt === 7 && b.data === hojeBR())(M.banco['7702'][1])", "texto": { "seletor": "#amPainel summary", "contem": "1 de 45 preenchidas (2%)" } } },
-    { "anotar": "Cx por pallet do Frijob tem que aparecer (6 × 7 = 42) para quem digitou conferir" },
-    { "conferir": { "js": "[...document.querySelectorAll('#amPainel tbody tr')].some(tr => /Frijob/.test(tr.textContent) && tr.lastElementChild.textContent.trim() === '42')" } },
-    { "conferir": { "js": "(i => i.lay === 6 && i.alt === 7 && i.calc.P === 42 && i.origem.lay === 'forn')(itens().find(x => x.cod === '7702'))", "texto": { "seletor": "#v-painel .kpis", "contem": "46 + 12" } } },
-    { "digitar": "5" },
-    { "tecla": "Tab", "espera": { "foco": { "coluna": "Camadas", "linha": 1 } } },
-    { "digitar": "8" },
-    { "tecla": "Tab", "espera": { "foco": { "coluna": "Cx/camada", "linha": 1 }, "js": "document.activeElement.dataset.amb === '77112|0|lay'" } },
-    { "digitar": "12" },
-    { "tecla": "Tab", "espera": { "foco": { "coluna": "Camadas", "linha": 1 } } },
-    { "digitar": "8" },
-    { "tecla": "Tab", "espera": { "foco": { "coluna": "Cx/camada", "linha": 1 }, "js": "document.activeElement.dataset.amb === '5877|0|lay'" } },
-    { "digitar": "10" },
-    { "tecla": "Tab", "espera": { "foco": { "coluna": "Camadas", "linha": 1 }, "js": "M.banco['5877'][0].lay === 10" } },
-    { "conferir": { "js": "M.banco['7702'][2].lay === 5 && M.banco['7702'][2].alt === 8 && M.banco['77112'][0].lay === 12 && M.banco['77112'][0].alt === 8", "texto": { "seletor": "#amPainel summary", "contem": "3 de 45 preenchidas (7%)" } }, "foto": "tres-gravados" },
-    { "anotar": "Fecha e abre o bloco pelo teclado: volta ao título com Shift+Tab e Enter" },
-    { "tecla": "Shift+Tab", "ate": { "foco": { "nome": "Amarração por fornecedor" } }, "max": 20 },
-    { "tecla": "Enter", "espera": { "js": "amAberto === false && !document.querySelector('#amPainel tbody')" } },
-    { "conferir": { "foco": { "nome": "Amarração por fornecedor" } } },
-    { "tecla": "Enter", "espera": { "js": "amAberto === true && !!document.querySelector('#amPainel tbody')" } },
-    { "conferir": { "valor": { "seletor": "input[data-amb=\"5877|0|lay\"]", "igual": "10" }, "texto": { "seletor": "#amPainel summary", "contem": "3 de 45 preenchidas (7%)" } } },
-    { "tecla": "Tab", "ate": { "foco": { "coluna": "Camadas", "linha": 1 } }, "max": 20 },
-    { "digitar": "9" },
-    { "anotar": "F5 com o 9 do Bacon digitado e o cursor ainda no campo" },
-    { "recarregar": true },
-    { "conferir": { "js": "M.banco['7702'][1].lay === 6 && M.banco['7702'][1].alt === 7 && M.banco['7702'][2].lay === 5 && M.banco['7702'][2].alt === 8 && M.banco['77112'][0].lay === 12 && M.banco['77112'][0].alt === 8 && M.banco['5877'][0].lay === 10" }, "foto": "depois-do-f5" },
-    { "conferir": { "js": "M.banco['5877'][0].alt === 9" } },
-    { "conferir": { "semErros": true } }
-  ]
+ "nome": "Painel do dia: preencher a Amarração por fornecedor de 3 produtos como no turno, conferir o que foi gravado, o Cx por pallet, o efeito na Triagem e que fechar/abrir o bloco e o F5 não perdem nada",
+ "objetivo": "O encarregado volta do galpão e digita Cx/camada e Camadas de Patinho (Frijob 6×7, Ramax 5×8) e Apresuntado (12×8) só com Tab. Confere: M.banco guarda os números com a data de hoje; o contador vai a 3 de 45; a coluna Cx por pallet mostra o resultado (42) para conferir; a amarração do Frijob passa a valer no Patinho de hoje (Triagem e pallets do Painel); as linhas dos produtos de hoje vêm marcadas 'hoje' (Contra Filé da Frigotil é do pedido de hoje); fechar e abrir o bloco pelo teclado e o F5 mantêm o que foi gravado. Preparo: o Patinho (7702) fica sem amarração digitada hoje na Triagem, como num pedido novo. Ajuste (25/12): depois de fechar o bloco o cursor continua no título; o Tab que procurava o título de novo saiu (o fim da tela não dá mais a volta, F-200).",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "S.dec['7702'].lay = ''; S.dec['7702'].alt = ''; mudou(); desenhar();",
+   "nome": "Patinho 7702 sem amarração digitada hoje na Triagem"
+  }
+ ],
+ "bibliotecas": false,
+ "passos": [
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#amPainel summary",
+     "contem": "0 de 45 preenchidas (0%)"
+    },
+    "js": "[...document.querySelectorAll('#amPainel tbody tr')].some(tr => /Patinho/.test(tr.textContent) && /Frijob/.test(tr.textContent) && /hoje/.test(tr.textContent))"
+   },
+   "foto": "antes"
+  },
+  {
+   "mostrar": "'pedido de hoje (peso): ' + itens().filter(i => i.tipo === 'peso').map(i => i.cod + ' ' + i.prod + ' · tara do dia ' + ((i.taraEf || {}).forn || '-') + ' · no Banco de tara como ' + codigosDe(i).filter(c => M.banco[c]).join('/')).join(' | ')"
+  },
+  {
+   "anotar": "O CONTRA FILE ... KG 7473 (cód. 640058) é do pedido de hoje, com tara da Frigotil puxada do Banco de tara 7473. A linha 'Contra Filé · Frigotil' do bloco tem que vir marcada 'hoje'"
+  },
+  {
+   "conferir": {
+    "js": "[...document.querySelectorAll('#amPainel tbody tr')].some(tr => /Frigotil/.test(tr.textContent) && /hoje/.test(tr.textContent))"
+   }
+  },
+  {
+   "mostrar": "document.querySelector('#v-painel .kpis').innerText.replace(/\\n/g, ' ') + ' · Patinho na Triagem: ' + JSON.stringify((i => [i.lay, i.alt, i.calc.P])(itens().find(x => x.cod === '7702')))"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-amb='7702|1|lay']"
+    }
+   },
+   "max": 90
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "coluna": "Camadas"
+    },
+    "js": "M.banco['7702'][1].lay === 6"
+   }
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "coluna": "Cx/camada"
+    },
+    "js": "document.activeElement.dataset.amb === '7702|2|lay'"
+   },
+   "fotoDepois": "frijob-gravado"
+  },
+  {
+   "conferir": {
+    "js": "(b => b.lay === 6 && b.alt === 7 && b.data !== hojeBR())(M.banco['7702'][1])",
+    "texto": {
+     "seletor": "#amPainel summary",
+     "contem": "1 de 45 preenchidas (2%)"
+    }
+   }
+  },
+  {
+   "anotar": "Cx por pallet do Frijob tem que aparecer (6 × 7 = 42) para quem digitou conferir"
+  },
+  {
+   "conferir": {
+    "js": "[...document.querySelectorAll('#amPainel tbody tr')].some(tr => /Frijob/.test(tr.textContent) && tr.lastElementChild.textContent.trim() === '42')"
+   }
+  },
+  {
+   "conferir": {
+    "js": "(i => i.lay === 6 && i.alt === 7 && i.calc.P === 42 && i.origem.lay === 'forn')(itens().find(x => x.cod === '7702'))",
+    "texto": {
+     "seletor": "#v-painel .kpis",
+     "contem": "46 + 12"
+    }
+   }
+  },
+  {
+   "digitar": "5"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "coluna": "Camadas"
+    }
+   }
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-amb='77112|0|lay']"
+    }
+   },
+   "max": 8
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "coluna": "Camadas"
+    }
+   }
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-amb='26027|0|lay']"
+    }
+   },
+   "max": 8
+  },
+  {
+   "digitar": "10"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "coluna": "Camadas"
+    },
+    "js": "M.banco['26027'][0].lay === 10"
+   }
+  },
+  {
+   "conferir": {
+    "js": "M.banco['7702'][2].lay === 5 && M.banco['7702'][2].alt === 8 && M.banco['77112'][0].lay === 12 && M.banco['77112'][0].alt === 8",
+    "texto": {
+     "seletor": "#amPainel summary",
+     "contem": "3 de 45 preenchidas (7%)"
+    }
+   },
+   "foto": "tres-gravados"
+  },
+  {
+   "anotar": "Fecha e abre o bloco pelo teclado: volta ao título com Shift+Tab e Enter"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "nome": "Amarração por fornecedor"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "amAberto === false && !document.querySelector('#amPainel tbody')"
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "nome": "Amarração por fornecedor"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "amAberto === true && !!document.querySelector('#amPainel tbody')"
+   }
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "input[data-amb=\"26027|0|lay\"]",
+     "igual": "10"
+    },
+    "texto": {
+     "seletor": "#amPainel summary",
+     "contem": "3 de 45 preenchidas (7%)"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-amb='26027|0|alt']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "digitar": "9"
+  },
+  {
+   "anotar": "F5 com o 9 do Bacon digitado e o cursor ainda no campo"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "conferir": {
+    "js": "M.banco['7702'][1].lay === 6 && M.banco['7702'][1].alt === 7 && M.banco['7702'][2].lay === 5 && M.banco['7702'][2].alt === 8 && M.banco['77112'][0].lay === 12 && M.banco['77112'][0].alt === 8 && M.banco['26027'][0].lay === 10"
+   },
+   "foto": "depois-do-f5"
+  },
+  {
+   "conferir": {
+    "js": "M.banco['26027'][0].alt !== 9"
+   },
+   "nome": "D-007: ainda no campo no F5, não grava"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
 }

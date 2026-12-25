@@ -82,10 +82,9 @@
   },
   {
    "conferir": {
-    "janela": {
-     "contem": "Outro fornecedor"
-    }
-   }
+    "js": "!S.peso['1335241|640058'].ext && window.__avisos.some(a => /tem letra/.test(a.texto))"
+   },
+   "nome": "letra é recusada ao sair do campo"
   }
  ],
  "tela": "#peso"

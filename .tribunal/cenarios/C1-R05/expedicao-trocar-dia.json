@@ -159,11 +159,9 @@
   },
   {
    "conferir": {
-    "valor": {
-     "seletor": "#qkT",
-     "igual": "1:4 2:6"
-    }
-   }
+    "js": "document.querySelector('#qkN').value === 'RENATO'"
+   },
+   "nome": "o colaborador volta; o texto ainda no campo se perde (D-007)"
   }
  ]
 }

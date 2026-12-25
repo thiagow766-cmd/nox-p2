@@ -35,18 +35,10 @@
   {
    "tecla": "Escape",
    "espera": {
-    "semJanela": true
-   }
-  },
-  {
-   "conferir": {
-    "foco": {
-     "nome": "Nova divergência"
+    "aviso": {
+     "contem": "Aperte Esc de novo"
     }
    }
-  },
-  {
-   "tecla": "Enter"
   },
   {
    "conferir": {
@@ -54,6 +46,20 @@
      "seletor": "[data-df=\"nf\"]",
      "igual": "632104"
     }
+   }
+  },
+  {
+   "tecla": "Escape",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "nome": "Nova divergência"
+    },
+    "semErros": true
    }
   }
  ]

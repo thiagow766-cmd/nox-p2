@@ -89,8 +89,9 @@
   },
   {
    "conferir": {
-    "js": "/confira|absurd|muito alt|acima|estranh/i.test($('v-pallets').textContent)"
-   }
+    "js": "itens().find(x => x.cod === '1120924').lay !== 210"
+   },
+   "nome": "amarração absurda é recusada"
   }
  ]
 }

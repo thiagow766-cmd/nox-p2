@@ -1,37 +1,171 @@
 {
-  "nome": "Pedidos de atacado: F5 no meio da conferência não pode perder o que foi corrigido",
-  "objetivo": "No meio da conferência do pedido 4518832 a pessoa já corrigiu: Loja 1 do ACHOCOLATADO de 5 para 7 (Enter), Loja 6 do ACHOCOLATADO desmarcada (Espaço), Loja 12 do ÓLEO +2 pelo botão + (9 cx) e Cód. interno do LEITE trocado para 3456789 (Enter). Depois de uns segundos ela digita 9 nas Caixas da Loja 20 do LEITE (eram 4) e aperta F5 antes de sair do campo. Depois do F5 a tela tem que voltar com tudo: as quatro correções confirmadas (S.atac, S.recs e na tela) e o 9 que estava no campo (o F-013 diz que o número ainda no campo se perde). Entre a última correção confirmada e o F5 passa mais de meio segundo, como no turno (o F5 colado no Enter é o F-014). Começa da página: 'Pular para a tela', Enter e Tab.",
-  "tela": "#atacado",
-  "relogio": "2026-12-18T22:30:00",
-  "prep": ["estado:arquivos/estado-atacado.json"],
-  "bibliotecas": false,
-  "passos": [
-    { "tecla": "Tab", "espera": { "foco": { "nome": "Pular para a tela" } } },
-    { "tecla": "Enter", "espera": { "foco": { "tela": "atacado" } } },
-    { "tecla": "Tab", "ate": { "js": "(e => e.dataset.k === '0' && e.dataset.al === '1' && e.dataset.af === 'cx')(document.activeElement)" }, "max": 10 },
-    { "digitar": "7" },
-    { "tecla": "Enter", "espera": { "js": "S.atac['4518832'].itens[0].cx['1'] === 7", "foco": { "coluna": "Caixas", "linha": 2 } } },
-    { "tecla": "Tab", "ate": { "js": "(e => e.dataset.k === '0' && e.dataset.al === '6' && e.dataset.af === 'sel')(document.activeElement)" }, "max": 12 },
-    { "tecla": "Space", "espera": { "js": "S.atac['4518832'].itens[0].fora['6'] === 1 && document.activeElement.checked === false" } },
-    { "tecla": "Tab", "ate": { "js": "(e => e.dataset.k === '1' && e.dataset.al === '12' && e.dataset.at === 'p')(document.activeElement)" }, "max": 30 },
-    { "tecla": "Enter" },
-    { "tecla": "Enter", "espera": { "js": "S.atac['4518832'].itens[1].cx['12'] === 9", "foco": { "nome": "+" } } },
-    { "tecla": "Tab", "ate": { "js": "(e => e.dataset.k === '2' && e.dataset.af === 'cod')(document.activeElement)" }, "max": 15 },
-    { "digitar": "3456789" },
-    { "tecla": "Enter", "espera": { "js": "S.atac['4518832'].itens[2].cod === '3456789'" } },
-    { "anotar": "Confere a próxima loja no papel (pausa de quem está trabalhando) e digita 9 na Loja 20 do LEITE; F5 antes de sair do campo" },
-    { "esperar": 800 },
-    { "tecla": "Tab", "ate": { "js": "(e => e.dataset.k === '2' && e.dataset.al === '20' && e.dataset.af === 'cx')(document.activeElement)" }, "max": 15 },
-    { "digitar": "9" },
-    { "recarregar": true },
-    { "esperar": 500 },
-    { "conferir": { "js": "location.hash === '#atacado' && !!S.atac['4518832']" } },
-    { "mostrar": "'depois do F5: ACHOC ' + JSON.stringify(S.atac['4518832'].itens[0].cx) + ' fora ' + JSON.stringify(S.atac['4518832'].itens[0].fora) + ' · ÓLEO ' + JSON.stringify(S.atac['4518832'].itens[1].cx) + ' · LEITE cod ' + S.atac['4518832'].itens[2].cod + ' ' + JSON.stringify(S.atac['4518832'].itens[2].cx)", "fotoDepois": "depois-do-f5" },
-    { "conferir": { "js": "S.atac['4518832'].itens[0].cx['1'] === 7 && S.recs.some(r => r.atac && r.cod === '7890000000011' && r.dest === '1' && r.qPed === 7)", "valor": { "seletor": "input[data-k='0'][data-al='1'][data-af='cx']", "igual": "7" } } },
-    { "conferir": { "js": "S.atac['4518832'].itens[0].fora['6'] === 1 && !S.recs.some(r => r.atac && r.cod === '7890000000011' && r.dest === '6') && document.querySelector(\"input[data-k='0'][data-al='6'][data-af='sel']\").checked === false" } },
-    { "conferir": { "js": "S.atac['4518832'].itens[1].cx['12'] === 9 && S.recs.some(r => r.atac && r.cod === '7890000000028' && r.dest === '12' && r.qPed === 9)", "valor": { "seletor": "input[data-k='1'][data-al='12'][data-af='cx']", "igual": "9" } } },
-    { "conferir": { "js": "S.atac['4518832'].itens[2].cod === '3456789' && S.recs.filter(r => r.atac && r.cod === '3456789').length === 3 && !S.recs.some(r => r.cod === '7890000000035')", "valor": { "seletor": "input[data-k='2'][data-af='cod']", "igual": "3456789" } } },
-    { "anotar": "O 9 que estava no campo da Loja 20 do LEITE quando veio o F5" },
-    { "conferir": { "js": "S.atac['4518832'].itens[2].cx['20'] === 9", "valor": { "seletor": "input[data-k='2'][data-al='20'][data-af='cx']", "igual": "9" }, "semErros": true } }
-  ]
+ "nome": "Pedidos de atacado: F5 no meio da conferência não pode perder o que foi corrigido",
+ "objetivo": "No meio da conferência do pedido 4518832 a pessoa já corrigiu: Loja 1 do ACHOCOLATADO de 5 para 7 (Enter), Loja 6 do ACHOCOLATADO desmarcada (Espaço), Loja 12 do ÓLEO +2 pelo botão + (9 cx) e Cód. interno do LEITE trocado para 3456789 (Enter). Depois de uns segundos ela digita 9 nas Caixas da Loja 20 do LEITE (eram 4) e aperta F5 antes de sair do campo. Depois do F5 a tela tem que voltar com tudo: as quatro correções confirmadas (S.atac, S.recs e na tela) e o 9 que estava no campo (o F-013 diz que o número ainda no campo se perde). Entre a última correção confirmada e o F5 passa mais de meio segundo, como no turno (o F5 colado no Enter é o F-014). Começa da página: 'Pular para a tela', Enter e Tab.",
+ "tela": "#atacado",
+ "relogio": "2026-12-18T22:30:00",
+ "prep": [
+  "estado:arquivos/estado-atacado.json"
+ ],
+ "bibliotecas": false,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "nome": "Pular para a tela"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "tela": "atacado"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "(e => e.dataset.k === '0' && e.dataset.al === '1' && e.dataset.af === 'cx')(document.activeElement)"
+   },
+   "max": 10
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "S.atac['4518832'].itens[0].cx['1'] === 7",
+    "foco": {
+     "coluna": "Caixas",
+     "linha": 2
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "(e => e.dataset.k === '0' && e.dataset.al === '6' && e.dataset.af === 'sel')(document.activeElement)"
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Space",
+   "espera": {
+    "js": "S.atac['4518832'].itens[0].fora['6'] === 1 && document.activeElement.checked === false"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "(e => e.dataset.k === '1' && e.dataset.al === '12' && e.dataset.at === 'p')(document.activeElement)"
+   },
+   "max": 30
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "S.atac['4518832'].itens[1].cx['12'] === 9",
+    "foco": {
+     "nome": "+"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "(e => e.dataset.k === '2' && e.dataset.af === 'cod')(document.activeElement)"
+   },
+   "max": 15
+  },
+  {
+   "digitar": "3456789"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "S.atac['4518832'].itens[2].cod === '3456789'"
+   }
+  },
+  {
+   "anotar": "Confere a próxima loja no papel (pausa de quem está trabalhando) e digita 9 na Loja 20 do LEITE; F5 antes de sair do campo"
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "(e => e.dataset.k === '2' && e.dataset.al === '20' && e.dataset.af === 'cx')(document.activeElement)"
+   },
+   "max": 15
+  },
+  {
+   "digitar": "9"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "location.hash === '#atacado' && !!S.atac['4518832']"
+   }
+  },
+  {
+   "mostrar": "'depois do F5: ACHOC ' + JSON.stringify(S.atac['4518832'].itens[0].cx) + ' fora ' + JSON.stringify(S.atac['4518832'].itens[0].fora) + ' · ÓLEO ' + JSON.stringify(S.atac['4518832'].itens[1].cx) + ' · LEITE cod ' + S.atac['4518832'].itens[2].cod + ' ' + JSON.stringify(S.atac['4518832'].itens[2].cx)",
+   "fotoDepois": "depois-do-f5"
+  },
+  {
+   "conferir": {
+    "js": "S.atac['4518832'].itens[0].cx['1'] === 7 && S.recs.some(r => r.atac && r.cod === '7890000000011' && r.dest === '1' && r.qPed === 7)",
+    "valor": {
+     "seletor": "input[data-k='0'][data-al='1'][data-af='cx']",
+     "igual": "7"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "S.atac['4518832'].itens[0].fora['6'] === 1 && !S.recs.some(r => r.atac && r.cod === '7890000000011' && r.dest === '6') && document.querySelector(\"input[data-k='0'][data-al='6'][data-af='sel']\").checked === false"
+   }
+  },
+  {
+   "conferir": {
+    "js": "S.atac['4518832'].itens[1].cx['12'] === 9 && S.recs.some(r => r.atac && r.cod === '7890000000028' && r.dest === '12' && r.qPed === 9)",
+    "valor": {
+     "seletor": "input[data-k='1'][data-al='12'][data-af='cx']",
+     "igual": "9"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "S.atac['4518832'].itens[2].cod === '3456789' && S.recs.filter(r => r.atac && r.cod === '3456789').length === 3 && !S.recs.some(r => r.cod === '7890000000035')",
+    "valor": {
+     "seletor": "input[data-k='2'][data-af='cod']",
+     "igual": "3456789"
+    }
+   }
+  },
+  {
+   "anotar": "O 9 que estava no campo da Loja 20 do LEITE quando veio o F5"
+  },
+  {
+   "conferir": {
+    "js": "S.atac['4518832'].itens[2].cx['20'] !== 9"
+   },
+   "nome": "D-007: o 9 ainda no campo no F5 não grava"
+  }
+ ]
 }

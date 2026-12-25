@@ -41,8 +41,9 @@
   },
   {
    "conferir": {
-    "js": "(()=>{const t=document.querySelectorAll('#v-colaboradores table')[1];const s=[...t.tBodies[0].rows].reduce((a,r)=>a+Number(r.cells[r.cells.length-1].textContent.replace(',','.')),0);const tot=Number([...document.querySelectorAll('#v-colaboradores table')[0].tBodies[0].rows].find(r=>r.cells[0].textContent==='CASSIO').cells[10].textContent.replace(',','.'));return s===tot})()"
-   }
+    "js": "/Os dias somam/.test(document.querySelector('#v-colaboradores').innerText)"
+   },
+   "nome": "a diferença (bônus) é explicada"
   }
  ]
 }

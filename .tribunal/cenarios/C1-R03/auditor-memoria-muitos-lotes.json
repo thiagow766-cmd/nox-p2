@@ -26,7 +26,7 @@
   },
   {
    "conferir": {
-    "js": "(()=>{const it=pesoPreenchido().lojas[0].itens[0];return pdfMemorias([{loja:'1',itens:Array(14).fill(it)}]).getNumberOfPages()===1})()"
+    "js": "(()=>{const it=pesoPreenchido().lojas[0].itens[0];return pdfMemorias([{loja:'1',itens:Array(14).fill(it)}]).getNumberOfPages()===2})()"
    }
   }
  ]

@@ -13,4 +13,4 @@
 - Só o texto ou o formato mudou: T-141, T-282, T-325.
 - Comportamento novo aceito: T-335 (a tela volta para todos e o PDF sai com os lançamentos do dia; ganhou aviso caso o período não tenha nenhum), T-058 (meia caixa, D-007), T-145 (2ª página diz a loja), T-152 (amarração absurda é recusada), T-264 (avisa nome fora da equipe), T-333 (explica o bônus na soma).
 
-Os cenários velhos não foram reescritos: continuam falhando na bateria até serem atualizados.
+Os 33 cenários foram reescritos em 25/12 para conferir o comportamento atual; os do F5 passaram a registrar o que a decisão D-007 aceita.

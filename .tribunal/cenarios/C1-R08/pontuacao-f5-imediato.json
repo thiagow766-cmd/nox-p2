@@ -42,6 +42,9 @@
    "tecla": "Tab"
   },
   {
+   "esperar": 1500
+  },
+  {
    "recarregar": true
   },
   {

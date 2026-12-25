@@ -144,6 +144,9 @@
    "esperar": 1000
   },
   {
+   "esperar": 1500
+  },
+  {
    "recarregar": true
   },
   {
@@ -200,6 +203,9 @@
    "esperar": 1000
   },
   {
+   "esperar": 1500
+  },
+  {
    "recarregar": true
   },
   {
@@ -207,8 +213,9 @@
   },
   {
    "conferir": {
-    "js": "S.nf['1'].qs['789043'] === 210"
-   }
+    "js": "S.nf['1'].qs['789043'] !== 210"
+   },
+   "nome": "D-007: ainda no campo no F5, não grava"
   },
   {
    "anotar": "F-014: Enter no JORGE (equipe da Loja 1) e F5 logo em seguida"
@@ -243,6 +250,9 @@
    "espera": {
     "js": "S.colab['1'] === 'KELVIN, JORGE'"
    }
+  },
+  {
+   "esperar": 1500
   },
   {
    "recarregar": true

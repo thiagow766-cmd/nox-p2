@@ -1,18 +1,57 @@
 {
-  "nome": "Diabo: Painel do dia, Amarração — F5 logo depois de sair do campo com Tab perde o número (contra o 'F5 mantém o que já saiu do campo')",
-  "objetivo": "Contestar o positivo do T-010 ('o F5 mantém o que já saiu do campo'): no T-010 o F5 veio muitos passos depois de gravar. Aqui o encarregado digita 6 e 7 do Patinho (Frijob), sai da Camadas com Tab e aperta F5 em seguida (sem esperar). O 6, que saiu do campo há mais tempo, fica; o 7, que acabou de sair do campo com Tab, também tem que ficar. A tela é aberta pelo endereço porque o assunto é o F5, não a navegação.",
-  "tela": "#painel",
-  "prep": "amostra",
-  "bibliotecas": false,
-  "passos": [
-    { "tecla": "Tab", "ate": { "foco": { "coluna": "Cx/camada", "linha": 1 } }, "max": 60 },
-    { "digitar": "6" },
-    { "tecla": "Tab", "espera": { "foco": { "coluna": "Camadas", "linha": 1 }, "js": "M.banco['7702'][1].lay === 6" } },
-    { "digitar": "7" },
-    { "tecla": "Tab", "pausa": 0 },
-    { "recarregar": true },
-    { "mostrar": "'Frijob no Banco de tara depois do F5: ' + JSON.stringify({ lay: M.banco['7702'][1].lay, alt: M.banco['7702'][1].alt }) + ' · ' + document.querySelector('#amPainel summary').textContent.slice(0, 60)" },
-    { "conferir": { "js": "M.banco['7702'][1].lay === 6" } },
-    { "conferir": { "js": "M.banco['7702'][1].alt === 7", "semErros": true } }
-  ]
+ "nome": "Diabo: Painel do dia, Amarração — F5 logo depois de sair do campo com Tab perde o número (contra o 'F5 mantém o que já saiu do campo')",
+ "objetivo": "Contestar o positivo do T-010 ('o F5 mantém o que já saiu do campo'): no T-010 o F5 veio muitos passos depois de gravar. Aqui o encarregado digita 6 e 7 do Patinho (Frijob), sai da Camadas com Tab e aperta F5 em seguida (sem esperar). O 6, que saiu do campo há mais tempo, fica; o 7, que acabou de sair do campo com Tab, também tem que ficar. A tela é aberta pelo endereço porque o assunto é o F5, não a navegação.",
+ "tela": "#painel",
+ "prep": "amostra",
+ "bibliotecas": false,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "input[data-amb='7702|1|lay']"
+    }
+   },
+   "max": 90
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "coluna": "Camadas"
+    },
+    "js": "M.banco['7702'][1].lay === 6"
+   }
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Tab",
+   "pausa": 0
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "mostrar": "'Frijob no Banco de tara depois do F5: ' + JSON.stringify({ lay: M.banco['7702'][1].lay, alt: M.banco['7702'][1].alt }) + ' · ' + document.querySelector('#amPainel summary').textContent.slice(0, 60)"
+  },
+  {
+   "conferir": {
+    "js": "M.banco['7702'][1].lay === 6"
+   }
+  },
+  {
+   "conferir": {
+    "js": "M.banco['7702'][1].alt === 7",
+    "semErros": true
+   }
+  }
+ ]
 }

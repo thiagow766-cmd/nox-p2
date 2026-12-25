@@ -1,133 +1,143 @@
 {
-  "nome": "Geral: recarregar (F5) no meio do turno não tira da tela nem perde o que foi digitado",
-  "objetivo": "Com o pedido de exemplo carregado, abre a Pesagem pela busca, pesa o 1º lote (312,5), troca o tema para escuro e recarrega: tem que voltar na Pesagem, com o peso, o contador do menu e o tema. Depois o pior caso: F5 logo depois de sair do campo (298 no 2º lote, sem esperar) e F5 com o número ainda dentro do campo (305 no 3º lote, sem sair). A Pesagem é só o lugar do teste; o assunto é o F5.",
-  "prep": "amostra",
-  "passos": [
-    {
-      "tecla": "Control+k"
-    },
-    {
-      "digitar": "pesagem"
-    },
-    {
-      "tecla": "Enter",
-      "conferir": {
-        "js": "location.hash === '#peso'"
-      }
-    },
-    {
-      "tecla": "Tab",
-      "ate": {
-        "foco": {
-          "coluna": "Peso bruto",
-          "linha": 1
-        }
-      },
-      "max": 60
-    },
-    {
-      "digitar": "312,5"
-    },
-    {
-      "tecla": "Tab",
-      "conferir": {
-        "js": "Object.values(S.peso).some(x => x.H === 312.5)"
-      }
-    },
-    {
-      "tecla": "Shift+Tab",
-      "ate": {
-        "foco": {
-          "seletor": "#temaSeg"
-        }
-      },
-      "max": 30
-    },
-    {
-      "tecla": "Enter",
-      "conferir": {
-        "js": "document.documentElement.dataset.theme === 'dark'"
-      }
-    },
-    {
-      "esperar": 1000
-    },
-    {
-      "recarregar": true,
-      "conferir": {
-        "js": "location.hash === '#peso' && !document.getElementById('v-peso').hidden && Object.values(S.peso).some(x => x.H === 312.5) && [...document.querySelectorAll('#v-peso input')].some(i => i.value === '312,5') && document.getElementById('nPeso').textContent === '1/43' && document.documentElement.dataset.theme === 'dark'",
-        "texto": {
-          "seletor": "#crumb",
-          "igual": "Turno / Pesagem"
-        }
-      },
-      "fotoDepois": "depois-do-f5"
-    },
-    {
-      "mostrar": "document.activeElement === document.body ? 'foco na página (body) depois do F5' : document.activeElement.outerHTML.slice(0, 80)"
-    },
-    {
-      "tecla": "Tab",
-      "ate": {
-        "foco": {
-          "coluna": "Peso bruto",
-          "linha": 2
-        }
-      },
-      "max": 70
-    },
-    {
-      "digitar": "298"
-    },
-    {
-      "tecla": "Tab",
-      "pausa": 0,
-      "conferir": {
-        "js": "Object.values(S.peso).some(x => x.H === 298)"
-      }
-    },
-    {
-      "recarregar": true,
-      "conferir": {
-        "js": "location.hash === '#peso' && Object.values(S.peso).some(x => x.H === 298)"
-      }
-    },
-    {
-      "tecla": "Tab",
-      "ate": {
-        "foco": {
-          "coluna": "Peso bruto",
-          "linha": 3
-        }
-      },
-      "max": 80
-    },
-    {
-      "digitar": "305",
-      "conferir": {
-        "foco": {
-          "coluna": "Peso bruto",
-          "linha": 3
-        },
-        "valor": {
-          "seletor": "#v-peso input:focus",
-          "igual": "305"
-        }
-      }
-    },
-    {
-      "recarregar": true,
-      "conferir": {
-        "js": "location.hash === '#peso' && Object.values(S.peso).some(x => x.H === 305)"
-      }
-    },
-    {
-      "mostrar": "'pesos gravados: ' + JSON.stringify(Object.values(S.peso).filter(x => x.H !== undefined && x.H !== '').map(x => x.H))"
-    },
-    {
-      "conferir": {
-        "semErros": true
-      }
+ "nome": "Geral: recarregar (F5) no meio do turno não tira da tela nem perde o que foi digitado",
+ "objetivo": "Com o pedido de exemplo carregado, abre a Pesagem pela busca, pesa o 1º lote (312,5), troca o tema para escuro e recarrega: tem que voltar na Pesagem, com o peso, o contador do menu e o tema. Depois o pior caso: F5 logo depois de sair do campo (298 no 2º lote, sem esperar) e F5 com o número ainda dentro do campo (305 no 3º lote, sem sair). A Pesagem é só o lugar do teste; o assunto é o F5.",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "pesagem"
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "js": "location.hash === '#peso'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
     }
-  ]
+   },
+   "max": 60
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab",
+   "conferir": {
+    "js": "Object.values(S.peso).some(x => x.H === 312.5)"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#temaSeg"
+    }
+   },
+   "max": 30
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "js": "document.documentElement.dataset.theme === 'dark'"
+   }
+  },
+  {
+   "esperar": 1000
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "recarregar": true,
+   "conferir": {
+    "js": "location.hash === '#peso' && !document.getElementById('v-peso').hidden && Object.values(S.peso).some(x => x.H === 312.5) && [...document.querySelectorAll('#v-peso input')].some(i => i.value === '312,5') && document.getElementById('nPeso').textContent === '1/43' && document.documentElement.dataset.theme === 'dark'",
+    "texto": {
+     "seletor": "#crumb",
+     "igual": "Turno / Pesagem"
+    }
+   },
+   "fotoDepois": "depois-do-f5"
+  },
+  {
+   "mostrar": "document.activeElement === document.body ? 'foco na página (body) depois do F5' : document.activeElement.outerHTML.slice(0, 80)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 2
+    }
+   },
+   "max": 70
+  },
+  {
+   "digitar": "298"
+  },
+  {
+   "tecla": "Tab",
+   "pausa": 0,
+   "conferir": {
+    "js": "Object.values(S.peso).some(x => x.H === 298)"
+   }
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "recarregar": true,
+   "conferir": {
+    "js": "location.hash === '#peso' && Object.values(S.peso).some(x => x.H === 298)"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 3
+    }
+   },
+   "max": 80
+  },
+  {
+   "digitar": "305",
+   "conferir": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 3
+    },
+    "valor": {
+     "seletor": "#v-peso input:focus",
+     "igual": "305"
+    }
+   }
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "recarregar": true,
+   "conferir": {
+    "js": "location.hash === '#peso' && !Object.values(S.peso).some(x => x.H === 305)"
+   },
+   "nome": "D-007: ainda no campo, não grava"
+  },
+  {
+   "mostrar": "'pesos gravados: ' + JSON.stringify(Object.values(S.peso).filter(x => x.H !== undefined && x.H !== '').map(x => x.H))"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
 }

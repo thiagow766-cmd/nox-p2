@@ -69,6 +69,26 @@
   {
    "tecla": "Enter",
    "espera": {
+    "janela": {
+     "contem": "Conferir antes de gerar"
+    },
+    "foco": {
+     "nome": "Cancelar"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "nome": "Gerar mesmo assim"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
     "aviso": {
      "contem": "MEMORIA_CALCULO_LOJA_1"
     }
