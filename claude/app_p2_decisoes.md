@@ -409,3 +409,4 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
 - v0.29.30: quadro "Quem ajudou o empilhador", separado de "Quem desceu", 1 ponto por palete puxado e 1 por organizar o setor (editável em Pontuação).
 - v0.29.30: Pallets 3D com paletes estimados por loja e aviso de carregamento; caminhão de 15 paletes (editável).
 - Recusados por ora (25/12): aviso de peso longe do pedido, quadro "ficou de fora", mudar o botão "Nunca separar".
+- v0.29.31: folha impressa do Empilhador, sem nada dividido ainda, sai com o total a descer (saía zerada no peso); estimativa de paletes conta o peso antes de informar o que desceu.

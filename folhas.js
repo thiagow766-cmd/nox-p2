@@ -33,9 +33,12 @@ function estimativaPaletes(l) {
   const soma = { uni: 0, atac: 0, peso: 0 }, tem = {}, faltam = [];
   itens().forEach(i => {
     if (!(n_(i.lojas[l]) > 0) || i.tipo === 'nao_separar') return;
-    const c = i.calc, cx = c && c.porLoja ? c.porLoja[l] : null;
+    const c = i.calc;
+    let cx = c && c.porLoja ? c.porLoja[l] : null;
     if (i.tipo !== 'unidade' && i.tipo !== 'peso') { faltam.push(i.prod + ' (a classificar na Triagem)'); return; }
     const g = i.tipo === 'peso' ? 'peso' : i.d && i.d.atac ? 'atac' : 'uni'; tem[g] = 1;
+    // peso antes de informar o que desceu: conta as caixas que o pedido da loja precisa, não zero
+    if (i.tipo === 'peso' && !pos(i.caixas)) { const d = c && c.aviso && c.aviso.desejo ? c.aviso.desejo[l] : 0; cx = pos(i.kgcx) && d > 0 ? Math.max(1, Math.round(d / i.kgcx)) : null; }
     if (cx === 0) return;
     const f = [!pos(i.lay) || !pos(i.alt) ? 'amarração' : '', cx == null || cx === undefined ? (i.tipo === 'peso' ? 'caixas ou kg da caixa' : 'Un/cx') : ''].filter(Boolean);
     if (f.length) faltam.push(i.prod + ' (falta ' + f.join(' e ') + ')'); else soma[g] += cx / (i.lay * i.alt);
@@ -166,7 +169,7 @@ function medirGrupo(G, s, PW) { const d = new jspdf.jsPDF({ unit: 'pt', format: 
 /* Pedido do dono (25/12): na folha do Empilhador sai só a quantidade dividida entre as lojas; o que ficou para separar depois não entra. */
 function soDividido(i) {
   const c = i.calc || {}, L = Object.values(c.porLoja || {}); if (c.cx == null || !L.length) return i;
-  const cx = L.reduce((a, v) => a + n_(v), 0); if (cx === c.cx) return i;
+  const cx = L.reduce((a, v) => a + n_(v), 0); if (!cx || cx === c.cx) return i;   // nada dividido ainda: sai o total a descer (é com ele que se descem os pallets)
   const calc = Object.assign({}, c, { cx }); if (c.P) { calc.n = Math.floor(cx / c.P); calc.rest = cx % c.P; }
   return Object.assign({}, i, { calc });
 }
