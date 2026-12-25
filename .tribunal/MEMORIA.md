@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 25/12/2026, 16:51 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 decisão(ões), 436 teste(s) salvos
+Atualizada em 25/12/2026, 16:54 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 decisão(ões), 436 teste(s) salvos
 
 ## Onde paramos
 
@@ -10,7 +10,7 @@ Atualizada em 25/12/2026, 16:51 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 
 - **Última fechada:** C1-REL1 · Relatório final do ciclo 1 gerado, revisado pelo Juiz (no rascunho) e pelo Diabo, com as correções aplicadas. Versão pública em .tribunal/relatorios/C1-relatorio.md.
 - **Rodadas do Tribunal no ciclo:** 10 de 10 · próximas etapas: Red Team e relatório final
 
-## Corrigidos aguardando re-teste (142)
+## Corrigidos aguardando re-teste (144)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -65,6 +65,7 @@ Atualizada em 25/12/2026, 16:51 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 
 | F-039 | média | Painel do dia | não funciona como deveria | Painel do dia: o passo '4. Separação das lojas' nunca fica feito quando alguma loja só pediu peso — ela não tem onde anotar 'quem separou (unidades)', e o passo conta só isso | corrigido | C1-R01 |
 | F-040 | média | Triagem | não funciona como deveria | Checklist do Novo dia acusa 'Sem quem separou: peso da loja …' em todas as lojas de peso, mesmo com o THIAGO marcado (padrão) na Separação e lançado em PESOS | corrigido | C1-R01 |
 | F-043 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida: produto de hoje que está em 'Nunca separar' aparece no Ctrl+K, mas o Enter abre a Triagem com 'Nada nesta aba' | corrigido | C1-R01 |
+| F-047 | média | Painel do dia | acréscimo para ficar mais eficiente | Painel do dia e checklist do Novo dia dão a Memória de cálculo como gerada mesmo depois que a pesagem muda: ninguém é avisado de que a memória que foi para a loja ficou velha | corrigido | C1-R01 |
 | F-048 | média | Triagem | acréscimo para ficar mais eficiente | Triagem: setas para andar entre os cartões (↑ ↓ vão ao mesmo botão do cartão de cima ou de baixo, ← → entre os botões do cartão) e cada fileira de botões de loja vira uma parada só do Tab | corrigido | C1-R01 |
 | F-049 | média | Triagem | acréscimo para ficar mais eficiente | Triagem: Ctrl+Enter leva ao próximo produto pendente (a classificar ou com campo que falta), já com o cartão aberto e o cursor no campo amarelo; resolver uma pendência custou 87 teclas na R01 | corrigido | C1-R01 |
 | F-099 | média | Memória de cálculo | acréscimo para ficar mais eficiente | Memória de cálculo: depois do Novo dia não há como reimprimir a memória de ontem sem reabrir o turno com senha de administrador | corrigido | C1-R03 |
@@ -83,6 +84,7 @@ Atualizada em 25/12/2026, 16:51 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 
 | F-142 | média | Folhas e PDFs | não funciona como deveria | Folha de separação: loja com mais linhas que a página continua em folhas sem o número da loja | corrigido | C1-R04 |
 | F-143 | média | Folhas e PDFs | não funciona como deveria | Resumo do dia: loja desmarcada no atacado não aparece e a folha afirma 'Nenhuma loja fora hoje' | corrigido | C1-R04 |
 | F-144 | média | Folhas e PDFs | não funciona como deveria | Folha 'Não separar hoje': se uma loja já tinha sido tirada antes, a quantidade e o nº de lojas saem menores que o pedido | corrigido | C1-R04 |
+| F-146 | média | Folhas e PDFs | acréscimo para ficar mais eficiente | Empilhador: item fora da pré não entra nas folhas do Empilhador nem no total de caixas a descer | corrigido | C1-R04 |
 | F-153 | média | Folhas e PDFs | não funciona como deveria | Folhas e PDFs: seta, visto ou emoji digitados na observação da loja saem como lixo na Folha de separação (→ vira !’ e 👍 vira Ø=ÜM), sem aviso | corrigido | C1-R04 |
 | F-154 | média | Folhas e PDFs | não funciona como deveria | Resumo do dia (PDF): 'Volumes a separar hoje' soma unidades, caixas do atacado e quilos num número só (40.638 un + 65 cx + 7.960 kg = 48.663) | corrigido | C1-R04 |
 | F-155 | média | Modo TV | layout / visual | Modo TV: no mês com as 32 lojas o mapa de calor é cortado embaixo e as últimas lojas não aparecem (a TV não rola) | corrigido | C1-R05 |
@@ -157,20 +159,18 @@ Atualizada em 25/12/2026, 16:51 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 
 | F-299 | baixa | Segurança e login | não funciona como deveria | Tela travada pelo Alt+L diz 'Ficou 15 minutos sem uso', mesmo tendo sido travada na hora | corrigido | C1-R11 |
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
 
-## Abertos (18)
+## Abertos (16)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
 | F-026 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Testar na R09 (com login): Ctrl+Z no Painel do dia e em outras telas 'só de ver' não faz nada, sem aviso, para quem não é administrador | aberto | C1-R01 |
 | F-044 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Testar junto com os consertos do F-003 e do F-004: o cursor nunca pode pousar sozinho no Turno da Triagem (um número digitado ali troca o dia do turno, como no F-032); a busca de produto tem que pousar dentro do cartão do produto | aberto | C1-R01 |
-| F-047 | média | Painel do dia | acréscimo para ficar mais eficiente | Painel do dia e checklist do Novo dia dão a Memória de cálculo como gerada mesmo depois que a pesagem muda: ninguém é avisado de que a memória que foi para a loja ficou velha | aberto | C1-R01 |
 | F-050 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Teste fixo para todas as telas: nada que o app esconde (atributo hidden) pode aparecer; o mesmo erro já apareceu no menu (v0.22.0) e em dois botões (F-016) | aberto | C1-R01 |
 | F-051 | média | Triagem | ideia de teste | Testar 'Dividir por loja' só com teclado e conferir que a soma das caixas das lojas fecha com as Caixas que desceram (Fixar cx, Mandar só o pedido, − / + repetido): nenhum teste cobre a divisão que decide quanto cada loja recebe | aberto | C1-R01 |
 | F-053 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Testar: no Ctrl+K, digitar só o número da loja (ex.: 3) num turno do tamanho real pode não mostrar a loja — os produtos vêm antes e a lista corta em 40 | aberto | C1-R01 |
 | F-082 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Conferir no Chrome de verdade (aba comum e app instalado): o Tab no último campo da página volta para o item anterior? No robô, desde a v0.29.8, a Triagem com a aba vazia fica num ciclo (#busca ↔ 'Copiar códigos') e o Tab nunca sai da página | aberto | C1-R02 |
 | F-095 | média | Empilhador | ideia de teste | T-051 e T-074 passaram mas não provam o ↓ e o Enter no 'Quem desceu' do Chrome de verdade: com a lista de nomes aberta, o ↓ escolhe a sugestão e o Enter numa sugestão marcada não chega ao app | aberto | C1-R02 |
 | F-110 | média | Pesagem | acréscimo para ficar mais eficiente | Pesagem: comparar o líquido do lote com a Qtde pedida e avisar quando ficar muito longe (pega peso 1.000 ou 100 vezes errado mesmo sem média de caixa) | aberto | C1-R03 |
-| F-146 | média | Folhas e PDFs | acréscimo para ficar mais eficiente | Empilhador: item fora da pré não entra nas folhas do Empilhador nem no total de caixas a descer | aberto | C1-R04 |
 | F-147 | média | Folhas e PDFs | ideia de teste | Testar o fechamento das contas: cada folha, PDF e Pallets 3D tem de somar o pedido ou dizer quanto ficou de fora | aberto | C1-R04 |
 | F-148 | média | Folhas e PDFs | acréscimo para ficar mais eficiente | Folhas e Pallets 3D: um quadro único 'Ficou de fora' antes de imprimir, com o que não entrou e o caminho para resolver | aberto | C1-R04 |
 | F-149 | média | Folhas e PDFs | organização da tela | Folhas e PDFs: o botão 'Baixar PDF do dia (tudo)' não leva a Folha de separação, e quem imprime por ele pode ficar sem ela | aberto | C1-R04 |

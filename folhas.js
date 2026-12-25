@@ -93,10 +93,13 @@ const FOLHAS = {
       const rows = g[1].map(i => { sP += i.total; sC += i.calc.cx || 0; return R([i.cod, i.prod, nf(i.total) + ' ' + unid(i), i.calc.cx == null ? '—' : nf(i.calc.cx), i.calc.cx == null ? (i.tipo === 'peso' ? 'falta caixas que desceram ou kg/cx' : 'falta Un/cx') : palTxt(i.calc, i.lay, i.alt) || 'falta amarração', S.emp[i.cod] ? 'OK' : '']); });
       tC += sC; rows.push(R(['Subtotal ' + g[0], '', somaPedido(g[1]), nf(sC), '', ''], 'tot'));
       bl.push({ titulo: g[0], cols: ['Cód.', 'Produto', 'Pedido', 'Caixas a descer', 'Pallets (amarração)', 'Conferido'], w: [50, 0, 70, 70, 190, 60], num: [2, 3], rows }); });
+    const F = empFora();
+    if (F.length) { const sc = F.reduce((a, o) => a + (o.calc.cx || 0), 0); tC += sc;
+      bl.push({ titulo: 'Fora da pré', cols: ['Cód.', 'Produto', 'Pedido', 'Caixas a descer', 'Pallets (amarração)', 'Conferido'], w: [50, 0, 70, 70, 190, 60], num: [3], rows: F.map(o => R([o.cod, o.prod, foraPedido(o), o.calc.cx == null ? '—' : nf(o.calc.cx), foraPallets(o), S.emp[o.chave] ? 'OK' : ''])).concat([R(['Subtotal Fora da pré', '', '', nf(sc), '', ''], 'tot')]) }); }
     if (bl.length) bl[bl.length - 1].depois = ['TOTAL GERAL: ' + nf(tC) + ' caixas · Conferente: ______________________'];
     return { titulo: 'Relatório de separação e conferência', sub: 'Unitário e Peso · quantidade a descer em caixas e montagem dos pallets', blocos: bl }; } },
   ep: { nome: 'Empilhador — pallets a descer', ori: 'l', nota: 'Só código, produto e quantidade de pallets (maior primeiro).', fazer() {
-    const T = itens().filter(i => i.tipo === 'unidade' || i.tipo === 'peso').map(soDividido).map(i => ({ i, t: palCurto(i.calc) })).sort((a, b) => (b.t === null ? -1 : b.i.calc.cx / b.i.calc.P) - (a.t === null ? -1 : a.i.calc.cx / a.i.calc.P));
+    const T = itens().filter(i => i.tipo === 'unidade' || i.tipo === 'peso').map(soDividido).concat(empFora().map(o => Object.assign({}, o, { prod: o.prod + ' (fora da pré)' }))).map(i => ({ i, t: palCurto(i.calc) })).sort((a, b) => (b.t === null ? -1 : b.i.calc.cx / b.i.calc.P) - (a.t === null ? -1 : a.i.calc.cx / a.i.calc.P));
     const ch = T.reduce((t, x) => t + (x.t === null ? 0 : x.i.calc.n), 0), inc = T.filter(x => x.t !== null && x.i.calc.rest).length;
     return { titulo: 'Empilhador — pallets a descer', blocos: !T.length ? [] : [{ cols: ['Cód.', 'Produto', 'Pallets'], w: [70, 0, 220], num: [], fonte: 12, rows: T.map(x => R([x.i.cod, x.i.prod, x.t === null ? (x.i.calc.cx == null ? 'falta caixas ou Un/cx' : 'falta amarração/altura') : x.t])).concat([R(['TOTAL', T.length + ' produtos', ch + ' pallets' + (inc ? ' + ' + inc + ' incompletos' : '')], 'tot')]) }] }; } },
   res: { nome: 'Resumo do dia', ori: 'l', nota: 'Números do turno como estão agora: pedido, caixas a descer, kg pesado, o que ficou fora e os itens fora da pré.', fazer() {
@@ -173,6 +176,15 @@ function soDividido(i) {
   const calc = Object.assign({}, c, { cx }); if (c.P) { calc.n = Math.floor(cx / c.P); calc.rest = cx % c.P; }
   return Object.assign({}, i, { calc });
 }
+/* Pedido do dono (25/12): o item fora da pré também desce pelo Empilhador. Junta por produto; amarração vem do cadastro. */
+function empFora() {
+  const out = {};
+  (S.fora || []).forEach(a => { const k = a.cod || a.prod, p = (M.pal || {})[a.cod] || {}, o = out[k] = out[k] || { chave: 'F_' + k, cod: a.cod || '', prod: a.prod, lojas: [], un: 0, cx: 0, lay: p.lay, alt: p.alt };
+    const u = n_(a.uncx) || n_(p.uncx); o.lojas.push(a.loja); o.un += n_(a.un); o.cx += n_(a.cx) || (u > 0 ? Math.ceil(n_(a.un) / u) : 0); });
+  return Object.values(out).map(o => { const P = pos(o.lay) && pos(o.alt) ? o.lay * o.alt : null, c = { cx: o.cx || null, P: P && o.cx ? P : null, n: 0, rest: 0 }; if (c.P) { c.n = Math.floor(o.cx / P); c.rest = o.cx % P; } return Object.assign(o, { calc: c }); });
+}
+const foraPedido = o => (o.un ? nf(o.un) + ' un' : nf(o.cx) + ' cx') + ' · loja ' + ordL(Object.fromEntries(o.lojas.map(l => [l, 1]))).join(', ');
+const foraPallets = o => o.calc.cx == null ? 'falta a quantidade de caixas' : palTxt(o.calc, o.lay, o.alt) || 'falta amarração';
 function desenharFolhaPdf(doc, F, primeira, semMarca) {
   if (F.desenho) { if (!primeira) doc.addPage(); F.desenho(doc); doc.__semMarca = Object.assign(doc.__semMarca || {}, { [doc.getNumberOfPages()]: 1 }); return; }
   const PW = doc.internal.pageSize.getWidth(), PH = doc.internal.pageSize.getHeight(), XR = PW - 32, util = PH - 36 - 84;

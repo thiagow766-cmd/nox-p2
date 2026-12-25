@@ -34,7 +34,8 @@ TELAS.memoria = function () {
   if (!D.lojas.length) { $('v-memoria').innerHTML = h + semDados(S.recs.length ? 'Nenhum peso bruto digitado ainda. Preencha a <a href="#peso">Pesagem</a> primeiro.' : undefined); return; }
   if (sp.length) h += '<p class="msg bad">Ainda falta pesar: ' + sp.map(l => 'Loja ' + esc(l) + ' (' + D.semPeso[l] + ')').join(', ') + '. Essas linhas ficam fora da memória.</p>';
   const P = mcProblemas(D); if (P.length) h += '<p class="msg bad">Confira antes de emitir a nota:<br>' + P.slice(0, 10).map(esc).join('<br>') + (P.length > 10 ? '<br>e mais ' + (P.length - 10) : '') + '</p>';
-  if (S.mcTs) h += '<p class="hint">Memória marcada como gerada em ' + esc(S.mcTs) + '.</p>';
+  if (memoriaVelha()) h += '<p class="msg bad" id="mcVelha">A pesagem mudou depois da memória gerada em ' + esc(S.mcTs) + '. Gere a memória de novo.</p>';
+  else if (S.mcTs) h += '<p class="hint">Memória marcada como gerada em ' + esc(S.mcTs) + '.</p>';
   h += '<h2>Resumo para emissão de nota — peso líquido</h2><div class="grid2">' + D.lojas.map(l => { const t = l.itens.reduce((a, i) => a + calcVals(i).liq, 0);
     return '<div class="tw"><table class="lt"><thead><tr><th colspan="3">Loja destino ' + esc(l.loja) + '</th></tr><tr><th>Nº pré-transf.</th><th>Produto</th><th class="n">Peso líquido</th></tr></thead><tbody>' + l.itens.map(i => '<tr><td>' + esc(i.pre) + '</td><td class="w">' + esc(i.prod) + '</td><td class="n">' + f3(calcVals(i).liq) + '</td></tr>').join('') + '<tr class="tot"><td>Total da loja ' + esc(l.loja) + '</td><td></td><td class="n">' + f3(t) + '</td></tr></tbody></table></div>'; }).join('') + '</div>';
   D.lojas.forEach(l => {
@@ -55,7 +56,10 @@ $('v-memoria').addEventListener('click', async e => {
   const t0 = S.turno, r0 = S.resp; let doc = null; try { S.turno = d; S.resp = H.resp || ''; doc = b.dataset.mcant === 'pdf' ? pdfMemorias(H.lojas) : pdfResumoNota(H.lojas); } finally { S.turno = t0; S.resp = r0; }
   if (doc) await baixarArquivo((b.dataset.mcant === 'pdf' ? 'MEMORIA_CALCULO_' : 'RESUMO_PARA_NOTA_') + d.split('-').reverse().join('') + '.pdf', doc.output('arraybuffer'));
 });
-function marcarMemoria() { const d = new Date(); if (typeof cpEnviar === 'function') { try { cpEnviar(); } catch (e) { console.error(e); } } S.mcTs = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); mudou(); }
+/* Pedido do dono (25/12): avisar quando a pesagem muda depois de gerada a memória. */
+function mcAssinatura() { try { return JSON.stringify(pesoPreenchido().lojas.map(g => [g.loja, g.itens.map(i => [i.pre, i.cod, Math.round(calcVals(i).liq * 1000)])])); } catch (e) { return ''; } }
+const memoriaVelha = () => !!(S.mcTs && S.mcAss && S.mcAss !== mcAssinatura());
+function marcarMemoria() { S.mcAss = mcAssinatura(); const d = new Date(); if (typeof cpEnviar === 'function') { try { cpEnviar(); } catch (e) { console.error(e); } } S.mcTs = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); mudou(); }
 $('v-memoria').addEventListener('click', async e => {
   const b = e.target.closest('[data-mc]'); if (!b) return; const D = pesoPreenchido(); if (!D.lojas.length) { aviso('Nenhum peso bruto digitado.', 'bad'); return; }
   mcConferir(D, async () => {

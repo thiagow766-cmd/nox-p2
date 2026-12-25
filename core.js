@@ -580,7 +580,7 @@ function painel() {
     { t: '3. Empilhador conferiu', ok: empL.length > 0 && cOk >= empL.length, and: cOk > 0 && cOk < empL.length, det: empL.length ? cOk + ' de ' + empL.length + ' produtos conferidos' : '—', ir: 'empilhador' },
     { t: '4. Separação das lojas', ok: false, and: Object.keys(S.fs).length > 0, det: Object.keys(S.fs).length ? Object.keys(S.fs).length + ' linhas anotadas' : 'anote na tela Separação ou imprima a folha', ir: 'separacao' },
     { t: '5. Pesou', ok: (pTot > 0 && pOk >= pTot) || (cls > 0 && !grp.peso.length), and: pOk > 0 && pOk < pTot, det: !T.length ? '—' : pTot ? pOk + ' de ' + pTot + ' linhas da pesagem' : (grp.peso.length ? '—' : 'sem produtos de peso hoje'), ir: 'peso' },
-    { t: '6. Gerou a memória', ok: !!S.mcTs, det: S.mcTs ? 'gerada em ' + S.mcTs : 'depois que a pesagem estiver completa', ir: 'memoria' }];
+    { t: '6. Gerou a memória', ok: !!S.mcTs && !memoriaVelha(), det: memoriaVelha() ? 'a pesagem mudou depois de ' + S.mcTs + ': gere de novo' : S.mcTs ? 'gerada em ' + S.mcTs : 'depois que a pesagem estiver completa', ir: 'memoria' }];
   { const L = new Set(T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso').flatMap(i => Object.keys(i.lojas))), comU = new Set(T.filter(i => i.tipo === 'unidade').flatMap(i => Object.keys(i.lojas))),
       ok = [...L].filter(l => (S.colab || {})[l] || (!comU.has(l) && typeof equipeSep === 'function' && equipeSep(l, 'p').length)).length;   // F-039: loja só de peso conta pelo peso
     passos[3].ok = L.size > 0 && ok >= L.size; passos[3].and = ok > 0 && ok < L.size; passos[3].det = L.size ? ok + ' de ' + L.size + ' lojas com colaborador anotado' : '—'; }
