@@ -144,7 +144,8 @@ function kpisInv() { const A = invAtual(), Rs = resumoInv(A.linhas);
 $('v-inventario').addEventListener('keydown', e => {
   const t = e.target; if (e.key !== 'Enter' || !t.dataset.ik) return; e.preventDefault();
   const i = Number(t.dataset.ii), k = t.dataset.ik, A = invAtual();
-  if (i + 1 >= A.linhas.length) { const base = A.linhas[i]; novaLinhaInv(base && base.cod ? base : null); desenhar(); focoInv(i + 1, base && base.cod ? (k === 'cod' ? 'bruto' : k) : 'cod'); return; }
+  if (i + 1 >= A.linhas.length) { const base = A.linhas[i];
+    if (base && vaz(base.bruto)) { if (k === 'bruto') aviso('Digite o peso deste pallet antes de abrir o próximo.', 'bad'); else focoInv(i, 'bruto'); return; } novaLinhaInv(base && base.cod ? base : null); desenhar(); focoInv(i + 1, base && base.cod ? (k === 'cod' ? 'bruto' : k) : 'cod'); return; }
   focoInv(i + 1, k);
 });
 $('v-inventario').addEventListener('click', async e => {

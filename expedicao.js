@@ -491,6 +491,8 @@ function moverSel(dl, dk) {
 function lancarRapido() {
   const nome = $('qkN').value, k = $('qkK').value, conf = EXP_CONF.indexOf(k) >= 0, txt = $('qkT').value.trim(), qp = Number(($('qkQ') ? $('qkQ').value : '').replace(/\D/g, '')) || null;
   if (!txt) { aviso('Digite as lojas.', 'bad'); return; }
+  const quebrado = !conf && txt.match(/\d+[:=x\-]\d+[.,]\d+(?![\d:=x\-])/i);   // "2:15,5" gravava 15 na loja 2 e lia o "5" como outra loja
+  if (quebrado) { aviso('"' + quebrado[0] + '": itens são número inteiro. Nada foi lançado; separe as lojas com espaço.', 'bad'); return; }
   const dia = expDia(expData, true), X = calcExp(dia), todas = X.L.filter(x => x.itens !== '' || x.kg).map(x => x.loja), lojas = expM().lojas, err = [], feitas = [];
   let itens = [];
   if (/^todas$/i.test(txt)) itens = (todas.length ? todas : lojas).map(l => ({ l, q: qp }));
