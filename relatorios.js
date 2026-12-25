@@ -229,6 +229,7 @@ function planilhaRel(k, per) {
 
 /* ================= tela ================= */
 TELAS.relatorios = function () {
+  if (typeof cpAtualizar === 'function') cpAtualizar();
   const O = opcoesPainel(relK);
   let h = topo('Relatórios', 'Relatório do dia, da semana ou do mês para mandar à gerência e aos encarregados: expedição, divergências e atendimento dos pedidos, com comparação ao período anterior.');
   h += '<div class="bar"><span class="seg" id="rlK">' + [['dia', 'Dia'], ['semana', 'Semana'], ['mes', 'Mês']].map(k => '<button data-rk="' + k[0] + '" class="' + (relK === k[0] ? 'on' : '') + '">' + k[1] + '</button>').join('') + '</span>' +

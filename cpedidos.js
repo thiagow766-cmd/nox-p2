@@ -51,6 +51,16 @@ function cpEnviar() {
   const sem = novas.filter(r => r[15] === 'Falta pesar' || r[15] === 'Sem Un/cx').length;
   return { msg: 'Turno ' + t + ' enviado ao Controle de Pedidos (' + novas.length + ' linhas' + (sem ? '; ' + sem + ' ainda sem o enviado — falta pesar ou Un/cx' : '') + (nFora ? '; ' + nFora + ' fora do padrão' : '') + ').', n: novas.length };
 }
+/* Bateria às cegas (25/12): depois de corrigir um peso, o Controle ficava com o número velho e a Divergência vinha
+   preenchida errada. Se o turno já foi enviado pelo app e os números mudaram, reenvia ao abrir essas telas. */
+function cpAtualizar() {
+  if (!S.cpEnviado || !S.recs.length) return false;
+  const novas = linhasControleDia(); if (!novas.length) return false;
+  const chave = r => [r[4], r[6], r[11], r[12], r[15]].join('|'), t = novas[0][0];
+  const eram = (M.cp || []).filter(r => r[0] === t).map(chave).sort().join('\n');
+  if (eram === novas.map(chave).sort().join('\n')) return false;
+  cpEnviar(); return true;
+}
 /* ---------- análises ---------- */
 function cpAnalises(todas) {
   const lin = todas.filter(r => r[8] !== CP_FORA_PRE).map(r => ({ t: s_(r[0]), dn: dnum(r[0]), dia: s_(r[1]), loja: s_(r[4]), cod: s_(r[6]), prod: s_(r[7]), un: s_(r[10]), ped: n_(r[11]), env: r[12] === '' || r[12] == null ? null : n_(r[12]), sit: s_(r[15]), fora: s_(r[16]) }));
@@ -149,6 +159,7 @@ function prevCaixasPainel() {
     '</tbody></table></div><p class="hint" style="padding:0 12px 10px">Média dos últimos ' + P.nT[w] + ' turno(s) de ' + DIAS_SEM[w].toLowerCase() + '. Em vermelho: loja com mais de 30% de diferença. Tabela completa em Controle de pedidos → Caixas por loja.</p></details>';
 }
 TELAS.cpedidos = function () {
+  cpAtualizar();
   const D = M.cp || [], A = D.length ? cpAnalises(D) : null, turnos = [...new Set(D.map(r => r[0]))].sort((a, b) => dnum(b) - dnum(a));
   let h = topo('Controle de pedidos', 'Pedido × enviado por loja e produto, guardado turno a turno. ' + (S.cpEnviado ? 'Último envio deste dia: ' + esc(S.cpEnviado) + '.' : 'O dia é enviado ao baixar a memória de cálculo, no Novo dia ou pelo botão.'),
     '<div class="bar" style="margin:0"><button class="bt pri" id="cpEnviar"' + (S.recs.length ? '' : ' disabled') + '>Enviar o dia de hoje (' + turnoBR() + ')</button><label class="bt" for="cpXl">Trazer histórico da planilha (.xlsx)</label><input type="file" id="cpXl" accept=".xlsx" hidden><button class="bt" id="cpBaixar"' + (D.length ? '' : ' disabled') + '>Baixar planilha (.xlsx)</button></div>');
@@ -196,7 +207,7 @@ $('v-cpedidos').addEventListener('change', async e => {
         // F-193 (25/12): número escrito como texto na planilha ("1.068,5") não pode virar 0
         [11, 12, 13, 14].forEach(k => { if (typeof x[k] !== 'string' || !x[k].trim()) return; let v = x[k].trim().replace(/\s|%/g, ''); v = /,/.test(v) ? v.replace(/\./g, '').replace(',', '.') : /^-?\d{1,3}(\.\d{3})+$/.test(v) ? v.replace(/\./g, '') : v; if (v !== '' && !isNaN(Number(v))) x[k] = Number(v); }); return x; });
       const turnosNovos = new Set(rows.map(r => r[0])), mant = (M.cp || []).filter(r => !turnosNovos.has(r[0]));
-      const gravar = () => { M.cp = mant.concat(rows).sort((a, b) => dnum(a[0]) - dnum(b[0]) || Number(a[4]) - Number(b[4]) || s_(a[7]).localeCompare(s_(b[7]))); mudou(); aviso(rows.length + ' linhas de ' + turnosNovos.size + ' turnos trazidas da planilha.'); desenhar(); };
+      const gravar = () => { S.cpEnviado = ''; M.cp = mant.concat(rows).sort((a, b) => dnum(a[0]) - dnum(b[0]) || Number(a[4]) - Number(b[4]) || s_(a[7]).localeCompare(s_(b[7]))); mudou(); aviso(rows.length + ' linhas de ' + turnosNovos.size + ' turnos trazidas da planilha.'); desenhar(); };
       // F-192 (25/12): turno que já está no controle só é trocado depois de confirmar
       const antes = (M.cp || []).filter(r => turnosNovos.has(r[0])), dos = [...new Set(antes.map(r => r[0]))];
       if (!dos.length) gravar(); else janela('Trocar turno(s) já guardado(s)?', '<p>A planilha substitui estes turnos:</p><p>' + dos.slice(0, 12).map(d => '<b>' + esc(d) + '</b>: ' + antes.filter(r => r[0] === d).length + ' linha(s) guardada(s), a planilha traz ' + rows.filter(r => r[0] === d).length).join('<br>') + (dos.length > 12 ? '<br>e mais ' + (dos.length - 12) + ' turno(s).' : '') + '</p>', [['Trocar', 'dng', gravar], ['Cancelar', '', null]], 1);

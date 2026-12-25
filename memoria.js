@@ -25,6 +25,12 @@ function mcIr(k, col) { fecharJanela(); location.hash = '#peso'; setTimeout(() =
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-mcir]'); if (b) mcIr(b.dataset.mcir, b.dataset.col); });
 function mcConferir(D, fazer) { const P = mcProblemas(D), Q = mcSuspeitos(), Qt = Q.map(q => q.t), extra = P.filter(p => !Qt.some(t => p.indexOf(t.split(':')[0]) === 0)); if (!P.length && !Q.length) return fazer();
   janela('Conferir antes de gerar', '<p class="hint">Aperte Enter num lote para ir direto ao campo dele na Pesagem.</p>' + Q.slice(0, 12).map(q => '<p><button class="bt sm" data-mcir="' + esc(q.k) + '" data-col="' + q.col + '">' + esc(q.t) + '</button></p>').join('') + (Q.length > 12 ? '<p>e mais ' + (Q.length - 12) + '.</p>' : '') + (extra.length ? '<p>' + extra.slice(0, 6).map(esc).join('<br>') + '</p>' : ''), [['Gerar mesmo assim', 'dng', () => { fazer(); }], ['Cancelar', '', null]], 1); }
+/** Refazer um dia já fechado não troca a memória guardada (de propósito); o erro era o silêncio (bateria às cegas, 25/12). */
+function memoriaGuardadaDifere() {
+  const h = (M.memHist || {})[S.turno]; if (!h || S.diaLiberado === S.turno || !diaFechado(S.turno)) return false;
+  const g = {}; h.lojas.forEach(l => l.itens.forEach(i => { g[l.loja + '|' + i.pre + '|' + i.cod] = i.liq; }));
+  return pesoPreenchido().lojas.some(l => l.itens.some(i => { const a = g[l.loja + '|' + i.pre + '|' + i.cod]; return a !== undefined && Math.abs(a - calcVals(i).liq) > 0.001; }));
+}
 TELAS.memoria = function () {
   const D = pesoPreenchido(), sp = Object.keys(D.semPeso);
   let h = topo('Memória de cálculo', 'Uma memória por loja (padrão antigo: Pedido, Memória de Cálculo do Peso Líquido por lote e Legenda) e o Resumo para emissão de nota.',
@@ -34,6 +40,7 @@ TELAS.memoria = function () {
   if (!D.lojas.length) { $('v-memoria').innerHTML = h + semDados(S.recs.length ? 'Nenhum peso bruto digitado ainda. Preencha a <a href="#peso">Pesagem</a> primeiro.' : undefined); return; }
   if (sp.length) h += '<p class="msg bad">Ainda falta pesar: ' + sp.map(l => 'Loja ' + esc(l) + ' (' + D.semPeso[l] + ')').join(', ') + '. Essas linhas ficam fora da memória.</p>';
   const P = mcProblemas(D); if (P.length) h += '<p class="msg bad">Confira antes de emitir a nota:<br>' + P.slice(0, 10).map(esc).join('<br>') + (P.length > 10 ? '<br>e mais ' + (P.length - 10) : '') + '</p>';
+  if (memoriaGuardadaDifere()) h += '<p class="msg bad" id="mcGuardada">O dia ' + esc(turnoBR()) + ' já estava fechado: a memória guardada no Histórico continua com os pesos do fechamento. Para trocar, reabra o dia (senha do administrador).</p>';
   if (memoriaVelha()) h += '<p class="msg bad" id="mcVelha">A pesagem mudou depois da memória gerada em ' + esc(S.mcTs) + '. Gere a memória de novo.</p>';
   else if (S.mcTs) h += '<p class="hint">Memória marcada como gerada em ' + esc(S.mcTs) + '.</p>';
   h += '<h2>Resumo para emissão de nota — peso líquido</h2><div class="grid2">' + D.lojas.map(l => { const t = l.itens.reduce((a, i) => a + calcVals(i).liq, 0);
