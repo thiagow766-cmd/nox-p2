@@ -40,16 +40,8 @@
    "mostrar": "(()=>{const t=document.getElementById('tvTela'),r=[];const n=tvQuadros().length;for(let k=0;k<n;k++){TV.i=k;tvDesenhar();const c=t.querySelector('.tvc');let fundo=0;c.querySelectorAll('tbody tr,.tvr,.tvk,svg').forEach(e=>fundo=Math.max(fundo,e.getBoundingClientRect().bottom));const tr=[...c.querySelectorAll('tbody tr')];r.push({quadro:t.querySelector('.tvt').textContent,fundo:Math.round(fundo),tela:innerHeight,linhas:tr.length,linhasFora:tr.filter(e=>e.getBoundingClientRect().bottom>innerHeight).length})}return JSON.stringify(r)})()"
   },
   {
-   "js": "TV.i=tvQuadros().findIndex(q=>q.t.startsWith('Mapa'));tvDesenhar()",
-   "nome": "vai ao quadro do mapa de calor para a foto"
-  },
-  {
-   "esperar": 500,
-   "fotoDepois": "mapa"
-  },
-  {
    "conferir": {
-    "js": "(()=>{const tr=[...document.querySelectorAll('#tvTela tbody tr')];return tr.length===32 && tr.every(e=>e.getBoundingClientRect().bottom<=innerHeight && e.getBoundingClientRect().top>=0)})()"
+    "js": "tvQuadros().length===2 && [0,1].every(k=>{TV.i=k;tvDesenhar();return [...document.querySelectorAll('#tvTela .tvr,#tvTela .tvk')].every(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight})})"
    }
   }
  ],

@@ -116,11 +116,9 @@
    }
   },
   {
-   "tecla": "Tab",
-   "ate": {
-    "js": "document.activeElement.dataset.f==='caixas'"
-   },
-   "max": 60
+   "conferir": {
+    "js": "document.activeElement.dataset.f==='caixas' && document.activeElement.closest('article.it').dataset.it==='640058'"
+   }
   },
   {
    "mostrar": "JSON.stringify(['tabs ate caixas 640058'])"

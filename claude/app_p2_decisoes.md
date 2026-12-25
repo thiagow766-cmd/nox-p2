@@ -414,3 +414,4 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
 - v0.29.33 (25/12, dono: consertar todas as falhas): pedido que chega num dia fechado só preenche o que faltava (não apaga pesos, separadores nem pontos); relatório chama 'itens + conferências' o que não são os pontos; botão 'Já conferi' no relatório editado; '+ Ajudante do empilhador' no alto do Empilhador; mapa de calor da TV em duas colunas.
 - v0.29.34 (25/12, dono): aviso quando a pesagem muda depois de gerada a memória; item fora da pré entra no Empilhador (tela e folhas), sem 'Quem desceu'; a tela do Empilhador mostra só o dividido, como a folha. Modo TV mantido.
 - v0.29.35 (25/12, dono): Modo TV só com duas telas — resumo do turno e ranking de separação do mês.
+- v0.29.36 (25/12): Rendimento cabe em 1280 sem cortar nome de corte nem de quem separou.

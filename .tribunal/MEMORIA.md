@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 25/12/2026, 17:03 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 decisão(ões), 436 teste(s) salvos
+Atualizada em 25/12/2026, 17:58 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 decisão(ões), 436 teste(s) salvos
 
 ## Onde paramos
 
@@ -576,8 +576,8 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-192 | Modo TV | tv-busca-atras | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R05/tv-busca-atras.json |
 | T-193 | Modo TV | Modo TV: quadro atualiza quando a Expedição muda | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R05/tv-expedicao-muda.json |
 | T-194 | Modo TV | tv-foco-atras | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R05/tv-foco-atras.json |
-| T-195 | Modo TV | Modo TV: mês cheio em 1920x1080 | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R05/tv-mes-cheio-1080.json |
-| T-196 | Modo TV | Modo TV: mês cheio em 1536x864 | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R05/tv-mes-cheio-864.json |
+| T-195 | Modo TV | Modo TV: mês cheio em 1920x1080 | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R05/tv-mes-cheio-1080.json |
+| T-196 | Modo TV | Modo TV: mês cheio em 1536x864 | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R05/tv-mes-cheio-864.json |
 | T-197 | Modo TV | Modo TV: sem lançamento | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R05/tv-sem-lancamento.json |
 | T-198 | Modo TV | Modo TV: setas, espaço e troca sozinha | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R05/tv-teclas.json |
 | T-199 | Modo TV | diabo-tv-ctrlz | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R05/diabo-tv-ctrlz.json |
@@ -614,208 +614,208 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-230 | Controle de pedidos | Controle de pedidos: atendimento-parcial | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R06/cpedidos-atendimento-parcial.json |
 | T-231 | Controle de pedidos | Controle de pedidos: busca | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R06/cpedidos-busca.json |
 | T-232 | Controle de pedidos | Controle de pedidos: contas | invalido | refazer | C1-R06 | .tribunal/cenarios/C1-R06/cpedidos-contas.json |
-| T-233 | Controle de pedidos | Controle de pedidos: desfazer | passou | robô (regressão) | - | .tribunal/cenarios/C1-R06/cpedidos-desfazer.json |
-| T-234 | Controle de pedidos | Controle de pedidos: envio | passou | robô (regressão) | - | .tribunal/cenarios/C1-R06/cpedidos-envio.json |
-| T-235 | Controle de pedidos | Controle de pedidos: f5 imediato | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R06/cpedidos-f5-imediato.json |
-| T-236 | Controle de pedidos | Controle de pedidos: f5 | passou | robô (regressão) | - | .tribunal/cenarios/C1-R06/cpedidos-f5.json |
-| T-237 | Controle de pedidos | Controle de pedidos: filtro-teclado | passou | robô (regressão) | - | .tribunal/cenarios/C1-R06/cpedidos-filtro-teclado.json |
-| T-238 | Controle de pedidos | Controle de pedidos: fora-do-padrao | passou | robô (regressão) | - | .tribunal/cenarios/C1-R06/cpedidos-fora-do-padrao.json |
-| T-239 | Controle de pedidos | Controle de pedidos: hoje-depois-de-enviar | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R06/cpedidos-hoje-depois-de-enviar.json |
-| T-240 | Controle de pedidos | Controle de pedidos: importar-substitui | passou | robô (regressão) | - | .tribunal/cenarios/C1-R06/cpedidos-importar-substitui.json |
-| T-241 | Controle de pedidos | Controle de pedidos: importar | passou | robô (regressão) | - | .tribunal/cenarios/C1-R06/cpedidos-importar.json |
+| T-233 | Controle de pedidos | Controle de pedidos: desfazer | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R06/cpedidos-desfazer.json |
+| T-234 | Controle de pedidos | Controle de pedidos: envio | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R06/cpedidos-envio.json |
+| T-235 | Controle de pedidos | Controle de pedidos: f5 imediato | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R06/cpedidos-f5-imediato.json |
+| T-236 | Controle de pedidos | Controle de pedidos: f5 | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R06/cpedidos-f5.json |
+| T-237 | Controle de pedidos | Controle de pedidos: filtro-teclado | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R06/cpedidos-filtro-teclado.json |
+| T-238 | Controle de pedidos | Controle de pedidos: fora-do-padrao | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R06/cpedidos-fora-do-padrao.json |
+| T-239 | Controle de pedidos | Controle de pedidos: hoje-depois-de-enviar | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R06/cpedidos-hoje-depois-de-enviar.json |
+| T-240 | Controle de pedidos | Controle de pedidos: importar-substitui | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R06/cpedidos-importar-substitui.json |
+| T-241 | Controle de pedidos | Controle de pedidos: importar | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R06/cpedidos-importar.json |
 | T-242 | Controle de pedidos | Controle de pedidos: planilha | invalido | refazer | C1-R06 | .tribunal/cenarios/C1-R06/cpedidos-planilha.json |
-| T-243 | Divergências | Divergências: linha, Espaço, Esc e Salvar voltam à linha | passou | robô (regressão) | - | .tribunal/cenarios/C1-R06/diabo-linha-salvar-volta.json |
-| T-244 | Divergências | Divergências: Enter duas vezes na linha não altera o registro | passou | robô (regressão) | - | .tribunal/cenarios/C1-R06/diabo-enter-duplo-linha.json |
-| T-245 | Divergências | Divergências: excluir pela linha só com teclado | passou | robô (regressão) | - | .tribunal/cenarios/C1-R06/diabo-excluir-linha.json |
-| T-246 | Divergências | Divergências: editar, Usar e digitar o Recebido troca o valor | passou | robô (regressão) | - | .tribunal/cenarios/C1-R06/diabo-usar-em-edicao.json |
-| T-247 | Expedição | Expedição: Tab depois do KG da última loja não volta à anterior | passou | robô (regressão) | - | .tribunal/cenarios/C1-R06/diabo-expedicao-tab-ultimo.json |
-| T-248 | Divergências | Divergências: Enter duplo em Salvar e lançar outro não grava duas | passou | robô (regressão) | - | .tribunal/cenarios/C1-R06/diabo-salvar-e-outro-duplo.json |
+| T-243 | Divergências | Divergências: linha, Espaço, Esc e Salvar voltam à linha | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R06/diabo-linha-salvar-volta.json |
+| T-244 | Divergências | Divergências: Enter duas vezes na linha não altera o registro | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R06/diabo-enter-duplo-linha.json |
+| T-245 | Divergências | Divergências: excluir pela linha só com teclado | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R06/diabo-excluir-linha.json |
+| T-246 | Divergências | Divergências: editar, Usar e digitar o Recebido troca o valor | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R06/diabo-usar-em-edicao.json |
+| T-247 | Expedição | Expedição: Tab depois do KG da última loja não volta à anterior | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R06/diabo-expedicao-tab-ultimo.json |
+| T-248 | Divergências | Divergências: Enter duplo em Salvar e lançar outro não grava duas | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R06/diabo-salvar-e-outro-duplo.json |
 | T-249 | Divergências | diabo tab ultimo divergencias | invalido | refazer | C1-R07 | .tribunal/cenarios/C1-R06/diabo-tab-divergencias.json |
 | T-250 | Expedição | Tab no último campo: expedicao | invalido | refazer | C1-R06 | .tribunal/cenarios/C1-R06/diabo-tab-expedicao.json |
 | T-251 | Relatórios | Tab no último campo: relatorios | invalido | refazer | C1-R06 | .tribunal/cenarios/C1-R06/diabo-tab-relatorios.json |
 | T-252 | Separação das lojas | Tab no último campo: separacao | invalido | refazer | C1-R06 | .tribunal/cenarios/C1-R06/diabo-tab-separacao.json |
-| T-253 | Contagem de paletes | Contagem: letra digitada por engano sobre um número já lançado | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/contagem-apaga-letra.json |
-| T-254 | Contagem de paletes | Contagem: contagem de 8 lojas e 2 caminhões só com teclado | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/contagem-caminho.json |
-| T-255 | Contagem de paletes | Contagem: 'Conferido por' do crachá continua depois de lançar paletes | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R07/contagem-conferido-por.json |
-| T-256 | Contagem de paletes | Contagem: Ctrl+Z desfaz a última quantidade | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/contagem-ctrlz.json |
-| T-257 | Contagem de paletes | Contagem: depois do Novo dia a tela mostra o turno novo | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/contagem-dia-novo.json |
-| T-258 | Contagem de paletes | Contagem: digitar o Dia do turno algarismo por algarismo | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/contagem-dia.json |
-| T-259 | Contagem de paletes | Contagem: letra, vírgula, negativo e absurdo em Paletes | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R07/contagem-erros-paletes.json |
-| T-260 | Contagem de paletes | Contagem: Esc desfaz o que está sendo digitado | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R07/contagem-esc.json |
-| T-261 | Contagem de paletes | Contagem: F5 com o segundo número digitado e sem Enter | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R07/contagem-f5.json |
-| T-262 | Contagem de paletes | Contagem: + Colaborador pelo teclado deve levar ao campo novo | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/contagem-frig-botao.json |
-| T-263 | Contagem de paletes | Contagem: Frigorífico, digitar nome, Tab, 4 pallets | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/contagem-frig-tab.json |
-| T-264 | Contagem de paletes | Contagem: nome digitado errado ou ambíguo em Contou | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R07/contagem-nomes.json |
+| T-253 | Contagem de paletes | Contagem: letra digitada por engano sobre um número já lançado | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/contagem-apaga-letra.json |
+| T-254 | Contagem de paletes | Contagem: contagem de 8 lojas e 2 caminhões só com teclado | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/contagem-caminho.json |
+| T-255 | Contagem de paletes | Contagem: 'Conferido por' do crachá continua depois de lançar paletes | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/contagem-conferido-por.json |
+| T-256 | Contagem de paletes | Contagem: Ctrl+Z desfaz a última quantidade | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/contagem-ctrlz.json |
+| T-257 | Contagem de paletes | Contagem: depois do Novo dia a tela mostra o turno novo | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/contagem-dia-novo.json |
+| T-258 | Contagem de paletes | Contagem: digitar o Dia do turno algarismo por algarismo | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/contagem-dia.json |
+| T-259 | Contagem de paletes | Contagem: letra, vírgula, negativo e absurdo em Paletes | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/contagem-erros-paletes.json |
+| T-260 | Contagem de paletes | Contagem: Esc desfaz o que está sendo digitado | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/contagem-esc.json |
+| T-261 | Contagem de paletes | Contagem: F5 com o segundo número digitado e sem Enter | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/contagem-f5.json |
+| T-262 | Contagem de paletes | Contagem: + Colaborador pelo teclado deve levar ao campo novo | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/contagem-frig-botao.json |
+| T-263 | Contagem de paletes | Contagem: Frigorífico, digitar nome, Tab, 4 pallets | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/contagem-frig-tab.json |
+| T-264 | Contagem de paletes | Contagem: nome digitado errado ou ambíguo em Contou | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/contagem-nomes.json |
 | T-265 | Contagem de paletes | Contagem: três PDFs pelo teclado | invalido | refazer | C1-R07 | .tribunal/cenarios/C1-R07/contagem-pdfs.json |
-| T-266 | Contagem de paletes | Contagem: Quem contou (todas) escolhido digitando o nome | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/contagem-todos-digitando.json |
-| T-267 | Contagem de paletes | Contagem: Quem contou (todas) escolhido com as setas | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/contagem-todos-setas.json |
-| T-268 | Contagem de paletes | Contagem: Tab a partir do cabeçalho depois de usar Quem contou (todas) | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/contagem-todos-tab.json |
-| T-269 | Contagem de paletes | Contagem: + Caminhão pelo teclado leva ao caminhão novo | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/contagem-viagem-botao.json |
-| T-270 | Contagem de paletes | Contagem: loja que não existe e loja repetida em dois caminhões | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R07/contagem-viagem-erros.json |
-| T-271 | Inventário | Inventário: Ctrl+Z depois de trabalho na Pesagem | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R07/inventario-ctrlz.json |
-| T-272 | Inventário | Inventário: erros de digitação | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R07/inventario-erros.json |
-| T-273 | Inventário | Inventário: repetir, excluir e desfazer | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/inventario-excluir.json |
-| T-274 | Inventário | Inventário: PDF, planilha, folha em branco, guardar e reabrir | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/inventario-exportar.json |
-| T-275 | Inventário | Inventário: F5 logo depois de digitar | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R07/inventario-f5-imediato.json |
-| T-276 | Inventário | Inventário: trazer da planilha pelo teclado e F5 no meio da digitação | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/inventario-importar-f5.json |
-| T-277 | Inventário | Inventário: lançar 3 pallets pelo teclado e conferir as contas | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/inventario-lancar.json |
-| T-278 | Inventário | Inventário: setas, Enter e Esc nas células | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/inventario-setas.json |
-| T-279 | Rendimento carne | Rendimento: calcular um traseiro, salvar, PDF, F5 | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/rendimento-calculo.json |
-| T-280 | Rendimento carne | Rendimento: Ctrl+Z depois de apagar um corte e de digitar | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R07/rendimento-ctrlz.json |
-| T-281 | Rendimento carne | Rendimento: Enter duas vezes no × do corte | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/rendimento-enter-duplo.json |
-| T-282 | Rendimento carne | Rendimento: erros de digitação nos campos | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R07/rendimento-erros.json |
-| T-283 | Rendimento carne | Rendimento: corte sem Quem separou e loja que não existe | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R07/rendimento-lancar-parcial.json |
-| T-284 | Rendimento carne | Rendimento: lançar na Expedição, atualizar, tirar, excluir corte e desfazer | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/rendimento-lancar.json |
-| T-285 | Rendimento carne | Rendimento: ponto de milhar no peso | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/rendimento-milhar.json |
-| T-286 | Rendimento carne | Rendimento: letra no preço de venda apaga o preço | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R07/rendimento-preco-letra.json |
-| T-287 | Rendimento carne | Rendimento: trocar de peça com cálculo digitado | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/rendimento-trocar.json |
-| T-288 | Contagem de paletes | Diabo: viagem-tab | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/diabo-viagem-tab.json |
-| T-289 | Contagem de paletes | Diabo: grade-tab | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/diabo-grade-tab.json |
-| T-290 | Contagem de paletes | Diabo: frig-tab | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/diabo-frig-tab.json |
-| T-291 | Contagem de paletes | Diabo: todos-esc | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/diabo-todos-esc.json |
-| T-292 | Contagem de paletes | Diabo: todos-mouse-celula | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/diabo-todos-mouse-celula.json |
-| T-293 | Contagem de paletes | Diabo: todos-mouse-botao | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/diabo-todos-mouse-botao.json |
-| T-294 | Contagem de paletes | Diabo: todos-tab-sai | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/diabo-todos-tab-sai.json |
-| T-295 | Contagem de paletes | Diabo: todos-ctrlk | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/diabo-todos-ctrlk.json |
-| T-296 | Rendimento carne | Diabo: rend-intacto | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/diabo-rend-intacto.json |
-| T-297 | Rendimento carne | Diabo: rend-sem-peso | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/diabo-rend-sem-peso.json |
-| T-298 | Rendimento carne | Diabo: rend-trocar-enter | passou | robô (regressão) | - | .tribunal/cenarios/C1-R07/diabo-rend-trocar-enter.json |
+| T-266 | Contagem de paletes | Contagem: Quem contou (todas) escolhido digitando o nome | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/contagem-todos-digitando.json |
+| T-267 | Contagem de paletes | Contagem: Quem contou (todas) escolhido com as setas | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/contagem-todos-setas.json |
+| T-268 | Contagem de paletes | Contagem: Tab a partir do cabeçalho depois de usar Quem contou (todas) | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/contagem-todos-tab.json |
+| T-269 | Contagem de paletes | Contagem: + Caminhão pelo teclado leva ao caminhão novo | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/contagem-viagem-botao.json |
+| T-270 | Contagem de paletes | Contagem: loja que não existe e loja repetida em dois caminhões | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/contagem-viagem-erros.json |
+| T-271 | Inventário | Inventário: Ctrl+Z depois de trabalho na Pesagem | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/inventario-ctrlz.json |
+| T-272 | Inventário | Inventário: erros de digitação | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/inventario-erros.json |
+| T-273 | Inventário | Inventário: repetir, excluir e desfazer | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/inventario-excluir.json |
+| T-274 | Inventário | Inventário: PDF, planilha, folha em branco, guardar e reabrir | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/inventario-exportar.json |
+| T-275 | Inventário | Inventário: F5 logo depois de digitar | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/inventario-f5-imediato.json |
+| T-276 | Inventário | Inventário: trazer da planilha pelo teclado e F5 no meio da digitação | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/inventario-importar-f5.json |
+| T-277 | Inventário | Inventário: lançar 3 pallets pelo teclado e conferir as contas | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/inventario-lancar.json |
+| T-278 | Inventário | Inventário: setas, Enter e Esc nas células | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/inventario-setas.json |
+| T-279 | Rendimento carne | Rendimento: calcular um traseiro, salvar, PDF, F5 | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/rendimento-calculo.json |
+| T-280 | Rendimento carne | Rendimento: Ctrl+Z depois de apagar um corte e de digitar | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/rendimento-ctrlz.json |
+| T-281 | Rendimento carne | Rendimento: Enter duas vezes no × do corte | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/rendimento-enter-duplo.json |
+| T-282 | Rendimento carne | Rendimento: erros de digitação nos campos | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/rendimento-erros.json |
+| T-283 | Rendimento carne | Rendimento: corte sem Quem separou e loja que não existe | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/rendimento-lancar-parcial.json |
+| T-284 | Rendimento carne | Rendimento: lançar na Expedição, atualizar, tirar, excluir corte e desfazer | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/rendimento-lancar.json |
+| T-285 | Rendimento carne | Rendimento: ponto de milhar no peso | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/rendimento-milhar.json |
+| T-286 | Rendimento carne | Rendimento: letra no preço de venda apaga o preço | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/rendimento-preco-letra.json |
+| T-287 | Rendimento carne | Rendimento: trocar de peça com cálculo digitado | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/rendimento-trocar.json |
+| T-288 | Contagem de paletes | Diabo: viagem-tab | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/diabo-viagem-tab.json |
+| T-289 | Contagem de paletes | Diabo: grade-tab | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/diabo-grade-tab.json |
+| T-290 | Contagem de paletes | Diabo: frig-tab | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/diabo-frig-tab.json |
+| T-291 | Contagem de paletes | Diabo: todos-esc | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/diabo-todos-esc.json |
+| T-292 | Contagem de paletes | Diabo: todos-mouse-celula | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/diabo-todos-mouse-celula.json |
+| T-293 | Contagem de paletes | Diabo: todos-mouse-botao | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/diabo-todos-mouse-botao.json |
+| T-294 | Contagem de paletes | Diabo: todos-tab-sai | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/diabo-todos-tab-sai.json |
+| T-295 | Contagem de paletes | Diabo: todos-ctrlk | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/diabo-todos-ctrlk.json |
+| T-296 | Rendimento carne | Diabo: rend-intacto | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/diabo-rend-intacto.json |
+| T-297 | Rendimento carne | Diabo: rend-sem-peso | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/diabo-rend-sem-peso.json |
+| T-298 | Rendimento carne | Diabo: rend-trocar-enter | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R07/diabo-rend-trocar-enter.json |
 | T-299 | Rendimento carne | Diabo: rend-enter-x | invalido | refazer | C1-R07 | .tribunal/cenarios/C1-R07/diabo-rend-enter-x.json |
 | T-300 | Contagem de paletes | Diabo: data-tab-sai | invalido | refazer | C1-R07 | .tribunal/cenarios/C1-R07/diabo-data-tab-sai.json |
-| T-301 | Divergências | diabo-nome-repetido | passou | robô (regressão) | - | .tribunal/cenarios/C1-R06/diabo-nome-repetido.json |
-| T-302 | Banco de tara e paletização | Cadastros: adicionar tara só com teclado | passou | robô (regressão) | - | .tribunal/cenarios/C1-R08/cadastros-adicionar.json |
-| T-303 | Banco de tara e paletização | Cadastros: janela Adicionar tara, digitar direto e Enter duplo | passou | robô (regressão) | - | .tribunal/cenarios/C1-R08/cadastros-adicionar-enter.json |
-| T-304 | Banco de tara e paletização | Cadastros: Apagar linha e Ctrl+Z | passou | robô (regressão) | - | .tribunal/cenarios/C1-R08/cadastros-apagar-desfazer.json |
-| T-305 | Banco de tara e paletização | Cadastros: desfazer o Apagar saindo do campo | passou | robô (regressão) | - | .tribunal/cenarios/C1-R08/cadastros-apagar-desfazer-fora-campo.json |
+| T-301 | Divergências | diabo-nome-repetido | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R06/diabo-nome-repetido.json |
+| T-302 | Banco de tara e paletização | Cadastros: adicionar tara só com teclado | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/cadastros-adicionar.json |
+| T-303 | Banco de tara e paletização | Cadastros: janela Adicionar tara, digitar direto e Enter duplo | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/cadastros-adicionar-enter.json |
+| T-304 | Banco de tara e paletização | Cadastros: Apagar linha e Ctrl+Z | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/cadastros-apagar-desfazer.json |
+| T-305 | Banco de tara e paletização | Cadastros: desfazer o Apagar saindo do campo | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/cadastros-apagar-desfazer-fora-campo.json |
 | T-306 | Banco de tara e paletização | Cadastros: baixar backup só com teclado | invalido | refazer | C1-R08 | .tribunal/cenarios/C1-R08/cadastros-backup-baixar.json |
-| T-307 | Banco de tara e paletização | Cadastros: busca com duas palavras | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R08/cadastros-busca.json |
-| T-308 | Banco de tara e paletização | Cadastros: busca sem acento | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R08/cadastros-busca-acento.json |
+| T-307 | Banco de tara e paletização | Cadastros: busca com duas palavras | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/cadastros-busca.json |
+| T-308 | Banco de tara e paletização | Cadastros: busca sem acento | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/cadastros-busca-acento.json |
 | T-309 | Banco de tara e paletização | Cadastros: erro de digitação no Banco de tara | invalido | refazer | C1-R08 | .tribunal/cenarios/C1-R08/cadastros-erro-edicao.json |
-| T-310 | Banco de tara e paletização | Cadastros: F5 com número digitado e sem sair da célula | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R08/cadastros-f5-no-campo.json |
-| T-311 | Banco de tara e paletização | Cadastros: importar planilha com poucas linhas | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R08/cadastros-importar-planilha.json |
-| T-312 | Banco de tara e paletização | Cadastros: importar planilha com a aba Banco de tara só com cabeçalho | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R08/cadastros-importar-vazia.json |
-| T-313 | Banco de tara e paletização | Cadastros: Memória de produtos, Esquecer e desfazer | passou | robô (regressão) | - | .tribunal/cenarios/C1-R08/cadastros-memoria-esquecer.json |
-| T-314 | Banco de tara e paletização | Cadastros: Carregar amarração do arquivo e Juntar | passou | robô (regressão) | - | .tribunal/cenarios/C1-R08/cadastros-paletizacao-arquivo.json |
-| T-315 | Banco de tara e paletização | Cadastros: Paletização, erro de digitação e Ctrl+Z | passou | robô (regressão) | - | .tribunal/cenarios/C1-R08/cadastros-paletizacao.json |
-| T-316 | Banco de tara e paletização | Cadastros: Adicionar tara de código+fornecedor que já existe, com dados errados | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R08/cadastros-repetido.json |
-| T-317 | Banco de tara e paletização | Cadastros: restaurar o backup baixado | passou | robô (regressão) | - | .tribunal/cenarios/C1-R08/cadastros-restaurar-backup.json |
-| T-318 | Médias de caixa | Médias: atualizar a partir da pesagem, F5 e gráfico | passou | robô (regressão) | - | .tribunal/cenarios/C1-R08/medias-atualizar.json |
-| T-319 | Médias de caixa | Médias: Ctrl+Z depois de atualizar | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R08/medias-ctrlz.json |
-| T-320 | Médias de caixa | Médias: Enter Enter de novo no mesmo dia | passou | robô (regressão) | - | .tribunal/cenarios/C1-R08/medias-duas-vezes.json |
-| T-321 | Médias de caixa | Médias: botão sem nada pesado | passou | robô (regressão) | - | .tribunal/cenarios/C1-R08/medias-sem-pesagem.json |
-| T-322 | Sistema de pontuação | pontuacao-ctrlz | passou | robô (regressão) | - | .tribunal/cenarios/C1-R08/pontuacao-ctrlz.json |
-| T-323 | Sistema de pontuação | pontuacao-ctrlz-real | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R08/pontuacao-ctrlz-real.json |
+| T-310 | Banco de tara e paletização | Cadastros: F5 com número digitado e sem sair da célula | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/cadastros-f5-no-campo.json |
+| T-311 | Banco de tara e paletização | Cadastros: importar planilha com poucas linhas | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/cadastros-importar-planilha.json |
+| T-312 | Banco de tara e paletização | Cadastros: importar planilha com a aba Banco de tara só com cabeçalho | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/cadastros-importar-vazia.json |
+| T-313 | Banco de tara e paletização | Cadastros: Memória de produtos, Esquecer e desfazer | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/cadastros-memoria-esquecer.json |
+| T-314 | Banco de tara e paletização | Cadastros: Carregar amarração do arquivo e Juntar | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/cadastros-paletizacao-arquivo.json |
+| T-315 | Banco de tara e paletização | Cadastros: Paletização, erro de digitação e Ctrl+Z | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/cadastros-paletizacao.json |
+| T-316 | Banco de tara e paletização | Cadastros: Adicionar tara de código+fornecedor que já existe, com dados errados | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/cadastros-repetido.json |
+| T-317 | Banco de tara e paletização | Cadastros: restaurar o backup baixado | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/cadastros-restaurar-backup.json |
+| T-318 | Médias de caixa | Médias: atualizar a partir da pesagem, F5 e gráfico | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/medias-atualizar.json |
+| T-319 | Médias de caixa | Médias: Ctrl+Z depois de atualizar | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/medias-ctrlz.json |
+| T-320 | Médias de caixa | Médias: Enter Enter de novo no mesmo dia | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/medias-duas-vezes.json |
+| T-321 | Médias de caixa | Médias: botão sem nada pesado | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/medias-sem-pesagem.json |
+| T-322 | Sistema de pontuação | pontuacao-ctrlz | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/pontuacao-ctrlz.json |
+| T-323 | Sistema de pontuação | pontuacao-ctrlz-real | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/pontuacao-ctrlz-real.json |
 | T-324 | Sistema de pontuação | pontuacao-ctrlz-junto | invalido | refazer | C1-R08 | .tribunal/cenarios/C1-R08/pontuacao-ctrlz-junto.json |
-| T-325 | Sistema de pontuação | pontuacao-erros | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R08/pontuacao-erros.json |
-| T-326 | Sistema de pontuação | pontuacao-f5-imediato | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R08/pontuacao-f5-imediato.json |
-| T-327 | Sistema de pontuação | pontuacao-funcoes | passou | robô (regressão) | - | .tribunal/cenarios/C1-R08/pontuacao-funcoes.json |
-| T-328 | Sistema de pontuação | pontuacao-historico | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R08/pontuacao-historico.json |
-| T-329 | Sistema de pontuação | pontuacao-mudar-regra | passou | robô (regressão) | - | .tribunal/cenarios/C1-R08/pontuacao-mudar-regra.json |
-| T-330 | Sistema de pontuação | pontuacao-padrao-antigo | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R08/pontuacao-padrao-antigo.json |
-| T-331 | Sistema de pontuação | pontuacao-padrao-janela | passou | robô (regressão) | - | .tribunal/cenarios/C1-R08/pontuacao-padrao-janela.json |
-| T-332 | Colaboradores | colaboradores-busca-pessoa | passou | robô (regressão) | - | .tribunal/cenarios/C1-R08/colaboradores-busca-pessoa.json |
-| T-333 | Colaboradores | colaboradores-diaadia | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R08/colaboradores-diaadia.json |
-| T-334 | Colaboradores | colaboradores-numeros | passou | robô (regressão) | - | .tribunal/cenarios/C1-R08/colaboradores-numeros.json |
-| T-335 | Colaboradores | colaboradores-periodo | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R08/colaboradores-periodo.json |
-| T-336 | Colaboradores | colaboradores-pessoa-nova | passou | robô (regressão) | - | .tribunal/cenarios/C1-R08/colaboradores-pessoa-nova.json |
-| T-337 | Relatórios | relatorios-exportar | passou | robô (regressão) | - | .tribunal/cenarios/C1-R08/relatorios-exportar.json |
-| T-338 | Relatórios | relatorios-secoes | passou | robô (regressão) | - | .tribunal/cenarios/C1-R08/relatorios-secoes.json |
-| T-339 | Relatórios | relatorios-semana | passou | robô (regressão) | - | .tribunal/cenarios/C1-R08/relatorios-semana.json |
-| T-340 | Relatórios | relatorios-texto-f5 | passou | robô (regressão) | - | .tribunal/cenarios/C1-R08/relatorios-texto-f5.json |
+| T-325 | Sistema de pontuação | pontuacao-erros | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/pontuacao-erros.json |
+| T-326 | Sistema de pontuação | pontuacao-f5-imediato | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/pontuacao-f5-imediato.json |
+| T-327 | Sistema de pontuação | pontuacao-funcoes | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/pontuacao-funcoes.json |
+| T-328 | Sistema de pontuação | pontuacao-historico | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/pontuacao-historico.json |
+| T-329 | Sistema de pontuação | pontuacao-mudar-regra | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/pontuacao-mudar-regra.json |
+| T-330 | Sistema de pontuação | pontuacao-padrao-antigo | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/pontuacao-padrao-antigo.json |
+| T-331 | Sistema de pontuação | pontuacao-padrao-janela | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/pontuacao-padrao-janela.json |
+| T-332 | Colaboradores | colaboradores-busca-pessoa | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/colaboradores-busca-pessoa.json |
+| T-333 | Colaboradores | colaboradores-diaadia | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/colaboradores-diaadia.json |
+| T-334 | Colaboradores | colaboradores-numeros | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/colaboradores-numeros.json |
+| T-335 | Colaboradores | colaboradores-periodo | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/colaboradores-periodo.json |
+| T-336 | Colaboradores | colaboradores-pessoa-nova | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/colaboradores-pessoa-nova.json |
+| T-337 | Relatórios | relatorios-exportar | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/relatorios-exportar.json |
+| T-338 | Relatórios | relatorios-secoes | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/relatorios-secoes.json |
+| T-339 | Relatórios | relatorios-semana | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/relatorios-semana.json |
+| T-340 | Relatórios | relatorios-texto-f5 | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R08/relatorios-texto-f5.json |
 | T-341 | Relatórios | relatorios-texto-velho | invalido | refazer | C1-R08 | .tribunal/cenarios/C1-R08/relatorios-texto-velho.json |
-| T-342 | Banco de tara e paletização | Backup: baixar com turnos guardados | passou | robô (regressão) | - | .tribunal/cenarios/C1-R09/backup-baixar-meses.json |
-| T-343 | Banco de tara e paletização | Backup: fazer copia agora | passou | robô (regressão) | - | .tribunal/cenarios/C1-R09/backup-copia-agora.json |
-| T-344 | Banco de tara e paletização | Backup: desfazer um Novo dia pela copia Antes de | passou | robô (regressão) | - | .tribunal/cenarios/C1-R09/backup-desfazer-novodia.json |
-| T-345 | Banco de tara e paletização | Backup: arquivo cortado ou de outro app nao muda nada | passou | robô (regressão) | - | .tribunal/cenarios/C1-R09/backup-estragado.json |
-| T-346 | Banco de tara e paletização | Backup: arquivo sem dados nao pode ser restaurado | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R09/backup-incompleto.json |
-| T-347 | Histórico de dias | Backup: Ctrl+Z depois de restaurar a copia | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R09/backup-restaurar-ctrlz.json |
-| T-348 | Histórico de dias | Historico: abrir turno antigo, Ctrl+Z, F5 | passou | robô (regressão) | - | .tribunal/cenarios/C1-R09/historico-abrir-antigo.json |
-| T-349 | Histórico de dias | Historico: trocar o mes pelas setas | passou | robô (regressão) | - | .tribunal/cenarios/C1-R09/historico-mes.json |
-| T-350 | Histórico de dias | Historico: ver produtos e Descartar | passou | robô (regressão) | - | .tribunal/cenarios/C1-R09/historico-ver-descartar.json |
-| T-351 | Triagem | Novo dia completo so com teclado | passou | robô (regressão) | - | .tribunal/cenarios/C1-R09/novodia-completo.json |
-| T-352 | Segurança e login | Seguranca: abas e nivel de cargo pelo teclado | passou | robô (regressão) | - | .tribunal/cenarios/C1-R09/seguranca-abas-cargos.json |
-| T-353 | Segurança e login | Seguranca: ativar o login | passou | robô (regressão) | - | .tribunal/cenarios/C1-R09/seguranca-ativar.json |
-| T-354 | Segurança e login | Seguranca: novo codigo de recuperacao por Enter e Esc | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R09/seguranca-codigo-novo.json |
-| T-355 | Segurança e login | Seguranca: criar pessoa | passou | robô (regressão) | - | .tribunal/cenarios/C1-R09/seguranca-criar-usuario.json |
-| T-356 | Segurança e login | Seguranca: Ctrl+Z no Painel como encarregado | falhou | robô (regressão) | - | .tribunal/cenarios/C1-R09/seguranca-ctrlz-painel.json |
-| T-357 | Segurança e login | Seguranca: destravar numa tela de so ver | passou | robô (regressão) | - | .tribunal/cenarios/C1-R09/seguranca-destravar-so-ver.json |
-| T-358 | Segurança e login | Seguranca: Esqueci a senha pelo teclado | passou | robô (regressão) | - | .tribunal/cenarios/C1-R09/seguranca-esqueci.json |
-| T-359 | Segurança e login | Seguranca: peso continua apos F5 e login | passou | robô (regressão) | - | .tribunal/cenarios/C1-R09/seguranca-f5-pesagem.json |
-| T-360 | Segurança e login | Seguranca: permissoes de uma pessoa e desligar o login | passou | robô (regressão) | - | .tribunal/cenarios/C1-R09/seguranca-permissoes-desligar.json |
-| T-361 | Segurança e login | Seguranca: botoes da tabela de pessoas | passou | robô (regressão) | - | .tribunal/cenarios/C1-R09/seguranca-pessoas-botoes.json |
-| T-362 | Segurança e login | Seguranca: trava automatica na Pesagem | passou | robô (regressão) | - | .tribunal/cenarios/C1-R09/seguranca-trava-automatica.json |
-| T-363 | Segurança e login | Seguranca: trava automatica com janela aberta | passou | robô (regressão) | - | .tribunal/cenarios/C1-R09/seguranca-trava-com-janela.json |
-| T-364 | Segurança e login | Seguranca: trava com o treinamento aberto | passou | robô (regressão) | - | .tribunal/cenarios/C1-R09/seguranca-trava-durante-treino.json |
-| T-365 | Segurança e login | Seguranca: travar, errar a senha e trocar de usuario | passou | robô (regressão) | - | .tribunal/cenarios/C1-R09/seguranca-travar-entrar.json |
-| T-366 | Segurança e login | Seguranca: encarregado troca a propria senha | passou | robô (regressão) | - | .tribunal/cenarios/C1-R09/seguranca-trocar-minha-senha.json |
-| T-367 | App inteiro (menu, barra de cima, busca, login, tema) | Turno inteiro só com teclado | passou | robô (regressão) | - | .tribunal/cenarios/C1-R10/turno-completo.json |
-| T-368 | Pesagem | Turno: letra no Peso bruto e Enter | passou | robô (regressão) | - | .tribunal/cenarios/C1-R10/turno-peso-letra.json |
-| T-369 | Controle de pedidos | Turno: item fora da pré no Controle de pedidos | passou | robô (regressão) | - | .tribunal/cenarios/C1-R10/turno-cp-fora.json |
-| T-370 | Expedição | Turno: escolher a Coluna do Lançar por colaborador digitando | passou | robô (regressão) | - | .tribunal/cenarios/C1-R10/turno-exp-coluna.json |
-| T-371 | Contagem de paletes | Turno: Tabs da Contagem até o 1º caminhão | passou | robô (regressão) | - | .tribunal/cenarios/C1-R10/turno-contagem-caminho.json |
-| T-372 | Expedição | Diabo: trocar a Coluna várias vezes e Lançar | passou | robô (regressão) | - | .tribunal/cenarios/C1-R10/diabo-exp-troca.json |
-| T-373 | Contagem de paletes | Diabo: PageDown logo depois de digitar os paletes | passou | robô (regressão) | - | .tribunal/cenarios/C1-R10/diabo-pagedown-digitou.json |
-| T-374 | Contagem de paletes | Diabo: PageDown depois de digitar troca o número de paletes | passou | robô (regressão) | - | .tribunal/cenarios/C1-R10/diabo-pagedown-troca-numero.json |
-| T-375 | Contagem de paletes | Diabo: PageUp logo depois de digitar as lojas do caminhão | passou | robô (regressão) | - | .tribunal/cenarios/C1-R10/diabo-pageup-digitou.json |
-| T-376 | Pesagem | Diabo: seta para a direita depois do erro | passou | robô (regressão) | - | .tribunal/cenarios/C1-R10/diabo-peso-seta.json |
-| T-377 | Pesagem | Diabo: Esc, Ctrl+Z, Ctrl+K e F5 com peso inválido | passou | robô (regressão) | - | .tribunal/cenarios/C1-R10/diabo-peso-saidas.json |
+| T-342 | Banco de tara e paletização | Backup: baixar com turnos guardados | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/backup-baixar-meses.json |
+| T-343 | Banco de tara e paletização | Backup: fazer copia agora | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/backup-copia-agora.json |
+| T-344 | Banco de tara e paletização | Backup: desfazer um Novo dia pela copia Antes de | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/backup-desfazer-novodia.json |
+| T-345 | Banco de tara e paletização | Backup: arquivo cortado ou de outro app nao muda nada | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/backup-estragado.json |
+| T-346 | Banco de tara e paletização | Backup: arquivo sem dados nao pode ser restaurado | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/backup-incompleto.json |
+| T-347 | Histórico de dias | Backup: Ctrl+Z depois de restaurar a copia | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/backup-restaurar-ctrlz.json |
+| T-348 | Histórico de dias | Historico: abrir turno antigo, Ctrl+Z, F5 | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/historico-abrir-antigo.json |
+| T-349 | Histórico de dias | Historico: trocar o mes pelas setas | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/historico-mes.json |
+| T-350 | Histórico de dias | Historico: ver produtos e Descartar | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/historico-ver-descartar.json |
+| T-351 | Triagem | Novo dia completo so com teclado | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/novodia-completo.json |
+| T-352 | Segurança e login | Seguranca: abas e nivel de cargo pelo teclado | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/seguranca-abas-cargos.json |
+| T-353 | Segurança e login | Seguranca: ativar o login | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/seguranca-ativar.json |
+| T-354 | Segurança e login | Seguranca: novo codigo de recuperacao por Enter e Esc | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/seguranca-codigo-novo.json |
+| T-355 | Segurança e login | Seguranca: criar pessoa | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/seguranca-criar-usuario.json |
+| T-356 | Segurança e login | Seguranca: Ctrl+Z no Painel como encarregado | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/seguranca-ctrlz-painel.json |
+| T-357 | Segurança e login | Seguranca: destravar numa tela de so ver | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/seguranca-destravar-so-ver.json |
+| T-358 | Segurança e login | Seguranca: Esqueci a senha pelo teclado | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/seguranca-esqueci.json |
+| T-359 | Segurança e login | Seguranca: peso continua apos F5 e login | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/seguranca-f5-pesagem.json |
+| T-360 | Segurança e login | Seguranca: permissoes de uma pessoa e desligar o login | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/seguranca-permissoes-desligar.json |
+| T-361 | Segurança e login | Seguranca: botoes da tabela de pessoas | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/seguranca-pessoas-botoes.json |
+| T-362 | Segurança e login | Seguranca: trava automatica na Pesagem | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/seguranca-trava-automatica.json |
+| T-363 | Segurança e login | Seguranca: trava automatica com janela aberta | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/seguranca-trava-com-janela.json |
+| T-364 | Segurança e login | Seguranca: trava com o treinamento aberto | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/seguranca-trava-durante-treino.json |
+| T-365 | Segurança e login | Seguranca: travar, errar a senha e trocar de usuario | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/seguranca-travar-entrar.json |
+| T-366 | Segurança e login | Seguranca: encarregado troca a propria senha | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R09/seguranca-trocar-minha-senha.json |
+| T-367 | App inteiro (menu, barra de cima, busca, login, tema) | Turno inteiro só com teclado | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R10/turno-completo.json |
+| T-368 | Pesagem | Turno: letra no Peso bruto e Enter | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R10/turno-peso-letra.json |
+| T-369 | Controle de pedidos | Turno: item fora da pré no Controle de pedidos | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R10/turno-cp-fora.json |
+| T-370 | Expedição | Turno: escolher a Coluna do Lançar por colaborador digitando | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R10/turno-exp-coluna.json |
+| T-371 | Contagem de paletes | Turno: Tabs da Contagem até o 1º caminhão | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R10/turno-contagem-caminho.json |
+| T-372 | Expedição | Diabo: trocar a Coluna várias vezes e Lançar | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R10/diabo-exp-troca.json |
+| T-373 | Contagem de paletes | Diabo: PageDown logo depois de digitar os paletes | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R10/diabo-pagedown-digitou.json |
+| T-374 | Contagem de paletes | Diabo: PageDown depois de digitar troca o número de paletes | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R10/diabo-pagedown-troca-numero.json |
+| T-375 | Contagem de paletes | Diabo: PageUp logo depois de digitar as lojas do caminhão | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R10/diabo-pageup-digitou.json |
+| T-376 | Pesagem | Diabo: seta para a direita depois do erro | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R10/diabo-peso-seta.json |
+| T-377 | Pesagem | Diabo: Esc, Ctrl+Z, Ctrl+K e F5 com peso inválido | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R10/diabo-peso-saidas.json |
 | T-378 | Pesagem | Diabo: letra no Peso da cx e Ctrl+K com peso inválido | invalido | refazer | C1-R10 | .tribunal/cenarios/C1-R10/diabo-peso-outras-colunas.json |
-| T-379 | Empilhador | C1-R11 ajudante: dois nomes, repetido, negativo, enorme | falhou | válido com ressalva | C1-R11 | .tribunal/cenarios/C1-R11/diabo-ajudante.json |
-| T-380 | Pallets 3D | C1-R11 estimativa de paletes sem 'desceram' e ajuda em dia fechado | falhou | válido com ressalva | C1-R11 | .tribunal/cenarios/C1-R11/diabo-estimativa-e-dia-fechado.json |
-| T-381 | Folhas e PDFs | C1-R11 folha do empilhador antes das caixas que desceram | passou | válido com ressalva | C1-R11 | .tribunal/cenarios/C1-R11/diabo-folha-sem-divisao.json |
-| T-382 | Modo TV | C1-R11 modo TV quadros | inconclusivo | válido com ressalva | C1-R11 | .tribunal/cenarios/C1-R11/diabo-tv-quadros.json |
-| T-383 | Empilhador | Empilhador: Enter no nome e no número do ajudante | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/empilhador-ajudante-enter.json |
-| T-384 | Empilhador | Empilhador: erros no 'Pallets puxados' | passou | válido com ressalva | C1-R11 | .tribunal/cenarios/C1-R11/empilhador-ajudante-erros.json |
+| T-379 | Empilhador | C1-R11 ajudante: dois nomes, repetido, negativo, enorme | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/diabo-ajudante.json |
+| T-380 | Pallets 3D | C1-R11 estimativa de paletes sem 'desceram' e ajuda em dia fechado | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/diabo-estimativa-e-dia-fechado.json |
+| T-381 | Folhas e PDFs | C1-R11 folha do empilhador antes das caixas que desceram | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/diabo-folha-sem-divisao.json |
+| T-382 | Modo TV | C1-R11 modo TV quadros | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/diabo-tv-quadros.json |
+| T-383 | Empilhador | Empilhador: Enter no nome e no número do ajudante | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/empilhador-ajudante-enter.json |
+| T-384 | Empilhador | Empilhador: erros no 'Pallets puxados' | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/empilhador-ajudante-erros.json |
 | T-385 | Empilhador | Empilhador: F5 com o número ainda no campo | invalido | refazer | C1-R11 | .tribunal/cenarios/C1-R11/empilhador-ajudante-f5-no-meio.json |
 | T-386 | Empilhador | Empilhador: ajudante com nome fora da equipe | invalido | refazer | C1-R11 | .tribunal/cenarios/C1-R11/empilhador-ajudante-nome-fora.json |
-| T-387 | Empilhador | Novo dia limpa o quadro e guarda os pontos do ajudante | passou | válido com ressalva | C1-R11 | .tribunal/cenarios/C1-R11/empilhador-ajudante-novo-dia.json |
-| T-388 | Empilhador | Painel de Expedição: coluna 'Ajuda ao empilhador' e detalhe | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/empilhador-ajudante-placar.json |
-| T-389 | Empilhador | Empilhador: quadro 'Quem ajudou' e pontos (1 por palete + 1 por organizar) | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/empilhador-ajudante-pontos.json |
-| T-390 | Empilhador | Pontuação: valor do ponto do ajudante é editável | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/empilhador-ajudante-regra.json |
-| T-391 | Empilhador | Empilhador: Enter, setas, apagar linha e Ctrl+Z no quadro de ajudantes | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/empilhador-ajudante-teclas.json |
-| T-392 | Folhas e PDFs | Folhas: páginas de continuação dizem a loja | passou | válido com ressalva | C1-R11 | .tribunal/cenarios/C1-R11/folhas-continuacao-loja.json |
-| T-393 | Folhas e PDFs | Ctrl+P na Memória com lote suspeito pede conferência antes | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/folhas-ctrl-p-memoria-confere.json |
-| T-394 | Folhas e PDFs | Ctrl+P com uma loja escolhida imprime só a página dela; fora de Folhas o app não intercepta | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/folhas-ctrl-p-uma-loja.json |
-| T-395 | Folhas e PDFs | Ctrl+P sem pedido avisa | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/folhas-ctrl-p-vazio.json |
-| T-396 | Folhas e PDFs | Folhas e PDFs: Ctrl+P põe as páginas da folha em #impArea | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/folhas-ctrl-p.json |
-| T-397 | Folhas e PDFs | Folha do Empilhador sai só com a quantidade dividida entre as lojas | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/folhas-empilhador-dividido.json |
-| T-398 | App inteiro (menu, barra de cima, busca, login, tema) | Alt+L trava a tela na hora, grava o que estava no campo e volta com a senha | falhou | válido | C1-R11 | .tribunal/cenarios/C1-R11/geral-alt-l-com-senha.json |
-| T-399 | App inteiro (menu, barra de cima, busca, login, tema) | Alt+L sem login avisa e não tira o foco | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/geral-alt-l-sem-senha.json |
-| T-400 | Médias de caixa | medias-apagar | passou | válido com ressalva | C1-R11 | .tribunal/cenarios/C1-R11/medias-apagar.json |
-| T-401 | Médias de caixa | medias-corrigir | passou | válido com ressalva | C1-R11 | .tribunal/cenarios/C1-R11/medias-corrigir.json |
-| T-402 | Médias de caixa | medias-enorme | falhou | válido | C1-R11 | .tribunal/cenarios/C1-R11/medias-enorme.json |
-| T-403 | Médias de caixa | medias-geral | falhou | válido | C1-R11 | .tribunal/cenarios/C1-R11/medias-geral.json |
-| T-404 | Médias de caixa | medias-liquido-maior | falhou | válido | C1-R11 | .tribunal/cenarios/C1-R11/medias-liquido-maior.json |
-| T-405 | Médias de caixa | medias-ponto | passou | válido com ressalva | C1-R11 | .tribunal/cenarios/C1-R11/medias-ponto.json |
-| T-406 | Médias de caixa | medias-texto | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/medias-texto.json |
-| T-407 | Médias de caixa | medias-vazio | falhou | válido | C1-R11 | .tribunal/cenarios/C1-R11/medias-vazio.json |
-| T-408 | Médias de caixa | medias-zero | falhou | válido | C1-R11 | .tribunal/cenarios/C1-R11/medias-zero.json |
-| T-409 | Memória de cálculo | memoria-mesma-data | falhou | válido | C1-R11 | .tribunal/cenarios/C1-R11/memoria-mesma-data.json |
-| T-410 | Memória de cálculo | memoria-reimprimir | passou | válido com ressalva | C1-R11 | .tribunal/cenarios/C1-R11/memoria-reimprimir.json |
-| T-411 | Memória de cálculo | memoria-responsavel | falhou | válido | C1-R11 | .tribunal/cenarios/C1-R11/memoria-responsavel.json |
+| T-387 | Empilhador | Novo dia limpa o quadro e guarda os pontos do ajudante | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/empilhador-ajudante-novo-dia.json |
+| T-388 | Empilhador | Painel de Expedição: coluna 'Ajuda ao empilhador' e detalhe | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/empilhador-ajudante-placar.json |
+| T-389 | Empilhador | Empilhador: quadro 'Quem ajudou' e pontos (1 por palete + 1 por organizar) | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/empilhador-ajudante-pontos.json |
+| T-390 | Empilhador | Pontuação: valor do ponto do ajudante é editável | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/empilhador-ajudante-regra.json |
+| T-391 | Empilhador | Empilhador: Enter, setas, apagar linha e Ctrl+Z no quadro de ajudantes | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/empilhador-ajudante-teclas.json |
+| T-392 | Folhas e PDFs | Folhas: páginas de continuação dizem a loja | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/folhas-continuacao-loja.json |
+| T-393 | Folhas e PDFs | Ctrl+P na Memória com lote suspeito pede conferência antes | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/folhas-ctrl-p-memoria-confere.json |
+| T-394 | Folhas e PDFs | Ctrl+P com uma loja escolhida imprime só a página dela; fora de Folhas o app não intercepta | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/folhas-ctrl-p-uma-loja.json |
+| T-395 | Folhas e PDFs | Ctrl+P sem pedido avisa | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/folhas-ctrl-p-vazio.json |
+| T-396 | Folhas e PDFs | Folhas e PDFs: Ctrl+P põe as páginas da folha em #impArea | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/folhas-ctrl-p.json |
+| T-397 | Folhas e PDFs | Folha do Empilhador sai só com a quantidade dividida entre as lojas | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/folhas-empilhador-dividido.json |
+| T-398 | App inteiro (menu, barra de cima, busca, login, tema) | Alt+L trava a tela na hora, grava o que estava no campo e volta com a senha | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/geral-alt-l-com-senha.json |
+| T-399 | App inteiro (menu, barra de cima, busca, login, tema) | Alt+L sem login avisa e não tira o foco | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/geral-alt-l-sem-senha.json |
+| T-400 | Médias de caixa | medias-apagar | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/medias-apagar.json |
+| T-401 | Médias de caixa | medias-corrigir | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/medias-corrigir.json |
+| T-402 | Médias de caixa | medias-enorme | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/medias-enorme.json |
+| T-403 | Médias de caixa | medias-geral | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/medias-geral.json |
+| T-404 | Médias de caixa | medias-liquido-maior | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/medias-liquido-maior.json |
+| T-405 | Médias de caixa | medias-ponto | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/medias-ponto.json |
+| T-406 | Médias de caixa | medias-texto | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/medias-texto.json |
+| T-407 | Médias de caixa | medias-vazio | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/medias-vazio.json |
+| T-408 | Médias de caixa | medias-zero | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/medias-zero.json |
+| T-409 | Memória de cálculo | memoria-mesma-data | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/memoria-mesma-data.json |
+| T-410 | Memória de cálculo | memoria-reimprimir | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/memoria-reimprimir.json |
+| T-411 | Memória de cálculo | memoria-responsavel | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/memoria-responsavel.json |
 | T-412 | Pallets 3D | Pallets 3D: valor inválido em 'Paletes que cabem no caminhão' | invalido | refazer | C1-R11 | .tribunal/cenarios/C1-R11/pallets-caminhao-erros.json |
-| T-413 | Pallets 3D | Pallets 3D: capacidade do caminhão fica depois do F5 | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/pallets-caminhao-f5.json |
-| T-414 | Pallets 3D | Pallets 3D: visão por loja, caminhão de 15 (editável), aviso de risco e Tab para sair do campo | falhou | válido | C1-R11 | .tribunal/cenarios/C1-R11/pallets-caminhao.json |
-| T-415 | Pallets 3D | Pallets 3D: legenda ao lado sem tampar o desenho | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/pallets-legenda.json |
-| T-416 | Pesagem | Memória: o atalho leva ao campo errado; digitar o certo substitui o valor | falhou | válido | C1-R11 | .tribunal/cenarios/C1-R11/peso-atalho-do-lote-nao-seleciona.json |
-| T-417 | Pesagem | Pesagem e Memória: lista para conferir e atalho até o campo | falhou | válido | C1-R11 | .tribunal/cenarios/C1-R11/peso-lista-antes-da-memoria.json |
-| T-418 | Pesagem | Pesagem: aceitar e desfazer o peso estranho pelo teclado | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/peso-sem-media-aceitar.json |
-| T-419 | Pesagem | Pesagem sem média: metade e dobro do kg da caixa do cadastro | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/peso-sem-media-limites.json |
-| T-420 | Relatórios | relatorios-aviso-velho | falhou | válido | C1-R11 | .tribunal/cenarios/C1-R11/relatorios-aviso-velho.json |
-| T-421 | Relatórios | relatorios-sem-parenteses | passou | válido com ressalva | C1-R11 | .tribunal/cenarios/C1-R11/relatorios-sem-parenteses.json |
-| T-422 | Relatórios | relatorios-voltar-auto | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/relatorios-voltar-auto.json |
-| T-423 | Rendimento carne | rendimento-largura-1280 | falhou | válido | C1-R11 | .tribunal/cenarios/C1-R11/rendimento-largura-1280.json |
-| T-424 | Rendimento carne | rendimento-largura-1536 | falhou | válido | C1-R11 | .tribunal/cenarios/C1-R11/rendimento-largura-1536.json |
-| T-425 | Segurança e login | travar-alt-l | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/travar-alt-l.json |
-| T-426 | Segurança e login | travar-busca-ligada | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/travar-busca-ligada.json |
-| T-427 | Segurança e login | travar-desligada | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/travar-desligada.json |
-| T-428 | Triagem | Triagem: Ctrl+Enter vai ao próximo pendente | passou | válido com ressalva | C1-R11 | .tribunal/cenarios/C1-R11/triagem-ctrl-enter-basico.json |
-| T-429 | Triagem | Triagem: Ctrl+Enter em produto com 'faltam N cx' põe o cursor nas Caixas que desceram | falhou | válido | C1-R11 | .tribunal/cenarios/C1-R11/triagem-ctrl-enter-faltam-cx.json |
-| T-430 | Triagem | Triagem: resolver pendentes só com Ctrl+Enter e Tab | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/triagem-ctrl-enter-turno.json |
-| T-431 | Triagem | Triagem: quantos Tab do cursor do Ctrl+Enter até as Caixas que desceram | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/triagem-faltam-cx-quantos-tab.json |
-| T-432 | Triagem | Triagem: Novo dia com mais de 6 sem classificar | passou | válido com ressalva | C1-R11 | .tribunal/cenarios/C1-R11/triagem-novo-dia-9-sem-classificar.json |
-| T-433 | Triagem | Triagem: Novo dia avisa os produtos sem classificar | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/triagem-novo-dia-sem-classificar.json |
-| T-434 | Triagem | Triagem: setas entre botões dos cartões | passou | válido | C1-R11 | .tribunal/cenarios/C1-R11/triagem-setas.json |
+| T-413 | Pallets 3D | Pallets 3D: capacidade do caminhão fica depois do F5 | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/pallets-caminhao-f5.json |
+| T-414 | Pallets 3D | Pallets 3D: visão por loja, caminhão de 15 (editável), aviso de risco e Tab para sair do campo | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/pallets-caminhao.json |
+| T-415 | Pallets 3D | Pallets 3D: legenda ao lado sem tampar o desenho | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/pallets-legenda.json |
+| T-416 | Pesagem | Memória: o atalho leva ao campo errado; digitar o certo substitui o valor | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/peso-atalho-do-lote-nao-seleciona.json |
+| T-417 | Pesagem | Pesagem e Memória: lista para conferir e atalho até o campo | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/peso-lista-antes-da-memoria.json |
+| T-418 | Pesagem | Pesagem: aceitar e desfazer o peso estranho pelo teclado | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/peso-sem-media-aceitar.json |
+| T-419 | Pesagem | Pesagem sem média: metade e dobro do kg da caixa do cadastro | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/peso-sem-media-limites.json |
+| T-420 | Relatórios | relatorios-aviso-velho | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/relatorios-aviso-velho.json |
+| T-421 | Relatórios | relatorios-sem-parenteses | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/relatorios-sem-parenteses.json |
+| T-422 | Relatórios | relatorios-voltar-auto | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/relatorios-voltar-auto.json |
+| T-423 | Rendimento carne | rendimento-largura-1280 | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/rendimento-largura-1280.json |
+| T-424 | Rendimento carne | rendimento-largura-1536 | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/rendimento-largura-1536.json |
+| T-425 | Segurança e login | travar-alt-l | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/travar-alt-l.json |
+| T-426 | Segurança e login | travar-busca-ligada | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/travar-busca-ligada.json |
+| T-427 | Segurança e login | travar-desligada | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/travar-desligada.json |
+| T-428 | Triagem | Triagem: Ctrl+Enter vai ao próximo pendente | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/triagem-ctrl-enter-basico.json |
+| T-429 | Triagem | Triagem: Ctrl+Enter em produto com 'faltam N cx' põe o cursor nas Caixas que desceram | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/triagem-ctrl-enter-faltam-cx.json |
+| T-430 | Triagem | Triagem: resolver pendentes só com Ctrl+Enter e Tab | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/triagem-ctrl-enter-turno.json |
+| T-431 | Triagem | Triagem: quantos Tab do cursor do Ctrl+Enter até as Caixas que desceram | falhou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/triagem-faltam-cx-quantos-tab.json |
+| T-432 | Triagem | Triagem: Novo dia com mais de 6 sem classificar | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/triagem-novo-dia-9-sem-classificar.json |
+| T-433 | Triagem | Triagem: Novo dia avisa os produtos sem classificar | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/triagem-novo-dia-sem-classificar.json |
+| T-434 | Triagem | Triagem: setas entre botões dos cartões | passou | robô (regressão) | C1-R11 | .tribunal/cenarios/C1-R11/triagem-setas.json |
 | T-435 | Modo TV | tv-cheio-1366 | invalido | refazer | C1-R11 | .tribunal/cenarios/C1-R11/tv-cheio-1366.json |
 | T-436 | Modo TV | tv-cheio-1920 | invalido | refazer | C1-R11 | .tribunal/cenarios/C1-R11/tv-cheio-1920.json |
 

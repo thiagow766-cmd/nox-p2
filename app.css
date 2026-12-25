@@ -415,3 +415,6 @@ input.in[aria-invalid="true"]{border-color:#c62828;box-shadow:0 0 0 2px rgba(198
 @media(min-width:900px){.stage.comLeg canvas{width:calc(100% - 314px)}.stage.comLeg .cap{right:328px}}
 /* item 13: Ctrl+P imprime só as páginas da folha */
 #impArea{display:none}@media print{body:has(#impArea)>*:not(#impArea){display:none!important}body:has(#impArea){background:#fff;margin:0}#impArea{display:block}#impArea canvas{display:block;width:100%;height:auto;break-after:page}#impArea canvas:last-of-type{break-after:auto}}
+/* Rendimento em tela de 1280: aperta as margens para a tabela caber e o nome não cortar */
+@media(max-width:1400px){.lt.rdTab td,.lt.rdTab th{padding-left:2px;padding-right:2px}.lt.rdTab input[data-rc$=".pct"],.lt.rdTab input[data-rc$=".coef"],.lt.rdTab input[data-rc$=".preco"]{width:58px!important}.lt.rdTab input[data-rc$=".cod"]{width:58px!important}.lt.rdTab input[data-rc$=".n"]{width:190px!important}.lt.rdTab input[data-rc$=".loja"]{width:40px!important}}
+@media(max-width:1700px){.lt.rdTab input[data-rc$=".quem"]{width:126px!important}}

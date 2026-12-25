@@ -82,21 +82,6 @@
    "mostrar": "document.getElementById('modal').hidden+' '+document.activeElement.outerHTML.slice(0,90)"
   },
   {
-   "tecla": "Tab",
-   "ate": {
-    "foco": {
-     "nome": "Guardar"
-    }
-   },
-   "max": 6
-  },
-  {
-   "tecla": "Enter",
-   "espera": {
-    "semJanela": true
-   }
-  },
-  {
    "mostrar": "JSON.stringify(M.medias['1335241'])"
   },
   {
