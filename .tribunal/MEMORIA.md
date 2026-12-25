@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 25/12/2026, 01:44 · app v0.29.17 · ciclo 1 · 274 achado(s), 22 decisão(ões), 371 teste(s) salvos
+Atualizada em 25/12/2026, 01:52 · app v0.29.17 · ciclo 1 · 278 achado(s), 22 decisão(ões), 371 teste(s) salvos
 
 ## Onde paramos
 
@@ -10,13 +10,22 @@ Atualizada em 25/12/2026, 01:44 · app v0.29.17 · ciclo 1 · 274 achado(s), 22 
 - **Última fechada:** C1-R09 · Segurança, Histórico, Backup e Novo dia. Teclado corrigido na v0.29.17, regressão sem piora. Aberto para o dono: Ctrl+Z depois de restaurar apaga histórico.
 - **Rodadas do Tribunal no ciclo:** 9 de 10 · próxima: R10 (Turno inteiro de ponta a ponta só com teclado + re-teste do que foi corrigido ou contestado)
 
-## Corrigidos aguardando re-teste (3)
+## Contestados (julgar de novo) (1)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
+| F-274 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | T-367 passou mas não prova que o turno grava os números certos: confere presença e somas, não os valores digitados | contestado | C1-R10 |
+
+## Corrigidos aguardando re-teste (6)
+
+| ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
+|---|---|---|---|---|---|---|
+| F-271 | crítica | Contagem de paletes | não funciona como deveria | Contagem: PageDown logo depois de digitar os paletes não sai do campo, e o próximo número digitado troca o da loja sem aviso | corrigido | C1-R10 |
 | F-267 | média | Pesagem | navegação por teclado | Pesagem: conta inválida no peso bruto (letra) descarta o número e o cursor segue para o lote de baixo | corrigido | C1-R10 |
 | F-269 | média | Contagem de paletes | navegação por teclado | Contagem: do alto da tela até o 1º caminhão da viagem são 108 Tab, passando por todas as lojas | corrigido | C1-R10 |
 | F-270 | média | Expedição | navegação por teclado | Expedição: digitar o nome na lista 'Coluna' para em 'Conf. unidades' e o lançamento em lote vai para a coluna errada | corrigido | C1-R10 |
+| F-272 | média | Pesagem | não funciona como deveria | Pesagem: letra no Peso da cx é descartada sem aviso, o cursor desce e a conta usa o peso antigo | corrigido | C1-R10 |
+| F-273 | baixa | Pesagem | layout / visual | Pesagem: depois do Esc o campo volta ao peso gravado mas continua com a borda vermelha de inválido | corrigido | C1-R10 |
 
 ## Abertos (138)
 

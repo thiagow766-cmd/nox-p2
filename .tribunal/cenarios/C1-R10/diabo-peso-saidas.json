@@ -1,0 +1,127 @@
+{
+ "nome": "Diabo: Esc, Ctrl+Z, Ctrl+K e F5 com peso inválido",
+ "objetivo": "O campo que segura o cursor deixa a pessoa sair (Esc, Ctrl+K, F5) sem gravar o inválido.",
+ "prep": "amostra",
+ "tela": "#peso",
+ "relogio": "2026-12-18T22:30:00",
+ "largura": 1536,
+ "altura": 864,
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-peso [data-col=H]"
+    }
+   },
+   "max": 80,
+   "pausa": 15
+  },
+  {
+   "digitar": "302,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "(a=>(a.dataset.pk||a.id||a.tagName)+' col='+a.dataset.col+' v='+a.value+' inv='+a.getAttribute('aria-invalid'))(document.activeElement)"
+  },
+  {
+   "digitar": "3o"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "(a=>(a.dataset.pk||a.id||a.tagName)+' col='+a.dataset.col+' v='+a.value+' inv='+a.getAttribute('aria-invalid'))(document.activeElement)"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "mostrar": "(a=>(a.dataset.pk||a.id||a.tagName)+' col='+a.dataset.col+' v='+a.value+' inv='+a.getAttribute('aria-invalid'))(document.activeElement)"
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "mostrar": "(a=>(a.dataset.pk||a.id||a.tagName)+' col='+a.dataset.col+' v='+a.value+' inv='+a.getAttribute('aria-invalid'))(document.activeElement)"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.value==='302,5'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.getAttribute('aria-invalid')!=='true'"
+   }
+  },
+  {
+   "foto": "esc"
+  },
+  {
+   "digitar": "abc"
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "mostrar": "(a=>(a.dataset.pk||a.id||a.tagName)+' col='+a.dataset.col+' v='+a.value+' inv='+a.getAttribute('aria-invalid'))(document.activeElement)"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "(a=>(a.dataset.pk||a.id||a.tagName)+' col='+a.dataset.col+' v='+a.value+' inv='+a.getAttribute('aria-invalid'))(document.activeElement)"
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso)"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "xx"
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso)"
+  },
+  {
+   "conferir": {
+    "js": "Object.values(S.peso)[0].H===302.5",
+    "semErros": true
+   }
+  }
+ ]
+}

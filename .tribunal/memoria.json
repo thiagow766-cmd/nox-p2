@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T04:44:22.751Z",
+ "atualizado": "2026-12-25T04:52:14.873Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.17",
@@ -12528,7 +12528,7 @@
    "origem": "testador",
    "rodada": "C1-R10",
    "criado": "2026-12-25T04:27:23.011Z",
-   "atualizado": "2026-12-25T04:44:22.619Z",
+   "atualizado": "2026-12-25T04:52:14.641Z",
    "historico": [
     {
      "quando": "2026-12-25T04:27:23.011Z",
@@ -12551,6 +12551,22 @@
      "por": "claude",
      "rodada": "C1-R10",
      "nota": "v0.29.18; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T04:46:26.719Z",
+     "de": "corrigido",
+     "status": "contestado",
+     "por": "diabo",
+     "rodada": "C1-R10",
+     "nota": "Conserto incompleto: depois do aviso, seta para a direita sai do campo, apaga o número digitado (3o2,5) e o cursor vai para Qtd cxs. operacao.js pesoErro/keydown só segura Enter, cima, baixo e Tab; falta também o focusout que a Separação tem (operacao.js, prenderCursor). Cenário .tribunal/cenarios/C1-R10/diabo-peso-seta.json"
+    },
+    {
+     "quando": "2026-12-25T04:52:14.641Z",
+     "de": "contestado",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R10",
+     "nota": "v0.29.18 (2º conserto): cenários diabo passam; aguarda Juiz"
     }
    ],
    "detalhe": "Digitar 3o2,5 no Peso bruto da 1ª linha e apertar Enter: aparece o aviso 'Conta inválida', o campo fica vazio e o cursor já está no Peso bruto da linha 2 (outro produto). Quem está olhando o pallet e não a tela segue digitando nos lotes de baixo. Diferente do F-002 (Qtd cxs, sem aviso).",
@@ -12600,7 +12616,7 @@
    "origem": "testador",
    "rodada": "C1-R10",
    "criado": "2026-12-25T04:27:23.148Z",
-   "atualizado": "2026-12-25T04:44:22.685Z",
+   "atualizado": "2026-12-25T04:52:14.700Z",
    "historico": [
     {
      "quando": "2026-12-25T04:27:23.148Z",
@@ -12623,6 +12639,22 @@
      "por": "claude",
      "rodada": "C1-R10",
      "nota": "v0.29.18; aguarda Juiz"
+    },
+    {
+     "quando": "2026-12-25T04:46:26.783Z",
+     "de": "corrigido",
+     "status": "contestado",
+     "por": "diabo",
+     "rodada": "C1-R10",
+     "nota": "Conserto cria perda de número: PageDown logo depois de digitar não muda de campo (o change redesenha e o ctFoco devolve o cursor à célula velha, contagem.js:62-68 não ajusta ctFoco antes do focus); o que se digita a seguir troca o número: 12 virou 3 sem aviso. O mesmo com PageUp depois das Lojas. Cenários diabo-pagedown-troca-numero.json, diabo-pagedown-digitou.json, diabo-pageup-digitou.json em .tribunal/cenarios/C1-R10/"
+    },
+    {
+     "quando": "2026-12-25T04:52:14.700Z",
+     "de": "contestado",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R10",
+     "nota": "v0.29.18 (2º conserto): cenários diabo passam; aguarda Juiz"
     }
    ],
    "detalhe": "Depois do Ctrl+K, a grade Lojas (33 linhas x 3 campos) vem antes das Viagens no Tab e as setas não passam de uma grade para a outra. No turno completo: 108 Tab até o caminhão 1, 84 Shift+Tab da última loja até 'Quem contou (todas)' e 106 Shift+Tab até o botão da folha PDF.",
@@ -12669,6 +12701,138 @@
    "esperado": "A lista escolhe a coluna digitada, como a lista Colaborador faz.",
    "obtido": "qkK = cUni",
    "evidencia": "cenário .tribunal/cenarios/C1-R10/turno-exp-coluna.json passo 5; turno-completo.json etapa 8"
+  },
+  {
+   "id": "F-271",
+   "tipo": "falha",
+   "tela": "contagem",
+   "titulo": "Contagem: PageDown logo depois de digitar os paletes não sai do campo, e o próximo número digitado troca o da loja sem aviso",
+   "severidade": "critica",
+   "status": "corrigido",
+   "origem": "diabo",
+   "rodada": "C1-R10",
+   "criado": "2026-12-25T04:46:26.845Z",
+   "atualizado": "2026-12-25T04:52:14.757Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T04:46:26.845Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T04:52:14.757Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R10",
+     "nota": "v0.29.18 (2º conserto): cenários diabo passam; aguarda Juiz"
+    }
+   ],
+   "ref": [
+    "F-269"
+   ],
+   "detalhe": "Regressão do conserto do F-269 (v0.29.18); é outro problema, não os 108 Tab. Digitar 12 nos Paletes da loja 1, PageDown: cursor continua na célula com 12 marcado. Digitar 3 e Tab: loja 1 fica com 3. PageUp nas Lojas do caminhão depois de digitar também não muda.",
+   "esperado": "PageDown vai ao 1º caminhão e o 12 fica.",
+   "obtido": "contDia.lojas 1.pal passou de 12 para 3, sem aviso.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R10/diabo-pagedown-troca-numero.json passos 3 a 11",
+   "sugestao": "ajustar ctFoco para o alvo antes do focus(), como na tecla de seta (contagem.js, 'ctFoco = { g, r, c }'), e conferir o campo depois do redesenho"
+  },
+  {
+   "id": "F-272",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Pesagem: letra no Peso da cx é descartada sem aviso, o cursor desce e a conta usa o peso antigo",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "diabo",
+   "rodada": "C1-R10",
+   "criado": "2026-12-25T04:46:26.907Z",
+   "atualizado": "2026-12-25T04:52:14.815Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T04:46:26.907Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T04:52:14.815Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R10",
+     "nota": "v0.29.18 (2º conserto): cenários diabo passam; aguarda Juiz"
+    }
+   ],
+   "ref": [
+    "F-267"
+   ],
+   "detalhe": "Diferente do F-267 (Peso bruto, que avisa): digitar 7o no Peso da cx e Enter. Sem aviso, nada gravado, cursor na linha 2. operacao.js pesoErro só valida H e I; no change numV devolve vazio para as outras colunas.",
+   "esperado": "Avisar e segurar o cursor, como no Peso bruto.",
+   "obtido": "S.peso vazio, sem aviso.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R10/diabo-peso-outras-colunas.json passos 4 a 9"
+  },
+  {
+   "id": "F-273",
+   "tipo": "layout",
+   "tela": "peso",
+   "titulo": "Pesagem: depois do Esc o campo volta ao peso gravado mas continua com a borda vermelha de inválido",
+   "severidade": "baixa",
+   "status": "corrigido",
+   "origem": "diabo",
+   "rodada": "C1-R10",
+   "criado": "2026-12-25T04:46:26.970Z",
+   "atualizado": "2026-12-25T04:52:14.873Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T04:46:26.970Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T04:52:14.873Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C1-R10",
+     "nota": "v0.29.18 (2º conserto): cenários diabo passam; aguarda Juiz"
+    }
+   ],
+   "ref": [
+    "F-267"
+   ],
+   "detalhe": "O Esc do F-267 não remove aria-invalid (a Separação remove). app.css:407 pinta a borda.",
+   "esperado": "Sem marca de erro depois do Esc.",
+   "obtido": "aria-invalid=true com 302,5 no campo.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R10/diabo-peso-saidas.json passos 13 a 16"
+  },
+  {
+   "id": "F-274",
+   "tipo": "ideia-teste",
+   "tela": "geral",
+   "titulo": "T-367 passou mas não prova que o turno grava os números certos: confere presença e somas, não os valores digitados",
+   "severidade": "media",
+   "status": "contestado",
+   "origem": "diabo",
+   "rodada": "C1-R10",
+   "criado": "2026-12-25T04:46:31.431Z",
+   "atualizado": "2026-12-25T04:46:31.431Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T04:46:31.431Z",
+     "status": "contestado",
+     "por": "diabo",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "T-367"
+   ],
+   "detalhe": "Pesagem: só 'toda linha tem H preenchido' (passo 810). Contagem: só soma 77 e ninguém sem nome (995), trocar paletes entre lojas passaria. Memória, Pallets, Folhas, Divergências e Relatório: só o endereço (814 a 1005). Fim (1041): compara antes e depois do Novo dia/F5 (cópia de si mesmo). Expedição sem conferência de coluna, por isso o F-270 não reprovou nada.",
+   "esperado": "Conferir peso líquido e caixas por lote, paletes por loja e coluna da conferência contra o que foi digitado.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R10/turno-completo.json, passos 810, 995 e 1041"
   }
  ],
  "decisoes": [

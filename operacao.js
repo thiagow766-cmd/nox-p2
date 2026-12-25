@@ -419,13 +419,16 @@ function editarFornPeso(k) {
 function pesoErro(t) {
   const col = t.dataset && t.dataset.col; if (!t.dataset.pk || vaz(s_(t.value).trim())) return '';
   if (col === 'H') { const v = contaV(t.value); return v === '' ? 'Conta inválida no peso bruto: use números com + − * / (ex.: 120,5+98,3). Corrija ou aperte Esc.' : v > 0 ? '' : 'Peso bruto: só número maior que zero. Corrija ou aperte Esc.'; }
-  if (col === 'I') { const v = numV(t.value); return v !== '' && v >= 0 && Number.isInteger(v) ? '' : 'Qtd de caixas: só número inteiro. Corrija ou aperte Esc.'; }
-  return '';
+  const v = numV(t.value);
+  if (col === 'I') return v !== '' && v >= 0 && Number.isInteger(v) ? '' : 'Qtd de caixas: só número inteiro. Corrija ou aperte Esc.';
+  return v !== '' && v >= 0 ? '' : 'Só número (ex.: 1,2). Corrija ou aperte Esc.';   // F-272: peso da cx, peças e embalagem
 }
 $('v-peso').addEventListener('keydown', e => {
   const t = e.target; if (!t.dataset || !t.dataset.pk || e.ctrlKey || e.altKey || e.metaKey) return; const erro = pesoErro(t); if (!erro) return;
-  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); t.value = t.defaultValue; try { t.select(); } catch (er) {} return; }
-  if (/^(Enter|ArrowUp|ArrowDown|Tab)$/.test(e.key)) { e.preventDefault(); e.stopPropagation(); t.setAttribute('aria-invalid', 'true'); aviso(erro, 'bad'); try { t.select(); } catch (er) {} }
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); t.value = t.defaultValue; t.removeAttribute('aria-invalid'); try { t.select(); } catch (er) {} return; }
+  // ← → na ponta do texto (ou com tudo marcado) também trocam de campo
+  const tudo = t.selectionStart === 0 && t.selectionEnd === t.value.length, sai = (e.key === 'ArrowLeft' && (tudo || t.selectionStart === 0)) || (e.key === 'ArrowRight' && (tudo || t.selectionEnd === t.value.length));
+  if (sai || /^(Enter|ArrowUp|ArrowDown|Tab)$/.test(e.key)) { e.preventDefault(); e.stopPropagation(); t.setAttribute('aria-invalid', 'true'); aviso(erro, 'bad'); try { t.select(); } catch (er) {} }
 }, true);
 $('v-peso').addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-pext]'); if (b) editarFornPeso(b.dataset.pext); });
 $('v-peso').addEventListener('change', e => {

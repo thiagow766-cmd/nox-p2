@@ -1,0 +1,89 @@
+{
+ "nome": "Diabo: letra no Peso da cx e Ctrl+K com peso inválido",
+ "objetivo": "Letra nas outras colunas do peso avisa; Ctrl+K com valor inválido não prende. Ajuste (25/12, F-272): com letra o cursor fica no campo; Esc sai.",
+ "prep": "amostra",
+ "tela": "#peso",
+ "relogio": "2026-12-18T22:30:00",
+ "largura": 1536,
+ "altura": 864,
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-peso [data-col=H]"
+    }
+   },
+   "max": 150,
+   "pausa": 10
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "(a=>(a.dataset.pk||a.id||a.tagName)+' col='+a.dataset.col+' v='+a.value)(document.activeElement)"
+  },
+  {
+   "digitar": "7o"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "(a=>(a.dataset.pk||a.id||a.tagName)+' col='+a.dataset.col+' v='+a.value)(document.activeElement)"
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso)"
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-peso [data-col=H]"
+    }
+   },
+   "max": 150,
+   "pausa": 10
+  },
+  {
+   "digitar": "3o"
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "(a=>(a.dataset.pk||a.id||a.tagName)+' col='+a.dataset.col+' v='+a.value)(document.activeElement)"
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso)"
+  },
+  {
+   "conferir": {
+    "js": "!JSON.stringify(S.peso).includes('\"H\":3')",
+    "semErros": true
+   }
+  }
+ ]
+}

@@ -61,7 +61,9 @@ $('v-contagem').addEventListener('keydown', e => {
   const t = e.target; if ((e.key !== 'PageDown' && e.key !== 'PageUp') || !t.dataset || !t.dataset.g || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
   const g = e.key === 'PageDown' ? 'V' : 'L'; if (t.dataset.g === g) return;
   const alvo = document.querySelector('#v-contagem [data-g="' + g + '"][data-r="0"][data-c="0"]'); if (!alvo) return;
-  e.preventDefault(); alvo.focus(); if (alvo.select) alvo.select(); alvo.scrollIntoView({ block: 'nearest' });
+  // F-271 (25/12): diz à tela onde o cursor vai ANTES de sair (sair grava e redesenha; sem isso o cursor voltava à célula digitada
+  // e o número seguinte trocava os paletes da loja)
+  e.preventDefault(); ctFoco = { g, r: '0', c: '0' }; alvo.focus(); if (alvo.select) alvo.select(); if (document.activeElement.scrollIntoView) document.activeElement.scrollIntoView({ block: 'nearest' });
 });
 // teclado: ↑ ↓ Enter mudam de linha; ← → mudam de coluna (no começo/fim do texto)
 $('v-contagem').addEventListener('keydown', e => {

@@ -1,0 +1,59 @@
+{
+ "nome": "Diabo: seta para a direita depois do erro",
+ "objetivo": "Depois de o Enter segurar o cursor no valor inválido (F-267), a seta → não pode sair do campo nem apagar o número.",
+ "prep": "amostra",
+ "tela": "#peso",
+ "relogio": "2026-12-18T22:30:00",
+ "largura": 1536,
+ "altura": 864,
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-peso [data-col=H]"
+    }
+   },
+   "max": 80,
+   "pausa": 15
+  },
+  {
+   "digitar": "3o2,5"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "Conta inválida"
+    }
+   }
+  },
+  {
+   "mostrar": "(a=>(a.dataset.pk||a.id||a.tagName)+' col='+a.dataset.col+' v='+a.value+' inv='+a.getAttribute('aria-invalid'))(document.activeElement)"
+  },
+  {
+   "tecla": "ArrowRight"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "(a=>(a.dataset.pk||a.id||a.tagName)+' col='+a.dataset.col+' v='+a.value+' inv='+a.getAttribute('aria-invalid'))(document.activeElement)"
+  },
+  {
+   "foto": "seta"
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso)"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "nome": "Diabo: PageUp logo depois de digitar as lojas do caminhão",
+ "objetivo": "Digitar as lojas e apertar PageUp volta para a grade Lojas.",
+ "prep": "amostra",
+ "tela": "#contagem",
+ "relogio": "2026-12-18T22:30:00",
+ "largura": 1536,
+ "altura": 864,
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-contagem [data-ctp]"
+    }
+   },
+   "max": 150,
+   "pausa": 10
+  },
+  {
+   "tecla": "PageDown"
+  },
+  {
+   "conferir": {
+    "js": "!!document.activeElement.dataset.ctc"
+   }
+  },
+  {
+   "tecla": "ArrowRight"
+  },
+  {
+   "digitar": "1 7 12"
+  },
+  {
+   "tecla": "PageUp"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,120)"
+  },
+  {
+   "conferir": {
+    "js": "!!document.activeElement.dataset.ctp"
+   }
+  }
+ ]
+}
