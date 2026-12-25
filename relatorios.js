@@ -22,8 +22,9 @@ function dadosRel(k, per) {
   const dv = divRel(I);
   // atendimento dos pedidos (Controle de pedidos)
   const CP = (M.cp || []).filter(r => dentro(isoDeBr(r[0]), I));
-  const cp = { linhas: CP.length, completos: 0, parciais: 0, naoEnv: 0, fora: 0, pedUn: 0, envUn: 0, pedKg: 0, envKg: 0 };
+  const cp = { linhas: CP.length, completos: 0, parciais: 0, naoEnv: 0, semSaber: 0, fora: 0, pedUn: 0, envUn: 0, pedKg: 0, envKg: 0 };
   CP.forEach(r => { const st = normE(r[15]), un = normE(r[10]), ped = n_(r[11]), env = vaz(r[12]) ? 0 : n_(r[12]);
+    if (st === 'FALTA PESAR' || st === 'SEM UN/CX') { cp.semSaber++; if (s_(r[16]).trim()) cp.fora++; return; }
     if (/PARCIAL/.test(st)) cp.parciais++; else if (/NAO ENVIADO/.test(st)) cp.naoEnv++; else if (st && !/NAO SEPARADO/.test(st)) cp.completos++;
     if (s_(r[16]).trim()) cp.fora++;
     if (un === 'KG') { cp.pedKg += ped; cp.envKg += env; } else { cp.pedUn += ped; cp.envUn += env; } });
@@ -138,7 +139,7 @@ function textoRel(k, per, ant) {
   if (relSec.cp && D.cp.linhas) {
     const c = D.cp; L.push('*Atendimento dos pedidos*');
     if (c.atendUn !== null) L.push('• Unidades/caixas: ' + nf(c.atendUn, 1) + '% atendido'); if (c.atendKg !== null) L.push('• Peso: ' + nf(c.envKg, 0) + ' kg enviados de ' + nf(c.pedKg, 0) + ' kg pedidos');
-    L.push('• Não enviados: ' + c.naoEnv + ' · Parciais: ' + c.parciais + ' · Fora do padrão: ' + c.fora);
+    L.push('• Não enviados: ' + c.naoEnv + ' · Parciais: ' + c.parciais + (c.semSaber ? ' · Sem o enviado (falta pesar ou Un/cx): ' + c.semSaber : '') + ' · Fora do padrão: ' + c.fora);
     if (c.faltas && c.faltas.length) L.push('• Lojas com mais faltas: ' + c.faltas.slice(0, 5).map(o => 'L' + o.loja + ' (' + o.tot + ')').join(' · '));
     L.push('');
   }
@@ -298,7 +299,7 @@ function relatorioPdf(k, per, ant) {
   // quadros de números
   const kp = [['Itens expedidos', nf(T.itens, 0), B ? [T.itens, B.T.itens] : null], ['Peso expedido', nf(T.kg / 1000, 2) + ' t', B ? [T.kg, B.T.kg] : null], ['Lojas separadas', nf(T.lojas, 0), B ? [T.lojas, B.T.lojas] : null], ['Conferências', nf(T.totConf, 0), B ? [T.totConf, B.T.totConf] : null]];
   if (relSec.div) kp.push(['Divergências', String(D.dv.n), null, D.dv.n ? D.dv.T.proc + ' aceita(s) · ' + nf(D.dv.T.kgAceito, 1) + ' kg' : 'nenhuma']);
-  if (relSec.cp && D.cp.atendUn !== null) kp.push(['Atendimento', nf(D.cp.atendUn, 1) + '%', null, D.cp.naoEnv + ' não enviado(s) · ' + D.cp.parciais + ' parcial(is)']);
+  if (relSec.cp && D.cp.atendUn !== null) kp.push(['Atendimento', nf(D.cp.atendUn, 1) + '%', null, D.cp.naoEnv + ' não enviado(s) · ' + D.cp.parciais + ' parcial(is)' + (D.cp.semSaber ? ' · ' + D.cp.semSaber + ' sem pesar' : '')]);
   const gap = 8, cw = (W - gap * (kp.length - 1)) / kp.length;
   kp.forEach((q, i) => { const x = ML + i * (cw + gap);
     cor(RC.zebra, 'f'); cor(RC.linha, 'd'); doc.setLineWidth(0.6); doc.roundedRect(x, y, cw, 58, 4, 4, 'FD'); cor(RC.azul, 'f'); doc.rect(x, y, 3, 58, 'F');

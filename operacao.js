@@ -272,6 +272,8 @@ function editarFora(id) {
       const v = k => $(k).value.trim(), loja = String(Number(v('fLj')) || ''), achado = acharProduto(v('fPr')), prod = achado ? achado.prod : normE(v('fPr')), cx = numQ(v('fCx')), un = numQ(v('fUn')), uc = numV(v('fUc'));
       if (!loja || loja === '0') { aviso('Informe a loja.', 'bad'); return false; }
       if (!prod) { aviso('Informe o produto.', 'bad'); return false; }
+      if (!achado && !/[A-ZÀ-Ú]{3}/i.test(prod)) { aviso('"' + prod + '" não é um nome de produto. Escreva o nome ou escolha da lista.', 'bad'); return false; }
+      if ((un > 0 && !Number.isInteger(un)) || (cx > 0 && !Number.isInteger(cx))) { aviso('Caixas e unidades: só número inteiro.', 'bad'); return false; }
       if (!(cx > 0) && !(un > 0)) { aviso('Informe as caixas ou as unidades.', 'bad'); return false; }
       const o = { id: a0 ? a0.id : Date.now(), loja, prod, cod: v('fCd') || (achado ? achado.cod : ''), gtin: achado ? achado.gtin : '', uncx: uc > 0 ? uc : '', cx: cx > 0 ? cx : (un > 0 && uc > 0 && Number.isInteger(un / uc) ? un / uc : ''), un: un > 0 ? un : (cx > 0 && uc > 0 ? cx * uc : ''), por: quemAgora(), em: new Date().toISOString() };
       S.fora = (S.fora || []).filter(x => x !== a0).concat(o); sepLoja = loja; mudou(); desenhar(); aviso(prod + ' entrou na loja ' + loja + ' como item fora da pré.'); }], ['Cancelar', '', null]]);   // a tela vai para a loja do item, como no item de peso (F-076, 19/12)

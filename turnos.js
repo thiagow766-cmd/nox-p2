@@ -61,10 +61,11 @@ const diaFechado = iso => !!(M && (M.hist || []).some(h => h.turno === br(iso)))
 function autorizarDiaFechado(iso) {
   if (!diaFechado(iso)) return Promise.resolve(true);
   const dia = br(iso);
-  if (!(typeof SEG !== 'undefined' && SEG.on)) { aviso('O dia ' + dia + ' já foi fechado e não pode ser mudado. Para liberar, ligue o login (Segurança) e use a senha do administrador.', 'bad'); return Promise.resolve(false); }
+  if (!(typeof SEG !== 'undefined' && SEG.on)) { aviso('O dia ' + dia + ' já foi fechado e não pode ser mudado. Para liberar, ligue o login (Segurança) e use a senha do administrador. Se o Novo dia foi por engano, veja Histórico → Turnos guardados por inteiro.', 'bad'); return Promise.resolve(false); }
   const adms = SEG.meta.usuarios.filter(u => u.papel === 'admin');
   return new Promise(ok => {
     janela('Dia ' + dia + ' já fechado', '<p>O dia <b>' + esc(dia) + '</b> já foi fechado. Mexer nele muda a Expedição, a memória de cálculo e as médias daquele dia. Só com a senha do administrador.</p>' +
+      '<p class="hint">Se o Novo dia foi por engano: o turno inteiro está em <b>Histórico → Turnos guardados por inteiro → Abrir</b>.</p>' +
       '<label class="f">Senha do administrador<input class="in" type="password" id="dfS" autocomplete="current-password"></label><p class="segmsg" id="dfMsg"></p>',
       [['Liberar', 'dng', () => { const v = $('dfS').value; $('dfMsg').textContent = 'Conferindo…';
         (async () => { for (const u of adms) { try { await segAbrirComSenha(SEG.meta, u.id, v); fecharJanela(); segLog('liberou o dia fechado ' + dia); salvarJa(); ok(true); return; } catch (e) {} } if ($('dfMsg')) $('dfMsg').textContent = 'Senha errada.'; segLog('dia fechado ' + dia + ' recusado (senha errada)'); salvarJa(); })();

@@ -281,7 +281,7 @@ $('temaSeg').addEventListener('click', e => { const b = e.target.closest('[data-
 temaBotao(document.documentElement.dataset.theme);
 /* F-005 (25/12): Esc num campo devolve o valor que tinha quando o cursor chegou (como no Excel). */
 const escAntes = new WeakMap();
-const escCampo = t => t && t.matches && t.matches('input,textarea') && !['checkbox', 'radio', 'file', 'password', 'search', 'button'].includes(t.type);
+const escCampo = t => t && t.matches && t.matches('input') && !['checkbox', 'radio', 'file', 'password', 'search', 'button'].includes(t.type);
 document.addEventListener('focusin', e => { if (escCampo(e.target)) escAntes.set(e.target, e.target.value); });
 window.addEventListener('keydown', e => {
   const t = e.target; if (e.key !== 'Escape' || e.defaultPrevented || !escCampo(t) || !$('modal').hidden || !escAntes.has(t) || t.value === escAntes.get(t)) return;
