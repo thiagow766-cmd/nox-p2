@@ -1,10 +1,10 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-25T05:36:29.745Z",
+ "atualizado": "2026-12-25T05:49:49.021Z",
  "app": {
   "nome": "NOX P2",
-  "versao": "v0.29.17",
+  "versao": "v0.29.18",
   "rodaEm": "Navegador (Chrome no PC do trabalho), PWA estático no GitHub Pages; dados no IndexedDB do navegador; nuvem no Firebase e cópia no Google Drive",
   "endereco": "https://thiagow766-cmd.github.io/nox-p2",
   "repo": "thiagow766-cmd/nox-p2 (público)"
@@ -589,6 +589,17 @@
     "F-274"
    ],
    "arquivo": "rodadas/C1-R10.md"
+  },
+  {
+   "id": "C1-RT1",
+   "ciclo": 1,
+   "n": 1,
+   "tipo": "redteam",
+   "foco": "",
+   "telas": [],
+   "inicio": "2026-12-25T05:36:32.013Z",
+   "fim": null,
+   "appVersao": "v0.29.18"
   }
  ],
  "achados": [
@@ -12902,6 +12913,74 @@
    "detalhe": "Pesagem: só 'toda linha tem H preenchido' (passo 810). Contagem: só soma 77 e ninguém sem nome (995), trocar paletes entre lojas passaria. Memória, Pallets, Folhas, Divergências e Relatório: só o endereço (814 a 1005). Fim (1041): compara antes e depois do Novo dia/F5 (cópia de si mesmo). Expedição sem conferência de coluna, por isso o F-270 não reprovou nada.",
    "esperado": "Conferir peso líquido e caixas por lote, paletes por loja e coluna da conferência contra o que foi digitado.",
    "evidencia": "cenário .tribunal/cenarios/C1-R10/turno-completo.json, passos 810, 995 e 1041"
+  },
+  {
+   "id": "S-005",
+   "tipo": "seguranca",
+   "tela": "divergencias",
+   "titulo": "Achado de segurança (detalhes no relatório privado)",
+   "severidade": "critica",
+   "status": "aberto",
+   "origem": "redteam",
+   "rodada": "C1-RT1",
+   "criado": "2026-12-25T05:42:53.968Z",
+   "atualizado": "2026-12-25T05:49:49.020Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T05:42:53.968Z",
+     "status": "a-validar",
+     "por": "redteam",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T05:47:38.071Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-RT1",
+     "mudou": {
+      "severidade": [
+       "alta",
+       "critica"
+      ]
+     },
+     "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2026-12-25T05:49:49.020Z",
+     "status": "aberto",
+     "por": "claude",
+     "nota": "(nota no relatório privado)"
+    }
+   ]
+  },
+  {
+   "id": "S-006",
+   "tipo": "seguranca",
+   "tela": "seguranca",
+   "titulo": "Achado de segurança (detalhes no relatório privado)",
+   "severidade": "alta",
+   "status": "aberto",
+   "origem": "redteam",
+   "rodada": "C1-RT1",
+   "criado": "2026-12-25T05:43:15.131Z",
+   "atualizado": "2026-12-25T05:47:57.759Z",
+   "historico": [
+    {
+     "quando": "2026-12-25T05:43:15.131Z",
+     "status": "a-validar",
+     "por": "redteam",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-25T05:47:57.759Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C1-RT1",
+     "nota": "(nota no relatório privado)"
+    }
+   ]
   }
  ],
  "decisoes": [

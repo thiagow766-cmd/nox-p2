@@ -2,10 +2,11 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 25/12/2026, 02:36 · app v0.29.17 · ciclo 1 · 278 achado(s), 22 decisão(ões), 378 teste(s) salvos
+Atualizada em 25/12/2026, 02:49 · app v0.29.18 · ciclo 1 · 280 achado(s), 22 decisão(ões), 378 teste(s) salvos
 
 ## Onde paramos
 
+- **Rodada aberta:** C1-RT1 ·  (começou 25/12/2026, 02:36)
 - **Última fechada:** C1-R10 · Turno inteiro só com teclado fecha e as contas batem. Consertos da R09 e R10 verificados. 10 rodadas concluídas.
 - **Rodadas do Tribunal no ciclo:** 10 de 10 · próximas etapas: Red Team e relatório final
 
@@ -303,14 +304,16 @@ Atualizada em 25/12/2026, 02:36 · app v0.29.17 · ciclo 1 · 278 achado(s), 22 
 | F-212 | baixa | Contagem de paletes | navegação por teclado | Contagem: Esc não desfaz o número que está sendo trocado | rejeitado | C1-R07 |
 | F-213 | baixa | Contagem de paletes | não funciona como deveria | Contagem: F5 com número digitado e ainda sem Enter perde esse número | rejeitado | C1-R07 |
 
-## Segurança (4)
+## Segurança (6)
 
 Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e correção ficam em `.tribunal/privado/` (fora do git) e no relatório entregue ao dono do app.
 
 | ID | Gravidade | Área | Status | Rodada |
 |---|---|---|---|---|
 | S-002 | crítica | geral | aberto | C1-R05 |
+| S-005 | crítica | divergencias | aberto | C1-RT1 |
 | S-001 | alta | geral | aberto | C1-R01 |
+| S-006 | alta | seguranca | aberto | C1-RT1 |
 | S-003 | média | seguranca | aberto | C1-R09 |
 | S-004 | média | seguranca | aberto | C1-R09 |
 
@@ -769,6 +772,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | C1-R08 | tribunal | Cadastros + Médias + Sistema de pontuação + Colaboradores + Relatórios | - | F-232, F-233, F-234, F-235, F-236, F-237, F-238, F-239, F-240, F-241, F-242, F-243, F-244, F-245, F-246, F-247, F-248, F-249, F-250, F-251, F-252, F-253 | 24/12/2026, 23:15 | [C1-R08](rodadas/C1-R08.md) |
 | C1-R09 | tribunal | Segurança e login + Histórico de dias + Backup + Novo dia | - | F-254, F-255, F-256, F-257, F-258, F-259, F-260, F-261, F-262, F-263, F-264, F-265, S-003, S-004, F-266 | 25/12/2026, 00:48 | [C1-R09](rodadas/C1-R09.md) |
 | C1-R10 | tribunal | Turno inteiro de ponta a ponta só com teclado + re-teste do que foi corrigido ou contestado | - | F-267, F-268, F-269, F-270, F-271, F-272, F-273, F-274 | 25/12/2026, 02:36 | [C1-R10](rodadas/C1-R10.md) |
+| C1-RT1 | redteam |  | - |  | aberta | - |
 
 ## Plano do ciclo 1
 
