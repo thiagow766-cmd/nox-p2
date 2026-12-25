@@ -221,8 +221,8 @@ function adicionarItemPeso() {
     '<div class="flds"><label class="f">Loja<input class="in" id="ipL" inputmode="numeric" style="width:80px" value="' + esc(sepLoja !== '*' ? sepLoja : '') + '"></label><label class="f" style="flex:1 1 280px">Produto<input class="in" id="ipP" list="dlProdP" autocomplete="off" placeholder="nome ou código"></label></div>' +
     '<div class="flds"><label class="f">Código<input class="in" id="ipC" style="width:120px"></label><label class="f">Pedido (kg)<input class="in" id="ipK" inputmode="decimal" style="width:110px"></label></div><p class="hint" id="ipMsg"></p>',
     [['Adicionar', 'pri', () => {
-      const loja = String(Number(s_($('ipL').value).replace(/\D/g, '')) || ''), ach = acharProduto($('ipP').value), prod = ach ? ach.prod : normE($('ipP').value), kg = numV($('ipK').value), cod = s_($('ipC').value).trim() || (ach ? ach.cod : '') || ('M' + Date.now().toString(36).toUpperCase());
-      if (!loja || loja === '0') { aviso('Informe a loja.', 'bad'); return false; } if (!prod) { aviso('Informe o produto.', 'bad'); return false; } if (!(kg > 0)) { aviso('Informe o pedido em kg.', 'bad'); return false; }
+      const loja = String(Number(s_($('ipL').value).replace(/\D/g, '')) || ''), ach = acharProduto($('ipP').value), prod = ach ? ach.prod : normE($('ipP').value), kg = contaV($('ipK').value), cod = s_($('ipC').value).trim() || (ach ? ach.cod : '') || ('M' + Date.now().toString(36).toUpperCase());
+      if (!loja || loja === '0') { aviso('Informe a loja.', 'bad'); return false; } if (!lojaExiste(loja)) { aviso('A loja ' + loja + ' não está na lista nem no pedido de hoje. Confira o número (ou cadastre em Expedição → Equipe e lojas).', 'bad'); return false; } if (!prod) { aviso('Informe o produto.', 'bad'); return false; } if (!(kg > 0)) { aviso('Informe o pedido em kg.', 'bad'); return false; }
       const pre = 'PESO-' + Date.now().toString(36).slice(-5).toUpperCase();
       S.recs.push({ pre, orig: '5', dest: loja, cod, gtin: ach ? (ach.gtin || cod) : cod, prod, qPed: kg, manual: true, por: quemAgora(), em: new Date().toISOString() });
       const d = dec(cod); if (!d.tipo) d.tipo = 'peso'; mudou(); sepLoja = loja; desenhar(); aviso(prod + ' (' + nf(kg, 1) + ' kg) entrou na loja ' + loja + '. Confira caixas e tara na Triagem.'); }], ['Cancelar', '', null]]);
@@ -232,6 +232,7 @@ function adicionarItemPeso() {
   // a loja já vem preenchida (a do filtro): o número chega marcado, para o que se digitar trocar e não grudar ("3" virava loja 33 — F-070, 19/12)
   setTimeout(() => { const l = $('ipL'); if (l) { l.focus(); try { l.select(); } catch (er) {} } }, 30);
 }
+const lojaExiste = l => ((typeof expM === 'function' ? expM().lojas : []) || []).indexOf(l) >= 0 || S.recs.some(r => String(r.dest) === l) || (S.lojasExtra || []).indexOf(l) >= 0;
 /** + Adicionar loja: loja que não tem itens no pedido do dia, mas tem frigorífico, transferência ou algo para o separador puxar. */
 function adicionarLoja() {
   const L = (typeof expM === 'function' ? expM().lojas : []) || [];

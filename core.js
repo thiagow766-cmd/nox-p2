@@ -26,7 +26,23 @@ function numErro(t) {
   const v = String(t.value).trim(); if (!v || t.value === t.defaultValue) return '';
   if (/[^\d\s.,+\-*\/xX×÷()=R$%]/.test(v)) return '"' + v + '" tem letra: não gravei.';
   if (t.inputMode === 'decimal' && !t.matches('[data-kg], [data-df]') && MILHAR.test(v)) return milharTxt(v) + ' Não gravei.';   // Expedição e Divergências já leem '1.068' como mil e sessenta e oito
-  return '';
+  return numImpossivel(t, v);
+}
+/* Bateria às cegas (25/12): "-5", "170+10", "x" ou "12,3,4" apagavam o valor que estava no campo, e negativos ou absurdos
+   eram gravados. O que não é número é recusado; o que passa do teto do campo também. Tetos bem folgados, de propósito. */
+const NUM_TETOS = [
+  ['[data-f="caixas"], [data-f="desc"]', 20000, 'caixas'], ['[data-f="uncx"], [data-pf="uncx"]', 1000, 'unidades por caixa'], ['[data-f="lay"], [data-bf="lay"], [data-pf="lay"]', 60, 'caixas por camada'], ['[data-f="alt"], [data-bf="alt"], [data-pf="alt"]', 30, 'camadas'],
+  ['[data-f="tara.cx"], [data-bf="cx"], #tlC, #nX, [data-pf$=".pcx"]', 20, 'kg de tara da caixa'], ['[data-f="tara.pcs"], [data-bf="pcs"], #nPc, [data-pf$=".pcs"]', 1000, 'peças por caixa'], ['[data-f="tara.te"], [data-bf="te"], #nT', 2000, 'g por embalagem'],
+  ['[data-f="kgcx"], [data-f="kg"], [data-bf="kgcx"], [data-pf="kgcx"], #mcxCheia, #mcxFinal', 200, 'kg por caixa'], ['[data-ctp], [data-cff$=".reb"], [data-cff$=".cont"], [data-cff$=".pux"], [data-dmp]', 200, 'paletes'], ['#mpA, #mpM', 100, 'kg de palete']];
+function numImpossivel(t, v) {
+  const s = v.replace(/R\$|%/g, '').trim(); if (!s) return '';
+  const conta = t.matches('[data-kg], [data-rd], [data-rc]');   // campos que fazem conta ("24,9+101,1")
+  let n;
+  if (conta) n = contaV(s); else if (/^-?(\d{1,3}(\.\d{3})+(,\d+)?|\d+([.,]\d*)?|[.,]\d+)$/.test(s)) n = /,/.test(s) || /^-?\d{1,3}(\.\d{3})+$/.test(s) && t.inputMode === 'numeric' ? Number(s.replace(/\./g, '').replace(',', '.')) : Number(s); else n = '';
+  if (n === '' || isNaN(n)) return '"' + v + '" não é um número: não gravei.';
+  if (n < 0 && !t.matches('[data-f="aj.d"]')) return '"' + v + '" é negativo: não gravei.';
+  const teto = NUM_TETOS.find(x => t.matches(x[0]));
+  return teto && n > teto[1] ? '"' + v + '" passa de ' + nf(teto[1], 0) + ' ' + teto[2] + ': não gravei.' : '';
 }
 function numGuarda(e) {
   const t = e.target, erro = numErro(t);
