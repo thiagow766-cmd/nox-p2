@@ -164,7 +164,7 @@ function crachasPdf(d, lojas, nome) {
 /** Folha paletes por câmara (13/12): loja, paletes (contados; sem contagem, pela amarração), quem separou e a câmara (à mão). */
 function folhaCamara(d) {
   const c = contDia(d) || { lojas: {} }, hoje = S.turno === d, calc = hoje && typeof palCalcLojas === 'function' ? palCalcLojas() : {};
-  const pal = l => { const r = n_((c.lojas[l] || {}).pal); if (r > 0) return { n: r, real: true }; const p = typeof pallLoja === 'function' ? pallLoja(d, l) : { n: 0 }; if (p.n > 0) return p; const k = n_(calc[l]); return { n: k > 0 ? Math.ceil(k) : 0, real: false }; };
+  const pal = l => { const v = (c.lojas[l] || {}).pal, r = n_(v); if (r > 0 || (v !== undefined && v !== null && v !== '')) return { n: r, real: true }; const p = typeof pallLoja === 'function' ? pallLoja(d, l) : { n: 0 }; if (p.n > 0) return p; const k = n_(calc[l]); return { n: k > 0 ? Math.ceil(k) : 0, real: false }; };
   const quem = l => { let L = []; if (hoje && typeof equipeSep === 'function') L = equipeSep(l, 'u').concat(equipeSep(l, 'p', true));
     if (!L.length && typeof expDia === 'function') { const r = ((expDia(d) || {}).L || {})[l] || {}; L = ['sep', 'atac', 'pesos'].flatMap(k => typeof lerCelula === 'function' ? lerCelula(r[k]).nomes : []); }
     return [...new Set(L)].join(', '); };

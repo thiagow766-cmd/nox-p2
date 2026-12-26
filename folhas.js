@@ -43,6 +43,7 @@ function estimativaPaletes(l) {
     const f = [!pos(i.lay) || !pos(i.alt) ? 'amarração' : '', cx == null || cx === undefined ? (i.tipo === 'peso' ? 'caixas ou kg da caixa' : 'Un/cx') : ''].filter(Boolean);
     if (f.length) faltam.push(i.prod + ' (falta ' + f.join(' e ') + ')'); else soma[g] += cx / (i.lay * i.alt);
   });
+  (S.fora || []).filter(x => String(x.loja) === String(l)).forEach(x => faltam.push(x.prod + ' (fora da pré' + (n_(x.cx) ? ', ' + nf(n_(x.cx)) + ' cx' : '') + ')'));
   const arred = v => Math.ceil(v - 1e-9), falta = g => faltam.length && tem[g];
   let total = 0, incompleto = faltam.length > 0;
   const parte = (g, rot) => { if (!tem[g]) return rot + ': 0'; const n = arred(soma[g]); total += n; return rot + ': ' + n; };
@@ -184,8 +185,8 @@ function empFora() {
   return Object.values(out).map(o => { const P = pos(o.lay) && pos(o.alt) ? o.lay * o.alt : null, c = { cx: o.cx || null, P: P && o.cx ? P : null, n: 0, rest: 0 }; if (c.P) { c.n = Math.floor(o.cx / P); c.rest = o.cx % P; } return Object.assign(o, { calc: c }); });
 }
 /* "Conferido" vale para a quantidade que foi conferida: se o pedido mudar, desmarca sozinho (bateria às cegas, 25/12). Marca antiga (sem a quantidade) continua valendo. */
-const empSig = x => 'q' + (x.chave ? n_(x.un) + '/' + n_(x.cx) : n_(x.total));
-const empOk = x => { const k = x.chave || x.cod, q = (S.empQ || {})[k]; return !!S.emp[k] && (!q || q === empSig(x)); };
+const empSig = x => 'q' + (x.chave ? n_(x.un) + '/' + n_(x.cx) : n_(x.total) + '|' + n_(x.calc && x.calc.cx));
+const empOk = x => { const k = x.chave || x.cod, q = (S.empQ || {})[k]; return !!S.emp[k] && (!q || q === empSig(x) || (!x.chave && q.indexOf('|') < 0 && q === empSig(x).split('|')[0])); };   // marca da versão anterior continua valendo
 const foraPedido = o => (o.un ? nf(o.un) + ' un' : nf(o.cx) + ' cx') + ' · loja ' + ordL(Object.fromEntries(o.lojas.map(l => [l, 1]))).join(', ');
 const foraPallets = o => o.calc.cx == null ? 'falta a quantidade de caixas' : palTxt(o.calc, o.lay, o.alt) || 'falta amarração';
 function desenharFolhaPdf(doc, F, primeira, semMarca) {
