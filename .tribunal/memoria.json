@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T18:48:57.097Z",
+ "atualizado": "2026-12-26T19:19:25.202Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -22826,11 +22826,11 @@
    "tela": "triagem",
    "titulo": "Data do Turno: depois de desfazer (Ctrl+Z) ou voltar a data, corrigir de novo deixa no dia antigo o que tinha ficado no conflito, sem avisar",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T16:33:35.015Z",
-   "atualizado": "2026-12-26T18:48:57.002Z",
+   "atualizado": "2026-12-26T19:14:50.420Z",
    "historico": [
     {
      "quando": "2026-12-26T16:33:35.015Z",
@@ -22853,6 +22853,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): o que é do turno e fica no dia antigo (Deixar, ou dia novo ocupado) continua sendo dele se a data voltar (S.diaSobra). Testes data-levar-ctrlz-outra-data, data-deixar-ctrlz-outra-data, data-volta-digitada-outra-data."
+    },
+    {
+     "quando": "2026-12-26T19:14:50.420Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na 7371292: os três casos levam tudo para 19/12 (contagem, viagem, FIFO, KG e peça). Sorteei 4.400 sequências de 2 a 6 passos com Levar, Deixar, Cancelar, Ctrl+Z, F5, valor mudado à mão e dia fechado de outro turno (a senha foi simulada): nenhum lançamento sumiu ou dobrou, nada de outro turno saiu do lugar e o dia fechado voltou igual nas 225 vezes conferidas. Sobraram um efeito no Ctrl+Z (F-448) e um lembrete que falta (F-449)."
     }
    ],
    "ref": [
@@ -22871,11 +22879,11 @@
    "tela": "cadastros",
    "titulo": "Alarme falso: tirar pedidos do dia de propósito e apertar F5 abre \"O turno anterior não está no app\", e o Enter traz os pedidos cancelados de volta",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T16:33:35.214Z",
-   "atualizado": "2026-12-26T18:48:57.097Z",
+   "atualizado": "2026-12-26T19:14:50.506Z",
    "historico": [
     {
      "quando": "2026-12-26T16:33:35.214Z",
@@ -22898,6 +22906,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): o turno guarda a hora em que foi gravado; se é mais novo que a cópia, foi a pessoa que tirou e o app não pergunta. Testes backup-tirar-pedidos-nao-pergunta, backup-banco-voltou-atras, backup-turno-sumiu-f5-sem-responder."
+    },
+    {
+     "quando": "2026-12-26T19:14:50.506Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na 7371292: tirar pedidos de propósito não pergunta mais, nem depois de 45 s com a cópia automática. O turno sumido de verdade continua perguntando, com e sem login, com a primeira tela na frente e depois de gravar e apertar F5. O conserto abriu um buraco quando o banco volta atrás: F-447."
     }
    ],
    "ref": [
@@ -22907,6 +22923,137 @@
    "esperado": "Quando a pessoa tirou os pedidos, não perguntar nada no F5.",
    "obtido": "Pergunta com o cursor em Recuperar; Enter desfaz o cancelamento.",
    "evidencia": "provas do Juiz em .tribunal/evidencias/C2-R01-juiz/ (q-bk-tirar-atac e r-bk-tempo), e88a711"
+  },
+  {
+   "id": "F-447",
+   "tipo": "falha",
+   "tela": "cadastros",
+   "titulo": "Banco do navegador voltou atrás: com a pergunta \"O turno anterior não está no app\" na tela, um F5 faz a pergunta sumir de vez e o turno fica com 10 linhas em vez de 157",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T19:14:49.908Z",
+   "atualizado": "2026-12-26T19:19:25.024Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T19:14:49.908Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T19:14:49.994Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "reproduzido pelo Juiz, só com o teclado na parte testada; o estado de partida foi preparado por código"
+    },
+    {
+     "quando": "2026-12-26T19:19:25.024Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): com a pergunta na tela o app guarda a hora que o banco tinha (antes, 0); o F5 pergunta de novo. Teste backup-banco-voltou-atras-f5."
+    }
+   ],
+   "ref": [
+    "F-446",
+    "F-345"
+   ],
+   "detalhe": "O banco voltou a um estado mais velho da mesma data (10 linhas) e a cópia tem 157. O app pergunta certo. Sem ninguém digitar nada, o app grava sozinho com a pergunta na tela, com salvo: 0. No F5 seguinte SALVO_EM vale 0 e a regra dos 60% só vale quando SALVO_EM > 0 (backup.js, bkTurnoPerdido); por isso não pergunta mais. Igual com e sem login. Com o app abrindo vazio (0 linhas) a pergunta volta certo, porque ali não depende da regra dos 60%. Na e88a711 a pergunta voltava neste caso: piorou com o conserto do F-446. As cópias continuam em Cadastros → Backup.",
+   "esperado": "Enquanto a pessoa não responder, a pergunta volta depois do F5 (é o que o comentário do código promete).",
+   "obtido": "Pergunta some; o turno segue com 10 linhas, sem aviso.",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/ (s-bk-atras-f5, s-bk-atras-grava-f5 e bk.js, que faz com e sem login): falham na 7371292; os dois cenários passam na e88a711",
+   "sugestao": "Com a pergunta na tela, guardar o \"salvo\" que abriu (SALVO_EM) em vez de 0."
+  },
+  {
+   "id": "F-448",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Data do Turno: Ctrl+Z depois de voltar ao dia antigo leva junto o que a pessoa tinha mandado deixar lá, e o aviso não diz",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T19:14:50.082Z",
+   "atualizado": "2026-12-26T19:19:25.115Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T19:14:50.082Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T19:14:50.168Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "reproduzido pelo Juiz, só com o teclado na parte testada; o estado de partida foi preparado por código"
+    },
+    {
+     "quando": "2026-12-26T19:19:25.115Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): S.diaDeixado guarda o que já estava deixado no dia quando o turno voltou para ele; o Ctrl+Z não leva. Teste data-deixar-volta-ctrlz; sorteio do Juiz sem falha."
+    }
+   ],
+   "ref": [
+    "F-445"
+   ],
+   "detalhe": "17/12 para 18/12, Deixar em 17/12; digita 17/12 de volta; Ctrl+Z. O turno volta para 18/12, mas 3 paletes, a viagem, 500 kg e a peça do Rendimento saem de 17/12 e vão para 18/12. Antes do passo desfeito eles estavam em 17/12. O aviso só diz \"data do turno de 17/12/2026 para 18/12/2026\". Acontece também sem Deixar: 17 para 18 com Levar e conflito, 20, 17 de volta, Ctrl+Z. Causa: desfazer chama mudarTurnoDeDia com levar = true e, com a foto sem a sobra (F-445), o que estava parado no dia antigo entra na conta. Na e88a711 o caso do Deixar voltava igual.",
+   "esperado": "Ctrl+Z deixa os dias como estavam antes do passo desfeito.",
+   "obtido": "Lançamentos mudam de dia sem o aviso dizer.",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/ (s-dt-deixar-volta-z): falha na 7371292 e passa na e88a711. Único padrão de falha em 4.400 sequências sorteadas (fuzz2.js)"
+  },
+  {
+   "id": "F-449",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Data do Turno: quem passa por um dia ocupado e segue para um terceiro dia não é lembrado do que ficou no primeiro",
+   "severidade": "baixa",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T19:14:50.255Z",
+   "atualizado": "2026-12-26T19:19:25.202Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T19:14:50.255Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T19:14:50.336Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "reproduzido pelo Juiz, só com o teclado na parte testada; o estado de partida foi preparado por código"
+    },
+    {
+     "quando": "2026-12-26T19:19:25.202Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): o aviso da troca de data diz o que continua em cada dia antigo. Teste data-terceiro-dia-lembra-o-que-ficou."
+    }
+   ],
+   "ref": [
+    "F-445"
+   ],
+   "detalhe": "17/12 para 18/12 (ocupado), Levar: o app avisa que 2 lançamentos continuam em 17/12. Logo depois, 19/12 (vazio): o aviso diz só \"Foi junto para 19/12/2026: 3 paletes contados…\". Os 5 paletes da loja 1 e o FIFO \"ANA 3\" seguem em 17/12. Indo direto de 17 para 19/12 vai tudo. Não é perda calada, porque o app avisou no primeiro passo; já era assim na e88a711.",
+   "esperado": "Na segunda correção, repetir que ainda há 2 lançamentos deste turno em 17/12 (o app já sabe: S.diaSobra).",
+   "obtido": "Aviso sem o lembrete.",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/ (s-dt-tres), 7371292 e e88a711"
   }
  ],
  "decisoes": [
@@ -61437,6 +61584,13 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "v0.29.45 (e88a711): O rastro mostra 5 cx e 216 un em linhas separadas. Ressalva: a conferência só diz que não existe 221; trocar por uma que confira as duas linhas (5 na linha cx e 216 na linha un)."
+    },
+    {
+     "quando": "2026-12-26T19:14:51.219Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (7371292): Ressalva resolvida: confere 5 cx e 216 un em linhas separadas. Falha na v0.29.44."
     }
    ],
    "achados": [
@@ -61445,10 +61599,10 @@
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "v0.29.45 (e88a711): O rastro mostra 5 cx e 216 un em linhas separadas. Ressalva: a conferência só diz que não existe 221; trocar por uma que confira as duas linhas (5 na linha cx e 216 na linha un)."
+    "juiz": "válido",
+    "obs": "v0.29.45 (7371292): Ressalva resolvida: confere 5 cx e 216 un em linhas separadas. Falha na v0.29.44."
    },
-   "atualizado": "2026-12-26T16:33:40.034Z"
+   "atualizado": "2026-12-26T19:14:51.219Z"
   },
   {
    "id": "T-608",
@@ -61503,6 +61657,13 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "v0.29.45 (e88a711): O rastro mostra 95,6%. Ressalva: a conferência só diz que não é 100%; trocar por \"95,6% atendido\"."
+    },
+    {
+     "quando": "2026-12-26T19:14:51.312Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (7371292): Ressalva resolvida: confere \"95,6% atendido\". Falha na v0.29.44."
     }
    ],
    "achados": [
@@ -61511,10 +61672,10 @@
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "v0.29.45 (e88a711): O rastro mostra 95,6%. Ressalva: a conferência só diz que não é 100%; trocar por \"95,6% atendido\"."
+    "juiz": "válido",
+    "obs": "v0.29.45 (7371292): Ressalva resolvida: confere \"95,6% atendido\". Falha na v0.29.44."
    },
-   "atualizado": "2026-12-26T16:33:40.137Z"
+   "atualizado": "2026-12-26T19:14:51.312Z"
   },
   {
    "id": "T-610",
@@ -62889,6 +63050,13 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. Ressalva: o título diz que a próxima abertura pede a senha, mas o teste só olha o que ficou gravado; o Juiz completou com F5 e senha numa prova à parte."
+    },
+    {
+     "quando": "2026-12-26T19:14:51.400Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (7371292): Ressalva resolvida: agora recarrega e confere que a senha é pedida e o turno não abre antes dela. Falha na v0.29.44."
     }
    ],
    "achados": [
@@ -62898,10 +63066,10 @@
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. Ressalva: o título diz que a próxima abertura pede a senha, mas o teste só olha o que ficou gravado; o Juiz completou com F5 e senha numa prova à parte."
+    "juiz": "válido",
+    "obs": "v0.29.45 (7371292): Ressalva resolvida: agora recarrega e confere que a senha é pedida e o turno não abre antes dela. Falha na v0.29.44."
    },
-   "atualizado": "2026-12-26T16:17:01.819Z"
+   "atualizado": "2026-12-26T19:14:51.400Z"
   },
   {
    "id": "T-663",
@@ -63048,6 +63216,13 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "v0.29.45 (e88a711): Passa também na v0.29.44, porque lá a pergunta nunca aparecia. Provei que ele vale: tirei do app a regra que compara o horário do Novo dia com o da cópia e o teste falhou. Ressalva: o Novo dia é aberto por código e a data 26/12/2026 está fixa sem relógio do teste; em outro dia deixa de ser \"a mesma data\". Pôr \"relogio\"."
+    },
+    {
+     "quando": "2026-12-26T19:14:51.484Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (7371292): Ressalva da data resolvida: o relógio do teste está fixo em 26/12/2026. Tirei do app as regras de horário e ele falhou, então prova. O Novo dia ainda é aberto por código, o que não muda a conclusão."
     }
    ],
    "achados": [
@@ -63056,10 +63231,194 @@
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "v0.29.45 (e88a711): Passa também na v0.29.44, porque lá a pergunta nunca aparecia. Provei que ele vale: tirei do app a regra que compara o horário do Novo dia com o da cópia e o teste falhou. Ressalva: o Novo dia é aberto por código e a data 26/12/2026 está fixa sem relógio do teste; em outro dia deixa de ser \"a mesma data\". Pôr \"relogio\"."
+    "juiz": "válido",
+    "obs": "v0.29.45 (7371292): Ressalva da data resolvida: o relógio do teste está fixo em 26/12/2026. Tirei do app as regras de horário e ele falhou, então prova. O Novo dia ainda é aberto por código, o que não muda a conclusão."
    },
-   "atualizado": "2026-12-26T16:33:38.297Z"
+   "atualizado": "2026-12-26T19:14:51.484Z"
+  },
+  {
+   "id": "T-669",
+   "nome": "Data do Turno: Levar, Ctrl+Z e outra data",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/data-levar-ctrlz-outra-data.json",
+   "criado": "2026-12-26T19:14:50.603Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T19:14:50.603Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (7371292): Passa na 7371292 e falha na e88a711. A conferência final não olha a viagem nem a peça do Rendimento; o rastro mostra as duas em 19/12."
+    }
+   ],
+   "achados": [
+    "F-445"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.45 (7371292): Passa na 7371292 e falha na e88a711. A conferência final não olha a viagem nem a peça do Rendimento; o rastro mostra as duas em 19/12."
+   },
+   "atualizado": "2026-12-26T19:14:50.603Z"
+  },
+  {
+   "id": "T-670",
+   "nome": "Data do Turno: Deixar, Ctrl+Z e outra data",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/data-deixar-ctrlz-outra-data.json",
+   "criado": "2026-12-26T19:14:50.688Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T19:14:50.688Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (7371292): Passa na 7371292 e falha na e88a711. Mesma observação: viagem e peça só no rastro."
+    }
+   ],
+   "achados": [
+    "F-445"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.45 (7371292): Passa na 7371292 e falha na e88a711. Mesma observação: viagem e peça só no rastro."
+   },
+   "atualizado": "2026-12-26T19:14:50.688Z"
+  },
+  {
+   "id": "T-671",
+   "nome": "Data do Turno: volta digitada e outra data",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/data-volta-digitada-outra-data.json",
+   "criado": "2026-12-26T19:14:50.771Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T19:14:50.771Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (7371292): Passa na 7371292 e falha na e88a711. Mesma observação: viagem e peça só no rastro."
+    }
+   ],
+   "achados": [
+    "F-445"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.45 (7371292): Passa na 7371292 e falha na e88a711. Mesma observação: viagem e peça só no rastro."
+   },
+   "atualizado": "2026-12-26T19:14:50.771Z"
+  },
+  {
+   "id": "T-672",
+   "nome": "Backup: tirar pedidos de propósito não pergunta",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C2-R01/backup-tirar-pedidos-nao-pergunta.json",
+   "criado": "2026-12-26T19:14:50.871Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T19:14:50.871Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (7371292): Passa na 7371292 e falha na e88a711. Tirar é feito pelo teclado e confere as 3 linhas sem atacado depois do F5."
+    }
+   ],
+   "achados": [
+    "F-446"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.45 (7371292): Passa na 7371292 e falha na e88a711. Tirar é feito pelo teclado e confere as 3 linhas sem atacado depois do F5."
+   },
+   "atualizado": "2026-12-26T19:14:50.871Z"
+  },
+  {
+   "id": "T-673",
+   "nome": "Backup: o banco voltou a um estado mais velho",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C2-R01/backup-banco-voltou-atras.json",
+   "criado": "2026-12-26T19:14:50.958Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T19:14:50.958Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (7371292): Passa também na e88a711, porque protege o que já funcionava. Tirei do app a regra dos 60% e ele falhou, então prova. Não cobre o F5 com a pergunta na tela, que falha: F-447."
+    }
+   ],
+   "achados": [
+    "F-345",
+    "F-446"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.45 (7371292): Passa também na e88a711, porque protege o que já funcionava. Tirei do app a regra dos 60% e ele falhou, então prova. Não cobre o F5 com a pergunta na tela, que falha: F-447."
+   },
+   "atualizado": "2026-12-26T19:14:50.958Z"
+  },
+  {
+   "id": "T-674",
+   "nome": "Backup: F5 com a pergunta de recuperar na tela",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C2-R01/backup-turno-sumiu-f5-sem-responder.json",
+   "criado": "2026-12-26T19:14:51.041Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T19:14:51.041Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (7371292): Passa também na e88a711. Fiz o app gravar a hora com a pergunta na tela e ele falhou, então prova. Vale só para o app que abriu vazio; com o banco que voltou atrás falha: F-447."
+    }
+   ],
+   "achados": [
+    "F-345",
+    "F-446"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.45 (7371292): Passa também na e88a711. Fiz o app gravar a hora com a pergunta na tela e ele falhou, então prova. Vale só para o app que abriu vazio; com o banco que voltou atrás falha: F-447."
+   },
+   "atualizado": "2026-12-26T19:14:51.041Z"
+  },
+  {
+   "id": "T-675",
+   "nome": "Separação: copiar com um item sem Cód. interno na loja",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/C2-R01/sep-copiar-ref-com-codigo-valido.json",
+   "criado": "2026-12-26T19:14:51.126Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T19:14:51.126Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (7371292): Falha na v0.29.44. É o teste guardado que faltava no F-363: copia só 801224 e avisa do que ficou fora."
+    }
+   ],
+   "achados": [
+    "F-363"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.45 (7371292): Falha na v0.29.44. É o teste guardado que faltava no F-363: copia só 801224 e avisa do que ficou fora."
+   },
+   "atualizado": "2026-12-26T19:14:51.126Z"
   }
  ],
  "teclado": {

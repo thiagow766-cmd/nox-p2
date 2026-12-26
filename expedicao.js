@@ -238,22 +238,38 @@ function levarDoTurno(era, v, X, tinha) {
 }
 /** Muda o turno de dia (data digitada na Triagem ou Ctrl+Z dela). mudar() troca S.turno e o que vem com ele. levar = false: o lançado à mão fica no dia antigo. */
 function mudarTurnoDeDia(era, v, levar, mudar) {
-  const X = doTurnoNoDia(era), tinha = (S.diaTinha || {})[era], B = Object.assign({}, S.diaSobra); limparAutoDia(era); mudar();
+  const X = doTurnoNoDia(era), tinha = (S.diaTinha || {})[era], B = Object.assign({}, S.diaSobra), desf = levar === 'desfazer';
+  const L = X && desf ? semDeixado(X, era) : X; limparAutoDia(era); mudar();   // Ctrl+Z: o que já estava deixado neste dia antes da troca continua nele (F-448, 26/12)
   if (diaFechado(v)) guardarDiaAntes(v);
   const D = Object.assign({}, S.diaTinha); delete D[era]; D[v] = fotoSemSobra(v, B[v]); S.diaTinha = D;
+  if (!desf) { const f = sobraViva(v, B[v]); S.diaDeixado = f ? JSON.stringify({ dia: v, X: f }) : ''; }   // no Ctrl+Z ele volta com os outros campos do passo
   // o que é deste turno e pode ficar no dia antigo (Deixar, ou o dia novo já tinha valor): se a data voltar, continua sendo dele (F-445, 26/12)
-  delete B[v]; if (X) B[era] = JSON.parse(JSON.stringify({ X, base: tinha || null })); S.diaSobra = B;
-  return X && levar ? { txt: doTurnoTxt(X), ficou: levarDoTurno(era, v, X, tinha) } : null;
+  delete B[v]; const resto = Object.keys(B).filter(d => d !== era).sort().map(d => ({ d, txt: doTurnoTxt(sobraViva(d, B[d])) })).filter(o => o.txt).map(o => br(o.d) + ': ' + o.txt).join('; em ');
+  if (X) B[era] = JSON.parse(JSON.stringify({ X, base: tinha || null })); else delete B[era]; S.diaSobra = B;
+  const out = L && levar ? { txt: doTurnoTxt(L), ficou: levarDoTurno(era, v, L, tinha) } : null; return resto ? Object.assign({ txt: '', ficou: 0 }, out, { resto }) : out;
 }
-/** Como o dia d está, sem o que este turno tinha deixado lá quando saiu (B = S.diaSobra[d]). O que mudou depois não é mais dele. */
+/** Tira de X o que já estava deixado no dia d quando o turno voltou para ele. */
+function semDeixado(X, d) {
+  let F = null; try { F = JSON.parse(S.diaDeixado || 'null'); } catch (e) {} if (!F || F.dia !== d) return X; const Y = JSON.parse(JSON.stringify(X));
+  Object.keys(F.X.L).forEach(l => { if (!Y.L[l]) return; Object.keys(F.X.L[l]).forEach(k => { delete Y.L[l][k]; }); if (!Object.keys(Y.L[l]).length) delete Y.L[l]; });
+  Object.keys(F.X.rend).forEach(id => { delete Y.rend[id]; }); Object.keys(F.X.cont.lojas).forEach(l => { delete Y.cont.lojas[l]; });
+  ['viagens', 'fech', 'confCracha'].forEach(k => { if (F.X.cont[k] !== undefined) delete Y.cont[k]; });
+  return doTurnoTxt(Y) || Y.apagado.length ? Y : null;
+}
+/** Do que este turno tinha no dia d quando saiu (B = S.diaSobra[d]), o que ainda está lá como ele deixou. O que mudou depois não é mais dele. */
+function sobraViva(d, B) {
+  if (!B || !B.X) return null; const F = diaFoto(d), X = JSON.parse(JSON.stringify(B.X)), igual = (p, q) => JSON.stringify(p) === JSON.stringify(q), c = F.cont || {};
+  Object.keys(X.L).forEach(l => { Object.keys(X.L[l]).forEach(k => { if (!igual((F.L[l] || {})[k], X.L[l][k])) delete X.L[l][k]; }); if (!Object.keys(X.L[l]).length) delete X.L[l]; });
+  Object.keys(X.rend).forEach(id => { if (!F.rend[id]) delete X.rend[id]; }); Object.keys(X.cont.lojas).forEach(l => { if (!igual((c.lojas || {})[l], X.cont.lojas[l])) delete X.cont.lojas[l]; });
+  ['viagens', 'fech', 'confCracha'].forEach(k => { if (X.cont[k] !== undefined && !igual(c[k], X.cont[k])) delete X.cont[k]; });
+  return doTurnoTxt(X) ? X : null;
+}
+/** Como o dia d está, sem o que este turno tinha deixado lá quando saiu. */
 function fotoSemSobra(d, B) {
-  const F = diaFoto(d); if (!B || !B.X) return F;
-  const X = B.X, b = B.base || { L: {}, rend: {}, cont: null }, igual = (p, q) => JSON.stringify(p) === JSON.stringify(q), volta = (o, k, x) => { if (x === undefined) delete o[k]; else o[k] = JSON.parse(JSON.stringify(x)); };
-  Object.keys(X.L).forEach(l => { const r = F.L[l]; if (!r) return; Object.keys(X.L[l]).forEach(k => { if (igual(r[k], X.L[l][k])) volta(r, k, (b.L[l] || {})[k]); }); if (!Object.keys(r).length) delete F.L[l]; });
-  Object.keys(X.rend).forEach(id => { delete F.rend[id]; });
-  const c = F.cont, bc = b.cont || {}; if (!c) return F;
-  Object.keys(X.cont.lojas).forEach(l => { if (igual((c.lojas || {})[l], X.cont.lojas[l])) volta(c.lojas, l, (bc.lojas || {})[l]); });
-  ['viagens', 'fech', 'confCracha'].forEach(k => { if (X.cont[k] !== undefined && igual(c[k], X.cont[k])) volta(c, k, bc[k]); });
+  const F = diaFoto(d), X = sobraViva(d, B); if (!X) return F; const b = B.base || { L: {}, rend: {}, cont: null }, c = F.cont, bc = b.cont || {}, volta = (o, k, x) => { if (x === undefined) delete o[k]; else o[k] = JSON.parse(JSON.stringify(x)); };
+  Object.keys(X.L).forEach(l => { const r = F.L[l]; Object.keys(X.L[l]).forEach(k => volta(r, k, (b.L[l] || {})[k])); if (!Object.keys(r).length) delete F.L[l]; });
+  Object.keys(X.rend).forEach(id => { delete F.rend[id]; }); if (!c) return F;
+  Object.keys(X.cont.lojas).forEach(l => volta(c.lojas, l, (bc.lojas || {})[l])); ['viagens', 'fech', 'confCracha'].forEach(k => { if (X.cont[k] !== undefined) volta(c, k, bc[k]); });
   return F;
 }
 /** Junta os pontos sem trocar nem apagar o que o dia fechado já tinha (loja ou pessoa que já existe fica como está). */
