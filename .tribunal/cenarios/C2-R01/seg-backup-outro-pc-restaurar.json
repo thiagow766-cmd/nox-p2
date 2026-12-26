@@ -130,6 +130,21 @@
    "conferir": {
     "js": "!!window._g.seg&&window._g.dia.enc===1&&window._g.cad.enc===1"
    }
+  },
+  {
+   "js": "setTimeout(()=>location.reload(),100)",
+   "nome": "F5"
+  },
+  {
+   "esperar": 3500
+  },
+  {
+   "conferir": {
+    "js": "!S&&document.body.classList.contains('portao')&&document.activeElement.type==='password'||!S&&!!document.querySelector('input[type=password]')"
+   }
+  },
+  {
+   "mostrar": "'S='+typeof S+' foco='+document.activeElement.tagName+'#'+document.activeElement.id+' '+document.body.className"
   }
  ]
 }

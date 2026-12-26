@@ -109,6 +109,11 @@
    "conferir": {
     "js": "!cpAnalises(M.cp).R.at.blocos.flatMap(b=>b.linhas).some(l=>/MOCA/.test(JSON.stringify(l))&&l.includes(221))"
    }
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const L=cpAnalises(M.cp).R.at.blocos.flatMap(b=>b.linhas).filter(l=>/MOCA/.test(JSON.stringify(l)));const c=L.find(l=>l[2]==='cx'),u=L.find(l=>l[2]==='un');return L.length===2&&c[4]===5&&c[5]===5&&u[4]===216&&u[5]===243})()"
+   }
   }
  ]
 }
