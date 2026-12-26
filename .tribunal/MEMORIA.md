@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 26/12/2026, 11:45 · app v0.29.41 · ciclo 2 · 459 achado(s), 22 decisão(ões), 649 teste(s) salvos
+Atualizada em 26/12/2026, 11:55 · app v0.29.41 · ciclo 2 · 459 achado(s), 22 decisão(ões), 649 teste(s) salvos
 
 ## Onde paramos
 
@@ -1191,15 +1191,15 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 
 | Tela | Nota | Observação | Rodada |
 |---|---|---|---|
-| Pedidos de atacado | 2 | reavaliado em v0.29.18 pelo mapa e tabelas do robô e pelos achados verificados; nota do Claude, sem revisão do Juiz; falta Esc (F-005) | C1-RT1 |
+| Pedidos de atacado | 2 | v0.29.44: usada nos cenários do atacado sem mouse; não reavaliada com o mapa e pedido carregado | C2-R01 |
 | backup | 3 | Copiar, baixar e restaurar pelo teclado; Ctrl+Z depois de restaurar apaga histórico (F-254) | C1-R09 |
 | Banco de tara e paletização | 3 | Adicionar, Apagar e Esquecer pelo teclado sem apagar em série; falta recusar letra (F-233) e busca com espaço (F-236) | C1-R08 |
 | Colaboradores | 3 | Períodos, busca e relatório por pessoa pelo teclado | C1-R08 |
-| Contagem de paletes | 3 | Tab, Shift+Tab, setas e Enter gravam no lugar certo; falta Ctrl+Z desfazer só a última mudança (F-201) e Esc no número (F-005) | C1-R07 |
+| Contagem de paletes | 3 | v0.29.44: tabela 9/9; aguenta sair da tela e F5 na virada das 6h (F-427, F-438) | C2-R01 |
 | Controle de pedidos | 3 | Abas, listas e botões pelo teclado; 31 Tab até o primeiro botão | C1-R06 |
 | Divergências | 3 | Abre pela linha, Usar e botões de nome mantêm o cursor; falta desfazer (F-183) e Esc perguntar (F-189) | C1-R06 |
-| Empilhador | 3 | reavaliado em v0.29.18 pelo mapa e tabelas do robô e pelos achados verificados; nota do Claude, sem revisão do Juiz; falta Esc (F-005) | C1-RT1 |
-| Expedição | 3 | Grade, painel e botões funcionam; falta Ctrl+Z desfazer o lançamento (F-160) e a célula receber foco de verdade | C1-R05 |
+| Empilhador | 3 | v0.29.44: tabela 9/9. Falta Ctrl+Z no Conferido com o cursor na caixinha (F-371) | C2-R01 |
+| Expedição | 3 | v0.29.44: Esc no KG devolve o cursor (F-434); pergunta em KG ambíguo. Falta a conta com ponto de milhar (F-389) | C2-R01 |
 | Painel da expedição | 3 | Filtros, exportações, justificar e mapa de calor pelo teclado; são 31 Tab até o primeiro controle | C1-R05 |
 | Folhas e PDFs | 4 | 31 Tabs até Folha sem a busca | C1-R04 |
 | App inteiro (menu, barra de cima, busca, login, tema) | 2 | v0.29.8: 'Pular para a tela' no 1º Tab, a busca leva à tela e devolve o cursor, janelas seguram o Tab e devolvem o cursor, Importar PDFs no Tab, menu só ícones abre com o teclado. Para o 3: escolher a tela no menu deixa o cursor no link (~30 Tabs até o 1º item da tela) e botões escondidos aparecem no Tab (F-016). Para o 4: Esc desfaz o campo (F-005). Para o 5: Copiar cód. pelo teclado (F-024) e lista de atalhos (Ctrl+/). | C1-R01 |
@@ -1207,15 +1207,15 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | Inventário | 3 | Setas e Enter em toda a grade; Ctrl+Z apaga o inventário (F-214); 35 Shift+Tab até o Resumo | C1-R07 |
 | Médias de caixa | 4 | Um botão; não conta o dia duas vezes por Enter repetido | C1-R08 |
 | Memória de cálculo | 3 | 31 Tabs até o 1º botão; marca de cursor ao chegar pela busca | C1-R03 |
-| Painel do dia | 2 | reavaliado em v0.29.18 pelo mapa e tabelas do robô e pelos achados verificados; nota do Claude, sem revisão do Juiz; falta Esc (F-005) | C1-RT1 |
+| Painel do dia | 2 | não reavaliada nesta rodada | C2-R01 |
 | Pallets 3D | 3 | Lista só anda com Tab | C1-R04 |
-| Pesagem | 3 | Falta Esc no campo (F-005) e voltar de loja sem dezenas de Shift+Tab | C1-R03 |
+| Pesagem | 3 | v0.29.44: tabela 9/9 (setas, Tab, Enter, Esc, foco); 6 teclas até o 1º Peso bruto depois da busca. Para o 4: chegar com 3 teclas | C2-R01 |
 | Sistema de pontuação | 3 | Valores e funções pelo teclado; regra fora do Ctrl+Z (F-243) | C1-R08 |
 | Relatórios | 3 | Seções, PDF, copiar e planilha pelo teclado; texto automático sem confirmação (F-249) | C1-R08 |
-| Rendimento carne | 3 | Confirmações no × e na troca de peça; Ctrl+Z não funciona como esperado (F-215) | C1-R07 |
-| Segurança e login | 3 | Entrar, travar, destravar e cargos pelo teclado; sem atalho para travar (F-265) e novo código sem confirmar (F-262) | C1-R09 |
-| Separação das lojas | 3 | reavaliado em v0.29.18 pelo mapa e tabelas do robô e pelos achados verificados; nota do Claude, sem revisão do Juiz; falta Esc (F-005) | C1-RT1 |
-| Triagem | 2 | reavaliado em v0.29.18 pelo mapa e tabelas do robô e pelos achados verificados; nota do Claude, sem revisão do Juiz; falta Esc (F-005) | C1-RT1 |
+| Rendimento carne | 3 | v0.29.44: tabela 9/9; a data aceita digitação normal (F-433) e recusa ano com 2 números (F-435) | C2-R01 |
+| Segurança e login | 3 | v0.29.44: depois da senha o cursor volta ao campo (F-263). Falta Enter no Restaurar backup (F-347, F-376) | C2-R01 |
+| Separação das lojas | 3 | v0.29.44: só leitura, com PageDown entre lojas. Falta dizer onde cadastrar nomes com a equipe vazia (F-392) | C2-R01 |
+| Triagem | 2 | v0.29.44: 17 Tabs do campo Turno até o 1º produto; a data do Turno e o Dividir funcionam só com teclado | C2-R01 |
 | Modo TV | 4 | Entra, sai e não deixa nada agir atrás; mês cheio corta lojas (F-155) | C1-R05 |
 
 ## Rodadas

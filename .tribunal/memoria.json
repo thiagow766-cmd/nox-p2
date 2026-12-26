@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T14:45:22.242Z",
+ "atualizado": "2026-12-26T14:55:40.013Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -61092,12 +61092,16 @@
     {
      "rodada": "C1-R03",
      "nota": 3
+    },
+    {
+     "rodada": "C2-R01",
+     "nota": 3
     }
    ],
    "nota": 3,
-   "obs": "Falta Esc no campo (F-005) e voltar de loja sem dezenas de Shift+Tab",
-   "rodada": "C1-R03",
-   "atualizado": "2026-12-24T21:04:25.130Z"
+   "obs": "v0.29.44: tabela 9/9 (setas, Tab, Enter, Esc, foco); 6 teclas até o 1º Peso bruto depois da busca. Para o 4: chegar com 3 teclas",
+   "rodada": "C2-R01",
+   "atualizado": "2026-12-26T14:55:38.953Z"
   },
   "geral": {
    "historico": [
@@ -61120,12 +61124,16 @@
     {
      "rodada": "C1-RT1",
      "nota": 2
+    },
+    {
+     "rodada": "C2-R01",
+     "nota": 2
     }
    ],
    "nota": 2,
-   "obs": "reavaliado em v0.29.18 pelo mapa e tabelas do robô e pelos achados verificados; nota do Claude, sem revisão do Juiz; falta Esc (F-005)",
-   "rodada": "C1-RT1",
-   "atualizado": "2026-12-25T06:06:49.892Z"
+   "obs": "não reavaliada nesta rodada",
+   "rodada": "C2-R01",
+   "atualizado": "2026-12-26T14:55:40.013Z"
   },
   "triagem": {
    "historico": [
@@ -61136,12 +61144,16 @@
     {
      "rodada": "C1-RT1",
      "nota": 2
+    },
+    {
+     "rodada": "C2-R01",
+     "nota": 2
     }
    ],
    "nota": 2,
-   "obs": "reavaliado em v0.29.18 pelo mapa e tabelas do robô e pelos achados verificados; nota do Claude, sem revisão do Juiz; falta Esc (F-005)",
-   "rodada": "C1-RT1",
-   "atualizado": "2026-12-25T06:06:49.949Z"
+   "obs": "v0.29.44: 17 Tabs do campo Turno até o 1º produto; a data do Turno e o Dividir funcionam só com teclado",
+   "rodada": "C2-R01",
+   "atualizado": "2026-12-26T14:55:39.739Z"
   },
   "atacado": {
    "historico": [
@@ -61156,12 +61168,16 @@
     {
      "rodada": "C1-RT1",
      "nota": 2
+    },
+    {
+     "rodada": "C2-R01",
+     "nota": 2
     }
    ],
    "nota": 2,
-   "obs": "reavaliado em v0.29.18 pelo mapa e tabelas do robô e pelos achados verificados; nota do Claude, sem revisão do Juiz; falta Esc (F-005)",
-   "rodada": "C1-RT1",
-   "atualizado": "2026-12-25T06:06:50.005Z"
+   "obs": "v0.29.44: usada nos cenários do atacado sem mouse; não reavaliada com o mapa e pedido carregado",
+   "rodada": "C2-R01",
+   "atualizado": "2026-12-26T14:55:39.878Z"
   },
   "empilhador": {
    "historico": [
@@ -61176,12 +61192,16 @@
     {
      "rodada": "C1-RT1",
      "nota": 3
+    },
+    {
+     "rodada": "C2-R01",
+     "nota": 3
     }
    ],
    "nota": 3,
-   "obs": "reavaliado em v0.29.18 pelo mapa e tabelas do robô e pelos achados verificados; nota do Claude, sem revisão do Juiz; falta Esc (F-005)",
-   "rodada": "C1-RT1",
-   "atualizado": "2026-12-25T06:06:50.063Z"
+   "obs": "v0.29.44: tabela 9/9. Falta Ctrl+Z no Conferido com o cursor na caixinha (F-371)",
+   "rodada": "C2-R01",
+   "atualizado": "2026-12-26T14:55:39.065Z"
   },
   "separacao": {
    "historico": [
@@ -61196,12 +61216,16 @@
     {
      "rodada": "C1-RT1",
      "nota": 3
+    },
+    {
+     "rodada": "C2-R01",
+     "nota": 3
     }
    ],
    "nota": 3,
-   "obs": "reavaliado em v0.29.18 pelo mapa e tabelas do robô e pelos achados verificados; nota do Claude, sem revisão do Juiz; falta Esc (F-005)",
-   "rodada": "C1-RT1",
-   "atualizado": "2026-12-25T06:06:50.122Z"
+   "obs": "v0.29.44: só leitura, com PageDown entre lojas. Falta dizer onde cadastrar nomes com a equipe vazia (F-392)",
+   "rodada": "C2-R01",
+   "atualizado": "2026-12-26T14:55:39.179Z"
   },
   "memoria": {
    "historico": [
@@ -61256,12 +61280,16 @@
     {
      "rodada": "C1-R05",
      "nota": 3
+    },
+    {
+     "rodada": "C2-R01",
+     "nota": 3
     }
    ],
    "nota": 3,
-   "obs": "Grade, painel e botões funcionam; falta Ctrl+Z desfazer o lançamento (F-160) e a célula receber foco de verdade",
-   "rodada": "C1-R05",
-   "atualizado": "2026-12-24T22:49:11.425Z"
+   "obs": "v0.29.44: Esc no KG devolve o cursor (F-434); pergunta em KG ambíguo. Falta a conta com ponto de milhar (F-389)",
+   "rodada": "C2-R01",
+   "atualizado": "2026-12-26T14:55:39.297Z"
   },
   "exppainel": {
    "historico": [
@@ -61316,12 +61344,16 @@
     {
      "rodada": "C1-R07",
      "nota": 3
+    },
+    {
+     "rodada": "C2-R01",
+     "nota": 3
     }
    ],
    "nota": 3,
-   "obs": "Tab, Shift+Tab, setas e Enter gravam no lugar certo; falta Ctrl+Z desfazer só a última mudança (F-201) e Esc no número (F-005)",
-   "rodada": "C1-R07",
-   "atualizado": "2026-12-25T01:11:04.042Z"
+   "obs": "v0.29.44: tabela 9/9; aguenta sair da tela e F5 na virada das 6h (F-427, F-438)",
+   "rodada": "C2-R01",
+   "atualizado": "2026-12-26T14:55:39.529Z"
   },
   "inventario": {
    "historico": [
@@ -61340,12 +61372,16 @@
     {
      "rodada": "C1-R07",
      "nota": 3
+    },
+    {
+     "rodada": "C2-R01",
+     "nota": 3
     }
    ],
    "nota": 3,
-   "obs": "Confirmações no × e na troca de peça; Ctrl+Z não funciona como esperado (F-215)",
-   "rodada": "C1-R07",
-   "atualizado": "2026-12-25T01:11:04.175Z"
+   "obs": "v0.29.44: tabela 9/9; a data aceita digitação normal (F-433) e recusa ano com 2 números (F-435)",
+   "rodada": "C2-R01",
+   "atualizado": "2026-12-26T14:55:39.413Z"
   },
   "cadastros": {
    "historico": [
@@ -61412,12 +61448,16 @@
     {
      "rodada": "C1-R09",
      "nota": 3
+    },
+    {
+     "rodada": "C2-R01",
+     "nota": 3
     }
    ],
    "nota": 3,
-   "obs": "Entrar, travar, destravar e cargos pelo teclado; sem atalho para travar (F-265) e novo código sem confirmar (F-262)",
-   "rodada": "C1-R09",
-   "atualizado": "2026-12-25T03:48:44.361Z"
+   "obs": "v0.29.44: depois da senha o cursor volta ao campo (F-263). Falta Enter no Restaurar backup (F-347, F-376)",
+   "rodada": "C2-R01",
+   "atualizado": "2026-12-26T14:55:39.633Z"
   },
   "historico": {
    "historico": [

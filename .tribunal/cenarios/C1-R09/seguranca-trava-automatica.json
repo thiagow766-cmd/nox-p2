@@ -45,6 +45,15 @@
    "mostrar": "(()=>{const a=document.activeElement;return a.tagName+'#'+a.id+' '+(a.textContent||'').trim().slice(0,30)})()"
   },
   {
+   "conferir": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "nome": "F-263: depois da senha o cursor volta ao lote que estava sendo pesado"
+  },
+  {
    "mostrar": "JSON.stringify(S.peso)"
   },
   {

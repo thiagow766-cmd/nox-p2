@@ -203,6 +203,12 @@
    "mostrar": "JSON.stringify([location.hash,document.activeElement.tagName,document.activeElement.id])"
   },
   {
+   "conferir": {
+    "js": "document.activeElement.dataset.pk==='1335241|640058' && document.activeElement.dataset.col==='H'"
+   },
+   "nome": "F-263: depois da senha o cursor volta ao lote que estava sendo pesado"
+  },
+  {
    "tecla": "Control+k"
   },
   {

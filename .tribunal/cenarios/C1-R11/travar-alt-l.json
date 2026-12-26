@@ -77,6 +77,15 @@
   },
   {
    "mostrar": "document.activeElement.outerHTML.slice(0,100)"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "nome": "F-263: depois da senha o cursor volta ao lote que estava sendo pesado"
   }
  ]
 }
