@@ -302,7 +302,11 @@ async function rodarCenario(arquivo) {
         else if (p.focar) { r.acao = 'focar ' + p.focar + ' (ATALHO DO ROBÔ: não é tecla)'; r.atalhoRobo = true; await page.focus(p.focar); }
         else if (p.clicar) { r.acao = 'CLIQUE DE MOUSE em ' + p.clicar; r.mouse = true; await page.click(p.clicar); await page.waitForTimeout(150); }
         else if (p.arquivos) { r.acao = 'preparar arquivo(s) para a próxima escolha de arquivo: ' + p.arquivos.map(f => path.basename(f)).join(', '); r.preparo = true; ses.setArquivos(p.arquivos.map(f => path.resolve(path.dirname(path.resolve(arquivo)), f))); }
-        else if (p.recarregar) { r.acao = 'recarregar a página (F5)'; await page.reload({ waitUntil: 'domcontentloaded' }); await esperarApp(ses, false); await pararMouse(ses); nAv = 0; }
+        else if (p.recarregar) { r.acao = 'recarregar a página (F5)';
+          // Com o cursor num campo, quem recarrega é o app (grava e depois recarrega): aperta a tecla de verdade. Sem isso o teste vira "fechar a aba", que às vezes não dá tempo de gravar.
+          const pelaTecla = await page.evaluate(() => { const a = document.activeElement; return typeof S !== 'undefined' && !!S && typeof M !== 'undefined' && !!M && !!a && a.matches('input, textarea'); }).catch(() => false);
+          let foi = false; if (pelaTecla) { const nav = page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 5000 }).then(() => true, () => false); await page.keyboard.press('F5').catch(() => {}); foi = await nav; }
+          if (!foi) await page.reload({ waitUntil: 'domcontentloaded' }); await esperarApp(ses, false); await pararMouse(ses); nAv = 0; }
         else if (p.offline !== undefined) { r.acao = p.offline ? 'internet CAIU' : 'internet VOLTOU'; await ses.ctx.setOffline(!!p.offline); await page.waitForTimeout(300); }
         else if (p.largura) { r.acao = 'janela com ' + p.largura + ' px de largura'; await page.setViewportSize({ width: Number(p.largura), height: Number(p.altura) || page.viewportSize().height }); await pararMouse(ses); await page.waitForTimeout(300); }
         else if (p.js) { r.acao = 'preparo por código: ' + (p.nome || p.js.slice(0, 60)); r.preparo = true; await page.evaluate(p.js); await page.waitForTimeout(200); }
