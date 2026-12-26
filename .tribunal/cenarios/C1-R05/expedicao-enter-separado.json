@@ -1,11 +1,11 @@
 {
  "nome": "Expedição: Enter em 'Separado (+)' não liga o modo quando há célula marcada",
- "objetivo": "Com uma célula marcada na grade, escolher Separado (+) pelo Enter e lançar WELLINGTON 3 na loja 1: tem que somar como grupo separado.",
+ "objetivo": "Com uma célula marcada na grade, escolher Separado (+) pelo Enter e lançar WASHINGTON 3 na loja 1: tem que somar como grupo separado.",
  "tela": "#painel",
  "prep": [
   "amostra",
   {
-   "js": "const dia=expDia(S.turno,true); dia.L['1']=Object.assign(dia.L['1']||{},{sep:'KELVIN 12, JORGE 12, PEDRO 8'}); salvar(); desenhar();",
+   "js": "const dia=expDia(S.turno,true); dia.L['1']=Object.assign(dia.L['1']||{},{sep:'KLEBER 12, JONAS 12, PAULO 8'}); salvar(); desenhar();",
    "nome": "loja 1 com três nomes no separador"
   }
  ],
@@ -73,7 +73,7 @@
    "max": 40
   },
   {
-   "digitar": "WELLINGTON"
+   "digitar": "WASHINGTON"
   },
   {
    "tecla": "Tab",
@@ -97,7 +97,7 @@
   },
   {
    "conferir": {
-    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'').indexOf('+ WELLINGTON 3')>=0",
+    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'').indexOf('+ WASHINGTON 3')>=0",
     "semErros": true
    }
   }

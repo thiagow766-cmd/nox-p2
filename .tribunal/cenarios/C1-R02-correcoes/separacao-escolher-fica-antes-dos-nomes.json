@@ -1,6 +1,6 @@
 {
-  "nome": "Separação das lojas: o 'escolher ▾' vem antes dos nomes da equipe — ao abrir, o Tab segue pelos nomes (KELVIN em 4 Tab) e Enter duas vezes só abre e fecha a lista (F-075)",
-  "objetivo": "Correção do F-075. O encarregado abre a Separação pelo Ctrl+K, vai ao 'escolher ▾' de 'Separaram (unidades e atacado)' da Loja 1 e abre a lista com Enter: o cursor fica no mesmo botão (agora 'fechar ▴'), que vem antes dos 16 nomes, e o Tab anda para a frente pelos nomes — THIAGO no 1º Tab, KELVIN no 4º (antes eram 13 Shift+Tab, porque o botão ficava depois dos nomes). Marca o KELVIN com Enter (o cursor fica no nome), volta ao 'fechar ▴' com 4 Shift+Tab e fecha. Confere também que os 4 'escolher ▾' fechados continuam um atrás do outro no Tab e que Enter duas vezes no 'escolher ▾' só abre e fecha, sem marcar ninguém.",
+  "nome": "Separação das lojas: o 'escolher ▾' vem antes dos nomes da equipe — ao abrir, o Tab segue pelos nomes (KLEBER em 4 Tab) e Enter duas vezes só abre e fecha a lista (F-075)",
+  "objetivo": "Correção do F-075. O encarregado abre a Separação pelo Ctrl+K, vai ao 'escolher ▾' de 'Separaram (unidades e atacado)' da Loja 1 e abre a lista com Enter: o cursor fica no mesmo botão (agora 'fechar ▴'), que vem antes dos 16 nomes, e o Tab anda para a frente pelos nomes — TOBIAS no 1º Tab, KLEBER no 4º (antes eram 13 Shift+Tab, porque o botão ficava depois dos nomes). Marca o KLEBER com Enter (o cursor fica no nome), volta ao 'fechar ▴' com 4 Shift+Tab e fecha. Confere também que os 4 'escolher ▾' fechados continuam um atrás do outro no Tab e que Enter duas vezes no 'escolher ▾' só abre e fecha, sem marcar ninguém.",
   "tela": "#painel",
   "prep": "amostra",
   "bibliotecas": false,
@@ -17,14 +17,14 @@
     { "tecla": "Shift+Tab", "ate": { "foco": { "seletor": "button[data-sab='1|u']" } }, "max": 4 },
     { "tecla": "Enter", "espera": { "js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='1']\").length === 16", "foco": { "seletor": "button[data-sab='1|u']", "nome": "fechar" } }, "fotoDepois": "lista-aberta-botao-antes-dos-nomes" },
     { "conferir": { "js": "document.querySelector(\"button[data-sab='1|u']\").nextElementSibling.dataset.seq === 'u'" } },
-    { "tecla": "Tab", "espera": { "foco": { "seletor": "button[data-seq='u'][data-l='1'][data-n='THIAGO']" } } },
-    { "tecla": "Tab", "ate": { "foco": { "seletor": "button[data-seq='u'][data-l='1'][data-n='KELVIN']" } }, "max": 3 },
-    { "tecla": "Enter", "espera": { "js": "(S.colab || {})['1'] === 'KELVIN'", "foco": { "seletor": "button[data-seq='u'][data-l='1'][data-n='KELVIN']", "visivel": true } } },
+    { "tecla": "Tab", "espera": { "foco": { "seletor": "button[data-seq='u'][data-l='1'][data-n='TOBIAS']" } } },
+    { "tecla": "Tab", "ate": { "foco": { "seletor": "button[data-seq='u'][data-l='1'][data-n='KLEBER']" } }, "max": 3 },
+    { "tecla": "Enter", "espera": { "js": "(S.colab || {})['1'] === 'KLEBER'", "foco": { "seletor": "button[data-seq='u'][data-l='1'][data-n='KLEBER']", "visivel": true } } },
     { "tecla": "Shift+Tab", "ate": { "foco": { "seletor": "button[data-sab='1|u']" } }, "max": 4 },
     { "tecla": "Enter", "espera": { "js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='1']\").length === 0", "foco": { "seletor": "button[data-sab='1|u']", "nome": "escolher" } } },
     { "anotar": "Enter duas vezes seguidas no 'escolher ▾': abre e fecha a lista, sem marcar ninguém" },
     { "tecla": "Enter", "espera": { "js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='1']\").length === 16" } },
     { "tecla": "Enter", "espera": { "js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='1']\").length === 0", "foco": { "seletor": "button[data-sab='1|u']" } } },
-    { "conferir": { "js": "(S.colab || {})['1'] === 'KELVIN'", "texto": { "seletor": "#v-separacao .sepeq", "contem": "KELVIN" }, "semErros": true }, "fotoDepois": "lista-fechada-com-kelvin" }
+    { "conferir": { "js": "(S.colab || {})['1'] === 'KLEBER'", "texto": { "seletor": "#v-separacao .sepeq", "contem": "KLEBER" }, "semErros": true }, "fotoDepois": "lista-fechada-com-kleber" }
   ]
 }

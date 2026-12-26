@@ -5,7 +5,7 @@
  "prep": [
   "amostra",
   {
-   "js": "(async()=>{await segAtivar('THIAGO','senhaAdm2026');SEG.user.trein={_ok:1,_pulou:1,_vistas:trNiveis()};salvarJa();await _gravando;segMenu();desenhar();})()",
+   "js": "(async()=>{await segAtivar('TOBIAS','senhaAdm2026');SEG.user.trein={_ok:1,_pulou:1,_vistas:trNiveis()};salvarJa();await _gravando;segMenu();desenhar();})()",
    "nome": "login ligado, admin entrado (preparo)"
   }
  ],

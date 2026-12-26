@@ -38,7 +38,7 @@
    "esperar": 400
   },
   {
-   "digitar": "kelvin"
+   "digitar": "kleber"
   },
   {
    "tecla": "Tab"
@@ -102,7 +102,7 @@
   },
   {
    "conferir": {
-    "js": "pontosPeriodo([S.turno]).L.find(p=>p.nome==='KELVIN').pontos===7"
+    "js": "pontosPeriodo([S.turno]).L.find(p=>p.nome==='KLEBER').pontos===7"
    }
   },
   {

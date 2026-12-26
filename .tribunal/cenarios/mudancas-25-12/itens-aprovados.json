@@ -5,7 +5,7 @@
 {"tecla":"ArrowRight"},{"js":"__r.direita=document.activeElement.className||document.activeElement.textContent"},
 {"tecla":"Control+Enter"},{"esperar":300},{"js":"(()=>{ const a=document.activeElement, art=a.closest('article'); __r.pendente=[art&&art.className, a.tagName, a.className]; location.hash='#empilhador'; })()"},
 {"esperar":500},
-{"js":"(()=>{ __r.migalha2=document.getElementById('crumb').textContent; document.getElementById('ajAdd').click(); const n=document.querySelector('[data-ajn]'); n.value='adriano'; n.dispatchEvent(new Event('change',{bubbles:true})); const p=document.querySelector('[data-ajp]'); p.value='5'; p.dispatchEvent(new Event('change',{bubbles:true})); document.querySelector('[data-ajo]').click(); })()"},
+{"js":"(()=>{ __r.migalha2=document.getElementById('crumb').textContent; document.getElementById('ajAdd').click(); const n=document.querySelector('[data-ajn]'); n.value='anselmo'; n.dispatchEvent(new Event('change',{bubbles:true})); const p=document.querySelector('[data-ajp]'); p.value='5'; p.dispatchEvent(new Event('change',{bubbles:true})); document.querySelector('[data-ajo]').click(); })()"},
 {"esperar":900},
 {"js":"(()=>{ __r.ajuda=ajudaTurno(); __r.dia=(expDia(S.turno)||{}).pts&&expDia(S.turno).pts.aju; const R=pontosPeriodo([S.turno]); __r.pontos=R.L.filter(p=>p.ajPal).map(p=>[p.nome,p.ajPal,p.ajOrg,p.pontos]); __r.perdidos=R.perdidos.filter(x=>x.o==='Ajudante do empilhador').length; const i=itens().find(x=>x.tipo==='unidade'&&x.calc.cx>2); const l=Object.keys(i.calc.porLoja); __i=i; S.dec[i.cod].x=1; const o=soDividido(Object.assign({},i,{calc:Object.assign({},i.calc,{cx:i.calc.cx+100})})); __r.folha=[i.calc.cx,o.calc.cx]; location.hash='#pallets'; })()"},
 {"esperar":1500},

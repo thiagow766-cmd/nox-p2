@@ -38,7 +38,7 @@
    "esperar": 400
   },
   {
-   "digitar": "kelvin"
+   "digitar": "kleber"
   },
   {
    "tecla": "Tab"
@@ -65,7 +65,7 @@
    "esperar": 400
   },
   {
-   "digitar": "kelvin"
+   "digitar": "kleber"
   },
   {
    "tecla": "Tab"
@@ -106,22 +106,22 @@
    "esperar": 800
   },
   {
-   "mostrar": "(document.querySelector('#v-exppainel').innerText.match(/Ajuda[^\\n]*|KELVIN[^\\n]*/g)||[]).join(' | ')"
+   "mostrar": "(document.querySelector('#v-exppainel').innerText.match(/Ajuda[^\\n]*|KLEBER[^\\n]*/g)||[]).join(' | ')"
   },
   {
    "conferir": {
-    "js": "pontosPeriodo([S.turno]).L.find(p=>p.nome==='KELVIN').pontos===6"
+    "js": "pontosPeriodo([S.turno]).L.find(p=>p.nome==='KLEBER').pontos===6"
    }
   },
   {
    "conferir": {
-    "js": "[...document.querySelectorAll('#v-exppainel button[data-pcol]')].some(b=>b.dataset.pcol==='KELVIN|aju' && b.textContent==='5 / 1')"
+    "js": "[...document.querySelectorAll('#v-exppainel button[data-pcol]')].some(b=>b.dataset.pcol==='KLEBER|aju' && b.textContent==='5 / 1')"
    }
   },
   {
    "tecla": "Tab",
    "ate": {
-    "js": "document.activeElement.dataset.pcol==='KELVIN|aju'"
+    "js": "document.activeElement.dataset.pcol==='KLEBER|aju'"
    },
    "max": 150
   },
@@ -142,7 +142,7 @@
   },
   {
    "conferir": {
-    "js": "document.activeElement.dataset.pcol==='KELVIN|aju'"
+    "js": "document.activeElement.dataset.pcol==='KLEBER|aju'"
    }
   }
  ]

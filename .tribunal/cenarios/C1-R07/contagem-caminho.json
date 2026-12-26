@@ -97,49 +97,49 @@
    }
   },
   {
-   "digitar": "kel"
+   "digitar": "kle"
   },
   {
    "tecla": "Enter"
   },
   {
-   "digitar": "WELL"
+   "digitar": "WASH"
   },
   {
    "tecla": "Enter"
   },
   {
-   "digitar": "adri"
+   "digitar": "anse"
   },
   {
    "tecla": "Enter"
   },
   {
-   "digitar": "jorge"
+   "digitar": "jonas"
   },
   {
    "tecla": "Enter"
   },
   {
-   "digitar": "cass"
+   "digitar": "cami"
   },
   {
    "tecla": "Enter"
   },
   {
-   "digitar": "ped"
+   "digitar": "pau"
   },
   {
    "tecla": "Enter"
   },
   {
-   "digitar": "ren"
+   "digitar": "ram"
   },
   {
    "tecla": "Enter"
   },
   {
-   "digitar": "matheus"
+   "digitar": "marcelo"
   },
   {
    "tecla": "Enter"
@@ -149,7 +149,7 @@
   },
   {
    "conferir": {
-    "js": "M.contagem['2026-12-23'].lojas['1'].quem==='KELVIN'&&M.contagem['2026-12-23'].lojas['2'].quem==='WELLINGTON'&&M.contagem['2026-12-23'].lojas['11'].quem==='MATHEUS LIMA'"
+    "js": "M.contagem['2026-12-23'].lojas['1'].quem==='KLEBER'&&M.contagem['2026-12-23'].lojas['2'].quem==='WASHINGTON'&&M.contagem['2026-12-23'].lojas['11'].quem==='MARCELO LIMA'"
    }
   },
   {
@@ -166,13 +166,13 @@
    }
   },
   {
-   "digitar": "thi"
+   "digitar": "tob"
   },
   {
    "tecla": "Enter"
   },
   {
-   "digitar": "rod"
+   "digitar": "rog"
   },
   {
    "tecla": "Enter",
@@ -185,7 +185,7 @@
   },
   {
    "conferir": {
-    "js": "M.contagem['2026-12-23'].lojas['1'].conf==='THIAGO'&&M.contagem['2026-12-23'].lojas['2'].conf==='RODOLFO'"
+    "js": "M.contagem['2026-12-23'].lojas['1'].conf==='TOBIAS'&&M.contagem['2026-12-23'].lojas['2'].conf==='ROGERIO'"
    }
   },
   {
@@ -260,7 +260,7 @@
   },
   {
    "conferir": {
-    "js": "M.contagem['2026-12-23'].lojas['1'].pal===6&&M.contagem['2026-12-23'].lojas['1'].quem==='KELVIN'&&M.contagem['2026-12-23'].viagens[0][1].lojas==='6,7,8'"
+    "js": "M.contagem['2026-12-23'].lojas['1'].pal===6&&M.contagem['2026-12-23'].lojas['1'].quem==='KLEBER'&&M.contagem['2026-12-23'].viagens[0][1].lojas==='6,7,8'"
    }
   }
  ]

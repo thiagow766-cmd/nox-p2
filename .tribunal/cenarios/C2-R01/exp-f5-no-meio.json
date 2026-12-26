@@ -9,8 +9,8 @@
    "nome": "mês de dezembro aberto"
   },
   {
-   "js": "const E=expM();E.equipe=['ANA','KELVIN'];mudou();salvarJa();desenhar()",
-   "nome": "equipe ANA e KELVIN"
+   "js": "const E=expM();E.equipe=['ANA','KLEBER'];mudou();salvarJa();desenhar()",
+   "nome": "equipe ANA e KLEBER"
   }
  ],
  "passos": [

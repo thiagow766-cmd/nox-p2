@@ -5,7 +5,7 @@
  "prep": [
   "amostra",
   {
-   "js": "S.colab={'1':'CASSIO'};S.colabP={'1':'THIAGO'};S.confU={'1':'ADRIANO'};S.confT={'1':'WELLINGTON'};mudou();desenhar()",
+   "js": "S.colab={'1':'CAMILO'};S.colabP={'1':'TOBIAS'};S.confU={'1':'ANSELMO'};S.confT={'1':'WASHINGTON'};mudou();desenhar()",
    "nome": "loja 1 ja separada e conferida"
   }
  ],

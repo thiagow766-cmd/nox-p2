@@ -3,7 +3,7 @@
  "objetivo": "Nenhum texto (dia, semana, mês, todos os períodos) sai com parênteses vazios quando o período anterior não tem peso ou itens",
  "tela": "#painel",
  "prep": {
-  "js": "(async()=>{const E=expM();Object.assign(E.dias,{'2026-11-09':{'L':{'1':{'sep':'RODOLFO 40'}}},'2026-12-14':{'L':{'1':{'sep':'RODOLFO 50'}}},'2026-12-15':{'L':{'1':{'cUni':'JORGE'}}},'2026-12-21':{'L':{'1':{'sep':'RODOLFO 30','kg':150.5}}},'2026-12-22':{'L':{'1':{'sep':'RODOLFO 20','kg':1068.5}}}});await salvar();desenhar();})()",
+  "js": "(async()=>{const E=expM();Object.assign(E.dias,{'2026-11-09':{'L':{'1':{'sep':'ROGERIO 40'}}},'2026-12-14':{'L':{'1':{'sep':'ROGERIO 50'}}},'2026-12-15':{'L':{'1':{'cUni':'JONAS'}}},'2026-12-21':{'L':{'1':{'sep':'ROGERIO 30','kg':150.5}}},'2026-12-22':{'L':{'1':{'sep':'ROGERIO 20','kg':1068.5}}}});await salvar();desenhar();})()",
   "nome": "lançamentos: dias anteriores sem peso e um sem itens"
  },
  "relogio": "2026-12-23T23:40:00",

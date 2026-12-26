@@ -15,7 +15,7 @@
    "max": 60
   },
   {
-   "digitar": "Jorge"
+   "digitar": "Jonas"
   },
   {
    "tecla": "Tab",
@@ -40,7 +40,7 @@
    "conferir": {
     "valor": {
      "seletor": "#ctConf",
-     "igual": "Jorge"
+     "igual": "Jonas"
     }
    }
   }

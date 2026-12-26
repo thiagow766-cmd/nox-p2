@@ -3,7 +3,7 @@
  "objetivo": "Do Painel do dia, por Ctrl+K, conferir pontos do mês contra a conta feita à mão; abrir o nome por Tab+Enter, onde fica o foco, baixar PDF",
  "tela": "#painel",
  "prep": {
-  "js": "(async()=>{const E=expM();Object.assign(E.dias,{\"2026-12-14\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 50\"}}}, \"2026-12-21\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 30, KELVIN 10\", \"cUni\": \"JORGE\", \"cTot\": \"CASSIO\"}, \"2\": {\"sep\": \"ADRIANO 20\", \"atac\": \"PEDRO 5\", \"pesos\": \"RENATO 5\", \"cPeso\": \"THIAGO\", \"cTot\": \"CASSIO\", \"kg\": 150.5, \"lotes\": 6}}}, \"2026-12-22\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 20\", \"cUni\": \"JORGE, CASSIO\"}, \"3\": {\"sep\": \"KELVIN 5\", \"fifo\": \"RENATO 15\", \"cUni\": \"JORGE\", \"kg\": 1068.5}}, \"pts\": {\"pux\": {\"ADRIANO\": 2.5}}}});M.contagem=Object.assign(M.contagem||{},{\"2026-12-21\": {\"lojas\": {\"1\": {\"pal\": \"4\"}, \"2\": {\"pal\": \"3\"}}, \"fech\": [{\"nome\": \"WELLINGTON\", \"reb\": \"10\", \"cont\": \"5\", \"pux\": \"\"}]}, \"2026-12-22\": {\"lojas\": {\"1\": {\"pal\": \"2\"}, \"3\": {\"pal\": \"4\"}}}});M.div=[{\"id\": \"d1\", \"turno\": \"2026-12-21\", \"dRec\": \"2026-12-22\", \"loja\": \"1\", \"tipo\": \"Falta\", \"prod\": \"LINGUICA TOSCANA\", \"nf\": \"1001\", \"env\": 10, \"rec\": 8, \"sep\": \"KELVIN\", \"conf\": \"JORGE\", \"status\": \"Aceita — erro do CD\", \"resolvido\": \"2026-12-22\"}, {\"id\": \"d2\", \"turno\": \"2026-12-21\", \"dRec\": \"2026-12-22\", \"loja\": \"2\", \"tipo\": \"Peso\", \"prod\": \"PERNIL\", \"nf\": \"1002\", \"env\": 100, \"rec\": 88, \"status\": \"Aceita — erro do CD\", \"resolvido\": \"2026-12-23\"}];await salvar();desenhar();})()",
+  "js": "(async()=>{const E=expM();Object.assign(E.dias,{\"2026-12-14\": {\"L\": {\"1\": {\"sep\": \"ROGERIO 50\"}}}, \"2026-12-21\": {\"L\": {\"1\": {\"sep\": \"ROGERIO 30, KLEBER 10\", \"cUni\": \"JONAS\", \"cTot\": \"CAMILO\"}, \"2\": {\"sep\": \"ANSELMO 20\", \"atac\": \"PAULO 5\", \"pesos\": \"RAMIRO 5\", \"cPeso\": \"TOBIAS\", \"cTot\": \"CAMILO\", \"kg\": 150.5, \"lotes\": 6}}}, \"2026-12-22\": {\"L\": {\"1\": {\"sep\": \"ROGERIO 20\", \"cUni\": \"JONAS, CAMILO\"}, \"3\": {\"sep\": \"KLEBER 5\", \"fifo\": \"RAMIRO 15\", \"cUni\": \"JONAS\", \"kg\": 1068.5}}, \"pts\": {\"pux\": {\"ANSELMO\": 2.5}}}});M.contagem=Object.assign(M.contagem||{},{\"2026-12-21\": {\"lojas\": {\"1\": {\"pal\": \"4\"}, \"2\": {\"pal\": \"3\"}}, \"fech\": [{\"nome\": \"WASHINGTON\", \"reb\": \"10\", \"cont\": \"5\", \"pux\": \"\"}]}, \"2026-12-22\": {\"lojas\": {\"1\": {\"pal\": \"2\"}, \"3\": {\"pal\": \"4\"}}}});M.div=[{\"id\": \"d1\", \"turno\": \"2026-12-21\", \"dRec\": \"2026-12-22\", \"loja\": \"1\", \"tipo\": \"Falta\", \"prod\": \"LINGUICA TOSCANA\", \"nf\": \"1001\", \"env\": 10, \"rec\": 8, \"sep\": \"KLEBER\", \"conf\": \"JONAS\", \"status\": \"Aceita — erro do CD\", \"resolvido\": \"2026-12-22\"}, {\"id\": \"d2\", \"turno\": \"2026-12-21\", \"dRec\": \"2026-12-22\", \"loja\": \"2\", \"tipo\": \"Peso\", \"prod\": \"PERNIL\", \"nf\": \"1002\", \"env\": 100, \"rec\": 88, \"status\": \"Aceita — erro do CD\", \"resolvido\": \"2026-12-23\"}];await salvar();desenhar();})()",
   "nome": "lança 14, 21 e 22/12 na Expedição, contagem de paletes e 2 divergências aceitas (dados de partida)"
  },
  "relogio": "2026-12-23T23:40:00",
@@ -33,19 +33,19 @@
   },
   {
    "conferir": {
-    "js": "(()=>{const o=JSON.parse(JSON.stringify(Object.fromEntries(pontosPeriodo(datasExp().filter(d=>d>'2026-12')).L.map(p=>[p.nome,p.pontos])))),e={\"RODOLFO\": 6, \"KELVIN\": 2, \"JORGE\": 7, \"CASSIO\": 9, \"ADRIANO\": 5.5, \"RENATO\": 4.5, \"PEDRO\": 0.5, \"WELLINGTON\": 3, \"THIAGO\": 2};return Object.keys(e).every(k=>o[k]===e[k])&&Object.keys(o).length===Object.keys(e).length})()"
+    "js": "(()=>{const o=JSON.parse(JSON.stringify(Object.fromEntries(pontosPeriodo(datasExp().filter(d=>d>'2026-12')).L.map(p=>[p.nome,p.pontos])))),e={\"ROGERIO\": 6, \"KLEBER\": 2, \"JONAS\": 7, \"CAMILO\": 9, \"ANSELMO\": 5.5, \"RAMIRO\": 4.5, \"PAULO\": 0.5, \"WASHINGTON\": 3, \"TOBIAS\": 2};return Object.keys(e).every(k=>o[k]===e[k])&&Object.keys(o).length===Object.keys(e).length})()"
    }
   },
   {
    "conferir": {
-    "js": "(()=>{const e={\"RODOLFO\": \"6\", \"KELVIN\": \"2\", \"JORGE\": \"7\", \"CASSIO\": \"9\", \"ADRIANO\": \"5,5\", \"RENATO\": \"4,5\", \"PEDRO\": \"0,5\", \"WELLINGTON\": \"3\", \"THIAGO\": \"2\"};const R=[...document.querySelectorAll('#v-colaboradores table')[0].tBodies[0].rows];return Object.keys(e).every(n=>{const r=R.find(r=>r.cells[0].textContent===n);return r&&r.cells[10].textContent===e[n]})})()"
+    "js": "(()=>{const e={\"ROGERIO\": \"6\", \"KLEBER\": \"2\", \"JONAS\": \"7\", \"CAMILO\": \"9\", \"ANSELMO\": \"5,5\", \"RAMIRO\": \"4,5\", \"PAULO\": \"0,5\", \"WASHINGTON\": \"3\", \"TOBIAS\": \"2\"};const R=[...document.querySelectorAll('#v-colaboradores table')[0].tBodies[0].rows];return Object.keys(e).every(n=>{const r=R.find(r=>r.cells[0].textContent===n);return r&&r.cells[10].textContent===e[n]})})()"
    },
    "fotoDepois": "mes"
   },
   {
    "tecla": "Tab",
    "ate": {
-    "js": "document.activeElement.matches('[data-colp=\"JORGE\"]')"
+    "js": "document.activeElement.matches('[data-colp=\"JONAS\"]')"
    },
    "max": 80
   },
@@ -58,10 +58,10 @@
   {
    "conferir": {
     "foco": {
-     "nome": "JORGE"
+     "nome": "JONAS"
     }
    },
-   "fotoDepois": "jorge"
+   "fotoDepois": "jonas"
   },
   {
    "mostrar": "[...document.querySelectorAll('#v-colaboradores .card')][1].innerText"

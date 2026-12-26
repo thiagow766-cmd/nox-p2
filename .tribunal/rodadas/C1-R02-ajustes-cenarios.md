@@ -281,7 +281,7 @@ v0.29.9 são os mesmos achados abertos de antes (a numeração muda quando entra
 | empilhador-nomes-errados (T-050) | passo 39 (Tab até o CONTRA FILE) virou conferência: o Enter do passo 33 já leva o cursor para lá; nota do 38 | F-060 | falha 9, 13, 17, 37, 43 | falha 9, 13, 17, 37, 43 |
 | empilhador-teclado-tabela (T-051) | passos 42-43: ↑ volta à última linha do Unitário e ↓ vai ao Peso; ↑ antes do Tab do passo 45 (agora 47); o ↑ na 1ª linha do Peso confere a volta | F-060 | falha 23, 41, 43 | falha 23 |
 | empilhador-ressuprimento (T-053) | (numeração de antes) o bloco do "jeito que funcionava" (17-25: +, nome, Tab, Tab pulando o ×) virou a conferência da ordem nova na mesma linha (nome → pallets → × → Conferido), 5 passos no lugar de 8; passo 30: Shift+Tab até os pallets; passos 45-46: o × pergunta antes (cursor no Cancelar), Shift+Tab até Tirar e Enter; passo 49: do Quem desceu, Tab até o + | F-058 | falha 12, 16, 37 | falha 34 (o antigo 37: F-059) |
-| separacao-navegacao (T-064) | passo 19: Tab (era Shift+Tab) do botão até o KELVIN; passo 22: Shift+Tab (era Tab) de volta ao botão; nota do 18 | F-075 | passa | passa |
+| separacao-navegacao (T-064) | passo 19: Tab (era Shift+Tab) do botão até o KLEBER; passo 22: Shift+Tab (era Tab) de volta ao botão; nota do 18 | F-075 | passa | passa |
 | separacao-quem-separou-12-lojas (T-065) | 14 passos do botão até o nome: Tab (era Shift+Tab) | F-075 | passa | passa |
 | separacao-quem-fez-o-item (T-066) | passo 8: Tab (era Shift+Tab) | F-075 | falha 23 | passa (F-077) |
 | separacao-f5-no-meio (T-071) | passos 6 e 39: Tab (era Shift+Tab) | F-075 | falha 35, 43 | falha 35, 43 |
@@ -394,52 +394,52 @@ Uma linha por passo; `-` é como estava, `+` é como ficou.
 -#17 {"tecla": "Tab", "espera": {"js": "document.activeElement.dataset.emp === '1120924'"}}
 -#18 {"tecla": "Space", "espera": {"js": "S.emp['1120924'] === 1"}}
 -#19 {"tecla": "Tab", "espera": {"js": "document.activeElement.dataset.desc === '789043'"}}
--#20 {"anotar": "Linha 3 (BATATA PRE-FRITA): digita JORGE e ainda não saiu do campo"}
+-#20 {"anotar": "Linha 3 (BATATA PRE-FRITA): digita JONAS e ainda não saiu do campo"}
 -#21 {"digitar": "jor"}
 -#22 {"esperar": 1500}
 -#23 {"mostrar": "JSON.stringify({ desceu: S.desceu, mais: S.desceuMais, emp: S.emp })"}
 -#24 {"recarregar": true, "fotoDepois": "depois-do-f5"}
 -#25 {"anotar": "Depois do F5: o que saiu do campo há 1,5 s tem que estar lá (nomes, ressuprimento, Conferido, contadores)"}
--#26 {"conferir": {"js": "location.hash === '#empilhador' && S.desceu['1222732'] === 'WELLINGTON' && S.desceu['1120924'] === 'CLEVERTON' && JSON.stringify(S.desceuMais['1120924']) === JSON.stringify([{ n: 'KELVIN', p: 2 }]) && S.emp['1222732'] === 1 && S.emp['1120924'] === 1"}}
--#27 {"conferir": {"valor": {"seletor": "#v-empilhador input[data-desc=\"1120924\"]", "igual": "CLEVERTON"}, "texto": {"seletor": "#v-empilhador .dmConta", "contem": "2,57 pallet(s) pela amarração → CLEVERTON 0,57 · KELVIN 2"}, "js": "document.querySelector('#v-empilhador input[data-desc=\"1222732\"]').value === 'WELLINGTON' && document.querySelector('#v-empilhador input[data-emp=\"1120924\"]').checked && document.getElementById('nEmp').textContent === '2/13'"}}
+-#26 {"conferir": {"js": "location.hash === '#empilhador' && S.desceu['1222732'] === 'WASHINGTON' && S.desceu['1120924'] === 'CRISTOVAO' && JSON.stringify(S.desceuMais['1120924']) === JSON.stringify([{ n: 'KLEBER', p: 2 }]) && S.emp['1222732'] === 1 && S.emp['1120924'] === 1"}}
+-#27 {"conferir": {"valor": {"seletor": "#v-empilhador input[data-desc=\"1120924\"]", "igual": "CRISTOVAO"}, "texto": {"seletor": "#v-empilhador .dmConta", "contem": "2,57 pallet(s) pela amarração → CRISTOVAO 0,57 · KLEBER 2"}, "js": "document.querySelector('#v-empilhador input[data-desc=\"1222732\"]').value === 'WASHINGTON' && document.querySelector('#v-empilhador input[data-emp=\"1120924\"]').checked && document.getElementById('nEmp').textContent === '2/13'"}}
 -#28 {"anotar": "O nome que ainda estava no campo (jor, sem Tab nem Enter) — F-013 diz que se perde"}
 -#29 {"mostrar": "'BATATA PRE-FRITA depois do F5: campo \"' + document.querySelector('#v-empilhador input[data-desc=\"789043\"]').value + '\" · gravado: ' + (S.desceu['789043'] || '(nada)')"}
--#30 {"conferir": {"js": "S.desceu['789043'] === 'JORGE' || document.querySelector('#v-empilhador input[data-desc=\"789043\"]').value.toLowerCase() === 'jor'"}}
+-#30 {"conferir": {"js": "S.desceu['789043'] === 'JONAS' || document.querySelector('#v-empilhador input[data-desc=\"789043\"]').value.toLowerCase() === 'jor'"}}
 -#31 {"anotar": "F5 logo depois do Tab (sem esperar) — F-014 diz que o último se perde"}
 -#32 {"tecla": "Tab", "espera": {"foco": {"seletor": "#pular"}}}
 -#33 {"tecla": "Enter", "espera": {"foco": {"tela": "empilhador"}}}
 -#34 {"tecla": "Tab", "ate": {"js": "document.activeElement.dataset.desc === '974335'"}, "max": 20}
 -#35 {"digitar": "adr"}
--#36 {"tecla": "Tab", "pausa": 30, "espera": {"js": "S.desceu['974335'] === 'ADRIANO'"}}
+-#36 {"tecla": "Tab", "pausa": 30, "espera": {"js": "S.desceu['974335'] === 'ANSELMO'"}}
 -#37 {"recarregar": true}
 -#38 {"mostrar": "'PAO DE ALHO depois do F5 imediato: ' + (S.desceu['974335'] || '(nada)') + ' · campo \"' + document.querySelector('#v-empilhador input[data-desc=\"974335\"]').value + '\"'"}
--#39 {"conferir": {"js": "S.desceu['974335'] === 'ADRIANO' && S.desceu['1222732'] === 'WELLINGTON'", "semErros": true}}
+-#39 {"conferir": {"js": "S.desceu['974335'] === 'ANSELMO' && S.desceu['1222732'] === 'WASHINGTON'", "semErros": true}}
 +#15 {"anotar": "Desde a v0.29.9 (F-058, C1-R02) o Tab vai do nome direto aos pallets e o × fica depois dos pallets: nome, Tab, número, Tab, Tab (×) e o Conferido"}
 +#16 {"tecla": "Tab", "espera": {"js": "document.activeElement.dataset.dmp === '1120924|0'"}}
 +#17 {"digitar": "2"}
 +#18 {"tecla": "Tab", "vezes": 2, "espera": {"js": "document.activeElement.dataset.emp === '1120924'"}}
 +#19 {"tecla": "Space", "espera": {"js": "S.emp['1120924'] === 1"}}
 +#20 {"tecla": "Tab", "espera": {"js": "document.activeElement.dataset.desc === '789043'"}}
-+#21 {"anotar": "Linha 3 (BATATA PRE-FRITA): digita JORGE e ainda não saiu do campo"}
++#21 {"anotar": "Linha 3 (BATATA PRE-FRITA): digita JONAS e ainda não saiu do campo"}
 +#22 {"digitar": "jor"}
 +#23 {"esperar": 1500}
 +#24 {"mostrar": "JSON.stringify({ desceu: S.desceu, mais: S.desceuMais, emp: S.emp })"}
 +#25 {"recarregar": true, "fotoDepois": "depois-do-f5"}
 +#26 {"anotar": "Depois do F5: o que saiu do campo há 1,5 s tem que estar lá (nomes, ressuprimento, Conferido, contadores)"}
-+#27 {"conferir": {"js": "location.hash === '#empilhador' && S.desceu['1222732'] === 'WELLINGTON' && S.desceu['1120924'] === 'CLEVERTON' && JSON.stringify(S.desceuMais['1120924']) === JSON.stringify([{ n: 'KELVIN', p: 2 }]) && S.emp['1222732'] === 1 && S.emp['1120924'] === 1"}}
-+#28 {"conferir": {"valor": {"seletor": "#v-empilhador input[data-desc=\"1120924\"]", "igual": "CLEVERTON"}, "texto": {"seletor": "#v-empilhador .dmConta", "contem": "2,57 pallet(s) pela amarração → CLEVERTON 0,57 · KELVIN 2"}, "js": "document.querySelector('#v-empilhador input[data-desc=\"1222732\"]').value === 'WELLINGTON' && document.querySelector('#v-empilhador input[data-emp=\"1120924\"]').checked && document.getElementById('nEmp').textContent === '2/13'"}}
++#27 {"conferir": {"js": "location.hash === '#empilhador' && S.desceu['1222732'] === 'WASHINGTON' && S.desceu['1120924'] === 'CRISTOVAO' && JSON.stringify(S.desceuMais['1120924']) === JSON.stringify([{ n: 'KLEBER', p: 2 }]) && S.emp['1222732'] === 1 && S.emp['1120924'] === 1"}}
++#28 {"conferir": {"valor": {"seletor": "#v-empilhador input[data-desc=\"1120924\"]", "igual": "CRISTOVAO"}, "texto": {"seletor": "#v-empilhador .dmConta", "contem": "2,57 pallet(s) pela amarração → CRISTOVAO 0,57 · KLEBER 2"}, "js": "document.querySelector('#v-empilhador input[data-desc=\"1222732\"]').value === 'WASHINGTON' && document.querySelector('#v-empilhador input[data-emp=\"1120924\"]').checked && document.getElementById('nEmp').textContent === '2/13'"}}
 +#29 {"anotar": "O nome que ainda estava no campo (jor, sem Tab nem Enter) — F-013 diz que se perde"}
 +#30 {"mostrar": "'BATATA PRE-FRITA depois do F5: campo \"' + document.querySelector('#v-empilhador input[data-desc=\"789043\"]').value + '\" · gravado: ' + (S.desceu['789043'] || '(nada)')"}
-+#31 {"conferir": {"js": "S.desceu['789043'] === 'JORGE' || document.querySelector('#v-empilhador input[data-desc=\"789043\"]').value.toLowerCase() === 'jor'"}}
++#31 {"conferir": {"js": "S.desceu['789043'] === 'JONAS' || document.querySelector('#v-empilhador input[data-desc=\"789043\"]').value.toLowerCase() === 'jor'"}}
 +#32 {"anotar": "F5 logo depois do Tab (sem esperar) — F-014 diz que o último se perde"}
 +#33 {"tecla": "Tab", "espera": {"foco": {"seletor": "#pular"}}}
 +#34 {"tecla": "Enter", "espera": {"foco": {"tela": "empilhador"}}}
 +#35 {"tecla": "Tab", "ate": {"js": "document.activeElement.dataset.desc === '974335'"}, "max": 20}
 +#36 {"digitar": "adr"}
-+#37 {"tecla": "Tab", "pausa": 30, "espera": {"js": "S.desceu['974335'] === 'ADRIANO'"}}
++#37 {"tecla": "Tab", "pausa": 30, "espera": {"js": "S.desceu['974335'] === 'ANSELMO'"}}
 +#38 {"recarregar": true}
 +#39 {"mostrar": "'PAO DE ALHO depois do F5 imediato: ' + (S.desceu['974335'] || '(nada)') + ' · campo \"' + document.querySelector('#v-empilhador input[data-desc=\"974335\"]').value + '\"'"}
-+#40 {"conferir": {"js": "S.desceu['974335'] === 'ADRIANO' && S.desceu['1222732'] === 'WELLINGTON'", "semErros": true}}
++#40 {"conferir": {"js": "S.desceu['974335'] === 'ANSELMO' && S.desceu['1222732'] === 'WASHINGTON'", "semErros": true}}
 ```
 
 ### empilhador-nomes-errados.json (53 → 53 passos)
@@ -451,9 +451,9 @@ Uma linha por passo; `-` é como estava, `+` é como ficou.
  tela: "#empilhador"
 @@ -42,4 +42,4 @@
  #37 {"conferir": {"js": "['915231', '678736'].every(c => { const i = document.querySelector('#v-empilhador input[data-desc=\"' + c + '\"]'); return i.scrollWidth <= i.clientWidth + 1; })"}}
--#38 {"anotar": "Até um nome só da equipe é cortado: MATHEUS LIMA na 1ª linha do Peso (CONTRA FILE), chegando com Tab"}
+-#38 {"anotar": "Até um nome só da equipe é cortado: MARCELO LIMA na 1ª linha do Peso (CONTRA FILE), chegando com Tab"}
 -#39 {"tecla": "Tab", "ate": {"js": "document.activeElement.dataset.desc === '640058'"}, "max": 6}
-+#38 {"anotar": "Até um nome só da equipe é cortado: MATHEUS LIMA na 1ª linha do Peso (CONTRA FILE). Desde a v0.29.9 (F-060, C1-R02) o Enter na última linha do Unitário (passo 33) já leva o cursor para lá"}
++#38 {"anotar": "Até um nome só da equipe é cortado: MARCELO LIMA na 1ª linha do Peso (CONTRA FILE). Desde a v0.29.9 (F-060, C1-R02) o Enter na última linha do Unitário (passo 33) já leva o cursor para lá"}
 +#39 {"conferir": {"js": "document.activeElement.dataset.desc === '640058'"}}
  #40 {"digitar": "math"}
 ```
@@ -461,12 +461,12 @@ Uma linha por passo; `-` é como estava, `+` é como ficou.
 ### empilhador-ressuprimento.json (54 → 53 passos)
 ```diff
 @@ -1,3 +1,3 @@
- nome: Empilhador: ressuprimento pelo teclado (botão +) — o exemplo da decisão (22,6 → CLEVERTON 17,6 · WELLINGTON 5), ordem do Tab, número errado, tirar a linha e Enter duas vezes
--objetivo: Pelo teclado, anota que CLEVERTON desceu a BATATA PRE-FRITA e WELLINGTON ressupriu 5 pallets: Enter no + abre a linha com o cursor no nome; o preenchimento natural (nome, Tab, número, Enter) tem que gravar WELLINGTON 5; a divisão tem que aparecer como na decisão v0.22.5 e ir para os pontos; 0 e '5p' não podem ser gravados nem apagar o 5 em silêncio; mais que a conta mostra o alerta; × tira a linha sem perder o cursor; Enter duas vezes no + não cria lixo. A tela é aberta pelo endereço (preparo) e o teste começa no 'Pular para a tela'.
-+objetivo: Pelo teclado, anota que CLEVERTON desceu a BATATA PRE-FRITA e WELLINGTON ressupriu 5 pallets: Enter no + abre a linha com o cursor no nome; o preenchimento natural (nome, Tab, número, Enter) tem que gravar WELLINGTON 5; a divisão tem que aparecer como na decisão v0.22.5 e ir para os pontos; 0 e '5p' não podem ser gravados nem apagar o 5 em silêncio; mais que a conta mostra o alerta; × tira a linha sem perder o cursor; Enter duas vezes no + não cria lixo. A tela é aberta pelo endereço (preparo) e o teste começa no 'Pular para a tela'. (Ajustado pelo Claude na C1-R02 à ordem nova do Tab e à pergunta antes de tirar a linha, F-058.)
+ nome: Empilhador: ressuprimento pelo teclado (botão +) — o exemplo da decisão (22,6 → CRISTOVAO 17,6 · WASHINGTON 5), ordem do Tab, número errado, tirar a linha e Enter duas vezes
+-objetivo: Pelo teclado, anota que CRISTOVAO desceu a BATATA PRE-FRITA e WASHINGTON ressupriu 5 pallets: Enter no + abre a linha com o cursor no nome; o preenchimento natural (nome, Tab, número, Enter) tem que gravar WASHINGTON 5; a divisão tem que aparecer como na decisão v0.22.5 e ir para os pontos; 0 e '5p' não podem ser gravados nem apagar o 5 em silêncio; mais que a conta mostra o alerta; × tira a linha sem perder o cursor; Enter duas vezes no + não cria lixo. A tela é aberta pelo endereço (preparo) e o teste começa no 'Pular para a tela'.
++objetivo: Pelo teclado, anota que CRISTOVAO desceu a BATATA PRE-FRITA e WASHINGTON ressupriu 5 pallets: Enter no + abre a linha com o cursor no nome; o preenchimento natural (nome, Tab, número, Enter) tem que gravar WASHINGTON 5; a divisão tem que aparecer como na decisão v0.22.5 e ir para os pontos; 0 e '5p' não podem ser gravados nem apagar o 5 em silêncio; mais que a conta mostra o alerta; × tira a linha sem perder o cursor; Enter duas vezes no + não cria lixo. A tela é aberta pelo endereço (preparo) e o teste começa no 'Pular para a tela'. (Ajustado pelo Claude na C1-R02 à ordem nova do Tab e à pergunta antes de tirar a linha, F-058.)
  tela: "#empilhador"
 @@ -21,39 +21,38 @@
- #16 {"conferir": {"js": "JSON.stringify((S.desceuMais || {})['789043']) === JSON.stringify([{ n: 'WELLINGTON', p: 5 }])"}, "foto": "depois-do-enter"}
+ #16 {"conferir": {"js": "JSON.stringify((S.desceuMais || {})['789043']) === JSON.stringify([{ n: 'WASHINGTON', p: 5 }])"}, "foto": "depois-do-enter"}
 -#17 {"anotar": "Agora do jeito que funciona: + de novo, nome, Tab, Tab (pula o ×), número, Tab"}
 -#18 {"tecla": "Shift+Tab", "ate": {"js": "document.activeElement.dataset.dmadd === '789043'"}, "max": 6}
 -#19 {"tecla": "Enter", "espera": {"js": "document.activeElement.dataset.dmn && document.activeElement.dataset.dmn.indexOf('789043|') === 0"}}
@@ -475,37 +475,37 @@ Uma linha por passo; `-` é como estava, `+` é como ficou.
 -#22 {"tecla": "Tab", "espera": {"js": "!!document.activeElement.dataset.dmp"}}
 -#23 {"digitar": "5"}
 -#24 {"tecla": "Tab", "espera": {"js": "document.activeElement.dataset.emp === '789043'"}}
--#25 {"conferir": {"js": "(() => { const L = S.desceuMais['789043'].filter(x => x.n || x.p !== ''); return L.length === 1 && L[0].n === 'WELLINGTON' && L[0].p === 5; })()", "texto": {"seletor": "#v-empilhador .dmConta", "contem": "22,6 pallet(s) pela amarração → CLEVERTON 17,6 · WELLINGTON 5"}}, "foto": "divisao"}
+-#25 {"conferir": {"js": "(() => { const L = S.desceuMais['789043'].filter(x => x.n || x.p !== ''); return L.length === 1 && L[0].n === 'WASHINGTON' && L[0].p === 5; })()", "texto": {"seletor": "#v-empilhador .dmConta", "contem": "22,6 pallet(s) pela amarração → CRISTOVAO 17,6 · WASHINGTON 5"}}, "foto": "divisao"}
 -#26 {"esperar": 700}
 -#27 {"mostrar": "JSON.stringify(expDia(S.turno).pts.pux)"}
--#28 {"conferir": {"js": "(() => { const p = expDia(S.turno).pts.pux; return p.CLEVERTON === 17.6 && p.WELLINGTON === 5; })()"}}
+-#28 {"conferir": {"js": "(() => { const p = expDia(S.turno).pts.pux; return p.CRISTOVAO === 17.6 && p.WASHINGTON === 5; })()"}}
 -#29 {"anotar": "Erros no número de pallets: 0, '5p' (letra junto) e 30 (mais que os 22,6 da conta)"}
 -#30 {"tecla": "Shift+Tab", "espera": {"js": "!!document.activeElement.dataset.dmp"}}
 -#31 {"digitar": "0"}
--#32 {"tecla": "Tab", "espera": {"aviso": {"contem": "só número maior que zero"}, "js": "S.desceuMais['789043'].some(x => x.n === 'WELLINGTON' && x.p === 5) && document.activeElement !== document.body"}}
+-#32 {"tecla": "Tab", "espera": {"aviso": {"contem": "só número maior que zero"}, "js": "S.desceuMais['789043'].some(x => x.n === 'WASHINGTON' && x.p === 5) && document.activeElement !== document.body"}}
 -#33 {"tecla": "Shift+Tab", "espera": {"js": "!!document.activeElement.dataset.dmp && document.activeElement.value === '5'"}}
 -#34 {"digitar": "5p"}
 -#35 {"tecla": "Tab"}
 -#36 {"mostrar": "'depois de 5p: ' + JSON.stringify(S.desceuMais['789043']) + ' · avisos: ' + JSON.stringify(window.__avisos.slice(-2).map(a => a.texto))"}
--#37 {"conferir": {"js": "S.desceuMais['789043'].some(x => x.n === 'WELLINGTON' && x.p === 5) || window.__avisos.some(a => /5p|número|numero/i.test(a.texto) && !/maior que zero/.test(a.texto))"}}
+-#37 {"conferir": {"js": "S.desceuMais['789043'].some(x => x.n === 'WASHINGTON' && x.p === 5) || window.__avisos.some(a => /5p|número|numero/i.test(a.texto) && !/maior que zero/.test(a.texto))"}}
 +#17 {"anotar": "Ordem do Tab na linha de ressuprimento, corrigida na v0.29.9 (F-058, C1-R02): nome → pallets → × → Conferido. Confere na linha que já existe, sem abrir outra"}
 +#18 {"tecla": "Shift+Tab", "ate": {"js": "document.activeElement.dataset.dmn === '789043|0'"}, "max": 8}
 +#19 {"tecla": "Tab", "espera": {"js": "document.activeElement.dataset.dmp === '789043|0' && document.activeElement.value === '5'"}}
 +#20 {"tecla": "Tab", "espera": {"js": "document.activeElement.dataset.dmx === '789043|0'"}}
 +#21 {"tecla": "Tab", "espera": {"js": "document.activeElement.dataset.emp === '789043'"}}
-+#22 {"conferir": {"js": "(() => { const L = S.desceuMais['789043'].filter(x => x.n || x.p !== ''); return L.length === 1 && L[0].n === 'WELLINGTON' && L[0].p === 5; })()", "texto": {"seletor": "#v-empilhador .dmConta", "contem": "22,6 pallet(s) pela amarração → CLEVERTON 17,6 · WELLINGTON 5"}}, "foto": "divisao"}
++#22 {"conferir": {"js": "(() => { const L = S.desceuMais['789043'].filter(x => x.n || x.p !== ''); return L.length === 1 && L[0].n === 'WASHINGTON' && L[0].p === 5; })()", "texto": {"seletor": "#v-empilhador .dmConta", "contem": "22,6 pallet(s) pela amarração → CRISTOVAO 17,6 · WASHINGTON 5"}}, "foto": "divisao"}
 +#23 {"esperar": 700}
 +#24 {"mostrar": "JSON.stringify(expDia(S.turno).pts.pux)"}
-+#25 {"conferir": {"js": "(() => { const p = expDia(S.turno).pts.pux; return p.CLEVERTON === 17.6 && p.WELLINGTON === 5; })()"}}
++#25 {"conferir": {"js": "(() => { const p = expDia(S.turno).pts.pux; return p.CRISTOVAO === 17.6 && p.WASHINGTON === 5; })()"}}
 +#26 {"anotar": "Erros no número de pallets: 0, '5p' (letra junto) e 30 (mais que os 22,6 da conta)"}
 +#27 {"tecla": "Shift+Tab", "ate": {"js": "!!document.activeElement.dataset.dmp"}, "max": 3}
 +#28 {"digitar": "0"}
-+#29 {"tecla": "Tab", "espera": {"aviso": {"contem": "só número maior que zero"}, "js": "S.desceuMais['789043'].some(x => x.n === 'WELLINGTON' && x.p === 5) && document.activeElement !== document.body"}}
++#29 {"tecla": "Tab", "espera": {"aviso": {"contem": "só número maior que zero"}, "js": "S.desceuMais['789043'].some(x => x.n === 'WASHINGTON' && x.p === 5) && document.activeElement !== document.body"}}
 +#30 {"tecla": "Shift+Tab", "espera": {"js": "!!document.activeElement.dataset.dmp && document.activeElement.value === '5'"}}
 +#31 {"digitar": "5p"}
 +#32 {"tecla": "Tab"}
 +#33 {"mostrar": "'depois de 5p: ' + JSON.stringify(S.desceuMais['789043']) + ' · avisos: ' + JSON.stringify(window.__avisos.slice(-2).map(a => a.texto))"}
-+#34 {"conferir": {"js": "S.desceuMais['789043'].some(x => x.n === 'WELLINGTON' && x.p === 5) || window.__avisos.some(a => /5p|número|numero/i.test(a.texto) && !/maior que zero/.test(a.texto))"}}
++#34 {"conferir": {"js": "S.desceuMais['789043'].some(x => x.n === 'WASHINGTON' && x.p === 5) || window.__avisos.some(a => /5p|número|numero/i.test(a.texto) && !/maior que zero/.test(a.texto))"}}
 +#35 {"tecla": "Shift+Tab", "espera": {"js": "!!document.activeElement.dataset.dmp"}}
 +#36 {"digitar": "30"}
 +#37 {"tecla": "Tab", "espera": {"texto": {"seletor": "#v-empilhador .dmConta", "contem": "ressuprimento maior que a conta: confira"}}}
@@ -514,7 +514,7 @@ Uma linha por passo; `-` é como estava, `+` é como ficou.
 -#40 {"tecla": "Tab", "espera": {"texto": {"seletor": "#v-empilhador .dmConta", "contem": "ressuprimento maior que a conta: confira"}}}
 -#41 {"tecla": "Shift+Tab", "espera": {"js": "!!document.activeElement.dataset.dmp"}}
 -#42 {"digitar": "5"}
--#43 {"tecla": "Tab", "espera": {"texto": {"seletor": "#v-empilhador .dmConta", "contem": "CLEVERTON 17,6 · WELLINGTON 5"}}}
+-#43 {"tecla": "Tab", "espera": {"texto": {"seletor": "#v-empilhador .dmConta", "contem": "CRISTOVAO 17,6 · WASHINGTON 5"}}}
 -#44 {"anotar": "Tirar a linha pelo teclado: × com Enter; o cursor não pode se perder"}
 -#45 {"tecla": "Shift+Tab", "ate": {"js": "!!document.activeElement.dataset.dmx"}, "max": 4}
 -#46 {"tecla": "Enter", "espera": {"js": "!(S.desceuMais || {})['789043'] && document.activeElement !== document.body && !!document.activeElement.closest('#v-empilhador')"}}
@@ -525,9 +525,9 @@ Uma linha por passo; `-` é como estava, `+` é como ficou.
 -#51 {"mostrar": "'linhas: ' + JSON.stringify((S.desceuMais || {})['789043']) + ' · cursor: ' + (document.activeElement.dataset.desc || document.activeElement.dataset.dmn || document.activeElement.tagName)"}
 -#52 {"esperar": 700}
 -#53 {"mostrar": "JSON.stringify(expDia(S.turno).pts.pux) + ' · ' + JSON.stringify(S.desceu)"}
--#54 {"conferir": {"js": "(S.desceuMais['789043'] || []).length === 1 && JSON.stringify(expDia(S.turno).pts.pux) === JSON.stringify({ CLEVERTON: 22.6 })", "semErros": true}}
+-#54 {"conferir": {"js": "(S.desceuMais['789043'] || []).length === 1 && JSON.stringify(expDia(S.turno).pts.pux) === JSON.stringify({ CRISTOVAO: 22.6 })", "semErros": true}}
 +#39 {"digitar": "5"}
-+#40 {"tecla": "Tab", "espera": {"texto": {"seletor": "#v-empilhador .dmConta", "contem": "CLEVERTON 17,6 · WELLINGTON 5"}}}
++#40 {"tecla": "Tab", "espera": {"texto": {"seletor": "#v-empilhador .dmConta", "contem": "CRISTOVAO 17,6 · WASHINGTON 5"}}}
 +#41 {"anotar": "Tirar a linha pelo teclado: o cursor já está no × (ele fica depois dos pallets). A linha tem nome e pallets, então o × pergunta antes, com o cursor no Cancelar (F-058, C1-R02): Shift+Tab até 'Tirar' e Enter; o cursor não pode se perder"}
 +#42 {"conferir": {"js": "document.activeElement.dataset.dmx === '789043|0'"}}
 +#43 {"tecla": "Enter", "espera": {"janela": {"contem": "Tirar esta linha do ressuprimento"}, "foco": {"tela": "janela", "nome": "Cancelar"}}}
@@ -540,7 +540,7 @@ Uma linha por passo; `-` é como estava, `+` é como ficou.
 +#50 {"mostrar": "'linhas: ' + JSON.stringify((S.desceuMais || {})['789043']) + ' · cursor: ' + (document.activeElement.dataset.desc || document.activeElement.dataset.dmn || document.activeElement.tagName)"}
 +#51 {"esperar": 700}
 +#52 {"mostrar": "JSON.stringify(expDia(S.turno).pts.pux) + ' · ' + JSON.stringify(S.desceu)"}
-+#53 {"conferir": {"js": "(S.desceuMais['789043'] || []).length === 1 && JSON.stringify(expDia(S.turno).pts.pux) === JSON.stringify({ CLEVERTON: 22.6 })", "semErros": true}}
++#53 {"conferir": {"js": "(S.desceuMais['789043'] || []).length === 1 && JSON.stringify(expDia(S.turno).pts.pux) === JSON.stringify({ CRISTOVAO: 22.6 })", "semErros": true}}
 ```
 
 ### empilhador-teclado-tabela.json (53 → 55 passos)
@@ -563,7 +563,7 @@ Uma linha por passo; `-` é como estava, `+` é como ficou.
 -#50 {"anotar": "↑ na 1ª linha do Peso não volta para o Unitário (mesma regra da tabela)"}
 -#51 {"tecla": "ArrowUp"}
 -#52 {"mostrar": "'depois do ↑ na 1ª linha do Peso: ' + (document.activeElement.dataset.desc || document.activeElement.tagName)"}
--#53 {"conferir": {"js": "S.desceu['789043'] === 'CLEVERTON, KELVIN' && S.desceu['678736'] === 'ADRIANO' && Object.keys(S.emp).join() === '789043'", "semErros": true}, "foto": "fim"}
+-#53 {"conferir": {"js": "S.desceu['789043'] === 'CRISTOVAO, KLEBER' && S.desceu['678736'] === 'ANSELMO' && Object.keys(S.emp).join() === '789043'", "semErros": true}, "foto": "fim"}
 +#42 {"anotar": "Desde a v0.29.9 (F-060, C1-R02) o Enter já passou para o Peso: ↑ volta para a última linha do Unitário e ↓ desce de novo para o Peso"}
 +#43 {"tecla": "ArrowUp", "espera": {"js": "document.activeElement.dataset.desc === '678736'"}}
 +#44 {"tecla": "ArrowDown", "espera": {"js": "document.activeElement.dataset.desc === '640058'"}}
@@ -577,7 +577,7 @@ Uma linha por passo; `-` é como estava, `+` é como ficou.
 +#52 {"anotar": "↑ na 1ª linha do Peso volta para a última do Unitário (F-060, C1-R02)"}
 +#53 {"tecla": "ArrowUp", "espera": {"js": "document.activeElement.dataset.desc === '678736'"}}
 +#54 {"mostrar": "'depois do ↑ na 1ª linha do Peso: ' + (document.activeElement.dataset.desc || document.activeElement.tagName)"}
-+#55 {"conferir": {"js": "S.desceu['789043'] === 'CLEVERTON, KELVIN' && S.desceu['678736'] === 'ADRIANO' && Object.keys(S.emp).join() === '789043'", "semErros": true}, "foto": "fim"}
++#55 {"conferir": {"js": "S.desceu['789043'] === 'CRISTOVAO, KLEBER' && S.desceu['678736'] === 'ANSELMO' && Object.keys(S.emp).join() === '789043'", "semErros": true}, "foto": "fim"}
 ```
 
 ### separacao-erros-comuns.json (99 → 99 passos)
@@ -597,19 +597,19 @@ Uma linha por passo; `-` é como estava, `+` é como ficou.
 ```diff
 @@ -1,3 +1,3 @@
  nome: Separação: F5 no meio do preenchimento da Loja 1 — o que já foi anotado continua lá (equipe, Não separou, NF, quantidade, observação)
--objetivo: O encarregado abre a Loja 1 pelo Ctrl+K e, só com teclado, marca KELVIN, 'Não separou' na LASANHA, NF 4587123 com 50 na 1ª quantidade e uma observação; espera um instante e aperta F5: tudo tem que continuar em S e na tela, na mesma tela. Depois digita 210 na 2ª quantidade sem sair do campo e aperta F5 (F-013), e marca JORGE e aperta F5 logo em seguida (F-014): o número e o nome também têm que ficar.
-+objetivo: O encarregado abre a Loja 1 pelo Ctrl+K e, só com teclado, marca KELVIN, 'Não separou' na LASANHA, NF 4587123 com 50 na 1ª quantidade e uma observação; espera um instante e aperta F5: tudo tem que continuar em S e na tela, na mesma tela. Depois digita 210 na 2ª quantidade sem sair do campo e aperta F5 (F-013), e marca JORGE e aperta F5 logo em seguida (F-014): o número e o nome também têm que ficar. (Ajustado pelo Claude na C1-R02: o botão escolher/fechar agora fica antes dos nomes, F-075.)
+-objetivo: O encarregado abre a Loja 1 pelo Ctrl+K e, só com teclado, marca KLEBER, 'Não separou' na LASANHA, NF 4587123 com 50 na 1ª quantidade e uma observação; espera um instante e aperta F5: tudo tem que continuar em S e na tela, na mesma tela. Depois digita 210 na 2ª quantidade sem sair do campo e aperta F5 (F-013), e marca JONAS e aperta F5 logo em seguida (F-014): o número e o nome também têm que ficar.
++objetivo: O encarregado abre a Loja 1 pelo Ctrl+K e, só com teclado, marca KLEBER, 'Não separou' na LASANHA, NF 4587123 com 50 na 1ª quantidade e uma observação; espera um instante e aperta F5: tudo tem que continuar em S e na tela, na mesma tela. Depois digita 210 na 2ª quantidade sem sair do campo e aperta F5 (F-013), e marca JONAS e aperta F5 logo em seguida (F-014): o número e o nome também têm que ficar. (Ajustado pelo Claude na C1-R02: o botão escolher/fechar agora fica antes dos nomes, F-075.)
  tela: "#painel"
 @@ -10,3 +10,3 @@
- #5 {"tecla": "Enter", "espera": {"existe": "button[data-seq='u'][data-l='1'][data-n='KELVIN']"}}
--#6 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='1'][data-n='KELVIN']"}}, "max": 20}
-+#6 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='1'][data-n='KELVIN']"}}, "max": 20}
- #7 {"tecla": "Enter", "espera": {"js": "S.colab['1'] === 'KELVIN'"}}
+ #5 {"tecla": "Enter", "espera": {"existe": "button[data-seq='u'][data-l='1'][data-n='KLEBER']"}}
+-#6 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='1'][data-n='KLEBER']"}}, "max": 20}
++#6 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='1'][data-n='KLEBER']"}}, "max": 20}
+ #7 {"tecla": "Enter", "espera": {"js": "S.colab['1'] === 'KLEBER'"}}
 @@ -43,3 +43,3 @@
- #38 {"tecla": "Enter", "espera": {"existe": "button[data-seq='u'][data-l='1'][data-n='JORGE']"}}
--#39 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='1'][data-n='JORGE']"}}, "max": 20}
-+#39 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='1'][data-n='JORGE']"}}, "max": 20}
- #40 {"tecla": "Enter", "pausa": 0, "espera": {"js": "S.colab['1'] === 'KELVIN, JORGE'"}}
+ #38 {"tecla": "Enter", "espera": {"existe": "button[data-seq='u'][data-l='1'][data-n='JONAS']"}}
+-#39 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='1'][data-n='JONAS']"}}, "max": 20}
++#39 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='1'][data-n='JONAS']"}}, "max": 20}
+ #40 {"tecla": "Enter", "pausa": 0, "espera": {"js": "S.colab['1'] === 'KLEBER, JONAS'"}}
 ```
 
 ### separacao-itens-a-mao.json (98 → 97 passos)
@@ -781,17 +781,17 @@ Uma linha por passo; `-` é como estava, `+` é como ficou.
 ```diff
 @@ -1,3 +1,3 @@
  nome: Separação: chegar pela busca, entrar na 1ª loja, passar pelos 4 'escolher ▾' sem o Tab prender e marcar quem separou
--objetivo: O encarregado sai do Painel do dia, abre a Separação pelo Ctrl+K digitando sem acento, chega ao 1º item da tela e ao 'escolher ▾' de 'Separaram (unidades e atacado)' da Loja 1 contando as teclas, confere que o Tab passa dos 4 'escolher ▾' seguidos e entra na tabela (o mapa do reconhecimento parou ali com 'foco preso'), abre a equipe com Enter, chega ao KELVIN contando as teclas, marca com Enter (S.colab e o cursor no mesmo nome) e fecha a lista com Enter, com o cursor no mesmo botão.
-+objetivo: O encarregado sai do Painel do dia, abre a Separação pelo Ctrl+K digitando sem acento, chega ao 1º item da tela e ao 'escolher ▾' de 'Separaram (unidades e atacado)' da Loja 1 contando as teclas, confere que o Tab passa dos 4 'escolher ▾' seguidos e entra na tabela (o mapa do reconhecimento parou ali com 'foco preso'), abre a equipe com Enter, chega ao KELVIN contando as teclas, marca com Enter (S.colab e o cursor no mesmo nome) e fecha a lista com Enter, com o cursor no mesmo botão. (Ajustado pelo Claude na C1-R02: o botão escolher/fechar agora fica antes dos nomes, F-075.)
+-objetivo: O encarregado sai do Painel do dia, abre a Separação pelo Ctrl+K digitando sem acento, chega ao 1º item da tela e ao 'escolher ▾' de 'Separaram (unidades e atacado)' da Loja 1 contando as teclas, confere que o Tab passa dos 4 'escolher ▾' seguidos e entra na tabela (o mapa do reconhecimento parou ali com 'foco preso'), abre a equipe com Enter, chega ao KLEBER contando as teclas, marca com Enter (S.colab e o cursor no mesmo nome) e fecha a lista com Enter, com o cursor no mesmo botão.
++objetivo: O encarregado sai do Painel do dia, abre a Separação pelo Ctrl+K digitando sem acento, chega ao 1º item da tela e ao 'escolher ▾' de 'Separaram (unidades e atacado)' da Loja 1 contando as teclas, confere que o Tab passa dos 4 'escolher ▾' seguidos e entra na tabela (o mapa do reconhecimento parou ali com 'foco preso'), abre a equipe com Enter, chega ao KLEBER contando as teclas, marca com Enter (S.colab e o cursor no mesmo nome) e fecha a lista com Enter, com o cursor no mesmo botão. (Ajustado pelo Claude na C1-R02: o botão escolher/fechar agora fica antes dos nomes, F-075.)
  tela: "#painel"
 @@ -22,7 +22,7 @@
  #17 {"conferir": {"foco": {"seletor": "button[data-sab='1|u']", "nome": "fechar"}}}
--#18 {"anotar": "Medida: quantas teclas do botão 'fechar ▴' até o KELVIN (4º nome da equipe de 16). Os nomes ficam antes do botão."}
--#19 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='1'][data-n='KELVIN']"}}, "max": 20}
-+#18 {"anotar": "Medida: quantas teclas do botão 'fechar ▴' até o KELVIN (4º nome da equipe de 16). Desde a v0.29.9 (F-075, C1-R02) os nomes ficam depois do botão: 4 Tab"}
-+#19 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='1'][data-n='KELVIN']"}}, "max": 20}
- #20 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['1'] === 'KELVIN'", "foco": {"seletor": "button[data-seq='u'][data-l='1'][data-n='KELVIN']", "visivel": true}}, "fotoDepois": "kelvin-marcado"}
- #21 {"conferir": {"js": "document.querySelector(\"button[data-seq='u'][data-l='1'][data-n='KELVIN']\").classList.contains('on') && document.querySelectorAll(\"#v-separacao button[data-sqi='u'][data-l='1'][data-n='KELVIN']\").length === 9"}}
+-#18 {"anotar": "Medida: quantas teclas do botão 'fechar ▴' até o KLEBER (4º nome da equipe de 16). Os nomes ficam antes do botão."}
+-#19 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='1'][data-n='KLEBER']"}}, "max": 20}
++#18 {"anotar": "Medida: quantas teclas do botão 'fechar ▴' até o KLEBER (4º nome da equipe de 16). Desde a v0.29.9 (F-075, C1-R02) os nomes ficam depois do botão: 4 Tab"}
++#19 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='1'][data-n='KLEBER']"}}, "max": 20}
+ #20 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['1'] === 'KLEBER'", "foco": {"seletor": "button[data-seq='u'][data-l='1'][data-n='KLEBER']", "visivel": true}}, "fotoDepois": "kleber-marcado"}
+ #21 {"conferir": {"js": "document.querySelector(\"button[data-seq='u'][data-l='1'][data-n='KLEBER']\").classList.contains('on') && document.querySelectorAll(\"#v-separacao button[data-sqi='u'][data-l='1'][data-n='KLEBER']\").length === 9"}}
 -#22 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-sab='1|u']"}}, "max": 20}
 +#22 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-sab='1|u']"}}, "max": 20}
  #23 {"tecla": "Enter", "espera": {"js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='1']\").length === 0", "foco": {"seletor": "button[data-sab='1|u']", "nome": "escolher"}}}
@@ -801,14 +801,14 @@ Uma linha por passo; `-` é como estava, `+` é como ficou.
 ```diff
 @@ -1,3 +1,3 @@
  nome: Separação: quem fez cada item — tirar um nome do item, marcar outra pessoa pela janela do + e voltar ao padrão, só com teclado
--objetivo: O encarregado abre a Loja 2 pelo Ctrl+K ('loja 2'), marca JORGE e WELLINGTON como equipe, tira o WELLINGTON do 1º item com Enter no nome (o cursor fica no nome), abre a janela do + no 2º item, marca RENATO com Enter (o cursor tem que continuar no RENATO, dentro da janela), fecha com Esc (o cursor volta ao +), confere S.sepq e o texto automático do Separador na Expedição, depois usa 'Voltar ao padrão da loja' e tira o último nome de um item (aviso 'Ninguém marcado').
-+objetivo: O encarregado abre a Loja 2 pelo Ctrl+K ('loja 2'), marca JORGE e WELLINGTON como equipe, tira o WELLINGTON do 1º item com Enter no nome (o cursor fica no nome), abre a janela do + no 2º item, marca RENATO com Enter (o cursor tem que continuar no RENATO, dentro da janela), fecha com Esc (o cursor volta ao +), confere S.sepq e o texto automático do Separador na Expedição, depois usa 'Voltar ao padrão da loja' e tira o último nome de um item (aviso 'Ninguém marcado'). (Ajustado pelo Claude na C1-R02: o botão escolher/fechar agora fica antes dos nomes, F-075.)
+-objetivo: O encarregado abre a Loja 2 pelo Ctrl+K ('loja 2'), marca JONAS e WASHINGTON como equipe, tira o WASHINGTON do 1º item com Enter no nome (o cursor fica no nome), abre a janela do + no 2º item, marca RAMIRO com Enter (o cursor tem que continuar no RAMIRO, dentro da janela), fecha com Esc (o cursor volta ao +), confere S.sepq e o texto automático do Separador na Expedição, depois usa 'Voltar ao padrão da loja' e tira o último nome de um item (aviso 'Ninguém marcado').
++objetivo: O encarregado abre a Loja 2 pelo Ctrl+K ('loja 2'), marca JONAS e WASHINGTON como equipe, tira o WASHINGTON do 1º item com Enter no nome (o cursor fica no nome), abre a janela do + no 2º item, marca RAMIRO com Enter (o cursor tem que continuar no RAMIRO, dentro da janela), fecha com Esc (o cursor volta ao +), confere S.sepq e o texto automático do Separador na Expedição, depois usa 'Voltar ao padrão da loja' e tira o último nome de um item (aviso 'Ninguém marcado'). (Ajustado pelo Claude na C1-R02: o botão escolher/fechar agora fica antes dos nomes, F-075.)
  tela: "#painel"
 @@ -12,3 +12,3 @@
  #7 {"tecla": "Enter", "espera": {"js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='2']\").length === 16"}}
--#8 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='2'][data-n='JORGE']"}}, "max": 20}
-+#8 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='2'][data-n='JORGE']"}}, "max": 20}
- #9 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['2'] === 'JORGE'"}}
+-#8 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='2'][data-n='JONAS']"}}, "max": 20}
++#8 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='2'][data-n='JONAS']"}}, "max": 20}
+ #9 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['2'] === 'JONAS'"}}
 ```
 
 ### separacao-quem-separou-12-lojas.json (87 → 87 passos)
@@ -820,72 +820,72 @@ Uma linha por passo; `-` é como estava, `+` é como ficou.
  tela: "#painel"
 @@ -12,3 +12,3 @@
  #7 {"tecla": "Enter", "espera": {"js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='1']\").length === 16"}}
--#8 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='1'][data-n='KELVIN']"}}, "max": 20}
-+#8 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='1'][data-n='KELVIN']"}}, "max": 20}
- #9 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['1'] === 'KELVIN'", "foco": {"seletor": "button[data-seq='u'][data-l='1'][data-n='KELVIN']"}}}
+-#8 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='1'][data-n='KLEBER']"}}, "max": 20}
++#8 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='1'][data-n='KLEBER']"}}, "max": 20}
+ #9 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['1'] === 'KLEBER'", "foco": {"seletor": "button[data-seq='u'][data-l='1'][data-n='KLEBER']"}}}
 @@ -17,3 +17,3 @@
  #12 {"tecla": "Enter", "espera": {"js": "document.querySelectorAll(\"#v-separacao button[data-sconf='U'][data-l='1']\").length === 16"}}
--#13 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-sconf='U'][data-l='1'][data-n='THIAGO']"}}, "max": 20}
-+#13 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-sconf='U'][data-l='1'][data-n='THIAGO']"}}, "max": 20}
- #14 {"tecla": "Enter", "espera": {"js": "(S.confU || {})['1'] === 'THIAGO'", "foco": {"seletor": "button[data-sconf='U'][data-l='1'][data-n='THIAGO']"}}}
+-#13 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-sconf='U'][data-l='1'][data-n='TOBIAS']"}}, "max": 20}
++#13 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-sconf='U'][data-l='1'][data-n='TOBIAS']"}}, "max": 20}
+ #14 {"tecla": "Enter", "espera": {"js": "(S.confU || {})['1'] === 'TOBIAS'", "foco": {"seletor": "button[data-sconf='U'][data-l='1'][data-n='TOBIAS']"}}}
 @@ -21,3 +21,3 @@
  #16 {"tecla": "Enter", "espera": {"js": "document.querySelectorAll(\"#v-separacao button[data-seq='p'][data-l='1']\").length === 16"}}
--#17 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='p'][data-l='1'][data-n='ENZO']"}}, "max": 20}
-+#17 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='p'][data-l='1'][data-n='ENZO']"}}, "max": 20}
- #18 {"tecla": "Enter", "espera": {"js": "(S.colabP || {})['1'] === 'THIAGO, ENZO'", "foco": {"seletor": "button[data-seq='p'][data-l='1'][data-n='ENZO']"}}, "fotoDepois": "loja-1-equipes"}
+-#17 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='p'][data-l='1'][data-n='ENOS']"}}, "max": 20}
++#17 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='p'][data-l='1'][data-n='ENOS']"}}, "max": 20}
+ #18 {"tecla": "Enter", "espera": {"js": "(S.colabP || {})['1'] === 'TOBIAS, ENOS'", "foco": {"seletor": "button[data-seq='p'][data-l='1'][data-n='ENOS']"}}, "fotoDepois": "loja-1-equipes"}
 @@ -26,3 +26,3 @@
  #21 {"tecla": "Enter", "espera": {"js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='2']\").length === 16"}}
--#22 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='2'][data-n='JORGE']"}}, "max": 20}
-+#22 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='2'][data-n='JORGE']"}}, "max": 20}
- #23 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['2'] === 'JORGE'", "foco": {"seletor": "button[data-seq='u'][data-l='2'][data-n='JORGE']"}}}
+-#22 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='2'][data-n='JONAS']"}}, "max": 20}
++#22 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='2'][data-n='JONAS']"}}, "max": 20}
+ #23 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['2'] === 'JONAS'", "foco": {"seletor": "button[data-seq='u'][data-l='2'][data-n='JONAS']"}}}
 @@ -31,3 +31,3 @@
  #26 {"tecla": "Enter", "espera": {"js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='3']\").length === 16"}}
--#27 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='3'][data-n='WELLINGTON']"}}, "max": 20}
-+#27 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='3'][data-n='WELLINGTON']"}}, "max": 20}
- #28 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['3'] === 'WELLINGTON'", "foco": {"seletor": "button[data-seq='u'][data-l='3'][data-n='WELLINGTON']"}}}
+-#27 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='3'][data-n='WASHINGTON']"}}, "max": 20}
++#27 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='3'][data-n='WASHINGTON']"}}, "max": 20}
+ #28 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['3'] === 'WASHINGTON'", "foco": {"seletor": "button[data-seq='u'][data-l='3'][data-n='WASHINGTON']"}}}
 @@ -36,3 +36,3 @@
  #31 {"tecla": "Enter", "espera": {"js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='6']\").length === 16"}}
--#32 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='6'][data-n='KELVIN']"}}, "max": 20}
-+#32 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='6'][data-n='KELVIN']"}}, "max": 20}
- #33 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['6'] === 'KELVIN'", "foco": {"seletor": "button[data-seq='u'][data-l='6'][data-n='KELVIN']"}}}
+-#32 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='6'][data-n='KLEBER']"}}, "max": 20}
++#32 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='6'][data-n='KLEBER']"}}, "max": 20}
+ #33 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['6'] === 'KLEBER'", "foco": {"seletor": "button[data-seq='u'][data-l='6'][data-n='KLEBER']"}}}
 @@ -44,3 +44,3 @@
  #39 {"tecla": "Enter", "espera": {"js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='7']\").length === 16"}}
--#40 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='7'][data-n='ADRIANO']"}}, "max": 20}
-+#40 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='7'][data-n='ADRIANO']"}}, "max": 20}
- #41 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['7'] === 'ADRIANO'", "foco": {"seletor": "button[data-seq='u'][data-l='7'][data-n='ADRIANO']"}}}
+-#40 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='7'][data-n='ANSELMO']"}}, "max": 20}
++#40 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='7'][data-n='ANSELMO']"}}, "max": 20}
+ #41 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['7'] === 'ANSELMO'", "foco": {"seletor": "button[data-seq='u'][data-l='7'][data-n='ANSELMO']"}}}
 @@ -49,3 +49,3 @@
  #44 {"tecla": "Enter", "espera": {"js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='8']\").length === 16"}}
--#45 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='8'][data-n='CASSIO']"}}, "max": 20}
-+#45 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='8'][data-n='CASSIO']"}}, "max": 20}
- #46 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['8'] === 'CASSIO'", "foco": {"seletor": "button[data-seq='u'][data-l='8'][data-n='CASSIO']"}}}
+-#45 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='8'][data-n='CAMILO']"}}, "max": 20}
++#45 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='8'][data-n='CAMILO']"}}, "max": 20}
+ #46 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['8'] === 'CAMILO'", "foco": {"seletor": "button[data-seq='u'][data-l='8'][data-n='CAMILO']"}}}
 @@ -54,3 +54,3 @@
  #49 {"tecla": "Enter", "espera": {"js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='12']\").length === 16"}}
--#50 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='12'][data-n='GIULIANO']"}}, "max": 20}
-+#50 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='12'][data-n='GIULIANO']"}}, "max": 20}
- #51 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['12'] === 'GIULIANO'", "foco": {"seletor": "button[data-seq='u'][data-l='12'][data-n='GIULIANO']"}}}
+-#50 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='12'][data-n='GILBERTO']"}}, "max": 20}
++#50 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='12'][data-n='GILBERTO']"}}, "max": 20}
+ #51 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['12'] === 'GILBERTO'", "foco": {"seletor": "button[data-seq='u'][data-l='12'][data-n='GILBERTO']"}}}
 @@ -59,3 +59,3 @@
  #54 {"tecla": "Enter", "espera": {"js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='15']\").length === 16"}}
--#55 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='15'][data-n='PEDRO']"}}, "max": 20}
-+#55 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='15'][data-n='PEDRO']"}}, "max": 20}
- #56 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['15'] === 'PEDRO'", "foco": {"seletor": "button[data-seq='u'][data-l='15'][data-n='PEDRO']"}}}
+-#55 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='15'][data-n='PAULO']"}}, "max": 20}
++#55 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='15'][data-n='PAULO']"}}, "max": 20}
+ #56 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['15'] === 'PAULO'", "foco": {"seletor": "button[data-seq='u'][data-l='15'][data-n='PAULO']"}}}
 @@ -64,3 +64,3 @@
  #59 {"tecla": "Enter", "espera": {"js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='20']\").length === 16"}}
--#60 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='20'][data-n='RENATO']"}}, "max": 20}
-+#60 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='20'][data-n='RENATO']"}}, "max": 20}
- #61 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['20'] === 'RENATO'", "foco": {"seletor": "button[data-seq='u'][data-l='20'][data-n='RENATO']"}}}
+-#60 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='20'][data-n='RAMIRO']"}}, "max": 20}
++#60 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='20'][data-n='RAMIRO']"}}, "max": 20}
+ #61 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['20'] === 'RAMIRO'", "foco": {"seletor": "button[data-seq='u'][data-l='20'][data-n='RAMIRO']"}}}
 @@ -69,3 +69,3 @@
  #64 {"tecla": "Enter", "espera": {"js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='21']\").length === 16"}}
--#65 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='21'][data-n='GABRIEL']"}}, "max": 20}
-+#65 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='21'][data-n='GABRIEL']"}}, "max": 20}
- #66 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['21'] === 'GABRIEL'", "foco": {"seletor": "button[data-seq='u'][data-l='21'][data-n='GABRIEL']"}}}
+-#65 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='21'][data-n='GERALDO']"}}, "max": 20}
++#65 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='21'][data-n='GERALDO']"}}, "max": 20}
+ #66 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['21'] === 'GERALDO'", "foco": {"seletor": "button[data-seq='u'][data-l='21'][data-n='GERALDO']"}}}
 @@ -74,3 +74,3 @@
  #69 {"tecla": "Enter", "espera": {"js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='29']\").length === 16"}}
--#70 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='29'][data-n='EMERSON']"}}, "max": 20}
-+#70 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='29'][data-n='EMERSON']"}}, "max": 20}
- #71 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['29'] === 'EMERSON'", "foco": {"seletor": "button[data-seq='u'][data-l='29'][data-n='EMERSON']"}}}
+-#70 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='29'][data-n='EDVALDO']"}}, "max": 20}
++#70 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='29'][data-n='EDVALDO']"}}, "max": 20}
+ #71 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['29'] === 'EDVALDO'", "foco": {"seletor": "button[data-seq='u'][data-l='29'][data-n='EDVALDO']"}}}
 @@ -79,3 +79,3 @@
  #74 {"tecla": "Enter", "espera": {"js": "document.querySelectorAll(\"#v-separacao button[data-seq='u'][data-l='31']\").length === 16"}}
--#75 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='31'][data-n='CLEVERTON']"}}, "max": 20}
-+#75 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='31'][data-n='CLEVERTON']"}}, "max": 20}
- #76 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['31'] === 'CLEVERTON'", "foco": {"seletor": "button[data-seq='u'][data-l='31'][data-n='CLEVERTON']"}}}
+-#75 {"tecla": "Shift+Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='31'][data-n='CRISTOVAO']"}}, "max": 20}
++#75 {"tecla": "Tab", "ate": {"foco": {"seletor": "button[data-seq='u'][data-l='31'][data-n='CRISTOVAO']"}}, "max": 20}
+ #76 {"tecla": "Enter", "espera": {"js": "(S.colab || {})['31'] === 'CRISTOVAO'", "foco": {"seletor": "button[data-seq='u'][data-l='31'][data-n='CRISTOVAO']"}}}
 ```

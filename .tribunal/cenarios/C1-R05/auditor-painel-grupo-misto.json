@@ -1,11 +1,11 @@
 {
  "nome": "painel-grupo-misto",
- "objetivo": "Corrigir a quantidade de 1 pessoa no painel da célula não pode mudar o agrupamento das outras (preparo: célula KELVIN 5, JORGE 5 + PEDRO 3 = 8 itens)",
+ "objetivo": "Corrigir a quantidade de 1 pessoa no painel da célula não pode mudar o agrupamento das outras (preparo: célula KLEBER 5, JONAS 5 + PAULO 3 = 8 itens)",
  "tela": "#expedicao",
  "prep": [
   "amostra",
   {
-   "js": "gravarCel(S.turno,'1','sep','KELVIN 5, JORGE 5 + PEDRO 3'); desenhar()",
+   "js": "gravarCel(S.turno,'1','sep','KLEBER 5, JONAS 5 + PAULO 3'); desenhar()",
    "nome": "preparo"
   }
  ],
@@ -27,7 +27,7 @@
    "tecla": "Tab",
    "ate": {
     "foco": {
-     "seletor": "#pnL [data-pq=\"PEDRO\"]"
+     "seletor": "#pnL [data-pq=\"PAULO\"]"
     }
    },
    "max": 40

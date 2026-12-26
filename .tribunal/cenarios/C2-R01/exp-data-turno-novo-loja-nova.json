@@ -5,7 +5,7 @@
  "tela": "#painel",
  "prep": [
   {
-   "js": "importarRecs([{pre:'5011000',orig:'5',dest:'3',cod:'801224',gtin:'7891000100103',prod:'LEITE COND MOCA 395G',qPed:120}]);dec('801224').tipo='unidade';M.mem['529433']={tipo:'peso'};M.mem['801224']={tipo:'unidade'};S.colab={'3':'KELVIN'};mudou();desenhar()",
+   "js": "importarRecs([{pre:'5011000',orig:'5',dest:'3',cod:'801224',gtin:'7891000100103',prod:'LEITE COND MOCA 395G',qPed:120}]);dec('801224').tipo='unidade';M.mem['529433']={tipo:'peso'};M.mem['801224']={tipo:'unidade'};S.colab={'3':'KLEBER'};mudou();desenhar()",
    "nome": "turno de 18/12 só com a loja 3"
   }
  ],

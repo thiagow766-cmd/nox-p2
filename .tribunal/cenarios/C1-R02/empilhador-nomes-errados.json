@@ -36,7 +36,7 @@
    "max": 15
   },
   {
-   "anotar": "Linha 1 (IOG POLPA): WELLINGTON digitado com um L só — erro de digitação comum"
+   "anotar": "Linha 1 (IOG POLPA): WASHINGTON digitado com um L só — erro de digitação comum"
   },
   {
    "digitar": "welington"
@@ -48,7 +48,7 @@
      "coluna": "Quem desceu",
      "linha": 2
     },
-    "js": "S.desceu['1222732'] === 'WELLINGTON' && document.querySelector('#v-empilhador input[data-desc=\"1222732\"]').value === 'WELLINGTON'"
+    "js": "S.desceu['1222732'] === 'WASHINGTON' && document.querySelector('#v-empilhador input[data-desc=\"1222732\"]').value === 'WASHINGTON'"
    },
    "fotoDepois": "welington"
   },
@@ -73,7 +73,7 @@
      "coluna": "Quem desceu",
      "linha": 3
     },
-    "js": "S.desceu['1120924'] === 'WELLINGTON, CLEVERTON'"
+    "js": "S.desceu['1120924'] === 'WASHINGTON, CRISTOVAO'"
    }
   },
   {
@@ -115,7 +115,7 @@
      "coluna": "Quem desceu",
      "linha": 5
     },
-    "js": "S.desceu['974335'] === 'CLEVERTON'"
+    "js": "S.desceu['974335'] === 'CRISTOVAO'"
    }
   },
   {
@@ -132,7 +132,7 @@
    "anotar": "Linha 6 (BATATA MCCAIN): vírgula sobrando no fim"
   },
   {
-   "digitar": "kel,"
+   "digitar": "kle,"
   },
   {
    "tecla": "Enter",
@@ -141,14 +141,14 @@
      "coluna": "Quem desceu",
      "linha": 7
     },
-    "js": "S.desceu['684563'] === 'KELVIN'"
+    "js": "S.desceu['684563'] === 'KLEBER'"
    }
   },
   {
    "anotar": "Linha 7 (HAMB MISTO): espaços e maiúsculas misturadas"
   },
   {
-   "digitar": "  jOrGe  "
+   "digitar": "  jOnAs  "
   },
   {
    "tecla": "Enter",
@@ -157,7 +157,7 @@
      "coluna": "Quem desceu",
      "linha": 8
     },
-    "js": "S.desceu['691093'] === 'JORGE'"
+    "js": "S.desceu['691093'] === 'JONAS'"
    }
   },
   {
@@ -173,7 +173,7 @@
      "coluna": "Quem desceu",
      "linha": 9
     },
-    "js": "S.desceu['915231'] === 'ADRIANO, WELLINGTON'"
+    "js": "S.desceu['915231'] === 'ANSELMO, WASHINGTON'"
    }
   },
   {
@@ -185,18 +185,18 @@
   {
    "tecla": "Enter",
    "espera": {
-    "js": "S.desceu['678736'] === 'WELLINGTON, CLEVERTON'"
+    "js": "S.desceu['678736'] === 'WASHINGTON, CRISTOVAO'"
    }
   },
   {
    "conferir": {
-    "js": "[...document.querySelectorAll('#v-empilhador input[data-desc]')].slice(0, 9).map(i => i.value).join('|') === 'WELLINGTON|WELLINGTON, CLEVERTON|JOAO|CLEVERTON||KELVIN|JORGE|ADRIANO, WELLINGTON|WELLINGTON, CLEVERTON'",
+    "js": "[...document.querySelectorAll('#v-empilhador input[data-desc]')].slice(0, 9).map(i => i.value).join('|') === 'WASHINGTON|WASHINGTON, CRISTOVAO|JOAO|CRISTOVAO||KLEBER|JONAS|ANSELMO, WASHINGTON|WASHINGTON, CRISTOVAO'",
     "semErros": true
    },
    "foto": "nomes-gravados"
   },
   {
-   "anotar": "Dois nomes (o próprio rodapé manda usar vírgula para mais de um) não cabem no campo de 128 px: 'ADRIANO, WELLINGTON' e 'WELLINGTON, CLEVERTON' aparecem cortados. Decisão v0.9.8: nada cortado na tela."
+   "anotar": "Dois nomes (o próprio rodapé manda usar vírgula para mais de um) não cabem no campo de 128 px: 'ANSELMO, WASHINGTON' e 'WASHINGTON, CRISTOVAO' aparecem cortados. Decisão v0.9.8: nada cortado na tela."
   },
   {
    "mostrar": "['915231', '678736', '974335'].map(c => { const i = document.querySelector('#v-empilhador input[data-desc=\"' + c + '\"]'); return c + ': ' + i.value + ' (texto ' + i.scrollWidth + ' px, campo ' + i.clientWidth + ' px)'; }).join(' · ')"
@@ -207,7 +207,7 @@
    }
   },
   {
-   "anotar": "Até um nome só da equipe é cortado: MATHEUS LIMA na 1ª linha do Peso (CONTRA FILE). Desde a v0.29.9 (F-060, C1-R02) o Enter na última linha do Unitário (passo 33) já leva o cursor para lá"
+   "anotar": "Até um nome só da equipe é cortado: MARCELO LIMA na 1ª linha do Peso (CONTRA FILE). Desde a v0.29.9 (F-060, C1-R02) o Enter na última linha do Unitário (passo 33) já leva o cursor para lá"
   },
   {
    "conferir": {
@@ -215,12 +215,12 @@
    }
   },
   {
-   "digitar": "math"
+   "digitar": "marc"
   },
   {
    "tecla": "Enter",
    "espera": {
-    "js": "S.desceu['640058'] === 'MATHEUS LIMA' && document.activeElement.dataset.desc === '529433'"
+    "js": "S.desceu['640058'] === 'MARCELO LIMA' && document.activeElement.dataset.desc === '529433'"
    }
   },
   {
@@ -230,7 +230,7 @@
    "conferir": {
     "js": "(() => { const i = document.querySelector('#v-empilhador input[data-desc=\"640058\"]'); return i.scrollWidth <= i.clientWidth + 1; })()"
    },
-   "foto": "matheus-lima"
+   "foto": "marcelo-lima"
   },
   {
    "esperar": 700

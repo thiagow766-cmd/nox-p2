@@ -41,7 +41,7 @@
   {
    "tecla": "Tab",
    "ate": {
-    "js": "document.activeElement.dataset.pn==='ENZO'"
+    "js": "document.activeElement.dataset.pn==='ENOS'"
    },
    "max": 30
   },
@@ -53,7 +53,7 @@
   },
   {
    "conferir": {
-    "js": "((M.exp.dias[S.turno].L['1']||{}).cUni||'')==='ENZO'",
+    "js": "((M.exp.dias[S.turno].L['1']||{}).cUni||'')==='ENOS'",
     "semErros": true
    }
   },

@@ -1,6 +1,6 @@
 {
  "nome": "Contagem: Quem contou (todas) escolhido digitando o nome",
- "objetivo": "Digitando 'kelvin' na lista, as lojas sem nome ficam com KELVIN. Ajuste (25/12): o nome vale no Enter (F-203/F-204).",
+ "objetivo": "Digitando 'kleber' na lista, as lojas sem nome ficam com KLEBER. Ajuste (25/12): o nome vale no Enter (F-203/F-204).",
  "tela": "#contagem",
  "prep": "amostra",
  "relogio": "2026-12-23T23:40:00",
@@ -37,7 +37,7 @@
    "max": 20
   },
   {
-   "digitar": "kelvin"
+   "digitar": "kleber"
   },
   {
    "tecla": "Enter"
@@ -50,7 +50,7 @@
   },
   {
    "conferir": {
-    "js": "M.contagem['2026-12-23'].lojas['1'].quem==='KELVIN'&&M.contagem['2026-12-23'].lojas['2'].quem==='KELVIN'"
+    "js": "M.contagem['2026-12-23'].lojas['1'].quem==='KLEBER'&&M.contagem['2026-12-23'].lojas['2'].quem==='KLEBER'"
    }
   }
  ]

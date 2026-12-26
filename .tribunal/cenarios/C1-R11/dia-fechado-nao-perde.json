@@ -1,7 +1,7 @@
 {"nome":"C1-R11 F-281 dia fechado só ganha, não perde","objetivo":"pedido novo na mesma data não apaga pesos, separadores nem pontos do dia fechado (preparo por código)","tela":"#empilhador","prep":["amostra"],
 "passos":[{"esperar":800},
-{"js":"const i=itens().find(x=>x.tipo==='peso'); dec(i.cod).caixas=100; const g=linhasPeso()[0]; g.linhas.slice(0,3).forEach(x=>{S.peso[x.k]={H:'600',I:'10',M:'30'}}); S.sep={}; S.ajuda=[{n:'KELVIN',p:6,org:1}]; mudou();"},{"esperar":1200},
+{"js":"const i=itens().find(x=>x.tipo==='peso'); dec(i.cod).caixas=100; const g=linhasPeso()[0]; g.linhas.slice(0,3).forEach(x=>{S.peso[x.k]={H:'600',I:'10',M:'30'}}); S.sep={}; S.ajuda=[{n:'KLEBER',p:6,org:1}]; mudou();"},{"esperar":1200},
 {"js":"window.__d=S.turno; const f=()=>{const d=expDia(__d); return JSON.stringify({kg:Object.values(d.L).map(r=>r.kg||''), pts:d.pts, tara:d.tara||null})}; window.__f=f; window.__a=f(); window.__r=S.recs.slice(0,2).map(r=>Object.assign({},r,{pre:r.pre+'9'})); novoDia(); importarRecs(__r);"},{"esperar":1500},
 {"mostrar":"JSON.stringify([diaFechado(__d), __a.length, __f().length])"},
-{"mostrar":"__f()","conferir":{"js":"(()=>{const a=JSON.parse(__a), b=JSON.parse(__f()); return a.kg.filter(String).length>0 && a.kg.every((v,k)=>v===''||b.kg[k]===v) && b.pts.aju.KELVIN.p===6 && Object.keys(a.pts.pal).every(l=>b.pts.pal[l]===a.pts.pal[l]);})()"}}
+{"mostrar":"__f()","conferir":{"js":"(()=>{const a=JSON.parse(__a), b=JSON.parse(__f()); return a.kg.filter(String).length>0 && a.kg.every((v,k)=>v===''||b.kg[k]===v) && b.pts.aju.KLEBER.p===6 && Object.keys(a.pts.pal).every(l=>b.pts.pal[l]===a.pts.pal[l]);})()"}}
 ]}

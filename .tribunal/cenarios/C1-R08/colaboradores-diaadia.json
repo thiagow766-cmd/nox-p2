@@ -3,8 +3,8 @@
  "objetivo": "A soma dos pontos do dia a dia tem que bater com o total do período (11 turnos conferindo, sem meta antes de 15/12: 22 pallets + 2 de sequência = 24)",
  "tela": "#painel",
  "prep": {
-  "js": "(async()=>{Object.assign(expM().dias,{\"2026-12-01\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 10\", \"cTot\": \"CASSIO\"}}}, \"2026-12-02\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 10\", \"cTot\": \"CASSIO\"}}}, \"2026-12-03\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 10\", \"cTot\": \"CASSIO\"}}}, \"2026-12-04\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 10\", \"cTot\": \"CASSIO\"}}}, \"2026-12-05\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 10\", \"cTot\": \"CASSIO\"}}}, \"2026-12-07\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 10\", \"cTot\": \"CASSIO\"}}}, \"2026-12-08\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 10\", \"cTot\": \"CASSIO\"}}}, \"2026-12-09\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 10\", \"cTot\": \"CASSIO\"}}}, \"2026-12-10\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 10\", \"cTot\": \"CASSIO\"}}}, \"2026-12-11\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 10\", \"cTot\": \"CASSIO\"}}}, \"2026-12-12\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 10\", \"cTot\": \"CASSIO\"}}}});M.contagem={\"2026-12-01\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-02\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-03\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-04\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-05\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-07\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-08\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-09\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-10\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-11\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-12\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}};await salvar();desenhar();})()",
-  "nome": "11 turnos seguidos CASSIO conferindo 2 pallets (dados de partida)"
+  "js": "(async()=>{Object.assign(expM().dias,{\"2026-12-01\": {\"L\": {\"1\": {\"sep\": \"ROGERIO 10\", \"cTot\": \"CAMILO\"}}}, \"2026-12-02\": {\"L\": {\"1\": {\"sep\": \"ROGERIO 10\", \"cTot\": \"CAMILO\"}}}, \"2026-12-03\": {\"L\": {\"1\": {\"sep\": \"ROGERIO 10\", \"cTot\": \"CAMILO\"}}}, \"2026-12-04\": {\"L\": {\"1\": {\"sep\": \"ROGERIO 10\", \"cTot\": \"CAMILO\"}}}, \"2026-12-05\": {\"L\": {\"1\": {\"sep\": \"ROGERIO 10\", \"cTot\": \"CAMILO\"}}}, \"2026-12-07\": {\"L\": {\"1\": {\"sep\": \"ROGERIO 10\", \"cTot\": \"CAMILO\"}}}, \"2026-12-08\": {\"L\": {\"1\": {\"sep\": \"ROGERIO 10\", \"cTot\": \"CAMILO\"}}}, \"2026-12-09\": {\"L\": {\"1\": {\"sep\": \"ROGERIO 10\", \"cTot\": \"CAMILO\"}}}, \"2026-12-10\": {\"L\": {\"1\": {\"sep\": \"ROGERIO 10\", \"cTot\": \"CAMILO\"}}}, \"2026-12-11\": {\"L\": {\"1\": {\"sep\": \"ROGERIO 10\", \"cTot\": \"CAMILO\"}}}, \"2026-12-12\": {\"L\": {\"1\": {\"sep\": \"ROGERIO 10\", \"cTot\": \"CAMILO\"}}}});M.contagem={\"2026-12-01\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-02\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-03\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-04\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-05\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-07\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-08\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-09\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-10\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-11\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}, \"2026-12-12\": {\"lojas\": {\"1\": {\"pal\": \"2\"}}}};await salvar();desenhar();})()",
+  "nome": "11 turnos seguidos CAMILO conferindo 2 pallets (dados de partida)"
  },
  "relogio": "2026-12-23T23:40:00",
  "passos": [
@@ -28,7 +28,7 @@
   {
    "tecla": "Tab",
    "ate": {
-    "js": "document.activeElement.matches('[data-colp=\"CASSIO\"]')"
+    "js": "document.activeElement.matches('[data-colp=\"CAMILO\"]')"
    },
    "max": 80
   },
@@ -37,7 +37,7 @@
   },
   {
    "mostrar": "[...document.querySelectorAll('#v-colaboradores .card')][1].innerText",
-   "fotoDepois": "cassio"
+   "fotoDepois": "camilo"
   },
   {
    "conferir": {

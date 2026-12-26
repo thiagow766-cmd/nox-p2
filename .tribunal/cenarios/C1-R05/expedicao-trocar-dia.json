@@ -5,7 +5,7 @@
  "prep": [
   "amostra",
   {
-   "js": "const E=expM(); E.dias['2026-12-17']={L:{'1':{sep:'PEDRO 5',cUni:'ENZO',cTot:'CASSIO'},'2':{sep:'PEDRO 7',cUni:'ENZO'}}}; salvar(); desenhar();",
+   "js": "const E=expM(); E.dias['2026-12-17']={L:{'1':{sep:'PAULO 5',cUni:'ENOS',cTot:'CAMILO'},'2':{sep:'PAULO 7',cUni:'ENOS'}}}; salvar(); desenhar();",
    "nome": "dia anterior com conferentes"
   }
  ],
@@ -115,7 +115,7 @@
   {
    "tecla": "Enter",
    "espera": {
-    "js": "((M.exp.dias[S.turno].L['1']||{}).cUni||'')==='ENZO' && !((M.exp.dias[S.turno].L['1']||{}).cTot||'')"
+    "js": "((M.exp.dias[S.turno].L['1']||{}).cUni||'')==='ENOS' && !((M.exp.dias[S.turno].L['1']||{}).cTot||'')"
    }
   },
   {
@@ -135,7 +135,7 @@
    }
   },
   {
-   "digitar": "RENATO"
+   "digitar": "RAMIRO"
   },
   {
    "tecla": "Tab",
@@ -159,7 +159,7 @@
   },
   {
    "conferir": {
-    "js": "document.querySelector('#qkN').value === 'RENATO'"
+    "js": "document.querySelector('#qkN').value === 'RAMIRO'"
    },
    "nome": "o colaborador volta; o texto ainda no campo se perde (D-007)"
   }

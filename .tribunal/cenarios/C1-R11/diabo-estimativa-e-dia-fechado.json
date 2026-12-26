@@ -3,7 +3,7 @@
 {"js":"window.__e=()=>ordL(Object.fromEntries(itens().flatMap(i=>Object.keys(i.lojas)).map(l=>[l,1]))).map(l=>{estimativaPaletes(l);return estimativaPaletes.ult.total}); window.__a=__e(); itens().filter(i=>i.tipo==='peso').forEach(i=>delete dec(i.cod).caixas); mudou(); window.__b=__e();","nome":"estimativa com e sem 'caixas que desceram'"},
 {"mostrar":"JSON.stringify({com:__a,sem:__b,somaCom:__a.reduce((a,b)=>a+b,0),somaSem:__b.reduce((a,b)=>a+b,0)})"},
 {"mostrar":"(()=>{estimativaPaletes('1');return estimativaPaletes('1').join(' | ')})()"},
-{"js":"S.ajuda=[{n:'KELVIN',p:6,org:1}]; mudou();"},{"esperar":900},
+{"js":"S.ajuda=[{n:'KLEBER',p:6,org:1}]; mudou();"},{"esperar":900},
 {"mostrar":"S.turno+' '+JSON.stringify(expDia(S.turno).pts.aju)"},
 {"js":"window.__d=S.turno; window.__r=S.recs.slice(0,2).map(r=>Object.assign({},r,{pre:r.pre+'9'})); novoDia(); importarRecs(__r); "},{"esperar":900},
 {"mostrar":"__d+' / '+S.turno+' '+JSON.stringify((expDia(__d).pts||{}).aju||null)","conferir":{"js":"!!(expDia(__d).pts||{}).aju"}}

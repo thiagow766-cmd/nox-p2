@@ -18,7 +18,7 @@
    "max": 60
   },
   {
-   "digitar": "KELVIN"
+   "digitar": "KLEBER"
   },
   {
    "tecla": "Tab",
@@ -35,7 +35,7 @@
   {
    "tecla": "Enter",
    "espera": {
-    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'')==='KELVIN 12'"
+    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'')==='KLEBER 12'"
    }
   },
   {
@@ -55,7 +55,7 @@
   },
   {
    "conferir": {
-    "js": "M.exp.dias[S.turno].L['1'].sep === 'KELVIN 12' && document.getElementById('qkN').value === 'KELVIN'",
+    "js": "M.exp.dias[S.turno].L['1'].sep === 'KLEBER 12' && document.getElementById('qkN').value === 'KLEBER'",
     "semErros": true
    }
   },

@@ -38,7 +38,7 @@
    "esperar": 400
   },
   {
-   "digitar": "kelvin"
+   "digitar": "kleber"
   },
   {
    "tecla": "Enter"
@@ -105,7 +105,7 @@
   },
   {
    "conferir": {
-    "js": "S.ajuda.length===1 && S.ajuda[0].n==='KELVIN'"
+    "js": "S.ajuda.length===1 && S.ajuda[0].n==='KLEBER'"
    }
   }
  ]

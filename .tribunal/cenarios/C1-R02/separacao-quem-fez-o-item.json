@@ -1,6 +1,6 @@
 {
  "nome": "Separação: quem fez cada item — tirar um nome do item, marcar outra pessoa pela janela do + e voltar ao padrão, só com teclado",
- "objetivo": "O encarregado abre a Loja 2 pelo Ctrl+K ('loja 2'), marca JORGE e WELLINGTON como equipe, tira o WELLINGTON do 1º item com Enter no nome (o cursor fica no nome), abre a janela do + no 2º item, marca RENATO com Enter (o cursor tem que continuar no RENATO, dentro da janela), fecha com Esc (o cursor volta ao +), confere S.sepq e o texto automático do Separador na Expedição, depois usa 'Voltar ao padrão da loja' e tira o último nome de um item (aviso 'Ninguém marcado'). (Ajustado pelo Claude na C1-R02: o botão escolher/fechar agora fica antes dos nomes, F-075.)",
+ "objetivo": "O encarregado abre a Loja 2 pelo Ctrl+K ('loja 2'), marca JONAS e WASHINGTON como equipe, tira o WASHINGTON do 1º item com Enter no nome (o cursor fica no nome), abre a janela do + no 2º item, marca RAMIRO com Enter (o cursor tem que continuar no RAMIRO, dentro da janela), fecha com Esc (o cursor volta ao +), confere S.sepq e o texto automático do Separador na Expedição, depois usa 'Voltar ao padrão da loja' e tira o último nome de um item (aviso 'Ninguém marcado'). (Ajustado pelo Claude na C1-R02: o botão escolher/fechar agora fica antes dos nomes, F-075.)",
  "tela": "#painel",
  "prep": "amostra",
  "bibliotecas": false,
@@ -53,7 +53,7 @@
    "tecla": "Tab",
    "ate": {
     "foco": {
-     "seletor": "button[data-seq='u'][data-l='2'][data-n='JORGE']"
+     "seletor": "button[data-seq='u'][data-l='2'][data-n='JONAS']"
     }
    },
    "max": 20
@@ -61,14 +61,14 @@
   {
    "tecla": "Enter",
    "espera": {
-    "js": "(S.colab || {})['2'] === 'JORGE'"
+    "js": "(S.colab || {})['2'] === 'JONAS'"
    }
   },
   {
    "tecla": "Shift+Tab",
    "ate": {
     "foco": {
-     "seletor": "button[data-seq='u'][data-l='2'][data-n='WELLINGTON']"
+     "seletor": "button[data-seq='u'][data-l='2'][data-n='WASHINGTON']"
     }
    },
    "max": 10
@@ -76,17 +76,17 @@
   {
    "tecla": "Enter",
    "espera": {
-    "js": "(S.colab || {})['2'] === 'JORGE, WELLINGTON'"
+    "js": "(S.colab || {})['2'] === 'JONAS, WASHINGTON'"
    }
   },
   {
-   "anotar": "1º item: o WELLINGTON não pegou este item. Tab até o nome dele na linha 1 e Enter."
+   "anotar": "1º item: o WASHINGTON não pegou este item. Tab até o nome dele na linha 1 e Enter."
   },
   {
    "tecla": "Tab",
    "ate": {
     "foco": {
-     "seletor": "#v-separacao tbody tr:nth-child(1) button[data-sqi='u'][data-n='WELLINGTON']"
+     "seletor": "#v-separacao tbody tr:nth-child(1) button[data-sqi='u'][data-n='WASHINGTON']"
     }
    },
    "max": 40
@@ -94,19 +94,19 @@
   {
    "tecla": "Enter",
    "espera": {
-    "js": "(() => { const c = dadosSeparacao().find(g => g.loja === '2').U[0].cod; return ((S.sepq || {})['2'] || {})['u:' + c] === 'JORGE'; })()",
+    "js": "(() => { const c = dadosSeparacao().find(g => g.loja === '2').U[0].cod; return ((S.sepq || {})['2'] || {})['u:' + c] === 'JONAS'; })()",
     "foco": {
-     "seletor": "#v-separacao tbody tr:nth-child(1) button[data-sqi='u'][data-n='WELLINGTON']"
+     "seletor": "#v-separacao tbody tr:nth-child(1) button[data-sqi='u'][data-n='WASHINGTON']"
     }
    }
   },
   {
    "conferir": {
-    "js": "!document.querySelector(\"#v-separacao tbody tr:nth-child(1) button[data-sqi='u'][data-n='WELLINGTON']\").classList.contains('on') && document.querySelector(\"#v-separacao tbody tr:nth-child(1) button[data-sqi='u'][data-n='JORGE']\").classList.contains('on')"
+    "js": "!document.querySelector(\"#v-separacao tbody tr:nth-child(1) button[data-sqi='u'][data-n='WASHINGTON']\").classList.contains('on') && document.querySelector(\"#v-separacao tbody tr:nth-child(1) button[data-sqi='u'][data-n='JONAS']\").classList.contains('on')"
    }
   },
   {
-   "anotar": "2º item: quem fez foi o RENATO, junto com a equipe. Tab até o + da linha 2 e Enter abre a janela."
+   "anotar": "2º item: quem fez foi o RAMIRO, junto com a equipe. Tab até o + da linha 2 e Enter abre a janela."
   },
   {
    "tecla": "Tab",
@@ -138,7 +138,7 @@
    "tecla": "Tab",
    "ate": {
     "foco": {
-     "seletor": "#mbox button[data-qe='RENATO']"
+     "seletor": "#mbox button[data-qe='RAMIRO']"
     }
    },
    "max": 25
@@ -146,20 +146,20 @@
   {
    "tecla": "Enter",
    "espera": {
-    "js": "(() => { const c = dadosSeparacao().find(g => g.loja === '2').U[1].cod; return ((S.sepq || {})['2'] || {})['u:' + c] === 'JORGE, WELLINGTON, RENATO'; })()",
+    "js": "(() => { const c = dadosSeparacao().find(g => g.loja === '2').U[1].cod; return ((S.sepq || {})['2'] || {})['u:' + c] === 'JONAS, WASHINGTON, RAMIRO'; })()",
     "janela": {
      "contem": "Quem fez este item"
     }
    },
-   "fotoDepois": "renato-marcado"
+   "fotoDepois": "ramiro-marcado"
   },
   {
-   "anotar": "Depois de marcar o RENATO o cursor tem que continuar no botão dele (para marcar mais alguém ou seguir com Tab)"
+   "anotar": "Depois de marcar o RAMIRO o cursor tem que continuar no botão dele (para marcar mais alguém ou seguir com Tab)"
   },
   {
    "conferir": {
     "foco": {
-     "seletor": "#mbox button[data-qe='RENATO']"
+     "seletor": "#mbox button[data-qe='RAMIRO']"
     }
    }
   },
@@ -188,7 +188,7 @@
   },
   {
    "conferir": {
-    "js": "document.querySelector(\"#v-separacao tbody tr:nth-child(2) button[data-sqi='u'][data-n='RENATO']\").classList.contains('on')"
+    "js": "document.querySelector(\"#v-separacao tbody tr:nth-child(2) button[data-sqi='u'][data-n='RAMIRO']\").classList.contains('on')"
    }
   },
   {
@@ -199,7 +199,7 @@
   },
   {
    "conferir": {
-    "js": "(expDia(S.turno).L['2'] || {}).sep === 'JORGE 1 + JORGE 1, WELLINGTON 1, RENATO 1 + JORGE 7, WELLINGTON 7'"
+    "js": "(expDia(S.turno).L['2'] || {}).sep === 'JONAS 1 + JONAS 1, WASHINGTON 1, RAMIRO 1 + JONAS 7, WASHINGTON 7'"
    }
   },
   {
@@ -238,13 +238,13 @@
    }
   },
   {
-   "anotar": "Tirar o último nome (JORGE) do 1º item: o item fica sem ninguém e o app avisa"
+   "anotar": "Tirar o último nome (JONAS) do 1º item: o item fica sem ninguém e o app avisa"
   },
   {
    "tecla": "Shift+Tab",
    "ate": {
     "foco": {
-     "seletor": "#v-separacao tbody tr:nth-child(1) button[data-sqi='u'][data-n='JORGE']"
+     "seletor": "#v-separacao tbody tr:nth-child(1) button[data-sqi='u'][data-n='JONAS']"
     }
    },
    "max": 10

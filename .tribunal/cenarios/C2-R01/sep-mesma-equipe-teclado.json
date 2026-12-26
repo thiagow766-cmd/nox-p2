@@ -5,7 +5,7 @@
  "prep": "amostra",
  "passos": [
   {
-   "js": "S.confU={'1':'ADRIANO'};S.confT={'1':'WELLINGTON'};mudou();desenhar()",
+   "js": "S.confU={'1':'ANSELMO'};S.confT={'1':'WASHINGTON'};mudou();desenhar()",
    "nome": "preparo: a loja 1 já tem conferência"
   },
   {

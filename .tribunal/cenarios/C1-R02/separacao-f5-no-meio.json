@@ -1,6 +1,6 @@
 {
  "nome": "Separação: F5 no meio do preenchimento da Loja 1 — o que já foi anotado continua lá (equipe, Não separou, NF, quantidade, observação)",
- "objetivo": "O encarregado abre a Loja 1 pelo Ctrl+K e, só com teclado, marca KELVIN, 'Não separou' na LASANHA, NF 4587123 com 50 na 1ª quantidade e uma observação; espera um instante e aperta F5: tudo tem que continuar em S e na tela, na mesma tela. Depois digita 210 na 2ª quantidade sem sair do campo e aperta F5 (F-013), e marca JORGE e aperta F5 logo em seguida (F-014): o número e o nome também têm que ficar. (Ajustado pelo Claude na C1-R02: o botão escolher/fechar agora fica antes dos nomes, F-075.)",
+ "objetivo": "O encarregado abre a Loja 1 pelo Ctrl+K e, só com teclado, marca KLEBER, 'Não separou' na LASANHA, NF 4587123 com 50 na 1ª quantidade e uma observação; espera um instante e aperta F5: tudo tem que continuar em S e na tela, na mesma tela. Depois digita 210 na 2ª quantidade sem sair do campo e aperta F5 (F-013), e marca JONAS e aperta F5 logo em seguida (F-014): o número e o nome também têm que ficar. (Ajustado pelo Claude na C1-R02: o botão escolher/fechar agora fica antes dos nomes, F-075.)",
  "tela": "#painel",
  "prep": "amostra",
  "bibliotecas": false,
@@ -34,14 +34,14 @@
   {
    "tecla": "Enter",
    "espera": {
-    "existe": "button[data-seq='u'][data-l='1'][data-n='KELVIN']"
+    "existe": "button[data-seq='u'][data-l='1'][data-n='KLEBER']"
    }
   },
   {
    "tecla": "Tab",
    "ate": {
     "foco": {
-     "seletor": "button[data-seq='u'][data-l='1'][data-n='KELVIN']"
+     "seletor": "button[data-seq='u'][data-l='1'][data-n='KLEBER']"
     }
    },
    "max": 20
@@ -49,7 +49,7 @@
   {
    "tecla": "Enter",
    "espera": {
-    "js": "S.colab['1'] === 'KELVIN'"
+    "js": "S.colab['1'] === 'KLEBER'"
    }
   },
   {
@@ -156,7 +156,7 @@
   },
   {
    "conferir": {
-    "js": "S.colab['1'] === 'KELVIN' && S.dec['801224'].ns.indexOf('1') >= 0 && S.nf['1'].nf === '4587123' && S.nf['1'].qs['684563'] === 50 && S.obs['1'].txt === 'Levar 2 caixas de gelo junto'"
+    "js": "S.colab['1'] === 'KLEBER' && S.dec['801224'].ns.indexOf('1') >= 0 && S.nf['1'].nf === '4587123' && S.nf['1'].qs['684563'] === 50 && S.obs['1'].txt === 'Levar 2 caixas de gelo junto'"
    },
    "fotoDepois": "depois-do-f5"
   },
@@ -168,7 +168,7 @@
     },
     "texto": {
      "seletor": "#v-separacao .sepeq",
-     "contem": "KELVIN"
+     "contem": "KLEBER"
     }
    }
   },
@@ -218,7 +218,7 @@
    "nome": "D-007: ainda no campo no F5, não grava"
   },
   {
-   "anotar": "F-014: Enter no JORGE (equipe da Loja 1) e F5 logo em seguida"
+   "anotar": "F-014: Enter no JONAS (equipe da Loja 1) e F5 logo em seguida"
   },
   {
    "tecla": "Tab",
@@ -232,14 +232,14 @@
   {
    "tecla": "Enter",
    "espera": {
-    "existe": "button[data-seq='u'][data-l='1'][data-n='JORGE']"
+    "existe": "button[data-seq='u'][data-l='1'][data-n='JONAS']"
    }
   },
   {
    "tecla": "Tab",
    "ate": {
     "foco": {
-     "seletor": "button[data-seq='u'][data-l='1'][data-n='JORGE']"
+     "seletor": "button[data-seq='u'][data-l='1'][data-n='JONAS']"
     }
    },
    "max": 20
@@ -248,7 +248,7 @@
    "tecla": "Enter",
    "pausa": 0,
    "espera": {
-    "js": "S.colab['1'] === 'KELVIN, JORGE'"
+    "js": "S.colab['1'] === 'KLEBER, JONAS'"
    }
   },
   {
@@ -262,7 +262,7 @@
   },
   {
    "conferir": {
-    "js": "S.colab['1'] === 'KELVIN, JORGE'",
+    "js": "S.colab['1'] === 'KLEBER, JONAS'",
     "semErros": true
    }
   }

@@ -372,7 +372,7 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
 - App que roda no navegador e funciona offline (PWA), instalado pelo Chrome ("Instalar app"), sem instalar programa e sem servidor próprio.
 - Hospedagem estática grátis no GitHub Pages.
 - GitHub: usuário **thiagow766-cmd**. Repositório `nox-p2` (público). Endereço: https://thiagow766-cmd.github.io/nox-p2
-- Usuário: só o dono, no PC do trabalho (monitor grande). Conta Google: thiagow766@gmail.com.
+- Usuário: só o dono, no PC do trabalho (monitor grande).
 - Daqui para frente o trabalho no código pode seguir no Claude Code, direto no repositório.
 
 ## Dados

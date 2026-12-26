@@ -132,7 +132,7 @@
   },
   {
    "conferir": {
-    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'')==='THIAGO 12' && ((M.exp.dias[S.turno].L['3']||{}).sep||'')===''",
+    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'')==='TOBIAS 12' && ((M.exp.dias[S.turno].L['3']||{}).sep||'')===''",
     "semErros": true
    }
   },

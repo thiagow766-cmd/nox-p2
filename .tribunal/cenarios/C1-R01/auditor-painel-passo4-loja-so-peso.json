@@ -1,12 +1,12 @@
 {
- "nome": "Auditor: Painel do dia e checklist do Novo dia — quem separou cada loja: loja só com peso nunca conta e o peso com o THIAGO marcado (padrão) aparece como pendente",
- "objetivo": "Turno com uma loja que só pediu carne (loja 40: só PATINHO, 60 kg) além das 12 do exemplo. A equipe de unidades foi anotada em todas as lojas que têm unidades (KELVIN) e o peso ficou com o conferente automático THIAGO, que a Separação mostra marcado. Confere: (1) na Separação, a loja 40 só oferece 'Separaram o peso' (com THIAGO marcado) e a Expedição do dia recebe THIAGO em PESOS; (2) no Painel do dia, o passo '4. Separação das lojas' tem que ficar feito (13 de 13); (3) na checklist do Novo dia (Triagem → Novo dia, só teclado, cancelada com Esc) o item 'quem separou' tem que estar certo. Preparo por código: importa a linha da loja 40 e anota KELVIN em 'Separaram (unidades e atacado)' das lojas com unidades (o assunto não é marcar nomes).",
+ "nome": "Auditor: Painel do dia e checklist do Novo dia — quem separou cada loja: loja só com peso nunca conta e o peso com o TOBIAS marcado (padrão) aparece como pendente",
+ "objetivo": "Turno com uma loja que só pediu carne (loja 40: só PATINHO, 60 kg) além das 12 do exemplo. A equipe de unidades foi anotada em todas as lojas que têm unidades (KLEBER) e o peso ficou com o conferente automático TOBIAS, que a Separação mostra marcado. Confere: (1) na Separação, a loja 40 só oferece 'Separaram o peso' (com TOBIAS marcado) e a Expedição do dia recebe TOBIAS em PESOS; (2) no Painel do dia, o passo '4. Separação das lojas' tem que ficar feito (13 de 13); (3) na checklist do Novo dia (Triagem → Novo dia, só teclado, cancelada com Esc) o item 'quem separou' tem que estar certo. Preparo por código: importa a linha da loja 40 e anota KLEBER em 'Separaram (unidades e atacado)' das lojas com unidades (o assunto não é marcar nomes).",
  "tela": "#painel",
  "prep": [
   "amostra",
   {
-   "js": "(() => { importarRecs([{ pre: '1339999', orig: '5', dest: '40', cod: '7702', gtin: '', prod: 'PATINHO BOVINO KG 7702', qPed: 60 }]); S.colab = S.colab || {}; dadosSeparacao().forEach(g => { if (g.U.length || g.A.length) S.colab[g.loja] = 'KELVIN'; }); mudou(); desenhar(); })()",
-   "nome": "loja 40 só com Patinho; KELVIN anotado nas lojas com unidades"
+   "js": "(() => { importarRecs([{ pre: '1339999', orig: '5', dest: '40', cod: '7702', gtin: '', prod: 'PATINHO BOVINO KG 7702', qPed: 60 }]); S.colab = S.colab || {}; dadosSeparacao().forEach(g => { if (g.U.length || g.A.length) S.colab[g.loja] = 'KLEBER'; }); mudou(); desenhar(); })()",
+   "nome": "loja 40 só com Patinho; KLEBER anotado nas lojas com unidades"
   }
  ],
  "bibliotecas": false,
@@ -22,7 +22,7 @@
   },
   {
    "conferir": {
-    "js": "(() => { const h = [...document.querySelectorAll('#v-separacao h2')].find(x => /^Loja 40\\b/.test(x.textContent.trim())); let t = '', n = h && h.nextElementSibling; while (n && n.tagName !== 'H2') { t += n.textContent + ' '; n = n.nextElementSibling; } return /Separaram o peso/.test(t) && /THIAGO/.test(t) && !/Separaram \\(unidades/.test(t); })()"
+    "js": "(() => { const h = [...document.querySelectorAll('#v-separacao h2')].find(x => /^Loja 40\\b/.test(x.textContent.trim())); let t = '', n = h && h.nextElementSibling; while (n && n.tagName !== 'H2') { t += n.textContent + ' '; n = n.nextElementSibling; } return /Separaram o peso/.test(t) && /TOBIAS/.test(t) && !/Separaram \\(unidades/.test(t); })()"
    },
    "foto": "separacao-loja-40"
   },
@@ -31,7 +31,7 @@
   },
   {
    "conferir": {
-    "js": "/THIAGO/.test(((expDia(S.turno).L || {})['40'] || {}).pesos || '') && /THIAGO/.test(((expDia(S.turno).L || {})['1'] || {}).pesos || '')"
+    "js": "/TOBIAS/.test(((expDia(S.turno).L || {})['40'] || {}).pesos || '') && /TOBIAS/.test(((expDia(S.turno).L || {})['1'] || {}).pesos || '')"
    }
   },
   {
@@ -44,7 +44,7 @@
    "mostrar": "'Painel passo 4: ' + document.querySelector('#v-painel .steps a:nth-child(4)').innerText.replace(/\\s+/g, ' ') + ' · S.colab: ' + Object.keys(S.colab).length + ' lojas · lojas do dia: ' + new Set(S.recs.map(r => r.dest)).size"
   },
   {
-   "anotar": "Esperado: todas as 13 lojas têm quem separou (12 com KELVIN nas unidades e o peso com THIAGO; a loja 40 só tem peso)."
+   "anotar": "Esperado: todas as 13 lojas têm quem separou (12 com KLEBER nas unidades e o peso com TOBIAS; a loja 40 só tem peso)."
   },
   {
    "conferir": {
@@ -97,7 +97,7 @@
    "fotoDepois": "checklist"
   },
   {
-   "anotar": "Esperado: o item 'quem separou' não acusa o peso das lojas, porque o THIAGO está marcado (padrão) na Separação e vai para PESOS na Expedição."
+   "anotar": "Esperado: o item 'quem separou' não acusa o peso das lojas, porque o TOBIAS está marcado (padrão) na Separação e vai para PESOS na Expedição."
   },
   {
    "conferir": {

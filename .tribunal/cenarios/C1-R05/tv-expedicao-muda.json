@@ -3,7 +3,7 @@
  "objetivo": "Com a TV aberta, quando a Expedição muda (dado chega de outro PC, simulado por código) o quadro seguinte mostra o número novo",
  "tela": "#exppainel",
  "prep": {
-  "js": "(async()=>{const E=expM(); Object.assign(E.dias, {\"2026-11-30\": {\"L\": {\"1\": {\"sep\": \"THIAGO 10\"}}}, \"2026-12-21\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 12\", \"pesos\": \"THIAGO 3\", \"kg\": 150.5, \"cUni\": \"KELVIN\", \"cPeso\": \"THIAGO\", \"cTot\": \"JORGE\"}, \"2\": {\"sep\": \"KELVIN 8, ADRIANO 6\", \"atac\": \"PEDRO 2\", \"cUni\": \"RODOLFO\"}}}, \"2026-12-22\": {\"L\": {\"1\": {\"sep\": \"RODOLFO 20\"}, \"3\": {\"fifo\": \"RENATO 5\", \"pesos\": \"THIAGO 4\", \"kg\": 1068.5, \"cPeso\": \"THIAGO\"}}}, \"2026-12-23\": {\"L\": {\"2\": {\"sep\": \"KELVIN 7 + JORGE 3\", \"cUni\": \"RODOLFO, JORGE\", \"cTot\": \"CASSIO\"}, \"10\": {\"pesos\": \"THIAGO 2\", \"kg\": 312.25, \"cPeso\": \"THIAGO\"}}}}); await salvar(); desenhar();})()",
+  "js": "(async()=>{const E=expM(); Object.assign(E.dias, {\"2026-11-30\": {\"L\": {\"1\": {\"sep\": \"TOBIAS 10\"}}}, \"2026-12-21\": {\"L\": {\"1\": {\"sep\": \"ROGERIO 12\", \"pesos\": \"TOBIAS 3\", \"kg\": 150.5, \"cUni\": \"KLEBER\", \"cPeso\": \"TOBIAS\", \"cTot\": \"JONAS\"}, \"2\": {\"sep\": \"KLEBER 8, ANSELMO 6\", \"atac\": \"PAULO 2\", \"cUni\": \"ROGERIO\"}}}, \"2026-12-22\": {\"L\": {\"1\": {\"sep\": \"ROGERIO 20\"}, \"3\": {\"fifo\": \"RAMIRO 5\", \"pesos\": \"TOBIAS 4\", \"kg\": 1068.5, \"cPeso\": \"TOBIAS\"}}}, \"2026-12-23\": {\"L\": {\"2\": {\"sep\": \"KLEBER 7 + JONAS 3\", \"cUni\": \"ROGERIO, JONAS\", \"cTot\": \"CAMILO\"}, \"10\": {\"pesos\": \"TOBIAS 2\", \"kg\": 312.25, \"cPeso\": \"TOBIAS\"}}}}); await salvar(); desenhar();})()",
   "nome": "lança na Expedição os dias 30/11, 21, 22 e 23/12 (dados de partida)"
  },
  "relogio": "2026-12-23T23:40:00",
@@ -24,8 +24,8 @@
    }
   },
   {
-   "js": "(()=>{expM().dias['2026-12-23'].L['1']={sep:'PEDRO 30'};salvar();desenhar();})()",
-   "nome": "simula a Expedição mudando: loja 1, PEDRO 30 no dia 23/12"
+   "js": "(()=>{expM().dias['2026-12-23'].L['1']={sep:'PAULO 30'};salvar();desenhar();})()",
+   "nome": "simula a Expedição mudando: loja 1, PAULO 30 no dia 23/12"
   },
   {
    "tecla": "ArrowRight"

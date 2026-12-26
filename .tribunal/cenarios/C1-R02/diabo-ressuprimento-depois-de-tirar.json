@@ -1,13 +1,13 @@
 {
  "nome": "Diabo: Empilhador, ressuprimento — depois de tirar a linha, o que uma tecla a mais faz no 'Quem desceu' marcado",
- "objetivo": "Contra-cenário do F-058 (v0.29.9): depois de tirar a linha do ressuprimento o cursor vai para o 'Quem desceu' do produto com o nome marcado. Preparo (js): BATATA PRE-FRITA com CLEVERTON e ressuprimento WELLINGTON 5. Só teclado: tirar a linha pelo × (Shift+Tab até Tirar, Enter); (a) Enter a mais: não pode mudar nada; (b) quem quer lançar o ressuprimento certo e digita 'kel' + Tab achando que está numa linha nova troca quem desceu. Esperado do Diabo: o nome de quem começou não muda sem a pessoa ir até ele. Ajuste (24/12, F-109): o cursor vai agora para o + do produto, onde digitar não troca nada.",
+ "objetivo": "Contra-cenário do F-058 (v0.29.9): depois de tirar a linha do ressuprimento o cursor vai para o 'Quem desceu' do produto com o nome marcado. Preparo (js): BATATA PRE-FRITA com CRISTOVAO e ressuprimento WASHINGTON 5. Só teclado: tirar a linha pelo × (Shift+Tab até Tirar, Enter); (a) Enter a mais: não pode mudar nada; (b) quem quer lançar o ressuprimento certo e digita 'kel' + Tab achando que está numa linha nova troca quem desceu. Esperado do Diabo: o nome de quem começou não muda sem a pessoa ir até ele. Ajuste (24/12, F-109): o cursor vai agora para o + do produto, onde digitar não troca nada.",
  "tela": "#empilhador",
  "relogio": "2026-12-18T22:30:00",
  "prep": [
   "amostra",
   {
-   "js": "S.desceu = S.desceu || {}; S.desceu['789043'] = 'CLEVERTON'; S.desceuMais = {'789043': [{n: 'WELLINGTON', p: 5}]}; mudou(); desenhar();",
-   "nome": "CLEVERTON desceu, WELLINGTON ressupriu 5 (preparo)"
+   "js": "S.desceu = S.desceu || {}; S.desceu['789043'] = 'CRISTOVAO'; S.desceuMais = {'789043': [{n: 'WASHINGTON', p: 5}]}; mudou(); desenhar();",
+   "nome": "CRISTOVAO desceu, WASHINGTON ressupriu 5 (preparo)"
   }
  ],
  "passos": [
@@ -64,7 +64,7 @@
    "anotar": "(b) digita o nome do ressuprimento certo achando que está numa linha nova"
   },
   {
-   "digitar": "kel"
+   "digitar": "kle"
   },
   {
    "tecla": "Tab"
@@ -77,7 +77,7 @@
   },
   {
    "conferir": {
-    "js": "S.desceu['789043'] === 'CLEVERTON'",
+    "js": "S.desceu['789043'] === 'CRISTOVAO'",
     "semErros": true
    }
   }

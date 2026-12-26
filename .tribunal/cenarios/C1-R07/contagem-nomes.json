@@ -37,7 +37,7 @@
    "mostrar": "JSON.stringify(M.contagem['2026-12-23'].lojas)"
   },
   {
-   "anotar": "Nome errado (letras trocadas) deveria ser avisado ou recusado; 'g' serve a GIULIANO e GABRIEL"
+   "anotar": "Nome errado (letras trocadas) deveria ser avisado ou recusado; 'g' serve a GILBERTO e GERALDO"
   },
   {
    "conferir": {

@@ -16,7 +16,7 @@
    "max": 60
   },
   {
-   "digitar": "wel"
+   "digitar": "was"
   },
   {
    "tecla": "Enter"
@@ -52,7 +52,7 @@
    "esperar": 300
   },
   {
-   "digitar": "cassio"
+   "digitar": "camilo"
   },
   {
    "tecla": "Tab"
@@ -80,7 +80,7 @@
   },
   {
    "conferir": {
-    "js": "S.ajuda[0].n==='CASSIO'&&S.ajuda[0].p===12&&S.ajuda[0].org===1&&Object.values(S.desceu).join()==='CASSIO,WELLINGTON'",
+    "js": "S.ajuda[0].n==='CAMILO'&&S.ajuda[0].p===12&&S.ajuda[0].org===1&&Object.values(S.desceu).join()==='CAMILO,WASHINGTON'",
     "semErros": true
    },
    "foto": "emp"

@@ -3,7 +3,7 @@
  "objetivo": "O quadrado com o cursor tem que se distinguir dos outros, inclusive os de borda vermelha.",
  "tela": "#exppainel",
  "prep": {
-  "js": "(async()=>{const E=expM(); Object.assign(E.dias,{'2026-12-22':{L:{'1':{sep:'FULANO 3'},'2':{sep:'JORGE 4'}}},'2026-12-23':{L:{'1':{sep:'FULANO 9'},'2':{sep:'KELVIN 2'}}}}); await salvar(); desenhar();})()",
+  "js": "(async()=>{const E=expM(); Object.assign(E.dias,{'2026-12-22':{L:{'1':{sep:'FULANO 3'},'2':{sep:'JONAS 4'}}},'2026-12-23':{L:{'1':{sep:'FULANO 9'},'2':{sep:'KLEBER 2'}}}}); await salvar(); desenhar();})()",
   "nome": "loja 1 com alerta (nome fora da equipe)"
  },
  "relogio": "2026-12-23T23:40:00",

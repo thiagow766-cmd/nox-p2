@@ -7,7 +7,7 @@
     "amostra",
     {
       "nome": "dia 01/12 fechado",
-      "js": "const E = expM(); E.dias['2026-12-01'] = { L: { '5': { sep: 'JOAO', pesos: 'MARIA', kg: 812.5, lotes: 3, arqs: ['Memoria do app 01/12/2026'], nota: 'x' }, '7': { sep: 'PEDRO', kg: 640.2, lotes: 2 } }, auto: { '5': { sep: 'JOAO', atac: '', pesos: 'MARIA', cUni: '', cTot: '', kg: 812.5 }, '7': { sep: 'PEDRO', atac: '', pesos: '', cUni: '', cTot: '', kg: 640.2 } } }; M.memHist = M.memHist || {}; M.memHist['2026-12-01'] = { em: '2026-12-02T05:00:00.000Z', lojas: [{ loja: '5', itens: [{ prod: 'PICANHA', liq: 812.5 }] }] }; mudou(); salvarJa();"
+      "js": "const E = expM(); E.dias['2026-12-01'] = { L: { '5': { sep: 'JOAO', pesos: 'MARIA', kg: 812.5, lotes: 3, arqs: ['Memoria do app 01/12/2026'], nota: 'x' }, '7': { sep: 'PAULO', kg: 640.2, lotes: 2 } }, auto: { '5': { sep: 'JOAO', atac: '', pesos: 'MARIA', cUni: '', cTot: '', kg: 812.5 }, '7': { sep: 'PAULO', atac: '', pesos: '', cUni: '', cTot: '', kg: 640.2 } } }; M.memHist = M.memHist || {}; M.memHist['2026-12-01'] = { em: '2026-12-02T05:00:00.000Z', lojas: [{ loja: '5', itens: [{ prod: 'PICANHA', liq: 812.5 }] }] }; mudou(); salvarJa();"
     }
   ],
   "bibliotecas": false,

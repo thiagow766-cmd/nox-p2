@@ -38,7 +38,7 @@
    "esperar": 400
   },
   {
-   "digitar": "kel"
+   "digitar": "kle"
   },
   {
    "tecla": "Tab"
@@ -60,7 +60,7 @@
   },
   {
    "conferir": {
-    "js": "S.ajuda[0].n==='KELVIN' && S.ajuda[0].p===3"
+    "js": "S.ajuda[0].n==='KLEBER' && S.ajuda[0].p===3"
    }
   }
  ]

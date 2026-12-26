@@ -6,7 +6,7 @@
  "relogio": "2026-12-18T23:40:00",
  "passos": [
   {
-   "js": "const d=expDia(S.turno,true); d.L['1']=Object.assign(d.L['1']||{},{pesos:'RENATO 4',cPeso:'THIAGO'}); salvar();",
+   "js": "const d=expDia(S.turno,true); d.L['1']=Object.assign(d.L['1']||{},{pesos:'RAMIRO 4',cPeso:'TOBIAS'}); salvar();",
    "nome": "loja 1 com Pesos e Conf. peso"
   },
   {

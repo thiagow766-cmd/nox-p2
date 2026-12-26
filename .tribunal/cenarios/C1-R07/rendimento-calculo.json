@@ -66,7 +66,7 @@
    "mostrar": "document.activeElement.outerHTML.slice(0,100)"
   },
   {
-   "digitar": "adr"
+   "digitar": "ans"
   },
   {
    "tecla": "Tab"

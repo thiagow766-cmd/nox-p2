@@ -5,7 +5,7 @@
  "prep": [
   "amostra",
   {
-   "js": "['2026-12-16','2026-12-17'].forEach(d=>{gravarCel(d,'1','sep','KELVIN 12');gravarCel(d,'1','cUni','KELVIN');gravarCel(d,'2','sep','JORGE 5')}); desenhar()",
+   "js": "['2026-12-16','2026-12-17'].forEach(d=>{gravarCel(d,'1','sep','KLEBER 12');gravarCel(d,'1','cUni','KLEBER');gravarCel(d,'2','sep','JONAS 5')}); desenhar()",
    "nome": "preparo"
   }
  ],
@@ -18,7 +18,7 @@
    "mostrar": "JSON.stringify(agregarExp(datasExp()).C.filter(c=>c.itens).map(c=>[c.nome,c.itens,c.totConf]))"
   },
   {
-   "js": "expAba='equipe';desenhar();$('expEq').value=$('expEq').value.replace('KELVIN\\n','')",
+   "js": "expAba='equipe';desenhar();$('expEq').value=$('expEq').value.replace('KLEBER\\n','')",
    "nome": "preparo"
   },
   {
@@ -46,7 +46,7 @@
   {
    "foto": "painel",
    "conferir": {
-    "js": "(agregarExp(datasExp()).C.find(c=>c.nome==='KELVIN')||{}).itens===24"
+    "js": "(agregarExp(datasExp()).C.find(c=>c.nome==='KLEBER')||{}).itens===24"
    }
   }
  ]

@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T14:02:33.053Z",
+ "atualizado": "2026-12-26T14:16:19.861Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -982,7 +982,7 @@
      "quando": "2026-12-19T02:29:45.569Z",
      "status": "aberto",
      "por": "testador",
-     "nota": "C1-R02, Empilhador (Testador): reproduzido. Em Quem desceu do PAO DE ALHO, 'kel' + Esc: o campo continua com 'kel' e nada é desfeito; a seta ↓ seguinte grava KELVIN. Cenário .tribunal/cenarios/C1-R02/empilhador-teclado-tabela.json passos 20-25 (passo 23 falha; passo 25 mostra KELVIN gravado) — rastro: .tribunal/evidencias/20261219-022008-empilhador-teclado-na-tabela-chegar-pelo-menu-seta/rastro.md. É o 'Esc desfaz ✗' do robo.cjs tabelas no reconhecimento da C1-R02."
+     "nota": "C1-R02, Empilhador (Testador): reproduzido. Em Quem desceu do PAO DE ALHO, 'kel' + Esc: o campo continua com 'kel' e nada é desfeito; a seta ↓ seguinte grava KLEBER. Cenário .tribunal/cenarios/C1-R02/empilhador-teclado-tabela.json passos 20-25 (passo 23 falha; passo 25 mostra KLEBER gravado) — rastro: .tribunal/evidencias/20261219-022008-empilhador-teclado-na-tabela-chegar-pelo-menu-seta/rastro.md. É o 'Esc desfaz ✗' do robo.cjs tabelas no reconhecimento da C1-R02."
     },
     {
      "quando": "2026-12-25T00:08:22.018Z",
@@ -1437,7 +1437,7 @@
      "quando": "2026-12-19T09:44:17.567Z",
      "status": "aberto",
      "por": "testador",
-     "nota": "C1-R02, Separação das lojas (Testador): reproduzido na Qtde separada da NF com problema (SEFAZ), Loja 1: '210' digitado na linha 2, cursor ainda no campo, 1 s de espera e F5: depois do F5 S.nf['1'].qs = {\"684563\":50}, sem o 210 (passos 29-35, passo 35 FALHOU). O que já tinha saído do campo antes ficou (KELVIN, Não separou, NF 4587123, qtde 50, observação: passos 21-27). Cenário .tribunal/cenarios/C1-R02/separacao-f5-no-meio.json, rastro .tribunal/evidencias/20261219-022836-separacao-f5-no-meio-do-preenchimento-da-loja-1-o-/rastro.md."
+     "nota": "C1-R02, Separação das lojas (Testador): reproduzido na Qtde separada da NF com problema (SEFAZ), Loja 1: '210' digitado na linha 2, cursor ainda no campo, 1 s de espera e F5: depois do F5 S.nf['1'].qs = {\"684563\":50}, sem o 210 (passos 29-35, passo 35 FALHOU). O que já tinha saído do campo antes ficou (KLEBER, Não separou, NF 4587123, qtde 50, observação: passos 21-27). Cenário .tribunal/cenarios/C1-R02/separacao-f5-no-meio.json, rastro .tribunal/evidencias/20261219-022836-separacao-f5-no-meio-do-preenchimento-da-loja-1-o-/rastro.md."
     },
     {
      "quando": "2026-12-19T16:24:15.796Z",
@@ -1517,7 +1517,7 @@
      "quando": "2026-12-19T02:29:45.689Z",
      "status": "aberto",
      "por": "testador",
-     "nota": "C1-R02, Empilhador (Testador): reproduzido. 'adr' + Tab no Quem desceu do PAO DE ALHO (o estado já tinha ADRIANO, passo 36) e F5 logo em seguida: depois do F5 nada gravado e campo vazio. Cenário .tribunal/cenarios/C1-R02/empilhador-f5.json passos 34-39 (passo 39 falha) — rastro: .tribunal/evidencias/20261219-022439-empilhador-f5-no-meio-do-preenchimento-nomes-ressu/rastro.md"
+     "nota": "C1-R02, Empilhador (Testador): reproduzido. 'adr' + Tab no Quem desceu do PAO DE ALHO (o estado já tinha ANSELMO, passo 36) e F5 logo em seguida: depois do F5 nada gravado e campo vazio. Cenário .tribunal/cenarios/C1-R02/empilhador-f5.json passos 34-39 (passo 39 falha) — rastro: .tribunal/evidencias/20261219-022439-empilhador-f5-no-meio-do-preenchimento-nomes-ressu/rastro.md"
     },
     {
      "quando": "2026-12-19T02:33:27.235Z",
@@ -1529,13 +1529,13 @@
      "quando": "2026-12-19T09:44:17.620Z",
      "status": "aberto",
      "por": "testador",
-     "nota": "C1-R02, Separação das lojas (Testador): vale também para botão, sem campo nenhum. Enter no JORGE (equipe de unidades da Loja 1, que já tinha o KELVIN; S.colab['1'] = 'KELVIN, JORGE' no passo 40) e F5 logo em seguida: depois do F5 S.colab = {\"1\":\"KELVIN\"}, o JORGE sumiu sem aviso (passos 36-43, passo 43 FALHOU). Com 1 s de espera antes do F5 tudo fica: KELVIN, Não separou, NF 4587123, qtde 50 e observação (passos 21-27). Cenário .tribunal/cenarios/C1-R02/separacao-f5-no-meio.json, rastro .tribunal/evidencias/20261219-022836-separacao-f5-no-meio-do-preenchimento-da-loja-1-o-/rastro.md."
+     "nota": "C1-R02, Separação das lojas (Testador): vale também para botão, sem campo nenhum. Enter no JONAS (equipe de unidades da Loja 1, que já tinha o KLEBER; S.colab['1'] = 'KLEBER, JONAS' no passo 40) e F5 logo em seguida: depois do F5 S.colab = {\"1\":\"KLEBER\"}, o JONAS sumiu sem aviso (passos 36-43, passo 43 FALHOU). Com 1 s de espera antes do F5 tudo fica: KLEBER, Não separou, NF 4587123, qtde 50 e observação (passos 21-27). Cenário .tribunal/cenarios/C1-R02/separacao-f5-no-meio.json, rastro .tribunal/evidencias/20261219-022836-separacao-f5-no-meio-do-preenchimento-da-loja-1-o-/rastro.md."
     },
     {
      "quando": "2026-12-19T16:24:15.749Z",
      "status": "aberto",
      "por": "juiz",
-     "nota": "Juiz (C1-R02, Separação): reproduzido de novo (separacao-f5-no-meio.json rodado com --relogio 2026-12-18T22:30:00, rastro 20261219-161637, passos 40-43; 2 de 2 execuções, contando a do Testador): Enter no JORGE (botão da equipe) e F5 sem pausa, e S.colab volta a 'KELVIN'. ALCANCE: vale para qualquer mudança, de campo ou de botão, como o Diabo já tinha mostrado (core.js:81: a gravação espera 0,25 s depois da última mudança, venha de onde vier). Gravidade alta mantida: a mesma janela de uns 0,25 s, rara no turno, e a falta aparece ao reabrir (a equipe sem o nome). O título fala em sair do campo; quem consertar deve testar também um botão (este passo 43 serve)."
+     "nota": "Juiz (C1-R02, Separação): reproduzido de novo (separacao-f5-no-meio.json rodado com --relogio 2026-12-18T22:30:00, rastro 20261219-161637, passos 40-43; 2 de 2 execuções, contando a do Testador): Enter no JONAS (botão da equipe) e F5 sem pausa, e S.colab volta a 'KLEBER'. ALCANCE: vale para qualquer mudança, de campo ou de botão, como o Diabo já tinha mostrado (core.js:81: a gravação espera 0,25 s depois da última mudança, venha de onde vier). Gravidade alta mantida: a mesma janela de uns 0,25 s, rara no turno, e a falta aparece ao reabrir (a equipe sem o nome). O título fala em sair do campo; quem consertar deve testar também um botão (este passo 43 serve)."
     },
     {
      "quando": "2026-12-24T19:30:14.228Z",
@@ -2301,7 +2301,7 @@
      "quando": "2026-12-18T20:59:31.443Z",
      "status": "aberto",
      "por": "auditor",
-     "nota": "Auditor: o caminho de volta (Histórico de dias → Abrir) seguido de um 2º Novo dia conta a pesagem do mesmo dia outra vez nas médias de caixa (F-038: Frijob 24,975 → 25,463; 2 linhas em M.hm). E a checklist acusa sempre 'peso da loja …' quando o peso ficou com o THIAGO padrão (F-040), então o botão com o foco é quase sempre 'Novo dia mesmo assim'."
+     "nota": "Auditor: o caminho de volta (Histórico de dias → Abrir) seguido de um 2º Novo dia conta a pesagem do mesmo dia outra vez nas médias de caixa (F-038: Frijob 24,975 → 25,463; 2 linhas em M.hm). E a checklist acusa sempre 'peso da loja …' quando o peso ficou com o TOBIAS padrão (F-040), então o botão com o foco é quase sempre 'Novo dia mesmo assim'."
     },
     {
      "quando": "2026-12-18T21:32:15.528Z",
@@ -2507,7 +2507,7 @@
      "status": "aberto",
      "por": "juiz",
      "rodada": "C1-R01",
-     "nota": "Reproduzido: triagem-classificar.json de novo (rastro 20261218-100556) passo 11 com os mesmos 6 dias a mais. Vale nos DOIS formatos: rodei o robô com LANG=pt_BR.UTF-8 (assim o Chrome dele usa dd/mm/aaaa) digitando 19122026: Turno 2026-12-19 e dias novos 2026-12-01, 2026-01-19, 0002-12-19, 0020-12-19 e 0202-12-19. É PIOR que dias falsos: nos dois formatos a data passa pelo dia 01/12, que no PC da firma é um dia REAL já fechado. Verificação do Juiz (cenário de rascunho, fora do git): pedido de exemplo + um dia 01/12 fechado na Expedição (loja 5: Separador JOAO, Pesos MARIA, 812,5 kg; loja 7: PEDRO, 640,2 kg; valores postos pela ligação automática) e a memória de cálculo de 01/12 guardada; Tab até o Turno e digitar a data a meio segundo por tecla. Resultado, nos dois formatos: a loja 5 sumiu do dia 01/12, a loja 7 virou só o Pesos do turno de hoje, 11 lojas do turno de hoje entraram no dia 01/12 (Pesos e Conf. peso do conferente automático) e a memória de cálculo de 01/12 (M.memHist) foi APAGADA, sem aviso. Causa: triagem.js:204 (cada data completa durante a digitação vira S.turno e chama mudou()); expedicao.js:150-153 (a ligação roda 0,4 s depois da última mudança); expedicao.js:124-131 (célula igual ao valor automático é trocada ou apagada; pts, lojasPed, naoSep e tara do dia são trocados, linhas 133-145); core.js:378 (guardarMemoriaDia apaga a memória do dia quando o turno de hoje não tem pesagem e regrava por cima quando tem). Basta uma pausa de 0,4 s depois do 1º dígito do dia. Gravidade conferida: CRÍTICA (era média): grava dado errado e apaga dado de um dia fechado sem avisar. Para o conserto ser verificado, o cenário precisa de um dia real 01/12 com dados automáticos e memória (só dia falso não mostra o estrago)."
+     "nota": "Reproduzido: triagem-classificar.json de novo (rastro 20261218-100556) passo 11 com os mesmos 6 dias a mais. Vale nos DOIS formatos: rodei o robô com LANG=pt_BR.UTF-8 (assim o Chrome dele usa dd/mm/aaaa) digitando 19122026: Turno 2026-12-19 e dias novos 2026-12-01, 2026-01-19, 0002-12-19, 0020-12-19 e 0202-12-19. É PIOR que dias falsos: nos dois formatos a data passa pelo dia 01/12, que no PC da firma é um dia REAL já fechado. Verificação do Juiz (cenário de rascunho, fora do git): pedido de exemplo + um dia 01/12 fechado na Expedição (loja 5: Separador JOAO, Pesos MARIA, 812,5 kg; loja 7: PAULO, 640,2 kg; valores postos pela ligação automática) e a memória de cálculo de 01/12 guardada; Tab até o Turno e digitar a data a meio segundo por tecla. Resultado, nos dois formatos: a loja 5 sumiu do dia 01/12, a loja 7 virou só o Pesos do turno de hoje, 11 lojas do turno de hoje entraram no dia 01/12 (Pesos e Conf. peso do conferente automático) e a memória de cálculo de 01/12 (M.memHist) foi APAGADA, sem aviso. Causa: triagem.js:204 (cada data completa durante a digitação vira S.turno e chama mudou()); expedicao.js:150-153 (a ligação roda 0,4 s depois da última mudança); expedicao.js:124-131 (célula igual ao valor automático é trocada ou apagada; pts, lojasPed, naoSep e tara do dia são trocados, linhas 133-145); core.js:378 (guardarMemoriaDia apaga a memória do dia quando o turno de hoje não tem pesagem e regrava por cima quando tem). Basta uma pausa de 0,4 s depois do 1º dígito do dia. Gravidade conferida: CRÍTICA (era média): grava dado errado e apaga dado de um dia fechado sem avisar. Para o conserto ser verificado, o cenário precisa de um dia real 01/12 com dados automáticos e memória (só dia falso não mostra o estrago)."
     },
     {
      "quando": "2026-12-18T14:59:17.920Z",
@@ -2908,7 +2908,7 @@
      "status": "aberto",
      "por": "juiz",
      "rodada": "C1-R02",
-     "nota": "Reproduzido na v0.29.8 (auditor-painel-passo4-loja-so-peso.json: passo 11 falhou com '4. Separação das lojas 12 de 13 lojas com colaborador anotado'). A loja 40 (só PATINHO) mostra na Separação só 'Separaram o peso: THIAGO' (passo 3) e a Expedição recebe 'THIAGO 1' em PESOS (passo 5), mas o passo 4 conta só S.colab (core.js:416-417), e a Separação não oferece esse seletor para loja sem unidades, atacado ou item fora da pré (operacao.js:127). Contraria a decisão de 29/11 (loja que só recebeu peso não é pendência de separador). Média mantida: o indicador do Painel nunca fecha, mas nenhum dado muda."
+     "nota": "Reproduzido na v0.29.8 (auditor-painel-passo4-loja-so-peso.json: passo 11 falhou com '4. Separação das lojas 12 de 13 lojas com colaborador anotado'). A loja 40 (só PATINHO) mostra na Separação só 'Separaram o peso: TOBIAS' (passo 3) e a Expedição recebe 'TOBIAS 1' em PESOS (passo 5), mas o passo 4 conta só S.colab (core.js:416-417), e a Separação não oferece esse seletor para loja sem unidades, atacado ou item fora da pré (operacao.js:127). Contraria a decisão de 29/11 (loja que só recebeu peso não é pendência de separador). Média mantida: o indicador do Painel nunca fecha, mas nenhum dado muda."
     },
     {
      "quando": "2026-12-25T17:07:50.947Z",
@@ -2919,7 +2919,7 @@
      "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
-   "detalhe": "O passo 4 conta só as lojas com nome em 'Separaram (unidades e atacado)' (S.colab, core.js:416-417), mas inclui no total todas as lojas com produto de Peso ou Unitário. A Separação só mostra esse seletor para loja com unidades, atacado ou item fora da pré (operacao.js:127); loja só com peso tem apenas 'Separaram o peso' (S.colabP), que o passo ignora. No cenário: loja 40 só com PATINHO, KELVIN anotado nas 12 lojas com unidades, peso com THIAGO (marcado por padrão na Separação e lançado em PESOS da Expedição: loja 40 = 'THIAGO 1'). O Painel fica em '12 de 13 lojas com colaborador anotado', e o passo 4 segue como 'próximo' até o fim do turno. Lojas só de peso existem no turno real (decisão de 29/11: 'lojas que só receberam peso/FIFO'). Os testes não pegaram: o pedido de exemplo tem unidades em todas as 12 lojas.",
+   "detalhe": "O passo 4 conta só as lojas com nome em 'Separaram (unidades e atacado)' (S.colab, core.js:416-417), mas inclui no total todas as lojas com produto de Peso ou Unitário. A Separação só mostra esse seletor para loja com unidades, atacado ou item fora da pré (operacao.js:127); loja só com peso tem apenas 'Separaram o peso' (S.colabP), que o passo ignora. No cenário: loja 40 só com PATINHO, KLEBER anotado nas 12 lojas com unidades, peso com TOBIAS (marcado por padrão na Separação e lançado em PESOS da Expedição: loja 40 = 'TOBIAS 1'). O Painel fica em '12 de 13 lojas com colaborador anotado', e o passo 4 segue como 'próximo' até o fim do turno. Lojas só de peso existem no turno real (decisão de 29/11: 'lojas que só receberam peso/FIFO'). Os testes não pegaram: o pedido de exemplo tem unidades em todas as 12 lojas.",
    "esperado": "Loja só com peso conta como feita quando tem quem separou o peso (ou o conferente automático), e o passo 4 chega a 13 de 13.",
    "obtido": "'4. Separação das lojas 12 de 13 lojas com colaborador anotado', sem jeito de completar pela Separação.",
    "evidencia": "cenário .tribunal/cenarios/C1-R01/auditor-painel-passo4-loja-so-peso.json passos 3-6, 9 e 11 (rastro: .tribunal/evidencias/20261218-151702-auditor-painel-do-dia-e-checklist-do-novo-dia-quem/rastro.md); código core.js:416-417, operacao.js:127",
@@ -2929,7 +2929,7 @@
    "id": "F-040",
    "tipo": "falha",
    "tela": "triagem",
-   "titulo": "Checklist do Novo dia acusa 'Sem quem separou: peso da loja …' em todas as lojas de peso, mesmo com o THIAGO marcado (padrão) na Separação e lançado em PESOS",
+   "titulo": "Checklist do Novo dia acusa 'Sem quem separou: peso da loja …' em todas as lojas de peso, mesmo com o TOBIAS marcado (padrão) na Separação e lançado em PESOS",
    "severidade": "media",
    "status": "corrigido",
    "origem": "auditor",
@@ -2949,13 +2949,13 @@
      "status": "aberto",
      "por": "juiz",
      "rodada": "C1-R02",
-     "nota": "Reproduzido na v0.29.8 (mesmo cenário, passo 20 falhou): a checklist do Novo dia diz '! Sem quem separou: peso da loja 1, 2, 3, 6, 7, 12, 15, 20, 21, 29, 31, 40' com o THIAGO marcado por padrão na Separação e 'THIAGO 4' em PESOS da Expedição (S.colabP vazio). Código: triagem.js:254 (era :227) chama equipeSep(g.loja, 'p', true), que ignora o conferente automático (operacao.js:80); contraria a v0.9.9 ('o conferente automático de PESOS, THIAGO, já vem marcado no peso'). Mudou com a v0.29.8: a janela agora abre no Cancelar (F-028), então a parte 'o foco já está nesse botão' não vale mais; a pendência falsa continua e ensina a ignorar a checklist. Média mantida."
+     "nota": "Reproduzido na v0.29.8 (mesmo cenário, passo 20 falhou): a checklist do Novo dia diz '! Sem quem separou: peso da loja 1, 2, 3, 6, 7, 12, 15, 20, 21, 29, 31, 40' com o TOBIAS marcado por padrão na Separação e 'TOBIAS 4' em PESOS da Expedição (S.colabP vazio). Código: triagem.js:254 (era :227) chama equipeSep(g.loja, 'p', true), que ignora o conferente automático (operacao.js:80); contraria a v0.9.9 ('o conferente automático de PESOS, TOBIAS, já vem marcado no peso'). Mudou com a v0.29.8: a janela agora abre no Cancelar (F-028), então a parte 'o foco já está nesse botão' não vale mais; a pendência falsa continua e ensina a ignorar a checklist. Média mantida."
     },
     {
      "quando": "2026-12-25T04:27:29.756Z",
      "status": "aberto",
      "por": "testador",
-     "nota": "Reproduzido no turno completo C1-R10 (v0.29.17): todas as lojas de peso aparecem como 'Sem quem separou: peso da loja' no checklist do Novo dia com THIAGO no padrão. Cenário .tribunal/cenarios/C1-R10/turno-completo.json, etapa 11."
+     "nota": "Reproduzido no turno completo C1-R10 (v0.29.17): todas as lojas de peso aparecem como 'Sem quem separou: peso da loja' no checklist do Novo dia com TOBIAS no padrão. Cenário .tribunal/cenarios/C1-R10/turno-completo.json, etapa 11."
     },
     {
      "quando": "2026-12-25T17:07:52.282Z",
@@ -2969,9 +2969,9 @@
    "ref": [
     "F-028"
    ],
-   "detalhe": "A checklist confere o peso com equipeSep(l, 'p', true) (triagem.js:227), que ignora o conferente automático; a Separação mostra o THIAGO marcado (operacao.js:80 e :110) e a Expedição recebe 'THIAGO n' em PESOS. Num turno em que o THIAGO pesou sozinho e ninguém tocou nos nomes do peso (o normal pela v0.9.9: 'já vem marcado no peso; toca para tirar'), a checklist mostra '! Sem quem separou: peso da loja 1, 2, 3, 6, 7, 12, 15, 20, 21, 29, 31, 40' e o botão vira 'Novo dia mesmo assim'. Um aviso que aparece sempre ensina a ignorar a checklist, e o foco já está nesse botão (F-028). Os testes não pegaram: ninguém abriu a checklist com a Separação preenchida.",
+   "detalhe": "A checklist confere o peso com equipeSep(l, 'p', true) (triagem.js:227), que ignora o conferente automático; a Separação mostra o TOBIAS marcado (operacao.js:80 e :110) e a Expedição recebe 'TOBIAS n' em PESOS. Num turno em que o TOBIAS pesou sozinho e ninguém tocou nos nomes do peso (o normal pela v0.9.9: 'já vem marcado no peso; toca para tirar'), a checklist mostra '! Sem quem separou: peso da loja 1, 2, 3, 6, 7, 12, 15, 20, 21, 29, 31, 40' e o botão vira 'Novo dia mesmo assim'. Um aviso que aparece sempre ensina a ignorar a checklist, e o foco já está nesse botão (F-028). Os testes não pegaram: ninguém abriu a checklist com a Separação preenchida.",
    "esperado": "A checklist usa a mesma regra da Separação e da Expedição: peso com o conferente automático marcado conta como 'quem separou' (v0.9.9; v0.29.0: a checklist lista só o que falta).",
-   "obtido": "Pendência falsa no item 'quem separou' para todas as lojas com peso; S.colabP vazio, PESOS da Expedição com THIAGO.",
+   "obtido": "Pendência falsa no item 'quem separou' para todas as lojas com peso; S.colabP vazio, PESOS da Expedição com TOBIAS.",
    "evidencia": "cenário .tribunal/cenarios/C1-R01/auditor-painel-passo4-loja-so-peso.json passos 3-6, 18 e 20 (rastro: .tribunal/evidencias/20261218-151702-auditor-painel-do-dia-e-checklist-do-novo-dia-quem/rastro.md); código triagem.js:227, operacao.js:78-81",
    "sugestao": "Na checklist, usar equipeSep(g.loja, 'p') (com o padrão), igual à Separação."
   },
@@ -3838,17 +3838,17 @@
     }
    ],
    "ref": [],
-   "detalhe": "Na coluna Quem desceu o app completa o começo do nome (wel → WELLINGTON) e limpa repetido, vírgula sobrando, ponto e vírgula, espaços e maiúsculas. Mas quando o que foi digitado não bate com ninguém da lista da equipe, grava como foi digitado, sem aviso e sem marca: 'welington' vira WELINGTON, 'wel cle' (espaço no lugar da vírgula) vira 'WEL CLE', 'joao' vira JOAO. Na tela o campo fica igual a um nome certo (foto 34-nomes-gravados). Nos pontos esses nomes entram como pessoas que não existem: IOG POLPA 751 ÷ 374 = 2,01 para WELINGTON, SOBREMESA 431 ÷ 168 = 2,57 para 'WEL CLE', BATATA PRE-FRITA 1.130 ÷ 50 = 22,6 para JOAO, total 27,18 pallets que não contam para ninguém (estado do dia: expDia(S.turno).pts.pux). Isso só aparece depois, no Painel da expedição, quadro 'Pallets que não contaram para ninguém' (outra tela, que o empilhador não abre no turno). Código: pontos.js:212 (normNomes devolve o texto digitado quando não acha o nome, '|| v') e pontos.js:226 grava sem conferir.",
+   "detalhe": "Na coluna Quem desceu o app completa o começo do nome (wel → WASHINGTON) e limpa repetido, vírgula sobrando, ponto e vírgula, espaços e maiúsculas. Mas quando o que foi digitado não bate com ninguém da lista da equipe, grava como foi digitado, sem aviso e sem marca: 'welington' vira WELINGTON, 'wel cle' (espaço no lugar da vírgula) vira 'WEL CLE', 'joao' vira JOAO. Na tela o campo fica igual a um nome certo (foto 34-nomes-gravados). Nos pontos esses nomes entram como pessoas que não existem: IOG POLPA 751 ÷ 374 = 2,01 para WELINGTON, SOBREMESA 431 ÷ 168 = 2,57 para 'WEL CLE', BATATA PRE-FRITA 1.130 ÷ 50 = 22,6 para JOAO, total 27,18 pallets que não contam para ninguém (estado do dia: expDia(S.turno).pts.pux). Isso só aparece depois, no Painel da expedição, quadro 'Pallets que não contaram para ninguém' (outra tela, que o empilhador não abre no turno). Código: pontos.js:212 (normNomes devolve o texto digitado quando não acha o nome, '|| v') e pontos.js:226 grava sem conferir.",
    "esperado": "Avisar na hora, como a Expedição faz com 'FORA DA EQUIPE' (alertas da planilha mantidos, decisão de 28/11; v0.23.0 criou o quadro 'Pallets que não contaram para ninguém' justamente para pallets de nome fora da equipe não sumirem sem aviso): aviso tipo 'WELINGTON não está na equipe: os pallets deste produto não vão contar ponto' e o campo marcado enquanto tiver nome fora da lista.",
    "obtido": "Grava WELINGTON, WEL CLE e JOAO sem aviso nem marca; pts.pux = {WELINGTON: 2.01, 'WEL CLE': 2.57, JOAO: 22.6, ...}; só o Painel da expedição mostra 'WELINGTON não está na lista da equipe'.",
    "evidencia": "cenário .tribunal/cenarios/C1-R02/empilhador-nomes-errados.json passos 7, 12 e 16 (grava), 9, 13 e 17 (falham: nenhum aviso nem marca), 46-48 (pontos) e 53 (Painel da expedição) — rastro: .tribunal/evidencias/20261219-022607-empilhador-erros-comuns-em-quem-desceu-nome-com-er/rastro.md",
-   "sugestao": "Em normNomes, separar os nomes que não acharam ninguém da equipe; no change do data-desc (pontos.js:226) mostrar aviso 'bad' com esses nomes e marcar o campo (classe/aria-invalid). Opcional: sugerir o nome mais parecido da equipe (WELINGTON → WELLINGTON?)."
+   "sugestao": "Em normNomes, separar os nomes que não acharam ninguém da equipe; no change do data-desc (pontos.js:226) mostrar aviso 'bad' com esses nomes e marcar o campo (classe/aria-invalid). Opcional: sugerir o nome mais parecido da equipe (WELINGTON → WASHINGTON?)."
   },
   {
    "id": "F-057",
    "tipo": "layout",
    "tela": "empilhador",
-   "titulo": "Empilhador: o campo 'Quem desceu' corta o nome — 'MATHEUS LIM', 'ADRIANO, WEI', 'WELLINGTON,' — e não dá para conferir quem foi anotado sem entrar em cada campo",
+   "titulo": "Empilhador: o campo 'Quem desceu' corta o nome — 'MARCELO LIM', 'ANSELMO, WEI', 'WASHINGTON,' — e não dá para conferir quem foi anotado sem entrar em cada campo",
    "severidade": "media",
    "status": "verificado",
    "origem": "testador",
@@ -3866,7 +3866,7 @@
      "quando": "2026-12-19T02:29:59.121Z",
      "status": "a-validar",
      "por": "testador",
-     "nota": "Também no caminho do turno: .tribunal/cenarios/C1-R02/empilhador-turno-completo.json foto 78-tudo-conferido mostra 'CLEVERTON, I' (BATATA PRE-FRITA) e 'MATHEUS LIM' (PATINHO e PICANHA)."
+     "nota": "Também no caminho do turno: .tribunal/cenarios/C1-R02/empilhador-turno-completo.json foto 78-tudo-conferido mostra 'CRISTOVAO, I' (BATATA PRE-FRITA) e 'MARCELO LIM' (PATINHO e PICANHA)."
     },
     {
      "quando": "2026-12-19T16:19:32.671Z",
@@ -3874,7 +3874,7 @@
      "status": "aberto",
      "por": "juiz",
      "rodada": "C1-R02",
-     "nota": "Juiz (C1-R02): reproduzido (empilhador-nomes-errados.json passos 36-37 e 42-43: 'ADRIANO, WELLINGTON' 175 px, 'WELLINGTON, CLEVERTON' 195 px e MATHEUS LIMA 121 px num campo de 110 px; a foto 34 mostra 'ADRIANO, WEI' e 'WELLINGTON,'). Campo com width:128px em pontos.js:202. Contraria a v0.9.8 ('nada cortado na tela'). Média mantida: esconde quem foi anotado (e isso dá ponto); dá para contornar entrando no campo."
+     "nota": "Juiz (C1-R02): reproduzido (empilhador-nomes-errados.json passos 36-37 e 42-43: 'ANSELMO, WASHINGTON' 175 px, 'WASHINGTON, CRISTOVAO' 195 px e MARCELO LIMA 121 px num campo de 110 px; a foto 34 mostra 'ANSELMO, WEI' e 'WASHINGTON,'). Campo com width:128px em pontos.js:202. Contraria a v0.9.8 ('nada cortado na tela'). Média mantida: esconde quem foi anotado (e isso dá ponto); dá para contornar entrando no campo."
     },
     {
      "quando": "2026-12-24T19:30:13.673Z",
@@ -3894,10 +3894,10 @@
     }
    ],
    "ref": [],
-   "detalhe": "O campo tem 128 px (pontos.js:202, style width:128px), 110 px para o texto. Medido no robô (scrollWidth × clientWidth): MATHEUS LIMA precisa de 121 px, 'ADRIANO, WELLINGTON' de 175 px e 'WELLINGTON, CLEVERTON' de 195 px; na tela aparecem 'MATHEUS LIM', 'ADRIANO, WEI' e 'WELLINGTON,' (fotos 34-nomes-gravados e 43-matheus-lima). O mesmo no Só pallets. O próprio rodapé da tela manda usar vírgula para mais de um nome, então o caso de dois nomes é o normal quando duas pessoas descem. Gravidade: fiquei entre baixa e média; escolhi média porque o segundo nome fica escondido e, junto com o achado de nome fora da equipe sem aviso, um erro de digitação nele não é visto por quem confere a coluna.",
-   "esperado": "Nomes inteiros na tela: decisão v0.9.8 ('nada cortado na tela', pedido do Thiago: 'não quero que o painel apareça cortado') e v0.27.0 (nomes longos quebram linha em vez de cortar).",
+   "detalhe": "O campo tem 128 px (pontos.js:202, style width:128px), 110 px para o texto. Medido no robô (scrollWidth × clientWidth): MARCELO LIMA precisa de 121 px, 'ANSELMO, WASHINGTON' de 175 px e 'WASHINGTON, CRISTOVAO' de 195 px; na tela aparecem 'MARCELO LIM', 'ANSELMO, WEI' e 'WASHINGTON,' (fotos 34-nomes-gravados e 43-marcelo-lima). O mesmo no Só pallets. O próprio rodapé da tela manda usar vírgula para mais de um nome, então o caso de dois nomes é o normal quando duas pessoas descem. Gravidade: fiquei entre baixa e média; escolhi média porque o segundo nome fica escondido e, junto com o achado de nome fora da equipe sem aviso, um erro de digitação nele não é visto por quem confere a coluna.",
+   "esperado": "Nomes inteiros na tela: decisão v0.9.8 ('nada cortado na tela', pedido do Tobias: 'não quero que o painel apareça cortado') e v0.27.0 (nomes longos quebram linha em vez de cortar).",
    "obtido": "Texto cortado no campo: 121, 175 e 195 px de texto num campo de 110 px.",
-   "evidencia": "cenário .tribunal/cenarios/C1-R02/empilhador-nomes-errados.json passos 36-37 (dois nomes) e 42-43 (MATHEUS LIMA) — rastro: .tribunal/evidencias/20261219-022607-empilhador-erros-comuns-em-quem-desceu-nome-com-er/rastro.md (fotos 34-nomes-gravados.png e 43-matheus-lima.png)",
+   "evidencia": "cenário .tribunal/cenarios/C1-R02/empilhador-nomes-errados.json passos 36-37 (dois nomes) e 42-43 (MARCELO LIMA) — rastro: .tribunal/evidencias/20261219-022607-empilhador-erros-comuns-em-quem-desceu-nome-com-er/rastro.md (fotos 34-nomes-gravados.png e 43-marcelo-lima.png)",
    "sugestao": "Campo que cresce com o texto (ou coluna mais larga), ou mostrar os nomes gravados embaixo do campo quando não couberem."
   },
   {
@@ -3924,7 +3924,7 @@
      "status": "aberto",
      "por": "juiz",
      "rodada": "C1-R02",
-     "nota": "Juiz (C1-R02): reproduzido na v0.29.8 (empilhador-ressuprimento.json passos 11-16: o Tab depois do nome vai ao ×; o '5' digitado em cima do × se perde; o Enter aperta o × e a linha some sem aviso; S.desceuMais da BATATA PRE-FRITA vazio e pontos CLEVERTON 22,6 em vez de 17,6 + WELLINGTON 5). O ERRADO: em desceuTd (pontos.js:205-206) a ordem do HTML é nome (data-dmn) → × (data-dmx) → pallets (data-dmp), e o × apaga uma linha preenchida sem perguntar nem dar volta. O CERTO: (1) o Tab do nome vai direto para 'desceu mais N pallets'; o × fica depois dos pallets (ou fora do Tab, desde que haja outro jeito de tirar a linha pelo teclado); (2) tirar uma linha que tem nome ou pallets pede confirmação com o cursor no Cancelar, ou avisa com o jeito de desfazer. Com isso 'nome, Tab, 5, Enter' grava WELLINGTON 5 (pelo código, o Enter nos pallets grava e desce para o 'Quem desceu' do produto seguinte, ui.js:117). Cuidado no conserto: se o × vier logo depois dos pallets, 'pallets, Tab, Enter' volta a apagar a linha; por isso o item (2). Alta mantida: o caminho natural tira os pallets de quem ressupriu; a linha some na frente da pessoa, então quem é atento vê."
+     "nota": "Juiz (C1-R02): reproduzido na v0.29.8 (empilhador-ressuprimento.json passos 11-16: o Tab depois do nome vai ao ×; o '5' digitado em cima do × se perde; o Enter aperta o × e a linha some sem aviso; S.desceuMais da BATATA PRE-FRITA vazio e pontos CRISTOVAO 22,6 em vez de 17,6 + WASHINGTON 5). O ERRADO: em desceuTd (pontos.js:205-206) a ordem do HTML é nome (data-dmn) → × (data-dmx) → pallets (data-dmp), e o × apaga uma linha preenchida sem perguntar nem dar volta. O CERTO: (1) o Tab do nome vai direto para 'desceu mais N pallets'; o × fica depois dos pallets (ou fora do Tab, desde que haja outro jeito de tirar a linha pelo teclado); (2) tirar uma linha que tem nome ou pallets pede confirmação com o cursor no Cancelar, ou avisa com o jeito de desfazer. Com isso 'nome, Tab, 5, Enter' grava WASHINGTON 5 (pelo código, o Enter nos pallets grava e desce para o 'Quem desceu' do produto seguinte, ui.js:117). Cuidado no conserto: se o × vier logo depois dos pallets, 'pallets, Tab, Enter' volta a apagar a linha; por isso o item (2). Alta mantida: o caminho natural tira os pallets de quem ressupriu; a linha some na frente da pessoa, então quem é atento vê."
     },
     {
      "quando": "2026-12-19T17:04:00.315Z",
@@ -3938,7 +3938,7 @@
      "quando": "2026-12-20T04:06:45.302Z",
      "status": "corrigido",
      "por": "diabo",
-     "nota": "Diabo (C1-R02, v0.29.9): resistiu ao Enter a mais (o × de linha preenchida abre no Cancelar; depois de tirar, Enter no 'Quem desceu' só desce). Pior cenário: depois de tirar a linha o cursor fica no 'Quem desceu' do produto com o nome MARCADO; quem quer lançar o ressuprimento certo e digita 'kel' + Tab achando que está numa linha nova troca quem começou: S.desceu da BATATA PRE-FRITA vai de CLEVERTON para KELVIN, sem aviso (passos 6-13). Antes (v0.29.8) o cursor ia para o Conferido, onde uma letra não faz nada. Sugestão: depois de tirar, cursor no '+' do produto (Enter a mais abre uma linha vazia, que sai sem pergunta) ou o nome sem marcar. Cenário .tribunal/cenarios/C1-R02/diabo-ressuprimento-depois-de-tirar.json, rastro .tribunal/evidencias/20261220-035757-diabo-empilhador-ressuprimento-depois-de-tirar-a-l/rastro.md"
+     "nota": "Diabo (C1-R02, v0.29.9): resistiu ao Enter a mais (o × de linha preenchida abre no Cancelar; depois de tirar, Enter no 'Quem desceu' só desce). Pior cenário: depois de tirar a linha o cursor fica no 'Quem desceu' do produto com o nome MARCADO; quem quer lançar o ressuprimento certo e digita 'kel' + Tab achando que está numa linha nova troca quem começou: S.desceu da BATATA PRE-FRITA vai de CRISTOVAO para KLEBER, sem aviso (passos 6-13). Antes (v0.29.8) o cursor ia para o Conferido, onde uma letra não faz nada. Sugestão: depois de tirar, cursor no '+' do produto (Enter a mais abre uma linha vazia, que sai sem pergunta) ou o nome sem marcar. Cenário .tribunal/cenarios/C1-R02/diabo-ressuprimento-depois-de-tirar.json, rastro .tribunal/evidencias/20261220-035757-diabo-empilhador-ressuprimento-depois-de-tirar-a-l/rastro.md"
     },
     {
      "quando": "2026-12-24T20:17:29.658Z",
@@ -3950,10 +3950,10 @@
     }
    ],
    "ref": [],
-   "detalhe": "Enter no + abre a linha 'quem ressupriu / desceu mais N pallets' com o cursor no nome (certo). Mas depois do nome o Tab vai para o botão ×, que fica ao lado do nome, e não para 'desceu mais N pallets'. Quem preenche do jeito natural (nome, Tab, número, Enter) digita o número em cima do × (não vai para campo nenhum) e o Enter aperta o ×: a linha some, sem aviso. No exemplo da própria decisão v0.22.5 (BATATA PRE-FRITA, 1.130 ÷ 50 = 22,6 pallets; CLEVERTON começou, WELLINGTON ressupriu 5), a conta ficou CLEVERTON 22,6 e WELLINGTON 0 em vez de 17,6 e 5. Do jeito que funciona (nome, Tab, Tab para pular o ×, número, Tab) a divisão aparece certa e vai para os pontos (passos 18-28). Código: pontos.js:205 põe o × (data-dmx) logo depois do campo do nome e antes do campo de pallets (data-dmp). Gravidade: alta e não crítica porque a linha some na frente de quem digitou (alguém atento vê), mas os 5 pallets trocam de dono nos pontos sem nenhum aviso.",
+   "detalhe": "Enter no + abre a linha 'quem ressupriu / desceu mais N pallets' com o cursor no nome (certo). Mas depois do nome o Tab vai para o botão ×, que fica ao lado do nome, e não para 'desceu mais N pallets'. Quem preenche do jeito natural (nome, Tab, número, Enter) digita o número em cima do × (não vai para campo nenhum) e o Enter aperta o ×: a linha some, sem aviso. No exemplo da própria decisão v0.22.5 (BATATA PRE-FRITA, 1.130 ÷ 50 = 22,6 pallets; CRISTOVAO começou, WASHINGTON ressupriu 5), a conta ficou CRISTOVAO 22,6 e WASHINGTON 0 em vez de 17,6 e 5. Do jeito que funciona (nome, Tab, Tab para pular o ×, número, Tab) a divisão aparece certa e vai para os pontos (passos 18-28). Código: pontos.js:205 põe o × (data-dmx) logo depois do campo do nome e antes do campo de pallets (data-dmp). Gravidade: alta e não crítica porque a linha some na frente de quem digitou (alguém atento vê), mas os 5 pallets trocam de dono nos pontos sem nenhum aviso.",
    "esperado": "Tab do nome vai para 'desceu mais N pallets' (o × depois, ou fora do caminho do Tab); tirar uma linha já preenchida avisa (com jeito de voltar) ou pede confirmação.",
-   "obtido": "Tab → ×; o '5' digitado se perde; o Enter apaga a linha; S.desceuMais da BATATA PRE-FRITA = nada; pontos CLEVERTON 22,6.",
-   "evidencia": "cenário .tribunal/cenarios/C1-R02/empilhador-ressuprimento.json passos 10-12 (Tab cai no ×), 13-16 (o Enter apaga a linha; foto 16-depois-do-enter) e, para comparar, 18-28 (com Tab, Tab dá 'CLEVERTON 17,6 · WELLINGTON 5') — rastro: .tribunal/evidencias/20261219-022347-empilhador-ressuprimento-pelo-teclado-botao-o-exem/rastro.md",
+   "obtido": "Tab → ×; o '5' digitado se perde; o Enter apaga a linha; S.desceuMais da BATATA PRE-FRITA = nada; pontos CRISTOVAO 22,6.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R02/empilhador-ressuprimento.json passos 10-12 (Tab cai no ×), 13-16 (o Enter apaga a linha; foto 16-depois-do-enter) e, para comparar, 18-28 (com Tab, Tab dá 'CRISTOVAO 17,6 · WASHINGTON 5') — rastro: .tribunal/evidencias/20261219-022347-empilhador-ressuprimento-pelo-teclado-botao-o-exem/rastro.md",
    "sugestao": "Em desceuTd (pontos.js:204-206), pôr o × depois do campo de pallets na ordem do HTML (ou tabindex=-1 no × e tirar a linha com Delete no nome vazio); ao tirar linha com nome e pallets, aviso com 'Ctrl+Z desfaz' ou janela de confirmação."
   },
   {
@@ -3980,7 +3980,7 @@
      "status": "aberto",
      "por": "juiz",
      "rodada": "C1-R02",
-     "nota": "Juiz (C1-R02): reproduzido (empilhador-ressuprimento.json passos 33-37: '5p' deixa S.desceuMais = [{n: 'WELLINGTON', p: ''}], nenhum aviso novo, a divisão some da tela e os pontos voltam para CLEVERTON 22,6). Código: pontos.js:223 (numV devolve '' e o '' passa como campo apagado). O CERTO: texto que não vira número é recusado com o mesmo aviso do 0 e o número gravado continua. Média mantida, como o F-008 (mesma raiz, outro campo)."
+     "nota": "Juiz (C1-R02): reproduzido (empilhador-ressuprimento.json passos 33-37: '5p' deixa S.desceuMais = [{n: 'WASHINGTON', p: ''}], nenhum aviso novo, a divisão some da tela e os pontos voltam para CRISTOVAO 22,6). Código: pontos.js:223 (numV devolve '' e o '' passa como campo apagado). O CERTO: texto que não vira número é recusado com o mesmo aviso do 0 e o número gravado continua. Média mantida, como o F-008 (mesma raiz, outro campo)."
     },
     {
      "quando": "2026-12-24T19:30:14.113Z",
@@ -3995,9 +3995,9 @@
    "ref": [
     "F-008"
    ],
-   "detalhe": "No campo 'desceu mais N pallets', 0 e número negativo dão aviso ('Pallets do ressuprimento: só número maior que zero.') e o 5 que estava gravado continua. Mas '5p' (o mesmo vale para '5 pal' ou '1.068,5') vira vazio: numV (core.js:14) devolve '' e pontos.js:223 grava p = '' sem aviso. A linha fica com o nome e sem pallets, a divisão some da tela e os pontos voltam para quem começou: na BATATA PRE-FRITA, de CLEVERTON 17,6 · WELLINGTON 5 para CLEVERTON 22,6 · WELLINGTON 0. É o mesmo tipo de falha do F-008 (Amarração do Painel), mas em outra tela e outro código (pontos.js:223, ressuprimento → pontos); o conserto do F-008 não cobre este campo.",
+   "detalhe": "No campo 'desceu mais N pallets', 0 e número negativo dão aviso ('Pallets do ressuprimento: só número maior que zero.') e o 5 que estava gravado continua. Mas '5p' (o mesmo vale para '5 pal' ou '1.068,5') vira vazio: numV (core.js:14) devolve '' e pontos.js:223 grava p = '' sem aviso. A linha fica com o nome e sem pallets, a divisão some da tela e os pontos voltam para quem começou: na BATATA PRE-FRITA, de CRISTOVAO 17,6 · WASHINGTON 5 para CRISTOVAO 22,6 · WASHINGTON 0. É o mesmo tipo de falha do F-008 (Amarração do Painel), mas em outra tela e outro código (pontos.js:223, ressuprimento → pontos); o conserto do F-008 não cobre este campo.",
    "esperado": "Avisar como no 0 ('Pallets do ressuprimento: só número…') e manter o valor que estava gravado.",
-   "obtido": "S.desceuMais da BATATA PRE-FRITA = [{n: 'WELLINGTON', p: ''}], nenhum aviso novo.",
+   "obtido": "S.desceuMais da BATATA PRE-FRITA = [{n: 'WASHINGTON', p: ''}], nenhum aviso novo.",
    "evidencia": "cenário .tribunal/cenarios/C1-R02/empilhador-ressuprimento.json passos 30-32 (0 dá aviso e mantém o 5) e 33-37 ('5p' apaga sem aviso; passo 36 mostra o estado e os avisos) — rastro: .tribunal/evidencias/20261219-022347-empilhador-ressuprimento-pelo-teclado-botao-o-exem/rastro.md",
    "sugestao": "Em pontos.js:223, tratar texto não vazio que não vira número como inválido: if (t.value.trim() && v === '') { aviso(...,'bad'); desenhar(); return; }"
   },
@@ -4025,7 +4025,7 @@
      "status": "aberto",
      "por": "juiz",
      "rodada": "C1-R02",
-     "nota": "Juiz (C1-R02): reproduzido (empilhador-teclado-tabela.json passos 40-43: Enter grava ADRIANO na HAMB BOVINO e o cursor fica lá; ↓ também; passo 52: ↑ na 1ª linha do Peso não sai). O ERRADO: no Detalhado, Unitário e Peso são duas tabelas, e o laço que procura a linha de baixo ou de cima (ui.js:117) só olha a mesma tabela; sem linha, o tratador sai sem fazer nada (ui.js:123). O CERTO: Enter e ↓ no 'Quem desceu' da última linha do Unitário levam ao 'Quem desceu' da 1ª linha do Peso; ↑ na 1ª linha do Peso volta à última do Unitário; pelo mesmo laço, a coluna Conferido para no mesmo lugar e deve seguir igual. Se o conserto for no ui.js (vale para todas as telas), conferir o efeito nas outras telas com mais de uma tabela de campos (ex.: Pesagem). Média mantida: passo a mais (3 Tab, passando pelo + e pelo Conferido)."
+     "nota": "Juiz (C1-R02): reproduzido (empilhador-teclado-tabela.json passos 40-43: Enter grava ANSELMO na HAMB BOVINO e o cursor fica lá; ↓ também; passo 52: ↑ na 1ª linha do Peso não sai). O ERRADO: no Detalhado, Unitário e Peso são duas tabelas, e o laço que procura a linha de baixo ou de cima (ui.js:117) só olha a mesma tabela; sem linha, o tratador sai sem fazer nada (ui.js:123). O CERTO: Enter e ↓ no 'Quem desceu' da última linha do Unitário levam ao 'Quem desceu' da 1ª linha do Peso; ↑ na 1ª linha do Peso volta à última do Unitário; pelo mesmo laço, a coluna Conferido para no mesmo lugar e deve seguir igual. Se o conserto for no ui.js (vale para todas as telas), conferir o efeito nas outras telas com mais de uma tabela de campos (ex.: Pesagem). Média mantida: passo a mais (3 Tab, passando pelo + e pelo Conferido)."
     },
     {
      "quando": "2026-12-19T17:04:00.365Z",
@@ -4033,7 +4033,7 @@
      "status": "corrigido",
      "por": "claude",
      "rodada": "C1-R02",
-     "nota": "v0.29.9: ↓ e Enter na última linha do Unitário seguem para a 1ª do Peso (mesmo tipo de campo) e ↑ na 1ª do Peso volta. Só no Empilhador: na Pesagem (uma tabela por loja) passar de uma loja para a outra com ↓ fica para o Thiago decidir. T-074 falha na v0.29.8 e passa; T-051 passa nos passos 41 e 43."
+     "nota": "v0.29.9: ↓ e Enter na última linha do Unitário seguem para a 1ª do Peso (mesmo tipo de campo) e ↑ na 1ª do Peso volta. Só no Empilhador: na Pesagem (uma tabela por loja) passar de uma loja para a outra com ↓ fica para o Tobias decidir. T-074 falha na v0.29.8 e passa; T-051 passa nos passos 41 e 43."
     },
     {
      "quando": "2026-12-20T03:57:37.368Z",
@@ -4051,8 +4051,8 @@
     }
    ],
    "ref": [],
-   "detalhe": "Enter e ↓ gravam e descem na mesma coluna dentro do Unitário (certo). Na HAMB BOVINO, última linha do Unitário, o Enter grava (ADRIANO ficou) mas o cursor fica no mesmo campo, sem aviso; ↓ também não sai do lugar. ↑ na 1ª linha do Peso também não volta para o Unitário. Para seguir é preciso Tab, Tab, Tab (passa pelo + — um Enter ali abre uma linha de ressuprimento — e pelo Conferido). Causa: o tratamento de setas/Enter do ui.js procura a próxima linha só dentro da mesma tabela, e o Unitário e o Peso são duas tabelas da mesma lista. O robo.cjs tabelas não pega porque testa cada tabela sozinha. Gravidade: média por ser passo a mais (régua de gravidade); não grava nada errado.",
-   "esperado": "Padrão de planilha do Tribunal (Enter grava e desce na mesma coluna; pedido do Thiago de 06/12, setas e Enter andam entre os campos de preencher): a coluna Quem desceu é uma só na tela, então Enter/↓ na última linha do Unitário vai para o Quem desceu da 1ª linha do Peso, e ↑ volta.",
+   "detalhe": "Enter e ↓ gravam e descem na mesma coluna dentro do Unitário (certo). Na HAMB BOVINO, última linha do Unitário, o Enter grava (ANSELMO ficou) mas o cursor fica no mesmo campo, sem aviso; ↓ também não sai do lugar. ↑ na 1ª linha do Peso também não volta para o Unitário. Para seguir é preciso Tab, Tab, Tab (passa pelo + — um Enter ali abre uma linha de ressuprimento — e pelo Conferido). Causa: o tratamento de setas/Enter do ui.js procura a próxima linha só dentro da mesma tabela, e o Unitário e o Peso são duas tabelas da mesma lista. O robo.cjs tabelas não pega porque testa cada tabela sozinha. Gravidade: média por ser passo a mais (régua de gravidade); não grava nada errado.",
+   "esperado": "Padrão de planilha do Tribunal (Enter grava e desce na mesma coluna; pedido do Tobias de 06/12, setas e Enter andam entre os campos de preencher): a coluna Quem desceu é uma só na tela, então Enter/↓ na última linha do Unitário vai para o Quem desceu da 1ª linha do Peso, e ↑ volta.",
    "obtido": "O cursor fica na HAMB BOVINO depois do Enter e do ↓.",
    "evidencia": "cenário .tribunal/cenarios/C1-R02/empilhador-teclado-tabela.json passos 37-43 (Enter e ↓ na última linha: passos 41 e 43 falham) e 45 (3 Tab até o Peso) — rastro: .tribunal/evidencias/20261219-022008-empilhador-teclado-na-tabela-chegar-pelo-menu-seta/rastro.md",
    "sugestao": "No ui.js, quando não houver linha seguinte na tabela, procurar a mesma coluna (mesmo cabeçalho, ou o mesmo data-desc/data-emp) na próxima tabela da mesma tela; o mesmo para ↑ na primeira linha."
@@ -4789,7 +4789,7 @@
    "id": "F-075",
    "tipo": "teclado",
    "tela": "separacao",
-   "titulo": "Separação: 'escolher ▾' abre os 16 nomes da equipe mas o cursor fica no 'fechar ▴', que vem depois deles — marcar o KELVIN custou 13 Shift+Tab e voltar ao 'fechar ▴' mais 13 Tab",
+   "titulo": "Separação: 'escolher ▾' abre os 16 nomes da equipe mas o cursor fica no 'fechar ▴', que vem depois deles — marcar o KLEBER custou 13 Shift+Tab e voltar ao 'fechar ▴' mais 13 Tab",
    "severidade": "media",
    "status": "verificado",
    "origem": "testador",
@@ -4809,7 +4809,7 @@
      "status": "aberto",
      "por": "juiz",
      "rodada": "C1-R02",
-     "nota": "Reproduzido pelo Juiz na v0.29.8 (navegacao rodado de novo com --relogio 2026-12-18T22:30:00, rastro 20261219-161216: 13 Shift+Tab até o KELVIN e 13 Tab de volta; quem-separou-12-lojas, rastro 20261219-161227: de 4 a 16 Shift+Tab por loja). Média mantida (passo a mais, sem perder dado). O QUE ESTÁ ERRADO: operacao.js:115-118 escreve os 16 nomes ANTES do botão 'escolher ▾ / fechar ▴'; o cursor fica no botão depois do Enter (certo, como decidido na v0.29.8), mas os nomes ficam para trás dele e o botão desce, às vezes para fora da área visível (12 lojas, passo 21). O CERTO: o botão vem antes dos nomes; depois do Enter o cursor continua no botão, que não muda de lugar, e o Tab anda para a frente pelos nomes (THIAGO a 1 Tab, KELVIN a 4); Shift+Tab volta ao botão para fechar. ATENÇÃO para quem verificar: os cenários navegacao (T-064) e quem-separou-12-lojas (T-065) chegam aos nomes com Shift+Tab; depois do conserto isso vira Tab e eles precisam de ajuste (falhar ali não é regressão)."
+     "nota": "Reproduzido pelo Juiz na v0.29.8 (navegacao rodado de novo com --relogio 2026-12-18T22:30:00, rastro 20261219-161216: 13 Shift+Tab até o KLEBER e 13 Tab de volta; quem-separou-12-lojas, rastro 20261219-161227: de 4 a 16 Shift+Tab por loja). Média mantida (passo a mais, sem perder dado). O QUE ESTÁ ERRADO: operacao.js:115-118 escreve os 16 nomes ANTES do botão 'escolher ▾ / fechar ▴'; o cursor fica no botão depois do Enter (certo, como decidido na v0.29.8), mas os nomes ficam para trás dele e o botão desce, às vezes para fora da área visível (12 lojas, passo 21). O CERTO: o botão vem antes dos nomes; depois do Enter o cursor continua no botão, que não muda de lugar, e o Tab anda para a frente pelos nomes (TOBIAS a 1 Tab, KLEBER a 4); Shift+Tab volta ao botão para fechar. ATENÇÃO para quem verificar: os cenários navegacao (T-064) e quem-separou-12-lojas (T-065) chegam aos nomes com Shift+Tab; depois do conserto isso vira Tab e eles precisam de ajuste (falhar ali não é regressão)."
     },
     {
      "quando": "2026-12-19T17:04:00.659Z",
@@ -4828,10 +4828,10 @@
      "nota": "T-077 passa."
     }
    ],
-   "detalhe": "Loja 1, 'Separaram (unidades)': Enter no 'escolher ▾' abre a lista (16 botões, de THIAGO a MATHEUS LIMA) e o cursor fica no mesmo botão, que vira 'fechar ▴' e está depois dos nomes (operacao.js:115-118 escreve os nomes antes do botão). Para marcar o 4º nome (KELVIN) foram 13 Shift+Tab; para o 1º (THIAGO) seriam 16. Depois de marcar, voltar ao 'fechar ▴' para fechar a lista foram 13 Tab. O que funciona: Enter no nome marca e o cursor fica no nome. Cada loja tem 4 listas assim (Separaram, Conf. unid., Conf. total e Separaram o peso), e a lista aberta também soma Tab até a loja seguinte.",
+   "detalhe": "Loja 1, 'Separaram (unidades)': Enter no 'escolher ▾' abre a lista (16 botões, de TOBIAS a MARCELO LIMA) e o cursor fica no mesmo botão, que vira 'fechar ▴' e está depois dos nomes (operacao.js:115-118 escreve os nomes antes do botão). Para marcar o 4º nome (KLEBER) foram 13 Shift+Tab; para o 1º (TOBIAS) seriam 16. Depois de marcar, voltar ao 'fechar ▴' para fechar a lista foram 13 Tab. O que funciona: Enter no nome marca e o cursor fica no nome. Cada loja tem 4 listas assim (Separaram, Conf. unid., Conf. total e Separaram o peso), e a lista aberta também soma Tab até a loja seguinte.",
    "esperado": "Depois de abrir, o cursor vai para o 1º nome (ou o botão vem antes da lista), para o Tab andar para a frente pelos nomes.",
-   "obtido": "O cursor fica no 'fechar ▴', depois da lista; 13 Shift+Tab até o KELVIN e 13 Tab de volta.",
-   "evidencia": "cenário .tribunal/cenarios/C1-R02/separacao-navegacao.json passos 16-17 (Enter abre a lista, 16 nomes, e o cursor fica no 'fechar ▴'), passo 19 (13 Shift+Tab até o KELVIN), passo 22 (13 Tab de volta ao 'fechar ▴') — rastro .tribunal/evidencias/20261219-021717-separacao-chegar-pela-busca-entrar-na-1-loja-passa/rastro.md. Código: operacao.js:115-118.",
+   "obtido": "O cursor fica no 'fechar ▴', depois da lista; 13 Shift+Tab até o KLEBER e 13 Tab de volta.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R02/separacao-navegacao.json passos 16-17 (Enter abre a lista, 16 nomes, e o cursor fica no 'fechar ▴'), passo 19 (13 Shift+Tab até o KLEBER), passo 22 (13 Tab de volta ao 'fechar ▴') — rastro .tribunal/evidencias/20261219-021717-separacao-chegar-pela-busca-entrar-na-1-loja-passa/rastro.md. Código: operacao.js:115-118.",
    "sugestao": "Escrever o botão 'escolher ▾ / fechar ▴' antes dos nomes, ou mandar o cursor para o 1º nome ao abrir a lista."
   },
   {
@@ -4870,7 +4870,7 @@
      "quando": "2026-12-19T17:04:00.850Z",
      "status": "aberto",
      "por": "claude",
-     "nota": "v0.29.9: entrou a parte que o Juiz liberou — depois de Salvar um item fora da pré a tela vai para a loja dele, como no item de peso (T-070, passo 23). A tecla para pular de uma loja para a seguinte com 'Todas' continua com o Thiago."
+     "nota": "v0.29.9: entrou a parte que o Juiz liberou — depois de Salvar um item fora da pré a tela vai para a loja dele, como no item de peso (T-070, passo 23). A tecla para pular de uma loja para a seguinte com 'Todas' continua com o Tobias."
     },
     {
      "quando": "2026-12-19T17:04:09.855Z",
@@ -4934,7 +4934,7 @@
      "status": "aberto",
      "por": "juiz",
      "rodada": "C1-R02",
-     "nota": "Reproduzido pelo Juiz na v0.29.8 (quem-fez rodado de novo com --relogio 2026-12-18T22:30:00, rastro 20261219-161331, passos 20-26): Enter no RENATO grava, o cursor vai para a página e o Tab seguinte cai no THIAGO, o 1º nome. Média mantida, igual ao F-011. O QUE ESTÁ ERRADO: operacao.js:146 grava, chama desenhar() e troca o miolo da janela (innerHTML do qeCorpo), apagando o botão que tinha o cursor; o desenhar() não cuida do foco dentro da janela. O CERTO: depois de trocar o miolo, pôr o cursor no botão [data-qe=<nome>] que acabou de ser marcado ou desmarcado, como os nomes da equipe na tela (navegacao, passo 20). Critério: passo 23 do quem-fez passa e o Tab seguinte vai ao nome depois do RENATO."
+     "nota": "Reproduzido pelo Juiz na v0.29.8 (quem-fez rodado de novo com --relogio 2026-12-18T22:30:00, rastro 20261219-161331, passos 20-26): Enter no RAMIRO grava, o cursor vai para a página e o Tab seguinte cai no TOBIAS, o 1º nome. Média mantida, igual ao F-011. O QUE ESTÁ ERRADO: operacao.js:146 grava, chama desenhar() e troca o miolo da janela (innerHTML do qeCorpo), apagando o botão que tinha o cursor; o desenhar() não cuida do foco dentro da janela. O CERTO: depois de trocar o miolo, pôr o cursor no botão [data-qe=<nome>] que acabou de ser marcado ou desmarcado, como os nomes da equipe na tela (navegacao, passo 20). Critério: passo 23 do quem-fez passa e o Tab seguinte vai ao nome depois do RAMIRO."
     },
     {
      "quando": "2026-12-19T17:04:00.703Z",
@@ -4953,10 +4953,10 @@
      "nota": "T-079 passa."
     }
    ],
-   "detalhe": "Loja 2, 2º item, botão '+' da coluna Quem separou: a janela abre com o cursor no 'Pronto'; 11 Tab até o RENATO; Enter marca o RENATO (S.sepq certo), mas o cursor sai do botão e fica em lugar nenhum (o robô mostra '(nenhum campo: página)' com a janela aberta). O Tab seguinte vai para o THIAGO, o 1º nome: para marcar mais alguém é preciso andar a lista de novo. Causa: o Enter no nome grava e troca o conteúdo da janela ($('qeCorpo').innerHTML = corpo(), operacao.js:146), o botão com o cursor é apagado e nada põe o cursor no botão novo. Na própria tela, Enter num nome da equipe deixa o cursor no nome (cenário de navegação, passo 20).",
-   "esperado": "Depois do Enter, o cursor continua no botão do RENATO (agora marcado), como nos nomes da equipe na tela.",
-   "obtido": "Cursor em lugar nenhum; o Tab vai para o THIAGO.",
-   "evidencia": "cenário .tribunal/cenarios/C1-R02/separacao-quem-fez-o-item.json passos 18-26 (passo 21: Enter no RENATO, foco '(nenhum campo: página)'; passo 23 FALHOU; passos 25-26: o Tab vai para o THIAGO) — rastro .tribunal/evidencias/20261219-022913-separacao-quem-fez-cada-item-tirar-um-nome-do-item/rastro.md. Código: operacao.js:146.",
+   "detalhe": "Loja 2, 2º item, botão '+' da coluna Quem separou: a janela abre com o cursor no 'Pronto'; 11 Tab até o RAMIRO; Enter marca o RAMIRO (S.sepq certo), mas o cursor sai do botão e fica em lugar nenhum (o robô mostra '(nenhum campo: página)' com a janela aberta). O Tab seguinte vai para o TOBIAS, o 1º nome: para marcar mais alguém é preciso andar a lista de novo. Causa: o Enter no nome grava e troca o conteúdo da janela ($('qeCorpo').innerHTML = corpo(), operacao.js:146), o botão com o cursor é apagado e nada põe o cursor no botão novo. Na própria tela, Enter num nome da equipe deixa o cursor no nome (cenário de navegação, passo 20).",
+   "esperado": "Depois do Enter, o cursor continua no botão do RAMIRO (agora marcado), como nos nomes da equipe na tela.",
+   "obtido": "Cursor em lugar nenhum; o Tab vai para o TOBIAS.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R02/separacao-quem-fez-o-item.json passos 18-26 (passo 21: Enter no RAMIRO, foco '(nenhum campo: página)'; passo 23 FALHOU; passos 25-26: o Tab vai para o TOBIAS) — rastro .tribunal/evidencias/20261219-022913-separacao-quem-fez-cada-item-tirar-um-nome-do-item/rastro.md. Código: operacao.js:146.",
    "sugestao": "Em operacao.js:146, depois do innerHTML, focar o botão [data-qe=<nome>] que acabou de ser marcado ou desmarcado."
   },
   {
@@ -5296,7 +5296,7 @@
    "id": "F-084",
    "tipo": "melhoria",
    "tela": "empilhador",
-   "titulo": "Empilhador: uma letra em 'Quem desceu' escolhe calado o 1º nome da equipe que começa com ela — 'c' vira CASSIO (não CLEVERTON), 'r' RODOLFO, 'e' EMERSON, 'g' GIULIANO — e os pallets contam ponto para a pessoa errada",
+   "titulo": "Empilhador: uma letra em 'Quem desceu' escolhe calado o 1º nome da equipe que começa com ela — 'c' vira CAMILO (não CRISTOVAO), 'r' ROGERIO, 'e' EDVALDO, 'g' GILBERTO — e os pallets contam ponto para a pessoa errada",
    "severidade": "alta",
    "status": "verificado",
    "origem": "inovador",
@@ -5324,18 +5324,18 @@
      "status": "verificado",
      "por": "juiz",
      "rodada": "C1-R03",
-     "nota": "Sonda do Juiz: c, r, e, g não gravam e avisam as duas opções; 'wel' grava WELLINGTON."
+     "nota": "Sonda do Juiz: c, r, e, g não gravam e avisam as duas opções; 'wel' grava WASHINGTON."
     }
    ],
    "ref": [
     "F-056",
     "F-057"
    ],
-   "detalhe": "A tela diz 'o começo basta'. normNomes (pontos.js:212) pega o primeiro nome da lista da equipe que começa com o que foi digitado (eq.find(... indexOf(v) === 0)), sem ver se outro nome também começa assim. Com a equipe padrão (expedicao.js:4) há 4 começos ambíguos de uma letra: C (CASSIO, CLEVERTON), R (RODOLFO, RENATO), E (EMERSON, ENZO) e G (GIULIANO, GABRIEL). Sonda do Inovador na v0.29.9 (só teclado, estado-atacado.json): 'c' Enter, 'r' Enter, 'e' Enter, 'g' Enter nas 4 primeiras linhas gravam S.desceu = {1222732: CASSIO, 1120924: RODOLFO, 789043: EMERSON, 974335: GIULIANO}, sem nenhum aviso. Os pallets do produto vão para quem não desceu e, ao contrário do F-056, nem aparecem em 'Pallets que não contaram para ninguém', porque o nome existe. O Testador do Empilhador viu pelo código e deixou para o Diabo ('Não testou: começo de nome ambíguo'). Diferente do F-056 (nome que não bate com ninguém): aqui bate com mais de um.",
-   "esperado": "Começo que serve para mais de um nome não é completado: o campo fica marcado e o aviso diz 'C: CASSIO ou CLEVERTON? Digite mais letras'. Começo que serve para um nome só continua completando (k vira KELVIN). Heurística 5 de Nielsen (prevenção de erro).",
-   "obtido": "CASSIO, RODOLFO, EMERSON e GIULIANO gravados; avisos novos: 0.",
+   "detalhe": "A tela diz 'o começo basta'. normNomes (pontos.js:212) pega o primeiro nome da lista da equipe que começa com o que foi digitado (eq.find(... indexOf(v) === 0)), sem ver se outro nome também começa assim. Com a equipe padrão (expedicao.js:4) há 4 começos ambíguos de uma letra: C (CAMILO, CRISTOVAO), R (ROGERIO, RAMIRO), E (EDVALDO, ENOS) e G (GILBERTO, GERALDO). Sonda do Inovador na v0.29.9 (só teclado, estado-atacado.json): 'c' Enter, 'r' Enter, 'e' Enter, 'g' Enter nas 4 primeiras linhas gravam S.desceu = {1222732: CAMILO, 1120924: ROGERIO, 789043: EDVALDO, 974335: GILBERTO}, sem nenhum aviso. Os pallets do produto vão para quem não desceu e, ao contrário do F-056, nem aparecem em 'Pallets que não contaram para ninguém', porque o nome existe. O Testador do Empilhador viu pelo código e deixou para o Diabo ('Não testou: começo de nome ambíguo'). Diferente do F-056 (nome que não bate com ninguém): aqui bate com mais de um.",
+   "esperado": "Começo que serve para mais de um nome não é completado: o campo fica marcado e o aviso diz 'C: CAMILO ou CRISTOVAO? Digite mais letras'. Começo que serve para um nome só continua completando (k vira KLEBER). Heurística 5 de Nielsen (prevenção de erro).",
+   "obtido": "CAMILO, ROGERIO, EDVALDO e GILBERTO gravados; avisos novos: 0.",
    "evidencia": "Sonda /tmp/claude-0/s/518542198758/scratchpad/inov/sonda.json passos 20-31 (rastro .tribunal/evidencias/20261220-035558-inovador-sonda-c1-r02-enter-na-ultima-linha-atacad/rastro.md, passo 30); código pontos.js:212 e :235; expedicao.js:4; relatório do Testador do Empilhador C1-R02 ('Não testou').",
-   "sugestao": "Custo pequeno, junto com o F-056 (mesma função): em normNomes, se não há nome igual e há mais de um que começa com o texto, devolver o texto como está e avisar com os candidatos; o aviso do F-056 já marca o campo. Vale também para o nome do ressuprimento (pontos.js:231). Risco: quem digita 1 letra para nome único não muda; quem digita 'c' para CLEVERTON passa a precisar de 'cl'. Fonte: https://www.nngroup.com/articles/ten-usability-heuristics/ (5. Error prevention)."
+   "sugestao": "Custo pequeno, junto com o F-056 (mesma função): em normNomes, se não há nome igual e há mais de um que começa com o texto, devolver o texto como está e avisar com os candidatos; o aviso do F-056 já marca o campo. Vale também para o nome do ressuprimento (pontos.js:231). Risco: quem digita 1 letra para nome único não muda; quem digita 'c' para CRISTOVAO passa a precisar de 'cl'. Fonte: https://www.nngroup.com/articles/ten-usability-heuristics/ (5. Error prevention)."
   },
   {
    "id": "F-085",
@@ -5576,7 +5576,7 @@
    "id": "F-090",
    "tipo": "falha",
    "tela": "separacao",
-   "titulo": "Separação: o THIAGO (conferente automático) não sai de 'Separaram o peso' quando está sozinho — Enter no nome não faz nada e a Expedição continua com 'THIAGO 4' em Pesos",
+   "titulo": "Separação: o TOBIAS (conferente automático) não sai de 'Separaram o peso' quando está sozinho — Enter no nome não faz nada e a Expedição continua com 'TOBIAS 4' em Pesos",
    "severidade": "baixa",
    "status": "verificado",
    "origem": "auditor",
@@ -5610,17 +5610,17 @@
      "status": "verificado",
      "por": "juiz",
      "rodada": "C1-R03",
-     "nota": "T-089 passa (cenário ajustado: o 1º Enter já tira o THIAGO)."
+     "nota": "T-089 passa (cenário ajustado: o 1º Enter já tira o TOBIAS)."
     }
    ],
    "ref": [
     "T-089"
    ],
-   "detalhe": "Loja 1, pedido de exemplo: 'escolher ▾' do peso, Tab até THIAGO (aceso, padrão) e Enter: ele continua marcado, sem aviso. Causa: o clique tira o nome e grava a lista vazia (operacao.js:318 apaga S.colabP[l]), e equipeSep (operacao.js:78-81) devolve o THIAGO de novo quando a lista está vazia. Só sai se antes outra pessoa for marcada (marcar ENZO e depois tirar THIAGO funciona: passo 15).",
-   "esperado": "Decisão v0.9.9 (app_p2_decisoes.md linha 82): 'o conferente automático de PESOS, THIAGO, já vem marcado no peso; toca para tirar'.",
-   "obtido": "Enter no THIAGO sozinho não tira; botão continua aceso; Pesos da Expedição 'THIAGO 4'.",
-   "evidencia": "cenário .tribunal/cenarios/C1-R02/auditor-separacao-tirar-thiago-do-peso.json passos 8-11 (rastro .tribunal/evidencias/20261220-035927-auditor-separacao-o-thiago-conferente-automatico-n/rastro.md); operacao.js:78-81 e :318",
-   "sugestao": "Guardar 'ninguém' explícito (ex.: S.colabP[l] = '—') quando o THIAGO for tirado sozinho, ou avisar 'marque quem separou o peso antes de tirar o THIAGO'."
+   "detalhe": "Loja 1, pedido de exemplo: 'escolher ▾' do peso, Tab até TOBIAS (aceso, padrão) e Enter: ele continua marcado, sem aviso. Causa: o clique tira o nome e grava a lista vazia (operacao.js:318 apaga S.colabP[l]), e equipeSep (operacao.js:78-81) devolve o TOBIAS de novo quando a lista está vazia. Só sai se antes outra pessoa for marcada (marcar ENOS e depois tirar TOBIAS funciona: passo 15).",
+   "esperado": "Decisão v0.9.9 (app_p2_decisoes.md linha 82): 'o conferente automático de PESOS, TOBIAS, já vem marcado no peso; toca para tirar'.",
+   "obtido": "Enter no TOBIAS sozinho não tira; botão continua aceso; Pesos da Expedição 'TOBIAS 4'.",
+   "evidencia": "cenário .tribunal/cenarios/C1-R02/auditor-separacao-tirar-tobias-do-peso.json passos 8-11 (rastro .tribunal/evidencias/20261220-035927-auditor-separacao-o-tobias-conferente-automatico-n/rastro.md); operacao.js:78-81 e :318",
+   "sugestao": "Guardar 'ninguém' explícito (ex.: S.colabP[l] = '—') quando o TOBIAS for tirado sozinho, ou avisar 'marque quem separou o peso antes de tirar o TOBIAS'."
   },
   {
    "id": "F-091",
@@ -5770,7 +5770,7 @@
    ],
    "detalhe": "focoSeguro (ui.js) só manda o cursor ao Cancelar quando o 1º botão tem a classe 'dng'. Estas janelas substituem o dia (e às vezes os cadastros) e têm o 1º botão azul ('pri'), então abrem nele: backup.js:162 'Restaurar a cópia de …?' (Cadastros → Backup e importação → cópias do navegador; substitui dia e cadastros), cadastros.js:98 'Restaurar backup de …?' (arquivo .json; substitui dia e cadastros), turnos.js:95 'Abrir o turno de …?' (Histórico de dias; o turno aberto sai da tela), triagem.js:246 'Trocar pelo pedido de exemplo?' (o botão escondido do F-016). Provado pelo robô na 1ª: Enter no 'Restaurar' da linha abre a janela com o cursor em 'Restaurar' e o 2º Enter restaura: S.resp volta de 'TESTE DIABO' para o da cópia, aviso 'Cópia restaurada.'. As outras 3 pelo código (mesmo janela() sem focoEm e 1º botão 'pri'). Atenuante: as restaurações guardam uma cópia antes (copiaAntes) e o Abrir turno guarda o turno aberto no Histórico, então dá para voltar — mas a pessoa precisa saber que trocou. A decisão da v0.29.9 diz 'janela que apaga começa no Cancelar … e as outras janelas cujo 1º botão é vermelho': trocar o dia inteiro é apagar o dia da tela.",
    "esperado": "Toda janela que apaga, troca ou substitui dados abre no Cancelar (regra pedida no F-055), não só as de botão vermelho: marcar estas com 'dng' ou passar focoEm com o índice do Cancelar.",
-   "obtido": "Cursor em 'Restaurar'; Enter, Enter troca o dia pela cópia (S.resp 'TESTE DIABO' → 'Thiago Wesle').",
+   "obtido": "Cursor em 'Restaurar'; Enter, Enter troca o dia pela cópia (S.resp 'TESTE DIABO' → 'Tobias Silva').",
    "evidencia": "cenário .tribunal/cenarios/C1-R02/diabo-restaurar-copia-enter-duas-vezes.json passos 13-18 (passo 15 FALHOU: cursor em 'Restaurar'; passo 16: 'Cópia restaurada.'; passo 18 FALHOU) — rastro .tribunal/evidencias/20261220-040032-diabo-cadastros-copias-do-navegador-enter-duas-vez/rastro.md; código ui.js focoSeguro, backup.js:162, cadastros.js:98, turnos.js:95, triagem.js:246",
    "sugestao": "Em focoSeguro, tratar também janelas com botão que substitui (ou trocar a classe desses botões para 'dng'); ou passar focoEm nas 4 chamadas."
   },
@@ -5853,11 +5853,11 @@
     "T-049",
     "F-060"
    ],
-   "detalhe": "O 'Quem desceu' (e o 'quem ressupriu') tem lista de sugestões (list=dlDesceu). O robô roda sem a lista (headless), então 'wel' + ↓ grava e desce (T-051 passo 13; T-074 e o F-060 usam Enter e ↓ logo depois de digitar). No Chrome de verdade a lista abre enquanto se digita e, aberta, fica com as teclas: no código do Chromium (main, chrome/browser/ui/views/autofill/popup/popup_view_views.cc, PopupViewViews::HandleKeyPressEvent) VKEY_DOWN e VKEY_UP retornam true (mudam a sugestão marcada); com uma sugestão marcada o Enter é aceito pela lista (popup_row_view.cc, PopupRowView::HandleKeyPressEvent → Accept); e content/browser/renderer_host/render_widget_host_impl.cc ('If a listener handles the event, it should not be propagated to the renderer') não entrega à página a tecla que a lista usou. Então, no PC do turno: 'wel' + ↓ marca WELLINGTON na lista em vez de descer; ↓ ↓ + Enter preenche a 2ª sugestão; e é preciso outro Enter para gravar e descer. A contagem de 155 teclas do T-049 e o 'Enter/↓ do Unitário para o Peso' do F-060 valem para o robô; no Chrome pode ser outra.",
+   "detalhe": "O 'Quem desceu' (e o 'quem ressupriu') tem lista de sugestões (list=dlDesceu). O robô roda sem a lista (headless), então 'wel' + ↓ grava e desce (T-051 passo 13; T-074 e o F-060 usam Enter e ↓ logo depois de digitar). No Chrome de verdade a lista abre enquanto se digita e, aberta, fica com as teclas: no código do Chromium (main, chrome/browser/ui/views/autofill/popup/popup_view_views.cc, PopupViewViews::HandleKeyPressEvent) VKEY_DOWN e VKEY_UP retornam true (mudam a sugestão marcada); com uma sugestão marcada o Enter é aceito pela lista (popup_row_view.cc, PopupRowView::HandleKeyPressEvent → Accept); e content/browser/renderer_host/render_widget_host_impl.cc ('If a listener handles the event, it should not be propagated to the renderer') não entrega à página a tecla que a lista usou. Então, no PC do turno: 'wel' + ↓ marca WASHINGTON na lista em vez de descer; ↓ ↓ + Enter preenche a 2ª sugestão; e é preciso outro Enter para gravar e descer. A contagem de 155 teclas do T-049 e o 'Enter/↓ do Unitário para o Peso' do F-060 valem para o robô; no Chrome pode ser outra.",
    "esperado": "Antes de dar o teclado do Empilhador como verificado, conferir no Chrome instalado: digitar 'wel', ↓, Enter, ↓ na coluna Quem desceu e anotar o que fica gravado e onde o cursor para (e o mesmo na última linha do Unitário).",
    "obtido": "Não dá para provar aqui: o Chromium headless do robô não mostra a lista de sugestões.",
    "evidencia": "cenários .tribunal/cenarios/C1-R02/empilhador-teclado-tabela.json passo 13 e .tribunal/cenarios/C1-R02-correcoes/empilhador-enter-passa-do-unitario-para-o-peso.json; pontos.js (input list=dlDesceu); fonte do Chromium citada no detalhe (baixada em 20/12/2026 de raw.githubusercontent.com/chromium/chromium/main)",
-   "sugestao": "Se o ↓ for comido pela lista, avaliar autocomplete próprio (o app já completa 'wel' → WELLINGTON ao sair do campo) e tirar o list= do campo, ou documentar Tab como o jeito de seguir."
+   "sugestao": "Se o ↓ for comido pela lista, avaliar autocomplete próprio (o app já completa 'wel' → WASHINGTON ao sair do campo) e tirar o list= do campo, ou documentar Tab como o jeito de seguir."
   },
   {
    "id": "F-096",
@@ -6556,16 +6556,16 @@
      "status": "verificado",
      "por": "juiz",
      "rodada": "C1-R03",
-     "nota": "Re-testado (C1-R03, 2ª passada, v0.29.11 em git diff). T-094 passa. Ajuste honesto: a conferência final (CLEVERTON) é a mesma, só mudou onde o cursor cai. Um Enter a mais no + só cria linha vazia."
+     "nota": "Re-testado (C1-R03, 2ª passada, v0.29.11 em git diff). T-094 passa. Ajuste honesto: a conferência final (CRISTOVAO) é a mesma, só mudou onde o cursor cai. Um Enter a mais no + só cria linha vazia."
     }
    ],
    "ref": [
     "F-058",
     "T-094"
    ],
-   "detalhe": "Sobra do F-058 apontada pelo Diabo e ainda reproduzida na v0.29.10 (T-094 falha no passo 13): quem digita 'kel' + Tab achando que está numa linha nova troca CLEVERTON por KELVIN. Média: o nome trocado fica à vista, mas não há aviso.",
+   "detalhe": "Sobra do F-058 apontada pelo Diabo e ainda reproduzida na v0.29.10 (T-094 falha no passo 13): quem digita 'kel' + Tab achando que está numa linha nova troca CRISTOVAO por KLEBER. Média: o nome trocado fica à vista, mas não há aviso.",
    "esperado": "Depois de tirar a linha, o cursor vai para o + do produto ou outro lugar onde digitar não troca o nome.",
-   "obtido": "S.desceu passa de CLEVERTON para KELVIN.",
+   "obtido": "S.desceu passa de CRISTOVAO para KLEBER.",
    "evidencia": "cenário .tribunal/cenarios/C1-R02/diabo-ressuprimento-depois-de-tirar.json passo 13"
   },
   {
@@ -8779,7 +8779,7 @@
      "nota": "apaga-backspace e apaga-botao passam: célula intacta. Ver o achado novo sobre Delete ignorado com o cursor em botão"
     }
    ],
-   "detalhe": "Com a célula marcada na grade, o painel grava com Enter e o cursor vai para a página (ou para um botão). Um Backspace para corrigir o número, ou Delete com o foco no botão Lançar/PDF, apaga todos os nomes da célula (KELVIN 13, JORGE 12, PEDRO 8 virou vazio). Sem aviso nem confirmação. Critica: perde dado sem avisar. expedicao.js:587-594 só exclui INPUT/SELECT/TEXTAREA.",
+   "detalhe": "Com a célula marcada na grade, o painel grava com Enter e o cursor vai para a página (ou para um botão). Um Backspace para corrigir o número, ou Delete com o foco no botão Lançar/PDF, apaga todos os nomes da célula (KLEBER 13, JONAS 12, PAULO 8 virou vazio). Sem aviso nem confirmação. Critica: perde dado sem avisar. expedicao.js:587-594 só exclui INPUT/SELECT/TEXTAREA.",
    "esperado": "Não apagar quando o foco está num botão; avisar o que foi apagado e permitir desfazer (decisão v0.8: Delete apaga a célula).",
    "obtido": "Célula vazia, sem aviso.",
    "evidencia": "cenário .tribunal/cenarios/C1-R05/expedicao-apaga-backspace.json passos 13-17; e expedicao-apaga-botao.json passos 6-11 (rastro: .tribunal/evidencias/20261224-215527-expedicao-backspace-depois-do-enter-apaga-a-celula/rastro.md)"
@@ -8819,7 +8819,7 @@
      "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
-   "detalhe": "Pesar um lote (312,5), lançar KELVIN 12 na Expedição, apagar a célula e apertar Ctrl+Z: a célula não volta, o peso da Pesagem some e a Expedição do dia volta ao estado antigo; aviso diz só 'Desfeito'. Causa: gravarCel (expedicao.js:352-359), KG (linha 564) e lancarKg chamam salvar() e não mudou(), então não entram na pilha do Desfazer (core.js:154-172). Diferente do F-023 (aviso não diz o que desfez): aqui a mudança da Expedição nem entra na pilha.",
+   "detalhe": "Pesar um lote (312,5), lançar KLEBER 12 na Expedição, apagar a célula e apertar Ctrl+Z: a célula não volta, o peso da Pesagem some e a Expedição do dia volta ao estado antigo; aviso diz só 'Desfeito'. Causa: gravarCel (expedicao.js:352-359), KG (linha 564) e lancarKg chamam salvar() e não mudou(), então não entram na pilha do Desfazer (core.js:154-172). Diferente do F-023 (aviso não diz o que desfez): aqui a mudança da Expedição nem entra na pilha.",
    "esperado": "Ctrl+Z volta o último lançamento da Expedição (decisão do Desfazer, 14/12).",
    "obtido": "Célula continua apagada e o peso 312,5 sumiu.",
    "evidencia": "cenário .tribunal/cenarios/C1-R05/expedicao-ctrlz.json passos 25-27 (rastro: .tribunal/evidencias/20261224-215629-expedicao-ctrl-z-nao-desfaz-o-lancamento-e-desfaz-/rastro.md)"
@@ -8905,9 +8905,9 @@
      "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
-   "detalhe": "Selecionar a célula, marcar KELVIN, digitar 1,5 e Enter: grava KELVIN 15. O campo apaga qualquer caractere que não é dígito (expedicao.js:453 e 585), então vírgula ou ponto multiplicam a contagem. Critica: grava dado errado sem avisar.",
+   "detalhe": "Selecionar a célula, marcar KLEBER, digitar 1,5 e Enter: grava KLEBER 15. O campo apaga qualquer caractere que não é dígito (expedicao.js:453 e 585), então vírgula ou ponto multiplicam a contagem. Critica: grava dado errado sem avisar.",
    "esperado": "Recusar ou avisar; não transformar 1,5 em 15.",
-   "obtido": "KELVIN 15, sem aviso.",
+   "obtido": "KLEBER 15, sem aviso.",
    "evidencia": "cenário .tribunal/cenarios/C1-R05/expedicao-qtd-virgula.json passos 12-14 (rastro: .tribunal/evidencias/20261224-215604-expedicao-virgula-ou-ponto-na-quantidade-do-painel/rastro.md)"
   },
   {
@@ -8959,7 +8959,7 @@
      "nota": "enter-separado, enter-botoes-painel e enter-pdf passam (PDF baixado no rastro). Efeito colateral registrado em achado novo"
     }
    ],
-   "detalhe": "Depois de qualquer seleção na grade, Enter num botão é capturado (expedicao.js:595, preventDefault) e o cursor pula para a caixinha do THIAGO no painel. Testado: 'Separado (+)' não liga e WELLINGTON 3 entra como mesmo grupo (total da loja 12 em vez de 15); 'Grupos separados' não muda; 'PDF do dia' não baixa. Pelo mesmo trecho de código valem 'Fechar', 'Limpar célula', 'Aplicar em todas' e ‹ › (não testados um a um). Espaço não foi testado.",
+   "detalhe": "Depois de qualquer seleção na grade, Enter num botão é capturado (expedicao.js:595, preventDefault) e o cursor pula para a caixinha do TOBIAS no painel. Testado: 'Separado (+)' não liga e WASHINGTON 3 entra como mesmo grupo (total da loja 12 em vez de 15); 'Grupos separados' não muda; 'PDF do dia' não baixa. Pelo mesmo trecho de código valem 'Fechar', 'Limpar célula', 'Aplicar em todas' e ‹ › (não testados um a um). Espaço não foi testado.",
    "esperado": "Enter num botão aciona o botão.",
    "obtido": "O foco vai para o painel e o botão não faz nada.",
    "evidencia": "cenário .tribunal/cenarios/C1-R05/expedicao-enter-separado.json passos 6-19; expedicao-enter-botoes-painel.json passos 7-14; PDF: o cenário removido foi substituído por estes (rastro: .tribunal/evidencias/20261224-215539-expedicao-enter-em-separado-nao-liga-o-modo-quando/rastro.md)"
@@ -9013,7 +9013,7 @@
      "nota": "conferente-volta e grade-esc passam"
     }
    ],
-   "detalhe": "Selecionar Conf. unidades, Enter, marcar ENZO: Enter e Esc não saem da lista; ↓ anda entre os nomes (parou em MATHEUS LIMA) e a célula marcada não muda. A saída é Tab até um botão. Esc só funciona com o foco fora de campo (expedicao.js:589).",
+   "detalhe": "Selecionar Conf. unidades, Enter, marcar ENOS: Enter e Esc não saem da lista; ↓ anda entre os nomes (parou em MARCELO LIMA) e a célula marcada não muda. A saída é Tab até um botão. Esc só funciona com o foco fora de campo (expedicao.js:589).",
    "esperado": "Esc no painel devolve o cursor à grade (decisão v0.8: setas/Delete/Esc no teclado).",
    "obtido": "Esc não faz nada.",
    "evidencia": "cenário .tribunal/cenarios/C1-R05/expedicao-conferente-volta.json passos 14-19 (e expedicao-grade-esc.json para o campo de itens) (rastro: .tribunal/evidencias/20261224-215557-expedicao-marcar-conferente-na-grade-e-voltar-para/rastro.md)"
@@ -9053,7 +9053,7 @@
      "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
-   "detalhe": "KG: 31250000 + Enter grava sem aviso. Lançar por colaborador: '2:1500' grava THIAGO 1500 sem aviso (rapido-erros.json passo 19).",
+   "detalhe": "KG: 31250000 + Enter grava sem aviso. Lançar por colaborador: '2:1500' grava TOBIAS 1500 sem aviso (rapido-erros.json passo 19).",
    "esperado": "Aviso ou confirmação para valor fora do normal.",
    "obtido": "Gravado sem aviso.",
    "evidencia": "cenário .tribunal/cenarios/C1-R05/expedicao-kg-absurdo.json passos 7-10 (rastro: .tribunal/evidencias/20261224-215609-expedicao-peso-absurdo-no-kg/rastro.md)"
@@ -9062,7 +9062,7 @@
    "id": "F-166",
    "tipo": "falha",
    "tela": "expedicao",
-   "titulo": "Expedição: F5 perde o que ainda não teve Enter e o Lançar por colaborador volta para THIAGO / Separador / Junto",
+   "titulo": "Expedição: F5 perde o que ainda não teve Enter e o Lançar por colaborador volta para TOBIAS / Separador / Junto",
    "severidade": "baixa",
    "status": "corrigido",
    "origem": "testador",
@@ -9093,9 +9093,9 @@
      "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
-   "detalhe": "F5 com 312,5 no KG sem Enter: não grava. F5 com RENATO escolhido e '1:4 2:6' digitado: o texto some e o colaborador volta para THIAGO, então quem continuar digitando lança no nome errado.",
+   "detalhe": "F5 com 312,5 no KG sem Enter: não grava. F5 com RAMIRO escolhido e '1:4 2:6' digitado: o texto some e o colaborador volta para TOBIAS, então quem continuar digitando lança no nome errado.",
    "esperado": "O digitado continua (ou ao menos o colaborador escolhido).",
-   "obtido": "Campo vazio, THIAGO selecionado.",
+   "obtido": "Campo vazio, TOBIAS selecionado.",
    "evidencia": "cenário .tribunal/cenarios/C1-R05/expedicao-trocar-dia.json passos 23-26; expedicao-kg-f5.json passos 6-10 (rastro: .tribunal/evidencias/20261224-215424-expedicao-trocar-de-dia-repetir-conferentes-e-f5-s/rastro.md)"
   },
   {
@@ -9122,7 +9122,7 @@
      "status": "aberto",
      "por": "juiz",
      "rodada": "C1-R05",
-     "nota": "reproduzido: KELVIN 5, JORGE 5 + PEDRO 3 (8 itens) vira 14 ao mudar só o PEDRO"
+     "nota": "reproduzido: KLEBER 5, JONAS 5 + PAULO 3 (8 itens) vira 14 ao mudar só o PAULO"
     },
     {
      "quando": "2026-12-25T15:05:58.387Z",
@@ -9133,9 +9133,9 @@
      "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
-   "detalhe": "O painel só sabe 'mesmo grupo' ou 'grupos separados'. Célula com os dois (KELVIN 5, JORGE 5 + PEDRO 3 = 8 itens): ao trocar PEDRO para 4, tudo vira grupo separado. Célula com o mesmo nome em 2 grupos (formato que a própria Separação gera, decisão linha 92) também se perde: lerPainel guarda 1 número por nome.",
-   "esperado": "9 itens no Separador (só o PEDRO muda). Decisões: vírgula vale o maior, '+' soma (linhas 8 e 92).",
-   "obtido": "KELVIN 5 + JORGE 5 + PEDRO 4 = 14 itens.",
+   "detalhe": "O painel só sabe 'mesmo grupo' ou 'grupos separados'. Célula com os dois (KLEBER 5, JONAS 5 + PAULO 3 = 8 itens): ao trocar PAULO para 4, tudo vira grupo separado. Célula com o mesmo nome em 2 grupos (formato que a própria Separação gera, decisão linha 92) também se perde: lerPainel guarda 1 número por nome.",
+   "esperado": "9 itens no Separador (só o PAULO muda). Decisões: vírgula vale o maior, '+' soma (linhas 8 e 92).",
+   "obtido": "KLEBER 5 + JONAS 5 + PAULO 4 = 14 itens.",
    "evidencia": "cenário .tribunal/cenarios/C1-R05/auditor-painel-grupo-misto.json; expedicao.js lerPainel/desenharPainel",
    "sugestao": "Preservar o grupo de cada nome ao editar; com célula mista, editar no lugar em vez de remontar."
   },
@@ -9174,7 +9174,7 @@
      "nota": "corrigido até a v0.29.23; cenário passa; falta o Juiz conferir"
     }
    ],
-   "detalhe": "Puxa o turno atual (S) e grava em expData (o dia escolhido na lista), sem conferir se são o mesmo. A janela mostra a data do turno, não a data de destino, e vem marcada 'Somar'. Também preenche Pesos (THIAGO n) no dia errado.",
+   "detalhe": "Puxa o turno atual (S) e grava em expData (o dia escolhido na lista), sem conferir se são o mesmo. A janela mostra a data do turno, não a data de destino, e vem marcada 'Somar'. Também preenche Pesos (TOBIAS n) no dia errado.",
    "esperado": "Lançar só no dia do turno, ou avisar as duas datas antes de gravar.",
    "obtido": "Dia 17/12 (100 kg) passou a 8.389,31 kg; o mesmo peso continua em 18/12: contado duas vezes no Painel.",
    "evidencia": "cenário .tribunal/cenarios/C1-R05/auditor-puxar-outro-dia.json; expedicao.js evento expApp",
@@ -9245,7 +9245,7 @@
      "status": "aberto",
      "por": "juiz",
      "rodada": "C1-R05",
-     "nota": "reproduzido: KELVIN some do ranking (24 itens) e dia 16/12 mostra FORA DA EQUIPE. Os lançamentos das células ficam e voltam ao recolocar o nome. A decisão linha 48 não fala do histórico: confirmar o esperado com o dono"
+     "nota": "reproduzido: KLEBER some do ranking (24 itens) e dia 16/12 mostra FORA DA EQUIPE. Os lançamentos das células ficam e voltam ao recolocar o nome. A decisão linha 48 não fala do histórico: confirmar o esperado com o dono"
     },
     {
      "quando": "2026-12-25T15:05:58.568Z",
@@ -9258,7 +9258,7 @@
    ],
    "detalhe": "calcExp só credita quem está na equipe atual. Quem saiu some dos períodos passados e os dias antigos ganham alerta 'FORA DA EQUIPE' (pendências). Salva sem aviso. 'Trazer planilha' também troca a equipe inteira pela da aba CONFIG (expedicao.js importarPlanilhaExp). Volta se o nome for recolocado igual.",
    "esperado": "Histórico continua contando quem fez; a equipe só define a lista para lançar (decisão linha 48).",
-   "obtido": "KELVIN tinha 24 itens e 2 conferências; depois de salvar, não aparece e o dia 16/12 mostra 'KELVIN FORA DA EQUIPE'.",
+   "obtido": "KLEBER tinha 24 itens e 2 conferências; depois de salvar, não aparece e o dia 16/12 mostra 'KLEBER FORA DA EQUIPE'.",
    "evidencia": "cenário .tribunal/cenarios/C1-R05/auditor-equipe-tirar-nome.json; expedicao.js calcExp",
    "sugestao": "Creditar também nomes com lançamento e não alertar em dia anterior à saída."
   },
@@ -9286,7 +9286,7 @@
      "status": "aberto",
      "por": "juiz",
      "rodada": "C1-R05",
-     "nota": "reproduzido: Conf. peso para PEDRO nas lojas 2, 3 e 6, sem Pesos"
+     "nota": "reproduzido: Conf. peso para PAULO nas lojas 2, 3 e 6, sem Pesos"
     },
     {
      "quando": "2026-12-25T17:07:49.244Z",
@@ -9299,7 +9299,7 @@
    ],
    "detalhe": "Aplica em toda loja atendida, inclusive só de unidades. Cada uma vira 1 conferência (e ponto) para a pessoa. O botão é o mesmo para Conf. unidades, onde o inverso acontece com loja só de peso (não provado).",
    "esperado": "Conf. peso confere a coluna Pesos (decisão linha 153).",
-   "obtido": "PEDRO recebeu 4 conferências de peso; 3 lojas (2, 3, 6) não têm Pesos.",
+   "obtido": "PAULO recebeu 4 conferências de peso; 3 lojas (2, 3, 6) não têm Pesos.",
    "evidencia": "cenário .tribunal/cenarios/C1-R05/auditor-conf-peso-sem-pesos.json; expedicao.js evento pnTodas",
    "sugestao": "Em Conf. peso aplicar só onde há Pesos; em Conf. unidades só onde há Separador, Atacado ou FIFO."
   },
@@ -9508,7 +9508,7 @@
     "F-156",
     "F-159"
    ],
-   "detalhe": "Com uma célula marcada na Expedição: ir ao Painel, abrir a TV, Voltar (history.back no teste, equivale a Alt+seta esquerda ou ao botão voltar; a tecla física não foi testada). A TV fica aberta, telaAtual vira expedicao e a célula segue marcada. Dois Tab levam o cursor para a página e Delete apaga 'KELVIN 12, JORGE 12'. O aviso fica escondido atrás da TV. As setas também mexem na grade escondida (expedicao.js, escuta no document, não olha TV.on).",
+   "detalhe": "Com uma célula marcada na Expedição: ir ao Painel, abrir a TV, Voltar (history.back no teste, equivale a Alt+seta esquerda ou ao botão voltar; a tecla física não foi testada). A TV fica aberta, telaAtual vira expedicao e a célula segue marcada. Dois Tab levam o cursor para a página e Delete apaga 'KLEBER 12, JONAS 12'. O aviso fica escondido atrás da TV. As setas também mexem na grade escondida (expedicao.js, escuta no document, não olha TV.on).",
    "esperado": "Trocar de tela fecha a TV, e com a TV aberta a grade não recebe teclas.",
    "obtido": "Célula apagada sem se ver.",
    "evidencia": "cenário .tribunal/cenarios/C1-R05/diabo-tv-voltar-apaga.json passos 14-21",
@@ -9552,7 +9552,7 @@
    "ref": [
     "F-164"
    ],
-   "detalhe": "Célula com 'KELVIN 12, JORGE 12, PEDRO 8'. No campo de registro: Ctrl+A, digitar KEL, Esc. O conserto do F-164 faz blur, o change grava 'KEL'. Sobra só o ponto de alerta. Ctrl+Z não recupera a Expedição (F-160). Tab fora do campo também gravaria, mas Esc é a tecla de desistir (Triagem e Separação desfazem com Esc).",
+   "detalhe": "Célula com 'KLEBER 12, JONAS 12, PAULO 8'. No campo de registro: Ctrl+A, digitar KEL, Esc. O conserto do F-164 faz blur, o change grava 'KEL'. Sobra só o ponto de alerta. Ctrl+Z não recupera a Expedição (F-160). Tab fora do campo também gravaria, mas Esc é a tecla de desistir (Triagem e Separação desfazem com Esc).",
    "esperado": "Esc volta o texto anterior e devolve o cursor à grade.",
    "obtido": "Texto pela metade gravado.",
    "evidencia": "cenário .tribunal/cenarios/C1-R05/diabo-esc-pntxt.json passos 10-14",
@@ -9721,13 +9721,13 @@
      "status": "verificado",
      "por": "juiz",
      "rodada": "C1-R05",
-     "nota": "diabo-delete-outra-tela: o aviso diz 'O Conf. peso saiu junto.'. A conferência do cenário exige o nome THIAGO, mais do que o achado pediu: refazer o cenário"
+     "nota": "diabo-delete-outra-tela: o aviso diz 'O Conf. peso saiu junto.'. A conferência do cenário exige o nome TOBIAS, mais do que o achado pediu: refazer o cenário"
     }
    ],
    "ref": [
     "F-159"
    ],
-   "detalhe": "Loja 1 com Pesos RENATO 4 e Conf. peso THIAGO (automático). Delete em Pesos: os dois somem; aviso: estava \"RENATO 4\".",
+   "detalhe": "Loja 1 com Pesos RAMIRO 4 e Conf. peso TOBIAS (automático). Delete em Pesos: os dois somem; aviso: estava \"RAMIRO 4\".",
    "esperado": "O aviso diz tudo o que saiu.",
    "obtido": "Conf. peso some sem menção (volta sozinho se Pesos for relançado).",
    "evidencia": "cenário .tribunal/cenarios/C1-R05/diabo-delete-outra-tela.json passos 8-11"
@@ -9842,7 +9842,7 @@
    ],
    "detalhe": "Efeito colateral do conserto do F-163/F-159 (v0.29.13). O cursor fica no botão (ex.: Separado (+)) enquanto as setas mudam a célula marcada; aí Enter aciona o botão em vez de abrir o painel da célula e Delete é ignorado. Pelo código (expedicao.js:594) vale também para link do menu com o cursor nele. Contorno: Ctrl+K e abrir a Expedição de novo.",
    "esperado": "Ao andar com as setas o cursor sai do botão e Enter/Delete valem para a célula (decisão: setas/Delete/Esc no teclado).",
-   "obtido": "Célula marcada, KELVIN 12 continua; foco segue no botão.",
+   "obtido": "Célula marcada, KLEBER 12 continua; foco segue no botão.",
    "evidencia": "cenários .tribunal/cenarios/C1-R05/juiz-botao-depois-delete.json e juiz-botao-depois-enter.json",
    "sugestao": "Em moverSel (ou na tecla de seta), tirar o foco de botão/link (blur) antes de marcar a célula."
   },
@@ -10756,7 +10756,7 @@
      "nota": "frig-tab e frig-botao passam; + Caminhão (T-269) melhorou; regressão contagem 0 piorou. Shift+Tab na grade: ver F-228"
     }
    ],
-   "detalhe": "+ Colaborador (Enter): o foco vai para o último campo de grade usado (viagem), não para o nome novo. No nome, 'kel' + Tab: o nome grava KELVIN mas o foco salta de novo para 'Lojas' da 2ª viagem, caminhão 5; o '4' cai ali. Causa: desenhar() devolve o foco a ctFoco (contagem.js:57), e os campos data-cff não atualizam ctFoco. + Caminhão e + Viagem também jogam o foco na última célula usada (contagem-viagem-botao.json passo 5).",
+   "detalhe": "+ Colaborador (Enter): o foco vai para o último campo de grade usado (viagem), não para o nome novo. No nome, 'kel' + Tab: o nome grava KLEBER mas o foco salta de novo para 'Lojas' da 2ª viagem, caminhão 5; o '4' cai ali. Causa: desenhar() devolve o foco a ctFoco (contagem.js:57), e os campos data-cff não atualizam ctFoco. + Caminhão e + Viagem também jogam o foco na última célula usada (contagem-viagem-botao.json passo 5).",
    "esperado": "Tab vai para 'Rebateu frigorífico' do mesmo colaborador; botão leva ao campo novo",
    "obtido": "fech[0].reb vazio e viagens[1][4].lojas = '4'; sem aviso. Se o último campo foi Paletes, o número vai para uma loja",
    "evidencia": "cenário .tribunal/cenarios/C1-R07/contagem-frig-tab.json passo 9-13 (rastro: .tribunal/evidencias/20261224-235539-contagem-frigorifico-digitar-nome-tab-4-pallets/rastro.md)",
@@ -10811,9 +10811,9 @@
      "nota": "todos-tab e todos-digitando passam; regressão contagem 0 piorou"
     }
    ],
-   "detalhe": "Loja 1 = 6, Shift+Tab até Quem contou (todas), digitar 'kelvin': no 'k' a lista muda, a tela redesenha e o foco vai para Paletes da linha 1 com 'elvin'. Tab: paletes da loja 1 ficam vazios, sem aviso.",
+   "detalhe": "Loja 1 = 6, Shift+Tab até Quem contou (todas), digitar 'kleber': no 'k' a lista muda, a tela redesenha e o foco vai para Paletes da linha 1 com 'elvin'. Tab: paletes da loja 1 ficam vazios, sem aviso.",
    "esperado": "O foco fica na lista; letra em Paletes não apaga o valor",
-   "obtido": "lojas['1'] = {pal:'', quem:'KELVIN'}",
+   "obtido": "lojas['1'] = {pal:'', quem:'KLEBER'}",
    "evidencia": "cenário .tribunal/cenarios/C1-R07/contagem-todos-tab.json passo 6-9 (rastro: .tribunal/evidencias/20261224-235534-contagem-tab-a-partir-do-cabecalho-depois-de-usar-/rastro.md)",
    "sugestao": "não devolver o foco à tabela quando a mudança veio do cabeçalho"
   },
@@ -10821,7 +10821,7 @@
    "id": "F-204",
    "tipo": "teclado",
    "tela": "contagem",
-   "titulo": "Contagem: escolher 'Quem contou (todas)' com as setas marca o 1º nome da lista (THIAGO) em todas as lojas, não o escolhido",
+   "titulo": "Contagem: escolher 'Quem contou (todas)' com as setas marca o 1º nome da lista (TOBIAS) em todas as lojas, não o escolhido",
    "severidade": "alta",
    "status": "verificado",
    "origem": "testador",
@@ -10857,12 +10857,12 @@
      "status": "verificado",
      "por": "juiz",
      "rodada": "C1-R07",
-     "nota": "todos-setas passa (KELVIN)"
+     "nota": "todos-setas passa (KLEBER)"
     }
    ],
-   "detalhe": "Lojas 1 e 2 com paletes; foco na lista; 4 vezes seta para baixo para chegar em KELVIN. A 1ª seta já aplica THIAGO, o foco sai da lista e as outras 3 setas andam na tabela. Como só preenche vazio, escolher outro depois não troca.",
+   "detalhe": "Lojas 1 e 2 com paletes; foco na lista; 4 vezes seta para baixo para chegar em KLEBER. A 1ª seta já aplica TOBIAS, o foco sai da lista e as outras 3 setas andam na tabela. Como só preenche vazio, escolher outro depois não troca.",
    "esperado": "Aplicar o nome só ao confirmar (Enter ou botão)",
-   "obtido": "quem = THIAGO nas lojas 1 e 2 (ponto para a pessoa errada)",
+   "obtido": "quem = TOBIAS nas lojas 1 e 2 (ponto para a pessoa errada)",
    "evidencia": "cenário .tribunal/cenarios/C1-R07/contagem-todos-setas.json passo 8-10 (rastro: .tribunal/evidencias/20261224-235311-contagem-quem-contou-todas-escolhido-com-as-setas/rastro.md)",
    "sugestao": "aplicar no Enter/botão"
   },
@@ -10989,9 +10989,9 @@
      "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
-   "detalhe": "'Clevreton' + Enter grava CLEVRETON (fora da equipe); 'g' grava GIULIANO (há também GABRIEL). Mesma regra em Conferiu a saída e Frigorífico (contagem.js:74-76). pontos.js credita ponto pelo nome gravado.",
+   "detalhe": "'Clevreton' + Enter grava CLEVRETON (fora da equipe); 'g' grava GILBERTO (há também GERALDO). Mesma regra em Conferiu a saída e Frigorífico (contagem.js:74-76). pontos.js credita ponto pelo nome gravado.",
    "esperado": "Avisar nome fora da equipe e prefixo que serve a dois",
-   "obtido": "quem = CLEVRETON e GIULIANO, sem aviso",
+   "obtido": "quem = CLEVRETON e GILBERTO, sem aviso",
    "evidencia": "cenário .tribunal/cenarios/C1-R07/contagem-nomes.json passo 4-11 (rastro: .tribunal/evidencias/20261224-235251-contagem-nome-digitado-errado-ou-ambiguo-em-contou/rastro.md)",
    "sugestao": "avisar e pedir confirmação"
   },
@@ -11167,7 +11167,7 @@
      "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
-   "detalhe": "Digitar Jorge em Conferido por, ir a Paletes, 6 + Enter: o campo volta vazio (só é guardado ao gerar o PDF, contagem.js:90).",
+   "detalhe": "Digitar Jonas em Conferido por, ir a Paletes, 6 + Enter: o campo volta vazio (só é guardado ao gerar o PDF, contagem.js:90).",
    "esperado": "O nome digitado fica",
    "obtido": "campo vazio",
    "evidencia": "cenário .tribunal/cenarios/C1-R07/contagem-conferido-por.json passo 3-7 (rastro: .tribunal/evidencias/20261224-235206-contagem-conferido-por-do-cracha-continua-depois-d/rastro.md)",
@@ -11718,7 +11718,7 @@
      "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
-   "detalhe": "Contra filé loja 99 + ADRIANO; Filé mignon loja 31 sem nome. \"Lançar na Expedição\" responde \"1 corte(s) lançados\" e a loja 31 não recebe nada. rendimento.js rendLancar pula sem avisar.",
+   "detalhe": "Contra filé loja 99 + ANSELMO; Filé mignon loja 31 sem nome. \"Lançar na Expedição\" responde \"1 corte(s) lançados\" e a loja 31 não recebe nada. rendimento.js rendLancar pula sem avisar.",
    "esperado": "Dizer quais cortes ficaram de fora e por quê.",
    "obtido": "só loja 99 no lançamento.",
    "evidencia": "cenário .tribunal/cenarios/C1-R07/rendimento-lancar-parcial.json passo 18-22"
@@ -11988,7 +11988,7 @@
    ],
    "detalhe": "Agora a escolha fica pendente até Enter ou sair. Escolher, apertar Esc e Tab aplica do mesmo jeito. Para desistir é preciso voltar a lista à linha em branco.",
    "esperado": "Esc volta a lista para vazio e nada é marcado",
-   "obtido": "Aviso 'KELVIN marcado nas lojas...' no Tab",
+   "obtido": "Aviso 'KLEBER marcado nas lojas...' no Tab",
    "evidencia": "cenário .tribunal/cenarios/C1-R07/diabo-todos-esc.json"
   },
   {
@@ -12717,9 +12717,9 @@
      "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
     }
    ],
-   "detalhe": "Abri WELLINGTON no mês, troquei para Dia (22/12): o cartão da pessoa some, mas colPessoa continua; o PDF sai com nome dele no arquivo e 0 linhas (colab.js:132-137), e não mostra os outros.",
+   "detalhe": "Abri WASHINGTON no mês, troquei para Dia (22/12): o cartão da pessoa some, mas colPessoa continua; o PDF sai com nome dele no arquivo e 0 linhas (colab.js:132-137), e não mostra os outros.",
    "esperado": "Fechar a seleção ou avisar que a pessoa não tem lançamento no período",
-   "obtido": "'Arquivo salvo: COLABORADORES_WELLINGTON_2026_12_22.pdf' com 0 linhas",
+   "obtido": "'Arquivo salvo: COLABORADORES_WASHINGTON_2026_12_22.pdf' com 0 linhas",
    "evidencia": "cenário .tribunal/cenarios/C1-R08/colaboradores-periodo.json passos 12 a 14 (rastro: .tribunal/evidencias/20261225-011603-colaboradores-periodo/rastro.md)"
   },
   {
@@ -12759,7 +12759,7 @@
    ],
    "detalhe": "11 turnos conferindo 2 pallets: total 24, dias somam 22. colDiaADia calcula um dia por vez (colab.js:119) e a sequência de 10 turnos só existe no período inteiro (pontos.js:119). O PDF usa a mesma conta.",
    "esperado": "Dia a dia somando o total (ou linha 'bônus do período')",
-   "obtido": "CASSIO 24 pontos no total e 22 na soma dos dias",
+   "obtido": "CAMILO 24 pontos no total e 22 na soma dos dias",
    "evidencia": "cenário .tribunal/cenarios/C1-R08/colaboradores-diaadia.json passos 6 e 7 (rastro: .tribunal/evidencias/20261225-011424-colaboradores-diaadia/rastro.md)"
   },
   {
@@ -14341,7 +14341,7 @@
        "organizacao"
       ]
      },
-     "nota": "reproduzido (20261225-060326-juiz-f276 passo 3: no mesmo relatorio, Rodolfo 20 pts e 1o em Quem mais fez, 3 pts e 4o na tabela Pontos; Jorge 2 contra 6). Media, nao alta: os dois calculos seguem o especificado (decisoes, item 10) e cada quadro diz sua formula; o problema e o mesmo nome 'pontos' para duas contas, no texto que vai para a gerencia. Painel da expedicao: mesmo par so por leitura (expedicao.js:659-661)."
+     "nota": "reproduzido (20261225-060326-juiz-f276 passo 3: no mesmo relatorio, Rogerio 20 pts e 1o em Quem mais fez, 3 pts e 4o na tabela Pontos; Jonas 2 contra 6). Media, nao alta: os dois calculos seguem o especificado (decisoes, item 10) e cada quadro diz sua formula; o problema e o mesmo nome 'pontos' para duas contas, no texto que vai para a gerencia. Painel da expedicao: mesmo par so por leitura (expedicao.js:659-661)."
     },
     {
      "quando": "2026-12-25T19:51:36.777Z",
@@ -14354,7 +14354,7 @@
    ],
    "evidencia": "relatorios.js:114 e :168 usam rankingFuncoes (expedicao.js:210); relatorios.js:165 usa pontosPeriodo. O Painel da expedição tem o mesmo par (expedicao.js:659-661). Foto da cópia local.",
    "sugestao": "Um só número chamado 'pontos'; no outro quadro, chamar de 'itens + conferências'.",
-   "reproducao": "Com o pedido de exemplo, abrir #relatorios: o texto traz 'Quem mais fez (pontos = itens + lojas conferidas) 1º Thiago 54 pts' e a tabela 'Pontos de pallets e conferência' mostra 96."
+   "reproducao": "Com o pedido de exemplo, abrir #relatorios: o texto traz 'Quem mais fez (pontos = itens + lojas conferidas) 1º Tobias 54 pts' e a tabela 'Pontos de pallets e conferência' mostra 96."
   },
   {
    "id": "F-277",
@@ -14479,7 +14479,7 @@
      "nota": "v0.29.32"
     }
    ],
-   "detalhe": "Digitar 'Kelvin, Thiago' (os dois da equipe), 4 pallets, organizou. O campo aceita (mesma lista do Quem desceu, onde vírgula vale), mas ajudaTurno (pontos.js:70) usa o texto inteiro como um nome: 'KELVIN, THIAGO não está na lista da equipe'. Ninguém ganha.",
+   "detalhe": "Digitar 'Kleber, Tobias' (os dois da equipe), 4 pallets, organizou. O campo aceita (mesma lista do Quem desceu, onde vírgula vale), mas ajudaTurno (pontos.js:70) usa o texto inteiro como um nome: 'KLEBER, TOBIAS não está na lista da equipe'. Ninguém ganha.",
    "esperado": "Separar os nomes como no Quem desceu, ou recusar a vírgula com aviso.",
    "obtido": "0 pontos, nenhum aviso ao digitar.",
    "evidencia": "cenário .tribunal/cenarios/C1-R11/diabo-ajudante.json passos 4 a 12 e 41",
@@ -14509,7 +14509,7 @@
      "status": "aberto",
      "por": "juiz",
      "rodada": "C1-R11",
-     "nota": "reproduzido (operacao.js:64 apaga negativo e acima de 200 sem aviso; duas linhas KELVIN = 400). Somar linhas repetidas é comportamento testado; o que falta é o aviso. F-296 é o mesmo problema"
+     "nota": "reproduzido (operacao.js:64 apaga negativo e acima de 200 sem aviso; duas linhas KLEBER = 400). Somar linhas repetidas é comportamento testado; o que falta é o aviso. F-296 é o mesmo problema"
     },
     {
      "quando": "2026-12-25T19:30:04.696Z",
@@ -14526,7 +14526,7 @@
      "nota": "v0.29.32"
     }
    ],
-   "detalhe": "'-3' e '1.068,5' deixam o campo vazio sem toast (operacao.js:299; vale também para letra e acima de 200, por código). 200 é aceito. Duas linhas KELVIN com 200 viram 400 pontos, sem aviso de nome repetido.",
+   "detalhe": "'-3' e '1.068,5' deixam o campo vazio sem toast (operacao.js:299; vale também para letra e acima de 200, por código). 200 é aceito. Duas linhas KLEBER com 200 viram 400 pontos, sem aviso de nome repetido.",
    "esperado": "Aviso ao recusar número e ao repetir o nome, como nas outras telas (v0.29.26).",
    "obtido": "Silêncio.",
    "evidencia": "cenário .tribunal/cenarios/C1-R11/diabo-ajudante.json passos 18 a 26 e 39",
@@ -14920,7 +14920,7 @@
    "id": "F-290",
    "tipo": "layout",
    "tela": "rendimento",
-   "titulo": "Rendimento carne: as colunas cabem, mas os campos ficaram estreitos e cortam nomes (Alcatra com maminha, Retalho (carne de segunda), WELLINGTON em Quem separou), mesmo em 1536 px",
+   "titulo": "Rendimento carne: as colunas cabem, mas os campos ficaram estreitos e cortam nomes (Alcatra com maminha, Retalho (carne de segunda), WASHINGTON em Quem separou), mesmo em 1536 px",
    "severidade": "baixa",
    "status": "corrigido",
    "origem": "testador",
@@ -14940,7 +14940,7 @@
      "status": "aberto",
      "por": "juiz",
      "rodada": "C1-R11",
-     "nota": "reproduzido em 1536 e 1280: colunas cabem, mas WELLINGTON e dois nomes de corte saem cortados no campo"
+     "nota": "reproduzido em 1536 e 1280: colunas cabem, mas WASHINGTON e dois nomes de corte saem cortados no campo"
     },
     {
      "quando": "2026-12-25T19:39:52.562Z",
@@ -15028,7 +15028,7 @@
      "status": "rejeitado",
      "por": "juiz",
      "rodada": "C1-R11",
-     "nota": "só reproduz com nomes inventados de 30+ letras; os da equipe (até 12, ex. MATHEUS LIMA) não foram mostrados cortados. Reabrir se o dono usar nome completo"
+     "nota": "só reproduz com nomes inventados de 30+ letras; os da equipe (até 12, ex. MARCELO LIMA) não foram mostrados cortados. Reabrir se o dono usar nome completo"
     }
    ],
    "detalhe": "4 nomes completos na equipe: cortados em Ranking de separação e Quem mais fez, em 1366x768 e 1920x1080, com o meio da tela ocupado só por barras.",
@@ -18927,7 +18927,7 @@
    "ref": [
     "F-323"
    ],
-   "detalhe": "18/12 fechado só com a loja 3. Importa pelo Painel um PDF com a loja 7 e aperta Enter em 'Turno novo: 19/12/2026'. O automático (Pesos THIAGO 1) já tinha sido gravado em 18/12 enquanto a janela estava aberta e não sai.",
+   "detalhe": "18/12 fechado só com a loja 3. Importa pelo Painel um PDF com a loja 7 e aperta Enter em 'Turno novo: 19/12/2026'. O automático (Pesos TOBIAS 1) já tinha sido gravado em 18/12 enquanto a janela estava aberta e não sai.",
    "esperado": "Escolhido 'Turno novo', o dia 18/12 continua como foi fechado.",
    "obtido": "18/12 passou de 1 para 2 itens e lojas atendidas, com a loja 7 que não era daquele dia; 19/12 também tem a loja 7. Sem aviso. Alta e não crítica porque não entrou peso, só item e nome.",
    "evidencia": "cenário .tribunal/cenarios/C2-R01/exp-data-turno-novo-loja-nova.json, passos 5, 17, 18, 24, 25 (rastros: .tribunal/evidencias/20261226-113220-exp-data-turno-novo-loja-nova/rastro.md e 20261226-113352-exp-data-turno-novo-loja-nova/rastro.md)",
@@ -19370,7 +19370,7 @@
    "ref": [
     "F-323"
    ],
-   "detalhe": "Em 18/12: FIFO KELVIN 3 e 2 e KG 500 na loja 2, à mão. Corrige a data para 17/12. O comentário do código diz que o digitado fica de propósito; falta contar isso a quem está no turno. Não se perde: continua em 18/12.",
+   "detalhe": "Em 18/12: FIFO KLEBER 3 e 2 e KG 500 na loja 2, à mão. Corrige a data para 17/12. O comentário do código diz que o digitado fica de propósito; falta contar isso a quem está no turno. Não se perde: continua em 18/12.",
    "esperado": "O digitado vai junto, ou o app avisa que ficou no dia antigo.",
    "obtido": "17/12 com 300,08 kg; 18/12 continua existindo com 500 kg e 5 itens; a Expedição ainda abre em 18/12. Nenhum aviso.",
    "evidencia": "cenário .tribunal/cenarios/C2-R01/exp-data-digitado-a-mao.json, passos 35, 36, 44, 46 (rastros: .tribunal/evidencias/20261226-110902-exp-data-digitado-a-mao/rastro.md e 20261226-113321-exp-data-digitado-a-mao/rastro.md)",
@@ -21316,7 +21316,7 @@
    "data": "2026-12-20T05:43:39.634Z",
    "criado": "2026-12-20T05:43:39.634Z",
    "atualizado": "2026-12-20T05:43:39.634Z",
-   "texto": "O dono pediu: Cód. interno cabe no campo; subtotal do Empilhador não mistura unidades com caixas; THIAGO sai do peso com Enter; F5 mantém a loja do filtro.",
+   "texto": "O dono pediu: Cód. interno cabe no campo; subtotal do Empilhador não mistura unidades com caixas; TOBIAS sai do peso com Enter; F5 mantém a loja do filtro.",
    "por": "usuario",
    "motivo": "",
    "ref": [],
@@ -21437,7 +21437,7 @@
    "data": "2026-12-20T06:00:46.089Z",
    "criado": "2026-12-20T06:00:46.089Z",
    "atualizado": "2026-12-20T06:00:46.089Z",
-   "texto": "O dono aprovou: ex. ADRIANO 3 · WELLINGTON 2.",
+   "texto": "O dono aprovou: ex. ANSELMO 3 · WASHINGTON 2.",
    "por": "usuario",
    "motivo": "",
    "ref": [],
@@ -26778,7 +26778,7 @@
   },
   {
    "id": "T-044",
-   "nome": "Auditor: Painel do dia e checklist do Novo dia — loja só com peso nunca conta e o peso com o THIAGO marcado (padrão) aparece como pendente",
+   "nome": "Auditor: Painel do dia e checklist do Novo dia — loja só com peso nunca conta e o peso com o TOBIAS marcado (padrão) aparece como pendente",
    "tela": "painel",
    "cenario": ".tribunal/cenarios/C1-R01/auditor-painel-passo4-loja-so-peso.json",
    "criado": "2026-12-19T02:34:04.565Z",
@@ -26788,7 +26788,7 @@
      "rodada": "C1-R02",
      "resultado": "falhou",
      "juiz": "válido",
-     "obs": "Juiz C1-R02, rodado de novo na v0.29.8: FALHOU 2/10 nos passos 11 e 20, igual ao Auditor. Separação e Painel abertos pelo endereço só para ler o que mostram (o assunto é a conta, não a navegação); a checklist é aberta só com teclado (Ctrl+K, Tab com ate, Enter) e fechada com Esc. Confere a Expedição do dia (THIAGO em PESOS), o texto do passo 4 e o texto da checklist. O preparo por js (loja 40 e KELVIN nas lojas com unidades) vem antes e o objetivo explica."
+     "obs": "Juiz C1-R02, rodado de novo na v0.29.8: FALHOU 2/10 nos passos 11 e 20, igual ao Auditor. Separação e Painel abertos pelo endereço só para ler o que mostram (o assunto é a conta, não a navegação); a checklist é aberta só com teclado (Ctrl+K, Tab com ate, Enter) e fechada com Esc. Confere a Expedição do dia (TOBIAS em PESOS), o texto do passo 4 e o texto da checklist. O preparo por js (loja 40 e KLEBER nas lojas com unidades) vem antes e o objetivo explica."
     },
     {
      "quando": "2026-12-24T19:48:04.940Z",
@@ -27312,7 +27312,7 @@
      "rodada": "C1-R02",
      "resultado": "passou",
      "juiz": "válido",
-     "obs": "Reproduzido pelo Juiz (relógio 18/12 22:30): 67 de 67, 155 teclas, 0 mouse, 0 focar. Começa no Painel e abre a tela pelo Ctrl+K; as 13 linhas só com nome, Tab, Tab, Espaço, Tab. Confere S.desceu (os 13 nomes exatos), S.emp, os campos na tela, o menu 13/13, o passo 3 do Painel ('feito'), os pontos contra a conta à mão (KELVIN 18,32; CLEVERTON 17,63; JORGE 4,88) e Colaboradores (KELVIN 18,3). É o caminho do turno do Empilhador."
+     "obs": "Reproduzido pelo Juiz (relógio 18/12 22:30): 67 de 67, 155 teclas, 0 mouse, 0 focar. Começa no Painel e abre a tela pelo Ctrl+K; as 13 linhas só com nome, Tab, Tab, Espaço, Tab. Confere S.desceu (os 13 nomes exatos), S.emp, os campos na tela, o menu 13/13, o passo 3 do Painel ('feito'), os pontos contra a conta à mão (KLEBER 18,32; CRISTOVAO 17,63; JONAS 4,88) e Colaboradores (KLEBER 18,3). É o caminho do turno do Empilhador."
     },
     {
      "quando": "2026-12-24T19:48:38.231Z",
@@ -27413,7 +27413,7 @@
      "rodada": "C1-R02",
      "resultado": "falhou",
      "juiz": "válido",
-     "obs": "Reproduzido: falham 9, 13 e 17 (WELINGTON, 'WEL CLE' e JOAO gravados sem aviso nem marca: F-056) e 37 e 43 (175, 195 e 121 px de texto num campo de 110 px; foto 34 mostra 'ADRIANO, WEI': F-057). Positivos provados: 'cle, cle', 'kel,', '  jOrGe  ', 'adr,, wel' e 'wel; cle' viram nomes da equipe; Enter duas vezes não grava a linha pulada; o Painel da expedição lista os 3 nomes em 'Pallets que não contaram para ninguém' (passo 53). Tela aberta pelo endereço como preparo (o objetivo diz) e o teste começa no 'Pular para a tela'. É o erro comum do Empilhador."
+     "obs": "Reproduzido: falham 9, 13 e 17 (WELINGTON, 'WEL CLE' e JOAO gravados sem aviso nem marca: F-056) e 37 e 43 (175, 195 e 121 px de texto num campo de 110 px; foto 34 mostra 'ANSELMO, WEI': F-057). Positivos provados: 'cle, cle', 'kel,', '  jOnAs  ', 'adr,, wel' e 'wel; cle' viram nomes da equipe; Enter duas vezes não grava a linha pulada; o Painel da expedição lista os 3 nomes em 'Pallets que não contaram para ninguém' (passo 53). Tela aberta pelo endereço como preparo (o objetivo diz) e o teste começa no 'Pular para a tela'. É o erro comum do Empilhador."
     },
     {
      "quando": "2026-12-19T17:03:37.034Z",
@@ -27524,7 +27524,7 @@
      "rodada": "C1-R02",
      "resultado": "falhou",
      "juiz": "válido",
-     "obs": "Reproduzido: falham 23 (Esc não desfaz 'kel' e o ↓ seguinte grava KELVIN, passo 25: F-005) e 41 e 43 (Enter e ↓ na última linha do Unitário gravam, mas não passam para o Peso: F-060); o passo 52 mostra o ↑ parado na 1ª linha do Peso. Do link do menu ao 1º campo: 29 Tab (F-003, já sabido). Positivos: ↑ ↓ na coluna, ↓ logo depois de digitar grava e desce (13), End acrescenta o 2º nome sem apagar (16-18), → vai ao Conferido (28), Espaço marca e desmarca com contador e menu acompanhando (30-32), Enter na caixinha só desce (34). É a navegação do Empilhador."
+     "obs": "Reproduzido: falham 23 (Esc não desfaz 'kel' e o ↓ seguinte grava KLEBER, passo 25: F-005) e 41 e 43 (Enter e ↓ na última linha do Unitário gravam, mas não passam para o Peso: F-060); o passo 52 mostra o ↑ parado na 1ª linha do Peso. Do link do menu ao 1º campo: 29 Tab (F-003, já sabido). Positivos: ↑ ↓ na coluna, ↓ logo depois de digitar grava e desce (13), End acrescenta o 2º nome sem apagar (16-18), → vai ao Conferido (28), Espaço marca e desmarca com contador e menu acompanhando (30-32), Enter na caixinha só desce (34). É a navegação do Empilhador."
     },
     {
      "quando": "2026-12-19T17:03:37.084Z",
@@ -27736,7 +27736,7 @@
      "rodada": "C1-R02",
      "resultado": "falhou",
      "juiz": "válido",
-     "obs": "Reproduzido: falham 12 (o Tab depois do nome cai no ×), 16 (o '5' digitado no × se perde, o Enter aperta o × e a linha some: CLEVERTON fica com 22,6: F-058) e 37 ('5p' grava p = '' sem aviso novo, passo 36: F-059). Positivos: Enter no + põe o cursor no nome (8); com Tab, Tab aparece 'CLEVERTON 17,6 · WELLINGTON 5' e os pontos batem (25, 28); 0 dá aviso e mantém o 5 (32); 30 mostra 'ressuprimento maior que a conta' (40); × com Enter tira a linha e o cursor fica no Conferido (46); Enter duas vezes no + cria uma linha só (54)."
+     "obs": "Reproduzido: falham 12 (o Tab depois do nome cai no ×), 16 (o '5' digitado no × se perde, o Enter aperta o × e a linha some: CRISTOVAO fica com 22,6: F-058) e 37 ('5p' grava p = '' sem aviso novo, passo 36: F-059). Positivos: Enter no + põe o cursor no nome (8); com Tab, Tab aparece 'CRISTOVAO 17,6 · WASHINGTON 5' e os pontos batem (25, 28); 0 dá aviso e mantém o 5 (32); 30 mostra 'ressuprimento maior que a conta' (40); × com Enter tira a linha e o cursor fica no Conferido (46); Enter duas vezes no + cria uma linha só (54)."
     },
     {
      "quando": "2026-12-19T17:03:37.132Z",
@@ -27854,7 +27854,7 @@
      "rodada": "C1-R02",
      "resultado": "falhou",
      "juiz": "válido",
-     "obs": "Reproduzido: falham 30 ('jor' ainda no campo some no F5: F-013) e 39 ('adr' + Tab e F5 logo depois: nada gravado: F-014). Positivo: o que saiu do campo 1,5 s antes (2 nomes, ressuprimento KELVIN 2 com a divisão 'CLEVERTON 0,57 · KELVIN 2', 2 Conferido e o contador 2/13) volta igual depois do F5 (26-27)."
+     "obs": "Reproduzido: falham 30 ('jor' ainda no campo some no F5: F-013) e 39 ('adr' + Tab e F5 logo depois: nada gravado: F-014). Positivo: o que saiu do campo 1,5 s antes (2 nomes, ressuprimento KLEBER 2 com a divisão 'CRISTOVAO 0,57 · KLEBER 2', 2 Conferido e o contador 2/13) volta igual depois do F5 (26-27)."
     },
     {
      "quando": "2026-12-19T17:03:37.183Z",
@@ -28411,7 +28411,7 @@
      "rodada": "C1-R02",
      "resultado": "passou",
      "juiz": "válido",
-     "obs": "Reproduzido 20 de 20 com o relógio fingido e de novo sem ele (19/12): mesmo resultado. Espaço na caixinha da Loja 3 tira a loja de S.recs e da Separação, grava quem fez (S.quem), 'Vai separar: 19 cx'; a Expedição mostra 'Atacado: loja desmarcada (pedido 4518832)' com 4 cx e Thiago Wesle; Espaço de novo devolve tudo e a Expedição fica limpa; o cursor fica na caixinha."
+     "obs": "Reproduzido 20 de 20 com o relógio fingido e de novo sem ele (19/12): mesmo resultado. Espaço na caixinha da Loja 3 tira a loja de S.recs e da Separação, grava quem fez (S.quem), 'Vai separar: 19 cx'; a Expedição mostra 'Atacado: loja desmarcada (pedido 4518832)' com 4 cx e Tobias Silva; Espaço de novo devolve tudo e a Expedição fica limpa; o cursor fica na caixinha."
     },
     {
      "quando": "2026-12-19T17:03:37.421Z",
@@ -28630,7 +28630,7 @@
      "rodada": "C1-R02",
      "resultado": "falhou",
      "juiz": "válido",
-     "obs": "Reproduzido: falham 6 (a janela abre com o cursor em 'Tirar': F-055) e 20 e 23 (depois de confirmar, o cursor fica na página e o Tab seguinte também: F-066). Positivos: o Tab gira dentro da janela (7); Esc e Cancelar fecham sem tirar e devolvem o cursor ao botão (8, 11); confirmar leva as 13 linhas para S.excl com o motivo e Thiago Wesle (16-17), tira da Triagem (27) e põe na Expedição (33)."
+     "obs": "Reproduzido: falham 6 (a janela abre com o cursor em 'Tirar': F-055) e 20 e 23 (depois de confirmar, o cursor fica na página e o Tab seguinte também: F-066). Positivos: o Tab gira dentro da janela (7); Esc e Cancelar fecham sem tirar e devolvem o cursor ao botão (8, 11); confirmar leva as 13 linhas para S.excl com o motivo e Tobias Silva (16-17), tira da Triagem (27) e põe na Expedição (33)."
     },
     {
      "quando": "2026-12-19T17:03:37.528Z",
@@ -28970,7 +28970,7 @@
      "rodada": "C1-R02",
      "resultado": "passou",
      "juiz": "válido",
-     "obs": "Só teclado a partir do Painel do dia (Ctrl+K, Tab, Shift+Tab, Enter; nenhum focar, ir ou js). Confere o foco em cada passo, S.colab['1'] = 'KELVIN', a marca 'on' do nome, os 9 itens com o nome na tabela e a equipe com a lista fechada. Rodado de novo pelo Juiz com --relogio 2026-12-18T22:30:00 (rastro 20261219-161216): PASSOU, 56 teclas, 19 de 19, as mesmas contagens (1 Tab até o filtro Loja e mais 5 até o 1º 'escolher ▾'; 13 Shift+Tab até o KELVIN e 13 Tab de volta, que é a medida do F-075). Prova que o 'foco preso' do reconhecimento era o robô parando em 3 botões de mesmo nome. Atenção para a regressão: depois do conserto do F-075 (botão antes dos nomes) o caminho até o KELVIN passa a ser Tab, não Shift+Tab, e os passos 17-22 precisam de ajuste; falhar ali não é regressão."
+     "obs": "Só teclado a partir do Painel do dia (Ctrl+K, Tab, Shift+Tab, Enter; nenhum focar, ir ou js). Confere o foco em cada passo, S.colab['1'] = 'KLEBER', a marca 'on' do nome, os 9 itens com o nome na tabela e a equipe com a lista fechada. Rodado de novo pelo Juiz com --relogio 2026-12-18T22:30:00 (rastro 20261219-161216): PASSOU, 56 teclas, 19 de 19, as mesmas contagens (1 Tab até o filtro Loja e mais 5 até o 1º 'escolher ▾'; 13 Shift+Tab até o KLEBER e 13 Tab de volta, que é a medida do F-075). Prova que o 'foco preso' do reconhecimento era o robô parando em 3 botões de mesmo nome. Atenção para a regressão: depois do conserto do F-075 (botão antes dos nomes) o caminho até o KLEBER passa a ser Tab, não Shift+Tab, e os passos 17-22 precisam de ajuste; falhar ali não é regressão."
     },
     {
      "quando": "2026-12-19T17:03:37.682Z",
@@ -29080,7 +29080,7 @@
      "rodada": "C1-R02",
      "resultado": "passou",
      "juiz": "válido",
-     "obs": "Caminho do turno inteiro pelo teclado (Ctrl+K do Painel, Tab, Shift+Tab, Enter e volta ao Painel pelo Ctrl+K). Conferências que provam: S.colab das 12 lojas (a 6 com dois nomes), S.confU e S.colabP; Expedição do dia (Loja 1 'KELVIN 9', Loja 6 'KELVIN 9, JORGE 9', Loja 8 'CASSIO 4', Conf. unid. 'THIAGO', Pesos 'THIAGO 4, ENZO 4'); Folha de separação da Loja 1 com os três nomes; passo 4 do Painel '12 de 12 lojas com colaborador anotado' e feito. Rodado de novo pelo Juiz (--relogio 2026-12-18T22:30:00, rastro 20261219-161227): PASSOU, 840 teclas, 67 de 67, as mesmas contagens de Tab até cada loja (6, 53, 60, 63, 69, 58, 31, 58, 57, 56, 55 e 54: medida do F-076). O passo 21 mostra 'fechar ▴ ⚠fora da tela' depois do Enter no 'escolher ▾' da Loja 2 (mesmo mecanismo do F-073), que o relatório não citou. Depois do conserto do F-075 o Shift+Tab até os nomes vira Tab: ajustar antes de usar na regressão."
+     "obs": "Caminho do turno inteiro pelo teclado (Ctrl+K do Painel, Tab, Shift+Tab, Enter e volta ao Painel pelo Ctrl+K). Conferências que provam: S.colab das 12 lojas (a 6 com dois nomes), S.confU e S.colabP; Expedição do dia (Loja 1 'KLEBER 9', Loja 6 'KLEBER 9, JONAS 9', Loja 8 'CAMILO 4', Conf. unid. 'TOBIAS', Pesos 'TOBIAS 4, ENOS 4'); Folha de separação da Loja 1 com os três nomes; passo 4 do Painel '12 de 12 lojas com colaborador anotado' e feito. Rodado de novo pelo Juiz (--relogio 2026-12-18T22:30:00, rastro 20261219-161227): PASSOU, 840 teclas, 67 de 67, as mesmas contagens de Tab até cada loja (6, 53, 60, 63, 69, 58, 31, 58, 57, 56, 55 e 54: medida do F-076). O passo 21 mostra 'fechar ▴ ⚠fora da tela' depois do Enter no 'escolher ▾' da Loja 2 (mesmo mecanismo do F-073), que o relatório não citou. Depois do conserto do F-075 o Shift+Tab até os nomes vira Tab: ajustar antes de usar na regressão."
     },
     {
      "quando": "2026-12-19T17:03:37.733Z",
@@ -29184,7 +29184,7 @@
      "rodada": "C1-R02",
      "resultado": "falhou",
      "juiz": "válido",
-     "obs": "Só teclado (Ctrl+K 'loja 2', Tab, Shift+Tab, Enter, Esc). Confere S.colab, S.sepq de cada item, a marca 'on', a janela e o foco, o texto do Separador na Expedição ('JORGE 1 + JORGE 1, WELLINGTON 1, RENATO 1 + JORGE 7, WELLINGTON 7'), 'Voltar ao padrão da loja' (o item sai de S.sepq) e o aviso 'Ninguém marcado neste item'. Rodado de novo pelo Juiz (--relogio 2026-12-18T22:30:00, rastro 20261219-161331): FALHOU 1 de 29, só no passo 23 (depois do Enter no RENATO o cursor fica na página e o Tab seguinte vai ao THIAGO): F-077. A expectativa do passo 23 vem da decisão da v0.29.8 (o cursor fica no mesmo botão depois do Enter) e do que a própria tela faz com os nomes da equipe (passos 9, 11 e 14)."
+     "obs": "Só teclado (Ctrl+K 'loja 2', Tab, Shift+Tab, Enter, Esc). Confere S.colab, S.sepq de cada item, a marca 'on', a janela e o foco, o texto do Separador na Expedição ('JONAS 1 + JONAS 1, WASHINGTON 1, RAMIRO 1 + JONAS 7, WASHINGTON 7'), 'Voltar ao padrão da loja' (o item sai de S.sepq) e o aviso 'Ninguém marcado neste item'. Rodado de novo pelo Juiz (--relogio 2026-12-18T22:30:00, rastro 20261219-161331): FALHOU 1 de 29, só no passo 23 (depois do Enter no RAMIRO o cursor fica na página e o Tab seguinte vai ao TOBIAS): F-077. A expectativa do passo 23 vem da decisão da v0.29.8 (o cursor fica no mesmo botão depois do Enter) e do que a própria tela faz com os nomes da equipe (passos 9, 11 e 14)."
     },
     {
      "quando": "2026-12-19T17:03:37.783Z",
@@ -29707,7 +29707,7 @@
      "rodada": "C1-R02",
      "resultado": "falhou",
      "juiz": "válido",
-     "obs": "Só teclado (Ctrl+K 'loja 1', Tab, Shift+Tab, Enter, digitar; o F5 é neutro). Confere em S e na tela depois do F5 com 1 s de espera: KELVIN, 'Não separou' da LASANHA, NF 4587123, 50 na 1ª quantidade e a observação. Rodado de novo pelo Juiz (--relogio 2026-12-18T22:30:00, rastro 20261219-161637): FALHOU 2 de 26 nos mesmos passos: 35 ('210' ainda no campo some no F5: F-013) e 43 (Enter no JORGE e F5 sem pausa: S.colab volta a 'KELVIN'; F-014 vale também para botão; 2 de 2 execuções). O passo 28 registra o filtro em 'Todas' depois do F5 (F-080)."
+     "obs": "Só teclado (Ctrl+K 'loja 1', Tab, Shift+Tab, Enter, digitar; o F5 é neutro). Confere em S e na tela depois do F5 com 1 s de espera: KLEBER, 'Não separou' da LASANHA, NF 4587123, 50 na 1ª quantidade e a observação. Rodado de novo pelo Juiz (--relogio 2026-12-18T22:30:00, rastro 20261219-161637): FALHOU 2 de 26 nos mesmos passos: 35 ('210' ainda no campo some no F5: F-013) e 43 (Enter no JONAS e F5 sem pausa: S.colab volta a 'KLEBER'; F-014 vale também para botão; 2 de 2 execuções). O passo 28 registra o filtro em 'Todas' depois do F5 (F-080)."
     },
     {
      "quando": "2026-12-19T17:03:37.933Z",
@@ -30239,7 +30239,7 @@
   },
   {
    "id": "T-077",
-   "nome": "Separação das lojas: o 'escolher ▾' vem antes dos nomes da equipe — ao abrir, o Tab segue pelos nomes (KELVIN em 4 Tab) e Enter duas vezes só abre e fecha a lista (F-075)",
+   "nome": "Separação das lojas: o 'escolher ▾' vem antes dos nomes da equipe — ao abrir, o Tab segue pelos nomes (KLEBER em 4 Tab) e Enter duas vezes só abre e fecha a lista (F-075)",
    "tela": "separacao",
    "cenario": ".tribunal/cenarios/C1-R02-correcoes/separacao-escolher-fica-antes-dos-nomes.json",
    "criado": "2026-12-19T17:03:36.673Z",
@@ -31281,9 +31281,9 @@
   },
   {
    "id": "T-089",
-   "nome": "Auditor: Separação — o THIAGO (conferente automático) não sai de 'Separaram o peso' quando está sozinho: Enter no nome não tira",
+   "nome": "Auditor: Separação — o TOBIAS (conferente automático) não sai de 'Separaram o peso' quando está sozinho: Enter no nome não tira",
    "tela": "separacao",
-   "cenario": ".tribunal/cenarios/C1-R02/auditor-separacao-tirar-thiago-do-peso.json",
+   "cenario": ".tribunal/cenarios/C1-R02/auditor-separacao-tirar-tobias-do-peso.json",
    "criado": "2026-12-20T03:59:43.672Z",
    "historico": [
     {
@@ -31291,7 +31291,7 @@
      "rodada": "C1-R02",
      "resultado": "falhou",
      "juiz": null,
-     "obs": "v0.29.9, só teclado (58 teclas). Falha 11 (THIAGO continua). Passa: marcar ENZO e depois tirar THIAGO deixa só ENZO (15). Rastro 20261220-035927."
+     "obs": "v0.29.9, só teclado (58 teclas). Falha 11 (TOBIAS continua). Passa: marcar ENOS e depois tirar TOBIAS deixa só ENOS (15). Rastro 20261220-035927."
     },
     {
      "quando": "2026-12-24T19:54:28.944Z",
@@ -31738,7 +31738,7 @@
      "rodada": "C1-R02",
      "resultado": "falhou",
      "juiz": null,
-     "obs": "Diabo C1-R02 (v0.29.9): falha no passo 13 (CLEVERTON virou KELVIN). Expectativa do Diabo, para o Juiz decidir; o Enter a mais resistiu. js só no preparo."
+     "obs": "Diabo C1-R02 (v0.29.9): falha no passo 13 (CRISTOVAO virou KLEBER). Expectativa do Diabo, para o Juiz decidir; o Enter a mais resistiu. js só no preparo."
     },
     {
      "quando": "2026-12-24T19:55:12.062Z",
@@ -44280,7 +44280,7 @@
      "rodada": "C1-R07",
      "resultado": "passou",
      "juiz": "válido com ressalva",
-     "obs": "Ajuste honesto: tirou o atalho focar e confere o foco. Saíram as conferências nome KELVIN e lojas pal=6 (o rastro mostra KELVIN)."
+     "obs": "Ajuste honesto: tirou o atalho focar e confere o foco. Saíram as conferências nome KLEBER e lojas pal=6 (o rastro mostra KLEBER)."
     },
     {
      "quando": "2026-12-25T13:55:07.592Z",
@@ -44598,7 +44598,7 @@
      "rodada": "C1-R07",
      "resultado": "passou",
      "juiz": "válido com ressalva",
-     "obs": "foco e pal=6 conferidos; KELVIN marcado só aparece no rastro"
+     "obs": "foco e pal=6 conferidos; KLEBER marcado só aparece no rastro"
     },
     {
      "quando": "2026-12-25T13:55:28.449Z",
@@ -46388,7 +46388,7 @@
      "rodada": "C1-R07",
      "resultado": "passou",
      "juiz": "válido com ressalva",
-     "obs": "foco no botão da folha; KELVIN só no rastro"
+     "obs": "foco no botão da folha; KLEBER só no rastro"
     },
     {
      "quando": "2026-12-25T13:58:43.617Z",

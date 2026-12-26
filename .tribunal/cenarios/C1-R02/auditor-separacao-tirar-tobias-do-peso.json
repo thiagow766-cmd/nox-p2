@@ -1,0 +1,97 @@
+{
+ "nome": "Auditor: Separação — o TOBIAS (conferente automático) não sai de 'Separaram o peso' quando está sozinho: Enter no nome não tira",
+ "objetivo": "Decisão v0.9.9: 'Separaram o peso' — o conferente automático de PESOS (TOBIAS) já vem marcado; toca para tirar. Pela busca 'loja 1', Tab até o 'escolher ▾' do peso, Enter, Tab até TOBIAS e Enter: ele tem que sair (equipe do peso vazia ou sem TOBIAS, Expedição sem 'TOBIAS' em Pesos). Depois marca ENOS e confere que aí o TOBIAS sai. Só teclado.",
+ "tela": "#painel",
+ "relogio": "2026-12-18T22:30:00",
+ "prep": "amostra",
+ "bibliotecas": false,
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "loja 1 separacao"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#separacao' && sepLoja === '1'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-sab='1|p']"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "sepAberto['1|p'] === true"
+   }
+  },
+  {
+   "mostrar": "'equipe do peso antes: ' + JSON.stringify(equipeSep('1','p')) + ' · S.colabP: ' + JSON.stringify(S.colabP || {})"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-seq='p'][data-l='1'][data-n='TOBIAS']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "'depois do Enter no TOBIAS: ' + JSON.stringify(equipeSep('1','p')) + ' · botão aceso: ' + document.querySelector(\"[data-seq='p'][data-l='1'][data-n='TOBIAS']\").classList.contains('on') + ' · Pesos na Expedição: ' + JSON.stringify((expDia(S.turno) || {L:{}}).L['1'] && expDia(S.turno).L['1'].pesos)",
+   "fotoDepois": "tobias-continua"
+  },
+  {
+   "conferir": {
+    "js": "equipeSep('1','p').indexOf('TOBIAS') < 0"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-seq='p'][data-l='1'][data-n='ENOS']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "equipeSep('1','p').indexOf('ENOS') >= 0"
+   }
+  },
+  {
+   "anotar": "Com o F-090 corrigido, o primeiro Enter já tirou o TOBIAS: a equipe do peso tem que ficar só com o ENOS"
+  },
+  {
+   "conferir": {
+    "js": "JSON.stringify(equipeSep('1','p')) === '[\"ENOS\"]'"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

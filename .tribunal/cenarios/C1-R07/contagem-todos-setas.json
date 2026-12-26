@@ -37,7 +37,7 @@
    "max": 20
   },
   {
-   "anotar": "Quer KELVIN (4º da lista). Escolhe com a seta para baixo, como em qualquer lista fechada."
+   "anotar": "Quer KLEBER (4º da lista). Escolhe com a seta para baixo, como em qualquer lista fechada."
   },
   {
    "tecla": "ArrowDown",
@@ -55,7 +55,7 @@
   },
   {
    "conferir": {
-    "js": "M.contagem['2026-12-23'].lojas['1'].quem==='KELVIN'&&M.contagem['2026-12-23'].lojas['2'].quem==='KELVIN'"
+    "js": "M.contagem['2026-12-23'].lojas['1'].quem==='KLEBER'&&M.contagem['2026-12-23'].lojas['2'].quem==='KLEBER'"
    }
   }
  ]

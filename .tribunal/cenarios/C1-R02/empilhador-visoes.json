@@ -78,12 +78,12 @@
    }
   },
   {
-   "digitar": "cle"
+   "digitar": "cri"
   },
   {
    "tecla": "Tab",
    "espera": {
-    "js": "document.activeElement.dataset.dmadd === '789043' && S.desceu['789043'] === 'CLEVERTON'"
+    "js": "document.activeElement.dataset.dmadd === '789043' && S.desceu['789043'] === 'CRISTOVAO'"
    }
   },
   {
@@ -137,7 +137,7 @@
    }
   },
   {
-   "digitar": "kel"
+   "digitar": "kle"
   },
   {
    "tecla": "Enter",
@@ -146,7 +146,7 @@
      "coluna": "Quem desceu",
      "linha": 3
     },
-    "js": "document.activeElement.dataset.desc === '640058' && S.desceu['974335'] === 'KELVIN'"
+    "js": "document.activeElement.dataset.desc === '640058' && S.desceu['974335'] === 'KLEBER'"
    }
   },
   {
@@ -176,9 +176,9 @@
    "conferir": {
     "valor": {
      "seletor": "#v-empilhador input[data-desc=\"789043\"]",
-     "igual": "CLEVERTON"
+     "igual": "CRISTOVAO"
     },
-    "js": "document.querySelector('#v-empilhador input[data-desc=\"974335\"]').value === 'KELVIN' && document.querySelector('#v-empilhador input[data-emp=\"789043\"]').checked && document.querySelector('#v-empilhador input[data-emp=\"974335\"]').checked && document.getElementById('nEmp').textContent === '2/13'",
+    "js": "document.querySelector('#v-empilhador input[data-desc=\"974335\"]').value === 'KLEBER' && document.querySelector('#v-empilhador input[data-emp=\"789043\"]').checked && document.querySelector('#v-empilhador input[data-emp=\"974335\"]').checked && document.getElementById('nEmp').textContent === '2/13'",
     "texto": {
      "seletor": "#v-empilhador",
      "contem": "Conferidos pelo empilhador: 2 de 13"

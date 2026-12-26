@@ -57,12 +57,12 @@
    "anotar": "Cada linha como no turno: nome (o começo basta, vírgula para dois), Tab (vai ao +), Tab (Conferido), Espaço, Tab (próxima linha). Os 9 do Unitário e depois os 4 do Peso, sem sair do teclado."
   },
   {
-   "digitar": "wel"
+   "digitar": "was"
   },
   {
    "tecla": "Tab",
    "espera": {
-    "js": "document.activeElement.dataset.dmadd === '1222732' && (S.desceu || {})['1222732'] === 'WELLINGTON'"
+    "js": "document.activeElement.dataset.dmadd === '1222732' && (S.desceu || {})['1222732'] === 'WASHINGTON'"
    }
   },
   {
@@ -90,12 +90,12 @@
    }
   },
   {
-   "digitar": "wel"
+   "digitar": "was"
   },
   {
    "tecla": "Tab",
    "espera": {
-    "js": "document.activeElement.dataset.dmadd === '1120924' && (S.desceu || {})['1120924'] === 'WELLINGTON'"
+    "js": "document.activeElement.dataset.dmadd === '1120924' && (S.desceu || {})['1120924'] === 'WASHINGTON'"
    }
   },
   {
@@ -128,7 +128,7 @@
   {
    "tecla": "Tab",
    "espera": {
-    "js": "document.activeElement.dataset.dmadd === '789043' && (S.desceu || {})['789043'] === 'CLEVERTON, KELVIN'"
+    "js": "document.activeElement.dataset.dmadd === '789043' && (S.desceu || {})['789043'] === 'CRISTOVAO, KLEBER'"
    }
   },
   {
@@ -159,18 +159,18 @@
    "conferir": {
     "valor": {
      "seletor": "#v-empilhador input[data-desc=\"789043\"]",
-     "igual": "CLEVERTON, KELVIN"
+     "igual": "CRISTOVAO, KLEBER"
     }
    },
    "foto": "tres-linhas"
   },
   {
-   "digitar": "kelvin"
+   "digitar": "kleber"
   },
   {
    "tecla": "Tab",
    "espera": {
-    "js": "document.activeElement.dataset.dmadd === '974335' && (S.desceu || {})['974335'] === 'KELVIN'"
+    "js": "document.activeElement.dataset.dmadd === '974335' && (S.desceu || {})['974335'] === 'KLEBER'"
    }
   },
   {
@@ -198,12 +198,12 @@
    }
   },
   {
-   "digitar": "Jorge"
+   "digitar": "Jonas"
   },
   {
    "tecla": "Tab",
    "espera": {
-    "js": "document.activeElement.dataset.dmadd === '801224' && (S.desceu || {})['801224'] === 'JORGE'"
+    "js": "document.activeElement.dataset.dmadd === '801224' && (S.desceu || {})['801224'] === 'JONAS'"
    }
   },
   {
@@ -231,12 +231,12 @@
    }
   },
   {
-   "digitar": "jor"
+   "digitar": "jon"
   },
   {
    "tecla": "Tab",
    "espera": {
-    "js": "document.activeElement.dataset.dmadd === '684563' && (S.desceu || {})['684563'] === 'JORGE'"
+    "js": "document.activeElement.dataset.dmadd === '684563' && (S.desceu || {})['684563'] === 'JONAS'"
    }
   },
   {
@@ -264,12 +264,12 @@
    }
   },
   {
-   "digitar": "wel"
+   "digitar": "was"
   },
   {
    "tecla": "Tab",
    "espera": {
-    "js": "document.activeElement.dataset.dmadd === '691093' && (S.desceu || {})['691093'] === 'WELLINGTON'"
+    "js": "document.activeElement.dataset.dmadd === '691093' && (S.desceu || {})['691093'] === 'WASHINGTON'"
    }
   },
   {
@@ -297,12 +297,12 @@
    }
   },
   {
-   "digitar": "ADRIANO"
+   "digitar": "ANSELMO"
   },
   {
    "tecla": "Tab",
    "espera": {
-    "js": "document.activeElement.dataset.dmadd === '915231' && (S.desceu || {})['915231'] === 'ADRIANO'"
+    "js": "document.activeElement.dataset.dmadd === '915231' && (S.desceu || {})['915231'] === 'ANSELMO'"
    }
   },
   {
@@ -330,12 +330,12 @@
    }
   },
   {
-   "digitar": "adr"
+   "digitar": "ans"
   },
   {
    "tecla": "Tab",
    "espera": {
-    "js": "document.activeElement.dataset.dmadd === '678736' && (S.desceu || {})['678736'] === 'ADRIANO'"
+    "js": "document.activeElement.dataset.dmadd === '678736' && (S.desceu || {})['678736'] === 'ANSELMO'"
    }
   },
   {
@@ -363,12 +363,12 @@
    }
   },
   {
-   "digitar": "cle"
+   "digitar": "cri"
   },
   {
    "tecla": "Tab",
    "espera": {
-    "js": "document.activeElement.dataset.dmadd === '640058' && (S.desceu || {})['640058'] === 'CLEVERTON'"
+    "js": "document.activeElement.dataset.dmadd === '640058' && (S.desceu || {})['640058'] === 'CRISTOVAO'"
    }
   },
   {
@@ -396,12 +396,12 @@
    }
   },
   {
-   "digitar": "cle"
+   "digitar": "cri"
   },
   {
    "tecla": "Tab",
    "espera": {
-    "js": "document.activeElement.dataset.dmadd === '529433' && (S.desceu || {})['529433'] === 'CLEVERTON'"
+    "js": "document.activeElement.dataset.dmadd === '529433' && (S.desceu || {})['529433'] === 'CRISTOVAO'"
    }
   },
   {
@@ -429,12 +429,12 @@
    }
   },
   {
-   "digitar": "matheus"
+   "digitar": "marcelo"
   },
   {
    "tecla": "Tab",
    "espera": {
-    "js": "document.activeElement.dataset.dmadd === '7702' && (S.desceu || {})['7702'] === 'MATHEUS LIMA'"
+    "js": "document.activeElement.dataset.dmadd === '7702' && (S.desceu || {})['7702'] === 'MARCELO LIMA'"
    }
   },
   {
@@ -462,12 +462,12 @@
    }
   },
   {
-   "digitar": "math"
+   "digitar": "marc"
   },
   {
    "tecla": "Tab",
    "espera": {
-    "js": "document.activeElement.dataset.dmadd === '697892' && (S.desceu || {})['697892'] === 'MATHEUS LIMA'"
+    "js": "document.activeElement.dataset.dmadd === '697892' && (S.desceu || {})['697892'] === 'MARCELO LIMA'"
    }
   },
   {
@@ -490,7 +490,7 @@
   },
   {
    "conferir": {
-    "js": "(() => { const E = {\"1222732\": \"WELLINGTON\", \"1120924\": \"WELLINGTON\", \"789043\": \"CLEVERTON, KELVIN\", \"974335\": \"KELVIN\", \"801224\": \"JORGE\", \"684563\": \"JORGE\", \"691093\": \"WELLINGTON\", \"915231\": \"ADRIANO\", \"678736\": \"ADRIANO\", \"640058\": \"CLEVERTON\", \"529433\": \"CLEVERTON\", \"7702\": \"MATHEUS LIMA\", \"697892\": \"MATHEUS LIMA\"}; return Object.keys(S.desceu).length === 13 && Object.keys(E).every(c => S.desceu[c] === E[c]); })()",
+    "js": "(() => { const E = {\"1222732\": \"WASHINGTON\", \"1120924\": \"WASHINGTON\", \"789043\": \"CRISTOVAO, KLEBER\", \"974335\": \"KLEBER\", \"801224\": \"JONAS\", \"684563\": \"JONAS\", \"691093\": \"WASHINGTON\", \"915231\": \"ANSELMO\", \"678736\": \"ANSELMO\", \"640058\": \"CRISTOVAO\", \"529433\": \"CRISTOVAO\", \"7702\": \"MARCELO LIMA\", \"697892\": \"MARCELO LIMA\"}; return Object.keys(S.desceu).length === 13 && Object.keys(E).every(c => S.desceu[c] === E[c]); })()",
     "semErros": true
    }
   },
@@ -501,7 +501,7 @@
   },
   {
    "conferir": {
-    "js": "[...document.querySelectorAll('#v-empilhador input[data-desc]')].map(i => i.value).join('|') === \"WELLINGTON|WELLINGTON|CLEVERTON, KELVIN|KELVIN|JORGE|JORGE|WELLINGTON|ADRIANO|ADRIANO|CLEVERTON|CLEVERTON|MATHEUS LIMA|MATHEUS LIMA\""
+    "js": "[...document.querySelectorAll('#v-empilhador input[data-desc]')].map(i => i.value).join('|') === \"WASHINGTON|WASHINGTON|CRISTOVAO, KLEBER|KLEBER|JONAS|JONAS|WASHINGTON|ANSELMO|ANSELMO|CRISTOVAO|CRISTOVAO|MARCELO LIMA|MARCELO LIMA\""
    }
   },
   {
@@ -515,14 +515,14 @@
    "foto": "tudo-conferido"
   },
   {
-   "anotar": "Pontos de quem desceu (caixas a descer ÷ caixas por pallet), conta à mão: KELVIN = 1130/50 ÷ 2 (BATATA PRE-FRITA com CLEVERTON) + 351/50 (PAO DE ALHO) = 11,3 + 7,02 = 18,32; CLEVERTON = 11,3 + 180/42 + 100/49 = 17,63; JORGE = 330/176 + 120/40 = 4,88"
+   "anotar": "Pontos de quem desceu (caixas a descer ÷ caixas por pallet), conta à mão: KLEBER = 1130/50 ÷ 2 (BATATA PRE-FRITA com CRISTOVAO) + 351/50 (PAO DE ALHO) = 11,3 + 7,02 = 18,32; CRISTOVAO = 11,3 + 180/42 + 100/49 = 17,63; JONAS = 330/176 + 120/40 = 4,88"
   },
   {
    "mostrar": "JSON.stringify(expDia(S.turno).pts.pux)"
   },
   {
    "conferir": {
-    "js": "(() => { const p = expDia(S.turno).pts.pux; return p.KELVIN === 18.32 && p.CLEVERTON === 17.63 && p.JORGE === 4.88 && Object.keys(p).length === 6; })()"
+    "js": "(() => { const p = expDia(S.turno).pts.pux; return p.KLEBER === 18.32 && p.CRISTOVAO === 17.63 && p.JONAS === 4.88 && Object.keys(p).length === 6; })()"
    }
   },
   {
@@ -556,7 +556,7 @@
    "foto": "painel-depois"
   },
   {
-   "anotar": "Pontos na tela Colaboradores (o período que abre é o mês): KELVIN com 18,3 pallets descidos"
+   "anotar": "Pontos na tela Colaboradores (o período que abre é o mês): KLEBER com 18,3 pallets descidos"
   },
   {
    "tecla": "Control+k",
@@ -580,7 +580,7 @@
   },
   {
    "conferir": {
-    "js": "(() => { const r = [...document.querySelectorAll('#v-colaboradores tbody tr')].find(r => r.children[0].textContent.trim() === 'KELVIN'); return !!r && r.children[5].textContent.trim() === '18,3'; })()",
+    "js": "(() => { const r = [...document.querySelectorAll('#v-colaboradores tbody tr')].find(r => r.children[0].textContent.trim() === 'KLEBER'); return !!r && r.children[5].textContent.trim() === '18,3'; })()",
     "semErros": true
    },
    "foto": "colaboradores"

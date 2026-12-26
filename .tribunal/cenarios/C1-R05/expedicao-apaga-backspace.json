@@ -5,7 +5,7 @@
  "prep": [
   "amostra",
   {
-   "js": "const dia=expDia(S.turno,true); dia.L['1']=Object.assign(dia.L['1']||{},{sep:'KELVIN 12, JORGE 12, PEDRO 8'}); salvar(); desenhar();",
+   "js": "const dia=expDia(S.turno,true); dia.L['1']=Object.assign(dia.L['1']||{},{sep:'KLEBER 12, JONAS 12, PAULO 8'}); salvar(); desenhar();",
    "nome": "loja 1 com três nomes no separador"
   }
  ],
@@ -43,7 +43,7 @@
   {
    "tecla": "Tab",
    "ate": {
-    "js": "document.activeElement.dataset.pq==='KELVIN'"
+    "js": "document.activeElement.dataset.pq==='KLEBER'"
    },
    "max": 60
   },
@@ -61,7 +61,7 @@
   },
   {
    "conferir": {
-    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'')==='KELVIN 13, JORGE 12, PEDRO 8'",
+    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'')==='KLEBER 13, JONAS 12, PAULO 8'",
     "semErros": true
    }
   },
@@ -80,7 +80,7 @@
   },
   {
    "conferir": {
-    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'').indexOf('JORGE')>=0",
+    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'').indexOf('JONAS')>=0",
     "semErros": true
    }
   },

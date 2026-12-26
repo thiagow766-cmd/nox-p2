@@ -1,6 +1,6 @@
 {
  "nome": "Empilhador: quadro 'Quem ajudou' e pontos (1 por palete + 1 por organizar)",
- "objetivo": "KELVIN 3+1=4, ADRIANO 2; F5 mantém",
+ "objetivo": "KLEBER 3+1=4, ANSELMO 2; F5 mantém",
  "tela": "#painel",
  "prep": "amostra",
  "passos": [
@@ -43,14 +43,14 @@
    }
   },
   {
-   "digitar": "kel"
+   "digitar": "kle"
   },
   {
    "tecla": "Tab"
   },
   {
    "conferir": {
-    "js": "S.ajuda[0].n==='KELVIN' && document.activeElement.dataset.ajp!==undefined"
+    "js": "S.ajuda[0].n==='KLEBER' && document.activeElement.dataset.ajp!==undefined"
    }
   },
   {
@@ -95,7 +95,7 @@
    "esperar": 400
   },
   {
-   "digitar": "adriano"
+   "digitar": "anselmo"
   },
   {
    "tecla": "Tab"
@@ -108,7 +108,7 @@
   },
   {
    "conferir": {
-    "js": "S.ajuda[1].n==='ADRIANO' && S.ajuda[1].p===2 && !S.ajuda[1].org"
+    "js": "S.ajuda[1].n==='ANSELMO' && S.ajuda[1].p===2 && !S.ajuda[1].org"
    }
   },
   {
@@ -125,7 +125,7 @@
   },
   {
    "conferir": {
-    "js": "location.hash==='#empilhador' && S.ajuda.length===2 && S.ajuda[0].n==='KELVIN' && S.ajuda[0].p===3 && S.ajuda[0].org===1 && document.querySelector('[data-ajp=\"1\"]').value==='2'"
+    "js": "location.hash==='#empilhador' && S.ajuda.length===2 && S.ajuda[0].n==='KLEBER' && S.ajuda[0].p===3 && S.ajuda[0].org===1 && document.querySelector('[data-ajp=\"1\"]').value==='2'"
    }
   },
   {
@@ -155,11 +155,11 @@
    "mostrar": "JSON.stringify((expM().dias[S.turno]||{}).pts&&expM().dias[S.turno].pts.aju)"
   },
   {
-   "mostrar": "[...document.querySelectorAll('#v-pontuacao tr')].filter(r=>/KELVIN|ADRIANO|Ajuda/.test(r.textContent)).map(r=>r.innerText.replace(/\\s+/g,' ')).join(' | ')"
+   "mostrar": "[...document.querySelectorAll('#v-pontuacao tr')].filter(r=>/KLEBER|ANSELMO|Ajuda/.test(r.textContent)).map(r=>r.innerText.replace(/\\s+/g,' ')).join(' | ')"
   },
   {
    "conferir": {
-    "js": "(()=>{const R=pontosPeriodo([S.turno]).L, g=n=>R.find(p=>p.nome===n); return g('KELVIN').pontos===4 && g('ADRIANO').pontos===2})()"
+    "js": "(()=>{const R=pontosPeriodo([S.turno]).L, g=n=>R.find(p=>p.nome===n); return g('KLEBER').pontos===4 && g('ANSELMO').pontos===2})()"
    }
   },
   {

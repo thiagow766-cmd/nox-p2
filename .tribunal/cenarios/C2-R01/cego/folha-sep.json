@@ -9,7 +9,7 @@
    "nome": "pedido de atacado 884512 (lojas 30 e 1)"
   },
   {
-   "js": "S.fora=[{id:1,loja:'2',prod:'PRESUNTO COZIDO SADIA',cod:'445120',gtin:'445120',uncx:8,cx:'',un:240,por:'Thiago'},\n {id:2,loja:'2',prod:'QUEIJO COALHO TIROLEZ',cod:'',gtin:'',uncx:'',cx:120,un:'',por:'Thiago'}]; mudou(); desenhar();",
+   "js": "S.fora=[{id:1,loja:'2',prod:'PRESUNTO COZIDO SADIA',cod:'445120',gtin:'445120',uncx:8,cx:'',un:240,por:'Tobias'},\n {id:2,loja:'2',prod:'QUEIJO COALHO TIROLEZ',cod:'',gtin:'',uncx:'',cx:120,un:'',por:'Tobias'}]; mudou(); desenhar();",
    "nome": "2 itens fora da pre na loja 2"
   },
   {

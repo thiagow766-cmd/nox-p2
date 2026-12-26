@@ -29,10 +29,10 @@
    "max": 8
   },
   {
-   "anotar": "Linha 1 (IOG POLPA): WELLINGTON e Conferido"
+   "anotar": "Linha 1 (IOG POLPA): WASHINGTON e Conferido"
   },
   {
-   "digitar": "wel"
+   "digitar": "was"
   },
   {
    "tecla": "Tab",
@@ -56,10 +56,10 @@
    }
   },
   {
-   "anotar": "Linha 2 (SOBREMESA): CLEVERTON, ressuprimento KELVIN 2 pallets e Conferido"
+   "anotar": "Linha 2 (SOBREMESA): CRISTOVAO, ressuprimento KLEBER 2 pallets e Conferido"
   },
   {
-   "digitar": "cle"
+   "digitar": "cri"
   },
   {
    "tecla": "Tab",
@@ -74,7 +74,7 @@
    }
   },
   {
-   "digitar": "kel"
+   "digitar": "kle"
   },
   {
    "anotar": "Desde a v0.29.9 (F-058, C1-R02) o Tab vai do nome direto aos pallets e o × fica depois dos pallets: nome, Tab, número, Tab, Tab (×) e o Conferido"
@@ -108,10 +108,10 @@
    }
   },
   {
-   "anotar": "Linha 3 (BATATA PRE-FRITA): digita JORGE e ainda não saiu do campo"
+   "anotar": "Linha 3 (BATATA PRE-FRITA): digita JONAS e ainda não saiu do campo"
   },
   {
-   "digitar": "jor"
+   "digitar": "jon"
   },
   {
    "esperar": 1500
@@ -131,16 +131,16 @@
   },
   {
    "conferir": {
-    "js": "location.hash === '#empilhador' && S.desceu['1222732'] === 'WELLINGTON' && S.desceu['1120924'] === 'CLEVERTON' && JSON.stringify(S.desceuMais['1120924']) === JSON.stringify([{ n: 'KELVIN', p: 2 }]) && S.emp['1222732'] === 1 && S.emp['1120924'] === 1"
+    "js": "location.hash === '#empilhador' && S.desceu['1222732'] === 'WASHINGTON' && S.desceu['1120924'] === 'CRISTOVAO' && JSON.stringify(S.desceuMais['1120924']) === JSON.stringify([{ n: 'KLEBER', p: 2 }]) && S.emp['1222732'] === 1 && S.emp['1120924'] === 1"
    }
   },
   {
    "conferir": {
     "valor": {
      "seletor": "#v-empilhador input[data-desc=\"1120924\"]",
-     "igual": "CLEVERTON"
+     "igual": "CRISTOVAO"
     },
-    "js": "[...document.querySelectorAll('#v-empilhador .dmConta')].some(e => e.textContent.includes('2,57 pallet(s) pela amarração → CLEVERTON 0,57 · KELVIN 2')) && document.querySelector('#v-empilhador input[data-desc=\"1222732\"]').value === 'WELLINGTON' && document.querySelector('#v-empilhador input[data-emp=\"1120924\"]').checked && document.getElementById('nEmp').textContent === '2/13'"
+    "js": "[...document.querySelectorAll('#v-empilhador .dmConta')].some(e => e.textContent.includes('2,57 pallet(s) pela amarração → CRISTOVAO 0,57 · KLEBER 2')) && document.querySelector('#v-empilhador input[data-desc=\"1222732\"]').value === 'WASHINGTON' && document.querySelector('#v-empilhador input[data-emp=\"1120924\"]').checked && document.getElementById('nEmp').textContent === '2/13'"
    }
   },
   {
@@ -151,7 +151,7 @@
   },
   {
    "conferir": {
-    "js": "S.desceu['789043'] === 'JORGE'"
+    "js": "S.desceu['789043'] === 'JONAS'"
    },
    "nome": "D-007: nome ainda no campo no F5 não grava"
   },
@@ -182,13 +182,13 @@
    "max": 20
   },
   {
-   "digitar": "adr"
+   "digitar": "ans"
   },
   {
    "tecla": "Tab",
    "pausa": 30,
    "espera": {
-    "js": "S.desceu['974335'] === 'ADRIANO'"
+    "js": "S.desceu['974335'] === 'ANSELMO'"
    }
   },
   {
@@ -202,7 +202,7 @@
   },
   {
    "conferir": {
-    "js": "S.desceu['974335'] === 'ADRIANO' && S.desceu['1222732'] === 'WELLINGTON'",
+    "js": "S.desceu['974335'] === 'ANSELMO' && S.desceu['1222732'] === 'WASHINGTON'",
     "semErros": true
    }
   }

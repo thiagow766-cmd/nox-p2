@@ -129,8 +129,8 @@ async function abrir(opts) {
   });
   if (opts.tema === 'escuro' || opts.tema === 'dark') await ctx.addInitScript(() => { try { localStorage.setItem('noxp2-tema', 'dark'); } catch (e) { /* sem localStorage */ } });
   // o app não traz nomes: o robô põe a equipe dos cenários e pula a tela de boas-vindas
-  await ctx.addInitScript(() => { window.NOX_RESP_TESTE = 'Thiago Wesle';
-    window.NOX_EQUIPE_TESTE = ['THIAGO', 'RODOLFO', 'WELLINGTON', 'KELVIN', 'ADRIANO', 'JORGE', 'CASSIO', 'GIULIANO', 'PEDRO', 'RENATO', 'GABRIEL', 'EMERSON', 'CLEVERTON', 'ENZO', 'LEONARDO', 'MATHEUS LIMA']; });
+  await ctx.addInitScript(() => { window.NOX_RESP_TESTE = 'Tobias Silva';
+    window.NOX_EQUIPE_TESTE = ['TOBIAS', 'ROGERIO', 'WASHINGTON', 'KLEBER', 'ANSELMO', 'JONAS', 'CAMILO', 'GILBERTO', 'PAULO', 'RAMIRO', 'GERALDO', 'EDVALDO', 'CRISTOVAO', 'ENOS', 'LEOPOLDO', 'MARCELO LIMA']; });
   if (!opts.portao) await ctx.addInitScript(() => { window.NOX_SEM_PORTAO = true; });   // "portao": true no cenário testa a primeira tela
   // guarda todos os avisos (toast) que aparecerem, para o rastro não perder nenhum
   await ctx.addInitScript(() => {

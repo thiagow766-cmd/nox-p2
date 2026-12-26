@@ -3,7 +3,7 @@
  "objetivo": "Todo quadrado com lançamento tem que ser alcançável pelo teclado (Tab até o mapa e setas).",
  "tela": "#exppainel",
  "prep": {
-  "js": "(async()=>{const E=expM(); Object.assign(E.dias,{'2026-12-21':{L:{'1':{sep:'RODOLFO 12'},'2':{sep:'KELVIN 8'}}},'2026-12-22':{L:{'1':{sep:'RODOLFO 20'},'2':{sep:'JORGE 4'}}},'2026-12-23':{L:{'1':{sep:'PEDRO 9'}}},'2026-12-24':{L:{'10':{sep:'THIAGO 2'}}}}); await salvar(); desenhar();})()",
+  "js": "(async()=>{const E=expM(); Object.assign(E.dias,{'2026-12-21':{L:{'1':{sep:'ROGERIO 12'},'2':{sep:'KLEBER 8'}}},'2026-12-22':{L:{'1':{sep:'ROGERIO 20'},'2':{sep:'JONAS 4'}}},'2026-12-23':{L:{'1':{sep:'PAULO 9'}}},'2026-12-24':{L:{'10':{sep:'TOBIAS 2'}}}}); await salvar(); desenhar();})()",
   "nome": "dias 21 a 23/12; a loja 10 só aparece no dia 24, em que nenhuma outra loja tem lançamento"
  },
  "relogio": "2026-12-23T23:40:00",

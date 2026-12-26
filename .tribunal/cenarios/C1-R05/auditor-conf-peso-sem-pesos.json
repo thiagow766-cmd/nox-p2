@@ -4,7 +4,7 @@
  "tela": "#expedicao",
  "prep": [
   {
-   "js": "S.turno='2026-12-18'; gravarCel(S.turno,'1','pesos','JORGE 2'); gravarCel(S.turno,'2','sep','KELVIN 3'); gravarCel(S.turno,'3','sep','KELVIN 3'); gravarCel(S.turno,'6','sep','KELVIN 3'); expSel={l:'1',k:'cPeso'}; desenhar()",
+   "js": "S.turno='2026-12-18'; gravarCel(S.turno,'1','pesos','JONAS 2'); gravarCel(S.turno,'2','sep','KLEBER 3'); gravarCel(S.turno,'3','sep','KLEBER 3'); gravarCel(S.turno,'6','sep','KLEBER 3'); expSel={l:'1',k:'cPeso'}; desenhar()",
    "nome": "preparo"
   }
  ],
@@ -14,7 +14,7 @@
    "esperar": 700
   },
   {
-   "focar": "#pnL [data-pn=\"PEDRO\"]"
+   "focar": "#pnL [data-pn=\"PAULO\"]"
   },
   {
    "tecla": "Space"
@@ -39,11 +39,11 @@
    "mostrar": "JSON.stringify(calcExp(expDia(S.turno)).C.filter(c=>c.totConf).map(c=>[c.nome,c.cPeso]))"
   },
   {
-   "mostrar": "'lojas com Conf. peso PEDRO e SEM Pesos: '+JSON.stringify(calcExp(expDia(S.turno)).L.filter(x=>lerConf(x.r.cPeso).includes('PEDRO')&&!x.r.pesos).map(x=>x.loja))"
+   "mostrar": "'lojas com Conf. peso PAULO e SEM Pesos: '+JSON.stringify(calcExp(expDia(S.turno)).L.filter(x=>lerConf(x.r.cPeso).includes('PAULO')&&!x.r.pesos).map(x=>x.loja))"
   },
   {
    "conferir": {
-    "js": "calcExp(expDia(S.turno)).L.filter(x=>lerConf(x.r.cPeso).includes('PEDRO')&&!x.r.pesos).map(x=>x.loja).length===0"
+    "js": "calcExp(expDia(S.turno)).L.filter(x=>lerConf(x.r.cPeso).includes('PAULO')&&!x.r.pesos).map(x=>x.loja).length===0"
    },
    "esperar": 100
   }

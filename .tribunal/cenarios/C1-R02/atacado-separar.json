@@ -1,6 +1,6 @@
 {
   "nome": "Pedidos de atacado: tirar a Loja 3 da separação pela caixinha Separar e voltar, conferindo Separação e Expedição",
-  "objetivo": "Com Espaço na caixinha 'Separar para a loja 3' do ACHOCOLATADO, a loja sai de S.recs, do 'Vai separar' (23 → 19 cx) e da Separação das lojas, e aparece na Expedição em 'Pedido que não foi separado' com 4 cx, o motivo 'Atacado: loja desmarcada (pedido 4518832)' e quem decidiu (Thiago Wesle), como pede a v0.15.0. Marcando de novo, tudo volta (Loja 3 com 4 cx e a linha some da Expedição). O cursor tem que ficar na caixinha depois do Espaço. Começa da página: 'Pular para a tela', Enter e Tab até a caixinha; troca de tela pelo Ctrl+K.",
+  "objetivo": "Com Espaço na caixinha 'Separar para a loja 3' do ACHOCOLATADO, a loja sai de S.recs, do 'Vai separar' (23 → 19 cx) e da Separação das lojas, e aparece na Expedição em 'Pedido que não foi separado' com 4 cx, o motivo 'Atacado: loja desmarcada (pedido 4518832)' e quem decidiu (Tobias Silva), como pede a v0.15.0. Marcando de novo, tudo volta (Loja 3 com 4 cx e a linha some da Expedição). O cursor tem que ficar na caixinha depois do Espaço. Começa da página: 'Pular para a tela', Enter e Tab até a caixinha; troca de tela pelo Ctrl+K.",
   "tela": "#atacado",
   "relogio": "2026-12-18T22:30:00",
   "prep": [
@@ -59,7 +59,7 @@
     },
     {
       "conferir": {
-        "js": "[...document.querySelectorAll('#v-atacado p')].find(p => p.textContent.includes('Vai separar')).textContent.includes('Vai separar: 19 cx') && (S.quem['af|4518832|0|3'] || {}).por === 'Thiago Wesle'"
+        "js": "[...document.querySelectorAll('#v-atacado p')].find(p => p.textContent.includes('Vai separar')).textContent.includes('Vai separar: 19 cx') && (S.quem['af|4518832|0|3'] || {}).por === 'Tobias Silva'"
       }
     },
     {
@@ -109,7 +109,7 @@
     },
     {
       "conferir": {
-        "js": "lerNaoSep().some(t => t[0] === '3' && t[1].includes('ACHOCOLATADO EM PO 400G') && t[2] === '4 cx' && t[3] === 'Atacado: loja desmarcada (pedido 4518832)' && t[4].includes('Thiago Wesle'))"
+        "js": "lerNaoSep().some(t => t[0] === '3' && t[1].includes('ACHOCOLATADO EM PO 400G') && t[2] === '4 cx' && t[3] === 'Atacado: loja desmarcada (pedido 4518832)' && t[4].includes('Tobias Silva'))"
       },
       "fotoDepois": "expedicao-nao-separado"
     },

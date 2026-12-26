@@ -12,7 +12,7 @@
    "max": 90
   },
   {
-   "digitar": "cleverton"
+   "digitar": "cristovao"
   },
   {
    "tecla": "Enter",
@@ -85,7 +85,7 @@
    "tecla": "Control+a"
   },
   {
-   "digitar": "clever12"
+   "digitar": "cristo12"
   },
   {
    "tecla": "Tab"
@@ -116,7 +116,7 @@
   },
   {
    "conferir": {
-    "js": "SEG.meta.usuarios.some(u=>u.nome==='CLEVERTON'&&u.cargo==='separacao')"
+    "js": "SEG.meta.usuarios.some(u=>u.nome==='CRISTOVAO'&&u.cargo==='separacao')"
    }
   },
   {
@@ -138,7 +138,7 @@
    "max": 60
   },
   {
-   "digitar": "kelvin"
+   "digitar": "kleber"
   },
   {
    "tecla": "Tab",
@@ -164,7 +164,7 @@
  "prep": [
   "amostra",
   {
-   "js": "(async()=>{await segAtivar('THIAGO','senhaAdm2026');const add=async(nome,s,cargo,id)=>{const u={id,nome,papel:'turno',cargo,ajuste:{},criado:new Date().toISOString(),por:'THIAGO'};await segEmbrulhar(u,s,SEG.dekRaw,null);u.senha=await segCifra(SEG.admk,segTxtB(s));SEG.meta.usuarios.push(u);};await add('KELVIN','kelvin12','encarregado','uk');await add('WELLINGTON','well1234','separacao','uw');await add('ADRIANO','adri1234','conferente','ua');salvarJa();await _gravando;segMenu();})()",
+   "js": "(async()=>{await segAtivar('TOBIAS','senhaAdm2026');const add=async(nome,s,cargo,id)=>{const u={id,nome,papel:'turno',cargo,ajuste:{},criado:new Date().toISOString(),por:'TOBIAS'};await segEmbrulhar(u,s,SEG.dekRaw,null);u.senha=await segCifra(SEG.admk,segTxtB(s));SEG.meta.usuarios.push(u);};await add('KLEBER','kleber12','encarregado','uk');await add('WASHINGTON','well1234','separacao','uw');await add('ANSELMO','adri1234','conferente','ua');salvarJa();await _gravando;segMenu();})()",
    "nome": "login ativado com admin e 3 pessoas fictícias"
   }
  ],

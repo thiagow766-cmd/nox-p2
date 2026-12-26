@@ -34,7 +34,7 @@
   {
    "tecla": "Tab",
    "ate": {
-    "js": "document.activeElement.dataset.pn==='KELVIN'"
+    "js": "document.activeElement.dataset.pn==='KLEBER'"
    }
   },
   {

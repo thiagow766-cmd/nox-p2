@@ -57,7 +57,7 @@
    "conferir": {
     "valor": {
      "seletor": "#resp",
-     "igual": "Thiago Wesle Jr"
+     "igual": "Tobias Silva Jr"
     }
    }
   },
@@ -66,9 +66,9 @@
    "conferir": {
     "valor": {
      "seletor": "#resp",
-     "igual": "Thiago Wesle"
+     "igual": "Tobias Silva"
     },
-    "js": "S.dec['570043'].tipo === 'peso' && S.resp === 'Thiago Wesle' && !window.__avisos.some(a => a.texto.indexOf('Desfeito') === 0)"
+    "js": "S.dec['570043'].tipo === 'peso' && S.resp === 'Tobias Silva' && !window.__avisos.some(a => a.texto.indexOf('Desfeito') === 0)"
    }
   },
   {

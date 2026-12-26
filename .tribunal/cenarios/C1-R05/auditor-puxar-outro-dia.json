@@ -13,7 +13,7 @@
    "nome": "preparo"
   },
   {
-   "js": "gravarCel('2026-12-17','1','sep','KELVIN 3'); M.exp.dias['2026-12-17'].L['1'].kg=100; expData='2026-12-17'; salvar(); desenhar()",
+   "js": "gravarCel('2026-12-17','1','sep','KLEBER 3'); M.exp.dias['2026-12-17'].L['1'].kg=100; expData='2026-12-17'; salvar(); desenhar()",
    "nome": "preparo"
   }
  ],

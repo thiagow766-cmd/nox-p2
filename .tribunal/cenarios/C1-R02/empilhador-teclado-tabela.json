@@ -83,7 +83,7 @@
    "anotar": "↓ logo depois de digitar grava e desce (o caso do F-001 na Pesagem)"
   },
   {
-   "digitar": "cle"
+   "digitar": "cri"
   },
   {
    "tecla": "ArrowDown",
@@ -92,13 +92,13 @@
      "coluna": "Quem desceu",
      "linha": 4
     },
-    "js": "document.activeElement.dataset.desc === '974335' && S.desceu['789043'] === 'CLEVERTON'"
+    "js": "document.activeElement.dataset.desc === '974335' && S.desceu['789043'] === 'CRISTOVAO'"
    }
   },
   {
    "tecla": "ArrowUp",
    "espera": {
-    "js": "document.activeElement.dataset.desc === '789043' && document.activeElement.value === 'CLEVERTON' && document.activeElement.selectionStart === 0 && document.activeElement.selectionEnd === 9"
+    "js": "document.activeElement.dataset.desc === '789043' && document.activeElement.value === 'CRISTOVAO' && document.activeElement.selectionStart === 0 && document.activeElement.selectionEnd === 9"
    }
   },
   {
@@ -108,19 +108,19 @@
    "tecla": "End"
   },
   {
-   "digitar": ", kel"
+   "digitar": ", kle"
   },
   {
    "tecla": "Enter",
    "espera": {
-    "js": "document.activeElement.dataset.desc === '974335' && S.desceu['789043'] === 'CLEVERTON, KELVIN'"
+    "js": "document.activeElement.dataset.desc === '974335' && S.desceu['789043'] === 'CRISTOVAO, KLEBER'"
    }
   },
   {
    "anotar": "Esc depois de digitar: o padrão de planilha é desfazer a edição (F-005 diz que não desfaz)"
   },
   {
-   "digitar": "kel"
+   "digitar": "kle"
   },
   {
    "tecla": "Escape",
@@ -232,7 +232,7 @@
    "max": 8
   },
   {
-   "digitar": "adr"
+   "digitar": "ans"
   },
   {
    "anotar": "Enter na última linha do Unitário: grava; o esperado (planilha, coluna única na tela) é seguir para o Quem desceu da 1ª linha do Peso"
@@ -240,7 +240,7 @@
   {
    "tecla": "Enter",
    "espera": {
-    "js": "S.desceu['678736'] === 'ADRIANO'"
+    "js": "S.desceu['678736'] === 'ANSELMO'"
    }
   },
   {
@@ -327,7 +327,7 @@
   },
   {
    "conferir": {
-    "js": "S.desceu['789043'] === 'CLEVERTON, KELVIN' && S.desceu['678736'] === 'ADRIANO' && Object.keys(S.emp).join() === '789043'",
+    "js": "S.desceu['789043'] === 'CRISTOVAO, KLEBER' && S.desceu['678736'] === 'ANSELMO' && Object.keys(S.emp).join() === '789043'",
     "semErros": true
    },
    "foto": "fim"

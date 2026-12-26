@@ -35,14 +35,14 @@
       "max": 12
     },
     {
-      "digitar": "adr"
+      "digitar": "ans"
     },
     {
       "tecla": "Enter"
     },
     {
       "conferir": {
-        "js": "S.desceu['678736'] === 'ADRIANO'"
+        "js": "S.desceu['678736'] === 'ANSELMO'"
       }
     },
     {
@@ -64,7 +64,7 @@
       }
     },
     {
-      "digitar": "jor"
+      "digitar": "jon"
     },
     {
       "tecla": "ArrowUp",
@@ -74,7 +74,7 @@
     },
     {
       "conferir": {
-        "js": "S.desceu['640058'] === 'JORGE' && S.desceu['678736'] === 'ADRIANO'"
+        "js": "S.desceu['640058'] === 'JONAS' && S.desceu['678736'] === 'ANSELMO'"
       }
     },
     {

@@ -1,6 +1,6 @@
 {
  "nome": "Contagem: Frigorífico, digitar nome, Tab, 4 pallets",
- "objetivo": "Só teclado: + Colaborador, Tab até o nome, KEL, Tab, 4, Tab. O 4 tem que ir para Rebateu frigorífico de KELVIN, não para a viagem. Ajuste (25/12): + Colaborador já leva o cursor ao nome (F-202).",
+ "objetivo": "Só teclado: + Colaborador, Tab até o nome, KEL, Tab, 4, Tab. O 4 tem que ir para Rebateu frigorífico de KLEBER, não para a viagem. Ajuste (25/12): + Colaborador já leva o cursor ao nome (F-202).",
  "tela": "#contagem",
  "prep": "amostra",
  "relogio": "2026-12-23T23:40:00",
@@ -41,7 +41,7 @@
    }
   },
   {
-   "digitar": "kel"
+   "digitar": "kle"
   },
   {
    "tecla": "Tab"

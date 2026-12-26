@@ -34,7 +34,7 @@
   {
    "tecla": "Tab",
    "ate": {
-    "js": "document.activeElement.dataset.pn==='KELVIN'"
+    "js": "document.activeElement.dataset.pn==='KLEBER'"
    }
   },
   {
@@ -57,7 +57,7 @@
   },
   {
    "conferir": {
-    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'')!=='KELVIN 15' || !document.querySelector('#toast').hidden",
+    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'')!=='KLEBER 15' || !document.querySelector('#toast').hidden",
     "semErros": true
    }
   }

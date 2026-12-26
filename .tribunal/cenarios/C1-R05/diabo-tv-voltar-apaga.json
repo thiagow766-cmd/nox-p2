@@ -6,7 +6,7 @@
  "relogio": "2026-12-18T23:40:00",
  "passos": [
   {
-   "js": "const d=expDia(S.turno,true); d.L['1']=Object.assign(d.L['1']||{},{sep:'KELVIN 12, JORGE 12'}); salvar();",
+   "js": "const d=expDia(S.turno,true); d.L['1']=Object.assign(d.L['1']||{},{sep:'KLEBER 12, JONAS 12'}); salvar();",
    "nome": "loja 1 com separadores"
   },
   {
@@ -91,7 +91,7 @@
   },
   {
    "conferir": {
-    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'').indexOf('JORGE')>=0",
+    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'').indexOf('JONAS')>=0",
     "semErros": true
    }
   }
