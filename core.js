@@ -111,7 +111,7 @@ function idbTxForte(db, loja) { try { return db.transaction(loja, 'readwrite', {
 async function idbLer(chaves) { const db = _db || (_db = await idbDados()); return new Promise((ok, falha) => { const tx = db.transaction('kv', 'readonly'), st = tx.objectStore('kv'), out = {}; chaves.forEach(k => { const q = st.get(k); q.onsuccess = () => { out[k] = q.result; }; }); tx.oncomplete = () => ok(out); tx.onerror = () => falha(tx.error); }); }
 /** Todas as chaves do banco que começam com um prefixo (ex.: 'df_', as fotos das divergências). */
 async function idbChaves(prefixo) { const db = _db || (_db = await idbDados()); return new Promise((ok, falha) => { const tx = db.transaction('kv', 'readonly'), q = tx.objectStore('kv').getAllKeys(); tx.oncomplete = () => ok((q.result || []).filter(k => String(k).indexOf(prefixo) === 0)); tx.onerror = () => falha(tx.error); }); }
-async function idbGravar(pares) { if (janelaPerdeu()) return; const db = _db || (_db = await idbDados()); return new Promise((ok, falha) => { const tx = idbTxForte(db, 'kv'), st = tx.objectStore('kv'); Object.keys(pares).forEach(k => st.put(pares[k], k)); tx.oncomplete = () => ok(); tx.onerror = () => falha(tx.error); tx.onabort = () => falha(tx.error || new Error('gravação cancelada')); }); }
+async function idbGravar(pares) { if (janelaPerdeu()) return; const db = _db || (_db = await idbDados()); return new Promise((ok, falha) => { const tx = idbTxForte(db, 'kv'), st = tx.objectStore('kv'); Object.keys(pares).forEach(k => st.put(pares[k], k)); try { if (tx.commit) tx.commit(); } catch (e) { /* fecha sozinha */ } tx.oncomplete = () => ok(); tx.onerror = () => falha(tx.error); tx.onabort = () => falha(tx.error || new Error('gravação cancelada')); }); }
 /** Carrega o turno (S) e os cadastros (M). Na primeira vez traz os dados que estavam no localStorage para o IndexedDB. */
 let SALVO_EM = 0;   // quando o turno que abriu foi gravado pela última vez (vai junto com ele no banco): o vigia do backup só fala de sumiço se a cópia for mais nova (F-446, 26/12)
 async function carregar() {
@@ -130,7 +130,7 @@ async function carregar() {
     catch (e) { console.warn('Migração para o IndexedDB falhou; fica no localStorage:', e); ARMAZ = 'ls'; }
   }
 }
-let _tSalvar = null, _gravando = Promise.resolve();
+let _tSalvar = null, _gravando = Promise.resolve(), _nGravando = 0, semGravar = false;   // _nGravando: gravações que ainda não terminaram; semGravar: os dados deste PC estão sendo trocados, o que está na memória é velho (F-460)
 /* Só a última janela aberta grava (25/12): com duas abertas, quem gravava por último apagava o que a outra tinha feito,
    e uma janela parada trazia de volta o turno fechado. O Modo TV (#tv) só mostra: abrir nele não toma a vez. */
 const KEY_JANELA = 'noxp2-janela' + NS_, JANELA_ID = Date.now() + '-' + Math.random().toString(36).slice(2);
@@ -154,16 +154,16 @@ function salvar() { clearTimeout(_tSalvar); _tSalvar = setTimeout(salvarJa, 250)
   if (!UNDO.parado) { UNDO.tela = typeof telaAtual !== 'undefined' ? telaAtual : ''; clearTimeout(UNDO.t); UNDO.t = setTimeout(undoMarcar, 600); } }
 function salvarJa() {
   clearTimeout(_tSalvar); _tSalvar = null;
-  if (!S || !M) return;   // dados ainda não abertos (tela de entrar, app carregando): gravar aqui apagava o turno e os cadastros (26/12)
+  if (!S || !M || semGravar) return;   // dados ainda não abertos (tela de entrar, app carregando): gravar aqui apagava o turno e os cadastros (26/12)
   if (janelaPerdeu()) return;
   if (ARMAZ === 'idb') {
     let dia, cad; try { dia = JSON.parse(JSON.stringify(S)); cad = JSON.parse(JSON.stringify(M)); } catch (e) { aviso('Não consegui preparar os dados para guardar: ' + e.message, 'bad'); return; }
     const seg = typeof SEG !== 'undefined' && SEG.on, salvo = typeof bkEspera !== 'undefined' && bkEspera ? SALVO_EM : Date.now();   // com a pergunta do turno perdido na tela, ela volta depois do F5
-    _gravando = _gravando.then(async () => idbGravar(seg ? { dia: await segFechar(dia), cad: await segFechar(cad), seg: SEG.meta, salvo } : { dia, cad, salvo })).catch(e => {
+    _nGravando++; _gravando = _gravando.then(async () => idbGravar(seg ? { dia: await segFechar(dia), cad: await segFechar(cad), seg: SEG.meta, salvo } : { dia, cad, salvo })).catch(e => {
       console.error(e);
       if (seg) { aviso('NÃO consegui guardar no navegador (' + e.message + '). Baixe um backup em Cadastros agora.', 'bad'); return; }   // com login nada vai para a reserva em texto puro
       try { localStorage.setItem(KEY_DIA, JSON.stringify(S)); localStorage.setItem(KEY_CAD, JSON.stringify(M)); ARMAZ = 'ls'; aviso('O banco do navegador falhou (' + e.message + '); guardei na reserva. Faça um backup em Cadastros.', 'bad'); }
-      catch (e2) { aviso('NÃO consegui guardar no navegador: ' + e2.message + '. Baixe um backup em Cadastros agora.', 'bad'); } });
+      catch (e2) { aviso('NÃO consegui guardar no navegador: ' + e2.message + '. Baixe um backup em Cadastros agora.', 'bad'); } }).then(() => { _nGravando--; });
     return;
   }
   if (typeof SEG !== 'undefined' && SEG.on) { aviso('O banco do navegador não está funcionando: com login ativado não guardo em texto puro. Baixe um backup agora.', 'bad'); return; }
@@ -228,7 +228,7 @@ function mudou() { _cache = null; salvar(); }
 /* ---------- Desfazer (Ctrl+Z) ----------
    Desde 25/12 (pedido do dono): desfaz UM passo por vez e SÓ da tela em que se está. Cada passo guarda apenas o que mudou
    (antes e depois); o que foi mexido depois em outra tela fica como está. Só nesta sessão; Novo dia, entrar e travar zeram. */
-const UNDO = { pilha: [], base: null, t: null, parado: false, tela: '' };
+const UNDO = { pilha: [], base: null, t: null, parado: false, tela: '', em: null, segue: false };
 const UNDO_FORA = { hist: 1, trein: 1, pontosCfg: 1, pontosCfgHist: 1 };   // F-243: Ctrl+Z não mexe na regra dos pontos nem apaga o registro das mudanças
 function undoFoto() { const m = {}; Object.keys(M || {}).forEach(k => { if (!UNDO_FORA[k]) m[k] = M[k]; }); return JSON.stringify({ S, m }); }
 const undoObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -242,7 +242,14 @@ function undoDif(a, d, p, out, dentro) {
   return out;
 }
 // cada campo é um passo: ao sair dele, o que mudou é marcado na hora (sem isso, digitar depressa juntava linhas num passo só)
-if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('focusout', () => { if (UNDO.t) undoMarcar(); });
+if (typeof document !== 'undefined' && document.addEventListener) { document.addEventListener('focusout', () => { if (UNDO.t) undoMarcar(); });
+  // F-450 (26/12): ao confirmar um número a tela é refeita e o navegador nem sempre avisa que o cursor saiu. Então o passo de antes fecha também
+  // assim que se começa a digitar em outro campo, ou antes de o valor novo entrar. "em" = campo que está sendo digitado (ele mesmo não se divide)
+  document.addEventListener('input', e => { if (UNDO.t && UNDO.em !== e.target) undoMarcar(); UNDO.em = e.target; UNDO.segue = false; }, true);
+  document.addEventListener('change', e => { if (UNDO.t && UNDO.em !== e.target) undoMarcar(); UNDO.em = null; }, true);
+  // logo depois de um Ctrl+Z o app põe o cursor de volta no campo: o Ctrl+Z seguinte continua voltando passos até a pessoa fazer outra coisa
+  document.addEventListener('keydown', e => { if (!/^(Control|Meta|z|Z)$/.test(e.key) || (/^z$/i.test(e.key) && !e.ctrlKey && !e.metaKey)) UNDO.segue = false; }, true);
+  document.addEventListener('pointerdown', () => { UNDO.segue = false; }, true); }
 const undoVazio = v => undoObj(v) && Object.values(v).every(undoVazio);
 function undoMarcar() { clearTimeout(UNDO.t); UNDO.t = null; if (!S || !M) return; let f; try { f = undoFoto(); } catch (e) { return; }
   if (UNDO.base === null) { UNDO.base = f; return; } if (f === UNDO.base) return;
@@ -292,7 +299,7 @@ function desfazer() {
   UNDO.parado = true; try { mudou(); } finally { UNDO.parado = false; }
   UNDO.base = undoFoto();
   if (typeof desenhar === 'function') desenhar();
-  const mais = UNDO.pilha.filter(p => p.tela === tela).length;
+  const mais = UNDO.pilha.filter(p => p.tela === tela).length; UNDO.segue = mais > 0;
   if (!feitos) aviso('Não desfiz' + desc + ' — esses valores já foram mudados depois.', 'bad');
   else aviso('Desfeito nesta tela' + desc + (pulados ? ' (o que foi mudado depois ficou como está)' : '') + (foram && foram.ficou ? '. Onde ' + br(data.a) + ' já tinha valor, ficou o dele: ' + foram.ficou + ' lançamento(s) continuam em ' + br(data.d) : '') + (mais ? '. Ctrl+Z de novo volta mais um passo.' : '.'), foram && foram.ficou ? 'bad' : '');
   return true;
@@ -300,7 +307,7 @@ function desfazer() {
 window.addEventListener('hashchange', () => { if (UNDO.t) undoMarcar(); });   // o que ficou pendente é da tela anterior
 window.addEventListener('keydown', e => {
   if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || (e.key !== 'z' && e.key !== 'Z')) return;
-  const a = document.activeElement; if (a && (a.isContentEditable || (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !/^(checkbox|radio)$/.test(a.type)))) return;   // dentro do campo: o desfazer do próprio campo; a caixinha não tem um (F-371, 26/12)
+  const a = document.activeElement; if (a && !UNDO.segue && (a.isContentEditable || (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !/^(checkbox|radio)$/.test(a.type)))) return;   // dentro do campo: o desfazer do próprio campo; a caixinha não tem um (F-371, 26/12)
   if ((typeof SEG !== 'undefined' && SEG.travado) || document.body.classList.contains('segon') || !$('modal').hidden) return;
   if (typeof acNivel === 'function' && typeof telaAtual !== 'undefined' && acNivel(telaAtual) < 2) { aviso('Nesta tela você só consulta: o Ctrl+Z não desfaz.'); return; }   // F-026
   e.preventDefault(); desfazer();
@@ -727,13 +734,14 @@ function novoDia(med) { const msg = $('msg'); if (msg) { msg.textContent = ''; m
 /* ---------- importação ---------- */
 /* Novo dia e o pedido seguinte antes das 6h: o turno novo pegava a data do que acabou de fechar, e o Controle de pedidos
    dele era substituído no próximo Novo dia (25/12). Quando a data já foi fechada, o app pergunta. */
-if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('beforeunload', () => { const a = document.activeElement; if (a && a.matches && a.matches('input, textarea') && a.blur) { a.blur(); if (typeof salvarJa === 'function') salvarJa(); } });
-/* F5 com um número ainda no campo: grava primeiro, recarrega depois (o aviso de saída não dá tempo de gravar). */
+if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('beforeunload', () => { const a = document.activeElement, campo = a && a.matches && a.matches('input, textarea') && a.blur; if (campo) a.blur(); if (campo || _tSalvar) salvarJa(); });
+/* F5 com um número ainda no campo, ou logo depois de marcar um botão ou dar Ctrl+Z (F-451, 26/12): grava primeiro, recarrega depois
+   (o aviso de saída não dá tempo de gravar). Gravação que trava não prende a tela: em 3 segundos recarrega assim mesmo. */
 if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('keydown', e => {
   if (!(e.key === 'F5' || ((e.ctrlKey || e.metaKey) && e.code === 'KeyR'))) return;
   if (!S || !M) return;   // na tela de entrar não há o que gravar: recarrega direto
-  const a = document.activeElement; if (!a || !a.matches || !a.matches('input, textarea')) return;
-  e.preventDefault(); a.blur(); Promise.resolve(salvarJa()).then(() => _gravando).then(() => location.reload(), () => location.reload()); });
+  const a = document.activeElement, campo = !!a && !!a.matches && a.matches('input, textarea'); if (!campo && !_tSalvar && !_nGravando) return;
+  e.preventDefault(); if (campo) a.blur(); if (campo || _tSalvar) salvarJa(); Promise.race([_gravando, new Promise(r => setTimeout(r, 3000))]).then(() => location.reload(), () => location.reload()); });
 /** Turno vazio (sem pedido nem data escolhida) acompanha o relógio: depois de um Novo dia antes das 6h ele ficava na data
     já fechada, e a contagem da noite seguinte gravava por cima da de ontem. */
 function turnoEmDia() {

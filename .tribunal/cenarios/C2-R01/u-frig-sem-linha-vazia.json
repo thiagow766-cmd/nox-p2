@@ -1,0 +1,204 @@
+{
+ "nome": "u-frig-sem-linha-vazia",
+ "objetivo": "Frigorífico: a linha de outro turno não vai junto quando a data muda",
+ "tela": "#triagem",
+ "relogio": "2026-12-19T02:40:00Z",
+ "prep": [
+  "amostra",
+  {
+   "nome": "estado de partida",
+   "js": "const E=expM();E.equipe=['ANA','BIA'];E.lojas=['1','2'];S.recs=[];S.dec={};S.turno='2026-12-17';S.turnoFixo=true;M.exp.dias={};M.contagem={};const c=contDia('2026-12-17',true),e=contDia('2026-12-18',true);c.lojas['2']={pal:3,quem:'ANA'};e.fech=[{nome:'BIA',reb:4,cont:'',pux:''},{nome:'',reb:'',cont:'',pux:''}];mudou();desenhar();$('turno').value=S.turno"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id!=='turno'"
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 250
+  },
+  {
+   "digitar": "12182026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "'em 18: '+['17','18','19'].map(d=>d+': '+(((M.contagem||{})['2026-12-'+d]||{}).fech||[]).filter(f=>f.nome).map(f=>f.nome+' '+f.reb).join(' e ')).join(' | ')"
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "contagem"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "telaAtual==='contagem'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-contagem [data-cff=\"1.nome\"]"
+    }
+   },
+   "max": 200
+  },
+  {
+   "digitar": "ANA"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "'cursor em '+JSON.stringify(document.activeElement.dataset)"
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "'digitou: '+['17','18','19'].map(d=>d+': '+(((M.contagem||{})['2026-12-'+d]||{}).fech||[]).filter(f=>f.nome).map(f=>f.nome+' '+f.reb).join(' e ')).join(' | ')"
+  },
+  {
+   "conferir": {
+    "js": "(M.contagem['2026-12-18'].fech[1]||{}).nome==='ANA'"
+   }
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "telaAtual==='triagem'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id!=='turno'"
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 250
+  },
+  {
+   "digitar": "12192026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "'em 19: '+['17','18','19'].map(d=>d+': '+(((M.contagem||{})['2026-12-'+d]||{}).fech||[]).filter(f=>f.nome).map(f=>f.nome+' '+f.reb).join(' e ')).join(' | ')+' · aviso='+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "!(M.contagem['2026-12-19'].fech||[]).some(f=>f.nome==='BIA')",
+    "nome": "a linha da BIA, de outro turno, não vai para 19/12"
+   }
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "contagem"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "js": "document.querySelector('#v-contagem [data-cff]').scrollIntoView({block:'center'})",
+   "nome": "mostra o quadro"
+  },
+  {
+   "foto": "quadro"
+  },
+  {
+   "mostrar": "'linhas na tela: '+[...document.querySelectorAll('#v-contagem [data-cff$=\".nome\"]')].map(x=>JSON.stringify(x.value)).join(', ')"
+  },
+  {
+   "conferir": {
+    "js": "[...document.querySelectorAll('#v-contagem [data-cff$=\".nome\"]')].map(x=>x.value).join()==='ANA'",
+    "nome": "só a linha da ANA, sem linha vazia em cima"
+   }
+  }
+ ]
+}

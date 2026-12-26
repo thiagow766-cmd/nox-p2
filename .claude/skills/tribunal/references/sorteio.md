@@ -40,6 +40,11 @@ Nas `datas`, o terceiro sorteio (`datasModelo`) guarda por fora duas camadas por
 calcula o que o app tem de mostrar depois de cada troca. É a regra mais forte: não depende de o número ser diferente
 para saber de quem ele é.
 
+O quarto (`datasFrig`) é a lista do Frigorífico, que não tem lugar fixo: linhas iguais nos dois turnos, ✕, "+ Colaborador",
+outro turno acrescentando, trocando e apagando. Cada linha do modelo é um objeto que anda de um dia para o outro, com o que
+o outro turno escreveu e o lançamento deste. Ao simular a edição de uma linha, mude os campos dela (`Object.assign`), como
+a tela faz: trocar o objeto inteiro apaga a marca (`id`) que diz de quem ela é.
+
 ## Como ler a saída
 
 - **PASSOU**: nenhuma falha nova. Não quer dizer "sem defeito": quer dizer que essas sequências não quebraram essas regras.

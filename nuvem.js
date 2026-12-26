@@ -179,6 +179,9 @@ async function nuvemTornarPrincipal(senhaAdm) {
   for (const uid of Object.values(SEG.meta.nuvem.uids || {})) await fsGrava('usuarios/' + uid, { area });   // todo mundo aponta para esta nuvem
   NUV.contaArea = area; NUV.erro = ''; segLog('tornou este PC o principal da nuvem'); salvarJa(); await _gravando; await nuvemEnviarTudo(); return area;
 }
+/** Grava o que veio da nuvem e não deixa mais nada da memória ir para o banco: a gravação de saída, com o cursor ainda no campo da senha, punha
+    os dados velhos por cima dos que acabaram de chegar (F-460, 26/12). Se a gravação falhar, tudo volta a gravar como antes. */
+async function nuvemTrocarLocal(par) { semGravar = true; try { await _gravando; await window._idbGravarLocal(par); } catch (e) { semGravar = false; throw e; } }
 /** Troca os dados DESTE PC pelos da nuvem para onde a conta aponta (guarda uma cópia antes) e abre de novo. */
 async function nuvemBaixarTudo(nome, senha, msg) {
   msg = msg || (() => {}); msg('Conferindo na nuvem…'); const s = await nuvemEntrarConta(nome, senha), area = await nuvemContaArea(s);
@@ -189,7 +192,7 @@ async function nuvemBaixarTudo(nome, senha, msg) {
   const quem = par.seg.usuarios.find(u => normE(u.nome) === normE(nome)); if (!quem) throw new Error('seu nome não está na equipe dessa nuvem');
   await segAbrirComSenha(par.seg, quem.id, senha);   // a senha abre os dados da nuvem
   if (typeof copiaAntes === 'function') { msg('Guardando uma cópia dos dados deste PC…'); try { await copiaAntes('antes de baixar tudo da nuvem'); } catch (e) {} }
-  await window._idbGravarLocal(par); Object.keys(ver).forEach(k => nuvemVer(k, ver[k])); msg('Pronto. Abrindo…'); setTimeout(() => location.reload(), 700);
+  await nuvemTrocarLocal(par); Object.keys(ver).forEach(k => nuvemVer(k, ver[k])); msg('Pronto. Abrindo…'); setTimeout(() => location.reload(), 700);
 }
 
 /* ---------- PC novo: entrar pela nuvem (baixa tudo e abre o login normal) ---------- */
@@ -200,7 +203,7 @@ async function nuvemPrimeiroAcesso(nome, senha, msg, cod) {
   msg('Baixando ' + L.length + ' arquivo(s)…'); const par = {};
   for (const b of L) { if (!nuvemChaveOk(b.id)) continue; par[b.id] = await nuvemDesce(area, b.id, b.v, s); nuvemVer(b.id, b.v.em); }
   await segAbrirComSenha(par.seg, (par.seg.usuarios.find(u => normE(u.nome) === normE(nome)) || {}).id, senha);   // confere que a senha abre os dados
-  await window._idbGravarLocal(par); msg('Pronto. Abrindo…'); setTimeout(() => location.reload(), 600);
+  await nuvemTrocarLocal(par); msg('Pronto. Abrindo…'); setTimeout(() => location.reload(), 600);
 }
 
 /* ---------- telas ---------- */
