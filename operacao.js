@@ -249,7 +249,7 @@ function adicionarLoja() {
 /** Produtos que o app já conhece (cadastros, GTIN e o pedido do dia), para achar pelo nome ou código. */
 function produtosConhecidos() {
   const m = {}, add = (cod, prod, uncx, gtin) => { cod = s_(cod).trim(); prod = s_(prod).trim(); if (!prod) return; const k = cod || normE(prod); if (!m[k]) m[k] = { cod, prod, uncx: '', gtin: '' }; if (pos(uncx)) m[k].uncx = Number(uncx); if (gtin) m[k].gtin = gtin; };
-  Object.keys(M.mem || {}).forEach(c => add(c, M.mem[c].prod, M.mem[c].uncx));
+  Object.keys(M.mem || {}).filter(c => !/-AT$/.test(c)).forEach(c => add(c, M.mem[c].prod, M.mem[c].uncx));
   Object.keys(M.gtin || {}).forEach(g => add(M.gtin[g].cod, M.gtin[g].prod, '', g));
   itens(true).forEach(i => add(i.cod, i.prod, i.uncx, i.gtin));
   return Object.values(m).sort((a, b) => a.prod.localeCompare(b.prod));
@@ -444,7 +444,7 @@ $('v-separacao').addEventListener('click', e => {
 /* ---------- Pesagem (aba Peso) ---------- */
 let pesoLoja = (() => { try { return sessionStorage.getItem('noxp2-pesoLoja') || '*'; } catch (e) { return '*'; } })(), pesoSoFalta = false, pesoManter = '';
 TELAS.peso = function () {
-  const LP = linhasPeso(), tot = LP.reduce((t, g) => t + g.linhas.length, 0), ok = LP.reduce((t, g) => t + g.linhas.filter(x => !vaz(x.H)).length, 0);
+  const LP = linhasPeso(), tot = LP.reduce((t, g) => t + g.linhas.length, 0), ok = LP.reduce((t, g) => t + g.linhas.filter(lotePesado).length, 0);
   const neg = LP.reduce((t, g) => t + g.linhas.filter(x => x.st === 'neg').length, 0), fora = LP.reduce((t, g) => t + g.linhas.filter(x => x.st === 'fora').length, 0), aceitos = LP.reduce((t, g) => t + g.linhas.filter(x => x.st === 'aceito').length, 0);
   if (pesoLoja !== '*' && LP.length && !LP.some(g => g.loja === pesoLoja)) pesoLoja = '*';
   let h = topo('Pesagem', 'Digite o peso bruto, as caixas e a tara do palete de cada pré-transferência. Líquido = Bruto − Caixas × (Peso da caixa + Peças × Peso da embalagem) − Tara do palete.',
@@ -459,10 +459,10 @@ TELAS.peso = function () {
   try { sessionStorage.setItem('noxp2-pesoLoja', pesoLoja); } catch (e) {}   // F-107: o F5 mantém a loja
   LP.filter(g => pesoLoja === '*' || g.loja === pesoLoja).forEach(g => {
     // F-103: a linha em uso não some no meio do Tab
-    const L = g.linhas.filter(x => !pesoSoFalta || vaz(x.H) || x.k === pesoManter); if (!L.length) return;
-    const liq = g.linhas.reduce((a, x) => a + (vaz(x.H) ? 0 : x.N), 0), rt = resumoTaraTurno()[g.loja];
+    const L = g.linhas.filter(x => !pesoSoFalta || !lotePesado(x) || x.k === pesoManter); if (!L.length) return;
+    const liq = g.linhas.reduce((a, x) => a + (lotePesado(x) ? x.N : 0), 0), rt = resumoTaraTurno()[g.loja];
     const rtTxt = rt ? ' · pallets: ' + ['c', 'a', 'm', 'p'].filter(o => rt[o]).map(o => rt[o] + ' ' + ORIG_PAL[o].marca).join(' + ') + (rt.s ? (rt.c + rt.a + rt.m + rt.p ? ' + ' : '') + rt.s + ' sem marca' : '') : '';
-    h += '<h2>Loja destino ' + esc(g.loja) + ' <span class="hint">· ' + g.linhas.filter(x => !vaz(x.H)).length + '/' + g.linhas.length + ' pesadas · líquido ' + fkg(liq) + esc(rtTxt) + '</span></h2><div class="tw"><table class="lt peso"><thead><tr><th>Nº pré</th><th>Cód.</th><th>Produto</th><th class="n">Pedido</th><th>Peso bruto</th><th>Qtd cxs</th><th>Peso da cx</th><th>Peças/cx</th><th>Peso emb (kg)</th><th>Tara palete</th><th class="n">Peso líquido</th><th>Situação</th><th></th></tr></thead><tbody>' +
+    h += '<h2>Loja destino ' + esc(g.loja) + ' <span class="hint">· ' + g.linhas.filter(lotePesado).length + '/' + g.linhas.length + ' pesadas · líquido ' + fkg(liq) + esc(rtTxt) + '</span></h2><div class="tw"><table class="lt peso"><thead><tr><th>Nº pré</th><th>Cód.</th><th>Produto</th><th class="n">Pedido</th><th>Peso bruto</th><th>Qtd cxs</th><th>Peso da cx</th><th>Peças/cx</th><th>Peso emb (kg)</th><th>Tara palete</th><th class="n">Peso líquido</th><th>Situação</th><th></th></tr></thead><tbody>' +
       L.map(x => { const inp = (c, ph) => { const dg = !vaz(x.dg[c]), v = c === 'H' || c === 'M' ? x[c] : (dg ? x.dg[c] : x.padrao[c]); return '<input class="in' + (dg || c === 'H' || c === 'M' ? '' : ' sug') + '" inputmode="decimal" data-pk="' + esc(x.k) + '" data-col="' + c + '" value="' + esc(vaz(v) ? '' : String(v).replace('.', ',')) + '" placeholder="' + (ph || '') + '"' + (x.sem && c !== 'H' ? ' disabled' : '') + '>'; };
         return '<tr class="' + (x.st === 'falta' ? 'falta' : x.st === 'neg' ? 'neg' : x.st === 'fora' ? 'fora' : x.st === 'aceito' ? 'aceito' : '') + '"><td>' + esc(x.pre) + '</td><td>' + esc(x.cod) + '</td><td class="w">' + esc(x.prod) + (x.parcial ? ' <span class="hint"><b>Juntei as transferências e só uma parte estava pesada: confira o peso bruto e as caixas.</b></span>' : '') + (x.sem ? ' <span class="hint">(sem tara)</span>' : ' <button class="ac pExt" data-pext="' + esc(x.k) + '" title="Caixas de outro fornecedor neste mesmo lote (cada fornecedor com a sua tara)">+ fornecedor</button>' + (x.ext.length ? '<br><span class="hint">' + x.ext.map(e => '+ ' + esc(e.forn || 'outro') + ': ' + nf(n_(e.cx), 0) + ' cx × (' + nf(n_(e.pcx), 3) + ' + ' + nf(n_(e.pcs), 0) + ' × ' + nf(n_(e.emb), 3) + ')').join(' · ') + '</span>' : '')) + '</td><td class="n">' + nf(x.ped) + '</td><td>' + inp('H', 'kg') + '</td><td>' + inp('I') + '</td><td>' + inp('J') + '</td><td>' + inp('K') + '</td><td>' + inp('L') + '</td><td>' + palCel(x) + '</td><td class="n ' + (x.st === 'neg' ? 'bd' : '') + '"><b class="big">' + (vaz(x.H) ? '—' : f3(x.N)) + '</b></td><td class="sit">' + sitPeso(x) + '</td><td><button class="ac" data-pns="' + esc(x.cod) + '" data-l="' + esc(g.loja) + '" title="Tira este produto da loja (não separou / não tinha para mandar). Volta pela Separação das lojas.">Não separou</button></td></tr>'; }).join('') + '</tbody></table></div>';
   });

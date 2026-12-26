@@ -15,7 +15,7 @@ function fornCP(i, l) { const ok = v => { v = s_(v).trim(); return v && v !== '0
 /** Linhas do turno atual (o "Fora do padrão" é calculado no envio, com o histórico). */
 function linhasControleDia() {
   const t = turnoBR(), ent = somaDias(t, 1), rec = somaDias(t, 3), dia = DIAS_SEM[txtData(t).getDay()], agora = new Date().toLocaleString('pt-BR').slice(0, 16).replace(',', ''), out = [];
-  const peso = {}; linhasPeso().forEach(g => g.linhas.forEach(x => { const k = g.loja + '|' + x.cod, o = peso[k] = peso[k] || { liq: 0, n: 0, pesados: 0 }; o.n++; if (!vaz(x.H) && x.N > 0) { o.pesados++; o.liq += x.N; } }));
+  const peso = {}; linhasPeso().forEach(g => g.linhas.forEach(x => { const k = g.loja + '|' + x.cod, o = peso[k] = peso[k] || { liq: 0, n: 0, pesados: 0 }; o.n++; if (lotePesado(x)) { o.pesados++; o.liq += x.N; } }));
   itens(true).forEach(i => {
     if (i.tipo !== 'peso' && i.tipo !== 'unidade') return;
     const tipo = i.tipo === 'peso' ? 'Peso' : i.d.atac ? 'Atacado (caixa)' : pesoFixo(i) ? 'Unitário · peso fixo' : 'Unitário';

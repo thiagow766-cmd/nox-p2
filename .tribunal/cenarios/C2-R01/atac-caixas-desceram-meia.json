@@ -124,6 +124,62 @@
    "conferir": {
     "js": "S.dec['445566'].desc===6.5"
    }
+  },
+  {
+   "conferir": {
+    "js": "(i=>i.calc.cx===6.5)(itens(true).find(i=>i.cod==='445566'))"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f==='desc'"
+   },
+   "max": 10
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "4,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "(i=>i.calc.cx===4.5&&Object.values(i.calc.porLoja).reduce((a,b)=>a+b,0)===4.5)(itens(true).find(i=>i.cod==='445566'))"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f==='desc'"
+   },
+   "max": 10
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "6,3"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "S.dec['445566'].desc+' · '+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "S.dec['445566'].desc===4.5"
+   }
   }
  ]
 }

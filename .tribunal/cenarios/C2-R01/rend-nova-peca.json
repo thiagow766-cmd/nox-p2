@@ -1,0 +1,222 @@
+{
+ "nome": "rend-nova-peca",
+ "objetivo": "Botão Nova peça: depois de lançar um traseiro de 124,3 kg na loja 1, o botão começa outro cálculo vazio, com o cursor no peso; o de 130 kg na loja 2 é lançado sem pergunta e as duas peças ficam (só teclado)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "const E=expM();E.equipe=['ANA','BIA'];E.saiu=[];E.meses['2026-12']=mesPadrao('2026-12');mudou();salvarJa();desenhar()",
+   "nome": "equipe fictícia, mês aberto"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "rendimento"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#rendimento'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=peso]"
+    }
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "124,3"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=loja]"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=quem]"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "ANA"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#rdLancar"
+    }
+   },
+   "max": 40
+  },
+  {
+   "mostrar": "'botão: '+document.activeElement.textContent"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "lançados"
+    }
+   }
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "'Expedição: '+JSON.stringify(Object.values((expDia('2026-12-18')||{}).rend||{}).map(r=>Object.entries(r.lojas).map(([l,x])=>'loja '+l+' '+x.kg+' kg')))+' total='+calcExp(expDia('2026-12-18')).T.kg+' salvos='+JSON.stringify(rendM().hist.map(h=>h.peso))+' tela='+rendM().atual.peso+' '+document.querySelector('#v-rendimento .bar').textContent.slice(0,130)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#rdNova"
+    }
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=peso]"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "semJanela": true
+   }
+  },
+  {
+   "mostrar": "JSON.stringify([rendM().atual.peso,rendM().atual.loja||'',$('rdLancar').textContent])"
+  },
+  {
+   "digitar": "130"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=loja]"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=quem]"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "BIA"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "foto": "antes"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#rdLancar"
+    }
+   },
+   "max": 40
+  },
+  {
+   "mostrar": "'botão: '+document.activeElement.textContent"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "lançados"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "semJanela": true
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "'Expedição: '+JSON.stringify(Object.values((expDia('2026-12-18')||{}).rend||{}).map(r=>Object.entries(r.lojas).map(([l,x])=>'loja '+l+' '+x.kg+' kg')))+' total='+calcExp(expDia('2026-12-18')).T.kg+' salvos='+JSON.stringify(rendM().hist.map(h=>h.peso))+' tela='+rendM().atual.peso+' '+document.querySelector('#v-rendimento .bar').textContent.slice(0,130)"
+  },
+  {
+   "foto": "depois"
+  },
+  {
+   "conferir": {
+    "js": "Math.abs(calcExp(expDia('2026-12-18')).T.kg-254.3)<1"
+   }
+  },
+  {
+   "conferir": {
+    "js": "rendM().hist.length===2"
+   }
+  }
+ ]
+}

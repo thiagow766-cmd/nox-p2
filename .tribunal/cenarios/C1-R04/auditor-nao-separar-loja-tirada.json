@@ -17,7 +17,7 @@
   {
    "mostrar": "JSON.stringify({pedidoTotal:__t,lojaTirada:__q,lojas:Object.keys(itens(true).find(i=>i.cod===__c).todas).length,folha:FOLHAS.nao.fazer().blocos[0].rows.map(r=>r.c)})",
    "conferir": {
-    "js": "(()=>{const r=FOLHAS.nao.fazer().blocos[0].rows.map(x=>x.c).find(c=>c[0]===__c);return !!r&&r[2]===nf(__t)&&r[3]===String(Object.keys(itens(true).find(i=>i.cod===__c).todas).length)})()"
+    "js": "(()=>{const r=FOLHAS.nao.fazer().blocos[0].rows.map(x=>x.c).find(c=>c[0]===__c);return !!r&&r[2]===nf(__t)+' un'&&r[3]===String(Object.keys(itens(true).find(i=>i.cod===__c).todas).length)})()"
    }
   },
   {

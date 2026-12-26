@@ -180,7 +180,7 @@ document.addEventListener('keydown', e => {
 function contadores() {
   const T = itens(), cl = T.filter(i => !i.tipo).length, emp = T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), ok = emp.filter(empOk).length;
   $('nTri').textContent = cl ? cl : ''; $('nEmp').textContent = emp.length ? ok + '/' + emp.length : '';
-  const LP = linhasPeso(), pt = LP.reduce((t, g) => t + g.linhas.length, 0), po = LP.reduce((t, g) => t + g.linhas.filter(x => !vaz(x.H)).length, 0);
+  const LP = linhasPeso(), pt = LP.reduce((t, g) => t + g.linhas.length, 0), po = LP.reduce((t, g) => t + g.linhas.filter(lotePesado).length, 0);
   $('nPeso').textContent = pt ? po + '/' + pt : '';
   if (typeof divBadge === 'function') divBadge();
 }

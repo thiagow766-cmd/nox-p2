@@ -305,6 +305,7 @@ function itens(tela) {
 /* F-061 (D-001, 20/12): produto do atacado com o mesmo código de um da pré-transferência de hoje fica SEPARADO (código + '-AT'),
    sem juntar os dois nem mudar o Un/cx do outro. */
 function codsDaPre() { return new Set(S.recs.filter(r => !r.atac && n_(r.qPed) > 0).map(r => r.cod)); }
+const codAT = c => /-AT$/.test(c) ? c : c + '-AT';
 const codDoAtac = (c, pre) => pre.has(c) ? c + '-AT' : c;
 function montarItens() {
   const by = {}, daPre = codsDaPre();
@@ -332,6 +333,7 @@ function montarItens() {
       if (vaz(d.uncx) && !vaz(p.uncx)) { i.uncx = p.uncx; i.origem.uncx = 'pal'; }
       if (vaz(i.kgcx) && !vaz(p.kgcx)) { i.kgcx = p.kgcx; i.origem.kgcx = 'pal'; }
     }
+    const at = d.atac && M.mem[codAT(c)]; if (at) { if (vaz(d.lay) && !vaz(at.lay)) i.lay = at.lay; if (vaz(d.alt) && !vaz(at.alt)) i.alt = at.alt; }   // a amarração lembrada do atacado vale antes da do produto
     if (d.atac && i.tipo === 'unidade') i.uncx = 1;   // o pedido de atacado já vem em caixas: a embalagem (12 UN) não entra na conta (F-354, 26/12)
     if (i.tipo === 'peso' && !i.semSug && taraVazia(i.tara)) {   // sugere a tara mais recente do banco
       const b = bancoDe(i)[0];
@@ -352,9 +354,8 @@ function montarItens() {
 function gravarCadastros(i) {
   const d = i.d, t = i.tipo; if (t !== 'unidade' && t !== 'peso') return;
   // F-092 (25/12): o "1 por caixa" do atacado vale só para o pedido do atacado; não vira o Un/cx do produto
-  // F-348 (26/12): nem o tipo, o nome e os quilos; do atacado só a amarração vai para a memória. O Unitário dele fazia a linguiça da pré sumir da Pesagem
-  if (d.atac) { M.mem[i.cod] = Object.assign({ prod: i.prod, tipo: '', kg: '', kgcx: '', uncx: '', pf: '' }, M.mem[i.cod] || {}, { lay: numV(i.lay), alt: numV(i.alt) });
-    if (!vaz(d.lay)) palAtualizar([{ cod: i.cod, prod: i.prod, tipo: '', forn: '', lay: d.lay, alt: d.alt, kgcx: '', uncx: '' }]); return; }
+  // F-348 (26/12): nem o tipo, o nome, os quilos e a amarração. A do atacado fica na chave própria (código-AT) e só vale para o atacado
+  if (d.atac) { if (!vaz(d.lay) || !vaz(d.alt)) M.mem[codAT(i.cod)] = { prod: i.prod, tipo: '', kg: '', kgcx: '', lay: numV(i.lay), alt: numV(i.alt), uncx: '', pf: '' }; return; }
   M.mem[i.cod] = { prod: i.prod, tipo: t, kg: t === 'peso' ? numV(d.kg) : '', kgcx: t === 'peso' ? numV(i.kgcx) : numV(M.mem[i.cod] && M.mem[i.cod].kgcx), lay: numV(i.lay), alt: numV(i.alt), uncx: numV(i.uncx), pf: d.pf ? 1 : '' };
   if (!vaz(d.lay) || !vaz(d.uncx) || (t === 'peso' && !vaz(d.kgcx))) palAtualizar([{ cod: i.cod, prod: i.prod, tipo: t, forn: (d.tara || {}).forn, lay: d.lay, alt: d.alt, kgcx: t === 'peso' ? d.kgcx : '', uncx: d.uncx }]);
 }
@@ -507,6 +508,8 @@ function pesoDaLinha(pres, cod, prev) {
   S.peso[k] = o;
   return o;
 }
+/** Lote que conta como pesado: tem peso bruto e o líquido é maior que zero. Líquido zero ou negativo é erro de digitação e conta como falta pesar (F-393, 26/12). */
+const lotePesado = x => !vaz(x.H) && n_(x.N) > 0;
 /** Linhas da pesagem: uma por produto de Peso e loja, agrupadas por loja. Valores padrão calculados; o digitado fica em S.peso. */
 function linhasPeso() {
   const P = itens().filter(i => i.tipo === 'peso'), porLoja = {};
@@ -523,7 +526,7 @@ function linhasPeso() {
       // outro(s) fornecedor(es) no mesmo lote (12/12): cada um com as suas caixas e a sua tara — o líquido desconta todos
       x.ext = sem ? [] : (Array.isArray(dg.ext) ? dg.ext.filter(e => n_(e.cx) > 0) : []); x.extTara = x.ext.reduce((a, e) => a + n_(e.cx) * (n_(e.pcx) + n_(e.pcs) * n_(e.emb)), 0); x.cxTot = n_(x.I) + x.ext.reduce((a, e) => a + n_(e.cx), 0);
       x.N = vaz(x.H) ? '' : sem ? n_(x.H) : n_(x.H) - n_(x.I) * (n_(x.J) + n_(x.K) * n_(x.L)) - x.extTara - n_(x.M);
-      x.st = vaz(x.H) ? 'falta' : x.N < 0 ? 'neg' : (x.cxTot > 0 && pos(x.media) && Math.abs(n_(x.H) - n_(x.M) - x.cxTot * x.media) * 10 > x.cxTot * x.media) ? 'fora' : 'ok';
+      x.st = vaz(x.H) ? 'falta' : x.N <= 0 ? 'neg' : (x.cxTot > 0 && pos(x.media) && Math.abs(n_(x.H) - n_(x.M) - x.cxTot * x.media) * 10 > x.cxTot * x.media) ? 'fora' : 'ok';
       // F-106 (pedido do dono, 25/12): sem média da caixa cheia, um peso absurdo passava como ok. Compara com o kg da caixa do
       // cadastro (folga de metade ou dobro, para não incomodar); sem nenhum dos dois, só acusa mais de 60 kg por caixa.
       if (x.st === 'ok' && !sem && !pos(x.media) && x.cxTot > 0) { const por = (n_(x.H) - n_(x.M)) / x.cxTot, ref = pos(i.kgcx) ? Number(i.kgcx) : 0;
@@ -610,12 +613,12 @@ function painel() {
   T.forEach(i => { if (i.tipo === 'peso') grp.peso.push(i); else if (i.tipo === 'unidade') (pesoFixo(i) ? grp.fixo : grp.unidade).push(i); else if (i.tipo === 'nao_separar') grp.nao_separar.push(i); else grp.vazio.push(i); });
   const tot = { cx: 0, cheios: 0, inc: 0 }, resumo = [];
   // F-046 (D-022, 20/12): pedido em kg (pacote = pacotes × kg do pacote) e o peso que de fato vai para as lojas (líquido da Pesagem)
-  const kgPed = i => pos(i.kg) ? i.total * Number(i.kg) : i.total, LP = linhasPeso(), pesadas = LP.reduce((t, g) => t.concat(g.linhas.filter(x => !vaz(x.H))), []), pTot = LP.reduce((t, g) => t + g.linhas.length, 0);
+  const kgPed = i => pos(i.kg) ? i.total * Number(i.kg) : i.total, LP = linhasPeso(), pesadas = LP.reduce((t, g) => t.concat(g.linhas.filter(lotePesado)), []), pTot = LP.reduce((t, g) => t + g.linhas.length, 0);
   [['Peso', 'peso'], ['Unitário', 'unidade'], ['Unitário · peso fixo', 'fixo'], ['Não separar', 'nao_separar'], ['Sem classificar', 'vazio']].forEach(g => {
     const l = grp[g[1]]; let cx = 0, ch = 0, kg = 0; const temKg = g[1] === 'peso' || g[1] === 'fixo';
     l.forEach(i => { if (g[1] === 'nao_separar' || g[1] === 'vazio') return; const c = i.calc; if (c.cx == null) { if (g[1] === 'peso') kg += kgPed(i); return; }
       cx += c.cx; if (c.P) { ch += c.n; if (c.rest) tot.inc++; } if (g[1] === 'peso') kg += kgPed(i); else if (g[1] === 'fixo') kg += c.cx * Number(i.kgcx); });
-    const env = g[1] === 'peso' ? pesadas.reduce((t, x) => t + Math.max(0, n_(x.N)), 0) : temKg ? kg : '';
+    const env = g[1] === 'peso' ? pesadas.reduce((t, x) => t + n_(x.N), 0) : temKg ? kg : '';
     tot.cx += cx; tot.cheios += ch; resumo.push([g[0], l.length, cx, ch, temKg ? kg : '', env, g[1] === 'peso' && pesadas.length < pTot ? pesadas.length + ' de ' + pTot + ' pesadas' : '']);
   });
   const cls = T.length - grp.vazio.length, pOk = pesadas.length;
@@ -693,7 +696,7 @@ function aplicarMedias(lista, trocarAlertas) {
 /* ---------- novo dia ---------- */
 function arquivarDia() {
   if (!S.recs.length) return;
-  const T = itens(), LP = linhasPeso(), pT = LP.reduce((t, g) => t + g.linhas.length, 0), pO = LP.reduce((t, g) => t + g.linhas.filter(x => !vaz(x.H)).length, 0);
+  const T = itens(), LP = linhasPeso(), pT = LP.reduce((t, g) => t + g.linhas.length, 0), pO = LP.reduce((t, g) => t + g.linhas.filter(lotePesado).length, 0);
   const c = t => T.filter(i => i.tipo === t).length, ped = {};
   T.forEach(i => { ped[i.cod] = { prod: i.prod, tipo: i.tipo, lojas: i.todas, ns: i.ns, cx: i.calc.cx, porLoja: i.calc.porLoja }; });
   M.hist = M.hist.filter(h => h.turno !== turnoBR());   // dia reaberto e fechado de novo: fica o resumo mais novo
@@ -736,10 +739,10 @@ function perguntarTurno() {
   janela('Que turno é este?', '<p>O turno de <b>' + br(atual) + '</b> já foi fechado com o Novo dia.</p><p class="hint">Se este pedido é da próxima noite, escolha o turno novo. Se for o mesmo turno sendo refeito, a memória guardada no fechamento não muda sem a senha do administrador.</p>',
     [['Turno novo: ' + br(novo), 'pri', () => { if (typeof limparAutoDia === 'function') limparAutoDia(S.turno); S.turno = novo; mudou(); desenhar(); }], ['É o mesmo turno de ' + br(atual), '', null]], 0);
 }
-/** O atacado chegou antes da pré: o que foi decidido para ele (caixas, lojas fora, Não separar, Conferido) vai para a linha própria
+/** O atacado chegou antes da pré: o que foi decidido para ele (caixas, lojas fora, Não separar, Conferido, Quem desceu) vai para a linha própria
     (código + '-AT') e o produto da pré começa limpo (F-349, 26/12). */
 function separarAtac(c) {
-  const k = c + '-AT'; ['dec', 'emp', 'empQ'].forEach(m => { const o = S[m]; if (!o || o[c] === undefined) return; if (o[k] === undefined) o[k] = o[c]; delete o[c]; });
+  const k = codAT(c); ['dec', 'emp', 'empQ', 'desceu', 'desceuMais'].forEach(m => { const o = S[m]; if (!o || o[c] === undefined) return; if (o[k] === undefined) o[k] = o[c]; delete o[c]; });
 }
 function importarRecs(lidos) {
   // o mesmo produto em duas linhas da mesma pré soma, como no total do PDF (F-356, 26/12)

@@ -178,6 +178,11 @@
    "conferir": {
     "js": "Math.abs(painel().resumo[0][5]-calcExp(expDia('2026-12-18')).T.kg)<0.01"
    }
+  },
+  {
+   "conferir": {
+    "js": "$('nPeso').textContent.startsWith('1/')&&painel().resumo[0][6].startsWith('1 de')&&linhasControleDia().some(r=>r[10]==='kg'&&r[12]===''&&r[15]==='Falta pesar')"
+   }
   }
  ]
 }

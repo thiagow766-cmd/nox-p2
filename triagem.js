@@ -78,7 +78,7 @@ function cardTri(i) {
   } else if (!i.tipo) h += '<p class="hint">Escolha se o produto é Unitário (sai em caixas fechadas) ou Peso (pesado na balança por loja).</p>';
   h += '<div><div class="hint" style="margin-bottom:6px">Lojas — toque para marcar “não separar hoje para esta loja”.</div><div class="lojas">' + ordL(i.todas).map(l => {
     const x = i.ns.indexOf(l) >= 0, q = i.todas[l], cx = c.porLoja[l];
-    return '<button class="lj' + (x ? ' x' : '') + '" data-act="ns" data-c="' + ec + '" data-l="' + esc(l) + '"><b>Loja ' + esc(l) + '</b>' + nf(q) + ' ' + u + (x ? ' · fora hoje' : cx != null && i.tipo !== 'nao_separar' ? ' · ' + cx + ' cx' : '') + '</button>'; }).join('') + '</div></div></div>';
+    return '<button class="lj' + (x ? ' x' : '') + '" data-act="ns" data-c="' + ec + '" data-l="' + esc(l) + '"><b>Loja ' + esc(l) + '</b>' + nf(q) + ' ' + u + (x ? ' · fora hoje' : cx != null && i.tipo !== 'nao_separar' ? ' · ' + cxTxt(cx) + ' cx' : '') + '</button>'; }).join('') + '</div></div></div>';
   return h + '</article>';
 }
 function chkHtml(i, t, l) {
@@ -233,7 +233,7 @@ $('v-triagem').addEventListener('change', e => {
   if (f === 'lay' || f === 'alt') { const v = numV(t.value), erro = v !== '' && !(v > 0) ? 'Só número maior que zero.' : cadNumErro(f, v); if (erro) { aviso(erro, 'bad'); t.value = t.defaultValue; return; } }   // F-131
   // caixa que desce é inteira (meia caixa só no atacado)
   if ((f === 'desc' || f === 'caixas') && numQ(t.value) !== '' && numQ(t.value) % 1) { const i = achar(c); const q = numQ(t.value), at = i && i.d.atac;
-    if (i && at && !Number.isInteger(q * 2) && Math.abs(q - (i.calc.aviso ? i.calc.aviso.precisa : i.calc.cx)) > 0.001) { const v = Math.ceil(q * 2) / 2; aviso('No atacado vale caixa inteira ou meia: gravei ' + cxTxt(v) + '.', 'bad'); t.value = cxTxt(v); }
+    if (i && at && !Number.isInteger(q * 2)) { aviso('Caixas: número inteiro ou meia caixa (ex.: 12 ou 1,5). O número de antes continua.', 'bad'); t.value = t.defaultValue; return; }
     else if (i && !at) { const v = Math.ceil(q); aviso('Caixa não desce quebrada: gravei ' + v + '.', 'bad'); t.value = v; } }
   setCampo(c, f, t.value); depois(c);
 });

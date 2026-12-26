@@ -630,10 +630,11 @@ $('v-expedicao').addEventListener('change', e => {
     if (conta && contaV(raw) === '') { aviso('Conta inválida no KG: use números com + − * / (ex.: 24,9+101,1).', 'bad'); atualizarDia(); return; }
     const v = conta ? n_(contaV(raw)) : n_(raw.replace(/\.(?=\d{3}(\D|$))/g, ''));
     if (!conta && MILHAR.test(raw) && v >= 10000) { atualizarDia();   // "24.925" numa loja: quase sempre é vírgula digitada como ponto
-      const poe = n => { r.kg = n; dia.L[l] = r; salvar(); atualizarDia(); };
+      const poe = n => { if (janelaVolta) janelaVolta.chaves = [cel(seg)]; r.kg = n; dia.L[l] = r; salvar(); atualizarDia(); };
       const lj = [...document.querySelectorAll('#expTb input[data-kg]')].map(x => x.dataset.kg), seg = lj[lj.indexOf(l) + 1] || l;
+      const cel = x => '#expTb input[data-kg="' + CSS.escape(x) + '"]';
       janela('KG da loja ' + esc(l), '<p>Você digitou <b>' + esc(raw) + '</b>. Qual é o certo?</p>', [[raw.replace('.', ',') + ' kg', 'pri', () => poe(Number(raw))], [nf(v, 0) + ' kg', '', () => poe(v)], ['Cancelar', '', null]]);
-      janelaVolta = { el: t, chaves: ['#expTb input[data-kg="' + CSS.escape(seg) + '"]'] }; return; }   // F-388: a tabela foi refeita; o cursor segue para o KG da loja de baixo
+      janelaVolta = { el: t, chaves: [cel(l)] }; return; }   // F-388: a tabela foi refeita. Respondeu: KG da loja de baixo; Cancelar ou Esc: o da mesma loja
     if (v > 50000) aviso('KG muito alto para uma loja: ' + nf(v, 0) + ' kg. Confira.', 'bad');   // F-165
     const au = (dia.auto || {})[l]; if (au) { if (v > 0) delete au.apagado; else if (!vaz(au.kg)) au.apagado = 1; }   // o KG automático que a pessoa apagou fica apagado (número digitado por engano, não: F-383)
     if (v > 0) r.kg = Math.round(v * 1000) / 1000; else { delete r.kg; delete r.lotes; delete r.arqs; delete r.nota; } if (!Object.keys(r).length) delete dia.L[l]; salvar(); atualizarDia(); return; }

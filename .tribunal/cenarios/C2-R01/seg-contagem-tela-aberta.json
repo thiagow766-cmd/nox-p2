@@ -92,6 +92,13 @@
     "js": "((M.contagem['2026-12-22'] || { lojas: {} }).lojas['1'] || {}).pal === 7",
     "semErros": true
    }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "coluna": "Paletes"
+    }
+   }
   }
  ]
 }

@@ -3,8 +3,8 @@
  "objetivo": "Atacado com o código da linguiça (529433) chega antes da pré; a pessoa preenche a amarração que a Triagem pede; depois a pré chega: a linguiça continua Peso (F-302) e a memória do produto não vira Unitário",
  "tela": "#painel",
  "prep": {
-  "js": "M.mem['529433']={prod:'LINGUICA TOSCANA KG',tipo:'peso',kg:'',kgcx:20,lay:7,alt:7,uncx:'',pf:''}",
-  "nome": "memória: linguiça 529433 é Peso, 20 kg/cx (turnos anteriores)"
+  "js": "M.mem['529433']={prod:'LINGUICA TOSCANA KG',tipo:'peso',kg:'',kgcx:20,lay:7,alt:7,uncx:'',pf:''};M.pal['529433']={cod:'529433',prod:'LINGUICA TOSCANA KG',tipo:'peso',forn:'',lay:7,alt:7,kgcx:20,uncx:'',data:''}",
+  "nome": "memória: linguiça 529433 é Peso, 20 kg/cx (turnos anteriores); paletização 7 × 7"
  },
  "passos": [
   {
@@ -208,6 +208,16 @@
   {
    "conferir": {
     "js": "linhasPeso().some(g=>g.loja==='7'&&g.linhas.some(x=>x.cod==='529433'))"
+   }
+  },
+  {
+   "conferir": {
+    "js": "M.pal['529433'].lay===7&&M.pal['529433'].alt===7&&M.mem['529433'].lay===7&&(i=>i.lay===7&&i.alt===7)(itens(true).find(i=>i.cod==='529433'))"
+   }
+  },
+  {
+   "conferir": {
+    "js": "(i=>i.lay===8&&i.alt===5)(itens(true).find(i=>i.cod==='529433-AT'))"
    }
   }
  ]

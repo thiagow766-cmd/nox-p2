@@ -108,7 +108,7 @@ $('v-contagem').addEventListener('change', e => {
   const t = e.target;
   if (ctAdiado(t) && t.dataset.tecla && e.detail !== 'ja') { ctPendente = t; return; }
   if (!t.dataset.g) ctFoco = null;
-  if (t.id === 'ctDia') { contData = t.value || S.turno; desenhar(); return; }
+  if (t.id === 'ctDia') { turnoEmDia(); contTurno = S.turno; contData = t.value || S.turno; desenhar(); return; }   // o dia escolhido à mão vale, mesmo se o relógio virou
   const virou = ctVirou(), c = contDia(contData, true); if (virou && t.dataset.cff !== undefined) { desenhar(); return; }
   if (t.id === 'ctTodos') { if (!t.value) return; contLojas(contData).forEach(l => { const o = c.lojas[l] = c.lojas[l] || {}; if (n_(o.pal) > 0 && !o.quem) o.quem = t.value; }); salvar(); desenhar(); aviso(t.value + ' marcado nas lojas com paletes que estavam sem nome.'); return; }
   if (t.dataset.ctp !== undefined) { const v = numV(t.value); if (v !== '' && !(/^\d+$/.test(t.value.trim()) && v >= 0)) { aviso('Paletes: só número inteiro.', 'bad'); desenhar(); return; }   // F-210: "1e3" não vira 1000

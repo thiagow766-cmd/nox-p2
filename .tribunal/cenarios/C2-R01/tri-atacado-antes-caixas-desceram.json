@@ -115,6 +115,10 @@
    "max": 40
   },
   {
+   "js": "S.desceu={'801224':'ANA'};S.desceuMais={'801224':[{n:'BIA',p:1}]};S.emp['801224']=true;mudou()",
+   "nome": "Quem desceu e Conferido já marcados no atacado (preparo)"
+  },
+  {
    "arquivos": [
     "cego/pre1.pdf"
    ]
@@ -172,6 +176,11 @@
   },
   {
    "mostrar": "JSON.stringify(dadosSeparacao().map(g=>[g.loja,g.U.map(x=>x.cod+':'+x.cx+' cx'),g.A.map(x=>x.cod+':'+x.cx+' cx')]))"
+  },
+  {
+   "conferir": {
+    "js": "!S.desceu['801224']&&S.desceu['801224-AT']==='ANA'&&!S.desceuMais['801224']&&!S.emp['801224']&&!!S.emp['801224-AT']"
+   }
   }
  ]
 }

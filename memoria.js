@@ -18,11 +18,11 @@ function linhasCalculo(fat, fi) {
 }
 /** F-096/F-097 (25/12): lotes que não podem ir para a nota sem alguém olhar. */
 function mcProblemas(D) { const out = []; D.lojas.forEach(l => l.itens.forEach(i => { const v = calcVals(i);
-  if (v.liq < 0) out.push('Loja ' + l.loja + ' · ' + i.prod + ': peso líquido negativo (' + f3(v.liq) + ' kg)');
+  if (v.liq <= 0) out.push('Loja ' + l.loja + ' · ' + i.prod + ': peso líquido ' + (v.liq < 0 ? 'negativo' : 'zero') + ' (' + f3(v.liq) + ' kg)');
   else if (!v.sem && !(v.tc > 0)) out.push('Loja ' + l.loja + ' · ' + i.prod + (i.cx > 0 ? ': sem tara de caixa (só o palete foi descontado)' : ': sem caixas, o peso bruto sai como líquido (só o palete é descontado)')); })); return out; }
 /** item 9 (dono, 25/12): lotes suspeitos, cada um com o campo da Pesagem para ir direto. */
 function mcSuspeitos() { const out = []; linhasPeso().forEach(g => g.linhas.forEach(x => { if (vaz(x.H)) return; const onde = 'Loja ' + g.loja + ' · ' + x.prod + ': ';
-  if (x.st === 'fora') out.push({ k: x.k, col: 'H', t: onde + 'peso fora do esperado' }); else if (n_(x.N) < 0) out.push({ k: x.k, col: 'H', t: onde + 'peso líquido negativo' }); else if (!x.sem && n_(x.I) > 0 && !(n_(x.J) > 0)) out.push({ k: x.k, col: 'J', t: onde + 'sem tara de caixa' }); else if (!x.sem && !(n_(x.cxTot) > 0)) out.push({ k: x.k, col: 'I', t: onde + 'sem caixas: o bruto sai como líquido' }); })); return out; }
+  if (x.st === 'fora') out.push({ k: x.k, col: 'H', t: onde + 'peso fora do esperado' }); else if (n_(x.N) <= 0) out.push({ k: x.k, col: 'H', t: onde + 'peso líquido ' + (n_(x.N) < 0 ? 'negativo' : 'zero') }); else if (!x.sem && n_(x.I) > 0 && !(n_(x.J) > 0)) out.push({ k: x.k, col: 'J', t: onde + 'sem tara de caixa' }); else if (!x.sem && !(n_(x.cxTot) > 0)) out.push({ k: x.k, col: 'I', t: onde + 'sem caixas: o bruto sai como líquido' }); })); return out; }
 function mcIr(k, col) { fecharJanela(); location.hash = '#peso'; setTimeout(() => { const c = document.querySelector('#v-peso [data-pk="' + CSS.escape(k) + '"][data-col="' + col + '"]'); if (c) { c.scrollIntoView({ block: 'center' }); c.focus(); if (c.select) c.select(); } }, 300); }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-mcir]'); if (b) mcIr(b.dataset.mcir, b.dataset.col); });
 function mcConferir(D, fazer) { const P = mcProblemas(D), Q = mcSuspeitos(), Qt = Q.map(q => q.t), extra = P.filter(p => !Qt.some(t => p.indexOf(t.split(':')[0]) === 0)); if (!P.length && !Q.length) return fazer();

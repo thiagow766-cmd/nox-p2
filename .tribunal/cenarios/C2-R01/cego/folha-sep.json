@@ -72,6 +72,11 @@
    "conferir": {
     "semErros": true
    }
+  },
+  {
+   "conferir": {
+    "js": "/PRESUNTO COZIDO SADIA/.test(JSON.stringify(FOLHAS.sep.fazer()))&&/QUEIJO COALHO TIROLEZ/.test(JSON.stringify(FOLHAS.sep.fazer()))&&/PRESUNTO COZIDO SADIA/.test(JSON.stringify(FOLHAS.emp.fazer()))"
+   }
   }
  ]
 }
