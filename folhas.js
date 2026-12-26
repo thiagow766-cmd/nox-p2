@@ -23,7 +23,7 @@ function blocoSepLoja(g, k, nfL) {
     rows: (g.extra ? [sub('Sem itens no pedido de hoje — o que puxar está embaixo (frigorífico, transferência e observação)')] : []).concat(g.U.map(x => { const t = qtdSep(x.ped, x.fin); return R([x.pre, x.gtin, x.prod, t.a, t.p, String(x.un), String(x.cx), q(x, ''), ''], x.rep ? 'pz' : '', t.cel); }))
       .concat(g.P.length ? [sub('Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)')].concat(g.P.map(x => R([x.pre, x.gtin, x.prod, '', x.ped, '—', x.junto ? 'junto' : x.cx == null ? '—' : String(x.cx), q(x, '-'), '-'], 'pz'))) : [])
       .concat(g.F && g.F.length ? [sub('Fora da pré-transferência — item forçado (sem nº de pré)')].concat(g.F.map(x => { const t = qtdSep('', x.fin); return R(['sem pré', x.gtin, x.prod, t.a, t.p, String(x.un || '—'), String(x.cx), q(x, ''), ''], '', t.cel); })) : [])
-      .concat(g.A.length ? [sub('Pedido do atacado — separação por caixa')].concat(g.A.map(x => R([x.pre, x.gtin, x.prod, '', nf(x.cx) + ' cx', '—', String(x.cx), q(x, ''), ''], '', { 4: 'cz' }))) : []),
+      .concat(g.A.length ? [sub('Pedido do atacado — separação por caixa')].concat(g.A.map(x => R([x.pre, x.gtin, x.prod, '', nf(x.cx) + ' cx', '—', cxTxt(x.cx), q(x, ''), ''], '', { 4: 'cz' }))) : []),
     depois: obsLojaTxt(g.loja).concat(g.U.some(x => x.rep) ? ['Linha cinza = produto repetido na loja: apague as pré-transferências no sistema e lance a quantidade final numa só.'] : []).concat(nfL ? ['NF com problema no envio à SEFAZ. Conferido por: ______________________   Assinatura: ______________________'] : []) };
 }
 /* Estimativa de paletes da loja para o rodapé da Folha da balança (pedido do dono, 25/12).
@@ -106,7 +106,7 @@ const FOLHAS = {
   res: { nome: 'Resumo do dia', ori: 'l', nota: 'Números do turno como estão agora: pedido, caixas a descer, kg pesado, o que ficou fora e os itens fora da pré.', fazer() {
     const T = itens(true), g = t => T.filter(i => (i.tipo || '') === t && !i.nunca), lj = l => new Set(l.flatMap(i => Object.keys(i.lojas))).size, cx = l => l.reduce((a, i) => a + (i.calc && i.calc.cx || 0), 0);
     const kgEst = g('peso').reduce((a, i) => a + (pos(i.kg) ? i.total * i.kg : i.total), 0), NS = g('nao_separar');
-    const LP = linhasPeso().flatMap(x => x.linhas), pes = LP.filter(x => !vaz(x.H)), kgLiq = pes.reduce((a, x) => a + n_(x.N), 0), FA = S.fora || [];
+    const LP = linhasPeso().flatMap(x => x.linhas), pes = LP.filter(x => !vaz(x.H)), kgLiq = pes.reduce((a, x) => a + Math.max(0, n_(x.N)), 0), FA = S.fora || [];
     const rows = [R(['UNITÁRIO — separar hoje', String(g('unidade').length), somaPedido(g('unidade')), String(lj(g('unidade'))), nf(cx(g('unidade'))), '', '']),
       R(['PESO — separar hoje', String(g('peso').length), somaPedido(g('peso')), String(lj(g('peso'))), nf(cx(g('peso'))), g('peso').length ? nf(kgEst, 1) : '', LP.length ? nf(kgLiq, 1) + ' (' + pes.length + ' de ' + LP.length + ' lotes)' : '']),
       R(['NÃO SEPARAR HOJE', String(NS.length), somaTudo(NS), String(new Set(NS.flatMap(i => Object.keys(i.todas))).size), '', '', ''])];

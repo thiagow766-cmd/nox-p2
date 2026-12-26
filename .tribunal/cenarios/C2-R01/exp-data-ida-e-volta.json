@@ -1,0 +1,207 @@
+{
+ "nome": "exp-data-ida-e-volta",
+ "objetivo": "Data do Turno trocada para 17/12, desfeita com Ctrl+Z, trocada de novo e voltada para 18/12, com o dia já enviado ao Controle de pedidos: em todo momento o peso, a memória e o Controle ficam só no dia do turno (atalhos: foco no 1º Peso bruto e, da 2ª troca em diante, no Turno)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  }
+ ],
+ "passos": [
+  {
+   "ir": "#peso"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "focar": "#v-peso input[data-pk=\"1335241|640058\"][data-col=\"H\"]"
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "controle"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cpedidos'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#cpEnviar"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "enviado"
+    }
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "(()=>{const o={};M.cp.forEach(r=>{const d=o[r[0]]=o[r[0]]||[0,0,0];d[0]++;if(r[10]==='kg'&&r[12]!==''){d[1]+=+r[11];d[2]+=+r[12]}});return JSON.stringify(o)})()"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 150
+  },
+  {
+   "digitar": "12172026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1300
+  },
+  {
+   "conferir": {
+    "js": "S.turno==='2026-12-17'"
+   }
+  },
+  {
+   "mostrar": "S.turno+' exp='+datasExp()+' cp='+[...new Set(M.cp.map(r=>r[0]))]+' mem='+Object.keys(M.memHist)+' kg='+agregarExp(datasExp()).T.kg"
+  },
+  {
+   "conferir": {
+    "js": "new Set(M.cp.map(r=>r[0])).size===1 && M.cp[0][0]===turnoBR() && datasExp().join()===S.turno && Object.keys(M.memHist).join()===S.turno && Math.abs(agregarExp(datasExp()).T.kg-300.08)<0.01"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.tagName!=='INPUT'"
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 1300
+  },
+  {
+   "conferir": {
+    "js": "S.turno==='2026-12-18'"
+   }
+  },
+  {
+   "mostrar": "S.turno+' exp='+datasExp()+' cp='+[...new Set(M.cp.map(r=>r[0]))]+' mem='+Object.keys(M.memHist)+' kg='+agregarExp(datasExp()).T.kg"
+  },
+  {
+   "conferir": {
+    "js": "new Set(M.cp.map(r=>r[0])).size===1 && M.cp[0][0]===turnoBR() && datasExp().join()===S.turno && Object.keys(M.memHist).join()===S.turno && Math.abs(agregarExp(datasExp()).T.kg-300.08)<0.01"
+   }
+  },
+  {
+   "focar": "#turno"
+  },
+  {
+   "digitar": "12172026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1300
+  },
+  {
+   "conferir": {
+    "js": "S.turno==='2026-12-17'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "new Set(M.cp.map(r=>r[0])).size===1 && M.cp[0][0]===turnoBR() && datasExp().join()===S.turno && Object.keys(M.memHist).join()===S.turno && Math.abs(agregarExp(datasExp()).T.kg-300.08)<0.01"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.tagName!=='INPUT'"
+   },
+   "max": 40
+  },
+  {
+   "focar": "#turno"
+  },
+  {
+   "digitar": "12182026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1300
+  },
+  {
+   "conferir": {
+    "js": "S.turno==='2026-12-18'"
+   }
+  },
+  {
+   "mostrar": "S.turno+' exp='+datasExp()+' cp='+[...new Set(M.cp.map(r=>r[0]))]+' mem='+Object.keys(M.memHist)+' kg='+agregarExp(datasExp()).T.kg"
+  },
+  {
+   "conferir": {
+    "js": "new Set(M.cp.map(r=>r[0])).size===1 && M.cp[0][0]===turnoBR() && datasExp().join()===S.turno && Object.keys(M.memHist).join()===S.turno && Math.abs(agregarExp(datasExp()).T.kg-300.08)<0.01"
+   }
+  }
+ ]
+}

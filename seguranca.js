@@ -122,6 +122,10 @@ function segErrosLer() { try { const e = JSON.parse(localStorage.getItem('noxp2-
 function segErrosGravar() { try { if (SEG.erros) localStorage.setItem('noxp2-segerro', JSON.stringify({ n: SEG.erros, ate: SEG.esperaAte })); else localStorage.removeItem('noxp2-segerro'); } catch (x) {} }
 /** Confere a senha com o mesmo limite de tentativas da tela de entrar (qualquer um dos usuários em "ids"). */
 async function segConferir(ids, senha) {
+  if (SEG.conferindo) throw new Error('Já estou conferindo a senha. Espere um instante.');
+  SEG.conferindo = true; try { return await segConferir1(ids, senha); } finally { SEG.conferindo = false; }
+}
+async function segConferir1(ids, senha) {
   segErrosLer(); if (Date.now() < SEG.esperaAte) throw new Error('Muitas tentativas. Espere ' + Math.ceil((SEG.esperaAte - Date.now()) / 1000) + ' s.');
   for (const id of [].concat(ids)) { try { const r = await segAbrirComSenha(SEG.meta, id, senha); SEG.erros = 0; SEG.esperaAte = 0; segErrosGravar(); return r; } catch (e) {} }
   SEG.erros++; if (SEG.erros >= 5) SEG.esperaAte = Date.now() + Math.min(300, 15 * Math.pow(2, SEG.erros - 5)) * 1000; segErrosGravar(); throw new Error('Senha errada.');
@@ -143,8 +147,9 @@ function segTela(modo) {
     if (typeof TV !== 'undefined' && TV.on) tvSair();
     setTimeout(() => $('segS').focus(), 30);
     $('segU').onchange = () => { const u = us.find(x => x.id === $('segU').value); $('segOi').textContent = segSaudacao(u && u.nome); };
+    $('segForm').onkeydown = ev => { if (ev.key === 'Enter' && ev.repeat) ev.preventDefault(); };   // uma tentativa por toque
     $('segForm').onsubmit = async ev => {
-      ev.preventDefault(); const msg = $('segMsg');
+      ev.preventDefault(); if ($('segOk').disabled) return; const msg = $('segMsg');
       if (Date.now() < SEG.esperaAte) { msg.textContent = 'Muitas tentativas. Espere ' + Math.ceil((SEG.esperaAte - Date.now()) / 1000) + ' s.'; return; }
       $('segOk').disabled = true; msg.textContent = 'Conferindo…'; const senhaDig = $('segS').value;
       try { const r = await segAbrirComSenha(SEG.meta, $('segU').value, senhaDig); await segAtivarSessao(r); segErrosGravar(); segFalhasTrazer(); segLog(modo === 'trava' ? 'destravou' : 'entrou');

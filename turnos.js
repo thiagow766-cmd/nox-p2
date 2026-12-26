@@ -67,10 +67,10 @@ function autorizarDiaFechado(iso) {
     janela('Dia ' + dia + ' já fechado', '<p>O dia <b>' + esc(dia) + '</b> já foi fechado. Mexer nele muda a Expedição, a memória de cálculo e as médias daquele dia. Só com a senha do administrador.</p>' +
       '<p class="hint">Se o Novo dia foi por engano: o turno inteiro está em <b>Histórico → Turnos guardados por inteiro → Abrir</b>.</p>' +
       '<label class="f">Senha do administrador<input class="in" type="password" id="dfS" autocomplete="current-password"></label><p class="segmsg" id="dfMsg"></p>',
-      [['Liberar', 'dng', () => { const v = $('dfS').value; $('dfMsg').textContent = 'Conferindo…';
+      [['Liberar', 'dng', () => { if (SEG.conferindo) return false; const v = $('dfS').value; $('dfMsg').textContent = 'Conferindo…';
         (async () => { try { await segConferir(adms.map(u => u.id), v); fecharJanela(); segLog('liberou o dia fechado ' + dia); salvarJa(); ok(true); return; } catch (e) { if ($('dfMsg')) $('dfMsg').textContent = e.message; } segLog('dia fechado ' + dia + ' recusado (senha errada)'); salvarJa(); })();
         return false; }], ['Cancelar', '', () => ok(false)]]);
-    setTimeout(() => { const i = $('dfS'); if (!i) return; i.focus(); i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const b = $('mbox').querySelector('.mbtn [data-mb="0"]'); if (b) b.click(); } }); }, 30);
+    setTimeout(() => { const i = $('dfS'), b = $('mbox').querySelector('.mbtn [data-mb="0"]'); if (!i || !b) return; i.focus(); i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) b.click(); } }); b.addEventListener('keydown', e => { if (e.key === 'Enter' && e.repeat) e.preventDefault(); }); }, 30);
   });
 }
 /** Autorização para descartar: senha do administrador (login ligado) ou digitar DESCARTAR. */
@@ -116,7 +116,7 @@ document.addEventListener('click', async e => {
   const ym = _tMesSel, L = await turnosLerMes(ym), x = L.find(t => t.id === (a ? a.dataset.tabre : d.dataset.tdx)); if (!x) return;
   if (a) { if (!await autorizarDiaFechado(x.turno)) return;   // F-038 (D-011): reabrir um dia fechado pede o administrador
     janela('Abrir o turno de ' + br(x.turno) + '?', '<p>O turno de ' + br(x.turno) + ' volta para a tela (Triagem, Separação, Pesagem…).' + (turnoTemDados(S) ? ' O turno que está aberto agora (' + esc(br(S.turno)) + ') é guardado antes, aqui no Histórico.' : '') + '</p>',
-      [['Abrir', 'pri', async () => { await guardarTurno('antes de abrir o turno de ' + br(x.turno)); S = JSON.parse(JSON.stringify(x.S)); ['peso', 'emp', 'fs', 'dec'].forEach(k => { if (!S[k]) S[k] = {}; }); S.turnoFixo = true; if (diaFechado(x.turno)) S.diaLiberado = x.turno; if (M.mediasDias && M.mediasDias[x.turno]) S.mediasEm = M.mediasDias[x.turno]; mudou(); undoZerar(); location.hash = '#triagem'; setTimeout(() => { const v = $('v-triagem'), a = document.activeElement; if (v && (!a || a === document.body || !a.getClientRects().length)) { v.tabIndex = -1; v.focus(); } }, 50); aviso('Turno de ' + br(x.turno) + ' aberto.'); }], ['Cancelar', '', null]], 1); return; }
+      [['Abrir', 'pri', async () => { await guardarTurno('antes de abrir o turno de ' + br(x.turno)); S = JSON.parse(JSON.stringify(x.S)); ['peso', 'emp', 'fs', 'dec'].forEach(k => { if (!S[k]) S[k] = {}; }); S.turnoFixo = true; delete S.diaAntes; S.reaberto = x.turno; if (diaFechado(x.turno)) S.diaLiberado = x.turno; if (M.mediasDias && M.mediasDias[x.turno]) S.mediasEm = M.mediasDias[x.turno]; mudou(); undoZerar(); location.hash = '#triagem'; setTimeout(() => { const v = $('v-triagem'), a = document.activeElement; if (v && (!a || a === document.body || !a.getClientRects().length)) { v.tabIndex = -1; v.focus(); } }, 50); aviso('Turno de ' + br(x.turno) + ' aberto.'); }], ['Cancelar', '', null]], 1); return; }
   autorizarDescarte('o turno de ' + br(x.turno) + ' (guardado em ' + new Date(x.em).toLocaleString('pt-BR') + ')').then(async () => {
     const k = [...document.querySelectorAll('#hsTurnos [data-tdx]')].indexOf(d); await turnosGravarMes(ym, L.filter(t => t !== x)); if (typeof segLog === 'function' && SEG.on) { segLog('descartou o turno guardado de ' + br(x.turno)); salvarJa(); }
     await desenharTurnosGuardados(); aviso('Turno de ' + br(x.turno) + ' descartado.');

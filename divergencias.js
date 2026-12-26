@@ -279,10 +279,16 @@ function folhaDiv() { const cp = cpEnvios(), L = divFiltrar();
 function importarDivXlsx(buf) {
   const wb = XLSX.read(buf, { type: 'array', cellDates: true }), sh = wb.Sheets['DIVERGÊNCIAS'] || wb.Sheets[wb.SheetNames.find(n => /DIVERG/i.test(n) && !/PAINEL/i.test(n))]; if (!sh) throw new Error('não achei a aba DIVERGÊNCIAS');
   const v = XLSX.utils.sheet_to_json(sh, { header: 1, raw: true, defval: '' }), ehG = /GTIN/i.test(s_(v[0] && v[0][3])), gm = gtinMapa(), dt = c => c instanceof Date ? isoD(new Date(c.getFullYear(), c.getMonth(), c.getDate(), 12)) : isoDeBr(c), L = divM(); let n = 0, rep = 0;
+  // cada linha da planilha casa com no máximo uma que já estava no app: primeiro a igual, depois a que mudou lá (F-384/F-385, 26/12)
+  const eram = new Set(L), novas = [], mesma = (x, y) => { if (y.nf !== x.nf || y.loja !== x.loja || y.dRec !== x.dRec || (canonDiv('tipo', y.tipo) || y.tipo) !== x.tipo) return false; const yg = s_(y.gtin), yc = s_(y.cod);
+    return yg && x.gtin ? yg === x.gtin : yc && x.cod ? yc === x.cod : s_(y.prod) === x.prod; };
   v.slice(1).forEach(r => { const loja = codN(r[2]), g3 = codN(r[3]), gtin = ehG ? g3 : '', cod = ehG ? (codN(r[24]) || (gm[g3] ? gm[g3].cod : '')) : g3; if (!loja && !g3 && !s_(r[1]).trim()) return;
     const x = { id: 'd' + Date.now().toString(36) + n, dRec: dt(r[0]), nf: s_(r[1]).trim(), loja, cod, gtin, prod: s_(r[4]).trim(), tipo: canonDiv('tipo', r[5]) || 'Peso', turno: dt(r[6]), forn: s_(r[9]).trim(), env: s_(r[10]) === '' ? '' : n_(r[10]), un: s_(r[11]).trim(), rec: s_(r[12]) === '' ? '' : n_(r[12]), bal: s_(r[15]).trim(), pesou: s_(r[16]).trim(), sep: s_(r[17]).trim(), conf: s_(r[18]).trim(), status: s_(r[19]).trim() || 'Aberta', link: s_(r[20]).trim(), obs: s_(r[22]).trim() };
     if (ehG && dt(r[25])) x.resolvido = dt(r[25]);
-    if (L.some(y => y.nf === x.nf && y.loja === x.loja && y.cod === x.cod && y.dRec === x.dRec && (y.gtin || '') === x.gtin && (y.prod || '') === x.prod)) { rep++; return; } L.push(x); n++; });
+    novas.push(x); });
+  const casar = f => { for (let k = 0; k < novas.length; k++) { const y = [...eram].find(y => f(novas[k], y)); if (y) { eram.delete(y); novas.splice(k--, 1); rep++; } } };
+  casar((x, y) => mesma(x, y) && s_(y.env) === s_(x.env) && s_(y.rec) === s_(x.rec)); casar(mesma);
+  novas.forEach(x => { x.id = 'd' + Date.now().toString(36) + n; L.push(x); n++; });
   salvar(); return { n, rep };
 }
 

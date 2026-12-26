@@ -15,7 +15,7 @@ function fornCP(i, l) { const ok = v => { v = s_(v).trim(); return v && v !== '0
 /** Linhas do turno atual (o "Fora do padrão" é calculado no envio, com o histórico). */
 function linhasControleDia() {
   const t = turnoBR(), ent = somaDias(t, 1), rec = somaDias(t, 3), dia = DIAS_SEM[txtData(t).getDay()], agora = new Date().toLocaleString('pt-BR').slice(0, 16).replace(',', ''), out = [];
-  const peso = {}; linhasPeso().forEach(g => g.linhas.forEach(x => { const k = g.loja + '|' + x.cod, o = peso[k] = peso[k] || { liq: 0, n: 0, pesados: 0 }; o.n++; if (!vaz(x.H)) { o.pesados++; o.liq += x.N; } }));
+  const peso = {}; linhasPeso().forEach(g => g.linhas.forEach(x => { const k = g.loja + '|' + x.cod, o = peso[k] = peso[k] || { liq: 0, n: 0, pesados: 0 }; o.n++; if (!vaz(x.H) && x.N > 0) { o.pesados++; o.liq += x.N; } }));
   itens(true).forEach(i => {
     if (i.tipo !== 'peso' && i.tipo !== 'unidade') return;
     const tipo = i.tipo === 'peso' ? 'Peso' : i.d.atac ? 'Atacado (caixa)' : pesoFixo(i) ? 'Unitário · peso fixo' : 'Unitário';
@@ -42,6 +42,7 @@ function cpEnviar() {
   const novas = linhasControleDia(); if (!novas.length) return { msg: 'Nada para enviar (nenhum produto de Peso ou Unitário).', n: 0 };
   const t = novas[0][0], dn = dnum(t), velhas = (M.cp || []).filter(r => s_(r[0]) && r[0] !== t), hist = {};
   velhas.forEach(r => { if (r[8] !== CP_FORA_PRE && dnum(r[0]) < dn) (hist[r[4] + '|' + r[6]] = hist[r[4] + '|' + r[6]] || []).push([dnum(r[0]), n_(r[11])]); });
+  if (!(S.cpAntes && S.cpAntes.t === t)) { const la = S.cpEnviado ? [] : (M.cp || []).filter(r => r[0] === t); if (la.length) S.cpAntes = { t, linhas: la }; else delete S.cpAntes; }   // o que já estava nesse dia, de outro turno
   let nFora = 0;
   novas.forEach(r => { if (r[8] === CP_FORA_PRE) return; const h = (hist[r[4] + '|' + r[6]] || []).sort((a, b) => b[0] - a[0]).slice(0, CP_FORA.ult); if (h.length < CP_FORA.min) return;
     const med = h.reduce((a, x) => a + x[1], 0) / h.length; if (!(med > 0)) return; const q = r[11] / med;
@@ -50,6 +51,11 @@ function cpEnviar() {
   S.cpEnviado = new Date().toLocaleString('pt-BR'); mudou();
   const sem = novas.filter(r => r[15] === 'Falta pesar' || r[15] === 'Sem Un/cx').length;
   return { msg: 'Turno ' + t + ' enviado ao Controle de Pedidos (' + novas.length + ' linhas' + (sem ? '; ' + sem + ' ainda sem o enviado — falta pesar ou Un/cx' : '') + (nFora ? '; ' + nFora + ' fora do padrão' : '') + ').', n: novas.length };
+}
+/** A data do turno foi corrigida: as linhas dele saem do dia antigo, e o que outro turno tinha enviado para lá volta (F-381, 26/12). */
+function cpTirarTurno(iso) {
+  const t = br(iso), X = S.cpAntes && S.cpAntes.t === t ? S.cpAntes.linhas : []; delete S.cpAntes; S.cpEnviado = '';
+  M.cp = (M.cp || []).filter(r => r[0] !== t).concat(X).sort((a, b) => dnum(a[0]) - dnum(b[0]) || Number(a[4]) - Number(b[4]) || s_(a[7]).localeCompare(s_(b[7])));
 }
 /* Bateria às cegas (25/12): depois de corrigir um peso, o Controle ficava com o número velho e a Divergência vinha
    preenchida errada. Se o turno já foi enviado pelo app e os números mudaram, reenvia ao abrir essas telas. */

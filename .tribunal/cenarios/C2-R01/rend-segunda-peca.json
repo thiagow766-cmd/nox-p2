@@ -1,6 +1,6 @@
 {
  "nome": "rend-segunda-peca",
- "objetivo": "Duas peças do mesmo tipo na mesma noite (traseiro de 124,3 kg na loja 1 e, depois de \"Voltar ao padrão\", outro de 130 kg na loja 2): as duas têm que ficar na Expedição, ou o app tem que avisar que a 2ª troca a 1ª (só teclado)",
+ "objetivo": "Duas peças do mesmo tipo na mesma noite (traseiro de 124,3 kg na loja 1 e, depois de \"Voltar ao padrão\", outro de 130 kg na loja 2): as duas têm que ficar na Expedição, ou o app tem que avisar que a 2ª troca a 1ª (só teclado) Desde a v0.29.43 (F-386) o app pergunta \"É outra peça?\" e o cursor já vem em \"Outra peça: ficam as duas\".",
  "relogio": "2026-12-18T23:40:00",
  "tela": "#painel",
  "prep": [
@@ -229,7 +229,18 @@
    "mostrar": "'botão: '+document.activeElement.textContent"
   },
   {
-   "tecla": "Enter"
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "outra peça"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
   },
   {
    "esperar": 600
@@ -243,6 +254,11 @@
   {
    "conferir": {
     "js": "Math.abs(calcExp(expDia('2026-12-18')).T.kg-254.3)<1"
+   }
+  },
+  {
+   "conferir": {
+    "js": "rendM().hist.length===2"
    }
   }
  ]

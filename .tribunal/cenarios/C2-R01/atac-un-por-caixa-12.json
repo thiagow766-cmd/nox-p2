@@ -1,6 +1,6 @@
 {
  "nome": "atac-un-por-caixa-12",
- "objetivo": "Atacado já vem em caixa: digitar 12 em Unidades por caixa (o que está na embalagem) não pode transformar 7 caixas em 0,59",
+ "objetivo": "Atacado já vem em caixa: digitar 12 em Unidades por caixa (o que está na embalagem) não pode transformar 7 caixas em 0,59 Desde a v0.29.43 (F-354) o campo não existe no atacado, e um 12 já gravado não muda as 7 caixas.",
  "tela": "#painel",
  "prep": "vazio",
  "passos": [
@@ -65,21 +65,20 @@
   {
    "tecla": "Tab",
    "ate": {
-    "js": "document.activeElement.dataset.f==='uncx'"
+    "js": "document.activeElement.dataset.f==='lay'"
    },
    "max": 120
   },
   {
-   "mostrar": "document.activeElement.value"
+   "conferir": {
+    "js": "!document.querySelector('#v-triagem [data-c=\"445566\"][data-f=\"uncx\"]')&&/já vem em caixas/.test($('v-triagem').innerText)"
+   }
   },
   {
-   "tecla": "Control+a"
+   "anotar": "desde a v0.29.43 o atacado não tem o campo Unidades por caixa. Aqui, um dia já gravado com 12 (v0.29.41)"
   },
   {
-   "digitar": "12"
-  },
-  {
-   "tecla": "Tab"
+   "js": "S.dec['445566'].uncx=12;mudou();desenhar()"
   },
   {
    "esperar": 300

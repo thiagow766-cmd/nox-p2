@@ -37,7 +37,7 @@ function taraInv(c, forn) {
 function autoInv(r) {
   r.man = r.man || {};
   if (!r.man.prod) r.prod = prodDeCod(r.cod) || r.prod || '';
-  if (r.cod && !r.forn) { const l = M.banco[cod_(r.cod)] || []; if (l.length && new Set(l.map(x => normForn(x.forn))).size === 1) r.forn = l[0].forn; }
+  if (r.cod && !r.forn) { const l = M.banco[cod_(r.cod)] || []; if (l.length && new Set(l.map(x => normForn(x.forn))).size === 1 && l[0].forn) { r.forn = l[0].forn; r.fornAuto = 1; } }
   const b = taraInv(r.cod, r.forn);
   if (!r.man.taraCx) r.taraCx = b && !vaz(b.cx) ? n_(b.cx) : '';
   if (!r.man.pcs) r.pcs = b && !vaz(b.pcs) ? n_(b.pcs) : '';
@@ -112,7 +112,7 @@ function atualizarLinhaInv(i) {
   tr.querySelector('[data-ikg="' + i + '"]').textContent = c.kgcx === null ? '—' : nf(c.kgcx, 3);
 }
 function novaLinhaInv(base) {
-  const A = invAtual(), r = base ? { cod: base.cod, prod: base.prod, forn: base.forn, bruto: '', cx: base.cx, taraCx: base.taraCx, pcs: base.pcs, te: base.te, taraPal: base.taraPal, obs: '', man: Object.assign({}, base.man || {}) } : { cod: '', prod: '', forn: '', bruto: '', cx: '', taraCx: '', pcs: '', te: '', taraPal: '', obs: '', man: {} };
+  const A = invAtual(), r = base ? { cod: base.cod, prod: base.prod, forn: base.forn, bruto: '', cx: base.cx, taraCx: base.taraCx, pcs: base.pcs, te: base.te, taraPal: base.taraPal, obs: '', fornAuto: base.fornAuto || 0, man: Object.assign({}, base.man || {}) } : { cod: '', prod: '', forn: '', bruto: '', cx: '', taraCx: '', pcs: '', te: '', taraPal: '', obs: '', man: {} };
   A.linhas.push(r); salvar(); return A.linhas.length - 1;
 }
 function focoInv(i, k) { setTimeout(() => { const el = document.querySelector('#v-inventario [data-ii="' + i + '"][data-ik="' + k + '"]'); if (el) { el.focus(); el.select && el.select(); } }, 20); }
@@ -120,7 +120,7 @@ function focoInv(i, k) { setTimeout(() => { const el = document.querySelector('#
 $('v-inventario').addEventListener('input', e => {
   const t = e.target, k = t.dataset.ik; if (!k) return; const i = Number(t.dataset.ii), r = invAtual().linhas[i]; if (!r) return;
   r.man = r.man || {};
-  if (INV_NUM.indexOf(k) >= 0) r[k] = numInv(t.value); else if (k === 'cod') { const c = cod_(t.value.replace(/\D/g, '')); if (c !== r[k]) { r.forn = ''; r.man = r.man || {}; delete r.man.prod; } r[k] = c; } else r[k] = s_(t.value).trim();
+  if (INV_NUM.indexOf(k) >= 0) r[k] = numInv(t.value); else if (k === 'cod') { const c = cod_(t.value.replace(/\D/g, '')); if (c !== r[k]) { if (r.fornAuto) { r.forn = ''; delete r.fornAuto; } r.man = r.man || {}; delete r.man.prod; } r[k] = c; } else { r[k] = s_(t.value).trim(); if (k === 'forn') delete r.fornAuto; }
   if (INV_AUTO.indexOf(k) >= 0) r.man[k] = t.value.trim() !== '';   // apagar o campo devolve para o automático
   if (k === 'cod' || k === 'forn' || INV_AUTO.indexOf(k) >= 0) autoInv(r);
   atualizarLinhaInv(i); salvar();

@@ -99,12 +99,17 @@ function ctNome(txt) {
   if (L.length > 1) { aviso('"' + txt.trim() + '" serve para ' + L.join(' e ') + ': escreva mais letras.', 'bad'); return null; }
   const n = txt.trim().toUpperCase(); aviso(n + ' não está na equipe. Se foi erro de digitação, corrija.', 'bad'); return n;
 }
+/** F-346 (26/12): a tela ficou aberta desde o Novo dia e já é a noite seguinte. O que se digita agora é do turno novo; o dia fechado não muda. */
+function ctVirou() {
+  if (contData !== S.turno || !turnoEmDia()) return false; const era = contData; contData = contTurno = S.turno; if ($('turno')) $('turno').value = S.turno;
+  setTimeout(() => aviso('A contagem agora é do turno de ' + br(S.turno) + '. O dia ' + br(era) + ' ficou como estava.'), 0); return true;
+}
 $('v-contagem').addEventListener('change', e => {
   const t = e.target;
   if (ctAdiado(t) && t.dataset.tecla && e.detail !== 'ja') { ctPendente = t; return; }
   if (!t.dataset.g) ctFoco = null;
   if (t.id === 'ctDia') { contData = t.value || S.turno; desenhar(); return; }
-  const c = contDia(contData, true);
+  const virou = ctVirou(), c = contDia(contData, true); if (virou && t.dataset.cff !== undefined) { desenhar(); return; }
   if (t.id === 'ctTodos') { if (!t.value) return; contLojas(contData).forEach(l => { const o = c.lojas[l] = c.lojas[l] || {}; if (n_(o.pal) > 0 && !o.quem) o.quem = t.value; }); salvar(); desenhar(); aviso(t.value + ' marcado nas lojas com paletes que estavam sem nome.'); return; }
   if (t.dataset.ctp !== undefined) { const v = numV(t.value); if (v !== '' && !(/^\d+$/.test(t.value.trim()) && v >= 0)) { aviso('Paletes: só número inteiro.', 'bad'); desenhar(); return; }   // F-210: "1e3" não vira 1000
     if (v > 40) aviso('Loja ' + t.dataset.ctp + ' com ' + v + ' paletes: confira, é muito.', 'bad');
@@ -123,6 +128,7 @@ $('v-contagem').addEventListener('change', e => {
 $('v-contagem').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
   ctFoco = null;
+  if ((b.id === 'ctAddF' || b.id === 'ctAddV' || b.dataset.cfx !== undefined || b.dataset.ctaddc !== undefined || b.dataset.ctdelv !== undefined) && ctVirou()) { desenhar(); return; }
   if (b.id === 'ctAddF' || b.dataset.cfx !== undefined) { const c = contDia(contData, true); c.fech = c.fech || []; if (b.id === 'ctAddF') c.fech.push({ nome: '', reb: '', cont: '', pux: '' }); else c.fech.splice(Number(b.dataset.cfx), 1); salvar(); desenhar();
     if (b.id === 'ctAddF') { const n = document.querySelector('#v-contagem [data-cff="' + (c.fech.length - 1) + '.nome"]'); if (n) n.focus(); } return; }
   if (b.id === 'ctAddV' || b.dataset.ctaddc !== undefined || b.dataset.ctdelv !== undefined) { const c = contDia(contData, true);

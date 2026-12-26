@@ -62,10 +62,19 @@ function rendLancar(A) {
     if (conhecidas.length && !conhecidas.includes(l)) { rendFora.push(x.n + ' (a loja ' + l + ' não existe)'); return; }
     const o = lojas[l] = lojas[l] || { itens: {}, kg: 0 }; o.itens[q] = (o.itens[q] || 0) + 1; o.kg = Math.round((o.kg + x.kg) * 1000) / 1000; n++; });
   if (!n) return 0;
-  rendTirar(A); A.id = A.id || Date.now(); A.lancado = A.data;
+  rendTirar(A); delete A.zerado; A.id = A.id || Date.now(); A.lancado = A.data;
   const dia = expDia(A.data, true); dia.rend = dia.rend || {};
   dia.rend[A.id] = { em: new Date().toISOString(), por: quemAgora(), tipo: A.tipo, lojas };
   return n;
+}
+/** Depois de lançada, a tela recebeu outra peça? (F-386, 26/12) Pergunta quando o peso ou a loja mudou depois do "Voltar ao padrão", ou quando os dois mudaram. */
+function rendOutraPeca(A, segue) {
+  const d = rendLancado(A), h = d && rendM().hist.find(x => x.id === A.id); if (!h) { segue(); return; }
+  const lojas = X => [...new Set(rendCalc(X).L.filter(x => x.kg > 0).map(x => s_(x.loja)).filter(Boolean))].sort().join(', '), peso = n_(h.peso) !== n_(A.peso), loja = lojas(h) !== lojas(A);
+  if (!(A.zerado ? peso || loja : peso && loja)) { segue(); return; }
+  const desc = X => '<b>' + nf(n_(X.peso), 3) + ' kg</b>' + (lojas(X) ? ' · loja ' + esc(lojas(X)) : '');
+  janela('É outra peça?', '<p>Já está na Expedição de ' + br(d) + ': ' + desc(h) + '.<br>Agora na tela: ' + desc(A) + '.</p>',
+    [['Outra peça: ficam as duas', 'pri', () => { A.id = Date.now(); delete A.lancado; delete A.zerado; segue(); }], ['É a mesma: corrigir', '', () => { delete A.zerado; segue(); }], ['Cancelar', '', null]]);
 }
 /** F-226: o que está na Expedição ainda é igual ao que um lançamento de agora faria? */
 function rendDiferente(A) {
@@ -123,14 +132,14 @@ $('v-rendimento').addEventListener('change', e => {
 });
 $('v-rendimento').addEventListener('click', async e => {
   const t = e.target.closest('button'); if (!t) return; const R = rendM(), A = R.atual;
-  if (t.id === 'rdLancar') { const n = rendLancar(A); if (!n) { aviso(rendFora.length ? 'Nada foi lançado: ' + rendFora.join(', ') + '.' : 'Preencha Loja e Quem separou nos cortes que foram para as lojas.', 'bad'); return; } rendGuardar(A); salvar(); desenhar(); aviso(n + ' corte(s) lançados em PESOS na Expedição de ' + br(A.data) + '.' + (rendFora.length ? ' FICARAM DE FORA: ' + rendFora.join(', ') + '.' : ''), rendFora.length ? 'bad' : ''); return; }
+  if (t.id === 'rdLancar') { rendOutraPeca(A, () => { const n = rendLancar(A); if (!n) { aviso(rendFora.length ? 'Nada foi lançado: ' + rendFora.join(', ') + '.' : 'Preencha Loja e Quem separou nos cortes que foram para as lojas.', 'bad'); return; } rendGuardar(A); salvar(); desenhar(); aviso(n + ' corte(s) lançados em PESOS na Expedição de ' + br(A.data) + '.' + (rendFora.length ? ' FICARAM DE FORA: ' + rendFora.join(', ') + '.' : ''), rendFora.length ? 'bad' : ''); }); return; }
   if (t.id === 'rdTirarExp') { const d = rendLancado(A); if (rendTirar(A)) { rendGuardar(A); salvar(); desenhar(); aviso('Cortes tirados da Expedição de ' + br(d) + '.'); } return; }
   if (t.id === 'rdTrava') { rdDestravado = !rdDestravado; desenhar(); return; }
   if (t.id === 'rdAdd') { A.cortes.push({ n: 'Novo corte', cod: '', pct: 0, coef: 1, preco: '' }); salvar(); desenhar(); return; }
   if (t.dataset.rcx !== undefined) { const k = Number(t.dataset.rcx); janela('Apagar este corte?', '<p>' + esc((A.cortes[k] || {}).n || 'Corte') + '</p>', [['Apagar', 'dng', () => { A.cortes.splice(k, 1); salvar(); desenhar(); }], ['Cancelar', '', null]], 1); return; }   // F-223
-  if (t.id === 'rdPadrao') { janela('Voltar ao padrão da planilha?', '<p>Os % e coeficientes de ' + esc(REND_MODELOS[A.tipo].nome) + ' voltam aos da planilha (o peso, o custo e a data ficam).</p>', [['Voltar', 'pri', () => { const n = rendNovo(A.tipo); ['data', 'peso', 'custo', 'tabela', 'id', 'lancado'].forEach(k => { if (A[k] !== undefined) n[k] = A[k]; }); R.atual = n; salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
+  if (t.id === 'rdPadrao') { janela('Voltar ao padrão da planilha?', '<p>Os % e coeficientes de ' + esc(REND_MODELOS[A.tipo].nome) + ' voltam aos da planilha (o peso, o custo e a data ficam).</p>', [['Voltar', 'pri', () => { const n = rendNovo(A.tipo); ['data', 'peso', 'custo', 'tabela', 'id', 'lancado'].forEach(k => { if (A[k] !== undefined) n[k] = A[k]; }); if (rendLancado(A)) n.zerado = 1; R.atual = n; salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
   if (t.id === 'rdAddLj') { const l = String(Number($('rdNovaLj').value) || ''); if (!l || l === '0') { aviso('Informe o número da loja.', 'bad'); return; } if (!R.precos[l]) R.precos[l] = {}; salvar(); desenhar(); aviso('Tabela da loja ' + l + ' criada: preencha os preços.'); return; }
-  if (t.id === 'rdSalvar') { A.id = A.id || Date.now(); const ix = R.hist.findIndex(h => h.id === A.id); if (ix >= 0) R.hist.splice(ix, 1); R.hist.push(Object.assign(JSON.parse(JSON.stringify(A)), { em: new Date().toISOString(), por: quemAgora() })); if (R.hist.length > 300) R.hist.shift(); salvar(); desenhar(); aviso('Cálculo salvo.'); return; }
+  if (t.id === 'rdSalvar') { rendOutraPeca(A, () => { A.id = A.id || Date.now(); const ix = R.hist.findIndex(h => h.id === A.id); if (ix >= 0) R.hist.splice(ix, 1); R.hist.push(Object.assign(JSON.parse(JSON.stringify(A)), { em: new Date().toISOString(), por: quemAgora() })); if (R.hist.length > 300) R.hist.shift(); salvar(); desenhar(); aviso('Cálculo salvo.'); }); return; }
   if (t.dataset.rhab !== undefined) { const abrir = () => { R.atual = JSON.parse(JSON.stringify(R.hist[Number(t.dataset.rhab)])); salvar(); desenhar(); window.scrollTo(0, 0); };
     const so = o => JSON.stringify(Object.assign({}, o, { em: 0, por: 0, lancado: 0 })), pad = rendNovo(A.tipo), intacto = ['peso', 'custo', 'quebra', 'loja', 'quem', 'cortes'].every(k => JSON.stringify(A[k] || '') === JSON.stringify(pad[k] || ''));
     if (intacto || R.hist.some(h => h.id === A.id && so(h) === so(A))) { abrir(); return; }

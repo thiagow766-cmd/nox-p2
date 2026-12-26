@@ -278,14 +278,18 @@ function editarFora(id) {
       if (!achado && !/[A-ZÀ-Ú]{3}/i.test(prod)) { aviso('"' + prod + '" não é um nome de produto. Escreva o nome ou escolha da lista.', 'bad'); return false; }
       if ((un > 0 && !Number.isInteger(un)) || (cx > 0 && !Number.isInteger(cx))) { aviso('Caixas e unidades: só número inteiro.', 'bad'); return false; }
       if (!(cx > 0) && !(un > 0)) { aviso('Informe as caixas ou as unidades.', 'bad'); return false; }
-      const o = { id: a0 ? a0.id : Date.now(), loja, prod, cod: v('fCd') || (achado ? achado.cod : ''), gtin: achado ? achado.gtin : '', uncx: uc > 0 ? uc : '', cx: cx > 0 ? cx : (un > 0 && uc > 0 ? Math.ceil(un / uc) : ''), un: un > 0 ? un : (cx > 0 && uc > 0 ? cx * uc : ''), por: quemAgora(), em: new Date().toISOString() };
+      const o = { id: a0 ? a0.id : Date.now(), loja, prod, cod: v('fCd') || (achado ? achado.cod : ''), gtin: achado ? achado.gtin : '', uncx: uc > 0 ? uc : '', cx: cx > 0 ? cx : (un > 0 && uc > 0 ? Math.ceil(un / uc) : ''), un: un > 0 ? un : (cx > 0 && uc > 0 ? cx * uc : ''), dono, por: quemAgora(), em: new Date().toISOString() };
       S.fora = (S.fora || []).filter(x => x !== a0).concat(o); sepLoja = loja; mudou(); desenhar(); aviso(prod + ' entrou na loja ' + loja + ' como item fora da pré.'); }], ['Cancelar', '', null]]);   // a tela vai para a loja do item, como no item de peso (F-076, 19/12)
   const prenche = () => { const p = acharProduto($('fPr').value); $('fMsg').textContent = p ? 'Produto conhecido: ' + p.prod + (p.cod ? ' · cód. ' + p.cod : '') + (p.uncx ? ' · ' + p.uncx + ' un/cx' : '') : ($('fPr').value.trim() ? 'Produto novo (não está no cadastro): entra com o nome digitado.' : 'Basta saber as caixas ou as unidades; com as unidades por caixa o app calcula a outra.');
     if (p) { if (!$('fCd').value) $('fCd').value = p.cod; if (!$('fUc').value && p.uncx) $('fUc').value = p.uncx; } };
-  let dono = a.cx !== '' ? 'cx' : 'un';   // o que a pessoa digitou por último; o outro campo é calculado
+  // o que a pessoa digitou por último; o outro campo é calculado. Item já lançado: vale o que foi guardado ou, nos antigos, as unidades quando não são caixas × un/cx (F-351, 26/12)
+  let dono = a.dono || (a.cx !== '' && !(numQ(a.un) > 0 && Number(a.cx) * numV(a.uncx) !== numQ(a.un)) ? 'cx' : 'un');
+  const quebra = /^[\d.,]+ unidades? d(ão|á) /;
   const conta = de => { const uc = numV($('fUc').value), cx = numQ($('fCx').value), un = numQ($('fUn').value);
-    if (de === 'un') { $('fCx').value = uc > 0 && un > 0 ? Math.ceil(un / uc) : ''; if (uc > 0 && un > 0 && !Number.isInteger(un / uc)) $('fMsg').textContent = un + ' unidades dão ' + nf(un / uc, 2) + ' caixas: ficam ' + Math.ceil(un / uc) + ' caixas.'; return; }
-    if (uc > 0 && cx > 0) $('fUn').value = cx * uc; };
+    if (quebra.test($('fMsg').textContent)) $('fMsg').textContent = '';   // a conta de antes não vale mais (F-365)
+    if (!(uc > 0)) return;   // sem Un. por caixa não há o que calcular: o outro campo fica como está (F-350, 26/12)
+    if (de === 'un') { $('fCx').value = un > 0 ? Math.ceil(un / uc) : ''; if (un > 0 && !Number.isInteger(un / uc)) $('fMsg').textContent = nf(un) + (un === 1 ? ' unidade dá ' : ' unidades dão ') + nf(un / uc, 2) + ' caixas: ficam ' + Math.ceil(un / uc) + (Math.ceil(un / uc) === 1 ? ' caixa.' : ' caixas.'); return; }
+    $('fUn').value = cx > 0 ? cx * uc : ''; };   // apagou as caixas: as unidades calculadas saem junto (F-364)
   $('fPr').addEventListener('change', prenche); $('fPr').addEventListener('input', () => { if (acharProduto($('fPr').value)) prenche(); });
   $('fCx').addEventListener('input', () => { dono = 'cx'; conta('cx'); }); $('fUn').addEventListener('input', () => { dono = 'un'; conta('un'); }); $('fUc').addEventListener('input', () => conta(dono));
   enterGrava();
@@ -389,7 +393,9 @@ $('v-separacao').addEventListener('click', e => {
   const b = e.target.closest('[data-cpcod]'); if (!b) return; const g = dadosSeparacao().find(x => x.loja === $('copLoja').value); if (!g) return;
   copiarCodigos(codigosLoja(g, b.dataset.cpcod), 'loja ' + g.loja + ', ' + (b.dataset.cpcod === 'p' ? 'peso' : 'unitário'));
 });
-$('v-painel').addEventListener('click', e => { if (e.target.id !== 'pnImportar') return; location.hash = '#triagem'; $('arq').click(); });
+$('v-painel').addEventListener('click', e => { if (e.target.id !== 'pnImportar') return; 
+  window.addEventListener('hashchange', () => setTimeout(() => { const b = document.querySelector('label[for="arq"]'), a = document.activeElement; if (b && (!a || a === document.body)) b.focus(); }, 0), { once: true });
+  location.hash = '#triagem'; $('arq').click(); });   // o cursor vai para o botão da Triagem, senão o 1º Tab caía na data do Turno (F-373, 26/12)
 const CAMPOS_EQUIPE = ['colab', 'colabP', 'confU', 'confT'];
 $('v-separacao').addEventListener('click', e => {
   const rq = e.target.closest('[data-repeq]');
