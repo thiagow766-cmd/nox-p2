@@ -1,0 +1,76 @@
+{
+ "nome": "exp-kg-ponto-enter",
+ "objetivo": "KG 24.925 e Enter (e Enter de novo, como quem tem pressa): o que fica gravado (atalho: foco no KG da loja 1)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "focar": "#v-expedicao input[data-kg=\"1\"]"
+  },
+  {
+   "digitar": "24.925"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "$('modal').hidden?'sem janela':$('mbox').textContent"
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "KG da loja 1"
+    }
+   }
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "JSON.stringify(M.exp.dias['2026-12-18'].L)"
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "conferir": {
+    "js": "M.exp.dias['2026-12-18'].L['1'].kg===24.925"
+   }
+  }
+ ]
+}

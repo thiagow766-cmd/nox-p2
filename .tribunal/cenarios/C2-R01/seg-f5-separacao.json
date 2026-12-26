@@ -1,0 +1,43 @@
+{
+ "nome": "F5 com a NF ainda no campo",
+ "objetivo": "Separação: número da NF digitado, sem Tab, e F5: fica gravado.",
+ "tela": "#separacao",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-nfon='1']"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "seletor": "input[data-nfn='1']"
+    }
+   }
+  },
+  {
+   "digitar": "4587123"
+  },
+  {
+   "tecla": "F5"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "JSON.stringify(S.nf)"
+  },
+  {
+   "conferir": {
+    "js": "S.nf['1'].nf === '4587123'",
+    "semErros": true
+   }
+  }
+ ]
+}

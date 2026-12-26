@@ -1,0 +1,191 @@
+{
+ "nome": "equipe-vazia-pdfs",
+ "objetivo": "Aparelho novo, sem equipe: o PDF do dia da Expedição, a folha de separação e o PDF de Relatórios baixam (só teclado depois da tela aberta; preparo: equipe vazia e um lote pesado)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "expM().equipe=[];expM().saiu=[];expM().confAuto='';M.resp=S.resp='Responsável';mudou();desenhar()",
+   "nome": "aparelho novo: sem equipe, sem conferente automático e sem responsável"
+  },
+  "amostra",
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  }
+ ],
+ "passos": [
+  {
+   "ir": "#peso"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "focar": "#v-peso input[data-pk=\"1335241|640058\"][data-col=\"H\"]"
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "$('expK').textContent"
+  },
+  {
+   "mostrar": "JSON.stringify(calcExp(expDia(expData)).L.filter(x=>x.loja==='1').map(x=>[x.r,x.alertas,x.info]))"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "PDF do dia"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "Arquivo salvo"
+    }
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "nome": "Puxar do dia do app"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "$('mbox').textContent"
+  },
+  {
+   "foto": "puxar"
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "folhas"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#folhas'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Baixar"
+    }
+   },
+   "max": 60
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "relatórios"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#relatorios'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "PDF"
+    }
+   },
+   "max": 60
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

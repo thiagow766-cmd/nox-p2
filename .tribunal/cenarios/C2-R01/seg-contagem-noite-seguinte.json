@@ -1,0 +1,76 @@
+{
+ "nome": "Contagem na noite seguinte a um Novo dia feito antes das 6h (F-338)",
+ "objetivo": "Dia 21/12 fechado às 5h40 de 22/12 com 5 paletes na loja 1; às 21h40 de 22/12 o app reabre, a Contagem abre em 22/12 vazia e o 7 digitado não muda o 5 de 21/12. O dia fechado é preparo por código; o caminho inteiro com relógio está em script à parte.",
+ "relogio": "2026-12-22T21:40:00",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "nome": "dia 21/12 fechado antes das 6h, turno vazio parado em 21/12",
+   "js": "(async()=>{S.turno='2026-12-21';S.turnoFixo=true;M.contagem={'2026-12-21':{lojas:{'1':{pal:5}},viagens:[[],[]]}};novoDia(null);S.turno='2026-12-21';S.turnoFixo=false;salvarJa();await _gravando;})()"
+  }
+ ],
+ "passos": [
+  {
+   "recarregar": true
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "contagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#contagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "document.getElementById('ctDia').value === '2026-12-22'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.value === ''"
+   }
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "JSON.stringify(M.contagem)"
+  },
+  {
+   "conferir": {
+    "js": "M.contagem['2026-12-21'].lojas['1'].pal === 5 && M.contagem['2026-12-22'].lojas['1'].pal === 7",
+    "semErros": true
+   }
+  }
+ ]
+}

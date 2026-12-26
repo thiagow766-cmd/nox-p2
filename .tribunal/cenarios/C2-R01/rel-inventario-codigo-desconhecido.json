@@ -1,0 +1,108 @@
+{
+ "nome": "rel-inventario-codigo-desconhecido",
+ "objetivo": "Inventário: código 111 (PRODUTO A) corrigido para 333, que o app não conhece: o nome do produto antigo não pode ficar no código novo (só teclado)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "M.banco['111']=[{prod:'PRODUTO A',forn:'FA',cx:1,pcs:0,te:0,data:'01/12/2026',lay:'',alt:'',kgcx:''}];M.banco['222']=[{prod:'PRODUTO B',forn:'FB',cx:3,pcs:0,te:0,data:'01/12/2026',lay:'',alt:'',kgcx:''},{prod:'PRODUTO B',forn:'FC',cx:2,pcs:0,te:0,data:'01/12/2026',lay:'',alt:'',kgcx:''}];M.pal['111']={cod:'111',prod:'PRODUTO A'};M.pal['222']={cod:'222',prod:'PRODUTO B'};mudou();salvarJa();",
+   "nome": "banco de tara: 111 (FA) e 222 (FB e FC)"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "inventário"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#inventario'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ivNovo"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "digitar": "111"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-ik=bruto]"
+    }
+   },
+   "max": 6
+  },
+  {
+   "digitar": "500"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "10"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-ik=cod]"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "333"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "JSON.stringify(invM().atual.linhas[0])+' | aviso: '+($('toast').hidden?'nenhum':$('toast').textContent)"
+  },
+  {
+   "foto": "depois"
+  },
+  {
+   "conferir": {
+    "js": "invM().atual.linhas[0].cod==='333' && !/PRODUTO A/.test(invM().atual.linhas[0].prod)"
+   }
+  }
+ ]
+}

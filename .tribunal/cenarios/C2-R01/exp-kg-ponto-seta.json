@@ -1,0 +1,100 @@
+{
+ "nome": "exp-kg-ponto-seta",
+ "objetivo": "KG 24.925 e seta para baixo (o jeito de descer a coluna): a pergunta abre, a resposta grava na loja certa e o que se digita depois não cai em outra loja (atalho: foco no KG da loja 1)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "focar": "#v-expedicao input[data-kg=\"1\"]"
+  },
+  {
+   "digitar": "24.925"
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "$('modal').hidden?'sem janela':$('mbox').textContent"
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "KG da loja 1"
+    }
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "mostrar": "JSON.stringify(M.exp.dias['2026-12-18'].L)"
+  },
+  {
+   "conferir": {
+    "js": "M.exp.dias['2026-12-18'].L['1'].kg===24.925"
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#v-expedicao input[data-kg=\"2\"]"
+    }
+   }
+  },
+  {
+   "digitar": "40"
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "JSON.stringify(M.exp.dias['2026-12-18'].L)"
+  },
+  {
+   "conferir": {
+    "js": "M.exp.dias['2026-12-18'].L['1'].kg===24.925 && (M.exp.dias['2026-12-18'].L['2']||{}).kg===40"
+   }
+  }
+ ]
+}

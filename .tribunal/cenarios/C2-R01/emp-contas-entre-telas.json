@@ -1,0 +1,136 @@
+{
+ "nome": "emp-contas-entre-telas",
+ "objetivo": "Desceram 500 caixas de um produto que pede 431: \"caixas a descer\" tem de ser o mesmo número no Painel, na Triagem, no Resumo do dia, no Empilhador (tela e folha), na Separação e nos Pallets 3D",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "1120924"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "'antes: '+JSON.stringify({painel:($('v-painel').innerText.match(/([\\d.,]+)\\s*CAIXAS A DESCER/i)||[])[1],painelCalc:painel().tot.cx,emp:FOLHAS.emp.fazer().blocos.slice(-1)[0].depois[0],sep:dadosSeparacao().reduce((t,g)=>t+g.totCx+g.totP+g.totAt+g.F.reduce((a,x)=>a+(Number(x.cx)||0),0),0),pallets:paraPallet().reduce((t,i)=>t+i.calc.cx,0),resumo:FOLHAS.res.fazer().blocos.flatMap(b=>b.rows).map(r=>(r.c||r)).filter(c=>/Volumes|FORA/.test(c[0])).map(c=>c[4])})"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f==='desc'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "500"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "foto": "empilhador"
+  },
+  {
+   "mostrar": "$('v-empilhador').innerText.match(/Total geral[^\\n]*/)[0]"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pallets"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#pallets'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "foto": "pallets"
+  },
+  {
+   "mostrar": "$('plist').innerText.match(/[^\\n]*PUDIM[^\\n]*\\n[^\\n]*/)[0]"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "painel"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#painel'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "foto": "painel"
+  },
+  {
+   "mostrar": "JSON.stringify({painel:($('v-painel').innerText.match(/([\\d.,]+)\\s*CAIXAS A DESCER/i)||[])[1],painelCalc:painel().tot.cx,emp:FOLHAS.emp.fazer().blocos.slice(-1)[0].depois[0],sep:dadosSeparacao().reduce((t,g)=>t+g.totCx+g.totP+g.totAt+g.F.reduce((a,x)=>a+(Number(x.cx)||0),0),0),pallets:paraPallet().reduce((t,i)=>t+i.calc.cx,0),resumo:FOLHAS.res.fazer().blocos.flatMap(b=>b.rows).map(r=>(r.c||r)).filter(c=>/Volumes|FORA/.test(c[0])).map(c=>c[4])})"
+  },
+  {
+   "conferir": {
+    "js": "painel().tot.cx===Number(FOLHAS.emp.fazer().blocos.slice(-1)[0].depois[0].match(/GERAL: ([\\d.]+)/)[1].replace(/\\./g,''))"
+   }
+  }
+ ]
+}

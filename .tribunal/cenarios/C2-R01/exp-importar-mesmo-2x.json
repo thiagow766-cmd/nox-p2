@@ -1,0 +1,217 @@
+{
+ "nome": "exp-importar-mesmo-2x",
+ "objetivo": "Importar o mesmo arquivo de memória duas vezes com \"Somar\": a 2ª vez não soma de novo e o aviso não pode dizer que lançou (arquivo feito pelo app)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Importar memória"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "exp-memoria-parte1.docx"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1300
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "Importar memória"
+    }
+   }
+  },
+  {
+   "mostrar": "$('mbox').textContent+' modo='+$('expModo').value"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#expModo"
+    }
+   },
+   "max": 6
+  },
+  {
+   "digitar": "Somar"
+  },
+  {
+   "mostrar": "$('expModo').value"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Lançar"
+    }
+   },
+   "max": 5
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "loja(s)"
+    }
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "JSON.stringify(M.exp.dias['2026-12-18'].L)"
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "conferir": {
+    "js": "M.exp.dias['2026-12-18'].L['20'].kg===300"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Importar memória"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "exp-memoria-parte1.docx"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1300
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "Importar memória"
+    }
+   }
+  },
+  {
+   "mostrar": "$('mbox').textContent+' modo='+$('expModo').value"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#expModo"
+    }
+   },
+   "max": 6
+  },
+  {
+   "digitar": "Somar"
+  },
+  {
+   "mostrar": "$('expModo').value"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Lançar"
+    }
+   },
+   "max": 5
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "loja(s)"
+    }
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "JSON.stringify(M.exp.dias['2026-12-18'].L)"
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "foto": "segunda"
+  },
+  {
+   "conferir": {
+    "js": "M.exp.dias['2026-12-18'].L['20'].kg===300 && M.exp.dias['2026-12-18'].L['20'].lotes===1"
+   }
+  },
+  {
+   "anotar": "O que o aviso da 2ª vez diz: lançou ou não lançou?"
+  },
+  {
+   "conferir": {
+    "js": "![...document.querySelectorAll('body *')].some(e=>!e.children.length&&/1 loja\\(s\\) lançada\\(s\\).*já somado/.test(e.textContent))"
+   }
+  }
+ ]
+}

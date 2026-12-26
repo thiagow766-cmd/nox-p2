@@ -1,0 +1,109 @@
+{
+ "nome": "Primeira tela: Restaurar backup até o turno voltar, só com teclado",
+ "objetivo": "Tab e Enter em Restaurar backup abre Cadastros na aba Backup; o arquivo é escolhido pelo teclado e o turno, o peso e o cadastro do arquivo aparecem no app. Conta quantos Tab faltam até o botão de restaurar.",
+ "portao": true,
+ "prep": "vazio",
+ "focoInicial": "manter",
+ "passos": [
+  {
+   "tecla": "Tab"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.pt === 'restaurar'"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "!document.querySelector('#segTela') && location.hash === '#cadastros' && !!document.getElementById('bkArq')"
+   }
+  },
+  {
+   "foto": "aba-backup"
+  },
+  {
+   "mostrar": "document.activeElement.tagName + '#' + document.activeElement.id + ' ' + document.activeElement.textContent.slice(0,40)"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "tela": "cadastros"
+    }
+   }
+  },
+  {
+   "mostrar": "(() => { const r = (document.querySelector('label[for=bkArq]') || document.getElementById('bkArq')).getBoundingClientRect(); return 'botão restaurar na tela: ' + (r.top >= 0 && r.bottom <= innerHeight) + ' (topo ' + Math.round(r.top) + ')'; })()"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement !== document.body && (document.activeElement.id === 'bkArq' || (document.activeElement.matches('label') && document.activeElement.htmlFor === 'bkArq') || !!document.activeElement.querySelector('#bkArq'))"
+   },
+   "max": 80
+  },
+  {
+   "arquivos": [
+    "seg-backup-ficticio.json"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "foto": "depois-de-escolher"
+  },
+  {
+   "mostrar": "document.getElementById('modal').hidden ? 'sem janela' : document.querySelector('#mbox').innerText.slice(0,300)"
+  },
+  {
+   "mostrar": "document.activeElement.tagName + '#' + document.activeElement.id + ' ' + document.activeElement.textContent.slice(0,40)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.getElementById('modal').hidden || /^(restaurar|substituir|sim|trazer)/i.test(document.activeElement.textContent.trim())"
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "JSON.stringify({ linhas: S.recs.length, peso: S.peso, turno: S.turno, banco: M.banco['555001'] })"
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length === 2 && S.peso['9001|555001'].H === 312.5 && S.turno === '2026-12-25' && M.banco['555001'][0].cx === 1.2"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   },
+   "foto": "restaurado"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length === 2 && S.peso['9001|555001'].H === 312.5 && !document.querySelector('[data-pt]')"
+   }
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "nome": "equipe-puxar-sem-conferente",
+ "objetivo": "Equipe cadastrada e conferente automático desligado (vazio): \"Puxar do dia do app\" não pode pôr o 1º nome da lista como quem fez os pesos (atalho: foco no Peso bruto)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "const E=expM();E.equipe=['ANA','BRUNO'];E.saiu=[];E.confAuto='';mudou();desenhar()",
+   "nome": "ANA e BRUNO, sem conferente automático"
+  },
+  "amostra",
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  }
+ ],
+ "passos": [
+  {
+   "ir": "#peso"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "focar": "#v-peso input[data-pk=\"1335241|640058\"][data-col=\"H\"]"
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Puxar do dia do app"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Puxar"
+    }
+   }
+  },
+  {
+   "mostrar": "$('mbox').textContent"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Lançar"
+    }
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "JSON.stringify(M.exp.dias['2026-12-18'].L['1'])"
+  },
+  {
+   "foto": "puxou"
+  },
+  {
+   "conferir": {
+    "js": "!/ANA/.test(M.exp.dias['2026-12-18'].L['1'].pesos||'')"
+   }
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "nome": "atac-loja-fora-hoje-editar",
+ "objetivo": "Loja 7 posta \"fora hoje\" na Triagem: a linha dela em Pedidos de atacado continua inteira e a caixa digitada (6) grava",
+ "tela": "#painel",
+ "prep": "vazio",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/Importar PDFs/.test(document.activeElement.innerText||document.activeElement.value||'')"
+   },
+   "max": 40
+  },
+  {
+   "arquivos": [
+    "atac-meias.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "445566"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.act==='ns'&&document.activeElement.dataset.l==='7'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "conferir": {
+    "js": "S.dec['445566'].ns.join()==='7'"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "atacado"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#atacado'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "foto": "linha-fora-hoje"
+  },
+  {
+   "mostrar": "$('v-atacado').querySelector('tbody').innerText"
+  },
+  {
+   "conferir": {
+    "js": "!/data-af|aria-label|checked/.test($('v-atacado').innerText)"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Caixas",
+     "linha": 2
+    }
+   },
+   "max": 60
+  },
+  {
+   "anotar": "no 1º controle da coluna Caixas da Loja 7"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.tagName==='INPUT'&&document.activeElement.closest('tr')===document.querySelectorAll('#v-atacado tbody tr')[1]&&document.activeElement.type!=='checkbox'"
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify({cx:Object.values(S.atac)[0].itens[0].cx,fora:Object.values(S.atac)[0].itens[0].fora,recs:S.recs.map(r=>r.dest+'='+r.qPed),tela:($('v-atacado').innerText.match(/Vai separar: [\\d.,]+ cx/)||[''])[0]})"
+  },
+  {
+   "conferir": {
+    "js": "Object.values(S.atac)[0].itens[0].cx['7']===6"
+   }
+  },
+  {
+   "foto": "depois-de-digitar"
+  }
+ ]
+}

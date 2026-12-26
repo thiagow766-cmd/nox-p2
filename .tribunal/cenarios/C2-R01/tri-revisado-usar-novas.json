@@ -1,0 +1,266 @@
+{
+ "nome": "tri-revisado-usar-novas",
+ "objetivo": "PDF revisado (120→240 e 96→48) com 27 Caixas que desceram já digitadas e Conferido marcado: Usar as novas troca as quantidades, mantém as 27, avisa que faltam caixas e desmarca o Conferido",
+ "tela": "#painel",
+ "prep": {
+  "js": "M.mem['801224']={prod:'LEITE COND MOCA 395G',tipo:'unidade',uncx:8,lay:10,alt:5,kg:'',kgcx:'',pf:''}",
+  "nome": "memória: leite condensado 8 un/cx, amarração 10 × 5"
+ },
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/Importar PDFs/.test(document.activeElement.innerText||document.activeElement.value||'')"
+   },
+   "max": 40
+  },
+  {
+   "arquivos": [
+    "cego/pre1.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "801224"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f==='desc'"
+   },
+   "max": 120
+  },
+  {
+   "digitar": "27"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "S.dec['801224'].desc===27"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.emp==='801224'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "empOk(itens().find(i=>i.cod==='801224'))"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/Importar PDFs/.test(document.activeElement.innerText||document.activeElement.value||'')"
+   },
+   "max": 40
+  },
+  {
+   "arquivos": [
+    "cego/pre1-revisada.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "foto": "janela"
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "PDF com quantidade diferente"
+    }
+   }
+  },
+  {
+   "mostrar": "$('mbox').innerText"
+  },
+  {
+   "mostrar": "document.activeElement.innerText"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "$('msg').textContent+' ['+$('msg').className+']'"
+  },
+  {
+   "mostrar": "JSON.stringify(S.recs.map(r=>[r.pre,r.dest,r.cod,r.qPed]))"
+  },
+  {
+   "mostrar": "'foco: '+document.activeElement.tagName+' '+(document.activeElement.innerText||'').slice(0,40)"
+  },
+  {
+   "conferir": {
+    "js": "S.recs.find(r=>r.dest==='3').qPed===240&&S.recs.find(r=>r.dest==='7'&&r.cod==='801224').qPed===48"
+   }
+  },
+  {
+   "conferir": {
+    "js": "S.dec['801224'].desc===27"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "painel"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#painel'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "foto": "painel"
+  },
+  {
+   "mostrar": "$('v-painel').innerText.match(/Alertas[\\s\\S]{0,260}/)[0]"
+  },
+  {
+   "conferir": {
+    "js": "/Faltam 9 cx/.test($('v-painel').innerText)"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "document.querySelector('#v-empilhador tbody').innerText"
+  },
+  {
+   "conferir": {
+    "js": "!document.querySelector('[data-emp=\"801224\"]').checked"
+   }
+  }
+ ]
+}

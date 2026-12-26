@@ -1,0 +1,200 @@
+{
+ "nome": "exp-data-digitado-a-mao",
+ "objetivo": "Corrigir a data do Turno com lote pesado e com FIFO, Conf. total e KG digitados à mão na Expedição do dia errado: o peso não dobra e o que foi digitado à mão não fica para trás sem aviso (atalho do robô: foco no 1º Peso bruto e no KG da loja 2)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  }
+ ],
+ "passos": [
+  {
+   "ir": "#peso"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "focar": "#v-peso input[data-pk=\"1335241|640058\"][data-col=\"H\"]"
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkN"
+    }
+   },
+   "max": 150
+  },
+  {
+   "digitar": "KELVIN"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "FIFO"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "1:3 2:2"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "KELVIN lançado em 2 loja"
+    }
+   }
+  },
+  {
+   "focar": "#v-expedicao input[data-kg=\"2\"]"
+  },
+  {
+   "digitar": "500"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "JSON.stringify(Object.entries(M.exp.dias).map(([d,v])=>[d,Object.entries(v.L).map(([l,r])=>l+':'+JSON.stringify(r)).slice(0,4)]))"
+  },
+  {
+   "mostrar": "'turno='+S.turno+' total app='+pesoPreenchido().lojas.reduce((t,g)=>t+g.itens.reduce((a,i)=>a+Math.max(0,calcVals(i).liq),0),0)+' total Expedição='+agregarExp(datasExp()).T.kg+' por dia='+JSON.stringify(agregarExp(datasExp()).porDia.map(x=>[x.d,x.kg,x.itens]))+' memHist='+Object.keys(M.memHist||{})"
+  },
+  {
+   "foto": "antes"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 150
+  },
+  {
+   "digitar": "12172026"
+  },
+  {
+   "mostrar": "$('turno').value"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1300
+  },
+  {
+   "conferir": {
+    "js": "S.turno==='2026-12-17'"
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(Object.entries(M.exp.dias).map(([d,v])=>[d,Object.entries(v.L).map(([l,r])=>l+':'+JSON.stringify(r)).slice(0,4)]))"
+  },
+  {
+   "mostrar": "'turno='+S.turno+' total app='+pesoPreenchido().lojas.reduce((t,g)=>t+g.itens.reduce((a,i)=>a+Math.max(0,calcVals(i).liq),0),0)+' total Expedição='+agregarExp(datasExp()).T.kg+' por dia='+JSON.stringify(agregarExp(datasExp()).porDia.map(x=>[x.d,x.kg,x.itens]))+' memHist='+Object.keys(M.memHist||{})"
+  },
+  {
+   "anotar": "O que foi digitado à mão no dia 18 (FIFO KELVIN 3 e 2, KG 500 da loja 2) está em que dia?"
+  },
+  {
+   "mostrar": "JSON.stringify([...document.querySelectorAll('.toast,.aviso,#avisos *')].map(e=>e.textContent))"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "foto": "dia17"
+  },
+  {
+   "mostrar": "'dia na tela: '+expData+' '+$('expK').textContent"
+  },
+  {
+   "conferir": {
+    "js": "expLinha(expDia('2026-12-17'),'1').kg===expLinha(expDia('2026-12-17'),'1').kg && !expLinha(expDia('2026-12-18'),'1').kg"
+   }
+  },
+  {
+   "conferir": {
+    "js": "(expLinha(expDia('2026-12-17'),'1').fifo||'')!=='' && !datasExp().includes('2026-12-18')"
+   }
+  }
+ ]
+}

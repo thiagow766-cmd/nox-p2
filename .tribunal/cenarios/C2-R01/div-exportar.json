@@ -1,0 +1,57 @@
+{
+ "nome": "div-exportar",
+ "objetivo": "PREPARO, não é teste: exporta pelo teclado a planilha de Divergências com 5 reclamações da mesma NF, usada em div-ida-volta e div-repetir",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "M.div=[{id:'t1',dRec:'2026-12-17',nf:'1234',loja:'3',cod:'7702',gtin:'2000000077024',prod:'PATINHO BOVINO',tipo:'Peso',turno:'2026-12-15',forn:'FRIJOB',env:102.5,un:'kg',rec:90.25,bal:'Chão',pesou:'Sim',sep:'ANA, BIA',conf:'CAIO',status:'Aceita — erro do CD',link:'',obs:'faltou 12,25; ver foto',resolvido:'2026-12-18'},{id:'t2',dRec:'2026-12-17',nf:'1234',loja:'3',cod:'7702',gtin:'2000000077024',prod:'PATINHO BOVINO',tipo:'Avaria',turno:'2026-12-15',forn:'FRIJOB',env:5,un:'un',rec:3,bal:'',pesou:'',sep:'',conf:'',status:'Aberta',link:'',obs:'2 peças furadas'},{id:'t3',dRec:'2026-12-17',nf:'1234',loja:'3',cod:'640058',gtin:'',prod:'CONTRA FILE BOVINO',tipo:'Peso',turno:'2026-12-15',forn:'FRIGOTIL',env:200,un:'kg',rec:190,bal:'Pescoço',pesou:'Não',sep:'ANA',conf:'CAIO',status:'Em análise',link:'',obs:''},{id:'t4',dRec:'2026-12-17',nf:'1234',loja:'3',cod:'',gtin:'',prod:'QUEIJO MINAS',tipo:'Não recebido',turno:'2026-12-15',forn:'',env:10,un:'un',rec:0,bal:'',pesou:'',sep:'',conf:'',status:'Aberta',link:'',obs:''},{id:'t5',dRec:'2026-12-17',nf:'1234',loja:'3',cod:'',gtin:'',prod:'PRESUNTO',tipo:'Não recebido',turno:'2026-12-15',forn:'',env:8,un:'un',rec:0,bal:'',pesou:'',sep:'',conf:'',status:'Aberta',link:'',obs:''}];mudou();desenhar()",
+   "nome": "5 reclamações da mesma NF: a mesma carne com Peso e com Avaria, uma sem GTIN e duas sem código"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "divergências"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#divergencias'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#dvXls"
+    }
+   },
+   "max": 80
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "Arquivo salvo"
+    }
+   }
+  },
+  {
+   "esperar": 800
+  }
+ ]
+}

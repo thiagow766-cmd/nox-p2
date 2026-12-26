@@ -1,0 +1,54 @@
+{
+ "nome": "painel-importar-cancelar",
+ "objetivo": "Painel sem pedido: Importar PDFs e desistir da escolha de arquivo: onde fica o cursor e quantas teclas para tentar de novo (só teclado)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pnImportar"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "location.hash"
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Importar PDFs"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "cego/pre1.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2000
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length===3"
+   }
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "nome": "rel-negativo-telas",
+ "objetivo": "Lote com peso líquido negativo (0,5 kg no lugar de 150): Painel do dia, Memória, Expedição, Controle de pedidos e Relatórios têm que mostrar o mesmo peso enviado (atalho: foco no Peso bruto)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  }
+ ],
+ "passos": [
+  {
+   "ir": "#peso"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "focar": "#v-peso input[data-pk=\"1335241|640058\"][data-col=\"H\"]"
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "ir": "#peso"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "focar": "#v-peso input[data-pk=\"1348743|640058\"][data-col=\"H\"]"
+  },
+  {
+   "digitar": "0,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "JSON.stringify(pesoPreenchido().lojas.map(g=>[g.loja,g.itens.map(i=>calcVals(i).liq)]))"
+  },
+  {
+   "ir": "#painel"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "'Painel, linha Peso: '+[...document.querySelectorAll('#v-painel tr')].filter(r=>/^Peso/.test(r.textContent)).map(r=>[...r.cells].map(c=>c.textContent).join(' | ')).join()"
+  },
+  {
+   "foto": "painel"
+  },
+  {
+   "ir": "#memoria"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "$('v-memoria').textContent.match(/[^.]{0,60}(total|Total|TOTAL)[^.]{0,80}/g)"
+  },
+  {
+   "foto": "memoria"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "'Expedição: '+calcExp(expDia(expData)).T.kg+' '+JSON.stringify(calcExp(expDia(expData)).L.filter(x=>x.loja==='2').map(x=>x.alertas))"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "controle"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cpedidos'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#cpEnviar"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "enviado"
+    }
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "JSON.stringify(M.cp.filter(r=>n_(r[12])!==0&&r[10]==='kg').map(r=>[r[4],r[7],r[11],r[12],r[15]]))"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "relatórios"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#relatorios'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "mostrar": "$('rlTxt').value.split('\\n').filter(l=>/Peso|kg|Unidades/.test(l)).join(' // ')"
+  },
+  {
+   "foto": "relatorio"
+  },
+  {
+   "conferir": {
+    "js": "Math.abs(dadosRel('dia',{id:'2026-12-18',datas:['2026-12-18']}).cp.envKg-dadosRel('dia',{id:'2026-12-18',datas:['2026-12-18']}).T.kg)<0.01"
+   }
+  },
+  {
+   "conferir": {
+    "js": "Math.abs(painel().resumo[0][5]-calcExp(expDia('2026-12-18')).T.kg)<0.01"
+   }
+  }
+ ]
+}

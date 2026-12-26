@@ -1,0 +1,104 @@
+{
+ "nome": "atac-f5-no-campo",
+ "objetivo": "Pedidos de atacado: 2,5 digitado em Caixas e F5 na hora, sem sair do campo: o número continua depois de recarregar",
+ "tela": "#painel",
+ "prep": "vazio",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/Importar PDFs/.test(document.activeElement.innerText||document.activeElement.value||'')"
+   },
+   "max": 40
+  },
+  {
+   "arquivos": [
+    "cego/atac.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "atacado"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#atacado'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.af==='cx'&&document.activeElement.dataset.al==='7'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "9,5"
+  },
+  {
+   "tecla": "F5"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "location.hash+' '+JSON.stringify(Object.values(S.atac)[0].itens[0].cx)"
+  },
+  {
+   "foto": "depois"
+  },
+  {
+   "conferir": {
+    "js": "Object.values(S.atac)[0].itens[0].cx['7']===9.5"
+   }
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#v-atacado [data-af=cx][data-al='7']",
+     "contem": "9"
+    }
+   }
+  }
+ ]
+}

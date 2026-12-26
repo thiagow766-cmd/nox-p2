@@ -1,0 +1,113 @@
+{
+ "nome": "atac-nao-separar-hoje",
+ "objetivo": "Produto do atacado marcado Não separar na Triagem: Pedidos de atacado não pode dizer \"Vai separar: 7 cx\"",
+ "tela": "#painel",
+ "prep": "vazio",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/Importar PDFs/.test(document.activeElement.innerText||document.activeElement.value||'')"
+   },
+   "max": 40
+  },
+  {
+   "arquivos": [
+    "cego/atac.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "445566"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/N[ãa]o separar/.test(document.activeElement.innerText)&&document.activeElement.dataset.v==='nao_separar'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "S.dec['445566'].tipo"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "atacado"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#atacado'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "foto": "atacado"
+  },
+  {
+   "mostrar": "JSON.stringify({cx:Object.values(S.atac)[0].itens[0].cx,fora:Object.values(S.atac)[0].itens[0].fora,recs:S.recs.map(r=>r.dest+'='+r.qPed),tela:($('v-atacado').innerText.match(/Vai separar: [\\d.,]+ cx/)||[''])[0]})"
+  },
+  {
+   "conferir": {
+    "js": "S.dec['445566'].tipo==='nao_separar'&&/Vai separar: 0 cx/.test($('v-atacado').innerText)"
+   }
+  }
+ ]
+}

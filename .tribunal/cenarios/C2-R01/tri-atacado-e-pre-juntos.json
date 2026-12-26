@@ -1,0 +1,59 @@
+{
+ "nome": "tri-atacado-e-pre-juntos",
+ "objetivo": "Atacado e pré escolhidos na mesma janela de arquivo (ordem alfabética, atacado primeiro): a linguiça entra como Peso, o atacado fica em linha própria e a data do turno é a de hoje",
+ "tela": "#painel",
+ "prep": {
+  "js": "M.mem['529433']={prod:'LINGUICA TOSCANA KG',tipo:'peso',kg:'',kgcx:20,lay:7,alt:7,uncx:'',pf:''}",
+  "nome": "memória: linguiça 529433 é Peso"
+ },
+ "passos": [
+  {
+   "conferir": {
+    "existe": "#pnImportar"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pnImportar"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "cego/atac-ling.pdf",
+    "cego/pre1.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "foto": "triagem"
+  },
+  {
+   "mostrar": "$('msg').textContent+' '+location.hash+' turno='+S.turno"
+  },
+  {
+   "mostrar": "JSON.stringify(itens(true).map(i=>[i.cod,i.tipo,i.lojas,'desc='+i.desc,'cx='+(i.calc.cx),i.calc.porLoja]))"
+  },
+  {
+   "conferir": {
+    "js": "itens().find(i=>i.cod==='529433').tipo==='peso'&&itens().find(i=>i.cod==='529433-AT').tipo==='unidade'&&itens().find(i=>i.cod==='529433-AT').total===5&&itens().find(i=>i.cod==='529433').total===140"
+   }
+  },
+  {
+   "conferir": {
+    "js": "M.mem['529433'].tipo==='peso'"
+   }
+  },
+  {
+   "mostrar": "'foco: '+document.activeElement.tagName+' '+(document.activeElement.innerText||'').slice(0,40)"
+  }
+ ]
+}

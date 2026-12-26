@@ -1,0 +1,251 @@
+{
+ "nome": "atac-meia-caixa-contas",
+ "objetivo": "PDF com 2,5 + 7,25 + 0,5 = 10,25 cx: o total e a soma por loja têm de ser iguais no atacado, Triagem, Empilhador, Separação, Painel, folhas e Pallets 3D, e com vírgula",
+ "tela": "#painel",
+ "prep": "vazio",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/Importar PDFs/.test(document.activeElement.innerText||document.activeElement.value||'')"
+   },
+   "max": 40
+  },
+  {
+   "arquivos": [
+    "atac-meias.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "mostrar": "$('msg').textContent"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "445566"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "foto": "triagem"
+  },
+  {
+   "mostrar": "document.querySelector('#v-triagem article.it').innerText.replace(/\\s+/g,' ')"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f==='lay'"
+   },
+   "max": 120
+  },
+  {
+   "digitar": "5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "itens()[0].calc.cx===10.25"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "atacado"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#atacado'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "JSON.stringify({cx:Object.values(S.atac)[0].itens[0].cx,fora:Object.values(S.atac)[0].itens[0].fora,recs:S.recs.map(r=>r.dest+'='+r.qPed),tela:($('v-atacado').innerText.match(/Vai separar: [\\d.,]+ cx/)||[''])[0]})"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "foto": "empilhador"
+  },
+  {
+   "mostrar": "$('v-empilhador').innerText.replace(/\\s+/g,' ').slice(0,1400)"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "foto": "separacao"
+  },
+  {
+   "mostrar": "$('v-separacao').innerText.replace(/\\s+/g,' ').slice(0,1400)"
+  },
+  {
+   "mostrar": "JSON.stringify(dadosSeparacao().map(g=>[g.loja,g.totAt]))"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pallets"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#pallets'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "foto": "pallets"
+  },
+  {
+   "mostrar": "$('v-pallets').innerText.replace(/\\s+/g,' ').slice(0,1400)"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "painel"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#painel'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "foto": "painel"
+  },
+  {
+   "mostrar": "$('v-painel').innerText.replace(/\\s+/g,' ').slice(0,1400)"
+  },
+  {
+   "mostrar": "JSON.stringify(FOLHAS.sep.fazer().blocos.map(b=>[b.titulo,b.rows]))"
+  },
+  {
+   "mostrar": "JSON.stringify(Object.keys(FOLHAS))"
+  },
+  {
+   "conferir": {
+    "js": "dadosSeparacao().reduce((t,g)=>t+g.totAt,0)===10.25"
+   }
+  },
+  {
+   "conferir": {
+    "js": "FOLHAS.sep.fazer().blocos.every(b=>b.rows.every(r=>!/^\\d+\\.\\d+$/.test(String((r.c||r)[6]))))"
+   }
+  }
+ ]
+}

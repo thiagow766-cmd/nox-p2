@@ -1,0 +1,129 @@
+{
+ "nome": "exp-kg-apagado-ctrlz-fora",
+ "objetivo": "KG automático apagado à mão, cursor fora do campo (num botão) e Ctrl+Z: o KG volta e continua acompanhando a Pesagem (atalhos: foco nos campos)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  }
+ ],
+ "passos": [
+  {
+   "ir": "#peso"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "focar": "#v-peso input[data-pk=\"1335241|640058\"][data-col=\"H\"]"
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "focar": "#v-expedicao input[data-kg=\"1\"]"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "tecla": "Delete"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "JSON.stringify([M.exp.dias['2026-12-18'].L['1'],M.exp.dias['2026-12-18'].auto['1']])"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.tagName==='BUTTON'||document.activeElement===document.body||document.activeElement.tagName==='A'"
+   },
+   "max": 60
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "tecla": "Control+z",
+   "espera": {
+    "aviso": {
+     "contem": "esfeito"
+    }
+   }
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "mostrar": "JSON.stringify([M.exp.dias['2026-12-18'].L['1'],M.exp.dias['2026-12-18'].auto['1']])"
+  },
+  {
+   "conferir": {
+    "js": "M.exp.dias['2026-12-18'].L['1'].kg===300.08"
+   }
+  },
+  {
+   "ir": "#peso"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "focar": "#v-peso input[data-pk=\"1338794|7702\"][data-col=\"H\"]"
+  },
+  {
+   "digitar": "205,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "JSON.stringify([M.exp.dias['2026-12-18'].L['1'],M.exp.dias['2026-12-18'].auto['1']])"
+  },
+  {
+   "mostrar": "'turno='+S.turno+' Pesagem='+pesoPreenchido().lojas.reduce((t,g)=>t+g.itens.reduce((a,i)=>a+calcVals(i).liq,0),0)+' Expedição='+agregarExp(datasExp()).T.kg+' por dia='+JSON.stringify(agregarExp(datasExp()).porDia.map(x=>[x.d,x.kg,x.itens]))"
+  },
+  {
+   "conferir": {
+    "js": "Math.abs(agregarExp(datasExp()).T.kg-pesoPreenchido().lojas.reduce((t,g)=>t+g.itens.reduce((a,i)=>a+calcVals(i).liq,0),0))<0.01"
+   }
+  }
+ ]
+}

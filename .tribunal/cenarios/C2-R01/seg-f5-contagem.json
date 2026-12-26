@@ -1,0 +1,39 @@
+{
+ "nome": "F5 com os paletes ainda no campo",
+ "objetivo": "Contagem: 6 paletes digitados, sem Enter, e F5: ficam gravados.",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "passos": [
+  {
+   "esperar": 800
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Control+r"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "JSON.stringify(M.contagem)"
+  },
+  {
+   "conferir": {
+    "js": "Object.values(M.contagem || {}).some(c => (c.lojas['1'] || {}).pal === 6)",
+    "semErros": true
+   }
+  }
+ ]
+}

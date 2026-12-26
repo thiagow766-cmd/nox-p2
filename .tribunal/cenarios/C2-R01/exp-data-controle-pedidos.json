@@ -1,0 +1,187 @@
+{
+ "nome": "exp-data-controle-pedidos",
+ "objetivo": "Corrigir a data do Turno depois de o dia já ter ido para o Controle de pedidos: o mesmo pedido não pode ficar nos dois dias (Controle de pedidos e Relatórios da semana) (atalho: foco no 1º Peso bruto)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  }
+ ],
+ "passos": [
+  {
+   "ir": "#peso"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "focar": "#v-peso input[data-pk=\"1335241|640058\"][data-col=\"H\"]"
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "controle"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cpedidos'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#cpEnviar"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "enviado"
+    }
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "(()=>{const o={};M.cp.forEach(r=>{const d=o[r[0]]=o[r[0]]||[0,0,0];d[0]++;if(r[10]==='kg'&&r[12]!==''){d[1]+=+r[11];d[2]+=+r[12]}});return JSON.stringify(o)})()"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 150
+  },
+  {
+   "digitar": "12172026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1300
+  },
+  {
+   "conferir": {
+    "js": "S.turno==='2026-12-17'"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "controle"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cpedidos'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "(()=>{const o={};M.cp.forEach(r=>{const d=o[r[0]]=o[r[0]]||[0,0,0];d[0]++;if(r[10]==='kg'&&r[12]!==''){d[1]+=+r[11];d[2]+=+r[12]}});return JSON.stringify(o)})()"
+  },
+  {
+   "foto": "controle"
+  },
+  {
+   "mostrar": "$('v-cpedidos').querySelector('.kpis').textContent"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "relatórios"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#relatorios'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "mostrar": "(()=>{const w=opcoesPainel('semana')[0],D=dadosRel('semana',w);return w.nome+': Expedição '+D.T.kg+' kg; Controle '+D.cp.envKg+' kg enviados, '+D.cp.linhas+' linhas, pedidas '+D.cp.pedUn+' un'})()"
+  },
+  {
+   "conferir": {
+    "js": "new Set(M.cp.map(r=>r[0])).size===1"
+   }
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const w=opcoesPainel('semana')[0],D=dadosRel('semana',w);return Math.abs(D.cp.envKg-D.T.kg)<0.01})()"
+   }
+  }
+ ]
+}

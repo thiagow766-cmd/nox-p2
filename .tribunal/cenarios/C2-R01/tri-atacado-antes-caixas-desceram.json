@@ -1,0 +1,177 @@
+{
+ "nome": "tri-atacado-antes-caixas-desceram",
+ "objetivo": "Atacado do leite condensado (801224, 5 cx) chega antes da pré e a pessoa digita 5 em Caixas que desceram; quando a pré chega (216 un = 27 cx), as 5 caixas do atacado não podem virar as \"Caixas que desceram\" do produto da pré",
+ "tela": "#painel",
+ "prep": {
+  "js": "M.mem['801224']={prod:'LEITE COND MOCA 395G',tipo:'unidade',uncx:8,lay:10,alt:5,kg:'',kgcx:'',pf:''}",
+  "nome": "memória: leite condensado Unitário, 8 un/cx"
+ },
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/Importar PDFs/.test(document.activeElement.innerText||document.activeElement.value||'')"
+   },
+   "max": 40
+  },
+  {
+   "arquivos": [
+    "atac-leite.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "801224"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f==='desc'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify(itens(true).map(i=>[i.cod,i.tipo,i.lojas,'desc='+i.desc,'cx='+(i.calc.cx),i.calc.porLoja]))"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/Importar PDFs/.test(document.activeElement.innerText||document.activeElement.value||'')"
+   },
+   "max": 40
+  },
+  {
+   "arquivos": [
+    "cego/pre1.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "$('msg').textContent"
+  },
+  {
+   "mostrar": "JSON.stringify(itens(true).map(i=>[i.cod,i.tipo,i.lojas,'desc='+i.desc,'cx='+(i.calc.cx),i.calc.porLoja]))"
+  },
+  {
+   "foto": "triagem"
+  },
+  {
+   "conferir": {
+    "js": "itens(true).find(i=>i.cod==='801224').desc===''"
+   }
+  },
+  {
+   "conferir": {
+    "js": "itens(true).find(i=>i.cod==='801224').calc.cx===27"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "foto": "separacao"
+  },
+  {
+   "mostrar": "JSON.stringify(dadosSeparacao().map(g=>[g.loja,g.U.map(x=>x.cod+':'+x.cx+' cx'),g.A.map(x=>x.cod+':'+x.cx+' cx')]))"
+  }
+ ]
+}

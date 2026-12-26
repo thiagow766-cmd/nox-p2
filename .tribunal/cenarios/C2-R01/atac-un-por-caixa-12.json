@@ -1,0 +1,131 @@
+{
+ "nome": "atac-un-por-caixa-12",
+ "objetivo": "Atacado já vem em caixa: digitar 12 em Unidades por caixa (o que está na embalagem) não pode transformar 7 caixas em 0,59",
+ "tela": "#painel",
+ "prep": "vazio",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/Importar PDFs/.test(document.activeElement.innerText||document.activeElement.value||'')"
+   },
+   "max": 40
+  },
+  {
+   "arquivos": [
+    "cego/atac.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "445566"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f==='uncx'"
+   },
+   "max": 120
+  },
+  {
+   "mostrar": "document.activeElement.value"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "foto": "triagem"
+  },
+  {
+   "mostrar": "$('toast').hidden?'sem aviso':$('toast').textContent"
+  },
+  {
+   "mostrar": "JSON.stringify({desc:S.dec['445566'].desc,cx:itens(true).find(i=>i.cod==='445566').calc.cx,porLoja:itens(true).find(i=>i.cod==='445566').calc.porLoja,dif:(itens(true).find(i=>i.cod==='445566').calc.aviso||{}).dif})"
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-triagem article.it')].find(a=>/445566/.test(a.textContent)).innerText.replace(/\\s+/g,' ')"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "foto": "empilhador"
+  },
+  {
+   "mostrar": "document.querySelector('#v-empilhador tbody').innerText"
+  },
+  {
+   "conferir": {
+    "js": "itens(true).find(i=>i.cod==='445566').calc.cx===7"
+   }
+  }
+ ]
+}

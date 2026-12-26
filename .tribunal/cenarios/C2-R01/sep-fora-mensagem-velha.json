@@ -1,0 +1,82 @@
+{
+ "nome": "sep-fora-mensagem-velha",
+ "objetivo": "Item fora da pré, 8 por caixa: depois de digitar 16 unidades (2 caixas certas), a mensagem da janela não pode continuar dizendo \"1 unidades dão 0,13 caixas: ficam 1 caixas\"",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='foraAdd'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "PRESUNTO COZIDO FATIADO"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "16"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "foto": "janela"
+  },
+  {
+   "mostrar": "$('fUn').value+' un / '+$('fCx').value+' cx / '+$('fMsg').textContent"
+  },
+  {
+   "conferir": {
+    "js": "$('fCx').value==='2'&&!/0,13|ficam 1 caixas/.test($('fMsg').textContent)"
+   }
+  }
+ ]
+}

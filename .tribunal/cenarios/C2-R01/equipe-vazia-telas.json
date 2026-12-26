@@ -1,0 +1,376 @@
+{
+ "nome": "equipe-vazia-telas",
+ "objetivo": "Aparelho novo, sem equipe e com pedido do dia: abrir todas as telas não pode dar erro (preparo: equipe vazia; as telas são abertas pelo endereço porque o assunto é o erro, não a navegação)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "expM().equipe=[];expM().saiu=[];expM().confAuto='';mudou();desenhar()",
+   "nome": "aparelho novo: sem equipe e sem conferente automático"
+  },
+  "amostra",
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  }
+ ],
+ "passos": [
+  {
+   "ir": "#peso"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "focar": "#v-peso input[data-pk=\"1335241|640058\"][data-col=\"H\"]"
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "ir": "#painel"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#triagem"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#atacado"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#empilhador"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#separacao"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#peso"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#memoria"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#pallets"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#folhas"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#expedicao"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#exppainel"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#cpedidos"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#divergencias"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#colaboradores"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#relatorios"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#contagem"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#rendimento"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#inventario"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#cadastros"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#medias"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#seguranca"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#pontuacao"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#historico"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#tv"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "location.hash+' '+(($('v-'+location.hash.slice(1))||{}).textContent||'').length+' letras; undefined/NaN: '+/undefined|NaN/.test(($('v-'+location.hash.slice(1))||{}).textContent||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "ir": "#painel"
+  }
+ ]
+}

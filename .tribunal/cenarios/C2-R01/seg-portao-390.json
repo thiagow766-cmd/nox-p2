@@ -1,0 +1,64 @@
+{
+ "nome": "Primeira tela em 390 px, tema escuro",
+ "objetivo": "Os 4 caminhos cabem na tela de 390 px, sem rolar para o lado, com marca de foco em cada um, e Continuar sem senha abre o Painel.",
+ "portao": true,
+ "prep": "vazio",
+ "focoInicial": "manter",
+ "largura": 390,
+ "altura": 760,
+ "tema": "escuro",
+ "passos": [
+  {
+   "conferir": {
+    "js": "document.documentElement.scrollWidth <= 390 && [...document.querySelectorAll('[data-pt]')].every(b => { const r = b.getBoundingClientRect(); return r.left >= 0 && r.right <= 390 && r.top >= 0 && r.bottom <= innerHeight && b.scrollWidth <= b.clientWidth + 1; })"
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "visivel": true
+    }
+   },
+   "foto": "portao-390-escuro"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "visivel": true
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "visivel": true
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "visivel": true
+    }
+   }
+  },
+  {
+   "foto": "foco-no-continuar"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "conferir": {
+    "js": "!document.querySelector('#segTela') && !document.querySelector('#v-painel').hidden",
+    "semErros": true
+   }
+  }
+ ]
+}

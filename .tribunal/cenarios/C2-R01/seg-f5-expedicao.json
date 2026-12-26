@@ -1,0 +1,93 @@
+{
+ "nome": "F5 com o lançamento ainda no campo da Expedição",
+ "objetivo": "Expedição: nome lançado; lojas e itens digitados sem Enter e F5: o colaborador e o que já foi lançado continuam (F-166). Depois, 312,5 no KG da grade, sem Enter, e F5: fica gravado.",
+ "tela": "#expedicao",
+ "prep": "amostra",
+ "relogio": "2026-12-21T23:00:00",
+ "passos": [
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkN"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "KELVIN"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkT"
+    }
+   },
+   "max": 5
+  },
+  {
+   "digitar": "1:12 2:15"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "((M.exp.dias[S.turno].L['1']||{}).sep||'')==='KELVIN 12'"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "digitar": "3:8"
+  },
+  {
+   "tecla": "F5"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "'campo: ' + document.getElementById('qkT').value + ' · nome: ' + document.getElementById('qkN').value + ' · loja 1: ' + M.exp.dias[S.turno].L['1'].sep + ' · loja 3: ' + (M.exp.dias[S.turno].L['3'] || {}).sep"
+  },
+  {
+   "conferir": {
+    "js": "M.exp.dias[S.turno].L['1'].sep === 'KELVIN 12' && document.getElementById('qkN').value === 'KELVIN'",
+    "semErros": true
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.tagName === 'INPUT' && !!document.activeElement.closest('#v-expedicao table')"
+   },
+   "max": 90
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.kg === '1'"
+   }
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "F5"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "JSON.stringify(M.exp.dias[S.turno].L['1'])"
+  },
+  {
+   "conferir": {
+    "js": "Number(String(M.exp.dias[S.turno].L['1'].kg).replace(',', '.')) === 312.5",
+    "semErros": true
+   }
+  }
+ ]
+}

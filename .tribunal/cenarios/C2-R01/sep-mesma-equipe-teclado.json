@@ -1,0 +1,99 @@
+{
+ "nome": "sep-mesma-equipe-teclado",
+ "objetivo": "Mesma equipe da loja anterior só com teclado: a loja 2 recebe quem separou (unidades e peso) e não recebe Conf. unid. nem Conf. total; a folha da loja 2 sai com a conferência em branco",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "js": "S.confU={'1':'ADRIANO'};S.confT={'1':'WELLINGTON'};mudou();desenhar()",
+   "nome": "preparo: a loja 1 já tem conferência"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.sab==='1|u'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.seq==='u'"
+   },
+   "max": 120
+  },
+  {
+   "mostrar": "document.activeElement.innerText"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/^Mesma equipe da loja 1/.test(document.activeElement.innerText)"
+   },
+   "max": 200
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "$('toast').textContent"
+  },
+  {
+   "mostrar": "JSON.stringify({colab:S.colab,colabP:S.colabP,confU:S.confU,confT:S.confT})"
+  },
+  {
+   "mostrar": "'foco: '+document.activeElement.tagName+'#'+document.activeElement.id+' '+(document.activeElement.innerText||'').slice(0,40)"
+  },
+  {
+   "foto": "loja2"
+  },
+  {
+   "conferir": {
+    "js": "S.colab['2']===S.colab['1']&&!S.confU['2']&&!S.confT['2']"
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(FOLHAS.sep.fazer().blocos.find(b=>b.loja==='2').antes)"
+  },
+  {
+   "conferir": {
+    "js": "FOLHAS.sep.fazer().blocos.find(b=>b.loja==='2').antes[1].indexOf('Conf. total: ____')>0"
+   }
+  }
+ ]
+}

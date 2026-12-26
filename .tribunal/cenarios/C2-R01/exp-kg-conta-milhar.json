@@ -1,0 +1,74 @@
+{
+ "nome": "exp-kg-conta-milhar",
+ "objetivo": "KG com conta e ponto de milhar (1.130+200): tem que dar 1.330 como o 1.130 sozinho dá 1.130 (D-015), ou perguntar (atalho: foco no KG)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "focar": "#v-expedicao input[data-kg=\"1\"]"
+  },
+  {
+   "digitar": "1.130"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "digitar": "1.130+200"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "$('modal').hidden?'sem janela':$('mbox').textContent"
+  },
+  {
+   "mostrar": "JSON.stringify(M.exp.dias['2026-12-18'].L)"
+  },
+  {
+   "foto": "conta"
+  },
+  {
+   "conferir": {
+    "js": "(M.exp.dias['2026-12-18'].L['1']||{}).kg===1130"
+   }
+  },
+  {
+   "conferir": {
+    "js": "(M.exp.dias['2026-12-18'].L['2']||{}).kg===1330 || !$('modal').hidden"
+   }
+  }
+ ]
+}

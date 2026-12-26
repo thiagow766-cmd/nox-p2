@@ -1,0 +1,235 @@
+{
+ "nome": "equipe-saiu-mesmos-numeros",
+ "objetivo": "Tirar BRUNO da equipe pelo teclado: pontos, itens e conferências de 10/12 ficam iguais no Painel da expedição, em Colaboradores e em Relatórios, e ele não aparece mais para lançar (só teclado)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "const E=expM();E.equipe=['ANA','BRUNO'];E.saiu=[];E.confAuto='';E.lojas=['1','2'];E.dias={'2026-12-10':{L:{'1':{sep:'ANA 10, BRUNO 10',cTot:'ANA',kg:100,pesos:'BRUNO 2',cPeso:'BRUNO'},'2':{sep:'BRUNO 4',cUni:'BRUNO'}},pts:{pal:{'1':4,'2':3},pux:{BRUNO:5}}}};mudou();salvarJa();desenhar()",
+   "nome": "um dia lançado em 10/12 com ANA e BRUNO"
+  }
+ ],
+ "passos": [
+  {
+   "js": "window._n=JSON.stringify([pontosPeriodo(['2026-12-10']).L.map(p=>[p.nome,p.pontos]),agregarExp(['2026-12-10']).C.map(c=>[c.nome,c.itens,c.totConf]),pontosPeriodo(['2026-12-10']).perdidos.length])",
+   "nome": "guarda os números de antes"
+  },
+  {
+   "mostrar": "window._n"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Equipe e lojas"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#expEq"
+    }
+   },
+   "max": 30
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "ANA"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#expEqSalvar"
+    }
+   },
+   "max": 10
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "salvas"
+    }
+   }
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "JSON.stringify([pontosPeriodo(['2026-12-10']).L.map(p=>[p.nome,p.pontos]),agregarExp(['2026-12-10']).C.map(c=>[c.nome,c.itens,c.totConf]),pontosPeriodo(['2026-12-10']).perdidos.length])"
+  },
+  {
+   "conferir": {
+    "js": "JSON.stringify([pontosPeriodo(['2026-12-10']).L.map(p=>[p.nome,p.pontos]),agregarExp(['2026-12-10']).C.map(c=>[c.nome,c.itens,c.totConf]),pontosPeriodo(['2026-12-10']).perdidos.length])===window._n"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "painel da expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#exppainel'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#v-exppainel",
+     "contem": "BRUNO"
+    }
+   }
+  },
+  {
+   "foto": "painel"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "colaboradores"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#colaboradores'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "$('v-colaboradores').textContent.slice(0,600)"
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#v-colaboradores",
+     "contem": "BRUNO"
+    }
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "relatórios"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#relatorios'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "conferir": {
+    "js": "/Bruno/.test($('rlTxt').value)"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Dia"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "[...$('qkN').options].map(o=>o.value).join()"
+  },
+  {
+   "conferir": {
+    "js": "![...$('qkN').options].some(o=>o.value==='BRUNO')"
+   }
+  }
+ ]
+}

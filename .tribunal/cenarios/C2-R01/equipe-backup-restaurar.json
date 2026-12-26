@@ -1,0 +1,135 @@
+{
+ "nome": "equipe-backup-restaurar",
+ "objetivo": "Aparelho novo, sem equipe: restaurar o backup de outro PC traz a equipe, quem saiu, o conferente automático e o responsável (só teclado; preparo: equipe vazia)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "expM().equipe=[];expM().saiu=[];expM().confAuto='';M.resp=S.resp='Responsável';mudou();desenhar()",
+   "nome": "aparelho novo: sem equipe, sem conferente automático e sem responsável"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "banco"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Backup e importação"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Restaurar"
+    }
+   },
+   "max": 90
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "arquivos": [
+    "equipe-backup-dados.json"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "$('modal').hidden?'sem janela':$('mbox').textContent"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Restaurar"
+    }
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2000
+  },
+  {
+   "mostrar": "JSON.stringify([expM().equipe,expM().saiu,expM().confAuto,M.resp,S.resp])"
+  },
+  {
+   "conferir": {
+    "js": "expM().equipe.join()==='ANDRE,BRUNA,CARLOS' && expM().saiu.join()==='DIEGO' && expM().confAuto==='ANDRE' && M.resp==='Ana Souza'"
+   }
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "foto": "depois"
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "conferir": {
+    "js": "expM().equipe.length===3"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "$('qkN')?$('qkN').options.length:($('v-expedicao').textContent.slice(0,120))"
+  }
+ ]
+}

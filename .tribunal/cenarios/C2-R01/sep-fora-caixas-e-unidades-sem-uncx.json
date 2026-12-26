@@ -1,0 +1,135 @@
+{
+ "nome": "sep-fora-caixas-e-unidades-sem-uncx",
+ "objetivo": "Item fora da pré sem Un. por caixa: digita 3 caixas, Tab, 20 unidades, Enter — as 3 caixas não podem sumir do campo nem do que é gravado",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='foraAdd'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "fora da pré"
+    }
+   }
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "PRESUNTO COZIDO FATIADO"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "445120"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "mostrar": "JSON.stringify({campos:['fUc','fCx','fUn'].map(k=>$(k)&&$(k).value),msg:$('fMsg')&&$('fMsg').textContent})"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "20"
+  },
+  {
+   "mostrar": "JSON.stringify({campos:['fUc','fCx','fUn'].map(k=>$(k)&&$(k).value),msg:$('fMsg')&&$('fMsg').textContent})"
+  },
+  {
+   "foto": "janela"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "JSON.stringify(S.fora.map(x=>({loja:x.loja,prod:x.prod,uncx:x.uncx,cx:x.cx,un:x.un})))"
+  },
+  {
+   "mostrar": "empFora().map(o=>foraPedido(o)+' → '+(o.calc.cx==null?'—':o.calc.cx)+' cx').join(' | ')"
+  },
+  {
+   "conferir": {
+    "js": "S.fora[0].un===20"
+   }
+  },
+  {
+   "conferir": {
+    "js": "S.fora[0].cx===3"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "foto": "empilhador"
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-empilhador h2')].find(h=>/Fora/.test(h.textContent)).nextElementSibling.innerText"
+  }
+ ]
+}

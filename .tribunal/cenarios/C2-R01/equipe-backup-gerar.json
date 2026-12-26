@@ -1,0 +1,66 @@
+{
+ "nome": "equipe-backup-gerar",
+ "objetivo": "PREPARO, não é teste: gera pelo teclado o backup com equipe fictícia usado em equipe-backup-restaurar",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "expM().equipe=['ANDRE','BRUNA','CARLOS'];expM().saiu=['DIEGO'];expM().confAuto='ANDRE';M.resp=S.resp='Ana Souza';mudou();desenhar()",
+   "nome": "equipe fictícia"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "banco"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Backup e importação"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Baixar backup"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "Arquivo salvo"
+    }
+   }
+  },
+  {
+   "esperar": 1200
+  }
+ ]
+}

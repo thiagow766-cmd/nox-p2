@@ -1,0 +1,51 @@
+{
+ "nome": "tri-importar-pelo-painel-foco",
+ "objetivo": "Painel vazio → Importar PDFs: depois de importar o cursor tem de ficar na Triagem (no botão de importar ou no 1º produto), não perdido no começo da página",
+ "tela": "#painel",
+ "prep": "vazio",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pnImportar"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "cego/pre1.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2200
+  },
+  {
+   "foto": "importado"
+  },
+  {
+   "mostrar": "location.hash+' '+$('msg').textContent"
+  },
+  {
+   "mostrar": "'foco: '+document.activeElement.tagName+'#'+document.activeElement.id+' '+(document.activeElement.innerText||'').slice(0,40)"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "'foco: '+document.activeElement.tagName+'#'+document.activeElement.id+' '+(document.activeElement.innerText||'').slice(0,40)"
+  },
+  {
+   "anotar": "o 1º Tab cai na data do Turno"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.id!=='turno'&&!!document.activeElement.closest('#v-triagem')"
+   }
+  }
+ ]
+}

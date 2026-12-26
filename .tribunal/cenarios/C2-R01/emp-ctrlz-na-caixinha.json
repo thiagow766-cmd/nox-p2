@@ -1,0 +1,61 @@
+{
+ "nome": "emp-ctrlz-na-caixinha",
+ "objetivo": "Marcou o Conferido errado com Espaço e aperta Ctrl+Z na hora, com o cursor ainda na caixinha: tem de desfazer ou dizer como",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.emp==='1120924'"
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "$('toast').hidden?'nenhum aviso':$('toast').textContent"
+  },
+  {
+   "mostrar": "$('nEmp').textContent+' '+document.activeElement.dataset.emp"
+  },
+  {
+   "foto": "depois"
+  },
+  {
+   "conferir": {
+    "js": "$('nEmp').textContent==='0/13'||!$('toast').hidden"
+   }
+  }
+ ]
+}

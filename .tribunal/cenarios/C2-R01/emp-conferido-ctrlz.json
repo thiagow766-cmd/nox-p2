@@ -1,0 +1,119 @@
+{
+ "nome": "emp-conferido-ctrlz",
+ "objetivo": "Ctrl+Z no Empilhador desfaz o Conferido (um por vez) e o menu, o Painel e a folha acompanham; depois de desfazer, marcar de novo funciona",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.emp==='1120924'"
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.emp==='529433'"
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('nEmp').textContent==='2/13'&&FOLHAS.emp.fazer().blocos.flatMap(b=>b.rows).filter(r=>(r.c||r).some(x=>x==='OK')).length===2&&painel().passos[2].det.indexOf('2 de 13')===0&&(location.hash!=='#empilhador'||[...document.querySelectorAll('#v-empilhador [data-emp]')].filter(c=>c.checked).length===2)"
+   }
+  },
+  {
+   "anotar": "Ctrl+Z com o cursor na caixinha"
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,80)"
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "$('toast').textContent"
+  },
+  {
+   "mostrar": "JSON.stringify({menu:$('nEmp').textContent,tela:($('v-empilhador').innerText.match(/Conferidos[^\\n]*/)||[''])[0],painel:painel().passos[2].det,folha:FOLHAS.emp.fazer().blocos.flatMap(b=>b.rows).filter(r=>(r.c||r).some(x=>x==='OK')).length,caixinhas:[...document.querySelectorAll('#v-empilhador [data-emp]')].filter(c=>c.checked).length})"
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "js": "document.activeElement.blur()",
+   "nome": "tira o cursor da caixinha"
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "$('toast').textContent"
+  },
+  {
+   "mostrar": "JSON.stringify({menu:$('nEmp').textContent,tela:($('v-empilhador').innerText.match(/Conferidos[^\\n]*/)||[''])[0],painel:painel().passos[2].det,folha:FOLHAS.emp.fazer().blocos.flatMap(b=>b.rows).filter(r=>(r.c||r).some(x=>x==='OK')).length,caixinhas:[...document.querySelectorAll('#v-empilhador [data-emp]')].filter(c=>c.checked).length})"
+  },
+  {
+   "conferir": {
+    "js": "$('nEmp').textContent==='1/13'&&FOLHAS.emp.fazer().blocos.flatMap(b=>b.rows).filter(r=>(r.c||r).some(x=>x==='OK')).length===1&&painel().passos[2].det.indexOf('1 de 13')===0&&(location.hash!=='#empilhador'||[...document.querySelectorAll('#v-empilhador [data-emp]')].filter(c=>c.checked).length===1)"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.emp==='529433'"
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('nEmp').textContent==='2/13'&&FOLHAS.emp.fazer().blocos.flatMap(b=>b.rows).filter(r=>(r.c||r).some(x=>x==='OK')).length===2&&painel().passos[2].det.indexOf('2 de 13')===0&&(location.hash!=='#empilhador'||[...document.querySelectorAll('#v-empilhador [data-emp]')].filter(c=>c.checked).length===2)"
+   }
+  }
+ ]
+}

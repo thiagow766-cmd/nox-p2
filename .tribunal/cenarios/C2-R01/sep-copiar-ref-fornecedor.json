@@ -1,0 +1,131 @@
+{
+ "nome": "sep-copiar-ref-fornecedor",
+ "objetivo": "Atacado sem PLU no PDF (só Ref. Fornecedor 55021): \"só código do sistema\" — a referência do fornecedor não pode ir na cópia como se fosse código do produto",
+ "tela": "#painel",
+ "prep": "vazio",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/Importar PDFs/.test(document.activeElement.innerText||document.activeElement.value||'')"
+   },
+   "max": 40
+  },
+  {
+   "arquivos": [
+    "atac-sem-plu.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "mostrar": "$('msg').textContent+' '+JSON.stringify(S.recs.map(r=>[r.dest,r.cod,r.qPed]))"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "atacado"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#atacado'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "foto": "atacado"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.cpcod==='u'"
+   },
+   "max": 30
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 250
+  },
+  {
+   "js": "navigator.clipboard.readText().then(x=>{window._cp=x})",
+   "nome": "lê o que foi copiado"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "mostrar": "JSON.stringify([$('copLoja').value,document.activeElement.innerText,_cp,$('toast').textContent])"
+  },
+  {
+   "conferir": {
+    "js": "_cp.split('\\n').filter(Boolean).length===Number(document.activeElement.innerText.match(/\\((\\d+)\\)/)[1])"
+   }
+  },
+  {
+   "foto": "barra"
+  },
+  {
+   "conferir": {
+    "js": "!/55021/.test(_cp)"
+   }
+  }
+ ]
+}

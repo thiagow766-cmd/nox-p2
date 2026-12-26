@@ -1,0 +1,141 @@
+{
+ "nome": "rend-abrir-pergunta",
+ "objetivo": "Com peso digitado e não salvo, Abrir um cálculo salvo pergunta: Esc fica com o que foi digitado, \"Abrir\" troca; depois de salvar não pergunta (só teclado; preparo: um porco salvo)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "const E=expM();E.equipe=['ANA','BIA'];E.saiu=[];E.meses['2026-12']=mesPadrao('2026-12');mudou();salvarJa();desenhar()",
+   "nome": "equipe fictícia, mês aberto"
+  },
+  {
+   "js": "const R=rendM();const p=rendNovo('porco');p.id=201;rendGuardar(p);R.atual=rendNovo('traseiro');mudou();salvarJa();desenhar()",
+   "nome": "um porco salvo; traseiro novo na tela"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "rendimento"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#rendimento'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=peso]"
+    }
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "241,7"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-rhab]"
+    }
+   },
+   "max": 200
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Abrir outro"
+    }
+   }
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "rendM().atual.tipo+' '+rendM().atual.peso"
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "conferir": {
+    "js": "rendM().atual.peso===241.7"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#rdSalvar"
+    }
+   },
+   "max": 200
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "salvo"
+    }
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-rhab=\"0\"]"
+    }
+   },
+   "max": 200
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "semJanela": true
+   }
+  },
+  {
+   "mostrar": "rendM().atual.tipo+' '+rendM().atual.peso+' salvos='+rendM().hist.map(h=>h.peso)"
+  },
+  {
+   "conferir": {
+    "js": "rendM().atual.tipo==='porco' && rendM().hist.length===2"
+   }
+  }
+ ]
+}

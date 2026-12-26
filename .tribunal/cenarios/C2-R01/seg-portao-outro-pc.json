@@ -1,0 +1,83 @@
+{
+ "nome": "Primeira tela: Trazer de outro PC leva ao nome da nuvem",
+ "objetivo": "Dois Tab e Enter em Trazer de outro PC abre Segurança com o cursor no Nome da nuvem; Enter e o preenchimento do formulário pelo teclado. A nuvem fica bloqueada: só confere o caminho e o aviso de falha.",
+ "portao": true,
+ "prep": "vazio",
+ "focoInicial": "manter",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "vezes": 2
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.pt === 'nuvem'"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "location.hash === '#seguranca' && document.activeElement.id === 'nvNome'",
+    "foco": {
+     "visivel": true
+    }
+   }
+  },
+  {
+   "foto": "nuvem"
+  },
+  {
+   "digitar": "CHEFE"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#nvSenha"
+    }
+   }
+  },
+  {
+   "digitar": "senha-ficticia-1"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "seletor": "#nvCod"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#nvEntrar"
+    }
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "document.activeElement.tagName + '#' + document.activeElement.id + ' ' + document.activeElement.textContent.slice(0,40) + ' | msg: ' + document.getElementById('nvMsg').textContent"
+  },
+  {
+   "conferir": {
+    "js": "document.getElementById('nvMsg').textContent.length > 5 && !document.getElementById('nvEntrar').disabled && SEG.on === false",
+    "semErros": true
+   }
+  },
+  {
+   "foto": "aviso-nuvem"
+  }
+ ]
+}

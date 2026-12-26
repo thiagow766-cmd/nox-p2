@@ -1,0 +1,124 @@
+{
+ "nome": "Ativar o login: senha vazia, curta e diferente são recusadas",
+ "objetivo": "Enter nos campos com senha vazia, curta ou diferente avisa, não ativa e deixa o cursor no campo; depois a senha certa ativa pelo Enter.",
+ "tela": "#seguranca",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#saS"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "seletor": "#saS2"
+    }
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "conferir": {
+    "js": "SEG.on === false && document.activeElement.id === 'saS2' && window.__avisos.some(a => /8 caracteres/.test(a.texto))"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#saS"
+    }
+   }
+  },
+  {
+   "digitar": "curta12"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "curta12"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "conferir": {
+    "js": "SEG.on === false && document.activeElement.id === 'saS2'"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#saS"
+    }
+   }
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "senha-ficticia-1"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "senha-ficticia-2"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "não são iguais"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "SEG.on === false && document.activeElement.id === 'saS2'"
+   }
+  },
+  {
+   "mostrar": "'Repita ficou com: ' + document.getElementById('saS2').value.length + ' letras · aviso: ' + document.getElementById('toast').textContent"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "senha-ficticia-1"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 4000
+  },
+  {
+   "conferir": {
+    "js": "SEG.on === true && S.recs.length === 157",
+    "janela": {
+     "contem": "Código de recuperação"
+    },
+    "semErros": true
+   }
+  }
+ ]
+}

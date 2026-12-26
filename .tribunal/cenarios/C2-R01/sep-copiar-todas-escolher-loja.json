@@ -1,0 +1,133 @@
+{
+ "nome": "sep-copiar-todas-escolher-loja",
+ "objetivo": "Filtro em Todas: escolher a loja na própria barra, trocar com a seta e copiar; depois tirar o fora da pré da loja escolhida",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "atacImportar({pedido:'884512',forn:'FRIMESA',emissao:'26/12/2026',nomes:{},prods:[{prod:'LINGUICA CALABRESA CX 18KG',emb:'18 KG',ref:'55021',plu:'731204',totalPdf:14,pdf:{'30':8,'1':6}},{prod:'SALSICHA HOT DOG CX 15KG',emb:'15 KG',ref:'55044',plu:'801224',totalPdf:5,pdf:{'30':5}}]},'ped884512.pdf'); S.fora=[{id:9001,loja:'41',prod:'BACON EM CUBOS',cod:'660077',gtin:'',uncx:'',cx:4,un:''},{id:9002,loja:'41',prod:'BACON EM CUBOS',cod:'660077',gtin:'',uncx:'',cx:2,un:''},{id:9003,loja:'41',prod:'PALETA SEM CODIGO',cod:'',gtin:'',uncx:'',cx:1,un:''},{id:9004,loja:'42',prod:'SEM CODIGO NENHUM',cod:'',gtin:'',uncx:'',cx:1,un:''}]; mudou(); desenhar();",
+   "nome": "atacado 884512 (lojas 30 e 1) e itens fora da pré nas lojas 41 (código repetido) e 42 (sem código)"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='copLoja'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "ArrowDown",
+   "ate": {
+    "js": "$('copLoja').value==='30'"
+   },
+   "max": 20,
+   "pausa": 200
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "conferir": {
+    "js": "$('sepLoja').value==='*'&&$('copLoja').value==='30'&&document.activeElement.id==='copLoja'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.cpcod==='u'"
+   },
+   "max": 30
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 250
+  },
+  {
+   "js": "navigator.clipboard.readText().then(x=>{window._cp=x})",
+   "nome": "lê o que foi copiado"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "mostrar": "JSON.stringify([$('copLoja').value,document.activeElement.innerText,_cp,$('toast').textContent])"
+  },
+  {
+   "conferir": {
+    "js": "_cp.split('\\n').filter(Boolean).length===Number(document.activeElement.innerText.match(/\\((\\d+)\\)/)[1])"
+   }
+  },
+  {
+   "conferir": {
+    "js": "_cp.split('\\n').sort().join()==='731204,801224'"
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "$('copLoja').value"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.cpcod==='u'"
+   },
+   "max": 30
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 250
+  },
+  {
+   "js": "navigator.clipboard.readText().then(x=>{window._cp=x})",
+   "nome": "lê o que foi copiado"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "mostrar": "JSON.stringify([$('copLoja').value,document.activeElement.innerText,_cp,$('toast').textContent])"
+  },
+  {
+   "conferir": {
+    "js": "_cp.split('\\n').filter(Boolean).length===Number(document.activeElement.innerText.match(/\\((\\d+)\\)/)[1])"
+   }
+  },
+  {
+   "foto": "barra"
+  }
+ ]
+}

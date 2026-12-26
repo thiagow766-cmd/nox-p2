@@ -1,0 +1,146 @@
+{
+ "nome": "atac-adicionar-desmarcada-ficar",
+ "objetivo": "Adicionar loja 7 (desmarcada, com 4 cx) com 3 cx: pergunta; \"Ficar com 3\" deixa 3 cx",
+ "tela": "#painel",
+ "prep": "vazio",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/Importar PDFs/.test(document.activeElement.innerText||document.activeElement.value||'')"
+   },
+   "max": 40
+  },
+  {
+   "arquivos": [
+    "cego/atac.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "atacado"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#atacado'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.af==='sel'&&document.activeElement.dataset.al==='7'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "conferir": {
+    "js": "Object.values(S.atac)[0].itens[0].fora['7']===1"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='nl_'+Object.keys(S.atac)[0]+'_0'"
+   },
+   "max": 120
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "foto": "janela"
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "está desmarcada"
+    }
+   }
+  },
+  {
+   "mostrar": "document.activeElement.innerText"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/Ficar com 3/.test(document.activeElement.innerText)"
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify({cx:Object.values(S.atac)[0].itens[0].cx,fora:Object.values(S.atac)[0].itens[0].fora,recs:S.recs.map(r=>r.dest+'='+r.qPed),tela:($('v-atacado').innerText.match(/Vai separar: [\\d.,]+ cx/)||[''])[0]})"
+  },
+  {
+   "conferir": {
+    "js": "Object.values(S.atac)[0].itens[0].cx['7']===3&&!Object.values(S.atac)[0].itens[0].fora['7']&&S.recs.find(r=>r.dest==='7').qPed===3"
+   }
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "document.activeElement.id+' '+document.activeElement.dataset.af+' '+document.activeElement.dataset.al"
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "nome": "rel-atendimento-conta",
+ "objetivo": "% de atendimento em Relatórios conferido com a conta feita linha a linha do Controle de pedidos: sem o item fora da pré e sem o que foi decidido não separar; peso só do que foi pesado (atalho: foco no Peso bruto)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  },
+  {
+   "js": "S.recs=S.recs.filter(r=>r.cod==='1222732'||r.cod==='640058');_cache=null;const d=dec('1222732');d.tipo='unidade';d.uncx=12;d.lay=10;d.alt=10;const ls=Object.keys(itens(true).find(i=>i.cod==='1222732').todas);d.ns=[ls[0]];S.fora=[{id:1,loja:'6',prod:'ITEM AVULSO',cod:'999',gtin:'',uncx:12,cx:50,un:600}];_cache=null;d.desc=600;mudou();salvarJa();desenhar()",
+   "nome": "1 produto unitário (Un/cx 12), a 1ª loja marcada Não separar, desceram 600 cx, mais um item fora da pré de 600 un, mais o contra filé de peso"
+  }
+ ],
+ "passos": [
+  {
+   "ir": "#peso"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "focar": "#v-peso input[data-pk=\"1335241|640058\"][data-col=\"H\"]"
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "controle"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cpedidos'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#cpEnviar"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "enviado"
+    }
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "JSON.stringify(M.cp.map(r=>[r[4],r[6],r[10],r[11],r[12],r[15]]))"
+  },
+  {
+   "foto": "controle"
+  },
+  {
+   "mostrar": "(()=>{let p=0,e=0,pk=0,ek=0;M.cp.forEach(r=>{if(['Falta pesar','Sem Un/cx','Não separado (decisão)','Fora da pré'].includes(r[15]))return;if(r[10]==='kg'){pk+=+r[11];ek+=+r[12]}else{p+=+r[11];e+=+r[12]}});window._c=[p,e,e/p*100,pk,ek];return 'conta à mão: un pedidas '+p+' enviadas '+e+' = '+(e/p*100).toFixed(2)+'% | kg pedidos '+pk+' enviados '+ek})()"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "relatórios"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#relatorios'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "mostrar": "$('rlTxt').value.split('\\n').filter(l=>/atendido|enviados|Não enviados/.test(l)).join(' // ')"
+  },
+  {
+   "foto": "relatorio"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const c=dadosRel('dia',{id:'2026-12-18',datas:['2026-12-18']}).cp;return Math.abs(c.atendUn-Math.min(100,window._c[2]))<0.01&&Math.abs(c.envKg-window._c[4])<0.01&&Math.abs(c.pedKg-window._c[3])<0.01})()"
+   }
+  }
+ ]
+}

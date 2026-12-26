@@ -1,0 +1,171 @@
+{
+ "nome": "exp-kg-ponto-botoes",
+ "objetivo": "KG 24.925: a pergunta abre; Enter no 1º botão grava 24,925; Tab até o 2º botão grava 24.925; Esc não grava e mantém o que estava; o cursor não se perde depois (atalho: foco no KG da loja 20)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "focar": "#v-expedicao input[data-kg=\"20\"]"
+  },
+  {
+   "digitar": "24.925"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "janela": {
+     "contem": "KG da loja 20"
+    }
+   }
+  },
+  {
+   "mostrar": "$('modal').hidden?'sem janela':$('mbox').textContent"
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "foto": "janela"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "JSON.stringify((M.exp.dias['2026-12-18']||{L:{}}).L['20']||null)"
+  },
+  {
+   "conferir": {
+    "js": "M.exp.dias['2026-12-18'].L['20'].kg===24.925"
+   }
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "tela": "expedicao"
+    }
+   }
+  },
+  {
+   "focar": "#v-expedicao input[data-kg=\"21\"]"
+  },
+  {
+   "digitar": "24.925"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "janela": {
+     "contem": "KG da loja 21"
+    }
+   }
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "JSON.stringify((M.exp.dias['2026-12-18']||{L:{}}).L['21']||null)"
+  },
+  {
+   "conferir": {
+    "js": "M.exp.dias['2026-12-18'].L['21'].kg===24925"
+   }
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "tela": "expedicao"
+    }
+   }
+  },
+  {
+   "focar": "#v-expedicao input[data-kg=\"20\"]"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "30.500"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "janela": {
+     "contem": "KG da loja 20"
+    }
+   }
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "semJanela": true
+   }
+  },
+  {
+   "mostrar": "JSON.stringify((M.exp.dias['2026-12-18']||{L:{}}).L['20']||null)"
+  },
+  {
+   "conferir": {
+    "js": "M.exp.dias['2026-12-18'].L['20'].kg===24.925 && document.querySelector('#v-expedicao input[data-kg=\"20\"]').value==='24,925'"
+   }
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "tela": "expedicao"
+    }
+   }
+  }
+ ]
+}

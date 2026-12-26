@@ -1,0 +1,54 @@
+{
+ "nome": "tri-importar-pela-triagem-foco",
+ "objetivo": "Comparação: a mesma importação pelo botão da Triagem deixa o cursor no próprio botão",
+ "tela": "#painel",
+ "prep": "vazio",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/Importar PDFs/.test(document.activeElement.innerText||document.activeElement.value||'')"
+   },
+   "max": 40
+  },
+  {
+   "arquivos": [
+    "cego/pre1.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "mostrar": "'foco: '+document.activeElement.tagName+'#'+document.activeElement.id+' '+(document.activeElement.innerText||'').slice(0,40)"
+  },
+  {
+   "conferir": {
+    "js": "/Importar PDFs/.test(document.activeElement.innerText)"
+   }
+  }
+ ]
+}
