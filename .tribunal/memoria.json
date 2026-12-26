@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T20:58:44.190Z",
+ "atualizado": "2026-12-26T21:25:20.657Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -23255,11 +23255,11 @@
    "tela": "triagem",
    "titulo": "Data do Turno: se o dia errado já tem o mesmo número no mesmo lugar, o número do turno some ao corrigir a data de novo ou dar Ctrl+Z, sem aviso",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T20:41:24.693Z",
-   "atualizado": "2026-12-26T20:41:24.778Z",
+   "atualizado": "2026-12-26T21:25:20.332Z",
    "historico": [
     {
      "quando": "2026-12-26T20:41:24.693Z",
@@ -23274,6 +23274,14 @@
      "por": "juiz",
      "rodada": null,
      "nota": "reproduzido pelo Juiz duas vezes, só com o teclado na parte testada; o estado de partida foi preparado por código"
+    },
+    {
+     "quando": "2026-12-26T21:25:20.332Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "d06641b: o dia guarda que o turno também tinha o mesmo valor (diaTinha.igual) e o que já saiu dali (diaSobra.foi). Sorteio com modelo de duas camadas: 11.400 sequências sem falha; T-682 e T-683."
     }
    ],
    "ref": [
@@ -23292,11 +23300,11 @@
    "tela": "triagem",
    "titulo": "Data do Turno: a linha do Frigorífico e o caminhão de outro turno vão junto para o dia novo e ficam contados nos dois dias",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T20:41:24.865Z",
-   "atualizado": "2026-12-26T20:41:24.951Z",
+   "atualizado": "2026-12-26T21:25:20.412Z",
    "historico": [
     {
      "quando": "2026-12-26T20:41:24.865Z",
@@ -23311,6 +23319,14 @@
      "por": "juiz",
      "rodada": null,
      "nota": "reproduzido pelo Juiz duas vezes, só com o teclado na parte testada; o estado de partida foi preparado por código"
+    },
+    {
+     "quando": "2026-12-26T21:25:20.412Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "d06641b: caminhões e linhas do Frigorífico comparados um a um; T-684."
     }
    ],
    "ref": [
@@ -23328,11 +23344,11 @@
    "tela": "triagem",
    "titulo": "Data do Turno: o Ctrl+Z não avisa quando um número do turno fica no dia de onde ele saiu",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T20:41:25.038Z",
-   "atualizado": "2026-12-26T20:41:25.124Z",
+   "atualizado": "2026-12-26T21:25:20.492Z",
    "historico": [
     {
      "quando": "2026-12-26T20:41:25.038Z",
@@ -23347,6 +23363,14 @@
      "por": "juiz",
      "rodada": null,
      "nota": "reproduzido pelo Juiz por script, chamando as funções do app; não por teclado"
+    },
+    {
+     "quando": "2026-12-26T21:25:20.492Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "d06641b: o aviso do Ctrl+Z diz quantos lançamentos ficaram e em que dia."
     }
    ],
    "ref": [
@@ -23365,11 +23389,11 @@
    "tela": "triagem",
    "titulo": "Data do Turno: a janela diz que fica o valor do dia de volta, mas entra o do turno",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T20:41:25.218Z",
-   "atualizado": "2026-12-26T20:41:25.307Z",
+   "atualizado": "2026-12-26T21:25:20.576Z",
    "historico": [
     {
      "quando": "2026-12-26T20:41:25.218Z",
@@ -23384,6 +23408,14 @@
      "por": "juiz",
      "rodada": null,
      "nota": "reproduzido pelo Juiz: a janela por script (cima.js), o resultado também por teclado (data-por-cima-volta-digitada)"
+    },
+    {
+     "quando": "2026-12-26T21:25:20.576Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "d06641b: a pergunta diz, só quando acontece, que vale o número deste turno."
     }
    ],
    "ref": [
@@ -23401,11 +23433,11 @@
    "tela": "geral",
    "titulo": "Sorteio do Tribunal: regras frouxas que deixam passar defeito plantado",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T20:41:25.397Z",
-   "atualizado": "2026-12-26T20:41:25.484Z",
+   "atualizado": "2026-12-26T21:25:20.657Z",
    "historico": [
     {
      "quando": "2026-12-26T20:41:25.397Z",
@@ -23420,6 +23452,14 @@
      "por": "juiz",
      "rodada": null,
      "nota": "provado pelo Juiz com cópias do app estragadas de propósito, fora do repositório"
+    },
+    {
+     "quando": "2026-12-26T21:25:20.657Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "d06641b: regras apertadas; 10 cópias estragadas (as do Juiz e duas novas) derrubam o sorteio e o app certo passa."
     }
    ],
    "ref": [
