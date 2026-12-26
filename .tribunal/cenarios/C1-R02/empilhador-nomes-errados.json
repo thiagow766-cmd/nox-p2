@@ -39,7 +39,7 @@
    "anotar": "Linha 1 (IOG POLPA): WASHINGTON digitado com um L só — erro de digitação comum"
   },
   {
-   "digitar": "welington"
+   "digitar": "washigton"
   },
   {
    "tecla": "Enter",
@@ -50,10 +50,10 @@
     },
     "js": "S.desceu['1222732'] === 'WASHINGTON' && document.querySelector('#v-empilhador input[data-desc=\"1222732\"]').value === 'WASHINGTON'"
    },
-   "fotoDepois": "welington"
+   "fotoDepois": "washigton"
   },
   {
-   "anotar": "Esperado: o app avisa que WELINGTON não está na equipe (a Expedição faz isso com 'FORA DA EQUIPE'); sem aviso, os 2 pallets do IOG POLPA não contam ponto para ninguém e ninguém percebe no turno"
+   "anotar": "Esperado: o app avisa que WASHIGTON não está na equipe (a Expedição faz isso com 'FORA DA EQUIPE'); sem aviso, os 2 pallets do IOG POLPA não contam ponto para ninguém e ninguém percebe no turno"
   },
   {
    "conferir": {
@@ -64,7 +64,7 @@
    "anotar": "Linha 2 (SOBREMESA): dois nomes separados por espaço em vez de vírgula"
   },
   {
-   "digitar": "wel cle"
+   "digitar": "was cri"
   },
   {
    "tecla": "Enter",
@@ -106,7 +106,7 @@
    "anotar": "Linha 4 (PAO DE ALHO): o mesmo nome duas vezes e Enter duas vezes (a linha 5 não pode receber nada)"
   },
   {
-   "digitar": "cle, cle"
+   "digitar": "cri, cri"
   },
   {
    "tecla": "Enter",
@@ -164,7 +164,7 @@
    "anotar": "Linha 8 (MANTEIGA): duas vírgulas seguidas"
   },
   {
-   "digitar": "adr,, wel"
+   "digitar": "ans,, was"
   },
   {
    "tecla": "Enter",
@@ -180,7 +180,7 @@
    "anotar": "Linha 9 (HAMB BOVINO): ponto e vírgula no lugar da vírgula"
   },
   {
-   "digitar": "wel; cle"
+   "digitar": "was; cri"
   },
   {
    "tecla": "Enter",
@@ -243,7 +243,7 @@
   },
   {
    "conferir": {
-    "js": "(() => { const p = expDia(S.turno).pts.pux; return !('WELINGTON' in p) && !('WEL CLE' in p) && p.JOAO === 22.6; })()"
+    "js": "(() => { const p = expDia(S.turno).pts.pux; return !('WASHIGTON' in p) && !('WAS CRI' in p) && p.JOAO === 22.6; })()"
    }
   },
   {
@@ -275,7 +275,7 @@
      "seletor": "#ptPerd",
      "contem": "JOAO não está na lista da equipe"
     },
-    "js": "!/WELINGTON não está|WEL CLE não está/.test(document.getElementById('ptPerd').textContent)",
+    "js": "!/WASHIGTON não está|WAS CRI não está/.test(document.getElementById('ptPerd').textContent)",
     "semErros": true
    },
    "foto": "pallets-que-nao-contaram"

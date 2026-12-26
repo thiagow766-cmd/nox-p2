@@ -287,7 +287,10 @@ const escCampo = t => t && t.matches && t.matches('input') && !['checkbox', 'rad
 document.addEventListener('focusin', e => { if (escCampo(e.target)) escAntes.set(e.target, e.target.value); });
 window.addEventListener('keydown', e => {
   const t = e.target; if (e.key !== 'Escape' || e.defaultPrevented || !escCampo(t) || !$('modal').hidden || !escAntes.has(t) || t.value === escAntes.get(t)) return;
+  const k = chaveFoco(t);
   e.preventDefault(); t.value = escAntes.get(t); t.dispatchEvent(new Event('input', { bubbles: true })); if (t.isConnected) t.dispatchEvent(new Event('change', { bubbles: true }));
+  // F-434: a tabela que se refaz sozinha (KG da Expedição) perdia o cursor: volta para o mesmo campo
+  if (k) setTimeout(() => { const n = document.activeElement === document.body && document.querySelector(k); if (n) { n.focus({ preventScroll: true }); try { n.select(); } catch (er) {} } });
 });
 
 /* ---------- Copiar códigos (pedido 14/12) ----------
