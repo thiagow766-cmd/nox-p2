@@ -277,13 +277,16 @@ function editarFora(id) {
       if (!achado && !/[A-ZÀ-Ú]{3}/i.test(prod)) { aviso('"' + prod + '" não é um nome de produto. Escreva o nome ou escolha da lista.', 'bad'); return false; }
       if ((un > 0 && !Number.isInteger(un)) || (cx > 0 && !Number.isInteger(cx))) { aviso('Caixas e unidades: só número inteiro.', 'bad'); return false; }
       if (!(cx > 0) && !(un > 0)) { aviso('Informe as caixas ou as unidades.', 'bad'); return false; }
-      const o = { id: a0 ? a0.id : Date.now(), loja, prod, cod: v('fCd') || (achado ? achado.cod : ''), gtin: achado ? achado.gtin : '', uncx: uc > 0 ? uc : '', cx: cx > 0 ? cx : (un > 0 && uc > 0 && Number.isInteger(un / uc) ? un / uc : ''), un: un > 0 ? un : (cx > 0 && uc > 0 ? cx * uc : ''), por: quemAgora(), em: new Date().toISOString() };
+      const o = { id: a0 ? a0.id : Date.now(), loja, prod, cod: v('fCd') || (achado ? achado.cod : ''), gtin: achado ? achado.gtin : '', uncx: uc > 0 ? uc : '', cx: cx > 0 ? cx : (un > 0 && uc > 0 ? Math.ceil(un / uc) : ''), un: un > 0 ? un : (cx > 0 && uc > 0 ? cx * uc : ''), por: quemAgora(), em: new Date().toISOString() };
       S.fora = (S.fora || []).filter(x => x !== a0).concat(o); sepLoja = loja; mudou(); desenhar(); aviso(prod + ' entrou na loja ' + loja + ' como item fora da pré.'); }], ['Cancelar', '', null]]);   // a tela vai para a loja do item, como no item de peso (F-076, 19/12)
   const prenche = () => { const p = acharProduto($('fPr').value); $('fMsg').textContent = p ? 'Produto conhecido: ' + p.prod + (p.cod ? ' · cód. ' + p.cod : '') + (p.uncx ? ' · ' + p.uncx + ' un/cx' : '') : ($('fPr').value.trim() ? 'Produto novo (não está no cadastro): entra com o nome digitado.' : 'Basta saber as caixas ou as unidades; com as unidades por caixa o app calcula a outra.');
     if (p) { if (!$('fCd').value) $('fCd').value = p.cod; if (!$('fUc').value && p.uncx) $('fUc').value = p.uncx; } };
-  const conta = de => { const uc = numV($('fUc').value), cx = numQ($('fCx').value), un = numQ($('fUn').value); if (!(uc > 0)) return; if (de === 'cx' && cx > 0) $('fUn').value = cx * uc; if (de === 'un' && un > 0 && Number.isInteger(un / uc)) $('fCx').value = un / uc; };
+  let dono = a.cx !== '' ? 'cx' : 'un';   // o que a pessoa digitou por último; o outro campo é calculado
+  const conta = de => { const uc = numV($('fUc').value), cx = numQ($('fCx').value), un = numQ($('fUn').value);
+    if (de === 'un') { $('fCx').value = uc > 0 && un > 0 ? Math.ceil(un / uc) : ''; if (uc > 0 && un > 0 && !Number.isInteger(un / uc)) $('fMsg').textContent = un + ' unidades dão ' + nf(un / uc, 2) + ' caixas: ficam ' + Math.ceil(un / uc) + ' caixas.'; return; }
+    if (uc > 0 && cx > 0) $('fUn').value = cx * uc; };
   $('fPr').addEventListener('change', prenche); $('fPr').addEventListener('input', () => { if (acharProduto($('fPr').value)) prenche(); });
-  $('fCx').addEventListener('input', () => conta('cx')); $('fUn').addEventListener('input', () => conta('un')); $('fUc').addEventListener('input', () => conta($('fCx').value ? 'cx' : 'un'));
+  $('fCx').addEventListener('input', () => { dono = 'cx'; conta('cx'); }); $('fUn').addEventListener('input', () => { dono = 'un'; conta('un'); }); $('fUc').addEventListener('input', () => conta(dono));
   enterGrava();
   setTimeout(() => (a.loja ? $('fPr') : $('fLj')).focus(), 30);
 }

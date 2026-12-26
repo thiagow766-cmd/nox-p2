@@ -109,7 +109,8 @@ function semanaDe(iso) { const d = new Date(iso + 'T12:00:00'), seg = new Date(d
 /** KG e lotes de cada loja a partir da Memória de cálculo do app; separadores da tela Separação. */
 function expDoApp() {
   const D = pesoPreenchido(), out = {};
-  D.lojas.forEach(g => { out[g.loja] = { kg: g.itens.reduce((a, i) => a + calcVals(i).liq, 0), lotes: g.itens.length, arq: 'Memória do app ' + turnoBR(), linhas: g.itens.map((i, k) => 'Lote ' + (k + 1) + ': ' + i.prod + ' — ' + f3(calcVals(i).liq) + ' kg') }; });
+  D.lojas.forEach(g => { const L = g.itens.filter(i => calcVals(i).liq > 0);   // líquido negativo é erro de digitação: não soma na Expedição
+    out[g.loja] = { kg: L.reduce((a, i) => a + calcVals(i).liq, 0), lotes: L.length, arq: 'Memória do app ' + turnoBR(), linhas: g.itens.map((i, k) => 'Lote ' + (k + 1) + ': ' + i.prod + ' — ' + f3(calcVals(i).liq) + ' kg' + (calcVals(i).liq > 0 ? '' : ' (NEGATIVO, não somado)')) }; });
   let sepD = []; try { sepD = dadosSeparacao(); } catch (e) { sepD = []; }
   sepD.forEach(g => { if (g.extra) return; const o = out[g.loja] = out[g.loja] || {}; o.nU = g.U.length + (g.F || []).length; o.nA = g.A.length; o.nP = g.nP; o.colab = g.colab;
     // textos das células, pela regra da planilha (vírgula = juntos; + = grupos diferentes)
@@ -148,6 +149,16 @@ function syncExpTurno() {
   const rt = resumoTaraTurno();
   if (!(fech && dia.tara)) if (Object.keys(rt).length) { if (JSON.stringify(dia.tara || {}) !== JSON.stringify(rt)) { dia.tara = rt; n++; } } else if (dia.tara) { delete dia.tara; n++; }
   return n;
+}
+/** A data do turno foi corrigida: tira do dia antigo tudo o que o app preencheu sozinho (o digitado à mão fica). */
+function limparAutoDia(d) {
+  if (!S.recs.length && !(S.fora || []).length) return;
+  const dia = expDia(d); if (M.memHist) delete M.memHist[d]; if (!dia) return;
+  Object.keys(dia.auto || {}).forEach(l => { const a = dia.auto[l], r = dia.L[l]; if (!r) return;
+    ['sep', 'atac', 'pesos', 'cUni', 'cTot'].forEach(k => { if (r[k] && normE(r[k]) === normE(a[k] || '')) delete r[k]; });
+    if (!vaz(r.kg) && r.kg === a.kg) { delete r.kg; delete r.lotes; delete r.arqs; delete r.nota; }
+    syncConfPeso(r); if (!Object.keys(r).length) delete dia.L[l]; });
+  ['auto', 'pts', 'lojasPed', 'naoSep', 'tara'].forEach(k => { delete dia[k]; });
 }
 /** Junta os pontos sem trocar nem apagar o que o dia fechado já tinha (loja ou pessoa que já existe fica como está). */
 function somarSemTrocar(antigo, novo) {
@@ -323,9 +334,11 @@ function importarDocxExp(fs) {
         por[k] = { loja: l, kg: lt.reduce((s, x) => s + x.peso, 0), lotes: lt.length, arq: a.nome, linhas: lt.map(x => 'Lote ' + x.lote + ': ' + (x.produto || 'produto') + ' — ' + f3(x.peso) + ' kg') }; }); });
       const ks = Object.keys(por); if (!ks.length) { aviso('Não achei lojas com PESO LÍQUIDO nesses arquivos.', 'bad'); return; }
       escolherModo('Importar memória de cálculo', ks.length + ' loja(s) em ' + lst.length + ' arquivo(s) para ' + esc(dataLonga(expData)) + '.' + (datas.length ? '<br><span class="hint">Data nos arquivos: ' + esc(datas.join(' · ')) + '</span>' : ''), modo => {
-        const res = { ok: [], pul: [], rep: [] };
-        lst.forEach(a => { const sub = {}; ks.filter(k => por[k].arq === a.nome).forEach(k => { sub[por[k].loja] = por[k]; }); const r = lancarKg(expData, sub, modo); ['ok', 'pul', 'rep'].forEach(x => res[x].push(...r[x])); });
-        desenhar(); aviso(resumoLanc(res)); }, [...new Set(ks.map(k => por[k].loja))]); })
+        const res = { ok: [], pul: [], rep: [] }, feitas = new Set(), puladas = new Set();
+        lst.forEach(a => { ks.filter(k => por[k].arq === a.nome).forEach(k => { const l = por[k].loja; if (puladas.has(l)) return;
+          const r = lancarKg(expData, { [l]: por[k] }, feitas.has(l) ? 'somar' : modo); if (r.pul.length) puladas.add(l); else feitas.add(l);   // o 2º arquivo da mesma loja soma ao 1º
+          ['ok', 'pul', 'rep'].forEach(x => res[x].push(...r[x])); }); });
+        desenhar(); aviso(feitas.size + ' loja(s) lançada(s)' + resumoLanc(res).replace(/^\d+ loja\(s\) lançada\(s\)/, '')); }, [...new Set(ks.map(k => por[k].loja))]); })
     .catch(er => aviso('Não consegui ler: ' + er.message, 'bad'));
 }
 
@@ -594,6 +607,9 @@ $('v-expedicao').addEventListener('change', e => {
   if (t.dataset.kg !== undefined) { const dia = expDia(expData, true), l = t.dataset.kg, r = dia.L[l] = dia.L[l] || {}, raw = t.value.trim(), conta = /[-+*/xX×()]/.test(raw.replace(/^[-=]/, ''));
     if (conta && contaV(raw) === '') { aviso('Conta inválida no KG: use números com + − * / (ex.: 24,9+101,1).', 'bad'); atualizarDia(); return; }
     const v = conta ? n_(contaV(raw)) : n_(raw.replace(/\.(?=\d{3}(\D|$))/g, ''));
+    if (!conta && MILHAR.test(raw) && v >= 10000) { atualizarDia();   // "24.925" numa loja: quase sempre é vírgula digitada como ponto
+      const poe = n => { r.kg = n; dia.L[l] = r; salvar(); atualizarDia(); };
+      janela('KG da loja ' + esc(l), '<p>Você digitou <b>' + esc(raw) + '</b>. Qual é o certo?</p>', [[raw.replace('.', ',') + ' kg', 'pri', () => poe(Number(raw))], [nf(v, 0) + ' kg', '', () => poe(v)], ['Cancelar', '', null]]); return; }
     if (v > 50000) aviso('KG muito alto para uma loja: ' + nf(v, 0) + ' kg. Confira.', 'bad');   // F-165
     if (v > 0) r.kg = Math.round(v * 1000) / 1000; else { delete r.kg; delete r.lotes; delete r.arqs; delete r.nota; } if (!Object.keys(r).length) delete dia.L[l]; salvar(); atualizarDia(); return; }
   if (t.id === 'expDs') { expData = t.value; expSel = null; desenhar(); return; }

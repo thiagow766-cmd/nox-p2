@@ -27,6 +27,7 @@ function dadosRel(k, per) {
     if (st === 'FALTA PESAR' || st === 'SEM UN/CX') { cp.semSaber++; if (s_(r[16]).trim()) cp.fora++; return; }
     if (/PARCIAL/.test(st)) cp.parciais++; else if (/NAO ENVIADO/.test(st)) cp.naoEnv++; else if (st && !/NAO SEPARADO/.test(st)) cp.completos++;
     if (s_(r[16]).trim()) cp.fora++;
+    if (!(ped > 0) || /NAO SEPARADO/.test(st)) return;   // como no Controle de pedidos: fora da pré e "não separar" não entram no %
     if (un === 'KG') { cp.pedKg += ped; cp.envKg += env; } else { cp.pedUn += ped; cp.envUn += env; } });
   // faltas por loja: linhas parciais ou não enviadas e os produtos que mais faltaram
   const fl = {}; CP.forEach(r => { const st = normE(r[15]); if (!/PARCIAL|NAO ENVIADO/.test(st)) return; const l = s_(r[4]).trim(), p = s_(r[7]).trim(); const o = fl[l] = fl[l] || { loja: l, parc: 0, nao: 0, prods: {} }; if (/PARCIAL/.test(st)) o.parc++; else o.nao++; o.prods[p] = (o.prods[p] || 0) + 1; });

@@ -1,5 +1,7 @@
 /* NOX P2 — Memória de cálculo (por loja) e Resumo para nota, na tela, em PDF e em Word. */
 'use strict';
+// peso da embalagem com 4 casas (0,0125) sai inteiro, para a conta impressa fechar à mão
+const fEmb = x => Math.abs(x * 1000 - Math.round(x * 1000)) < 1e-6 ? f3(x) : String(Math.round(x * 1e5) / 1e5).replace('.', ',');
 const ROTULOS = ['Peso Bruto', 'Qtd. de Caixas', 'Peso da Caixa', 'Tara das Caixas', 'Qtd. de Peças na Caixa', 'Peso da Embalagem', 'Tara das Embalagens', 'Tara do Palete', 'TARA TOTAL', 'PESO LÍQUIDO'];
 /** Fornecedor(es) do lote: com caixas de outro fornecedor junto (14/12), mostra os dois — na mesma ordem das contas ("6 + 4"). */
 function mcForn(i) { const X = (i.ext || []).filter(e => e.cx > 0); return X.length ? [i.forn || '—'].concat(X.map(e => e.forn || 'outro fornecedor')).join(' + ') : (i.forn || '—'); }
@@ -11,7 +13,7 @@ function linhasCalculo(fat, fi) {
   fat.forEach((i, k) => { const v = calcVals(i), sem = v.sem;
     const X = i.ext || [], j = (a, f) => [a].concat(X.map(e => f(e))).join(' + ');   // outro fornecedor no mesmo lote: "15 + 8"
     lin[0].push('Lote ' + (fi * MAXCOL + k + 1)); lin[1].push(f3(i.bruto)); lin[2].push(sem ? '—' : j(String(i.cx), e => String(e.cx))); lin[3].push(sem ? '—' : j(f3(i.pcx), e => f3(e.pcx))); lin[4].push(f3(v.tc));
-    lin[5].push(sem ? '—' : j(String(i.pcs), e => String(e.pcs))); lin[6].push(sem ? '—' : j(f3(i.emb), e => f3(e.emb))); lin[7].push(f3(v.te)); lin[8].push(f3(v.pal)); lin[9].push(f3(v.tt)); lin[10].push(f3(v.liq)); });
+    lin[5].push(sem ? '—' : j(String(i.pcs), e => String(e.pcs))); lin[6].push(sem ? '—' : j(fEmb(i.emb), e => fEmb(e.emb))); lin[7].push(f3(v.te)); lin[8].push(f3(v.pal)); lin[9].push(f3(v.tt)); lin[10].push(f3(v.liq)); });
   return lin;
 }
 /** F-096/F-097 (25/12): lotes que não podem ir para a nota sem alguém olhar. */

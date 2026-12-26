@@ -394,7 +394,7 @@ function alocar(o) {
   return { sobraFix, cx, desejo: des, precisa: ok ? precisa : null, dif: ok ? C - precisa : null, difKg: ok && k ? (C - precisa) * k : null, modo: 'tudo' };
 }
 function caixasUnit(i, l) { if (i._descPor && i._descPor[l] !== undefined) return i._descPor[l]; return caixasUnitBase(i, l); }
-function caixasUnitBase(i, l) { const u = Number(i.uncx); if (!(u > 0)) return null; const a = (i.aj && i.aj[l]) || {}; return Math.max(0, Math.ceil((Number(i.lojas[l]) || 0) / u) + Math.round(Number(a.c) || 0)); }
+function caixasUnitBase(i, l) { const u = Number(i.uncx); if (!(u > 0)) return null; const a = (i.aj && i.aj[l]) || {}; const q = (Number(i.lojas[l]) || 0) / u; return Math.max(0, (i.d && i.d.atac ? Math.round(q * 100) / 100 : Math.ceil(q)) + Math.round(Number(a.c) || 0)); }   // no atacado meia caixa vale
 /* Alteração de quantidade (pedido do dono, 25/12): loja em que o que vai (caixas × un/cx) é diferente do que o sistema pediu.
    Na Triagem dá para aceitar (fica como está) ou recusar (volta para as caixas que não passam do pedido; no mínimo 1). */
 function alteracoes(i) {
