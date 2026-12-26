@@ -127,9 +127,9 @@
   {
    "recarregar": true,
    "conferir": {
-    "js": "location.hash === '#peso' && !Object.values(S.peso).some(x => x.H === 305)"
+    "js": "location.hash === '#peso' && Object.values(S.peso).some(x => x.H === 305)"
    },
-   "nome": "D-007: ainda no campo, não grava"
+   "nome": "ainda no campo: a tecla F5 grava antes de recarregar"
   },
   {
    "mostrar": "'pesos gravados: ' + JSON.stringify(Object.values(S.peso).filter(x => x.H !== undefined && x.H !== '').map(x => x.H))"

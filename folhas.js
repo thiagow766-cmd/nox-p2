@@ -136,6 +136,8 @@ function folhaMemorias(lojas) {
   });
   return { titulo: 'Memória de cálculo', blocos: bl, semMarca: true, umaPagina: true };
 }
+/** Há lote com peso líquido zero ou negativo? O Resumo para nota só pergunta antes de gerar nesse caso (F-418). */
+const temNegativo = () => pesoPreenchido().lojas.some(l => l.itens.some(i => !(calcVals(i).liq > 0)));
 function folhaResumoNota(lojas) {
   return { titulo: 'Resumo para emissão de nota — peso líquido', blocos: lojas.map(l => { const t = l.itens.reduce((a, i) => a + Math.max(0, calcVals(i).liq), 0);   // lote com líquido negativo é erro: aparece marcado e não desconta (F-418)
     return { lojaCab: l.loja, titulo: 'Loja destino ' + l.loja, cols: ['Nº pré-transf.', 'Produto', 'Peso líquido (kg)'], w: [110, 0, 120], num: [2], fonte: 11, alto: 22, rows: l.itens.map(i => R([i.pre, i.prod, (calcVals(i).liq > 0 ? '' : 'CONFERIR ') + f3(calcVals(i).liq)])).concat([R(['TOTAL DA LOJA ' + l.loja, '', f3(t)], 'tot')]) }; }) };
@@ -318,7 +320,7 @@ function imprimirFolha() {
     const st = document.createElement('style'); st.textContent = '@page{size:A4 ' + (deitada ? 'landscape' : 'portrait') + ';margin:0}'; box.appendChild(st); document.body.appendChild(box);
     window.addEventListener('afterprint', () => box.remove(), { once: true }); window.print();
   } catch (e) { console.error(e); aviso('Não consegui abrir a impressão: use Baixar PDF.', 'bad'); } };
-  if (k === 'mc' || k === 'rn') mcConferir(pesoPreenchido(), ir); else ir();
+  if (k === 'mc' || (k === 'rn' && temNegativo())) mcConferir(pesoPreenchido(), ir); else ir();
 }
 window.addEventListener('keydown', e => { if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || (e.key || '').toLowerCase() !== 'p' || telaAtual !== 'folhas' || !$('modal').hidden || !window.jspdf) return; e.preventDefault(); imprimirFolha(); }, true);
 function nomeArq(base) { return base + '_' + stamp() + '.pdf'; }
@@ -329,7 +331,7 @@ $('baixar').addEventListener('click', async () => {
   const doc = gerarPdf([F], $('fOri').value); if (!doc) return;
   const nomes = { nf: 'FOLHA_SEPARACAO_COM_NF', id: 'IDENTIFICACAO_TURNO_' + (S.turno || '').split('-').reverse().join('-'), sep: 'FOLHA_DE_SEPARACAO', bal: 'FOLHA_DA_BALANCA', tara: 'FOLHA_DE_TARA', emp: 'EMPILHADOR', ep: 'EMPILHADOR_PALLETS', res: 'RESUMO_DO_DIA', peso: 'PESAGEM', nao: 'NAO_SEPARAR', mc: 'MEMORIA_CALCULO', rn: 'RESUMO_PARA_NOTA' };
   const baixar = async () => { if (await baixarArquivo(nomeArq((nomes[k] || FOLHAS[k].nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\W+/g, '_').replace(/_+$/, '').toUpperCase()) + (lj !== '*' ? '_LOJA_' + lj : '') + ($('fOri').value === 'l' && FOLHAS[k].ori !== 'l' ? '_paisagem' : $('fOri').value === 'p' && FOLHAS[k].ori !== 'p' ? '_retrato' : '')), doc.output('arraybuffer')) && k === 'mc' && lj === '*') { marcarMemoria(); } };
-  if (k === 'mc' || k === 'rn') mcConferir(pesoPreenchido(), baixar); else await baixar();
+  if (k === 'mc' || (k === 'rn' && temNegativo())) mcConferir(pesoPreenchido(), baixar); else await baixar();
 });
 $('baixarId').addEventListener('click', async () => { const doc = gerarPdf([FOLHAS.id.fazer()], oriFolha('id')); if (doc) await baixarArquivo(nomeArq('IDENTIFICACAO_TURNO_' + (S.turno || '').split('-').reverse().join('-')), doc.output('arraybuffer')); });
 $('baixarDia').addEventListener('click', async () => {

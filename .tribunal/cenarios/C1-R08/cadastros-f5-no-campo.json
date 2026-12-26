@@ -39,9 +39,9 @@
   },
   {
    "conferir": {
-    "js": "M.banco['107'][0].kgcx!==24.5"
+    "js": "M.banco['107'][0].kgcx===24.5"
    },
-   "nome": "D-007: ainda no campo no F5, não grava"
+   "nome": "ainda no campo: a tecla F5 grava antes de recarregar"
   }
  ]
 }
