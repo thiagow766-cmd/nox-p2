@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T22:06:52.984Z",
+ "atualizado": "2026-12-26T22:10:08.263Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -23255,11 +23255,11 @@
    "tela": "triagem",
    "titulo": "Data do Turno: se o dia errado já tem o mesmo número no mesmo lugar, o número do turno some ao corrigir a data de novo ou dar Ctrl+Z, sem aviso",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T20:41:24.693Z",
-   "atualizado": "2026-12-26T21:25:20.332Z",
+   "atualizado": "2026-12-26T22:10:07.003Z",
    "historico": [
     {
      "quando": "2026-12-26T20:41:24.693Z",
@@ -23282,6 +23282,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "d06641b: o dia guarda que o turno também tinha o mesmo valor (diaTinha.igual) e o que já saiu dali (diaSobra.foi). Sorteio com modelo de duas camadas: 11.400 sequências sem falha; T-682 e T-683."
+    },
+    {
+     "quando": "2026-12-26T22:10:07.003Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "d06641b: T-682 e T-683 passam e falham na d467025; casos A, A2, A3 e B do cima.js certos; três dias iguais com F5 a cada passo certos. Restos viraram achados novos: linhas do Frigorífico, número corrigido para o mesmo do outro e Conferido por."
     }
    ],
    "ref": [
@@ -23300,11 +23308,11 @@
    "tela": "triagem",
    "titulo": "Data do Turno: a linha do Frigorífico e o caminhão de outro turno vão junto para o dia novo e ficam contados nos dois dias",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T20:41:24.865Z",
-   "atualizado": "2026-12-26T21:25:20.412Z",
+   "atualizado": "2026-12-26T22:10:07.090Z",
    "historico": [
     {
      "quando": "2026-12-26T20:41:24.865Z",
@@ -23327,6 +23335,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "d06641b: caminhões e linhas do Frigorífico comparados um a um; T-684."
+    },
+    {
+     "quando": "2026-12-26T22:10:07.090Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "d06641b: T-684 passa e falha na d467025; caminhão e linha comparados um a um. Sorteio do Frigorífico com linhas todas diferentes, outro turno mexendo e dia fechado: 3.000 sequências sem falha. Com linhas iguais ou ✕ ainda erra: achado novo."
     }
    ],
    "ref": [
@@ -23344,11 +23360,11 @@
    "tela": "triagem",
    "titulo": "Data do Turno: o Ctrl+Z não avisa quando um número do turno fica no dia de onde ele saiu",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T20:41:25.038Z",
-   "atualizado": "2026-12-26T21:25:20.492Z",
+   "atualizado": "2026-12-26T22:10:07.181Z",
    "historico": [
     {
      "quando": "2026-12-26T20:41:25.038Z",
@@ -23371,6 +23387,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "d06641b: o aviso do Ctrl+Z diz quantos lançamentos ficaram e em que dia."
+    },
+    {
+     "quando": "2026-12-26T22:10:07.181Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "d06641b: caso C do cima.js, por script: o aviso do Ctrl+Z diz que 1 lançamento continua em 20/12. No Ctrl+Z comum a frase não aparece."
     }
    ],
    "ref": [
@@ -23389,11 +23413,11 @@
    "tela": "triagem",
    "titulo": "Data do Turno: a janela diz que fica o valor do dia de volta, mas entra o do turno",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T20:41:25.218Z",
-   "atualizado": "2026-12-26T21:25:20.576Z",
+   "atualizado": "2026-12-26T22:10:07.292Z",
    "historico": [
     {
      "quando": "2026-12-26T20:41:25.218Z",
@@ -23416,6 +23440,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "d06641b: a pergunta diz, só quando acontece, que vale o número deste turno."
+    },
+    {
+     "quando": "2026-12-26T22:10:07.292Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "d06641b, por script: a frase nova apareceu se, e só se, um valor do outro turno ia dar lugar ao do turno (5.000 sequências, 11.193 janelas, 46 com a frase)."
     }
    ],
    "ref": [
@@ -23433,11 +23465,11 @@
    "tela": "geral",
    "titulo": "Sorteio do Tribunal: regras frouxas que deixam passar defeito plantado",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T20:41:25.397Z",
-   "atualizado": "2026-12-26T21:25:20.657Z",
+   "atualizado": "2026-12-26T22:10:07.390Z",
    "historico": [
     {
      "quando": "2026-12-26T20:41:25.397Z",
@@ -23460,6 +23492,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "d06641b: regras apertadas; 10 cópias estragadas (as do Juiz e duas novas) derrubam o sorteio e o app certo passa."
+    },
+    {
+     "quando": "2026-12-26T22:10:07.390Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Refiz as cópias estragadas sobre a d06641b: todas as do achado derrubam o sorteio com a semente 31, menos a seta que não anda na Contagem, pega com 31 e 7 em 16 sequências e não com 58. O app certo passou em datas, peso, separacao e contagem. As lacunas novas do modelo estão em outro achado."
     }
    ],
    "ref": [
@@ -23522,6 +23562,187 @@
     "simulação local, sem rede (nuvem trocada por funções falsas): v0.29.44 e v0.29.45, dados da nuvem ficaram em 0 de 3 com o cursor no campo e 3 de 3 com o cursor fora"
    ],
    "sugestao": "Trava enquanto os dados do PC são trocados: nada da memória vai para o banco."
+  },
+  {
+   "id": "F-461",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Data do Turno: com linhas iguais no Frigorífico, ou depois do ✕, a linha de outro turno vai embora ou a do turno some, sem aviso",
+   "severidade": "critica",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T22:10:07.483Z",
+   "atualizado": "2026-12-26T22:10:07.568Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T22:10:07.483Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T22:10:07.568Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "reproduzido pelo Juiz duas vezes, só com o teclado na parte testada; o estado de partida foi preparado por código"
+    }
+   ],
+   "ref": [
+    "F-455",
+    "F-454"
+   ],
+   "detalhe": "Três sequências por teclado. (a) 17/12 tem ANA 4; 18/12, de outro turno, tem ANA 4 e BIA 3. Data para 18/12 (Levar), ✕ na 1ª linha, data para 19/12: BIA 3, do outro turno, sai de 18/12 e vai para 19/12. (b) 17/12 tem CARLA 1 e ANA 2; 18/12 tem BIA 4 e ANA 2. Levar, ✕ na 1ª linha, data para 19/12: a ANA 2 do turno não vai para 19/12 nem está em 17/12. (c) Sem ✕: 17/12 tem CARLA 5 e ANA 1; 18/12 tem ANA 1. Levar, trocar a 1ª linha para ANA 2, data para 19/12: a ANA 1 do turno não vai; 18/12 fica com uma só. É raro: precisa de nome e número iguais nos dois turnos. Piora deste commit: na d467025, em (a) BIA 3 ficava nos dois dias, em (b) a linha ia e em (c) ficava em 17/12; na v0.29.44 publicada nada saía do dia. No conjunto o commit melhorou muito: no sorteio com linhas iguais, 14 falhas em 1.500, contra 388 em 800 na d467025. Causa: fechEra reconhece a linha antiga pela posição e pelo que está escrito, e diaTinha.igual guarda a posição; ✕ e linhas iguais trocam uma pela outra.",
+   "esperado": "A linha do outro turno fica no dia dele e a do turno segue com o turno.",
+   "obtido": "A linha do outro turno muda de dia, ou a do turno some; o aviso não diz.",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/d06641b/rastro-w-frig-x-linha-igual-v45g.md; .tribunal/evidencias/C2-R01-juiz/d06641b/rastro-w-frig-x-linha-de-cima-v45g.md; .tribunal/evidencias/C2-R01-juiz/d06641b/rastro-w-frig-igual-em-outra-linha-v45g.md; .tribunal/evidencias/C2-R01-juiz/d06641b/frig.js",
+   "sugestao": "Dar a cada linha uma marca própria que ande com ela (quem pôs), em vez de decidir por posição e conteúdo; ou ajustar diaTinha.fech e diaTinha.igual no próprio ✕ e na edição."
+  },
+  {
+   "id": "F-462",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Data do Turno: o Conferido por do turno some quando o outro dia já tem outro nome, e o Ctrl+Z não devolve",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T22:10:07.655Z",
+   "atualizado": "2026-12-26T22:10:07.740Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T22:10:07.655Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T22:10:07.740Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "reproduzido pelo Juiz duas vezes, só com o teclado na parte testada; o estado de partida foi preparado por código"
+    }
+   ],
+   "ref": [
+    "F-454"
+   ],
+   "detalhe": "17/12 tem Conferido por ANA e 3 paletes; 18/12, de outro turno, tem BIA. Data para 18/12 (Levar): fica BIA em 18/12 e ANA some de 17/12, sem aviso. Ctrl+Z volta a data e os paletes, mas não o nome. Por script, indo para 19/12 o nome também não vai. Já era assim na d467025; na v0.29.44 publicada ANA ficava em 17/12. Causa lida no código: o dia antigo é apagado porque o nome sozinho não conta como conteúdo.",
+   "esperado": "O nome continua em 17/12, com aviso, e o Ctrl+Z devolve.",
+   "obtido": "O nome some e o aviso não diz.",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/d06641b/rastro-w-conferido-por-v45g.md; .tribunal/evidencias/C2-R01-juiz/d06641b/rastro-w-conferido-por-v44n.md",
+   "sugestao": "Tratar o Conferido por como os outros lugares: se não coube, fica no dia antigo e entra na conta do aviso."
+  },
+  {
+   "id": "F-463",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Data do Turno: número que o turno corrigiu para o mesmo do outro turno não vai junto, sem aviso",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T22:10:07.826Z",
+   "atualizado": "2026-12-26T22:10:07.911Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T22:10:07.826Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T22:10:07.911Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "reproduzido pelo Juiz duas vezes, só com o teclado na parte testada; o estado de partida foi preparado por código"
+    }
+   ],
+   "ref": [
+    "F-454"
+   ],
+   "detalhe": "Em 18/12 a loja 1 tem 9 paletes de outro turno. O turno digita 8, corrige para 9 e muda a data para 19/12: os 9 ficam só em 18/12, e o aviso fala só dos outros 3 paletes. O app não tem como saber se a pessoa quis pôr 9 dela ou devolver o 9 do outro. Igual na d467025; na v0.29.44 publicada nada ia para o dia novo.",
+   "esperado": "Os 9 irem, ou o aviso dizer que ficaram.",
+   "obtido": "Ficam em 18/12 sem aviso.",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/d06641b/rastro-w-corrige-para-o-mesmo-v45g.md",
+   "sugestao": "Marcar igual também quando o turno digita no lugar, ou só dizer no aviso o que ficou."
+  },
+  {
+   "id": "F-464",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Data do Turno: a linha do Frigorífico chega no dia novo com uma linha vazia em cima",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T22:10:08.004Z",
+   "atualizado": "2026-12-26T22:10:08.093Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T22:10:08.004Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T22:10:08.093Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "reproduzido pelo Juiz duas vezes, só com o teclado na parte testada; o estado de partida foi preparado por código"
+    }
+   ],
+   "ref": [
+    "F-455"
+   ],
+   "detalhe": "Depois da troca de data do T-684, a Contagem de 19/12 mostra a 1ª linha vazia e ANA na 2ª, porque a linha guarda a posição que tinha em 18/12. Nada se perde.",
+   "esperado": "ANA na 1ª linha.",
+   "obtido": "Linha vazia em cima.",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/d06641b/rastro-w-frig-linha-vazia-v45g.md",
+   "sugestao": "Tirar as linhas vazias quando o dia novo não tem linhas."
+  },
+  {
+   "id": "F-465",
+   "tipo": "ideia-teste",
+   "tela": "geral",
+   "titulo": "Sorteio datas: o modelo não cobre linhas iguais do Frigorífico, ✕, Conferido por nem outro turno apagando",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T22:10:08.181Z",
+   "atualizado": "2026-12-26T22:10:08.263Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T22:10:08.181Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T22:10:08.263Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "provado pelo Juiz mudando o modelo numa cópia fora do repositório"
+    }
+   ],
+   "ref": [
+    "F-458"
+   ],
+   "detalhe": "No datasModelo a linha 1 é sempre ANA e a 2 sempre BIA, então nunca há linhas iguais em posições diferentes. Trocando só isso e deixando o outro turno apagar, o mesmo modelo acusa 6 falhas em 2.500 (semente 31, modo m) e 3 em 2.500 (semente 58, modo mf); sem mexer, 0 em 2.000 (semente 77, mf). Também nunca usa o ✕, pula quando o turno digita o mesmo valor do outro, não tem Conferido por (uma cópia que ignora esse campo passou em 1.500 sequências) e não confere a frase nova da janela.",
+   "esperado": "O sorteio datas pega o defeito das linhas do Frigorífico.",
+   "obtido": "PASSOU com 1.500 sequências.",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/d06641b/modelo.js; .tribunal/evidencias/C2-R01-juiz/d06641b/frig.js; .tribunal/evidencias/C2-R01-juiz/d06641b/mut2.py (cópia 11)",
+   "sugestao": "Usar o mesmo nome nas duas linhas e números de 1 a 4; acrescentar o ✕, o Conferido por, o outro apagando e a conferência da frase. O modelo.js e o frig.js podem servir de base."
   }
  ],
  "decisoes": [
@@ -64057,18 +64278,23 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Escrito pelo Juiz. Falha na d467025 e passa com o conserto."
+    },
+    {
+     "quando": "2026-12-26T22:10:06.743Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Zero mouse, zero js, focar e ir; dado de partida em preparar. Rodado na d06641b (passa) e na d467025 (falha na conferência certa). Confere 9 em 19/12 e 9 em 18/12."
     }
    ],
-   "achados": [
-    "F-454"
-   ],
+   "achados": [],
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Escrito pelo Juiz. Falha na d467025 e passa com o conserto."
+    "juiz": "válido",
+    "obs": "Zero mouse, zero js, focar e ir; dado de partida em preparar. Rodado na d06641b (passa) e na d467025 (falha na conferência certa). Confere 9 em 19/12 e 9 em 18/12."
    },
-   "atualizado": "2026-12-26T20:58:44.026Z"
+   "atualizado": "2026-12-26T22:10:06.743Z"
   },
   {
    "id": "T-683",
@@ -64083,18 +64309,23 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Escrito pelo Juiz. Falha na d467025 e passa com o conserto."
+    },
+    {
+     "quando": "2026-12-26T22:10:06.830Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Zero mouse, zero js, focar e ir; dado de partida em preparar. Rodado na d06641b (passa) e na d467025 (falha na conferência certa). Confere os 9 de volta em 17/12 e os 9 do outro em 18/12."
     }
    ],
-   "achados": [
-    "F-454"
-   ],
+   "achados": [],
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Escrito pelo Juiz. Falha na d467025 e passa com o conserto."
+    "juiz": "válido",
+    "obs": "Zero mouse, zero js, focar e ir; dado de partida em preparar. Rodado na d06641b (passa) e na d467025 (falha na conferência certa). Confere os 9 de volta em 17/12 e os 9 do outro em 18/12."
    },
-   "atualizado": "2026-12-26T20:58:44.109Z"
+   "atualizado": "2026-12-26T22:10:06.830Z"
   },
   {
    "id": "T-684",
@@ -64109,18 +64340,23 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Escrito pelo Juiz. Falha na d467025 e passa com o conserto."
+    },
+    {
+     "quando": "2026-12-26T22:10:06.916Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Zero mouse, zero js, focar e ir; dado de partida em preparar. Rodado na d06641b (passa) e na d467025 (falha na conferência certa). Não cobre linhas iguais nem o ✕."
     }
    ],
-   "achados": [
-    "F-455"
-   ],
+   "achados": [],
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Escrito pelo Juiz. Falha na d467025 e passa com o conserto."
+    "juiz": "válido",
+    "obs": "Zero mouse, zero js, focar e ir; dado de partida em preparar. Rodado na d06641b (passa) e na d467025 (falha na conferência certa). Não cobre linhas iguais nem o ✕."
    },
-   "atualizado": "2026-12-26T20:58:44.190Z"
+   "atualizado": "2026-12-26T22:10:06.916Z"
   },
   {
    "id": "T-685",
