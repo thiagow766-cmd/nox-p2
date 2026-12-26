@@ -90,7 +90,7 @@
   },
   {
    "conferir": {
-    "js": "(async()=>{const t=await __txt('emp'); const tr=c=>t.slice(t.indexOf('|'+c+'|'),t.indexOf('|'+c+'|')+200); const div=c=>Object.values(achar(c).calc.porLoja).reduce((a,b)=>a+Number(b),0); const tot=itens().filter(i=>i.tipo==='unidade'||i.tipo==='peso').reduce((a,i)=>{const L=Object.values(i.calc.porLoja||{}); return a+(L.reduce((x,y)=>x+Number(y),0)||Number(i.calc.cx)||0)},0); return div(__M)===431 && achar(__M).calc.cx===438 && tr(__M).includes('|431|') && !tr(__M).includes('|438|') && tr(__M).includes('1 com 95 cx') && tr(__m).includes('|'+div(__m)+'|') && t.includes('TOTAL GERAL: '+nf(tot)+' caixas')})()"
+    "js": "(async()=>{const t=await __txt('emp'); const tr=c=>t.slice(t.indexOf('|'+c+'|'),t.indexOf('|'+c+'|')+200); const div=c=>Object.values(achar(c).calc.porLoja).reduce((a,b)=>a+Number(b),0); const tot=itens().filter(i=>i.tipo==='unidade'||i.tipo==='peso').reduce((a,i)=>{const L=Object.values(i.calc.porLoja||{}); return a+(L.reduce((x,y)=>x+Number(y),0)||Number(i.calc.cx)||0)},0); return div(__M)===431 && achar(__M).calc.cx===438 && tr(__M).includes('|431|') && !tr(__M).includes('|438|') && tr(__M).includes('1 com 95 cx') && tr(__m).includes('|'+div(__m)+'|') && t.includes('Total dividido entre as lojas: '+nf(tot)+' caixas')})()"
    }
   },
   {

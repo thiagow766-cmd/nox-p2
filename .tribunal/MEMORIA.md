@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 26/12/2026, 12:48 · app v0.29.41 · ciclo 2 · 462 achado(s), 24 decisão(ões), 652 teste(s) salvos
+Atualizada em 26/12/2026, 13:17 · app v0.29.41 · ciclo 2 · 462 achado(s), 24 decisão(ões), 667 teste(s) salvos
 
 ## Onde paramos
 
@@ -1067,11 +1067,11 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-524 | Divergências | Trazer a mesma planilha duas vezes seguidas não duplica as reclamações | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/div-repetir.json |
 | T-525 | Empilhador | Atacado conferido com 7 cx no Empilhador; a loja 3 passa de 2,5 para 3 em Pedidos de atacado: o Conferido cai | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/emp-atacado-meia-conferido.json |
 | T-526 | Empilhador | Conferido com a amarração antiga; a amarração muda na Triagem e a montagem dos pallets na linha do Empilhador muda:… | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/emp-conferido-amarracao.json |
-| T-527 | Empilhador | Ctrl+Z no Empilhador desfaz o Conferido (um por vez) e o menu, o Painel e a folha acompanham; depois de desfazer,… | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/emp-conferido-ctrlz.json |
+| T-527 | Empilhador | Empilhador: Ctrl+Z desfaz o Conferido | passou | válido | - | .tribunal/cenarios/C2-R01/emp-conferido-ctrlz.json |
 | T-528 | Empilhador | Quantidade dividida entre as lojas (desceram mais e menos caixas que o pedido): o Conferido aparece marcado, conta… | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/emp-conferido-dividido.json |
 | T-529 | Empilhador | Conferido em 2 produtos; tirar a loja 1 de um deles na Triagem desmarca só esse, e o menu, o Painel e a folha contam… | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/emp-conferido-muda-na-triagem.json |
 | T-530 | Empilhador | Conferido em 2 produtos: continua marcado depois do F5, de abrir o produto na Triagem e digitar o mesmo número, de… | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/emp-conferido-nada-mudou.json |
-| T-531 | App inteiro (menu, barra de cima, busca, login, tema) | Desceram 500 caixas de um produto que pede 431: "caixas a descer" tem de ser o mesmo número no Painel, na Triagem,… | invalido | refazer | C2-R01 | .tribunal/cenarios/C2-R01/emp-contas-entre-telas.json |
+| T-531 | App inteiro (menu, barra de cima, busca, login, tema) | Empilhador: total dividido e o que fica no CD | passou | válido | - | .tribunal/cenarios/C2-R01/emp-contas-entre-telas.json |
 | T-532 | Empilhador | Marcou o Conferido errado com Espaço e aperta Ctrl+Z na hora, com o cursor ainda na caixinha: tem de desfazer ou… | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/emp-ctrlz-na-caixinha.json |
 | T-533 | Empilhador | Item fora da pré lançado pelo teclado (5 caixas): marcar Conferido, editar para 7 caixas desmarca; salvar sem mudar… | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/emp-fora-da-pre-conferido.json |
 | T-534 | Banco de tara e paletização | Aparelho novo, sem equipe: restaurar o backup de outro PC traz a equipe, quem saiu, o conferente automático e o… | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/equipe-backup-restaurar.json |
@@ -1152,7 +1152,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-609 | Painel do dia | aud-relatorio-100-com-falta | falhou | válido com ressalva | C2-R01 | .tribunal/cenarios/C2-R01/auditor/relatorio-100-com-falta.json |
 | T-610 | Painel do dia | aud-relatorio-arquivos-sem-pesar | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/auditor/relatorio-arquivos-sem-pesar.json |
 | T-611 | Triagem | aud-rendimento-corrigir-data-turno | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/auditor/rendimento-corrigir-data-turno.json |
-| T-612 | Painel do dia | Diabo: código -AT nas telas e folhas com pré e atacado do mesmo produto | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/diabo/atac-codigo-at-nas-telas.json |
+| T-612 | App inteiro (menu, barra de cima, busca, login, tema) | Diabo: nenhuma tela mostra o código com -AT | passou | válido | - | .tribunal/cenarios/C2-R01/diabo/atac-codigo-at-nas-telas.json |
 | T-613 | Triagem | Diabo: Ctrl+Z depois de escolher Turno novo | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/diabo/turno-novo-ctrlz-volta-ao-dia-fechado.json |
 | T-614 | Triagem | Diabo: a pergunta 'Que turno é este?' depois do F5 | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/diabo/turno-novo-f5-pergunta-volta.json |
 | T-615 | Painel do dia | aud-divergencia-email | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/auditor/divergencia-email.json |
@@ -1183,7 +1183,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-640 | Rendimento carne | Diabo: Nova peça, F5 e Ctrl+Z | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/diabo/rend-nova-peca-f5-ctrlz.json |
 | T-641 | Rendimento carne | Diabo: Rendimento, segunda peça da mesma loja sem apertar Nova peça | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/diabo/rend-segunda-peca-mesma-loja.json |
 | T-642 | Triagem | Diabo: senha do dia fechado com Enter repetido, errada e depois certa | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/diabo/senha-enter-repetido-errada-certa.json |
-| T-643 | Triagem | Diabo: F5 com a pergunta 'Que turno é este?' aberta | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/diabo/turno-novo-f5-sem-responder.json |
+| T-643 | Triagem | Diabo: F5 com a pergunta do turno aberta | passou | válido | - | .tribunal/cenarios/C2-R01/diabo/turno-novo-f5-sem-responder.json |
 | T-644 | Painel do dia | rend-noite-seguinte-mesma-loja | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/rend-noite-seguinte-mesma-loja.json |
 | T-645 | Rendimento carne | rend-corrigir-so-o-peso | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/rend-corrigir-so-o-peso.json |
 | T-646 | Triagem | atac-item-de-peso-mesmo-codigo | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/atac-item-de-peso-mesmo-codigo.json |
@@ -1193,6 +1193,21 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-650 | Segurança e login | seg-senha-devolve-o-campo | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/seg-senha-devolve-o-campo.json |
 | T-651 | Rendimento carne | rend-ano-com-dois-numeros | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/rend-ano-com-dois-numeros.json |
 | T-652 | Divergências | div-puxar-dia-digitado | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/div-puxar-dia-digitado.json |
+| T-653 | Banco de tara e paletização | Backup: turno sumiu, Enter recupera | passou | válido | - | .tribunal/cenarios/C2-R01/backup-turno-sumiu-recupera.json |
+| T-654 | Banco de tara e paletização | Backup: turno sumiu, Começar sem recuperar | passou | válido | - | .tribunal/cenarios/C2-R01/backup-turno-sumiu-comecar-sem.json |
+| T-655 | Banco de tara e paletização | Backup: recuperar vem antes de "Que turno é este?" | passou | válido | - | .tribunal/cenarios/C2-R01/backup-turno-sumiu-pergunta-do-turno.json |
+| T-656 | Triagem | Data do Turno corrigida leva tudo e o Ctrl+Z traz de volta | passou | válido | - | .tribunal/cenarios/C2-R01/data-leva-tudo-e-ctrlz.json |
+| T-657 | Triagem | Data do Turno: o dia certo já tem lançamento | passou | válido | - | .tribunal/cenarios/C2-R01/data-dia-novo-ocupado-pergunta.json |
+| T-658 | Triagem | Data do Turno: Esc não muda, Deixar não leva | passou | válido | - | .tribunal/cenarios/C2-R01/data-deixar-e-cancelar.json |
+| T-659 | Divergências | Divergências: seta na lista Turno mantém o cursor | passou | válido | - | .tribunal/cenarios/C2-R01/div-puxar-lista-turno-seta.json |
+| T-660 | Segurança e login | Ativar o login apertando Enter várias vezes | passou | válido | - | .tribunal/cenarios/C2-R01/seg-ativar-enter-repetido.json |
+| T-661 | Banco de tara e paletização | Backup com senha de outro PC: cancelar não liga o login | passou | válido | - | .tribunal/cenarios/C2-R01/seg-backup-outro-pc-cancelar.json |
+| T-662 | Banco de tara e paletização | Backup com senha de outro PC: restaurar liga o login | passou | válido com ressalva | - | .tribunal/cenarios/C2-R01/seg-backup-outro-pc-restaurar.json |
+| T-663 | Segurança e login | Primeira tela no tema escuro e aviso do Alt+L | passou | válido | - | .tribunal/cenarios/C2-R01/seg-portao-escuro-alt-l.json |
+| T-664 | Triagem | PDF revisado sem um produto: Manter no dia | passou | válido | - | .tribunal/cenarios/C2-R01/tri-revisado-manter-no-dia.json |
+| T-665 | Triagem | PDF revisado sem um produto já pesado: Tirar do dia | passou | válido | - | .tribunal/cenarios/C2-R01/tri-revisado-tirar-do-dia.json |
+| T-666 | Triagem | PDF revisado: um produto mudou e outro saiu | passou | válido | - | .tribunal/cenarios/C2-R01/tri-revisado-troca-e-saiu.json |
+| T-667 | Triagem | "Que turno é este?" não fecha com Esc e volta no F5 | passou | válido | - | .tribunal/cenarios/C2-R01/turno-pergunta-esc-e-f5.json |
 
 ## Teclado por tela (nota 0 a 5)
 

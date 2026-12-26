@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T15:48:48.886Z",
+ "atualizado": "2026-12-26T16:17:02.828Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -58871,7 +58871,7 @@
   },
   {
    "id": "T-527",
-   "nome": "Ctrl+Z no Empilhador desfaz o Conferido (um por vez) e o menu, o Painel e a folha acompanham; depois de desfazer,…",
+   "nome": "Empilhador: Ctrl+Z desfaz o Conferido",
    "tela": "empilhador",
    "cenario": ".tribunal/cenarios/C2-R01/emp-conferido-ctrlz.json",
    "criado": "2026-12-26T12:52:42.739Z",
@@ -58882,16 +58882,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: mesmo resultado; a conferência olha o estado ou a tela no ponto que o objetivo diz."
+    },
+    {
+     "quando": "2026-12-26T16:17:02.615Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45: Mudança justa, ficou mais forte: saíram o Esc, o tirar-cursor por código e o segundo Ctrl+Z, que só serviam para contornar o F-371. Falha na v0.29.44."
     }
    ],
-   "achados": [],
+   "achados": [
+    "F-371"
+   ],
    "ultimo": {
-    "rodada": "C2-R01",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: mesmo resultado; a conferência olha o estado ou a tela no ponto que o objetivo diz."
+    "obs": "v0.29.45: Mudança justa, ficou mais forte: saíram o Esc, o tirar-cursor por código e o segundo Ctrl+Z, que só serviam para contornar o F-371. Falha na v0.29.44."
    },
-   "atualizado": "2026-12-26T12:52:42.739Z"
+   "atualizado": "2026-12-26T16:17:02.615Z"
   },
   {
    "id": "T-528",
@@ -58973,7 +58982,7 @@
   },
   {
    "id": "T-531",
-   "nome": "Desceram 500 caixas de um produto que pede 431: \"caixas a descer\" tem de ser o mesmo número no Painel, na Triagem,…",
+   "nome": "Empilhador: total dividido e o que fica no CD",
    "tela": "geral",
    "cenario": ".tribunal/cenarios/C2-R01/emp-contas-entre-telas.json",
    "criado": "2026-12-26T12:52:43.091Z",
@@ -58984,18 +58993,25 @@
      "resultado": "invalido",
      "juiz": "refazer",
      "obs": "REFAZER: a conferência exige o mesmo número, e o dono pediu na v0.29.34 que o Empilhador mostre só o dividido. Trocar o passo 30 por: quando painel().tot.cx for diferente do total do Empilhador, o texto do total do Empilhador contém \"dividido\" e o que ficou no CD."
+    },
+    {
+     "quando": "2026-12-26T16:17:02.721Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45: Refeito como o Juiz pediu: o dono quer só o dividido no Empilhador, então a conferência passou a ser Painel = lojas + CD, com sobra maior que zero. Falha na v0.29.44."
     }
    ],
    "achados": [
     "F-372"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "invalido",
-    "juiz": "refazer",
-    "obs": "REFAZER: a conferência exige o mesmo número, e o dono pediu na v0.29.34 que o Empilhador mostre só o dividido. Trocar o passo 30 por: quando painel().tot.cx for diferente do total do Empilhador, o texto do total do Empilhador contém \"dividido\" e o que ficou no CD."
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.45: Refeito como o Juiz pediu: o dono quer só o dividido no Empilhador, então a conferência passou a ser Painel = lojas + CD, com sobra maior que zero. Falha na v0.29.44."
    },
-   "atualizado": "2026-12-26T12:52:43.091Z"
+   "atualizado": "2026-12-26T16:17:02.721Z"
   },
   {
    "id": "T-532",
@@ -61072,8 +61088,8 @@
   },
   {
    "id": "T-612",
-   "nome": "Diabo: código -AT nas telas e folhas com pré e atacado do mesmo produto",
-   "tela": "painel",
+   "nome": "Diabo: nenhuma tela mostra o código com -AT",
+   "tela": "geral",
    "cenario": ".tribunal/cenarios/C2-R01/diabo/atac-codigo-at-nas-telas.json",
    "criado": "2026-12-26T14:44:57.153Z",
    "historico": [
@@ -61083,18 +61099,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+    },
+    {
+     "quando": "2026-12-26T16:17:02.828Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45: Mudança justa: por dentro o -AT continua guardado de propósito (é o que separa pré de atacado); o teste agora confere a planilha, que é o que a pessoa vê. As 8 telas e as folhas continuam conferidas. Falha na v0.29.44 em 5 pontos."
     }
    ],
    "achados": [
     "F-441"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "falhou",
+    "rodada": null,
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+    "obs": "v0.29.45: Mudança justa: por dentro o -AT continua guardado de propósito (é o que separa pré de atacado); o teste agora confere a planilha, que é o que a pessoa vê. As 8 telas e as folhas continuam conferidas. Falha na v0.29.44 em 5 pontos."
    },
-   "atualizado": "2026-12-26T14:44:57.153Z"
+   "atualizado": "2026-12-26T16:17:02.828Z"
   },
   {
    "id": "T-613",
@@ -61822,7 +61845,7 @@
   },
   {
    "id": "T-643",
-   "nome": "Diabo: F5 com a pergunta 'Que turno é este?' aberta",
+   "nome": "Diabo: F5 com a pergunta do turno aberta",
    "tela": "triagem",
    "cenario": ".tribunal/cenarios/C2-R01/diabo/turno-novo-f5-sem-responder.json",
    "criado": "2026-12-26T14:45:00.383Z",
@@ -61833,16 +61856,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    },
+    {
+     "quando": "2026-12-26T16:17:02.517Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45: Mudança justa: a pergunta agora volta, e o caminho antigo (corrigir a data com a janela aberta) deixou de existir. As conferências do dia 18 igual e do pedido só em 19 são as mesmas de antes. Falha na v0.29.44."
     }
    ],
-   "achados": [],
+   "achados": [
+    "F-429"
+   ],
    "ultimo": {
-    "rodada": "C2-R01",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    "obs": "v0.29.45: Mudança justa: a pergunta agora volta, e o caminho antigo (corrigir a data com a janela aberta) deixou de existir. As conferências do dia 18 igual e do pedido só em 19 são as mesmas de antes. Falha na v0.29.44."
    },
-   "atualizado": "2026-12-26T14:45:00.383Z"
+   "atualizado": "2026-12-26T16:17:02.517Z"
   },
   {
    "id": "T-644",
@@ -62092,6 +62124,406 @@
     "obs": "Falha na v0.29.42 e passa no commit 14185f0; confere o foco, a data, a lista Turno e o texto do quadro. O atalho está dito no objetivo."
    },
    "atualizado": "2026-12-26T15:20:05.812Z"
+  },
+  {
+   "id": "T-653",
+   "nome": "Backup: turno sumiu, Enter recupera",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C2-R01/backup-turno-sumiu-recupera.json",
+   "criado": "2026-12-26T16:17:00.781Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T16:17:00.781Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44 (a janela não abria). Enter traz os 171 registros e o F5 não pergunta de novo. O sumiço é preparado por código, não há outro jeito."
+    }
+   ],
+   "achados": [
+    "F-345"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44 (a janela não abria). Enter traz os 171 registros e o F5 não pergunta de novo. O sumiço é preparado por código, não há outro jeito."
+   },
+   "atualizado": "2026-12-26T16:17:00.781Z"
+  },
+  {
+   "id": "T-654",
+   "nome": "Backup: turno sumiu, Começar sem recuperar",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C2-R01/backup-turno-sumiu-comecar-sem.json",
+   "criado": "2026-12-26T16:17:00.902Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T16:17:00.902Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. Tab e Enter; o F5 não pergunta de novo e a cópia cheia continua na lista."
+    }
+   ],
+   "achados": [
+    "F-345"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. Tab e Enter; o F5 não pergunta de novo e a cópia cheia continua na lista."
+   },
+   "atualizado": "2026-12-26T16:17:00.902Z"
+  },
+  {
+   "id": "T-655",
+   "nome": "Backup: recuperar vem antes de \"Que turno é este?\"",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C2-R01/backup-turno-sumiu-pergunta-do-turno.json",
+   "criado": "2026-12-26T16:17:01.009Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T16:17:01.009Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. Prova a ordem das duas janelas e que o turno voltou inteiro."
+    }
+   ],
+   "achados": [
+    "F-345",
+    "F-429"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. Prova a ordem das duas janelas e que o turno voltou inteiro."
+   },
+   "atualizado": "2026-12-26T16:17:01.009Z"
+  },
+  {
+   "id": "T-656",
+   "nome": "Data do Turno corrigida leva tudo e o Ctrl+Z traz de volta",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/data-leva-tudo-e-ctrlz.json",
+   "criado": "2026-12-26T16:17:01.109Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T16:17:01.109Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. Confere contagem, viagem, Rendimento, FIFO e KG com número exato nos dois dias, na ida e no Ctrl+Z."
+    }
+   ],
+   "achados": [
+    "F-387",
+    "F-410",
+    "F-426"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. Confere contagem, viagem, Rendimento, FIFO e KG com número exato nos dois dias, na ida e no Ctrl+Z."
+   },
+   "atualizado": "2026-12-26T16:17:01.109Z"
+  },
+  {
+   "id": "T-657",
+   "nome": "Data do Turno: o dia certo já tem lançamento",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/data-dia-novo-ocupado-pergunta.json",
+   "criado": "2026-12-26T16:17:01.229Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T16:17:01.229Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. Confere valor a valor o que foi e o que ficou, e a segunda correção para 19/12."
+    }
+   ],
+   "achados": [
+    "F-387",
+    "F-410"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. Confere valor a valor o que foi e o que ficou, e a segunda correção para 19/12."
+   },
+   "atualizado": "2026-12-26T16:17:01.229Z"
+  },
+  {
+   "id": "T-658",
+   "nome": "Data do Turno: Esc não muda, Deixar não leva",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/data-deixar-e-cancelar.json",
+   "criado": "2026-12-26T16:17:01.356Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T16:17:01.356Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. Esc deixa a data como estava; Deixar muda a data e mantém os 8 paletes e os 500 kg em 17/12."
+    }
+   ],
+   "achados": [
+    "F-387",
+    "F-410"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. Esc deixa a data como estava; Deixar muda a data e mantém os 8 paletes e os 500 kg em 17/12."
+   },
+   "atualizado": "2026-12-26T16:17:01.356Z"
+  },
+  {
+   "id": "T-659",
+   "nome": "Divergências: seta na lista Turno mantém o cursor",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C2-R01/div-puxar-lista-turno-seta.json",
+   "criado": "2026-12-26T16:17:01.472Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T16:17:01.472Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44 (5 conferências). O foco por código é só para chegar ao quadro e está escrito no objetivo; a parte testada é digitação, Shift+Tab e setas."
+    }
+   ],
+   "achados": [
+    "F-443",
+    "F-444"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44 (5 conferências). O foco por código é só para chegar ao quadro e está escrito no objetivo; a parte testada é digitação, Shift+Tab e setas."
+   },
+   "atualizado": "2026-12-26T16:17:01.472Z"
+  },
+  {
+   "id": "T-660",
+   "nome": "Ativar o login apertando Enter várias vezes",
+   "tela": "seguranca",
+   "cenario": ".tribunal/cenarios/C2-R01/seg-ativar-enter-repetido.json",
+   "criado": "2026-12-26T16:17:01.590Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T16:17:01.590Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. São toques separados; o Enter segurado foi conferido à parte pelo Juiz."
+    }
+   ],
+   "achados": [
+    "F-377"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. São toques separados; o Enter segurado foi conferido à parte pelo Juiz."
+   },
+   "atualizado": "2026-12-26T16:17:01.590Z"
+  },
+  {
+   "id": "T-661",
+   "nome": "Backup com senha de outro PC: cancelar não liga o login",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C2-R01/seg-backup-outro-pc-cancelar.json",
+   "criado": "2026-12-26T16:17:01.694Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T16:17:01.694Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. Prova Enter na senha, senha errada, Cancelar sem mudar nada e o F5 sem pedir senha."
+    }
+   ],
+   "achados": [
+    "F-374",
+    "F-376"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. Prova Enter na senha, senha errada, Cancelar sem mudar nada e o F5 sem pedir senha."
+   },
+   "atualizado": "2026-12-26T16:17:01.694Z"
+  },
+  {
+   "id": "T-662",
+   "nome": "Backup com senha de outro PC: restaurar liga o login",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C2-R01/seg-backup-outro-pc-restaurar.json",
+   "criado": "2026-12-26T16:17:01.819Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T16:17:01.819Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. Ressalva: o título diz que a próxima abertura pede a senha, mas o teste só olha o que ficou gravado; o Juiz completou com F5 e senha numa prova à parte."
+    }
+   ],
+   "achados": [
+    "F-374",
+    "F-376"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. Ressalva: o título diz que a próxima abertura pede a senha, mas o teste só olha o que ficou gravado; o Juiz completou com F5 e senha numa prova à parte."
+   },
+   "atualizado": "2026-12-26T16:17:01.819Z"
+  },
+  {
+   "id": "T-663",
+   "nome": "Primeira tela no tema escuro e aviso do Alt+L",
+   "tela": "seguranca",
+   "cenario": ".tribunal/cenarios/C2-R01/seg-portao-escuro-alt-l.json",
+   "criado": "2026-12-26T16:17:01.933Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T16:17:01.933Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. Conferido também na foto: a lua aparece no quadro branco e o aviso fica na frente."
+    }
+   ],
+   "achados": [
+    "F-378"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. Conferido também na foto: a lua aparece no quadro branco e o aviso fica na frente."
+   },
+   "atualizado": "2026-12-26T16:17:01.933Z"
+  },
+  {
+   "id": "T-664",
+   "nome": "PDF revisado sem um produto: Manter no dia",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/tri-revisado-manter-no-dia.json",
+   "criado": "2026-12-26T16:17:02.044Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T16:17:02.044Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. As linhas ficam iguais, a mensagem não é verde e o PDF completo de novo não pergunta nada."
+    }
+   ],
+   "achados": [
+    "F-355"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. As linhas ficam iguais, a mensagem não é verde e o PDF completo de novo não pergunta nada."
+   },
+   "atualizado": "2026-12-26T16:17:02.044Z"
+  },
+  {
+   "id": "T-665",
+   "nome": "PDF revisado sem um produto já pesado: Tirar do dia",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/tri-revisado-tirar-do-dia.json",
+   "criado": "2026-12-26T16:17:02.170Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T16:17:02.170Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. Peso digitado com vírgula, cursor em Manter, \"já pesado\" na janela, e Tirar tira só a linha certa."
+    }
+   ],
+   "achados": [
+    "F-355",
+    "F-303"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. Peso digitado com vírgula, cursor em Manter, \"já pesado\" na janela, e Tirar tira só a linha certa."
+   },
+   "atualizado": "2026-12-26T16:17:02.170Z"
+  },
+  {
+   "id": "T-666",
+   "nome": "PDF revisado: um produto mudou e outro saiu",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/tri-revisado-troca-e-saiu.json",
+   "criado": "2026-12-26T16:17:02.296Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T16:17:02.296Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. As duas respostas foram provadas; a quantidade diferente do dia é preparada por código e está dito no passo."
+    }
+   ],
+   "achados": [
+    "F-355",
+    "F-303"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. As duas respostas foram provadas; a quantidade diferente do dia é preparada por código e está dito no passo."
+   },
+   "atualizado": "2026-12-26T16:17:02.296Z"
+  },
+  {
+   "id": "T-667",
+   "nome": "\"Que turno é este?\" não fecha com Esc e volta no F5",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/turno-pergunta-esc-e-f5.json",
+   "criado": "2026-12-26T16:17:02.404Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T16:17:02.404Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. Esc avisa, F5 traz a pergunta de volta, e \"É o mesmo turno\" encerra o assunto."
+    }
+   ],
+   "achados": [
+    "F-429"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. Esc avisa, F5 traz a pergunta de volta, e \"É o mesmo turno\" encerra o assunto."
+   },
+   "atualizado": "2026-12-26T16:17:02.404Z"
   }
  ],
  "teclado": {

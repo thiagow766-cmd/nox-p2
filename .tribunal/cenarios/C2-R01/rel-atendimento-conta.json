@@ -1,6 +1,6 @@
 {
  "nome": "rel-atendimento-conta",
- "objetivo": "% de atendimento em Relatórios conferido com a conta feita linha a linha do Controle de pedidos: sem o item fora da pré e sem o que foi decidido não separar; peso só do que foi pesado (atalho: foco no Peso bruto)",
+ "objetivo": "% de atendimento em Relatórios conferido com a conta feita linha a linha do Controle de pedidos: sem o item fora da pré e sem o que foi decidido não separar; peso só do que foi pesado (atalho: foco no Peso bruto) Desde a v0.29.45 (F-421) o que foi a mais numa linha não cobre a falta de outra.",
  "relogio": "2026-12-18T23:40:00",
  "tela": "#painel",
  "prep": [
@@ -80,7 +80,7 @@
    "foto": "controle"
   },
   {
-   "mostrar": "(()=>{let p=0,e=0,pk=0,ek=0;M.cp.forEach(r=>{if(['Falta pesar','Sem Un/cx','Não separado (decisão)','Fora da pré'].includes(r[15]))return;if(r[10]==='kg'){pk+=+r[11];ek+=+r[12]}else{p+=+r[11];e+=+r[12]}});window._c=[p,e,e/p*100,pk,ek];return 'conta à mão: un pedidas '+p+' enviadas '+e+' = '+(e/p*100).toFixed(2)+'% | kg pedidos '+pk+' enviados '+ek})()"
+   "mostrar": "(()=>{let p=0,e=0,b=0,x=[],pk=0,ek=0;M.cp.forEach(r=>{if(['Falta pesar','Sem Un/cx','Não separado (decisão)','Fora da pré'].includes(r[15]))return;if(r[10]==='kg'){pk+=+r[11];ek+=+r[12]}else{p+=+r[11];b+=+r[12];e+=Math.min(+r[11],+r[12]);if(+r[12]>+r[11])x.push(r[4]+'/'+r[6]+': pediu '+r[11]+', foi '+r[12])}});window._c=[p,e,e/p*100,pk,ek];return 'mandou mais que o pedido: '+x.join('; ')+' | enviadas sem limite '+b+' | conta à mão: un pedidas '+p+' enviadas (no máximo o pedido de cada linha) '+e+' = '+(e/p*100).toFixed(2)+'% | kg pedidos '+pk+' enviados '+ek})()"
   },
   {
    "tecla": "Control+k",

@@ -213,7 +213,8 @@ function fecharJanela() {
 /** Janela que abre sozinha depois de uma senha: por meio segundo o Enter que sobrou não aperta nada (F-375 e F-377, 26/12). */
 let _calmaAte = 0;
 function janelaCalma() { _calmaAte = Date.now() + 600; }
-document.addEventListener('keydown', e => { if (e.key !== 'Enter' || $('modal').hidden || !e.target.closest || !e.target.closest('#mbox .mbtn')) return; if (e.repeat || Date.now() < _calmaAte) { e.preventDefault(); e.stopPropagation(); } }, true);   // Enter segurado não aperta botão de janela
+document.addEventListener('keydown', e => { if (e.key !== 'Enter') _calmaAte = 0;   // andou com o Tab ou apertou outra tecla: o próximo Enter é de propósito
+  if (e.key !== 'Enter' || $('modal').hidden || !e.target.closest || !e.target.closest('#mbox .mbtn')) return; if (e.repeat || Date.now() < _calmaAte) { e.preventDefault(); e.stopPropagation(); } }, true);   // Enter segurado não aperta botão de janela
 /** Abre uma pergunta só quando não há outra coisa na frente (tela de senha, primeira tela, treino ou outra janela). */
 function quandoLivre(fn) {
   if ($('modal').hidden && !document.body.classList.contains('segon') && !(typeof TR !== 'undefined' && TR.on)) { fn(); return; }

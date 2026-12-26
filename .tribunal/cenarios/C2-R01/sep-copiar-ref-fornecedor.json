@@ -92,31 +92,13 @@
    "esperar": 300
   },
   {
-   "tecla": "Tab",
-   "ate": {
-    "js": "document.activeElement.dataset.cpcod==='u'"
-   },
-   "max": 30
-  },
-  {
-   "tecla": "Enter"
-  },
-  {
-   "esperar": 250
-  },
-  {
-   "js": "navigator.clipboard.readText().then(x=>{window._cp=x})",
-   "nome": "lê o que foi copiado"
-  },
-  {
-   "esperar": 100
-  },
-  {
-   "mostrar": "JSON.stringify([$('copLoja').value,document.activeElement.innerText,_cp,$('toast').textContent])"
+   "conferir": {
+    "js": "document.querySelector('[data-cpcod=u]').disabled&&/\\(0\\)/.test(document.querySelector('[data-cpcod=u]').innerText)"
+   }
   },
   {
    "conferir": {
-    "js": "_cp.split('\\n').filter(Boolean).length===Number(document.activeElement.innerText.match(/\\((\\d+)\\)/)[1])"
+    "js": "/1 item desta loja sem Cód. interno fica fora da cópia/.test(document.querySelector('[data-cpcod=u]').closest('.bd').textContent)"
    }
   },
   {
@@ -124,7 +106,7 @@
   },
   {
    "conferir": {
-    "js": "!/55021/.test(_cp)"
+    "js": "!/55021/.test([...document.querySelectorAll('[data-cpcod]')].map(b=>codigosLoja(dadosSeparacao().find(x=>x.loja===$('copLoja').value),b.dataset.cpcod).join()).join())"
    }
   }
  ]

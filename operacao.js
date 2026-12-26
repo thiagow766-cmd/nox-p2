@@ -389,10 +389,11 @@ const codigosLoja = (g, tipo) => codigosValidos(itensCopia(g, tipo));
 function barraCodigos(D) {
   const L = D.filter(g => g.U.length || g.A.length || g.P.length || g.F.length || g.X.length || g.loja === sepLoja); if (!L.length) return '';
   const g = L.find(x => x.loja === (sepLoja !== '*' ? sepLoja : copLoja)) || L[0]; copLoja = g.loja;
-  const bt = (tipo, rot) => { const n = codigosLoja(g, tipo).length; return '<button class="bt" data-cpcod="' + tipo + '"' + (n || semCodigo(itensCopia(g, tipo)) ? '' : ' disabled') + '>Copiar ' + rot + ' (' + n + ')</button>'; };
+  const bt = (tipo, rot) => { const n = codigosLoja(g, tipo).length; return '<button class="bt" data-cpcod="' + tipo + '"' + (n ? '' : ' disabled') + '>Copiar ' + rot + ' (' + n + ')</button>'; };
+  const sem = semCodigo(itensCopia(g, 'u')) + semCodigo(itensCopia(g, 'p'));
   return '<div class="card" style="margin-bottom:12px"><div class="bd bar" style="margin:0;padding:10px 14px;flex-wrap:wrap;align-items:center"><b>Copiar códigos da loja</b>' +
     '<select class="in" id="copLoja" aria-label="Loja para copiar os códigos">' + L.map(x => '<option value="' + esc(x.loja) + '"' + (x.loja === g.loja ? ' selected' : '') + '>Loja ' + esc(x.loja) + '</option>').join('') + '</select>' +
-    bt('u', 'unitário') + bt('p', 'peso') + '</div></div>';
+    bt('u', 'unitário') + bt('p', 'peso') + (sem ? '<span class="hint">' + sem + (sem > 1 ? ' itens' : ' item') + ' desta loja sem Cód. interno ' + (sem > 1 ? 'ficam' : 'fica') + ' fora da cópia.</span>' : '') + '</div></div>';
 }
 $('v-separacao').addEventListener('change', e => { if (e.target.id !== 'copLoja') return; copLoja = e.target.value; if (sepLoja !== '*') sepLoja = copLoja; desenhar(); const s = $('copLoja'); if (s) s.focus(); });
 $('v-separacao').addEventListener('click', e => {

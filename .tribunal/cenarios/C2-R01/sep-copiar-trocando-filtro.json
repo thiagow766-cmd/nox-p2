@@ -198,6 +198,11 @@
    }
   },
   {
+   "conferir": {
+    "js": "/sem Cód. interno/.test(document.querySelector('[data-cpcod=u]').closest('.bd').textContent)"
+   }
+  },
+  {
    "foto": "loja42"
   },
   {
