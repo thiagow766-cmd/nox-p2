@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 26/12/2026, 08:32 · app v0.29.41 · ciclo 2 · 389 achado(s), 22 decisão(ões), 436 teste(s) salvos
+Atualizada em 26/12/2026, 08:42 · app v0.29.41 · ciclo 2 · 414 achado(s), 22 decisão(ões), 436 teste(s) salvos
 
 ## Onde paramos
 
@@ -10,7 +10,7 @@ Atualizada em 26/12/2026, 08:32 · app v0.29.41 · ciclo 2 · 389 achado(s), 22 
 - **Última fechada:** C1-R11 · Rodada das mudanças pedidas em 25/12 (v0.29.29 em diante), crítica ao Modo TV e erros novos: F-277 a F-300. O retorno do que ficou corrigido e ainda sem verificação passa para o ciclo 2.
 - **Rodadas do Tribunal no ciclo:** 0 de 10 · próxima: R01 (Abertura e navegação geral + Painel do dia + Triagem)
 
-## Corrigidos aguardando re-teste (189)
+## Corrigidos aguardando re-teste (190)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -43,6 +43,7 @@ Atualizada em 26/12/2026, 08:32 · app v0.29.41 · ciclo 2 · 389 achado(s), 22 
 | F-331 | crítica | Relatórios | não funciona como deveria | Relatórios: % de atendimento saía maior ou menor que o real | corrigido | C2-R01 |
 | F-332 | crítica | Rendimento carne | não funciona como deveria | Rendimento carne: Voltar ao padrão e lançar de novo contava a peça duas vezes | corrigido | C2-R01 |
 | F-338 | crítica | Contagem de paletes | não funciona como deveria | Contagem: depois de um Novo dia antes das 6h, a noite seguinte gravava por cima do dia fechado | corrigido | C2-R01 |
+| F-344 | crítica | Segurança e login | não funciona como deveria | Com o login ligado, apertar F5 ou fechar o app na tela de entrar apaga o turno e todos os cadastros | corrigido | C2-R01 |
 | F-007 | alta | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 6,5 caixas por camada e 77 camadas são gravados sem aviso, a linha some da lista na hora e o número errado passa a valer na Triagem | corrigido | C1-R01 |
 | F-023 | alta | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | Ctrl+Z não tem volta e não diz o que desfez: um Ctrl+Z a mais apagou o pedido importado inteiro (157 linhas) e o Ctrl+Y não traz de volta | corrigido | C1-R01 |
 | F-037 | alta | Triagem | não funciona como deveria | Triagem: mudar só as Camadas (ou só as Cx por camada) de um produto que já tem amarração não vale — o campo volta ao número antigo e os pallets seguem com a amarração velha | corrigido | C1-R01 |
@@ -204,22 +205,36 @@ Atualizada em 26/12/2026, 08:32 · app v0.29.41 · ciclo 2 · 389 achado(s), 22 
 | F-312 | baixa | Triagem | não funciona como deveria | Triagem: Caixas que desceram aceitava 400,5 e calculava 400 | corrigido | C2-R01 |
 | F-343 | baixa | Segurança e login | não funciona como deveria | Segurança: Enter em Repita a senha não ativava o login e o texto pedia 6 letras, mas o mínimo é 8 | corrigido | C2-R01 |
 
-## A validar pelo Juiz (30)
+## A validar pelo Juiz (52)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
-| F-344 | crítica | Segurança e login | não funciona como deveria | Com o login ligado, apertar F5 ou fechar o app na tela de entrar apaga o turno e todos os cadastros | a-validar | C2-R01 |
 | F-346 | crítica | Contagem de paletes | não funciona como deveria | Contagem deixada aberta desde o Novo dia das 5h40: o primeiro número digitado na noite seguinte entra no dia já fechado e apaga o de ontem | a-validar | C2-R01 |
 | F-348 | crítica | Triagem | não funciona como deveria | Atacado antes da pré (F-302 incompleto): basta preencher a amarração do atacado na Triagem para o produto de Peso da pré entrar como Unitário e sumir da Pesagem, hoje e nos dias seguintes | a-validar | C2-R01 |
 | F-349 | crítica | Triagem | não funciona como deveria | Atacado antes da pré: o que foi decidido para o atacado passa calado para o produto da pré de mesmo código (27 caixas viram 5; loja 7 fica sem os 140 kg) e se perde no atacado | a-validar | C2-R01 |
 | F-350 | crítica | Separação das lojas | não funciona como deveria | Item fora da pré sem Un. por caixa: digitar as Unidades apaga as Caixas que já tinham sido digitadas (3 cx somem) e o Empilhador fica sem quantidade | a-validar | C2-R01 |
 | F-351 | crítica | Separação das lojas | não funciona como deveria | Item fora da pré: corrigir Un. por caixa em Editar troca as unidades pedidas (244 viram 372) sem aviso | a-validar | C2-R01 |
+| F-379 | crítica | Expedição | não funciona como deveria | Corrigir a data do Turno quando o dia antigo já foi fechado deixa o peso nos dois dias e muda o dia fechado | a-validar | C2-R01 |
+| F-381 | crítica | Controle de pedidos | não funciona como deveria | Corrigir a data do Turno depois de enviar ao Controle de pedidos deixa o mesmo pedido nos dois dias e dobra a semana | a-validar | C2-R01 |
+| F-382 | crítica | Expedição | não funciona como deveria | KG apagado e trazido de volta pelo 'Puxar do dia do app' fica parado: o próximo lote pesado não entra na Expedição | a-validar | C2-R01 |
+| F-383 | crítica | Expedição | não funciona como deveria | KG digitado na loja errada e apagado na hora: o peso daquela loja nunca mais entra na Expedição | a-validar | C2-R01 |
+| F-384 | crítica | Divergências | não funciona como deveria | Trazer a planilha de Divergências perde uma de duas reclamações do mesmo produto, nota e loja (Peso e Avaria) | a-validar | C2-R01 |
+| F-386 | crítica | Rendimento carne | não funciona como deveria | Rendimento: a 2ª peça do mesmo tipo na noite substitui a 1ª na Expedição e nos cálculos salvos | a-validar | C2-R01 |
 | F-345 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | O aviso 'O turno anterior não está no app' (recuperar da cópia) nunca aparece ao abrir: a conferência roda antes de os dados carregarem | a-validar | C2-R01 |
 | F-352 | alta | Pedidos de atacado | não funciona como deveria | Pedidos de atacado: a linha da loja "fora hoje" aparece quebrada, com código na tela e o campo Caixas vazio, e o que se digita nela não grava (criado pelo conserto do F-307) | a-validar | C2-R01 |
 | F-353 | alta | Pedidos de atacado | não funciona como deveria | Pedidos de atacado: Adicionar caixas para uma loja "fora hoje" é aceito calado e a loja continua sem separar | a-validar | C2-R01 |
 | F-354 | alta | Pedidos de atacado | não funciona como deveria | Atacado: digitar 12 em Unidades por caixa na Triagem (o número da embalagem) transforma 7 caixas em 0,58 em todas as telas, sem aviso | a-validar | C2-R01 |
 | F-355 | alta | Triagem | não funciona como deveria | PDF revisado em que um produto saiu da pré: o app responde "Nada novo · totais conferidos" em verde e o produto cancelado continua no dia | a-validar | C2-R01 |
 | F-356 | alta | Triagem | não funciona como deveria | Pré com o mesmo produto em duas linhas (120 + 30): a 2ª linha é descartada com "totais conferidos" e, ao importar de novo, o app oferece trocar 120 por 30 | a-validar | C2-R01 |
+| F-380 | alta | Expedição | não funciona como deveria | Pedido da noite seguinte entra no dia já fechado antes de a pessoa responder 'Turno novo': a loja nova fica lançada nos dois dias | a-validar | C2-R01 |
+| F-385 | alta | Divergências | não funciona como deveria | Reclamação sem GTIN aberta e salva fica dobrada quando a mesma planilha é trazida de novo | a-validar | C2-R01 |
+| F-387 | alta | Expedição | não funciona como deveria | Corrigir a data do Turno deixa no dia errado o que foi digitado à mão na Expedição, sem avisar | a-validar | C2-R01 |
+| F-388 | alta | Expedição | navegação por teclado | Depois da pergunta do KG (24,925 ou 24.925) o cursor some: o próximo número digitado se perde e são 51 Tabs para voltar | a-validar | C2-R01 |
+| F-389 | alta | Expedição | não funciona como deveria | KG com conta e ponto de milhar: 1.130+200 grava 201,13 kg em vez de 1.330, sem perguntar | a-validar | C2-R01 |
+| F-390 | alta | Expedição | não funciona como deveria | Equipe vazia: 'Lançar por colaborador' grava número sem nome e diz que lançou | a-validar | C2-R01 |
+| F-391 | alta | Expedição | não funciona como deveria | Sem conferente automático, 'Puxar do dia do app' credita os pesos ao primeiro nome da equipe | a-validar | C2-R01 |
+| F-393 | alta | Relatórios | não funciona como deveria | Lote com peso líquido negativo: Expedição mostra 300,08 kg e Painel, Controle de pedidos e Relatórios mostram 294,4 | a-validar | C2-R01 |
+| F-394 | alta | Inventário | não funciona como deveria | Inventário: corrigir o código apaga o fornecedor digitado à mão e as caixas deixam de ser descontadas | a-validar | C2-R01 |
 | F-347 | média | Segurança e login | navegação por teclado | Primeira tela, Restaurar backup: abre a aba certa, mas o cursor fica no começo da página e faltam 40 Tab até o botão Restaurar backup | a-validar | C2-R01 |
 | F-357 | média | Pedidos de atacado | não funciona como deveria | Pedidos de atacado: produto marcado Não separar na Triagem continua em "Vai separar: 7 cx" | a-validar | C2-R01 |
 | F-358 | média | Pedidos de atacado | não funciona como deveria | Pedidos de atacado: Adicionar loja aceita 7,3 caixas, que o campo Caixas da mesma tela recusa | a-validar | C2-R01 |
@@ -237,7 +252,15 @@ Atualizada em 26/12/2026, 08:32 · app v0.29.41 · ciclo 2 · 389 achado(s), 22 
 | F-371 | média | Empilhador | navegação por teclado | Empilhador: Ctrl+Z logo depois de marcar o Conferido, com o cursor na caixinha, não faz nada e não avisa | a-validar | C2-R01 |
 | F-372 | média | App inteiro (menu, barra de cima, busca, login, tema) | organização da tela | Caixas a descer com dois números: quando descem mais caixas que o pedido, Painel, Triagem, Resumo do dia e Pallets 3D dizem 3.811 e o Empilhador (tela e folha) diz 3.740 | a-validar | C2-R01 |
 | F-373 | média | Triagem | navegação por teclado | Importar PDFs pelo botão do Painel: depois de importar, o cursor fica perdido no começo da página e o 1º Tab cai na data do Turno | a-validar | C2-R01 |
+| F-374 | média | Segurança e login | não funciona como deveria | Backup com senha de outro PC: quem digita a senha e depois cancela a restauração fica com o login do outro PC ligado neste | a-validar | C2-R01 |
+| F-392 | média | Separação das lojas | não funciona como deveria | Equipe vazia: 'escolher' na Separação abre uma lista vazia sem dizer onde cadastrar os nomes | a-validar | C2-R01 |
+| F-395 | média | Inventário | não funciona como deveria | Inventário: trocar para um código que o app não conhece mantém o nome do produto antigo | a-validar | C2-R01 |
 | F-365 | baixa | Separação das lojas | não funciona como deveria | Item fora da pré: a mensagem da conta fica do número pela metade ("1 unidades dão 0,13 caixas: ficam 1 caixas") com 16 un e 2 cx certas nos campos | a-validar | C2-R01 |
+| F-375 | baixa | Histórico de dias | navegação por teclado | Histórico, Abrir um dia fechado: apertar Enter duas vezes na senha certa fecha a pergunta 'Abrir o turno?' e nada abre | a-validar | C2-R01 |
+| F-376 | baixa | Banco de tara e paletização | navegação por teclado | Restaurar backup protegido: Enter no campo Senha não faz nada, só o botão Abrir | a-validar | C2-R01 |
+| F-377 | baixa | Segurança e login | não funciona como deveria | Ativar o login: continuar apertando Enter em Repita a senha abre uma janela de impressão do código por toque | a-validar | C2-R01 |
+| F-378 | baixa | Segurança e login | layout / visual | Primeira tela: no tema escuro a lua do logotipo some no fundo, e o aviso do Alt+L aparece atrás da tela | a-validar | C2-R01 |
+| F-396 | baixa | Expedição | não funciona como deveria | Importar o mesmo arquivo de memória duas vezes não soma de novo, mas diz '1 loja(s) lançada(s)' | a-validar | C2-R01 |
 
 ## Abertos (14)
 
@@ -413,7 +436,7 @@ Atualizada em 26/12/2026, 08:32 · app v0.29.41 · ciclo 2 · 389 achado(s), 22 
 | F-213 | baixa | Contagem de paletes | não funciona como deveria | Contagem: F5 com número digitado e ainda sem Enter perde esse número | rejeitado | C1-R07 |
 | F-292 | baixa | Modo TV | layout / visual | Modo TV: nomes completos saem cortados com reticências nos rankings, e em "Quem mais fez" some o número de funções | rejeitado | C1-R11 |
 
-## Segurança (16)
+## Segurança (18)
 
 Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e correção ficam em `.tribunal/privado/` (fora do git) e no relatório entregue ao dono do app.
 
@@ -435,6 +458,8 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | S-013 | média | seguranca | corrigido | C2-R01 |
 | S-014 | média | seguranca | aberto | C2-R01 |
 | S-015 | baixa | seguranca | aberto | C2-R01 |
+| S-017 | baixa | seguranca | a-validar | C2-R01 |
+| S-018 | baixa | seguranca | a-validar | C2-R01 |
 
 ## Decisões
 

@@ -1,0 +1,104 @@
+{
+ "nome": "exp-todas-sem-atendida-conf",
+ "objetivo": "\"todas\" em Conf. total num dia sem loja atendida: não lança nada e avisa (F-328) (só teclado)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  },
+  {
+   "js": "const E=expM();E.equipe=['ANA','KELVIN'];mudou();salvarJa();desenhar()",
+   "nome": "equipe ANA e KELVIN"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkN"
+    }
+   },
+   "max": 40
+  },
+  {
+   "digitar": "KEL"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "Conf. total"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "$('qkN').value+' / '+$('qkK').value"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkT"
+    }
+   },
+   "max": 3
+  },
+  {
+   "digitar": "todas"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "($('toast').hidden?'sem aviso':$('toast').textContent)"
+  },
+  {
+   "mostrar": "Object.keys((M.exp.dias['2026-12-18']||{L:{}}).L).length+' loja(s) '+JSON.stringify((M.exp.dias['2026-12-18']||{L:{}}).L)"
+  },
+  {
+   "foto": "lancou"
+  },
+  {
+   "conferir": {
+    "js": "$('qkK').value==='cTot'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "Object.keys((M.exp.dias['2026-12-18']||{L:{}}).L).length===0"
+   }
+  },
+  {
+   "conferir": {
+    "js": "/Nenhuma loja atendida/.test($('toast').textContent)"
+   }
+  }
+ ]
+}

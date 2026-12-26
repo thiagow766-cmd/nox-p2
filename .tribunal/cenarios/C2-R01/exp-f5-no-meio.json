@@ -1,0 +1,75 @@
+{
+ "nome": "exp-f5-no-meio",
+ "objetivo": "F5 no meio de digitar o KG e o Lançar por colaborador: o que já tinha Tab continua; mostra o que acontece com o que ainda estava no campo (atalho: foco no KG da loja 1)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  },
+  {
+   "js": "const E=expM();E.equipe=['ANA','KELVIN'];mudou();salvarJa();desenhar()",
+   "nome": "equipe ANA e KELVIN"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "focar": "#v-expedicao input[data-kg=\"1\"]"
+  },
+  {
+   "digitar": "101"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "202"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "303"
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "JSON.stringify((M.exp.dias['2026-12-18']||{L:{}}).L)"
+  },
+  {
+   "conferir": {
+    "js": "M.exp.dias['2026-12-18'].L['1'].kg===101&&M.exp.dias['2026-12-18'].L['2'].kg===202"
+   }
+  },
+  {
+   "conferir": {
+    "js": "(M.exp.dias['2026-12-18'].L['3']||{}).kg===303"
+   }
+  }
+ ]
+}

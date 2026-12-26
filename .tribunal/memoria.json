@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T11:32:32.969Z",
+ "atualizado": "2026-12-26T11:42:17.763Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -16417,17 +16417,31 @@
    "tela": "seguranca",
    "titulo": "Com o login ligado, apertar F5 ou fechar o app na tela de entrar apaga o turno e todos os cadastros",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:14:51.278Z",
-   "atualizado": "2026-12-26T11:14:51.278Z",
+   "atualizado": "2026-12-26T11:42:17.763Z",
    "historico": [
     {
      "quando": "2026-12-26T11:14:51.278Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T11:37:26.716Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "Vale também com 2 abas: abrir a 2ª, ver a tela de entrar e fechar apaga o que a 1ª gravou (.tribunal/evidencias/C2-R01-seg/duas-abas.txt, caso 3). Na 0.29.40 do repositório local (8825538~1) já perdia ao recarregar pelo navegador e ao fechar a aba; a tecla F5 entrou depois. Saída para quem já perdeu, testada: Cadastros → Backup → 'Cópia guardada: o turno … tinha mais dados' → Restaurar trouxe 157 linhas, Histórico e cadastros da última cópia (final.txt). Risco não testado (nuvem proibida): o estado vazio pode subir para a nuvem e o Drive."
+    },
+    {
+     "quando": "2026-12-26T11:42:17.763Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.42 na branch: salvarJa não grava com S ou M vazios e o F5 não faz nada na tela de entrar. 7 jeitos de sair com recarga real: v0.29.41 perde nos 7, v0.29.42 em nenhum. 65/65 testes. Falta publicar e o Juiz verificar."
     }
    ],
    "ref": [
@@ -17266,13 +17280,19 @@
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:32.969Z",
-   "atualizado": "2026-12-26T11:32:32.969Z",
+   "atualizado": "2026-12-26T11:39:49.709Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:32.969Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T11:39:49.709Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "Visto também em painel-comecar-turno passo 10 e painel-importar-cancelar passos 5 e 7: importando ou desistindo da escolha do arquivo, o cursor fica em campo nenhum na Triagem; dali são 6 Tabs até Importar PDFs (rastros 20261226-112234-painel-comecar-turno e 20261226-113247-painel-importar-cancelar)."
     }
    ],
    "ref": [
@@ -17283,6 +17303,674 @@
    "obtido": "Foco em BODY; Tab → Turno.",
    "evidencia": "cenário .tribunal/cenarios/C2-R01/tri-importar-pelo-painel-foco.json passo 7 a 11 (rastro: .tribunal/evidencias/20261226-112821-tri-importar-pelo-painel-foco/rastro.md); reproduzido 2 vezes",
    "sugestao": "Focar o botão de importar da Triagem no fim da importação."
+  },
+  {
+   "id": "F-374",
+   "tipo": "falha",
+   "tela": "seguranca",
+   "titulo": "Backup com senha de outro PC: quem digita a senha e depois cancela a restauração fica com o login do outro PC ligado neste",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:34:59.140Z",
+   "atualizado": "2026-12-26T11:34:59.140Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:34:59.140Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [],
+   "detalhe": "PC sem login, 20 linhas no turno. Cadastros → Backup → Restaurar backup, arquivo feito com login, senha certa, e na pergunta 'Restaurar backup de …?' a pessoa escolhe Cancelar (o cursor já está nele). Nada é restaurado, mas a barra de cima passa a mostrar o usuário do outro PC. Depois de digitar 1 número em qualquer tela e recarregar, o app pede a senha desse usuário: o turno deste PC foi criptografado com ela, sem ninguém pedir e sem código de recuperação mostrado. Causa: segAbrirBackup (seguranca.js:95) liga o login ao abrir o arquivo, antes da confirmação. Já era assim na 0.29.40; a primeira tela (Restaurar backup) agora leva mais gente a esse caminho.",
+   "esperado": "Cancelar não muda nada; o login do outro PC só passa a valer se a pessoa confirmar Restaurar.",
+   "obtido": "Login ligado com o usuário do backup; na volta, 'pede senha'.",
+   "evidencia": ".tribunal/evidencias/C2-R01-seg/cancelar-restaurar.js e .txt (2x na v0.29.41, 1x na 0.29.40)",
+   "sugestao": "Guardar o login do backup e só ativar dentro do botão Restaurar."
+  },
+  {
+   "id": "F-375",
+   "tipo": "teclado",
+   "tela": "historico",
+   "titulo": "Histórico, Abrir um dia fechado: apertar Enter duas vezes na senha certa fecha a pergunta 'Abrir o turno?' e nada abre",
+   "severidade": "baixa",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:34:59.211Z",
+   "atualizado": "2026-12-26T11:34:59.211Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:34:59.211Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Histórico → Abrir → senha do administrador certa → Enter, Enter (90 ms entre os dois). A 1ª conferência abre a janela 'Abrir o turno de 21/12/2026?', a 2ª termina logo depois e fecha essa janela. A pessoa volta à lista sem aviso e tem que digitar a senha de novo; o registro fica com 'liberou o dia fechado' duas vezes. Causa: turnos.js:71-74, o campo dfS dispara uma conferência por Enter e cada uma chama fecharJanela(). Já era assim na 0.29.40.",
+   "esperado": "O segundo Enter não faz nada enquanto a senha está sendo conferida.",
+   "obtido": "Nenhuma janela aberta, turno não abre.",
+   "evidencia": ".tribunal/evidencias/C2-R01-seg/cancelar-restaurar.txt e enter-segurado.txt item 5 (com 2 e com 3 Enter)",
+   "sugestao": "Travar o botão Liberar durante a conferência."
+  },
+  {
+   "id": "F-376",
+   "tipo": "teclado",
+   "tela": "cadastros",
+   "titulo": "Restaurar backup protegido: Enter no campo Senha não faz nada, só o botão Abrir",
+   "severidade": "baixa",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:34:59.280Z",
+   "atualizado": "2026-12-26T11:34:59.280Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:34:59.280Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Cadastros → Backup → Restaurar backup com arquivo feito com login: a janela 'Backup protegido por senha' abre com o cursor na Senha. Digitar e Enter: nenhuma mensagem, nada abre. É preciso Tab e Enter em Abrir. Nas outras janelas de senha (Entrar, Ativar, Trocar, Dia fechado, Descartar) o Enter confirma.",
+   "esperado": "Enter na senha aciona Abrir (F-343, F-256, F-264).",
+   "obtido": "Nada acontece.",
+   "evidencia": ".tribunal/evidencias/C2-R01-seg/restos.txt, 'Backup com senha pela primeira tela' (7 tentativas)",
+   "sugestao": "O mesmo keydown do adS (turnos.js:88)."
+  },
+  {
+   "id": "F-377",
+   "tipo": "falha",
+   "tela": "seguranca",
+   "titulo": "Ativar o login: continuar apertando Enter em Repita a senha abre uma janela de impressão do código por toque",
+   "severidade": "baixa",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:34:59.354Z",
+   "atualizado": "2026-12-26T11:34:59.354Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:34:59.354Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Depois do Enter que ativa, a janela 'Código de recuperação' abre com o cursor em Imprimir. Quem segura o Enter ou aperta de novo enquanto espera abre uma janela de impressão por toque: 9 Enter a cada 400 ms = 8 janelas; Enter segurado 3 s (33 ms por repetição) = 59 janelas. O código não se perde (Esc e Enter não fecham). O Enter em Repita passou a ativar na v0.29.41 (F-343).",
+   "esperado": "Um Enter repetido não imprime; o Imprimir só responde a um toque novo.",
+   "obtido": "8 e 59 janelas de impressão.",
+   "evidencia": ".tribunal/evidencias/C2-R01-seg/enter-segurado.txt itens 1 e 1b",
+   "sugestao": "Nos botões das janelas, ignorar o clique que vem de Enter repetido (e.repeat) e o primeiro meio segundo depois de abrir."
+  },
+  {
+   "id": "F-378",
+   "tipo": "layout",
+   "tela": "seguranca",
+   "titulo": "Primeira tela: no tema escuro a lua do logotipo some no fundo, e o aviso do Alt+L aparece atrás da tela",
+   "severidade": "baixa",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:34:59.424Z",
+   "atualizado": "2026-12-26T11:34:59.424Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:34:59.424Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Tema escuro, 390 px: a lua do logotipo é preta sobre o cartão quase preto. Com a primeira tela aberta, Alt+L gera o aviso 'Para travar a tela é preciso ligar a senha', mas ele fica atrás dela: a pessoa aperta e não vê nada.",
+   "esperado": "Logotipo visível no escuro; aviso na frente.",
+   "obtido": "Lua preta no preto; aviso invisível (o app diz que está à vista).",
+   "evidencia": "cenários .tribunal/cenarios/C2-R01/seg-portao-390.json passo 1 (foto) e seg-portao-teclas.json passos 17 a 20 (foto 19-alt-l.png)"
+  },
+  {
+   "id": "S-017",
+   "tipo": "seguranca",
+   "tela": "seguranca",
+   "titulo": "Achado de segurança (detalhes no relatório privado)",
+   "severidade": "baixa",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:34:59.493Z",
+   "atualizado": "2026-12-26T11:34:59.493Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:34:59.493Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "S-011"
+   ]
+  },
+  {
+   "id": "S-018",
+   "tipo": "seguranca",
+   "tela": "seguranca",
+   "titulo": "Achado de segurança (detalhes no relatório privado)",
+   "severidade": "baixa",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:34:59.564Z",
+   "atualizado": "2026-12-26T11:34:59.564Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:34:59.564Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "S-012"
+   ]
+  },
+  {
+   "id": "F-379",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Corrigir a data do Turno quando o dia antigo já foi fechado deixa o peso nos dois dias e muda o dia fechado",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:39:41.461Z",
+   "atualizado": "2026-12-26T11:39:41.461Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:39:41.461Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-323"
+   ],
+   "detalhe": "18/12 fechado com o Novo dia. Entra o pedido da noite seguinte, a pessoa responde 'É o mesmo turno', pesa 155 kg na loja 7 e só depois corrige a data para 19/12. O conserto do F-323 não limpa o dia antigo quando ele já está fechado (triagem.js:273). É diferente do F-323, que era o dia aberto.",
+   "esperado": "Os 155 kg só em 19/12 e o dia 18/12 igual ao que foi fechado (Expedição e memória de cálculo guardada).",
+   "obtido": "155 kg em 18/12 e em 19/12: a Expedição soma 610,08 kg no lugar de 455,08; o dia fechado e a memória dele ficaram alterados, sem aviso.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/exp-data-dia-fechado.json, passos 41 a 46 (rastros: .tribunal/evidencias/20261226-111050-exp-data-dia-fechado/rastro.md e 20261226-113335-exp-data-dia-fechado/rastro.md)",
+   "sugestao": "Ao corrigir a data, tirar do dia fechado só o que entrou depois do fechamento, ou perguntar."
+  },
+  {
+   "id": "F-380",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Pedido da noite seguinte entra no dia já fechado antes de a pessoa responder 'Turno novo': a loja nova fica lançada nos dois dias",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:39:41.539Z",
+   "atualizado": "2026-12-26T11:39:41.539Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:39:41.539Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-323"
+   ],
+   "detalhe": "18/12 fechado só com a loja 3. Importa pelo Painel um PDF com a loja 7 e aperta Enter em 'Turno novo: 19/12/2026'. O automático (Pesos THIAGO 1) já tinha sido gravado em 18/12 enquanto a janela estava aberta e não sai.",
+   "esperado": "Escolhido 'Turno novo', o dia 18/12 continua como foi fechado.",
+   "obtido": "18/12 passou de 1 para 2 itens e lojas atendidas, com a loja 7 que não era daquele dia; 19/12 também tem a loja 7. Sem aviso. Alta e não crítica porque não entrou peso, só item e nome.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/exp-data-turno-novo-loja-nova.json, passos 5, 17, 18, 24, 25 (rastros: .tribunal/evidencias/20261226-113220-exp-data-turno-novo-loja-nova/rastro.md e 20261226-113352-exp-data-turno-novo-loja-nova/rastro.md)",
+   "sugestao": "Não sincronizar a Expedição enquanto a pergunta do turno está aberta."
+  },
+  {
+   "id": "F-381",
+   "tipo": "falha",
+   "tela": "cpedidos",
+   "titulo": "Corrigir a data do Turno depois de enviar ao Controle de pedidos deixa o mesmo pedido nos dois dias e dobra a semana",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:39:41.618Z",
+   "atualizado": "2026-12-26T11:39:41.618Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:39:41.618Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-323"
+   ],
+   "detalhe": "Pesa 300,08 kg em 18/12, envia o turno ao Controle de pedidos, corrige a data para 17/12. A Expedição acompanha (F-323), o Controle não.",
+   "esperado": "O pedido num dia só; Relatórios da semana com o mesmo peso da Expedição.",
+   "obtido": "Controle com 146 linhas em 17/12 e 146 em 18/12. Relatório da semana: Expedição 300,08 kg e Controle 600,16 kg enviados, 292 linhas. Sem aviso.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/exp-data-controle-pedidos.json, passos 14, 29, 37 a 39 (rastros: .tribunal/evidencias/20261226-112922-exp-data-controle-pedidos/rastro.md e 20261226-113405-exp-data-controle-pedidos/rastro.md)",
+   "sugestao": "Levar as linhas do turno para a data nova, como a Expedição faz."
+  },
+  {
+   "id": "F-382",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "KG apagado e trazido de volta pelo 'Puxar do dia do app' fica parado: o próximo lote pesado não entra na Expedição",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:39:41.695Z",
+   "atualizado": "2026-12-26T11:39:41.695Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:39:41.695Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-327"
+   ],
+   "detalhe": "Criado pelo conserto do F-327. O KG da loja 1 é apagado, o Puxar traz 300,08 de volta, mas a marca de 'apagado' continua. Pesa mais um lote de 197,1 kg na loja 1. No código de antes dos consertos (commit 9d484e2) o mesmo cenário passa.",
+   "esperado": "Expedição igual à Pesagem: 497,18 kg.",
+   "obtido": "Pesagem 497,18 kg e Expedição 300,08 kg, sem aviso.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/exp-kg-apagado-puxar.json, passos 24, 32, 33, 40 (rastros: .tribunal/evidencias/20261226-111556-exp-kg-apagado-puxar/rastro.md e 20261226-113418-exp-kg-apagado-puxar/rastro.md)",
+   "sugestao": "lancarKg() tirar a marca 'apagado' da loja que recebeu KG (vale também para Importar memória)."
+  },
+  {
+   "id": "F-383",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "KG digitado na loja errada e apagado na hora: o peso daquela loja nunca mais entra na Expedição",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:39:41.774Z",
+   "atualizado": "2026-12-26T11:39:41.774Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:39:41.774Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-327"
+   ],
+   "detalhe": "Criado pelo conserto do F-327. Loja 2 ainda sem pesar: digita um KG, vê que errou, apaga. Depois pesa a loja 2. A marca de 'apagado' é posta mesmo sem haver KG automático antes. No código de antes dos consertos (commit 9d484e2) o mesmo cenário passa.",
+   "esperado": "O peso da loja 2 entra sozinho: Expedição igual à Pesagem (143,79 kg).",
+   "obtido": "Pesagem 143,79 kg e Expedição 0. O único sinal é o alerta 'PESOS SEM KG', que não diz a causa.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/exp-kg-apagado-engano.json, passos 14, 21, 22, 28 a 30 (rastros: .tribunal/evidencias/20261226-111340-exp-kg-apagado-engano/rastro.md e 20261226-113431-exp-kg-apagado-engano/rastro.md)",
+   "sugestao": "Só marcar 'apagado' quando havia KG automático na loja."
+  },
+  {
+   "id": "F-384",
+   "tipo": "falha",
+   "tela": "divergencias",
+   "titulo": "Trazer a planilha de Divergências perde uma de duas reclamações do mesmo produto, nota e loja (Peso e Avaria)",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:39:41.846Z",
+   "atualizado": "2026-12-26T11:39:41.846Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:39:41.846Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-330"
+   ],
+   "detalhe": "F-330 incompleto. A planilha tem 5 reclamações, duas do PATINHO na mesma nota e loja, uma de Peso e uma de Avaria. A comparação de repetidas não olha o tipo (importarDivXlsx).",
+   "esperado": "As 5 reclamações.",
+   "obtido": "'4 divergência(s) trazida(s) · 1 já existiam', com a tela vazia antes; a de Avaria sumiu.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/div-ida-volta.json, passos 7 a 14 (rastros: .tribunal/evidencias/20261226-112456-div-ida-volta/rastro.md e 20261226-113537-div-ida-volta/rastro.md)",
+   "sugestao": "Incluir o tipo na comparação."
+  },
+  {
+   "id": "F-385",
+   "tipo": "falha",
+   "tela": "divergencias",
+   "titulo": "Reclamação sem GTIN aberta e salva fica dobrada quando a mesma planilha é trazida de novo",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:39:41.926Z",
+   "atualizado": "2026-12-26T11:39:41.926Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:39:41.926Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-330",
+    "F-337"
+   ],
+   "detalhe": "Criado pelo conserto do F-330/F-337. Abrir a reclamação preenche o GTIN sozinho e salvar grava; a planilha continua sem GTIN, então a comparação não reconhece. No código de antes dos consertos (commit 9d484e2) o mesmo cenário passa.",
+   "esperado": "'5 já existiam', nada novo.",
+   "obtido": "'1 divergência(s) trazida(s) · 4 já existiam': o CONTRA FILE fica com 2 reclamações iguais.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/div-repetir-editada.json, passos 12, 17, 20 a 24 (rastros: .tribunal/evidencias/20261226-112511-div-repetir-editada/rastro.md e 20261226-113543-div-repetir-editada/rastro.md)",
+   "sugestao": "Comparar pelo código quando um dos lados não tem GTIN."
+  },
+  {
+   "id": "F-386",
+   "tipo": "falha",
+   "tela": "rendimento",
+   "titulo": "Rendimento: a 2ª peça do mesmo tipo na noite substitui a 1ª na Expedição e nos cálculos salvos",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:39:42.009Z",
+   "atualizado": "2026-12-26T11:39:42.009Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:39:42.009Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-332"
+   ],
+   "detalhe": "Criado pelo conserto do F-332. Lança um traseiro de 124,3 kg na loja 1, usa 'Voltar ao padrão', digita outro de 130 kg para a loja 2. O botão já diz 'Atualizar na Expedição'. Não há botão de cálculo novo. No código de antes dos consertos (commit 9d484e2) o mesmo cenário passa.",
+   "esperado": "As duas peças: 254,299 kg na Expedição e 2 cálculos salvos.",
+   "obtido": "Só a 2ª: 130 kg na loja 2. A loja 1 perdeu 124,3 kg e o cálculo salvo sumiu, sem aviso.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/rend-segunda-peca.json, passos 20, 44, 47, 49 (rastros: .tribunal/evidencias/20261226-112548-rend-segunda-peca/rastro.md e 20261226-112719-rend-segunda-peca/rastro.md)",
+   "sugestao": "Um botão 'Nova peça', ou perguntar 'é a mesma peça?' quando loja ou peso mudam depois de lançado."
+  },
+  {
+   "id": "F-387",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Corrigir a data do Turno deixa no dia errado o que foi digitado à mão na Expedição, sem avisar",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:39:42.097Z",
+   "atualizado": "2026-12-26T11:39:42.097Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:39:42.097Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-323"
+   ],
+   "detalhe": "Em 18/12: FIFO KELVIN 3 e 2 e KG 500 na loja 2, à mão. Corrige a data para 17/12. O comentário do código diz que o digitado fica de propósito; falta contar isso a quem está no turno. Não se perde: continua em 18/12.",
+   "esperado": "O digitado vai junto, ou o app avisa que ficou no dia antigo.",
+   "obtido": "17/12 com 300,08 kg; 18/12 continua existindo com 500 kg e 5 itens; a Expedição ainda abre em 18/12. Nenhum aviso.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/exp-data-digitado-a-mao.json, passos 35, 36, 44, 46 (rastros: .tribunal/evidencias/20261226-110902-exp-data-digitado-a-mao/rastro.md e 20261226-113321-exp-data-digitado-a-mao/rastro.md)",
+   "sugestao": "Perguntar 'levar também o que foi digitado à mão?'."
+  },
+  {
+   "id": "F-388",
+   "tipo": "teclado",
+   "tela": "expedicao",
+   "titulo": "Depois da pergunta do KG (24,925 ou 24.925) o cursor some: o próximo número digitado se perde e são 51 Tabs para voltar",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:39:42.176Z",
+   "atualizado": "2026-12-26T11:39:42.176Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:39:42.176Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-326"
+   ],
+   "detalhe": "Acontece com os dois botões e com Esc. Quem digita a coluna KG em sequência continua digitando e o número não entra em loja nenhuma. Também registrado em exp-kg-ponto-seta (passos 14 a 22: o 40 digitado em seguida não foi gravado) e exp-kg-ponto-voltar (51 Tabs até o KG da loja seguinte).",
+   "esperado": "Cursor no KG da loja seguinte.",
+   "obtido": "Cursor em campo nenhum.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/exp-kg-ponto-botoes.json, passos 15, 26, 37 (rastros: .tribunal/evidencias/20261226-111158-exp-kg-ponto-botoes/rastro.md e 20261226-113449-exp-kg-ponto-botoes/rastro.md)",
+   "sugestao": "Depois de redesenhar, devolver o cursor ao KG seguinte."
+  },
+  {
+   "id": "F-389",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "KG com conta e ponto de milhar: 1.130+200 grava 201,13 kg em vez de 1.330, sem perguntar",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:39:42.256Z",
+   "atualizado": "2026-12-26T11:39:42.256Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:39:42.256Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-326",
+    "D-015"
+   ],
+   "detalhe": "Sozinho, 1.130 vale 1.130 (D-015) e 24.925 pergunta (F-326); dentro de uma conta o ponto vira vírgula. O campo anuncia 'Aceita conta: 24,9+101,1'. Já era assim antes dos consertos.",
+   "esperado": "1.330 kg, ou a mesma pergunta.",
+   "obtido": "201,13 kg, sem janela e sem aviso.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/exp-kg-conta-milhar.json, passos 12, 13, 16 (rastros: .tribunal/evidencias/20261226-111226-exp-kg-conta-milhar/rastro.md e 20261226-113508-exp-kg-conta-milhar/rastro.md)",
+   "sugestao": "Aplicar a cada parcela a regra do número sozinho."
+  },
+  {
+   "id": "F-390",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Equipe vazia: 'Lançar por colaborador' grava número sem nome e diz que lançou",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:39:42.334Z",
+   "atualizado": "2026-12-26T11:39:42.334Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:39:42.334Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Aparelho novo, lista de nomes vazia. Lança 5 e 3 em Separador, depois 3 lojas em Conf. unidades.",
+   "esperado": "Não gravar e dizer para cadastrar os nomes em Equipe e lojas.",
+   "obtido": "Separador fica com '5' e '3' sem nome, 'lançado em 2 loja(s)'. Em Conf. unidades diz 'lançado em 3 loja(s)' e não grava nada.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/equipe-vazia-lancar.json, passos 13 a 19, 25 a 29 (rastros: .tribunal/evidencias/20261226-112104-equipe-vazia-lancar/rastro.md e 20261226-113523-equipe-vazia-lancar/rastro.md)",
+   "sugestao": "Recusar quando o nome está vazio."
+  },
+  {
+   "id": "F-391",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Sem conferente automático, 'Puxar do dia do app' credita os pesos ao primeiro nome da equipe",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:39:42.408Z",
+   "atualizado": "2026-12-26T11:39:42.408Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:39:42.408Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Equipe ANA e BRUNO, conferente automático vazio. O Puxar grava 'ANA 1' em Pesos. A janela mostra o nome antes, no meio do texto. Conta nos pontos dela.",
+   "esperado": "Deixar Pesos vazio ou perguntar quem pesou.",
+   "obtido": "Pesos 'ANA 1' na loja 1, sem ANA ter pesado.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/equipe-puxar-sem-conferente.json, passos 13, 15, 17, 19 (rastros: .tribunal/evidencias/20261226-113020-equipe-puxar-sem-conferente/rastro.md e 20261226-113530-equipe-puxar-sem-conferente/rastro.md)",
+   "sugestao": "Tirar o 'primeiro da lista' (expedicao.js:582)."
+  },
+  {
+   "id": "F-392",
+   "tipo": "falha",
+   "tela": "separacao",
+   "titulo": "Equipe vazia: 'escolher' na Separação abre uma lista vazia sem dizer onde cadastrar os nomes",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:39:42.482Z",
+   "atualizado": "2026-12-26T11:39:42.482Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:39:42.482Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Aparelho novo, sem equipe.",
+   "esperado": "Uma linha dizendo para cadastrar em Expedição, Equipe e lojas.",
+   "obtido": "Lista vazia, sem orientação.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/equipe-vazia-separacao.json, passos 10, 12 (rastros: .tribunal/evidencias/20261226-112120-equipe-vazia-separacao/rastro.md e 20261226-112355-equipe-vazia-separacao/rastro.md)",
+   "sugestao": "Mensagem com atalho para Equipe e lojas."
+  },
+  {
+   "id": "F-393",
+   "tipo": "falha",
+   "tela": "relatorios",
+   "titulo": "Lote com peso líquido negativo: Expedição mostra 300,08 kg e Painel, Controle de pedidos e Relatórios mostram 294,4",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:39:42.555Z",
+   "atualizado": "2026-12-26T11:39:42.555Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:39:42.555Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-325"
+   ],
+   "detalhe": "F-325 incompleto. Loja 1 com 300,08 kg e loja 2 com bruto 0,5 (líquido -5,71). O conserto tirou o negativo só do KG da Expedição. Antes todas mostravam 294,37.",
+   "esperado": "O mesmo peso em todas as telas, sem o negativo.",
+   "obtido": "Expedição 300,08; Painel 294,4 (e '2 de 43 pesadas'); Controle com -5,71 na loja 2; Relatório '294 kg enviados'.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/rel-negativo-telas.json, passos 13, 16, 26, 34, 40, 42, 43 (rastros: .tribunal/evidencias/20261226-112807-rel-negativo-telas/rastro.md e 20261226-113555-rel-negativo-telas/rastro.md)",
+   "sugestao": "Tirar o negativo também em linhasControleDia e no resumo do Painel."
+  },
+  {
+   "id": "F-394",
+   "tipo": "falha",
+   "tela": "inventario",
+   "titulo": "Inventário: corrigir o código apaga o fornecedor digitado à mão e as caixas deixam de ser descontadas",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:39:42.629Z",
+   "atualizado": "2026-12-26T11:39:42.629Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:39:42.629Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-336"
+   ],
+   "detalhe": "Criado pelo conserto do F-336. Código 111, fornecedor FC digitado, 500 kg, 10 caixas; corrige o código para 222, que tem FC no Banco de tara (2 kg por caixa). No código de antes dos consertos (commit 9d484e2) o mesmo cenário passa.",
+   "esperado": "Fornecedor FC mantido e tara de 2 kg por caixa (líquido 480).",
+   "obtido": "Fornecedor vazio, sem tara, líquido 500. O aviso fala da tara que falta, não do fornecedor apagado.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/rel-inventario-fornecedor-digitado.json, passos 23, 25 (rastros: .tribunal/evidencias/20261226-113037-rel-inventario-fornecedor-digitado/rastro.md e 20261226-113616-rel-inventario-fornecedor-digitado/rastro.md)",
+   "sugestao": "Só limpar o fornecedor que o app preencheu sozinho."
+  },
+  {
+   "id": "F-395",
+   "tipo": "falha",
+   "tela": "inventario",
+   "titulo": "Inventário: trocar para um código que o app não conhece mantém o nome do produto antigo",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:39:42.701Z",
+   "atualizado": "2026-12-26T11:39:42.701Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:39:42.701Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-336"
+   ],
+   "detalhe": "Código 111 (PRODUTO A) corrigido para 333, sem cadastro. Já era assim antes dos consertos.",
+   "esperado": "Nome vazio ou aviso de código desconhecido.",
+   "obtido": "Linha com código 333 e nome PRODUTO A.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/rel-inventario-codigo-desconhecido.json, passos 20, 22 (rastros: .tribunal/evidencias/20261226-112955-rel-inventario-codigo-desconhecido/rastro.md e 20261226-113610-rel-inventario-codigo-desconhecido/rastro.md)",
+   "sugestao": "Limpar o nome automático quando o código muda."
+  },
+  {
+   "id": "F-396",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Importar o mesmo arquivo de memória duas vezes não soma de novo, mas diz '1 loja(s) lançada(s)'",
+   "severidade": "baixa",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T11:39:42.773Z",
+   "atualizado": "2026-12-26T11:39:42.773Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T11:39:42.773Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-324"
+   ],
+   "detalhe": "O peso fica certo (300 kg). A janela ainda avisa que 'Somar' soma de novo por cima.",
+   "esperado": "'0 lançadas · arquivo já somado antes na loja 20'.",
+   "obtido": "'1 loja(s) lançada(s) · arquivo já somado antes nas lojas 20'.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/exp-importar-mesmo-2x.json, passos 29, 34, 36, 41 (rastros: .tribunal/evidencias/20261226-111953-exp-importar-mesmo-2x/rastro.md e 20261226-113513-exp-importar-mesmo-2x/rastro.md)",
+   "sugestao": "Não contar como lançada a loja pulada."
   }
  ],
  "decisoes": [
