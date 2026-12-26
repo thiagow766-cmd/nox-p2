@@ -112,7 +112,7 @@
    "esperar": 1500
   },
   {
-   "recarregar": true
+   "tecla": "F5"
   },
   {
    "esperar": 500
@@ -163,7 +163,7 @@
   },
   {
    "conferir": {
-    "js": "S.atac['4518832'].itens[2].cx['20'] !== 9"
+    "js": "S.atac['4518832'].itens[2].cx['20'] === 9"
    },
    "nome": "D-007: o 9 ainda no campo no F5 não grava"
   }

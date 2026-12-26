@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 26/12/2026, 08:42 · app v0.29.41 · ciclo 2 · 414 achado(s), 22 decisão(ões), 436 teste(s) salvos
+Atualizada em 26/12/2026, 08:58 · app v0.29.41 · ciclo 2 · 414 achado(s), 22 decisão(ões), 436 teste(s) salvos
 
 ## Onde paramos
 
@@ -553,7 +553,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-059 | Pedidos de atacado | Pedidos de atacado: tirar a Loja 3 da separação pela caixinha Separar (Espaço) e voltar, conferindo Separação e Expedição | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R02/atacado-separar.json |
 | T-060 | Pedidos de atacado | Pedidos de atacado: trocar o Cód. interno só com teclado — código novo, código de outro produto do dia por engano e a correção | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R02/atacado-cod-interno.json |
 | T-061 | Pedidos de atacado | Pedidos de atacado: 'Tirar este pedido do dia' pela janela, só com teclado — onde o cursor começa, Esc, Cancelar, confirmar e para onde o cursor vai | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R02/atacado-tirar-pedido.json |
-| T-062 | Pedidos de atacado | Pedidos de atacado: F5 no meio da conferência — o que foi confirmado fica; o número ainda no campo se perde | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R02/atacado-f5.json |
+| T-062 | Pedidos de atacado | Pedidos de atacado: F5 no meio da conferência — o que foi confirmado fica; o número ainda no campo se perde | passou | claude (falta o Juiz) | C2-R01 | .tribunal/cenarios/C1-R02/atacado-f5.json |
 | T-063 | Pedidos de atacado | Pedidos de atacado: importar o PDF pelo teclado (pelo menu), importar o mesmo PDF de novo e Enter duas vezes depois de importar | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R02/atacado-importar-pdf.json |
 | T-064 | Separação das lojas | Separação: chegar pela busca (Ctrl+K 'separacao'), passar pelos 4 'escolher ▾' sem o Tab prender e marcar quem separou com Enter | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R02/separacao-navegacao.json |
 | T-065 | Separação das lojas | Separação: anotar quem separou as 12 lojas do pedido de exemplo só com teclado e conferir Expedição, Folha de separação e o passo 4 do Painel (caminho do turno) | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R02/separacao-quem-separou-12-lojas.json |

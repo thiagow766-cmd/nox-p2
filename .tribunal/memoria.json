@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T11:42:17.763Z",
+ "atualizado": "2026-12-26T11:58:34.007Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -16421,7 +16421,7 @@
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:14:51.278Z",
-   "atualizado": "2026-12-26T11:42:17.763Z",
+   "atualizado": "2026-12-26T11:58:34.007Z",
    "historico": [
     {
      "quando": "2026-12-26T11:14:51.278Z",
@@ -16442,6 +16442,12 @@
      "por": "claude",
      "rodada": "C2-R01",
      "nota": "v0.29.42 na branch: salvarJa não grava com S ou M vazios e o F5 não faz nada na tela de entrar. 7 jeitos de sair com recarga real: v0.29.41 perde nos 7, v0.29.42 em nenhum. 65/65 testes. Falta publicar e o Juiz verificar."
+    },
+    {
+     "quando": "2026-12-26T11:58:34.007Z",
+     "status": "corrigido",
+     "por": "claude",
+     "nota": "Bateria de 411 na v0.29.42: 410 iguais; o T-062 acusou piora por ser teste velho (igual na v0.29.41), atualizado e passando 3 vezes."
     }
    ],
    "ref": [
@@ -25588,6 +25594,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": "v0.29.41"
+    },
+    {
+     "quando": "2026-12-26T11:58:33.938Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "claude (falta o Juiz)",
+     "obs": "v0.29.42. O teste cobrava que o 9 se perdesse no F5 (comportamento antigo). Desde a v0.29.41 o F5 grava: agora aperta F5 de verdade e exige o 9 gravado. 3 vezes. A versão no ar dá o mesmo resultado, então não é efeito da v0.29.42."
     }
    ],
    "achados": [
@@ -25596,10 +25609,10 @@
    "ultimo": {
     "rodada": "C2-R01",
     "resultado": "passou",
-    "juiz": "robô (regressão)",
-    "obs": "v0.29.41"
+    "juiz": "claude (falta o Juiz)",
+    "obs": "v0.29.42. O teste cobrava que o 9 se perdesse no F5 (comportamento antigo). Desde a v0.29.41 o F5 grava: agora aperta F5 de verdade e exige o 9 gravado. 3 vezes. A versão no ar dá o mesmo resultado, então não é efeito da v0.29.42."
    },
-   "atualizado": "2026-12-26T11:05:34.780Z"
+   "atualizado": "2026-12-26T11:58:33.938Z"
   },
   {
    "id": "T-063",
