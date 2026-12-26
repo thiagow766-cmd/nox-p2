@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T20:03:04.664Z",
+ "atualizado": "2026-12-26T20:06:52.982Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -23143,11 +23143,11 @@
    "tela": "triagem",
    "titulo": "Data do Turno: Ctrl+Z da troca de data não devolve o número que o turno digitou por cima do de outro turno; ele fica no dia errado, sem aviso",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T20:02:11.028Z",
-   "atualizado": "2026-12-26T20:02:11.113Z",
+   "atualizado": "2026-12-26T20:06:52.982Z",
    "historico": [
     {
      "quando": "2026-12-26T20:02:11.028Z",
@@ -23162,6 +23162,14 @@
      "por": "juiz",
      "rodada": null,
      "nota": "reproduzido pelo Juiz duas vezes, só com o teclado na parte testada; o estado de partida foi preparado por código"
+    },
+    {
+     "quando": "2026-12-26T20:06:52.982Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): ao voltar para o dia onde o turno tinha escrito por cima do de outro turno, o lugar é dele de novo, se ninguém mexeu depois; vale no Ctrl+Z e digitando a data. Testes data-por-cima-ctrlz e data-por-cima-volta-digitada; sorteio datas 3.000 sequências sem falha (antes, 6)"
     }
    ],
    "ref": [

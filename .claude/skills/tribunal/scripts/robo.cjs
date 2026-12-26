@@ -585,7 +585,7 @@ async function sorteio() {
     const tipos = {}; r.falhas.slice().sort((a, b) => a.log.length - b.log.length).forEach(f => { const k = f.id || f.m.replace(/[0-9"|:.,-]+/g, '').slice(0, 28); (tipos[k] = tipos[k] || []).push(f); });
     Object.values(tipos).sort((a, b) => !!a[0].conhecido - !!b[0].conhecido).forEach(L => { const f = L[0]; if (f.conhecido) { console.log('  ⚠ ' + L.length + '× já registrado (' + f.id + '): ' + f.m.slice(0, 160)); return; }
       console.log('  ❌ ' + L.length + '×' + (f.id ? ' VOLTOU (' + f.id + ' estava corrigido)' : '') + ': ' + f.m.slice(0, 420) + '\n     sequência ' + f.sequencia + ': ' + f.log.slice(-6).join(' › ').slice(0, 700)); }); });
-  console.log('Repetir uma sequência com o passo a passo: --semente ' + semente + ' --so <número>. Detalhe: ' + path.join(saida, 'sorteio.json')); process.exitCode = R.some(r => r.erroRobo) ? 2 : R.some(r => r.falhas.some(f => !f.conhecido)) ? 1 : 0;
+  console.log((nomes.some(n => n !== 'datas') ? 'Repetir uma sequência de teclado com o passo a passo: --semente ' + semente + ' --so <número>. ' : '') + 'Detalhe: ' + path.join(saida, 'sorteio.json')); process.exitCode = R.some(r => r.erroRobo) ? 2 : R.some(r => r.falhas.some(f => !f.conhecido)) ? 1 : 0;
 }
 
 /* ---------------- principal ---------------- */

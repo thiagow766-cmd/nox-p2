@@ -238,7 +238,7 @@ function levarDoTurno(era, v, X, tinha) {
 }
 /** Muda o turno de dia (data digitada na Triagem ou Ctrl+Z dela). mudar() troca S.turno e o que vem com ele. levar = false: o lançado à mão fica no dia antigo. */
 function mudarTurnoDeDia(era, v, levar, mudar) {
-  const X = doTurnoNoDia(era), tinha = (S.diaTinha || {})[era], B = Object.assign({}, S.diaSobra), desf = levar === 'desfazer';
+  const X = doTurnoNoDia(era), tinha = (S.diaTinha || {})[era], B = Object.assign({}, S.diaSobra), desf = levar === 'desfazer', volta = B[v];
   const L = X && desf ? semDeixado(X, era) : X; limparAutoDia(era); mudar();   // Ctrl+Z: o que já estava deixado neste dia antes da troca continua nele (F-448, 26/12)
   if (diaFechado(v)) guardarDiaAntes(v);
   const D = Object.assign({}, S.diaTinha); delete D[era]; D[v] = fotoSemSobra(v, B[v]); S.diaTinha = D;
@@ -246,7 +246,19 @@ function mudarTurnoDeDia(era, v, levar, mudar) {
   // o que é deste turno e pode ficar no dia antigo (Deixar, ou o dia novo já tinha valor): se a data voltar, continua sendo dele (F-445, 26/12)
   delete B[v]; const resto = Object.keys(B).filter(d => d !== era).sort().map(d => ({ d, txt: doTurnoTxt(sobraViva(d, B[d])) })).filter(o => o.txt).map(o => br(o.d) + ': ' + o.txt).join('; em ');
   if (X) B[era] = JSON.parse(JSON.stringify({ X, base: tinha || null })); else delete B[era]; S.diaSobra = B;
+  if (L && levar) abrirLugar(v, volta, L);
   const out = L && levar ? { txt: doTurnoTxt(L), ficou: levarDoTurno(era, v, L, tinha) } : null; return resto ? Object.assign({ txt: '', ficou: 0 }, out, { resto }) : out;
+}
+/** O turno volta para o dia d, onde tinha escrito por cima do que era de outro turno (B = S.diaSobra[d]). Ao sair, o app devolveu o do outro;
+    se ninguém mexeu ali depois, o lugar é deste turno de novo e o que ele traz (X) entra (F-452, 26/12). */
+function abrirLugar(d, B, X) {
+  if (!B || !B.X || !B.base) return; const igual = (p, q) => JSON.stringify(p) === JSON.stringify(q), dia = expDia(d), c = (M.contagem || {})[d], bc = B.base.cont || {}, m = B.X.cont;
+  if (dia) Object.keys(X.L).forEach(l => { const r = dia.L[l], o = X.L[l], meu = B.X.L[l], x = (B.base.L || {})[l] || {}; if (!r || !meu) return;
+    Object.keys(o).forEach(k => { if (KG_AUTO.indexOf(k) < 0 && meu[k] !== undefined && igual(r[k], x[k])) delete r[k]; });
+    if (!vaz(o.kg) && !vaz(meu.kg) && r.kg === x.kg) KG_AUTO.forEach(k => { delete r[k]; }); });
+  if (!c) return; Object.keys(X.cont.lojas).forEach(l => { if (m.lojas[l] && igual(c.lojas[l], (bc.lojas || {})[l])) delete c.lojas[l]; });
+  if (X.cont.viagens && m.viagens && igual(c.viagens, bc.viagens)) c.viagens = c.viagens.map(w => w.map(() => ({ cam: '', lojas: '' })));
+  ['fech', 'confCracha'].forEach(k => { if (X.cont[k] && m[k] && igual(c[k], bc[k])) delete c[k]; });
 }
 /** Tira de X o que já estava deixado no dia d quando o turno voltou para ele. */
 function semDeixado(X, d) {
