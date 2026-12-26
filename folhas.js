@@ -183,9 +183,9 @@ function empFora() {
     const u = n_(a.uncx) || n_(p.uncx); o.lojas.push(a.loja); o.un += n_(a.un); o.cx += n_(a.cx) || (u > 0 ? Math.ceil(n_(a.un) / u) : 0); });
   return Object.values(out).map(o => { const P = pos(o.lay) && pos(o.alt) ? o.lay * o.alt : null, c = { cx: o.cx || null, P: P && o.cx ? P : null, n: 0, rest: 0 }; if (c.P) { c.n = Math.floor(o.cx / P); c.rest = o.cx % P; } return Object.assign(o, { calc: c }); });
 }
-/* "Conferido" vale para a quantidade que foi conferida: se o pedido mudar, desmarca sozinho (bateria às cegas, 25/12). Marca antiga (1) continua valendo. */
+/* "Conferido" vale para a quantidade que foi conferida: se o pedido mudar, desmarca sozinho (bateria às cegas, 25/12). Marca antiga (sem a quantidade) continua valendo. */
 const empSig = x => 'q' + (x.chave ? n_(x.un) + '/' + n_(x.cx) : n_(x.total));
-const empOk = x => { const v = S.emp[x.chave || x.cod]; return !!v && (v === 1 || v === empSig(x)); };
+const empOk = x => { const k = x.chave || x.cod, q = (S.empQ || {})[k]; return !!S.emp[k] && (!q || q === empSig(x)); };
 const foraPedido = o => (o.un ? nf(o.un) + ' un' : nf(o.cx) + ' cx') + ' · loja ' + ordL(Object.fromEntries(o.lojas.map(l => [l, 1]))).join(', ');
 const foraPallets = o => o.calc.cx == null ? 'falta a quantidade de caixas' : palTxt(o.calc, o.lay, o.alt) || 'falta amarração';
 function desenharFolhaPdf(doc, F, primeira, semMarca) {

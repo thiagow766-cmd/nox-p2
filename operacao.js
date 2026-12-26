@@ -51,7 +51,7 @@ TELAS.empilhador = function () {
   $('v-empilhador').innerHTML = h + ajudaHtml() + dlDesceu() + '<p class="hint">Quem desceu: digite o nome (o começo basta; vírgula para mais de um). Os pallets do produto contam ponto para quem desceu. <b>+</b> = ressuprimento: quando outra pessoa precisou descer mais pallets para completar a demanda, anote “NOME desceu mais N pallets” — esses pallets vão para ela e saem da conta de quem começou.</p>';
 };
 $('v-empilhador').addEventListener('click', e => { if (e.target.closest('#empCp')) { const T = itens(); copiarCodigos(T.filter(i => i.tipo === 'unidade').concat(T.filter(i => i.tipo === 'peso')).map(i => i.cod), 'empilhador'); return; } const b = e.target.closest('#empModo [data-m]'); if (b) { empModo = b.dataset.m; desenhar(); } });
-$('v-empilhador').addEventListener('change', e => { const c = e.target.dataset.emp; if (!c) return; const x = empFora().find(o => o.chave === c) || itens().find(i => i.cod === c); if (e.target.checked) S.emp[c] = x ? empSig(x) : 1; else delete S.emp[c]; mudou(); desenhar(); });
+$('v-empilhador').addEventListener('change', e => { const c = e.target.dataset.emp; if (!c) return; const x = empFora().find(o => o.chave === c) || itens().find(i => i.cod === c); S.empQ = S.empQ || {}; if (e.target.checked) { S.emp[c] = 1; if (x) S.empQ[c] = empSig(x); } else { delete S.emp[c]; delete S.empQ[c]; } mudou(); desenhar(); });
 
 /* Ajudante do empilhador (pedido do dono, 25/12): quadro separado de "Quem desceu", com pontuação própria. */
 function ajudaHtml() {
@@ -459,7 +459,7 @@ function editarFornPeso(k) {
 function pesoErro(t) {
   const col = t.dataset && t.dataset.col; if (!t.dataset.pk || vaz(s_(t.value).trim())) return '';
   if (col !== 'I' && MILHAR.test(t.value.trim())) return milharTxt(t.value.trim()) + ' Corrija ou aperte Esc.';
-  if (col === 'H') { const v = contaV(t.value); return v > 20000 ? 'Peso bruto de ' + nf(v, 0) + ' kg num lote só: confira. Corrija ou aperte Esc.' : v === '' ? 'Conta inválida no peso bruto: use números com + − * / (ex.: 120,5+98,3). Corrija ou aperte Esc.' : v > 0 ? '' : 'Peso bruto: só número maior que zero. Corrija ou aperte Esc.'; }
+  if (col === 'H') { const v = contaV(t.value); return v === '' ? 'Conta inválida no peso bruto: use números com + − * / (ex.: 120,5+98,3). Corrija ou aperte Esc.' : v > 0 ? '' : 'Peso bruto: só número maior que zero. Corrija ou aperte Esc.'; }
   const v = numV(t.value);
   if (col === 'I') return v !== '' && v >= 0 && Number.isInteger(v) ? '' : 'Qtd de caixas: só número inteiro. Corrija ou aperte Esc.';
   return v !== '' && v >= 0 ? '' : 'Só número (ex.: 1,2). Corrija ou aperte Esc.';   // F-272: peso da cx, peças e embalagem

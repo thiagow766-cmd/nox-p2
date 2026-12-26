@@ -33,14 +33,14 @@ function numErro(t) {
 const NUM_TETOS = [
   ['[data-f="caixas"], [data-f="desc"]', 20000, 'caixas'], ['[data-f="uncx"], [data-pf="uncx"]', 1000, 'unidades por caixa'], ['[data-f="lay"], [data-bf="lay"], [data-pf="lay"]', 60, 'caixas por camada'], ['[data-f="alt"], [data-bf="alt"], [data-pf="alt"]', 30, 'camadas'],
   ['[data-f="tara.cx"], [data-bf="cx"], #tlC, #nX, [data-pf$=".pcx"]', 20, 'kg de tara da caixa'], ['[data-f="tara.pcs"], [data-bf="pcs"], #nPc, [data-pf$=".pcs"]', 1000, 'peças por caixa'], ['[data-f="tara.te"], [data-bf="te"], #nT', 2000, 'g por embalagem'],
-  ['[data-f="kgcx"], [data-f="kg"], [data-bf="kgcx"], [data-pf="kgcx"], #mcxCheia, #mcxFinal', 100, 'kg por caixa'], ['[data-ctp], [data-cff$=".reb"], [data-cff$=".cont"], [data-cff$=".pux"], [data-dmp]', 200, 'paletes'], ['#mpA, #mpM', 100, 'kg de palete'], ['[data-rd="quebra"], [data-rc$=".pct"]', 100, '%'], ['[data-df]', 100000, '(confira o número)']];
+  ['[data-f="kgcx"], [data-f="kg"], [data-bf="kgcx"], [data-pf="kgcx"], #mcxCheia, #mcxFinal', 100, 'kg por caixa'], ['[data-ctp], [data-cff$=".reb"], [data-cff$=".cont"], [data-cff$=".pux"], [data-dmp]', 200, 'paletes'], ['#mpA, #mpM', 100, 'kg de palete'], ['[data-rd="quebra"], [data-rc$=".pct"]', 100, '%'], ['[data-df="env"], [data-df="rec"]', 100000, '(confira a quantidade)']];
 function numImpossivel(t, v) {
   const s = v.replace(/R\$|%/g, '').trim(); if (!s) return '';
   const conta = t.matches('[data-kg], [data-rd], [data-rc]');   // campos que fazem conta ("24,9+101,1")
   let n;
   if (conta) n = contaV(s); else if (/^-?(\d{1,3}(\.\d{3})+(,\d+)?|\d+([.,]\d*)?|[.,]\d+)$/.test(s)) n = /,/.test(s) || /^-?\d{1,3}(\.\d{3})+$/.test(s) && t.inputMode === 'numeric' ? Number(s.replace(/\./g, '').replace(',', '.')) : Number(s); else n = '';
   if (n === '' || isNaN(n)) return '"' + v + '" não é um número: não gravei.';
-  if (t.inputMode === 'numeric' && !conta && !Number.isInteger(n)) return '"' + v + '": aqui é número inteiro. Não gravei.';   // antes o valor voltava só depois de o cursor já ter descido
+  if (t.matches('[data-ctp], [data-cff$=".reb"], [data-cff$=".cont"], [data-cff$=".pux"]') && !Number.isInteger(n)) return '"' + v + '": aqui é número inteiro. Não gravei.';   // antes o valor voltava só depois de o cursor já ter descido
   if (n < 0 && !t.matches('[data-f="aj.d"]')) return '"' + v + '" é negativo: não gravei.';
   const teto = NUM_TETOS.find(x => t.matches(x[0]));
   return teto && n > teto[1] ? '"' + v + '" passa de ' + nf(teto[1], 0) + ' ' + teto[2] + ': não gravei.' : '';

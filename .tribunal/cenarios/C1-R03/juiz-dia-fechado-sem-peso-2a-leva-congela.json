@@ -20,6 +20,17 @@
    "js": "importarRecs([{pre:'999',orig:'5',dest:'1',cod:'640058',gtin:'640058',prod:'CONTRA FILE',qPed:100}]);dec('640058').tipo='peso';mudou();desenhar();"
   },
   {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "nome": "janela 'Que turno é este?': vai para 'É o mesmo turno' (v0.29.38)"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 500
+  },
+  {
    "ir": "#peso"
   },
   {

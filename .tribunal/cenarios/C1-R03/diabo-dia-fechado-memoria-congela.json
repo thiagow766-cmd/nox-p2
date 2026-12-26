@@ -47,6 +47,17 @@
    "nome": "2a leva do dia"
   },
   {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "nome": "janela 'Que turno é este?': vai para 'É o mesmo turno' (v0.29.38)"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 500
+  },
+  {
    "ir": "#peso"
   },
   {
