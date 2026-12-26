@@ -1,0 +1,82 @@
+{
+ "nome": "sep-marca-f5-na-hora",
+ "objetivo": "Marcar uma pessoa com Enter e recarregar na hora, com o cursor no botão: a marca não se perde; e o Ctrl+Z seguido de recarregar também fica",
+ "tela": "#separacao",
+ "prep": [
+  "amostra",
+  {
+   "nome": "listas abertas",
+   "js": "S.turnoFixo=true;{const L=dadosSeparacao().map(g=>g.loja);S.colab={[L[0]]:'TOBIAS, KLEBER'};sepAberto[L[0]+'|u']=true}mudou();desenhar()"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "(document.activeElement.dataset||{}).seq==='u'&&document.activeElement.dataset.n==='ROGERIO'"
+   },
+   "max": 300
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 0
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "JSON.stringify(S.colab)+' '+location.hash"
+  },
+  {
+   "conferir": {
+    "js": "Object.values(S.colab||{}).some(x=>/ROGERIO/.test(x))&&location.hash==='#separacao'"
+   }
+  },
+  {
+   "js": "{const l=dadosSeparacao()[0].loja;sepAberto[l+'|u']=true}desenhar()",
+   "nome": "abre a lista de nomes de novo"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "(document.activeElement.dataset||{}).seq==='u'&&document.activeElement.dataset.n==='ANSELMO'"
+   },
+   "max": 300
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "Object.values(S.colab||{}).some(x=>/ANSELMO/.test(x))"
+   }
+  },
+  {
+   "tecla": "Control+z",
+   "pausa": 0
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "JSON.stringify(S.colab)"
+  },
+  {
+   "conferir": {
+    "js": "!Object.values(S.colab||{}).some(x=>/ANSELMO/.test(x))&&Object.values(S.colab||{}).some(x=>/ROGERIO/.test(x))"
+   }
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T21:25:20.657Z",
+ "atualizado": "2026-12-26T22:06:52.984Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -23472,6 +23472,56 @@
    "obtido": "PASSOU em todos, com uma semente e 10 a 14 sequências por tela (datas: 900 a 1.800).",
    "evidencia": ".tribunal/evidencias/C2-R01-juiz/d467025/mut.py; .tribunal/evidencias/C2-R01-juiz/d467025/prova.js; .tribunal/evidencias/C2-R01-juiz/d467025/sorteio-viciado-regra-dura.cjs",
    "sugestao": "datas: tirar o lugar do porCima quando outro muda ali; exigir que o valor do outro volte; usar às vezes números iguais nos dois dias; atualizar o primeiro sorteio. Teclado: comparar o M inteiro e todos os dias; exigir aviso na recusa; exigir 3 campos mudados quando há 3 linhas abaixo; conferir para onde a seta leva; conferir o líquido; conferir qual pessoa mudou."
+  },
+  {
+   "id": "F-459",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Ctrl+Z seguido: o app devolve o cursor ao campo e o segundo Ctrl+Z não volta mais nada, apesar do aviso \"Ctrl+Z de novo volta mais um passo\"",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "claude",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T22:03:40.727Z",
+   "atualizado": "2026-12-26T22:03:40.727Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T22:03:40.727Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Achado ao consertar o F-450. Já existia na versão publicada: depois do primeiro Ctrl+Z o cursor volta para o campo e o app deixa o Ctrl+Z com o campo.",
+   "evidencia": [
+    ".tribunal/cenarios/C2-R01/contagem-ctrlz-seguido.json (falha sem o conserto)"
+   ],
+   "sugestao": "Logo depois de um Ctrl+Z, o seguinte continua voltando passos até a pessoa digitar, clicar ou andar."
+  },
+  {
+   "id": "F-460",
+   "tipo": "falha",
+   "tela": "seguranca",
+   "titulo": "\"Baixar tudo da nuvem\" e entrar pela nuvem num PC novo: com o cursor ainda no campo da senha, a gravação de saída põe os dados velhos por cima dos que acabaram de chegar",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "claude",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T22:06:52.984Z",
+   "atualizado": "2026-12-26T22:06:52.984Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T22:06:52.984Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Achado ao consertar o F-451: a gravação antes de sair da página regrava o que está na memória. Já existe na versão publicada. Só atinge quem usa a nuvem; nada foi testado na nuvem de verdade.",
+   "evidencia": [
+    "simulação local, sem rede (nuvem trocada por funções falsas): v0.29.44 e v0.29.45, dados da nuvem ficaram em 0 de 3 com o cursor no campo e 3 de 3 com o cursor fora"
+   ],
+   "sugestao": "Trava enquanto os dados do PC são trocados: nada da memória vai para o banco."
   }
  ],
  "decisoes": [
@@ -64071,6 +64121,58 @@
     "obs": "Escrito pelo Juiz. Falha na d467025 e passa com o conserto."
    },
    "atualizado": "2026-12-26T20:58:44.190Z"
+  },
+  {
+   "id": "T-685",
+   "nome": "Contagem: três Ctrl+Z seguidos voltam um por vez, com o cursor no campo",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C2-R01/contagem-ctrlz-seguido.json",
+   "criado": "2026-12-26T22:03:40.813Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T22:03:40.813Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Escrito por quem consertou; falta o Juiz. Falha na versão sem o conserto."
+    }
+   ],
+   "achados": [
+    "F-450"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Escrito por quem consertou; falta o Juiz. Falha na versão sem o conserto."
+   },
+   "atualizado": "2026-12-26T22:03:40.813Z"
+  },
+  {
+   "id": "T-686",
+   "nome": "Separação: marcar e recarregar na hora não perde a marca",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/C2-R01/sep-marca-f5-na-hora.json",
+   "criado": "2026-12-26T22:03:40.906Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T22:03:40.906Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Escrito por quem consertou; falta o Juiz. Falha na versão sem o conserto."
+    }
+   ],
+   "achados": [
+    "F-451"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Escrito por quem consertou; falta o Juiz. Falha na versão sem o conserto."
+   },
+   "atualizado": "2026-12-26T22:03:40.906Z"
   }
  ],
  "teclado": {

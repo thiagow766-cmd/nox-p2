@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 26/12/2026, 18:25 · app v0.29.41 · ciclo 2 · 476 achado(s), 24 decisão(ões), 684 teste(s) salvos
+Atualizada em 26/12/2026, 19:06 · app v0.29.41 · ciclo 2 · 478 achado(s), 24 decisão(ões), 686 teste(s) salvos
 
 ## Onde paramos
 
@@ -164,17 +164,19 @@ Atualizada em 26/12/2026, 18:25 · app v0.29.41 · ciclo 2 · 476 achado(s), 24 
 | F-457 | baixa | Triagem | não funciona como deveria | Data do Turno: a janela diz que fica o valor do dia de volta, mas entra o do turno | corrigido | C2-R01 |
 | F-458 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Sorteio do Tribunal: regras frouxas que deixam passar defeito plantado | corrigido | C2-R01 |
 
-## A validar pelo Juiz (7)
+## A validar pelo Juiz (9)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
 | F-424 | alta | Rendimento carne | ideia de teste | Testar: corrigir a data do Turno depois de lançar cortes do Rendimento na Expedição (o corte vai junto ou fica no dia velho?) | a-validar | C2-R01 |
+| F-460 | alta | Segurança e login | não funciona como deveria | "Baixar tudo da nuvem" e entrar pela nuvem num PC novo: com o cursor ainda no campo da senha, a gravação de saída põe os dados velhos por cima dos que acabaram de chegar | a-validar | C2-R01 |
 | F-400 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Robô: reprovar sozinho, em todo teste, quando o cursor se perde, quando o app esconde um erro ou quando as telas mostram pesos diferentes | a-validar | C2-R01 |
 | F-401 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Robô: 'rodízio do campo', a mesma sequência de teclas em qualquer campo de número, mostrando o que mais mudou nos dados além do campo | a-validar | C2-R01 |
 | F-402 | média | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | Dia fechado: guardar os números do fechamento e avisar em vermelho se algum deles mudar sozinho depois | a-validar | C2-R01 |
 | F-403 | média | Segurança e login | acréscimo para ficar mais eficiente | Tela de início e tela de entrar: dizer o que está guardado neste aparelho (turno, hora da última gravação, cópia) e, se o turno sumiu, oferecer a cópia ali | a-validar | C2-R01 |
 | F-404 | média | Segurança e login | acréscimo para ficar mais eficiente | Tela de entrar: voltar ao campo em que a pessoa estava, avisar Caps Lock, ter 'Mostrar senha' e dizer quantos segundos faltam na espera | a-validar | C2-R01 |
 | F-425 | média | Relatórios | ideia de teste | Decidir e testar: produto de peso fixo entra em 'kg enviados' do Relatório, mas não no KG da Expedição (140 kg enviados e Peso 0 no mesmo relatório) | a-validar | C2-R01 |
+| F-459 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Ctrl+Z seguido: o app devolve o cursor ao campo e o segundo Ctrl+Z não volta mais nada, apesar do aviso "Ctrl+Z de novo volta mais um passo" | a-validar | C2-R01 |
 
 ## Abertos (21)
 
@@ -1239,6 +1241,8 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-682 | Triagem | Data do Turno: mesmo número no dia do meio, segunda correção leva o número do turno | passou | - | - | .tribunal/cenarios/C2-R01/u-mesmo-numero-terceiro-dia.json |
 | T-683 | Triagem | Data do Turno: mesmo número nos dois dias, Ctrl+Z devolve o número do turno | passou | - | - | .tribunal/cenarios/C2-R01/u-mesmo-numero-ctrlz.json |
 | T-684 | Triagem | Data do Turno: linha do Frigorífico de outro turno não vai junto | passou | - | - | .tribunal/cenarios/C2-R01/u-frigorifico-de-outro.json |
+| T-685 | Contagem de paletes | Contagem: três Ctrl+Z seguidos voltam um por vez, com o cursor no campo | passou | - | - | .tribunal/cenarios/C2-R01/contagem-ctrlz-seguido.json |
+| T-686 | Separação das lojas | Separação: marcar e recarregar na hora não perde a marca | passou | - | - | .tribunal/cenarios/C2-R01/sep-marca-f5-na-hora.json |
 
 ## Teclado por tela (nota 0 a 5)
 
