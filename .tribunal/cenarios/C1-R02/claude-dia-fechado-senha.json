@@ -38,8 +38,13 @@
    "digitar": "errada"
   },
   {
-   "tecla": "Enter",
-   "espera": {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "conferir": {
     "js": "/Senha errada/.test($('dfMsg').textContent) && S.turno === '2026-12-18'"
    }
   },
@@ -73,8 +78,13 @@
    "digitar": "senha-certa-1"
   },
   {
-   "tecla": "Enter",
-   "espera": {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "conferir": {
     "js": "S.turno === '2026-12-17'"
    }
   },

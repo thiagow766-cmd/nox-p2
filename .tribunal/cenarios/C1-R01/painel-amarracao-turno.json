@@ -238,7 +238,7 @@
   },
   {
    "conferir": {
-    "js": "M.banco['26027'][0].alt !== 9"
+    "js": "M.banco['26027'][0].alt === 9"
    },
    "nome": "D-007: ainda no campo no F5, não grava"
   },

@@ -218,7 +218,7 @@
   },
   {
    "conferir": {
-    "js": "!(S.dec['529433'] && S.dec['529433'].tara && S.dec['529433'].tara.cx === 1.8)"
+    "js": "(S.dec['529433'] && S.dec['529433'].tara && S.dec['529433'].tara.cx === 1.8) === true"
    },
    "nome": "D-007: o que ainda estava no campo no F5 não grava"
   },

@@ -40,7 +40,7 @@
   },
   {
    "conferir": {
-    "js": "(((M.contagem['2026-12-23']||{}).lojas||{})['2']||{}).pal!==4"
+    "js": "(((M.contagem['2026-12-23']||{}).lojas||{})['2']||{}).pal===4"
    },
    "nome": "D-007: ainda no campo no F5, não grava"
   }

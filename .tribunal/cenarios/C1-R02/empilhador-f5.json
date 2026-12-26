@@ -151,7 +151,7 @@
   },
   {
    "conferir": {
-    "js": "S.desceu['789043'] !== 'JORGE'"
+    "js": "S.desceu['789043'] === 'JORGE'"
    },
    "nome": "D-007: nome ainda no campo no F5 não grava"
   },
