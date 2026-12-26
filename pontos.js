@@ -70,11 +70,11 @@ async function recalcularDescidos() {
 function ajudaTurno() { const out = {}; (S.ajuda || []).forEach(a => { const n = normE(a.n); if (!n) return; const p = n_(a.p), o = a.org ? 1 : 0; if (!(p > 0) && !o) return; const x = out[n] = out[n] || { p: 0, org: 0 }; x.p += p; x.org = Math.max(x.org, o); }); return out; }
 function ptsTurno() { const o = { pal: palCalcLojas(), pux: puxTurno(), aut: autTurno() }, aj = ajudaTurno(); if (Object.keys(aj).length) o.aju = aj; return Object.keys(o.pal).length || Object.keys(o.pux).length || Object.keys(o.aut).length || o.aju ? o : null; }
 /* ---------- conta do período ---------- */
-function pallLoja(d, l) { const c = ((M.contagem || {})[d] || { lojas: {} }).lojas[l] || {}, real = n_(c.pal); if (real > 0) return { n: real, real: true }; const calc = n_((((expDia(d) || {}).pts || {}).pal || {})[l]); return { n: calc, real: false }; }
+function pallLoja(d, l) { const c = ((M.contagem || {})[d] || { lojas: {} }).lojas[l] || {}, real = n_(c.pal); if (real > 0 || (c.pal !== undefined && c.pal !== '' && c.pal !== null)) return { n: real, real: true }; const calc = n_((((expDia(d) || {}).pts || {}).pal || {})[l]); return { n: calc, real: false }; }
 function pontosPeriodo(datas, opt) {
   opt = opt || {}; const gd = {}, gD = (n, d, v) => { if (!(v > 0)) return; const o = gd[n] = gd[n] || {}; o[d] = (o[d] || 0) + v; }, diaRuim = {};
   const P = {}, pes = n => P[n] = P[n] || { nome: n, nSep: 0, meta: 0, cons: 0, constancia: null, sepPal: 0, puxPal: 0, ajPal: 0, ajOrg: 0, reb: 0, contF: 0, puxPeso: 0, confPal: 0, confUniPal: 0, confTotPal: 0, confLotes: 0, dAceita: 0, dGrav: 0, dAberta: 0, dSep: 0, dAut: 0, seq: 0, conf: new Set(), err: new Set(), dias: {}, det: [], dg: [] };
-  const eq = new Set((expM().equipe || []).map(normE)), ok = n => eq.has(n);
+  const eq = new Set((expM().equipe || []).concat(expM().saiu || []).map(normE)), ok = n => eq.has(n);   // quem saiu continua contando no que já fez
   const lojasPal = {}, perdidos = [];   // perdidos: pallets que não contaram para ninguém (controle pedido pelo Thiago, 09/12)
   datas.forEach(d => {
     const dia = expDia(d) || { L: {} }, pt = dia.pts || {}, cont = (M.contagem || {})[d] || { lojas: {} };

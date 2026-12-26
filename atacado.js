@@ -42,7 +42,7 @@ function atacImportar(r, arquivo) {
   const daqui = x => x.ped === r.pedido || s_(x.motivo).indexOf('pedido ' + r.pedido + ' tirado do dia') >= 0 || s_(x.motivo).indexOf('desmarcada (pedido ' + r.pedido + ')') >= 0;
   if ((S.excl || []).some(daqui)) S.excl = S.excl.filter(x => !daqui(x));
   S.atac[r.pedido] = { subst: ja ? new Date().toISOString() : '', pedido: r.pedido, forn: r.forn, emissao: r.emissao, arquivo, cd: false, itens: r.prods.map(p => ({ cod: p.plu || p.ref || ('AT' + r.pedido), prod: p.prod, emb: p.emb, ref: p.ref, plu: p.plu, totalPdf: p.totalPdf, pdf: p.pdf, cx: Object.assign({}, p.pdf), fora: {} })) };
-  atacAplicar(r.pedido); return ja;
+  datarTurno(); atacAplicar(r.pedido); return ja;
 }
 /** Refaz as linhas de pedido do dia a partir do que está na tela de atacado (caixas, lojas marcadas, CD). */
 function atacAplicar(ped) {
@@ -70,14 +70,15 @@ TELAS.atacado = function () {
       (A.subst ? '<div class="al"><span class="dot bad"></span><span>Este PDF foi importado de novo às ' + esc(new Date(A.subst).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })) + ' e substituiu o pedido: as correções de antes (caixas, lojas desmarcadas, Cód. interno) voltaram ao que está no PDF. Confira de novo.</span></div>' : '');
     A.itens.forEach((p, k) => {
       const ls = [...new Set(Object.keys(p.pdf).concat(Object.keys(p.cx)))].sort((a, b) => Number(a) - Number(b));
-      const somaPdf = Object.values(p.pdf).reduce((a, b) => a + b, 0), somaSep = ls.reduce((t, l) => t + (p.fora[l] ? 0 : n_(p.cx[l])), 0), somaTela = ls.reduce((t, l) => t + n_(p.cx[l]), 0);
+      const nsT = (S.dec[codDoAtac(p.cod, codsDaPre())] || {}).ns || [];
+      const somaPdf = Object.values(p.pdf).reduce((a, b) => a + b, 0), somaSep = ls.reduce((t, l) => t + (p.fora[l] || nsT.indexOf(l) >= 0 ? 0 : n_(p.cx[l])), 0), somaTela = ls.reduce((t, l) => t + n_(p.cx[l]), 0);
       const okPdf = p.totalPdf == null || Math.abs(somaPdf - p.totalPdf) < 0.001, mud = ls.some(l => n_(p.cx[l]) !== n_(p.pdf[l]));
       const a = 'data-p="' + esc(A.pedido) + '" data-k="' + k + '"';
       h += '<h3>' + esc(p.prod) + '</h3><div class="flds"><label class="f">Cód. interno<input class="in" style="width:17ch" ' + a + ' data-af="cod" value="' + esc(p.cod) + '"></label>' + (naPre(p.cod) ? '<span class="st w">Mesmo código de ' + esc(naPre(p.cod)) + ' (pré de hoje): fica separado — confira</span>' : '') + '<span class="hint">Embalagem: ' + esc(p.emb || '—') + (p.ref ? ' · ref. fornecedor ' + esc(p.ref) : '') + (p.plu ? ' · PLU ' + esc(p.plu) : '') + '</span></div>' +
         '<p>' + (okPdf ? '<span class="st ok">Leitura confere com o total do PDF: ' + nf(somaPdf) + ' cx</span>' : '<span class="st bad">Li ' + nf(somaPdf) + ' cx, o PDF diz ' + nf(p.totalPdf) + ' — confira loja por loja</span>') +
         (mud ? ' <span class="st w">alterado: ' + nf(somaTela) + ' cx na tela</span>' : '') + ' <b>Vai separar: ' + nf(somaSep) + ' cx</b></p>' +
         '<div class="tw"><table class="lt"><thead><tr><th>Separar</th><th>Loja</th><th>Nome</th><th class="n">No PDF</th><th>Caixas</th><th></th></tr></thead><tbody>' +
-        ls.map(l => { const fora = !!p.fora[l], dif = n_(p.cx[l]) !== n_(p.pdf[l]), el = esc(l);
+        ls.map(l => { const fora = !!p.fora[l], dif = n_(p.cx[l]) !== n_(p.pdf[l]), el = esc(l) + (nsT.indexOf(l) >= 0 ? ' <span class="st w">fora hoje</span>' : '');
           return '<tr class="' + (dif ? 'mx' : '') + '"' + (fora ? ' style="opacity:.5"' : '') + '><td><input type="checkbox" ' + a + ' data-al="' + el + '" data-af="sel"' + (fora ? '' : ' checked') + ' aria-label="Separar para a loja ' + el + '"></td><td>Loja ' + el + '</td><td>' + esc((S.lojasNome || {})[l] || '') + '</td><td class="n">' + (p.pdf[l] === undefined ? '—' : nf(p.pdf[l])) + '</td>' +
             '<td><button class="pm" ' + a + ' data-al="' + el + '" data-at="m">−</button> <input class="in" inputmode="numeric" ' + a + ' data-al="' + el + '" data-af="cx" value="' + esc(vaz(p.cx[l]) ? '' : p.cx[l]) + '"> <button class="pm" ' + a + ' data-al="' + el + '" data-at="p">+</button></td><td>' + (dif ? '<button class="ac" ' + a + ' data-al="' + el + '" data-at="volta">Voltar ao PDF (' + nf(p.pdf[l] || 0) + ')</button>' : '') + '</td></tr>'; }).join('') +
         '</tbody></table></div><div class="flds" style="margin-top:8px"><label class="f">Adicionar loja<input class="in" id="nl_' + esc(A.pedido) + '_' + k + '" inputmode="numeric" placeholder="nº" list="atLojasDl" autocomplete="off"></label><label class="f">Caixas<input class="in" id="nq_' + esc(A.pedido) + '_' + k + '" inputmode="numeric"></label><button class="bt sm" ' + a + ' data-at="add">Adicionar</button><button class="bt sm" ' + a + ' data-at="tudoPdf">Voltar tudo ao PDF</button></div>';
@@ -112,6 +113,7 @@ $('v-atacado').addEventListener('click', e => {
     if (!(Number(nl) > 0) || !(q > 0)) { aviso('Informe o número da loja e as caixas.', 'bad'); return; }
     const poe = () => { p.cx[nl] = (n_(p.cx[nl]) || 0) + q; delete p.fora[nl]; atacAplicar(A.pedido); desenhar(); };
     // F-065 (20/12): loja que não tem pedido hoje pede confirmação (ex.: 122 no lugar de 12)
+    if (p.fora[nl] && n_(p.cx[nl]) > 0) { janela('A loja ' + nl + ' está desmarcada', '<p>Ela já tem ' + nf(n_(p.cx[nl])) + ' cx neste pedido, sem separar. Qual é a quantidade certa?</p>', [['Ficar com ' + nf(q), 'pri', () => { p.cx[nl] = q; delete p.fora[nl]; atacAplicar(A.pedido); desenhar(); }], ['Somar: ' + nf(n_(p.cx[nl]) + q), '', poe], ['Cancelar', '', null]]); return; }
     if (atLojasDia().indexOf(nl) < 0) { janela('A loja ' + nl + ' não tem pedido hoje', '<p>Nenhum pedido de hoje vai para a loja ' + esc(nl) + '. Confira o número: é ela mesmo?</p>', [['Adicionar a loja ' + nl, 'dng', poe], ['Cancelar', '', null]]); return; }
     poe(); return; }
   atacAplicar(A.pedido); desenhar();

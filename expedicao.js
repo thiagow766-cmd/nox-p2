@@ -130,7 +130,7 @@ function syncExpTurno() {
   lojas.forEach(l => { const p = P[l] || {}, a = A[l] = A[l] || {}, r = dia.L[l] = dia.L[l] || {};
     const novo = { sep: p.sepTxt || '', atac: p.atacTxt || '', pesos: p.pesosTxt || '', cUni: p.cUniTxt || '', cTot: p.cTotTxt || '', kg: p.kg ? Math.round(p.kg * 1000) / 1000 : '' };
     ['sep', 'atac', 'pesos', 'cUni', 'cTot'].forEach(k => { const atual = normE(r[k] || ''); if (!atual || (!fech && atual === normE(a[k] || ''))) { if (normE(novo[k]) !== atual) { if (novo[k]) r[k] = novo[k]; else delete r[k]; n++; } a[k] = novo[k]; } });
-    if (vaz(r.kg) || (!fech && r.kg === a.kg)) { if (r.kg !== novo.kg) { if (novo.kg !== '') { r.kg = novo.kg; r.lotes = p.lotes || 0; r.arqs = [p.arq]; r.nota = p.arq + '\n' + (p.linhas || []).join('\n'); } else { delete r.kg; delete r.lotes; delete r.arqs; delete r.nota; } n++; } a.kg = novo.kg; }
+    if (!a.apagado && (vaz(r.kg) || (!fech && r.kg === a.kg))) { if (r.kg !== novo.kg) { if (novo.kg !== '') { r.kg = novo.kg; r.lotes = p.lotes || 0; r.arqs = [p.arq]; r.nota = p.arq + '\n' + (p.linhas || []).join('\n'); } else { delete r.kg; delete r.lotes; delete r.arqs; delete r.nota; } n++; } a.kg = novo.kg; }
     syncConfPeso(r);
     if (!Object.keys(r).length) delete dia.L[l]; if (!Object.values(a).some(v => v !== '' && v !== undefined)) delete A[l]; });
   if (!Object.keys(A).length) delete dia.auto;
@@ -508,6 +508,7 @@ function lancarRapido() {
   if (quebrado) { aviso('"' + quebrado[0] + '": itens são número inteiro. Nada foi lançado; separe as lojas com espaço.', 'bad'); return; }
   const dia = expDia(expData, true), X = calcExp(dia), todas = X.L.filter(x => x.itens !== '' || x.kg).map(x => x.loja), lojas = expM().lojas, err = [], feitas = [];
   let itens = [];
+  if (/^todas$/i.test(txt) && !todas.length && EXP_CONF.indexOf(expQk.k) >= 0) { aviso('Nenhuma loja atendida neste dia: nada a lançar.', 'bad'); return; }
   if (/^todas$/i.test(txt)) itens = (todas.length ? todas : lojas).map(l => ({ l, q: qp }));
   else txt.split(/[\s,;]+/).filter(Boolean).forEach(tk => { const m = tk.match(/^(\d+)(?:[:=x\-](\d+))?$/i); if (!m) { err.push(tk); return; } itens.push({ l: String(Number(m[1])), q: m[2] ? Number(m[2]) : qp }); });
   itens.forEach(x => { if (lojas.indexOf(x.l) < 0) { err.push('loja ' + x.l); return; } if (!conf && x.q == null) { err.push(x.l + ' sem itens'); return; }
@@ -611,6 +612,7 @@ $('v-expedicao').addEventListener('change', e => {
       const poe = n => { r.kg = n; dia.L[l] = r; salvar(); atualizarDia(); };
       janela('KG da loja ' + esc(l), '<p>Você digitou <b>' + esc(raw) + '</b>. Qual é o certo?</p>', [[raw.replace('.', ',') + ' kg', 'pri', () => poe(Number(raw))], [nf(v, 0) + ' kg', '', () => poe(v)], ['Cancelar', '', null]]); return; }
     if (v > 50000) aviso('KG muito alto para uma loja: ' + nf(v, 0) + ' kg. Confira.', 'bad');   // F-165
+    const au = (dia.auto || {})[l]; if (au) { if (v > 0) delete au.apagado; else au.apagado = 1; }   // o que a pessoa apagou fica apagado
     if (v > 0) r.kg = Math.round(v * 1000) / 1000; else { delete r.kg; delete r.lotes; delete r.arqs; delete r.nota; } if (!Object.keys(r).length) delete dia.L[l]; salvar(); atualizarDia(); return; }
   if (t.id === 'expDs') { expData = t.value; expSel = null; desenhar(); return; }
   if (t.id === 'mesSel') { expMes = t.value; desenhar(); return; }

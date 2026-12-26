@@ -109,7 +109,7 @@ const FOLHAS = {
     const rows = [R(['UNITÁRIO — separar hoje', String(g('unidade').length), somaPedido(g('unidade')), String(lj(g('unidade'))), nf(cx(g('unidade'))), '', '']),
       R(['PESO — separar hoje', String(g('peso').length), somaPedido(g('peso')), String(lj(g('peso'))), nf(cx(g('peso'))), g('peso').length ? nf(kgEst, 1) : '', LP.length ? nf(kgLiq, 1) + ' (' + pes.length + ' de ' + LP.length + ' lotes)' : '']),
       R(['NÃO SEPARAR HOJE', String(NS.length), somaTudo(NS), String(new Set(NS.flatMap(i => Object.keys(i.todas))).size), '', '', ''])];
-    if (FA.length) rows.push(R(['FORA DA PRÉ (item forçado)', String(FA.length), nf(FA.reduce((a, x) => a + n_(x.un || x.cx), 0)), String(new Set(FA.map(x => x.loja)).size), nf(FA.reduce((a, x) => a + n_(x.cx), 0)), '', '']));
+    if (FA.length) rows.push(R(['FORA DA PRÉ (item forçado)', String(FA.length), nf(FA.reduce((a, x) => a + n_(x.un), 0)) + (FA.some(x => !n_(x.un)) ? ' + ' + nf(FA.reduce((a, x) => a + (n_(x.un) ? 0 : n_(x.cx)), 0)) + ' cx' : ''), String(new Set(FA.map(x => x.loja)).size), nf(FA.reduce((a, x) => a + n_(x.cx), 0)), '', '']));
     if (g('').length) rows.push(R(['SEM CLASSIFICAR (fora das folhas)', String(g('').length), somaPedido(g('')), String(lj(g(''))), '', '', '']));
     rows.push(R(['Volumes a separar hoje (Unitário + Peso)', '', somaPedido(g('unidade').concat(g('peso'))), '', nf(cx(g('unidade')) + cx(g('peso'))), '', ''], 'tot'));
     const excl = naoSeparadosTurno().filter(x => x.motivo !== 'Não separar hoje (produto)').map(x => R([x.cod, x.prod, 'Loja ' + x.loja + ' (' + x.q + ')', x.por ? x.por + (x.em ? ' ' + new Date(x.em).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '') : '']));

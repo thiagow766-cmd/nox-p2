@@ -120,7 +120,7 @@ function focoInv(i, k) { setTimeout(() => { const el = document.querySelector('#
 $('v-inventario').addEventListener('input', e => {
   const t = e.target, k = t.dataset.ik; if (!k) return; const i = Number(t.dataset.ii), r = invAtual().linhas[i]; if (!r) return;
   r.man = r.man || {};
-  if (INV_NUM.indexOf(k) >= 0) r[k] = numInv(t.value); else if (k === 'cod') r[k] = cod_(t.value.replace(/\D/g, '')); else r[k] = s_(t.value).trim();
+  if (INV_NUM.indexOf(k) >= 0) r[k] = numInv(t.value); else if (k === 'cod') { const c = cod_(t.value.replace(/\D/g, '')); if (c !== r[k]) { r.forn = ''; r.man = r.man || {}; delete r.man.prod; } r[k] = c; } else r[k] = s_(t.value).trim();
   if (INV_AUTO.indexOf(k) >= 0) r.man[k] = t.value.trim() !== '';   // apagar o campo devolve para o automático
   if (k === 'cod' || k === 'forn' || INV_AUTO.indexOf(k) >= 0) autoInv(r);
   atualizarLinhaInv(i); salvar();

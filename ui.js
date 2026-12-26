@@ -15,6 +15,7 @@ function rota() {
   if (typeof treinoAoAbrir === 'function') treinoAoAbrir(v);
 }
 function desenhar() {
+  if (typeof turnoEmDia === 'function' && turnoEmDia() && $('turno')) $('turno').value = S.turno;
   if (!S || !M) return;   // ainda carregando os dados
   const ativo = document.activeElement, foco = chaveFoco(ativo), sel = foco && ativo.selectionStart != null ? [ativo.selectionStart, ativo.selectionEnd] : null, viaAntes = naTela(ativo);
   // botão, link ou título de bloco que pode sumir ao redesenhar: guarda também os próximos (o cursor não se perde, 18/12)

@@ -626,6 +626,7 @@ function painel() {
   M.hm.slice().reverse().forEach(r => { if (r[0] === ult && r[11] && !visto[r[1]]) { visto[r[1]] = 1; const v = r[7] !== '' && Number(r[7]) !== 0 ? Number(r[7]) : Number(r[10]); alertas.push(['bad', 'Caixa mudou ' + (v > 0 ? '+' : '') + Math.round(v * 100) + '%', r[1] + ' ' + r[2], 'Conferir com o fornecedor; se for caixa nova, trocar a média (' + ult + ')']); } });
   LP.forEach(g => g.linhas.forEach(x => { const q = 'Loja ' + x.loja + ' · pré ' + x.pre + ' · ' + x.cod + ' ' + x.prod;
     if (x.st === 'neg') alertas.push(['bad', 'Peso líquido negativo', q, 'Conferir tara do palete, da caixa e da embalagem']); else if (x.st === 'fora') alertas.push(['warn', x.semMedia ? 'Peso estranho por caixa' : 'Peso fora de 10%', q, 'Pesar de novo ou conferir a quantidade de caixas']); }));
+  grp.unidade.forEach(i => { const p = i.calc && i.calc.aviso ? i.calc.aviso.precisa : i.calc && i.calc.cx; if (!vaz(i.caixas) && p > Number(i.caixas)) alertas.push(['warn', 'Faltam ' + (p - Number(i.caixas)) + ' cx', i.prod, 'Conferir as caixas que desceram']); });
   grp.peso.forEach(i => { if (vaz(i.caixas) || !pos(i.kgcx)) return; const a = alocar({ lojas: i.lojas, kg: i.kg, aj: i.aj, kgcx: i.kgcx, caixas: 0, lay: 0 }); if (a.precisa > Number(i.caixas)) alertas.push(['warn', 'Faltam ' + (a.precisa - Number(i.caixas)) + ' cx', i.cod + ' ' + i.prod, 'Desceram ' + Number(i.caixas) + ' de ' + a.precisa + ' caixas do pedido']); });
   const pend = []; T.forEach(i => { if (i.tipo !== 'peso' && i.tipo !== 'unidade') return; const f = faltaCadastro(i); if (f) pend.push([i.cod, i.prod, i.tipo === 'peso' ? 'Peso' : pesoFixo(i) ? 'Unitário · peso fixo' : 'Unitário', f]); });
   return { nPre, nL, nP: T.length, resumo, tot, passos, alertas, pend, grp };
@@ -686,15 +687,25 @@ function arquivarDia() {
   const T = itens(), LP = linhasPeso(), pT = LP.reduce((t, g) => t + g.linhas.length, 0), pO = LP.reduce((t, g) => t + g.linhas.filter(x => !vaz(x.H)).length, 0);
   const c = t => T.filter(i => i.tipo === t).length, ped = {};
   T.forEach(i => { ped[i.cod] = { prod: i.prod, tipo: i.tipo, lojas: i.todas, ns: i.ns, cx: i.calc.cx, porLoja: i.calc.porLoja }; });
+  M.hist = M.hist.filter(h => h.turno !== turnoBR());   // dia reaberto e fechado de novo: fica o resumo mais novo
   M.hist.push({ data: new Date().toLocaleString('pt-BR'), turno: turnoBR(), linhas: S.recs.length, produtos: T.length, lojas: new Set(S.recs.filter(r => n_(r.qPed) > 0).map(r => r.dest)).size, uni: c('unidade'), peso: c('peso'), nao: c('nao_separar'), sem: c(''), pesadas: pO + '/' + pT, mc: S.mcTs, ped });
   if (M.hist.length > 400) M.hist = M.hist.slice(-400);
 }
 function lembrarGtin(recs) { M.gtin = M.gtin || {}; (recs || S.recs).forEach(r => { const g = cod_(r.gtin), c = cod_(r.cod); if (g && c && g !== c) M.gtin[g] = { cod: c, prod: s_(r.prod) }; }); }
-function novoDia(med) { if (typeof guardarTurno === 'function') guardarTurno('Novo dia'); (((M.memHist || {})[S.turno] || {}).lojas || []).forEach(g => g.itens.forEach(i => delete i.aberto)); lembrarGtin(); itens(true).forEach(i => bancarItem(S.mediasEm ? Object.assign({}, i, { kgcx: '' }) : i)); if (med && med.L && med.L.length) { try { aplicarMedias(med.L, !!med.trocar); } catch (e) { console.error(e); } } if (S.recs.length && typeof cpEnviar === 'function') { try { cpEnviar(); } catch (e) { console.error(e); } } arquivarDia(); try { guardarMemoriaDia(); } catch (e) { console.error(e); } const r = S.resp; S = diaNovo(); S.resp = r; mudou(); salvarJa(); undoZerar(); }
+function novoDia(med) { const msg = $('msg'); if (msg) { msg.textContent = ''; msg.className = 'msg'; } if (typeof guardarTurno === 'function') guardarTurno('Novo dia'); (((M.memHist || {})[S.turno] || {}).lojas || []).forEach(g => g.itens.forEach(i => delete i.aberto)); lembrarGtin(); itens(true).forEach(i => bancarItem(S.mediasEm ? Object.assign({}, i, { kgcx: '' }) : i)); if (med && med.L && med.L.length) { try { aplicarMedias(med.L, !!med.trocar); } catch (e) { console.error(e); } } if (S.recs.length && typeof cpEnviar === 'function') { try { cpEnviar(); } catch (e) { console.error(e); } } arquivarDia(); try { guardarMemoriaDia(); } catch (e) { console.error(e); } const r = S.resp; S = diaNovo(); S.resp = r; mudou(); salvarJa(); undoZerar(); }
 
 /* ---------- importação ---------- */
 /* Novo dia e o pedido seguinte antes das 6h: o turno novo pegava a data do que acabou de fechar, e o Controle de pedidos
    dele era substituído no próximo Novo dia (25/12). Quando a data já foi fechada, o app pergunta. */
+if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('beforeunload', () => { const a = document.activeElement; if (a && a.matches && a.matches('input, textarea') && a.blur) { a.blur(); if (typeof salvarJa === 'function') salvarJa(); } });
+/** Turno vazio (sem pedido nem data escolhida) acompanha o relógio: depois de um Novo dia antes das 6h ele ficava na data
+    já fechada, e a contagem da noite seguinte gravava por cima da de ontem. */
+function turnoEmDia() {
+  if (!S || S.turnoFixo || (S.recs || []).length || (S.fora || []).length || !(S.turno < turnoHoje())) return false;
+  S.turno = turnoHoje(); salvar(); return true;
+}
+/** A data entra com o primeiro pedido do turno (pré ou atacado). */
+function datarTurno() { if (!S.turnoFixo) { S.turno = turnoHoje(); S.turnoFixo = true; if (turnoJaFechado(S.turno)) setTimeout(perguntarTurno, 0); } }
 function turnoJaFechado(t) { return (M.hist || []).some(h => h.turno === br(t)); }
 function diaSeguinte(iso) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10); }
 function perguntarTurno() {
@@ -703,13 +714,18 @@ function perguntarTurno() {
     [['Turno novo: ' + br(novo), 'pri', () => { S.turno = novo; mudou(); desenhar(); }], ['É o mesmo turno de ' + br(atual), '', null]], 0);
 }
 function importarRecs(recs) {
-  const tem = {}; S.recs.forEach(r => { tem[r.pre + '|' + r.cod] = 1; }); let n = 0, dup = 0;
-  recs.forEach(r => { const k = s_(r.pre) + '|' + s_(r.cod); if (tem[k]) { dup++; return; } if (!(n_(r.qPed) > 0)) return; tem[k] = 1;
+  const tem = {}; S.recs.forEach(r => { if (!r.atac) tem[r.pre + '|' + r.cod] = r; }); let n = 0, dup = 0; const mud = [];
+  const antes = new Set(S.recs.filter(r => !r.atac).map(r => r.cod));
+  recs.forEach(r => { const k = s_(r.pre) + '|' + s_(r.cod); const ja = tem[k];
+    if (ja) { if (ja.seq !== recs && n_(r.qPed) !== n_(ja.qPed) && s_(r.dest) === s_(ja.dest)) mud.push({ r: ja, para: n_(r.qPed) }); else dup++; return; }
+    if (!(n_(r.qPed) > 0)) return; tem[k] = { seq: recs, qPed: n_(r.qPed), dest: s_(r.dest) };
     S.recs.push({ pre: s_(r.pre), orig: s_(r.orig), dest: s_(r.dest), cod: s_(r.cod), gtin: s_(r.gtin), prod: s_(r.prod), qPed: n_(r.qPed) }); n++;
-    const d = dec(s_(r.cod)); if (!d.tipo && M.mem[s_(r.cod)] && M.mem[s_(r.cod)].tipo) { d.tipo = M.mem[s_(r.cod)].tipo; if (d.tipo === 'peso' && !vaz(M.mem[s_(r.cod)].kg)) d.kg = M.mem[s_(r.cod)].kg; if (M.mem[s_(r.cod)].pf) d.pf = 1; } });
-  if (n && !S.turnoFixo) { S.turno = turnoHoje(); S.turnoFixo = true; if (turnoJaFechado(S.turno)) setTimeout(perguntarTurno, 0); }
+    const d = dec(s_(r.cod)); if (d.atac && !antes.has(s_(r.cod))) { delete d.atac; delete d.tipo; if (Number(d.uncx) === 1) delete d.uncx; }   // o atacado chegou antes: o tipo era dele
+    if (!d.tipo && M.mem[s_(r.cod)] && M.mem[s_(r.cod)].tipo) { d.tipo = M.mem[s_(r.cod)].tipo; if (d.tipo === 'peso' && !vaz(M.mem[s_(r.cod)].kg)) d.kg = M.mem[s_(r.cod)].kg; if (M.mem[s_(r.cod)].pf) d.pf = 1; } });
+  if (n) datarTurno();
+  if (n && S.atac) Object.keys(S.atac).forEach(p => atacAplicar(p));   // com a pré no dia, o atacado do mesmo código vai para a linha própria
   lembrarGtin(); mudou(); if (n) undoZerar();   // F-023 (25/12, decisão do dono): Ctrl+Z não desfaz importação; para tirar, só pelo Novo dia
-  return { n, dup };
+  return { n, dup, mud };
 }
 
 /* ---------- conferência de fornecedor e tara com o banco ---------- */
