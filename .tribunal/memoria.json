@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T15:12:34.024Z",
+ "atualizado": "2026-12-26T15:23:33.793Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -696,8 +696,175 @@
     "painel"
    ],
    "inicio": "2026-12-26T10:49:26.454Z",
-   "fim": null,
-   "appVersao": "v0.29.41"
+   "fim": "2026-12-26T15:23:33.793Z",
+   "appVersao": "v0.29.41",
+   "resumo": "Reteste da v0.29.41 às cegas e dos consertos. A perda do turno ao sair na tela de entrar foi publicada na v0.29.42; as outras correções (v0.29.43 e v0.29.44) estão na branch de trabalho, à espera do dono. Bateria: 607 de 633 passam; 23 falhas já registradas no app.",
+   "testes": 216,
+   "validos": 215,
+   "refeitos": 1,
+   "inconclusivos": 0,
+   "proximos": [
+    "Juiz: F-443, F-444 e o teste div-puxar-lista-turno-seta",
+    "Consertar o que o dono escolher (F-387, F-410, F-426, F-414, F-436, F-389, F-355, F-429, F-431…)",
+    "Julgar aos poucos os consertos do 1º ciclo que ainda estão só como corrigido",
+    "Medir Triagem, atacado e Painel com o mapa e pedido carregado"
+   ],
+   "achados": [
+    "F-301",
+    "F-302",
+    "F-303",
+    "F-304",
+    "F-305",
+    "F-306",
+    "F-307",
+    "F-308",
+    "F-309",
+    "F-310",
+    "F-311",
+    "F-312",
+    "F-313",
+    "F-314",
+    "F-315",
+    "F-316",
+    "F-317",
+    "F-318",
+    "F-319",
+    "F-320",
+    "F-321",
+    "F-322",
+    "F-323",
+    "F-324",
+    "F-325",
+    "F-326",
+    "F-327",
+    "F-328",
+    "F-329",
+    "F-330",
+    "F-331",
+    "F-332",
+    "F-333",
+    "F-334",
+    "F-335",
+    "F-336",
+    "F-337",
+    "F-338",
+    "F-339",
+    "F-340",
+    "F-341",
+    "F-342",
+    "F-343",
+    "S-010",
+    "S-011",
+    "S-012",
+    "S-013",
+    "S-014",
+    "S-015",
+    "F-344",
+    "F-345",
+    "S-016",
+    "F-346",
+    "F-347",
+    "F-348",
+    "F-349",
+    "F-350",
+    "F-351",
+    "F-352",
+    "F-353",
+    "F-354",
+    "F-355",
+    "F-356",
+    "F-357",
+    "F-358",
+    "F-359",
+    "F-360",
+    "F-361",
+    "F-362",
+    "F-363",
+    "F-364",
+    "F-365",
+    "F-366",
+    "F-367",
+    "F-368",
+    "F-369",
+    "F-370",
+    "F-371",
+    "F-372",
+    "F-373",
+    "F-374",
+    "F-375",
+    "F-376",
+    "F-377",
+    "F-378",
+    "S-017",
+    "S-018",
+    "F-379",
+    "F-380",
+    "F-381",
+    "F-382",
+    "F-383",
+    "F-384",
+    "F-385",
+    "F-386",
+    "F-387",
+    "F-388",
+    "F-389",
+    "F-390",
+    "F-391",
+    "F-392",
+    "F-393",
+    "F-394",
+    "F-395",
+    "F-396",
+    "F-397",
+    "F-398",
+    "F-399",
+    "F-400",
+    "F-401",
+    "F-402",
+    "F-403",
+    "F-404",
+    "F-405",
+    "F-406",
+    "F-407",
+    "F-408",
+    "F-409",
+    "F-410",
+    "F-411",
+    "F-412",
+    "F-413",
+    "F-414",
+    "F-415",
+    "F-416",
+    "F-417",
+    "F-418",
+    "F-419",
+    "F-420",
+    "F-421",
+    "F-422",
+    "F-423",
+    "F-424",
+    "F-425",
+    "F-426",
+    "F-427",
+    "F-428",
+    "F-429",
+    "F-430",
+    "F-431",
+    "F-432",
+    "F-433",
+    "F-434",
+    "F-435",
+    "F-436",
+    "F-437",
+    "F-438",
+    "F-439",
+    "F-440",
+    "F-441",
+    "F-442",
+    "F-443",
+    "F-444"
+   ],
+   "arquivo": "rodadas/C2-R01.md"
   }
  ],
  "achados": [
@@ -938,11 +1105,11 @@
    "tela": "geral",
    "titulo": "Esc não desfaz o que foi digitado no campo (Pesagem)",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "preparacao",
    "rodada": null,
    "criado": "2026-12-18T04:52:49.739Z",
-   "atualizado": "2026-12-25T17:07:50.121Z",
+   "atualizado": "2026-12-26T15:20:05.593Z",
    "historico": [
     {
      "quando": "2026-12-18T04:52:49.739Z",
@@ -1003,6 +1170,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.26-28; regressão completa de 25/12 e correção dos 5 testes; falta o Juiz verificar"
+    },
+    {
+     "quando": "2026-12-26T15:20:05.593Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "commit 14185f0: Esc devolve o valor e o cursor fica no campo na Pesagem (Peso bruto e Caixas), no Empilhador, na Expedição, no Painel, na Contagem, no Inventário e em Divergências. Robô tabelas e 6 cenários de Esc passam."
     }
    ],
    "detalhe": "robo.cjs tabelas '#peso': digitar 9 no fim do Peso bruto e apertar Esc deixa o 9 lá.",
@@ -13398,11 +13573,11 @@
    "tela": "seguranca",
    "titulo": "Entrar, destravar, \"Esqueci a senha\" e \"Já guardei\" deixam o cursor no começo da página: quem estava pesando perde o lugar (37 Tab para voltar)",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C1-R09",
    "criado": "2026-12-25T02:31:15.908Z",
-   "atualizado": "2026-12-26T15:12:33.933Z",
+   "atualizado": "2026-12-26T15:20:05.414Z",
    "historico": [
     {
      "quando": "2026-12-25T02:31:15.908Z",
@@ -13487,6 +13662,14 @@
      "por": "claude",
      "rodada": "C2-R01",
      "nota": "segTravar não faz nada quando a tela de senha já está aberta: Alt+L de novo ou mais 15 minutos parado não apagam a posição guardada. T-398, T-425 e T-362 passam"
+    },
+    {
+     "quando": "2026-12-26T15:20:05.414Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "commit 14185f0: com a tela já travada, Alt+L de novo ou mais tempo parado não apaga o lugar; o cursor volta ao 3º lote. A trava por falta de uso trava na primeira vez e de novo depois da senha. O botão Travar, entrar com outro usuário e travar outra vez funcionam. T-362, T-398, T-425 e T-650 passam."
     }
    ],
    "detalhe": "Depois da trava automática no meio da Pesagem o número digitado fica gravado, mas o foco vai para o começo da página (eram 37 Tab até o Peso bruto da linha 1). O mesmo depois de entrar (ativar, F5) e ao fechar o código de recuperação. \"Esqueci a senha\" abre sem foco no campo do código.",
@@ -17011,11 +17194,11 @@
    "tela": "seguranca",
    "titulo": "Achado de segurança (detalhes no relatório privado)",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "aberto",
    "origem": "redteam",
    "rodada": "C2-R01",
    "criado": "2026-12-26T10:49:59.716Z",
-   "atualizado": "2026-12-26T14:17:00.558Z",
+   "atualizado": "2026-12-26T15:20:05.680Z",
    "historico": [
     {
      "quando": "2026-12-26T10:49:59.716Z",
@@ -17044,6 +17227,14 @@
      "de": "aberto",
      "status": "corrigido",
      "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2026-12-26T15:20:05.680Z",
+     "de": "corrigido",
+     "status": "aberto",
+     "por": "juiz",
      "rodada": "C2-R01",
      "nota": "(nota no relatório privado)"
     }
@@ -22021,11 +22212,11 @@
    "tela": "divergencias",
    "titulo": "Divergências, Puxar do turno: não dá para digitar o dia da separação; no primeiro número o quadro se refaz, o cursor sai do campo e a data vira outra",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T15:00:35.757Z",
-   "atualizado": "2026-12-26T15:12:34.024Z",
+   "atualizado": "2026-12-26T15:20:05.503Z",
    "historico": [
     {
      "quando": "2026-12-26T15:00:35.757Z",
@@ -22048,6 +22239,14 @@
      "por": "claude",
      "rodada": "C2-R01",
      "nota": "Mudar o dia da separação refaz só a lista de baixo; o campo da data não é recriado e a lista Turno acompanha. Cenário C2-R01/div-puxar-dia-digitado (falha na v42, passa agora)"
+    },
+    {
+     "quando": "2026-12-26T15:20:05.503Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "commit 14185f0: 17/12/2026 digitado fica, o cursor não sai e a lista Turno acompanha. Certos também: trocar depois pela lista, ano com 2 números, apagar a data (vale o último dia), loja trocada no meio e Usar um produto (o turno entra 18/12). Sobram dois detalhes na lista Turno, em achados próprios."
     }
    ],
    "ref": [
@@ -22058,6 +22257,92 @@
    "esperado": "Aplicar a data só ao sair do campo ou no Enter, como no Rendimento.",
    "obtido": "Digitar 12172026 deixa 18/01/2026 e o cursor na página.",
    "evidencia": "prova do Juiz na v0.29.42 e no commit 6ecafc5, passo 16"
+  },
+  {
+   "id": "F-443",
+   "tipo": "teclado",
+   "tela": "divergencias",
+   "titulo": "Divergências, Puxar do turno: na lista Turno, a primeira seta refaz o quadro e o cursor vai para o começo da página; não dá para andar dois turnos",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T15:20:06.180Z",
+   "atualizado": "2026-12-26T15:23:12.525Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T15:20:06.180Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T15:20:06.271Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "reproduzido pelo Juiz no commit 14185f0"
+    },
+    {
+     "quando": "2026-12-26T15:23:12.525Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "Mudar o turno pela lista (seta) refaz só a parte de baixo; o cursor fica na lista e o dia ao lado acompanha. Cenário C2-R01/div-puxar-lista-turno-seta"
+    }
+   ],
+   "ref": [
+    "F-442"
+   ],
+   "detalhe": "Já existe na v0.29.42. Contorno desde o F-442: digitar o dia da separação.",
+   "esperado": "Refazer só a lista de baixo, como o campo do dia faz desde o F-442.",
+   "obtido": "Uma seta muda o turno e o cursor sai do campo.",
+   "evidencia": "prova do Juiz na v0.29.42 e no commit 14185f0: depois da seta o foco fica em BODY"
+  },
+  {
+   "id": "F-444",
+   "tipo": "falha",
+   "tela": "divergencias",
+   "titulo": "Divergências, Puxar do turno: digitar o dia deixa na lista Turno datas que ninguém escolheu (18/01 e 01/12 ao digitar 17/12)",
+   "severidade": "baixa",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T15:20:06.362Z",
+   "atualizado": "2026-12-26T15:23:12.611Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T15:20:06.362Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T15:20:06.453Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "reproduzido pelo Juiz no commit 14185f0"
+    },
+    {
+     "quando": "2026-12-26T15:23:12.611Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "A opção criada por data digitada sai da lista quando outra data é escolhida. Mesmo cenário do F-443"
+    }
+   ],
+   "ref": [
+    "F-442"
+   ],
+   "detalhe": "Efeito do conserto do F-442: cada data formada no meio da digitação vira uma opção, fora de ordem.",
+   "esperado": "Só a data final entra na lista; tirar a opção acrescentada antes de pôr a nova.",
+   "obtido": "Lista com 18/12, 18/01, 01/12 e 17/12. Trocar o turno pela lista limpa as sobras.",
+   "evidencia": "prova do Juiz no commit 14185f0, passo 15"
   }
  ],
  "decisoes": [
@@ -26790,18 +27075,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": "v0.29.41"
+    },
+    {
+     "quando": "2026-12-26T15:20:06.087Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Falha de 26/12 é do teste, não do app: no robô, espera é o mesmo que conferir e não aguarda nada; o passo 4 olhou a mensagem antes de o PDF ser lido. A foto final do rastro que falhou mostra a mensagem certa. Ajuste: passo 4 só com o Enter, depois esperar 1500 e um passo que confere o texto de #msg."
     }
    ],
-   "achados": [
-    "F-015"
-   ],
+   "achados": [],
    "ultimo": {
     "rodada": "C2-R01",
     "resultado": "passou",
-    "juiz": "robô (regressão)",
-    "obs": "v0.29.41"
+    "juiz": "válido com ressalva",
+    "obs": "Falha de 26/12 é do teste, não do app: no robô, espera é o mesmo que conferir e não aguarda nada; o passo 4 olhou a mensagem antes de o PDF ser lido. A foto final do rastro que falhou mostra a mensagem certa. Ajuste: passo 4 só com o Enter, depois esperar 1500 e um passo que confere o texto de #msg."
    },
-   "atualizado": "2026-12-26T11:05:49.436Z"
+   "atualizado": "2026-12-26T15:20:06.087Z"
   },
   {
    "id": "T-037",
@@ -53764,6 +54054,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Teste bom, o app ainda erra: Alt+L de novo com a tela já travada (passo 31) apaga o campo guardado e o cursor não volta (passo 40). Sem o passo 31 passa."
+    },
+    {
+     "quando": "2026-12-26T15:20:05.996Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Passa no commit 14185f0, com o Alt+L repetido na tela travada."
     }
    ],
    "achados": [
@@ -53771,11 +54068,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "Teste bom, o app ainda erra: Alt+L de novo com a tela já travada (passo 31) apaga o campo guardado e o cursor não volta (passo 40). Sem o passo 31 passa."
+    "obs": "Passa no commit 14185f0, com o Alt+L repetido na tela travada."
    },
-   "atualizado": "2026-12-26T15:00:35.662Z"
+   "atualizado": "2026-12-26T15:20:05.996Z"
   },
   {
    "id": "T-399",
@@ -55810,6 +56107,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:09.528Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -55817,11 +56121,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:35.262Z"
+   "atualizado": "2026-12-26T15:23:09.528Z"
   },
   {
    "id": "T-440",
@@ -55869,6 +56173,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:09.620Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -55876,11 +56187,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:35.425Z"
+   "atualizado": "2026-12-26T15:23:09.620Z"
   },
   {
    "id": "T-442",
@@ -55895,6 +56206,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:09.713Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -55902,11 +56220,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:35.517Z"
+   "atualizado": "2026-12-26T15:23:09.713Z"
   },
   {
    "id": "T-443",
@@ -55921,6 +56239,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:09.805Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -55928,11 +56253,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:35.602Z"
+   "atualizado": "2026-12-26T15:23:09.805Z"
   },
   {
    "id": "T-444",
@@ -55947,6 +56272,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:09.903Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -55954,11 +56286,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:35.690Z"
+   "atualizado": "2026-12-26T15:23:09.903Z"
   },
   {
    "id": "T-445",
@@ -55973,6 +56305,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:09.998Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -55980,11 +56319,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:35.776Z"
+   "atualizado": "2026-12-26T15:23:09.998Z"
   },
   {
    "id": "T-446",
@@ -55999,6 +56338,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:10.088Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -56006,11 +56352,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:35.865Z"
+   "atualizado": "2026-12-26T15:23:10.088Z"
   },
   {
    "id": "T-447",
@@ -56091,6 +56437,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:10.177Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -56098,11 +56451,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:36.150Z"
+   "atualizado": "2026-12-26T15:23:10.177Z"
   },
   {
    "id": "T-450",
@@ -56117,6 +56470,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:10.268Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -56124,11 +56484,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:36.238Z"
+   "atualizado": "2026-12-26T15:23:10.268Z"
   },
   {
    "id": "T-451",
@@ -56143,6 +56503,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:10.358Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -56150,11 +56517,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:36.328Z"
+   "atualizado": "2026-12-26T15:23:10.358Z"
   },
   {
    "id": "T-452",
@@ -56169,6 +56536,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:10.446Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -56176,11 +56550,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:36.436Z"
+   "atualizado": "2026-12-26T15:23:10.446Z"
   },
   {
    "id": "T-453",
@@ -56195,6 +56569,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:10.535Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -56202,11 +56583,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:36.520Z"
+   "atualizado": "2026-12-26T15:23:10.535Z"
   },
   {
    "id": "T-454",
@@ -56221,6 +56602,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:10.625Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -56228,11 +56616,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:36.600Z"
+   "atualizado": "2026-12-26T15:23:10.625Z"
   },
   {
    "id": "T-455",
@@ -56247,6 +56635,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:10.714Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -56254,11 +56649,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:36.682Z"
+   "atualizado": "2026-12-26T15:23:10.714Z"
   },
   {
    "id": "T-456",
@@ -56326,6 +56721,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:10.804Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -56333,11 +56735,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:36.928Z"
+   "atualizado": "2026-12-26T15:23:10.804Z"
   },
   {
    "id": "T-459",
@@ -56352,6 +56754,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:10.896Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -56359,11 +56768,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:37.016Z"
+   "atualizado": "2026-12-26T15:23:10.896Z"
   },
   {
    "id": "T-460",
@@ -56378,6 +56787,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:10.990Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -56385,11 +56801,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:37.102Z"
+   "atualizado": "2026-12-26T15:23:10.990Z"
   },
   {
    "id": "T-461",
@@ -56404,6 +56820,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:11.083Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -56411,11 +56834,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:37.191Z"
+   "atualizado": "2026-12-26T15:23:11.083Z"
   },
   {
    "id": "T-462",
@@ -56430,6 +56853,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:11.178Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -56438,11 +56868,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:37.272Z"
+   "atualizado": "2026-12-26T15:23:11.178Z"
   },
   {
    "id": "T-463",
@@ -56457,6 +56887,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:11.266Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -56464,11 +56901,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:37.359Z"
+   "atualizado": "2026-12-26T15:23:11.266Z"
   },
   {
    "id": "T-464",
@@ -56483,6 +56920,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:11.356Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -56490,11 +56934,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:37.444Z"
+   "atualizado": "2026-12-26T15:23:11.356Z"
   },
   {
    "id": "T-465",
@@ -56542,6 +56986,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:11.451Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -56549,11 +57000,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:37.608Z"
+   "atualizado": "2026-12-26T15:23:11.451Z"
   },
   {
    "id": "T-467",
@@ -56594,6 +57045,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:11.540Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -56601,11 +57059,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:37.779Z"
+   "atualizado": "2026-12-26T15:23:11.540Z"
   },
   {
    "id": "T-469",
@@ -56679,6 +57137,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:11.629Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -56686,11 +57151,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:38.037Z"
+   "atualizado": "2026-12-26T15:23:11.629Z"
   },
   {
    "id": "T-472",
@@ -56783,6 +57248,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:11.719Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -56790,11 +57262,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:38.378Z"
+   "atualizado": "2026-12-26T15:23:11.719Z"
   },
   {
    "id": "T-476",
@@ -56857,6 +57329,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:11.810Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -56864,11 +57343,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:38.637Z"
+   "atualizado": "2026-12-26T15:23:11.810Z"
   },
   {
    "id": "T-479",
@@ -56883,6 +57362,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:11.899Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -56890,11 +57376,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:38.723Z"
+   "atualizado": "2026-12-26T15:23:11.899Z"
   },
   {
    "id": "T-480",
@@ -56909,6 +57395,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:11.989Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -56916,11 +57409,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:38.808Z"
+   "atualizado": "2026-12-26T15:23:11.989Z"
   },
   {
    "id": "T-481",
@@ -58582,6 +59075,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:12.077Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -58589,11 +59089,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:44.348Z"
+   "atualizado": "2026-12-26T15:23:12.077Z"
   },
   {
    "id": "T-546",
@@ -59010,6 +59510,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:12.167Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -59017,11 +59524,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:45.882Z"
+   "atualizado": "2026-12-26T15:23:12.167Z"
   },
   {
    "id": "T-563",
@@ -59694,6 +60201,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:12.254Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -59701,11 +60215,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:48.458Z"
+   "atualizado": "2026-12-26T15:23:12.254Z"
   },
   {
    "id": "T-590",
@@ -59772,6 +60286,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:12.343Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -59779,11 +60300,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:48.740Z"
+   "atualizado": "2026-12-26T15:23:12.343Z"
   },
   {
    "id": "T-593",
@@ -59898,6 +60419,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T15:23:12.430Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
     }
    ],
    "achados": [
@@ -59905,11 +60433,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Bateria completa na v0.29.44: falhava antes, agora passa."
    },
-   "atualizado": "2026-12-26T12:52:49.184Z"
+   "atualizado": "2026-12-26T15:23:12.430Z"
   },
   {
    "id": "T-598",
@@ -61254,6 +61782,13 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Falha na v0.29.42 e passa no commit 6ecafc5. O objetivo fala em 18/12/2026, mas o teste digita e confere 20/12/2026: acertar o texto."
+    },
+    {
+     "quando": "2026-12-26T15:20:05.902Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Retiro a ressalva: o objetivo já fala em 20/12/2026, igual ao que o teste confere."
     }
    ],
    "achados": [
@@ -61262,10 +61797,36 @@
    "ultimo": {
     "rodada": "C2-R01",
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Falha na v0.29.42 e passa no commit 6ecafc5. O objetivo fala em 18/12/2026, mas o teste digita e confere 20/12/2026: acertar o texto."
+    "juiz": "válido",
+    "obs": "Retiro a ressalva: o objetivo já fala em 20/12/2026, igual ao que o teste confere."
    },
-   "atualizado": "2026-12-26T15:00:35.364Z"
+   "atualizado": "2026-12-26T15:20:05.902Z"
+  },
+  {
+   "id": "T-652",
+   "nome": "div-puxar-dia-digitado",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C2-R01/div-puxar-dia-digitado.json",
+   "criado": "2026-12-26T15:20:05.812Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T15:20:05.812Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Falha na v0.29.42 e passa no commit 14185f0; confere o foco, a data, a lista Turno e o texto do quadro. O atalho está dito no objetivo."
+    }
+   ],
+   "achados": [
+    "F-442"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Falha na v0.29.42 e passa no commit 14185f0; confere o foco, a data, a lista Turno e o texto do quadro. O atalho está dito no objetivo."
+   },
+   "atualizado": "2026-12-26T15:20:05.812Z"
   }
  ],
  "teclado": {
@@ -61290,12 +61851,16 @@
     {
      "rodada": "C2-R01",
      "nota": 3
+    },
+    {
+     "rodada": "C2-R01",
+     "nota": 3
     }
    ],
    "nota": 3,
-   "obs": "v0.29.44: tabela 9/9 (setas, Tab, Enter, Esc, foco); 6 teclas até o 1º Peso bruto depois da busca. Para o 4: chegar com 3 teclas",
+   "obs": "tabela 9/9; 6 teclas até o 1º campo",
    "rodada": "C2-R01",
-   "atualizado": "2026-12-26T14:55:38.953Z"
+   "atualizado": "2026-12-26T15:23:33.793Z"
   },
   "geral": {
    "historico": [
@@ -61322,12 +61887,16 @@
     {
      "rodada": "C2-R01",
      "nota": 2
+    },
+    {
+     "rodada": "C2-R01",
+     "nota": 2
     }
    ],
    "nota": 2,
    "obs": "não reavaliada nesta rodada",
    "rodada": "C2-R01",
-   "atualizado": "2026-12-26T14:55:40.013Z"
+   "atualizado": "2026-12-26T15:23:33.793Z"
   },
   "triagem": {
    "historico": [
@@ -61342,12 +61911,16 @@
     {
      "rodada": "C2-R01",
      "nota": 2
+    },
+    {
+     "rodada": "C2-R01",
+     "nota": 2
     }
    ],
    "nota": 2,
-   "obs": "v0.29.44: 17 Tabs do campo Turno até o 1º produto; a data do Turno e o Dividir funcionam só com teclado",
+   "obs": "17 Tabs do Turno até o 1º produto",
    "rodada": "C2-R01",
-   "atualizado": "2026-12-26T14:55:39.739Z"
+   "atualizado": "2026-12-26T15:23:33.793Z"
   },
   "atacado": {
    "historico": [
@@ -61366,12 +61939,16 @@
     {
      "rodada": "C2-R01",
      "nota": 2
+    },
+    {
+     "rodada": "C2-R01",
+     "nota": 2
     }
    ],
    "nota": 2,
-   "obs": "v0.29.44: usada nos cenários do atacado sem mouse; não reavaliada com o mapa e pedido carregado",
+   "obs": "não reavaliada com o mapa",
    "rodada": "C2-R01",
-   "atualizado": "2026-12-26T14:55:39.878Z"
+   "atualizado": "2026-12-26T15:23:33.793Z"
   },
   "empilhador": {
    "historico": [
@@ -61390,12 +61967,16 @@
     {
      "rodada": "C2-R01",
      "nota": 3
+    },
+    {
+     "rodada": "C2-R01",
+     "nota": 3
     }
    ],
    "nota": 3,
-   "obs": "v0.29.44: tabela 9/9. Falta Ctrl+Z no Conferido com o cursor na caixinha (F-371)",
+   "obs": "tabela 9/9; falta Ctrl+Z no Conferido (F-371)",
    "rodada": "C2-R01",
-   "atualizado": "2026-12-26T14:55:39.065Z"
+   "atualizado": "2026-12-26T15:23:33.793Z"
   },
   "separacao": {
    "historico": [
@@ -61414,12 +61995,16 @@
     {
      "rodada": "C2-R01",
      "nota": 3
+    },
+    {
+     "rodada": "C2-R01",
+     "nota": 3
     }
    ],
    "nota": 3,
-   "obs": "v0.29.44: só leitura, com PageDown entre lojas. Falta dizer onde cadastrar nomes com a equipe vazia (F-392)",
+   "obs": "falta dizer onde cadastrar nomes (F-392)",
    "rodada": "C2-R01",
-   "atualizado": "2026-12-26T14:55:39.179Z"
+   "atualizado": "2026-12-26T15:23:33.793Z"
   },
   "memoria": {
    "historico": [
@@ -61478,12 +62063,16 @@
     {
      "rodada": "C2-R01",
      "nota": 3
+    },
+    {
+     "rodada": "C2-R01",
+     "nota": 3
     }
    ],
    "nota": 3,
-   "obs": "v0.29.44: Esc no KG devolve o cursor (F-434); pergunta em KG ambíguo. Falta a conta com ponto de milhar (F-389)",
+   "obs": "Esc devolve o cursor; falta conta com milhar (F-389)",
    "rodada": "C2-R01",
-   "atualizado": "2026-12-26T14:55:39.297Z"
+   "atualizado": "2026-12-26T15:23:33.793Z"
   },
   "exppainel": {
    "historico": [
@@ -61514,12 +62103,16 @@
     {
      "rodada": "C1-R06",
      "nota": 3
+    },
+    {
+     "rodada": "C2-R01",
+     "nota": 3
     }
    ],
    "nota": 3,
-   "obs": "Abre pela linha, Usar e botões de nome mantêm o cursor; falta desfazer (F-183) e Esc perguntar (F-189)",
-   "rodada": "C1-R06",
-   "atualizado": "2026-12-24T23:50:13.803Z"
+   "obs": "Puxar do turno: data e lista funcionam pelo teclado (F-442, F-443)",
+   "rodada": "C2-R01",
+   "atualizado": "2026-12-26T15:23:33.793Z"
   },
   "cpedidos": {
    "historico": [
@@ -61542,12 +62135,16 @@
     {
      "rodada": "C2-R01",
      "nota": 3
+    },
+    {
+     "rodada": "C2-R01",
+     "nota": 3
     }
    ],
    "nota": 3,
-   "obs": "v0.29.44: tabela 9/9; aguenta sair da tela e F5 na virada das 6h (F-427, F-438)",
+   "obs": "tabela 9/9; aguenta F5 na virada",
    "rodada": "C2-R01",
-   "atualizado": "2026-12-26T14:55:39.529Z"
+   "atualizado": "2026-12-26T15:23:33.793Z"
   },
   "inventario": {
    "historico": [
@@ -61570,12 +62167,16 @@
     {
      "rodada": "C2-R01",
      "nota": 3
+    },
+    {
+     "rodada": "C2-R01",
+     "nota": 3
     }
    ],
    "nota": 3,
-   "obs": "v0.29.44: tabela 9/9; a data aceita digitação normal (F-433) e recusa ano com 2 números (F-435)",
+   "obs": "tabela 9/9; data digitável",
    "rodada": "C2-R01",
-   "atualizado": "2026-12-26T14:55:39.413Z"
+   "atualizado": "2026-12-26T15:23:33.793Z"
   },
   "cadastros": {
    "historico": [
@@ -61646,12 +62247,16 @@
     {
      "rodada": "C2-R01",
      "nota": 3
+    },
+    {
+     "rodada": "C2-R01",
+     "nota": 3
     }
    ],
    "nota": 3,
-   "obs": "v0.29.44: depois da senha o cursor volta ao campo (F-263). Falta Enter no Restaurar backup (F-347, F-376)",
+   "obs": "cursor volta depois da senha; falta Enter no Restaurar backup (F-347, F-376)",
    "rodada": "C2-R01",
-   "atualizado": "2026-12-26T14:55:39.633Z"
+   "atualizado": "2026-12-26T15:23:33.793Z"
   },
   "historico": {
    "historico": [

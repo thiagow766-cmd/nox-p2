@@ -1,0 +1,121 @@
+{
+ "nome": "div-puxar-lista-turno-seta",
+ "objetivo": "Divergências, Puxar do turno: digita 17/12/2026, volta com Shift+Tab à lista Turno e usa a seta: o cursor fica na lista e o dia ao lado acompanha; digitar 16/12 depois não deixa na lista datas que ninguém escolheu (F-443, F-444; atalho: abre a janela e chega ao campo por código)",
+ "tela": "#divergencias",
+ "prep": "amostra",
+ "relogio": "2026-12-19T01:00:00Z",
+ "passos": [
+  {
+   "esperar": 500
+  },
+  {
+   "js": "cpEnviar();desenhar();abrirDiv()",
+   "nome": "abre Nova divergência"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "focar": "[data-df=\"dRec\"]"
+  },
+  {
+   "digitar": "12202026"
+  },
+  {
+   "focar": "[data-df=\"loja\"]"
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "js": "divEdit._pxT||(document.querySelector(\"#pxDia\")?1:divEdit.turno=S.turno,desenharPuxa())",
+   "nome": "quadro Puxar"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "focar": "#pxDia"
+  },
+  {
+   "digitar": "12172026"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "[...$('pxTurno').options].map(o=>o.value).sort().join()"
+  },
+  {
+   "conferir": {
+    "js": "[...$('pxTurno').options].map(o=>o.value).sort().join()==='2026-12-17,2026-12-18'"
+   },
+   "nome": "F-444: só o turno da loja e o dia digitado"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pxTurno"
+    }
+   },
+   "max": 5
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#pxTurno"
+    },
+    "js": "$('pxTurno').value==='2026-12-18' && $('pxDia').value==='2026-12-18' && divEdit._pxT==='2026-12-18' && /18\\/12\\/2026/.test(document.querySelector('.pxc').innerText)"
+   },
+   "nome": "F-443: a seta muda o turno e o cursor fica na lista"
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#pxTurno"
+    },
+    "js": "$('pxTurno').value==='2026-12-17' && $('pxDia').value==='2026-12-17'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pxDia"
+    }
+   },
+   "max": 3
+  },
+  {
+   "digitar": "12162026"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "[...$('pxTurno').options].map(o=>o.value).sort().join()==='2026-12-16,2026-12-18' && $('pxDia').value==='2026-12-16' && $('pxTurno').value==='2026-12-16'",
+    "semErros": true
+   }
+  }
+ ]
+}

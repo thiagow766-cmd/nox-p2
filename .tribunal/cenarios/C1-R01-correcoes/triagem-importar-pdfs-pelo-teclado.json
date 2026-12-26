@@ -4,10 +4,53 @@
   "tela": "#triagem",
   "prep": "vazio",
   "passos": [
-    { "tecla": "Tab", "ate": { "foco": { "seletor": "#resp" } }, "max": 60 },
-    { "tecla": "Tab", "conferir": { "foco": { "nome": "Importar PDFs", "visivel": true } }, "fotoDepois": "importar-com-cursor" },
-    { "arquivos": ["arquivos/teclado-teste.pdf"] },
-    { "tecla": "Enter", "espera": { "texto": { "seletor": "#msg", "contem": "teclado-teste.pdf" } }, "fotoDepois": "arquivo-lido" },
-    { "conferir": { "foco": { "nome": "Importar PDFs" }, "js": "S.recs.length === 0", "semErros": true } }
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#resp"
+        }
+      },
+      "max": 60
+    },
+    {
+      "tecla": "Tab",
+      "conferir": {
+        "foco": {
+          "nome": "Importar PDFs",
+          "visivel": true
+        }
+      },
+      "fotoDepois": "importar-com-cursor"
+    },
+    {
+      "arquivos": [
+        "arquivos/teclado-teste.pdf"
+      ]
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "esperar": 1500
+    },
+    {
+      "conferir": {
+        "texto": {
+          "seletor": "#msg",
+          "contem": "teclado-teste.pdf"
+        }
+      },
+      "fotoDepois": "arquivo-lido"
+    },
+    {
+      "conferir": {
+        "foco": {
+          "nome": "Importar PDFs"
+        },
+        "js": "S.recs.length === 0",
+        "semErros": true
+      }
+    }
   ]
 }
