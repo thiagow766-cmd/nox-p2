@@ -244,7 +244,7 @@ const undoVazio = v => undoObj(v) && Object.values(v).every(undoVazio);
 function undoMarcar() { clearTimeout(UNDO.t); UNDO.t = null; if (!S || !M) return; let f; try { f = undoFoto(); } catch (e) { return; }
   if (UNDO.base === null) { UNDO.base = f; return; } if (f === UNDO.base) return;
   // o que o app calcula sozinho não vira passo: memória de cálculo guardada e, fora da Expedição, a cópia que ela faz da Pesagem
-  const difs = undoDif(JSON.parse(UNDO.base), JSON.parse(f), [], []).filter(x => !(x.p[0] === 'm' && (x.p[1] === 'memHist' || x.p[1] === 'drive' || (x.p[1] === 'exp' && !/^exp/.test(UNDO.tela)))) && !(x.p[0] === 'S' && x.p[1] === 'diaAntes')); UNDO.base = f; if (!difs.length) return;
+  const difs = undoDif(JSON.parse(UNDO.base), JSON.parse(f), [], []).filter(x => !(x.p[0] === 'm' && (x.p[1] === 'memHist' || x.p[1] === 'drive' || (x.p[1] === 'exp' && !/^exp/.test(UNDO.tela) && !(UNDO.tela === 'rendimento' && x.p[4] === 'rend')))) && !(x.p[0] === 'S' && x.p[1] === 'diaAntes')); UNDO.base = f; if (!difs.length) return;
   UNDO.pilha.push({ tela: UNDO.tela, difs }); if (UNDO.pilha.length > 100) UNDO.pilha.shift(); }
 function undoZerar() { clearTimeout(UNDO.t); UNDO.t = null; UNDO.pilha = []; UNDO.base = null; try { UNDO.base = undoFoto(); } catch (e) {} }
 const UNDO_CAMPO = { H: 'peso bruto', I: 'quantidade de caixas', J: 'tara da caixa', K: 'peças por caixa', L: 'tara da embalagem', M: 'tara do palete', pal: 'tara do palete', uncx: 'unidades por caixa', lay: 'caixas por camada', alt: 'camadas', desc: 'caixas que desceram', caixas: 'caixas que desceram', tipo: 'tipo', aj: 'ajuste da loja', tara: 'tara', porLoja: 'tara da loja', ns: 'loja fora' };
@@ -280,6 +280,8 @@ function desfazer() {
     if (x.a === undefined) delete o[c]; else o[c] = JSON.parse(JSON.stringify(x.a));
     feitos++;
   });
+  // desfazer o Lançar do Rendimento: a peça sai inteira do dia, sem sobrar vazia (F-411, 26/12)
+  if (tela === 'rendimento') Object.values((M.exp || {}).dias || {}).forEach(d => { if (!d.rend) return; Object.keys(d.rend).forEach(k => { if (undoVazio(d.rend[k])) delete d.rend[k]; }); if (!Object.keys(d.rend).length) delete d.rend; });
   const desc = undoDesc(passo.difs);
   UNDO.parado = true; try { mudou(); } finally { UNDO.parado = false; }
   UNDO.base = undoFoto();
@@ -305,6 +307,7 @@ function itens(tela) {
 /* F-061 (D-001, 20/12): produto do atacado com o mesmo código de um da pré-transferência de hoje fica SEPARADO (código + '-AT'),
    sem juntar os dois nem mudar o Un/cx do outro. */
 function codsDaPre() { return new Set(S.recs.filter(r => !r.atac && n_(r.qPed) > 0).map(r => r.cod)); }
+const ehAtac = c => /-AT$/.test(c), codTela = c => s_(c).replace(/-AT$/, ' (atacado)');   // a chave interna não aparece para a pessoa (F-416)
 const codAT = c => /-AT$/.test(c) ? c : c + '-AT';
 const codDoAtac = (c, pre) => pre.has(c) ? c + '-AT' : c;
 function montarItens() {
@@ -413,15 +416,23 @@ function alteracoes(i) {
     return { l, ped, cx, fin, dif, un: u, st, menorQueCaixa: ped < u };
   }).filter(Boolean);
 }
+/** Divisão em meias caixas: a loja que pediu caixa inteira não recebe caixa quebrada, a não ser que não haja outra saída (F-399, 26/12). */
+function semQuebrar(cx, need, parte) {
+  const inteira = l => !(need[l] % 1), frac = l => (need[l] * parte) % 1;
+  const imp = Object.keys(cx).filter(l => inteira(l) && cx[l] % 1).sort((a, b) => frac(b) - frac(a));
+  while (imp.length > 1) { cx[imp.shift()] += 0.5; cx[imp.pop()] -= 0.5; }
+  if (!imp.length) return; const l = imp[0], H = Object.keys(cx).filter(x => !inteira(x)), falta = H.find(x => cx[x] < need[x]), tem = H.find(x => cx[x] > 0);
+  if (falta) { cx[l] -= 0.5; cx[falta] += 0.5; } else if (tem) { cx[l] += 0.5; cx[tem] -= 0.5; }
+}
 function calc(i) {
   const r = { falta: [], cx: null, porLoja: {}, aviso: null };
   if (i.tipo === 'unidade') {
     if (!pos(i.uncx)) r.falta.push('un/cx'); if (!pos(i.lay)) r.falta.push('amarração'); if (!pos(i.alt)) r.falta.push('camadas');
     if (pos(i.uncx)) { let t = 0; const need = {}; ordL(i.lojas).forEach(l => { const c = caixasUnitBase(i, l); need[l] = c; r.porLoja[l] = c; t += c; }); r.cx = t;
       if (pos(i.desc)) {   // caixas que desceram (indicadas por você): divide entre as lojas como no Peso
-        // no atacado desce meia caixa: a divisão é feita em meias (F-359/F-360, 26/12); no resto, em caixas inteiras
-        const m = i.d && i.d.atac ? 2 : 1, D = Math.abs(i.desc - t) < 0.001 ? t : Math.floor(i.desc * m) / m, vezes = (o, k) => Object.fromEntries(Object.keys(o).map(l => [l, o[l] * k]));
-        const a = alocar({ lojas: vezes(need, m), kg: 1, aj: i.aj && i.aj._tudo ? { _tudo: 1 } : {}, kgcx: 1, caixas: D * m, lay: i.lay * m }); a.cx = vezes(a.cx, 1 / m); a.precisa = t; a.dif = Math.round((D - t) * 100) / 100;
+        // no atacado desce meia caixa: com meia no pedido ou no que desceu, a divisão é feita em meias (F-359/F-360, 26/12); no resto, em caixas inteiras (F-399)
+        const at = i.d && i.d.atac ? 2 : 1, D = Math.abs(i.desc - t) < 0.001 ? t : Math.floor(i.desc * at) / at, m = at === 2 && (D % 1 || Object.values(need).some(v => v % 1)) ? 2 : 1, vezes = (o, k) => Object.fromEntries(Object.keys(o).map(l => [l, o[l] * k]));
+        const a = alocar({ lojas: vezes(need, m), kg: 1, aj: i.aj && i.aj._tudo ? { _tudo: 1 } : {}, kgcx: 1, caixas: D * m, lay: i.lay * m }); a.cx = vezes(a.cx, 1 / m); if (m === 2) semQuebrar(a.cx, need, D / t); a.precisa = t; a.dif = Math.round((D - t) * 100) / 100;
         if (a.dif >= 0 && !(i.aj && i.aj._tudo)) { a.cx = need; a.modo = 'pedido'; }
         // alteração recusada na Triagem: a loja não recebe mais que o pedido (em caixas fechadas; no mínimo 1)
         Object.keys(a.cx).forEach(l => { if (!(i.aj[l] || {}).rec) return; const teto = Math.max(1, Math.floor((Number(i.lojas[l]) || 0) / i.uncx)); if (a.cx[l] > teto) { a.dif += a.cx[l] - teto; a.cx[l] = teto; } });
@@ -453,7 +464,7 @@ function faltaCadastro(i) {
 }
 /** Divide as caixas da loja entre as pré-transferências do mesmo produto, proporcional ao pedido. */
 function dividirPorPre(i, l, tot) {
-  const out = {}, recs = S.recs.filter(r => r.cod === i.cod && r.dest === l), soma = recs.reduce((t, r) => t + n_(r.qPed), 0); let usado = 0;
+  const out = {}, recs = recsDoItem(i.cod).filter(r => r.dest === l), soma = recs.reduce((t, r) => t + n_(r.qPed), 0); let usado = 0;
   const fr = recs.map((r, k) => { const q = soma > 0 ? tot * n_(r.qPed) / soma : (k === 0 ? tot : 0), f = Math.floor(q); usado += f; out[r.pre] = f; return { k: r.pre, r: q - f }; });
   fr.sort((a, b) => b.r - a.r); for (let j = 0; j < tot - usado; j++) out[fr[j % fr.length].k]++;
   return out;
@@ -472,10 +483,11 @@ function caixasPrevistas(i) {
 /* ---------- pesagem (aba Peso) ---------- */
 /* Mesmo código vindo de 2 transferências na mesma loja = UMA linha, com os dois números ("123 + 456") e o pedido somado
    (pedido do dono, 25/12). O lançado à mão ("+ Item de peso", PESO-…) continua em linha própria. */
+/** Linhas do pedido de um produto. Com o mesmo código na pré e no atacado, as do atacado são de outro item (código-AT): caixa não soma com quilo (F-406, 26/12). */
+function recsDoItem(cod) { const R = S.recs.filter(r => r.cod === cod), P = R.filter(r => !r.atac); return P.length ? P : R; }
 function gruposPeso(cod) {
-  const g = [], por = {};
-  S.recs.forEach(r => {
-    if (r.cod !== cod) return;
+  const g = [], por = {}, daPre = recsDoItem(cod);
+  daPre.forEach(r => {
     const k = r.manual && /^PESO-/.test(r.pre) ? r.pre + '|' + r.dest : r.dest;
     let o = por[k]; if (!o) { o = por[k] = { r, pres: [], origs: [], ped: 0 }; g.push(o); }
     if (o.pres.indexOf(r.pre) < 0) o.pres.push(r.pre);
@@ -601,7 +613,7 @@ function calcVals(i) { if (i.sem === undefined ? SEM_TARA[i.cod] : i.sem) return
 /** Pesagem preenchida para a memória de cálculo: [{loja, itens:[{pre,cod,gtin,prod,ped,bruto,cx,pcx,pcs,emb,pal}]}]. */
 function pesoPreenchido() {
   const semPeso = {}, lojas = [];
-  linhasPeso().forEach(g => { const it = []; g.linhas.forEach(x => { if (vaz(x.H)) { semPeso[g.loja] = (semPeso[g.loja] || 0) + 1; return; }
+  linhasPeso().forEach(g => { const it = []; g.linhas.forEach(x => { if (!lotePesado(x)) semPeso[g.loja] = (semPeso[g.loja] || 0) + 1; if (vaz(x.H)) return;   // líquido zero ou negativo também falta pesar (F-407), mas continua na memória, com o aviso
     it.push({ pre: x.pre, cod: x.cod, gtin: x.gtin, prod: x.prod, forn: x.forn || '', sem: x.sem, ped: x.ped, bruto: n_(x.H), cx: n_(x.I), pcx: n_(x.J), pcs: n_(x.K), emb: n_(x.L), pal: n_(x.M), ext: (x.ext || []).map(e => ({ forn: e.forn || '', cx: n_(e.cx), pcx: n_(e.pcx), pcs: n_(e.pcs), emb: n_(e.emb) })) }); });
     if (it.length) lojas.push({ loja: g.loja, itens: it }); });
   return { lojas, semPeso };
@@ -656,7 +668,7 @@ function propostaMedias(fora) {
   const P = {}, fornDia = {};
   itens().forEach(i => { fornDia[cod_(i.cod)] = s_((i.taraEf || {}).forn).trim(); });
   pesoPreenchido().lojas.forEach(L => L.itens.forEach(i => {
-    if (calcVals(i).sem || !(i.cx > 0) || !(i.bruto > 0) || (i.ext && i.ext.length) || (fora && fora[chaveLote(L.loja, i)])) return;
+    if (calcVals(i).sem || !(i.cx > 0) || !(i.bruto > 0) || !(calcVals(i).liq > 0) || (i.ext && i.ext.length) || (fora && fora[chaveLote(L.loja, i)])) return;
     const c = cod_(i.cod), f = s_(i.forn).trim() || fornDia[c] || '', key = c + '|' + normForn(f), v = calcVals(i);
     const p = P[key] = P[key] || { cod: c, prod: i.prod, forn: f, cx: 0, bruto: 0, liq: 0, pal: 0, lojas: [] };
     p.cx += i.cx; p.bruto += i.bruto; p.liq += v.liq; p.pal += i.pal || 0; p.lojas.push({ loja: L.loja, cx: i.cx, bruto: i.bruto, liq: v.liq });
@@ -719,6 +731,7 @@ if (typeof window !== 'undefined' && window.addEventListener) window.addEventLis
 /** Turno vazio (sem pedido nem data escolhida) acompanha o relógio: depois de um Novo dia antes das 6h ele ficava na data
     já fechada, e a contagem da noite seguinte gravava por cima da de ontem. */
 function turnoEmDia() {
+  if (typeof contEmAndamento === 'function' && contEmAndamento()) return false;
   if (!S || S.turnoFixo || (S.recs || []).length || (S.fora || []).length || !(S.turno < turnoHoje())) return false;
   S.turno = turnoHoje(); salvar(); return true;
 }
@@ -739,10 +752,12 @@ function perguntarTurno() {
   janela('Que turno é este?', '<p>O turno de <b>' + br(atual) + '</b> já foi fechado com o Novo dia.</p><p class="hint">Se este pedido é da próxima noite, escolha o turno novo. Se for o mesmo turno sendo refeito, a memória guardada no fechamento não muda sem a senha do administrador.</p>',
     [['Turno novo: ' + br(novo), 'pri', () => { if (typeof limparAutoDia === 'function') limparAutoDia(S.turno); S.turno = novo; mudou(); desenhar(); }], ['É o mesmo turno de ' + br(atual), '', null]], 0);
 }
-/** O atacado chegou antes da pré: o que foi decidido para ele (caixas, lojas fora, Não separar, Conferido, Quem desceu) vai para a linha própria
+/** O atacado chegou antes da pré: o que foi decidido para ele (caixas, lojas fora, Não separar, Conferido, Quem desceu, Quem fez este item) vai para a linha própria
     (código + '-AT') e o produto da pré começa limpo (F-349, 26/12). */
 function separarAtac(c) {
   const k = codAT(c); ['dec', 'emp', 'empQ', 'desceu', 'desceuMais'].forEach(m => { const o = S[m]; if (!o || o[c] === undefined) return; if (o[k] === undefined) o[k] = o[c]; delete o[c]; });
+  Object.values(S.sepq || {}).forEach(o => { if (o['u:' + c] === undefined) return; if (o['u:' + k] === undefined) o['u:' + k] = o['u:' + c]; delete o['u:' + c]; });   // quem fez este item
+  Object.keys(S.quem || {}).forEach(q => { const p = q.split('|'); if ((p[0] !== 'tipo' && p[0] !== 'ns') || p[1] !== c) return; p[1] = k; const n = p.join('|'); if (!S.quem[n]) S.quem[n] = S.quem[q]; delete S.quem[q]; });   // quem tirou do dia
 }
 function importarRecs(lidos) {
   // o mesmo produto em duas linhas da mesma pré soma, como no total do PDF (F-356, 26/12)

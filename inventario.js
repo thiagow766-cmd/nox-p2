@@ -57,7 +57,8 @@ function resumoInv(linhas) {
   linhas.filter(r => r.cod).forEach(r => { const k = cod_(r.cod) + '|' + normForn(r.forn), c = calcInv(r);
     if (!g[k]) { g[k] = { cod: cod_(r.cod), prod: r.prod || prodDeCod(r.cod), forn: r.forn || '', pal: 0, cx: 0, bruto: 0, taraCE: 0, taraPal: 0, liq: 0, falta: 0, cxP: 0 }; ord.push(k); }
     const o = g[k]; o.pal++; o.cx += c.cx; o.taraPal += c.tPal; o.taraCE += c.tCx + c.tEmb;
-    if (c.bruto === null) o.falta++; else { o.bruto += c.bruto; o.liq += c.liq; o.cxP += c.cx; } });
+    if (c.bruto === null || !(c.liq > 0)) o.falta++;   // líquido zero ou negativo é erro de digitação: falta pesar, não desconta (F-419)
+    else { o.bruto += c.bruto; o.liq += c.liq; o.cxP += c.cx; } });
   const L = ord.map(k => g[k]).sort((a, b) => (a.prod || '').localeCompare(b.prod || '') || a.forn.localeCompare(b.forn));
   L.forEach(o => { o.kgcx = o.cxP > 0 && o.liq ? o.liq / o.cxP : null; });
   const T = L.reduce((t, o) => { ['pal', 'cx', 'bruto', 'taraCE', 'taraPal', 'liq', 'falta', 'cxP'].forEach(k => { t[k] += o[k]; }); return t; }, { pal: 0, cx: 0, bruto: 0, taraCE: 0, taraPal: 0, liq: 0, falta: 0, cxP: 0 });
@@ -79,7 +80,7 @@ TELAS.inventario = function () {
   $('v-inventario').innerHTML = h;
 };
 function tabelaLancInv(A) {
-  const cods = Object.keys(M.pal).concat(Object.keys(M.mem), Object.keys(M.banco)).filter((c, k, a) => a.indexOf(c) === k).slice(0, 1500);
+  const cods = Object.keys(M.pal).concat(Object.keys(M.mem), Object.keys(M.banco)).filter((c, k, a) => !ehAtac(c) && a.indexOf(c) === k).slice(0, 1500);
   const inp = (k, i, v, cls, extra) => '<input class="in ' + (cls || '') + '" data-ik="' + k + '" data-ii="' + i + '"' + (INV_NUM.indexOf(k) >= 0 ? ' inputmode="decimal"' : '') + ' value="' + esc(v === '' || vaz(v) ? '' : (INV_NUM.indexOf(k) >= 0 ? fmtN(v, 3) : v)) + '"' + (extra || '') + '>';
   let h = '<datalist id="ivCods">' + cods.map(c => '<option value="' + esc(c) + '">' + esc(prodDeCod(c)) + '</option>').join('') + '</datalist><datalist id="ivForns">' + fornecedores().map(f => '<option value="' + esc(f) + '">').join('') + '</datalist>';
   h += '<div class="tw"><table class="lt inv"><thead><tr><th class="n">Pallet</th><th>Cód. interno</th><th>Produto</th><th>Fornecedor</th><th class="n">Peso bruto (kg)</th><th class="n">Caixas</th><th class="n au">Tara caixa (kg)</th><th class="n au">Peças/cx</th><th class="n au">Tara emb (g/peça)</th><th class="n">Tara do palete (kg)</th><th class="n">Peso líquido (kg)</th><th class="n">Kg líquido/cx</th><th>Observação</th><th></th></tr></thead><tbody>' +
@@ -159,6 +160,7 @@ $('v-inventario').addEventListener('click', async e => {
     janela('Apagar o pallet ' + (i + 1) + '?', '<p>' + esc((r.prod || r.cod || '') + (r.bruto !== '' ? ' · ' + fmtN(r.bruto, 3) + ' kg' : '')) + '</p>', [['Apagar', 'dng', () => { A.linhas.splice(i, 1); salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
   if (t.id === 'ivBranco') { escolherFolhaBranco(); return; }
   if ((t.id === 'ivPdf' || t.id === 'ivXls') && invSemCod(A)) aviso(invSemCod(A) + ' pallet(s) com peso e sem código ficaram FORA deste arquivo.', 'bad');
+  if (t.id === 'ivPdf' || t.id === 'ivXls') { const ng = A.linhas.filter(r => r.cod && calcInv(r).liq !== null && !(calcInv(r).liq > 0)).length; if (ng) aviso(ng + ' pallet(s) com peso líquido zero ou negativo ficaram FORA do total deste arquivo. Confira o peso bruto.', 'bad'); }
   if (t.id === 'ivPdf') { const doc = gerarPdf([folhaInv(A), folhaInvResumo(A)], 'l'); if (doc) await baixarArquivo('INVENTARIO_' + s_(A.data).replace(/-/g, '') + '.pdf', doc.output('arraybuffer')); return; }
   if (t.id === 'ivXls') { if (!window.XLSX) { aviso(semLib('o gerador de planilha'), 'bad'); return; } await baixarArquivo('INVENTARIO_' + s_(A.data).replace(/-/g, '') + '.xlsx', planilhaInv(A)); return; }
   if (t.id === 'ivArq') { const n = A.linhas.filter(r => r.cod).length;

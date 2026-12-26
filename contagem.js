@@ -99,6 +99,9 @@ function ctNome(txt) {
   if (L.length > 1) { aviso('"' + txt.trim() + '" serve para ' + L.join(' e ') + ': escreva mais letras.', 'bad'); return null; }
   const n = txt.trim().toUpperCase(); aviso(n + ' não está na equipe. Se foi erro de digitação, corrija.', 'bad'); return n;
 }
+/** F-427 (26/12): quem está digitando a contagem quando dá 6h da manhã termina no mesmo dia. Só depois de 2 horas sem digitar o dia vira sozinho. */
+let ctUltimo = 0;
+const contEmAndamento = () => typeof telaAtual !== 'undefined' && telaAtual === 'contagem' && Date.now() - ctUltimo < 2 * 3600e3;
 /** F-346 (26/12): a tela ficou aberta desde o Novo dia e já é a noite seguinte. O que se digita agora é do turno novo; o dia fechado não muda. */
 function ctVirou() {
   if (contData !== S.turno || !turnoEmDia()) return false; const era = contData; contData = contTurno = S.turno; if ($('turno')) $('turno').value = S.turno;
@@ -109,7 +112,7 @@ $('v-contagem').addEventListener('change', e => {
   if (ctAdiado(t) && t.dataset.tecla && e.detail !== 'ja') { ctPendente = t; return; }
   if (!t.dataset.g) ctFoco = null;
   if (t.id === 'ctDia') { turnoEmDia(); contTurno = S.turno; contData = t.value || S.turno; desenhar(); return; }   // o dia escolhido à mão vale, mesmo se o relógio virou
-  const virou = ctVirou(), c = contDia(contData, true); if (virou && t.dataset.cff !== undefined) { desenhar(); return; }
+  const virou = ctVirou(), c = contDia(contData, true); if (contData === S.turno) ctUltimo = Date.now(); if (virou && t.dataset.cff !== undefined) { desenhar(); return; }
   if (t.id === 'ctTodos') { if (!t.value) return; contLojas(contData).forEach(l => { const o = c.lojas[l] = c.lojas[l] || {}; if (n_(o.pal) > 0 && !o.quem) o.quem = t.value; }); salvar(); desenhar(); aviso(t.value + ' marcado nas lojas com paletes que estavam sem nome.'); return; }
   if (t.dataset.ctp !== undefined) { const v = numV(t.value); if (v !== '' && !(/^\d+$/.test(t.value.trim()) && v >= 0)) { aviso('Paletes: só número inteiro.', 'bad'); desenhar(); return; }   // F-210: "1e3" não vira 1000
     if (v > 40) aviso('Loja ' + t.dataset.ctp + ' com ' + v + ' paletes: confira, é muito.', 'bad');
@@ -117,7 +120,9 @@ $('v-contagem').addEventListener('change', e => {
   else if (t.dataset.ctq !== undefined || t.dataset.ctk !== undefined) { const l = t.dataset.ctq !== undefined ? t.dataset.ctq : t.dataset.ctk, o = c.lojas[l] = c.lojas[l] || {}, n = ctNome(t.value); if (n === null) { desenhar(); return; }
     o[t.dataset.ctq !== undefined ? 'quem' : 'conf'] = n; }
   else if (t.dataset.cff !== undefined) { const [k, f] = t.dataset.cff.split('.'), o = (c.fech = c.fech || [])[Number(k)]; if (!o) return; if (f === 'nome') { const n = ctNome(t.value); if (n === null) { desenhar(); return; } o.nome = n; } else { const v = numV(t.value); if (v !== '' && !(v >= 0 && Number.isInteger(v))) { aviso('Só número inteiro de pallets.', 'bad'); desenhar(); return; } o[f] = v; } }
-  else if (t.dataset.ctc !== undefined || t.dataset.ctl !== undefined) { const [k, j] = (t.dataset.ctc || t.dataset.ctl).split('.').map(Number); c.viagens[k][j][t.dataset.ctc !== undefined ? 'cam' : 'lojas'] = t.value.trim();
+  else if (t.dataset.ctc !== undefined || t.dataset.ctl !== undefined) { const [k, j] = (t.dataset.ctc || t.dataset.ctl).split('.').map(Number);
+    while (c.viagens.length <= k) c.viagens.push([]); while (c.viagens[k].length <= j) c.viagens[k].push({ cam: '', lojas: '' });   // o dia virou com a tela aberta na 3ª viagem: o dia novo ainda não a tem
+    c.viagens[k][j][t.dataset.ctc !== undefined ? 'cam' : 'lojas'] = t.value.trim();
     if (t.dataset.ctl !== undefined) { const todas = contLojas(contData).map(String), ls = lojasDoTexto(t.value), ruins = ls.filter(l => !todas.includes(String(l))), outras = c.viagens[k].filter((x, i) => i !== j).flatMap(x => lojasDoTexto(x.lojas)).map(String), rep = ls.filter(l => outras.includes(String(l)));   // F-209
       if (ruins.length || rep.length) aviso([ruins.length ? 'Loja que não existe: ' + ruins.join(', ') : '', rep.length ? 'Loja em dois caminhões da mesma viagem: ' + rep.join(', ') : ''].filter(Boolean).join('. ') + '.', 'bad'); } }
   else if (t.id === 'ctConf') { c.confCracha = t.value.trim(); salvar(); return; }   // F-211: o nome digitado fica

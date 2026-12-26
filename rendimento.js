@@ -69,16 +69,28 @@ function rendLancar(A) {
 }
 /** O cálculo da tela já está guardado (ou nem foi mexido)? */
 function rendSalvo(A) { const so = o => JSON.stringify(Object.assign({}, o, { em: 0, por: 0, lancado: 0, zerado: 0 })), pad = rendNovo(A.tipo);
-  return (vaz(A.peso) && !A.loja && !A.quem) || ['peso', 'custo', 'quebra', 'loja', 'quem', 'cortes'].every(k => JSON.stringify(A[k] || '') === JSON.stringify(pad[k] || '')) || rendM().hist.some(h => h.id === A.id && so(h) === so(A)); }
-/** Depois de lançada, a tela recebeu outra peça? (F-386, 26/12) Pergunta quando o peso ou a loja mudou depois do "Voltar ao padrão", ou quando os dois mudaram. */
+  return (vaz(A.peso) && !A.loja && !A.quem && A.cortes.every(c => !c.loja && !c.quem)) || ['peso', 'custo', 'quebra', 'loja', 'quem', 'cortes'].every(k => JSON.stringify(A[k] || '') === JSON.stringify(pad[k] || '')) || rendM().hist.some(h => h.id === A.id && so(h) === so(A)); }
+/** Depois de lançada, a tela recebeu outra peça? (F-386, 26/12) Pergunta quando o peso mudou, quando a loja e a data mudaram, ou quando a loja mudou depois do "Voltar ao padrão":
+    sem perguntar, a segunda peça da mesma loja (ou da noite seguinte) apagava a primeira (F-412). */
 function rendOutraPeca(A, segue) {
   const d = rendLancado(A), h = d && rendM().hist.find(x => x.id === A.id); if (!h) { segue(); return; }
-  const lojas = X => [...new Set(rendCalc(X).L.filter(x => x.kg > 0).map(x => s_(x.loja)).filter(Boolean))].sort().join(', '), peso = n_(h.peso) !== n_(A.peso), loja = lojas(h) !== lojas(A);
-  if (!(A.zerado ? peso || loja : peso && loja)) { segue(); return; }
-  const desc = X => '<b>' + nf(n_(X.peso), 3) + ' kg</b>' + (lojas(X) ? ' · loja ' + esc(lojas(X)) : '');
+  const lojas = X => [...new Set(rendCalc(X).L.filter(x => x.kg > 0).map(x => s_(x.loja)).filter(Boolean))].sort().join(', '), peso = n_(h.peso) !== n_(A.peso), loja = lojas(h) !== lojas(A), data = h.data !== A.data;
+  if (!(peso || (loja && (data || A.zerado)))) { segue(); return; }
+  const desc = X => '<b>' + nf(n_(X.peso), 3) + ' kg</b>' + (lojas(X) ? ' · loja ' + esc(lojas(X)) : '') + (data ? ' · ' + br(X.data) : '');
   janela('É outra peça?', '<p>Já está na Expedição de ' + br(d) + ': ' + desc(h) + '.<br>Agora na tela: ' + desc(A) + '.</p>',
-    [['Outra peça: ficam as duas', 'pri', () => { A.id = Date.now(); delete A.lancado; delete A.zerado; segue(); }], ['É a mesma: corrigir', '', () => { delete A.zerado; segue(); }], ['Cancelar', '', null]]);
+    // só o peso mudou: o mais provável é correção, e o Enter corrige; no resto, o Enter guarda as duas
+    ((duas, mesma) => (peso && !loja && !data && !A.zerado ? [mesma, duas] : [duas, mesma]).map((b, k) => [b[0], k ? '' : 'pri', b[1]]).concat([['Cancelar', '', null]]))(
+      ['Outra peça: ficam as duas', () => { A.id = Date.now(); delete A.lancado; delete A.zerado; return segue(); }], ['É a mesma: corrigir', () => { delete A.zerado; return segue(); }]));
 }
+/** A data da peça é de um dia já fechado (a tela ficou aberta da noite anterior)? Pergunta antes de lançar nele (F-409, 26/12). */
+function rendDiaFechado(A, segue) {   // devolve false quando abriu a janela (a pergunta de antes não a fecha)
+  if (!diaFechado(A.data) || A.data === S.turno || rendLancado(A) === A.data) { segue(); return; }
+  janela('De que dia é esta peça?', '<p>A data na tela é <b>' + br(A.data) + '</b>, um dia já fechado. O turno de agora é <b>' + br(S.turno) + '</b>.</p>',
+    [['Do turno de ' + br(S.turno), 'pri', () => { A.data = S.turno; segue(); }], ['De ' + br(A.data) + ' mesmo', '', segue], ['Cancelar', '', null]]);
+  return false;
+}
+/** Data para uma peça nova: a da tela, a não ser que seja de um dia já fechado. */
+const rendDataNova = A => !A.data || diaFechado(A.data) ? S.turno : A.data;
 /** F-226: o que está na Expedição ainda é igual ao que um lançamento de agora faria? */
 function rendDiferente(A) {
   const d = rendLancado(A); if (!d) return false; if (A.data !== d) return true;
@@ -116,9 +128,14 @@ TELAS.rendimento = function () {
     R.hist.slice().reverse().map((x, k) => { const c = rendCalc(x), i = R.hist.length - 1 - k; return '<tr><td>' + br(x.data) + '</td><td>' + esc(REND_MODELOS[x.tipo] ? REND_MODELOS[x.tipo].nome : x.tipo) + '</td><td class="n">' + nf(n_(x.peso), 1) + ' kg</td><td class="n">' + rm(n_(x.custo)) + '</td><td class="n">' + rm(c.venda) + '</td><td class="n">' + (c.margem === null ? '—' : nf(c.margem, 1) + '%') + '</td><td>' + (x.tabela === 'propria' ? 'próprio' : 'loja ' + esc(x.tabela)) + '</td><td><button class="ac" data-rhab="' + i + '">Abrir</button> <button class="ac" data-rhx="' + i + '">Apagar</button></td></tr>'; }).join('') + '</tbody></table></div></div>';
   $('v-rendimento').innerHTML = h;
 };
+/** F-433 (26/12): a data digitada pelo teclado só redesenha a tela ao sair do campo (com o botão do mouse apertado, espera soltar). */
+let rdData = false;
+function rdDataValer() { if (!rdData || (typeof ctApertado !== 'undefined' && ctApertado)) return; rdData = false; if (telaAtual === 'rendimento') desenhar(); }
+$('v-rendimento').addEventListener('focusout', e => { if (e.target.dataset && e.target.dataset.rd === 'data') setTimeout(rdDataValer); });
+document.addEventListener('pointerup', () => { if (rdData) setTimeout(rdDataValer); }, true);
 $('v-rendimento').addEventListener('change', e => {
   const t = e.target, R = rendM(), A = R.atual;
-  if (t.id === 'rdTipo') { const tipo = t.value, trocar = () => { const novo = rendNovo(tipo); novo.data = A.data; novo.tabela = A.tabela; R.atual = novo; salvar(); desenhar(); };
+  if (t.id === 'rdTipo') { const tipo = t.value, trocar = () => { const novo = rendNovo(tipo); novo.data = rendDataNova(A); novo.tabela = A.tabela; R.atual = novo; salvar(); desenhar(); };
     // F-222 (25/12): com peso digitado e não salvo, uma seta na lista Peça não descarta mais o cálculo sem perguntar
     const so = o => JSON.stringify(Object.assign({}, o, { em: 0, por: 0 })), salvo = R.hist.some(h => h.id === A.id && so(h) === so(A));
     const pad = rendNovo(A.tipo), intacto = ['peso', 'custo', 'quebra', 'loja', 'quem', 'cortes'].every(k => JSON.stringify(A[k] || '') === JSON.stringify(pad[k] || ''));   // F-231: o peso vem preenchido da planilha
@@ -127,7 +144,8 @@ $('v-rendimento').addEventListener('change', e => {
   if (t.id === 'rdTab') { A.tabela = t.value; salvar(); desenhar(); return; }
   if (t.dataset.rd) { const k = t.dataset.rd; if ((k === 'custo' || k === 'quebra') && !rdDestravado) { desenhar(); return; } if (k === 'loja') { A.loja = String(Number(s_(t.value).replace(/\D/g, '')) || ''); A.cortes.forEach(c => { c.loja = ''; }); salvar(); desenhar(); return; }
     if (k === 'quem') { const v = normE(t.value), eq = typeof expM === 'function' ? expM().equipe : []; A.quem = eq.find(x => normE(x) === v) || eq.find(x => v && normE(x).indexOf(v) === 0) || (v ? t.value.trim().toUpperCase() : ''); A.cortes.forEach(c => { c.quem = ''; }); salvar(); desenhar(); return; }
-    if (k === 'data') A.data = t.value; else { const v = contaV(t.value); if (v === '' || v < 0 || (k === 'custo' && v <= 0) || (k === 'quebra' && (v <= 0 || v > 100))) { aviso(k === 'quebra' ? 'Aproveitamento: de 1 a 100%.' : k === 'custo' ? 'Custo: número maior que zero.' : 'Só número.', 'bad'); desenhar(); return; } A[k] = v; if (k === 'custo' || k === 'quebra') { R.fixos = R.fixos || {}; const fx = R.fixos[A.tipo] = R.fixos[A.tipo] || {}; fx[k] = v; } } salvar(); desenhar(); return; }
+    if (k === 'data') { if (t.value) A.data = t.value; rdData = true; salvar(); return; }   // redesenhar a cada número tirava o cursor no meio da data (F-433)
+    else { const v = contaV(t.value); if (v === '' || v < 0 || (k === 'custo' && v <= 0) || (k === 'quebra' && (v <= 0 || v > 100))) { aviso(k === 'quebra' ? 'Aproveitamento: de 1 a 100%.' : k === 'custo' ? 'Custo: número maior que zero.' : 'Só número.', 'bad'); desenhar(); return; } A[k] = v; if (k === 'custo' || k === 'quebra') { R.fixos = R.fixos || {}; const fx = R.fixos[A.tipo] = R.fixos[A.tipo] || {}; fx[k] = v; } } salvar(); desenhar(); return; }
   if (t.dataset.rc) { const [k, f] = t.dataset.rc.split('.'), c = A.cortes[Number(k)]; if (f === 'n' || f === 'cod') c[f] = t.value.trim(); else if (f === 'loja') c.loja = String(Number(t.value) || ''); else if (f === 'quem') { const v = normE(t.value), eq = typeof expM === 'function' ? expM().equipe : []; c.quem = eq.find(x => normE(x) === v) || eq.find(x => v && normE(x).indexOf(v) === 0) || (v ? t.value.trim().toUpperCase() : ''); } else { const v = contaV(t.value); if (v === '' && f !== 'preco') { aviso('Só número.', 'bad'); desenhar(); return; }
       if (f === 'pct' && v !== '' && (v < 0 || v > 100)) { aviso('% de rendimento: de 0 a 100.', 'bad'); desenhar(); return; }   // F-221
       c[f] = v; } salvar(); desenhar(); return; }
@@ -135,7 +153,7 @@ $('v-rendimento').addEventListener('change', e => {
 });
 $('v-rendimento').addEventListener('click', async e => {
   const t = e.target.closest('button'); if (!t) return; const R = rendM(), A = R.atual;
-  if (t.id === 'rdLancar') { rendOutraPeca(A, () => { const n = rendLancar(A); if (!n) { aviso(rendFora.length ? 'Nada foi lançado: ' + rendFora.join(', ') + '.' : 'Preencha Loja e Quem separou nos cortes que foram para as lojas.', 'bad'); return; } rendGuardar(A); salvar(); desenhar(); aviso(n + ' corte(s) lançados em PESOS na Expedição de ' + br(A.data) + '.' + (rendFora.length ? ' FICARAM DE FORA: ' + rendFora.join(', ') + '.' : ''), rendFora.length ? 'bad' : ''); }); return; }
+  if (t.id === 'rdLancar') { rendOutraPeca(A, () => rendDiaFechado(A, () => { const n = rendLancar(A); if (!n) { aviso(rendFora.length ? 'Nada foi lançado: ' + rendFora.join(', ') + '.' : 'Preencha Loja e Quem separou nos cortes que foram para as lojas.', 'bad'); return; } rendGuardar(A); salvar(); desenhar(); aviso(n + ' corte(s) lançados em PESOS na Expedição de ' + br(A.data) + '.' + (rendFora.length ? ' FICARAM DE FORA: ' + rendFora.join(', ') + '.' : ''), rendFora.length ? 'bad' : ''); })); return; }
   if (t.id === 'rdTirarExp') { const d = rendLancado(A); if (rendTirar(A)) { rendGuardar(A); salvar(); desenhar(); aviso('Cortes tirados da Expedição de ' + br(d) + '.'); } return; }
   if (t.id === 'rdTrava') { rdDestravado = !rdDestravado; desenhar(); return; }
   if (t.id === 'rdAdd') { A.cortes.push({ n: 'Novo corte', cod: '', pct: 0, coef: 1, preco: '' }); salvar(); desenhar(); return; }
@@ -143,7 +161,7 @@ $('v-rendimento').addEventListener('click', async e => {
   if (t.id === 'rdPadrao') { janela('Voltar ao padrão da planilha?', '<p>Os % e coeficientes de ' + esc(REND_MODELOS[A.tipo].nome) + ' voltam aos da planilha (o peso, o custo e a data ficam).</p>', [['Voltar', 'pri', () => { const n = rendNovo(A.tipo); ['data', 'peso', 'custo', 'tabela', 'id', 'lancado'].forEach(k => { if (A[k] !== undefined) n[k] = A[k]; }); if (rendLancado(A)) n.zerado = 1; R.atual = n; salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
   if (t.id === 'rdAddLj') { const l = String(Number($('rdNovaLj').value) || ''); if (!l || l === '0') { aviso('Informe o número da loja.', 'bad'); return; } if (!R.precos[l]) R.precos[l] = {}; salvar(); desenhar(); aviso('Tabela da loja ' + l + ' criada: preencha os preços.'); return; }
   if (t.id === 'rdSalvar') { rendOutraPeca(A, () => { A.id = A.id || Date.now(); const ix = R.hist.findIndex(h => h.id === A.id); if (ix >= 0) R.hist.splice(ix, 1); R.hist.push(Object.assign(JSON.parse(JSON.stringify(A)), { em: new Date().toISOString(), por: quemAgora() })); if (R.hist.length > 300) R.hist.shift(); salvar(); desenhar(); aviso('Cálculo salvo.'); }); return; }
-  if (t.id === 'rdNova') { const nova = () => { const n = rendNovo(A.tipo); ['data', 'custo', 'tabela'].forEach(k => { if (A[k] !== undefined) n[k] = A[k]; }); n.peso = ''; R.atual = n; salvar(); desenhar(); const p = document.querySelector('#v-rendimento [data-rd="peso"]'); if (p) { p.focus(); p.select(); } aviso('Nova peça: digite o peso, as lojas e quem separou.'); };
+  if (t.id === 'rdNova') { const nova = () => { const n = rendNovo(A.tipo); ['custo', 'tabela'].forEach(k => { if (A[k] !== undefined) n[k] = A[k]; }); n.data = rendDataNova(A); n.peso = ''; R.atual = n; salvar(); desenhar(); const p = document.querySelector('#v-rendimento [data-rd="peso"]'); if (p) { p.focus(); p.select(); } aviso('Nova peça: digite o peso, as lojas e quem separou.'); };
     if (rendSalvo(A)) { nova(); return; } janela('Começar outra peça?', '<p>O cálculo que está na tela não foi salvo nem lançado e será descartado.</p>', [['Começar', 'dng', nova], ['Cancelar', '', null]], 1); return; }
   if (t.dataset.rhab !== undefined) { const abrir = () => { R.atual = JSON.parse(JSON.stringify(R.hist[Number(t.dataset.rhab)])); salvar(); desenhar(); window.scrollTo(0, 0); };
     if (rendSalvo(A)) { abrir(); return; }

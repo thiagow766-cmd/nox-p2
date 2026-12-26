@@ -154,9 +154,9 @@ function syncExpTurno() {
 const DIA_AUTO = ['auto', 'pts', 'lojasPed', 'naoSep', 'tara'], CEL_AUTO = ['sep', 'atac', 'pesos', 'cUni', 'cTot'], KG_AUTO = ['kg', 'lotes', 'arqs', 'nota'];
 /** O turno caiu num dia já fechado: guarda como o dia estava, para ele voltar a ser igual se a data for corrigida (F-379, 26/12). */
 function guardarDiaAntes(d) {
-  if (S.diaAntes && S.diaAntes.d === d) return; if (typeof diaFechado !== 'function' || !diaFechado(d) || S.reaberto === d) { delete S.diaAntes; return; }
-  const dia = expDia(d) || {}, o = { d, L: dia.L || {}, mem: (M.memHist || {})[d] || null }; DIA_AUTO.forEach(k => { if (dia[k] !== undefined) o[k] = dia[k]; }); if (o.auto && !Object.keys(o.auto).length) delete o.auto;
-  S.diaAntes = JSON.parse(JSON.stringify(o));
+  if ((S.diaAntes || {})[d] || typeof diaFechado !== 'function' || !diaFechado(d) || S.reaberto === d) return;   // vale a primeira foto: a segunda já traria o que este turno pôs (Ctrl+Z e corrigir de novo)
+  const dia = expDia(d) || {}, o = { L: dia.L || {}, mem: (M.memHist || {})[d] || null }; DIA_AUTO.forEach(k => { if (dia[k] !== undefined) o[k] = dia[k]; }); if (o.auto && !Object.keys(o.auto).length) delete o.auto;
+  S.diaAntes = Object.assign({}, S.diaAntes, { [d]: JSON.parse(JSON.stringify(o)) });
 }
 /** A data do turno foi corrigida: tira do dia antigo tudo o que o app preencheu sozinho (o digitado à mão fica).
     Num dia fechado sai só o que este turno pôs: o que estava lá no fechamento volta a ser o que era. */
@@ -164,13 +164,14 @@ function limparAutoDia(d) {
   if (!S.recs.length && !(S.fora || []).length) return;
   const dia = expDia(d);
   if (diaFechado(d) && S.reaberto !== d) {
-    const X = S.diaAntes && S.diaAntes.d === d ? S.diaAntes : null; delete S.diaAntes; if (!X || !dia) return;
+    const X = (S.diaAntes || {})[d]; if (!X || !dia) return;
     const volta = (o, de, k) => { if (de[k] === undefined) delete o[k]; else o[k] = JSON.parse(JSON.stringify(de[k])); };
-    Object.keys(dia.auto || {}).forEach(l => { const a = dia.auto[l], r = dia.L[l] = dia.L[l] || {}, x = X.L[l] || {};
+    // F-397: com a senha do administrador o app também tira do dia as lojas que este turno não tem; elas voltam junto
+    [...new Set(Object.keys(dia.auto || {}).concat(Object.keys(X.auto || {})))].forEach(l => { const a = (dia.auto || {})[l] || {}, r = dia.L[l] = dia.L[l] || {}, x = X.L[l] || {};
       CEL_AUTO.forEach(k => { if (normE(r[k] || '') === normE(a[k] || '')) volta(r, x, k); });
       if (vaz(r.kg) ? !a.apagado : r.kg === a.kg) KG_AUTO.forEach(k => volta(r, x, k));
       syncConfPeso(r); if (!r.cPeso) volta(r, x, 'cPeso'); if (!Object.keys(r).length) delete dia.L[l]; });
-    DIA_AUTO.forEach(k => volta(dia, X, k)); if (X.mem) { M.memHist = M.memHist || {}; M.memHist[d] = X.mem; } else if (M.memHist) delete M.memHist[d];
+    DIA_AUTO.forEach(k => volta(dia, X, k)); if (X.mem) { M.memHist = M.memHist || {}; M.memHist[d] = JSON.parse(JSON.stringify(X.mem)); } else if (M.memHist) delete M.memHist[d];
     return;
   }
   if (M.memHist) delete M.memHist[d]; if (!dia) return;
@@ -630,14 +631,16 @@ $('v-expedicao').addEventListener('change', e => {
     if (conta && contaV(raw) === '') { aviso('Conta inválida no KG: use números com + − * / (ex.: 24,9+101,1).', 'bad'); atualizarDia(); return; }
     const v = conta ? n_(contaV(raw)) : n_(raw.replace(/\.(?=\d{3}(\D|$))/g, ''));
     if (!conta && MILHAR.test(raw) && v >= 10000) { atualizarDia();   // "24.925" numa loja: quase sempre é vírgula digitada como ponto
-      const poe = n => { if (janelaVolta) janelaVolta.chaves = [cel(seg)]; r.kg = n; dia.L[l] = r; salvar(); atualizarDia(); };
+      const poe = n => { if (janelaVolta) janelaVolta.chaves = [cel(seg)]; const au = (dia.auto || {})[l]; if (au) delete au.apagado; r.kg = n; dia.L[l] = r; salvar(); atualizarDia(); };
       const lj = [...document.querySelectorAll('#expTb input[data-kg]')].map(x => x.dataset.kg), seg = lj[lj.indexOf(l) + 1] || l;
       const cel = x => '#expTb input[data-kg="' + CSS.escape(x) + '"]';
       janela('KG da loja ' + esc(l), '<p>Você digitou <b>' + esc(raw) + '</b>. Qual é o certo?</p>', [[raw.replace('.', ',') + ' kg', 'pri', () => poe(Number(raw))], [nf(v, 0) + ' kg', '', () => poe(v)], ['Cancelar', '', null]]);
       janelaVolta = { el: t, chaves: [cel(l)] }; return; }   // F-388: a tabela foi refeita. Respondeu: KG da loja de baixo; Cancelar ou Esc: o da mesma loja
     if (v > 50000) aviso('KG muito alto para uma loja: ' + nf(v, 0) + ' kg. Confira.', 'bad');   // F-165
-    const au = (dia.auto || {})[l]; if (au) { if (v > 0) delete au.apagado; else if (!vaz(au.kg)) au.apagado = 1; }   // o KG automático que a pessoa apagou fica apagado (número digitado por engano, não: F-383)
-    if (v > 0) r.kg = Math.round(v * 1000) / 1000; else { delete r.kg; delete r.lotes; delete r.arqs; delete r.nota; } if (!Object.keys(r).length) delete dia.L[l]; salvar(); atualizarDia(); return; }
+    const au = (dia.auto || {})[l], eraAuto = au && !vaz(au.kg) && r.kg === au.kg; if (au) { if (v > 0) delete au.apagado; else if (eraAuto) au.apagado = 1; }   // o KG automático que a pessoa apagou fica apagado; número digitado por engano, não: volta o da Pesagem (F-383/F-415)
+    if (v > 0) r.kg = Math.round(v * 1000) / 1000; else { delete r.kg; delete r.lotes; delete r.arqs; delete r.nota; } if (!Object.keys(r).length) delete dia.L[l];
+    if (!(v > 0) && au && !eraAuto && !au.apagado && !vaz(au.kg) && expData === S.turno && syncExpTurno()) aviso('Loja ' + l + ': voltou o peso da Pesagem, ' + f3(n_(au.kg)) + ' kg. Para deixar vazio, apague de novo.');
+    salvar(); atualizarDia(); return; }
   if (t.id === 'expDs') { expData = t.value; expSel = null; desenhar(); return; }
   if (t.id === 'mesSel') { expMes = t.value; desenhar(); return; }
   if (t.id === 'qkN') { expQk.n = t.value; return; }

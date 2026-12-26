@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T13:49:39.326Z",
+ "atualizado": "2026-12-26T14:02:33.053Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -15393,11 +15393,11 @@
    "tela": "triagem",
    "titulo": "Importar o atacado antes da pré-transferência trocava um produto de Peso para Unitário",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T10:49:56.196Z",
-   "atualizado": "2026-12-26T13:33:08.051Z",
+   "atualizado": "2026-12-26T14:02:29.721Z",
    "historico": [
     {
      "quando": "2026-12-26T10:49:56.196Z",
@@ -15426,6 +15426,14 @@
       ]
      },
      "nota": "a troca de Peso para Unitário ao importar a pré acabou na v0.29.43 (tri-atacado-antes-amarracao, -hoje-pre-amanha, -caixas-desceram, -loja-fora, -nao-separar passam); sobra a mesma troca pelo + Item de peso (F-349) e o botão Juntar da Paletização (F-348)."
+    },
+    {
+     "quando": "2026-12-26T14:02:29.721Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: sobravam F-348 e F-349."
     }
    ],
    "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
@@ -16073,7 +16081,7 @@
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T10:49:57.840Z",
-   "atualizado": "2026-12-26T13:32:45.652Z",
+   "atualizado": "2026-12-26T14:02:33.053Z",
    "historico": [
     {
      "quando": "2026-12-26T10:49:57.840Z",
@@ -16096,6 +16104,12 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "segue incompleto na v0.29.43: F-380 resolvido, mas F-379 (dia liberado com senha perde o peso do fechamento; Ctrl+Z na Expedição e corrigir de novo dobra), F-381 (turno reaberto dobra o Controle) e F-387 (digitado à mão) continuam."
+    },
+    {
+     "quando": "2026-12-26T14:02:33.053Z",
+     "status": "aberto",
+     "por": "claude",
+     "nota": "Sobra o F-387 (digitado à mão), o F-410 (Contagem) e o F-426 (Rendimento), que esperam o dono."
     }
    ],
    "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
@@ -16137,11 +16151,11 @@
    "tela": "expedicao",
    "titulo": "Expedição: peso líquido negativo entrava no KG e diminuía o total",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T10:49:58.010Z",
-   "atualizado": "2026-12-26T13:36:55.206Z",
+   "atualizado": "2026-12-26T14:02:31.546Z",
    "historico": [
     {
      "quando": "2026-12-26T10:49:58.010Z",
@@ -16164,6 +16178,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "segue incompleto na v0.29.43 só na tela Pesagem (peso líquido do dia 294,37) e no checklist do Novo dia. Ver F-393."
+    },
+    {
+     "quando": "2026-12-26T14:02:31.546Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: sobrava o F-393."
     }
    ],
    "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
@@ -16213,11 +16235,11 @@
    "tela": "expedicao",
    "titulo": "Expedição: KG apagado à mão voltava sozinho",
    "severidade": "media",
-   "status": "verificado",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T10:49:58.176Z",
-   "atualizado": "2026-12-26T13:35:28.991Z",
+   "atualizado": "2026-12-26T14:02:30.125Z",
    "historico": [
     {
      "quando": "2026-12-26T10:49:58.176Z",
@@ -16240,6 +16262,22 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "completado na v0.29.43 (F-382 e F-383): KG apagado à mão continua apagado depois de F5 e de pesar outro lote, e volta a acompanhar a Pesagem quando é trazido de volta."
+    },
+    {
+     "quando": "2026-12-26T13:57:35.096Z",
+     "de": "verificado",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "volta para aberto: sobra o F-383 (loja já pesada em parte: digitar errado e apagar deixa a loja com 0 kg)."
+    },
+    {
+     "quando": "2026-12-26T14:02:30.125Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: sobrava o F-383."
     }
    ],
    "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
@@ -16310,12 +16348,12 @@
    "tipo": "falha",
    "tela": "divergencias",
    "titulo": "Divergências: a planilha do próprio app perdia reclamações ao ser trazida de volta",
-   "severidade": "critica",
-   "status": "verificado",
+   "severidade": "alta",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T10:49:58.407Z",
-   "atualizado": "2026-12-26T13:35:29.233Z",
+   "atualizado": "2026-12-26T14:02:30.654Z",
    "historico": [
     {
      "quando": "2026-12-26T10:49:58.407Z",
@@ -16338,6 +16376,28 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "completado na v0.29.43 pelos consertos do F-384 e F-385."
+    },
+    {
+     "quando": "2026-12-26T13:57:35.417Z",
+     "de": "verificado",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "mudou": {
+      "severidade": [
+       "critica",
+       "alta"
+      ]
+     },
+     "nota": "volta para aberto: sobra o F-384 (tipo corrigido no app dobra a reclamação ao trazer a planilha)."
+    },
+    {
+     "quando": "2026-12-26T14:02:30.654Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: sobrava o F-384."
     }
    ],
    "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
@@ -16477,11 +16537,11 @@
    "tela": "rendimento",
    "titulo": "Rendimento carne: Abrir um cálculo salvo apagava sem perguntar o que foi digitado",
    "severidade": "alta",
-   "status": "contestado",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T10:49:58.799Z",
-   "atualizado": "2026-12-26T13:44:43.882Z",
+   "atualizado": "2026-12-26T14:02:28.854Z",
    "historico": [
     {
      "quando": "2026-12-26T10:49:58.799Z",
@@ -16504,6 +16564,22 @@
      "por": "diabo",
      "rodada": "C2-R01",
      "nota": "Verificado na v0.29.42, mas a v0.29.43 mudou a regra (rendSalvo) e a perda voltou por outro caminho: Nova peça, preencher loja e nome por corte antes do peso, Abrir outro cálculo: descarta sem perguntar. Evidência: .tribunal/cenarios/C2-R01/diabo/rend-abrir-perde-cortes.json passos 30 e 34 (F-430)."
+    },
+    {
+     "quando": "2026-12-26T13:57:35.718Z",
+     "de": "contestado",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "o caso original continua certo; o F-430 abre outro caminho para a mesma perda. Certo: considerar também loja e quem separou de cada corte antes de dizer que não há nada a perder."
+    },
+    {
+     "quando": "2026-12-26T14:02:28.854Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: mesmo conserto do F-430."
     }
    ],
    "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
@@ -17178,11 +17254,11 @@
    "tela": "triagem",
    "titulo": "Atacado antes da pré (F-302 incompleto): basta preencher a amarração do atacado na Triagem para o produto de Peso da pré entrar como Unitário e sumir da Pesagem, hoje e nos dias seguintes",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:31.074Z",
-   "atualizado": "2026-12-26T13:33:07.966Z",
+   "atualizado": "2026-12-26T14:02:29.171Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:31.074Z",
@@ -17219,6 +17295,14 @@
       ]
      },
      "nota": "v0.29.43 quase completo: tri-atacado-antes-amarracao e tri-atacado-hoje-pre-amanha passam; memória e paletização do produto ficam 7 x 7 e o atacado guarda 8 x 5 na chave própria. Falta uma porta: Cadastros, Paletização, botão Juntar Memória + Banco + dia (syncPal, cadastros.js:75) ainda grava em M.pal do código o que é do atacado: linguiça sem amarração fica 8 x 5 e 1 un por caixa, e a pré do dia seguinte chega com isso; cria também uma linha 529433-AT na Paletização. Certo: syncPal pular itens do atacado e as chaves -AT. Baixa para alta: só acontece apertando esse botão."
+    },
+    {
+     "quando": "2026-12-26T14:02:29.171Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: syncPal não usa o atacado nem as chaves -AT."
     }
    ],
    "ref": [
@@ -17238,11 +17322,11 @@
    "tela": "triagem",
    "titulo": "Atacado antes da pré: o que foi decidido para o atacado passa calado para o produto da pré de mesmo código (27 caixas viram 5; loja 7 fica sem os 140 kg) e se perde no atacado",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:31.152Z",
-   "atualizado": "2026-12-26T13:33:07.885Z",
+   "atualizado": "2026-12-26T14:02:29.436Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:31.152Z",
@@ -17279,6 +17363,14 @@
       ]
      },
      "nota": "v0.29.43 quase completo: os três casos do achado passam e também Quem desceu, Conferido e amarração (tri-atacado-antes-*). Faltam dois. (1) Quem fez este item (S.sepq, chave u:código por loja) não vai para a linha -AT: marcado BIA no atacado, depois da pré o produto da pré fica com BIA e o atacado volta para a equipe da loja (ANA), trocando os itens de cada uma na Expedição. (2) + Item de peso com o código que só veio no atacado: adicionarItemPeso não chama separarAtac, então a linguiça de 30 kg entra como Unitário, sem caixas, e não aparece na Pesagem, embora o aviso mande pesar. Baixa para alta: a perda calada de caixas e kg da pré acabou."
+    },
+    {
+     "quando": "2026-12-26T14:02:29.436Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: separarAtac leva também sepq e quem; + Item de peso separa o atacado. Cenário novo atac-item-de-peso-mesmo-codigo."
     }
    ],
    "ref": [
@@ -17806,11 +17898,11 @@
    "tela": "triagem",
    "titulo": "Atacado com meia caixa e caixas a menos: a divisão dá à loja 12 mais do que ela pediu (1 em vez de 0,5) enquanto as outras ficam faltando",
    "severidade": "media",
-   "status": "verificado",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:31.988Z",
-   "atualizado": "2026-12-26T13:45:17.442Z",
+   "atualizado": "2026-12-26T14:02:30.809Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:31.988Z",
@@ -17847,6 +17939,22 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "v0.29.43: atac-meia-dividir-mais-que-pediu passa: nenhuma loja acima do pedido enquanto falta caixa para outra."
+    },
+    {
+     "quando": "2026-12-26T13:57:35.512Z",
+     "de": "verificado",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "volta para aberto: o conserto criou o F-399. Pedido só de caixas inteiras (2 e 3) com 4 caixas que desceram dá 1,5 e 2,5; na v0.29.42 dava caixas inteiras. Minha orientação anterior (passo de 0,5 em todo atacado) estava larga demais. Certo: meia caixa só para loja que pediu meia; as outras recebem inteiras, e nenhuma acima do pedido enquanto falta para outra. O caso do achado (3, 3 e 0,5) continua passando."
+    },
+    {
+     "quando": "2026-12-26T14:02:30.809Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: meia caixa só para quem pediu meia (semQuebrar)."
     }
    ],
    "ref": [
@@ -18707,11 +18815,11 @@
    "tela": "expedicao",
    "titulo": "Corrigir a data do Turno quando o dia antigo já foi fechado deixa o peso nos dois dias e muda o dia fechado",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:41.461Z",
-   "atualizado": "2026-12-26T13:32:45.383Z",
+   "atualizado": "2026-12-26T14:02:27.774Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:41.461Z",
@@ -18748,6 +18856,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "v0.29.43 incompleto. O caminho do achado passa (também com F5 no meio e Ctrl+Z na Triagem), mas dois vizinhos ainda estragam o dia fechado. (1) Dia fechado liberado com a senha: turno em 19/12, data trocada para 18/12 por engano e de volta para 19/12: os 300,08 kg da loja 1 e os nomes das lojas que o turno novo não tem SOMEM de 18/12 e não voltam (18/12 fica com 0 kg). Causa: a sincronização apaga essas células e tira a loja de dia.auto, e limparAutoDia só percorre dia.auto; tem de percorrer também as lojas de S.diaAntes (auto e L). (2) Na tela Expedição: corrigir para 19/12, Ctrl+Z e corrigir de novo deixa 155 kg nos dois dias, porque a segunda cópia S.diaAntes é tirada depois de o Ctrl+Z devolver os 155 a 18/12. Certo: depois das duas sequências, 18/12 igual ao fechamento (Expedição inteira)."
+    },
+    {
+     "quando": "2026-12-26T14:02:27.774Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: vale a primeira foto do dia fechado e as lojas dela também voltam. Cenário novo exp-data-fechado-ctrlz-corrige-de-novo."
     }
    ],
    "ref": [
@@ -18769,7 +18885,7 @@
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:41.539Z",
-   "atualizado": "2026-12-26T13:32:45.472Z",
+   "atualizado": "2026-12-26T13:57:56.589Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:41.539Z",
@@ -18800,6 +18916,12 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "v0.29.43: exp-data-turno-novo-loja-nova passa: escolhido Turno novo, 18/12 continua com 1 loja e a loja 7 fica só em 19/12; com F5 antes de corrigir a data também."
+    },
+    {
+     "quando": "2026-12-26T13:57:56.589Z",
+     "status": "verificado",
+     "por": "juiz",
+     "nota": "correção da minha nota: a prova com F5 é do caminho 'É o mesmo turno' com a data corrigida depois (F-379), não do 'Turno novo'. O F-380 está verificado só pelo cenário do achado, sem F5 no meio."
     }
    ],
    "ref": [
@@ -18817,11 +18939,11 @@
    "tela": "cpedidos",
    "titulo": "Corrigir a data do Turno depois de enviar ao Controle de pedidos deixa o mesmo pedido nos dois dias e dobra a semana",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:41.618Z",
-   "atualizado": "2026-12-26T13:32:45.569Z",
+   "atualizado": "2026-12-26T14:02:28.018Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:41.618Z",
@@ -18858,6 +18980,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "v0.29.43 incompleto. Passam: exp-data-controle-pedidos, exp-data-ida-e-volta (com Ctrl+Z) e exp-data-dia-fechado-controle (as 146 linhas do dia fechado voltam). Falta o turno REABERTO pelo Histórico: fechou 18/12 com a data errada (o Novo dia enviou 146 linhas), reabre, corrige para 17/12 e envia: ficam 146 em 17/12 e 146 em 18/12, a semana dobra. Acontece com ou sem reenviar antes de corrigir. Causa: o turno guardado é copiado antes do envio do Novo dia, então S.cpEnviado vem vazio (a data muda sem tirar as linhas) e, se reenviar, cpAntes guarda as próprias linhas como se fossem de outro turno. Certo: turno reaberto (S.reaberto) conta como já enviado e as linhas daquele dia são dele."
+    },
+    {
+     "quando": "2026-12-26T14:02:28.018Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: turno reaberto reconhece as próprias linhas no Controle (cpDoTurno)."
     }
    ],
    "ref": [
@@ -18927,11 +19057,11 @@
    "tela": "expedicao",
    "titulo": "KG digitado na loja errada e apagado na hora: o peso daquela loja nunca mais entra na Expedição",
    "severidade": "alta",
-   "status": "contestado",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:41.774Z",
-   "atualizado": "2026-12-26T13:44:43.715Z",
+   "atualizado": "2026-12-26T14:02:29.839Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:41.774Z",
@@ -18976,6 +19106,22 @@
      "por": "diabo",
      "rodada": "C2-R01",
      "nota": "Argumento novo: o cenário do conserto usa loja SEM peso nenhum; com a loja já pesada em parte (o normal no meio do turno) o defeito continua. Loja 2 com 143,79 kg do app, digita 500 por engano, apaga, pesa mais 160: Expedição 0 kg, Pesagem 303,79. Evidência: .tribunal/cenarios/C2-R01/diabo/kg-engano-loja-ja-pesada.json passos 9 e 31 (F-415). O teste certo é 'o valor apagado era o do app?', não 'o app já tinha posto KG?'."
+    },
+    {
+     "quando": "2026-12-26T13:57:34.871Z",
+     "de": "contestado",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "O Diabo tem razão, mudo meu veredito: eu só tinha provado com loja sem peso nenhum. Reproduzido na v0.29.43 (diabo/kg-engano-loja-ja-pesada): loja 2 com 143,79 do app, digita 500, apaga, pesa mais 160: Expedição 0 e Pesagem 303,79. Certo: apagar um número que a pessoa digitou (diferente do que o app pôs) devolve o automático; só fica apagado quando a pessoa apaga o próprio KG do app (F-327)."
+    },
+    {
+     "quando": "2026-12-26T14:02:29.839Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: só conta como apagado o valor que era do app."
     }
    ],
    "ref": [
@@ -18992,12 +19138,12 @@
    "tipo": "falha",
    "tela": "divergencias",
    "titulo": "Trazer a planilha de Divergências perde uma de duas reclamações do mesmo produto, nota e loja (Peso e Avaria)",
-   "severidade": "critica",
-   "status": "contestado",
+   "severidade": "alta",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:41.846Z",
-   "atualizado": "2026-12-26T13:44:43.799Z",
+   "atualizado": "2026-12-26T14:02:30.253Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:41.846Z",
@@ -19036,6 +19182,28 @@
      "por": "diabo",
      "rodada": "C2-R01",
      "nota": "Argumento novo: pôr o Tipo na regra fez a planilha dobrar a reclamação cujo Tipo foi corrigido no app (na v0.29.42 não dobrava). 5 reclamações, corrige o Tipo de uma, traz a planilha de novo: 6. Evidência: .tribunal/cenarios/C2-R01/diabo/div-tipo-corrigido-e-planilha-de-novo.json passo 21 (F-405); passa na v0.29.42 e falha na v0.29.43. A prova do Juiz mudou recebido e status, não o tipo."
+    },
+    {
+     "quando": "2026-12-26T13:57:35.193Z",
+     "de": "contestado",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "mudou": {
+      "severidade": [
+       "critica",
+       "alta"
+      ]
+     },
+     "nota": "O Diabo tem razão, mudo meu veredito: a perda acabou, mas o conserto criou outra falha, e minha prova mudou recebido e status, não o tipo. Reproduzido (diabo/div-tipo-corrigido-e-planilha-de-novo): corrigir o Tipo de Não recebido para Avaria e trazer a mesma planilha dá 6 no lugar de 5; na v0.29.42 dá 5. Certo: as duas coisas valem: Peso e Avaria do mesmo produto na mesma planilha são 2, e uma reclamação já trazida e corrigida no app é a mesma. Sugestão: guardar na reclamação o tipo com que veio da planilha e comparar também com ele."
+    },
+    {
+     "quando": "2026-12-26T14:02:30.253Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: última passada casa a linha com o Tipo corrigido no app."
     }
    ],
    "ref": [
@@ -19106,11 +19274,11 @@
    "tela": "rendimento",
    "titulo": "Rendimento: a 2ª peça do mesmo tipo na noite substitui a 1ª na Expedição e nos cálculos salvos",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:42.009Z",
-   "atualizado": "2026-12-26T13:33:07.803Z",
+   "atualizado": "2026-12-26T14:02:28.234Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:42.009Z",
@@ -19141,6 +19309,20 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "v0.29.43 incompleto. Passam: rend-segunda-peca, rend-nova-peca e provas minhas (F5 depois de Voltar ao padrão, mesma loja com outro peso depois de Voltar ao padrão, Esc, 'É a mesma: corrigir', Nova peça sem salvar pergunta). Falta: a peça da NOITE SEGUINTE para a mesma loja, sem Voltar ao padrão. Lança 124,3 kg na loja 1 em 18/12; em 19/12 troca a Data e o Peso (130, mesma loja) e aperta Atualizar na Expedição: nenhuma pergunta, os 124,3 kg somem de 18/12 e do cálculo salvo, e fica só 130 em 19/12. Certo: a Data entra na conta da pergunta: se mudaram dois entre peso, loja e data, perguntar se é outra peça."
+    },
+    {
+     "quando": "2026-12-26T13:57:37.787Z",
+     "status": "aberto",
+     "por": "juiz",
+     "nota": "junto com o F-409 (Nova peça na noite seguinte mantém a data velha) e o F-412 (só o peso muda: basta o aviso dizer o que trocou)."
+    },
+    {
+     "quando": "2026-12-26T14:02:28.234Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: a data entra na pergunta e Nova peça usa o dia do turno. Cenário novo rend-noite-seguinte-mesma-loja."
     }
    ],
    "ref": [
@@ -19400,11 +19582,11 @@
    "tela": "relatorios",
    "titulo": "Lote com peso líquido negativo: Expedição mostra 300,08 kg e Painel, Controle de pedidos e Relatórios mostram 294,4",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:42.555Z",
-   "atualizado": "2026-12-26T13:44:44.138Z",
+   "atualizado": "2026-12-26T14:02:31.238Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:42.555Z",
@@ -19441,6 +19623,14 @@
      "status": "aberto",
      "por": "diabo",
      "nota": "Terceiro lugar que falta, o mais grave: a média da caixa no Novo dia (propostaMedias) usa o lote negativo. Contra filé de 23,965 vai para 7,465 kg por caixa no cadastro. F-417, cenário diabo/negativo-na-media-da-caixa.json. Resumo para nota: F-418 (mesmo do F-420 do Auditor)."
+    },
+    {
+     "quando": "2026-12-26T14:02:31.238Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: líquido do dia da Pesagem e checklist do Novo dia. Cenário novo peso-liquido-do-dia-negativo."
     }
    ],
    "ref": [
@@ -19582,11 +19772,11 @@
    "tela": "expedicao",
    "titulo": "Pôr a data do Turno num dia já fechado (com a senha) e corrigir de volta zera a Expedição do dia fechado: 11.949 kg viram 0 (F-379 consertado só para quem não usou a senha)",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:24:23.351Z",
-   "atualizado": "2026-12-26T13:44:44.321Z",
+   "atualizado": "2026-12-26T14:02:27.887Z",
    "historico": [
     {
      "quando": "2026-12-26T13:24:23.351Z",
@@ -19599,6 +19789,22 @@
      "status": "a-validar",
      "por": "diabo",
      "nota": "Mesmo ponto (1) da nota do Juiz no F-379, achado sem combinar; aqui o dia inteiro (11 lojas, 11.949,31 kg) vai a zero."
+    },
+    {
+     "quando": "2026-12-26T13:57:36.004Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "reproduzido com a senha digitada de verdade (diabo/data-dia-fechado-com-senha-volta): 11.949,31 kg viram 0 em 18/12. É o ponto (1) do F-379."
+    },
+    {
+     "quando": "2026-12-26T14:02:27.887Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: limparAutoDia percorre também as lojas da foto do dia."
     }
    ],
    "ref": [
@@ -19616,11 +19822,11 @@
    "tela": "cpedidos",
    "titulo": "Turno fechado com a data errada, reaberto e corrigido: o mesmo pedido fica nos dois dias do Controle de pedidos e a semana dobra (F-381 consertado só para turno ainda não fechado)",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:25:31.213Z",
-   "atualizado": "2026-12-26T13:44:44.405Z",
+   "atualizado": "2026-12-26T14:02:28.127Z",
    "historico": [
     {
      "quando": "2026-12-26T13:25:31.213Z",
@@ -19633,6 +19839,22 @@
      "status": "a-validar",
      "por": "diabo",
      "nota": "Mesmo ponto da nota do Juiz no F-381, achado sem combinar."
+    },
+    {
+     "quando": "2026-12-26T13:57:36.101Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "reproduzido com cenário meu: 146 linhas em 17/12 e 146 em 18/12. É o que falta no F-381."
+    },
+    {
+     "quando": "2026-12-26T14:02:28.127Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: mesmo conserto do F-381."
     }
    ],
    "ref": [
@@ -19650,17 +19872,33 @@
    "tela": "triagem",
    "titulo": "Atacado só com caixas inteiras: quando desce 1 caixa a menos, o app manda 1,5 e 2,5 caixas para lojas que pediram 2 e 3 (ninguém pediu caixa quebrada)",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:26:31.835Z",
-   "atualizado": "2026-12-26T13:26:31.835Z",
+   "atualizado": "2026-12-26T14:02:31.026Z",
    "historico": [
     {
      "quando": "2026-12-26T13:26:31.835Z",
      "status": "a-validar",
      "por": "diabo",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T13:57:35.625Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "reproduzido: passa na v0.29.42 e falha na v0.29.43 (lojas 3 e 7 com 1,5 e 2,5 cx na tela Separação). Ver F-360."
+    },
+    {
+     "quando": "2026-12-26T14:02:31.026Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: mesmo conserto do F-360."
     }
    ],
    "ref": [
@@ -19846,17 +20084,33 @@
    "tela": "divergencias",
    "titulo": "Corrigir o Tipo de uma reclamação no app e trazer a planilha de novo cria a reclamação em dobro (criado pelo conserto do F-384)",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:27:56.358Z",
-   "atualizado": "2026-12-26T13:27:56.358Z",
+   "atualizado": "2026-12-26T14:02:30.444Z",
    "historico": [
     {
      "quando": "2026-12-26T13:27:56.358Z",
      "status": "a-validar",
      "por": "diabo",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T13:57:35.298Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "reproduzido: passa na v0.29.42 e falha na v0.29.43; é o que falta no F-384."
+    },
+    {
+     "quando": "2026-12-26T14:02:30.444Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: mesmo conserto do F-384."
     }
    ],
    "ref": [
@@ -19875,17 +20129,33 @@
    "tela": "peso",
    "titulo": "Atacado com o mesmo código de um produto de Peso, na mesma loja: a Pesagem soma caixas com quilos (140 kg + 3 cx viram 143) e o nº do pedido de atacado sai como pré-transferência na Folha da balança, na Memória e no Resumo para nota",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:28:29.551Z",
-   "atualizado": "2026-12-26T13:28:29.551Z",
+   "atualizado": "2026-12-26T14:02:31.713Z",
    "historico": [
     {
      "quando": "2026-12-26T13:28:29.551Z",
      "status": "a-validar",
      "por": "auditor",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T13:57:36.895Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "reproduzido: pedido 143 e nº 5012002 + 778900 na Pesagem, na folha da balança e no resumo para nota."
+    },
+    {
+     "quando": "2026-12-26T14:02:31.713Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: a Pesagem não junta linhas do atacado com as da pré."
     }
    ],
    "ref": [
@@ -19904,17 +20174,33 @@
    "tela": "triagem",
    "titulo": "Novo dia: a checklist diz 'Pesagem completa' com um lote de peso líquido negativo, enquanto o menu, o Painel e o Resumo do dia dizem 42 de 43 (F-393 não chegou aqui)",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:28:55.640Z",
-   "atualizado": "2026-12-26T13:28:55.640Z",
+   "atualizado": "2026-12-26T14:02:31.395Z",
    "historico": [
     {
      "quando": "2026-12-26T13:28:55.640Z",
      "status": "a-validar",
      "por": "auditor",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T13:57:36.225Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "reproduzido com cenário meu: 42 de 43 pesadas e a checklist diz Pesagem completa. É o ponto (2) do F-393."
+    },
+    {
+     "quando": "2026-12-26T14:02:31.395Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: pesoPreenchido conta o lote negativo como falta pesar."
     }
    ],
    "ref": [
@@ -19932,17 +20218,33 @@
    "tela": "cadastros",
    "titulo": "Paletização, 'Juntar Memória + Banco + dia' com atacado no dia grava 1 unidade por caixa no produto: na noite seguinte a pré de 216 unidades sai como 216 caixas, sem pedir o Un/cx (F-092 e F-348 por outro caminho)",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:30:14.521Z",
-   "atualizado": "2026-12-26T13:30:14.521Z",
+   "atualizado": "2026-12-26T14:02:29.294Z",
    "historico": [
     {
      "quando": "2026-12-26T13:30:14.521Z",
      "status": "a-validar",
      "por": "auditor",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T13:57:36.335Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "reproduzido com cenário meu: M.pal do código fica 8 x 5 e 1 un por caixa. É o que falta no F-348."
+    },
+    {
+     "quando": "2026-12-26T14:02:29.294Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: mesmo conserto do F-348."
     }
    ],
    "ref": [
@@ -19961,17 +20263,33 @@
    "tela": "rendimento",
    "titulo": "Rendimento: na noite seguinte a tela continua com a data da noite anterior; 'Nova peça' mantém essa data e o corte é lançado no dia já fechado (18/12 vai de 124 para 254 kg e 21/12 fica com 0)",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:31:13.583Z",
-   "atualizado": "2026-12-26T13:31:13.583Z",
+   "atualizado": "2026-12-26T14:02:28.358Z",
    "historico": [
     {
      "quando": "2026-12-26T13:31:13.583Z",
      "status": "a-validar",
      "por": "auditor",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T13:57:36.549Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "reproduzido: em 21/12, Nova peça mantém a data 18/12 e os 130 kg entram no dia fechado (124,3 vira 254,3; 21/12 fica 0). Consertar junto com o F-386, que é o outro caminho da noite seguinte."
+    },
+    {
+     "quando": "2026-12-26T14:02:28.358Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: data de dia fechado pergunta de que dia é a peça; peça nova usa o turno."
     }
    ],
    "ref": [
@@ -19990,17 +20308,25 @@
    "tela": "contagem",
    "titulo": "Corrigir a data do Turno deixa a Contagem de paletes no dia antigo: a tela, a folha e os crachás do turno ficam com 0 paletes, sem avisar",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "aberto",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:31:39.177Z",
-   "atualizado": "2026-12-26T13:31:39.177Z",
+   "atualizado": "2026-12-26T13:57:37.017Z",
    "historico": [
     {
      "quando": "2026-12-26T13:31:39.177Z",
      "status": "a-validar",
      "por": "auditor",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T13:57:37.017Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "reproduzido: 8 paletes ficam em 17/12 e 18/12 mostra 0, sem aviso."
     }
    ],
    "ref": [
@@ -20019,17 +20345,33 @@
    "tela": "rendimento",
    "titulo": "Rendimento: Ctrl+Z depois de Lançar diz 'Desfeito', mas a peça fica na Expedição; lançar de novo põe 160 kg no lugar de 80, e nenhum botão tira a peça que sobrou",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:31:42.028Z",
-   "atualizado": "2026-12-26T13:31:42.028Z",
+   "atualizado": "2026-12-26T14:02:28.592Z",
    "historico": [
     {
      "quando": "2026-12-26T13:31:42.028Z",
      "status": "a-validar",
      "por": "diabo",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T13:57:36.671Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "reproduzido nas duas versões: Lançar, Ctrl+Z e Lançar de novo deixa 2 peças na Expedição."
+    },
+    {
+     "quando": "2026-12-26T14:02:28.592Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: Ctrl+Z tira a peça da Expedição."
     }
    ],
    "ref": [
@@ -20047,18 +20389,40 @@
    "tipo": "falha",
    "tela": "rendimento",
    "titulo": "Rendimento: segunda peça da MESMA loja (só o peso muda) ainda troca a primeira na Expedição sem perguntar: 80 kg somem (F-386 pela metade)",
-   "severidade": "alta",
-   "status": "contestado",
+   "severidade": "media",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:31:42.116Z",
-   "atualizado": "2026-12-26T13:31:42.116Z",
+   "atualizado": "2026-12-26T14:02:28.465Z",
    "historico": [
     {
      "quando": "2026-12-26T13:31:42.116Z",
      "status": "contestado",
      "por": "diabo",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T13:57:35.906Z",
+     "de": "contestado",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "mudou": {
+      "severidade": [
+       "alta",
+       "media"
+      ]
+     },
+     "nota": "Respondo ao Diabo: não vira pergunta. Depois de lançar, a tela diz 'mas DESATUALIZADO, aperte Atualizar' e o botão chama Atualizar na Expedição; mudar só o peso é a correção mais comum, e para outra peça existe Nova peça. Mas o aviso não diz o que trocou, e 80 kg somem sem ninguém ver. Certo: o aviso diz '80 kg viraram 95 kg; outra peça? Use Nova peça' (a 2ª saída que ele propôs). Por isso média."
+    },
+    {
+     "quando": "2026-12-26T14:02:28.465Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: pergunta também quando só o peso muda; nesse caso o Enter corrige a mesma peça. Cenário novo rend-corrigir-so-o-peso."
     }
    ],
    "ref": [
@@ -20075,17 +20439,25 @@
    "tela": "divergencias",
    "titulo": "Divergências arredonda a meia caixa do atacado: 2,5 enviadas aparecem como 3 e a falta de meia caixa como -1, na lista e em 'Puxar do turno'; o PDF e o Controle dizem 2,5 e -0,5 (F-361 não chegou aqui)",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:33:19.506Z",
-   "atualizado": "2026-12-26T13:33:19.506Z",
+   "atualizado": "2026-12-26T14:02:32.509Z",
    "historico": [
     {
      "quando": "2026-12-26T13:33:19.506Z",
      "status": "a-validar",
      "por": "auditor",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T14:02:32.509Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: Divergências e Relatórios mostram 2,5."
     }
    ],
    "ref": [
@@ -20129,17 +20501,33 @@
    "tela": "expedicao",
    "titulo": "KG digitado por engano numa loja que JÁ tinha peso e apagado: a loja fica com 0 kg e os próximos lotes não entram na Expedição (F-383 consertado só para loja ainda sem peso)",
    "severidade": "alta",
-   "status": "contestado",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:33:53.036Z",
-   "atualizado": "2026-12-26T13:33:53.036Z",
+   "atualizado": "2026-12-26T14:02:29.969Z",
    "historico": [
     {
      "quando": "2026-12-26T13:33:53.036Z",
      "status": "contestado",
      "por": "diabo",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T13:57:34.978Z",
+     "de": "contestado",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "reproduzido na v0.29.43 e na v0.29.42; é o que falta no F-383."
+    },
+    {
+     "quando": "2026-12-26T14:02:29.969Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: mesmo conserto do F-383."
     }
    ],
    "ref": [
@@ -20158,11 +20546,11 @@
    "tela": "cadastros",
    "titulo": "O código inventado '529433-AT' aparece para a pessoa: na busca (Ctrl+K) como um segundo produto igual e em Cadastros, Memória de produtos (criado pelo conserto do F-348)",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:33:53.140Z",
-   "atualizado": "2026-12-26T13:47:00.299Z",
+   "atualizado": "2026-12-26T14:02:32.656Z",
    "historico": [
     {
      "quando": "2026-12-26T13:33:53.140Z",
@@ -20175,6 +20563,14 @@
      "status": "a-validar",
      "por": "diabo",
      "nota": "Medi também com pré e atacado do mesmo código no dia (cenário diabo/atac-codigo-at-nas-telas.json): 801224-AT aparece no Empilhador (tela e folhas 'emp' e 'ep'), no Painel e na coluna Cód. interno do Controle de pedidos. Isso JÁ existia na v0.29.42; Separação, Pallets, Expedição e Relatórios não mostram. O que nasceu na v0.29.43 é o dia só com atacado: busca e Memória de produtos."
+    },
+    {
+     "quando": "2026-12-26T14:02:32.656Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: chave -AT fora da busca, da Paletização e do Inventário; em Memória aparece (atacado)."
     }
    ],
    "ref": [
@@ -20192,11 +20588,11 @@
    "tela": "peso",
    "titulo": "Lote com peso líquido negativo entra na média da caixa no Novo dia: contra filé passa de 23,965 para 7,465 kg por caixa no cadastro, e a noite seguinte pede 3 vezes mais caixas (F-393 pela metade)",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:34:47.084Z",
-   "atualizado": "2026-12-26T13:48:59.714Z",
+   "atualizado": "2026-12-26T14:02:31.871Z",
    "historico": [
     {
      "quando": "2026-12-26T13:34:47.084Z",
@@ -20209,6 +20605,22 @@
      "status": "a-validar",
      "por": "diabo",
      "nota": "Medido no robô: M.medias e M.mem ficam com 7,465 nas duas versões (v0.29.42 também). Paletização e Banco de tara são pelo código (aplicarMedias), não medi. As 40 caixas no lugar de 13 são conta: 300 / 7,465 = 40 e 300 / 23,965 = 13."
+    },
+    {
+     "quando": "2026-12-26T13:57:36.782Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "reproduzido nas duas versões: a média da caixa não fica em 23,965. Certo: propostaMedias usar lotePesado."
+    },
+    {
+     "quando": "2026-12-26T14:02:31.871Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: lote com líquido zero ou negativo fora da média."
     }
    ],
    "ref": [
@@ -20227,17 +20639,25 @@
    "tela": "folhas",
    "titulo": "Resumo para emissão de nota continua descontando o lote negativo: total da loja 2 sai 142,590 kg na folha e 143,79 na Expedição, sem aviso ao imprimir (F-393 pela metade)",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:34:47.169Z",
-   "atualizado": "2026-12-26T13:34:47.169Z",
+   "atualizado": "2026-12-26T14:02:32.034Z",
    "historico": [
     {
      "quando": "2026-12-26T13:34:47.169Z",
      "status": "a-validar",
      "por": "diabo",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T14:02:32.034Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: total da nota não desconta o negativo; a linha sai marcada CONFERIR e a folha passa pela conferência."
     }
    ],
    "ref": [
@@ -20254,17 +20674,25 @@
    "tela": "inventario",
    "titulo": "Inventário: pallet com peso líquido negativo diminui o total e o kg por caixa, com 'Falta pesar 0, tudo pesado'; o PDF e a planilha saem com o total errado e sem aviso (F-393 não chegou aqui)",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:34:51.202Z",
-   "atualizado": "2026-12-26T13:34:51.202Z",
+   "atualizado": "2026-12-26T14:02:32.347Z",
    "historico": [
     {
      "quando": "2026-12-26T13:34:51.202Z",
      "status": "a-validar",
      "por": "auditor",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T14:02:32.347Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: pallet negativo conta como falta pesar e avisa ao baixar."
     }
    ],
    "ref": [
@@ -20283,17 +20711,25 @@
    "tela": "memoria",
    "titulo": "Resumo para nota: o TOTAL DA LOJA desconta o lote de peso líquido negativo (loja 1 sai com 327,580 kg; os três lotes certos somam 350,000)",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:35:18.591Z",
-   "atualizado": "2026-12-26T13:35:18.591Z",
+   "atualizado": "2026-12-26T14:02:32.196Z",
    "historico": [
     {
      "quando": "2026-12-26T13:35:18.591Z",
      "status": "a-validar",
      "por": "auditor",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T14:02:32.196Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: mesmo conserto do F-418."
     }
    ],
    "ref": [
@@ -20448,17 +20884,25 @@
    "tela": "rendimento",
    "titulo": "Corrigir a data do Turno deixa os cortes do Rendimento no dia antigo, sem avisar: 124,3 kg ficam em 17/12 e 18/12 fica com 0",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "aberto",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:39:26.094Z",
-   "atualizado": "2026-12-26T13:39:26.094Z",
+   "atualizado": "2026-12-26T13:57:37.189Z",
    "historico": [
     {
      "quando": "2026-12-26T13:39:26.094Z",
      "status": "a-validar",
      "por": "auditor",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T13:57:37.189Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "reproduzido: 124,299 kg em 17/12 e 0 em 18/12, sem aviso."
     }
    ],
    "ref": [
@@ -20478,17 +20922,33 @@
    "tela": "contagem",
    "titulo": "Contagem em andamento às 6h da manhã é partida em dois dias: lojas 1, 2 e 3 ficam em 18/12 e as lojas 6 e 7, digitadas um minuto depois, vão para 19/12 (efeito do conserto do F-346)",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:42:19.196Z",
-   "atualizado": "2026-12-26T13:42:19.196Z",
+   "atualizado": "2026-12-26T14:02:32.787Z",
    "historico": [
     {
      "quando": "2026-12-26T13:42:19.196Z",
      "status": "a-validar",
      "por": "diabo",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T13:57:37.315Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "reproduzido: às 6h00 a loja 6 e a 7 vão para 19/12 e as lojas 1, 2 e 3 ficam em 18/12. Não derruba o F-346: o dia fechado não muda, e há aviso. Média está certo."
+    },
+    {
+     "quando": "2026-12-26T14:02:32.787Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: o dia só vira depois de 2 horas sem digitar."
     }
    ],
    "ref": [
@@ -20505,11 +20965,11 @@
    "tela": "separacao",
    "titulo": "Atacado antes da pré: 'quem separou' fica no produto errado quando a pré chega; o item do DIEGO vai para a pré e o atacado passa a contar também para o ANDRE (F-349 pela metade)",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:43:34.590Z",
-   "atualizado": "2026-12-26T13:44:44.224Z",
+   "atualizado": "2026-12-26T14:02:29.575Z",
    "historico": [
     {
      "quando": "2026-12-26T13:43:34.590Z",
@@ -20522,6 +20982,22 @@
      "status": "a-validar",
      "por": "diabo",
      "nota": "Mesmo ponto (1) da nota do Juiz no F-349, achado sem combinar; fica como prova em cenário (diabo/atac-antes-quem-separou.json)."
+    },
+    {
+     "quando": "2026-12-26T13:57:36.441Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "reproduzido; é o ponto (1) do F-349."
+    },
+    {
+     "quando": "2026-12-26T14:02:29.575Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: mesmo conserto do F-349."
     }
    ],
    "ref": [
@@ -20538,11 +21014,11 @@
    "tela": "triagem",
    "titulo": "F5 (ou Esc) na pergunta 'Que turno é este?' vale como 'É o mesmo turno': o pedido da próxima noite fica no dia já fechado e a pergunta não volta",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "aberto",
    "origem": "diabo",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:43:34.698Z",
-   "atualizado": "2026-12-26T13:48:59.805Z",
+   "atualizado": "2026-12-26T13:57:37.474Z",
    "historico": [
     {
      "quando": "2026-12-26T13:43:34.698Z",
@@ -20555,6 +21031,14 @@
      "status": "a-validar",
      "por": "diabo",
      "nota": "Cenário que falha enquanto o defeito existir: .tribunal/cenarios/C2-R01/diabo/turno-novo-f5-pergunta-volta.json (passo 10), nas duas versões. Só o F5 foi testado; o Esc é pelo código (2º botão com ação nula)."
+    },
+    {
+     "quando": "2026-12-26T13:57:37.474Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "reproduzido só com o F5: turno em 18/12 fechado, sem pergunta e sem aviso. O Esc eu não provei, é leitura de código."
     }
    ],
    "ref": [
@@ -20571,17 +21055,33 @@
    "tela": "rendimento",
    "titulo": "Rendimento: depois de Nova peça, lojas e nomes preenchidos por corte somem sem perguntar ao abrir outro cálculo ou apertar Nova peça de novo (o F-335, verificado, voltou por este caminho)",
    "severidade": "media",
-   "status": "contestado",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:44:15.721Z",
-   "atualizado": "2026-12-26T13:44:15.721Z",
+   "atualizado": "2026-12-26T14:02:28.713Z",
    "historico": [
     {
      "quando": "2026-12-26T13:44:15.721Z",
      "status": "contestado",
      "por": "diabo",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T13:57:35.810Z",
+     "de": "contestado",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "reproduzido na v0.29.43: depois de Nova peça, loja 3 e ANDRE no 1º corte somem ao abrir outro cálculo, sem janela."
+    },
+    {
+     "quando": "2026-12-26T14:02:28.713Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: rendSalvo olha loja e nome de cada corte."
     }
    ],
    "ref": [
@@ -20599,17 +21099,25 @@
    "tela": "triagem",
    "titulo": "Ctrl+Z depois de escolher 'Turno novo' leva o pedido de volta para o dia já fechado, sem senha, sem pergunta e sem dizer que a data mudou",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "aberto",
    "origem": "diabo",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:45:42.627Z",
-   "atualizado": "2026-12-26T13:45:42.627Z",
+   "atualizado": "2026-12-26T13:57:37.618Z",
    "historico": [
     {
      "quando": "2026-12-26T13:45:42.627Z",
      "status": "a-validar",
      "por": "diabo",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T13:57:37.618Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "reproduzido: um Ctrl+Z volta o turno de 19/12 para 18/12 fechado, e o aviso só diz 'Desfeito nesta tela'. Certo: a resposta à pergunta zera o Ctrl+Z, como a importação (F-023)."
     }
    ],
    "ref": [
@@ -20628,11 +21136,11 @@
    "tela": "contagem",
    "titulo": "Contagem aberta desde a noite anterior: digitar no caminhão da 3ª viagem depois da virada do turno dá erro e o texto se perde",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:49:29.559Z",
-   "atualizado": "2026-12-26T13:49:39.326Z",
+   "atualizado": "2026-12-26T14:02:32.923Z",
    "historico": [
     {
      "quando": "2026-12-26T13:49:29.559Z",
@@ -20647,6 +21155,20 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido pelo Juiz na v0.29.43."
+    },
+    {
+     "quando": "2026-12-26T13:57:56.685Z",
+     "status": "aberto",
+     "por": "juiz",
+     "nota": "só a 3ª viagem foi reproduzida; o 6º caminhão é leitura de código (contagem.js:120), não rodei."
+    },
+    {
+     "quando": "2026-12-26T14:02:32.923Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: cria a viagem que falta no dia novo."
     }
    ],
    "ref": [
@@ -20656,6 +21178,37 @@
    "esperado": "Como nos outros campos: 22/12 recebe o que foi digitado (criando a viagem) ou a tela é refeita em 22/12 com o aviso, sem erro.",
    "obtido": "Erro de JavaScript, texto perdido, tela presa em 21/12.",
    "evidencia": "prova do Juiz na cópia da v0.29.43 (robô, só teclado)"
+  },
+  {
+   "id": "F-433",
+   "tipo": "falha",
+   "tela": "rendimento",
+   "titulo": "Rendimento: não dá para digitar a data pelo teclado; a cada número a tela se redesenha, o cursor sai do campo e 21/12/2026 vira 18/02/2026",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T14:01:26.227Z",
+   "atualizado": "2026-12-26T14:02:29.023Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:01:26.227Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T14:02:29.023Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: a data só redesenha ao sair do campo."
+    }
+   ],
+   "detalhe": "Já existia na v0.29.42. Achado ao escrever o cenário da noite seguinte pedido pelo Juiz (F-386). A peça é lançada no dia errado se ninguém reparar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/rend-noite-seguinte-mesma-loja.json passos 8 e 9 (falha antes do conserto, passa na v0.29.44)",
+   "sugestao": "Só redesenhar ao sair do campo, como na Contagem (F-204)."
   }
  ],
  "decisoes": [

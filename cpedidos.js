@@ -37,12 +37,18 @@ function linhasControleDia() {
   return out;
 }
 const CP_FORA_PRE = 'Fora da pré';
+/** As linhas que estão no Controle nesse dia são deste turno? Cada dia guarda um envio só: basta ver se a maior parte bate em loja, código e pedido.
+    O turno reaberto não sabe que já foi enviado: a cópia dele é guardada antes do envio do Novo dia (F-398, 26/12). */
+function cpDoTurno(t, novas) {
+  const la = (M.cp || []).filter(r => r[0] === t); if (!la.length) return false;
+  const k = r => [r[4], r[6], r[11]].join('|'), N = new Set(novas.map(k)); return la.filter(r => N.has(k(r))).length * 2 >= la.length;
+}
 /** Envia o turno atual: substitui as linhas do mesmo turno e marca os pedidos fora do padrão. */
 function cpEnviar() {
   const novas = linhasControleDia(); if (!novas.length) return { msg: 'Nada para enviar (nenhum produto de Peso ou Unitário).', n: 0 };
   const t = novas[0][0], dn = dnum(t), velhas = (M.cp || []).filter(r => s_(r[0]) && r[0] !== t), hist = {};
   velhas.forEach(r => { if (r[8] !== CP_FORA_PRE && dnum(r[0]) < dn) (hist[r[4] + '|' + r[6]] = hist[r[4] + '|' + r[6]] || []).push([dnum(r[0]), n_(r[11])]); });
-  if (!(S.cpAntes && S.cpAntes.t === t)) { const la = S.cpEnviado ? [] : (M.cp || []).filter(r => r[0] === t); if (la.length) S.cpAntes = { t, linhas: la }; else delete S.cpAntes; }   // o que já estava nesse dia, de outro turno
+  if (!(S.cpAntes && S.cpAntes.t === t)) { const la = S.cpEnviado || (S.reaberto === S.turno && cpDoTurno(t, novas)) ? [] : (M.cp || []).filter(r => r[0] === t); if (la.length) S.cpAntes = { t, linhas: la }; else delete S.cpAntes; }   // o que já estava nesse dia, de outro turno
   let nFora = 0;
   novas.forEach(r => { if (r[8] === CP_FORA_PRE) return; const h = (hist[r[4] + '|' + r[6]] || []).sort((a, b) => b[0] - a[0]).slice(0, CP_FORA.ult); if (h.length < CP_FORA.min) return;
     const med = h.reduce((a, x) => a + x[1], 0) / h.length; if (!(med > 0)) return; const q = r[11] / med;
