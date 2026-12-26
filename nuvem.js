@@ -11,7 +11,13 @@
 const NUVEM_CFG = { apiKey: 'AIzaSyAJ74ab0bO2YGYUrSbXCxEg8p4PNW570z0', projectId: 'nox-p2-ccb30' };
 const NUVEM_DOM = 'nox-p2.app', NUVEM_PARTE = 700000, NUVEM_PUXAR = 60 * 1000;
 const NUV = { sess: null, envio: {}, t: null, puxando: false, ult: '', erro: '', enviando: false };
-const nuvemEmail = nome => s_(nome).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\.+|\.+$/g, '') + '@' + NUVEM_DOM;
+/* S-006 (25/12): o projeto na nuvem é um só para todas as instalações do app. Nuvem ligada a partir de agora tem um
+   "código da equipe" dentro do endereço da conta, para dois nomes iguais não caírem na mesma conta. Nuvem ligada antes
+   não tem código e continua entrando do mesmo jeito. */
+const nuvemCod = () => (typeof SEG !== 'undefined' && SEG.meta && SEG.meta.nuvem && SEG.meta.nuvem.cod) || '';
+const nuvemLimpaCod = c => s_(c).toLowerCase().replace(/[^a-z0-9]/g, '');
+const nuvemCodNovo = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
+const nuvemEmail = (nome, cod) => s_(nome).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\.+|\.+$/g, '') + (nuvemLimpaCod(cod) ? '.' + nuvemLimpaCod(cod) : '') + '@' + NUVEM_DOM;
 const nuvemAtiva = () => typeof SEG !== 'undefined' && SEG.on && SEG.meta && SEG.meta.nuvem && SEG.meta.nuvem.area;
 const nuvemDisp = () => { try { let d = localStorage.getItem('noxp2-disp'); if (!d) { d = 'pc' + Math.random().toString(36).slice(2, 10); localStorage.setItem('noxp2-disp', d); } return d; } catch (e) { return 'pc'; } };
 function nuvemVer(k, v) { let o = {}; try { o = JSON.parse(localStorage.getItem('noxp2-nuvemver') || '{}'); } catch (e) {} if (v === undefined) return k ? o[k] || 0 : o; o[k] = v; try { localStorage.setItem('noxp2-nuvemver', JSON.stringify(o)); } catch (e) {} }
@@ -24,10 +30,11 @@ async function nuvemAuth(acao, corpo) {
 }
 function nuvemErroTxt(m) { m = String(m); if (/EMAIL_NOT_FOUND|INVALID_LOGIN|INVALID_PASSWORD/.test(m)) return 'nome ou senha não conferem na nuvem'; if (/EMAIL_EXISTS/.test(m)) return 'essa pessoa já tem conta na nuvem'; if (/TOO_MANY/.test(m)) return 'muitas tentativas na nuvem — espere um pouco'; if (/WEAK_PASSWORD/.test(m)) return 'senha fraca (6 ou mais)'; if (/OPERATION_NOT_ALLOWED/.test(m)) return 'o login por e-mail/senha não está ativado no Firebase'; return m; }
 const nuvemSessao = j => ({ uid: j.localId, token: j.idToken, refresh: j.refreshToken, exp: Date.now() + (Number(j.expiresIn || 3600) - 120) * 1000 });
-async function nuvemEntrarConta(nome, senha) { return nuvemSessao(await nuvemAuth('signInWithPassword', { email: nuvemEmail(nome), password: senha, returnSecureToken: true })); }
-async function nuvemCriarConta(nome, senha) {
-  try { return nuvemSessao(await nuvemAuth('signUp', { email: nuvemEmail(nome), password: senha, returnSecureToken: true })); }
-  catch (e) { if (/já tem conta/.test(e.message)) return nuvemEntrarConta(nome, senha); throw e; }
+async function nuvemEntrarConta(nome, senha, cod) { return nuvemSessao(await nuvemAuth('signInWithPassword', { email: nuvemEmail(nome, cod === undefined ? nuvemCod() : cod), password: senha, returnSecureToken: true })); }
+async function nuvemCriarConta(nome, senha, cod) {
+  if (cod === undefined) cod = nuvemCod();
+  try { return nuvemSessao(await nuvemAuth('signUp', { email: nuvemEmail(nome, cod), password: senha, returnSecureToken: true })); }
+  catch (e) { if (/já tem conta/.test(e.message)) return nuvemEntrarConta(nome, senha, cod); throw e; }
 }
 async function nuvemToken(s) {
   s = s || NUV.sess; if (!s) throw new Error('sem acesso à nuvem');
@@ -75,7 +82,10 @@ async function nuvemEnviar() {
   if (!NUV.sess || !navigator.onLine) { nuvemAgendar(30000); return; }
   NUV.enviando = true; const area = SEG.meta.nuvem.area;
   // só sai da fila depois de subir; se falhar, fica para a próxima tentativa (antes saía da fila antes e se perdia)
-  try { for (const k of ks) { const v = NUV.envio[k]; const em = await nuvemSobe(area, k, v); if (NUV.envio[k] === v) delete NUV.envio[k]; nuvemVer(k, em); }
+  try { for (const k of ks) {
+      // o login (contas e senhas) só o administrador grava na nuvem; sem ninguém logado, espera na fila
+      if (k === 'seg' && typeof SEG !== 'undefined' && SEG.on && !(SEG.user && SEG.user.papel === 'admin')) { if (SEG.user) delete NUV.envio[k]; continue; }
+      const v = NUV.envio[k]; const em = await nuvemSobe(area, k, v); if (NUV.envio[k] === v) delete NUV.envio[k]; nuvemVer(k, em); }
     NUV.ult = new Date().toLocaleTimeString('pt-BR').slice(0, 5); NUV.erro = ''; }
   catch (e) { console.warn('Nuvem (envio):', e); NUV.erro = e.message; nuvemAgendar(30000); }
   finally { NUV.enviando = false; nuvemUI(); }
@@ -116,19 +126,23 @@ async function nuvemAoEntrar(u, senha) {
   catch (e) { NUV.sess = null; NUV.erro = e.message; console.warn('Nuvem (entrar):', e); nuvemUI(); }
 }
 /** Travou a tela ou saiu: esquece o acesso à nuvem (volta no próximo login). */
-function nuvemSair() { if (Object.keys(NUV.envio).length && NUV.sess) nuvemEnviar(); setTimeout(() => { NUV.sess = null; nuvemUI(); }, 15000); }
+function nuvemSair() { const p = Object.keys(NUV.envio).length && NUV.sess ? nuvemEnviar() : null; setTimeout(() => { NUV.sess = null; nuvemUI(); }, 15000); return p; }
 
 /* ---------- ligar a nuvem (administrador) e cuidar da equipe ---------- */
 /** Para qual área (nuvem) a conta de quem entrou aponta hoje. */
 async function nuvemContaArea(s) { s = s || NUV.sess; if (!s) return null; const d = await fsReq('GET', 'usuarios/' + s.uid, null, s); NUV.contaArea = d ? fsLer(d).area : null; return NUV.contaArea; }
 async function nuvemAtivar(senhaAdm, forcarNova) {
   if (!SEG.on || !segAdmin()) throw new Error('só o administrador, com o login ativado');
-  const adm = SEG.user, s0 = await nuvemCriarConta(adm.nome, senhaAdm), ja = await nuvemContaArea(s0);
+  // conta antiga (sem código) com nuvem já ligada em outro PC continua sendo reconhecida; senão, cria com código novo
+  const adm = SEG.user; let cod = nuvemCod(), s0 = null;
+  if (!cod) { try { const v = await nuvemEntrarConta(adm.nome, senhaAdm, ''); if (await nuvemContaArea(v)) s0 = v; } catch (e) {} if (!s0) cod = nuvemCodNovo(); }
+  if (!s0) s0 = await nuvemCriarConta(adm.nome, senhaAdm, cod);
+  const ja = await nuvemContaArea(s0);
   if (ja && !forcarNova) throw Object.assign(new Error('a sua conta já tem uma nuvem ligada em outro PC'), { jaTem: ja });
   const s = s0, area = 'a' + SEG.meta.id.replace(/[^A-Za-z0-9]/g, '').slice(0, 12) + Date.now().toString(36);
   await fsReq('PATCH', 'areas/' + area + '?currentDocument.exists=false', fsCampos({ admin: s.uid, membros: [s.uid], criado: new Date().toISOString() }), s);
   await fsGrava('usuarios/' + s.uid, { area }, s);
-  NUV.sess = s; SEG.meta.nuvem = { area, uids: { [adm.id]: s.uid }, desde: new Date().toISOString() };
+  NUV.sess = s; SEG.meta.nuvem = { area, cod, uids: { [adm.id]: s.uid }, desde: new Date().toISOString() };
   for (const u of SEG.meta.usuarios) if (u.papel !== 'admin') { try { await nuvemNovoMembro(u, segBTxt(await segDecifra(SEG.admk, u.senha))); } catch (e) { console.warn('Nuvem: não criei ' + u.nome, e); } }
   segLog('ligou a nuvem'); salvarJa(); await _gravando; await nuvemEnviarTudo(); return area;
 }
@@ -142,13 +156,13 @@ async function nuvemNovoMembro(u, senha) {
 }
 /** Pessoa tirada: sai da equipe da área (não lê mais nada da nuvem). */
 async function nuvemTirarMembro(u) {
-  if (!nuvemAtiva() || !NUV.sess) return; const uid = ((SEG.meta.nuvem.uids) || {})[u.id]; if (!uid) return;
+  if (!nuvemAtiva()) return; if (!NUV.sess || !navigator.onLine) throw new Error('sem conexão com a nuvem'); const uid = ((SEG.meta.nuvem.uids) || {})[u.id]; if (!uid) return;
   const a = await nuvemAreaDoc(); await fsReq('PATCH', 'areas/' + SEG.meta.nuvem.area + '?updateMask.fieldPaths=membros', fsCampos({ membros: (a.membros || []).filter(x => x !== uid) }));
   delete SEG.meta.nuvem.uids[u.id];
 }
 /** Senha trocada no app: troca também na nuvem (precisa da senha antiga, que o app conhece). */
 async function nuvemTrocarSenha(u, antiga, nova) {
-  if (!nuvemAtiva() || !NUV.sess) return;
+  if (!nuvemAtiva()) return; if (!NUV.sess || !navigator.onLine) throw new Error('sem conexão com a nuvem');
   const s = (SEG.user && SEG.user.id === u.id && NUV.sess) ? NUV.sess : await nuvemEntrarConta(u.nome, antiga);
   const j = await nuvemAuth('update', { idToken: await nuvemToken(s), password: nova, returnSecureToken: true }); if (s === NUV.sess) NUV.sess = nuvemSessao(Object.assign({ localId: s.uid }, j));
 }
@@ -179,8 +193,8 @@ async function nuvemBaixarTudo(nome, senha, msg) {
 }
 
 /* ---------- PC novo: entrar pela nuvem (baixa tudo e abre o login normal) ---------- */
-async function nuvemPrimeiroAcesso(nome, senha, msg) {
-  msg('Conferindo na nuvem…'); const s = await nuvemEntrarConta(nome, senha);
+async function nuvemPrimeiroAcesso(nome, senha, msg, cod) {
+  msg('Conferindo na nuvem…'); const s = await nuvemEntrarConta(nome, senha, nuvemLimpaCod(cod));
   const ud = await fsReq('GET', 'usuarios/' + s.uid, null, s); if (!ud) throw new Error('essa pessoa ainda não está em nenhuma equipe da nuvem');
   const area = fsLer(ud).area, L = await fsLista('areas/' + area + '/blobs', s), seg = L.find(b => b.id === 'seg'); if (!seg) throw new Error('a nuvem ainda não tem os dados do login');
   msg('Baixando ' + L.length + ' arquivo(s)…'); const par = {};
@@ -196,7 +210,7 @@ function nuvemCartaoHtml() {
   const outra = nuvemAtiva() && NUV.contaArea && NUV.contaArea !== SEG.meta.nuvem.area;
   const on = nuvemAtiva(), adm = segAdmin(), est = !on ? 'Desligada' : outra ? 'Este PC está ligado a uma nuvem antiga — os PCs não estão vendo os mesmos dados' : !NUV.sess ? 'Ligada — sem acesso agora (' + esc(NUV.erro || 'entre de novo') + ')' : NUV.erro ? 'Ligada — erro: ' + esc(NUV.erro) : 'Ligada e sincronizando' + (NUV.ult ? ' · última troca ' + NUV.ult : '');
   return '<div class="card pad" style="margin-top:16px" id="nuvCard"><h3>Nuvem (Firebase)</h3><p class="hint">Os dados sobem criptografados — o Google guarda mas não lê. Cada pessoa entra com o próprio nome e senha em qualquer PC; nada fica salvo no Chrome.</p>' +
-    '<p><b>Situação:</b> <span id="nuvEst">' + est + '</span></p><div class="bar">' +
+    '<p><b>Situação:</b> <span id="nuvEst">' + est + '</span></p>' + (on && nuvemCod() ? '<p><b>Código da equipe:</b> <code>' + esc(nuvemCod()) + '</code> <span class="hint">— anote: um PC novo pede esse código junto com nome e senha.</span></p>' : '') + '<div class="bar">' +
     (!on && adm ? '<button class="bt pri" id="nuvLiga">Ligar a nuvem</button>' : '') + (on && !outra ? '<button class="bt" id="nuvEnvia">Enviar tudo agora</button><button class="bt" id="nuvPuxa">Receber da nuvem agora</button>' : '') + '</div>' +
     '<div class="nuvJunta"><b>Juntar os PCs na mesma nuvem</b><p class="hint">Use quando um PC tem lançamentos que o outro não vê. No PC que tem os lançamentos certos, clique em <b>Usar os dados deste PC como principais</b>; depois, em cada outro PC, clique em <b>Baixar tudo da nuvem</b> (ele guarda uma cópia antes).</p><div class="bar">' +
     (adm ? '<button class="bt' + (outra ? ' pri' : '') + '" id="nuvPrinc">Usar os dados deste PC como principais</button>' : '') + '<button class="bt" id="nuvBaixa">Baixar tudo da nuvem para este PC</button></div></div></div>';
@@ -204,7 +218,7 @@ function nuvemCartaoHtml() {
 function nuvemUI() { const e = $('nuvEst'); if (e && typeof TELAS !== 'undefined' && telaAtual === 'seguranca') { try { desenhar(); } catch (x) {} } }
 function nuvemEntrarHtml() {
   return '<div class="card pad" style="margin-top:16px;max-width:720px"><h3>Já uso o NOX P2 em outro PC</h3><p class="hint">Entre pela nuvem com o seu nome e senha do NOX P2: o app traz os dados (criptografados) e abre o login deste PC. Nada fica salvo no Chrome.</p>' +
-    '<div class="flds"><label class="f">Nome<input class="in" id="nvNome" autocomplete="off" placeholder="como está no NOX P2"></label><label class="f">Senha<input class="in" type="password" id="nvSenha" autocomplete="off"></label><label class="f">&nbsp;<button class="bt pri" id="nvEntrar">Entrar pela nuvem</button></label></div><p class="hint" id="nvMsg"></p></div>';
+    '<div class="flds"><label class="f">Nome<input class="in" id="nvNome" autocomplete="off" placeholder="como está no NOX P2"></label><label class="f">Senha<input class="in" type="password" id="nvSenha" autocomplete="off"></label><label class="f">Código da equipe (se tiver)<input class="in" id="nvCod" autocomplete="off" placeholder="em branco nas nuvens antigas"></label><label class="f">&nbsp;<button class="bt pri" id="nvEntrar">Entrar pela nuvem</button></label></div><p class="hint" id="nvMsg"></p></div>';
 }
 document.addEventListener('click', async e => {
   const t = e.target.closest && e.target.closest('#nuvLiga,#nuvEnvia,#nuvPuxa,#nvEntrar,#nuvPrinc,#nuvBaixa'); if (!t) return;
@@ -216,7 +230,7 @@ document.addEventListener('click', async e => {
     janela('Baixar tudo da nuvem para este PC', '<p>Os dados <b>deste PC</b> são trocados pelos da nuvem. Antes, o app guarda uma cópia daqui (Cadastros → Backup e importação → cópias do navegador).</p><p class="hint">Faça isto no PC que <b>não</b> tem os lançamentos certos.</p><div class="flds"><label class="f">Seu nome<input class="in" id="nvBN" value="' + esc(SEG.user ? SEG.user.nome : '') + '" autocomplete="off"></label><label class="f">Senha<input class="in" type="password" id="nvBS" autocomplete="off"></label></div><p class="hint" id="nvBMsg"></p>',
       [['Baixar e trocar', 'dng', () => { const m = x => { $('nvBMsg').textContent = x; }; nuvemBaixarTudo($('nvBN').value.trim(), $('nvBS').value, m).catch(er => m('Não deu: ' + er.message)); return false; }], ['Cancelar', '', null]]);
     if (typeof acJanelaLivre === 'function') acJanelaLivre(); return; }
-  if (t.id === 'nvEntrar') { const m = x => { $('nvMsg').textContent = x; }; t.disabled = true; try { await nuvemPrimeiroAcesso($('nvNome').value.trim(), $('nvSenha').value, m); } catch (er) { m('Não deu: ' + er.message); t.disabled = false; } return; }
+  if (t.id === 'nvEntrar') { const m = x => { $('nvMsg').textContent = x; }; t.disabled = true; try { await nuvemPrimeiroAcesso($('nvNome').value.trim(), $('nvSenha').value, m, $('nvCod').value); } catch (er) { m('Não deu: ' + er.message); t.disabled = false; } return; }
   if (t.id === 'nuvLiga') {
     janela('Ligar a nuvem', '<p>O app cria a sua conta na nuvem e a de cada pessoa da equipe (com as senhas que já existem) e envia os dados criptografados.</p><p class="hint">Antes, cole as regras de segurança no Firestore (arquivo de regras que te passei).</p><label class="f">Sua senha de administrador<input class="in" type="password" id="nvAdmS" autocomplete="off"></label><p class="hint" id="nvAdmMsg"></p>',
       [['Ligar', 'pri', () => { const sn = $('nvAdmS').value; $('nvAdmMsg').textContent = 'Conferindo a senha…';

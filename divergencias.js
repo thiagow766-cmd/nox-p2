@@ -72,6 +72,7 @@ function divFiltrar() {
 const stPill = st => '<span class="st ' + (divResolv(st) ? (stDiv(st) === 'proc' ? 'bad' : stDiv(st) === 'forn' ? 'w' : 'ok') : st === 'Aberta' ? 'w' : '') + '">' + esc(st || 'Aberta') + '</span>';
 const okPill = (o, curto) => o.ok === null ? '<span class="hint">—</span>' : '<span class="st ' + (o.ok ? 'ok' : 'bad') + '" title="' + esc(o.txt) + '">' + esc(curto ? (o.ok ? 'Sim' : 'Não') : o.txt) + '</span>';
 TELAS.divergencias = function () {
+  if (typeof cpAtualizar === 'function') cpAtualizar();
   const L = divM(), cp = cpEnvios(), C = L.map(x => ({ x, c: calcDiv(x, cp) })), ab = C.filter(y => !divResolv(y.x.status)), pz = C.filter(y => y.c.prazo.ok === false), pf = C.filter(y => y.x.tipo === 'Peso' && y.c.tol.ok === false), kgT = C.filter(y => y.x.tipo === 'Peso' && y.c.dif !== null).reduce((a, y) => a + y.c.dif, 0);
   let h = topo('Divergências', 'Reclamações das lojas por NF e produto. Tolerância de peso ' + DIV_TOL_KG + ' kg por produto/loja · prazo de 48 h após a entrega (não vale para “Não recebido”).',
     '<div class="bar" style="margin:0"><label class="bt" for="dvEml" title="Ou arraste o e-mail da loja para esta tela">' + ICO.mail + 'Importar e-mail da loja (.eml)</label><input type="file" id="dvEml" accept=".eml,message/rfc822" hidden><label class="bt" for="dvXl">' + ICO.xls + 'Trazer da planilha</label><input type="file" id="dvXl" accept=".xlsx" hidden><button class="bt" id="dvXls"' + (L.length ? '' : ' disabled') + '>' + ICO.xls + 'Planilha (.xlsx)</button><button class="bt" id="dvPdf"' + (L.length ? '' : ' disabled') + '>' + ICO.pdf + 'PDF</button><button class="bt pri" id="dvNova">+ Nova divergência</button></div>');
@@ -88,11 +89,11 @@ TELAS.divergencias = function () {
   if (!L.length) h += semDados('Nenhuma divergência registrada. Clique em <b>+ Nova divergência</b> quando uma loja reclamar.');
   else if (!F.length) h += semDados('Nada com esses filtros.');
   else h += '<div class="tw"><table class="lt"><thead><tr><th>Reclamação</th><th>NF</th><th>Loja</th><th>Produto</th><th>Tipo</th><th>Turno</th><th>48 h</th><th class="n">Enviado</th><th class="n">Recebido</th><th class="n">Diferença</th><th>Tolerância</th><th>Status</th><th class="n">Dias</th><th></th></tr></thead><tbody>' +
-    F.map(x => { const c = calcDiv(x, cp); return '<tr data-dv="' + x.id + '" style="cursor:pointer"><td>' + esc(br(x.dRec)) + '</td><td><b>' + esc(x.nf || '—') + '</b></td><td>' + esc(x.loja) + '</td><td class="w" style="min-width:220px"><b>' + esc(x.prod || '—') + '</b><br><small class="hint">' + (x.gtin ? 'GTIN ' + esc(x.gtin) + ' · ' : '') + 'cód. ' + esc(x.cod || '—') + (x.forn ? ' · ' + esc(x.forn) : '') + (x.nFotos ? ' · <span title="Fotos anexadas">📷 ' + x.nFotos + '</span>' : '') + '</small></td><td>' + esc(x.tipo) + '</td><td>' + esc(br(x.turno)) + '</td><td>' + okPill(c.prazo, true) + '</td>' +
+    F.map(x => { const c = calcDiv(x, cp); return '<tr data-dv="' + esc(x.id) + '" tabindex="0" style="cursor:pointer"><td>' + esc(br(x.dRec)) + '</td><td><b>' + esc(x.nf || '—') + '</b></td><td>' + esc(x.loja) + '</td><td class="w" style="min-width:220px"><b>' + esc(x.prod || '—') + '</b><br><small class="hint">' + (x.gtin ? 'GTIN ' + esc(x.gtin) + ' · ' : '') + 'cód. ' + esc(x.cod || '—') + (x.forn ? ' · ' + esc(x.forn) : '') + (x.nFotos ? ' · <span title="Fotos anexadas">📷 ' + (Number(x.nFotos) || 0) + '</span>' : '') + '</small></td><td>' + esc(x.tipo) + '</td><td>' + esc(br(x.turno)) + '</td><td>' + okPill(c.prazo, true) + '</td>' +
       '<td class="n">' + (vaz(x.env) ? '—' : nf(x.env, c.un === 'kg' ? 3 : 0)) + '</td><td class="n">' + (vaz(x.rec) ? '—' : nf(x.rec, c.un === 'kg' ? 3 : 0)) + '</td><td class="n"><b>' + (c.dif === null ? '—' : (c.dif > 0 ? '+' : '') + nf(c.dif, c.un === 'kg' ? 3 : 0) + ' ' + c.un) + '</b></td><td>' + okPill(c.tol, true) + '</td><td>' + stPill(x.status) + '</td><td class="n">' + (c.aberto === null ? '' : c.aberto) + '</td><td>' + (c.dez.length ? '<span class="alrt" title="Mesmo produto e fornecedor mandados à loja em ' + c.dez.map(d => br(d).slice(0, 5)).join(', ') + ' — a loja pode ter estoque desse lote; confira se repesou o lote certo">⚠</span>' : '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
   $('v-divergencias').innerHTML = h;
 };
-function grupoDiv(C, f, multi) { const m = {}; C.forEach(y => { const ks = multi ? s_(f(y)).split(/\s*[,+]\s*/).map(s => s.trim()).filter(Boolean) : [s_(f(y)).trim()]; (ks.length ? ks : ['']).forEach(k0 => { const k = k0 || '(sem informação)', o = m[k] = m[k] || { k, n: 0, kg: 0, proc: 0 }; o.n++; if (y.x.tipo === 'Peso' && y.c.dif !== null) o.kg += y.c.dif; if (y.x.status === 'Resolvida — procedente') o.proc++; }); }); return Object.values(m).sort((a, b) => b.n - a.n); }
+function grupoDiv(C, f, multi) { const m = {}; C.forEach(y => { const ks = multi ? s_(f(y)).split(/\s*[,+]\s*/).map(s => s.trim()).filter(Boolean) : [s_(f(y)).trim()]; (ks.length ? ks : ['']).forEach(k0 => { const k = k0 || '(sem informação)', o = m[k] = m[k] || { k, n: 0, kg: 0, proc: 0 }; o.n++; if (y.x.tipo === 'Peso' && y.c.dif !== null) o.kg += y.c.dif; if (stDiv(y.x.status) === 'proc') o.proc++; }); }); return Object.values(m).sort((a, b) => b.n - a.n); }
 function painelDiv(C0) {
   const meses = [...new Set(C0.map(y => s_(y.x.dRec).slice(0, 7)).filter(Boolean))].sort().reverse(), C = divPer ? C0.filter(y => s_(y.x.dRec).slice(0, 7) === divPer) : C0;
   let h = '<div class="bar"><select class="in" id="dvPer"><option value="">Todo o período</option>' + meses.map(m => '<option value="' + m + '"' + (divPer === m ? ' selected' : '') + '>' + nomeMes(m) + '</option>').join('') + '</select></div>';
@@ -152,6 +153,7 @@ function abrirDiv(x, manter) {
     '<div class="card" style="background:var(--pane2)"><div class="bd" id="dvPrev"></div></div></div>';
   janela((novo ? 'Nova divergência' : 'Divergência — NF ' + (x.nf || '?') + ' · loja ' + (x.loja || '?')), html, [['Salvar', 'pri', () => salvarDiv(false)]].concat(novo ? [['Salvar e lançar outro produto desta NF', '', () => salvarDiv(true)]] : [['Excluir', 'dng', () => { janela('Excluir divergência', '<p>Excluir a divergência da NF ' + esc(x.nf || '?') + ' (' + esc(x.prod || x.cod || '') + ')?</p>', [['Excluir', 'dng', () => { M.div = divM().filter(y => y.id !== x.id); divFotosGravar(x.id, []).catch(() => {}); salvar(); desenhar(); aviso('Divergência excluída.'); }], ['Cancelar']]); return false; }]]).concat([['Cancelar']]));
   $('mbox').style.maxWidth = '980px'; prevDiv(); desenharPuxa();
+  ['input', 'change'].forEach(ev => $('mcorpo').addEventListener(ev, () => { $('modal').dataset.preso = '2'; }));   // F-189: Esc com coisa digitada pede confirmação
   x._fotos = []; x._fotosOk = novo || !x.nFotos; divFotosDesenhar(); if (!x._fotosOk) divFotosLer(x.id).then(L => { if (divEdit === x) { x._fotos = L; x._fotosOk = true; divFotosDesenhar(); } });
   $('mcorpo').addEventListener('change', async e => { if (e.target.id !== 'dvFoto') return; const fs = [...e.target.files].slice(0, DIV_FOTOS_MAX - x._fotos.length);
     for (const f of fs) { try { x._fotos.push(await divFotoReduzir(f)); } catch (err) { aviso('Não consegui abrir a foto: ' + err.message, 'bad'); } } divFotosDesenhar(); });
@@ -162,7 +164,7 @@ function abrirDiv(x, manter) {
     if (f === 'loja' || f === 'dRec' || f === 'turno' || f === 'gtin' || f === 'cod') { if (f === 'turno') divEdit._pxT = ''; desenharPuxa(); } };
   $('mcorpo').addEventListener('click', e => {
     const p = e.target.closest('[data-pxi]'); if (p) { escolherEnvio(Number(p.dataset.pxi)); return; }
-    const n = e.target.closest('[data-pxn]'); if (n) { const f = n.dataset.pxc, el = document.querySelector('[data-df="' + f + '"]'), L = nomesSep(divEdit[f]), k = L.indexOf(n.dataset.pxn); if (k >= 0) L.splice(k, 1); else L.push(n.dataset.pxn); divEdit[f] = L.join(', '); if (el) { el.value = divEdit[f]; el.dataset.man = '1'; } desenharPuxa(true); prevDiv(); }
+    const n = e.target.closest('[data-pxn]'); if (n) { const f = n.dataset.pxc, el = document.querySelector('[data-df="' + f + '"]'), L = nomesSep(divEdit[f]), k = L.indexOf(n.dataset.pxn); if (k >= 0) L.splice(k, 1); else L.push(n.dataset.pxn); divEdit[f] = L.join(', '); if (el) { el.value = divEdit[f]; el.dataset.man = '1'; } desenharPuxa(true); prevDiv(); const de = document.querySelector('[data-pxn="' + CSS.escape(n.dataset.pxn) + '"][data-pxg="' + CSS.escape(n.dataset.pxg) + '"]'); if (de) de.focus(); }   // F-187/F-199
   });
   $('mcorpo').onchange = $('mcorpo').oninput;
   $('mcorpo').addEventListener('click', e => { const b = e.target.closest('[data-fs] button'); if (!b) return; const f = b.closest('[data-fs]').dataset.fs; divEdit[f] = divEdit[f] === b.dataset.v && f !== 'tipo' ? '' : b.dataset.v; const inp = document.querySelector('[data-df="' + f + '"]'); if (inp) inp.value = divEdit[f] || ''; marcarSug(f);
@@ -192,7 +194,7 @@ function desenharPuxa(soCorpo) {
   const q = normE(x._pxQ || ''), env = cpEnvios().filter(e => e.loja === x.loja && e.turno === turno).filter(e => !q || normE(e.prod + ' ' + e.cod + ' ' + gtinDeCod(e.cod) + ' ' + e.forn).indexOf(q) >= 0).sort((a, b) => a.prod.localeCompare(b.prod));
   _pxLista = env;
   const r = typeof expDia === 'function' ? expLinha(expDia(turno), x.loja) : {}, nomesDe = t => [...new Set(gruposDe(t || '').flat().map(y => y.n))];
-  const fx = (rot, nomes, campo) => nomes.length ? '<div class="pxg"><span class="hint">' + rot + '</span>' + nomes.map(n => '<button type="button" class="ac' + (nomesSep(x[campo]).indexOf(n) >= 0 ? ' on' : '') + '" data-pxn="' + esc(n) + '" data-pxc="' + campo + '">' + esc(n) + '</button>').join('') + '</div>' : '';
+  const fx = (rot, nomes, campo) => nomes.length ? '<div class="pxg"><span class="hint">' + rot + '</span>' + nomes.map(n => '<button type="button" class="ac' + (nomesSep(x[campo]).indexOf(n) >= 0 ? ' on' : '') + '" data-pxn="' + esc(n) + '" data-pxc="' + campo + '" data-pxg="' + esc(rot) + '">' + esc(n) + '</button>').join('') + '</div>' : '';
   // se o turno é o de hoje, a Separação sabe quem fez cada item
   const doItem = x.cod && S.turno === turno && typeof quemItem === 'function' ? quemItem(x.loja, x.cod, x.tipo === 'Peso' ? 'p' : 'u') : [];
   const pessoas = fx('Separador:', nomesDe(r.sep), 'sep') + fx('Atacado:', nomesDe(r.atac), 'sep') + fx('Pesos:', nomesDe(r.pesos), 'sep') + fx('Conf. unidades:', lerConf(r.cUni), 'conf') + fx('Conf. peso:', lerConf(r.cPeso), 'conf') + fx('Conf. total:', lerConf(r.cTot), 'conf');
@@ -218,7 +220,7 @@ function memoriaDivHtml(turno, loja, cod) {
   const ORIG = typeof ORIG_PAL === 'object' ? ORIG_PAL : {}, pal = i => s_(i.palO).split(' ').filter(Boolean).map(p => { const [o, kg] = p.split(':'); return ((ORIG[o] || {}).marca || o) + ' ' + nf(n_(kg), 1); }).join(' · ');
   const tot = L.reduce((a, i) => a + n_(i.liq), 0);
   return '<div class="pxm"><b>Memória de cálculo — loja ' + esc(loja) + ' · turno ' + esc(br(turno)) + '</b><table class="lt"><thead><tr><th>Nº pré</th><th class="n">Peso bruto</th><th class="n">Caixas</th><th class="n">Tara das caixas</th><th class="n">Tara das embalagens</th><th class="n">Tara do palete</th><th class="n">Tara total</th><th class="n">Peso líquido</th></tr></thead><tbody>' +
-    L.map(i => '<tr><td>' + esc(i.pre) + '</td><td class="n">' + f3(n_(i.bruto)) + '</td><td class="n">' + nf(n_(i.cx)) + ' × ' + nf(n_(i.pcx), 3) + '</td><td class="n">' + f3(n_(i.tc)) + '</td><td class="n">' + f3(n_(i.te)) + (n_(i.pcs) ? ' <span class="hint">(' + nf(n_(i.pcs)) + ' pç × ' + nf(n_(i.emb) * 1000, 1) + ' g)</span>' : '') + '</td><td class="n">' + f3(n_(i.pal)) + (pal(i) ? ' <span class="hint">' + esc(pal(i)) + '</span>' : '') + '</td><td class="n">' + f3(n_(i.tt)) + '</td><td class="n"><b>' + f3(n_(i.liq)) + '</b></td></tr>').join('') +
+    L.map(i => '<tr><td>' + esc(i.pre) + '</td><td class="n">' + f3(n_(i.bruto)) + '</td><td class="n">' + [i].concat((i.ext || []).filter(e => n_(e.cx) > 0)).map(e => nf(n_(e.cx)) + ' × ' + nf(n_(e.pcx), 3)).join(' + ') + ((i.ext || []).some(e => n_(e.cx) > 0) ? ' <span class="hint">' + esc([i.forn || '—'].concat(i.ext.filter(e => n_(e.cx) > 0).map(e => e.forn || 'outro fornecedor')).join(' + ')) + '</span>' : '') + '</td><td class="n">' + f3(n_(i.tc)) + '</td><td class="n">' + f3(n_(i.te)) + (n_(i.pcs) ? ' <span class="hint">(' + nf(n_(i.pcs)) + ' pç × ' + nf(n_(i.emb) * 1000, 1) + ' g)</span>' : '') + '</td><td class="n">' + f3(n_(i.pal)) + (pal(i) ? ' <span class="hint">' + esc(pal(i)) + '</span>' : '') + '</td><td class="n">' + f3(n_(i.tt)) + '</td><td class="n"><b>' + f3(n_(i.liq)) + '</b></td></tr>').join('') +
     (L.length > 1 ? '<tr class="tot"><td>Total</td><td colspan="6"></td><td class="n">' + f3(tot) + '</td></tr>' : '') + '</tbody></table><p class="hint">Peso líquido = bruto − caixas × peso da caixa − peças × peso da embalagem − tara do palete. Compare com o que a loja recebeu.</p></div>';
 }
 /** Usar um produto da lista: preenche produto, códigos, fornecedor, enviado, unidade e turno. */
@@ -231,6 +233,7 @@ function escolherEnvio(k) {
   if (!x.tipo || x.tipo === 'Peso' || x.tipo === 'Quantidade') { const t = e.un === 'kg' ? 'Peso' : (x.tipo === 'Peso' ? 'Quantidade' : x.tipo); if (t && t !== x.tipo) { x.tipo = t; const el = document.querySelector('[data-df="tipo"]'); if (el) el.value = t; marcarSug('tipo'); } }
   const q = quemExp(turno, x.loja, x.tipo); put('sep', q.sep); put('conf', q.conf);
   x._achou = true; x._pxT = turno; desenharPuxa(); prevDiv();
+  const rec = document.querySelector('[data-df="rec"]'); if (rec) { rec.focus(); rec.select(); }   // F-187/F-196 (24/12): no Recebido, marcado — o que se digitar troca o valor
 }
 function puxarDiv(origem) {
   const x = divEdit, cp = cpEnvios(), set = (f, v) => { const el = document.querySelector('[data-df="' + f + '"]'); if (!el || el.dataset.man) return; x[f] = v; el.value = vaz(v) ? '' : (f === 'env' ? String(v).replace('.', ',') : v); };
@@ -250,9 +253,11 @@ function salvarDiv(outro) {
   const x = divEdit; document.querySelectorAll('#mcorpo [data-df]').forEach(el => lerCampo(el.dataset.df, el.value));
   if (!x.loja || (!x.cod && !x.gtin && !x.prod)) { aviso('Preencha a loja e o GTIN (ou o produto).', 'bad'); return false; }
   if (!x.tipo) { aviso('Digite ou escolha o tipo.', 'bad'); return false; }
+  if (!vaz(x.rec) && numV(x.rec) < 0) { aviso('Recebido pela loja não pode ser negativo.', 'bad'); return false; }   // F-188
+  { const L = (typeof expM === 'function' ? expM().lojas : []).map(String); if (L.length && !L.includes(String(Number(x.loja) || x.loja)) && x._lojaOk !== x.loja) { x._lojaOk = x.loja; aviso('A loja ' + x.loja + ' não existe no cadastro. Se está certa, aperte Salvar de novo.', 'bad'); return false; } }
   if (!x.status) x.status = 'Aberta'; x.status = divStNovo(x.status);
   { const c = calcDiv(x); if (stDiv(x.status) === 'proc' && x.tipo === 'Peso' && c.tol && c.tol.ok) aviso('A diferença está dentro da tolerância (até ' + DIV_TOL_KG + ' kg): mesmo aceita, não tira ponto do conferente nem do separador.'); }
-  const fotos = x._fotosOk ? x._fotos : null; delete x._fotosOk; delete x._achou; delete x._unCp; delete x._gtinOk; delete x._fotos;
+  const fotos = x._fotosOk ? x._fotos : null; delete x._fotosOk; delete x._lojaOk; delete x._achou; delete x._unCp; delete x._gtinOk; delete x._fotos;
   if (fotos) { if (fotos.length) x.nFotos = fotos.length; else delete x.nFotos; divFotosGravar(x.id, fotos).catch(err => aviso('Não consegui guardar as fotos: ' + err.message, 'bad')); }
   const L = divM(), i = L.findIndex(y => y.id === x.id), ant = i >= 0 ? L[i] : null;
   if (divResolv(x.status) && !(ant && divResolv(ant.status))) x.resolvido = isoHoje(); if (!divResolv(x.status)) delete x.resolvido;
@@ -281,6 +286,8 @@ function importarDivXlsx(buf) {
 }
 
 /* ================= eventos ================= */
+// F-185 (24/12): a linha da lista entra no Tab; Enter ou Espaço abre a divergência
+$('v-divergencias').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('tr[data-dv]')) { e.preventDefault(); e.target.click(); } });
 $('v-divergencias').addEventListener('click', async e => {
   const t = e.target, a = t.closest('[data-da]'); if (a) { divAba = a.dataset.da; desenhar(); return; }
   const s = t.closest('[data-ds]'); if (s) { divF.st = s.dataset.ds; desenhar(); return; }
@@ -296,7 +303,7 @@ $('v-divergencias').addEventListener('change', e => {
   if (t.id === 'dvXl' && t.files.length) { const f = t.files[0]; t.value = ''; f.arrayBuffer().then(b => { const r = importarDivXlsx(b); desenhar(); divBadge(); aviso(r.n + ' divergência(s) trazida(s)' + (r.rep ? ' · ' + r.rep + ' já existiam' : '') + '.'); }).catch(er => aviso('Não consegui ler: ' + er.message, 'bad')); }
 });
 let _dvQ = null;
-$('v-divergencias').addEventListener('input', e => { if (e.target.id !== 'dvQ') return; divF.q = e.target.value; clearTimeout(_dvQ); _dvQ = setTimeout(() => { const p = e.target.selectionStart; desenhar(); const q = $('dvQ'); if (q) { q.focus(); q.setSelectionRange(p, p); } }, 250); });
+$('v-divergencias').addEventListener('input', e => { if (e.target.id !== 'dvQ') return; divF.q = e.target.value; clearTimeout(_dvQ); _dvQ = setTimeout(() => { const p = e.target.selectionStart, tinha = document.activeElement === e.target; desenhar(); const q = $('dvQ'); if (q && tinha) { q.focus(); q.setSelectionRange(p, p); } }, 250); });
 
 /* ================= e-mail da loja (.eml) → divergência pré-preenchida ================= */
 function bytesDe(s) { const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i) & 255; return b; }
@@ -315,7 +322,7 @@ function lerEml(raw) {
   const d = new Date(hdr('Date')), dRec = isNaN(d) ? isoHoje() : isoD(d);
   let loja = ((/lj0*(\d+)@/i.exec(de) || /loja\s*0*(\d+)/i.exec(txt) || [])[1]) || ''; if (loja === '5') loja = ((/loja\s*0*(\d+)/i.exec(corpo) || [])[1]) || '';
   const nfN = ((/\bNF\s*(?:n|nº|n°|no|numero|número)?\.?\s*[°º:.-]*\s*(\d{3,})/i.exec(tudo) || /nota\s*fiscal\D{0,12}(\d{3,})/i.exec(tudo) || [])[1]) || '';
-  const gtins = [...new Set((tudo.match(/\b\d{8,14}\b/g) || []).filter(g => g !== nfN))];
+  const gtins = [...new Set((tudo.match(/\b(\d{12,14}|\d{8})\b/g) || []).filter(g => g !== nfN))];
   const tipo = /avari|quebrad|danific|rasgad|amassad|vencid/.test(sem) ? 'Avaria' : /nao (foi )?recebid|nao veio|nao chegou|nao consta/.test(sem) ? 'Não recebido' : /\bpeso\b|pesou|pesagem|balanca|kg a (menos|mais)/.test(sem) ? 'Peso' : /falt|sobr|quantidade|unidades? a (menos|mais)/.test(sem) ? 'Quantidade' : 'Peso';
   const obs = ('E-mail "' + assunto + '" (' + (de.replace(/.*<|>.*/g, '') || de) + '): ' + corpo.replace(/\s*\n\s*/g, ' · ').replace(/\s+/g, ' ')).slice(0, 600);
   return { dRec, loja, nf: nfN, gtin: gtins[0] || '', outros: gtins.slice(1), tipo, obs, link: 'E-mail: ' + assunto };

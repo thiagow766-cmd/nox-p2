@@ -117,7 +117,7 @@
     S.fora = [{ id: 1, loja: '5', prod: 'BATATA TESTE', cod: '', uncx: 6, cx: 3, un: 18 }]; S.colab = { '5': 'KELVIN' };
     const g = dadosSeparacao().find(x => x.loja === '5'), F = FOLHAS.sep.fazer(), txt = textoSep('5', g.U.concat(g.F), 'u');
     const linha = F.blocos[0].rows.find(r => r.c[2] === 'BATATA TESTE');
-    return { ok: g && g.F.length === 1 && txt === 'KELVIN 1' && linha && linha.c[0] === 'sem pré' && linha.c[5] === '3', det: 'separador ' + txt + ' · linha ' + (linha ? linha.c.join(' | ') : 'não achou') };
+    return { ok: g && g.F.length === 1 && txt === 'KELVIN 1' && linha && linha.c[0] === 'sem pré' && linha.c[6] === '3', det: 'separador ' + txt + ' · linha ' + (linha ? linha.c.join(' | ') : 'não achou') };
   });
   await caso('Triagem: produto em "Nunca separar" vira não separar sozinho e some da lista do dia', () => {
     S = diaNovo(); S.turno = '2026-12-07'; S.turnoFixo = true; importarRecs([{ pre: '930001', orig: '5', dest: '1', cod: '444', gtin: '444', prod: 'PRODUTO NUNCA', qPed: 10 }]);
@@ -438,6 +438,11 @@
       const x = linhasPeso()[0].linhas[0], esp = 300 - 10 * (0.6 + 3 * 0.012) - 5 * (0.8 + 4 * 0.011), mem = pesoPreenchido().lojas[0].itens[0], v = calcVals(mem);
       return { ok: am === '7x6' && perto(x.N, esp, 0.001) && x.cxTot === 15 && perto(v.liq, esp, 0.001), det: 'amarração ' + am + ' · líquido ' + nf(x.N, 3) + ' (esperado ' + nf(esp, 3) + ') · memória ' + nf(v.liq, 3) }; }
     finally { M.banco['7702'] = b0; } });
+
+  await caso('Word da memória: o peso escrito no Word volta igual na Expedição (nunca mil vezes maior)', () => {
+    const lote = (forn, H) => ({ pre: '980001', prod: 'PICANHA TESTE KG', cod: '1', gtin: '1', forn, ped: 1500, H, linhas: [], cxTot: 0, comPcs: 0, bruto: H, tc: 0, te: 0, pal: 0, liq: H });
+    const x = ['1520,080', '1.520,080', '312,500', '1520.080', '1.520.080'].map(pesoDoWord);
+    return igual(x, [1520.08, 1520.08, 312.5, 1520.08, 1520.08]); });
 
   /* ---------- Relatório e armazenamento ---------- */
   await caso('Relatório: o PDF colorido do dia é gerado', () => { const per = { id: '2026-11-02', nome: 'Segunda-feira, 02/11/2026', datas: ['2026-11-02'] }; const doc = relatorioPdf('dia', per, null); return { ok: !!doc && doc.getNumberOfPages() >= 1, det: doc ? doc.getNumberOfPages() + ' página(s)' : 'sem PDF' }; });

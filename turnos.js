@@ -5,7 +5,7 @@
    então o app continua rápido mesmo com anos de turnos. Só sai com autorização: senha do administrador (com login) ou DESCARTAR.
    O "Baixar backup" pergunta quais meses de turnos levar. */
 'use strict';
-const _tMes = {}; let _tIdx = null, _tMesSel = null;
+const _tMes = {}, _tFalha = {}; let _tIdx = null, _tMesSel = null;
 const ymTurno = x => (s_(x && x.turno).slice(0, 7) || 'sem-data');
 const nomeMesCurto = ym => ym === 'sem-data' ? 'Sem data' : (typeof nomeMes === 'function' ? nomeMes(ym) : ym);
 /** Índice { 'AAAA-MM': quantidade }. Na primeira vez leva os turnos do formato antigo (uma chave só) para os meses. */
@@ -22,10 +22,12 @@ async function turnosIndice() {
 async function turnosMeses() { const I = await turnosIndice(); return Object.keys(I).filter(k => I[k] > 0).sort().reverse(); }
 async function turnosLerMes(ym) {
   if (_tMes[ym]) return _tMes[ym];
-  let v = null; try { v = (await idbLer(['turnos-' + ym]))['turnos-' + ym] || null; v = typeof segAbrir === 'function' ? await segAbrir(v) : v; } catch (e) { console.warn('Turnos de ' + ym + ':', e); }
+  let v = null; try { v = (await idbLer(['turnos-' + ym]))['turnos-' + ym] || null; v = typeof segAbrir === 'function' ? await segAbrir(v) : v; } catch (e) { console.warn('Turnos de ' + ym + ':', e); _tFalha[ym] = 1; return []; }   // 25/12: não guarda a falha como "mês vazio"
+  delete _tFalha[ym];
   return (_tMes[ym] = Array.isArray(v) ? v : []);
 }
 async function turnosGravarMes(ym, L) {
+  if (_tFalha[ym]) throw new Error('não consegui ler os turnos de ' + ym + ', então não gravo por cima');
   _tMes[ym] = L; const I = await turnosIndice(); if (L.length) I[ym] = L.length; else delete I[ym];
   await idbGravar({ ['turnos-' + ym]: L.length ? (typeof segFechar === 'function' ? await segFechar(L) : L) : null, turnosIdx: I });
 }
@@ -53,6 +55,24 @@ async function turnosJuntar(lista) {
   for (const ym of Object.keys(g)) { const L = await turnosLerMes(ym), tem = new Set(L.map(x => x.id)); let k = 0; g[ym].forEach(x => { if (!tem.has(x.id)) { L.push(x); k++; } }); if (k) { n += k; await turnosGravarMes(ym, L); } }
   return n;
 }
+/* F-045/F-038 (D-011, 20/12): dia já fechado (com Novo dia) só volta a ser mexido com a senha do administrador.
+   Sem login ligado não há senha para conferir: o app avisa e não mexe. */
+const diaFechado = iso => !!(M && (M.hist || []).some(h => h.turno === br(iso)));
+function autorizarDiaFechado(iso) {
+  if (!diaFechado(iso)) return Promise.resolve(true);
+  const dia = br(iso);
+  if (!(typeof SEG !== 'undefined' && SEG.on)) { aviso('O dia ' + dia + ' já foi fechado e não pode ser mudado. Para liberar, ligue o login (Segurança) e use a senha do administrador. Se o Novo dia foi por engano, veja Histórico → Turnos guardados por inteiro.', 'bad'); return Promise.resolve(false); }
+  const adms = SEG.meta.usuarios.filter(u => u.papel === 'admin');
+  return new Promise(ok => {
+    janela('Dia ' + dia + ' já fechado', '<p>O dia <b>' + esc(dia) + '</b> já foi fechado. Mexer nele muda a Expedição, a memória de cálculo e as médias daquele dia. Só com a senha do administrador.</p>' +
+      '<p class="hint">Se o Novo dia foi por engano: o turno inteiro está em <b>Histórico → Turnos guardados por inteiro → Abrir</b>.</p>' +
+      '<label class="f">Senha do administrador<input class="in" type="password" id="dfS" autocomplete="current-password"></label><p class="segmsg" id="dfMsg"></p>',
+      [['Liberar', 'dng', () => { const v = $('dfS').value; $('dfMsg').textContent = 'Conferindo…';
+        (async () => { for (const u of adms) { try { await segAbrirComSenha(SEG.meta, u.id, v); fecharJanela(); segLog('liberou o dia fechado ' + dia); salvarJa(); ok(true); return; } catch (e) {} } if ($('dfMsg')) $('dfMsg').textContent = 'Senha errada.'; segLog('dia fechado ' + dia + ' recusado (senha errada)'); salvarJa(); })();
+        return false; }], ['Cancelar', '', () => ok(false)]]);
+    setTimeout(() => { const i = $('dfS'); if (!i) return; i.focus(); i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const b = $('mbox').querySelector('.mbtn [data-mb="0"]'); if (b) b.click(); } }); }, 30);
+  });
+}
 /** Autorização para descartar: senha do administrador (login ligado) ou digitar DESCARTAR. */
 function autorizarDescarte(oque) {
   return new Promise((ok, falha) => {
@@ -64,7 +84,8 @@ function autorizarDescarte(oque) {
         if (!comLogin) { if (v.trim().toUpperCase() === 'DESCARTAR') { fecharJanela(); ok(); } else $('adMsg').textContent = 'Digite DESCARTAR.'; return false; }
         $('adMsg').textContent = 'Conferindo…'; segAbrirComSenha(SEG.meta, adm.id, v).then(() => { fecharJanela(); ok(); }).catch(() => { $('adMsg').textContent = 'Senha errada.'; if (typeof segLog === 'function') segLog('descarte recusado (senha errada)'); });
         return false; }], ['Cancelar', '', () => falha(new Error('cancelado'))]]);
-    setTimeout(() => $('adS') && $('adS').focus(), 30);
+    // F-256 (25/12): Enter no campo aciona o Descartar (segurar o Enter que abriu a janela não conta)
+    setTimeout(() => { const i = $('adS'); if (!i) return; i.focus(); i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) { const b = $('mbox').querySelector('.mbtn [data-mb="0"]'); if (b) b.click(); } } }); }, 30);
   });
 }
 /** Escolher quais meses de turnos vão no backup (padrão: os 2 mais recentes). Resolve com a lista de turnos. */
@@ -88,13 +109,17 @@ async function desenharTurnosGuardados() {
       L.map(x => '<tr><td><b>' + esc(br(x.turno)) + '</b></td><td>' + esc(new Date(x.em).toLocaleString('pt-BR')) + '</td><td>' + esc(x.por || '') + '</td><td>' + esc(x.motivo || '') + '</td><td class="n">' + x.linhas + '</td><td class="n">' + x.produtos + '</td><td class="n">' + x.lojas + '</td><td><button class="ac" data-tabre="' + esc(x.id) + '">Abrir</button> <button class="ac" data-tdx="' + esc(x.id) + '">Descartar</button></td></tr>').join('') + '</tbody></table></div>'
       : '<div class="bd hint">Nenhum turno guardado ainda. O próximo "Novo dia" guarda o turno inteiro aqui.</div>') + '</div>';
 }
-document.addEventListener('change', e => { if (e.target && e.target.id === 'hsMes') { _tMesSel = e.target.value; desenharTurnosGuardados(); } });
+document.addEventListener('change', e => { if (e.target && e.target.id === 'hsMes') { const tinha = document.activeElement === e.target; _tMesSel = e.target.value;
+  desenharTurnosGuardados().then(() => { if (tinha && $('hsMes')) $('hsMes').focus(); }); } });   // F-255 (25/12): as setas no mês não tiram o cursor do seletor
 document.addEventListener('click', async e => {
   const a = e.target.closest && e.target.closest('#hsTurnos [data-tabre]'), d = e.target.closest && e.target.closest('#hsTurnos [data-tdx]'); if (!a && !d || !_tMesSel) return;
   const ym = _tMesSel, L = await turnosLerMes(ym), x = L.find(t => t.id === (a ? a.dataset.tabre : d.dataset.tdx)); if (!x) return;
-  if (a) { janela('Abrir o turno de ' + br(x.turno) + '?', '<p>O turno de ' + br(x.turno) + ' volta para a tela (Triagem, Separação, Pesagem…).' + (turnoTemDados(S) ? ' O turno que está aberto agora (' + esc(br(S.turno)) + ') é guardado antes, aqui no Histórico.' : '') + '</p>',
-      [['Abrir', 'pri', async () => { await guardarTurno('antes de abrir o turno de ' + br(x.turno)); S = JSON.parse(JSON.stringify(x.S)); ['peso', 'emp', 'fs', 'dec'].forEach(k => { if (!S[k]) S[k] = {}; }); S.turnoFixo = true; mudou(); location.hash = '#triagem'; aviso('Turno de ' + br(x.turno) + ' aberto.'); }], ['Cancelar', '', null]]); return; }
+  if (a) { if (!await autorizarDiaFechado(x.turno)) return;   // F-038 (D-011): reabrir um dia fechado pede o administrador
+    janela('Abrir o turno de ' + br(x.turno) + '?', '<p>O turno de ' + br(x.turno) + ' volta para a tela (Triagem, Separação, Pesagem…).' + (turnoTemDados(S) ? ' O turno que está aberto agora (' + esc(br(S.turno)) + ') é guardado antes, aqui no Histórico.' : '') + '</p>',
+      [['Abrir', 'pri', async () => { await guardarTurno('antes de abrir o turno de ' + br(x.turno)); S = JSON.parse(JSON.stringify(x.S)); ['peso', 'emp', 'fs', 'dec'].forEach(k => { if (!S[k]) S[k] = {}; }); S.turnoFixo = true; if (diaFechado(x.turno)) S.diaLiberado = x.turno; if (M.mediasDias && M.mediasDias[x.turno]) S.mediasEm = M.mediasDias[x.turno]; mudou(); undoZerar(); location.hash = '#triagem'; setTimeout(() => { const v = $('v-triagem'), a = document.activeElement; if (v && (!a || a === document.body || !a.getClientRects().length)) { v.tabIndex = -1; v.focus(); } }, 50); aviso('Turno de ' + br(x.turno) + ' aberto.'); }], ['Cancelar', '', null]], 1); return; }
   autorizarDescarte('o turno de ' + br(x.turno) + ' (guardado em ' + new Date(x.em).toLocaleString('pt-BR') + ')').then(async () => {
-    await turnosGravarMes(ym, L.filter(t => t !== x)); if (typeof segLog === 'function' && SEG.on) { segLog('descartou o turno guardado de ' + br(x.turno)); salvarJa(); }
-    desenharTurnosGuardados(); aviso('Turno de ' + br(x.turno) + ' descartado.'); }).catch(() => {});
+    const k = [...document.querySelectorAll('#hsTurnos [data-tdx]')].indexOf(d); await turnosGravarMes(ym, L.filter(t => t !== x)); if (typeof segLog === 'function' && SEG.on) { segLog('descartou o turno guardado de ' + br(x.turno)); salvarJa(); }
+    await desenharTurnosGuardados(); aviso('Turno de ' + br(x.turno) + ' descartado.');
+    // F-257 (25/12): o cursor para na linha seguinte (não no botão dela: Enter repetido não descarta outro)
+    const R = document.querySelectorAll('#hsTurnos [data-tdx]'), n = R.length ? R[Math.min(k, R.length - 1)].closest('tr') : $('v-historico'); if (n) { n.tabIndex = -1; n.focus(); } }).catch(() => {});
 });

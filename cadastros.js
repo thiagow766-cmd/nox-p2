@@ -1,35 +1,51 @@
 /* NOX P2 — Cadastros: banco de tara, paletização, memória de produtos, backup; médias de caixa; histórico de dias. */
 'use strict';
 let cadAba = 'banco', cadBusca = ''; let cadPend = false, amAberto = true, amTodos = false;
+const amVistos = new Set();   // F-009 (25/12): linhas completadas nesta visita ao Painel
+window.addEventListener('hashchange', () => { if (location.hash !== '#painel' && location.hash !== '') amVistos.clear(); });
 /** Amarração por fornecedor (13/12): cada linha do Banco de tara (produto + fornecedor) precisa de Cx/camada e Camadas.
     Pendente = falta um dos dois. Os produtos do pedido de hoje vêm primeiro. */
 function amarrPend() {
-  const hoje = {}; try { itens().forEach(i => { hoje[cod_(i.cod)] = 1; }); } catch (e) {}
+  const hoje = {}; try { itens().forEach(i => { codigosDe(i).forEach(c => { hoje[cod_(c)] = 1; }); }); } catch (e) {}   // F-010: código, GTIN e código no nome, como a Triagem
   const L = []; Object.keys(M.banco || {}).forEach(c => (M.banco[c] || []).forEach((b, k) => { if (!s_(b.forn).trim()) return; L.push({ c, k, b, hoje: !!hoje[cod_(c)], ok: !vaz(b.lay) && !vaz(b.alt) }); }));
   L.sort((x, y) => (y.hoje - x.hoje) || s_(x.b.prod).localeCompare(s_(y.b.prod)));
-  return { L, pend: L.filter(x => !x.ok), feitos: L.filter(x => x.ok).length };
+  return { L, pend: L.filter(x => !x.ok || amVistos.has(x.c + '|' + x.k)), feitos: L.filter(x => x.ok).length };
 }
 function amarrPainelHtml() {
   const A = amarrPend(); if (!A.L.length) return '';
-  const lim = amTodos ? A.pend.length : 8, P = A.pend.slice(0, lim), pct = Math.round(A.feitos / A.L.length * 100), nHoje = A.pend.filter(x => x.hoje).length;
-  let h = '<details class="card pendS" id="amPainel"' + (amAberto ? ' open' : '') + '><summary><b>Amarração por fornecedor</b> <span class="' + (A.pend.length ? 'st w' : 'st ok') + '">' + A.feitos + ' de ' + A.L.length + ' preenchidas (' + pct + '%)</span>' + (nHoje ? ' <span class="st bad">' + nHoje + ' do pedido de hoje</span>' : '') + ' <span class="hint">vá preenchendo conforme confere no galpão — vale na Triagem para aquele fornecedor</span></summary>';
+  const lim = amTodos ? A.pend.length : 8, P = A.pend.slice(0, lim), pct = Math.round(A.feitos / A.L.length * 100), nHoje = A.pend.filter(x => x.hoje && !x.ok).length;
+  let h = '<details class="card pendS" id="amPainel"' + (amAberto ? ' open' : '') + '><summary id="amSum"><b>Amarração por fornecedor</b> <span class="' + (A.pend.length ? 'st w' : 'st ok') + '">' + A.feitos + ' de ' + A.L.length + ' preenchidas (' + pct + '%)</span>' + (nHoje ? ' <span class="st bad">' + nHoje + ' do pedido de hoje</span>' : '') + ' <span class="hint">vá preenchendo conforme confere no galpão — vale na Triagem para aquele fornecedor</span></summary>';
   if (!amAberto) return h + '</details>';
   h += '<div class="prog" style="margin:0 14px 8px"><i style="width:' + pct + '%"></i></div>';
   if (!A.pend.length) return h + '<p class="hint" style="padding:0 14px 12px">Tudo preenchido.</p></details>';
   h += '<div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th>Fornecedor</th><th>Cx/camada</th><th>Camadas</th><th class="n">Cx por pallet</th></tr></thead><tbody>' +
     P.map(x => { const a = 'data-amb="' + esc(x.c) + '|' + x.k + '|'; return '<tr><td>' + esc(x.c) + '</td><td class="w">' + esc(x.b.prod) + (x.hoje ? ' <span class="st bad">hoje</span>' : '') + '</td><td>' + esc(x.b.forn) + '</td><td>' + cIn(a + 'lay"', x.b.lay, 64) + '</td><td>' + cIn(a + 'alt"', x.b.alt, 64) + '</td><td class="n">' + (!vaz(x.b.lay) && !vaz(x.b.alt) ? nf(n_(x.b.lay) * n_(x.b.alt), 0) : '—') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
-    '<div class="bar" style="margin:8px 14px 12px">' + (A.pend.length > 8 ? '<button class="bt sm" id="amTodos">' + (amTodos ? 'Mostrar só 8' : 'Mostrar todas as ' + A.pend.length + ' pendentes') + '</button>' : '') + '<a class="bt sm" href="#cadastros" id="amBanco">Abrir no Banco de tara</a></div></details>';
+    '<div class="bar" style="margin:8px 14px 12px">' + (A.pend.length > 8 ? '<button class="bt sm" id="amTodos">' + (amTodos ? 'Mostrar só 8' : 'Mostrar todas as ' + A.pend.length + ' linhas') + '</button>' : '') + '<a class="bt sm" href="#cadastros" id="amBanco">Abrir no Banco de tara</a></div></details>';
   return h;
 }
 document.addEventListener('change', e => { const t = e.target; if (!t.dataset || !t.dataset.amb) return; const [c, k, f] = t.dataset.amb.split('|'), b = ((M.banco || {})[c] || [])[Number(k)]; if (!b) return;
-  const v = numV(t.value); if (v !== '' && !(v > 0)) { aviso('Só número maior que zero.', 'bad'); desenhar(); return; } b[f] = v; b.data = hojeBR(); mudou(); desenhar(); });
+  const v = numV(t.value), erro = v !== '' && !(v > 0) ? 'Só número maior que zero.' : cadNumErro(f, v); if (erro) { aviso(erro, 'bad'); t.value = t.defaultValue; return; } amVistos.add(c + '|' + k); b[f] = v; mudou(); desenhar(); });   // F-036 (25/12): não muda a data da tara — senão este fornecedor virava a tara sugerida de hoje e mudava peso já lançado
 document.addEventListener('click', e => { const t = e.target;
   if (t.closest && t.closest('#amPainel > summary')) { e.preventDefault(); amAberto = !amAberto; desenhar(); return; }
   if (t.id === 'amTodos') { amTodos = !amTodos; desenhar(); return; }
   if (t.id === 'amBanco') { cadAba = 'banco'; cadPend = true; } });
 const CADABAS = [['banco', 'Banco de tara'], ['pal', 'Paletização (amarração)'], ['mem', 'Memória de produtos'], ['backup', 'Backup e importação']];
-function filtroCad(txt) { return !cadBusca || txt.toLowerCase().includes(cadBusca); }
-function cIn(attr, v, w) { return '<input class="in" ' + attr + ' value="' + esc(vaz(v) ? '' : String(v).replace(/^(-?\d+)\.(\d+)$/, '$1,$2')) + '" style="width:' + (w || 80) + 'px">'; }
+const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function filtroCad(txt) { return !cadBusca || semAcento(txt).includes(semAcento(cadBusca)); }
+/** F-007/F-234 (25/12): número impossível não entra no cadastro. Campo vazio continua valendo (apaga). */
+function cadNumErro(campo, v) {
+  if (v === '') return '';
+  if (campo === 'lay' || campo === 'alt') { const m = campo === 'lay' ? 60 : 30; return Number.isInteger(v) && v >= 1 && v <= m ? '' : (campo === 'lay' ? 'Caixas por camada' : 'Camadas') + ': número inteiro de 1 a ' + m + '.'; }
+  if (v < 0) return 'Não pode ser número negativo.';
+  if (campo === 'cx' && v > 50) return 'Tara da caixa é em quilos: ' + String(v).replace('.', ',') + ' kg é demais. Confira.';
+  return '';
+}
+/** Várias taras do mesmo produto e fornecedor: mostra quantas são e a média da tara da caixa. */
+function mediaTaras(c, b) {
+  const v = (M.banco[c] || []).filter(x => normForn(x.forn) === normForn(b.forn) && pos(x.cx)).map(x => n_(x.cx)); if (v.length < 2) return '';
+  return '<div class="hint">' + v.length + ' taras · média ' + nf(v.reduce((s, x) => s + x, 0) / v.length, 3) + ' kg</div>';
+}
+function cIn(attr, v, w) { return '<input class="in" inputmode="decimal" ' + attr + ' value="' + esc(vaz(v) ? '' : String(v).replace(/^(-?\d+)\.(\d+)$/, '$1,$2')) + '" style="width:' + (w || 80) + 'px">'; }
 TELAS.cadastros = function () {
   let h = topo('Cadastros', 'Ficam guardados de um dia para o outro. A Triagem usa: o que você digitou hoje → Paletização → Memória de produtos. A tara vem do Banco de tara.');
   if (cadAba === 'backup' && typeof segAdmin === 'function' && !segAdmin()) cadAba = 'banco';
@@ -37,7 +53,7 @@ TELAS.cadastros = function () {
   if (cadAba === 'banco') {
     const rows = []; Object.keys(M.banco).sort((a, b) => a.localeCompare(b, 'pt', { numeric: true })).forEach(c => M.banco[c].forEach((b, k) => { if (filtroCad(c + ' ' + b.prod + ' ' + b.forn) && (!cadPend || (s_(b.forn).trim() && (vaz(b.lay) || vaz(b.alt))))) rows.push([c, k, b]); }));
     h += '<div class="bar"><button class="bt" id="bNovo">Adicionar tara</button><label class="hint"><input type="checkbox" id="cadPend"' + (cadPend ? ' checked' : '') + '> só pendentes de amarração (falta Cx/camada ou Camadas)</label><span class="hint">' + rows.length + ' linhas · uma por produto + fornecedor. A Triagem sugere a mais recente.</span></div><div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th>Fornecedor</th><th>Tara cx (kg)</th><th>Peças/cx</th><th>Tara emb (g/pç)</th><th>Atualizado</th><th>Cx/camada</th><th>Camadas</th><th>Kg médio/cx</th><th></th></tr></thead><tbody>' +
-      rows.slice(0, 600).map(r => { const b = r[2], a = 'data-bc="' + esc(r[0]) + '" data-bk="' + r[1] + '"'; return '<tr><td>' + esc(r[0]) + '</td><td class="w">' + esc(b.prod) + '</td><td><input class="in t" list="dlForn" ' + a + ' data-bf="forn" value="' + esc(b.forn) + '"></td><td>' + cIn(a + ' data-bf="cx"', b.cx) + '</td><td>' + cIn(a + ' data-bf="pcs"', b.pcs) + '</td><td>' + cIn(a + ' data-bf="te"', b.te) + '</td><td>' + esc(b.data) + '</td><td' + (vaz(b.lay) && s_(b.forn).trim() ? ' class="amVz"' : '') + '>' + cIn(a + ' data-bf="lay"', b.lay, 64) + '</td><td' + (vaz(b.alt) && s_(b.forn).trim() ? ' class="amVz"' : '') + '>' + cIn(a + ' data-bf="alt"', b.alt, 64) + '</td><td>' + cIn(a + ' data-bf="kgcx"', b.kgcx) + '</td><td><button class="ac" data-bdel="1" ' + a + '>Apagar</button></td></tr>'; }).join('') + '</tbody></table></div>';
+      rows.slice(0, 600).map(r => { const b = r[2], a = 'data-bc="' + esc(r[0]) + '" data-bk="' + r[1] + '"'; return '<tr><td>' + esc(r[0]) + '</td><td class="w">' + esc(b.prod) + '</td><td><input class="in t" list="dlForn" ' + a + ' data-bf="forn" value="' + esc(b.forn) + '">' + mediaTaras(r[0], b) + '</td><td>' + cIn(a + ' data-bf="cx"', b.cx) + '</td><td>' + cIn(a + ' data-bf="pcs"', b.pcs) + '</td><td>' + cIn(a + ' data-bf="te"', b.te) + '</td><td>' + esc(b.data) + '</td><td' + (vaz(b.lay) && s_(b.forn).trim() ? ' class="amVz"' : '') + '>' + cIn(a + ' data-bf="lay"', b.lay, 64) + '</td><td' + (vaz(b.alt) && s_(b.forn).trim() ? ' class="amVz"' : '') + '>' + cIn(a + ' data-bf="alt"', b.alt, 64) + '</td><td>' + cIn(a + ' data-bf="kgcx"', b.kgcx) + '</td><td><button class="ac" data-bdel="1" ' + a + '>Apagar</button></td></tr>'; }).join('') + '</tbody></table></div>';
   } else if (cadAba === 'pal') {
     const ped = {}; itens().forEach(i => { ped[cod_(i.cod)] = i; });
     const L = Object.values(M.pal).filter(x => filtroCad(x.cod + ' ' + x.prod + ' ' + x.forn)).sort((a, b) => (pos(b.lay) ? 1 : 0) - (pos(a.lay) ? 1 : 0) || s_(a.prod).localeCompare(s_(b.prod)));
@@ -71,12 +87,23 @@ function carregarArquivoAmarr(usarArq) {
       const m = M.mem[a.cod]; if (m) { m.lay = x.lay; m.alt = x.alt; if (x.uncx !== '') m.uncx = x.uncx; if (x.kgcx !== '') m.kgcx = x.kgcx; } } });
   mudou(); desenhar(); aviso(n ? n + ' produto(s) atualizados com a amarração do arquivo.' : 'Nada a mudar: a Paletização já está igual ao arquivo.');
 }
+/* F-238/F-252 (25/12): depois de apagar, o cursor para na LINHA seguinte, não no botão dela (30 Enter seguidos apagavam 30 linhas)
+   nem num campo (o Ctrl+Z não desfazia) */
+function cursorNaLinha(botao, k) {
+  const L = document.querySelectorAll('#v-cadastros ' + botao), b = L[Math.min(k, L.length - 1)], n = b ? b.closest('tr') : $('bNovo');
+  if (n) { if (n.tagName === 'TR') n.tabIndex = -1; n.focus(); }
+}
 $('v-cadastros').addEventListener('click', e => {
   const t = e.target, ca = t.closest('[data-ca]'); if (ca) { cadAba = ca.dataset.ca; desenhar(); return; }
-  if (t.id === 'bNovo') { janela('Adicionar tara', '<div class="flds"><label class="f">Cód. interno<input class="in" id="nC"></label><label class="f">Produto<input class="in ww" id="nP"></label><label class="f">Fornecedor<input class="in w" id="nF" list="dlForn"></label><label class="f">Tara cx (kg)<input class="in" id="nX"></label><label class="f">Peças/cx<input class="in" id="nPc"></label><label class="f">Tara emb (g)<input class="in" id="nT"></label></div>',
-    [['Salvar', 'pri', () => { if (!cod_($('nC').value)) { aviso('Informe o código.', 'bad'); return false; } bancar([{ cod: $('nC').value, prod: $('nP').value, forn: $('nF').value, cx: $('nX').value, pcs: $('nPc').value, te: $('nT').value }]); mudou(); desenhar(); }], ['Cancelar', '', null]]); return; }
-  if (t.dataset.bdel) { const l = M.banco[t.dataset.bc]; l.splice(Number(t.dataset.bk), 1); if (!l.length) delete M.banco[t.dataset.bc]; mudou(); desenhar(); return; }
-  if (t.dataset.mdel) { delete M.mem[t.dataset.mdel]; mudou(); desenhar(); return; }
+  if (t.id === 'bNovo') { janela('Adicionar tara', '<div class="flds"><label class="f">Cód. interno<input class="in" id="nC"></label><label class="f">Produto<input class="in ww" id="nP"></label><label class="f">Fornecedor<input class="in w" id="nF" list="dlForn"></label><label class="f">Tara cx (kg)<input class="in" inputmode="decimal" id="nX"></label><label class="f">Peças/cx<input class="in" inputmode="decimal" id="nPc"></label><label class="f">Tara emb (g)<input class="in" inputmode="decimal" id="nT"></label></div>',
+    [['Salvar', 'pri', () => { if (!cod_($('nC').value)) { aviso('Informe o código.', 'bad'); return false; } const n = { cod: $('nC').value, prod: $('nP').value, forn: $('nF').value, cx: $('nX').value, pcs: $('nPc').value, te: $('nT').value }, gravar = () => { bancar([n]); mudou(); desenhar(); };
+      const ja = (M.banco[cod_(n.cod)] || []).filter(b => normForn(b.forn) === normForn(n.forn));
+      if (ja.some(b => ['cx', 'pcs', 'te'].some(f => !vaz(numV(n[f])) && !vaz(numV(b[f])) && numV(n[f]) !== numV(b[f])))) {
+        janela('Guardar mais uma tara?', '<p>Este produto já tem tara deste fornecedor:</p><p>' + ja.map(b => esc(taraTxt(b))).join('<br>') + '</p><p>Nova: <b>' + esc(taraTxt({ forn: n.forn, cx: numV(n.cx), pcs: numV(n.pcs), te: numV(n.te) })) + '</b></p><p class="hint">A antiga continua guardada.</p>', [['Guardar mais uma', 'pri', gravar], ['Cancelar', '', null]], 1); return false; }
+      gravar(); }], ['Cancelar', '', null]]); $('nC').focus(); return; }   // F-239 (25/12): abre no código (Enter não salva de propósito: gravaria a linha pela metade)
+  if (t.dataset.bdel) { const k = [...document.querySelectorAll('#v-cadastros [data-bdel]')].indexOf(t), l = M.banco[t.dataset.bc]; l.splice(Number(t.dataset.bk), 1); if (!l.length) delete M.banco[t.dataset.bc]; mudou(); desenhar();
+    cursorNaLinha('[data-bdel]', k); aviso('Apagado. Ctrl+Z traz de volta.'); return; }
+  if (t.dataset.mdel) { const k = [...document.querySelectorAll('#v-cadastros [data-mdel]')].indexOf(t); delete M.mem[t.dataset.mdel]; mudou(); desenhar(); cursorNaLinha('[data-mdel]', k); aviso('Esquecido. Ctrl+Z traz de volta.'); return; }
   if (t.id === 'pSync') { syncPal(); mudou(); desenhar(); aviso('Paletização atualizada com Memória, Banco de tara e o dia.'); return; }
   if (t.id === 'pArq') {
     const conf = [], nv = v => vaz(v) ? '' : Number(v);
@@ -92,27 +119,33 @@ $('v-cadastros').addEventListener('click', e => {
 });
 $('v-cadastros').addEventListener('change', async e => {
   const t = e.target;
-  if (t.dataset.bf) { const b = M.banco[t.dataset.bc][Number(t.dataset.bk)]; b[t.dataset.bf] = t.dataset.bf === 'forn' ? s_(t.value).trim() : numV(t.value); b.data = hojeBR(); mudou(); desenhar(); return; }
-  if (t.dataset.pf) { const x = M.pal[t.dataset.pc]; x[t.dataset.pf] = numV(t.value); x.data = hojeBR(); mudou(); desenhar(); return; }
+  if (t.dataset.bf && t.dataset.bf !== 'forn') { const erro = cadNumErro(t.dataset.bf, numV(t.value)); if (erro) { aviso(erro, 'bad'); t.value = t.defaultValue; return; } }
+  if (t.dataset.pf) { const erro = cadNumErro(t.dataset.pf, numV(t.value)); if (erro) { aviso(erro, 'bad'); t.value = t.defaultValue; return; } }
+  if (t.dataset.bf) { const b = M.banco[t.dataset.bc][Number(t.dataset.bk)]; const nv_ = t.dataset.bf === 'forn' ? s_(t.value).trim() : numV(t.value); if (String(nv_) === String(b[t.dataset.bf])) return; b[t.dataset.bf] = nv_; b.data = hojeBR(); mudou(); desenhar(); return; }
+  if (t.dataset.pf) { const x = M.pal[t.dataset.pc]; if (String(numV(t.value)) === String(x[t.dataset.pf])) return; x[t.dataset.pf] = numV(t.value); x.data = hojeBR(); mudou(); desenhar(); return; }
   if (t.id === 'bkArq' && t.files[0]) { try { const j0 = JSON.parse(await t.files[0].text()); if (j0.app !== 'NOX P2' || !(j0.enc || (j0.cad && j0.dia))) throw new Error('arquivo não é um backup do NOX P2'); const j = typeof segAbrirBackup === 'function' ? await segAbrirBackup(j0) : j0; if (!j.cad || !j.dia) throw new Error('backup vazio');
-      janela('Restaurar backup de ' + esc(new Date(j.em).toLocaleString('pt-BR')) + '?', '<p>Substitui o dia e os cadastros deste navegador pelo backup.</p>', [['Restaurar', 'pri', async () => { if (typeof copiaAntes === 'function') await copiaAntes('restaurar backup de arquivo'); if (typeof guardarTurno === 'function') await guardarTurno('antes de restaurar backup'); S = j.dia; M = j.cad; const nt = typeof turnosJuntar === 'function' ? await turnosJuntar(j.turnos) : 0; mudou(); desenhar(); aviso('Backup restaurado.' + (nt ? ' ' + nt + ' turno(s) guardado(s) voltaram para o Histórico.' : '')); }], ['Cancelar', '', null]]); }
-    catch (err) { aviso('Não consegui ler o backup: ' + err.message, 'bad'); } t.value = ''; return; }
+      janela('Restaurar backup de ' + esc(new Date(j.em).toLocaleString('pt-BR')) + '?', '<p>Substitui o dia e os cadastros deste navegador pelo backup.</p>', [['Restaurar', 'pri', async () => { if (typeof copiaAntes === 'function') await copiaAntes('restaurar backup de arquivo'); if (typeof guardarTurno === 'function') await guardarTurno('antes de restaurar backup'); S = j.dia; M = j.cad; const nt = typeof turnosJuntar === 'function' ? await turnosJuntar(j.turnos) : 0; mudou(); desenhar(); aviso('Backup restaurado.' + (nt ? ' ' + nt + ' turno(s) guardado(s) voltaram para o Histórico.' : '')); }], ['Cancelar', '', null]], 1); }
+    catch (err) { aviso('Não consegui ler o backup: ' + (err instanceof SyntaxError ? 'o arquivo está estragado ou incompleto. Escolha outro' : err.message) + '.', 'bad'); } t.value = ''; return; }
   if (t.id === 'xlArq' && t.files[0]) { try { importarPlanilha(XLSX.read(await t.files[0].arrayBuffer(), { type: 'array' })); } catch (err) { aviso('Não consegui ler a planilha: ' + err.message, 'bad'); } t.value = ''; }
 });
 $('v-cadastros').addEventListener('change', e => { if (e.target.id === 'cadPend') { cadPend = e.target.checked; desenhar(); } });
-$('v-cadastros').addEventListener('input', e => { if (e.target.id !== 'cadBusca') return; cadBusca = e.target.value.trim().toLowerCase(); const p = e.target.selectionStart; desenhar(); const b = $('cadBusca'); b.focus(); try { b.setSelectionRange(p, p); } catch (x) {} });
+$('v-cadastros').addEventListener('input', e => { if (e.target.id !== 'cadBusca') return; cadBusca = e.target.value.toLowerCase(); const p = e.target.selectionStart; desenhar(); const b = $('cadBusca'); b.focus(); try { b.setSelectionRange(p, p); } catch (x) {} });
 /** Lê as abas de cadastro da planilha de Triagem (.xlsx exportado do Google Planilhas). */
 function importarPlanilha(wb) {
   const aba = n => { const k = wb.SheetNames.find(x => normForn(x) === normForn(n)); return k ? XLSX.utils.sheet_to_json(wb.Sheets[k], { header: 1, raw: true, defval: '' }) : null; };
   const dt = v => typeof v === 'number' ? (() => { const d = XLSX.SSF.parse_date_code(v); return String(d.d).padStart(2, '0') + '/' + String(d.m).padStart(2, '0') + '/' + d.y; })() : s_(v);
-  const nv = v => vaz(v) ? '' : numV(v), res = [];
-  const bt = aba('Banco de tara'); if (bt) { const novo = {}; bt.slice(1).forEach(r => { const c = cod_(r[0]); if (!c) return; (novo[c] = novo[c] || []).push({ prod: s_(r[1]), forn: s_(r[2]), cx: nv(r[3]), pcs: nv(r[4]), te: nv(r[5]), data: dt(r[6]), lay: nv(r[7]), alt: nv(r[8]), kgcx: nv(r[9]) }); }); Object.keys(novo).forEach(c => novo[c].sort((a, b) => dnum(b.data) - dnum(a.data))); M.banco = novo; res.push(Object.keys(novo).length + ' produtos no banco de tara'); }
-  const pa = aba('Paletização'); if (pa) { const novo = {}; pa.slice(1).forEach(r => { const c = cod_(r[0]); if (!c || novo[c]) return; novo[c] = { cod: c, prod: s_(r[1]), tipo: s_(r[2]), forn: s_(r[3]), lay: nv(r[4]), alt: nv(r[5]), kgcx: nv(r[7]), uncx: nv(r[9]), data: dt(r[13]) }; }); M.pal = novo; res.push(Object.keys(novo).length + ' na paletização'); }
-  const me = aba('Memória'); if (me) { const novo = {}; me.slice(1).forEach(r => { const c = cod_(r[0]); if (!c) return; novo[c] = { prod: s_(r[1]), tipo: s_(r[2]), kg: nv(r[3]), kgcx: nv(r[4]), lay: nv(r[5]), alt: nv(r[6]), uncx: nv(r[7]) }; }); M.mem = novo; res.push(Object.keys(novo).length + ' na memória'); }
-  const mb = aba('Médias de caixa'); if (mb) { const novo = {}; mb.slice(1).forEach(r => { const c = cod_(r[0]); if (!c || !(numV(r[2]) > 0)) return; novo[c] = { prod: s_(r[1]), cheia: nv(r[2]), final: nv(r[3]), cx: nv(r[4]), data: dt(r[5]) }; }); M.medias = novo; res.push(Object.keys(novo).length + ' médias de caixa'); }
-  const hm = aba('Histórico de médias'); if (hm) { M.hm = hm.slice(1).filter(r => s_(r[1])).map(r => [dt(r[0]), cod_(r[1]), s_(r[2]), s_(r[3]), nv(r[4]), nv(r[5]), nv(r[6]), nv(r[7]), nv(r[8]), nv(r[9]), nv(r[10]), s_(r[11])]); res.push(M.hm.length + ' linhas no histórico de médias'); }
-  mudou(); desenhar();
-  aviso(res.length ? 'Importado: ' + res.join(' · ') + '.' : 'Não achei as abas de cadastro nessa planilha.', res.length ? '' : 'bad');
+  const nv = v => vaz(v) ? '' : numV(v), res = [], trocas = [], por = (rot, campo, novo) => trocas.push({ rot, campo, novo, antes: Object.keys(M[campo] || {}).length, depois: Object.keys(novo).length });
+  const bt = aba('Banco de tara'); if (bt) { const novo = {}; bt.slice(1).forEach(r => { const c = cod_(r[0]); if (!c) return; (novo[c] = novo[c] || []).push({ prod: s_(r[1]), forn: s_(r[2]), cx: nv(r[3]), pcs: nv(r[4]), te: nv(r[5]), data: dt(r[6]), lay: nv(r[7]), alt: nv(r[8]), kgcx: nv(r[9]) }); }); Object.keys(novo).forEach(c => novo[c].sort((a, b) => dnum(b.data) - dnum(a.data))); por('Banco de tara', 'banco', novo); res.push(Object.keys(novo).length + ' produtos no banco de tara'); }
+  const pa = aba('Paletização'); if (pa) { const novo = {}; pa.slice(1).forEach(r => { const c = cod_(r[0]); if (!c || novo[c]) return; novo[c] = { cod: c, prod: s_(r[1]), tipo: s_(r[2]), forn: s_(r[3]), lay: nv(r[4]), alt: nv(r[5]), kgcx: nv(r[7]), uncx: nv(r[9]), data: dt(r[13]) }; }); por('Paletização', 'pal', novo); res.push(Object.keys(novo).length + ' na paletização'); }
+  const me = aba('Memória'); if (me) { const novo = {}; me.slice(1).forEach(r => { const c = cod_(r[0]); if (!c) return; novo[c] = { prod: s_(r[1]), tipo: s_(r[2]), kg: nv(r[3]), kgcx: nv(r[4]), lay: nv(r[5]), alt: nv(r[6]), uncx: nv(r[7]) }; }); por('Memória', 'mem', novo); res.push(Object.keys(novo).length + ' na memória'); }
+  const mb = aba('Médias de caixa'); if (mb) { const novo = {}; mb.slice(1).forEach(r => { const c = cod_(r[0]); if (!c || !(numV(r[2]) > 0)) return; novo[c] = { prod: s_(r[1]), cheia: nv(r[2]), final: nv(r[3]), cx: nv(r[4]), data: dt(r[5]) }; }); por('Médias de caixa', 'medias', novo); res.push(Object.keys(novo).length + ' médias de caixa'); }
+  const hm = aba('Histórico de médias'); if (hm) { const novo = hm.slice(1).filter(r => s_(r[1])).map(r => [dt(r[0]), cod_(r[1]), s_(r[2]), s_(r[3]), nv(r[4]), nv(r[5]), nv(r[6]), nv(r[7]), nv(r[8]), nv(r[9]), nv(r[10]), s_(r[11])]); trocas.push({ rot: 'Histórico de médias', campo: 'hm', novo, antes: (M.hm || []).length, depois: novo.length }); res.push(novo.length + ' linhas no histórico de médias'); }
+  const aplicar = () => { trocas.forEach(x => { M[x.campo] = x.novo; }); mudou(); desenhar();
+    aviso(res.length ? 'Importado: ' + res.join(' · ') + '.' : 'Não achei as abas de cadastro nessa planilha.', res.length ? '' : 'bad'); };
+  // F-235 (25/12): substituir um cadastro que já tem dados só depois de confirmar
+  const perde = trocas.filter(x => x.antes);
+  if (!perde.length) return aplicar();
+  janela('Substituir cadastros?', '<p>A planilha <b>troca</b> estes cadastros inteiros:</p><p>' + perde.map(x => esc(x.rot) + ': ' + x.antes + ' → <b>' + x.depois + '</b>' + (x.depois < x.antes ? ' (' + (x.antes - x.depois) + ' a menos)' : '')).join('<br>') + '</p>', [['Substituir', 'dng', aplicar], ['Cancelar', '', null]], 1);
 }
 
 /* ---------- Médias de caixa ---------- */
@@ -124,7 +157,7 @@ TELAS.medias = function () {
   if (!mediaSel || cods.indexOf(mediaSel) < 0) { const al = M.hm.slice().reverse().find(r => r[11]); mediaSel = al ? al[1] : (cods[0] || ''); }
   h += '<h2>Gráfico do produto</h2>' + (cods.length ? '<label class="f">Produto<select class="in" id="mSel" style="max-width:520px">' + cods.map(c => '<option value="' + esc(c) + '"' + (c === mediaSel ? ' selected' : '') + '>' + esc(c + ' — ' + nomes[c]) + '</option>').join('') + '</select></label><div class="card pad" style="margin-top:10px"><div class="chart" id="mChart"></div><p class="hint">Linha cheia: kg líquido por caixa · tracejada: kg da caixa cheia sem palete (valores do dia de cada pesagem).</p></div>' : '<p class="hint">O histórico começa na primeira vez que você atualizar a média de caixa.</p>');
   const L = Object.keys(M.medias);
-  h += '<h2>Médias guardadas</h2>' + (L.length ? '<div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th>Fornecedor</th><th class="n">Kg caixa cheia (sem palete)</th><th class="n">Kg líquido/cx</th><th class="n">Caixas na última pesagem</th><th>Atualizado</th></tr></thead><tbody>' + L.map(c => { const m = M.medias[c], F = Object.values(m.f || {}); return (F.length ? F.map(x => '<tr><td>' + esc(c) + '</td><td class="w">' + esc(m.prod) + '</td><td>' + esc(x.nome) + '</td><td class="n">' + f3(x.cheia) + '</td><td class="n">' + f3(x.final) + '</td><td class="n">' + esc(x.cx) + '</td><td>' + esc(x.data) + '</td></tr>').join('') : '') + (F.length ? '' : '<tr><td>' + esc(c) + '</td><td class="w">' + esc(m.prod) + '</td><td><span class="hint">geral</span></td><td class="n">' + f3(m.cheia) + '</td><td class="n">' + f3(m.final) + '</td><td class="n">' + esc(m.cx) + '</td><td>' + esc(m.data) + '</td></tr>'); }).join('') + '</tbody></table></div>' : '<p class="hint">Nenhuma média ainda.</p>');
+  h += '<h2>Médias guardadas</h2>' + (L.length ? '<div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th>Fornecedor</th><th class="n">Kg caixa cheia (sem palete)</th><th class="n">Kg líquido/cx</th><th class="n">Caixas na última pesagem</th><th>Atualizado</th><th></th></tr></thead><tbody>' + L.map(c => { const m = M.medias[c], K = Object.keys(m.f || {}), F = Object.values(m.f || {}), bt = fk => '<td><button class="ac" data-mcor="' + esc(c + '|' + fk) + '">Corrigir</button> <button class="ac" data-mapa="' + esc(c + '|' + fk) + '">Apagar</button></td>'; return (F.length ? F.map((x, n) => '<tr><td>' + esc(c) + '</td><td class="w">' + esc(m.prod) + '</td><td>' + esc(x.nome) + '</td><td class="n">' + f3(x.cheia) + '</td><td class="n">' + f3(x.final) + '</td><td class="n">' + esc(x.cx) + '</td><td>' + esc(x.data) + '</td>' + bt(K[n]) + '</tr>').join('') : '') + (F.length ? '' : '<tr><td>' + esc(c) + '</td><td class="w">' + esc(m.prod) + '</td><td><span class="hint">geral</span></td><td class="n">' + f3(m.cheia) + '</td><td class="n">' + f3(m.final) + '</td><td class="n">' + esc(m.cx) + '</td><td>' + esc(m.data) + '</td>' + bt('') + '</tr>'); }).join('') + '</tbody></table></div>' : '<p class="hint">Nenhuma média ainda.</p>');
   h += '<h2>Histórico de médias</h2>' + (M.hm.length ? '<div class="tw" style="max-height:420px"><table class="lt"><thead><tr><th>Data</th><th>Cód.</th><th>Produto</th><th>Fornecedor</th><th class="n">Caixas</th><th class="n">Líquido/cx do dia</th><th class="n">Antes</th><th class="n">Var.</th><th class="n">Cx cheia do dia</th><th class="n">Antes</th><th class="n">Var.</th><th>Alerta</th></tr></thead><tbody>' +
     M.hm.slice(-300).reverse().map(r => { const pc = v => v === '' || v == null ? '' : (v > 0 ? '+' : '') + nf(v * 100, 1) + '%'; return '<tr' + (r[11] ? ' class="neg"' : '') + '><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td class="w">' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td><td class="n">' + esc(r[4]) + '</td><td class="n">' + (r[5] === '' ? '' : f3(r[5])) + '</td><td class="n">' + (r[6] === '' ? '' : f3(r[6])) + '</td><td class="n">' + pc(r[7]) + '</td><td class="n">' + (r[8] === '' ? '' : f3(r[8])) + '</td><td class="n">' + (r[9] === '' ? '' : f3(r[9])) + '</td><td class="n">' + pc(r[10]) + '</td><td>' + esc(r[11]) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '');
   $('v-medias').innerHTML = h;
@@ -146,6 +179,28 @@ function graficoMedias() {
   if (window._roM) window._roM.disconnect(); window._roM = new ResizeObserver(draw); window._roM.observe(box);
 }
 $('v-medias').addEventListener('change', e => { if (e.target.id === 'mSel') { mediaSel = e.target.value; graficoMedias(); } });
+/* item 12 (dono, 25/12): corrigir ou apagar uma média errada */
+function mediaCorrigir(c, fk) {
+  const m = M.medias[c]; if (!m) return; const x = fk ? (m.f || {})[fk] : m; if (!x) return; const nome = m.prod + (fk ? ' · ' + x.nome : '');
+  const txt = v => vaz(v) ? '' : String(v).replace('.', ',');
+  janela('Corrigir a média', '<p><b>' + esc(nome) + '</b></p><label class="f">Kg da caixa cheia (sem palete)<input class="in" id="mcxCheia" inputmode="decimal" value="' + esc(txt(x.cheia)) + '"></label><label class="f">Kg líquido por caixa<input class="in" id="mcxFinal" inputmode="decimal" value="' + esc(txt(x.final)) + '"></label>', [['Guardar', 'pri', () => {
+    const ch = numV($('mcxCheia').value), fi = numV($('mcxFinal').value); if (!(ch > 0) || !(fi > 0)) { aviso('Os dois valores precisam ser maiores que zero.', 'bad'); return false; }
+    if (ch > 200) { aviso('Caixa de ' + nf(ch) + ' kg não existe: confira a vírgula.', 'bad'); return false; }
+    if (fi > ch) { aviso('O líquido não pode ser maior que o peso da caixa cheia.', 'bad'); return false; }
+    const antes = x.final, gCh = m.cheia, gFi = m.final, aCh = x.cheia; x.cheia = ch; x.final = fi; if (!fk) Object.values(m.f || {}).forEach(y => { y.cheia = ch; y.final = fi; });
+    else if (Object.keys(m.f).length === 1 || (gCh === aCh && gFi === antes)) { m.cheia = ch; m.final = fi; }
+    (M.banco[c] || []).forEach(b => { if (!fk || normForn(b.forn) === fk) b.kgcx = fi; }); if (M.mem[c] && (!fk || Object.keys(m.f).length === 1)) M.mem[c].kgcx = fi;
+    mudou(); desenhar(); aviso('Média corrigida: ' + nome + '.'); }], ['Cancelar', '', null]]);
+  const campos = ['mcxCheia', 'mcxFinal'].map($); campos.forEach(c => c.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('mbox').querySelector('[data-mb="0"]').click(); } })); campos[0].focus(); campos[0].select();
+}
+function mediaApagar(c, fk) {
+  const m = M.medias[c]; if (!m) return; const nome = m.prod + (fk ? ' · ' + ((m.f || {})[fk] || {}).nome : '');
+  janela('Apagar esta média?', '<p><b>' + esc(nome) + '</b></p><p>Ela deixa de valer no alerta da Pesagem. O histórico continua guardado.</p>', [['Apagar a média', 'dng', () => {
+    if (fk) { delete m.f[fk]; const r = Object.values(m.f)[0]; if (!r) delete M.medias[c]; else { m.cheia = r.cheia; m.final = r.final; } } else delete M.medias[c];
+    const k = [...document.querySelectorAll('#v-medias [data-mapa]')].findIndex(b => b.dataset.mapa.split('|')[0] === String(c) && (!fk || b.dataset.mapa.split('|')[1] === fk));
+    mudou(); desenhar(); aviso('Média apagada: ' + nome + '.'); setTimeout(() => { const L = document.querySelectorAll('#v-medias [data-mapa]'), p = L[Math.min(Math.max(k, 0), L.length - 1)] || $('mAtual'); if (p) p.focus(); }, 0); }], ['Cancelar', '', null]], 1);
+}
+$('v-medias').addEventListener('click', e => { const b = e.target.closest('[data-mcor],[data-mapa]'); if (!b) return; const [c, fk] = (b.dataset.mcor || b.dataset.mapa).split('|'); if (b.dataset.mcor !== undefined) mediaCorrigir(c, fk); else mediaApagar(c, fk); });
 $('v-medias').addEventListener('click', e => {
   if (e.target.id !== 'mAtual') return; const L = propostaMedias();
   if (!L.length) { aviso('Nenhum item com peso bruto e quantidade de caixas na pesagem.', 'bad'); return; }
@@ -157,14 +212,14 @@ $('v-medias').addEventListener('click', e => {
   const bts = [['Atualizar (média normal)', 'pri', () => { aplicarMedias(L, false); desenhar(); aviso('Média de caixa atualizada para ' + L.length + ' produto(s).'); }]];
   if (al.length) bts.push(['Atualizar e trocar pelos valores de hoje nos ' + al.length + ' que mudaram', '', () => { aplicarMedias(L, true); desenhar(); aviso('Médias atualizadas; ' + al.length + ' trocadas pelo valor do dia.'); }]);
   bts.push(['Cancelar', '', null]);
-  janela('Atualizar a média de caixa?', html, bts);
+  janela('Atualizar a média de caixa?', html, bts, S.mediasEm ? bts.length - 1 : undefined);   // F-240 (25/12): já contado hoje, abre no Cancelar
 });
 
 /* ---------- Histórico de dias ---------- */
 TELAS.historico = function () {
   let h = topo('Histórico de dias', 'Os turnos guardados por inteiro e um resumo de cada dia, guardados ao clicar em Novo dia.') + '<div id="hsTurnos"></div>';
   h += M.hist.length ? '<div class="tw"><table class="lt"><thead><tr><th>Turno</th><th>Guardado em</th><th class="n">Linhas de pedido</th><th class="n">Produtos</th><th class="n">Lojas</th><th class="n">Unitário</th><th class="n">Peso</th><th class="n">Não separar</th><th class="n">Sem classificar</th><th>Pesadas</th><th>Memória</th><th></th></tr></thead><tbody>' +
-    M.hist.map((d, k) => ({ d, k })).reverse().map(x => { const d = x.d; return '<tr><td>' + esc(d.turno) + '</td><td>' + esc(d.data) + '</td><td class="n">' + d.linhas + '</td><td class="n">' + d.produtos + '</td><td class="n">' + d.lojas + '</td><td class="n">' + d.uni + '</td><td class="n">' + d.peso + '</td><td class="n">' + d.nao + '</td><td class="n">' + d.sem + '</td><td>' + esc(d.pesadas) + '</td><td>' + esc(d.mc || '—') + '</td><td><button class="ac" data-hv="' + x.k + '">Ver produtos</button></td></tr>'; }).join('') + '</tbody></table></div>' : semDados('Nenhum dia guardado ainda. O resumo entra aqui quando você clica em Novo dia.');
+    M.hist.map((d, k) => ({ d, k })).reverse().map(x => { const d = x.d; return '<tr><td>' + esc(d.turno) + '</td><td>' + esc(d.data) + '</td><td class="n">' + nf(d.linhas) + '</td><td class="n">' + nf(d.produtos) + '</td><td class="n">' + esc(d.lojas) + '</td><td class="n">' + esc(d.uni) + '</td><td class="n">' + esc(d.peso) + '</td><td class="n">' + esc(d.nao) + '</td><td class="n">' + esc(d.sem) + '</td><td>' + esc(d.pesadas) + '</td><td>' + esc(d.mc || '—') + '</td><td><button class="ac" data-hv="' + x.k + '">Ver produtos</button></td></tr>'; }).join('') + '</tbody></table></div>' : semDados('Nenhum dia guardado ainda. O resumo entra aqui quando você clica em Novo dia.');
   $('v-historico').innerHTML = h;
   if (typeof desenharTurnosGuardados === 'function') desenharTurnosGuardados();
 };

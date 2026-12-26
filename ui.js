@@ -8,7 +8,7 @@ function rota() {
   if (typeof segPode === 'function' && !segPode(v)) { const p = typeof acPrimeira === 'function' ? acPrimeira() : 'painel'; if (v !== 'painel' || p !== 'painel') aviso('Você não tem permissão para esta tela.', 'bad'); v = p; if (location.hash !== '#' + v) { history.replaceState(null, '', '#' + v); } }
   telaAtual = v;
   const na = document.querySelector('#nav a[data-v="' + v + '"]'), gp = na ? (function (a) { let p = a.previousElementSibling; while (p && p.tagName !== 'H4') p = p.previousElementSibling; return p ? p.textContent : ''; })(na) : '';
-  $('crumb').innerHTML = esc(gp) + ' / <b>' + esc(na ? na.textContent.replace(/\s*\d+\s*$/, '').trim() : '') + '</b>';
+  $('crumb').innerHTML = esc(gp) + ' / <b>' + esc(na ? na.textContent.replace(/\s*\d+(\s*\/\s*\d+)?\s*$/, '').trim() : '') + '</b>';
   VIEWS.forEach(k => { $('v-' + k).hidden = k !== v; });
   document.querySelectorAll('#nav a[data-v]').forEach(a => a.classList.toggle('on', a.dataset.v === v));
   desenhar();
@@ -16,23 +16,129 @@ function rota() {
 }
 function desenhar() {
   if (!S || !M) return;   // ainda carregando os dados
-  const foco = chaveFoco(document.activeElement), sel = foco && document.activeElement.selectionStart != null ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
+  const ativo = document.activeElement, foco = chaveFoco(ativo), sel = foco && ativo.selectionStart != null ? [ativo.selectionStart, ativo.selectionEnd] : null, viaAntes = naTela(ativo);
+  // botão, link ou título de bloco que pode sumir ao redesenhar: guarda também os próximos (o cursor não se perde, 18/12)
+  let reserva = null;
+  if (!foco && ativo && ativo !== document.body && ativo.closest && ativo.closest('main')) { const L = focaveis(); reserva = [chavesAdiante(ativo, false, true, 150, L), chavesAdiante(ativo, true, false, 12, L)]; }
   try { if (TELAS[telaAtual]) TELAS[telaAtual](); } catch (e) { console.error(e); aviso('Erro ao desenhar a tela: ' + e.message, 'bad'); }
   if (typeof acTravarTela === 'function') acTravarTela(telaAtual);   // "só vê": trava o que muda dados
-  contadores();
+  contadores(); rotulosTeclado();
   // o cursor continua no mesmo campo depois de redesenhar (para andar com as setas e o Enter sem se perder)
-  if (foco && (!document.activeElement || document.activeElement === document.body || !document.activeElement.isConnected)) { const n = document.querySelector(foco); if (n) { n.focus({ preventScroll: true }); try { if (sel && n.setSelectionRange) n.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
+  const agora = document.activeElement; if (agora && agora !== document.body && agora.isConnected) { aVista(agora, viaAntes); return; }
+  const n = foco && document.querySelector(foco);
+  if (n) { n.focus({ preventScroll: true }); try { if (sel && n.setSelectionRange) n.setSelectionRange(sel[0], sel[1]); } catch (e) {} aVista(n, viaAntes); return; }
+  // o mesmo botão; se ele sumiu, o próximo que ainda existe; se nada depois existe, o anterior; por último, a própria tela
+  if (reserva && !focarPrimeiro(reserva[0], false) && !focarPrimeiro(reserva[1], false)) focarTela();
+  aVista(document.activeElement, viaAntes);
+}
+/* O cursor que estava à vista continua à vista depois de redesenhar: se o elemento mudou de lugar na tela nova (o item foi
+   para 'Não separados', no fim da tabela; a lista cresceu com 'Mostrar todas'), a tela rola só o necessário para mostrá-lo,
+   sem ficar embaixo da barra de cima. Se a pessoa tinha rolado a tela para longe do cursor (com o mouse), nada muda
+   (F-073 e F-081, Tribunal 19/12). */
+function naTela(el) {
+  if (!el || el === document.body || !el.isConnected || !el.getBoundingClientRect) return false;
+  const r = el.getBoundingClientRect(), b = document.querySelector('.topbar'), topo = b ? b.getBoundingClientRect().bottom : 0;
+  return !!(r.width || r.height) && r.bottom > topo && r.top < innerHeight;
+}
+function aVista(el, antes) {
+  if (!antes || !el || el === document.body || !el.isConnected || naTela(el) || !el.scrollIntoView || el.closest('#modal')) return;
+  el.scrollIntoView({ block: 'nearest' });
+  const b = document.querySelector('.topbar'), topo = b ? b.getBoundingClientRect().bottom : 0, r = el.getBoundingClientRect();
+  if (r.top < topo) window.scrollBy(0, r.top - topo - 8);
 }
 /* ---------- teclado: setas e Enter andam entre os campos de preenchimento (pedido do Thiago, 06/12) ---------- */
-/** Seletor único de um campo pelos atributos data-* e id (para achar o mesmo campo depois de redesenhar). */
-function chaveFoco(el) {
-  if (!el || el === document.body || !el.closest || !el.closest('main') || !/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return null;
-  const at = [...el.attributes].filter(a => a.name.indexOf('data-') === 0 || a.name === 'id'); if (!at.length) return null;
+/** Seletor de um elemento pelos atributos data-* e id (para achar o mesmo elemento depois de redesenhar). */
+function chaveDe(el) {
+  if (!el || !el.tagName || !/^(INPUT|SELECT|TEXTAREA|BUTTON|A|SUMMARY|LABEL|TR)$/.test(el.tagName)) return null;
+  // o rótulo que abre a escolha de arquivo (Importar PDF…) vale pelo "for": depois de importar, o cursor volta a ele (F-067, 19/12)
+  const at = [...el.attributes].filter(a => a.name.indexOf('data-') === 0 || a.name === 'id' || (el.tagName === 'LABEL' && a.name === 'for')); if (!at.length) return null;
   return el.tagName.toLowerCase() + at.map(a => '[' + a.name + '="' + CSS.escape(a.value) + '"]').join('');
 }
+/** O mesmo, só para campo de preencher dentro da tela. */
+function chaveFoco(el) { return el && el !== document.body && el.closest && el.closest('main') && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) ? chaveDe(el) : null; }
 const campoNav = el => !!el && el.matches && el.matches('input:not([type=hidden]):not([type=date]):not([type=file]):not([type=radio]):not([type=range]), select') && !el.disabled && !el.readOnly && el.offsetParent !== null;
 function colunaDe(td) { let c = 0, x = td; while ((x = x.previousElementSibling)) c += x.colSpan || 1; return c; }
+/* ↓ e Enter na última linha de uma tabela seguem para o mesmo campo na tabela seguinte da tela (Empilhador: do Unitário
+   para o Peso); ↑ na primeira linha volta para a anterior (F-060, Tribunal 19/12). Só vai para campo do mesmo tipo (os
+   mesmos atributos data-*), para não cair num campo de outro assunto que estiver na mesma coluna. Só nas telas da lista:
+   na Pesagem (uma tabela por loja) passar de uma loja para a outra com ↓ fica para o Thiago decidir. */
+const SEGUE_TABELA = ['empilhador', 'peso'];   // peso: D-002 (20/12), do último lote da loja para o 1º da próxima
+/** Traz o título da loja para o alto da tela (abaixo da barra) sem tirar o campo da vista. */
+function mostrarTitulo(h2) {
+  if (!h2) return; const bar = document.querySelector('.topbar'), topo = bar ? bar.getBoundingClientRect().bottom : 0; window.scrollBy(0, h2.getBoundingClientRect().top - topo - 8);
+}
+function campoOutraTabela(de, tab, col, pos, passo) {
+  const v = tab.closest('section'); if (!v || SEGUE_TABELA.indexOf(v.id.replace(/^v-/, '')) < 0) return null;
+  const tipo = el => [...el.attributes].map(a => a.name).filter(n => n.indexOf('data-') === 0).sort().join(' '), tp = tipo(de);
+  const T = [...v.querySelectorAll('table')].filter(x => x.getClientRects().length), i = T.indexOf(tab);
+  for (let j = i + passo; i >= 0 && j >= 0 && j < T.length; j += passo) {
+    const linhas = [...T[j].querySelectorAll('tr')]; if (passo < 0) linhas.reverse();
+    for (const tr of linhas) {   // a primeira linha (ou a última, subindo) que tem campo nessa coluna; se não for do mesmo tipo, para
+      const c = campoNaCelula(tr, col); if (!c) continue;
+      const lista = [...c.closest('td').querySelectorAll('input,select')].filter(campoNav), a = lista[Math.min(pos, lista.length - 1)] || c;
+      return tipo(a) === tp ? a : (lista.find(x => tipo(x) === tp) || null);
+    }
+  }
+  return null;
+}
 function campoNaCelula(tr, col) { let c = 0; for (const td of tr.children) { const w = td.colSpan || 1; if (col >= c && col < c + w) { return [...td.querySelectorAll('input,select')].find(campoNav) || null; } c += w; } return null; }
+/* Sair de um campo grava o que foi digitado e pode redesenhar a tela antes de o cursor chegar aonde a pessoa mandou
+   (Tab, Shift+Tab, clique, setas): o destino some da tela e o cursor ficava perdido — ou outro código o levava para
+   outro campo, e o que se digitava a seguir ia parar no lugar errado (era o "20012 caixas" da Pesagem, 18/12).
+   Por isso o destino é anotado antes da troca e, se o cursor se perdeu, ele vai para o mesmo campo na tela nova
+   (ou, se esse campo sumiu, para o próximo que ainda existe, na mesma direção). */
+let saiuComTab = false;   // true só no instante em que o Tab (para a frente) tira o cursor de um campo: a Pesagem pula de coluna só aí
+const FOCAVEIS = 'a[href], button, input, select, textarea, summary, [tabindex]';
+function focaveis(dentro) { return [...(dentro || document).querySelectorAll(FOCAVEIS)].filter(el => el.tabIndex >= 0 && !el.disabled && el.type !== 'hidden' && el.getClientRects().length && !el.closest('[inert]')); }
+const ITEM = 'article, tr, li';   // cartão ou linha de lista/tabela
+/** Chaves do elemento e dos seguintes na ordem do Tab (ou dos anteriores, se voltar), para achar um deles depois de redesenhar.
+    fora: o elemento é de outro cartão ou linha (se o cursor tiver de ir para lá, vai para o começo dele). */
+function chavesAdiante(el, voltar, junto, quantos, lista) {
+  const L = lista || focaveis(), q = quantos || 12, i = L.indexOf(el), seq = i < 0 ? [el] : (voltar ? L.slice(Math.max(0, i - q), i + 1).reverse() : L.slice(i, i + q + 1));
+  const item = el && el.closest ? el.closest(ITEM) : null;
+  return (junto === false ? seq.slice(1) : seq).map(x => { const c = chaveDe(x); if (!c) return null; const o = x.closest(ITEM); return { c, fora: !!o && o !== item }; }).filter(Boolean);
+}
+/** Põe o cursor no primeiro elemento da lista que existe na tela (marcado, se é campo de texto). Pula a chave que sumiu,
+    a que serve para mais de um elemento (ex.: o mesmo botão em outro cartão) e o elemento que não aceita o cursor.
+    Se o elemento é de outro cartão ou linha (fora), o cursor vai para o começo dele: o botão que vem logo antes ou
+    depois pode ser de outro produto (ex.: "Nunca separar"), e um Enter repetido ali mexeria nele sem querer. */
+function focarPrimeiro(chaves, marcar, onde) {
+  const pre = onde === undefined ? 'main ' : onde;
+  for (const k of chaves) { const L = document.querySelectorAll(pre + (typeof k === 'string' ? k : k.c)); if (L.length !== 1) continue;
+    let n = L[0]; if (n.disabled || !n.getClientRects().length) continue;
+    // F-228 (25/12): a regra do começo da linha vale para botão; campo de preencher recebe o cursor nele mesmo (o Shift+Tab caía no 1º campo da linha de cima)
+    if (k.fora && !/^(INPUT|SELECT|TEXTAREA)$/.test(n.tagName)) { const it = n.closest(ITEM); if (it) n = focaveis(it)[0] || n; }
+    n.focus({ preventScroll: !marcar }); if (document.activeElement !== n) continue;
+    try { if (marcar && n.select && n.type !== 'checkbox' && n.type !== 'radio') n.select(); } catch (er) {} return true; }
+  return false;
+}
+/** Devolve o cursor para onde estava antes da janela ou da busca. Campo de texto volta marcado, como no Tab: o que se
+    digitar troca o valor em vez de grudar nele (sem isso, 298 digitado por cima de 312,5 virava 298312,5). */
+function devolverCursor(v) {
+  if (!v) return;
+  const a = document.activeElement; if (a && a !== document.body && a.isConnected && a.getClientRects().length && !a.closest('#qk, #modal')) return;   // já está num lugar
+  if (v.el.isConnected && v.el.getClientRects().length) { v.el.focus(); try { if (v.el.select && v.el.type !== 'checkbox' && v.el.type !== 'radio') v.el.select(); } catch (e) {} }
+  else if (!focarPrimeiro(v.chaves, true, '')) focarTela();   // o botão e o que vinha depois sumiram (ex.: 'Tirar' o pedido): a própria tela, e o Tab segue dela (F-066, 19/12)
+}
+function levarSePerder(chaves, volta, ultimo) {
+  if (!chaves.length && !(volta && volta.length)) return;
+  setTimeout(() => {   // depois que o navegador terminou a troca de campo
+    const ativo = document.activeElement; if (ativo && ativo !== document.body && ativo.isConnected) return;   // o cursor chegou em algum lugar: nada a fazer
+    if (ultimo) return;   // F-186/F-197 (24/12): Tab no último campo da página — voltar ao anterior trocaria o valor de outra linha
+    // se tudo o que vinha depois sumiu (ex.: o cartão saiu da aba), o anterior que ainda existe; por último, a própria tela
+    if (!focarPrimeiro(chaves, true) && volta && !focarPrimeiro(volta, true)) focarTela();
+  });
+}
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Tab' || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (!e.shiftKey) { saiuComTab = true; setTimeout(() => { saiuComTab = false; }); }
+  const de = e.target; if (!de || !/^(INPUT|SELECT|TEXTAREA)$/.test(de.tagName) || !de.closest('main')) return;   // só campo de preencher grava ao sair
+  const L = focaveis(), adiante = chavesAdiante(de, e.shiftKey, false, 150, L); levarSePerder(adiante, chavesAdiante(de, !e.shiftKey, false, 12, L), adiante.length ? null : de);
+}, true);
+document.addEventListener('mousedown', e => {
+  const para = e.target.closest && e.target.closest(FOCAVEIS), de = document.activeElement, c = para && chaveDe(para);
+  if (c && para !== de && para.closest('main') && de && /^(INPUT|SELECT|TEXTAREA)$/.test(de.tagName)) levarSePerder([c]);
+}, true);
 document.addEventListener('keydown', e => {
   if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   const t = e.target, k = e.key; if (!campoNav(t) || (t.dataset && t.dataset.g)) return;   // a Contagem de paletes tem o próprio teclado
@@ -51,16 +157,27 @@ document.addEventListener('keydown', e => {
       const col = colunaDe(td), linhas = [...tab.querySelectorAll('tr')], i = linhas.indexOf(tr), passo = k === 'ArrowUp' ? -1 : 1;
       const naCel = [...td.querySelectorAll('input,select')].filter(campoNav), pos = naCel.indexOf(t);
       for (let j = i + passo; j >= 0 && j < linhas.length && !alvo; j += passo) { const c = campoNaCelula(linhas[j], col); if (c) { const lista = [...c.closest('td').querySelectorAll('input,select')].filter(campoNav); alvo = lista[Math.min(pos, lista.length - 1)] || c; } }
+      if (!alvo) alvo = campoOutraTabela(t, tab, col, pos, passo);
     }
   } else {
     const box = t.closest('.flds, .card, section, .mbox') || document.body, L = [...box.querySelectorAll('input,select')].filter(campoNav), i = L.indexOf(t);
     alvo = L[i + (k === 'ArrowUp' || k === 'ArrowLeft' ? -1 : 1)] || null;
   }
-  if (!alvo) return;
-  e.preventDefault(); alvo.focus(); try { if (alvo.select && alvo.type !== 'checkbox') alvo.select(); } catch (er) {}
+  if (!alvo) {   // F-083: fim da tabela — o número fica marcado; o que se digitar troca, não gruda
+    if (td && temTexto && (k === 'Enter' || k === 'ArrowDown')) { const ch = chaveFoco(t); setTimeout(() => { const a = t.isConnected ? t : ch && document.querySelector(ch); if (a && (document.activeElement === a || document.activeElement === document.body)) { a.focus(); try { a.select(); } catch (er) {} } }, 0); }
+    return;
+  }
+  e.preventDefault();
+  const outraLoja = !!(tab && t.closest('#v-peso') && alvo.closest('table') !== tab);
+  // se a tela foi redesenhada ao sair do campo, o destino virou outro campo, igual: o cursor vai para ele já
+  const chave = chaveFoco(alvo);
+  alvo.focus();
+  if (!alvo.isConnected) { const novo = chave && document.querySelector(chave), ativo = document.activeElement; if (!novo || (ativo && ativo !== document.body && ativo.isConnected)) return; alvo = novo; alvo.focus(); }
+  try { if (document.activeElement === alvo && alvo.select && alvo.type !== 'checkbox') alvo.select(); } catch (er) {}
+  if (outraLoja && document.activeElement === alvo) { const tw = alvo.closest('.tw'), h2 = tw && tw.previousElementSibling; if (h2) { mostrarTitulo(h2); aviso(h2.firstChild.textContent.trim()); } }
 });
 function contadores() {
-  const T = itens(), cl = T.filter(i => !i.tipo).length, emp = T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), ok = emp.filter(i => S.emp[i.cod]).length;
+  const T = itens(), cl = T.filter(i => !i.tipo).length, emp = T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), ok = emp.filter(empOk).length;
   $('nTri').textContent = cl ? cl : ''; $('nEmp').textContent = emp.length ? ok + '/' + emp.length : '';
   const LP = linhasPeso(), pt = LP.reduce((t, g) => t + g.linhas.length, 0), po = LP.reduce((t, g) => t + g.linhas.filter(x => !vaz(x.H)).length, 0);
   $('nPeso').textContent = pt ? po + '/' + pt : '';
@@ -69,15 +186,62 @@ function contadores() {
 let _tToast = null;
 function aviso(t, cls) { const el = $('toast'); el.className = 'toast ' + (cls || ''); el.textContent = t; el.hidden = false; clearTimeout(_tToast); _tToast = setTimeout(() => { el.hidden = true; }, cls === 'bad' ? 9000 : 5000); }
 /** Janela dentro da página (o navegador do artefato não deixa usar confirm/alert). botoes: [[rótulo, classe, função]] */
-function janela(titulo, html, botoes) {
+/* Janela: o cursor volta para onde estava quando ela fecha (Esc, Fechar, Cancelar) e o Tab não sai dela para a tela
+   de trás (18/12, achados do Tribunal). focoEm: qual botão já vem com o cursor (padrão: o primeiro). */
+let janelaVolta = null;
+function janela(titulo, html, botoes, focoEm) {
+  if ($('modal').hidden) { const a = document.activeElement; janelaVolta = a && a !== document.body ? { el: a, chaves: chavesAdiante(a, false) } : null; }
   $('mbox').innerHTML = '<h3>' + esc(titulo) + '</h3><div id="mcorpo">' + html + '</div><div class="mbtn">' + (botoes || [['Fechar', '', null]]).map((b, k) => '<button class="bt ' + (b[1] || '') + '" data-mb="' + k + '">' + esc(b[0]) + '</button>').join('') + '</div>';
-  $('modal').hidden = false;
+  $('modal').hidden = false; delete $('modal').dataset.preso; delete $('modal').dataset.avisado; rotulosTeclado($('mbox'));
   $('mbox').onclick = e => { const b = e.target.closest('[data-mb]'); if (!b) return; const f = (botoes || [])[Number(b.dataset.mb)]; const r = f && f[2] ? f[2]() : undefined; if (r !== false) fecharJanela(); };
-  const p = $('mbox').querySelector('[data-mb]'); if (p) p.focus();
+  if (focoEm === undefined) focoEm = focoSeguro(botoes);
+  const bs = $('mbox').querySelectorAll('[data-mb]'), p = bs[focoEm || 0] || bs[0]; if (p) p.focus();
 }
-function fecharJanela() { $('modal').hidden = true; $('mbox').innerHTML = ''; }
-$('modal').addEventListener('click', e => { if (e.target.id === 'modal') fecharJanela(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').hidden) fecharJanela(); });
+/* Janela que apaga ou troca dados (1º botão vermelho, classe dng: Tirar, Nunca separar, Zerar, Excluir, Apagar…) abre
+   com o cursor no botão que não faz nada (Cancelar/Fechar): dois Enter seguidos — o do botão que abriu a janela e o da
+   janela — não apagam mais nada sem a pessoa ler (F-055, Tribunal 19/12; o Novo dia já era assim desde a v0.29.8). */
+function focoSeguro(botoes) {
+  const L = botoes || []; if (!L[0] || L[0][1] !== 'dng') return 0;
+  const k = L.findIndex(b => !b[2]); return k >= 0 ? k : L.length - 1;
+}
+function fecharJanela() {
+  $('modal').hidden = true; delete $('modal').dataset.preso; $('mbox').innerHTML = '';
+  const v = janelaVolta; janelaVolta = null; if (!v || !$('modal').hidden) return;
+  devolverCursor(v);   // se quem fechou já pôs o cursor em outro lugar, ele fica lá
+}
+/** preso: '1' só fecha pelo botão; '2' tem coisa digitada — o segundo Esc (ou clique fora) descarta. */
+function podeFechar() {
+  const m = $('modal'); if (!m.dataset.preso) return true; if (m.dataset.preso !== '2') return false;
+  if (Date.now() - Number(m.dataset.avisado || 0) < 5000) return true;
+  m.dataset.avisado = Date.now(); aviso('O que você digitou será perdido. Aperte Esc de novo para descartar.', 'bad'); return false;
+}
+$('modal').addEventListener('click', e => { if (e.target.id === 'modal' && podeFechar()) fecharJanela(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').hidden && podeFechar()) fecharJanela(); });
+document.addEventListener('keydown', e => {   // Tab e Shift+Tab giram dentro da janela aberta
+  if (e.key !== 'Tab' || $('modal').hidden || e.ctrlKey || e.altKey || e.metaKey) return;
+  if ($('qk') && !$('qk').hidden) return;   // a busca rápida por cima cuida do próprio Tab
+  const L = focaveis($('mbox')); if (!L.length) return; const i = L.indexOf(document.activeElement);
+  if (e.shiftKey ? i <= 0 : (i < 0 || i === L.length - 1)) { e.preventDefault(); (e.shiftKey ? L[L.length - 1] : L[0]).focus(); }
+});
+/* "Pular para a tela" (1ª parada do Tab) e a busca rápida levam o cursor para a tela aberta (18/12). O cursor fica na
+   própria tela (ou no cartão do produto procurado), não num campo: o Tab seguinte entra no primeiro item, e nada é
+   digitado sem querer num campo (ex.: a data do Turno, que é o primeiro campo da Triagem). */
+function focarTela(pref) {
+  if (document.body.classList.contains('segon') || (typeof TR !== 'undefined' && TR.on)) return false;   // tela travada ou treino aberto: não leva o cursor para trás
+  const v = $('v-' + telaAtual); if (!v || v.hidden) return false;
+  const alvo = (pref && v.querySelector(pref)) || v;
+  if (!alvo.hasAttribute('tabindex')) alvo.setAttribute('tabindex', '-1');   // recebe o cursor sem virar parada do Tab
+  alvo.focus({ preventScroll: true }); if (alvo !== v && alvo.scrollIntoView) alvo.scrollIntoView({ block: 'nearest' });
+  return document.activeElement === alvo;
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#pular')) { e.preventDefault(); focarTela(); } });
+/* Botões de escolher arquivo (Importar PDFs, Importar memória, Trazer planilha…) são rótulos: entram no Tab e abrem com Enter ou Espaço (18/12) */
+function rotulosTeclado(raiz) { (raiz || document).querySelectorAll('label.bt[for]:not([tabindex])').forEach(l => { l.tabIndex = 0; l.setAttribute('role', 'button'); }); }
+document.addEventListener('keydown', e => {
+  if ((e.key !== 'Enter' && e.key !== ' ') || e.ctrlKey || e.altKey || e.metaKey) return;
+  const l = e.target.closest && e.target.closest('label.bt[for]'); if (!l || e.target !== l) return;
+  const inp = $(l.htmlFor); if (!inp || inp.disabled) return; e.preventDefault(); inp.click();
+});
 /* download: o artefato só baixa arquivo pela permissão "downloads" do Claude */
 let DL = null;
 async function baixarArquivo(nome, dados) {
@@ -110,11 +274,21 @@ function semLib(nome) { return window.NOX_LIBS && !window._libsOk ? 'O ' + nome.
 function topo(t, p, dir) { return '<div class="top"><div><h1>' + esc(t) + '</h1>' + (p ? '<p>' + p + '</p>' : '') + '</div>' + (dir || '') + '</div>'; }
 function semDados(t) { return '<div class="empty">' + (t || 'Nenhum pedido importado ainda. Vá em <a href="#triagem">Triagem</a> e importe os PDFs do Bluesoft.') + '</div>'; }
 window.addEventListener('hashchange', rota);
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (a && a.closest('[id^="v-"]')) setTimeout(() => focarTela(), 60); });
 function aplicarTema(n) { n = n === 'dark' ? 'dark' : 'light'; const r = document.documentElement; r.dataset.theme = n; try { localStorage.setItem('noxp2-tema', n); } catch (e) {} temaBotao(n); if (window.cena3d) cena3d.cores(); if (telaAtual === 'exppainel') desenhar(); }
 /** Um botão só: mostra para qual tema vai trocar (no claro: lua + “Escuro”; no escuro: sol + “Claro”). */
 function temaBotao(n) { const b = $('temaSeg'); if (!b) return; const t = n === 'dark' ? 'Claro' : 'Escuro', d = 'Trocar para o tema ' + t.toLowerCase(); $('temaTx').textContent = t; b.title = d; b.setAttribute('aria-label', d); }
 $('temaSeg').addEventListener('click', e => { const b = e.target.closest('[data-t]'); aplicarTema(b ? b.dataset.t : document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); });
 temaBotao(document.documentElement.dataset.theme);
+/* F-005 (25/12): Esc num campo devolve o valor que tinha quando o cursor chegou (como no Excel). */
+const escAntes = new WeakMap();
+const escCampo = t => t && t.matches && t.matches('input') && !['checkbox', 'radio', 'file', 'password', 'search', 'button'].includes(t.type);
+document.addEventListener('focusin', e => { if (escCampo(e.target)) escAntes.set(e.target, e.target.value); });
+window.addEventListener('keydown', e => {
+  const t = e.target; if (e.key !== 'Escape' || e.defaultPrevented || !escCampo(t) || !$('modal').hidden || !escAntes.has(t) || t.value === escAntes.get(t)) return;
+  e.preventDefault(); t.value = escAntes.get(t); t.dispatchEvent(new Event('input', { bubbles: true })); if (t.isConnected) t.dispatchEvent(new Event('change', { bubbles: true }));
+});
+
 /* ---------- Copiar códigos (pedido 14/12) ----------
    Clicar num código (coluna Cód./GTIN de qualquer tabela, ou no "Cód." da Triagem) copia na hora.
    O botão "Copiar cód." no alto liga/desliga (fica guardado neste PC). Triagem e Empilhador têm "Copiar códigos" (a lista toda). */
@@ -139,7 +313,15 @@ document.addEventListener('click', e => {
   const td = e.target.closest && e.target.closest('td'); if (!td || e.target.closest('input,select,button,a,textarea,label') || !cpCelula(td)) return;
   const t = td.textContent.trim(); if (t && t.length <= 20) copiarTexto(t);
 }, true);
+/* F-024 (25/12): Alt+C copia o código da linha (ou do cartão) onde o cursor está — sem mouse. */
+document.addEventListener('keydown', e => {
+  if (!e.altKey || e.ctrlKey || e.metaKey || e.code !== 'KeyC' || !cpLigado()) return;
+  const t = e.target, tr = t.closest && t.closest('tr'), cx = tr || (t.closest && t.closest('[data-it]')); if (!cx) return;
+  let cod = ''; const s = cx.querySelector('.cpc'); if (s) cod = s.dataset.cp || s.textContent.trim();
+  else if (tr) { const td = [...tr.children].find(cpCelula); if (td) cod = td.textContent.trim(); }
+  if (!cod) return; e.preventDefault(); copiarTexto(cod);
+});
 document.addEventListener('mouseover', e => { const td = e.target.closest && e.target.closest('td'); if (!td || td.dataset.cpv) return; td.dataset.cpv = cpCelula(td) ? '1' : '0'; if (td.dataset.cpv === '1') td.classList.add('cpTd'); });
-function cpDesenhar() { const b = $('cpTog'); if (!b) return; const on = cpLigado(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.title = on ? 'Copiar código: LIGADO. Clique num código (Cód./GTIN) para copiar. Clique aqui para desligar.' : 'Copiar código: desligado. Clique para ligar.'; document.documentElement.classList.toggle('cpOn', on); }
+function cpDesenhar() { const b = $('cpTog'); if (!b) return; const on = cpLigado(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.title = on ? 'Copiar código: LIGADO. Clique num código (Cód./GTIN) ou aperte Alt+C na linha para copiar. Clique aqui para desligar.' : 'Copiar código: desligado. Clique para ligar.'; document.documentElement.classList.toggle('cpOn', on); }
 if ($('cpTog')) $('cpTog').addEventListener('click', () => { try { localStorage.setItem(CP_KEY, cpLigado() ? '0' : '1'); } catch (e) {} cpDesenhar(); aviso(cpLigado() ? 'Copiar código ligado: clique num código para copiar.' : 'Copiar código desligado.'); });
 cpDesenhar();

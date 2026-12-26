@@ -9,6 +9,8 @@ const PTS_REGRAS = [
   ['palSep', 'Pallet separado', 'ponto(s) por pallet', 'Os pallets da loja divididos pelos itens que cada um lançou (separador, atacado, FIFO e pesos).'],
   ['sep', 'Separou o item da divergência aceita', 'pontos a menos', 'Quem separou o item.'],
   ['palPux', 'Pallet descido', 'ponto(s) por pallet', 'Quem desceu no Empilhador (caixas ÷ caixas por pallet, com ressuprimento).'],
+  ['ajPal', 'Ajudou: pallet puxado', 'ponto(s) por pallet', 'Quem ajudou o empilhador (quadro no fim da tela Empilhador).'],
+  ['ajOrg', 'Ajudou: organizou o setor', 'ponto(s) por turno', 'Uma vez por turno para cada pessoa.'],
   ['palCUni', 'Pallet conferido (unidades)', 'ponto(s) por pallet', 'Os pallets da loja divididos entre os conferentes de unidades.'],
   ['aceitaUni', 'Divergência aceita (erro do CD)', 'pontos a menos', 'Divergência que não é de peso, quando há conferente de unidades na loja.'],
   ['lote', 'Lote de peso conferido', 'ponto(s) por lote', 'Conferente do peso, por lote pesado.'],
@@ -31,6 +33,7 @@ const PTS_REGRAS = [
 const PTS_GRUPOS = [
   ['Separação', 'separador, atacado, FIFO e pesos', ['palSep', 'sep']],
   ['Empilhador', 'quem desceu os pallets', ['palPux']],
+  ['Ajudante do empilhador', 'quem ajudou a puxar pallets ou organizar o setor', ['ajPal', 'ajOrg']],
   ['Conferente de unidades', 'coluna Conf. unidades', ['palCUni', 'aceitaUni']],
   ['Conferente de peso', 'coluna Conf. peso', ['lote', 'aceitaPeso', 'kgPasso', 'tol', 'aut']],
   ['Conferente total', 'coluna Conf. total', ['palCTot', 'aceitaTot']],
@@ -49,7 +52,7 @@ const ptsValor = k => k === 'tol' ? DIV_TOL_KG : PTS[k], ptsPadrao = k => k === 
 if (typeof calcDiv === 'function') { const _cd = calcDiv; calcDiv = function () { ptsAplicar(); return _cd.apply(this, arguments); }; }
 TELAS.pontuacao = function () {
   ptsAplicar(); const H = ((M && M.pontosCfgHist) || []).slice(-30).reverse();
-  let h = topo('Sistema de pontuação', 'O valor de cada regra dos pontos. Ao mudar, todos os quadros (Painel da expedição, Relatórios, Modo TV, Colaboradores) passam a contar com o valor novo, inclusive os dias anteriores.');
+  let h = topo('Sistema de pontuação', 'O valor de cada regra dos pontos. Ao mudar, todos os quadros (Painel da expedição, Relatórios, Colaboradores) passam a contar com o valor novo, inclusive os dias anteriores.');
   const linha = r => { const v = ptsValor(r[0]), p = ptsPadrao(r[0]); return '<tr><td><b>' + esc(r[1]) + '</b></td><td class="n"><input class="in" inputmode="decimal" data-ptcfg="' + r[0] + '" value="' + esc(String(v).replace('.', ',')) + '" style="width:80px' + (v !== p ? ';outline:2px solid var(--amb)' : '') + '"></td><td class="hint">' + esc(r[2]) + '</td><td class="n hint">' + esc(String(p).replace('.', ',')) + '</td><td class="hint">' + esc(r[3]) + '</td></tr>'; };
   h += '<div class="card"><div class="tw" style="border:0;box-shadow:none"><table class="lt ptDet"><thead><tr><th>Regra</th><th class="n">Valor</th><th>Unidade</th><th class="n">Padrão</th><th>Para quem / quando</th></tr></thead>' +
     PTS_GRUPOS.map(g => '<tbody class="ptGr"><tr class="ptGrT"><td colspan="5"><b>' + esc(g[0]) + '</b> <span class="hint">· ' + esc(g[1]) + '</span></td></tr>' + g[2].map(k => linha(PTS_REGRAS.find(r => r[0] === k))).join('') + '</tbody>').join('') +
@@ -79,11 +82,15 @@ document.addEventListener('change', e => { if (e.target.id !== 'ptFn') return; c
   if (typeof segLog === 'function') segLog('pontuação: regras por função ' + (v ? 'ligadas' : 'desligadas')); ptsAplicar(); salvar(); desenhar(); aviso('Regras por função ' + (v ? 'ligadas.' : 'desligadas: os pontos voltam a contar como até 14/12.')); });
 function ptsMudar(k, v) {
   const r = PTS_REGRAS.find(x => x[0] === k), de = ptsValor(k); if (v === de) return;
-  M.pontosCfg = M.pontosCfg || {}; if (v === ptsPadrao(k)) delete M.pontosCfg[k]; else M.pontosCfg[k] = v;
-  M.pontosCfgHist = (M.pontosCfgHist || []).concat({ em: new Date().toISOString(), por: quemAgora(), regra: r[1], de, para: v }).slice(-200);
+  M.pontosCfg = M.pontosCfg || {}; const herda = PTS_HERDA[k] && M.pontosCfg[PTS_HERDA[k]] !== undefined;   // F-245: com a chave antiga guardada, o padrão precisa ficar escrito
+  if (v === ptsPadrao(k) && !herda) delete M.pontosCfg[k]; else M.pontosCfg[k] = v;
+  M.pontosCfgHist = (M.pontosCfgHist || []).concat({ em: new Date().toISOString(), por: quemAgora(), regra: (PTS_GRUPOS.find(g => g[2].includes(k)) || [''])[0] + ': ' + r[1], de, para: v }).slice(-200);
   if (typeof segLog === 'function') segLog('pontuação: ' + r[1] + ' ' + de + ' → ' + v); ptsAplicar(); salvar(); desenhar();
 }
-document.addEventListener('change', e => { const t = e.target; if (!t.dataset || !t.dataset.ptcfg) return; const v = numV(t.value); if (v === '' || v < 0) { aviso('Valor: só número (0 ou mais).', 'bad'); desenhar(); return; } if ((t.dataset.ptcfg === 'seqDias' || t.dataset.ptcfg === 'kgPasso') && !(v > 0)) { aviso('Esse valor precisa ser maior que zero.', 'bad'); desenhar(); return; } ptsMudar(t.dataset.ptcfg, v); aviso('Pontuação atualizada.'); });
+document.addEventListener('change', e => { const t = e.target; if (!t.dataset || !t.dataset.ptcfg) return; const v = numV(t.value); if (v === '' || v < 0) { aviso('Valor: só número (0 ou mais).', 'bad'); desenhar(); return; } if ((t.dataset.ptcfg === 'seqDias' || t.dataset.ptcfg === 'kgPasso') && !(v > 0)) { aviso('Esse valor precisa ser maior que zero.', 'bad'); desenhar(); return; }
+  const k = t.dataset.ptcfg, aplica = () => { ptsMudar(k, v); aviso('Pontuação atualizada.'); };
+  if (v > 10 * (ptsPadrao(k) || 1)) { const antes = ptsValor(k); t.value = String(antes).replace('.', ','); janela('Valor muito alto?', '<p><b>' + esc(String(v).replace('.', ',')) + '</b> é muito acima do padrão (' + esc(String(ptsPadrao(k)).replace('.', ',')) + '). Muda os pontos de <b>todos os dias</b>, inclusive os anteriores.</p>', [['Usar mesmo assim', 'dng', aplica], ['Cancelar', '', () => desenhar()]], 1); return; }   // F-246
+  aplica(); });
 document.addEventListener('click', e => { if (!(e.target.closest && e.target.closest('#ptPadrao'))) return;
   janela('Voltar ao padrão?', '<p>Todas as regras voltam aos valores que vieram com o app. Fica registrado nas mudanças.</p>', [['Voltar ao padrão', 'dng', () => { PTS_REGRAS.forEach(r => { if (ptsValor(r[0]) !== ptsPadrao(r[0])) ptsMudar(r[0], ptsPadrao(r[0])); }); }], ['Cancelar', '', null]]); });
 
@@ -104,6 +111,7 @@ TELAS.colaboradores = function () {
     (O.length ? '<select class="in" id="colSel">' + O.map(o => '<option value="' + esc(o.id) + '"' + (o.id === colId ? ' selected' : '') + '>' + esc(o.nome.trim()) + '</option>').join('') + '</select><button class="bt" id="colPdf">' + (typeof ICO !== 'undefined' ? ICO.pdf : '') + 'PDF</button>' : '') + '</div>');
   if (!per) { $('v-colaboradores').innerHTML = h + semDados('Lance os dias na Expedição: o relatório por pessoa aparece aqui.'); return; }
   const L = colDados(per.datas), vePts = typeof segVePontos !== 'function' || segVePontos();
+  if (colPessoa !== '*' && !L.some(o => o.nome === colPessoa)) { aviso(colPessoa + ' não tem lançamento neste período: mostrando todos.'); colPessoa = '*'; }
   h += '<div class="card"><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Colaborador</th><th class="n">Dias</th><th class="n">Itens separados</th><th class="n">Conferências</th><th class="n">Pallets separados</th><th class="n">Pallets descidos</th><th class="n">Pallets conferidos</th><th class="n" title="Divergências aceitas (erro do CD) em itens que a pessoa separou, a cada 1.000 itens separados. Quanto menor, melhor.">Diverg. por 1.000 itens</th>' + (vePts ? '<th class="n" title="100% = pontos do dia iguais todo dia. Precisa de pelo menos 3 dias no período.">Constância</th><th class="n">Descontos</th><th class="n">Pontos</th><th class="n">Acerto</th>' : '') + '</tr></thead><tbody>' +
     L.map(o => { const p = o.pt || {}; return '<tr' + (colPessoa === o.nome ? ' class="sel"' : '') + '><td><button class="ac" data-colp="' + esc(o.nome) + '"><b>' + esc(o.nome) + '</b></button></td><td class="n">' + (o.dias || '—') + '</td><td class="n">' + nf(o.itens || 0, 0) + '</td><td class="n">' + nf(o.totConf || 0, 0) + '</td><td class="n">' + f1(p.sepPal || 0) + '</td><td class="n">' + f1(p.puxPal || 0) + '</td><td class="n">' + f1(p.confPal || 0) + '</td><td class="n">' + colPrecHtml(o) + '</td>' + (vePts ? '<td class="n">' + colConstHtml(p) + '</td>' : '') +
       (vePts ? '<td class="n">' + (p.desc ? '<span class="bd">−' + f1(p.desc) + '</span>' : '—') + '</td><td class="n"><b>' + f1(p.pontos || 0) + '</b></td><td class="n">' + (p.indice === null || p.indice === undefined ? '—' : nf(p.indice, 1) + '%') + '</td>' : '') + '</tr>'; }).join('') + '</tbody></table></div></div>';
@@ -118,27 +126,35 @@ function colConstHtml(p) { const c = p && p.constancia; if (c === null || c === 
 function colDiaADia(nome, per) {
   return per.datas.slice().sort().map(d => { const o = colDados([d]).find(x => x.nome === nome) || {}; return { d, o }; }).filter(x => x.o.itens || x.o.totConf || x.o.pt);
 }
+/** F-248 (25/12): pontos que só existem no período inteiro (sequência, constância) — a diferença entre o total e a soma dos dias. */
+function colBonus(o, D) { const v = ((o.pt || {}).pontos || 0) - D.reduce((s, x) => s + ((x.o.pt || {}).pontos || 0), 0); return Math.abs(v) >= 0.05 ? v : 0; }
 function colPessoaHtml(nome, per, vePts) {
   const o = colDados(per.datas).find(x => x.nome === nome); if (!o) return '';
   const p = o.pt || {}, D = colDiaADia(nome, per), fun = [['sep', 'Separador'], ['atac', 'Atacado'], ['fifo', 'FIFO'], ['pesos', 'Pesos'], ['cUni', 'Conf. unid.'], ['cPeso', 'Conf. peso'], ['cTot', 'Conf. total']].filter(f => o[f[0]] > 0);
   return '<div class="card" style="margin-top:16px"><div class="hd"><h3>' + esc(nome) + '</h3><span class="sub">' + esc(per.nome.trim()) + ' · ' + (o.dias || D.length) + ' dia(s) · funções: ' + (fun.map(f => f[1] + ' ' + nf(o[f[0]], 0)).join(', ') || '—') + '</span><div class="r"><button class="bt sm" data-colp="*">Fechar</button></div></div>' +
     '<div class="bd">' + kpis([[nf(o.itens || 0, 0), 'itens separados'], [nf(o.totConf || 0, 0), 'conferências'], [f1((p.sepPal || 0) + (p.puxPal || 0) + (p.confPal || 0)), 'pallets (sep. + desc. + conf.)']].concat(vePts ? [[f1(p.pontos || 0), 'pontos'], [p.desc ? '−' + f1(p.desc) : '0', 'descontos', !!p.desc], [p.indice === null || p.indice === undefined ? '—' : nf(p.indice, 1) + '%', 'acerto']] : [])) + '</div>' +
+    (vePts && colBonus(o, D) ? '<p class="hint" style="margin:0 14px 8px">Os dias somam ' + f1((p.pontos || 0) - colBonus(o, D)) + ' pontos; os outros <b>' + f1(colBonus(o, D)) + '</b> são bônus do período (sequência limpa e constância), que não caem num dia só.</p>' : '') +
     '<div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Dia</th><th class="n">Itens</th><th class="n">Conferências</th><th class="n">Pallets sep.</th><th class="n">Pallets desc.</th><th class="n">Pallets conf.</th>' + (vePts ? '<th class="n">Descontos</th><th class="n">Pontos</th>' : '') + '</tr></thead><tbody>' +
     D.map(x => { const q = x.o.pt || {}; return '<tr><td>' + esc(dataLonga(x.d)) + '</td><td class="n">' + nf(x.o.itens || 0, 0) + '</td><td class="n">' + nf(x.o.totConf || 0, 0) + '</td><td class="n">' + f1(q.sepPal || 0) + '</td><td class="n">' + f1(q.puxPal || 0) + '</td><td class="n">' + f1(q.confPal || 0) + '</td>' + (vePts ? '<td class="n">' + (q.desc ? '−' + f1(q.desc) : '—') + '</td><td class="n"><b>' + f1(q.pontos || 0) + '</b></td>' : '') + '</tr>'; }).join('') +
     '</tbody></table></div>' + (vePts && p.det && p.det.length ? '<div class="bd hint">Descontos: ' + p.det.map(x => br(x.d).slice(0, 5) + ' ' + esc(x.t) + ' (−' + f1(x.v) + ')').join(' · ') + '</div>' : '') + '</div>';
 }
+let colSemLanc = '';   // o aviso vem depois de salvar, senão o “Arquivo salvo” cobre
 function colPdf() {
   const O = opcoesPainel(colKind), per = O.find(o => o.id === colId); if (!per) return null;
+  if (!colDados(per.datas).length) { aviso('Ninguém tem lançamento neste período: não há o que salvar.', 'bad'); return null; }
+  colSemLanc = '';
+  if (colPessoa !== '*' && !colDados(per.datas).some(o => o.nome === colPessoa)) { colSemLanc = colPessoa; colPessoa = '*'; }   // F-247
   const vePts = typeof segVePontos !== 'function' || segVePontos(), L = colDados(per.datas).filter(o => colPessoa === '*' || o.nome === colPessoa);
   const bl = [{ titulo: 'Resumo por colaborador', cols: ['Colaborador', 'Dias', 'Itens', 'Conferências', 'Pallets sep.', 'Pallets desc.', 'Pallets conf.', 'Div./1.000 itens'].concat(vePts ? ['Constância', 'Descontos', 'Pontos', 'Acerto'] : []), w: [0, 36, 46, 62, 52, 52, 52, 56].concat(vePts ? [52, 54, 46, 46] : []), num: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], fonte: 8.5,
     rows: L.map(o => { const p = o.pt || {}; return R([o.nome, String(o.dias || ''), nf(o.itens || 0, 0), nf(o.totConf || 0, 0), f1(p.sepPal || 0), f1(p.puxPal || 0), f1(p.confPal || 0), colPrec(o) === null ? '' : nf(colPrec(o), 1)].concat(vePts ? [p.constancia === null || p.constancia === undefined ? '' : nf(p.constancia, 0) + '%', p.desc ? '−' + f1(p.desc) : '', f1(p.pontos || 0), p.indice === null || p.indice === undefined ? '' : nf(p.indice, 1) + '%'] : [])); }) }];
   if (colPessoa !== '*') { const D = colDiaADia(colPessoa, per); bl.push({ titulo: 'Dia a dia — ' + colPessoa, cols: ['Dia', 'Itens', 'Conferências', 'Pallets sep.', 'Pallets desc.', 'Pallets conf.'].concat(vePts ? ['Descontos', 'Pontos'] : []), w: [0, 50, 70, 60, 60, 60].concat(vePts ? [60, 50] : []), num: [1, 2, 3, 4, 5, 6, 7], fonte: 8.5,
-    rows: D.map(x => { const q = x.o.pt || {}; return R([dataLonga(x.d), nf(x.o.itens || 0, 0), nf(x.o.totConf || 0, 0), f1(q.sepPal || 0), f1(q.puxPal || 0), f1(q.confPal || 0)].concat(vePts ? [q.desc ? '−' + f1(q.desc) : '', f1(q.pontos || 0)] : [])); }) }); }
+    rows: D.map(x => { const q = x.o.pt || {}; return R([dataLonga(x.d), nf(x.o.itens || 0, 0), nf(x.o.totConf || 0, 0), f1(q.sepPal || 0), f1(q.puxPal || 0), f1(q.confPal || 0)].concat(vePts ? [q.desc ? '−' + f1(q.desc) : '', f1(q.pontos || 0)] : [])); }) });
+    const o = L.find(x => x.nome === colPessoa), b = o && vePts ? colBonus(o, D) : 0; if (b) bl[bl.length - 1].rows.push(R(['Bônus do período (sequência e constância)', '', '', '', '', '', '', f1(b)])); }
   return gerarPdf([{ titulo: 'Relatório de colaboradores' + (colPessoa !== '*' ? ' — ' + colPessoa : ''), sub: per.nome.trim(), blocos: bl }], 'l');
 }
 $('v-colaboradores').addEventListener('click', async e => {
   const k = e.target.closest('[data-colk]'); if (k) { colKind = k.dataset.colk; colId = null; desenhar(); return; }
   const p = e.target.closest('[data-colp]'); if (p) { colPessoa = p.dataset.colp === colPessoa ? '*' : p.dataset.colp; desenhar(); return; }
-  if (e.target.closest('#colPdf')) { const doc = colPdf(); if (doc) await baixarArquivo('COLABORADORES_' + (colPessoa !== '*' ? colPessoa.replace(/\W+/g, '_') + '_' : '') + String(colId).replace(/\W+/g, '_') + '.pdf', doc.output('arraybuffer')); }
+  if (e.target.closest('#colPdf')) { const doc = colPdf(); if (doc) await baixarArquivo('COLABORADORES_' + (colPessoa !== '*' ? colPessoa.replace(/\W+/g, '_') + '_' : '') + String(colId).replace(/\W+/g, '_') + '.pdf', doc.output('arraybuffer')); if (doc && colSemLanc) aviso(colSemLanc + ' não tem lançamento neste período: o PDF saiu com todos.'); }
 });
 $('v-colaboradores').addEventListener('change', e => { if (e.target.id === 'colSel') { colId = e.target.value; desenhar(); } });

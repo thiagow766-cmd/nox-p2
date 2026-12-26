@@ -53,20 +53,33 @@ function rendLancado(A) { const d = A.lancado; return d && A.id && ((expDia(d) |
 function rendTirar(A) { const d = rendLancado(A); if (!d) return false; delete expDia(d).rend[A.id]; if (!Object.keys(expDia(d).rend).length) delete expDia(d).rend; delete A.lancado; return true; }
 /** Guarda (ou atualiza) o cálculo na lista de salvos — o vínculo com a Expedição não se perde ao trocar de peça. */
 function rendGuardar(A) { const R = rendM(); A.id = A.id || Date.now(); const cp = Object.assign(JSON.parse(JSON.stringify(A)), { em: new Date().toISOString(), por: quemAgora() }), ix = R.hist.findIndex(h => h.id === A.id); if (ix >= 0) R.hist[ix] = cp; else R.hist.push(cp); if (R.hist.length > 300) R.hist.shift(); }
+let rendFora = [];
 function rendLancar(A) {
   const C = rendCalc(A), lojas = {}; let n = 0;
-  C.L.forEach(x => { const l = s_(x.loja), q = normE(x.quem); if (!l || !q || !(x.kg > 0)) return; const o = lojas[l] = lojas[l] || { itens: {}, kg: 0 }; o.itens[q] = (o.itens[q] || 0) + 1; o.kg = Math.round((o.kg + x.kg) * 1000) / 1000; n++; });
+  const conhecidas = (typeof expM === 'function' ? expM().lojas : []).map(String); rendFora = [];   // F-224/F-225: dizer o que ficou de fora
+  C.L.forEach(x => { const l = s_(x.loja), q = normE(x.quem); if (!(x.kg > 0) || (!l && !q)) return;
+    if (!l || !q) { rendFora.push(x.n + ' (falta ' + (l ? 'quem separou' : 'a loja') + ')'); return; }
+    if (conhecidas.length && !conhecidas.includes(l)) { rendFora.push(x.n + ' (a loja ' + l + ' não existe)'); return; }
+    const o = lojas[l] = lojas[l] || { itens: {}, kg: 0 }; o.itens[q] = (o.itens[q] || 0) + 1; o.kg = Math.round((o.kg + x.kg) * 1000) / 1000; n++; });
   if (!n) return 0;
   rendTirar(A); A.id = A.id || Date.now(); A.lancado = A.data;
   const dia = expDia(A.data, true); dia.rend = dia.rend || {};
   dia.rend[A.id] = { em: new Date().toISOString(), por: quemAgora(), tipo: A.tipo, lojas };
   return n;
 }
+/** F-226: o que está na Expedição ainda é igual ao que um lançamento de agora faria? */
+function rendDiferente(A) {
+  const d = rendLancado(A); if (!d) return false; if (A.data !== d) return true;
+  const agora = {}, C = rendCalc(A), conhecidas = (typeof expM === 'function' ? expM().lojas : []).map(String);
+  C.L.forEach(x => { const l = s_(x.loja), q = normE(x.quem); if (!l || !q || !(x.kg > 0) || (conhecidas.length && !conhecidas.includes(l))) return; const o = agora[l] = agora[l] || { itens: {}, kg: 0 }; o.itens[q] = (o.itens[q] || 0) + 1; o.kg = Math.round((o.kg + x.kg) * 1000) / 1000; });
+  const txt = L => Object.keys(L).sort().map(l => l + ':' + L[l].kg + ':' + Object.keys(L[l].itens).sort().map(q => q + '=' + L[l].itens[q]).join(',')).join(';');
+  return txt(agora) !== txt(expDia(d).rend[A.id].lojas);
+}
 const rm = v => 'R$ ' + (Number(v) || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 TELAS.rendimento = function () {
   const R = rendM(), A = R.atual, C = rendCalc(A), lojas = Object.keys(R.precos).sort((a, b) => Number(a) - Number(b));
   let h = topo('Rendimento carne', 'Quanto rende cada peça, quanto custa cada corte e a margem final com o preço de venda da loja. Contas iguais às da planilha de rendimento.',
-    '<div class="bar" style="margin:0">' + (rendLancado(A) ? '<span class="st ok">Na Expedição de ' + br(rendLancado(A)) + '</span><button class="bt" id="rdLancar" title="Atualiza o que está na Expedição com os valores de agora">Atualizar na Expedição</button><button class="bt" id="rdTirarExp">Tirar da Expedição</button>' : '<button class="bt" id="rdLancar" title="Cada corte com Loja e Quem separou vira 1 item de PESOS para quem separou, e o kg entra no KG da loja, na Expedição do dia da Data">Lançar na Expedição</button>') + '<button class="bt pri" id="rdPdf">' + (typeof ICO !== 'undefined' ? ICO.pdf : '') + 'PDF do cálculo</button><button class="bt" id="rdSalvar">Salvar cálculo</button></div>');
+    '<div class="bar" style="margin:0">' + (rendLancado(A) ? (rendDiferente(A) ? '<span class="st w">Na Expedição de ' + br(rendLancado(A)) + ', mas DESATUALIZADO — aperte Atualizar</span>' : '<span class="st ok">Na Expedição de ' + br(rendLancado(A)) + '</span>') + '<button class="bt" id="rdLancar" title="Atualiza o que está na Expedição com os valores de agora">Atualizar na Expedição</button><button class="bt" id="rdTirarExp">Tirar da Expedição</button>' : '<button class="bt" id="rdLancar" title="Cada corte com Loja e Quem separou vira 1 item de PESOS para quem separou, e o kg entra no KG da loja, na Expedição do dia da Data">Lançar na Expedição</button>') + '<button class="bt pri" id="rdPdf">' + (typeof ICO !== 'undefined' ? ICO.pdf : '') + 'PDF do cálculo</button><button class="bt" id="rdSalvar">Salvar cálculo</button></div>');
   h += '<div class="card pad"><div class="flds">' +
     '<label class="f">Peça<select class="in" id="rdTipo" style="min-width:170px">' + Object.keys(REND_MODELOS).map(k => '<option value="' + k + '"' + (A.tipo === k ? ' selected' : '') + '>' + esc(REND_MODELOS[k].nome) + '</option>').join('') + '</select></label>' +
     '<label class="f">Data<input class="in" type="date" data-rd="data" value="' + esc(A.data) + '"></label>' +
@@ -78,8 +91,8 @@ TELAS.rendimento = function () {
     '<label class="f">&nbsp;<button class="bt" id="rdTrava" title="Custo e aproveitamento ficam travados para não mudar sem querer">' + (rdDestravado ? '🔓 Travar custo e aproveitamento' : '🔒 Destravar custo e aproveitamento') + '</button></label></div>' +
     '<p class="hint" style="margin:6px 0 0">Nota: custo total da peça ' + rm(C.custoNf) + ' · custo/kg depois da quebra ' + rm(C.aj) + (Math.abs(C.pct - 100) > 0.05 ? ' · <span class="st w">soma dos % = ' + nf(C.pct, 2) + '% (o certo é 100%)</span>' : '') + '</p></div>';
   h += kpis([[C.margem === null ? '—' : nf(C.margem, 1) + '%', 'margem final', C.margem !== null && C.margem < 15], [rm(C.venda), 'venda total'], [rm(C.custo), 'custo dos cortes'], [rm(C.lucro), 'lucro bruto', C.lucro < 0], [nf(C.kgV, 1) + ' kg', 'kg de venda'], [rm(C.pm), 'preço médio de venda']]);
-  h += '<div class="tw"><table class="lt"><thead><tr><th>Corte</th><th>Código</th><th class="n">% rendimento</th><th class="n">Kg</th><th class="n">Coeficiente</th><th class="n">Custo R$/kg</th><th class="n">Custo do corte</th><th class="n">Preço venda</th><th class="n">Venda</th><th class="n">Margem</th><th>Loja</th><th>Quem separou</th><th></th></tr></thead><tbody>' +
-    C.L.map((x, k) => '<tr' + (x.venda ? '' : ' class="pz"') + '><td><input class="in" data-rc="' + k + '.n" value="' + esc(x.n) + '" style="width:190px"></td><td><input class="in" data-rc="' + k + '.cod" value="' + esc(x.cod) + '" style="width:80px"></td>' +
+  h += '<div class="tw"><table class="lt rdTab"><thead><tr><th>Corte</th><th>Código</th><th class="n">% rendimento</th><th class="n">Kg</th><th class="n">Coeficiente</th><th class="n">Custo R$/kg</th><th class="n">Custo do corte</th><th class="n">Preço venda</th><th class="n">Venda</th><th class="n">Margem</th><th>Loja</th><th>Quem separou</th><th></th></tr></thead><tbody>' +
+    C.L.map((x, k) => '<tr' + (x.venda ? '' : ' class="pz"') + '><td><input class="in" data-rc="' + k + '.n" value="' + esc(x.n) + '" title="' + esc(x.n) + '" style="width:150px"></td><td><input class="in" data-rc="' + k + '.cod" value="' + esc(x.cod) + '" style="width:80px"></td>' +
       '<td class="n"><input class="in" inputmode="decimal" data-rc="' + k + '.pct" value="' + nf(x.pct, 3) + '" style="width:80px"></td><td class="n">' + nf(x.kg, 3) + '</td>' +
       '<td class="n"><input class="in" inputmode="decimal" data-rc="' + k + '.coef" value="' + nf(x.coef, 4) + '" style="width:80px"></td><td class="n">' + rm(x.ckg) + '</td><td class="n">' + rm(x.custo) + '</td>' +
       '<td class="n">' + (A.tabela === 'propria' ? '<input class="in" inputmode="decimal" data-rc="' + k + '.preco" value="' + (vaz(x.preco) ? '' : nf(x.preco, 2)) + '" placeholder="—" style="width:80px">' : (x.pv ? rm(x.pv) : '—')) + '</td>' +
@@ -93,21 +106,28 @@ TELAS.rendimento = function () {
 };
 $('v-rendimento').addEventListener('change', e => {
   const t = e.target, R = rendM(), A = R.atual;
-  if (t.id === 'rdTipo') { const novo = rendNovo(t.value); novo.data = A.data; novo.tabela = A.tabela; R.atual = novo; salvar(); desenhar(); return; }
+  if (t.id === 'rdTipo') { const tipo = t.value, trocar = () => { const novo = rendNovo(tipo); novo.data = A.data; novo.tabela = A.tabela; R.atual = novo; salvar(); desenhar(); };
+    // F-222 (25/12): com peso digitado e não salvo, uma seta na lista Peça não descarta mais o cálculo sem perguntar
+    const so = o => JSON.stringify(Object.assign({}, o, { em: 0, por: 0 })), salvo = R.hist.some(h => h.id === A.id && so(h) === so(A));
+    const pad = rendNovo(A.tipo), intacto = ['peso', 'custo', 'quebra', 'loja', 'quem', 'cortes'].every(k => JSON.stringify(A[k] || '') === JSON.stringify(pad[k] || ''));   // F-231: o peso vem preenchido da planilha
+    if (intacto || salvo) { trocar(); return; }
+    t.value = A.tipo; janela('Trocar a peça?', '<p>O cálculo que está na tela não foi salvo e será descartado.</p>', [['Trocar', 'dng', trocar], ['Cancelar', '', null]], 1); return; }
   if (t.id === 'rdTab') { A.tabela = t.value; salvar(); desenhar(); return; }
   if (t.dataset.rd) { const k = t.dataset.rd; if ((k === 'custo' || k === 'quebra') && !rdDestravado) { desenhar(); return; } if (k === 'loja') { A.loja = String(Number(s_(t.value).replace(/\D/g, '')) || ''); A.cortes.forEach(c => { c.loja = ''; }); salvar(); desenhar(); return; }
     if (k === 'quem') { const v = normE(t.value), eq = typeof expM === 'function' ? expM().equipe : []; A.quem = eq.find(x => normE(x) === v) || eq.find(x => v && normE(x).indexOf(v) === 0) || (v ? t.value.trim().toUpperCase() : ''); A.cortes.forEach(c => { c.quem = ''; }); salvar(); desenhar(); return; }
-    if (k === 'data') A.data = t.value; else { const v = contaV(t.value); if (v === '' || v < 0 || (k === 'quebra' && (v <= 0 || v > 100))) { aviso(k === 'quebra' ? 'Aproveitamento: de 1 a 100%.' : 'Só número.', 'bad'); desenhar(); return; } A[k] = v; if (k === 'custo' || k === 'quebra') { R.fixos = R.fixos || {}; const fx = R.fixos[A.tipo] = R.fixos[A.tipo] || {}; fx[k] = v; } } salvar(); desenhar(); return; }
-  if (t.dataset.rc) { const [k, f] = t.dataset.rc.split('.'), c = A.cortes[Number(k)]; if (f === 'n' || f === 'cod') c[f] = t.value.trim(); else if (f === 'loja') c.loja = String(Number(t.value) || ''); else if (f === 'quem') { const v = normE(t.value), eq = typeof expM === 'function' ? expM().equipe : []; c.quem = eq.find(x => normE(x) === v) || eq.find(x => v && normE(x).indexOf(v) === 0) || (v ? t.value.trim().toUpperCase() : ''); } else { const v = contaV(t.value); if (v === '' && f !== 'preco') { aviso('Só número.', 'bad'); desenhar(); return; } c[f] = v; } salvar(); desenhar(); return; }
+    if (k === 'data') A.data = t.value; else { const v = contaV(t.value); if (v === '' || v < 0 || (k === 'custo' && v <= 0) || (k === 'quebra' && (v <= 0 || v > 100))) { aviso(k === 'quebra' ? 'Aproveitamento: de 1 a 100%.' : k === 'custo' ? 'Custo: número maior que zero.' : 'Só número.', 'bad'); desenhar(); return; } A[k] = v; if (k === 'custo' || k === 'quebra') { R.fixos = R.fixos || {}; const fx = R.fixos[A.tipo] = R.fixos[A.tipo] || {}; fx[k] = v; } } salvar(); desenhar(); return; }
+  if (t.dataset.rc) { const [k, f] = t.dataset.rc.split('.'), c = A.cortes[Number(k)]; if (f === 'n' || f === 'cod') c[f] = t.value.trim(); else if (f === 'loja') c.loja = String(Number(t.value) || ''); else if (f === 'quem') { const v = normE(t.value), eq = typeof expM === 'function' ? expM().equipe : []; c.quem = eq.find(x => normE(x) === v) || eq.find(x => v && normE(x).indexOf(v) === 0) || (v ? t.value.trim().toUpperCase() : ''); } else { const v = contaV(t.value); if (v === '' && f !== 'preco') { aviso('Só número.', 'bad'); desenhar(); return; }
+      if (f === 'pct' && v !== '' && (v < 0 || v > 100)) { aviso('% de rendimento: de 0 a 100.', 'bad'); desenhar(); return; }   // F-221
+      c[f] = v; } salvar(); desenhar(); return; }
   if (t.dataset.rp) { const [l, n] = t.dataset.rp.split('|'), v = contaV(t.value); if (v === '') delete R.precos[l][n]; else R.precos[l][n] = v; salvar(); desenhar(); return; }
 });
 $('v-rendimento').addEventListener('click', async e => {
   const t = e.target.closest('button'); if (!t) return; const R = rendM(), A = R.atual;
-  if (t.id === 'rdLancar') { const n = rendLancar(A); if (!n) { aviso('Preencha Loja e Quem separou nos cortes que foram para as lojas.', 'bad'); return; } rendGuardar(A); salvar(); desenhar(); aviso(n + ' corte(s) lançados em PESOS na Expedição de ' + br(A.data) + '.'); return; }
+  if (t.id === 'rdLancar') { const n = rendLancar(A); if (!n) { aviso(rendFora.length ? 'Nada foi lançado: ' + rendFora.join(', ') + '.' : 'Preencha Loja e Quem separou nos cortes que foram para as lojas.', 'bad'); return; } rendGuardar(A); salvar(); desenhar(); aviso(n + ' corte(s) lançados em PESOS na Expedição de ' + br(A.data) + '.' + (rendFora.length ? ' FICARAM DE FORA: ' + rendFora.join(', ') + '.' : ''), rendFora.length ? 'bad' : ''); return; }
   if (t.id === 'rdTirarExp') { const d = rendLancado(A); if (rendTirar(A)) { rendGuardar(A); salvar(); desenhar(); aviso('Cortes tirados da Expedição de ' + br(d) + '.'); } return; }
   if (t.id === 'rdTrava') { rdDestravado = !rdDestravado; desenhar(); return; }
   if (t.id === 'rdAdd') { A.cortes.push({ n: 'Novo corte', cod: '', pct: 0, coef: 1, preco: '' }); salvar(); desenhar(); return; }
-  if (t.dataset.rcx !== undefined) { A.cortes.splice(Number(t.dataset.rcx), 1); salvar(); desenhar(); return; }
+  if (t.dataset.rcx !== undefined) { const k = Number(t.dataset.rcx); janela('Apagar este corte?', '<p>' + esc((A.cortes[k] || {}).n || 'Corte') + '</p>', [['Apagar', 'dng', () => { A.cortes.splice(k, 1); salvar(); desenhar(); }], ['Cancelar', '', null]], 1); return; }   // F-223
   if (t.id === 'rdPadrao') { janela('Voltar ao padrão da planilha?', '<p>Os % e coeficientes de ' + esc(REND_MODELOS[A.tipo].nome) + ' voltam aos da planilha (o peso, o custo e a data ficam).</p>', [['Voltar', 'pri', () => { const n = rendNovo(A.tipo); ['data', 'peso', 'custo', 'tabela'].forEach(k => { n[k] = A[k]; }); R.atual = n; salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
   if (t.id === 'rdAddLj') { const l = String(Number($('rdNovaLj').value) || ''); if (!l || l === '0') { aviso('Informe o número da loja.', 'bad'); return; } if (!R.precos[l]) R.precos[l] = {}; salvar(); desenhar(); aviso('Tabela da loja ' + l + ' criada: preencha os preços.'); return; }
   if (t.id === 'rdSalvar') { A.id = A.id || Date.now(); const ix = R.hist.findIndex(h => h.id === A.id); if (ix >= 0) R.hist.splice(ix, 1); R.hist.push(Object.assign(JSON.parse(JSON.stringify(A)), { em: new Date().toISOString(), por: quemAgora() })); if (R.hist.length > 300) R.hist.shift(); salvar(); desenhar(); aviso('Cálculo salvo.'); return; }

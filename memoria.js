@@ -14,13 +14,35 @@ function linhasCalculo(fat, fi) {
     lin[5].push(sem ? '—' : j(String(i.pcs), e => String(e.pcs))); lin[6].push(sem ? '—' : j(f3(i.emb), e => f3(e.emb))); lin[7].push(f3(v.te)); lin[8].push(f3(v.pal)); lin[9].push(f3(v.tt)); lin[10].push(f3(v.liq)); });
   return lin;
 }
+/** F-096/F-097 (25/12): lotes que não podem ir para a nota sem alguém olhar. */
+function mcProblemas(D) { const out = []; D.lojas.forEach(l => l.itens.forEach(i => { const v = calcVals(i);
+  if (v.liq < 0) out.push('Loja ' + l.loja + ' · ' + i.prod + ': peso líquido negativo (' + f3(v.liq) + ' kg)');
+  else if (!v.sem && !(v.tc > 0)) out.push('Loja ' + l.loja + ' · ' + i.prod + (i.cx > 0 ? ': sem tara de caixa (só o palete foi descontado)' : ': sem caixas, o peso bruto sai como líquido (só o palete é descontado)')); })); return out; }
+/** item 9 (dono, 25/12): lotes suspeitos, cada um com o campo da Pesagem para ir direto. */
+function mcSuspeitos() { const out = []; linhasPeso().forEach(g => g.linhas.forEach(x => { if (vaz(x.H)) return; const onde = 'Loja ' + g.loja + ' · ' + x.prod + ': ';
+  if (x.st === 'fora') out.push({ k: x.k, col: 'H', t: onde + 'peso fora do esperado' }); else if (n_(x.N) < 0) out.push({ k: x.k, col: 'H', t: onde + 'peso líquido negativo' }); else if (!x.sem && n_(x.I) > 0 && !(n_(x.J) > 0)) out.push({ k: x.k, col: 'J', t: onde + 'sem tara de caixa' }); else if (!x.sem && !(n_(x.cxTot) > 0)) out.push({ k: x.k, col: 'I', t: onde + 'sem caixas: o bruto sai como líquido' }); })); return out; }
+function mcIr(k, col) { fecharJanela(); location.hash = '#peso'; setTimeout(() => { const c = document.querySelector('#v-peso [data-pk="' + CSS.escape(k) + '"][data-col="' + col + '"]'); if (c) { c.scrollIntoView({ block: 'center' }); c.focus(); if (c.select) c.select(); } }, 300); }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-mcir]'); if (b) mcIr(b.dataset.mcir, b.dataset.col); });
+function mcConferir(D, fazer) { const P = mcProblemas(D), Q = mcSuspeitos(), Qt = Q.map(q => q.t), extra = P.filter(p => !Qt.some(t => p.indexOf(t.split(':')[0]) === 0)); if (!P.length && !Q.length) return fazer();
+  janela('Conferir antes de gerar', '<p class="hint">Aperte Enter num lote para ir direto ao campo dele na Pesagem.</p>' + Q.slice(0, 12).map(q => '<p><button class="bt sm" data-mcir="' + esc(q.k) + '" data-col="' + q.col + '">' + esc(q.t) + '</button></p>').join('') + (Q.length > 12 ? '<p>e mais ' + (Q.length - 12) + '.</p>' : '') + (extra.length ? '<p>' + extra.slice(0, 6).map(esc).join('<br>') + '</p>' : ''), [['Gerar mesmo assim', 'dng', () => { fazer(); }], ['Cancelar', '', null]], 1); }
+/** Refazer um dia já fechado não troca a memória guardada (de propósito); o erro era o silêncio (bateria às cegas, 25/12). */
+function memoriaGuardadaDifere() {
+  const h = (M.memHist || {})[S.turno]; if (!h || S.diaLiberado === S.turno || !diaFechado(S.turno)) return false;
+  const g = {}; h.lojas.forEach(l => l.itens.forEach(i => { g[l.loja + '|' + i.pre + '|' + i.cod] = i.liq; }));
+  return pesoPreenchido().lojas.some(l => l.itens.some(i => { const a = g[l.loja + '|' + i.pre + '|' + i.cod]; return a !== undefined && Math.abs(a - calcVals(i).liq) > 0.001; }));
+}
 TELAS.memoria = function () {
   const D = pesoPreenchido(), sp = Object.keys(D.semPeso);
   let h = topo('Memória de cálculo', 'Uma memória por loja (padrão antigo: Pedido, Memória de Cálculo do Peso Líquido por lote e Legenda) e o Resumo para emissão de nota.',
     '<div class="bar" style="margin:0"><button class="bt pri" data-mc="pdf">PDF das memórias (1 loja por página)</button><button class="bt" data-mc="nota">PDF do resumo para nota</button><button class="bt" data-mc="docx">Word (.docx)</button></div>');
+  const ant = mcAnteriores();
+  if (ant) h += ant;
   if (!D.lojas.length) { $('v-memoria').innerHTML = h + semDados(S.recs.length ? 'Nenhum peso bruto digitado ainda. Preencha a <a href="#peso">Pesagem</a> primeiro.' : undefined); return; }
   if (sp.length) h += '<p class="msg bad">Ainda falta pesar: ' + sp.map(l => 'Loja ' + esc(l) + ' (' + D.semPeso[l] + ')').join(', ') + '. Essas linhas ficam fora da memória.</p>';
-  if (S.mcTs) h += '<p class="hint">Memória marcada como gerada em ' + esc(S.mcTs) + '.</p>';
+  const P = mcProblemas(D); if (P.length) h += '<p class="msg bad">Confira antes de emitir a nota:<br>' + P.slice(0, 10).map(esc).join('<br>') + (P.length > 10 ? '<br>e mais ' + (P.length - 10) : '') + '</p>';
+  if (memoriaGuardadaDifere()) h += '<p class="msg bad" id="mcGuardada">O dia ' + esc(turnoBR()) + ' já estava fechado: a memória guardada no Histórico continua com os pesos do fechamento. Para trocar, reabra o dia (senha do administrador).</p>';
+  if (memoriaVelha()) h += '<p class="msg bad" id="mcVelha">A pesagem mudou depois da memória gerada em ' + esc(S.mcTs) + '. Gere a memória de novo.</p>';
+  else if (S.mcTs) h += '<p class="hint">Memória marcada como gerada em ' + esc(S.mcTs) + '.</p>';
   h += '<h2>Resumo para emissão de nota — peso líquido</h2><div class="grid2">' + D.lojas.map(l => { const t = l.itens.reduce((a, i) => a + calcVals(i).liq, 0);
     return '<div class="tw"><table class="lt"><thead><tr><th colspan="3">Loja destino ' + esc(l.loja) + '</th></tr><tr><th>Nº pré-transf.</th><th>Produto</th><th class="n">Peso líquido</th></tr></thead><tbody>' + l.itens.map(i => '<tr><td>' + esc(i.pre) + '</td><td class="w">' + esc(i.prod) + '</td><td class="n">' + f3(calcVals(i).liq) + '</td></tr>').join('') + '<tr class="tot"><td>Total da loja ' + esc(l.loja) + '</td><td></td><td class="n">' + f3(t) + '</td></tr></tbody></table></div>'; }).join('') + '</div>';
   D.lojas.forEach(l => {
@@ -31,13 +53,28 @@ TELAS.memoria = function () {
   });
   $('v-memoria').innerHTML = h;
 };
-function marcarMemoria() { const d = new Date(); if (typeof cpEnviar === 'function') { try { cpEnviar(); } catch (e) { console.error(e); } } S.mcTs = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); mudou(); }
+/** item 11 (dono, 25/12): a memória de um dia já encerrado pode ser impressa de novo, sem reabrir o turno. */
+function mcAnteriores() {
+  const H = (M && M.memHist) || {}, dias = Object.keys(H).filter(d => (d !== S.turno || !pesoPreenchido().lojas.length) && H[d].lojas && H[d].lojas.length).sort().reverse(); if (!dias.length) return '';
+  return '<div class="bar" id="mcAnt"><label class="f">Reimprimir a memória de outro dia<select class="in" id="mcDia">' + dias.map(d => '<option value="' + esc(d) + '">' + esc(br(d)) + '</option>').join('') + '</select></label><button class="bt" data-mcant="pdf">PDF da memória</button><button class="bt" data-mcant="nota">PDF do resumo para nota</button></div>';
+}
+$('v-memoria').addEventListener('click', async e => {
+  const b = e.target.closest('[data-mcant]'); if (!b) return; const d = $('mcDia').value, H = ((M && M.memHist) || {})[d]; if (!H) return;
+  const t0 = S.turno, r0 = S.resp; let doc = null; try { S.turno = d; S.resp = H.resp || ''; doc = b.dataset.mcant === 'pdf' ? pdfMemorias(H.lojas) : pdfResumoNota(H.lojas); } finally { S.turno = t0; S.resp = r0; }
+  if (doc) await baixarArquivo((b.dataset.mcant === 'pdf' ? 'MEMORIA_CALCULO_' : 'RESUMO_PARA_NOTA_') + d.split('-').reverse().join('') + '.pdf', doc.output('arraybuffer'));
+});
+/* Pedido do dono (25/12): avisar quando a pesagem muda depois de gerada a memória. */
+function mcAssinatura() { try { return JSON.stringify(pesoPreenchido().lojas.map(g => [g.loja, g.itens.map(i => [i.pre, i.cod, Math.round(calcVals(i).liq * 1000)])])); } catch (e) { return ''; } }
+const memoriaVelha = () => !!(S.mcTs && S.mcAss && S.mcAss !== mcAssinatura());
+function marcarMemoria() { S.mcAss = mcAssinatura(); const d = new Date(); if (typeof cpEnviar === 'function') { try { cpEnviar(); } catch (e) { console.error(e); } } S.mcTs = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); mudou(); }
 $('v-memoria').addEventListener('click', async e => {
   const b = e.target.closest('[data-mc]'); if (!b) return; const D = pesoPreenchido(); if (!D.lojas.length) { aviso('Nenhum peso bruto digitado.', 'bad'); return; }
+  mcConferir(D, async () => {
   const dia = stamp().slice(6, 8) + stamp().slice(4, 6) + stamp().slice(0, 4);
   if (b.dataset.mc === 'pdf') { const doc = pdfMemorias(D.lojas); if (doc && await baixarArquivo('MEMORIA_CALCULO_' + dia + '.pdf', doc.output('arraybuffer'))) { marcarMemoria(); desenhar(); } }
   else if (b.dataset.mc === 'nota') { const doc = pdfResumoNota(D.lojas); if (doc) await baixarArquivo('RESUMO_PARA_NOTA_' + dia + '.pdf', doc.output('arraybuffer')); }
   else if (b.dataset.mc === 'docx') { if (!window.JSZip) { aviso(semLib('o gerador de Word'), 'bad'); return; } const blob = await montarDocx(montarDocxXml(D.lojas, turnoBR())); if (await baixarArquivo('MEMORIA_CALCULO_' + dia + '.docx', blob)) { marcarMemoria(); desenhar(); } }
+  });
 });
 /* ---------- Word (.docx) montado em XML, igual à planilha: paisagem, uma loja por página ---------- */
 function xe(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
@@ -61,7 +98,7 @@ function montarDocxXml(lojas, data) {
     corpo.push(wPar('', { sz: 12, dep: 60 }));
     fatias(l.itens).forEach((fat, fi) => {
       if (fi === 0) corpo.push(wPar('Memória de Cálculo do Peso Líquido', { b: 1, sz: 20, dep: 40 }));
-      const a0 = 2600, cw = Math.min(1800, Math.floor((14000 - a0) / fat.length)), lin = linhasCalculo(fat, fi).map(r => r.map(c => String(c).replace(',', '.')));
+      const a0 = 2600, cw = Math.min(1800, Math.floor((14000 - a0) / fat.length)), lin = linhasCalculo(fat, fi).map(r => r.map(c => String(c).replace(/,/g, '.')));
       const larg = [a0]; fat.forEach(() => larg.push(cw));
       corpo.push(wTab(larg, lin, (r, c) => ({ sz: 16, b: r === 0 || c === 0 || r >= 9, cor: r === 0 ? 'FFFFFF' : '', fill: r === 0 ? '111111' : r >= 9 ? 'D9D9D9' : '', esq: c === 0 })));
       corpo.push(wPar('', { sz: 12, dep: 60 }));

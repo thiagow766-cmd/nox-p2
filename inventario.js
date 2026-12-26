@@ -19,7 +19,7 @@ const invAtual = () => invM().atual;
 /** Número digitado no jeito brasileiro: "1.068,5" → 1068.5; "1068.5" → 1068.5; vazio → ''. */
 function numInv(v) {
   let t = s_(v).trim().replace(/\s/g, ''); if (!t) return '';
-  if (t.indexOf(',') >= 0) t = t.replace(/\./g, '').replace(',', '.');
+  if (t.indexOf(',') >= 0 || /^[1-9]\d{0,2}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '').replace(',', '.');   // "1.068" escrito como texto é mil e sessenta e oito
   const x = Number(t); return isNaN(x) ? '' : x;
 }
 const fmtN = (v, d) => vaz(v) || v === '' ? '' : String(Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).replace('.', ',');
@@ -28,15 +28,16 @@ function prodDeCod(c) { c = cod_(c); if (!c) return ''; return (M.pal[c] && M.pa
 /** Tara do banco para código + fornecedor (se o produto só tem um fornecedor no banco, usa ele). */
 function taraInv(c, forn) {
   const l = M.banco[cod_(c)] || []; if (!l.length) return null;
-  const nfo = normForn(forn); let b = nfo ? l.find(x => normForn(x.forn) === nfo) : null;
-  if (!b && !nfo && l.length === 1) b = l[0];
+  const nfo = normForn(forn); const rec = L => L.slice().sort((a, b) => dnum(b.data) - dnum(a.data))[0];   // a tara mais recente
+  let b = nfo ? rec(l.filter(x => normForn(x.forn) === nfo)) : null;
+  if (!b && !nfo && new Set(l.map(x => normForn(x.forn))).size === 1) b = rec(l);
   return b || null;
 }
 /** Preenche o que é automático (sem passar por cima do que foi digitado à mão). */
 function autoInv(r) {
   r.man = r.man || {};
   if (!r.man.prod) r.prod = prodDeCod(r.cod) || r.prod || '';
-  if (r.cod && !r.forn) { const l = M.banco[cod_(r.cod)] || []; if (l.length === 1) r.forn = l[0].forn; }
+  if (r.cod && !r.forn) { const l = M.banco[cod_(r.cod)] || []; if (l.length && new Set(l.map(x => normForn(x.forn))).size === 1) r.forn = l[0].forn; }
   const b = taraInv(r.cod, r.forn);
   if (!r.man.taraCx) r.taraCx = b && !vaz(b.cx) ? n_(b.cx) : '';
   if (!r.man.pcs) r.pcs = b && !vaz(b.pcs) ? n_(b.pcs) : '';
@@ -54,12 +55,12 @@ const linhaUsada = r => INV_CAMPOS.some(k => k !== 'prod' && !vaz(r[k]) && r[k] 
 function resumoInv(linhas) {
   const g = {}, ord = [];
   linhas.filter(r => r.cod).forEach(r => { const k = cod_(r.cod) + '|' + normForn(r.forn), c = calcInv(r);
-    if (!g[k]) { g[k] = { cod: cod_(r.cod), prod: r.prod || prodDeCod(r.cod), forn: r.forn || '', pal: 0, cx: 0, bruto: 0, taraCE: 0, taraPal: 0, liq: 0, falta: 0 }; ord.push(k); }
+    if (!g[k]) { g[k] = { cod: cod_(r.cod), prod: r.prod || prodDeCod(r.cod), forn: r.forn || '', pal: 0, cx: 0, bruto: 0, taraCE: 0, taraPal: 0, liq: 0, falta: 0, cxP: 0 }; ord.push(k); }
     const o = g[k]; o.pal++; o.cx += c.cx; o.taraPal += c.tPal; o.taraCE += c.tCx + c.tEmb;
-    if (c.bruto === null) o.falta++; else { o.bruto += c.bruto; o.liq += c.liq; } });
+    if (c.bruto === null) o.falta++; else { o.bruto += c.bruto; o.liq += c.liq; o.cxP += c.cx; } });
   const L = ord.map(k => g[k]).sort((a, b) => (a.prod || '').localeCompare(b.prod || '') || a.forn.localeCompare(b.forn));
-  L.forEach(o => { o.kgcx = o.cx > 0 && o.liq ? o.liq / o.cx : null; });
-  const T = L.reduce((t, o) => { ['pal', 'cx', 'bruto', 'taraCE', 'taraPal', 'liq', 'falta'].forEach(k => { t[k] += o[k]; }); return t; }, { pal: 0, cx: 0, bruto: 0, taraCE: 0, taraPal: 0, liq: 0, falta: 0 });
+  L.forEach(o => { o.kgcx = o.cxP > 0 && o.liq ? o.liq / o.cxP : null; });
+  const T = L.reduce((t, o) => { ['pal', 'cx', 'bruto', 'taraCE', 'taraPal', 'liq', 'falta', 'cxP'].forEach(k => { t[k] += o[k]; }); return t; }, { pal: 0, cx: 0, bruto: 0, taraCE: 0, taraPal: 0, liq: 0, falta: 0, cxP: 0 });
   return { L, T };
 }
 
@@ -79,7 +80,7 @@ TELAS.inventario = function () {
 };
 function tabelaLancInv(A) {
   const cods = Object.keys(M.pal).concat(Object.keys(M.mem), Object.keys(M.banco)).filter((c, k, a) => a.indexOf(c) === k).slice(0, 1500);
-  const inp = (k, i, v, cls, extra) => '<input class="in ' + (cls || '') + '" data-ik="' + k + '" data-ii="' + i + '" value="' + esc(v === '' || vaz(v) ? '' : (INV_NUM.indexOf(k) >= 0 ? fmtN(v, 3) : v)) + '"' + (extra || '') + '>';
+  const inp = (k, i, v, cls, extra) => '<input class="in ' + (cls || '') + '" data-ik="' + k + '" data-ii="' + i + '"' + (INV_NUM.indexOf(k) >= 0 ? ' inputmode="decimal"' : '') + ' value="' + esc(v === '' || vaz(v) ? '' : (INV_NUM.indexOf(k) >= 0 ? fmtN(v, 3) : v)) + '"' + (extra || '') + '>';
   let h = '<datalist id="ivCods">' + cods.map(c => '<option value="' + esc(c) + '">' + esc(prodDeCod(c)) + '</option>').join('') + '</datalist><datalist id="ivForns">' + fornecedores().map(f => '<option value="' + esc(f) + '">').join('') + '</datalist>';
   h += '<div class="tw"><table class="lt inv"><thead><tr><th class="n">Pallet</th><th>Cód. interno</th><th>Produto</th><th>Fornecedor</th><th class="n">Peso bruto (kg)</th><th class="n">Caixas</th><th class="n au">Tara caixa (kg)</th><th class="n au">Peças/cx</th><th class="n au">Tara emb (g/peça)</th><th class="n">Tara do palete (kg)</th><th class="n">Peso líquido (kg)</th><th class="n">Kg líquido/cx</th><th>Observação</th><th></th></tr></thead><tbody>' +
     A.linhas.map((r, i) => { const c = calcInv(r), m = r.man || {};
@@ -95,7 +96,7 @@ function tabelaResumoInv(Rs) {
   if (!Rs.L.length) return '<div class="empty">Nenhum pallet lançado ainda.</div>';
   return '<div class="tw"><table class="lt"><thead><tr><th>Cód. interno</th><th>Produto</th><th>Fornecedor</th><th class="n">Pallets</th><th class="n">Caixas</th><th class="n">Peso bruto (kg)</th><th class="n">Tara caixas + emb. (kg)</th><th class="n">Tara paletes (kg)</th><th class="n">Peso líquido (kg)</th><th class="n">Kg líquido/cx</th><th class="n">Falta pesar</th></tr></thead><tbody>' +
     Rs.L.map(o => '<tr><td>' + esc(o.cod) + '</td><td class="w">' + esc(o.prod) + '</td><td>' + esc(o.forn) + '</td><td class="n">' + o.pal + '</td><td class="n">' + nf(o.cx, 0) + '</td><td class="n">' + nf(o.bruto, 3) + '</td><td class="n">' + nf(o.taraCE, 3) + '</td><td class="n">' + nf(o.taraPal, 3) + '</td><td class="n"><b>' + nf(o.liq, 3) + '</b></td><td class="n">' + (o.kgcx === null ? '—' : nf(o.kgcx, 3)) + '</td><td class="n">' + (o.falta ? '<span class="st w">' + o.falta + '</span>' : '') + '</td></tr>').join('') +
-    '<tr class="tot"><td colspan="3"><b>TOTAL</b></td><td class="n"><b>' + Rs.T.pal + '</b></td><td class="n"><b>' + nf(Rs.T.cx, 0) + '</b></td><td class="n"><b>' + nf(Rs.T.bruto, 3) + '</b></td><td class="n"><b>' + nf(Rs.T.taraCE, 3) + '</b></td><td class="n"><b>' + nf(Rs.T.taraPal, 3) + '</b></td><td class="n"><b>' + nf(Rs.T.liq, 3) + '</b></td><td class="n">' + (Rs.T.cx ? nf(Rs.T.liq / Rs.T.cx, 3) : '') + '</td><td class="n">' + (Rs.T.falta || '') + '</td></tr></tbody></table></div>';
+    '<tr class="tot"><td colspan="3"><b>TOTAL</b></td><td class="n"><b>' + Rs.T.pal + '</b></td><td class="n"><b>' + nf(Rs.T.cx, 0) + '</b></td><td class="n"><b>' + nf(Rs.T.bruto, 3) + '</b></td><td class="n"><b>' + nf(Rs.T.taraCE, 3) + '</b></td><td class="n"><b>' + nf(Rs.T.taraPal, 3) + '</b></td><td class="n"><b>' + nf(Rs.T.liq, 3) + '</b></td><td class="n">' + (Rs.T.cxP ? nf(Rs.T.liq / Rs.T.cxP, 3) : '') + '</td><td class="n">' + (Rs.T.falta || '') + '</td></tr></tbody></table></div>';
 }
 function histInv() {
   const H = invM().hist;
@@ -129,16 +130,22 @@ $('v-inventario').addEventListener('change', e => {
   if (t.id === 'ivData') { invAtual().data = t.value; salvar(); return; }
   if (t.id === 'ivResp') { invAtual().resp = s_(t.value).trim(); salvar(); return; }
   if (t.id === 'ivXl' && t.files[0]) { const f = t.files[0]; t.value = ''; f.arrayBuffer().then(b => importarInvXlsx(b)).catch(err => aviso('Não consegui ler a planilha: ' + err.message, 'bad')); return; }
-  if (t.dataset.ik) desenharKpisInv();
+  if (t.dataset.ik) { const r = invAtual().linhas[Number(t.dataset.ii)], er = r && invErro(r); if (er) aviso('Linha ' + (Number(t.dataset.ii) + 1) + ': ' + er + '.', 'bad'); desenharKpisInv(); }
 });
 /** Depois de sair de um campo, atualiza só os indicadores (a tabela fica como está, o cursor não sai do lugar). */
 function desenharKpisInv() { const k = document.querySelector('#v-inventario .kpis'); if (!k) return; const d = document.createElement('div'); d.innerHTML = kpisInv(); k.replaceWith(d.firstElementChild); }
+/** F-141 (25/12): pallet com peso mas sem código não entra no total; a tela e o download avisam. */
+const invSemCod = A => A.linhas.filter(r => !r.cod && !vaz(r.bruto)).length;
+/** F-218: líquido zero ou negativo, ou caixas demais num pallet, é erro de digitação: avisa. */
+const invErro = r => { const c = calcInv(r); return c.liq !== null && c.liq <= 0 ? 'peso líquido ' + nf(c.liq, 3) + ' kg (confira bruto, caixas e taras)' : c.cx > 500 ? nf(c.cx, 0) + ' caixas num pallet só' : c.bruto > 2000 ? nf(c.bruto, 0) + ' kg num pallet só' : c.bruto !== null && c.cx > 0 && vaz(r.taraCx) ? 'sem tara de caixa: as caixas não foram descontadas (digite a tara, ou 0 se não houver)' : ''; };
 function kpisInv() { const A = invAtual(), Rs = resumoInv(A.linhas);
-  return kpiStrip([['Pallets', A.linhas.filter(r => r.cod).length, Rs.L.length + ' produto(s)/fornecedor(es)'], ['Caixas', nf(Rs.T.cx, 0), ''], ['Peso bruto', nf(Rs.T.bruto, 1) + ' kg', ''], ['Taras', nf(Rs.T.taraCE + Rs.T.taraPal, 1) + ' kg', 'caixas + emb. + paletes'], ['Peso líquido', nf(Rs.T.liq, 1) + ' kg', Rs.T.cx ? nf(Rs.T.liq / Math.max(1, Rs.T.cx), 3) + ' kg/cx' : ''], ['Falta pesar', Rs.T.falta, Rs.T.falta ? 'pallet(s) sem peso bruto' : 'tudo pesado', Rs.T.falta ? 'warn' : '']]); }
+  const sc = invSemCod(A);
+  return kpiStrip([['Pallets', A.linhas.filter(r => r.cod).length, sc ? '<b class="bad">' + sc + ' com peso e sem código (fora do total)</b>' : A.linhas.some(invErro) ? '<b class="bad">' + A.linhas.filter(invErro).length + ' com peso, caixas ou tara para conferir</b>' : Rs.L.length + ' produto(s)/fornecedor(es)'], ['Caixas', nf(Rs.T.cx, 0), ''], ['Peso bruto', nf(Rs.T.bruto, 1) + ' kg', ''], ['Taras', nf(Rs.T.taraCE + Rs.T.taraPal, 1) + ' kg', 'caixas + emb. + paletes'], ['Peso líquido', nf(Rs.T.liq, 1) + ' kg', Rs.T.cxP ? nf(Rs.T.liq / Rs.T.cxP, 3) + ' kg/cx' : ''], ['Falta pesar', Rs.T.falta, Rs.T.falta ? 'pallet(s) sem peso bruto' : 'tudo pesado', Rs.T.falta ? 'warn' : '']]); }
 $('v-inventario').addEventListener('keydown', e => {
   const t = e.target; if (e.key !== 'Enter' || !t.dataset.ik) return; e.preventDefault();
   const i = Number(t.dataset.ii), k = t.dataset.ik, A = invAtual();
-  if (i + 1 >= A.linhas.length) { const base = A.linhas[i]; novaLinhaInv(base && base.cod ? base : null); desenhar(); focoInv(i + 1, base && base.cod ? (k === 'cod' ? 'bruto' : k) : 'cod'); return; }
+  if (i + 1 >= A.linhas.length) { const base = A.linhas[i];
+    if (base && vaz(base.bruto)) { if (k === 'bruto') aviso('Digite o peso deste pallet antes de abrir o próximo.', 'bad'); else focoInv(i, 'bruto'); return; } novaLinhaInv(base && base.cod ? base : null); desenhar(); focoInv(i + 1, base && base.cod ? (k === 'cod' ? 'bruto' : k) : 'cod'); return; }
   focoInv(i + 1, k);
 });
 $('v-inventario').addEventListener('click', async e => {
@@ -151,6 +158,7 @@ $('v-inventario').addEventListener('click', async e => {
     if (!linhaUsada(r)) { A.linhas.splice(i, 1); salvar(); desenhar(); return; }
     janela('Apagar o pallet ' + (i + 1) + '?', '<p>' + esc((r.prod || r.cod || '') + (r.bruto !== '' ? ' · ' + fmtN(r.bruto, 3) + ' kg' : '')) + '</p>', [['Apagar', 'dng', () => { A.linhas.splice(i, 1); salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
   if (t.id === 'ivBranco') { escolherFolhaBranco(); return; }
+  if ((t.id === 'ivPdf' || t.id === 'ivXls') && invSemCod(A)) aviso(invSemCod(A) + ' pallet(s) com peso e sem código ficaram FORA deste arquivo.', 'bad');
   if (t.id === 'ivPdf') { const doc = gerarPdf([folhaInv(A), folhaInvResumo(A)], 'l'); if (doc) await baixarArquivo('INVENTARIO_' + s_(A.data).replace(/-/g, '') + '.pdf', doc.output('arraybuffer')); return; }
   if (t.id === 'ivXls') { if (!window.XLSX) { aviso(semLib('o gerador de planilha'), 'bad'); return; } await baixarArquivo('INVENTARIO_' + s_(A.data).replace(/-/g, '') + '.xlsx', planilhaInv(A)); return; }
   if (t.id === 'ivArq') { const n = A.linhas.filter(r => r.cod).length;
@@ -189,7 +197,7 @@ function folhaInvResumo(A) {
   const Rs = resumoInv(A.linhas);
   return { titulo: 'Resumo do inventário do açougue', sub: 'Data: ' + br(A.data) + ' · Responsável: ' + (A.resp || '—') + ' · ' + Rs.L.length + ' produto(s)/fornecedor(es)', blocos: [{
     cols: ['Cód.', 'Produto', 'Fornecedor', 'Pallets', 'Caixas', 'Bruto (kg)', 'Tara cx+emb (kg)', 'Tara paletes (kg)', 'Líquido (kg)', 'Kg/cx', 'Falta pesar'], w: [50, 0, 80, 44, 44, 64, 72, 70, 70, 46, 50], num: [3, 4, 5, 6, 7, 8, 9, 10], fonte: 8.5,
-    rows: Rs.L.map(o => R([o.cod, o.prod, o.forn, String(o.pal), nf(o.cx, 0), nf(o.bruto, 3), nf(o.taraCE, 3), nf(o.taraPal, 3), nf(o.liq, 3), o.kgcx === null ? '' : nf(o.kgcx, 3), o.falta ? String(o.falta) : ''])).concat([R(['TOTAL', '', '', String(Rs.T.pal), nf(Rs.T.cx, 0), nf(Rs.T.bruto, 3), nf(Rs.T.taraCE, 3), nf(Rs.T.taraPal, 3), nf(Rs.T.liq, 3), Rs.T.cx ? nf(Rs.T.liq / Rs.T.cx, 3) : '', Rs.T.falta ? String(Rs.T.falta) : ''], 'tot')]) }] };
+    rows: Rs.L.map(o => R([o.cod, o.prod, o.forn, String(o.pal), nf(o.cx, 0), nf(o.bruto, 3), nf(o.taraCE, 3), nf(o.taraPal, 3), nf(o.liq, 3), o.kgcx === null ? '' : nf(o.kgcx, 3), o.falta ? String(o.falta) : ''])).concat([R(['TOTAL', '', '', String(Rs.T.pal), nf(Rs.T.cx, 0), nf(Rs.T.bruto, 3), nf(Rs.T.taraCE, 3), nf(Rs.T.taraPal, 3), nf(Rs.T.liq, 3), Rs.T.cxP ? nf(Rs.T.liq / Rs.T.cxP, 3) : '', Rs.T.falta ? String(Rs.T.falta) : ''], 'tot')]) }] };
 }
 function planilhaInv(A) {
   const wb = XLSX.utils.book_new(), L = A.linhas.filter(r => r.cod), Rs = resumoInv(A.linhas), r3 = v => v === null || v === '' ? '' : Math.round(v * 1000) / 1000;
@@ -197,7 +205,7 @@ function planilhaInv(A) {
     .concat(L.map((r, i) => { const c = calcInv(r); return [i + 1, r.cod, r.prod || '', r.forn || '', c.bruto === null ? '' : c.bruto, c.cx, r.taraCx === '' ? '' : r.taraCx, r.pcs === '' ? '' : r.pcs, r.te === '' ? '' : r.te, c.tPal, r3(c.liq), r3(c.kgcx), r.obs || '']; }));
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(v1), 'Inventário');
   const v2 = [['📦 RESUMO DO INVENTÁRIO DO AÇOUGUE'], ['Data: ' + br(A.data) + '   ·   Responsável: ' + (A.resp || '—') + '   ·   ' + Rs.L.length + ' produto(s)/fornecedor(es)'], ['Cód. interno', 'Produto', 'Fornecedor', 'Pallets', 'Caixas', 'Peso bruto (kg)', 'Tara caixas + emb. (kg)', 'Tara paletes (kg)', 'Peso líquido (kg)', 'Kg líquido/cx', 'Falta pesar']]
-    .concat(Rs.L.map(o => [o.cod, o.prod, o.forn, o.pal, o.cx, r3(o.bruto), r3(o.taraCE), r3(o.taraPal), r3(o.liq), r3(o.kgcx), o.falta || ''])).concat([['TOTAL', '', '', Rs.T.pal, Rs.T.cx, r3(Rs.T.bruto), r3(Rs.T.taraCE), r3(Rs.T.taraPal), r3(Rs.T.liq), Rs.T.cx ? r3(Rs.T.liq / Rs.T.cx) : '', Rs.T.falta || '']]);
+    .concat(Rs.L.map(o => [o.cod, o.prod, o.forn, o.pal, o.cx, r3(o.bruto), r3(o.taraCE), r3(o.taraPal), r3(o.liq), r3(o.kgcx), o.falta || ''])).concat([['TOTAL', '', '', Rs.T.pal, Rs.T.cx, r3(Rs.T.bruto), r3(Rs.T.taraCE), r3(Rs.T.taraPal), r3(Rs.T.liq), Rs.T.cxP ? r3(Rs.T.liq / Rs.T.cxP) : '', Rs.T.falta || '']]);
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(v2), 'Inventário — resumo');
   return XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
 }

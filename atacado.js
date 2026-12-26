@@ -38,19 +38,25 @@ function extrairAtacado(pgs) {
 function atacImportar(r, arquivo) {
   S.atac = S.atac || {}; S.lojasNome = Object.assign(S.lojasNome || {}, r.nomes);
   const ja = !!S.atac[r.pedido];
-  S.atac[r.pedido] = { pedido: r.pedido, forn: r.forn, emissao: r.emissao, arquivo, cd: false, itens: r.prods.map(p => ({ cod: p.plu || p.ref || ('AT' + r.pedido), prod: p.prod, emb: p.emb, ref: p.ref, plu: p.plu, totalPdf: p.totalPdf, pdf: p.pdf, cx: Object.assign({}, p.pdf), fora: {} })) };
+  // F-089 (20/12): importar de novo um pedido que foi tirado desfaz o "tirado do dia" dele (ele volta para a separação)
+  const daqui = x => x.ped === r.pedido || s_(x.motivo).indexOf('pedido ' + r.pedido + ' tirado do dia') >= 0 || s_(x.motivo).indexOf('desmarcada (pedido ' + r.pedido + ')') >= 0;
+  if ((S.excl || []).some(daqui)) S.excl = S.excl.filter(x => !daqui(x));
+  S.atac[r.pedido] = { subst: ja ? new Date().toISOString() : '', pedido: r.pedido, forn: r.forn, emissao: r.emissao, arquivo, cd: false, itens: r.prods.map(p => ({ cod: p.plu || p.ref || ('AT' + r.pedido), prod: p.prod, emb: p.emb, ref: p.ref, plu: p.plu, totalPdf: p.totalPdf, pdf: p.pdf, cx: Object.assign({}, p.pdf), fora: {} })) };
   atacAplicar(r.pedido); return ja;
 }
 /** Refaz as linhas de pedido do dia a partir do que está na tela de atacado (caixas, lojas marcadas, CD). */
 function atacAplicar(ped) {
   const A = S.atac[ped]; S.recs = S.recs.filter(r => !(r.atac && r.pre === ped));
+  const daPre = codsDaPre();
   A.itens.forEach(p => {
-    const d = dec(p.cod); if (!d.tipo) d.tipo = 'unidade'; if (vaz(d.uncx)) d.uncx = 1; d.atac = 1;
+    const d = dec(codDoAtac(p.cod, daPre)); if (!d.tipo) d.tipo = 'unidade'; if (vaz(d.uncx)) d.uncx = 1; d.atac = 1;
     ordL(p.cx).forEach(l => { const q = n_(p.cx[l]); if (!(q > 0) || p.fora[l]) return;
       S.recs.push({ pre: ped, orig: 'AT', dest: l, cod: p.cod, gtin: p.plu || '', prod: p.prod, qPed: q, atac: 1 }); });
   });
   mudou();
 }
+/** Produto da pré-transferência de hoje com este código (F-061: o do atacado fica separado e a tela avisa). */
+const naPre = c => (S.recs.find(r => !r.atac && r.cod === c && n_(r.qPed) > 0) || {}).prod || '';
 /* ---------- tela ---------- */
 TELAS.atacado = function () {
   const L = Object.values(S.atac || {});
@@ -60,45 +66,63 @@ TELAS.atacado = function () {
   if (!L.length) { $('v-atacado').innerHTML = h + semDados('Nenhum pedido de atacado importado hoje.'); return; }
   L.forEach(A => {
     h += '<div class="card pad" style="margin-bottom:14px"><div class="dvh" style="justify-content:space-between"><div><h2 style="margin:0">Pedido ' + esc(A.pedido) + '</h2><span class="hint">' + esc(A.forn) + (A.emissao ? ' · emissão ' + esc(A.emissao) : '') + (A.arquivo ? ' · ' + esc(A.arquivo) : '') + '</span></div>' +
-      '<div class="dvh"><button class="bt sm dng" data-at="del" data-p="' + esc(A.pedido) + '">Tirar este pedido do dia</button></div></div>';
+      '<div class="dvh"><button class="bt sm dng" data-at="del" data-p="' + esc(A.pedido) + '">Tirar este pedido do dia</button></div></div>' +
+      (A.subst ? '<div class="al"><span class="dot bad"></span><span>Este PDF foi importado de novo às ' + esc(new Date(A.subst).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })) + ' e substituiu o pedido: as correções de antes (caixas, lojas desmarcadas, Cód. interno) voltaram ao que está no PDF. Confira de novo.</span></div>' : '');
     A.itens.forEach((p, k) => {
       const ls = [...new Set(Object.keys(p.pdf).concat(Object.keys(p.cx)))].sort((a, b) => Number(a) - Number(b));
       const somaPdf = Object.values(p.pdf).reduce((a, b) => a + b, 0), somaSep = ls.reduce((t, l) => t + (p.fora[l] ? 0 : n_(p.cx[l])), 0), somaTela = ls.reduce((t, l) => t + n_(p.cx[l]), 0);
       const okPdf = p.totalPdf == null || Math.abs(somaPdf - p.totalPdf) < 0.001, mud = ls.some(l => n_(p.cx[l]) !== n_(p.pdf[l]));
       const a = 'data-p="' + esc(A.pedido) + '" data-k="' + k + '"';
-      h += '<h3>' + esc(p.prod) + '</h3><div class="flds"><label class="f">Cód. interno<input class="in" ' + a + ' data-af="cod" value="' + esc(p.cod) + '"></label><span class="hint">Embalagem: ' + esc(p.emb || '—') + (p.ref ? ' · ref. fornecedor ' + esc(p.ref) : '') + (p.plu ? ' · PLU ' + esc(p.plu) : '') + '</span></div>' +
+      h += '<h3>' + esc(p.prod) + '</h3><div class="flds"><label class="f">Cód. interno<input class="in" style="width:17ch" ' + a + ' data-af="cod" value="' + esc(p.cod) + '"></label>' + (naPre(p.cod) ? '<span class="st w">Mesmo código de ' + esc(naPre(p.cod)) + ' (pré de hoje): fica separado — confira</span>' : '') + '<span class="hint">Embalagem: ' + esc(p.emb || '—') + (p.ref ? ' · ref. fornecedor ' + esc(p.ref) : '') + (p.plu ? ' · PLU ' + esc(p.plu) : '') + '</span></div>' +
         '<p>' + (okPdf ? '<span class="st ok">Leitura confere com o total do PDF: ' + nf(somaPdf) + ' cx</span>' : '<span class="st bad">Li ' + nf(somaPdf) + ' cx, o PDF diz ' + nf(p.totalPdf) + ' — confira loja por loja</span>') +
         (mud ? ' <span class="st w">alterado: ' + nf(somaTela) + ' cx na tela</span>' : '') + ' <b>Vai separar: ' + nf(somaSep) + ' cx</b></p>' +
         '<div class="tw"><table class="lt"><thead><tr><th>Separar</th><th>Loja</th><th>Nome</th><th class="n">No PDF</th><th>Caixas</th><th></th></tr></thead><tbody>' +
         ls.map(l => { const fora = !!p.fora[l], dif = n_(p.cx[l]) !== n_(p.pdf[l]), el = esc(l);
           return '<tr class="' + (dif ? 'mx' : '') + '"' + (fora ? ' style="opacity:.5"' : '') + '><td><input type="checkbox" ' + a + ' data-al="' + el + '" data-af="sel"' + (fora ? '' : ' checked') + ' aria-label="Separar para a loja ' + el + '"></td><td>Loja ' + el + '</td><td>' + esc((S.lojasNome || {})[l] || '') + '</td><td class="n">' + (p.pdf[l] === undefined ? '—' : nf(p.pdf[l])) + '</td>' +
             '<td><button class="pm" ' + a + ' data-al="' + el + '" data-at="m">−</button> <input class="in" inputmode="numeric" ' + a + ' data-al="' + el + '" data-af="cx" value="' + esc(vaz(p.cx[l]) ? '' : p.cx[l]) + '"> <button class="pm" ' + a + ' data-al="' + el + '" data-at="p">+</button></td><td>' + (dif ? '<button class="ac" ' + a + ' data-al="' + el + '" data-at="volta">Voltar ao PDF (' + nf(p.pdf[l] || 0) + ')</button>' : '') + '</td></tr>'; }).join('') +
-        '</tbody></table></div><div class="flds" style="margin-top:8px"><label class="f">Adicionar loja<input class="in" id="nl_' + esc(A.pedido) + '_' + k + '" inputmode="numeric" placeholder="nº"></label><label class="f">Caixas<input class="in" id="nq_' + esc(A.pedido) + '_' + k + '" inputmode="numeric"></label><button class="bt sm" ' + a + ' data-at="add">Adicionar</button><button class="bt sm" ' + a + ' data-at="tudoPdf">Voltar tudo ao PDF</button></div>';
+        '</tbody></table></div><div class="flds" style="margin-top:8px"><label class="f">Adicionar loja<input class="in" id="nl_' + esc(A.pedido) + '_' + k + '" inputmode="numeric" placeholder="nº" list="atLojasDl" autocomplete="off"></label><label class="f">Caixas<input class="in" id="nq_' + esc(A.pedido) + '_' + k + '" inputmode="numeric"></label><button class="bt sm" ' + a + ' data-at="add">Adicionar</button><button class="bt sm" ' + a + ' data-at="tudoPdf">Voltar tudo ao PDF</button></div>';
     });
     h += '</div>';
   });
+  h += '<datalist id="atLojasDl">' + atLojasDia().map(l => '<option value="' + esc(l) + '">' + esc((S.lojasNome || {})[l] || ('Loja ' + l)) + '</option>').join('') + '</datalist>';
   $('v-atacado').innerHTML = h;
 };
+// Enter nas Caixas do "Adicionar loja" adiciona (antes não fazia nada) e o cursor volta ao nº da loja, para a próxima (F-064, 19/12)
+$('v-atacado').addEventListener('keydown', e => {
+  const t = e.target; if (e.key !== 'Enter' || e.ctrlKey || e.altKey || e.shiftKey || !t.id || t.id.indexOf('nq_') !== 0) return;
+  const b = t.closest('.flds') && t.closest('.flds').querySelector('[data-at="add"]'); if (!b) return;
+  e.preventDefault(); const nl = 'nl_' + t.id.slice(3); b.click(); const n = $(nl); if (n && !n.value) n.focus();
+});
+/** Lojas com pedido hoje (pré-transferência e atacado), para a lista do 'Adicionar loja' (F-065). */
+function atLojasDia() { return ordL(Object.fromEntries((S.recs || []).map(r => [String(r.dest), 1]))); }
 function atacItem(t) { const A = S.atac[t.dataset.p]; return { A, p: A && A.itens[Number(t.dataset.k)] }; }
 $('v-atacado').addEventListener('click', e => {
   const t = e.target.closest('[data-at]'); if (!t) return; const at = t.dataset.at, { A, p } = atacItem(t);
   if (at === 'del') { janela('Tirar o pedido ' + A.pedido + ' do dia?', '<p>As caixas deste pedido saem da Triagem e das folhas de hoje.</p>', [['Tirar', 'dng', () => { const q = { por: quemAgora(), em: new Date().toISOString() }; S.excl = S.excl || [];
-    A.itens.forEach(p => ordL(p.cx).forEach(l => { if (n_(p.cx[l]) > 0 && !p.fora[l]) S.excl.push({ loja: l, cod: p.cod, prod: p.prod, q: nf(n_(p.cx[l])) + ' cx', motivo: 'Atacado: pedido ' + A.pedido + ' tirado do dia', por: q.por, em: q.em }); }));
+    A.itens.forEach((p, k) => ordL(p.cx).forEach(l => { if (!(n_(p.cx[l]) > 0)) return;
+      // F-088 (20/12): a loja que já estava desmarcada continua registrada como desmarcada (com quem e quando), não some
+      if (p.fora[l]) { const qd = (S.quem || {})['af|' + A.pedido + '|' + k + '|' + l] || q; S.excl.push({ loja: l, cod: p.cod, prod: p.prod, q: nf(n_(p.cx[l])) + ' cx', motivo: 'Atacado: loja desmarcada (pedido ' + A.pedido + ')', por: qd.por, em: qd.em, ped: A.pedido }); return; }
+      S.excl.push({ loja: l, cod: p.cod, prod: p.prod, q: nf(n_(p.cx[l])) + ' cx', motivo: 'Atacado: pedido ' + A.pedido + ' tirado do dia', por: q.por, em: q.em, ped: A.pedido }); }));
     S.recs = S.recs.filter(r => !(r.atac && r.pre === A.pedido)); delete S.atac[A.pedido]; mudou(); desenhar(); }], ['Cancelar', '', null]]); return; }
   const l = t.dataset.al;
   if (at === 'm' || at === 'p') p.cx[l] = Math.max(0, n_(p.cx[l]) + (at === 'p' ? 1 : -1));
   else if (at === 'volta') p.cx[l] = p.pdf[l] || 0;
   else if (at === 'tudoPdf') { p.cx = Object.assign({}, p.pdf); p.fora = {}; }
-  else if (at === 'add') { const nl = String(Number($('nl_' + A.pedido + '_' + t.dataset.k).value)), q = numV($('nq_' + A.pedido + '_' + t.dataset.k).value);
-    if (!(Number(nl) > 0) || !(q > 0)) { aviso('Informe o número da loja e as caixas.', 'bad'); return; } p.cx[nl] = (n_(p.cx[nl]) || 0) + q; delete p.fora[nl]; }
+  else if (at === 'add') { const nl = String(Number($('nl_' + A.pedido + '_' + t.dataset.k).value)), q = numQ($('nq_' + A.pedido + '_' + t.dataset.k).value);
+    if (!(Number(nl) > 0) || !(q > 0)) { aviso('Informe o número da loja e as caixas.', 'bad'); return; }
+    const poe = () => { p.cx[nl] = (n_(p.cx[nl]) || 0) + q; delete p.fora[nl]; atacAplicar(A.pedido); desenhar(); };
+    // F-065 (20/12): loja que não tem pedido hoje pede confirmação (ex.: 122 no lugar de 12)
+    if (atLojasDia().indexOf(nl) < 0) { janela('A loja ' + nl + ' não tem pedido hoje', '<p>Nenhum pedido de hoje vai para a loja ' + esc(nl) + '. Confira o número: é ela mesmo?</p>', [['Adicionar a loja ' + nl, 'dng', poe], ['Cancelar', '', null]]); return; }
+    poe(); return; }
   atacAplicar(A.pedido); desenhar();
 });
 $('v-atacado').addEventListener('change', async e => {
   const t = e.target;
   if (t.id === 'atArq') { await importarArquivos([...t.files]); t.value = ''; return; }
   if (!t.dataset.af || !t.dataset.p) return; const { A, p } = atacItem(t), l = t.dataset.al;
-  if (t.dataset.af === 'cx') { const v = numV(t.value); p.cx[l] = v === '' || v < 0 ? 0 : Math.floor(v); }
+  if (t.dataset.af === 'cx') { const v = numQ(t.value); if (!vaz(s_(t.value).trim()) && !(v !== '' && v >= 0 && Number.isInteger(v))) { aviso('Caixas: só número inteiro (ex.: 12). O número de antes continua.', 'bad'); desenhar(); return; } p.cx[l] = v === '' ? 0 : v; }   // F-062 (20/12)
   else if (t.dataset.af === 'sel') { if (t.checked) delete p.fora[l]; else p.fora[l] = 1; marcarQuem('af|' + t.dataset.p + '|' + t.dataset.k + '|' + l, !t.checked); }
-  else if (t.dataset.af === 'cod') { const novo = cod_(t.value); if (!novo) { desenhar(); return; } const vel = S.dec[p.cod]; if (vel && !S.dec[novo]) S.dec[novo] = vel; p.cod = novo; }
+  else if (t.dataset.af === 'cod') { const novo = cod_(t.value); if (!novo) { desenhar(); return; } const daPre = codsDaPre(), vel = S.dec[codDoAtac(p.cod, daPre)], k = codDoAtac(novo, daPre); if (vel && !S.dec[k]) S.dec[k] = vel; p.cod = novo;
+    if (daPre.has(novo)) aviso('Já existe um produto com o código ' + novo + ' na pré de hoje (' + naPre(novo) + '). O do atacado fica separado: confira se o código está certo.', 'bad'); }
   atacAplicar(A.pedido); desenhar();
 });

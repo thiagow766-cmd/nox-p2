@@ -101,6 +101,7 @@ table.lt{width:100%;border-collapse:collapse;font-size:13px}
 .st.fora{color:var(--fora);background:var(--foraSoft);border-color:var(--fora);white-space:normal}td.sit{min-width:150px;white-space:normal}
 .leg-peso{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lp{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:4px}.lp::before{content:"";width:10px;height:10px;border-radius:2px}.lp.falta{background:var(--y)}.lp.falta::before{background:var(--amb)}.lp.fora{background:var(--foraSoft)}.lp.fora::before{background:var(--fora)}.lp.neg{background:var(--badSoft)}.lp.neg::before{background:var(--bad)}
 .lt tr.tot td{font-weight:600;background:var(--pane2)}
+.altq,.altav{padding:6px 14px 10px}
 .lt td.ok{color:var(--ok);font-weight:600}.lt td.bd{color:var(--bad);font-weight:600}
 .lt.inv .in{text-align:left;padding:3px 6px}.lt.inv .in.nm{text-align:right}.lt.inv .in.auto{background:var(--pane2);color:var(--mute);border-style:dashed}.lt.inv td{padding:3px 4px}.lt.inv th{white-space:normal;line-height:1.25;vertical-align:bottom;padding:6px 4px;max-width:90px}
 .lt input[type=checkbox]{width:16px;height:16px;accent-color:var(--acc)}
@@ -137,7 +138,7 @@ div.al{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1p
 .sheet table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:8px}
 .sheet th{background:#e6e6e6;border:1px solid #111;padding:4px 6px;text-align:left}
 .sheet td{border:1px solid #111;padding:5px 6px;height:24px}.sheet td.n{text-align:right;white-space:nowrap}
-.sheet tr.pz td{background:#f2f2f2;color:#555}.sheet tr.sub td{background:#d9d9d9;font-weight:700}
+.sheet tr td.alt{background:#1e1e1e;color:#fff;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sheet tr td.cz{color:#7a7a7a}.sheet tr.pz td{background:#f2f2f2;color:#555}.sheet tr.sub td{background:#d9d9d9;font-weight:700}
 .sheet .ft{margin-top:14px;font-size:10px;color:#444;display:flex;justify-content:space-between}
 .note{font-size:12px;color:var(--mute);margin-top:8px}
 /* janelas e avisos */
@@ -212,6 +213,9 @@ svg.ch{width:100%;height:auto;display:block}.ch text{fill:var(--mute);font-size:
 td.quem{white-space:normal}td.quem .ac{padding:2px 6px;font-size:11px;margin:1px}
 .relg{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}@media(max-width:1250px){.relg{grid-template-columns:minmax(0,1fr)}}.sheet.rel{width:auto;max-width:794px;min-height:0;zoom:1}.sheet.rel h3{margin:14px 0 6px}.chk{display:inline-flex;gap:5px;align-items:center;font-size:13px;color:var(--ink2)}
 .sepeq .ac{border:1px solid var(--line);background:var(--pane);border-radius:6px;color:var(--ink2);cursor:pointer}.sepeq .ac.on{background:var(--okSoft);border-color:var(--ok);color:var(--ok);font-weight:600}
+/* "Pular para a tela" (18/12): fica fora da tela e aparece no canto quando o Tab chega nele */
+section[id^="v-"]:focus{outline:none}
+.pular{position:fixed;left:8px;top:-60px;z-index:1000;padding:8px 14px;border-radius:6px;border:2px solid var(--acc);background:var(--pane);color:var(--ink);font-weight:600}.pular:focus{top:8px}
 /* menu lateral recolhido: só ícones; abre por cima ao passar o mouse */
 .menutog{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);border-radius:6px;background:var(--pane);color:var(--ink2)}.menutog:hover{background:var(--pane2)}
 /* menu escondido (12/12): some e aparece quando o mouse encosta na borda esquerda; fica uma faixa fina de 8px como aviso */
@@ -222,9 +226,9 @@ td.quem{white-space:normal}td.quem .ac{padding:2px 6px;font-size:11px;margin:1px
 /* só ícones: trilho estreito, abre por cima com o mouse */
 @media(min-width:861px){.app.icones{grid-template-columns:52px minmax(0,1fr)}
 .app.icones .side{width:52px;padding:14px 6px;z-index:40;transition:width .15s ease,box-shadow .15s ease;overflow-x:hidden}
-.app.icones .side:hover{width:250px;padding:16px 12px;box-shadow:8px 0 24px rgba(0,0,0,.28)}
-.app.icones .side:not(:hover) .brand b,.app.icones .side:not(:hover)>.tag,.app.icones .side:not(:hover) .nav h4,.app.icones .side:not(:hover) .foot,.app.icones .side:not(:hover) .nav a em{display:none}
-.app.icones .side:not(:hover) .nav a{font-size:0;justify-content:center;padding:6px 0;gap:0}.app.icones .side:not(:hover) .nav{gap:2px;margin-top:10px}.app.icones .side .nav a{white-space:nowrap}.app.icones .side:hover .nav a{white-space:normal}}
+.app.icones .side:hover,.app.icones .side:has(:focus-visible){width:250px;padding:16px 12px;box-shadow:8px 0 24px rgba(0,0,0,.28)}
+.app.icones .side:not(:hover):not(:has(:focus-visible)) .brand b,.app.icones .side:not(:hover):not(:has(:focus-visible))>.tag,.app.icones .side:not(:hover):not(:has(:focus-visible)) .nav h4,.app.icones .side:not(:hover):not(:has(:focus-visible)) .foot,.app.icones .side:not(:hover):not(:has(:focus-visible)) .nav a em{display:none}
+.app.icones .side:not(:hover):not(:has(:focus-visible)) .nav a{font-size:0;justify-content:center;padding:6px 0;gap:0}.app.icones .side:not(:hover):not(:has(:focus-visible)) .nav{gap:2px;margin-top:10px}.app.icones .side .nav a{white-space:nowrap}.app.icones .side:hover .nav a,.app.icones .side:has(:focus-visible) .nav a{white-space:normal}}
 @media(prefers-reduced-motion:reduce){.app.mini .side,.app.icones .side{transition:none}}
 /* abertura (13/12): nada do app aparece antes do login — fica só esta tela até os dados abrirem e a pessoa entrar */
 html.ab .app{visibility:hidden}
@@ -296,8 +300,8 @@ body.segon .app{filter:blur(14px);pointer-events:none;user-select:none}
 .segmsg{min-height:18px;margin:0;color:var(--bad);font-size:13px}.segbox .lk{background:none;border:0;color:var(--acc);margin-top:10px;cursor:pointer;padding:0}
 
 /* Mapa de calor e 3D */
-.hm{overflow:auto}.hm table{border-collapse:separate;border-spacing:2px;font-size:11.5px}.hm th{font-weight:600;color:var(--mute);padding:2px 4px;text-align:center}.hm td{min-width:26px;height:24px;text-align:center;border-radius:4px;color:var(--ink);background:var(--pane2);cursor:default}.hm td[data-hm]{cursor:pointer}.hm td[data-hm]:hover{outline:2px solid var(--amb)}
-.pp3d{height:340px}.pp3d canvas{display:block;width:100%!important}
+.hm{overflow:auto}.hm table{border-collapse:separate;border-spacing:2px;font-size:11.5px}.hm th{font-weight:600;color:var(--mute);padding:2px 4px;text-align:center}.hm td{min-width:26px;height:24px;text-align:center;border-radius:4px;color:var(--ink);background:var(--pane2);cursor:default}.hm td[data-hm]{cursor:pointer}#v-cadastros tr:focus{outline:3px solid var(--amb);outline-offset:-3px}tr[data-dv]:focus-visible{outline:3px solid var(--amb);outline-offset:-3px}.hm td[data-hm]:hover{outline:2px solid var(--amb)}.hm td[data-hm]:focus-visible{outline:3px solid var(--amb)!important;outline-offset:0!important;box-shadow:inset 0 0 0 2px var(--ink)}
+.pp3d{height:340px}#stage:focus-visible::after{content:'';position:absolute;inset:0;border:3px solid #7FB2FF;border-radius:8px;pointer-events:none;z-index:3}#stage .dica3d{position:absolute;left:14px;top:8px;z-index:1;font-size:11px;opacity:.75;pointer-events:none}.pp3d canvas{display:block;width:100%!important}
 /* Modo TV */
 #tvTela{position:fixed;inset:0;z-index:900;background:#0B1222;color:#E6E9EE;display:flex;flex-direction:column;padding:2.2vh 3vw;font-size:clamp(14px,1.5vw,30px);--ink:#E6E9EE;--mute:#9AA6BC;--line:#26324A;--pane2:#141D31;--acc:#5B8FD6;--amb:#E0A030;--ok:#4CC38A;--bad:#F07167}
 #tvTela[hidden]{display:none}body.tvon{overflow:hidden}
@@ -396,3 +400,28 @@ html.cpOn .cpc,html.cpOn td.cpTd{cursor:copy}html.cpOn .cpc{text-decoration:unde
 /* Sistema de pontuação separado por função (v0.29.6) */
 .ptGrT td{background:var(--accSoft);color:var(--acc);padding-top:10px;padding-bottom:8px;font-size:13.5px;letter-spacing:.2px}
 .ptGrT td .hint{color:var(--ink2)}
+
+/* F-016 (20/12): o que o app esconde fica escondido, mesmo com estilo próprio (.bt, .ac…) */
+[hidden]{display:none!important}
+
+/* F-072 (20/12): quantidade que não é número fica marcada até ser corrigida */
+input.in[aria-invalid="true"]{border-color:#c62828;box-shadow:0 0 0 2px rgba(198,40,40,.35)}
+
+/* item 20 (dono, 25/12): a tabela do Rendimento cabe em monitor de 1536 px */
+.lt.rdTab td,.lt.rdTab th{padding-left:4px;padding-right:4px}.lt.rdTab th{white-space:normal;line-height:1.2;vertical-align:bottom}.lt.rdTab .in{padding:3px 5px}
+.lt.rdTab input[data-rc$=".cod"]{width:66px!important}.lt.rdTab input[data-rc$=".pct"],.lt.rdTab input[data-rc$=".coef"],.lt.rdTab input[data-rc$=".preco"]{width:66px!important}.lt.rdTab input[data-rc$=".loja"]{width:44px!important}.lt.rdTab input[data-rc$=".quem"]{width:112px!important}
+@media(max-width:1700px){.lt.rdTab{font-size:12px}.lt.rdTab input[data-rc$=".n"]{width:192px!important}}
+/* item 18: no Pallets 3D a amarração fica num quadro ao lado, sem tampar o desenho */
+@media(min-width:900px){.stage.comLeg canvas{width:calc(100% - 314px)}.stage.comLeg .cap{right:328px}}
+/* item 13: Ctrl+P imprime só as páginas da folha */
+#impArea{display:none}@media print{body:has(#impArea)>*:not(#impArea){display:none!important}body:has(#impArea){background:#fff;margin:0}#impArea{display:block}#impArea canvas{display:block;width:100%;height:auto;break-after:page}#impArea canvas:last-of-type{break-after:auto}}
+/* Rendimento em tela de 1280: aperta as margens para a tabela caber e o nome não cortar */
+@media(max-width:1400px){.lt.rdTab td,.lt.rdTab th{padding-left:2px;padding-right:2px}.lt.rdTab input[data-rc$=".pct"],.lt.rdTab input[data-rc$=".coef"],.lt.rdTab input[data-rc$=".preco"]{width:58px!important}.lt.rdTab input[data-rc$=".cod"]{width:58px!important}.lt.rdTab input[data-rc$=".n"]{width:190px!important}.lt.rdTab input[data-rc$=".loja"]{width:40px!important}}
+@media(max-width:1700px){.lt.rdTab input[data-rc$=".quem"]{width:126px!important}}
+
+/* cabeçalho fixo nas tabelas longas (Pesagem e Cadastros) */
+#v-peso .tw,#v-cadastros .tw{max-height:72vh;overflow:auto}
+#v-peso .tw thead th,#v-cadastros .tw thead th{position:sticky;top:0;z-index:2;background:var(--pane)}
+
+/* celular: o menu vira uma faixa que arrasta para o lado, em vez de ocupar meia tela */
+@media(max-width:600px){.nav{flex-wrap:nowrap;overflow-x:auto}.nav>*{flex:none}.topbar{flex-wrap:wrap;height:auto}}

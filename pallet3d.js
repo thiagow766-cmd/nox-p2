@@ -8,16 +8,20 @@ function paraPallet() { return itens().filter(i => (i.tipo === 'unidade' || i.ti
 TELAS.pallets = function () {
   const L = paraPallet(); if (!sel3d || !L.find(i => i.cod === sel3d)) sel3d = L[0] ? L[0].cod : null;
   $('plist').innerHTML = L.length ? L.map((i, k) => { const a = amarracao(i.lay); return '<button data-p="' + esc(i.cod) + '" class="' + (i.cod === sel3d && modo3d === 'prod' ? 'on' : '') + '"><span class="sw" style="background:' + CORES3D[k % CORES3D.length] + '"></span><span><b>' + esc(i.prod) + '</b><br><small class="hint">' + nf(i.calc.cx) + ' cx · ' + esc(palTxt(i.calc)) + ' · ' + (a.amarrada ? 'amarrada' : 'colunar') + '</small></span></button>'; }).join('') : '<div class="empty">Nenhum produto com amarração e caixas. Complete a Triagem primeiro.</div>';
+  palGeral();
+  { const fora = itens().filter(i => (i.tipo === 'unidade' || i.tipo === 'peso') && !L.some(x => x.cod === i.cod));   // F-130: dizer o que não entrou na conta
+    if (fora.length) $('plist').innerHTML += '<div class="hint" style="padding:10px"><b>' + fora.length + ' produto(s) fora da conta</b> (falta amarração ou caixas; complete na <a href="#triagem">Triagem</a>): ' + fora.map(i => esc(i.prod)).join(', ') + '</div>'; }
   document.querySelectorAll('#modo3d button').forEach(b => b.classList.toggle('on', b.dataset.m === modo3d));
   let leg = $('amarrLeg'); if (!leg) { leg = document.createElement('div'); leg.id = 'amarrLeg'; leg.className = 'amarr'; $('stage').appendChild(leg); }
   if (!window.THREE) { $('cap1').textContent = semLib('o 3D'); return; }
   if (!cena3d) { cena3d = criarCena(); window.cena3d = cena3d; }
   const grupos = modo3d === 'prod' ? L.filter(i => i.cod === sel3d) : L;
+  $('stage').classList.toggle('comLeg', modo3d === 'prod' && !!grupos[0]);   // antes de desenhar, para a largura já ser a certa
   cena3d.montar(grupos.map(i => ({ i, cor: CORES3D[L.indexOf(i) % CORES3D.length] })), modo3d === 'prod');
   if (modo3d === 'prod' && grupos[0]) {
     const g = grupos[0], a = amarracao(g.lay), cor = CORES3D[L.indexOf(g) % CORES3D.length];
     $('cap1').innerHTML = '<b>' + esc(g.prod) + '</b> · ' + nf(g.calc.cx) + ' cx';
-    $('cap2').textContent = palTxt(g.calc) + ' · ' + Math.floor(g.lay) + ' cx por camada × ' + Math.floor(g.alt) + ' camadas' + (g.calc.n > 1 ? ' · na tela: 1 pallet cheio (os outros ' + (g.calc.n - 1) + ' são iguais)' + (g.calc.rest ? ' + o incompleto' : '') : '');
+    $('cap2').textContent = palTxt(g.calc) + ' · ' + Math.floor(g.lay) + ' cx por camada × ' + Math.floor(g.alt) + ' camadas' + (g.calc.n > 1 ? ' · na tela: 1 pallet cheio ' + (g.calc.n === 2 ? '(o outro é igual)' : '(os outros ' + (g.calc.n - 1) + ' são iguais)') + (g.calc.rest ? ' + o incompleto' : '') : '');
     leg.hidden = false;
     leg.innerHTML = '<b>' + a.nome + '</b><span class="hint">' + esc(a.desc) + '</span>' +
       '<div class="amarr-c"><figure>' + amarrSvg(a.A, 120, cor) + '<figcaption>Camadas 1, 3, 5…</figcaption></figure>' +
@@ -28,6 +32,22 @@ TELAS.pallets = function () {
     const np = L.reduce((t, i) => t + i.calc.n + (i.calc.rest ? 1 : 0), 0); $('cap1').innerHTML = '<b>Dia inteiro</b> · ' + L.length + ' produtos'; $('cap2').textContent = np + ' pallets · ' + nf(L.reduce((t, i) => t + i.calc.cx, 0)) + ' caixas';
   }
 };
+/* Visão geral por loja e caminhão (pedido do dono, 25/12): o maior caminhão da empresa leva 15 paletes; vale para todos (editável). */
+const CAM_CAP = 15;
+const camCap = () => (M && M.caminhao && M.caminhao.max > 0) ? M.caminhao.max : CAM_CAP;
+function palGeral() {
+  let box = $('palGeral'); if (!box) { box = document.createElement('div'); box.id = 'palGeral'; $('v-pallets').appendChild(box); }
+  const lojas = ordL(Object.fromEntries(itens().flatMap(i => Object.keys(i.lojas)).map(l => [l, 1]))); if (!lojas.length) { box.innerHTML = ''; return; }
+  const cap = camCap(); let tot = 0, inc = false;
+  const L = lojas.map(l => { estimativaPaletes(l); const e = estimativaPaletes.ult; tot += e.total; inc = inc || e.incompleto; return { l, n: e.total, inc: e.incompleto }; });
+  const cam = n => Math.ceil(n / cap), grande = L.filter(x => x.n > cap);
+  box.innerHTML = '<div class="card" style="margin-top:16px"><div class="hd"><h3>Visão geral: paletes por loja e carregamento</h3><span class="sub">estimativa pela amarração, não é a contagem · palete PBR 1,20 × 1,00 m</span></div><div class="bd"><div class="bar" style="margin:0"><label class="f">Paletes que cabem no caminhão<input class="in" id="camCap" inputmode="numeric" value="' + cap + '" style="width:90px"></label><span>Total: <b>' + (inc ? 'pelo menos ' : 'cerca de ') + tot + ' paletes</b> · ' + cam(tot) + ' caminhão(ões)</span></div>' +
+    (grande.length ? '<p class="msg bad">Risco no carregamento: ' + grande.map(x => 'a loja ' + esc(x.l) + ' tem ' + x.n + ' paletes e não cabe em um caminhão só').join('; ') + '.</p>' : '') + (inc ? '<p class="hint">“Pelo menos” = falta amarração, caixas, transferência ou frigorífico em alguma loja; os nomes estão no rodapé da Folha da balança.</p>' : '') + '</div>' +
+    '<div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Loja</th><th class="n">Paletes</th><th class="n">Ocupa do caminhão</th></tr></thead><tbody>' + L.map(x => '<tr><td>' + esc(x.l) + '</td><td class="n">' + (x.inc ? '≥ ' : '') + x.n + '</td><td class="n">' + nf(x.n / cap * 100, 0) + '%</td></tr>').join('') + '</tbody></table></div></div>';
+}
+$('v-pallets').addEventListener('change', e => { if (e.target.id !== 'camCap') return; const v = numV(e.target.value);
+  if (Number.isInteger(v) && v >= 1 && v <= 60) { (M.caminhao = M.caminhao || {}).max = v; mudou(); } else aviso('Paletes que cabem no caminhão: um número inteiro de 1 a 60.', 'bad');
+  setTimeout(() => { const ali = document.activeElement && document.activeElement.id === 'camCap'; palGeral(); if (ali && $('camCap')) $('camCap').focus(); }, 0); });   // o Tab sai do campo antes de redesenhar
 $('plist').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; sel3d = b.dataset.p; modo3d = 'prod'; desenhar(); });
 $('modo3d').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; modo3d = b.dataset.m; desenhar(); });
 
@@ -37,7 +57,7 @@ function criarCena() {
   const chao = new T.Mesh(new T.PlaneGeometry(400, 400), new T.MeshLambertMaterial({ color: 0x1D2A52 })); chao.rotation.x = -Math.PI / 2; sc.add(chao);
   let grp = null, th = 0.8, ph = 1.0, R = 4; const alvo = new T.Vector3();
   function cores() { chao.material.color.set(document.documentElement.dataset.theme === 'light' ? 0xC9D1E6 : 0x1D2A52); draw(); }
-  function draw() { const W = st.clientWidth, H = st.clientHeight; if (!W || !H) return; rd.setSize(W, H, false); cam.aspect = W / Math.max(1, H); cam.updateProjectionMatrix();
+  function draw() { const W = cv.clientWidth, H = st.clientHeight; if (!W || !H) return; rd.setSize(W, H, false); cam.aspect = W / Math.max(1, H); cam.updateProjectionMatrix();
     const Re = R * Math.max(1, 1.3 / cam.aspect); cam.position.set(alvo.x + Re * Math.sin(ph) * Math.sin(th), alvo.y + Re * Math.cos(ph), alvo.z + Re * Math.sin(ph) * Math.cos(th)); cam.lookAt(alvo); rd.render(sc, cam); }
 
   // PBR de madeira: 9 blocos, 3 longarinas embaixo, 3 travessas e 7 tábuas em cima (medidas aproximadas).
@@ -75,13 +95,22 @@ function criarCena() {
       let x = 0; lst.slice(0, 60).forEach((n, k) => { if (k && k % 10 === 0) { x = 0; z += PBR.z + gap; } const r = pallet(grp, x, z, lay, alt, n, g.cor); x += r.w + gap; maxH = Math.max(maxH, r.h); });
       z += PBR.z + gap * 2.5; });
     const bx = new T.Box3().setFromObject(grp), ct = bx.getCenter(new T.Vector3()), sz = bx.getSize(new T.Vector3()); grp.position.set(-ct.x, 0, -ct.z);
-    alvo.set(0, maxH * 0.45, 0); R = Math.max(2.6, Math.hypot(sz.x, maxH, sz.z) * 1.35); th = 0.75; ph = 1.05; draw();
+    alvo.set(0, maxH * 0.45, 0); R = Math.max(2.6, Math.hypot(sz.x, maxH, sz.z) * 1.35); th = 0.75; ph = 1.05; R0 = R; draw();
   }
   let drag = null;
   st.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; st.setPointerCapture(e.pointerId); });
   st.addEventListener('pointermove', e => { if (!drag) return; th -= (e.clientX - drag.x) * 0.008; ph = Math.min(1.45, Math.max(0.05, ph - (e.clientY - drag.y) * 0.006)); drag = { x: e.clientX, y: e.clientY }; draw(); });
   st.addEventListener('pointerup', () => { drag = null; }); st.addEventListener('pointercancel', () => { drag = null; });
-  st.addEventListener('wheel', e => { e.preventDefault(); R = Math.min(120, Math.max(1.2, R * (e.deltaY > 0 ? 1.1 : 0.9))); draw(); }, { passive: false });
+  st.addEventListener('wheel', e => { e.preventDefault(); R = Math.min(Math.max(120, R0 * 3), Math.max(1.2, R * (e.deltaY > 0 ? 1.1 : 0.9))); draw(); }, { passive: false });
+  // F-132 (24/12): o mesmo pelo teclado, com o cursor no desenho — setas giram, + e − aproximam/afastam, 0 volta ao começo
+  let R0 = 4; st.tabIndex = 0; st.setAttribute('role', 'application'); st.setAttribute('aria-label', 'Desenho 3D dos pallets. Setas giram, mais e menos aproximam e afastam, zero volta ao começo.'); st.title = 'Teclado: setas giram · + e − aproximam e afastam · 0 volta';
+  const dica = document.createElement('span'); dica.className = 'dica3d'; dica.textContent = 'setas giram · + − aproximam · 0 volta'; st.appendChild(dica);
+  st.addEventListener('keydown', e => {
+    if (e.target !== st || e.ctrlKey || e.altKey || e.metaKey) return; const k = e.key;
+    if (k === 'ArrowLeft') th -= 0.15; else if (k === 'ArrowRight') th += 0.15; else if (k === 'ArrowUp') ph = Math.max(0.05, ph - 0.1); else if (k === 'ArrowDown') ph = Math.min(1.45, ph + 0.1);
+    else if (k === '+' || k === '=') R = Math.max(1.2, R * 0.85); else if (k === '-') R = Math.min(Math.max(120, R0 * 3), R / 0.85); else if (k === '0') { R = R0; th = 0.75; ph = 1.05; } else return;
+    e.preventDefault(); draw();
+  });
   const ro3d = new ResizeObserver(draw); ro3d.observe(st);
   const c = { montar, cores }; cores(); return c;
 }

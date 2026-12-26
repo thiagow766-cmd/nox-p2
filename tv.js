@@ -11,12 +11,24 @@ function mapaCalor(datas, clicavel) {
   ds.forEach(d => calcExp(expDia(d)).L.forEach(x => { if (x.itens === '' && !x.kg) return; lojas.add(x.loja); (X[x.loja] = X[x.loja] || {})[d] = x; if (x.itens > max) max = x.itens; }));
   const L = [...lojas].sort((a, b) => Number(a) - Number(b));
   if (!L.length) return '<p class="hint">Sem lançamentos.</p>';
-  return '<div class="hm"><table><thead><tr><th>Loja</th>' + ds.map(d => '<th title="' + esc(dataLonga(d)) + '">' + d.slice(8) + '</th>').join('') + '</tr></thead><tbody>' +
+  const tab = L => '<table><thead><tr><th>Loja</th>' + ds.map(d => '<th title="' + esc(dataLonga(d)) + '">' + d.slice(8) + '</th>').join('') + '</tr></thead><tbody>' +
     L.map(l => '<tr><th>' + esc(l) + '</th>' + ds.map(d => { const x = (X[l] || {})[d]; if (!x) return '<td></td>';
       const p = max ? Math.max(0.12, (x.itens || 0) / max) : 0, al = x.alertas.length;
-      return '<td' + (clicavel ? ' data-hm="' + d + '"' : '') + ' style="background:color-mix(in srgb,var(--acc) ' + Math.round(p * 100) + '%,transparent)' + (al ? ';outline:2px solid var(--bad);outline-offset:-2px' : '') + '" title="Loja ' + esc(l) + ' · ' + esc(br(d)) + ': ' + nf(x.itens || 0, 0) + ' itens · ' + nf(x.kg, 0) + ' kg' + (al ? ' · ' + al + ' alerta(s)' : '') + '">' + (x.itens || '') + '</td>'; }).join('') + '</tr>').join('') +
-    '</tbody></table></div><p class="hint" style="margin:6px 0 0">Mais escuro = mais itens. Borda vermelha = loja com alerta naquele dia.' + (clicavel ? ' Clique para abrir o dia.' : '') + '</p>';
+      return '<td' + (clicavel ? ' data-hm="' + d + '" tabindex="-1"' : '') + ' style="background:color-mix(in srgb,var(--acc) ' + Math.round(p * 100) + '%,transparent)' + (al ? ';outline:2px solid var(--bad);outline-offset:-2px' : '') + '" title="Loja ' + esc(l) + ' · ' + esc(br(d)) + ': ' + nf(x.itens || 0, 0) + ' itens · ' + nf(x.kg, 0) + ' kg' + (al ? ' · ' + al + ' alerta(s)' : '') + '">' + (x.itens || '') + '</td>'; }).join('') + '</tr>').join('') +
+    '</tbody></table>';
+  return '<div class="hm">' + tab(L) + '</div><p class="hint" style="margin:6px 0 0">Mais escuro = mais itens. Borda vermelha = loja com alerta naquele dia.' + (clicavel ? ' Clique para abrir o dia.' : '') + '</p>';
 }
+// F-157 (24/12): uma parada de Tab no mapa; setas andam entre os quadrados com lançamento, Enter abre o dia
+function hmParada() { document.querySelectorAll('.hm').forEach(h => { if (!h.querySelector('td[data-hm][tabindex="0"]')) { const c = h.querySelector('td[data-hm]'); if (c) c.tabIndex = 0; } }); }
+document.addEventListener('keydown', e => {
+  const c = e.target; if (!c.matches || !c.matches('.hm td[data-hm]') || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); return; }
+  const mv = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key]; if (!mv) return; e.preventDefault();
+  const T = [...c.closest('table').querySelectorAll('td[data-hm]')], col = x => x.cellIndex, lin = x => x.parentNode.sectionRowIndex; let n = null;
+  if (mv[1]) n = T[T.indexOf(c) + mv[1]] || null;   // F-178: em ordem de leitura, nenhum quadrado fica de fora
+  else { const L = T.filter(x => mv[0] > 0 ? lin(x) > lin(c) : lin(x) < lin(c)).sort((a, b) => Math.abs(lin(a) - lin(c)) - Math.abs(lin(b) - lin(c)) || Math.abs(col(a) - col(c)) - Math.abs(col(b) - col(c))); n = L[0] || null; }
+  if (n) { c.tabIndex = -1; n.tabIndex = 0; n.focus(); }
+});
 /* ---------- barras 3D (kg por loja) ---------- */
 const _b3d = new Map();
 function barras3D(el, rot, val, opts) {
@@ -46,23 +58,16 @@ function barras3D(el, rot, val, opts) {
 function pararBarras3D(el) { if (el && _b3d.has(el)) { _b3d.get(el)(); _b3d.delete(el); } }
 /* ---------- Modo TV ---------- */
 const TV = { on: false, i: 0, pausa: false, timer: null, relogio: null, seg: 20 };
+/* Pedido do dono (25/12): só duas telas — o resumo do turno e o ranking de separação do mês. */
 function tvQuadros() {
   const ds = datasExp(); if (!ds.length) return [];
-  const ult = ds[ds.length - 1], mes = ult.slice(0, 7), dm = ds.filter(d => d.slice(0, 7) === mes), Xd = calcExp(expDia(ult)), A = agregarExp(dm);
-  const rk = A.C.filter(c => c.itens).sort((a, b) => b.itens - a.itens).slice(0, 8), rc = A.C.filter(c => c.totConf).sort((a, b) => b.totConf - a.totConf).slice(0, 8);
-  const lj = A.porLoja.slice().sort((a, b) => b.kg - a.kg).slice(0, 10), Ld = Xd.L.filter(x => x.kg > 0).sort((a, b) => Number(a.loja) - Number(b.loja));
+  const ult = ds[ds.length - 1], mes = ult.slice(0, 7), Xd = calcExp(expDia(ult)), A = agregarExp(ds.filter(d => d.slice(0, 7) === mes));
+  const rk = A.C.filter(c => c.itens).sort((a, b) => b.itens - a.itens).slice(0, 8);
   const big = (rot, v, sub) => '<div class="tvk"><span>' + rot + '</span><b>' + v + '</b>' + (sub ? '<i>' + sub + '</i>' : '') + '</div>';
-  const barras = (L, campo, fmt, cor) => '<div class="tvb">' + L.map((c, k) => '<div class="tvr"><span class="p">' + (k + 1) + 'º</span><span class="n">' + esc(c.nome || ('Loja ' + c.loja)) + '</span><div class="t"><i style="width:' + (L[0][campo] ? c[campo] / L[0][campo] * 100 : 0) + '%;background:' + (cor || 'var(--acc)') + '"></i></div><span class="v">' + fmt(c[campo]) + '</span></div>').join('') + '</div>';
+  const barras = (L, campo, fmt) => '<div class="tvb">' + L.map((c, k) => '<div class="tvr"><span class="p">' + (k + 1) + 'º</span><span class="n">' + esc(c.nome) + '</span><div class="t"><i style="width:' + (L[0][campo] ? c[campo] / L[0][campo] * 100 : 0) + '%;background:var(--acc)"></i></div><span class="v">' + fmt(c[campo]) + '</span></div>').join('') + '</div>';
   const Q = [
     { t: 'Turno de ' + dataLonga(ult), h: '<div class="tvks">' + big('Itens expedidos', nf(Xd.T.itens, 0)) + big('Peso', nf(Xd.T.kg / 1000, 1) + ' t', nf(Xd.T.kg, 0) + ' kg') + big('Lojas separadas', Xd.T.lojas) + big('Lojas conferidas', Xd.T.conf, 'conferência total') + big('Pendências', Xd.T.pend || '0', Xd.T.pend ? 'ver na Expedição' : 'nenhuma') + '</div>' },
-    rk.length ? { t: 'Ranking de separação — ' + nomeMes(mes), h: barras(rk, 'itens', v => nf(v, 0) + ' itens') } : null,
-    rc.length ? { t: 'Conferências — ' + nomeMes(mes), h: barras(rc, 'totConf', v => nf(v, 0), 'var(--ok)') } : null,
-    (() => { if (typeof segVePontos === 'function' && !segVePontos()) return null; const rf = rankingFuncoes(A.C).slice(0, 8); return rf.length ? { t: 'Quem mais fez — ' + nomeMes(mes) + ' (pontos e funções)', h: barras(rf.map(c => Object.assign({}, c, { nome: c.nome + '  ·  ' + c.nFunc + '/7 funções' })), 'pontos', v => nf(v, 0) + ' pts', 'var(--amb)') } : null; })(),
-    (() => { if (typeof pontosPeriodo !== 'function' || (typeof segVePontos === 'function' && !segVePontos())) return null; const RP = pontosPeriodo(dm).L.map(p => Object.assign({}, p, { pt: Math.round((p.sepPal + p.puxPal) * 10) / 10 })).filter(p => p.pt > 0).sort((a, b) => b.pt - a.pt).slice(0, 8); return RP.length ? { t: 'Pallets — separados e descidos — ' + nomeMes(mes), h: barras(RP, 'pt', v => nf(v, 1) + ' pallets', 'var(--acc)') } : null; })(),
-    lj.length ? { t: 'Lojas que mais recebem — ' + nomeMes(mes), h: barras(lj, 'kg', v => v >= 1000 ? nf(v / 1000, 1) + ' t' : nf(v, 0) + ' kg', 'var(--amb)') } : null,
-    Ld.length ? { t: 'Kg por loja em 3D — turno de ' + br(ult), h: '<div class="tv3d" id="tv3d"></div>', depois: () => barras3D($('tv3d'), Ld.map(x => x.loja), Ld.map(x => x.kg), { fmt: v => v >= 1000 ? nf(v / 1000, 1) + 't' : nf(v, 0) }) } : null,
-    { t: 'Mapa de calor — ' + nomeMes(mes), h: mapaCalor(dm, false) },
-    dm.length > 1 ? { t: 'Evolução diária — ' + nomeMes(mes), h: '<div class="tvg">' + graficoBarras(A.porDia.map(x => x.d.slice(8)), A.porDia.map(x => x.itens), A.porDia.map(x => x.kg / 1000), 'itens', 't') + '</div>' } : null
+    rk.length ? { t: 'Ranking de separação — ' + nomeMes(mes), h: barras(rk, 'itens', v => nf(v, 0) + ' itens') } : null
   ];
   return Q.filter(Boolean);
 }
@@ -70,14 +75,16 @@ function tvDesenhar() {
   const el = $('tvTela'); if (!el || !TV.on) return; const Q = tvQuadros();
   if (!Q.length) { el.querySelector('.tvc').innerHTML = '<p class="tvvz">Ainda não há dias lançados na Expedição.</p>'; return; }
   TV.i = (TV.i + Q.length) % Q.length; const q = Q[TV.i];
-  pararBarras3D($('tv3d'));
   el.querySelector('.tvt').textContent = q.t;
-  el.querySelector('.tvc').innerHTML = q.h;
+  el.querySelector('.tvc').innerHTML = '<div class="tvcaber">' + q.h + '</div>'; tvCaber();
   el.querySelector('.tvp').innerHTML = Q.map((_, k) => '<i class="' + (k === TV.i ? 'on' : '') + '"></i>').join('');
   const bar = el.querySelector('.tvbar'); bar.style.transition = 'none'; bar.style.width = '0'; if (!TV.pausa) { void bar.offsetWidth; bar.style.transition = 'width ' + TV.seg + 's linear'; bar.style.width = '100%'; }
-  if (q.depois) setTimeout(q.depois, 50);
   clearTimeout(TV.timer); if (!TV.pausa) TV.timer = setTimeout(() => { TV.i++; tvDesenhar(); }, TV.seg * 1000);
 }
+/** item 19 (dono, 25/12): com muitas lojas o quadro passava da tela e as últimas sumiam; agora encolhe até caber. */
+function tvCaber() { const cx = document.querySelector('#tvTela .tvc'), d = cx && cx.querySelector('.tvcaber'); if (!d) return; d.style.zoom = 1;
+  for (let k = 0; k < 3 && d.getBoundingClientRect().height > cx.clientHeight + 1; k++) d.style.zoom = (Number(d.style.zoom) * cx.clientHeight / d.getBoundingClientRect().height * 0.99).toFixed(3); }
+window.addEventListener('resize', () => { if (TV.on) tvCaber(); });
 function tvAbrir(telaCheia) {
   let el = $('tvTela'); if (!el) { el = document.createElement('div'); el.id = 'tvTela'; document.body.appendChild(el); }
   el.innerHTML = '<div class="tvh"><div class="tvm">' + svgLogo(true).replace('width="192" height="192"', 'width="44" height="44"') + '<b>NOX<i> P2</i></b></div><div class="tvt"></div><div class="tvr2"><span class="tvclk"></span><button class="bt sm" id="tvPausa">Pausar</button><button class="bt sm" id="tvSair">Sair (Esc)</button></div></div><div class="tvbar"></div><div class="tvc"></div><div class="tvp"></div>';
@@ -86,13 +93,26 @@ function tvAbrir(telaCheia) {
   clk(); clearInterval(TV.relogio); TV.relogio = setInterval(clk, 15000);
   if (telaCheia && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
   tvDesenhar();
+  // F-156 (24/12)
+  if (!TV.volta) TV.volta = document.activeElement; document.querySelectorAll('#pular, body > .app, #modal').forEach(x => { if (!x.inert) { x.inert = true; x.dataset.tvInert = '1'; } });
+  const b = $('tvPausa'); if (b) b.focus();
 }
 function tvSair() {
-  if (!TV.on) return; TV.on = false; clearTimeout(TV.timer); clearInterval(TV.relogio); pararBarras3D($('tv3d'));
+  if (janelaParada) { janelaTV = false; setTimeout(() => location.reload(), 0); }   // janela que só mostrava: ao sair da TV, carrega o que há de novo
+  if (!TV.on) return; TV.on = false; clearTimeout(TV.timer); clearInterval(TV.relogio);
   const el = $('tvTela'); if (el) { el.hidden = true; el.innerHTML = ''; } document.body.classList.remove('tvon');
+  document.querySelectorAll('[data-tv-inert]').forEach(x => { x.inert = false; delete x.dataset.tvInert; });
+  const v = TV.volta; TV.volta = null; if (v && v.isConnected && v.focus && !document.body.classList.contains('segon') && $('modal').hidden) v.focus();
   if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
   if (location.hash === '#tv') history.replaceState(null, '', '#exppainel');
 }
+// F-175 (24/12): com a TV aberta nenhum atalho do app vale (o Ctrl+Z desfazia o turno sem ninguém ver)
+window.addEventListener('keydown', e => { if (!TV.on) return; const k = e.key.toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && ['z', 'y', 'k', 's'].indexOf(k) >= 0) { e.preventDefault(); e.stopImmediatePropagation(); } else if (k === 'delete' || k === 'backspace') { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+// F-176/F-180 (24/12): trocou de tela (Voltar do navegador) ou apareceu janela por cima: a TV sai
+window.addEventListener('hashchange', () => { if (TV.on && location.hash !== '#tv') { tvSair(); expSel = null; desenhar(); } });   // sem célula marcada: um Delete depois não apaga nada
+new MutationObserver(() => { if (TV.on && (!$('modal').hidden || document.body.classList.contains('segon'))) { tvSair(); const f = !$('modal').hidden && $('mbox').querySelector('button, input, select, textarea'); if (f && !$('mbox').contains(document.activeElement)) f.focus(); } })
+  .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
 document.addEventListener('keydown', e => { if (!TV.on) return;
   if (e.key === 'Escape') { tvSair(); e.stopPropagation(); } else if (e.key === 'ArrowRight') { TV.i++; tvDesenhar(); } else if (e.key === 'ArrowLeft') { TV.i--; tvDesenhar(); } else if (e.key === ' ') { e.preventDefault(); TV.pausa = !TV.pausa; const b = $('tvPausa'); if (b) b.textContent = TV.pausa ? 'Continuar' : 'Pausar'; tvDesenhar(); } }, true);
 document.addEventListener('click', e => { const t = e.target; if (!t || !t.id) return; if (t.id === 'tvSair') tvSair(); if (t.id === 'tvPausa') { TV.pausa = !TV.pausa; t.textContent = TV.pausa ? 'Continuar' : 'Pausar'; tvDesenhar(); } if (t.id === 'ppTv') tvAbrir(true); });

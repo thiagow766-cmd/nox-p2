@@ -22,8 +22,9 @@ function dadosRel(k, per) {
   const dv = divRel(I);
   // atendimento dos pedidos (Controle de pedidos)
   const CP = (M.cp || []).filter(r => dentro(isoDeBr(r[0]), I));
-  const cp = { linhas: CP.length, completos: 0, parciais: 0, naoEnv: 0, fora: 0, pedUn: 0, envUn: 0, pedKg: 0, envKg: 0 };
+  const cp = { linhas: CP.length, completos: 0, parciais: 0, naoEnv: 0, semSaber: 0, fora: 0, pedUn: 0, envUn: 0, pedKg: 0, envKg: 0 };
   CP.forEach(r => { const st = normE(r[15]), un = normE(r[10]), ped = n_(r[11]), env = vaz(r[12]) ? 0 : n_(r[12]);
+    if (st === 'FALTA PESAR' || st === 'SEM UN/CX') { cp.semSaber++; if (s_(r[16]).trim()) cp.fora++; return; }
     if (/PARCIAL/.test(st)) cp.parciais++; else if (/NAO ENVIADO/.test(st)) cp.naoEnv++; else if (st && !/NAO SEPARADO/.test(st)) cp.completos++;
     if (s_(r[16]).trim()) cp.fora++;
     if (un === 'KG') { cp.pedKg += ped; cp.envKg += env; } else { cp.pedUn += ped; cp.envUn += env; } });
@@ -105,13 +106,13 @@ function textoRel(k, per, ant) {
   L.push('*' + tituloRel(k, per) + '*', 'Expedição noturna · CDP', '');
   if (relSec.exp) {
     L.push('*Expedição*');
-    L.push('• Itens expedidos: ' + nf(T.itens, 0) + (B ? ' (' + setaTxt(T.itens, B.T.itens) + ' vs. ' + (k === 'dia' ? 'dia' : k === 'semana' ? 'semana' : 'mês') + ' anterior)' : ''));
-    L.push('• Peso: ' + nf(T.kg / 1000, 2) + ' t' + (B ? ' (' + setaTxt(T.kg, B.T.kg) + ')' : ''));
+    L.push('• Itens expedidos: ' + nf(T.itens, 0) + (B && setaTxt(T.itens, B.T.itens) ? ' (' + setaTxt(T.itens, B.T.itens) + ' vs. ' + (k === 'dia' ? 'dia' : k === 'semana' ? 'semana' : 'mês') + ' anterior)' : ''));
+    L.push('• Peso: ' + nf(T.kg / 1000, 2) + ' t' + (B && setaTxt(T.kg, B.T.kg) ? ' (' + setaTxt(T.kg, B.T.kg) + ')' : ''));
     L.push('• Lojas separadas: ' + nf(T.lojas, 0) + (per.datas.length > 1 ? ' em ' + per.datas.length + ' dias' : ''));
     L.push('• Conferências: ' + nf(T.totConf, 0) + ' · Pendências: ' + (T.pend || 'nenhuma'));
     const ts = D.top('sep', 1)[0], tp = D.top('pesos', 1)[0], tc = D.top('totConf', 1)[0];
     const rfT = typeof segVePontos !== 'function' || segVePontos() ? rankingFuncoes(D.A.C) : [], poli = rfT.slice().sort((a, b) => b.nFunc - a.nFunc || b.pontos - a.pontos)[0];
-    if (rfT.length) { L.push('', '*Quem mais fez* (pontos = itens + lojas conferidas)'); rfT.slice(0, 5).forEach((c, k) => L.push((k + 1) + 'º ' + tcase(c.nome) + ' — ' + nf(c.pontos, 0) + ' pts · ' + c.nFunc + '/7 funções')); if (poli) L.push('• Mais polivalente: ' + tcase(poli.nome) + ' (' + poli.nFunc + ' de 7 funções)'); }
+    if (rfT.length) { L.push('', '*Quem mais fez* (itens separados + lojas conferidas)'); rfT.slice(0, 5).forEach((c, k) => L.push((k + 1) + 'º ' + tcase(c.nome) + ' — ' + nf(c.pontos, 0) + ' itens e conferências · ' + c.nFunc + '/7 funções')); if (poli) L.push('• Mais polivalente: ' + tcase(poli.nome) + ' (' + poli.nFunc + ' de 7 funções)'); }
     if (ts || tp || tc) { L.push('', '*Destaques*'); if (ts) L.push('• Separação: ' + tcase(ts.nome) + ' (' + nf(ts.sep, 0) + ' itens)'); if (tp) L.push('• Pesos: ' + tcase(tp.nome) + ' (' + nf(tp.pesos, 0) + ' itens)'); if (tc) L.push('• Conferência: ' + tcase(tc.nome) + ' (' + nf(tc.totConf, 0) + ')'); }
     const tt = D.tara.T;
     if (tt.envios) { L.push('', '*Tara dos pallets de peso*'); L.push('• ' + (tt.dias > 1 ? 'Envios de peso (loja × dia): ' : 'Lojas com peso: ') + tt.envios + ' · só tara do conferente: ' + tt.soConf + ' · com média: ' + tt.media + (tt.pesei ? ' · balança do CD: ' + tt.pesei : '') + (tt.semMarca ? ' · sem marca: ' + tt.semMarca : ''));
@@ -138,7 +139,7 @@ function textoRel(k, per, ant) {
   if (relSec.cp && D.cp.linhas) {
     const c = D.cp; L.push('*Atendimento dos pedidos*');
     if (c.atendUn !== null) L.push('• Unidades/caixas: ' + nf(c.atendUn, 1) + '% atendido'); if (c.atendKg !== null) L.push('• Peso: ' + nf(c.envKg, 0) + ' kg enviados de ' + nf(c.pedKg, 0) + ' kg pedidos');
-    L.push('• Não enviados: ' + c.naoEnv + ' · Parciais: ' + c.parciais + ' · Fora do padrão: ' + c.fora);
+    L.push('• Não enviados: ' + c.naoEnv + ' · Parciais: ' + c.parciais + (c.semSaber ? ' · Sem o enviado (falta pesar ou Un/cx): ' + c.semSaber : '') + ' · Fora do padrão: ' + c.fora);
     if (c.faltas && c.faltas.length) L.push('• Lojas com mais faltas: ' + c.faltas.slice(0, 5).map(o => 'L' + o.loja + ' (' + o.tot + ')').join(' · '));
     L.push('');
   }
@@ -165,7 +166,7 @@ function folhaRel(k, per, ant) {
     if (typeof pontosPeriodo === 'function' && vePts) blocosPontos(pontosPeriodo(per.datas)).forEach(b => bl.push(b));
     if (typeof blocosRegistros === 'function') blocosRegistros(per.datas).forEach(b => bl.push(b));   // dias sem registro e as justificativas
     const rfR = vePts ? rankingFuncoes(D.A.C) : [];
-    if (rfR.length) bl.push({ titulo: 'Quem mais fez (pontos = itens separados + lojas conferidas)', cols: ['#', 'Colaborador', 'Pontos', 'Itens', 'Conferências', 'Funções (de 7)', 'Quais'], w: [26, 110, 55, 50, 75, 80, 0], num: [2, 3, 4, 5], fonte: 8.5,
+    if (rfR.length) bl.push({ titulo: 'Quem mais fez (itens separados + lojas conferidas)', cols: ['#', 'Colaborador', 'Total', 'Itens', 'Conferências', 'Funções (de 7)', 'Quais'], w: [26, 110, 55, 50, 75, 80, 0], num: [2, 3, 4, 5], fonte: 8.5,
       rows: rfR.map((c, k) => R([(k + 1) + 'º', c.nome, nf(c.pontos, 0), nf(c.itens, 0), nf(c.totConf, 0), String(c.nFunc), c.funcoes.join(', ')], k === 0 ? 'tot' : '')) });
     const ts = D.top('sep', 3), tp = D.top('pesos', 3), tc = D.top('totConf', 3);
     if (ts.length || tp.length || tc.length) bl.push({ titulo: 'Destaques', cols: ['Separação (itens)', 'Pesos (itens)', 'Conferência'], w: [0, 0, 0], num: [], fonte: 10, rows: [0, 1, 2].filter(i => ts[i] || tp[i] || tc[i]).map(i => R([ts[i] ? (i + 1) + 'º ' + tcase(ts[i].nome) + ' — ' + nf(ts[i].sep, 0) : '', tp[i] ? (i + 1) + 'º ' + tcase(tp[i].nome) + ' — ' + nf(tp[i].pesos, 0) : '', tc[i] ? (i + 1) + 'º ' + tcase(tc[i].nome) + ' — ' + nf(tc[i].totConf, 0) : ''])) });
@@ -229,6 +230,7 @@ function planilhaRel(k, per) {
 
 /* ================= tela ================= */
 TELAS.relatorios = function () {
+  if (typeof cpAtualizar === 'function') cpAtualizar();
   const O = opcoesPainel(relK);
   let h = topo('Relatórios', 'Relatório do dia, da semana ou do mês para mandar à gerência e aos encarregados: expedição, divergências e atendimento dos pedidos, com comparação ao período anterior.');
   h += '<div class="bar"><span class="seg" id="rlK">' + [['dia', 'Dia'], ['semana', 'Semana'], ['mes', 'Mês']].map(k => '<button data-rk="' + k[0] + '" class="' + (relK === k[0] ? 'on' : '') + '">' + k[1] + '</button>').join('') + '</span>' +
@@ -239,6 +241,8 @@ TELAS.relatorios = function () {
   const per = O[i], ant = O[i + 1] || null, F = folhaRel(relK, per, ant), ed = relTxtEditado(relK, per), txt = ed || textoRel(relK, per, ant);
   h += '<div class="bar"><button class="bt pri" id="rlPdf">' + ICO.pdf + 'Baixar PDF</button><button class="bt" id="rlCopiar">Copiar texto (WhatsApp / e-mail)</button><button class="bt" id="rlXls">' + ICO.xls + 'Planilha (.xlsx)</button><span class="hint">' + (ant ? 'Comparando com: ' + esc(ant.nome.trim()) : 'Sem período anterior para comparar.') + '</span></div>';
   h += '<div class="relg"><div class="sheetwrap" id="rlWrap"><div class="sheet pdfprev" id="rlPrev"><p class="hint" style="padding:16px">Montando o relatório…</p></div></div><div class="card"><div class="hd"><h3>Texto para copiar</h3><span class="sub">O que você mudar aqui vai para o PDF (tabela de texto no começo)</span><div class="r"><span class="st w" id="rlEdTag"' + (ed ? '' : ' hidden') + '>editado</span> <button class="bt sm" id="rlTxtAuto">Voltar ao texto automático</button></div></div><div class="bd"><textarea class="in" id="rlTxt" rows="24" style="width:100%;font:12.5px/1.45 ui-monospace,Consolas,monospace">' + esc(txt) + '</textarea></div></div></div>';
+  const base = ((M.relBase || {})[relChave(relK, per)]);
+  if (ed && base && base !== textoRel(relK, per, ant)) h = h.replace('<div class="relg">', '<p class="msg bad" id="rlVelho">Os números mudaram depois que você escreveu este texto: o PDF sai com o texto antigo. Confira, ou use “Voltar ao texto automático”. <button class="bt sm" id="rlConferi">Já conferi</button></p><div class="relg">');   // item 14 (dono, 25/12)
   $('v-relatorios').innerHTML = h;
   const doc = relatorioPdf(relK, per, ant); if (doc) pdfNaTela($('rlPrev'), doc, $('rlWrap').clientWidth - 40);
 };
@@ -253,7 +257,10 @@ $('v-relatorios').addEventListener('click', async e => {
   const O = opcoesPainel(relK), i = O.findIndex(o => o.id === relId), per = O[i], ant = O[i + 1] || null; if (!per) return;
   if (t.id === 'rlPdf') { const doc = relatorioPdf(relK, per, ant); if (doc) await baixarArquivo('RELATORIO_' + relK.toUpperCase() + '_' + s_(per.id).replace(/-/g, '') + '.pdf', doc.output('arraybuffer')); return; }
   if (t.id === 'rlXls') { if (!window.XLSX) { aviso(semLib('o gerador de planilha'), 'bad'); return; } await baixarArquivo('RELATORIO_' + relK.toUpperCase() + '_' + s_(per.id).replace(/-/g, '') + '.xlsx', planilhaRel(relK, per)); return; }
-  if (t.id === 'rlTxtAuto') { if (M.relTxt) delete M.relTxt[relChave(relK, per)]; salvar(); desenhar(); aviso('Texto e PDF voltaram ao automático.'); return; }
+  if (t.id === 'rlConferi') { M.relBase = M.relBase || {}; M.relBase[relChave(relK, per)] = textoRel(relK, per, ant); mudou(); desenhar(); const x = $('rlTxt'); if (x) x.focus(); aviso('Conferido: o PDF sai com o seu texto.'); return; }
+  if (t.id === 'rlTxtAuto') { const volta = () => { if (M.relTxt) delete M.relTxt[relChave(relK, per)]; if (M.relBase) delete M.relBase[relChave(relK, per)]; mudou(); desenhar(); aviso('Texto e PDF voltaram ao automático.'); };   // F-249: apagar o texto escrito à mão só confirmando
+    if (!relTxtEditado(relK, per)) { volta(); return; }
+    janela('Apagar o texto escrito à mão?', '<p>Volta ao texto automático deste período.</p>', [['Apagar o meu texto', 'dng', volta], ['Cancelar', '', null]], 1); return; }
   if (t.id === 'rlCopiar') { const v = $('rlTxt').value; try { await navigator.clipboard.writeText(v); aviso('Texto copiado. Cole no WhatsApp ou no e-mail.'); } catch (err) { $('rlTxt').select(); aviso('Selecionei o texto: aperte Ctrl+C para copiar.'); } return; }
 });
 $('v-relatorios').addEventListener('change', e => {
@@ -267,7 +274,8 @@ $('v-relatorios').addEventListener('input', e => {
   if (e.target.id !== 'rlTxt') return;
   const O = opcoesPainel(relK), i = O.findIndex(o => o.id === relId), per = O[i], ant = O[i + 1] || null; if (!per) return;
   M.relTxt = M.relTxt || {}; const auto = textoRel(relK, per, ant), v = e.target.value;
-  if (v.trim() === auto.trim()) delete M.relTxt[relChave(relK, per)]; else M.relTxt[relChave(relK, per)] = v;
+  M.relBase = M.relBase || {};
+  if (v.trim() === auto.trim()) { delete M.relTxt[relChave(relK, per)]; delete M.relBase[relChave(relK, per)]; } else { M.relTxt[relChave(relK, per)] = v; if (!M.relBase[relChave(relK, per)]) M.relBase[relChave(relK, per)] = auto; }
   salvar(); const lb = $('rlEdTag'); if (lb) lb.hidden = !relTxtEditado(relK, per);
   clearTimeout(_tRelTxt); _tRelTxt = setTimeout(() => { const doc = relatorioPdf(relK, per, ant); if (doc && $('rlPrev')) pdfNaTela($('rlPrev'), doc, $('rlWrap').clientWidth - 40); }, 700);
 });
@@ -278,7 +286,7 @@ const RC = { navy: [15, 27, 51], azul: [31, 78, 140], ambar: [217, 149, 42], cin
 function relatorioPdf(k, per, ant) {
   if (!window.jspdf) { aviso(semLib('o gerador de PDF'), 'bad'); return null; }
   const D = dadosRel(k, per), B = ant ? dadosRel(k, ant) : null, F = folhaRel(k, per, ant), T = D.T;
-  const doc = new jspdf.jsPDF({ unit: 'pt', format: 'a4' }), PW = doc.internal.pageSize.getWidth(), PH = doc.internal.pageSize.getHeight(), ML = 36, MR = 36, W = PW - ML - MR;
+  const doc = novoPdf('p'), PW = doc.internal.pageSize.getWidth(), PH = doc.internal.pageSize.getHeight(), ML = 36, MR = 36, W = PW - ML - MR;
   const cor = (c, tipo) => tipo === 'f' ? doc.setFillColor(c[0], c[1], c[2]) : tipo === 'd' ? doc.setDrawColor(c[0], c[1], c[2]) : doc.setTextColor(c[0], c[1], c[2]);
   // cabeçalho (1ª página): faixa azul-escura com o nome e o período
   cor(RC.navy, 'f'); doc.rect(0, 0, PW, 86, 'F'); cor(RC.ambar, 'f'); doc.rect(0, 86, PW, 3, 'F');
@@ -291,7 +299,7 @@ function relatorioPdf(k, per, ant) {
   // quadros de números
   const kp = [['Itens expedidos', nf(T.itens, 0), B ? [T.itens, B.T.itens] : null], ['Peso expedido', nf(T.kg / 1000, 2) + ' t', B ? [T.kg, B.T.kg] : null], ['Lojas separadas', nf(T.lojas, 0), B ? [T.lojas, B.T.lojas] : null], ['Conferências', nf(T.totConf, 0), B ? [T.totConf, B.T.totConf] : null]];
   if (relSec.div) kp.push(['Divergências', String(D.dv.n), null, D.dv.n ? D.dv.T.proc + ' aceita(s) · ' + nf(D.dv.T.kgAceito, 1) + ' kg' : 'nenhuma']);
-  if (relSec.cp && D.cp.atendUn !== null) kp.push(['Atendimento', nf(D.cp.atendUn, 1) + '%', null, D.cp.naoEnv + ' não enviado(s) · ' + D.cp.parciais + ' parcial(is)']);
+  if (relSec.cp && D.cp.atendUn !== null) kp.push(['Atendimento', nf(D.cp.atendUn, 1) + '%', null, D.cp.naoEnv + ' não enviado(s) · ' + D.cp.parciais + ' parcial(is)' + (D.cp.semSaber ? ' · ' + D.cp.semSaber + ' sem pesar' : '')]);
   const gap = 8, cw = (W - gap * (kp.length - 1)) / kp.length;
   kp.forEach((q, i) => { const x = ML + i * (cw + gap);
     cor(RC.zebra, 'f'); cor(RC.linha, 'd'); doc.setLineWidth(0.6); doc.roundedRect(x, y, cw, 58, 4, 4, 'FD'); cor(RC.azul, 'f'); doc.rect(x, y, 3, 58, 'F');

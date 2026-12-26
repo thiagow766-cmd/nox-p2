@@ -160,7 +160,7 @@ async function bkEspaco() {
 async function bkRestaurar(id) {
   const c = await bkPegar(id); if (!c) { aviso('Cópia não encontrada.', 'bad'); return; }
   janela('Restaurar a cópia de ' + bkQuando(c.em) + '?', '<p>Substitui o dia e os cadastros deste navegador por essa cópia (' + esc(c.motivo) + ').</p><p class="hint">Antes, o app guarda uma cópia do estado atual — dá para voltar.</p>',
-    [['Restaurar', 'pri', async () => { let j; try { j = await segAbrirBackup(c.txt); } catch (er) { if (er.message !== 'cancelado') aviso('Não consegui abrir a cópia: ' + er.message, 'bad'); return; } await copiaAntes('restaurar cópia de ' + bkQuando(c.em)); S = j.dia; M = j.cad; mudou(); desenhar(); aviso('Cópia restaurada.'); }], ['Cancelar', '', null]]);
+    [['Restaurar', 'pri', async () => { let j; try { j = await segAbrirBackup(c.txt); } catch (er) { if (er.message !== 'cancelado') aviso('Não consegui abrir a cópia: ' + er.message, 'bad'); return; } await copiaAntes('restaurar cópia de ' + bkQuando(c.em)); S = j.dia; M = j.cad; mudou(); undoZerar(); desenhar(); aviso('Cópia restaurada.'); }], ['Cancelar', '', null]], 1);   // F-093: abre no Cancelar
 }
 
 document.addEventListener('click', async e => {

@@ -2,7 +2,7 @@
    quantos paletes saíram para cada loja, quem contou e quem conferiu a saída (duas colunas, 09/12), e as viagens (1ª e 2ª, até 5 caminhões cada).
    Fica guardada por dia em M.contagem[turno] (não some no Novo dia). */
 'use strict';
-let contData = null, ctFoco = null;   // célula com o foco (para continuar nela depois de redesenhar)
+let contData = null, contTurno = null, ctFoco = null;   // célula com o foco (para continuar nela depois de redesenhar)
 const CONT_VIAGENS = 2, CONT_CAMINHOES = 5;
 function contDia(d, criar) {
   M.contagem = M.contagem || {};
@@ -23,7 +23,7 @@ function contTotais(d) {
   return { lojas: L.length, pal, semQuem, foraViagem: L.filter(l => !nasViagens.has(l)) };
 }
 TELAS.contagem = function () {
-  if (!contData) contData = S.turno || isoHoje();
+  if (!contData || contTurno !== S.turno) { contData = S.turno || isoHoje(); contTurno = S.turno; ctFoco = null; }   // F-205: depois do Novo dia a contagem vai para o turno novo
   const d = contData, c = contDia(d) || { lojas: {}, viagens: Array.from({ length: CONT_VIAGENS }, () => Array.from({ length: CONT_CAMINHOES }, () => ({ cam: '', lojas: '' }))) };
   const eq = typeof expM === 'function' ? expM().equipe : [], T = contTotais(d);
   const opt = v => '<option value=""></option>' + eq.map(n => '<option' + (normE(n) === normE(v) ? ' selected' : '') + '>' + esc(n) + '</option>').join('');
@@ -47,7 +47,7 @@ TELAS.contagem = function () {
     (() => { let r = -1; return c.viagens.map((v, k) => '<div class="card" style="margin-bottom:14px"><div class="hd"><h3>' + (k + 1) + 'ª viagem</h3><span class="sub">Caminhão (placa ou motorista) e as lojas que ele levou</span><div class="r"><button class="bt sm" data-ctaddc="' + k + '">+ Caminhão</button>' + (k >= CONT_VIAGENS && v.every(x => !x.cam && !x.lojas) ? ' <button class="bt sm" data-ctdelv="' + k + '">Tirar viagem</button>' : '') + '</div></div><div class="bd">' +
       v.map((x, j) => { const ls = lojasDoTexto(x.lojas), pal = ls.reduce((a, l) => a + n_((c.lojas[l] || {}).pal), 0); r++;
         return '<div class="flds ctcam"><label class="f">Caminhão ' + (j + 1) + '<input class="in" data-ctc="' + k + '.' + j + '"' + cel('V', r, 0) + ' value="' + esc(x.cam) + '" placeholder="placa / motorista"></label><label class="f" style="flex:1 1 200px">Lojas<input class="in" data-ctl="' + k + '.' + j + '"' + cel('V', r, 1) + ' value="' + esc(x.lojas) + '" placeholder="ex.: 1 7 12"></label><span class="hint">' + (ls.length ? nf(pal) + ' palete(s)' : '') + '</span></div>'; }).join('') + '</div></div>').join(''); })() +
-    '<div class="bar"><button class="bt" id="ctAddV">+ Viagem</button><span class="hint">Setas ↑ ↓ e Enter andam entre as linhas; ← → trocam de coluna.</span></div>' +
+    '<div class="bar"><button class="bt" id="ctAddV">+ Viagem</button><span class="hint">Setas ↑ ↓ e Enter andam entre as linhas; ← → trocam de coluna; PageDown vem das Lojas para cá e PageUp volta.</span></div>' +
     '<div class="card" style="margin-bottom:14px"><div class="hd"><h3>Frigorífico, transferência e peso</h3><span class="sub">quantos pallets cada um rebateu, contou e puxou · 0,2 ponto por pallet</span></div><div class="bd"><div style="overflow-x:auto"><table class="lt ctFrig"><thead><tr><th>Colaborador</th><th class="n" title="Pallets que rebateu do frigorífico">Rebateu<br>frigorífico</th><th class="n" title="Pallets que contou do frigorífico e pallets de transferência">Contou frig.<br>e transf.</th><th class="n" title="Pallets de peso que puxou">Puxou<br>peso</th><th></th></tr></thead><tbody>' +
       (c.fech || []).map((f, k) => '<tr><td><input class="in" list="dlCtEq" data-cff="' + k + '.nome" value="' + esc(f.nome || '') + '" placeholder="nome" style="width:150px"></td><td class="n"><input class="in" inputmode="numeric" data-cff="' + k + '.reb" value="' + esc(vaz(f.reb) ? '' : f.reb) + '" style="width:62px"></td><td class="n"><input class="in" inputmode="numeric" data-cff="' + k + '.cont" value="' + esc(vaz(f.cont) ? '' : f.cont) + '" style="width:62px"></td><td class="n"><input class="in" inputmode="numeric" data-cff="' + k + '.pux" value="' + esc(vaz(f.pux) ? '' : f.pux) + '" style="width:62px"></td><td><button class="ac" data-cfx="' + k + '">×</button></td></tr>').join('') +
       '</tbody></table></div><div class="bar" style="margin:8px 0 0"><button class="bt sm" id="ctAddF">+ Colaborador</button></div></div></div>' +
@@ -56,6 +56,15 @@ TELAS.contagem = function () {
   $('v-contagem').innerHTML = h;
   if (ctFoco) { const f = document.querySelector('#v-contagem [data-g="' + ctFoco.g + '"][data-r="' + ctFoco.r + '"][data-c="' + ctFoco.c + '"]'); if (f) { f.focus(); if (f.select) f.select(); } }
 };
+// F-269 (25/12): PageDown vai das Lojas para as Viagens e PageUp volta (eram 108 Tab até o 1º caminhão)
+$('v-contagem').addEventListener('keydown', e => {
+  const t = e.target; if ((e.key !== 'PageDown' && e.key !== 'PageUp') || !t.dataset || !t.dataset.g || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+  const g = e.key === 'PageDown' ? 'V' : 'L'; if (t.dataset.g === g) return;
+  const alvo = document.querySelector('#v-contagem [data-g="' + g + '"][data-r="0"][data-c="0"]'); if (!alvo) return;
+  // F-271 (25/12): diz à tela onde o cursor vai ANTES de sair (sair grava e redesenha; sem isso o cursor voltava à célula digitada
+  // e o número seguinte trocava os paletes da loja)
+  e.preventDefault(); ctFoco = { g, r: '0', c: '0' }; alvo.focus(); if (alvo.select) alvo.select(); if (document.activeElement.scrollIntoView) document.activeElement.scrollIntoView({ block: 'nearest' });
+});
 // teclado: ↑ ↓ Enter mudam de linha; ← → mudam de coluna (no começo/fim do texto)
 $('v-contagem').addEventListener('keydown', e => {
   const t = e.target; if (!t.dataset || !t.dataset.g) return;
@@ -64,29 +73,64 @@ $('v-contagem').addEventListener('keydown', e => {
   const alvo = document.querySelector('#v-contagem [data-g="' + t.dataset.g + '"][data-r="' + r + '"][data-c="' + c + '"]'); if (!alvo) return;
   e.preventDefault(); ctFoco = { g: t.dataset.g, r, c }; alvo.focus(); if (alvo.select) alvo.select();
 });
-$('v-contagem').addEventListener('focusin', e => { const t = e.target; if (t.dataset && t.dataset.g) ctFoco = { g: t.dataset.g, r: t.dataset.r, c: t.dataset.c }; });
+// F-202/F-203 (25/12): fora da grade não há célula para voltar (antes o cursor pulava para a última célula e o que se digitava caía nela)
+$('v-contagem').addEventListener('focusin', e => { const t = e.target; ctFoco = t.dataset && t.dataset.g ? { g: t.dataset.g, r: t.dataset.r, c: t.dataset.c } : null; });
+// F-204/F-208 (25/12): pelo teclado, a data e o "Quem contou (todas)" só valem no Enter ou ao sair do campo (antes cada seta ou algarismo já aplicava)
+let ctPendente = null;
+const ctAdiado = t => t && (t.id === 'ctDia' || t.id === 'ctTodos');
+function ctValer() { const t = ctPendente; ctPendente = null; if (t && t.isConnected) t.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: 'ja' })); }
+// F-228 (25/12): no Tab e no clique quem escolhe o próximo campo é o navegador; a grade não puxa o cursor de volta
+$('v-contagem').addEventListener('keydown', e => { if (e.key === 'Tab') ctFoco = null; });
+$('v-contagem').addEventListener('pointerdown', () => { ctFoco = null; });
+$('v-contagem').addEventListener('keydown', e => { const t = e.target; if (!ctAdiado(t) || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.key === 'Escape') { ctPendente = null; delete t.dataset.tecla; t.value = t.id === 'ctDia' ? contData : ''; }   // F-230: Esc desiste
+  else if (e.key === 'Enter') { e.preventDefault(); const id = t.id; ctValer(); const n = $(id); if (n) n.focus(); } else if (e.key !== 'Tab') t.dataset.tecla = '1'; });
+$('v-contagem').addEventListener('pointerdown', e => { if (ctAdiado(e.target)) delete e.target.dataset.tecla; });
+// F-229: com o botão do mouse apertado, espera soltar (redesenhar no meio engolia o clique)
+let ctApertado = false;
+document.addEventListener('pointerdown', () => { ctApertado = true; }, true);
+document.addEventListener('pointerup', () => { ctApertado = false; if (ctPendente && ctPendente !== document.activeElement) setTimeout(ctValer); }, true);
+$('v-contagem').addEventListener('focusout', e => { if (ctPendente === e.target && !ctApertado) setTimeout(ctValer); });
+/** F-207 (25/12): completa pelo começo do nome (pedido de 10/12), mas não adivinha quando serve a duas pessoas e avisa nome de fora. */
+function ctNome(txt) {
+  const v = normE(txt); if (!v) return '';
+  const eq = expM().equipe, igual = eq.find(x => normE(x) === v); if (igual) return igual;
+  const L = eq.filter(x => normE(x).indexOf(v) === 0); if (L.length === 1) return L[0];
+  if (L.length > 1) { aviso('"' + txt.trim() + '" serve para ' + L.join(' e ') + ': escreva mais letras.', 'bad'); return null; }
+  const n = txt.trim().toUpperCase(); aviso(n + ' não está na equipe. Se foi erro de digitação, corrija.', 'bad'); return n;
+}
 $('v-contagem').addEventListener('change', e => {
   const t = e.target;
+  if (ctAdiado(t) && t.dataset.tecla && e.detail !== 'ja') { ctPendente = t; return; }
+  if (!t.dataset.g) ctFoco = null;
   if (t.id === 'ctDia') { contData = t.value || S.turno; desenhar(); return; }
   const c = contDia(contData, true);
   if (t.id === 'ctTodos') { if (!t.value) return; contLojas(contData).forEach(l => { const o = c.lojas[l] = c.lojas[l] || {}; if (n_(o.pal) > 0 && !o.quem) o.quem = t.value; }); salvar(); desenhar(); aviso(t.value + ' marcado nas lojas com paletes que estavam sem nome.'); return; }
-  if (t.dataset.ctp !== undefined) { const v = numV(t.value); if (v !== '' && !(v >= 0 && Number.isInteger(v))) { aviso('Paletes: só número inteiro.', 'bad'); desenhar(); return; } const o = c.lojas[t.dataset.ctp] = c.lojas[t.dataset.ctp] || {}; o.pal = v; }
-  else if (t.dataset.ctq !== undefined || t.dataset.ctk !== undefined) { const l = t.dataset.ctq !== undefined ? t.dataset.ctq : t.dataset.ctk, o = c.lojas[l] = c.lojas[l] || {}, v = normE(t.value), eq = expM().equipe, n = eq.find(x => normE(x) === v) || eq.find(x => v && normE(x).indexOf(v) === 0);
-    o[t.dataset.ctq !== undefined ? 'quem' : 'conf'] = n || (v ? t.value.trim().toUpperCase() : ''); }
-  else if (t.dataset.cff !== undefined) { const [k, f] = t.dataset.cff.split('.'), o = (c.fech = c.fech || [])[Number(k)]; if (!o) return; if (f === 'nome') { const v = normE(t.value), eq = expM().equipe; o.nome = eq.find(x => normE(x) === v) || eq.find(x => v && normE(x).indexOf(v) === 0) || (v ? t.value.trim().toUpperCase() : ''); } else { const v = numV(t.value); if (v !== '' && !(v >= 0 && Number.isInteger(v))) { aviso('Só número inteiro de pallets.', 'bad'); desenhar(); return; } o[f] = v; } }
-  else if (t.dataset.ctc !== undefined || t.dataset.ctl !== undefined) { const [k, j] = (t.dataset.ctc || t.dataset.ctl).split('.').map(Number); c.viagens[k][j][t.dataset.ctc !== undefined ? 'cam' : 'lojas'] = t.value.trim(); }
+  if (t.dataset.ctp !== undefined) { const v = numV(t.value); if (v !== '' && !(/^\d+$/.test(t.value.trim()) && v >= 0)) { aviso('Paletes: só número inteiro.', 'bad'); desenhar(); return; }   // F-210: "1e3" não vira 1000
+    if (v > 40) aviso('Loja ' + t.dataset.ctp + ' com ' + v + ' paletes: confira, é muito.', 'bad');
+    const o = c.lojas[t.dataset.ctp] = c.lojas[t.dataset.ctp] || {}; o.pal = v; }
+  else if (t.dataset.ctq !== undefined || t.dataset.ctk !== undefined) { const l = t.dataset.ctq !== undefined ? t.dataset.ctq : t.dataset.ctk, o = c.lojas[l] = c.lojas[l] || {}, n = ctNome(t.value); if (n === null) { desenhar(); return; }
+    o[t.dataset.ctq !== undefined ? 'quem' : 'conf'] = n; }
+  else if (t.dataset.cff !== undefined) { const [k, f] = t.dataset.cff.split('.'), o = (c.fech = c.fech || [])[Number(k)]; if (!o) return; if (f === 'nome') { const n = ctNome(t.value); if (n === null) { desenhar(); return; } o.nome = n; } else { const v = numV(t.value); if (v !== '' && !(v >= 0 && Number.isInteger(v))) { aviso('Só número inteiro de pallets.', 'bad'); desenhar(); return; } o[f] = v; } }
+  else if (t.dataset.ctc !== undefined || t.dataset.ctl !== undefined) { const [k, j] = (t.dataset.ctc || t.dataset.ctl).split('.').map(Number); c.viagens[k][j][t.dataset.ctc !== undefined ? 'cam' : 'lojas'] = t.value.trim();
+    if (t.dataset.ctl !== undefined) { const todas = contLojas(contData).map(String), ls = lojasDoTexto(t.value), ruins = ls.filter(l => !todas.includes(String(l))), outras = c.viagens[k].filter((x, i) => i !== j).flatMap(x => lojasDoTexto(x.lojas)).map(String), rep = ls.filter(l => outras.includes(String(l)));   // F-209
+      if (ruins.length || rep.length) aviso([ruins.length ? 'Loja que não existe: ' + ruins.join(', ') : '', rep.length ? 'Loja em dois caminhões da mesma viagem: ' + rep.join(', ') : ''].filter(Boolean).join('. ') + '.', 'bad'); } }
+  else if (t.id === 'ctConf') { c.confCracha = t.value.trim(); salvar(); return; }   // F-211: o nome digitado fica
   else return;
   Object.keys(c.lojas).forEach(l => { const o = c.lojas[l]; if (vaz(o.pal) && !o.quem && !o.conf) delete c.lojas[l]; });
   salvar(); desenhar();
 });
 $('v-contagem').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.id === 'ctAddF' || b.dataset.cfx !== undefined) { const c = contDia(contData, true); c.fech = c.fech || []; if (b.id === 'ctAddF') c.fech.push({ nome: '', reb: '', cont: '', pux: '' }); else c.fech.splice(Number(b.dataset.cfx), 1); salvar(); desenhar(); return; }
+  ctFoco = null;
+  if (b.id === 'ctAddF' || b.dataset.cfx !== undefined) { const c = contDia(contData, true); c.fech = c.fech || []; if (b.id === 'ctAddF') c.fech.push({ nome: '', reb: '', cont: '', pux: '' }); else c.fech.splice(Number(b.dataset.cfx), 1); salvar(); desenhar();
+    if (b.id === 'ctAddF') { const n = document.querySelector('#v-contagem [data-cff="' + (c.fech.length - 1) + '.nome"]'); if (n) n.focus(); } return; }
   if (b.id === 'ctAddV' || b.dataset.ctaddc !== undefined || b.dataset.ctdelv !== undefined) { const c = contDia(contData, true);
     if (b.id === 'ctAddV') c.viagens.push(Array.from({ length: CONT_CAMINHOES }, () => ({ cam: '', lojas: '' })));
     else if (b.dataset.ctaddc !== undefined) c.viagens[Number(b.dataset.ctaddc)].push({ cam: '', lojas: '' });
     else c.viagens.splice(Number(b.dataset.ctdelv), 1);
-    salvar(); desenhar(); return; }
+    salvar(); desenhar();
+    if (b.dataset.ctdelv === undefined) { const k = b.id === 'ctAddV' ? c.viagens.length - 1 : Number(b.dataset.ctaddc), n = document.querySelector('#v-contagem [data-ctc="' + k + '.' + (b.id === 'ctAddV' ? 0 : c.viagens[k].length - 1) + '"]'); if (n) n.focus(); } return; }
   if (b.id === 'ctCracha') { const c = contDia(contData, true), nome = $('ctConf').value.trim(), lj = $('ctCrLoja').value; c.confCracha = nome; salvar();
     const ls = contLojas(contData).filter(l => n_((c.lojas[l] || {}).pal) > 0 && (lj === '*' || l === lj)); if (!ls.length) { aviso('Nenhuma loja com paletes contados.', 'bad'); return; }
     const doc = crachasPdf(contData, ls, nome); if (doc) await baixarArquivo('CRACHAS_PALETES_' + (lj === '*' ? '' : 'LOJA_' + lj + '_') + contData.split('-').reverse().join('-') + '.pdf', doc.output('arraybuffer')); return; }
