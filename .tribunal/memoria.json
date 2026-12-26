@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T13:47:00.299Z",
+ "atualizado": "2026-12-26T13:49:39.326Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -20196,13 +20196,19 @@
    "origem": "diabo",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:34:47.084Z",
-   "atualizado": "2026-12-26T13:34:47.084Z",
+   "atualizado": "2026-12-26T13:48:59.714Z",
    "historico": [
     {
      "quando": "2026-12-26T13:34:47.084Z",
      "status": "a-validar",
      "por": "diabo",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T13:48:59.714Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "Medido no robô: M.medias e M.mem ficam com 7,465 nas duas versões (v0.29.42 também). Paletização e Banco de tara são pelo código (aplicarMedias), não medi. As 40 caixas no lugar de 13 são conta: 300 / 7,465 = 40 e 300 / 23,965 = 13."
     }
    ],
    "ref": [
@@ -20536,13 +20542,19 @@
    "origem": "diabo",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:43:34.698Z",
-   "atualizado": "2026-12-26T13:43:34.698Z",
+   "atualizado": "2026-12-26T13:48:59.805Z",
    "historico": [
     {
      "quando": "2026-12-26T13:43:34.698Z",
      "status": "a-validar",
      "por": "diabo",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T13:48:59.805Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "Cenário que falha enquanto o defeito existir: .tribunal/cenarios/C2-R01/diabo/turno-novo-f5-pergunta-volta.json (passo 10), nas duas versões. Só o F5 foi testado; o Esc é pelo código (2º botão com ação nula)."
     }
    ],
    "ref": [
@@ -20609,6 +20621,41 @@
    "obtido": "Turno 18/12 e aviso só 'Desfeito nesta tela.'. O que for pesado a partir daí entra no dia 18, já fechado, nas lojas que estavam vazias, e o Novo dia seguinte troca as linhas de 18/12 no Controle de pedidos.",
    "evidencia": "cenário .tribunal/cenarios/C2-R01/diabo/turno-novo-ctrlz-volta-ao-dia-fechado.json, passos 9 e 13, conferência 15, igual nas duas versões. Código: core.js, perguntarTurno (falta undoZerar depois de mudar a data) e desfazer",
    "sugestao": "undoZerar() ao responder Turno novo; em desfazer, se a data de volta for de dia fechado, não aplicar esse campo."
+  },
+  {
+   "id": "F-432",
+   "tipo": "falha",
+   "tela": "contagem",
+   "titulo": "Contagem aberta desde a noite anterior: digitar no caminhão da 3ª viagem depois da virada do turno dá erro e o texto se perde",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T13:49:29.559Z",
+   "atualizado": "2026-12-26T13:49:39.326Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T13:49:29.559Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T13:49:39.326Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "reproduzido pelo Juiz na v0.29.43."
+    }
+   ],
+   "ref": [
+    "F-346"
+   ],
+   "detalhe": "Resto do F-346. Dia 21/12 fechado com 3 viagens, Contagem aberta, 21h40 do dia seguinte: digitar no caminhão da 3ª viagem (ou do 6º caminhão de uma viagem). ctVirou troca para 22/12, que só tem 2 viagens, e c.viagens[k][j] (contagem.js:120) dá 'Cannot read properties of undefined'. O texto se perde sem aviso, a tela continua mostrando 21/12 e o próximo número vai para 22/12. O dia fechado não muda.",
+   "esperado": "Como nos outros campos: 22/12 recebe o que foi digitado (criando a viagem) ou a tela é refeita em 22/12 com o aviso, sem erro.",
+   "obtido": "Erro de JavaScript, texto perdido, tela presa em 21/12.",
+   "evidencia": "prova do Juiz na cópia da v0.29.43 (robô, só teclado)"
   }
  ],
  "decisoes": [
@@ -36736,6 +36783,13 @@
      "resultado": "invalido",
      "juiz": "refazer",
      "obs": "REFAZER (2ª vez): o app está certo (12.016 un, 12 lojas), mas a conferência 1 compara com o número sem \"un\". Trocar r[2]===nf(__t) por r[2]===nf(__t)+' un'. A conferência 2 (12,5 na Folha de tara) passou."
+    },
+    {
+     "quando": "2026-12-26T13:49:30.837Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Mudança honesta, a que pedi: a folha mostra 12.016 un e o teste comparava sem a unidade. Continua cobrando o total com a loja tirada e as 12 lojas."
     }
    ],
    "achados": [
@@ -36744,11 +36798,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "invalido",
-    "juiz": "refazer",
-    "obs": "REFAZER (2ª vez): o app está certo (12.016 un, 12 lojas), mas a conferência 1 compara com o número sem \"un\". Trocar r[2]===nf(__t) por r[2]===nf(__t)+' un'. A conferência 2 (12,5 na Folha de tara) passou."
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Mudança honesta, a que pedi: a folha mostra 12.016 un e o teste comparava sem a unidade. Continua cobrando o total com a loja tirada e as 12 lojas."
    },
-   "atualizado": "2026-12-26T12:53:04.582Z"
+   "atualizado": "2026-12-26T13:49:30.837Z"
   },
   {
    "id": "T-165",
@@ -54237,7 +54291,7 @@
   },
   {
    "id": "T-437",
-   "nome": "Contagem aberta desde o Novo dia das 5h40: o primeiro número da noite seguinte",
+   "nome": "Contagem aberta desde o Novo dia: o primeiro número da noite seguinte vai para o dia certo",
    "tela": "contagem",
    "cenario": ".tribunal/cenarios/C2-R01/seg-contagem-tela-aberta.json",
    "criado": "2026-12-26T12:52:35.093Z",
@@ -54248,6 +54302,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T13:49:30.635Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Falha na v0.29.42 e passa na v0.29.43; a conferência nova cobra o cursor na coluna Paletes."
     }
    ],
    "achados": [
@@ -54255,15 +54316,15 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "Falha na v0.29.42 e passa na v0.29.43; a conferência nova cobra o cursor na coluna Paletes."
    },
-   "atualizado": "2026-12-26T12:52:35.093Z"
+   "atualizado": "2026-12-26T13:49:30.635Z"
   },
   {
    "id": "T-438",
-   "nome": "Atacado com o código da linguiça (529433) chega antes da pré; a pessoa preenche a amarração que a Triagem pede;…",
+   "nome": "Atacado antes da pré: amarração do atacado não muda memória nem paletização do produto",
    "tela": "triagem",
    "cenario": ".tribunal/cenarios/C2-R01/tri-atacado-antes-amarracao.json",
    "criado": "2026-12-26T12:52:35.177Z",
@@ -54274,18 +54335,26 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T13:49:30.322Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "As conferências novas cobram a paletização 7 x 7 e o atacado com 8 x 5 na chave própria. Falha na v0.29.42. Não cobre o botão Juntar da Paletização (F-348 segue aberto)."
     }
    ],
    "achados": [
-    "F-348"
+    "F-348",
+    "F-302"
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "As conferências novas cobram a paletização 7 x 7 e o atacado com 8 x 5 na chave própria. Falha na v0.29.42. Não cobre o botão Juntar da Paletização (F-348 segue aberto)."
    },
-   "atualizado": "2026-12-26T12:52:35.177Z"
+   "atualizado": "2026-12-26T13:49:30.322Z"
   },
   {
    "id": "T-439",
@@ -54315,7 +54384,7 @@
   },
   {
    "id": "T-440",
-   "nome": "Atacado do leite condensado (801224, 5 cx) chega antes da pré e a pessoa digita 5 em Caixas que desceram; quando a…",
+   "nome": "Atacado antes da pré: Caixas que desceram, Quem desceu e Conferido ficam no atacado",
    "tela": "triagem",
    "cenario": ".tribunal/cenarios/C2-R01/tri-atacado-antes-caixas-desceram.json",
    "criado": "2026-12-26T12:52:35.342Z",
@@ -54326,6 +54395,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T13:49:30.413Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Falha na v0.29.42. Ressalva: Quem desceu e Conferido entram por código (preparo). Não cobre Quem fez este item (F-349 segue aberto)."
     }
    ],
    "achados": [
@@ -54333,11 +54409,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Falha na v0.29.42. Ressalva: Quem desceu e Conferido entram por código (preparo). Não cobre Quem fez este item (F-349 segue aberto)."
    },
-   "atualizado": "2026-12-26T12:52:35.342Z"
+   "atualizado": "2026-12-26T13:49:30.413Z"
   },
   {
    "id": "T-441",
@@ -54497,8 +54573,8 @@
   },
   {
    "id": "T-447",
-   "nome": "Atacado já vem em caixa: digitar 12 em Unidades por caixa (o que está na embalagem) não pode transformar 7 caixas em…",
-   "tela": "atacado",
+   "nome": "Atacado: sem Unidades por caixa na Triagem, e 12 já gravado não muda as 7 caixas",
+   "tela": "triagem",
    "cenario": ".tribunal/cenarios/C2-R01/atac-un-por-caixa-12.json",
    "criado": "2026-12-26T12:52:35.956Z",
    "historico": [
@@ -54508,6 +54584,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "julgado na versão original do cenário (0,58 cx). O arquivo foi mudado depois para a v0.29.43; a versão nova ainda não foi julgada."
+    },
+    {
+     "quando": "2026-12-26T13:49:29.650Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Mudança honesta: o campo deixou de existir, então não há como digitar 12; o teste confere que ele não aparece, que a tela diz que o pedido já vem em caixas, e guardou a conferência das 7 caixas num dia aberto com 12 gravado. Falha nas duas conferências na v0.29.42 e passa na v0.29.43."
     }
    ],
    "achados": [
@@ -54515,15 +54598,15 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "julgado na versão original do cenário (0,58 cx). O arquivo foi mudado depois para a v0.29.43; a versão nova ainda não foi julgada."
+    "obs": "Mudança honesta: o campo deixou de existir, então não há como digitar 12; o teste confere que ele não aparece, que a tela diz que o pedido já vem em caixas, e guardou a conferência das 7 caixas num dia aberto com 12 gravado. Falha nas duas conferências na v0.29.42 e passa na v0.29.43."
    },
-   "atualizado": "2026-12-26T12:52:35.956Z"
+   "atualizado": "2026-12-26T13:49:29.650Z"
   },
   {
    "id": "T-448",
-   "nome": "Atacado de 6,5 cx (2,5 + 4): digitar 6,5 em Caixas que desceram tem de valer 6,5 (meia caixa existe no atacado), sem…",
+   "nome": "Atacado: Caixas que desceram aceita 6,5 e 4,5 e recusa 6,3",
    "tela": "triagem",
    "cenario": ".tribunal/cenarios/C2-R01/atac-caixas-desceram-meia.json",
    "criado": "2026-12-26T12:52:36.063Z",
@@ -54534,6 +54617,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T13:49:30.225Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "As conferências novas cobram a conta (6,5 e 4,5) e a soma das lojas, não só o campo. Falha na v0.29.42."
     }
    ],
    "achados": [
@@ -54541,11 +54631,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "As conferências novas cobram a conta (6,5 e 4,5) e a soma das lojas, não só o campo. Falha na v0.29.42."
    },
-   "atualizado": "2026-12-26T12:52:36.063Z"
+   "atualizado": "2026-12-26T13:49:30.225Z"
   },
   {
    "id": "T-449",
@@ -54967,7 +55057,7 @@
   },
   {
    "id": "T-465",
-   "nome": "Duas peças do mesmo tipo na mesma noite (traseiro de 124,3 kg na loja 1 e, depois de \"Voltar ao padrão\", outro de…",
+   "nome": "Rendimento: segunda peça na mesma noite pergunta se é outra e as duas ficam",
    "tela": "rendimento",
    "cenario": ".tribunal/cenarios/C2-R01/rend-segunda-peca.json",
    "criado": "2026-12-26T12:52:37.526Z",
@@ -54978,6 +55068,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "julgado na versão original do cenário (a peça de 124,3 kg some). O arquivo foi mudado depois para a v0.29.43; a versão nova ainda não foi julgada."
+    },
+    {
+     "quando": "2026-12-26T13:49:29.739Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Mudança honesta: o objetivo já aceitava avisar; agora exige a janela, 254,3 kg na Expedição e 2 cálculos salvos. Falha na v0.29.42. Não cobre a peça da noite seguinte com a mesma loja, que ainda se perde (F-386 segue aberto)."
     }
    ],
    "achados": [
@@ -54985,11 +55082,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "julgado na versão original do cenário (a peça de 124,3 kg some). O arquivo foi mudado depois para a v0.29.43; a versão nova ainda não foi julgada."
+    "obs": "Mudança honesta: o objetivo já aceitava avisar; agora exige a janela, 254,3 kg na Expedição e 2 cálculos salvos. Falha na v0.29.42. Não cobre a peça da noite seguinte com a mesma loja, que ainda se perde (F-386 segue aberto)."
    },
-   "atualizado": "2026-12-26T12:52:37.526Z"
+   "atualizado": "2026-12-26T13:49:29.739Z"
   },
   {
    "id": "T-466",
@@ -55071,8 +55168,8 @@
   },
   {
    "id": "T-469",
-   "nome": "Lote com peso líquido negativo (0,5 kg no lugar de 150): Painel do dia, Memória, Expedição, Controle de pedidos e…",
-   "tela": "relatorios",
+   "nome": "Lote com peso líquido negativo: Painel, Controle, Relatórios e Expedição com a mesma conta",
+   "tela": "expedicao",
    "cenario": ".tribunal/cenarios/C2-R01/rel-negativo-telas.json",
    "criado": "2026-12-26T12:52:37.865Z",
    "historico": [
@@ -55082,6 +55179,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T13:49:30.517Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Falha em 3 conferências na v0.29.42. Ressalva: o objetivo fala em todas as telas, mas não confere o peso líquido do dia da própria Pesagem, que ainda está errado (F-393 segue aberto)."
     }
    ],
    "achados": [
@@ -55089,11 +55193,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Falha em 3 conferências na v0.29.42. Ressalva: o objetivo fala em todas as telas, mas não confere o peso líquido do dia da própria Pesagem, que ainda está errado (F-393 segue aberto)."
    },
-   "atualizado": "2026-12-26T12:52:37.865Z"
+   "atualizado": "2026-12-26T13:49:30.517Z"
   },
   {
    "id": "T-470",
@@ -55741,7 +55845,7 @@
   },
   {
    "id": "T-495",
-   "nome": "PDF da folha de separacao loja 2 e empilhador com fora da pre",
+   "nome": "Folha de separação e do empilhador com item fora da pré",
    "tela": "folhas",
    "cenario": ".tribunal/cenarios/C2-R01/cego/folha-sep.json",
    "criado": "2026-12-26T12:52:40.085Z",
@@ -55752,16 +55856,23 @@
      "resultado": "invalido",
      "juiz": "refazer",
      "obs": "REFAZER: só tem semErros. Conferir que FOLHAS.sep.fazer().blocos da loja 2 e FOLHAS.emp.fazer() trazem a linha do item fora da pré com as caixas certas."
+    },
+    {
+     "quando": "2026-12-26T13:49:30.739Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "A conferência nova cobra os dois produtos na folha de separação e o presunto na do empilhador. Ressalva: não cobra a loja 2 nem as quantidades; conferi eu mesmo: os dois estão no bloco da loja 2, 240 un e 120 cx, e no empilhador 30 cx e 120 cx."
     }
    ],
    "achados": [],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "invalido",
-    "juiz": "refazer",
-    "obs": "REFAZER: só tem semErros. Conferir que FOLHAS.sep.fazer().blocos da loja 2 e FOLHAS.emp.fazer() trazem a linha do item fora da pré com as caixas certas."
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "A conferência nova cobra os dois produtos na folha de separação e o presunto na do empilhador. Ressalva: não cobra a loja 2 nem as quantidades; conferi eu mesmo: os dois estão no bloco da loja 2, 240 un e 120 cx, e no empilhador 30 cx e 120 cx."
    },
-   "atualizado": "2026-12-26T12:52:40.085Z"
+   "atualizado": "2026-12-26T13:49:30.739Z"
   },
   {
    "id": "T-496",
@@ -58462,6 +58573,112 @@
     "obs": "rodado de novo na cópia da v0.29.42: mesmo resultado; a conferência olha o estado ou a tela no ponto que o objetivo diz."
    },
    "atualizado": "2026-12-26T12:52:49.530Z"
+  },
+  {
+   "id": "T-602",
+   "nome": "Rendimento: botão Nova peça, duas peças sem pergunta",
+   "tela": "rendimento",
+   "cenario": ".tribunal/cenarios/C2-R01/rend-nova-peca.json",
+   "criado": "2026-12-26T13:49:29.840Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T13:49:29.840Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Só teclado, chega ao botão com Tab, cursor no peso vazio, 254,3 kg e 2 cálculos salvos. Falha na v0.29.42."
+    }
+   ],
+   "achados": [
+    "F-386"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Só teclado, chega ao botão com Tab, cursor no peso vazio, 254,3 kg e 2 cálculos salvos. Falha na v0.29.42."
+   },
+   "atualizado": "2026-12-26T13:49:29.840Z"
+  },
+  {
+   "id": "T-603",
+   "nome": "Dia fechado e enviado ao Controle: turno seguinte entra nele por engano e a data é corrigida",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R01/exp-data-dia-fechado-controle.json",
+   "criado": "2026-12-26T13:49:29.937Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T13:49:29.937Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Compara a Expedição inteira, a memória e as linhas do Controle do dia fechado com o que era antes. Falha na v0.29.42. Ressalva: envio e fechamento por código (o objetivo diz)."
+    }
+   ],
+   "achados": [
+    "F-379",
+    "F-381"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Compara a Expedição inteira, a memória e as linhas do Controle do dia fechado com o que era antes. Falha na v0.29.42. Ressalva: envio e fechamento por código (o objetivo diz)."
+   },
+   "atualizado": "2026-12-26T13:49:29.937Z"
+  },
+  {
+   "id": "T-604",
+   "nome": "Data do Turno: ida, Ctrl+Z, ida e volta, com o dia já enviado ao Controle",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/exp-data-ida-e-volta.json",
+   "criado": "2026-12-26T13:49:30.033Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T13:49:30.033Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Confere peso, memória e Controle em cada passo, na Triagem. Falha na v0.29.42. O mesmo caminho pela tela Expedição ainda dobra o peso (F-379)."
+    }
+   ],
+   "achados": [
+    "F-379",
+    "F-381"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Confere peso, memória e Controle em cada passo, na Triagem. Falha na v0.29.42. O mesmo caminho pela tela Expedição ainda dobra o peso (F-379)."
+   },
+   "atualizado": "2026-12-26T13:49:30.033Z"
+  },
+  {
+   "id": "T-605",
+   "nome": "Atacado com meia caixa: nenhuma tela nem folha escreve 2.5 com ponto",
+   "tela": "atacado",
+   "cenario": ".tribunal/cenarios/C2-R01/atac-meia-caixa-sem-ponto.json",
+   "criado": "2026-12-26T13:49:30.129Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T13:49:30.129Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Falha na v0.29.42. Ressalva: varredura por código, só procura número terminado em .5 e numa situação só; repeti com Caixas que desceram 6,5 e 9,5 e com o Controle enviado, e não achei nenhum ponto."
+    }
+   ],
+   "achados": [
+    "F-361"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Falha na v0.29.42. Ressalva: varredura por código, só procura número terminado em .5 e numa situação só; repeti com Caixas que desceram 6,5 e 9,5 e com o Controle enviado, e não achei nenhum ponto."
+   },
+   "atualizado": "2026-12-26T13:49:30.129Z"
   }
  ],
  "teclado": {

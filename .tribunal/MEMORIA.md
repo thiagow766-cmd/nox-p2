@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 26/12/2026, 10:47 · app v0.29.41 · ciclo 2 · 449 achado(s), 22 decisão(ões), 601 teste(s) salvos
+Atualizada em 26/12/2026, 10:49 · app v0.29.41 · ciclo 2 · 450 achado(s), 22 decisão(ões), 605 teste(s) salvos
 
 ## Onde paramos
 
@@ -209,7 +209,7 @@ Atualizada em 26/12/2026, 10:47 · app v0.29.41 · ciclo 2 · 449 achado(s), 22 
 | F-425 | média | Relatórios | ideia de teste | Decidir e testar: produto de peso fixo entra em 'kg enviados' do Relatório, mas não no KG da Expedição (140 kg enviados e Peso 0 no mesmo relatório) | a-validar | C2-R01 |
 | F-427 | média | Contagem de paletes | não funciona como deveria | Contagem em andamento às 6h da manhã é partida em dois dias: lojas 1, 2 e 3 ficam em 18/12 e as lojas 6 e 7, digitadas um minuto depois, vão para 19/12 (efeito do conserto do F-346) | a-validar | C2-R01 |
 
-## Abertos (45)
+## Abertos (46)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -258,6 +258,7 @@ Atualizada em 26/12/2026, 10:47 · app v0.29.41 · ciclo 2 · 449 achado(s), 22 
 | F-378 | baixa | Segurança e login | layout / visual | Primeira tela: no tema escuro a lua do logotipo some no fundo, e o aviso do Alt+L aparece atrás da tela | aberto | C2-R01 |
 | F-392 | baixa | Separação das lojas | não funciona como deveria | Equipe vazia: 'escolher' na Separação abre uma lista vazia sem dizer onde cadastrar os nomes | aberto | C2-R01 |
 | F-396 | baixa | Expedição | não funciona como deveria | Importar o mesmo arquivo de memória duas vezes não soma de novo, mas diz '1 loja(s) lançada(s)' | aberto | C2-R01 |
+| F-432 | baixa | Contagem de paletes | não funciona como deveria | Contagem aberta desde a noite anterior: digitar no caminhão da 3ª viagem depois da virada do turno dá erro e o texto se perde | aberto | C2-R01 |
 
 ## Verificados (corrigidos e re-testados) (188)
 
@@ -695,7 +696,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-161 | Folhas e PDFs | Folhas: baixar a memória de uma loja não marca a memória do dia | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R04/folhas-memoria-uma-loja.json |
 | T-162 | Folhas e PDFs | Folhas: nome do PDF de Contagem e Inventário | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R04/folhas-nome-arquivo.json |
 | T-163 | Inventário | Inventário: pallet sem peso bruto e pallet sem código | passou | válido | C2-R01 | .tribunal/cenarios/C1-R04/auditor-inventario-kgcx.json |
-| T-164 | Folhas e PDFs | Folha Não separar com loja já tirada | invalido | refazer | C2-R01 | .tribunal/cenarios/C1-R04/auditor-nao-separar-loja-tirada.json |
+| T-164 | Folhas e PDFs | Folha Não separar com loja já tirada | passou | válido | C2-R01 | .tribunal/cenarios/C1-R04/auditor-nao-separar-loja-tirada.json |
 | T-165 | Folhas e PDFs | Resumo do dia x loja desmarcada no atacado | passou | válido | C2-R01 | .tribunal/cenarios/C1-R04/auditor-resumo-atacado.json |
 | T-166 | Folhas e PDFs | Folha de separação de loja com muitas linhas | passou | válido | C2-R01 | .tribunal/cenarios/C1-R04/auditor-sep-loja-comprida.json |
 | T-167 | Expedição | expedicao-apaga-backspace | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R05/expedicao-apaga-backspace.json |
@@ -968,18 +969,18 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-434 | Triagem | Triagem: setas entre botões dos cartões | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R11/triagem-setas.json |
 | T-435 | Modo TV | tv-cheio-1366 | invalido | refazer | C1-R11 | .tribunal/cenarios/C1-R11/tv-cheio-1366.json |
 | T-436 | Modo TV | tv-cheio-1920 | invalido | refazer | C1-R11 | .tribunal/cenarios/C1-R11/tv-cheio-1920.json |
-| T-437 | Contagem de paletes | Contagem aberta desde o Novo dia das 5h40: o primeiro número da noite seguinte | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/seg-contagem-tela-aberta.json |
-| T-438 | Triagem | Atacado com o código da linguiça (529433) chega antes da pré; a pessoa preenche a amarração que a Triagem pede;… | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/tri-atacado-antes-amarracao.json |
+| T-437 | Contagem de paletes | Contagem aberta desde o Novo dia: o primeiro número da noite seguinte vai para o dia certo | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/seg-contagem-tela-aberta.json |
+| T-438 | Triagem | Atacado antes da pré: amarração do atacado não muda memória nem paletização do produto | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/tri-atacado-antes-amarracao.json |
 | T-439 | Triagem | Atacado com o código da linguiça (529433) num dia, com amarração preenchida; Novo dia; no dia seguinte a pré traz a… | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/tri-atacado-hoje-pre-amanha.json |
-| T-440 | Triagem | Atacado do leite condensado (801224, 5 cx) chega antes da pré e a pessoa digita 5 em Caixas que desceram; quando a… | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/tri-atacado-antes-caixas-desceram.json |
+| T-440 | Triagem | Atacado antes da pré: Caixas que desceram, Quem desceu e Conferido ficam no atacado | passou | válido com ressalva | C2-R01 | .tribunal/cenarios/C2-R01/tri-atacado-antes-caixas-desceram.json |
 | T-441 | Triagem | Atacado importado antes da pré, com a loja 7 do atacado posta "fora hoje": quando a pré chega com o mesmo código… | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/tri-atacado-antes-loja-fora.json |
 | T-442 | Triagem | Atacado com o código 801224 marcado "Não separar" na Triagem antes da pré; quando a pré chega, o atacado tem de… | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/tri-atacado-antes-nao-separar.json |
 | T-443 | Separação das lojas | Item fora da pré sem Un. por caixa: digita 3 caixas, Tab, 20 unidades, Enter — as 3 caixas não podem sumir do campo… | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/sep-fora-caixas-e-unidades-sem-uncx.json |
 | T-444 | Pedidos de atacado | Loja 7 posta "fora hoje" na Triagem: a linha dela em Pedidos de atacado continua inteira e a caixa digitada (6) grava | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/atac-loja-fora-hoje-editar.json |
 | T-445 | Separação das lojas | Item fora da pré lançado com 244 unidades e 8 por caixa; ao corrigir para 12 por caixa em Editar, as 244 unidades… | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/sep-fora-editar-un-por-caixa.json |
 | T-446 | Triagem | Pré com o mesmo produto em duas linhas (120 + 30) importada duas vezes sem mudança nenhuma: não pode abrir "PDF com… | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/tri-linha-repetida-reimportar.json |
-| T-447 | Pedidos de atacado | Atacado já vem em caixa: digitar 12 em Unidades por caixa (o que está na embalagem) não pode transformar 7 caixas em… | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/atac-un-por-caixa-12.json |
-| T-448 | Triagem | Atacado de 6,5 cx (2,5 + 4): digitar 6,5 em Caixas que desceram tem de valer 6,5 (meia caixa existe no atacado), sem… | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/atac-caixas-desceram-meia.json |
+| T-447 | Triagem | Atacado: sem Unidades por caixa na Triagem, e 12 já gravado não muda as 7 caixas | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/atac-un-por-caixa-12.json |
+| T-448 | Triagem | Atacado: Caixas que desceram aceita 6,5 e 4,5 e recusa 6,3 | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/atac-caixas-desceram-meia.json |
 | T-449 | Pedidos de atacado | Folha de separação e folha do Empilhador em PDF com meia caixa: gerar pelo teclado; no papel tem de sair 2,5 e 0,5… | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/atac-folha-meia-caixa.json |
 | T-450 | Pedidos de atacado | PDF com 2,5 + 7,25 + 0,5 = 10,25 cx: o total e a soma por loja têm de ser iguais no atacado, Triagem, Empilhador,… | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/atac-meia-caixa-contas.json |
 | T-451 | Pedidos de atacado | Atacado de 6,5 cx com 6 que desceram: o alerta do Painel diz "Faltam 0,5 cx", com vírgula | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/atac-painel-faltam-meia.json |
@@ -996,11 +997,11 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-462 | Divergências | A planilha de Divergências exportada pelo app volta num PC sem dados com as 5 reclamações iguais, inclusive as duas… | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/div-ida-volta.json |
 | T-463 | Divergências | Uma reclamação trazida da planilha sem GTIN é aberta e salva (o app completa o GTIN sozinho); trazer a mesma… | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/div-repetir-editada.json |
 | T-464 | Expedição | KG 24.925: a pergunta abre; Enter no 1º botão grava 24,925; Tab até o 2º botão grava 24.925; Esc não grava e mantém… | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/exp-kg-ponto-botoes.json |
-| T-465 | Rendimento carne | Duas peças do mesmo tipo na mesma noite (traseiro de 124,3 kg na loja 1 e, depois de "Voltar ao padrão", outro de… | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/rend-segunda-peca.json |
+| T-465 | Rendimento carne | Rendimento: segunda peça na mesma noite pergunta se é outra e as duas ficam | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/rend-segunda-peca.json |
 | T-466 | Expedição | KG 24.925 e seta para baixo (o jeito de descer a coluna): a pergunta abre, a resposta grava na loja certa e o que se… | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/exp-kg-ponto-seta.json |
 | T-467 | Expedição | Depois de responder à pergunta do KG 24.925, quantas teclas para voltar ao KG da loja seguinte (medida do esforço) | passou | válido com ressalva | C2-R01 | .tribunal/cenarios/C2-R01/exp-kg-ponto-voltar.json |
 | T-468 | Inventário | Inventário: fornecedor FC digitado à mão e depois o código corrigido (111 → 222, que tem FC no banco): o fornecedor… | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/rel-inventario-fornecedor-digitado.json |
-| T-469 | Relatórios | Lote com peso líquido negativo (0,5 kg no lugar de 150): Painel do dia, Memória, Expedição, Controle de pedidos e… | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/rel-negativo-telas.json |
+| T-469 | Expedição | Lote com peso líquido negativo: Painel, Controle, Relatórios e Expedição com a mesma conta | passou | válido com ressalva | C2-R01 | .tribunal/cenarios/C2-R01/rel-negativo-telas.json |
 | T-470 | Segurança e login | Tela de entrar: F5 com o cursor na senha mantém o turno e os cadastros | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/seg-f5-na-tela-de-entrar.json |
 | T-471 | Pedidos de atacado | Adicionar loja com 7,3 cx: o campo Caixas da tabela recusa (só inteiro ou meia); o Adicionar loja tem de recusar também | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/atac-adicionar-caixa-quebrada.json |
 | T-472 | Pedidos de atacado | Adicionar loja 7 (desmarcada): Cancelar e Esc não mudam nada e o cursor volta para o campo | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/atac-adicionar-desmarcada-cancelar.json |
@@ -1026,7 +1027,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-492 | Empilhador | Quem desceu, ajudante e F5 | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/cego/emp-fluxo.json |
 | T-493 | Triagem | Rodada às cegas: f5 meio | passou | válido com ressalva | C2-R01 | .tribunal/cenarios/C2-R01/cego/f5-meio.json |
 | T-494 | Folhas e PDFs | Numeros das folhas com 240 un e 120 cx fora da pre | passou | válido com ressalva | C2-R01 | .tribunal/cenarios/C2-R01/cego/folhas-resumo-fora.json |
-| T-495 | Folhas e PDFs | PDF da folha de separacao loja 2 e empilhador com fora da pre | invalido | refazer | C2-R01 | .tribunal/cenarios/C2-R01/cego/folha-sep.json |
+| T-495 | Folhas e PDFs | Folha de separação e do empilhador com item fora da pré | passou | válido com ressalva | C2-R01 | .tribunal/cenarios/C2-R01/cego/folha-sep.json |
 | T-496 | Expedição | Duas memórias (300 kg e 200 kg) da mesma loja importadas juntas têm que somar 500 kg (os arquivos entram pela função… | passou | válido com ressalva | C2-R01 | .tribunal/cenarios/C2-R01/cego/importar_substituir.json |
 | T-497 | Inventário | Trocar o código errado tem que trocar fornecedor e tara automáticos | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/cego/inv-codigo.json |
 | T-498 | Expedição | KG 24.925 digitado na Expedição não pode virar 24925 sem pergunta | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/cego/kgponto.json |
@@ -1133,6 +1134,10 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-599 | Triagem | PDF revisado em que a linguiça da loja 7 saiu da pré 5012002: o app tem de avisar que o produto não está mais no… | falhou | válido | C2-R01 | .tribunal/cenarios/C2-R01/tri-revisado-linha-sumiu.json |
 | T-600 | Triagem | Linguiça da loja 7 já pesada (98,5 kg) e o PDF revisado muda o pedido de 140 para 90 kg: o peso digitado continua e… | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/tri-revisado-lote-pesado.json |
 | T-601 | Triagem | PDF revisado (120→240 e 96→48) com 27 Caixas que desceram já digitadas e Conferido marcado: Usar as novas troca as… | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/tri-revisado-usar-novas.json |
+| T-602 | Rendimento carne | Rendimento: botão Nova peça, duas peças sem pergunta | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/rend-nova-peca.json |
+| T-603 | Expedição | Dia fechado e enviado ao Controle: turno seguinte entra nele por engano e a data é corrigida | passou | válido com ressalva | C2-R01 | .tribunal/cenarios/C2-R01/exp-data-dia-fechado-controle.json |
+| T-604 | Triagem | Data do Turno: ida, Ctrl+Z, ida e volta, com o dia já enviado ao Controle | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/exp-data-ida-e-volta.json |
+| T-605 | Pedidos de atacado | Atacado com meia caixa: nenhuma tela nem folha escreve 2.5 com ponto | passou | válido com ressalva | C2-R01 | .tribunal/cenarios/C2-R01/atac-meia-caixa-sem-ponto.json |
 
 ## Teclado por tela (nota 0 a 5)
 
