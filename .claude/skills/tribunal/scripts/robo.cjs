@@ -11,6 +11,7 @@
      node robo.cjs tabelas <#tela> [--prep amostra]          teste rápido das setas/Enter/Tab/Esc em cada tabela
      node robo.cjs testes                                     roda teste/testes.html (bateria automática do app)
      node robo.cjs regressao [T-001|tela] [--gravar]          roda de novo os testes salvos na memória e compara
+     node robo.cjs sorteio [datas|peso|separacao|contagem] [--n 30] [--semente 7] [--so 12]  sequências ao acaso com regra fixa
      node robo.cjs vendor                                     baixa as bibliotecas do app para uso sem cdnjs
    Opções: --raiz DIR · --largura 1536 · --altura 864 · --tema escuro · --relogio 2026-12-18T22:30:00 · --json
 
@@ -564,6 +565,29 @@ async function regressao() {
   process.exitCode = piorou ? 1 : 0;
 }
 
+/* ---------------- sorteio: sequências ao acaso com regra que vale sempre (sorteio.cjs) ---------------- */
+async function sorteio() {
+  const ST = require('./sorteio.cjs'), nomes = ALVO ? [ALVO] : ST.NOMES; if (nomes.some(n => ST.NOMES.indexOf(n) < 0)) { console.error('Sorteio desconhecido: ' + ALVO + '. Use: ' + ST.NOMES.join(', ')); process.exitCode = 2; return; }
+  const semente = Number(OPT.semente) || 7, so = OPT.so === undefined ? null : Number(OPT.so), saida = path.resolve(OPT.saida || pastaEvid('sorteio-' + (ALVO || 'todos'))); fs.mkdirSync(saida, { recursive: true });
+  const api = { abrir: () => abrir(OPT), fechar, esperarApp, preparar, pararMouse };
+  // cada tela de teclado vai em 2 partes ao mesmo tempo (cada uma no seu navegador); a sequência é a mesma, com qualquer número de partes
+  const partes = so !== null ? 1 : Math.max(1, Number(OPT.partes) || 2), trabalhos = nomes.flatMap(nome => Array.from({ length: nome === 'datas' ? 1 : partes }, (_, parte) => ({ nome, parte })));
+  const P = await Promise.all(trabalhos.map(async t => { const t0 = Date.now(); try { const r = await ST.rodar(api, t.nome, { n: Number(OPT.n) || ST.padrao[t.nome], semente, so, parte: t.parte, partes: t.nome === 'datas' ? 1 : partes, saida: path.join(saida, t.nome) }); return Object.assign(r, { segundos: Math.round((Date.now() - t0) / 1000) }); } catch (e) { return { nome: t.nome, erroRobo: String(e && e.stack || e).slice(0, 700), falhas: [], sequencias: 0, conta: {}, segundos: 0 }; } }));
+  const R = nomes.map(nome => P.filter(p => p.nome === nome).reduce((a, p) => { Object.keys(p.conta).forEach(k => { a.conta[k] = (a.conta[k] || 0) + p.conta[k]; }); return { nome, conta: a.conta, sequencias: nome === 'datas' ? p.sequencias : a.sequencias + p.sequencias, falhas: a.falhas.concat(p.falhas), segundos: Math.max(a.segundos, p.segundos), erroRobo: a.erroRobo || p.erroRobo }; }, { conta: {}, sequencias: 0, falhas: [], segundos: 0 }));
+  // achado ainda aberto na memória: mostra, mas não derruba. Corrigido ou verificado que volta a aparecer: derruba (regressão)
+  let achados = []; try { achados = lerJson(path.resolve(__dirname, '../../../../.tribunal/memoria.json')).achados || []; } catch (e) { /* sem memória: tudo derruba */ }
+  const aberto = id => { const a = achados.find(x => x.id === id); return !!a && /^(a-validar|aberto|contestado|decidido)$/.test(a.status); };
+  R.forEach(r => r.falhas.forEach(f => { const k = ST.CONHECIDOS.find(c => c.re.test(f.m)); if (k) { f.id = k.id; f.conhecido = aberto(k.id); } }));
+  fs.writeFileSync(path.join(saida, 'sorteio.json'), JSON.stringify({ semente, raiz: RAIZ, R }, null, 1));
+  if (OPT.json) console.log(JSON.stringify(R, null, 1));
+  else R.forEach(r => { const novas = r.falhas.filter(f => !f.conhecido), velhas = r.falhas.length - novas.length;
+    console.log((r.erroRobo ? 'ERRO DO ROBÔ' : novas.length ? 'FALHOU' : 'PASSOU') + ' — ' + r.nome + ': ' + r.sequencias + ' sequências, ' + novas.length + ' com falha' + (velhas ? ' e ' + velhas + ' com achado já registrado' : '') + (r.conta.teclas ? ' · ' + r.conta.teclas + ' teclas · ' + Object.keys(r.conta).filter(k => k !== 'teclas').map(k => k + ' ' + r.conta[k]).join(', ') : '') + ' · semente ' + semente + ' · ' + r.segundos + ' s'); if (r.erroRobo) console.log('  ' + r.erroRobo);
+    const tipos = {}; r.falhas.slice().sort((a, b) => a.log.length - b.log.length).forEach(f => { const k = f.id || f.m.replace(/[0-9"|:.,-]+/g, '').slice(0, 28); (tipos[k] = tipos[k] || []).push(f); });
+    Object.values(tipos).sort((a, b) => !!a[0].conhecido - !!b[0].conhecido).forEach(L => { const f = L[0]; if (f.conhecido) { console.log('  ⚠ ' + L.length + '× já registrado (' + f.id + '): ' + f.m.slice(0, 160)); return; }
+      console.log('  ❌ ' + L.length + '×' + (f.id ? ' VOLTOU (' + f.id + ' estava corrigido)' : '') + ': ' + f.m.slice(0, 420) + '\n     sequência ' + f.sequencia + ': ' + f.log.slice(-6).join(' › ').slice(0, 700)); }); });
+  console.log('Repetir uma sequência com o passo a passo: --semente ' + semente + ' --so <número>. Detalhe: ' + path.join(saida, 'sorteio.json')); process.exitCode = R.some(r => r.erroRobo) ? 2 : R.some(r => r.falhas.some(f => !f.conhecido)) ? 1 : 0;
+}
+
 /* ---------------- principal ---------------- */
 (async () => {
   try {
@@ -576,7 +600,8 @@ async function regressao() {
     else if (MODO === 'tabelas') await tabelas(ALVO);
     else if (MODO === 'testes') await testes();
     else if (MODO === 'regressao') await regressao();
+    else if (MODO === 'sorteio') await sorteio();
     else if (MODO === 'vendor') await vendor();
-    else { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 18).join('\n').replace(/^ {0,3}/gm, '')); process.exitCode = 2; }
+    else { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 19).join('\n').replace(/^ {0,3}/gm, '')); process.exitCode = 2; }
   } catch (e) { console.error('Robô: ' + (e && e.stack || e)); process.exitCode = 2; }
 })();

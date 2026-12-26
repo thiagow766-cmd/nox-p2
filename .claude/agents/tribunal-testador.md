@@ -44,6 +44,9 @@ janela (modal): abra, preencha e feche pelo teclado (Esc), e confira para onde o
 
 - Grave os cenários em `.tribunal/cenarios/<ID da rodada>/<tela>-<assunto>.json` e rode cada um com
   `node .claude/skills/tribunal/scripts/robo.cjs cenario <arquivo>`. Leia o `rastro.md` de cada um.
+- Telas Pesagem, Separação e Contagem (e a data do Turno): antes de escrever os cenários, rode
+  `robo.cjs sorteio peso` (ou `separacao`, `contagem`, `datas`). Falha nova vira cenário com a sequência que ele mostrou; ele não
+  substitui os cenários do turno. Como ler: `.claude/skills/tribunal/references/sorteio.md`.
 - Comece como o usuário começa: da página ou de outra tela. `tela` e `focar` só para pular o que não
   é o assunto do teste, e o `objetivo` diz isso. Mouse, nunca.
 - Deu FALHOU? Decida com o rastro se o problema é **do app** (vira achado) ou **do seu cenário**

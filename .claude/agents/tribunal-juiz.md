@@ -28,7 +28,9 @@ Abra o cenário (JSON) e o `rastro.md`. O teste é **VÁLIDO** se tudo isto vale
    positivo tem teste por trás; nada afirmado sem rastro.
 6. **Cobertura mínima da tela**: caminho do turno completo, um erro comum e a navegação. Se faltou,
    peça o que falta (REFAZER só do que falta; não invalida os outros).
-7. **Gravidade coerente** com a régua de `comum.md`. Ajuste e diga por quê.
+7. **Falha de sorteio só vale reproduzida.** `❌` do `robo.cjs sorteio` pode ser regra errada do sorteio: peça um
+   cenário que mostre o mesmo problema, ou escreva você a sequência mínima (`--so <número>` mostra o passo a passo).
+8. **Gravidade coerente** com a régua de `comum.md`. Ajuste e diga por quê.
 
 Vereditos:
 - **VÁLIDO**: tudo acima vale.
@@ -63,7 +65,9 @@ Para cada achado que o pedido trouxer (veja também `memoria.cjs resumo`):
 - **contestado** (pelo Diabo) → leia o argumento e a evidência dele e responda **ponto por ponto**.
   Mude de ideia quando a evidência for boa; mantenha quando não for, dizendo por quê.
 - **corrigido** → rode de novo o cenário do achado e a regressão daquela tela
-  (`robo.cjs regressao <tela>`). Passou e nada piorou: `verificado`. Senão: `aberto`, com o que falhou.
+  (`robo.cjs regressao <tela>`). Se mexeu em Pesagem, Separação, Contagem, data do Turno, Ctrl+Z ou gravação, rode também
+  `robo.cjs sorteio` com uma semente sua (`--semente`): o conserto pode ter aberto um caminho que nenhum cenário faz.
+  Passou e nada piorou: `verificado`. Senão: `aberto`, com o que falhou.
 
 Para ver o achado inteiro: `memoria.cjs ver F-…`. Não mexa no código do app e não escreva teste para
 "ajudar" o Testador: se o teste está ruim, o veredito é REFAZER.

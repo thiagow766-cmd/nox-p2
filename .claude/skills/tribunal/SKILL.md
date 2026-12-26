@@ -61,12 +61,14 @@ escolheu manter, ligado a uma decisão (`--decisao D-…`).
 | `regressao [--gravar]` | roda de novo os testes guardados (T-…) e mostra o que piorou ou melhorou |
 | `mapa '#tela' [--prep amostra]` | ordem do Tab, quantas teclas até o 1º campo, o que só funciona com mouse |
 | `tabelas '#tela' [--prep amostra]` | ↓ ↑ → ← Tab, Enter, Esc e foco depois de gravar em cada tabela (nota x/9) |
+| `sorteio [datas\|peso\|separacao\|contagem]` | sequências de ações ao acaso com regra que vale sempre (nada se perde, Ctrl+Z volta um passo, F5 guarda); acha o caminho que ninguém pensou em escrever. Sem nome, roda os quatro (cerca de 1 min) |
 | `cenario <arquivo.json>` | executa um cenário só com teclado; grava `rastro.md`, fotos e downloads |
 | `vendor` | bibliotecas do app vindas do npm, quando a rede bloqueia o cdnjs (uma vez por máquina) |
 
 O robô sobe o app numa cópia local com banco vazio e separado, e grava em `.tribunal/evidencias/`
 (fora do git: só vale nesta sessão; se faltar disco, apague pastas antigas de lá). O que fica para as
 próximas sessões são os cenários em `.tribunal/cenarios/`. Como escrever: [references/cenarios.md](references/cenarios.md).
+Quando usar o sorteio, como ler a saída e como criar um para outra tela: [references/sorteio.md](references/sorteio.md).
 
 **Agentes** (definidos em `.claude/agents/`)
 
@@ -111,7 +113,8 @@ sessão que caiu no meio, continue essa: veja o que já foi gravado com o ID del
 --completo`) e o rascunho em `.tribunal/rodadas/<ID>.md`, se existir.
 
 ### 2. Linha de base (você)
-`robo.cjs testes` e `robo.cjs regressao --gravar`. O que **piorou** (passava e agora falha) é regressão:
+`robo.cjs testes`, `robo.cjs sorteio` e `robo.cjs regressao --gravar`. No sorteio, use uma semente nova
+por rodada (`--semente <número da rodada>`): a mesma semente repete as mesmas sequências. O que **piorou** (passava e agora falha) é regressão:
 registre achado `alta` (ou `critica`, se mexe em dado), `origem: claude`, e mande para o Juiz.
 
 ### 3. Reconhecimento (você)
@@ -153,7 +156,7 @@ Dê a nota 0–5 de cada tela da rodada pela régua de [references/teclado.md](r
 Implementar faz parte do pedido do dono ("avalie e implemente"). A cada rodada, corrija os achados de
 **teclado** confirmados pelo Juiz nas telas da rodada, do mais grave para o menos, seguindo o "Como
 implementar" da referência: na branch de trabalho, com cenário que passa a passar, `robo.cjs testes`
-sem falha, versão nova (`index.html` e `sw.js`), linha em `claude/app_p2_decisoes.md`, e
+sem falha, `robo.cjs sorteio` sem falha nova, versão nova (`index.html` e `sw.js`), linha em `claude/app_p2_decisoes.md`, e
 `status F-… corrigido`. Quem marca `verificado` é o Juiz. Mudança grande de comportamento (ex.: trocar
 o que o Enter faz em todas as tabelas) passa antes pelo dono, com as opções e a recomendação.
 Correção que não é de teclado (falha de cálculo, layout) só quando o dono pedir.

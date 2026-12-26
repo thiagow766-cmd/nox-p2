@@ -115,6 +115,7 @@ node .claude/skills/tribunal/scripts/robo.cjs mapa '#peso' --prep amostra       
 node .claude/skills/tribunal/scripts/robo.cjs tabelas '#peso' --prep amostra    # ↓ ↑ → ← Tab Enter Esc em cada tabela, nota x/9
 node .claude/skills/tribunal/scripts/robo.cjs testes                           # bateria automática do app (teste/testes.html)
 node .claude/skills/tribunal/scripts/robo.cjs regressao [T-001|peso] [--gravar] # roda de novo os testes guardados e compara
+node .claude/skills/tribunal/scripts/robo.cjs sorteio [peso] [--semente 7]     # sequências ao acaso com regra fixa (ver sorteio.md)
 node .claude/skills/tribunal/scripts/robo.cjs vendor                           # bibliotecas do npm quando o cdnjs está bloqueado
 ```
 

@@ -1,0 +1,56 @@
+# Sorteio: sequências ao acaso com regra que vale sempre
+
+O cenário repete **um** caminho que alguém pensou. O sorteio inventa centenas e confere, a cada passo, regras que
+nunca podem quebrar. Nasceu na C2-R01, quando o Juiz achou por sorteio um Ctrl+Z que levava embora o que a pessoa
+tinha mandado deixar (F-448): a bateria inteira, com 653 testes, tinha rodado sem pegar.
+
+```bash
+node .claude/skills/tribunal/scripts/robo.cjs sorteio                        # os quatro, cerca de 1 min
+node .claude/skills/tribunal/scripts/robo.cjs sorteio peso --semente 12      # uma tela, outra semente
+node .claude/skills/tribunal/scripts/robo.cjs sorteio peso --semente 12 --so 5   # só a sequência 5, com o passo a passo
+node .claude/skills/tribunal/scripts/robo.cjs sorteio datas --n 300 --raiz DIR   # mais sequências, em outra cópia do app
+```
+
+| Sorteio | O que faz | Teclado de verdade? |
+|---|---|---|
+| `datas` | troca a data do Turno entre três dias, com Ctrl+Z, dia fechado e valor mudado à mão no meio | **não**: chama as funções do app. Prova a conta, não a navegação |
+| `peso` | Pesagem: digita, anda, erra, desfaz, recarrega, troca de tela | sim |
+| `separacao` | Separação: quantidades, observação e os botões de marcar | sim |
+| `contagem` | Contagem: paletes, nomes, caminhões e pontos do frigorífico | sim |
+
+Nos três de teclado só o estado de partida, o primeiro campo e tirar o cursor de um campo quando não há botão perto
+(o Ctrl+Z do app não vale dentro do campo) são por código. Com o cursor num campo, o F5 é a tecla; fora dele, o
+Chromium do robô não recarrega pela tecla e quem recarrega é o robô.
+
+## As regras
+
+1. Só andar (setas, Tab, Enter, PageDown) não muda dado nenhum.
+2. Digitar muda só aquele campo, e o que fica guardado é o que foi digitado. Nada em outra parte do app.
+3. Valor errado é recusado sem mexer em nada, e o Esc devolve o número de antes.
+4. O cursor chega marcando o número (senão o próximo gruda: as 20012 caixas), não some, e vai para onde a tecla manda.
+5. Botão de marcar muda só o que é dele e faz alguma coisa.
+6. Ctrl+Z volta exatamente um passo.
+7. F5 e troca de tela não perdem nem trocam nada, nem com o número ainda no campo.
+8. Nenhum erro de JavaScript.
+
+## Como ler a saída
+
+- **PASSOU**: nenhuma falha nova. Não quer dizer "sem defeito": quer dizer que essas sequências não quebraram essas regras.
+- **❌**: falha nova. Vem a menor sequência que quebrou. Rode com `--so <número>` e **reproduza num cenário** antes de
+  registrar: várias falhas da primeira versão eram regra errada do sorteio, não defeito do app (ex.: digitar o
+  mesmo valor que o campo já mostrava não grava nada, e está certo).
+- **⚠ já registrado (F-…)**: achado ainda aberto na memória; não derruba o sorteio.
+- **❌ VOLTOU (F-…)**: o achado consta como corrigido e apareceu de novo. É regressão.
+
+Achado novo confirmado: registre na memória e, se o sorteio for continuar batendo nele, ponha o número e a mensagem em
+`CONHECIDOS`, no fim de `scripts/sorteio.cjs`. Não precisa tirar depois do conserto: quem manda é o status na memória.
+
+## Criar um para outra tela
+
+Em `scripts/sorteio.cjs`: em `instalar`, o que a tela guarda (`guardado`), que campo está com o cursor (`campo`) e o que
+cada botão pode mudar (`botao`); em `TELAS`, o estado de partida e as teclas; em `VALORES`, o que se digita em cada tipo
+de campo, **com valores que o app tem de recusar**.
+
+Antes de confiar nele, **prove que ele pega defeito**: copie o app para uma pasta fora do repositório, estrague uma linha
+de propósito (gravar na loja errada, não marcar o número, aceitar letra) e rode com `--raiz`. Se passar, o sorteio é
+fraco: falta uma ação ou uma regra. Foi assim que se viu que ele nunca saía de um campo com PageDown.

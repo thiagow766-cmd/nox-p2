@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T19:19:25.202Z",
+ "atualizado": "2026-12-26T20:03:04.664Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -22930,11 +22930,11 @@
    "tela": "cadastros",
    "titulo": "Banco do navegador voltou atrás: com a pergunta \"O turno anterior não está no app\" na tela, um F5 faz a pergunta sumir de vez e o turno fica com 10 linhas em vez de 157",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T19:14:49.908Z",
-   "atualizado": "2026-12-26T19:19:25.024Z",
+   "atualizado": "2026-12-26T20:03:04.664Z",
    "historico": [
     {
      "quando": "2026-12-26T19:14:49.908Z",
@@ -22957,6 +22957,22 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): com a pergunta na tela o app guarda a hora que o banco tinha (antes, 0); o F5 pergunta de novo. Teste backup-banco-voltou-atras-f5."
+    },
+    {
+     "quando": "2026-12-26T20:02:10.768Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "a066066: com o banco voltado atrás, a pergunta volta no F5 com e sem login, também depois de gravar com ela na tela e de 3 F5 rápidos; Recuperar traz as 157 linhas. \"Começar sem recuperar\" e F5 não pergunta de novo em 12 de 12 combinações. Esc sem mudar nada e F5 pergunta de novo: achado à parte."
+    },
+    {
+     "quando": "2026-12-26T20:03:04.664Z",
+     "de": "verificado",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "correção da nota anterior: \"Começar sem recuperar\" e F5 foi conferido em 24 combinações (com e sem login), não 12; nenhuma perguntou de novo"
     }
    ],
    "ref": [
@@ -22975,11 +22991,11 @@
    "tela": "triagem",
    "titulo": "Data do Turno: Ctrl+Z depois de voltar ao dia antigo leva junto o que a pessoa tinha mandado deixar lá, e o aviso não diz",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T19:14:50.082Z",
-   "atualizado": "2026-12-26T19:19:25.115Z",
+   "atualizado": "2026-12-26T20:02:10.853Z",
    "historico": [
     {
      "quando": "2026-12-26T19:14:50.082Z",
@@ -23002,6 +23018,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): S.diaDeixado guarda o que já estava deixado no dia quando o turno voltou para ele; o Ctrl+Z não leva. Teste data-deixar-volta-ctrlz; sorteio do Juiz sem falha."
+    },
+    {
+     "quando": "2026-12-26T20:02:10.853Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "a066066: teste novo e minha prova passam. Sorteio com muitos Ctrl+Z e edição à mão nos dias, sem zerar o Ctrl+Z: o que tinha ficado no dia antigo não dobra nem some. Prova por teclado: 5 paletes que ficaram em 17/12 trocados por 7, Ctrl+Z, os 7 continuam em 17/12. A única falha do sorteio é outro defeito (número digitado por cima do de outro turno), registrado à parte."
     }
    ],
    "ref": [
@@ -23018,11 +23042,11 @@
    "tela": "triagem",
    "titulo": "Data do Turno: quem passa por um dia ocupado e segue para um terceiro dia não é lembrado do que ficou no primeiro",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T19:14:50.255Z",
-   "atualizado": "2026-12-26T19:19:25.202Z",
+   "atualizado": "2026-12-26T20:02:10.935Z",
    "historico": [
     {
      "quando": "2026-12-26T19:14:50.255Z",
@@ -23045,6 +23069,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): o aviso da troca de data diz o que continua em cada dia antigo. Teste data-terceiro-dia-lembra-o-que-ficou."
+    },
+    {
+     "quando": "2026-12-26T20:02:10.935Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "a066066: o aviso diz o que ficou em cada dia. Não apareceu quando nada ficou: dia livre, volta completa por data ou Ctrl+Z, sobra apagada ou trocada, depois de Novo dia. No sorteio o aviso bateu com os dias em todas as trocas."
     }
    ],
    "ref": [
@@ -23054,6 +23086,130 @@
    "esperado": "Na segunda correção, repetir que ainda há 2 lançamentos deste turno em 17/12 (o app já sabe: S.diaSobra).",
    "obtido": "Aviso sem o lembrete.",
    "evidencia": ".tribunal/evidencias/C2-R01-juiz/ (s-dt-tres), 7371292 e e88a711"
+  },
+  {
+   "id": "F-450",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Ctrl+Z: números digitados com menos de 1 segundo entre um e outro viram um passo só, e um Ctrl+Z apaga todos",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "claude",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T19:55:34.234Z",
+   "atualizado": "2026-12-26T19:55:34.234Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T19:55:34.234Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    }
+   ],
+   "evidencia": [
+    "sorteio peso semente 7, sequência 12: um Ctrl+Z levou 3 números rápidos e mais 3 anteriores",
+    ".tribunal/cenarios/C2-R01/peso-ctrlz-digitacao-rapida.json (FALHA na v0.29.44 e na v0.29.45; com 0,25 s por tecla PASSA)"
+   ],
+   "sugestao": "Fechar o passo do Ctrl+Z antes de aplicar o valor do campo seguinte (hoje fecha ao sair do campo, mas a tela é redesenhada antes disso e o aviso de saída se perde)."
+  },
+  {
+   "id": "F-451",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Recarregar em menos de 0,3 segundo depois de marcar um botão ou dar Ctrl+Z perde essa última ação",
+   "severidade": "baixa",
+   "status": "a-validar",
+   "origem": "claude",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T19:55:34.318Z",
+   "atualizado": "2026-12-26T19:55:34.318Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T19:55:34.318Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    }
+   ],
+   "evidencia": [
+    "medição de 26/12: recarregar 0 e 100 ms depois da mudança, cursor em botão: 0 de 3 guardadas; cursor em campo: 3 de 3; 300 ms: 3 de 3",
+    "sorteio separacao semente 7, sequência 11"
+   ],
+   "sugestao": "O cuidado do F5 que já existe para o campo valer também quando há gravação esperando, com o cursor em qualquer lugar."
+  },
+  {
+   "id": "F-452",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Data do Turno: Ctrl+Z da troca de data não devolve o número que o turno digitou por cima do de outro turno; ele fica no dia errado, sem aviso",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T20:02:11.028Z",
+   "atualizado": "2026-12-26T20:02:11.113Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T20:02:11.028Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T20:02:11.113Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "reproduzido pelo Juiz duas vezes, só com o teclado na parte testada; o estado de partida foi preparado por código"
+    }
+   ],
+   "ref": [
+    "F-448",
+    "F-445"
+   ],
+   "detalhe": "18/12 já tem 9 paletes de outro turno na loja 1. O turno corrige para 66 na Contagem, muda a data para 19/12 (vazio) e dá Ctrl+Z. O turno volta para 18/12, a loja 1 volta a mostrar 9 e os 66 ficam em 19/12. Igual com o FIFO da Expedição. O aviso diz só \"Desfeito nesta tela: data do turno…\". Acontece na a066066, na 7371292 e na e88a711. Na v0.29.44 a data não levava nada, e os 66 continuavam em 18/12: é piora da v0.29.45, não deste commit. Causa: ao sair de 18/12 o app devolve o 9 (certo); na volta, o Ctrl+Z vê o 9 e aplica \"onde o dia já tinha valor, fica o dele\".",
+   "esperado": "Ctrl+Z deixa 18/12 com 66 e 19/12 vazio, como estavam antes da troca.",
+   "obtido": "18/12 com 9 e 19/12 com 66.",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/a066066/rastro-t-por-cima-ctrlz.md; .tribunal/evidencias/C2-R01-juiz/a066066/t-por-cima-ctrlz.json; .tribunal/evidencias/C2-R01-juiz/a066066/min.js; .tribunal/evidencias/C2-R01-juiz/a066066/fuzz5.js",
+   "sugestao": "No desfazer, o que o turno tinha no dia quando saiu (S.diaSobra do dia de volta) vale por cima do valor que o app devolveu ao sair. Não vale se alguém mudou o dia depois."
+  },
+  {
+   "id": "F-453",
+   "tipo": "melhoria",
+   "tela": "cadastros",
+   "titulo": "Turno perdido: fechar a pergunta com Esc e apertar F5 sem mudar nada faz ela voltar, a cada F5",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T20:02:11.198Z",
+   "atualizado": "2026-12-26T20:02:11.282Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T20:02:11.198Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T20:02:11.282Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "reproduzido pelo Juiz duas vezes, só com o teclado na parte testada; o estado de partida foi preparado por código"
+    }
+   ],
+   "ref": [
+    "F-447",
+    "F-446"
+   ],
+   "detalhe": "O Esc segue sem recuperar, mas não grava a escolha. Se a pessoa muda qualquer coisa antes do F5, a pergunta não volta. Se não muda nada, volta sempre. Com o app vazio já era assim na e88a711 e na 7371292. Com o banco voltado atrás era assim na e88a711, não na 7371292 (lá a pergunta sumia por causa do F-447), e voltou com o conserto. Nada se perde. \"Começar sem recuperar\" não tem isso.",
+   "esperado": "Depois do Esc, o F5 não pergunta de novo (pedido do coordenador), ou fica decidido que o Esc só adia.",
+   "obtido": "A pergunta volta a cada F5 até haver uma mudança.",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/a066066/rastro-t-bk-esc-f5.md; .tribunal/evidencias/C2-R01-juiz/a066066/t-bk-esc-f5.json; .tribunal/evidencias/C2-R01-juiz/a066066/bk2.js",
+   "sugestao": "No Esc, gravar uma vez (como o \"Começar sem recuperar\" faz) ou guardar a hora da cópia em M.bkIgnorar. A cópia continua na lista."
   }
  ],
  "decisoes": [
@@ -63419,6 +63575,84 @@
     "obs": "v0.29.45 (7371292): Falha na v0.29.44. É o teste guardado que faltava no F-363: copia só 801224 e avisa do que ficou fora."
    },
    "atualizado": "2026-12-26T19:14:51.126Z"
+  },
+  {
+   "id": "T-676",
+   "nome": "Backup: banco voltou atrás, F5 com a pergunta na tela",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C2-R01/backup-banco-voltou-atras-f5.json",
+   "criado": "2026-12-26T20:02:10.496Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T20:02:10.496Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Só teclado na parte testada; o banco atrasado foi montado por código, e isso está dito. Confere a janela antes e depois do F5 e as 10 linhas. Passou na a066066 e falhou na 7371292 no passo certo: ele pega o defeito."
+    }
+   ],
+   "achados": [
+    "F-447"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Só teclado na parte testada; o banco atrasado foi montado por código, e isso está dito. Confere a janela antes e depois do F5 e as 10 linhas. Passou na a066066 e falhou na 7371292 no passo certo: ele pega o defeito."
+   },
+   "atualizado": "2026-12-26T20:02:10.496Z"
+  },
+  {
+   "id": "T-677",
+   "nome": "Data do Turno: Deixar, voltar e Ctrl+Z",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/data-deixar-volta-ctrlz.json",
+   "criado": "2026-12-26T20:02:10.585Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T20:02:10.585Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Compara o retrato dos três dias (FIFO, kg, paletes, viagem e Rendimento) com o do início. Passou na a066066 e falhou na 7371292 na última conferência."
+    }
+   ],
+   "achados": [
+    "F-448"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Compara o retrato dos três dias (FIFO, kg, paletes, viagem e Rendimento) com o do início. Passou na a066066 e falhou na 7371292 na última conferência."
+   },
+   "atualizado": "2026-12-26T20:02:10.585Z"
+  },
+  {
+   "id": "T-678",
+   "nome": "Data do Turno: o terceiro dia lembra o que ficou",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/data-terceiro-dia-lembra-o-que-ficou.json",
+   "criado": "2026-12-26T20:02:10.677Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T20:02:10.677Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "A conferência que prova é a do texto exato \"Continua em 17/12/2026: 5 paletes contados\". Passou na a066066 e falhou na 7371292."
+    }
+   ],
+   "achados": [
+    "F-449"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "A conferência que prova é a do texto exato \"Continua em 17/12/2026: 5 paletes contados\". Passou na a066066 e falhou na 7371292."
+   },
+   "atualizado": "2026-12-26T20:02:10.677Z"
   }
  ],
  "teclado": {

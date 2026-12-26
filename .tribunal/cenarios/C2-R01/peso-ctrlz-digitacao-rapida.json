@@ -1,0 +1,64 @@
+{
+ "nome": "peso-ctrlz-digitacao-rapida",
+ "objetivo": "Três pesos digitados para baixo em ritmo rápido (8 toques por segundo): um Ctrl+Z desfaz só o último",
+ "tela": "#peso",
+ "prep": "amostra",
+ "passos": [
+  {
+   "js": "S.turnoFixo=true;pesoLoja='*';mudou();desenhar();undoZerar();{const e=document.querySelector('#v-peso [data-col=H]');e.focus();e.select()}",
+   "nome": "cursor no 1º peso bruto"
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "digitar": "210",
+   "atraso": 125
+  },
+  {
+   "tecla": "ArrowDown",
+   "pausa": 125
+  },
+  {
+   "digitar": "220",
+   "atraso": 125
+  },
+  {
+   "tecla": "ArrowDown",
+   "pausa": 125
+  },
+  {
+   "digitar": "230",
+   "atraso": 125
+  },
+  {
+   "tecla": "ArrowDown",
+   "pausa": 125
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "mostrar": "document.activeElement.innerText+' | '+[...document.querySelectorAll('#v-peso [data-col=H]')].slice(0,4).map(x=>x.value).join(',')+' | passos '+UNDO.pilha.length"
+  },
+  {
+   "conferir": {
+    "js": "[...document.querySelectorAll('#v-peso [data-col=H]')].slice(0,3).map(x=>x.value).join()==='210,220,230'"
+   }
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-peso [data-col=H]')].slice(0,4).map(x=>x.value).join(',')+' | '+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "[...document.querySelectorAll('#v-peso [data-col=H]')].slice(0,3).map(x=>x.value).join()==='210,220,'"
+   }
+  }
+ ]
+}
