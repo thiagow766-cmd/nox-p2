@@ -16,12 +16,12 @@ function qkResultados(txt) {
   // produtos do turno de hoje
   const hoje = {}; let T = []; try { T = S && S.recs.length ? itens(true) : []; } catch (e) {}
   T.forEach(i => { hoje[i.cod] = 1; if (!bate(i.prod + ' ' + i.cod + ' ' + (i.gtin || ''))) return;
-    R.push({ g: 'Produto de hoje', t: i.prod, s: 'Cód. ' + i.cod + ' · ' + nf(i.total) + ' ' + unid(i) + ' · ' + i.nLojas + ' lojas' + (i.tipo ? ' · ' + ({ unidade: 'Unitário', peso: 'Peso', nao_separar: 'Não separar' }[i.tipo] || '') : ' · a classificar') + (i.nunca ? ' · Nunca separar' : ''),
+    R.push({ g: 'Produto de hoje', t: i.prod, s: 'Cód. ' + codTela(i.cod) + ' · ' + nf(i.total) + ' ' + unid(i) + ' · ' + i.nLojas + ' lojas' + (i.tipo ? ' · ' + ({ unidade: 'Unitário', peso: 'Peso', nao_separar: 'Não separar' }[i.tipo] || '') : ' · a classificar') + (i.nunca ? ' · Nunca separar' : ''),
       ir: () => { if (qkPode('triagem')) { aba = i.nunca ? 'nunca' : 'todos'; busca = qkNorm(i.cod); aberto[i.cod] = true; location.hash = '#triagem'; if (telaAtual === 'triagem') desenhar(); } else if (qkPode('separacao')) location.hash = '#separacao'; }, foco: '[data-it="' + CSS.escape(i.cod) + '"]' }); });
   // produtos dos cadastros (não vieram hoje)
   if (qkPode('cadastros')) { const vistos = {}, add = (c, nome) => { c = cod_(c); if (!c || hoje[c] || vistos[c] || !nome || !bate(nome + ' ' + c)) return; vistos[c] = 1;
       R.push({ g: 'Produto (cadastro)', t: nome, s: 'Cód. ' + c + ' · Banco de tara e paletização', ir: () => { cadAba = 'banco'; cadBusca = qkNorm(c); location.hash = '#cadastros'; if (telaAtual === 'cadastros') desenhar(); } }); };
-    Object.keys(M.banco || {}).forEach(c => add(c, ((M.banco[c] || [])[0] || {}).prod)); Object.keys(M.pal || {}).forEach(c => add(c, (M.pal[c] || {}).prod)); Object.keys(M.mem || {}).forEach(c => add(c, (M.mem[c] || {}).prod)); }
+    Object.keys(M.banco || {}).forEach(c => add(c, ((M.banco[c] || [])[0] || {}).prod)); Object.keys(M.pal || {}).filter(c => !ehAtac(c)).forEach(c => add(c, (M.pal[c] || {}).prod)); Object.keys(M.mem || {}).filter(c => !ehAtac(c)).forEach(c => add(c, (M.mem[c] || {}).prod)); }
   // lojas
   const lojas = new Set((S && S.recs || []).filter(r => n_(r.qPed) > 0).map(r => String(r.dest)));
   try { (typeof expM === 'function' ? expM().lojas : []).forEach(l => lojas.add(String(l))); } catch (e) {}

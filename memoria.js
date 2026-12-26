@@ -18,11 +18,11 @@ function linhasCalculo(fat, fi) {
 }
 /** F-096/F-097 (25/12): lotes que não podem ir para a nota sem alguém olhar. */
 function mcProblemas(D) { const out = []; D.lojas.forEach(l => l.itens.forEach(i => { const v = calcVals(i);
-  if (v.liq < 0) out.push('Loja ' + l.loja + ' · ' + i.prod + ': peso líquido negativo (' + f3(v.liq) + ' kg)');
+  if (v.liq <= 0) out.push('Loja ' + l.loja + ' · ' + i.prod + ': peso líquido ' + (v.liq < 0 ? 'negativo' : 'zero') + ' (' + f3(v.liq) + ' kg)');
   else if (!v.sem && !(v.tc > 0)) out.push('Loja ' + l.loja + ' · ' + i.prod + (i.cx > 0 ? ': sem tara de caixa (só o palete foi descontado)' : ': sem caixas, o peso bruto sai como líquido (só o palete é descontado)')); })); return out; }
 /** item 9 (dono, 25/12): lotes suspeitos, cada um com o campo da Pesagem para ir direto. */
 function mcSuspeitos() { const out = []; linhasPeso().forEach(g => g.linhas.forEach(x => { if (vaz(x.H)) return; const onde = 'Loja ' + g.loja + ' · ' + x.prod + ': ';
-  if (x.st === 'fora') out.push({ k: x.k, col: 'H', t: onde + 'peso fora do esperado' }); else if (n_(x.N) < 0) out.push({ k: x.k, col: 'H', t: onde + 'peso líquido negativo' }); else if (!x.sem && n_(x.I) > 0 && !(n_(x.J) > 0)) out.push({ k: x.k, col: 'J', t: onde + 'sem tara de caixa' }); else if (!x.sem && !(n_(x.cxTot) > 0)) out.push({ k: x.k, col: 'I', t: onde + 'sem caixas: o bruto sai como líquido' }); })); return out; }
+  if (x.st === 'fora') out.push({ k: x.k, col: 'H', t: onde + 'peso fora do esperado' }); else if (n_(x.N) <= 0) out.push({ k: x.k, col: 'H', t: onde + 'peso líquido ' + (n_(x.N) < 0 ? 'negativo' : 'zero') }); else if (!x.sem && n_(x.I) > 0 && !(n_(x.J) > 0)) out.push({ k: x.k, col: 'J', t: onde + 'sem tara de caixa' }); else if (!x.sem && !(n_(x.cxTot) > 0)) out.push({ k: x.k, col: 'I', t: onde + 'sem caixas: o bruto sai como líquido' }); })); return out; }
 function mcIr(k, col) { fecharJanela(); location.hash = '#peso'; setTimeout(() => { const c = document.querySelector('#v-peso [data-pk="' + CSS.escape(k) + '"][data-col="' + col + '"]'); if (c) { c.scrollIntoView({ block: 'center' }); c.focus(); if (c.select) c.select(); } }, 300); }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-mcir]'); if (b) mcIr(b.dataset.mcir, b.dataset.col); });
 function mcConferir(D, fazer) { const P = mcProblemas(D), Q = mcSuspeitos(), Qt = Q.map(q => q.t), extra = P.filter(p => !Qt.some(t => p.indexOf(t.split(':')[0]) === 0)); if (!P.length && !Q.length) return fazer();
@@ -40,13 +40,13 @@ TELAS.memoria = function () {
   const ant = mcAnteriores();
   if (ant) h += ant;
   if (!D.lojas.length) { $('v-memoria').innerHTML = h + semDados(S.recs.length ? 'Nenhum peso bruto digitado ainda. Preencha a <a href="#peso">Pesagem</a> primeiro.' : undefined); return; }
-  if (sp.length) h += '<p class="msg bad">Ainda falta pesar: ' + sp.map(l => 'Loja ' + esc(l) + ' (' + D.semPeso[l] + ')').join(', ') + '. Essas linhas ficam fora da memória.</p>';
+  if (sp.length) h += '<p class="msg bad">Ainda falta pesar: ' + sp.map(l => 'Loja ' + esc(l) + ' (' + D.semPeso[l] + ')').join(', ') + '. ' + (typeof temNegativo === 'function' && temNegativo() ? 'As linhas sem peso ficam fora da memória; a de peso líquido zero ou negativo está nela, marcada para conferir.' : 'Essas linhas ficam fora da memória.') + '</p>';
   const P = mcProblemas(D); if (P.length) h += '<p class="msg bad">Confira antes de emitir a nota:<br>' + P.slice(0, 10).map(esc).join('<br>') + (P.length > 10 ? '<br>e mais ' + (P.length - 10) : '') + '</p>';
   if (memoriaGuardadaDifere()) h += '<p class="msg bad" id="mcGuardada">O dia ' + esc(turnoBR()) + ' já estava fechado: a memória guardada no Histórico continua com os pesos do fechamento. Para trocar, reabra o dia (senha do administrador).</p>';
   if (memoriaVelha()) h += '<p class="msg bad" id="mcVelha">A pesagem mudou depois da memória gerada em ' + esc(S.mcTs) + '. Gere a memória de novo.</p>';
   else if (S.mcTs) h += '<p class="hint">Memória marcada como gerada em ' + esc(S.mcTs) + '.</p>';
-  h += '<h2>Resumo para emissão de nota — peso líquido</h2><div class="grid2">' + D.lojas.map(l => { const t = l.itens.reduce((a, i) => a + calcVals(i).liq, 0);
-    return '<div class="tw"><table class="lt"><thead><tr><th colspan="3">Loja destino ' + esc(l.loja) + '</th></tr><tr><th>Nº pré-transf.</th><th>Produto</th><th class="n">Peso líquido</th></tr></thead><tbody>' + l.itens.map(i => '<tr><td>' + esc(i.pre) + '</td><td class="w">' + esc(i.prod) + '</td><td class="n">' + f3(calcVals(i).liq) + '</td></tr>').join('') + '<tr class="tot"><td>Total da loja ' + esc(l.loja) + '</td><td></td><td class="n">' + f3(t) + '</td></tr></tbody></table></div>'; }).join('') + '</div>';
+  h += '<h2>Resumo para emissão de nota — peso líquido</h2><div class="grid2">' + D.lojas.map(l => { const t = l.itens.reduce((a, i) => a + Math.max(0, calcVals(i).liq), 0);
+    return '<div class="tw"><table class="lt"><thead><tr><th colspan="3">Loja destino ' + esc(l.loja) + '</th></tr><tr><th>Nº pré-transf.</th><th>Produto</th><th class="n">Peso líquido</th></tr></thead><tbody>' + l.itens.map(i => '<tr><td>' + esc(i.pre) + '</td><td class="w">' + esc(i.prod) + '</td><td class="n">' + (calcVals(i).liq > 0 ? '' : '<span class="st w">conferir</span> ') + f3(calcVals(i).liq) + '</td></tr>').join('') + '<tr class="tot"><td>Total da loja ' + esc(l.loja) + '</td><td></td><td class="n">' + f3(t) + '</td></tr></tbody></table></div>'; }).join('') + '</div>';
   D.lojas.forEach(l => {
     h += '<h2>Memória de cálculo — Loja destino ' + esc(l.loja) + '</h2><div class="tw"><table class="lt"><thead><tr><th>Nº pré-transf.</th><th>Produto</th><th>Cód. interno / GTIN</th><th>Fornecedor</th><th class="n">Qtde pedida</th></tr></thead><tbody>' + l.itens.map(i => '<tr><td>' + esc(i.pre) + '</td><td class="w">' + esc(i.prod) + '</td><td>' + esc(i.cod + ' / ' + (i.gtin || i.cod)) + '</td><td>' + esc(mcForn(i)) + '</td><td class="n">' + f2(i.ped) + '</td></tr>').join('') + '</tbody></table></div>';
     fatias(l.itens).forEach((fat, fi) => { const lin = linhasCalculo(fat, fi);

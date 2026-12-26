@@ -180,7 +180,7 @@ document.addEventListener('keydown', e => {
 function contadores() {
   const T = itens(), cl = T.filter(i => !i.tipo).length, emp = T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), ok = emp.filter(empOk).length;
   $('nTri').textContent = cl ? cl : ''; $('nEmp').textContent = emp.length ? ok + '/' + emp.length : '';
-  const LP = linhasPeso(), pt = LP.reduce((t, g) => t + g.linhas.length, 0), po = LP.reduce((t, g) => t + g.linhas.filter(x => !vaz(x.H)).length, 0);
+  const LP = linhasPeso(), pt = LP.reduce((t, g) => t + g.linhas.length, 0), po = LP.reduce((t, g) => t + g.linhas.filter(lotePesado).length, 0);
   $('nPeso').textContent = pt ? po + '/' + pt : '';
   if (typeof divBadge === 'function') divBadge();
 }
@@ -287,8 +287,21 @@ const escCampo = t => t && t.matches && t.matches('input') && !['checkbox', 'rad
 document.addEventListener('focusin', e => { if (escCampo(e.target)) escAntes.set(e.target, e.target.value); });
 window.addEventListener('keydown', e => {
   const t = e.target; if (e.key !== 'Escape' || e.defaultPrevented || !escCampo(t) || !$('modal').hidden || !escAntes.has(t) || t.value === escAntes.get(t)) return;
+  const k = chaveFoco(t);
   e.preventDefault(); t.value = escAntes.get(t); t.dispatchEvent(new Event('input', { bubbles: true })); if (t.isConnected) t.dispatchEvent(new Event('change', { bubbles: true }));
+  // F-434: a tabela que se refaz sozinha (KG da Expedição) perdia o cursor: volta para o mesmo campo
+  if (k) setTimeout(() => { const n = document.activeElement === document.body && document.querySelector(k); if (n) { n.focus({ preventScroll: true }); try { n.select(); } catch (er) {} } });
 });
+
+/* F-435 (26/12): ano com 2 números (18/12/26 vira o ano 0026) não vale em campo de data nenhum. Enquanto o ano está pela metade
+   ninguém é avisado da mudança; ao sair do campo ou no Enter volta a última data boa. A data do Turno tem a regra dela (Triagem). */
+const dtBoa = new WeakMap(), ehData = t => !!t && t.tagName === 'INPUT' && t.type === 'date' && t.id !== 'turno';
+const dtRuim = t => { const a = Number(t.value.split('-')[0]); return !!t.value && !(a >= 2000 && a <= 2099); };
+function dtVolta(e) { const t = e.target; if (!ehData(t) || !dtRuim(t)) return false; const ano = Number(t.value.split('-')[0]); t.value = dtBoa.get(t) || ''; aviso('Ano ' + ano + ' não vale: escreva com 4 números. ' + (t.value ? 'Ficou ' + br(t.value) + ', confira.' : 'A data ficou vazia.'), 'bad'); return true; }
+['input', 'change'].forEach(ev => window.addEventListener(ev, e => { if (!ehData(e.target)) return; if (dtRuim(e.target)) e.stopImmediatePropagation(); else dtBoa.set(e.target, e.target.value); }, true));
+window.addEventListener('focusin', e => { if (ehData(e.target) && !dtRuim(e.target)) dtBoa.set(e.target, e.target.value); }, true);
+window.addEventListener('focusout', dtVolta, true);
+window.addEventListener('keydown', e => { if (e.key === 'Enter' && dtVolta(e)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 
 /* ---------- Copiar códigos (pedido 14/12) ----------
    Clicar num código (coluna Cód./GTIN de qualquer tabela, ou no "Cód." da Triagem) copia na hora.

@@ -122,6 +122,10 @@ function segErrosLer() { try { const e = JSON.parse(localStorage.getItem('noxp2-
 function segErrosGravar() { try { if (SEG.erros) localStorage.setItem('noxp2-segerro', JSON.stringify({ n: SEG.erros, ate: SEG.esperaAte })); else localStorage.removeItem('noxp2-segerro'); } catch (x) {} }
 /** Confere a senha com o mesmo limite de tentativas da tela de entrar (qualquer um dos usuários em "ids"). */
 async function segConferir(ids, senha) {
+  if (SEG.conferindo) throw new Error('Já estou conferindo a senha. Espere um instante.');
+  SEG.conferindo = true; try { return await segConferir1(ids, senha); } finally { SEG.conferindo = false; }
+}
+async function segConferir1(ids, senha) {
   segErrosLer(); if (Date.now() < SEG.esperaAte) throw new Error('Muitas tentativas. Espere ' + Math.ceil((SEG.esperaAte - Date.now()) / 1000) + ' s.');
   for (const id of [].concat(ids)) { try { const r = await segAbrirComSenha(SEG.meta, id, senha); SEG.erros = 0; SEG.esperaAte = 0; segErrosGravar(); return r; } catch (e) {} }
   SEG.erros++; if (SEG.erros >= 5) SEG.esperaAte = Date.now() + Math.min(300, 15 * Math.pow(2, SEG.erros - 5)) * 1000; segErrosGravar(); throw new Error('Senha errada.');
@@ -143,8 +147,9 @@ function segTela(modo) {
     if (typeof TV !== 'undefined' && TV.on) tvSair();
     setTimeout(() => $('segS').focus(), 30);
     $('segU').onchange = () => { const u = us.find(x => x.id === $('segU').value); $('segOi').textContent = segSaudacao(u && u.nome); };
+    $('segForm').onkeydown = ev => { if (ev.key === 'Enter' && ev.repeat) ev.preventDefault(); };   // uma tentativa por toque
     $('segForm').onsubmit = async ev => {
-      ev.preventDefault(); const msg = $('segMsg');
+      ev.preventDefault(); if ($('segOk').disabled) return; const msg = $('segMsg');
       if (Date.now() < SEG.esperaAte) { msg.textContent = 'Muitas tentativas. Espere ' + Math.ceil((SEG.esperaAte - Date.now()) / 1000) + ' s.'; return; }
       $('segOk').disabled = true; msg.textContent = 'Conferindo…'; const senhaDig = $('segS').value;
       try { const r = await segAbrirComSenha(SEG.meta, $('segU').value, senhaDig); await segAtivarSessao(r); segErrosGravar(); segFalhasTrazer(); segLog(modo === 'trava' ? 'destravou' : 'entrou');
@@ -178,9 +183,18 @@ function segEsqueci(el, ok) {
 async function segLoginInicial(meta) { SEG.meta = meta; SEG.on = true; let travou = false; try { travou = sessionStorage.getItem('noxp2-travou') === '1'; sessionStorage.removeItem('noxp2-travou'); } catch (e) {} await segTela(travou ? 'trava' : 'entrar'); }
 /* S-008 (25/12, decisão do dono): travar = gravar e recarregar a página. Assim chaves e dados não ficam na memória.
    Volta na mesma tela, depois da senha. */
-function segTravar(semUso) { if (!SEG.on || SEG.travado) return;
+const segCampos = () => { const v = $('v-' + telaAtual); return v ? [...v.querySelectorAll('input, select, textarea, button, a[href]')].filter(x => !x.disabled && x.offsetParent !== null) : []; };
+/** Depois da senha: o cursor volta ao campo em que a pessoa estava; sem isso, vai para a tela, e não para o começo da página (F-263). */
+function segFocoVolta() {
+  if (!SEG.on || SEG.travado || !$('modal').hidden) return; let v = ''; try { v = sessionStorage.getItem('noxp2-travou-campo') || ''; sessionStorage.removeItem('noxp2-travou-campo'); } catch (e) {}
+  const [tela, i, n] = v.split(':'), L = segCampos(), t = tela === telaAtual && L.length === Number(n) ? L[Number(i)] : null;
+  if (!t) { focarTela(); return; } t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'center' }); try { if (t.select) t.select(); } catch (e) {}
+}
+function segTravar(semUso) { if (!SEG.on || SEG.travado || document.body.classList.contains('segon')) return;   // já está na tela de senha: travar de novo recarregava a página e perdia o lugar (F-263)
   try { sessionStorage.setItem('noxp2-travou-uso', semUso === true ? '1' : ''); } catch (e) {}
-  const a = document.activeElement; if (a && a.blur && a !== document.body) a.blur();   // o que estava digitado no campo é gravado antes
+  const a = document.activeElement, k = a && a.closest && a.closest('main') ? chaveDe(a) : null; if (a && a.blur && a !== document.body) a.blur();   // o que estava digitado no campo é gravado antes
+  // F-263: guarda só a posição do campo na tela (um número), para o cursor voltar a ele depois da senha.
+  try { const L = segCampos(), i = k ? L.indexOf(document.querySelector(k)) : -1; sessionStorage.setItem('noxp2-travou-campo', i >= 0 ? telaAtual + ':' + i + ':' + L.length : ''); } catch (e) {}
   SEG.travado = true; if (typeof driveEsquecerAcesso === 'function') driveEsquecerAcesso();   /* travou: o acesso ao Google deste PC é desfeito */
   const envio = typeof nuvemSair === 'function' ? nuvemSair() : null; segLog('travou');
   segInerte(true); document.body.classList.add('segon');
