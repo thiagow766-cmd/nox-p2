@@ -181,8 +181,9 @@ async function bkTurnoPerdido() {
   const ign = Date.parse((M && M.bkIgnorar) || '') || 0, criado = Number(S && S.criado) || 0;
   return L.find(c => { const em = Date.parse(c.em);
     if (!(c.n > 0) || agora - em > 36 * 3600e3 || em <= ign || /^Antes de: (Novo dia|restaurar|recuperar|começar)/.test(c.motivo || '')) return false;
+    if (SALVO_EM > em) return false;   // o que abriu é mais novo que a cópia: se tem menos coisa, foi a pessoa que tirou (F-446, 26/12)
     if (criado > em) return false;   // o turno de agora foi aberto (Novo dia) depois dessa cópia, mesmo que seja na mesma data: não sumiu nada
-    return n === 0 || (c.turno === S.turno && n < c.n * 0.6); }) || null;
+    return n === 0 || (SALVO_EM > 0 && c.turno === S.turno && n < c.n * 0.6); }) || null;
 }
 /** Chamado pelo início do app, com os dados já carregados (F-345, 26/12: antes rodava cedo demais e nunca achava nada).
     Só termina quando a pessoa responde: a pergunta do turno vem depois. */

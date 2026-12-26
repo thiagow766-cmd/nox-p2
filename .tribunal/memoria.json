@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T16:17:02.828Z",
+ "atualizado": "2026-12-26T18:48:57.097Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -15668,11 +15668,11 @@
    "tela": "triagem",
    "titulo": "PDF revisado da mesma pré-transferência era ignorado com a mensagem verde de totais conferidos",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T10:49:56.270Z",
-   "atualizado": "2026-12-26T15:42:37.080Z",
+   "atualizado": "2026-12-26T16:33:35.411Z",
    "historico": [
     {
      "quando": "2026-12-26T10:49:56.270Z",
@@ -15703,6 +15703,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): com o F-355, o PDF revisado avisa quantidade trocada, linha repetida e linha que sumiu."
+    },
+    {
+     "quando": "2026-12-26T16:33:35.411Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). A janela diz \"já pesado: 98,500 kg brutos\" e abre em Manter. Passam tri-revisado-lote-pesado, -usar-novas, -tirar-do-dia e -troca-e-saiu. Depois de Tirar, o peso sai da Expedição e da memória; se o produto volta no PDF, o peso volta junto."
     }
    ],
    "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
@@ -17357,11 +17365,11 @@
    "tela": "geral",
    "titulo": "O aviso 'O turno anterior não está no app' (recuperar da cópia) nunca aparece ao abrir: a conferência roda antes de os dados carregarem",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:14:51.353Z",
-   "atualizado": "2026-12-26T15:48:48.043Z",
+   "atualizado": "2026-12-26T16:33:35.508Z",
    "historico": [
     {
      "quando": "2026-12-26T11:14:51.353Z",
@@ -17384,6 +17392,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): a conferência roda depois de os dados carregarem; um Novo dia na mesma data não gera pergunta. Testes backup-turno-sumiu-* e backup-novo-dia-nao-pergunta."
+    },
+    {
+     "quando": "2026-12-26T16:33:35.508Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). A pergunta aparece quando o turno some, também com a cópia que o app faz sozinho; não aparece no Novo dia, no F5 normal, ao abrir turno do Histórico nem ao restaurar cópia menor. Sobrou um alarme falso quando a pessoa tira os pedidos de propósito: F-446."
     }
    ],
    "ref": [
@@ -17507,11 +17523,11 @@
    "tela": "seguranca",
    "titulo": "Primeira tela, Restaurar backup: abre a aba certa, mas o cursor fica no começo da página e faltam 40 Tab até o botão Restaurar backup",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:16.934Z",
-   "atualizado": "2026-12-26T15:48:48.143Z",
+   "atualizado": "2026-12-26T16:33:35.604Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:16.934Z",
@@ -17534,6 +17550,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): o cursor vai direto no botão Restaurar backup. Teste seg-portao-restaurar."
+    },
+    {
+     "quando": "2026-12-26T16:33:35.604Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). seg-portao-restaurar passa: o cursor volta ao botão Restaurar backup."
     }
    ],
    "ref": [],
@@ -17962,11 +17986,11 @@
    "tela": "triagem",
    "titulo": "PDF revisado em que um produto saiu da pré: o app responde \"Nada novo · totais conferidos\" em verde e o produto cancelado continua no dia",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:31.607Z",
-   "atualizado": "2026-12-26T15:42:36.989Z",
+   "atualizado": "2026-12-26T16:33:35.698Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:31.607Z",
@@ -17989,6 +18013,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): PDF novo da mesma pré sem uma linha que está no dia: pergunta, com o cursor em Manter, e diz se já foi pesada. Mensagem não fica verde. Testes tri-revisado-linha-sumiu, -tirar-do-dia, -manter-no-dia, -troca-e-saiu."
+    },
+    {
+     "quando": "2026-12-26T16:33:35.698Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). Além dos testes, provei: PDF com total que não bate não pergunta nem tira nada e a mensagem fica em vermelho; importar só parte das prés não pergunta das outras; Esc mantém tudo. Limite: se a pré inteira sumir do PDF novo, o app não tem como saber e não avisa."
     }
    ],
    "ref": [
@@ -18404,11 +18436,11 @@
    "tela": "separacao",
    "titulo": "Copiar códigos: atacado sem PLU no PDF copia a referência do fornecedor (55021) como se fosse código do sistema (F-320)",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:32.213Z",
-   "atualizado": "2026-12-26T15:42:37.698Z",
+   "atualizado": "2026-12-26T16:33:35.791Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:32.213Z",
@@ -18431,6 +18463,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): referência do fornecedor fica fora da cópia, com aviso, na Separação, no Empilhador e na Triagem."
+    },
+    {
+     "quando": "2026-12-26T16:33:35.791Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). Provado nas três telas: Triagem, Empilhador e Separação copiam só 801224 e dizem que 1 item sem Cód. interno ficou fora. Quando a loja só tem esse item, o botão fica desligado com o aviso ao lado."
     }
    ],
    "ref": [
@@ -18716,11 +18756,11 @@
    "tela": "empilhador",
    "titulo": "Empilhador: a amarração muda, a montagem passa de 2 pallets + 95 cx para 8 pallets + 47 cx, e o Conferido continua marcado",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:32.662Z",
-   "atualizado": "2026-12-26T15:42:37.342Z",
+   "atualizado": "2026-12-26T16:33:35.884Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:32.662Z",
@@ -18743,6 +18783,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): a amarração entra na marca de Conferido; marca antiga continua valendo."
+    },
+    {
+     "quando": "2026-12-26T16:33:35.884Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). Mudou a amarração, desmarca. As 14 marcas feitas pelo teclado na v0.29.44 continuam valendo na v0.29.45, também depois do F5. Limite aceito: marca antiga não guarda a amarração, então não cai se a amarração mudar depois."
     }
    ],
    "ref": [
@@ -18760,11 +18808,11 @@
    "tela": "empilhador",
    "titulo": "Empilhador: item fora da pré sem Conferido não entra na contagem; menu, tela e Painel dizem 13/13 e \"Empilhador conferiu — feito\"",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:32.736Z",
-   "atualizado": "2026-12-26T15:42:37.431Z",
+   "atualizado": "2026-12-26T16:33:35.983Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:32.736Z",
@@ -18787,6 +18835,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): o item fora da pré conta no menu, na tela, no Painel e na conferência do fim do turno."
+    },
+    {
+     "quando": "2026-12-26T16:33:35.983Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). emp-fora-da-pre-conferido passa e o 14 de 14 bate no menu, na tela, no Painel e na folha."
     }
    ],
    "ref": [
@@ -18805,11 +18861,11 @@
    "tela": "empilhador",
    "titulo": "Empilhador: Ctrl+Z logo depois de marcar o Conferido, com o cursor na caixinha, não faz nada e não avisa",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:32.816Z",
-   "atualizado": "2026-12-26T15:42:37.519Z",
+   "atualizado": "2026-12-26T16:33:36.080Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:32.816Z",
@@ -18832,6 +18888,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): Ctrl+Z desfaz com o cursor numa caixinha, e o cursor fica nela."
+    },
+    {
+     "quando": "2026-12-26T16:33:36.080Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). emp-ctrlz-na-caixinha e emp-conferido-ctrlz passam, com o cursor ainda na caixinha."
     }
    ],
    "ref": [],
@@ -18847,11 +18911,11 @@
    "tela": "geral",
    "titulo": "Caixas a descer com dois números: quando descem mais caixas que o pedido, Painel, Triagem, Resumo do dia e Pallets 3D dizem 3.811 e o Empilhador (tela e folha) diz 3.740",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:32.891Z",
-   "atualizado": "2026-12-26T15:42:37.607Z",
+   "atualizado": "2026-12-26T16:33:36.177Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:32.891Z",
@@ -18880,6 +18944,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): Empilhador diz 'Total dividido entre as lojas' e 'ficam no CD'."
+    },
+    {
+     "quando": "2026-12-26T16:33:36.177Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). Empilhador diz \"Total dividido entre as lojas\" e \"ficam no CD\", e a soma dos dois é o número do Painel."
     }
    ],
    "ref": [
@@ -18955,11 +19027,11 @@
    "tela": "seguranca",
    "titulo": "Backup com senha de outro PC: quem digita a senha e depois cancela a restauração fica com o login do outro PC ligado neste",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:34:59.140Z",
-   "atualizado": "2026-12-26T15:48:48.235Z",
+   "atualizado": "2026-12-26T16:33:36.273Z",
    "historico": [
     {
      "quando": "2026-12-26T11:34:59.140Z",
@@ -18982,6 +19054,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): o login do outro PC só liga depois do Restaurar. Testes seg-backup-outro-pc-cancelar e -restaurar."
+    },
+    {
+     "quando": "2026-12-26T16:33:36.273Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). Rodei cancelar-restaurar.js: depois de Cancelar, a barra continua \"Sem senha\" e o F5 abre direto."
     }
    ],
    "ref": [],
@@ -18997,11 +19077,11 @@
    "tela": "historico",
    "titulo": "Histórico, Abrir um dia fechado: apertar Enter duas vezes na senha certa fecha a pergunta 'Abrir o turno?' e nada abre",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:34:59.211Z",
-   "atualizado": "2026-12-26T15:48:48.331Z",
+   "atualizado": "2026-12-26T16:33:36.369Z",
    "historico": [
     {
      "quando": "2026-12-26T11:34:59.211Z",
@@ -19024,6 +19104,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): Enter que sobra da senha não fecha a pergunta 'Abrir o turno?'."
+    },
+    {
+     "quando": "2026-12-26T16:33:36.369Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). Rodei enter-segurado.js: senha certa com 1, 2 ou 3 Enter seguidos, a pergunta \"Abrir o turno?\" continua aberta. O Enter rápido em Abrir, que piorou na 03b236b, está certo na e88a711 (historico-abrir-antigo)."
     }
    ],
    "detalhe": "Histórico → Abrir → senha do administrador certa → Enter, Enter (90 ms entre os dois). A 1ª conferência abre a janela 'Abrir o turno de 21/12/2026?', a 2ª termina logo depois e fecha essa janela. A pessoa volta à lista sem aviso e tem que digitar a senha de novo; o registro fica com 'liberou o dia fechado' duas vezes. Causa: turnos.js:71-74, o campo dfS dispara uma conferência por Enter e cada uma chama fecharJanela(). Já era assim na 0.29.40.",
@@ -19038,11 +19126,11 @@
    "tela": "cadastros",
    "titulo": "Restaurar backup protegido: Enter no campo Senha não faz nada, só o botão Abrir",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:34:59.280Z",
-   "atualizado": "2026-12-26T15:48:48.425Z",
+   "atualizado": "2026-12-26T16:33:36.465Z",
    "historico": [
     {
      "quando": "2026-12-26T11:34:59.280Z",
@@ -19065,6 +19153,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): Enter no campo Senha abre. Testes seg-backup-outro-pc-*."
+    },
+    {
+     "quando": "2026-12-26T16:33:36.465Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). Enter no campo Senha abre o backup; senha errada avisa na janela."
     }
    ],
    "detalhe": "Cadastros → Backup → Restaurar backup com arquivo feito com login: a janela 'Backup protegido por senha' abre com o cursor na Senha. Digitar e Enter: nenhuma mensagem, nada abre. É preciso Tab e Enter em Abrir. Nas outras janelas de senha (Entrar, Ativar, Trocar, Dia fechado, Descartar) o Enter confirma.",
@@ -19079,11 +19175,11 @@
    "tela": "seguranca",
    "titulo": "Ativar o login: continuar apertando Enter em Repita a senha abre uma janela de impressão do código por toque",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:34:59.354Z",
-   "atualizado": "2026-12-26T15:48:48.518Z",
+   "atualizado": "2026-12-26T16:33:36.560Z",
    "historico": [
     {
      "quando": "2026-12-26T11:34:59.354Z",
@@ -19106,6 +19202,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): Enter segurado não aperta botão de janela; no máximo uma impressão a cada 5 s. Teste seg-ativar-enter-repetido."
+    },
+    {
+     "quando": "2026-12-26T16:33:36.560Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). Enter segurado por 3 s: nenhuma impressão. 9 Enter a cada 0,4 s: 1 impressão. O código continua na tela."
     }
    ],
    "detalhe": "Depois do Enter que ativa, a janela 'Código de recuperação' abre com o cursor em Imprimir. Quem segura o Enter ou aperta de novo enquanto espera abre uma janela de impressão por toque: 9 Enter a cada 400 ms = 8 janelas; Enter segurado 3 s (33 ms por repetição) = 59 janelas. O código não se perde (Esc e Enter não fecham). O Enter em Repita passou a ativar na v0.29.41 (F-343).",
@@ -19120,11 +19224,11 @@
    "tela": "seguranca",
    "titulo": "Primeira tela: no tema escuro a lua do logotipo some no fundo, e o aviso do Alt+L aparece atrás da tela",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:34:59.424Z",
-   "atualizado": "2026-12-26T15:48:48.611Z",
+   "atualizado": "2026-12-26T16:33:36.659Z",
    "historico": [
     {
      "quando": "2026-12-26T11:34:59.424Z",
@@ -19147,6 +19251,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): logotipo com fundo claro no tema escuro e aviso na frente da primeira tela. Teste seg-portao-escuro-alt-l."
+    },
+    {
+     "quando": "2026-12-26T16:33:36.659Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). Visto na foto do tema escuro: a lua aparece no quadro branco e o aviso do Alt+L fica na frente."
     }
    ],
    "detalhe": "Tema escuro, 390 px: a lua do logotipo é preta sobre o cartão quase preto. Com a primeira tela aberta, Alt+L gera o aviso 'Para travar a tela é preciso ligar a senha', mas ele fica atrás dela: a pessoa aperta e não vê nada.",
@@ -19793,11 +19905,11 @@
    "tela": "expedicao",
    "titulo": "Corrigir a data do Turno deixa no dia errado o que foi digitado à mão na Expedição, sem avisar",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:42.097Z",
-   "atualizado": "2026-12-26T15:36:41.723Z",
+   "atualizado": "2026-12-26T16:33:36.757Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:42.097Z",
@@ -19827,6 +19939,14 @@
      "rodada": null,
      "decisao": "D-024",
      "nota": "v0.29.45 (branch de trabalho): corrigir a data do Turno leva Contagem, Rendimento e Expedição digitada para o dia certo; se o dia novo já tem algo, pergunta. Ctrl+Z traz tudo de volta. Testes data-leva-tudo-e-ctrlz, data-dia-novo-ocupado-pergunta e data-deixar-e-cancelar passam."
+    },
+    {
+     "quando": "2026-12-26T16:33:36.757Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). Ida, volta, Ctrl+Z, F5 e dia novo ocupado conferidos valor a valor. Sobrou uma sequência mais rara: F-445."
     }
    ],
    "ref": [
@@ -19896,11 +20016,11 @@
    "tela": "expedicao",
    "titulo": "KG com conta e ponto de milhar: 1.130+200 grava 201,13 kg em vez de 1.330, sem perguntar",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:42.256Z",
-   "atualizado": "2026-12-26T15:36:42.169Z",
+   "atualizado": "2026-12-26T16:33:36.852Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:42.256Z",
@@ -19923,6 +20043,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): cada parcela da conta segue a regra do número sozinho: 1.130+200 = 1.330; a partir de 10.000 pergunta."
+    },
+    {
+     "quando": "2026-12-26T16:33:36.852Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). 1.130+200=1.330; 1.130,5+200=1.330,5; 1.130+2.000=3.130; 24,9+101,1=126; 0.125 e 10.5 seguem decimais; 12.500 pergunta."
     }
    ],
    "ref": [
@@ -19941,11 +20069,11 @@
    "tela": "expedicao",
    "titulo": "Equipe vazia: 'Lançar por colaborador' grava número sem nome e diz que lançou",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:42.334Z",
-   "atualizado": "2026-12-26T15:48:48.702Z",
+   "atualizado": "2026-12-26T16:33:36.946Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:42.334Z",
@@ -19968,6 +20096,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): não grava, mantém o que foi digitado e diz onde cadastrar. Teste equipe-vazia-lancar."
+    },
+    {
+     "quando": "2026-12-26T16:33:36.946Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). equipe-vazia-lancar passa: não grava e diz onde cadastrar."
     }
    ],
    "detalhe": "Aparelho novo, lista de nomes vazia. Lança 5 e 3 em Separador, depois 3 lojas em Conf. unidades.",
@@ -19982,11 +20118,11 @@
    "tela": "expedicao",
    "titulo": "Sem conferente automático, 'Puxar do dia do app' credita os pesos ao primeiro nome da equipe",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:42.408Z",
-   "atualizado": "2026-12-26T15:48:48.796Z",
+   "atualizado": "2026-12-26T16:33:37.041Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:42.408Z",
@@ -20015,6 +20151,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): Pesos fica sem nome e a janela avisa. Teste equipe-puxar-sem-conferente."
+    },
+    {
+     "quando": "2026-12-26T16:33:37.041Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). equipe-puxar-sem-conferente passa: Pesos fica sem nome e a janela avisa."
     }
    ],
    "detalhe": "Equipe ANA e BRUNO, conferente automático vazio. O Puxar grava 'ANA 1' em Pesos. A janela mostra o nome antes, no meio do texto. Conta nos pontos dela.",
@@ -20029,11 +20173,11 @@
    "tela": "separacao",
    "titulo": "Equipe vazia: 'escolher' na Separação abre uma lista vazia sem dizer onde cadastrar os nomes",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:42.482Z",
-   "atualizado": "2026-12-26T15:48:48.885Z",
+   "atualizado": "2026-12-26T16:33:37.139Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:42.482Z",
@@ -20062,6 +20206,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): lista vazia mostra o botão para Equipe e lojas. Teste equipe-vazia-separacao."
+    },
+    {
+     "quando": "2026-12-26T16:33:37.139Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). equipe-vazia-separacao passa: a lista vazia tem o botão para Equipe e lojas."
     }
    ],
    "detalhe": "Aparelho novo, sem equipe.",
@@ -20932,11 +21084,11 @@
    "tela": "contagem",
    "titulo": "Corrigir a data do Turno deixa a Contagem de paletes no dia antigo: a tela, a folha e os crachás do turno ficam com 0 paletes, sem avisar",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:31:39.177Z",
-   "atualizado": "2026-12-26T15:36:41.815Z",
+   "atualizado": "2026-12-26T16:33:37.234Z",
    "historico": [
     {
      "quando": "2026-12-26T13:31:39.177Z",
@@ -20960,6 +21112,14 @@
      "rodada": null,
      "decisao": "D-024",
      "nota": "v0.29.45 (branch de trabalho): corrigir a data do Turno leva Contagem, Rendimento e Expedição digitada para o dia certo; se o dia novo já tem algo, pergunta. Ctrl+Z traz tudo de volta. Testes data-leva-tudo-e-ctrlz, data-dia-novo-ocupado-pergunta e data-deixar-e-cancelar passam."
+    },
+    {
+     "quando": "2026-12-26T16:33:37.234Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). A contagem vai junto, com viagens, e volta no Ctrl+Z e depois do F5. Sobrou uma sequência mais rara: F-445."
     }
    ],
    "ref": [
@@ -21132,11 +21292,11 @@
    "tela": "relatorios",
    "titulo": "Relatório para a gerência diz 'Unidades/caixas: 100% atendido' com 60 unidades de leite faltando em 4 lojas: a sobra da caixa fechada do pão cobre a falta do leite e o limite de 100% esconde a conta",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:33:43.192Z",
-   "atualizado": "2026-12-26T15:36:41.995Z",
+   "atualizado": "2026-12-26T16:33:37.331Z",
    "historico": [
     {
      "quando": "2026-12-26T13:33:43.192Z",
@@ -21159,6 +21319,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): cada linha conta no máximo o que foi pedido (95,6% no exemplo), no Relatório e no Controle (un/cx). Peso continua em quilos."
+    },
+    {
+     "quando": "2026-12-26T16:33:37.331Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). 95,6% no caso do Auditor. Fiz outro dia com sobra e falta: 325 de 395 = 82,3% no texto e na planilha, e o Controle dá a mesma conta por loja (76,9%, 78,9% e 88,2%)."
     }
    ],
    "ref": [],
@@ -21470,11 +21638,11 @@
    "tela": "relatorios",
    "titulo": "Relatórios: a planilha não diz que há linhas sem pesar (nem a tabela de atendimento do PDF), e o texto diz '7.460 kg enviados de 7.460 kg pedidos' com 3 lotes sem peso",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:35:54.234Z",
-   "atualizado": "2026-12-26T15:36:42.346Z",
+   "atualizado": "2026-12-26T16:33:37.427Z",
    "historico": [
     {
      "quando": "2026-12-26T13:35:54.234Z",
@@ -21497,6 +21665,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): linha 'Sem o enviado (falta pesar ou Un/cx)' no texto, no PDF e na planilha; quilos com 'só do que foi pesado'."
+    },
+    {
+     "quando": "2026-12-26T16:33:37.427Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). \"Sem o enviado\" aparece no texto e na planilha, e o peso diz que é só do que foi pesado. No PDF conferi pelo código, não pelo arquivo."
     }
    ],
    "ref": [],
@@ -21512,11 +21688,11 @@
    "tela": "divergencias",
    "titulo": "Importar e-mail da loja (.eml): NF escrita com ponto (104.455) entra como 104, e o aviso confirma 'NF 104'",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:37:03.981Z",
-   "atualizado": "2026-12-26T15:36:42.255Z",
+   "atualizado": "2026-12-26T16:33:37.521Z",
    "historico": [
     {
      "quando": "2026-12-26T13:37:03.981Z",
@@ -21539,6 +21715,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): NF 104.455 entra como 104455."
+    },
+    {
+     "quando": "2026-12-26T16:33:37.521Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). 104.455 vira 104455; divergencia-email continua passando."
     }
    ],
    "ref": [],
@@ -21554,11 +21738,11 @@
    "tela": "cpedidos",
    "titulo": "Controle de pedidos: as análises somam caixas do atacado com unidades da pré quando o mesmo código vem em turnos diferentes (5 cx + 216 un = 221 'cx')",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:38:42.377Z",
-   "atualizado": "2026-12-26T15:36:42.082Z",
+   "atualizado": "2026-12-26T16:33:37.614Z",
    "historico": [
     {
      "quando": "2026-12-26T13:38:42.377Z",
@@ -21581,6 +21765,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): as análises e o 'fora do padrão' juntam por produto + unidade; atacado em linha própria, inclusive no que já estava guardado."
+    },
+    {
+     "quando": "2026-12-26T16:33:37.614Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). 5 cx e 216 un em linhas separadas no Atendimento e na Curva ABC, inclusive com os dois no mesmo dia. Baixar a planilha e trazer de volta dá o mesmo resultado."
     }
    ],
    "ref": [
@@ -21659,11 +21851,11 @@
    "tela": "rendimento",
    "titulo": "Corrigir a data do Turno deixa os cortes do Rendimento no dia antigo, sem avisar: 124,3 kg ficam em 17/12 e 18/12 fica com 0",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:39:26.094Z",
-   "atualizado": "2026-12-26T15:36:41.907Z",
+   "atualizado": "2026-12-26T16:33:37.710Z",
    "historico": [
     {
      "quando": "2026-12-26T13:39:26.094Z",
@@ -21687,6 +21879,14 @@
      "rodada": null,
      "decisao": "D-024",
      "nota": "v0.29.45 (branch de trabalho): corrigir a data do Turno leva Contagem, Rendimento e Expedição digitada para o dia certo; se o dia novo já tem algo, pergunta. Ctrl+Z traz tudo de volta. Testes data-leva-tudo-e-ctrlz, data-dia-novo-ocupado-pergunta e data-deixar-e-cancelar passam."
+    },
+    {
+     "quando": "2026-12-26T16:33:37.710Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). A peça do Rendimento vai junto, com a data e o dia do lançamento, e volta no Ctrl+Z. Sobrou uma sequência mais rara: F-445."
     }
    ],
    "ref": [
@@ -21814,11 +22014,11 @@
    "tela": "triagem",
    "titulo": "F5 (ou Esc) na pergunta 'Que turno é este?' vale como 'É o mesmo turno': o pedido da próxima noite fica no dia já fechado e a pergunta não volta",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "diabo",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:43:34.698Z",
-   "atualizado": "2026-12-26T15:42:37.168Z",
+   "atualizado": "2026-12-26T16:33:37.804Z",
    "historico": [
     {
      "quando": "2026-12-26T13:43:34.698Z",
@@ -21847,6 +22047,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): a pergunta 'Que turno é este?' não fecha com Esc e volta depois do F5 até ser respondida. Testes diabo/turno-novo-f5-* e turno-pergunta-esc-e-f5."
+    },
+    {
+     "quando": "2026-12-26T16:33:37.804Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). A pergunta não fecha com Esc e volta depois do F5; respondida, não volta."
     }
    ],
    "ref": [
@@ -21915,11 +22123,11 @@
    "tela": "triagem",
    "titulo": "Ctrl+Z depois de escolher 'Turno novo' leva o pedido de volta para o dia já fechado, sem senha, sem pergunta e sem dizer que a data mudou",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "diabo",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:45:42.627Z",
-   "atualizado": "2026-12-26T15:42:37.255Z",
+   "atualizado": "2026-12-26T16:33:37.899Z",
    "historico": [
     {
      "quando": "2026-12-26T13:45:42.627Z",
@@ -21942,6 +22150,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): a resposta zera o Ctrl+Z. Teste diabo/turno-novo-ctrlz-volta-ao-dia-fechado."
+    },
+    {
+     "quando": "2026-12-26T16:33:37.899Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). O Ctrl+Z depois de \"Turno novo\" não leva mais o turno para o dia fechado."
     }
    ],
    "ref": [
@@ -22405,11 +22621,11 @@
    "tela": "geral",
    "titulo": "O código inventado '-AT' ainda aparece no Empilhador, no Controle de pedidos, no Painel e nas folhas do Empilhador",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T14:40:10.340Z",
-   "atualizado": "2026-12-26T15:42:37.791Z",
+   "atualizado": "2026-12-26T16:33:37.993Z",
    "historico": [
     {
      "quando": "2026-12-26T14:40:10.340Z",
@@ -22432,6 +22648,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): '(atacado)' no lugar de '-AT' no Empilhador, Controle (tela e planilha), Painel, folhas e lista da Divergência."
+    },
+    {
+     "quando": "2026-12-26T16:33:37.993Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). Nenhuma das 8 telas, folhas ou planilha mostra -AT. Na Divergência com o mesmo código na pré e no atacado, digitar o código puxa a pré (135 un), \"Usar\" no atacado troca para 2 cx e marca só essa linha."
     }
    ],
    "ref": [
@@ -22500,11 +22724,11 @@
    "tela": "divergencias",
    "titulo": "Divergências, Puxar do turno: na lista Turno, a primeira seta refaz o quadro e o cursor vai para o começo da página; não dá para andar dois turnos",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T15:20:06.180Z",
-   "atualizado": "2026-12-26T15:23:12.525Z",
+   "atualizado": "2026-12-26T16:33:38.086Z",
    "historico": [
     {
      "quando": "2026-12-26T15:20:06.180Z",
@@ -22527,6 +22751,14 @@
      "por": "claude",
      "rodada": "C2-R01",
      "nota": "Mudar o turno pela lista (seta) refaz só a parte de baixo; o cursor fica na lista e o dia ao lado acompanha. Cenário C2-R01/div-puxar-lista-turno-seta"
+    },
+    {
+     "quando": "2026-12-26T16:33:38.086Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). A seta muda o turno e o cursor fica na lista, para cima e para baixo."
     }
    ],
    "ref": [
@@ -22543,11 +22775,11 @@
    "tela": "divergencias",
    "titulo": "Divergências, Puxar do turno: digitar o dia deixa na lista Turno datas que ninguém escolheu (18/01 e 01/12 ao digitar 17/12)",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T15:20:06.362Z",
-   "atualizado": "2026-12-26T15:23:12.611Z",
+   "atualizado": "2026-12-26T16:33:38.184Z",
    "historico": [
     {
      "quando": "2026-12-26T15:20:06.362Z",
@@ -22570,6 +22802,14 @@
      "por": "claude",
      "rodada": "C2-R01",
      "nota": "A opção criada por data digitada sai da lista quando outra data é escolhida. Mesmo cenário do F-443"
+    },
+    {
+     "quando": "2026-12-26T16:33:38.184Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "Conferido na e88a711 (v0.29.45). A lista fica só com o turno da loja e o último dia digitado; o dia abandonado some."
     }
    ],
    "ref": [
@@ -22579,6 +22819,94 @@
    "esperado": "Só a data final entra na lista; tirar a opção acrescentada antes de pôr a nova.",
    "obtido": "Lista com 18/12, 18/01, 01/12 e 17/12. Trocar o turno pela lista limpa as sobras.",
    "evidencia": "prova do Juiz no commit 14185f0, passo 15"
+  },
+  {
+   "id": "F-445",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Data do Turno: depois de desfazer (Ctrl+Z) ou voltar a data, corrigir de novo deixa no dia antigo o que tinha ficado no conflito, sem avisar",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T16:33:35.015Z",
+   "atualizado": "2026-12-26T18:48:57.002Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T16:33:35.015Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T16:33:35.110Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "reproduzido pelo Juiz duas vezes, só com o teclado na parte testada; os lançamentos do dia foram preparados por código"
+    },
+    {
+     "quando": "2026-12-26T18:48:57.002Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): o que é do turno e fica no dia antigo (Deixar, ou dia novo ocupado) continua sendo dele se a data voltar (S.diaSobra). Testes data-levar-ctrlz-outra-data, data-deixar-ctrlz-outra-data, data-volta-digitada-outra-data."
+    }
+   ],
+   "ref": [
+    "F-387",
+    "F-410",
+    "F-426"
+   ],
+   "detalhe": "Turno em 17/12 com 8 paletes contados, FIFO e 500 kg digitados, 1 peça do Rendimento; 18/12 já ocupado. (1) Data para 18/12, Levar, Ctrl+Z, data para 19/12 (vazio): os 5 paletes da loja 1 e o FIFO \"ANA 3\" ficam em 17/12, e o aviso só fala do que foi. (2) O mesmo digitando 17/12 em vez do Ctrl+Z. (3) Data para 18/12, Deixar, Ctrl+Z, data para 19/12: não vai nada (8 paletes, 500 kg e a peça ficam em 17/12) e não há aviso nenhum. Causa: em expedicao.js, mudarTurnoDeDia tira a foto do dia de destino (S.diaTinha) quando o turno VOLTA para 17/12, e o que é deste turno e ainda está lá passa a valer como \"já era do dia\"; doTurnoNoDia então não leva. Com o dia novo vazio o Ctrl+Z e a nova correção funcionam.",
+   "esperado": "Depois de desfazer ou voltar, corrigir para 19/12 leva os 8 paletes, o FIFO, os 500 kg e a peça, como acontece quando se vai direto de 17 para 19/12.",
+   "obtido": "Parte (casos 1 e 2) ou tudo (caso 3) fica em 17/12 sem aviso.",
+   "evidencia": "provas do Juiz em .tribunal/evidencias/C2-R01-juiz/ (q-dt-z-outro, q-dt-volta-outro, q-dt-deixar-outro), 2 vezes: 03b236b e e88a711. Direto de 17 para 19/12 passa."
+  },
+  {
+   "id": "F-446",
+   "tipo": "falha",
+   "tela": "cadastros",
+   "titulo": "Alarme falso: tirar pedidos do dia de propósito e apertar F5 abre \"O turno anterior não está no app\", e o Enter traz os pedidos cancelados de volta",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T16:33:35.214Z",
+   "atualizado": "2026-12-26T18:48:57.097Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T16:33:35.214Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T16:33:35.310Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "reproduzido pelo Juiz duas vezes, só com o teclado na parte testada; os lançamentos do dia foram preparados por código"
+    },
+    {
+     "quando": "2026-12-26T18:48:57.097Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): o turno guarda a hora em que foi gravado; se é mais novo que a cópia, foi a pessoa que tirou e o app não pergunta. Testes backup-tirar-pedidos-nao-pergunta, backup-banco-voltou-atras, backup-turno-sumiu-f5-sem-responder."
+    }
+   ],
+   "ref": [
+    "F-345"
+   ],
+   "detalhe": "Pré com 3 linhas e 2 pedidos de atacado (8 linhas, 12 registros). Pelo teclado, Tirar este pedido do dia nos dois atacados e confirmar: ficam 3 linhas, 7 registros. F5: o app diz que o turno não está no app, com o cursor em \"Recuperar o turno\". O Enter devolve os 2 pedidos cancelados. Mesmo esperando 45 s para a cópia automática sair com o turno menor, a pergunta aparece, porque a cópia maior fica guardada como \"o turno tinha mais dados\". Causa: bkTurnoPerdido (backup.js) chama de sumiço qualquer queda abaixo de 60% dos registros na mesma data. Só acontece quando o que saiu passa de 40% dos registros; um pedido pequeno num dia cheio não dispara. Antes da v0.29.45 a pergunta nunca aparecia (F-345). \"Começar sem recuperar\" encerra o assunto, e antes de recuperar o app guarda o estado de agora.",
+   "esperado": "Quando a pessoa tirou os pedidos, não perguntar nada no F5.",
+   "obtido": "Pergunta com o cursor em Recuperar; Enter desfaz o cancelamento.",
+   "evidencia": "provas do Juiz em .tribunal/evidencias/C2-R01-juiz/ (q-bk-tirar-atac e r-bk-tempo), e88a711"
   }
  ],
  "decisoes": [
@@ -24030,18 +24358,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": "v0.29.41"
+    },
+    {
+     "quando": "2026-12-26T16:33:40.550Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (e88a711): Só o texto mudou (Total dividido entre as lojas); o número 3.740 é o mesmo."
     }
    ],
    "achados": [
     "F-012"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "robô (regressão)",
-    "obs": "v0.29.41"
+    "juiz": "válido",
+    "obs": "v0.29.45 (e88a711): Só o texto mudou (Total dividido entre as lojas); o número 3.740 é o mesmo."
    },
-   "atualizado": "2026-12-26T11:05:48.929Z"
+   "atualizado": "2026-12-26T16:33:40.550Z"
   },
   {
    "id": "T-009",
@@ -27347,16 +27682,23 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Falha de 26/12 é do teste, não do app: no robô, espera é o mesmo que conferir e não aguarda nada; o passo 4 olhou a mensagem antes de o PDF ser lido. A foto final do rastro que falhou mostra a mensagem certa. Ajuste: passo 4 só com o Enter, depois esperar 1500 e um passo que confere o texto de #msg."
+    },
+    {
+     "quando": "2026-12-26T16:33:40.851Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (e88a711): Mudança justa: agora espera o PDF ser lido antes de conferir a mensagem, como o Juiz tinha pedido. As conferências são as mesmas."
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C2-R01",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Falha de 26/12 é do teste, não do app: no robô, espera é o mesmo que conferir e não aguarda nada; o passo 4 olhou a mensagem antes de o PDF ser lido. A foto final do rastro que falhou mostra a mensagem certa. Ajuste: passo 4 só com o Enter, depois esperar 1500 e um passo que confere o texto de #msg."
+    "juiz": "válido",
+    "obs": "v0.29.45 (e88a711): Mudança justa: agora espera o PDF ser lido antes de conferir a mensagem, como o Juiz tinha pedido. As conferências são as mesmas."
    },
-   "atualizado": "2026-12-26T15:20:06.087Z"
+   "atualizado": "2026-12-26T16:33:40.851Z"
   },
   {
    "id": "T-037",
@@ -51251,18 +51593,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": "v0.29.41"
+    },
+    {
+     "quando": "2026-12-26T16:33:40.752Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (e88a711): Não mudou; tinha falhado na 03b236b por defeito do app, consertado na e88a711."
     }
    ],
    "achados": [
     "F-257"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "robô (regressão)",
-    "obs": "v0.29.41"
+    "juiz": "válido",
+    "obs": "v0.29.45 (e88a711): Não mudou; tinha falhado na 03b236b por defeito do app, consertado na e88a711."
    },
-   "atualizado": "2026-12-26T11:05:32.130Z"
+   "atualizado": "2026-12-26T16:33:40.752Z"
   },
   {
    "id": "T-349",
@@ -54258,18 +54607,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": "v0.29.41"
+    },
+    {
+     "quando": "2026-12-26T16:33:40.649Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (e88a711): Só o texto mudou (Total dividido entre as lojas); os números são os mesmos."
     }
    ],
    "achados": [
     "F-277"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": "robô (regressão)",
-    "obs": "v0.29.41"
+    "juiz": "válido",
+    "obs": "v0.29.45 (e88a711): Só o texto mudou (Total dividido entre as lojas); os números são os mesmos."
    },
-   "atualizado": "2026-12-26T11:05:48.123Z"
+   "atualizado": "2026-12-26T16:33:40.649Z"
   },
   {
    "id": "T-398",
@@ -58856,18 +59212,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T16:33:38.402Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
     }
    ],
    "achados": [
     "F-369"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "falhou",
+    "rodada": null,
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
    },
-   "atualizado": "2026-12-26T12:52:42.653Z"
+   "atualizado": "2026-12-26T16:33:38.402Z"
   },
   {
    "id": "T-527",
@@ -59026,18 +59389,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T16:33:38.500Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
     }
    ],
    "achados": [
     "F-371"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "falhou",
+    "rodada": null,
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
    },
-   "atualizado": "2026-12-26T12:52:43.180Z"
+   "atualizado": "2026-12-26T16:33:38.500Z"
   },
   {
    "id": "T-533",
@@ -59052,18 +59422,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T16:33:38.597Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
     }
    ],
    "achados": [
     "F-370"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "falhou",
+    "rodada": null,
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
    },
-   "atualizado": "2026-12-26T12:52:43.273Z"
+   "atualizado": "2026-12-26T16:33:38.597Z"
   },
   {
    "id": "T-534",
@@ -59102,18 +59479,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T16:33:38.696Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
     }
    ],
    "achados": [
     "F-391"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "falhou",
+    "rodada": null,
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
    },
-   "atualizado": "2026-12-26T12:52:43.456Z"
+   "atualizado": "2026-12-26T16:33:38.696Z"
   },
   {
    "id": "T-536",
@@ -59178,18 +59562,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T16:33:38.790Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
     }
    ],
    "achados": [
     "F-390"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "falhou",
+    "rodada": null,
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
    },
-   "atualizado": "2026-12-26T12:52:43.726Z"
+   "atualizado": "2026-12-26T16:33:38.790Z"
   },
   {
    "id": "T-539",
@@ -59228,18 +59619,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T16:33:38.885Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
     }
    ],
    "achados": [
     "F-392"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "falhou",
+    "rodada": null,
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
    },
-   "atualizado": "2026-12-26T12:52:43.911Z"
+   "atualizado": "2026-12-26T16:33:38.885Z"
   },
   {
    "id": "T-541",
@@ -59278,18 +59676,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T16:33:38.981Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
     }
    ],
    "achados": [
     "F-387"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "falhou",
+    "rodada": null,
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
    },
-   "atualizado": "2026-12-26T12:52:44.090Z"
+   "atualizado": "2026-12-26T16:33:38.981Z"
   },
   {
    "id": "T-543",
@@ -59615,18 +60020,25 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "Ressalva: o objetivo é uma pergunta; vale a resposta do Juiz no F-387: o apagado à mão vai junto com a data."
+    },
+    {
+     "quando": "2026-12-26T16:33:39.080Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
     }
    ],
    "achados": [
     "F-387"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "Ressalva: o objetivo é uma pergunta; vale a resposta do Juiz no F-387: o apagado à mão vai junto com a data."
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
    },
-   "atualizado": "2026-12-26T12:52:45.250Z"
+   "atualizado": "2026-12-26T16:33:39.080Z"
   },
   {
    "id": "T-556",
@@ -59713,18 +60125,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T16:33:39.175Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
     }
    ],
    "achados": [
     "F-389"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "falhou",
+    "rodada": null,
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
    },
-   "atualizado": "2026-12-26T12:52:45.610Z"
+   "atualizado": "2026-12-26T16:33:39.175Z"
   },
   {
    "id": "T-560",
@@ -59926,18 +60345,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: mesmo resultado; a conferência olha o estado ou a tela no ponto que o objetivo diz."
+    },
+    {
+     "quando": "2026-12-26T16:33:40.451Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (e88a711): Mudança justa, não é ajuste para passar: a regra (cada linha conta no máximo o pedido) já estava escrita no F-414 antes do conserto. A loja 8 pediu 16 e recebeu 120 porque o rateio sai em camada de 10 caixas de 12; os 104 a mais não podem cobrir a falta das outras. 7.096 de 11.376 = 62,38%."
     }
    ],
    "achados": [
     "F-331"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: mesmo resultado; a conferência olha o estado ou a tela no ponto que o objetivo diz."
+    "obs": "v0.29.45 (e88a711): Mudança justa, não é ajuste para passar: a regra (cada linha conta no máximo o pedido) já estava escrita no F-414 antes do conserto. A loja 8 pediu 16 e recebeu 120 porque o rateio sai em camada de 10 caixas de 12; os 104 a mais não podem cobrir a falta das outras. 7.096 de 11.376 = 62,38%."
    },
-   "atualizado": "2026-12-26T12:52:46.320Z"
+   "atualizado": "2026-12-26T16:33:40.451Z"
   },
   {
    "id": "T-568",
@@ -60352,18 +60778,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T16:33:39.270Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
     }
    ],
    "achados": [
     "F-347"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "falhou",
+    "rodada": null,
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
    },
-   "atualizado": "2026-12-26T12:52:47.966Z"
+   "atualizado": "2026-12-26T16:33:39.270Z"
   },
   {
    "id": "T-585",
@@ -60430,18 +60863,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T16:33:40.244Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "v0.29.45 (e88a711): Mudança justa: com só esse item na loja, o botão agora fica desligado e o aviso está na barra. Ressalva: o teste não copia mais nada; o caso com outro código na mesma loja, provado pelo Juiz nas três telas, não tem teste guardado."
     }
    ],
    "achados": [
     "F-363"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "v0.29.45 (e88a711): Mudança justa: com só esse item na loja, o botão agora fica desligado e o aviso está na barra. Ressalva: o teste não copia mais nada; o caso com outro código na mesma loja, provado pelo Juiz nas três telas, não tem teste guardado."
    },
-   "atualizado": "2026-12-26T12:52:48.254Z"
+   "atualizado": "2026-12-26T16:33:40.244Z"
   },
   {
    "id": "T-588",
@@ -60600,18 +61040,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: mesmo resultado; a conferência olha o estado ou a tela no ponto que o objetivo diz."
+    },
+    {
+     "quando": "2026-12-26T16:33:40.345Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (e88a711): Mudança justa: só ganhou uma conferência do aviso."
     }
    ],
    "achados": [
     "F-314"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
+    "rodada": null,
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: mesmo resultado; a conferência olha o estado ou a tela no ponto que o objetivo diz."
+    "obs": "v0.29.45 (e88a711): Mudança justa: só ganhou uma conferência do aviso."
    },
-   "atualizado": "2026-12-26T12:52:48.831Z"
+   "atualizado": "2026-12-26T16:33:40.345Z"
   },
   {
    "id": "T-594",
@@ -60759,18 +61206,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    },
+    {
+     "quando": "2026-12-26T16:33:39.367Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
     }
    ],
    "achados": [
     "F-355"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "falhou",
+    "rodada": null,
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: falha no mesmo passo do relatório; expectativa conferida."
+    "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
    },
-   "atualizado": "2026-12-26T12:52:49.358Z"
+   "atualizado": "2026-12-26T16:33:39.367Z"
   },
   {
    "id": "T-600",
@@ -60943,18 +61397,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+    },
+    {
+     "quando": "2026-12-26T16:33:39.457Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
     }
    ],
    "achados": [
     "F-410"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "falhou",
+    "rodada": null,
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+    "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
    },
-   "atualizado": "2026-12-26T14:44:56.554Z"
+   "atualizado": "2026-12-26T16:33:39.457Z"
   },
   {
    "id": "T-607",
@@ -60969,18 +61430,25 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra. A conferência só recusa o número 221: depois do conserto, trocar por uma que confira 5 cx e 216 un separados."
+    },
+    {
+     "quando": "2026-12-26T16:33:40.034Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "v0.29.45 (e88a711): O rastro mostra 5 cx e 216 un em linhas separadas. Ressalva: a conferência só diz que não existe 221; trocar por uma que confira as duas linhas (5 na linha cx e 216 na linha un)."
     }
    ],
    "achados": [
     "F-423"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "falhou",
+    "rodada": null,
+    "resultado": "passou",
     "juiz": "válido com ressalva",
-    "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra. A conferência só recusa o número 221: depois do conserto, trocar por uma que confira 5 cx e 216 un separados."
+    "obs": "v0.29.45 (e88a711): O rastro mostra 5 cx e 216 un em linhas separadas. Ressalva: a conferência só diz que não existe 221; trocar por uma que confira as duas linhas (5 na linha cx e 216 na linha un)."
    },
-   "atualizado": "2026-12-26T14:44:56.657Z"
+   "atualizado": "2026-12-26T16:33:40.034Z"
   },
   {
    "id": "T-608",
@@ -60995,18 +61463,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+    },
+    {
+     "quando": "2026-12-26T16:33:39.647Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
     }
    ],
    "achados": [
     "F-422"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "falhou",
+    "rodada": null,
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+    "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
    },
-   "atualizado": "2026-12-26T14:44:56.762Z"
+   "atualizado": "2026-12-26T16:33:39.647Z"
   },
   {
    "id": "T-609",
@@ -61021,18 +61496,25 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra. A conferência passa se a frase sumir: depois do conserto, conferir também o texto novo da falta."
+    },
+    {
+     "quando": "2026-12-26T16:33:40.137Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "v0.29.45 (e88a711): O rastro mostra 95,6%. Ressalva: a conferência só diz que não é 100%; trocar por \"95,6% atendido\"."
     }
    ],
    "achados": [
     "F-414"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "falhou",
+    "rodada": null,
+    "resultado": "passou",
     "juiz": "válido com ressalva",
-    "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra. A conferência passa se a frase sumir: depois do conserto, conferir também o texto novo da falta."
+    "obs": "v0.29.45 (e88a711): O rastro mostra 95,6%. Ressalva: a conferência só diz que não é 100%; trocar por \"95,6% atendido\"."
    },
-   "atualizado": "2026-12-26T14:44:56.860Z"
+   "atualizado": "2026-12-26T16:33:40.137Z"
   },
   {
    "id": "T-610",
@@ -61047,18 +61529,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+    },
+    {
+     "quando": "2026-12-26T16:33:39.743Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
     }
    ],
    "achados": [
     "F-421"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "falhou",
+    "rodada": null,
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+    "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
    },
-   "atualizado": "2026-12-26T14:44:56.959Z"
+   "atualizado": "2026-12-26T16:33:39.743Z"
   },
   {
    "id": "T-611",
@@ -61073,18 +61562,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+    },
+    {
+     "quando": "2026-12-26T16:33:39.553Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
     }
    ],
    "achados": [
     "F-426"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "falhou",
+    "rodada": null,
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+    "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
    },
-   "atualizado": "2026-12-26T14:44:57.057Z"
+   "atualizado": "2026-12-26T16:33:39.553Z"
   },
   {
    "id": "T-612",
@@ -61132,18 +61628,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+    },
+    {
+     "quando": "2026-12-26T16:33:39.840Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
     }
    ],
    "achados": [
     "F-431"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "falhou",
+    "rodada": null,
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+    "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
    },
-   "atualizado": "2026-12-26T14:44:57.248Z"
+   "atualizado": "2026-12-26T16:33:39.840Z"
   },
   {
    "id": "T-614",
@@ -61158,18 +61661,25 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+    },
+    {
+     "quando": "2026-12-26T16:33:39.936Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
     }
    ],
    "achados": [
     "F-429"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "falhou",
+    "rodada": null,
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+    "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
    },
-   "atualizado": "2026-12-26T14:44:57.356Z"
+   "atualizado": "2026-12-26T16:33:39.936Z"
   },
   {
    "id": "T-615",
@@ -62524,6 +63034,32 @@
     "obs": "v0.29.45: Passa na v0.29.45 e falha na v0.29.44. Esc avisa, F5 traz a pergunta de volta, e \"É o mesmo turno\" encerra o assunto."
    },
    "atualizado": "2026-12-26T16:17:02.404Z"
+  },
+  {
+   "id": "T-668",
+   "nome": "Backup: Novo dia na mesma data não pergunta nada",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/C2-R01/backup-novo-dia-nao-pergunta.json",
+   "criado": "2026-12-26T16:33:38.297Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T16:33:38.297Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "v0.29.45 (e88a711): Passa também na v0.29.44, porque lá a pergunta nunca aparecia. Provei que ele vale: tirei do app a regra que compara o horário do Novo dia com o da cópia e o teste falhou. Ressalva: o Novo dia é aberto por código e a data 26/12/2026 está fixa sem relógio do teste; em outro dia deixa de ser \"a mesma data\". Pôr \"relogio\"."
+    }
+   ],
+   "achados": [
+    "F-345"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "v0.29.45 (e88a711): Passa também na v0.29.44, porque lá a pergunta nunca aparecia. Provei que ele vale: tirei do app a regra que compara o horário do Novo dia com o da cópia e o teste falhou. Ressalva: o Novo dia é aberto por código e a data 26/12/2026 está fixa sem relógio do teste; em outro dia deixa de ser \"a mesma data\". Pôr \"relogio\"."
+   },
+   "atualizado": "2026-12-26T16:33:38.297Z"
   }
  ],
  "teclado": {

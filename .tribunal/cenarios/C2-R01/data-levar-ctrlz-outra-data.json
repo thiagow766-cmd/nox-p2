@@ -1,0 +1,110 @@
+{
+ "tela": "#triagem",
+ "relogio": "2026-12-19T02:40:00Z",
+ "prep": [
+  "amostra",
+  {
+   "nome": "turno em 17/12 com contagem, corte e Expedição digitada",
+   "js": "const E=expM();E.equipe=['ANA'];E.lojas=['1','2'];S.recs=[];S.dec={};S.turno='2026-12-17';S.turnoFixo=true;M.exp.dias={};const A=rendM().atual=rendNovo('traseiro');A.loja='1';A.quem='ANA';rendLancar(A);rendGuardar(A);const c=contDia('2026-12-17',true);c.lojas['1']={pal:5,quem:'ANA'};c.lojas['2']={pal:3};c.viagens[0][0]={cam:'ABC1D23',lojas:'1, 2'};expDia('2026-12-17',true).L['2']={fifo:'ANA 3',kg:500};c&&(M.contagem['2026-12-18']=JSON.parse(JSON.stringify(c)),M.contagem['2026-12-18'].lojas={'1':{pal:9,quem:'ANA'}},M.contagem['2026-12-18'].viagens[0][0]={cam:'',lojas:''});expDia('2026-12-18',true).L['2']={fifo:'ANA 7'};mudou();desenhar();$('turno').value=S.turno"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 600
+  },
+  {
+   "js": "sessionStorage.setItem('ini',JSON.stringify(['2026-12-17','2026-12-18','2026-12-19'].map(((d)=>{const x=expDia(d)||{L:{}},c=(M.contagem||{})[d]||{};const L={};Object.keys(x.L).sort().forEach(l=>{const r=x.L[l];L[l]=[r.fifo||'',r.kg||0,r.pesos||'',r.cPeso||'']});const p={};Object.keys(c.lojas||{}).forEach(l=>{if(c.lojas[l].pal)p[l]=c.lojas[l].pal});return {L,p,v:(c.viagens||[]).flat().map(y=>y.cam).join(''),r:Object.keys(x.rend||{}).length}}))))",
+   "nome": "guarda o retrato ini"
+  },
+  {
+   "mostrar": "'inicio: turno '+S.turno+' 17='+JSON.stringify(((d)=>{const x=expDia(d)||{L:{}},c=(M.contagem||{})[d]||{};const L={};Object.keys(x.L).sort().forEach(l=>{const r=x.L[l];L[l]=[r.fifo||'',r.kg||0,r.pesos||'',r.cPeso||'']});const p={};Object.keys(c.lojas||{}).forEach(l=>{if(c.lojas[l].pal)p[l]=c.lojas[l].pal});return {L,p,v:(c.viagens||[]).flat().map(y=>y.cam).join(''),r:Object.keys(x.rend||{}).length}})('2026-12-17'))+' 18='+JSON.stringify(((d)=>{const x=expDia(d)||{L:{}},c=(M.contagem||{})[d]||{};const L={};Object.keys(x.L).sort().forEach(l=>{const r=x.L[l];L[l]=[r.fifo||'',r.kg||0,r.pesos||'',r.cPeso||'']});const p={};Object.keys(c.lojas||{}).forEach(l=>{if(c.lojas[l].pal)p[l]=c.lojas[l].pal});return {L,p,v:(c.viagens||[]).flat().map(y=>y.cam).join(''),r:Object.keys(x.rend||{}).length}})('2026-12-18'))+' 19='+JSON.stringify(((d)=>{const x=expDia(d)||{L:{}},c=(M.contagem||{})[d]||{};const L={};Object.keys(x.L).sort().forEach(l=>{const r=x.L[l];L[l]=[r.fifo||'',r.kg||0,r.pesos||'',r.cPeso||'']});const p={};Object.keys(c.lojas||{}).forEach(l=>{if(c.lojas[l].pal)p[l]=c.lojas[l].pal});return {L,p,v:(c.viagens||[]).flat().map(y=>y.cam).join(''),r:Object.keys(x.rend||{}).length}})('2026-12-19'))+' rend='+M.rend.atual.data+' janela='+($('modal').hidden?'nenhuma':$('mbox').innerText.replace(/\\s+/g,' ').slice(0,330))+' aviso='+($('toast').hidden?'':$('toast').textContent)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id!=='turno'"
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 250
+  },
+  {
+   "digitar": "12182026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.tagName!=='INPUT'"
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "'Ctrl+Z: turno '+S.turno+' 17='+JSON.stringify(((d)=>{const x=expDia(d)||{L:{}},c=(M.contagem||{})[d]||{};const L={};Object.keys(x.L).sort().forEach(l=>{const r=x.L[l];L[l]=[r.fifo||'',r.kg||0,r.pesos||'',r.cPeso||'']});const p={};Object.keys(c.lojas||{}).forEach(l=>{if(c.lojas[l].pal)p[l]=c.lojas[l].pal});return {L,p,v:(c.viagens||[]).flat().map(y=>y.cam).join(''),r:Object.keys(x.rend||{}).length}})('2026-12-17'))+' 18='+JSON.stringify(((d)=>{const x=expDia(d)||{L:{}},c=(M.contagem||{})[d]||{};const L={};Object.keys(x.L).sort().forEach(l=>{const r=x.L[l];L[l]=[r.fifo||'',r.kg||0,r.pesos||'',r.cPeso||'']});const p={};Object.keys(c.lojas||{}).forEach(l=>{if(c.lojas[l].pal)p[l]=c.lojas[l].pal});return {L,p,v:(c.viagens||[]).flat().map(y=>y.cam).join(''),r:Object.keys(x.rend||{}).length}})('2026-12-18'))+' 19='+JSON.stringify(((d)=>{const x=expDia(d)||{L:{}},c=(M.contagem||{})[d]||{};const L={};Object.keys(x.L).sort().forEach(l=>{const r=x.L[l];L[l]=[r.fifo||'',r.kg||0,r.pesos||'',r.cPeso||'']});const p={};Object.keys(c.lojas||{}).forEach(l=>{if(c.lojas[l].pal)p[l]=c.lojas[l].pal});return {L,p,v:(c.viagens||[]).flat().map(y=>y.cam).join(''),r:Object.keys(x.rend||{}).length}})('2026-12-19'))+' rend='+M.rend.atual.data+' janela='+($('modal').hidden?'nenhuma':$('mbox').innerText.replace(/\\s+/g,' ').slice(0,330))+' aviso='+($('toast').hidden?'':$('toast').textContent)"
+  },
+  {
+   "conferir": {
+    "js": "JSON.stringify(['2026-12-17','2026-12-18','2026-12-19'].map(((d)=>{const x=expDia(d)||{L:{}},c=(M.contagem||{})[d]||{};const L={};Object.keys(x.L).sort().forEach(l=>{const r=x.L[l];L[l]=[r.fifo||'',r.kg||0,r.pesos||'',r.cPeso||'']});const p={};Object.keys(c.lojas||{}).forEach(l=>{if(c.lojas[l].pal)p[l]=c.lojas[l].pal});return {L,p,v:(c.viagens||[]).flat().map(y=>y.cam).join(''),r:Object.keys(x.rend||{}).length}})))===sessionStorage.getItem('ini')"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id!=='turno'"
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 250
+  },
+  {
+   "digitar": "12192026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "'em 19: turno '+S.turno+' 17='+JSON.stringify(((d)=>{const x=expDia(d)||{L:{}},c=(M.contagem||{})[d]||{};const L={};Object.keys(x.L).sort().forEach(l=>{const r=x.L[l];L[l]=[r.fifo||'',r.kg||0,r.pesos||'',r.cPeso||'']});const p={};Object.keys(c.lojas||{}).forEach(l=>{if(c.lojas[l].pal)p[l]=c.lojas[l].pal});return {L,p,v:(c.viagens||[]).flat().map(y=>y.cam).join(''),r:Object.keys(x.rend||{}).length}})('2026-12-17'))+' 18='+JSON.stringify(((d)=>{const x=expDia(d)||{L:{}},c=(M.contagem||{})[d]||{};const L={};Object.keys(x.L).sort().forEach(l=>{const r=x.L[l];L[l]=[r.fifo||'',r.kg||0,r.pesos||'',r.cPeso||'']});const p={};Object.keys(c.lojas||{}).forEach(l=>{if(c.lojas[l].pal)p[l]=c.lojas[l].pal});return {L,p,v:(c.viagens||[]).flat().map(y=>y.cam).join(''),r:Object.keys(x.rend||{}).length}})('2026-12-18'))+' 19='+JSON.stringify(((d)=>{const x=expDia(d)||{L:{}},c=(M.contagem||{})[d]||{};const L={};Object.keys(x.L).sort().forEach(l=>{const r=x.L[l];L[l]=[r.fifo||'',r.kg||0,r.pesos||'',r.cPeso||'']});const p={};Object.keys(c.lojas||{}).forEach(l=>{if(c.lojas[l].pal)p[l]=c.lojas[l].pal});return {L,p,v:(c.viagens||[]).flat().map(y=>y.cam).join(''),r:Object.keys(x.rend||{}).length}})('2026-12-19'))+' rend='+M.rend.atual.data+' janela='+($('modal').hidden?'nenhuma':$('mbox').innerText.replace(/\\s+/g,' ').slice(0,330))+' aviso='+($('toast').hidden?'':$('toast').textContent)"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const c=(M.contagem['2026-12-19']||{lojas:{}}).lojas,x=(expDia('2026-12-19')||{L:{}}).L['2']||{};return !!c['1']&&c['1'].pal===5&&c['2'].pal===3&&x.fifo==='ANA 3'&&x.kg===500&&!(M.contagem['2026-12-17']||{lojas:{}}).lojas['1']})()"
+   }
+  }
+ ],
+ "objetivo": "Data de 17/12 para 18/12 (ocupado), Levar, Ctrl+Z e depois 19/12: tudo o que é do turno vai para 19/12 e nada fica em 17/12 (F-445)",
+ "nome": "data-levar-ctrlz-outra-data"
+}

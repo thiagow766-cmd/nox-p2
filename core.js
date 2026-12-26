@@ -113,15 +113,16 @@ async function idbLer(chaves) { const db = _db || (_db = await idbDados()); retu
 async function idbChaves(prefixo) { const db = _db || (_db = await idbDados()); return new Promise((ok, falha) => { const tx = db.transaction('kv', 'readonly'), q = tx.objectStore('kv').getAllKeys(); tx.oncomplete = () => ok((q.result || []).filter(k => String(k).indexOf(prefixo) === 0)); tx.onerror = () => falha(tx.error); }); }
 async function idbGravar(pares) { if (janelaPerdeu()) return; const db = _db || (_db = await idbDados()); return new Promise((ok, falha) => { const tx = idbTxForte(db, 'kv'), st = tx.objectStore('kv'); Object.keys(pares).forEach(k => st.put(pares[k], k)); tx.oncomplete = () => ok(); tx.onerror = () => falha(tx.error); tx.onabort = () => falha(tx.error || new Error('gravação cancelada')); }); }
 /** Carrega o turno (S) e os cadastros (M). Na primeira vez traz os dados que estavam no localStorage para o IndexedDB. */
+let SALVO_EM = 0;   // quando o turno que abriu foi gravado pela última vez (vai junto com ele no banco): o vigia do backup só fala de sumiço se a cópia for mais nova (F-446, 26/12)
 async function carregar() {
   let dia = null, cad = null, veioDoLs = false;
   janelaTomarVez();
-  try { const r = await idbLer(['dia', 'cad', 'seg']); dia = r.dia || null; cad = r.cad || null; ARMAZ = 'idb';
+  try { const r = await idbLer(['dia', 'cad', 'seg', 'salvo']); SALVO_EM = Number(r.salvo) || 0; dia = r.dia || null; cad = r.cad || null; ARMAZ = 'idb';
     if (r.seg && typeof segLoginInicial === 'function') { await segLoginInicial(r.seg); dia = await segAbrir(dia); cad = await segAbrir(cad); } }
   catch (e) { if (typeof SEG !== 'undefined' && SEG.on) throw e; console.warn('IndexedDB indisponível, usando localStorage:', e); ARMAZ = 'ls'; }
   if (!dia && !cad && !(typeof SEG !== 'undefined' && SEG.on)) { try { dia = JSON.parse(localStorage.getItem(KEY_DIA)); } catch (e) { dia = null; } try { cad = JSON.parse(localStorage.getItem(KEY_CAD)); } catch (e) { cad = null; } veioDoLs = !!(dia || cad); }
   S = dia; M = cad;
-  if (!S || !Array.isArray(S.recs)) { S = diaNovo(); S.criado = 0; }   // criado 0 = o app abriu sem turno (não foi um Novo dia): o vigia do backup confere se algo sumiu
+  if (!S || !Array.isArray(S.recs)) { S = diaNovo(); S.criado = 0; SALVO_EM = 0; }   // criado 0 = o app abriu sem turno (não foi um Novo dia): o vigia do backup confere se algo sumiu
   if (!M || !M.banco) M = cadNovo();
   ['peso', 'emp', 'fs', 'dec'].forEach(k => { if (!S[k]) S[k] = {}; });
   if (ARMAZ === 'idb' && veioDoLs) {   // migração: grava no IndexedDB e só então libera o localStorage
@@ -157,8 +158,8 @@ function salvarJa() {
   if (janelaPerdeu()) return;
   if (ARMAZ === 'idb') {
     let dia, cad; try { dia = JSON.parse(JSON.stringify(S)); cad = JSON.parse(JSON.stringify(M)); } catch (e) { aviso('Não consegui preparar os dados para guardar: ' + e.message, 'bad'); return; }
-    const seg = typeof SEG !== 'undefined' && SEG.on;
-    _gravando = _gravando.then(async () => idbGravar(seg ? { dia: await segFechar(dia), cad: await segFechar(cad), seg: SEG.meta } : { dia, cad })).catch(e => {
+    const seg = typeof SEG !== 'undefined' && SEG.on, salvo = typeof bkEspera !== 'undefined' && bkEspera ? 0 : Date.now();   // com a pergunta do turno perdido na tela, ela volta depois do F5
+    _gravando = _gravando.then(async () => idbGravar(seg ? { dia: await segFechar(dia), cad: await segFechar(cad), seg: SEG.meta, salvo } : { dia, cad, salvo })).catch(e => {
       console.error(e);
       if (seg) { aviso('NÃO consegui guardar no navegador (' + e.message + '). Baixe um backup em Cadastros agora.', 'bad'); return; }   // com login nada vai para a reserva em texto puro
       try { localStorage.setItem(KEY_DIA, JSON.stringify(S)); localStorage.setItem(KEY_CAD, JSON.stringify(M)); ARMAZ = 'ls'; aviso('O banco do navegador falhou (' + e.message + '); guardei na reserva. Faça um backup em Cadastros.', 'bad'); }
@@ -246,7 +247,7 @@ const undoVazio = v => undoObj(v) && Object.values(v).every(undoVazio);
 function undoMarcar() { clearTimeout(UNDO.t); UNDO.t = null; if (!S || !M) return; let f; try { f = undoFoto(); } catch (e) { return; }
   if (UNDO.base === null) { UNDO.base = f; return; } if (f === UNDO.base) return;
   // o que o app calcula sozinho não vira passo: memória de cálculo guardada e, fora da Expedição, a cópia que ela faz da Pesagem
-  const difs = undoDif(JSON.parse(UNDO.base), JSON.parse(f), [], []).filter(x => !(x.p[0] === 'm' && (x.p[1] === 'memHist' || x.p[1] === 'drive' || (x.p[1] === 'exp' && !/^exp/.test(UNDO.tela) && !(UNDO.tela === 'rendimento' && x.p[4] === 'rend')))) && !(x.p[0] === 'S' && (x.p[1] === 'diaAntes' || x.p[1] === 'diaTinha'))); UNDO.base = f; if (!difs.length) return;
+  const difs = undoDif(JSON.parse(UNDO.base), JSON.parse(f), [], []).filter(x => !(x.p[0] === 'm' && (x.p[1] === 'memHist' || x.p[1] === 'drive' || (x.p[1] === 'exp' && !/^exp/.test(UNDO.tela) && !(UNDO.tela === 'rendimento' && x.p[4] === 'rend')))) && !(x.p[0] === 'S' && (x.p[1] === 'diaAntes' || x.p[1] === 'diaTinha' || x.p[1] === 'diaSobra'))); UNDO.base = f; if (!difs.length) return;
   UNDO.pilha.push({ tela: UNDO.tela, difs }); if (UNDO.pilha.length > 100) UNDO.pilha.shift(); }
 function undoZerar() { clearTimeout(UNDO.t); UNDO.t = null; UNDO.pilha = []; UNDO.base = null; try { UNDO.base = undoFoto(); } catch (e) {} }
 const UNDO_CAMPO = { H: 'peso bruto', I: 'quantidade de caixas', J: 'tara da caixa', K: 'peças por caixa', L: 'tara da embalagem', M: 'tara do palete', pal: 'tara do palete', uncx: 'unidades por caixa', lay: 'caixas por camada', alt: 'camadas', desc: 'caixas que desceram', caixas: 'caixas que desceram', tipo: 'tipo', aj: 'ajuste da loja', tara: 'tara', porLoja: 'tara da loja', ns: 'loja fora' };

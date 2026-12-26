@@ -238,10 +238,23 @@ function levarDoTurno(era, v, X, tinha) {
 }
 /** Muda o turno de dia (data digitada na Triagem ou Ctrl+Z dela). mudar() troca S.turno e o que vem com ele. levar = false: o lançado à mão fica no dia antigo. */
 function mudarTurnoDeDia(era, v, levar, mudar) {
-  const X = levar ? doTurnoNoDia(era) : null, tinha = (S.diaTinha || {})[era]; limparAutoDia(era); mudar();
+  const X = doTurnoNoDia(era), tinha = (S.diaTinha || {})[era], B = Object.assign({}, S.diaSobra); limparAutoDia(era); mudar();
   if (diaFechado(v)) guardarDiaAntes(v);
-  const D = Object.assign({}, S.diaTinha); delete D[era]; D[v] = diaFoto(v); S.diaTinha = D;
-  return X ? { txt: doTurnoTxt(X), ficou: levarDoTurno(era, v, X, tinha) } : null;
+  const D = Object.assign({}, S.diaTinha); delete D[era]; D[v] = fotoSemSobra(v, B[v]); S.diaTinha = D;
+  // o que é deste turno e pode ficar no dia antigo (Deixar, ou o dia novo já tinha valor): se a data voltar, continua sendo dele (F-445, 26/12)
+  delete B[v]; if (X) B[era] = JSON.parse(JSON.stringify({ X, base: tinha || null })); S.diaSobra = B;
+  return X && levar ? { txt: doTurnoTxt(X), ficou: levarDoTurno(era, v, X, tinha) } : null;
+}
+/** Como o dia d está, sem o que este turno tinha deixado lá quando saiu (B = S.diaSobra[d]). O que mudou depois não é mais dele. */
+function fotoSemSobra(d, B) {
+  const F = diaFoto(d); if (!B || !B.X) return F;
+  const X = B.X, b = B.base || { L: {}, rend: {}, cont: null }, igual = (p, q) => JSON.stringify(p) === JSON.stringify(q), volta = (o, k, x) => { if (x === undefined) delete o[k]; else o[k] = JSON.parse(JSON.stringify(x)); };
+  Object.keys(X.L).forEach(l => { const r = F.L[l]; if (!r) return; Object.keys(X.L[l]).forEach(k => { if (igual(r[k], X.L[l][k])) volta(r, k, (b.L[l] || {})[k]); }); if (!Object.keys(r).length) delete F.L[l]; });
+  Object.keys(X.rend).forEach(id => { delete F.rend[id]; });
+  const c = F.cont, bc = b.cont || {}; if (!c) return F;
+  Object.keys(X.cont.lojas).forEach(l => { if (igual((c.lojas || {})[l], X.cont.lojas[l])) volta(c.lojas, l, (bc.lojas || {})[l]); });
+  ['viagens', 'fech', 'confCracha'].forEach(k => { if (X.cont[k] !== undefined && igual(c[k], X.cont[k])) volta(c, k, bc[k]); });
+  return F;
 }
 /** Junta os pontos sem trocar nem apagar o que o dia fechado já tinha (loja ou pessoa que já existe fica como está). */
 function somarSemTrocar(antigo, novo) {

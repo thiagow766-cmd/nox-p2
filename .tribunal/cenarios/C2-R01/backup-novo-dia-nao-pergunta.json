@@ -50,5 +50,6 @@
     "js": "$('modal').hidden&&S.recs.length===0"
    }
   }
- ]
+ ],
+ "relogio": "2026-12-26T23:40:00"
 }

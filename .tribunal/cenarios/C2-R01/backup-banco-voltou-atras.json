@@ -1,0 +1,44 @@
+{
+ "nome": "backup-banco-voltou-atras",
+ "objetivo": "O PC desligou e o banco do navegador voltou a um estado mais velho, com poucos registros da mesma data: o app oferece recuperar a cópia mais nova",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "js": "(async()=>{bkVigiaOk=true;clearTimeout(_tSalvar);await _gravando;const v=JSON.parse(JSON.stringify(S));v.recs=v.recs.slice(0,10);v.peso={};v.emp={};v.dec={};const t=Date.now();await new Promise(r=>setTimeout(r,50));await bkCopiaDia();sessionStorage.setItem('t_n',S.recs.length);salvarJa=function(){};await idbGravar({dia:v,cad:M,salvo:t});})()",
+   "nome": "cópia do dia completa; o banco ficou com 10 linhas gravadas antes dela"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "O turno anterior não está no app"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length===10"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&S.recs.length===Number(sessionStorage.getItem('t_n'))"
+   }
+  }
+ ]
+}
