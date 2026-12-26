@@ -1,0 +1,75 @@
+{
+ "nome": "div-puxar-dia-digitado",
+ "objetivo": "Divergências, Puxar do turno: digita 17/12/2026 no 'dia da separação' sem o cursor sair do campo; a lista e o Turno ao lado acompanham, e o Tab segue para Procurar produto (F-442; atalho: abre a janela e chega ao campo por código)",
+ "tela": "#divergencias",
+ "prep": "amostra",
+ "relogio": "2026-12-19T01:00:00Z",
+ "passos": [
+  {
+   "esperar": 500
+  },
+  {
+   "js": "cpEnviar();desenhar();abrirDiv()",
+   "nome": "abre Nova divergência"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "focar": "[data-df=\"dRec\"]"
+  },
+  {
+   "digitar": "12202026"
+  },
+  {
+   "focar": "[data-df=\"loja\"]"
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "js": "divEdit._pxT||(document.querySelector(\"#pxDia\")?1:divEdit.turno=S.turno,desenharPuxa())",
+   "nome": "quadro Puxar"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "focar": "#pxDia"
+  },
+  {
+   "digitar": "12172026"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#pxDia"
+    },
+    "js": "divEdit._pxT==='2026-12-17' && $('pxDia').value==='2026-12-17' && $('pxTurno').value==='2026-12-17' && /17\\/12\\/2026/.test(document.querySelector('.pxc').innerText)"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pxBusca"
+    }
+   },
+   "max": 5
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

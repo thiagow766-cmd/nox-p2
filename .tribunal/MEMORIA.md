@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 26/12/2026, 11:55 · app v0.29.41 · ciclo 2 · 459 achado(s), 22 decisão(ões), 649 teste(s) salvos
+Atualizada em 26/12/2026, 12:12 · app v0.29.41 · ciclo 2 · 460 achado(s), 22 decisão(ões), 651 teste(s) salvos
 
 ## Onde paramos
 
@@ -10,7 +10,7 @@ Atualizada em 26/12/2026, 11:55 · app v0.29.41 · ciclo 2 · 459 achado(s), 22 
 - **Última fechada:** C1-R11 · Rodada das mudanças pedidas em 25/12 (v0.29.29 em diante), crítica ao Modo TV e erros novos: F-277 a F-300. O retorno do que ficou corrigido e ainda sem verificação passa para o ciclo 2.
 - **Rodadas do Tribunal no ciclo:** 0 de 10 · próxima: R01 (Abertura e navegação geral + Painel do dia + Triagem)
 
-## Corrigidos aguardando re-teste (153)
+## Corrigidos aguardando re-teste (148)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -54,8 +54,6 @@ Atualizada em 26/12/2026, 11:55 · app v0.29.41 · ciclo 2 · 459 achado(s), 22 
 | F-281 | alta | Triagem | não funciona como deveria | Pedido que chega depois do Novo dia na mesma data apaga os pontos do dia fechado (ajudante, quem desceu, pallets) | corrigido | C1-R11 |
 | F-285 | alta | Médias de caixa | não funciona como deveria | Médias: Corrigir aceita valor absurdo (2540 kg) ou líquido maior que a caixa cheia (250 > 23) e grava sem avisar | corrigido | C1-R11 |
 | F-293 | alta | Pesagem | não funciona como deveria | Memória: o atalho do lote suspeito leva ao Peso bruto sem selecionar o valor, e o número certo digitado por cima se junta ao errado | corrigido | C1-R11 |
-| F-409 | alta | Rendimento carne | não funciona como deveria | Rendimento: na noite seguinte a tela continua com a data da noite anterior; 'Nova peça' mantém essa data e o corte é lançado no dia já fechado (18/12 vai de 124 para 254 kg e 21/12 fica com 0) | corrigido | C2-R01 |
-| F-435 | alta | Rendimento carne | não funciona como deveria | Rendimento: data digitada com ano de 2 números (18/12/26) é aceita como ano 0026 e os cortes vão para um dia que ninguém vê | corrigido | C2-R01 |
 | F-008 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: número com letra ('1o', '12 cx') é descartado sem aviso — e, se o campo já tinha número, o número gravado no Banco de tara é apagado | corrigido | C1-R01 |
 | F-009 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: a coluna 'Cx por pallet' nunca mostra número — a linha sai da lista no instante em que Cx/camada e Camadas ficam preenchidas, e quem digitou não vê o resultado | corrigido | C1-R01 |
 | F-010 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 'do pedido de hoje' não reconhece produto de hoje que está no Banco de tara com outro código — com o pedido de exemplo o bloco diz 2, mas são 7 linhas (Contra Filé da Frigotil e Picanha da Bordon ficam fora) | corrigido | C1-R01 |
@@ -137,9 +135,7 @@ Atualizada em 26/12/2026, 11:55 · app v0.29.41 · ciclo 2 · 459 achado(s), 22 
 | F-295 | média | Pallets 3D | não funciona como deveria | Pallets 3D: 0, 100 ou número negativo no caminhão são ignorados sem aviso, e 1.5 vira caminhão de 1 palete | corrigido | C1-R11 |
 | F-297 | média | Triagem | navegação por teclado | Triagem: Ctrl+Enter em produto com 'faltam N cx' deixa o cursor no botão Peso, a 24 Tab das Caixas que desceram | corrigido | C1-R11 |
 | F-298 | média | Empilhador | navegação por teclado | Empilhador: são 43 Tab do alto da tela até '+ Ajudante', com só 14 produtos | corrigido | C1-R11 |
-| F-437 | média | Divergências | não funciona como deveria | Divergências: planilha com 'Avaria' some quando o app já tem 'Não recebido' do mesmo produto, NF, loja e data, os dois sem quantidade (efeito do conserto do F-405) | corrigido | C2-R01 |
-| F-438 | média | Contagem de paletes | não funciona como deveria | Contagem: sair da tela ou dar F5 depois das 6h no meio da contagem ainda vira o dia, sem aviso; as lojas seguintes vão para 19/12 | corrigido | C2-R01 |
-| F-439 | média | Separação das lojas | não funciona como deveria | NF com problema: quantidade digitada para o atacado passa para o produto da pré de mesmo código quando a pré chega depois | corrigido | C2-R01 |
+| F-442 | média | Divergências | navegação por teclado | Divergências, Puxar do turno: não dá para digitar o dia da separação; no primeiro número o quadro se refaz, o cursor sai do campo e a data vira outra | corrigido | C2-R01 |
 | F-005 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Esc não desfaz o que foi digitado no campo (Pesagem) | corrigido | - |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | corrigido | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | corrigido | C1-R01 |
@@ -166,7 +162,6 @@ Atualizada em 26/12/2026, 11:55 · app v0.29.41 · ciclo 2 · 459 achado(s), 22 
 | F-291 | baixa | Modo TV | layout / visual | Modo TV em 1366x768: o mapa de calor das 32 lojas encolhe para letra de cerca de 10 px, difícil de ler numa TV | corrigido | C1-R11 |
 | F-299 | baixa | Segurança e login | não funciona como deveria | Tela travada pelo Alt+L diz 'Ficou 15 minutos sem uso', mesmo tendo sido travada na hora | corrigido | C1-R11 |
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
-| F-440 | baixa | Memória de cálculo | não funciona como deveria | Memória de cálculo diz que as linhas que faltam pesar 'ficam fora da memória', mas o lote com peso negativo está nela | corrigido | C2-R01 |
 
 ## A validar pelo Juiz (7)
 
@@ -232,7 +227,7 @@ Atualizada em 26/12/2026, 11:55 · app v0.29.41 · ciclo 2 · 459 achado(s), 22 
 | F-396 | baixa | Expedição | não funciona como deveria | Importar o mesmo arquivo de memória duas vezes não soma de novo, mas diz '1 loja(s) lançada(s)' | aberto | C2-R01 |
 | F-441 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | O código inventado '-AT' ainda aparece no Empilhador, no Controle de pedidos, no Painel e nas folhas do Empilhador | aberto | C2-R01 |
 
-## Verificados (corrigidos e re-testados) (220)
+## Verificados (corrigidos e re-testados) (226)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -345,10 +340,12 @@ Atualizada em 26/12/2026, 11:55 · app v0.29.41 · ciclo 2 · 459 achado(s), 22 
 | F-399 | alta | Triagem | não funciona como deveria | Atacado só com caixas inteiras: quando desce 1 caixa a menos, o app manda 1,5 e 2,5 caixas para lojas que pediram 2 e 3 (ninguém pediu caixa quebrada) | verificado | C2-R01 |
 | F-405 | alta | Divergências | não funciona como deveria | Corrigir o Tipo de uma reclamação no app e trazer a planilha de novo cria a reclamação em dobro (criado pelo conserto do F-384) | verificado | C2-R01 |
 | F-407 | alta | Triagem | não funciona como deveria | Novo dia: a checklist diz 'Pesagem completa' com um lote de peso líquido negativo, enquanto o menu, o Painel e o Resumo do dia dizem 42 de 43 (F-393 não chegou aqui) | verificado | C2-R01 |
+| F-409 | alta | Rendimento carne | não funciona como deveria | Rendimento: na noite seguinte a tela continua com a data da noite anterior; 'Nova peça' mantém essa data e o corte é lançado no dia já fechado (18/12 vai de 124 para 254 kg e 21/12 fica com 0) | verificado | C2-R01 |
 | F-415 | alta | Expedição | não funciona como deveria | KG digitado por engano numa loja que JÁ tinha peso e apagado: a loja fica com 0 kg e os próximos lotes não entram na Expedição (F-383 consertado só para loja ainda sem peso) | verificado | C2-R01 |
 | F-418 | alta | Folhas e PDFs | não funciona como deveria | Resumo para emissão de nota continua descontando o lote negativo: total da loja 2 sai 142,590 kg na folha e 143,79 na Expedição, sem aviso ao imprimir (F-393 pela metade) | verificado | C2-R01 |
 | F-428 | alta | Separação das lojas | não funciona como deveria | Atacado antes da pré: 'quem separou' fica no produto errado quando a pré chega; o item do DIEGO vai para a pré e o atacado passa a contar também para o ANDRE (F-349 pela metade) | verificado | C2-R01 |
 | F-433 | alta | Rendimento carne | não funciona como deveria | Rendimento: não dá para digitar a data pelo teclado; a cada número a tela se redesenha, o cursor sai do campo e 21/12/2026 vira 18/02/2026 | verificado | C2-R01 |
+| F-435 | alta | Rendimento carne | não funciona como deveria | Rendimento: data digitada com ano de 2 números (18/12/26) é aceita como ano 0026 e os cortes vão para um dia que ninguém vê | verificado | C2-R01 |
 | F-002 | média | Pesagem | não funciona como deveria | Pesagem: número inválido em Qtd cxs é descartado em silêncio (sem aviso) e o app volta ao valor da Triagem | verificado | - |
 | F-004 | média | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Depois de abrir uma tela pela busca rápida (Ctrl+K → Enter) o foco volta para o começo da página; o Tab seguinte cai no menu e um Enter ali abre outra tela | verificado | - |
 | F-006 | média | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Painel do dia, Empilhador (Unitário) e Expedição: depois de editar um campo e apertar Tab, o cursor se perde e o próximo Tab começa do menu | verificado | - |
@@ -434,6 +431,9 @@ Atualizada em 26/12/2026, 11:55 · app v0.29.41 · ciclo 2 · 459 achado(s), 22 
 | F-420 | média | Memória de cálculo | não funciona como deveria | Resumo para nota: o TOTAL DA LOJA desconta o lote de peso líquido negativo (loja 1 sai com 327,580 kg; os três lotes certos somam 350,000) | verificado | C2-R01 |
 | F-427 | média | Contagem de paletes | não funciona como deveria | Contagem em andamento às 6h da manhã é partida em dois dias: lojas 1, 2 e 3 ficam em 18/12 e as lojas 6 e 7, digitadas um minuto depois, vão para 19/12 (efeito do conserto do F-346) | verificado | C2-R01 |
 | F-430 | média | Rendimento carne | não funciona como deveria | Rendimento: depois de Nova peça, lojas e nomes preenchidos por corte somem sem perguntar ao abrir outro cálculo ou apertar Nova peça de novo (o F-335, verificado, voltou por este caminho) | verificado | C2-R01 |
+| F-437 | média | Divergências | não funciona como deveria | Divergências: planilha com 'Avaria' some quando o app já tem 'Não recebido' do mesmo produto, NF, loja e data, os dois sem quantidade (efeito do conserto do F-405) | verificado | C2-R01 |
+| F-438 | média | Contagem de paletes | não funciona como deveria | Contagem: sair da tela ou dar F5 depois das 6h no meio da contagem ainda vira o dia, sem aviso; as lojas seguintes vão para 19/12 | verificado | C2-R01 |
+| F-439 | média | Separação das lojas | não funciona como deveria | NF com problema: quantidade digitada para o atacado passa para o produto da pré de mesmo código quando a pré chega depois | verificado | C2-R01 |
 | F-069 | baixa | Pedidos de atacado | layout / visual | Pedidos de atacado: o campo Cód. interno é estreito e corta o código de 13 dígitos ('78900000000…') — para conferir o código é preciso entrar no campo e andar com as setas | verificado | C1-R02 |
 | F-080 | baixa | Separação das lojas | acréscimo para ficar mais eficiente | Separação: F5 volta o filtro 'Loja' para 'Todas' — quem estava numa loja recomeça do topo da lista e precisa escolher a loja de novo | verificado | C1-R02 |
 | F-081 | baixa | Painel do dia | navegação por teclado | Painel do dia: depois do Enter em 'Mostrar todas as 45 pendentes' o cursor fica no botão (agora 'Mostrar só 8'), mas o botão desce para o fim da lista e a tela não rola: quem usa o teclado não vê onde está o cursor | verificado | C1-R02 |
@@ -456,6 +456,7 @@ Atualizada em 26/12/2026, 11:55 · app v0.29.41 · ciclo 2 · 459 achado(s), 22 
 | F-365 | baixa | Separação das lojas | não funciona como deveria | Item fora da pré: a mensagem da conta fica do número pela metade ("1 unidades dão 0,13 caixas: ficam 1 caixas") com 16 un e 2 cx certas nos campos | verificado | C2-R01 |
 | F-432 | baixa | Contagem de paletes | não funciona como deveria | Contagem aberta desde a noite anterior: digitar no caminhão da 3ª viagem depois da virada do turno dá erro e o texto se perde | verificado | C2-R01 |
 | F-434 | baixa | Expedição | não funciona como deveria | Expedição, coluna KG: Esc desfaz o número digitado, mas o cursor sai da célula e o que se digita em seguida não entra em lugar nenhum | verificado | C2-R01 |
+| F-440 | baixa | Memória de cálculo | não funciona como deveria | Memória de cálculo diz que as linhas que faltam pesar 'ficam fora da memória', mas o lote com peso negativo está nela | verificado | C2-R01 |
 
 ## Decididos (o usuário escolheu manter) (4)
 
@@ -898,7 +899,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-359 | Segurança e login | Seguranca: peso continua apos F5 e login | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R09/seguranca-f5-pesagem.json |
 | T-360 | Segurança e login | Seguranca: permissoes de uma pessoa e desligar o login | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R09/seguranca-permissoes-desligar.json |
 | T-361 | Segurança e login | Seguranca: botoes da tabela de pessoas | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R09/seguranca-pessoas-botoes.json |
-| T-362 | Segurança e login | Seguranca: trava automatica na Pesagem | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R09/seguranca-trava-automatica.json |
+| T-362 | Segurança e login | Seguranca: trava automatica na Pesagem | passou | válido | C2-R01 | .tribunal/cenarios/C1-R09/seguranca-trava-automatica.json |
 | T-363 | Segurança e login | Seguranca: trava automatica com janela aberta | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R09/seguranca-trava-com-janela.json |
 | T-364 | Segurança e login | Seguranca: trava com o treinamento aberto | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R09/seguranca-trava-durante-treino.json |
 | T-365 | Segurança e login | Seguranca: travar, errar a senha e trocar de usuario | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R09/seguranca-travar-entrar.json |
@@ -934,7 +935,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-395 | Folhas e PDFs | Ctrl+P sem pedido avisa | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R11/folhas-ctrl-p-vazio.json |
 | T-396 | Folhas e PDFs | Folhas e PDFs: Ctrl+P põe as páginas da folha em #impArea | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R11/folhas-ctrl-p.json |
 | T-397 | Folhas e PDFs | Folha do Empilhador sai só com a quantidade dividida entre as lojas | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R11/folhas-empilhador-dividido.json |
-| T-398 | App inteiro (menu, barra de cima, busca, login, tema) | Alt+L trava a tela na hora, grava o que estava no campo e volta com a senha | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R11/geral-alt-l-com-senha.json |
+| T-398 | App inteiro (menu, barra de cima, busca, login, tema) | Alt+L trava a tela na hora, grava o que estava no campo e volta com a senha | falhou | válido | C2-R01 | .tribunal/cenarios/C1-R11/geral-alt-l-com-senha.json |
 | T-399 | App inteiro (menu, barra de cima, busca, login, tema) | Alt+L sem login avisa e não tira o foco | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R11/geral-alt-l-sem-senha.json |
 | T-400 | Médias de caixa | medias-apagar | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R11/medias-apagar.json |
 | T-401 | Médias de caixa | medias-corrigir | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R11/medias-corrigir.json |
@@ -961,7 +962,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-422 | Relatórios | relatorios-voltar-auto | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R11/relatorios-voltar-auto.json |
 | T-423 | Rendimento carne | rendimento-largura-1280 | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R11/rendimento-largura-1280.json |
 | T-424 | Rendimento carne | rendimento-largura-1536 | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R11/rendimento-largura-1536.json |
-| T-425 | Segurança e login | travar-alt-l | passou | válido com ressalva | C2-R01 | .tribunal/cenarios/C1-R11/travar-alt-l.json |
+| T-425 | Segurança e login | travar-alt-l | passou | válido | C2-R01 | .tribunal/cenarios/C1-R11/travar-alt-l.json |
 | T-426 | Segurança e login | travar-busca-ligada | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R11/travar-busca-ligada.json |
 | T-427 | Segurança e login | travar-desligada | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R11/travar-desligada.json |
 | T-428 | Triagem | Triagem: Ctrl+Enter vai ao próximo pendente | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R11/triagem-ctrl-enter-basico.json |
@@ -1184,8 +1185,10 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-645 | Rendimento carne | rend-corrigir-so-o-peso | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/rend-corrigir-so-o-peso.json |
 | T-646 | Triagem | atac-item-de-peso-mesmo-codigo | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/atac-item-de-peso-mesmo-codigo.json |
 | T-647 | Painel do dia | peso-liquido-do-dia-negativo | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/peso-liquido-do-dia-negativo.json |
-| T-648 | Painel do dia | exp-data-fechado-ctrlz-corrige-de-novo | passou | válido com ressalva | C2-R01 | .tribunal/cenarios/C2-R01/exp-data-fechado-ctrlz-corrige-de-novo.json |
+| T-648 | Painel do dia | exp-data-fechado-ctrlz-corrige-de-novo | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/exp-data-fechado-ctrlz-corrige-de-novo.json |
 | T-649 | Expedição | Expedição: Esc no KG desfaz e o cursor continua na célula | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/exp-kg-esc-cursor.json |
+| T-650 | Segurança e login | seg-senha-devolve-o-campo | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/seg-senha-devolve-o-campo.json |
+| T-651 | Rendimento carne | rend-ano-com-dois-numeros | passou | válido com ressalva | C2-R01 | .tribunal/cenarios/C2-R01/rend-ano-com-dois-numeros.json |
 
 ## Teclado por tela (nota 0 a 5)
 

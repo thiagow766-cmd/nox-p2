@@ -159,7 +159,10 @@ function abrirDiv(x, manter) {
     for (const f of fs) { try { x._fotos.push(await divFotoReduzir(f)); } catch (err) { aviso('Não consegui abrir a foto: ' + err.message, 'bad'); } } divFotosDesenhar(); });
   $('mcorpo').addEventListener('click', e => { const r = e.target.closest('[data-dvfx]'); if (r) { x._fotos.splice(Number(r.dataset.dvfx), 1); divFotosDesenhar(); return; }
     const v = e.target.closest('[data-dvfv]'); if (v) divFotoVer(v.src); });
-  $('mcorpo').oninput = e => { if (e.target.id === 'pxTurno' || (e.target.id === 'pxDia' && e.type === 'change' && e.target.value)) { divEdit._pxT = e.target.value; desenharPuxa(); return; } if (e.target.id === 'pxDia') return; if (e.target.id === 'pxBusca') { divEdit._pxQ = e.target.value; desenharPuxa(true); return; }
+  $('mcorpo').oninput = e => { if (e.target.id === 'pxTurno') { divEdit._pxT = e.target.value; desenharPuxa(); return; }
+    // F-442 (26/12): só a lista de baixo se refaz; refazer o quadro inteiro tirava o cursor no meio da data
+    if (e.target.id === 'pxDia') { const v = e.target.value, s = $('pxTurno'); if (e.type !== 'change' || !v) return; divEdit._pxT = v; if (s) { if (![...s.options].some(o => o.value === v)) s.add(new Option('Turno ' + br(v).slice(0, 5) + ' → entrega ' + br(somaIso(v, 1)).slice(0, 5), v)); s.value = v; } desenharPuxa(true); return; }
+    if (e.target.id === 'pxBusca') { divEdit._pxQ = e.target.value; desenharPuxa(true); return; }
     const f = e.target.dataset.df; if (!f) return; e.target.dataset.man = '1'; lerCampo(f, e.target.value); if (DIV_LISTAS[f]) { marcarSug(f); if (f === 'tipo') trocouTipo(); } if (f === 'gtin') { resolverGtin(); puxarDiv('cod'); } if (f === 'loja' || f === 'cod' || f === 'dRec' || f === 'turno') puxarDiv(f); prevDiv();
     if (f === 'loja' || f === 'dRec' || f === 'turno' || f === 'gtin' || f === 'cod') { if (f === 'turno') divEdit._pxT = ''; desenharPuxa(); } };
   $('mcorpo').addEventListener('click', e => {

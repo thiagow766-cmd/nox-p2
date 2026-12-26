@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T14:55:40.013Z",
+ "atualizado": "2026-12-26T15:12:34.024Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -13402,7 +13402,7 @@
    "origem": "testador",
    "rodada": "C1-R09",
    "criado": "2026-12-25T02:31:15.908Z",
-   "atualizado": "2026-12-26T14:45:21.502Z",
+   "atualizado": "2026-12-26T15:12:33.933Z",
    "historico": [
     {
      "quando": "2026-12-25T02:31:15.908Z",
@@ -13471,6 +13471,22 @@
      "por": "claude",
      "rodada": "C2-R01",
      "nota": "v0.29.44: guarda a posição do campo ao travar e devolve o cursor depois da senha; ao entrar vai para a tela. Cenário novo seg-senha-devolve-o-campo."
+    },
+    {
+     "quando": "2026-12-26T15:00:35.066Z",
+     "de": "corrigido",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "commit 6ecafc5 quase completo. O cursor volta com Alt+L, com a trava por falta de uso, com Esqueci a senha, mudando o tamanho da janela e na Triagem; ao só entrar vai para a tela. Falta: com a tela já travada, a trava roda de novo (Alt+L outra vez, ou mais 15 minutos parado), recarrega a página e apaga o campo guardado; quem volta do intervalo depois de 30 minutos perde o lugar. Causa: depois de recarregar, SEG.travado é falso com a tela de senha aberta. Certo: segTravar não fazer nada quando body tem a classe segon. Prova: T-398, passo 40, e trava por uso seguida de mais tempo parado."
+    },
+    {
+     "quando": "2026-12-26T15:12:33.933Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "segTravar não faz nada quando a tela de senha já está aberta: Alt+L de novo ou mais 15 minutos parado não apagam a posição guardada. T-398, T-425 e T-362 passam"
     }
    ],
    "detalhe": "Depois da trava automática no meio da Pesagem o número digitado fica gravado, mas o foco vai para o começo da página (eram 37 Tab até o Peso bruto da linha 1). O mesmo depois de entrar (ativar, F5) e ao fechar o código de recuperação. \"Esqueci a senha\" abre sem foco no campo do código.",
@@ -18907,7 +18923,7 @@
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:41.461Z",
-   "atualizado": "2026-12-26T14:40:06.831Z",
+   "atualizado": "2026-12-26T15:01:04.631Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:41.461Z",
@@ -18960,6 +18976,12 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "v0.29.44: os dois caminhos que faltavam passam. Dia fechado liberado com a senha e corrigido de volta não perde as lojas nem os nomes; corrigir, Ctrl+Z e corrigir de novo devolve 18/12 igual, pela Triagem e pela tela Expedição. O caminho pela Expedição só tem prova minha: o cenário novo do git usa a Triagem e já passava na v0.29.43."
+    },
+    {
+     "quando": "2026-12-26T15:01:04.631Z",
+     "status": "verificado",
+     "por": "juiz",
+     "nota": "Juiz, correção: o ponto (2) da minha nota da v0.29.43 (corrigir a data com a Expedição aberta) foi provado trocando a data por código. O campo Turno só existe na Triagem, e na Expedição o Ctrl+Z responde 'Nada para desfazer nesta tela'. Uma pessoa não faz esse caminho; não precisa de cenário. O achado continua verificado pelos caminhos reais: senha, F5 e Ctrl+Z na Triagem."
     }
    ],
    "ref": [
@@ -20491,11 +20513,11 @@
    "tela": "rendimento",
    "titulo": "Rendimento: na noite seguinte a tela continua com a data da noite anterior; 'Nova peça' mantém essa data e o corte é lançado no dia já fechado (18/12 vai de 124 para 254 kg e 21/12 fica com 0)",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:31:13.583Z",
-   "atualizado": "2026-12-26T14:45:21.365Z",
+   "atualizado": "2026-12-26T15:00:34.452Z",
    "historico": [
     {
      "quando": "2026-12-26T13:31:13.583Z",
@@ -20540,6 +20562,14 @@
      "por": "claude",
      "rodada": "C2-R01",
      "nota": "v0.29.44: na peça de dia já fechado o Enter é 'Outra peça', que pergunta o dia."
+    },
+    {
+     "quando": "2026-12-26T15:00:34.452Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "commit 6ecafc5: na peça de 18/12 (fechado) que ficou na tela em 21/12, o Enter é 'Outra peça' e pergunta o dia: 124,3 em 18/12 e 130 em 21/12. Corrigir a peça do dia do turno continua no Enter (rend-corrigir-so-o-peso)."
     }
    ],
    "ref": [
@@ -21663,11 +21693,11 @@
    "tela": "rendimento",
    "titulo": "Rendimento: data digitada com ano de 2 números (18/12/26) é aceita como ano 0026 e os cortes vão para um dia que ninguém vê",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T14:40:09.259Z",
-   "atualizado": "2026-12-26T14:45:21.645Z",
+   "atualizado": "2026-12-26T15:00:34.554Z",
    "historico": [
     {
      "quando": "2026-12-26T14:40:09.259Z",
@@ -21690,6 +21720,14 @@
      "por": "claude",
      "rodada": "C2-R01",
      "nota": "v0.29.44: regra geral para campo de data: ano fora de 2000 a 2099 não vale. Cenário novo rend-ano-com-dois-numeros."
+    },
+    {
+     "quando": "2026-12-26T15:00:34.554Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "commit 6ecafc5: 18/12/26 é recusado com aviso no Rendimento, na Contagem, no Inventário e nas duas datas da Divergência; data boa pelo teclado, Esc e campo vazio continuam certos. 40 cenários com campo de data sem piora. O campo 'dia da separação' tem defeito próprio, mais antigo, em achado separado."
     }
    ],
    "ref": [
@@ -21742,11 +21780,11 @@
    "tela": "divergencias",
    "titulo": "Divergências: planilha com 'Avaria' some quando o app já tem 'Não recebido' do mesmo produto, NF, loja e data, os dois sem quantidade (efeito do conserto do F-405)",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T14:40:09.622Z",
-   "atualizado": "2026-12-26T14:45:21.809Z",
+   "atualizado": "2026-12-26T15:00:34.653Z",
    "historico": [
     {
      "quando": "2026-12-26T14:40:09.622Z",
@@ -21769,6 +21807,14 @@
      "por": "claude",
      "rodada": "C2-R01",
      "nota": "v0.29.44: sem quantidade nenhuma a terceira conferência não casa."
+    },
+    {
+     "quando": "2026-12-26T15:00:34.653Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "commit 6ecafc5: Avaria e Não recebido sem quantidade ficam como 2; o F-405 (Tipo corrigido, com quantidade) continua sem dobrar. Limite aceito: Tipo corrigido no app e linha sem quantidade entra de novo como outra."
     }
    ],
    "ref": [
@@ -21786,11 +21832,11 @@
    "tela": "contagem",
    "titulo": "Contagem: sair da tela ou dar F5 depois das 6h no meio da contagem ainda vira o dia, sem aviso; as lojas seguintes vão para 19/12",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T14:40:09.800Z",
-   "atualizado": "2026-12-26T14:45:21.992Z",
+   "atualizado": "2026-12-26T15:00:34.754Z",
    "historico": [
     {
      "quando": "2026-12-26T14:40:09.800Z",
@@ -21813,6 +21859,14 @@
      "por": "claude",
      "rodada": "C2-R01",
      "nota": "v0.29.44: a hora da última digitação fica no navegador; vale para F5 e para quem saiu da tela."
+    },
+    {
+     "quando": "2026-12-26T15:00:34.754Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "commit 6ecafc5: sair da tela ou dar F5 às 6h05 continua em 18/12. Não segura onde não deve: pedido importado às 6h30 vai para 19/12 sem pergunta, Novo dia às 6h10 abre 19/12, e às 21h40 a contagem vai para 19/12. Efeito a saber: por até 2 horas todas as telas ficam em 18/12, então o KG ou o corte lançado às 6h30 entra em 18/12, com a data à vista."
     }
    ],
    "ref": [
@@ -21830,11 +21884,11 @@
    "tela": "separacao",
    "titulo": "NF com problema: quantidade digitada para o atacado passa para o produto da pré de mesmo código quando a pré chega depois",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T14:40:09.976Z",
-   "atualizado": "2026-12-26T14:45:22.125Z",
+   "atualizado": "2026-12-26T15:00:34.853Z",
    "historico": [
     {
      "quando": "2026-12-26T14:40:09.976Z",
@@ -21857,6 +21911,14 @@
      "por": "claude",
      "rodada": "C2-R01",
      "nota": "v0.29.44: separarAtac leva a quantidade da NF com problema."
+    },
+    {
+     "quando": "2026-12-26T15:00:34.853Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "commit 6ecafc5: NF e quantidade digitadas no atacado; depois da pré as 3 caixas ficam na linha do atacado e a pré fica vazia."
     }
    ],
    "ref": [
@@ -21873,11 +21935,11 @@
    "tela": "memoria",
    "titulo": "Memória de cálculo diz que as linhas que faltam pesar 'ficam fora da memória', mas o lote com peso negativo está nela",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T14:40:10.158Z",
-   "atualizado": "2026-12-26T14:45:22.242Z",
+   "atualizado": "2026-12-26T15:00:34.951Z",
    "historico": [
     {
      "quando": "2026-12-26T14:40:10.158Z",
@@ -21900,6 +21962,14 @@
      "por": "claude",
      "rodada": "C2-R01",
      "nota": "v0.29.44: o texto separa a linha sem peso da linha com peso negativo."
+    },
+    {
+     "quando": "2026-12-26T15:00:34.951Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "commit 6ecafc5: a Memória separa a linha sem peso, que fica fora, da negativa, que está nela para conferir."
     }
    ],
    "ref": [
@@ -21944,6 +22014,50 @@
    "esperado": "Mostrar o código do pedido, como já faz a tela Memória de produtos.",
    "obtido": "801224-AT nessas telas.",
    "evidencia": "diabo/atac-codigo-at-nas-telas na v0.29.44: passos 26, 34, 50, 53 e 54"
+  },
+  {
+   "id": "F-442",
+   "tipo": "teclado",
+   "tela": "divergencias",
+   "titulo": "Divergências, Puxar do turno: não dá para digitar o dia da separação; no primeiro número o quadro se refaz, o cursor sai do campo e a data vira outra",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T15:00:35.757Z",
+   "atualizado": "2026-12-26T15:12:34.024Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T15:00:35.757Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T15:00:35.850Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "reproduzido pelo Juiz na v0.29.42 e no commit 6ecafc5"
+    },
+    {
+     "quando": "2026-12-26T15:12:34.024Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "Mudar o dia da separação refaz só a lista de baixo; o campo da data não é recriado e a lista Turno acompanha. Cenário C2-R01/div-puxar-dia-digitado (falha na v42, passa agora)"
+    }
+   ],
+   "ref": [
+    "F-435",
+    "F-433"
+   ],
+   "detalhe": "Mesma causa do F-433, em outro campo. Já existe na v0.29.42. Contorno: a lista Turno ao lado.",
+   "esperado": "Aplicar a data só ao sair do campo ou no Enter, como no Rendimento.",
+   "obtido": "Digitar 12172026 deixa 18/01/2026 e o cursor na página.",
+   "evidencia": "prova do Juiz na v0.29.42 e no commit 6ecafc5, passo 16"
   }
  ],
  "decisoes": [
@@ -51558,6 +51672,13 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": "v0.29.41"
+    },
+    {
+     "quando": "2026-12-26T15:00:35.565Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Agora confere o foco: falha na v0.29.43 e passa no commit 6ecafc5."
     }
    ],
    "achados": [
@@ -51566,10 +51687,10 @@
    "ultimo": {
     "rodada": "C2-R01",
     "resultado": "passou",
-    "juiz": "robô (regressão)",
-    "obs": "v0.29.41"
+    "juiz": "válido",
+    "obs": "Agora confere o foco: falha na v0.29.43 e passa no commit 6ecafc5."
    },
-   "atualizado": "2026-12-26T11:05:47.532Z"
+   "atualizado": "2026-12-26T15:00:35.565Z"
   },
   {
    "id": "T-363",
@@ -53636,18 +53757,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": "v0.29.41"
+    },
+    {
+     "quando": "2026-12-26T15:00:35.662Z",
+     "rodada": "C2-R01",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Teste bom, o app ainda erra: Alt+L de novo com a tela já travada (passo 31) apaga o campo guardado e o cursor não volta (passo 40). Sem o passo 31 passa."
     }
    ],
    "achados": [
-    "F-299"
+    "F-263"
    ],
    "ultimo": {
     "rodada": "C2-R01",
-    "resultado": "passou",
-    "juiz": "robô (regressão)",
-    "obs": "v0.29.41"
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Teste bom, o app ainda erra: Alt+L de novo com a tela já travada (passo 31) apaga o campo guardado e o cursor não volta (passo 40). Sem o passo 31 passa."
    },
-   "atualizado": "2026-12-26T11:05:55.740Z"
+   "atualizado": "2026-12-26T15:00:35.662Z"
   },
   {
    "id": "T-399",
@@ -55053,6 +55181,13 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Passa sem olhar o cursor. No passo 15 trocar o mostrar por conferir o foco no Peso bruto da linha 1; vai falhar até o F-263 ser consertado."
+    },
+    {
+     "quando": "2026-12-26T15:00:35.464Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Agora confere o foco: falha na v0.29.43 e passa no commit 6ecafc5."
     }
    ],
    "achados": [
@@ -55061,10 +55196,10 @@
    "ultimo": {
     "rodada": "C2-R01",
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Passa sem olhar o cursor. No passo 15 trocar o mostrar por conferir o foco no Peso bruto da linha 1; vai falhar até o F-263 ser consertado."
+    "juiz": "válido",
+    "obs": "Agora confere o foco: falha na v0.29.43 e passa no commit 6ecafc5."
    },
-   "atualizado": "2026-12-26T14:45:01.266Z"
+   "atualizado": "2026-12-26T15:00:35.464Z"
   },
   {
    "id": "T-426",
@@ -61034,6 +61169,13 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Falha na v0.29.42, mas já passava na v0.29.43: corrige pela Triagem, e o defeito que faltava no F-379 era corrigindo pela tela Expedição. Fazer uma cópia em que os passos 31 a 37 e 49 a 51 são feitos com a Expedição aberta."
+    },
+    {
+     "quando": "2026-12-26T15:01:04.729Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Falha na v0.29.42 e passa. Retiro a ressalva: o caminho pela Expedição que eu pedi não existe para uma pessoa, porque o campo Turno só fica na Triagem."
     }
    ],
    "achados": [
@@ -61042,10 +61184,10 @@
    "ultimo": {
     "rodada": "C2-R01",
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Falha na v0.29.42, mas já passava na v0.29.43: corrige pela Triagem, e o defeito que faltava no F-379 era corrigindo pela tela Expedição. Fazer uma cópia em que os passos 31 a 37 e 49 a 51 são feitos com a Expedição aberta."
+    "juiz": "válido",
+    "obs": "Falha na v0.29.42 e passa. Retiro a ressalva: o caminho pela Expedição que eu pedi não existe para uma pessoa, porque o campo Turno só fica na Triagem."
    },
-   "atualizado": "2026-12-26T14:45:00.879Z"
+   "atualizado": "2026-12-26T15:01:04.729Z"
   },
   {
    "id": "T-649",
@@ -61072,6 +61214,58 @@
     "obs": "O caso falha na v0.29.42 e passa no commit c47949b."
    },
    "atualizado": "2026-12-26T14:45:00.971Z"
+  },
+  {
+   "id": "T-650",
+   "nome": "seg-senha-devolve-o-campo",
+   "tela": "seguranca",
+   "cenario": ".tribunal/cenarios/C2-R01/seg-senha-devolve-o-campo.json",
+   "criado": "2026-12-26T15:00:35.227Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T15:00:35.227Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Falha na v0.29.42 e passa no commit 6ecafc5; confere o foco no 3º lote e que o peso digitado depois entra nele."
+    }
+   ],
+   "achados": [
+    "F-263"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Falha na v0.29.42 e passa no commit 6ecafc5; confere o foco no 3º lote e que o peso digitado depois entra nele."
+   },
+   "atualizado": "2026-12-26T15:00:35.227Z"
+  },
+  {
+   "id": "T-651",
+   "nome": "rend-ano-com-dois-numeros",
+   "tela": "rendimento",
+   "cenario": ".tribunal/cenarios/C2-R01/rend-ano-com-dois-numeros.json",
+   "criado": "2026-12-26T15:00:35.364Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T15:00:35.364Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Falha na v0.29.42 e passa no commit 6ecafc5. O objetivo fala em 18/12/2026, mas o teste digita e confere 20/12/2026: acertar o texto."
+    }
+   ],
+   "achados": [
+    "F-435"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Falha na v0.29.42 e passa no commit 6ecafc5. O objetivo fala em 18/12/2026, mas o teste digita e confere 20/12/2026: acertar o texto."
+   },
+   "atualizado": "2026-12-26T15:00:35.364Z"
   }
  ],
  "teclado": {

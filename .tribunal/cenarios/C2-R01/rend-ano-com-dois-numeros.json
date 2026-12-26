@@ -1,6 +1,6 @@
 {
  "nome": "rend-ano-com-dois-numeros",
- "objetivo": "No Rendimento a pessoa digita 18/12/26: o app não aceita o ano 0026, avisa e fica com 18/12/2026 (F-435)",
+ "objetivo": "No Rendimento a pessoa digita 20/12/26: o app não aceita o ano 0026, avisa e fica com 20/12/2026 (F-435)",
  "relogio": "2026-12-21T22:40:00",
  "tela": "#painel",
  "prep": {
