@@ -757,6 +757,7 @@ function perguntarTurno() {
 function separarAtac(c) {
   const k = codAT(c); ['dec', 'emp', 'empQ', 'desceu', 'desceuMais'].forEach(m => { const o = S[m]; if (!o || o[c] === undefined) return; if (o[k] === undefined) o[k] = o[c]; delete o[c]; });
   Object.values(S.sepq || {}).forEach(o => { if (o['u:' + c] === undefined) return; if (o['u:' + k] === undefined) o['u:' + k] = o['u:' + c]; delete o['u:' + c]; });   // quem fez este item
+  Object.values(S.nf || {}).forEach(o => { const q = o && o.qs; if (!q || q[c] === undefined) return; if (q[k] === undefined) q[k] = q[c]; delete q[c]; });   // quantidade separada na loja com NF com problema (F-439)
   Object.keys(S.quem || {}).forEach(q => { const p = q.split('|'); if ((p[0] !== 'tipo' && p[0] !== 'ns') || p[1] !== c) return; p[1] = k; const n = p.join('|'); if (!S.quem[n]) S.quem[n] = S.quem[q]; delete S.quem[q]; });   // quem tirou do dia
 }
 function importarRecs(lidos) {

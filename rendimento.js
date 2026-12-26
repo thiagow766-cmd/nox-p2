@@ -78,8 +78,8 @@ function rendOutraPeca(A, segue) {
   if (!(peso || (loja && (data || A.zerado)))) { segue(); return; }
   const desc = X => '<b>' + nf(n_(X.peso), 3) + ' kg</b>' + (lojas(X) ? ' · loja ' + esc(lojas(X)) : '') + (data ? ' · ' + br(X.data) : '');
   janela('É outra peça?', '<p>Já está na Expedição de ' + br(d) + ': ' + desc(h) + '.<br>Agora na tela: ' + desc(A) + '.</p>',
-    // só o peso mudou: o mais provável é correção, e o Enter corrige; no resto, o Enter guarda as duas
-    ((duas, mesma) => (peso && !loja && !data && !A.zerado ? [mesma, duas] : [duas, mesma]).map((b, k) => [b[0], k ? '' : 'pri', b[1]]).concat([['Cancelar', '', null]]))(
+    // só o peso mudou: o mais provável é correção, e o Enter corrige; no resto, e na peça de um dia já fechado (a tela ficou da noite anterior), o Enter guarda as duas
+    ((duas, mesma) => (peso && !loja && !data && !A.zerado && !(diaFechado(d) && d !== S.turno) ? [mesma, duas] : [duas, mesma]).map((b, k) => [b[0], k ? '' : 'pri', b[1]]).concat([['Cancelar', '', null]]))(
       ['Outra peça: ficam as duas', () => { A.id = Date.now(); delete A.lancado; delete A.zerado; return segue(); }], ['É a mesma: corrigir', () => { delete A.zerado; return segue(); }]));
 }
 /** A data da peça é de um dia já fechado (a tela ficou aberta da noite anterior)? Pergunta antes de lançar nele (F-409, 26/12). */

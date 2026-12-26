@@ -288,7 +288,7 @@ function importarDivXlsx(buf) {
     novas.push(x); });
   const casar = f => { for (let k = 0; k < novas.length; k++) { const y = [...eram].find(y => f(novas[k], y)); if (y) { eram.delete(y); novas.splice(k--, 1); rep++; } } };
   const qtd = (x, y) => s_(y.env) === s_(x.env) && s_(y.rec) === s_(x.rec);
-  casar((x, y) => mesma(x, y) && qtd(x, y)); casar((x, y) => mesma(x, y)); casar((x, y) => mesma(x, y, true) && qtd(x, y));   // a última: o Tipo foi corrigido no app (F-405)
+  casar((x, y) => mesma(x, y) && qtd(x, y)); casar((x, y) => mesma(x, y)); casar((x, y) => (s_(x.env) !== '' || s_(x.rec) !== '') && mesma(x, y, true) && qtd(x, y));   // a última: o Tipo foi corrigido no app (F-405); sem quantidade nenhuma não dá para saber, entra como outra (F-437)
   novas.forEach(x => { x.id = 'd' + Date.now().toString(36) + n; L.push(x); n++; });
   salvar(); return { n, rep };
 }

@@ -293,6 +293,16 @@ window.addEventListener('keydown', e => {
   if (k) setTimeout(() => { const n = document.activeElement === document.body && document.querySelector(k); if (n) { n.focus({ preventScroll: true }); try { n.select(); } catch (er) {} } });
 });
 
+/* F-435 (26/12): ano com 2 números (18/12/26 vira o ano 0026) não vale em campo de data nenhum. Enquanto o ano está pela metade
+   ninguém é avisado da mudança; ao sair do campo ou no Enter volta a última data boa. A data do Turno tem a regra dela (Triagem). */
+const dtBoa = new WeakMap(), ehData = t => !!t && t.tagName === 'INPUT' && t.type === 'date' && t.id !== 'turno';
+const dtRuim = t => { const a = Number(t.value.split('-')[0]); return !!t.value && !(a >= 2000 && a <= 2099); };
+function dtVolta(e) { const t = e.target; if (!ehData(t) || !dtRuim(t)) return false; const ano = Number(t.value.split('-')[0]); t.value = dtBoa.get(t) || ''; aviso('Ano ' + ano + ' não vale: escreva com 4 números. ' + (t.value ? 'Ficou ' + br(t.value) + ', confira.' : 'A data ficou vazia.'), 'bad'); return true; }
+['input', 'change'].forEach(ev => window.addEventListener(ev, e => { if (!ehData(e.target)) return; if (dtRuim(e.target)) e.stopImmediatePropagation(); else dtBoa.set(e.target, e.target.value); }, true));
+window.addEventListener('focusin', e => { if (ehData(e.target) && !dtRuim(e.target)) dtBoa.set(e.target, e.target.value); }, true);
+window.addEventListener('focusout', dtVolta, true);
+window.addEventListener('keydown', e => { if (e.key === 'Enter' && dtVolta(e)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+
 /* ---------- Copiar códigos (pedido 14/12) ----------
    Clicar num código (coluna Cód./GTIN de qualquer tabela, ou no "Cód." da Triagem) copia na hora.
    O botão "Copiar cód." no alto liga/desliga (fica guardado neste PC). Triagem e Empilhador têm "Copiar códigos" (a lista toda). */

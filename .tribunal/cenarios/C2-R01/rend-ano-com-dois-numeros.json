@@ -1,0 +1,71 @@
+{
+ "nome": "rend-ano-com-dois-numeros",
+ "objetivo": "No Rendimento a pessoa digita 18/12/26: o app não aceita o ano 0026, avisa e fica com 18/12/2026 (F-435)",
+ "relogio": "2026-12-21T22:40:00",
+ "tela": "#painel",
+ "prep": {
+  "nome": "noite de 18/12: peça lançada pelo app e dia fechado; hoje o turno já tem a data de 21/12",
+  "js": "(async()=>{const E=expM();E.equipe=['ANA','BIA'];E.saiu=[];E.meses['2026-12']=mesPadrao('2026-12');S.turno='2026-12-18';S.turnoFixo=true;importarRecs([{pre:'1',orig:'5',dest:'1',cod:'999',gtin:'',prod:'PRODUTO',qPed:10}]);const A=rendM().atual=rendNovo('traseiro');A.loja='1';A.quem='ANA';rendLancar(A);rendGuardar(A);novoDia(null);S.turno='2026-12-21';S.turnoFixo=true;mudou();await salvarJa();desenhar()})()"
+ },
+ "passos": [
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "'turno de hoje '+S.turno+' · 18/12 fechado: '+diaFechado('2026-12-18')+' · kg de 18/12: '+calcExp(expDia('2026-12-18')).T.kg"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "rendimento"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#rendimento'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=data]"
+    }
+   },
+   "max": 80
+  },
+  {
+   "digitar": "122026"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=peso]"
+    }
+   },
+   "max": 8,
+   "conferir": {
+    "aviso": "4 números"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "rendM().atual.data==='2026-12-20'&&document.querySelector('#v-rendimento [data-rd=data]').value==='2026-12-20'",
+    "semErros": true
+   }
+  }
+ ]
+}

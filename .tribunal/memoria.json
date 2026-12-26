@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T14:40:45.246Z",
+ "atualizado": "2026-12-26T14:45:22.242Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -13398,11 +13398,11 @@
    "tela": "seguranca",
    "titulo": "Entrar, destravar, \"Esqueci a senha\" e \"Já guardei\" deixam o cursor no começo da página: quem estava pesando perde o lugar (37 Tab para voltar)",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C1-R09",
    "criado": "2026-12-25T02:31:15.908Z",
-   "atualizado": "2026-12-26T14:40:08.175Z",
+   "atualizado": "2026-12-26T14:45:21.502Z",
    "historico": [
     {
      "quando": "2026-12-25T02:31:15.908Z",
@@ -13463,6 +13463,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "voltou. C1-R11/travar-alt-l na v0.29.44: depois da senha o cursor fica no corpo da página (passo 15), e o teste passa porque só mostra. O código que devolvia o cursor saiu na v0.29.21, quando travar passou a recarregar a página. Certo: voltar ao campo em que a pessoa estava. T-362, T-398 e T-425 precisam conferir o foco."
+    },
+    {
+     "quando": "2026-12-26T14:45:21.502Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: guarda a posição do campo ao travar e devolve o cursor depois da senha; ao entrar vai para a tela. Cenário novo seg-senha-devolve-o-campo."
     }
    ],
    "detalhe": "Depois da trava automática no meio da Pesagem o número digitado fica gravado, mas o foco vai para o começo da página (eram 37 Tab até o Peso bruto da linha 1). O mesmo depois de entrar (ativar, F5) e ao fechar o código de recuperação. \"Esqueci a senha\" abre sem foco no campo do código.",
@@ -20483,11 +20491,11 @@
    "tela": "rendimento",
    "titulo": "Rendimento: na noite seguinte a tela continua com a data da noite anterior; 'Nova peça' mantém essa data e o corte é lançado no dia já fechado (18/12 vai de 124 para 254 kg e 21/12 fica com 0)",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:31:13.583Z",
-   "atualizado": "2026-12-26T14:40:07.760Z",
+   "atualizado": "2026-12-26T14:45:21.365Z",
    "historico": [
     {
      "quando": "2026-12-26T13:31:13.583Z",
@@ -20524,6 +20532,14 @@
       ]
      },
      "nota": "v0.29.44 incompleto. Nova peça, tipo novo e data trocada estão certos. Falta: em 21/12, com a peça de 18/12 (dia fechado) ainda na tela, trocar só o peso para 130 e apertar Atualizar. A janela cita 18/12, mas o Enter é 'É a mesma: corrigir': 18/12 passa de 124,3 para 130 e 21/12 fica sem peça, sem senha. Certo: se a peça na tela é de dia fechado diferente do turno, o Enter deve ser 'Outra peça', que já pergunta o dia e funciona (124,3 e 130). Gravidade cai para alta porque agora há janela que mostra a data."
+    },
+    {
+     "quando": "2026-12-26T14:45:21.365Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: na peça de dia já fechado o Enter é 'Outra peça', que pergunta o dia."
     }
    ],
    "ref": [
@@ -21600,11 +21616,11 @@
    "tela": "expedicao",
    "titulo": "Expedição, coluna KG: Esc desfaz o número digitado, mas o cursor sai da célula e o que se digita em seguida não entra em lugar nenhum",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "claude",
    "rodada": "C2-R01",
    "criado": "2026-12-26T14:22:36.461Z",
-   "atualizado": "2026-12-26T14:40:45.245Z",
+   "atualizado": "2026-12-26T14:41:44.270Z",
    "historico": [
     {
      "quando": "2026-12-26T14:22:36.461Z",
@@ -21627,6 +21643,14 @@
      "por": "claude",
      "rodada": "C2-R01",
      "nota": "v0.29.44: depois do Esc o cursor volta para o mesmo campo (ui.js). Cenário exp-kg-esc-cursor falha na v42 e passa."
+    },
+    {
+     "quando": "2026-12-26T14:41:44.270Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "commit c47949b: depois do Esc o cursor volta para a mesma célula, o valor de antes fica (250) e digitar 312 em seguida grava. Esc e Tab seguidos vão para a loja de baixo, como antes. Verdadeiro na v0.29.42."
     }
    ],
    "detalhe": "Achado pelo 'tabelas' do robô depois de corrigido. Já existe na v0.29.42. O Tab devolve o cursor para a mesma célula.",
@@ -21639,11 +21663,11 @@
    "tela": "rendimento",
    "titulo": "Rendimento: data digitada com ano de 2 números (18/12/26) é aceita como ano 0026 e os cortes vão para um dia que ninguém vê",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T14:40:09.259Z",
-   "atualizado": "2026-12-26T14:40:09.350Z",
+   "atualizado": "2026-12-26T14:45:21.645Z",
    "historico": [
     {
      "quando": "2026-12-26T14:40:09.259Z",
@@ -21658,6 +21682,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido pelo Juiz na v0.29.44"
+    },
+    {
+     "quando": "2026-12-26T14:45:21.645Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: regra geral para campo de data: ano fora de 2000 a 2099 não vale. Cenário novo rend-ano-com-dois-numeros."
     }
    ],
    "ref": [
@@ -21710,11 +21742,11 @@
    "tela": "divergencias",
    "titulo": "Divergências: planilha com 'Avaria' some quando o app já tem 'Não recebido' do mesmo produto, NF, loja e data, os dois sem quantidade (efeito do conserto do F-405)",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T14:40:09.622Z",
-   "atualizado": "2026-12-26T14:40:09.710Z",
+   "atualizado": "2026-12-26T14:45:21.809Z",
    "historico": [
     {
      "quando": "2026-12-26T14:40:09.622Z",
@@ -21729,6 +21761,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido pelo Juiz na v0.29.44"
+    },
+    {
+     "quando": "2026-12-26T14:45:21.809Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: sem quantidade nenhuma a terceira conferência não casa."
     }
    ],
    "ref": [
@@ -21746,11 +21786,11 @@
    "tela": "contagem",
    "titulo": "Contagem: sair da tela ou dar F5 depois das 6h no meio da contagem ainda vira o dia, sem aviso; as lojas seguintes vão para 19/12",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T14:40:09.800Z",
-   "atualizado": "2026-12-26T14:40:09.888Z",
+   "atualizado": "2026-12-26T14:45:21.992Z",
    "historico": [
     {
      "quando": "2026-12-26T14:40:09.800Z",
@@ -21765,6 +21805,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido pelo Juiz na v0.29.44"
+    },
+    {
+     "quando": "2026-12-26T14:45:21.992Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: a hora da última digitação fica no navegador; vale para F5 e para quem saiu da tela."
     }
    ],
    "ref": [
@@ -21782,11 +21830,11 @@
    "tela": "separacao",
    "titulo": "NF com problema: quantidade digitada para o atacado passa para o produto da pré de mesmo código quando a pré chega depois",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T14:40:09.976Z",
-   "atualizado": "2026-12-26T14:40:10.067Z",
+   "atualizado": "2026-12-26T14:45:22.125Z",
    "historico": [
     {
      "quando": "2026-12-26T14:40:09.976Z",
@@ -21801,6 +21849,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido pelo Juiz na v0.29.44"
+    },
+    {
+     "quando": "2026-12-26T14:45:22.125Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: separarAtac leva a quantidade da NF com problema."
     }
    ],
    "ref": [
@@ -21817,11 +21873,11 @@
    "tela": "memoria",
    "titulo": "Memória de cálculo diz que as linhas que faltam pesar 'ficam fora da memória', mas o lote com peso negativo está nela",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T14:40:10.158Z",
-   "atualizado": "2026-12-26T14:40:10.248Z",
+   "atualizado": "2026-12-26T14:45:22.242Z",
    "historico": [
     {
      "quando": "2026-12-26T14:40:10.158Z",
@@ -21836,6 +21892,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido pelo Juiz na v0.29.44"
+    },
+    {
+     "quando": "2026-12-26T14:45:22.242Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.44: o texto separa a linha sem peso da linha com peso negativo."
     }
    ],
    "ref": [
@@ -25297,19 +25361,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": "v0.29.41"
+    },
+    {
+     "quando": "2026-12-26T14:45:01.063Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Esperado invertido é mudança do app, não teste ajustado: desde a v0.29.41 o F5 com o cursor no campo grava, e o teste voltou ao que pedia quando nasceu. A decisão D-007 ficou velha: o dono confirma."
     }
    ],
-   "achados": [
-    "F-014",
-    "F-013"
-   ],
+   "achados": [],
    "ultimo": {
     "rodada": "C2-R01",
     "resultado": "passou",
-    "juiz": "robô (regressão)",
-    "obs": "v0.29.41"
+    "juiz": "válido",
+    "obs": "Esperado invertido é mudança do app, não teste ajustado: desde a v0.29.41 o F5 com o cursor no campo grava, e o teste voltou ao que pedia quando nasceu. A decisão D-007 ficou velha: o dono confirma."
    },
-   "atualizado": "2026-12-26T11:05:26.556Z"
+   "atualizado": "2026-12-26T14:45:01.063Z"
   },
   {
    "id": "T-026",
@@ -48031,18 +48099,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": "v0.29.41"
+    },
+    {
+     "quando": "2026-12-26T14:45:01.159Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Mesmo caso do T-025: o app passou a gravar com F5 na v0.29.41. A D-007 precisa ser atualizada pelo dono."
     }
    ],
-   "achados": [
-    "F-013"
-   ],
+   "achados": [],
    "ultimo": {
     "rodada": "C2-R01",
     "resultado": "passou",
-    "juiz": "robô (regressão)",
-    "obs": "v0.29.41"
+    "juiz": "válido",
+    "obs": "Mesmo caso do T-025: o app passou a gravar com F5 na v0.29.41. A D-007 precisa ser atualizada pelo dono."
    },
-   "atualizado": "2026-12-26T11:05:31.488Z"
+   "atualizado": "2026-12-26T14:45:01.159Z"
   },
   {
    "id": "T-311",
@@ -54973,16 +55046,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": "v0.29.41"
+    },
+    {
+     "quando": "2026-12-26T14:45:01.266Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Passa sem olhar o cursor. No passo 15 trocar o mostrar por conferir o foco no Peso bruto da linha 1; vai falhar até o F-263 ser consertado."
     }
    ],
-   "achados": [],
+   "achados": [
+    "F-263"
+   ],
    "ultimo": {
     "rodada": "C2-R01",
     "resultado": "passou",
-    "juiz": "robô (regressão)",
-    "obs": "v0.29.41"
+    "juiz": "válido com ressalva",
+    "obs": "Passa sem olhar o cursor. No passo 15 trocar o mostrar por conferir o foco no Peso bruto da linha 1; vai falhar até o F-263 ser consertado."
    },
-   "atualizado": "2026-12-26T11:05:41.040Z"
+   "atualizado": "2026-12-26T14:45:01.266Z"
   },
   {
    "id": "T-426",
@@ -59903,6 +59985,1093 @@
     "obs": "Falha na v0.29.42. Ressalva: varredura por código, só procura número terminado em .5 e numa situação só; repeti com Caixas que desceram 6,5 e 9,5 e com o Controle enviado, e não achei nenhum ponto."
    },
    "atualizado": "2026-12-26T13:49:30.129Z"
+  },
+  {
+   "id": "T-606",
+   "nome": "aud-contagem-some-ao-corrigir-data",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/auditor/contagem-some-ao-corrigir-data.json",
+   "criado": "2026-12-26T14:44:56.554Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:56.554Z",
+     "rodada": "C2-R01",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+    }
+   ],
+   "achados": [
+    "F-410"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+   },
+   "atualizado": "2026-12-26T14:44:56.554Z"
+  },
+  {
+   "id": "T-607",
+   "nome": "aud-controle-soma-caixa-com-unidade",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/auditor/controle-soma-caixa-com-unidade.json",
+   "criado": "2026-12-26T14:44:56.657Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:56.657Z",
+     "rodada": "C2-R01",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra. A conferência só recusa o número 221: depois do conserto, trocar por uma que confira 5 cx e 216 un separados."
+    }
+   ],
+   "achados": [
+    "F-423"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra. A conferência só recusa o número 221: depois do conserto, trocar por uma que confira 5 cx e 216 un separados."
+   },
+   "atualizado": "2026-12-26T14:44:56.657Z"
+  },
+  {
+   "id": "T-608",
+   "nome": "aud-divergencia-email-nf-ponto",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/auditor/divergencia-email-nf-ponto.json",
+   "criado": "2026-12-26T14:44:56.762Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:56.762Z",
+     "rodada": "C2-R01",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+    }
+   ],
+   "achados": [
+    "F-422"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+   },
+   "atualizado": "2026-12-26T14:44:56.762Z"
+  },
+  {
+   "id": "T-609",
+   "nome": "aud-relatorio-100-com-falta",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/auditor/relatorio-100-com-falta.json",
+   "criado": "2026-12-26T14:44:56.860Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:56.860Z",
+     "rodada": "C2-R01",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra. A conferência passa se a frase sumir: depois do conserto, conferir também o texto novo da falta."
+    }
+   ],
+   "achados": [
+    "F-414"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra. A conferência passa se a frase sumir: depois do conserto, conferir também o texto novo da falta."
+   },
+   "atualizado": "2026-12-26T14:44:56.860Z"
+  },
+  {
+   "id": "T-610",
+   "nome": "aud-relatorio-arquivos-sem-pesar",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/auditor/relatorio-arquivos-sem-pesar.json",
+   "criado": "2026-12-26T14:44:56.959Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:56.959Z",
+     "rodada": "C2-R01",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+    }
+   ],
+   "achados": [
+    "F-421"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+   },
+   "atualizado": "2026-12-26T14:44:56.959Z"
+  },
+  {
+   "id": "T-611",
+   "nome": "aud-rendimento-corrigir-data-turno",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/auditor/rendimento-corrigir-data-turno.json",
+   "criado": "2026-12-26T14:44:57.057Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:57.057Z",
+     "rodada": "C2-R01",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+    }
+   ],
+   "achados": [
+    "F-426"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+   },
+   "atualizado": "2026-12-26T14:44:57.057Z"
+  },
+  {
+   "id": "T-612",
+   "nome": "Diabo: código -AT nas telas e folhas com pré e atacado do mesmo produto",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/diabo/atac-codigo-at-nas-telas.json",
+   "criado": "2026-12-26T14:44:57.153Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:57.153Z",
+     "rodada": "C2-R01",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+    }
+   ],
+   "achados": [
+    "F-441"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+   },
+   "atualizado": "2026-12-26T14:44:57.153Z"
+  },
+  {
+   "id": "T-613",
+   "nome": "Diabo: Ctrl+Z depois de escolher Turno novo",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/diabo/turno-novo-ctrlz-volta-ao-dia-fechado.json",
+   "criado": "2026-12-26T14:44:57.248Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:57.248Z",
+     "rodada": "C2-R01",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+    }
+   ],
+   "achados": [
+    "F-431"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+   },
+   "atualizado": "2026-12-26T14:44:57.248Z"
+  },
+  {
+   "id": "T-614",
+   "nome": "Diabo: a pergunta 'Que turno é este?' depois do F5",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/diabo/turno-novo-f5-pergunta-volta.json",
+   "criado": "2026-12-26T14:44:57.356Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:57.356Z",
+     "rodada": "C2-R01",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+    }
+   ],
+   "achados": [
+    "F-429"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: teste bom, o app ainda erra."
+   },
+   "atualizado": "2026-12-26T14:44:57.356Z"
+  },
+  {
+   "id": "T-615",
+   "nome": "aud-divergencia-email",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/auditor/divergencia-email.json",
+   "criado": "2026-12-26T14:44:57.475Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:57.475Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:57.475Z"
+  },
+  {
+   "id": "T-616",
+   "nome": "aud-divergencia-meia-caixa",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/auditor/divergencia-meia-caixa.json",
+   "criado": "2026-12-26T14:44:57.577Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:57.577Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:57.577Z"
+  },
+  {
+   "id": "T-617",
+   "nome": "aud-inventario-negativo-no-total",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/auditor/inventario-negativo-no-total.json",
+   "criado": "2026-12-26T14:44:57.682Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:57.682Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:57.682Z"
+  },
+  {
+   "id": "T-618",
+   "nome": "aud-novo-dia-diz-pesagem-completa",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/auditor/novo-dia-diz-pesagem-completa.json",
+   "criado": "2026-12-26T14:44:57.780Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:57.780Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:57.780Z"
+  },
+  {
+   "id": "T-619",
+   "nome": "aud-paletizacao-juntar-dia-atacado",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/auditor/paletizacao-juntar-dia-atacado.json",
+   "criado": "2026-12-26T14:44:57.883Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:57.883Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:57.883Z"
+  },
+  {
+   "id": "T-620",
+   "nome": "aud-pesagem-atacado-chega-depois",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/auditor/pesagem-atacado-chega-depois.json",
+   "criado": "2026-12-26T14:44:58.002Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:58.002Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:58.002Z"
+  },
+  {
+   "id": "T-621",
+   "nome": "aud-pesagem-atacado-mesmo-codigo",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/auditor/pesagem-atacado-mesmo-codigo.json",
+   "criado": "2026-12-26T14:44:58.101Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:58.101Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:58.101Z"
+  },
+  {
+   "id": "T-622",
+   "nome": "aud-rendimento-noite-seguinte",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/auditor/rendimento-noite-seguinte.json",
+   "criado": "2026-12-26T14:44:58.206Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:58.206Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:58.206Z"
+  },
+  {
+   "id": "T-623",
+   "nome": "aud-rendimento-tirar-da-expedicao",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/auditor/rendimento-tirar-da-expedicao.json",
+   "criado": "2026-12-26T14:44:58.323Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:58.323Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:58.323Z"
+  },
+  {
+   "id": "T-624",
+   "nome": "aud-resumo-nota-negativo",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/auditor/resumo-nota-negativo.json",
+   "criado": "2026-12-26T14:44:58.427Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:58.427Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:58.427Z"
+  },
+  {
+   "id": "T-625",
+   "nome": "Diabo: quem separou o atacado, quando a pré chega depois",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/diabo/atac-antes-quem-separou.json",
+   "criado": "2026-12-26T14:44:58.545Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:58.545Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:58.545Z"
+  },
+  {
+   "id": "T-626",
+   "nome": "Diabo: o código interno -AT aparece para a pessoa",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/diabo/atac-codigo-at-aparece.json",
+   "criado": "2026-12-26T14:44:58.664Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:58.664Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:58.664Z"
+  },
+  {
+   "id": "T-627",
+   "nome": "Diabo: atacado só com caixas inteiras e uma caixa a menos",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/diabo/atac-inteiras-falta-uma.json",
+   "criado": "2026-12-26T14:44:58.762Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:58.762Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:58.762Z"
+  },
+  {
+   "id": "T-628",
+   "nome": "Diabo: contagem em andamento quando o relógio passa das 6h",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C2-R01/diabo/contagem-virada-6h.json",
+   "criado": "2026-12-26T14:44:58.870Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:58.870Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:58.870Z"
+  },
+  {
+   "id": "T-629",
+   "nome": "Diabo: turno fechado com a data errada, reaberto e corrigido (sem apertar Enviar)",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/diabo/cp-reaberto-corrige-data.json",
+   "criado": "2026-12-26T14:44:58.964Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:58.964Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:58.964Z"
+  },
+  {
+   "id": "T-630",
+   "nome": "Diabo: turno fechado com a data errada, reaberto e corrigido (apertando Enviar no Controle antes de corrigir)",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/diabo/cp-reaberto-envia-corrige-data.json",
+   "criado": "2026-12-26T14:44:59.060Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:59.060Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:59.060Z"
+  },
+  {
+   "id": "T-631",
+   "nome": "Diabo: data corrigida para um dia fechado (com a senha) e corrigida de volta",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/diabo/data-dia-fechado-com-senha-volta.json",
+   "criado": "2026-12-26T14:44:59.179Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:59.179Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:59.179Z"
+  },
+  {
+   "id": "T-632",
+   "nome": "Diabo: turno enviado, data mudada e Ctrl+Z",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/diabo/data-enviado-ctrlz.json",
+   "criado": "2026-12-26T14:44:59.280Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:59.280Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:59.280Z"
+  },
+  {
+   "id": "T-633",
+   "nome": "Diabo: data mudada e F5 logo em seguida",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/diabo/data-mudada-f5-na-hora.json",
+   "criado": "2026-12-26T14:44:59.379Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:59.379Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:59.379Z"
+  },
+  {
+   "id": "T-634",
+   "nome": "Diabo: tipo da reclamação corrigido no app e a mesma planilha trazida de novo",
+   "tela": "divergencias",
+   "cenario": ".tribunal/cenarios/C2-R01/diabo/div-tipo-corrigido-e-planilha-de-novo.json",
+   "criado": "2026-12-26T14:44:59.489Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:59.489Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:59.489Z"
+  },
+  {
+   "id": "T-635",
+   "nome": "Diabo: KG digitado na loja errada, que já tinha peso, e apagado",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R01/diabo/kg-engano-loja-ja-pesada.json",
+   "criado": "2026-12-26T14:44:59.584Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:59.584Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:59.584Z"
+  },
+  {
+   "id": "T-636",
+   "nome": "Diabo: lote com líquido negativo entra na média da caixa",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R01/diabo/negativo-na-media-da-caixa.json",
+   "criado": "2026-12-26T14:44:59.688Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:59.688Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:59.688Z"
+  },
+  {
+   "id": "T-637",
+   "nome": "Diabo: lote com líquido negativo no Resumo para nota e na média de caixa",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R01/diabo/negativo-resumo-nota-e-media.json",
+   "criado": "2026-12-26T14:44:59.780Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:59.780Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:59.780Z"
+  },
+  {
+   "id": "T-638",
+   "nome": "Diabo: Rendimento, Nova peça com lojas por corte e Abrir outro cálculo",
+   "tela": "rendimento",
+   "cenario": ".tribunal/cenarios/C2-R01/diabo/rend-abrir-perde-cortes.json",
+   "criado": "2026-12-26T14:44:59.880Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:59.880Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:59.880Z"
+  },
+  {
+   "id": "T-639",
+   "nome": "Diabo: Rendimento, Lançar, Ctrl+Z e Lançar de novo",
+   "tela": "rendimento",
+   "cenario": ".tribunal/cenarios/C2-R01/diabo/rend-lancar-ctrlz-lancar.json",
+   "criado": "2026-12-26T14:44:59.975Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:44:59.975Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:44:59.975Z"
+  },
+  {
+   "id": "T-640",
+   "nome": "Diabo: Nova peça, F5 e Ctrl+Z",
+   "tela": "rendimento",
+   "cenario": ".tribunal/cenarios/C2-R01/diabo/rend-nova-peca-f5-ctrlz.json",
+   "criado": "2026-12-26T14:45:00.067Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:45:00.067Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:45:00.067Z"
+  },
+  {
+   "id": "T-641",
+   "nome": "Diabo: Rendimento, segunda peça da mesma loja sem apertar Nova peça",
+   "tela": "rendimento",
+   "cenario": ".tribunal/cenarios/C2-R01/diabo/rend-segunda-peca-mesma-loja.json",
+   "criado": "2026-12-26T14:45:00.168Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:45:00.168Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:45:00.168Z"
+  },
+  {
+   "id": "T-642",
+   "nome": "Diabo: senha do dia fechado com Enter repetido, errada e depois certa",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/diabo/senha-enter-repetido-errada-certa.json",
+   "criado": "2026-12-26T14:45:00.281Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:45:00.281Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:45:00.281Z"
+  },
+  {
+   "id": "T-643",
+   "nome": "Diabo: F5 com a pergunta 'Que turno é este?' aberta",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/diabo/turno-novo-f5-sem-responder.json",
+   "criado": "2026-12-26T14:45:00.383Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:45:00.383Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Rodado pelo Juiz na v0.29.44: passa, sem clique, e confere o número ou o estado."
+   },
+   "atualizado": "2026-12-26T14:45:00.383Z"
+  },
+  {
+   "id": "T-644",
+   "nome": "rend-noite-seguinte-mesma-loja",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/rend-noite-seguinte-mesma-loja.json",
+   "criado": "2026-12-26T14:45:00.484Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:45:00.484Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Falha na v0.29.42 e na v0.29.43, passa na v0.29.44; tudo com Tab e teclas, confere os KG dos dois dias."
+    }
+   ],
+   "achados": [
+    "F-386",
+    "F-433"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Falha na v0.29.42 e na v0.29.43, passa na v0.29.44; tudo com Tab e teclas, confere os KG dos dois dias."
+   },
+   "atualizado": "2026-12-26T14:45:00.484Z"
+  },
+  {
+   "id": "T-645",
+   "nome": "rend-corrigir-so-o-peso",
+   "tela": "rendimento",
+   "cenario": ".tribunal/cenarios/C2-R01/rend-corrigir-so-o-peso.json",
+   "criado": "2026-12-26T14:45:00.589Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:45:00.589Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Falha na v0.29.42 e na v0.29.43, passa na v0.29.44; prova as duas respostas (95 kg e 175 kg). Não cobre peça de dia fechado (F-409)."
+    }
+   ],
+   "achados": [
+    "F-412"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Falha na v0.29.42 e na v0.29.43, passa na v0.29.44; prova as duas respostas (95 kg e 175 kg). Não cobre peça de dia fechado (F-409)."
+   },
+   "atualizado": "2026-12-26T14:45:00.589Z"
+  },
+  {
+   "id": "T-646",
+   "nome": "atac-item-de-peso-mesmo-codigo",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/atac-item-de-peso-mesmo-codigo.json",
+   "criado": "2026-12-26T14:45:00.688Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:45:00.688Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Falha na v0.29.42 e na v0.29.43, passa na v0.29.44; confere o tipo, a linha na Pesagem e o atacado em caixas."
+    }
+   ],
+   "achados": [
+    "F-349"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Falha na v0.29.42 e na v0.29.43, passa na v0.29.44; confere o tipo, a linha na Pesagem e o atacado em caixas."
+   },
+   "atualizado": "2026-12-26T14:45:00.688Z"
+  },
+  {
+   "id": "T-647",
+   "nome": "peso-liquido-do-dia-negativo",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/peso-liquido-do-dia-negativo.json",
+   "criado": "2026-12-26T14:45:00.784Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:45:00.784Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Falha na v0.29.42 e na v0.29.43, passa na v0.29.44; confere 300,08 na tela. O atalho de foco está dito no objetivo."
+    }
+   ],
+   "achados": [
+    "F-393"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Falha na v0.29.42 e na v0.29.43, passa na v0.29.44; confere 300,08 na tela. O atalho de foco está dito no objetivo."
+   },
+   "atualizado": "2026-12-26T14:45:00.784Z"
+  },
+  {
+   "id": "T-648",
+   "nome": "exp-data-fechado-ctrlz-corrige-de-novo",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/C2-R01/exp-data-fechado-ctrlz-corrige-de-novo.json",
+   "criado": "2026-12-26T14:45:00.879Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:45:00.879Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Falha na v0.29.42, mas já passava na v0.29.43: corrige pela Triagem, e o defeito que faltava no F-379 era corrigindo pela tela Expedição. Fazer uma cópia em que os passos 31 a 37 e 49 a 51 são feitos com a Expedição aberta."
+    }
+   ],
+   "achados": [
+    "F-379"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Falha na v0.29.42, mas já passava na v0.29.43: corrige pela Triagem, e o defeito que faltava no F-379 era corrigindo pela tela Expedição. Fazer uma cópia em que os passos 31 a 37 e 49 a 51 são feitos com a Expedição aberta."
+   },
+   "atualizado": "2026-12-26T14:45:00.879Z"
+  },
+  {
+   "id": "T-649",
+   "nome": "Expedição: Esc no KG desfaz e o cursor continua na célula",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R01/exp-kg-esc-cursor.json",
+   "criado": "2026-12-26T14:45:00.971Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:45:00.971Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "O caso falha na v0.29.42 e passa no commit c47949b."
+    }
+   ],
+   "achados": [
+    "F-434"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "O caso falha na v0.29.42 e passa no commit c47949b."
+   },
+   "atualizado": "2026-12-26T14:45:00.971Z"
   }
  ],
  "teclado": {

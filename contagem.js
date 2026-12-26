@@ -100,8 +100,9 @@ function ctNome(txt) {
   const n = txt.trim().toUpperCase(); aviso(n + ' não está na equipe. Se foi erro de digitação, corrija.', 'bad'); return n;
 }
 /** F-427 (26/12): quem está digitando a contagem quando dá 6h da manhã termina no mesmo dia. Só depois de 2 horas sem digitar o dia vira sozinho. */
-let ctUltimo = 0;
-const contEmAndamento = () => typeof telaAtual !== 'undefined' && telaAtual === 'contagem' && Date.now() - ctUltimo < 2 * 3600e3;
+const CT_ULT = 'noxp2-contando' + (typeof NS_ !== 'undefined' ? NS_ : '');   // fica no navegador: vale também para quem saiu da tela ou deu F5 no meio (F-438)
+const contMarcar = () => { try { localStorage.setItem(CT_ULT, S.turno + '|' + Date.now()); } catch (e) {} };
+const contEmAndamento = () => { let v = ''; try { v = localStorage.getItem(CT_ULT) || ''; } catch (e) {} const [d, t] = v.split('|'), ha = Date.now() - Number(t); return !!S && d === S.turno && ha >= 0 && ha < 2 * 3600e3; };
 /** F-346 (26/12): a tela ficou aberta desde o Novo dia e já é a noite seguinte. O que se digita agora é do turno novo; o dia fechado não muda. */
 function ctVirou() {
   if (contData !== S.turno || !turnoEmDia()) return false; const era = contData; contData = contTurno = S.turno; if ($('turno')) $('turno').value = S.turno;
@@ -112,7 +113,7 @@ $('v-contagem').addEventListener('change', e => {
   if (ctAdiado(t) && t.dataset.tecla && e.detail !== 'ja') { ctPendente = t; return; }
   if (!t.dataset.g) ctFoco = null;
   if (t.id === 'ctDia') { turnoEmDia(); contTurno = S.turno; contData = t.value || S.turno; desenhar(); return; }   // o dia escolhido à mão vale, mesmo se o relógio virou
-  const virou = ctVirou(), c = contDia(contData, true); if (contData === S.turno) ctUltimo = Date.now(); if (virou && t.dataset.cff !== undefined) { desenhar(); return; }
+  const virou = ctVirou(), c = contDia(contData, true); if (contData === S.turno) contMarcar(); if (virou && t.dataset.cff !== undefined) { desenhar(); return; }
   if (t.id === 'ctTodos') { if (!t.value) return; contLojas(contData).forEach(l => { const o = c.lojas[l] = c.lojas[l] || {}; if (n_(o.pal) > 0 && !o.quem) o.quem = t.value; }); salvar(); desenhar(); aviso(t.value + ' marcado nas lojas com paletes que estavam sem nome.'); return; }
   if (t.dataset.ctp !== undefined) { const v = numV(t.value); if (v !== '' && !(/^\d+$/.test(t.value.trim()) && v >= 0)) { aviso('Paletes: só número inteiro.', 'bad'); desenhar(); return; }   // F-210: "1e3" não vira 1000
     if (v > 40) aviso('Loja ' + t.dataset.ctp + ' com ' + v + ' paletes: confira, é muito.', 'bad');

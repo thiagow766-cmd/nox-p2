@@ -183,9 +183,18 @@ function segEsqueci(el, ok) {
 async function segLoginInicial(meta) { SEG.meta = meta; SEG.on = true; let travou = false; try { travou = sessionStorage.getItem('noxp2-travou') === '1'; sessionStorage.removeItem('noxp2-travou'); } catch (e) {} await segTela(travou ? 'trava' : 'entrar'); }
 /* S-008 (25/12, decisão do dono): travar = gravar e recarregar a página. Assim chaves e dados não ficam na memória.
    Volta na mesma tela, depois da senha. */
+const segCampos = () => { const v = $('v-' + telaAtual); return v ? [...v.querySelectorAll('input, select, textarea, button, a[href]')].filter(x => !x.disabled && x.offsetParent !== null) : []; };
+/** Depois da senha: o cursor volta ao campo em que a pessoa estava; sem isso, vai para a tela, e não para o começo da página (F-263). */
+function segFocoVolta() {
+  if (!SEG.on || SEG.travado || !$('modal').hidden) return; let v = ''; try { v = sessionStorage.getItem('noxp2-travou-campo') || ''; sessionStorage.removeItem('noxp2-travou-campo'); } catch (e) {}
+  const [tela, i, n] = v.split(':'), L = segCampos(), t = tela === telaAtual && L.length === Number(n) ? L[Number(i)] : null;
+  if (!t) { focarTela(); return; } t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'center' }); try { if (t.select) t.select(); } catch (e) {}
+}
 function segTravar(semUso) { if (!SEG.on || SEG.travado) return;
   try { sessionStorage.setItem('noxp2-travou-uso', semUso === true ? '1' : ''); } catch (e) {}
-  const a = document.activeElement; if (a && a.blur && a !== document.body) a.blur();   // o que estava digitado no campo é gravado antes
+  const a = document.activeElement, k = a && a.closest && a.closest('main') ? chaveDe(a) : null; if (a && a.blur && a !== document.body) a.blur();   // o que estava digitado no campo é gravado antes
+  // F-263: guarda só a posição do campo na tela (um número), para o cursor voltar a ele depois da senha
+  try { const L = segCampos(), i = k ? L.indexOf(document.querySelector(k)) : -1; sessionStorage.setItem('noxp2-travou-campo', i >= 0 ? telaAtual + ':' + i + ':' + L.length : ''); } catch (e) {}
   SEG.travado = true; if (typeof driveEsquecerAcesso === 'function') driveEsquecerAcesso();   /* travou: o acesso ao Google deste PC é desfeito */
   const envio = typeof nuvemSair === 'function' ? nuvemSair() : null; segLog('travou');
   segInerte(true); document.body.classList.add('segon');

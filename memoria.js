@@ -40,7 +40,7 @@ TELAS.memoria = function () {
   const ant = mcAnteriores();
   if (ant) h += ant;
   if (!D.lojas.length) { $('v-memoria').innerHTML = h + semDados(S.recs.length ? 'Nenhum peso bruto digitado ainda. Preencha a <a href="#peso">Pesagem</a> primeiro.' : undefined); return; }
-  if (sp.length) h += '<p class="msg bad">Ainda falta pesar: ' + sp.map(l => 'Loja ' + esc(l) + ' (' + D.semPeso[l] + ')').join(', ') + '. Essas linhas ficam fora da memória.</p>';
+  if (sp.length) h += '<p class="msg bad">Ainda falta pesar: ' + sp.map(l => 'Loja ' + esc(l) + ' (' + D.semPeso[l] + ')').join(', ') + '. ' + (typeof temNegativo === 'function' && temNegativo() ? 'As linhas sem peso ficam fora da memória; a de peso líquido zero ou negativo está nela, marcada para conferir.' : 'Essas linhas ficam fora da memória.') + '</p>';
   const P = mcProblemas(D); if (P.length) h += '<p class="msg bad">Confira antes de emitir a nota:<br>' + P.slice(0, 10).map(esc).join('<br>') + (P.length > 10 ? '<br>e mais ' + (P.length - 10) : '') + '</p>';
   if (memoriaGuardadaDifere()) h += '<p class="msg bad" id="mcGuardada">O dia ' + esc(turnoBR()) + ' já estava fechado: a memória guardada no Histórico continua com os pesos do fechamento. Para trocar, reabra o dia (senha do administrador).</p>';
   if (memoriaVelha()) h += '<p class="msg bad" id="mcVelha">A pesagem mudou depois da memória gerada em ' + esc(S.mcTs) + '. Gere a memória de novo.</p>';
