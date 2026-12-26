@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T20:06:52.982Z",
+ "atualizado": "2026-12-26T20:41:25.484Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -23092,18 +23092,32 @@
    "tipo": "falha",
    "tela": "peso",
    "titulo": "Ctrl+Z: números digitados com menos de 1 segundo entre um e outro viram um passo só, e um Ctrl+Z apaga todos",
-   "severidade": "media",
-   "status": "a-validar",
+   "severidade": "alta",
+   "status": "aberto",
    "origem": "claude",
    "rodada": "C2-R01",
    "criado": "2026-12-26T19:55:34.234Z",
-   "atualizado": "2026-12-26T19:55:34.234Z",
+   "atualizado": "2026-12-26T20:41:24.514Z",
    "historico": [
     {
      "quando": "2026-12-26T19:55:34.234Z",
      "status": "a-validar",
      "por": "claude",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T20:41:24.514Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "mudou": {
+      "severidade": [
+       "media",
+       "alta"
+      ]
+     },
+     "nota": "reproduzido na d467025 e na v0.29.44, por teclado. É pior que o registrado: 12 pesos seguidos a 125 ou 180 ms por tecla somem todos com um só Ctrl+Z, e o Ctrl+Y não traz de volta. Em números de 2 dígitos acontece até a 250 ms por tecla. Alta: a pessoa vê o erro, mas perde tempo e redigita a coluna. O aviso diz \"e mais 5\" quando foram 12."
     }
    ],
    "evidencia": [
@@ -23118,17 +23132,25 @@
    "tela": "geral",
    "titulo": "Recarregar em menos de 0,3 segundo depois de marcar um botão ou dar Ctrl+Z perde essa última ação",
    "severidade": "baixa",
-   "status": "a-validar",
+   "status": "aberto",
    "origem": "claude",
    "rodada": "C2-R01",
    "criado": "2026-12-26T19:55:34.318Z",
-   "atualizado": "2026-12-26T19:55:34.318Z",
+   "atualizado": "2026-12-26T20:41:24.601Z",
    "historico": [
     {
      "quando": "2026-12-26T19:55:34.318Z",
      "status": "a-validar",
      "por": "claude",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T20:41:24.601Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "reproduzido: recarregar 0, 100 ou 200 ms depois da mudança, com o cursor fora de campo, guardou 0 de 3; com 300 ms ou mais, 3 de 3; com o cursor num campo, sempre 3 de 3. Medido sem login; quem recarregou foi o robô, não a tecla. Baixa está certo."
     }
    ],
    "evidencia": [
@@ -23143,11 +23165,11 @@
    "tela": "triagem",
    "titulo": "Data do Turno: Ctrl+Z da troca de data não devolve o número que o turno digitou por cima do de outro turno; ele fica no dia errado, sem aviso",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T20:02:11.028Z",
-   "atualizado": "2026-12-26T20:06:52.982Z",
+   "atualizado": "2026-12-26T20:41:24.425Z",
    "historico": [
     {
      "quando": "2026-12-26T20:02:11.028Z",
@@ -23170,6 +23192,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 (branch de trabalho): ao voltar para o dia onde o turno tinha escrito por cima do de outro turno, o lugar é dele de novo, se ninguém mexeu depois; vale no Ctrl+Z e digitando a data. Testes data-por-cima-ctrlz e data-por-cima-volta-digitada; sorteio datas 3.000 sequências sem falha (antes, 6)"
+    },
+    {
+     "quando": "2026-12-26T20:41:24.425Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "d467025: os dois testes passam e falham sem o conserto. Não furou com KG e lotes, caminhões, Frigorífico, dia fechado com senha (senha simulada), F5 no meio nem duas idas e voltas; o 9 do outro turno volta quando o turno sai de novo. Se o outro turno mudou o valor no meio, fica o dele. 17 cenários de data passaram. Efeito colateral no texto da janela: achado à parte."
     }
    ],
    "ref": [
@@ -23218,6 +23248,190 @@
    "obtido": "A pergunta volta a cada F5 até haver uma mudança.",
    "evidencia": ".tribunal/evidencias/C2-R01-juiz/a066066/rastro-t-bk-esc-f5.md; .tribunal/evidencias/C2-R01-juiz/a066066/t-bk-esc-f5.json; .tribunal/evidencias/C2-R01-juiz/a066066/bk2.js",
    "sugestao": "No Esc, gravar uma vez (como o \"Começar sem recuperar\" faz) ou guardar a hora da cópia em M.bkIgnorar. A cópia continua na lista."
+  },
+  {
+   "id": "F-454",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Data do Turno: se o dia errado já tem o mesmo número no mesmo lugar, o número do turno some ao corrigir a data de novo ou dar Ctrl+Z, sem aviso",
+   "severidade": "critica",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T20:41:24.693Z",
+   "atualizado": "2026-12-26T20:41:24.778Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T20:41:24.693Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T20:41:24.778Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "reproduzido pelo Juiz duas vezes, só com o teclado na parte testada; o estado de partida foi preparado por código"
+    }
+   ],
+   "ref": [
+    "F-452",
+    "F-445"
+   ],
+   "detalhe": "O turno tem 9 paletes na loja 1 em 17/12, e 18/12 já tem 9 paletes de outro turno na mesma loja, com o mesmo nome. A data vai para 18/12 (Levar) e depois para 19/12, que é o dia certo: 19/12 fica sem a loja 1, e o aviso diz só \"Foi junto para 19/12/2026: 3 paletes contados\". Com Ctrl+Z em 18/12, 17/12 volta sem os 9. Igual com FIFO e KG da Expedição. Só acontece quando o lançamento é idêntico (na Contagem, número e nomes). Vem da v0.29.45: já estava na e88a711. Na v0.29.44 publicada o Ctrl+Z não perdia. Causa: em levarDoTurno, valor igual sai do dia antigo; depois, em doTurnoNoDia, ele é igual ao que o dia já tinha e deixa de ser do turno.",
+   "esperado": "O número do turno segue com ele, ou volta para o dia de onde saiu.",
+   "obtido": "O número some do dia do turno, sem aviso.",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/d467025/rastro-u-mesmo-numero-terceiro-dia.md; .tribunal/evidencias/C2-R01-juiz/d467025/rastro-u-mesmo-numero-ctrlz.md; .tribunal/evidencias/C2-R01-juiz/d467025/cima.js (casos A, A2, A3 e B)",
+   "sugestao": "Guardar que o turno também tinha aquele valor no dia (por exemplo em S.diaTinha) e, ao sair, levar uma cópia e deixar a do outro turno."
+  },
+  {
+   "id": "F-455",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Data do Turno: a linha do Frigorífico e o caminhão de outro turno vão junto para o dia novo e ficam contados nos dois dias",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T20:41:24.865Z",
+   "atualizado": "2026-12-26T20:41:24.951Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T20:41:24.865Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T20:41:24.951Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "reproduzido pelo Juiz duas vezes, só com o teclado na parte testada; o estado de partida foi preparado por código"
+    }
+   ],
+   "ref": [
+    "F-452"
+   ],
+   "detalhe": "18/12 tem no Frigorífico \"BIA 4\", de outro turno. O turno põe \"ANA 2\" na linha de baixo e corrige a data para 19/12. 19/12 fica com BIA 4 e ANA 2, e 18/12 continua com BIA 4. Igual com os caminhões das viagens. O quadro inteiro é levado como se fosse do turno. pontos.js conta os pontos a partir dessa lista, por dia (lido no código, não rodado). Vem da v0.29.45: já estava na e88a711. Na v0.29.44 nada ia.",
+   "esperado": "Só a linha e o caminhão que o turno pôs vão para o dia novo.",
+   "obtido": "A linha e o caminhão do outro turno aparecem nos dois dias.",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/d467025/rastro-u-frigorifico-de-outro.md; .tribunal/evidencias/C2-R01-juiz/d467025/cima.js (casos E e F)",
+   "sugestao": "Comparar viagens e Frigorífico linha a linha com S.diaTinha, como já é feito com as lojas."
+  },
+  {
+   "id": "F-456",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Data do Turno: o Ctrl+Z não avisa quando um número do turno fica no dia de onde ele saiu",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T20:41:25.038Z",
+   "atualizado": "2026-12-26T20:41:25.124Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T20:41:25.038Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T20:41:25.124Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "reproduzido pelo Juiz por script, chamando as funções do app; não por teclado"
+    }
+   ],
+   "ref": [
+    "F-449",
+    "F-452"
+   ],
+   "detalhe": "O turno trocou 9 por 66 em 18/12 e foi para 20/12. Alguém muda 18/12 para 12. Ctrl+Z: 18/12 fica com 12, o que está certo, e os 66 ficam em 20/12. O aviso diz só \"Desfeito nesta tela: data do turno…\". Digitando a data, o app avisa que 1 lançamento continua em 20/12. Caso raro. Já era assim na e88a711.",
+   "esperado": "O aviso do Ctrl+Z dizer o que ficou, como na troca digitada.",
+   "obtido": "Nada sobre os 66 em 20/12.",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/d467025/cima.js (caso C); .tribunal/evidencias/C2-R01-juiz/d467025/cima-f.txt",
+   "sugestao": "Em desfazer, usar o retorno de mudarTurnoDeDia (ficou e resto) no aviso."
+  },
+  {
+   "id": "F-457",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Data do Turno: a janela diz que fica o valor do dia de volta, mas entra o do turno",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T20:41:25.218Z",
+   "atualizado": "2026-12-26T20:41:25.307Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T20:41:25.218Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T20:41:25.307Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "reproduzido pelo Juiz: a janela por script (cima.js), o resultado também por teclado (data-por-cima-volta-digitada)"
+    }
+   ],
+   "ref": [
+    "F-452"
+   ],
+   "detalhe": "Voltando para 18/12, onde o turno tinha trocado 9 por 66, a janela diz \"Onde os dois dias têm valor no mesmo lugar, fica o de 18/12/2026 e o outro continua em…\". Depois do conserto do F-452 acontece o contrário nesse lugar: entram os 66. O resultado está certo; o texto é que não.",
+   "esperado": "A janela dizer que, onde o turno já tinha trocado o valor, volta o dele.",
+   "obtido": "O texto promete o contrário do que acontece.",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/d467025/cima-f.txt (casos H e G); .tribunal/evidencias/C2-R01-juiz/d467025/rastro-volta-digitada.md",
+   "sugestao": "Acrescentar essa exceção ao texto, só quando houver."
+  },
+  {
+   "id": "F-458",
+   "tipo": "ideia-teste",
+   "tela": "geral",
+   "titulo": "Sorteio do Tribunal: regras frouxas que deixam passar defeito plantado",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T20:41:25.397Z",
+   "atualizado": "2026-12-26T20:41:25.484Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T20:41:25.397Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-26T20:41:25.484Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "provado pelo Juiz com cópias do app estragadas de propósito, fora do repositório"
+    }
+   ],
+   "ref": [
+    "F-448",
+    "F-452",
+    "F-450"
+   ],
+   "detalhe": "Plantei defeitos em cópias do app e o sorteio passou. DATAS: o valor do outro turno não volta quando o turno sai (nenhuma regra pede); valor de outra pessoa trocado depois (o porCima perdoa parte: num sorteio viciado pegou 3 e, com regra mais dura, 6). DATAS, alarme falso: o primeiro sorteio ainda espera a regra antiga e acusa \"trocou o valor do dia novo\" no app certo quando a sequência cai nesse caso. PESO: peso que também grava na Contagem; líquido sem descontar a tara do palete; recusa sem aviso; números rápidos perdidos; seta para baixo que não anda. CONTAGEM: número gravado também em outro dia; seta que não anda. SEPARAÇÃO: botão que marca a pessoa errada.",
+   "esperado": "Cada um desses defeitos derruba o sorteio.",
+   "obtido": "PASSOU em todos, com uma semente e 10 a 14 sequências por tela (datas: 900 a 1.800).",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/d467025/mut.py; .tribunal/evidencias/C2-R01-juiz/d467025/prova.js; .tribunal/evidencias/C2-R01-juiz/d467025/sorteio-viciado-regra-dura.cjs",
+   "sugestao": "datas: tirar o lugar do porCima quando outro muda ali; exigir que o valor do outro volte; usar às vezes números iguais nos dois dias; atualizar o primeiro sorteio. Teclado: comparar o M inteiro e todos os dias; exigir aviso na recusa; exigir 3 campos mudados quando há 3 linhas abaixo; conferir para onde a seta leva; conferir o líquido; conferir qual pessoa mudou."
   }
  ],
  "decisoes": [
@@ -63661,6 +63875,84 @@
     "obs": "A conferência que prova é a do texto exato \"Continua em 17/12/2026: 5 paletes contados\". Passou na a066066 e falhou na 7371292."
    },
    "atualizado": "2026-12-26T20:02:10.677Z"
+  },
+  {
+   "id": "T-679",
+   "nome": "Data do Turno: Ctrl+Z devolve o número digitado por cima",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/data-por-cima-ctrlz.json",
+   "criado": "2026-12-26T20:41:24.169Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T20:41:24.169Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Só teclado na parte testada; confere os dois dias no estado. Passou na d467025 e falhou na cópia sem o conserto, na conferência certa."
+    }
+   ],
+   "achados": [
+    "F-452"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Só teclado na parte testada; confere os dois dias no estado. Passou na d467025 e falhou na cópia sem o conserto, na conferência certa."
+   },
+   "atualizado": "2026-12-26T20:41:24.169Z"
+  },
+  {
+   "id": "T-680",
+   "nome": "Data do Turno: voltar digitando devolve o número digitado por cima",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/data-por-cima-volta-digitada.json",
+   "criado": "2026-12-26T20:41:24.252Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T20:41:24.252Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Igual ao anterior, com a data digitada e Levar. Confere que a janela aparece. Passou na d467025 e falhou na cópia sem o conserto."
+    }
+   ],
+   "achados": [
+    "F-452"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Igual ao anterior, com a data digitada e Levar. Confere que a janela aparece. Passou na d467025 e falhou na cópia sem o conserto."
+   },
+   "atualizado": "2026-12-26T20:41:24.252Z"
+  },
+  {
+   "id": "T-681",
+   "nome": "Pesagem: Ctrl+Z depois de digitar depressa",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R01/peso-ctrlz-digitacao-rapida.json",
+   "criado": "2026-12-26T20:41:24.336Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T20:41:24.336Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Teste bom, o app errou: 8 teclas por segundo e teclado de verdade; confere os três campos antes e depois. Falha igual na v0.29.44."
+    }
+   ],
+   "achados": [
+    "F-450"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Teste bom, o app errou: 8 teclas por segundo e teclado de verdade; confere os três campos antes e depois. Falha igual na v0.29.44."
+   },
+   "atualizado": "2026-12-26T20:41:24.336Z"
   }
  ],
  "teclado": {
