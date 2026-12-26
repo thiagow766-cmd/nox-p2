@@ -1,4 +1,4 @@
-/* NOX P2 — pontos de pallets e da conferência (decisões do Andre, 06/12/2026).
+/* NOX P2 — pontos de pallets e da conferência (decisões do dono, 06/12/2026).
    Pallets da loja = contagem real (Contagem de paletes); se a loja não foi contada, o calculado pela amarração do turno.
    GANHA (1 ponto = 1 pallet):
      - quem separou a loja: os pallets da loja divididos pela equipe (Separador, Atacado e Pesos daquela loja);
@@ -7,12 +7,12 @@
        RESSUPRIMENTO (botão + no Empilhador): "CARLOS desceu mais 5 pallets" — os 5 vão para quem ressupriu e saem
        da conta de quem começou a descer (que fica com o resto, nunca menos que zero);
      - rebater o frigorífico, contar o frigorífico e o pallet de transferência, puxar pallets de peso: 0,2 por pallet
-       (Contagem de paletes, quadro "Frigorífico, transferência e peso" — decisão do Andre, 07/12; antes era 0,5);
+       (Contagem de paletes, quadro "Frigorífico, transferência e peso" — decisão do dono, 07/12; antes era 0,5);
      - conferente da saída (Conf. total): os pallets da loja; conferente do peso (Conf. peso): os lotes pesados.
    PERDE (só o conferente do dia, automático — Conf. total, ou Conf. peso se a divergência é de peso):
      - divergência aceita ("Aceita — erro do CD", antes "procedente"): −3 (de peso DENTRO da tolerância de 5 kg: não tira ponto); no peso, mais −1 a cada 5 kg além da tolerância;
      - divergência aberta há mais de 48 h: −1 (some quando ela é recusada);
-     - peso autorizado fora da média na Pesagem: NÃO tira ponto (decisão do Andre, 11/12; antes −0,5 por lote);
+     - peso autorizado fora da média na Pesagem: NÃO tira ponto (decisão do dono, 11/12; antes −0,5 por lote);
      - quem separou o item da divergência aceita: −1.
    SEQUÊNCIA LIMPA: +2 a cada 10 turnos seguidos conferindo sem divergência aceita.
    ÍNDICE DE ACERTO do conferente = lojas conferidas sem divergência aceita ÷ lojas conferidas. Só o administrador vê. */
@@ -75,7 +75,7 @@ function pontosPeriodo(datas, opt) {
   opt = opt || {}; const gd = {}, gD = (n, d, v) => { if (!(v > 0)) return; const o = gd[n] = gd[n] || {}; o[d] = (o[d] || 0) + v; }, diaRuim = {};
   const P = {}, pes = n => P[n] = P[n] || { nome: n, nSep: 0, meta: 0, cons: 0, constancia: null, sepPal: 0, puxPal: 0, ajPal: 0, ajOrg: 0, reb: 0, contF: 0, puxPeso: 0, confPal: 0, confUniPal: 0, confTotPal: 0, confLotes: 0, dAceita: 0, dGrav: 0, dAberta: 0, dSep: 0, dAut: 0, seq: 0, conf: new Set(), err: new Set(), dias: {}, det: [], dg: [] };
   const eq = new Set((expM().equipe || []).concat(expM().saiu || []).map(normE)), ok = n => eq.has(n);   // quem saiu continua contando no que já fez
-  const lojasPal = {}, perdidos = [];   // perdidos: pallets que não contaram para ninguém (controle pedido pelo Andre, 09/12)
+  const lojasPal = {}, perdidos = [];   // perdidos: pallets que não contaram para ninguém (controle pedido pelo dono, 09/12)
   datas.forEach(d => {
     const dia = expDia(d) || { L: {} }, pt = dia.pts || {}, cont = (M.contagem || {})[d] || { lojas: {} };
     const lojas = new Set(Object.keys(dia.L || {}).concat(Object.keys(cont.lojas || {}), Object.keys(pt.pal || {})));
@@ -107,7 +107,7 @@ function pontosPeriodo(datas, opt) {
   (M.div || []).filter(x => x.turno && ds.has(x.turno) && x.loja).forEach(x => {
     const st = typeof stDiv === 'function' ? stDiv(x.status) : '', r = expLinha(expDia(x.turno), String(x.loja)), peso = x.tipo === 'Peso', cu = PTS.funcao !== 0 ? lerConf(r.cUni).filter(ok) : [], conf = peso ? lerConf(r.cPeso).filter(ok) : (cu.length ? cu : lerConf(r.cTot).filter(ok)), qd = peso ? 'p' : cu.length ? 'u' : 't';
     const c0 = st === 'proc' && peso ? calcDiv(x, cpE) : null;
-    if (c0 && c0.tol && c0.tol.ok) return;   // peso dentro da tolerância (até 5 kg): não tira ponto de ninguém, mesmo aceita (decisão do Andre, 09/12)
+    if (c0 && c0.tol && c0.tol.ok) return;   // peso dentro da tolerância (até 5 kg): não tira ponto de ninguém, mesmo aceita (decisão do dono, 09/12)
     if (st === 'proc') {
       diaRuim[x.turno] = 1;
       const c = c0 || calcDiv(x, cpE), falta = c.dif !== null && c.dif < 0 ? -c.dif : 0, extra = peso ? Math.floor(Math.max(0, falta - DIV_TOL_KG) / PTS.kgPasso) : 0;

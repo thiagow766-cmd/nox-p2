@@ -217,8 +217,9 @@ function portaoEntrada() {
     try { sessionStorage.setItem('noxp2-portao', '1'); } catch (x) {}
     el.remove(); document.body.classList.remove('segon'); segInerte(false);
     if (o === 'sem') return;
-    location.hash = o === 'restaurar' ? '#historico' : '#seguranca';
-    setTimeout(() => { const f = $(o === 'senha' ? 'saNome' : o === 'nuvem' ? 'nvNome' : 'bkLista'); if (f) { f.scrollIntoView({ block: 'center' }); if (o !== 'restaurar') f.focus(); } }, 400); });
+    if (o === 'restaurar') cadAba = 'backup';
+    location.hash = o === 'restaurar' ? '#cadastros' : '#seguranca';
+    setTimeout(() => { const f = $(o === 'senha' ? 'saNome' : o === 'nuvem' ? 'nvNome' : 'bkArq'); if (f) { f.scrollIntoView({ block: 'center' }); if (o !== 'restaurar') f.focus(); } }, 400); });
 }
 // item 10 (dono, 25/12): Alt+L trava a tela na hora (PC dividido)
 window.addEventListener('keydown', e => { if (!e.altKey || e.ctrlKey || e.metaKey || e.code !== 'KeyL') return; e.preventDefault();

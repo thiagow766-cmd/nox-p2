@@ -1,4 +1,4 @@
-/* NOX P2 — Colaboradores (relatório por pessoa) e Sistema de pontuação (valores editáveis). Pedidos do Andre, 12/12/2026.
+/* NOX P2 — Colaboradores (relatório por pessoa) e Sistema de pontuação (valores editáveis). Pedidos do dono, 12/12/2026.
    Colaboradores: escolhe o período (dia, semana, mês, ano) e a pessoa; mostra itens, conferências, pallets, pontos,
    descontos, acerto e o dia a dia, com PDF. Pontuação: o administrador muda o valor de cada regra (fica o histórico). */
 'use strict';
