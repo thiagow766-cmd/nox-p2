@@ -127,7 +127,7 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); _insta
 window.addEventListener('appinstalled', () => { _instalar = null; const b = $('instApp'); if (b) b.hidden = true; aviso('NOX P2 instalado: abre pelo ícone na área de trabalho ou no menu Iniciar.'); });
 /** Atalho da área de trabalho (sem instalar programa): abre o NOX P2 em janela própria no Chrome (ou no Edge).
     separado = perfil próprio do NOX P2 (pasta NOX-P2 no AppData do Windows): sem a conta Google, senhas, histórico
-    e favoritos de quem usa o Chrome do PC (pedido do Thiago, 09/12 — PC do trabalho dividido por várias pessoas). */
+    e favoritos de quem usa o Chrome do PC (pedido do dono, 09/12 — PC do trabalho dividido por várias pessoas). */
 function atalhoCmd(separado) {
   const url = location.origin + location.pathname.replace(/[^/]*$/, '') + '#painel', perf = separado ? ' --user-data-dir="%P2DIR%" --no-first-run --no-default-browser-check' : '';
   return ['@echo off', 'rem NOX P2 - abre o app em janela propria (nao instala nada; usa o Chrome deste PC)' + (separado ? ' em um perfil separado, sem conta Google' : ''), 'set "U=' + url + '"'].concat(separado ? ['set "P2DIR=%LocalAppData%\\NOX-P2\\navegador"'] : []).concat([

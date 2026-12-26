@@ -1,4 +1,4 @@
-/* NOX P2 — treinamento guiado (pedido do Thiago, 07/12/2026; linguagem profissional, sem cara de jogo).
+/* NOX P2 — treinamento guiado (pedido do dono, 07/12/2026; linguagem profissional, sem cara de jogo).
    - Login novo: janela de boas-vindas com as etapas = as telas que a pessoa pode usar (pelo cargo e permissões).
    - Na primeira vez que abre cada tela, o app escurece tudo e destaca uma parte de cada vez, com a explicação
      (Próximo / Voltar / Pular; Enter e setas também). Só explica o que a pessoa pode fazer: quem "só vê" não aprende a mexer.

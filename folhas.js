@@ -43,6 +43,7 @@ function estimativaPaletes(l) {
     const f = [!pos(i.lay) || !pos(i.alt) ? 'amarração' : '', cx == null || cx === undefined ? (i.tipo === 'peso' ? 'caixas ou kg da caixa' : 'Un/cx') : ''].filter(Boolean);
     if (f.length) faltam.push(i.prod + ' (falta ' + f.join(' e ') + ')'); else soma[g] += cx / (i.lay * i.alt);
   });
+  (S.fora || []).filter(x => String(x.loja) === String(l)).forEach(x => faltam.push(x.prod + ' (fora da pré' + (n_(x.cx) ? ', ' + nf(n_(x.cx)) + ' cx' : '') + ')'));
   const arred = v => Math.ceil(v - 1e-9), falta = g => faltam.length && tem[g];
   let total = 0, incompleto = faltam.length > 0;
   const parte = (g, rot) => { if (!tem[g]) return rot + ': 0'; const n = arred(soma[g]); total += n; return rot + ': ' + n; };
@@ -109,7 +110,7 @@ const FOLHAS = {
     const rows = [R(['UNITÁRIO — separar hoje', String(g('unidade').length), somaPedido(g('unidade')), String(lj(g('unidade'))), nf(cx(g('unidade'))), '', '']),
       R(['PESO — separar hoje', String(g('peso').length), somaPedido(g('peso')), String(lj(g('peso'))), nf(cx(g('peso'))), g('peso').length ? nf(kgEst, 1) : '', LP.length ? nf(kgLiq, 1) + ' (' + pes.length + ' de ' + LP.length + ' lotes)' : '']),
       R(['NÃO SEPARAR HOJE', String(NS.length), somaTudo(NS), String(new Set(NS.flatMap(i => Object.keys(i.todas))).size), '', '', ''])];
-    if (FA.length) rows.push(R(['FORA DA PRÉ (item forçado)', String(FA.length), nf(FA.reduce((a, x) => a + n_(x.un || x.cx), 0)), String(new Set(FA.map(x => x.loja)).size), nf(FA.reduce((a, x) => a + n_(x.cx), 0)), '', '']));
+    if (FA.length) rows.push(R(['FORA DA PRÉ (item forçado)', String(FA.length), nf(FA.reduce((a, x) => a + n_(x.un), 0)) + (FA.some(x => !n_(x.un)) ? ' + ' + nf(FA.reduce((a, x) => a + (n_(x.un) ? 0 : n_(x.cx)), 0)) + ' cx' : ''), String(new Set(FA.map(x => x.loja)).size), nf(FA.reduce((a, x) => a + n_(x.cx), 0)), '', '']));
     if (g('').length) rows.push(R(['SEM CLASSIFICAR (fora das folhas)', String(g('').length), somaPedido(g('')), String(lj(g(''))), '', '', '']));
     rows.push(R(['Volumes a separar hoje (Unitário + Peso)', '', somaPedido(g('unidade').concat(g('peso'))), '', nf(cx(g('unidade')) + cx(g('peso'))), '', ''], 'tot'));
     const excl = naoSeparadosTurno().filter(x => x.motivo !== 'Não separar hoje (produto)').map(x => R([x.cod, x.prod, 'Loja ' + x.loja + ' (' + x.q + ')', x.por ? x.por + (x.em ? ' ' + new Date(x.em).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '') : '']));
@@ -184,8 +185,8 @@ function empFora() {
   return Object.values(out).map(o => { const P = pos(o.lay) && pos(o.alt) ? o.lay * o.alt : null, c = { cx: o.cx || null, P: P && o.cx ? P : null, n: 0, rest: 0 }; if (c.P) { c.n = Math.floor(o.cx / P); c.rest = o.cx % P; } return Object.assign(o, { calc: c }); });
 }
 /* "Conferido" vale para a quantidade que foi conferida: se o pedido mudar, desmarca sozinho (bateria às cegas, 25/12). Marca antiga (sem a quantidade) continua valendo. */
-const empSig = x => 'q' + (x.chave ? n_(x.un) + '/' + n_(x.cx) : n_(x.total));
-const empOk = x => { const k = x.chave || x.cod, q = (S.empQ || {})[k]; return !!S.emp[k] && (!q || q === empSig(x)); };
+const empSig = x => 'q' + (x.chave ? n_(x.un) + '/' + n_(x.cx) : n_(x.total) + '|' + n_((soDividido(x).calc || {}).cx));   // a quantidade que aparece na tela (dividida), senão a marca não aparece
+const empOk = x => { const k = x.chave || x.cod, q = (S.empQ || {})[k]; return !!S.emp[k] && (!q || q === empSig(x) || (!x.chave && q.indexOf('|') < 0 && q === empSig(x).split('|')[0])); };   // marca da versão anterior continua valendo
 const foraPedido = o => (o.un ? nf(o.un) + ' un' : nf(o.cx) + ' cx') + ' · loja ' + ordL(Object.fromEntries(o.lojas.map(l => [l, 1]))).join(', ');
 const foraPallets = o => o.calc.cx == null ? 'falta a quantidade de caixas' : palTxt(o.calc, o.lay, o.alt) || 'falta amarração';
 function desenharFolhaPdf(doc, F, primeira, semMarca) {

@@ -268,8 +268,8 @@ function salvarDiv(outro) {
 function divBadge() { const n = divM().filter(x => !divResolv(x.status)).length, e = $('nDiv'); if (e) e.textContent = n || ''; }
 
 /* ================= planilha, PDF e importação ================= */
-const DIV_CAB = ['Data da reclamação', 'NF', 'Loja', 'GTIN', 'Produto', 'Tipo', 'Data do turno', 'Data de entrega', 'Dentro das 48 h?', 'Fornecedor', 'Enviado pelo CD', 'Unid.', 'Recebido pela loja', 'Diferença (loja − CD)', 'Dentro da tolerância?', 'Balança da loja', 'Loja pesou corretamente?', 'Quem separou', 'Quem conferiu', 'Status', 'Link do e-mail / foto', 'Mesmo produto e fornecedor nos 10 dias anteriores', 'Observação', 'Dias em aberto', 'Cód. interno'];
-function linhaPlanDiv(x, cp) { const c = calcDiv(x, cp); return [br(x.dRec), x.nf || '', x.loja, x.gtin || '', x.prod || '', x.tipo, br(x.turno), br(c.ent), c.prazo.txt, x.forn || '', vaz(x.env) ? '' : x.env, c.un, vaz(x.rec) ? '' : x.rec, c.dif === null ? '' : c.dif, c.tol.txt, x.bal || '', x.pesou || '', x.sep || '', x.conf || '', x.status || 'Aberta', x.link || '', c.dez.length ? 'Sim: ' + c.dez.map(d => br(d).slice(0, 5)).join(', ') : 'Não', x.obs || '', c.aberto === null ? '' : c.aberto, x.cod || '']; }
+const DIV_CAB = ['Data da reclamação', 'NF', 'Loja', 'GTIN', 'Produto', 'Tipo', 'Data do turno', 'Data de entrega', 'Dentro das 48 h?', 'Fornecedor', 'Enviado pelo CD', 'Unid.', 'Recebido pela loja', 'Diferença (loja − CD)', 'Dentro da tolerância?', 'Balança da loja', 'Loja pesou corretamente?', 'Quem separou', 'Quem conferiu', 'Status', 'Link do e-mail / foto', 'Mesmo produto e fornecedor nos 10 dias anteriores', 'Observação', 'Dias em aberto', 'Cód. interno', 'Resolvida em'];
+function linhaPlanDiv(x, cp) { const c = calcDiv(x, cp); return [br(x.dRec), x.nf || '', x.loja, x.gtin || '', x.prod || '', x.tipo, br(x.turno), br(c.ent), c.prazo.txt, x.forn || '', vaz(x.env) ? '' : x.env, c.un, vaz(x.rec) ? '' : x.rec, c.dif === null ? '' : c.dif, c.tol.txt, x.bal || '', x.pesou || '', x.sep || '', x.conf || '', x.status || 'Aberta', x.link || '', c.dez.length ? 'Sim: ' + c.dez.map(d => br(d).slice(0, 5)).join(', ') : 'Não', x.obs || '', c.aberto === null ? '' : c.aberto, x.cod || '', x.resolvido ? br(x.resolvido) : '']; }
 function planilhaDiv() { const cp = cpEnvios(), wb = XLSX.utils.book_new(), L = divM().slice().sort((a, b) => (a.dRec || '') < (b.dRec || '') ? -1 : 1);
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([DIV_CAB].concat(L.map(x => linhaPlanDiv(x, cp)))), 'DIVERGÊNCIAS'); return XLSX.write(wb, { bookType: 'xlsx', type: 'array' }); }
 function folhaDiv() { const cp = cpEnvios(), L = divFiltrar();
@@ -281,7 +281,8 @@ function importarDivXlsx(buf) {
   const v = XLSX.utils.sheet_to_json(sh, { header: 1, raw: true, defval: '' }), ehG = /GTIN/i.test(s_(v[0] && v[0][3])), gm = gtinMapa(), dt = c => c instanceof Date ? isoD(new Date(c.getFullYear(), c.getMonth(), c.getDate(), 12)) : isoDeBr(c), L = divM(); let n = 0, rep = 0;
   v.slice(1).forEach(r => { const loja = codN(r[2]), g3 = codN(r[3]), gtin = ehG ? g3 : '', cod = ehG ? (codN(r[24]) || (gm[g3] ? gm[g3].cod : '')) : g3; if (!loja && !g3 && !s_(r[1]).trim()) return;
     const x = { id: 'd' + Date.now().toString(36) + n, dRec: dt(r[0]), nf: s_(r[1]).trim(), loja, cod, gtin, prod: s_(r[4]).trim(), tipo: canonDiv('tipo', r[5]) || 'Peso', turno: dt(r[6]), forn: s_(r[9]).trim(), env: s_(r[10]) === '' ? '' : n_(r[10]), un: s_(r[11]).trim(), rec: s_(r[12]) === '' ? '' : n_(r[12]), bal: s_(r[15]).trim(), pesou: s_(r[16]).trim(), sep: s_(r[17]).trim(), conf: s_(r[18]).trim(), status: s_(r[19]).trim() || 'Aberta', link: s_(r[20]).trim(), obs: s_(r[22]).trim() };
-    if (L.some(y => y.nf === x.nf && y.loja === x.loja && y.cod === x.cod && y.dRec === x.dRec)) { rep++; return; } L.push(x); n++; });
+    if (ehG && dt(r[25])) x.resolvido = dt(r[25]);
+    if (L.some(y => y.nf === x.nf && y.loja === x.loja && y.cod === x.cod && y.dRec === x.dRec && (y.gtin || '') === x.gtin && (y.prod || '') === x.prod)) { rep++; return; } L.push(x); n++; });
   salvar(); return { n, rep };
 }
 

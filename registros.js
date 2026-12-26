@@ -1,4 +1,4 @@
-/* NOX P2 — registros de cada dia e justificativas (pedido do Thiago, 07/12/2026).
+/* NOX P2 — registros de cada dia e justificativas (pedido do dono, 07/12/2026).
    Os pontos dependem de registros que foram entrando no app aos poucos (contagem de paletes, quem desceu,
    frigorífico/transferência/peso…). Para cada dia com expedição lançada, o app confere o que foi registrado.
    O que faltar pede uma justificativa (motivo + texto). Aparece no Painel da expedição ("Registros do período"),

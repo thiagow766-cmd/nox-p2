@@ -1,4 +1,4 @@
-/* NOX P2 — Busca rápida (Ctrl+K), pedido do Thiago em 14/12/2026.
+/* NOX P2 — Busca rápida (Ctrl+K), pedido do dono em 14/12/2026.
    Digita o nome (ou código) de um produto, loja, pessoa ou tela e vai direto para a tela certa.
    Só mostra telas que a pessoa pode abrir. Nada sai do PC: procura só nos dados já carregados. */
 'use strict';

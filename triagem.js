@@ -151,7 +151,7 @@ function pedirPesoFixo(c) {
 }
 function setCampo(c, f, v) {
   const d = dec(c);
-  if (f === '_kcam') { const i = achar(c), vk = numV(v); if (vk > 0 && pos(i.lay)) d.kgcx = Math.round(vk / Number(i.lay) * 1000) / 1000; return; }
+  if (f === '_kcam') { const i = achar(c), vk = numV(v); if (vk > 0 && pos(i.lay)) { const kc = Math.round(vk / Number(i.lay) * 1000) / 1000; if (kc > 100) { aviso('Peso da camada daria ' + nf(kc, 1) + ' kg por caixa (limite 100). Não gravei.', 'bad'); desenhar(); return; } d.kgcx = kc; } return; }
   // 0 em "Unidades por caixa" = produto de peso fixo: o pedido vem em kg e cada caixa tem um peso fixo
   if (f === 'uncx' && numV(v) === 0) { d.uncx = ''; setTimeout(() => pedirPesoFixo(c), 0); return; }
   if (f === 'uncx' && numV(v) > 0) delete d.pf;
@@ -231,6 +231,8 @@ $('v-triagem').addEventListener('change', e => {
     if (f === 'aj.d') { o.d = v === '' ? 0 : v; if (o.d) o.ex = 0; } else { o.fix = v === '' ? '' : Math.max(0, Math.floor(v)); if (o.fix !== '') o.ex = 0; }
     if (!o.d && !o.ex && o.fix === '' && !o.c && vaz(o.lay)) delete d.aj[l]; depois(c); return; }
   if (f === 'lay' || f === 'alt') { const v = numV(t.value), erro = v !== '' && !(v > 0) ? 'Só número maior que zero.' : cadNumErro(f, v); if (erro) { aviso(erro, 'bad'); t.value = t.defaultValue; return; } }   // F-131
+  // caixa que desce é inteira (meia caixa só no atacado)
+  if ((f === 'desc' || f === 'caixas') && numQ(t.value) !== '' && numQ(t.value) % 1) { const i = achar(c); if (i && !i.atac) { const v = Math.ceil(numQ(t.value)); aviso('Caixa não desce quebrada: gravei ' + v + '.', 'bad'); t.value = v; } }
   setCampo(c, f, t.value); depois(c);
 });
 $('v-triagem').addEventListener('toggle', e => { const d = e.target.closest && e.target.closest('[data-div]'); if (d) abertoDiv[d.dataset.div] = d.open; }, true);
@@ -268,7 +270,7 @@ function turnoAplicar() {
   if (v === S.turno) return;
   const ano = Number(v.slice(0, 4));
   if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || !(ano >= 2000 && ano <= 2099)) { el.value = S.turno; aviso('Data do turno não aceita (' + v + '). Continua ' + turnoBR() + '.', 'bad'); return; }
-  const vale = () => { S.turno = v; S.turnoFixo = true; if (diaFechado(v)) S.diaLiberado = v; el.value = v; mudou(); desenhar(); };
+  const vale = () => { if (v !== S.turno && !turnoJaFechado(S.turno)) limparAutoDia(S.turno); S.turno = v; S.turnoFixo = true; if (diaFechado(v)) S.diaLiberado = v; el.value = v; mudou(); desenhar(); };
   if (diaFechado(v)) { el.value = S.turno; autorizarDiaFechado(v).then(sim => { if (sim) vale(); }); return; }   // F-045 (D-011)
   vale();
 }
@@ -340,17 +342,20 @@ async function importarArquivos(fs) {
   if (typeof precisaBibliotecas === 'function' && !window.pdfjsLib) { msgT('Preparando o leitor de PDF…'); await precisaBibliotecas(); }
   if (!fs.length) return;
   if (!window.pdfjsLib) { msgT(semLib('o leitor de PDF'), 'bad'); return; }
+  const mud = [];
   let tot = 0, dup = 0, nAt = 0; const av = [];
   for (const f of fs) {
     try { msgT('Lendo ' + f.name + '…'); const doc = await pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()), isEvalSupported: false }).promise, pgs = [];
       for (let p = 1; p <= doc.numPages; p++) { const tc = await (await doc.getPage(p)).getTextContent(); pgs.push(tc.items.map(t => ({ s: t.str, x: t.transform[4], y: t.transform[5], w: t.width }))); }
       if (ehAtacado(pgs)) { const r = extrairAtacado(pgs); if (!r.prods.length) { av.push(f.name + ': não achei produtos no pedido de atacado'); continue; }
         const ja = atacImportar(r, f.name); nAt++; if (r.problemas.length) av.push(f.name + ': ' + r.problemas.join(' · ')); if (ja) av.push('pedido ' + r.pedido + ' já estava no dia — foi substituído'); continue; }
-      const r = extrairRegistros(pgs); if (!r.ok) av.push(f.name + ': ' + r.recs.length + ' de ' + (r.regsEsperados == null ? '?' : r.regsEsperados) + ' registros' + (r.problemas.length ? ' · ' + r.problemas[0] : '') + ' — confira');
-      const x = importarRecs(r.recs); tot += x.n; dup += x.dup;
+      const r = extrairRegistros(pgs); if (!r.ok) av.push(f.name + ': ' + r.recs.length + ' de ' + (r.regsEsperados == null ? '?' : r.regsEsperados) + ' registros' + (r.problemas.length ? ' · ' + r.problemas[0] : '') + (r.totalRodape != null && Math.abs(r.soma - r.totalRodape) >= 0.0005 ? ' · a soma das linhas é ' + nf(r.soma, 3) + ' e o PDF diz ' + nf(r.totalRodape, 3) : '') + ' — confira');
+      const x = importarRecs(r.recs); tot += x.n; dup += x.dup; mud.push(...x.mud);
     } catch (err) { av.push(f.name + ': ' + err.message); }
   }
   if (tot || nAt) { mudou(); undoZerar(); }
+  if (mud.length) janela('PDF com quantidade diferente', '<p>' + mud.length + ' linha(s) já importada(s) vieram com outra quantidade:</p><p>' + mud.slice(0, 8).map(m => 'Loja ' + esc(m.r.dest) + ' · ' + esc(m.r.prod) + ': ' + nf(m.r.qPed) + ' → <b>' + nf(m.para) + '</b>').join('<br>') + (mud.length > 8 ? '<br>…' : '') + '</p>',
+    [['Usar as quantidades novas', 'pri', () => { mud.forEach(m => { m.r.qPed = m.para; }); mudou(); desenhar(); msgT(mud.length + ' quantidade(s) atualizada(s).'); }], ['Manter as antigas', '', null]]);
   desenhar(); msgT((tot ? tot + ' registros novos' : '') + (nAt ? (tot ? ' · ' : '') + nAt + ' pedido(s) de atacado — confira em Pedidos de atacado' : '') + (!tot && !nAt ? 'Nada novo' : '') + (dup ? ' · ' + dup + ' repetidos ignorados' : '') + (av.length ? ' · ATENÇÃO: ' + av.join(' | ') : ' · totais conferidos'), av.length ? 'bad' : 'ok');
   if (nAt) aviso(nAt + ' pedido(s) de atacado lido(s). Confira as caixas por loja em Pedidos de atacado.' + (av.length ? ' ATENÇÃO: ' + av.join(' | ') : ''), av.length ? 'bad' : '');   // F-068 (20/12): o aviso diz o que foi, inclusive 'foi substituído'
 }

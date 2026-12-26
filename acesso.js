@@ -1,4 +1,4 @@
-/* NOX P2 — cargos e permissões por tela (pedido do Thiago, 07/12/2026).
+/* NOX P2 — cargos e permissões por tela (pedido do dono, 07/12/2026).
    - Cada função (tela) do app tem 3 níveis: 0 = não vê · 1 = só vê · 2 = vê e mexe.
    - Cargos: Encarregado, Expedição, Separação e Conferente. O administrador vê e mexe em tudo.
    - Cada cargo tem as suas permissões (aba "Cargos e permissões" em Segurança e login). Quem entra recebe as do cargo;

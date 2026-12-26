@@ -1,4 +1,4 @@
-/* NOX P2 — turnos guardados por inteiro (pedidos do Thiago, 06 e 07/12/2026).
+/* NOX P2 — turnos guardados por inteiro (pedidos do dono, 06 e 07/12/2026).
    Antes de o turno ser apagado (Novo dia, Usar pedido de exemplo, restaurar backup, abrir outro turno), o app guarda uma cópia
    COMPLETA dele (pedidos, triagem, separação, pesagem, observações, quem fez…) no navegador — criptografada se o login estiver ligado.
    Guardado SEPARADO POR MÊS (chave "turnos-AAAA-MM" no IndexedDB + índice "turnosIdx"): o Histórico abre só o mês escolhido,
@@ -68,7 +68,7 @@ function autorizarDiaFechado(iso) {
       '<p class="hint">Se o Novo dia foi por engano: o turno inteiro está em <b>Histórico → Turnos guardados por inteiro → Abrir</b>.</p>' +
       '<label class="f">Senha do administrador<input class="in" type="password" id="dfS" autocomplete="current-password"></label><p class="segmsg" id="dfMsg"></p>',
       [['Liberar', 'dng', () => { const v = $('dfS').value; $('dfMsg').textContent = 'Conferindo…';
-        (async () => { for (const u of adms) { try { await segAbrirComSenha(SEG.meta, u.id, v); fecharJanela(); segLog('liberou o dia fechado ' + dia); salvarJa(); ok(true); return; } catch (e) {} } if ($('dfMsg')) $('dfMsg').textContent = 'Senha errada.'; segLog('dia fechado ' + dia + ' recusado (senha errada)'); salvarJa(); })();
+        (async () => { try { await segConferir(adms.map(u => u.id), v); fecharJanela(); segLog('liberou o dia fechado ' + dia); salvarJa(); ok(true); return; } catch (e) { if ($('dfMsg')) $('dfMsg').textContent = e.message; } segLog('dia fechado ' + dia + ' recusado (senha errada)'); salvarJa(); })();
         return false; }], ['Cancelar', '', () => ok(false)]]);
     setTimeout(() => { const i = $('dfS'); if (!i) return; i.focus(); i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const b = $('mbox').querySelector('.mbtn [data-mb="0"]'); if (b) b.click(); } }); }, 30);
   });
@@ -82,7 +82,7 @@ function autorizarDescarte(oque) {
       [['Descartar', 'dng', () => {
         const v = $('adS').value;
         if (!comLogin) { if (v.trim().toUpperCase() === 'DESCARTAR') { fecharJanela(); ok(); } else $('adMsg').textContent = 'Digite DESCARTAR.'; return false; }
-        $('adMsg').textContent = 'Conferindo…'; segAbrirComSenha(SEG.meta, adm.id, v).then(() => { fecharJanela(); ok(); }).catch(() => { $('adMsg').textContent = 'Senha errada.'; if (typeof segLog === 'function') segLog('descarte recusado (senha errada)'); });
+        $('adMsg').textContent = 'Conferindo…'; segConferir(adm.id, v).then(() => { fecharJanela(); ok(); }).catch(e => { $('adMsg').textContent = e.message; if (typeof segLog === 'function') segLog('descarte recusado (senha errada)'); });
         return false; }], ['Cancelar', '', () => falha(new Error('cancelado'))]]);
     // F-256 (25/12): Enter no campo aciona o Descartar (segurar o Enter que abriu a janela não conta)
     setTimeout(() => { const i = $('adS'); if (!i) return; i.focus(); i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) { const b = $('mbox').querySelector('.mbtn [data-mb="0"]'); if (b) b.click(); } } }); }, 30);

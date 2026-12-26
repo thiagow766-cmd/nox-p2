@@ -1,24 +1,24 @@
-/* NOX P2 — pontos de pallets e da conferência (decisões do Thiago, 06/12/2026).
+/* NOX P2 — pontos de pallets e da conferência (decisões do dono, 06/12/2026).
    Pallets da loja = contagem real (Contagem de paletes); se a loja não foi contada, o calculado pela amarração do turno.
    GANHA (1 ponto = 1 pallet):
      - quem separou a loja: os pallets da loja divididos pela equipe (Separador, Atacado e Pesos daquela loja);
      - quem desceu (Empilhador, por produto): caixas a descer ÷ caixas por pallet (amarração × camadas), divididos entre quem desceu —
        o pallet incompleto conta só a fração (ex.: 2 cx de um pallet de 60 = 0,03), não um pallet inteiro (correção de 07/12);
-       RESSUPRIMENTO (botão + no Empilhador): "WELLINGTON desceu mais 5 pallets" — os 5 vão para quem ressupriu e saem
+       RESSUPRIMENTO (botão + no Empilhador): "CARLOS desceu mais 5 pallets" — os 5 vão para quem ressupriu e saem
        da conta de quem começou a descer (que fica com o resto, nunca menos que zero);
      - rebater o frigorífico, contar o frigorífico e o pallet de transferência, puxar pallets de peso: 0,2 por pallet
-       (Contagem de paletes, quadro "Frigorífico, transferência e peso" — decisão do Thiago, 07/12; antes era 0,5);
+       (Contagem de paletes, quadro "Frigorífico, transferência e peso" — decisão do dono, 07/12; antes era 0,5);
      - conferente da saída (Conf. total): os pallets da loja; conferente do peso (Conf. peso): os lotes pesados.
    PERDE (só o conferente do dia, automático — Conf. total, ou Conf. peso se a divergência é de peso):
      - divergência aceita ("Aceita — erro do CD", antes "procedente"): −3 (de peso DENTRO da tolerância de 5 kg: não tira ponto); no peso, mais −1 a cada 5 kg além da tolerância;
      - divergência aberta há mais de 48 h: −1 (some quando ela é recusada);
-     - peso autorizado fora da média na Pesagem: NÃO tira ponto (decisão do Thiago, 11/12; antes −0,5 por lote);
+     - peso autorizado fora da média na Pesagem: NÃO tira ponto (decisão do dono, 11/12; antes −0,5 por lote);
      - quem separou o item da divergência aceita: −1.
    SEQUÊNCIA LIMPA: +2 a cada 10 turnos seguidos conferindo sem divergência aceita.
    ÍNDICE DE ACERTO do conferente = lojas conferidas sem divergência aceita ÷ lojas conferidas. Só o administrador vê. */
 'use strict';
 const PTS = { pal: 1, fech: 0.2, aceita: 3, kgPasso: 5, aberta: 1, aut: 0, sep: 1, seqDias: 10, seqBonus: 2, metaEq: 1, constBonus: 3, constMin: 80, constDias: 10, funcao: 1,
-  // peso de cada função (16/12, pedido do Thiago: “cada um tem seu peso”): pontos por pallet e desconto da divergência aceita
+  // peso de cada função (16/12, pedido do dono: “cada um tem seu peso”): pontos por pallet e desconto da divergência aceita
   palSep: 1, palPux: 1, palCUni: 1, palCTot: 1, aceitaUni: 3, aceitaPeso: 3, aceitaTot: 3, ajPal: 1, ajOrg: 1 };
 /** Valor de uma regra por função (se a chave nova não existir, usa a antiga). */
 const ptsF = (k, velho) => PTS[k] !== undefined ? PTS[k] : PTS[velho] !== undefined ? PTS[velho] : 1;   // funcao 1 = regras por função de 15/12 (FIFO, conf. unidades, divisão pelos itens); 0 = como era até 14/12
@@ -70,12 +70,12 @@ async function recalcularDescidos() {
 function ajudaTurno() { const out = {}; (S.ajuda || []).forEach(a => { const n = normE(a.n); if (!n) return; const p = n_(a.p), o = a.org ? 1 : 0; if (!(p > 0) && !o) return; const x = out[n] = out[n] || { p: 0, org: 0 }; x.p += p; x.org = Math.max(x.org, o); }); return out; }
 function ptsTurno() { const o = { pal: palCalcLojas(), pux: puxTurno(), aut: autTurno() }, aj = ajudaTurno(); if (Object.keys(aj).length) o.aju = aj; return Object.keys(o.pal).length || Object.keys(o.pux).length || Object.keys(o.aut).length || o.aju ? o : null; }
 /* ---------- conta do período ---------- */
-function pallLoja(d, l) { const c = ((M.contagem || {})[d] || { lojas: {} }).lojas[l] || {}, real = n_(c.pal); if (real > 0) return { n: real, real: true }; const calc = n_((((expDia(d) || {}).pts || {}).pal || {})[l]); return { n: calc, real: false }; }
+function pallLoja(d, l) { const c = ((M.contagem || {})[d] || { lojas: {} }).lojas[l] || {}, real = n_(c.pal); if (real > 0 || (c.pal !== undefined && c.pal !== '' && c.pal !== null)) return { n: real, real: true }; const calc = n_((((expDia(d) || {}).pts || {}).pal || {})[l]); return { n: calc, real: false }; }
 function pontosPeriodo(datas, opt) {
   opt = opt || {}; const gd = {}, gD = (n, d, v) => { if (!(v > 0)) return; const o = gd[n] = gd[n] || {}; o[d] = (o[d] || 0) + v; }, diaRuim = {};
   const P = {}, pes = n => P[n] = P[n] || { nome: n, nSep: 0, meta: 0, cons: 0, constancia: null, sepPal: 0, puxPal: 0, ajPal: 0, ajOrg: 0, reb: 0, contF: 0, puxPeso: 0, confPal: 0, confUniPal: 0, confTotPal: 0, confLotes: 0, dAceita: 0, dGrav: 0, dAberta: 0, dSep: 0, dAut: 0, seq: 0, conf: new Set(), err: new Set(), dias: {}, det: [], dg: [] };
-  const eq = new Set((expM().equipe || []).map(normE)), ok = n => eq.has(n);
-  const lojasPal = {}, perdidos = [];   // perdidos: pallets que não contaram para ninguém (controle pedido pelo Thiago, 09/12)
+  const eq = new Set((expM().equipe || []).concat(expM().saiu || []).map(normE)), ok = n => eq.has(n);   // quem saiu continua contando no que já fez
+  const lojasPal = {}, perdidos = [];   // perdidos: pallets que não contaram para ninguém (controle pedido pelo dono, 09/12)
   datas.forEach(d => {
     const dia = expDia(d) || { L: {} }, pt = dia.pts || {}, cont = (M.contagem || {})[d] || { lojas: {} };
     const lojas = new Set(Object.keys(dia.L || {}).concat(Object.keys(cont.lojas || {}), Object.keys(pt.pal || {})));
@@ -107,7 +107,7 @@ function pontosPeriodo(datas, opt) {
   (M.div || []).filter(x => x.turno && ds.has(x.turno) && x.loja).forEach(x => {
     const st = typeof stDiv === 'function' ? stDiv(x.status) : '', r = expLinha(expDia(x.turno), String(x.loja)), peso = x.tipo === 'Peso', cu = PTS.funcao !== 0 ? lerConf(r.cUni).filter(ok) : [], conf = peso ? lerConf(r.cPeso).filter(ok) : (cu.length ? cu : lerConf(r.cTot).filter(ok)), qd = peso ? 'p' : cu.length ? 'u' : 't';
     const c0 = st === 'proc' && peso ? calcDiv(x, cpE) : null;
-    if (c0 && c0.tol && c0.tol.ok) return;   // peso dentro da tolerância (até 5 kg): não tira ponto de ninguém, mesmo aceita (decisão do Thiago, 09/12)
+    if (c0 && c0.tol && c0.tol.ok) return;   // peso dentro da tolerância (até 5 kg): não tira ponto de ninguém, mesmo aceita (decisão do dono, 09/12)
     if (st === 'proc') {
       diaRuim[x.turno] = 1;
       const c = c0 || calcDiv(x, cpE), falta = c.dif !== null && c.dif < 0 ? -c.dif : 0, extra = peso ? Math.floor(Math.max(0, falta - DIV_TOL_KG) / PTS.kgPasso) : 0;
@@ -179,7 +179,7 @@ function blocosPontos(R) {
   return b;
 }
 const R_ = (c, cls) => R(c, cls);
-/* detalhe de cada coluna dos pontos (pedido do Thiago, 11/12: igual ao dos descontos) */
+/* detalhe de cada coluna dos pontos (pedido do dono, 11/12: igual ao dos descontos) */
 const PT_COL = { sep: 'Pallets separados', pux: 'Pallets descidos', aju: 'Ajuda ao empilhador', frig: 'Frigorífico, transferência e peso', conf: 'Pallets conferidos', lotes: 'Lotes de peso conferidos', seq: 'Sequência limpa', bon: 'Bônus (sequência limpa, meta da equipe e constância)' };
 const ptBt = (p, c, txt, tem) => tem ? '<button class="ac ptCol" data-pcol="' + esc(p.nome + '|' + c) + '" title="Ver de onde vem">' + txt + '</button>' : '—';
 function detalheColuna(nome, c) {
@@ -210,15 +210,15 @@ function desceuTd(cod) {
       '<div class="dmL"><span class="hint">desceu mais</span><input class="in" inputmode="decimal" data-dmp="' + a + '" value="' + esc(vaz(x.p) ? '' : String(x.p).replace('.', ',')) + '" placeholder="0" style="width:48px"><span class="hint">pallets</span>' +
       // o × fica no fim da linha: o Tab do nome vai direto aos pallets (antes caía no × e "nome, Tab, 5, Enter" apagava a linha — F-058, 19/12)
       '<button class="ac" data-dmx="' + a + '" title="Tirar esta linha">×</button></div></div>'; });
-  // F-057 (D-021, 20/12): os pallets de cada nome ficam escritos embaixo do campo ("ADRIANO 3 · WELLINGTON 2")
+  // F-057 (D-021, 20/12): os pallets de cada nome ficam escritos embaixo do campo ("EDUARDO 3 · CARLOS 2")
   if (i) { const D = divisaoDesceu(i), nm = Object.keys(D.por), mais = desceuMais(cod).length, lista = nm.map(n => esc(n) + (D.tot || D.por[n] ? ' ' + nf(D.por[n], 2) : '')).join(' · ');
     if (mais) h += '<div class="hint dmConta">' + (D.tot ? nf(D.tot, 2) + ' pallet(s) pela amarração' : 'sem amarração') + (nm.length ? ' → ' + lista : '') + (D.extra > D.tot && D.tot ? ' <b>(ressuprimento maior que a conta: confira)</b>' : '') + '</div>';
     else if (nm.length) h += '<div class="hint dmConta">' + lista + '</div>'; }
   return h + '</td>';
 }
 function dlDesceu() { return '<datalist id="dlDesceu">' + (expM().equipe || []).map(n => '<option value="' + esc(n) + '">').join('') + '</datalist>'; }
-/** Nomes de "Quem desceu" (20/12): o começo do nome completa só quando serve para UM nome da equipe (F-084: "c" não vira CASSIO
-    se também pode ser CLEVERTON); nome escrito errado (WELINGTON) vai para a pessoa da equipe mais parecida, com aviso (F-056);
+/** Nomes de "Quem desceu" (20/12): o começo do nome completa só quando serve para UM nome da equipe (F-084: "c" não vira GUSTAVO
+    se também pode ser NELSON); nome escrito errado (WELINGTON) vai para a pessoa da equipe mais parecida, com aviso (F-056);
     "wel cle" (espaço no lugar da vírgula) vira os dois. normNomes.av = avisos; normNomes.amb = começo que serve para mais de um nome. */
 function distNome(a, b) { const m = a.length, n = b.length, d = []; for (let x = 0; x <= m; x++) { d[x] = [x]; } for (let y = 1; y <= n; y++) d[0][y] = y;
   for (let x = 1; x <= m; x++) for (let y = 1; y <= n; y++) d[x][y] = Math.min(d[x - 1][y] + 1, d[x][y - 1] + 1, d[x - 1][y - 1] + (a[x - 1] === b[y - 1] ? 0 : 1)); return d[m][n]; }

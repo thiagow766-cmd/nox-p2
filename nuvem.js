@@ -1,4 +1,4 @@
-/* NOX P2 — nuvem (Firebase do Thiago, projeto nox-p2-ccb30), pedida em 09/12/2026.
+/* NOX P2 — nuvem (Firebase do dono, projeto nox-p2-ccb30), pedida em 09/12/2026.
    - Login de cada pessoa = conta do Firebase com o nome dela (e-mail escondido nome@nox-p2.app) e a MESMA senha do app.
      Não usa a conta Google de ninguém e não fica nada salvo no Chrome: o acesso vive só na memória e some ao fechar/travar.
    - Os dados sobem como ficam no PC: CRIPTOGRAFADOS (AES-256, chave só de quem tem a senha). O Google guarda, mas não lê.

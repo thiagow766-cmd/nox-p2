@@ -158,7 +158,7 @@ document.addEventListener('click', e => {
 /* ---------- ligar no app ---------- */
 (function () {
   if (!driveDisponivel()) return;
-  // a cada mudança (lançamento, edição…): envia o que mudou e o backup do turno até 30 s depois (pedido do Thiago, 15/12).
+  // a cada mudança (lançamento, edição…): envia o que mudou e o backup do turno até 30 s depois (pedido do dono, 15/12).
   // Não reinicia o relógio a cada tecla: quem digita sem parar ainda envia a cada 30 s. Se o acesso expirou, só mostra o botão.
   const s0 = salvarJa; salvarJa = function () { s0.apply(this, arguments); drv.mudou = true; if (drv.t) return; drv.t = setTimeout(() => { drv.t = null; if (!drv.mudou) return; drv.mudou = false; if (M && driveM().ligado) { if (tokenValido()) sincronizarDrive('mudanca'); else atualizarDriveUI(); } }, 30 * 1000); };
   window.addEventListener('online', () => { if (M && driveM().ligado && tokenValido()) sincronizarDrive('auto'); else atualizarDriveUI(); });
