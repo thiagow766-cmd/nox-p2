@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T12:53:05.292Z",
+ "atualizado": "2026-12-26T13:02:17.340Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -16892,11 +16892,11 @@
    "tela": "seguranca",
    "titulo": "Achado de segurança (detalhes no relatório privado)",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:25:24.132Z",
-   "atualizado": "2026-12-26T12:46:29.685Z",
+   "atualizado": "2026-12-26T13:02:17.337Z",
    "historico": [
     {
      "quando": "2026-12-26T11:25:24.132Z",
@@ -16911,6 +16911,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2026-12-26T13:02:17.337Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "(nota no relatório privado)"
     }
    ],
    "ref": [
@@ -16923,11 +16931,11 @@
    "tela": "contagem",
    "titulo": "Contagem deixada aberta desde o Novo dia das 5h40: o primeiro número digitado na noite seguinte entra no dia já fechado e apaga o de ontem",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:16.860Z",
-   "atualizado": "2026-12-26T12:46:21.795Z",
+   "atualizado": "2026-12-26T13:02:13.600Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:16.860Z",
@@ -16942,6 +16950,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Certo: conferir o dia ANTES de gravar no change da Contagem. Se a tela estava no dia automático (o antigo S.turno), o 7 vai para 22/12 na mesma loja, o 5 de 21/12 fica e o cursor não se perde. Se a pessoa escolheu 21/12 à mão no campo Dia, a escolha vale. O relógio de 1 minuto sozinho não basta: PC que volta do repouso grava antes dele."
+    },
+    {
+     "quando": "2026-12-26T13:02:13.600Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -16994,11 +17010,11 @@
    "tela": "triagem",
    "titulo": "Atacado antes da pré (F-302 incompleto): basta preencher a amarração do atacado na Triagem para o produto de Peso da pré entrar como Unitário e sumir da Pesagem, hoje e nos dias seguintes",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:31.074Z",
-   "atualizado": "2026-12-26T12:46:22.108Z",
+   "atualizado": "2026-12-26T13:02:13.777Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:31.074Z",
@@ -17013,6 +17029,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Vai além do tipo e do nome: com a amarração do atacado (8 × 5), M.pal[529433] também passa de 7 × 7 para 8 × 5 (prova do Juiz). Certo (D-001, F-092): item que é só do atacado não grava nada em M.mem nem em M.pal do código; se for lembrar a amarração do atacado, guardar na chave própria código-AT."
+    },
+    {
+     "quando": "2026-12-26T13:02:13.777Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -17032,11 +17056,11 @@
    "tela": "triagem",
    "titulo": "Atacado antes da pré: o que foi decidido para o atacado passa calado para o produto da pré de mesmo código (27 caixas viram 5; loja 7 fica sem os 140 kg) e se perde no atacado",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:31.152Z",
-   "atualizado": "2026-12-26T12:46:22.461Z",
+   "atualizado": "2026-12-26T13:02:13.935Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:31.152Z",
@@ -17051,6 +17075,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Os três casos valem. Prova do Juiz: também passam para o produto da pré o \"Quem desceu\" (S.desceu, conta ponto), o Conferido (S.emp) e a amarração. Certo: quando a pré chega, tudo o que está preso ao código do atacado (S.dec inteiro, inclusive ns, desc, aj e tipo nao_separar; S.emp, S.empQ, S.desceu, S.desceuMais) muda para código-AT, e a pré começa limpa, só com a memória do produto."
+    },
+    {
+     "quando": "2026-12-26T13:02:13.935Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -17069,11 +17101,11 @@
    "tela": "separacao",
    "titulo": "Item fora da pré sem Un. por caixa: digitar as Unidades apaga as Caixas que já tinham sido digitadas (3 cx somem) e o Empilhador fica sem quantidade",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:31.227Z",
-   "atualizado": "2026-12-26T12:46:22.624Z",
+   "atualizado": "2026-12-26T13:02:14.077Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:31.227Z",
@@ -17088,6 +17120,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Certo: sem Un. por caixa as duas quantidades são independentes; digitar uma não mexe na outra e as duas são gravadas (3 cx e 20 un). Só limpar Caixas quando ela foi calculada pelo app."
+    },
+    {
+     "quando": "2026-12-26T13:02:14.077Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -17105,11 +17145,11 @@
    "tela": "separacao",
    "titulo": "Item fora da pré: corrigir Un. por caixa em Editar troca as unidades pedidas (244 viram 372) sem aviso",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:31.302Z",
-   "atualizado": "2026-12-26T12:46:22.821Z",
+   "atualizado": "2026-12-26T13:02:14.191Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:31.302Z",
@@ -17124,6 +17164,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Expectativa confirmada: 244 un e 21 cx. Certo: guardar no item qual campo a pessoa digitou (cx ou un) e reabrir com ele mandando. Item antigo sem a marca: se un ≠ caixas × un/cx, mandam as unidades; se for igual, manter as caixas como hoje."
+    },
+    {
+     "quando": "2026-12-26T13:02:14.191Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -17141,11 +17189,11 @@
    "tela": "atacado",
    "titulo": "Pedidos de atacado: a linha da loja \"fora hoje\" aparece quebrada, com código na tela e o campo Caixas vazio, e o que se digita nela não grava (criado pelo conserto do F-307)",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:31.377Z",
-   "atualizado": "2026-12-26T12:46:23.122Z",
+   "atualizado": "2026-12-26T13:02:14.277Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:31.377Z",
@@ -17160,6 +17208,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Criado pelo conserto do F-307. O selo é só do texto da célula; os atributos usam o número da loja. Com a loja fora hoje, o 6 grava em Caixas e \"Vai separar\" continua sem ela."
+    },
+    {
+     "quando": "2026-12-26T13:02:14.277Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -17177,11 +17233,11 @@
    "tela": "atacado",
    "titulo": "Pedidos de atacado: Adicionar caixas para uma loja \"fora hoje\" é aceito calado e a loja continua sem separar",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:31.452Z",
-   "atualizado": "2026-12-26T12:47:26.724Z",
+   "atualizado": "2026-12-26T13:02:14.375Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:31.452Z",
@@ -17196,6 +17252,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Caixas 4 → 7, \"Vai separar\" fica em 3, sem aviso. Certo: a mesma pergunta que o F-305 faz para a loja desmarcada, dizendo que ela está fora hoje na Triagem; Sim volta a loja, Não não soma nada."
+    },
+    {
+     "quando": "2026-12-26T13:02:14.375Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -17214,11 +17278,11 @@
    "tela": "atacado",
    "titulo": "Atacado: digitar 12 em Unidades por caixa na Triagem (o número da embalagem) transforma 7 caixas em 0,58 em todas as telas, sem aviso",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:31.527Z",
-   "atualizado": "2026-12-26T12:46:23.270Z",
+   "atualizado": "2026-12-26T13:02:14.483Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:31.527Z",
@@ -17233,6 +17297,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Certo: no atacado a quantidade do pedido já é em caixas (o texto da tela diz \"1 caixa = 1 do pedido\"); Unidades por caixa não entra na conta. Travar o campo em 1 no atacado resolve; se deixar digitar, é só informação. Dia já aberto com 12 gravado também tem de voltar a dar 7."
+    },
+    {
+     "quando": "2026-12-26T13:02:14.483Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -17287,11 +17359,11 @@
    "tela": "triagem",
    "titulo": "Pré com o mesmo produto em duas linhas (120 + 30): a 2ª linha é descartada com \"totais conferidos\" e, ao importar de novo, o app oferece trocar 120 por 30",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:31.685Z",
-   "atualizado": "2026-12-26T12:46:23.586Z",
+   "atualizado": "2026-12-26T13:02:14.598Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:31.685Z",
@@ -17306,6 +17378,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). O que está provado: o PDF diz 246, o app grava 216 e responde \"totais conferidos\" em verde. Isso está errado mesmo que o Bluesoft nunca repita a linha. Certo: somar linhas iguais (pré + código) do mesmo PDF antes de comparar com o dia, na 1ª e nas seguintes importações. Fica alta, e não crítica, porque falta um PDF real com a linha repetida."
+    },
+    {
+     "quando": "2026-12-26T13:02:14.598Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -17323,11 +17403,11 @@
    "tela": "atacado",
    "titulo": "Pedidos de atacado: produto marcado Não separar na Triagem continua em \"Vai separar: 7 cx\"",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:31.761Z",
-   "atualizado": "2026-12-26T12:47:26.812Z",
+   "atualizado": "2026-12-26T13:02:14.750Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:31.761Z",
@@ -17342,6 +17422,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Certo: Vai separar 0 cx, com a frase \"Não separar na Triagem\"."
+    },
+    {
+     "quando": "2026-12-26T13:02:14.750Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -17359,11 +17447,11 @@
    "tela": "atacado",
    "titulo": "Pedidos de atacado: Adicionar loja aceita 7,3 caixas, que o campo Caixas da mesma tela recusa",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:31.836Z",
-   "atualizado": "2026-12-26T12:47:26.888Z",
+   "atualizado": "2026-12-26T13:02:14.932Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:31.836Z",
@@ -17378,6 +17466,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Certo: mesma conferência do campo Caixas (múltiplo de 0,5), número continua no campo e cursor nele."
+    },
+    {
+     "quando": "2026-12-26T13:02:14.932Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -17397,11 +17493,11 @@
    "tela": "triagem",
    "titulo": "Atacado com meia caixa: Caixas que desceram recusa 6,5 e grava 7, com \"Caixa não desce quebrada\" (F-312 pegou também o atacado)",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:31.911Z",
-   "atualizado": "2026-12-26T12:46:24.148Z",
+   "atualizado": "2026-12-26T13:02:15.177Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:31.911Z",
@@ -17416,6 +17512,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Trocar i.atac por i.d.atac não basta (prova do Juiz: desc 4,5 dá calc.cx 4 e lojas 2 + 2): calc() e alocar() usam Math.floor na quantidade que desceu. Certo: 6,5 grava 6,5, calc.cx = 6,5 e diferença 0. No atacado aceitar múltiplo de 0,5; 6,3 é recusado com o mesmo aviso do campo Caixas."
+    },
+    {
+     "quando": "2026-12-26T13:02:15.177Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -17434,11 +17538,11 @@
    "tela": "triagem",
    "titulo": "Atacado com meia caixa e caixas a menos: a divisão dá à loja 12 mais do que ela pediu (1 em vez de 0,5) enquanto as outras ficam faltando",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:31.988Z",
-   "atualizado": "2026-12-26T12:47:26.967Z",
+   "atualizado": "2026-12-26T13:02:15.384Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:31.988Z",
@@ -17453,6 +17557,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). 2, 3 e 1 para pedidos 3, 3 e 0,5. Certo: nenhuma loja acima do pedido enquanto outra falta; no atacado o passo da divisão é 0,5. Conserto junto com o F-359 e o F-362 (é a mesma função alocar)."
+    },
+    {
+     "quando": "2026-12-26T13:02:15.384Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -17470,11 +17582,11 @@
    "tela": "atacado",
    "titulo": "Meia caixa aparece com ponto (2.5) em vez de vírgula na Folha de separação impressa, na Triagem, no Empilhador, nos Pallets 3D, no Painel e no próprio campo do atacado",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:32.061Z",
-   "atualizado": "2026-12-26T12:46:24.354Z",
+   "atualizado": "2026-12-26T13:02:15.486Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:32.061Z",
@@ -17489,6 +17601,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Também no botão da loja, em \"FALTAM 0.5 cx\" e em palTxt (Empilhador e Pallets 3D). No campo de digitar, mostrar com vírgula e continuar aceitando 2,5 e 2.5."
+    },
+    {
+     "quando": "2026-12-26T13:02:15.486Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -17507,11 +17627,11 @@
    "tela": "triagem",
    "titulo": "Dividir por loja do atacado: a coluna Pelo pedido arredonda (3 cx) e a coluna Caixas não (2.5), com ajuste 0; a conta não fecha",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:32.134Z",
-   "atualizado": "2026-12-26T12:46:24.624Z",
+   "atualizado": "2026-12-26T13:02:15.582Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:32.134Z",
@@ -17526,6 +17646,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). 2,5 nas duas colunas e ajuste 0."
+    },
+    {
+     "quando": "2026-12-26T13:02:15.582Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -17580,11 +17708,11 @@
    "tela": "separacao",
    "titulo": "Item fora da pré: apagar as Caixas deixa as Unidades calculadas no campo, e o Enter grava de novo as 50 caixas apagadas",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:32.291Z",
-   "atualizado": "2026-12-26T12:49:25.981Z",
+   "atualizado": "2026-12-26T13:02:15.672Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:32.291Z",
@@ -17605,6 +17733,14 @@
       ]
      },
      "nota": "reproduzido: apagar 50 em Caixas e dar Enter grava 50 cx e 400 un. Certo: apagar o campo digitado limpa o calculado; sem nenhuma quantidade, não grava e pede uma. Sobe para alta: grava, sem avisar, o número que a pessoa apagou; não é crítica porque os campos ainda mostram 400 un."
+    },
+    {
+     "quando": "2026-12-26T13:02:15.672Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -17622,11 +17758,11 @@
    "tela": "separacao",
    "titulo": "Item fora da pré: a mensagem da conta fica do número pela metade (\"1 unidades dão 0,13 caixas: ficam 1 caixas\") com 16 un e 2 cx certas nos campos",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:32.366Z",
-   "atualizado": "2026-12-26T12:50:04.403Z",
+   "atualizado": "2026-12-26T13:02:15.767Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:32.366Z",
@@ -17641,6 +17777,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). A gravação está certa (16 un, 2 cx); só a frase velha fica."
+    },
+    {
+     "quando": "2026-12-26T13:02:15.767Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -17658,11 +17802,11 @@
    "tela": "triagem",
    "titulo": "PDF revisado, Manter as antigas: a mensagem fica verde, \"Nada novo · 1 repetidos ignorados · totais conferidos\", sem dizer que 2 linhas do PDF são diferentes do dia",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:32.442Z",
-   "atualizado": "2026-12-26T12:46:24.879Z",
+   "atualizado": "2026-12-26T13:02:15.861Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:32.442Z",
@@ -17677,6 +17821,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Certo: sem verde e dizendo quantas linhas do PDF novo não foram usadas; vale para Manter as antigas, Esc e também enquanto a janela está aberta (hoje a mensagem verde já aparece atrás dela)."
+    },
+    {
+     "quando": "2026-12-26T13:02:15.861Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -17694,11 +17846,11 @@
    "tela": "triagem",
    "titulo": "PDF revisado, Usar as quantidades novas: um Ctrl+Z na Triagem volta as quantidades do PDF velho (contra a decisão do F-023)",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:32.516Z",
-   "atualizado": "2026-12-26T12:46:25.145Z",
+   "atualizado": "2026-12-26T13:02:15.966Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:32.516Z",
@@ -17713,6 +17865,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). F-023 é decisão do dono (25/12): Ctrl+Z nunca desfaz importação. undoZerar depois de aplicar as quantidades novas."
+    },
+    {
+     "quando": "2026-12-26T13:02:15.966Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -17731,11 +17891,11 @@
    "tela": "painel",
    "titulo": "Painel não alerta falta de caixas em Unitário de peso fixo (F-306 só cobre o Unitário comum)",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:32.589Z",
-   "atualizado": "2026-12-26T12:47:27.129Z",
+   "atualizado": "2026-12-26T13:02:16.062Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:32.589Z",
@@ -17750,6 +17910,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). A Triagem diz FALTAM 31 cx e o Painel cala. Certo: o mesmo alerta."
+    },
+    {
+     "quando": "2026-12-26T13:02:16.062Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -17916,11 +18084,11 @@
    "tela": "triagem",
    "titulo": "Importar PDFs pelo botão do Painel: depois de importar, o cursor fica perdido no começo da página e o 1º Tab cai na data do Turno",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:32.969Z",
-   "atualizado": "2026-12-26T12:46:25.638Z",
+   "atualizado": "2026-12-26T13:02:16.154Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:32.969Z",
@@ -17941,6 +18109,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Vale para importar e para desistir da escolha do arquivo. Certo: cursor no botão Importar PDFs da Triagem, como já acontece quando se importa por lá (tri-importar-pela-triagem-foco). Se abrir a pergunta \"Que turno é este?\", o cursor vai para ela e volta ao botão depois."
+    },
+    {
+     "quando": "2026-12-26T13:02:16.154Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -18185,11 +18361,11 @@
    "tela": "expedicao",
    "titulo": "Corrigir a data do Turno quando o dia antigo já foi fechado deixa o peso nos dois dias e muda o dia fechado",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:41.461Z",
-   "atualizado": "2026-12-26T12:49:26.325Z",
+   "atualizado": "2026-12-26T13:02:16.249Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:41.461Z",
@@ -18210,6 +18386,14 @@
      "status": "aberto",
      "por": "juiz",
      "nota": "O mesmo vale para o Controle de pedidos do dia fechado (ver a nota do Juiz no F-381): a cópia guardada do dia fechado deve incluir as linhas dele em M.cp."
+    },
+    {
+     "quando": "2026-12-26T13:02:16.249Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -18227,11 +18411,11 @@
    "tela": "expedicao",
    "titulo": "Pedido da noite seguinte entra no dia já fechado antes de a pessoa responder 'Turno novo': a loja nova fica lançada nos dois dias",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:41.539Z",
-   "atualizado": "2026-12-26T12:47:27.836Z",
+   "atualizado": "2026-12-26T13:02:16.358Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:41.539Z",
@@ -18246,6 +18430,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Mesma causa do F-379: a sincronização da Expedição roda no dia fechado antes da resposta. A cópia do dia fechado resolve os dois; só esperar a janela não resolve o F-379."
+    },
+    {
+     "quando": "2026-12-26T13:02:16.358Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -18263,11 +18455,11 @@
    "tela": "cpedidos",
    "titulo": "Corrigir a data do Turno depois de enviar ao Controle de pedidos deixa o mesmo pedido nos dois dias e dobra a semana",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:41.618Z",
-   "atualizado": "2026-12-26T12:49:26.244Z",
+   "atualizado": "2026-12-26T13:02:16.454Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:41.618Z",
@@ -18288,6 +18480,14 @@
      "status": "aberto",
      "por": "juiz",
      "nota": "Prova do Juiz: se o envio ao Controle acontece enquanto o turno novo ainda está com a data do dia fechado, as linhas do dia fechado são trocadas pelas do turno novo (18/12 passou de 146 linhas para 1), e corrigir a data não as traz de volta. O conserto precisa devolver as linhas do dia fechado, além de mudar a data das novas."
+    },
+    {
+     "quando": "2026-12-26T13:02:16.454Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -18305,11 +18505,11 @@
    "tela": "expedicao",
    "titulo": "KG apagado e trazido de volta pelo 'Puxar do dia do app' fica parado: o próximo lote pesado não entra na Expedição",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:41.695Z",
-   "atualizado": "2026-12-26T12:46:26.980Z",
+   "atualizado": "2026-12-26T13:02:16.553Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:41.695Z",
@@ -18324,6 +18524,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Criado pelo conserto do F-327. Certo: quando a loja recebe KG por Puxar, Importar memória ou digitação, a marca apagado sai e o KG volta a seguir a Pesagem."
+    },
+    {
+     "quando": "2026-12-26T13:02:16.553Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -18341,11 +18549,11 @@
    "tela": "expedicao",
    "titulo": "KG digitado na loja errada e apagado na hora: o peso daquela loja nunca mais entra na Expedição",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:41.774Z",
-   "atualizado": "2026-12-26T12:46:27.371Z",
+   "atualizado": "2026-12-26T13:02:16.650Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:41.774Z",
@@ -18366,6 +18574,14 @@
       ]
      },
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Criado pelo conserto do F-327. Certo: só marcar apagado quando o app já tinha posto KG naquela loja; apagar um número digitado à mão numa loja sem peso não marca nada. Alta em vez de crítica: a Expedição mostra o alerta PESOS SEM KG na loja, então quem confere vê, mas não descobre a causa."
+    },
+    {
+     "quando": "2026-12-26T13:02:16.650Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -18383,11 +18599,11 @@
    "tela": "divergencias",
    "titulo": "Trazer a planilha de Divergências perde uma de duas reclamações do mesmo produto, nota e loja (Peso e Avaria)",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:41.846Z",
-   "atualizado": "2026-12-26T12:46:27.767Z",
+   "atualizado": "2026-12-26T13:02:16.746Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:41.846Z",
@@ -18402,6 +18618,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). F-330 incompleto. Certo: 5 entram. Incluir o tipo na comparação e contar repetidas: duas linhas iguais na mesma planilha são duas reclamações; só é \"já existia\" a que casa, uma a uma, com o que estava no app antes."
+    },
+    {
+     "quando": "2026-12-26T13:02:16.746Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -18419,11 +18643,11 @@
    "tela": "divergencias",
    "titulo": "Reclamação sem GTIN aberta e salva fica dobrada quando a mesma planilha é trazida de novo",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:41.926Z",
-   "atualizado": "2026-12-26T12:46:28.055Z",
+   "atualizado": "2026-12-26T13:02:16.852Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:41.926Z",
@@ -18438,6 +18662,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Criado pelo conserto do F-330. Certo: o GTIN só desempata quando os dois lados têm; se falta num deles, vale nota + loja + data + código (ou nome, sem código) + tipo."
+    },
+    {
+     "quando": "2026-12-26T13:02:16.852Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -18456,11 +18688,11 @@
    "tela": "rendimento",
    "titulo": "Rendimento: a 2ª peça do mesmo tipo na noite substitui a 1ª na Expedição e nos cálculos salvos",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:42.009Z",
-   "atualizado": "2026-12-26T12:46:28.168Z",
+   "atualizado": "2026-12-26T13:02:16.955Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:42.009Z",
@@ -18475,6 +18707,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Expectativa certa no resultado (as duas peças ficam), mas o conserto não é desfazer o F-332: a janela \"Voltar ao padrão\" diz que peso, custo e data ficam, então é a MESMA peça e o cálculo continua sendo um só. Certo: um botão Nova peça (cálculo novo, sem loja, sem quem separou, peso vazio) e, ao Atualizar na Expedição com peso E loja diferentes do que foi lançado, perguntar se é a mesma peça ou outra."
+    },
+    {
+     "quando": "2026-12-26T13:02:16.955Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -18534,11 +18774,11 @@
    "tela": "expedicao",
    "titulo": "Depois da pergunta do KG (24,925 ou 24.925) o cursor some: o próximo número digitado se perde e são 51 Tabs para voltar",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:42.176Z",
-   "atualizado": "2026-12-26T12:46:28.566Z",
+   "atualizado": "2026-12-26T13:02:17.056Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:42.176Z",
@@ -18553,6 +18793,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Certo: depois de responder, o cursor vai para onde a tecla levaria (o KG da loja seguinte); com Cancelar ou Esc, volta ao KG da mesma loja, porque o número não foi aceito."
+    },
+    {
+     "quando": "2026-12-26T13:02:17.056Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -18718,11 +18966,11 @@
    "tela": "relatorios",
    "titulo": "Lote com peso líquido negativo: Expedição mostra 300,08 kg e Painel, Controle de pedidos e Relatórios mostram 294,4",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:42.555Z",
-   "atualizado": "2026-12-26T12:46:28.880Z",
+   "atualizado": "2026-12-26T13:02:17.148Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:42.555Z",
@@ -18737,6 +18985,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). F-325 incompleto. Certo: líquido zero ou negativo é erro de digitação e conta como lote não pesado em todo lugar: Painel 300,08 e 1 de 43 pesadas; Controle com \"Falta pesar\" e enviado vazio (hoje sai −5,71 e \"Não enviado\", que vira ruptura); Relatórios 300 kg. Na Pesagem e na Memória o lote continua aparecendo, marcado como erro."
+    },
+    {
+     "quando": "2026-12-26T13:02:17.148Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
@@ -18754,11 +19010,11 @@
    "tela": "inventario",
    "titulo": "Inventário: corrigir o código apaga o fornecedor digitado à mão e as caixas deixam de ser descontadas",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:42.629Z",
-   "atualizado": "2026-12-26T12:46:29.405Z",
+   "atualizado": "2026-12-26T13:02:17.239Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:42.629Z",
@@ -18773,6 +19029,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Certo: ao trocar o código, limpar só o fornecedor que o app preencheu; o digitado à mão fica e busca a tara no código novo (FC, 2 kg, líquido 480). Se o fornecedor digitado não existe no código novo, manter e avisar que falta a tara."
+    },
+    {
+     "quando": "2026-12-26T13:02:17.239Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R01",
+     "nota": "v0.29.43 na branch de trabalho; cenário do achado passa. Falta o Juiz verificar."
     }
    ],
    "ref": [
