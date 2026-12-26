@@ -1,6 +1,6 @@
 {
  "nome": "Diabo: F5 com a pergunta 'Que turno é este?' aberta",
- "objetivo": "De madrugada, com 18/12 fechado e pesado, entra o pedido da próxima noite; a pessoa aperta F5 com a pergunta na tela; depois corrige a data para 19/12: o dia 18 fechado tem de voltar igual e o pedido ficar só em 19/12",
+ "objetivo": "De madrugada, com 18/12 fechado e pesado, entra o pedido da próxima noite; a pessoa aperta F5 com a pergunta na tela; a pergunta volta e ela responde Turno novo (19/12): o dia 18 fechado tem de ficar igual e o pedido só em 19/12",
  "relogio": "2026-12-19T06:30:00",
  "tela": "#triagem",
  "prep": [
@@ -64,20 +64,11 @@
    "mostrar": "'turno '+S.turno+' | 18/12: '+calcExp(expDia('2026-12-18')||{L:{}}).T.kg+' kg, lojas '+Object.keys((expDia('2026-12-18')||{L:{}}).L)+' | 19/12: '+calcExp(expDia('2026-12-19')||{L:{}}).T.kg+' kg, lojas '+Object.keys((expDia('2026-12-19')||{L:{}}).L)+' janela='+($('modal').hidden?'nenhuma':$('mbox').innerText.slice(0,40))"
   },
   {
-   "tecla": "Tab",
-   "ate": {
-    "foco": {
-     "seletor": "#turno"
+   "conferir": {
+    "janela": {
+     "contem": "Que turno"
     }
-   },
-   "max": 60
-  },
-  {
-   "tecla": "ArrowLeft",
-   "vezes": 3
-  },
-  {
-   "digitar": "12192026"
+   }
   },
   {
    "tecla": "Enter"

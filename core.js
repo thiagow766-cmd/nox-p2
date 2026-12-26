@@ -299,7 +299,7 @@ function desfazer() {
 window.addEventListener('hashchange', () => { if (UNDO.t) undoMarcar(); });   // o que ficou pendente é da tela anterior
 window.addEventListener('keydown', e => {
   if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || (e.key !== 'z' && e.key !== 'Z')) return;
-  const a = document.activeElement; if (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return;   // dentro do campo: o desfazer do próprio campo
+  const a = document.activeElement; if (a && (a.isContentEditable || (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !/^(checkbox|radio)$/.test(a.type)))) return;   // dentro do campo: o desfazer do próprio campo; a caixinha não tem um (F-371, 26/12)
   if ((typeof SEG !== 'undefined' && SEG.travado) || document.body.classList.contains('segon') || !$('modal').hidden) return;
   if (typeof acNivel === 'function' && typeof telaAtual !== 'undefined' && acNivel(telaAtual) < 2) { aviso('Nesta tela você só consulta: o Ctrl+Z não desfaz.'); return; }   // F-026
   e.preventDefault(); desfazer();
@@ -639,11 +639,11 @@ function painel() {
     tot.cx += cx; tot.cheios += ch; resumo.push([g[0], l.length, cx, ch, temKg ? kg : '', env, g[1] === 'peso' && pesadas.length < pTot ? pesadas.length + ' de ' + pTot + ' pesadas' : '']);
   });
   const cls = T.length - grp.vazio.length, pOk = pesadas.length;
-  const empL = T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), cOk = empL.filter(empOk).length;
+  const emp = empConta();
   const passos = [
     { t: '1. Importou pedidos', ok: S.recs.length > 0, det: S.recs.length ? nPre + ' pré-transferências de ' + nL + ' lojas · ' + T.length + ' produtos' : 'nada importado', ir: 'triagem' },
     { t: '2. Classificou', ok: T.length > 0 && cls >= T.length, and: cls > 0 && cls < T.length, det: T.length ? cls + ' de ' + T.length + ' produtos (Peso ' + grp.peso.length + ' · Unitário ' + grp.unidade.length + ' · peso fixo ' + grp.fixo.length + ' · Não separar ' + grp.nao_separar.length + ')' : '—', ir: 'triagem' },
-    { t: '3. Empilhador conferiu', ok: empL.length > 0 && cOk >= empL.length, and: cOk > 0 && cOk < empL.length, det: empL.length ? cOk + ' de ' + empL.length + ' produtos conferidos' : '—', ir: 'empilhador' },
+    { t: '3. Empilhador conferiu', ok: emp.tot > 0 && emp.ok >= emp.tot, and: emp.ok > 0 && emp.ok < emp.tot, det: emp.tot ? emp.ok + ' de ' + emp.tot + ' produtos conferidos' : '—', ir: 'empilhador' },
     { t: '4. Separação das lojas', ok: false, and: Object.keys(S.fs).length > 0, det: Object.keys(S.fs).length ? Object.keys(S.fs).length + ' linhas anotadas' : 'anote na tela Separação ou imprima a folha', ir: 'separacao' },
     { t: '5. Pesou', ok: (pTot > 0 && pOk >= pTot) || (cls > 0 && !grp.peso.length), and: pOk > 0 && pOk < pTot, det: !T.length ? '—' : pTot ? pOk + ' de ' + pTot + ' linhas da pesagem' : (grp.peso.length ? '—' : 'sem produtos de peso hoje'), ir: 'peso' },
     { t: '6. Gerou a memória', ok: !!S.mcTs && !memoriaVelha(), det: memoriaVelha() ? 'a pesagem mudou depois de ' + S.mcTs + ': gere de novo' : S.mcTs ? 'gerada em ' + S.mcTs : 'depois que a pesagem estiver completa', ir: 'memoria' }];
@@ -653,11 +653,11 @@ function painel() {
   const alertas = [];
   const ult = M.hm.length ? M.hm[M.hm.length - 1][0] : '', visto = {};
   M.hm.slice().reverse().forEach(r => { if (r[0] === ult && r[11] && !visto[r[1]]) { visto[r[1]] = 1; const v = r[7] !== '' && Number(r[7]) !== 0 ? Number(r[7]) : Number(r[10]); alertas.push(['bad', 'Caixa mudou ' + (v > 0 ? '+' : '') + Math.round(v * 100) + '%', r[1] + ' ' + r[2], 'Conferir com o fornecedor; se for caixa nova, trocar a média (' + ult + ')']); } });
-  LP.forEach(g => g.linhas.forEach(x => { const q = 'Loja ' + x.loja + ' · pré ' + x.pre + ' · ' + x.cod + ' ' + x.prod;
+  LP.forEach(g => g.linhas.forEach(x => { const q = 'Loja ' + x.loja + ' · pré ' + x.pre + ' · ' + codTela(x.cod) + ' ' + x.prod;
     if (x.st === 'neg') alertas.push(['bad', 'Peso líquido negativo', q, 'Conferir tara do palete, da caixa e da embalagem']); else if (x.st === 'fora') alertas.push(['warn', x.semMedia ? 'Peso estranho por caixa' : 'Peso fora de 10%', q, 'Pesar de novo ou conferir a quantidade de caixas']); }));
   grp.unidade.concat(grp.fixo).forEach(i => { const p = i.calc && i.calc.aviso ? i.calc.aviso.precisa : i.calc && i.calc.cx; const desceu = vaz(i.caixas) ? i.desc : i.caixas; if (!vaz(desceu) && p > Number(desceu)) alertas.push(['warn', 'Faltam ' + cxTxt(Math.round((p - Number(desceu)) * 100) / 100) + ' cx', i.prod, 'Conferir as caixas que desceram']); });
-  grp.peso.forEach(i => { if (vaz(i.caixas) || !pos(i.kgcx)) return; const a = alocar({ lojas: i.lojas, kg: i.kg, aj: i.aj, kgcx: i.kgcx, caixas: 0, lay: 0 }); if (a.precisa > Number(i.caixas)) alertas.push(['warn', 'Faltam ' + (a.precisa - Number(i.caixas)) + ' cx', i.cod + ' ' + i.prod, 'Desceram ' + Number(i.caixas) + ' de ' + a.precisa + ' caixas do pedido']); });
-  const pend = []; T.forEach(i => { if (i.tipo !== 'peso' && i.tipo !== 'unidade') return; const f = faltaCadastro(i); if (f) pend.push([i.cod, i.prod, i.tipo === 'peso' ? 'Peso' : pesoFixo(i) ? 'Unitário · peso fixo' : 'Unitário', f]); });
+  grp.peso.forEach(i => { if (vaz(i.caixas) || !pos(i.kgcx)) return; const a = alocar({ lojas: i.lojas, kg: i.kg, aj: i.aj, kgcx: i.kgcx, caixas: 0, lay: 0 }); if (a.precisa > Number(i.caixas)) alertas.push(['warn', 'Faltam ' + (a.precisa - Number(i.caixas)) + ' cx', codTela(i.cod) + ' ' + i.prod, 'Desceram ' + Number(i.caixas) + ' de ' + a.precisa + ' caixas do pedido']); });
+  const pend = []; T.forEach(i => { if (i.tipo !== 'peso' && i.tipo !== 'unidade') return; const f = faltaCadastro(i); if (f) pend.push([codTela(i.cod), i.prod, i.tipo === 'peso' ? 'Peso' : pesoFixo(i) ? 'Unitário · peso fixo' : 'Unitário', f]); });
   return { nPre, nL, nP: T.length, resumo, tot, passos, alertas, pend, grp };
 }
 
@@ -749,13 +749,16 @@ function turnoRelogio() {
 }
 if (typeof window !== 'undefined' && window.addEventListener) { setInterval(turnoRelogio, 60 * 1000); window.addEventListener('focus', turnoRelogio); }
 /** A data entra com o primeiro pedido do turno (pré ou atacado). */
-function datarTurno() { if (!S.turnoFixo) { S.turno = turnoHoje(); S.turnoFixo = true; if (turnoJaFechado(S.turno)) setTimeout(perguntarTurno, 0); } }
+function datarTurno() { if (!S.turnoFixo) { S.turno = turnoHoje(); S.turnoFixo = true; if (turnoJaFechado(S.turno)) { S.turnoPerg = S.turno; setTimeout(() => quandoLivre(perguntarTurno), 0); } } }
 function turnoJaFechado(t) { return (M.hist || []).some(h => h.turno === br(t)); }
 function diaSeguinte(iso) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10); }
+/** A pergunta fica aberta até alguém responder: Esc não fecha, e depois do F5 (ou da senha) ela volta (F-429, 26/12). A resposta não se desfaz com Ctrl+Z (F-431). */
 function perguntarTurno() {
+  if (S.turnoPerg !== S.turno || !turnoJaFechado(S.turno)) { if (S.turnoPerg) { delete S.turnoPerg; mudou(); } return; }
   const atual = S.turno; let novo = diaSeguinte(atual); for (let k = 0; k < 7 && turnoJaFechado(novo); k++) novo = diaSeguinte(novo);
   janela('Que turno é este?', '<p>O turno de <b>' + br(atual) + '</b> já foi fechado com o Novo dia.</p><p class="hint">Se este pedido é da próxima noite, escolha o turno novo. Se for o mesmo turno sendo refeito, a memória guardada no fechamento não muda sem a senha do administrador.</p>',
-    [['Turno novo: ' + br(novo), 'pri', () => { if (typeof limparAutoDia === 'function') limparAutoDia(S.turno); S.turno = novo; mudou(); desenhar(); }], ['É o mesmo turno de ' + br(atual), '', null]], 0);
+    [['Turno novo: ' + br(novo), 'pri', () => { if (typeof limparAutoDia === 'function') limparAutoDia(S.turno); S.turno = novo; delete S.turnoPerg; mudou(); undoZerar(); desenhar(); }], ['É o mesmo turno de ' + br(atual), '', () => { delete S.turnoPerg; mudou(); undoZerar(); }]], 0);
+  $('modal').dataset.preso = '1'; $('modal').dataset.diz = 'Escolha de que turno é este pedido.';
 }
 /** O atacado chegou antes da pré: o que foi decidido para ele (caixas, lojas fora, Não separar, Conferido, Quem desceu, Quem fez este item) vai para a linha própria
     (código + '-AT') e o produto da pré começa limpo (F-349, 26/12). */

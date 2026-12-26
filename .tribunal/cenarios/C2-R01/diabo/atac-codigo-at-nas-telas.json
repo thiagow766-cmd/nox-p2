@@ -213,14 +213,14 @@
    }
   },
   {
-   "mostrar": "'Controle: '+JSON.stringify(M.cp.map(r=>r[6]))"
+   "mostrar": "'planilha do Controle: '+JSON.stringify(XLSX.utils.sheet_to_json(XLSX.read(planilhaCp(),{type:'array'}).Sheets['Pedido x Enviado'],{header:1}).slice(1).map(r=>r[6]))"
   },
   {
    "mostrar": "'folhas com -AT: '+Object.keys(FOLHAS).filter(k=>{try{return /-AT\\b/.test(JSON.stringify(FOLHAS[k].fazer()))}catch(e){return false}}).join(',')"
   },
   {
    "conferir": {
-    "js": "!M.cp.some(r=>/-AT$/.test(r[6]))"
+    "js": "!/-AT\\b/.test(JSON.stringify(XLSX.utils.sheet_to_json(XLSX.read(planilhaCp(),{type:'array'}).Sheets['Pedido x Enviado'],{header:1})))"
    }
   },
   {

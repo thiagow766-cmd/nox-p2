@@ -25,33 +25,33 @@ TELAS.painel = function () {
 /* ---------- Empilhador ---------- */
 let empModo = 'det';
 TELAS.empilhador = function () {
-  const T = itens(), U = T.filter(i => i.tipo === 'unidade'), P = T.filter(i => i.tipo === 'peso'), todos = U.concat(P), F = empFora(), ok = todos.filter(empOk).length;
+  const T = itens(), U = T.filter(i => i.tipo === 'unidade'), P = T.filter(i => i.tipo === 'peso'), todos = U.concat(P), F = empFora(), cta = empConta();
   let h = topo('Empilhador', 'Relatório de separação e conferência: quantidade a descer em caixas e montagem dos pallets.',
     '<div class="bar" style="margin:0"><button class="bt" id="empCp" title="Copia os códigos de todos os produtos do empilhador (um por linha)">Copiar códigos</button><button class="bt" id="ajTopo">+ Ajudante do empilhador</button><div class="seg" id="empModo"><button data-m="det" class="' + (empModo === 'det' ? 'on' : '') + '">Detalhado</button><button data-m="pal" class="' + (empModo === 'pal' ? 'on' : '') + '">Só pallets</button></div></div>');
   if (!todos.length && !F.length) { $('v-empilhador').innerHTML = h + semDados(S.recs.length ? 'Classifique os produtos como Unitário ou Peso na Triagem.' : undefined); return; }
-  h += '<p><b class="' + (ok >= todos.length ? '' : '') + '">Conferidos pelo empilhador: ' + ok + ' de ' + todos.length + ' produtos</b></p>';
+  h += '<p><b>Conferidos pelo empilhador: ' + cta.ok + ' de ' + cta.tot + ' produtos</b></p>';
   if (empModo === 'pal') {
     const lin = todos.map(soDividido).concat(F.map(o => Object.assign({}, o, { prod: o.prod + ' (fora da pré)' }))).map(i => { const t = palCurto(i.calc); return { i, t, o: t === null ? -1 : i.calc.cx / i.calc.P }; }).sort((a, b) => b.o - a.o);
     const ch = lin.reduce((t, x) => t + (x.i.calc.P ? x.i.calc.n : 0), 0), inc = lin.filter(x => x.i.calc.P && x.i.calc.rest).length;
-    h += '<div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th>Pallets</th><th>Quem desceu</th><th>Conferido</th></tr></thead><tbody>' + lin.map(x => '<tr><td>' + esc(x.i.cod) + '</td><td class="w">' + esc(x.i.prod) + '</td><td' + (x.t === null ? ' class="bd"' : '') + '><b>' + esc(x.t === null ? (x.i.calc.cx == null ? (x.i.tipo === 'peso' ? 'falta caixas ou kg/cx' : 'falta Un/cx') : 'falta amarração/altura') : x.t) + '</b></td>' + (x.i.chave ? '<td>—</td>' : desceuTd(x.i.cod)) + '<td><input type="checkbox" data-emp="' + esc(x.i.chave || x.i.cod) + '"' + (empOk(x.i) ? ' checked' : '') + ' aria-label="Conferido"></td></tr>').join('') +
+    h += '<div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th>Pallets</th><th>Quem desceu</th><th>Conferido</th></tr></thead><tbody>' + lin.map(x => '<tr><td>' + esc(codTela(x.i.cod)) + '</td><td class="w">' + esc(x.i.prod) + '</td><td' + (x.t === null ? ' class="bd"' : '') + '><b>' + esc(x.t === null ? (x.i.calc.cx == null ? (x.i.tipo === 'peso' ? 'falta caixas ou kg/cx' : 'falta Un/cx') : 'falta amarração/altura') : x.t) + '</b></td>' + (x.i.chave ? '<td>—</td>' : desceuTd(x.i.cod)) + '<td><input type="checkbox" data-emp="' + esc(x.i.chave || x.i.cod) + '"' + (empOk(x.i) ? ' checked' : '') + ' aria-label="Conferido"></td></tr>').join('') +
       '<tr class="tot"><td>TOTAL</td><td>' + lin.length + ' produtos</td><td>' + ch + ' pallets' + (inc ? ' + ' + inc + ' incompletos' : '') + '</td><td></td><td></td></tr></tbody></table></div>';
   } else {
     let tP = 0, tC = 0;
     [['Unitário', U], ['Peso', P]].forEach(g => {
       if (!g[1].length) return; let sP = 0, sC = 0;
       h += '<h2>' + g[0] + '</h2><div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th class="n">Pedido</th><th class="n">Caixas a descer</th><th>Pallets (amarração)</th><th>Quem desceu</th><th>Conferido</th></tr></thead><tbody>' +
-        g[1].map(soDividido).map(i => { sP += i.total; sC += i.calc.cx || 0; return '<tr' + '' + '><td>' + esc(i.cod) + '</td><td class="w">' + esc(i.prod) + '</td><td class="n">' + nf(i.total) + ' ' + unid(i) + '</td><td class="n"><b class="big">' + (i.calc.cx == null ? '—' : nf(i.calc.cx)) + '</b></td><td class="palAm">' + esc(i.calc.cx == null ? (i.tipo === 'peso' ? 'falta caixas que desceram ou kg/cx' : 'falta Un/cx') : palTxt(i.calc, i.lay, i.alt) || 'falta amarração') + '</td>' + desceuTd(i.cod) + '<td><input type="checkbox" data-emp="' + esc(i.cod) + '"' + (empOk(i) ? ' checked' : '') + ' aria-label="Conferido"></td></tr>'; }).join('') +
+        g[1].map(soDividido).map(i => { sP += i.total; sC += i.calc.cx || 0; return '<tr><td>' + esc(codTela(i.cod)) + '</td><td class="w">' + esc(i.prod) + '</td><td class="n">' + nf(i.total) + ' ' + unid(i) + '</td><td class="n"><b class="big">' + (i.calc.cx == null ? '—' : nf(i.calc.cx)) + '</b></td><td class="palAm">' + esc(i.calc.cx == null ? (i.tipo === 'peso' ? 'falta caixas que desceram ou kg/cx' : 'falta Un/cx') : palTxt(i.calc, i.lay, i.alt) || 'falta amarração') + '</td>' + desceuTd(i.cod) + '<td><input type="checkbox" data-emp="' + esc(i.cod) + '"' + (empOk(i) ? ' checked' : '') + ' aria-label="Conferido"></td></tr>'; }).join('') +
         '<tr class="tot"><td>Subtotal ' + g[0] + '</td><td></td><td class="n">' + somaPedido(g[1]) + '</td><td class="n">' + nf(sC) + '</td><td></td><td></td><td></td></tr></tbody></table></div>';
       tP += sP; tC += sC;
     });
     if (F.length) { const sf = F.reduce((a, o) => a + (o.calc.cx || 0), 0); tC += sf;
       h += '<h2>Fora da pré</h2><div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th>Pedido</th><th class="n">Caixas a descer</th><th>Pallets (amarração)</th><th>Conferido</th></tr></thead><tbody>' + F.map(o => '<tr><td>' + esc(o.cod) + '</td><td class="w">' + esc(o.prod) + '</td><td>' + esc(foraPedido(o)) + '</td><td class="n"><b class="big">' + (o.calc.cx == null ? '—' : nf(o.calc.cx)) + '</b></td><td class="palAm">' + esc(foraPallets(o)) + '</td><td><input type="checkbox" data-emp="' + esc(o.chave) + '"' + (empOk(o) ? ' checked' : '') + ' aria-label="Conferido"></td></tr>').join('') +
         '<tr class="tot"><td>Subtotal Fora da pré</td><td></td><td></td><td class="n">' + nf(sf) + '</td><td></td><td></td></tr></tbody></table></div>'; }
-    h += '<p><b>Total geral: ' + nf(tC) + ' caixas</b></p>';
+    h += '<p><b>' + empTotalTxt(tC, empSobra(todos)) + '</b></p>';
   }
   $('v-empilhador').innerHTML = h + ajudaHtml() + dlDesceu() + '<p class="hint">Quem desceu: digite o nome (o começo basta; vírgula para mais de um). Os pallets do produto contam ponto para quem desceu. <b>+</b> = ressuprimento: quando outra pessoa precisou descer mais pallets para completar a demanda, anote “NOME desceu mais N pallets” — esses pallets vão para ela e saem da conta de quem começou.</p>';
 };
-$('v-empilhador').addEventListener('click', e => { if (e.target.closest('#empCp')) { const T = itens(); copiarCodigos(codigosValidos(T.filter(i => i.tipo === 'unidade').concat(T.filter(i => i.tipo === 'peso'), S.fora || [])), 'empilhador'); return; } const b = e.target.closest('#empModo [data-m]'); if (b) { empModo = b.dataset.m; desenhar(); } });
+$('v-empilhador').addEventListener('click', e => { if (e.target.closest('#empCp')) { const T = itens(), L = T.filter(i => i.tipo === 'unidade').concat(T.filter(i => i.tipo === 'peso'), S.fora || []); copiarCodigos(codigosValidos(L), 'empilhador', semCodigo(L)); return; } const b = e.target.closest('#empModo [data-m]'); if (b) { empModo = b.dataset.m; desenhar(); } });
 $('v-empilhador').addEventListener('change', e => { const c = e.target.dataset.emp; if (!c) return; const x = empFora().find(o => o.chave === c) || itens().find(i => i.cod === c); S.empQ = S.empQ || {}; if (e.target.checked) { S.emp[c] = 1; if (x) S.empQ[c] = empSig(x); } else { delete S.emp[c]; delete S.empQ[c]; } mudou(); desenhar(); });
 
 /* Ajudante do empilhador (pedido do dono, 25/12): quadro separado de "Quem desceu", com pontuação própria. */
@@ -377,14 +377,19 @@ function focarBotao(id) {
    "Copiar códigos" da Triagem e do Empilhador. O fora da pré vai com o unitário; o que não vai ser separado fica de fora. */
 let copLoja = '';
 /** Só códigos do sistema: tira o "-AT" do atacado e deixa de fora os itens sem código (o app inventa um para eles). */
-const codigosValidos = L => [...new Set(L.map(x => s_(x.cod).replace(/-AT$/, '')).filter(c => /^\d+$/.test(c)))];
-function codigosLoja(g, tipo) {
-  return codigosValidos(tipo === 'p' ? g.P : g.U.concat(g.A, g.F));   // o atacado vai com o unitário
+const codigosValidos = L => { const ref = codsDeRef(); return [...new Set(L.filter(x => !ref(x.cod)).map(x => s_(x.cod).replace(/-AT$/, '')).filter(c => /^\d+$/.test(c)))]; };
+/** Atacado sem PLU no PDF: o código que está na linha é a referência do fornecedor, não o Cód. interno (F-363, 26/12). */
+function codsDeRef() {
+  const R = new Set(Object.values(S.atac || {}).flatMap(A => A.itens.filter(p => !p.plu && (!p.ref || p.cod === p.ref)).map(p => p.cod))); if (!R.size) return () => false;
+  const pre = codsDaPre(); return c => { c = s_(c); return ehAtac(c) ? R.has(c.replace(/-AT$/, '')) : R.has(c) && !pre.has(c); };
 }
+const semCodigo = L => { const ref = codsDeRef(); return new Set(L.filter(x => ref(x.cod) || !/^\d+$/.test(s_(x.cod).replace(/-AT$/, ''))).map(x => s_(x.cod) || s_(x.prod))).size; };
+const itensCopia = (g, tipo) => tipo === 'p' ? g.P : g.U.concat(g.A, g.F);   // o atacado vai com o unitário
+const codigosLoja = (g, tipo) => codigosValidos(itensCopia(g, tipo));
 function barraCodigos(D) {
   const L = D.filter(g => g.U.length || g.A.length || g.P.length || g.F.length || g.X.length || g.loja === sepLoja); if (!L.length) return '';
   const g = L.find(x => x.loja === (sepLoja !== '*' ? sepLoja : copLoja)) || L[0]; copLoja = g.loja;
-  const bt = (tipo, rot) => { const n = codigosLoja(g, tipo).length; return '<button class="bt" data-cpcod="' + tipo + '"' + (n ? '' : ' disabled') + '>Copiar ' + rot + ' (' + n + ')</button>'; };
+  const bt = (tipo, rot) => { const n = codigosLoja(g, tipo).length; return '<button class="bt" data-cpcod="' + tipo + '"' + (n || semCodigo(itensCopia(g, tipo)) ? '' : ' disabled') + '>Copiar ' + rot + ' (' + n + ')</button>'; };
   return '<div class="card" style="margin-bottom:12px"><div class="bd bar" style="margin:0;padding:10px 14px;flex-wrap:wrap;align-items:center"><b>Copiar códigos da loja</b>' +
     '<select class="in" id="copLoja" aria-label="Loja para copiar os códigos">' + L.map(x => '<option value="' + esc(x.loja) + '"' + (x.loja === g.loja ? ' selected' : '') + '>Loja ' + esc(x.loja) + '</option>').join('') + '</select>' +
     bt('u', 'unitário') + bt('p', 'peso') + '</div></div>';
@@ -392,7 +397,7 @@ function barraCodigos(D) {
 $('v-separacao').addEventListener('change', e => { if (e.target.id !== 'copLoja') return; copLoja = e.target.value; if (sepLoja !== '*') sepLoja = copLoja; desenhar(); const s = $('copLoja'); if (s) s.focus(); });
 $('v-separacao').addEventListener('click', e => {
   const b = e.target.closest('[data-cpcod]'); if (!b) return; const g = dadosSeparacao().find(x => x.loja === $('copLoja').value); if (!g) return;
-  copiarCodigos(codigosLoja(g, b.dataset.cpcod), 'loja ' + g.loja + ', ' + (b.dataset.cpcod === 'p' ? 'peso' : 'unitário'));
+  copiarCodigos(codigosLoja(g, b.dataset.cpcod), 'loja ' + g.loja + ', ' + (b.dataset.cpcod === 'p' ? 'peso' : 'unitário'), semCodigo(itensCopia(g, b.dataset.cpcod)));
 });
 $('v-painel').addEventListener('click', e => { if (e.target.id !== 'pnImportar') return; 
   window.addEventListener('hashchange', () => setTimeout(() => { const b = document.querySelector('label[for="arq"]'), a = document.activeElement; if (b && (!a || a === document.body)) b.focus(); }, 0), { once: true });

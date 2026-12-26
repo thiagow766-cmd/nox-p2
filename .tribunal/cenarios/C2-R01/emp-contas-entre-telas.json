@@ -1,6 +1,6 @@
 {
  "nome": "emp-contas-entre-telas",
- "objetivo": "Desceram 500 caixas de um produto que pede 431: \"caixas a descer\" tem de ser o mesmo número no Painel, na Triagem, no Resumo do dia, no Empilhador (tela e folha), na Separação e nos Pallets 3D",
+ "objetivo": "Painel e Empilhador podem dar números diferentes quando desceram mais caixas que o pedido; o Empilhador tem de dizer que o dele é o dividido entre as lojas e quantas ficam no CD (F-372)",
  "tela": "#painel",
  "prep": "amostra",
  "passos": [
@@ -70,7 +70,7 @@
    "foto": "empilhador"
   },
   {
-   "mostrar": "$('v-empilhador').innerText.match(/Total geral[^\\n]*/)[0]"
+   "mostrar": "$('v-empilhador').innerText.match(/Total dividido[^\\n]*/)[0]"
   },
   {
    "tecla": "Control+k",
@@ -129,7 +129,7 @@
   },
   {
    "conferir": {
-    "js": "painel().tot.cx===Number(FOLHAS.emp.fazer().blocos.slice(-1)[0].depois[0].match(/GERAL: ([\\d.]+)/)[1].replace(/\\./g,''))"
+    "js": "(t=>{const n=t.match(/lojas: ([\\d.]+) caixas/)[1].replace(/\\./g,''),s=(t.match(/no CD: ([\\d.]+)/)||[,'0'])[1].replace(/\\./g,'');return painel().tot.cx===Number(n)+Number(s)&&Number(s)>0})(FOLHAS.emp.fazer().blocos.slice(-1)[0].depois[0])"
    }
   }
  ]

@@ -24,19 +24,19 @@ const normF = s => s_(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').
 function gtinMapa() { const m = Object.assign({}, M.gtin || {}); (S.recs || []).forEach(r => { const g = cod_(r.gtin), c = cod_(r.cod); if (g && c) m[g] = { cod: c, prod: s_(r.prod) }; }); return m; }
 function gtinDeCod(cod) { const m = gtinMapa(); return Object.keys(m).find(g => m[g].cod === cod) || ''; }
 /** Envios do Controle de pedidos (pedido × enviado), um por turno × loja × produto. */
-function cpEnvios() { return (M.cp || []).map(r => ({ turno: isoDeBr(r[0]), loja: s_(r[4]).trim(), cod: codN(r[6]), prod: s_(r[7]), forn: s_(r[9]), un: s_(r[10]), env: vaz(r[12]) ? '' : n_(r[12]) })).filter(x => x.turno && x.loja && x.cod); }
+function cpEnvios() { return (M.cp || []).map(r => ({ turno: isoDeBr(r[0]), loja: s_(r[4]).trim(), cod: codN(s_(r[6]).replace(/-AT$/, '')), at: ehAtac(r[6]) ? 1 : 0, prod: s_(r[7]), forn: s_(r[9]), un: s_(r[10]), env: vaz(r[12]) ? '' : n_(r[12]) })).filter(x => x.turno && x.loja && x.cod); }
 /** O envio da reclamação: último turno da loja + produto com entrega até a data da reclamação (ou o turno digitado). */
 function acharEnvio(cp, loja, cod, dRec, turno) {
   let l = cp.filter(x => x.loja === loja && x.cod === cod);
-  if (turno) return l.find(x => x.turno === turno) || null;
+  if (turno) return l.filter(x => x.turno === turno).sort((a, b) => a.at - b.at)[0] || null;
   if (dRec) l = l.filter(x => diasEntre(somaIso(x.turno, 1), dRec) >= 0);
-  return l.sort((a, b) => b.turno < a.turno ? -1 : 1)[0] || null;
+  return l.sort((a, b) => a.turno === b.turno ? a.at - b.at : b.turno < a.turno ? -1 : 1)[0] || null;   // pré e atacado do mesmo código no mesmo turno: a pré; o atacado se escolhe em "Puxar do turno" (F-441)
 }
 /** Mesmo produto (e fornecedor) mandado à loja nos 10 dias ANTES do turno. */
 function dezDias(cp, loja, cod, forn, turno) {
   if (!turno || !loja || !cod) return [];
   const nf = normF(forn);
-  return cp.filter(x => { const d = diasEntre(x.turno, turno); return x.loja === loja && x.cod === cod && d >= 1 && d <= DIV_DIAS && (!nf || normF(x.forn) === nf); }).map(x => x.turno).sort();
+  return [...new Set(cp.filter(x => { const d = diasEntre(x.turno, turno); return x.loja === loja && x.cod === cod && d >= 1 && d <= DIV_DIAS && (!nf || normF(x.forn) === nf); }).map(x => x.turno))].sort();
 }
 /** Quem separou / conferiu na Expedição do turno (Peso → PESOS e CONF. PESO; resto → SEPARADOR e CONF. UNIDADES). */
 function quemExp(turno, loja, tipo) {
@@ -201,7 +201,8 @@ function desenharPuxa(soCorpo) {
   // se o turno é o de hoje, a Separação sabe quem fez cada item
   const doItem = x.cod && S.turno === turno && typeof quemItem === 'function' ? quemItem(x.loja, x.cod, x.tipo === 'Peso' ? 'p' : 'u') : [];
   const pessoas = fx('Separador:', nomesDe(r.sep), 'sep') + fx('Atacado:', nomesDe(r.atac), 'sep') + fx('Pesos:', nomesDe(r.pesos), 'sep') + fx('Conf. unidades:', lerConf(r.cUni), 'conf') + fx('Conf. peso:', lerConf(r.cPeso), 'conf') + fx('Conf. total:', lerConf(r.cTot), 'conf');
-  const corpo = '<div class="pxl">' + (env.length ? '<table class="lt"><thead><tr><th>Produto</th><th>GTIN</th><th>Fornecedor</th><th class="n">Enviado</th><th></th></tr></thead><tbody>' + env.map((e, k) => '<tr class="' + (x.cod === e.cod ? 'sel' : '') + '"><td class="w">' + esc(e.prod) + '</td><td>' + esc(gtinDeCod(e.cod) || e.cod) + '</td><td>' + esc(e.forn) + '</td><td class="n">' + (e.env === '' ? '—' : nf(e.env) + ' ' + esc(e.un)) + '</td><td><button type="button" class="ac" data-pxi="' + k + '">' + (x.cod === e.cod ? 'Escolhido' : 'Usar') + '</button></td></tr>').join('') + '</tbody></table>' : '<p class="hint">Nada encontrado nesse turno' + (q ? ' para “' + esc(x._pxQ) + '”' : '') + '.</p>') + '</div>' +
+  const jaE = e => x.cod === e.cod && (env.filter(y => y.cod === e.cod).length < 2 || x.un === e.un);
+  const corpo = '<div class="pxl">' + (env.length ? '<table class="lt"><thead><tr><th>Produto</th><th>GTIN</th><th>Fornecedor</th><th class="n">Enviado</th><th></th></tr></thead><tbody>' + env.map((e, k) => '<tr class="' + (jaE(e) ? 'sel' : '') + '"><td class="w">' + esc(e.prod) + '</td><td>' + esc((gtinDeCod(e.cod) || e.cod) + (e.at ? ' (atacado)' : '')) + '</td><td>' + esc(e.forn) + '</td><td class="n">' + (e.env === '' ? '—' : nf(e.env) + ' ' + esc(e.un)) + '</td><td><button type="button" class="ac" data-pxi="' + k + '">' + (jaE(e) ? 'Escolhido' : 'Usar') + '</button></td></tr>').join('') + '</tbody></table>' : '<p class="hint">Nada encontrado nesse turno' + (q ? ' para “' + esc(x._pxQ) + '”' : '') + '.</p>') + '</div>' +
     '<div class="pxp"><b>Quem separou e conferiu a loja ' + esc(x.loja) + ' em ' + esc(br(turno)) + '</b>' + (doItem.length ? '<p class="hint">Este produto, pela Separação do turno: ' + esc(doItem.join(', ')) + '.</p>' : '') + (pessoas || '<p class="hint">Sem lançamento na Expedição desse dia.</p>') + '<p class="hint">Clique no nome para pôr ou tirar em “Quem separou” / “Quem conferiu”.</p></div>';
   const memo = memoriaDivHtml(turno, x.loja, x.cod);
   if (soCorpo && box.querySelector('.pxc')) { box.querySelector('.pxc').innerHTML = corpo + memo; return; }

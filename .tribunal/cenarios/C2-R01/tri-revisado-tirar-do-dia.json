@@ -1,0 +1,188 @@
+{
+ "nome": "tri-revisado-tirar-do-dia",
+ "objetivo": "Linguiça da loja 7 já pesada (98,5 kg) sai do PDF revisado: o app diz que não veio e que já foi pesada, abre com o cursor em Manter, e Tirar do dia tira só ela",
+ "tela": "#painel",
+ "prep": {
+  "js": "M.mem['529433']={prod:'LINGUICA TOSCANA KG',tipo:'peso',kg:'',kgcx:20,lay:7,alt:7,uncx:'',pf:''}",
+  "nome": "memória: linguiça 529433 é Peso, 20 kg/cx"
+ },
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Importar PDFs"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "cego/pre1.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pesagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#peso'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "98,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "Object.values(S.peso).some(x=>x.H===98.5)"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "js": "window._n=S.recs.length"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Importar PDFs"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "tri-pre1-sem-linguica.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "sem um produto"
+    },
+    "foco": {
+     "nome": "Manter no dia"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#mbox",
+     "contem": "já pesado: 98,500 kg"
+    }
+   }
+  },
+  {
+   "foto": "pergunta"
+  },
+  {
+   "conferir": {
+    "js": "$('msg').classList.contains('bad')&&/continuam no dia/.test($('msg').textContent)"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "espera": {
+    "foco": {
+     "nome": "Tirar do dia"
+    }
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&!S.recs.some(r=>r.cod==='529433')&&S.recs.length===window._n-1&&!linhasPeso().flatMap(g=>g.linhas).some(x=>x.cod==='529433')"
+   }
+  },
+  {
+   "conferir": {
+    "js": "$('msg').classList.contains('ok')&&/1 linha\\(s\\) que saíram do PDF/.test($('msg').textContent)"
+   }
+  }
+ ]
+}

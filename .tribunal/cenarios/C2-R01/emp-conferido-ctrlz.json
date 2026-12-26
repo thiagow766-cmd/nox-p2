@@ -74,35 +74,14 @@
    "mostrar": "JSON.stringify({menu:$('nEmp').textContent,tela:($('v-empilhador').innerText.match(/Conferidos[^\\n]*/)||[''])[0],painel:painel().passos[2].det,folha:FOLHAS.emp.fazer().blocos.flatMap(b=>b.rows).filter(r=>(r.c||r).some(x=>x==='OK')).length,caixinhas:[...document.querySelectorAll('#v-empilhador [data-emp]')].filter(c=>c.checked).length})"
   },
   {
-   "tecla": "Escape"
-  },
-  {
-   "js": "document.activeElement.blur()",
-   "nome": "tira o cursor da caixinha"
-  },
-  {
-   "tecla": "Control+z"
-  },
-  {
-   "esperar": 300
-  },
-  {
-   "mostrar": "$('toast').textContent"
-  },
-  {
-   "mostrar": "JSON.stringify({menu:$('nEmp').textContent,tela:($('v-empilhador').innerText.match(/Conferidos[^\\n]*/)||[''])[0],painel:painel().passos[2].det,folha:FOLHAS.emp.fazer().blocos.flatMap(b=>b.rows).filter(r=>(r.c||r).some(x=>x==='OK')).length,caixinhas:[...document.querySelectorAll('#v-empilhador [data-emp]')].filter(c=>c.checked).length})"
-  },
-  {
    "conferir": {
     "js": "$('nEmp').textContent==='1/13'&&FOLHAS.emp.fazer().blocos.flatMap(b=>b.rows).filter(r=>(r.c||r).some(x=>x==='OK')).length===1&&painel().passos[2].det.indexOf('1 de 13')===0&&(location.hash!=='#empilhador'||[...document.querySelectorAll('#v-empilhador [data-emp]')].filter(c=>c.checked).length===1)"
    }
   },
   {
-   "tecla": "Tab",
-   "ate": {
+   "conferir": {
     "js": "document.activeElement.dataset.emp==='529433'"
-   },
-   "max": 150
+   }
   },
   {
    "tecla": "Space"

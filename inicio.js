@@ -21,7 +21,8 @@ window.NOX_PRONTO = carregar().then(() => { if (typeof undoZerar === "function")
   // pallets descidos com a conta nova (fração do pallet incompleto) também nos dias já lançados — uma vez só
   if (typeof recalcularDescidos === 'function') recalcularDescidos().then(n => { salvar(); if (n) { aviso('Pallets descidos recalculados em ' + n + ' dia(s): pallet incompleto agora conta só a fração.'); desenhar(); } }).catch(e => console.warn('Recalcular descidos:', e));
   if (typeof segMenu === 'function') segMenu();
-  rota(); document.documentElement.classList.remove('ab'); if (typeof segFocoVolta === 'function') segFocoVolta(); carregarBibliotecas(); })
+  rota(); document.documentElement.classList.remove('ab'); if (typeof segFocoVolta === 'function') segFocoVolta(); carregarBibliotecas();
+  if (S.turnoPerg && typeof perguntarTurno === 'function') quandoLivre(perguntarTurno); })
   .catch(e => { document.documentElement.classList.remove('ab'); console.error(e); aviso('Não consegui abrir os dados do navegador: ' + e.message, 'bad'); });
 /** Bibliotecas pesadas (leitor e gerador de PDF, planilha, 3D, ZIP ≈ 4 MB): entram depois que o app já abriu, uma após a outra.
     Antes elas eram lidas ANTES do login e deixavam a abertura lenta nos PCs mais fracos (11/12). */

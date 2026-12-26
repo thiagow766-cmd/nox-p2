@@ -1,0 +1,139 @@
+{
+ "nome": "tri-revisado-troca-e-saiu",
+ "objetivo": "No mesmo PDF revisado um produto mudou de quantidade e outro saiu: uma pergunta só, com o cursor em \"Só trocar as quantidades\", que não tira nada",
+ "tela": "#painel",
+ "prep": "vazio",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Importar PDFs"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "cego/pre1.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "js": "window._x=S.recs.find(r=>r.cod!=='529433');window._era=window._x.qPed;window._x.qPed=window._era+7;mudou();desenhar()",
+   "nome": "o dia tinha 7 a mais num produto"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Importar PDFs"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "tri-pre1-sem-linguica.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "sem um produto"
+    },
+    "foco": {
+     "nome": "Só trocar as quantidades"
+    }
+   }
+  },
+  {
+   "foto": "duas-coisas"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&window._x.qPed===window._era&&S.recs.some(r=>r.cod==='529433')"
+   }
+  },
+  {
+   "js": "window._x=S.recs.find(r=>r.cod!=='529433');window._x.qPed=window._era+7;mudou();desenhar()",
+   "nome": "de novo 7 a mais"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Importar PDFs"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "tri-pre1-sem-linguica.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "nome": "Trocar as quantidades e tirar o que não veio"
+    }
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&S.recs.find(r=>r.cod===window._x.cod&&r.dest===window._x.dest).qPed===window._era&&!S.recs.some(r=>r.cod==='529433')"
+   }
+  }
+ ]
+}

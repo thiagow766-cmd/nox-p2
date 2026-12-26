@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T15:36:42.346Z",
+ "atualizado": "2026-12-26T15:42:37.791Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -15668,11 +15668,11 @@
    "tela": "triagem",
    "titulo": "PDF revisado da mesma pré-transferência era ignorado com a mensagem verde de totais conferidos",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T10:49:56.270Z",
-   "atualizado": "2026-12-26T13:45:18.371Z",
+   "atualizado": "2026-12-26T15:42:37.080Z",
    "historico": [
     {
      "quando": "2026-12-26T10:49:56.270Z",
@@ -15695,6 +15695,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "na v0.29.43 ficaram prontos linha repetida (F-356), Manter as antigas (F-366) e Ctrl+Z (F-367). Falta só a linha que sumiu do PDF revisado, que ainda não avisa (F-355, tri-revisado-linha-sumiu falha)."
+    },
+    {
+     "quando": "2026-12-26T15:42:37.080Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): com o F-355, o PDF revisado avisa quantidade trocada, linha repetida e linha que sumiu."
     }
    ],
    "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
@@ -17938,11 +17946,11 @@
    "tela": "triagem",
    "titulo": "PDF revisado em que um produto saiu da pré: o app responde \"Nada novo · totais conferidos\" em verde e o produto cancelado continua no dia",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:31.607Z",
-   "atualizado": "2026-12-26T12:50:04.320Z",
+   "atualizado": "2026-12-26T15:42:36.989Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:31.607Z",
@@ -17957,6 +17965,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). A linguiça (140 kg, loja 7) saiu da pré 5012002 e a mensagem foi \"Nada novo · totais conferidos\". Certo: para cada pré que está no PDF novo, listar as linhas do dia que não vieram e perguntar se tira ou mantém (cursor em Manter), sem o verde. Pré que não está no PDF novo não entra na lista: importar no meio do turno soma. Se a linha já tem peso ou caixas digitadas, dizer isso na pergunta."
+    },
+    {
+     "quando": "2026-12-26T15:42:36.989Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): PDF novo da mesma pré sem uma linha que está no dia: pergunta, com o cursor em Manter, e diz se já foi pesada. Mensagem não fica verde. Testes tri-revisado-linha-sumiu, -tirar-do-dia, -manter-no-dia, -troca-e-saiu."
     }
    ],
    "ref": [
@@ -18372,11 +18388,11 @@
    "tela": "separacao",
    "titulo": "Copiar códigos: atacado sem PLU no PDF copia a referência do fornecedor (55021) como se fosse código do sistema (F-320)",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:32.213Z",
-   "atualizado": "2026-12-26T12:49:25.888Z",
+   "atualizado": "2026-12-26T15:42:37.698Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:32.213Z",
@@ -18391,6 +18407,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido: copia 55021, que é a referência do fornecedor. Certo: ficar fora da cópia, com o aviso \"1 item sem Cód. interno ficou fora\", como já se faz com item de peso sem código (F-320)."
+    },
+    {
+     "quando": "2026-12-26T15:42:37.698Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): referência do fornecedor fica fora da cópia, com aviso, na Separação, no Empilhador e na Triagem."
     }
    ],
    "ref": [
@@ -18676,11 +18700,11 @@
    "tela": "empilhador",
    "titulo": "Empilhador: a amarração muda, a montagem passa de 2 pallets + 95 cx para 8 pallets + 47 cx, e o Conferido continua marcado",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:32.662Z",
-   "atualizado": "2026-12-26T12:47:27.213Z",
+   "atualizado": "2026-12-26T15:42:37.342Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:32.662Z",
@@ -18695,6 +18719,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). F-316 ficou incompleto. Certo: a montagem (lay × alt) faz parte do que foi conferido; mudou, desmarca. Marca antiga sem esse dado continua valendo."
+    },
+    {
+     "quando": "2026-12-26T15:42:37.342Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): a amarração entra na marca de Conferido; marca antiga continua valendo."
     }
    ],
    "ref": [
@@ -18712,11 +18744,11 @@
    "tela": "empilhador",
    "titulo": "Empilhador: item fora da pré sem Conferido não entra na contagem; menu, tela e Painel dizem 13/13 e \"Empilhador conferiu — feito\"",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:32.736Z",
-   "atualizado": "2026-12-26T12:47:27.296Z",
+   "atualizado": "2026-12-26T15:42:37.431Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:32.736Z",
@@ -18731,6 +18763,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Certo: 13 de 14 no menu, na tela, no Painel e na checklist; o fora da pré tem caixinha e sai na folha, então conta."
+    },
+    {
+     "quando": "2026-12-26T15:42:37.431Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): o item fora da pré conta no menu, na tela, no Painel e na conferência do fim do turno."
     }
    ],
    "ref": [
@@ -18749,11 +18789,11 @@
    "tela": "empilhador",
    "titulo": "Empilhador: Ctrl+Z logo depois de marcar o Conferido, com o cursor na caixinha, não faz nada e não avisa",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:32.816Z",
-   "atualizado": "2026-12-26T12:47:27.376Z",
+   "atualizado": "2026-12-26T15:42:37.519Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:32.816Z",
@@ -18768,6 +18808,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Certo: Ctrl+Z desfaz também com o cursor em caixinha (checkbox/radio); só fica de fora em campo de texto. O cursor tem de continuar na mesma caixinha. Vale para todas as caixinhas do app (core.js:293)."
+    },
+    {
+     "quando": "2026-12-26T15:42:37.519Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): Ctrl+Z desfaz com o cursor numa caixinha, e o cursor fica nela."
     }
    ],
    "ref": [],
@@ -18783,11 +18831,11 @@
    "tela": "geral",
    "titulo": "Caixas a descer com dois números: quando descem mais caixas que o pedido, Painel, Triagem, Resumo do dia e Pallets 3D dizem 3.811 e o Empilhador (tela e folha) diz 3.740",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:32.891Z",
-   "atualizado": "2026-12-26T12:47:27.045Z",
+   "atualizado": "2026-12-26T15:42:37.607Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:32.891Z",
@@ -18808,6 +18856,14 @@
       ]
      },
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Os números são estes, mas a expectativa muda: na v0.29.34 o dono pediu que o Empilhador mostre só o que foi dividido, e a tela diz \"Total geral\", não \"caixas a descer\". Não é conta errada; é falta de nome. Certo: manter os dois números e escrever no Empilhador \"Total dividido entre as lojas\", com \"ficam no CD: 71\" quando houver diferença. Baixa."
+    },
+    {
+     "quando": "2026-12-26T15:42:37.607Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): Empilhador diz 'Total dividido entre as lojas' e 'ficam no CD'."
     }
    ],
    "ref": [
@@ -21678,11 +21734,11 @@
    "tela": "triagem",
    "titulo": "F5 (ou Esc) na pergunta 'Que turno é este?' vale como 'É o mesmo turno': o pedido da próxima noite fica no dia já fechado e a pergunta não volta",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:43:34.698Z",
-   "atualizado": "2026-12-26T13:57:37.474Z",
+   "atualizado": "2026-12-26T15:42:37.168Z",
    "historico": [
     {
      "quando": "2026-12-26T13:43:34.698Z",
@@ -21703,6 +21759,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido só com o F5: turno em 18/12 fechado, sem pergunta e sem aviso. O Esc eu não provei, é leitura de código."
+    },
+    {
+     "quando": "2026-12-26T15:42:37.168Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): a pergunta 'Que turno é este?' não fecha com Esc e volta depois do F5 até ser respondida. Testes diabo/turno-novo-f5-* e turno-pergunta-esc-e-f5."
     }
    ],
    "ref": [
@@ -21771,11 +21835,11 @@
    "tela": "triagem",
    "titulo": "Ctrl+Z depois de escolher 'Turno novo' leva o pedido de volta para o dia já fechado, sem senha, sem pergunta e sem dizer que a data mudou",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:45:42.627Z",
-   "atualizado": "2026-12-26T13:57:37.618Z",
+   "atualizado": "2026-12-26T15:42:37.255Z",
    "historico": [
     {
      "quando": "2026-12-26T13:45:42.627Z",
@@ -21790,6 +21854,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido: um Ctrl+Z volta o turno de 19/12 para 18/12 fechado, e o aviso só diz 'Desfeito nesta tela'. Certo: a resposta à pergunta zera o Ctrl+Z, como a importação (F-023)."
+    },
+    {
+     "quando": "2026-12-26T15:42:37.255Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): a resposta zera o Ctrl+Z. Teste diabo/turno-novo-ctrlz-volta-ao-dia-fechado."
     }
    ],
    "ref": [
@@ -22253,11 +22325,11 @@
    "tela": "geral",
    "titulo": "O código inventado '-AT' ainda aparece no Empilhador, no Controle de pedidos, no Painel e nas folhas do Empilhador",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T14:40:10.340Z",
-   "atualizado": "2026-12-26T14:40:10.430Z",
+   "atualizado": "2026-12-26T15:42:37.791Z",
    "historico": [
     {
      "quando": "2026-12-26T14:40:10.340Z",
@@ -22272,6 +22344,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido pelo Juiz na v0.29.44"
+    },
+    {
+     "quando": "2026-12-26T15:42:37.791Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): '(atacado)' no lugar de '-AT' no Empilhador, Controle (tela e planilha), Painel, folhas e lista da Divergência."
     }
    ],
    "ref": [
