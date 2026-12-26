@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T20:41:25.484Z",
+ "atualizado": "2026-12-26T20:58:44.190Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -63953,6 +63953,84 @@
     "obs": "Teste bom, o app errou: 8 teclas por segundo e teclado de verdade; confere os três campos antes e depois. Falha igual na v0.29.44."
    },
    "atualizado": "2026-12-26T20:41:24.336Z"
+  },
+  {
+   "id": "T-682",
+   "nome": "Data do Turno: mesmo número no dia do meio, segunda correção leva o número do turno",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/u-mesmo-numero-terceiro-dia.json",
+   "criado": "2026-12-26T20:58:44.026Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T20:58:44.026Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Escrito pelo Juiz. Falha na d467025 e passa com o conserto."
+    }
+   ],
+   "achados": [
+    "F-454"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Escrito pelo Juiz. Falha na d467025 e passa com o conserto."
+   },
+   "atualizado": "2026-12-26T20:58:44.026Z"
+  },
+  {
+   "id": "T-683",
+   "nome": "Data do Turno: mesmo número nos dois dias, Ctrl+Z devolve o número do turno",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/u-mesmo-numero-ctrlz.json",
+   "criado": "2026-12-26T20:58:44.109Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T20:58:44.109Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Escrito pelo Juiz. Falha na d467025 e passa com o conserto."
+    }
+   ],
+   "achados": [
+    "F-454"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Escrito pelo Juiz. Falha na d467025 e passa com o conserto."
+   },
+   "atualizado": "2026-12-26T20:58:44.109Z"
+  },
+  {
+   "id": "T-684",
+   "nome": "Data do Turno: linha do Frigorífico de outro turno não vai junto",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/u-frigorifico-de-outro.json",
+   "criado": "2026-12-26T20:58:44.190Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T20:58:44.190Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Escrito pelo Juiz. Falha na d467025 e passa com o conserto."
+    }
+   ],
+   "achados": [
+    "F-455"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Escrito pelo Juiz. Falha na d467025 e passa com o conserto."
+   },
+   "atualizado": "2026-12-26T20:58:44.190Z"
   }
  ],
  "teclado": {

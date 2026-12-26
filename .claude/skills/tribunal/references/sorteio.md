@@ -13,7 +13,7 @@ node .claude/skills/tribunal/scripts/robo.cjs sorteio datas --n 300 --raiz DIR  
 
 | Sorteio | O que faz | Teclado de verdade? |
 |---|---|---|
-| `datas` | troca a data do Turno entre três dias, com Ctrl+Z, dia fechado e valor mudado à mão no meio | **não**: chama as funções do app. Prova a conta, não a navegação |
+| `datas` | troca a data do Turno entre quatro dias, com Ctrl+Z, dia fechado, valor mudado à mão e o **mesmo número** nos dois turnos | **não**: chama as funções do app. Prova a conta, não a navegação |
 | `peso` | Pesagem: digita, anda, erra, desfaz, recarrega, troca de tela | sim |
 | `separacao` | Separação: quantidades, observação e os botões de marcar | sim |
 | `contagem` | Contagem: paletes, nomes, caminhões e pontos do frigorífico | sim |
@@ -25,13 +25,20 @@ Chromium do robô não recarrega pela tecla e quem recarrega é o robô.
 ## As regras
 
 1. Só andar (setas, Tab, Enter, PageDown) não muda dado nenhum.
-2. Digitar muda só aquele campo, e o que fica guardado é o que foi digitado. Nada em outra parte do app.
-3. Valor errado é recusado sem mexer em nada, e o Esc devolve o número de antes.
-4. O cursor chega marcando o número (senão o próximo gruda: as 20012 caixas), não some, e vai para onde a tecla manda.
-5. Botão de marcar muda só o que é dele e faz alguma coisa.
+2. Digitar muda só aquele campo, e o que fica guardado é o que foi digitado. Nada em outra parte do app: cadastros
+   inteiros e todos os outros dias são comparados (só o dia do próprio turno se atualiza sozinho).
+3. Valor errado é recusado **com aviso**, sem mexer em nada, e o Esc devolve o número de antes.
+4. O cursor chega marcando o número (senão o próximo gruda: as 20012 caixas), não some, e a seta leva para a
+   mesma coluna da linha de cima ou de baixo.
+5. Botão de marcar muda só o que é dele, faz alguma coisa e mexe na **pessoa escrita nele**.
 6. Ctrl+Z volta exatamente um passo.
 7. F5 e troca de tela não perdem nem trocam nada, nem com o número ainda no campo.
-8. Nenhum erro de JavaScript.
+8. Três números digitados depressa ficam nas três linhas certas, e o peso líquido bate com a conta refeita pelo sorteio.
+9. Nenhum erro de JavaScript.
+
+Nas `datas`, o terceiro sorteio (`datasModelo`) guarda por fora duas camadas por dia, a do outro turno e a deste, e
+calcula o que o app tem de mostrar depois de cada troca. É a regra mais forte: não depende de o número ser diferente
+para saber de quem ele é.
 
 ## Como ler a saída
 
@@ -54,3 +61,4 @@ de campo, **com valores que o app tem de recusar**.
 Antes de confiar nele, **prove que ele pega defeito**: copie o app para uma pasta fora do repositório, estrague uma linha
 de propósito (gravar na loja errada, não marcar o número, aceitar letra) e rode com `--raiz`. Se passar, o sorteio é
 fraco: falta uma ação ou uma regra. Foi assim que se viu que ele nunca saía de um campo com PageDown.
+Na C2-R01 o Juiz plantou dez defeitos que passavam (F-458); as regras acima foram apertadas até os dez caírem.

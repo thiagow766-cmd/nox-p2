@@ -285,7 +285,7 @@ function desfazer() {
     if (x.a === undefined) delete o[c]; else o[c] = JSON.parse(JSON.stringify(x.a));
     feitos++;
   });
-  if (volta) mudarTurnoDeDia(data.d, data.a, 'desfazer', aplicar); else aplicar();   // desfazer a troca de data também não deixa nada nos dois dias
+  const foram = volta ? mudarTurnoDeDia(data.d, data.a, 'desfazer', aplicar) : aplicar();   // desfazer a troca de data também não deixa nada nos dois dias
   // desfazer o Lançar do Rendimento: a peça sai inteira do dia, sem sobrar vazia (F-411, 26/12)
   if (tela === 'rendimento') Object.values((M.exp || {}).dias || {}).forEach(d => { if (!d.rend) return; Object.keys(d.rend).forEach(k => { if (undoVazio(d.rend[k])) delete d.rend[k]; }); if (!Object.keys(d.rend).length) delete d.rend; });
   const desc = undoDesc(passo.difs);
@@ -294,7 +294,7 @@ function desfazer() {
   if (typeof desenhar === 'function') desenhar();
   const mais = UNDO.pilha.filter(p => p.tela === tela).length;
   if (!feitos) aviso('Não desfiz' + desc + ' — esses valores já foram mudados depois.', 'bad');
-  else aviso('Desfeito nesta tela' + desc + (pulados ? ' (o que foi mudado depois ficou como está)' : '') + (mais ? '. Ctrl+Z de novo volta mais um passo.' : '.'));
+  else aviso('Desfeito nesta tela' + desc + (pulados ? ' (o que foi mudado depois ficou como está)' : '') + (foram && foram.ficou ? '. Onde ' + br(data.a) + ' já tinha valor, ficou o dele: ' + foram.ficou + ' lançamento(s) continuam em ' + br(data.d) : '') + (mais ? '. Ctrl+Z de novo volta mais um passo.' : '.'), foram && foram.ficou ? 'bad' : '');
   return true;
 }
 window.addEventListener('hashchange', () => { if (UNDO.t) undoMarcar(); });   // o que ficou pendente é da tela anterior

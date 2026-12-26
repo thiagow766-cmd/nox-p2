@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 26/12/2026, 17:41 · app v0.29.41 · ciclo 2 · 476 achado(s), 24 decisão(ões), 681 teste(s) salvos
+Atualizada em 26/12/2026, 17:58 · app v0.29.41 · ciclo 2 · 476 achado(s), 24 decisão(ões), 684 teste(s) salvos
 
 ## Onde paramos
 
@@ -1236,6 +1236,9 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-679 | Triagem | Data do Turno: Ctrl+Z devolve o número digitado por cima | passou | válido | - | .tribunal/cenarios/C2-R01/data-por-cima-ctrlz.json |
 | T-680 | Triagem | Data do Turno: voltar digitando devolve o número digitado por cima | passou | válido | - | .tribunal/cenarios/C2-R01/data-por-cima-volta-digitada.json |
 | T-681 | Pesagem | Pesagem: Ctrl+Z depois de digitar depressa | falhou | válido | - | .tribunal/cenarios/C2-R01/peso-ctrlz-digitacao-rapida.json |
+| T-682 | Triagem | Data do Turno: mesmo número no dia do meio, segunda correção leva o número do turno | passou | - | - | .tribunal/cenarios/C2-R01/u-mesmo-numero-terceiro-dia.json |
+| T-683 | Triagem | Data do Turno: mesmo número nos dois dias, Ctrl+Z devolve o número do turno | passou | - | - | .tribunal/cenarios/C2-R01/u-mesmo-numero-ctrlz.json |
+| T-684 | Triagem | Data do Turno: linha do Frigorífico de outro turno não vai junto | passou | - | - | .tribunal/cenarios/C2-R01/u-frigorifico-de-outro.json |
 
 ## Teclado por tela (nota 0 a 5)
 
