@@ -130,6 +130,7 @@ TELAS.separacao = function () {
     '<label class="f">&nbsp;<button class="bt pri" id="foraAdd" title="Produto pedido que não veio em pré-transferência (ou dia sem PDF): entra na separação como item forçado, sem nº de pré">+ Item fora da pré</button></label>');
   h += pendentesHtml();
   if (!D.length) { $('v-separacao').innerHTML = h + semDados(S.recs.length ? 'Nenhum produto classificado como Unitário ou Peso.' : undefined); return; }
+  h += barraCodigos(D);
   const bt = (cod, l, volta) => '<button class="ac' + (volta ? ' on' : '') + '" data-nsep="' + esc(cod) + '" data-l="' + esc(l) + '">' + (volta ? 'Voltar a separar' : 'Não separou') + '</button>';
   D.filter(g => sepLoja === '*' || g.loja === sepLoja).forEach(g => {
     const eqU = equipeSep(g.loja, 'u'), eqP = equipeSep(g.loja, 'p'), todos = typeof expM === 'function' ? expM().equipe : [];
@@ -363,6 +364,26 @@ function focarBotao(id) {
   b.focus({ preventScroll: true }); if (b.scrollIntoView) b.scrollIntoView({ block: 'nearest' });
   const r = b.getBoundingClientRect(), bar = document.querySelector('.topbar'), topo = bar ? bar.getBoundingClientRect().bottom : 0; if (r.top < topo) window.scrollBy(0, r.top - topo - 8);
 }
+/* Copiar os códigos de UMA loja, unitário e peso separados (pedido do dono, 26/12). Sai um código por linha, como no
+   "Copiar códigos" da Triagem e do Empilhador. O fora da pré vai com o unitário; o que não vai ser separado fica de fora. */
+let copLoja = '';
+function codigosLoja(g, tipo) {
+  const L = tipo === 'p' ? g.P : g.U.concat(g.F.filter(x => !/^AV\d+$/.test(x.cod)));
+  return [...new Set(L.map(x => x.cod).filter(Boolean))];
+}
+function barraCodigos(D) {
+  const L = D.filter(g => g.U.length || g.P.length || g.F.length); if (!L.length) return '';
+  const g = L.find(x => x.loja === (sepLoja !== '*' ? sepLoja : copLoja)) || L[0]; copLoja = g.loja;
+  const bt = (tipo, rot) => { const n = codigosLoja(g, tipo).length; return '<button class="bt" data-cpcod="' + tipo + '"' + (n ? '' : ' disabled') + '>Copiar ' + rot + ' (' + n + ')</button>'; };
+  return '<div class="card" style="margin-bottom:12px"><div class="bd bar" style="margin:0;padding:10px 14px;flex-wrap:wrap;align-items:center"><b>Copiar códigos da loja</b>' +
+    '<select class="in" id="copLoja" aria-label="Loja para copiar os códigos">' + L.map(x => '<option value="' + esc(x.loja) + '"' + (x.loja === g.loja ? ' selected' : '') + '>Loja ' + esc(x.loja) + '</option>').join('') + '</select>' +
+    bt('u', 'unitário') + bt('p', 'peso') + '</div></div>';
+}
+$('v-separacao').addEventListener('change', e => { if (e.target.id !== 'copLoja') return; copLoja = e.target.value; if (sepLoja !== '*') sepLoja = copLoja; desenhar(); const s = $('copLoja'); if (s) s.focus(); });
+$('v-separacao').addEventListener('click', e => {
+  const b = e.target.closest('[data-cpcod]'); if (!b) return; const g = dadosSeparacao().find(x => x.loja === $('copLoja').value); if (!g) return;
+  copiarCodigos(codigosLoja(g, b.dataset.cpcod), 'loja ' + g.loja + ', ' + (b.dataset.cpcod === 'p' ? 'peso' : 'unitário'));
+});
 const CAMPOS_EQUIPE = ['colab', 'colabP', 'confU', 'confT'];
 $('v-separacao').addEventListener('click', e => {
   const rq = e.target.closest('[data-repeq]');
