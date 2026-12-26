@@ -147,7 +147,7 @@ function crachasPdf(d, lojas, nome) {
     for (let k = 1; k <= n; k++) {
       if (pg++) doc.addPage();
       doc.setTextColor(17); doc.setDrawColor(17);
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(30); doc.text('P2', M0, 62);   // crachá de identificação: só "P2" (sem logo e sem nome — pedido do Thiago)
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(30); doc.text('P2', M0, 62);   // crachá de identificação: só "P2" (sem logo e sem nome — pedido do dono)
       doc.setFont('helvetica', 'bold'); doc.setFontSize(22); doc.text('Palete ' + k + ' de ' + n, W - M0, 58, { align: 'right' });
       doc.setLineWidth(2); doc.line(M0, 84, W - M0, 84);
       doc.setFontSize(34); doc.text('LOJA', W / 2, 190, { align: 'center' });

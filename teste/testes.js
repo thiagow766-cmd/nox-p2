@@ -18,28 +18,28 @@
   S = diaNovo(); M = cadNovo(); S.turno = '2026-11-30'; S.turnoFixo = true;
 
   /* ---------- Expedição: regras da planilha ---------- */
-  await caso('Expedição: vírgula = mesmo grupo (vale o maior), + = grupos diferentes (soma)', () => { const c = lerCelula('KELVIN 3, JORGE 3 + KELVIN 6'); return igual([c.total, c.creditos.KELVIN, c.creditos.JORGE], [9, 9, 3]); });
-  await caso('Expedição: nome sem número e nome repetido no grupo dão alerta', () => { const a = lerCelula('THIAGO').erros, b = lerCelula('ENZO 2, ENZO 3').erros; return { ok: a.length === 1 && /SEM NÚMERO/.test(a[0]) && b.some(e => /REPETIDO/.test(e)), det: JSON.stringify([a, b]) }; });
-  await caso('Expedição: digitação padronizada ("kelvin7;jorge 3" → "KELVIN 7, JORGE 3")', () => igual(normLanc('kelvin7;jorge 3'), 'KELVIN 7, JORGE 3'));
+  await caso('Expedição: vírgula = mesmo grupo (vale o maior), + = grupos diferentes (soma)', () => { const c = lerCelula('DIEGO 3, FABIO 3 + DIEGO 6'); return igual([c.total, c.creditos.DIEGO, c.creditos.FABIO], [9, 9, 3]); });
+  await caso('Expedição: nome sem número e nome repetido no grupo dão alerta', () => { const a = lerCelula('ANDRE').erros, b = lerCelula('OTAVIO 2, OTAVIO 3').erros; return { ok: a.length === 1 && /SEM NÚMERO/.test(a[0]) && b.some(e => /REPETIDO/.test(e)), det: JSON.stringify([a, b]) }; });
+  await caso('Expedição: digitação padronizada ("diego7;fabio 3" → "DIEGO 7, FABIO 3")', () => igual(normLanc('diego7;fabio 3'), 'DIEGO 7, FABIO 3'));
   await caso('Expedição: totais do dia e alertas (KG sem PESOS é alerta; loja só com peso, sem separador, é aviso)', () => {
-    const d = '2026-11-02'; expM().dias[d] = { L: { '1': { sep: 'KELVIN 5', pesos: 'THIAGO 2', kg: 100, lotes: 2 }, '2': { pesos: 'THIAGO 1', kg: 40, lotes: 1 }, '3': { sep: 'ADRIANO 4', kg: 10 } } };
+    const d = '2026-11-02'; expM().dias[d] = { L: { '1': { sep: 'DIEGO 5', pesos: 'ANDRE 2', kg: 100, lotes: 2 }, '2': { pesos: 'ANDRE 1', kg: 40, lotes: 1 }, '3': { sep: 'EDUARDO 4', kg: 10 } } };
     const X = calcExp(expDia(d)), l = n => X.L.find(x => x.loja === n);
     return { ok: X.T.itens === 12 && perto(X.T.kg, 150) && X.T.lojas === 2 && !l('1').alertas.length && !l('2').alertas.length && l('2').info.some(a => /Sem separador/.test(a)) && l('3').alertas.some(a => /KG SEM PESOS/.test(a)) && X.T.pend === 1, det: 'itens ' + X.T.itens + ' · kg ' + X.T.kg + ' · lojas ' + X.T.lojas + ' · pendências ' + X.T.pend };
   });
   await caso('Expedição: Conf. unid. confere separador/atacado/FIFO, Conf. peso confere Pesos, Conf. total só depois da saída', () => {
-    const d = '2026-11-04'; expM().dias[d] = { L: { '1': { sep: 'KELVIN 5', pesos: 'JORGE 2', kg: 100 }, '2': { sep: 'ADRIANO 3', cUni: 'RODOLFO', cTot: 'RODOLFO' } } };
+    const d = '2026-11-04'; expM().dias[d] = { L: { '1': { sep: 'DIEGO 5', pesos: 'FABIO 2', kg: 100 }, '2': { sep: 'EDUARDO 3', cUni: 'BRUNO', cTot: 'BRUNO' } } };
     const r1 = expDia(d).L['1']; syncConfPeso(r1);   // PESOS com outro colaborador: o conferente automático entra no Conf. peso
     const X = calcExp(expDia(d)), i1 = X.L.find(x => x.loja === '1').info.join(' | '), i2 = X.L.find(x => x.loja === '2').info.join(' | ');
-    return { ok: r1.cPeso === 'THIAGO' && /CONF\. UNIDADES/.test(i1) && /Aguardando CONF\. TOTAL/.test(i1) && !/CONF\. PESO/.test(i1) && !i2, det: 'cPeso ' + r1.cPeso + ' · loja 1: ' + i1 + ' · loja 2: ' + (i2 || 'sem avisos') };
+    return { ok: r1.cPeso === 'ANDRE' && /CONF\. UNIDADES/.test(i1) && /Aguardando CONF\. TOTAL/.test(i1) && !/CONF\. PESO/.test(i1) && !i2, det: 'cPeso ' + r1.cPeso + ' · loja 1: ' + i1 + ' · loja 2: ' + (i2 || 'sem avisos') };
   });
-  await caso('Expedição: PESOS × lotes da memória diferentes dá alerta', () => { const d = '2026-11-03'; expM().dias[d] = { L: { '1': { sep: 'KELVIN 1', pesos: 'THIAGO 3', kg: 50, lotes: 2 } } }; const X = calcExp(expDia(d)); return { ok: X.L.find(x => x.loja === '1').alertas.some(a => /LOTE/.test(a)), det: X.L.find(x => x.loja === '1').alertas.join(' | ') }; });
+  await caso('Expedição: PESOS × lotes da memória diferentes dá alerta', () => { const d = '2026-11-03'; expM().dias[d] = { L: { '1': { sep: 'DIEGO 1', pesos: 'ANDRE 3', kg: 50, lotes: 2 } } }; const X = calcExp(expDia(d)); return { ok: X.L.find(x => x.loja === '1').alertas.some(a => /LOTE/.test(a)), det: X.L.find(x => x.loja === '1').alertas.join(' | ') }; });
 
   /* ---------- Separação → texto da Expedição ---------- */
-  await caso('Separação: equipe e quem fez cada item viram "KELVIN 2, JORGE 2 + KELVIN 1"', () => {
-    S.colab = { '1': 'KELVIN, JORGE' }; S.sepq = { '1': { 'u:c': 'KELVIN' } };
-    return igual(textoSep('1', [{ cod: 'a' }, { cod: 'b' }, { cod: 'c' }], 'u'), 'KELVIN 2, JORGE 2 + KELVIN 1');
+  await caso('Separação: equipe e quem fez cada item viram "DIEGO 2, FABIO 2 + DIEGO 1"', () => {
+    S.colab = { '1': 'DIEGO, FABIO' }; S.sepq = { '1': { 'u:c': 'DIEGO' } };
+    return igual(textoSep('1', [{ cod: 'a' }, { cod: 'b' }, { cod: 'c' }], 'u'), 'DIEGO 2, FABIO 2 + DIEGO 1');
   });
-  await caso('Separação: peso sem ninguém marcado usa o conferente automático (THIAGO)', () => { S.colabP = {}; return igual(equipeSep('9', 'p'), ['THIAGO']); });
+  await caso('Separação: peso sem ninguém marcado usa o conferente automático (ANDRE)', () => { S.colabP = {}; return igual(equipeSep('9', 'p'), ['ANDRE']); });
 
   /* ---------- Pesagem: líquido, fora da média, aceitar ---------- */
   await caso('Pesagem: líquido, "fora da média" e aceitar com um clique', () => {
@@ -96,17 +96,17 @@
     importarRecs([{ pre: '910001', orig: '5', dest: '1', cod: '111', gtin: '111', prod: 'PRODUTO A', qPed: 12 }, { pre: '910002', orig: '5', dest: '1', cod: '222', gtin: '222', prod: 'PRODUTO B', qPed: 12 }]);
     ['111', '222'].forEach(c => { const d = dec(c); d.tipo = 'unidade'; d.uncx = 6; d.lay = 10; d.alt = 5; }); _cache = null;
     delete expM().dias['2026-11-30'];
-    S.colab = { '1': 'ADRIANO' }; S.sepq = {}; syncExpTurno(); const a = expLinha(expDia('2026-11-30'), '1').sep;
-    gravarCel('2026-11-30', '1', 'sep', 'JORGE 2'); S.colab = { '1': 'KELVIN' }; syncExpTurno(); const b = expLinha(expDia('2026-11-30'), '1').sep;
-    return igual([a, b], ['ADRIANO 2', 'JORGE 2']);
+    S.colab = { '1': 'EDUARDO' }; S.sepq = {}; syncExpTurno(); const a = expLinha(expDia('2026-11-30'), '1').sep;
+    gravarCel('2026-11-30', '1', 'sep', 'FABIO 2'); S.colab = { '1': 'DIEGO' }; syncExpTurno(); const b = expLinha(expDia('2026-11-30'), '1').sep;
+    return igual([a, b], ['EDUARDO 2', 'FABIO 2']);
   });
   await caso('Planilha do mês: aba DIA vazia não apaga o dia já preenchido no app; célula preenchida substitui', () => {
-    const E = expM(); E.dias['2026-11-30'] = { L: { '1': { pesos: 'THIAGO 3', kg: 599.182, cPeso: 'THIAGO' } } }; E.dias['2026-11-27'] = { L: { '2': { sep: 'KELVIN 1' } } };
+    const E = expM(); E.dias['2026-11-30'] = { L: { '1': { pesos: 'ANDRE 3', kg: 599.182, cPeso: 'ANDRE' } } }; E.dias['2026-11-27'] = { L: { '2': { sep: 'DIEGO 1' } } };
     const aba = (data, linhas) => XLSX.utils.aoa_to_sheet([[data], ['LOJAS']].concat(linhas));
-    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, aba('Segunda-feira, 30/11/2026', [['1'], ['2']]), 'DIA 30'); XLSX.utils.book_append_sheet(wb, aba('Sexta-feira, 27/11/2026', [['2', 'ADRIANO 4']]), 'DIA 27');
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, aba('Segunda-feira, 30/11/2026', [['1'], ['2']]), 'DIA 30'); XLSX.utils.book_append_sheet(wb, aba('Sexta-feira, 27/11/2026', [['2', 'EDUARDO 4']]), 'DIA 27');
     importarPlanilhaExp(XLSX.write(wb, { bookType: 'xlsx', type: 'array' }));
     const a = expLinha(expDia('2026-11-30'), '1'), b = expLinha(expDia('2026-11-27'), '2');
-    return { ok: a.pesos === 'THIAGO 3' && a.kg === 599.182 && b.sep === 'ADRIANO 4', det: 'dia 30 loja 1: ' + JSON.stringify(a) + ' · dia 27 loja 2: ' + b.sep };
+    return { ok: a.pesos === 'ANDRE 3' && a.kg === 599.182 && b.sep === 'EDUARDO 4', det: 'dia 30 loja 1: ' + JSON.stringify(a) + ' · dia 27 loja 2: ' + b.sep };
   });
   await caso('Semana não atravessa o mês: 30/11 fica em novembro e 01/12 começa a semana de dezembro', () => {
     const a = [semanaMes('2026-11-30'), semanaMes('2026-12-01'), semanaMes('2026-12-04'), fimSemanaMes('2026-11-30'), fimSemanaMes('2026-12-01'), relIntervalo('semana', '2026-12-01')[0]];
@@ -114,10 +114,10 @@
   });
   await caso('Separação: item fora da pré entra na loja (mesmo sem PDF), conta no Separador e vai para a folha', () => {
     S = diaNovo(); S.turno = '2026-12-07'; S.turnoFixo = true; _cache = null;
-    S.fora = [{ id: 1, loja: '5', prod: 'BATATA TESTE', cod: '', uncx: 6, cx: 3, un: 18 }]; S.colab = { '5': 'KELVIN' };
+    S.fora = [{ id: 1, loja: '5', prod: 'BATATA TESTE', cod: '', uncx: 6, cx: 3, un: 18 }]; S.colab = { '5': 'DIEGO' };
     const g = dadosSeparacao().find(x => x.loja === '5'), F = FOLHAS.sep.fazer(), txt = textoSep('5', g.U.concat(g.F), 'u');
     const linha = F.blocos[0].rows.find(r => r.c[2] === 'BATATA TESTE');
-    return { ok: g && g.F.length === 1 && txt === 'KELVIN 1' && linha && linha.c[0] === 'sem pré' && linha.c[6] === '3', det: 'separador ' + txt + ' · linha ' + (linha ? linha.c.join(' | ') : 'não achou') };
+    return { ok: g && g.F.length === 1 && txt === 'DIEGO 1' && linha && linha.c[0] === 'sem pré' && linha.c[6] === '3', det: 'separador ' + txt + ' · linha ' + (linha ? linha.c.join(' | ') : 'não achou') };
   });
   await caso('Triagem: produto em "Nunca separar" vira não separar sozinho e some da lista do dia', () => {
     S = diaNovo(); S.turno = '2026-12-07'; S.turnoFixo = true; importarRecs([{ pre: '930001', orig: '5', dest: '1', cod: '444', gtin: '444', prod: 'PRODUTO NUNCA', qPed: 10 }]);
@@ -144,10 +144,10 @@
     return { ok: perto(m[0], 13.32, 0.02) && perto(m[1], 26.04, 0.02) && perto(m[2], 28.89, 0.02) && perto(m[3], 33.63, 0.02), det: m.join(' · ') };
   });
   await caso('Rendimento → Expedição: cada corte com loja e quem separou soma 1 item em PESOS e o kg na loja; tirar desfaz', () => {
-    const d = '2026-11-10'; expM().dias[d] = { L: { '3': { pesos: 'THIAGO 2', kg: 100 } } };
-    const A = rendNovo('traseiro'); A.data = d; A.peso = 100; A.cortes[0].loja = '3'; A.cortes[0].quem = 'ADRIANO'; A.cortes[1].loja = '3'; A.cortes[1].quem = 'ADRIANO'; A.cortes[2].loja = '7'; A.cortes[2].quem = 'ENZO';
-    const n = rendLancar(A), X = calcExp(expDia(d)), l3 = X.L.find(x => x.loja === '3'), l7 = X.L.find(x => x.loja === '7'), adr = X.C.find(c => c.nome === 'ADRIANO');
-    const ok1 = n === 3 && l3.itens === 4 && perto(l3.kg, 100 + 13.36 + 3.58) && l7 && l7.itens === 1 && adr.pesos === 2 && /ADRIANO 2/.test(pesosTxt(l3));
+    const d = '2026-11-10'; expM().dias[d] = { L: { '3': { pesos: 'ANDRE 2', kg: 100 } } };
+    const A = rendNovo('traseiro'); A.data = d; A.peso = 100; A.cortes[0].loja = '3'; A.cortes[0].quem = 'EDUARDO'; A.cortes[1].loja = '3'; A.cortes[1].quem = 'EDUARDO'; A.cortes[2].loja = '7'; A.cortes[2].quem = 'OTAVIO';
+    const n = rendLancar(A), X = calcExp(expDia(d)), l3 = X.L.find(x => x.loja === '3'), l7 = X.L.find(x => x.loja === '7'), adr = X.C.find(c => c.nome === 'EDUARDO');
+    const ok1 = n === 3 && l3.itens === 4 && perto(l3.kg, 100 + 13.36 + 3.58) && l7 && l7.itens === 1 && adr.pesos === 2 && /EDUARDO 2/.test(pesosTxt(l3));
     rendTirar(A); const Y = calcExp(expDia(d)), m3 = Y.L.find(x => x.loja === '3');
     return { ok: ok1 && m3.itens === 2 && perto(m3.kg, 100) && !Y.L.find(x => x.loja === '7' && x.itens !== ''), det: 'loja 3: ' + l3.itens + ' itens, ' + l3.kg + ' kg (' + pesosTxt(l3) + ') · depois de tirar: ' + m3.itens + ' itens, ' + m3.kg + ' kg' };
   });
@@ -156,11 +156,11 @@
     return { ok: L && L.length === 1 && perto(L[0].liq, 125.8) && nada && !nada.length && semDia === null, det: L ? 'líquido ' + L[0].liq + ' · outro produto: ' + (nada ? nada.length : '?') + ' · dia sem memória: ' + semDia : 'não achou' };
   });
   await caso('Segurança: senha certa abre, errada não; código de recuperação abre; admin lê a senha do encarregado; dados cifrados voltam iguais', async () => {
-    const r = await segCriarMeta('Thiago Wesle', 'senhaForte8'), meta = r.meta, adm = r.user;
+    const r = await segCriarMeta('Responsável', 'senhaForte8'), meta = r.meta, adm = r.user;
     const ok1 = await segAbrirComSenha(meta, adm.id, 'senhaForte8');
     let errada = false; try { await segAbrirComSenha(meta, adm.id, 'outra-senha'); } catch (e) { errada = /senha errada/.test(e.message); }
     const rec = await segAbrirComCodigo(meta, r.codigo.toLowerCase().replace(/-/g, ' '));
-    const enc = { id: 'uE', nome: 'ADRIANO', papel: 'turno' }; await segEmbrulhar(enc, 'adri99', r.dekRaw, null); enc.senha = await segCifra(await segAes(r.admkRaw), segTxtB('adri99')); meta.usuarios.push(enc);
+    const enc = { id: 'uE', nome: 'EDUARDO', papel: 'turno' }; await segEmbrulhar(enc, 'adri99', r.dekRaw, null); enc.senha = await segCifra(await segAes(r.admkRaw), segTxtB('adri99')); meta.usuarios.push(enc);
     const okE = await segAbrirComSenha(meta, 'uE', 'adri99'), lida = segBTxt(await segDecifra(await segAes(ok1.admkRaw), enc.senha));
     const k = await segAes(okE.dekRaw), pac = await segCifra(k, segTxtB(JSON.stringify({ a: 1, b: 'ção' }))), volta = JSON.parse(segBTxt(await segDecifra(await segAes(rec.dekRaw), pac)));
     const igualB = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
@@ -168,9 +168,9 @@
       det: 'senha certa ✓ · errada recusada: ' + errada + ' · código ✓ · encarregado sem chave do admin: ' + (okE.admkRaw === null) + ' · admin leu: ' + lida + ' · nenhuma senha em texto puro no aparelho: ' + !/senhaForte8|adri99/.test(JSON.stringify(meta)) };
   });
   await caso('Quem mais fez: pontos = itens + lojas conferidas; funções = quantas das 7', () => {
-    const d = '2026-11-11'; expM().dias[d] = { L: { '1': { sep: 'KELVIN 5', pesos: 'THIAGO 2', cPeso: 'THIAGO', cUni: 'RODOLFO', cTot: 'RODOLFO' }, '2': { atac: 'KELVIN 1', fifo: 'KELVIN 2', cUni: 'THIAGO' } } };
-    const R = rankingFuncoes(agregarExp([d]).C), k = R.find(c => c.nome === 'KELVIN'), t = R.find(c => c.nome === 'THIAGO'), r = R.find(c => c.nome === 'RODOLFO');
-    return { ok: R[0].nome === 'KELVIN' && k.pontos === 8 && k.nFunc === 3 && t.pontos === 4 && t.nFunc === 3 && r.pontos === 2 && r.nFunc === 2, det: R.map(c => c.nome + ' ' + c.pontos + ' pts ' + c.nFunc + '/7').join(' · ') };
+    const d = '2026-11-11'; expM().dias[d] = { L: { '1': { sep: 'DIEGO 5', pesos: 'ANDRE 2', cPeso: 'ANDRE', cUni: 'BRUNO', cTot: 'BRUNO' }, '2': { atac: 'DIEGO 1', fifo: 'DIEGO 2', cUni: 'ANDRE' } } };
+    const R = rankingFuncoes(agregarExp([d]).C), k = R.find(c => c.nome === 'DIEGO'), t = R.find(c => c.nome === 'ANDRE'), r = R.find(c => c.nome === 'BRUNO');
+    return { ok: R[0].nome === 'DIEGO' && k.pontos === 8 && k.nFunc === 3 && t.pontos === 4 && t.nFunc === 3 && r.pontos === 2 && r.nFunc === 2, det: R.map(c => c.nome + ' ' + c.pontos + ' pts ' + c.nFunc + '/7').join(' · ') };
   });
   await caso('Resumo do dia mostra o que aconteceu: caixas a descer, kg pesado e lotes pesados', () => {
     S = diaNovo(); S.turno = '2026-12-07'; S.turnoFixo = true;
@@ -181,16 +181,16 @@
   });
   await caso('Pontos: pallets (contados ou pela amarração) para quem separou, desceu e conferiu; descontos do conferente do dia', () => {
     const d = '2026-11-12';
-    expM().dias[d] = { L: { '1': { sep: 'KELVIN 5', pesos: 'JORGE 2', lotes: 2, cTot: 'RODOLFO', cPeso: 'THIAGO' }, '2': { sep: 'KELVIN 3, ADRIANO 3', cTot: 'RODOLFO' } }, pts: { pal: { '1': 9, '2': 4 }, pux: { ENZO: 6 }, aut: { '1': 1 } } };
-    M.contagem = M.contagem || {}; M.contagem[d] = { lojas: { '1': { pal: 6, quem: 'RODOLFO' } }, viagens: [], fech: [{ nome: 'WELLINGTON', reb: 4, cont: 2, pux: 5 }] };
+    expM().dias[d] = { L: { '1': { sep: 'DIEGO 5', pesos: 'FABIO 2', lotes: 2, cTot: 'BRUNO', cPeso: 'ANDRE' }, '2': { sep: 'DIEGO 3, EDUARDO 3', cTot: 'BRUNO' } }, pts: { pal: { '1': 9, '2': 4 }, pux: { OTAVIO: 6 }, aut: { '1': 1 } } };
+    M.contagem = M.contagem || {}; M.contagem[d] = { lojas: { '1': { pal: 6, quem: 'BRUNO' } }, viagens: [], fech: [{ nome: 'CARLOS', reb: 4, cont: 2, pux: 5 }] };
     const div0 = M.div; M.div = [
-      { id: 't1', loja: '1', turno: d, tipo: 'Peso', status: 'Resolvida — procedente', env: 100, rec: 84, un: 'kg', dRec: '2026-11-13', sep: 'JORGE' },
+      { id: 't1', loja: '1', turno: d, tipo: 'Peso', status: 'Resolvida — procedente', env: 100, rec: 84, un: 'kg', dRec: '2026-11-13', sep: 'FABIO' },
       { id: 't2', loja: '2', turno: d, tipo: 'Quantidade', status: 'Aberta', env: 10, rec: 9, un: 'un', dRec: '2026-11-13' }];
     const R = pontosPeriodo([d]), p = n => R.L.find(x => x.nome === n) || {};
     M.div = div0; delete M.contagem[d];
-    const th = p('THIAGO'), ro = p('RODOLFO'), ke = p('KELVIN'), en = p('ENZO'), we = p('WELLINGTON'), jo = p('JORGE');
-    // loja 1: 6 contados, divididos pelos itens (KELVIN 5 de 7, JORGE 2 de 7) · loja 2: 4 ÷ 2 (3 e 3 itens)
-    // loja 1: 6 contados (não os 9 da amarração) · THIAGO perde −3 −2 (16 kg − 5 de tolerância = 11 → 2 passos de 5) −0,5 (1 autorizado) · JORGE perde −1 (separou)
+    const th = p('ANDRE'), ro = p('BRUNO'), ke = p('DIEGO'), en = p('OTAVIO'), we = p('CARLOS'), jo = p('FABIO');
+    // loja 1: 6 contados, divididos pelos itens (DIEGO 5 de 7, FABIO 2 de 7) · loja 2: 4 ÷ 2 (3 e 3 itens)
+    // loja 1: 6 contados (não os 9 da amarração) · ANDRE perde −3 −2 (16 kg − 5 de tolerância = 11 → 2 passos de 5) −0,5 (1 autorizado) · FABIO perde −1 (separou)
     return { ok: R.lojas.find(o => o.loja === '1').pal === 6 && R.lojas.find(o => o.loja === '2').pal === 4 && perto(ke.sepPal, 6 * 5 / 7 + 2) && perto(jo.sepPal, 6 * 2 / 7) && perto(en.puxPal, 6) && we.reb === 4 && we.puxPeso === 5 && perto(we.pontos, 0.2 * (4 + 2 + 5)) && perto(ro.confPal, 10) && perto(th.confLotes, 2) && th.dAceita === 3 && th.dGrav === 2 && perto(th.dAut, 0) && jo.dSep === 1 && ro.dAberta === 1 && perto(th.indice, 0) && perto(ro.indice, 100),
       det: R.L.map(x => x.nome + ' ' + x.pontos + (x.indice !== null ? ' (' + nf(x.indice, 0) + '%)' : '')).join(' · ') };
   });
@@ -256,16 +256,16 @@
   });
   await caso('Meta da equipe: turno sem divergência aceita dá bônus a todos; com divergência aceita, não', () => {
     const d1 = '2026-12-16', d2 = '2026-12-17', div0 = M.div;
-    expM().dias[d1] = { L: { '1': { sep: 'KELVIN 5', cTot: 'RODOLFO' } }, pts: { pal: { '1': 4 } } };
-    expM().dias[d2] = { L: { '1': { sep: 'KELVIN 5', cTot: 'RODOLFO' } }, pts: { pal: { '1': 4 } } };
-    M.div = [{ id: 't9', loja: '1', turno: d2, tipo: 'Quantidade', status: DIV_ACEITA, env: 10, rec: 8, un: 'un', dRec: d2, sep: 'KELVIN' }];
-    try { const R1 = pontosPeriodo([d1]), R2 = pontosPeriodo([d2]), k1 = R1.L.find(p => p.nome === 'KELVIN') || {}, r1 = R1.L.find(p => p.nome === 'RODOLFO') || {}, k2 = R2.L.find(p => p.nome === 'KELVIN') || {};
-      return { ok: k1.meta === PTS.metaEq && r1.meta === PTS.metaEq && !k2.meta && k2.nSep === 1, det: 'dia limpo: KELVIN +' + k1.meta + ', RODOLFO +' + r1.meta + ' · dia com divergência: KELVIN +' + (k2.meta || 0) + ' (1 divergência como separador: ' + k2.nSep + ')' }; }
+    expM().dias[d1] = { L: { '1': { sep: 'DIEGO 5', cTot: 'BRUNO' } }, pts: { pal: { '1': 4 } } };
+    expM().dias[d2] = { L: { '1': { sep: 'DIEGO 5', cTot: 'BRUNO' } }, pts: { pal: { '1': 4 } } };
+    M.div = [{ id: 't9', loja: '1', turno: d2, tipo: 'Quantidade', status: DIV_ACEITA, env: 10, rec: 8, un: 'un', dRec: d2, sep: 'DIEGO' }];
+    try { const R1 = pontosPeriodo([d1]), R2 = pontosPeriodo([d2]), k1 = R1.L.find(p => p.nome === 'DIEGO') || {}, r1 = R1.L.find(p => p.nome === 'BRUNO') || {}, k2 = R2.L.find(p => p.nome === 'DIEGO') || {};
+      return { ok: k1.meta === PTS.metaEq && r1.meta === PTS.metaEq && !k2.meta && k2.nSep === 1, det: 'dia limpo: DIEGO +' + k1.meta + ', BRUNO +' + r1.meta + ' · dia com divergência: DIEGO +' + (k2.meta || 0) + ' (1 divergência como separador: ' + k2.nSep + ')' }; }
     finally { delete expM().dias[d1]; delete expM().dias[d2]; M.div = div0; }
   });
   await caso('Constância: pontos iguais todo dia = 100%', () => {
-    const D = ['2026-11-03', '2026-11-04', '2026-11-05']; D.forEach(d => { expM().dias[d] = { L: { '1': { sep: 'KELVIN 5' } }, pts: { pal: { '1': 4 } } }; });
-    try { const R = pontosPeriodo(D), k = R.L.find(p => p.nome === 'KELVIN') || {}; return { ok: perto(k.constancia, 100) && !k.meta, det: 'KELVIN constância ' + k.constancia + '% · meta ' + (k.meta || 0) + ' (antes de 15/12 não conta)' }; }
+    const D = ['2026-11-03', '2026-11-04', '2026-11-05']; D.forEach(d => { expM().dias[d] = { L: { '1': { sep: 'DIEGO 5' } }, pts: { pal: { '1': 4 } } }; });
+    try { const R = pontosPeriodo(D), k = R.L.find(p => p.nome === 'DIEGO') || {}; return { ok: perto(k.constancia, 100) && !k.meta, det: 'DIEGO constância ' + k.constancia + '% · meta ' + (k.meta || 0) + ' (antes de 15/12 não conta)' }; }
     finally { D.forEach(d => { delete expM().dias[d]; }); }
   });
   await caso('Google Drive: todas as planilhas que vão para o Drive são geradas sem erro (inclusive Caixas por loja)', async () => {
@@ -290,17 +290,17 @@
   });
   await caso('Pontos por função: conferente de unidades ganha e é descontado; FIFO entra na separação, pelos itens', () => {
     const d = '2026-11-20', div0 = M.div;
-    expM().dias[d] = { L: { '1': { sep: 'KELVIN 6', fifo: 'ENZO 2', cUni: 'ADRIANO', cTot: 'RODOLFO' } }, pts: { pal: { '1': 8 } } };
+    expM().dias[d] = { L: { '1': { sep: 'DIEGO 6', fifo: 'OTAVIO 2', cUni: 'EDUARDO', cTot: 'BRUNO' } }, pts: { pal: { '1': 8 } } };
     M.div = [{ id: 'tu', loja: '1', turno: d, tipo: 'Quantidade', status: DIV_ACEITA, env: 10, rec: 8, un: 'un', dRec: d }];
-    try { const R = pontosPeriodo([d]), p = n => R.L.find(x => x.nome === n) || {}, ke = p('KELVIN'), en = p('ENZO'), ad = p('ADRIANO'), ro = p('RODOLFO');
+    try { const R = pontosPeriodo([d]), p = n => R.L.find(x => x.nome === n) || {}, ke = p('DIEGO'), en = p('OTAVIO'), ad = p('EDUARDO'), ro = p('BRUNO');
       // cada função com o seu peso: conf. total vale 2 por pallet, divergência do conf. de unidades tira 5, pallet separado vale 0,5
       M.pontosCfg = M.pontosCfg || {}; Object.assign(M.pontosCfg, { palCTot: 2, aceitaUni: 5, palSep: 0.5 }); const RP = pontosPeriodo([d]), w = n => RP.L.find(x => x.nome === n) || {};
-      const peso = perto(w('RODOLFO').pontos, 16) && perto(w('ADRIANO').pontos, 8 - 5) && perto(w('KELVIN').pontos, 3); ['palCTot', 'aceitaUni', 'palSep'].forEach(k => delete M.pontosCfg[k]);
+      const peso = perto(w('BRUNO').pontos, 16) && perto(w('EDUARDO').pontos, 8 - 5) && perto(w('DIEGO').pontos, 3); ['palCTot', 'aceitaUni', 'palSep'].forEach(k => delete M.pontosCfg[k]);
       M.pontosCfg.pal = 2; ptsAplicar(); const herda = PTS.palSep === 2 && PTS.palCUni === 2; delete M.pontosCfg.pal; ptsAplicar();
       M.pontosCfg.funcao = 0; const R0 = pontosPeriodo([d]), q = n => R0.L.find(x => x.nome === n) || {}; delete M.pontosCfg.funcao;
-      const antigo = perto(q('KELVIN').sepPal, 8) && !q('ENZO').sepPal && !q('ADRIANO').confPal && q('RODOLFO').dAceita === PTS.aceita;
+      const antigo = perto(q('DIEGO').sepPal, 8) && !q('OTAVIO').sepPal && !q('EDUARDO').confPal && q('BRUNO').dAceita === PTS.aceita;
       return { ok: perto(ke.sepPal, 6) && perto(en.sepPal, 2) && perto(ad.confPal, 8) && perto(ro.confPal, 8) && ad.dAceita === PTS.aceitaUni && !ro.dAceita && antigo && peso && herda,
-        det: 'KELVIN sep ' + ke.sepPal + ' · ENZO (FIFO) ' + en.sepPal + ' · ADRIANO (unid.) conf ' + ad.confPal + ', −' + (ad.dAceita || 0) + ' · RODOLFO (total) conf ' + ro.confPal + ', −' + (ro.dAceita || 0) + ' · desligando as regras por função volta ao antigo: ' + antigo + ' · pesos por função: ' + peso + ' (RODOLFO ' + w('RODOLFO').pontos + ', ADRIANO ' + w('ADRIANO').pontos + ', KELVIN ' + w('KELVIN').pontos + ') · valor antigo único vale para todas: ' + herda }; }
+        det: 'DIEGO sep ' + ke.sepPal + ' · OTAVIO (FIFO) ' + en.sepPal + ' · EDUARDO (unid.) conf ' + ad.confPal + ', −' + (ad.dAceita || 0) + ' · BRUNO (total) conf ' + ro.confPal + ', −' + (ro.dAceita || 0) + ' · desligando as regras por função volta ao antigo: ' + antigo + ' · pesos por função: ' + peso + ' (BRUNO ' + w('BRUNO').pontos + ', EDUARDO ' + w('EDUARDO').pontos + ', DIEGO ' + w('DIEGO').pontos + ') · valor antigo único vale para todas: ' + herda }; }
     finally { delete expM().dias[d]; M.div = div0; if (M.pontosCfg) delete M.pontosCfg.funcao; }
   });
   await caso('Copiar código: só a coluna Cód./GTIN copia (não o total nem outras colunas)', () => {
@@ -327,13 +327,13 @@
     return { ok: ms.join() === '2026-12,2026-11' && nov === 1 && dez === 2 && !velho, det: 'meses ' + ms.join(' · ') + ' · nov ' + nov + ' · dez ' + dez + ' · chave antiga apagada: ' + !velho };
   });
   await caso('Ligação: loja fora da lista entra na Expedição em ordem e o que não foi separado fica registrado com quem tirou', () => {
-    S = diaNovo(); S.turno = '2026-11-30'; S.turnoFixo = true; S.resp = 'Thiago';
+    S = diaNovo(); S.turno = '2026-11-30'; S.turnoFixo = true; S.resp = 'Andre';
     importarRecs([{ pre: '920001', orig: '5', dest: '1', cod: '111', gtin: '111', prod: 'PRODUTO A', qPed: 12 }, { pre: '920002', orig: '5', dest: '987', cod: '111', gtin: '111', prod: 'PRODUTO A', qPed: 6 }, { pre: '920003', orig: '5', dest: '1', cod: '333', gtin: '333', prod: 'PRODUTO C', qPed: 4 }]);
     const d = dec('111'); d.tipo = 'unidade'; d.uncx = 6; d.lay = 10; d.alt = 5; d.ns.push('987'); marcarQuem('ns|111|987', true);
     dec('333').tipo = 'nao_separar'; marcarQuem('tipo|333', true); _cache = null;
     delete expM().dias['2026-11-30']; syncExpTurno();
     const dia = expDia('2026-11-30'), L = calcExp(dia).L.map(x => x.loja), ns = (dia.naoSep || []).map(x => x.loja + ':' + x.cod + ':' + x.por);
-    return { ok: L[L.length - 1] === '987' && L.indexOf('987') > L.indexOf('1') && igual(ns, ['1:333:Thiago', '987:111:Thiago']).ok, det: 'última loja ' + L[L.length - 1] + ' · ' + ns.join(' | ') };
+    return { ok: L[L.length - 1] === '987' && L.indexOf('987') > L.indexOf('1') && igual(ns, ['1:333:Andre', '987:111:Andre']).ok, det: 'última loja ' + L[L.length - 1] + ' · ' + ns.join(' | ') };
   });
 
   /* ---------- Cargos e permissões ---------- */
@@ -355,28 +355,28 @@
       const ob = a.concat(b), esp = [true, false, false, true, true, false]; return { ok: JSON.stringify(ob) === JSON.stringify(esp), det: 'esperado ' + JSON.stringify(esp) + ' · obtido ' + JSON.stringify(ob) }; }
     finally { SEG.on = sg; SEG.user = su; } });
 
-  await caso('Separação: tirar o separador de um item e marcar outra pessoa só naquele item', () => { const c0 = S.colab, q0 = S.sepq; S.colab = { '91': 'WELLINGTON' }; S.sepq = {};
-    try { const ob = [quemItem('91', 'A', 'u').join()]; gravarQuemItem('91', 'A', 'u', []); ob.push(quemItem('91', 'A', 'u').length); gravarQuemItem('91', 'A', 'u', ['KELVIN']); ob.push(quemItem('91', 'A', 'u').join());
-      gravarQuemItem('91', 'B', 'u', ['WELLINGTON', 'KELVIN']); ob.push(quemItem('91', 'B', 'u').join()); gravarQuemItem('91', 'B', 'u', ['WELLINGTON']); ob.push(String(S.sepq['91'].hasOwnProperty('u:B')));
+  await caso('Separação: tirar o separador de um item e marcar outra pessoa só naquele item', () => { const c0 = S.colab, q0 = S.sepq; S.colab = { '91': 'CARLOS' }; S.sepq = {};
+    try { const ob = [quemItem('91', 'A', 'u').join()]; gravarQuemItem('91', 'A', 'u', []); ob.push(quemItem('91', 'A', 'u').length); gravarQuemItem('91', 'A', 'u', ['DIEGO']); ob.push(quemItem('91', 'A', 'u').join());
+      gravarQuemItem('91', 'B', 'u', ['CARLOS', 'DIEGO']); ob.push(quemItem('91', 'B', 'u').join()); gravarQuemItem('91', 'B', 'u', ['CARLOS']); ob.push(String(S.sepq['91'].hasOwnProperty('u:B')));
       ob.push(textoSep('91', [{ cod: 'A' }, { cod: 'B' }, { cod: 'C' }], 'u'));
-      const esp = ['WELLINGTON', 0, 'KELVIN', 'WELLINGTON,KELVIN', 'false', 'KELVIN 1 + WELLINGTON 2']; return { ok: JSON.stringify(ob) === JSON.stringify(esp), det: 'esperado ' + JSON.stringify(esp) + ' · obtido ' + JSON.stringify(ob) }; }
+      const esp = ['CARLOS', 0, 'DIEGO', 'CARLOS,DIEGO', 'false', 'DIEGO 1 + CARLOS 2']; return { ok: JSON.stringify(ob) === JSON.stringify(esp), det: 'esperado ' + JSON.stringify(esp) + ' · obtido ' + JSON.stringify(ob) }; }
     finally { S.colab = c0; S.sepq = q0; } });
 
   await caso('Pallets descidos: pallet incompleto conta só a fração (2 caixas não valem um pallet)', () => { const it0 = itens, d0 = S.desceu;
     try { itens = () => [{ cod: 'A', calc: { cx: 2, P: 60, n: 0, rest: 2 } }, { cod: 'B', calc: { cx: 130, P: 60, n: 2, rest: 10 } }, { cod: 'C', calc: { cx: 0, P: 60, n: 0, rest: 0 } }];
-      S.desceu = { A: 'ENZO', B: 'ENZO, CASSIO', C: 'ENZO' }; const p = puxTurno();
-      return { ok: perto(p.ENZO, 2 / 60 + 130 / 60 / 2, 0.01) && perto(p.CASSIO, 130 / 60 / 2, 0.01), det: JSON.stringify(p) + ' (antes: ENZO 1 + 1,5 = 2,5; agora ≈ 1,12)' }; }
+      S.desceu = { A: 'OTAVIO', B: 'OTAVIO, GUSTAVO', C: 'OTAVIO' }; const p = puxTurno();
+      return { ok: perto(p.OTAVIO, 2 / 60 + 130 / 60 / 2, 0.01) && perto(p.GUSTAVO, 130 / 60 / 2, 0.01), det: JSON.stringify(p) + ' (antes: OTAVIO 1 + 1,5 = 2,5; agora ≈ 1,12)' }; }
     finally { itens = it0; S.desceu = d0; } });
 
   await caso('Ressuprimento: quem desceu mais pallets fica com eles; quem começou divide o resto', () => { const it0 = itens, d0 = S.desceu, m0 = S.desceuMais;
     try { itens = () => [{ cod: 'A', calc: { cx: 420, P: 60 } }, { cod: 'B', calc: { cx: 120, P: 60 } }];
-      S.desceu = { A: 'CLEVERTON', B: 'CLEVERTON' }; S.desceuMais = { A: [{ n: 'WELLINGTON', p: 5 }, { n: '', p: '' }], B: [{ n: 'KELVIN', p: 3 }] }; const p = puxTurno();
-      // A: 7 pallets → WELLINGTON 5, CLEVERTON 2 · B: 2 pallets, ressuprimento 3 → KELVIN 3, CLEVERTON 0 (nunca negativo)
-      return { ok: perto(p.WELLINGTON, 5) && perto(p.CLEVERTON, 2) && perto(p.KELVIN, 3), det: JSON.stringify(p) }; }
+      S.desceu = { A: 'NELSON', B: 'NELSON' }; S.desceuMais = { A: [{ n: 'CARLOS', p: 5 }, { n: '', p: '' }], B: [{ n: 'DIEGO', p: 3 }] }; const p = puxTurno();
+      // A: 7 pallets → CARLOS 5, NELSON 2 · B: 2 pallets, ressuprimento 3 → DIEGO 3, NELSON 0 (nunca negativo)
+      return { ok: perto(p.CARLOS, 5) && perto(p.NELSON, 2) && perto(p.DIEGO, 3), det: JSON.stringify(p) }; }
     finally { itens = it0; S.desceu = d0; S.desceuMais = m0; } });
 
   await caso('Registros do dia: confere o que foi lançado, pede justificativa e leva ao PDF', () => { const d = '2026-11-20', E = expM(), c0 = M.contagem, j0 = M.regJust, dv0 = M.div;
-    try { E.dias[d] = { L: { '1': { sep: 'KELVIN 5', cTot: 'RODOLFO' } }, pts: { pal: { '1': 3 }, pux: {} } }; M.contagem = { [d]: { lojas: { '1': { pal: 3 } }, viagens: [] } }; M.regJust = {}; M.div = [];
+    try { E.dias[d] = { L: { '1': { sep: 'DIEGO 5', cTot: 'BRUNO' } }, pts: { pal: { '1': 3 }, pux: {} } }; M.contagem = { [d]: { lojas: { '1': { pal: 3 } }, viagens: [] } }; M.regJust = {}; M.div = [];
       const a = REG_ITENS.map(it => regSit(d, it[0])).join(',');
       M.regJust[d] = { desc: { m: 'naoexist', t: '', por: 'T' }, div: { m: 'naoteve', t: 'sem reclamação', por: 'T' } };
       const b = REG_ITENS.map(it => regSit(d, it[0])).join(','), pdf = blocosRegistros([d])[0].rows.map(r => r.c[2]);
@@ -398,22 +398,22 @@
   await caso('Separação: quantidade no frigorífico e na transferência sai na folha; Contagem tem Contou e Conferiu a saída', () => { const o0 = S.obs, c0 = M.contagem, d = '2026-12-09';
     try { S.obs = { '5': { frig: 'pal,cx', transf: 'cx', q: { 'frig.pal': 2, 'frig.cx': 1, 'transf.cx': 6 } }, '6': { frig: 'pal' } };
       const a = obsLojaTxt('5')[0], b = obsLojaTxt('6')[0];
-      M.contagem = { [d]: { lojas: { '5': { pal: 3, quem: 'RODOLFO', conf: 'THIAGO' } }, viagens: [] } }; const F = folhaContagem(d), bl = F.blocos.find(x => x.titulo === 'Lojas'), r = bl.rows.find(x => x.c[0] === '05-');
-      const ok = a === 'Frigorífico: 2 paletes fechados e 1 caixa · Transferência: 6 caixas' && b === 'Frigorífico: palete fechado' && bl.cols.join('|') === 'Loja|Paletes|Contou|Conferiu a saída' && r && r.c[2] === 'RODOLFO' && r.c[3] === 'THIAGO';
+      M.contagem = { [d]: { lojas: { '5': { pal: 3, quem: 'BRUNO', conf: 'ANDRE' } }, viagens: [] } }; const F = folhaContagem(d), bl = F.blocos.find(x => x.titulo === 'Lojas'), r = bl.rows.find(x => x.c[0] === '05-');
+      const ok = a === 'Frigorífico: 2 paletes fechados e 1 caixa · Transferência: 6 caixas' && b === 'Frigorífico: palete fechado' && bl.cols.join('|') === 'Loja|Paletes|Contou|Conferiu a saída' && r && r.c[2] === 'BRUNO' && r.c[3] === 'ANDRE';
       return { ok, det: a + ' / ' + b + ' / folha: ' + (r ? r.c.join(' | ') : 'sem linha') }; }
     finally { S.obs = o0; M.contagem = c0; } });
 
   await caso('Pontos: divergência de peso aceita DENTRO da tolerância não tira ponto; fora tira', () => { const d = '2026-11-18', E = expM(), dv0 = M.div;
-    try { E.dias[d] = { L: { '21': { pesos: 'JORGE 2', cPeso: 'THIAGO', lotes: 2 }, '22': { pesos: 'JORGE 2', cPeso: 'THIAGO', lotes: 2 } } };
-      M.div = [{ id: 'q1', loja: '21', turno: d, tipo: 'Peso', status: 'Aceita — erro do CD', env: 131.5, rec: 127.9, sep: 'JORGE', dRec: '2026-11-19' },
-        { id: 'q2', loja: '22', turno: d, tipo: 'Peso', status: 'Aceita — erro do CD', env: 100, rec: 90, sep: 'JORGE', dRec: '2026-11-19' }];
-      const R = pontosPeriodo([d]), th = R.L.find(p => p.nome === 'THIAGO'), jo = R.L.find(p => p.nome === 'JORGE');
-      // só a loja 22 (−10 kg, fora da tolerância) conta: THIAGO −3 −1 (10 − 5 = 5 kg → 1 passo), JORGE −1
-      return { ok: th.desc === 4 && jo.dSep === 1 && th.lojasErr === 1, det: 'THIAGO −' + th.desc + ' · JORGE −' + jo.dSep + ' · lojas com erro ' + th.lojasErr }; }
+    try { E.dias[d] = { L: { '21': { pesos: 'FABIO 2', cPeso: 'ANDRE', lotes: 2 }, '22': { pesos: 'FABIO 2', cPeso: 'ANDRE', lotes: 2 } } };
+      M.div = [{ id: 'q1', loja: '21', turno: d, tipo: 'Peso', status: 'Aceita — erro do CD', env: 131.5, rec: 127.9, sep: 'FABIO', dRec: '2026-11-19' },
+        { id: 'q2', loja: '22', turno: d, tipo: 'Peso', status: 'Aceita — erro do CD', env: 100, rec: 90, sep: 'FABIO', dRec: '2026-11-19' }];
+      const R = pontosPeriodo([d]), th = R.L.find(p => p.nome === 'ANDRE'), jo = R.L.find(p => p.nome === 'FABIO');
+      // só a loja 22 (−10 kg, fora da tolerância) conta: ANDRE −3 −1 (10 − 5 = 5 kg → 1 passo), FABIO −1
+      return { ok: th.desc === 4 && jo.dSep === 1 && th.lojasErr === 1, det: 'ANDRE −' + th.desc + ' · FABIO −' + jo.dSep + ' · lojas com erro ' + th.lojasErr }; }
     finally { delete E.dias[d]; M.div = dv0; } });
 
   await caso('Pontos: pallets sem separador ou com nome fora da equipe aparecem como "não contaram para ninguém"', () => { const d = '2026-11-17', E = expM(), c0 = M.contagem;
-    try { E.dias[d] = { L: { '3': { sep: 'KELVIN 4' }, '4': {}, '5': { sep: 'FULANO 3' } }, pts: { pux: { BELTRANO: 2 } } }; M.contagem = { [d]: { lojas: { '3': { pal: 2 }, '4': { pal: 3 }, '5': { pal: 1 } }, viagens: [] } };
+    try { E.dias[d] = { L: { '3': { sep: 'DIEGO 4' }, '4': {}, '5': { sep: 'FULANO 3' } }, pts: { pux: { BELTRANO: 2 } } }; M.contagem = { [d]: { lojas: { '3': { pal: 2 }, '4': { pal: 3 }, '5': { pal: 1 } }, viagens: [] } };
       const R = pontosPeriodo([d]), P = R.perdidos.map(x => x.l + ':' + x.pal).sort().join(' ');
       return { ok: P === '4:3 5:1 —:2', det: R.perdidos.map(x => x.l + ' ' + x.pal + ' — ' + x.m).join(' | ') }; }
     finally { delete E.dias[d]; M.contagem = c0; } });

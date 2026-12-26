@@ -47,7 +47,7 @@ function aVista(el, antes) {
   const b = document.querySelector('.topbar'), topo = b ? b.getBoundingClientRect().bottom : 0, r = el.getBoundingClientRect();
   if (r.top < topo) window.scrollBy(0, r.top - topo - 8);
 }
-/* ---------- teclado: setas e Enter andam entre os campos de preenchimento (pedido do Thiago, 06/12) ---------- */
+/* ---------- teclado: setas e Enter andam entre os campos de preenchimento (pedido do dono, 06/12) ---------- */
 /** Seletor de um elemento pelos atributos data-* e id (para achar o mesmo elemento depois de redesenhar). */
 function chaveDe(el) {
   if (!el || !el.tagName || !/^(INPUT|SELECT|TEXTAREA|BUTTON|A|SUMMARY|LABEL|TR)$/.test(el.tagName)) return null;
@@ -62,7 +62,7 @@ function colunaDe(td) { let c = 0, x = td; while ((x = x.previousElementSibling)
 /* ↓ e Enter na última linha de uma tabela seguem para o mesmo campo na tabela seguinte da tela (Empilhador: do Unitário
    para o Peso); ↑ na primeira linha volta para a anterior (F-060, Tribunal 19/12). Só vai para campo do mesmo tipo (os
    mesmos atributos data-*), para não cair num campo de outro assunto que estiver na mesma coluna. Só nas telas da lista:
-   na Pesagem (uma tabela por loja) passar de uma loja para a outra com ↓ fica para o Thiago decidir. */
+   na Pesagem (uma tabela por loja) passar de uma loja para a outra com ↓ fica para o Andre decidir. */
 const SEGUE_TABELA = ['empilhador', 'peso'];   // peso: D-002 (20/12), do último lote da loja para o 1º da próxima
 /** Traz o título da loja para o alto da tela (abaixo da barra) sem tirar o campo da vista. */
 function mostrarTitulo(h2) {

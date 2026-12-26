@@ -5,6 +5,7 @@ TELAS.painel = function () {
   const P = painel(), feitos = P.passos.filter(x => x.ok).length; let prox = P.passos.findIndex(x => !x.ok);
   let h = topo('Painel do dia', S.recs.length ? 'Turno de ' + turnoBR() + ' · entrega ' + br(entrega()) + ' · responsável ' + esc(S.resp) : 'Nenhum pedido importado ainda.',
     '<div class="bar" style="margin:0"><a class="bt pri" href="#triagem">Ir para a Triagem</a><a class="bt" href="#folhas">Folhas e PDFs</a></div>');
+  if (!S.recs.length) h += '<div class="card pad" style="margin-bottom:14px"><h3 style="margin-top:0">Começar o turno</h3><p class="hint">Importe os PDFs do Bluesoft para montar o dia.</p><div class="bar" style="margin:0"><button class="bt pri" id="pnImportar">Importar PDFs</button></div></div>';
   h += kpis([[P.nPre, 'pré-transferências'], [P.nL, 'lojas'], [P.nP, 'produtos'], [nf(P.tot.cx), 'caixas a descer'], [P.tot.cheios + (P.tot.inc ? ' + ' + P.tot.inc : ''), 'pallets (cheios + incompletos)'], [P.alertas.length, 'alertas', P.alertas.length > 0]]);
   { const nR = typeof regFaltasTotal === 'function' && typeof segPode === 'function' && segPode('exppainel') ? regFaltasTotal() : 0;   // dias anteriores com registro faltando e sem justificativa
     const nP = typeof pendentesSemana === 'function' ? pendentesSemana().filter(x => x.d < (S.turno || '')).length : 0;
@@ -96,9 +97,9 @@ function dadosSeparacao() {
 }
 /* ---- quem separou: equipe da loja (unidades+atacado = 'u', peso = 'p') e quem fez cada item ---- */
 const nomesSep = txt => s_(txt).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[,+;\/]/).map(x => x.replace(/[^A-Z ]/g, '').replace(/\s+/g, ' ').trim()).filter(Boolean).filter((x, k, a) => a.indexOf(x) === k);
-/** Equipe que separou a loja. Peso sem ninguém marcado = o conferente automático de PESOS (ex.: THIAGO). */
+/** Equipe que separou a loja. Peso sem ninguém marcado = o conferente automático de PESOS (ex.: ANDRE). */
 function equipeSep(l, tipo, semPadrao) {
-  if (tipo === 'p' && (S.colabP || {})[l] === '—') return [];   // F-090 (20/12): o padrão (ex.: THIAGO) foi tirado de propósito
+  if (tipo === 'p' && (S.colabP || {})[l] === '—') return [];   // F-090 (20/12): o padrão (ex.: ANDRE) foi tirado de propósito
   const L = nomesSep(tipo === 'p' ? (S.colabP || {})[l] : (S.colab || {})[l]);
   if (!L.length && tipo === 'p' && !semPadrao && typeof expM === 'function') { const a = s_(expM().confAuto).trim().toUpperCase(); if (a) return [a]; }
   return L;
@@ -138,7 +139,7 @@ TELAS.separacao = function () {
     const nfTd = x => { if (!nfL) return ''; const k = x.k || x.cod, v = (nfL.qs || {})[k]; return '<td><input class="in" style="width:84px" inputmode="decimal" data-nfq="' + esc(k) + '" data-l="' + el + '" value="' + (vaz(v) ? '' : String(v).replace('.', ',')) + '"' + (nfL.nf ? ' placeholder="qtde"' : ' disabled placeholder="NF primeiro" title="Digite o número da NF da loja para liberar"') + '></td>'; };
     // fechado: mostra só quem está marcado e o botão "escolher"; aberto: a equipe inteira para marcar
     // o botão escolher/fechar vem antes dos nomes: ao abrir a lista o cursor fica nele e o Tab segue pelos nomes, e Enter duas
-    // vezes só abre e fecha (antes ele ficava depois dos 16 nomes: 13 Shift+Tab até o KELVIN — F-075, Tribunal 19/12)
+    // vezes só abre e fecha (antes ele ficava depois dos 16 nomes: 13 Shift+Tab até o DIEGO — F-075, Tribunal 19/12)
     const grupoEq = (chave, marc, rot, attr, cls) => { const ab = !!sepAberto[g.loja + '|' + chave];
       return '<div class="sepeq ' + (cls || '') + (ab ? ' aberto' : ' fechado') + '"><span class="hint">' + rot + '</span>' +
         '<button class="ac abre" data-sab="' + esc(g.loja + '|' + chave) + '">' + (ab ? 'fechar ▴' : 'escolher ▾') + '</button>' +
@@ -388,6 +389,7 @@ $('v-separacao').addEventListener('click', e => {
   const b = e.target.closest('[data-cpcod]'); if (!b) return; const g = dadosSeparacao().find(x => x.loja === $('copLoja').value); if (!g) return;
   copiarCodigos(codigosLoja(g, b.dataset.cpcod), 'loja ' + g.loja + ', ' + (b.dataset.cpcod === 'p' ? 'peso' : 'unitário'));
 });
+$('v-painel').addEventListener('click', e => { if (e.target.id !== 'pnImportar') return; location.hash = '#triagem'; $('arq').click(); });
 const CAMPOS_EQUIPE = ['colab', 'colabP', 'confU', 'confT'];
 $('v-separacao').addEventListener('click', e => {
   const rq = e.target.closest('[data-repeq]');

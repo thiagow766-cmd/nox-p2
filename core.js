@@ -89,7 +89,7 @@ let S = null;   // o dia: pedidos, triagem, pesagem, conferências
 let M = null;   // cadastros que ficam: memória de produtos, banco de tara, paletização, médias, histórico
 /** Data do turno pela hora daqui (não UTC): antes das 6 h ainda é o turno da noite anterior. */
 function turnoHoje() { const d = new Date(); if (d.getHours() < 6) d.setDate(d.getDate() - 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-const RESP_PADRAO = 'Thiago Wesle';   // responsável da expedição em todas as folhas e relatórios
+const RESP_PADRAO = (typeof window !== 'undefined' && window.NOX_RESP_TESTE) || 'Responsável';   // responsável da expedição em todas as folhas e relatórios
 function diaNovo() { return { turno: turnoHoje(), criado: Date.now(), turnoFixo: false, resp: (S && S.resp) || RESP_PADRAO, recs: [], dec: {}, peso: {}, emp: {}, fs: {}, mcTs: '' }; }
 function cadNovo() {
   const banco = {};

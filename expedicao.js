@@ -1,7 +1,7 @@
 /* NOX P2 — Expedição: controle diário por loja e colaborador (portado do CONTROLE DE EXPEDIÇÃO v2c). */
 'use strict';
 const EXP_LOJAS = ['1', '2', '3', '6', '7', '8', '10', '11', '12', '14', '15', '16', '17', '18', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31', '32', '33', '34', '35', '36', '37'];
-const EXP_EQUIPE = ['THIAGO', 'RODOLFO', 'WELLINGTON', 'KELVIN', 'ADRIANO', 'JORGE', 'CASSIO', 'GIULIANO', 'PEDRO', 'RENATO', 'GABRIEL', 'EMERSON', 'CLEVERTON', 'ENZO', 'LEONARDO', 'MATHEUS LIMA'];
+const EXP_EQUIPE = (typeof window !== 'undefined' && window.NOX_EQUIPE_TESTE) || [];   // cada instalação cadastra a sua equipe (nada de nome real no código)
 const EXP_COLS = [['sep', 'Separador'], ['atac', 'Atacado'], ['fifo', 'FIFO'], ['pesos', 'Pesos'], ['cUni', 'Conf. unidades'], ['cPeso', 'Conf. peso'], ['cTot', 'Conf. total']];
 const EXP_LANC = ['sep', 'atac', 'fifo', 'pesos'], EXP_CONF = ['cUni', 'cPeso', 'cTot'];
 const EXP_DSEM = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
@@ -11,7 +11,7 @@ function expM() {
   if (!M.exp) M.exp = {};
   const E = M.exp;
   if (!E.equipe) E.equipe = EXP_EQUIPE.slice();
-  if (E.confAuto === undefined) E.confAuto = 'THIAGO';
+  if (E.confAuto === undefined) E.confAuto = EXP_EQUIPE[0] || '';
   if (!E.lojas) E.lojas = EXP_LOJAS.slice();
   if (!E.dias) E.dias = {};
   if (!E.meses) E.meses = {};
@@ -34,7 +34,7 @@ function lerCelula(txt) {
   return out;
 }
 const lerConf = txt => normE(txt).split(',').map(s => s.replace(/[^A-Z ]/g, '').trim()).filter(Boolean);
-/** Padroniza ao digitar: maiúsculas, "KELVIN7" → "KELVIN 7", separadores ", " e " + ". */
+/** Padroniza ao digitar: maiúsculas, "DIEGO7" → "DIEGO 7", separadores ", " e " + ". */
 function normLanc(v, conf) {
   let t = normE(v); if (!t) return '';
   t = t.replace(/([A-Z])(\d)/g, '$1 $2').replace(/(\d)\s*([A-Z])/g, '$1, $2').replace(/\s*;\s*/g, ', ').replace(/\s*\/\s*/g, ', ');
