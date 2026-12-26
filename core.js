@@ -626,7 +626,7 @@ function painel() {
   M.hm.slice().reverse().forEach(r => { if (r[0] === ult && r[11] && !visto[r[1]]) { visto[r[1]] = 1; const v = r[7] !== '' && Number(r[7]) !== 0 ? Number(r[7]) : Number(r[10]); alertas.push(['bad', 'Caixa mudou ' + (v > 0 ? '+' : '') + Math.round(v * 100) + '%', r[1] + ' ' + r[2], 'Conferir com o fornecedor; se for caixa nova, trocar a média (' + ult + ')']); } });
   LP.forEach(g => g.linhas.forEach(x => { const q = 'Loja ' + x.loja + ' · pré ' + x.pre + ' · ' + x.cod + ' ' + x.prod;
     if (x.st === 'neg') alertas.push(['bad', 'Peso líquido negativo', q, 'Conferir tara do palete, da caixa e da embalagem']); else if (x.st === 'fora') alertas.push(['warn', x.semMedia ? 'Peso estranho por caixa' : 'Peso fora de 10%', q, 'Pesar de novo ou conferir a quantidade de caixas']); }));
-  grp.unidade.forEach(i => { const p = i.calc && i.calc.aviso ? i.calc.aviso.precisa : i.calc && i.calc.cx; if (!vaz(i.caixas) && p > Number(i.caixas)) alertas.push(['warn', 'Faltam ' + (p - Number(i.caixas)) + ' cx', i.prod, 'Conferir as caixas que desceram']); });
+  grp.unidade.forEach(i => { const p = i.calc && i.calc.aviso ? i.calc.aviso.precisa : i.calc && i.calc.cx; const desceu = vaz(i.caixas) ? i.desc : i.caixas; if (!vaz(desceu) && p > Number(desceu)) alertas.push(['warn', 'Faltam ' + (p - Number(desceu)) + ' cx', i.prod, 'Conferir as caixas que desceram']); });
   grp.peso.forEach(i => { if (vaz(i.caixas) || !pos(i.kgcx)) return; const a = alocar({ lojas: i.lojas, kg: i.kg, aj: i.aj, kgcx: i.kgcx, caixas: 0, lay: 0 }); if (a.precisa > Number(i.caixas)) alertas.push(['warn', 'Faltam ' + (a.precisa - Number(i.caixas)) + ' cx', i.cod + ' ' + i.prod, 'Desceram ' + Number(i.caixas) + ' de ' + a.precisa + ' caixas do pedido']); });
   const pend = []; T.forEach(i => { if (i.tipo !== 'peso' && i.tipo !== 'unidade') return; const f = faltaCadastro(i); if (f) pend.push([i.cod, i.prod, i.tipo === 'peso' ? 'Peso' : pesoFixo(i) ? 'Unitário · peso fixo' : 'Unitário', f]); });
   return { nPre, nL, nP: T.length, resumo, tot, passos, alertas, pend, grp };
@@ -698,6 +698,11 @@ function novoDia(med) { const msg = $('msg'); if (msg) { msg.textContent = ''; m
 /* Novo dia e o pedido seguinte antes das 6h: o turno novo pegava a data do que acabou de fechar, e o Controle de pedidos
    dele era substituído no próximo Novo dia (25/12). Quando a data já foi fechada, o app pergunta. */
 if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('beforeunload', () => { const a = document.activeElement; if (a && a.matches && a.matches('input, textarea') && a.blur) { a.blur(); if (typeof salvarJa === 'function') salvarJa(); } });
+/* F5 com um número ainda no campo: grava primeiro, recarrega depois (o aviso de saída não dá tempo de gravar). */
+if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('keydown', e => {
+  if (!(e.key === 'F5' || ((e.ctrlKey || e.metaKey) && e.code === 'KeyR'))) return;
+  const a = document.activeElement; if (!a || !a.matches || !a.matches('input, textarea')) return;
+  e.preventDefault(); a.blur(); Promise.resolve(salvarJa()).then(() => _gravando).then(() => location.reload(), () => location.reload()); });
 /** Turno vazio (sem pedido nem data escolhida) acompanha o relógio: depois de um Novo dia antes das 6h ele ficava na data
     já fechada, e a contagem da noite seguinte gravava por cima da de ontem. */
 function turnoEmDia() {

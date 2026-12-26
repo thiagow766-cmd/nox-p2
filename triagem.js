@@ -231,6 +231,8 @@ $('v-triagem').addEventListener('change', e => {
     if (f === 'aj.d') { o.d = v === '' ? 0 : v; if (o.d) o.ex = 0; } else { o.fix = v === '' ? '' : Math.max(0, Math.floor(v)); if (o.fix !== '') o.ex = 0; }
     if (!o.d && !o.ex && o.fix === '' && !o.c && vaz(o.lay)) delete d.aj[l]; depois(c); return; }
   if (f === 'lay' || f === 'alt') { const v = numV(t.value), erro = v !== '' && !(v > 0) ? 'Só número maior que zero.' : cadNumErro(f, v); if (erro) { aviso(erro, 'bad'); t.value = t.defaultValue; return; } }   // F-131
+  // caixa que desce é inteira (meia caixa só no atacado)
+  if ((f === 'desc' || f === 'caixas') && numQ(t.value) !== '' && numQ(t.value) % 1) { const i = achar(c); if (i && !i.atac) { const v = Math.ceil(numQ(t.value)); aviso('Caixa não desce quebrada: gravei ' + v + '.', 'bad'); t.value = v; } }
   setCampo(c, f, t.value); depois(c);
 });
 $('v-triagem').addEventListener('toggle', e => { const d = e.target.closest && e.target.closest('[data-div]'); if (d) abertoDiv[d.dataset.div] = d.open; }, true);
