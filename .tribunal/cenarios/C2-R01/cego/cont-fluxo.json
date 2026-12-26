@@ -1,0 +1,116 @@
+{
+ "nome": "T2 contagem fluxo teclado",
+ "objetivo": "Paletes, contou, conferiu, caminhao; folhas",
+ "tela": "#contagem",
+ "prep": [
+  "amostra"
+ ],
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-contagem [data-ctp='1']"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "0"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "tecla": "ArrowRight"
+  },
+  {
+   "digitar": "cas"
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "digitar": "wel"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "adri"
+  },
+  {
+   "tecla": "PageDown"
+  },
+  {
+   "digitar": "ABC1D23"
+  },
+  {
+   "tecla": "ArrowRight"
+  },
+  {
+   "digitar": "1, 2, 6"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "JSON.stringify(M.contagem[S.turno])"
+  },
+  {
+   "mostrar": "$('v-contagem').querySelector('.kpis,.card:nth-of-type(2)').innerText"
+  },
+  {
+   "focar": "#ctCam"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "focar": "#ctPdf"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "mostrar": "JSON.stringify(folhaCamara(S.turno).blocos[0].rows.map(r=>r.c))"
+  },
+  {
+   "conferir": {
+    "js": "folhaCamara(S.turno).blocos[0].rows.every(r=>r.c[0]!=='03'||!/~/.test(r.c[1]))",
+    "semErros": true
+   },
+   "foto": "cont"
+  }
+ ]
+}

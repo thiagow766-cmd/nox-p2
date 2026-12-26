@@ -129,8 +129,9 @@ async function abrir(opts) {
   });
   if (opts.tema === 'escuro' || opts.tema === 'dark') await ctx.addInitScript(() => { try { localStorage.setItem('noxp2-tema', 'dark'); } catch (e) { /* sem localStorage */ } });
   // o app não traz nomes: o robô põe a equipe dos cenários e pula a tela de boas-vindas
-  await ctx.addInitScript(() => { window.NOX_SEM_PORTAO = true; window.NOX_RESP_TESTE = 'Thiago Wesle';
+  await ctx.addInitScript(() => { window.NOX_RESP_TESTE = 'Thiago Wesle';
     window.NOX_EQUIPE_TESTE = ['THIAGO', 'RODOLFO', 'WELLINGTON', 'KELVIN', 'ADRIANO', 'JORGE', 'CASSIO', 'GIULIANO', 'PEDRO', 'RENATO', 'GABRIEL', 'EMERSON', 'CLEVERTON', 'ENZO', 'LEONARDO', 'MATHEUS LIMA']; });
+  if (!opts.portao) await ctx.addInitScript(() => { window.NOX_SEM_PORTAO = true; });   // "portao": true no cenário testa a primeira tela
   // guarda todos os avisos (toast) que aparecerem, para o rastro não perder nenhum
   await ctx.addInitScript(() => {
     window.__avisos = [];
@@ -273,7 +274,7 @@ async function pararMouse(ses) {
 async function rodarCenario(arquivo) {
   const C = lerJson(arquivo), saida = path.resolve(OPT.saida || pastaEvid(C.nome || path.basename(arquivo, '.json')));
   fs.mkdirSync(path.join(saida, 'fotos'), { recursive: true });
-  const ses = await abrir({ largura: C.largura || OPT.largura, altura: C.altura || OPT.altura, tema: C.tema || OPT.tema, relogio: C.relogio || OPT.relogio });
+  const ses = await abrir({ largura: C.largura || OPT.largura, altura: C.altura || OPT.altura, tema: C.tema || OPT.tema, relogio: C.relogio || OPT.relogio, portao: C.portao });
   ses.saida = saida; const { page, reg } = ses, passos = [], t0 = Date.now();
   let preparo = '', erroRobo = null;
   try {

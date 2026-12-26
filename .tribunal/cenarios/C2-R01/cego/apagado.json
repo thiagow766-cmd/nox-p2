@@ -1,0 +1,74 @@
+{
+ "prep": "amostra",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#peso",
+ "nome": "apagado",
+ "objetivo": "KG apagado à mão na Expedição tem que continuar apagado depois de mexer na Pesagem de outra loja (atalho: foco nos campos)",
+ "passos": [
+  {
+   "focar": "#v-peso input[data-pk=\"1335241|640058\"][data-col=\"H\"]"
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "ir": "#expedicao"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "focar": "#v-expedicao input[data-kg=\"1\"]"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "tecla": "Delete"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "JSON.stringify(M.exp.dias['2026-12-18'].L['1'])"
+  },
+  {
+   "ir": "#peso"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "focar": "#v-peso input[data-pk=\"1348743|640058\"][data-col=\"H\"]"
+  },
+  {
+   "digitar": "150"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 1000
+  },
+  {
+   "mostrar": "JSON.stringify(M.exp.dias['2026-12-18'].L['1'])"
+  },
+  {
+   "conferir": {
+    "js": "!M.exp.dias['2026-12-18'].L['1'].kg"
+   }
+  }
+ ]
+}

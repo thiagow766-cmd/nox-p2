@@ -1,0 +1,74 @@
+{
+ "nome": "T4 inventario corrigir codigo digitado errado",
+ "objetivo": "Trocar o código errado tem que trocar fornecedor e tara automáticos",
+ "prep": {
+  "js": "M.banco['111']=[{prod:'PRODUTO A',forn:'FA',cx:1,pcs:0,te:0,data:'01/12/2026',lay:'',alt:'',kgcx:''}];M.banco['222']=[{prod:'PRODUTO B',forn:'FB',cx:3,pcs:0,te:0,data:'01/12/2026',lay:'',alt:'',kgcx:''}];mudou();salvarJa();",
+  "nome": "banco de tara com 111 (FA, 1 kg) e 222 (FB, 3 kg)"
+ },
+ "tela": "#inventario",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ivNovo"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "111"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-ik=bruto]"
+    }
+   },
+   "max": 6
+  },
+  {
+   "digitar": "500"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "10"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-ik=cod]"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "222"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "JSON.stringify(invM().atual.linhas[0])+' liq='+calcInv(invM().atual.linhas[0]).liq",
+   "foto": "depois"
+  },
+  {
+   "conferir": {
+    "js": "invM().atual.linhas[0].forn==='FB' && calcInv(invM().atual.linhas[0]).liq===470"
+   }
+  }
+ ]
+}

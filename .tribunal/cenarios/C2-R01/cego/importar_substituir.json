@@ -1,0 +1,64 @@
+{
+ "prep": [
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12'); salvar()",
+   "nome": "mês aberto"
+  }
+ ],
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "nome": "importar_substituir",
+ "objetivo": "Duas memórias (300 kg e 200 kg) da mesma loja importadas juntas têm que somar 500 kg (os arquivos entram pela função do botão; a escolha é por teclado)",
+ "passos": [
+  {
+   "ir": "#expedicao"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "js": "(async()=>{const mk=(n,liq)=>montarDocx(montarDocxXml([{loja:'20',itens:[{pre:'1',cod:'7702',gtin:'7702',prod:'PATINHO',forn:'',ped:liq,sem:true,bruto:liq,cx:0,pcx:0,pcs:0,emb:0,pal:0,ext:[]}]}],'18/12/2026')).then(b=>new File([b],n));const fs=[await mk('memoria_parte1.docx',300),await mk('memoria_parte2.docx',200)];window._fs=fs;})()",
+   "nome": "cria os 2 .docx no formato do app"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "js": "importarDocxExp(window._fs)",
+   "nome": "o mesmo que escolher os 2 arquivos em Importar memória"
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "focar": "#expModo"
+  },
+  {
+   "digitar": "Substituir"
+  },
+  {
+   "foto": "janela"
+  },
+  {
+   "focar": "#mbox .mbtn [data-mb=\"0\"]"
+  },
+  {
+   "tecla": "Enter",
+   "esperar": 600
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "$('expModo')?$('expModo').value:''"
+  },
+  {
+   "mostrar": "JSON.stringify(M.exp.dias[expData].L['20'])"
+  },
+  {
+   "conferir": {
+    "js": "M.exp.dias[expData].L['20'].kg===500"
+   }
+  }
+ ]
+}

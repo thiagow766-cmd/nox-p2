@@ -2,15 +2,15 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 25/12/2026, 22:46 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 decisão(ões), 436 teste(s) salvos
+Atualizada em 26/12/2026, 07:49 · app v0.29.41 · ciclo 2 · 358 achado(s), 22 decisão(ões), 436 teste(s) salvos
 
 ## Onde paramos
 
-- **Rodada aberta:** C1-R11 · Verificar as mudanças v0.29.29 e v0.29.30 pedidas pelo dono; criticar o Modo TV; procurar erros novos (começou 25/12/2026, 16:03)
-- **Última fechada:** C1-REL1 · Relatório final do ciclo 1 gerado, revisado pelo Juiz (no rascunho) e pelo Diabo, com as correções aplicadas. Versão pública em .tribunal/relatorios/C1-relatorio.md.
-- **Rodadas do Tribunal no ciclo:** 10 de 10 · próximas etapas: Red Team e relatório final
+- **Rodada aberta:** C2-R01 · Re-teste do que mudou na v0.29.41 (rodada às cegas) e primeira tela, senha, Separação, Empilhador, atacado, Expedição e F5; procurar o que as correções quebraram (começou 26/12/2026, 07:49)
+- **Última fechada:** C1-R11 · Rodada das mudanças pedidas em 25/12 (v0.29.29 em diante), crítica ao Modo TV e erros novos: F-277 a F-300. O retorno do que ficou corrigido e ainda sem verificação passa para o ciclo 2.
+- **Rodadas do Tribunal no ciclo:** 0 de 10 · próxima: R01 (Abertura e navegação geral + Painel do dia + Triagem)
 
-## Corrigidos aguardando re-teste (146)
+## Corrigidos aguardando re-teste (189)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -35,6 +35,14 @@ Atualizada em 25/12/2026, 22:46 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 
 | F-233 | crítica | Banco de tara e paletização | não funciona como deveria | Cadastros: letra ou ponto de milhar num número do Banco de tara ou da Paletização apaga o valor gravado sem aviso | corrigido | C1-R08 |
 | F-235 | crítica | Banco de tara e paletização | não funciona como deveria | Cadastros: importar a planilha substitui o banco de tara inteiro na hora, sem perguntar — uma aba só com cabeçalho deixa o banco com 0 produtos | corrigido | C1-R08 |
 | F-254 | crítica | Histórico de dias | não funciona como deveria | Backup: Ctrl+Z depois de restaurar uma cópia volta o turno mas não o Histórico de dias — o dia fechado some do resumo e deixa de ser protegido | corrigido | C1-R09 |
+| F-301 | crítica | Pedidos de atacado | não funciona como deveria | Atacado: meia caixa (2,5) virava caixa inteira na Triagem e no Empilhador, e a loja recebia caixa a mais | corrigido | C2-R01 |
+| F-302 | crítica | Triagem | não funciona como deveria | Importar o atacado antes da pré-transferência trocava um produto de Peso para Unitário | corrigido | C2-R01 |
+| F-313 | crítica | Separação das lojas | não funciona como deveria | Item fora da pré: unidades que não fecham caixa gravavam as caixas de um número digitado pela metade (244 un viravam 3 caixas) | corrigido | C2-R01 |
+| F-323 | crítica | Expedição | não funciona como deveria | Corrigir a data do Turno deixava o peso nos dois dias e dobrava no Painel | corrigido | C2-R01 |
+| F-330 | crítica | Divergências | não funciona como deveria | Divergências: a planilha do próprio app perdia reclamações ao ser trazida de volta | corrigido | C2-R01 |
+| F-331 | crítica | Relatórios | não funciona como deveria | Relatórios: % de atendimento saía maior ou menor que o real | corrigido | C2-R01 |
+| F-332 | crítica | Rendimento carne | não funciona como deveria | Rendimento carne: Voltar ao padrão e lançar de novo contava a peça duas vezes | corrigido | C2-R01 |
+| F-338 | crítica | Contagem de paletes | não funciona como deveria | Contagem: depois de um Novo dia antes das 6h, a noite seguinte gravava por cima do dia fechado | corrigido | C2-R01 |
 | F-007 | alta | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 6,5 caixas por camada e 77 camadas são gravados sem aviso, a linha some da lista na hora e o número errado passa a valer na Triagem | corrigido | C1-R01 |
 | F-023 | alta | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | Ctrl+Z não tem volta e não diz o que desfez: um Ctrl+Z a mais apagou o pedido importado inteiro (157 linhas) e o Ctrl+Y não traz de volta | corrigido | C1-R01 |
 | F-037 | alta | Triagem | não funciona como deveria | Triagem: mudar só as Camadas (ou só as Cx por camada) de um produto que já tem amarração não vale — o campo volta ao número antigo e os pallets seguem com a amarração velha | corrigido | C1-R01 |
@@ -54,6 +62,22 @@ Atualizada em 25/12/2026, 22:46 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 
 | F-281 | alta | Triagem | não funciona como deveria | Pedido que chega depois do Novo dia na mesma data apaga os pontos do dia fechado (ajudante, quem desceu, pallets) | corrigido | C1-R11 |
 | F-285 | alta | Médias de caixa | não funciona como deveria | Médias: Corrigir aceita valor absurdo (2540 kg) ou líquido maior que a caixa cheia (250 > 23) e grava sem avisar | corrigido | C1-R11 |
 | F-293 | alta | Pesagem | não funciona como deveria | Memória: o atalho do lote suspeito leva ao Peso bruto sem selecionar o valor, e o número certo digitado por cima se junta ao errado | corrigido | C1-R11 |
+| F-303 | alta | Triagem | não funciona como deveria | PDF revisado da mesma pré-transferência era ignorado com a mensagem verde de totais conferidos | corrigido | C2-R01 |
+| F-304 | alta | Triagem | não funciona como deveria | Só com atacado importado, o turno ficava com a data da noite anterior | corrigido | C2-R01 |
+| F-305 | alta | Pedidos de atacado | não funciona como deveria | Atacado: Adicionar loja numa loja desmarcada somava com as caixas antigas sem perguntar | corrigido | C2-R01 |
+| F-314 | alta | Separação das lojas | não funciona como deveria | Separação: a barra Copiar códigos da loja copiava calada os códigos de outra loja | corrigido | C2-R01 |
+| F-315 | alta | Separação das lojas | não funciona como deveria | Separação: Mesma equipe da loja anterior registrava conferência que não aconteceu | corrigido | C2-R01 |
+| F-316 | alta | Empilhador | não funciona como deveria | Empilhador: Conferido continuava marcado depois que as caixas a descer mudavam | corrigido | C2-R01 |
+| F-317 | alta | Empilhador | não funciona como deveria | Empilhador: Copiar códigos levava código inexistente e deixava fora os itens fora da pré | corrigido | C2-R01 |
+| F-318 | alta | Folhas e PDFs | não funciona como deveria | Resumo do dia: Volumes pedidos do fora da pré somava unidades com caixas | corrigido | C2-R01 |
+| F-324 | alta | Expedição | não funciona como deveria | Expedição: importar dois arquivos da mesma loja com Substituir guardava só o último | corrigido | C2-R01 |
+| F-325 | alta | Expedição | não funciona como deveria | Expedição: peso líquido negativo entrava no KG e diminuía o total | corrigido | C2-R01 |
+| F-326 | alta | Expedição | não funciona como deveria | Expedição: KG 24.925 virava 24925 sem perguntar | corrigido | C2-R01 |
+| F-333 | alta | Sistema de pontuação | não funciona como deveria | Pontos: tirar uma pessoa da equipe mudava os pontos de dias já lançados | corrigido | C2-R01 |
+| F-334 | alta | Rendimento carne | não funciona como deveria | Rendimento carne: apagar um cálculo salvo deixava o peso na Expedição para sempre | corrigido | C2-R01 |
+| F-335 | alta | Rendimento carne | não funciona como deveria | Rendimento carne: Abrir um cálculo salvo apagava sem perguntar o que foi digitado | corrigido | C2-R01 |
+| F-339 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Duas abas: a aba esquecida travava sozinha e derrubava a aba em uso no meio da digitação | corrigido | C2-R01 |
+| F-341 | alta | Empilhador | não funciona como deveria | Empilhador: com a quantidade dividida entre as lojas, o Conferido era gravado mas a caixinha aparecia desmarcada (criado e corrigido na v0.29.41, antes de publicar) | corrigido | C2-R01 |
 | F-008 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: número com letra ('1o', '12 cx') é descartado sem aviso — e, se o campo já tinha número, o número gravado no Banco de tara é apagado | corrigido | C1-R01 |
 | F-009 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: a coluna 'Cx por pallet' nunca mostra número — a linha sai da lista no instante em que Cx/camada e Camadas ficam preenchidas, e quem digitou não vê o resultado | corrigido | C1-R01 |
 | F-010 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 'do pedido de hoje' não reconhece produto de hoje que está no Banco de tara com outro código — com o pedido de exemplo o bloco diz 2, mas são 7 linhas (Contra Filé da Frigotil e Picanha da Bordon ficam fora) | corrigido | C1-R01 |
@@ -134,6 +158,23 @@ Atualizada em 25/12/2026, 22:46 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 
 | F-295 | média | Pallets 3D | não funciona como deveria | Pallets 3D: 0, 100 ou número negativo no caminhão são ignorados sem aviso, e 1.5 vira caminhão de 1 palete | corrigido | C1-R11 |
 | F-297 | média | Triagem | navegação por teclado | Triagem: Ctrl+Enter em produto com 'faltam N cx' deixa o cursor no botão Peso, a 24 Tab das Caixas que desceram | corrigido | C1-R11 |
 | F-298 | média | Empilhador | navegação por teclado | Empilhador: são 43 Tab do alto da tela até '+ Ajudante', com só 14 produtos | corrigido | C1-R11 |
+| F-306 | média | Painel do dia | não funciona como deveria | Painel não alertava falta de caixas em produto Unitário | corrigido | C2-R01 |
+| F-307 | média | Pedidos de atacado | não funciona como deveria | Atacado: loja posta fora hoje na Triagem continuava em Vai separar | corrigido | C2-R01 |
+| F-308 | média | Triagem | não funciona como deveria | Triagem: Peso da camada gravava kg por caixa acima do limite de 100 | corrigido | C2-R01 |
+| F-309 | média | Pedidos de atacado | não funciona como deveria | Atacado: não dava para corrigir a loja para meia caixa | corrigido | C2-R01 |
+| F-310 | média | Triagem | não funciona como deveria | Importação com total divergente não dizia qual soma e qual total do PDF | corrigido | C2-R01 |
+| F-311 | média | Triagem | não funciona como deveria | Triagem: F5 com o número ainda no campo perdia o que foi digitado | corrigido | C2-R01 |
+| F-319 | média | Separação das lojas | não funciona como deveria | Separação: Copiar códigos da loja deixava fora o atacado | corrigido | C2-R01 |
+| F-320 | média | Separação das lojas | não funciona como deveria | Separação: item de peso sem código entrava na cópia com código inventado | corrigido | C2-R01 |
+| F-321 | média | Pallets 3D | não funciona como deveria | Estimativa de paletes ignorava os itens fora da pré sem avisar | corrigido | C2-R01 |
+| F-322 | média | Contagem de paletes | não funciona como deveria | Folha Paletes por câmara: loja contada com 0 saía com a estimativa | corrigido | C2-R01 |
+| F-327 | média | Expedição | não funciona como deveria | Expedição: KG apagado à mão voltava sozinho | corrigido | C2-R01 |
+| F-328 | média | Expedição | não funciona como deveria | Expedição: lançar todas em Conf. total num dia sem loja atendida marcava as 32 lojas | corrigido | C2-R01 |
+| F-329 | média | Memória de cálculo | não funciona como deveria | Memória de cálculo: embalagem com 4 casas saía arredondada e a conta não fechava à mão | corrigido | C2-R01 |
+| F-336 | média | Inventário | não funciona como deveria | Inventário: corrigir o código mantinha o fornecedor antigo e não descontava as caixas | corrigido | C2-R01 |
+| F-337 | média | Divergências | não funciona como deveria | Divergências: a ida e volta pela planilha apagava a data em que foi resolvida | corrigido | C2-R01 |
+| F-340 | média | Histórico de dias | não funciona como deveria | Histórico: reabrir um dia fechado e fechar de novo deixava o dia duas vezes | corrigido | C2-R01 |
+| F-342 | média | Painel do dia | acréscimo para ficar mais eficiente | Painel vazio não tinha botão para importar os PDFs | corrigido | C2-R01 |
 | F-005 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Esc não desfaz o que foi digitado no campo (Pesagem) | corrigido | - |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | corrigido | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | corrigido | C1-R01 |
@@ -160,6 +201,8 @@ Atualizada em 25/12/2026, 22:46 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 
 | F-291 | baixa | Modo TV | layout / visual | Modo TV em 1366x768: o mapa de calor das 32 lojas encolhe para letra de cerca de 10 px, difícil de ler numa TV | corrigido | C1-R11 |
 | F-299 | baixa | Segurança e login | não funciona como deveria | Tela travada pelo Alt+L diz 'Ficou 15 minutos sem uso', mesmo tendo sido travada na hora | corrigido | C1-R11 |
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
+| F-312 | baixa | Triagem | não funciona como deveria | Triagem: Caixas que desceram aceitava 400,5 e calculava 400 | corrigido | C2-R01 |
+| F-343 | baixa | Segurança e login | não funciona como deveria | Segurança: Enter em Repita a senha não ativava o login e o texto pedia 6 letras, mas o mínimo é 8 | corrigido | C2-R01 |
 
 ## Abertos (14)
 
@@ -335,7 +378,7 @@ Atualizada em 25/12/2026, 22:46 · app v0.29.30 · ciclo 1 · 309 achado(s), 22 
 | F-213 | baixa | Contagem de paletes | não funciona como deveria | Contagem: F5 com número digitado e ainda sem Enter perde esse número | rejeitado | C1-R07 |
 | F-292 | baixa | Modo TV | layout / visual | Modo TV: nomes completos saem cortados com reticências nos rankings, e em "Quem mais fez" some o número de funções | rejeitado | C1-R11 |
 
-## Segurança (9)
+## Segurança (15)
 
 Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e correção ficam em `.tribunal/privado/` (fora do git) e no relatório entregue ao dono do app.
 
@@ -347,9 +390,15 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | S-008 | crítica | seguranca | corrigido | C1-RT1 |
 | S-001 | alta | geral | corrigido | C1-R01 |
 | S-006 | alta | seguranca | corrigido | C1-RT1 |
+| S-010 | alta | seguranca | corrigido | C2-R01 |
+| S-011 | alta | seguranca | corrigido | C2-R01 |
 | S-003 | média | seguranca | corrigido | C1-R09 |
 | S-004 | média | seguranca | corrigido | C1-R09 |
 | S-009 | média | divergencias | corrigido | C1-RT1 |
+| S-012 | média | seguranca | corrigido | C2-R01 |
+| S-013 | média | seguranca | corrigido | C2-R01 |
+| S-014 | média | seguranca | aberto | C2-R01 |
+| S-015 | baixa | seguranca | aberto | C2-R01 |
 
 ## Decisões
 
@@ -866,18 +915,19 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | C1-R10 | tribunal | Turno inteiro de ponta a ponta só com teclado + re-teste do que foi corrigido ou contestado | - | F-267, F-268, F-269, F-270, F-271, F-272, F-273, F-274 | 25/12/2026, 02:36 | [C1-R10](rodadas/C1-R10.md) |
 | C1-RT1 | redteam |  | - | S-005, S-006, S-007, S-008, S-009, F-275, F-276 | 25/12/2026, 03:07 | [C1-RT1](rodadas/C1-RT1.md) |
 | C1-REL1 | relatorio |  | - |  | 25/12/2026, 03:09 | - |
-| C1-R11 | tribunal | Verificar as mudanças v0.29.29 e v0.29.30 pedidas pelo dono; criticar o Modo TV; procurar erros novos | - |  | aberta | - |
+| C1-R11 | tribunal | Verificar as mudanças v0.29.29 e v0.29.30 pedidas pelo dono; criticar o Modo TV; procurar erros novos | - | F-277, F-278, F-279, F-280, F-281, F-282, F-283, F-284, F-285, F-286, F-287, F-288, F-289, F-290, F-291, F-292, F-293, F-294, F-295, F-296, F-297, F-298, F-299, F-300 | 26/12/2026, 07:49 | - |
+| C2-R01 | tribunal | Re-teste do que mudou na v0.29.41 (rodada às cegas) e primeira tela, senha, Separação, Empilhador, atacado, Expedição e F5; procurar o que as correções quebraram | - |  | aberta | - |
 
-## Plano do ciclo 1
+## Plano do ciclo 2
 
-- ✅ R01: Abertura e navegação geral + Painel do dia + Triagem
-- ✅ R02: Pedidos de atacado + Empilhador + Separação das lojas
-- ✅ R03: Pesagem + Memória de cálculo
-- ✅ R04: Pallets 3D + Folhas e PDFs
-- ✅ R05: Expedição (grade) + Painel da expedição + Modo TV
-- ✅ R06: Divergências + Controle de pedidos
-- ✅ R07: Contagem de paletes + Inventário + Rendimento carne
-- ✅ R08: Cadastros + Médias + Sistema de pontuação + Colaboradores + Relatórios
-- ✅ R09: Segurança e login + Histórico de dias + Backup + Novo dia
-- ✅ R10: Turno inteiro de ponta a ponta só com teclado + re-teste do que foi corrigido ou contestado
+- ⏳ R01: Abertura e navegação geral + Painel do dia + Triagem
+- ⬜ R02: Pedidos de atacado + Empilhador + Separação das lojas
+- ⬜ R03: Pesagem + Memória de cálculo
+- ⬜ R04: Pallets 3D + Folhas e PDFs
+- ⬜ R05: Expedição (grade) + Painel da expedição + Modo TV
+- ⬜ R06: Divergências + Controle de pedidos
+- ⬜ R07: Contagem de paletes + Inventário + Rendimento carne
+- ⬜ R08: Cadastros + Médias + Sistema de pontuação + Colaboradores + Relatórios
+- ⬜ R09: Segurança e login + Histórico de dias + Backup + Novo dia
+- ⬜ R10: Turno inteiro de ponta a ponta só com teclado + re-teste do que foi corrigido ou contestado
 - ⬜ Red Team (segurança) · ⬜ Relatório final revisado

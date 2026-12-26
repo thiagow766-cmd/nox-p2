@@ -1,0 +1,71 @@
+{
+ "nome": "Resumo do dia e balanca com fora da pre",
+ "objetivo": "Numeros das folhas com 240 un e 120 cx fora da pre",
+ "tela": "#folhas",
+ "prep": [
+  "amostra",
+  {
+   "js": "atacImportar({pedido:'884512',forn:'FRIMESA',emissao:'26/12/2026',nomes:{},prods:[\n {prod:'LINGUICA CALABRESA CX 18KG',emb:'18 KG',ref:'55021',plu:'731204',totalPdf:14,pdf:{'30':8,'1':6}},\n {prod:'SALSICHA HOT DOG CX 15KG',emb:'15 KG',ref:'55044',plu:'801224',totalPdf:5,pdf:{'30':5}}]},'ped884512.pdf'); desenhar();",
+   "nome": "pedido de atacado 884512 (lojas 30 e 1)"
+  },
+  {
+   "js": "S.fora=[{id:1,loja:'2',prod:'PRESUNTO COZIDO SADIA',cod:'445120',gtin:'445120',uncx:8,cx:'',un:240,por:'Thiago'},\n {id:2,loja:'2',prod:'QUEIJO COALHO TIROLEZ',cod:'',gtin:'',uncx:'',cx:120,un:'',por:'Thiago'}]; mudou(); desenhar();",
+   "nome": "2 itens fora da pre na loja 2"
+  }
+ ],
+ "passos": [
+  {
+   "focar": "#fTipo"
+  },
+  {
+   "digitar": "Resumo do dia"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "focar": "#baixar"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "JSON.stringify(FOLHAS.res.fazer().blocos[0].rows.map(r=>r.c))"
+  },
+  {
+   "focar": "#fTipo"
+  },
+  {
+   "digitar": "Folha da balança"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "focar": "#baixar"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2000
+  },
+  {
+   "mostrar": "JSON.stringify(FOLHAS.bal.fazer().blocos.find(b=>b.loja==='2').depois)"
+  },
+  {
+   "conferir": {
+    "js": "FOLHAS.res.fazer().blocos[0].rows.find(r=>/FORA/.test(r.c[0])).c[2]!=='360'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "/fora da pr/i.test(FOLHAS.bal.fazer().blocos.find(b=>b.loja==='2').depois.join(' '))"
+   },
+   "foto": "folha"
+  }
+ ]
+}

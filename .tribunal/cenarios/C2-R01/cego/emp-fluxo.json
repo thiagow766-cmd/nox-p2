@@ -1,0 +1,89 @@
+{
+ "nome": "T2 empilhador fluxo teclado",
+ "objetivo": "Quem desceu, ajudante e F5",
+ "tela": "#empilhador",
+ "prep": [
+  "amostra"
+ ],
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "desceu"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "wel"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "digitar": "ca"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify([S.desceu,document.activeElement.outerHTML.slice(0,120)])"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "+ Ajudante"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "digitar": "cassio"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "JSON.stringify([S.desceu,S.ajuda])"
+  },
+  {
+   "conferir": {
+    "js": "S.ajuda[0].n==='CASSIO'&&S.ajuda[0].p===12&&S.ajuda[0].org===1&&Object.values(S.desceu).join()==='CASSIO,WELLINGTON'",
+    "semErros": true
+   },
+   "foto": "emp"
+  }
+ ]
+}

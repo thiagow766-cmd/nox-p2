@@ -1,0 +1,38 @@
+{
+ "nome": "Mesma equipe copia a conferencia total",
+ "objetivo": "Mesma equipe da loja anterior nao pode registrar conferencia de saida que nao aconteceu",
+ "tela": "#separacao",
+ "prep": [
+  "amostra",
+  {
+   "js": "S.colab={'1':'CASSIO'};S.colabP={'1':'THIAGO'};S.confU={'1':'ADRIANO'};S.confT={'1':'WELLINGTON'};mudou();desenhar()",
+   "nome": "loja 1 ja separada e conferida"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Mesma equipe"
+    }
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify({colab:S.colab,colabP:S.colabP,confU:S.confU,confT:S.confT})"
+  },
+  {
+   "conferir": {
+    "js": "!(S.confT||{})['2']"
+   },
+   "foto": "loja2"
+  }
+ ]
+}

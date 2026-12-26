@@ -1,0 +1,55 @@
+{
+ "nome": "T4 rendimento apagar cálculo salvo que está na Expedição",
+ "objetivo": "Apagar um cálculo salvo que foi lançado deve tirar da Expedição ou avisar",
+ "prep": {
+  "js": "const E=expM();E.equipe=['ANA'];E.lojas=['1'];const R=rendM();R.atual.loja='1';R.atual.quem='ANA';rendLancar(R.atual);rendGuardar(R.atual);const n=rendNovo('porco');R.atual=n;mudou();salvarJa();",
+  "nome": "traseiro lançado; agora está no porco"
+ },
+ "tela": "#rendimento",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-rhx]"
+    }
+   },
+   "max": 200
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Apagar"
+    }
+   },
+   "foto": "janela"
+  },
+  {
+   "mostrar": "document.activeElement.innerText"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Apagar"
+    }
+   },
+   "max": 5
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "mostrar": "JSON.stringify({hist:M.rend.hist.length, rend:expDia(S.turno).rend, kg:calcExp(expDia(S.turno)).T.kg})"
+  },
+  {
+   "conferir": {
+    "js": "calcExp(expDia(S.turno)).T.kg===0"
+   }
+  }
+ ]
+}

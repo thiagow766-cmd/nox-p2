@@ -41,6 +41,7 @@ Onde salvar: `.tribunal/cenarios/<ID da rodada>/<tela>-<assunto>.json` (ex.: `C1
 | `bibliotecas` | espera pdf.js, jsPDF, planilha e 3D carregarem; `false` deixa mais rápido quando a tela não usa | `true` |
 | `largura`, `altura` | tamanho da janela (o PC do trabalho: 1536×864) | 1536×864 |
 | `tema` | `"escuro"` para testar o tema escuro | claro |
+| `portao` | `true` abre a primeira tela do app ("Este aparelho está sem senha"), que o robô normalmente pula. Com ela aberta, não use `tela`; `prep` só `"vazio"` | pula |
 | `relogio` | data e hora fingidas, ex. `"2026-12-18T23:40:00"` (turno da noite, virada do dia) | hora real |
 
 ## Passos

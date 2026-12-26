@@ -1,0 +1,137 @@
+{
+ "nome": "T4 rendimento lançar, voltar ao padrão, lançar de novo",
+ "objetivo": "Voltar ao padrão e relançar o mesmo cálculo não pode contar a peça duas vezes na Expedição",
+ "prep": {
+  "js": "const E=expM();E.equipe=['ANA'];E.lojas=['1'];mudou();salvarJa();"
+ },
+ "tela": "#rendimento",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=loja]"
+    }
+   },
+   "max": 80
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=quem]"
+    }
+   },
+   "max": 10
+  },
+  {
+   "digitar": "ANA"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#rdLancar"
+    }
+   },
+   "max": 30
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "lançados"
+    }
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(Object.values(expDia(S.turno).rend).map(r=>r.lojas['1'].kg))+' exp='+calcExp(expDia(S.turno)).T.kg"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#rdPadrao"
+    }
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "padr"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Voltar"
+    }
+   },
+   "max": 5
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=loja]"
+    }
+   },
+   "max": 200
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=quem]"
+    }
+   },
+   "max": 10
+  },
+  {
+   "digitar": "ANA"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#rdLancar"
+    }
+   },
+   "max": 30
+  },
+  {
+   "tecla": "Enter",
+   "foto": "segundo"
+  },
+  {
+   "mostrar": "JSON.stringify(Object.values(expDia(S.turno).rend).map(r=>r.lojas['1'].kg))+' exp='+calcExp(expDia(S.turno)).T.kg+' peso='+M.rend.atual.peso"
+  },
+  {
+   "conferir": {
+    "js": "Math.abs(calcExp(expDia(S.turno)).T.kg - 124.3) < 1"
+   }
+  }
+ ]
+}

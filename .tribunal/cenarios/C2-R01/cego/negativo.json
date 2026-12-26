@@ -1,0 +1,54 @@
+{
+ "prep": "amostra",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#peso",
+ "nome": "negativo",
+ "objetivo": "Peso líquido negativo (tara de palete digitada 300 em vez de 30) não pode ir como KG para a Expedição",
+ "passos": [
+  {
+   "focar": "#v-peso input[data-pk=\"1335241|640058\"][data-col=\"H\"]"
+  },
+  {
+   "digitar": "250"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "focar": "#v-peso input[data-pk=\"1348743|640058\"][data-col=\"H\"]"
+  },
+  {
+   "digitar": "0,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "mostrar": "JSON.stringify([M.exp.dias['2026-12-18'].L, calcExp(expDia('2026-12-18')).T.kg])"
+  },
+  {
+   "ir": "#expedicao"
+  },
+  {
+   "esperar": 600,
+   "fotoDepois": "exp"
+  },
+  {
+   "mostrar": "(()=>{const x=calcExp(expDia(expData)),l=x.L.find(y=>y.loja==='2');return JSON.stringify({campoKG:document.querySelector('input[data-kg=\"2\"]').value,kg:l.kg,alertas:l.alertas,total:x.T.kg})})()"
+  },
+  {
+   "conferir": {
+    "js": "Object.values(M.exp.dias['2026-12-18'].L).every(r=>!(r.kg<0))"
+   }
+  }
+ ]
+}

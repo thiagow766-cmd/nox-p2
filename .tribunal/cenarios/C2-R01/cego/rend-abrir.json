@@ -1,0 +1,10 @@
+{"nome":"T4 rendimento Abrir cálculo salvo descarta o digitado","objetivo":"Abrir um cálculo salvo não pode jogar fora, sem perguntar, o que foi digitado e não salvo","prep":{"js":"const R=rendM();rendGuardar(R.atual);R.atual=rendNovo('porco');mudou();salvarJa();","nome":"um cálculo salvo; porco novo na tela"},"tela":"#rendimento",
+"passos":[
+{"tecla":"Tab","ate":{"foco":{"seletor":"#v-rendimento [data-rd=peso]"}},"max":80},
+{"tecla":"Control+a"},{"digitar":"241,7"},{"tecla":"Tab"},
+{"mostrar":"M.rend.atual.tipo+' '+M.rend.atual.peso"},
+{"tecla":"Tab","ate":{"foco":{"seletor":"[data-rhab]"}},"max":200},
+{"tecla":"Enter","foto":"abriu"},
+{"mostrar":"M.rend.atual.tipo+' '+M.rend.atual.peso+' modal='+!$('modal').hidden+' hist='+M.rend.hist.map(h=>h.peso)"},
+{"conferir":{"js":"!$('modal').hidden || M.rend.hist.some(h=>h.peso===241.7) || M.rend.atual.peso===241.7"}}
+]}

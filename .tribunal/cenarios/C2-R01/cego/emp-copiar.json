@@ -1,0 +1,41 @@
+{
+ "nome": "Empilhador Copiar codigos",
+ "objetivo": "A copia do Empilhador tem de ter os codigos validos de todos os produtos da tela, inclusive fora da pre",
+ "tela": "#empilhador",
+ "prep": [
+  "amostra",
+  {
+   "js": "atacImportar({pedido:'884512',forn:'FRIMESA',emissao:'26/12/2026',nomes:{},prods:[\n {prod:'LINGUICA CALABRESA CX 18KG',emb:'18 KG',ref:'55021',plu:'731204',totalPdf:14,pdf:{'30':8,'1':6}},\n {prod:'SALSICHA HOT DOG CX 15KG',emb:'15 KG',ref:'55044',plu:'801224',totalPdf:5,pdf:{'30':5}}]},'ped884512.pdf'); desenhar();",
+   "nome": "pedido de atacado 884512 (lojas 30 e 1)"
+  },
+  {
+   "js": "S.fora=[{id:1,loja:'2',prod:'PRESUNTO COZIDO SADIA',cod:'445120',gtin:'445120',uncx:8,cx:'',un:240,por:'Thiago'},\n {id:2,loja:'2',prod:'QUEIJO COALHO TIROLEZ',cod:'',gtin:'',uncx:'',cx:120,un:'',por:'Thiago'}]; mudou(); desenhar();",
+   "nome": "2 itens fora da pre na loja 2"
+  }
+ ],
+ "passos": [
+  {
+   "focar": "#empCp"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "navigator.clipboard.readText()"
+  },
+  {
+   "conferir": {
+    "js": "(async()=>(await navigator.clipboard.readText()).split('\\n').includes('445120'))()"
+   }
+  },
+  {
+   "conferir": {
+    "js": "(async()=>!(await navigator.clipboard.readText()).includes('-AT'))()"
+   },
+   "foto": "emp"
+  }
+ ]
+}

@@ -1,15 +1,15 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T01:46:04.913Z",
+ "atualizado": "2026-12-26T10:49:59.873Z",
  "app": {
   "nome": "NOX P2",
-  "versao": "v0.29.30",
+  "versao": "v0.29.41",
   "rodaEm": "Navegador (Chrome no PC do trabalho), PWA estático no GitHub Pages; dados no IndexedDB do navegador; nuvem no Firebase e cópia no Google Drive",
   "endereco": "https://thiagow766-cmd.github.io/nox-p2",
   "repo": "thiagow766-cmd/nox-p2 (público)"
  },
- "ciclo": 1,
+ "ciclo": 2,
  "plano": [
   {
    "n": 1,
@@ -646,8 +646,58 @@
     "cadastros"
    ],
    "inicio": "2026-12-25T19:03:38.940Z",
+   "fim": "2026-12-26T10:49:26.377Z",
+   "appVersao": "v0.29.30",
+   "resumo": "Rodada das mudanças pedidas em 25/12 (v0.29.29 em diante), crítica ao Modo TV e erros novos: F-277 a F-300. O retorno do que ficou corrigido e ainda sem verificação passa para o ciclo 2.",
+   "proximos": [
+    "re-testar os corrigidos sem verificação",
+    "registrar a rodada às cegas da v0.29.40"
+   ],
+   "achados": [
+    "F-277",
+    "F-278",
+    "F-279",
+    "F-280",
+    "F-281",
+    "F-282",
+    "F-283",
+    "F-284",
+    "F-285",
+    "F-286",
+    "F-287",
+    "F-288",
+    "F-289",
+    "F-290",
+    "F-291",
+    "F-292",
+    "F-293",
+    "F-294",
+    "F-295",
+    "F-296",
+    "F-297",
+    "F-298",
+    "F-299",
+    "F-300"
+   ]
+  },
+  {
+   "id": "C2-R01",
+   "ciclo": 2,
+   "n": 1,
+   "tipo": "tribunal",
+   "foco": "Re-teste do que mudou na v0.29.41 (rodada às cegas) e primeira tela, senha, Separação, Empilhador, atacado, Expedição e F5; procurar o que as correções quebraram",
+   "telas": [
+    "seguranca",
+    "separacao",
+    "empilhador",
+    "atacado",
+    "expedicao",
+    "triagem",
+    "painel"
+   ],
+   "inicio": "2026-12-26T10:49:26.454Z",
    "fim": null,
-   "appVersao": "v0.29.30"
+   "appVersao": "v0.29.41"
   }
  ],
  "achados": [
@@ -15294,6 +15344,1072 @@
    "obtido": "páginas 2-4 sem loja",
    "evidencia": "cenário .tribunal/cenarios/C1-R11/folhas-continuacao-loja.json passo 5-6 (rastro: .tribunal/evidencias/20261225-191053-folhas-paginas-de-continuacao-dizem-a-loja/rastro.md)",
    "sugestao": "dar b.loja aos blocos de folhaResumoNota"
+  },
+  {
+   "id": "F-301",
+   "tipo": "falha",
+   "tela": "atacado",
+   "titulo": "Atacado: meia caixa (2,5) virava caixa inteira na Triagem e no Empilhador, e a loja recebia caixa a mais",
+   "severidade": "critica",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:56.121Z",
+   "atualizado": "2026-12-26T10:49:56.121Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:56.121Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/meia-caixa.json"
+  },
+  {
+   "id": "F-302",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Importar o atacado antes da pré-transferência trocava um produto de Peso para Unitário",
+   "severidade": "critica",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:56.196Z",
+   "atualizado": "2026-12-26T10:49:56.196Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:56.196Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/atacado-antes-da-pre.json"
+  },
+  {
+   "id": "F-303",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "PDF revisado da mesma pré-transferência era ignorado com a mensagem verde de totais conferidos",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:56.270Z",
+   "atualizado": "2026-12-26T10:49:56.270Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:56.270Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/revisada-v2.json"
+  },
+  {
+   "id": "F-304",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Só com atacado importado, o turno ficava com a data da noite anterior",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:56.349Z",
+   "atualizado": "2026-12-26T10:49:56.349Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:56.349Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/virada-atacado.json"
+  },
+  {
+   "id": "F-305",
+   "tipo": "falha",
+   "tela": "atacado",
+   "titulo": "Atacado: Adicionar loja numa loja desmarcada somava com as caixas antigas sem perguntar",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:56.424Z",
+   "atualizado": "2026-12-26T10:49:56.424Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:56.424Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "sem cenário do robô: provar na C2-R01"
+  },
+  {
+   "id": "F-306",
+   "tipo": "falha",
+   "tela": "painel",
+   "titulo": "Painel não alertava falta de caixas em produto Unitário",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:56.499Z",
+   "atualizado": "2026-12-26T10:49:56.499Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:56.499Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/painel-falta-unit.json"
+  },
+  {
+   "id": "F-307",
+   "tipo": "falha",
+   "tela": "atacado",
+   "titulo": "Atacado: loja posta fora hoje na Triagem continuava em Vai separar",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:56.569Z",
+   "atualizado": "2026-12-26T10:49:56.569Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:56.569Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/atacado-fora-da-loja.json"
+  },
+  {
+   "id": "F-308",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Triagem: Peso da camada gravava kg por caixa acima do limite de 100",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:56.651Z",
+   "atualizado": "2026-12-26T10:49:56.651Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:56.651Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/peso-camada.json"
+  },
+  {
+   "id": "F-309",
+   "tipo": "falha",
+   "tela": "atacado",
+   "titulo": "Atacado: não dava para corrigir a loja para meia caixa",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:56.735Z",
+   "atualizado": "2026-12-26T10:49:56.735Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:56.735Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/meia-caixa-editar.json"
+  },
+  {
+   "id": "F-310",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Importação com total divergente não dizia qual soma e qual total do PDF",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:56.809Z",
+   "atualizado": "2026-12-26T10:49:56.809Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:56.809Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/total-diverge.json"
+  },
+  {
+   "id": "F-311",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Triagem: F5 com o número ainda no campo perdia o que foi digitado",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:56.884Z",
+   "atualizado": "2026-12-26T10:49:56.884Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:56.884Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/f5-meio.json"
+  },
+  {
+   "id": "F-312",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Triagem: Caixas que desceram aceitava 400,5 e calculava 400",
+   "severidade": "baixa",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:56.959Z",
+   "atualizado": "2026-12-26T10:49:56.959Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:56.959Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/caixa-quebrada.json"
+  },
+  {
+   "id": "F-313",
+   "tipo": "falha",
+   "tela": "separacao",
+   "titulo": "Item fora da pré: unidades que não fecham caixa gravavam as caixas de um número digitado pela metade (244 un viravam 3 caixas)",
+   "severidade": "critica",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:57.033Z",
+   "atualizado": "2026-12-26T10:49:57.033Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:57.033Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/sep-fora-quebrado.json"
+  },
+  {
+   "id": "F-314",
+   "tipo": "falha",
+   "tela": "separacao",
+   "titulo": "Separação: a barra Copiar códigos da loja copiava calada os códigos de outra loja",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:57.103Z",
+   "atualizado": "2026-12-26T10:49:57.103Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:57.103Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/sep-copiar-loja-atacado.json"
+  },
+  {
+   "id": "F-315",
+   "tipo": "falha",
+   "tela": "separacao",
+   "titulo": "Separação: Mesma equipe da loja anterior registrava conferência que não aconteceu",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:57.178Z",
+   "atualizado": "2026-12-26T10:49:57.178Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:57.178Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/sep-mesma-equipe.json"
+  },
+  {
+   "id": "F-316",
+   "tipo": "falha",
+   "tela": "empilhador",
+   "titulo": "Empilhador: Conferido continuava marcado depois que as caixas a descer mudavam",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:57.273Z",
+   "atualizado": "2026-12-26T10:49:57.273Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:57.273Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/emp-conferido-qtd.json"
+  },
+  {
+   "id": "F-317",
+   "tipo": "falha",
+   "tela": "empilhador",
+   "titulo": "Empilhador: Copiar códigos levava código inexistente e deixava fora os itens fora da pré",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:57.364Z",
+   "atualizado": "2026-12-26T10:49:57.364Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:57.364Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/emp-copiar.json"
+  },
+  {
+   "id": "F-318",
+   "tipo": "falha",
+   "tela": "folhas",
+   "titulo": "Resumo do dia: Volumes pedidos do fora da pré somava unidades com caixas",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:57.438Z",
+   "atualizado": "2026-12-26T10:49:57.438Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:57.438Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/folhas-resumo-fora.json"
+  },
+  {
+   "id": "F-319",
+   "tipo": "falha",
+   "tela": "separacao",
+   "titulo": "Separação: Copiar códigos da loja deixava fora o atacado",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:57.512Z",
+   "atualizado": "2026-12-26T10:49:57.512Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:57.512Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/sep-copiar-loja1.json"
+  },
+  {
+   "id": "F-320",
+   "tipo": "falha",
+   "tela": "separacao",
+   "titulo": "Separação: item de peso sem código entrava na cópia com código inventado",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:57.587Z",
+   "atualizado": "2026-12-26T10:49:57.587Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:57.587Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/sep-peso-manual-codigo.json"
+  },
+  {
+   "id": "F-321",
+   "tipo": "falha",
+   "tela": "pallets",
+   "titulo": "Estimativa de paletes ignorava os itens fora da pré sem avisar",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:57.663Z",
+   "atualizado": "2026-12-26T10:49:57.663Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:57.663Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/pallets-fora.json"
+  },
+  {
+   "id": "F-322",
+   "tipo": "falha",
+   "tela": "contagem",
+   "titulo": "Folha Paletes por câmara: loja contada com 0 saía com a estimativa",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:57.740Z",
+   "atualizado": "2026-12-26T10:49:57.740Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:57.740Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/cont-fluxo.json"
+  },
+  {
+   "id": "F-323",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Corrigir a data do Turno deixava o peso nos dois dias e dobrava no Painel",
+   "severidade": "critica",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:57.840Z",
+   "atualizado": "2026-12-26T10:49:57.840Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:57.840Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/data.json"
+  },
+  {
+   "id": "F-324",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Expedição: importar dois arquivos da mesma loja com Substituir guardava só o último",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:57.934Z",
+   "atualizado": "2026-12-26T10:49:57.934Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:57.934Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/importar_substituir.json"
+  },
+  {
+   "id": "F-325",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Expedição: peso líquido negativo entrava no KG e diminuía o total",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:58.010Z",
+   "atualizado": "2026-12-26T10:49:58.010Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:58.010Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/negativo.json"
+  },
+  {
+   "id": "F-326",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Expedição: KG 24.925 virava 24925 sem perguntar",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:58.099Z",
+   "atualizado": "2026-12-26T10:49:58.099Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:58.099Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/kgponto.json"
+  },
+  {
+   "id": "F-327",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Expedição: KG apagado à mão voltava sozinho",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:58.176Z",
+   "atualizado": "2026-12-26T10:49:58.176Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:58.176Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/apagado.json"
+  },
+  {
+   "id": "F-328",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Expedição: lançar todas em Conf. total num dia sem loja atendida marcava as 32 lojas",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:58.253Z",
+   "atualizado": "2026-12-26T10:49:58.253Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:58.253Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/todas.json"
+  },
+  {
+   "id": "F-329",
+   "tipo": "falha",
+   "tela": "memoria",
+   "titulo": "Memória de cálculo: embalagem com 4 casas saía arredondada e a conta não fechava à mão",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:58.328Z",
+   "atualizado": "2026-12-26T10:49:58.328Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:58.328Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/embalagem.json"
+  },
+  {
+   "id": "F-330",
+   "tipo": "falha",
+   "tela": "divergencias",
+   "titulo": "Divergências: a planilha do próprio app perdia reclamações ao ser trazida de volta",
+   "severidade": "critica",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:58.407Z",
+   "atualizado": "2026-12-26T10:49:58.407Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:58.407Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/div-importa.json"
+  },
+  {
+   "id": "F-331",
+   "tipo": "falha",
+   "tela": "relatorios",
+   "titulo": "Relatórios: % de atendimento saía maior ou menor que o real",
+   "severidade": "critica",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:58.485Z",
+   "atualizado": "2026-12-26T10:49:58.485Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:58.485Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/rel-forapre.json"
+  },
+  {
+   "id": "F-332",
+   "tipo": "falha",
+   "tela": "rendimento",
+   "titulo": "Rendimento carne: Voltar ao padrão e lançar de novo contava a peça duas vezes",
+   "severidade": "critica",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:58.563Z",
+   "atualizado": "2026-12-26T10:49:58.563Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:58.563Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/rend-padrao.json"
+  },
+  {
+   "id": "F-333",
+   "tipo": "falha",
+   "tela": "pontuacao",
+   "titulo": "Pontos: tirar uma pessoa da equipe mudava os pontos de dias já lançados",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:58.642Z",
+   "atualizado": "2026-12-26T10:49:58.642Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:58.642Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/pontos-saiu.json"
+  },
+  {
+   "id": "F-334",
+   "tipo": "falha",
+   "tela": "rendimento",
+   "titulo": "Rendimento carne: apagar um cálculo salvo deixava o peso na Expedição para sempre",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:58.722Z",
+   "atualizado": "2026-12-26T10:49:58.722Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:58.722Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/rend-apagar.json"
+  },
+  {
+   "id": "F-335",
+   "tipo": "falha",
+   "tela": "rendimento",
+   "titulo": "Rendimento carne: Abrir um cálculo salvo apagava sem perguntar o que foi digitado",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:58.799Z",
+   "atualizado": "2026-12-26T10:49:58.799Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:58.799Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/rend-abrir.json"
+  },
+  {
+   "id": "F-336",
+   "tipo": "falha",
+   "tela": "inventario",
+   "titulo": "Inventário: corrigir o código mantinha o fornecedor antigo e não descontava as caixas",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:58.874Z",
+   "atualizado": "2026-12-26T10:49:58.874Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:58.874Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/inv-codigo.json"
+  },
+  {
+   "id": "F-337",
+   "tipo": "falha",
+   "tela": "divergencias",
+   "titulo": "Divergências: a ida e volta pela planilha apagava a data em que foi resolvida",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:58.949Z",
+   "atualizado": "2026-12-26T10:49:58.949Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:58.949Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R01/cego/div-resolvido.json"
+  },
+  {
+   "id": "F-338",
+   "tipo": "falha",
+   "tela": "contagem",
+   "titulo": "Contagem: depois de um Novo dia antes das 6h, a noite seguinte gravava por cima do dia fechado",
+   "severidade": "critica",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:59.022Z",
+   "atualizado": "2026-12-26T10:49:59.022Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:59.022Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "sem cenário do robô: provar na C2-R01"
+  },
+  {
+   "id": "F-339",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Duas abas: a aba esquecida travava sozinha e derrubava a aba em uso no meio da digitação",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:59.101Z",
+   "atualizado": "2026-12-26T10:49:59.101Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:59.101Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "sem cenário do robô: provar na C2-R01"
+  },
+  {
+   "id": "F-340",
+   "tipo": "falha",
+   "tela": "historico",
+   "titulo": "Histórico: reabrir um dia fechado e fechar de novo deixava o dia duas vezes",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:59.175Z",
+   "atualizado": "2026-12-26T10:49:59.175Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:59.175Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "sem cenário do robô: provar na C2-R01"
+  },
+  {
+   "id": "F-341",
+   "tipo": "falha",
+   "tela": "empilhador",
+   "titulo": "Empilhador: com a quantidade dividida entre as lojas, o Conferido era gravado mas a caixinha aparecia desmarcada (criado e corrigido na v0.29.41, antes de publicar)",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:59.254Z",
+   "atualizado": "2026-12-26T10:49:59.254Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:59.254Z",
+     "status": "corrigido",
+     "por": "claude",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "sem cenário do robô: provar na C2-R01"
+  },
+  {
+   "id": "F-342",
+   "tipo": "melhoria",
+   "tela": "painel",
+   "titulo": "Painel vazio não tinha botão para importar os PDFs",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:59.330Z",
+   "atualizado": "2026-12-26T10:49:59.330Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:59.330Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "sem cenário do robô: provar na C2-R01"
+  },
+  {
+   "id": "F-343",
+   "tipo": "falha",
+   "tela": "seguranca",
+   "titulo": "Segurança: Enter em Repita a senha não ativava o login e o texto pedia 6 letras, mas o mínimo é 8",
+   "severidade": "baixa",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:59.406Z",
+   "atualizado": "2026-12-26T10:49:59.406Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:59.406Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
+   "evidencia": "sem cenário do robô: provar na C2-R01"
+  },
+  {
+   "id": "S-010",
+   "tipo": "seguranca",
+   "tela": "seguranca",
+   "titulo": "Achado de segurança (detalhes no relatório privado)",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "redteam",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:59.480Z",
+   "atualizado": "2026-12-26T10:49:59.480Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:59.480Z",
+     "status": "corrigido",
+     "por": "redteam",
+     "nota": "registrado"
+    }
+   ]
+  },
+  {
+   "id": "S-011",
+   "tipo": "seguranca",
+   "tela": "seguranca",
+   "titulo": "Achado de segurança (detalhes no relatório privado)",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "redteam",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:59.558Z",
+   "atualizado": "2026-12-26T10:49:59.558Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:59.558Z",
+     "status": "corrigido",
+     "por": "redteam",
+     "nota": "registrado"
+    }
+   ]
+  },
+  {
+   "id": "S-012",
+   "tipo": "seguranca",
+   "tela": "seguranca",
+   "titulo": "Achado de segurança (detalhes no relatório privado)",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "redteam",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:59.633Z",
+   "atualizado": "2026-12-26T10:49:59.633Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:59.633Z",
+     "status": "corrigido",
+     "por": "redteam",
+     "nota": "registrado"
+    }
+   ]
+  },
+  {
+   "id": "S-013",
+   "tipo": "seguranca",
+   "tela": "seguranca",
+   "titulo": "Achado de segurança (detalhes no relatório privado)",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "redteam",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:59.716Z",
+   "atualizado": "2026-12-26T10:49:59.716Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:59.716Z",
+     "status": "corrigido",
+     "por": "redteam",
+     "nota": "registrado"
+    }
+   ]
+  },
+  {
+   "id": "S-014",
+   "tipo": "seguranca",
+   "tela": "seguranca",
+   "titulo": "Achado de segurança (detalhes no relatório privado)",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "redteam",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:59.791Z",
+   "atualizado": "2026-12-26T10:49:59.791Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:59.791Z",
+     "status": "aberto",
+     "por": "redteam",
+     "nota": "registrado"
+    }
+   ]
+  },
+  {
+   "id": "S-015",
+   "tipo": "seguranca",
+   "tela": "seguranca",
+   "titulo": "Achado de segurança (detalhes no relatório privado)",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "redteam",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T10:49:59.871Z",
+   "atualizado": "2026-12-26T10:49:59.871Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T10:49:59.871Z",
+     "status": "aberto",
+     "por": "redteam",
+     "nota": "registrado"
+    }
+   ]
   }
  ],
  "decisoes": [
