@@ -1,0 +1,114 @@
+{
+ "nome": "aud-controle-soma-caixa-com-unidade",
+ "objetivo": "17/12: só atacado do leite condensado (5 caixas). 18/12: pré do mesmo código (216 unidades, caixa de 27). No Controle de pedidos, aba Atendimento, o produto não pode somar 5 caixas com 216 unidades numa linha só (221)",
+ "relogio": "2026-12-19T02:40:00",
+ "tela": "#painel",
+ "prep": {
+  "nome": "leite condensado Unitário, 27 por caixa",
+  "js": "expM().equipe=['ANA'];M.mem['801224']={prod:'LEITE COND MOCA 395G',tipo:'unidade',kg:'',kgcx:'',lay:10,alt:5,uncx:27,pf:''};S.turno='2026-12-17';S.turnoFixo=true;mudou();desenhar()"
+ },
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pnImportar"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "../atac-leite.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2200
+  },
+  {
+   "js": "cpEnviar();novoDia(null);S.turno='2026-12-18';S.turnoFixo=true;mudou();desenhar()",
+   "nome": "envia 17/12 ao Controle e abre 18/12"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "painel do dia"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#painel'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pnImportar"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "../cego/pre1.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "js": "cpEnviar();desenhar()",
+   "nome": "envia 18/12"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "controle de pedidos"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cpedidos'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "'linhas: '+JSON.stringify(M.cp.map(r=>[r[0],'loja '+r[4],r[6],r[7],r[11]+' '+r[10],r[12]]))"
+  },
+  {
+   "mostrar": "'Atendimento: '+JSON.stringify(cpAnalises(M.cp).R.at.blocos.map(b=>[b.cab,b.linhas.filter(l=>/801224|MOCA/.test(JSON.stringify(l)))]))+' · Curva ABC: '+JSON.stringify(Object.keys(cpAnalises(M.cp).R).map(k=>[k,cpAnalises(M.cp).R[k].blocos.flatMap(b=>b.linhas).filter(l=>/801224|MOCA/.test(JSON.stringify(l)))]))"
+  },
+  {
+   "conferir": {
+    "js": "!cpAnalises(M.cp).R.at.blocos.flatMap(b=>b.linhas).some(l=>/MOCA/.test(JSON.stringify(l))&&l.includes(221))"
+   }
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "nome": "aud-relatorio-100-com-falta",
+ "objetivo": "Pão: 4 lojas pedem 244 un e vão 280 (caixa fechada de 40). Leite: 4 lojas pedem 100 un, só desceram 34 das 40 caixas. O relatório para a gerência não pode dizer 100% atendido em unidades com 60 unidades faltando e linhas parciais; a sobra da caixa fechada de um produto não cobre a falta do outro. Tem de bater com o Controle de pedidos",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": {"nome": "2 produtos, 4 lojas, leite com 34 caixas", "js": "expM().equipe=['ANA'];const L=['1','2','3','6'];S.turno='2026-12-18';S.turnoFixo=true;importarRecs(L.map((l,k)=>({pre:'50'+k,orig:'5',dest:l,cod:'111',gtin:'',prod:'PAO DE ALHO',qPed:244})).concat(L.map((l,k)=>({pre:'60'+k,orig:'5',dest:l,cod:'222',gtin:'',prod:'LEITE COND',qPed:100}))));Object.assign(dec('111'),{tipo:'unidade',uncx:40,lay:10,alt:5});Object.assign(dec('222'),{tipo:'unidade',uncx:10,lay:10,alt:5,desc:34});L.forEach(l=>{(S.colab=S.colab||{})[l]='ANA'});mudou();desenhar()"},
+ "passos": [
+  {"esperar": 700},
+  {"tecla": "Control+k", "espera": {"foco": {"seletor": "#qkIn"}}},
+  {"digitar": "controle de pedidos"},
+  {"tecla": "Enter", "espera": {"js": "location.hash==='#cpedidos'"}},
+  {"esperar": 500},
+  {"tecla": "Tab", "ate": {"foco": {"seletor": "#cpEnviar"}}, "max": 60},
+  {"tecla": "Enter", "espera": {"aviso": {"contem": "enviado"}}},
+  {"mostrar": "'Controle, por produto: '+JSON.stringify(cpAnalises(M.cp).R.at.blocos[0].linhas.map(r=>[r[1],'pedido '+r[4],'enviado '+r[5],(r[6]*100).toFixed(1)+'%','rupturas '+r[7]]))+' · por loja: '+JSON.stringify(cpAnalises(M.cp).R.rank.blocos[0].linhas.map(r=>['loja '+r[1],(r[8]*100).toFixed(1)+'%','com falta '+r[10]]))"},
+  {"tecla": "Control+k", "espera": {"foco": {"seletor": "#qkIn"}}},
+  {"digitar": "relatórios"},
+  {"tecla": "Enter", "espera": {"js": "location.hash==='#relatorios'"}},
+  {"esperar": 1500},
+  {"foto": "relatorio"},
+  {"mostrar": "'Relatório: '+$('rlTxt').value.split('\\n').filter(l=>/atendid|Parciais|faltas/.test(l)).join(' ')+' · quadro do PDF: '+nf(dadosRel('dia',{id:'2026-12-18',datas:['2026-12-18'],nome:'x'}).cp.atendUn,1)+'%'"},
+  {"conferir": {"js": "!/Unidades\\/caixas: 100% atendido/.test($('rlTxt').value)"}}
+ ]
+}

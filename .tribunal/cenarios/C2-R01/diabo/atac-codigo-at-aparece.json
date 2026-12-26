@@ -1,0 +1,167 @@
+{
+ "nome": "Diabo: o código interno -AT aparece para a pessoa",
+ "objetivo": "Atacado sem pré no dia: a pessoa preenche Caixas por camada e Camadas na Triagem; na busca (Ctrl+K), em Cadastros (Memória) e na Paletização não pode aparecer o código inventado 529433-AT",
+ "tela": "#painel",
+ "prep": "vazio",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "label[for=\"arq\"]"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "../cego/atac-ling.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2000
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "529433"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f==='lay'"
+   },
+   "max": 120
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "JSON.stringify(M.mem)"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "529433"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "$('qkLista').innerText.replace(/\\s+/g,' ')"
+  },
+  {
+   "foto": "busca"
+  },
+  {
+   "conferir": {
+    "js": "!/-AT/.test($('qkLista').innerText)"
+   }
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "cadastros"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-ca=\"mem\"]"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "foto": "memoria"
+  },
+  {
+   "mostrar": "$('v-cadastros').innerText.replace(/\\s+/g,' ').slice(-300)"
+  },
+  {
+   "conferir": {
+    "js": "!/-AT/.test($('v-cadastros').innerText)"
+   }
+  }
+ ]
+}

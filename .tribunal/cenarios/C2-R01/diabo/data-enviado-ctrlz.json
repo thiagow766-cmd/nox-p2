@@ -1,0 +1,110 @@
+{
+ "nome": "Diabo: turno enviado, data mudada e Ctrl+Z",
+ "objetivo": "Turno de 19/12 pesado e enviado ao Controle; a pessoa muda a data para 20/12 por engano e desfaz com Ctrl+Z: Expedição, memória e Controle têm de ficar só em 19/12 (pesagem e envio por código)",
+ "relogio": "2026-12-19T21:30:00",
+ "tela": "#triagem",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  },
+  {
+   "js": "(()=>{linhasPeso().flatMap(g=>g.linhas).forEach(x=>{S.peso[x.k]=Object.assign(S.peso[x.k]||{},{H:100+n_(x.ped)});});mudou();syncExpTurno();cpEnviar();window._kg=calcExp(expDia(S.turno)).T.kg;desenhar()})()",
+   "nome": "turno de 19/12 pesado e enviado ao Controle"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "'turno '+S.turno+' | 19/12: '+calcExp(expDia('2026-12-19')||{L:{}}).T.kg+' kg, Controle '+M.cp.filter(r=>r[0]==='19/12/2026').length+' | 20/12: '+calcExp(expDia('2026-12-20')||{L:{}}).T.kg+' kg, Controle '+M.cp.filter(r=>r[0]==='20/12/2026').length+' | memória: '+Object.keys(M.memHist||{})+' | aviso: '+$('toast').textContent"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "ArrowLeft",
+   "vezes": 3
+  },
+  {
+   "digitar": "12202026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "'turno '+S.turno+' | 19/12: '+calcExp(expDia('2026-12-19')||{L:{}}).T.kg+' kg, Controle '+M.cp.filter(r=>r[0]==='19/12/2026').length+' | 20/12: '+calcExp(expDia('2026-12-20')||{L:{}}).T.kg+' kg, Controle '+M.cp.filter(r=>r[0]==='20/12/2026').length+' | memória: '+Object.keys(M.memHist||{})+' | aviso: '+$('toast').textContent"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+(document.activeElement.textContent||'').slice(0,30)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement!==document.body"
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "mostrar": "'turno '+S.turno+' | 19/12: '+calcExp(expDia('2026-12-19')||{L:{}}).T.kg+' kg, Controle '+M.cp.filter(r=>r[0]==='19/12/2026').length+' | 20/12: '+calcExp(expDia('2026-12-20')||{L:{}}).T.kg+' kg, Controle '+M.cp.filter(r=>r[0]==='20/12/2026').length+' | memória: '+Object.keys(M.memHist||{})+' | aviso: '+$('toast').textContent"
+  },
+  {
+   "foto": "depois-do-ctrlz"
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "mostrar": "'turno '+S.turno+' | 19/12: '+calcExp(expDia('2026-12-19')||{L:{}}).T.kg+' kg, Controle '+M.cp.filter(r=>r[0]==='19/12/2026').length+' | 20/12: '+calcExp(expDia('2026-12-20')||{L:{}}).T.kg+' kg, Controle '+M.cp.filter(r=>r[0]==='20/12/2026').length+' | memória: '+Object.keys(M.memHist||{})+' | aviso: '+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "S.turno==='2026-12-19'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "Math.round(calcExp(expDia('2026-12-19')).T.kg)===11949"
+   }
+  },
+  {
+   "conferir": {
+    "js": "calcExp(expDia('2026-12-20')||{L:{}}).T.kg===0"
+   }
+  },
+  {
+   "conferir": {
+    "js": "M.cp.filter(r=>r[0]==='20/12/2026').length===0&&M.cp.filter(r=>r[0]==='19/12/2026').length===146"
+   }
+  }
+ ]
+}

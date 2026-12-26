@@ -1,0 +1,43 @@
+{
+ "nome": "aud-pesagem-atacado-chega-depois",
+ "objetivo": "Linguiça da loja 7 já pesada (165 kg, situação ok); depois chega o PDF de atacado com o mesmo código para a loja 7. O lote pesado não muda: continua com a mesma situação, o mesmo pedido e a memória de cálculo gerada continua valendo",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": {
+  "nome": "memória: linguiça 529433 é Peso, 20 kg por caixa; tara no banco",
+  "js": "M.mem['529433']={prod:'LINGUICA TOSCANA KG',tipo:'peso',kg:'',kgcx:20,lay:7,alt:7,uncx:'',pf:''};M.banco['529433']=[{prod:'LINGUICA TOSCANA KG',forn:'Frimesa',cx:0.8,pcs:4,te:10,lay:7,alt:7,kgcx:20,data:'17/12/2026'}]"
+ },
+ "passos": [
+  {"tecla": "Tab", "ate": {"foco": {"seletor": "#pnImportar"}}, "max": 60},
+  {"arquivos": ["../cego/pre1.pdf"]},
+  {"tecla": "Enter"},
+  {"esperar": 2000},
+  {"tecla": "Control+k", "espera": {"foco": {"seletor": "#qkIn"}}},
+  {"digitar": "pesagem"},
+  {"tecla": "Enter", "espera": {"js": "location.hash==='#peso'"}},
+  {"esperar": 600},
+  {"tecla": "Tab", "ate": {"js": "document.activeElement.dataset.col==='H'&&/529433/.test(document.activeElement.dataset.pk||'')"}, "max": 80},
+  {"digitar": "151"},
+  {"tecla": "Enter"},
+  {"esperar": 500},
+  {"mostrar": "JSON.stringify(linhasPeso().flatMap(g=>g.linhas).filter(x=>x.cod==='529433').map(x=>[x.pre,'pedido '+x.ped,'cx '+x.I,'bruto '+x.H,'liq '+x.N,x.st]))"},
+  {"conferir": {"js": "linhasPeso().flatMap(g=>g.linhas).find(x=>x.cod==='529433').st==='ok'"}},
+  {"tecla": "Control+k", "espera": {"foco": {"seletor": "#qkIn"}}},
+  {"digitar": "atacado"},
+  {"tecla": "Enter", "espera": {"js": "location.hash==='#atacado'"}},
+  {"esperar": 500},
+  {"tecla": "Tab", "ate": {"js": "/Importar PDF/.test(document.activeElement.innerText||'')"}, "max": 60},
+  {"arquivos": ["../cego/atac-ling.pdf"]},
+  {"tecla": "Enter"},
+  {"esperar": 2000},
+  {"tecla": "Control+k", "espera": {"foco": {"seletor": "#qkIn"}}},
+  {"digitar": "pesagem"},
+  {"tecla": "Enter", "espera": {"js": "location.hash==='#peso'"}},
+  {"esperar": 600},
+  {"foto": "depois"},
+  {"mostrar": "JSON.stringify(linhasPeso().flatMap(g=>g.linhas).filter(x=>x.cod==='529433').map(x=>[x.pre,'pedido '+x.ped,'cx '+x.I,'bruto '+x.H,'liq '+x.N,x.st]))+' alertas='+JSON.stringify(painel().alertas.map(a=>a.slice(1,3)))"},
+  {"mostrar": "[...document.querySelectorAll('#v-peso tr')].filter(t=>/LINGUI/i.test(t.textContent)).map(t=>t.innerText.replace(/\\s+/g,' ').slice(0,200)).join(' || ')"},
+  {"conferir": {"js": "linhasPeso().flatMap(g=>g.linhas).find(x=>x.cod==='529433').ped===140"}},
+  {"conferir": {"js": "linhasPeso().flatMap(g=>g.linhas).find(x=>x.cod==='529433').st==='ok'"}}
+ ]
+}

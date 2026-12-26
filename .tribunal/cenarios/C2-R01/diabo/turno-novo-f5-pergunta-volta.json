@@ -1,0 +1,69 @@
+{
+ "nome": "Diabo: a pergunta 'Que turno é este?' depois do F5",
+ "objetivo": "18/12 fechado; entra o pedido da próxima noite, a pergunta aparece e a pessoa aperta F5 sem responder: ao abrir, o app tem de perguntar de novo (ou avisar que o pedido está num dia fechado)",
+ "relogio": "2026-12-19T06:30:00",
+ "tela": "#triagem",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  },
+  {
+   "js": "(async()=>{delete M.exp.dias[S.turno];S.turno='2026-12-18';S.turnoFixo=true;linhasPeso().flatMap(g=>g.linhas).forEach(x=>{S.peso[x.k]=Object.assign(S.peso[x.k]||{},{H:100+n_(x.ped)});});mudou();syncExpTurno();cpEnviar();novoDia(null);await _gravando;window._cp18=JSON.stringify(M.cp.filter(r=>r[0]==='18/12/2026'));window._antes=JSON.stringify(M.exp.dias['2026-12-18'].L);window._mem=JSON.stringify(M.memHist['2026-12-18']);window._kg=calcExp(expDia('2026-12-18')).T.kg;})()",
+   "nome": "18/12 pesado e fechado"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "label[for=\"arq\"], #pnImportar"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "../cego/pre1.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "Que turno"
+    }
+   }
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "'turno '+S.turno+' fechado='+diaFechado(S.turno)+' janela='+($('modal').hidden?'nenhuma':$('mbox').innerText.slice(0,40))+' aviso='+$('toast').textContent"
+  },
+  {
+   "foto": "depois-do-f5"
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden || /fechado/.test($('toast').textContent)"
+   }
+  }
+ ]
+}

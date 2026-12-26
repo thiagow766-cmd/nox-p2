@@ -1,0 +1,232 @@
+{
+ "nome": "Diabo: código -AT nas telas e folhas com pré e atacado do mesmo produto",
+ "objetivo": "Com a pré e o atacado do mesmo código (801224) no dia, nenhuma tela, folha ou linha enviada ao Controle pode mostrar o código inventado 801224-AT",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  },
+  {
+   "js": "M.mem['801224']={prod:'LEITE COND MOCA 395G',tipo:'unidade',uncx:8,lay:10,alt:5,kg:'',kgcx:'',pf:''};M.mem['529433']={prod:'LINGUICA TOSCANA KG',tipo:'peso',kg:'',kgcx:20,lay:7,alt:7,uncx:'',pf:''};salvar()",
+   "nome": "memória dos 2 produtos"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "label[for=\"arq\"]"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "../atac-leite.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2000
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "label[for=\"arq\"]"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "../cego/pre1.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2000
+  },
+  {
+   "js": "itens(true).forEach(i=>gravarCadastros(i));cpEnviar();novoDiaT=1;delete window.novoDiaT",
+   "nome": "envia ao Controle"
+  },
+  {
+   "mostrar": "JSON.stringify(itens(true).map(i=>i.cod))"
+  },
+  {
+   "ir": "#separacao"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "'separacao: '+(($('v-separacao').innerText+' '+[...$('v-separacao').querySelectorAll('input,option')].map(x=>x.value).join(' ')).match(/\\S*-AT\\b/g)||['nenhum -AT']).join(' ')"
+  },
+  {
+   "conferir": {
+    "js": "!/-AT\\b/.test($('v-separacao').innerText+' '+[...$('v-separacao').querySelectorAll('input,option')].map(x=>x.value).join(' '))"
+   }
+  },
+  {
+   "ir": "#empilhador"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "'empilhador: '+(($('v-empilhador').innerText+' '+[...$('v-empilhador').querySelectorAll('input,option')].map(x=>x.value).join(' ')).match(/\\S*-AT\\b/g)||['nenhum -AT']).join(' ')"
+  },
+  {
+   "conferir": {
+    "js": "!/-AT\\b/.test($('v-empilhador').innerText+' '+[...$('v-empilhador').querySelectorAll('input,option')].map(x=>x.value).join(' '))"
+   }
+  },
+  {
+   "ir": "#pallets"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "'pallets: '+(($('v-pallets').innerText+' '+[...$('v-pallets').querySelectorAll('input,option')].map(x=>x.value).join(' ')).match(/\\S*-AT\\b/g)||['nenhum -AT']).join(' ')"
+  },
+  {
+   "conferir": {
+    "js": "!/-AT\\b/.test($('v-pallets').innerText+' '+[...$('v-pallets').querySelectorAll('input,option')].map(x=>x.value).join(' '))"
+   }
+  },
+  {
+   "ir": "#cpedidos"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "'cpedidos: '+(($('v-cpedidos').innerText+' '+[...$('v-cpedidos').querySelectorAll('input,option')].map(x=>x.value).join(' ')).match(/\\S*-AT\\b/g)||['nenhum -AT']).join(' ')"
+  },
+  {
+   "conferir": {
+    "js": "!/-AT\\b/.test($('v-cpedidos').innerText+' '+[...$('v-cpedidos').querySelectorAll('input,option')].map(x=>x.value).join(' '))"
+   }
+  },
+  {
+   "ir": "#expedicao"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "'expedicao: '+(($('v-expedicao').innerText+' '+[...$('v-expedicao').querySelectorAll('input,option')].map(x=>x.value).join(' ')).match(/\\S*-AT\\b/g)||['nenhum -AT']).join(' ')"
+  },
+  {
+   "conferir": {
+    "js": "!/-AT\\b/.test($('v-expedicao').innerText+' '+[...$('v-expedicao').querySelectorAll('input,option')].map(x=>x.value).join(' '))"
+   }
+  },
+  {
+   "ir": "#relatorios"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "'relatorios: '+(($('v-relatorios').innerText+' '+[...$('v-relatorios').querySelectorAll('input,option')].map(x=>x.value).join(' ')).match(/\\S*-AT\\b/g)||['nenhum -AT']).join(' ')"
+  },
+  {
+   "conferir": {
+    "js": "!/-AT\\b/.test($('v-relatorios').innerText+' '+[...$('v-relatorios').querySelectorAll('input,option')].map(x=>x.value).join(' '))"
+   }
+  },
+  {
+   "ir": "#inventario"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "'inventario: '+(($('v-inventario').innerText+' '+[...$('v-inventario').querySelectorAll('input,option')].map(x=>x.value).join(' ')).match(/\\S*-AT\\b/g)||['nenhum -AT']).join(' ')"
+  },
+  {
+   "conferir": {
+    "js": "!/-AT\\b/.test($('v-inventario').innerText+' '+[...$('v-inventario').querySelectorAll('input,option')].map(x=>x.value).join(' '))"
+   }
+  },
+  {
+   "ir": "#painel"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "'painel: '+(($('v-painel').innerText+' '+[...$('v-painel').querySelectorAll('input,option')].map(x=>x.value).join(' ')).match(/\\S*-AT\\b/g)||['nenhum -AT']).join(' ')"
+  },
+  {
+   "conferir": {
+    "js": "!/-AT\\b/.test($('v-painel').innerText+' '+[...$('v-painel').querySelectorAll('input,option')].map(x=>x.value).join(' '))"
+   }
+  },
+  {
+   "mostrar": "'Controle: '+JSON.stringify(M.cp.map(r=>r[6]))"
+  },
+  {
+   "mostrar": "'folhas com -AT: '+Object.keys(FOLHAS).filter(k=>{try{return /-AT\\b/.test(JSON.stringify(FOLHAS[k].fazer()))}catch(e){return false}}).join(',')"
+  },
+  {
+   "conferir": {
+    "js": "!M.cp.some(r=>/-AT$/.test(r[6]))"
+   }
+  },
+  {
+   "conferir": {
+    "js": "!Object.keys(FOLHAS).some(k=>{try{return /-AT\\b/.test(JSON.stringify(FOLHAS[k].fazer()))}catch(e){return false}})"
+   }
+  }
+ ]
+}

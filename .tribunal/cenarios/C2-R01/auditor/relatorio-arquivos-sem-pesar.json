@@ -1,0 +1,21 @@
+{
+ "nome": "aud-relatorio-arquivos-sem-pesar",
+ "objetivo": "Turno enviado ao Controle com 3 lotes sem pesar. O texto do relatório diz 'Sem o enviado (falta pesar ou Un/cx): 3'. A tabela Atendimento dos pedidos do PDF e a aba RESUMO da planilha têm de dizer a mesma coisa",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": ["amostra", {"nome": "pesa todos menos 3 e envia ao Controle", "js": "expM().equipe=['ANA'];S.turno='2026-12-18';S.turnoFixo=true;const L=linhasPeso().flatMap(g=>g.linhas);L.slice(3).forEach(x=>{const cx=n_(x.I)||3;S.peso[x.k]={H:Math.round((cx*(n_(x.J)+n_(x.K)*n_(x.L))+30+x.ped)*1000)/1000,I:cx,M:30}});itens().forEach(i=>{if(i.tipo==='unidade'&&vaz(i.uncx))dec(i.cod).uncx=12});mudou();cpEnviar();desenhar()"}],
+ "passos": [
+  {"esperar": 500},
+  {"tecla": "Control+k", "espera": {"foco": {"seletor": "#qkIn"}}},
+  {"digitar": "relatórios"},
+  {"tecla": "Enter", "espera": {"js": "location.hash==='#relatorios'"}},
+  {"esperar": 1500},
+  {"js": "window._p={id:'2026-12-18',datas:['2026-12-18'],nome:'18/12/2026'}"},
+  {"mostrar": "'texto: '+$('rlTxt').value.split('\\n').filter(l=>/Sem o enviado|kg enviados/.test(l)).join(' ')"},
+  {"mostrar": "(()=>{const w=XLSX.read(planilhaRel('dia',_p),{type:'array'});return 'planilha RESUMO: '+JSON.stringify(XLSX.utils.sheet_to_json(w.Sheets.RESUMO,{header:1}).slice(14))})()"},
+  {"mostrar": "'nomes de função do PDF: '+Object.keys(window).filter(k=>/^(folha|blocos|pdf).*[Rr]el/.test(k)).join()+' · tela: '+($('v-relatorios').innerText.replace(/\\s+/g,' ').match(/Atendimento dos pedidos.{0,300}/)||[''])[0]"},
+  {"foto": "relatorio"},
+  {"conferir": {"js": "/Sem o enviado/.test($('rlTxt').value)"}},
+  {"conferir": {"js": "/sem o enviado|falta pesar|sem pesar/i.test(JSON.stringify(XLSX.utils.sheet_to_json(XLSX.read(planilhaRel('dia',_p),{type:'array'}).Sheets.RESUMO,{header:1})))"}}
+ ]
+}

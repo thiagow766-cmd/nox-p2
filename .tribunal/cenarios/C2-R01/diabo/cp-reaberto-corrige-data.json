@@ -1,0 +1,205 @@
+{
+ "nome": "Diabo: turno fechado com a data errada, reaberto e corrigido (sem apertar Enviar)",
+ "objetivo": "Turno fechado em 18/12 por engano (era 19/12). A pessoa abre o turno guardado com a senha, sem apertar Enviar, corrige a data para 19/12 e fecha com o Novo dia: o pedido tem de ficar só em 19/12 no Controle de pedidos e na Expedição (preparo por código: pesagem, 1º Novo dia e login)",
+ "relogio": "2026-12-19T20:30:00",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  },
+  {
+   "js": "(async()=>{delete M.exp.dias[S.turno];S.turno='2026-12-18';S.turnoFixo=true;linhasPeso().flatMap(g=>g.linhas).forEach(x=>{S.peso[x.k]=Object.assign(S.peso[x.k]||{},{H:100+n_(x.ped)});});mudou();syncExpTurno();novoDia(null);await _gravando;window._cp18=JSON.stringify(M.cp.filter(r=>r[0]==='18/12/2026'));window._antes=JSON.stringify(M.exp.dias['2026-12-18'].L);window._mem=JSON.stringify(M.memHist['2026-12-18']);window._kg=calcExp(expDia('2026-12-18')).T.kg;const r=await segCriarMeta('CHEFE','senha-certa-1');SEG.meta=r.meta;await segAtivarSessao(r);mudou();salvarJa();})()",
+   "nome": "turno pesado e fechado em 18/12; login ligado"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "'turno '+S.turno+' | 18/12: '+calcExp(expDia('2026-12-18')||{L:{}}).T.kg+' kg, lojas '+Object.keys((expDia('2026-12-18')||{L:{}}).L)+' | 19/12: '+calcExp(expDia('2026-12-19')||{L:{}}).T.kg+' kg, lojas '+Object.keys((expDia('2026-12-19')||{L:{}}).L)"
+  },
+  {
+   "mostrar": "'turno '+S.turno+' cpEnviado='+(S.cpEnviado||'(vazio)')+' | Controle 18/12: '+M.cp.filter(r=>r[0]==='18/12/2026').length+' linhas | 19/12: '+M.cp.filter(r=>r[0]==='19/12/2026').length+' linhas | cpAntes='+(S.cpAntes?S.cpAntes.t+' '+S.cpAntes.linhas.length:'-')"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "histórico"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#historico'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#hsTurnos [data-tabre]"
+    }
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "já fechado"
+    }
+   }
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "senha-certa-1"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2000
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "nome": "Abrir"
+    }
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "mostrar": "'turno '+S.turno+' cpEnviado='+(S.cpEnviado||'(vazio)')+' | Controle 18/12: '+M.cp.filter(r=>r[0]==='18/12/2026').length+' linhas | 19/12: '+M.cp.filter(r=>r[0]==='19/12/2026').length+' linhas | cpAntes='+(S.cpAntes?S.cpAntes.t+' '+S.cpAntes.linhas.length:'-')"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "ArrowLeft",
+   "vezes": 3
+  },
+  {
+   "digitar": "12192026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "'turno '+S.turno+' | 18/12: '+calcExp(expDia('2026-12-18')||{L:{}}).T.kg+' kg, lojas '+Object.keys((expDia('2026-12-18')||{L:{}}).L)+' | 19/12: '+calcExp(expDia('2026-12-19')||{L:{}}).T.kg+' kg, lojas '+Object.keys((expDia('2026-12-19')||{L:{}}).L)"
+  },
+  {
+   "mostrar": "'turno '+S.turno+' cpEnviado='+(S.cpEnviado||'(vazio)')+' | Controle 18/12: '+M.cp.filter(r=>r[0]==='18/12/2026').length+' linhas | 19/12: '+M.cp.filter(r=>r[0]==='19/12/2026').length+' linhas | cpAntes='+(S.cpAntes?S.cpAntes.t+' '+S.cpAntes.linhas.length:'-')"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#novodia"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Começar um novo dia"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#mbox [data-mb=\"0\"]"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "'turno '+S.turno+' | 18/12: '+calcExp(expDia('2026-12-18')||{L:{}}).T.kg+' kg, lojas '+Object.keys((expDia('2026-12-18')||{L:{}}).L)+' | 19/12: '+calcExp(expDia('2026-12-19')||{L:{}}).T.kg+' kg, lojas '+Object.keys((expDia('2026-12-19')||{L:{}}).L)"
+  },
+  {
+   "mostrar": "'turno '+S.turno+' cpEnviado='+(S.cpEnviado||'(vazio)')+' | Controle 18/12: '+M.cp.filter(r=>r[0]==='18/12/2026').length+' linhas | 19/12: '+M.cp.filter(r=>r[0]==='19/12/2026').length+' linhas | cpAntes='+(S.cpAntes?S.cpAntes.t+' '+S.cpAntes.linhas.length:'-')"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "controle"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cpedidos'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "foto": "controle"
+  },
+  {
+   "conferir": {
+    "js": "M.cp.filter(r=>r[0]==='18/12/2026').length===0"
+   }
+  },
+  {
+   "conferir": {
+    "js": "M.cp.filter(r=>r[0]==='19/12/2026').length>0"
+   }
+  },
+  {
+   "conferir": {
+    "js": "calcExp(expDia('2026-12-18')||{L:{}}).T.kg===0"
+   }
+  }
+ ]
+}

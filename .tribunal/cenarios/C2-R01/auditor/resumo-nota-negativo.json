@@ -1,0 +1,17 @@
+{
+ "nome": "aud-resumo-nota-negativo",
+ "objetivo": "Loja 1 com todos os lotes pesados menos um, digitado com bruto 20 (líquido negativo). O TOTAL DA LOJA 1 do Resumo para nota tem de ser a soma dos lotes válidos, como faz a Expedição, e não descontar o lote errado",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": ["amostra", {"nome": "pesa tudo; um lote da loja 1 com bruto 20", "js": "S.turno='2026-12-18';S.turnoFixo=true;const L=linhasPeso().flatMap(g=>g.linhas);L.forEach(x=>{const cx=n_(x.I)||3;S.peso[x.k]={H:Math.round((cx*(n_(x.J)+n_(x.K)*n_(x.L))+30+x.ped)*1000)/1000,I:cx,M:30}});const y=linhasPeso().find(g=>g.loja==='1').linhas[0];S.peso[y.k].H=20;mudou();desenhar()"}],
+ "passos": [
+  {"tecla": "Control+k", "espera": {"foco": {"seletor": "#qkIn"}}},
+  {"digitar": "memória"},
+  {"tecla": "Enter", "espera": {"js": "location.hash==='#memoria'"}},
+  {"esperar": 800},
+  {"foto": "memoria"},
+  {"mostrar": "'linhas da loja 1: '+JSON.stringify(linhasPeso().find(g=>g.loja==='1').linhas.map(x=>x.N))+' · nota: '+JSON.stringify(folhaResumoNota(pesoPreenchido().lojas).blocos[0].rows.map(r=>r.c.slice(1)))+' · KG do dia na Expedição (todas as lojas): '+calcExp(expDia(S.turno)||{L:{}}).T.kg"},
+  {"mostrar": "'tela: '+$('v-memoria').innerText.replace(/\\s+/g,' ').slice(0,600)"},
+  {"conferir": {"js": "(()=>{const ok=linhasPeso().find(g=>g.loja==='1').linhas.filter(x=>n_(x.N)>0).reduce((t,x)=>t+n_(x.N),0);const r=folhaResumoNota(pesoPreenchido().lojas).blocos[0].rows;return numInv(r[r.length-1].c[2])>=ok-0.01})()"}}
+ ]
+}

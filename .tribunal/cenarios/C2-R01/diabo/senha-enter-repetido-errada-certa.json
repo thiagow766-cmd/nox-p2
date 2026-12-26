@@ -1,0 +1,119 @@
+{
+ "nome": "Diabo: senha do dia fechado com Enter repetido, errada e depois certa",
+ "objetivo": "Mudar a data para um dia fechado: senha errada com Enter três vezes seguidas conta uma tentativa só, e a senha certa logo depois é aceita uma vez, sem abrir nada a mais (login e dia fechado por código)",
+ "relogio": "2026-12-20T00:30:00",
+ "tela": "#triagem",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  },
+  {
+   "js": "(async()=>{delete M.exp.dias[S.turno];S.turno='2026-12-18';S.turnoFixo=true;linhasPeso().flatMap(g=>g.linhas).forEach(x=>{S.peso[x.k]=Object.assign(S.peso[x.k]||{},{H:100+n_(x.ped)});});mudou();syncExpTurno();cpEnviar();novoDia(null);await _gravando;window._cp18=JSON.stringify(M.cp.filter(r=>r[0]==='18/12/2026'));window._antes=JSON.stringify(M.exp.dias['2026-12-18'].L);window._mem=JSON.stringify(M.memHist['2026-12-18']);window._kg=calcExp(expDia('2026-12-18')).T.kg;const r=await segCriarMeta('CHEFE','senha-certa-1');SEG.meta=r.meta;await segAtivarSessao(r);mudou();salvarJa();})()",
+   "nome": "18/12 fechado; login ligado"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "label[for=\"arq\"], #pnImportar"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "../cego/pre1.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "ArrowLeft",
+   "vezes": 3
+  },
+  {
+   "digitar": "12182026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "já fechado"
+    }
+   }
+  },
+  {
+   "digitar": "errada",
+   "atraso": 0
+  },
+  {
+   "tecla": "Enter",
+   "vezes": 3,
+   "pausa": 0
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "mostrar": "$('dfMsg').textContent+' | erros='+SEG.erros+' turno='+S.turno"
+  },
+  {
+   "conferir": {
+    "js": "SEG.erros===1"
+   }
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "senha-certa-1",
+   "atraso": 0
+  },
+  {
+   "tecla": "Enter",
+   "vezes": 3,
+   "pausa": 0
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "'turno='+S.turno+' janela='+($('modal').hidden?'nenhuma':$('mbox').innerText.slice(0,60))+' erros='+SEG.erros"
+  },
+  {
+   "conferir": {
+    "js": "S.turno==='2026-12-18' && $('modal').hidden"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

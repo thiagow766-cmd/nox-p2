@@ -1,0 +1,102 @@
+{
+ "nome": "Diabo: lote com líquido negativo no Resumo para nota e na média de caixa",
+ "objetivo": "Loja 2 com um lote certo (150 kg) e outro com o bruto digitado errado (3 no lugar de 300): Expedição, Resumo para emissão de nota e proposta de média da caixa têm de dar o mesmo peso, sem descontar o lote errado",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#peso",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  }
+ ],
+ "passos": [
+  {
+   "focar": "#v-peso input[data-pk=\"1348743|640058\"][data-col=\"H\"]"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "150"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "focar": "#v-peso input[data-pk=\"1338795|7702\"][data-col=\"H\"]"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "foto": "pesagem"
+  },
+  {
+   "mostrar": "JSON.stringify(linhasPeso().find(g=>g.loja==='2').linhas.map(x=>[x.prod.slice(0,16),x.H,x.I,x.N,x.st]))"
+  },
+  {
+   "mostrar": "'Expedição loja 2: '+M.exp.dias['2026-12-18'].L['2'].kg+' | falta pesar no menu: '+document.querySelector('#nav a[data-v=\"peso\"]').textContent"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "memória"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#memoria'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "foto": "memoria"
+  },
+  {
+   "mostrar": "$('v-memoria').innerText.match(/Resumo para emiss[\\s\\S]{0,400}/)[0].replace(/\\s+/g,' ')"
+  },
+  {
+   "mostrar": "(()=>{const f=FOLHAS.rn.fazer();return JSON.stringify(f.blocos.map(b=>[b.titulo,b.rows.map(r=>r.c||r.v||r)])).slice(0,600)})()"
+  },
+  {
+   "mostrar": "'médias: '+JSON.stringify(propostaMedias().map(p=>[p.cod,p.cx,p.liq,p.novo,p.ant,p.final]))"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const b=FOLHAS.rn.fazer().blocos.find(x=>/ 2$/.test(x.titulo));const t=JSON.stringify(b.rows[b.rows.length-1]);return t.indexOf('143,79')>=0})()"
+   }
+  },
+  {
+   "conferir": {
+    "js": "propostaMedias().every(p=>p.cod!=='7702')"
+   }
+  }
+ ]
+}

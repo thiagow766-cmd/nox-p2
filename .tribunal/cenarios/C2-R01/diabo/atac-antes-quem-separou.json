@@ -1,0 +1,138 @@
+{
+ "nome": "Diabo: quem separou o atacado, quando a pré chega depois",
+ "objetivo": "Atacado 801224 chega antes da pré; loja 3 com a equipe DIEGO e ANDRE, e o atacado feito só pelo DIEGO; quando a pré traz o mesmo código, o atacado tem de continuar só do DIEGO e o produto da pré começar com a equipe da loja (equipe marcada por código)",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  },
+  {
+   "js": "expM().equipe=['DIEGO','ANDRE'];M.mem['801224']={prod:'LEITE COND MOCA 395G',tipo:'unidade',uncx:8,lay:10,alt:5,kg:'',kgcx:'',pf:''};salvar()",
+   "nome": "equipe; leite Unitário, 8 un/cx"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "label[for=\"arq\"]"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "../atac-leite.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2000
+  },
+  {
+   "js": "S.colab={'3':'DIEGO, ANDRE'};gravarQuemItem('3','801224','u',['DIEGO']);mudou();desenhar()",
+   "nome": "loja 3: equipe DIEGO e ANDRE; o atacado só o DIEGO"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "JSON.stringify(dadosSeparacao().filter(g=>g.loja==='3').map(g=>({unid:textoSep('3',g.U,'u'),atac:textoSep('3',g.A,'u')})))+' sepq='+JSON.stringify(S.sepq)"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "label[for=\"arq\"]"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "../cego/pre1.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2200
+  },
+  {
+   "mostrar": "JSON.stringify(dadosSeparacao().filter(g=>g.loja==='3').map(g=>({unid:textoSep('3',g.U,'u'),atac:textoSep('3',g.A,'u')})))+' sepq='+JSON.stringify(S.sepq)"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "foto": "separacao"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const g=dadosSeparacao().find(x=>x.loja==='3');return textoSep('3',g.A,'u')==='DIEGO 1'&&textoSep('3',g.U,'u')==='DIEGO 1, ANDRE 1'})()"
+   }
+  }
+ ]
+}

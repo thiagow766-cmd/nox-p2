@@ -1,0 +1,173 @@
+{
+ "nome": "Diabo: Rendimento, Nova peça com lojas por corte e Abrir outro cálculo",
+ "objetivo": "Depois de Nova peça, a pessoa preenche loja e quem separou em cada corte antes do peso; ao abrir um cálculo salvo, o app tem de perguntar antes de descartar",
+ "relogio": "2026-12-19T21:30:00",
+ "tela": "#rendimento",
+ "prep": [
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  },
+  {
+   "js": "expM().equipe=['DIEGO','ANDRE'];salvar();desenhar()",
+   "nome": "equipe com 2 nomes"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=\"peso\"]"
+    }
+   },
+   "max": 260
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "80"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=\"loja\"]"
+    }
+   },
+   "max": 260
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=\"quem\"]"
+    }
+   },
+   "max": 260
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "DIEGO"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#rdLancar"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#rdNova"
+    }
+   },
+   "max": 260
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rc=\"0.loja\"]"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rc=\"0.quem\"]"
+    }
+   },
+   "max": 260
+  },
+  {
+   "digitar": "ANDRE"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify(rendM().atual.cortes.slice(0,2).map(c=>[c.n,c.loja,c.quem]))"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rhab]"
+    }
+   },
+   "max": 260
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "'janela: '+($('modal').hidden?'nenhuma':$('mbox').innerText)+' | na tela: '+rendM().atual.peso+' '+JSON.stringify(rendM().atual.cortes.slice(0,1).map(c=>[c.n,c.loja,c.quem]))"
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden"
+   }
+  }
+ ]
+}

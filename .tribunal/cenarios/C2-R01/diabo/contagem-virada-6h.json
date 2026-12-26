@@ -1,0 +1,102 @@
+{
+ "nome": "Diabo: contagem em andamento quando o relógio passa das 6h",
+ "objetivo": "Turno de 18/12 fechado às 5h50 e a contagem dos paletes dele sendo digitada; às 6h00 o relógio vira com um número pela metade no campo: nenhum palete pode sumir e a contagem que já estava em andamento tem de terminar no mesmo dia (18/12)",
+ "relogio": "2026-12-19T08:59:30",
+ "tela": "#contagem",
+ "prep": [
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  },
+  {
+   "js": "expM().lojas=['1','2','3','6','7','8'];M.hist=[{turno:'18/12/2026',data:'19/12/2026 05:50',linhas:1,produtos:1,lojas:1}];S.turno='2026-12-18';S.turnoFixo=false;salvar();desenhar()",
+   "nome": "18/12 fechado pelo Novo dia às 5h50, sem pedido novo"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-ctp=\"1\"]"
+    }
+   },
+   "max": 80
+  },
+  {
+   "digitar": "5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "mostrar": "new Date().toTimeString().slice(0,8)+' hoje='+turnoHoje()+' fixo='+S.turnoFixo+' S.turno='+S.turno+' dia na tela='+($('ctDia')||{}).value+' foco='+(document.activeElement.dataset.ctp||document.activeElement.tagName)+' valor='+(document.activeElement.value||'')+' contagem='+JSON.stringify(Object.fromEntries(Object.entries(M.contagem||{}).map(([d,c])=>[d,Object.entries(c.lojas).map(([l,o])=>l+':'+o.pal).join(' ')])))+' aviso='+$('toast').textContent"
+  },
+  {
+   "esperar": 62000
+  },
+  {
+   "mostrar": "new Date().toTimeString().slice(0,8)+' hoje='+turnoHoje()+' fixo='+S.turnoFixo+' S.turno='+S.turno+' dia na tela='+($('ctDia')||{}).value+' foco='+(document.activeElement.dataset.ctp||document.activeElement.tagName)+' valor='+(document.activeElement.value||'')+' contagem='+JSON.stringify(Object.fromEntries(Object.entries(M.contagem||{}).map(([d,c])=>[d,Object.entries(c.lojas).map(([l,o])=>l+':'+o.pal).join(' ')])))+' aviso='+$('toast').textContent"
+  },
+  {
+   "foto": "depois-das-6"
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "new Date().toTimeString().slice(0,8)+' hoje='+turnoHoje()+' fixo='+S.turnoFixo+' S.turno='+S.turno+' dia na tela='+($('ctDia')||{}).value+' foco='+(document.activeElement.dataset.ctp||document.activeElement.tagName)+' valor='+(document.activeElement.value||'')+' contagem='+JSON.stringify(Object.fromEntries(Object.entries(M.contagem||{}).map(([d,c])=>[d,Object.entries(c.lojas).map(([l,o])=>l+':'+o.pal).join(' ')])))+' aviso='+$('toast').textContent"
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "new Date().toTimeString().slice(0,8)+' hoje='+turnoHoje()+' fixo='+S.turnoFixo+' S.turno='+S.turno+' dia na tela='+($('ctDia')||{}).value+' foco='+(document.activeElement.dataset.ctp||document.activeElement.tagName)+' valor='+(document.activeElement.value||'')+' contagem='+JSON.stringify(Object.fromEntries(Object.entries(M.contagem||{}).map(([d,c])=>[d,Object.entries(c.lojas).map(([l,o])=>l+':'+o.pal).join(' ')])))+' aviso='+$('toast').textContent"
+  },
+  {
+   "foto": "fim"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const a=(M.contagem['2026-12-18']||{lojas:{}}).lojas;return a['1'].pal===5&&a['2'].pal===4&&a['3'].pal===6})()"
+   }
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const t=Object.values(M.contagem).flatMap(c=>Object.values(c.lojas).map(o=>o.pal));return t.reduce((a,b)=>a+b,0)===5+4+6+12+3})()"
+   }
+  },
+  {
+   "conferir": {
+    "js": "((M.contagem['2026-12-18'].lojas['6']||{}).pal)===12 && !(M.contagem['2026-12-19']||{lojas:{}}).lojas['6']"
+   }
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "nome": "Diabo: Nova peça, F5 e Ctrl+Z",
+ "objetivo": "Peça 1 (80 kg, loja 7) lançada; Nova peça; F5; peça 2 (95 kg, loja 3) lançada; Ctrl+Z e lançar de novo não podem apagar nem dobrar a peça 1",
+ "relogio": "2026-12-19T21:30:00",
+ "tela": "#rendimento",
+ "prep": [
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  },
+  {
+   "js": "expM().equipe=['DIEGO','ANDRE'];salvar();desenhar()",
+   "nome": "equipe com 2 nomes"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=\"peso\"]"
+    }
+   },
+   "max": 260
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "80"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=\"loja\"]"
+    }
+   },
+   "max": 260
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=\"quem\"]"
+    }
+   },
+   "max": 260
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "DIEGO"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#rdLancar"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "(()=>{const d=expDia('2026-12-19')||{L:{}};return 'Expedição 19/12: '+calcExp(d).T.kg+' kg, '+Object.keys(d.rend||{}).length+' peça(s) | salvos: '+rendM().hist.length+' | na tela: '+rendM().atual.peso+' kg id='+(rendM().atual.id?'sim':'não')+' lançado='+(rendM().atual.lancado||'não')+' | aviso: '+$('toast').textContent})()"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#rdNova"
+    }
+   },
+   "max": 260
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "(()=>{const d=expDia('2026-12-19')||{L:{}};return 'Expedição 19/12: '+calcExp(d).T.kg+' kg, '+Object.keys(d.rend||{}).length+' peça(s) | salvos: '+rendM().hist.length+' | na tela: '+rendM().atual.peso+' kg id='+(rendM().atual.id?'sim':'não')+' lançado='+(rendM().atual.lancado||'não')+' | aviso: '+$('toast').textContent})()+' foco='+(document.activeElement.dataset.rd||document.activeElement.tagName)+' janela='+($('modal').hidden?'':$('mbox').innerText)"
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "mostrar": "(()=>{const d=expDia('2026-12-19')||{L:{}};return 'Expedição 19/12: '+calcExp(d).T.kg+' kg, '+Object.keys(d.rend||{}).length+' peça(s) | salvos: '+rendM().hist.length+' | na tela: '+rendM().atual.peso+' kg id='+(rendM().atual.id?'sim':'não')+' lançado='+(rendM().atual.lancado||'não')+' | aviso: '+$('toast').textContent})()"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=\"peso\"]"
+    }
+   },
+   "max": 260
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "95"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=\"loja\"]"
+    }
+   },
+   "max": 260
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=\"quem\"]"
+    }
+   },
+   "max": 260
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "ANDRE"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#rdLancar"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "(()=>{const d=expDia('2026-12-19')||{L:{}};return 'Expedição 19/12: '+calcExp(d).T.kg+' kg, '+Object.keys(d.rend||{}).length+' peça(s) | salvos: '+rendM().hist.length+' | na tela: '+rendM().atual.peso+' kg id='+(rendM().atual.id?'sim':'não')+' lançado='+(rendM().atual.lancado||'não')+' | aviso: '+$('toast').textContent})()+' janela='+($('modal').hidden?'':$('mbox').innerText)"
+  },
+  {
+   "foto": "duas"
+  },
+  {
+   "conferir": {
+    "js": "Object.keys(expDia('2026-12-19').rend||{}).length===2&&Math.round(calcExp(expDia('2026-12-19')).T.kg)===175&&rendM().hist.length===2"
+   }
+  }
+ ]
+}

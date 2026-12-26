@@ -1,0 +1,31 @@
+{
+ "nome": "aud-novo-dia-diz-pesagem-completa",
+ "objetivo": "Todos os lotes pesados menos um, digitado com 20 kg de bruto (líquido negativo). O menu, o Painel e o Resumo do dia dizem 42 de 43 (F-393); a checklist do botão Novo dia e o aviso da Memória têm de dizer que falta 1, não 'Pesagem completa'",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": ["amostra", {
+  "nome": "pesa 42 dos 43 lotes",
+  "js": "S.turno='2026-12-18';S.turnoFixo=true;const L=linhasPeso().flatMap(g=>g.linhas);L.slice(1).forEach(x=>{const cx=n_(x.I)||3;S.peso[x.k]={H:Math.round((cx*(n_(x.J)+n_(x.K)*n_(x.L))+30+x.ped)*1000)/1000,I:cx,M:30}});mudou();desenhar()"
+ }],
+ "passos": [
+  {"tecla": "Control+k", "espera": {"foco": {"seletor": "#qkIn"}}},
+  {"digitar": "pesagem"},
+  {"tecla": "Enter", "espera": {"js": "location.hash==='#peso'"}},
+  {"esperar": 700},
+  {"tecla": "Tab", "ate": {"js": "document.activeElement.dataset.col==='H'&&document.activeElement.value===''"}, "max": 80},
+  {"digitar": "2"},
+  {"tecla": "Enter"},
+  {"esperar": 500},
+  {"mostrar": "'menu '+$('nPeso').textContent+' · Painel '+painel().passos[4].det+' · Resumo do dia '+FOLHAS.res.fazer().blocos[0].rows[1].c[6]+' · líquido digitado '+linhasPeso()[0].linhas[0].N"},
+  {"conferir": {"js": "$('nPeso').textContent==='42/43'"}},
+  {"tecla": "Control+k", "espera": {"foco": {"seletor": "#qkIn"}}},
+  {"digitar": "triagem"},
+  {"tecla": "Enter", "espera": {"js": "location.hash==='#triagem'"}},
+  {"esperar": 600},
+  {"tecla": "Tab", "ate": {"foco": {"seletor": "#novodia"}}, "max": 80},
+  {"tecla": "Enter", "espera": {"janela": {"contem": "novo dia"}}},
+  {"foto": "checklist"},
+  {"mostrar": "[...document.querySelectorAll('#mbox .ckL li')].map(l=>l.textContent.trim()).filter(t=>/esagem|em[oó]ria/.test(t)).join(' | ')"},
+  {"conferir": {"js": "!/Pesagem completa/.test($('mbox').textContent)"}}
+ ]
+}

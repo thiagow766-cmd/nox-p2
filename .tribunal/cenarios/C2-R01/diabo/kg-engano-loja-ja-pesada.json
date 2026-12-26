@@ -1,0 +1,129 @@
+{
+ "nome": "Diabo: KG digitado na loja errada, que já tinha peso, e apagado",
+ "objetivo": "Loja 2 com 1 lote pesado (o app já pôs o KG); a pessoa digita 500 nela por engano e apaga; depois pesa outro lote da loja 2: a Expedição tem de voltar a acompanhar a Pesagem",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#peso",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  }
+ ],
+ "passos": [
+  {
+   "focar": "#v-peso input[data-pk=\"1348743|640058\"][data-col=\"H\"]"
+  },
+  {
+   "digitar": "150"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "JSON.stringify([M.exp.dias['2026-12-18'].L['2'].kg,M.exp.dias['2026-12-18'].auto['2'].kg])"
+  },
+  {
+   "focar": "#v-expedicao input[data-kg=\"2\"]"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "500"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "focar": "#v-expedicao input[data-kg=\"2\"]"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "tecla": "Delete"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "ir": "#peso"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "focar": "#v-peso input[data-pk=\"1331585|529433\"][data-col=\"H\"]"
+  },
+  {
+   "digitar": "160"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 1000
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "foto": "exp"
+  },
+  {
+   "mostrar": "JSON.stringify(calcExp(expDia('2026-12-18')).L.filter(x=>x.loja==='2').map(x=>[x.kg,x.alertas]))+' Pesagem loja 2: '+(expDoApp()['2']||{}).kg"
+  },
+  {
+   "conferir": {
+    "js": "Math.abs((M.exp.dias['2026-12-18'].L['2'].kg||0)-expDoApp()['2'].kg)<0.01"
+   }
+  }
+ ]
+}

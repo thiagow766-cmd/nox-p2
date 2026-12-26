@@ -1,0 +1,13 @@
+From: Loja Exemplo <lj03@exemplo.invalid>
+To: cd@exemplo.invalid
+Subject: =?utf-8?B?RmFsdGEgZGUgbWVyY2Fkb3JpYSDigJQgTkYgNDQ1NQ==?=
+Date: Fri, 18 Dec 2026 08:15:00 -0300
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="xx1"
+
+--xx1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+
+Qm9tIGRpYSwKCk5hIGVudHJlZ2EgZGUgaG9qZSBhIGxvamEgcmVjZWJldSAzNCB1bmlkYWRlcyBkbyBMRUlURSBDT05EIE1PQ0EgMzk1RywgR1RJTiA3ODkxMDAwMTAwMTAzLCBmYWx0YXJhbSA2IHVuaWRhZGVzLgpORiA0NDU1CgpPYnJpZ2FkbwpMb2phIDMK
+--xx1--
