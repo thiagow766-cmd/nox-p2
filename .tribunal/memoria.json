@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T14:16:19.861Z",
+ "atualizado": "2026-12-26T14:22:36.462Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -16939,11 +16939,11 @@
    "tela": "seguranca",
    "titulo": "Achado de segurança (detalhes no relatório privado)",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "redteam",
    "rodada": "C2-R01",
    "criado": "2026-12-26T10:49:59.716Z",
-   "atualizado": "2026-12-26T13:45:29.282Z",
+   "atualizado": "2026-12-26T14:17:00.558Z",
    "historico": [
     {
      "quando": "2026-12-26T10:49:59.716Z",
@@ -16964,6 +16964,14 @@
      "de": "aberto",
      "status": "aberto",
      "por": "juiz",
+     "rodada": "C2-R01",
+     "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2026-12-26T14:17:00.558Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
      "rodada": "C2-R01",
      "nota": "(nota no relatório privado)"
     }
@@ -21209,6 +21217,29 @@
    "detalhe": "Já existia na v0.29.42. Achado ao escrever o cenário da noite seguinte pedido pelo Juiz (F-386). A peça é lançada no dia errado se ninguém reparar.",
    "evidencia": "cenário .tribunal/cenarios/C2-R01/rend-noite-seguinte-mesma-loja.json passos 8 e 9 (falha antes do conserto, passa na v0.29.44)",
    "sugestao": "Só redesenhar ao sair do campo, como na Contagem (F-204)."
+  },
+  {
+   "id": "F-434",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Expedição, coluna KG: Esc desfaz o número digitado, mas o cursor sai da célula e o que se digita em seguida não entra em lugar nenhum",
+   "severidade": "baixa",
+   "status": "a-validar",
+   "origem": "claude",
+   "rodada": "C2-R01",
+   "criado": "2026-12-26T14:22:36.461Z",
+   "atualizado": "2026-12-26T14:22:36.461Z",
+   "historico": [
+    {
+     "quando": "2026-12-26T14:22:36.461Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Achado pelo 'tabelas' do robô depois de corrigido. Já existe na v0.29.42. O Tab devolve o cursor para a mesma célula.",
+   "evidencia": "cenário esc-exp.json: depois do Esc o foco fica na página (BODY) por mais de 700 ms",
+   "sugestao": "Depois do Esc num campo de KG, devolver o cursor para o mesmo campo."
   }
  ],
  "decisoes": [

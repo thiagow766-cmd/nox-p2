@@ -1,0 +1,65 @@
+{
+ "nome": "Expedição: Esc no KG desfaz e o cursor continua na célula",
+ "tela": "expedicao",
+ "prep": "amostra",
+ "objetivo": "Digita 120 no KG da loja 1, desiste com Esc e digita 95 em seguida, sem apertar mais nada: o 95 tem que entrar na mesma loja (F-434).",
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "KG",
+     "linha": 1
+    }
+   },
+   "max": 120
+  },
+  {
+   "digitar": "120"
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "foco": {
+     "coluna": "KG",
+     "linha": 1
+    },
+    "js": "!((expDia(expData).L['1']||{}).kg)"
+   },
+   "nome": "o 120 não foi gravado e o cursor ficou no KG da loja 1"
+  },
+  {
+   "digitar": "95"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "Number(expDia(expData).L['1'].kg)===95",
+    "semErros": true
+   },
+   "nome": "o 95 digitado logo depois entrou na loja 1"
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 26/12/2026, 11:16 · app v0.29.41 · ciclo 2 · 451 achado(s), 22 decisão(ões), 605 teste(s) salvos
+Atualizada em 26/12/2026, 11:22 · app v0.29.41 · ciclo 2 · 452 achado(s), 22 decisão(ões), 605 teste(s) salvos
 
 ## Onde paramos
 
@@ -197,7 +197,7 @@ Atualizada em 26/12/2026, 11:16 · app v0.29.41 · ciclo 2 · 451 achado(s), 22 
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
 | F-432 | baixa | Contagem de paletes | não funciona como deveria | Contagem aberta desde a noite anterior: digitar no caminhão da 3ª viagem depois da virada do turno dá erro e o texto se perde | corrigido | C2-R01 |
 
-## A validar pelo Juiz (11)
+## A validar pelo Juiz (12)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -212,6 +212,7 @@ Atualizada em 26/12/2026, 11:16 · app v0.29.41 · ciclo 2 · 451 achado(s), 22 
 | F-421 | média | Relatórios | não funciona como deveria | Relatórios: a planilha não diz que há linhas sem pesar (nem a tabela de atendimento do PDF), e o texto diz '7.460 kg enviados de 7.460 kg pedidos' com 3 lotes sem peso | a-validar | C2-R01 |
 | F-422 | média | Divergências | não funciona como deveria | Importar e-mail da loja (.eml): NF escrita com ponto (104.455) entra como 104, e o aviso confirma 'NF 104' | a-validar | C2-R01 |
 | F-425 | média | Relatórios | ideia de teste | Decidir e testar: produto de peso fixo entra em 'kg enviados' do Relatório, mas não no KG da Expedição (140 kg enviados e Peso 0 no mesmo relatório) | a-validar | C2-R01 |
+| F-434 | baixa | Expedição | não funciona como deveria | Expedição, coluna KG: Esc desfaz o número digitado, mas o cursor sai da célula e o que se digita em seguida não entra em lugar nenhum | a-validar | C2-R01 |
 
 ## Abertos (41)
 
@@ -492,7 +493,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | S-004 | média | seguranca | corrigido | C1-R09 |
 | S-009 | média | divergencias | corrigido | C1-RT1 |
 | S-012 | média | seguranca | verificado | C2-R01 |
-| S-013 | média | seguranca | aberto | C2-R01 |
+| S-013 | média | seguranca | corrigido | C2-R01 |
 | S-014 | média | seguranca | aberto | C2-R01 |
 | S-015 | baixa | seguranca | aberto | C2-R01 |
 | S-017 | baixa | seguranca | aberto | C2-R01 |

@@ -465,7 +465,9 @@ async function tabelas(tela) {
       const alvo = await marcarAlvo();
       if (!alvo) { r.nota = 'sem campo para testar'; out.push(r); continue; }
       vistas[assinatura] = t.id;
-      const foco = () => focoAgora(page), ir = async () => { await marcarAlvo(); await page.focus('[data-robo-alvo="1"]'); await page.waitForTimeout(60); return foco(); };
+      const foco = () => focoAgora(page), ir = async () => { await marcarAlvo(); await page.focus('[data-robo-alvo="1"]');
+        await page.evaluate(() => document.querySelectorAll('[data-robo-alvo]').forEach(n => delete n.dataset.roboAlvo));   // o app reencontra o campo pelos data-*: a marca do robô fazia o cursor se perder no redesenho
+        await page.waitForTimeout(60); return foco(); };
       const mesmo = (a, b) => JSON.stringify([a.id, a.dados, a.tabela]) === JSON.stringify([b.id, b.dados, b.tabela]);
       const f0 = await ir(); r.campoInicial = focoTexto(f0); r.checks.marcaDeFoco = !!f0.marcaFoco;
       if (alvo === true) {
@@ -482,9 +484,10 @@ async function tabelas(tela) {
       if (f0.tag === 'input' && f0.tipo !== 'checkbox') {
         await ir(); const v0 = await page.evaluate(() => document.activeElement.value);
         await page.keyboard.press('End'); await page.keyboard.type('9'); await page.keyboard.press('Escape'); await page.waitForTimeout(120);
-        const v1 = await page.evaluate(() => document.querySelector('[data-robo-alvo="1"]') ? document.querySelector('[data-robo-alvo="1"]').value : null);
+        await page.waitForFunction(() => document.activeElement && document.activeElement.matches('input'), null, { timeout: 1000 }).catch(() => {});   // o cursor volta depois do redesenho
+        const v1 = await page.evaluate(() => document.activeElement && document.activeElement.matches('input') ? document.activeElement.value : null);   // vale o campo que ficou com o cursor
         r.checks.escDesfaz = v1 === v0;
-        if (v1 !== v0) await page.evaluate(v => { const n = document.querySelector('[data-robo-alvo="1"]'); if (n) { n.value = v; } }, v0);   // devolve sem disparar gravação
+        if (v1 !== v0) { await marcarAlvo(); await page.evaluate(v => { const n = document.querySelector('[data-robo-alvo="1"]'); if (n) { n.value = v; delete n.dataset.roboAlvo; } }, v0); }   // devolve sem disparar gravação
         // depois de digitar e sair do campo, o foco continua num campo (não volta para a página)?
         await ir(); await page.keyboard.press('End'); await page.keyboard.press('Backspace'); await page.keyboard.type(v0 && v0.length ? v0.slice(-1) : '1'); await page.keyboard.press('Tab'); await page.waitForTimeout(400);
         f = await foco(); r.checks.focoFicaDepoisDeGravar = f.tag !== 'body';
