@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T15:42:37.791Z",
+ "atualizado": "2026-12-26T15:48:48.886Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -17357,11 +17357,11 @@
    "tela": "geral",
    "titulo": "O aviso 'O turno anterior não está no app' (recuperar da cópia) nunca aparece ao abrir: a conferência roda antes de os dados carregarem",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:14:51.353Z",
-   "atualizado": "2026-12-26T12:47:26.642Z",
+   "atualizado": "2026-12-26T15:48:48.043Z",
    "historico": [
     {
      "quando": "2026-12-26T11:14:51.353Z",
@@ -17376,6 +17376,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido com vigia-sem-login.js: abriu com 0 linhas e uma cópia com mais dados, nenhuma janela; bkVigia roda antes de NOX_PRONTO e dá erro em S nulo. Atenção no conserto: com a primeira tela (portão) aberta o resto fica inert; a janela de recuperar tem de esperar o portão fechar (isto só pelo código, não rodei)."
+    },
+    {
+     "quando": "2026-12-26T15:48:48.043Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): a conferência roda depois de os dados carregarem; um Novo dia na mesma data não gera pergunta. Testes backup-turno-sumiu-* e backup-novo-dia-nao-pergunta."
     }
    ],
    "ref": [
@@ -17499,11 +17507,11 @@
    "tela": "seguranca",
    "titulo": "Primeira tela, Restaurar backup: abre a aba certa, mas o cursor fica no começo da página e faltam 40 Tab até o botão Restaurar backup",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:32:16.934Z",
-   "atualizado": "2026-12-26T12:49:25.806Z",
+   "atualizado": "2026-12-26T15:48:48.143Z",
    "historico": [
     {
      "quando": "2026-12-26T11:32:16.934Z",
@@ -17518,6 +17526,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido (seg-portao-restaurar): depois do Enter o cursor fica no corpo da página e faltam 40 Tab até o botão. Certo: cursor no botão Restaurar backup."
+    },
+    {
+     "quando": "2026-12-26T15:48:48.143Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): o cursor vai direto no botão Restaurar backup. Teste seg-portao-restaurar."
     }
    ],
    "ref": [],
@@ -18939,11 +18955,11 @@
    "tela": "seguranca",
    "titulo": "Backup com senha de outro PC: quem digita a senha e depois cancela a restauração fica com o login do outro PC ligado neste",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:34:59.140Z",
-   "atualizado": "2026-12-26T12:47:27.455Z",
+   "atualizado": "2026-12-26T15:48:48.235Z",
    "historico": [
     {
      "quando": "2026-12-26T11:34:59.140Z",
@@ -18958,6 +18974,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido com cancelar-restaurar.js: depois de Cancelar o app passa a pedir a senha do usuário do backup. Certo: nada muda até confirmar Restaurar."
+    },
+    {
+     "quando": "2026-12-26T15:48:48.235Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): o login do outro PC só liga depois do Restaurar. Testes seg-backup-outro-pc-cancelar e -restaurar."
     }
    ],
    "ref": [],
@@ -18973,11 +18997,11 @@
    "tela": "historico",
    "titulo": "Histórico, Abrir um dia fechado: apertar Enter duas vezes na senha certa fecha a pergunta 'Abrir o turno?' e nada abre",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:34:59.211Z",
-   "atualizado": "2026-12-26T12:47:27.540Z",
+   "atualizado": "2026-12-26T15:48:48.331Z",
    "historico": [
     {
      "quando": "2026-12-26T11:34:59.211Z",
@@ -18992,6 +19016,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido com enter-segurado.js: 2 Enter seguidos fecham a pergunta e nada abre. Mesmo conserto do S-016 (uma conferência por vez)."
+    },
+    {
+     "quando": "2026-12-26T15:48:48.331Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): Enter que sobra da senha não fecha a pergunta 'Abrir o turno?'."
     }
    ],
    "detalhe": "Histórico → Abrir → senha do administrador certa → Enter, Enter (90 ms entre os dois). A 1ª conferência abre a janela 'Abrir o turno de 21/12/2026?', a 2ª termina logo depois e fecha essa janela. A pessoa volta à lista sem aviso e tem que digitar a senha de novo; o registro fica com 'liberou o dia fechado' duas vezes. Causa: turnos.js:71-74, o campo dfS dispara uma conferência por Enter e cada uma chama fecharJanela(). Já era assim na 0.29.40.",
@@ -19006,11 +19038,11 @@
    "tela": "cadastros",
    "titulo": "Restaurar backup protegido: Enter no campo Senha não faz nada, só o botão Abrir",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:34:59.280Z",
-   "atualizado": "2026-12-26T12:47:27.631Z",
+   "atualizado": "2026-12-26T15:48:48.425Z",
    "historico": [
     {
      "quando": "2026-12-26T11:34:59.280Z",
@@ -19025,6 +19057,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido: Enter no campo Senha do backup não faz nada. Certo: Enter aciona Abrir, como nas outras telas de senha."
+    },
+    {
+     "quando": "2026-12-26T15:48:48.425Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): Enter no campo Senha abre. Testes seg-backup-outro-pc-*."
     }
    ],
    "detalhe": "Cadastros → Backup → Restaurar backup com arquivo feito com login: a janela 'Backup protegido por senha' abre com o cursor na Senha. Digitar e Enter: nenhuma mensagem, nada abre. É preciso Tab e Enter em Abrir. Nas outras janelas de senha (Entrar, Ativar, Trocar, Dia fechado, Descartar) o Enter confirma.",
@@ -19039,11 +19079,11 @@
    "tela": "seguranca",
    "titulo": "Ativar o login: continuar apertando Enter em Repita a senha abre uma janela de impressão do código por toque",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:34:59.354Z",
-   "atualizado": "2026-12-26T12:47:27.747Z",
+   "atualizado": "2026-12-26T15:48:48.518Z",
    "historico": [
     {
      "quando": "2026-12-26T11:34:59.354Z",
@@ -19058,6 +19098,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido com enter-segurado.js: 54 janelas de impressão em 3 s segurando o Enter. Certo: ignorar Enter repetido (e.repeat) nos botões das janelas."
+    },
+    {
+     "quando": "2026-12-26T15:48:48.518Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): Enter segurado não aperta botão de janela; no máximo uma impressão a cada 5 s. Teste seg-ativar-enter-repetido."
     }
    ],
    "detalhe": "Depois do Enter que ativa, a janela 'Código de recuperação' abre com o cursor em Imprimir. Quem segura o Enter ou aperta de novo enquanto espera abre uma janela de impressão por toque: 9 Enter a cada 400 ms = 8 janelas; Enter segurado 3 s (33 ms por repetição) = 59 janelas. O código não se perde (Esc e Enter não fecham). O Enter em Repita passou a ativar na v0.29.41 (F-343).",
@@ -19072,11 +19120,11 @@
    "tela": "seguranca",
    "titulo": "Primeira tela: no tema escuro a lua do logotipo some no fundo, e o aviso do Alt+L aparece atrás da tela",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:34:59.424Z",
-   "atualizado": "2026-12-26T12:49:26.070Z",
+   "atualizado": "2026-12-26T15:48:48.611Z",
    "historico": [
     {
      "quando": "2026-12-26T11:34:59.424Z",
@@ -19091,6 +19139,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido pelas fotos: a lua do logotipo some no cartão escuro em 390 px, e o aviso do Alt+L não aparece na frente da primeira tela."
+    },
+    {
+     "quando": "2026-12-26T15:48:48.611Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): logotipo com fundo claro no tema escuro e aviso na frente da primeira tela. Teste seg-portao-escuro-alt-l."
     }
    ],
    "detalhe": "Tema escuro, 390 px: a lua do logotipo é preta sobre o cartão quase preto. Com a primeira tela aberta, Alt+L gera o aviso 'Para travar a tela é preciso ligar a senha', mas ele fica atrás dela: a pessoa aperta e não vê nada.",
@@ -19885,11 +19941,11 @@
    "tela": "expedicao",
    "titulo": "Equipe vazia: 'Lançar por colaborador' grava número sem nome e diz que lançou",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:42.334Z",
-   "atualizado": "2026-12-26T12:47:28.125Z",
+   "atualizado": "2026-12-26T15:48:48.702Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:42.334Z",
@@ -19904,6 +19960,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Certo: não gravar, manter o que foi digitado e dizer onde cadastrar os nomes."
+    },
+    {
+     "quando": "2026-12-26T15:48:48.702Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): não grava, mantém o que foi digitado e diz onde cadastrar. Teste equipe-vazia-lancar."
     }
    ],
    "detalhe": "Aparelho novo, lista de nomes vazia. Lança 5 e 3 em Separador, depois 3 lojas em Conf. unidades.",
@@ -19918,11 +19982,11 @@
    "tela": "expedicao",
    "titulo": "Sem conferente automático, 'Puxar do dia do app' credita os pesos ao primeiro nome da equipe",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:42.408Z",
-   "atualizado": "2026-12-26T12:49:26.153Z",
+   "atualizado": "2026-12-26T15:48:48.796Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:42.408Z",
@@ -19943,6 +20007,14 @@
      "status": "aberto",
      "por": "juiz",
      "nota": "Correção da minha nota anterior: o app não guarda quem pesou cada lote (expedicao.js:582 usa o conferente automático e, sem ele, o primeiro da equipe). Certo: sem conferente automático, deixar Pesos vazio e dizer isso no aviso."
+    },
+    {
+     "quando": "2026-12-26T15:48:48.796Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): Pesos fica sem nome e a janela avisa. Teste equipe-puxar-sem-conferente."
     }
    ],
    "detalhe": "Equipe ANA e BRUNO, conferente automático vazio. O Puxar grava 'ANA 1' em Pesos. A janela mostra o nome antes, no meio do texto. Conta nos pontos dela.",
@@ -19957,11 +20029,11 @@
    "tela": "separacao",
    "titulo": "Equipe vazia: 'escolher' na Separação abre uma lista vazia sem dizer onde cadastrar os nomes",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:42.482Z",
-   "atualizado": "2026-12-26T12:47:28.329Z",
+   "atualizado": "2026-12-26T15:48:48.885Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:42.482Z",
@@ -19982,6 +20054,14 @@
       ]
      },
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Certo: uma linha na lista dizendo que não há nomes, com botão alcançável por Tab para Equipe e lojas. Baixa: só acontece em aparelho novo e nada é gravado errado."
+    },
+    {
+     "quando": "2026-12-26T15:48:48.885Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): lista vazia mostra o botão para Equipe e lojas. Teste equipe-vazia-separacao."
     }
    ],
    "detalhe": "Aparelho novo, sem equipe.",

@@ -1,0 +1,135 @@
+{
+ "nome": "seg-backup-outro-pc-restaurar",
+ "objetivo": "O mesmo backup, confirmado: este PC passa a usar o login do backup, e o que fica gravado no PC está criptografado (a próxima abertura pede a senha)",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "cadastros"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "js": "cadAba='backup';desenhar()",
+   "nome": "aba Backup"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Restaurar backup"
+    }
+   },
+   "max": 80
+  },
+  {
+   "arquivos": [
+    "seg-backup-ficticio-com-login.json"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "Backup protegido por senha"
+    },
+    "foco": {
+     "seletor": "#sbS"
+    }
+   }
+  },
+  {
+   "digitar": "senha-errada"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#sbMsg",
+     "contem": "Senha errada"
+    }
+   }
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "senha-chefe-01"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2000
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "Restaurar backup de"
+    },
+    "foco": {
+     "nome": "Cancelar"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "espera": {
+    "foco": {
+     "nome": "Restaurar"
+    }
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&SEG.on===true&&/Backup restaurado/.test($('toast').textContent)"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "js": "idbLer(['seg','dia','cad']).then(r=>{window._g=r})",
+   "nome": "lê o que ficou gravado no PC"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "!!window._g.seg&&window._g.dia.enc===1&&window._g.cad.enc===1"
+   }
+  }
+ ]
+}

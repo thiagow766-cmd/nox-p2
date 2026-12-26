@@ -585,8 +585,11 @@ function moverSel(dl, dk) {
   // F-182 (24/12): marcou célula pela seta, o cursor sai do botão — senão o Enter repetiria o botão e o Delete não apagaria
   const f = document.activeElement; if (f && f.closest && f.closest('button, a, label, summary, [role=button]')) f.blur();
 }
+/** Onde cadastrar os nomes, conforme quem está usando. */
+function ondeEquipe() { return typeof segAdmin !== 'function' || segAdmin() ? 'Cadastre os nomes em Expedição → Equipe e lojas.' : 'Peça ao administrador para cadastrar os nomes em Expedição → Equipe e lojas.'; }
 function lancarRapido() {
   const nome = $('qkN').value, k = $('qkK').value, conf = EXP_CONF.indexOf(k) >= 0, txt = $('qkT').value.trim(), qp = Number(($('qkQ') ? $('qkQ').value : '').replace(/\D/g, '')) || null;
+  if (!nome) { aviso('Nada foi lançado: não há colaborador na lista. ' + ondeEquipe(), 'bad'); return; }   // F-390 (26/12)
   if (!txt) { aviso('Digite as lojas.', 'bad'); return; }
   const quebrado = !conf && txt.match(/\d+[:=x\-]\d+[.,]\d+(?![\d:=x\-])/i);   // "2:15,5" gravava 15 na loja 2 e lia o "5" como outra loja
   if (quebrado) { aviso('"' + quebrado[0] + '": itens são número inteiro. Nada foi lançado; separe as lojas com espaço.', 'bad'); return; }
@@ -663,8 +666,8 @@ $('v-expedicao').addEventListener('click', async e => {
   // F-168 (25/12): o peso do app é do turno aberto; vai para o dia dele, não para o dia que está na tela
   if (t.id === 'expApp') { if (S.turno && expData !== S.turno) { expData = S.turno; expSel = null; desenhar(); aviso('Mostrando o dia ' + br(S.turno) + ', que é o do turno aberto no app.'); }
     const P = expDoApp(), kgL = {}; ordL(P).forEach(l => { if (P[l].kg) kgL[l] = P[l]; });
-    const quemPesa = normE(expM().confAuto) || normE(expM().equipe[0] || '');
-    escolherModo('Puxar do dia do app (' + turnoBR() + ')', Object.keys(kgL).length + ' loja(s) com peso líquido na memória de cálculo do app. Também preenche Pesos com “' + (quemPesa || '—') + ' + nº de lotes” e, só onde estiver vazio, Separador com os colaboradores anotados na Separação (nº de produtos unitários) e Atacado (nº de produtos do atacado).', modo => {
+    const quemPesa = normE(expM().confAuto);   // sem conferente automático, Pesos fica vazio: o app não escolhe um nome (F-391, 26/12)
+    escolherModo('Puxar do dia do app (' + turnoBR() + ')', Object.keys(kgL).length + ' loja(s) com peso líquido na memória de cálculo do app. ' + (quemPesa ? 'Também preenche Pesos com “' + esc(quemPesa) + ' + nº de lotes” e, só onde estiver vazio,' : '<b>Pesos fica sem nome</b>: não há conferente automático em Equipe e lojas. Também preenche, só onde estiver vazio,') + ' Separador com os colaboradores anotados na Separação (nº de produtos unitários) e Atacado (nº de produtos do atacado).', modo => {
       // Pesos automático: só se estiver vazio ou se ainda for o próprio valor automático anterior ("NOME n" com n = lotes de antes).
       const antes = {}; Object.keys(kgL).forEach(l => { const r0 = expLinha(expDia(expData), l); antes[l] = { pesos: normE(r0.pesos), lotes: r0.lotes || 0 }; });
       const res = lancarKg(expData, kgL, modo), dia = expDia(expData, true); let ns = 0, np = 0;

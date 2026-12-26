@@ -92,14 +92,17 @@ async function segAbrirBackup(j) {
   let key = SEG.on && SEG.meta && j.seg && j.seg.id === SEG.meta.id ? SEG.dek : null, abriu = null;
   if (!key) { abriu = await segPedirSenhaBackup(j.seg); key = await segAes(abriu.dekRaw); }
   const o = JSON.parse(segBTxt(await segDecifra(key, j.dados)));
-  if (abriu && !SEG.on) { SEG.meta = j.seg; SEG.meta.log = []; await segAtivarSessao(abriu); segMenu(); }   // backup de outro PC: este PC passa a usar o mesmo login
-  return bkFormato({ dia: o.dia, cad: o.cad, em: j.em, turnos: o.turnos });
+  // backup de outro PC: este PC só passa a usar o mesmo login quando a pessoa confirma a restauração (F-374, 26/12)
+  return bkFormato({ dia: o.dia, cad: o.cad, em: j.em, turnos: o.turnos, login: abriu ? { meta: j.seg, abriu } : null });
 }
+/** Depois do "Restaurar": liga neste PC o login que veio com o backup (se aqui ainda não há login). */
+async function segUsarLogin(j) { if (!j || !j.login || SEG.on) return; SEG.meta = j.login.meta; SEG.meta.log = []; await segAtivarSessao(j.login.abriu); segMenu(); }
 function segPedirSenhaBackup(meta) {
   return new Promise((ok, falha) => {
+    let vendo = false;
     janela('Backup protegido por senha', '<p>Este backup foi feito com login. Escolha o usuário e digite a senha (a mesma do PC onde ele foi feito).</p><div class="flds"><label class="f">Usuário<select class="in" id="sbU">' + meta.usuarios.map(u => '<option value="' + esc(u.id) + '">' + esc(u.nome) + '</option>').join('') + '</select></label><label class="f">Senha<input class="in" type="password" id="sbS" autocomplete="current-password"></label></div><p class="hint" id="sbMsg"></p>',
-      [['Abrir', 'pri', () => { segAbrirComSenha(meta, $('sbU').value, $('sbS').value).then(r => { fecharJanela(); ok(r); }).catch(() => { $('sbMsg').textContent = 'Senha errada.'; }); return false; }], ['Cancelar', '', () => { falha(new Error('cancelado')); }]]);
-    setTimeout(() => $('sbS') && $('sbS').focus(), 30);
+      [['Abrir', 'pri', () => { if (vendo) return false; vendo = true; $('sbMsg').textContent = 'Conferindo…'; segAbrirComSenha(meta, $('sbU').value, $('sbS').value).then(r => { if (!$('sbS')) return; fecharJanela(); ok(r); }).catch(() => { vendo = false; if ($('sbMsg')) $('sbMsg').textContent = 'Senha errada.'; }); return false; }], ['Cancelar', '', () => { falha(new Error('cancelado')); }]]);
+    setTimeout(() => { const i = $('sbS'), b = $('mbox').querySelector('[data-mb="0"]'); if (!i || !b) return; i.focus(); i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) b.click(); } }); }, 30);   // F-376 (26/12): Enter abre
   });
 }
 /* ---------- tela de login / trava ---------- */
@@ -225,15 +228,15 @@ function portaoEntrada() {
     '<h2>Este aparelho está sem senha</h2><p class="hint">Crie uma senha para proteger os dados, ou traga o que você já tem.</p><div style="display:grid;gap:10px;margin-top:14px">' +
     '<button class="bt pri" type="button" data-pt="senha">Criar senha</button><button class="bt" type="button" data-pt="restaurar">Restaurar backup</button><button class="bt" type="button" data-pt="nuvem">Trazer de outro PC</button></div>' +
     '<button class="lk" type="button" data-pt="sem">Continuar sem senha</button></div>';
-  document.body.appendChild(el); document.body.classList.add('segon'); segInerte(true);
+  document.body.appendChild(el); document.body.classList.add('segon', 'portao'); segInerte(true);
   el.querySelector('[data-pt="senha"]').focus();
   el.addEventListener('click', e => { const b = e.target.closest('[data-pt]'); if (!b) return; const o = b.dataset.pt;
     try { sessionStorage.setItem('noxp2-portao', '1'); } catch (x) {}
-    el.remove(); document.body.classList.remove('segon'); segInerte(false);
+    el.remove(); document.body.classList.remove('segon', 'portao'); segInerte(false);
     if (o === 'sem') return;
     if (o === 'restaurar') cadAba = 'backup';
     location.hash = o === 'restaurar' ? '#cadastros' : '#seguranca';
-    setTimeout(() => { const f = $(o === 'senha' ? 'saNome' : o === 'nuvem' ? 'nvNome' : 'bkArq'); if (f) { f.scrollIntoView({ block: 'center' }); if (o !== 'restaurar') f.focus(); } }, 400); });
+    setTimeout(() => { const f = o === 'restaurar' ? document.querySelector('label[for=bkArq]') : $(o === 'senha' ? 'saNome' : 'nvNome'); if (!f || !$('modal').hidden) return; f.scrollIntoView({ block: 'center' }); f.focus({ preventScroll: true }); }, 400); });   // F-347 (26/12): o cursor já vai no botão de restaurar
 }
 // item 10 (dono, 25/12): Alt+L trava a tela na hora (PC dividido)
 window.addEventListener('keydown', e => { if (!e.altKey || e.ctrlKey || e.metaKey || e.code !== 'KeyL') return; e.preventDefault();
@@ -274,10 +277,11 @@ TELAS.seguranca = function () {
 };
 async function segCodigoNovo() { const cod = segCodigo(), salt = segRnd(16), K = await segKek(segNormCod(cod), salt, SEG_ITER); SEG.meta.rec = { salt: b64e(salt), iter: SEG_ITER, dek: await segCifra(K, SEG.dekRaw), admk: await segCifra(K, SEG.admkRaw) }; segLog('gerou novo código de recuperação'); salvarJa(); segMostrarCodigo(cod); }   // F-262: só depois de confirmar
 function segMostrarCodigo(codigo) {
+  let impresso = 0;   // uma impressão a cada 5 s: Enter repetido não abre uma janela por toque (F-377, 26/12)
   janela('Código de recuperação', '<p>Guarde este código num lugar seguro (imprima ou anote). Ele é o <b>único jeito</b> de entrar se o administrador esquecer a senha. Ele não aparece de novo.</p><p style="font:700 26px/1.4 ui-monospace,Consolas,monospace;letter-spacing:3px;text-align:center;margin:16px 0">' + esc(codigo) + '</p>',
-    [['Imprimir', '', () => { const w = window.open('', '_blank', 'width=480,height=320'); if (w) { const d = w.document, p = (txt, css) => { const e = d.createElement('p'); e.textContent = txt; e.style.cssText = css; d.body.appendChild(e); };
+    [['Imprimir', '', () => { if (Date.now() - impresso < 5000) return false; impresso = Date.now(); const w = window.open('', '_blank', 'width=480,height=320'); if (w) { const d = w.document, p = (txt, css) => { const e = d.createElement('p'); e.textContent = txt; e.style.cssText = css; d.body.appendChild(e); };
       d.title = 'NOX P2'; p('NOX P2 — código de recuperação do administrador', 'font:16px sans-serif'); p(codigo, 'font:700 28px monospace;letter-spacing:3px'); p('Gerado em ' + new Date().toLocaleString('pt-BR'), 'font:12px sans-serif'); w.print(); } return false; }], ['Já guardei', 'pri', () => { setTimeout(() => { if (document.activeElement === document.body) focarTela(); }, 60); }   /* F-263: o cursor não fica no começo da página */]]);
-  $('modal').dataset.preso = '1';   // F-262: só fecha pelo "Já guardei" (Esc ou clique fora não somem com o código)
+  janelaCalma(); $('modal').dataset.preso = '1';   // F-262: só fecha pelo "Já guardei" (Esc ou clique fora não somem com o código)
 }
 async function segAtivar(nome, senha) {
   const r = await segCriarMeta(nome, senha);

@@ -1,0 +1,27 @@
+{
+ "nome": "seg-portao-escuro-alt-l",
+ "objetivo": "Primeira tela no tema escuro: a lua do logotipo aparece, e o aviso do Alt+L fica na frente da tela",
+ "portao": true,
+ "prep": "vazio",
+ "focoInicial": "manter",
+ "passos": [
+  {
+   "js": "document.documentElement.dataset.theme='dark'",
+   "nome": "tema escuro"
+  },
+  {
+   "tecla": "Alt+l"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "foto": "escuro"
+  },
+  {
+   "conferir": {
+    "js": "!$('toast').hidden&&Number(getComputedStyle($('toast')).zIndex)>Number(getComputedStyle($('segTela')).zIndex)&&getComputedStyle(document.querySelector('.segmarca svg')).backgroundColor==='rgb(255, 255, 255)'"
+   }
+  }
+ ]
+}

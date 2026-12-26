@@ -1,0 +1,133 @@
+{
+ "nome": "seg-backup-outro-pc-cancelar",
+ "objetivo": "Backup com senha de outro PC: Enter na senha abre; ao cancelar em \"Restaurar?\", este PC continua sem login e com o próprio turno, mesmo depois do F5",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "js": "window._r=JSON.stringify(S.recs)"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "cadastros"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "js": "cadAba='backup';desenhar()",
+   "nome": "aba Backup"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Restaurar backup"
+    }
+   },
+   "max": 80
+  },
+  {
+   "arquivos": [
+    "seg-backup-ficticio-com-login.json"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "Backup protegido por senha"
+    },
+    "foco": {
+     "seletor": "#sbS"
+    }
+   }
+  },
+  {
+   "digitar": "senha-errada"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#sbMsg",
+     "contem": "Senha errada"
+    }
+   }
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "senha-chefe-01"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2000
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "Restaurar backup de"
+    },
+    "foco": {
+     "nome": "Cancelar"
+    }
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&!SEG.on&&!SEG.meta&&JSON.stringify(S.recs)===window._r"
+   }
+  },
+  {
+   "js": "mudou()",
+   "nome": "grava alguma coisa"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 2000
+  },
+  {
+   "conferir": {
+    "js": "!document.querySelector('#segS')&&S.recs.length>0"
+   }
+  }
+ ]
+}

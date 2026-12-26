@@ -143,7 +143,7 @@ TELAS.separacao = function () {
     const grupoEq = (chave, marc, rot, attr, cls) => { const ab = !!sepAberto[g.loja + '|' + chave];
       return '<div class="sepeq ' + (cls || '') + (ab ? ' aberto' : ' fechado') + '"><span class="hint">' + rot + '</span>' +
         '<button class="ac abre" data-sab="' + esc(g.loja + '|' + chave) + '">' + (ab ? 'fechar ▴' : 'escolher ▾') + '</button>' +
-        (ab ? todos.map(n => '<button class="ac' + (marc.indexOf(normE(n)) >= 0 ? ' on' : '') + '" ' + attr + ' data-l="' + el + '" data-n="' + esc(normE(n)) + '">' + esc(n) + '</button>').join('')
+        (ab && !todos.length ? '<span class="hint">Nenhum nome cadastrado. ' + (typeof segAdmin !== 'function' || segAdmin() ? '</span><button class="ac" data-ireq="1">Cadastrar em Equipe e lojas</button>' : 'Peça ao administrador para cadastrar em Expedição → Equipe e lojas.</span>') : ab ? todos.map(n => '<button class="ac' + (marc.indexOf(normE(n)) >= 0 ? ' on' : '') + '" ' + attr + ' data-l="' + el + '" data-n="' + esc(normE(n)) + '">' + esc(n) + '</button>').join('')
             : (marc.length ? marc.map(n => '<span class="ac on">' + esc(n) + '</span>').join('') : '<span class="hint vz">ninguém marcado</span>')) + '</div>'; };
     const seletor = (tipo, eq, rot) => grupoEq(tipo, eq, rot, 'data-seq="' + tipo + '"');
     const seletorConf = (q, rot) => grupoEq('c' + q, nomesSep((S['conf' + q] || {})[g.loja]), rot, 'data-sconf="' + q + '"', 'conf');
@@ -424,6 +424,7 @@ $('v-separacao').addEventListener('click', e => {
   const fe = e.target.closest('[data-fedit]'); if (fe) { editarFora(fe.dataset.fedit); return; }
   const ft = e.target.closest('[data-ftira]');
   if (ft) { const a = (S.fora || []).find(x => String(x.id) === ft.dataset.ftira); if (!a) return; janela('Tirar ' + a.prod + ' da loja ' + a.loja + '?', '<p>O item fora da pré sai da separação, das folhas e da Expedição.</p>', [['Tirar', 'dng', () => { S.fora = S.fora.filter(x => x !== a); mudou(); desenhar(); focarBotao('foraAdd'); }], ['Cancelar', '', null]]); return; }
+  if (e.target.closest('[data-ireq]')) { expAba = 'equipe'; location.hash = '#expedicao'; setTimeout(() => { const t = $('expEq'); if (t) t.focus(); }, 300); return; }   // F-392 (26/12)
   const sa = e.target.closest('[data-sab]'); if (sa) { sepAberto[sa.dataset.sab] = !sepAberto[sa.dataset.sab]; desenhar(); return; }
   const ob = e.target.closest('[data-obe]');
   if (ob) { S.obs = S.obs || {}; const l = ob.dataset.l, o = S.obs[l] = S.obs[l] || {}; const lv = obsLista(o[ob.dataset.obe]), ix = lv.indexOf(ob.dataset.obt); if (ix >= 0) { lv.splice(ix, 1); if (o.q) { delete o.q[ob.dataset.obe + '.' + ob.dataset.obt]; if (!Object.keys(o.q).length) delete o.q; } } else lv.push(ob.dataset.obt); o[ob.dataset.obe] = OBS_TIPO.map(x => x[0]).filter(x => lv.indexOf(x) >= 0).join(','); if (!s_(o.txt).trim() && !o.frig && !o.transf) delete S.obs[l]; mudou(); desenhar(); return; }

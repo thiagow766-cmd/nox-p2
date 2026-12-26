@@ -108,7 +108,7 @@ function bkAgendar() {
 async function bkAgora() {
   if (window.NOX_NS) return;   // página de testes: sem backup automático
   if (!S || !M) { _bkUlt = 0; bkAgendar(); return; }   // dados ainda carregando
-  if (!bkVigiaOk && $('modal').hidden) bkVigiaOk = true;   // fechou a pergunta do vigia sem escolher: a cópia antiga continua guardada (vira “antes de…”)
+  if (!bkVigiaOk && !bkEspera && $('modal').hidden) bkVigiaOk = true;   // fechou a pergunta do vigia sem escolher: a cópia antiga continua guardada (vira “antes de…”)
   if (!bkVigiaOk) { _bkUlt = Date.now(); return; }   // esperando a resposta: não grava nada por cima
   _bkUlt = Date.now();
   try { await bkCopiaDia(); } catch (e) { bkEstado.erro = e.message; console.warn('Cópia do dia falhou:', e); }
@@ -160,7 +160,7 @@ async function bkEspaco() {
 async function bkRestaurar(id) {
   const c = await bkPegar(id); if (!c) { aviso('Cópia não encontrada.', 'bad'); return; }
   janela('Restaurar a cópia de ' + bkQuando(c.em) + '?', '<p>Substitui o dia e os cadastros deste navegador por essa cópia (' + esc(c.motivo) + ').</p><p class="hint">Antes, o app guarda uma cópia do estado atual — dá para voltar.</p>',
-    [['Restaurar', 'pri', async () => { let j; try { j = await segAbrirBackup(c.txt); } catch (er) { if (er.message !== 'cancelado') aviso('Não consegui abrir a cópia: ' + er.message, 'bad'); return; } await copiaAntes('restaurar cópia de ' + bkQuando(c.em)); S = j.dia; M = j.cad; mudou(); undoZerar(); desenhar(); aviso('Cópia restaurada.'); }], ['Cancelar', '', null]], 1);   // F-093: abre no Cancelar
+    [['Restaurar', 'pri', async () => { let j; try { j = await segAbrirBackup(c.txt); await segUsarLogin(j); } catch (er) { if (er.message !== 'cancelado') aviso('Não consegui abrir a cópia: ' + er.message, 'bad'); return; } await copiaAntes('restaurar cópia de ' + bkQuando(c.em)); S = j.dia; M = j.cad; M.bkIgnorar = new Date().toISOString(); mudou(); undoZerar(); desenhar(); aviso('Cópia restaurada.'); }], ['Cancelar', '', null]], 1);   // F-093: abre no Cancelar
 }
 
 document.addEventListener('click', async e => {
@@ -174,30 +174,33 @@ document.addEventListener('click', async e => {
 });
 
 /* ---------- vigia ao abrir: o turno sumiu? (PC desligou, navegador limpou, banco corrompido) ---------- */
-let bkVigiaOk = false, bkLimpo = 0;
+let bkVigiaOk = false, bkLimpo = 0, bkEspera = false;   // bkEspera: a pergunta "O turno anterior não está no app" está na fila ou na tela
 /** Acha a cópia mais nova que tem mais do turno do que o app abriu. Só olha as últimas 36 h. */
 async function bkTurnoPerdido() {
   const L = await bkListar(), agora = Date.now(), n = bkPesoTurno();
   const ign = Date.parse((M && M.bkIgnorar) || '') || 0, criado = Number(S && S.criado) || 0;
   return L.find(c => { const em = Date.parse(c.em);
     if (!(c.n > 0) || agora - em > 36 * 3600e3 || em <= ign || /^Antes de: (Novo dia|restaurar|recuperar|começar)/.test(c.motivo || '')) return false;
-    if (c.turno !== S.turno && criado > em) return false;   // o turno de agora foi aberto (Novo dia) depois dessa cópia: não sumiu nada
+    if (criado > em) return false;   // o turno de agora foi aberto (Novo dia) depois dessa cópia, mesmo que seja na mesma data: não sumiu nada
     return n === 0 || (c.turno === S.turno && n < c.n * 0.6); }) || null;
 }
+/** Chamado pelo início do app, com os dados já carregados (F-345, 26/12: antes rodava cedo demais e nunca achava nada).
+    Só termina quando a pessoa responde: a pergunta do turno vem depois. */
 async function bkVigia() {
-  if (window.NOX_NS) { bkVigiaOk = true; return; }
-  try { await window.NOX_PRONTO; } catch (e) { /* sem dados: o vigia continua */ }
+  if (window.NOX_NS || (typeof emModoTV === 'function' && emModoTV())) { bkVigiaOk = true; return; }
+  bkEspera = true;
   let c = null; try { c = await bkTurnoPerdido(); } catch (e) { console.warn('Vigia do backup:', e); }
-  if (c) { bkVigiaOk = false; bkOferecer(c); return; }
-  bkVigiaOk = true; bkAgendar();
+  if (c) { bkVigiaOk = false; await new Promise(ok => quandoLivre(() => bkOferecer(c, ok))); return; }
+  bkVigiaOk = true; bkEspera = false; bkAgendar();
 }
-function bkOferecer(c) {
-  const fim = () => { bkVigiaOk = true; bkAgendar(); };
+function bkOferecer(c, pronto) {
+  let andando = false; const fim = () => { bkVigiaOk = true; bkEspera = false; bkAgendar(); if (pronto) pronto(); };
+  const olho = setInterval(() => { if (andando || !bkEspera) clearInterval(olho); else if ($('modal').hidden) { clearInterval(olho); fim(); } }, 400);   // fechou com Esc: segue sem recuperar, e a cópia antiga fica guardada
   janela('O turno anterior não está no app', '<p>Achei uma cópia de <b>' + bkQuando(c.em) + '</b>' + (c.turno ? ' do turno <b>' + br(c.turno) + '</b>' : '') + ' com <b>' + c.n + ' registros</b> (pedidos, pesagem, conferências). O app abriu com ' + (bkPesoTurno() ? bkPesoTurno() + ' registros' : 'o turno vazio') + '.</p>' +
     '<p class="hint">Isso acontece quando o PC desliga de repente ou o navegador apaga os dados. Recuperar traz o turno e os cadastros dessa cópia (antes, o app guarda o estado de agora — dá para voltar em Cadastros → Backup).</p>',
-    [['Recuperar o turno', 'pri', async () => { fecharJanela(); let j; try { j = await segAbrirBackup((await bkPegar(c.id)).txt); } catch (er) { if (er.message !== 'cancelado') aviso('Não consegui abrir a cópia: ' + er.message, 'bad'); fim(); return; }
-        await copiaAntes('recuperar o turno de ' + bkQuando(c.em)); S = j.dia; M = j.cad; ['peso', 'emp', 'fs', 'dec'].forEach(k => { if (!S[k]) S[k] = {}; }); mudou(); salvarJa(); desenhar(); aviso('Turno recuperado da cópia de ' + bkQuando(c.em) + '.'); fim(); }],
-     ['Começar sem recuperar', '', () => { fecharJanela(); M.bkIgnorar = c.em; salvar(); copiaAntes('começar sem recuperar (a cópia de ' + bkQuando(c.em) + ' continua na lista)').then(fim); }]]);
+    [['Recuperar o turno', 'pri', async () => { andando = true; fecharJanela(); let j; try { j = await segAbrirBackup((await bkPegar(c.id)).txt); await segUsarLogin(j); } catch (er) { if (er.message !== 'cancelado') aviso('Não consegui abrir a cópia: ' + er.message, 'bad'); fim(); return; }
+        await copiaAntes('recuperar o turno de ' + bkQuando(c.em)); S = j.dia; M = j.cad; ['peso', 'emp', 'fs', 'dec'].forEach(k => { if (!S[k]) S[k] = {}; }); mudou(); undoZerar(); salvarJa(); desenhar(); aviso('Turno recuperado da cópia de ' + bkQuando(c.em) + '.'); fim(); }],
+     ['Começar sem recuperar', '', () => { andando = true; fecharJanela(); M.bkIgnorar = c.em; salvar(); copiaAntes('começar sem recuperar (a cópia de ' + bkQuando(c.em) + ' continua na lista)').then(fim); }]]);
 }
 
 /* ---------- ligar no app ---------- */
@@ -215,5 +218,4 @@ function bkOferecer(c) {
   }).catch(() => {});
   // Ao fechar ou trocar de janela, tenta gravar o que faltou.
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && Date.now() - _bkUlt > 60 * 1000) bkAgora(); });
-  bkVigia();
 })();

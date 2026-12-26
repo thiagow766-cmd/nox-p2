@@ -290,6 +290,8 @@ html.ab .app{visibility:hidden}
 .cadente{position:absolute;top:18%;left:-10%;width:120px;height:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9));transform:rotate(18deg);opacity:0;animation:cadente 14s linear 4s infinite}
 @keyframes cadente{0%{opacity:0;transform:translate(0,0) rotate(18deg)}2%{opacity:1}7%{opacity:0;transform:translate(420px,140px) rotate(18deg)}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.estrelas circle,.cadente{animation:none}}
+body.portao .toast{z-index:1100}
+[data-theme=dark] #segTela .segmarca svg{background:#fff;border-radius:10px}
 #segTela .segbox{position:relative;background:color-mix(in srgb,var(--pane) 92%,transparent);backdrop-filter:blur(6px)}
 .segOi{margin:14px 0 0;font-size:20px;font-weight:600;color:var(--ink)}
 #segTela[hidden]{display:none}

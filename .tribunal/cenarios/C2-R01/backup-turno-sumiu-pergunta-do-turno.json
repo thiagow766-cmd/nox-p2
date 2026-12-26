@@ -1,0 +1,50 @@
+{
+ "nome": "backup-turno-sumiu-pergunta-do-turno",
+ "objetivo": "Turno sumido e a pergunta \"Que turno é este?\" ainda sem resposta: primeiro o app oferece recuperar, e só depois pergunta o turno (uma janela por vez)",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "js": "S.turnoPerg=S.turno;M.hist=(M.hist||[]).concat({turno:br(S.turno)});mudou()",
+   "nome": "dia já fechado, e a pergunta do turno ficou sem resposta"
+  },
+  {
+   "js": "(async()=>{bkVigiaOk=true;await bkCopiaDia();window._n=S.recs.length;sessionStorage.setItem('t_n',S.recs.length);clearTimeout(_tSalvar);await idbGravar({dia:null,cad:null});salvarJa=function(){};})()",
+   "nome": "o app fez a cópia do dia e depois o banco do navegador perdeu o turno"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "O turno anterior não está no app"
+    }
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1600
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "Que turno"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length===Number(sessionStorage.getItem('t_n'))"
+   }
+  }
+ ]
+}

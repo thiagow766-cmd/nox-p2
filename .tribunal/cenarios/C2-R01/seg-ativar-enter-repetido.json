@@ -1,0 +1,113 @@
+{
+ "nome": "seg-ativar-enter-repetido",
+ "objetivo": "Ativar o login apertando Enter várias vezes: o código aparece e abre no máximo uma janela de impressão, e a janela do código continua na tela",
+ "tela": "#painel",
+ "prep": "vazio",
+ "passos": [
+  {
+   "js": "window._imp=0;window.open=()=>{window._imp++;return null}",
+   "nome": "conta as janelas de impressão"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "segurança"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#seguranca'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#saS"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "senha-de-teste-1"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "senha-de-teste-1"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "Código de recuperação"
+    }
+   }
+  },
+  {
+   "mostrar": "window._imp+' janela(s) de impressão'"
+  },
+  {
+   "conferir": {
+    "js": "window._imp<=1&&SEG.on"
+   }
+  }
+ ]
+}

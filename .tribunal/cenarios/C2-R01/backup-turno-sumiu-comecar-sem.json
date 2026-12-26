@@ -1,0 +1,69 @@
+{
+ "nome": "backup-turno-sumiu-comecar-sem",
+ "objetivo": "A mesma pergunta, respondida \"Começar sem recuperar\": o app segue vazio, não pergunta de novo depois do F5 e a cópia antiga continua na lista",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "js": "(async()=>{bkVigiaOk=true;await bkCopiaDia();window._n=S.recs.length;sessionStorage.setItem('t_n',S.recs.length);clearTimeout(_tSalvar);await idbGravar({dia:null,cad:null});salvarJa=function(){};})()",
+   "nome": "o app fez a cópia do dia e depois o banco do navegador perdeu o turno"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "O turno anterior não está no app"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "nome": "Começar sem recuperar"
+    }
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&S.recs.length===0"
+   }
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&S.recs.length===0"
+   }
+  },
+  {
+   "js": "bkListar().then(L=>{window._cheias=L.filter(c=>c.n>0).length})"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "window._cheias>0"
+   }
+  }
+ ]
+}

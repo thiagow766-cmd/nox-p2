@@ -1,0 +1,54 @@
+{
+ "nome": "backup-novo-dia-nao-pergunta",
+ "objetivo": "Depois de um Novo dia normal, na mesma data do turno fechado, o F5 não pode oferecer recuperar o turno: nada sumiu",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "js": "(async()=>{bkVigiaOk=true;await bkCopiaDia();window._t=S.turno;})()",
+   "nome": "cópia do dia com o turno cheio"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "js": "novoDia()",
+   "nome": "abre o Novo dia"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "foto": "novo-dia"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "js": "window._d=diaNovo();S.turno='2026-12-26';mudou();salvarJa()",
+   "nome": "o turno novo cai na mesma data"
+  },
+  {
+   "mostrar": "JSON.stringify([S.turno,S.recs.length,S.criado>0,$('modal').hidden])"
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length===0&&S.criado>0"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&S.recs.length===0"
+   }
+  }
+ ]
+}
