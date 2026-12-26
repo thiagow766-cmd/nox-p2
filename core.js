@@ -151,6 +151,7 @@ function salvar() { clearTimeout(_tSalvar); _tSalvar = setTimeout(salvarJa, 250)
   if (!UNDO.parado) { UNDO.tela = typeof telaAtual !== 'undefined' ? telaAtual : ''; clearTimeout(UNDO.t); UNDO.t = setTimeout(undoMarcar, 600); } }
 function salvarJa() {
   clearTimeout(_tSalvar); _tSalvar = null;
+  if (!S || !M) return;   // dados ainda não abertos (tela de entrar, app carregando): gravar aqui apagava o turno e os cadastros (26/12)
   if (janelaPerdeu()) return;
   if (ARMAZ === 'idb') {
     let dia, cad; try { dia = JSON.parse(JSON.stringify(S)); cad = JSON.parse(JSON.stringify(M)); } catch (e) { aviso('Não consegui preparar os dados para guardar: ' + e.message, 'bad'); return; }
@@ -701,6 +702,7 @@ if (typeof window !== 'undefined' && window.addEventListener) window.addEventLis
 /* F5 com um número ainda no campo: grava primeiro, recarrega depois (o aviso de saída não dá tempo de gravar). */
 if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('keydown', e => {
   if (!(e.key === 'F5' || ((e.ctrlKey || e.metaKey) && e.code === 'KeyR'))) return;
+  if (!S || !M) return;   // na tela de entrar não há o que gravar: recarrega direto
   const a = document.activeElement; if (!a || !a.matches || !a.matches('input, textarea')) return;
   e.preventDefault(); a.blur(); Promise.resolve(salvarJa()).then(() => _gravando).then(() => location.reload(), () => location.reload()); });
 /** Turno vazio (sem pedido nem data escolhida) acompanha o relógio: depois de um Novo dia antes das 6h ele ficava na data
