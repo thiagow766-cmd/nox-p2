@@ -37,6 +37,9 @@ function linhasControleDia() {
   return out;
 }
 const CP_FORA_PRE = 'Fora da pré';
+/** Produto + unidade: a caixa do atacado, a unidade e o quilo do mesmo código não se somam nem se comparam (F-423, 26/12). */
+const cpChave = r => s_(r[6]).replace(/-AT$/, '') + '|' + s_(r[10]) + (s_(r[8]) === 'Atacado (caixa)' ? '|A' : '');
+const cpCod = k => { const p = k.split('|'); return p[0] + (p[2] ? ' (atacado)' : ''); };
 /** As linhas que estão no Controle nesse dia são deste turno? Cada dia guarda um envio só: basta ver se a maior parte bate em loja, código e pedido.
     O turno reaberto não sabe que já foi enviado: a cópia dele é guardada antes do envio do Novo dia (F-398, 26/12). */
 function cpDoTurno(t, novas) {
@@ -47,10 +50,10 @@ function cpDoTurno(t, novas) {
 function cpEnviar() {
   const novas = linhasControleDia(); if (!novas.length) return { msg: 'Nada para enviar (nenhum produto de Peso ou Unitário).', n: 0 };
   const t = novas[0][0], dn = dnum(t), velhas = (M.cp || []).filter(r => s_(r[0]) && r[0] !== t), hist = {};
-  velhas.forEach(r => { if (r[8] !== CP_FORA_PRE && dnum(r[0]) < dn) (hist[r[4] + '|' + r[6]] = hist[r[4] + '|' + r[6]] || []).push([dnum(r[0]), n_(r[11])]); });
+  velhas.forEach(r => { if (r[8] !== CP_FORA_PRE && dnum(r[0]) < dn) (hist[r[4] + '|' + cpChave(r)] = hist[r[4] + '|' + cpChave(r)] || []).push([dnum(r[0]), n_(r[11])]); });
   if (!(S.cpAntes && S.cpAntes.t === t)) { const la = S.cpEnviado || (S.reaberto === S.turno && cpDoTurno(t, novas)) ? [] : (M.cp || []).filter(r => r[0] === t); if (la.length) S.cpAntes = { t, linhas: la }; else delete S.cpAntes; }   // o que já estava nesse dia, de outro turno
   let nFora = 0;
-  novas.forEach(r => { if (r[8] === CP_FORA_PRE) return; const h = (hist[r[4] + '|' + r[6]] || []).sort((a, b) => b[0] - a[0]).slice(0, CP_FORA.ult); if (h.length < CP_FORA.min) return;
+  novas.forEach(r => { if (r[8] === CP_FORA_PRE) return; const h = (hist[r[4] + '|' + cpChave(r)] || []).sort((a, b) => b[0] - a[0]).slice(0, CP_FORA.ult); if (h.length < CP_FORA.min) return;
     const med = h.reduce((a, x) => a + x[1], 0) / h.length; if (!(med > 0)) return; const q = r[11] / med;
     if (q >= CP_FORA.alto || q <= CP_FORA.baixo) { r[16] = (q >= 1 ? '▲ +' : '▼ ') + Math.round((q - 1) * 100) + '% (média ' + nf(r3(med)) + ' ' + r[10] + ')'; nFora++; } });
   M.cp = velhas.concat(novas).sort((a, b) => dnum(a[0]) - dnum(b[0]) || Number(a[4]) - Number(b[4]) || s_(a[7]).localeCompare(s_(b[7])));
@@ -75,7 +78,7 @@ function cpAtualizar() {
 }
 /* ---------- análises ---------- */
 function cpAnalises(todas) {
-  const lin = todas.filter(r => r[8] !== CP_FORA_PRE).map(r => ({ t: s_(r[0]), dn: dnum(r[0]), dia: s_(r[1]), loja: s_(r[4]), cod: s_(r[6]), prod: s_(r[7]), un: s_(r[10]), ped: n_(r[11]), env: r[12] === '' || r[12] == null ? null : n_(r[12]), sit: s_(r[15]), fora: s_(r[16]) }));
+  const lin = todas.filter(r => r[8] !== CP_FORA_PRE).map(r => ({ t: s_(r[0]), dn: dnum(r[0]), dia: s_(r[1]), loja: s_(r[4]), cod: cpChave(r), prod: s_(r[7]), un: s_(r[10]), ped: n_(r[11]), env: r[12] === '' || r[12] == null ? null : n_(r[12]), sit: s_(r[15]), fora: s_(r[16]) }));
   if (!lin.length) return null;
   const ult = lin.reduce((a, x) => x.dn > a.dn ? x : a, lin[0]).t, dUlt = txtData(ult), lim = new Date(dUlt.getTime() - (CP_DIAS - 1) * 86400000), limN = ymd(lim), jan = lin.filter(x => x.dn >= limN);
   const periodo = 'Período: ' + dataTxt(lim) + ' a ' + ult + ' (últimas ' + (CP_DIAS / 7) + ' semanas).';
@@ -85,10 +88,10 @@ function cpAnalises(todas) {
   const numLoja = (a, b) => Number(a) - Number(b) || (a < b ? -1 : a > b ? 1 : 0), pct = (a, b) => b > 0 ? Math.round(a / b * 1000) / 1000 : '';
   const R = {};
   // 1) Ranking de lojas
-  const L = {}; jan.forEach(x => { const o = L[x.loja] = L[x.loja] || { t: {}, pk: 0, ek: 0, pu: 0, eu: 0, n: 0, f: 0, sk: 0, se: 0, tk: 0, te: 0 }; o.t[x.t] = 1; o.n++; if (falta(x)) o.f++; if (kg(x)) { o.pk += x.ped; o.ek += x.env || 0; } else { o.pu += x.ped; o.eu += x.env || 0; } if (sabe(x)) { if (kg(x)) { o.sk += x.ped; o.se += x.env || 0; } else { o.tk += x.ped; o.te += x.env || 0; } } });
+  const L = {}; jan.forEach(x => { const o = L[x.loja] = L[x.loja] || { t: {}, pk: 0, ek: 0, pu: 0, eu: 0, n: 0, f: 0, sk: 0, se: 0, tk: 0, te: 0 }; o.t[x.t] = 1; o.n++; if (falta(x)) o.f++; if (kg(x)) { o.pk += x.ped; o.ek += x.env || 0; } else { o.pu += x.ped; o.eu += x.env || 0; } if (sabe(x)) { if (kg(x)) { o.sk += x.ped; o.se += x.env || 0; } else { o.tk += x.ped; o.te += Math.min(x.env || 0, x.ped); } } });   // un/cx: a sobra de um produto não cobre a falta de outro (F-414, 26/12)
   const rk = Object.keys(L).map(l => { const o = L[l]; return [l, Object.keys(o.t).length, r3(o.pk), r3(o.ek), pct(o.se, o.sk), o.pu, o.eu, pct(o.te, o.tk), o.n, o.f, pct(o.f, o.n)]; }).sort((a, b) => b[2] - a[2] || b[5] - a[5]);
   rk.forEach((r, k) => r.unshift(k + 1));
-  R.rank = { titulo: 'Ranking de lojas — quem mais pede', nota: periodo + ' Ordem: kg pedido; depois unidades e caixas. O que ainda falta pesar fica fora do %.', blocos: [{ cab: ['Posição', 'Loja', 'Turnos com pedido', 'Pedido (kg)', 'Enviado (kg)', '% kg', 'Pedido (un/cx)', 'Enviado (un/cx)', '% un/cx', 'Linhas', 'Linhas com falta', '% com falta'], linhas: rk, fmt: { 3: 'n0', 4: 'n0', 5: 'p', 6: 'n0', 7: 'n0', 8: 'p', 11: 'p' } }] };
+  R.rank = { titulo: 'Ranking de lojas — quem mais pede', nota: periodo + ' Ordem: kg pedido; depois unidades e caixas. O que ainda falta pesar fica fora do %. No % de un/cx cada linha conta no máximo o que foi pedido.', blocos: [{ cab: ['Posição', 'Loja', 'Turnos com pedido', 'Pedido (kg)', 'Enviado (kg)', '% kg', 'Pedido (un/cx)', 'Enviado (un/cx)', '% un/cx', 'Linhas', 'Linhas com falta', '% com falta'], linhas: rk, fmt: { 3: 'n0', 4: 'n0', 5: 'p', 6: 'n0', 7: 'n0', 8: 'p', 11: 'p' } }] };
   // 2) Dia da semana
   const turnosDia = {}; jan.forEach(x => { (turnosDia[x.dia] = turnosDia[x.dia] || {})[x.t] = 1; });
   const diasP = DIAS_SEM.filter(d => turnosDia[d]), nT = {}; diasP.forEach(d => { nT[d] = Object.keys(turnosDia[d]).length; });
@@ -99,27 +102,27 @@ function cpAnalises(todas) {
   R.dia = { titulo: 'Média pedida por dia da semana', nota: periodo + ' Média = total pedido naquele dia da semana ÷ nº de turnos daquele dia.', blocos: [
     { titulo: 'Por loja — kg (Peso)', cab: ['Loja'].concat(cabD), linhas: media(x => x.loja, kg).sort((a, b) => numLoja(a.k, b.k)).map(o => [o.k].concat(o.l)), fmt: fD },
     { titulo: 'Por loja — unidades e caixas', cab: ['Loja'].concat(cabD), linhas: media(x => x.loja, x => !kg(x)).sort((a, b) => numLoja(a.k, b.k)).map(o => [o.k].concat(o.l)), fmt: fD },
-    { titulo: 'Por produto (todas as lojas)', cab: ['Cód.', 'Produto', 'Unid.'].concat(cabD), linhas: media(x => x.cod, () => true).sort((a, b) => (unOf[a.k] === 'kg' ? 0 : 1) - (unOf[b.k] === 'kg' ? 0 : 1) || b.tot - a.tot).map(o => [o.k, nomeP[o.k], unOf[o.k]].concat(o.l)), fmt: fD2 }] };
+    { titulo: 'Por produto (todas as lojas)', cab: ['Cód.', 'Produto', 'Unid.'].concat(cabD), linhas: media(x => x.cod, () => true).sort((a, b) => (unOf[a.k] === 'kg' ? 0 : 1) - (unOf[b.k] === 'kg' ? 0 : 1) || b.tot - a.tot).map(o => [cpCod(o.k), nomeP[o.k], unOf[o.k]].concat(o.l)), fmt: fD2 }] };
   // 3) Atendimento
-  const P = {}; jan.forEach(x => { const o = P[x.cod] = P[x.cod] || { un: x.un, n: 0, ped: 0, env: 0, f: 0, lf: {}, sp: 0, se: 0 }; o.n++; o.ped += x.ped; o.env += x.env || 0; if (sabe(x)) { o.sp += x.ped; o.se += x.env || 0; } if (falta(x)) { o.f++; o.lf[x.loja] = (o.lf[x.loja] || 0) + 1; } });
-  R.at = { titulo: '% atendido e ruptura por produto', nota: periodo + ' Ruptura = linha "Parcial" ou "Não enviado". O que ainda falta pesar fica fora do %. Primeiro os produtos com mais rupturas.', blocos: [{ cab: ['Cód.', 'Produto', 'Unid.', 'Vezes pedido (loja × turno)', 'Pedido', 'Enviado', '% atendido', 'Rupturas', 'Lojas com mais ruptura'],
-    linhas: Object.keys(P).map(c => { const o = P[c], top = Object.keys(o.lf).sort((a, b) => o.lf[b] - o.lf[a] || numLoja(a, b)).slice(0, 3).map(l => 'loja ' + l + ' (' + o.lf[l] + 'x)').join(', '); return [c, nomeP[c], o.un, o.n, r3(o.ped), r3(o.env), pct(o.se, o.sp), o.f, top]; })
+  const P = {}; jan.forEach(x => { const o = P[x.cod] = P[x.cod] || { un: x.un, n: 0, ped: 0, env: 0, f: 0, lf: {}, sp: 0, se: 0 }; o.n++; o.ped += x.ped; o.env += x.env || 0; if (sabe(x)) { o.sp += x.ped; o.se += kg(x) ? x.env || 0 : Math.min(x.env || 0, x.ped); } if (falta(x)) { o.f++; o.lf[x.loja] = (o.lf[x.loja] || 0) + 1; } });
+  R.at = { titulo: '% atendido e ruptura por produto', nota: periodo + ' Ruptura = linha "Parcial" ou "Não enviado". O que ainda falta pesar fica fora do %. Em un/cx cada loja conta no máximo o que pediu: a sobra de uma não cobre a falta de outra. Primeiro os produtos com mais rupturas.', blocos: [{ cab: ['Cód.', 'Produto', 'Unid.', 'Vezes pedido (loja × turno)', 'Pedido', 'Enviado', '% atendido', 'Rupturas', 'Lojas com mais ruptura'],
+    linhas: Object.keys(P).map(c => { const o = P[c], top = Object.keys(o.lf).sort((a, b) => o.lf[b] - o.lf[a] || numLoja(a, b)).slice(0, 3).map(l => 'loja ' + l + ' (' + o.lf[l] + 'x)').join(', '); return [cpCod(c), nomeP[c], o.un, o.n, r3(o.ped), r3(o.env), pct(o.se, o.sp), o.f, top]; })
       .sort((a, b) => b[7] - a[7] || (a[6] === '' ? 9 : a[6]) - (b[6] === '' ? 9 : b[6])), fmt: { 4: 'n1', 5: 'n1', 6: 'p' } }] };
   // 4) Fora do padrão
   const turnos = [...new Set(lin.map(x => x.dn))].sort((a, b) => b - a), ult5 = turnos.slice(0, 5);
   R.fora = { titulo: 'Pedidos fora do padrão', nota: 'Últimos 5 turnos. Fora do padrão = pedido ≥ 150% ou ≤ 50% da média das últimas 4 vezes da mesma loja e produto (precisa de pelo menos 3 vezes antes).', blocos: [{ cab: ['Turno', 'Loja', 'Cód.', 'Produto', 'Unid.', 'Pedido', 'Comparação'],
-    linhas: lin.filter(x => x.fora && ult5.indexOf(x.dn) >= 0).sort((a, b) => b.dn - a.dn || numLoja(a.loja, b.loja)).map(x => [x.t, x.loja, x.cod, x.prod, x.un, x.ped, x.fora]), fmt: { 5: 'n3' } }] };
+    linhas: lin.filter(x => x.fora && ult5.indexOf(x.dn) >= 0).sort((a, b) => b.dn - a.dn || numLoja(a.loja, b.loja)).map(x => [x.t, x.loja, cpCod(x.cod), x.prod, x.un, x.ped, x.fora]), fmt: { 5: 'n3' } }] };
   // 5) Previsão
   const prox = new Date(dUlt.getTime()); do { prox.setDate(prox.getDate() + 1); } while (prox.getDay() === 0 || prox.getDay() === 6);
   const proxT = dataTxt(prox), proxDia = DIAS_SEM[prox.getDay()], mesmos = [...new Set(lin.filter(x => x.dia === proxDia).map(x => x.dn))].sort((a, b) => b - a).slice(0, 4), nm = mesmos.length, pv = {}, pp = {};
   lin.forEach(x => { if (mesmos.indexOf(x.dn) < 0) return; const k = x.loja + '|' + x.cod, o = pv[k] = pv[k] || { loja: x.loja, cod: x.cod, un: x.un, s: 0, v: {} }; o.s += x.ped; o.v[x.dn] = 1; const q = pp[x.cod] = pp[x.cod] || { un: x.un, s: 0, lj: {} }; q.s += x.ped; q.lj[x.loja] = 1; });
   const base = mesmos.map(d => { const s = String(d); return s.substr(6, 2) + '/' + s.substr(4, 2); }).join(', ');
   R.prev = { titulo: 'Previsão — próximo turno ' + proxT + ' (' + proxDia + ')', nota: nm ? 'Média dos últimos ' + nm + ' turno(s) de ' + proxDia + ' (' + base + '). Loja que não pediu num desses turnos conta como 0. Estimativa para planejar, não é pedido.' : 'Ainda não há turnos de ' + proxDia + ' no histórico.', blocos: [
-    { titulo: 'Total por produto (todas as lojas)', cab: ['Cód.', 'Produto', 'Unid.', 'Previsão', 'Lojas que pediram'], linhas: nm ? Object.keys(pp).map(c => [c, nomeP[c], pp[c].un, r3(pp[c].s / nm), Object.keys(pp[c].lj).length]).sort((a, b) => a[2] < b[2] ? -1 : a[2] > b[2] ? 1 : b[3] - a[3]) : [], fmt: { 3: 'n1' } },
-    { titulo: 'Por loja (loja × produto pedido em pelo menos 2 desses turnos)', cab: ['Loja', 'Cód.', 'Produto', 'Unid.', 'Previsão', 'Pediu em'], linhas: nm ? Object.keys(pv).filter(k => Object.keys(pv[k].v).length >= Math.min(2, nm)).map(k => { const o = pv[k]; return [o.loja, o.cod, nomeP[o.cod], o.un, r3(o.s / nm), Object.keys(o.v).length + ' de ' + nm]; }).sort((a, b) => numLoja(a[0], b[0]) || (a[2] < b[2] ? -1 : 1)) : [], fmt: { 4: 'n1' } }] };
+    { titulo: 'Total por produto (todas as lojas)', cab: ['Cód.', 'Produto', 'Unid.', 'Previsão', 'Lojas que pediram'], linhas: nm ? Object.keys(pp).map(c => [cpCod(c), nomeP[c], pp[c].un, r3(pp[c].s / nm), Object.keys(pp[c].lj).length]).sort((a, b) => a[2] < b[2] ? -1 : a[2] > b[2] ? 1 : b[3] - a[3]) : [], fmt: { 3: 'n1' } },
+    { titulo: 'Por loja (loja × produto pedido em pelo menos 2 desses turnos)', cab: ['Loja', 'Cód.', 'Produto', 'Unid.', 'Previsão', 'Pediu em'], linhas: nm ? Object.keys(pv).filter(k => Object.keys(pv[k].v).length >= Math.min(2, nm)).map(k => { const o = pv[k]; return [o.loja, cpCod(o.cod), nomeP[o.cod], o.un, r3(o.s / nm), Object.keys(o.v).length + ' de ' + nm]; }).sort((a, b) => numLoja(a[0], b[0]) || (a[2] < b[2] ? -1 : 1)) : [], fmt: { 4: 'n1' } }] };
   // 6) Curva ABC
   const abc = f => { const m = {}; jan.forEach(x => { if (f(x)) m[x.cod] = (m[x.cod] || 0) + x.ped; }); const l = Object.keys(m).sort((a, b) => m[b] - m[a]), tot = l.reduce((a, c) => a + m[c], 0); let ac = 0;
-    return l.map((c, k) => { ac += m[c]; const pa = tot > 0 ? ac / tot : 0, ant = tot > 0 ? (ac - m[c]) / tot : 0; return [k + 1, c, nomeP[c], r3(m[c]), pct(m[c], tot), Math.round(pa * 1000) / 1000, ant < 0.8 ? 'A' : ant < 0.95 ? 'B' : 'C']; }); };
+    return l.map((c, k) => { ac += m[c]; const pa = tot > 0 ? ac / tot : 0, ant = tot > 0 ? (ac - m[c]) / tot : 0; return [k + 1, cpCod(c), nomeP[c], r3(m[c]), pct(m[c], tot), Math.round(pa * 1000) / 1000, ant < 0.8 ? 'A' : ant < 0.95 ? 'B' : 'C']; }); };
   const fA = { 3: 'n1', 4: 'p', 5: 'p' };
   R.abc = { titulo: 'Curva ABC — produtos que concentram o volume', nota: periodo + ' A = produtos que somam os primeiros 80% do volume; B = até 95%; C = o resto.', blocos: [
     { titulo: 'Peso (kg)', cab: ['Posição', 'Cód.', 'Produto', 'Pedido (kg)', '% do total', '% acumulado', 'Classe'], linhas: abc(kg), fmt: fA },
@@ -130,7 +133,7 @@ function cpAnalises(todas) {
   const T = {}; lin.forEach(x => { const i = sems.indexOf(seg(x.t)); if (i < 0) return; const o = T[x.cod] = T[x.cod] || { un: x.un, v: [0, 0, 0, 0, 0, 0, 0, 0] }; o.v[i] += x.ped; });
   const fT = {}; for (let j = 3; j <= 12; j++) fT[j] = 'n1'; fT[13] = 'p';
   R.tend = { titulo: 'Tendência — total pedido por semana', nota: 'Semanas começando na segunda-feira. Variação = últimas 4 semanas × 4 semanas anteriores (acima de 10% = subindo; abaixo de −10% = caindo). A semana atual pode estar incompleta.', blocos: [{ cab: ['Cód.', 'Produto', 'Unid.'].concat(sems.map(s => { s = String(s); return 'Sem. ' + s.substr(6, 2) + '/' + s.substr(4, 2); })).concat(['Últimas 4 sem.', '4 sem. anteriores', 'Variação', 'Tendência']),
-    linhas: Object.keys(T).map(c => { const v = T[c].v.map(r3), a = v[0] + v[1] + v[2] + v[3], b = v[4] + v[5] + v[6] + v[7], vr = a > 0 ? Math.round((b - a) / a * 1000) / 1000 : ''; return [c, nomeP[c], T[c].un].concat(v).concat([r3(b), r3(a), vr, vr === '' ? (b > 0 ? '▲ novo' : '') : vr > 0.1 ? '▲ subindo' : vr < -0.1 ? '▼ caindo' : '= estável']); })
+    linhas: Object.keys(T).map(c => { const v = T[c].v.map(r3), a = v[0] + v[1] + v[2] + v[3], b = v[4] + v[5] + v[6] + v[7], vr = a > 0 ? Math.round((b - a) / a * 1000) / 1000 : ''; return [cpCod(c), nomeP[c], T[c].un].concat(v).concat([r3(b), r3(a), vr, vr === '' ? (b > 0 ? '▲ novo' : '') : vr > 0.1 ? '▲ subindo' : vr < -0.1 ? '▼ caindo' : '= estável']); })
       .sort((a, b) => a[2] < b[2] ? -1 : a[2] > b[2] ? 1 : b[11] - a[11]), fmt: fT }] };
   return { R, ult, periodo, jan };
 }
@@ -189,7 +192,7 @@ TELAS.cpedidos = function () {
       '<label class="f">Buscar<input class="in w" id="cpB" type="search" value="' + esc(cpBusca) + '" placeholder="produto ou código"></label><span class="hint">' + nf(L.length, 0) + ' linhas' + (L.length > 800 ? ' (mostrando 800)' : '') + '</span></div>';
     const cor = s => s === 'Atendido' ? 'ok' : s === 'Parcial' || s === 'Não enviado' ? 'bd' : '';
     h += '<div class="tw" style="max-height:620px"><table class="lt"><thead><tr><th>Turno</th><th>Loja</th><th>Nº pré</th><th>Cód.</th><th>Produto</th><th>Tipo</th><th>Fornecedor</th><th class="n">Pedido</th><th class="n">Enviado</th><th class="n">Diferença</th><th class="n">% atendido</th><th>Situação</th><th>Fora do padrão</th></tr></thead><tbody>' +
-      L.slice(0, 800).map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[4]) + '</td><td>' + esc(r[5]) + '</td><td>' + esc(r[6]) + '</td><td class="w">' + esc(r[7]) + '</td><td>' + esc(r[8]) + '</td><td>' + esc(r[9]) + '</td><td class="n">' + fmtCel(n_(r[11]), 'n3') + ' ' + esc(r[10]) + '</td><td class="n">' + (r[12] === '' ? '' : fmtCel(n_(r[12]), 'n3')) + '</td><td class="n">' + (r[13] === '' ? '' : fmtCel(n_(r[13]), 'n3')) + '</td><td class="n">' + (r[14] === '' ? '' : fmtCel(n_(r[14]), 'p')) + '</td><td class="' + cor(r[15]) + '">' + esc(r[15]) + '</td><td>' + esc(r[16]) + '</td></tr>').join('') + '</tbody></table></div>';
+      L.slice(0, 800).map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[4]) + '</td><td>' + esc(r[5]) + '</td><td>' + esc(codTela(r[6])) + '</td><td class="w">' + esc(r[7]) + '</td><td>' + esc(r[8]) + '</td><td>' + esc(r[9]) + '</td><td class="n">' + fmtCel(n_(r[11]), 'n3') + ' ' + esc(r[10]) + '</td><td class="n">' + (r[12] === '' ? '' : fmtCel(n_(r[12]), 'n3')) + '</td><td class="n">' + (r[13] === '' ? '' : fmtCel(n_(r[13]), 'n3')) + '</td><td class="n">' + (r[14] === '' ? '' : fmtCel(n_(r[14]), 'p')) + '</td><td class="' + cor(r[15]) + '">' + esc(r[15]) + '</td><td>' + esc(r[16]) + '</td></tr>').join('') + '</tbody></table></div>';
   } else if (cpAba === 'cx') { h += '<h2 style="margin-top:6px">Caixas por loja × dia da semana</h2>' + prevCaixasHtml();
   } else { const x = A.R[cpAba]; h += '<h2 style="margin-top:6px">' + esc(x.titulo) + '</h2><p class="hint">' + esc(x.nota) + '</p>' + x.blocos.map(tabelaCP).join(''); }
   $('v-cpedidos').innerHTML = h;
@@ -203,7 +206,7 @@ $('v-cpedidos').addEventListener('click', async e => {
 /** Planilha do Controle de pedidos (.xlsx): Pedido x Enviado + as abas de análise. Também vai para o Google Drive. */
 function planilhaCp() {
   const wb = XLSX.utils.book_new(), A = cpAnalises(M.cp || []);
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([CP_CAB].concat(M.cp || [])), 'Pedido x Enviado');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([CP_CAB].concat((M.cp || []).map(r => ehAtac(r[6]) ? r.map((v, k) => k === 6 ? codTela(v) : v) : r))), 'Pedido x Enviado');
   CP_ABAS.slice(1).forEach(ab => { const x = A && A.R[ab[0]]; if (!x) return; const v = [[x.titulo], [x.nota], []]; x.blocos.forEach(b => { if (b.titulo) v.push([b.titulo]); v.push(b.cab); b.linhas.forEach(l => v.push(l)); v.push([]); }); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(v), ab[1].slice(0, 31)); });
   // aba "Caixas por loja" (não vem de cpAnalises: é a média do Histórico de dias)
   const P = prevCaixas(); if (P.lojas.length) XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['Caixas por loja — média por dia da semana (últimas 8 semanas do Histórico de dias)'], [], ['Loja'].concat(P.dias.map(w => DIAS_SEM[w] + ' (' + P.nT[w] + ' turnos)'))].concat(P.lojas.map(l => { const m = P.media(l); return ['Loja ' + l].concat(P.dias.map(w => m[w] == null ? '' : m[w])); }))), 'Caixas por loja');
@@ -215,7 +218,7 @@ $('v-cpedidos').addEventListener('change', async e => {
   else if (t.id === 'cpXl' && t.files[0]) { try { const wb = XLSX.read(await t.files[0].arrayBuffer(), { type: 'array' }), nome = wb.SheetNames.find(n => normForn(n) === normForn('Pedido x Enviado'));
       if (!nome) throw new Error('não achei a aba "Pedido x Enviado"');
       const dt = v => typeof v === 'number' ? (() => { const d = XLSX.SSF.parse_date_code(v); return String(d.d).padStart(2, '0') + '/' + String(d.m).padStart(2, '0') + '/' + d.y; })() : s_(v);
-      const rows = XLSX.utils.sheet_to_json(wb.Sheets[nome], { header: 1, raw: true, defval: '' }).slice(1).filter(r => dnum(dt(r[0]))).map(r => { const x = r.slice(0, 18); while (x.length < 18) x.push(''); x[0] = dt(x[0]); x[2] = dt(x[2]); x[3] = dt(x[3]); [4, 5, 6].forEach(k => { x[k] = s_(x[k]); });
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[nome], { header: 1, raw: true, defval: '' }).slice(1).filter(r => dnum(dt(r[0]))).map(r => { const x = r.slice(0, 18); while (x.length < 18) x.push(''); x[0] = dt(x[0]); x[2] = dt(x[2]); x[3] = dt(x[3]); [4, 5, 6].forEach(k => { x[k] = s_(x[k]); }); x[6] = x[6].replace(/ \(atacado\)$/, '-AT');
         // F-193 (25/12): número escrito como texto na planilha ("1.068,5") não pode virar 0
         [11, 12, 13, 14].forEach(k => { if (typeof x[k] !== 'string' || !x[k].trim()) return; let v = x[k].trim().replace(/\s|%/g, ''); v = /,/.test(v) ? v.replace(/\./g, '').replace(',', '.') : /^-?\d{1,3}(\.\d{3})+$/.test(v) ? v.replace(/\./g, '') : v; if (v !== '' && !isNaN(Number(v))) x[k] = Number(v); }); return x; });
       const turnosNovos = new Set(rows.map(r => r[0])), mant = (M.cp || []).filter(r => !turnosNovos.has(r[0]));

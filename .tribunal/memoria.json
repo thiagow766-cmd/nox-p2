@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-26T15:23:33.793Z",
+ "atualizado": "2026-12-26T15:36:42.346Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -19681,11 +19681,11 @@
    "tela": "expedicao",
    "titulo": "Corrigir a data do Turno deixa no dia errado o que foi digitado à mão na Expedição, sem avisar",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:42.097Z",
-   "atualizado": "2026-12-26T12:49:26.407Z",
+   "atualizado": "2026-12-26T15:36:41.723Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:42.097Z",
@@ -19706,6 +19706,15 @@
      "status": "aberto",
      "por": "juiz",
      "nota": "exp-kg-apagado-data mostra o caso contrário: o KG que a pessoa tinha apagado no dia 18 volta sozinho no dia 17. O que foi apagado à mão precisa ir junto com a data, como o que foi digitado."
+    },
+    {
+     "quando": "2026-12-26T15:36:41.723Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "decisao": "D-024",
+     "nota": "v0.29.45 (branch de trabalho): corrigir a data do Turno leva Contagem, Rendimento e Expedição digitada para o dia certo; se o dia novo já tem algo, pergunta. Ctrl+Z traz tudo de volta. Testes data-leva-tudo-e-ctrlz, data-dia-novo-ocupado-pergunta e data-deixar-e-cancelar passam."
     }
    ],
    "ref": [
@@ -19775,11 +19784,11 @@
    "tela": "expedicao",
    "titulo": "KG com conta e ponto de milhar: 1.130+200 grava 201,13 kg em vez de 1.330, sem perguntar",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:42.256Z",
-   "atualizado": "2026-12-26T12:47:28.017Z",
+   "atualizado": "2026-12-26T15:36:42.169Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:42.256Z",
@@ -19794,6 +19803,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). 1.130 sozinho vale 1.130 (D-015); na conta, 1.130+200 virou 201,13. Certo: 1.330, com a regra do D-015 em cada parcela."
+    },
+    {
+     "quando": "2026-12-26T15:36:42.169Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): cada parcela da conta segue a regra do número sozinho: 1.130+200 = 1.330; a partir de 10.000 pergunta."
     }
    ],
    "ref": [
@@ -20779,11 +20796,11 @@
    "tela": "contagem",
    "titulo": "Corrigir a data do Turno deixa a Contagem de paletes no dia antigo: a tela, a folha e os crachás do turno ficam com 0 paletes, sem avisar",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:31:39.177Z",
-   "atualizado": "2026-12-26T13:57:37.017Z",
+   "atualizado": "2026-12-26T15:36:41.815Z",
    "historico": [
     {
      "quando": "2026-12-26T13:31:39.177Z",
@@ -20798,6 +20815,15 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido: 8 paletes ficam em 17/12 e 18/12 mostra 0, sem aviso."
+    },
+    {
+     "quando": "2026-12-26T15:36:41.815Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "decisao": "D-024",
+     "nota": "v0.29.45 (branch de trabalho): corrigir a data do Turno leva Contagem, Rendimento e Expedição digitada para o dia certo; se o dia novo já tem algo, pergunta. Ctrl+Z traz tudo de volta. Testes data-leva-tudo-e-ctrlz, data-dia-novo-ocupado-pergunta e data-deixar-e-cancelar passam."
     }
    ],
    "ref": [
@@ -20970,11 +20996,11 @@
    "tela": "relatorios",
    "titulo": "Relatório para a gerência diz 'Unidades/caixas: 100% atendido' com 60 unidades de leite faltando em 4 lojas: a sobra da caixa fechada do pão cobre a falta do leite e o limite de 100% esconde a conta",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:33:43.192Z",
-   "atualizado": "2026-12-26T14:40:07.844Z",
+   "atualizado": "2026-12-26T15:36:41.995Z",
    "historico": [
     {
      "quando": "2026-12-26T13:33:43.192Z",
@@ -20989,6 +21015,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na v0.29.44 (auditor/relatorio-100-com-falta): o texto diz 100% atendido com leite 340 de 400 e 4 lojas com falta."
+    },
+    {
+     "quando": "2026-12-26T15:36:41.995Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): cada linha conta no máximo o que foi pedido (95,6% no exemplo), no Relatório e no Controle (un/cx). Peso continua em quilos."
     }
    ],
    "ref": [],
@@ -21300,11 +21334,11 @@
    "tela": "relatorios",
    "titulo": "Relatórios: a planilha não diz que há linhas sem pesar (nem a tabela de atendimento do PDF), e o texto diz '7.460 kg enviados de 7.460 kg pedidos' com 3 lotes sem peso",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:35:54.234Z",
-   "atualizado": "2026-12-26T14:40:07.925Z",
+   "atualizado": "2026-12-26T15:36:42.346Z",
    "historico": [
     {
      "quando": "2026-12-26T13:35:54.234Z",
@@ -21319,6 +21353,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na v0.29.44 (auditor/relatorio-arquivos-sem-pesar): o texto avisa 3 sem o enviado, a planilha não traz essa linha."
+    },
+    {
+     "quando": "2026-12-26T15:36:42.346Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): linha 'Sem o enviado (falta pesar ou Un/cx)' no texto, no PDF e na planilha; quilos com 'só do que foi pesado'."
     }
    ],
    "ref": [],
@@ -21334,11 +21376,11 @@
    "tela": "divergencias",
    "titulo": "Importar e-mail da loja (.eml): NF escrita com ponto (104.455) entra como 104, e o aviso confirma 'NF 104'",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:37:03.981Z",
-   "atualizado": "2026-12-26T14:40:08.009Z",
+   "atualizado": "2026-12-26T15:36:42.255Z",
    "historico": [
     {
      "quando": "2026-12-26T13:37:03.981Z",
@@ -21353,6 +21395,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na v0.29.44 (auditor/divergencia-email-nf-ponto): NF 104.455 entra como 104."
+    },
+    {
+     "quando": "2026-12-26T15:36:42.255Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): NF 104.455 entra como 104455."
     }
    ],
    "ref": [],
@@ -21368,11 +21418,11 @@
    "tela": "cpedidos",
    "titulo": "Controle de pedidos: as análises somam caixas do atacado com unidades da pré quando o mesmo código vem em turnos diferentes (5 cx + 216 un = 221 'cx')",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:38:42.377Z",
-   "atualizado": "2026-12-26T14:40:08.091Z",
+   "atualizado": "2026-12-26T15:36:42.082Z",
    "historico": [
     {
      "quando": "2026-12-26T13:38:42.377Z",
@@ -21387,6 +21437,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na v0.29.44 (auditor/controle-soma-caixa-com-unidade): 5 cx + 216 un = 221 cx e 112,2%."
+    },
+    {
+     "quando": "2026-12-26T15:36:42.082Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 (branch de trabalho): as análises e o 'fora do padrão' juntam por produto + unidade; atacado em linha própria, inclusive no que já estava guardado."
     }
    ],
    "ref": [
@@ -21465,11 +21523,11 @@
    "tela": "rendimento",
    "titulo": "Corrigir a data do Turno deixa os cortes do Rendimento no dia antigo, sem avisar: 124,3 kg ficam em 17/12 e 18/12 fica com 0",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:39:26.094Z",
-   "atualizado": "2026-12-26T13:57:37.189Z",
+   "atualizado": "2026-12-26T15:36:41.907Z",
    "historico": [
     {
      "quando": "2026-12-26T13:39:26.094Z",
@@ -21484,6 +21542,15 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido: 124,299 kg em 17/12 e 0 em 18/12, sem aviso."
+    },
+    {
+     "quando": "2026-12-26T15:36:41.907Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "decisao": "D-024",
+     "nota": "v0.29.45 (branch de trabalho): corrigir a data do Turno leva Contagem, Rendimento e Expedição digitada para o dia certo; se o dia novo já tem algo, pergunta. Ctrl+Z traz tudo de volta. Testes data-leva-tudo-e-ctrlz, data-dia-novo-ocupado-pergunta e data-deixar-e-cancelar passam."
     }
    ],
    "ref": [
@@ -21935,11 +22002,11 @@
    "tela": "triagem",
    "titulo": "Divisão com amarração preenchida: loja recebe mais do que pediu enquanto a que pediu mais fica com menos da metade (20, 12 e 3 cx com 34 que desceram viram 8, 18 e 8)",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "decidido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T14:40:09.442Z",
-   "atualizado": "2026-12-26T14:40:09.531Z",
+   "atualizado": "2026-12-26T15:29:18.462Z",
    "historico": [
     {
      "quando": "2026-12-26T14:40:09.442Z",
@@ -21954,6 +22021,15 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido pelo Juiz na v0.29.44"
+    },
+    {
+     "quando": "2026-12-26T15:29:18.462Z",
+     "de": "aberto",
+     "status": "decidido",
+     "por": "dono",
+     "rodada": null,
+     "decisao": "D-023",
+     "nota": "O dono: é assim mesmo, como na planilha"
     }
    ],
    "ref": [
@@ -22586,6 +22662,35 @@
    "por": "usuario",
    "motivo": "",
    "ref": [],
+   "rodada": null
+  },
+  {
+   "id": "D-023",
+   "data": "2026-12-26T15:29:13.122Z",
+   "criado": "2026-12-26T15:29:13.122Z",
+   "atualizado": "2026-12-26T15:29:13.122Z",
+   "texto": "Divisão do atacado por camada inteira (Caixas por camada preenchido) pode passar do pedido de uma loja: é assim mesmo, como na planilha.",
+   "por": "dono",
+   "motivo": "Respondido em 26/12/2026 na lista de perguntas",
+   "ref": [
+    "F-436"
+   ],
+   "rodada": null
+  },
+  {
+   "id": "D-024",
+   "data": "2026-12-26T15:29:13.215Z",
+   "criado": "2026-12-26T15:29:13.215Z",
+   "atualizado": "2026-12-26T15:29:13.215Z",
+   "texto": "Corrigir a data do Turno leva junto para o dia novo a Contagem de paletes, os cortes do Rendimento e o que foi digitado à mão na Expedição. Se o dia novo já tiver algo lançado, o app pergunta antes.",
+   "por": "dono",
+   "motivo": "Respondido em 26/12/2026 na lista de perguntas",
+   "ref": [
+    "F-387",
+    "F-410",
+    "F-426",
+    "F-323"
+   ],
    "rodada": null
   }
  ],

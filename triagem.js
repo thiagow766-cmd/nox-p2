@@ -272,11 +272,16 @@ function turnoAplicar() {
   if (v === S.turno) return;
   const ano = Number(v.slice(0, 4));
   if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || !(ano >= 2000 && ano <= 2099)) { el.value = S.turno; aviso('Data do turno não aceita (' + v + '). Continua ' + turnoBR() + '.', 'bad'); return; }
-  const vale = () => { const era = S.turno, reab = S.reaberto === era, meu = !reab || cpDoTurno(br(era), linhasControleDia()), foi = !!S.cpEnviado || (reab && meu);   // reaberto: vê no Controle se as linhas do dia são dele (F-398)
-    limparAutoDia(era); if (foi && meu) cpTirarTurno(era); else if (foi) { S.cpEnviado = ''; delete S.cpAntes; }
-     S.reaberto = ''; S.turno = v; S.turnoFixo = true; if (diaFechado(v)) S.diaLiberado = v; el.value = v; if (foi) cpEnviar(); mudou(); desenhar(); };
-  if (diaFechado(v)) { el.value = S.turno; autorizarDiaFechado(v).then(sim => { if (sim) vale(); }); return; }   // F-045 (D-011)
-  vale();
+  const era = S.turno, vale = levar => { const reab = S.reaberto === era, meu = !reab || cpDoTurno(br(era), linhasControleDia()), foi = !!S.cpEnviado || (reab && meu);   // reaberto: vê no Controle se as linhas do dia são dele (F-398)
+    const foram = mudarTurnoDeDia(era, v, levar, () => { if (foi && meu) cpTirarTurno(era); else if (foi) { S.cpEnviado = ''; delete S.cpAntes; } S.reaberto = ''; S.turno = v; S.turnoFixo = true; if (diaFechado(v)) S.diaLiberado = v; });
+    el.value = v; if (foi) cpEnviar(); mudou(); desenhar();
+    if (foram && foram.txt) aviso('Foi junto para ' + br(v) + ': ' + foram.txt + '.' + (foram.ficou ? ' Onde ' + br(v) + ' já tinha valor, ficou o dele: ' + foram.ficou + ' lançamento(s) continuam em ' + br(era) + '.' : ''), foram.ficou ? 'bad' : ''); };
+  // o que foi lançado à mão vai junto; se o dia novo já tem lançamento, ou se a data era a do relógio e ainda não há pedido (pode ser outro dia de verdade), pergunta antes
+  const segue = () => { const X = doTurnoTxt(doTurnoNoDia(era)), tem = X && diaTemTxt(v); if (!X || (!tem && (S.turnoFixo || S.recs.length || (S.fora || []).length))) { vale(true); return; } el.value = era;
+    janela('Levar o que foi lançado em ' + br(era) + '?', '<p>Em <b>' + br(era) + '</b> foi lançado: ' + esc(X) + '.</p>' + (tem ? '<p>O dia <b>' + br(v) + '</b> já tem: ' + esc(tem) + '.</p><p class="hint">Onde os dois dias têm valor no mesmo lugar, fica o de ' + br(v) + ' e o outro continua em ' + br(era) + '.</p>' : ''),
+      [['Levar para ' + br(v), 'pri', () => vale(true)], ['Deixar em ' + br(era), '', () => vale(false)], ['Cancelar', '', null]]); };
+  if (diaFechado(v)) { el.value = S.turno; autorizarDiaFechado(v).then(sim => { if (sim) segue(); }); return; }   // F-045 (D-011)
+  segue();
 }
 $('turno').addEventListener('keydown', e => {
   if (e.key === 'Enter') { e.preventDefault(); turnoAplicar(); }

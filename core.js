@@ -72,6 +72,8 @@ function contaV(v) {
   const soma = () => { let x = mult(); while (tk[i] === '+' || tk[i] === '-') { const op = tk[i++], y = mult(); x = op === '+' ? x + y : x - y; } return x; };
   try { const r = soma(); if (i !== tk.length || !isFinite(r)) return ''; return Math.round(r * 1000) / 1000; } catch (e) { return ''; }
 }
+/** Tira o ponto de milhar de cada número do texto: "1.130+200" vira "1130+200"; "24.9" e "0.125" ficam como estão (D-015, F-389). */
+const semMilhar = v => String(v).replace(/(^|[^\d.,])([1-9]\d{0,2}(?:\.\d{3})+)(?![\d.])/g, (m, a, n) => a + n.replace(/\./g, ''));
 const pos = v => Number(v) > 0;
 const cod_ = v => { const t = s_(v).trim(); return /^0+\d/.test(t) ? t.replace(/^0+/, '') : t; };
 const nf = (n, d) => Number(n || 0).toLocaleString('pt-BR', { maximumFractionDigits: d === undefined ? 3 : d });
@@ -244,7 +246,7 @@ const undoVazio = v => undoObj(v) && Object.values(v).every(undoVazio);
 function undoMarcar() { clearTimeout(UNDO.t); UNDO.t = null; if (!S || !M) return; let f; try { f = undoFoto(); } catch (e) { return; }
   if (UNDO.base === null) { UNDO.base = f; return; } if (f === UNDO.base) return;
   // o que o app calcula sozinho não vira passo: memória de cálculo guardada e, fora da Expedição, a cópia que ela faz da Pesagem
-  const difs = undoDif(JSON.parse(UNDO.base), JSON.parse(f), [], []).filter(x => !(x.p[0] === 'm' && (x.p[1] === 'memHist' || x.p[1] === 'drive' || (x.p[1] === 'exp' && !/^exp/.test(UNDO.tela) && !(UNDO.tela === 'rendimento' && x.p[4] === 'rend')))) && !(x.p[0] === 'S' && x.p[1] === 'diaAntes')); UNDO.base = f; if (!difs.length) return;
+  const difs = undoDif(JSON.parse(UNDO.base), JSON.parse(f), [], []).filter(x => !(x.p[0] === 'm' && (x.p[1] === 'memHist' || x.p[1] === 'drive' || (x.p[1] === 'exp' && !/^exp/.test(UNDO.tela) && !(UNDO.tela === 'rendimento' && x.p[4] === 'rend')))) && !(x.p[0] === 'S' && (x.p[1] === 'diaAntes' || x.p[1] === 'diaTinha'))); UNDO.base = f; if (!difs.length) return;
   UNDO.pilha.push({ tela: UNDO.tela, difs }); if (UNDO.pilha.length > 100) UNDO.pilha.shift(); }
 function undoZerar() { clearTimeout(UNDO.t); UNDO.t = null; UNDO.pilha = []; UNDO.base = null; try { UNDO.base = undoFoto(); } catch (e) {} }
 const UNDO_CAMPO = { H: 'peso bruto', I: 'quantidade de caixas', J: 'tara da caixa', K: 'peças por caixa', L: 'tara da embalagem', M: 'tara do palete', pal: 'tara do palete', uncx: 'unidades por caixa', lay: 'caixas por camada', alt: 'camadas', desc: 'caixas que desceram', caixas: 'caixas que desceram', tipo: 'tipo', aj: 'ajuste da loja', tara: 'tara', porLoja: 'tara da loja', ns: 'loja fora' };
@@ -253,7 +255,8 @@ function undoDesc(difs) {
   const nome = c => { const i = itens(true).find(x => x.cod === c); return i ? i.prod : c; }, out = [];
   difs.forEach(x => {
     const [r, k1, k2, k3] = x.p; let t = '';
-    if (r === 'S' && k1 === 'peso' && k2) t = nome(k2.split('|')[1]) + (UNDO_CAMPO[k3] ? ' (' + UNDO_CAMPO[k3] + ')' : ' (pesagem)');
+    if (r === 'S' && k1 === 'turno') t = 'data do turno de ' + br(x.d) + ' para ' + br(x.a);
+    else if (r === 'S' && k1 === 'peso' && k2) t = nome(k2.split('|')[1]) + (UNDO_CAMPO[k3] ? ' (' + UNDO_CAMPO[k3] + ')' : ' (pesagem)');
     else if (r === 'S' && k1 === 'dec' && k2) t = nome(k2) + (UNDO_CAMPO[k3] ? ' (' + UNDO_CAMPO[k3] + ')' : '');
     else if (k1 === 'recs') t = 'itens do pedido';
     else if (k1 === 'obs' && k2) t = 'marcação da loja ' + k2;
@@ -270,8 +273,9 @@ function desfazer() {
   let k = UNDO.pilha.length - 1; while (k >= 0 && UNDO.pilha[k].tela !== tela) k--;
   if (k < 0) { aviso('Nada para desfazer nesta tela.'); return false; }
   const passo = UNDO.pilha.splice(k, 1)[0], raiz = { S, m: M }; let feitos = 0, pulados = 0;
-  const data = passo.difs.find(x => x.p[0] === 'S' && x.p[1] === 'turno'); if (data && S.turno === data.d && typeof limparAutoDia === 'function') limparAutoDia(S.turno);   // desfazer a troca de data também não deixa o peso nos dois dias
-  passo.difs.forEach(x => {
+  const data = passo.difs.find(x => x.p[0] === 'S' && x.p[1] === 'turno'); const volta = data && S.turno === data.d && typeof mudarTurnoDeDia === 'function';
+  const aplicar = () => passo.difs.forEach(x => {
+    if (volta && x.p[0] === 'm' && /^(contagem|rend|exp)$/.test(x.p[1])) return;   // quem leva isso de volta é mudarTurnoDeDia
     let o = raiz;
     for (let j = 0; j < x.p.length - 1; j++) { if (!undoObj(o[x.p[j]])) { if (x.a === undefined) return; o[x.p[j]] = {}; } o = o[x.p[j]]; }
     const c = x.p[x.p.length - 1];
@@ -280,6 +284,7 @@ function desfazer() {
     if (x.a === undefined) delete o[c]; else o[c] = JSON.parse(JSON.stringify(x.a));
     feitos++;
   });
+  if (volta) mudarTurnoDeDia(data.d, data.a, true, aplicar); else aplicar();   // desfazer a troca de data também não deixa nada nos dois dias
   // desfazer o Lançar do Rendimento: a peça sai inteira do dia, sem sobrar vazia (F-411, 26/12)
   if (tela === 'rendimento') Object.values((M.exp || {}).dias || {}).forEach(d => { if (!d.rend) return; Object.keys(d.rend).forEach(k => { if (undoVazio(d.rend[k])) delete d.rend[k]; }); if (!Object.keys(d.rend).length) delete d.rend; });
   const desc = undoDesc(passo.difs);
