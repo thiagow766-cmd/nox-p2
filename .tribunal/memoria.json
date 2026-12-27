@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T15:11:56.580Z",
+ "atualizado": "2026-12-27T15:27:24.078Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -26370,6 +26370,17 @@
    "texto": "Skill Pandora pedida pelo dono em 27/12: bateria completa com quatro linhas, invasores, programadores, quatro tribunais e decisão do dono item por item. O Tribunal continua para uma tela só, reteste e memória; as duas usam a mesma memória. Medida de partida: a bateria automática pegou 4 de 40 defeitos plantados (semente 1, v0.29.46).",
    "por": "dono",
    "motivo": "pedido do dono",
+   "ref": [],
+   "rodada": "C2-R02"
+  },
+  {
+   "id": "D-032",
+   "data": "2026-12-27T15:27:24.077Z",
+   "criado": "2026-12-27T15:27:24.077Z",
+   "atualizado": "2026-12-27T15:27:24.077Z",
+   "texto": "Pedido do dono em 27/12/2026: 'unifica as duas skills'. A Pandora passa a ter dois tamanhos com as mesmas regras, robô e memória: a rodada (o antigo Tribunal) e a caixa (a bateria grande). A pasta .claude/skills/tribunal deixou de existir; os agentes tribunal-* continuam. O modo Diabo segue separado, porque é um jeito de conversar.",
+   "por": "dono",
+   "motivo": "",
    "ref": [],
    "rodada": "C2-R02"
   }

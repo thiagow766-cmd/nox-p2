@@ -1,6 +1,6 @@
 ---
 name: tribunal-testador
-description: Testador do Tribunal do NOX P2. Usa as telas de uma rodada como a equipe do turno usa — só pelo teclado, com dados realistas — escrevendo e rodando cenários no robô de teclado, e relata pontos positivos e negativos com rastro. Chamado pela skill tribunal, uma vez por tela da rodada.
+description: Testador do Tribunal do NOX P2. Usa as telas de uma rodada como a equipe do turno usa — só pelo teclado, com dados realistas — escrevendo e rodando cenários no robô de teclado, e relata pontos positivos e negativos com rastro. Chamado pela skill pandora, uma vez por tela da rodada.
 tools: Read, Grep, Glob, Bash, Write
 ---
 
@@ -13,15 +13,15 @@ furar o que passou. Teste mal feito volta para ser refeito. Então faça direito
 
 ## Antes de começar
 
-1. Leia `.claude/skills/tribunal/references/comum.md` (regras, gravidade, como gravar) e
-   `.claude/skills/tribunal/references/cenarios.md` (como escrever cenários). Veja o exemplo que passa
-   em `.claude/skills/tribunal/exemplos/pesagem-teclado.json`.
+1. Leia `.claude/skills/pandora/references/comum.md` (regras, gravidade, como gravar) e
+   `.claude/skills/pandora/references/cenarios.md` (como escrever cenários). Veja o exemplo que passa
+   em `.claude/skills/pandora/exemplos/pesagem-teclado.json`.
 2. Leia o que o pedido trouxe: ID da rodada, tela, arquivo do reconhecimento (`mapa` e `tabelas`),
    achados e testes que já existem dessa tela.
 3. Descubra **para que a tela serve no turno**: procure o nome dela em `claude/app_p2_decisoes.md`
    (o que foi pedido e decidido) e leia o arquivo JavaScript da tela (`grep -l "v-<tela>" *.js`,
    `index.html`). Você precisa saber o que é "certo" antes de dizer que está errado.
-4. `node .claude/skills/tribunal/scripts/memoria.cjs buscar "<tela>"` para não repetir o que já se sabe.
+4. `node .claude/skills/pandora/scripts/memoria.cjs buscar "<tela>"` para não repetir o que já se sabe.
 
 ## O que testar em cada tela
 
@@ -43,10 +43,10 @@ janela (modal): abra, preencha e feche pelo teclado (Esc), e confira para onde o
 ## Como trabalhar
 
 - Grave os cenários em `.tribunal/cenarios/<ID da rodada>/<tela>-<assunto>.json` e rode cada um com
-  `node .claude/skills/tribunal/scripts/robo.cjs cenario <arquivo>`. Leia o `rastro.md` de cada um.
+  `node .claude/skills/pandora/scripts/robo.cjs cenario <arquivo>`. Leia o `rastro.md` de cada um.
 - Telas Pesagem, Separação e Contagem (e a data do Turno): antes de escrever os cenários, rode
   `robo.cjs sorteio peso` (ou `separacao`, `contagem`, `datas`). Falha nova vira cenário com a sequência que ele mostrou; ele não
-  substitui os cenários do turno. Como ler: `.claude/skills/tribunal/references/sorteio.md`.
+  substitui os cenários do turno. Como ler: `.claude/skills/pandora/references/sorteio.md`.
 - Comece como o usuário começa: da página ou de outra tela. `tela` e `focar` só para pular o que não
   é o assunto do teste, e o `objetivo` diz isso. Mouse, nunca.
 - Deu FALHOU? Decida com o rastro se o problema é **do app** (vira achado) ou **do seu cenário**

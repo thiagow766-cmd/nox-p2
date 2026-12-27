@@ -37,7 +37,7 @@ Cada número diferente de 0 leva entre parênteses o trecho e o motivo, em pouca
 ## Gravar na memória
 
 ```bash
-node .claude/skills/tribunal/scripts/memoria.cjs diabo nota <<'JSON'
+node .claude/skills/pandora/scripts/memoria.cjs diabo nota <<'JSON'
 {"nota": 8, "falhas": ["chute sem fonte: 'a maioria dos WMS'"], "corrigido": "tirei 'ótima ideia'", "resposta": "alerta de peso"}
 JSON
 ```

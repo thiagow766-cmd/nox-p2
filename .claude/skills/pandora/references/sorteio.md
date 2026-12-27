@@ -5,10 +5,10 @@ nunca podem quebrar. Nasceu na C2-R01, quando o Juiz achou por sorteio um Ctrl+Z
 tinha mandado deixar (F-448): a bateria inteira, com 653 testes, tinha rodado sem pegar.
 
 ```bash
-node .claude/skills/tribunal/scripts/robo.cjs sorteio                        # os quatro, cerca de 1 min
-node .claude/skills/tribunal/scripts/robo.cjs sorteio peso --semente 12      # uma tela, outra semente
-node .claude/skills/tribunal/scripts/robo.cjs sorteio peso --semente 12 --so 5   # só a sequência 5, com o passo a passo
-node .claude/skills/tribunal/scripts/robo.cjs sorteio datas --n 300 --raiz DIR   # mais sequências, em outra cópia do app
+node .claude/skills/pandora/scripts/robo.cjs sorteio                        # os quatro, cerca de 1 min
+node .claude/skills/pandora/scripts/robo.cjs sorteio peso --semente 12      # uma tela, outra semente
+node .claude/skills/pandora/scripts/robo.cjs sorteio peso --semente 12 --so 5   # só a sequência 5, com o passo a passo
+node .claude/skills/pandora/scripts/robo.cjs sorteio datas --n 300 --raiz DIR   # mais sequências, em outra cópia do app
 ```
 
 | Sorteio | O que faz | Teclado de verdade? |

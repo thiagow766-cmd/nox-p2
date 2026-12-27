@@ -121,7 +121,7 @@ function iniciar() {
     '# .tribunal: memória das skills Tribunal e Diabo', '',
     'Esta pasta guarda, entre uma rodada e outra, o que já foi testado, achado, corrigido e decidido no NOX P2.', '',
     '- `MEMORIA.md`: resumo legível, refeito sozinho a cada mudança. Comece por ele.',
-    '- `memoria.json`: a fonte da memória. Só se mexe pelo script `.claude/skills/tribunal/scripts/memoria.cjs`.',
+    '- `memoria.json`: a fonte da memória. Só se mexe pelo script `.claude/skills/pandora/scripts/memoria.cjs`.',
     '- `rodadas/`: o relatório de cada rodada (o que cada agente disse e o que o Juiz decidiu).',
     '- `cenarios/`: os testes de teclado que dá para rodar de novo com o robô (regressão).',
     '- `relatorios/`: relatório final de cada ciclo, versão pública (segurança só em resumo).',
@@ -277,7 +277,7 @@ function ver() {
 function resumo() {
   const mem = ler(), A = mem.achados, ab = rodadaAberta(mem), ul = ultimaFechada(mem), completo = !!OPT.completo, L = [];
   const trib = mem.rodadas.filter(r => r.ciclo === mem.ciclo && r.tipo === 'tribunal'), proxN = trib.filter(r => r.fim).length + 1, prox = mem.plano.find(p => p.n === proxN);
-  L.push('NOX P2 · memória do Tribunal/Diabo · ciclo ' + mem.ciclo + ' · app ' + (versaoApp() || mem.app.versao || '?') + ' · atualizada ' + dataBR(mem.atualizado));
+  L.push('NOX P2 · memória da Pandora/Diabo · ciclo ' + mem.ciclo + ' · app ' + (versaoApp() || mem.app.versao || '?') + ' · atualizada ' + dataBR(mem.atualizado));
   if (ab) L.push('RODADA ABERTA: ' + ab.id + ' (' + ab.tipo + ') — ' + (ab.foco || 'sem foco') + ' — começou ' + dataBR(ab.inicio));
   if (ul) L.push('Última fechada: ' + ul.id + ' — ' + (ul.resumo || ul.foco || '').slice(0, 220));
   if (proxN <= 10 && prox) L.push('Próxima do plano: R' + String(proxN).padStart(2, '0') + ' — ' + prox.foco); else if (proxN > 10) {
@@ -306,7 +306,7 @@ function render(mem) {
   const A = mem.achados, L = [], cel = s => String(s == null ? '' : s).replace(/\|/g, '\\|').replace(/\n/g, ' ');
   const ord = (a, b) => GRAV.indexOf(a.severidade) - GRAV.indexOf(b.severidade) || a.id.localeCompare(b.id);
   L.push('# Memória do Tribunal e do Diabo · NOX P2', '');
-  L.push('> Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.', '');
+  L.push('> Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.', '');
   L.push('Atualizada em ' + dataBR(mem.atualizado) + ' · app ' + (mem.app.versao || '?') + ' · ciclo ' + mem.ciclo + ' · ' + A.length + ' achado(s), ' + mem.decisoes.length + ' decisão(ões), ' + mem.testes.length + ' teste(s) salvos', '');
   const ab = rodadaAberta(mem), ul = ultimaFechada(mem), trib = mem.rodadas.filter(r => r.ciclo === mem.ciclo && r.tipo === 'tribunal' && r.fim);
   L.push('## Onde paramos', '');

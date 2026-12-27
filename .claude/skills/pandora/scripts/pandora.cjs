@@ -4,7 +4,7 @@
    entregar o seu, falha sem prova não entra, voto é escrito sem ver o dos outros, e ponto só sai depois da sentença. */
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const RAIZ = path.resolve(__dirname, '../../../..'), DIR = process.env.PANDORA_DIR || path.join(RAIZ, '.tribunal/pandora'), PRIV = process.env.PANDORA_DIR ? path.join(DIR, 'privado') : path.join(RAIZ, '.tribunal/privado/pandora');
-const ROBO = '.claude/skills/tribunal/scripts/robo.cjs', MEM = path.join(RAIZ, '.claude/skills/tribunal/scripts/memoria.cjs');
+const ROBO = '.claude/skills/pandora/scripts/robo.cjs', MEM = path.join(RAIZ, '.claude/skills/pandora/scripts/memoria.cjs');
 const arg = process.argv.slice(2), cmd = arg[0], pos = [], op = {};
 for (let i = 1; i < arg.length; i++) { if (arg[i].startsWith('--')) { const k = arg[i].slice(2); op[k] = arg[i + 1] !== undefined && !arg[i + 1].startsWith('--') ? arg[++i] : true; } else pos.push(arg[i]); }
 const erro = (t, c) => { console.error('ERRO: ' + t); process.exit(c || 1); }, agora = () => new Date().toISOString();

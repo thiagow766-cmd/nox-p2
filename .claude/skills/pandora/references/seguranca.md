@@ -84,7 +84,7 @@ Cada achado com `"tipo": "seguranca"`, `"origem": "redteam"` e um `tituloPublico
 dizer como explorar). O `memoria.cjs` guarda o detalhe em `.tribunal/privado/seguranca.json`:
 
 ```bash
-node .claude/skills/tribunal/scripts/memoria.cjs achado <<'JSON'
+node .claude/skills/pandora/scripts/memoria.cjs achado <<'JSON'
 {"tipo": "seguranca", "origem": "redteam", "tela": "importacao", "severidade": "alta",
  "tituloPublico": "Achado de segurança na importação de pedidos",
  "titulo": "título completo (fica no privado)",

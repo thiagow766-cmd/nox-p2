@@ -20,7 +20,7 @@ A pior falha manda: se a tela tem qualquer item de um nível baixo, a nota fica 
 O `robo.cjs tabelas` dá uma nota x/9 por tabela (↓ ↑ → ← Tab, Enter desce, Esc desfaz, foco fica
 depois de gravar, marca de foco). Ela ajuda, mas a nota 0–5 é da tela inteira e leva em conta o
 `mapa` (quantos Tabs até o 1º campo, o que só funciona com mouse) e os cenários do Testador.
-Registre com: `node .claude/skills/tribunal/scripts/memoria.cjs teclado peso 3 --obs "o que falta para o 4"`.
+Registre com: `node .claude/skills/pandora/scripts/memoria.cjs teclado peso 3 --obs "o que falta para o 4"`.
 
 ## Como o app já funciona (base para não quebrar)
 

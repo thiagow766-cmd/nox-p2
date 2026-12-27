@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch
 ---
 
 O dono autorizou procurar falhas **no app dele**: o código deste repositório, na cópia local do robô, com dados falsos.
-Leia `.claude/skills/pandora/references/regras.md`, `.claude/skills/tribunal/references/seguranca.md` (o que pode e o que
+Leia `.claude/skills/pandora/references/regras.md`, `.claude/skills/pandora/references/seguranca.md` (o que pode e o que
 não pode) e `equipe.md` da mesma pasta (nuvem e Drive de mentira, PC desatualizado, quedas).
 
 1. **Pense como quem quer o estrago da sua especialidade** e escolha 4 caminhos. Pelo menos um tem de acontecer **no meio

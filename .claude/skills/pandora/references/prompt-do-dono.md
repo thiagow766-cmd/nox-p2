@@ -1,6 +1,9 @@
 # Prompt da Pandora
 
-Para usar neste projeto, basta escrever **"Abre a Pandora"** (ou `/pandora`) e dizer o tamanho: rápida, média ou completa.
+Neste projeto basta escrever:
+- **"Roda uma rodada em tal tela"** (ou "roda o tribunal"): a parte menor, para o dia a dia.
+- **"Abre a Pandora"** (ou `/pandora`) e o tamanho, rápida, média ou completa: a bateria grande.
+
 O texto abaixo é o prompt inteiro, para criar a mesma skill em outro lugar.
 
 ---

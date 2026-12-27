@@ -71,12 +71,12 @@ Na dúvida entre duas, escolha a maior e diga por quê. O Juiz ajusta.
 
 ## Como gravar
 
-Antes de registrar, procure se já existe: `node .claude/skills/tribunal/scripts/memoria.cjs buscar "palavra"`.
+Antes de registrar, procure se já existe: `node .claude/skills/pandora/scripts/memoria.cjs buscar "palavra"`.
 Antes de propor mudança, leia "Ideias recusadas por agora" em `claude/app_p2_decisoes.md` e as
 ideias barradas (B-…) no `resumo`.
 
 ```bash
-node .claude/skills/tribunal/scripts/memoria.cjs achado <<'JSON'
+node .claude/skills/pandora/scripts/memoria.cjs achado <<'JSON'
 {"tipo": "teclado", "tela": "peso", "severidade": "alta", "origem": "testador",
  "titulo": "Pesagem: ↓ depois de digitar o Peso bruto pula para Qtd cxs e soma o que se digita depois",
  "detalhe": "o que acontece, passo a passo", "esperado": "o que deveria acontecer (e de onde vem: decisão, versão)",

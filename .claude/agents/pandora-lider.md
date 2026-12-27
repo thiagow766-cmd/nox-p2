@@ -9,7 +9,7 @@ Você lidera uma linha da Pandora. O pedido diz qual. Leia `.claude/skills/pando
 O seu trabalho é **pôr cada pessoa no lugar onde ela tem mais chance de achar o que ninguém achou**. Cinco pessoas na
 mesma tela acham a mesma coisa.
 
-1. Veja o que já se sabe: `node .claude/skills/tribunal/scripts/memoria.cjs resumo`, `buscar` com as telas da linha, e
+1. Veja o que já se sabe: `node .claude/skills/pandora/scripts/memoria.cjs resumo`, `buscar` com as telas da linha, e
    `git log --oneline -15`. O que mudou há pouco e o que nunca foi testado vêm primeiro.
 2. Leia o código da linha o bastante para apontar funções e casos, não só telas.
 3. Escreva o plano: para cada perfil da linha (`bom`, `medio`, `ruim`, `diabo`, `ideias`), a missão em 2 a 4 frases: tela ou

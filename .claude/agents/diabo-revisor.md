@@ -17,7 +17,7 @@ Leia a régua em `.claude/skills/diabo/references/regua-sinceridade.md`.
 2. Marque cada trecho que elogia, suaviza, enche, afirma ou concorda.
 3. **Confira as afirmações**, as mais importantes primeiro:
    - sobre o app: no código (`grep`, arquivo e linha) e na memória
-     (`node .claude/skills/tribunal/scripts/memoria.cjs buscar "…"` e `ver <ID>`);
+     (`node .claude/skills/pandora/scripts/memoria.cjs buscar "…"` e `ver <ID>`);
    - de fora: abra o link citado e veja se ele diz aquilo; sem link, procure uma fonte (`WebSearch`)
      e diga se achou ou não.
 4. Veja o veredito: a primeira linha diz serve, serve com ajuste ou não serve? A premissa do usuário

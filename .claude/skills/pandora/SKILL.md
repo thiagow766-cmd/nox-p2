@@ -1,6 +1,6 @@
 ---
 name: pandora
-description: Bateria completa do NOX P2 (app da expedição noturna deste repositório). Abre a "caixa" numa cópia do app e solta tudo o que pode dar errado, com quatro linhas (código e contas, turno e telas, dados e computadores, design e ideias), cada uma com líder, cinco funcionários de jeitos diferentes, gestor e programador; gestor geral, cinco invasores, quatro tribunais, juiz final, placar de pontos, defeitos plantados para medir a própria equipe, e uma página em que o dono decide item por item. Use quando o usuário falar em Pandora, abrir a caixa, teste completo, testar tudo, várias equipes ou bots, programadores consertando, invadir ou quebrar o sistema no meio do turno, medir se os testes prestam, procurar ideias, funções e desenhos novos ou funções velhas que não servem, ou responder um relatório dela ("P01-003 sempre"). Para uma tela só, um reteste ou uma pergunta sobre a memória, use a skill tribunal.
+description: Testa, audita, ataca e melhora o NOX P2 (app da expedição noturna deste repositório). É a junção do Tribunal com a Pandora, com memória em .tribunal/. Dois tamanhos - a rodada (Testador só no teclado, Juiz, Auditor, Diabo, Inovador, Red Team, turno com Gestor, equipe e CEO) e a caixa (quatro linhas, invasores, programadores, quatro tribunais, pontos e página em que o dono decide item por item). Use sempre que ele falar em Tribunal, Pandora, rodada, caixa, testar, auditar ou revisar o app ou uma tela, bateria de teste, re-testar, teclado, segurança, invadir ou quebrar o sistema, nuvem, Drive, backup, PC desatualizado, lançamento que sumiu, PC diferente do outro, turno com a equipe, pontuação, bots ou programadores, ideias, funções e desenhos novos, o que já foi testado, achado ou decidido, "corrige o F-012", relatório, ou responder a página ("P01-003 sempre").
 ---
 
 # Pandora
@@ -8,108 +8,121 @@ description: Bateria completa do NOX P2 (app da expedição noturna deste reposi
 A lenda: Pandora abriu a caixa, todos os males saíram, e no fundo ficou a esperança. Aqui a caixa é aberta **numa cópia do
 app**, com nuvem e Drive de mentira, para os males aparecerem antes do turno. O que fica no fundo é a lista do que vale fazer.
 
-O dono do app é supervisor da expedição, não programador: fale com ele em português simples, com número e consequência.
-**Você é o juiz final**, não o dono: recomenda, e quem decide é ele.
+O dono do app é supervisor da expedição, não programador: fale com ele em português simples, com número e consequência
+("o app gravou 20012 caixas no lugar de 12"). Você recomenda; **quem decide é ele**.
 
-## O que faz a Pandora valer mais que "55 opiniões"
+## Qual tamanho
 
-Muitos agentes conversando não garantem acerto: quando debatem cedo, tendem a concordar com a maioria mesmo errada. Por isso:
+| O pedido | Vá para |
+|---|---|
+| Uma tela, uma parte, "próxima rodada", "roda o tribunal", re-teste, teclado, Red Team, turno com a equipe | **Rodada**: [references/rodada.md](references/rodada.md) |
+| "Abre a Pandora", testar tudo, várias equipes e invasores, antes de publicar versão grande, ideias para o app inteiro | **Caixa**: [references/caixa.md](references/caixa.md) |
+| Uma pergunta, um conserto, uma resposta da página de decisão | **Pedidos rápidos**, no fim desta página |
 
-- **A prova vence a conversa.** O programa recusa falha sem prova, e o gestor refaz uma prova de cada pessoa.
-- **Primeiro sozinho, depois junto.** O mural só abre para quem já entregou, e voto é escrito sem ver o dos outros.
-- **A equipe também é testada.** Plantam-se defeitos de propósito na cópia. Se ela não acha os que nós sabemos que estão lá,
-  o silêncio dela sobre o resto não vale nada.
-- **Ponto só depois da sentença**, e certeza errada custa. Quem acha não dá a própria nota.
+Na dúvida, comece pela rodada: ela resolve quase tudo por muito menos. A caixa completa usa 55 agentes e gasta muito do limite de
+uso da conta, então diga o tamanho ao dono antes. As duas gravam na mesma memória: o que uma acha, a outra não repete.
 
-Regras que todas as cadeiras seguem, formato das entregas e tabela de pontos: [references/regras.md](references/regras.md).
-Leia antes de abrir a caixa. Produção é intocável, o repositório é público, e `main` só com pedido do dono.
+## Regras fixas (e por quê)
 
-## As cadeiras
+1. **Produção é intocável.** `main` é o que o GitHub Pages publica para o turno: nunca faça push, merge ou PR para `main` sem o
+   dono pedir isso com todas as letras. Trabalhe na branch de trabalho da sessão. O robô bloqueia Firebase, Drive e login do
+   Google; ninguém contorna o bloqueio.
+2. **O repositório é público.** Detalhe de segurança fica só em `.tribunal/privado/` (fora do git) e no arquivo entregue ao dono.
+   Nem em commit, nem em relatório de rodada, nem em comentário de código. Nome de verdade da equipe também não.
+3. **Sem prova, não existe.** Achado aponta para rastro, foto, linha de código ou conta refeita, e outro consegue repetir.
+4. **Teclado de verdade.** Teste que usa mouse, `focar` ou `js` na parte testada não prova navegação: o Juiz manda refazer.
+5. **A memória é a fonte.** Leia antes, grave durante (pelos scripts, nunca à mão) e salve no git ao fechar. O que não foi gravado
+   não aconteceu, porque a máquina desta sessão é descartável.
+6. **Decisão do dono vale.** Não reabra decisão (D-…, "Ideias recusadas por agora" em `claude/app_p2_decisoes.md`), ideia barrada
+   (B-…) nem resposta dele na caixa (`pandora.cjs regras`) sem fato novo, e diga qual é o fato.
+7. **O defeito mora também entre os computadores.** Mudou ou vai publicar algo em `nuvem.js`, `juntar.js`, `drive.js`, `backup.js`,
+   `turnos.js`, gravação (`core.js`) ou login? Rode os roteiros de `.tribunal/cenarios/equipe/` e o `equipe sorteio`, com e sem
+   `--velha publicada`. O F-487 passou por 40 rodadas porque ninguém ligava dois PCs.
+8. **"Tem backup" não é prova.** Recuperação só conta depois de feita no teste, até o dado voltar nos dois PCs.
+9. **Quem faz não julga o próprio trabalho.** Quem consertou não marca `verificado`, quem achou não dá a própria nota.
 
-`node .claude/skills/pandora/scripts/pandora.cjs cadeiras` lista todas, com a função de cada uma.
+Antes do primeiro trabalho da sessão, leia [references/comum.md](references/comum.md) (o app, gravidade, como gravar e escrever).
+Na caixa, leia também [references/regras.md](references/regras.md) (formato das entregas e pontos).
 
-| Quem | Cadeira | Agente |
+## Etapa 0 · confirmar o app (uma vez por sessão)
+
+1. `memoria.cjs recuperar`, depois `memoria.cjs resumo`. Sem memória ainda: `memoria.cjs iniciar`. Rodada ou caixa aberta de uma
+   sessão que caiu no meio? Continue essa, não abra outra.
+2. Confirme o app: `index.html` e `core.js` na raiz, versão no `index.html`, `git log --oneline -5`. Se ele falar de outro app ou a
+   pasta não for o NOX P2, pare e pergunte: o robô e o plano foram feitos para este.
+3. `robo.cjs vendor` (se a pasta de cópias não existe) e `robo.cjs testes`. Se a bateria falhar, isso já é o primeiro achado.
+4. Diga em poucas linhas: app e versão, onde roda (Chrome do PC do trabalho e celular, pelo GitHub Pages; dados no navegador; nuvem no
+   Firebase; cópia no Drive), em que pé está a memória e o que vem agora. Se ele já pediu o trabalho, siga sem esperar.
+
+## Ferramentas
+
+Rode da raiz do repositório e escreva o caminho inteiro em cada comando (variável não passa de um comando para o outro).
+
+**Memória** · `node .claude/skills/pandora/scripts/memoria.cjs <comando>`
+
+| Comando | Para quê |
+|---|---|
+| `recuperar` | traz e junta a memória gravada em outras branches do GitHub (sessões anteriores) |
+| `resumo [--completo]` | onde paramos: rodada aberta, contestados, corrigidos, a validar, abertos, decisões |
+| `rodada abrir [--tipo tribunal\|redteam\|relatorio] [--foco "…"] [--telas a,b]` · `rodada fechar <<JSON` | abre e fecha rodada |
+| `achado <<JSON` · `nota <ID> "…"` · `status <ID> <status> --por <papel> --nota "…" [--gravidade --tipo --tela]` | achados (F-…, S-…); o Juiz reclassifica no `status` |
+| `teste <<JSON` · `teclado <tela> <0-5> --obs "…"` · `decisao <<JSON` | testes (T-…), notas de teclado, decisões (D-…) |
+| `plano [ajustar <<JSON]` · `buscar "texto"` · `ver <ID>` | plano das 10 rodadas, busca, item inteiro |
+
+Status de achado: `a-validar` → `aberto` ou `rejeitado` (Juiz) → `corrigido` (quem corrigiu) → `verificado` (Juiz, depois de
+re-testar). `contestado` (Diabo) volta para o Juiz. `decidido` = o dono escolheu manter, ligado a uma decisão (`--decisao D-…`).
+
+**Robô** · `node .claude/skills/pandora/scripts/robo.cjs <modo>` (Playwright + Chromium)
+
+| Modo | Para quê |
+|---|---|
+| `testes` | bateria automática do app (`teste/testes.html`): linha de base, tem que dar tudo certo |
+| `regressao [--gravar] [--parte k/n]` | roda de novo os testes guardados (T-…) e mostra o que piorou ou melhorou |
+| `mapa '#tela' [--prep amostra]` | ordem do Tab, quantas teclas até o 1º campo, o que só funciona com mouse |
+| `tabelas '#tela' [--prep amostra]` | ↓ ↑ → ← Tab, Enter, Esc e foco depois de gravar em cada tabela (nota x/9) |
+| `sorteio [datas\|peso\|separacao\|contagem]` | ações ao acaso com regra que vale sempre (nada se perde, Ctrl+Z volta um passo, F5 guarda): [references/sorteio.md](references/sorteio.md) |
+| `cenario <arquivo.json>` | executa um cenário só com teclado; grava `rastro.md`, fotos e downloads: [references/cenarios.md](references/cenarios.md) |
+| `equipe <roteiro.json>` · `equipe sorteio [--velha publicada]` | vários PCs, pessoas e versões ao mesmo tempo, com nuvem e Drive de mentira; um livro confere que nenhum lançamento sumiu: [references/equipe.md](references/equipe.md) |
+| `vendor` | bibliotecas do app vindas do npm, quando a rede bloqueia o cdnjs (uma vez por máquina) |
+
+O robô sobe o app numa cópia com banco vazio e separado, e grava em `.tribunal/evidencias/` (fora do git; se faltar disco, apague
+pastas antigas de lá). O que fica para as próximas sessões são os cenários em `.tribunal/cenarios/`.
+
+**Caixa** · `node .claude/skills/pandora/scripts/pandora.cjs <comando>`: `proximos` diz sempre o próximo passo; `medir` e `plantar` põem
+defeitos de propósito numa cópia para ver se os testes e a equipe pegam. O resto está em [references/caixa.md](references/caixa.md).
+
+## Quem trabalha
+
+Os agentes estão em `.claude/agents/`. Os `tribunal-…` servem à rodada, os `pandora-…` às cadeiras da caixa, e o `tribunal-juiz` às duas.
+
+| Papel | Agente | Faz |
 |---|---|---|
-| 4 líderes, um por linha: dizem quem olha o quê | `L1-lider` … `L4-lider` | `pandora-lider` |
-| 5 funcionários por linha: bom, mediano, ruim, diabo, ideias | `L1-bom` `L1-medio` `L1-ruim` `L1-diabo` `L1-ideias` … | `pandora-funcionario` |
-| 4 gestores: refazem uma prova de cada um e avaliam | `L1-gestor` … | `pandora-gestor` |
-| Gestor geral: olha os gestores e os invasores | `GG` | `pandora-gestor-geral` |
-| 4 programadores, um por linha, e 1 revisor: dizem a causa e o preço antes do voto, consertam depois do sim do dono | `L1-prog` … `PR` | `pandora-programador` |
-| 5 invasores: Porta, Ladrão, Sabotador, Apagão, Caçador | `X1` … `X5` | `pandora-invasor` |
-| 4 tribunais × 4 vozes: ideia positiva, ideia negativa, contra, a favor | `T1-valor` `T1-risco` `T1-contra` `T1-favor` … | `pandora-jurado` |
-| Juiz final | você | |
-| Quem decide | o dono | |
+| Testador | `tribunal-testador` | usa as telas só com teclado e dados realistas; relata o bom e o ruim com rastro |
+| Juiz | `tribunal-juiz` | julga cada teste e cada pendência; reproduz o que for preciso; é quem marca `verificado` |
+| Auditor | `tribunal-auditor` | acha o que não funciona como deveria e passou batido |
+| Inovador | `tribunal-inovador` | ideias de teste e de melhoria, com fonte |
+| Diabo | `tribunal-diabo` | duvida do Juiz, tenta furar o que passou, força o pior cenário |
+| Red Team | `tribunal-redteam` | segurança, só na cópia local (detalhe no privado) |
+| Gestor | `tribunal-gestor` | monta e roda o turno com várias pessoas e PCs, confere se os números fecham |
+| Equipe | `tribunal-conferente` | uma pessoa do turno, no cargo pedido: usa, erra e critica o app e a pontuação com prova |
+| CEO | `tribunal-ceo` | revê cada crítica e cada falha: custo, quem perde, o que recomendar ao dono |
+| Cadeiras da caixa | `pandora-lider`, `-funcionario`, `-gestor`, `-gestor-geral`, `-programador`, `-invasor`, `-jurado` | [references/caixa.md](references/caixa.md) |
 
-| Tamanho | Cadeiras | Quando |
-|---|---|---|
-| `rapida` | 12 (uma linha, `--linhas 3`) | mudança numa parte só |
-| `media` | 29 | antes de publicar |
-| `completa` | 55 | uma vez por versão grande, ou quando o dono pedir tudo |
+Se o tipo de agente não aparecer na sessão (o criado agora só aparece na seguinte), use o `general-purpose` com: "Seu papel está em
+`.claude/agents/<agente>.md`: leia esse arquivo e siga-o." Cada agente começa do zero: mande o ID da rodada, as telas, os caminhos
+dos arquivos e as pendências dele. **No máximo 3 por vez**: a máquina é uma só, e teste com a máquina cheia dá falso alarme.
 
-A completa gasta muito do limite de uso da conta. Diga isso ao dono antes, e ofereça a média se ele não pediu "tudo".
+## Pedidos rápidos
 
-## Abrir a caixa
-
-1. **Confirme o app**: `git log --oneline -3`, versão no `index.html`, `memoria.cjs recuperar` e `resumo` (memória do Tribunal,
-   que é a mesma), `pandora.cjs regras` (o que o dono já mandou fazer sempre ou nunca). Diga em 3 linhas qual app, onde
-   roda e o tamanho da caixa. Se já existe caixa aberta, continue nela: `pandora.cjs proximos` diz onde parou.
-2. **Linha de base**: `robo.cjs testes`. Se falhar, conserte ou registre antes.
-3. **Meça a bateria automática**: `pandora.cjs medir --n 40 --semente 1`. Mostra quantos defeitos plantados os testes
-   automáticos pegam e quais escaparam. Guarde o número: ele tem de subir de caixa em caixa. (Mede só a bateria rápida, não
-   os cenários de teclado.)
-4. **Plante** (completa e média): `pandora.cjs plantar --n 8 --saida <pasta temporária>`. O gabarito vai para o privado e só o
-   Gestor geral abre. Não conte aos funcionários quantos são nem onde.
-5. **Abra**: `pandora.cjs abrir --tamanho completa --raiz <a pasta> --foco "…"`.
-
-## Rodar
-
-`pandora.cjs proximos` diz sempre quem é o próximo. Para cada cadeira, `pandora.cjs pedido <cadeira>` imprime o pedido
-pronto: mande inteiro ao agente da tabela. Se o tipo de agente não aparecer na sessão, use `general-purpose` com o mesmo
-pedido (ele já manda ler o arquivo do papel). **No máximo 3 por vez**: a máquina é uma só, e teste com a máquina cheia
-dá falso alarme.
-
-1. **Líderes** fazem o plano da linha.
-2. **Trabalho**: funcionários e invasores, sem ver o mural.
-3. **Conversa**: os diabos e os invasores leem o mural, trocam recados e tentam ataques em dupla (continue o mesmo agente com
-   `SendMessage`: "o mural abriu; siga o passo 5 do seu papel").
-4. **Gestores** refazem, juntam repetidos e avaliam. Toda avaliação começa pelo que a pessoa fez bem, com fato, e traz uma
-   correção. Se a nota for menor que 5, a pessoa refaz a missão **uma** vez com essa correção.
-5. **Gestor geral** confere os gestores, os invasores e o gabarito.
-6. **Programadores, parecer**: causa raiz (arquivo e linha), tamanho do conserto e o que ele pode quebrar. Ainda não consertam:
-   é para o tribunal votar sabendo o preço.
-7. **Tribunais**: cada voz vota sozinha. Acordo é 3 de 4; como duas vozes puxam para cada lado, 3 iguais sempre têm alguém dos
-   dois. Deu 2 a 2: segunda rodada, e só muda de voto quem trouxer fato novo.
-
-Avise o dono quando sair algo crítico, sem esperar o fim.
-
-## Juiz final
-
-Para cada item, **confira você mesmo** e dê a sentença (`pandora.cjs sentenca`, JSON com `item`, `decisao` fazer, testar ou
-nao, `motivo`, `conferi`, `regra` e, se couber, `trava`):
-
-- Não é obrigado a seguir o tribunal, mas tem de dizer por quê. Item que ficou 2 a 2 é o que mais precisa da sua mão.
-- Item sobre defeito plantado: `nao`, com o motivo "defeito plantado" (quem pegou ganha os pontos dele).
-- `regra` é a frase exata do que passa a ser feito **sem perguntar** se o dono marcar "Sempre". Estreita: "consertar na
-  versão de teste, com teste automático, falha que perde dado", e não "corrigir falhas". Sem palavra de programador: o dono lê.
-- `trava`: `publicar`, `apagar`, `pontos`, `acesso` ou `gasto`. Esses nunca viram "Sempre": perguntam toda vez.
-
-Depois, `pandora.cjs levar` passa o que foi confirmado para a memória do Tribunal (F-… ou S-…).
-
-## Entregar ao dono
-
-1. `pandora.cjs relatorio` gera o texto público e a **página de decisão** (no privado, com a parte de segurança). Mande a página
-   como arquivo ao dono; não publique.
-2. Na conversa, em ordem de importância: o que é grave e o que acontece no turno; quantos defeitos plantados a equipe pegou
-   (e o que isso diz sobre o que ela não achou); quem trabalhou melhor e por quê; o que ficou sem testar; o que só ele decide.
-   Antes de mandar, passe pelo `diabo-revisor`: nada de elogio à toa nem de "tudo certo" sem prova.
-3. Ele responde colando o texto da página ("Pandora P-01: P01-003 sempre; P01-004 nao"): grave com `pandora.cjs dono --texto "…"`.
-   **Sempre** = faz agora e nas próximas sem perguntar · **Só agora** = esta vez · **Depois** = volta na próxima caixa · **Não** =
-   não faz e não volta a propor.
-4. **Programadores consertam** só o que ele aprovou (`pandora.cjs proximos` diz qual é de quem). Cada um trabalha na sua cópia
-   (`git worktree`), mostra o teste falhando antes e passando depois, e **outro** programador revisa: ninguém revisa o próprio.
-   Voltou da revisão, conserta de novo. Você junta na branch de trabalho os que passaram, roda a bateria inteira e a prova
-   original de cada item, e chama o Juiz do Tribunal para marcar `verificado`. Item de linhas diferentes que mexe no mesmo arquivo
-   vai um depois do outro, não ao mesmo tempo.
-5. `pandora.cjs fechar`, commit de `.tribunal/` e `.claude/` (confira que nada do privado entrou) e push na branch de trabalho.
-
-Sem a resposta do dono, a caixa fica aberta. Silêncio não é aprovação.
+- **"O que já foi testado/achado?"** → `resumo` (ou `.tribunal/MEMORIA.md`), em linguagem simples.
+- **"Re-testa o que foi corrigido"** → `regressao --gravar` e o Juiz para os `corrigido`.
+- **"Corrige o F-…"** → na branch de trabalho: cenário ou teste que falha antes e passa depois, `robo.cjs testes` e `sorteio` sem falha
+  nova, versão nova (`index.html` e `sw.js`), linha em `claude/app_p2_decisoes.md`, `status F-… corrigido`.
+- **"Testa só a tela X"** → rodada com `--foco` e `--telas`, e `plano ajustar` depois.
+- **"Sumiu lançamento" / "o outro PC está diferente"** → primeiro proteger (não abrir o PC atrasado com internet, baixar as cópias),
+  depois reproduzir com `equipe`, depois recuperar no teste antes de ensinar o caminho ao dono.
+- **Resposta da página ("P01-003 sempre; P01-004 nao")** → `pandora.cjs dono --texto "…"` e siga [references/caixa.md](references/caixa.md),
+  "Entregar ao dono".
+- **"Os testes prestam?"** → `pandora.cjs medir --n 40 --semente <nova>`: quantos defeitos plantados eles pegam.
+- **"Publica"** → só com o pedido explícito; antes, mostre o que vai junto (versões, achados corrigidos, testes).
+- **"Essa ideia presta?", opinião franca, comparação com concorrentes** → skill `diabo` (mesma memória).

@@ -15,10 +15,10 @@ versão do app) ligados a uma nuvem e a um Google Drive **de mentira**, na memó
 O tempo do app anda 40 vezes mais rápido (1 minuto = 1,5 s) só nas esperas de 3 s ou mais.
 
 ```bash
-node .claude/skills/tribunal/scripts/robo.cjs equipe .tribunal/cenarios/equipe/caso-14-de-dezembro.json --passos
-node .claude/skills/tribunal/scripts/robo.cjs equipe <roteiro.json> --app publicada        # a versão que está no ar
-node .claude/skills/tribunal/scripts/robo.cjs equipe sorteio --n 12 --velha publicada      # ao acaso; metade dos sorteios com um PC desatualizado
-node .claude/skills/tribunal/scripts/robo.cjs equipe sorteio --semente 7 --so 3 --inteiro  # repete um, sem encurtar
+node .claude/skills/pandora/scripts/robo.cjs equipe .tribunal/cenarios/equipe/caso-14-de-dezembro.json --passos
+node .claude/skills/pandora/scripts/robo.cjs equipe <roteiro.json> --app publicada        # a versão que está no ar
+node .claude/skills/pandora/scripts/robo.cjs equipe sorteio --n 12 --velha publicada      # ao acaso; metade dos sorteios com um PC desatualizado
+node .claude/skills/pandora/scripts/robo.cjs equipe sorteio --semente 7 --so 3 --inteiro  # repete um, sem encurtar
 ```
 
 ### O livro (o que decide se passou)

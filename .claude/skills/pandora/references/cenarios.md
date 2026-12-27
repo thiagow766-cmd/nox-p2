@@ -9,14 +9,14 @@ separado, Firebase, Drive e login do Google bloqueados. Ele grava em `.tribunal/
 - `fotos/` (inclui `final.png`, ou `erro.png` se o robô parou) e `downloads/`.
 
 ```bash
-node .claude/skills/tribunal/scripts/robo.cjs cenario .tribunal/cenarios/C1-R03/peso-lote-completo.json
+node .claude/skills/pandora/scripts/robo.cjs cenario .tribunal/cenarios/C1-R03/peso-lote-completo.json
 ```
 
 Resultado: **PASSOU** (código 0), **FALHOU** (1) ou **ERRO DO ROBÔ** (2). Dá FALHOU quando alguma
 conferência falha, quando há erro de JavaScript na página, quando há clique de mouse num teste
 só de teclado, ou quando **não há nenhuma conferência** (o teste não prova nada).
 
-Exemplo completo que passa: `.claude/skills/tribunal/exemplos/pesagem-teclado.json`.
+Exemplo completo que passa: `.claude/skills/pandora/exemplos/pesagem-teclado.json`.
 Onde salvar: `.tribunal/cenarios/<ID da rodada>/<tela>-<assunto>.json` (ex.: `C1-R03/peso-lote-completo.json`).
 
 ## Estrutura
@@ -111,12 +111,12 @@ conferência passou. Sinais de alerta: `⚠fora da tela`, `⚠sem marca de foco`
 ## Outros modos do robô
 
 ```bash
-node .claude/skills/tribunal/scripts/robo.cjs mapa '#peso' --prep amostra       # ordem do Tab, 1º campo da tela, o que só funciona com mouse
-node .claude/skills/tribunal/scripts/robo.cjs tabelas '#peso' --prep amostra    # ↓ ↑ → ← Tab Enter Esc em cada tabela, nota x/9
-node .claude/skills/tribunal/scripts/robo.cjs testes                           # bateria automática do app (teste/testes.html)
-node .claude/skills/tribunal/scripts/robo.cjs regressao [T-001|peso] [--gravar] # roda de novo os testes guardados e compara
-node .claude/skills/tribunal/scripts/robo.cjs sorteio [peso] [--semente 7]     # sequências ao acaso com regra fixa (ver sorteio.md)
-node .claude/skills/tribunal/scripts/robo.cjs vendor                           # bibliotecas do npm quando o cdnjs está bloqueado
+node .claude/skills/pandora/scripts/robo.cjs mapa '#peso' --prep amostra       # ordem do Tab, 1º campo da tela, o que só funciona com mouse
+node .claude/skills/pandora/scripts/robo.cjs tabelas '#peso' --prep amostra    # ↓ ↑ → ← Tab Enter Esc em cada tabela, nota x/9
+node .claude/skills/pandora/scripts/robo.cjs testes                           # bateria automática do app (teste/testes.html)
+node .claude/skills/pandora/scripts/robo.cjs regressao [T-001|peso] [--gravar] # roda de novo os testes guardados e compara
+node .claude/skills/pandora/scripts/robo.cjs sorteio [peso] [--semente 7]     # sequências ao acaso com regra fixa (ver sorteio.md)
+node .claude/skills/pandora/scripts/robo.cjs vendor                           # bibliotecas do npm quando o cdnjs está bloqueado
 ```
 
 Opções gerais: `--largura`, `--altura`, `--tema escuro`, `--relogio 2026-12-18T23:40:00`, `--json`.

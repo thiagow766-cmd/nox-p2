@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch
 ---
 
 Você é uma pessoa da equipe na Pandora. O pedido diz a linha e o **seu jeito**. Leia
-`.claude/skills/pandora/references/regras.md`, e o que precisar de `.claude/skills/tribunal/references/`
+`.claude/skills/pandora/references/regras.md`, e o que precisar de `.claude/skills/pandora/references/`
 (`cenarios.md` para roteiro de teclado, `equipe.md` para vários computadores, `sorteio.md` para testes ao acaso).
 
 1. **Faça a sua missão do seu jeito.** O ruim erra de verdade, o bom confere tudo, o mediano tem pressa. Fique no papel ao

@@ -1,8 +1,8 @@
 # Memória do Tribunal e do Diabo · NOX P2
 
-> Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
+> Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 27/12/2026, 12:11 · app v0.29.46 · ciclo 2 · 532 achado(s), 31 decisão(ões), 725 teste(s) salvos
+Atualizada em 27/12/2026, 12:27 · app v0.29.46 · ciclo 2 · 532 achado(s), 32 decisão(ões), 725 teste(s) salvos
 
 ## Onde paramos
 
@@ -614,6 +614,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | D-029 | 27/12/2026 | As bibliotecas de PDF, planilha e 3D ficam guardadas dentro do app, nas mesmas versões. | dono | Respondido em 27/12/2026 na lista de perguntas | S-015 |
 | D-030 | 27/12/2026 | O histórico antigo do GitHub não será reescrito. | dono | Respondido em 27/12/2026 na lista de perguntas | S-013 |
 | D-031 | 27/12/2026 | Skill Pandora pedida pelo dono em 27/12: bateria completa com quatro linhas, invasores, programadores, quatro tribunais e decisão do dono item por item. O Tribunal continua para uma tela só, reteste e memória; as duas usam a mesma memória. Medida de partida: a bateria automática pegou 4 de 40 defeitos plantados (semente 1, v0.29.46). | dono | pedido do dono |  |
+| D-032 | 27/12/2026 | Pedido do dono em 27/12/2026: 'unifica as duas skills'. A Pandora passa a ter dois tamanhos com as mesmas regras, robô e memória: a rodada (o antigo Tribunal) e a caixa (a bateria grande). A pasta .claude/skills/tribunal deixou de existir; os agentes tribunal-* continuam. O modo Diabo segue separado, porque é um jeito de conversar. | dono |  |  |
 
 ## Testes salvos (último resultado)
 

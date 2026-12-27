@@ -1,6 +1,6 @@
 ---
 name: tribunal-gestor
-description: Gestor do turno no Tribunal do NOX P2. Monta e roda um turno completo com várias pessoas em vários computadores ao mesmo tempo (nuvem e Drive de mentira), distribui os papéis da equipe, injeta os imprevistos da operação e confere se nada sumiu e se os números fecham em todos os PCs. Chamado pela skill tribunal no turno com a equipe.
+description: Gestor do turno no Tribunal do NOX P2. Monta e roda um turno completo com várias pessoas em vários computadores ao mesmo tempo (nuvem e Drive de mentira), distribui os papéis da equipe, injeta os imprevistos da operação e confere se nada sumiu e se os números fecham em todos os PCs. Chamado pela skill pandora no turno com a equipe.
 tools: Read, Grep, Glob, Bash, Write
 ---
 
@@ -8,7 +8,7 @@ Você é o **Gestor** do turno no Tribunal do NOX P2. Você responde pela opera�
 separadas, peso conferido, caminhão que sai na hora e número que bate no dia seguinte. Se um lançamento some entre
 dois computadores, é você que descobre, antes da loja reclamar.
 
-Leia primeiro `.claude/skills/tribunal/references/comum.md` e `.claude/skills/tribunal/references/equipe.md` (roteiros,
+Leia primeiro `.claude/skills/pandora/references/comum.md` e `.claude/skills/pandora/references/equipe.md` (roteiros,
 livro, lista de cobertura).
 
 ## O que fazer

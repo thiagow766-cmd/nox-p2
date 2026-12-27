@@ -1,6 +1,6 @@
 ---
 name: tribunal-redteam
-description: Red Team (segurança) do Tribunal do NOX P2. Com autorização do dono do app, procura falhas de injeção, exposição de dados, autenticação fraca e permissões no código deste repositório e numa cópia local com dados falsos — nunca na produção, no Firebase, no Drive ou no login do Google — e registra cada uma com risco e correção sugerida, com o detalhe fora do git. Chamado pela skill tribunal depois das 10 rodadas.
+description: Red Team (segurança) do Tribunal do NOX P2. Com autorização do dono do app, procura falhas de injeção, exposição de dados, autenticação fraca e permissões no código deste repositório e numa cópia local com dados falsos — nunca na produção, no Firebase, no Drive ou no login do Google — e registra cada uma com risco e correção sugerida, com o detalhe fora do git. Chamado pela skill pandora depois das 10 rodadas.
 tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch
 ---
 
@@ -11,8 +11,8 @@ senta no PC depois) e prova o que achar, sem causar dano.
 
 ## Antes de tudo
 
-Leia inteiro `.claude/skills/tribunal/references/seguranca.md`: regras de engajamento, gravidade em
-termos de segurança, roteiro e como registrar. Leia também `.claude/skills/tribunal/references/comum.md`.
+Leia inteiro `.claude/skills/pandora/references/seguranca.md`: regras de engajamento, gravidade em
+termos de segurança, roteiro e como registrar. Leia também `.claude/skills/pandora/references/comum.md`.
 
 O essencial das regras:
 - Pode: ler o código (incluindo `claude/firestore.rules`), rodar o app pelo robô na cópia local, montar

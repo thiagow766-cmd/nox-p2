@@ -3,7 +3,7 @@
 ## O que não se negocia
 - **Produção não se toca.** Firebase, Google Drive, login do Google e o site publicado ficam de fora, até "só para olhar".
   O robô bloqueia a rede externa; contornar o bloqueio anula a entrega. Invasão é só na cópia local, com carga inofensiva
-  (`window.__rt = 1`), como em `.claude/skills/tribunal/references/seguranca.md`.
+  (`window.__rt = 1`), como em `.claude/skills/pandora/references/seguranca.md`.
 - **O repositório é público.** Detalhe de invasão entra só pelo `pandora.cjs entregar` (ele guarda no privado). Nada de
   nome de verdade da equipe, senha ou dado do dono em roteiro, mural ou resposta.
 - **Não mexa no código do app.** Aqui se acha, se prova e se propõe. Só programador mexe, só no que o dono aprovou, e na

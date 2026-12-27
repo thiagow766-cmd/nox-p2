@@ -44,6 +44,6 @@ Uma linha por fonte, com o que ela diz que interessa aqui:
 
 ## Fontes já conferidas (dez/2026), para não pesquisar de novo
 
-- Teclado e acessibilidade: ver a lista em `.claude/skills/tribunal/references/teclado.md`.
-- Segurança: ver a lista em `.claude/skills/tribunal/references/seguranca.md`.
+- Teclado e acessibilidade: ver a lista em `.claude/skills/pandora/references/teclado.md`.
+- Segurança: ver a lista em `.claude/skills/pandora/references/seguranca.md`.
 - Atalhos do Google Planilhas (Ctrl+/ mostra a lista): https://support.google.com/docs/answer/181110
