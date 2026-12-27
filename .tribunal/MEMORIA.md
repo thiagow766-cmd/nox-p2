@@ -2,14 +2,14 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 26/12/2026, 21:59 · app v0.29.41 · ciclo 2 · 494 achado(s), 24 decisão(ões), 706 teste(s) salvos
+Atualizada em 26/12/2026, 22:17 · app v0.29.41 · ciclo 2 · 496 achado(s), 24 decisão(ões), 706 teste(s) salvos
 
 ## Onde paramos
 
 - **Última fechada:** C2-R01 · Reteste da v0.29.41 às cegas e dos consertos. A perda do turno ao sair na tela de entrar foi publicada na v0.29.42; as outras correções (v0.29.43 e v0.29.44) estão na branch de trabalho, à espera do dono. Bateria: 607 de 633 passam; 23 falhas já registradas no app.
 - **Rodadas do Tribunal no ciclo:** 1 de 10 · próxima: R02 (Pedidos de atacado + Empilhador + Separação das lojas)
 
-## Corrigidos aguardando re-teste (150)
+## Corrigidos aguardando re-teste (145)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -133,10 +133,6 @@ Atualizada em 26/12/2026, 21:59 · app v0.29.41 · ciclo 2 · 494 achado(s), 24 
 | F-295 | média | Pallets 3D | não funciona como deveria | Pallets 3D: 0, 100 ou número negativo no caminhão são ignorados sem aviso, e 1.5 vira caminhão de 1 palete | corrigido | C1-R11 |
 | F-297 | média | Triagem | navegação por teclado | Triagem: Ctrl+Enter em produto com 'faltam N cx' deixa o cursor no botão Peso, a 24 Tab das Caixas que desceram | corrigido | C1-R11 |
 | F-298 | média | Empilhador | navegação por teclado | Empilhador: são 43 Tab do alto da tela até '+ Ajudante', com só 14 produtos | corrigido | C1-R11 |
-| F-472 | média | Triagem | não funciona como deveria | Data do Turno: Ctrl+Z não separa de novo dois lançamentos iguais do próprio turno que viraram um só | corrigido | C2-R01 |
-| F-473 | média | Triagem | não funciona como deveria | Data do Turno: o que a pessoa apagou de propósito volta quando a data muda, sem nenhum aviso | corrigido | C2-R01 |
-| F-474 | média | Contagem de paletes | não funciona como deveria | Contagem: depois de desfazer a data, o Ctrl+Z não devolve a única linha do Frigorífico nem o "Conferido por" apagados | corrigido | C2-R01 |
-| F-475 | média | Contagem de paletes | não funciona como deveria | Contagem: "Tirar viagem" com a data errada leva embora o caminhão de outro turno que estava na viagem de baixo | corrigido | C2-R01 |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | corrigido | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | corrigido | C1-R01 |
 | F-022 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | layout / visual | Caminho no alto mostra pedaço do contador do menu: 'Turno / Empilhador 0/' e 'Turno / Pesagem 0/' | corrigido | C1-R01 |
@@ -162,7 +158,6 @@ Atualizada em 26/12/2026, 21:59 · app v0.29.41 · ciclo 2 · 494 achado(s), 24 
 | F-291 | baixa | Modo TV | layout / visual | Modo TV em 1366x768: o mapa de calor das 32 lojas encolhe para letra de cerca de 10 px, difícil de ler numa TV | corrigido | C1-R11 |
 | F-299 | baixa | Segurança e login | não funciona como deveria | Tela travada pelo Alt+L diz 'Ficou 15 minutos sem uso', mesmo tendo sido travada na hora | corrigido | C1-R11 |
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
-| F-476 | baixa | Triagem | não funciona como deveria | Data do Turno: linha do Frigorífico que troca de nome em outro dia volta ao lado da linha da mesma pessoa, sem aviso | corrigido | C2-R01 |
 
 ## A validar pelo Juiz (7)
 
@@ -176,7 +171,7 @@ Atualizada em 26/12/2026, 21:59 · app v0.29.41 · ciclo 2 · 494 achado(s), 24 
 | F-404 | média | Segurança e login | acréscimo para ficar mais eficiente | Tela de entrar: voltar ao campo em que a pessoa estava, avisar Caps Lock, ter 'Mostrar senha' e dizer quantos segundos faltam na espera | a-validar | C2-R01 |
 | F-425 | média | Relatórios | ideia de teste | Decidir e testar: produto de peso fixo entra em 'kg enviados' do Relatório, mas não no KG da Expedição (140 kg enviados e Peso 0 no mesmo relatório) | a-validar | C2-R01 |
 
-## Abertos (19)
+## Abertos (22)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -194,13 +189,16 @@ Atualizada em 26/12/2026, 21:59 · app v0.29.41 · ciclo 2 · 494 achado(s), 24 
 | F-149 | média | Folhas e PDFs | organização da tela | Folhas e PDFs: o botão 'Baixar PDF do dia (tudo)' não leva a Folha de separação, e quem imprime por ele pode ficar sem ela | aberto | C1-R04 |
 | F-274 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | T-367 passou mas não prova que o turno grava os números certos: confere presença e somas, não os valores digitados | aberto | C1-R10 |
 | F-395 | média | Inventário | não funciona como deveria | Inventário: trocar para um código que o app não conhece mantém o nome do produto antigo | aberto | C2-R01 |
+| F-473 | média | Triagem | não funciona como deveria | Data do Turno: o que a pessoa apagou de propósito volta quando a data muda, sem nenhum aviso | aberto | C2-R01 |
+| F-477 | média | Triagem | não funciona como deveria | Data do Turno: dois lançamentos iguais do turno viram um; se ele é corrigido antes do Ctrl+Z da data, o outro some sem aviso | aberto | C2-R01 |
 | F-052 | baixa | Triagem | layout / visual | Triagem: o botão 'Nunca separar' de cada cartão cai numa linha sozinho, embaixo da caixinha de marcar e com o visual padrão do navegador; cada cartão fica uns 40 px mais alto | aberto | C1-R01 |
 | F-127 | baixa | Memória de cálculo | ideia de teste | Memória em Word: conferir no Word de verdade loja com mais de 10 lotes (quebra de página e legenda) | aberto | C1-R03 |
 | F-174 | baixa | Expedição | ideia de teste | Testar: trazer de volta pelo app a planilha que o próprio app gerou | aberto | C1-R05 |
 | F-396 | baixa | Expedição | não funciona como deveria | Importar o mesmo arquivo de memória duas vezes não soma de novo, mas diz '1 loja(s) lançada(s)' | aberto | C2-R01 |
 | F-453 | baixa | Banco de tara e paletização | acréscimo para ficar mais eficiente | Turno perdido: fechar a pergunta com Esc e apertar F5 sem mudar nada faz ela voltar, a cada F5 | aberto | C2-R01 |
+| F-478 | baixa | Triagem | não funciona como deveria | Aviso da troca de data some em 9 segundos, mesmo com cinco frases e instruções | aberto | C2-R01 |
 
-## Verificados (corrigidos e re-testados) (285)
+## Verificados (corrigidos e re-testados) (289)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -447,6 +445,9 @@ Atualizada em 26/12/2026, 21:59 · app v0.29.41 · ciclo 2 · 494 achado(s), 24 
 | F-462 | média | Triagem | não funciona como deveria | Data do Turno: o Conferido por do turno some quando o outro dia já tem outro nome, e o Ctrl+Z não devolve | verificado | C2-R01 |
 | F-463 | média | Triagem | não funciona como deveria | Data do Turno: número que o turno corrigiu para o mesmo do outro turno não vai junto, sem aviso | verificado | C2-R01 |
 | F-467 | média | Triagem | não funciona como deveria | Data do Turno: o Ctrl+Z não devolve a linha do Frigorífico quando a mesma pessoa tem outra linha no dia | verificado | C2-R01 |
+| F-472 | média | Triagem | não funciona como deveria | Data do Turno: Ctrl+Z não separa de novo dois lançamentos iguais do próprio turno que viraram um só | verificado | C2-R01 |
+| F-474 | média | Contagem de paletes | não funciona como deveria | Contagem: depois de desfazer a data, o Ctrl+Z não devolve a única linha do Frigorífico nem o "Conferido por" apagados | verificado | C2-R01 |
+| F-475 | média | Contagem de paletes | não funciona como deveria | Contagem: "Tirar viagem" com a data errada leva embora o caminhão de outro turno que estava na viagem de baixo | verificado | C2-R01 |
 | F-005 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Esc não desfaz o que foi digitado no campo (Pesagem) | verificado | - |
 | F-069 | baixa | Pedidos de atacado | layout / visual | Pedidos de atacado: o campo Cód. interno é estreito e corta o código de 13 dígitos ('78900000000…') — para conferir o código é preciso entrar no campo e andar com as setas | verificado | C1-R02 |
 | F-080 | baixa | Separação das lojas | acréscimo para ficar mais eficiente | Separação: F5 volta o filtro 'Loja' para 'Todas' — quem estava numa loja recomeça do topo da lista e precisa escolher a loja de novo | verificado | C1-R02 |
@@ -489,6 +490,7 @@ Atualizada em 26/12/2026, 21:59 · app v0.29.41 · ciclo 2 · 494 achado(s), 24 
 | F-468 | baixa | Triagem | não funciona como deveria | Data do Turno: aviso "Ficou só em…" aparece depois que a pessoa já desfez a troca com Ctrl+Z | verificado | C2-R01 |
 | F-469 | baixa | Contagem de paletes | não funciona como deveria | Contagem: linha do Frigorífico gravada antes desta versão não aceita Ctrl+Z depois de trocar a data e voltar | verificado | C2-R01 |
 | F-470 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Sorteio: alarme falso com PageUp na Contagem, e o modelo do Frigorífico copia a regra que faz o Ctrl+Z errar | verificado | C2-R01 |
+| F-476 | baixa | Triagem | não funciona como deveria | Data do Turno: linha do Frigorífico que troca de nome em outro dia volta ao lado da linha da mesma pessoa, sem aviso | verificado | C2-R01 |
 
 ## Decididos (o usuário escolheu manter) (5)
 
@@ -1257,7 +1259,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-682 | Triagem | Data do Turno: mesmo número no dia do meio, segunda correção leva o número do turno | passou | válido | - | .tribunal/cenarios/C2-R01/u-mesmo-numero-terceiro-dia.json |
 | T-683 | Triagem | Data do Turno: mesmo número nos dois dias, Ctrl+Z devolve o número do turno | passou | válido | - | .tribunal/cenarios/C2-R01/u-mesmo-numero-ctrlz.json |
 | T-684 | Triagem | Data do Turno: linha do Frigorífico de outro turno não vai junto | passou | válido | - | .tribunal/cenarios/C2-R01/u-frigorifico-de-outro.json |
-| T-685 | Contagem de paletes | Contagem: três Ctrl+Z seguidos voltam um por vez, com o cursor no campo | passou | válido com ressalva | - | .tribunal/cenarios/C2-R01/contagem-ctrlz-seguido.json |
+| T-685 | Contagem de paletes | Contagem: três Ctrl+Z seguidos voltam um por vez, com o cursor no campo | passou | válido | - | .tribunal/cenarios/C2-R01/contagem-ctrlz-seguido.json |
 | T-686 | Separação das lojas | Separação: marcar e recarregar na hora não perde a marca | passou | válido | - | .tribunal/cenarios/C2-R01/sep-marca-f5-na-hora.json |
 | T-687 | Triagem | Data do Turno: o Conferido por que não coube fica no dia antigo | passou | válido | - | .tribunal/cenarios/C2-R01/u-conferido-por-fica.json |
 | T-688 | Triagem | Data do Turno: ✕ na linha de cima do Frigorífico não faz sumir a linha do turno | passou | válido | - | .tribunal/cenarios/C2-R01/u-frig-x-linha-de-cima.json |
@@ -1272,13 +1274,13 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-697 | Contagem de paletes | Data do Turno: o aviso de valor igual não aparece depois do Ctrl+Z na Contagem | passou | válido | - | .tribunal/cenarios/C2-R01/u-aviso-igual-depois-do-ctrlz.json |
 | T-698 | Contagem de paletes | Contagem: Ctrl+Z desfaz a edição em linha gravada por versão antiga, depois de trocar e desfazer a data | passou | válido | - | .tribunal/cenarios/C2-R01/u-frig-linha-antiga-ctrlz.json |
 | T-699 | Triagem | Data do Turno: linha igual corrigida em outro dia não troca a do outro turno | passou | válido | - | .tribunal/cenarios/C2-R01/u-frig-igual-corrigida-em-outro-dia.json |
-| T-700 | Triagem | Data do Turno: o aviso diz que voltou a linha de outro turno apagada com a data errada | passou | - | - | .tribunal/cenarios/C2-R01/u-aviso-voltou-o-apagado.json |
-| T-701 | Contagem de paletes | Contagem: Ctrl+Z devolve a única linha do Frigorífico depois de trocar e desfazer a data | passou | - | - | .tribunal/cenarios/C2-R01/u-ctrlz-contagem-linha-unica.json |
-| T-702 | Contagem de paletes | Contagem: Ctrl+Z devolve o Conferido por depois de trocar e desfazer a data | passou | - | - | .tribunal/cenarios/C2-R01/u-ctrlz-contagem-conferido-por.json |
-| T-703 | Contagem de paletes | Contagem: Tirar viagem não empurra o caminhão de outro turno | passou | - | - | .tribunal/cenarios/C2-R01/u-tirar-viagem-com-caminhao-do-outro.json |
-| T-704 | Triagem | Data do Turno: linha que trocou de nome em outro dia é comparada com as do dia, com aviso | passou | - | - | .tribunal/cenarios/C2-R01/u-frig-troca-nome-em-outro-dia.json |
-| T-705 | Triagem | Data do Turno: Ctrl+Z separa duas linhas iguais do próprio turno | passou | - | - | .tribunal/cenarios/C2-R01/u-frig-ctrlz-separa-iguais.json |
-| T-706 | Contagem de paletes | Contagem: Ctrl+Z seguido volta um por vez mesmo com o app devolvendo o cursor ao campo | passou | - | - | .tribunal/cenarios/C2-R01/contagem-ctrlz-cursor-no-campo.json |
+| T-700 | Triagem | Data do Turno: o aviso diz que voltou a linha de outro turno apagada com a data errada | passou | válido | - | .tribunal/cenarios/C2-R01/u-aviso-voltou-o-apagado.json |
+| T-701 | Contagem de paletes | Contagem: Ctrl+Z devolve a única linha do Frigorífico depois de trocar e desfazer a data | passou | válido | - | .tribunal/cenarios/C2-R01/u-ctrlz-contagem-linha-unica.json |
+| T-702 | Contagem de paletes | Contagem: Ctrl+Z devolve o Conferido por depois de trocar e desfazer a data | passou | válido | - | .tribunal/cenarios/C2-R01/u-ctrlz-contagem-conferido-por.json |
+| T-703 | Contagem de paletes | Contagem: Tirar viagem não empurra o caminhão de outro turno | passou | válido | - | .tribunal/cenarios/C2-R01/u-tirar-viagem-com-caminhao-do-outro.json |
+| T-704 | Triagem | Data do Turno: linha que trocou de nome em outro dia é comparada com as do dia, com aviso | passou | válido | - | .tribunal/cenarios/C2-R01/u-frig-troca-nome-em-outro-dia.json |
+| T-705 | Triagem | Data do Turno: Ctrl+Z separa duas linhas iguais do próprio turno | passou | válido | - | .tribunal/cenarios/C2-R01/u-frig-ctrlz-separa-iguais.json |
+| T-706 | Contagem de paletes | Contagem: Ctrl+Z seguido volta um por vez mesmo com o app devolvendo o cursor ao campo | passou | válido com ressalva | - | .tribunal/cenarios/C2-R01/contagem-ctrlz-cursor-no-campo.json |
 
 ## Teclado por tela (nota 0 a 5)
 

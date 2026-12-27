@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T00:59:52.459Z",
+ "atualizado": "2026-12-27T01:17:24.973Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -24193,11 +24193,11 @@
    "tela": "triagem",
    "titulo": "Data do Turno: Ctrl+Z não separa de novo dois lançamentos iguais do próprio turno que viraram um só",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "claude",
    "rodada": "C2-R01",
    "criado": "2026-12-27T00:11:48.187Z",
-   "atualizado": "2026-12-27T00:59:51.228Z",
+   "atualizado": "2026-12-27T01:17:24.063Z",
    "historico": [
     {
      "quando": "2026-12-27T00:11:48.187Z",
@@ -24226,6 +24226,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "o Ctrl+Z da data separa os dois lançamentos iguais do turno: um volta com a data e o outro continua no dia; vale também para loja, caminhão, Conferido por e Expedição. Evidência certa: rastro y-iguais-do-turno do Juiz (a semente 303 já passa)"
+    },
+    {
+     "quando": "2026-12-27T01:17:24.063Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "d94383c: T-705 passa. Em loja, caminhão, Conferido por, FIFO, KG e linha do Frigorífico, com 17/12 aberto e fechado (KG só aberto): o Ctrl+Z separa os dois, também depois de ir a 17/12 de novo e de passar por 18/12. Com F5 no meio não há passo para desfazer e nada some. Se o valor é trocado entre a junção e o Ctrl+Z, ainda some um: achado novo."
     }
    ],
    "esperado": "a CAR 1 volta para 20/12 e a de 17/12 continua",
@@ -24238,11 +24246,11 @@
    "tela": "triagem",
    "titulo": "Data do Turno: o que a pessoa apagou de propósito volta quando a data muda, sem nenhum aviso",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "aberto",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T00:40:33.046Z",
-   "atualizado": "2026-12-27T00:59:51.333Z",
+   "atualizado": "2026-12-27T01:17:24.483Z",
    "historico": [
     {
      "quando": "2026-12-27T00:40:33.046Z",
@@ -24265,6 +24273,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "o aviso diz o que voltou, em que dia, e como apagar de vez"
+    },
+    {
+     "quando": "2026-12-27T01:17:24.483Z",
+     "de": "corrigido",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "d94383c: conserto parcial. Avisa para linha do Frigorífico, caminhão inteiro, Conferido por, KG e loja sem nome. Não avisa no caso mais comum: 18/12 tem loja 1 com 9 paletes e nome ANA; apagar só o número e mudar para 19/12. Os 9 voltam em 18/12, 19/12 ganha a loja 1 com o nome ANA e sem número, e o aviso só diz \"Foi junto para 19/12/2026: nomes da Contagem\". O mesmo ao apagar só a placa do caminhão ou só o número da linha do Frigorífico. Causa: o que sobrou do lugar conta como do turno e vai junto, então devolverApagado não vê falta. O texto novo cabe, e o caminho que ele ensina funciona (y-apagar-de-vez); melhor dizer \"use o Dia do turno da Contagem\". Prova: .tribunal/evidencias/C2-R01-juiz/d94383c/rastro-y-voltou-numero-da-loja-v45j.md e .tribunal/evidencias/C2-R01-juiz/d94383c/av2.js"
     }
    ],
    "ref": [
@@ -24282,11 +24298,11 @@
    "tela": "contagem",
    "titulo": "Contagem: depois de desfazer a data, o Ctrl+Z não devolve a única linha do Frigorífico nem o \"Conferido por\" apagados",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T00:40:33.250Z",
-   "atualizado": "2026-12-27T00:59:51.455Z",
+   "atualizado": "2026-12-27T01:17:24.166Z",
    "historico": [
     {
      "quando": "2026-12-27T00:40:33.250Z",
@@ -24309,6 +24325,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "para o Ctrl+Z, campo vazio e campo ausente são a mesma coisa"
+    },
+    {
+     "quando": "2026-12-27T01:17:24.166Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "d94383c: T-701 e T-702 passam. Quando outro pôs outro valor depois, o Ctrl+Z ainda recusa e não escreve por cima (lista do Frigorífico e Conferido por). Vazio igual a ausente poderia recriar registro apagado em outra tela; na Pesagem não acontece, porque importar outra pré zera os passos."
     }
    ],
    "ref": [
@@ -24327,11 +24351,11 @@
    "tela": "contagem",
    "titulo": "Contagem: \"Tirar viagem\" com a data errada leva embora o caminhão de outro turno que estava na viagem de baixo",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T00:40:33.455Z",
-   "atualizado": "2026-12-27T00:59:51.559Z",
+   "atualizado": "2026-12-27T01:17:24.266Z",
    "historico": [
     {
      "quando": "2026-12-27T00:40:33.455Z",
@@ -24354,6 +24378,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "a viagem vazia não sai quando dali para baixo há caminhão de outro turno, e o app diz por quê"
+    },
+    {
+     "quando": "2026-12-27T01:17:24.266Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "d94383c: T-703 passa. Sorteio do Juiz com Tirar viagem, sementes 58 e 9: 500 sequências, 0 falha; a semente 58 falhava na d539b70."
     }
    ],
    "ref": [
@@ -24371,11 +24403,11 @@
    "tela": "triagem",
    "titulo": "Data do Turno: linha do Frigorífico que troca de nome em outro dia volta ao lado da linha da mesma pessoa, sem aviso",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T00:40:33.672Z",
-   "atualizado": "2026-12-27T00:59:51.699Z",
+   "atualizado": "2026-12-27T01:17:24.380Z",
    "historico": [
     {
      "quando": "2026-12-27T00:40:33.672Z",
@@ -24398,6 +24430,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "a linha que mudou de nome em outro dia volta a ser comparada com as do dia, com aviso"
+    },
+    {
+     "quando": "2026-12-27T01:17:24.380Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "d94383c: T-704 passa. Conservação com a regra apertada: 2.000 sequências, nenhuma linha foi sem poder; a semente 58 modo d falhava na d539b70. Uma diferença na semente 41 modo d é limite do modelo do Juiz, não do app."
     }
    ],
    "ref": [
@@ -24408,6 +24448,78 @@
    "obtido": "Entra em 18/12, sem aviso.",
    "evidencia": ".tribunal/evidencias/C2-R01-juiz/d539b70/rastro-y-linha-ganha-nome-em-outro-dia-v45i.md; .tribunal/evidencias/C2-R01-juiz/d539b70/conserva3.js (modo d, semente 58)",
    "sugestao": "Em livre(), exigir também que o nome seja o de quando ela esteve lá."
+  },
+  {
+   "id": "F-477",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Data do Turno: dois lançamentos iguais do turno viram um; se ele é corrigido antes do Ctrl+Z da data, o outro some sem aviso",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-27T01:17:24.597Z",
+   "atualizado": "2026-12-27T01:17:24.729Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T01:17:24.597Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T01:17:24.729Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "reproduzido pelo Juiz duas vezes, só com o teclado na parte testada; o estado de partida foi preparado por código. Igual na d539b70"
+    }
+   ],
+   "ref": [
+    "F-472"
+   ],
+   "detalhe": "Resto do F-472. BIA 5 deixada em 17/12 e outra BIA 5 em 19/12. Data para 17/12 com Levar: vira uma só. Na Contagem, trocar 5 por 6. Ctrl+Z na Triagem: 17/12 fica com BIA 6 e 19/12 sem BIA. O aviso diz \"Desfeito\". O mesmo com loja, caminhão, Conferido por, FIFO e KG. Com 17/12 fechado o 6 vai para 19/12 e o 5 fica, certo. Raro: não segura a publicação.",
+   "esperado": "19/12 volta a ter a BIA 5, ou o aviso diz que ela não voltou.",
+   "obtido": "Some um lançamento, com \"Desfeito\".",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/d94383c/rastro-y-iguais-muda-e-desfaz-data-v45j.md; .tribunal/evidencias/C2-R01-juiz/d94383c/j472.js",
+   "sugestao": "Em semDeixado, quando o lugar está em junto mas o valor mudou, devolver ao outro dia o valor guardado em diaDeixado; ou só dizer no aviso."
+  },
+  {
+   "id": "F-478",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Aviso da troca de data some em 9 segundos, mesmo com cinco frases e instruções",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-27T01:17:24.862Z",
+   "atualizado": "2026-12-27T01:17:24.973Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T01:17:24.862Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T01:17:24.973Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "medido pelo Juiz na tela, com o texto real; o tempo vem de aviso() em ui.js"
+    }
+   ],
+   "ref": [
+    "F-473"
+   ],
+   "detalhe": "Com tudo junto (foi junto, ficou o dele, ficou só em, voltou em), o aviso tem 9 linhas e mais de 80 palavras. Cabe na tela em 1366 e em 1024 e nada é cortado, mas some em 9 segundos, e não há onde ler de novo.",
+   "esperado": "Tempo para ler, ou jeito de reabrir.",
+   "obtido": "9 segundos, qualquer que seja o tamanho.",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/d94383c/aviso-todos-1366.png; .tribunal/evidencias/C2-R01-juiz/d94383c/aviso473.js",
+   "sugestao": "Em aviso(), tempo pelo tamanho do texto (por exemplo, 9 s mais 1 s a cada 3 palavras além de 25), ou uma frase por linha."
   }
  ],
  "decisoes": [
@@ -65057,6 +65169,13 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Passa na d539b70 e falha na d06641b. Agora só teclado: a ressalva antiga sai. Ressalva nova: com o Tab até um botão, o cursor fica no botão e o app não o devolve ao campo; prova o F-450, mas deixou de provar o F-459, ao contrário do que o objetivo diz. Guardar a versão anterior num cenário separado para o F-459 e tirar do objetivo o trecho do cursor."
+    },
+    {
+     "quando": "2026-12-27T01:17:23.967Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Passa na d94383c. Só teclado, e o objetivo agora diz só o que prova (F-450). O F-459 passou para o T-706."
     }
    ],
    "achados": [
@@ -65065,10 +65184,10 @@
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Passa na d539b70 e falha na d06641b. Agora só teclado: a ressalva antiga sai. Ressalva nova: com o Tab até um botão, o cursor fica no botão e o app não o devolve ao campo; prova o F-450, mas deixou de provar o F-459, ao contrário do que o objetivo diz. Guardar a versão anterior num cenário separado para o F-459 e tirar do objetivo o trecho do cursor."
+    "juiz": "válido",
+    "obs": "Passa na d94383c. Só teclado, e o objetivo agora diz só o que prova (F-450). O F-459 passou para o T-706."
    },
-   "atualizado": "2026-12-27T00:49:56.899Z"
+   "atualizado": "2026-12-27T01:17:23.967Z"
   },
   {
    "id": "T-686",
@@ -65552,6 +65671,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+    },
+    {
+     "quando": "2026-12-27T01:17:22.849Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado na d94383c (passa) e na d539b70 (falha na conferência certa). Só teclado. Exige a linha de volta e o aviso. Só cobre o Frigorífico; o número da loja com nome continua sem aviso (F-473)."
     }
    ],
    "achados": [
@@ -65560,10 +65686,10 @@
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+    "juiz": "válido",
+    "obs": "Rodado na d94383c (passa) e na d539b70 (falha na conferência certa). Só teclado. Exige a linha de volta e o aviso. Só cobre o Frigorífico; o número da loja com nome continua sem aviso (F-473)."
    },
-   "atualizado": "2026-12-27T00:59:51.803Z"
+   "atualizado": "2026-12-27T01:17:22.849Z"
   },
   {
    "id": "T-701",
@@ -65578,6 +65704,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+    },
+    {
+     "quando": "2026-12-27T01:17:23.008Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado na d94383c (passa) e na d539b70 (falha na conferência certa). Só teclado. Confere a lista inteira."
     }
    ],
    "achados": [
@@ -65586,10 +65719,10 @@
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+    "juiz": "válido",
+    "obs": "Rodado na d94383c (passa) e na d539b70 (falha na conferência certa). Só teclado. Confere a lista inteira."
    },
-   "atualizado": "2026-12-27T00:59:51.904Z"
+   "atualizado": "2026-12-27T01:17:23.008Z"
   },
   {
    "id": "T-702",
@@ -65604,6 +65737,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+    },
+    {
+     "quando": "2026-12-27T01:17:23.161Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado na d94383c (passa) e na d539b70 (falha na conferência certa). Só teclado. Confere apagado, devolvido e desfeito, passo a passo."
     }
    ],
    "achados": [
@@ -65612,10 +65752,10 @@
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+    "juiz": "válido",
+    "obs": "Rodado na d94383c (passa) e na d539b70 (falha na conferência certa). Só teclado. Confere apagado, devolvido e desfeito, passo a passo."
    },
-   "atualizado": "2026-12-27T00:59:52.023Z"
+   "atualizado": "2026-12-27T01:17:23.161Z"
   },
   {
    "id": "T-703",
@@ -65630,6 +65770,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+    },
+    {
+     "quando": "2026-12-27T01:17:23.321Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado na d94383c (passa) e na d539b70 (falha na conferência certa). Só teclado. Confere que a viagem não sai, o aviso, e o caminhão em 18/12 e não em 19/12."
     }
    ],
    "achados": [
@@ -65638,10 +65785,10 @@
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+    "juiz": "válido",
+    "obs": "Rodado na d94383c (passa) e na d539b70 (falha na conferência certa). Só teclado. Confere que a viagem não sai, o aviso, e o caminhão em 18/12 e não em 19/12."
    },
-   "atualizado": "2026-12-27T00:59:52.136Z"
+   "atualizado": "2026-12-27T01:17:23.321Z"
   },
   {
    "id": "T-704",
@@ -65656,6 +65803,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+    },
+    {
+     "quando": "2026-12-27T01:17:23.488Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado na d94383c (passa) e na d539b70 (falha na conferência certa). Só teclado. Confere a conta do aviso e a lista de 18/12."
     }
    ],
    "achados": [
@@ -65664,10 +65818,10 @@
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+    "juiz": "válido",
+    "obs": "Rodado na d94383c (passa) e na d539b70 (falha na conferência certa). Só teclado. Confere a conta do aviso e a lista de 18/12."
    },
-   "atualizado": "2026-12-27T00:59:52.235Z"
+   "atualizado": "2026-12-27T01:17:23.488Z"
   },
   {
    "id": "T-705",
@@ -65682,6 +65836,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+    },
+    {
+     "quando": "2026-12-27T01:17:23.648Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado na d94383c (passa) e na d539b70 (falha na conferência certa). Só teclado. Confere os dois dias inteiros."
     }
    ],
    "achados": [
@@ -65690,10 +65851,10 @@
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+    "juiz": "válido",
+    "obs": "Rodado na d94383c (passa) e na d539b70 (falha na conferência certa). Só teclado. Confere os dois dias inteiros."
    },
-   "atualizado": "2026-12-27T00:59:52.350Z"
+   "atualizado": "2026-12-27T01:17:23.648Z"
   },
   {
    "id": "T-706",
@@ -65708,6 +65869,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Versão antiga do T-685, que tira o cursor do campo por js: é ela que prova o F-459. O T-685 ficou só com o F-450."
+    },
+    {
+     "quando": "2026-12-27T01:17:23.809Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Passa na d94383c e falha na d06641b. O cursor volta para o campo depois de cada Ctrl+Z, então prova o F-459. Ressalva: o passo 9 tira o cursor do campo por js, no lugar do clique no fundo da tela; pelo teclado esse caso não aparece."
     }
    ],
    "achados": [
@@ -65716,10 +65884,10 @@
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Versão antiga do T-685, que tira o cursor do campo por js: é ela que prova o F-459. O T-685 ficou só com o F-450."
+    "juiz": "válido com ressalva",
+    "obs": "Passa na d94383c e falha na d06641b. O cursor volta para o campo depois de cada Ctrl+Z, então prova o F-459. Ressalva: o passo 9 tira o cursor do campo por js, no lugar do clique no fundo da tela; pelo teclado esse caso não aparece."
    },
-   "atualizado": "2026-12-27T00:59:52.457Z"
+   "atualizado": "2026-12-27T01:17:23.809Z"
   }
  ],
  "teclado": {
