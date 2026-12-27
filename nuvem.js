@@ -107,6 +107,7 @@ async function nuvemPuxar(forcar) {
       else if (k === 'dia' && val) { S = await segAbrir(val); ['peso', 'emp', 'fs', 'dec'].forEach(c => { if (!S[c]) S[c] = {}; }); if (typeof _cache !== 'undefined') _cache = null; }
       else if (k === 'cad' && val) { M = await segAbrir(val); }
       else if (/^turnos/.test(k) && typeof _tMes !== 'undefined') { Object.keys(_tMes).forEach(m => delete _tMes[m]); }
+      if (typeof AC_FOTO !== 'undefined' && AC_FOTO) acFotoTirar();   // tela "só ver": o que chegou da nuvem não é uma tentativa de mexer (antes o app desfazia e mandava o velho de volta, apagando o lançamento do outro PC)
     }
     if (n) { NUV.ult = new Date().toLocaleTimeString('pt-BR').slice(0, 5); try { segMenu(); desenhar(); } catch (e) {} aviso('Nuvem: ' + n + ' atualização(ões) de outro PC.'); }
     NUV.erro = '';
