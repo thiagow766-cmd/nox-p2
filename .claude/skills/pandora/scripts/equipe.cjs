@@ -107,8 +107,9 @@ class Equipe {
 
   /** Espera todos os PCs ligados mandarem o que têm e olharem a nuvem depois da última gravação. */
   async assentar(ms) {
-    const fim = Date.now() + (ms || 25000); let parado = [];
-    for (let calmo = 0; Date.now() < fim;) { parado = []; for (const pc of Object.values(this.pcs)) { if (!this.ativo(pc) || pc.net.status || pc.net.perdeResposta || pc.net.falhaDepois !== undefined) continue; const s = await pc.page.evaluate(() => typeof nuvemAtiva === 'function' && nuvemAtiva() ? { f: Object.keys(NUV.envio).length, o: !!(NUV.enviando || NUV.puxando || (typeof _tSalvar !== 'undefined' && _tSalvar)), e: NUV.erro, s: !!NUV.sess } : null).catch(() => ({ o: true })); if (s && (s.f || s.o || !s.s || pc.leu < this.N.nGrava)) parado.push(pc.nome + (s.e ? ' (' + s.e + ')' : '') + (s.s ? '' : ' [sem acesso à nuvem]') + (s.f ? ' [falta mandar ' + s.f + ']' : '') + (s.o ? ' [trocando]' : '')); }
+    const fim = Date.now() + (ms || 40000), devolver = Date.now() + 12000;   // devolver o que um app antigo desfez espera até 5 min (7,5 s aqui); com ele aberto isso não acaba nunca, e quem julga é o livro
+    let parado = [];
+    for (let calmo = 0; Date.now() < fim;) { parado = []; for (const pc of Object.values(this.pcs)) { if (!this.ativo(pc) || pc.net.status || pc.net.perdeResposta || pc.net.falhaDepois !== undefined) continue; const s = await pc.page.evaluate(() => typeof nuvemAtiva === 'function' && nuvemAtiva() ? { f: Object.keys(NUV.envio).length, d: Object.values(NUV.devolve || {}).some(v => v.deve), o: !!(NUV.enviando || NUV.puxando || (typeof _tSalvar !== 'undefined' && _tSalvar)), e: NUV.erro, s: !!NUV.sess } : null).catch(() => ({ o: true })); if (s && (s.f || s.o || !s.s || pc.leu < this.N.nGrava || (s.d && Date.now() < devolver))) parado.push(pc.nome + (s.e ? ' (' + s.e + ')' : '') + (s.s ? '' : ' [sem acesso à nuvem]') + (s.f ? ' [falta mandar ' + s.f + ']' : '') + (s.o ? ' [trocando]' : '')); }
       if (!parado.length) { if (++calmo >= 4) return []; } else calmo = 0; await dorme(300); }
     return parado;
   }
@@ -183,7 +184,7 @@ const FAZ = {
   /* restaurar um backup do Drive pela tela, como a pessoa faz (Cadastros → Backup → Restaurar) */
   async restaurar(E, pc, p) { const L = E.N.arquivos(p.conta || pc.conta).filter(f => f.conteudo && new RegExp(p.arquivo || 'backup', 'i').test(f.name)).sort((a, b) => a.em < b.em ? 1 : -1), f = L[0]; if (!f) throw new Error('não há backup no Drive'); const t = path.join(os.tmpdir(), 'eq-' + process.pid + '-' + (++E.n) + '.json'); fs.writeFileSync(t, f.conteudo);
     await pc.page.evaluate(() => { location.hash = '#cadastros'; cadAba = 'backup'; desenhar(); }); await pc.page.waitForSelector('#bkArq', { state: 'attached' }); await pc.page.setInputFiles('#bkArq', t); await pc.page.waitForFunction(() => !$('modal').hidden, null, { timeout: 15000 });
-    if (await pc.page.evaluate(() => !!$('sbS'))) { await pc.page.fill('#sbS', senhaDe(p.quem || 'CHEFE')); await pc.page.keyboard.press('Enter'); await pc.page.waitForFunction(() => !$('modal').hidden && !$('sbS'), null, { timeout: 20000 }); }
+    if (await pc.page.evaluate(() => !!$('sbS'))) { await pc.page.waitForFunction(() => document.activeElement === $('sbS')); await pc.page.fill('#sbS', senhaDe(p.quem || 'CHEFE')); await pc.page.keyboard.press('Enter'); await pc.page.waitForFunction(() => !$('modal').hidden && !$('sbS'), null, { timeout: 20000 }); }
     await pc.page.evaluate(() => { const b = [...$('mbox').querySelectorAll('.mbtn button')].find(x => /restaurar|substituir|trocar|juntar/i.test(x.textContent)); b.click(); }); await dorme(900); await pc.page.evaluate(() => _gravando); fs.unlinkSync(t); return f.name; },
   /* as cópias que o app guarda sozinho no navegador (uma por dia) e a restauração por ali, pelo botão da tela */
   async copias(E, pc) { await abaBackup(pc); return pc.page.evaluate(() => [...document.querySelectorAll('#bkLista tbody tr')].map(r => r.innerText.replace(/\s+/g, ' ').replace(/ Restaurar.*/, '')).join(' | ')); },

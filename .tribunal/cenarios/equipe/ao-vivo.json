@@ -136,6 +136,24 @@
   },
   {
    "pc": "trabalho",
+   "faz": "conferir",
+   "js": "document.activeElement&&document.activeElement.dataset.kg==='6'",
+   "espera": 1500,
+   "nota": "chegou mudança da casa e a tela foi refeita: o cursor continua no campo em que a pessoa estava (F-511)"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "tecla",
+   "tecla": "Escape"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "js": "(document.activeElement.blur(),true)",
+   "nota": "sai do campo: dentro dele o Ctrl+Z é o do próprio campo"
+  },
+  {
+   "pc": "trabalho",
    "faz": "tecla",
    "tecla": "Control+z"
   },

@@ -291,7 +291,7 @@ function nuvemTique() {
   if (!nuvemAtiva() || (typeof SEG !== 'undefined' && (SEG.travado || !SEG.user)) || !S || !M) return; const mal = !NUV.sess || !navigator.onLine || !!NUV.erro;
   if (mal) { NUV.falhas++; NUV.parou = NUV.parou || Date.now(); } nuvemFaixa(); if (!NUV.sess) { nuvemReentrar(); return; }
   const deve = Object.keys(NUV.devolve).filter(k => nuvemDevolve(k, true)); deve.forEach(k => { NUV.envio[k] = NUV.envio[k] || 1; });
-  if (!mal && !deve.length && !NUV.temVelho && nuvemCrono() - NUV.vivo < 90000 && ++NUV.volta % 5) return;   // a pergunta rápida está respondendo: a lista inteira, só de 5 em 5 minutos
+  if (!mal && !deve.length && !NUV.temVelho && nuvemCrono() - NUV.vivo < 90000 && ++NUV.volta % 3) return;   // a pergunta rápida está respondendo: a lista inteira, só de 3 em 3 minutos. É por ela que se nota um PC com o app antigo (ele grava sem a hora do servidor): mais espaçada, os outros demoram a ver o que ele lançou
   nuvemPuxar().then(nuvemFaixa);
 }
 /* ---------- ao vivo: de poucos em poucos segundos pergunta "mudou algo?" (uma leitura) e só então busca ---------- */

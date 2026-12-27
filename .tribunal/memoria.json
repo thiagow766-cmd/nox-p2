@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T15:49:49.327Z",
+ "atualizado": "2026-12-27T17:33:59.349Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -26115,6 +26115,105 @@
    "obtido": "um envio completo a cada 30 s com o app parado; gasta internet e enche o histórico de versões do arquivo no Drive, que é de onde se volta a uma versão antiga",
    "evidencia": ".tribunal/cenarios/equipe/drive-nao-repete-sozinho.json, passo 6 (falha antes, passa depois)",
    "sugestao": "guardar a hora do envio sem contar como mudança"
+  },
+  {
+   "id": "F-511",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Expedição: quando chega uma mudança de outro PC, o cursor some do campo em que a pessoa estava",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T17:00:19.146Z",
+   "atualizado": "2026-12-27T17:00:19.243Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T17:00:19.146Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T17:00:19.243Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "desenhar() espera a tabela da Expedição aparecer e devolve o cursor; ao-vivo falha antes e passa 6 de 6 depois"
+    }
+   ],
+   "detalhe": "A tela monta a tabela um instante depois do resto (setTimeout 0) e desenhar() procurava o campo antes de ele existir. Com os PCs conversando ao vivo acontecia a cada mudança recebida.",
+   "esperado": "o cursor continua no mesmo campo",
+   "obtido": "cursor em lugar nenhum; quem usa só o teclado tem de voltar à tabela com Tab",
+   "evidencia": ".tribunal/cenarios/equipe/ao-vivo.json, passo 23 (falha antes, passa 6 de 6 depois)",
+   "sugestao": "esperar a tabela aparecer e devolver o cursor"
+  },
+  {
+   "id": "F-512",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Dois PCs fazem Novo dia: o que já foi lançado no turno novo que sai, antes de o pedido entrar, some sem cópia se for ressuprimento, conferente ou ajudante",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T17:33:46.486Z",
+   "atualizado": "2026-12-27T17:33:59.262Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T17:33:46.486Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T17:33:59.262Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "usa a lista TURNO_NOTAS; teste automático falha antes e passa depois"
+    }
+   ],
+   "detalhe": "jtTurnoCheio olhava 8 dos 18 lugares onde o turno guarda lançamento (faltavam ressuprimento, conferentes, ajuda, notas, loja extra). Turno sem pedido e só com um desses era tratado como vazio e não ia para o Histórico.",
+   "esperado": "todo turno com qualquer lançamento vai para Turnos guardados",
+   "obtido": "3 lançamentos perdidos em 60 turnos ao acaso (sementes 9001/1, 9004/3, 9004/6), só com a máquina lenta",
+   "evidencia": "sorteio 9001 e 9004 com a bateria de teclado rodando junto; teste automático novo",
+   "sugestao": "usar a lista TURNO_NOTAS do Histórico"
+  },
+  {
+   "id": "F-513",
+   "tipo": "teclado",
+   "tela": "folhas",
+   "titulo": "Folhas: o quadro 'Ficou de fora' entrou entre a escolha da loja e o Baixar; loja, Tab, Enter leva à Triagem em vez de baixar",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T17:33:46.578Z",
+   "atualizado": "2026-12-27T17:33:59.348Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T17:33:46.578Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T17:33:59.348Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "quadro depois dos dois botões; T-156 volta a passar"
+    }
+   ],
+   "detalhe": "Só na v0.29.46, ainda não publicada.",
+   "esperado": "loja, Tab, Enter baixa a folha, como na versão publicada",
+   "obtido": "abre a Triagem",
+   "evidencia": "T-156 passava e passou a falhar",
+   "sugestao": "quadro depois dos dois botões"
   }
  ],
  "decisoes": [

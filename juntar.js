@@ -113,7 +113,7 @@ function jtCadastros(x) {
 }
 function jtFaltam(b, t) { const B = jtDias(b), T = jtDias(t); let n = 0; Object.keys(B).forEach(k => { const s = new Set(T[k]); n += B[k].filter(d => !s.has(d)).length; }); return n; }
 const jtFolhas = v => jtObj(v) ? Object.values(v).reduce((a, x) => a + jtFolhas(x), 0) : Array.isArray(v) ? v.length : v === undefined || v === null || v === '' ? 0 : 1;
-const jtTurnoCheio = s => !!s && ((s.recs || []).length > 0 || ['fora', 'peso', 'emp', 'dec', 'colab', 'obs', 'atac', 'desceu'].some(k => jtCheio(s[k])));
+const jtTurnoCheio = s => !!s && (typeof TURNO_NOTAS !== 'undefined' ? TURNO_NOTAS : ['recs', 'fora', 'peso', 'emp', 'colab', 'obs', 'atac', 'desceu', 'desceuMais']).concat('dec').some(k => jtCheio(s[k]));   // a mesma lista do Histórico: faltava o ressuprimento, e o turno sem pedido saía sem cópia (F-512)
 /** Turno aberto (S). O mesmo turno (aberto na mesma hora) se junta; turnos diferentes nunca se misturam: fica o mais novo e o outro vai para o Histórico. */
 function jtTurno(x) {
   const { b, m, t } = x, C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], perdeu: 0 };

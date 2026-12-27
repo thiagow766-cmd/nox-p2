@@ -108,6 +108,12 @@
   },
   {
    "pc": "casa",
+   "faz": "passar",
+   "minutos": 3,
+   "nota": "a cópia da casa fica com outro minuto no nome"
+  },
+  {
+   "pc": "casa",
    "faz": "drive",
    "nota": "PC atrasado, sem nuvem"
   },
@@ -150,7 +156,7 @@
   {
    "pc": "novo",
    "faz": "restaurar",
-   "arquivo": "_seguranca_.*23h03m02",
+   "arquivo": "_seguranca_.*23h03m",
    "quem": "CHEFE",
    "nota": "PC vazio: volta tudo, com o turno 14 inteiro"
   },

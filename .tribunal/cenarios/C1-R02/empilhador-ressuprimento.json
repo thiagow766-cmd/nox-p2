@@ -82,7 +82,7 @@
   },
   {
    "conferir": {
-    "js": "JSON.stringify((S.desceuMais || {})['789043']) === JSON.stringify([{ n: 'WASHINGTON', p: 5 }])"
+    "js": "JSON.stringify(((S.desceuMais || {})['789043'] || []).map(x => ({ n: x.n, p: x.p }))) === JSON.stringify([{ n: 'WASHINGTON', p: 5 }])"
    },
    "foto": "depois-do-enter"
   },

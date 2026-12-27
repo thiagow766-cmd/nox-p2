@@ -519,6 +519,10 @@
     const T = (criado, turno, peso) => ({ criado, turno, recs: [{ pre: '1', dest: '1', cod: '7' }], peso: peso || {} }), b = T(10, '2026-12-23', { a: { H: 5 } });
     const x = jtTurno({ b, m: T(10, '2026-12-23', { a: { H: 5 }, c: { H: 9 } }), t: T(20, '2026-12-24'), confia: true }), y = jtTurno({ b, m: cop(b), t: T(20, '2026-12-24'), confia: true }), z = jtTurno({ b, m: T(10, '2026-12-23', { a: { H: 6 } }), t: T(10, '2026-12-23', { a: { H: 5 }, d: { H: 7 } }), confia: true });
     return igual([x.v.turno, x.guardar && x.guardar.peso.c.H, y.v.turno, y.guardar, z.v.peso], ['2026-12-24', 9, '2026-12-24', null, { a: { H: 6 }, d: { H: 7 } }]); });
+  await caso('Nuvem: dois PCs fazem Novo dia; o turno que sai vai para o Histórico com qualquer lançamento, mesmo sem pedido (F-512)', () => {
+    const novo = { turno: '2026-12-15', criado: 20 }, sai = x => jtTurno({ b: { turno: '2026-12-14', criado: 5 }, m: novo, t: Object.assign({ turno: '2026-12-15', criado: 10 }, x), confia: false }).guardar;
+    const lugares = { desceuMais: { 7702: [{ id: 'r1', n: 'WASHINGTON', p: 5 }] }, confT: { 3: 'SEVERO' }, confU: { 3: 'SEVERO' }, ajuda: ['CELINA'], colab: { 1: 'KLEBER' }, dec: { 7702: { tipo: 'peso' } } }, foram = Object.keys(lugares).filter(k => !sai({ [k]: lugares[k] }));
+    return igual([foram, sai({}), sai({ desceuMais: {}, recs: [], colab: { 1: '' } })], [[], null, null]); });
   await caso('Dois PCs: quem foi tirado da equipe não volta por um PC atrasado; as chaves de uma pessoa andam juntas', () => {
     const u = (id, nome, senha, papel) => ({ id, nome, papel: papel || 'comum', criado: '2026-12-01', salt: 's' + senha, dek: 'd' + senha }), A = u('a', 'CHEFE', 1, 'admin'), log = [{ em: '2026-12-20', tipo: 'tirou o usuário JONAS', quem: 'CHEFE' }];
     const r = jtPessoas({ b: null, m: { id: 'x', usuarios: [A], log }, t: { id: 'x', usuarios: [A, u('j', 'JONAS', 2)], log: [] }, confia: false }).v, b = { id: 'x', usuarios: [A, u('j', 'JONAS', 2)], log: [] }, m = cop(b), t = cop(b); m.usuarios[1].salt = 's3'; m.usuarios[1].dek = 'd3'; t.usuarios[1].cargo = 'conferente';

@@ -27,7 +27,10 @@ function desenhar() {
   // o cursor continua no mesmo campo depois de redesenhar (para andar com as setas e o Enter sem se perder)
   const agora = document.activeElement; if (agora && agora !== document.body && agora.isConnected) { aVista(agora, viaAntes); return; }
   const n = foco && document.querySelector(foco);
-  if (n) { n.focus({ preventScroll: true }); try { if (sel && n.setSelectionRange) n.setSelectionRange(sel[0], sel[1]); } catch (e) {} aVista(n, viaAntes); return; }
+  const voltar = n => { n.focus({ preventScroll: true }); try { if (sel && n.setSelectionRange) n.setSelectionRange(sel[0], sel[1]); } catch (e) {} aVista(n, viaAntes); };
+  if (n) { voltar(n); return; }
+  // a Expedição monta a tabela um instante depois: o cursor espera o campo aparecer. Sem isso ele sumia toda vez que chegava uma mudança de outro PC (F-511, 27/12)
+  if (foco) setTimeout(() => { const a = document.activeElement, d = (!a || a === document.body) && $('modal').hidden && document.querySelector(foco); if (d) voltar(d); }, 0);
   // o mesmo botão; se ele sumiu, o próximo que ainda existe; se nada depois existe, o anterior; por último, a própria tela
   if (reserva && !focarPrimeiro(reserva[0], false) && !focarPrimeiro(reserva[1], false)) focarTela();
   aVista(document.activeElement, viaAntes);

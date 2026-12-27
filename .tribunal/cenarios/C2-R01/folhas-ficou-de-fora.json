@@ -54,9 +54,18 @@
    "tecla": "Tab",
    "espera": {
     "foco": {
-     "seletor": "#fFora a"
+     "seletor": "#baixar"
     }
    }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fFora a"
+    }
+   },
+   "max": 3
   },
   {
    "tecla": "Enter",
