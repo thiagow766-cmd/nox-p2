@@ -1,0 +1,74 @@
+{
+ "nome": "Uma pessoa parada numa tela de só consultar não apaga o que o outro PC lançou",
+ "nuvem": {
+  "regras": "antigas"
+ },
+ "pcs": {
+  "trabalho": {},
+  "casa": {}
+ },
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "criarPessoa",
+   "nome": "JONAS",
+   "cargo": "conferente"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "JONAS"
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 5,
+   "loja": 3,
+   "campo": "kg",
+   "valor": "1008"
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "tipo": "div",
+   "dia": 5,
+   "loja": 2,
+   "id": "dt5",
+   "valor": "PRODUTO 8"
+  },
+  {
+   "faz": "esperar",
+   "ms": 9000
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ],
+ "porque": "F-497 (27/12). Na v0.29.45 publicada some 3 de 3: a proteção da tela \"só ver\" desfazia o que chegou da nuvem e mandava o velho de volta."
+}

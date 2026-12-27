@@ -14,7 +14,7 @@ const NUVEM_DOM = 'nox-p2.app', NUVEM_PARTE = 700000, NUVEM_PUXAR = 60 * 1000;
 /* sess: acesso; envio: o que mudou aqui e falta mandar; base: última versão igual à da nuvem; anda: troca em andamento; parou/falhas: desde quando e quantas vezes
    seguidas não deu certo; cred: nome e senha, só na memória e só até conseguir entrar. */
 const NUV = { sess: null, envio: {}, base: {}, ps: {}, fichas: {}, torto: {}, t: null, anda: null, depois: null, puxando: false, enviando: false, ult: '', ultEnvio: -1e9, erro: '', parou: 0, falhas: 0, avisou: false, cred: null, entrando: false, tecla: -1e9,
-  mt: '', tv: null, vivo: -1e9, volta: 0, chegou: -1e9, mexeu: -1e9, presenca: -1e9, nPres: 0, ligados: 1, aparelhos: null, agora: '', temVelho: false };
+  mt: '', tv: null, vivo: -1e9, volta: 0, chegou: -1e9, mexeu: -1e9, presenca: -1e9, nPres: 0, ligados: 1, aparelhos: null, agora: '', temVelho: false, devolve: {}, avisouVelho: false };
 const nuvemCrono = () => performance.now();   // esperas não usam a hora do PC: se alguém acerta o relógio para trás, a nuvem ficaria parada até a hora "chegar"
 /* S-006 (25/12): o projeto na nuvem é um só para todas as instalações do app. Nuvem ligada a partir de agora tem um
    "código da equipe" dentro do endereço da conta, para dois nomes iguais não caírem na mesma conta. Nuvem ligada antes
@@ -228,7 +228,8 @@ async function nuvemReceber(area, novas) {
   const novaBase = {}; vai.forEach((f, i) => { f.sabe = jtVersao(f.B.vv, f.vv); f.falta = !!R[i] && !jtIgual(nuvemSoDados(f.k, R[i].v), nuvemSoDados(f.k, f.t)); novaBase[f.k] = { v: f.t, ut: f.ut, vv: f.sabe, area, sid: f.sid, q: f.q }; });
   if (!tv && vai.length) { const dia = nuvemCopiaDe(S), cad = nuvemCopiaDe(M), seg = nuvemCopiaDe(SEG.meta), par = {};
     _nGravando++; const g = _gravando.then(async () => { for (const f of vai) par['nuvbase-' + f.k] = { v: f.bruto || await segFechar(f.t), ut: f.ut, vv: f.sabe, area, sid: f.sid, q: f.q }; const salvo = Date.now(); await window._idbGravarLocal(Object.assign({ dia: await segFechar(dia), cad: await segFechar(cad), seg, salvo, nuvok: salvo }, par)); }); _gravando = g.catch(() => {}).then(() => { _nGravando--; }); await g; }   // os dados e a base na mesma gravação: base sem os dados pareceria "apagado aqui"
-  Object.keys(novaBase).forEach(k => { NUV.base[k] = novaBase[k]; const f = NUV.fichas[k]; nuvemVer(k, f.em); if (f.falta) NUV.envio[k] = NUV.envio[k] || 1; });
+  Object.keys(novaBase).forEach(k => { NUV.base[k] = novaBase[k]; const f = NUV.fichas[k]; nuvemVer(k, f.em); if (f.falta && (f.sid || !nuvemMiudo(k) || nuvemDevolve(k))) NUV.envio[k] = NUV.envio[k] || 1;
+    if (!f.sid && !tv && nuvemMiudo(k) && f.por === eu) { f.refaz = true; NUV.envio[k] = NUV.envio[k] || 1; } });   // este PC acabou de sair do app antigo: grava no formato novo, e os outros devolvem na hora o que ele tinha desfeito
   for (const f of novos.filter(y => nuvemMes(y.k))) n += await nuvemReceberMes(f, area, tv);
   if (!tv) for (const s of extra) await nuvemGuardarTurno(s);
   if (n) { if (typeof undoZerar === 'function') { if (typeof undoSeguir === 'function' && (S.criado || 0) === turnoAntes) undoSeguir(); else undoZerar(); } if (typeof bkAgendar === 'function' && !tv) bkAgendar(); try { segMenu(); desenhar(); } catch (e) { console.error(e); } }
@@ -272,11 +273,21 @@ async function nuvemMandar(area) {
   if (mes) await nuvemSobe(area, 'turnosIdx', await turnosIndice(), { livre: true });   // só para o app antigo: o novo conta os meses pelos próprios arquivos
   return denovo;
 }
+/** Um PC com o app antigo regravou sem o que este já tinha mandado. Devolve na hora; se ele desfizer de novo, espera 1, 2, 3 e até 5 minutos:
+    devolver sempre na hora punha os dois para mandar sem parar e gastava o limite diário da nuvem (F-498). Lançamento novo não espera, e ao entrar tudo é comparado de novo. */
+function nuvemDevolve(k, tique) {
+  const V = NUV.devolve[k] = NUV.devolve[k] || { n: 0, em: -1e9, deve: false }, t = nuvemCrono(); if (tique && !V.deve) return false; if (t - V.em > 900000) V.n = 0;
+  if (V.n && t - V.em < 60000 * Math.min(5, V.n)) { V.deve = true; return false; }
+  V.n++; V.em = t; V.deve = false;
+  if (V.n === 3 && !NUV.avisouVelho) { NUV.avisouVelho = true; aviso('Um PC com o app desatualizado está desfazendo lançamentos na nuvem. O que é deste PC está guardado aqui. Feche e abra o app naquele PC, com internet, para ele atualizar.', 'bad'); }
+  return true;
+}
 /** De minuto em minuto: tenta entrar de novo se a nuvem não abriu, recebe, manda o que ficou e avisa se parou. */
 function nuvemTique() {
   if (!nuvemAtiva() || (typeof SEG !== 'undefined' && (SEG.travado || !SEG.user)) || !S || !M) return; const mal = !NUV.sess || !navigator.onLine || !!NUV.erro;
   if (mal) { NUV.falhas++; NUV.parou = NUV.parou || Date.now(); } nuvemFaixa(); if (!NUV.sess) { nuvemReentrar(); return; }
-  if (!mal && !NUV.temVelho && nuvemCrono() - NUV.vivo < 90000 && ++NUV.volta % 3) return;   // a pergunta rápida está respondendo: a lista inteira, só de 3 em 3 minutos
+  const deve = Object.keys(NUV.devolve).filter(k => nuvemDevolve(k, true)); deve.forEach(k => { NUV.envio[k] = NUV.envio[k] || 1; });
+  if (!mal && !deve.length && !NUV.temVelho && nuvemCrono() - NUV.vivo < 90000 && ++NUV.volta % 3) return;   // a pergunta rápida está respondendo: a lista inteira, só de 3 em 3 minutos
   nuvemPuxar().then(nuvemFaixa);
 }
 /* ---------- ao vivo: de poucos em poucos segundos pergunta "mudou algo?" (uma leitura) e só então busca ---------- */

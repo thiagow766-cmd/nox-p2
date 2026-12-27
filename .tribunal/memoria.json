@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T14:19:37.593Z",
+ "atualizado": "2026-12-27T14:49:26.638Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -25657,6 +25657,66 @@
    ],
    "evidencia": "equipe sorteio --semente 3002 --so 11; cenário equipe/conferir-chega-nos-dois.json falhou 3 de 3 antes e passou 3 de 3 depois",
    "sugestao": "nuvem.js: marcar o cadastro para subir quando nasce uma disputa"
+  },
+  {
+   "id": "F-497",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Pessoa parada numa tela de só consultar apaga o que o outro PC acabou de lançar (versão publicada v0.29.45)",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T14:49:25.756Z",
+   "atualizado": "2026-12-27T14:49:26.423Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T14:49:25.756Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T14:49:26.423Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Corrigido na branch de trabalho (v0.29.46), com cenário fixo. Falta o Juiz."
+    }
+   ],
+   "evidencia": "Dois PCs na v0.29.45: some 3 de 3. Com uma linha de conserto na v0.29.45 e na v0.29.46: 0 de 3. Com administrador na mesma tela: não some. Cenário equipe/so-ver-nao-desfaz.json",
+   "sugestao": "Tirar a foto de novo depois de receber da nuvem (já está na v0.29.46)"
+  },
+  {
+   "id": "F-498",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Com um PC desatualizado numa tela de só consultar, os PCs gravavam na nuvem sem parar",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T14:49:26.131Z",
+   "atualizado": "2026-12-27T14:49:26.638Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T14:49:26.131Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T14:49:26.638Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Corrigido na branch de trabalho (v0.29.46), com cenário fixo. Falta o Juiz."
+    }
+   ],
+   "evidencia": "74 gravações em 20 s no relógio acelerado, antes; 0 depois da primeira devolução. Cenário equipe/pc-antigo-so-ver.json, 4 de 4",
+   "sugestao": "nuvem.js nuvemDevolve: devolver com espera de 1 a 5 minutos e avisar que há um PC desatualizado"
   }
  ],
  "decisoes": [

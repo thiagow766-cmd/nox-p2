@@ -1,0 +1,31 @@
+{
+ "nome": "Turno 11: um PC desatualizado parado no Painel faz a nuvem gravar sem parar e não vê o que os outros lançam",
+ "objetivo": "ODAIR (encarregado, doca no app publicado) deixa o Painel aberto; a CHEFE lança na sala. Mede as gravações sem ninguém mexer, antes e depois de atualizar a doca. Rodar com --velha publicada.",
+ "inicio": "2026-12-14T21:00:00-03:00",
+ "equipe": ["SEVERO", "IRIS", "ODAIR", "NEUSA", "RAMIRO", "CELINA"],
+ "pcs": {"sala": {}, "doca": {"versao": "velha"}, "celular": {"celular": true}},
+ "passos": [
+  {"pc": "sala", "faz": "criarLogin", "quem": "CHEFE"},
+  {"pc": "sala", "faz": "criarPessoa", "nome": "ODAIR", "cargo": "encarregado"},
+  {"pc": "sala", "faz": "pedido", "dia": 14},
+  {"pc": "sala", "faz": "ligarNuvem"},
+  {"pc": "doca", "faz": "entrarPelaNuvem", "quem": "ODAIR"},
+  {"pc": "celular", "faz": "entrarPelaNuvem", "quem": "CHEFE"},
+  {"faz": "assentar"},
+  {"pc": "doca", "faz": "tela", "tela": "painel"},
+  {"pc": "sala", "faz": "lancar", "tipo": "exp", "dia": 14, "loja": 10, "campo": "sep", "valor": "KLEBER 6", "nota": "um lançamento só, na sala"},
+  {"faz": "esperar", "ms": 4000},
+  {"faz": "trafego"},
+  {"faz": "esperar", "ms": 15000, "nota": "uns 10 minutos do app, ninguém mexe em nada"},
+  {"faz": "trafego", "gravacoes": 6, "nota": "ninguém mexeu: a nuvem não devia receber dezenas de gravações"},
+  {"pc": "doca", "faz": "conferir", "js": "(M.exp.dias['2026-12-14'].L['10']||{}).sep==='KLEBER 6'", "espera": 3000, "nota": "o PC antigo, no Painel, tem de ver o lançamento da sala"},
+  {"pc": "doca", "faz": "atualizarApp", "nota": "a saída de verdade: atualizar o PC"},
+  {"faz": "assentar"},
+  {"pc": "doca", "faz": "conferir", "js": "(M.exp.dias['2026-12-14'].L['10']||{}).sep==='KLEBER 6'", "espera": 3000, "nota": "depois de atualizado, o lançamento aparece"},
+  {"faz": "trafego"},
+  {"faz": "esperar", "ms": 15000},
+  {"faz": "trafego", "gravacoes": 6, "nota": "com todos atualizados, a nuvem fica quieta"},
+  {"faz": "nadaSumiu"},
+  {"faz": "iguais"}
+ ]
+}

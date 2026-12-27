@@ -11,6 +11,7 @@
   {"pc": "sala", "faz": "pedido", "dia": 14},
   {"pc": "sala", "faz": "ligarNuvem"},
   {"pc": "doca", "faz": "entrarPelaNuvem", "quem": "ODAIR", "nota": "PC da doca ainda no app publicado"},
+  {"pc": "doca", "faz": "tela", "tela": "expedicao", "nota": "fora do Painel: o app antigo parado numa tela só de ver manda sem parar (turno 11)"},
   {"pc": "balanca", "faz": "entrarPelaNuvem", "quem": "SEVERO"},
   {"pc": "tablet", "faz": "entrarPelaNuvem", "quem": "NEUSA"},
   {"faz": "assentar"},
