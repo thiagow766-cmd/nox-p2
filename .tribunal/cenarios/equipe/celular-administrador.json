@@ -1,0 +1,91 @@
+{
+ "nome": "Administrador no celular: abre as 23 telas pelo menu, cria pessoa, muda a pontuação, lança e vira o dia; o PC recebe tudo",
+ "porque": "Pedido do dono em 27/12: todas as funções de administrador no aplicativo do celular, conversando com os PCs.",
+ "inicio": "2026-12-14T21:00:00-03:00",
+ "pcs": {
+  "pc": {},
+  "celular": {
+   "celular": true
+  }
+ },
+ "passos": [
+  {
+   "pc": "pc",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "pc",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "pc",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "celular",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "celular",
+   "faz": "conferir",
+   "js": "(async()=>{if(innerWidth!==390)throw new Error('não é tela de celular');const b=document.getElementById('menuTog'),app=document.querySelector('.app'),bad=[];for(const a of [...document.querySelectorAll('.nav a[data-v]')].filter(a=>!a.hidden)){b.click();if(!app.classList.contains('gaveta'))bad.push('menu não abriu em '+a.dataset.v);a.click();await new Promise(r=>setTimeout(r,120));if(app.classList.contains('gaveta'))bad.push('menu ficou aberto em '+a.dataset.v);if(location.hash!=='#'+a.dataset.v)bad.push('não foi para '+a.dataset.v);if(document.documentElement.scrollWidth>392)bad.push('tela larga demais em '+a.dataset.v);if(document.querySelector('.topbar').getBoundingClientRect().height>60)bad.push('barra alta em '+a.dataset.v);}if(bad.length)throw new Error(bad.join(' · '));return 'todas as telas pelo menu';})()"
+  },
+  {
+   "pc": "celular",
+   "faz": "criarPessoa",
+   "nome": "MARTA",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "celular",
+   "faz": "lancar",
+   "tipo": "pts",
+   "dia": 14
+  },
+  {
+   "pc": "celular",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 3,
+   "campo": "kg"
+  },
+  {
+   "pc": "pc",
+   "faz": "lancar",
+   "tipo": "colab",
+   "dia": 14,
+   "loja": 1
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "iguais"
+  },
+  {
+   "pc": "celular",
+   "faz": "novoDia"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "pc",
+   "faz": "conferir",
+   "js": "S.recs.length === 0 && Object.keys(S.colab || {}).length === 0"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

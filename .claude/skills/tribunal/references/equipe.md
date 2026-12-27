@@ -54,9 +54,14 @@ teclado, ou com `tela`, `tecla` e `digitar` no roteiro.
 | `tela` `focar` `tecla` `digitar` `ver` `foto` | mexer e olhar como pessoa |
 | `juntos: […]` | ao mesmo tempo |
 | `assentar` `nadaSumiu` `iguais` `avisou` (`texto`) `conferir` (`js`) | o juízo |
+| `aoVivo` (`max` s, `kb`, `em`) · `trafego` (`leituras`, `gravacoes`, `kb`) | a mudança chegou aos outros no tempo e no tamanho; o gasto da nuvem no trecho |
 
 Todo roteiro termina com `assentar`, `nadaSumiu` e `iguais`. Se a perda é **esperada** no roteiro
 (por exemplo, restaurar um backup velho de propósito), diga isso no `objetivo` e confira o que tem de ficar.
+
+Opções do roteiro: `"ritmo": 1` roda em tempo real (para medir segundos de verdade; sem ela o relógio do app corre);
+em `pcs`, `"versao": "velha"` começa no app publicado e `"celular": true` abre com tela de 390 × 844 e toque.
+Mudança pequena da nuvem não regrava tudo: o rastro mostra o que cada PC gravou e o tamanho.
 
 ## O que pode acontecer (lista de cobertura)
 
@@ -115,6 +120,8 @@ As pessoas são inventadas. Nome de verdade da equipe não entra em roteiro, rel
 - **PC sem ninguém dentro não sincroniza.** `nadaSumiu` só olha PCs abertos, com pessoa dentro e internet normal.
 - **`rede` com defeito tira o PC do juízo.** Volte com `"normal": true` antes do fim.
 - **Alarme falso do sorteio**: antes de virar achado, leia o `rastro.md`, rode com `--so N --inteiro` e escreva o roteiro curto.
+- **Janela aberta segura a nuvem** por até 90 s (para não trocar os dados embaixo de quem responde). Se `assentar` falhar com
+  "[trocando]", veja primeiro qual janela está aberta: foi assim que apareceu o F-495.
 - **Passar não prova que avisa.** Um roteiro em que nada sumiu ainda pode ter deixado a pessoa no escuro.
 - **Regras da nuvem**: rode os roteiros de login e pessoas com `novas` e `antigas`.
 

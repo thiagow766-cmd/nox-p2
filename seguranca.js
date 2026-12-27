@@ -1,7 +1,7 @@
 /* NOX P2 — login e segurança (pedido do dono, 06/12/2026).
    - Administrador (Responsável) + encarregados. Encarregado só usa o turno (Triagem, Separação, Pesagem, folhas, Expedição do dia, Contagem).
    - Os dados do navegador (turno e cadastros) ficam CRIPTOGRAFADOS (AES-GCM 256). A chave dos dados (DEK) é guardada
-     embrulhada pela senha de cada usuário (PBKDF2-SHA256, 310 mil voltas) e pelo código de recuperação do administrador.
+     embrulhada pela senha de cada usuário (PBKDF2-SHA256, 600 mil voltas) e pelo código de recuperação do administrador.
    - O administrador vê e troca a senha dos encarregados: a senha deles fica cifrada com uma chave só do administrador (ADMK).
    - A tela trava depois de 15 minutos parado e pede a senha de novo.
    - Backups (cópias do navegador, pasta e Google Drive) saem criptografados; para abrir em outro PC basta a senha.
