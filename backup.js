@@ -52,8 +52,8 @@ async function bkCopiaDia() {
   return txt;
 }
 /** Cópia antes de uma mudança grande. Chamar ANTES de mexer em S/M. */
-async function copiaAntes(motivo) {
-  try { salvarJa(); const txt = await bkConteudoA(); await bkTx('copias', 'readwrite', st => st.put({ id: 'antes-' + Date.now(), tipo: 'antes', em: new Date().toISOString(), motivo: 'Antes de: ' + motivo, tam: txt.length, txt, n: bkPesoTurno(), turno: S.turno })); }
+async function copiaAntes(motivo, comTurnos) {
+  try { salvarJa(); const txt = comTurnos && typeof turnosLer === 'function' ? await segEnvelope(S, M, await turnosLer()) : await bkConteudoA(); await bkTx('copias', 'readwrite', st => st.put({ id: 'antes-' + Date.now(), tipo: 'antes', em: new Date().toISOString(), motivo: 'Antes de: ' + motivo, tam: txt.length, txt, n: bkPesoTurno(), turno: S.turno })); }
   catch (e) { console.warn('Cópia antes de ' + motivo + ' falhou:', e); }
 }
 /** Lista sem o conteúdo (mais recente primeiro). */
@@ -160,7 +160,7 @@ async function bkEspaco() {
 async function bkRestaurar(id) {
   const c = await bkPegar(id); if (!c) { aviso('Cópia não encontrada.', 'bad'); return; }
   janela('Restaurar a cópia de ' + bkQuando(c.em) + '?', '<p>Substitui o dia e os cadastros deste navegador por essa cópia (' + esc(c.motivo) + ').</p><p class="hint">Antes, o app guarda uma cópia do estado atual — dá para voltar.</p>',
-    [['Restaurar', 'pri', async () => { let j; try { j = await segAbrirBackup(c.txt); await segUsarLogin(j); } catch (er) { if (er.message !== 'cancelado') aviso('Não consegui abrir a cópia: ' + er.message, 'bad'); return; } await copiaAntes('restaurar cópia de ' + bkQuando(c.em)); S = j.dia; M = j.cad; M.bkIgnorar = new Date().toISOString(); mudou(); undoZerar(); desenhar(); aviso('Cópia restaurada.'); }], ['Cancelar', '', null]], 1);   // F-093: abre no Cancelar
+    [['Restaurar', 'pri', async () => { let j; try { j = await segAbrirBackup(c.txt); await segUsarLogin(j); } catch (er) { if (er.message !== 'cancelado') aviso('Não consegui abrir a cópia: ' + er.message, 'bad'); return; } await copiaAntes('restaurar cópia de ' + bkQuando(c.em)); if (typeof nuvemSoltar === 'function') await nuvemSoltar('aqui'); S = j.dia; M = j.cad; if (j.turnos && typeof turnosJuntar === 'function') await turnosJuntar(j.turnos); M.bkIgnorar = new Date().toISOString(); mudou(); undoZerar(); desenhar(); aviso('Cópia restaurada.'); }], ['Cancelar', '', null]], 1);   // F-093: abre no Cancelar
 }
 
 document.addEventListener('click', async e => {
@@ -200,7 +200,7 @@ function bkOferecer(c, pronto) {
   janela('O turno anterior não está no app', '<p>Achei uma cópia de <b>' + bkQuando(c.em) + '</b>' + (c.turno ? ' do turno <b>' + br(c.turno) + '</b>' : '') + ' com <b>' + c.n + ' registros</b> (pedidos, pesagem, conferências). O app abriu com ' + (bkPesoTurno() ? bkPesoTurno() + ' registros' : 'o turno vazio') + '.</p>' +
     '<p class="hint">Isso acontece quando o PC desliga de repente ou o navegador apaga os dados. Recuperar traz o turno e os cadastros dessa cópia (antes, o app guarda o estado de agora — dá para voltar em Cadastros → Backup). Esc só fecha por agora: se nada mudar no turno, o app pergunta de novo ao abrir.</p>',
     [['Recuperar o turno', 'pri', async () => { andando = true; fecharJanela(); let j; try { j = await segAbrirBackup((await bkPegar(c.id)).txt); await segUsarLogin(j); } catch (er) { if (er.message !== 'cancelado') aviso('Não consegui abrir a cópia: ' + er.message, 'bad'); fim(); return; }
-        await copiaAntes('recuperar o turno de ' + bkQuando(c.em)); S = j.dia; M = j.cad; ['peso', 'emp', 'fs', 'dec'].forEach(k => { if (!S[k]) S[k] = {}; }); mudou(); undoZerar(); salvarJa(); desenhar(); aviso('Turno recuperado da cópia de ' + bkQuando(c.em) + '.'); fim(); }],
+        await copiaAntes('recuperar o turno de ' + bkQuando(c.em)); if (typeof nuvemSoltar === 'function') await nuvemSoltar('aqui'); S = j.dia; M = j.cad; ['peso', 'emp', 'fs', 'dec'].forEach(k => { if (!S[k]) S[k] = {}; }); mudou(); undoZerar(); salvarJa(); desenhar(); aviso('Turno recuperado da cópia de ' + bkQuando(c.em) + '.'); fim(); }],
      ['Começar sem recuperar', '', () => { andando = true; fecharJanela(); M.bkIgnorar = c.em; salvar(); copiaAntes('começar sem recuperar (a cópia de ' + bkQuando(c.em) + ' continua na lista)').then(fim); }]]);
 }
 

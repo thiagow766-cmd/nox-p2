@@ -1,0 +1,165 @@
+{
+ "nome": "Drive: pasta Segurança com um backup completo a cada envio",
+ "objetivo": "Pedido do dono (27/12): cada envio ao Drive deixa um backup completo novo em NOX P2 / Segurança, com os turnos inteiros; nenhum é trocado; e um PC atrasado, sem nuvem, não troca a planilha nem o backup de quem está na frente.",
+ "inicio": "2026-12-14T23:00:00-03:00",
+ "pcs": {
+  "trabalho": {},
+  "casa": {},
+  "novo": {}
+ },
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 13
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "drive"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "noDrive",
+   "nome": "^Segurança$",
+   "pasta": "NOX P2",
+   "quantos": 1
+  },
+  {
+   "pc": "trabalho",
+   "faz": "noDrive",
+   "nome": "_seguranca_",
+   "pasta": "Segurança",
+   "quantos": 1,
+   "versoes": 1
+  },
+  {
+   "pc": "trabalho",
+   "faz": "passar",
+   "minutos": 3
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 15
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 16
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 17
+  },
+  {
+   "pc": "trabalho",
+   "faz": "drive"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "noDrive",
+   "nome": "_seguranca_",
+   "pasta": "Segurança",
+   "quantos": 2,
+   "versoes": 1
+  },
+  {
+   "pc": "trabalho",
+   "faz": "drive",
+   "nota": "nada mudou: não cria outro igual"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "noDrive",
+   "nome": "_seguranca_",
+   "pasta": "Segurança",
+   "quantos": 2,
+   "versoes": 1
+  },
+  {
+   "pc": "casa",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "dia": 2
+  },
+  {
+   "pc": "casa",
+   "faz": "drive",
+   "nota": "PC atrasado, sem nuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "noDrive",
+   "nome": "Expedição",
+   "quantos": 1
+  },
+  {
+   "pc": "trabalho",
+   "faz": "noDrive",
+   "nome": "^NOX-P2_backup_[0-9-]+.json$",
+   "quantos": 1
+  },
+  {
+   "pc": "casa",
+   "faz": "noDrive",
+   "nome": "_outro-pc-",
+   "quantos": 1
+  },
+  {
+   "pc": "trabalho",
+   "faz": "noDrive",
+   "nome": "_seguranca_",
+   "pasta": "Segurança",
+   "quantos": 3,
+   "versoes": 1
+  },
+  {
+   "pc": "casa",
+   "faz": "apagar",
+   "dia": 2
+  },
+  {
+   "pc": "novo",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "novo",
+   "faz": "restaurar",
+   "arquivo": "_seguranca_.*23h03m02",
+   "quem": "CHEFE",
+   "nota": "PC vazio: volta tudo, com o turno 14 inteiro"
+  },
+  {
+   "faz": "nadaSumiu",
+   "pcs": [
+    "trabalho",
+    "novo"
+   ]
+  }
+ ]
+}

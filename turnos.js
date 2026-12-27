@@ -42,11 +42,15 @@ const turnoTemDados = s => !!(s && ((s.recs && s.recs.length) || (s.fora && s.fo
 /** Guarda a cópia completa do turno que está na tela (antes de ele ser trocado). */
 function guardarTurno(motivo) {
   if (!turnoTemDados(S)) return Promise.resolve(false);
-  const snap = JSON.parse(JSON.stringify(S));
-  const e = { id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), turno: snap.turno, em: new Date().toISOString(), por: quemAgora(), motivo: motivo || '',
-    linhas: snap.recs.length, produtos: new Set(snap.recs.map(r => r.cod)).size, lojas: new Set(snap.recs.filter(r => n_(r.qPed) > 0).map(r => r.dest)).size, S: snap };
+  const e = turnoFicha(S, motivo);
   _gravando = _gravando.then(async () => { const ym = ymTurno(e), L = await turnosLerMes(ym); L.push(e); await turnosGravarMes(ym, L); }).catch(er => { console.error(er); aviso('Não consegui guardar o turno completo: ' + er.message, 'bad'); });
   return _gravando.then(() => true);
+}
+/** Ficha de um turno inteiro, como fica guardada no Histórico. */
+function turnoFicha(s, motivo) {
+  const snap = JSON.parse(JSON.stringify(s));
+  return { id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), turno: snap.turno, em: new Date().toISOString(), por: quemAgora(), motivo: motivo || '',
+    linhas: snap.recs.length, produtos: new Set(snap.recs.map(r => r.cod)).size, lojas: new Set(snap.recs.filter(r => n_(r.qPed) > 0).map(r => r.dest)).size, S: snap };
 }
 /** Junta turnos vindos de um backup (sem repetir), cada um no seu mês. */
 async function turnosJuntar(lista) {

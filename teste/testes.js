@@ -468,6 +468,39 @@
     const b = [F('sep'), F('mc'), F('mc', '2'), F('p3d')]; S.peso['991001|7702'] = { H: 100, I: 4 }; _cache = null; const c = [F('mc'), foraHtml(ficouDeFora('mc'), 'desta folha')];
     return igual([a, b, c], [['PATINHO:1:sem classificar | MANTEIGA:2:sem classificar', 'PATINHO:1:sem classificar', ''], ['', 'PATINHO:1:falta pesar', '', ''], ['', '']]); });
 
+  /* ---------- dois PCs na mesma nuvem (juntar.js) ---------- */
+  const cop = v => JSON.parse(JSON.stringify(v)), mes = dias => ({ exp: { dias: dias.reduce((o, d) => (o['2026-12-' + String(d).padStart(2, '0')] = { L: { 1: { sep: 'BRUNO', kg: 100 + d } } }, o), {}) }, hist: dias.map(d => ({ turno: String(d).padStart(2, '0') + '/12/2026' })), banco: {}, div: [] });
+  const ate = n => Array.from({ length: n }, (_, i) => i + 1), diasDe = M => Object.keys(M.exp.dias).map(d => Number(d.slice(8))).join();
+  await caso('Dois PCs: o PC parado no dia 14 não apaga os dias até o 24 (o caso de dezembro)', () => {
+    // app antigo gravou 14 dias por cima; o PC do trabalho tem 24 e já tinha mandado até o 20
+    const r = jtCadastros({ b: mes(ate(20)), m: mes(ate(24)), t: mes(ate(14)), confia: false }), semBase = jtCadastros({ b: null, m: mes(ate(24)), t: mes(ate(14)), confia: false }), casa = jtCadastros({ b: null, m: mes(ate(14)), t: mes(ate(24)), confia: false });
+    return igual([diasDe(r.v), r.velha, r.v.hist.length, diasDe(semBase.v), diasDe(casa.v)], [ate(24).join(), true, 24, ate(24).join(), ate(24).join()]); });
+  await caso('Dois PCs: cada um lança num lugar, os dois ficam; o que um apagou some nos dois; no mesmo lugar, fica um e o outro vai para "Conferir"', () => {
+    const b = mes([1, 2]), m = cop(b), t = cop(b), D = o => o.exp.dias['2026-12-01'].L[1]; D(m).conf = 'CARLOS'; D(t).fifo = 'DIEGO'; delete t.exp.dias['2026-12-02'].L[1].sep; D(m).kg = 555; D(t).kg = 777;
+    const r = jtCadastros({ b, m, t, confia: true }), L = D(r.v); return igual([L.conf, L.fifo, L.kg, r.v.exp.dias['2026-12-02'].L[1].sep || null, r.disputas.length, r.disputas[0].saiu, jtOnde(r.disputas[0].p)], ['CARLOS', 'DIEGO', 777, null, 1, 555, 'Expedição 01/12, loja 1 (peso)']); });
+  await caso('Dois PCs: um lote de dias nunca some, nem com a versão certa; um dia só pode ser apagado', () => {
+    const um = jtCadastros({ b: mes(ate(10)), m: mes(ate(10)), t: mes(ate(9)), confia: true }), lote = jtCadastros({ b: mes(ate(10)), m: mes(ate(10)), t: mes(ate(3)), confia: true });
+    return igual([diasDe(um.v), um.voltou, diasDe(lote.v), lote.voltou], [ate(9).join(), 0, ate(10).join(), 7]); });
+  await caso('Dois PCs: a configuração do Drive é de cada PC; duas taras do mesmo fornecedor continuam duas', () => {
+    const b = mes([1]), m = cop(b), t = cop(b); m.drive = { pasta: 'A' }; t.drive = { pasta: 'B' }; m.banco['9001'] = [{ forn: 'FRIGO A', cx: 1.2 }]; t.banco['9001'] = [{ forn: 'FRIGO A', cx: 1.4 }];
+    const r = jtCadastros({ b, m, t, confia: true }).v; return igual([r.drive.pasta, r.banco['9001'].map(x => x.cx).sort()], ['A', [1.2, 1.4]]); });
+  await caso('Dois PCs: turnos diferentes nunca se misturam; o que saiu com lançamentos vai para o Histórico', () => {
+    const T = (criado, turno, peso) => ({ criado, turno, recs: [{ pre: '1', dest: '1', cod: '7' }], peso: peso || {} }), b = T(10, '2026-12-23', { a: { H: 5 } });
+    const x = jtTurno({ b, m: T(10, '2026-12-23', { a: { H: 5 }, c: { H: 9 } }), t: T(20, '2026-12-24'), confia: true }), y = jtTurno({ b, m: cop(b), t: T(20, '2026-12-24'), confia: true }), z = jtTurno({ b, m: T(10, '2026-12-23', { a: { H: 6 } }), t: T(10, '2026-12-23', { a: { H: 5 }, d: { H: 7 } }), confia: true });
+    return igual([x.v.turno, x.guardar && x.guardar.peso.c.H, y.v.turno, y.guardar, z.v.peso], ['2026-12-24', 9, '2026-12-24', null, { a: { H: 6 }, d: { H: 7 } }]); });
+  await caso('Dois PCs: quem foi tirado da equipe não volta por um PC atrasado; as chaves de uma pessoa andam juntas', () => {
+    const u = (id, nome, senha, papel) => ({ id, nome, papel: papel || 'comum', criado: '2026-12-01', salt: 's' + senha, dek: 'd' + senha }), A = u('a', 'CHEFE', 1, 'admin'), log = [{ em: '2026-12-20', tipo: 'tirou o usuário JONAS', quem: 'CHEFE' }];
+    const r = jtPessoas({ b: null, m: { id: 'x', usuarios: [A], log }, t: { id: 'x', usuarios: [A, u('j', 'JONAS', 2)], log: [] }, confia: false }).v, b = { id: 'x', usuarios: [A, u('j', 'JONAS', 2)], log: [] }, m = cop(b), t = cop(b); m.usuarios[1].salt = 's3'; m.usuarios[1].dek = 'd3'; t.usuarios[1].cargo = 'conferente';
+    const j = jtPessoas({ b, m, t, confia: true }).v.usuarios[1]; return igual([r.usuarios.map(x => x.nome), j.salt + j.dek, j.cargo], [['CHEFE'], 's3d3', 'conferente']); });
+  await caso('Dois PCs: 300 sorteios de lançar, mudar e apagar; nada some e a ordem de quem junta não muda o resultado', () => {
+    let x = 7, erro = ''; const r = n => { x = (x * 1103515245 + 12345) % 2147483648; return Math.floor(x / 65536) % n; };
+    for (let k = 0; k < 300 && !erro; k++) { const b = mes(ate(3 + r(4))), A = cop(b), B = cop(b), feito = [];
+      [A, B].forEach((o, q) => { for (let i = 0; i < 1 + r(5); i++) { const d = '2026-12-' + String(1 + r(8)).padStart(2, '0'), l = 1 + r(3), c = ['sep', 'conf', 'kg'][r(3)], v = q + '-' + k + '-' + i; o.exp.dias[d] = o.exp.dias[d] || { L: {} }; const L = o.exp.dias[d].L; L[l] = L[l] || {}; if (r(5)) L[l][c] = v; else delete L[l][c]; feito.push([q, d, l, c]); } });
+      const ab = jtCadastros({ b, m: A, t: B, confia: true }), ba = jtCadastros({ b, m: B, t: A, confia: true }), le = (o, f) => ((o.exp.dias[f[1]] || { L: {} }).L[f[2]] || {})[f[3]];
+      feito.forEach(f => { const va = le(A, f), vb = le(B, f), vb0 = le(b, f), v = le(ab.v, f), eu = f[0] ? vb : va, ele = f[0] ? va : vb; if (eu === vb0) return; if (ele === vb0 ? v !== eu && eu !== undefined : v !== va && v !== vb) erro = k + ' ' + f.join(' ') + ': ' + eu + ' virou ' + v; else if (va !== undefined && vb !== undefined && va !== vb && va !== vb0 && vb !== vb0 && !ab.disputas.some(d => d.saiu === va)) erro = k + ' ' + f.join(' ') + ': ' + va + ' saiu sem ir para Conferir'; });
+      if (!erro && !ab.disputas.length && !jtIgual(ab.v.exp, ba.v.exp)) erro = k + ': cada PC ficou com um resultado'; }
+    return { ok: !erro, det: erro || '300 sorteios' }; });
+
   /* ---------- Relatório e armazenamento ---------- */
   await caso('Relatório: o PDF colorido do dia é gerado', () => { const per = { id: '2026-11-02', nome: 'Segunda-feira, 02/11/2026', datas: ['2026-11-02'] }; const doc = relatorioPdf('dia', per, null); return { ok: !!doc && doc.getNumberOfPages() >= 1, det: doc ? doc.getNumberOfPages() + ' página(s)' : 'sem PDF' }; });
   await caso('Segurança: os testes usam bancos separados e não fazem backup', () => ({ ok: DB_DADOS === 'noxp2-dados-testes' && BK_DB === 'noxp2-backup-testes' && !bkEstado.pasta, det: DB_DADOS + ' · ' + BK_DB }));

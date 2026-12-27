@@ -1,0 +1,144 @@
+/* NOX P2 — juntar os dados de dois PCs sem perder nada (27/12/2026, F-487).
+   Antes, o PC trocava tudo o que tinha pelo que estava na nuvem: um PC parado há dias, só de abrir, apagava os dias novos do outro.
+   Agora cada lançamento é comparado em três versões: a última em que este PC e a nuvem estavam iguais (base), a deste PC e a da nuvem.
+     - só um lado mudou: vale a mudança (inclusive apagar);
+     - os dois mudaram o mesmo lugar: fica o da nuvem, e o outro valor vai para a lista de disputas, com aviso;
+     - a versão da nuvem não descende da base (app antigo ou PC atrasado gravou por cima): ninguém apaga nada, os dois lados somam.
+   Só funções de conta, sem tela, sem rede e sem gravar: são conferidas em teste/testes.html. */
+'use strict';
+const jtObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+function jtIgual(a, b) {
+  if (a === b) return true; if (a === null || b === null || typeof a !== 'object' || typeof b !== 'object') return false;
+  if (Array.isArray(a) !== Array.isArray(b)) return false;
+  if (Array.isArray(a)) { if (a.length !== b.length) return false; for (let i = 0; i < a.length; i++) if (!jtIgual(a[i], b[i])) return false; return true; }
+  for (const k in a) if (a[k] !== undefined && !jtIgual(a[k], b[k])) return false;
+  for (const k in b) if (b[k] !== undefined && a[k] === undefined) return false;
+  return true;
+}
+const jtTxt = v => Array.isArray(v) ? '[' + v.map(jtTxt).join() + ']' : jtObj(v) ? '{' + Object.keys(v).sort().map(k => k + ':' + jtTxt(v[k])).join() + '}' : JSON.stringify(v);
+
+/* Como reconhecer a mesma linha nos dois lados. Lista que não está aqui conta como um valor só. "soma": nunca apaga linha (registros). */
+const JT_LISTAS = [
+  [/^S\/recs$/, r => [r.pre, r.dest, r.cod, r.atac || ''].join('|')], [/^S\/fora$/, r => r.id || jtTxt(r)], [/^S\/(excl|ajuda|lojasExtra)$/, jtTxt], [/^S\/dec\/[^/]+\/ns$/, jtTxt],
+  [/^M\/div$/, r => r.id || jtTxt(r)], [/^M\/cp$/, r => [r[0], r[4], r[5], r[6]].join('|')], [/^M\/hist$/, r => r.turno], [/^M\/hm$/, r => [r[0], r[1], r[3]].join('|')],
+  [/^M\/banco\/[^/]+$/, r => [String(r.forn || '').trim().toUpperCase(), r.cx, r.pcs, r.te].join('|')], [/^M\/exp\/(equipe|saiu|lojas)$/, jtTxt],
+  [/^M\/inv\/hist$/, r => r.data || r.id || jtTxt(r)], [/^M\/inv\/atual\/linhas$/, r => r.cod || jtTxt(r)],
+  [/^M\/pontosCfgHist$/, jtTxt, 'soma'], [/^M\/disputas$/, r => r.id, 'soma'], [/^U\/usuarios$/, r => r.id], [/^U\/log$/, jtTxt, 'soma'], [/^T$/, r => r.id]
+];
+/* Conjuntos que só fazem sentido inteiros: misturar a caixa de uma tara com a embalagem de outra daria uma tara que não existe. */
+const JT_INTEIRO = /^S\/dec\/[^/]+\/(tara|porLoja\/[^/]+)$|^M\/medias\/[^/]+$|^M\/memHist\/[^/]+$|^M\/hist\/|^M\/cp\/|^M\/hm\/|^M\/banco\/[^/]+\/|^T\/|^U\/rec$|^U\/usuarios\/[^/]+\/_chaves$/;
+const jtLista = p => JT_LISTAS.find(x => x[0].test(p));
+/** Linhas com chave; repetida ganha um número (duas linhas iguais continuam duas). */
+function jtPorChave(L, fn) { const o = new Map(), n = {}; (L || []).forEach(x => { const k = String(fn(x)), i = n[k] = (n[k] || 0) + 1; o.set(i > 1 ? k + '#' + i : k, x); }); return o; }
+
+/** C: { confia: a versão da nuvem descende da base; temBase; velha: a da nuvem está atrasada; prefere: 'aqui' | 'la' (sem base); disputas: [], perdeu: 0 } */
+function jtUm(b, m, t, p, C) {
+  if (jtIgual(m, t)) return m;
+  if (C.confia) { if (jtIgual(m, b)) return t; if (jtIgual(t, b)) return m; if (m === undefined) return t; if (t === undefined) return m; }   // um apagou e o outro mudou: fica a mudança
+  else { if (C.temBase && jtIgual(t, b)) return m; if (t === undefined) return m; if (m === undefined) return t; }
+  if (!JT_INTEIRO.test(p)) {
+    if (jtObj(m) && jtObj(t)) return jtCampos(jtObj(b) ? b : {}, m, t, p, C);
+    if (Array.isArray(m) && Array.isArray(t)) { const L = jtLista(p); if (L) return jtLinhas(Array.isArray(b) ? b : [], m, t, p, L, C); }
+  }
+  // o mesmo lugar com dois valores
+  if (!C.confia && C.temBase && jtIgual(m, b)) { if (C.velha) { C.perdeu++; return m; } return t; }
+  const aqui = C.temBase ? C.velha && !C.confia : C.prefere === 'aqui'; if (C.temBase && !aqui) C.disputas.push({ p, ficou: t, saiu: m }); else C.perdeu++;
+  return aqui ? m : t;
+}
+function jtCampos(b, m, t, p, C) {
+  const r = {}; Object.keys(m).concat(Object.keys(t).filter(k => m[k] === undefined)).forEach(k => { if (k === '__proto__') return; const v = jtUm(b[k], m[k], t[k], p + '/' + k, C); if (v !== undefined) r[k] = v; }); return r;
+}
+function jtLinhas(b, m, t, p, L, C) {
+  const B = jtPorChave(b, L[1]), A = jtPorChave(m, L[1]), T = jtPorChave(t, L[1]), r = [], soma = L[2] === 'soma';
+  const um = k => { const v = soma ? (A.has(k) ? A.get(k) : T.get(k)) : jtUm(B.get(k), A.get(k), T.get(k), p + '/' + k, C); if (v !== undefined) r.push(v); };
+  T.forEach((x, k) => um(k)); A.forEach((x, k) => { if (!T.has(k)) um(k); }); return r;
+}
+
+/* ---------- dias inteiros: o que nunca some em lote ---------- */
+const jtIso = d => { const m = /^(\d\d)\/(\d\d)\/(\d{4})$/.exec(d || ''); return m ? m[3] + '-' + m[2] + '-' + m[1] : /^\d{4}-\d\d-\d\d$/.test(d || '') ? d : ''; };
+const jtCheio = v => jtObj(v) ? Object.values(v).some(jtCheio) : Array.isArray(v) ? v.length > 0 : v !== undefined && v !== null && v !== '';
+const jtExp = M => ((M || {}).exp || {}).dias || {};
+/** Dias com dado em cada parte dos cadastros. */
+function jtDias(M) {
+  M = M || {}; const c = o => Object.keys(o || {}).filter(d => jtIso(d) && jtCheio(o[d]));
+  return { exp: Object.keys(jtExp(M)).filter(d => jtCheio((jtExp(M)[d] || {}).L)), contagem: c(M.contagem), hist: (M.hist || []).map(h => h.turno), cp: [...new Set((M.cp || []).map(r => r[0]))] };
+}
+/** O dia mais novo já trabalhado (fechado ou contado na Expedição). Serve para saber qual lado está mais adiantado. */
+function jtUltimoDia(M) { const D = jtDias(M); return D.exp.concat(D.contagem, D.hist.map(jtIso), D.cp.map(jtIso)).filter(Boolean).sort().pop() || ''; }
+/** Devolve a `r` os dias inteiros que estão em `de` e faltam nele, se forem `min` ou mais. Devolve quantos dias voltaram. */
+function jtDiasDeVolta(r, de, min) {
+  const cop = v => v === undefined ? v : JSON.parse(JSON.stringify(v));
+  const A = jtDias(r), D = jtDias(de), falta = {}; Object.keys(D).forEach(k => { const tem = new Set(A[k]); falta[k] = D[k].filter(d => !tem.has(d)); });
+  const dias = new Set(Object.keys(falta).flatMap(k => falta[k].map(jtIso))); if (dias.size < (min || 1)) return 0;
+  if (falta.exp.length) { r.exp = r.exp || {}; r.exp.dias = r.exp.dias || {}; falta.exp.forEach(d => { r.exp.dias[d] = cop(de.exp.dias[d]); }); }
+  if (falta.contagem.length) { r.contagem = r.contagem || {}; falta.contagem.forEach(d => { r.contagem[d] = cop(de.contagem[d]); }); }
+  if (falta.hist.length) r.hist = (r.hist || []).concat(cop(de.hist.filter(h => falta.hist.indexOf(h.turno) >= 0)));
+  if (falta.cp.length) r.cp = (r.cp || []).concat(cop(de.cp.filter(x => falta.cp.indexOf(x[0]) >= 0)));
+  dias.forEach(d => ['memHist', 'mediasDias'].forEach(k => { if (de[k] && de[k][d] && !(r[k] || {})[d]) { r[k] = r[k] || {}; r[k][d] = cop(de[k][d]); } }));
+  jtOrdem(r); return dias.size;
+}
+/** Listas na ordem em que o app as guarda. */
+function jtOrdem(M) {
+  const d = x => jtIso(String(x || '').slice(0, 10)), c = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+  if (M.cp) M.cp = M.cp.slice().sort((a, b) => c(d(a[0]), d(b[0])) || Number(a[4]) - Number(b[4]) || String(a[7] || '').localeCompare(String(b[7] || '')));
+  if (M.hist) M.hist = M.hist.slice().sort((a, b) => c(d(a.turno), d(b.turno))).slice(-400); if (M.hm) M.hm = M.hm.slice().sort((a, b) => c(d(a[0]), d(b[0])));
+  if (M.pontosCfgHist) M.pontosCfgHist = M.pontosCfgHist.slice().sort((a, b) => c(a.em, b.em)).slice(-200); if (M.disputas) M.disputas = M.disputas.slice().sort((a, b) => c(a.em, b.em)).slice(-200);
+  return M;
+}
+
+/* ---------- cada tipo de dado ---------- */
+const jtSem = (o, k) => { const r = Object.assign({}, o); k.forEach(x => delete r[x]); return r; };
+/** Cadastros (M). x: { b, m, t, confia, antiga: gravada por app sem o registro de versões, prefere }. M.drive é de cada PC e não se mistura. */
+function jtCadastros(x) {
+  const f = o => o && jtSem(o, ['drive', 'bkIgnorar']), b = f(x.b), m = f(x.m), t = f(x.t), uM = jtUltimoDia(m), uT = jtUltimoDia(t), C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], perdeu: 0 };
+  C.velha = !C.confia && !!b && (uT < uM || jtFaltam(b, t) > 0); C.prefere = uM !== uT ? (uM > uT ? 'aqui' : 'la') : x.prefere || 'la';
+  const v = jtOrdem(jtCampos(b || {}, m, t, 'M', C)); let voltou = 0;
+  // nem com a versão certa um lote de dias some: dois dias ou mais que faltam de um lado voltam
+  if (C.confia) voltou = Math.max(jtDiasDeVolta(v, m, 2), jtDiasDeVolta(v, t, 2));
+  if (x.m.drive) v.drive = x.m.drive; else if (x.t.drive) v.drive = x.t.drive; if (x.m.bkIgnorar) v.bkIgnorar = x.m.bkIgnorar;
+  return { v, disputas: C.disputas, perdeu: C.perdeu, velha: C.velha, voltou };
+}
+function jtFaltam(b, t) { const B = jtDias(b), T = jtDias(t); let n = 0; Object.keys(B).forEach(k => { const s = new Set(T[k]); n += B[k].filter(d => !s.has(d)).length; }); return n; }
+const jtFolhas = v => jtObj(v) ? Object.values(v).reduce((a, x) => a + jtFolhas(x), 0) : Array.isArray(v) ? v.length : v === undefined || v === null || v === '' ? 0 : 1;
+const jtTurnoCheio = s => !!s && ((s.recs || []).length > 0 || ['fora', 'peso', 'emp', 'dec', 'colab', 'obs', 'atac', 'desceu'].some(k => jtCheio(s[k])));
+/** Turno aberto (S). O mesmo turno (aberto na mesma hora) se junta; turnos diferentes nunca se misturam: fica o mais novo e o outro vai para o Histórico. */
+function jtTurno(x) {
+  const { b, m, t } = x, C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], perdeu: 0 };
+  if ((m.criado || 0) === (t.criado || 0) && (m.criado || m.turno === t.turno)) {
+    const bb = b && (b.criado || 0) === (m.criado || 0) ? b : null; if (!bb) { C.confia = false; C.temBase = false; }
+    C.velha = !C.confia && !!bb && jtFolhas(t) + 3 < jtFolhas(bb); C.prefere = jtFolhas(m) > jtFolhas(t) ? 'aqui' : x.prefere || 'la';
+    return { v: jtCampos(bb || {}, m, t, 'S', C), disputas: C.disputas, perdeu: C.perdeu, velha: C.velha };
+  }
+  const cB = b && b.criado, fica = cB && cB === t.criado ? 'aqui' : cB && cB === m.criado ? (x.confia || (t.criado || 0) > (m.criado || 0) ? 'la' : 'aqui') : (m.criado || 0) > (t.criado || 0) ? 'aqui' : 'la';
+  const sai = fica === 'aqui' ? t : m, jaGuardado = b && jtIgual(jtSemHora(sai), jtSemHora(b));
+  return { v: fica === 'aqui' ? m : t, disputas: [], perdeu: 0, outroTurno: true, fica, guardar: jtTurnoCheio(sai) && !jaGuardado ? sai : null };
+}
+const jtSemHora = s => jtSem(s || {}, ['mcTs', 'resp', 'turnoPerg', 'diaTinha', 'diaAntes', 'diaSobra']);
+/** Login e equipe. As chaves de uma pessoa andam juntas; quem foi tirado da equipe não volta por um PC atrasado. */
+function jtPessoas(x) {
+  const K = ['salt', 'iter', 'dek', 'admk', 'senha'], f = o => o && Object.assign({}, o, { usuarios: (o.usuarios || []).map(u => { const c = {}; K.forEach(k => { if (u[k] !== undefined) c[k] = u[k]; }); return Object.assign(jtSem(u, K), { _chaves: c }); }) });
+  const b = f(x.b), C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], perdeu: 0, prefere: 'la' }, v = jtCampos(b || {}, f(x.m), f(x.t), 'U', C);
+  v.log = (v.log || []).slice().sort((a, c) => a.em < c.em ? -1 : a.em > c.em ? 1 : 0).slice(-200);
+  const saiu = u => u.papel !== 'admin' && v.log.some(l => l.tipo === 'tirou o usuário ' + u.nome && l.em > (u.criado || ''));
+  v.usuarios = v.usuarios.filter(u => !saiu(u)).map(u => Object.assign(jtSem(u, ['_chaves']), u._chaves)); return { v, disputas: [], perdeu: 0 };
+}
+/** Turnos guardados de um mês: soma pelos dois lados; só some o que alguém descartou de propósito. */
+function jtGuardados(x) { const C = { confia: !!(x.confia && x.b), temBase: !!x.b, disputas: [], perdeu: 0, prefere: 'la' }; return { v: jtLinhas(x.b || [], x.m || [], x.t || [], 'T', jtLista('T'), C), disputas: [], perdeu: 0 }; }
+
+/* ---------- quem descende de quem: um contador por PC ---------- */
+/** true se tudo o que está em `a` já estava em `b` (b foi feita a partir de a). */
+const jtDescende = (a, b) => !!a && !!b && Object.keys(a).every(k => (b[k] || 0) >= a[k]);
+const jtVersao = (a, b, eu) => { const r = Object.assign({}, a || {}); Object.keys(b || {}).forEach(k => { r[k] = Math.max(r[k] || 0, b[k]); }); if (eu) r[eu] = (r[eu] || 0) + 1; return r; };
+
+/* ---------- a disputa em português ---------- */
+const JT_EXP = { sep: 'separador', atac: 'atacado', fifo: 'FIFO', conf: 'conferente', kg: 'peso', lotes: 'lotes', cUni: 'caixas unitário', cPeso: 'caixas de peso', cTot: 'total de caixas' };
+/** Onde foi, em palavras. Vazio: detalhe que o app calcula sozinho e não precisa de aviso. */
+function jtOnde(p) {
+  const [r, a, b, c, d, e] = p.split('/'), dia = x => String(x || '').slice(8, 10) + '/' + String(x || '').slice(5, 7);
+  if (r === 'S') { if (/^(peso|dec|obs|emp)$/.test(a) && typeof undoDesc === 'function') { let t = ''; try { t = undoDesc([{ p: p.split('/') }]); } catch (er) {} return t ? (a === 'peso' ? 'Pesagem: ' : 'Separação: ') + String(t).replace(/^\s+/, '') : a === 'peso' ? 'Pesagem: ' + b : ''; }
+    return { colab: 'Colaborador da loja ' + b, turno: 'Data do turno', desceu: 'Empilhador: caixas que desceram', recs: 'Pedido' }[a] || ''; }
+  if (r !== 'M') return ''; if (a === 'exp' && b === 'dias' && d === 'L') return 'Expedição ' + dia(c) + ', loja ' + e + (p.split('/')[6] ? ' (' + (JT_EXP[p.split('/')[6]] || p.split('/')[6]) + ')' : '');
+  if (a === 'contagem') return 'Contagem ' + dia(b) + (d ? ', loja ' + d : ''); if (a === 'div') return 'Divergências'; if (a === 'pontosCfg') return 'Regra dos pontos'; if (a === 'pal') return 'Paletização, produto ' + b; if (a === 'medias') return 'Média de peso, produto ' + b; if (a === 'cargos') return 'Permissões do cargo ' + b; if (a === 'inv') return 'Inventário';
+  return '';
+}
+const jtValor = v => v === undefined || v === null || v === '' ? '(vazio)' : typeof v === 'object' ? Object.values(v).filter(x => typeof x !== 'object' && x !== '').join(' · ').slice(0, 60) || '…' : String(v).slice(0, 60);

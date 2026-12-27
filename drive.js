@@ -1,5 +1,7 @@
 /* NOX P2 — cópias no Google Drive (o app continua sendo o principal; o Drive guarda as planilhas e o backup).
    Login com o Google Identity Services, permissão "drive.file": o app só vê os arquivos que ele mesmo criou.
+   Pasta "NOX P2 / Segurança" (27/12): a cada envio, um backup completo novo, com os turnos inteiros. Nenhum é trocado ou apagado pelo app.
+   Um PC atrasado não troca a planilha nem o backup de um PC mais adiantado (F-487).
    Pasta "NOX P2" no Drive com: Expedição do mês, Controle de pedidos, Divergências, Inventário (como Google Planilhas)
    e o backup do dia (.json). Só reenvia o que mudou. O acesso do Google vale ~1 hora: enquanto vale, envia sozinho;
    depois aparece "Enviar ao Drive" na barra de cima (um clique pede o acesso de novo e envia).
@@ -7,7 +9,7 @@
 'use strict';
 const DRIVE_CLIENT = '64608756044-d7b83anpdvos0okdieaj0cr2gd870jfs.apps.googleusercontent.com';
 const DRIVE_ESCOPO = 'https://www.googleapis.com/auth/drive.file';
-const DRIVE_PASTA = 'NOX P2';
+const DRIVE_PASTA = 'NOX P2', DRIVE_SEG = 'Segurança', DRIVE_SEG_MIN = 2 * 60 * 60 * 1000;   // no envio automático, uma cópia de segurança a cada 2 h; no clique, sempre
 const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', PLAN_MIME = 'application/vnd.google-apps.spreadsheet';
 let drv = { token: '', expira: 0, enviando: false, erro: '', t: null, ultBackup: 0 };
 
@@ -56,19 +58,48 @@ async function pastaDrive() {
   D.pasta = l.files && l.files[0] ? l.files[0].id : (await driveApi('POST', 'https://www.googleapis.com/drive/v3/files?fields=id', JSON.stringify({ name: DRIVE_PASTA, mimeType: 'application/vnd.google-apps.folder' }), 'application/json')).id;
   D.arq = {}; drv.pastaOk = true; return D.pasta;   // pasta nova: os arquivos serão criados de novo
 }
-/** Cria ou atualiza um arquivo do app no Drive (mesmo link sempre). converter = vira Google Planilha. */
-async function enviarArquivo(chave, nome, dados, tipo, converter) {
+/** Pasta "Segurança", dentro da "NOX P2". */
+async function pastaSeguranca() {
+  const D = driveM(), pai = await pastaDrive();
+  if (D.pastaSeg) { if (drv.segOk === D.pastaSeg) return D.pastaSeg; try { const f = await driveApi('GET', 'https://www.googleapis.com/drive/v3/files/' + D.pastaSeg + '?fields=id,trashed'); if (f && !f.trashed) { drv.segOk = D.pastaSeg; return D.pastaSeg; } } catch (e) { if (e.expirou || e.status !== 404) throw e; } }
+  const q = encodeURIComponent("name='" + DRIVE_SEG + "' and mimeType='application/vnd.google-apps.folder' and '" + pai + "' in parents and trashed=false");
+  const l = await driveApi('GET', 'https://www.googleapis.com/drive/v3/files?q=' + q + '&fields=files(id)&spaces=drive');
+  D.pastaSeg = l.files && l.files[0] ? l.files[0].id : (await driveApi('POST', 'https://www.googleapis.com/drive/v3/files?fields=id', JSON.stringify({ name: DRIVE_SEG, mimeType: 'application/vnd.google-apps.folder', parents: [pai] }), 'application/json')).id;
+  drv.segOk = D.pastaSeg; return D.pastaSeg;
+}
+/** Backup completo num arquivo novo, com dia e hora no nome: nunca troca um que já está lá. Leva os turnos guardados por inteiro dos dois últimos
+    meses e, uma vez por semana, os de todos os meses (para o arquivo não crescer sem parar). */
+async function copiaSeguranca(motivo) {
+  if (typeof segEnvelope !== 'function') return false; const D = driveM(), agora = new Date();
+  if (motivo !== 'manual' && D.segEm && Date.now() - Date.parse(D.segEm) < DRIVE_SEG_MIN) return false;
+  const semDrive = Object.assign({}, M); delete semDrive.drive; const impr = resumo(JSON.stringify(S) + JSON.stringify(semDrive)); if (D.segImpr === impr) return false;   // nada mudou desde a última
+  const meses = typeof turnosMeses === 'function' ? (await turnosMeses()).slice().sort() : [], todos = !D.segTodos || Date.now() - Date.parse(D.segTodos) > 7 * 864e5 || meses.length <= 2, T = [];
+  for (const ym of todos ? meses : meses.slice(-2)) T.push(...await turnosLerMes(ym));
+  const pasta = await pastaSeguranca(), p2 = n => String(n).padStart(2, '0'), nome = 'NOX-P2_seguranca_' + isoHoje() + '_' + p2(agora.getHours()) + 'h' + p2(agora.getMinutes()) + 'm' + p2(agora.getSeconds()) + (todos ? '_todos-os-meses' : '') + '.json';
+  const m = corpoMultipart({ name: nome, parents: [pasta], mimeType: 'application/json', appProperties: driveMarca() }, new Blob([await segEnvelope(S, semDrive, T)], { type: 'application/json' }), 'application/json');
+  const f = await driveApi('POST', 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', m.corpo, m.tipo);
+  D.segEm = agora.toISOString(); D.segImpr = impr; if (todos) D.segTodos = D.segEm; D.segN = (D.segN || 0) + 1; D.segUlt = { id: f.id, nome }; return true;
+}
+/** Até onde este PC vai: o dia mais novo e quantos dias tem. Fica escrito no arquivo do Drive. */
+function driveMarca(ym) { const ds = Object.keys(jtExp(M)).filter(d => jtCheio((jtExp(M)[d] || {}).L) && (!ym || d.slice(0, 7) === ym)).sort(); return { ult: (ym ? ds[ds.length - 1] : jtUltimoDia(M)) || '', dias: String(ds.length) }; }
+/** Com a nuvem em dia, este PC já juntou o que os outros têm. Sem ela, quem está atrás não troca o arquivo de quem está na frente. */
+const driveEmDia = () => typeof nuvemAtiva === 'function' && nuvemAtiva() && !!NUV.sess && !!NUV.ult && !NUV.erro && navigator.onLine;
+const driveAtras = (daqui, dele) => !!dele && dele.dias !== undefined && ((daqui.ult || '') < (dele.ult || '') || Number(daqui.dias) < Number(dele.dias) - 1);
+/** Cria ou atualiza um arquivo do app no Drive (mesmo link sempre). converter = vira Google Planilha. marca = driveMarca(). */
+async function enviarArquivo(chave, nome, dados, tipo, converter, marca) {
   const D = driveM(), pasta = await pastaDrive(), id = D.arq[chave] && D.arq[chave].id;
+  if (id && marca && !driveEmDia()) { let f = null; try { f = await driveApi('GET', 'https://www.googleapis.com/drive/v3/files/' + id + '?fields=id,appProperties'); } catch (e) { if (e.expirou || (e.status !== 404 && e.status !== 403)) throw e; }
+    if (f && driveAtras(marca, f.appProperties)) throw Object.assign(new Error('a do Drive tem ' + f.appProperties.dias + ' dia(s), até ' + br(f.appProperties.ult) + ', e este PC tem ' + marca.dias + ', até ' + (marca.ult ? br(marca.ult) : 'nenhum') + '. Não troquei'), { atras: true }); }
   if (id) {
-    const m = corpoMultipart(Object.assign({ name: nome }, converter ? { mimeType: PLAN_MIME } : {}), dados, tipo);
+    const m = corpoMultipart(Object.assign({ name: nome }, converter ? { mimeType: PLAN_MIME } : {}, marca ? { appProperties: marca } : {}), dados, tipo);
     try { await driveApi('PATCH', 'https://www.googleapis.com/upload/drive/v3/files/' + id + '?uploadType=multipart&fields=id', m.corpo, m.tipo); D.arq[chave] = { id, nome, em: new Date().toISOString(), plan: !!converter }; return; }
     catch (e) { if (e.expirou || (e.status !== 404 && e.status !== 403)) throw e; }   // apagado no Drive: cria de novo
   }
   // já existe um arquivo do app com esse nome na pasta (de outro computador ou de antes)? Atualiza ele em vez de criar outro igual.
   const q = encodeURIComponent("name='" + nome.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "' and '" + pasta + "' in parents and trashed=false");
   const ex = await driveApi('GET', 'https://www.googleapis.com/drive/v3/files?q=' + q + '&fields=files(id,mimeType)&spaces=drive');
-  if (ex.files && ex.files[0]) { D.arq[chave] = { id: ex.files[0].id, nome, em: '', plan: !!converter }; return enviarArquivo(chave, nome, dados, tipo, converter); }
-  const m = corpoMultipart({ name: nome, parents: [pasta], mimeType: converter ? PLAN_MIME : tipo }, dados, tipo);
+  if (ex.files && ex.files[0]) { D.arq[chave] = { id: ex.files[0].id, nome, em: '', plan: !!converter }; return enviarArquivo(chave, nome, dados, tipo, converter, marca); }
+  const m = corpoMultipart(Object.assign({ name: nome, parents: [pasta], mimeType: converter ? PLAN_MIME : tipo }, marca ? { appProperties: marca } : {}), dados, tipo);
   const f = await driveApi('POST', 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', m.corpo, m.tipo);
   D.arq[chave] = { id: f.id, nome, em: new Date().toISOString(), plan: !!converter };
 }
@@ -79,7 +110,7 @@ function resumo(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 +
 function itensDrive() {
   const L = [], E = typeof expM === 'function' ? expM() : null;
   if (E) { const meses = [...new Set(datasExp().map(d => d.slice(0, 7)))].sort().slice(-2);   // mês atual e o anterior
-    meses.forEach(ym => { const ds = datasExp().filter(d => d.slice(0, 7) === ym); L.push({ chave: 'exp-' + ym, nome: 'NOX P2 — Expedição ' + nomeMes(ym), plan: true, impr: resumo(JSON.stringify(ds.map(d => E.dias[d])) + JSON.stringify(E.equipe)), gerar: () => planilhaMes(ym) }); }); }
+    meses.forEach(ym => { const ds = datasExp().filter(d => d.slice(0, 7) === ym); L.push({ chave: 'exp-' + ym, marca: () => driveMarca(ym), nome: 'NOX P2 — Expedição ' + nomeMes(ym), plan: true, impr: resumo(JSON.stringify(ds.map(d => E.dias[d])) + JSON.stringify(E.equipe)), gerar: () => planilhaMes(ym) }); }); }
   if ((M.cp || []).length) L.push({ chave: 'cp', nome: 'NOX P2 — Controle de pedidos', plan: true, impr: resumo(JSON.stringify(M.cp)), gerar: () => planilhaCp() });
   if (typeof divM === 'function' && divM().length) L.push({ chave: 'div', nome: 'NOX P2 — Divergências', plan: true, impr: resumo(JSON.stringify(divM())), gerar: () => planilhaDiv() });
   if (typeof invAtual === 'function') { const A = invAtual(); if (A.linhas.some(r => r.cod)) L.push({ chave: 'inv-' + A.data, nome: 'NOX P2 — Inventário ' + br(A.data), plan: true, impr: resumo(JSON.stringify(A)), gerar: () => planilhaInv(A) }); }
@@ -92,17 +123,20 @@ async function sincronizarDrive(motivo) {
   if (typeof precisaBibliotecas === 'function') await precisaBibliotecas();   // a planilha (XLSX) chega depois que o app abre
   if (!driveDisponivel() || drv.enviando || !tokenValido() || !navigator.onLine) return false;
   if (!window.XLSX) { drv.erro = 'gerador de planilha não carregou'; return false; }
-  drv.enviando = true; drv.erro = ''; drv.pastaOk = false; atualizarDriveUI();
+  drv.enviando = true; drv.erro = ''; drv.pastaOk = false; drv.segOk = ''; atualizarDriveUI();
   const D = driveM(); let n = 0;
   try {
     // cada planilha por conta própria: se uma falhar, as outras e o backup do turno vão mesmo assim
     const falhas = [];
-    for (const x of pendentesDrive()) { try { await enviarArquivo(x.chave, x.nome, new Blob([x.gerar()], { type: XLSX_MIME }), XLSX_MIME, x.plan); D.hash[x.chave] = x.impr; n++; }
+    for (const x of pendentesDrive()) { try { await enviarArquivo(x.chave, x.nome, new Blob([x.gerar()], { type: XLSX_MIME }), XLSX_MIME, x.plan, x.marca && x.marca()); D.hash[x.chave] = x.impr; n++; }
       catch (e) { if (e.expirou) throw e; console.error(e); falhas.push(x.nome.replace(/^NOX P2 — /, '') + ': ' + e.message); } }
     if ((motivo === 'mudanca' || motivo === 'manual' || Date.now() - drv.ultBackup > 15 * 60 * 1000) && !(typeof bkVigiaOk !== 'undefined' && !bkVigiaOk)) {
       const semDrive = Object.assign({}, M); delete semDrive.drive;
-      await enviarArquivo('backup-' + isoHoje(), 'NOX-P2_backup_' + isoHoje() + '.json', new Blob([typeof segEnvelope === 'function' ? await segEnvelope(S, semDrive) : JSON.stringify({ app: 'NOX P2', versao: 1, em: new Date().toISOString(), dia: S, cad: semDrive })], { type: 'application/json' }), 'application/json', false);
+const bk = new Blob([typeof segEnvelope === 'function' ? await segEnvelope(S, semDrive) : JSON.stringify({ app: 'NOX P2', versao: 1, em: new Date().toISOString(), dia: S, cad: semDrive })], { type: 'application/json' }), nomeBk = 'NOX-P2_backup_' + isoHoje();
+      try { await enviarArquivo('backup-' + isoHoje(), nomeBk + '.json', bk, 'application/json', false, driveMarca()); }
+      catch (e) { if (!e.atras) throw e; const pc = typeof nuvemDisp === 'function' ? nuvemDisp() : 'pc'; await enviarArquivo('backup-' + isoHoje() + '-' + pc, nomeBk + '_outro-pc-' + pc + '.json', bk, 'application/json', false); }   // o do PC mais adiantado fica; o deste vai ao lado
       drv.ultBackup = Date.now(); n++;
+      try { if (await copiaSeguranca(motivo)) n++; } catch (e) { if (e.expirou) throw e; console.error(e); falhas.push('cópia de segurança: ' + e.message); }
     }
     D.ultimo = new Date().toISOString(); D.ligado = true;
     if (falhas.length) { const e = new Error('não enviei ' + falhas.join(' · ') + (n ? ' (os outros ' + n + ' foram)' : '')); salvar(); throw e; }
@@ -138,10 +172,10 @@ function driveCartao() {
   else if (drv.enviando) st = '<span class="st">Enviando…</span>';
   else if (tokenValido()) st = '<span class="st ok">Conectado · envia sozinho</span>';
   else st = '<span class="st w">Conectado · precisa de um clique para enviar' + (pend ? ' (' + pend + ' com mudança)' : '') + '</span>';
-  const arqs = Object.keys(D.arq).filter(k => !/^backup-/.test(k) || k === 'backup-' + isoHoje()).map(k => D.arq[k]).sort((a, b) => a.nome.localeCompare(b.nome));
-  return '<div class="card pad"><h3>Google Drive</h3><p class="hint">Cópias no seu Google Drive, numa pasta “NOX P2”: Expedição do mês, Controle de pedidos, Divergências e Inventário (como Google Planilhas, sempre no mesmo link) e o backup do dia. O app só enxerga os arquivos que ele mesmo criou. O acesso do Google vale cerca de 1 hora; depois, um clique em “Enviar ao Drive” renova.</p>' +
-    '<div class="bar" style="flex-wrap:wrap">' + st + (D.ultimo ? ' <span class="hint">último envio: ' + quandoD(D.ultimo) + '</span>' : '') + (drv.erro ? ' <span class="st bad">' + esc(drv.erro) + '</span>' : '') + '</div>' +
-    (disp ? '<div class="bar"><button class="bt pri" id="drvEnviar">' + (D.ligado ? 'Enviar ao Drive agora' : 'Conectar Google Drive') + '</button>' + (D.pasta ? '<a class="bt" href="https://drive.google.com/drive/folders/' + esc(D.pasta) + '" target="_blank" rel="noopener">Abrir a pasta no Drive</a>' : '') + (D.ligado ? '<button class="bt" id="drvDesligar">Desligar</button>' : '') + '</div>' : '') +
+  const arqs = Object.keys(D.arq).filter(k => !/^backup-/.test(k) || k.indexOf('backup-' + isoHoje()) === 0).map(k => D.arq[k]).sort((a, b) => a.nome.localeCompare(b.nome));
+  return '<div class="card pad"><h3>Google Drive</h3><p class="hint">Cópias no seu Google Drive, numa pasta “NOX P2”: Expedição do mês, Controle de pedidos, Divergências e Inventário (como Google Planilhas, sempre no mesmo link) e o backup do dia. Dentro dela, a pasta <b>“Segurança”</b> guarda um backup completo novo a cada envio (com os turnos inteiros), com dia e hora no nome; o app nunca troca nem apaga esses. Para voltar a um deles: baixe o arquivo e use “Restaurar backup” aqui embaixo. O app só enxerga os arquivos que ele mesmo criou. O acesso do Google vale cerca de 1 hora; depois, um clique em “Enviar ao Drive” renova.</p>' +
+    '<div class="bar" style="flex-wrap:wrap">' + st + (D.ultimo ? ' <span class="hint">último envio: ' + quandoD(D.ultimo) + '</span>' : '') + (D.segEm ? ' <span class="hint">última cópia de segurança: ' + quandoD(D.segEm) + '</span>' : '') + (drv.erro ? ' <span class="st bad">' + esc(drv.erro) + '</span>' : '') + '</div>' +
+    (disp ? '<div class="bar"><button class="bt pri" id="drvEnviar">' + (D.ligado ? 'Enviar ao Drive agora' : 'Conectar Google Drive') + '</button>' + (D.pasta ? '<a class="bt" href="https://drive.google.com/drive/folders/' + esc(D.pasta) + '" target="_blank" rel="noopener">Abrir a pasta no Drive</a>' : '') + (D.pastaSeg ? '<a class="bt" id="drvSeg" href="https://drive.google.com/drive/folders/' + esc(D.pastaSeg) + '" target="_blank" rel="noopener">Abrir a pasta Segurança</a>' : '') + (D.ligado ? '<button class="bt" id="drvDesligar">Desligar</button>' : '') + '</div>' : '') +
     (arqs.length ? '<div class="tw"><table class="lt"><thead><tr><th>Arquivo no Drive</th><th>Enviado em</th><th></th></tr></thead><tbody>' + arqs.map(a => '<tr><td class="w">' + esc(a.nome) + '</td><td>' + quandoD(a.em) + '</td><td><a class="ac" href="' + (a.plan ? 'https://docs.google.com/spreadsheets/d/' : 'https://drive.google.com/file/d/') + esc(a.id) + '" target="_blank" rel="noopener">Abrir</a></td></tr>').join('') + '</tbody></table></div>' : '') + '</div>';
 }
 /** Botão "Enviar ao Drive" na barra de cima: aparece quando está conectado, o acesso expirou e há mudança. */

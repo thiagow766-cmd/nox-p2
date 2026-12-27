@@ -13,7 +13,7 @@ const plano = f => { const o = {}; Object.keys(f || {}).forEach(k => { o[k] = va
 /** regras: 'novas' (a equipe não grava o login), 'antigas' (qualquer um da equipe grava tudo) ou 'nenhuma'. */
 exports.criar = (op) => {
   op = Object.assign({ regras: 'novas' }, op); let relogio = Date.now();
-  const N = { regras: op.regras, contas: {}, docs: {}, drive: {}, seq: 0, nGrava: 0, diario: [], recusas: [] };
+  const N = { regras: op.regras, contas: {}, docs: {}, drive: {}, seq: 0, nGrava: 0, diario: [], recusas: [], passou: [] };
   const agora = () => { relogio = Math.max(relogio + 1, Date.now()); return new Date(relogio).toISOString(); };
 
   /* ---------- regras do Firestore (as mesmas do arquivo de regras) ---------- */
@@ -31,7 +31,9 @@ exports.criar = (op) => {
   const precond = (c, d) => { if (!c) return true; if (c.exists !== undefined && String(c.exists) !== String(!!d)) return false; if (c.updateTime !== undefined && (!d || d.updateTime !== c.updateTime)) return false; return true; };
   const doc = p => ({ name: 'projects/x/databases/(default)/documents/' + p, fields: N.docs[p].fields, createTime: N.docs[p].createTime, updateTime: N.docs[p].updateTime });
   function gravar(p, campos, mascara, pc, t) { const v = N.docs[p]; N.docs[p] = { fields: mascara ? Object.assign({}, v && v.fields, campos) : campos, createTime: v ? v.createTime : t, updateTime: t };
-    if (/\/(blobs|partes)\//.test(p)) { N.nGrava++; if (/\/blobs\//.test(p)) N.diario.push({ n: N.nGrava, pc: pc.nome, k: p.split('/').pop(), em: plano(campos).em }); } }
+    if (/\/(blobs|partes)\//.test(p)) { N.nGrava++; if (/\/blobs\//.test(p)) { const k = p.split('/').pop(), f = plano(campos), base = p.replace('/blobs/', '/partes/'); N.diario.push({ n: N.nGrava, pc: pc.nome, k, em: f.em });
+      // tudo o que já esteve na nuvem (cifrado): serve para provar se um lançamento chegou lá ou sumiu antes, dentro do PC
+      const L = Array.from({ length: Number(f.n) || 0 }, (_, i) => N.docs[base + '~' + i] ? plano(N.docs[base + '~' + i].fields).d || '' : ''), txt = L.join(''); if (/^(dia|cad)$/.test(k) && txt.length === Number(f.tam) && N.passou.length < 400) N.passou.push({ pc: pc.nome, k, txt }); } } }
 
   async function firestore(q, u, pc) {
     const uid = ((q.headers().authorization || '').match(/^Bearer T(.+)$/) || [])[1], err = (s, m) => J(s, { error: { code: s, message: m, status: m } });
@@ -59,13 +61,13 @@ exports.criar = (op) => {
   /* ---------- Google Drive: cada conta tem os seus arquivos (escopo drive.file) ---------- */
   function driveFalso(q, u) {
     const conta = ((q.headers().authorization || '').match(/^Bearer G(.+)$/) || [])[1]; if (!conta) return J(401, { error: { message: 'Invalid Credentials' } });
-    const D = N.drive[conta] = N.drive[conta] || {}, id = (u.pathname.match(/\/files\/([^/:]+)/) || [])[1], ver = f => ({ id: f.id, name: f.name, mimeType: f.mimeType, parents: f.parents, trashed: !!f.trashed, modifiedTime: f.em, size: String((f.conteudo || '').length) });
+    const D = N.drive[conta] = N.drive[conta] || {}, id = (u.pathname.match(/\/files\/([^/:]+)/) || [])[1], ver = f => ({ id: f.id, name: f.name, mimeType: f.mimeType, parents: f.parents, trashed: !!f.trashed, modifiedTime: f.em, appProperties: f.appProperties, size: String((f.conteudo || '').length) });
     let meta = {}, conteudo; const b = q.postDataBuffer(), tipo = q.headers()['content-type'] || '';
     if (b && /multipart/.test(tipo)) { const lim = '--' + tipo.split('boundary=')[1], pt = b.toString('latin1').split(lim).slice(1, 3).map(x => { const k = x.indexOf('\r\n\r\n'); return x.slice(k + 4).replace(/\r\n$/, ''); }); meta = JSON.parse(Buffer.from(pt[0], 'latin1').toString('utf8')); conteudo = Buffer.from(pt[1], 'latin1').toString('utf8'); }
     else if (b && b.length) { try { meta = JSON.parse(b.toString('utf8')); } catch (e) { conteudo = b.toString('utf8'); } }
-    if (q.method() === 'POST') { const f = { id: 'f' + (++N.seq), name: meta.name, mimeType: meta.mimeType, parents: meta.parents || ['raiz'], conteudo, em: agora(), versoes: 1 }; D[f.id] = f; return J(200, ver(f)); }
+    if (q.method() === 'POST') { const f = { id: 'f' + (++N.seq), name: meta.name, mimeType: meta.mimeType, parents: meta.parents || ['raiz'], conteudo, em: agora(), versoes: 1, appProperties: meta.appProperties }; D[f.id] = f; return J(200, ver(f)); }
     if (id) { const f = D[id]; if (!f) return J(404, { error: { message: 'File not found' } }); if (q.method() === 'GET') return u.searchParams.get('alt') === 'media' ? { status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: f.conteudo || '' } : J(200, ver(f));
-      if (q.method() === 'DELETE') { delete D[id]; return J(204); } if (meta.name) f.name = meta.name; if (meta.trashed !== undefined) f.trashed = meta.trashed; if (conteudo !== undefined) { f.conteudo = conteudo; f.versoes++; } f.em = agora(); return J(200, ver(f)); }
+      if (q.method() === 'DELETE') { delete D[id]; return J(204); } if (meta.name) f.name = meta.name; if (meta.appProperties) f.appProperties = Object.assign({}, f.appProperties, meta.appProperties); if (meta.trashed !== undefined) f.trashed = meta.trashed; if (conteudo !== undefined) { f.conteudo = conteudo; f.versoes++; } f.em = agora(); return J(200, ver(f)); }
     const c = u.searchParams.get('q') || '', nm = (c.match(/name='((?:[^'\\]|\\.)*)'/) || [])[1], pai = (c.match(/'([^']+)' in parents/) || [])[1], mt = (c.match(/mimeType='([^']+)'/) || [])[1];
     return J(200, { files: Object.values(D).filter(f => !f.trashed && (nm === undefined || f.name === nm.replace(/\\(.)/g, '$1')) && (!pai || f.parents.indexOf(pai) >= 0) && (!mt || f.mimeType === mt)).sort((a, b) => a.em < b.em ? 1 : -1).map(ver) });
   }

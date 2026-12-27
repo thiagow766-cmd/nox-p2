@@ -46,27 +46,31 @@ function naPagina(o) {
       if (t === 'pts') return vz((M.pontosCfg || {})[a]); if (t === 'pessoa') return vz(((d.U || []).find(x => x.nome === a) || {}).cargo); if (t === 'turno') { const x = (d.T || []).filter(x => x.turno === a); return x.length ? String(Math.max(...x.map(y => (((y.S || {}).recs) || []).length))) : null; } return null; },
     aqui: async () => ({ S, M, T: typeof turnosLer === 'function' ? await turnosLer() : [], U: SEG.meta ? SEG.meta.usuarios : [] }),
     lerTudo: async L => { const d = await Q.aqui(), o = {}; L.forEach(k => { o[k] = Q.ler(d, k); }); return o; },
-    por: async (chave, valor) => { const antes = Q.ler(await Q.aqui(), chave), [t, a, b, c] = chave.split('|'), poe = (o, k, v) => { if (v === null) delete o[k]; else o[k] = v; };
+    /* a pessoa vai à tela daquele lançamento. Quem só pode ver não lança: o app desfaz, e isso não é perda. Devolve { antes, ficou } */
+    por: async (chave, valor) => { const [t, a, b, c] = chave.split('|'), tela = { exp: 'expedicao', peso: 'peso', colab: 'separacao', cont: 'contagem', div: 'divergencias', tara: 'cadastros', pts: 'pontuacao' }[t];
+      if (tela && location.hash !== '#' + tela) { location.hash = '#' + tela; await new Promise(r => setTimeout(r, 120)); } const antes = Q.ler(await Q.aqui(), chave), poe = (o, k, v) => { if (v === null) delete o[k]; else o[k] = v; };
       if (t === 'exp') { const D = expDia(a, true); D.L[b] = D.L[b] || {}; poe(D.L[b], c, valor); } else if (t === 'peso') { S.peso[b] = S.peso[b] || {}; poe(S.peso[b], c, valor); } else if (t === 'colab') { S.colab = S.colab || {}; poe(S.colab, b, valor); }
       else if (t === 'cont') { const C = contDia(a, true); C.lojas[b] = C.lojas[b] || {}; poe(C.lojas[b], 'pal', valor); } else if (t === 'div') { const L = divM(), k = L.findIndex(x => x.id === a); if (valor === null) { if (k >= 0) L.splice(k, 1); } else if (k >= 0) L[k].prod = valor; else L.push({ id: a, dRec: isoHoje(), nf: '1', loja: '1', prod: valor, tipo: 'Falta', status: 'Aberta' }); }
       else if (t === 'tara') { const L = M.banco[a] = M.banco[a] || [], x = L.find(y => y.forn === b); if (valor === null) M.banco[a] = L.filter(y => y.forn !== b); else if (x) x.cx = valor; else L.push({ prod: 'PRODUTO ' + a, forn: b, cx: valor, pcs: '', te: '', data: isoHoje(), lay: '', alt: '', kgcx: '' }); }
       else if (t === 'pts') { M.pontosCfg = M.pontosCfg || {}; poe(M.pontosCfg, a, valor); } else throw new Error('tipo de lançamento desconhecido: ' + t);
-      _cache = null; salvarJa(); await _gravando; return antes; },
+      _cache = null; salvarJa(); const ficou = Q.ler({ S, M, T: [], U: [] }, chave); await _gravando; return { antes, ficou }; },
     /* procura um valor nas cópias que o app guarda neste PC (cópias do navegador) */
-    copias: async L => { const o = {}; let lista = []; try { lista = await bkListar(); } catch (e) { return o; } for (const c of lista) { let d; try { const j = await segAbrirBackup((await bkPegar(c.id)).txt); d = { S: j.dia, M: j.cad, T: j.turnos || [], U: [] }; } catch (e) { continue; } L.forEach(x => { if (o[x.n]) return; if (Q.ler(d, x.chave) === x.valor) o[x.n] = c.motivo || c.id; }); } return o; },
+    copias: async L => { const o = {}; L.forEach(x => { const d = typeof M !== 'undefined' && M && (M.disputas || []).find(d => d.saiu === String(x.valor)); if (d) o[x.n] = 'lista Conferir (' + d.onde + ')'; const [t, a, b] = x.chave.split('|'); if (t === 'tara' && typeof M !== 'undefined' && ((M.banco || {})[a] || []).some(y => y.forn === b && String(y.cx) === x.valor)) o[x.n] = 'segunda tara do mesmo fornecedor (cópia aberta na tela)'; }); let lista = []; try { lista = await bkListar(); } catch (e) { return o; } for (const c of lista) { let d; try { const j = await segAbrirBackup((await bkPegar(c.id)).txt); d = { S: j.dia, M: j.cad, T: j.turnos || [], U: [] }; } catch (e) { continue; } L.forEach(x => { if (o[x.n]) return; if (Q.ler(d, x.chave) === x.valor) o[x.n] = c.motivo || c.id; }); } return o; },
+    /* este valor já esteve na nuvem? devolve os números dos lançamentos que chegaram lá */
+    passou: async (L, B) => { const o = {}; for (const b of B) { let v; try { v = await segAbrir(JSON.parse(b.txt)); } catch (e) { continue; } const d = b.k === 'dia' ? { S: v } : { M: v }; L.forEach(x => { if (!o[x.n] && Q.ler(d, x.chave) === x.valor) o[x.n] = b.pc; }); } return o; },
     /* o que a pessoa enxerga agora, sem o menu */
     texto: () => [...document.querySelectorAll('header.topbar, main > section, #modal, #toast, #segTela')].filter(e => !e.hidden && e.getClientRects().length).map(e => e.innerText).join('\n'),
     resumo: async () => { const o = {}, ord = v => Array.isArray(v) ? v.map(ord) : v && typeof v === 'object' ? Object.keys(v).sort().reduce((a, k) => (a[k] = ord(v[k]), a), {}) : v, h = v => { const s = JSON.stringify(ord(v)) || ''; let n = 0; for (let i = 0; i < s.length; i++) n = (n * 31 + s.charCodeAt(i)) | 0; return s.length + ':' + n; }; const d = await Q.aqui();
-      Object.keys(d.S || {}).forEach(k => { o['turno.' + k] = h(d.S[k]); }); Object.keys(d.M || {}).filter(k => k !== 'drive').forEach(k => { o['cadastros.' + k] = h(d.M[k]); }); o.turnosGuardados = d.T.map(x => x.id).sort().join(' '); o.pessoas = d.U.map(x => x.nome + ':' + x.cargo).sort().join(' '); return o; }
+      Object.keys(d.S || {}).forEach(k => { o['turno.' + k] = h(d.S[k]); }); Object.keys(d.M || {}).filter(k => k !== 'drive' && k !== 'bkIgnorar').forEach(k => { o['cadastros.' + k] = h(d.M[k]); }); o.turnosGuardados = d.T.map(x => x.id).sort().join(' '); o.pessoas = d.U.map(x => x.nome + ':' + x.cargo).sort().join(' '); return o; }
   };
 }
 
 /* ---------------- a simulação ---------------- */
 class Equipe {
-  constructor(op) { this.op = op; this.repo = op.repo || op.raiz; this.raiz = op.raiz; this.pcs = {}; this.livro = []; this.folhas = {}; this.problemas = []; this.avisosNota = []; this.N = criar({ regras: op.regras }); this.n = 0; this.inicio = new Date(op.inicio || '2026-12-14T20:00:00-03:00').getTime(); this.desvio = this.inicio - Date.now(); this.pessoas = {}; this.cod = ''; }
+  constructor(op) { this.op = op; this.repo = op.repo || op.raiz; this.raiz = op.raiz; this.pcs = {}; this.barrados = 0; this.livro = []; this.folhas = {}; this.problemas = []; this.avisosNota = []; this.N = criar({ regras: op.regras }); this.n = 0; this.inicio = new Date(op.inicio || '2026-12-14T20:00:00-03:00').getTime(); this.desvio = this.inicio - Date.now(); this.pessoas = {}; this.cod = ''; }
   async comecar(pcs) { this.b = await this.op.chromium.launch({ args: ['--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1'] }); for (const nome of Object.keys(pcs)) await this.novoPc(nome, pcs[nome]); }
   async novoPc(nome, o) {
-    const pc = { nome, raiz: !o.versao || o.versao === 'atual' ? this.raiz : versao(this.repo, o.versao === 'velha' ? this.op.velha || 'publicada' : o.versao), torto: (o.relogio || 0) * 60000, conta: o.conta || 'dono', net: { on: o.internet !== false }, erros: [], quem: '', leu: 0, page: null };
+    const pc = { nome, raiz: !o.versao || o.versao === 'atual' ? this.raiz : versao(this.repo, o.versao === 'velha' ? this.op.velha || 'publicada' : o.versao), torto: (o.relogio || 0) * 60000, conta: o.conta || 'dono', net: { on: o.internet !== false }, erros: [], quem: '', leu: 0, page: null }; pc.velho = pc.raiz !== this.raiz;
     pc.ctx = await this.b.newContext({ viewport: { width: 1366, height: 768 }, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block', acceptDownloads: true });
     await pc.ctx.route('**/*', async r => { try { const u = new URL(r.request().url()); if (u.protocol === 'data:' || u.protocol === 'blob:') return r.continue(); if (await this.N.atender(r, pc)) return;
       if (u.hostname === OFICIAL && u.pathname.startsWith(PASTA)) { const p = decodeURIComponent(u.pathname.slice(PASTA.length)) || 'index.html', f = path.join(pc.raiz, path.normalize(p)); if (p.split('/').some(s => s.startsWith('.')) || !f.startsWith(pc.raiz) || !fs.existsSync(f)) return r.fulfill({ status: 404, body: '' }); return r.fulfill({ status: 200, contentType: TIPOS[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) }); }
@@ -84,12 +88,12 @@ class Equipe {
   ativo(pc) { return !!pc.page && !!pc.quem && pc.net.on && !pc.net.status && pc.net.falhaDepois === undefined && !pc.net.perdeResposta; }
 
   /* anota no livro: `antes` é o que aquele PC mostrava; quem trocou um valor que viu não perdeu nada */
-  anotar(pc, chave, valor, antes) { const e = { n: ++this.n, pc: pc.nome, quem: pc.quem || '(sem login)', chave, valor: valor === null ? null : String(valor), antes: antes === undefined ? null : antes }; this.livro.push(e); const F = (this.folhas[chave] || []).filter(x => x.valor !== e.antes); this.folhas[chave] = F.concat(e); return e; }
+  anotar(pc, chave, valor, antes) { const e = { n: ++this.n, pc: pc.nome, quem: pc.quem || '(sem login)', chave, valor: valor === null ? null : String(valor), antes: antes === undefined ? null : antes, velho: pc.raiz !== this.raiz }; this.livro.push(e); const F = (this.folhas[chave] || []).filter(x => x.valor !== e.antes); this.folhas[chave] = F.concat(e); return e; }
 
   /** Espera todos os PCs ligados mandarem o que têm e olharem a nuvem depois da última gravação. */
   async assentar(ms) {
     const fim = Date.now() + (ms || 25000); let parado = [];
-    for (let calmo = 0; Date.now() < fim;) { parado = []; for (const pc of Object.values(this.pcs)) { if (!this.ativo(pc)) continue; const s = await pc.page.evaluate(() => typeof nuvemAtiva === 'function' && nuvemAtiva() ? { f: Object.keys(NUV.envio).length, o: !!(NUV.enviando || NUV.puxando), e: NUV.erro, s: !!NUV.sess } : null).catch(() => ({ o: true })); if (s && (s.f || s.o || !s.s || pc.leu < this.N.nGrava)) parado.push(pc.nome + (s.e ? ' (' + s.e + ')' : '')); }
+    for (let calmo = 0; Date.now() < fim;) { parado = []; for (const pc of Object.values(this.pcs)) { if (!this.ativo(pc) || pc.net.status || pc.net.perdeResposta || pc.net.falhaDepois !== undefined) continue; const s = await pc.page.evaluate(() => typeof nuvemAtiva === 'function' && nuvemAtiva() ? { f: Object.keys(NUV.envio).length, o: !!(NUV.enviando || NUV.puxando), e: NUV.erro, s: !!NUV.sess } : null).catch(() => ({ o: true })); if (s && (s.f || s.o || !s.s || pc.leu < this.N.nGrava)) parado.push(pc.nome + (s.e ? ' (' + s.e + ')' : '') + (s.s ? '' : ' [sem acesso à nuvem]') + (s.f ? ' [falta mandar ' + s.f + ']' : '') + (s.o ? ' [trocando]' : '')); }
       if (!parado.length) { if (++calmo >= 2) return []; } else calmo = 0; await dorme(300); }
     return parado;
   }
@@ -103,9 +107,12 @@ class Equipe {
       F.forEach(f => { const onde = vivos.filter(pc => ve[pc.nome][k] === f.valor).map(pc => pc.nome); if (onde.length === vivos.length) { conta.certos++; return; } if (onde.length) { P.push({ g: 'alta', t: 'FALTA NO OUTRO PC', f, x: 'só em ' + onde.join(', ') + '; ' + vivos.filter(pc => onde.indexOf(pc.nome) < 0).map(pc => pc.nome + ' mostra ' + JSON.stringify(ve[pc.nome][k])).join(', ') }); return; } perdidos.push({ f, ganhou: fica.filter(x => x !== f).map(x => x.valor + ' (' + x.quem + ')').join(', '), v: vistos }); });
       this.folhas[k] = fica.length ? fica : F.slice(-1); });
     if (perdidos.length) { const ach = {}; for (const pc of abertos) Object.entries(await pc.page.evaluate(L => window.__eq.copias(L), perdidos.map(p => ({ n: p.f.n, chave: p.f.chave, valor: p.f.valor })))).forEach(([n, m]) => { ach[n] = ach[n] || pc.nome + ': ' + m; });
-      perdidos.forEach(p => { const f = p.f, copia = ach[f.n], avisou = Object.keys(avisos).some(n => f.valor !== null && avisos[n].indexOf(f.valor) >= 0) || Object.values(avisos).some(t => /c[óo]pia|guard(ei|ada|ado) .*antes|dois PCs|outro PC .*(diferente|mudou)/i.test(t));
+      // PC no app antigo: o que nunca saiu dele não é perda da versão nova (o app antigo recebe por cima do que ainda não mandou)
+      const foi = Object.values(this.pcs).some(pc => pc.velho) ? await abertos[0].page.evaluate(([L, B]) => window.__eq.passou(L, B), [perdidos.map(p => ({ n: p.f.n, chave: p.f.chave, valor: p.f.valor })), this.N.passou]) : null;
+      perdidos.forEach(p => { const f = p.f, copia = ach[f.n], avisou = /segunda tara/.test(copia || '') || Object.keys(avisos).some(n => f.valor !== null && avisos[n].indexOf(f.valor) >= 0) || Object.values(avisos).some(t => /c[óo]pia|guard(ei|ada|ado) .*antes|dois PCs|outro PC .*(diferente|mudou)/i.test(t));
         if (f.valor === null) { P.push({ g: 'alta', t: 'APAGADO VOLTOU', f, x: 'os PCs mostram ' + JSON.stringify(p.v) }); return; }
         if (copia) { conta.copia++; if (!avisou) P.push({ g: 'media', t: 'SÓ NA CÓPIA, SEM AVISO', f, x: 'está na cópia de ' + copia + (p.ganhou ? '; ficou ' + p.ganhou : '') }); return; }
+        if (foi && !foi[f.n] && f.velho && f.valor !== null) { conta.antigo = (conta.antigo || 0) + 1; return; }
         conta.sumiu++; P.push({ g: 'critica', t: p.ganhou ? 'SUMIU NA DISPUTA' : 'SUMIU', f, x: 'não está em nenhum PC nem em cópia' + (p.ganhou ? '; ficou ' + p.ganhou + (avisou ? ' (com aviso)' : ' e ninguém foi avisado') : '') }); }); }
     this.conta = conta; return P;
   }
@@ -128,23 +135,28 @@ const FAZ = {
   async abrir(E, pc, p) { await E.abrirPagina(pc, p.tela); if (await E.naTelaDeSenha(pc)) { pc.quem = ''; if (p.quem) await FAZ.entrar(E, pc, p); } },
   async fechar(E, pc) { if (pc.page) await pc.page.close({ runBeforeUnload: false }); pc.page = null; pc.quem = ''; },
   async entrar(E, pc, p) { const n = p.quem.toUpperCase(), g = pc.page; await g.waitForSelector('#segS'); await g.selectOption('#segU', { label: n }); await g.focus('#segS'); await g.keyboard.type(p.senha || senhaDe(n)); await g.keyboard.press('Enter'); await g.waitForFunction(() => { const t = document.querySelector('#segTela'); return !t || t.hidden || /errada|Espere/.test(t.innerText); }, null, { timeout: 30000 });
-    if (await E.naTelaDeSenha(pc)) throw new Error(n + ' não entrou: ' + await g.evaluate(() => $('segMsg').textContent)); await E.pronto(pc); await g.waitForFunction(() => typeof S !== 'undefined' && !!S); pc.quem = n; await dorme(250); },
+    if (await E.naTelaDeSenha(pc)) throw new Error(n + ' não entrou: ' + await g.evaluate(() => $('segMsg').textContent)); await E.pronto(pc); await g.waitForFunction(() => typeof S !== 'undefined' && !!S); pc.quem = pc.ult = n; await dorme(250); },
   async travar(E, pc) { await pc.page.evaluate(() => segTravar()); await dorme(200); await pc.page.waitForSelector('#segS', { timeout: 20000 }); pc.quem = ''; },
   async recarregar(E, pc, p) { const q = pc.quem; await pc.page.reload(); await E.pronto(pc); if (await E.naTelaDeSenha(pc)) { pc.quem = ''; if (q && p.entrar !== false) await FAZ.entrar(E, pc, { quem: p.quem || q }); } },
   async internet(E, pc, p) { pc.net.on = p.ligada !== false; if (pc.page) await E.sinal(pc); },
   async rede(E, pc, p) { ['atraso', 'perdeResposta', 'falhaDepois', 'status', 'onde'].forEach(k => { if (p.normal) delete pc.net[k]; if (p[k] !== undefined) pc.net[k] = p[k]; }); },
   async atualizarApp(E, pc, p) { pc.raiz = !p.versao || p.versao === 'atual' ? E.raiz : versao(E.repo, p.versao === 'velha' ? E.op.velha || 'publicada' : p.versao); if (pc.page) await FAZ.recarregar(E, pc, p); },
-  async relogio(E, pc, p) { pc.torto = p.minutos * 60000; await E.acertarHora(pc); },
+  async relogio(E, pc, p) { const q = pc.quem; pc.torto = p.minutos * 60000; await E.acertarHora(pc);   // relógio adiantado parece tempo parado: a tela trava e a pessoa digita a senha
+    if (p.minutos >= 10 && pc.page && q && await pc.page.waitForSelector('#segS', { timeout: 3000 }).catch(() => null)) { pc.quem = ''; await dorme(150); await FAZ.entrar(E, pc, { quem: q }); } },
   async passar(E, pc, p) { E.desvio += (p.horas || 0) * 3600e3 + (p.minutos || 0) * 60000; for (const x of Object.values(E.pcs)) await E.acertarHora(x);
     // PC parado trava sozinho (10 min sem uso): a pessoa volta e digita a senha, como no turno
     for (const x of Object.values(E.pcs)) { if (!x.page || !x.quem || p.entrar === false) continue; const q = x.quem, min = await x.page.evaluate(() => SEG.on ? SEG.meta.min || SEG_MIN : 1e9).catch(() => 0); if ((p.horas || 0) * 60 + (p.minutos || 0) <= min) continue;
-      await x.page.waitForSelector('#segS', { timeout: 20000 }); x.quem = ''; await dorme(150); await FAZ.entrar(E, x, { quem: q }); } },
-  async lancar(E, pc, p) { const c = E.chave(await FAZ.turno(E, pc), p), v = p.valor === undefined ? E.valorNovo(p) : p.valor, antes = await pc.page.evaluate(([c, v]) => window.__eq.por(c, v), [c, v]); E.anotar(pc, c, v, antes); return c + ' = ' + v; },
-  async apagar(E, pc, p) { const c = E.chave(await FAZ.turno(E, pc), p), antes = await pc.page.evaluate(c => window.__eq.por(c, null), c); E.anotar(pc, c, null, antes); return c; },
+      if (!await x.page.waitForSelector('#segS', { timeout: 5000 }).catch(() => null)) continue;   // relógio que foi para trás: este PC não conta o tempo parado
+      x.quem = ''; await dorme(150); await FAZ.entrar(E, x, { quem: q }); } },
+  async lancar(E, pc, p) { const c = E.chave(await FAZ.turno(E, pc), p), v = p.valor === undefined ? E.valorNovo(p) : p.valor, x = await pc.page.evaluate(([c, v]) => window.__eq.por(c, v), [c, v]); if (x.ficou !== String(v)) { E.barrados++; return 'recusado: ' + pc.quem + ' só pode ver esta tela'; } E.anotar(pc, c, v, x.antes); return c + ' = ' + v; },
+  async apagar(E, pc, p) { const c = E.chave(await FAZ.turno(E, pc), p), x = await pc.page.evaluate(c => window.__eq.por(c, null), c); if (x.ficou !== null) { E.barrados++; return 'recusado: ' + pc.quem + ' só pode ver esta tela'; } E.anotar(pc, c, null, x.antes); return c; },
   turno: (E, pc) => pc.page.evaluate(() => S.turno),
   async pedido(E, pc, p) { return pc.page.evaluate(async d => { const b = $('exemplo'), h = b.hidden; b.hidden = false; b.click(); b.hidden = h; await new Promise(r => setTimeout(r, 400)); if (!$('modal').hidden) { const x = $('mbox').querySelector('.mbtn [data-mb="0"]'); if (x) x.click(); await new Promise(r => setTimeout(r, 300)); } if (d) { S.turno = d; S.turnoFixo = true; } mudou(); salvarJa(); await _gravando; return 'turno ' + S.turno + ' com ' + S.recs.length + ' linhas'; }, p.dia ? E.dia(p.dia) : null); },
   async novoDia(E, pc) { const r = await pc.page.evaluate(async () => { const t = S.turno, n = S.recs.length; if (!n) return null; novoDia(); await _gravando; await _gravando; desenhar(); return { t, n }; }); if (r) E.anotar(pc, 'turno|' + r.t, String(r.n), null); return r ? 'fechou ' + r.t + ' (' + r.n + ' linhas)' : 'sem pedido: nada a fechar'; },
   async drive(E, pc) { await pc.page.evaluate(async () => { if (typeof precisaBibliotecas === 'function') await precisaBibliotecas(); await conectarEEnviar(); }); const e = await pc.page.evaluate(() => drv.erro); return e ? 'erro: ' + e : E.N.arquivos(pc.conta).length + ' arquivo(s) no Drive de ' + pc.conta; },
+  /* o que há no Drive falso: nome (expressão), pasta e quantos arquivos têm de existir; 'dias' = quantos dias de Expedição a planilha ou o backup diz ter */
+  async noDrive(E, pc, p) { const T = E.N.arquivos(p.conta || pc.conta), L = T.filter(f => new RegExp(p.nome, 'i').test(f.name) && (!p.pasta || (T.find(x => x.id === (f.parents || [])[0]) || {}).name === p.pasta)); if (p.quantos !== undefined && L.length !== p.quantos) throw new Error('esperava ' + p.quantos + ' arquivo(s) "' + p.nome + '", há ' + L.length + ': ' + L.map(f => f.name).join(', '));
+    if (p.versoes !== undefined && L.some(f => f.versoes !== p.versoes)) throw new Error('arquivo trocado: ' + L.map(f => f.name + ' ×' + f.versoes).join(', ')); if (p.dias !== undefined && L.some(f => Number((f.appProperties || {}).dias) !== p.dias)) throw new Error('dias: ' + L.map(f => f.name + ' = ' + (f.appProperties || {}).dias).join(', ')); return L.map(f => f.name).join(', '); },
   /* restaurar um backup do Drive pela tela, como a pessoa faz (Cadastros → Backup → Restaurar) */
   async restaurar(E, pc, p) { const L = E.N.arquivos(p.conta || pc.conta).filter(f => f.conteudo && new RegExp(p.arquivo || 'backup', 'i').test(f.name)).sort((a, b) => a.em < b.em ? 1 : -1), f = L[0]; if (!f) throw new Error('não há backup no Drive'); const t = path.join(os.tmpdir(), 'eq-' + process.pid + '-' + (++E.n) + '.json'); fs.writeFileSync(t, f.conteudo);
     await pc.page.evaluate(() => { location.hash = '#cadastros'; cadAba = 'backup'; desenhar(); }); await pc.page.waitForSelector('#bkArq', { state: 'attached' }); await pc.page.setInputFiles('#bkArq', t); await pc.page.waitForFunction(() => !$('modal').hidden, null, { timeout: 15000 });
@@ -166,12 +178,14 @@ const FAZ = {
   /* a pessoa é avisada? procura na tela de agora e nos avisos que já apareceram */
   async avisou(E, pc, p) { const re = p.texto || 'nuvem', t = await pc.page.evaluate(() => window.__avisos.join('\n') + '\n' + window.__eq.texto()), ok = new RegExp(re, 'i').test(t); if (ok === (p.nao === true)) throw new Error(p.nao ? 'avisou sem precisar (' + re + ')' : 'ninguém foi avisado no PC ' + pc.nome + ' (procurei "' + re + '" na tela)'); },
   async esperar(E, pc, p) { await dorme(p.ms || 1000); },
-  async assentar(E, pc, p) { const r = await E.assentar(p.ms); if (r.length) throw new Error('não assentou: ' + r.join(', ') + ' continua com envio ou recebimento parado'); },
-  async nadaSumiu(E, pc, p) { const P = await E.nadaSumiu(p.pcs); if (P.length) { E.problemas.push(...P); throw new Error(P.length + ' problema(s) no livro'); } return E.conta.certos + ' lançamento(s) em todos os PCs' + (E.conta.copia ? ', ' + E.conta.copia + ' na cópia com aviso' : ''); },
+  async assentar(E, pc, p) { for (const x of Object.values(E.pcs)) if (x.page && x.quem && await E.naTelaDeSenha(x).catch(() => false)) { const q = x.quem; x.quem = ''; await FAZ.entrar(E, x, { quem: q }); }   // quem está com a tela travada volta e digita a senha
+    const r = await E.assentar(p.ms); if (r.length) throw new Error('não assentou: ' + r.join(', ') + ' continua com envio ou recebimento parado'); },
+  async nadaSumiu(E, pc, p) { const P = await E.nadaSumiu(p.pcs); if (P.length) { E.problemas.push(...P); throw new Error(P.length + ' problema(s) no livro'); } return E.conta.certos + ' lançamento(s) em todos os PCs' + (E.conta.copia ? ', ' + E.conta.copia + ' na cópia com aviso' : '') + (E.conta.antigo ? ', ' + E.conta.antigo + ' perdido(s) dentro do PC com o app antigo, antes de chegar à nuvem' : ''); },
   async iguais(E) { const P = await E.iguais(); if (P.length) throw new Error(P[0]); }
 };
 FAZ.turno = (E, pc) => pc.page.evaluate(() => S.turno);
 const abaBackup = async pc => { await pc.page.evaluate(() => { location.hash = '#cadastros'; cadAba = 'backup'; desenhar(); }); await pc.page.waitForSelector('#bkLista tbody tr', { timeout: 15000 }); };
+const SEM_LOGIN = ['abrir', 'fechar', 'entrar', 'entrarPelaNuvem', 'criarLogin', 'travar', 'recarregar', 'atualizarApp', 'internet', 'rede', 'relogio', 'tela', 'tecla', 'digitar', 'focar', 'ver', 'foto', 'conferir', 'avisou'];
 const SEM_PC = ['passar', 'assentar', 'nadaSumiu', 'iguais', 'esperar'];
 Equipe.prototype.acertarHora = async function (pc) { const v = this.desvio + pc.torto; await pc.ctx.addInitScript(v => { window.__desvio = v; }, v); if (pc.page) await pc.page.evaluate(v => { window.__desvio = v; }, v); };
 Equipe.prototype.dia = function (d) { return typeof d === 'string' ? d : iso(new Date(this.inicio - 3 * 3600e3)).slice(0, 8) + String(d).padStart(2, '0'); };
@@ -180,7 +194,13 @@ Equipe.prototype.valorNovo = function (p) { const n = this.n + 1, t = p.tipo || 
 async function passo(E, p) {
   if (p.juntos) { const r = await Promise.allSettled(p.juntos.map(x => passo(E, x))), ruim = r.find(x => x.status === 'rejected'); if (ruim) throw ruim.reason; return r.map(x => x.value).filter(Boolean).join(' · '); }
   const f = FAZ[p.faz]; if (!f) throw new Error('passo desconhecido: ' + p.faz); const pc = E.pcs[p.pc]; if (!pc && SEM_PC.indexOf(p.faz) < 0) throw new Error('PC desconhecido: ' + p.pc);
-  if (pc && !pc.page && ['abrir', 'fechar', 'internet', 'rede', 'atualizarApp', 'relogio'].indexOf(p.faz) < 0) await E.abrirPagina(pc); return f(E, pc, p);
+  if (pc && !pc.page && ['abrir', 'fechar', 'internet', 'rede', 'atualizarApp', 'relogio'].indexOf(p.faz) < 0) await E.abrirPagina(pc);
+  // tela travada (parou sozinha ou a página recarregou): a pessoa digita a senha e segue, como no turno
+  if (pc && pc.page && SEM_LOGIN.indexOf(p.faz) < 0 && (pc.ult = pc.ult || pc.quem) && await E.naTelaDeSenha(pc).catch(() => false)) { pc.quem = ''; await FAZ.entrar(E, pc, { quem: pc.ult }); }
+  try { return await f(E, pc, p); }
+  catch (e) {   // a tela travou bem na hora (a página abre de novo): espera, digita a senha e repete; nada tinha sido lançado
+    if (!pc || !pc.page || SEM_LOGIN.indexOf(p.faz) >= 0 || !/Execution context was destroyed|is not defined|reading 'turno'/.test(e.message)) throw e;
+    await dorme(600); await E.pronto(pc); if (pc.ult && await E.naTelaDeSenha(pc)) { pc.quem = ''; await FAZ.entrar(E, pc, { quem: pc.ult }); } return f(E, pc, p); }
 }
 const nome = p => p.juntos ? 'AO MESMO TEMPO: ' + p.juntos.map(nome).join(' + ') : (p.pc ? p.pc + ': ' : '') + p.faz + Object.keys(p).filter(k => ['pc', 'faz', 'nota', 'conhecido'].indexOf(k) < 0).map(k => ' ' + k + '=' + JSON.stringify(p[k])).join('');
 
@@ -188,7 +208,7 @@ const nome = p => p.juntos ? 'AO MESMO TEMPO: ' + p.juntos.map(nome).join(' + ')
 async function rodar(R, op) {
   const E = new Equipe(Object.assign({}, op, { regras: (R.nuvem || {}).regras, inicio: R.inicio, equipe: R.equipe })), linhas = [], falhas = []; E.saida = op.saida; let erroRobo = '';
   try { await E.comecar(R.pcs); for (const p of R.passos) { const t0 = Date.now(); try { const r = await passo(E, p); linhas.push({ p: nome(p), ok: true, r: r || '', ms: Date.now() - t0 }); }
-      catch (e) { const conf = /^(conferir|avisou|assentar|nadaSumiu|iguais)$/.test(p.faz); linhas.push({ p: nome(p), ok: false, r: String(e.message).split('\n')[0], ms: Date.now() - t0 }); falhas.push(linhas.length + '. ' + nome(p).slice(0, 90) + ' → ' + String(e.message).split('\n')[0]); if (!conf) { erroRobo = String(e.message).split('\n')[0]; break; } } } }
+      catch (e) { const conf = /^(conferir|avisou|assentar|nadaSumiu|iguais|noDrive)$/.test(p.faz); linhas.push({ p: nome(p), ok: false, r: String(e.message).split('\n')[0], ms: Date.now() - t0 }); falhas.push(linhas.length + '. ' + nome(p).slice(0, 90) + ' → ' + String(e.message).split('\n')[0]); if (!conf) { erroRobo = String(e.message).split('\n')[0]; break; } } } }
   catch (e) { erroRobo = String(e.stack || e).slice(0, 600); }
   const erros = Object.values(E.pcs).flatMap(pc => pc.erros.map(e => pc.nome + ': ' + e)); await E.fim(); if (erros.length) falhas.push('erro do app: ' + [...new Set(erros)].slice(0, 3).join(' | '));
   return { nome: R.nome, resultado: erroRobo ? 'ERRO' : falhas.length ? 'FALHOU' : 'PASSOU', erroRobo, falhas, problemas: E.problemas.map(frase), brutos: E.problemas, linhas, lancamentos: E.livro.length, livro: E.livro, recusas: E.N.recusas, diario: E.N.diario };
@@ -200,13 +220,14 @@ function sorteador(s) { let x = (s * 2654435761) >>> 0 || 1; return n => { x ^= 
 function inventar(semente, i, velha) {
   const r = sorteador(semente * 1000 + i + 1), um = L => L[r(L.length)], PCS = ['trabalho', 'casa', 'tablet'], gente = ['CHEFE', 'MARTA', 'JONAS'], quem = { trabalho: 'CHEFE', casa: um(gente), tablet: um(gente) }, lig = { trabalho: 1, casa: 1, tablet: 1 }, dentro = { trabalho: 1, casa: 1, tablet: 1 }, P = [];
   const base = [{ pc: 'trabalho', faz: 'criarLogin', quem: 'CHEFE' }, { pc: 'trabalho', faz: 'criarPessoa', nome: 'MARTA', cargo: 'encarregado' }, { pc: 'trabalho', faz: 'criarPessoa', nome: 'JONAS', cargo: 'conferente' }, { pc: 'trabalho', faz: 'lancar', dia: 1 }, { pc: 'trabalho', faz: 'ligarNuvem' }, { pc: 'casa', faz: 'entrarPelaNuvem', quem: quem.casa }, { pc: 'tablet', faz: 'entrarPelaNuvem', quem: quem.tablet }, { faz: 'assentar' }];
-  const lanca = pc => { const t = um(['exp', 'exp', 'exp', 'peso', 'colab', 'cont', 'div', 'tara', 'pts']); return { pc, faz: 'lancar', tipo: t, dia: 1 + r(6), loja: 1 + r(3), campo: t === 'exp' ? um(['sep', 'kg', 'cTot']) : t === 'peso' ? um(['H', 'I']) : undefined, id: t === 'div' ? 'dt' + r(6) : undefined, forn: t === 'tara' ? um(['FRIGO A', 'FRIGO B']) : undefined }; }, limpo = o => { Object.keys(o).forEach(k => o[k] === undefined && delete o[k]); return o; };
+  const lanca = pc => { const t = um(quem[pc] === 'JONAS' ? ['peso', 'peso', 'cont', 'cont', 'div'] : quem[pc] === 'MARTA' ? ['exp', 'exp', 'exp', 'peso', 'colab', 'cont', 'div', 'tara'] : ['exp', 'exp', 'exp', 'peso', 'colab', 'cont', 'div', 'tara', 'pts']); return { pc, faz: 'lancar', tipo: t, dia: 1 + r(6), loja: 1 + r(3), campo: t === 'exp' ? um(['sep', 'kg', 'cTot']) : t === 'peso' ? um(['H', 'I']) : undefined, id: t === 'div' ? 'dt' + r(6) : undefined, forn: t === 'tara' ? um(['FRIGO A', 'FRIGO B']) : undefined }; }, limpo = o => { Object.keys(o).forEach(k => o[k] === undefined && delete o[k]); return o; };
   for (let k = 0; k < 14 + r(8); k++) { const pc = um(PCS), a = r(100);
     if (!dentro[pc]) { P.push({ pc, faz: 'abrir', quem: quem[pc] }); dentro[pc] = 1; continue; }
     if (a < 46) P.push(limpo(lanca(pc))); else if (a < 54) P.push({ juntos: [limpo(lanca('trabalho')), limpo(lanca('casa'))].filter(x => dentro[x.pc]) }); else if (a < 66) { lig[pc] = !lig[pc]; P.push({ pc, faz: 'internet', ligada: !!lig[pc] }); }
     else if (a < 74) { P.push({ pc, faz: 'fechar' }); dentro[pc] = 0; } else if (a < 80) P.push({ pc, faz: 'recarregar' }); else if (a < 85) P.push({ faz: 'assentar' }); else if (a < 89) P.push(um([{ pc, faz: 'rede', atraso: 300 }, { pc, faz: 'rede', perdeResposta: true }, { pc, faz: 'rede', falhaDepois: r(4) }, { pc, faz: 'rede', status: 503 }])); else if (a < 93) P.push({ pc, faz: 'rede', normal: true }); else if (a < 96) P.push({ pc, faz: 'relogio', minutos: um([-30, 20, 0]) }); else if (a < 98) P.push({ faz: 'passar', minutos: 20 + r(90) }); else P.push(limpo({ pc, faz: 'apagar', tipo: 'exp', dia: 1 + r(6), loja: 1 + r(3), campo: 'sep' })); }
-  const fim = PCS.flatMap(pc => [{ pc, faz: 'rede', normal: true }, { pc, faz: 'internet', ligada: true }]).concat(PCS.filter(pc => !dentro[pc]).map(pc => ({ pc, faz: 'abrir', quem: quem[pc] })), [{ faz: 'assentar', ms: 40000 }, { faz: 'nadaSumiu' }, { faz: 'iguais' }]);
-  return { nome: 'sorteio ' + semente + '/' + i, pcs: { trabalho: {}, casa: velha && r(2) ? { versao: 'velha' } : {}, tablet: {} }, base, meio: P, fim };
+  const velho = !!velha && !!r(2);
+  const fim = PCS.flatMap(pc => [{ pc, faz: 'rede', normal: true }, { pc, faz: 'internet', ligada: true }]).concat(PCS.filter(pc => !dentro[pc]).map(pc => ({ pc, faz: 'abrir', quem: quem[pc] })), velho ? [{ faz: 'esperar', ms: 6000 }, { pc: 'casa', faz: 'atualizarApp' }] : [], [{ faz: 'assentar', ms: 40000 }, { faz: 'nadaSumiu' }, { faz: 'iguais' }]);   // o PC velho é atualizado no fim: tem que juntar tudo sem perder nada
+  return { nome: 'sorteio ' + semente + '/' + i, pcs: { trabalho: {}, casa: velho ? { versao: 'velha' } : {}, tablet: {} }, base, meio: P, fim };
 }
 const montar = T => Object.assign({}, T, { passos: T.base.concat(T.meio, T.fim) });
 /** Tira passos enquanto a mesma falha continuar aparecendo: sobra o caminho curto que mostra o defeito. */
@@ -214,4 +235,4 @@ async function encurtar(T, X, op, ate) { const tipo = x => x.resultado === 'ERRO
   for (let tam = Math.ceil(M.length / 2); tam >= 1 && Date.now() < ate; tam = tam === 1 ? 0 : Math.ceil(tam / 2)) for (let i = 0; i < M.length && Date.now() < ate;) { const m = M.slice(0, i).concat(M.slice(i + tam)), x = await rodar(montar(Object.assign({}, T, { meio: m })), op); if (x.resultado !== 'PASSOU' && x.resultado === X.resultado && tipo(x) === alvo) { M = m; melhor = x; } else i += tam; }
   return { T: Object.assign({}, T, { meio: M }), X: melhor }; }
 
-module.exports = { rodar, rastro, inventar, montar, encurtar, versao, frase, Equipe, FAZ };
+module.exports = { passo, rodar, rastro, inventar, montar, encurtar, versao, frase, Equipe, FAZ };
