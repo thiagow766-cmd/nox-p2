@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T14:02:11.763Z",
+ "atualizado": "2026-12-27T14:08:43.186Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -25579,6 +25579,36 @@
    ],
    "evidencia": "equipe sorteio --semente 2003 --so 11 --inteiro --velha publicada (falhou 3 de 3 antes, passou depois); teste automático novo em teste/testes.js",
    "sugestao": "Contar as anotações como dado do turno (turnos.js)"
+  },
+  {
+   "id": "F-495",
+   "tipo": "falha",
+   "tela": "painel",
+   "titulo": "Ao abrir, o app dizia que sumiu um turno que foi fechado em outro PC, e segurava a nuvem",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T14:08:43.089Z",
+   "atualizado": "2026-12-27T14:08:43.185Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T14:08:43.089Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T14:08:43.185Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "backup.js bkTurnoFechado"
+    }
+   ],
+   "evidencia": "equipe sorteio --semente 2004 --so 2 --inteiro --velha publicada (4 de 4 falharam antes); cenário equipe/turno-fechado-em-outro-pc.json passa depois; teste automático novo",
+   "sugestao": "backup.js: turno que já está no Histórico não é dado como sumido; a versão deste PC, se for diferente, vai para o Histórico"
   }
  ],
  "decisoes": [

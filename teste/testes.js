@@ -288,6 +288,15 @@
     S = diaNovo(); const c2 = await bkTurnoPerdido();   // Novo dia de verdade (criado agora, outro turno): não oferece
     return { ok: !!c && c.n === nCheio && r0 === null && !!guardada && (!c2 || c2.turno === S.turno), det: 'cópia achada: ' + (c ? c.n + ' registros do turno ' + c.turno : 'nenhuma') + ' · cópia cheia guardada: ' + !!guardada + ' · depois de Novo dia: ' + (c2 ? 'ofereceu' : 'não ofereceu') };
   });
+  await caso('Backup: turno fechado em outro PC não é dado como sumido, e o que só havia aqui vai para o Histórico', async () => {
+    const antes = S, turnos = await turnosLer(); try {
+      await bkTx('copias', 'readwrite', st => st.clear()); const q = Date.now() - 60000, dia = nome => Object.assign(diaNovo(), { turno: '2026-12-05', turnoFixo: true, criado: q, colab: { 1: nome }, recs: [{ pre: '1', orig: '5', dest: '1', cod: '7702', gtin: '7702', prod: 'PATINHO', qPed: 10 }] });
+      S = dia('KLEBER'); bkVigiaOk = true; await bkCopiaDia(); await turnosJuntar([Object.assign(turnoFicha(dia('MARTA'), 'Novo dia'), { id: 'tfech' })]);
+      const n = async () => (await turnosLer()).filter(t => t.turno === '2026-12-05').map(t => t.S.colab[1]).sort(), c = (await bkListar())[0];
+      S = diaNovo(); S.criado = 0; const sumiu = await bkTurnoFechado(c), n0 = await n();   // o app abriu sem turno nenhum: aí continua perguntando
+      S = diaNovo(); const fechado = await bkTurnoFechado(c), n1 = await n(), deNovo = await bkTurnoFechado(c), n2 = await n();   // turno novo aberto depois: guarda uma vez só
+      await turnosGravar(turnos); const semHist = await bkTurnoFechado(c);
+      return igual([sumiu, n0, fechado, n1, deNovo, n2, semHist], [false, ['MARTA'], true, ['KLEBER', 'MARTA'], true, ['KLEBER', 'MARTA'], false]); } finally { S = antes; await turnosGravar(turnos); await bkTx('copias', 'readwrite', st => st.clear()); } });
   await caso('Pontos por função: conferente de unidades ganha e é descontado; FIFO entra na separação, pelos itens', () => {
     const d = '2026-11-20', div0 = M.div;
     expM().dias[d] = { L: { '1': { sep: 'DIEGO 6', fifo: 'OTAVIO 2', cUni: 'EDUARDO', cTot: 'BRUNO' } }, pts: { pal: { '1': 8 } } };
