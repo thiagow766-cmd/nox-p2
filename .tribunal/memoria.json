@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T01:17:24.973Z",
+ "atualizado": "2026-12-27T01:36:52.733Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -24246,11 +24246,11 @@
    "tela": "triagem",
    "titulo": "Data do Turno: o que a pessoa apagou de propósito volta quando a data muda, sem nenhum aviso",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T00:40:33.046Z",
-   "atualizado": "2026-12-27T01:17:24.483Z",
+   "atualizado": "2026-12-27T01:36:52.194Z",
    "historico": [
     {
      "quando": "2026-12-27T00:40:33.046Z",
@@ -24281,6 +24281,14 @@
      "por": "juiz",
      "rodada": null,
      "nota": "d94383c: conserto parcial. Avisa para linha do Frigorífico, caminhão inteiro, Conferido por, KG e loja sem nome. Não avisa no caso mais comum: 18/12 tem loja 1 com 9 paletes e nome ANA; apagar só o número e mudar para 19/12. Os 9 voltam em 18/12, 19/12 ganha a loja 1 com o nome ANA e sem número, e o aviso só diz \"Foi junto para 19/12/2026: nomes da Contagem\". O mesmo ao apagar só a placa do caminhão ou só o número da linha do Frigorífico. Causa: o que sobrou do lugar conta como do turno e vai junto, então devolverApagado não vê falta. O texto novo cabe, e o caminho que ele ensina funciona (y-apagar-de-vez); melhor dizer \"use o Dia do turno da Contagem\". Prova: .tribunal/evidencias/C2-R01-juiz/d94383c/rastro-y-voltou-numero-da-loja-v45j.md e .tribunal/evidencias/C2-R01-juiz/d94383c/av2.js"
+    },
+    {
+     "quando": "2026-12-27T01:36:52.194Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "o que sobra de um lançamento de outro turno apagado em parte (só o número, só a placa, só o nome) continua sendo do outro: não vai junto, volta inteiro e o aviso diz. O texto manda usar o Dia do turno da Contagem ou o Dia da Expedição, sem mudar a data do Turno"
     }
    ],
    "ref": [
@@ -24455,11 +24463,11 @@
    "tela": "triagem",
    "titulo": "Data do Turno: dois lançamentos iguais do turno viram um; se ele é corrigido antes do Ctrl+Z da data, o outro some sem aviso",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T01:17:24.597Z",
-   "atualizado": "2026-12-27T01:17:24.729Z",
+   "atualizado": "2026-12-27T01:36:52.284Z",
    "historico": [
     {
      "quando": "2026-12-27T01:17:24.597Z",
@@ -24474,6 +24482,14 @@
      "por": "juiz",
      "rodada": null,
      "nota": "reproduzido pelo Juiz duas vezes, só com o teclado na parte testada; o estado de partida foi preparado por código. Igual na d539b70"
+    },
+    {
+     "quando": "2026-12-27T01:36:52.284Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "no Ctrl+Z da data, o que foi trazido volta como era, mesmo que o do dia tenha mudado ou sido apagado depois; a mudança fica no dia onde foi feita"
     }
    ],
    "ref": [
@@ -24491,11 +24507,11 @@
    "tela": "triagem",
    "titulo": "Aviso da troca de data some em 9 segundos, mesmo com cinco frases e instruções",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T01:17:24.862Z",
-   "atualizado": "2026-12-27T01:17:24.973Z",
+   "atualizado": "2026-12-27T01:36:52.374Z",
    "historico": [
     {
      "quando": "2026-12-27T01:17:24.862Z",
@@ -24510,6 +24526,14 @@
      "por": "juiz",
      "rodada": null,
      "nota": "medido pelo Juiz na tela, com o texto real; o tempo vem de aviso() em ui.js"
+    },
+    {
+     "quando": "2026-12-27T01:36:52.374Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "aviso com mais de 25 palavras fica 0,35 s a mais por palavra"
     }
    ],
    "ref": [
@@ -65888,6 +65912,110 @@
     "obs": "Passa na d94383c e falha na d06641b. O cursor volta para o campo depois de cada Ctrl+Z, então prova o F-459. Ressalva: o passo 9 tira o cursor do campo por js, no lugar do clique no fundo da tela; pelo teclado esse caso não aparece."
    },
    "atualizado": "2026-12-27T01:17:23.809Z"
+  },
+  {
+   "id": "T-707",
+   "nome": "Data do Turno: apagar só o número da loja de outro turno: volta, com aviso, e o nome não vai junto",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/u-aviso-voltou-numero-da-loja.json",
+   "criado": "2026-12-27T01:36:52.468Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T01:36:52.468Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falha na d94383c e passa com o conserto; falta o veredito do Juiz."
+    }
+   ],
+   "achados": [
+    "F-473"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falha na d94383c e passa com o conserto; falta o veredito do Juiz."
+   },
+   "atualizado": "2026-12-27T01:36:52.468Z"
+  },
+  {
+   "id": "T-708",
+   "nome": "Data do Turno: duas linhas iguais juntadas, uma corrigida, e o Ctrl+Z da data devolve as duas",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/u-frig-iguais-muda-e-desfaz-data.json",
+   "criado": "2026-12-27T01:36:52.559Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T01:36:52.559Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falha na d94383c e passa com o conserto; falta o veredito do Juiz."
+    }
+   ],
+   "achados": [
+    "F-477"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falha na d94383c e passa com o conserto; falta o veredito do Juiz."
+   },
+   "atualizado": "2026-12-27T01:36:52.559Z"
+  },
+  {
+   "id": "T-709",
+   "nome": "Aviso comprido fica na tela tempo bastante para ler",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/u-aviso-comprido-fica-mais.json",
+   "criado": "2026-12-27T01:36:52.646Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T01:36:52.646Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falha na d94383c e passa com o conserto; falta o veredito do Juiz."
+    }
+   ],
+   "achados": [
+    "F-478"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falha na d94383c e passa com o conserto; falta o veredito do Juiz."
+   },
+   "atualizado": "2026-12-27T01:36:52.646Z"
+  },
+  {
+   "id": "T-710",
+   "nome": "Contagem: apagar de vez pelo Dia do turno, como o aviso ensina",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C2-R01/u-apagar-de-vez-pelo-dia-do-turno.json",
+   "criado": "2026-12-27T01:36:52.732Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T01:36:52.732Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Passa também na d94383c: guarda o caminho que o aviso ensina."
+    }
+   ],
+   "achados": [
+    "F-473"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Passa também na d94383c: guarda o caminho que o aviso ensina."
+   },
+   "atualizado": "2026-12-27T01:36:52.732Z"
   }
  ],
  "teclado": {

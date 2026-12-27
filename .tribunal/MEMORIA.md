@@ -2,14 +2,14 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 26/12/2026, 22:17 · app v0.29.41 · ciclo 2 · 496 achado(s), 24 decisão(ões), 706 teste(s) salvos
+Atualizada em 26/12/2026, 22:36 · app v0.29.41 · ciclo 2 · 496 achado(s), 24 decisão(ões), 710 teste(s) salvos
 
 ## Onde paramos
 
 - **Última fechada:** C2-R01 · Reteste da v0.29.41 às cegas e dos consertos. A perda do turno ao sair na tela de entrar foi publicada na v0.29.42; as outras correções (v0.29.43 e v0.29.44) estão na branch de trabalho, à espera do dono. Bateria: 607 de 633 passam; 23 falhas já registradas no app.
 - **Rodadas do Tribunal no ciclo:** 1 de 10 · próxima: R02 (Pedidos de atacado + Empilhador + Separação das lojas)
 
-## Corrigidos aguardando re-teste (145)
+## Corrigidos aguardando re-teste (148)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -133,6 +133,8 @@ Atualizada em 26/12/2026, 22:17 · app v0.29.41 · ciclo 2 · 496 achado(s), 24 
 | F-295 | média | Pallets 3D | não funciona como deveria | Pallets 3D: 0, 100 ou número negativo no caminhão são ignorados sem aviso, e 1.5 vira caminhão de 1 palete | corrigido | C1-R11 |
 | F-297 | média | Triagem | navegação por teclado | Triagem: Ctrl+Enter em produto com 'faltam N cx' deixa o cursor no botão Peso, a 24 Tab das Caixas que desceram | corrigido | C1-R11 |
 | F-298 | média | Empilhador | navegação por teclado | Empilhador: são 43 Tab do alto da tela até '+ Ajudante', com só 14 produtos | corrigido | C1-R11 |
+| F-473 | média | Triagem | não funciona como deveria | Data do Turno: o que a pessoa apagou de propósito volta quando a data muda, sem nenhum aviso | corrigido | C2-R01 |
+| F-477 | média | Triagem | não funciona como deveria | Data do Turno: dois lançamentos iguais do turno viram um; se ele é corrigido antes do Ctrl+Z da data, o outro some sem aviso | corrigido | C2-R01 |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | corrigido | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | corrigido | C1-R01 |
 | F-022 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | layout / visual | Caminho no alto mostra pedaço do contador do menu: 'Turno / Empilhador 0/' e 'Turno / Pesagem 0/' | corrigido | C1-R01 |
@@ -158,6 +160,7 @@ Atualizada em 26/12/2026, 22:17 · app v0.29.41 · ciclo 2 · 496 achado(s), 24 
 | F-291 | baixa | Modo TV | layout / visual | Modo TV em 1366x768: o mapa de calor das 32 lojas encolhe para letra de cerca de 10 px, difícil de ler numa TV | corrigido | C1-R11 |
 | F-299 | baixa | Segurança e login | não funciona como deveria | Tela travada pelo Alt+L diz 'Ficou 15 minutos sem uso', mesmo tendo sido travada na hora | corrigido | C1-R11 |
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
+| F-478 | baixa | Triagem | não funciona como deveria | Aviso da troca de data some em 9 segundos, mesmo com cinco frases e instruções | corrigido | C2-R01 |
 
 ## A validar pelo Juiz (7)
 
@@ -171,7 +174,7 @@ Atualizada em 26/12/2026, 22:17 · app v0.29.41 · ciclo 2 · 496 achado(s), 24 
 | F-404 | média | Segurança e login | acréscimo para ficar mais eficiente | Tela de entrar: voltar ao campo em que a pessoa estava, avisar Caps Lock, ter 'Mostrar senha' e dizer quantos segundos faltam na espera | a-validar | C2-R01 |
 | F-425 | média | Relatórios | ideia de teste | Decidir e testar: produto de peso fixo entra em 'kg enviados' do Relatório, mas não no KG da Expedição (140 kg enviados e Peso 0 no mesmo relatório) | a-validar | C2-R01 |
 
-## Abertos (22)
+## Abertos (19)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -189,14 +192,11 @@ Atualizada em 26/12/2026, 22:17 · app v0.29.41 · ciclo 2 · 496 achado(s), 24 
 | F-149 | média | Folhas e PDFs | organização da tela | Folhas e PDFs: o botão 'Baixar PDF do dia (tudo)' não leva a Folha de separação, e quem imprime por ele pode ficar sem ela | aberto | C1-R04 |
 | F-274 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | T-367 passou mas não prova que o turno grava os números certos: confere presença e somas, não os valores digitados | aberto | C1-R10 |
 | F-395 | média | Inventário | não funciona como deveria | Inventário: trocar para um código que o app não conhece mantém o nome do produto antigo | aberto | C2-R01 |
-| F-473 | média | Triagem | não funciona como deveria | Data do Turno: o que a pessoa apagou de propósito volta quando a data muda, sem nenhum aviso | aberto | C2-R01 |
-| F-477 | média | Triagem | não funciona como deveria | Data do Turno: dois lançamentos iguais do turno viram um; se ele é corrigido antes do Ctrl+Z da data, o outro some sem aviso | aberto | C2-R01 |
 | F-052 | baixa | Triagem | layout / visual | Triagem: o botão 'Nunca separar' de cada cartão cai numa linha sozinho, embaixo da caixinha de marcar e com o visual padrão do navegador; cada cartão fica uns 40 px mais alto | aberto | C1-R01 |
 | F-127 | baixa | Memória de cálculo | ideia de teste | Memória em Word: conferir no Word de verdade loja com mais de 10 lotes (quebra de página e legenda) | aberto | C1-R03 |
 | F-174 | baixa | Expedição | ideia de teste | Testar: trazer de volta pelo app a planilha que o próprio app gerou | aberto | C1-R05 |
 | F-396 | baixa | Expedição | não funciona como deveria | Importar o mesmo arquivo de memória duas vezes não soma de novo, mas diz '1 loja(s) lançada(s)' | aberto | C2-R01 |
 | F-453 | baixa | Banco de tara e paletização | acréscimo para ficar mais eficiente | Turno perdido: fechar a pergunta com Esc e apertar F5 sem mudar nada faz ela voltar, a cada F5 | aberto | C2-R01 |
-| F-478 | baixa | Triagem | não funciona como deveria | Aviso da troca de data some em 9 segundos, mesmo com cinco frases e instruções | aberto | C2-R01 |
 
 ## Verificados (corrigidos e re-testados) (289)
 
@@ -1281,6 +1281,10 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-704 | Triagem | Data do Turno: linha que trocou de nome em outro dia é comparada com as do dia, com aviso | passou | válido | - | .tribunal/cenarios/C2-R01/u-frig-troca-nome-em-outro-dia.json |
 | T-705 | Triagem | Data do Turno: Ctrl+Z separa duas linhas iguais do próprio turno | passou | válido | - | .tribunal/cenarios/C2-R01/u-frig-ctrlz-separa-iguais.json |
 | T-706 | Contagem de paletes | Contagem: Ctrl+Z seguido volta um por vez mesmo com o app devolvendo o cursor ao campo | passou | válido com ressalva | - | .tribunal/cenarios/C2-R01/contagem-ctrlz-cursor-no-campo.json |
+| T-707 | Triagem | Data do Turno: apagar só o número da loja de outro turno: volta, com aviso, e o nome não vai junto | passou | - | - | .tribunal/cenarios/C2-R01/u-aviso-voltou-numero-da-loja.json |
+| T-708 | Triagem | Data do Turno: duas linhas iguais juntadas, uma corrigida, e o Ctrl+Z da data devolve as duas | passou | - | - | .tribunal/cenarios/C2-R01/u-frig-iguais-muda-e-desfaz-data.json |
+| T-709 | Triagem | Aviso comprido fica na tela tempo bastante para ler | passou | - | - | .tribunal/cenarios/C2-R01/u-aviso-comprido-fica-mais.json |
+| T-710 | Contagem de paletes | Contagem: apagar de vez pelo Dia do turno, como o aviso ensina | passou | - | - | .tribunal/cenarios/C2-R01/u-apagar-de-vez-pelo-dia-do-turno.json |
 
 ## Teclado por tela (nota 0 a 5)
 

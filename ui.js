@@ -185,7 +185,7 @@ function contadores() {
   if (typeof divBadge === 'function') divBadge();
 }
 let _tToast = null;
-function aviso(t, cls) { const el = $('toast'); el.className = 'toast ' + (cls || ''); el.textContent = t; el.hidden = false; clearTimeout(_tToast); _tToast = setTimeout(() => { el.hidden = true; }, cls === 'bad' ? 9000 : 5000); }
+function aviso(t, cls) { const el = $('toast'); el.className = 'toast ' + (cls || ''); el.textContent = t; el.hidden = false; clearTimeout(_tToast); _tToast = setTimeout(() => { el.hidden = true; }, (cls === 'bad' ? 9000 : 5000) + Math.max(0, String(t).split(' ').length - 25) * 350); }   // aviso comprido fica mais tempo (F-478, 27/12)
 /** Janela dentro da página (o navegador do artefato não deixa usar confirm/alert). botoes: [[rótulo, classe, função]] */
 /* Janela: o cursor volta para onde estava quando ela fecha (Esc, Fechar, Cancelar) e o Tab não sai dela para a tela
    de trás (18/12, achados do Tribunal). focoEm: qual botão já vem com o cursor (padrão: o primeiro). */

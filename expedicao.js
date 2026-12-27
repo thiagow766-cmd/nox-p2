@@ -195,6 +195,11 @@ function lugaresDe(X) {
   Object.keys(c.lojas || {}).forEach(l => { o['P|' + l] = c.lojas[l]; }); (c.viagens || []).forEach((v, k) => v.forEach((x, j) => { if (camTem(x)) o['V|' + k + '|' + j] = x; }));
   if (c.confCracha) o.C = c.confCracha; return o;
 }
+/** O que há no lugar q do retrato F, inteiro. Loja, caminhão e linha do Frigorífico têm mais de um campo. */
+const lugarCru = (q, F) => q[0] === 'F' ? fechDe(((F || {}).cont || {}).fech, q.slice(2)) : lugaresDe(F)[q], camposDe = q => ({ P: ['pal', 'quem', 'conf'], V: ['cam', 'lojas'], F: FECH_C })[q[0]];
+/** a = o que está no lugar, t = o que o outro turno tinha ali. falta: algum campo dele foi apagado. soApagou: além disso, o que sobrou é dele, e não um lançamento deste turno (F-473, 27/12). */
+const falta = (q, a, t) => { const C = camposDe(q); return !!t && (C ? (q[0] !== 'F' || fechTem(t)) && C.some(k => !vaz(t[k]) && vaz((a || {})[k])) : vaz(a)); };
+const soApagou = (q, a, t) => falta(q, a, t) && (camposDe(q) || []).every(k => vaz((a || {})[k]) || normE(a[k]) === normE(t[k]));
 /* Linhas do Frigorífico (F-461, 26/12): cada linha tem uma marca própria (id), que anda com ela. A posição e o texto não servem para saber de quem ela é:
    o ✕ muda a posição das outras e dois turnos podem ter linhas iguais. Cada lançamento do turno também tem a sua (t), a mesma em qualquer dia: S.diaTinha[d].tf
    diz em que linha do dia ele está quando a linha é de outro turno (trocada por cima, ou igual nos dois). */
@@ -211,7 +216,7 @@ function fechLugar(x, P, B) {
     o Ctrl+Z da data tem de deixar tudo como era (F-467). Devolve quantas ficaram e escreve as marcas em R. */
 function levarFech(a, b, L, tc, ja, B, R) {
   const P = b.fech = b.fech || [], de = P.slice(), usada = {}, entra = [], antes = ((((B || {}).X || {}).cont || {}).fech) || [], base = (((B || {}).base || {}).cont || {}).fech, onde = new Map(); let ficou = 0;
-  const sai = x => { const k = a.fech.findIndex(f => f.id === x.id), e = fechDe(tc.fech, x.id); if (k >= 0) { if (e) fechPoe(a.fech[k], e); else a.fech.splice(k, 1); } R.foi['F|' + x.id] = 1; };
+  const sai = x => { const k = (a.fech || []).findIndex(f => f.id === x.id), e = fechDe(tc.fech, x.id); if (k >= 0) { if (e) fechPoe(a.fech[k], e); else a.fech.splice(k, 1); } R.foi['F|' + x.id] = 1; };
   const fica = (x, f) => { usada[f.id] = 1; onde.set(x, f); const o = fechDe(ja, f.id); if (fechTxt(f) !== fechTxt(x)) fechPoe(f, x); else if (o) R.I['F|' + f.id] = 1; if (o) R.tf[f.id] = x.t; else R.J.push({ id: f.id, t: x.t }); sai(x); };
   // já conviviam: a linha era só deste turno aqui, e a outra já estava neste dia. Não junta nem recusa (o Ctrl+Z devolve as duas)
   const livre = (x, z) => { if (usada[z.id] || !fechTem(z)) return false; const m = antes.find(o => o.t === x.t); return !(m && normE(m.nome) === normE(x.nome) && !fechDe(base, m.id) && (fechDe(base, z.id) || antes.some(o => o.id === z.id))); };
@@ -220,7 +225,7 @@ function levarFech(a, b, L, tc, ja, B, R) {
   L.forEach(x => { if (onde.has(x)) return; const n = normE(x.nome), m = antes.find(z => z.t === x.t); if (n && de.some(z => livre(x, z) && normE(z.nome) === n)) { ficou++; return; }
     entra.push({ f: fechPoe({ id: fechDe(P, x.t) ? fechId() : x.t }, x), k: m ? m.k : 1e9 }); sai(x); });
   entra.sort((p, q) => p.k - q.k).forEach(o => P.splice(Math.min(o.k, P.length), 0, o.f));   // na mesma altura de antes
-  if (!semFimVazio(a.fech, (tc.fech || []).length).length) delete a.fech; if (!P.length) delete b.fech; return ficou;
+  if (!semFimVazio(a.fech || [], (tc.fech || []).length).length) delete a.fech; if (!P.length) delete b.fech; return ficou;
 }
 const diaFoto = d => { const x = expDia(d) || {}; return JSON.parse(JSON.stringify({ L: x.L || {}, rend: x.rend || {}, cont: (M.contagem || {})[d] || null })); };
 /** O que o dia d já tem lançado, em palavras. Num dia aberto, o que o app preencheu sozinho não conta. */
@@ -239,10 +244,10 @@ function doTurnoNoDia(d) {
   Object.keys(A).forEach(l => { if (A[l].apagado && vaz((dia.L[l] || {}).kg)) out.apagado.push(l); });
   Object.keys(dia.rend || {}).forEach(id => { if (!(t.rend || {})[id]) out.rend[id] = dia.rend[id]; });
   const c = (M.contagem || {})[d], tc = t.cont || {};
-  if (contTem(c) || (c && c.confCracha)) { Object.keys(c.lojas || {}).forEach(l => { const o = c.lojas[l]; if ((!vaz(o.pal) || o.quem || o.conf) && (!igual(o, (tc.lojas || {})[l]) || I['P|' + l])) out.cont.lojas[l] = o; });
+  if (contTem(c) || (c && c.confCracha)) { Object.keys(c.lojas || {}).forEach(l => { const o = c.lojas[l]; const e = (tc.lojas || {})[l]; if ((!vaz(o.pal) || o.quem || o.conf) && ((!igual(o, e) && !soApagou('P|' + l, o, e)) || I['P|' + l])) out.cont.lojas[l] = o; });
     // caminhão a caminhão e linha a linha: o que já estava no dia é de outro turno e não vai junto (F-455, 26/12)
-    const V = (c.viagens || []).map((v, k) => v.map((z, j) => camTem(z) && (!igual(z, camEm(tc, k, j)) || I['V|' + k + '|' + j]) ? z : VAZIO_CAM())); if (contViagemTem({ viagens: V })) out.cont.viagens = V;
-    const F = []; (c.fech || []).forEach((f, k) => { const e = fechDe(tc.fech, f.id); if (fechTem(f) && (!e || fechTxt(e) !== fechTxt(f) || I['F|' + f.id])) F.push(Object.assign({}, f, { k, t: (t.tf || {})[f.id] || (e || !f.id ? fechId() : f.id) })); }); if (F.length) out.cont.fech = F;
+    const V = (c.viagens || []).map((v, k) => v.map((z, j) => { const e = camEm(tc, k, j); return camTem(z) && ((!igual(z, e) && !soApagou('V|' + k + '|' + j, z, e)) || I['V|' + k + '|' + j]) ? z : VAZIO_CAM(); })); if (contViagemTem({ viagens: V })) out.cont.viagens = V;
+    const F = []; (c.fech || []).forEach((f, k) => { const e = fechDe(tc.fech, f.id); if (fechTem(f) && (!e || (fechTxt(e) !== fechTxt(f) && !soApagou('F|' + f.id, f, e)) || I['F|' + f.id])) F.push(Object.assign({}, f, { k, t: (t.tf || {})[f.id] || (e || !f.id ? fechId() : f.id) })); }); if (F.length) out.cont.fech = F;
     if (c.confCracha && (c.confCracha !== tc.confCracha || I.C)) out.cont.confCracha = c.confCracha; }
   return doTurnoTxt(out) || out.apagado.length ? out : null;
 }
@@ -267,10 +272,10 @@ function levarDoTurno(era, v, X, tinha, volta, R) {
   if (de.rend && !Object.keys(de.rend).length) delete de.rend;
   if (M.rend) [M.rend.atual].concat(M.rend.hist || []).forEach((h, k) => { if (h && ((h.lancado === era && X.rend[h.id]) || (!k && !h.lancado && h.data === era))) { if (h.lancado) h.lancado = v; h.data = v; } });
   const c = X.cont, cl = Object.keys(c.lojas);
-  if (cl.length || c.viagens || c.fech || c.confCracha) { const a = M.contagem[era], b = contDia(v, true), tc = t.cont || {};
+  if (cl.length || c.viagens || c.fech || c.confCracha) { const a = contDia(era, true), b = contDia(v, true), tc = t.cont || {};
     cl.forEach(l => { const o = b.lojas[l], tem = o && (!vaz(o.pal) || o.quem || o.conf); if (tem && JSON.stringify(o) !== JSON.stringify(c.lojas[l])) { ficou++; return; } b.lojas[l] = c.lojas[l]; if ((tc.lojas || {})[l]) a.lojas[l] = JSON.parse(JSON.stringify(tc.lojas[l])); else delete a.lojas[l]; });
     (c.viagens || []).forEach((w, k) => w.forEach((x, j) => { if (!camTem(x)) return; while (b.viagens.length <= k) b.viagens.push([]); while (b.viagens[k].length <= j) b.viagens[k].push(VAZIO_CAM());
-      if (camTem(b.viagens[k][j]) && !mesmo(b.viagens[k][j], x)) { ficou++; return; } b.viagens[k][j] = copia(x); a.viagens[k][j] = copia(camEm(tc, k, j)) || VAZIO_CAM(); }));
+      if (camTem(b.viagens[k][j]) && !mesmo(b.viagens[k][j], x)) { ficou++; return; } b.viagens[k][j] = copia(x); if (camEm(a, k, j)) a.viagens[k][j] = copia(camEm(tc, k, j)) || VAZIO_CAM(); }));
     if (c.fech) ficou += levarFech(a, b, c.fech, tc, ((S.diaTinha[v] || {}).cont || {}).fech, volta, R);
     if (c.confCracha) { if (b.confCracha && b.confCracha !== c.confCracha) ficou++; else { b.confCracha = c.confCracha; if (tc.confCracha) a.confCracha = tc.confCracha; else delete a.confCracha; } }   // o nome que não coube fica no dia antigo (F-462)
     if (!contTem(a) && !a.confCracha) delete M.contagem[era]; }
@@ -279,10 +284,10 @@ function levarDoTurno(era, v, X, tinha, volta, R) {
 }
 /** A pessoa mexeu num lugar do dia do turno (F-463, 26/12). Só interessa se o dia já tinha coisa de outro turno quando este entrou nele. */
 function mexiNoDia(d, q) { const T = d === S.turno && (S.diaTinha || {})[d]; if (T) (T.mexeu = T.mexeu || {})[q] = 1; }
-/** Nome do lugar q, com o que ele tem no retrato F, para os avisos. */
-function lugarNome(q, F) {
+/** Nome do lugar q, com o que ele tem no retrato F, para os avisos. a = o que tinha sobrado nele. */
+function lugarNome(q, F, a) {
   const [p, x, y] = q.split('|'), v = lugaresDe(F)[q]; if (p === 'F') { const f = fechDe((F.cont || {}).fech, x) || {}; return 'linha do Frigorífico' + (f.nome ? ' de ' + f.nome : ''); }
-  return p === 'P' ? 'loja ' + x + (vaz((v || {}).pal) ? ' na Contagem' : ' (' + v.pal + ' paletes)') : p === 'V' ? 'caminhão ' + (Number(y) + 1) + ' da ' + (Number(x) + 1) + 'ª viagem' : p === 'K' ? 'KG da loja ' + x : p === 'C' ? '“Conferido por” do crachá' : 'loja ' + x + ' na Expedição';
+  return p === 'P' ? 'loja ' + x + (vaz((v || {}).pal) ? ' na Contagem' : a && !vaz(a.pal) ? ' (o nome)' : ' (' + v.pal + ' paletes)') : p === 'V' ? 'caminhão ' + (Number(y) + 1) + ' da ' + (Number(x) + 1) + 'ª viagem' : p === 'K' ? 'KG da loja ' + x : p === 'C' ? '“Conferido por” do crachá' : 'loja ' + x + ' na Expedição';
 }
 /** O que este turno digitou no dia d e acabou igual ao que outro turno já tinha ali: não dá para saber de quem é, então fica, e o aviso conta. */
 function iguaisQueFicam(d) {
@@ -297,41 +302,43 @@ function porLugar(d, q, T, tira) {
   else if (p === 'V') { while (c.viagens.length <= x) c.viagens.push([]); while (c.viagens[x].length <= y) c.viagens[x].push(VAZIO_CAM()); c.viagens[x][y] = (!tira && copia(camEm(tc, x, y))) || VAZIO_CAM(); }
   else if (p === 'F') { const L = c.fech = c.fech || [], k = L.findIndex(f => f.id === x), e = fechDe(tc.fech, x); if (tira) { if (k >= 0) L.splice(k, 1); } else if (k >= 0) fechPoe(L[k], e); else L.splice(Math.min(tc.fech.indexOf(e), L.length), 0, fechPoe({ id: x }, e)); if (!L.length) delete c.fech; }
 }
+/** Deixa no lugar q do dia d o que tinha sobrado nele (a). */
+function poeCru(d, q, a) { const c = contDia(d, true), [p, x, y] = q.split('|'); if (p === 'P') c.lojas[x] = copia(a); else if (p === 'V') c.viagens[x][y] = copia(a); else fechPoe(fechDe(c.fech, x), a); }
 /** O que há no lugar q do dia d, ou no retrato T. */
 function lugarAgora(d, q, T) { const F = T || diaFoto(d); if (q[0] !== 'F') return lugaresDe(F)[q]; const f = fechDe((F.cont || {}).fech, q.slice(2)); return fechTem(f) ? fechTxt(f) : undefined; }
-/** O turno saiu do dia d: o que era de outro turno e foi apagado ali enquanto a data estava errada volta (F-466, 26/12). Na loja, vale também o número apagado
-    com o nome igual ao que já estava. olha = só diz quais são (Deixar no dia antigo: continua apagado). Devolve { lugar: o que tinha }, para o Ctrl+Z da data. */
+/** O turno saiu do dia d: o que era de outro turno e foi apagado ali enquanto a data estava errada volta (F-466, 26/12), inteiro ou só o campo apagado (F-473).
+    olha = só diz quais são (Deixar no dia antigo: continua apagado). Devolve { lugar: o que ficou nele }, para o Ctrl+Z da data. */
 function devolverApagado(d, T, olha) {
-  const C = ['pal', 'quem', 'conf'], F = diaFoto(d), out = {}, n = q => q[0] === 'F' ? T.cont.fech.findIndex(f => f.id === q.slice(2)) : -1;
-  Object.keys((T || {}).mexeu || {}).forEach(q => { const a = lugarAgora(d, q, F), t = lugarAgora(d, q, T); if (t === undefined) return;
-    if (a === undefined || (q[0] === 'P' && !mesmo(a, t) && C.some(k => !vaz(t[k])) && C.every(k => vaz(a[k]) || (!olha && a[k] === t[k])))) out[q] = a || null; });
+  const F = diaFoto(d), out = {}, I = (T || {}).igual || {}, n = q => q[0] === 'F' ? T.cont.fech.findIndex(f => f.id === q.slice(2)) : -1;
+  Object.keys((T || {}).mexeu || {}).forEach(q => { const a = lugarCru(q, F); if (soApagou(q, a, lugarCru(q, T)) && !(olha && I[q] && a)) out[q] = a || null; });
   if (!olha) Object.keys(out).sort((p, q) => n(p) - n(q)).forEach(q => porLugar(d, q, T)); return out;
 }
 /** Muda o turno de dia (data digitada na Triagem ou Ctrl+Z dela). mudar() troca S.turno e o que vem com ele. levar = false: o lançado à mão fica no dia antigo. */
 function mudarTurnoDeDia(era, v, levar, mudar) {
   fechMarcar(era); fechMarcar(v); const R = { I: {}, tf: {}, foi: {}, J: [] }, iguais = levar === true ? iguaisQueFicam(era) : '', X = doTurnoNoDia(era), tinha = (S.diaTinha || {})[era], B = Object.assign({}, S.diaSobra), desf = levar === 'desfazer', volta = B[v];
   let G = null; if (desf) try { G = JSON.parse(S.diaApagou || 'null'); } catch (e) {} if (G && G.d !== v) G = null;   // lido antes de mudar(): o Ctrl+Z devolve S.diaApagou para o passo de trás
-  const L = X && desf ? semDeixado(X, era) : X; limparAutoDia(era); mudar();   // Ctrl+Z: o que já estava deixado neste dia antes da troca continua nele (F-448, 26/12)
+  const L = desf ? semDeixado(X, era) : X; limparAutoDia(era); mudar();   // Ctrl+Z: o que já estava deixado neste dia antes da troca continua nele (F-448, 26/12)
   if (diaFechado(v)) guardarDiaAntes(v);
   // Ctrl+Z: o que ele tinha apagado aqui continua apagado, e o retrato do dia continua sabendo que aquilo é de outro turno (F-466)
-  if (G && G.fica) Object.keys(G.ap).forEach(q => { if (mesmo(lugarAgora(v, q), G.ap[q])) porLugar(v, q, G.T); });
+  if (G && G.fica) Object.keys(G.ap).forEach(q => { const a = lugarCru(q, diaFoto(v)), p = G.ap[q]; if (q[0] === 'F' ? fechTxt(a) === fechTxt(p) : mesmo(a, p)) porLugar(v, q, G.T); });
   const D = Object.assign({}, S.diaTinha); delete D[era]; D[v] = fotoSemSobra(v, B[v]); S.diaTinha = D;
   if (!desf) { const f = sobraViva(v, B[v]); S.diaDeixado = f ? JSON.stringify({ dia: v, X: f }) : ''; }   // no Ctrl+Z ele volta com os outros campos do passo
   // o que é deste turno e pode ficar no dia antigo (Deixar, ou o dia novo já tinha valor): se a data voltar, continua sendo dele (F-445, 26/12)
   delete B[v]; const resto = Object.keys(B).filter(d => d !== era).sort().map(d => ({ d, txt: doTurnoTxt(sobraViva(d, B[d])) })).filter(o => o.txt).map(o => br(o.d) + ': ' + o.txt).join('; em ');
   if (X) B[era] = copia({ X, base: tinha || null }); else delete B[era]; S.diaSobra = B;
-  if (G) { D[v].mexeu = G.T.mexeu; Object.keys(G.ap).forEach(q => { if (!mesmo(lugarAgora(v, q), lugarAgora(v, q, G.T))) return; porLugar(v, q, null, true); if (G.ap[q]) contDia(v, true).lojas[q.slice(2)] = G.ap[q]; }); }
+  if (G) { D[v].mexeu = G.T.mexeu; Object.keys(G.ap).forEach(q => { if (!mesmo(lugarAgora(v, q), lugarAgora(v, q, G.T))) return; if (G.ap[q]) poeCru(v, q, G.ap[q]); else porLugar(v, q, null, true); }); }
   const meus = lugaresDe(L && levar ? copia(L) : null), sobra = sobraViva(v, volta), deixei = lugaresDe(sobra), ja = lugaresDe(D[v]);
   (((sobra || {}).cont || {}).fech || []).forEach(x => { const o = fechDe((D[v].cont || {}).fech, x.id); R.tf[x.id] = x.t; if (o && fechTxt(o) === fechTxt(x)) R.I['F|' + x.id] = 1; });
   if (L && levar) abrirLugar(v, volta, L);
-  const out = L && levar ? { txt: doTurnoTxt(L), ficou: levarDoTurno(era, v, L, tinha, volta, R) } : null, ap = devolverApagado(era, tinha, !levar), voltou = levar ? [...new Set(Object.keys(ap).map(q => lugarNome(q, tinha)))].join(', ') : ''; if (!desf) S.diaApagou = (tinha || {}).mexeu ? JSON.stringify({ d: era, T: tinha, ap, fica: !levar }) : '';
+  const F0 = diaFoto(era), out = L && levar ? { txt: doTurnoTxt(L), ficou: levarDoTurno(era, v, L, tinha, volta, R) } : null, ap = devolverApagado(era, tinha, !levar);
+  const vq = levar ? Object.keys((tinha || {}).mexeu || {}).filter(q => falta(q, lugarCru(q, F0), lugarCru(q, tinha)) && mesmo(lugarAgora(era, q), lugarAgora(era, q, tinha))) : [], voltou = [...new Set(vq.map(q => lugarNome(q, tinha, lugarCru(q, F0))))].join(', '); if (!desf) S.diaApagou = (tinha || {}).mexeu ? JSON.stringify({ d: era, T: tinha, ap, fica: !levar }) : '';
   // F-454: o mesmo valor nos dois dias. O dia mostra um só, mas ele é dos dois turnos: guarda isso, para o deste ir junto quando a data mudar de novo
   const agora = lugaresDe(diaFoto(v)), base = lugaresDe(tinha), I = R.I, foi = R.foi; Object.keys(meus).forEach(q => { if (!mesmo(agora[q], meus[q])) return; if (mesmo(ja[q], meus[q])) I[q] = 1; if (mesmo(base[q], meus[q])) foi[q] = 1; });
   Object.keys(deixei).forEach(q => { if (mesmo(ja[q], deixei[q]) && mesmo(agora[q], deixei[q])) I[q] = 1; }); D[v].igual = I; D[v].tf = R.tf; if (B[era]) B[era].foi = foi;
   // F-472: o que ele trouxe era igual ao que já tinha deixado aqui e virou um só. O Ctrl+Z da data separa: um volta, o outro continua deixado
   if (!desf && L && levar && sobra) { const P = Object.keys(deixei).filter(q => mesmo(deixei[q], meus[q])); if (P.length || R.J.length) S.diaDeixado = JSON.stringify(Object.assign(JSON.parse(S.diaDeixado), { junto: P, juntoF: R.J })); }
-  if (desf && L && L.junto) L.junto.forEach(q => { porLugar(era, q, X); delete foi[q]; });
-  return resto || iguais || voltou ? Object.assign({ txt: '', ficou: 0 }, out, { resto, iguais, voltou: voltou && 'Voltou em ' + br(era) + ' o que foi apagado ali e é de outro turno: ' + voltou + '. Se é para apagar mesmo, apague com esse dia aberto na tela.' }) : out;
+  if (desf && L && L.junto) { const x = lugaresDe(X); L.junto.forEach(q => { if (x[q] === undefined) return; porLugar(era, q, X); delete foi[q]; }); }
+  return resto || iguais || voltou ? Object.assign({ txt: '', ficou: 0 }, out, { resto, iguais, voltou: voltou && 'Voltou em ' + br(era) + ' o que foi apagado ali e é de outro turno: ' + voltou + '. Para apagar de vez, não mude a data do Turno: abra ' + br(era) + ' no ' + [vq.some(q => camposDe(q) || q === 'C') && '“Dia do turno” da Contagem', vq.some(q => !camposDe(q) && q !== 'C') && '“Dia” da Expedição'].filter(Boolean).join(' ou no ') + ' e apague ali.' }) : out;
 }
 /** O turno volta para o dia d, onde tinha escrito por cima do que era de outro turno (B = S.diaSobra[d]). Ao sair, o app devolveu o do outro;
     se ninguém mexeu ali depois, o lugar é deste turno de novo e o que ele traz (X) entra (F-452, 26/12). */
@@ -347,15 +354,18 @@ function abrirLugar(d, B, X, soConta) {
     if (X.cont.confCracha && m.confCracha && c.confCracha && c.confCracha === bc.confCracha && saiu('C', m.confCracha, c.confCracha)) abre.push([X.cont.confCracha, c.confCracha, () => { delete c.confCracha; }]); }
   if (!soConta) abre.forEach(a => a[2]()); return abre.filter(a => !mesmo(a[0], a[1])).length;
 }
-/** Tira de X o que já estava deixado no dia d quando o turno voltou para ele. */
+/** Tira de X o que já estava deixado no dia d quando o turno voltou para ele. Onde o que ele trouxe era igual ao deixado e virou um só, o trazido volta como era
+    (F-472), mesmo que o do dia tenha mudado ou sido apagado depois (F-477, 27/12): o que mudou é o deixado, e ele fica no dia. */
 function semDeixado(X, d) {
-  let F = null; try { F = JSON.parse(S.diaDeixado || 'null'); } catch (e) {} if (!F || F.dia !== d) return X; const Y = JSON.parse(JSON.stringify(X)), ag = lugaresDe(X), dx = lugaresDe(F.X), J = (F.junto || []).filter(q => mesmo(ag[q], dx[q])), solto = q => J.indexOf(q) < 0;   // J: dois iguais que viraram um (F-472)
-  Object.keys(F.X.L).forEach(l => { if (!Y.L[l]) return; Object.keys(F.X.L[l]).forEach(k => { if (solto(KG_AUTO.indexOf(k) < 0 ? 'L|' + l + '|' + k : 'K|' + l)) delete Y.L[l][k]; }); if (!Object.keys(Y.L[l]).length) delete Y.L[l]; });
-  Object.keys(F.X.rend).forEach(id => { delete Y.rend[id]; }); Object.keys(F.X.cont.lojas).forEach(l => { if (solto('P|' + l)) delete Y.cont.lojas[l]; });
-  const c = Y.cont, f = F.X.cont; (f.viagens || []).forEach((w, k) => w.forEach((x, j) => { if (camTem(x) && camTem(camEm(c, k, j)) && solto('V|' + k + '|' + j)) c.viagens[k][j] = VAZIO_CAM(); })); if (c.viagens && !contViagemTem(c)) delete c.viagens;
-  if (c.fech) { const dois = (F.juntoF || []).map(o => { const r = fechDe(c.fech, o.id), z = fechDe(f.fech, o.id); return r && z && fechTxt(r) === fechTxt(z) ? Object.assign({}, r, { id: 'j' + o.id, t: o.t, k: 1e9 }) : null; }).filter(Boolean);
-    c.fech = c.fech.filter(x => !fechDe(f.fech, x.id)).concat(dois); if (!c.fech.length) delete c.fech; }
-  if (f.confCracha && solto('C')) delete c.confCracha; if (J.length) Y.junto = J;
+  let F = null; try { F = JSON.parse(S.diaDeixado || 'null'); } catch (e) {} if (!F || F.dia !== d) return X; const Y = X ? copia(X) : { L: {}, apagado: [], rend: {}, cont: { lojas: {} } }, c = Y.cont, f = F.X.cont, J = F.junto || [];
+  Object.keys(F.X.L).forEach(l => { if (!Y.L[l]) return; Object.keys(F.X.L[l]).forEach(k => { delete Y.L[l][k]; }); if (!Object.keys(Y.L[l]).length) delete Y.L[l]; });
+  Object.keys(F.X.rend).forEach(id => { delete Y.rend[id]; }); Object.keys(f.lojas).forEach(l => { delete c.lojas[l]; });
+  (f.viagens || []).forEach((w, k) => w.forEach((x, j) => { if (camTem(x) && camTem(camEm(c, k, j))) c.viagens[k][j] = VAZIO_CAM(); }));
+  if (c.fech) c.fech = c.fech.filter(x => !fechDe(f.fech, x.id)); if (f.confCracha) delete c.confCracha;
+  J.forEach(q => { const [p, x, y] = q.split('|'), r = F.X.L[x]; if (p === 'P') c.lojas[x] = copia(f.lojas[x]); else if (p === 'C') c.confCracha = f.confCracha; else if (p === 'V') { const V = c.viagens = c.viagens || []; while (V.length <= x) V.push([]); while (V[x].length <= y) V[x].push(VAZIO_CAM()); V[x][y] = copia(camEm(f, x, y)); }
+    else { const o = Y.L[x] = Y.L[x] || {}; (p === 'K' ? KG_AUTO : [y]).forEach(k => { if (r[k] !== undefined) o[k] = copia(r[k]); }); } });
+  (F.juntoF || []).forEach(o => { const z = fechDe(f.fech, o.id); if (z) (c.fech = c.fech || []).push(Object.assign({}, z, { id: 'j' + o.id, t: o.t, k: 1e9 })); });
+  if (c.viagens && !contViagemTem(c)) delete c.viagens; if (c.fech && !c.fech.length) delete c.fech; if (J.length) Y.junto = J;
   return doTurnoTxt(Y) || Y.apagado.length ? Y : null;
 }
 /** Do que este turno tinha no dia d quando saiu (B = S.diaSobra[d]), o que ainda está lá como ele deixou. O que mudou depois não é mais dele. */
