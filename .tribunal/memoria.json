@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T01:36:52.733Z",
+ "atualizado": "2026-12-27T01:46:03.844Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -24246,11 +24246,11 @@
    "tela": "triagem",
    "titulo": "Data do Turno: o que a pessoa apagou de propósito volta quando a data muda, sem nenhum aviso",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T00:40:33.046Z",
-   "atualizado": "2026-12-27T01:36:52.194Z",
+   "atualizado": "2026-12-27T01:46:03.367Z",
    "historico": [
     {
      "quando": "2026-12-27T00:40:33.046Z",
@@ -24289,6 +24289,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "o que sobra de um lançamento de outro turno apagado em parte (só o número, só a placa, só o nome) continua sendo do outro: não vai junto, volta inteiro e o aviso diz. O texto manda usar o Dia do turno da Contagem ou o Dia da Expedição, sem mudar a data do Turno"
+    },
+    {
+     "quando": "2026-12-27T01:46:03.367Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "f29c7f8: T-707 e T-710 passam. Matriz do Juiz pela tela, 19 jeitos de apagar ou trocar em parte (loja, conferente, caminhão, linha), com 18/12 aberto e fechado: 38 de 38 na saída, no Ctrl+Z da data, no Ctrl+Z da Contagem, na volta digitada e no Deixar com volta e dois Ctrl+Z. O misto (número apagado e nome trocado) leva o nome novo e devolve os 9, com aviso. Digitar 0 no lugar de apagar continua sem aviso: achado novo."
     }
    ],
    "ref": [
@@ -24463,11 +24471,11 @@
    "tela": "triagem",
    "titulo": "Data do Turno: dois lançamentos iguais do turno viram um; se ele é corrigido antes do Ctrl+Z da data, o outro some sem aviso",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T01:17:24.597Z",
-   "atualizado": "2026-12-27T01:36:52.284Z",
+   "atualizado": "2026-12-27T01:46:03.476Z",
    "historico": [
     {
      "quando": "2026-12-27T01:17:24.597Z",
@@ -24490,6 +24498,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "no Ctrl+Z da data, o que foi trazido volta como era, mesmo que o do dia tenha mudado ou sido apagado depois; a mudança fica no dia onde foi feita"
+    },
+    {
+     "quando": "2026-12-27T01:46:03.476Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "f29c7f8: T-708 passa. Linha e loja, com troca de número, troca de nome e apagado entre a junção e o Ctrl+Z: o outro dia volta como era, a mudança fica onde foi feita, e repetir dá o mesmo."
     }
    ],
    "ref": [
@@ -24507,11 +24523,11 @@
    "tela": "triagem",
    "titulo": "Aviso da troca de data some em 9 segundos, mesmo com cinco frases e instruções",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T01:17:24.862Z",
-   "atualizado": "2026-12-27T01:36:52.374Z",
+   "atualizado": "2026-12-27T01:46:03.595Z",
    "historico": [
     {
      "quando": "2026-12-27T01:17:24.862Z",
@@ -24534,6 +24550,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "aviso com mais de 25 palavras fica 0,35 s a mais por palavra"
+    },
+    {
+     "quando": "2026-12-27T01:46:03.595Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "f29c7f8: T-709 passa; com o tempo antigo, falha. Com tudo junto o aviso passa de 30 segundos no canto e não dá para fechar: se atrapalhar, deixar o Esc fechar."
     }
    ],
    "ref": [
@@ -24544,6 +24568,42 @@
    "obtido": "9 segundos, qualquer que seja o tamanho.",
    "evidencia": ".tribunal/evidencias/C2-R01-juiz/d94383c/aviso-todos-1366.png; .tribunal/evidencias/C2-R01-juiz/d94383c/aviso473.js",
    "sugestao": "Em aviso(), tempo pelo tamanho do texto (por exemplo, 9 s mais 1 s a cada 3 palavras além de 25), ou uma frase por linha."
+  },
+  {
+   "id": "F-479",
+   "tipo": "falha",
+   "tela": "contagem",
+   "titulo": "Contagem: digitar 0 no lugar de apagar, com a data errada: os paletes do outro turno voltam e o aviso não diz",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-27T01:46:03.719Z",
+   "atualizado": "2026-12-27T01:46:03.844Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T01:46:03.719Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T01:46:03.844Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "reproduzido pelo Juiz duas vezes, só com o teclado na parte testada; o estado de partida foi preparado por código. Igual na d94383c; na v0.29.44 o 0 ficava em 18/12"
+    }
+   ],
+   "ref": [
+    "F-473"
+   ],
+   "detalhe": "18/12 tem a loja 1 com 9 paletes e ANA, de outro turno. Com a data em 18/12, trocar 9 por 0 e mudar para 19/12: 18/12 volta a ter 9, 19/12 ganha a loja 1 com 0 e ANA, e o aviso diz só \"Foi junto para 19/12/2026: nomes da Contagem\". É a regra da troca de número (9 por 8 também vai junto e o 9 volta), por isso baixa; mas quem digita 0 quer dizer \"nada\", e no KG da Expedição o 0 já vale como apagar.",
+   "esperado": "O 0 vale como apagar: volta, com o aviso \"Voltou em\", e 19/12 não ganha a loja.",
+   "obtido": "Os 9 voltam sem dizer e 19/12 ganha a loja 1 com 0.",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/f29c7f8/rastro-y-zero-no-lugar-de-apagar-v45k.md",
+   "sugestao": "Em falta(), contar o 0 em pal e reb como vazio quando o outro turno tinha número maior que zero."
   }
  ],
  "decisoes": [
@@ -65926,6 +65986,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Falha na d94383c e passa com o conserto; falta o veredito do Juiz."
+    },
+    {
+     "quando": "2026-12-27T01:46:02.671Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado na f29c7f8 (passa) e na d94383c (falha na conferência certa). Só teclado. Confere o número, o aviso e que 19/12 não ganha a loja."
     }
    ],
    "achados": [
@@ -65934,10 +66001,10 @@
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Falha na d94383c e passa com o conserto; falta o veredito do Juiz."
+    "juiz": "válido",
+    "obs": "Rodado na f29c7f8 (passa) e na d94383c (falha na conferência certa). Só teclado. Confere o número, o aviso e que 19/12 não ganha a loja."
    },
-   "atualizado": "2026-12-27T01:36:52.468Z"
+   "atualizado": "2026-12-27T01:46:02.671Z"
   },
   {
    "id": "T-708",
@@ -65952,6 +66019,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Falha na d94383c e passa com o conserto; falta o veredito do Juiz."
+    },
+    {
+     "quando": "2026-12-27T01:46:02.830Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Rodado na f29c7f8 (passa) e na d94383c (falha na conferência certa). Só teclado. Confere os dois dias inteiros."
     }
    ],
    "achados": [
@@ -65960,10 +66034,10 @@
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Falha na d94383c e passa com o conserto; falta o veredito do Juiz."
+    "juiz": "válido",
+    "obs": "Rodado na f29c7f8 (passa) e na d94383c (falha na conferência certa). Só teclado. Confere os dois dias inteiros."
    },
-   "atualizado": "2026-12-27T01:36:52.559Z"
+   "atualizado": "2026-12-27T01:46:02.830Z"
   },
   {
    "id": "T-709",
@@ -65978,6 +66052,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Falha na d94383c e passa com o conserto; falta o veredito do Juiz."
+    },
+    {
+     "quando": "2026-12-27T01:46:03.048Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Passa na f29c7f8. Na d94383c falha antes, porque lá o aviso é outro; por isso o Juiz rodou numa cópia da f29c7f8 só com o tempo antigo de 9 segundos, e falha na conferência 38, a do tempo. Só teclado."
     }
    ],
    "achados": [
@@ -65986,10 +66067,10 @@
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Falha na d94383c e passa com o conserto; falta o veredito do Juiz."
+    "juiz": "válido",
+    "obs": "Passa na f29c7f8. Na d94383c falha antes, porque lá o aviso é outro; por isso o Juiz rodou numa cópia da f29c7f8 só com o tempo antigo de 9 segundos, e falha na conferência 38, a do tempo. Só teclado."
    },
-   "atualizado": "2026-12-27T01:36:52.646Z"
+   "atualizado": "2026-12-27T01:46:03.048Z"
   },
   {
    "id": "T-710",
@@ -66004,6 +66085,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Passa também na d94383c: guarda o caminho que o aviso ensina."
+    },
+    {
+     "quando": "2026-12-27T01:46:03.244Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Passa na f29c7f8 e na d94383c: guarda o caminho que o aviso ensina, não prova conserto. Só teclado; confere o dia aberto e o apagado de vez."
     }
    ],
    "achados": [
@@ -66012,10 +66100,10 @@
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Passa também na d94383c: guarda o caminho que o aviso ensina."
+    "juiz": "válido",
+    "obs": "Passa na f29c7f8 e na d94383c: guarda o caminho que o aviso ensina, não prova conserto. Só teclado; confere o dia aberto e o apagado de vez."
    },
-   "atualizado": "2026-12-27T01:36:52.732Z"
+   "atualizado": "2026-12-27T01:46:03.244Z"
   }
  ],
  "teclado": {
