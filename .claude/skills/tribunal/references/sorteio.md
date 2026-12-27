@@ -44,6 +44,12 @@ O quarto (`datasFrig`) é a lista do Frigorífico, que não tem lugar fixo: linh
 outro turno acrescentando, trocando e apagando. Cada linha do modelo é um objeto que anda de um dia para o outro, com o que
 o outro turno escreveu e o lançamento deste. Ao simular a edição de uma linha, mude os campos dela (`Object.assign`), como
 a tela faz: trocar o objeto inteiro apaga a marca (`id`) que diz de quem ela é.
+O ✕ é clicado na própria tela, porque é lá que o app anota que a pessoa mexeu naquela linha (F-466).
+
+Um modelo que copia a regra do app não vê o defeito que está na regra (F-467 passou por isso). Por isso o `datasFrig` tem uma
+conferência que não usa regra nenhuma: o Ctrl+Z logo depois de trocar a data tem de devolver todos os dias iguais à foto de
+antes. E ele volta de propósito a sequências raras que quebraram o app: Deixar depois de um ✕, e a linha igual corrigida em
+outro dia. Ao mudar o sorteio, estrague uma cópia do app no ponto novo e confira se ele acusa.
 
 ## Como ler a saída
 

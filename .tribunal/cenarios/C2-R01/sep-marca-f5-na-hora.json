@@ -39,8 +39,20 @@
    }
   },
   {
-   "js": "{const l=dadosSeparacao()[0].loja;sepAberto[l+'|u']=true}desenhar()",
-   "nome": "abre a lista de nomes de novo"
+   "tecla": "Tab",
+   "ate": {
+    "js": "/\\|u$/.test((document.activeElement.dataset||{}).sab||'')"
+   },
+   "max": 120
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,200)"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
   },
   {
    "tecla": "Tab",

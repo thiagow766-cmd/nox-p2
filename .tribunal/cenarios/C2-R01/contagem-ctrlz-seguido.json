@@ -36,8 +36,11 @@
    "pausa": 90
   },
   {
-   "js": "document.activeElement.blur()",
-   "nome": "cursor fora do campo (como clicar no fundo da tela)"
+   "tecla": "Tab",
+   "ate": {
+    "js": "!/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)"
+   },
+   "max": 120
   },
   {
    "conferir": {

@@ -120,7 +120,7 @@ $('v-contagem').addEventListener('change', e => {
     const o = c.lojas[t.dataset.ctp] = c.lojas[t.dataset.ctp] || {}; o.pal = v; mexiNoDia(contData, 'P|' + t.dataset.ctp); }
   else if (t.dataset.ctq !== undefined || t.dataset.ctk !== undefined) { const l = t.dataset.ctq !== undefined ? t.dataset.ctq : t.dataset.ctk, o = c.lojas[l] = c.lojas[l] || {}, n = ctNome(t.value); if (n === null) { desenhar(); return; }
     o[t.dataset.ctq !== undefined ? 'quem' : 'conf'] = n; mexiNoDia(contData, 'P|' + l); }
-  else if (t.dataset.cff !== undefined) { const [k, f] = t.dataset.cff.split('.'), o = (c.fech = c.fech || [])[Number(k)]; if (!o) return; if (f === 'nome') { const n = ctNome(t.value); if (n === null) { desenhar(); return; } o.nome = n; } else { const v = numV(t.value); if (v !== '' && !(v >= 0 && Number.isInteger(v))) { aviso('Só número inteiro de pallets.', 'bad'); desenhar(); return; } o[f] = v; } mexiNoDia(contData, 'F|' + o.id); }
+  else if (t.dataset.cff !== undefined) { fechMarcar(contData); const [k, f] = t.dataset.cff.split('.'), o = (c.fech = c.fech || [])[Number(k)]; if (!o) return; if (f === 'nome') { const n = ctNome(t.value); if (n === null) { desenhar(); return; } o.nome = n; } else { const v = numV(t.value); if (v !== '' && !(v >= 0 && Number.isInteger(v))) { aviso('Só número inteiro de pallets.', 'bad'); desenhar(); return; } o[f] = v; } mexiNoDia(contData, 'F|' + o.id); }
   else if (t.dataset.ctc !== undefined || t.dataset.ctl !== undefined) { const [k, j] = (t.dataset.ctc || t.dataset.ctl).split('.').map(Number);
     while (c.viagens.length <= k) c.viagens.push([]); while (c.viagens[k].length <= j) c.viagens[k].push({ cam: '', lojas: '' });   // o dia virou com a tela aberta na 3ª viagem: o dia novo ainda não a tem
     c.viagens[k][j][t.dataset.ctc !== undefined ? 'cam' : 'lojas'] = t.value.trim(); mexiNoDia(contData, 'V|' + k + '|' + j);
@@ -135,7 +135,7 @@ $('v-contagem').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
   ctFoco = null;
   if ((b.id === 'ctAddF' || b.id === 'ctAddV' || b.dataset.cfx !== undefined || b.dataset.ctaddc !== undefined || b.dataset.ctdelv !== undefined) && ctVirou()) { desenhar(); return; }
-  if (b.id === 'ctAddF' || b.dataset.cfx !== undefined) { const c = contDia(contData, true); c.fech = c.fech || []; if (b.id === 'ctAddF') c.fech.push(fechNova()); else c.fech.splice(Number(b.dataset.cfx), 1); salvar(); desenhar();
+  if (b.id === 'ctAddF' || b.dataset.cfx !== undefined) { const c = contDia(contData, true); c.fech = c.fech || []; if (b.id === 'ctAddF') c.fech.push(fechNova()); else { fechMarcar(contData); mexiNoDia(contData, 'F|' + (c.fech[Number(b.dataset.cfx)] || {}).id); c.fech.splice(Number(b.dataset.cfx), 1); } salvar(); desenhar();
     if (b.id === 'ctAddF') { const n = document.querySelector('#v-contagem [data-cff="' + (c.fech.length - 1) + '.nome"]'); if (n) n.focus(); } return; }
   if (b.id === 'ctAddV' || b.dataset.ctaddc !== undefined || b.dataset.ctdelv !== undefined) { const c = contDia(contData, true);
     if (b.id === 'ctAddV') c.viagens.push(Array.from({ length: CONT_CAMINHOES }, () => ({ cam: '', lojas: '' })));
