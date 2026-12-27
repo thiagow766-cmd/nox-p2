@@ -1,0 +1,49 @@
+{
+ "nome": "folhas-fora-sem-acesso-triagem",
+ "objetivo": "F-484: quem vê Folhas e Pallets mas não tem Triagem vê o quadro sem o botão, e o Tab vai do filtro de loja direto ao Baixar PDF",
+ "relogio": "2026-12-27T23:40:00",
+ "tela": "#folhas",
+ "soTeclado": true,
+ "prep": [
+  "amostra",
+  {
+   "js": "SEG.on=true;SEG.user={id:'z1',nome:'Teste',papel:'usuario',cargo:'consulta',ajuste:{folhas:1,pallets:1,triagem:0,painel:1}};desenhar()",
+   "nome": "entra como pessoa que só vê Folhas e Pallets"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 800
+  },
+  {
+   "conferir": {
+    "js": "acNivel('triagem')===0 && acNivel('folhas')===1 && !$('fFora').hidden && $('fFora').innerText.includes('sem classificar') && !$('fFora').querySelector('a')"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fLoja"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   }
+  },
+  {
+   "foto": "sem-botao"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

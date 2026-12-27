@@ -257,14 +257,14 @@ function ficouDeFora(k, lj) {
   if (FORA_TRIAGEM.indexOf(k) >= 0) itens().filter(i => !i.tipo).forEach(i => por(i.cod, i.prod, ordL(i.lojas), 'sem classificar', 'triagem'));
   if (k === 'mc' || k === 'rn') { const P = {}; linhasPeso().forEach(g => g.linhas.forEach(x => { if (x.st !== 'falta') return; const o = P[x.cod] = P[x.cod] || { prod: x.prod, L: [] }; if (o.L.indexOf(g.loja) < 0) o.L.push(g.loja); })); Object.keys(P).forEach(c => por(c, P[c].prod, P[c].L, 'falta pesar', 'peso')); }
   if (k === 'p3d') {
-    itens().filter(i => (i.tipo === 'unidade' || i.tipo === 'peso') && !(i.calc.P != null && i.calc.cx > 0)).forEach(i => por(i.cod, i.prod, ordL(i.lojas), [!pos(i.lay) || !pos(i.alt) ? 'sem amarração' : '', i.calc.cx > 0 ? '' : 'sem as caixas'].filter(Boolean).join(' e ') || 'sem as caixas', 'triagem'));
+    itens().filter(i => (i.tipo === 'unidade' || i.tipo === 'peso') && !(i.calc.P != null && i.calc.cx > 0)).forEach(i => por(i.cod, i.prod, ordL(i.lojas), [!pos(i.lay) || !pos(i.alt) ? 'sem amarração' : '', i.calc.cx > 0 ? '' : i.tipo === 'peso' ? 'sem caixas que desceram ou kg/cx' : 'sem Un/cx'].filter(Boolean).join(' e ') || 'sem as caixas', 'triagem'));
     (S.fora || []).forEach(x => por(x.cod || '', x.prod, [x.loja], 'fora da pré', '')); }
   return out;
 }
 /** Quadro "Ficou de fora" (vazio quando entrou tudo). */
 function foraHtml(L, onde) {
   if (!L.length) return '';
-  const MAX = 6, ir = [...new Set(L.map(x => x.ir).filter(Boolean))], nome = { triagem: 'Resolver na Triagem', peso: 'Ir para a Pesagem' };
+  const MAX = 6, ir = [...new Set(L.map(x => x.ir).filter(t => t && (typeof acNivel !== 'function' || acNivel(t) >= 1)))], nome = { triagem: 'Resolver na Triagem', peso: 'Ir para a Pesagem' };
   return '<b>Ficou de fora ' + onde + ': ' + L.length + (L.length > 1 ? ' itens' : ' item') + '</b><ul>' + L.slice(0, MAX).map(x => '<li>' + esc(x.prod) + (x.cod ? ' (' + esc(x.cod) + ')' : '') + ' · loja' + (x.lojas.length > 1 ? 's ' : ' ') + esc(x.lojas.join(', ')) + ' — <b>' + esc(x.m) + '</b></li>').join('') + '</ul>' +
     (L.length > MAX ? '<p>e mais ' + (L.length - MAX) + ' ' + (L.length - MAX > 1 ? 'itens' : 'item') + ': ' + esc(foraMotivos(L.slice(MAX))) + '.</p>' : '') + ir.map(t => '<a class="bt sm" href="#' + t + '">' + nome[t] + '</a>').join(' ');
 }

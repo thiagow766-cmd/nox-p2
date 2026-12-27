@@ -444,14 +444,14 @@
     const x = ['1520,080', '1.520,080', '312,500', '1520.080', '1.520.080'].map(pesoDoWord);
     return igual(x, [1520.08, 1520.08, 312.5, 1520.08, 1520.08]); });
 
-  await caso('Pesagem: lote longe do pedido (menos da metade ou mais de uma vez e meia) avisa sem travar', () => {
-    const N = H => { S.peso['990001|7702'] = { H, I: 4 }; _cache = null; const x = linhasPeso()[0].linhas[0]; return x.st + ' ' + x.longe; };
+  await caso('Pesagem: lote longe do pedido (menos da metade ou mais de uma vez e meia) avisa sem travar; sem a tara do palete, desconta dois antes', () => {
+    const N = (H, M = 0) => { S.peso['990001|7702'] = { H, I: 4, M }; _cache = null; const x = linhasPeso()[0].linhas[0]; return x.st + ' ' + x.longe; };
     S = diaNovo(); S.turno = '2026-12-12'; S.turnoFixo = true; importarRecs([{ pre: '990001', orig: '5', dest: '1', cod: '7702', gtin: '7702', prod: 'PATINHO TESTE KG', qPed: 100 }]);
     const d = dec('7702'); d.tipo = 'peso'; d.caixas = 4; d.tara = { forn: 'Teste', cx: 1, pcs: 0, te: 0 }; const m0 = M.medias['7702']; delete M.medias['7702'];
-    try { const a = [N(53.9), N(54), N(100), N(154), N(154.1)]; S.peso['990001|7702'].okPed = { em: 'x', por: 'teste', ped: 100 }; _cache = null; const b = linhasPeso()[0].linhas[0].longe;   // líquido = bruto − 4
+    try { const a = [N(53.9), N(54), N(100), N(154), N(154.1), N(214, ''), N(214.1, '')]; S.peso['990001|7702'].okPed = { em: 'x', por: 'teste', ped: 100 }; _cache = null; const b = linhasPeso()[0].linhas[0].longe;   // líquido = bruto − 4
       S.recs[0].qPed = 90; _cache = null; const c = linhasPeso()[0].linhas[0].longe;   // o pedido mudou: a aceitação não vale mais
-      S.recs[0].qPed = 10; S.peso['990001|7702'] = { H: 21, I: 1 }; _cache = null; const e = linhasPeso()[0].linhas[0].longe;   // uma caixa só não se divide
-      return igual([a, b, c, e], [['ok 1', 'ok 0', 'ok 0', 'ok 0', 'ok 1'], 2, 1, 0]); }
+      S.recs[0].qPed = 10; S.peso['990001|7702'] = { H: 210, I: 1, M: 0 }; _cache = null; const e = linhasPeso()[0].linhas[0].longe;   // uma caixa só não se divide
+      return igual([a, b, c, e], [['ok 1', 'ok 0', 'ok 0', 'ok 0', 'ok 1', 'ok 0', 'ok 1'], 2, 1, 0]); }
     finally { if (m0) M.medias['7702'] = m0; } });
 
   await caso('Relatório: separa o que passou na balança do peso fixo (caixas × kg da caixa)', () => { const cp0 = M.cp;

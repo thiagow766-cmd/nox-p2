@@ -528,7 +528,7 @@ $('v-peso').addEventListener('change', e => {
   // onde a pessoa mandou (o ui.js cuida disso) — antes ia para a Qtd cxs e o próximo número grudava nela (20012 caixas)
   const pula = typeof saiuComTab !== 'undefined' && saiuComTab;
   pesoManter = k; mudou(); desenhar();
-  if (col === 'H' && !vaz(v)) { const y = linhasPeso().flatMap(g => g.linhas).find(z => z.k === k); if (y && y.longe === 1) aviso('Loja ' + y.loja + ' · ' + y.prod + ': ' + nf(y.N, 1) + ' kg está longe dos ' + nf(y.pedKg, 1) + ' kg pedidos. Confira a vírgula.', 'bad'); }   // F-110
+  if (col === 'H' && !vaz(v)) { const y = linhasPeso().flatMap(g => g.linhas).find(z => z.k === k); if (y && y.longe === 1) aviso('Loja ' + y.loja + ' · ' + y.prod + ': ' + nf(y.N, 1) + ' kg está longe dos ' + nf(y.pedKg, 1) + ' kg pedidos. Confira a vírgula' + (y.longePct ? ' ou, se o pedido é em pacote, o Kg por pacote na Triagem' : '') + '.', 'bad'); }   // F-110
   // F-100 (24/12): só do Peso bruto e da Qtd cxs o Tab pula; do Peso da cx, Peças e Emb ele segue a ordem normal (antes voltava
   // ao Peso bruto marcado e o número seguinte trocava o peso)
   const dest = { H: 'I', I: 'M' }[col], prox = dest && document.querySelector('[data-pk="' + CSS.escape(k) + '"][data-col="' + dest + '"]');
@@ -593,7 +593,7 @@ function sitPeso(x) {
   if (x.st === 'fora') return '<button type="button" class="st fora sitbt" data-pok="' + esc(x.k) + '" title="Bruto ÷ caixas (sem a tara do palete) comparado com a média da caixa cheia. Clique para aceitar: você autoriza mandar assim.">fora da média: ' + nf(kgcx, 1) + ' kg/cx × média ' + nf(x.media, 1) + ' · <u>aceitar</u></button>';
   if (x.st === 'aceito') return '<button type="button" class="st ok sitbt" data-pok="' + esc(x.k) + '" data-des="1" title="Você autorizou mandar fora da média. Clique para desfazer.">aceito: ' + nf(kgcx, 1) + ' kg/cx × média ' + nf(x.media, 1) + ' · <u>desfazer</u></button>';
   const falta = !x.sem && !(n_(x.cxTot) > 0) ? '<span class="st fora">sem caixas: conta o bruto</span>' : !x.sem && !(n_(x.J) > 0) && !x.extTara ? '<span class="st fora">sem tara de caixa</span>' : '';
-  if (x.longe) { const ac = x.longe === 2; return '<button type="button" class="st ' + (ac ? 'ok' : 'fora') + ' sitbt" data-pok="' + esc(x.k) + '" data-ped="' + x.pedKg + '"' + (ac ? ' data-des="1"' : '') + ' title="Peso líquido do lote comparado com o que a loja pediu: menos da metade ou mais de uma vez e meia.">' + (ac ? 'aceito: ' : 'longe do pedido: ') + nf(x.N, 1) + ' kg de ' + nf(x.pedKg, 1) + ' pedidos · <u>' + (ac ? 'desfazer' : 'aceitar') + '</u></button>' + (falta ? ' ' + falta : ''); }
+  if (x.longe) { const ac = x.longe === 2; return '<button type="button" class="st ' + (ac ? 'ok' : 'fora') + ' sitbt" data-pok="' + esc(x.k) + '" data-ped="' + x.pedKg + '"' + (ac ? ' data-des="1"' : '') + ' title="Peso líquido do lote comparado com o que a loja pediu: menos da metade ou mais de uma vez e meia.' + (x.longePct ? ' Se o pedido é em pacote, preencha o Kg por pacote na Triagem.' : '') + '">' + (ac ? 'aceito: ' : 'longe do pedido: ') + nf(x.N, 1) + ' kg de ' + nf(x.pedKg, 1) + ' pedidos · <u>' + (ac ? 'desfazer' : 'aceitar') + '</u></button>' + (falta ? ' ' + falta : ''); }
   return falta || '<span class="st ok">ok</span>';
 }
 $('v-peso').addEventListener('click', e => {

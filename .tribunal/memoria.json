@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T10:33:52.920Z",
+ "atualizado": "2026-12-27T10:50:51.033Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -6765,11 +6765,11 @@
    "tela": "peso",
    "titulo": "Pesagem: comparar o líquido do lote com a Qtde pedida e avisar quando ficar muito longe (pega peso 1.000 ou 100 vezes errado mesmo sem média de caixa)",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "inovador",
    "rodada": "C1-R03",
    "criado": "2026-12-24T20:27:26.904Z",
-   "atualizado": "2026-12-27T10:33:43.053Z",
+   "atualizado": "2026-12-27T10:47:28.162Z",
    "historico": [
     {
      "quando": "2026-12-24T20:27:26.904Z",
@@ -6793,6 +6793,14 @@
      "rodada": null,
      "decisao": "D-026",
      "nota": "v0.29.46: aviso abaixo de 50% e acima de 150% do pedido, com aceitar e desfazer. Cenários peso-longe-do-pedido-virgula e -limites passam e falham na v0.29.45. Na amostra, 0 aviso falso em 43 lotes."
+    },
+    {
+     "quando": "2026-12-27T10:47:28.162Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "8b94349: a regra do dono (D-026) está certa. Minha matriz: 100 e 300 kg de 200 não avisam, 99,99 e 300,01 avisam; uma caixa não avisa para cima e avisa para baixo; outro fornecedor, duas transferências somadas e pacote com kg certos; aceitar cai com peso, caixas e pedido, volta no Ctrl+Z e fica depois do F5; quem só vê não consegue aceitar; em dia fechado aceitar não muda memória, Expedição nem Controle. Pela caixa prevista, 0 aviso em 43 lotes. Mas na ordem normal de digitar há aviso falso antes da tara do palete: F-482."
     }
    ],
    "ref": [
@@ -8441,11 +8449,11 @@
    "tela": "folhas",
    "titulo": "Folhas e Pallets 3D: um quadro único 'Ficou de fora' antes de imprimir, com o que não entrou e o caminho para resolver",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "inovador",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:29:00.820Z",
-   "atualizado": "2026-12-27T10:33:43.143Z",
+   "atualizado": "2026-12-27T10:47:28.359Z",
    "historico": [
     {
      "quando": "2026-12-24T21:29:00.820Z",
@@ -8469,6 +8477,14 @@
      "rodada": null,
      "decisao": "D-027",
      "nota": "v0.29.46: quadro Ficou de fora em Folhas e Pallets 3D e aviso no PDF do dia. Quatro cenários passam e falham na v0.29.45."
+    },
+    {
+     "quando": "2026-12-27T10:47:28.359Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "8b94349: comparei o quadro com o conteúdo real das folhas sep, emp, ep, bal, tara, peso, nf, mc e dos Pallets 3D: não falta nem sobra item. Segue a loja, some com tudo classificado e no dia vazio, resume acima de 6 itens. Restam textos e botão: F-483 e F-484."
     }
    ],
    "ref": [
@@ -17373,11 +17389,11 @@
    "tela": "seguranca",
    "titulo": "Achado de segurança (detalhes no relatório privado)",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "redteam",
    "rodada": "C2-R01",
    "criado": "2026-12-26T10:49:59.871Z",
-   "atualizado": "2026-12-27T10:33:52.919Z",
+   "atualizado": "2026-12-27T10:47:28.452Z",
    "historico": [
     {
      "quando": "2026-12-26T10:49:59.871Z",
@@ -17392,6 +17408,14 @@
      "por": "claude",
      "rodada": null,
      "decisao": "D-029",
+     "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2026-12-27T10:47:28.452Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
      "nota": "(nota no relatório privado)"
     }
    ]
@@ -22011,11 +22035,11 @@
    "tela": "relatorios",
    "titulo": "Decidir e testar: produto de peso fixo entra em 'kg enviados' do Relatório, mas não no KG da Expedição (140 kg enviados e Peso 0 no mesmo relatório)",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:38:42.551Z",
-   "atualizado": "2026-12-27T10:33:42.960Z",
+   "atualizado": "2026-12-27T10:47:28.261Z",
    "historico": [
     {
      "quando": "2026-12-26T13:38:42.551Z",
@@ -22037,6 +22061,14 @@
      "rodada": null,
      "decisao": "D-025",
      "nota": "v0.29.46: Relatório (texto, PDF e planilha) separa balança e peso fixo; Expedição igual. Cenário rel-peso-fixo-separado passa e falha na v0.29.45."
+    },
+    {
+     "quando": "2026-12-27T10:47:28.261Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "8b94349: conta refeita à mão em dia e mês, com peso fixo de dois dias, item sem Un/cx e não separado: dia 60,25 de 80 na balança e 30 de 40 fixo; mês 255,75 de 280 e 180 de 195. Texto, PDF e planilha batem. Sem peso fixo, texto e PDF iguais aos da v0.29.45, linha por linha. A planilha tem 2 linhas a mais no fim do RESUMO."
     }
    ],
    "ref": [],
@@ -24985,6 +25017,184 @@
     "S-011",
     "S-017"
    ]
+  },
+  {
+   "id": "F-482",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Pesagem: o aviso \"longe do pedido, confira a vírgula\" sai em peso certo, porque compara antes da tara do palete ser marcada",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-27T10:47:27.773Z",
+   "atualizado": "2026-12-27T10:50:50.665Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T10:47:27.773Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T10:50:50.665Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "Para cima, sem a tara do palete, desconta 2 paletes pela média antes de comparar. Cenário peso-longe-sem-tara-do-palete e teste automático (limite 214/214,1)."
+    }
+   ],
+   "ref": [
+    "F-110"
+   ],
+   "detalhe": "O bruto é digitado antes da tara do palete, e nessa hora o líquido ainda leva o peso do palete. Loja 1, picanha: pedido 50 kg, líquido 50, 4 caixas, palete de 30 kg, bruto 84,3. Ao sair do campo: \"80 kg está longe dos 50 kg pedidos. Confira a vírgula.\" e a linha fica laranja. Marcada a tara, some. Na amostra, com todos os 43 lotes pesados certos num palete de 30 kg, 5 avisam. Pega pedido menor que 2 vezes o peso do palete (60 kg com um, 120 kg com dois). Aviso que erra toda noite deixa de ser lido, e ele existe para pegar a vírgula errada.",
+   "esperado": "Peso certo, digitado na ordem normal, não avisa.",
+   "obtido": "5 avisos falsos em 43 lotes certos.",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/8b94349/y-bruto-antes-da-tara.json; .tribunal/evidencias/C2-R01-juiz/8b94349/rastro-y-bruto-antes-da-tara-v46.md; .tribunal/evidencias/C2-R01-juiz/8b94349/ordem.js; .tribunal/evidencias/C2-R01-juiz/8b94349/F-482-antes-da-tara.png",
+   "sugestao": "Para cima, só comparar quando a tara do palete já foi marcada (M preenchido); antes disso, descontar a média do palete na comparação. Para baixo, continua como está."
+  },
+  {
+   "id": "F-483",
+   "tipo": "falha",
+   "tela": "pallets",
+   "titulo": "Ficou de fora, nos Pallets 3D: produto unitário sem Un/cx aparece como \"sem as caixas\"",
+   "severidade": "baixa",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-27T10:47:27.868Z",
+   "atualizado": "2026-12-27T10:50:50.758Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T10:47:27.868Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T10:50:50.758Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "Diz 'sem Un/cx' ou 'sem caixas que desceram ou kg/cx'. Cenário pallets-fora-sem-uncx."
+    }
+   ],
+   "ref": [
+    "F-148"
+   ],
+   "detalhe": "O que falta é o campo Unidades por caixa. \"Sem as caixas\" faz procurar as caixas que desceram. A folha do Empilhador já diz certo, para o mesmo item: \"falta Un/cx\" no unitário e \"falta caixas que desceram ou kg/cx\" no peso. O texto antigo dizia \"falta amarração ou caixas\".",
+   "esperado": "O motivo com o nome do campo que falta.",
+   "obtido": "SOBREMESA PUDIM (1120924), só sem Un/cx: \"sem as caixas\".",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/8b94349/f148.js; .tribunal/evidencias/C2-R01-juiz/8b94349/F-148-pallets-1366.png",
+   "sugestao": "Usar os mesmos textos da folha emp: \"sem Un/cx\" e \"sem caixas que desceram ou kg/cx\"."
+  },
+  {
+   "id": "F-484",
+   "tipo": "falha",
+   "tela": "folhas",
+   "titulo": "Ficou de fora: quem não tem acesso à Triagem vê o botão \"Resolver na Triagem\", e o Enter joga a pessoa no Painel",
+   "severidade": "baixa",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-27T10:47:27.966Z",
+   "atualizado": "2026-12-27T10:50:50.850Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T10:47:27.966Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T10:50:50.850Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "Sem acesso à tela, o quadro sai sem o botão. Cenário folhas-fora-sem-acesso-triagem."
+    }
+   ],
+   "ref": [
+    "F-148"
+   ],
+   "detalhe": "Pessoa com Folhas e Pallets em \"só ver\" e sem Triagem. O quadro aparece certo, mas o botão leva a \"Você não tem permissão para esta tela.\" e a pessoa sai da folha que ia imprimir. Nos Pallets o link para a Triagem já existia; nas Folhas é novo.",
+   "esperado": "Sem acesso à tela, o quadro sai sem o botão.",
+   "obtido": "Enter no botão -> #painel e aviso de sem permissão.",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/8b94349/f110b.js; .tribunal/evidencias/C2-R01-juiz/8b94349/F-148-so-ve-folhas.png",
+   "sugestao": "Em foraHtml, montar o botão só quando acNivel do destino for maior que zero."
+  },
+  {
+   "id": "F-485",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Pesagem: pedido em pacote sem o \"Kg por pacote\" avisa \"longe dos 80 kg pedidos, confira a vírgula\", quando o que falta é o cadastro",
+   "severidade": "baixa",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-27T10:47:28.064Z",
+   "atualizado": "2026-12-27T10:50:50.941Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T10:47:28.064Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T10:50:50.941Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "Acima de 150% e sem Kg por pacote, o aviso, a Situação e o Painel lembram do Kg por pacote na Triagem."
+    }
+   ],
+   "ref": [
+    "F-110"
+   ],
+   "detalhe": "80 pacotes de 2,5 kg (200 kg), sem Kg por pacote na Triagem. O app já lia 80 como quilos antes desta versão. Agora o lote certo, de 202 kg, sai como longe do pedido, e o texto manda olhar a vírgula. Com 2,5 preenchido não avisa. O mesmo acontece se um item do atacado, pedido em caixas, for posto como Peso: 250 kg de 10 pedidos. Acusar é útil; o texto é que aponta para o lugar errado.",
+   "esperado": "O aviso para cima também manda conferir o Kg por pacote.",
+   "obtido": "\"194 kg está longe dos 80 kg pedidos. Confira a vírgula.\"",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/8b94349/y-pacote-sem-kg.json; .tribunal/evidencias/C2-R01-juiz/8b94349/rastro-y-pacote-sem-kg-v46.md; .tribunal/evidencias/C2-R01-juiz/8b94349/f110.js",
+   "sugestao": "Quando passar de 150% e o item não tiver Kg por pacote: \"Confira a vírgula ou o Kg por pacote na Triagem.\""
+  },
+  {
+   "id": "F-486",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Pesagem: na última linha da loja, o aviso 'Loja destino X' apaga na hora o aviso de erro do peso que acabou de ser digitado",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": null,
+   "criado": "2026-12-27T10:50:26.681Z",
+   "atualizado": "2026-12-27T10:50:51.033Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T10:50:26.681Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T10:50:51.033Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "O nome da loja entra no fim do aviso de erro, sem apagar. Cenário peso-longe-sem-tara-do-palete."
+    }
+   ],
+   "ref": [
+    "F-110"
+   ],
+   "detalhe": "Enter no Peso bruto da última linha da loja leva o cursor para a loja seguinte, e o aviso com o nome da loja entrava por cima do aviso 'longe do pedido' (e do 'tara maior que o bruto'). A linha continua laranja, mas já fica fora da vista.",
+   "esperado": "O erro continua na tela, com o nome da nova loja no fim.",
+   "obtido": "Só 'Loja destino 2'."
   }
  ],
  "decisoes": [
@@ -66742,6 +66952,188 @@
     "obs": "3674ecb: passa; c54b799: falha na 38 (repetia a loja). Dois .docx de verdade, só teclado; confere o texto inteiro do aviso e que KG, lotes e arquivos não mudam."
    },
    "atualizado": "2026-12-27T09:35:12.871Z"
+  },
+  {
+   "id": "T-716",
+   "nome": "Pesagem: 20,5 kg num lote de 200 kg pedidos avisa; aceitar, desfazer e corrigir com o teclado",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R01/peso-longe-do-pedido-virgula.json",
+   "criado": "2026-12-27T10:47:27.054Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T10:47:27.054Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "8b94349: passa; v0.29.45: falha em 3, 5, 6, 7, 8 e 10. Só teclado. Na 5, o texto \"longe do pedido\" está sempre na legenda; quem prova é o estado e o botão da Situação (6 a 8)."
+    }
+   ],
+   "achados": [
+    "F-110"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "8b94349: passa; v0.29.45: falha em 3, 5, 6, 7, 8 e 10. Só teclado. Na 5, o texto \"longe do pedido\" está sempre na legenda; quem prova é o estado e o botão da Situação (6 a 8)."
+   },
+   "atualizado": "2026-12-27T10:47:27.054Z"
+  },
+  {
+   "id": "T-717",
+   "nome": "Pesagem: limites do aviso de peso longe do pedido e a lista do Painel",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R01/peso-longe-do-pedido-limites.json",
+   "criado": "2026-12-27T10:47:27.154Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T10:47:27.154Z",
+     "rodada": null,
+     "resultado": "invalido",
+     "juiz": "refazer",
+     "obs": "REFAZER: o objetivo diz que lote de uma caixa só não avisa para cima e que uma vez e meia não avisa, e nenhum passo confere isso. Acrescentar no fim, com teclado: no 529433 (100 kg), bruto 150 com 5 caixas -> longe===0; bruto 151 com 1 caixa -> st ok e longe===0; no 640058 (200 kg), bruto 100 -> longe===0. O resto está bom e falha na v0.29.45."
+    }
+   ],
+   "achados": [
+    "F-110"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "invalido",
+    "juiz": "refazer",
+    "obs": "REFAZER: o objetivo diz que lote de uma caixa só não avisa para cima e que uma vez e meia não avisa, e nenhum passo confere isso. Acrescentar no fim, com teclado: no 529433 (100 kg), bruto 150 com 5 caixas -> longe===0; bruto 151 com 1 caixa -> st ok e longe===0; no 640058 (200 kg), bruto 100 -> longe===0. O resto está bom e falha na v0.29.45."
+   },
+   "atualizado": "2026-12-27T10:47:27.154Z"
+  },
+  {
+   "id": "T-718",
+   "nome": "Relatório: balança e peso fixo separados no texto, com a soma do Controle de pedidos",
+   "tela": "relatorios",
+   "cenario": ".tribunal/cenarios/C2-R01/rel-peso-fixo-separado.json",
+   "criado": "2026-12-27T10:47:27.251Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T10:47:27.251Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "8b94349: passa; v0.29.45: falha na 18. Só teclado, e a conta é refeita a partir do Controle. Não olha PDF nem planilha: conferi à parte."
+    }
+   ],
+   "achados": [
+    "F-425"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "8b94349: passa; v0.29.45: falha na 18. Só teclado, e a conta é refeita a partir do Controle. Não olha PDF nem planilha: conferi à parte."
+   },
+   "atualizado": "2026-12-27T10:47:27.251Z"
+  },
+  {
+   "id": "T-719",
+   "nome": "Folhas: quadro Ficou de fora segue a loja, leva à Triagem com Enter e some no Resumo",
+   "tela": "folhas",
+   "cenario": ".tribunal/cenarios/C2-R01/folhas-ficou-de-fora.json",
+   "criado": "2026-12-27T10:47:27.356Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T10:47:27.356Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "8b94349: passa; v0.29.45: falha em 2, 7, 9, 10 e 20. Só teclado."
+    }
+   ],
+   "achados": [
+    "F-148"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "8b94349: passa; v0.29.45: falha em 2, 7, 9, 10 e 20. Só teclado."
+   },
+   "atualizado": "2026-12-27T10:47:27.356Z"
+  },
+  {
+   "id": "T-720",
+   "nome": "Folhas: sem nada de fora o quadro não aparece; na Memória ele mostra o que falta pesar",
+   "tela": "folhas",
+   "cenario": ".tribunal/cenarios/C2-R01/folhas-nada-de-fora.json",
+   "criado": "2026-12-27T10:47:27.452Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T10:47:27.452Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "8b94349: passa; v0.29.45: falha em 2 e 9. Só teclado."
+    }
+   ],
+   "achados": [
+    "F-148"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "8b94349: passa; v0.29.45: falha em 2 e 9. Só teclado."
+   },
+   "atualizado": "2026-12-27T10:47:27.452Z"
+  },
+  {
+   "id": "T-721",
+   "nome": "Pallets 3D: um quadro só, com o motivo de cada item, e Enter leva à Triagem",
+   "tela": "pallets",
+   "cenario": ".tribunal/cenarios/C2-R01/pallets-ficou-de-fora.json",
+   "criado": "2026-12-27T10:47:27.548Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T10:47:27.548Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "8b94349: passa; v0.29.45: falha em 3, 4 e 6. Só teclado. Não confere o motivo de um unitário sem Un/cx."
+    }
+   ],
+   "achados": [
+    "F-148"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "8b94349: passa; v0.29.45: falha em 3, 4 e 6. Só teclado. Não confere o motivo de um unitário sem Un/cx."
+   },
+   "atualizado": "2026-12-27T10:47:27.548Z"
+  },
+  {
+   "id": "T-722",
+   "nome": "Folhas: o PDF do dia baixa e o aviso diz o que ficou de fora",
+   "tela": "folhas",
+   "cenario": ".tribunal/cenarios/C2-R01/folhas-pdf-do-dia-avisa-fora.json",
+   "criado": "2026-12-27T10:47:27.659Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T10:47:27.659Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "8b94349: passa; v0.29.45: falha na 3. Só teclado; o rastro mostra o arquivo salvo antes do aviso."
+    }
+   ],
+   "achados": [
+    "F-148"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "8b94349: passa; v0.29.45: falha na 3. Só teclado; o rastro mostra o arquivo salvo antes do aviso."
+   },
+   "atualizado": "2026-12-27T10:47:27.659Z"
   }
  ],
  "teclado": {

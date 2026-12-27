@@ -2,14 +2,14 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 27/12/2026, 07:33 · app v0.29.41 · ciclo 2 · 500 achado(s), 30 decisão(ões), 715 teste(s) salvos
+Atualizada em 27/12/2026, 07:50 · app v0.29.41 · ciclo 2 · 505 achado(s), 30 decisão(ões), 722 teste(s) salvos
 
 ## Onde paramos
 
 - **Última fechada:** C2-R01 · Reteste da v0.29.41 às cegas e dos consertos. A perda do turno ao sair na tela de entrar foi publicada na v0.29.42; as outras correções (v0.29.43 e v0.29.44) estão na branch de trabalho, à espera do dono. Bateria: 607 de 633 passam; 23 falhas já registradas no app.
 - **Rodadas do Tribunal no ciclo:** 1 de 10 · próxima: R02 (Pedidos de atacado + Empilhador + Separação das lojas)
 
-## Corrigidos aguardando re-teste (148)
+## Corrigidos aguardando re-teste (150)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -70,7 +70,6 @@ Atualizada em 27/12/2026, 07:33 · app v0.29.41 · ciclo 2 · 500 achado(s), 30 
 | F-049 | média | Triagem | acréscimo para ficar mais eficiente | Triagem: Ctrl+Enter leva ao próximo produto pendente (a classificar ou com campo que falta), já com o cartão aberto e o cursor no campo amarelo; resolver uma pendência custou 87 teclas na R01 | corrigido | C1-R01 |
 | F-099 | média | Memória de cálculo | acréscimo para ficar mais eficiente | Memória de cálculo: depois do Novo dia não há como reimprimir a memória de ontem sem reabrir o turno com senha de administrador | corrigido | C1-R03 |
 | F-106 | média | Pesagem | acréscimo para ficar mais eficiente | Pesagem sem média de caixa cadastrada: peso 100 vezes maior (31250 no lugar de 312,50) é aceito como ok, sem aviso | corrigido | C1-R03 |
-| F-110 | média | Pesagem | acréscimo para ficar mais eficiente | Pesagem: comparar o líquido do lote com a Qtde pedida e avisar quando ficar muito longe (pega peso 1.000 ou 100 vezes errado mesmo sem média de caixa) | corrigido | C1-R03 |
 | F-111 | média | Memória de cálculo | acréscimo para ficar mais eficiente | Memória de cálculo: quadro 'Conferir antes de gerar' com cada lote suspeito e Enter para ir direto ao campo dele na Pesagem | corrigido | C1-R03 |
 | F-120 | média | Pesagem | não funciona como deveria | Pesagem: em lote com dois fornecedores o aviso 'fora da média' mostra kg/cx errado (conta só as caixas do principal) | corrigido | C1-R03 |
 | F-122 | média | Pesagem | não funciona como deveria | Pesagem, + fornecedor: aceita meia caixa (2,5) sem aviso | corrigido | C1-R03 |
@@ -86,7 +85,6 @@ Atualizada em 27/12/2026, 07:33 · app v0.29.41 · ciclo 2 · 500 achado(s), 30 
 | F-143 | média | Folhas e PDFs | não funciona como deveria | Resumo do dia: loja desmarcada no atacado não aparece e a folha afirma 'Nenhuma loja fora hoje' | corrigido | C1-R04 |
 | F-144 | média | Folhas e PDFs | não funciona como deveria | Folha 'Não separar hoje': se uma loja já tinha sido tirada antes, a quantidade e o nº de lojas saem menores que o pedido | corrigido | C1-R04 |
 | F-146 | média | Folhas e PDFs | acréscimo para ficar mais eficiente | Empilhador: item fora da pré não entra nas folhas do Empilhador nem no total de caixas a descer | corrigido | C1-R04 |
-| F-148 | média | Folhas e PDFs | acréscimo para ficar mais eficiente | Folhas e Pallets 3D: um quadro único 'Ficou de fora' antes de imprimir, com o que não entrou e o caminho para resolver | corrigido | C1-R04 |
 | F-153 | média | Folhas e PDFs | não funciona como deveria | Folhas e PDFs: seta, visto ou emoji digitados na observação da loja saem como lixo na Folha de separação (→ vira !’ e 👍 vira Ø=ÜM), sem aviso | corrigido | C1-R04 |
 | F-154 | média | Folhas e PDFs | não funciona como deveria | Resumo do dia (PDF): 'Volumes a separar hoje' soma unidades, caixas do atacado e quilos num número só (40.638 un + 65 cx + 7.960 kg = 48.663) | corrigido | C1-R04 |
 | F-155 | média | Modo TV | layout / visual | Modo TV: no mês com as 32 lojas o mapa de calor é cortado embaixo e as últimas lojas não aparecem (a TV não rola) | corrigido | C1-R05 |
@@ -135,7 +133,8 @@ Atualizada em 27/12/2026, 07:33 · app v0.29.41 · ciclo 2 · 500 achado(s), 30 
 | F-295 | média | Pallets 3D | não funciona como deveria | Pallets 3D: 0, 100 ou número negativo no caminhão são ignorados sem aviso, e 1.5 vira caminhão de 1 palete | corrigido | C1-R11 |
 | F-297 | média | Triagem | navegação por teclado | Triagem: Ctrl+Enter em produto com 'faltam N cx' deixa o cursor no botão Peso, a 24 Tab das Caixas que desceram | corrigido | C1-R11 |
 | F-298 | média | Empilhador | navegação por teclado | Empilhador: são 43 Tab do alto da tela até '+ Ajudante', com só 14 produtos | corrigido | C1-R11 |
-| F-425 | média | Relatórios | ideia de teste | Decidir e testar: produto de peso fixo entra em 'kg enviados' do Relatório, mas não no KG da Expedição (140 kg enviados e Peso 0 no mesmo relatório) | corrigido | C2-R01 |
+| F-482 | média | Pesagem | não funciona como deveria | Pesagem: o aviso "longe do pedido, confira a vírgula" sai em peso certo, porque compara antes da tara do palete ser marcada | corrigido | C2-R01 |
+| F-486 | média | Pesagem | não funciona como deveria | Pesagem: na última linha da loja, o aviso 'Loja destino X' apaga na hora o aviso de erro do peso que acabou de ser digitado | corrigido | - |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | corrigido | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | corrigido | C1-R01 |
 | F-022 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | layout / visual | Caminho no alto mostra pedaço do contador do menu: 'Turno / Empilhador 0/' e 'Turno / Pesagem 0/' | corrigido | C1-R01 |
@@ -161,6 +160,9 @@ Atualizada em 27/12/2026, 07:33 · app v0.29.41 · ciclo 2 · 500 achado(s), 30 
 | F-291 | baixa | Modo TV | layout / visual | Modo TV em 1366x768: o mapa de calor das 32 lojas encolhe para letra de cerca de 10 px, difícil de ler numa TV | corrigido | C1-R11 |
 | F-299 | baixa | Segurança e login | não funciona como deveria | Tela travada pelo Alt+L diz 'Ficou 15 minutos sem uso', mesmo tendo sido travada na hora | corrigido | C1-R11 |
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
+| F-483 | baixa | Pallets 3D | não funciona como deveria | Ficou de fora, nos Pallets 3D: produto unitário sem Un/cx aparece como "sem as caixas" | corrigido | C2-R01 |
+| F-484 | baixa | Folhas e PDFs | não funciona como deveria | Ficou de fora: quem não tem acesso à Triagem vê o botão "Resolver na Triagem", e o Enter joga a pessoa no Painel | corrigido | C2-R01 |
+| F-485 | baixa | Pesagem | não funciona como deveria | Pesagem: pedido em pacote sem o "Kg por pacote" avisa "longe dos 80 kg pedidos, confira a vírgula", quando o que falta é o cadastro | corrigido | C2-R01 |
 
 ## A validar pelo Juiz (5)
 
@@ -187,7 +189,7 @@ Atualizada em 27/12/2026, 07:33 · app v0.29.41 · ciclo 2 · 500 achado(s), 30 
 | F-127 | baixa | Memória de cálculo | ideia de teste | Memória em Word: conferir no Word de verdade loja com mais de 10 lotes (quebra de página e legenda) | aberto | C1-R03 |
 | F-174 | baixa | Expedição | ideia de teste | Testar: trazer de volta pelo app a planilha que o próprio app gerou | aberto | C1-R05 |
 
-## Verificados (corrigidos e re-testados) (303)
+## Verificados (corrigidos e re-testados) (306)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -353,10 +355,12 @@ Atualizada em 27/12/2026, 07:33 · app v0.29.41 · ciclo 2 · 500 achado(s), 30 
 | F-104 | média | Pesagem | navegação por teclado | Pesagem, janela da Tara palete: depois de somar um pallet de média (+ Az ou + Mr) o cursor sai da janela | verificado | C1-R03 |
 | F-105 | média | Pesagem | navegação por teclado | Pesagem, + fornecedor: a janela abre no Salvar (7 Shift+Tab até o campo Fornecedor) e Enter nas Caixas não grava | verificado | C1-R03 |
 | F-109 | média | Empilhador | navegação por teclado | Empilhador: depois de tirar a linha do ressuprimento o cursor fica no 'Quem desceu' com o nome marcado, e digitar outro nome troca quem começou | verificado | C1-R03 |
+| F-110 | média | Pesagem | acréscimo para ficar mais eficiente | Pesagem: comparar o líquido do lote com a Qtde pedida e avisar quando ficar muito longe (pega peso 1.000 ou 100 vezes errado mesmo sem média de caixa) | verificado | C1-R03 |
 | F-115 | média | Pesagem | não funciona como deveria | Pesagem com 'Só o que falta pesar': loja já toda pesada continua na tela como tabela vazia (regressão do conserto do F-103) | verificado | C1-R03 |
 | F-119 | média | Pesagem | não funciona como deveria | Pesagem com 'Só o que falta pesar': loja já toda pesada continua na tela só com o título e a tabela vazia | verificado | C1-R03 |
 | F-128 | média | Pesagem | navegação por teclado | Pesagem, janela da Tara palete: Enter duas vezes em Tirar remove os dois pallets (o cursor vai para o Tirar vizinho) | verificado | C1-R03 |
 | F-132 | média | Pallets 3D | navegação por teclado | Pallets 3D: não há como girar nem aproximar o desenho pelo teclado, só arrastando e rolando o mouse | verificado | C1-R04 |
+| F-148 | média | Folhas e PDFs | acréscimo para ficar mais eficiente | Folhas e Pallets 3D: um quadro único 'Ficou de fora' antes de imprimir, com o que não entrou e o caminho para resolver | verificado | C1-R04 |
 | F-149 | média | Folhas e PDFs | organização da tela | Folhas e PDFs: o botão 'Baixar PDF do dia (tudo)' não leva a Folha de separação, e quem imprime por ele pode ficar sem ela | verificado | C1-R04 |
 | F-150 | média | Pallets 3D | navegação por teclado | Pallets 3D: a marca de foco do desenho (conserto do F-132) fica coberta pela imagem e sobra um fio de 1 px; quem usa o teclado mal vê que o cursor está lá | verificado | C1-R04 |
 | F-156 | média | Modo TV | navegação por teclado | Modo TV: o teclado continua mexendo no Painel escondido atrás (Tab e Enter baixam PDF sem ninguém ver; Ctrl+K troca de tela com a TV por cima) | verificado | C1-R05 |
@@ -422,6 +426,7 @@ Atualizada em 27/12/2026, 07:33 · app v0.29.41 · ciclo 2 · 500 achado(s), 30 
 | F-420 | média | Memória de cálculo | não funciona como deveria | Resumo para nota: o TOTAL DA LOJA desconta o lote de peso líquido negativo (loja 1 sai com 327,580 kg; os três lotes certos somam 350,000) | verificado | C2-R01 |
 | F-421 | média | Relatórios | não funciona como deveria | Relatórios: a planilha não diz que há linhas sem pesar (nem a tabela de atendimento do PDF), e o texto diz '7.460 kg enviados de 7.460 kg pedidos' com 3 lotes sem peso | verificado | C2-R01 |
 | F-422 | média | Divergências | não funciona como deveria | Importar e-mail da loja (.eml): NF escrita com ponto (104.455) entra como 104, e o aviso confirma 'NF 104' | verificado | C2-R01 |
+| F-425 | média | Relatórios | ideia de teste | Decidir e testar: produto de peso fixo entra em 'kg enviados' do Relatório, mas não no KG da Expedição (140 kg enviados e Peso 0 no mesmo relatório) | verificado | C2-R01 |
 | F-427 | média | Contagem de paletes | não funciona como deveria | Contagem em andamento às 6h da manhã é partida em dois dias: lojas 1, 2 e 3 ficam em 18/12 e as lojas 6 e 7, digitadas um minuto depois, vão para 19/12 (efeito do conserto do F-346) | verificado | C2-R01 |
 | F-430 | média | Rendimento carne | não funciona como deveria | Rendimento: depois de Nova peça, lojas e nomes preenchidos por corte somem sem perguntar ao abrir outro cálculo ou apertar Nova peça de novo (o F-335, verificado, voltou por este caminho) | verificado | C2-R01 |
 | F-437 | média | Divergências | não funciona como deveria | Divergências: planilha com 'Avaria' some quando o app já tem 'Não recebido' do mesmo produto, NF, loja e data, os dois sem quantidade (efeito do conserto do F-405) | verificado | C2-R01 |
@@ -541,7 +546,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | S-012 | média | seguranca | verificado | C2-R01 |
 | S-013 | média | seguranca | decidido | C2-R01 |
 | S-014 | média | seguranca | aberto | C2-R01 |
-| S-015 | baixa | seguranca | corrigido | C2-R01 |
+| S-015 | baixa | seguranca | verificado | C2-R01 |
 | S-017 | baixa | seguranca | verificado | C2-R01 |
 | S-018 | baixa | seguranca | verificado | C2-R01 |
 | S-019 | baixa | seguranca | verificado | C2-R01 |
@@ -1300,6 +1305,13 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-713 | Inventário | Nome digitado à mão fica ao trocar para código desconhecido; o automático sai | passou | válido | - | .tribunal/cenarios/C2-R01/rel-inventario-nome-digitado-fica.json |
 | T-714 | Inventário | Pallet copiado com Enter e código trocado por outro desconhecido: o nome do anterior não fica | passou | válido | - | .tribunal/cenarios/C2-R01/rel-inventario-copia-nome-desconhecido.json |
 | T-715 | Expedição | Importar de novo dois arquivos já somados: o KG não muda e o aviso diz cada loja uma vez só | passou | válido | - | .tribunal/cenarios/C2-R01/exp-importar-dois-ja-somados.json |
+| T-716 | Pesagem | Pesagem: 20,5 kg num lote de 200 kg pedidos avisa; aceitar, desfazer e corrigir com o teclado | passou | válido | - | .tribunal/cenarios/C2-R01/peso-longe-do-pedido-virgula.json |
+| T-717 | Pesagem | Pesagem: limites do aviso de peso longe do pedido e a lista do Painel | invalido | refazer | - | .tribunal/cenarios/C2-R01/peso-longe-do-pedido-limites.json |
+| T-718 | Relatórios | Relatório: balança e peso fixo separados no texto, com a soma do Controle de pedidos | passou | válido | - | .tribunal/cenarios/C2-R01/rel-peso-fixo-separado.json |
+| T-719 | Folhas e PDFs | Folhas: quadro Ficou de fora segue a loja, leva à Triagem com Enter e some no Resumo | passou | válido | - | .tribunal/cenarios/C2-R01/folhas-ficou-de-fora.json |
+| T-720 | Folhas e PDFs | Folhas: sem nada de fora o quadro não aparece; na Memória ele mostra o que falta pesar | passou | válido | - | .tribunal/cenarios/C2-R01/folhas-nada-de-fora.json |
+| T-721 | Pallets 3D | Pallets 3D: um quadro só, com o motivo de cada item, e Enter leva à Triagem | passou | válido | - | .tribunal/cenarios/C2-R01/pallets-ficou-de-fora.json |
+| T-722 | Folhas e PDFs | Folhas: o PDF do dia baixa e o aviso diz o que ficou de fora | passou | válido | - | .tribunal/cenarios/C2-R01/folhas-pdf-do-dia-avisa-fora.json |
 
 ## Teclado por tela (nota 0 a 5)
 
