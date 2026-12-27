@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 27/12/2026, 12:31 · app v0.29.46 · ciclo 2 · 532 achado(s), 33 decisão(ões), 725 teste(s) salvos
+Atualizada em 27/12/2026, 12:49 · app v0.29.46 · ciclo 2 · 533 achado(s), 33 decisão(ões), 725 teste(s) salvos
 
 ## Onde paramos
 
@@ -10,7 +10,7 @@ Atualizada em 27/12/2026, 12:31 · app v0.29.46 · ciclo 2 · 532 achado(s), 33 
 - **Última fechada:** C2-R01 · Reteste da v0.29.41 às cegas e dos consertos. A perda do turno ao sair na tela de entrar foi publicada na v0.29.42; as outras correções (v0.29.43 e v0.29.44) estão na branch de trabalho, à espera do dono. Bateria: 607 de 633 passam; 23 falhas já registradas no app.
 - **Rodadas do Tribunal no ciclo:** 1 de 10 · próxima: R02 (Pedidos de atacado + Empilhador + Separação das lojas)
 
-## Corrigidos aguardando re-teste (162)
+## Corrigidos aguardando re-teste (164)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -62,6 +62,8 @@ Atualizada em 27/12/2026, 12:31 · app v0.29.46 · ciclo 2 · 532 achado(s), 33 
 | F-293 | alta | Pesagem | não funciona como deveria | Memória: o atalho do lote suspeito leva ao Peso bruto sem selecionar o valor, e o número certo digitado por cima se junta ao errado | corrigido | C1-R11 |
 | F-488 | alta | Segurança e login | não funciona como deveria | Nuvem parada não avisa: o PC fica dias sem mandar nada e a tela não diz | corrigido | - |
 | F-504 | alta | Pesagem | não funciona como deveria | Pesagem: quem digita um peso e vai logo para uma tela que só pode ver tem o KG da Expedição desfeito, e o Registro de acesso anota que a pessoa tentou mexer nela | corrigido | C2-R02 |
+| F-508 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Nuvem: com cinco aparelhos em uso as leituras passam do que cabe num turno de 8 horas do plano grátis (128 por minuto; cabem 104) | corrigido | C2-R02 |
+| F-510 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Google Drive: depois de um envio, o app envia tudo de novo a cada 30 segundos, sem ninguém mexer | corrigido | C2-R02 |
 | F-008 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: número com letra ('1o', '12 cx') é descartado sem aviso — e, se o campo já tinha número, o número gravado no Banco de tara é apagado | corrigido | C1-R01 |
 | F-009 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: a coluna 'Cx por pallet' nunca mostra número — a linha sai da lista no instante em que Cx/camada e Camadas ficam preenchidas, e quem digitou não vê o resultado | corrigido | C1-R01 |
 | F-010 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 'do pedido de hoje' não reconhece produto de hoje que está no Banco de tara com outro código — com o pedido de exemplo o bloco diz 2, mas são 7 linhas (Contra Filé da Frigotil e Picanha da Bordon ficam fora) | corrigido | C1-R01 |
@@ -177,13 +179,12 @@ Atualizada em 27/12/2026, 12:31 · app v0.29.46 · ciclo 2 · 532 achado(s), 33 
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
 | F-489 | baixa | Pesagem | não funciona como deveria | Pesagem: com Enter rápido ou segurado, o aviso de erro vai juntando "Agora: Loja destino 2. Agora: Loja destino 3…" e não sai da tela | corrigido | C2-R01 |
 
-## A validar pelo Juiz (11)
+## A validar pelo Juiz (10)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
 | F-492 | crítica | Segurança e login | não funciona como deveria | Nuvem desliga sozinha quando a tela trava e a pessoa volta em menos de 15 segundos, e fica desligada o resto do turno sem avisar | a-validar | C2-R02 |
 | F-493 | alta | Segurança e login | não funciona como deveria | Nuvem fica parada quando o relógio do PC é acertado para trás ou quando uma conexão nunca responde | a-validar | C2-R02 |
-| F-508 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Nuvem: com cinco aparelhos em uso as leituras passam do que cabe num turno de 8 horas do plano grátis (128 por minuto; cabem 104) | a-validar | C2-R02 |
 | F-400 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Robô: reprovar sozinho, em todo teste, quando o cursor se perde, quando o app esconde um erro ou quando as telas mostram pesos diferentes | a-validar | C2-R01 |
 | F-401 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Robô: 'rodízio do campo', a mesma sequência de teclas em qualquer campo de número, mostrando o que mais mudou nos dados além do campo | a-validar | C2-R01 |
 | F-402 | média | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | Dia fechado: guardar os números do fechamento e avisar em vermelho se algum deles mudar sozinho depois | a-validar | C2-R01 |

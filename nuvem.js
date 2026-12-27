@@ -119,7 +119,7 @@ async function nuvemSomar(k, v, L, abre) { for (const p of L) v = jtPor(v, await
 async function nuvemLeValor(area, b, B, s, abre) {
   abre = abre || segAbrir;
   for (let i = 0; ; i++) {
-    const d = await fsReq('GET', 'areas/' + area + '/blobs/' + b.id, null, s); if (!d) throw new Error('a nuvem não tem mais ' + b.id); b.v = fsLer(d); b.ut = d.updateTime;
+    if (i || b.v.ps === undefined) { const d = await fsReq('GET', 'areas/' + area + '/blobs/' + b.id, null, s); if (!d) throw new Error('a nuvem não tem mais ' + b.id); b.v = fsLer(d); b.ut = d.updateTime; }   // a pergunta ao vivo pode já ter trazido as mudanças
     const L = nuvemFaltam(b, B); if (L) { try { return { t: await nuvemSomar(b.id, nuvemCopiaDe(B.v), L, abre) }; } catch (e) { console.warn('Nuvem: ' + b.id + ' — ' + e.message + '; busco inteiro'); } }
     try { const bruto = await nuvemDesce(area, b.id, b.v, s), ps = b.v.sid ? nuvemLst(b.v.ps) : [], t = await abre(bruto); if (!ps.length) return { t, bruto };
       try { return { t: await nuvemSomar(b.id, t, ps, abre) }; } catch (e) { throw Object.assign(new Error(b.id + ': ' + e.message), { torto: b.id }); } }
@@ -291,15 +291,17 @@ function nuvemTique() {
   if (!nuvemAtiva() || (typeof SEG !== 'undefined' && (SEG.travado || !SEG.user)) || !S || !M) return; const mal = !NUV.sess || !navigator.onLine || !!NUV.erro;
   if (mal) { NUV.falhas++; NUV.parou = NUV.parou || Date.now(); } nuvemFaixa(); if (!NUV.sess) { nuvemReentrar(); return; }
   const deve = Object.keys(NUV.devolve).filter(k => nuvemDevolve(k, true)); deve.forEach(k => { NUV.envio[k] = NUV.envio[k] || 1; });
-  if (!mal && !deve.length && !NUV.temVelho && nuvemCrono() - NUV.vivo < 90000 && ++NUV.volta % 3) return;   // a pergunta rápida está respondendo: a lista inteira, só de 3 em 3 minutos
+  if (!mal && !deve.length && !NUV.temVelho && nuvemCrono() - NUV.vivo < 90000 && ++NUV.volta % 5) return;   // a pergunta rápida está respondendo: a lista inteira, só de 5 em 5 minutos
   nuvemPuxar().then(nuvemFaixa);
 }
 /* ---------- ao vivo: de poucos em poucos segundos pergunta "mudou algo?" (uma leitura) e só então busca ---------- */
 /** 5 s de folga: duas gravações na mesma hora podem aparecer fora de ordem. O que este PC já tem não é buscado de novo. */
 async function nuvemMudou(area) {
-  const r = await fsReq('POST', 'areas/' + area + ':runQuery', { structuredQuery: { select: { fields: NUV_FICHA.map(c => ({ fieldPath: c })) }, from: [{ collectionId: 'blobs' }], where: { fieldFilter: { field: { fieldPath: 'mt' }, op: 'GREATER_THAN', value: { timestampValue: NUV.mt ? new Date(Date.parse(NUV.mt) - 5000).toISOString() : '1970-01-01T00:00:00Z' } } }, orderBy: [{ field: { fieldPath: 'mt' }, direction: 'ASCENDING' }], limit: 30 } });
+  const era = NUV.mt, certo = !!era && NUV.mtCerto === era;   // F-508: passados 6 s sem novidade, a folga só faria reler (e pagar) o que este PC já tem. Sem folga, tudo o que vier é novidade: já traz as mudanças junto
+  const r = await fsReq('POST', 'areas/' + area + ':runQuery', { structuredQuery: { select: { fields: NUV_FICHA.concat(certo ? ['ps', 'ant'] : []).map(c => ({ fieldPath: c })) }, from: [{ collectionId: 'blobs' }], where: { fieldFilter: { field: { fieldPath: 'mt' }, op: 'GREATER_THAN', value: { timestampValue: certo ? era : era ? new Date(Date.parse(era) - 5000).toISOString() : '1970-01-01T00:00:00Z' } } }, orderBy: [{ field: { fieldPath: 'mt' }, direction: 'ASCENDING' }], limit: 30 } });
   const L = (Array.isArray(r) ? r : []).filter(x => x.document).map(x => ({ id: x.document.name.split('/').pop(), v: fsLer(x.document), ut: x.document.updateTime })); if (L.length) NUV.mt = L[L.length - 1].v.mt || NUV.mt;
-  const N = []; for (const b of L) if (nuvemChaveOk(b.id) && b.id !== 'turnosIdx' && (await nuvemBase(b.id)).ut !== b.ut) N.push(b); return N;
+  const N = []; for (const b of L) if (nuvemChaveOk(b.id) && b.id !== 'turnosIdx' && (await nuvemBase(b.id)).ut !== b.ut) N.push(b);
+  if (NUV.mt !== era || N.length) NUV.mtEm = nuvemCrono(); else if (nuvemCrono() - (NUV.mtEm || 0) > 6000) NUV.mtCerto = era; return N;
 }
 const nuvemPode = () => !!nuvemAtiva() && !SEG.travado && !!SEG.user && !!S && !!M && !!NUV.sess && navigator.onLine && !(NUV.contaArea && NUV.contaArea !== SEG.meta.nuvem.area);
 async function nuvemVivo() {

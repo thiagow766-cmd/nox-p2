@@ -14,6 +14,7 @@ const plano = f => { const o = {}; Object.keys(f || {}).forEach(k => { o[k] = va
 exports.criar = (op) => {
   op = Object.assign({ regras: 'novas' }, op); let relogio = Date.now();
   const N = { regras: op.regras, contas: {}, docs: {}, drive: {}, seq: 0, nGrava: 0, nLe: 0, bytes: 0, diario: [], recusas: [], passou: [] };
+  const le = (pc, t, n) => { N.nLe += n; const o = N.leu = N.leu || {}, k = t.replace(/[0-9a-f]{12,}/gi, '#'); o[k] = o[k] || { vezes: 0, leituras: 0 }; o[k].vezes++; o[k].leituras += n; };   // de onde vem o gasto
   const agora = () => { relogio = Math.max(relogio + 1, Date.now()); return new Date(relogio).toISOString(); };
 
   /* ---------- regras do Firestore (as mesmas do arquivo de regras) ---------- */
@@ -48,14 +49,14 @@ exports.criar = (op) => {
       const pai = decodeURIComponent(u.pathname.split('/documents/')[1] || '').replace(/:runQuery$/, ''), Q = (q.postDataJSON() || {}).structuredQuery || {}, col = pai + '/' + Q.from[0].collectionId, w = Q.where && Q.where.fieldFilter; if (!pode('ler', col + '/x', uid)) return recusa(col);
       const alvo = w && valor(w.value), n9 = x => String(x).replace(/(?:\.(\d+))?Z$/, (m, f) => '.' + (f || '').padEnd(9, '0') + 'Z'), L = Object.keys(N.docs).filter(k => k.startsWith(col + '/')).filter(k => { const f = N.docs[k].fields; if (!w) return true; if (f[w.field.fieldPath] === undefined) return false; const v = valor(f[w.field.fieldPath]); return w.op === 'EQUAL' ? v === alvo : w.op === 'GREATER_THAN' ? n9(v) > n9(alvo) : false; });
       if (Q.orderBy) { const c = Q.orderBy[0].field.fieldPath; L.sort((a, b) => n9(valor(N.docs[a].fields[c])) < n9(valor(N.docs[b].fields[c])) ? -1 : 1); }
-      const R = L.slice(0, Q.limit || 1e9).map(k => ({ document: so(doc(k), Q.select && Q.select.fields.map(f => f.fieldPath)), readTime: agora() })); N.nLe += 1 + Math.max(1, R.length); if (/\/blobs$/.test(col)) pc.leu = N.nGrava; return J(200, R.length ? R : [{ readTime: agora() }]); }
+      const R = L.slice(0, Q.limit || 1e9).map(k => ({ document: so(doc(k), Q.select && Q.select.fields.map(f => f.fieldPath)), readTime: agora() })); le(pc, w && w.field.fieldPath === 'mt' ? 'mudou?' : 'aparelhos', 1 + Math.max(1, R.length)); if (/\/blobs$/.test(col)) pc.leu = N.nGrava; return J(200, R.length ? R : [{ readTime: agora() }]); }
     const p = decodeURIComponent(u.pathname.split('/documents/')[1] || ''), ehDoc = p.split('/').length % 2 === 0, B = u.searchParams;
     if (q.method() === 'PATCH') { const m = B.getAll('updateMask.fieldPaths').length > 0, f = q.postDataJSON().fields || {}, dep = m ? Object.assign({}, (N.docs[p] || {}).fields, f) : f; if (!pode('gravar', p, uid, dep)) return recusa(p);
       const c = {}; if (B.has('currentDocument.exists')) c.exists = B.get('currentDocument.exists'); if (B.has('currentDocument.updateTime')) c.updateTime = B.get('currentDocument.updateTime');
       if (!precond(c, N.docs[p])) return err(c.exists === 'false' ? 409 : 400, c.exists === 'false' ? 'ALREADY_EXISTS' : 'FAILED_PRECONDITION'); gravar(p, f, m, pc, agora()); return J(200, doc(p)); }
     if (q.method() === 'DELETE') return recusa(p);
-    if (ehDoc) { if (!pode('ler', p, uid)) return recusa(p); N.nLe += 2; return N.docs[p] ? J(200, doc(p)) : err(404, 'NOT_FOUND'); }
-    if (!pode('ler', p + '/x', uid)) return recusa(p); pc.leu = N.nGrava; { const L = Object.keys(N.docs).filter(k => k.startsWith(p + '/')).map(k => so(doc(k), B.getAll('mask.fieldPaths'))); N.nLe += 1 + L.length; return J(200, { documents: L }); }
+    if (ehDoc) { if (!pode('ler', p, uid)) return recusa(p); le(pc, 'arquivo ' + p.split('/').slice(2).join('/').replace(/~.*/, '~'), 2); return N.docs[p] ? J(200, doc(p)) : err(404, 'NOT_FOUND'); }
+    if (!pode('ler', p + '/x', uid)) return recusa(p); pc.leu = N.nGrava; { const L = Object.keys(N.docs).filter(k => k.startsWith(p + '/')).map(k => so(doc(k), B.getAll('mask.fieldPaths'))); le(pc, 'lista ' + p.split('/').pop(), 1 + L.length); return J(200, { documents: L }); }
   }
   function contas(q, u) {
     const c = q.postDataJSON() || {}, ac = u.pathname.split(':').pop(), err = m => J(400, { error: { code: 400, message: m } }), S = id => J(200, { localId: id, idToken: 'T' + id, refreshToken: 'R' + id, expiresIn: '3600' });

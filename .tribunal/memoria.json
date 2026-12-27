@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T15:31:21.209Z",
+ "atualizado": "2026-12-27T15:49:49.327Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -26031,17 +26031,25 @@
    "tela": "geral",
    "titulo": "Nuvem: com cinco aparelhos em uso as leituras passam do que cabe num turno de 8 horas do plano grátis (128 por minuto; cabem 104)",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-27T14:57:20.092Z",
-   "atualizado": "2026-12-27T14:57:20.092Z",
+   "atualizado": "2026-12-27T15:49:49.327Z",
    "historico": [
     {
      "quando": "2026-12-27T14:57:20.092Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T15:49:49.327Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "de 128 para 68 leituras por minuto com 5 aparelhos (medido em tempo real): a pergunta sem folga ja traz a mudanca junto e a lista inteira passou de 3 para 5 minutos"
     }
    ],
    "detalhe": "Medido em tempo de verdade, 1 minuto, 5 aparelhos, um lançamento a cada 20 s: 128 leituras, 3 gravações (duas medições iguais). Parados, no 1º minuto: 100 leituras. 3 aparelhos parados: 70. Conta: 50.000 leituras por dia ÷ 128 = cerca de 6 h 30 de uso seguido. O minuto foi estendido para o turno inteiro por conta: não rodei 8 horas, e não medi a parte em que o app fica mais lento sem uso (depois de 3 minutos). O robô conta 1 leitura a mais por pedido, a da regra de acesso; falta comparar com o painel do Google.",
@@ -26074,6 +26082,39 @@
    "obtido": "loja não pesada vale 4 pontos; loja com 1 de 4 lotes pesados vale 1",
    "evidencia": "conta à mão: turno-2-noite-inteira.json, passos 70 a 74 (SEVERO 69,1 = 7,10 + 29 pallets + 33 lotes, sendo 24 de lojas sem peso) e turno 4 com um lançamento depois do outro (96 → 94); pontos.js:97, lotes = r.lotes || total da coluna Pesos",
    "sugestao": "perguntar ao dono qual das duas contas vale"
+  },
+  {
+   "id": "F-510",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Google Drive: depois de um envio, o app envia tudo de novo a cada 30 segundos, sem ninguém mexer",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T15:49:49.115Z",
+   "atualizado": "2026-12-27T15:49:49.222Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T15:49:49.115Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T15:49:49.222Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "drvAnotar guarda a hora do envio sem agendar outro; roteiro falha antes e passa depois"
+    }
+   ],
+   "detalhe": "O registro da hora do envio chamava a gravação normal, que marca 'mudou' e agenda outro envio em 30 s; esse envio registra a hora de novo, e assim por diante enquanto o acesso ao Google vale (cerca de 1 h por clique). Está no app publicado (v0.29.45).",
+   "esperado": "um envio por mudança",
+   "obtido": "um envio completo a cada 30 s com o app parado; gasta internet e enche o histórico de versões do arquivo no Drive, que é de onde se volta a uma versão antiga",
+   "evidencia": ".tribunal/cenarios/equipe/drive-nao-repete-sozinho.json, passo 6 (falha antes, passa depois)",
+   "sugestao": "guardar a hora do envio sem contar como mudança"
   }
  ],
  "decisoes": [

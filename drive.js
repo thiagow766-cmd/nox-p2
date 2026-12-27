@@ -119,6 +119,9 @@ function itensDrive() {
 const pendentesDrive = () => itensDrive().filter(x => driveM().hash[x.chave] !== x.impr);
 
 /** Envia o que mudou (+ o backup do dia, no máximo a cada 30 min). */
+/** Guarda a hora e a marca do envio. Isso não é mudança do turno: se contasse, o app enviaria tudo de novo a cada 30 s, para sempre (F-510, 27/12).
+    Se havia algo da pessoa esperando para ser guardado, vai junto e conta. */
+function drvAnotar() { drv.anotando = !_tSalvar; try { salvarJa(); } finally { drv.anotando = false; } }
 async function sincronizarDrive(motivo) {
   if (typeof precisaBibliotecas === 'function') await precisaBibliotecas();   // a planilha (XLSX) chega depois que o app abre
   if (!driveDisponivel() || drv.enviando || !tokenValido() || !navigator.onLine) return false;
@@ -139,8 +142,8 @@ const bk = new Blob([typeof segEnvelope === 'function' ? await segEnvelope(S, se
       try { if (await copiaSeguranca(motivo)) n++; } catch (e) { if (e.expirou) throw e; console.error(e); falhas.push('cópia de segurança: ' + e.message); }
     }
     D.ultimo = new Date().toISOString(); D.ligado = true;
-    if (falhas.length) { const e = new Error('não enviei ' + falhas.join(' · ') + (n ? ' (os outros ' + n + ' foram)' : '')); salvar(); throw e; }
-    salvar(); if (motivo === 'manual') aviso(n ? n + ' arquivo(s) enviados ao Google Drive.' : 'Google Drive já estava em dia.');
+    if (falhas.length) { const e = new Error('não enviei ' + falhas.join(' · ') + (n ? ' (os outros ' + n + ' foram)' : '')); drvAnotar(); throw e; }
+    drvAnotar(); if (motivo === 'manual') aviso(n ? n + ' arquivo(s) enviados ao Google Drive.' : 'Google Drive já estava em dia.');
     return true;
   } catch (e) { console.error(e); drv.erro = e.message; if (motivo === 'manual' || !e.expirou) aviso('Google Drive: ' + e.message + (e.expirou ? '. Clique em “Enviar ao Drive”.' : ''), 'bad'); return false; }
   finally { drv.enviando = false; atualizarDriveUI(); }
@@ -194,7 +197,7 @@ document.addEventListener('click', e => {
   if (!driveDisponivel()) return;
   // a cada mudança (lançamento, edição…): envia o que mudou e o backup do turno até 30 s depois (pedido do dono, 15/12).
   // Não reinicia o relógio a cada tecla: quem digita sem parar ainda envia a cada 30 s. Se o acesso expirou, só mostra o botão.
-  const s0 = salvarJa; salvarJa = function () { s0.apply(this, arguments); drv.mudou = true; if (drv.t) return; drv.t = setTimeout(() => { drv.t = null; if (!drv.mudou) return; drv.mudou = false; if (M && driveM().ligado) { if (tokenValido()) sincronizarDrive('mudanca'); else atualizarDriveUI(); } }, 30 * 1000); };
+  const s0 = salvarJa; salvarJa = function () { s0.apply(this, arguments); if (drv.anotando) return; drv.mudou = true; if (drv.t) return; drv.t = setTimeout(() => { drv.t = null; if (!drv.mudou) return; drv.mudou = false; if (M && driveM().ligado) { if (tokenValido()) sincronizarDrive('mudanca'); else atualizarDriveUI(); } }, 30 * 1000); };
   window.addEventListener('online', () => { if (M && driveM().ligado && tokenValido()) sincronizarDrive('auto'); else atualizarDriveUI(); });
   setInterval(atualizarDriveUI, 60 * 1000);
   if (window.NOX_PRONTO) window.NOX_PRONTO.then(atualizarDriveUI);
