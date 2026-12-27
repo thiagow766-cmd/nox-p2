@@ -97,11 +97,18 @@ async function segAbrirBackup(j) {
 }
 /** Depois do "Restaurar": liga neste PC o login que veio com o backup (se aqui ainda não há login). */
 async function segUsarLogin(j) { if (!j || !j.login || SEG.on) return; SEG.meta = j.login.meta; SEG.meta.log = []; await segAtivarSessao(j.login.abriu); segMenu(); }
+/* A janela do backup tem a mesma espera das outras depois de 5 senhas erradas. A conta é por login do arquivo e separada da de entrar no app. */
+function segBkErros(id, novo) {
+  let T = {}; try { T = JSON.parse(localStorage.getItem('noxp2-segerro-bk')) || {}; } catch (e) {} if (novo === undefined) return T[id] || { n: 0, ate: 0 };
+  delete T[id]; if (novo) T[id] = novo; Object.keys(T).slice(0, -20).forEach(k => delete T[k]); try { localStorage.setItem('noxp2-segerro-bk', JSON.stringify(T)); } catch (e) {} return novo;
+}
+const segEspera = n => n >= 5 ? Date.now() + Math.min(300, 15 * Math.pow(2, n - 5)) * 1000 : 0;
 function segPedirSenhaBackup(meta) {
   return new Promise((ok, falha) => {
     let vendo = false;
     janela('Backup protegido por senha', '<p>Este backup foi feito com login. Escolha o usuário e digite a senha (a mesma do PC onde ele foi feito).</p><div class="flds"><label class="f">Usuário<select class="in" id="sbU">' + meta.usuarios.map(u => '<option value="' + esc(u.id) + '">' + esc(u.nome) + '</option>').join('') + '</select></label><label class="f">Senha<input class="in" type="password" id="sbS" autocomplete="current-password"></label></div><p class="hint" id="sbMsg"></p>',
-      [['Abrir', 'pri', () => { if (vendo) return false; vendo = true; $('sbMsg').textContent = 'Conferindo…'; segAbrirComSenha(meta, $('sbU').value, $('sbS').value).then(r => { if (!$('sbS')) return; fecharJanela(); ok(r); }).catch(() => { vendo = false; if ($('sbMsg')) $('sbMsg').textContent = 'Senha errada.'; }); return false; }], ['Cancelar', '', () => { falha(new Error('cancelado')); }]]);
+      [['Abrir', 'pri', () => { if (vendo) return false; const E = segBkErros(meta.id); if (Date.now() < E.ate) { $('sbMsg').textContent = 'Muitas tentativas. Espere ' + Math.ceil((E.ate - Date.now()) / 1000) + ' s.'; return false; }
+        vendo = true; $('sbMsg').textContent = 'Conferindo…'; segAbrirComSenha(meta, $('sbU').value, $('sbS').value).then(r => { segBkErros(meta.id, null); if (!$('sbS')) return; fecharJanela(); ok(r); }).catch(() => { vendo = false; const n = segBkErros(meta.id).n + 1; segBkErros(meta.id, { n, ate: segEspera(n) }); if ($('sbMsg')) $('sbMsg').textContent = 'Senha errada.'; }); return false; }], ['Cancelar', '', () => { falha(new Error('cancelado')); }]]);
     setTimeout(() => { const i = $('sbS'), b = $('mbox').querySelector('[data-mb="0"]'); if (!i || !b) return; i.focus(); i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) b.click(); } }); }, 30);   // F-376 (26/12): Enter abre
   });
 }
@@ -131,7 +138,7 @@ async function segConferir(ids, senha) {
 async function segConferir1(ids, senha) {
   segErrosLer(); if (Date.now() < SEG.esperaAte) throw new Error('Muitas tentativas. Espere ' + Math.ceil((SEG.esperaAte - Date.now()) / 1000) + ' s.');
   for (const id of [].concat(ids)) { try { const r = await segAbrirComSenha(SEG.meta, id, senha); SEG.erros = 0; SEG.esperaAte = 0; segErrosGravar(); return r; } catch (e) {} }
-  SEG.erros++; if (SEG.erros >= 5) SEG.esperaAte = Date.now() + Math.min(300, 15 * Math.pow(2, SEG.erros - 5)) * 1000; segErrosGravar(); throw new Error('Senha errada.');
+  SEG.erros++; SEG.esperaAte = segEspera(SEG.erros) || SEG.esperaAte; segErrosGravar(); throw new Error('Senha errada.');
 }
 /* senhas erradas na tela de entrar: ficam guardadas até alguém entrar, para o registro não perder com o F5 */
 function segFalha(nome) { try { const L = JSON.parse(localStorage.getItem('noxp2-segfalhas')) || []; L.push({ em: new Date().toISOString(), tipo: 'senha errada', nome: nome || '' }); localStorage.setItem('noxp2-segfalhas', JSON.stringify(L.slice(-50))); } catch (e) {} }
@@ -159,7 +166,7 @@ function segTela(modo) {
         if (typeof nuvemAoEntrar === 'function') nuvemAoEntrar(r.user, senhaDig);   /* nuvem: mesma senha, traz o que mudou em outro PC */
         try { localStorage.setItem('noxp2-ultuser', r.user.id); } catch (e) {}
         el.hidden = true; el.innerHTML = ''; document.body.classList.remove('segon'); segInerte(false); segMenu(); ok(r); }
-      catch (e) { SEG.erros++; if (SEG.erros >= 5) SEG.esperaAte = Date.now() + Math.min(300, 15 * Math.pow(2, SEG.erros - 5)) * 1000; segErrosGravar(); segFalha((SEG.meta.usuarios.find(u => u.id === $('segU').value) || {}).nome);
+      catch (e) { SEG.erros++; SEG.esperaAte = segEspera(SEG.erros) || SEG.esperaAte; segErrosGravar(); segFalha((SEG.meta.usuarios.find(u => u.id === $('segU').value) || {}).nome);
         msg.textContent = 'Senha errada.' + (SEG.erros >= 5 ? ' Espere um pouco para tentar de novo.' : ''); $('segOk').disabled = false; $('segS').select(); }
     };
     $('segEsq').onclick = () => segEsqueci(el, ok);
@@ -346,7 +353,7 @@ function segTrocarSenha(u) {
   const proprio = SEG.user && SEG.user.id === u.id, min = 8;
   janela('Trocar a senha de ' + u.nome, '<div class="flds">' + (proprio ? '<label class="f">Senha atual<input class="in" type="password" id="stA" autocomplete="current-password"></label>' : '') + '<label class="f">Nova senha (' + min + ' ou mais)<input class="in" type="password" id="stS" autocomplete="new-password"></label><label class="f">Repita<input class="in" type="password" id="stS2" autocomplete="new-password"></label></div>',
     [['Trocar', 'pri', () => { const s = $('stS').value, atual = proprio ? $('stA').value : ''; if (proprio && !atual) { aviso('Digite a senha atual.', 'bad'); return false; } if (s.length < min) { aviso('A senha precisa de ' + min + ' caracteres ou mais.', 'bad'); return false; } if (s !== $('stS2').value) { aviso('As senhas não são iguais.', 'bad'); return false; }
-      (async () => { if (proprio) { try { await segConferir(u.id, atual); } catch (e) { aviso(e.message === 'Senha errada.' ? 'A senha atual está errada. Nada mudou.' : e.message, 'bad'); return; } }
+      (async () => { if (proprio) { try { await segConferir(u.id, atual); } catch (e) { if (e.message === 'Senha errada.') { segLog('troca de senha recusada (senha atual errada)'); salvarJa(); } aviso(e.message === 'Senha errada.' ? 'A senha atual está errada. Nada mudou.' : e.message, 'bad'); return; } }
         if (typeof nuvemAtiva === 'function' && nuvemAtiva()) { const antiga = !proprio && u.senha && SEG.admk ? segBTxt(await segDecifra(SEG.admk, u.senha)) : ''; if (u.papel !== 'admin' && !segAdmin()) throw new Error('com a nuvem ligada, quem troca a sua senha é o administrador'); await nuvemTrocarSenha(u, antiga, s); }
         await segEmbrulhar(u, s, SEG.dekRaw, u.papel === 'admin' ? SEG.admkRaw : null); if (u.papel !== 'admin') { if (SEG.admk) u.senha = await segCifra(SEG.admk, segTxtB(s)); else delete u.senha; } segLog('trocou a senha de ' + u.nome); salvarJa(); desenhar(); aviso('Senha ' + (proprio ? 'trocada.' : 'de ' + u.nome + ' trocada.')); })().catch(er => aviso('Não consegui trocar: ' + er.message, 'bad')); }], ['Cancelar', '', null]]);
   // F-264 (25/12): abre no campo; Enter passa para "Repita" e depois confirma

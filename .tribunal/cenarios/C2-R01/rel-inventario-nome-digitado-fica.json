@@ -1,0 +1,242 @@
+{
+ "nome": "rel-inventario-nome-digitado-fica",
+ "objetivo": "Inventário: nome digitado à mão fica ao trocar para um código que o app não conhece; em código conhecido vale o nome do app; e o que o app pôs sai com o código (só teclado)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "M.banco['111']=[{prod:'PRODUTO A',forn:'FA',cx:1,pcs:0,te:0,data:'01/12/2026',lay:'',alt:'',kgcx:''}];M.banco['222']=[{prod:'PRODUTO B',forn:'FB',cx:3,pcs:0,te:0,data:'01/12/2026',lay:'',alt:'',kgcx:''},{prod:'PRODUTO B',forn:'FC',cx:2,pcs:0,te:0,data:'01/12/2026',lay:'',alt:'',kgcx:''}];M.pal['111']={cod:'111',prod:'PRODUTO A'};M.pal['222']={cod:'222',prod:'PRODUTO B'};mudou();salvarJa();",
+   "nome": "banco de tara: 111 (FA) e 222 (FB e FC)"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "inventário"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#inventario'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ivNovo"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "digitar": "999"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "[data-ik=prod]"
+    }
+   }
+  },
+  {
+   "digitar": "CARNE NOVA"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-ik=cod]"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "333"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify(invM().atual.linhas[0])"
+  },
+  {
+   "conferir": {
+    "js": "invM().atual.linhas[0].cod==='333'&&invM().atual.linhas[0].prod==='CARNE NOVA'",
+    "nome": "nome digitado fica no 333"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-ik=cod]"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "111"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify(invM().atual.linhas[0])"
+  },
+  {
+   "conferir": {
+    "js": "invM().atual.linhas[0].prod==='PRODUTO A'",
+    "nome": "111 é conhecido: nome do app"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-ik=cod]"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "444"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify(invM().atual.linhas[0])"
+  },
+  {
+   "conferir": {
+    "js": "invM().atual.linhas[0].prod==='CARNE NOVA'",
+    "nome": "444 não é conhecido: volta o digitado"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.querySelector('[data-ik=prod]').value==='CARNE NOVA'"
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "[data-ik=prod]"
+    }
+   }
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "tecla": "Delete"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-ik=cod]"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "222"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify(invM().atual.linhas[0])"
+  },
+  {
+   "conferir": {
+    "js": "invM().atual.linhas[0].prod==='PRODUTO B'",
+    "nome": "222: nome do app"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-ik=cod]"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "555"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify(invM().atual.linhas[0])"
+  },
+  {
+   "conferir": {
+    "js": "invM().atual.linhas[0].cod==='555'&&invM().atual.linhas[0].prod===''",
+    "nome": "555 desconhecido: nome vazio"
+   }
+  }
+ ]
+}

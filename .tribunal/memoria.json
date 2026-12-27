@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T01:54:20.842Z",
+ "atualizado": "2026-12-27T08:59:55.933Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -3783,11 +3783,11 @@
    "tela": "triagem",
    "titulo": "Triagem: o botão 'Nunca separar' de cada cartão cai numa linha sozinho, embaixo da caixinha de marcar e com o visual padrão do navegador; cada cartão fica uns 40 px mais alto",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "inovador",
    "rodada": "C1-R01",
    "criado": "2026-12-18T20:59:31.385Z",
-   "atualizado": "2026-12-19T02:33:13.205Z",
+   "atualizado": "2026-12-27T08:59:55.199Z",
    "historico": [
     {
      "quando": "2026-12-18T20:59:31.385Z",
@@ -3802,6 +3802,14 @@
      "por": "juiz",
      "rodada": "C1-R02",
      "nota": "Confirmado na v0.29.8 (foto e medidas do robô, cenário de rascunho do Juiz, janela 1536×864): o cabeçalho do cartão tem 5 itens numa grade de 4 colunas (app.css:66, .ih); o 'Nunca separar' cai na 2ª linha, embaixo da caixinha (topo em y 396; o grupo de tipos em y 346), com o visual padrão do navegador (borda outset, fundo cinza 239,239,239), e o cabeçalho fica com 99 px. A 1ª coluna alarga para caber o botão: a caixinha fica em x 281 e o nome só começa em x 401. Baixa mantida (visual)."
+    },
+    {
+     "quando": "2026-12-27T08:59:55.199Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 na branch: grade de 5 colunas e botão pequeno. Cartão de 99 para 59 px em 1366 e 1536, nada vaza."
     }
    ],
    "detalhe": "Na foto 07-pendencia-contra-file (rastro 20261218-100609, tela 1536×864), no cartão do CONTRA FILE, Unitário/Peso/Não separar ficam à direita e 'Nunca separar' aparece sozinho numa segunda linha, à esquerda, embaixo da caixinha. Causa: o cabeçalho é uma grade de 4 colunas (app.css:66, .ih) e tem 5 itens (triagem.js:19-22: caixinha, nome, situação, grupo de tipos e o botão 'Nunca separar', que entrou na v0.18.0 item 19). O botão usa a classe .ac, que só tem estilo dentro de tabelas e de outras áreas (app.css:97, 211, 214), por isso sai com o visual padrão do navegador. Efeito: o cabeçalho de cada cartão passa de ~60 para ~100 px e cabem menos cartões na tela de 864 px. O botão tem janela de confirmação (triagem.js:182-183), então o risco de engano é baixo.",
@@ -8454,11 +8462,11 @@
    "tela": "folhas",
    "titulo": "Folhas e PDFs: o botão 'Baixar PDF do dia (tudo)' não leva a Folha de separação, e quem imprime por ele pode ficar sem ela",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "inovador",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:29:00.901Z",
-   "atualizado": "2026-12-24T22:05:57.018Z",
+   "atualizado": "2026-12-27T08:59:55.288Z",
    "historico": [
     {
      "quando": "2026-12-24T21:29:00.901Z",
@@ -8473,6 +8481,14 @@
      "por": "juiz",
      "rodada": "C1-R05",
      "nota": "reproduzido pelo código: folhas.js:247 junta só res, peso, emp, ep, nao (5 das 12 folhas); botão em index.html:102 diz 'tudo'"
+    },
+    {
+     "quando": "2026-12-27T08:59:55.288Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 na branch: saiu o (tudo) e a tela diz o que o PDF do dia leva. Se a Folha de separação entra nele fica para o dono."
     }
    ],
    "detalhe": "O botão diz 'tudo' e o arquivo se chama SEPARACAO_DO_DIA, mas junta só Resumo do dia, Pesagem, os dois do Empilhador e Não separar (folhas.js:247). Ficam fora Folha de separação, balança, tara, memória, resumo para nota e identificação. A tela não diz o que vai dentro. Proposta: escrever no botão ou logo abaixo o que entra ('Resumo, Pesagem, Empilhador e Não separar') e tirar o '(tudo)'; perguntar ao dono se a Folha de separação deve entrar.",
@@ -17162,11 +17178,11 @@
    "tela": "seguranca",
    "titulo": "Achado de segurança (detalhes no relatório privado)",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "redteam",
    "rodada": "C2-R01",
    "criado": "2026-12-26T10:49:59.558Z",
-   "atualizado": "2026-12-26T13:45:29.150Z",
+   "atualizado": "2026-12-27T08:59:55.469Z",
    "historico": [
     {
      "quando": "2026-12-26T10:49:59.558Z",
@@ -17188,6 +17204,14 @@
      "status": "aberto",
      "por": "juiz",
      "rodada": "C2-R01",
+     "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2026-12-27T08:59:55.469Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
      "nota": "(nota no relatório privado)"
     }
    ]
@@ -19288,11 +19312,11 @@
    "tela": "seguranca",
    "titulo": "Achado de segurança (detalhes no relatório privado)",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:34:59.493Z",
-   "atualizado": "2026-12-26T12:47:28.683Z",
+   "atualizado": "2026-12-27T08:59:55.564Z",
    "historico": [
     {
      "quando": "2026-12-26T11:34:59.493Z",
@@ -19307,6 +19331,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2026-12-27T08:59:55.564Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "(nota no relatório privado)"
     }
    ],
    "ref": [
@@ -19319,11 +19351,11 @@
    "tela": "seguranca",
    "titulo": "Achado de segurança (detalhes no relatório privado)",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:34:59.564Z",
-   "atualizado": "2026-12-26T12:47:28.781Z",
+   "atualizado": "2026-12-27T08:59:55.657Z",
    "historico": [
     {
      "quando": "2026-12-26T11:34:59.564Z",
@@ -19337,6 +19369,14 @@
      "status": "aberto",
      "por": "juiz",
      "rodada": "C2-R01",
+     "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2026-12-27T08:59:55.657Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
      "nota": "(nota no relatório privado)"
     }
    ],
@@ -20370,11 +20410,11 @@
    "tela": "inventario",
    "titulo": "Inventário: trocar para um código que o app não conhece mantém o nome do produto antigo",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:42.701Z",
-   "atualizado": "2026-12-26T12:47:28.440Z",
+   "atualizado": "2026-12-27T08:59:54.926Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:42.701Z",
@@ -20389,6 +20429,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). Certo: nome automático sai quando o código muda; nome digitado à mão fica (mesma regra do F-394). Código desconhecido: nome vazio."
+    },
+    {
+     "quando": "2026-12-27T08:59:54.926Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 na branch: nomeInv() em inventario.js. Nome automático sai com o código; digitado à mão fica (nomeMao) se o código novo não é conhecido. T-568 passa; cenário novo rel-inventario-nome-digitado-fica."
     }
    ],
    "ref": [
@@ -20406,11 +20454,11 @@
    "tela": "expedicao",
    "titulo": "Importar o mesmo arquivo de memória duas vezes não soma de novo, mas diz '1 loja(s) lançada(s)'",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:42.773Z",
-   "atualizado": "2026-12-26T12:47:28.537Z",
+   "atualizado": "2026-12-27T08:59:55.023Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:42.773Z",
@@ -20425,6 +20473,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "reproduzido na cópia da v0.29.42 (cenário do Testador). O KG está certo (300, 1 lote); só o texto erra."
+    },
+    {
+     "quando": "2026-12-27T08:59:55.023Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 na branch: a loja só conta como lançada se entrou. 2ª vez: 0 loja(s) lançada(s) · arquivo já somado antes na loja 20. T-549 passa."
     }
    ],
    "ref": [
@@ -23266,11 +23322,11 @@
    "tela": "cadastros",
    "titulo": "Turno perdido: fechar a pergunta com Esc e apertar F5 sem mudar nada faz ela voltar, a cada F5",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-26T20:02:11.198Z",
-   "atualizado": "2026-12-26T20:02:11.282Z",
+   "atualizado": "2026-12-27T08:59:55.378Z",
    "historico": [
     {
      "quando": "2026-12-26T20:02:11.198Z",
@@ -23285,6 +23341,14 @@
      "por": "juiz",
      "rodada": null,
      "nota": "reproduzido pelo Juiz duas vezes, só com o teclado na parte testada; o estado de partida foi preparado por código"
+    },
+    {
+     "quando": "2026-12-27T08:59:55.378Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 na branch: ficou decidido por mim que o Esc só adia (perder a oferta de recuperar é pior que perguntar de novo), e a janela diz isso. O dono pode mudar."
     }
    ],
    "ref": [
@@ -24591,11 +24655,11 @@
    "tela": "contagem",
    "titulo": "Contagem: digitar 0 no lugar de apagar, com a data errada: os paletes do outro turno voltam e o aviso não diz",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T01:46:03.719Z",
-   "atualizado": "2026-12-27T01:46:03.844Z",
+   "atualizado": "2026-12-27T08:59:55.112Z",
    "historico": [
     {
      "quando": "2026-12-27T01:46:03.719Z",
@@ -24610,6 +24674,14 @@
      "por": "juiz",
      "rodada": null,
      "nota": "reproduzido pelo Juiz duas vezes, só com o teclado na parte testada; o estado de partida foi preparado por código. Igual na d94383c; na v0.29.44 o 0 ficava em 18/12"
+    },
+    {
+     "quando": "2026-12-27T08:59:55.112Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.45 na branch: zerou() em falta/soApagou. Cenários u-aviso-voltou-zero-na-loja e u-troca-numero-da-loja-vai-junto; sorteio datas agora digita 0 (sementes 7, 58, 31: 7.800 sequências, 0 falhas; na versão de antes, 20 falhas em 780)."
     }
    ],
    "ref": [
@@ -66120,6 +66192,84 @@
     "obs": "Passa na f29c7f8 e na d94383c: guarda o caminho que o aviso ensina, não prova conserto. Só teclado; confere o dia aberto e o apagado de vez."
    },
    "atualizado": "2026-12-27T01:46:03.244Z"
+  },
+  {
+   "id": "T-711",
+   "nome": "Trocar por 0 os paletes de outro turno e mudar a data: o número volta e o aviso diz",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C2-R01/u-aviso-voltou-zero-na-loja.json",
+   "criado": "2026-12-27T08:59:55.752Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T08:59:55.752Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "feito por quem consertou; falta o Juiz"
+    }
+   ],
+   "achados": [
+    "F-479"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "feito por quem consertou; falta o Juiz"
+   },
+   "atualizado": "2026-12-27T08:59:55.752Z"
+  },
+  {
+   "id": "T-712",
+   "nome": "Trocar 9 por 8 e mudar a data: o 8 vai junto e o 9 volta",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C2-R01/u-troca-numero-da-loja-vai-junto.json",
+   "criado": "2026-12-27T08:59:55.844Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T08:59:55.844Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "feito por quem consertou; falta o Juiz"
+    }
+   ],
+   "achados": [
+    "F-479"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "feito por quem consertou; falta o Juiz"
+   },
+   "atualizado": "2026-12-27T08:59:55.844Z"
+  },
+  {
+   "id": "T-713",
+   "nome": "Nome digitado à mão fica ao trocar para código desconhecido; o automático sai",
+   "tela": "inventario",
+   "cenario": ".tribunal/cenarios/C2-R01/rel-inventario-nome-digitado-fica.json",
+   "criado": "2026-12-27T08:59:55.932Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T08:59:55.932Z",
+     "rodada": "C2-R01",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "feito por quem consertou; falta o Juiz"
+    }
+   ],
+   "achados": [
+    "F-395"
+   ],
+   "ultimo": {
+    "rodada": "C2-R01",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "feito por quem consertou; falta o Juiz"
+   },
+   "atualizado": "2026-12-27T08:59:55.932Z"
   }
  ],
  "teclado": {

@@ -198,8 +198,9 @@ function lugaresDe(X) {
 /** O que há no lugar q do retrato F, inteiro. Loja, caminhão e linha do Frigorífico têm mais de um campo. */
 const lugarCru = (q, F) => q[0] === 'F' ? fechDe(((F || {}).cont || {}).fech, q.slice(2)) : lugaresDe(F)[q], camposDe = q => ({ P: ['pal', 'quem', 'conf'], V: ['cam', 'lojas'], F: FECH_C })[q[0]];
 /** a = o que está no lugar, t = o que o outro turno tinha ali. falta: algum campo dele foi apagado. soApagou: além disso, o que sobrou é dele, e não um lançamento deste turno (F-473, 27/12). */
-const falta = (q, a, t) => { const C = camposDe(q); return !!t && (C ? (q[0] !== 'F' || fechTem(t)) && C.some(k => !vaz(t[k]) && vaz((a || {})[k])) : vaz(a)); };
-const soApagou = (q, a, t) => falta(q, a, t) && (camposDe(q) || []).every(k => vaz((a || {})[k]) || normE(a[k]) === normE(t[k]));
+const zerou = (a, t, k) => ['pal', 'reb', 'cont', 'pux'].indexOf(k) >= 0 && !vaz((a || {})[k]) && n_(a[k]) === 0 && n_((t || {})[k]) > 0;   // 0 no lugar do número do outro vale como apagar, como no KG da Expedição (F-479, 27/12)
+const falta = (q, a, t) => { const C = camposDe(q); return !!t && (C ? (q[0] !== 'F' || fechTem(t)) && C.some(k => !vaz(t[k]) && (vaz((a || {})[k]) || zerou(a, t, k))) : vaz(a)); };
+const soApagou = (q, a, t) => falta(q, a, t) && (camposDe(q) || []).every(k => vaz((a || {})[k]) || zerou(a, t, k) || normE(a[k]) === normE(t[k]));
 /* Linhas do Frigorífico (F-461, 26/12): cada linha tem uma marca própria (id), que anda com ela. A posição e o texto não servem para saber de quem ela é:
    o ✕ muda a posição das outras e dois turnos podem ter linhas iguais. Cada lançamento do turno também tem a sua (t), a mesma em qualquer dia: S.diaTinha[d].tf
    diz em que linha do dia ele está quando a linha é de outro turno (trocada por cima, ou igual nos dois). */
@@ -287,7 +288,7 @@ function mexiNoDia(d, q) { const T = d === S.turno && (S.diaTinha || {})[d]; if 
 /** Nome do lugar q, com o que ele tem no retrato F, para os avisos. a = o que tinha sobrado nele. */
 function lugarNome(q, F, a) {
   const [p, x, y] = q.split('|'), v = lugaresDe(F)[q]; if (p === 'F') { const f = fechDe((F.cont || {}).fech, x) || {}; return 'linha do Frigorífico' + (f.nome ? ' de ' + f.nome : ''); }
-  return p === 'P' ? 'loja ' + x + (vaz((v || {}).pal) ? ' na Contagem' : a && !vaz(a.pal) ? ' (o nome)' : ' (' + v.pal + ' paletes)') : p === 'V' ? 'caminhão ' + (Number(y) + 1) + ' da ' + (Number(x) + 1) + 'ª viagem' : p === 'K' ? 'KG da loja ' + x : p === 'C' ? '“Conferido por” do crachá' : 'loja ' + x + ' na Expedição';
+  return p === 'P' ? 'loja ' + x + (vaz((v || {}).pal) ? ' na Contagem' : a && !vaz(a.pal) && !zerou(a, v, 'pal') ? ' (o nome)' : ' (' + v.pal + ' paletes)') : p === 'V' ? 'caminhão ' + (Number(y) + 1) + ' da ' + (Number(x) + 1) + 'ª viagem' : p === 'K' ? 'KG da loja ' + x : p === 'C' ? '“Conferido por” do crachá' : 'loja ' + x + ' na Expedição';
 }
 /** O que este turno digitou no dia d e acabou igual ao que outro turno já tinha ali: não dá para saber de quem é, então fica, e o aviso conta. */
 function iguaisQueFicam(d) {
@@ -436,7 +437,7 @@ function lancarKg(d, porLoja, modo) {
   });
   salvar(); return res;
 }
-function resumoLanc(res) { return res.ok.length + ' loja(s) lançada(s)' + (res.pul.length ? ' · ' + res.pul.length + ' já tinham KG (puladas)' : '') + (res.rep.length ? ' · arquivo já somado antes nas lojas ' + res.rep.join(', ') : '') + '.'; }
+function resumoLanc(res) { return res.ok.length + ' loja(s) lançada(s)' + (res.pul.length ? ' · ' + res.pul.length + ' já tinham KG (puladas)' : '') + (res.rep.length ? ' · arquivo já somado antes na' + (res.rep.length > 1 ? 's lojas ' : ' loja ') + res.rep.join(', ') : '') + '.'; }
 
 function tabelaColab(C, comDias) {
   return '<div class="tw"><table class="lt"><thead><tr><th>Colaborador</th><th class="n">Separador</th><th class="n">Atacado</th><th class="n">FIFO</th><th class="n">Pesos</th><th class="n">Conf. unidades</th><th class="n">Conf. peso</th><th class="n">Conf. total</th><th class="n">Total de conferências</th><th class="n">Itens separados</th>' + (comDias ? '<th class="n">Dias</th>' : '') + '</tr></thead><tbody>' +
@@ -552,7 +553,7 @@ function importarPlanilhaExp(buf) {
 
 function escolherModo(titulo, txt, fazer, lojas) {
   const dia = expDia(expData), com = (lojas || []).filter(l => pos(expLinha(dia, l).kg));   // F-169 (25/12): quem já tem KG não é somado sem pedir
-  janela(titulo, '<p>' + txt + '</p>' + (com.length ? '<p><b>Já têm KG neste dia:</b> loja ' + esc(com.join(', ')) + '. "Somar" soma de novo por cima.</p>' : '') + '<label class="f">Quando a loja já tem KG<select class="in" id="expModo"><option value="somar">Somar ao KG que já está no dia</option><option value="subst">Substituir</option><option value="vazias"' + (com.length ? ' selected' : '') + '>Lançar só nas lojas sem KG</option></select></label>',
+  janela(titulo, '<p>' + txt + '</p>' + (com.length ? '<p><b>Já têm KG neste dia:</b> loja ' + esc(com.join(', ')) + '. "Somar" soma por cima; só o arquivo que já foi somado não entra de novo.</p>' : '') + '<label class="f">Quando a loja já tem KG<select class="in" id="expModo"><option value="somar">Somar ao KG que já está no dia</option><option value="subst">Substituir</option><option value="vazias"' + (com.length ? ' selected' : '') + '>Lançar só nas lojas sem KG</option></select></label>',
     [['Lançar', 'pri', () => fazer($('expModo').value)], ['Cancelar']]);
 }
 function importarDocxExp(fs) {
@@ -565,7 +566,7 @@ function importarDocxExp(fs) {
       escolherModo('Importar memória de cálculo', ks.length + ' loja(s) em ' + lst.length + ' arquivo(s) para ' + esc(dataLonga(expData)) + '.' + (datas.length ? '<br><span class="hint">Data nos arquivos: ' + esc(datas.join(' · ')) + '</span>' : ''), modo => {
         const res = { ok: [], pul: [], rep: [] }, feitas = new Set(), puladas = new Set();
         lst.forEach(a => { ks.filter(k => por[k].arq === a.nome).forEach(k => { const l = por[k].loja; if (puladas.has(l)) return;
-          const r = lancarKg(expData, { [l]: por[k] }, feitas.has(l) ? 'somar' : modo); if (r.pul.length) puladas.add(l); else feitas.add(l);   // o 2º arquivo da mesma loja soma ao 1º
+          const r = lancarKg(expData, { [l]: por[k] }, feitas.has(l) ? 'somar' : modo); if (r.pul.length) puladas.add(l); else if (r.ok.length) feitas.add(l);   // o 2º arquivo da mesma loja soma ao 1º; arquivo já somado antes não conta como lançado (F-396, 27/12)
           ['ok', 'pul', 'rep'].forEach(x => res[x].push(...r[x])); }); });
         desenhar(); aviso(feitas.size + ' loja(s) lançada(s)' + resumoLanc(res).replace(/^\d+ loja\(s\) lançada\(s\)/, '')); }, [...new Set(ks.map(k => por[k].loja))]); })
     .catch(er => aviso('Não consegui ler: ' + er.message, 'bad'));
@@ -677,7 +678,7 @@ function atualizarDia() {
   $('expPills').innerHTML = '<span class="st ok">' + ok + ' ok</span>' + (T.pend ? '<span class="st bad">' + T.pend + ' com alerta</span>' : '') + (vz ? '<span class="st">' + vz + ' sem lançamento</span>' : '');
   $('expTb').innerHTML = X.L.map(x => '<tr class="' + (x.alertas.length ? 'al' : '') + (x.itens === '' && !x.kg ? ' vazia' : '') + '"><td class="lj">' + esc(x.loja) + (expM().lojas.indexOf(x.loja) < 0 ? ' <small class="st w" title="Loja fora da lista, entrou porque está no pedido de hoje">nova</small>' : '') + '</td>' +
     EXP_COLS.map(c => { const v = x.r[c[0]] || '', ac = c[0] === 'pesos' && x.rend && x.rend.tot ? '<div class="acg" title="Cortes do Rendimento carne lançados neste dia">+ ' + esc(x.rend.txt) + ' · açougue</div>' : '', sel = expSel && expSel.l === x.loja && expSel.k === c[0], au = v && celAuto(expData, x.loja, c[0]); return '<td><div class="cell' + (v ? '' : ' vz') + (sel ? ' sel' : '') + (au ? ' au' : '') + '" data-cl="' + esc(x.loja) + '" data-ck="' + c[0] + '" title="' + esc(v) + (au ? '\n(vem da Separação do turno — atualiza sozinho)' : '') + '">' + tagsCel(c[0], v) + '</div>' + ac + '</td>'; }).join('') +
-    '<td class="n"><b>' + (x.itens === '' ? '' : x.itens) + '</b></td><td class="n"><input class="in" data-kg="' + esc(x.loja) + '" inputmode="text" placeholder="kg ou conta" title="Aceita conta: 24,9+101,1" style="width:84px" value="' + (pos(x.r.kg) ? f3(x.r.kg) : '') + '"' + (x.r.nota ? ' title="' + esc(x.r.nota) + '"' : '') + '>' + (x.rend && x.rend.kg ? '<div class="acg">+ ' + f3(x.rend.kg) + ' kg açougue</div>' : '') + '</td>' +
+    '<td class="n"><b>' + (x.itens === '' ? '' : x.itens) + '</b></td><td class="n"><input class="in" data-kg="' + esc(x.loja) + '" inputmode="text" placeholder="kg ou conta" title="Aceita conta: 24,9+101,1" style="width:90px" value="' + (pos(x.r.kg) ? f3(x.r.kg) : '') + '"' + (x.r.nota ? ' title="' + esc(x.r.nota) + '"' : '') + '>' + (x.rend && x.rend.kg ? '<div class="acg">+ ' + f3(x.rend.kg) + ' kg açougue</div>' : '') + '</td>' +
     '<td>' + (x.alertas.length ? '<span class="alrt" title="' + esc(x.alertas.join('\n')) + '">●' + (x.alertas.length > 1 ? ' ' + x.alertas.length : '') + '</span>' : x.info.length ? '<span class="hint" title="' + esc(x.info.join('\n')) + '">ⓘ</span>' : '') + '</td></tr>').join('');
   $('expCol').innerHTML = tabelaColab(X.C.filter(c => c.itens || c.totConf)).replace('class="tw"', 'class="tw" style="border:0;box-shadow:none;border-radius:0 0 8px 8px"');
   if (!X.C.some(c => c.itens || c.totConf)) $('expCol').innerHTML = '<div class="bd hint">Nada lançado neste dia.</div>';
