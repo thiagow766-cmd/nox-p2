@@ -1,10 +1,10 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T11:08:10.041Z",
+ "atualizado": "2026-12-27T12:02:59.937Z",
  "app": {
   "nome": "NOX P2",
-  "versao": "v0.29.41",
+  "versao": "v0.29.46",
   "rodaEm": "Navegador (Chrome no PC do trabalho), PWA estático no GitHub Pages; dados no IndexedDB do navegador; nuvem no Firebase e cópia no Google Drive",
   "endereco": "https://thiagow766-cmd.github.io/nox-p2",
   "repo": "thiagow766-cmd/nox-p2 (público)"
@@ -865,6 +865,24 @@
     "F-444"
    ],
    "arquivo": "rodadas/C2-R01.md"
+  },
+  {
+   "id": "C2-R02",
+   "ciclo": 2,
+   "n": 2,
+   "tipo": "tribunal",
+   "foco": "turno com a equipe: vários computadores, nuvem, Drive, app desatualizado e pontuação",
+   "telas": [
+    "expedicao",
+    "peso",
+    "contagem",
+    "pontuacao",
+    "cadastros",
+    "seguranca"
+   ],
+   "inicio": "2026-12-27T12:02:39.744Z",
+   "fim": null,
+   "appVersao": "v0.29.46"
   }
  ],
  "achados": [
@@ -25242,11 +25260,11 @@
    "tela": "seguranca",
    "titulo": "Nuvem: um PC com dados antigos apaga os dias novos do outro PC, sem perguntar e sem guardar cópia",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "usuario",
    "rodada": null,
    "criado": "2026-12-27T11:00:49.586Z",
-   "atualizado": "2026-12-27T11:08:09.939Z",
+   "atualizado": "2026-12-27T12:02:59.708Z",
    "historico": [
     {
      "quando": "2026-12-27T11:00:49.586Z",
@@ -25259,6 +25277,14 @@
      "status": "a-validar",
      "por": "claude",
      "nota": "Simulado (sim5, v0.29.45): restaurar no PC atrasado o backup feito no outro PC traz a Expedição toda. Com internet, porém, o PC atrasado sobe também os turnos completos do mês e o outro PC perde os dele ao entrar; sem internet nada sobe e nada se perde. O conserto precisa cobrir turnos-AAAA-MM, não só dia e cadastros."
+    },
+    {
+     "quando": "2026-12-27T12:02:59.708Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "juntar.js + nuvem.js: os dois lados se somam, gravação só vale se a nuvem está como este PC viu; lote de dias nunca some. Cenários .tribunal/cenarios/equipe/*.json (12) e 30 turnos sorteados sem perda; publicada: 5 de 5 sorteios falham."
     }
    ],
    "detalhe": "Relato do dono (27/12): no PC pessoal a Expedição vai só até o dia 14; o PC do trabalho deve ter até o turno de 23 para 24. Simulado com nuvem de mentira na v0.29.45: trabalho com 24 dias e sem acesso à nuvem; o PC pessoal baixa 14 dias e, só de abrir e entrar, já grava dia, cad e seg na nuvem com hora nova; quando o trabalho entra com a nuvem de volta, nuvemPuxar troca o cadastro inteiro e fica com 14 dias, sem aviso. Com 700 ms ou 2 s de demora na internet, o PC atrasado também apaga da nuvem os dias que o trabalho já tinha mandado.",
@@ -25270,17 +25296,25 @@
    "tela": "seguranca",
    "titulo": "Nuvem parada não avisa: o PC fica dias sem mandar nada e a tela não diz",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "usuario",
    "rodada": null,
    "criado": "2026-12-27T11:00:49.706Z",
-   "atualizado": "2026-12-27T11:00:49.706Z",
+   "atualizado": "2026-12-27T12:02:59.824Z",
    "historico": [
     {
      "quando": "2026-12-27T11:00:49.706Z",
      "status": "a-validar",
      "por": "usuario",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T12:02:59.824Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Aviso Nuvem parada desde... na barra de cima, tenta entrar de novo sozinha, acesso vencido renova. Cenários entrar-sem-internet e travar-e-voltar-rapido."
     }
    ],
    "detalhe": "Se o PC entra sem acesso à nuvem (senha diferente na nuvem, internet fora na hora de entrar, este PC ligado a outra nuvem), nada sobe e o único sinal fica em Segurança e login > Proteção e registro > Situação e numa linha de Cadastros > Backup. A fila do que falta mandar vive só na memória e some ao fechar ou recarregar.",
@@ -25352,21 +25386,73 @@
    "tela": "cadastros",
    "titulo": "Backup do Drive não leva os turnos guardados por inteiro, e a tela não avisa",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "claude",
    "rodada": null,
    "criado": "2026-12-27T11:08:10.040Z",
-   "atualizado": "2026-12-27T11:08:10.040Z",
+   "atualizado": "2026-12-27T12:02:59.937Z",
    "historico": [
     {
      "quando": "2026-12-27T11:08:10.040Z",
      "status": "a-validar",
      "por": "claude",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T12:02:59.937Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Drive: pasta NOX P2 / Segurança com backup completo novo a cada envio, com os turnos inteiros. Cenário drive-pasta-de-seguranca."
     }
    ],
    "detalhe": "O arquivo NOX-P2_backup_AAAA-MM-DD.json que vai para o Drive tem o turno aberto e os cadastros (Expedição, Controle, médias), mas não os turnos completos do Histórico. Quem restaura só pelo Drive perde as cópias completas dos turnos. O backup baixado à mão pergunta quais meses levar.",
    "evidencia": "drive.js sincronizarDrive chama segEnvelope sem os turnos; sim5"
+  },
+  {
+   "id": "F-492",
+   "tipo": "falha",
+   "tela": "seguranca",
+   "titulo": "Nuvem desliga sozinha quando a tela trava e a pessoa volta em menos de 15 segundos, e fica desligada o resto do turno sem avisar",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T12:02:59.399Z",
+   "atualizado": "2026-12-27T12:02:59.399Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T12:02:59.399Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    }
+   ],
+   "evidencia": "Turno sorteado com vários PCs (equipe sorteio, semente 21, nº 2) e .tribunal/cenarios/equipe/travar-e-voltar-rapido.json. Na v0.29.45 publicada, o adeus da saída (15 s) apaga o acesso novo. Consertado na branch em 27/12.",
+   "sugestao": "O adeus só derruba o acesso que era da saída; e a nuvem tenta entrar de novo sozinha."
+  },
+  {
+   "id": "F-493",
+   "tipo": "falha",
+   "tela": "seguranca",
+   "titulo": "Nuvem fica parada quando o relógio do PC é acertado para trás ou quando uma conexão nunca responde",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T12:02:59.581Z",
+   "atualizado": "2026-12-27T12:02:59.581Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T12:02:59.581Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    }
+   ],
+   "evidencia": "Turno sorteado (semente 101, nº 11). As esperas usavam a hora do PC e os pedidos não tinham prazo. Consertado na branch em 27/12.",
+   "sugestao": "Cronômetro que não depende da hora do PC e prazo de 90 s em cada pedido."
   }
  ],
  "decisoes": [

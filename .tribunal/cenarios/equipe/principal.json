@@ -1,0 +1,101 @@
+{
+ "nome": "Este PC como principal: vale o valor dele, mas nenhum dia que só a nuvem tem some",
+ "objetivo": "O botão não pode virar outro jeito de apagar dias.",
+ "inicio": "2026-12-14T21:00:00-03:00",
+ "pcs": {
+  "trabalho": {},
+  "casa": {}
+ },
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 1
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 6
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 7
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 5,
+   "valor": "DO TRABALHO"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 8
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "dia": 5,
+   "valor": "DA CASA"
+  },
+  {
+   "pc": "casa",
+   "faz": "principal"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "js": "expDia('2026-12-05').L[1].sep === 'DA CASA'"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "expDia('2026-12-05').L[1].sep === 'DA CASA' && !!expDia('2026-12-06') && !!expDia('2026-12-07') && !!expDia('2026-12-08')"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

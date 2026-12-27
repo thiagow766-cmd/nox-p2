@@ -1,0 +1,92 @@
+{
+ "nome": "Novo dia nos dois PCs na mesma hora",
+ "objetivo": "Os dois fecham o mesmo turno sem internet entre eles. O turno fechado fica no Histórico e os lançamentos dos dois continuam.",
+ "inicio": "2026-12-14T21:00:00-03:00",
+ "pcs": {
+  "trabalho": {},
+  "casa": {}
+ },
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 1
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "casa",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 2
+  },
+  {
+   "juntos": [
+    {
+     "pc": "trabalho",
+     "faz": "novoDia"
+    },
+    {
+     "pc": "casa",
+     "faz": "novoDia"
+    }
+   ]
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 14
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "dia": 14,
+   "loja": 2
+  },
+  {
+   "pc": "casa",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

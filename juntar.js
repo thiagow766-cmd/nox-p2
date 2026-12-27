@@ -41,7 +41,7 @@ function jtUm(b, m, t, p, C) {
     if (Array.isArray(m) && Array.isArray(t)) { const L = jtLista(p); if (L) return jtLinhas(Array.isArray(b) ? b : [], m, t, p, L, C); }
   }
   // o mesmo lugar com dois valores
-  if (!C.confia && C.temBase && jtIgual(m, b)) { if (C.velha) { C.perdeu++; return m; } return t; }
+  if (!C.confia && C.temBase && jtIgual(m, b)) { if (C.velha) { C.perdeu++; return m; } C.disputas.push({ p, ficou: t, saiu: m, antigo: 1 }); return t; }   // app antigo gravou por cima: não dá para saber se a pessoa viu o valor de antes, então ele fica na lista
   const aqui = C.temBase ? C.velha && !C.confia : C.prefere === 'aqui'; if (C.temBase && !aqui) C.disputas.push({ p, ficou: t, saiu: m }); else C.perdeu++;
   return aqui ? m : t;
 }
@@ -82,7 +82,7 @@ function jtOrdem(M) {
   const d = x => jtIso(String(x || '').slice(0, 10)), c = (a, b) => a < b ? -1 : a > b ? 1 : 0;
   if (M.cp) M.cp = M.cp.slice().sort((a, b) => c(d(a[0]), d(b[0])) || Number(a[4]) - Number(b[4]) || String(a[7] || '').localeCompare(String(b[7] || '')));
   if (M.hist) M.hist = M.hist.slice().sort((a, b) => c(d(a.turno), d(b.turno))).slice(-400); if (M.hm) M.hm = M.hm.slice().sort((a, b) => c(d(a[0]), d(b[0])));
-  if (M.pontosCfgHist) M.pontosCfgHist = M.pontosCfgHist.slice().sort((a, b) => c(a.em, b.em)).slice(-200); if (M.disputas) M.disputas = M.disputas.slice().sort((a, b) => c(a.em, b.em)).slice(-200);
+  if (M.pontosCfgHist) M.pontosCfgHist = M.pontosCfgHist.slice().sort((a, b) => c(a.em, b.em)).slice(-200); if (M.disputas) { const L = M.disputas.slice().sort((a, b) => c(a.em, b.em)), q = L.filter(x => x.antigo).slice(-200), n = L.filter(x => !x.antigo).slice(-200), fica = new Set(q.concat(n)); M.disputas = L.filter(x => fica.has(x)); }
   return M;
 }
 
@@ -110,7 +110,7 @@ function jtTurno(x) {
     return { v: jtCampos(bb || {}, m, t, 'S', C), disputas: C.disputas, perdeu: C.perdeu, velha: C.velha };
   }
   const cB = b && b.criado, fica = cB && cB === t.criado ? 'aqui' : cB && cB === m.criado ? (x.confia || (t.criado || 0) > (m.criado || 0) ? 'la' : 'aqui') : (m.criado || 0) > (t.criado || 0) ? 'aqui' : 'la';
-  const sai = fica === 'aqui' ? t : m, jaGuardado = b && jtIgual(jtSemHora(sai), jtSemHora(b));
+  const sai = fica === 'aqui' ? t : m, jaGuardado = b && ((sai.recs || []).length > 0 || (sai.fora || []).length > 0) && jtIgual(jtSemHora(sai), jtSemHora(b));   // quem fechou o turno só guarda o que tem pedido
   return { v: fica === 'aqui' ? m : t, disputas: [], perdeu: 0, outroTurno: true, fica, guardar: jtTurnoCheio(sai) && !jaGuardado ? sai : null };
 }
 const jtSemHora = s => jtSem(s || {}, ['mcTs', 'resp', 'turnoPerg', 'diaTinha', 'diaAntes', 'diaSobra']);

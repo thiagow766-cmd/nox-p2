@@ -1,0 +1,86 @@
+{
+ "nome": "Baixar tudo da nuvem guarda antes o que só este PC tinha",
+ "objetivo": "O que estava só neste PC fica na cópia, e o turno inteiro guardado só aqui continua no Histórico.",
+ "inicio": "2026-12-14T21:00:00-03:00",
+ "pcs": {
+  "trabalho": {},
+  "casa": {}
+ },
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 1
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "casa",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "dia": 8
+  },
+  {
+   "pc": "casa",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 9
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "casa",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "pc": "casa",
+   "faz": "baixarTudo"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "turnosLer().then(L => L.some(x => x.turno === '2026-12-14'))"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "bkListar().then(L => L.some(c => /baixar tudo/i.test(c.motivo)))"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}
