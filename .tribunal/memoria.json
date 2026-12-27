@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T09:27:54.598Z",
+ "atualizado": "2026-12-27T09:35:13.460Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -19387,7 +19387,7 @@
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:34:59.564Z",
-   "atualizado": "2026-12-27T09:24:52.057Z",
+   "atualizado": "2026-12-27T09:35:13.347Z",
    "historico": [
     {
      "quando": "2026-12-26T11:34:59.564Z",
@@ -19414,6 +19414,14 @@
     {
      "quando": "2026-12-27T09:24:52.057Z",
      "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2026-12-27T09:35:13.347Z",
+     "de": "verificado",
      "status": "verificado",
      "por": "juiz",
      "rodada": null,
@@ -20454,7 +20462,7 @@
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T11:39:42.701Z",
-   "atualizado": "2026-12-27T09:22:48.786Z",
+   "atualizado": "2026-12-27T09:35:13.233Z",
    "historico": [
     {
      "quando": "2026-12-26T11:39:42.701Z",
@@ -20485,6 +20493,14 @@
      "por": "juiz",
      "rodada": null,
      "nota": "c54b799: T-568 e T-713 passam e falham na f29c7f8. Conferi também nome antes do código, código apagado, F5, Ctrl+Z, linha vinda de planilha, linha copiada de produto conhecido e linha já errada de versão antiga: certo. Sobra só a linha copiada de produto desconhecido: F-480."
+    },
+    {
+     "quando": "2026-12-27T09:35:13.233Z",
+     "de": "verificado",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "3674ecb: conferido de novo depois do conserto do F-480: T-568 e T-713 passam, e os casos com nome digitado, automático, planilha, F5 e Ctrl+Z continuam certos."
     }
    ],
    "ref": [
@@ -24779,11 +24795,11 @@
    "tela": "inventario",
    "titulo": "Inventário: Enter (ou Repetir) copia o pallet; se o produto copiado é desconhecido e o novo código também, o nome do produto anterior fica no código novo",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T09:22:49.440Z",
-   "atualizado": "2026-12-27T09:27:54.226Z",
+   "atualizado": "2026-12-27T09:35:12.999Z",
    "historico": [
     {
      "quando": "2026-12-27T09:22:49.440Z",
@@ -24806,6 +24822,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 na branch: a linha copiada marca nomeCopia; o nome vem com o pallet e sai quando o código muda. Cenário rel-inventario-copia-nome-desconhecido (falha na c54b799)."
+    },
+    {
+     "quando": "2026-12-27T09:35:12.999Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "3674ecb: T-714 passa e falha na c54b799. Conferi também cópia da cópia, outro nome antes e depois do código, produto conhecido com nome trocado à mão, Repetir, código apagado, Ctrl+Z e F5: certo. O pallet original continua guardando o nome dele. Detalhe não registrado: na cópia, trocar 999 por 888 e voltar a 999 deixa o nome daquele pallet vazio (o Ctrl+Z traz; o resumo mostra o nome pelo 1º pallet)."
     }
    ],
    "ref": [
@@ -24823,11 +24847,11 @@
    "tela": "expedicao",
    "titulo": "Expedição: importar dois arquivos já somados da mesma loja repete a loja no aviso (\"já somado antes nas lojas 20, 20\")",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T09:24:51.680Z",
-   "atualizado": "2026-12-27T09:27:54.328Z",
+   "atualizado": "2026-12-27T09:35:13.125Z",
    "historico": [
     {
      "quando": "2026-12-27T09:24:51.680Z",
@@ -24850,6 +24874,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.45 na branch: resumoLanc tira lojas repetidas. Cenário exp-importar-dois-ja-somados (falha na c54b799)."
+    },
+    {
+     "quando": "2026-12-27T09:35:13.125Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "3674ecb: T-715 passa e falha na c54b799. A matriz de importação continua 19 de 19, e com uma loja só o aviso fica no singular."
     }
    ],
    "ref": [
@@ -24867,11 +24899,11 @@
    "tela": "seguranca",
    "titulo": "Achado de segurança (detalhes no relatório privado)",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T09:24:52.149Z",
-   "atualizado": "2026-12-27T09:27:54.415Z",
+   "atualizado": "2026-12-27T09:35:13.459Z",
    "historico": [
     {
      "quando": "2026-12-27T09:24:52.149Z",
@@ -24892,6 +24924,14 @@
      "de": "aberto",
      "status": "corrigido",
      "por": "claude",
+     "rodada": null,
+     "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2026-12-27T09:35:13.459Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
      "rodada": null,
      "nota": "(nota no relatório privado)"
     }
@@ -66527,18 +66567,25 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "feito por quem consertou; falta o Juiz"
+    },
+    {
+     "quando": "2026-12-27T09:35:12.770Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "3674ecb: passa; c54b799: falha na 26 (888 ficava com CARNE NOVA). Só teclado, confere os dois pallets."
     }
    ],
    "achados": [
     "F-480"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": null,
-    "obs": "feito por quem consertou; falta o Juiz"
+    "juiz": "válido",
+    "obs": "3674ecb: passa; c54b799: falha na 26 (888 ficava com CARNE NOVA). Só teclado, confere os dois pallets."
    },
-   "atualizado": "2026-12-27T09:27:54.506Z"
+   "atualizado": "2026-12-27T09:35:12.770Z"
   },
   {
    "id": "T-715",
@@ -66553,18 +66600,25 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "feito por quem consertou; falta o Juiz"
+    },
+    {
+     "quando": "2026-12-27T09:35:12.871Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "3674ecb: passa; c54b799: falha na 38 (repetia a loja). Dois .docx de verdade, só teclado; confere o texto inteiro do aviso e que KG, lotes e arquivos não mudam."
     }
    ],
    "achados": [
     "F-481"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
+    "rodada": null,
     "resultado": "passou",
-    "juiz": null,
-    "obs": "feito por quem consertou; falta o Juiz"
+    "juiz": "válido",
+    "obs": "3674ecb: passa; c54b799: falha na 38 (repetia a loja). Dois .docx de verdade, só teclado; confere o texto inteiro do aviso e que KG, lotes e arquivos não mudam."
    },
-   "atualizado": "2026-12-27T09:27:54.597Z"
+   "atualizado": "2026-12-27T09:35:12.871Z"
   }
  ],
  "teclado": {

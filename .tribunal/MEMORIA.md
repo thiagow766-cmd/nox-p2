@@ -2,14 +2,14 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 27/12/2026, 06:27 · app v0.29.41 · ciclo 2 · 500 achado(s), 24 decisão(ões), 715 teste(s) salvos
+Atualizada em 27/12/2026, 06:35 · app v0.29.41 · ciclo 2 · 500 achado(s), 24 decisão(ões), 715 teste(s) salvos
 
 ## Onde paramos
 
 - **Última fechada:** C2-R01 · Reteste da v0.29.41 às cegas e dos consertos. A perda do turno ao sair na tela de entrar foi publicada na v0.29.42; as outras correções (v0.29.43 e v0.29.44) estão na branch de trabalho, à espera do dono. Bateria: 607 de 633 passam; 23 falhas já registradas no app.
 - **Rodadas do Tribunal no ciclo:** 1 de 10 · próxima: R02 (Pedidos de atacado + Empilhador + Separação das lojas)
 
-## Corrigidos aguardando re-teste (147)
+## Corrigidos aguardando re-teste (145)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -158,8 +158,6 @@ Atualizada em 27/12/2026, 06:27 · app v0.29.41 · ciclo 2 · 500 achado(s), 24 
 | F-291 | baixa | Modo TV | layout / visual | Modo TV em 1366x768: o mapa de calor das 32 lojas encolhe para letra de cerca de 10 px, difícil de ler numa TV | corrigido | C1-R11 |
 | F-299 | baixa | Segurança e login | não funciona como deveria | Tela travada pelo Alt+L diz 'Ficou 15 minutos sem uso', mesmo tendo sido travada na hora | corrigido | C1-R11 |
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
-| F-480 | baixa | Inventário | não funciona como deveria | Inventário: Enter (ou Repetir) copia o pallet; se o produto copiado é desconhecido e o novo código também, o nome do produto anterior fica no código novo | corrigido | C2-R01 |
-| F-481 | baixa | Expedição | não funciona como deveria | Expedição: importar dois arquivos já somados da mesma loja repete a loja no aviso ("já somado antes nas lojas 20, 20") | corrigido | C2-R01 |
 
 ## A validar pelo Juiz (6)
 
@@ -189,7 +187,7 @@ Atualizada em 27/12/2026, 06:27 · app v0.29.41 · ciclo 2 · 500 achado(s), 24 
 | F-127 | baixa | Memória de cálculo | ideia de teste | Memória em Word: conferir no Word de verdade loja com mais de 10 lotes (quebra de página e legenda) | aberto | C1-R03 |
 | F-174 | baixa | Expedição | ideia de teste | Testar: trazer de volta pelo app a planilha que o próprio app gerou | aberto | C1-R05 |
 
-## Verificados (corrigidos e re-testados) (301)
+## Verificados (corrigidos e re-testados) (303)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -494,6 +492,8 @@ Atualizada em 27/12/2026, 06:27 · app v0.29.41 · ciclo 2 · 500 achado(s), 24 
 | F-476 | baixa | Triagem | não funciona como deveria | Data do Turno: linha do Frigorífico que troca de nome em outro dia volta ao lado da linha da mesma pessoa, sem aviso | verificado | C2-R01 |
 | F-478 | baixa | Triagem | não funciona como deveria | Aviso da troca de data some em 9 segundos, mesmo com cinco frases e instruções | verificado | C2-R01 |
 | F-479 | baixa | Contagem de paletes | não funciona como deveria | Contagem: digitar 0 no lugar de apagar, com a data errada: os paletes do outro turno voltam e o aviso não diz | verificado | C2-R01 |
+| F-480 | baixa | Inventário | não funciona como deveria | Inventário: Enter (ou Repetir) copia o pallet; se o produto copiado é desconhecido e o novo código também, o nome do produto anterior fica no código novo | verificado | C2-R01 |
+| F-481 | baixa | Expedição | não funciona como deveria | Expedição: importar dois arquivos já somados da mesma loja repete a loja no aviso ("já somado antes nas lojas 20, 20") | verificado | C2-R01 |
 
 ## Decididos (o usuário escolheu manter) (5)
 
@@ -544,7 +544,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | S-015 | baixa | seguranca | aberto | C2-R01 |
 | S-017 | baixa | seguranca | verificado | C2-R01 |
 | S-018 | baixa | seguranca | verificado | C2-R01 |
-| S-019 | baixa | seguranca | corrigido | C2-R01 |
+| S-019 | baixa | seguranca | verificado | C2-R01 |
 
 ## Decisões
 
@@ -1292,8 +1292,8 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-711 | Contagem de paletes | Trocar por 0 os paletes de outro turno e mudar a data: o número volta e o aviso diz | passou | válido | - | .tribunal/cenarios/C2-R01/u-aviso-voltou-zero-na-loja.json |
 | T-712 | Contagem de paletes | Trocar 9 por 8 e mudar a data: o 8 vai junto e o 9 volta | passou | válido | - | .tribunal/cenarios/C2-R01/u-troca-numero-da-loja-vai-junto.json |
 | T-713 | Inventário | Nome digitado à mão fica ao trocar para código desconhecido; o automático sai | passou | válido | - | .tribunal/cenarios/C2-R01/rel-inventario-nome-digitado-fica.json |
-| T-714 | Inventário | Pallet copiado com Enter e código trocado por outro desconhecido: o nome do anterior não fica | passou | - | C2-R01 | .tribunal/cenarios/C2-R01/rel-inventario-copia-nome-desconhecido.json |
-| T-715 | Expedição | Importar de novo dois arquivos já somados: o KG não muda e o aviso diz cada loja uma vez só | passou | - | C2-R01 | .tribunal/cenarios/C2-R01/exp-importar-dois-ja-somados.json |
+| T-714 | Inventário | Pallet copiado com Enter e código trocado por outro desconhecido: o nome do anterior não fica | passou | válido | - | .tribunal/cenarios/C2-R01/rel-inventario-copia-nome-desconhecido.json |
+| T-715 | Expedição | Importar de novo dois arquivos já somados: o KG não muda e o aviso diz cada loja uma vez só | passou | válido | - | .tribunal/cenarios/C2-R01/exp-importar-dois-ja-somados.json |
 
 ## Teclado por tela (nota 0 a 5)
 
