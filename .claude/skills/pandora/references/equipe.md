@@ -45,7 +45,7 @@ teclado, ou com `tela`, `tecla` e `digitar` no roteiro.
 |---|---|
 | `criarLogin` `criarPessoa` `ligarNuvem` `entrarPelaNuvem` | montar a equipe (a senha de cada um sai do nome) |
 | `abrir` `fechar` `entrar` `travar` `recarregar` | o dia a dia do PC |
-| `lancar` `apagar` (`tipo`: `exp` `peso` `colab` `cont` `div` `tara` `pts`; `dia`, `loja`, `campo`, `valor`) | vai para o livro |
+| `lancar` `apagar` (`tipo`: `exp` `peso` `colab` `cont` `div` `tara` `pts`, e as listas com `id` da linha: `fech` frigorífico, `cam` caminhão, `desce` ressuprimento, `rendh` Rendimento, `inv` Inventário; `dia`, `loja`, `campo`, `valor`) | vai para o livro |
 | `pedido` `novoDia` | turno com pedido de exemplo; fecha o turno (também vai para o livro) |
 | `internet` (`ligada`) · `rede` (`atraso`, `perdeResposta`, `falhaDepois`, `status` 403/429/503, `normal`) | defeitos de rede |
 | `relogio` (`minutos`) · `passar` (`horas`, `minutos`) | hora errada num PC; o tempo passa em todos (o PC parado trava, como no turno) |

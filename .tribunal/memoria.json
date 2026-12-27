@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T15:27:24.078Z",
+ "atualizado": "2026-12-27T15:31:21.209Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -25736,17 +25736,25 @@
    "tela": "expedicao",
    "titulo": "Expedição: duas pessoas pesam lotes diferentes da mesma loja ao mesmo tempo e o KG e os lotes da loja ficam só com o lote de uma delas; se o turno fecha assim, fica errado de vez",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-27T14:57:19.215Z",
-   "atualizado": "2026-12-27T14:57:19.215Z",
+   "atualizado": "2026-12-27T15:30:06.251Z",
    "historico": [
     {
      "quando": "2026-12-27T14:57:19.215Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T15:30:06.251Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "o KG da loja e refeito depois de cada juncao; turno 4 do Gestor passa"
     }
    ],
    "detalhe": "Balança e celular pesam a loja 3 (540,2 kg e 100 kg), a balança um momento sem internet. As duas linhas chegam a todos os aparelhos na Pesagem, mas o KG da Expedição é uma conta gravada como valor: na junção fica a conta de um lado só (515,36 kg ou 100 kg, 1 lote; varia de uma rodada para outra). Com os dois online na mesma hora acontece igual (loja 1: 104,2 no lugar de 307,28). A conta só é refeita quando alguém muda outra coisa no turno; o último peso antes do Novo dia fica errado para sempre. O conferente do peso também perde ponto (1 lote no lugar de 2). A Memória do dia tem os dois pesos certos. Controle: os mesmos pesos um depois do outro dão 307,28 kg e 2 lotes.",
@@ -25761,17 +25769,25 @@
    "tela": "contagem",
    "titulo": "Contagem: duas pessoas acrescentam uma linha no Frigorífico (ou um caminhão cada) ao mesmo tempo e a linha de uma some de todos os PCs; o aviso só diz 'ficou …, o outro era …'",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-27T14:57:19.312Z",
-   "atualizado": "2026-12-27T14:57:19.312Z",
+   "atualizado": "2026-12-27T15:30:06.343Z",
    "historico": [
     {
      "quando": "2026-12-27T14:57:19.312Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T15:30:06.343Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "frigorifico e caminhoes juntados linha a linha; turno 5 passa e teste automatico"
     }
    ],
    "detalhe": "Todos com internet: no tablet IRIS 10 rebatidos, no celular RAMIRO 6. Depois da troca só RAMIRO existe em todos os aparelhos. Com os caminhões, BAU 1 na 1ª viagem e BAU 7 na 2ª: fica só BAU 7. O aviso e a lista Conferir mostram 'Contagem 14/12: ficou …, o outro era …', sem dizer o que saiu. IRIS perde 2 pontos. Controle: as mesmas linhas uma depois da outra ficam todas. O robô (nadaSumiu e iguais) não vê isto: a lista não está no livro dele.",
@@ -25786,17 +25802,25 @@
    "tela": "empilhador",
    "titulo": "Empilhador: duas pessoas lançam ressuprimento do mesmo produto ao mesmo tempo e o de uma some de todos os PCs sem aviso nenhum",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-27T14:57:19.405Z",
-   "atualizado": "2026-12-27T14:57:19.405Z",
+   "atualizado": "2026-12-27T15:30:06.434Z",
    "historico": [
     {
      "quando": "2026-12-27T14:57:19.405Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T15:30:06.434Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "ressuprimento com numero proprio em cada linha; turno 5 passa e teste automatico"
     }
    ],
    "detalhe": "Produto 1222732, todos com internet: na doca ODAIR 1 pallet, no celular RAMIRO 0,5. Depois da troca só RAMIRO 0,5 fica; nenhum aviso e a lista Conferir não ganha linha. Os pontos de quem desceu ainda mostram ODAIR 1 (conta gravada antes), então lançamento e pontos passam a discordar. Controle: um depois do outro ficam os dois.",
@@ -25811,17 +25835,25 @@
    "tela": "rendimento",
    "titulo": "Rendimento: dois cálculos novos salvos ao mesmo tempo em aparelhos diferentes: um deles some dos Cálculos salvos sem aviso",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-27T14:57:19.501Z",
-   "atualizado": "2026-12-27T14:57:19.501Z",
+   "atualizado": "2026-12-27T15:30:06.528Z",
    "historico": [
     {
      "quando": "2026-12-27T14:57:19.501Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T15:30:06.528Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Rendimento salvo juntado linha a linha e rascunho por PC; turno 6 passa 6 de 6"
     }
    ],
    "detalhe": "Sala e celular apertam Nova peça, digitam 80 kg e 95,5 kg e salvam. Nos dois aparece 'Cálculo salvo.', mas depois da troca só um está nos Cálculos salvos dos dois aparelhos, e nada avisa. Controle: um depois do outro ficam os dois. Gravidade: perde o que a pessoa salvou sem avisar; é menos comum que o peso e a contagem.",
@@ -25836,17 +25868,25 @@
    "tela": "inventario",
    "titulo": "Inventário: dois pallets do mesmo produto lançados ao mesmo tempo em aparelhos diferentes viram um só, e o total do estoque sai menor",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-27T14:57:19.602Z",
-   "atualizado": "2026-12-27T14:57:19.602Z",
+   "atualizado": "2026-12-27T15:30:06.629Z",
    "historico": [
     {
      "quando": "2026-12-27T14:57:19.602Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T15:30:06.629Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "cada pallet do Inventario tem numero proprio; turno 6 passa 6 de 6"
     }
    ],
    "detalhe": "Produto 640058: na sala 512,4 kg e 20 caixas, no celular 498,7 kg e 19 caixas. Depois da troca existe uma linha só (498,7/19). O aviso diz 'Inventário: ficou 498.7, o outro era 512.4', como se fosse o mesmo pallet digitado diferente. Controle: um depois do outro ficam os dois pallets.",
@@ -25861,17 +25901,25 @@
    "tela": "peso",
    "titulo": "Pesagem: quem digita um peso e vai logo para uma tela que só pode ver tem o KG da Expedição desfeito, e o Registro de acesso anota que a pessoa tentou mexer nela",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-27T14:57:19.699Z",
-   "atualizado": "2026-12-27T14:57:19.699Z",
+   "atualizado": "2026-12-27T15:30:06.725Z",
    "historico": [
     {
      "quando": "2026-12-27T14:57:19.699Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T15:30:06.725Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "quem pesa e vai para tela que so pode ver nao perde; turno 8 passa"
     }
    ],
    "detalhe": "ODAIR (encarregado: Painel só ver) digita 215,5 kg e abre o Painel em menos de 0,4 s. O peso fica na Pesagem, mas o KG da loja 1 na Expedição some, aparece 'Esta tela é somente consulta: nada foi alterado.' e o registro diz 'tentou mudar a tela Painel do dia (só ver) — desfeito'. Se a chefe fecha o turno no celular em seguida, a Expedição fica sem o KG. Controle: esperando 0,9 s na Pesagem antes de trocar de tela, tudo certo. Diferente do F-261 (lá era destravar a tela). Gravidade alta, e não crítica, porque a conta volta com a próxima mudança do turno.",
@@ -25886,17 +25934,25 @@
    "tela": "cpedidos",
    "titulo": "Controle de pedidos: lote pesado sem internet antes de o turno fechar em outro aparelho continua 'Falta pesar', embora Expedição e Memória já tenham o peso",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-27T14:57:19.798Z",
-   "atualizado": "2026-12-27T14:57:19.798Z",
+   "atualizado": "2026-12-27T15:30:06.821Z",
    "historico": [
     {
      "quando": "2026-12-27T14:57:19.798Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T15:30:06.821Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "lote tardio completa o Controle de pedidos do turno fechado; turno 9 passa 6 de 6"
     }
    ],
    "detalhe": "A balança sem internet pesa 206,4 kg da loja 2; a chefe fecha o turno no celular; a internet volta. Expedição e Memória do dia recebem 206,4 kg nos 3 aparelhos; o Controle de pedidos continua 'Falta pesar' nos 3, mesmo depois de abrir a tela. A loja 1, pesada com internet, está certa.",
@@ -25911,17 +25967,25 @@
    "tela": "geral",
    "titulo": "Conferir (dois PCs mudaram o mesmo lugar): mostra '…' no lugar do que saiu, texto cru da nota com várias linhas e peso com ponto no lugar da vírgula",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-27T14:57:19.895Z",
-   "atualizado": "2026-12-27T14:57:19.895Z",
+   "atualizado": "2026-12-27T15:30:06.919Z",
    "historico": [
     {
      "quando": "2026-12-27T14:57:19.895Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T15:30:06.919Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "lista Conferir com virgula, lugar certo e sem codigo da linha; teste automatico"
     }
    ],
    "detalhe": "'Contagem 14/12: ficou …, o outro era …' não diz o que se perdeu. 'Expedição 14/12, loja 1 (nota): ficou Memória do app 14/12/2026 Lote 1: LING TOSCANA…' é texto que o app escreveu, ninguém digitou. 'ficou 104.2, o outro era 203.08': ponto no lugar da vírgula, e nenhum dos dois é o certo (era a soma). Duas pessoas pesando duas lojas deixam 'Conferir 4 lançamentos', nenhum deles uma disputa de verdade.",
@@ -26379,6 +26443,17 @@
    "criado": "2026-12-27T15:27:24.077Z",
    "atualizado": "2026-12-27T15:27:24.077Z",
    "texto": "Pedido do dono em 27/12/2026: 'unifica as duas skills'. A Pandora passa a ter dois tamanhos com as mesmas regras, robô e memória: a rodada (o antigo Tribunal) e a caixa (a bateria grande). A pasta .claude/skills/tribunal deixou de existir; os agentes tribunal-* continuam. O modo Diabo segue separado, porque é um jeito de conversar.",
+   "por": "dono",
+   "motivo": "",
+   "ref": [],
+   "rodada": "C2-R02"
+  },
+  {
+   "id": "D-033",
+   "data": "2026-12-27T15:31:21.208Z",
+   "criado": "2026-12-27T15:31:21.208Z",
+   "atualizado": "2026-12-27T15:31:21.208Z",
+   "texto": "A cada envio ao Google Drive, um backup completo novo em NOX P2 / Segurança, que o app nunca troca nem apaga (pedido do dono em 27/12/2026; detalhe em claude/app_p2_decisoes.md).",
    "por": "dono",
    "motivo": "",
    "ref": [],
