@@ -1,0 +1,32 @@
+{
+ "nome": "Turno 12: cinco aparelhos por 1 minuto de verdade, com um lançamento a cada 20 segundos, dentro do limite grátis da nuvem",
+ "objetivo": "CHEFE (sala e celular), ODAIR (doca), SEVERO (balança) e NEUSA (tablet). O gasto de leituras por minuto tem de caber num turno de 8 horas do plano grátis.",
+ "inicio": "2026-12-14T21:00:00-03:00",
+ "equipe": ["SEVERO", "IRIS", "ODAIR", "NEUSA", "RAMIRO", "CELINA"],
+ "ritmo": 1,
+ "pcs": {"sala": {}, "doca": {}, "balanca": {}, "tablet": {}, "celular": {"celular": true}},
+ "passos": [
+  {"pc": "sala", "faz": "criarLogin", "quem": "CHEFE"},
+  {"pc": "sala", "faz": "criarPessoa", "nome": "ODAIR", "cargo": "encarregado"},
+  {"pc": "sala", "faz": "criarPessoa", "nome": "SEVERO", "cargo": "conferente"},
+  {"pc": "sala", "faz": "criarPessoa", "nome": "NEUSA", "cargo": "expedicao"},
+  {"pc": "sala", "faz": "pedido", "dia": 14},
+  {"pc": "sala", "faz": "ligarNuvem"},
+  {"pc": "doca", "faz": "entrarPelaNuvem", "quem": "ODAIR"},
+  {"pc": "balanca", "faz": "entrarPelaNuvem", "quem": "SEVERO"},
+  {"pc": "tablet", "faz": "entrarPelaNuvem", "quem": "NEUSA"},
+  {"pc": "celular", "faz": "entrarPelaNuvem", "quem": "CHEFE"},
+  {"faz": "esperar", "ms": 8000},
+  {"faz": "trafego"},
+  {"pc": "balanca", "faz": "lancar", "tipo": "cont", "dia": 14, "loja": 11, "valor": 6},
+  {"faz": "esperar", "ms": 20000},
+  {"pc": "doca", "faz": "lancar", "tipo": "exp", "dia": 14, "loja": 11, "campo": "sep", "valor": "RAMIRO 3"},
+  {"faz": "esperar", "ms": 20000},
+  {"pc": "tablet", "faz": "lancar", "tipo": "exp", "dia": 14, "loja": 11, "campo": "cTot", "valor": "NEUSA"},
+  {"faz": "esperar", "ms": 20000},
+  {"faz": "trafego", "leituras": 104, "nota": "50 mil leituras por dia (plano grátis) ÷ 8 horas = 104 por minuto, somando todos os aparelhos"},
+  {"faz": "assentar"},
+  {"faz": "nadaSumiu"},
+  {"faz": "iguais"}
+ ]
+}

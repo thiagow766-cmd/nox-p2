@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 27/12/2026, 11:52 · app v0.29.46 · ciclo 2 · 521 achado(s), 30 decisão(ões), 725 teste(s) salvos
+Atualizada em 27/12/2026, 11:57 · app v0.29.46 · ciclo 2 · 532 achado(s), 30 decisão(ões), 725 teste(s) salvos
 
 ## Onde paramos
 
@@ -169,18 +169,29 @@ Atualizada em 27/12/2026, 11:52 · app v0.29.46 · ciclo 2 · 521 achado(s), 30 
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
 | F-489 | baixa | Pesagem | não funciona como deveria | Pesagem: com Enter rápido ou segurado, o aviso de erro vai juntando "Agora: Loja destino 2. Agora: Loja destino 3…" e não sai da tela | corrigido | C2-R01 |
 
-## A validar pelo Juiz (8)
+## A validar pelo Juiz (19)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
 | F-492 | crítica | Segurança e login | não funciona como deveria | Nuvem desliga sozinha quando a tela trava e a pessoa volta em menos de 15 segundos, e fica desligada o resto do turno sem avisar | a-validar | C2-R02 |
+| F-499 | crítica | Expedição | não funciona como deveria | Expedição: duas pessoas pesam lotes diferentes da mesma loja ao mesmo tempo e o KG e os lotes da loja ficam só com o lote de uma delas; se o turno fecha assim, fica errado de vez | a-validar | C2-R02 |
+| F-500 | crítica | Contagem de paletes | não funciona como deveria | Contagem: duas pessoas acrescentam uma linha no Frigorífico (ou um caminhão cada) ao mesmo tempo e a linha de uma some de todos os PCs; o aviso só diz 'ficou …, o outro era …' | a-validar | C2-R02 |
+| F-501 | crítica | Empilhador | não funciona como deveria | Empilhador: duas pessoas lançam ressuprimento do mesmo produto ao mesmo tempo e o de uma some de todos os PCs sem aviso nenhum | a-validar | C2-R02 |
+| F-502 | crítica | Rendimento carne | não funciona como deveria | Rendimento: dois cálculos novos salvos ao mesmo tempo em aparelhos diferentes: um deles some dos Cálculos salvos sem aviso | a-validar | C2-R02 |
+| F-503 | crítica | Inventário | não funciona como deveria | Inventário: dois pallets do mesmo produto lançados ao mesmo tempo em aparelhos diferentes viram um só, e o total do estoque sai menor | a-validar | C2-R02 |
 | F-493 | alta | Segurança e login | não funciona como deveria | Nuvem fica parada quando o relógio do PC é acertado para trás ou quando uma conexão nunca responde | a-validar | C2-R02 |
+| F-504 | alta | Pesagem | não funciona como deveria | Pesagem: quem digita um peso e vai logo para uma tela que só pode ver tem o KG da Expedição desfeito, e o Registro de acesso anota que a pessoa tentou mexer nela | a-validar | C2-R02 |
+| F-508 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Nuvem: com cinco aparelhos em uso as leituras passam do que cabe num turno de 8 horas do plano grátis (128 por minuto; cabem 104) | a-validar | C2-R02 |
 | F-400 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Robô: reprovar sozinho, em todo teste, quando o cursor se perde, quando o app esconde um erro ou quando as telas mostram pesos diferentes | a-validar | C2-R01 |
 | F-401 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Robô: 'rodízio do campo', a mesma sequência de teclas em qualquer campo de número, mostrando o que mais mudou nos dados além do campo | a-validar | C2-R01 |
 | F-402 | média | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | Dia fechado: guardar os números do fechamento e avisar em vermelho se algum deles mudar sozinho depois | a-validar | C2-R01 |
 | F-403 | média | Segurança e login | acréscimo para ficar mais eficiente | Tela de início e tela de entrar: dizer o que está guardado neste aparelho (turno, hora da última gravação, cópia) e, se o turno sumiu, oferecer a cópia ali | a-validar | C2-R01 |
 | F-404 | média | Segurança e login | acréscimo para ficar mais eficiente | Tela de entrar: voltar ao campo em que a pessoa estava, avisar Caps Lock, ter 'Mostrar senha' e dizer quantos segundos faltam na espera | a-validar | C2-R01 |
 | F-490 | média | Pesagem | acréscimo para ficar mais eficiente | Pesagem: tara do palete em branco passa como "ok", e nem o "Conferir antes de gerar" avisa que o palete entrou no líquido | a-validar | C2-R01 |
+| F-505 | média | Controle de pedidos | não funciona como deveria | Controle de pedidos: lote pesado sem internet antes de o turno fechar em outro aparelho continua 'Falta pesar', embora Expedição e Memória já tenham o peso | a-validar | C2-R02 |
+| F-506 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Conferir (dois PCs mudaram o mesmo lugar): mostra '…' no lugar do que saiu, texto cru da nota com várias linhas e peso com ponto no lugar da vírgula | a-validar | C2-R02 |
+| F-507 | média | Painel do dia | não funciona como deveria | PC desatualizado parado no Painel (só ver) faz a nuvem gravar sem parar e não mostra o que os outros lançam | a-validar | C2-R02 |
+| F-509 | média | Sistema de pontuação | não funciona como deveria | Pontos: loja sem nenhum lote pesado dá ao conferente do peso todos os lotes do pedido; ao pesar o 1º lote, os pontos dele caem | a-validar | C2-R02 |
 
 ## Abertos (10)
 

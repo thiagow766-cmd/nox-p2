@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T14:52:51.673Z",
+ "atualizado": "2026-12-27T14:57:56.995Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -25704,7 +25704,7 @@
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2026-12-27T14:49:26.131Z",
-   "atualizado": "2026-12-27T14:49:26.638Z",
+   "atualizado": "2026-12-27T14:57:44.080Z",
    "historico": [
     {
      "quando": "2026-12-27T14:49:26.131Z",
@@ -25719,10 +25719,297 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Corrigido na branch de trabalho (v0.29.46), com cenário fixo. Falta o Juiz."
+    },
+    {
+     "quando": "2026-12-27T14:57:44.080Z",
+     "status": "corrigido",
+     "por": "testador",
+     "nota": "Visto também pelo Gestor (F-507, duplicado): 754 leituras e 60 gravações em cerca de 10 min do app sem ninguém mexer; em tempo de verdade, 4 gravações por minuto. Roteiro para re-testar: C2-R02/turno-11-pc-antigo-parado-no-painel.json."
     }
    ],
    "evidencia": "74 gravações em 20 s no relógio acelerado, antes; 0 depois da primeira devolução. Cenário equipe/pc-antigo-so-ver.json, 4 de 4",
    "sugestao": "nuvem.js nuvemDevolve: devolver com espera de 1 a 5 minutos e avisar que há um PC desatualizado"
+  },
+  {
+   "id": "F-499",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Expedição: duas pessoas pesam lotes diferentes da mesma loja ao mesmo tempo e o KG e os lotes da loja ficam só com o lote de uma delas; se o turno fecha assim, fica errado de vez",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T14:57:19.215Z",
+   "atualizado": "2026-12-27T14:57:19.215Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T14:57:19.215Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Balança e celular pesam a loja 3 (540,2 kg e 100 kg), a balança um momento sem internet. As duas linhas chegam a todos os aparelhos na Pesagem, mas o KG da Expedição é uma conta gravada como valor: na junção fica a conta de um lado só (515,36 kg ou 100 kg, 1 lote; varia de uma rodada para outra). Com os dois online na mesma hora acontece igual (loja 1: 104,2 no lugar de 307,28). A conta só é refeita quando alguém muda outra coisa no turno; o último peso antes do Novo dia fica errado para sempre. O conferente do peso também perde ponto (1 lote no lugar de 2). A Memória do dia tem os dois pesos certos. Controle: os mesmos pesos um depois do outro dão 307,28 kg e 2 lotes.",
+   "esperado": "KG da loja = soma dos lotes pesados, em todos os aparelhos e depois do Novo dia (loja 3: 515,36 + 100 = 615,36 kg, 2 lotes)",
+   "obtido": "515,36 kg (ou 100 kg) e 1 lote nos 3 aparelhos, antes e depois de fechar",
+   "evidencia": ".tribunal/cenarios/C2-R02/turno-4-pesagem-a-dois.json, passos 16 a 18, 31 a 33 e 37 (rastro: scratchpad snapG/.tribunal/evidencias/20261227-142729-…turno-4…); syncExpTurno (expedicao.js:124) não roda depois da junção nem no Novo dia",
+   "sugestao": "refazer a conta da Expedição (syncExpTurno) depois de cada junção da nuvem e antes de fechar o turno; não abrir disputa em campo que é conta"
+  },
+  {
+   "id": "F-500",
+   "tipo": "falha",
+   "tela": "contagem",
+   "titulo": "Contagem: duas pessoas acrescentam uma linha no Frigorífico (ou um caminhão cada) ao mesmo tempo e a linha de uma some de todos os PCs; o aviso só diz 'ficou …, o outro era …'",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T14:57:19.312Z",
+   "atualizado": "2026-12-27T14:57:19.312Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T14:57:19.312Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Todos com internet: no tablet IRIS 10 rebatidos, no celular RAMIRO 6. Depois da troca só RAMIRO existe em todos os aparelhos. Com os caminhões, BAU 1 na 1ª viagem e BAU 7 na 2ª: fica só BAU 7. O aviso e a lista Conferir mostram 'Contagem 14/12: ficou …, o outro era …', sem dizer o que saiu. IRIS perde 2 pontos. Controle: as mesmas linhas uma depois da outra ficam todas. O robô (nadaSumiu e iguais) não vê isto: a lista não está no livro dele.",
+   "esperado": "as duas linhas em todos os aparelhos (a junção já faz isso no pedido, nas divergências e no Inventário)",
+   "obtido": "uma linha some; os PCs ficam iguais, os dois sem ela",
+   "evidencia": ".tribunal/cenarios/C2-R02/turno-5-contagem-e-empilhador-a-dois.json, passos 19 a 21 e 27 a 29 (rastro: scratchpad snapG/.tribunal/evidencias/20261227-142849-…turno-5…); JT_LISTAS (juntar.js:21) não tem M/contagem/<dia>/fech nem viagens",
+   "sugestao": "juntar fech pelo id da linha e viagens posição a posição; no aviso, mostrar nome e número do que saiu"
+  },
+  {
+   "id": "F-501",
+   "tipo": "falha",
+   "tela": "empilhador",
+   "titulo": "Empilhador: duas pessoas lançam ressuprimento do mesmo produto ao mesmo tempo e o de uma some de todos os PCs sem aviso nenhum",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T14:57:19.405Z",
+   "atualizado": "2026-12-27T14:57:19.405Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T14:57:19.405Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Produto 1222732, todos com internet: na doca ODAIR 1 pallet, no celular RAMIRO 0,5. Depois da troca só RAMIRO 0,5 fica; nenhum aviso e a lista Conferir não ganha linha. Os pontos de quem desceu ainda mostram ODAIR 1 (conta gravada antes), então lançamento e pontos passam a discordar. Controle: um depois do outro ficam os dois.",
+   "esperado": "os dois ressuprimentos, ou pelo menos o aviso de que um saiu",
+   "obtido": "um some sem aviso",
+   "evidencia": ".tribunal/cenarios/C2-R02/turno-5-contagem-e-empilhador-a-dois.json, passos 41 a 43 (rastro: scratchpad snapG/.tribunal/evidencias/20261227-142849-…turno-5…); juntar.js: S/desceuMais/<código> fora de JT_LISTAS e sem nome em jtOnde, por isso não avisa",
+   "sugestao": "juntar S/desceuMais por pessoa, e avisar sempre que a junção deixar algo de fora, mesmo em lugar sem nome conhecido"
+  },
+  {
+   "id": "F-502",
+   "tipo": "falha",
+   "tela": "rendimento",
+   "titulo": "Rendimento: dois cálculos novos salvos ao mesmo tempo em aparelhos diferentes: um deles some dos Cálculos salvos sem aviso",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T14:57:19.501Z",
+   "atualizado": "2026-12-27T14:57:19.501Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T14:57:19.501Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Sala e celular apertam Nova peça, digitam 80 kg e 95,5 kg e salvam. Nos dois aparece 'Cálculo salvo.', mas depois da troca só um está nos Cálculos salvos dos dois aparelhos, e nada avisa. Controle: um depois do outro ficam os dois. Gravidade: perde o que a pessoa salvou sem avisar; é menos comum que o peso e a contagem.",
+   "esperado": "os dois cálculos guardados",
+   "obtido": "só um, sem aviso",
+   "evidencia": ".tribunal/cenarios/C2-R02/turno-6-rendimento-e-inventario-a-dois.json, passos 20 e 21 (rastro: scratchpad snapG/.tribunal/evidencias/20261227-145648-…turno-6…); M/rend/hist fora de JT_LISTAS (juntar.js:21)",
+   "sugestao": "juntar M/rend/hist pelo id do cálculo"
+  },
+  {
+   "id": "F-503",
+   "tipo": "falha",
+   "tela": "inventario",
+   "titulo": "Inventário: dois pallets do mesmo produto lançados ao mesmo tempo em aparelhos diferentes viram um só, e o total do estoque sai menor",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T14:57:19.602Z",
+   "atualizado": "2026-12-27T14:57:19.602Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T14:57:19.602Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Produto 640058: na sala 512,4 kg e 20 caixas, no celular 498,7 kg e 19 caixas. Depois da troca existe uma linha só (498,7/19). O aviso diz 'Inventário: ficou 498.7, o outro era 512.4', como se fosse o mesmo pallet digitado diferente. Controle: um depois do outro ficam os dois pallets.",
+   "esperado": "2 pallets, 1.011,1 kg brutos",
+   "obtido": "1 pallet, 498,7 kg",
+   "evidencia": ".tribunal/cenarios/C2-R02/turno-6-rendimento-e-inventario-a-dois.json, passos 40 e 41 (rastro: scratchpad snapG/.tribunal/evidencias/20261227-145648-…turno-6…); juntar.js:25 usa só o código do produto como chave da linha",
+   "sugestao": "dar um id a cada linha do inventário e juntar por ele"
+  },
+  {
+   "id": "F-504",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Pesagem: quem digita um peso e vai logo para uma tela que só pode ver tem o KG da Expedição desfeito, e o Registro de acesso anota que a pessoa tentou mexer nela",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T14:57:19.699Z",
+   "atualizado": "2026-12-27T14:57:19.699Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T14:57:19.699Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "ODAIR (encarregado: Painel só ver) digita 215,5 kg e abre o Painel em menos de 0,4 s. O peso fica na Pesagem, mas o KG da loja 1 na Expedição some, aparece 'Esta tela é somente consulta: nada foi alterado.' e o registro diz 'tentou mudar a tela Painel do dia (só ver) — desfeito'. Se a chefe fecha o turno no celular em seguida, a Expedição fica sem o KG. Controle: esperando 0,9 s na Pesagem antes de trocar de tela, tudo certo. Diferente do F-261 (lá era destravar a tela). Gravidade alta, e não crítica, porque a conta volta com a próxima mudança do turno.",
+   "esperado": "215,5 kg menos a tara = 203,08 kg na Expedição, sem acusar a pessoa",
+   "obtido": "KG vazio em todos os aparelhos, também depois de fechar",
+   "evidencia": ".tribunal/cenarios/C2-R02/turno-8-pesa-e-vai-ao-painel.json, passos 16 a 18 e 21 (rastro: scratchpad snapG/.tribunal/evidencias/20261227-142816-…turno-8…); a conta atrasada de 400 ms (expedicao.js:401) roda já na tela só de ver e acFotoConferir (acesso.js) desfaz",
+   "sugestao": "fazer a conta pendente antes de trocar de tela, ou não tratar conta automática como mudança da pessoa"
+  },
+  {
+   "id": "F-505",
+   "tipo": "falha",
+   "tela": "cpedidos",
+   "titulo": "Controle de pedidos: lote pesado sem internet antes de o turno fechar em outro aparelho continua 'Falta pesar', embora Expedição e Memória já tenham o peso",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T14:57:19.798Z",
+   "atualizado": "2026-12-27T14:57:19.798Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T14:57:19.798Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "A balança sem internet pesa 206,4 kg da loja 2; a chefe fecha o turno no celular; a internet volta. Expedição e Memória do dia recebem 206,4 kg nos 3 aparelhos; o Controle de pedidos continua 'Falta pesar' nos 3, mesmo depois de abrir a tela. A loja 1, pesada com internet, está certa.",
+   "esperado": "o mesmo lote contado igual nas três telas",
+   "obtido": "Controle de pedidos diz que falta pesar",
+   "evidencia": ".tribunal/cenarios/C2-R02/turno-9-lote-pesado-sem-internet-e-controle.json, passos 36 a 38 (rastro: scratchpad snapG/.tribunal/evidencias/20261227-145230-…turno-9…); cpAtualizar (cpedidos.js:71) sai quando o turno já não está na tela",
+   "sugestao": "ao guardar no Histórico a versão que chegou depois do fechamento, refazer também as linhas desse dia no Controle"
+  },
+  {
+   "id": "F-506",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Conferir (dois PCs mudaram o mesmo lugar): mostra '…' no lugar do que saiu, texto cru da nota com várias linhas e peso com ponto no lugar da vírgula",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T14:57:19.895Z",
+   "atualizado": "2026-12-27T14:57:19.895Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T14:57:19.895Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "'Contagem 14/12: ficou …, o outro era …' não diz o que se perdeu. 'Expedição 14/12, loja 1 (nota): ficou Memória do app 14/12/2026 Lote 1: LING TOSCANA…' é texto que o app escreveu, ninguém digitou. 'ficou 104.2, o outro era 203.08': ponto no lugar da vírgula, e nenhum dos dois é o certo (era a soma). Duas pessoas pesando duas lojas deixam 'Conferir 4 lançamentos', nenhum deles uma disputa de verdade.",
+   "esperado": "dizer quem lançou o quê, em números com vírgula, e só o que uma pessoa digitou",
+   "obtido": "lista que a pessoa não consegue conferir",
+   "evidencia": ".tribunal/cenarios/C2-R02/turno-4-pesagem-a-dois.json e turno-5-contagem-e-empilhador-a-dois.json: lista Conferir ao fim de cada um; jtValor e jtOnde em juntar.js",
+   "sugestao": "deixar contas automáticas (kg, lotes, nota) fora da lista e escrever nome e número das linhas de lista"
+  },
+  {
+   "id": "F-507",
+   "tipo": "falha",
+   "tela": "painel",
+   "titulo": "PC desatualizado parado no Painel (só ver) faz a nuvem gravar sem parar e não mostra o que os outros lançam",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T14:57:19.994Z",
+   "atualizado": "2026-12-27T14:57:43.989Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T14:57:19.994Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T14:57:43.989Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "Mesmo problema do F-498, registrado em paralelo e já corrigido na branch. Fica o roteiro turno-11-pc-antigo-parado-no-painel.json, que mede também se o PC antigo vê o lançamento (passo 14); rodei só na cópia congelada, sem a correção."
+    }
+   ],
+   "detalhe": "Doca no app publicado, com o encarregado parado no Painel; um lançamento só, na sala. Sem ninguém mexer, em cerca de 10 minutos do app: 754 leituras e 60 gravações, e a doca não vê o lançamento. Medido em tempo de verdade: 4 gravações por minuto, contra 0 sem PC antigo. Nada se perde nos PCs novos. Com a doca atualizada: 0 gravações e o lançamento aparece. Na tela Expedição, que a pessoa edita, o PC antigo não faz isso.",
+   "esperado": "nuvem quieta quando ninguém mexe",
+   "obtido": "gravação sem parar até o PC ser atualizado",
+   "evidencia": ".tribunal/cenarios/C2-R02/turno-11-pc-antigo-parado-no-painel.json, passos 13 e 14 (rastro: scratchpad snapG/.tribunal/evidencias/20261227-144700-…turno-11…), com --velha publicada",
+   "sugestao": "atualizar todos os PCs no mesmo dia da publicação; no app novo, não regravar quando o que voltou do PC antigo é igual ao que ele já tinha"
+  },
+  {
+   "id": "F-508",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Nuvem: com cinco aparelhos em uso as leituras passam do que cabe num turno de 8 horas do plano grátis (128 por minuto; cabem 104)",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T14:57:20.092Z",
+   "atualizado": "2026-12-27T14:57:20.092Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T14:57:20.092Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Medido em tempo de verdade, 1 minuto, 5 aparelhos, um lançamento a cada 20 s: 128 leituras, 3 gravações (duas medições iguais). Parados, no 1º minuto: 100 leituras. 3 aparelhos parados: 70. Conta: 50.000 leituras por dia ÷ 128 = cerca de 6 h 30 de uso seguido. O minuto foi estendido para o turno inteiro por conta: não rodei 8 horas, e não medi a parte em que o app fica mais lento sem uso (depois de 3 minutos). O robô conta 1 leitura a mais por pedido, a da regra de acesso; falta comparar com o painel do Google.",
+   "esperado": "caber no plano grátis (decisão v0.29.46: ritmo de 5 a 20 s para isso)",
+   "obtido": "acima do limite se o uso for seguido",
+   "evidencia": ".tribunal/cenarios/C2-R02/turno-12-gasto-da-nuvem-com-cinco-aparelhos.json, passo 19 (rastro: scratchpad snapG/.tribunal/evidencias/20261227-145441-…turno-12…)",
+   "sugestao": "olhar o painel de uso do Google depois da 1ª noite; se passar, espaçar a pergunta com 4 ou mais aparelhos"
+  },
+  {
+   "id": "F-509",
+   "tipo": "falha",
+   "tela": "pontuacao",
+   "titulo": "Pontos: loja sem nenhum lote pesado dá ao conferente do peso todos os lotes do pedido; ao pesar o 1º lote, os pontos dele caem",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T14:57:56.995Z",
+   "atualizado": "2026-12-27T14:57:56.995Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T14:57:56.995Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Pedido de exemplo, loja 1 com 4 lotes de peso no nome de SEVERO. Nada pesado em loja nenhuma: SEVERO 96 pontos (53 pallets + 43 lotes). Pesados os 2 lotes da loja 1: 94 (a loja 1 passa de 4 para 2 lotes). Num turno fechado com lote por pesar isso fica: no turno 2, as lojas 12, 15, 20, 21, 29 e 31, que ninguém pesou, dão 4 pontos cada, e a loja 3, com 1 lote pesado, dá 1.",
+   "esperado": "quem pesou mais não pode ter menos pontos do que quem não pesou: contar só lote pesado, ou o pedido inteiro nos dois casos (decisão do dono)",
+   "obtido": "loja não pesada vale 4 pontos; loja com 1 de 4 lotes pesados vale 1",
+   "evidencia": "conta à mão: turno-2-noite-inteira.json, passos 70 a 74 (SEVERO 69,1 = 7,10 + 29 pallets + 33 lotes, sendo 24 de lojas sem peso) e turno 4 com um lançamento depois do outro (96 → 94); pontos.js:97, lotes = r.lotes || total da coluna Pesos",
+   "sugestao": "perguntar ao dono qual das duas contas vale"
   }
  ],
  "decisoes": [
