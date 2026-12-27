@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T17:33:59.349Z",
+ "atualizado": "2026-12-27T17:48:45.958Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -26035,7 +26035,7 @@
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-27T14:57:20.092Z",
-   "atualizado": "2026-12-27T15:49:49.327Z",
+   "atualizado": "2026-12-27T17:48:45.865Z",
    "historico": [
     {
      "quando": "2026-12-27T14:57:20.092Z",
@@ -26050,6 +26050,12 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "de 128 para 68 leituras por minuto com 5 aparelhos (medido em tempo real): a pergunta sem folga ja traz a mudanca junto e a lista inteira passou de 3 para 5 minutos"
+    },
+    {
+     "quando": "2026-12-27T17:48:45.865Z",
+     "status": "corrigido",
+     "por": "claude",
+     "nota": "Correção da nota anterior: a lista inteira continua de 3 em 3 minutos. Com 5 minutos os outros aparelhos demoravam a ver o que um PC com o app antigo lançou (turno 2 falhava 5 de 9; com 3 minutos, 17 de 18 e depois 11 de 12 sem perda). Medida final: 65 leituras por minuto com 5 aparelhos."
     }
    ],
    "detalhe": "Medido em tempo de verdade, 1 minuto, 5 aparelhos, um lançamento a cada 20 s: 128 leituras, 3 gravações (duas medições iguais). Parados, no 1º minuto: 100 leituras. 3 aparelhos parados: 70. Conta: 50.000 leituras por dia ÷ 128 = cerca de 6 h 30 de uso seguido. O minuto foi estendido para o turno inteiro por conta: não rodei 8 horas, e não medi a parte em que o app fica mais lento sem uso (depois de 3 minutos). O robô conta 1 leitura a mais por pedido, a da regra de acesso; falta comparar com o painel do Google.",
@@ -26159,7 +26165,7 @@
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2026-12-27T17:33:46.486Z",
-   "atualizado": "2026-12-27T17:33:59.262Z",
+   "atualizado": "2026-12-27T17:48:45.958Z",
    "historico": [
     {
      "quando": "2026-12-27T17:33:46.486Z",
@@ -26174,6 +26180,12 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "usa a lista TURNO_NOTAS; teste automático falha antes e passa depois"
+    },
+    {
+     "quando": "2026-12-27T17:48:45.958Z",
+     "status": "corrigido",
+     "por": "claude",
+     "nota": "60 turnos ao acaso com o processador lotado de propósito (sementes 9001 a 9004): 716 lançamentos, nenhum perdido. Em 3 turnos com um PC no app publicado, ele demorou mais que o limite para mandar o que tinha; não se repetiu em 12 tentativas e nada se perdeu."
     }
    ],
    "detalhe": "jtTurnoCheio olhava 8 dos 18 lugares onde o turno guarda lançamento (faltavam ressuprimento, conferentes, ajuda, notas, loja extra). Turno sem pedido e só com um desses era tratado como vazio e não ia para o Histórico.",

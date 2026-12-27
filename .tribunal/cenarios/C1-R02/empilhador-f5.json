@@ -131,7 +131,7 @@
   },
   {
    "conferir": {
-    "js": "location.hash === '#empilhador' && S.desceu['1222732'] === 'WASHINGTON' && S.desceu['1120924'] === 'CRISTOVAO' && JSON.stringify(S.desceuMais['1120924']) === JSON.stringify([{ n: 'KLEBER', p: 2 }]) && S.emp['1222732'] === 1 && S.emp['1120924'] === 1"
+    "js": "location.hash === '#empilhador' && S.desceu['1222732'] === 'WASHINGTON' && S.desceu['1120924'] === 'CRISTOVAO' && JSON.stringify(S.desceuMais['1120924'].map(x => ({ n: x.n, p: x.p }))) === JSON.stringify([{ n: 'KLEBER', p: 2 }]) && S.emp['1222732'] === 1 && S.emp['1120924'] === 1"
    }
   },
   {
