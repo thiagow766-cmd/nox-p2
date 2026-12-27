@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 27/12/2026, 08:04 · app v0.29.41 · ciclo 2 · 509 achado(s), 30 decisão(ões), 725 teste(s) salvos
+Atualizada em 27/12/2026, 08:08 · app v0.29.41 · ciclo 2 · 510 achado(s), 30 decisão(ões), 725 teste(s) salvos
 
 ## Onde paramos
 
@@ -160,7 +160,7 @@ Atualizada em 27/12/2026, 08:04 · app v0.29.41 · ciclo 2 · 509 achado(s), 30 
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
 | F-489 | baixa | Pesagem | não funciona como deveria | Pesagem: com Enter rápido ou segurado, o aviso de erro vai juntando "Agora: Loja destino 2. Agora: Loja destino 3…" e não sai da tela | corrigido | C2-R01 |
 
-## A validar pelo Juiz (8)
+## A validar pelo Juiz (9)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -172,6 +172,7 @@ Atualizada em 27/12/2026, 08:04 · app v0.29.41 · ciclo 2 · 509 achado(s), 30 
 | F-403 | média | Segurança e login | acréscimo para ficar mais eficiente | Tela de início e tela de entrar: dizer o que está guardado neste aparelho (turno, hora da última gravação, cópia) e, se o turno sumiu, oferecer a cópia ali | a-validar | C2-R01 |
 | F-404 | média | Segurança e login | acréscimo para ficar mais eficiente | Tela de entrar: voltar ao campo em que a pessoa estava, avisar Caps Lock, ter 'Mostrar senha' e dizer quantos segundos faltam na espera | a-validar | C2-R01 |
 | F-490 | média | Pesagem | acréscimo para ficar mais eficiente | Pesagem: tara do palete em branco passa como "ok", e nem o "Conferir antes de gerar" avisa que o palete entrou no líquido | a-validar | C2-R01 |
+| F-491 | média | Banco de tara e paletização | não funciona como deveria | Backup do Drive não leva os turnos guardados por inteiro, e a tela não avisa | a-validar | - |
 
 ## Abertos (10)
 

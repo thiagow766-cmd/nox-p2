@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T11:04:09.354Z",
+ "atualizado": "2026-12-27T11:08:10.041Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -25246,13 +25246,19 @@
    "origem": "usuario",
    "rodada": null,
    "criado": "2026-12-27T11:00:49.586Z",
-   "atualizado": "2026-12-27T11:00:49.586Z",
+   "atualizado": "2026-12-27T11:08:09.939Z",
    "historico": [
     {
      "quando": "2026-12-27T11:00:49.586Z",
      "status": "a-validar",
      "por": "usuario",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T11:08:09.939Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "Simulado (sim5, v0.29.45): restaurar no PC atrasado o backup feito no outro PC traz a Expedição toda. Com internet, porém, o PC atrasado sobe também os turnos completos do mês e o outro PC perde os dele ao entrar; sem internet nada sobe e nada se perde. O conserto precisa cobrir turnos-AAAA-MM, não só dia e cadastros."
     }
    ],
    "detalhe": "Relato do dono (27/12): no PC pessoal a Expedição vai só até o dia 14; o PC do trabalho deve ter até o turno de 23 para 24. Simulado com nuvem de mentira na v0.29.45: trabalho com 24 dias e sem acesso à nuvem; o PC pessoal baixa 14 dias e, só de abrir e entrar, já grava dia, cad e seg na nuvem com hora nova; quando o trabalho entra com a nuvem de volta, nuvemPuxar troca o cadastro inteiro e fica com 14 dias, sem aviso. Com 700 ms ou 2 s de demora na internet, o PC atrasado também apaga da nuvem os dias que o trabalho já tinha mandado.",
@@ -25339,6 +25345,28 @@
    "obtido": "43 lotes certos, todos com palete de 30 kg e tara em branco: 43 ok, 0 no \"Conferir antes de gerar\", 0 no Painel, líquido do dia 9.200 kg para 7.960 pedidos. Na 8b94349, 5 eram acusados.",
    "evidencia": ".tribunal/evidencias/C2-R01-juiz/4ff284e/semtara.js",
    "sugestao": "Uma linha só no \"Conferir antes de gerar\": \"N lotes sem tara do palete\", sem travar."
+  },
+  {
+   "id": "F-491",
+   "tipo": "falha",
+   "tela": "cadastros",
+   "titulo": "Backup do Drive não leva os turnos guardados por inteiro, e a tela não avisa",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "claude",
+   "rodada": null,
+   "criado": "2026-12-27T11:08:10.040Z",
+   "atualizado": "2026-12-27T11:08:10.040Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T11:08:10.040Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "O arquivo NOX-P2_backup_AAAA-MM-DD.json que vai para o Drive tem o turno aberto e os cadastros (Expedição, Controle, médias), mas não os turnos completos do Histórico. Quem restaura só pelo Drive perde as cópias completas dos turnos. O backup baixado à mão pergunta quais meses levar.",
+   "evidencia": "drive.js sincronizarDrive chama segEnvelope sem os turnos; sim5"
   }
  ],
  "decisoes": [
