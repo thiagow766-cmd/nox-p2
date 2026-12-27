@@ -22,11 +22,12 @@ const JT_LISTAS = [
   [/^S\/recs$/, r => [r.pre, r.dest, r.cod, r.atac || ''].join('|')], [/^S\/fora$/, r => r.id || jtTxt(r)], [/^S\/(excl|ajuda|lojasExtra)$/, jtTxt], [/^S\/dec\/[^/]+\/ns$/, jtTxt],
   [/^M\/div$/, r => r.id || jtTxt(r)], [/^M\/cp$/, r => [r[0], r[4], r[5], r[6]].join('|')], [/^M\/hist$/, r => r.turno], [/^M\/hm$/, r => [r[0], r[1], r[3]].join('|')],
   [/^M\/banco\/[^/]+$/, r => [String(r.forn || '').trim().toUpperCase(), r.cx, r.pcs, r.te].join('|')], [/^M\/exp\/(equipe|saiu|lojas)$/, jtTxt],
-  [/^M\/inv\/hist$/, r => r.data || r.id || jtTxt(r)], [/^M\/inv\/atual\/linhas$/, r => r.cod || jtTxt(r)],
+  [/^M\/inv\/hist$/, r => r.data || r.id || jtTxt(r)], [/^M\/inv\/(atual|hist\/[^/]+)\/linhas$/, r => r.id || r.cod || jtTxt(r)],   // F-503: cada pallet tem o seu número; dois pallets do mesmo produto continuam dois
+  [/^M\/contagem\/[^/]+\/fech$/, r => r.id || jtTxt(r)], [/^M\/rend\/hist$/, r => r.id || jtTxt(r)], [/^S\/desceuMais\/[^/]+$/, r => r.id || jtTxt(r)],   // F-500, F-502, F-501
   [/^M\/pontosCfgHist$/, jtTxt, 'soma'], [/^M\/disputas$/, r => r.id, 'soma'], [/^U\/usuarios$/, r => r.id], [/^U\/log$/, jtTxt, 'soma'], [/^T$/, r => r.id]
 ];
 /* Conjuntos que só fazem sentido inteiros: misturar a caixa de uma tara com a embalagem de outra daria uma tara que não existe. */
-const JT_INTEIRO = /^S\/dec\/[^/]+\/(tara|porLoja\/[^/]+)$|^M\/medias\/[^/]+$|^M\/memHist\/[^/]+$|^M\/hist\/|^M\/cp\/|^M\/hm\/|^M\/banco\/[^/]+\/|^T\/|^U\/rec$|^U\/usuarios\/[^/]+\/_chaves$/;
+const JT_INTEIRO = /^S\/dec\/[^/]+\/(tara|porLoja\/[^/]+)$|^M\/medias\/[^/]+$|^M\/memHist\/[^/]+$|^M\/hist\/|^M\/rend\/hist\/|^M\/cp\/|^M\/hm\/|^M\/banco\/[^/]+\/|^T\/|^U\/rec$|^U\/usuarios\/[^/]+\/_chaves$/;
 const jtLista = p => JT_LISTAS.find(x => x[0].test(p));
 /** Linhas com chave; repetida ganha um número (duas linhas iguais continuam duas). */
 function jtPorChave(L, fn) { const o = new Map(), n = {}; (L || []).forEach(x => { const k = String(fn(x)), i = n[k] = (n[k] || 0) + 1; o.set(i > 1 ? k + '#' + i : k, x); }); return o; }
@@ -38,7 +39,7 @@ function jtUm(b, m, t, p, C) {
   else { if (C.temBase && jtIgual(t, b)) return m; if (t === undefined) return m; if (m === undefined) return t; }
   if (!JT_INTEIRO.test(p)) {
     if (jtObj(m) && jtObj(t)) return jtCampos(jtObj(b) ? b : {}, m, t, p, C);
-    if (Array.isArray(m) && Array.isArray(t)) { const L = jtLista(p); if (L) return jtLinhas(Array.isArray(b) ? b : [], m, t, p, L, C); }
+    if (Array.isArray(m) && Array.isArray(t)) { if (JT_CAMINHOES.test(p)) return jtCaminhoes(Array.isArray(b) ? b : [], m, t, p, C); if (JT_VIAGENS.test(p)) return jtViagens(Array.isArray(b) ? b : [], m, t, p, C); const L = jtLista(p); if (L) return jtLinhas(Array.isArray(b) ? b : [], m, t, p, L, C); }
   }
   // o mesmo lugar com dois valores
   if (!C.confia && C.temBase && jtIgual(m, b)) { if (C.velha) { C.perdeu++; return m; } C.disputas.push({ p, ficou: t, saiu: m, antigo: 1 }); return t; }   // app antigo gravou por cima: não dá para saber se a pessoa viu o valor de antes, então ele fica na lista
@@ -52,6 +53,16 @@ function jtLinhas(b, m, t, p, L, C) {
   const B = jtPorChave(b, L[1]), A = jtPorChave(m, L[1]), T = jtPorChave(t, L[1]), r = [], soma = L[2] === 'soma';
   const um = k => { const v = soma ? (A.has(k) ? A.get(k) : T.get(k)) : jtUm(B.get(k), A.get(k), T.get(k), p + '/' + k, C); if (v !== undefined) r.push(v); };
   T.forEach((x, k) => um(k)); A.forEach((x, k) => { if (!T.has(k)) um(k); }); return r;
+}
+
+/* As viagens da Contagem não têm número: valem pelo lugar (2ª viagem, 3º caminhão). F-500: dois PCs que puseram caminhões
+   diferentes no mesmo lugar vazio ficam com os dois; o deste PC vai para o próximo lugar vago. */
+const JT_VIAGENS = /^M\/contagem\/[^/]+\/viagens$/, JT_CAMINHOES = /^M\/contagem\/[^/]+\/viagens\/\d+$/;
+function jtViagens(b, m, t, p, C) { const r = []; for (let i = 0; i < Math.max(m.length, t.length); i++) { const v = jtUm(b[i], m[i], t[i], p + '/' + i, C); if (v !== undefined) r.push(v); } return r; }
+function jtCaminhoes(b, m, t, p, C) {
+  const r = [], sobra = [], tem = x => !!x && [x.cam, x.lojas].some(y => String(y || '').trim()), cam = x => String(x.cam || '').replace(/\W/g, '').toUpperCase();
+  for (let i = 0; i < Math.max(m.length, t.length); i++) { const novo = !tem(b[i]) && tem(m[i]) && tem(t[i]) && !jtIgual(m[i], t[i]) && !(cam(m[i]) && cam(m[i]) === cam(t[i])); if (novo) sobra.push(m[i]); const v = novo ? t[i] : jtUm(b[i], m[i], t[i], p + '/' + i, C); if (v !== undefined) r.push(v); }
+  sobra.filter(x => !r.some(y => jtIgual(x, y))).forEach(x => { const k = r.findIndex(y => !tem(y)); if (k >= 0) r[k] = x; else r.push(x); }); return r;
 }
 
 /* ---------- dias inteiros: o que nunca some em lote ---------- */
@@ -88,14 +99,16 @@ function jtOrdem(M) {
 
 /* ---------- cada tipo de dado ---------- */
 const jtSem = (o, k) => { const r = Object.assign({}, o); k.forEach(x => delete r[x]); return r; };
-/** Cadastros (M). x: { b, m, t, confia, antiga: gravada por app sem o registro de versões, prefere }. M.drive é de cada PC e não se mistura. */
+/** O que é de cada PC e não vai para a nuvem: o controle do Drive e o cálculo que está sendo digitado no Rendimento (dois rascunhos misturados dariam uma peça que não existe; os salvos vão para todos). */
+function jtSoDados(o) { if (!o) return o; const r = jtSem(o, ['drive', 'bkIgnorar']); if (r.rend && r.rend.atual !== undefined) r.rend = jtSem(r.rend, ['atual']); return r; }
+/** Cadastros (M). x: { b, m, t, confia, antiga: gravada por app sem o registro de versões, prefere }. */
 function jtCadastros(x) {
-  const f = o => o && jtSem(o, ['drive', 'bkIgnorar']), b = f(x.b), m = f(x.m), t = f(x.t), uM = jtUltimoDia(m), uT = jtUltimoDia(t), C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], perdeu: 0 };
+  const f = jtSoDados, b = f(x.b), m = f(x.m), t = f(x.t), uM = jtUltimoDia(m), uT = jtUltimoDia(t), C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], perdeu: 0 };
   C.velha = !C.confia && !!b && (uT < uM || jtFaltam(b, t) > 0); C.prefere = uM !== uT ? (uM > uT ? 'aqui' : 'la') : x.prefere || 'la';
   const v = jtOrdem(jtCampos(b || {}, m, t, 'M', C)); let voltou = 0;
   // nem com a versão certa um lote de dias some: dois dias ou mais que faltam de um lado voltam
   if (C.confia) voltou = Math.max(jtDiasDeVolta(v, m, 2), jtDiasDeVolta(v, t, 2));
-  if (x.m.drive) v.drive = x.m.drive; else if (x.t.drive) v.drive = x.t.drive; if (x.m.bkIgnorar) v.bkIgnorar = x.m.bkIgnorar;
+  if (x.m.drive) v.drive = x.m.drive; else if (x.t.drive) v.drive = x.t.drive; if (x.m.bkIgnorar) v.bkIgnorar = x.m.bkIgnorar; if ((x.m.rend || {}).atual) v.rend = Object.assign({}, v.rend, { atual: x.m.rend.atual });
   return { v, disputas: C.disputas, perdeu: C.perdeu, velha: C.velha, voltou };
 }
 function jtFaltam(b, t) { const B = jtDias(b), T = jtDias(t); let n = 0; Object.keys(B).forEach(k => { const s = new Set(T[k]); n += B[k].filter(d => !s.has(d)).length; }); return n; }
@@ -136,12 +149,19 @@ const JT_EXP = { sep: 'separador', atac: 'atacado', fifo: 'FIFO', conf: 'confere
 function jtOnde(p) {
   const [r, a, b, c, d, e] = p.split('/'), dia = x => String(x || '').slice(8, 10) + '/' + String(x || '').slice(5, 7);
   if (r === 'S') { if (/^(peso|dec|obs|emp)$/.test(a) && typeof undoDesc === 'function') { let t = ''; try { t = undoDesc([{ p: p.split('/') }]); } catch (er) {} return t ? (a === 'peso' ? 'Pesagem: ' : 'Separação: ') + String(t).replace(/^\s+/, '') : a === 'peso' ? 'Pesagem: ' + b : ''; }
-    return { colab: 'Colaborador da loja ' + b, turno: 'Data do turno', desceu: 'Empilhador: caixas que desceram', recs: 'Pedido' }[a] || ''; }
-  if (r !== 'M') return ''; if (a === 'exp' && b === 'dias' && d === 'L') return 'Expedição ' + dia(c) + ', loja ' + e + (p.split('/')[6] ? ' (' + (JT_EXP[p.split('/')[6]] || p.split('/')[6]) + ')' : '');
-  if (a === 'contagem') return 'Contagem ' + dia(b) + (d ? ', loja ' + d : ''); if (a === 'div') return 'Divergências'; if (a === 'pontosCfg') return 'Regra dos pontos'; if (a === 'pal') return 'Paletização, produto ' + b; if (a === 'medias') return 'Média de peso, produto ' + b; if (a === 'cargos') return 'Permissões do cargo ' + b; if (a === 'inv') return 'Inventário';
+    return { colab: 'Colaborador da loja ' + b, turno: 'Data do turno', desceu: 'Empilhador: caixas que desceram', desceuMais: 'Empilhador: ressuprimento do produto ' + b, recs: 'Pedido' }[a] || ''; }
+  if (r !== 'M') return ''; if (a === 'exp' && b === 'dias' && d === 'L') return /^(arqs|nota|lotes)$/.test(p.split('/')[6] || '') ? '' : 'Expedição ' + dia(c) + ', loja ' + e + (p.split('/')[6] ? ' (' + (JT_EXP[p.split('/')[6]] || p.split('/')[6]) + ')' : '');
+  if (a === 'contagem') return 'Contagem ' + dia(b) + (c === 'viagens' ? ', ' + (Number(d) + 1) + 'ª viagem' + (e ? ', ' + (Number(e) + 1) + 'º caminhão' : '') : c === 'fech' ? ', frigorífico' : c === 'confCracha' ? ', crachá de quem conferiu' : d ? ', loja ' + d : '');
+  if (a === 'rend') return b === 'hist' ? 'Rendimento, cálculo salvo' : 'Rendimento'; if (a === 'div') return 'Divergências'; if (a === 'pontosCfg') return 'Regra dos pontos'; if (a === 'pal') return 'Paletização, produto ' + b; if (a === 'medias') return 'Média de peso, produto ' + b; if (a === 'cargos') return 'Permissões do cargo ' + b; if (a === 'inv') return 'Inventário';
   return '';
 }
-const jtValor = v => v === undefined || v === null || v === '' ? '(vazio)' : typeof v === 'object' ? Object.values(v).filter(x => typeof x !== 'object' && x !== '').join(' · ').slice(0, 60) || '…' : String(v).slice(0, 60);
+/** O valor como a pessoa lê: vírgula no número, só a primeira linha do texto, sem o código de controle da linha. */
+function jtValor(v) {
+  if (v === undefined || v === null || v === '') return '(vazio)'; if (typeof v === 'number') return v.toLocaleString('pt-BR', { maximumFractionDigits: 3 }); if (typeof v === 'boolean') return v ? 'marcado' : 'desmarcado';
+  if (typeof v !== 'object') { const L = String(v).trim().split('\n'); return L[0].slice(0, 60) + (L.length > 1 || L[0].length > 60 ? ' (e mais)' : ''); }
+  const t = (Array.isArray(v) ? v : Object.keys(v).filter(k => !/^(id|auto|man|em|por|k)$/.test(k)).map(k => v[k])).filter(x => jtCheio(x)); if (!t.length) return '(vazio)';
+  const s = t.filter(x => typeof x !== 'object').map(jtValor).join(' · '); return s ? s.slice(0, 60) : t.length + (t.length === 1 ? ' item' : ' itens');
+}
 
 /* ---------- mudanças pequenas: o que vai de um PC para o outro (27/12) ----------
    Em vez de mandar tudo a cada lançamento, vai só a lista de passos que leva a versão de antes à de agora:

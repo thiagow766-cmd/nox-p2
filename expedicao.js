@@ -396,9 +396,10 @@ function somarSemTrocar(antigo, novo) {
 }
 /** Célula ainda ligada à Separação (valor automático). */
 function celAuto(d, l, k) { const a = ((expDia(d) || {}).auto || {})[l]; if (!a) return false; const r = expLinha(expDia(d), l); return k === 'kg' ? !vaz(r.kg) && r.kg === a.kg : !!r[k] && normE(r[k]) === normE(a[k] || ''); }
+let expSyncJa = () => {};   // faz agora a atualização que estava esperando (F-504: antes da foto da tela "só ver"; F-499: antes do Novo dia)
 (function () { // toda mudança no turno (Triagem, Separação, Pesagem…) atualiza a Expedição do dia
-  const m0 = mudou; let t = null;
-  mudou = function () { m0.apply(this, arguments); clearTimeout(t); t = setTimeout(() => { if (syncExpTurno()) salvar(); }, 400); };
+  const m0 = mudou; let t = null; const roda = () => { t = null; if (syncExpTurno()) salvar(); };
+  mudou = function () { m0.apply(this, arguments); clearTimeout(t); t = setTimeout(roda, 400); }; expSyncJa = () => { if (t) { clearTimeout(t); roda(); } };
 })();
 /** O Word da memória escreve o ponto como decimal ("1520.080"); arquivos à mão podem vir com vírgula ("1.520,080"). */
 function pesoDoWord(v) {

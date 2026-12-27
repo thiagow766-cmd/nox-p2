@@ -136,8 +136,9 @@ function divFotosHtml() {
 }
 function divFotosDesenhar() { const el = $('dvFotosBox'); if (el) el.innerHTML = divFotosHtml(); }
 function divFotoVer(src) { const w = document.createElement('div'); w.className = 'dvFotoGr'; w.innerHTML = '<img alt="Foto da divergência">'; w.firstChild.src = src; w.addEventListener('click', () => w.remove()); document.body.appendChild(w); }
+const divId = () => 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);   // dois PCs podem lançar no mesmo instante
 function abrirDiv(x, manter) {
-  const novo = !x; x = x ? Object.assign({}, x) : Object.assign({ id: 'd' + Date.now().toString(36), dRec: isoHoje(), tipo: 'Peso', status: 'Aberta' }, manter || {}); divEdit = x;
+  const novo = !x; x = x ? Object.assign({}, x) : Object.assign({ id: divId(), dRec: isoHoje(), tipo: 'Peso', status: 'Aberta' }, manter || {}); divEdit = x;
   const cp = cpEnvios(), gm = gtinMapa(), codsCp = new Set(cp.map(c => c.cod)), cods = Object.keys(gm).filter(g => codsCp.has(gm[g].cod)).map(g => [g, gm[g].prod]).slice(0, 600);
   if (!x.gtin && x.cod) x.gtin = gtinDeCod(x.cod);
   const fld = (id, rot, v, extra, cls) => '<label class="f">' + rot + '<input class="in' + (cls ? ' ' + cls : '') + '" data-df="' + id + '" value="' + esc(vaz(v) ? '' : v) + '"' + (extra || '') + '></label>';
@@ -287,13 +288,13 @@ function importarDivXlsx(buf) {
   const eram = new Set(L), novas = [], mesma = (x, y, semTipo) => { if (y.nf !== x.nf || y.loja !== x.loja || y.dRec !== x.dRec || (!semTipo && (canonDiv('tipo', y.tipo) || y.tipo) !== x.tipo)) return false; const yg = s_(y.gtin), yc = s_(y.cod);
     return yg && x.gtin ? yg === x.gtin : yc && x.cod ? yc === x.cod : s_(y.prod) === x.prod; };
   v.slice(1).forEach(r => { const loja = codN(r[2]), g3 = codN(r[3]), gtin = ehG ? g3 : '', cod = ehG ? (codN(r[24]) || (gm[g3] ? gm[g3].cod : '')) : g3; if (!loja && !g3 && !s_(r[1]).trim()) return;
-    const x = { id: 'd' + Date.now().toString(36) + n, dRec: dt(r[0]), nf: s_(r[1]).trim(), loja, cod, gtin, prod: s_(r[4]).trim(), tipo: canonDiv('tipo', r[5]) || 'Peso', turno: dt(r[6]), forn: s_(r[9]).trim(), env: s_(r[10]) === '' ? '' : n_(r[10]), un: s_(r[11]).trim(), rec: s_(r[12]) === '' ? '' : n_(r[12]), bal: s_(r[15]).trim(), pesou: s_(r[16]).trim(), sep: s_(r[17]).trim(), conf: s_(r[18]).trim(), status: s_(r[19]).trim() || 'Aberta', link: s_(r[20]).trim(), obs: s_(r[22]).trim() };
+    const x = { id: divId(), dRec: dt(r[0]), nf: s_(r[1]).trim(), loja, cod, gtin, prod: s_(r[4]).trim(), tipo: canonDiv('tipo', r[5]) || 'Peso', turno: dt(r[6]), forn: s_(r[9]).trim(), env: s_(r[10]) === '' ? '' : n_(r[10]), un: s_(r[11]).trim(), rec: s_(r[12]) === '' ? '' : n_(r[12]), bal: s_(r[15]).trim(), pesou: s_(r[16]).trim(), sep: s_(r[17]).trim(), conf: s_(r[18]).trim(), status: s_(r[19]).trim() || 'Aberta', link: s_(r[20]).trim(), obs: s_(r[22]).trim() };
     if (ehG && dt(r[25])) x.resolvido = dt(r[25]);
     novas.push(x); });
   const casar = f => { for (let k = 0; k < novas.length; k++) { const y = [...eram].find(y => f(novas[k], y)); if (y) { eram.delete(y); novas.splice(k--, 1); rep++; } } };
   const qtd = (x, y) => s_(y.env) === s_(x.env) && s_(y.rec) === s_(x.rec);
   casar((x, y) => mesma(x, y) && qtd(x, y)); casar((x, y) => mesma(x, y)); casar((x, y) => (s_(x.env) !== '' || s_(x.rec) !== '') && mesma(x, y, true) && qtd(x, y));   // a última: o Tipo foi corrigido no app (F-405); sem quantidade nenhuma não dá para saber, entra como outra (F-437)
-  novas.forEach(x => { x.id = 'd' + Date.now().toString(36) + n; L.push(x); n++; });
+  novas.forEach(x => { x.id = divId(); L.push(x); n++; });
   salvar(); return { n, rep };
 }
 

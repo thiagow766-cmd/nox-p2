@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 27/12/2026, 11:57 · app v0.29.46 · ciclo 2 · 532 achado(s), 30 decisão(ões), 725 teste(s) salvos
+Atualizada em 27/12/2026, 12:11 · app v0.29.46 · ciclo 2 · 532 achado(s), 31 decisão(ões), 725 teste(s) salvos
 
 ## Onde paramos
 
@@ -613,6 +613,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | D-028 | 27/12/2026 | Fechar com Esc a pergunta do turno e apertar F5 faz ela voltar: fica como está. | dono | Respondido em 27/12/2026 na lista de perguntas | F-453 |
 | D-029 | 27/12/2026 | As bibliotecas de PDF, planilha e 3D ficam guardadas dentro do app, nas mesmas versões. | dono | Respondido em 27/12/2026 na lista de perguntas | S-015 |
 | D-030 | 27/12/2026 | O histórico antigo do GitHub não será reescrito. | dono | Respondido em 27/12/2026 na lista de perguntas | S-013 |
+| D-031 | 27/12/2026 | Skill Pandora pedida pelo dono em 27/12: bateria completa com quatro linhas, invasores, programadores, quatro tribunais e decisão do dono item por item. O Tribunal continua para uma tela só, reteste e memória; as duas usam a mesma memória. Medida de partida: a bateria automática pegou 4 de 40 defeitos plantados (semente 1, v0.29.46). | dono | pedido do dono |  |
 
 ## Testes salvos (último resultado)
 

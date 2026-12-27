@@ -245,7 +245,7 @@ function normNomes(txt) {
 // ressuprimento: + adiciona a linha "NOME desceu mais N pallets"; × tira
 $('v-empilhador').addEventListener('click', e => {
   const a = e.target.closest('[data-dmadd]'), x = e.target.closest('[data-dmx]');
-  if (a) { S.desceuMais = S.desceuMais || {}; (S.desceuMais[a.dataset.dmadd] = S.desceuMais[a.dataset.dmadd] || []).push({ n: '', p: '' }); mudou(); desenhar();
+  if (a) { S.desceuMais = S.desceuMais || {}; (S.desceuMais[a.dataset.dmadd] = S.desceuMais[a.dataset.dmadd] || []).push({ id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), n: '', p: '' }); mudou(); desenhar();
     const L = document.querySelectorAll('[data-dmn^="' + CSS.escape(a.dataset.dmadd) + '|"]'); if (L.length) L[L.length - 1].focus(); return; }
   if (x) { const [c, k] = x.dataset.dmx.split('|'), L = (S.desceuMais || {})[c], o = L && L[Number(k)]; if (!o) return;
     // depois de tirar, o cursor vai para o nome de quem desceu o mesmo produto: Enter a mais ali só desce de linha (antes caía no Conferido e marcava)

@@ -119,9 +119,10 @@ function atualizarLinhaInv(i) {
   tr.querySelector('[data-iliq="' + i + '"]').innerHTML = '<b>' + (c.liq === null ? '—' : nf(c.liq, 3)) + '</b>';
   tr.querySelector('[data-ikg="' + i + '"]').textContent = c.kgcx === null ? '—' : nf(c.kgcx, 3);
 }
+const invId = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);   // F-503: cada pallet é um
 function novaLinhaInv(base) {
   const A = invAtual(), r = base ? { cod: base.cod, prod: base.prod, forn: base.forn, bruto: '', cx: base.cx, taraCx: base.taraCx, pcs: base.pcs, te: base.te, taraPal: base.taraPal, obs: '', fornAuto: base.fornAuto || 0, man: Object.assign({}, base.man || {}) } : { cod: '', prod: '', forn: '', bruto: '', cx: '', taraCx: '', pcs: '', te: '', taraPal: '', obs: '', man: {} };
-  if (r.man.prod) r.nomeCopia = 1;
+  r.id = invId(); if (r.man.prod) r.nomeCopia = 1;
   A.linhas.push(r); salvar(); return A.linhas.length - 1;
 }
 function focoInv(i, k) { setTimeout(() => { const el = document.querySelector('#v-inventario [data-ii="' + i + '"][data-ik="' + k + '"]'); if (el) { el.focus(); el.select && el.select(); } }, 20); }
@@ -230,7 +231,7 @@ function importarInvXlsx(buf) {
   const resp = s_((rows[1] || [])[2]).replace(/^Respons[aá]vel:\s*/i, '').trim() || s_((rows[1] || [])[3]).trim();
   const num = v => v === '' || v === null ? '' : (typeof v === 'number' ? v : numInv(v));
   const linhas = rows.slice(ic + 1).filter(r => s_(r[1]).trim() || s_(r[4]).trim()).map(r => {
-    const x = { cod: cod_(s_(r[1]).replace(/\.0$/, '')), prod: s_(r[2]).trim(), forn: s_(r[3]).trim(), bruto: num(r[4]), cx: num(r[5]), taraCx: num(r[6]), pcs: num(r[7]), te: num(r[8]), taraPal: num(r[9]), obs: s_(r[12]).trim(), man: {} };
+    const x = { id: invId(), cod: cod_(s_(r[1]).replace(/\.0$/, '')), prod: s_(r[2]).trim(), forn: s_(r[3]).trim(), bruto: num(r[4]), cx: num(r[5]), taraCx: num(r[6]), pcs: num(r[7]), te: num(r[8]), taraPal: num(r[9]), obs: s_(r[12]).trim(), man: {} };
     // valores que vieram da planilha ficam como digitados (não são trocados pelo banco)
     INV_AUTO.forEach(k => { if (x[k] !== '') x.man[k] = true; });
     return x; });

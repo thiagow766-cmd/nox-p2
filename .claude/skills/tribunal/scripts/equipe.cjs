@@ -68,7 +68,7 @@ function naPagina(o) {
     /* o que a pessoa enxerga agora, sem o menu */
     texto: () => [...document.querySelectorAll('header.topbar, main > section, #modal, #toast, #segTela')].filter(e => !e.hidden && e.getClientRects().length).map(e => e.innerText).join('\n'),
     resumo: async () => { const o = {}, ord = v => Array.isArray(v) ? v.map(ord) : v && typeof v === 'object' ? Object.keys(v).sort().reduce((a, k) => (a[k] = ord(v[k]), a), {}) : v, h = v => { const s = JSON.stringify(ord(v)) || ''; let n = 0; for (let i = 0; i < s.length; i++) n = (n * 31 + s.charCodeAt(i)) | 0; return s.length + ':' + n; }; const d = await Q.aqui();
-      Object.keys(d.S || {}).forEach(k => { o['turno.' + k] = h(d.S[k]); }); Object.keys(d.M || {}).filter(k => k !== 'drive' && k !== 'bkIgnorar').forEach(k => { o['cadastros.' + k] = h(d.M[k]); }); o.turnosGuardados = d.T.map(x => x.id).sort().join(' '); o.pessoas = d.U.map(x => x.nome + ':' + x.cargo).sort().join(' '); return o; }
+      Object.keys(d.S || {}).forEach(k => { o['turno.' + k] = h(d.S[k]); }); Object.keys(d.M || {}).filter(k => k !== 'drive' && k !== 'bkIgnorar').forEach(k => { o['cadastros.' + k] = h(k === 'rend' && d.M[k] ? Object.assign({}, d.M[k], { atual: undefined }) : d.M[k]); }); o.turnosGuardados = d.T.map(x => x.id).sort().join(' '); o.pessoas = d.U.map(x => x.nome + ':' + x.cargo).sort().join(' '); return o; }
   };
 }
 

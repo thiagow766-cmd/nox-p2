@@ -61,6 +61,14 @@ function cpEnviar() {
   const sem = novas.filter(r => r[15] === 'Falta pesar' || r[15] === 'Sem Un/cx').length;
   return { msg: 'Turno ' + t + ' enviado ao Controle de Pedidos (' + novas.length + ' linhas' + (sem ? '; ' + sem + ' ainda sem o enviado — falta pesar ou Un/cx' : '') + (nFora ? '; ' + nFora + ' fora do padrão' : '') + ').', n: novas.length };
 }
+/** Um turno já fechado voltou com lote pesado a mais (o PC estava sem internet): completa as linhas "Falta pesar" daquele dia (F-505, 27/12).
+    Devolve quantas mudaram, ou null se o dia ainda não chegou ao Controle deste PC. Não toca em linha que já tinha o enviado. */
+function cpCompletar(s) {
+  const t = br(s.turno), L = (M.cp || []).filter(r => r[0] === t); if (!L.length) return null; if (!L.some(r => r[15] === 'Falta pesar')) return 0;
+  const antes = S; let N = [], n = 0; try { S = JSON.parse(JSON.stringify(s)); _cache = null; N = linhasControleDia(); } finally { S = antes; _cache = null; }
+  const k = r => [r[4], r[5], r[6], r[7], r[8]].join('|'), novo = new Map(N.filter(r => r[15] !== 'Falta pesar').map(r => [k(r), r]));
+  M.cp = M.cp.map(r => { const x = r[0] === t && r[15] === 'Falta pesar' && novo.get(k(r)); if (!x) return r; n++; return x; }); return n;
+}
 /** A data do turno foi corrigida: as linhas dele saem do dia antigo, e o que outro turno tinha enviado para lá volta (F-381, 26/12). */
 function cpTirarTurno(iso) {
   const t = br(iso), X = S.cpAntes && S.cpAntes.t === t ? S.cpAntes.linhas : []; delete S.cpAntes; S.cpEnviado = '';

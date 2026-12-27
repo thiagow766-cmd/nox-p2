@@ -226,7 +226,7 @@ function adicionarItemPeso() {
     [['Adicionar', 'pri', () => {
       const loja = String(Number(s_($('ipL').value).replace(/\D/g, '')) || ''), ach = acharProduto($('ipP').value), prod = ach ? ach.prod : normE($('ipP').value), kg = contaV($('ipK').value), cod = s_($('ipC').value).trim() || (ach ? ach.cod : '') || ('M' + Date.now().toString(36).toUpperCase());
       if (!loja || loja === '0') { aviso('Informe a loja.', 'bad'); return false; } if (!lojaExiste(loja)) { aviso('A loja ' + loja + ' não está na lista nem no pedido de hoje. Confira o número (ou cadastre em Expedição → Equipe e lojas).', 'bad'); return false; } if (!prod) { aviso('Informe o produto.', 'bad'); return false; } if (!(kg > 0)) { aviso('Informe o pedido em kg.', 'bad'); return false; }
-      const pre = 'PESO-' + Date.now().toString(36).slice(-5).toUpperCase();
+      const pre = 'PESO-' + Date.now().toString(36).slice(-5).toUpperCase() + Math.random().toString(36).slice(2, 4).toUpperCase();
       if ((S.dec[cod] || {}).atac && !S.recs.some(r => r.cod === cod && !r.atac)) separarAtac(cod);   // o código só tinha vindo no atacado: o item de peso começa limpo (F-349)
       S.recs.push({ pre, orig: '5', dest: loja, cod, gtin: ach ? (ach.gtin || cod) : cod, prod, qPed: kg, manual: true, por: quemAgora(), em: new Date().toISOString() });
       const d = dec(cod); if (!d.tipo) d.tipo = 'peso'; mudou(); sepLoja = loja; desenhar(); aviso(prod + ' (' + nf(kg, 1) + ' kg) entrou na loja ' + loja + '. Confira caixas e tara na Triagem.'); }], ['Cancelar', '', null]]);
@@ -279,7 +279,7 @@ function editarFora(id) {
       if (!achado && !/[A-ZÀ-Ú]{3}/i.test(prod)) { aviso('"' + prod + '" não é um nome de produto. Escreva o nome ou escolha da lista.', 'bad'); return false; }
       if ((un > 0 && !Number.isInteger(un)) || (cx > 0 && !Number.isInteger(cx))) { aviso('Caixas e unidades: só número inteiro.', 'bad'); return false; }
       if (!(cx > 0) && !(un > 0)) { aviso('Informe as caixas ou as unidades.', 'bad'); return false; }
-      const o = { id: a0 ? a0.id : Date.now(), loja, prod, cod: v('fCd') || (achado ? achado.cod : ''), gtin: achado ? achado.gtin : '', uncx: uc > 0 ? uc : '', cx: cx > 0 ? cx : (un > 0 && uc > 0 ? Math.ceil(un / uc) : ''), un: un > 0 ? un : (cx > 0 && uc > 0 ? cx * uc : ''), dono, por: quemAgora(), em: new Date().toISOString() };
+      const o = { id: a0 ? a0.id : Date.now() * 10 + Math.floor(Math.random() * 10), loja, prod, cod: v('fCd') || (achado ? achado.cod : ''), gtin: achado ? achado.gtin : '', uncx: uc > 0 ? uc : '', cx: cx > 0 ? cx : (un > 0 && uc > 0 ? Math.ceil(un / uc) : ''), un: un > 0 ? un : (cx > 0 && uc > 0 ? cx * uc : ''), dono, por: quemAgora(), em: new Date().toISOString() };
       S.fora = (S.fora || []).filter(x => x !== a0).concat(o); sepLoja = loja; mudou(); desenhar(); aviso(prod + ' entrou na loja ' + loja + ' como item fora da pré.'); }], ['Cancelar', '', null]]);   // a tela vai para a loja do item, como no item de peso (F-076, 19/12)
   const prenche = () => { const p = acharProduto($('fPr').value); $('fMsg').textContent = p ? 'Produto conhecido: ' + p.prod + (p.cod ? ' · cód. ' + p.cod : '') + (p.uncx ? ' · ' + p.uncx + ' un/cx' : '') : ($('fPr').value.trim() ? 'Produto novo (não está no cadastro): entra com o nome digitado.' : 'Basta saber as caixas ou as unidades; com as unidades por caixa o app calcula a outra.');
     if (p) { if (!$('fCd').value) $('fCd').value = p.cod; if (!$('fUc').value && p.uncx) $('fUc').value = p.uncx; } };

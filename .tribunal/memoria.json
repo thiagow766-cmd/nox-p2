@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T14:57:56.995Z",
+ "atualizado": "2026-12-27T15:11:56.580Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -26361,6 +26361,17 @@
     "S-013"
    ],
    "rodada": null
+  },
+  {
+   "id": "D-031",
+   "data": "2026-12-27T15:11:56.579Z",
+   "criado": "2026-12-27T15:11:56.579Z",
+   "atualizado": "2026-12-27T15:11:56.579Z",
+   "texto": "Skill Pandora pedida pelo dono em 27/12: bateria completa com quatro linhas, invasores, programadores, quatro tribunais e decisão do dono item por item. O Tribunal continua para uma tela só, reteste e memória; as duas usam a mesma memória. Medida de partida: a bateria automática pegou 4 de 40 defeitos plantados (semente 1, v0.29.46).",
+   "por": "dono",
+   "motivo": "pedido do dono",
+   "ref": [],
+   "rodada": "C2-R02"
   }
  ],
  "testes": [

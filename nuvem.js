@@ -75,7 +75,7 @@ async function fsLista(caminho, s, campos) { const out = [], so = (campos || [])
 const NUV_DOC = NUV_BASE.split('/v1/')[1];
 const NUV_HORA = { updateTransforms: [{ fieldPath: 'mt', setToServerValue: 'REQUEST_TIME' }] };   // hora do servidor: é por ela que os outros PCs perguntam "mudou algo?"
 /** O que vai para a nuvem, sem o que é só deste PC. */
-const nuvemSoDados = (k, o) => k === 'cad' && o ? jtSem(o, ['drive', 'bkIgnorar']) : o;
+const nuvemSoDados = (k, o) => k === 'cad' ? jtSoDados(o) : o;
 async function nuvemResumo(txt) { return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt))), b => b.toString(16).padStart(2, '0')).join(''); }
 /** Grava as partes e a ficha de um valor de uma vez só (tudo ou nada), e SÓ se a nuvem ainda estiver como este PC viu (ut).
     Se outro PC gravou no meio do caminho, devolve { mudou: true } e nada é gravado. */
@@ -214,12 +214,16 @@ async function nuvemReceber(area, novas) {
   R = junta();
   // o turno que sai da tela vai para o Histórico ANTES de o outro entrar: se o PC desligar no meio, ele já está guardado. Se a pessoa lançou enquanto gravava, guarda de novo
   if (!tv) for (let i = 0; i < 3; i++) { const sai = R.filter(r => r && r.guardar).map(r => r.guardar); if (!sai.length) break; for (const s of sai) await nuvemGuardarTurno(s); const N = junta(), igual = N.every((r, j) => jtIgual(r && r.guardar, R[j] && R[j].guardar)); R = N; if (igual) break; }
-  const avisos = [], D = []; let n = 0, equipe = false; const extra = [], turnoAntes = S.criado || 0; if (typeof UNDO !== 'undefined' && UNDO.t) undoMarcar();   // o passo que estava aberto fecha antes de entrar o que é dos outros
-  vai.forEach((f, i) => { const r = R[i]; if (!r) return; const antes = f.k === 'dia' ? S : f.k === 'cad' ? M : SEG.meta; r.disputas.forEach(d => { const o = jtOnde(d.p); if (o) D.push({ id: 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), em: new Date().toISOString(), onde: o, ficou: jtValor(d.ficou), saiu: jtValor(d.saiu), por: quemAgora(), ...(d.antigo ? { antigo: 1 } : {}) }); });
+  const avisos = []; let D = [], n = 0, equipe = false; const extra = [], turnoAntes = S.criado || 0; if (typeof UNDO !== 'undefined' && UNDO.t) undoMarcar();   // o passo que estava aberto fecha antes de entrar o que é dos outros
+  vai.forEach((f, i) => { const r = R[i]; if (!r) return; const antes = f.k === 'dia' ? S : f.k === 'cad' ? M : SEG.meta; r.disputas.forEach(d => { const o = jtOnde(d.p); if (o) D.push({ p: d.p, id: 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), em: new Date().toISOString(), onde: o, ficou: jtValor(d.ficou), saiu: jtValor(d.saiu), por: quemAgora(), ...(d.antigo ? { antigo: 1 } : {}) }); });
     if (!jtIgual(antes, r.v)) { n++; r.v = nuvemCopiaDe(r.v);   // cópia: os dados vivos nunca dividem memória com a base (senão o que se lança depois parece "igual à nuvem" e se perde)
       if (f.k === 'dia') { S = r.v; ['peso', 'emp', 'fs', 'dec'].forEach(c => { if (!S[c]) S[c] = {}; }); } else if (f.k === 'cad') M = r.v; else { SEG.meta = r.v; equipe = true; } }
     if (r.guardar) extra.push(r.guardar); if (r.outroTurno && r.fica === 'la') avisos.push('O turno aberto agora é o de ' + br(r.v.turno) + ', aberto em outro PC.' + (r.guardar ? ' O que estava só neste PC no turno de ' + br(r.guardar.turno) + ' foi guardado no Histórico.' : '')); else if (r.guardar) avisos.push('O turno de ' + br(r.guardar.turno) + ' recebeu lançamentos em outro PC depois de fechado. Guardei a versão dele no Histórico → Turnos guardados por inteiro.');
     if (f.k === 'cad' && r.perdeu > 0) avisos.push(r.velha ? 'Um PC com o app desatualizado gravou dados antigos na nuvem. Fiquei com os deste PC e guardei uma cópia dos outros.' : 'Juntei os dados deste PC com os da nuvem. Onde estava diferente ficou o mais adiantado; o outro lado está nas cópias (Cadastros → Backup).'); if (r.voltou) avisos.push('Outro PC tinha ' + r.voltou + ' dia(s) a menos. Nada foi apagado aqui.'); });
+  if ((n || extra.length) && !tv) { _cache = null; let mudou = 0; try { mudou = syncExpTurno(); } catch (e) { console.warn('Expedição depois de juntar:', e); }   // F-499: o peso da loja é uma conta; com o lote do outro PC ela muda e tem de ser refeita
+    NUV.tarde = (NUV.tarde || []).concat(extra).filter(s => { try { const q = cpCompletar(s); mudou += q || 0; return q === null; } catch (e) { console.warn('Controle de pedidos do turno fechado:', e); return false; } });   // F-505
+    if (mudou) NUV.envio.cad = (NUV.envio.cad || 0) + 1; }
+  D = D.filter(d => { const x = /^M\/exp\/dias\/([^/]+)\/L\/([^/]+)\/(kg|sep|atac|pesos|cUni|cTot)$/.exec(d.p); delete d.p; return !(x && x[1] === S.turno && celAuto(x[1], x[2], x[3])); });   // célula que o app acabou de refazer sozinho não é disputa entre pessoas
   if (D.length) { M.disputas = jtOrdem({ disputas: (M.disputas || []).concat(D) }).disputas; if (!tv) NUV.envio.cad = (NUV.envio.cad || 0) + 1; } const DV = D.filter(d => !d.antigo);
   if (DV.length) { avisos.push('Dois PCs mudaram o mesmo lugar. ' + DV.slice(0, 2).map(d => d.onde + ': ficou ' + d.ficou + ', o outro era ' + d.saiu).join('. ') + (DV.length > 2 ? '. E mais ' + (DV.length - 2) : '') + '. Confira em “Conferir”, na barra de cima.'); }
   if (equipe) { const id = SEG.user && SEG.user.id, eu_ = SEG.meta.usuarios.find(u => u.id === id); if (eu_) SEG.user = eu_; else if (!tv) setTimeout(() => { aviso('O seu acesso foi tirado em outro PC.', 'bad'); segTravar(); }, 50); }

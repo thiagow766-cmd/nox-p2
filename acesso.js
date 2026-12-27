@@ -174,7 +174,7 @@ function acTravarTela(v) {
   let fx = el.querySelector('.acSoVer'); if (fx && !so) fx.remove();
   if (!so) { AC_FOTO = null; return; }
   if (AC_FOTO && acFotoConferir()) { _acVoltando = true; try { if (TELAS[v]) TELAS[v](); } finally { _acVoltando = false; } acDestravarEm(el); AC_FOTO = null; }   // mudou: volta e redesenha (o que a própria tela cria ao abrir entra na foto nova)
-  if (!AC_FOTO) acFotoTirar();
+  if (!AC_FOTO) { if (typeof expSyncJa === 'function') expSyncJa(); acFotoTirar(); }   // F-504: o que a tela de antes ainda ia atualizar entra na foto; senão parecia que esta pessoa mexeu
   acTravarEm(el);
   const f = acFun(v); if (f && f[3] < 2) { if (fx) fx.remove(); return; }   // tela que já é só de ver (painel, folhas…): sem aviso
   if (!fx) { fx = document.createElement('div'); fx.className = 'acSoVer'; fx.innerHTML = '<b>Somente consulta</b> Você pode olhar, filtrar e imprimir esta tela. Para alterar algo, fale com o administrador.'; const top = el.querySelector('.top'); if (top) top.after(fx); else el.prepend(fx); }
