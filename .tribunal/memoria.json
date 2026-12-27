@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T17:58:10.136Z",
+ "atualizado": "2026-12-27T18:04:05.184Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -26105,7 +26105,7 @@
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2026-12-27T15:49:49.115Z",
-   "atualizado": "2026-12-27T17:58:10.136Z",
+   "atualizado": "2026-12-27T18:04:05.184Z",
    "historico": [
     {
      "quando": "2026-12-27T15:49:49.115Z",
@@ -26126,6 +26126,12 @@
      "status": "corrigido",
      "por": "claude",
      "nota": "Pronto também para a versão publicada, junto com a pasta Segurança do Drive, na v0.29.45.2 (.tribunal/pronto/v0.29.45.2.patch, em cima da v0.29.45.1). Espera o dono autorizar a publicação."
+    },
+    {
+     "quando": "2026-12-27T18:04:05.184Z",
+     "status": "corrigido",
+     "por": "claude",
+     "nota": "Publicado em 27/12/2026 na v0.29.45.2, a pedido do dono, junto com a pasta Segurança do Drive."
     }
    ],
    "detalhe": "O registro da hora do envio chamava a gravação normal, que marca 'mudou' e agenda outro envio em 30 s; esse envio registra a hora de novo, e assim por diante enquanto o acesso ao Google vale (cerca de 1 h por clique). Está no app publicado (v0.29.45).",
