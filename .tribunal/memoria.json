@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T01:46:03.844Z",
+ "atualizado": "2026-12-27T01:54:20.842Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -16316,11 +16316,11 @@
    "tela": "expedicao",
    "titulo": "Corrigir a data do Turno deixava o peso nos dois dias e dobrava no Painel",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T10:49:57.840Z",
-   "atualizado": "2026-12-26T14:02:33.053Z",
+   "atualizado": "2026-12-27T01:54:20.842Z",
    "historico": [
     {
      "quando": "2026-12-26T10:49:57.840Z",
@@ -16349,6 +16349,14 @@
      "status": "aberto",
      "por": "claude",
      "nota": "Sobra o F-387 (digitado à mão), o F-410 (Contagem) e o F-426 (Rendimento), que esperam o dono."
+    },
+    {
+     "quando": "2026-12-27T01:54:20.842Z",
+     "de": "aberto",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "f29c7f8: T-485, T-543, T-544 e T-547 passam, e os 13 cenários ligados a F-379, F-380, F-381, F-387, F-410 e F-426 também. Refeito por teclado: lote pesado (300,08) mais 100 kg digitados à mão, data 18 para 17 para 16 e Ctrl+Z: sempre um dia só, 400,08 kg, e o Painel da expedição mostra 1 dia e 0,4 t. Na v0.29.44 os 100 kg digitados ficavam em 18/12. Prova: .tribunal/evidencias/C2-R01-juiz/f29c7f8/rastro-y-data-peso-teclado-v45k.md e .tribunal/evidencias/C2-R01-juiz/f29c7f8/40-painel.png"
     }
    ],
    "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",
@@ -16444,11 +16452,11 @@
    "tela": "expedicao",
    "titulo": "Expedição: KG 24.925 virava 24925 sem perguntar",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R01",
    "criado": "2026-12-26T10:49:58.099Z",
-   "atualizado": "2026-12-26T13:35:29.392Z",
+   "atualizado": "2026-12-27T01:54:20.736Z",
    "historico": [
     {
      "quando": "2026-12-26T10:49:58.099Z",
@@ -16471,6 +16479,14 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "o cursor está resolvido na v0.29.43 (F-388); falta a conta com ponto de milhar: 1.130+200 ainda grava 201,13 sem perguntar (F-389)."
+    },
+    {
+     "quando": "2026-12-27T01:54:20.736Z",
+     "de": "aberto",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "f29c7f8: T-498, T-559 e T-561 passam. Refeito por teclado, duas vezes: 1.130+200 grava e mostra 1330,000; 24.925 e 24.925+100 perguntam antes de gravar; as duas respostas gravam o que dizem, o cursor vai para a loja seguinte e fica guardado depois do F5. A nota antiga sobre 201,13 estava vencida: o F-389 já tinha sido verificado na e88a711. Na v0.29.44 ainda grava 201,13 e 124,925 sem perguntar. Prova: .tribunal/evidencias/C2-R01-juiz/f29c7f8/rastro-y-kg-conta-teclado-v45k.md"
     }
    ],
    "detalhe": "Rodada às cegas na v0.29.40 (26/12). Corrigido na v0.29.41; falta o Juiz verificar.",

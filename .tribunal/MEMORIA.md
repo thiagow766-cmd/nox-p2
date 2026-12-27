@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 26/12/2026, 22:46 · app v0.29.41 · ciclo 2 · 497 achado(s), 24 decisão(ões), 710 teste(s) salvos
+Atualizada em 26/12/2026, 22:54 · app v0.29.41 · ciclo 2 · 497 achado(s), 24 decisão(ões), 710 teste(s) salvos
 
 ## Onde paramos
 
@@ -171,12 +171,10 @@ Atualizada em 26/12/2026, 22:46 · app v0.29.41 · ciclo 2 · 497 achado(s), 24 
 | F-404 | média | Segurança e login | acréscimo para ficar mais eficiente | Tela de entrar: voltar ao campo em que a pessoa estava, avisar Caps Lock, ter 'Mostrar senha' e dizer quantos segundos faltam na espera | a-validar | C2-R01 |
 | F-425 | média | Relatórios | ideia de teste | Decidir e testar: produto de peso fixo entra em 'kg enviados' do Relatório, mas não no KG da Expedição (140 kg enviados e Peso 0 no mesmo relatório) | a-validar | C2-R01 |
 
-## Abertos (20)
+## Abertos (18)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
-| F-323 | crítica | Expedição | não funciona como deveria | Corrigir a data do Turno deixava o peso nos dois dias e dobrava no Painel | aberto | C2-R01 |
-| F-326 | alta | Expedição | não funciona como deveria | Expedição: KG 24.925 virava 24925 sem perguntar | aberto | C2-R01 |
 | F-044 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Testar junto com os consertos do F-003 e do F-004: o cursor nunca pode pousar sozinho no Turno da Triagem (um número digitado ali troca o dia do turno, como no F-032); a busca de produto tem que pousar dentro do cartão do produto | aberto | C1-R01 |
 | F-050 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Teste fixo para todas as telas: nada que o app esconde (atributo hidden) pode aparecer; o mesmo erro já apareceu no menu (v0.22.0) e em dois botões (F-016) | aberto | C1-R01 |
 | F-051 | média | Triagem | ideia de teste | Testar 'Dividir por loja' só com teclado e conferir que a soma das caixas das lojas fecha com as Caixas que desceram (Fixar cx, Mandar só o pedido, − / + repetido): nenhum teste cobre a divisão que decide quanto cada loja recebe | aberto | C1-R01 |
@@ -196,7 +194,7 @@ Atualizada em 26/12/2026, 22:46 · app v0.29.41 · ciclo 2 · 497 achado(s), 24 
 | F-453 | baixa | Banco de tara e paletização | acréscimo para ficar mais eficiente | Turno perdido: fechar a pergunta com Esc e apertar F5 sem mudar nada faz ela voltar, a cada F5 | aberto | C2-R01 |
 | F-479 | baixa | Contagem de paletes | não funciona como deveria | Contagem: digitar 0 no lugar de apagar, com a data errada: os paletes do outro turno voltam e o aviso não diz | aberto | C2-R01 |
 
-## Verificados (corrigidos e re-testados) (292)
+## Verificados (corrigidos e re-testados) (294)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -221,6 +219,7 @@ Atualizada em 26/12/2026, 22:46 · app v0.29.41 · ciclo 2 · 497 achado(s), 24 
 | F-277 | crítica | Folhas e PDFs | não funciona como deveria | Folha impressa do Empilhador sai com 0 caixas e 0 pallets em todos os produtos de Peso antes de se informar o que desceu | verificado | C1-R11 |
 | F-301 | crítica | Pedidos de atacado | não funciona como deveria | Atacado: meia caixa (2,5) virava caixa inteira na Triagem e no Empilhador, e a loja recebia caixa a mais | verificado | C2-R01 |
 | F-313 | crítica | Separação das lojas | não funciona como deveria | Item fora da pré: unidades que não fecham caixa gravavam as caixas de um número digitado pela metade (244 un viravam 3 caixas) | verificado | C2-R01 |
+| F-323 | crítica | Expedição | não funciona como deveria | Corrigir a data do Turno deixava o peso nos dois dias e dobrava no Painel | verificado | C2-R01 |
 | F-331 | crítica | Relatórios | não funciona como deveria | Relatórios: % de atendimento saía maior ou menor que o real | verificado | C2-R01 |
 | F-332 | crítica | Rendimento carne | não funciona como deveria | Rendimento carne: Voltar ao padrão e lançar de novo contava a peça duas vezes | verificado | C2-R01 |
 | F-338 | crítica | Contagem de paletes | não funciona como deveria | Contagem: depois de um Novo dia antes das 6h, a noite seguinte gravava por cima do dia fechado | verificado | C2-R01 |
@@ -289,6 +288,7 @@ Atualizada em 26/12/2026, 22:46 · app v0.29.41 · ciclo 2 · 497 achado(s), 24 
 | F-318 | alta | Folhas e PDFs | não funciona como deveria | Resumo do dia: Volumes pedidos do fora da pré somava unidades com caixas | verificado | C2-R01 |
 | F-324 | alta | Expedição | não funciona como deveria | Expedição: importar dois arquivos da mesma loja com Substituir guardava só o último | verificado | C2-R01 |
 | F-325 | alta | Expedição | não funciona como deveria | Expedição: peso líquido negativo entrava no KG e diminuía o total | verificado | C2-R01 |
+| F-326 | alta | Expedição | não funciona como deveria | Expedição: KG 24.925 virava 24925 sem perguntar | verificado | C2-R01 |
 | F-330 | alta | Divergências | não funciona como deveria | Divergências: a planilha do próprio app perdia reclamações ao ser trazida de volta | verificado | C2-R01 |
 | F-333 | alta | Sistema de pontuação | não funciona como deveria | Pontos: tirar uma pessoa da equipe mudava os pontos de dias já lançados | verificado | C2-R01 |
 | F-334 | alta | Rendimento carne | não funciona como deveria | Rendimento carne: apagar um cálculo salvo deixava o peso na Expedição para sempre | verificado | C2-R01 |
