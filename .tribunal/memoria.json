@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T17:48:45.958Z",
+ "atualizado": "2026-12-27T17:58:10.136Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -25668,7 +25668,7 @@
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2026-12-27T14:49:25.756Z",
-   "atualizado": "2026-12-27T14:52:51.673Z",
+   "atualizado": "2026-12-27T17:58:10.023Z",
    "historico": [
     {
      "quando": "2026-12-27T14:49:25.756Z",
@@ -25689,6 +25689,12 @@
      "status": "corrigido",
      "por": "claude",
      "nota": "Conserto mínimo para a v0.29.45 (v0.29.45.1, NÃO publicado, espera o dono): em nuvem.js, nuvemPuxar, no fim de cada volta do laço dos blobs: if (typeof AC_FOTO !== 'undefined' && AC_FOTO) acFotoTirar(); mais o número em index.html e sw.js. Testado: some 0 de 3, bateria 65/65, atualização de PC cheio 0 diferenças, troca automática de versão ok."
+    },
+    {
+     "quando": "2026-12-27T17:58:10.023Z",
+     "status": "corrigido",
+     "por": "claude",
+     "nota": "Publicado em 27/12/2026 na v0.29.45.1, a pedido do dono."
     }
    ],
    "evidencia": "Dois PCs na v0.29.45: some 3 de 3. Com uma linha de conserto na v0.29.45 e na v0.29.46: 0 de 3. Com administrador na mesma tela: não some. Cenário equipe/so-ver-nao-desfaz.json",
@@ -26099,7 +26105,7 @@
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2026-12-27T15:49:49.115Z",
-   "atualizado": "2026-12-27T15:49:49.222Z",
+   "atualizado": "2026-12-27T17:58:10.136Z",
    "historico": [
     {
      "quando": "2026-12-27T15:49:49.115Z",
@@ -26114,6 +26120,12 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "drvAnotar guarda a hora do envio sem agendar outro; roteiro falha antes e passa depois"
+    },
+    {
+     "quando": "2026-12-27T17:58:10.136Z",
+     "status": "corrigido",
+     "por": "claude",
+     "nota": "Pronto também para a versão publicada, junto com a pasta Segurança do Drive, na v0.29.45.2 (.tribunal/pronto/v0.29.45.2.patch, em cima da v0.29.45.1). Espera o dono autorizar a publicação."
     }
    ],
    "detalhe": "O registro da hora do envio chamava a gravação normal, que marca 'mudou' e agenda outro envio em 30 s; esse envio registra a hora de novo, e assim por diante enquanto o acesso ao Google vale (cerca de 1 h por clique). Está no app publicado (v0.29.45).",

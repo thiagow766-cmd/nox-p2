@@ -1,0 +1,154 @@
+From 638cdd5dea85bca7e32c1a723ab092b12fe8d389 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 17:57:23 +0000
+Subject: [PATCH] v0.29.45.2: pasta Seguranca no Drive com um backup completo
+ novo a cada envio; Drive nao reenvia tudo sozinho
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_016UREdyumq6uuV479j6ojNy
+---
+ claude/app_p2_decisoes.md |  1 +
+ drive.js                  | 43 +++++++++++++++++++++++++++++++--------
+ index.html                |  2 +-
+ sw.js                     |  2 +-
+ 4 files changed, 38 insertions(+), 10 deletions(-)
+
+diff --git a/claude/app_p2_decisoes.md b/claude/app_p2_decisoes.md
+index 9747dda..4ed7d89 100644
+--- a/claude/app_p2_decisoes.md
++++ b/claude/app_p2_decisoes.md
+@@ -427,3 +427,4 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
+ - v0.29.45 (26/12/2026, rodada C2-R01 do Tribunal, quatro grupos pedidos pelo dono; só na branch de trabalho até ele publicar): **Data do Turno** corrigida leva tudo junto (peso, memória, Controle, Expedição, contagem, "não separou"), pergunta quando o dia novo já tem lançamento, e o Ctrl+Z desfaz tudo (D-024; F-387, F-410, F-426). **Números**: Relatório avisa quando falta pesar e un/cx conta no máximo o pedido de cada linha (F-414, F-421); pré e atacado do mesmo código não se misturam no Controle (F-423); KG com ponto de milhar dentro de conta e NF com ponto são lidos certo (F-389, F-422). **Pedido e turno**: PDF revisado avisa do produto que sumiu e diz se já foi pesado, com o cursor em Manter (F-355, F-303); "Que turno é este?" não fecha com Esc e volta depois do F5 (F-429, F-431). **Empilhador e atacado**: mudou a amarração, desmarca o Conferido (F-369); fora da pré conta no total (F-370); Ctrl+Z na caixinha (F-371); "Total dividido entre as lojas" e "ficam no CD" (F-372); referência do fornecedor não vai no Copiar códigos (F-363); "(atacado)" no lugar de "-AT" (F-441). **Equipe, backup e início**: sem nome cadastrado o app não grava e diz onde cadastrar (F-390, F-392); sem conferente automático, Pesos fica sem nome (F-391); "O turno anterior não está no app" volta a aparecer quando o turno some (F-345); Restaurar backup com o cursor no botão (F-347); cancelar a restauração não liga o login do outro PC (F-374); Enter na senha do backup e Enter repetido (F-375, F-376, F-377); primeira tela no tema escuro (F-378). **Achados do Juiz nesta versão** (F-445, F-446): corrigir a data duas vezes (Levar ou Deixar, voltar e escolher outro dia) não deixa mais nada no dia antigo; e o aviso "O turno anterior não está no app" só aparece se a cópia for mais nova que o que está no app — tirar pedidos de propósito e apertar F5 não pergunta mais. Segunda volta do Juiz (F-447 a F-449): a pergunta volta no F5 também quando o banco voltou atrás; o Ctrl+Z da data não leva o que a pessoa mandou deixar; quem escreveu por cima do lançamento de outro turno e volta para aquele dia (Ctrl+Z ou digitando a data) encontra o seu número (F-452); e o aviso da troca de data diz o que continua em cada dia antigo. Terceira volta (F-454 a F-457): quando os dois turnos têm o **mesmo número** no mesmo lugar, o deste turno vai junto e o do outro fica; caminhões e linhas do Frigorífico são comparados um a um, e o que é de outro turno não vai; o Ctrl+Z diz quantos lançamentos ficaram para trás; e a pergunta explica quando vale o número deste turno. Quarta volta (F-459 a F-464): cada **linha do Frigorífico** tem uma marca própria, então o ✕ e linhas iguais não trocam mais a de um turno pela do outro; linha igual nos dois fica uma só, a mesma pessoa com número diferente fica no dia antigo (com aviso) e o resto entra embaixo; o "Conferido por" que não coube fica no dia antigo; e o aviso conta quando o que o turno digitou é igual ao que o outro já tinha. **Ctrl+Z e recarregar** (F-450, F-451, F-459, pedido do dono): números digitados depressa voltam um por vez, também com Ctrl+Z seguido; e F5 logo depois de marcar um botão não perde a marca. **Nuvem** (F-460): "Baixar tudo da nuvem" com o cursor ainda no campo da senha não grava mais os dados velhos por cima dos que chegaram (testado só com nuvem simulada). Quinta volta (F-466 a F-471, achados do Juiz e do sorteio): o que era de **outro turno e foi apagado** enquanto a data estava errada (linha do Frigorífico, loja, caminhão, “Conferido por”) volta quando a data é corrigida com Levar, e continua apagado com Deixar; o **Ctrl+Z da data** devolve o dia como estava, mesmo quando a pessoa tem duas linhas; linha igual nos dois turnos que este corrigiu em outro dia não troca mais a do outro; o aviso de valor igual não aparece depois de um Ctrl+Z; e as linhas de versões antigas ganham a marca ao abrir o app. Sexta volta (F-472 a F-476): quando algo de outro turno volta, o **aviso diz o que voltou e em que dia** (para apagar de vez, apague com aquele dia aberto na tela); o Ctrl+Z da data separa dois lançamentos iguais do próprio turno que tinham virado um só; o Ctrl+Z da Contagem não recusa mais quando a única linha ou o “Conferido por” tinha sido apagado; **“Tirar viagem”** não tira a viagem vazia se houver caminhão de outro turno dali para baixo; e a linha que trocou de nome em outro dia volta a ser comparada com as do dia, com aviso. Sétima volta (F-473, F-477 e F-478, 27/12): quando só uma parte de um lançamento de outro turno é apagada (o número da loja, a placa do caminhão, o nome), **o que sobrou continua sendo do outro turno**: não vai junto, volta inteiro e o aviso diz, com o caminho para apagar de vez (“Dia do turno” da Contagem ou “Dia” da Expedição, sem mudar a data do Turno); se dois lançamentos iguais viraram um e ele foi mudado ou apagado depois, o Ctrl+Z da data devolve o que foi trazido como era e a mudança fica no dia onde foi feita; e **aviso com mais de 25 palavras fica mais tempo na tela** (0,35 s por palavra a mais). **Oitava volta** (27/12/2026, "Pode arrumar tudo", dono): Inventário: o nome que o app pôs sai quando o código muda; o digitado à mão fica se o app não conhece o código novo (F-395). Importar a mesma memória de novo diz "0 loja(s) lançada(s) · arquivo já somado antes" (F-396). Na Contagem, 0 no lugar do número de outro turno vale como apagar: volta com o aviso "Voltou em" quando a data muda; outro número (8 no lugar de 9) continua indo junto (F-479). Janelas de senha: mesma espera em todas e registro dos erros. Triagem: "Nunca separar" na mesma linha dos tipos, cada cartão 40 px mais baixo (F-052). Folhas: "Baixar PDF do dia", com o que ele leva escrito embaixo (F-149). Turno perdido: a janela diz que Esc só fecha por agora e que o app pergunta de novo (F-453). Expedição: KG acima de 10.000 cabe no campo. Pallet copiado (Enter ou Repetir): o nome vem junto e sai quando o código muda (F-480). O aviso da importação diz cada loja uma vez só (F-481).
+ - D-023 (26/12/2026): na divisão, a loja que recebe camada inteira pode ficar com mais do que pediu ("É assim mesmo", dono).
+ - v0.29.45.1 (27/12/2026, publicada a pedido do dono): um conserto só. Aparelho parado numa tela que a pessoa só consulta (ex.: Painel) tratava o que chegava da nuvem como tentativa de mexer: desfazia e mandava o dado velho de volta, apagando o lançamento do outro PC (F-497). Agora o que chega da nuvem passa a ser a referência da tela.
++- v0.29.45.2 (27/12/2026, pedido do dono): **pasta Segurança no Drive.** Cada clique em "Enviar ao Drive" deixa um backup completo novo em NOX P2 / Segurança (dia, cadastros e turnos inteiros), com dia e hora no nome; no envio automático, no máximo um a cada 2 horas. O app nunca troca nem apaga esses arquivos, e "Restaurar backup" abre qualquer um deles. Junto: o Drive não reenvia mais tudo a cada 30 segundos com o app parado (F-510).
+diff --git a/drive.js b/drive.js
+index a77b18b..641a81b 100644
+--- a/drive.js
++++ b/drive.js
+@@ -1,5 +1,6 @@
+ /* NOX P2 — cópias no Google Drive (o app continua sendo o principal; o Drive guarda as planilhas e o backup).
+    Login com o Google Identity Services, permissão "drive.file": o app só vê os arquivos que ele mesmo criou.
++   Pasta "NOX P2 / Segurança" (27/12): a cada envio, um backup completo novo, com os turnos inteiros. Nenhum é trocado ou apagado pelo app.
+    Pasta "NOX P2" no Drive com: Expedição do mês, Controle de pedidos, Divergências, Inventário (como Google Planilhas)
+    e o backup do dia (.json). Só reenvia o que mudou. O acesso do Google vale ~1 hora: enquanto vale, envia sozinho;
+    depois aparece "Enviar ao Drive" na barra de cima (um clique pede o acesso de novo e envia).
+@@ -7,7 +8,7 @@
+ 'use strict';
+ const DRIVE_CLIENT = '64608756044-d7b83anpdvos0okdieaj0cr2gd870jfs.apps.googleusercontent.com';
+ const DRIVE_ESCOPO = 'https://www.googleapis.com/auth/drive.file';
+-const DRIVE_PASTA = 'NOX P2';
++const DRIVE_PASTA = 'NOX P2', DRIVE_SEG = 'Segurança', DRIVE_SEG_MIN = 2 * 60 * 60 * 1000;   // no envio automático, uma cópia de segurança a cada 2 h; no clique, sempre
+ const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', PLAN_MIME = 'application/vnd.google-apps.spreadsheet';
+ let drv = { token: '', expira: 0, enviando: false, erro: '', t: null, ultBackup: 0 };
+ 
+@@ -56,6 +57,28 @@ async function pastaDrive() {
+   D.pasta = l.files && l.files[0] ? l.files[0].id : (await driveApi('POST', 'https://www.googleapis.com/drive/v3/files?fields=id', JSON.stringify({ name: DRIVE_PASTA, mimeType: 'application/vnd.google-apps.folder' }), 'application/json')).id;
+   D.arq = {}; drv.pastaOk = true; return D.pasta;   // pasta nova: os arquivos serão criados de novo
+ }
++/** Pasta "Segurança", dentro da "NOX P2". */
++async function pastaSeguranca() {
++  const D = driveM(), pai = await pastaDrive();
++  if (D.pastaSeg) { if (drv.segOk === D.pastaSeg) return D.pastaSeg; try { const f = await driveApi('GET', 'https://www.googleapis.com/drive/v3/files/' + D.pastaSeg + '?fields=id,trashed'); if (f && !f.trashed) { drv.segOk = D.pastaSeg; return D.pastaSeg; } } catch (e) { if (e.expirou || e.status !== 404) throw e; } }
++  const q = encodeURIComponent("name='" + DRIVE_SEG + "' and mimeType='application/vnd.google-apps.folder' and '" + pai + "' in parents and trashed=false");
++  const l = await driveApi('GET', 'https://www.googleapis.com/drive/v3/files?q=' + q + '&fields=files(id)&spaces=drive');
++  D.pastaSeg = l.files && l.files[0] ? l.files[0].id : (await driveApi('POST', 'https://www.googleapis.com/drive/v3/files?fields=id', JSON.stringify({ name: DRIVE_SEG, mimeType: 'application/vnd.google-apps.folder', parents: [pai] }), 'application/json')).id;
++  drv.segOk = D.pastaSeg; return D.pastaSeg;
++}
++/** Backup completo num arquivo novo, com dia e hora no nome: nunca troca um que já está lá. Leva os turnos guardados por inteiro dos dois últimos
++    meses e, uma vez por semana, os de todos os meses (para o arquivo não crescer sem parar). */
++async function copiaSeguranca(motivo) {
++  if (typeof segEnvelope !== 'function') return false; const D = driveM(), agora = new Date();
++  if (motivo !== 'manual' && D.segEm && Date.now() - Date.parse(D.segEm) < DRIVE_SEG_MIN) return false;
++  const semDrive = Object.assign({}, M); delete semDrive.drive; const impr = resumo(JSON.stringify(S) + JSON.stringify(semDrive)); if (D.segImpr === impr) return false;   // nada mudou desde a última
++  const meses = typeof turnosMeses === 'function' ? (await turnosMeses()).slice().sort() : [], todos = !D.segTodos || Date.now() - Date.parse(D.segTodos) > 7 * 864e5 || meses.length <= 2, T = [];
++  for (const ym of todos ? meses : meses.slice(-2)) T.push(...await turnosLerMes(ym));
++  const pasta = await pastaSeguranca(), p2 = n => String(n).padStart(2, '0'), nome = 'NOX-P2_seguranca_' + isoHoje() + '_' + p2(agora.getHours()) + 'h' + p2(agora.getMinutes()) + 'm' + p2(agora.getSeconds()) + (todos ? '_todos-os-meses' : '') + '.json';
++  const m = corpoMultipart({ name: nome, parents: [pasta], mimeType: 'application/json' }, new Blob([await segEnvelope(S, semDrive, T)], { type: 'application/json' }), 'application/json');
++  const f = await driveApi('POST', 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', m.corpo, m.tipo);
++  D.segEm = agora.toISOString(); D.segImpr = impr; if (todos) D.segTodos = D.segEm; D.segN = (D.segN || 0) + 1; D.segUlt = { id: f.id, nome }; return true;
++}
+ /** Cria ou atualiza um arquivo do app no Drive (mesmo link sempre). converter = vira Google Planilha. */
+ async function enviarArquivo(chave, nome, dados, tipo, converter) {
+   const D = driveM(), pasta = await pastaDrive(), id = D.arq[chave] && D.arq[chave].id;
+@@ -88,11 +111,14 @@ function itensDrive() {
+ const pendentesDrive = () => itensDrive().filter(x => driveM().hash[x.chave] !== x.impr);
+ 
+ /** Envia o que mudou (+ o backup do dia, no máximo a cada 30 min). */
++/** Guarda a hora e a marca do envio. Isso não é mudança do turno: se contasse, o app enviaria tudo de novo a cada 30 s, para sempre (F-510, 27/12).
++    Se havia algo da pessoa esperando para ser guardado, vai junto e conta. */
++function drvAnotar() { drv.anotando = !_tSalvar; try { salvarJa(); } finally { drv.anotando = false; } }
+ async function sincronizarDrive(motivo) {
+   if (typeof precisaBibliotecas === 'function') await precisaBibliotecas();   // a planilha (XLSX) chega depois que o app abre
+   if (!driveDisponivel() || drv.enviando || !tokenValido() || !navigator.onLine) return false;
+   if (!window.XLSX) { drv.erro = 'gerador de planilha não carregou'; return false; }
+-  drv.enviando = true; drv.erro = ''; drv.pastaOk = false; atualizarDriveUI();
++  drv.enviando = true; drv.erro = ''; drv.pastaOk = false; drv.segOk = ''; atualizarDriveUI();
+   const D = driveM(); let n = 0;
+   try {
+     // cada planilha por conta própria: se uma falhar, as outras e o backup do turno vão mesmo assim
+@@ -103,10 +129,11 @@ async function sincronizarDrive(motivo) {
+       const semDrive = Object.assign({}, M); delete semDrive.drive;
+       await enviarArquivo('backup-' + isoHoje(), 'NOX-P2_backup_' + isoHoje() + '.json', new Blob([typeof segEnvelope === 'function' ? await segEnvelope(S, semDrive) : JSON.stringify({ app: 'NOX P2', versao: 1, em: new Date().toISOString(), dia: S, cad: semDrive })], { type: 'application/json' }), 'application/json', false);
+       drv.ultBackup = Date.now(); n++;
++      try { if (await copiaSeguranca(motivo)) n++; } catch (e) { if (e.expirou) throw e; console.error(e); falhas.push('cópia de segurança: ' + e.message); }
+     }
+     D.ultimo = new Date().toISOString(); D.ligado = true;
+-    if (falhas.length) { const e = new Error('não enviei ' + falhas.join(' · ') + (n ? ' (os outros ' + n + ' foram)' : '')); salvar(); throw e; }
+-    salvar(); if (motivo === 'manual') aviso(n ? n + ' arquivo(s) enviados ao Google Drive.' : 'Google Drive já estava em dia.');
++    if (falhas.length) { const e = new Error('não enviei ' + falhas.join(' · ') + (n ? ' (os outros ' + n + ' foram)' : '')); drvAnotar(); throw e; }
++    drvAnotar(); if (motivo === 'manual') aviso(n ? n + ' arquivo(s) enviados ao Google Drive.' : 'Google Drive já estava em dia.');
+     return true;
+   } catch (e) { console.error(e); drv.erro = e.message; if (motivo === 'manual' || !e.expirou) aviso('Google Drive: ' + e.message + (e.expirou ? '. Clique em “Enviar ao Drive”.' : ''), 'bad'); return false; }
+   finally { drv.enviando = false; atualizarDriveUI(); }
+@@ -139,9 +166,9 @@ function driveCartao() {
+   else if (tokenValido()) st = '<span class="st ok">Conectado · envia sozinho</span>';
+   else st = '<span class="st w">Conectado · precisa de um clique para enviar' + (pend ? ' (' + pend + ' com mudança)' : '') + '</span>';
+   const arqs = Object.keys(D.arq).filter(k => !/^backup-/.test(k) || k === 'backup-' + isoHoje()).map(k => D.arq[k]).sort((a, b) => a.nome.localeCompare(b.nome));
+-  return '<div class="card pad"><h3>Google Drive</h3><p class="hint">Cópias no seu Google Drive, numa pasta “NOX P2”: Expedição do mês, Controle de pedidos, Divergências e Inventário (como Google Planilhas, sempre no mesmo link) e o backup do dia. O app só enxerga os arquivos que ele mesmo criou. O acesso do Google vale cerca de 1 hora; depois, um clique em “Enviar ao Drive” renova.</p>' +
+-    '<div class="bar" style="flex-wrap:wrap">' + st + (D.ultimo ? ' <span class="hint">último envio: ' + quandoD(D.ultimo) + '</span>' : '') + (drv.erro ? ' <span class="st bad">' + esc(drv.erro) + '</span>' : '') + '</div>' +
+-    (disp ? '<div class="bar"><button class="bt pri" id="drvEnviar">' + (D.ligado ? 'Enviar ao Drive agora' : 'Conectar Google Drive') + '</button>' + (D.pasta ? '<a class="bt" href="https://drive.google.com/drive/folders/' + esc(D.pasta) + '" target="_blank" rel="noopener">Abrir a pasta no Drive</a>' : '') + (D.ligado ? '<button class="bt" id="drvDesligar">Desligar</button>' : '') + '</div>' : '') +
++  return '<div class="card pad"><h3>Google Drive</h3><p class="hint">Cópias no seu Google Drive, numa pasta “NOX P2”: Expedição do mês, Controle de pedidos, Divergências e Inventário (como Google Planilhas, sempre no mesmo link) e o backup do dia. Dentro dela, a pasta <b>“Segurança”</b> guarda um backup completo novo a cada envio (com os turnos inteiros), com dia e hora no nome; o app nunca troca nem apaga esses. Para voltar a um deles: baixe o arquivo e use “Restaurar backup” aqui embaixo. O app só enxerga os arquivos que ele mesmo criou. O acesso do Google vale cerca de 1 hora; depois, um clique em “Enviar ao Drive” renova.</p>' +
++    '<div class="bar" style="flex-wrap:wrap">' + st + (D.ultimo ? ' <span class="hint">último envio: ' + quandoD(D.ultimo) + '</span>' : '') + (D.segEm ? ' <span class="hint">última cópia de segurança: ' + quandoD(D.segEm) + '</span>' : '') + (drv.erro ? ' <span class="st bad">' + esc(drv.erro) + '</span>' : '') + '</div>' +
++    (disp ? '<div class="bar"><button class="bt pri" id="drvEnviar">' + (D.ligado ? 'Enviar ao Drive agora' : 'Conectar Google Drive') + '</button>' + (D.pasta ? '<a class="bt" href="https://drive.google.com/drive/folders/' + esc(D.pasta) + '" target="_blank" rel="noopener">Abrir a pasta no Drive</a>' : '') + (D.pastaSeg ? '<a class="bt" id="drvSeg" href="https://drive.google.com/drive/folders/' + esc(D.pastaSeg) + '" target="_blank" rel="noopener">Abrir a pasta Segurança</a>' : '') + (D.ligado ? '<button class="bt" id="drvDesligar">Desligar</button>' : '') + '</div>' : '') +
+     (arqs.length ? '<div class="tw"><table class="lt"><thead><tr><th>Arquivo no Drive</th><th>Enviado em</th><th></th></tr></thead><tbody>' + arqs.map(a => '<tr><td class="w">' + esc(a.nome) + '</td><td>' + quandoD(a.em) + '</td><td><a class="ac" href="' + (a.plan ? 'https://docs.google.com/spreadsheets/d/' : 'https://drive.google.com/file/d/') + esc(a.id) + '" target="_blank" rel="noopener">Abrir</a></td></tr>').join('') + '</tbody></table></div>' : '') + '</div>';
+ }
+ /** Botão "Enviar ao Drive" na barra de cima: aparece quando está conectado, o acesso expirou e há mudança. */
+@@ -160,7 +187,7 @@ document.addEventListener('click', e => {
+   if (!driveDisponivel()) return;
+   // a cada mudança (lançamento, edição…): envia o que mudou e o backup do turno até 30 s depois (pedido do dono, 15/12).
+   // Não reinicia o relógio a cada tecla: quem digita sem parar ainda envia a cada 30 s. Se o acesso expirou, só mostra o botão.
+-  const s0 = salvarJa; salvarJa = function () { s0.apply(this, arguments); drv.mudou = true; if (drv.t) return; drv.t = setTimeout(() => { drv.t = null; if (!drv.mudou) return; drv.mudou = false; if (M && driveM().ligado) { if (tokenValido()) sincronizarDrive('mudanca'); else atualizarDriveUI(); } }, 30 * 1000); };
++  const s0 = salvarJa; salvarJa = function () { s0.apply(this, arguments); if (drv.anotando) return; drv.mudou = true; if (drv.t) return; drv.t = setTimeout(() => { drv.t = null; if (!drv.mudou) return; drv.mudou = false; if (M && driveM().ligado) { if (tokenValido()) sincronizarDrive('mudanca'); else atualizarDriveUI(); } }, 30 * 1000); };
+   window.addEventListener('online', () => { if (M && driveM().ligado && tokenValido()) sincronizarDrive('auto'); else atualizarDriveUI(); });
+   setInterval(atualizarDriveUI, 60 * 1000);
+   if (window.NOX_PRONTO) window.NOX_PRONTO.then(atualizarDriveUI);
+diff --git a/index.html b/index.html
+index b13b63a..c1f6ff5 100644
+--- a/index.html
++++ b/index.html
+@@ -54,7 +54,7 @@
+     <a href="#historico" data-v="historico"><svg class="gK" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg> Histórico de dias</a>
+   </nav>
+   <button class="tog" id="tog" hidden></button>
+-  <div class="foot">v0.29.45.1 · dados só neste PC (backup em Cadastros)<span id="offPronto"></span></div>
++  <div class="foot">v0.29.45.2 · dados só neste PC (backup em Cadastros)<span id="offPronto"></span></div>
+ </aside>
+ <main>
+   <header class="topbar"><button class="menutog" id="menuTog" title="Recolher ou abrir o menu" aria-label="Recolher ou abrir o menu"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><div class="crumb" id="crumb"></div><div class="sp"></div><button class="bt sm qkBt" id="qkBt" title="Busca rápida: produto, loja, pessoa ou tela (Ctrl+K)"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Buscar<kbd>Ctrl K</kbd></button><button class="bt" id="instApp" hidden title="Instala o NOX P2 como app (janela própria, ícone, funciona sem internet)">Instalar app</button><button class="bt pri" id="drvPede" hidden title="Envia ao Google Drive as planilhas e o backup que mudaram (pede o acesso do Google de novo)">Enviar ao Drive</button><button class="bt pri" id="bkPede" hidden title="O Chrome pede para liberar a pasta de backup de novo depois de fechar">Liberar pasta de backup</button><span class="net" id="net" hidden title="O app continua funcionando. Os dados ficam salvos neste PC.">Sem internet</span><button class="bt sm cpTog" id="cpTog" aria-pressed="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>Copiar cód.</button><button class="bt sm trAj" id="trAjuda" title="Como usar esta tela (treinamento)" aria-label="Ajuda e treinamento">?</button><button class="temaTog" id="temaSeg" type="button" title="Trocar para o tema escuro" aria-label="Trocar para o tema escuro"><svg class="tLua" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="tSol" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="temaTx">Escuro</span></button><div class="who"><div class="av">TW</div>Responsável</div></header>
+diff --git a/sw.js b/sw.js
+index d83df74..36375e0 100644
+--- a/sw.js
++++ b/sw.js
+@@ -6,7 +6,7 @@
+    - Fonte Inter (Google Fonts): usa a cópia guardada e atualiza por trás.
+    Os dados do turno e dos cadastros NÃO passam por aqui: ficam no IndexedDB do navegador. */
+ 'use strict';
+-const VERSAO = 'noxp2-0.29.45.1';
++const VERSAO = 'noxp2-0.29.45.2';
+ const APP = VERSAO + '-app', LIBS = 'noxp2-libs', FONTES = 'noxp2-fontes';
+ const TEMPO_REDE = 3500; // ms antes de desistir da rede e usar a cópia
+ 
+-- 
+2.43.0
+
