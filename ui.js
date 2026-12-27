@@ -178,14 +178,14 @@ document.addEventListener('keydown', e => {
   if (outraLoja && document.activeElement === alvo) { const tw = alvo.closest('.tw'), h2 = tw && tw.previousElementSibling; if (h2) { mostrarTitulo(h2); aviso(h2.firstChild.textContent.trim()); } }
 });
 function contadores() {
-  const T = itens(), cl = T.filter(i => !i.tipo).length, emp = T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), ok = emp.filter(empOk).length;
-  $('nTri').textContent = cl ? cl : ''; $('nEmp').textContent = emp.length ? ok + '/' + emp.length : '';
+  const T = itens(), cl = T.filter(i => !i.tipo).length, emp = empConta();
+  $('nTri').textContent = cl ? cl : ''; $('nEmp').textContent = emp.tot ? emp.ok + '/' + emp.tot : '';
   const LP = linhasPeso(), pt = LP.reduce((t, g) => t + g.linhas.length, 0), po = LP.reduce((t, g) => t + g.linhas.filter(lotePesado).length, 0);
   $('nPeso').textContent = pt ? po + '/' + pt : '';
   if (typeof divBadge === 'function') divBadge();
 }
 let _tToast = null;
-function aviso(t, cls) { const el = $('toast'); el.className = 'toast ' + (cls || ''); el.textContent = t; el.hidden = false; clearTimeout(_tToast); _tToast = setTimeout(() => { el.hidden = true; }, cls === 'bad' ? 9000 : 5000); }
+function aviso(t, cls) { const el = $('toast'); el.className = 'toast ' + (cls || ''); el.textContent = t; el.hidden = false; clearTimeout(_tToast); _tToast = setTimeout(() => { el.hidden = true; }, (cls === 'bad' ? 9000 : 5000) + Math.max(0, String(t).split(' ').length - 25) * 350); }   // aviso comprido fica mais tempo (F-478, 27/12)
 /** Janela dentro da página (o navegador do artefato não deixa usar confirm/alert). botoes: [[rótulo, classe, função]] */
 /* Janela: o cursor volta para onde estava quando ela fecha (Esc, Fechar, Cancelar) e o Tab não sai dela para a tela
    de trás (18/12, achados do Tribunal). focoEm: qual botão já vem com o cursor (padrão: o primeiro). */
@@ -193,7 +193,7 @@ let janelaVolta = null;
 function janela(titulo, html, botoes, focoEm) {
   if ($('modal').hidden) { const a = document.activeElement; janelaVolta = a && a !== document.body ? { el: a, chaves: chavesAdiante(a, false) } : null; }
   $('mbox').innerHTML = '<h3>' + esc(titulo) + '</h3><div id="mcorpo">' + html + '</div><div class="mbtn">' + (botoes || [['Fechar', '', null]]).map((b, k) => '<button class="bt ' + (b[1] || '') + '" data-mb="' + k + '">' + esc(b[0]) + '</button>').join('') + '</div>';
-  $('modal').hidden = false; delete $('modal').dataset.preso; delete $('modal').dataset.avisado; rotulosTeclado($('mbox'));
+  $('modal').hidden = false; delete $('modal').dataset.preso; delete $('modal').dataset.diz; delete $('modal').dataset.avisado; rotulosTeclado($('mbox'));
   $('mbox').onclick = e => { const b = e.target.closest('[data-mb]'); if (!b) return; const f = (botoes || [])[Number(b.dataset.mb)]; const r = f && f[2] ? f[2]() : undefined; if (r !== false) fecharJanela(); };
   if (focoEm === undefined) focoEm = focoSeguro(botoes);
   const bs = $('mbox').querySelectorAll('[data-mb]'), p = bs[focoEm || 0] || bs[0]; if (p) p.focus();
@@ -210,9 +210,19 @@ function fecharJanela() {
   const v = janelaVolta; janelaVolta = null; if (!v || !$('modal').hidden) return;
   devolverCursor(v);   // se quem fechou já pôs o cursor em outro lugar, ele fica lá
 }
+/** Janela que abre sozinha depois de uma senha: por meio segundo o Enter que sobrou não aperta nada (F-375 e F-377, 26/12). */
+let _calmaAte = 0;
+function janelaCalma() { _calmaAte = Date.now() + 600; }
+document.addEventListener('keydown', e => { if (e.key !== 'Enter') _calmaAte = 0;   // andou com o Tab ou apertou outra tecla: o próximo Enter é de propósito
+  if (e.key !== 'Enter' || $('modal').hidden || !e.target.closest || !e.target.closest('#mbox .mbtn')) return; if (e.repeat || Date.now() < _calmaAte) { e.preventDefault(); e.stopPropagation(); } }, true);   // Enter segurado não aperta botão de janela
+/** Abre uma pergunta só quando não há outra coisa na frente (tela de senha, primeira tela, treino ou outra janela). */
+function quandoLivre(fn) {
+  if ($('modal').hidden && !document.body.classList.contains('segon') && !(typeof TR !== 'undefined' && TR.on)) { fn(); return; }
+  setTimeout(() => quandoLivre(fn), 300);
+}
 /** preso: '1' só fecha pelo botão; '2' tem coisa digitada — o segundo Esc (ou clique fora) descarta. */
 function podeFechar() {
-  const m = $('modal'); if (!m.dataset.preso) return true; if (m.dataset.preso !== '2') return false;
+  const m = $('modal'); if (!m.dataset.preso) return true; if (m.dataset.preso !== '2') { if (m.dataset.diz) aviso(m.dataset.diz, 'bad'); return false; }
   if (Date.now() - Number(m.dataset.avisado || 0) < 5000) return true;
   m.dataset.avisado = Date.now(); aviso('O que você digitou será perdido. Aperte Esc de novo para descartar.', 'bad'); return false;
 }
@@ -314,7 +324,7 @@ async function copiarTexto(t, msg) {
   aviso(ok ? (msg || 'Copiado: ' + t) : 'Não consegui copiar. Selecione o texto e use Ctrl+C.', ok ? '' : 'bad');
 }
 /** Copia uma lista de códigos, um por linha (para colar no Bluesoft, planilha, WhatsApp…). */
-function copiarCodigos(cods, onde) { const L = [...new Set(cods.filter(Boolean))]; if (!L.length) { aviso('Nenhum código nesta lista.', 'bad'); return; } copiarTexto(L.join('\n'), L.length + ' código(s) copiado(s)' + (onde ? ' — ' + onde : '') + ', um por linha.'); }
+function copiarCodigos(cods, onde, sem) { const L = [...new Set(cods.filter(Boolean))], falta = sem ? ' ' + sem + (sem > 1 ? ' itens sem Cód. interno ficaram' : ' item sem Cód. interno ficou') + ' fora.' : ''; if (!L.length) { aviso('Nenhum código nesta lista.' + falta, 'bad'); return; } copiarTexto(L.join('\n'), L.length + ' código(s) copiado(s)' + (onde ? ' — ' + onde : '') + ', um por linha.' + falta); }
 function cpCelula(td) {
   if (!td || td.closest('tr.tot,thead')) return false; const tb = td.closest('table'), hr = tb && tb.querySelector('thead tr'); if (!hr) return false;
   let i = 0; for (const c of td.parentElement.children) { if (c === td) break; i += c.colSpan || 1; }

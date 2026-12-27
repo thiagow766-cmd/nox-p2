@@ -14,6 +14,7 @@ const dentro = (d, I) => d && d >= I[0] && d <= I[1];
 const pct = (a, b) => b ? (a - b) / b * 100 : null;
 const setaTxt = (a, b) => { const p = pct(a, b); return p === null ? '' : (p >= 0 ? '▲ ' : '▼ ') + nf(Math.abs(p), 0) + '%'; };
 
+const REL_SEM = 'Sem o enviado (falta pesar ou Un/cx)';   // a mesma linha no texto, no PDF e na planilha (F-421, 26/12)
 /** Tudo o que o relatório mostra, para um período. */
 function dadosRel(k, per) {
   const I = relIntervalo(k, per.id), A = agregarExp(per.datas), T = A.T;
@@ -22,17 +23,17 @@ function dadosRel(k, per) {
   const dv = divRel(I);
   // atendimento dos pedidos (Controle de pedidos)
   const CP = (M.cp || []).filter(r => dentro(isoDeBr(r[0]), I));
-  const cp = { linhas: CP.length, completos: 0, parciais: 0, naoEnv: 0, semSaber: 0, fora: 0, pedUn: 0, envUn: 0, pedKg: 0, envKg: 0 };
+  const cp = { linhas: CP.length, completos: 0, parciais: 0, naoEnv: 0, semSaber: 0, semKg: 0, fora: 0, pedUn: 0, envUn: 0, pedKg: 0, envKg: 0 };
   CP.forEach(r => { const st = normE(r[15]), un = normE(r[10]), ped = n_(r[11]), env = vaz(r[12]) ? 0 : n_(r[12]);
-    if (st === 'FALTA PESAR' || st === 'SEM UN/CX') { cp.semSaber++; if (s_(r[16]).trim()) cp.fora++; return; }
+    if (st === 'FALTA PESAR' || st === 'SEM UN/CX') { cp.semSaber++; if (un === 'KG') cp.semKg++; if (s_(r[16]).trim()) cp.fora++; return; }
     if (/PARCIAL/.test(st)) cp.parciais++; else if (/NAO ENVIADO/.test(st)) cp.naoEnv++; else if (st && !/NAO SEPARADO/.test(st)) cp.completos++;
     if (s_(r[16]).trim()) cp.fora++;
     if (!(ped > 0) || /NAO SEPARADO/.test(st)) return;   // como no Controle de pedidos: fora da pré e "não separar" não entram no %
-    if (un === 'KG') { cp.pedKg += ped; cp.envKg += env; } else { cp.pedUn += ped; cp.envUn += env; } });
+    if (un === 'KG') { cp.pedKg += ped; cp.envKg += env; } else { cp.pedUn += ped; cp.envUn += Math.min(env, ped); } });   // a sobra da caixa fechada de um produto não cobre a falta de outro (F-414, 26/12)
   // faltas por loja: linhas parciais ou não enviadas e os produtos que mais faltaram
   const fl = {}; CP.forEach(r => { const st = normE(r[15]); if (!/PARCIAL|NAO ENVIADO/.test(st)) return; const l = s_(r[4]).trim(), p = s_(r[7]).trim(); const o = fl[l] = fl[l] || { loja: l, parc: 0, nao: 0, prods: {} }; if (/PARCIAL/.test(st)) o.parc++; else o.nao++; o.prods[p] = (o.prods[p] || 0) + 1; });
   cp.faltas = Object.values(fl).map(o => Object.assign(o, { tot: o.parc + o.nao, top: Object.keys(o.prods).sort((a, b) => o.prods[b] - o.prods[a]).slice(0, 3).map(p => p + (o.prods[p] > 1 ? ' (' + o.prods[p] + 'x)' : '')) })).sort((a, b) => b.tot - a.tot);
-  cp.atendUn = cp.pedUn ? Math.min(100, cp.envUn / cp.pedUn * 100) : null; cp.atendKg = cp.pedKg ? cp.envKg / cp.pedKg * 100 : null;
+  cp.atendUn = cp.pedUn ? cp.envUn / cp.pedUn * 100 : null; cp.atendKg = cp.pedKg ? cp.envKg / cp.pedKg * 100 : null;
   // qualidade da separação: divergências a cada 100 itens separados, por quem separou
   const itensDe = {}; A.C.forEach(c => { itensDe[normE(c.nome)] = c.itens; });
   const qual = (dv.sep || []).filter(g => g.nome !== '(sem informação)').map(g => { const it = itensDe[normE(g.nome)] || 0; return { nome: g.nome, div: g.n, proc: g.proc, itens: it, taxa: it ? g.n / it * 100 : null }; }).sort((a, b) => (b.taxa || 0) - (a.taxa || 0));
@@ -139,8 +140,8 @@ function textoRel(k, per, ant) {
   }
   if (relSec.cp && D.cp.linhas) {
     const c = D.cp; L.push('*Atendimento dos pedidos*');
-    if (c.atendUn !== null) L.push('• Unidades/caixas: ' + nf(c.atendUn, 1) + '% atendido'); if (c.atendKg !== null) L.push('• Peso: ' + nf(c.envKg, 0) + ' kg enviados de ' + nf(c.pedKg, 0) + ' kg pedidos');
-    L.push('• Não enviados: ' + c.naoEnv + ' · Parciais: ' + c.parciais + (c.semSaber ? ' · Sem o enviado (falta pesar ou Un/cx): ' + c.semSaber : '') + ' · Fora do padrão: ' + c.fora);
+    if (c.atendUn !== null) L.push('• Unidades/caixas: ' + nf(c.atendUn, 1) + '% atendido'); if (c.atendKg !== null) L.push('• Peso: ' + nf(c.envKg, 0) + ' kg enviados de ' + nf(c.pedKg, 0) + ' kg pedidos' + (c.semKg ? ' (só do que foi pesado)' : ''));
+    L.push('• Não enviados: ' + c.naoEnv + ' · Parciais: ' + c.parciais + (c.semSaber ? ' · ' + REL_SEM + ': ' + c.semSaber : '') + ' · Fora do padrão: ' + c.fora);
     if (c.faltas && c.faltas.length) L.push('• Lojas com mais faltas: ' + c.faltas.slice(0, 5).map(o => 'L' + o.loja + ' (' + o.tot + ')').join(' · '));
     L.push('');
   }
@@ -204,13 +205,13 @@ function folhaRel(k, per, ant) {
   if (relSec.cp && D.cp.faltas && D.cp.faltas.length) bl.push({ titulo: 'Faltas por loja — pedidos parciais ou não enviados', cols: ['Loja', 'Parciais', 'Não enviados', 'Total', 'O que mais faltou'], w: [50, 60, 75, 50, 0], num: [1, 2, 3], fonte: 8.5,
     rows: D.cp.faltas.slice(0, 15).map(o => R(['Loja ' + o.loja, String(o.parc), String(o.nao), String(o.tot), o.top.join(' · ')])) });
   if (relSec.cp && D.cp.linhas) { const c = D.cp;
-    bl.push({ titulo: 'Atendimento dos pedidos', cols: ['Indicador', 'Valor'], w: [0, 160], num: [1], fonte: 10, rows: [R(['Linhas de pedido (loja × produto)', nf(c.linhas, 0)])].concat(c.atendUn !== null ? [R(['Atendimento em unidades/caixas', nf(c.atendUn, 1) + '%'])] : [], c.pedKg ? [R(['Peso enviado / pedido', nf(c.envKg, 0) + ' / ' + nf(c.pedKg, 0) + ' kg'])] : [], [R(['Não enviados', String(c.naoEnv)]), R(['Parciais', String(c.parciais)]), R(['Fora do padrão', String(c.fora)])]) }); }
+    bl.push({ titulo: 'Atendimento dos pedidos', cols: ['Indicador', 'Valor'], w: [0, 160], num: [1], fonte: 10, rows: [R(['Linhas de pedido (loja × produto)', nf(c.linhas, 0)])].concat(c.atendUn !== null ? [R(['Atendimento em unidades/caixas', nf(c.atendUn, 1) + '%'])] : [], c.pedKg ? [R(['Peso enviado / pedido' + (c.semKg ? ' (só do que foi pesado)' : ''), nf(c.envKg, 0) + ' / ' + nf(c.pedKg, 0) + ' kg'])] : [], [R(['Não enviados', String(c.naoEnv)]), R(['Parciais', String(c.parciais)])].concat(c.semSaber ? [R([REL_SEM, String(c.semSaber)])] : [], [R(['Fora do padrão', String(c.fora)])])) }); }
   if (bl.length) bl[bl.length - 1].depois = (bl[bl.length - 1].depois || []).concat(['', 'Atenciosamente,', M.resp || RESP_PADRAO]);
   return { titulo: tituloRel(k, per), sub: 'Expedição noturna · CDP · ' + br(D.I[0]) + (D.I[1] !== D.I[0] ? ' a ' + br(D.I[1]) : ''), blocos: bl };
 }
 function planilhaRel(k, per) {
   const D = dadosRel(k, per), wb = XLSX.utils.book_new(), T = D.T;
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([[tituloRel(k, per)], [], ['Itens expedidos', T.itens], ['Peso (kg)', Math.round(T.kg * 1000) / 1000], ['Lojas separadas', T.lojas], ['Conferências', T.totConf], ['Pendências', T.pend], ['Dias', per.datas.length], [], ['Divergências', D.dv.n], ['Abertas', D.dv.abertas], ['Procedentes', D.dv.proc], ['Improcedentes', D.dv.improc], [], ['Linhas de pedido', D.cp.linhas], ['Não enviados', D.cp.naoEnv], ['Parciais', D.cp.parciais], ['Fora do padrão', D.cp.fora]]), 'RESUMO');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([[tituloRel(k, per)], [], ['Itens expedidos', T.itens], ['Peso (kg)', Math.round(T.kg * 1000) / 1000], ['Lojas separadas', T.lojas], ['Conferências', T.totConf], ['Pendências', T.pend], ['Dias', per.datas.length], [], ['Divergências', D.dv.n], ['Abertas', D.dv.abertas], ['Procedentes', D.dv.proc], ['Improcedentes', D.dv.improc], [], ['Linhas de pedido', D.cp.linhas], ['Não enviados', D.cp.naoEnv], ['Parciais', D.cp.parciais], [REL_SEM, D.cp.semSaber], ['Fora do padrão', D.cp.fora], ['Atendimento em unidades/caixas (%)', D.cp.atendUn === null ? '' : Math.round(D.cp.atendUn * 10) / 10], ['Peso enviado (kg)' + (D.cp.semKg ? ', só do que foi pesado' : ''), D.cp.pedKg ? r3(D.cp.envKg) : ''], ['Peso pedido (kg)' + (D.cp.semKg ? ', só do que foi pesado' : ''), D.cp.pedKg ? r3(D.cp.pedKg) : '']]), 'RESUMO');
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['COLABORADOR', 'SEPARADOR', 'ATACADO', 'FIFO', 'PESOS', 'CONF. UNIDADES', 'CONF. PESO', 'CONF. TOTAL', 'TOTAL CONFERÊNCIAS', 'ITENS SEPARADOS']].concat(D.ativos.map(c => [c.nome, c.sep, c.atac, c.fifo, c.pesos, c.cUni, c.cPeso, c.cTot, c.totConf, c.itens]))), 'COLABORADORES');
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['DIA', 'ITENS', 'KG', 'LOJAS', 'CONFERÊNCIAS', 'PENDÊNCIAS']].concat(D.A.porDia.map(x => [br(x.d), x.itens, Math.round(x.kg * 1000) / 1000, x.lojas, x.totConf, x.pend]))), 'POR DIA');
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['LOJA', 'ITENS', 'ITENS DE PESOS', 'KG', 'DIAS']].concat(D.A.porLoja.map(p => [p.loja, p.itens, p.itP, Math.round(p.kg * 1000) / 1000, p.dias]))), 'POR LOJA');
@@ -300,7 +301,7 @@ function relatorioPdf(k, per, ant) {
   // quadros de números
   const kp = [['Itens expedidos', nf(T.itens, 0), B ? [T.itens, B.T.itens] : null], ['Peso expedido', nf(T.kg / 1000, 2) + ' t', B ? [T.kg, B.T.kg] : null], ['Lojas separadas', nf(T.lojas, 0), B ? [T.lojas, B.T.lojas] : null], ['Conferências', nf(T.totConf, 0), B ? [T.totConf, B.T.totConf] : null]];
   if (relSec.div) kp.push(['Divergências', String(D.dv.n), null, D.dv.n ? D.dv.T.proc + ' aceita(s) · ' + nf(D.dv.T.kgAceito, 1) + ' kg' : 'nenhuma']);
-  if (relSec.cp && D.cp.atendUn !== null) kp.push(['Atendimento', nf(D.cp.atendUn, 1) + '%', null, D.cp.naoEnv + ' não enviado(s) · ' + D.cp.parciais + ' parcial(is)' + (D.cp.semSaber ? ' · ' + D.cp.semSaber + ' sem pesar' : '')]);
+  if (relSec.cp && D.cp.atendUn !== null) kp.push(['Atendimento', nf(D.cp.atendUn, 1) + '%', null, D.cp.naoEnv + ' não enviado(s) · ' + D.cp.parciais + ' parcial(is)' + (D.cp.semSaber ? ' · ' + D.cp.semSaber + ' sem o enviado' : '')]);
   const gap = 8, cw = (W - gap * (kp.length - 1)) / kp.length;
   kp.forEach((q, i) => { const x = ML + i * (cw + gap);
     cor(RC.zebra, 'f'); cor(RC.linha, 'd'); doc.setLineWidth(0.6); doc.roundedRect(x, y, cw, 58, 4, 4, 'FD'); cor(RC.azul, 'f'); doc.rect(x, y, 3, 58, 'F');

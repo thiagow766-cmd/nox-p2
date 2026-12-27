@@ -42,7 +42,7 @@ function cardTri(i) {
   let h = '<article class="it ' + cls + '" data-it="' + ec + '"><div class="ih"><input type="checkbox" data-mk="' + ec + '"' + (marcados[i.cod] ? ' checked' : '') + ' aria-label="Marcar para ações em lote" title="Espaço marca · D abre os detalhes do produto">' +
     '<div class="nm" data-act="abrir" data-c="' + ec + '" tabindex="-1" role="button" aria-expanded="' + !!aberto[i.cod] + '"><b>' + esc(i.prod) + '</b><small>Cód. <span class="cpc" title="Clique para copiar o código">' + ec + '</span>' + (i.gtin && i.gtin !== i.cod ? ' · GTIN <span class="cpc" title="Clique para copiar o GTIN">' + esc(i.gtin) + '</span>' : '') + ' · ' + nf(i.total) + ' ' + u + ' · ' + i.nLojas + ' lojas' + (i.ns.length ? ' · ' + i.ns.length + ' fora hoje' : '') + ' · ' + recsDoItem(i.cod).length + ' pré-transf.' + (semTaraItem(i) ? ' · sem tara (peso anotado já é líquido)' : '') + '</small></div>' + statusTri(i) +
     (i.nunca ? '<button class="bt sm" data-act="nunca" data-c="' + ec + '" title="Tira da lista fixa: o produto volta a aparecer na Triagem">Voltar a separar</button></div>' :
-    '<div class="seg" role="group" aria-label="Tipo">' + [['unidade', 'Unitário'], ['peso', 'Peso'], ['nao_separar', 'Não separar']].map(t => '<button data-act="tipo" data-c="' + ec + '" data-v="' + t[0] + '" class="' + (i.tipo === t[0] ? 'on' : '') + '">' + t[1] + '</button>').join('') + '</div><button class="ac" data-act="nunca" data-c="' + ec + '" title="Este produto nunca é separado: some da Triagem hoje e nas próximas importações">Nunca separar</button></div>');
+    '<div class="seg" role="group" aria-label="Tipo">' + [['unidade', 'Unitário'], ['peso', 'Peso'], ['nao_separar', 'Não separar']].map(t => '<button data-act="tipo" data-c="' + ec + '" data-v="' + t[0] + '" class="' + (i.tipo === t[0] ? 'on' : '') + '">' + t[1] + '</button>').join('') + '</div><button class="bt sm" data-act="nunca" data-c="' + ec + '" title="Este produto nunca é separado: some da Triagem hoje e nas próximas importações">Nunca separar</button></div>');
   const AL = alteracoes(i), np = AL.filter(a => a.st === 'pendente').length;
   if (AL.length && (open || aba === 'alt')) h += alteracoesHtml(i, AL, u);
   else if (AL.length) h += '<div class="altav"><span class="st ' + (np ? 'bad' : 'ok') + '">' + AL.length + (AL.length === 1 ? ' loja com quantidade diferente do pedido' : ' lojas com quantidade diferente do pedido') + (np ? ' · ' + np + ' a decidir (aba Alterados)' : ' · decidido') + '</span></div>';
@@ -196,7 +196,7 @@ $('v-triagem').addEventListener('click', e => {
   if (t.dataset.tab !== undefined) { aba = t.dataset.tab; desenhar(); return; }
   const c = t.dataset.c, a = t.dataset.act;
   if (a === 'abrir') { aberto[c] = !aberto[c]; desenhar(); }
-  else if (a === 'cpCods') { const F = filtraTri(itens(true)); copiarCodigos(F.map(i => i.cod), 'aba ' + ((TABS.find(t => t[0] === aba) || [, ''])[1]).toLowerCase()); }
+  else if (a === 'cpCods') { const F = filtraTri(itens(true)); copiarCodigos(codigosValidos(F), 'aba ' + ((TABS.find(t => t[0] === aba) || [, ''])[1]).toLowerCase(), semCodigo(F)); }
   else if (a === 'abrirTodos') { const F = filtraTri(itens(true)), todos = F.every(i => aberto[i.cod]); F.forEach(i => { aberto[i.cod] = !todos; }); desenhar(); }
   else if (a === 'tipo') { const d = dec(c);
     // Enter de novo no tipo que já está marcado (18/12): o cursor agora fica no botão (F-029), e um Enter repetido tirava a classificação (F-034)
@@ -272,11 +272,16 @@ function turnoAplicar() {
   if (v === S.turno) return;
   const ano = Number(v.slice(0, 4));
   if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || !(ano >= 2000 && ano <= 2099)) { el.value = S.turno; aviso('Data do turno não aceita (' + v + '). Continua ' + turnoBR() + '.', 'bad'); return; }
-  const vale = () => { const era = S.turno, reab = S.reaberto === era, meu = !reab || cpDoTurno(br(era), linhasControleDia()), foi = !!S.cpEnviado || (reab && meu);   // reaberto: vê no Controle se as linhas do dia são dele (F-398)
-    limparAutoDia(era); if (foi && meu) cpTirarTurno(era); else if (foi) { S.cpEnviado = ''; delete S.cpAntes; }
-     S.reaberto = ''; S.turno = v; S.turnoFixo = true; if (diaFechado(v)) S.diaLiberado = v; el.value = v; if (foi) cpEnviar(); mudou(); desenhar(); };
-  if (diaFechado(v)) { el.value = S.turno; autorizarDiaFechado(v).then(sim => { if (sim) vale(); }); return; }   // F-045 (D-011)
-  vale();
+  const era = S.turno, vale = levar => { const reab = S.reaberto === era, meu = !reab || cpDoTurno(br(era), linhasControleDia()), foi = !!S.cpEnviado || (reab && meu);   // reaberto: vê no Controle se as linhas do dia são dele (F-398)
+    const foram = mudarTurnoDeDia(era, v, levar, () => { if (foi && meu) cpTirarTurno(era); else if (foi) { S.cpEnviado = ''; delete S.cpAntes; } S.reaberto = ''; S.turno = v; S.turnoFixo = true; if (diaFechado(v)) S.diaLiberado = v; });
+    el.value = v; if (foi) cpEnviar(); mudou(); desenhar();
+    const diz = foram ? ((foram.txt ? 'Foi junto para ' + br(v) + ': ' + foram.txt + '.' + (foram.ficou ? ' Onde ' + br(v) + ' já tinha valor, ficou o dele: ' + foram.ficou + ' lançamento(s) continuam em ' + br(era) + '.' : '') : '') + (foram.iguais ? ' Ficou só em ' + br(era) + ', porque é igual ao que ele já tinha: ' + foram.iguais + '. Se também é deste turno, digite em ' + br(v) + '.' : '') + (foram.voltou ? ' ' + foram.voltou : '') + (foram.resto ? ' Continua em ' + foram.resto + '.' : '')).trim() : ''; if (diz) aviso(diz, foram.ficou || foram.resto || foram.iguais || foram.voltou ? 'bad' : ''); };
+  // o que foi lançado à mão vai junto; se o dia novo já tem lançamento, ou se a data era a do relógio e ainda não há pedido (pode ser outro dia de verdade), pergunta antes
+  const segue = () => { const X = doTurnoTxt(doTurnoNoDia(era)), tem = X && diaTemTxt(v); if (!X || (!tem && (S.turnoFixo || S.recs.length || (S.fora || []).length))) { vale(true); return; } el.value = era;
+    janela('Levar o que foi lançado em ' + br(era) + '?', '<p>Em <b>' + br(era) + '</b> foi lançado: ' + esc(X) + '.</p>' + (tem ? '<p>O dia <b>' + br(v) + '</b> já tem: ' + esc(tem) + '.</p><p class="hint">Onde os dois dias têm valor no mesmo lugar, fica o de ' + br(v) + ' e o outro continua em ' + br(era) + '.' + (abrirLugar(v, (S.diaSobra || {})[v], doTurnoNoDia(era), true) ? ' Onde este turno já tinha trocado o valor de ' + br(v) + ', vale o deste turno.' : '') + '</p>' : ''),
+      [['Levar para ' + br(v), 'pri', () => vale(true)], ['Deixar em ' + br(era), '', () => vale(false)], ['Cancelar', '', null]]); };
+  if (diaFechado(v)) { el.value = S.turno; autorizarDiaFechado(v).then(sim => { if (sim) segue(); }); return; }   // F-045 (D-011)
+  segue();
 }
 $('turno').addEventListener('keydown', e => {
   if (e.key === 'Enter') { e.preventDefault(); turnoAplicar(); }
@@ -314,8 +319,8 @@ function checklistTurno() {
     add(!semU.length && !semP.length, semU.length || semP.length ? 'Sem “quem separou”: ' + [semU.length ? 'loja ' + semU.join(', ') : '', semP.length ? 'peso da loja ' + semP.join(', ') : ''].filter(Boolean).join(' · ') : 'Quem separou cada loja anotado', 'separacao'); } catch (e) {}
   const desc = T.filter(i => (i.tipo === 'unidade' || i.tipo === 'peso') && i.calc && i.calc.P > 0), semD = desc.filter(i => !s_((S.desceu || {})[i.cod]).trim());
   if (desc.length) add(!semD.length, semD.length ? semD.length + ' produto(s) sem “quem desceu” no Empilhador' : 'Quem desceu anotado em todos os produtos', 'empilhador');
-  const emp = T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), conf = emp.filter(empOk).length;
-  if (emp.length) add(conf >= emp.length, conf >= emp.length ? 'Empilhador conferiu todos os produtos' : 'Conferência do empilhador: ' + conf + ' de ' + emp.length, 'empilhador');
+  const emp = empConta(), conf = emp.ok;
+  if (emp.tot) add(conf >= emp.tot, conf >= emp.tot ? 'Empilhador conferiu todos os produtos' : 'Conferência do empilhador: ' + conf + ' de ' + emp.tot, 'empilhador');
   const ct = (M.contagem || {})[S.turno], temCt = !!ct && Object.values(ct.lojas || {}).some(o => n_(o.pal) > 0);
   add(temCt, temCt ? 'Contagem de paletes lançada' : 'Contagem de paletes do dia não lançada', 'contagem');
   return C;
@@ -341,12 +346,13 @@ $('novodia').addEventListener('click', () => {
   const CK = checklistTurno(), pend = CK.filter(c => !c.ok).length; if (pend) bts[0][0] = bts[0][0].replace('Novo dia', 'Novo dia mesmo assim');
   janela('Começar um novo dia?', checklistHtml(CK) + '<p>O resumo do dia ' + turnoBR() + ' vai para o <b>Histórico de dias</b>, e pedidos, triagem, pesagem e conferências são limpos.</p><p>Ficam guardados: tipo de cada produto, amarração, Un/cx, kg/cx, banco de tara, paletização e médias.</p>' + med + '<p class="hint">Dica: antes, baixe os PDFs que ainda precisar.</p>', bts, bts.length - 1);   // cursor no Cancelar (18/12): Enter duas vezes não começa o dia novo sem querer
 });
+const mudTxt = mud => '<p>' + mud.slice(0, 8).map(m => 'Loja ' + esc(m.r.dest) + ' · ' + esc(m.r.prod) + ': ' + nf(m.r.qPed) + ' → <b>' + nf(m.para) + '</b>').join('<br>') + (mud.length > 8 ? '<br>…' : '') + '</p>';
 /** Importa PDFs: pré-transferência do Bluesoft ou pedido de compra de atacado (reconhece sozinho). */
 async function importarArquivos(fs) {
   if (typeof precisaBibliotecas === 'function' && !window.pdfjsLib) { msgT('Preparando o leitor de PDF…'); await precisaBibliotecas(); }
   if (!fs.length) return;
   if (!window.pdfjsLib) { msgT(semLib('o leitor de PDF'), 'bad'); return; }
-  const mud = [];
+  const mud = [], doDia = S.recs.filter(r => !r.atac && !r.manual && n_(r.qPed) > 0), noPdf = {}, mal = new Set();   // F-355: o que já estava no dia × o que veio agora, por pré
   let tot = 0, dup = 0, nAt = 0; const av = [];
   for (const f of fs) {
     try { msgT('Lendo ' + f.name + '…'); const doc = await pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()), isEvalSupported: false }).promise, pgs = [];
@@ -354,16 +360,29 @@ async function importarArquivos(fs) {
       if (ehAtacado(pgs)) { const r = extrairAtacado(pgs); if (!r.prods.length) { av.push(f.name + ': não achei produtos no pedido de atacado'); continue; }
         const ja = atacImportar(r, f.name); nAt++; if (r.problemas.length) av.push(f.name + ': ' + r.problemas.join(' · ')); if (ja) av.push('pedido ' + r.pedido + ' já estava no dia — foi substituído'); continue; }
       const r = extrairRegistros(pgs); if (!r.ok) av.push(f.name + ': ' + r.recs.length + ' de ' + (r.regsEsperados == null ? '?' : r.regsEsperados) + ' registros' + (r.problemas.length ? ' · ' + r.problemas[0] : '') + (r.totalRodape != null && Math.abs(r.soma - r.totalRodape) >= 0.0005 ? ' · a soma das linhas é ' + nf(r.soma, 3) + ' e o PDF diz ' + nf(r.totalRodape, 3) : '') + ' — confira');
+      r.recs.forEach(y => { const p = s_(y.pre); (noPdf[p] = noPdf[p] || new Set()).add(s_(y.cod)); if (!r.ok) mal.add(p); });
       const x = importarRecs(r.recs); tot += x.n; dup += x.dup; mud.push(...x.mud);
     } catch (err) { av.push(f.name + ': ' + err.message); }
   }
   if (tot || nAt) { mudou(); undoZerar(); }
-  const av0 = av.slice();
-  if (mud.length) janela('PDF com quantidade diferente', '<p>' + mud.length + ' linha(s) já importada(s) vieram com outra quantidade:</p><p>' + mud.slice(0, 8).map(m => 'Loja ' + esc(m.r.dest) + ' · ' + esc(m.r.prod) + ': ' + nf(m.r.qPed) + ' → <b>' + nf(m.para) + '</b>').join('<br>') + (mud.length > 8 ? '<br>…' : '') + '</p>',
-    [['Usar as quantidades novas', 'pri', () => { mud.forEach(m => { m.r.qPed = m.para; }); mudou(); undoZerar(); desenhar(); msgT(mud.length + ' quantidade(s) atualizada(s) pelo PDF novo.' + (av0.length ? ' ATENÇÃO: ' + av0.join(' | ') : ''), av0.length ? 'bad' : 'ok'); }], ['Manter as antigas', '', null]]);
+  const av0 = av.slice(), fim = () => (av0.length ? ' ATENÇÃO: ' + av0.join(' | ') : ''), cor = () => av0.length ? 'bad' : 'ok';
+  // PDF revisado: linha do dia, de uma pré que está no PDF, que não veio nele. Se a leitura falhou, não pergunta: pode ter faltado no leitor
+  const sumiu = doDia.filter(r => noPdf[r.pre] && !mal.has(r.pre) && !noPdf[r.pre].has(r.cod) && S.recs.indexOf(r) >= 0);
+  const usar = () => { mud.forEach(m => { m.r.qPed = m.para; }); }, tirar = () => { S.recs = S.recs.filter(r => sumiu.indexOf(r) < 0); }, pronto = txt => { mudou(); undoZerar(); desenhar(); msgT(txt + fim(), cor()); };
+  const nMud = mud.length + ' quantidade(s) atualizada(s) pelo PDF novo.', nTir = sumiu.length + ' linha(s) que saíram do PDF foram tiradas do dia.';
+  if (sumiu.length) { const LP = linhasPeso().flatMap(g => g.linhas), T = {}; itens(true).forEach(i => { T[i.cod] = i; });
+    const feito = r => { const x = LP.find(y => y.loja === r.dest && y.cod === r.cod && y.pre.split(' + ').indexOf(r.pre) >= 0), i = T[r.cod]; return x && !vaz(x.H) ? 'já pesado: ' + f3(n_(x.H)) + ' kg brutos' : i && !vaz(i.caixas) ? 'caixas já digitadas: ' + nf(n_(i.caixas)) : ''; };
+    janela('O PDF novo está sem ' + (sumiu.length === 1 ? 'um produto' : sumiu.length + ' linhas'), '<p>Estava no dia e <b>não veio</b> no PDF novo da mesma pré:</p><p>' + sumiu.slice(0, 8).map(r => { const f = feito(r); return 'Loja ' + esc(r.dest) + ' · ' + esc(r.prod) + ': <b>' + nf(r.qPed) + ' ' + esc(T[r.cod] ? unid(T[r.cod]) : '') + '</b>' + (f ? ' <span class="st w">' + esc(f) + '</span>' : ''); }).join('<br>') + (sumiu.length > 8 ? '<br>e mais ' + (sumiu.length - 8) : '') + '</p>' +
+      (mud.length ? '<p>E ' + mud.length + ' linha(s) vieram com outra quantidade:</p>' + mudTxt(mud) : '') + '<p class="hint">Se a loja cancelou, tire do dia. Se o PDF é só uma parte da pré, mantenha.</p>',
+      mud.length ? [['Só trocar as quantidades', 'pri', () => { usar(); pronto(nMud + ' ' + sumiu.length + ' linha(s) que não vieram no PDF continuam no dia.'); }], ['Trocar as quantidades e tirar o que não veio', 'dng', () => { usar(); tirar(); pronto(nMud + ' ' + nTir); }], ['Manter tudo como estava', '', null]]
+        : [['Tirar do dia', 'dng', () => { tirar(); pronto(nTir); }], ['Manter no dia', '', null]]);
+  } else if (mud.length) janela('PDF com quantidade diferente', '<p>' + mud.length + ' linha(s) já importada(s) vieram com outra quantidade:</p>' + mudTxt(mud),
+    [['Usar as quantidades novas', 'pri', () => { usar(); pronto(nMud); }], ['Manter as antigas', '', null]]);
   // enquanto ninguém escolher as novas, valem as antigas: a mensagem não pode ficar verde (F-366, 26/12)
   if (mud.length) av.unshift(mud.length + ' linha(s) do PDF com quantidade diferente: ficaram as antigas');
+  if (sumiu.length) av.unshift(sumiu.length + ' linha(s) do dia não vieram no PDF novo: continuam no dia');
   desenhar(); msgT((tot ? tot + ' registros novos' : '') + (nAt ? (tot ? ' · ' : '') + nAt + ' pedido(s) de atacado — confira em Pedidos de atacado' : '') + (!tot && !nAt ? 'Nada novo' : '') + (dup ? ' · ' + dup + ' repetidos ignorados' : '') + (av.length ? ' · ATENÇÃO: ' + av.join(' | ') : ' · totais conferidos'), av.length ? 'bad' : 'ok');
   if (nAt) aviso(nAt + ' pedido(s) de atacado lido(s). Confira as caixas por loja em Pedidos de atacado.' + (av.length ? ' ATENÇÃO: ' + av.join(' | ') : ''), av.length ? 'bad' : '');   // F-068 (20/12): o aviso diz o que foi, inclusive 'foi substituído'
+  if (S.turnoPerg) quandoLivre(perguntarTurno);   // a pergunta das quantidades pode ter tomado o lugar da pergunta do turno
 }
 $('arq').addEventListener('change', async e => { const fs = [...e.target.files]; e.target.value = ''; await importarArquivos(fs); });

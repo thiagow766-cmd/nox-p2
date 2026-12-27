@@ -72,6 +72,8 @@ function contaV(v) {
   const soma = () => { let x = mult(); while (tk[i] === '+' || tk[i] === '-') { const op = tk[i++], y = mult(); x = op === '+' ? x + y : x - y; } return x; };
   try { const r = soma(); if (i !== tk.length || !isFinite(r)) return ''; return Math.round(r * 1000) / 1000; } catch (e) { return ''; }
 }
+/** Tira o ponto de milhar de cada número do texto: "1.130+200" vira "1130+200"; "24.9" e "0.125" ficam como estão (D-015, F-389). */
+const semMilhar = v => String(v).replace(/(^|[^\d.,])([1-9]\d{0,2}(?:\.\d{3})+)(?![\d.])/g, (m, a, n) => a + n.replace(/\./g, ''));
 const pos = v => Number(v) > 0;
 const cod_ = v => { const t = s_(v).trim(); return /^0+\d/.test(t) ? t.replace(/^0+/, '') : t; };
 const nf = (n, d) => Number(n || 0).toLocaleString('pt-BR', { maximumFractionDigits: d === undefined ? 3 : d });
@@ -109,17 +111,18 @@ function idbTxForte(db, loja) { try { return db.transaction(loja, 'readwrite', {
 async function idbLer(chaves) { const db = _db || (_db = await idbDados()); return new Promise((ok, falha) => { const tx = db.transaction('kv', 'readonly'), st = tx.objectStore('kv'), out = {}; chaves.forEach(k => { const q = st.get(k); q.onsuccess = () => { out[k] = q.result; }; }); tx.oncomplete = () => ok(out); tx.onerror = () => falha(tx.error); }); }
 /** Todas as chaves do banco que começam com um prefixo (ex.: 'df_', as fotos das divergências). */
 async function idbChaves(prefixo) { const db = _db || (_db = await idbDados()); return new Promise((ok, falha) => { const tx = db.transaction('kv', 'readonly'), q = tx.objectStore('kv').getAllKeys(); tx.oncomplete = () => ok((q.result || []).filter(k => String(k).indexOf(prefixo) === 0)); tx.onerror = () => falha(tx.error); }); }
-async function idbGravar(pares) { if (janelaPerdeu()) return; const db = _db || (_db = await idbDados()); return new Promise((ok, falha) => { const tx = idbTxForte(db, 'kv'), st = tx.objectStore('kv'); Object.keys(pares).forEach(k => st.put(pares[k], k)); tx.oncomplete = () => ok(); tx.onerror = () => falha(tx.error); tx.onabort = () => falha(tx.error || new Error('gravação cancelada')); }); }
+async function idbGravar(pares) { if (janelaPerdeu()) return; const db = _db || (_db = await idbDados()); return new Promise((ok, falha) => { const tx = idbTxForte(db, 'kv'), st = tx.objectStore('kv'); Object.keys(pares).forEach(k => st.put(pares[k], k)); try { if (tx.commit) tx.commit(); } catch (e) { /* fecha sozinha */ } tx.oncomplete = () => ok(); tx.onerror = () => falha(tx.error); tx.onabort = () => falha(tx.error || new Error('gravação cancelada')); }); }
 /** Carrega o turno (S) e os cadastros (M). Na primeira vez traz os dados que estavam no localStorage para o IndexedDB. */
+let SALVO_EM = 0;   // quando o turno que abriu foi gravado pela última vez (vai junto com ele no banco): o vigia do backup só fala de sumiço se a cópia for mais nova (F-446, 26/12)
 async function carregar() {
   let dia = null, cad = null, veioDoLs = false;
   janelaTomarVez();
-  try { const r = await idbLer(['dia', 'cad', 'seg']); dia = r.dia || null; cad = r.cad || null; ARMAZ = 'idb';
+  try { const r = await idbLer(['dia', 'cad', 'seg', 'salvo']); SALVO_EM = Number(r.salvo) || 0; dia = r.dia || null; cad = r.cad || null; ARMAZ = 'idb';
     if (r.seg && typeof segLoginInicial === 'function') { await segLoginInicial(r.seg); dia = await segAbrir(dia); cad = await segAbrir(cad); } }
   catch (e) { if (typeof SEG !== 'undefined' && SEG.on) throw e; console.warn('IndexedDB indisponível, usando localStorage:', e); ARMAZ = 'ls'; }
   if (!dia && !cad && !(typeof SEG !== 'undefined' && SEG.on)) { try { dia = JSON.parse(localStorage.getItem(KEY_DIA)); } catch (e) { dia = null; } try { cad = JSON.parse(localStorage.getItem(KEY_CAD)); } catch (e) { cad = null; } veioDoLs = !!(dia || cad); }
   S = dia; M = cad;
-  if (!S || !Array.isArray(S.recs)) { S = diaNovo(); S.criado = 0; }   // criado 0 = o app abriu sem turno (não foi um Novo dia): o vigia do backup confere se algo sumiu
+  if (!S || !Array.isArray(S.recs)) { S = diaNovo(); S.criado = 0; SALVO_EM = 0; }   // criado 0 = o app abriu sem turno (não foi um Novo dia): o vigia do backup confere se algo sumiu
   if (!M || !M.banco) M = cadNovo();
   ['peso', 'emp', 'fs', 'dec'].forEach(k => { if (!S[k]) S[k] = {}; });
   if (ARMAZ === 'idb' && veioDoLs) {   // migração: grava no IndexedDB e só então libera o localStorage
@@ -127,7 +130,7 @@ async function carregar() {
     catch (e) { console.warn('Migração para o IndexedDB falhou; fica no localStorage:', e); ARMAZ = 'ls'; }
   }
 }
-let _tSalvar = null, _gravando = Promise.resolve();
+let _tSalvar = null, _gravando = Promise.resolve(), _nGravando = 0, semGravar = false;   // _nGravando: gravações que ainda não terminaram; semGravar: os dados deste PC estão sendo trocados, o que está na memória é velho (F-460)
 /* Só a última janela aberta grava (25/12): com duas abertas, quem gravava por último apagava o que a outra tinha feito,
    e uma janela parada trazia de volta o turno fechado. O Modo TV (#tv) só mostra: abrir nele não toma a vez. */
 const KEY_JANELA = 'noxp2-janela' + NS_, JANELA_ID = Date.now() + '-' + Math.random().toString(36).slice(2);
@@ -151,16 +154,16 @@ function salvar() { clearTimeout(_tSalvar); _tSalvar = setTimeout(salvarJa, 250)
   if (!UNDO.parado) { UNDO.tela = typeof telaAtual !== 'undefined' ? telaAtual : ''; clearTimeout(UNDO.t); UNDO.t = setTimeout(undoMarcar, 600); } }
 function salvarJa() {
   clearTimeout(_tSalvar); _tSalvar = null;
-  if (!S || !M) return;   // dados ainda não abertos (tela de entrar, app carregando): gravar aqui apagava o turno e os cadastros (26/12)
+  if (!S || !M || semGravar) return;   // dados ainda não abertos (tela de entrar, app carregando): gravar aqui apagava o turno e os cadastros (26/12)
   if (janelaPerdeu()) return;
   if (ARMAZ === 'idb') {
     let dia, cad; try { dia = JSON.parse(JSON.stringify(S)); cad = JSON.parse(JSON.stringify(M)); } catch (e) { aviso('Não consegui preparar os dados para guardar: ' + e.message, 'bad'); return; }
-    const seg = typeof SEG !== 'undefined' && SEG.on;
-    _gravando = _gravando.then(async () => idbGravar(seg ? { dia: await segFechar(dia), cad: await segFechar(cad), seg: SEG.meta } : { dia, cad })).catch(e => {
+    const seg = typeof SEG !== 'undefined' && SEG.on, salvo = typeof bkEspera !== 'undefined' && bkEspera ? SALVO_EM : Date.now();   // com a pergunta do turno perdido na tela, ela volta depois do F5
+    _nGravando++; _gravando = _gravando.then(async () => idbGravar(seg ? { dia: await segFechar(dia), cad: await segFechar(cad), seg: SEG.meta, salvo } : { dia, cad, salvo })).catch(e => {
       console.error(e);
       if (seg) { aviso('NÃO consegui guardar no navegador (' + e.message + '). Baixe um backup em Cadastros agora.', 'bad'); return; }   // com login nada vai para a reserva em texto puro
       try { localStorage.setItem(KEY_DIA, JSON.stringify(S)); localStorage.setItem(KEY_CAD, JSON.stringify(M)); ARMAZ = 'ls'; aviso('O banco do navegador falhou (' + e.message + '); guardei na reserva. Faça um backup em Cadastros.', 'bad'); }
-      catch (e2) { aviso('NÃO consegui guardar no navegador: ' + e2.message + '. Baixe um backup em Cadastros agora.', 'bad'); } });
+      catch (e2) { aviso('NÃO consegui guardar no navegador: ' + e2.message + '. Baixe um backup em Cadastros agora.', 'bad'); } }).then(() => { _nGravando--; });
     return;
   }
   if (typeof SEG !== 'undefined' && SEG.on) { aviso('O banco do navegador não está funcionando: com login ativado não guardo em texto puro. Baixe um backup agora.', 'bad'); return; }
@@ -225,7 +228,7 @@ function mudou() { _cache = null; salvar(); }
 /* ---------- Desfazer (Ctrl+Z) ----------
    Desde 25/12 (pedido do dono): desfaz UM passo por vez e SÓ da tela em que se está. Cada passo guarda apenas o que mudou
    (antes e depois); o que foi mexido depois em outra tela fica como está. Só nesta sessão; Novo dia, entrar e travar zeram. */
-const UNDO = { pilha: [], base: null, t: null, parado: false, tela: '' };
+const UNDO = { pilha: [], base: null, t: null, parado: false, tela: '', em: null, segue: false };
 const UNDO_FORA = { hist: 1, trein: 1, pontosCfg: 1, pontosCfgHist: 1 };   // F-243: Ctrl+Z não mexe na regra dos pontos nem apaga o registro das mudanças
 function undoFoto() { const m = {}; Object.keys(M || {}).forEach(k => { if (!UNDO_FORA[k]) m[k] = M[k]; }); return JSON.stringify({ S, m }); }
 const undoObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -239,21 +242,30 @@ function undoDif(a, d, p, out, dentro) {
   return out;
 }
 // cada campo é um passo: ao sair dele, o que mudou é marcado na hora (sem isso, digitar depressa juntava linhas num passo só)
-if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('focusout', () => { if (UNDO.t) undoMarcar(); });
+if (typeof document !== 'undefined' && document.addEventListener) { document.addEventListener('focusout', () => { if (UNDO.t) undoMarcar(); });
+  // F-450 (26/12): ao confirmar um número a tela é refeita e o navegador nem sempre avisa que o cursor saiu. Então o passo de antes fecha também
+  // assim que se começa a digitar em outro campo, ou antes de o valor novo entrar. "em" = campo que está sendo digitado (ele mesmo não se divide)
+  document.addEventListener('input', e => { if (UNDO.t && UNDO.em !== e.target) undoMarcar(); UNDO.em = e.target; UNDO.segue = false; }, true);
+  document.addEventListener('change', e => { if (UNDO.t && UNDO.em !== e.target) undoMarcar(); UNDO.em = null; }, true);
+  // logo depois de um Ctrl+Z o app põe o cursor de volta no campo: o Ctrl+Z seguinte continua voltando passos até a pessoa fazer outra coisa
+  document.addEventListener('keydown', e => { if (!/^(Control|Meta|z|Z)$/.test(e.key) || (/^z$/i.test(e.key) && !e.ctrlKey && !e.metaKey)) UNDO.segue = false; }, true);
+  document.addEventListener('pointerdown', () => { UNDO.segue = false; }, true); }
 const undoVazio = v => undoObj(v) && Object.values(v).every(undoVazio);
 function undoMarcar() { clearTimeout(UNDO.t); UNDO.t = null; if (!S || !M) return; let f; try { f = undoFoto(); } catch (e) { return; }
   if (UNDO.base === null) { UNDO.base = f; return; } if (f === UNDO.base) return;
   // o que o app calcula sozinho não vira passo: memória de cálculo guardada e, fora da Expedição, a cópia que ela faz da Pesagem
-  const difs = undoDif(JSON.parse(UNDO.base), JSON.parse(f), [], []).filter(x => !(x.p[0] === 'm' && (x.p[1] === 'memHist' || x.p[1] === 'drive' || (x.p[1] === 'exp' && !/^exp/.test(UNDO.tela) && !(UNDO.tela === 'rendimento' && x.p[4] === 'rend')))) && !(x.p[0] === 'S' && x.p[1] === 'diaAntes')); UNDO.base = f; if (!difs.length) return;
-  UNDO.pilha.push({ tela: UNDO.tela, difs }); if (UNDO.pilha.length > 100) UNDO.pilha.shift(); }
-function undoZerar() { clearTimeout(UNDO.t); UNDO.t = null; UNDO.pilha = []; UNDO.base = null; try { UNDO.base = undoFoto(); } catch (e) {} }
+  const antes = JSON.parse(UNDO.base), agora = JSON.parse(f), mx = x => Object.keys((((x.S || {}).diaTinha || {})[S.turno] || {}).mexeu || {}), ja = mx(antes), mexeu = mx(agora).filter(q => ja.indexOf(q) < 0);   // mexeu: lugares em que se mexeu pela 1ª vez neste passo (F-468)
+  const difs = undoDif(antes, agora, [], []).filter(x => !(x.p[0] === 'm' && (x.p[1] === 'memHist' || x.p[1] === 'drive' || (x.p[1] === 'exp' && !/^exp/.test(UNDO.tela) && !(UNDO.tela === 'rendimento' && x.p[4] === 'rend')))) && !(x.p[0] === 'S' && (x.p[1] === 'diaAntes' || x.p[1] === 'diaTinha' || x.p[1] === 'diaSobra'))); UNDO.base = f; if (!difs.length) return;
+  UNDO.pilha.push({ tela: UNDO.tela, difs, mexeu, dia: S.turno }); if (UNDO.pilha.length > 100) UNDO.pilha.shift(); }
+function undoZerar() { clearTimeout(UNDO.t); UNDO.t = null; UNDO.pilha = []; UNDO.base = null; if (typeof fechMarcarTudo === 'function') fechMarcarTudo(); try { UNDO.base = undoFoto(); } catch (e) {} }
 const UNDO_CAMPO = { H: 'peso bruto', I: 'quantidade de caixas', J: 'tara da caixa', K: 'peças por caixa', L: 'tara da embalagem', M: 'tara do palete', pal: 'tara do palete', uncx: 'unidades por caixa', lay: 'caixas por camada', alt: 'camadas', desc: 'caixas que desceram', caixas: 'caixas que desceram', tipo: 'tipo', aj: 'ajuste da loja', tara: 'tara', porLoja: 'tara da loja', ns: 'loja fora' };
 /** Frase curta do que o passo mexeu (para o aviso). */
 function undoDesc(difs) {
   const nome = c => { const i = itens(true).find(x => x.cod === c); return i ? i.prod : c; }, out = [];
   difs.forEach(x => {
     const [r, k1, k2, k3] = x.p; let t = '';
-    if (r === 'S' && k1 === 'peso' && k2) t = nome(k2.split('|')[1]) + (UNDO_CAMPO[k3] ? ' (' + UNDO_CAMPO[k3] + ')' : ' (pesagem)');
+    if (r === 'S' && k1 === 'turno') t = 'data do turno de ' + br(x.d) + ' para ' + br(x.a);
+    else if (r === 'S' && k1 === 'peso' && k2) t = nome(k2.split('|')[1]) + (UNDO_CAMPO[k3] ? ' (' + UNDO_CAMPO[k3] + ')' : ' (pesagem)');
     else if (r === 'S' && k1 === 'dec' && k2) t = nome(k2) + (UNDO_CAMPO[k3] ? ' (' + UNDO_CAMPO[k3] + ')' : '');
     else if (k1 === 'recs') t = 'itens do pedido';
     else if (k1 === 'obs' && k2) t = 'marcação da loja ' + k2;
@@ -264,37 +276,41 @@ function undoDesc(difs) {
   });
   return out.length ? ': ' + out.slice(0, 3).join(', ') + (out.length > 3 ? ' e mais ' + (out.length - 3) : '') : '';
 }
+const nadaAqui = v => v === undefined || v === null || v === '' || (Array.isArray(v) && !v.length);
 function desfazer() {
   if (UNDO.t) undoMarcar();   // grava a última mudança antes de voltar
   const tela = typeof telaAtual !== 'undefined' ? telaAtual : '';
   let k = UNDO.pilha.length - 1; while (k >= 0 && UNDO.pilha[k].tela !== tela) k--;
   if (k < 0) { aviso('Nada para desfazer nesta tela.'); return false; }
   const passo = UNDO.pilha.splice(k, 1)[0], raiz = { S, m: M }; let feitos = 0, pulados = 0;
-  const data = passo.difs.find(x => x.p[0] === 'S' && x.p[1] === 'turno'); if (data && S.turno === data.d && typeof limparAutoDia === 'function') limparAutoDia(S.turno);   // desfazer a troca de data também não deixa o peso nos dois dias
-  passo.difs.forEach(x => {
+  const data = passo.difs.find(x => x.p[0] === 'S' && x.p[1] === 'turno'); const volta = data && S.turno === data.d && typeof mudarTurnoDeDia === 'function';
+  const aplicar = () => passo.difs.forEach(x => {
+    if (volta && x.p[0] === 'm' && /^(contagem|rend|exp)$/.test(x.p[1])) return;   // quem leva isso de volta é mudarTurnoDeDia
     let o = raiz;
     for (let j = 0; j < x.p.length - 1; j++) { if (!undoObj(o[x.p[j]])) { if (x.a === undefined) return; o[x.p[j]] = {}; } o = o[x.p[j]]; }
     const c = x.p[x.p.length - 1];
     if (x.some) { if (undoObj(o[c]) && undoVazio(o[c])) delete o[c]; return; }
-    if (undoTxt(o[c]) !== undoTxt(x.d)) { pulados++; return; }   // mudou de novo depois: não mexe
+    if (undoTxt(o[c]) !== undoTxt(x.d) && !(nadaAqui(o[c]) && nadaAqui(x.d))) { pulados++; return; }   // mudou de novo depois: não mexe (vazio e ausente são a mesma coisa, F-474)
     if (x.a === undefined) delete o[c]; else o[c] = JSON.parse(JSON.stringify(x.a));
     feitos++;
   });
+  const foram = volta ? mudarTurnoDeDia(data.d, data.a, 'desfazer', aplicar) : aplicar();   // desfazer a troca de data também não deixa nada nos dois dias
+  if (!volta && !pulados && passo.dia === S.turno) { const T = (S.diaTinha || {})[S.turno]; if (T && T.mexeu) (passo.mexeu || []).forEach(q => { delete T.mexeu[q]; }); }
   // desfazer o Lançar do Rendimento: a peça sai inteira do dia, sem sobrar vazia (F-411, 26/12)
   if (tela === 'rendimento') Object.values((M.exp || {}).dias || {}).forEach(d => { if (!d.rend) return; Object.keys(d.rend).forEach(k => { if (undoVazio(d.rend[k])) delete d.rend[k]; }); if (!Object.keys(d.rend).length) delete d.rend; });
   const desc = undoDesc(passo.difs);
   UNDO.parado = true; try { mudou(); } finally { UNDO.parado = false; }
   UNDO.base = undoFoto();
   if (typeof desenhar === 'function') desenhar();
-  const mais = UNDO.pilha.filter(p => p.tela === tela).length;
+  const mais = UNDO.pilha.filter(p => p.tela === tela).length; UNDO.segue = mais > 0;
   if (!feitos) aviso('Não desfiz' + desc + ' — esses valores já foram mudados depois.', 'bad');
-  else aviso('Desfeito nesta tela' + desc + (pulados ? ' (o que foi mudado depois ficou como está)' : '') + (mais ? '. Ctrl+Z de novo volta mais um passo.' : '.'));
+  else aviso('Desfeito nesta tela' + desc + (pulados ? ' (o que foi mudado depois ficou como está)' : '') + (foram && foram.ficou ? '. Onde ' + br(data.a) + ' já tinha valor, ficou o dele: ' + foram.ficou + ' lançamento(s) continuam em ' + br(data.d) : '') + (mais ? '. Ctrl+Z de novo volta mais um passo.' : '.') + (foram && foram.voltou ? ' ' + foram.voltou : ''), foram && (foram.ficou || foram.voltou) ? 'bad' : '');
   return true;
 }
 window.addEventListener('hashchange', () => { if (UNDO.t) undoMarcar(); });   // o que ficou pendente é da tela anterior
 window.addEventListener('keydown', e => {
   if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || (e.key !== 'z' && e.key !== 'Z')) return;
-  const a = document.activeElement; if (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return;   // dentro do campo: o desfazer do próprio campo
+  const a = document.activeElement; if (a && !UNDO.segue && (a.isContentEditable || (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !/^(checkbox|radio)$/.test(a.type)))) return;   // dentro do campo: o desfazer do próprio campo; a caixinha não tem um (F-371, 26/12)
   if ((typeof SEG !== 'undefined' && SEG.travado) || document.body.classList.contains('segon') || !$('modal').hidden) return;
   if (typeof acNivel === 'function' && typeof telaAtual !== 'undefined' && acNivel(telaAtual) < 2) { aviso('Nesta tela você só consulta: o Ctrl+Z não desfaz.'); return; }   // F-026
   e.preventDefault(); desfazer();
@@ -634,11 +650,11 @@ function painel() {
     tot.cx += cx; tot.cheios += ch; resumo.push([g[0], l.length, cx, ch, temKg ? kg : '', env, g[1] === 'peso' && pesadas.length < pTot ? pesadas.length + ' de ' + pTot + ' pesadas' : '']);
   });
   const cls = T.length - grp.vazio.length, pOk = pesadas.length;
-  const empL = T.filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), cOk = empL.filter(empOk).length;
+  const emp = empConta();
   const passos = [
     { t: '1. Importou pedidos', ok: S.recs.length > 0, det: S.recs.length ? nPre + ' pré-transferências de ' + nL + ' lojas · ' + T.length + ' produtos' : 'nada importado', ir: 'triagem' },
     { t: '2. Classificou', ok: T.length > 0 && cls >= T.length, and: cls > 0 && cls < T.length, det: T.length ? cls + ' de ' + T.length + ' produtos (Peso ' + grp.peso.length + ' · Unitário ' + grp.unidade.length + ' · peso fixo ' + grp.fixo.length + ' · Não separar ' + grp.nao_separar.length + ')' : '—', ir: 'triagem' },
-    { t: '3. Empilhador conferiu', ok: empL.length > 0 && cOk >= empL.length, and: cOk > 0 && cOk < empL.length, det: empL.length ? cOk + ' de ' + empL.length + ' produtos conferidos' : '—', ir: 'empilhador' },
+    { t: '3. Empilhador conferiu', ok: emp.tot > 0 && emp.ok >= emp.tot, and: emp.ok > 0 && emp.ok < emp.tot, det: emp.tot ? emp.ok + ' de ' + emp.tot + ' produtos conferidos' : '—', ir: 'empilhador' },
     { t: '4. Separação das lojas', ok: false, and: Object.keys(S.fs).length > 0, det: Object.keys(S.fs).length ? Object.keys(S.fs).length + ' linhas anotadas' : 'anote na tela Separação ou imprima a folha', ir: 'separacao' },
     { t: '5. Pesou', ok: (pTot > 0 && pOk >= pTot) || (cls > 0 && !grp.peso.length), and: pOk > 0 && pOk < pTot, det: !T.length ? '—' : pTot ? pOk + ' de ' + pTot + ' linhas da pesagem' : (grp.peso.length ? '—' : 'sem produtos de peso hoje'), ir: 'peso' },
     { t: '6. Gerou a memória', ok: !!S.mcTs && !memoriaVelha(), det: memoriaVelha() ? 'a pesagem mudou depois de ' + S.mcTs + ': gere de novo' : S.mcTs ? 'gerada em ' + S.mcTs : 'depois que a pesagem estiver completa', ir: 'memoria' }];
@@ -648,11 +664,11 @@ function painel() {
   const alertas = [];
   const ult = M.hm.length ? M.hm[M.hm.length - 1][0] : '', visto = {};
   M.hm.slice().reverse().forEach(r => { if (r[0] === ult && r[11] && !visto[r[1]]) { visto[r[1]] = 1; const v = r[7] !== '' && Number(r[7]) !== 0 ? Number(r[7]) : Number(r[10]); alertas.push(['bad', 'Caixa mudou ' + (v > 0 ? '+' : '') + Math.round(v * 100) + '%', r[1] + ' ' + r[2], 'Conferir com o fornecedor; se for caixa nova, trocar a média (' + ult + ')']); } });
-  LP.forEach(g => g.linhas.forEach(x => { const q = 'Loja ' + x.loja + ' · pré ' + x.pre + ' · ' + x.cod + ' ' + x.prod;
+  LP.forEach(g => g.linhas.forEach(x => { const q = 'Loja ' + x.loja + ' · pré ' + x.pre + ' · ' + codTela(x.cod) + ' ' + x.prod;
     if (x.st === 'neg') alertas.push(['bad', 'Peso líquido negativo', q, 'Conferir tara do palete, da caixa e da embalagem']); else if (x.st === 'fora') alertas.push(['warn', x.semMedia ? 'Peso estranho por caixa' : 'Peso fora de 10%', q, 'Pesar de novo ou conferir a quantidade de caixas']); }));
   grp.unidade.concat(grp.fixo).forEach(i => { const p = i.calc && i.calc.aviso ? i.calc.aviso.precisa : i.calc && i.calc.cx; const desceu = vaz(i.caixas) ? i.desc : i.caixas; if (!vaz(desceu) && p > Number(desceu)) alertas.push(['warn', 'Faltam ' + cxTxt(Math.round((p - Number(desceu)) * 100) / 100) + ' cx', i.prod, 'Conferir as caixas que desceram']); });
-  grp.peso.forEach(i => { if (vaz(i.caixas) || !pos(i.kgcx)) return; const a = alocar({ lojas: i.lojas, kg: i.kg, aj: i.aj, kgcx: i.kgcx, caixas: 0, lay: 0 }); if (a.precisa > Number(i.caixas)) alertas.push(['warn', 'Faltam ' + (a.precisa - Number(i.caixas)) + ' cx', i.cod + ' ' + i.prod, 'Desceram ' + Number(i.caixas) + ' de ' + a.precisa + ' caixas do pedido']); });
-  const pend = []; T.forEach(i => { if (i.tipo !== 'peso' && i.tipo !== 'unidade') return; const f = faltaCadastro(i); if (f) pend.push([i.cod, i.prod, i.tipo === 'peso' ? 'Peso' : pesoFixo(i) ? 'Unitário · peso fixo' : 'Unitário', f]); });
+  grp.peso.forEach(i => { if (vaz(i.caixas) || !pos(i.kgcx)) return; const a = alocar({ lojas: i.lojas, kg: i.kg, aj: i.aj, kgcx: i.kgcx, caixas: 0, lay: 0 }); if (a.precisa > Number(i.caixas)) alertas.push(['warn', 'Faltam ' + (a.precisa - Number(i.caixas)) + ' cx', codTela(i.cod) + ' ' + i.prod, 'Desceram ' + Number(i.caixas) + ' de ' + a.precisa + ' caixas do pedido']); });
+  const pend = []; T.forEach(i => { if (i.tipo !== 'peso' && i.tipo !== 'unidade') return; const f = faltaCadastro(i); if (f) pend.push([codTela(i.cod), i.prod, i.tipo === 'peso' ? 'Peso' : pesoFixo(i) ? 'Unitário · peso fixo' : 'Unitário', f]); });
   return { nPre, nL, nP: T.length, resumo, tot, passos, alertas, pend, grp };
 }
 
@@ -721,13 +737,14 @@ function novoDia(med) { const msg = $('msg'); if (msg) { msg.textContent = ''; m
 /* ---------- importação ---------- */
 /* Novo dia e o pedido seguinte antes das 6h: o turno novo pegava a data do que acabou de fechar, e o Controle de pedidos
    dele era substituído no próximo Novo dia (25/12). Quando a data já foi fechada, o app pergunta. */
-if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('beforeunload', () => { const a = document.activeElement; if (a && a.matches && a.matches('input, textarea') && a.blur) { a.blur(); if (typeof salvarJa === 'function') salvarJa(); } });
-/* F5 com um número ainda no campo: grava primeiro, recarrega depois (o aviso de saída não dá tempo de gravar). */
+if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('beforeunload', () => { const a = document.activeElement, campo = a && a.matches && a.matches('input, textarea') && a.blur; if (campo) a.blur(); if (campo || _tSalvar) salvarJa(); });
+/* F5 com um número ainda no campo, ou logo depois de marcar um botão ou dar Ctrl+Z (F-451, 26/12): grava primeiro, recarrega depois
+   (o aviso de saída não dá tempo de gravar). Gravação que trava não prende a tela: em 3 segundos recarrega assim mesmo. */
 if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('keydown', e => {
   if (!(e.key === 'F5' || ((e.ctrlKey || e.metaKey) && e.code === 'KeyR'))) return;
   if (!S || !M) return;   // na tela de entrar não há o que gravar: recarrega direto
-  const a = document.activeElement; if (!a || !a.matches || !a.matches('input, textarea')) return;
-  e.preventDefault(); a.blur(); Promise.resolve(salvarJa()).then(() => _gravando).then(() => location.reload(), () => location.reload()); });
+  const a = document.activeElement, campo = !!a && !!a.matches && a.matches('input, textarea'); if (!campo && !_tSalvar && !_nGravando) return;
+  e.preventDefault(); if (campo) a.blur(); if (campo || _tSalvar) salvarJa(); Promise.race([_gravando, new Promise(r => setTimeout(r, 3000))]).then(() => location.reload(), () => location.reload()); });
 /** Turno vazio (sem pedido nem data escolhida) acompanha o relógio: depois de um Novo dia antes das 6h ele ficava na data
     já fechada, e a contagem da noite seguinte gravava por cima da de ontem. */
 function turnoEmDia() {
@@ -744,13 +761,16 @@ function turnoRelogio() {
 }
 if (typeof window !== 'undefined' && window.addEventListener) { setInterval(turnoRelogio, 60 * 1000); window.addEventListener('focus', turnoRelogio); }
 /** A data entra com o primeiro pedido do turno (pré ou atacado). */
-function datarTurno() { if (!S.turnoFixo) { S.turno = turnoHoje(); S.turnoFixo = true; if (turnoJaFechado(S.turno)) setTimeout(perguntarTurno, 0); } }
+function datarTurno() { if (!S.turnoFixo) { S.turno = turnoHoje(); S.turnoFixo = true; if (turnoJaFechado(S.turno)) { S.turnoPerg = S.turno; setTimeout(() => quandoLivre(perguntarTurno), 0); } } }
 function turnoJaFechado(t) { return (M.hist || []).some(h => h.turno === br(t)); }
 function diaSeguinte(iso) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10); }
+/** A pergunta fica aberta até alguém responder: Esc não fecha, e depois do F5 (ou da senha) ela volta (F-429, 26/12). A resposta não se desfaz com Ctrl+Z (F-431). */
 function perguntarTurno() {
+  if (S.turnoPerg !== S.turno || !turnoJaFechado(S.turno)) { if (S.turnoPerg) { delete S.turnoPerg; mudou(); } return; }
   const atual = S.turno; let novo = diaSeguinte(atual); for (let k = 0; k < 7 && turnoJaFechado(novo); k++) novo = diaSeguinte(novo);
   janela('Que turno é este?', '<p>O turno de <b>' + br(atual) + '</b> já foi fechado com o Novo dia.</p><p class="hint">Se este pedido é da próxima noite, escolha o turno novo. Se for o mesmo turno sendo refeito, a memória guardada no fechamento não muda sem a senha do administrador.</p>',
-    [['Turno novo: ' + br(novo), 'pri', () => { if (typeof limparAutoDia === 'function') limparAutoDia(S.turno); S.turno = novo; mudou(); desenhar(); }], ['É o mesmo turno de ' + br(atual), '', null]], 0);
+    [['Turno novo: ' + br(novo), 'pri', () => { if (typeof limparAutoDia === 'function') limparAutoDia(S.turno); S.turno = novo; delete S.turnoPerg; mudou(); undoZerar(); desenhar(); }], ['É o mesmo turno de ' + br(atual), '', () => { delete S.turnoPerg; mudou(); undoZerar(); }]], 0);
+  $('modal').dataset.preso = '1'; $('modal').dataset.diz = 'Escolha de que turno é este pedido.';
 }
 /** O atacado chegou antes da pré: o que foi decidido para ele (caixas, lojas fora, Não separar, Conferido, Quem desceu, Quem fez este item) vai para a linha própria
     (código + '-AT') e o produto da pré começa limpo (F-349, 26/12). */

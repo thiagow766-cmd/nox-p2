@@ -89,20 +89,20 @@ const FOLHAS = {
     return { titulo: 'Folha de tara', sub: 'Cx = peso da caixa (kg) · PÇ = peças por caixa · TE = tara da embalagem em gramas por peça', blocos: [{ cols: ['Cód.', 'Produto', 'Lojas (qtde pedida)', 'Última tara no banco', 'Fornecedor', 'Cx (kg)', 'PÇ / cx', 'TE (g/pç)', 'Lojas deste fornecedor'], w: [44, 150, 150, 140, 0, 46, 42, 50, 90], num: [], alto: 26,
       rows: P.flatMap(i => [R([i.cod, i.prod, ordL(i.lojas).map(l => l + ' (' + nf(i.lojas[l]) + ')').join(', '), bancoDe(i).slice(0, 2).map(taraTxt).join('\n'), '', '', '', '', ''], 'pz'), R(['', '', '', '', '', '', '', '', ''])]) }] }; } },
   emp: { nome: 'Empilhador (separação e conferência)', ori: 'l', nota: 'Caixas divididas entre as lojas e montagem dos pallets, com caixa de conferido.', fazer() {
-    const T = itens().map(soDividido), bl = []; let tC = 0;
+    const T0 = itens().filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), T = T0.map(soDividido), bl = []; let tC = 0;
     [['Unitário', T.filter(i => i.tipo === 'unidade')], ['Peso', T.filter(i => i.tipo === 'peso')]].forEach(g => { if (!g[1].length) return; let sP = 0, sC = 0;
-      const rows = g[1].map(i => { sP += i.total; sC += i.calc.cx || 0; return R([i.cod, i.prod, nf(i.total) + ' ' + unid(i), i.calc.cx == null ? '—' : nf(i.calc.cx), i.calc.cx == null ? (i.tipo === 'peso' ? 'falta caixas que desceram ou kg/cx' : 'falta Un/cx') : palTxt(i.calc, i.lay, i.alt) || 'falta amarração', empOk(i) ? 'OK' : '']); });
+      const rows = g[1].map(i => { sP += i.total; sC += i.calc.cx || 0; return R([codTela(i.cod), i.prod, nf(i.total) + ' ' + unid(i), i.calc.cx == null ? '—' : nf(i.calc.cx), i.calc.cx == null ? (i.tipo === 'peso' ? 'falta caixas que desceram ou kg/cx' : 'falta Un/cx') : palTxt(i.calc, i.lay, i.alt) || 'falta amarração', empOk(i) ? 'OK' : '']); });
       tC += sC; rows.push(R(['Subtotal ' + g[0], '', somaPedido(g[1]), nf(sC), '', ''], 'tot'));
       bl.push({ titulo: g[0], cols: ['Cód.', 'Produto', 'Pedido', 'Caixas a descer', 'Pallets (amarração)', 'Conferido'], w: [50, 0, 70, 70, 190, 60], num: [2, 3], rows }); });
     const F = empFora();
     if (F.length) { const sc = F.reduce((a, o) => a + (o.calc.cx || 0), 0); tC += sc;
       bl.push({ titulo: 'Fora da pré', cols: ['Cód.', 'Produto', 'Pedido', 'Caixas a descer', 'Pallets (amarração)', 'Conferido'], w: [50, 0, 70, 70, 190, 60], num: [3], rows: F.map(o => R([o.cod, o.prod, foraPedido(o), o.calc.cx == null ? '—' : nf(o.calc.cx), foraPallets(o), empOk(o) ? 'OK' : ''])).concat([R(['Subtotal Fora da pré', '', '', nf(sc), '', ''], 'tot')]) }); }
-    if (bl.length) bl[bl.length - 1].depois = ['TOTAL GERAL: ' + nf(tC) + ' caixas · Conferente: ______________________'];
+    if (bl.length) bl[bl.length - 1].depois = [empTotalTxt(tC, empSobra(T0)) + ' · Conferente: ______________________'];
     return { titulo: 'Relatório de separação e conferência', sub: 'Unitário e Peso · quantidade a descer em caixas e montagem dos pallets', blocos: bl }; } },
   ep: { nome: 'Empilhador — pallets a descer', ori: 'l', nota: 'Só código, produto e quantidade de pallets (maior primeiro).', fazer() {
     const T = itens().filter(i => i.tipo === 'unidade' || i.tipo === 'peso').map(soDividido).concat(empFora().map(o => Object.assign({}, o, { prod: o.prod + ' (fora da pré)' }))).map(i => ({ i, t: palCurto(i.calc) })).sort((a, b) => (b.t === null ? -1 : b.i.calc.cx / b.i.calc.P) - (a.t === null ? -1 : a.i.calc.cx / a.i.calc.P));
     const ch = T.reduce((t, x) => t + (x.t === null ? 0 : x.i.calc.n), 0), inc = T.filter(x => x.t !== null && x.i.calc.rest).length;
-    return { titulo: 'Empilhador — pallets a descer', blocos: !T.length ? [] : [{ cols: ['Cód.', 'Produto', 'Pallets'], w: [70, 0, 220], num: [], fonte: 12, rows: T.map(x => R([x.i.cod, x.i.prod, x.t === null ? (x.i.calc.cx == null ? 'falta caixas ou Un/cx' : 'falta amarração/altura') : x.t])).concat([R(['TOTAL', T.length + ' produtos', ch + ' pallets' + (inc ? ' + ' + inc + ' incompletos' : '')], 'tot')]) }] }; } },
+    return { titulo: 'Empilhador — pallets a descer', blocos: !T.length ? [] : [{ cols: ['Cód.', 'Produto', 'Pallets'], w: [70, 0, 220], num: [], fonte: 12, rows: T.map(x => R([codTela(x.i.cod), x.i.prod, x.t === null ? (x.i.calc.cx == null ? 'falta caixas ou Un/cx' : 'falta amarração/altura') : x.t])).concat([R(['TOTAL', T.length + ' produtos', ch + ' pallets' + (inc ? ' + ' + inc + ' incompletos' : '')], 'tot')]) }] }; } },
   res: { nome: 'Resumo do dia', ori: 'l', nota: 'Números do turno como estão agora: pedido, caixas a descer, kg pesado, o que ficou fora e os itens fora da pré.', fazer() {
     const T = itens(true), g = t => T.filter(i => (i.tipo || '') === t && !i.nunca), lj = l => new Set(l.flatMap(i => Object.keys(i.lojas))).size, cx = l => l.reduce((a, i) => a + (i.calc && i.calc.cx || 0), 0);
     const kgEst = g('peso').reduce((a, i) => a + (pos(i.kg) ? i.total * i.kg : i.total), 0), NS = g('nao_separar');
@@ -113,11 +113,11 @@ const FOLHAS = {
     if (FA.length) rows.push(R(['FORA DA PRÉ (item forçado)', String(FA.length), nf(FA.reduce((a, x) => a + n_(x.un), 0)) + (FA.some(x => !n_(x.un)) ? ' + ' + nf(FA.reduce((a, x) => a + (n_(x.un) ? 0 : n_(x.cx)), 0)) + ' cx' : ''), String(new Set(FA.map(x => x.loja)).size), nf(FA.reduce((a, x) => a + n_(x.cx), 0)), '', '']));
     if (g('').length) rows.push(R(['SEM CLASSIFICAR (fora das folhas)', String(g('').length), somaPedido(g('')), String(lj(g(''))), '', '', '']));
     rows.push(R(['Volumes a separar hoje (Unitário + Peso)', '', somaPedido(g('unidade').concat(g('peso'))), '', nf(cx(g('unidade')) + cx(g('peso'))), '', ''], 'tot'));
-    const excl = naoSeparadosTurno().filter(x => x.motivo !== 'Não separar hoje (produto)').map(x => R([x.cod, x.prod, 'Loja ' + x.loja + ' (' + x.q + ')', x.por ? x.por + (x.em ? ' ' + new Date(x.em).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '') : '']));
+    const excl = naoSeparadosTurno().filter(x => x.motivo !== 'Não separar hoje (produto)').map(x => R([codTela(x.cod), x.prod, 'Loja ' + x.loja + ' (' + x.q + ')', x.por ? x.por + (x.em ? ' ' + new Date(x.em).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '') : '']));
     const agora = new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
     return { titulo: 'Resumo do dia', sub: 'Lojas atendidas hoje: ' + new Set(T.filter(i => (i.tipo === 'unidade' || i.tipo === 'peso') && !i.nunca).flatMap(i => Object.keys(i.lojas)).concat(FA.map(x => x.loja))).size + ' · atualizado em ' + agora, blocos: [
       { cols: ['Grupo', 'Produtos', 'Volumes pedidos', 'Nº lojas', 'Caixas a descer', 'Kg estimado', 'Kg pesado (líquido)'], w: [0, 60, 90, 60, 80, 80, 130], num: [1, 2, 3, 4, 5, 6], rows },
-      { titulo: 'Não separar hoje', cols: ['Cód.', 'Produto', 'Qtde pedida'], w: [70, 0, 100], num: [2], rows: NS.length ? NS.map(i => R([i.cod, i.prod, somaTudo([i])])) : [R(['', 'Nenhum produto.', ''])] },
+      { titulo: 'Não separar hoje', cols: ['Cód.', 'Produto', 'Qtde pedida'], w: [70, 0, 100], num: [2], rows: NS.length ? NS.map(i => R([codTela(i.cod), i.prod, somaTudo([i])])) : [R(['', 'Nenhum produto.', ''])] },
       { titulo: 'Não separar hoje para algumas lojas', cols: ['Cód.', 'Produto', 'Loja (qtde)', 'Tirado por'], w: [70, 0, 140, 110], num: [], rows: excl.length ? excl : [R(['', 'Nenhuma loja fora hoje.', '', ''])] }]
       .concat(FA.length ? [{ titulo: 'Fora da pré-transferência', cols: ['Loja', 'Produto', 'Caixas', 'Unidades', 'Lançado por'], w: [50, 0, 70, 80, 110], num: [2, 3], rows: FA.map(x => R([x.loja, x.prod, vaz(x.cx) ? '' : nf(x.cx), vaz(x.un) ? '' : nf(x.un), x.por || ''])) }] : []) }; } },
   peso: { nome: 'Pesagem (aba Peso)', ori: 'l', nota: 'A pesagem com o que já foi digitado; líquido calculado.', fazer() {
@@ -187,8 +187,13 @@ function empFora() {
   return Object.values(out).map(o => { const P = pos(o.lay) && pos(o.alt) ? o.lay * o.alt : null, c = { cx: o.cx || null, P: P && o.cx ? P : null, n: 0, rest: 0 }; if (c.P) { c.n = Math.floor(o.cx / P); c.rest = o.cx % P; } return Object.assign(o, { calc: c }); });
 }
 /* "Conferido" vale para a quantidade que foi conferida: se o pedido mudar, desmarca sozinho (bateria às cegas, 25/12). Marca antiga (sem a quantidade) continua valendo. */
-const empSig = x => 'q' + (x.chave ? n_(x.un) + '/' + n_(x.cx) : n_(x.total) + '|' + n_((soDividido(x).calc || {}).cx));   // a quantidade que aparece na tela (dividida), senão a marca não aparece
-const empOk = x => { const k = x.chave || x.cod, q = (S.empQ || {})[k]; return !!S.emp[k] && (!q || q === empSig(x) || (!x.chave && q.indexOf('|') < 0 && q === empSig(x).split('|')[0])); };   // marca da versão anterior continua valendo
+const empSig = x => 'q' + (x.chave ? n_(x.un) + '/' + n_(x.cx) : n_(x.total) + '|' + n_((soDividido(x).calc || {}).cx)) + '|' + n_(x.lay) + 'x' + n_(x.alt);   // a quantidade que aparece na tela (dividida) e a amarração: se a montagem muda, desmarca (F-369, 26/12)
+const empOk = x => { const k = x.chave || x.cod, q = (S.empQ || {})[k]; return !!S.emp[k] && (!q || q === empSig(x).split('|').slice(0, q.split('|').length).join('|')); };   // marca de versão anterior (sem a parte de caixas ou sem a amarração) continua valendo
+/** Conferidos do Empilhador, com os itens fora da pré: o mesmo número no menu, na tela, no Painel e na conferência do fim do turno (F-370, 26/12). */
+function empConta() { const L = itens().filter(i => i.tipo === 'unidade' || i.tipo === 'peso').concat(empFora()); return { tot: L.length, ok: L.filter(empOk).length }; }
+/** Caixas que desceram e não foram divididas entre as lojas: ficam no CD (F-372, 26/12). */
+const empSobra = L => L.reduce((a, i) => a + Math.max(0, n_((i.calc || {}).cx) - n_((soDividido(i).calc || {}).cx)), 0);
+const empTotalTxt = (tC, sobra) => 'Total dividido entre as lojas: ' + nf(tC) + ' caixas' + (sobra ? ' · ficam no CD: ' + nf(sobra) : '');
 const foraPedido = o => (o.un ? nf(o.un) + ' un' : nf(o.cx) + ' cx') + ' · loja ' + ordL(Object.fromEntries(o.lojas.map(l => [l, 1]))).join(', ');
 const foraPallets = o => o.calc.cx == null ? 'falta a quantidade de caixas' : palTxt(o.calc, o.lay, o.alt) || 'falta amarração';
 function desenharFolhaPdf(doc, F, primeira, semMarca) {

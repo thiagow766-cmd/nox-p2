@@ -43,6 +43,13 @@ function autoInv(r) {
   if (!r.man.pcs) r.pcs = b && !vaz(b.pcs) ? n_(b.pcs) : '';
   if (!r.man.te) r.te = b && !vaz(b.te) ? n_(b.te) : '';
 }
+/** O código da linha mudou para c. O nome que o app pôs sai com o código velho; o digitado à mão fica se o app não conhece o código novo (F-395, 27/12).
+    nomeMao guarda o digitado: enquanto se digita, o código passa por outros que podem existir. */
+function nomeInv(r, c) {
+  r.man = r.man || {}; if (r.nomeCopia) { delete r.nomeCopia; delete r.nomeMao; }   // o nome veio com o pallet copiado: é do produto de antes (F-480, 27/12)
+  else if (r.man.prod && r.prod && r.prod !== prodDeCod(r.cod)) r.nomeMao = r.prod;
+  const n = prodDeCod(c); r.prod = n || r.nomeMao || ''; if (!n && r.nomeMao) r.man.prod = true; else delete r.man.prod;
+}
 /** Conta de uma linha. */
 function calcInv(r) {
   const cx = n_(r.cx), bruto = r.bruto === '' || vaz(r.bruto) ? null : n_(r.bruto);
@@ -114,6 +121,7 @@ function atualizarLinhaInv(i) {
 }
 function novaLinhaInv(base) {
   const A = invAtual(), r = base ? { cod: base.cod, prod: base.prod, forn: base.forn, bruto: '', cx: base.cx, taraCx: base.taraCx, pcs: base.pcs, te: base.te, taraPal: base.taraPal, obs: '', fornAuto: base.fornAuto || 0, man: Object.assign({}, base.man || {}) } : { cod: '', prod: '', forn: '', bruto: '', cx: '', taraCx: '', pcs: '', te: '', taraPal: '', obs: '', man: {} };
+  if (r.man.prod) r.nomeCopia = 1;
   A.linhas.push(r); salvar(); return A.linhas.length - 1;
 }
 function focoInv(i, k) { setTimeout(() => { const el = document.querySelector('#v-inventario [data-ii="' + i + '"][data-ik="' + k + '"]'); if (el) { el.focus(); el.select && el.select(); } }, 20); }
@@ -121,7 +129,7 @@ function focoInv(i, k) { setTimeout(() => { const el = document.querySelector('#
 $('v-inventario').addEventListener('input', e => {
   const t = e.target, k = t.dataset.ik; if (!k) return; const i = Number(t.dataset.ii), r = invAtual().linhas[i]; if (!r) return;
   r.man = r.man || {};
-  if (INV_NUM.indexOf(k) >= 0) r[k] = numInv(t.value); else if (k === 'cod') { const c = cod_(t.value.replace(/\D/g, '')); if (c !== r[k]) { if (r.fornAuto) { r.forn = ''; delete r.fornAuto; } r.man = r.man || {}; delete r.man.prod; } r[k] = c; } else { r[k] = s_(t.value).trim(); if (k === 'forn') delete r.fornAuto; }
+  if (INV_NUM.indexOf(k) >= 0) r[k] = numInv(t.value); else if (k === 'cod') { const c = cod_(t.value.replace(/\D/g, '')); if (c !== r[k]) { if (r.fornAuto) { r.forn = ''; delete r.fornAuto; } nomeInv(r, c); } r[k] = c; } else { r[k] = s_(t.value).trim(); if (k === 'forn') delete r.fornAuto; if (k === 'prod') { delete r.nomeCopia; if (r.prod) r.nomeMao = r.prod; else delete r.nomeMao; } }
   if (INV_AUTO.indexOf(k) >= 0) r.man[k] = t.value.trim() !== '';   // apagar o campo devolve para o automático
   if (k === 'cod' || k === 'forn' || INV_AUTO.indexOf(k) >= 0) autoInv(r);
   atualizarLinhaInv(i); salvar();

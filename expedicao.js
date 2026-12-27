@@ -158,7 +158,7 @@ function guardarDiaAntes(d) {
   const dia = expDia(d) || {}, o = { L: dia.L || {}, mem: (M.memHist || {})[d] || null }; DIA_AUTO.forEach(k => { if (dia[k] !== undefined) o[k] = dia[k]; }); if (o.auto && !Object.keys(o.auto).length) delete o.auto;
   S.diaAntes = Object.assign({}, S.diaAntes, { [d]: JSON.parse(JSON.stringify(o)) });
 }
-/** A data do turno foi corrigida: tira do dia antigo tudo o que o app preencheu sozinho (o digitado à mão fica).
+/** A data do turno foi corrigida: tira do dia antigo tudo o que o app preencheu sozinho (o lançado à mão vai em levarDoTurno).
     Num dia fechado sai só o que este turno pôs: o que estava lá no fechamento volta a ser o que era. */
 function limparAutoDia(d) {
   if (!S.recs.length && !(S.fora || []).length) return;
@@ -180,6 +180,214 @@ function limparAutoDia(d) {
     if (!vaz(r.kg) && r.kg === a.kg) KG_AUTO.forEach(k => { delete r[k]; });
     syncConfPeso(r); if (!r.cPeso) delete r.cPeso; if (!Object.keys(r).length) delete dia.L[l]; });
   DIA_AUTO.forEach(k => { delete dia[k]; });
+}
+/* ---------- corrigir a data do Turno leva junto o que a equipe lançou no dia errado (pedido do dono, 26/12: F-387, F-410, F-426) ----------
+   O que o app preenche sozinho já ia (limparAutoDia + ligação automática). Aqui vai o resto: o digitado à mão na Expedição, os cortes do
+   Rendimento e a Contagem de paletes. S.diaTinha guarda como o dia novo estava antes de o turno entrar nele: se a data for corrigida de
+   novo, aquilo fica no lugar e só o que é deste turno anda. */
+const contTem = c => !!c && (Object.values(c.lojas || {}).some(o => !vaz(o.pal) || o.quem || o.conf) || contViagemTem(c) || contFechTem(c));
+const contViagemTem = c => (c.viagens || []).some(v => v.some(x => x.cam || x.lojas)), fechTem = f => !!f && !!(f.nome || n_(f.reb) + n_(f.cont) + n_(f.pux) > 0), contFechTem = c => (c.fech || []).some(fechTem);
+const copia = x => x === undefined ? undefined : JSON.parse(JSON.stringify(x)), mesmo = (a, b) => JSON.stringify(a === undefined ? null : a) === JSON.stringify(b === undefined ? null : b), camTem = x => !!x && !!(x.cam || x.lojas), camEm = (c, k, j) => (((c || {}).viagens || [])[k] || [])[j];
+const VAZIO_CAM = () => ({ cam: '', lojas: '' }), semFimVazio = (L, min) => { while (L.length > (min || 0) && !fechTem(L[L.length - 1])) L.pop(); return L; };
+/** Cada lançamento de um retrato do dia no seu lugar: { 'P|loja': paletes, 'V|viagem|caminhão': …, 'L|loja|coluna': …, 'K|loja': kg, 'C': conferente }. */
+function lugaresDe(X) {
+  const o = {}, c = (X || {}).cont || {}; Object.keys((X || {}).L || {}).forEach(l => { const r = X.L[l]; Object.keys(r).forEach(k => { if (KG_AUTO.indexOf(k) < 0 && !vaz(r[k])) o['L|' + l + '|' + k] = r[k]; }); if (!vaz(r.kg)) o['K|' + l] = r.kg; });
+  Object.keys(c.lojas || {}).forEach(l => { o['P|' + l] = c.lojas[l]; }); (c.viagens || []).forEach((v, k) => v.forEach((x, j) => { if (camTem(x)) o['V|' + k + '|' + j] = x; }));
+  if (c.confCracha) o.C = c.confCracha; return o;
+}
+/** O que há no lugar q do retrato F, inteiro. Loja, caminhão e linha do Frigorífico têm mais de um campo. */
+const lugarCru = (q, F) => q[0] === 'F' ? fechDe(((F || {}).cont || {}).fech, q.slice(2)) : lugaresDe(F)[q], camposDe = q => ({ P: ['pal', 'quem', 'conf'], V: ['cam', 'lojas'], F: FECH_C })[q[0]];
+/** a = o que está no lugar, t = o que o outro turno tinha ali. falta: algum campo dele foi apagado. soApagou: além disso, o que sobrou é dele, e não um lançamento deste turno (F-473, 27/12). */
+const zerou = (a, t, k) => ['pal', 'reb', 'cont', 'pux'].indexOf(k) >= 0 && !vaz((a || {})[k]) && n_(a[k]) === 0 && n_((t || {})[k]) > 0;   // 0 no lugar do número do outro vale como apagar, como no KG da Expedição (F-479, 27/12)
+const falta = (q, a, t) => { const C = camposDe(q); return !!t && (C ? (q[0] !== 'F' || fechTem(t)) && C.some(k => !vaz(t[k]) && (vaz((a || {})[k]) || zerou(a, t, k))) : vaz(a)); };
+const soApagou = (q, a, t) => falta(q, a, t) && (camposDe(q) || []).every(k => vaz((a || {})[k]) || zerou(a, t, k) || normE(a[k]) === normE(t[k]));
+/* Linhas do Frigorífico (F-461, 26/12): cada linha tem uma marca própria (id), que anda com ela. A posição e o texto não servem para saber de quem ela é:
+   o ✕ muda a posição das outras e dois turnos podem ter linhas iguais. Cada lançamento do turno também tem a sua (t), a mesma em qualquer dia: S.diaTinha[d].tf
+   diz em que linha do dia ele está quando a linha é de outro turno (trocada por cima, ou igual nos dois). */
+const FECH_C = ['nome', 'reb', 'cont', 'pux'], fechId = () => 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), fechNova = () => ({ id: fechId(), nome: '', reb: '', cont: '', pux: '' });
+const fechTxt = f => fechTem(f) ? [normE(f.nome), n_(f.reb), n_(f.cont), n_(f.pux)].join('|') : '', fechDe = (L, id) => id ? (L || []).find(f => f && f.id === id) : undefined, fechPoe = (f, x) => { FECH_C.forEach(c => { f[c] = vaz(x[c]) ? '' : x[c]; }); return f; };
+const fechMarcar = d => (((M.contagem || {})[d] || {}).fech || []).forEach((f, k, L) => { if (f && !f.id) L[k] = Object.assign({ id: fechId() }, f); }), fechMarcarTudo = () => Object.keys((M || {}).contagem || {}).forEach(fechMarcar);   // linhas de antes desta versão (F-469)
+/** Linha do dia (P) onde o lançamento x deste turno estava antes, por cima da de outro (B = S.diaSobra do dia). Só se ninguém mexeu nela depois.
+    Se as duas eram iguais e a deste turno mudou em outro dia, a do outro fica como está e a deste entra embaixo. */
+function fechLugar(x, P, B) {
+  const m = ((((B || {}).X || {}).cont || {}).fech || []).find(z => z.t === x.t), e = m && fechDe((((B || {}).base || {}).cont || {}).fech, m.id), f = e && fechDe(P, m.id); return f && fechTxt(f) === fechTxt(e) && (fechTxt(m) !== fechTxt(e) || fechTxt(x) === fechTxt(e)) ? f : null;
+}
+/** Leva as linhas L do turno do dia "a" para o dia "b". ja = as do dia novo que são de outro turno. Linha igual à do outro fica uma só, dos dois; a mesma pessoa com
+    número diferente fica no dia antigo, como nas lojas; o resto entra embaixo. Linha que já esteve neste dia volta para onde estava, sem comparar com as que já estavam junto dela:
+    o Ctrl+Z da data tem de deixar tudo como era (F-467). Devolve quantas ficaram e escreve as marcas em R. */
+function levarFech(a, b, L, tc, ja, B, R) {
+  const P = b.fech = b.fech || [], de = P.slice(), usada = {}, entra = [], antes = ((((B || {}).X || {}).cont || {}).fech) || [], base = (((B || {}).base || {}).cont || {}).fech, onde = new Map(); let ficou = 0;
+  const sai = x => { const k = (a.fech || []).findIndex(f => f.id === x.id), e = fechDe(tc.fech, x.id); if (k >= 0) { if (e) fechPoe(a.fech[k], e); else a.fech.splice(k, 1); } R.foi['F|' + x.id] = 1; };
+  const fica = (x, f) => { usada[f.id] = 1; onde.set(x, f); const o = fechDe(ja, f.id); if (fechTxt(f) !== fechTxt(x)) fechPoe(f, x); else if (o) R.I['F|' + f.id] = 1; if (o) R.tf[f.id] = x.t; else R.J.push({ id: f.id, t: x.t }); sai(x); };
+  // já conviviam: a linha era só deste turno aqui, e a outra já estava neste dia. Não junta nem recusa (o Ctrl+Z devolve as duas)
+  const livre = (x, z) => { if (usada[z.id] || !fechTem(z)) return false; const m = antes.find(o => o.t === x.t); return !(m && normE(m.nome) === normE(x.nome) && !fechDe(base, m.id) && (fechDe(base, z.id) || antes.some(o => o.id === z.id))); };
+  L.forEach(x => { const f = fechLugar(x, de, B); if (f && !usada[f.id]) fica(x, f); });
+  L.forEach(x => { if (onde.has(x)) return; const f = de.find(z => livre(x, z) && fechTxt(z) === fechTxt(x)); if (f) fica(x, f); });
+  L.forEach(x => { if (onde.has(x)) return; const n = normE(x.nome), m = antes.find(z => z.t === x.t); if (n && de.some(z => livre(x, z) && normE(z.nome) === n)) { ficou++; return; }
+    entra.push({ f: fechPoe({ id: fechDe(P, x.t) ? fechId() : x.t }, x), k: m ? m.k : 1e9 }); sai(x); });
+  entra.sort((p, q) => p.k - q.k).forEach(o => P.splice(Math.min(o.k, P.length), 0, o.f));   // na mesma altura de antes
+  if (!semFimVazio(a.fech || [], (tc.fech || []).length).length) delete a.fech; if (!P.length) delete b.fech; return ficou;
+}
+const diaFoto = d => { const x = expDia(d) || {}; return JSON.parse(JSON.stringify({ L: x.L || {}, rend: x.rend || {}, cont: (M.contagem || {})[d] || null })); };
+/** O que o dia d já tem lançado, em palavras. Num dia aberto, o que o app preencheu sozinho não conta. */
+function diaTemTxt(d) {
+  const F = diaFoto(d), A = (expDia(d) || {}).auto || {}; if (!diaFechado(d)) Object.keys(F.L).forEach(l => { const r = F.L[l], a = A[l] || {}; CEL_AUTO.concat('kg').forEach(k => { if (normE(r[k]) === normE(a[k])) delete r[k]; }); if (vaz(r.kg)) KG_AUTO.forEach(k => { delete r[k]; }); if (normE(r.cPeso) === normE(expM().confAuto)) delete r.cPeso; });
+  return doTurnoTxt(F);
+}
+/** O que este turno lançou à mão no dia d. null = nada (ou o dia não é dele). */
+function doTurnoNoDia(d) {
+  const T = (S.diaTinha || {})[d]; if (!T && diaFechado(d) && !(S.reaberto === d && cpDoTurno(br(d), linhasControleDia()))) return null;   // dia fechado de outro turno: não se mexe
+  const dia = expDia(d) || { L: {} }, A = dia.auto || {}, t = T || { L: {}, rend: {}, cont: null }, out = { L: {}, apagado: [], rend: {}, cont: { lojas: {} } }, igual = (a, b) => JSON.stringify(a || null) === JSON.stringify(b || null), conf = normE(expM().confAuto), I = t.igual || {};   // I: o turno também tinha aqui o mesmo que o dia já tinha (F-454)
+  Object.keys(dia.L).forEach(l => { const r = dia.L[l], a = A[l] || {}, x = t.L[l] || {}, o = {};
+    Object.keys(r).forEach(k => { if (KG_AUTO.indexOf(k) >= 0 || vaz(r[k]) || (igual(r[k], x[k]) && !I['L|' + l + '|' + k])) return; if (CEL_AUTO.indexOf(k) >= 0 && normE(r[k]) === normE(a[k] || '')) return; if (k === 'cPeso' && conf && normE(r.cPeso) === conf) return; o[k] = r[k]; });
+    if (!vaz(r.kg) && r.kg !== a.kg && (r.kg !== x.kg || I['K|' + l])) KG_AUTO.forEach(k => { if (r[k] !== undefined) o[k] = r[k]; });
+    if (Object.keys(o).length) out.L[l] = o; });
+  Object.keys(A).forEach(l => { if (A[l].apagado && vaz((dia.L[l] || {}).kg)) out.apagado.push(l); });
+  Object.keys(dia.rend || {}).forEach(id => { if (!(t.rend || {})[id]) out.rend[id] = dia.rend[id]; });
+  const c = (M.contagem || {})[d], tc = t.cont || {};
+  if (contTem(c) || (c && c.confCracha)) { Object.keys(c.lojas || {}).forEach(l => { const o = c.lojas[l]; const e = (tc.lojas || {})[l]; if ((!vaz(o.pal) || o.quem || o.conf) && ((!igual(o, e) && !soApagou('P|' + l, o, e)) || I['P|' + l])) out.cont.lojas[l] = o; });
+    // caminhão a caminhão e linha a linha: o que já estava no dia é de outro turno e não vai junto (F-455, 26/12)
+    const V = (c.viagens || []).map((v, k) => v.map((z, j) => { const e = camEm(tc, k, j); return camTem(z) && ((!igual(z, e) && !soApagou('V|' + k + '|' + j, z, e)) || I['V|' + k + '|' + j]) ? z : VAZIO_CAM(); })); if (contViagemTem({ viagens: V })) out.cont.viagens = V;
+    const F = []; (c.fech || []).forEach((f, k) => { const e = fechDe(tc.fech, f.id); if (fechTem(f) && (!e || (fechTxt(e) !== fechTxt(f) && !soApagou('F|' + f.id, f, e)) || I['F|' + f.id])) F.push(Object.assign({}, f, { k, t: (t.tf || {})[f.id] || (e || !f.id ? fechId() : f.id) })); }); if (F.length) out.cont.fech = F;
+    if (c.confCracha && (c.confCracha !== tc.confCracha || I.C)) out.cont.confCracha = c.confCracha; }
+  return doTurnoTxt(out) || out.apagado.length ? out : null;
+}
+/** "8 paletes contados, 1 peça do Rendimento, Expedição digitada em 2 lojas" */
+function doTurnoTxt(X) {
+  if (!X) return ''; const q = (n, um, mais) => n + ' ' + (n === 1 ? um : mais), c = X.cont || {}, out = [], lc = Object.values(c.lojas || {}), pal = lc.reduce((a, o) => a + n_(o.pal), 0), le = Object.values(X.L || {}).filter(r => Object.values(r).some(v => !vaz(v))).length, re = Object.keys(X.rend || {}).length;
+  if (lc.length) out.push(pal ? q(pal, 'palete contado', 'paletes contados') : 'nomes da Contagem'); if (contViagemTem(c)) out.push('viagens da Contagem'); if (contFechTem(c)) out.push('Frigorífico e transferência da Contagem');
+  if (c.confCracha && !out.length) out.push('“Conferido por” do crachá'); if (re) out.push(q(re, 'peça do Rendimento', 'peças do Rendimento')); if (le) out.push('Expedição digitada em ' + q(le, 'loja', 'lojas'));
+  return out.join(', ');
+}
+/** Põe no dia v o que doTurnoNoDia(era) achou. Onde o dia novo já tem valor, fica o dele e o outro continua no dia antigo. Devolve quantos ficaram. */
+function levarDoTurno(era, v, X, tinha, volta, R) {
+  let ficou = 0; const de = expDia(era) || { L: {} }, t = tinha || { L: {}, rend: {}, cont: null };
+  const lojas = Object.keys(X.L); if (lojas.length || X.apagado.length || Object.keys(X.rend).length) expDia(v, true); const para = expDia(v);
+  lojas.forEach(l => { const o = X.L[l], r = de.L[l] || {}, x = t.L[l] || {}, p = para.L[l] = para.L[l] || {}; let kg = false;
+    const sai = k => { if (x[k] === undefined) delete r[k]; else r[k] = JSON.parse(JSON.stringify(x[k])); };
+    Object.keys(o).forEach(k => { if (KG_AUTO.indexOf(k) >= 0) { kg = true; return; } if (!vaz(p[k])) { if (normE(p[k]) !== normE(o[k])) ficou++; else sai(k); return; } p[k] = o[k]; sai(k); });
+    if (kg) { if (!vaz(p.kg)) { if (p.kg !== o.kg) ficou++; else KG_AUTO.forEach(sai); } else KG_AUTO.forEach(k => { if (o[k] !== undefined) p[k] = o[k]; else delete p[k]; sai(k); }); }
+    [r, p].forEach(y => { syncConfPeso(y); if (!y.cPeso) delete y.cPeso; }); if (!Object.keys(r).length) delete de.L[l]; if (!Object.keys(p).length) delete para.L[l]; });
+  X.apagado.forEach(l => { if (!vaz((para.L[l] || {}).kg)) return; para.auto = para.auto || {}; para.auto[l] = Object.assign({}, para.auto[l], { apagado: true }); });   // o KG apagado à mão continua apagado
+  Object.keys(X.rend).forEach(id => { para.rend = para.rend || {}; para.rend[id] = X.rend[id]; delete de.rend[id]; });
+  if (de.rend && !Object.keys(de.rend).length) delete de.rend;
+  if (M.rend) [M.rend.atual].concat(M.rend.hist || []).forEach((h, k) => { if (h && ((h.lancado === era && X.rend[h.id]) || (!k && !h.lancado && h.data === era))) { if (h.lancado) h.lancado = v; h.data = v; } });
+  const c = X.cont, cl = Object.keys(c.lojas);
+  if (cl.length || c.viagens || c.fech || c.confCracha) { const a = contDia(era, true), b = contDia(v, true), tc = t.cont || {};
+    cl.forEach(l => { const o = b.lojas[l], tem = o && (!vaz(o.pal) || o.quem || o.conf); if (tem && JSON.stringify(o) !== JSON.stringify(c.lojas[l])) { ficou++; return; } b.lojas[l] = c.lojas[l]; if ((tc.lojas || {})[l]) a.lojas[l] = JSON.parse(JSON.stringify(tc.lojas[l])); else delete a.lojas[l]; });
+    (c.viagens || []).forEach((w, k) => w.forEach((x, j) => { if (!camTem(x)) return; while (b.viagens.length <= k) b.viagens.push([]); while (b.viagens[k].length <= j) b.viagens[k].push(VAZIO_CAM());
+      if (camTem(b.viagens[k][j]) && !mesmo(b.viagens[k][j], x)) { ficou++; return; } b.viagens[k][j] = copia(x); if (camEm(a, k, j)) a.viagens[k][j] = copia(camEm(tc, k, j)) || VAZIO_CAM(); }));
+    if (c.fech) ficou += levarFech(a, b, c.fech, tc, ((S.diaTinha[v] || {}).cont || {}).fech, volta, R);
+    if (c.confCracha) { if (b.confCracha && b.confCracha !== c.confCracha) ficou++; else { b.confCracha = c.confCracha; if (tc.confCracha) a.confCracha = tc.confCracha; else delete a.confCracha; } }   // o nome que não coube fica no dia antigo (F-462)
+    if (!contTem(a) && !a.confCracha) delete M.contagem[era]; }
+  if (expData === era) expData = v; if (typeof contData !== 'undefined' && contData === era) { contData = v; contTurno = v; }
+  return ficou;
+}
+/** A pessoa mexeu num lugar do dia do turno (F-463, 26/12). Só interessa se o dia já tinha coisa de outro turno quando este entrou nele. */
+function mexiNoDia(d, q) { const T = d === S.turno && (S.diaTinha || {})[d]; if (T) (T.mexeu = T.mexeu || {})[q] = 1; }
+/** Nome do lugar q, com o que ele tem no retrato F, para os avisos. a = o que tinha sobrado nele. */
+function lugarNome(q, F, a) {
+  const [p, x, y] = q.split('|'), v = lugaresDe(F)[q]; if (p === 'F') { const f = fechDe((F.cont || {}).fech, x) || {}; return 'linha do Frigorífico' + (f.nome ? ' de ' + f.nome : ''); }
+  return p === 'P' ? 'loja ' + x + (vaz((v || {}).pal) ? ' na Contagem' : a && !vaz(a.pal) && !zerou(a, v, 'pal') ? ' (o nome)' : ' (' + v.pal + ' paletes)') : p === 'V' ? 'caminhão ' + (Number(y) + 1) + ' da ' + (Number(x) + 1) + 'ª viagem' : p === 'K' ? 'KG da loja ' + x : p === 'C' ? '“Conferido por” do crachá' : 'loja ' + x + ' na Expedição';
+}
+/** O que este turno digitou no dia d e acabou igual ao que outro turno já tinha ali: não dá para saber de quem é, então fica, e o aviso conta. */
+function iguaisQueFicam(d) {
+  const T = (S.diaTinha || {})[d], I = (T || {}).igual || {}; if (!T || !T.mexeu) return ''; const F = diaFoto(d);
+  return [...new Set(Object.keys(T.mexeu).filter(q => !I[q] && lugarAgora(d, q, F) !== undefined && mesmo(lugarAgora(d, q, F), lugarAgora(d, q, T))).map(q => lugarNome(q, F)))].join(', ');
+}
+/** Deixa o lugar q do dia d como o retrato T tinha (tira = esvazia o lugar). */
+function porLugar(d, q, T, tira) {
+  const [p, x, y] = q.split('|'), tc = (T || {}).cont || {}, poe = (o, k, v) => { if (tira || v === undefined) delete o[k]; else o[k] = copia(v); };
+  if (p === 'L' || p === 'K') { const dia = expDia(d, true), r = dia.L[x] = dia.L[x] || {}, de = ((T || {}).L || {})[x] || {}; (p === 'K' ? KG_AUTO : [y]).forEach(k => poe(r, k, de[k])); syncConfPeso(r); if (!r.cPeso) delete r.cPeso; if (!Object.keys(r).length) delete dia.L[x]; return; }
+  const c = contDia(d, true); if (p === 'P') poe(c.lojas, x, (tc.lojas || {})[x]); else if (p === 'C') poe(c, 'confCracha', tc.confCracha);
+  else if (p === 'V') { while (c.viagens.length <= x) c.viagens.push([]); while (c.viagens[x].length <= y) c.viagens[x].push(VAZIO_CAM()); c.viagens[x][y] = (!tira && copia(camEm(tc, x, y))) || VAZIO_CAM(); }
+  else if (p === 'F') { const L = c.fech = c.fech || [], k = L.findIndex(f => f.id === x), e = fechDe(tc.fech, x); if (tira) { if (k >= 0) L.splice(k, 1); } else if (k >= 0) fechPoe(L[k], e); else L.splice(Math.min(tc.fech.indexOf(e), L.length), 0, fechPoe({ id: x }, e)); if (!L.length) delete c.fech; }
+}
+/** Deixa no lugar q do dia d o que tinha sobrado nele (a). */
+function poeCru(d, q, a) { const c = contDia(d, true), [p, x, y] = q.split('|'); if (p === 'P') c.lojas[x] = copia(a); else if (p === 'V') c.viagens[x][y] = copia(a); else fechPoe(fechDe(c.fech, x), a); }
+/** O que há no lugar q do dia d, ou no retrato T. */
+function lugarAgora(d, q, T) { const F = T || diaFoto(d); if (q[0] !== 'F') return lugaresDe(F)[q]; const f = fechDe((F.cont || {}).fech, q.slice(2)); return fechTem(f) ? fechTxt(f) : undefined; }
+/** O turno saiu do dia d: o que era de outro turno e foi apagado ali enquanto a data estava errada volta (F-466, 26/12), inteiro ou só o campo apagado (F-473).
+    olha = só diz quais são (Deixar no dia antigo: continua apagado). Devolve { lugar: o que ficou nele }, para o Ctrl+Z da data. */
+function devolverApagado(d, T, olha) {
+  const F = diaFoto(d), out = {}, I = (T || {}).igual || {}, n = q => q[0] === 'F' ? T.cont.fech.findIndex(f => f.id === q.slice(2)) : -1;
+  Object.keys((T || {}).mexeu || {}).forEach(q => { const a = lugarCru(q, F); if (soApagou(q, a, lugarCru(q, T)) && !(olha && I[q] && a)) out[q] = a || null; });
+  if (!olha) Object.keys(out).sort((p, q) => n(p) - n(q)).forEach(q => porLugar(d, q, T)); return out;
+}
+/** Muda o turno de dia (data digitada na Triagem ou Ctrl+Z dela). mudar() troca S.turno e o que vem com ele. levar = false: o lançado à mão fica no dia antigo. */
+function mudarTurnoDeDia(era, v, levar, mudar) {
+  fechMarcar(era); fechMarcar(v); const R = { I: {}, tf: {}, foi: {}, J: [] }, iguais = levar === true ? iguaisQueFicam(era) : '', X = doTurnoNoDia(era), tinha = (S.diaTinha || {})[era], B = Object.assign({}, S.diaSobra), desf = levar === 'desfazer', volta = B[v];
+  let G = null; if (desf) try { G = JSON.parse(S.diaApagou || 'null'); } catch (e) {} if (G && G.d !== v) G = null;   // lido antes de mudar(): o Ctrl+Z devolve S.diaApagou para o passo de trás
+  const L = desf ? semDeixado(X, era) : X; limparAutoDia(era); mudar();   // Ctrl+Z: o que já estava deixado neste dia antes da troca continua nele (F-448, 26/12)
+  if (diaFechado(v)) guardarDiaAntes(v);
+  // Ctrl+Z: o que ele tinha apagado aqui continua apagado, e o retrato do dia continua sabendo que aquilo é de outro turno (F-466)
+  if (G && G.fica) Object.keys(G.ap).forEach(q => { const a = lugarCru(q, diaFoto(v)), p = G.ap[q]; if (q[0] === 'F' ? fechTxt(a) === fechTxt(p) : mesmo(a, p)) porLugar(v, q, G.T); });
+  const D = Object.assign({}, S.diaTinha); delete D[era]; D[v] = fotoSemSobra(v, B[v]); S.diaTinha = D;
+  if (!desf) { const f = sobraViva(v, B[v]); S.diaDeixado = f ? JSON.stringify({ dia: v, X: f }) : ''; }   // no Ctrl+Z ele volta com os outros campos do passo
+  // o que é deste turno e pode ficar no dia antigo (Deixar, ou o dia novo já tinha valor): se a data voltar, continua sendo dele (F-445, 26/12)
+  delete B[v]; const resto = Object.keys(B).filter(d => d !== era).sort().map(d => ({ d, txt: doTurnoTxt(sobraViva(d, B[d])) })).filter(o => o.txt).map(o => br(o.d) + ': ' + o.txt).join('; em ');
+  if (X) B[era] = copia({ X, base: tinha || null }); else delete B[era]; S.diaSobra = B;
+  if (G) { D[v].mexeu = G.T.mexeu; Object.keys(G.ap).forEach(q => { if (!mesmo(lugarAgora(v, q), lugarAgora(v, q, G.T))) return; if (G.ap[q]) poeCru(v, q, G.ap[q]); else porLugar(v, q, null, true); }); }
+  const meus = lugaresDe(L && levar ? copia(L) : null), sobra = sobraViva(v, volta), deixei = lugaresDe(sobra), ja = lugaresDe(D[v]);
+  (((sobra || {}).cont || {}).fech || []).forEach(x => { const o = fechDe((D[v].cont || {}).fech, x.id); R.tf[x.id] = x.t; if (o && fechTxt(o) === fechTxt(x)) R.I['F|' + x.id] = 1; });
+  if (L && levar) abrirLugar(v, volta, L);
+  const F0 = diaFoto(era), out = L && levar ? { txt: doTurnoTxt(L), ficou: levarDoTurno(era, v, L, tinha, volta, R) } : null, ap = devolverApagado(era, tinha, !levar);
+  const vq = levar ? Object.keys((tinha || {}).mexeu || {}).filter(q => falta(q, lugarCru(q, F0), lugarCru(q, tinha)) && mesmo(lugarAgora(era, q), lugarAgora(era, q, tinha))) : [], voltou = [...new Set(vq.map(q => lugarNome(q, tinha, lugarCru(q, F0))))].join(', '); if (!desf) S.diaApagou = (tinha || {}).mexeu ? JSON.stringify({ d: era, T: tinha, ap, fica: !levar }) : '';
+  // F-454: o mesmo valor nos dois dias. O dia mostra um só, mas ele é dos dois turnos: guarda isso, para o deste ir junto quando a data mudar de novo
+  const agora = lugaresDe(diaFoto(v)), base = lugaresDe(tinha), I = R.I, foi = R.foi; Object.keys(meus).forEach(q => { if (!mesmo(agora[q], meus[q])) return; if (mesmo(ja[q], meus[q])) I[q] = 1; if (mesmo(base[q], meus[q])) foi[q] = 1; });
+  Object.keys(deixei).forEach(q => { if (mesmo(ja[q], deixei[q]) && mesmo(agora[q], deixei[q])) I[q] = 1; }); D[v].igual = I; D[v].tf = R.tf; if (B[era]) B[era].foi = foi;
+  // F-472: o que ele trouxe era igual ao que já tinha deixado aqui e virou um só. O Ctrl+Z da data separa: um volta, o outro continua deixado
+  if (!desf && L && levar && sobra) { const P = Object.keys(deixei).filter(q => mesmo(deixei[q], meus[q])); if (P.length || R.J.length) S.diaDeixado = JSON.stringify(Object.assign(JSON.parse(S.diaDeixado), { junto: P, juntoF: R.J })); }
+  if (desf && L && L.junto) { const x = lugaresDe(X); L.junto.forEach(q => { if (x[q] === undefined) return; porLugar(era, q, X); delete foi[q]; }); }
+  return resto || iguais || voltou ? Object.assign({ txt: '', ficou: 0 }, out, { resto, iguais, voltou: voltou && 'Voltou em ' + br(era) + ' o que foi apagado ali e é de outro turno: ' + voltou + '. Para apagar de vez, não mude a data do Turno: abra ' + br(era) + ' no ' + [vq.some(q => camposDe(q) || q === 'C') && '“Dia do turno” da Contagem', vq.some(q => !camposDe(q) && q !== 'C') && '“Dia” da Expedição'].filter(Boolean).join(' ou no ') + ' e apague ali.' }) : out;
+}
+/** O turno volta para o dia d, onde tinha escrito por cima do que era de outro turno (B = S.diaSobra[d]). Ao sair, o app devolveu o do outro;
+    se ninguém mexeu ali depois, o lugar é deste turno de novo e o que ele traz (X) entra (F-452, 26/12). */
+function abrirLugar(d, B, X, soConta) {
+  if (!B || !B.X || !B.base) return 0; const dia = expDia(d), c = (M.contagem || {})[d], bc = B.base.cont || {}, m = B.X.cont, foi = B.foi || {}, abre = [];   // [valor do turno, o que está lá, como tirar]
+  const saiu = (q, meu, era) => !mesmo(meu, era) || foi[q];   // o deste turno era igual ao do dia e ficou lá: não abre
+  if (dia) Object.keys(X.L).forEach(l => { const r = dia.L[l], o = X.L[l], meu = B.X.L[l], x = (B.base.L || {})[l] || {}; if (!r || !meu) return;
+    Object.keys(o).forEach(k => { if (KG_AUTO.indexOf(k) < 0 && !vaz(r[k]) && meu[k] !== undefined && mesmo(r[k], x[k]) && saiu('L|' + l + '|' + k, meu[k], x[k])) abre.push([o[k], r[k], () => { delete r[k]; }]); });
+    if (!vaz(r.kg) && !vaz(o.kg) && !vaz(meu.kg) && r.kg === x.kg && saiu('K|' + l, meu.kg, x.kg)) abre.push([o.kg, r.kg, () => KG_AUTO.forEach(k => { delete r[k]; })]); });
+  if (c) { Object.keys(X.cont.lojas).forEach(l => { if (m.lojas[l] && c.lojas[l] && mesmo(c.lojas[l], (bc.lojas || {})[l]) && saiu('P|' + l, m.lojas[l], c.lojas[l])) abre.push([X.cont.lojas[l], c.lojas[l], () => { delete c.lojas[l]; }]); });
+    (X.cont.viagens || []).forEach((w, k) => w.forEach((x, j) => { const z = camEm(c, k, j); if (camTem(x) && camTem(z) && camTem(camEm(m, k, j)) && mesmo(z, camEm(bc, k, j)) && saiu('V|' + k + '|' + j, camEm(m, k, j), z)) abre.push([x, z, () => { c.viagens[k][j] = VAZIO_CAM(); }]); }));
+    (X.cont.fech || []).forEach(x => { const f = fechLugar(x, c.fech, B); if (f) abre.push([fechTxt(x), fechTxt(f), () => {}]); });   // quem escreve por cima é levarFech
+    if (X.cont.confCracha && m.confCracha && c.confCracha && c.confCracha === bc.confCracha && saiu('C', m.confCracha, c.confCracha)) abre.push([X.cont.confCracha, c.confCracha, () => { delete c.confCracha; }]); }
+  if (!soConta) abre.forEach(a => a[2]()); return abre.filter(a => !mesmo(a[0], a[1])).length;
+}
+/** Tira de X o que já estava deixado no dia d quando o turno voltou para ele. Onde o que ele trouxe era igual ao deixado e virou um só, o trazido volta como era
+    (F-472), mesmo que o do dia tenha mudado ou sido apagado depois (F-477, 27/12): o que mudou é o deixado, e ele fica no dia. */
+function semDeixado(X, d) {
+  let F = null; try { F = JSON.parse(S.diaDeixado || 'null'); } catch (e) {} if (!F || F.dia !== d) return X; const Y = X ? copia(X) : { L: {}, apagado: [], rend: {}, cont: { lojas: {} } }, c = Y.cont, f = F.X.cont, J = F.junto || [];
+  Object.keys(F.X.L).forEach(l => { if (!Y.L[l]) return; Object.keys(F.X.L[l]).forEach(k => { delete Y.L[l][k]; }); if (!Object.keys(Y.L[l]).length) delete Y.L[l]; });
+  Object.keys(F.X.rend).forEach(id => { delete Y.rend[id]; }); Object.keys(f.lojas).forEach(l => { delete c.lojas[l]; });
+  (f.viagens || []).forEach((w, k) => w.forEach((x, j) => { if (camTem(x) && camTem(camEm(c, k, j))) c.viagens[k][j] = VAZIO_CAM(); }));
+  if (c.fech) c.fech = c.fech.filter(x => !fechDe(f.fech, x.id)); if (f.confCracha) delete c.confCracha;
+  J.forEach(q => { const [p, x, y] = q.split('|'), r = F.X.L[x]; if (p === 'P') c.lojas[x] = copia(f.lojas[x]); else if (p === 'C') c.confCracha = f.confCracha; else if (p === 'V') { const V = c.viagens = c.viagens || []; while (V.length <= x) V.push([]); while (V[x].length <= y) V[x].push(VAZIO_CAM()); V[x][y] = copia(camEm(f, x, y)); }
+    else { const o = Y.L[x] = Y.L[x] || {}; (p === 'K' ? KG_AUTO : [y]).forEach(k => { if (r[k] !== undefined) o[k] = copia(r[k]); }); } });
+  (F.juntoF || []).forEach(o => { const z = fechDe(f.fech, o.id); if (z) (c.fech = c.fech || []).push(Object.assign({}, z, { id: 'j' + o.id, t: o.t, k: 1e9 })); });
+  if (c.viagens && !contViagemTem(c)) delete c.viagens; if (c.fech && !c.fech.length) delete c.fech; if (J.length) Y.junto = J;
+  return doTurnoTxt(Y) || Y.apagado.length ? Y : null;
+}
+/** Do que este turno tinha no dia d quando saiu (B = S.diaSobra[d]), o que ainda está lá como ele deixou. O que mudou depois não é mais dele. */
+function sobraViva(d, B) {
+  if (!B || !B.X) return null; const F = diaFoto(d), X = JSON.parse(JSON.stringify(B.X)), igual = (p, q) => JSON.stringify(p) === JSON.stringify(q), c = F.cont || {};
+  const foi = B.foi || {}, y = X.cont;   // foi: era igual ao do dia, e o deste turno já saiu dali
+  Object.keys(X.L).forEach(l => { Object.keys(X.L[l]).forEach(k => { if (!igual((F.L[l] || {})[k], X.L[l][k]) || foi[(KG_AUTO.indexOf(k) < 0 ? 'L|' : 'K|') + l + (KG_AUTO.indexOf(k) < 0 ? '|' + k : '')]) delete X.L[l][k]; }); if (!Object.keys(X.L[l]).length) delete X.L[l]; });
+  Object.keys(X.rend).forEach(id => { if (!F.rend[id]) delete X.rend[id]; }); Object.keys(X.cont.lojas).forEach(l => { if (!igual((c.lojas || {})[l], X.cont.lojas[l]) || foi['P|' + l]) delete X.cont.lojas[l]; });
+  if (y.viagens) { y.viagens = y.viagens.map((w, k) => w.map((x, j) => camTem(x) && mesmo(camEm(c, k, j), x) && !foi['V|' + k + '|' + j] ? x : VAZIO_CAM())); if (!contViagemTem(y)) delete y.viagens; }
+  if (y.fech) { y.fech = y.fech.filter(x => fechTxt(fechDe(c.fech, x.id)) === fechTxt(x) && !foi['F|' + x.id]); if (!y.fech.length) delete y.fech; } if (y.confCracha && (c.confCracha !== y.confCracha || foi.C)) delete y.confCracha;
+  return doTurnoTxt(X) ? X : null;
+}
+/** Como o dia d está, sem o que este turno tinha deixado lá quando saiu. */
+function fotoSemSobra(d, B) {
+  const F = diaFoto(d), X = sobraViva(d, B); if (!X) return F; const b = B.base || { L: {}, rend: {}, cont: null }, c = F.cont, bc = b.cont || {}, volta = (o, k, x) => { if (x === undefined) delete o[k]; else o[k] = JSON.parse(JSON.stringify(x)); };
+  Object.keys(X.L).forEach(l => { const r = F.L[l]; Object.keys(X.L[l]).forEach(k => volta(r, k, (b.L[l] || {})[k])); if (!Object.keys(r).length) delete F.L[l]; });
+  Object.keys(X.rend).forEach(id => { delete F.rend[id]; }); if (!c) return F;
+  Object.keys(X.cont.lojas).forEach(l => volta(c.lojas, l, (bc.lojas || {})[l]));
+  (X.cont.viagens || []).forEach((w, k) => w.forEach((x, j) => { if (camTem(x)) c.viagens[k][j] = copia(camEm(bc, k, j)) || VAZIO_CAM(); }));
+  if (X.cont.fech) { X.cont.fech.forEach(x => { const k = c.fech.findIndex(f => f.id === x.id), e = fechDe(bc.fech, x.id); if (e) fechPoe(c.fech[k], e); else c.fech.splice(k, 1); }); semFimVazio(c.fech, (bc.fech || []).length); if (!c.fech.length) delete c.fech; } if (X.cont.confCracha) volta(c, 'confCracha', bc.confCracha);
+  return F;
 }
 /** Junta os pontos sem trocar nem apagar o que o dia fechado já tinha (loja ou pessoa que já existe fica como está). */
 function somarSemTrocar(antigo, novo) {
@@ -229,7 +437,7 @@ function lancarKg(d, porLoja, modo) {
   });
   salvar(); return res;
 }
-function resumoLanc(res) { return res.ok.length + ' loja(s) lançada(s)' + (res.pul.length ? ' · ' + res.pul.length + ' já tinham KG (puladas)' : '') + (res.rep.length ? ' · arquivo já somado antes nas lojas ' + res.rep.join(', ') : '') + '.'; }
+function resumoLanc(res) { const rep = [...new Set(res.rep)]; return res.ok.length + ' loja(s) lançada(s)' + (res.pul.length ? ' · ' + res.pul.length + ' já tinham KG (puladas)' : '') + (rep.length ? ' · arquivo já somado antes na' + (rep.length > 1 ? 's lojas ' : ' loja ') + rep.join(', ') : '') + '.'; }
 
 function tabelaColab(C, comDias) {
   return '<div class="tw"><table class="lt"><thead><tr><th>Colaborador</th><th class="n">Separador</th><th class="n">Atacado</th><th class="n">FIFO</th><th class="n">Pesos</th><th class="n">Conf. unidades</th><th class="n">Conf. peso</th><th class="n">Conf. total</th><th class="n">Total de conferências</th><th class="n">Itens separados</th>' + (comDias ? '<th class="n">Dias</th>' : '') + '</tr></thead><tbody>' +
@@ -345,7 +553,7 @@ function importarPlanilhaExp(buf) {
 
 function escolherModo(titulo, txt, fazer, lojas) {
   const dia = expDia(expData), com = (lojas || []).filter(l => pos(expLinha(dia, l).kg));   // F-169 (25/12): quem já tem KG não é somado sem pedir
-  janela(titulo, '<p>' + txt + '</p>' + (com.length ? '<p><b>Já têm KG neste dia:</b> loja ' + esc(com.join(', ')) + '. "Somar" soma de novo por cima.</p>' : '') + '<label class="f">Quando a loja já tem KG<select class="in" id="expModo"><option value="somar">Somar ao KG que já está no dia</option><option value="subst">Substituir</option><option value="vazias"' + (com.length ? ' selected' : '') + '>Lançar só nas lojas sem KG</option></select></label>',
+  janela(titulo, '<p>' + txt + '</p>' + (com.length ? '<p><b>Já têm KG neste dia:</b> loja ' + esc(com.join(', ')) + '. "Somar" soma por cima; só o arquivo que já foi somado não entra de novo.</p>' : '') + '<label class="f">Quando a loja já tem KG<select class="in" id="expModo"><option value="somar">Somar ao KG que já está no dia</option><option value="subst">Substituir</option><option value="vazias"' + (com.length ? ' selected' : '') + '>Lançar só nas lojas sem KG</option></select></label>',
     [['Lançar', 'pri', () => fazer($('expModo').value)], ['Cancelar']]);
 }
 function importarDocxExp(fs) {
@@ -358,7 +566,7 @@ function importarDocxExp(fs) {
       escolherModo('Importar memória de cálculo', ks.length + ' loja(s) em ' + lst.length + ' arquivo(s) para ' + esc(dataLonga(expData)) + '.' + (datas.length ? '<br><span class="hint">Data nos arquivos: ' + esc(datas.join(' · ')) + '</span>' : ''), modo => {
         const res = { ok: [], pul: [], rep: [] }, feitas = new Set(), puladas = new Set();
         lst.forEach(a => { ks.filter(k => por[k].arq === a.nome).forEach(k => { const l = por[k].loja; if (puladas.has(l)) return;
-          const r = lancarKg(expData, { [l]: por[k] }, feitas.has(l) ? 'somar' : modo); if (r.pul.length) puladas.add(l); else feitas.add(l);   // o 2º arquivo da mesma loja soma ao 1º
+          const r = lancarKg(expData, { [l]: por[k] }, feitas.has(l) ? 'somar' : modo); if (r.pul.length) puladas.add(l); else if (r.ok.length) feitas.add(l);   // o 2º arquivo da mesma loja soma ao 1º; arquivo já somado antes não conta como lançado (F-396, 27/12)
           ['ok', 'pul', 'rep'].forEach(x => res[x].push(...r[x])); }); });
         desenhar(); aviso(feitas.size + ' loja(s) lançada(s)' + resumoLanc(res).replace(/^\d+ loja\(s\) lançada\(s\)/, '')); }, [...new Set(ks.map(k => por[k].loja))]); })
     .catch(er => aviso('Não consegui ler: ' + er.message, 'bad'));
@@ -402,7 +610,7 @@ function addNome(txt, nome, q, modo, conf) {
 function gravarCel(d, l, k, v) {
   const dia = expDia(d, true), r = dia.L[l] = dia.L[l] || {};
   v = normLanc(v, EXP_CONF.indexOf(k) >= 0);
-  if (v) r[k] = v; else delete r[k];
+  if (v) r[k] = v; else delete r[k]; mexiNoDia(d, 'L|' + l + '|' + k);
   if (k === 'pesos') syncConfPeso(r);
   if (!Object.keys(r).length) delete dia.L[l];
   salvar();
@@ -470,7 +678,7 @@ function atualizarDia() {
   $('expPills').innerHTML = '<span class="st ok">' + ok + ' ok</span>' + (T.pend ? '<span class="st bad">' + T.pend + ' com alerta</span>' : '') + (vz ? '<span class="st">' + vz + ' sem lançamento</span>' : '');
   $('expTb').innerHTML = X.L.map(x => '<tr class="' + (x.alertas.length ? 'al' : '') + (x.itens === '' && !x.kg ? ' vazia' : '') + '"><td class="lj">' + esc(x.loja) + (expM().lojas.indexOf(x.loja) < 0 ? ' <small class="st w" title="Loja fora da lista, entrou porque está no pedido de hoje">nova</small>' : '') + '</td>' +
     EXP_COLS.map(c => { const v = x.r[c[0]] || '', ac = c[0] === 'pesos' && x.rend && x.rend.tot ? '<div class="acg" title="Cortes do Rendimento carne lançados neste dia">+ ' + esc(x.rend.txt) + ' · açougue</div>' : '', sel = expSel && expSel.l === x.loja && expSel.k === c[0], au = v && celAuto(expData, x.loja, c[0]); return '<td><div class="cell' + (v ? '' : ' vz') + (sel ? ' sel' : '') + (au ? ' au' : '') + '" data-cl="' + esc(x.loja) + '" data-ck="' + c[0] + '" title="' + esc(v) + (au ? '\n(vem da Separação do turno — atualiza sozinho)' : '') + '">' + tagsCel(c[0], v) + '</div>' + ac + '</td>'; }).join('') +
-    '<td class="n"><b>' + (x.itens === '' ? '' : x.itens) + '</b></td><td class="n"><input class="in" data-kg="' + esc(x.loja) + '" inputmode="text" placeholder="kg ou conta" title="Aceita conta: 24,9+101,1" style="width:84px" value="' + (pos(x.r.kg) ? f3(x.r.kg) : '') + '"' + (x.r.nota ? ' title="' + esc(x.r.nota) + '"' : '') + '>' + (x.rend && x.rend.kg ? '<div class="acg">+ ' + f3(x.rend.kg) + ' kg açougue</div>' : '') + '</td>' +
+    '<td class="n"><b>' + (x.itens === '' ? '' : x.itens) + '</b></td><td class="n"><input class="in" data-kg="' + esc(x.loja) + '" inputmode="text" placeholder="kg ou conta" title="Aceita conta: 24,9+101,1" style="width:90px" value="' + (pos(x.r.kg) ? f3(x.r.kg) : '') + '"' + (x.r.nota ? ' title="' + esc(x.r.nota) + '"' : '') + '>' + (x.rend && x.rend.kg ? '<div class="acg">+ ' + f3(x.rend.kg) + ' kg açougue</div>' : '') + '</td>' +
     '<td>' + (x.alertas.length ? '<span class="alrt" title="' + esc(x.alertas.join('\n')) + '">●' + (x.alertas.length > 1 ? ' ' + x.alertas.length : '') + '</span>' : x.info.length ? '<span class="hint" title="' + esc(x.info.join('\n')) + '">ⓘ</span>' : '') + '</td></tr>').join('');
   $('expCol').innerHTML = tabelaColab(X.C.filter(c => c.itens || c.totConf)).replace('class="tw"', 'class="tw" style="border:0;box-shadow:none;border-radius:0 0 8px 8px"');
   if (!X.C.some(c => c.itens || c.totConf)) $('expCol').innerHTML = '<div class="bd hint">Nada lançado neste dia.</div>';
@@ -523,8 +731,11 @@ function moverSel(dl, dk) {
   // F-182 (24/12): marcou célula pela seta, o cursor sai do botão — senão o Enter repetiria o botão e o Delete não apagaria
   const f = document.activeElement; if (f && f.closest && f.closest('button, a, label, summary, [role=button]')) f.blur();
 }
+/** Onde cadastrar os nomes, conforme quem está usando. */
+function ondeEquipe() { return typeof segAdmin !== 'function' || segAdmin() ? 'Cadastre os nomes em Expedição → Equipe e lojas.' : 'Peça ao administrador para cadastrar os nomes em Expedição → Equipe e lojas.'; }
 function lancarRapido() {
   const nome = $('qkN').value, k = $('qkK').value, conf = EXP_CONF.indexOf(k) >= 0, txt = $('qkT').value.trim(), qp = Number(($('qkQ') ? $('qkQ').value : '').replace(/\D/g, '')) || null;
+  if (!nome) { aviso('Nada foi lançado: não há colaborador na lista. ' + ondeEquipe(), 'bad'); return; }   // F-390 (26/12)
   if (!txt) { aviso('Digite as lojas.', 'bad'); return; }
   const quebrado = !conf && txt.match(/\d+[:=x\-]\d+[.,]\d+(?![\d:=x\-])/i);   // "2:15,5" gravava 15 na loja 2 e lia o "5" como outra loja
   if (quebrado) { aviso('"' + quebrado[0] + '": itens são número inteiro. Nada foi lançado; separe as lojas com espaço.', 'bad'); return; }
@@ -601,8 +812,8 @@ $('v-expedicao').addEventListener('click', async e => {
   // F-168 (25/12): o peso do app é do turno aberto; vai para o dia dele, não para o dia que está na tela
   if (t.id === 'expApp') { if (S.turno && expData !== S.turno) { expData = S.turno; expSel = null; desenhar(); aviso('Mostrando o dia ' + br(S.turno) + ', que é o do turno aberto no app.'); }
     const P = expDoApp(), kgL = {}; ordL(P).forEach(l => { if (P[l].kg) kgL[l] = P[l]; });
-    const quemPesa = normE(expM().confAuto) || normE(expM().equipe[0] || '');
-    escolherModo('Puxar do dia do app (' + turnoBR() + ')', Object.keys(kgL).length + ' loja(s) com peso líquido na memória de cálculo do app. Também preenche Pesos com “' + (quemPesa || '—') + ' + nº de lotes” e, só onde estiver vazio, Separador com os colaboradores anotados na Separação (nº de produtos unitários) e Atacado (nº de produtos do atacado).', modo => {
+    const quemPesa = normE(expM().confAuto);   // sem conferente automático, Pesos fica vazio: o app não escolhe um nome (F-391, 26/12)
+    escolherModo('Puxar do dia do app (' + turnoBR() + ')', Object.keys(kgL).length + ' loja(s) com peso líquido na memória de cálculo do app. ' + (quemPesa ? 'Também preenche Pesos com “' + esc(quemPesa) + ' + nº de lotes” e, só onde estiver vazio,' : '<b>Pesos fica sem nome</b>: não há conferente automático em Equipe e lojas. Também preenche, só onde estiver vazio,') + ' Separador com os colaboradores anotados na Separação (nº de produtos unitários) e Atacado (nº de produtos do atacado).', modo => {
       // Pesos automático: só se estiver vazio ou se ainda for o próprio valor automático anterior ("NOME n" com n = lotes de antes).
       const antes = {}; Object.keys(kgL).forEach(l => { const r0 = expLinha(expDia(expData), l); antes[l] = { pesos: normE(r0.pesos), lotes: r0.lotes || 0 }; });
       const res = lancarKg(expData, kgL, modo), dia = expDia(expData, true); let ns = 0, np = 0;
@@ -627,18 +838,18 @@ $('v-expedicao').addEventListener('change', e => {
     salvarPainel(); return; }
   if (t.dataset.pq !== undefined) { if (/\D/.test(t.value)) { aviso('Itens: só número inteiro. ' + t.value + ' não foi lançado.', 'bad'); t.value = ''; } salvarPainel(); return; }
   if (t.id === 'pnTxt' && expSel) { gravarCel(expData, expSel.l, expSel.k, t.value); atualizarDia(); desenharPainel(); return; }
-  if (t.dataset.kg !== undefined) { const dia = expDia(expData, true), l = t.dataset.kg, r = dia.L[l] = dia.L[l] || {}, raw = t.value.trim(), conta = /[-+*/xX×()]/.test(raw.replace(/^[-=]/, ''));
-    if (conta && contaV(raw) === '') { aviso('Conta inválida no KG: use números com + − * / (ex.: 24,9+101,1).', 'bad'); atualizarDia(); return; }
-    const v = conta ? n_(contaV(raw)) : n_(raw.replace(/\.(?=\d{3}(\D|$))/g, ''));
-    if (!conta && MILHAR.test(raw) && v >= 10000) { atualizarDia();   // "24.925" numa loja: quase sempre é vírgula digitada como ponto
-      const poe = n => { if (janelaVolta) janelaVolta.chaves = [cel(seg)]; const au = (dia.auto || {})[l]; if (au) delete au.apagado; r.kg = n; dia.L[l] = r; salvar(); atualizarDia(); };
+  if (t.dataset.kg !== undefined) { const dia = expDia(expData, true), l = t.dataset.kg, r = dia.L[l] = dia.L[l] || {}, raw = t.value.trim(), conta = /[-+*/xX×()]/.test(raw.replace(/^[-=]/, '')), mil = semMilhar(raw);   // cada parcela da conta segue a regra do número sozinho: 1.130+200 = 1.330 (F-389, 26/12)
+    if (conta && contaV(mil) === '') { aviso('Conta inválida no KG: use números com + − * / (ex.: 24,9+101,1).', 'bad'); atualizarDia(); return; }
+    const v = n_(contaV(mil)), dec = contaV(raw);
+    if (mil !== raw && v >= 10000 && dec !== '') { atualizarDia();   // "24.925" numa loja: quase sempre é vírgula digitada como ponto
+      const poe = n => { if (janelaVolta) janelaVolta.chaves = [cel(seg)]; const au = (dia.auto || {})[l]; if (au) delete au.apagado; r.kg = n; dia.L[l] = r; mexiNoDia(expData, 'K|' + l); salvar(); atualizarDia(); };
       const lj = [...document.querySelectorAll('#expTb input[data-kg]')].map(x => x.dataset.kg), seg = lj[lj.indexOf(l) + 1] || l;
       const cel = x => '#expTb input[data-kg="' + CSS.escape(x) + '"]';
-      janela('KG da loja ' + esc(l), '<p>Você digitou <b>' + esc(raw) + '</b>. Qual é o certo?</p>', [[raw.replace('.', ',') + ' kg', 'pri', () => poe(Number(raw))], [nf(v, 0) + ' kg', '', () => poe(v)], ['Cancelar', '', null]]);
+      janela('KG da loja ' + esc(l), '<p>Você digitou <b>' + esc(raw) + '</b>. Qual é o certo?</p>', [[(conta ? nf(dec, 3) : raw.replace('.', ',')) + ' kg', 'pri', () => poe(dec)], [nf(v, 0) + ' kg', '', () => poe(v)], ['Cancelar', '', null]]);
       janelaVolta = { el: t, chaves: [cel(l)] }; return; }   // F-388: a tabela foi refeita. Respondeu: KG da loja de baixo; Cancelar ou Esc: o da mesma loja
     if (v > 50000) aviso('KG muito alto para uma loja: ' + nf(v, 0) + ' kg. Confira.', 'bad');   // F-165
     const au = (dia.auto || {})[l], eraAuto = au && !vaz(au.kg) && r.kg === au.kg; if (au) { if (v > 0) delete au.apagado; else if (eraAuto) au.apagado = 1; }   // o KG automático que a pessoa apagou fica apagado; número digitado por engano, não: volta o da Pesagem (F-383/F-415)
-    if (v > 0) r.kg = Math.round(v * 1000) / 1000; else { delete r.kg; delete r.lotes; delete r.arqs; delete r.nota; } if (!Object.keys(r).length) delete dia.L[l];
+    mexiNoDia(expData, 'K|' + l); if (v > 0) r.kg = Math.round(v * 1000) / 1000; else { delete r.kg; delete r.lotes; delete r.arqs; delete r.nota; } if (!Object.keys(r).length) delete dia.L[l];
     if (!(v > 0) && au && !eraAuto && !au.apagado && !vaz(au.kg) && expData === S.turno && syncExpTurno()) aviso('Loja ' + l + ': voltou o peso da Pesagem, ' + f3(n_(au.kg)) + ' kg. Para deixar vazio, apague de novo.');
     salvar(); atualizarDia(); return; }
   if (t.id === 'expDs') { expData = t.value; expSel = null; desenhar(); return; }
