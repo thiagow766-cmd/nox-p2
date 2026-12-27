@@ -192,7 +192,7 @@ async function bkTurnoFechado(c) {
   const L = (await turnosLer()).filter(x => x.turno === c.turno && x.S); if (!L.length) return false;
   const o = JSON.parse((await bkPegar(c.id)).txt); if (o.enc && !(SEG.on && SEG.meta && o.seg && o.seg.id === SEG.meta.id)) return false;   // cópia de outro login: abriria um pedido de senha
   const d = (await segAbrirBackup(o)).dia, q = Number(d && d.criado) || 0;
-  if (!q || !((Number(S && S.criado) || 0) > q) || !L.some(x => Number(x.S.criado) === q)) return false;
+  const eu = Number(S && S.criado) || 0; if (!q || !eu || eu === q || !L.some(x => Number(x.S.criado) === q)) return false;   // 0 = o app abriu sem turno: aí pergunta. Não compara horas: o relógio do PC pode ter sido acertado para trás
   if (!L.some(x => jtIgual(x.S, d))) { await nuvemGuardarTurno(d); aviso('O turno de ' + br(c.turno) + ' foi fechado em outro PC. Guardei a versão deste PC no Histórico de dias.', 'bad'); }
   return true;
 }

@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T14:13:42.455Z",
+ "atualizado": "2026-12-27T14:19:37.593Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -25602,7 +25602,7 @@
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2026-12-27T14:08:43.089Z",
-   "atualizado": "2026-12-27T14:08:43.185Z",
+   "atualizado": "2026-12-27T14:19:37.593Z",
    "historico": [
     {
      "quando": "2026-12-27T14:08:43.089Z",
@@ -25617,10 +25617,46 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "backup.js bkTurnoFechado"
+    },
+    {
+     "quando": "2026-12-27T14:19:37.593Z",
+     "status": "corrigido",
+     "por": "claude",
+     "nota": "Sorteio 3004/10: com o relógio acertado 30 min para trás a janela falsa voltava; a comparação de horas saiu. Cenário turno-fechado-relogio-atrasado.json."
     }
    ],
    "evidencia": "equipe sorteio --semente 2004 --so 2 --inteiro --velha publicada (4 de 4 falharam antes); cenário equipe/turno-fechado-em-outro-pc.json passa depois; teste automático novo",
    "sugestao": "backup.js: turno que já está no Histórico não é dado como sumido; a versão deste PC, se for diferente, vai para o Histórico"
+  },
+  {
+   "id": "F-496",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "A lista 'Conferir' (dois PCs mudaram o mesmo lugar) podia ficar só em um PC até a próxima mudança de cadastro",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T14:19:37.406Z",
+   "atualizado": "2026-12-27T14:19:37.497Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T14:19:37.406Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T14:19:37.497Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "nuvem.js nuvemReceber marca o cadastro para subir"
+    }
+   ],
+   "evidencia": "equipe sorteio --semente 3002 --so 11; cenário equipe/conferir-chega-nos-dois.json falhou 3 de 3 antes e passou 3 de 3 depois",
+   "sugestao": "nuvem.js: marcar o cadastro para subir quando nasce uma disputa"
   }
  ],
  "decisoes": [

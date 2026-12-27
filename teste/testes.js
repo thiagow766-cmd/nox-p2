@@ -294,7 +294,7 @@
       S = dia('KLEBER'); bkVigiaOk = true; await bkCopiaDia(); await turnosJuntar([Object.assign(turnoFicha(dia('MARTA'), 'Novo dia'), { id: 'tfech' })]);
       const n = async () => (await turnosLer()).filter(t => t.turno === '2026-12-05').map(t => t.S.colab[1]).sort(), c = (await bkListar())[0];
       S = diaNovo(); S.criado = 0; const sumiu = await bkTurnoFechado(c), n0 = await n();   // o app abriu sem turno nenhum: aí continua perguntando
-      S = diaNovo(); const fechado = await bkTurnoFechado(c), n1 = await n(), deNovo = await bkTurnoFechado(c), n2 = await n();   // turno novo aberto depois: guarda uma vez só
+      S = diaNovo(); const fechado = await bkTurnoFechado(c), n1 = await n(); S.criado = q - 3600e3; const deNovo = await bkTurnoFechado(c), n2 = await n();   // turno novo aberto depois (e com o relógio acertado para trás): guarda uma vez só
       await turnosGravar(turnos); const semHist = await bkTurnoFechado(c);
       return igual([sumiu, n0, fechado, n1, deNovo, n2, semHist], [false, ['MARTA'], true, ['KLEBER', 'MARTA'], true, ['KLEBER', 'MARTA'], false]); } finally { S = antes; await turnosGravar(turnos); await bkTx('copias', 'readwrite', st => st.clear()); } });
   await caso('Pontos por função: conferente de unidades ganha e é descontado; FIFO entra na separação, pelos itens', () => {

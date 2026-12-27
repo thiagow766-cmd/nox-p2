@@ -1,10 +1,10 @@
 {
  "nome": "Turno 1: abertura com 4 pessoas em 4 PCs, um deles desatualizado e atualizado no meio",
- "objetivo": "DALVA (administradora, sala), ODAIR (encarregado, doca, app publicado), SEVERO (conferente, balança) e NEUSA (expedição, tablet) lançam ao mesmo tempo. A doca é atualizada no meio do turno. Nada some e os pontos de cada um dão o valor feito à mão em todos os PCs. Rodar com --velha publicada.",
+ "objetivo": "CHEFE (administradora, sala), ODAIR (encarregado, doca, app publicado), SEVERO (conferente, balança) e NEUSA (expedição, tablet) lançam ao mesmo tempo. A doca é atualizada no meio do turno. Nada some e os pontos de cada um dão o valor feito à mão em todos os PCs. Rodar com --velha publicada.",
  "inicio": "2026-12-14T20:00:00-03:00",
  "pcs": {"sala": {}, "doca": {"versao": "velha"}, "balanca": {}, "tablet": {}},
  "passos": [
-  {"pc": "sala", "faz": "criarLogin", "quem": "DALVA"},
+  {"pc": "sala", "faz": "criarLogin", "quem": "CHEFE"},
   {"pc": "sala", "faz": "criarPessoa", "nome": "ODAIR", "cargo": "encarregado"},
   {"pc": "sala", "faz": "criarPessoa", "nome": "SEVERO", "cargo": "conferente"},
   {"pc": "sala", "faz": "criarPessoa", "nome": "NEUSA", "cargo": "expedicao"},

@@ -1,0 +1,194 @@
+{
+ "nome": "Relógio do PC acertado para trás: o turno já fechado não é dado como sumido",
+ "porque": "F-495 (27/12). Saiu do sorteio 3004/10: com o relógio 30 minutos atrasado, a janela falsa voltava.",
+ "nuvem": {
+  "regras": "novas"
+ },
+ "pcs": {
+  "trabalho": {},
+  "casa": {
+   "versao": "velha"
+  },
+  "tablet": {}
+ },
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "criarPessoa",
+   "nome": "MARTA",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "criarPessoa",
+   "nome": "JONAS",
+   "cargo": "conferente"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 1
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "tablet",
+   "faz": "entrarPelaNuvem",
+   "quem": "MARTA"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "tipo": "tara",
+   "dia": 2,
+   "loja": 3,
+   "forn": "FRIGO B"
+  },
+  {
+   "pc": "tablet",
+   "faz": "apagar",
+   "tipo": "exp",
+   "dia": 4,
+   "loja": 1,
+   "campo": "sep"
+  },
+  {
+   "pc": "tablet",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 5,
+   "loja": 3
+  },
+  {
+   "pc": "tablet",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "tablet",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "casa",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "casa",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "casa",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "tablet",
+   "faz": "relogio",
+   "minutos": -30
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "tipo": "div",
+   "dia": 5,
+   "loja": 2,
+   "id": "dt5"
+  },
+  {
+   "pc": "tablet",
+   "faz": "recarregar"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "casa",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "tablet",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "tablet",
+   "faz": "fechar"
+  },
+  {
+   "pc": "tablet",
+   "faz": "abrir",
+   "quem": "MARTA"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "rede",
+   "normal": true
+  },
+  {
+   "pc": "trabalho",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "pc": "casa",
+   "faz": "rede",
+   "normal": true
+  },
+  {
+   "pc": "casa",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "pc": "tablet",
+   "faz": "rede",
+   "normal": true
+  },
+  {
+   "pc": "tablet",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "casa",
+   "faz": "atualizarApp"
+  },
+  {
+   "faz": "assentar",
+   "ms": 40000
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}
