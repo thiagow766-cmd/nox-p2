@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 27/12/2026, 07:50 · app v0.29.41 · ciclo 2 · 505 achado(s), 30 decisão(ões), 722 teste(s) salvos
+Atualizada em 27/12/2026, 08:00 · app v0.29.41 · ciclo 2 · 507 achado(s), 30 decisão(ões), 722 teste(s) salvos
 
 ## Onde paramos
 
@@ -164,10 +164,12 @@ Atualizada em 27/12/2026, 07:50 · app v0.29.41 · ciclo 2 · 505 achado(s), 30 
 | F-484 | baixa | Folhas e PDFs | não funciona como deveria | Ficou de fora: quem não tem acesso à Triagem vê o botão "Resolver na Triagem", e o Enter joga a pessoa no Painel | corrigido | C2-R01 |
 | F-485 | baixa | Pesagem | não funciona como deveria | Pesagem: pedido em pacote sem o "Kg por pacote" avisa "longe dos 80 kg pedidos, confira a vírgula", quando o que falta é o cadastro | corrigido | C2-R01 |
 
-## A validar pelo Juiz (5)
+## A validar pelo Juiz (7)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
+| F-487 | crítica | Segurança e login | não funciona como deveria | Nuvem: um PC com dados antigos apaga os dias novos do outro PC, sem perguntar e sem guardar cópia | a-validar | - |
+| F-488 | alta | Segurança e login | não funciona como deveria | Nuvem parada não avisa: o PC fica dias sem mandar nada e a tela não diz | a-validar | - |
 | F-400 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Robô: reprovar sozinho, em todo teste, quando o cursor se perde, quando o app esconde um erro ou quando as telas mostram pesos diferentes | a-validar | C2-R01 |
 | F-401 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Robô: 'rodízio do campo', a mesma sequência de teclas em qualquer campo de número, mostrando o que mais mudou nos dados além do campo | a-validar | C2-R01 |
 | F-402 | média | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | Dia fechado: guardar os números do fechamento e avisar em vermelho se algum deles mudar sozinho depois | a-validar | C2-R01 |

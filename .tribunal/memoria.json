@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T10:50:51.033Z",
+ "atualizado": "2026-12-27T11:00:49.707Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -25195,6 +25195,50 @@
    "detalhe": "Enter no Peso bruto da última linha da loja leva o cursor para a loja seguinte, e o aviso com o nome da loja entrava por cima do aviso 'longe do pedido' (e do 'tara maior que o bruto'). A linha continua laranja, mas já fica fora da vista.",
    "esperado": "O erro continua na tela, com o nome da nova loja no fim.",
    "obtido": "Só 'Loja destino 2'."
+  },
+  {
+   "id": "F-487",
+   "tipo": "falha",
+   "tela": "seguranca",
+   "titulo": "Nuvem: um PC com dados antigos apaga os dias novos do outro PC, sem perguntar e sem guardar cópia",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "usuario",
+   "rodada": null,
+   "criado": "2026-12-27T11:00:49.586Z",
+   "atualizado": "2026-12-27T11:00:49.586Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T11:00:49.586Z",
+     "status": "a-validar",
+     "por": "usuario",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Relato do dono (27/12): no PC pessoal a Expedição vai só até o dia 14; o PC do trabalho deve ter até o turno de 23 para 24. Simulado com nuvem de mentira na v0.29.45: trabalho com 24 dias e sem acesso à nuvem; o PC pessoal baixa 14 dias e, só de abrir e entrar, já grava dia, cad e seg na nuvem com hora nova; quando o trabalho entra com a nuvem de volta, nuvemPuxar troca o cadastro inteiro e fica com 14 dias, sem aviso. Com 700 ms ou 2 s de demora na internet, o PC atrasado também apaga da nuvem os dias que o trabalho já tinha mandado.",
+   "evidencia": "simulações sim1 e sim3 (nuvem falsa, 27/12); nuvem.js nuvemPuxar e nuvemAoEntrar"
+  },
+  {
+   "id": "F-488",
+   "tipo": "falha",
+   "tela": "seguranca",
+   "titulo": "Nuvem parada não avisa: o PC fica dias sem mandar nada e a tela não diz",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "usuario",
+   "rodada": null,
+   "criado": "2026-12-27T11:00:49.706Z",
+   "atualizado": "2026-12-27T11:00:49.706Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T11:00:49.706Z",
+     "status": "a-validar",
+     "por": "usuario",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Se o PC entra sem acesso à nuvem (senha diferente na nuvem, internet fora na hora de entrar, este PC ligado a outra nuvem), nada sobe e o único sinal fica em Segurança e login > Proteção e registro > Situação e numa linha de Cadastros > Backup. A fila do que falta mandar vive só na memória e some ao fechar ou recarregar.",
+   "evidencia": "simulações sim1 (nenhum aviso com 10 dias sem mandar) e sim4 (duas nuvens: Situação diz nuvem antiga); nuvem.js nuvemEnviar"
   }
  ],
  "decisoes": [
