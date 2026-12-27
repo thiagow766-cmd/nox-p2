@@ -176,7 +176,7 @@ document.addEventListener('keydown', e => {
   if (!alvo.isConnected) { const novo = chave && document.querySelector(chave), ativo = document.activeElement; if (!novo || (ativo && ativo !== document.body && ativo.isConnected)) return; alvo = novo; alvo.focus(); }
   try { if (document.activeElement === alvo && alvo.select && alvo.type !== 'checkbox') alvo.select(); } catch (er) {}
   if (outraLoja && document.activeElement === alvo) { const tw = alvo.closest('.tw'), h2 = tw && tw.previousElementSibling; if (h2) { mostrarTitulo(h2); const lj = h2.firstChild.textContent.trim(), el = $('toast');
-    if (!el.hidden && Date.now() - _avisoMau < 800) aviso(el.textContent + ' Agora: ' + lj + '.', 'bad'); else aviso(lj); } }   // não apaga o erro que acabou de aparecer (F-486)
+    if (!el.hidden && Date.now() - _avisoMau < 800) { const h = _avisoMau, t = _avisoMauTxt; aviso(t + ' Agora: ' + lj + '.', 'bad'); _avisoMau = h; _avisoMauTxt = t; } else aviso(lj); } }   // não apaga o erro que acabou de aparecer (F-486)
 });
 function contadores() {
   const T = itens(), cl = T.filter(i => !i.tipo).length, emp = empConta();
@@ -186,8 +186,8 @@ function contadores() {
   if (typeof divBadge === 'function') divBadge();
 }
 let _tToast = null;
-let _avisoMau = 0;   // hora do último aviso de erro
-function aviso(t, cls) { if (cls === 'bad') _avisoMau = Date.now(); const el = $('toast'); el.className = 'toast ' + (cls || ''); el.textContent = t; el.hidden = false; clearTimeout(_tToast); _tToast = setTimeout(() => { el.hidden = true; }, (cls === 'bad' ? 9000 : 5000) + Math.max(0, String(t).split(' ').length - 25) * 350); }   // aviso comprido fica mais tempo (F-478, 27/12)
+let _avisoMau = 0, _avisoMauTxt = '';   // hora e texto do último aviso de erro (só o erro, sem a loja que entra no fim: F-489)
+function aviso(t, cls) { if (cls === 'bad') { _avisoMau = Date.now(); _avisoMauTxt = String(t); } const el = $('toast'); el.className = 'toast ' + (cls || ''); el.textContent = t; el.hidden = false; clearTimeout(_tToast); _tToast = setTimeout(() => { el.hidden = true; }, (cls === 'bad' ? 9000 : 5000) + Math.max(0, String(t).split(' ').length - 25) * 350); }   // aviso comprido fica mais tempo (F-478, 27/12)
 /** Janela dentro da página (o navegador do artefato não deixa usar confirm/alert). botoes: [[rótulo, classe, função]] */
 /* Janela: o cursor volta para onde estava quando ela fecha (Esc, Fechar, Cancelar) e o Tab não sai dela para a tela
    de trás (18/12, achados do Tribunal). focoEm: qual botão já vem com o cursor (padrão: o primeiro). */

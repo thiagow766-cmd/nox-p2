@@ -1,0 +1,46 @@
+{
+ "nome": "peso-aviso-erro-uma-loja-so",
+ "objetivo": "F-489: errou o peso na última linha da loja e passou rápido por outras lojas com Enter: o aviso mostra o erro e uma loja só, sem ir crescendo",
+ "relogio": "2026-12-27T23:40:00",
+ "tela": "#peso",
+ "soTeclado": true,
+ "prep": [
+  "amostra",
+  {
+   "js": "dec('697892').kgcx='';_cache=null;salvar();desenhar()",
+   "nome": "picanha sem kg da caixa: só a comparação com o pedido confere o peso"
+  },
+  {
+   "js": "window._agora=0;window._erro=0;new MutationObserver(()=>{const t=$('toast').innerText;_agora=Math.max(_agora,(t.match(/Agora:/g)||[]).length);if(/Agora:/.test(t)&&/pedido/.test(t))_erro=1;}).observe($('toast'),{childList:true,characterData:true,subtree:true})",
+   "nome": "anota quantas lojas o aviso chegou a mostrar de uma vez"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-peso input[data-pk=\"1337105|697892\"][data-col=\"H\"]"
+    }
+   },
+   "max": 90
+  },
+  {
+   "digitar": "230"
+  },
+  {
+   "tecla": "Enter",
+   "vezes": 14,
+   "pausa": 30
+  },
+  {
+   "mostrar": "JSON.stringify([_agora,_erro,$('toast').innerText])"
+  },
+  {
+   "conferir": {
+    "js": "_agora===1 && _erro===1",
+    "semErros": true
+   }
+  }
+ ]
+}

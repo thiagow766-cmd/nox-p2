@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T11:00:49.707Z",
+ "atualizado": "2026-12-27T11:04:09.354Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -25024,11 +25024,11 @@
    "tela": "peso",
    "titulo": "Pesagem: o aviso \"longe do pedido, confira a vírgula\" sai em peso certo, porque compara antes da tara do palete ser marcada",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T10:47:27.773Z",
-   "atualizado": "2026-12-27T10:50:50.665Z",
+   "atualizado": "2026-12-27T11:03:00.828Z",
    "historico": [
     {
      "quando": "2026-12-27T10:47:27.773Z",
@@ -25043,6 +25043,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "Para cima, sem a tara do palete, desconta 2 paletes pela média antes de comparar. Cenário peso-longe-sem-tara-do-palete e teste automático (limite 214/214,1)."
+    },
+    {
+     "quando": "2026-12-27T11:03:00.828Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "4ff284e: 43 lotes certos digitados na ordem normal, com a tara do palete em branco. Avisos falsos: 1 palete de 30 kg, 5 -> 0; 2 paletes, 16 -> 0 (sem kg da caixa no cadastro, 21 -> 0); 3 paletes sem kg da caixa, 21 -> 4. Vírgula errada (x10, x1000, dividido por 10) com a tara nunca marcada: os 43 são acusados, com e sem kg da caixa. Marcada a tara, volta a régua normal: 130 de 50 fica ok em branco e vira longe com 30 kg. Item sem tara não ganha desconto. Custo: erro pequeno, como o dobro, só aparece depois de marcar a tara, e x10 em pedido abaixo de uns 7 kg escapa (o menor da amostra é 50). Ver o achado novo sobre a tara esquecida."
     }
    ],
    "ref": [
@@ -25060,11 +25068,11 @@
    "tela": "pallets",
    "titulo": "Ficou de fora, nos Pallets 3D: produto unitário sem Un/cx aparece como \"sem as caixas\"",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T10:47:27.868Z",
-   "atualizado": "2026-12-27T10:50:50.758Z",
+   "atualizado": "2026-12-27T11:03:00.925Z",
    "historico": [
     {
      "quando": "2026-12-27T10:47:27.868Z",
@@ -25079,6 +25087,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "Diz 'sem Un/cx' ou 'sem caixas que desceram ou kg/cx'. Cenário pallets-fora-sem-uncx."
+    },
+    {
+     "quando": "2026-12-27T11:03:00.925Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "4ff284e: unitário diz \"sem Un/cx\"; peso diz \"sem caixas que desceram ou kg/cx\"; com os dois faltando, \"sem amarração e sem Un/cx\". O quadro continua batendo com o conteúdo das folhas e dos Pallets 3D."
     }
    ],
    "ref": [
@@ -25096,11 +25112,11 @@
    "tela": "folhas",
    "titulo": "Ficou de fora: quem não tem acesso à Triagem vê o botão \"Resolver na Triagem\", e o Enter joga a pessoa no Painel",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T10:47:27.966Z",
-   "atualizado": "2026-12-27T10:50:50.850Z",
+   "atualizado": "2026-12-27T11:03:01.023Z",
    "historico": [
     {
      "quando": "2026-12-27T10:47:27.966Z",
@@ -25115,6 +25131,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "Sem acesso à tela, o quadro sai sem o botão. Cenário folhas-fora-sem-acesso-triagem."
+    },
+    {
+     "quando": "2026-12-27T11:03:01.023Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "4ff284e: o botão só aparece para tela que a pessoa pode abrir. Testei Triagem e Pesagem em quatro combinações, sem senha, e a pessoa que só vê Folhas e Pallets entrando de verdade: o quadro fica, sem botão."
     }
    ],
    "ref": [
@@ -25132,11 +25156,11 @@
    "tela": "peso",
    "titulo": "Pesagem: pedido em pacote sem o \"Kg por pacote\" avisa \"longe dos 80 kg pedidos, confira a vírgula\", quando o que falta é o cadastro",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T10:47:28.064Z",
-   "atualizado": "2026-12-27T10:50:50.941Z",
+   "atualizado": "2026-12-27T11:03:01.118Z",
    "historico": [
     {
      "quando": "2026-12-27T10:47:28.064Z",
@@ -25151,6 +25175,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "Acima de 150% e sem Kg por pacote, o aviso, a Situação e o Painel lembram do Kg por pacote na Triagem."
+    },
+    {
+     "quando": "2026-12-27T11:03:01.118Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "4ff284e: acima de 150% e sem Kg por pacote, o aviso, a Situação e o Painel lembram do campo. Com o campo preenchido, ou peso para baixo, o texto fica só na vírgula."
     }
    ],
    "ref": [
@@ -25168,11 +25200,11 @@
    "tela": "peso",
    "titulo": "Pesagem: na última linha da loja, o aviso 'Loja destino X' apaga na hora o aviso de erro do peso que acabou de ser digitado",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "claude",
    "rodada": null,
    "criado": "2026-12-27T10:50:26.681Z",
-   "atualizado": "2026-12-27T10:50:51.033Z",
+   "atualizado": "2026-12-27T11:03:01.407Z",
    "historico": [
     {
      "quando": "2026-12-27T10:50:26.681Z",
@@ -25187,6 +25219,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "O nome da loja entra no fim do aviso de erro, sem apagar. Cenário peso-longe-sem-tara-do-palete."
+    },
+    {
+     "quando": "2026-12-27T11:03:01.407Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "4ff284e: erro na última linha, com Enter ou seta, fica na tela com \"Agora: Loja destino 2.\" no fim; antes sobrava só o nome da loja. Sem erro, o aviso da loja é igual ao de antes. Erro de mais de 1 s não gruda. Dois erros seguidos: fica o segundo. Com o navegador 12 vezes mais lento ainda funciona (0,2 s entre os dois avisos). Resta a repetição com Enter rápido ou segurado: F-489."
     }
    ],
    "ref": [
@@ -25239,6 +25279,66 @@
    ],
    "detalhe": "Se o PC entra sem acesso à nuvem (senha diferente na nuvem, internet fora na hora de entrar, este PC ligado a outra nuvem), nada sobe e o único sinal fica em Segurança e login > Proteção e registro > Situação e numa linha de Cadastros > Backup. A fila do que falta mandar vive só na memória e some ao fechar ou recarregar.",
    "evidencia": "simulações sim1 (nenhum aviso com 10 dias sem mandar) e sim4 (duas nuvens: Situação diz nuvem antiga); nuvem.js nuvemEnviar"
+  },
+  {
+   "id": "F-489",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Pesagem: com Enter rápido ou segurado, o aviso de erro vai juntando \"Agora: Loja destino 2. Agora: Loja destino 3…\" e não sai da tela",
+   "severidade": "baixa",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-27T11:03:01.215Z",
+   "atualizado": "2026-12-27T11:04:09.353Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T11:03:01.215Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T11:04:09.353Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "O aviso guarda o texto e a hora do erro e mostra uma loja só. Cenário peso-aviso-erro-uma-loja-so: passa agora, falha na 4ff284e. Bateria automática 68/68."
+    }
+   ],
+   "ref": "F-486",
+   "detalhe": "Efeito do conserto do F-486. O texto novo repete o que já está no aviso e zera os 800 ms a cada loja. Quem erra na última linha e passa rápido por outras lojas fica com o aviso crescendo. O erro continua certo e legível no começo; o resto é repetição.",
+   "esperado": "Só a loja onde o cursor está agora, uma vez, e o prazo contado a partir do erro.",
+   "obtido": "Enter segurado 0,8 s: \"… Confira a vírgula. Agora: Loja destino 2. Agora: Loja destino 3. Agora: Loja destino 6. Agora: Loja destino 7. …\" até a 20. Uma linha por loja e 3 Enter a cada 0,35 s: três nomes.",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/4ff284e/f486-saida.txt e aviso-cresce-enter-segurado.png",
+   "sugestao": "Guardar o texto e a hora do erro original e montar sempre \"erro + Agora: loja\", sem renovar a hora."
+  },
+  {
+   "id": "F-490",
+   "tipo": "melhoria",
+   "tela": "peso",
+   "titulo": "Pesagem: tara do palete em branco passa como \"ok\", e nem o \"Conferir antes de gerar\" avisa que o palete entrou no líquido",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "juiz",
+   "rodada": "C2-R01",
+   "criado": "2026-12-27T11:03:01.310Z",
+   "atualizado": "2026-12-27T11:03:01.310Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T11:03:01.310Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    }
+   ],
+   "ref": "F-482",
+   "detalhe": "Não nasceu no conserto do F-482, mas ficou mais fácil de passar: antes, pedido pequeno com a tara esquecida ainda saía como longe do pedido. Agora só acusa o que passa de 150% mais dois paletes. A tara da caixa em branco já é avisada; a do palete não. Pode ser de propósito (lote sem palete), então é pergunta para o dono.",
+   "esperado": "Dizer, na Situação ou no \"Conferir antes de gerar\", quantos lotes estão sem tara do palete, com um jeito de confirmar que não tem palete.",
+   "obtido": "43 lotes certos, todos com palete de 30 kg e tara em branco: 43 ok, 0 no \"Conferir antes de gerar\", 0 no Painel, líquido do dia 9.200 kg para 7.960 pedidos. Na 8b94349, 5 eram acusados.",
+   "evidencia": ".tribunal/evidencias/C2-R01-juiz/4ff284e/semtara.js",
+   "sugestao": "Uma linha só no \"Conferir antes de gerar\": \"N lotes sem tara do palete\", sem travar."
   }
  ],
  "decisoes": [
@@ -67036,6 +67136,13 @@
      "resultado": "invalido",
      "juiz": "refazer",
      "obs": "REFAZER: o objetivo diz que lote de uma caixa só não avisa para cima e que uma vez e meia não avisa, e nenhum passo confere isso. Acrescentar no fim, com teclado: no 529433 (100 kg), bruto 150 com 5 caixas -> longe===0; bruto 151 com 1 caixa -> st ok e longe===0; no 640058 (200 kg), bruto 100 -> longe===0. O resto está bom e falha na v0.29.45."
+    },
+    {
+     "quando": "2026-12-27T11:03:00.454Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "4ff284e: refeito como pedi e passa. Agora confere 100 de 200, 150 de 100 e uma caixa só. Prova o que diz: estraguei o app de três jeitos (sem a exceção de uma caixa, metade exata avisando, uma vez e meia exata avisando) e ele reprovou nos passos 31, 19 e 22. Passa também na 8b94349, como esperado: os limites não mudaram."
     }
    ],
    "achados": [
@@ -67043,11 +67150,11 @@
    ],
    "ultimo": {
     "rodada": null,
-    "resultado": "invalido",
-    "juiz": "refazer",
-    "obs": "REFAZER: o objetivo diz que lote de uma caixa só não avisa para cima e que uma vez e meia não avisa, e nenhum passo confere isso. Acrescentar no fim, com teclado: no 529433 (100 kg), bruto 150 com 5 caixas -> longe===0; bruto 151 com 1 caixa -> st ok e longe===0; no 640058 (200 kg), bruto 100 -> longe===0. O resto está bom e falha na v0.29.45."
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "4ff284e: refeito como pedi e passa. Agora confere 100 de 200, 150 de 100 e uma caixa só. Prova o que diz: estraguei o app de três jeitos (sem a exceção de uma caixa, metade exata avisando, uma vez e meia exata avisando) e ele reprovou nos passos 31, 19 e 22. Passa também na 8b94349, como esperado: os limites não mudaram."
    },
-   "atualizado": "2026-12-27T10:47:27.154Z"
+   "atualizado": "2026-12-27T11:03:00.454Z"
   },
   {
    "id": "T-718",
@@ -67178,6 +67285,86 @@
     "obs": "8b94349: passa; v0.29.45: falha na 3. Só teclado; o rastro mostra o arquivo salvo antes do aviso."
    },
    "atualizado": "2026-12-27T10:47:27.659Z"
+  },
+  {
+   "id": "T-723",
+   "nome": "Pesagem: bruto certo antes da tara do palete não avisa; peso longe na última linha avisa e lembra do Kg por pacote",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R01/peso-longe-sem-tara-do-palete.json",
+   "criado": "2026-12-27T11:03:00.548Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T11:03:00.548Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "4ff284e: passa; 8b94349: falha em 5, 9 e 10. Só teclado, 84,3 com vírgula. Não confere o que acontece depois de marcar a tara nem o texto \"Agora: Loja destino\": conferi à parte."
+    }
+   ],
+   "achados": [
+    "F-482",
+    "F-485",
+    "F-486"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "4ff284e: passa; 8b94349: falha em 5, 9 e 10. Só teclado, 84,3 com vírgula. Não confere o que acontece depois de marcar a tara nem o texto \"Agora: Loja destino\": conferi à parte."
+   },
+   "atualizado": "2026-12-27T11:03:00.548Z"
+  },
+  {
+   "id": "T-724",
+   "nome": "Folhas: quem não tem Triagem vê o quadro Ficou de fora sem o botão",
+   "tela": "folhas",
+   "cenario": ".tribunal/cenarios/C2-R01/folhas-fora-sem-acesso-triagem.json",
+   "criado": "2026-12-27T11:03:00.641Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T11:03:00.641Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "4ff284e: passa; 8b94349: falha em 2 e 4. A pessoa é posta por js só no preparo, e o objetivo não é o login. Só olha Folhas: Pallets 3D conferi à parte."
+    }
+   ],
+   "achados": [
+    "F-484"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "4ff284e: passa; 8b94349: falha em 2 e 4. A pessoa é posta por js só no preparo, e o objetivo não é o login. Só olha Folhas: Pallets 3D conferi à parte."
+   },
+   "atualizado": "2026-12-27T11:03:00.641Z"
+  },
+  {
+   "id": "T-725",
+   "nome": "Pallets 3D: unitário sem Un/cx aparece com o nome do campo que falta",
+   "tela": "pallets",
+   "cenario": ".tribunal/cenarios/C2-R01/pallets-fora-sem-uncx.json",
+   "criado": "2026-12-27T11:03:00.736Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T11:03:00.736Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "4ff284e: passa; 8b94349: falha na 3. Só teclado; Enter no botão leva à Triagem."
+    }
+   ],
+   "achados": [
+    "F-483"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "4ff284e: passa; 8b94349: falha na 3. Só teclado; Enter no botão leva à Triagem."
+   },
+   "atualizado": "2026-12-27T11:03:00.736Z"
   }
  ],
  "teclado": {
