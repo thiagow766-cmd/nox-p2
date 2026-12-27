@@ -166,7 +166,10 @@ async function nuvemReceber(area) {
   let R = junta(); const semBase = (r, i) => r && vai[i].B.v === undefined && r.perdeu > 0;
   // cópia do que ficou de fora, antes de trocar qualquer coisa
   if (!tv) { if (R.some((r, i) => r && (semBase(r, i) || (r.voltou > 0)))) await copiaAntes('juntar com a nuvem'); for (let i = 0; i < R.length; i++) { const r = R[i], f = vai[i]; if (r && r.perdeu > 0 && f.k !== 'seg') await nuvemGuardarCopia(f); } }
-  R = junta(); const avisos = [], D = []; let n = 0, equipe = false; const extra = [];
+  R = junta();
+  // o turno que sai da tela vai para o Histórico ANTES de o outro entrar: se o PC desligar no meio, ele já está guardado. Se a pessoa lançou enquanto gravava, guarda de novo
+  if (!tv) for (let i = 0; i < 3; i++) { const sai = R.filter(r => r && r.guardar).map(r => r.guardar); if (!sai.length) break; for (const s of sai) await nuvemGuardarTurno(s); const N = junta(), igual = N.every((r, j) => jtIgual(r && r.guardar, R[j] && R[j].guardar)); R = N; if (igual) break; }
+  const avisos = [], D = []; let n = 0, equipe = false; const extra = [];
   vai.forEach((f, i) => { const r = R[i]; if (!r) return; const antes = f.k === 'dia' ? S : f.k === 'cad' ? M : SEG.meta; r.disputas.forEach(d => { const o = jtOnde(d.p); if (o) D.push({ id: 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), em: new Date().toISOString(), onde: o, ficou: jtValor(d.ficou), saiu: jtValor(d.saiu), por: quemAgora(), ...(d.antigo ? { antigo: 1 } : {}) }); });
     if (!jtIgual(antes, r.v)) { n++; r.v = nuvemCopiaDe(r.v);   // cópia: os dados vivos nunca dividem memória com a base (senão o que se lança depois parece "igual à nuvem" e se perde)
       if (f.k === 'dia') { S = r.v; ['peso', 'emp', 'fs', 'dec'].forEach(c => { if (!S[c]) S[c] = {}; }); } else if (f.k === 'cad') M = r.v; else { SEG.meta = r.v; equipe = true; } }

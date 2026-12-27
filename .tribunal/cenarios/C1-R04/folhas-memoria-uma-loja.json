@@ -59,12 +59,7 @@
    }
   },
   {
-   "tecla": "Tab",
-   "espera": {
-    "foco": {
-     "seletor": "#baixar"
-    }
-   }
+   "tecla": "Tab", "ate": {"foco": {"seletor": "#baixar"}}, "max": 4, "nota": "desde a v0.29.46 o quadro Ficou de fora pode pôr um link antes do botão"
   },
   {
    "tecla": "Enter",
