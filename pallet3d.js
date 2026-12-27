@@ -9,8 +9,7 @@ TELAS.pallets = function () {
   const L = paraPallet(); if (!sel3d || !L.find(i => i.cod === sel3d)) sel3d = L[0] ? L[0].cod : null;
   $('plist').innerHTML = L.length ? L.map((i, k) => { const a = amarracao(i.lay); return '<button data-p="' + esc(i.cod) + '" class="' + (i.cod === sel3d && modo3d === 'prod' ? 'on' : '') + '"><span class="sw" style="background:' + CORES3D[k % CORES3D.length] + '"></span><span><b>' + esc(i.prod) + '</b><br><small class="hint">' + nf(i.calc.cx) + ' cx · ' + esc(palTxt(i.calc)) + ' · ' + (a.amarrada ? 'amarrada' : 'colunar') + '</small></span></button>'; }).join('') : '<div class="empty">Nenhum produto com amarração e caixas. Complete a Triagem primeiro.</div>';
   palGeral();
-  { const fora = itens().filter(i => (i.tipo === 'unidade' || i.tipo === 'peso') && !L.some(x => x.cod === i.cod));   // F-130: dizer o que não entrou na conta
-    if (fora.length) $('plist').innerHTML += '<div class="hint" style="padding:10px"><b>' + fora.length + ' produto(s) fora da conta</b> (falta amarração ou caixas; complete na <a href="#triagem">Triagem</a>): ' + fora.map(i => esc(i.prod)).join(', ') + '</div>'; }
+  { const FO = foraHtml(ficouDeFora('p3d'), 'dos pallets'); if (FO) $('plist').innerHTML += '<div class="fora-box" role="status">' + FO + '</div>'; }   // F-130, F-148: o que não entrou na conta e por quê
   document.querySelectorAll('#modo3d button').forEach(b => b.classList.toggle('on', b.dataset.m === modo3d));
   let leg = $('amarrLeg'); if (!leg) { leg = document.createElement('div'); leg.id = 'amarrLeg'; leg.className = 'amarr'; $('stage').appendChild(leg); }
   if (!window.THREE) { $('cap1').textContent = semLib('o 3D'); return; }

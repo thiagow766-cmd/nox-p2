@@ -1,0 +1,67 @@
+{
+ "nome": "folhas-nada-de-fora",
+ "objetivo": "F-148: com tudo classificado o quadro não aparece e o Baixar PDF continua a uma tecla do filtro de loja; na Memória de cálculo ele volta com o que falta pesar",
+ "relogio": "2026-12-27T23:40:00",
+ "tela": "#folhas",
+ "soTeclado": true,
+ "prep": [
+  "amostra",
+  {
+   "js": "dec('570043').tipo='nao_separar';_cache=null;mudou();salvarJa();desenhar()",
+   "nome": "o único item sem classificar foi marcado Não separar"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 800
+  },
+  {
+   "conferir": {
+    "js": "$('fFora').hidden && !$('fFora').innerHTML && ficouDeFora('sep').length===0"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fLoja"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 6
+  },
+  {
+   "digitar": "Mem"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "$('fTipo').value+' / '+$('fFora').innerText"
+  },
+  {
+   "conferir": {
+    "js": "$('fTipo').value==='mc' && !$('fFora').hidden && $('fFora').innerText.includes('falta pesar')"
+   }
+  },
+  {
+   "foto": "memoria"
+  }
+ ]
+}

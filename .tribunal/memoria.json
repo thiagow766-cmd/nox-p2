@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T09:35:13.460Z",
+ "atualizado": "2026-12-27T10:33:52.920Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -6765,11 +6765,11 @@
    "tela": "peso",
    "titulo": "Pesagem: comparar o líquido do lote com a Qtde pedida e avisar quando ficar muito longe (pega peso 1.000 ou 100 vezes errado mesmo sem média de caixa)",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "inovador",
    "rodada": "C1-R03",
    "criado": "2026-12-24T20:27:26.904Z",
-   "atualizado": "2026-12-24T20:43:45.382Z",
+   "atualizado": "2026-12-27T10:33:43.053Z",
    "historico": [
     {
      "quando": "2026-12-24T20:27:26.904Z",
@@ -6784,6 +6784,15 @@
      "por": "juiz",
      "rodada": "C1-R03",
      "nota": "Evidência reproduzida (pesagem-erro-ponto-milhar e peso-absurdo falham: saem ok). É proposta, não está em ideias recusadas; limites a decidir com o dono."
+    },
+    {
+     "quando": "2026-12-27T10:33:43.053Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "decisao": "D-026",
+     "nota": "v0.29.46: aviso abaixo de 50% e acima de 150% do pedido, com aceitar e desfazer. Cenários peso-longe-do-pedido-virgula e -limites passam e falham na v0.29.45. Na amostra, 0 aviso falso em 43 lotes."
     }
    ],
    "ref": [
@@ -8432,11 +8441,11 @@
    "tela": "folhas",
    "titulo": "Folhas e Pallets 3D: um quadro único 'Ficou de fora' antes de imprimir, com o que não entrou e o caminho para resolver",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "inovador",
    "rodada": "C1-R04",
    "criado": "2026-12-24T21:29:00.820Z",
-   "atualizado": "2026-12-24T22:05:56.946Z",
+   "atualizado": "2026-12-27T10:33:43.143Z",
    "historico": [
     {
      "quando": "2026-12-24T21:29:00.820Z",
@@ -8451,6 +8460,15 @@
      "por": "juiz",
      "rodada": "C1-R05",
      "nota": "confirmado pelos achados abertos F-130, F-138, F-146 (nenhum aviso na hora de gerar). Proposta aceita para decisão do dono"
+    },
+    {
+     "quando": "2026-12-27T10:33:43.143Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "decisao": "D-027",
+     "nota": "v0.29.46: quadro Ficou de fora em Folhas e Pallets 3D e aviso no PDF do dia. Quatro cenários passam e falham na v0.29.45."
     }
    ],
    "ref": [
@@ -17274,11 +17292,11 @@
    "tela": "seguranca",
    "titulo": "Achado de segurança (detalhes no relatório privado)",
    "severidade": "media",
-   "status": "aberto",
+   "status": "decidido",
    "origem": "redteam",
    "rodada": "C2-R01",
    "criado": "2026-12-26T10:49:59.716Z",
-   "atualizado": "2026-12-26T15:20:05.680Z",
+   "atualizado": "2026-12-27T10:33:43.234Z",
    "historico": [
     {
      "quando": "2026-12-26T10:49:59.716Z",
@@ -17317,6 +17335,15 @@
      "por": "juiz",
      "rodada": "C2-R01",
      "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2026-12-27T10:33:43.234Z",
+     "de": "aberto",
+     "status": "decidido",
+     "por": "dono",
+     "rodada": null,
+     "decisao": "D-030",
+     "nota": "(nota no relatório privado)"
     }
    ]
   },
@@ -17346,17 +17373,26 @@
    "tela": "seguranca",
    "titulo": "Achado de segurança (detalhes no relatório privado)",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "redteam",
    "rodada": "C2-R01",
    "criado": "2026-12-26T10:49:59.871Z",
-   "atualizado": "2026-12-26T10:49:59.871Z",
+   "atualizado": "2026-12-27T10:33:52.919Z",
    "historico": [
     {
      "quando": "2026-12-26T10:49:59.871Z",
      "status": "aberto",
      "por": "redteam",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T10:33:52.919Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "decisao": "D-029",
+     "nota": "(nota no relatório privado)"
     }
    ]
   },
@@ -21975,11 +22011,11 @@
    "tela": "relatorios",
    "titulo": "Decidir e testar: produto de peso fixo entra em 'kg enviados' do Relatório, mas não no KG da Expedição (140 kg enviados e Peso 0 no mesmo relatório)",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "auditor",
    "rodada": "C2-R01",
    "criado": "2026-12-26T13:38:42.551Z",
-   "atualizado": "2026-12-26T14:40:08.340Z",
+   "atualizado": "2026-12-27T10:33:42.960Z",
    "historico": [
     {
      "quando": "2026-12-26T13:38:42.551Z",
@@ -21992,6 +22028,15 @@
      "status": "a-validar",
      "por": "juiz",
      "nota": "Juiz: não refiz a conta. É regra do dono, não falha provada: o peso fixo (kg por caixa, sem balança) conta no KG da Expedição? Hoje conta em kg enviados e não no KG. Fica a validar até a resposta."
+    },
+    {
+     "quando": "2026-12-27T10:33:42.960Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "decisao": "D-025",
+     "nota": "v0.29.46: Relatório (texto, PDF e planilha) separa balança e peso fixo; Expedição igual. Cenário rel-peso-fixo-separado passa e falha na v0.29.45."
     }
    ],
    "ref": [],
@@ -25211,6 +25256,84 @@
     "F-410",
     "F-426",
     "F-323"
+   ],
+   "rodada": null
+  },
+  {
+   "id": "D-025",
+   "data": "2026-12-27T10:33:34.801Z",
+   "criado": "2026-12-27T10:33:34.801Z",
+   "atualizado": "2026-12-27T10:33:34.801Z",
+   "texto": "O KG da Expedição é só o que passou na balança. O Relatório mostra separado quanto foi pesado e quanto é peso fixo.",
+   "por": "dono",
+   "motivo": "Respondido em 27/12/2026 na lista de perguntas",
+   "ref": [
+    "F-425"
+   ],
+   "rodada": null
+  },
+  {
+   "id": "D-026",
+   "data": "2026-12-27T10:33:34.904Z",
+   "criado": "2026-12-27T10:33:34.904Z",
+   "atualizado": "2026-12-27T10:33:34.904Z",
+   "texto": "Na Pesagem, avisar (sem travar) quando o lote ficar abaixo da metade ou acima de uma vez e meia do que a loja pediu.",
+   "por": "dono",
+   "motivo": "Respondido em 27/12/2026 na lista de perguntas",
+   "ref": [
+    "F-110"
+   ],
+   "rodada": null
+  },
+  {
+   "id": "D-027",
+   "data": "2026-12-27T10:33:34.994Z",
+   "criado": "2026-12-27T10:33:34.994Z",
+   "atualizado": "2026-12-27T10:33:34.994Z",
+   "texto": "O quadro Ficou de fora, em Folhas e Pallets 3D, só aparece quando algum item não entrou, com o motivo, e não trava a impressão.",
+   "por": "dono",
+   "motivo": "Respondido em 27/12/2026 na lista de perguntas",
+   "ref": [
+    "F-148"
+   ],
+   "rodada": null
+  },
+  {
+   "id": "D-028",
+   "data": "2026-12-27T10:33:35.083Z",
+   "criado": "2026-12-27T10:33:35.083Z",
+   "atualizado": "2026-12-27T10:33:35.083Z",
+   "texto": "Fechar com Esc a pergunta do turno e apertar F5 faz ela voltar: fica como está.",
+   "por": "dono",
+   "motivo": "Respondido em 27/12/2026 na lista de perguntas",
+   "ref": [
+    "F-453"
+   ],
+   "rodada": null
+  },
+  {
+   "id": "D-029",
+   "data": "2026-12-27T10:33:35.173Z",
+   "criado": "2026-12-27T10:33:35.173Z",
+   "atualizado": "2026-12-27T10:33:35.173Z",
+   "texto": "As bibliotecas de PDF, planilha e 3D ficam guardadas dentro do app, nas mesmas versões.",
+   "por": "dono",
+   "motivo": "Respondido em 27/12/2026 na lista de perguntas",
+   "ref": [
+    "S-015"
+   ],
+   "rodada": null
+  },
+  {
+   "id": "D-030",
+   "data": "2026-12-27T10:33:35.261Z",
+   "criado": "2026-12-27T10:33:35.261Z",
+   "atualizado": "2026-12-27T10:33:35.261Z",
+   "texto": "O histórico antigo do GitHub não será reescrito.",
+   "por": "dono",
+   "motivo": "Respondido em 27/12/2026 na lista de perguntas",
+   "ref": [
+    "S-013"
    ],
    "rodada": null
   }

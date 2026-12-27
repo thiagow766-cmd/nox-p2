@@ -248,6 +248,27 @@ function gerarPdf(lista, ori) {
 }
 function pdfMemorias(lojas) { return gerarPdf([folhaMemorias(lojas)], 'l'); }
 function pdfResumoNota(lojas) { return gerarPdf([folhaResumoNota(lojas)], 'p'); }
+/* ---------- F-148 (dono, 27/12): o que não entrou na folha escolhida (ou nos Pallets 3D), e por quê ----------
+   Só aparece quando falta algo e não trava a impressão. O que o CD decidiu não separar não entra aqui: tem folha própria. */
+const FORA_TRIAGEM = ['sep', 'nf', 'bal', 'tara', 'emp', 'ep', 'peso', 'mc', 'rn', 'p3d'];   // folhas montadas com o que foi classificado
+function ficouDeFora(k, lj) {
+  const out = [], da = l => (!lj || lj === '*' || String(l) === String(lj)) && (k !== 'nf' || !!(S.nf || {})[l]);
+  const por = (cod, prod, lojas, m, ir) => { const L = lojas.filter(da); if (L.length) out.push({ cod: codTela(cod), prod, lojas: L, m, ir }); };
+  if (FORA_TRIAGEM.indexOf(k) >= 0) itens().filter(i => !i.tipo).forEach(i => por(i.cod, i.prod, ordL(i.lojas), 'sem classificar', 'triagem'));
+  if (k === 'mc' || k === 'rn') { const P = {}; linhasPeso().forEach(g => g.linhas.forEach(x => { if (x.st !== 'falta') return; const o = P[x.cod] = P[x.cod] || { prod: x.prod, L: [] }; if (o.L.indexOf(g.loja) < 0) o.L.push(g.loja); })); Object.keys(P).forEach(c => por(c, P[c].prod, P[c].L, 'falta pesar', 'peso')); }
+  if (k === 'p3d') {
+    itens().filter(i => (i.tipo === 'unidade' || i.tipo === 'peso') && !(i.calc.P != null && i.calc.cx > 0)).forEach(i => por(i.cod, i.prod, ordL(i.lojas), [!pos(i.lay) || !pos(i.alt) ? 'sem amarração' : '', i.calc.cx > 0 ? '' : 'sem as caixas'].filter(Boolean).join(' e ') || 'sem as caixas', 'triagem'));
+    (S.fora || []).forEach(x => por(x.cod || '', x.prod, [x.loja], 'fora da pré', '')); }
+  return out;
+}
+/** Quadro "Ficou de fora" (vazio quando entrou tudo). */
+function foraHtml(L, onde) {
+  if (!L.length) return '';
+  const MAX = 6, ir = [...new Set(L.map(x => x.ir).filter(Boolean))], nome = { triagem: 'Resolver na Triagem', peso: 'Ir para a Pesagem' };
+  return '<b>Ficou de fora ' + onde + ': ' + L.length + (L.length > 1 ? ' itens' : ' item') + '</b><ul>' + L.slice(0, MAX).map(x => '<li>' + esc(x.prod) + (x.cod ? ' (' + esc(x.cod) + ')' : '') + ' · loja' + (x.lojas.length > 1 ? 's ' : ' ') + esc(x.lojas.join(', ')) + ' — <b>' + esc(x.m) + '</b></li>').join('') + '</ul>' +
+    (L.length > MAX ? '<p>e mais ' + (L.length - MAX) + ' ' + (L.length - MAX > 1 ? 'itens' : 'item') + ': ' + esc(foraMotivos(L.slice(MAX))) + '.</p>' : '') + ir.map(t => '<a class="bt sm" href="#' + t + '">' + nome[t] + '</a>').join(' ');
+}
+const foraMotivos = L => { const c = {}; L.forEach(x => { c[x.m] = (c[x.m] || 0) + 1; }); return Object.keys(c).map(m => c[m] + ' ' + m).join(', '); };
 /* ---------- tela ---------- */
 function oriFolha(k) { try { return localStorage.getItem('noxp2-ori-' + k) || FOLHAS[k].ori; } catch (e) { return FOLHAS[k].ori; } }
 TELAS.folhas = function () {
@@ -258,6 +279,7 @@ TELAS.folhas = function () {
   const lojas = F && !FOLHAS[atual].semFiltro ? [...new Set(F.blocos.map(b => b.loja).filter(Boolean))] : [];
   $('fLojaL').hidden = !lojas.length;
   if (lojas.length) { const v = $('fLoja').value; $('fLoja').innerHTML = '<option value="*">Todas</option>' + lojas.map(l => '<option value="' + esc(l) + '"' + (l === v ? ' selected' : '') + '>Loja ' + esc(l) + '</option>').join(''); $('fLoja').value = v && lojas.indexOf(v) >= 0 ? v : '*'; }
+  { const FO = S.recs.length ? foraHtml(ficouDeFora(atual, lojas.length ? $('fLoja').value : '*'), 'desta folha') : ''; $('fFora').innerHTML = FO; $('fFora').hidden = !FO; }
   const lj = lojas.length ? $('fLoja').value : '*', vazio = !F || !F.blocos.length || F.blocos.every(b => !b.rows.length);
   let blocos = F ? F.blocos : [];
   if (lojas.length) blocos = blocosDaLoja(blocos, lj);
@@ -342,5 +364,6 @@ $('baixarId').addEventListener('click', async () => { const doc = gerarPdf([FOLH
 $('baixarDia').addEventListener('click', async () => {
   if (!S.recs.length) { aviso('Nada para gerar ainda.', 'bad'); return; }
   const L = ['res', 'peso', 'emp', 'ep', 'nao'].map(k => FOLHAS[k].fazer()).filter(F => F.blocos.length && !F.blocos.every(b => !b.rows.length));
-  const doc = gerarPdf(L, 'l'); if (doc) await baixarArquivo(nomeArq('SEPARACAO_DO_DIA'), doc.output('arraybuffer'));
+  const doc = gerarPdf(L, 'l'); if (!doc) return;
+  const FO = ficouDeFora('emp'); if (await baixarArquivo(nomeArq('SEPARACAO_DO_DIA'), doc.output('arraybuffer')) && FO.length) aviso('PDF do dia salvo. Ficou de fora: ' + foraMotivos(FO) + '. Veja na Triagem.', 'bad');   // F-148
 });

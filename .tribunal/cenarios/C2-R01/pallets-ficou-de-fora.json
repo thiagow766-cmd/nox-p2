@@ -1,0 +1,50 @@
+{
+ "nome": "pallets-ficou-de-fora",
+ "objetivo": "F-148: nos Pallets 3D um quadro só junta sem classificar, sem amarração e fora da pré, com o motivo de cada um, e leva à Triagem com Enter",
+ "relogio": "2026-12-27T23:40:00",
+ "tela": "#pallets",
+ "soTeclado": true,
+ "prep": [
+  "amostra",
+  {
+   "js": "S.fora=[{id:1,loja:'6',prod:'ITEM AVULSO',cod:'999',gtin:'',uncx:12,cx:50,un:600}];const d=dec('1222732');d.lay='';d.alt='';d.semSug=1;const p=M.pal['1222732'];if(p){p.lay='';p.alt=''}_cache=null;mudou();salvarJa();desenhar()",
+   "nome": "um item fora da pré e um produto sem amarração"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "document.querySelector('#plist .fora-box').innerText"
+  },
+  {
+   "conferir": {
+    "js": "(t=>t.includes('sem classificar')&&t.includes('ITEM AVULSO')&&t.includes('fora da pré')&&t.includes('sem amarração'))(document.querySelector('#plist .fora-box').innerText)&&document.querySelectorAll('#plist .fora-box').length===1"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#plist .fora-box a"
+    }
+   },
+   "max": 90
+  },
+  {
+   "foto": "pallets"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

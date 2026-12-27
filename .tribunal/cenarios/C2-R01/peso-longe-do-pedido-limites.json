@@ -1,0 +1,94 @@
+{
+ "nome": "peso-longe-do-pedido-limites",
+ "objetivo": "F-110: metade e uma vez e meia não avisam; um pouco além avisa; lote de uma caixa só não avisa para cima; o Painel lista o que falta conferir",
+ "relogio": "2026-12-27T23:40:00",
+ "tela": "#peso",
+ "soTeclado": true,
+ "prep": [
+  "amostra",
+  {
+   "js": "S.peso['1335241|640058']={H:101,I:12,J:0,K:0,L:0};S.peso['1331584|529433']={H:151,I:5,J:0,K:0,L:0};dec('529433').kgcx='';dec('640058').kgcx='';_cache=null;mudou();desenhar()",
+   "nome": "dois lotes já pesados: 101 de 200 kg e 151 de 100 kg"
+  }
+ ],
+ "passos": [
+  {
+   "conferir": {
+    "js": "linhasPeso().flatMap(g=>g.linhas).find(z=>z.k==='1335241|640058').longe===0 && linhasPeso()[0].linhas.find(z=>z.cod==='529433').longe===1"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "painel"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#painel'"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "$('v-painel').innerText.includes('Peso longe do pedido') && !$('v-painel').innerText.includes('640058: Peso longe')"
+   }
+  },
+  {
+   "foto": "painel"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pesagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#peso'"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-peso input[data-pk=\"1335241|640058\"][data-col=\"H\"]"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "99"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "longe dos 200"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "linhasPeso().flatMap(g=>g.linhas).find(z=>z.k==='1335241|640058').longe===1"
+   }
+  }
+ ]
+}

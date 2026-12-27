@@ -1,0 +1,118 @@
+{
+ "nome": "folhas-ficou-de-fora",
+ "objetivo": "F-148: em Folhas, o quadro 'Ficou de fora' mostra o item sem classificar, segue a loja escolhida, leva à Triagem com Enter e some quando a folha não depende da Triagem",
+ "relogio": "2026-12-27T23:40:00",
+ "tela": "#folhas",
+ "soTeclado": true,
+ "prep": [
+  "amostra"
+ ],
+ "passos": [
+  {
+   "esperar": 800
+  },
+  {
+   "conferir": {
+    "js": "!$('fFora').hidden && $('fFora').innerText.includes('LINGUICA CHURRASCO') && $('fFora').innerText.includes('sem classificar')"
+   }
+  },
+  {
+   "foto": "todas"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fLoja"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "ArrowDown",
+   "vezes": 1,
+   "pausa": 300,
+   "espera": {
+    "valor": {
+     "seletor": "#fLoja",
+     "igual": "1"
+    }
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "conferir": {
+    "js": "/ loja 1 /.test($('fFora').innerText.replace(/\\s+/g,' ')) && !$('fFora').innerText.includes('lojas')"
+   }
+  },
+  {
+   "foto": "loja1"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#fFora a"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "folhas"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#folhas'"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "Resumo"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "$('fTipo').value"
+  },
+  {
+   "conferir": {
+    "js": "$('fTipo').value==='res' && $('fFora').hidden",
+    "semErros": true
+   }
+  },
+  {
+   "foto": "resumo"
+  }
+ ]
+}

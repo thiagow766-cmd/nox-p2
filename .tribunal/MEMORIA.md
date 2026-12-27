@@ -2,14 +2,14 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 27/12/2026, 06:35 · app v0.29.41 · ciclo 2 · 500 achado(s), 24 decisão(ões), 715 teste(s) salvos
+Atualizada em 27/12/2026, 07:33 · app v0.29.41 · ciclo 2 · 500 achado(s), 30 decisão(ões), 715 teste(s) salvos
 
 ## Onde paramos
 
 - **Última fechada:** C2-R01 · Reteste da v0.29.41 às cegas e dos consertos. A perda do turno ao sair na tela de entrar foi publicada na v0.29.42; as outras correções (v0.29.43 e v0.29.44) estão na branch de trabalho, à espera do dono. Bateria: 607 de 633 passam; 23 falhas já registradas no app.
 - **Rodadas do Tribunal no ciclo:** 1 de 10 · próxima: R02 (Pedidos de atacado + Empilhador + Separação das lojas)
 
-## Corrigidos aguardando re-teste (145)
+## Corrigidos aguardando re-teste (148)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -70,6 +70,7 @@ Atualizada em 27/12/2026, 06:35 · app v0.29.41 · ciclo 2 · 500 achado(s), 24 
 | F-049 | média | Triagem | acréscimo para ficar mais eficiente | Triagem: Ctrl+Enter leva ao próximo produto pendente (a classificar ou com campo que falta), já com o cartão aberto e o cursor no campo amarelo; resolver uma pendência custou 87 teclas na R01 | corrigido | C1-R01 |
 | F-099 | média | Memória de cálculo | acréscimo para ficar mais eficiente | Memória de cálculo: depois do Novo dia não há como reimprimir a memória de ontem sem reabrir o turno com senha de administrador | corrigido | C1-R03 |
 | F-106 | média | Pesagem | acréscimo para ficar mais eficiente | Pesagem sem média de caixa cadastrada: peso 100 vezes maior (31250 no lugar de 312,50) é aceito como ok, sem aviso | corrigido | C1-R03 |
+| F-110 | média | Pesagem | acréscimo para ficar mais eficiente | Pesagem: comparar o líquido do lote com a Qtde pedida e avisar quando ficar muito longe (pega peso 1.000 ou 100 vezes errado mesmo sem média de caixa) | corrigido | C1-R03 |
 | F-111 | média | Memória de cálculo | acréscimo para ficar mais eficiente | Memória de cálculo: quadro 'Conferir antes de gerar' com cada lote suspeito e Enter para ir direto ao campo dele na Pesagem | corrigido | C1-R03 |
 | F-120 | média | Pesagem | não funciona como deveria | Pesagem: em lote com dois fornecedores o aviso 'fora da média' mostra kg/cx errado (conta só as caixas do principal) | corrigido | C1-R03 |
 | F-122 | média | Pesagem | não funciona como deveria | Pesagem, + fornecedor: aceita meia caixa (2,5) sem aviso | corrigido | C1-R03 |
@@ -85,6 +86,7 @@ Atualizada em 27/12/2026, 06:35 · app v0.29.41 · ciclo 2 · 500 achado(s), 24 
 | F-143 | média | Folhas e PDFs | não funciona como deveria | Resumo do dia: loja desmarcada no atacado não aparece e a folha afirma 'Nenhuma loja fora hoje' | corrigido | C1-R04 |
 | F-144 | média | Folhas e PDFs | não funciona como deveria | Folha 'Não separar hoje': se uma loja já tinha sido tirada antes, a quantidade e o nº de lojas saem menores que o pedido | corrigido | C1-R04 |
 | F-146 | média | Folhas e PDFs | acréscimo para ficar mais eficiente | Empilhador: item fora da pré não entra nas folhas do Empilhador nem no total de caixas a descer | corrigido | C1-R04 |
+| F-148 | média | Folhas e PDFs | acréscimo para ficar mais eficiente | Folhas e Pallets 3D: um quadro único 'Ficou de fora' antes de imprimir, com o que não entrou e o caminho para resolver | corrigido | C1-R04 |
 | F-153 | média | Folhas e PDFs | não funciona como deveria | Folhas e PDFs: seta, visto ou emoji digitados na observação da loja saem como lixo na Folha de separação (→ vira !’ e 👍 vira Ø=ÜM), sem aviso | corrigido | C1-R04 |
 | F-154 | média | Folhas e PDFs | não funciona como deveria | Resumo do dia (PDF): 'Volumes a separar hoje' soma unidades, caixas do atacado e quilos num número só (40.638 un + 65 cx + 7.960 kg = 48.663) | corrigido | C1-R04 |
 | F-155 | média | Modo TV | layout / visual | Modo TV: no mês com as 32 lojas o mapa de calor é cortado embaixo e as últimas lojas não aparecem (a TV não rola) | corrigido | C1-R05 |
@@ -133,6 +135,7 @@ Atualizada em 27/12/2026, 06:35 · app v0.29.41 · ciclo 2 · 500 achado(s), 24 
 | F-295 | média | Pallets 3D | não funciona como deveria | Pallets 3D: 0, 100 ou número negativo no caminhão são ignorados sem aviso, e 1.5 vira caminhão de 1 palete | corrigido | C1-R11 |
 | F-297 | média | Triagem | navegação por teclado | Triagem: Ctrl+Enter em produto com 'faltam N cx' deixa o cursor no botão Peso, a 24 Tab das Caixas que desceram | corrigido | C1-R11 |
 | F-298 | média | Empilhador | navegação por teclado | Empilhador: são 43 Tab do alto da tela até '+ Ajudante', com só 14 produtos | corrigido | C1-R11 |
+| F-425 | média | Relatórios | ideia de teste | Decidir e testar: produto de peso fixo entra em 'kg enviados' do Relatório, mas não no KG da Expedição (140 kg enviados e Peso 0 no mesmo relatório) | corrigido | C2-R01 |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | corrigido | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | corrigido | C1-R01 |
 | F-022 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | layout / visual | Caminho no alto mostra pedaço do contador do menu: 'Turno / Empilhador 0/' e 'Turno / Pesagem 0/' | corrigido | C1-R01 |
@@ -159,7 +162,7 @@ Atualizada em 27/12/2026, 06:35 · app v0.29.41 · ciclo 2 · 500 achado(s), 24 
 | F-299 | baixa | Segurança e login | não funciona como deveria | Tela travada pelo Alt+L diz 'Ficou 15 minutos sem uso', mesmo tendo sido travada na hora | corrigido | C1-R11 |
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
 
-## A validar pelo Juiz (6)
+## A validar pelo Juiz (5)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -168,9 +171,8 @@ Atualizada em 27/12/2026, 06:35 · app v0.29.41 · ciclo 2 · 500 achado(s), 24 
 | F-402 | média | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | Dia fechado: guardar os números do fechamento e avisar em vermelho se algum deles mudar sozinho depois | a-validar | C2-R01 |
 | F-403 | média | Segurança e login | acréscimo para ficar mais eficiente | Tela de início e tela de entrar: dizer o que está guardado neste aparelho (turno, hora da última gravação, cópia) e, se o turno sumiu, oferecer a cópia ali | a-validar | C2-R01 |
 | F-404 | média | Segurança e login | acréscimo para ficar mais eficiente | Tela de entrar: voltar ao campo em que a pessoa estava, avisar Caps Lock, ter 'Mostrar senha' e dizer quantos segundos faltam na espera | a-validar | C2-R01 |
-| F-425 | média | Relatórios | ideia de teste | Decidir e testar: produto de peso fixo entra em 'kg enviados' do Relatório, mas não no KG da Expedição (140 kg enviados e Peso 0 no mesmo relatório) | a-validar | C2-R01 |
 
-## Abertos (12)
+## Abertos (10)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -180,9 +182,7 @@ Atualizada em 27/12/2026, 06:35 · app v0.29.41 · ciclo 2 · 500 achado(s), 24 
 | F-053 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Testar: no Ctrl+K, digitar só o número da loja (ex.: 3) num turno do tamanho real pode não mostrar a loja — os produtos vêm antes e a lista corta em 40 | aberto | C1-R01 |
 | F-082 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Conferir no Chrome de verdade (aba comum e app instalado): o Tab no último campo da página volta para o item anterior? No robô, desde a v0.29.8, a Triagem com a aba vazia fica num ciclo (#busca ↔ 'Copiar códigos') e o Tab nunca sai da página | aberto | C1-R02 |
 | F-095 | média | Empilhador | ideia de teste | T-051 e T-074 passaram mas não provam o ↓ e o Enter no 'Quem desceu' do Chrome de verdade: com a lista de nomes aberta, o ↓ escolhe a sugestão e o Enter numa sugestão marcada não chega ao app | aberto | C1-R02 |
-| F-110 | média | Pesagem | acréscimo para ficar mais eficiente | Pesagem: comparar o líquido do lote com a Qtde pedida e avisar quando ficar muito longe (pega peso 1.000 ou 100 vezes errado mesmo sem média de caixa) | aberto | C1-R03 |
 | F-147 | média | Folhas e PDFs | ideia de teste | Testar o fechamento das contas: cada folha, PDF e Pallets 3D tem de somar o pedido ou dizer quanto ficou de fora | aberto | C1-R04 |
-| F-148 | média | Folhas e PDFs | acréscimo para ficar mais eficiente | Folhas e Pallets 3D: um quadro único 'Ficou de fora' antes de imprimir, com o que não entrou e o caminho para resolver | aberto | C1-R04 |
 | F-274 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | T-367 passou mas não prova que o turno grava os números certos: confere presença e somas, não os valores digitados | aberto | C1-R10 |
 | F-127 | baixa | Memória de cálculo | ideia de teste | Memória em Word: conferir no Word de verdade loja com mais de 10 lotes (quebra de página e legenda) | aberto | C1-R03 |
 | F-174 | baixa | Expedição | ideia de teste | Testar: trazer de volta pelo app a planilha que o próprio app gerou | aberto | C1-R05 |
@@ -539,9 +539,9 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | S-004 | média | seguranca | corrigido | C1-R09 |
 | S-009 | média | divergencias | corrigido | C1-RT1 |
 | S-012 | média | seguranca | verificado | C2-R01 |
-| S-013 | média | seguranca | aberto | C2-R01 |
+| S-013 | média | seguranca | decidido | C2-R01 |
 | S-014 | média | seguranca | aberto | C2-R01 |
-| S-015 | baixa | seguranca | aberto | C2-R01 |
+| S-015 | baixa | seguranca | corrigido | C2-R01 |
 | S-017 | baixa | seguranca | verificado | C2-R01 |
 | S-018 | baixa | seguranca | verificado | C2-R01 |
 | S-019 | baixa | seguranca | verificado | C2-R01 |
@@ -574,6 +574,12 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | D-022 | 20/12/2026 | O dono: o painel é para mostrar o peso que foi pedido e o peso que foi mandado para as lojas. | usuario |  |  |
 | D-023 | 26/12/2026 | Divisão do atacado por camada inteira (Caixas por camada preenchido) pode passar do pedido de uma loja: é assim mesmo, como na planilha. | dono | Respondido em 26/12/2026 na lista de perguntas | F-436 |
 | D-024 | 26/12/2026 | Corrigir a data do Turno leva junto para o dia novo a Contagem de paletes, os cortes do Rendimento e o que foi digitado à mão na Expedição. Se o dia novo já tiver algo lançado, o app pergunta antes. | dono | Respondido em 26/12/2026 na lista de perguntas | F-387, F-410, F-426, F-323 |
+| D-025 | 27/12/2026 | O KG da Expedição é só o que passou na balança. O Relatório mostra separado quanto foi pesado e quanto é peso fixo. | dono | Respondido em 27/12/2026 na lista de perguntas | F-425 |
+| D-026 | 27/12/2026 | Na Pesagem, avisar (sem travar) quando o lote ficar abaixo da metade ou acima de uma vez e meia do que a loja pediu. | dono | Respondido em 27/12/2026 na lista de perguntas | F-110 |
+| D-027 | 27/12/2026 | O quadro Ficou de fora, em Folhas e Pallets 3D, só aparece quando algum item não entrou, com o motivo, e não trava a impressão. | dono | Respondido em 27/12/2026 na lista de perguntas | F-148 |
+| D-028 | 27/12/2026 | Fechar com Esc a pergunta do turno e apertar F5 faz ela voltar: fica como está. | dono | Respondido em 27/12/2026 na lista de perguntas | F-453 |
+| D-029 | 27/12/2026 | As bibliotecas de PDF, planilha e 3D ficam guardadas dentro do app, nas mesmas versões. | dono | Respondido em 27/12/2026 na lista de perguntas | S-015 |
+| D-030 | 27/12/2026 | O histórico antigo do GitHub não será reescrito. | dono | Respondido em 27/12/2026 na lista de perguntas | S-013 |
 
 ## Testes salvos (último resultado)
 

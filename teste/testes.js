@@ -444,6 +444,30 @@
     const x = ['1520,080', '1.520,080', '312,500', '1520.080', '1.520.080'].map(pesoDoWord);
     return igual(x, [1520.08, 1520.08, 312.5, 1520.08, 1520.08]); });
 
+  await caso('Pesagem: lote longe do pedido (menos da metade ou mais de uma vez e meia) avisa sem travar', () => {
+    const N = H => { S.peso['990001|7702'] = { H, I: 4 }; _cache = null; const x = linhasPeso()[0].linhas[0]; return x.st + ' ' + x.longe; };
+    S = diaNovo(); S.turno = '2026-12-12'; S.turnoFixo = true; importarRecs([{ pre: '990001', orig: '5', dest: '1', cod: '7702', gtin: '7702', prod: 'PATINHO TESTE KG', qPed: 100 }]);
+    const d = dec('7702'); d.tipo = 'peso'; d.caixas = 4; d.tara = { forn: 'Teste', cx: 1, pcs: 0, te: 0 }; const m0 = M.medias['7702']; delete M.medias['7702'];
+    try { const a = [N(53.9), N(54), N(100), N(154), N(154.1)]; S.peso['990001|7702'].okPed = { em: 'x', por: 'teste', ped: 100 }; _cache = null; const b = linhasPeso()[0].linhas[0].longe;   // líquido = bruto − 4
+      S.recs[0].qPed = 90; _cache = null; const c = linhasPeso()[0].linhas[0].longe;   // o pedido mudou: a aceitação não vale mais
+      S.recs[0].qPed = 10; S.peso['990001|7702'] = { H: 21, I: 1 }; _cache = null; const e = linhasPeso()[0].linhas[0].longe;   // uma caixa só não se divide
+      return igual([a, b, c, e], [['ok 1', 'ok 0', 'ok 0', 'ok 0', 'ok 1'], 2, 1, 0]); }
+    finally { if (m0) M.medias['7702'] = m0; } });
+
+  await caso('Relatório: separa o que passou na balança do peso fixo (caixas × kg da caixa)', () => { const cp0 = M.cp;
+    try { const r = (tipo, un, ped, env, st) => { const x = Array(18).fill(''); x[0] = '05/11/2026'; x[4] = '3'; x[6] = '1'; x[7] = 'P'; x[8] = tipo; x[10] = un; x[11] = ped; x[12] = env; x[15] = st; return x; };
+      M.cp = [r('Peso', 'kg', 200, 195.5, 'Completo'), r('Unitário · peso fixo', 'kg', 95, 100, 'Completo'), r('Unitário', 'un', 60, 60, 'Completo')];
+      const per = { id: '2026-11-05', nome: 'Quinta', datas: ['2026-11-05'] }, c = dadosRel('dia', per).cp; M.cp = [M.cp[0], M.cp[2]]; const s = dadosRel('dia', per).cp;
+      return igual([c.envKg, c.pedKg, c.fixEnv, c.fixPed, s.envKg, s.fixEnv], [295.5, 295, 100, 95, 195.5, 0]); }
+    finally { M.cp = cp0; } });
+
+  await caso('Folhas: "Ficou de fora" lista o que não entrou, com o motivo, e fica vazio quando entrou tudo', () => {
+    S = diaNovo(); S.turno = '2026-12-13'; S.turnoFixo = true; importarRecs([{ pre: '991001', orig: '5', dest: '1', cod: '7702', gtin: '7702', prod: 'PATINHO TESTE KG', qPed: 100 }, { pre: '991002', orig: '5', dest: '2', cod: '8801', gtin: '8801', prod: 'MANTEIGA TESTE 500G', qPed: 24 }]);
+    const F = (k, l) => ficouDeFora(k, l).map(x => x.prod.split(' ')[0] + ':' + x.lojas.join('+') + ':' + x.m).join(' | ');
+    const a = [F('sep'), F('sep', '1'), F('res')]; const p = dec('7702'), u = dec('8801'); p.tipo = 'peso'; p.caixas = 4; p.lay = 6; p.alt = 6; u.tipo = 'nao_separar'; _cache = null;
+    const b = [F('sep'), F('mc'), F('mc', '2'), F('p3d')]; S.peso['991001|7702'] = { H: 100, I: 4 }; _cache = null; const c = [F('mc'), foraHtml(ficouDeFora('mc'), 'desta folha')];
+    return igual([a, b, c], [['PATINHO:1:sem classificar | MANTEIGA:2:sem classificar', 'PATINHO:1:sem classificar', ''], ['', 'PATINHO:1:falta pesar', '', ''], ['', '']]); });
+
   /* ---------- Relatório e armazenamento ---------- */
   await caso('Relatório: o PDF colorido do dia é gerado', () => { const per = { id: '2026-11-02', nome: 'Segunda-feira, 02/11/2026', datas: ['2026-11-02'] }; const doc = relatorioPdf('dia', per, null); return { ok: !!doc && doc.getNumberOfPages() >= 1, det: doc ? doc.getNumberOfPages() + ' página(s)' : 'sem PDF' }; });
   await caso('Segurança: os testes usam bancos separados e não fazem backup', () => ({ ok: DB_DADOS === 'noxp2-dados-testes' && BK_DB === 'noxp2-backup-testes' && !bkEstado.pasta, det: DB_DADOS + ' · ' + BK_DB }));

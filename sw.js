@@ -2,11 +2,11 @@
    - Arquivos do app (mesmo endereço): busca na rede com limite de tempo; se a
      internet cair ou demorar, usa a cópia guardada. Com internet, sempre pega a
      versão mais nova do GitHub, sem precisar mexer neste arquivo.
-   - Bibliotecas do cdnjs (endereço com versão, nunca mudam): usa a cópia guardada.
+   - Bibliotecas (pasta lib/, com a versão no nome, nunca mudam): usa a cópia guardada.
    - Fonte Inter (Google Fonts): usa a cópia guardada e atualiza por trás.
    Os dados do turno e dos cadastros NÃO passam por aqui: ficam no IndexedDB do navegador. */
 'use strict';
-const VERSAO = 'noxp2-0.29.45';
+const VERSAO = 'noxp2-0.29.46';
 const APP = VERSAO + '-app', LIBS = 'noxp2-libs', FONTES = 'noxp2-fontes';
 const TEMPO_REDE = 3500; // ms antes de desistir da rede e usar a cópia
 
@@ -18,12 +18,17 @@ const ARQUIVOS = [
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'icons/apple-touch-icon.png', 'icons/favicon-32.png'
 ];
-const CDN = 'https://cdnjs.cloudflare.com/ajax/libs/';
+// Bibliotecas guardadas no próprio app (pasta lib/), com a versão no nome: nunca mudam, então a cópia guardada sempre vale.
 const BIBLIOTECAS = [
-  'pdf.js/3.11.174/pdf.min.js', 'pdf.js/3.11.174/pdf.worker.min.js', 'three.js/r128/three.min.js',
-  'jspdf/2.5.1/jspdf.umd.min.js', 'jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js',
-  'jszip/3.10.1/jszip.min.js', 'xlsx/0.18.5/xlsx.full.min.js'
-].map(u => CDN + u);
+  'lib/pdf-3.11.174.min.js',
+  'lib/pdf.worker-3.11.174.min.js',
+  'lib/three-r128.min.js',
+  'lib/jspdf-2.5.1.umd.min.js',
+  'lib/jspdf-autotable-3.8.2.min.js',
+  'lib/jszip-3.10.1.min.js',
+  'lib/xlsx-0.18.5.full.min.js'
+];
+const PASTA_LIB = new URL('lib/', self.location).href;
 const FONTE_CSS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
 
 self.addEventListener('install', ev => {
@@ -31,7 +36,7 @@ self.addEventListener('install', ev => {
     const app = await caches.open(APP);
     await app.addAll(ARQUIVOS.map(u => new Request(u, { cache: 'reload' })));
     const libs = await caches.open(LIBS);
-    await Promise.all(BIBLIOTECAS.map(async u => { if (!(await libs.match(u))) await libs.add(new Request(u, { mode: 'cors' })); }));
+    await Promise.all(BIBLIOTECAS.map(async u => { if (!(await libs.match(u))) await libs.add(new Request(u, { cache: 'reload' })); }));
     try { await guardarFonte(FONTE_CSS); } catch (e) { /* sem internet para a fonte: o app usa a fonte do sistema */ }
     await self.skipWaiting();
   })());
@@ -41,6 +46,8 @@ self.addEventListener('activate', ev => {
   ev.waitUntil((async () => {
     const nomes = await caches.keys();
     await Promise.all(nomes.filter(n => n.startsWith('noxp2-') && n.endsWith('-app') && n !== APP).map(n => caches.delete(n)));
+    const libs = await caches.open(LIBS), boas = new Set(BIBLIOTECAS.map(u => new URL(u, self.location).href));   // sai o que veio do cdnjs em versões antigas
+    await Promise.all((await libs.keys()).filter(r => !boas.has(r.url)).map(r => libs.delete(r)));
     await self.clients.claim();
   })());
 });
@@ -49,8 +56,8 @@ self.addEventListener('fetch', ev => {
   const req = ev.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (req.url.startsWith(PASTA_LIB)) { ev.respondWith(guardadoPrimeiro(req, LIBS)); return; }
   if (url.origin === self.location.origin) { ev.respondWith(redePrimeiro(req)); return; }
-  if (req.url.startsWith(CDN)) { ev.respondWith(guardadoPrimeiro(req, LIBS)); return; }
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') { ev.respondWith(guardadoEAtualiza(req, FONTES)); return; }
 });
 
@@ -75,7 +82,7 @@ async function guardadoPrimeiro(req, nome) {
   const guardado = await cache.match(req.url);
   if (guardado) return guardado;
   const resp = await fetch(req);
-  if (resp && (resp.ok || resp.type === 'opaque')) cache.put(req.url, resp.clone());
+  if (resp && resp.ok) cache.put(req.url, resp.clone());
   return resp;
 }
 
