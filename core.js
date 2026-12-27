@@ -276,6 +276,7 @@ function undoDesc(difs) {
   });
   return out.length ? ': ' + out.slice(0, 3).join(', ') + (out.length > 3 ? ' e mais ' + (out.length - 3) : '') : '';
 }
+const nadaAqui = v => v === undefined || v === null || v === '' || (Array.isArray(v) && !v.length);
 function desfazer() {
   if (UNDO.t) undoMarcar();   // grava a última mudança antes de voltar
   const tela = typeof telaAtual !== 'undefined' ? telaAtual : '';
@@ -289,7 +290,7 @@ function desfazer() {
     for (let j = 0; j < x.p.length - 1; j++) { if (!undoObj(o[x.p[j]])) { if (x.a === undefined) return; o[x.p[j]] = {}; } o = o[x.p[j]]; }
     const c = x.p[x.p.length - 1];
     if (x.some) { if (undoObj(o[c]) && undoVazio(o[c])) delete o[c]; return; }
-    if (undoTxt(o[c]) !== undoTxt(x.d)) { pulados++; return; }   // mudou de novo depois: não mexe
+    if (undoTxt(o[c]) !== undoTxt(x.d) && !(nadaAqui(o[c]) && nadaAqui(x.d))) { pulados++; return; }   // mudou de novo depois: não mexe (vazio e ausente são a mesma coisa, F-474)
     if (x.a === undefined) delete o[c]; else o[c] = JSON.parse(JSON.stringify(x.a));
     feitos++;
   });
@@ -303,7 +304,7 @@ function desfazer() {
   if (typeof desenhar === 'function') desenhar();
   const mais = UNDO.pilha.filter(p => p.tela === tela).length; UNDO.segue = mais > 0;
   if (!feitos) aviso('Não desfiz' + desc + ' — esses valores já foram mudados depois.', 'bad');
-  else aviso('Desfeito nesta tela' + desc + (pulados ? ' (o que foi mudado depois ficou como está)' : '') + (foram && foram.ficou ? '. Onde ' + br(data.a) + ' já tinha valor, ficou o dele: ' + foram.ficou + ' lançamento(s) continuam em ' + br(data.d) : '') + (mais ? '. Ctrl+Z de novo volta mais um passo.' : '.'), foram && foram.ficou ? 'bad' : '');
+  else aviso('Desfeito nesta tela' + desc + (pulados ? ' (o que foi mudado depois ficou como está)' : '') + (foram && foram.ficou ? '. Onde ' + br(data.a) + ' já tinha valor, ficou o dele: ' + foram.ficou + ' lançamento(s) continuam em ' + br(data.d) : '') + (mais ? '. Ctrl+Z de novo volta mais um passo.' : '.') + (foram && foram.voltou ? ' ' + foram.voltou : ''), foram && (foram.ficou || foram.voltou) ? 'bad' : '');
   return true;
 }
 window.addEventListener('hashchange', () => { if (UNDO.t) undoMarcar(); });   // o que ficou pendente é da tela anterior

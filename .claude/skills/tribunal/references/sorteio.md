@@ -48,7 +48,8 @@ O ✕ é clicado na própria tela, porque é lá que o app anota que a pessoa me
 
 Um modelo que copia a regra do app não vê o defeito que está na regra (F-467 passou por isso). Por isso o `datasFrig` tem uma
 conferência que não usa regra nenhuma: o Ctrl+Z logo depois de trocar a data tem de devolver todos os dias iguais à foto de
-antes. E ele volta de propósito a sequências raras que quebraram o app: Deixar depois de um ✕, e a linha igual corrigida em
+antes. O `datasModelo` faz a mesma conferência nas lojas, nos caminhões e na Expedição. E os dois conferem que o aviso "Voltou em"
+aparece quando algo de outro turno voltou, e só então. O `datasFrig` volta de propósito a sequências raras que quebraram o app: Deixar depois de um ✕, e a linha igual corrigida em
 outro dia. Ao mudar o sorteio, estrague uma cópia do app no ponto novo e confira se ele acusa.
 
 ## Como ler a saída

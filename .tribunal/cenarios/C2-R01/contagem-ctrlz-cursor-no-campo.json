@@ -1,0 +1,128 @@
+{
+ "nome": "contagem-ctrlz-cursor-no-campo",
+ "objetivo": "Três paletes digitados depressa e três Ctrl+Z seguidos: voltam um por vez mesmo com o app devolvendo o cursor ao campo; no campo que está sendo digitado o Ctrl+Z continua sendo o do campo",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "passos": [
+  {
+   "js": "S.turnoFixo=true;mudou();desenhar();undoZerar();{const e=document.querySelector('#v-contagem [data-ctp]');e.focus();e.select()}",
+   "nome": "cursor na 1ª loja"
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "digitar": "11",
+   "atraso": 90
+  },
+  {
+   "tecla": "ArrowDown",
+   "pausa": 90
+  },
+  {
+   "digitar": "12",
+   "atraso": 90
+  },
+  {
+   "tecla": "ArrowDown",
+   "pausa": 90
+  },
+  {
+   "digitar": "13",
+   "atraso": 90
+  },
+  {
+   "tecla": "ArrowDown",
+   "pausa": 90
+  },
+  {
+   "js": "document.activeElement.blur()",
+   "nome": "cursor fora do campo (como clicar no fundo da tela)"
+  },
+  {
+   "conferir": {
+    "js": "[...document.querySelectorAll('#v-contagem [data-ctp]')].slice(0,3).map(x=>x.value).join()==='11,12,13'"
+   }
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-contagem [data-ctp]')].slice(0,3).map(x=>x.value).join()+' | cursor em '+document.activeElement.tagName+' | '+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "[...document.querySelectorAll('#v-contagem [data-ctp]')].slice(0,3).map(x=>x.value).join()==='11,12,'"
+   }
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-contagem [data-ctp]')].slice(0,3).map(x=>x.value).join()+' | cursor em '+document.activeElement.tagName+' | '+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "[...document.querySelectorAll('#v-contagem [data-ctp]')].slice(0,3).map(x=>x.value).join()==='11,,'"
+   }
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-contagem [data-ctp]')].slice(0,3).map(x=>x.value).join()+' | cursor em '+document.activeElement.tagName+' | '+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "[...document.querySelectorAll('#v-contagem [data-ctp]')].slice(0,3).map(x=>x.value).join()===',,'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.matches('#v-contagem [data-ctp]')"
+   },
+   "max": 250
+  },
+  {
+   "digitar": "7",
+   "atraso": 60
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "58",
+   "atraso": 60
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "mostrar": "'no campo: \"'+document.activeElement.value+'\" | guardado '+JSON.stringify(Object.values(contDia(contData).lojas).map(o=>o.pal))"
+  },
+  {
+   "conferir": {
+    "js": "Object.values(contDia(contData).lojas).some(o=>o.pal===7)&&document.activeElement.value!=='58'"
+   }
+  }
+ ]
+}

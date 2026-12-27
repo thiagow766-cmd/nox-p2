@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T00:49:58.782Z",
+ "atualizado": "2026-12-27T00:59:52.459Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.41",
@@ -24193,11 +24193,11 @@
    "tela": "triagem",
    "titulo": "Data do Turno: Ctrl+Z não separa de novo dois lançamentos iguais do próprio turno que viraram um só",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "claude",
    "rodada": "C2-R01",
    "criado": "2026-12-27T00:11:48.187Z",
-   "atualizado": "2026-12-27T00:49:58.782Z",
+   "atualizado": "2026-12-27T00:59:51.228Z",
    "historico": [
     {
      "quando": "2026-12-27T00:11:48.187Z",
@@ -24218,6 +24218,14 @@
       ]
      },
      "nota": "Reproduzido por teclado: BIA 5 deixada em 17/12 e outra BIA 5 em 19/12; Levar para 17/12 junta as duas; o Ctrl+Z diz \"Desfeito\", mas 19/12 fica sem a BIA 5. Igual na 4c3291a. Média, e não baixa: o texto diz que nenhum número se perde, mas 19/12 fica com um lançamento a menos e sem aviso, o mesmo efeito do F-467. É raro e não segura a publicação. A semente 303 do sorteio datas não acusa: a evidência certa é rastro-y-iguais-do-turno-v45i.md."
+    },
+    {
+     "quando": "2026-12-27T00:59:51.228Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "o Ctrl+Z da data separa os dois lançamentos iguais do turno: um volta com a data e o outro continua no dia; vale também para loja, caminhão, Conferido por e Expedição. Evidência certa: rastro y-iguais-do-turno do Juiz (a semente 303 já passa)"
     }
    ],
    "esperado": "a CAR 1 volta para 20/12 e a de 17/12 continua",
@@ -24230,11 +24238,11 @@
    "tela": "triagem",
    "titulo": "Data do Turno: o que a pessoa apagou de propósito volta quando a data muda, sem nenhum aviso",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T00:40:33.046Z",
-   "atualizado": "2026-12-27T00:40:33.149Z",
+   "atualizado": "2026-12-27T00:59:51.333Z",
    "historico": [
     {
      "quando": "2026-12-27T00:40:33.046Z",
@@ -24249,6 +24257,14 @@
      "por": "juiz",
      "rodada": null,
      "nota": "reproduzido pelo Juiz duas vezes, só com o teclado na parte testada; o estado de partida foi preparado por código. Passa na 4c3291a e na v0.29.44"
+    },
+    {
+     "quando": "2026-12-27T00:59:51.333Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "o aviso diz o que voltou, em que dia, e como apagar de vez"
     }
    ],
    "ref": [
@@ -24266,11 +24282,11 @@
    "tela": "contagem",
    "titulo": "Contagem: depois de desfazer a data, o Ctrl+Z não devolve a única linha do Frigorífico nem o \"Conferido por\" apagados",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T00:40:33.250Z",
-   "atualizado": "2026-12-27T00:40:33.353Z",
+   "atualizado": "2026-12-27T00:59:51.455Z",
    "historico": [
     {
      "quando": "2026-12-27T00:40:33.250Z",
@@ -24285,6 +24301,14 @@
      "por": "juiz",
      "rodada": null,
      "nota": "reproduzido pelo Juiz duas vezes, só com o teclado na parte testada; o estado de partida foi preparado por código. Piora da d539b70: na 4c3291a o último passo devolve a linha e o nome"
+    },
+    {
+     "quando": "2026-12-27T00:59:51.455Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "para o Ctrl+Z, campo vazio e campo ausente são a mesma coisa"
     }
    ],
    "ref": [
@@ -24303,11 +24327,11 @@
    "tela": "contagem",
    "titulo": "Contagem: \"Tirar viagem\" com a data errada leva embora o caminhão de outro turno que estava na viagem de baixo",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T00:40:33.455Z",
-   "atualizado": "2026-12-27T00:40:33.559Z",
+   "atualizado": "2026-12-27T00:59:51.559Z",
    "historico": [
     {
      "quando": "2026-12-27T00:40:33.455Z",
@@ -24322,6 +24346,14 @@
      "por": "juiz",
      "rodada": null,
      "nota": "reproduzido pelo Juiz duas vezes, só com o teclado na parte testada; o estado de partida foi preparado por código. Igual na 4c3291a; na v0.29.44 publicada não acontece, porque lá a data não leva a Contagem"
+    },
+    {
+     "quando": "2026-12-27T00:59:51.559Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "a viagem vazia não sai quando dali para baixo há caminhão de outro turno, e o app diz por quê"
     }
    ],
    "ref": [
@@ -24339,11 +24371,11 @@
    "tela": "triagem",
    "titulo": "Data do Turno: linha do Frigorífico que troca de nome em outro dia volta ao lado da linha da mesma pessoa, sem aviso",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T00:40:33.672Z",
-   "atualizado": "2026-12-27T00:40:33.784Z",
+   "atualizado": "2026-12-27T00:59:51.699Z",
    "historico": [
     {
      "quando": "2026-12-27T00:40:33.672Z",
@@ -24358,6 +24390,14 @@
      "por": "juiz",
      "rodada": null,
      "nota": "reproduzido pelo Juiz duas vezes, só com o teclado na parte testada; o estado de partida foi preparado por código. Piora da d539b70: passa na 4c3291a"
+    },
+    {
+     "quando": "2026-12-27T00:59:51.699Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "a linha que mudou de nome em outro dia volta a ser comparada com as do dia, com aviso"
     }
    ],
    "ref": [
@@ -65498,6 +65538,188 @@
     "obs": "Rodado na d539b70 (passa) e na 4c3291a (falha na conferência certa). Só teclado. Confere os dois dias e a conta do aviso."
    },
    "atualizado": "2026-12-27T00:49:57.970Z"
+  },
+  {
+   "id": "T-700",
+   "nome": "Data do Turno: o aviso diz que voltou a linha de outro turno apagada com a data errada",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/u-aviso-voltou-o-apagado.json",
+   "criado": "2026-12-27T00:59:51.803Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T00:59:51.803Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+    }
+   ],
+   "achados": [
+    "F-473"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+   },
+   "atualizado": "2026-12-27T00:59:51.803Z"
+  },
+  {
+   "id": "T-701",
+   "nome": "Contagem: Ctrl+Z devolve a única linha do Frigorífico depois de trocar e desfazer a data",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C2-R01/u-ctrlz-contagem-linha-unica.json",
+   "criado": "2026-12-27T00:59:51.904Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T00:59:51.904Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+    }
+   ],
+   "achados": [
+    "F-474"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+   },
+   "atualizado": "2026-12-27T00:59:51.904Z"
+  },
+  {
+   "id": "T-702",
+   "nome": "Contagem: Ctrl+Z devolve o Conferido por depois de trocar e desfazer a data",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C2-R01/u-ctrlz-contagem-conferido-por.json",
+   "criado": "2026-12-27T00:59:52.023Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T00:59:52.023Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+    }
+   ],
+   "achados": [
+    "F-474"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+   },
+   "atualizado": "2026-12-27T00:59:52.023Z"
+  },
+  {
+   "id": "T-703",
+   "nome": "Contagem: Tirar viagem não empurra o caminhão de outro turno",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C2-R01/u-tirar-viagem-com-caminhao-do-outro.json",
+   "criado": "2026-12-27T00:59:52.136Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T00:59:52.136Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+    }
+   ],
+   "achados": [
+    "F-475"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+   },
+   "atualizado": "2026-12-27T00:59:52.136Z"
+  },
+  {
+   "id": "T-704",
+   "nome": "Data do Turno: linha que trocou de nome em outro dia é comparada com as do dia, com aviso",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/u-frig-troca-nome-em-outro-dia.json",
+   "criado": "2026-12-27T00:59:52.235Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T00:59:52.235Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+    }
+   ],
+   "achados": [
+    "F-476"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+   },
+   "atualizado": "2026-12-27T00:59:52.235Z"
+  },
+  {
+   "id": "T-705",
+   "nome": "Data do Turno: Ctrl+Z separa duas linhas iguais do próprio turno",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R01/u-frig-ctrlz-separa-iguais.json",
+   "criado": "2026-12-27T00:59:52.350Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T00:59:52.350Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+    }
+   ],
+   "achados": [
+    "F-472"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falha na d539b70 e passa com o conserto; falta o veredito do Juiz."
+   },
+   "atualizado": "2026-12-27T00:59:52.350Z"
+  },
+  {
+   "id": "T-706",
+   "nome": "Contagem: Ctrl+Z seguido volta um por vez mesmo com o app devolvendo o cursor ao campo",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C2-R01/contagem-ctrlz-cursor-no-campo.json",
+   "criado": "2026-12-27T00:59:52.457Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T00:59:52.457Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Versão antiga do T-685, que tira o cursor do campo por js: é ela que prova o F-459. O T-685 ficou só com o F-450."
+    }
+   ],
+   "achados": [
+    "F-459"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Versão antiga do T-685, que tira o cursor do campo por js: é ela que prova o F-459. O T-685 ficou só com o F-450."
+   },
+   "atualizado": "2026-12-27T00:59:52.457Z"
   }
  ],
  "teclado": {

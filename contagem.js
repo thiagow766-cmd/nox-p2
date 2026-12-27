@@ -140,7 +140,9 @@ $('v-contagem').addEventListener('click', async e => {
   if (b.id === 'ctAddV' || b.dataset.ctaddc !== undefined || b.dataset.ctdelv !== undefined) { const c = contDia(contData, true);
     if (b.id === 'ctAddV') c.viagens.push(Array.from({ length: CONT_CAMINHOES }, () => ({ cam: '', lojas: '' })));
     else if (b.dataset.ctaddc !== undefined) c.viagens[Number(b.dataset.ctaddc)].push({ cam: '', lojas: '' });
-    else c.viagens.splice(Number(b.dataset.ctdelv), 1);
+    else { const k = Number(b.dataset.ctdelv), T = contData === S.turno ? (((S.diaTinha || {})[contData] || {}).cont || {}).viagens || [] : [];   // o caminhão é reconhecido pelo lugar: tirar a viagem empurraria o de outro turno (F-475)
+      if (T.slice(k).some(v => v.some(camTem))) { aviso('Não tirei a ' + (k + 1) + 'ª viagem: dali para baixo há caminhão de outro turno neste dia.', 'bad'); return; }
+      c.viagens.splice(k, 1); }
     salvar(); desenhar();
     if (b.dataset.ctdelv === undefined) { const k = b.id === 'ctAddV' ? c.viagens.length - 1 : Number(b.dataset.ctaddc), n = document.querySelector('#v-contagem [data-ctc="' + k + '.' + (b.id === 'ctAddV' ? 0 : c.viagens[k].length - 1) + '"]'); if (n) n.focus(); } return; }
   if (b.id === 'ctCracha') { const c = contDia(contData, true), nome = $('ctConf').value.trim(), lj = $('ctCrLoja').value; c.confCracha = nome; salvar();

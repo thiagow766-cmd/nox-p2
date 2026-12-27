@@ -1,6 +1,6 @@
 {
  "nome": "contagem-ctrlz-seguido",
- "objetivo": "Três paletes digitados depressa e três Ctrl+Z seguidos: voltam um por vez mesmo com o app devolvendo o cursor ao campo; no campo que está sendo digitado o Ctrl+Z continua sendo o do campo",
+ "objetivo": "Três paletes digitados depressa e três Ctrl+Z seguidos: voltam um por vez; no campo que está sendo digitado o Ctrl+Z continua sendo o do campo",
  "tela": "#contagem",
  "prep": "amostra",
  "passos": [
