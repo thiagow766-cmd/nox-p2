@@ -142,3 +142,36 @@ function jtOnde(p) {
   return '';
 }
 const jtValor = v => v === undefined || v === null || v === '' ? '(vazio)' : typeof v === 'object' ? Object.values(v).filter(x => typeof x !== 'object' && x !== '').join(' · ').slice(0, 60) || '…' : String(v).slice(0, 60);
+
+/* ---------- mudanças pequenas: o que vai de um PC para o outro (27/12) ----------
+   Em vez de mandar tudo a cada lançamento, vai só a lista de passos que leva a versão de antes à de agora:
+   [caminho, valor] põe · [caminho] tira · [caminho, início, quantos, itens] troca um trecho de lista. */
+function jtDif(a, b, p, out) {
+  p = p || []; out = out || []; if (jtIgual(a, b)) return out;
+  if (jtObj(a) && jtObj(b)) { Object.keys(a).forEach(k => { if (a[k] !== undefined && b[k] === undefined) out.push([p.concat(k)]); }); Object.keys(b).forEach(k => { if (b[k] !== undefined) { if (a[k] === undefined) out.push([p.concat(k), b[k]]); else jtDif(a[k], b[k], p.concat(k), out); } }); return out; }
+  if (Array.isArray(a) && Array.isArray(b)) {
+    let i = 0, f = 0; while (i < a.length && i < b.length && jtIgual(a[i], b[i])) i++; while (f < a.length - i && f < b.length - i && jtIgual(a[a.length - 1 - f], b[b.length - 1 - f])) f++;
+    const troca = [p, i, a.length - i - f, b.slice(i, b.length - f)];
+    if (a.length === b.length) { const um = []; for (let j = i; j < a.length - f; j++) jtDif(a[j], b[j], p.concat(j), um); if (JSON.stringify(um).length <= JSON.stringify(troca).length) { um.forEach(x => out.push(x)); return out; } }
+    out.push(troca); return out; }
+  out.push([p, b === undefined ? null : b]); return out;
+}
+/** Aplica a lista de passos em v (muda o próprio v e o devolve). Passo que não encaixa é erro: quem chama busca tudo de novo. */
+function jtPor(v, passos) {
+  const ruim = () => { throw new Error('a mudança não encaixa nesta versão'); }, tem = (o, k) => o !== null && typeof o === 'object' && Object.prototype.hasOwnProperty.call(o, k); let raiz = { v };
+  passos.forEach(x => { if (!Array.isArray(x) || !Array.isArray(x[0]) || x[0].some(k => k === '__proto__' || (typeof k !== 'string' && typeof k !== 'number'))) ruim();
+    const p = ['v'].concat(x[0]), c = p.pop(); let o = raiz; p.forEach(k => { if (!tem(o, k)) ruim(); o = o[k]; }); if (o === null || typeof o !== 'object') ruim();
+    if (x.length === 4) { const L = o[c]; if (!Array.isArray(L) || x[1] < 0 || x[1] + x[2] > L.length || !Array.isArray(x[3])) ruim(); L.splice(x[1], x[2], ...x[3]); }
+    else if (x.length === 1) { if (!tem(o, c)) ruim(); delete o[c]; } else o[c] = x[1]; });
+  return raiz.v;
+}
+
+/* ---------- o que chega tem o formato do NOX P2? ----------
+   Um dado estragado (vazio, ou lista no lugar de ficha) não pode entrar nem parar a troca dos outros PCs. */
+function jtFormato(k, v, meu) {
+  const obj = jtObj, L = x => x === undefined || (Array.isArray(x) && x.every(i => i !== null && typeof i === 'object'));
+  if (/^turnos-/.test(k)) return Array.isArray(v) && v.every(obj); if (!obj(v)) return false;
+  if (k === 'seg') return Array.isArray(v.usuarios) && v.usuarios.length > 0 && v.usuarios.every(u => obj(u) && u.id && u.dek) && v.usuarios.some(u => u.papel === 'admin') && (!meu || !meu.id || v.id === meu.id);
+  if (k === 'dia' && !L(v.recs) || k === 'cad' && v.banco !== undefined && !(obj(v.banco) && Object.values(v.banco).every(Array.isArray))) return false;
+  return Object.keys(v).every(c => { const a = (meu || {})[c], b = v[c]; return a === undefined || a === null || b === null || typeof a !== 'object' || (Array.isArray(a) ? Array.isArray(b) : obj(b)); });
+}

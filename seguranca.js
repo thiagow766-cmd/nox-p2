@@ -217,7 +217,7 @@ function segTravar(semUso) { if (!SEG.on || SEG.travado || document.body.classLi
 ['mousemove', 'mousedown', 'keydown', 'touchstart', 'wheel'].forEach(t => document.addEventListener(t, () => { SEG.ultAcao = Date.now(); }, { passive: true, capture: true }));
 setInterval(() => { if (SEG.on && !SEG.travado && !(typeof janelaParada !== 'undefined' && janelaParada) && Date.now() - SEG.ultAcao > (SEG.meta.min || SEG_MIN) * 60000) segTravar(true); }, 20000);
 /* ---------- menu, permissões e quem está entrado ---------- */
-function segMenu() {
+function segMenu() { if (typeof acMigrar === 'function') acMigrar();
   document.querySelectorAll('#nav a[data-v]').forEach(a => { a.hidden = !segPode(a.dataset.v); });
   document.querySelectorAll('#nav h4').forEach(h => { let n = h.nextElementSibling, vis = false; while (n && n.tagName !== 'H4') { if (n.tagName === 'A' && !n.hidden) vis = true; n = n.nextElementSibling; } h.hidden = !vis; });
   const w = document.querySelector('.who'); if (w) { const nome = SEG.on && SEG.user ? SEG.user.nome : (M && M.resp) || RESP_PADRAO, ini = nome.split(/\s+/).map(p => p[0]).slice(0, 2).join('').toUpperCase();

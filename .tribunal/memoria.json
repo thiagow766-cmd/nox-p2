@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T12:02:59.937Z",
+ "atualizado": "2026-12-27T13:54:16.615Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -25453,6 +25453,102 @@
    ],
    "evidencia": "Turno sorteado (semente 101, nº 11). As esperas usavam a hora do PC e os pedidos não tinham prazo. Consertado na branch em 27/12.",
    "sugestao": "Cronômetro que não depende da hora do PC e prazo de 90 s em cada pedido."
+  },
+  {
+   "id": "S-020",
+   "tipo": "seguranca",
+   "tela": "seguranca",
+   "titulo": "Nuvem: acesso (1)",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "redteam",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T12:13:41.791Z",
+   "atualizado": "2026-12-27T12:13:41.791Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T12:13:41.791Z",
+     "status": "a-validar",
+     "por": "redteam",
+     "nota": "registrado"
+    }
+   ]
+  },
+  {
+   "id": "S-021",
+   "tipo": "seguranca",
+   "tela": "seguranca",
+   "titulo": "Nuvem: acesso (2)",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "redteam",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T12:14:04.775Z",
+   "atualizado": "2026-12-27T13:54:16.613Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T12:14:04.775Z",
+     "status": "a-validar",
+     "por": "redteam",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T13:54:16.613Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "(nota no relatório privado)"
+    }
+   ]
+  },
+  {
+   "id": "S-022",
+   "tipo": "seguranca",
+   "tela": "geral",
+   "titulo": "Nuvem: formato dos dados",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "redteam",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T12:14:22.859Z",
+   "atualizado": "2026-12-27T13:54:16.450Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T12:14:22.859Z",
+     "status": "a-validar",
+     "por": "redteam",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T13:54:16.450Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "(nota no relatório privado)"
+    }
+   ]
+  },
+  {
+   "id": "S-023",
+   "tipo": "seguranca",
+   "tela": "geral",
+   "titulo": "Nuvem: limites",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "redteam",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T12:14:47.378Z",
+   "atualizado": "2026-12-27T12:14:47.378Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T12:14:47.378Z",
+     "status": "a-validar",
+     "por": "redteam",
+     "nota": "registrado"
+    }
+   ]
   }
  ],
  "decisoes": [

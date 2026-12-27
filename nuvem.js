@@ -13,7 +13,8 @@ const NUVEM_CFG = { apiKey: 'AIzaSyAJ74ab0bO2YGYUrSbXCxEg8p4PNW570z0', projectId
 const NUVEM_DOM = 'nox-p2.app', NUVEM_PARTE = 700000, NUVEM_PUXAR = 60 * 1000;
 /* sess: acesso; envio: o que mudou aqui e falta mandar; base: última versão igual à da nuvem; anda: troca em andamento; parou/falhas: desde quando e quantas vezes
    seguidas não deu certo; cred: nome e senha, só na memória e só até conseguir entrar. */
-const NUV = { sess: null, envio: {}, base: {}, fichas: {}, torto: {}, t: null, anda: null, depois: null, puxando: false, enviando: false, ult: '', ultEnvio: -1e9, erro: '', parou: 0, falhas: 0, avisou: false, cred: null, entrando: false, tecla: -1e9 };
+const NUV = { sess: null, envio: {}, base: {}, ps: {}, fichas: {}, torto: {}, t: null, anda: null, depois: null, puxando: false, enviando: false, ult: '', ultEnvio: -1e9, erro: '', parou: 0, falhas: 0, avisou: false, cred: null, entrando: false, tecla: -1e9,
+  mt: '', tv: null, vivo: -1e9, volta: 0, chegou: -1e9, mexeu: -1e9, presenca: -1e9, nPres: 0, ligados: 1, aparelhos: null, agora: '', temVelho: false };
 const nuvemCrono = () => performance.now();   // esperas não usam a hora do PC: se alguém acerta o relógio para trás, a nuvem ficaria parada até a hora "chegar"
 /* S-006 (25/12): o projeto na nuvem é um só para todas as instalações do app. Nuvem ligada a partir de agora tem um
    "código da equipe" dentro do endereço da conta, para dois nomes iguais não caírem na mesma conta. Nuvem ligada antes
@@ -52,7 +53,7 @@ async function nuvemToken(s) {
 const NUV_BASE = 'https://firestore.googleapis.com/v1/projects/' + NUVEM_CFG.projectId + '/databases/(default)/documents/';
 const fsVal = v => typeof v === 'number' ? { integerValue: String(Math.round(v)) } : Array.isArray(v) ? { arrayValue: { values: v.map(fsVal) } } : { stringValue: String(v) };
 const fsCampos = o => { const f = {}; Object.keys(o).forEach(k => { f[k] = fsVal(o[k]); }); return { fields: f }; };
-function fsLer(doc) { const o = {}, f = (doc && doc.fields) || {}; Object.keys(f).forEach(k => { const x = f[k]; o[k] = x.stringValue !== undefined ? x.stringValue : x.integerValue !== undefined ? Number(x.integerValue) : x.arrayValue ? (x.arrayValue.values || []).map(y => y.stringValue) : null; }); return o; }
+function fsLer(doc) { const o = {}, f = (doc && doc.fields) || {}; Object.keys(f).forEach(k => { const x = f[k]; o[k] = x.stringValue !== undefined ? x.stringValue : x.integerValue !== undefined ? Number(x.integerValue) : x.timestampValue !== undefined ? x.timestampValue : x.arrayValue ? (x.arrayValue.values || []).map(y => y.stringValue) : null; }); return o; }
 /** Pedido com prazo: conexão que nunca responde (PC que voltou da suspensão, rede ruim) deixava a nuvem parada sem avisar. */
 async function nuvemFetch(url, o) {
   const c = new AbortController(), t = setTimeout(() => c.abort(), 90000);
@@ -68,10 +69,11 @@ async function fsReq(metodo, caminho, corpo, s, denovo) {
   throw new Error(r.status === 403 ? 'a nuvem recusou o acesso (regras do Firestore ou pessoa fora da equipe)' : r.status >= 500 ? 'a nuvem está fora do ar (erro ' + r.status + ')' : m);
 }
 const fsGrava = (caminho, o, s) => fsReq('PATCH', caminho, fsCampos(o), s);
-async function fsLista(caminho, s) { const out = []; let pg = ''; do { const j = await fsReq('GET', caminho + '?pageSize=300' + (pg ? '&pageToken=' + encodeURIComponent(pg) : ''), null, s); (j && j.documents || []).forEach(d => out.push({ id: d.name.split('/').pop(), v: fsLer(d), ut: d.updateTime })); pg = j && j.nextPageToken; } while (pg); return out; }
+async function fsLista(caminho, s, campos) { const out = [], so = (campos || []).map(c => '&mask.fieldPaths=' + c).join(''); let pg = ''; do { const j = await fsReq('GET', caminho + '?pageSize=300' + so + (pg ? '&pageToken=' + encodeURIComponent(pg) : ''), null, s); (j && j.documents || []).forEach(d => out.push({ id: d.name.split('/').pop(), v: fsLer(d), ut: d.updateTime })); pg = j && j.nextPageToken; } while (pg); return out; }
 
 /* ---------- guardar e trazer um valor (em partes de até 700 mil letras) ---------- */
 const NUV_DOC = NUV_BASE.split('/v1/')[1];
+const NUV_HORA = { updateTransforms: [{ fieldPath: 'mt', setToServerValue: 'REQUEST_TIME' }] };   // hora do servidor: é por ela que os outros PCs perguntam "mudou algo?"
 /** O que vai para a nuvem, sem o que é só deste PC. */
 const nuvemSoDados = (k, o) => k === 'cad' && o ? jtSem(o, ['drive', 'bkIgnorar']) : o;
 async function nuvemResumo(txt) { return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt))), b => b.toString(16).padStart(2, '0')).join(''); }
@@ -81,7 +83,7 @@ async function nuvemSobe(area, k, valor, op) {
   op = op || {}; const txt = JSON.stringify(valor === undefined ? null : valor), n = Math.max(1, Math.ceil(txt.length / NUVEM_PARTE)), em = Math.max(Date.now(), (op.em || 0) + 1);
   const doc = (p, o) => Object.assign({ update: { name: NUV_DOC + 'areas/' + area + '/' + p, fields: fsCampos(o).fields } }), W = [];
   for (let i = 0; i < n; i++) W.push(doc('partes/' + k + '~' + i, { d: txt.slice(i * NUVEM_PARTE, (i + 1) * NUVEM_PARTE) }));
-  const ficha = Object.assign(doc('blobs/' + k, Object.assign({ n, em, por: nuvemDisp(), tam: txt.length, h: await nuvemResumo(txt) }, op.vv ? { vv: JSON.stringify(op.vv) } : {})), op.livre ? {} : { currentDocument: op.ut ? { updateTime: op.ut } : { exists: false } });
+  const ficha = Object.assign(doc('blobs/' + k, Object.assign({ n, em, por: nuvemDisp(), tam: txt.length, h: await nuvemResumo(txt) }, op.vv ? { vv: JSON.stringify(op.vv) } : {}, op.mais || {})), NUV_HORA, op.livre ? {} : { currentDocument: op.ut ? { updateTime: op.ut } : { exists: false } });
   // o Firestore aceita até 10 MB por vez: o que passa disso vai antes, e quem lê confere pelo resumo (h) se está inteiro
   while (W.length > 10) await fsReq('POST', ':commit', { writes: W.splice(0, 10) }, op.s);
   try { const r = await fsReq('POST', ':commit', { writes: W.concat(ficha) }, op.s), L = (r && r.writeResults) || []; return { em, ut: (L[L.length - 1] || {}).updateTime || (r && r.commitTime) || '' }; }
@@ -96,6 +98,45 @@ const nuvemVV = b => { try { return b.v.vv ? JSON.parse(b.v.vv) : null; } catch 
 /** Lê um valor inteiro. Se outro PC gravou bem na hora (ficha de um, partes do outro), lê a ficha de novo e repete; `b` sai com a ficha certa. */
 async function nuvemLe(area, b, s) {
   for (let i = 0; ; i++) { try { return await nuvemDesce(area, b.id, b.v, s); } catch (e) { if (!e.torto || i >= 4) throw e; await new Promise(r => setTimeout(r, 400 * (i + 1))); const d = await fsReq('GET', 'areas/' + area + '/blobs/' + b.id, null, s); if (!d) throw e; b.v = fsLer(d); b.ut = d.updateTime; } }
+}
+
+/* ---------- mudanças pequenas (27/12, pedido do dono: "os aplicativos conversem entre si") ----------
+   O turno (dia) e os cadastros (cad) têm um RETRATO inteiro (partes) e, na própria ficha, as MUDANÇAS feitas depois dele (ps), cada uma com
+   número (q), conteúdo criptografado (c) e a marca de como tudo fica depois dela (h). Quem já tem a versão q-1 só aplica a mudança: alguns KB
+   no lugar de 2,4 MB. Quando as mudanças enchem a ficha, vai um retrato novo (sid novo), e "ant" leva quem estava em dia sem baixar de novo.
+   Se a conta não fecha com a marca, o app busca o retrato inteiro. O app antigo só enxerga o retrato e, quando grava, a ficha volta ao jeito dele. */
+const NUV_PS = 120000, NUV_PSQ = 80, NUV_ANT = 60000, NUV_FICHA = ['n', 'em', 'por', 'tam', 'h', 'vv', 'sid', 'q', 'mt'];
+const nuvemMiudo = k => k === 'dia' || k === 'cad', nuvemLst = x => { try { const L = JSON.parse(x || '[]'); return Array.isArray(L) ? L : []; } catch (e) { return []; } };
+const nuvemMarcaDe = async (k, v) => (await nuvemResumo(jtTxt(nuvemSoDados(k, v)))).slice(0, 20), nuvemMt = x => String(x || '').replace(/(?:\.(\d+))?Z$/, (m, f) => '.' + (f || '').padEnd(9, '0') + 'Z');
+/** As mudanças que faltam para ir de B até a ficha b; null = não dá (precisa do retrato). */
+function nuvemFaltam(b, B) {
+  if (!b.v.sid || !B || B.v === undefined || !B.sid) return null; const ps = nuvemLst(b.v.ps); let L = null;
+  if (B.sid === b.v.sid) L = ps; else { let a = null; try { a = JSON.parse(b.v.ant || 'null'); } catch (e) {} if (a && a.sid === B.sid && Array.isArray(a.ps) && a.ps.length) L = a.ps.concat(ps); }
+  if (!L) return null; L = L.filter(p => p.q > B.q); if (L.some((p, i) => p.q !== B.q + 1 + i) || B.q + L.length !== b.v.q) return null; return L;
+}
+async function nuvemSomar(k, v, L, abre) { for (const p of L) v = jtPor(v, await abre(p.c)); if (L.length && await nuvemMarcaDe(k, v) !== L[L.length - 1].h) throw new Error('a conta das mudanças não fechou'); return v; }
+/** O valor de agora do turno ou dos cadastros: { t, bruto (se veio inteiro) }. `b` sai com a ficha certa. */
+async function nuvemLeValor(area, b, B, s, abre) {
+  abre = abre || segAbrir;
+  for (let i = 0; ; i++) {
+    const d = await fsReq('GET', 'areas/' + area + '/blobs/' + b.id, null, s); if (!d) throw new Error('a nuvem não tem mais ' + b.id); b.v = fsLer(d); b.ut = d.updateTime;
+    const L = nuvemFaltam(b, B); if (L) { try { return { t: await nuvemSomar(b.id, nuvemCopiaDe(B.v), L, abre) }; } catch (e) { console.warn('Nuvem: ' + b.id + ' — ' + e.message + '; busco inteiro'); } }
+    try { const bruto = await nuvemDesce(area, b.id, b.v, s), ps = b.v.sid ? nuvemLst(b.v.ps) : [], t = await abre(bruto); if (!ps.length) return { t, bruto };
+      try { return { t: await nuvemSomar(b.id, t, ps, abre) }; } catch (e) { throw Object.assign(new Error(b.id + ': ' + e.message), { torto: b.id }); } }
+    catch (e) { if (!e.torto || i >= 4) throw e; await new Promise(r => setTimeout(r, 400 * (i + 1))); }
+  }
+}
+/** Manda só o que mudou de B.v para v. Devolve { mudou } (outro PC gravou antes), { ut, base } ou { inteiro, ant } (hora de um retrato novo). */
+async function nuvemSobeMudanca(area, k, B, v) {
+  let G = NUV.ps[k]; if (!G || G.ut !== B.ut) { const d = await fsReq('GET', 'areas/' + area + '/blobs/' + k); if (!d || d.updateTime !== B.ut) return { mudou: true }; G = NUV.ps[k] = { ut: B.ut, ps: nuvemLst(fsLer(d).ps) }; }
+  const passos = jtDif(nuvemSoDados(k, B.v), nuvemSoDados(k, v)); let t; try { t = jtPor(nuvemCopiaDe(B.v), nuvemCopiaDe(passos)); } catch (e) { return { inteiro: true }; }
+  const h = await nuvemMarcaDe(k, t); if (h !== await nuvemMarcaDe(k, v)) return { inteiro: true };
+  const p = { q: B.q + 1, h, c: await segFechar(passos) }, ps = G.ps.concat(p), txt = JSON.stringify(ps), vv = jtVersao(B.vv, null, nuvemDisp());
+  if (ps.length > NUV_PSQ || txt.length > NUV_PS) { const a = []; let n = 0; for (let i = ps.length - 1; i >= 0; i--) { n += JSON.stringify(ps[i]).length; if (n > NUV_ANT) break; a.unshift(ps[i]); } return { inteiro: true, q: p.q, ant: a.length ? JSON.stringify({ sid: B.sid, ps: a }) : '' }; }
+  const campos = { q: p.q, ps: txt, vv: JSON.stringify(vv), por: nuvemDisp() };
+  try { const r = await fsReq('POST', ':commit', { writes: [Object.assign({ update: { name: NUV_DOC + 'areas/' + area + '/blobs/' + k, fields: fsCampos(campos).fields }, updateMask: { fieldPaths: Object.keys(campos) }, currentDocument: { updateTime: B.ut } }, NUV_HORA)] }), ut = ((r && r.writeResults || [])[0] || {}).updateTime || (r && r.commitTime) || '';
+    NUV.ps[k] = { ut, ps }; return { ut, vv, t, q: p.q }; }
+  catch (e) { if (e.precond) return { mudou: true }; throw e; }
 }
 
 /* ---------- a última versão em que este PC e a nuvem estavam iguais (base) ----------
@@ -122,8 +163,10 @@ if (typeof idbGravar === 'function') {
 }
 /** Meses de turnos que ainda não subiram: lembrado neste PC, para não se perder se o app fechar antes. */
 function nuvemMesPend(k, v) { let o = {}; try { o = JSON.parse(localStorage.getItem('noxp2-nuvmes') || '{}'); } catch (e) {} if (k) { if (v) o[k] = 1; else delete o[k]; try { localStorage.setItem('noxp2-nuvmes', JSON.stringify(o)); } catch (e) {} } return Object.keys(o); }
-/** 4 s depois da mudança e, com uso seguido, no máximo a cada 20 s: o plano grátis da nuvem tem limite de gravações por dia. */
-function nuvemAgendar(ms) { if (NUV.t && !ms) return; clearTimeout(NUV.t); NUV.t = setTimeout(() => { NUV.t = null; nuvemEnviar(); }, ms || Math.max(4000, NUV.ultEnvio + 20000 - nuvemCrono())); }
+/** De quanto em quanto tempo mandar e perguntar: 5 s com um ou dois aparelhos ligados e mais devagar com muitos (o plano grátis da nuvem tem limite por dia para a soma de todos). */
+const nuvemPasso = () => Math.min(20000, Math.max(5000, 2000 * (NUV.ligados || 1)));
+/** 1,5 s depois da mudança e, com uso seguido, no ritmo de cima. */
+function nuvemAgendar(ms) { if (NUV.t && !ms) return; clearTimeout(NUV.t); NUV.t = setTimeout(() => { NUV.t = null; nuvemEnviar(); }, ms || Math.max(1500, NUV.ultEnvio + nuvemPasso() - nuvemCrono())); }
 const nuvemEnviar = () => nuvemTrocar({ soEnvia: true }), nuvemPuxar = tudo => nuvemTrocar({ tudo });
 /** Sobe tudo o que está guardado neste PC (ao ligar a nuvem ou em "Enviar tudo agora"). */
 async function nuvemEnviarTudo() { ['dia', 'cad', 'seg'].concat(typeof turnosMeses === 'function' ? (await turnosMeses()).map(m => 'turnos-' + m) : []).forEach(k => { NUV.envio[k] = 1; if (nuvemMes(k)) nuvemMesPend(k, true); }); await nuvemTrocar({ tudo: true }); }
@@ -140,9 +183,9 @@ async function nuvemTrocarUma(op) {
   if (NUV.contaArea && NUV.contaArea !== SEG.meta.nuvem.area) return 0;   // não mistura duas nuvens
   const area = SEG.meta.nuvem.area; let n = 0; NUV.enviando = !!op.soEnvia; NUV.puxando = !op.soEnvia;
   try {
-    let so = op.soEnvia; for (let i = 0; i < 6; i++) { if (!so) n += await nuvemReceber(area); if (emModoTV()) break; if (!await nuvemMandar(area)) { so = 1; break; } so = 0; }   // outro PC gravou no meio: olha de novo e junta
+    let so = op.soEnvia; for (let i = 0; i < 6; i++) { if (!so) n += await nuvemReceber(area, i ? null : op.novas); if (emModoTV()) break; if (!await nuvemMandar(area)) { so = 1; break; } so = 0; }   // outro PC gravou no meio: olha de novo e junta
     NUV.ult = new Date().toLocaleTimeString('pt-BR').slice(0, 5); NUV.erro = ''; NUV.parou = 0; NUV.falhas = 0; if (!so && !emModoTV()) nuvemAgendar(5000);
-  } catch (e) { console.warn('Nuvem:', e); NUV.erro = e.message; NUV.parou = NUV.parou || Date.now(); nuvemAgendar(e.cota ? 300000 : 30000); }
+  } catch (e) { console.warn('Nuvem:', e); NUV.mt = ''; NUV.erro = e.message; NUV.parou = NUV.parou || Date.now(); nuvemAgendar(e.cota ? 300000 : 30000); }
   return n;
 }
 /** Não mexe na tela enquanto a pessoa digita ou responde a uma janela (espera até 90 s; depois confirma o campo como se ela tivesse saído dele). */
@@ -152,10 +195,12 @@ async function nuvemVez() {
   const a = sujo(); if (a) a.blur(); if (typeof _tSalvar !== 'undefined' && _tSalvar) salvarJa(); await _gravando;
 }
 /** Recebe o que mudou na nuvem e junta com o que está aqui. Devolve quantas partes mudaram neste PC. */
-async function nuvemReceber(area) {
-  const L = (await fsLista('areas/' + area + '/blobs')).filter(b => nuvemChaveOk(b.id) && b.id !== 'turnosIdx'), novos = []; NUV.fichas = {}; const eu = nuvemDisp(), tv = emModoTV();
+async function nuvemReceber(area, novas) {
+  const L = (novas || await fsLista('areas/' + area + '/blobs', null, NUV_FICHA)).filter(b => nuvemChaveOk(b.id) && b.id !== 'turnosIdx'), novos = []; if (!novas) { NUV.fichas = {}; NUV.mt = L.reduce((a, b) => nuvemMt(b.v.mt) > nuvemMt(a) && b.v.mt ? b.v.mt : a, NUV.mt || ''); NUV.temVelho = L.some(b => nuvemMiudo(b.id) && !b.v.sid); } const eu = nuvemDisp(), tv = emModoTV();
   for (const b of L) { const k = b.id, B = await nuvemBase(k); const f = { k, ut: b.ut, em: b.v.em, por: b.v.por, vv: nuvemVV(b), B }; NUV.fichas[k] = f; if (B.ut === b.ut) continue;
-    try { const bruto = await nuvemLe(area, b); Object.assign(f, { ut: b.ut, em: b.v.em, por: b.v.por, vv: nuvemVV(b) }); f.t = await segAbrir(bruto); f.bruto = bruto; delete NUV.torto[k]; }
+    try { if (nuvemMiudo(k)) { const r = await nuvemLeValor(area, b, B); f.t = r.t; f.bruto = r.bruto; NUV.ps[k] = { ut: b.ut, ps: nuvemLst(b.v.ps) }; } else { f.bruto = await nuvemLe(area, b); f.t = await segAbrir(f.bruto); }
+      if (!jtFormato(k, f.t, k === 'dia' ? S : k === 'cad' ? M : k === 'seg' ? SEG.meta : null)) throw Object.assign(new Error(k + ' chegou da nuvem fora do formato'), { torto: k });
+      Object.assign(f, { ut: b.ut, em: b.v.em, por: b.v.por, vv: nuvemVV(b), sid: b.v.sid || '', q: b.v.q || 0 }); delete NUV.torto[k]; }
     catch (e) { if (!e.torto) throw e.name === 'OperationError' ? new Error('os dados da nuvem são de outro login') : e; if ((NUV.torto[k] = (NUV.torto[k] || 0) + 1) < 3) throw e; f.refaz = true; f.ut = b.ut; NUV.envio[k] = 1; continue; }   // envio que morreu no meio: depois de 3 vezes, este PC grava o dele por cima do pedaço (quem parou no meio ainda tem o seu e junta depois)
     // foi este PC que gravou e a resposta se perdeu no caminho: o que está aqui já veio daquilo
     if (!tv && B.v !== undefined && f.por === eu && f.vv && (f.vv[eu] || 0) > ((B.vv || {})[eu] || 0)) f.minha = true;
@@ -163,13 +208,13 @@ async function nuvemReceber(area) {
   if (!novos.length) return 0; await nuvemVez();
   const vai = novos.filter(f => !nuvemMes(f.k)), x = f => ({ b: f.B.v, t: f.t, confia: f.B.v !== undefined && jtDescende(f.B.vv, f.vv), prefere: f.B.prefere });
   const junta = () => vai.map(f => f.minha ? null : f.k === 'dia' ? jtTurno(Object.assign(x(f), { m: nuvemCopiaDe(S) })) : f.k === 'cad' ? jtCadastros(Object.assign(x(f), { m: nuvemCopiaDe(M) })) : jtPessoas(Object.assign(x(f), { m: nuvemCopiaDe(SEG.meta) })));
-  let R = junta(); const semBase = (r, i) => r && vai[i].B.v === undefined && r.perdeu > 0;
+  let R; try { R = junta(); } catch (e) { NUV.mt = ''; throw e; } const semBase = (r, i) => r && vai[i].B.v === undefined && r.perdeu > 0;
   // cópia do que ficou de fora, antes de trocar qualquer coisa
   if (!tv) { if (R.some((r, i) => r && (semBase(r, i) || (r.voltou > 0)))) await copiaAntes('juntar com a nuvem'); for (let i = 0; i < R.length; i++) { const r = R[i], f = vai[i]; if (r && r.perdeu > 0 && f.k !== 'seg') await nuvemGuardarCopia(f); } }
   R = junta();
   // o turno que sai da tela vai para o Histórico ANTES de o outro entrar: se o PC desligar no meio, ele já está guardado. Se a pessoa lançou enquanto gravava, guarda de novo
   if (!tv) for (let i = 0; i < 3; i++) { const sai = R.filter(r => r && r.guardar).map(r => r.guardar); if (!sai.length) break; for (const s of sai) await nuvemGuardarTurno(s); const N = junta(), igual = N.every((r, j) => jtIgual(r && r.guardar, R[j] && R[j].guardar)); R = N; if (igual) break; }
-  const avisos = [], D = []; let n = 0, equipe = false; const extra = [];
+  const avisos = [], D = []; let n = 0, equipe = false; const extra = [], turnoAntes = S.criado || 0; if (typeof UNDO !== 'undefined' && UNDO.t) undoMarcar();   // o passo que estava aberto fecha antes de entrar o que é dos outros
   vai.forEach((f, i) => { const r = R[i]; if (!r) return; const antes = f.k === 'dia' ? S : f.k === 'cad' ? M : SEG.meta; r.disputas.forEach(d => { const o = jtOnde(d.p); if (o) D.push({ id: 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), em: new Date().toISOString(), onde: o, ficou: jtValor(d.ficou), saiu: jtValor(d.saiu), por: quemAgora(), ...(d.antigo ? { antigo: 1 } : {}) }); });
     if (!jtIgual(antes, r.v)) { n++; r.v = nuvemCopiaDe(r.v);   // cópia: os dados vivos nunca dividem memória com a base (senão o que se lança depois parece "igual à nuvem" e se perde)
       if (f.k === 'dia') { S = r.v; ['peso', 'emp', 'fs', 'dec'].forEach(c => { if (!S[c]) S[c] = {}; }); } else if (f.k === 'cad') M = r.v; else { SEG.meta = r.v; equipe = true; } }
@@ -180,14 +225,14 @@ async function nuvemReceber(area) {
   if (equipe) { const id = SEG.user && SEG.user.id, eu_ = SEG.meta.usuarios.find(u => u.id === id); if (eu_) SEG.user = eu_; else if (!tv) setTimeout(() => { aviso('O seu acesso foi tirado em outro PC.', 'bad'); segTravar(); }, 50); }
   _cache = null; if (typeof AC_FOTO !== 'undefined' && AC_FOTO) acFotoTirar();   // tela "só ver": o que chegou da nuvem não é uma tentativa de mexer
   // a base passa a saber de tudo o que os dois lados sabiam; e só volta para a nuvem o que ela ainda não tem (com um PC no app antigo, reenviar sempre fazia os dois mandarem sem parar)
-  const novaBase = {}; vai.forEach((f, i) => { f.sabe = jtVersao(f.B.vv, f.vv); f.falta = !!R[i] && !jtIgual(nuvemSoDados(f.k, R[i].v), nuvemSoDados(f.k, f.t)); novaBase[f.k] = { v: f.t, ut: f.ut, vv: f.sabe, area }; });
-  if (!tv && vai.length) { const dia = nuvemCopiaDe(S), cad = nuvemCopiaDe(M), seg = nuvemCopiaDe(SEG.meta), par = {}; vai.forEach(f => { par['nuvbase-' + f.k] = { v: f.bruto, ut: f.ut, vv: f.sabe, area }; });
-    _nGravando++; const g = _gravando.then(async () => { const salvo = Date.now(); await window._idbGravarLocal(Object.assign({ dia: await segFechar(dia), cad: await segFechar(cad), seg, salvo, nuvok: salvo }, par)); }); _gravando = g.catch(() => {}).then(() => { _nGravando--; }); await g; }   // os dados e a base na mesma gravação: base sem os dados pareceria "apagado aqui"
+  const novaBase = {}; vai.forEach((f, i) => { f.sabe = jtVersao(f.B.vv, f.vv); f.falta = !!R[i] && !jtIgual(nuvemSoDados(f.k, R[i].v), nuvemSoDados(f.k, f.t)); novaBase[f.k] = { v: f.t, ut: f.ut, vv: f.sabe, area, sid: f.sid, q: f.q }; });
+  if (!tv && vai.length) { const dia = nuvemCopiaDe(S), cad = nuvemCopiaDe(M), seg = nuvemCopiaDe(SEG.meta), par = {};
+    _nGravando++; const g = _gravando.then(async () => { for (const f of vai) par['nuvbase-' + f.k] = { v: f.bruto || await segFechar(f.t), ut: f.ut, vv: f.sabe, area, sid: f.sid, q: f.q }; const salvo = Date.now(); await window._idbGravarLocal(Object.assign({ dia: await segFechar(dia), cad: await segFechar(cad), seg, salvo, nuvok: salvo }, par)); }); _gravando = g.catch(() => {}).then(() => { _nGravando--; }); await g; }   // os dados e a base na mesma gravação: base sem os dados pareceria "apagado aqui"
   Object.keys(novaBase).forEach(k => { NUV.base[k] = novaBase[k]; const f = NUV.fichas[k]; nuvemVer(k, f.em); if (f.falta) NUV.envio[k] = NUV.envio[k] || 1; });
   for (const f of novos.filter(y => nuvemMes(y.k))) n += await nuvemReceberMes(f, area, tv);
   if (!tv) for (const s of extra) await nuvemGuardarTurno(s);
-  if (n) { if (typeof undoZerar === 'function') undoZerar(); if (typeof bkAgendar === 'function' && !tv) bkAgendar(); try { segMenu(); desenhar(); } catch (e) { console.error(e); } }
-  if (avisos.length && !tv) aviso(avisos.join(' '), 'bad'); else if (n && !tv) aviso('Nuvem: chegaram mudanças de outro PC.'); return n;
+  if (n) { if (typeof undoZerar === 'function') { if (typeof undoSeguir === 'function' && (S.criado || 0) === turnoAntes) undoSeguir(); else undoZerar(); } if (typeof bkAgendar === 'function' && !tv) bkAgendar(); try { segMenu(); desenhar(); } catch (e) { console.error(e); } }
+  if (avisos.length && !tv) aviso(avisos.join(' '), 'bad'); else if (n && !tv && !novas) aviso('Nuvem: chegaram mudanças de outro PC.'); return n;
 }
 async function nuvemReceberMes(f, area, tv) {
   const ym = f.k.slice(7); let mudou = 0; if (tv) return 0;
@@ -215,9 +260,14 @@ async function nuvemMandar(area) {
     const limpo = o => nuvemSoDados(k, o), igual = nuvemMes(k) ? !!B.bruto && B.bruto.iv === bruto.iv : B.v !== undefined && jtIgual(limpo(v), limpo(B.v));
     if (igual && !refaz) { if (NUV.envio[k] === marca) delete NUV.envio[k]; if (nuvemMes(k)) nuvemMesPend(k, false); continue; }
     if (k === 'cad' && B.v !== undefined && jtDiasDeVolta(v, B.v, 2)) { M = Object.assign(v, { drive: M.drive, bkIgnorar: M.bkIgnorar }); if (!M.bkIgnorar) delete M.bkIgnorar; _cache = null; salvarJa(); await _gravando; v = nuvemCopiaDe(M); aviso('Faltavam dias inteiros neste PC. Eles voltaram da última versão da nuvem.', 'bad'); }
-    if (bruto === undefined) bruto = k === 'seg' ? v : await segFechar(v); const vv = jtVersao(B.vv, null, nuvemDisp()), r = await nuvemSobe(area, k, bruto, { ut: refaz ? f.ut : B.ut, vv, em: Math.max(nuvemVer(k), f ? f.em || 0 : 0) });
+    let mais = {}; if (nuvemMiudo(k)) { let ant = '', q = (B.q || 0) + 1;
+      if (B.sid && B.v !== undefined && !refaz) { const r = await nuvemSobeMudanca(area, k, B, v); if (r.mudou) { denovo = true; continue; }
+        if (!r.inteiro) { const base = { ut: r.ut, vv: r.vv, area, sid: B.sid, q: r.q }; await window._idbGravarLocal({ ['nuvbase-' + k]: Object.assign({ v: await segFechar(r.t) }, base) }); NUV.base[k] = Object.assign({ v: r.t }, base); NUV.ultEnvio = nuvemCrono(); if (NUV.envio[k] === marca) delete NUV.envio[k]; continue; }
+        if (r.ant) { ant = r.ant; q = r.q; } }
+      mais = { sid: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), q, ps: '[]', ant }; }
+    if (bruto === undefined) bruto = k === 'seg' ? v : await segFechar(v); const vv = jtVersao(B.vv, null, nuvemDisp()), r = await nuvemSobe(area, k, bruto, { mais, ut: refaz ? f.ut : B.ut, vv, em: Math.max(nuvemVer(k), f ? f.em || 0 : 0) });
     if (r.mudou) { denovo = true; continue; }
-    const base = { v: bruto, ut: r.ut, vv, area }; await window._idbGravarLocal({ ['nuvbase-' + k]: base }); NUV.base[k] = nuvemMes(k) ? base : { v, ut: r.ut, vv, area }; nuvemVer(k, r.em); delete NUV.torto[k]; if (f) f.refaz = false; NUV.ultEnvio = nuvemCrono();
+    const base = { v: bruto, ut: r.ut, vv, area, sid: mais.sid || '', q: mais.q || 0 }; await window._idbGravarLocal({ ['nuvbase-' + k]: base }); NUV.base[k] = nuvemMes(k) ? base : Object.assign({}, base, { v }); if (mais.sid) NUV.ps[k] = { ut: r.ut, ps: [] }; nuvemVer(k, r.em); delete NUV.torto[k]; if (f) f.refaz = false; NUV.ultEnvio = nuvemCrono();
     if (NUV.envio[k] === marca) delete NUV.envio[k]; if (nuvemMes(k)) { mes = true; if (!NUV.envio[k]) nuvemMesPend(k, false); } }
   if (mes) await nuvemSobe(area, 'turnosIdx', await turnosIndice(), { livre: true });   // só para o app antigo: o novo conta os meses pelos próprios arquivos
   return denovo;
@@ -225,11 +275,45 @@ async function nuvemMandar(area) {
 /** De minuto em minuto: tenta entrar de novo se a nuvem não abriu, recebe, manda o que ficou e avisa se parou. */
 function nuvemTique() {
   if (!nuvemAtiva() || (typeof SEG !== 'undefined' && (SEG.travado || !SEG.user)) || !S || !M) return; const mal = !NUV.sess || !navigator.onLine || !!NUV.erro;
-  if (mal) { NUV.falhas++; NUV.parou = NUV.parou || Date.now(); } nuvemFaixa(); if (!NUV.sess) { nuvemReentrar(); return; } nuvemPuxar().then(nuvemFaixa);
+  if (mal) { NUV.falhas++; NUV.parou = NUV.parou || Date.now(); } nuvemFaixa(); if (!NUV.sess) { nuvemReentrar(); return; }
+  if (!mal && !NUV.temVelho && nuvemCrono() - NUV.vivo < 90000 && ++NUV.volta % 3) return;   // a pergunta rápida está respondendo: a lista inteira, só de 3 em 3 minutos
+  nuvemPuxar().then(nuvemFaixa);
+}
+/* ---------- ao vivo: de poucos em poucos segundos pergunta "mudou algo?" (uma leitura) e só então busca ---------- */
+/** 5 s de folga: duas gravações na mesma hora podem aparecer fora de ordem. O que este PC já tem não é buscado de novo. */
+async function nuvemMudou(area) {
+  const r = await fsReq('POST', 'areas/' + area + ':runQuery', { structuredQuery: { select: { fields: NUV_FICHA.map(c => ({ fieldPath: c })) }, from: [{ collectionId: 'blobs' }], where: { fieldFilter: { field: { fieldPath: 'mt' }, op: 'GREATER_THAN', value: { timestampValue: NUV.mt ? new Date(Date.parse(NUV.mt) - 5000).toISOString() : '1970-01-01T00:00:00Z' } } }, orderBy: [{ field: { fieldPath: 'mt' }, direction: 'ASCENDING' }], limit: 30 } });
+  const L = (Array.isArray(r) ? r : []).filter(x => x.document).map(x => ({ id: x.document.name.split('/').pop(), v: fsLer(x.document), ut: x.document.updateTime })); if (L.length) NUV.mt = L[L.length - 1].v.mt || NUV.mt;
+  const N = []; for (const b of L) if (nuvemChaveOk(b.id) && b.id !== 'turnosIdx' && (await nuvemBase(b.id)).ut !== b.ut) N.push(b); return N;
+}
+const nuvemPode = () => !!nuvemAtiva() && !SEG.travado && !!SEG.user && !!S && !!M && !!NUV.sess && navigator.onLine && !(NUV.contaArea && NUV.contaArea !== SEG.meta.nuvem.area);
+async function nuvemVivo() {
+  clearTimeout(NUV.tv); NUV.tv = null;
+  try { if (nuvemPode() && !NUV.anda && !NUV.erro) { const L = await nuvemMudou(SEG.meta.nuvem.area); NUV.vivo = nuvemCrono(); if (L.length) { NUV.chegou = nuvemCrono(); await nuvemTrocar({ novas: L }); } await nuvemPresenca(); } } catch (e) { console.warn('Nuvem (ao vivo):', e); }
+  nuvemFaixa(); clearTimeout(NUV.tv); NUV.tv = setTimeout(nuvemVivo, document.hidden ? 60000 : nuvemCrono() - Math.max(NUV.mexeu, NUV.chegou) > 180000 ? 20000 : nuvemPasso());   // ninguém mexe há 3 minutos: mais devagar
+}
+setTimeout(nuvemVivo, 5000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && NUV.tv) nuvemVivo(); });   // voltou para o app (no celular, desbloqueou a tela): olha na hora
+document.addEventListener('pointerdown', () => { NUV.mexeu = nuvemCrono(); }, true);
+
+/* ---------- aparelhos ligados: cada um diz, de 5 em 5 minutos, quem está usando, a versão do app e até que dia vai a Expedição ---------- */
+const nuvemNomeAp = v => { try { if (v !== undefined) localStorage.setItem('noxp2-aparelho', s_(v).slice(0, 30)); return localStorage.getItem('noxp2-aparelho') || ''; } catch (e) { return ''; } };
+const nuvemCelular = () => /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent), nuvemVersao = () => ((document.querySelector('.side .foot') || {}).textContent || '').replace(/^\s*v([\d.]+)[\s\S]*$/, '$1');
+async function nuvemPresenca(ja) {
+  if (!nuvemPode() || emModoTV() || (!ja && nuvemCrono() - NUV.presenca < 300000)) return; NUV.presenca = nuvemCrono(); const area = SEG.meta.nuvem.area;
+  const d = await segFechar({ nome: nuvemNomeAp(), quem: SEG.user.nome, tipo: nuvemCelular() ? 'celular' : 'computador', versao: nuvemVersao(), dia: jtUltimoDia(M) || '', turno: S.turno }); if (!d.enc) return;
+  const r = await fsReq('POST', ':commit', { writes: [{ update: { name: NUV_DOC + 'areas/' + area + '/partes/ap~' + nuvemDisp(), fields: fsCampos({ ap: 1, d: JSON.stringify(d) }).fields }, updateTransforms: [{ fieldPath: 'visto', setToServerValue: 'REQUEST_TIME' }] }] }); NUV.agora = r && r.commitTime;
+  if (!(NUV.nPres++ % 2)) await nuvemAparelhos();
+}
+/** Lista de aparelhos, do que apareceu por último ao mais antigo (até 60 dias). */
+async function nuvemAparelhos() {
+  const r = await fsReq('POST', 'areas/' + SEG.meta.nuvem.area + ':runQuery', { structuredQuery: { from: [{ collectionId: 'partes' }], where: { fieldFilter: { field: { fieldPath: 'ap' }, op: 'EQUAL', value: { integerValue: '1' } } }, limit: 60 } }), agora = Date.parse(NUV.agora || '') || Date.now(), L = [];
+  for (const x of (Array.isArray(r) ? r : [])) { if (!x.document) continue; const v = fsLer(x.document); let d; try { d = await segAbrir(JSON.parse(v.d)); } catch (e) { continue; } L.push(Object.assign({}, d, { id: x.document.name.split('ap~').pop(), min: Math.max(0, Math.round((agora - Date.parse(v.visto)) / 60000)) })); }
+  L.sort((a, b) => a.min - b.min); NUV.aparelhos = L.filter(x => x.min < 60 * 24 * 60); NUV.ligados = L.filter(x => x.min < 12).length || 1; nuvemUI(); return NUV.aparelhos;
 }
 setInterval(nuvemTique, NUVEM_PUXAR);
 window.addEventListener('online', () => { if (nuvemAtiva()) { if (NUV.sess) nuvemPuxar(); else nuvemReentrar(); } });
-document.addEventListener('keydown', () => { NUV.tecla = nuvemCrono(); }, true);
+document.addEventListener('keydown', () => { NUV.tecla = NUV.mexeu = nuvemCrono(); }, true);
 
 /** Depois do login neste PC: entra na nuvem com a mesma senha e junta o que mudou em outro PC. Não trava o app se falhar.
     Sem internet nessa hora, a senha fica só na memória, até entrar (antes, a nuvem ficava desligada o turno inteiro sem avisar — F-488). */
@@ -254,6 +338,7 @@ const nuvemDisputas = () => ((M && M.disputas) || []).filter(d => !d.antigo && d
 const nuvemParada = () => !!nuvemAtiva() && NUV.falhas >= 2 && !!NUV.parou;
 function nuvemFaixa() {
   const b = $('nuvPede'); if (!b) return; const D = nuvemAtiva() && M ? nuvemDisputas().length : 0, p = nuvemParada(); b.hidden = !(p || D); b.classList.toggle('dng', p); const hora = new Date(NUV.parou || Date.now()).toLocaleTimeString('pt-BR').slice(0, 5), t = p ? 'Nuvem parada desde ' + hora : 'Conferir ' + D + (D === 1 ? ' lançamento' : ' lançamentos'); if (b.textContent !== t) b.textContent = t;
+  const i = $('nuvPonto'); if (i) { const v = nuvemPode() && !NUV.erro && !p; i.hidden = !v; if (v) i.title = 'Ao vivo com a nuvem · ' + (NUV.ligados === 1 ? '1 aparelho ligado' : NUV.ligados + ' aparelhos ligados') + (NUV.ult ? ' · última troca ' + NUV.ult : ''); }
   if (p && !NUV.avisou) { NUV.avisou = true; aviso('A nuvem está parada desde ' + hora + ': este PC não manda nem recebe. O que você lança continua guardado aqui e sobe sozinho quando ela voltar.', 'bad'); } if (!p) NUV.avisou = false;
 }
 function nuvemConferir() {
@@ -317,30 +402,36 @@ async function nuvemTornarPrincipal(senhaAdm) {
 }
 /** Este PC manda: onde os dois lados têm valor, vale o daqui. Dias, turnos fechados e turnos guardados que só a nuvem tem continuam (nenhum dia some por engano). */
 async function nuvemImpor(area) {
-  if (NUV.anda) await NUV.anda; const L = await fsLista('areas/' + area + '/blobs');
-  for (const b of L) { const k = b.id; if (!nuvemChaveOk(k) || k === 'turnosIdx') continue; const B = await nuvemBase(k), f = { k }; f.bruto = await nuvemLe(area, b); const vv = nuvemVV(b); f.por = b.v.por; f.t = await segAbrir(f.bruto);
+  if (NUV.anda) await NUV.anda; const L = await fsLista('areas/' + area + '/blobs', null, NUV_FICHA);
+  for (const b of L) { const k = b.id; if (!nuvemChaveOk(k) || k === 'turnosIdx') continue; const B = await nuvemBase(k), f = { k }; if (nuvemMiudo(k)) { const x = await nuvemLeValor(area, b, null); f.t = x.t; f.bruto = x.bruto || await segFechar(x.t); } else { f.bruto = await nuvemLe(area, b); f.t = await segAbrir(f.bruto); } const vv = nuvemVV(b); f.por = b.v.por;
     if (nuvemMes(k)) { await nuvemReceberMes(Object.assign(f, { ut: b.ut, vv }), area); continue; }
     if (k !== 'seg') await nuvemGuardarCopia(f); if (k === 'cad' && jtDiasDeVolta(M, f.t, 1)) { _cache = null; salvarJa(); await _gravando; }
     if (k === 'dia' && (f.t.criado || 0) !== (S.criado || 0) && jtTurnoCheio(f.t)) await nuvemGuardarTurno(f.t);
-    const base = { ut: b.ut, vv: jtVersao(B.vv, vv), area }; await window._idbGravarLocal({ ['nuvbase-' + k]: Object.assign({ v: f.bruto }, base) }); NUV.base[k] = Object.assign({ v: f.t }, base); nuvemVer(k, b.v.em); }
+    const base = { ut: b.ut, vv: jtVersao(B.vv, vv), area, sid: b.v.sid || '', q: b.v.q || 0 }; await window._idbGravarLocal({ ['nuvbase-' + k]: Object.assign({ v: f.bruto }, base) }); NUV.base[k] = Object.assign({ v: f.t }, base); nuvemVer(k, b.v.em); }
   await nuvemEnviarTudo(); if (NUV.erro) throw new Error(NUV.erro);
 }
 /** Grava o que veio da nuvem e não deixa mais nada da memória ir para o banco: a gravação de saída, com o cursor ainda no campo da senha, punha
     os dados velhos por cima dos que acabaram de chegar (F-460, 26/12). Se a gravação falhar, tudo volta a gravar como antes. */
 async function nuvemTrocarLocal(par) { semGravar = true; try { await _gravando; await window._idbGravarLocal(par); } catch (e) { semGravar = false; throw e; } }
-const nuvemFicha = (b, v, area) => ({ v, ut: b.ut, vv: nuvemVV(b), area });
+const nuvemFicha = (b, v, area) => ({ v, ut: b.ut, vv: nuvemVV(b), area, sid: b.v.sid || '', q: b.v.q || 0 });
+/** Antes do login (PC novo, baixar tudo) não há chave: guarda as mudanças que vieram com a ficha e soma depois que a senha abre os dados. */
+async function nuvemSomarSemLogin(L, par, chave) {
+  const abre = async v => v && v.enc ? JSON.parse(segBTxt(await segDecifra(chave, v))) : v;
+  for (const b of L) { const ps = nuvemMiudo(b.id) && b.v.sid ? nuvemLst(b.v.ps) : []; if (!ps.length || !par[b.id]) continue; const t = await nuvemSomar(b.id, await abre(par[b.id]), ps, abre); par[b.id] = Object.assign({ enc: 1 }, await segCifra(chave, segTxtB(JSON.stringify(t)))); }
+  return abre;
+}
 /** Troca os dados DESTE PC pelos da nuvem para onde a conta aponta (guarda uma cópia antes) e abre de novo. */
 async function nuvemBaixarTudo(nome, senha, msg) {
   msg = msg || (() => {}); msg('Conferindo na nuvem…'); const s = await nuvemEntrarConta(nome, senha), area = await nuvemContaArea(s);
   if (!area) throw new Error('a sua conta ainda não tem nuvem');
   const L = await fsLista('areas/' + area + '/blobs', s), seg = L.find(b => b.id === 'seg'); if (!seg) throw new Error('a nuvem ainda não tem os dados do login');
   msg('Baixando ' + L.length + ' arquivo(s)…'); const par = {}, ver = {}, fichas = {};
-  for (const b of L) { if (!nuvemChaveOk(b.id)) continue; par[b.id] = await nuvemLe(area, b, s); ver[b.id] = b.v.em; fichas[b.id] = nuvemFicha(b, par[b.id], area); }
+  for (const b of L) { if (!nuvemChaveOk(b.id)) continue; par[b.id] = await nuvemLe(area, b, s); ver[b.id] = b.v.em; }
   const quem = par.seg.usuarios.find(u => normE(u.nome) === normE(nome)); if (!quem) throw new Error('seu nome não está na equipe dessa nuvem');
   const ab = await segAbrirComSenha(par.seg, quem.id, senha);   // a senha abre os dados da nuvem
   if (typeof copiaAntes === 'function') { msg('Guardando uma cópia dos dados deste PC…'); await copiaAntes('baixar tudo da nuvem', true); }
   // os turnos guardados por inteiro que só este PC tem vão junto (antes sumiam)
-  const chave = await segAes(ab.dekRaw), meus = await turnosLer(), g = {}, abre = async v => v && v.enc ? JSON.parse(segBTxt(await segDecifra(chave, v))) : v; meus.concat(jtTurnoCheio(S) ? [turnoFicha(S, 'antes de baixar tudo da nuvem')] : []).forEach(x => { (g[ymTurno(x)] = g[ymTurno(x)] || []).push(x); });
+  const chave = await segAes(ab.dekRaw), meus = await turnosLer(), g = {}, abre = await nuvemSomarSemLogin(L, par, chave); L.forEach(b => { if (par[b.id]) fichas[b.id] = nuvemFicha(b, par[b.id], area); }); meus.concat(jtTurnoCheio(S) ? [turnoFicha(S, 'antes de baixar tudo da nuvem')] : []).forEach(x => { (g[ymTurno(x)] = g[ymTurno(x)] || []).push(x); });
   const base = {}; Object.keys(par).forEach(k => { if (k !== 'turnosIdx') base['nuvbase-' + k] = fichas[k]; }); const I = {};
   for (const ym of new Set(Object.keys(g).concat(Object.keys(par).filter(nuvemMes).map(k => k.slice(7))))) { const k = 'turnos-' + ym, t = await abre(par[k]) || [], ids = new Set(t.map(x => x.id)), mais = (g[ym] || []).filter(x => !ids.has(x.id)); if (mais.length) { par[k] = Object.assign({ enc: 1 }, await segCifra(chave, segTxtB(JSON.stringify(t.concat(mais))))); nuvemMesPend(k, true); } if (t.length + mais.length) I[ym] = t.length + mais.length; }
   par.turnosIdx = I; await nuvemTrocarLocal(Object.assign(par, base)); Object.keys(ver).forEach(k => nuvemVer(k, ver[k])); msg('Pronto. Abrindo…'); setTimeout(() => location.reload(), 700);
@@ -352,24 +443,40 @@ async function nuvemPrimeiroAcesso(nome, senha, msg, cod) {
   const ud = await fsReq('GET', 'usuarios/' + s.uid, null, s); if (!ud) throw new Error('essa pessoa ainda não está em nenhuma equipe da nuvem');
   const area = fsLer(ud).area, L = await fsLista('areas/' + area + '/blobs', s), seg = L.find(b => b.id === 'seg'); if (!seg) throw new Error('a nuvem ainda não tem os dados do login');
   msg('Baixando ' + L.length + ' arquivo(s)…'); const par = {};
-  for (const b of L) { if (!nuvemChaveOk(b.id)) continue; par[b.id] = await nuvemLe(area, b, s); nuvemVer(b.id, b.v.em); if (b.id !== 'turnosIdx') par['nuvbase-' + b.id] = nuvemFicha(b, par[b.id], area); }
-  await segAbrirComSenha(par.seg, (par.seg.usuarios.find(u => normE(u.nome) === normE(nome)) || {}).id, senha);   // confere que a senha abre os dados
+  for (const b of L) { if (!nuvemChaveOk(b.id)) continue; par[b.id] = await nuvemLe(area, b, s); nuvemVer(b.id, b.v.em); }
+  const ab = await segAbrirComSenha(par.seg, (par.seg.usuarios.find(u => normE(u.nome) === normE(nome)) || {}).id, senha);   // confere que a senha abre os dados
+  await nuvemSomarSemLogin(L, par, await segAes(ab.dekRaw)); L.forEach(b => { if (par[b.id] && b.id !== 'turnosIdx') par['nuvbase-' + b.id] = nuvemFicha(b, par[b.id], area); });
   await nuvemTrocarLocal(par); msg('Pronto. Abrindo…'); setTimeout(() => location.reload(), 600);
 }
 
 /* ---------- telas ---------- */
+const nuvemOutra = () => !!(nuvemAtiva() && NUV.contaArea && NUV.contaArea !== SEG.meta.nuvem.area), nuvemJeito = () => (nuvemAtiva() ? 'on' : 'off') + (nuvemOutra() ? ' outra' : '');
+function nuvemEstado() { const on = nuvemAtiva(), outra = nuvemOutra(); return !on ? 'Desligada' : outra ? 'Este PC está ligado a uma nuvem antiga — os PCs não estão vendo os mesmos dados' : !NUV.sess ? 'Ligada — sem acesso agora (' + esc(NUV.erro || 'entre de novo') + ')' : NUV.erro ? 'Ligada — erro: ' + esc(NUV.erro) : 'Ligada e sincronizando' + (NUV.ult ? ' · última troca ' + NUV.ult : ''); }
 function nuvemCartaoHtml() {
   if (!SEG.on) return '<div class="card pad" style="margin-top:16px" id="nuvCard"><h3>Nuvem</h3><p class="hint">Ative o login primeiro: só dados criptografados sobem para a nuvem.</p></div>';
   if (NUV.sess && NUV.contaArea === undefined) nuvemContaArea().then(() => nuvemUI()).catch(() => {});
   const outra = nuvemAtiva() && NUV.contaArea && NUV.contaArea !== SEG.meta.nuvem.area;
-  const on = nuvemAtiva(), adm = segAdmin(), est = !on ? 'Desligada' : outra ? 'Este PC está ligado a uma nuvem antiga — os PCs não estão vendo os mesmos dados' : !NUV.sess ? 'Ligada — sem acesso agora (' + esc(NUV.erro || 'entre de novo') + ')' : NUV.erro ? 'Ligada — erro: ' + esc(NUV.erro) : 'Ligada e sincronizando' + (NUV.ult ? ' · última troca ' + NUV.ult : '');
-  return '<div class="card pad" style="margin-top:16px" id="nuvCard"><h3>Nuvem (Firebase)</h3><p class="hint">Os dados sobem criptografados — o Google guarda mas não lê. Cada pessoa entra com o próprio nome e senha em qualquer PC; nada fica salvo no Chrome.</p>' +
-    '<p><b>Situação:</b> <span id="nuvEst">' + est + '</span></p>' + (on && nuvemCod() ? '<p><b>Código da equipe:</b> <code>' + esc(nuvemCod()) + '</code> <span class="hint">— anote: um PC novo pede esse código junto com nome e senha.</span></p>' : '') + '<div class="bar">' +
+  const on = nuvemAtiva(), adm = segAdmin();
+  return '<div class="card pad" style="margin-top:16px" id="nuvCard" data-e="' + nuvemJeito() + '"><h3>Nuvem (Firebase)</h3><p class="hint">Os dados sobem criptografados — o Google guarda mas não lê. Cada pessoa entra com o próprio nome e senha em qualquer PC; nada fica salvo no Chrome.</p>' +
+    '<p><b>Situação:</b> <span id="nuvEst">' + nuvemEstado() + '</span></p>' + (on && nuvemCod() ? '<p><b>Código da equipe:</b> <code>' + esc(nuvemCod()) + '</code> <span class="hint">— anote: um PC novo pede esse código junto com nome e senha.</span></p>' : '') + '<div class="bar">' +
     (!on && adm ? '<button class="bt pri" id="nuvLiga">Ligar a nuvem</button>' : '') + (on && !outra ? '<button class="bt" id="nuvEnvia">Enviar tudo agora</button><button class="bt" id="nuvPuxa">Receber da nuvem agora</button>' : '') + '</div>' +
+    (on && !outra ? (adm ? '<div id="nuvAps">' + nuvemApsHtml() + '</div>' : '') + '<label class="f" style="max-width:300px">Nome deste aparelho<input class="in" id="nuvNomeAp" maxlength="30" value="' + esc(nuvemNomeAp()) + '" placeholder="ex.: PC do trabalho" autocomplete="off"></label>' : '') +
     '<div class="nuvJunta"><b>Juntar os PCs na mesma nuvem</b><p class="hint">Os PCs juntam os dados sozinhos. Use isto só se um PC estiver ligado a <b>outra nuvem</b> ou com valores errados. No PC que tem os lançamentos certos, clique em <b>Usar os dados deste PC como principais</b>; depois, em cada outro PC, clique em <b>Baixar tudo da nuvem</b> (ele guarda uma cópia antes).</p><div class="bar">' +
     (adm ? '<button class="bt' + (outra ? ' pri' : '') + '" id="nuvPrinc">Usar os dados deste PC como principais</button>' : '') + '<button class="bt" id="nuvBaixa">Baixar tudo da nuvem para este PC</button></div></div></div>';
 }
-function nuvemUI() { const e = $('nuvEst'); if (e && typeof TELAS !== 'undefined' && telaAtual === 'seguranca') { try { desenhar(); } catch (x) {} } }
+/** Só o que mudou na nuvem é refeito: redesenhar a tela a cada troca apagava o que a pessoa estava digitando (nome e senha de alguém novo). */
+function nuvemUI() {
+  nuvemFaixa(); const c = $('nuvCard'), e = $('nuvEst'); if (!c || !e || telaAtual !== 'seguranca') return;
+  if (c.dataset.e !== nuvemJeito()) { try { desenhar(); } catch (x) {} return; }
+  const h = nuvemEstado(); if (e.innerHTML !== h) e.innerHTML = h; const a = $('nuvAps'), t = a && nuvemApsHtml(); if (a && a.dataset.h !== t) { a.innerHTML = t; a.dataset.h = t; }
+}
+/** Aparelhos que usam esta nuvem. Vermelho: app de outra versão ou Expedição mais atrasada que a deste aparelho. */
+function nuvemApsHtml() {
+  const L = NUV.aparelhos; if (!L) return '<p class="hint">Aparelhos ligados: procurando…</p>'; const v = nuvemVersao(), dia = jtUltimoDia(M) || '', quando = m => m < 12 ? 'agora' : m < 60 ? 'há ' + m + ' min' : m < 1440 ? 'há ' + Math.round(m / 60) + ' h' : 'há ' + Math.round(m / 1440) + ' dia(s)';
+  return '<b>Aparelhos nesta nuvem</b><div class="tw"><table class="lt"><thead><tr><th>Aparelho</th><th>Pessoa</th><th>Visto</th><th>Versão</th><th>Expedição até</th></tr></thead><tbody>' + L.map(x => '<tr><td>' + esc(x.nome || (x.tipo === 'celular' ? 'Celular' : 'Computador') + ' ' + x.id.slice(-4)) + (x.id === nuvemDisp() ? ' <span class="hint">(este)</span>' : '') + '</td><td>' + esc(x.quem) + '</td><td>' + (x.min < 12 ? '<span class="pill ok">agora</span>' : quando(x.min)) + '</td><td>' + (x.versao === v ? esc(x.versao) : '<b style="color:var(--bad)">' + esc(x.versao || '?') + '</b>') + '</td><td>' + (x.dia && x.dia < dia ? '<b style="color:var(--bad)">' + br(x.dia) + '</b>' : x.dia ? br(x.dia) : '') + '</td></tr>').join('') + '</tbody></table></div>' +
+    (NUV.temVelho ? '<p style="color:var(--bad)">Há um aparelho com o <b>app antigo</b> gravando na nuvem. Ele não aparece na lista. Abra o app nele com internet para atualizar.</p>' : '') + '<p class="hint">Cada aparelho avisa de 5 em 5 minutos. As mudanças passam de um para o outro em poucos segundos.</p>';
+}
+document.addEventListener('change', e => { if (e.target && e.target.id === 'nuvNomeAp') { nuvemNomeAp(e.target.value); nuvemPresenca(true).then(() => nuvemAparelhos()).catch(() => {}); } });
 function nuvemEntrarHtml() {
   return '<div class="card pad" style="margin-top:16px;max-width:720px"><h3>Já uso o NOX P2 em outro PC</h3><p class="hint">Entre pela nuvem com o seu nome e senha do NOX P2: o app traz os dados (criptografados) e abre o login deste PC. Nada fica salvo no Chrome.</p>' +
     '<div class="flds"><label class="f">Nome<input class="in" id="nvNome" autocomplete="off" placeholder="como está no NOX P2"></label><label class="f">Senha<input class="in" type="password" id="nvSenha" autocomplete="off"></label><label class="f">Código da equipe (se tiver)<input class="in" id="nvCod" autocomplete="off" placeholder="em branco nas nuvens antigas"></label><label class="f">&nbsp;<button class="bt pri" id="nvEntrar">Entrar pela nuvem</button></label></div><p class="hint" id="nvMsg"></p></div>';

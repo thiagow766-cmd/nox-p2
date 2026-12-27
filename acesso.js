@@ -44,8 +44,13 @@ const AC_PADRAO = {
 const acNomeCargo = k => (AC_CARGO_NOMES.find(c => c[0] === k) || [k, 'Encarregado'])[1];
 const acFun = k => AC_FUN.find(f => f[0] === k);
 /** Permissões de cada cargo (guardadas nos cadastros; o que não foi mexido vem do padrão). */
+/* Valem as que estão junto do login: na nuvem só o administrador grava essa parte. A cópia em M.cargos fica para quem usa sem login e para o app antigo. */
+const acGuardados = () => (typeof SEG !== 'undefined' && SEG.on && SEG.meta && SEG.meta.cargos) || (M && M.cargos) || {};
+function acGuardar(g) { M.cargos = g; if (typeof SEG !== 'undefined' && SEG.on && SEG.meta) SEG.meta.cargos = JSON.parse(JSON.stringify(g)); }
+/** Login feito antes de 27/12: o administrador leva as permissões que já existiam para junto do login. */
+function acMigrar() { if (typeof SEG !== 'undefined' && SEG.on && SEG.meta && !SEG.meta.cargos && SEG.user && SEG.user.papel === 'admin' && M) SEG.meta.cargos = JSON.parse(JSON.stringify(M.cargos || {})); }
 function acCargos() {
-  const g = (M && M.cargos) || {}, r = {};
+  const g = acGuardados(), r = {};
   AC_CARGO_NOMES.forEach(c => { r[c[0]] = Object.assign({}, AC_PADRAO[c[0]], g[c[0]] || {}); });
   return r;
 }
@@ -111,12 +116,12 @@ function acPessoa(u) {
 }
 document.addEventListener('change', e => {
   const t = e.target; if (!t.dataset || !t.dataset.acc || !segAdmin()) return;
-  const [c, k] = t.dataset.acc.split('|'); M.cargos = M.cargos || {}; M.cargos[c] = M.cargos[c] || {}; M.cargos[c][k] = Number(t.value);
+  const [c, k] = t.dataset.acc.split('|'); const g = JSON.parse(JSON.stringify(acGuardados())); g[c] = g[c] || {}; g[c][k] = Number(t.value); acGuardar(g);
   t.className = 'in acN' + t.value; if (typeof segLog === 'function') segLog('cargo ' + acNomeCargo(c) + ': ' + acFun(k)[1] + ' → ' + AC_NIV[t.value]); salvar();
 });
 document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('#acPadrao'); if (!t || !segAdmin()) return;
-  janela('Voltar ao padrão?', '<p>As permissões dos 4 cargos voltam a ser as que vieram com o app. Os ajustes feitos pessoa a pessoa continuam.</p>', [['Voltar ao padrão', 'dng', () => { M.cargos = {}; if (typeof segLog === 'function') segLog('voltou os cargos ao padrão'); salvarJa(); desenhar(); }], ['Cancelar', '', null]]);
+  janela('Voltar ao padrão?', '<p>As permissões dos 4 cargos voltam a ser as que vieram com o app. Os ajustes feitos pessoa a pessoa continuam.</p>', [['Voltar ao padrão', 'dng', () => { acGuardar({}); if (typeof segLog === 'function') segLog('voltou os cargos ao padrão'); salvarJa(); desenhar(); }], ['Cancelar', '', null]]);
 });
 /* ---------- "Só vê": nada muda, de verdade (3 camadas) ----------
    1) campos e botões que mudam dados ficam travados — na tela e nas janelas que ela abrir;

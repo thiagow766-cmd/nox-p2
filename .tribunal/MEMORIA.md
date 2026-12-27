@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 27/12/2026, 09:02 · app v0.29.46 · ciclo 2 · 512 achado(s), 30 decisão(ões), 725 teste(s) salvos
+Atualizada em 27/12/2026, 10:54 · app v0.29.46 · ciclo 2 · 516 achado(s), 30 decisão(ões), 725 teste(s) salvos
 
 ## Onde paramos
 
@@ -533,7 +533,7 @@ Atualizada em 27/12/2026, 09:02 · app v0.29.46 · ciclo 2 · 512 achado(s), 30 
 | F-213 | baixa | Contagem de paletes | não funciona como deveria | Contagem: F5 com número digitado e ainda sem Enter perde esse número | rejeitado | C1-R07 |
 | F-292 | baixa | Modo TV | layout / visual | Modo TV: nomes completos saem cortados com reticências nos rankings, e em "Quem mais fez" some o número de funções | rejeitado | C1-R11 |
 
-## Segurança (19)
+## Segurança (23)
 
 Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e correção ficam em `.tribunal/privado/` (fora do git) e no relatório entregue ao dono do app.
 
@@ -543,17 +543,21 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | S-005 | crítica | divergencias | corrigido | C1-RT1 |
 | S-007 | crítica | seguranca | corrigido | C1-RT1 |
 | S-008 | crítica | seguranca | corrigido | C1-RT1 |
+| S-020 | crítica | seguranca | a-validar | C2-R02 |
 | S-001 | alta | geral | corrigido | C1-R01 |
 | S-006 | alta | seguranca | corrigido | C1-RT1 |
 | S-010 | alta | seguranca | verificado | C2-R01 |
 | S-011 | alta | seguranca | verificado | C2-R01 |
 | S-016 | alta | seguranca | verificado | C2-R01 |
+| S-021 | alta | seguranca | corrigido | C2-R02 |
+| S-022 | alta | geral | corrigido | C2-R02 |
 | S-003 | média | seguranca | corrigido | C1-R09 |
 | S-004 | média | seguranca | corrigido | C1-R09 |
 | S-009 | média | divergencias | corrigido | C1-RT1 |
 | S-012 | média | seguranca | verificado | C2-R01 |
 | S-013 | média | seguranca | decidido | C2-R01 |
 | S-014 | média | seguranca | aberto | C2-R01 |
+| S-023 | média | geral | a-validar | C2-R02 |
 | S-015 | baixa | seguranca | verificado | C2-R01 |
 | S-017 | baixa | seguranca | verificado | C2-R01 |
 | S-018 | baixa | seguranca | verificado | C2-R01 |

@@ -501,6 +501,18 @@
       if (!erro && !ab.disputas.length && !jtIgual(ab.v.exp, ba.v.exp)) erro = k + ': cada PC ficou com um resultado'; }
     return { ok: !erro, det: erro || '300 sorteios' }; });
 
+  await caso('Ao vivo: a lista de mudanças leva sempre à mesma versão (1.500 sorteios) e recusa o que não encaixa', () => {
+    let x = 11, ruim = 0; const r = n => { x = (x * 1103515245 + 12345) % 2147483648; return Math.floor(x / 65536) % n; };
+    const gera = f => { const t = r(f > 2 ? 3 : 6); return t < 2 ? r(50) : t === 2 ? 's' + r(9) : t === 3 ? Array.from({ length: r(5) }, () => gera(f + 1)) : Object.fromEntries(Array.from({ length: r(5) }, () => ['k' + r(7), gera(f + 1)])); };
+    const muda = v => { if (Array.isArray(v)) { const a = v.slice(), i = r(a.length + 1), q = r(3); if (q === 0) a.splice(i, 0, gera(2)); else if (q === 1) a.splice(i, 1); else if (a.length) a[i % a.length] = muda(a[i % a.length]); return a; } if (v && typeof v === 'object') { const o = Object.assign({}, v), k = 'k' + r(7); if (r(3)) o[k] = o[k] === undefined ? gera(2) : muda(o[k]); else delete o[k]; return o; } return r(50); };
+    for (let i = 0; i < 1500; i++) { const a = { x: gera(0), y: gera(0) }; let b = cop(a); for (let j = 0; j <= r(4); j++) b = cop(muda(b)); if (jtTxt(jtPor(cop(a), cop(jtDif(a, b)))) !== jtTxt(b)) ruim++; }
+    const recusa = p => { try { jtPor({ a: [1] }, JSON.parse(p)); return false; } catch (e) { return true; } };
+    return igual([ruim, recusa('[[["z"]]]'), recusa('[[["a"],3,1,[]]]'), recusa('[[["__proto__","q"],1]]'), ({}).q === undefined], [0, true, true, true, true]); });
+  await caso('Ao vivo: dado estragado que chega da nuvem é recusado, o certo passa', () => {
+    const cad = { banco: { 1: [{ cx: 1 }] }, hm: [], exp: { dias: {} } }, dia = { recs: [{ cod: '1' }], peso: {} }, U = [{ id: 'a', papel: 'admin', dek: 'd' }];
+    return igual([[null, [], 'x', { banco: 5 }, { banco: { 1: {} } }, { banco: {}, exp: [] }].map(v => jtFormato('cad', v, cad)), jtFormato('cad', cop(cad), cad), jtFormato('cad', { banco: {} }, cad), jtFormato('dia', dia, dia), jtFormato('dia', { recs: null }, dia) || jtFormato('dia', { recs: [null] }, dia), jtFormato('seg', { id: 1, usuarios: U }, { id: 1 }), jtFormato('seg', { id: 1, usuarios: [{ id: 'a', dek: 'd' }] }, { id: 1 }) || jtFormato('seg', { id: 2, usuarios: U }, { id: 1 }), jtFormato('turnos-2026-12', [{ id: 1 }]), jtFormato('turnos-2026-12', {})],
+      [[false, false, false, false, false, false], true, true, true, false, true, false, true, false]); });
+
   /* ---------- Relatório e armazenamento ---------- */
   await caso('Relatório: o PDF colorido do dia é gerado', () => { const per = { id: '2026-11-02', nome: 'Segunda-feira, 02/11/2026', datas: ['2026-11-02'] }; const doc = relatorioPdf('dia', per, null); return { ok: !!doc && doc.getNumberOfPages() >= 1, det: doc ? doc.getNumberOfPages() + ' página(s)' : 'sem PDF' }; });
   await caso('Segurança: os testes usam bancos separados e não fazem backup', () => ({ ok: DB_DADOS === 'noxp2-dados-testes' && BK_DB === 'noxp2-backup-testes' && !bkEstado.pasta, det: DB_DADOS + ' · ' + BK_DB }));
