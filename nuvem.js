@@ -171,7 +171,7 @@ async function nuvemTrocarSenha(u, antiga, nova) {
 /** Os dados DESTE PC passam a ser os da nuvem: a conta de todos aponta para a nuvem deste PC e tudo sobe. */
 async function nuvemTornarPrincipal(senhaAdm) {
   if (!SEG.on || !segAdmin()) throw new Error('só o administrador');
-  await segAbrirComSenha(SEG.meta, SEG.user.id, senhaAdm);   // confere a senha
+  await segConferirReg(SEG.user.id, senhaAdm, 'uso deste PC como principal recusado');
   if (!nuvemAtiva()) { await nuvemAtivar(senhaAdm, true); return SEG.meta.nuvem.area; }
   NUV.sess = await nuvemEntrarConta(SEG.user.nome, senhaAdm); const area = SEG.meta.nuvem.area;
   const a = await nuvemAreaDoc(); if (a.admin !== NUV.sess.uid) throw new Error('você não é o administrador da nuvem deste PC');
@@ -237,7 +237,7 @@ document.addEventListener('click', async e => {
   if (t.id === 'nuvLiga') {
     janela('Ligar a nuvem', '<p>O app cria a sua conta na nuvem e a de cada pessoa da equipe (com as senhas que já existem) e envia os dados criptografados.</p><p class="hint">Antes, cole as regras de segurança no Firestore (arquivo de regras que te passei).</p><label class="f">Sua senha de administrador<input class="in" type="password" id="nvAdmS" autocomplete="off"></label><p class="hint" id="nvAdmMsg"></p>',
       [['Ligar', 'pri', () => { const sn = $('nvAdmS').value; $('nvAdmMsg').textContent = 'Conferindo a senha…';
-        segAbrirComSenha(SEG.meta, SEG.user.id, sn).then(() => { $('nvAdmMsg').textContent = 'Ligando a nuvem e enviando os dados (pode levar um minuto)…'; return nuvemAtivar(sn); })
+        segConferirReg(SEG.user.id, sn, 'ligar a nuvem recusado').then(() => { $('nvAdmMsg').textContent = 'Ligando a nuvem e enviando os dados (pode levar um minuto)…'; return nuvemAtivar(sn); })
           .then(() => { fecharJanela(); aviso('Nuvem ligada: os dados estão na nuvem, criptografados.'); desenhar(); })
           .catch(er => { $('nvAdmMsg').innerHTML = er.jaTem ? 'A sua conta <b>já tem uma nuvem</b>, ligada em outro PC. Para não separar os dados, feche esta janela e use, logo abaixo, <b>Usar os dados deste PC como principais</b> (se este PC tem os lançamentos certos) ou <b>Baixar tudo da nuvem</b> (se o outro PC tem).' : 'Não deu: ' + esc(er.message); }); return false; }], ['Cancelar', '', null]]);
     if (typeof acJanelaLivre === 'function') acJanelaLivre(); return; }

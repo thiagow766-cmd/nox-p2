@@ -135,6 +135,8 @@ async function segConferir(ids, senha) {
   if (SEG.conferindo) throw new Error('Já estou conferindo a senha. Espere um instante.');
   SEG.conferindo = true; try { return await segConferir1(ids, senha); } finally { SEG.conferindo = false; }
 }
+/** segConferir, com a senha errada anotada no Registro de acesso (oque = o que a pessoa tentou). */
+async function segConferirReg(id, senha, oque) { try { return await segConferir(id, senha); } catch (e) { if (e.message === 'Senha errada.') { segLog(oque + ' (senha errada)'); salvarJa(); } throw e; } }
 async function segConferir1(ids, senha) {
   segErrosLer(); if (Date.now() < SEG.esperaAte) throw new Error('Muitas tentativas. Espere ' + Math.ceil((SEG.esperaAte - Date.now()) / 1000) + ' s.');
   for (const id of [].concat(ids)) { try { const r = await segAbrirComSenha(SEG.meta, id, senha); SEG.erros = 0; SEG.esperaAte = 0; segErrosGravar(); return r; } catch (e) {} }
@@ -353,7 +355,7 @@ function segTrocarSenha(u) {
   const proprio = SEG.user && SEG.user.id === u.id, min = 8;
   janela('Trocar a senha de ' + u.nome, '<div class="flds">' + (proprio ? '<label class="f">Senha atual<input class="in" type="password" id="stA" autocomplete="current-password"></label>' : '') + '<label class="f">Nova senha (' + min + ' ou mais)<input class="in" type="password" id="stS" autocomplete="new-password"></label><label class="f">Repita<input class="in" type="password" id="stS2" autocomplete="new-password"></label></div>',
     [['Trocar', 'pri', () => { const s = $('stS').value, atual = proprio ? $('stA').value : ''; if (proprio && !atual) { aviso('Digite a senha atual.', 'bad'); return false; } if (s.length < min) { aviso('A senha precisa de ' + min + ' caracteres ou mais.', 'bad'); return false; } if (s !== $('stS2').value) { aviso('As senhas não são iguais.', 'bad'); return false; }
-      (async () => { if (proprio) { try { await segConferir(u.id, atual); } catch (e) { if (e.message === 'Senha errada.') { segLog('troca de senha recusada (senha atual errada)'); salvarJa(); } aviso(e.message === 'Senha errada.' ? 'A senha atual está errada. Nada mudou.' : e.message, 'bad'); return; } }
+      (async () => { if (proprio) { try { await segConferirReg(u.id, atual, 'troca de senha recusada'); } catch (e) { aviso(e.message === 'Senha errada.' ? 'A senha atual está errada. Nada mudou.' : e.message, 'bad'); return; } }
         if (typeof nuvemAtiva === 'function' && nuvemAtiva()) { const antiga = !proprio && u.senha && SEG.admk ? segBTxt(await segDecifra(SEG.admk, u.senha)) : ''; if (u.papel !== 'admin' && !segAdmin()) throw new Error('com a nuvem ligada, quem troca a sua senha é o administrador'); await nuvemTrocarSenha(u, antiga, s); }
         await segEmbrulhar(u, s, SEG.dekRaw, u.papel === 'admin' ? SEG.admkRaw : null); if (u.papel !== 'admin') { if (SEG.admk) u.senha = await segCifra(SEG.admk, segTxtB(s)); else delete u.senha; } segLog('trocou a senha de ' + u.nome); salvarJa(); desenhar(); aviso('Senha ' + (proprio ? 'trocada.' : 'de ' + u.nome + ' trocada.')); })().catch(er => aviso('Não consegui trocar: ' + er.message, 'bad')); }], ['Cancelar', '', null]]);
   // F-264 (25/12): abre no campo; Enter passa para "Repita" e depois confirma

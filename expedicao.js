@@ -437,7 +437,7 @@ function lancarKg(d, porLoja, modo) {
   });
   salvar(); return res;
 }
-function resumoLanc(res) { return res.ok.length + ' loja(s) lançada(s)' + (res.pul.length ? ' · ' + res.pul.length + ' já tinham KG (puladas)' : '') + (res.rep.length ? ' · arquivo já somado antes na' + (res.rep.length > 1 ? 's lojas ' : ' loja ') + res.rep.join(', ') : '') + '.'; }
+function resumoLanc(res) { const rep = [...new Set(res.rep)]; return res.ok.length + ' loja(s) lançada(s)' + (res.pul.length ? ' · ' + res.pul.length + ' já tinham KG (puladas)' : '') + (rep.length ? ' · arquivo já somado antes na' + (rep.length > 1 ? 's lojas ' : ' loja ') + rep.join(', ') : '') + '.'; }
 
 function tabelaColab(C, comDias) {
   return '<div class="tw"><table class="lt"><thead><tr><th>Colaborador</th><th class="n">Separador</th><th class="n">Atacado</th><th class="n">FIFO</th><th class="n">Pesos</th><th class="n">Conf. unidades</th><th class="n">Conf. peso</th><th class="n">Conf. total</th><th class="n">Total de conferências</th><th class="n">Itens separados</th>' + (comDias ? '<th class="n">Dias</th>' : '') + '</tr></thead><tbody>' +

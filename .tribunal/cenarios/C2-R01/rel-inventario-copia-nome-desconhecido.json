@@ -1,0 +1,125 @@
+{
+ "nome": "rel-inventario-copia-nome-desconhecido",
+ "objetivo": "Inventário: dois produtos seguidos que o app não conhece. O 2º pallet nasce com Enter (cópia do 1º) e recebe outro código: o nome do 1º produto não pode ficar no código do 2º (só teclado)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "M.banco['111']=[{prod:'PRODUTO A',forn:'FA',cx:1,pcs:0,te:0,data:'01/12/2026',lay:'',alt:'',kgcx:''}];M.banco['222']=[{prod:'PRODUTO B',forn:'FB',cx:3,pcs:0,te:0,data:'01/12/2026',lay:'',alt:'',kgcx:''},{prod:'PRODUTO B',forn:'FC',cx:2,pcs:0,te:0,data:'01/12/2026',lay:'',alt:'',kgcx:''}];M.pal['111']={cod:'111',prod:'PRODUTO A'};M.pal['222']={cod:'222',prod:'PRODUTO B'};mudou();salvarJa();",
+   "nome": "banco de tara: 111 (FA) e 222 (FB e FC)"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "inventário"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#inventario'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ivNovo"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "digitar": "999"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "CARNE NOVA"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-ik=bruto]"
+    }
+   },
+   "max": 4
+  },
+  {
+   "digitar": "512,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "24"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "invM().atual.linhas.length===2&&invM().atual.linhas[1].cod==='999'",
+    "nome": "o Enter copiou o pallet"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.ik==='cod'&&document.activeElement.dataset.ii==='1'"
+   },
+   "max": 10
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "888"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "foto": "copia"
+  },
+  {
+   "mostrar": "invM().atual.linhas.map(r=>r.cod+'='+r.prod).join(' | ')"
+  },
+  {
+   "conferir": {
+    "js": "invM().atual.linhas[0].cod==='999'&&invM().atual.linhas[0].prod==='CARNE NOVA'",
+    "nome": "1º pallet intacto"
+   }
+  },
+  {
+   "conferir": {
+    "js": "invM().atual.linhas[1].cod==='888'&&invM().atual.linhas[1].prod!=='CARNE NOVA'",
+    "nome": "o nome do 999 não fica no 888"
+   }
+  }
+ ]
+}
