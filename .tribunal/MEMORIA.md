@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/tribunal/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 27/12/2026, 11:08 · app v0.29.46 · ciclo 2 · 518 achado(s), 30 decisão(ões), 725 teste(s) salvos
+Atualizada em 27/12/2026, 11:13 · app v0.29.46 · ciclo 2 · 518 achado(s), 30 decisão(ões), 725 teste(s) salvos
 
 ## Onde paramos
 
