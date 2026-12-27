@@ -12,11 +12,13 @@
      node robo.cjs testes                                     roda teste/testes.html (bateria automática do app)
      node robo.cjs regressao [T-001|tela] [--gravar]          roda de novo os testes salvos na memória e compara
      node robo.cjs sorteio [datas|peso|separacao|contagem] [--n 30] [--semente 7] [--so 12]  sequências ao acaso com regra fixa
+     node robo.cjs equipe <roteiro.json> [--passos] [--velha publicada]   vários PCs e pessoas ao mesmo tempo (references/equipe.md); --app publicada testa a que está no ar
+     node robo.cjs equipe sorteio [--n 12] [--semente 7] [--so 3] [--velha publicada]   o mesmo, ao acaso
      node robo.cjs vendor                                     baixa as bibliotecas do app para uso sem cdnjs
    Opções: --raiz DIR · --largura 1536 · --altura 864 · --tema escuro · --relogio 2026-12-18T22:30:00 · --json
 
    Segurança: o robô BLOQUEIA Firebase, Google Drive e login do Google (produção). Nada sai daqui
-   para a nuvem do usuário. As bibliotecas do cdnjs, quando a rede barra o cdnjs, vêm do npm (mesma versão). */
+   para a nuvem do usuário (o modo equipe usa uma nuvem de mentira, na memória). As bibliotecas do cdnjs, quando a rede barra o cdnjs, vêm do npm (mesma versão). */
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http'), os = require('os');
 const { execFile } = require('child_process'), { promisify } = require('util'), execFileP = promisify(execFile);
@@ -588,6 +590,23 @@ async function sorteio() {
   console.log((nomes.some(n => n !== 'datas') ? 'Repetir uma sequência de teclado com o passo a passo: --semente ' + semente + ' --so <número>. ' : '') + 'Detalhe: ' + path.join(saida, 'sorteio.json')); process.exitCode = R.some(r => r.erroRobo) ? 2 : R.some(r => r.falhas.some(f => !f.conhecido)) ? 1 : 0;
 }
 
+/* ---------------- equipe: vários PCs e pessoas ao mesmo tempo, com nuvem e Drive de mentira (equipe.cjs) ---------------- */
+async function equipe() {
+  const EQ = require('./equipe.cjs'), { chromium } = carregarPlaywright(), repo = path.resolve(__dirname, '../../../..'), base = { raiz: OPT.app ? EQ.versao(repo, OPT.app) : RAIZ, repo, chromium, velha: OPT.velha };   // --app publicada: testa a versão que está no ar
+  const guardar = (R, X, dir) => { fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'rastro.md'), EQ.rastro(R, X)); fs.writeFileSync(path.join(dir, 'roteiro.json'), JSON.stringify(R, null, 1)); return path.join(dir, 'rastro.md'); };
+  if (ALVO && ALVO !== 'sorteio') {
+    const R = lerJson(ALVO), dir = path.resolve(OPT.saida || pastaEvid('equipe-' + R.nome)); fs.mkdirSync(dir, { recursive: true }); const X = await EQ.rodar(R, Object.assign({ saida: dir }, base)), f = guardar(R, X, dir);
+    console.log(X.resultado + ' — ' + R.nome + ' · ' + X.lancamentos + ' lançamentos' + (X.erroRobo ? '\n  erro: ' + X.erroRobo : '')); X.falhas.forEach(x => console.log('  ❌ ' + x)); X.problemas.slice(0, 12).forEach(x => console.log('     ' + x)); if (X.problemas.length > 12) console.log('     … e mais ' + (X.problemas.length - 12));
+    if (OPT.passos) X.linhas.forEach((l, i) => console.log('  ' + (i + 1) + '. ' + (l.ok ? 'ok' : 'FALHOU') + ' ' + l.p + (l.r ? ' → ' + l.r : '') + ' (' + l.ms + ' ms)')); console.log('Rastro: ' + f); process.exitCode = X.resultado === 'PASSOU' ? 0 : X.resultado === 'FALHOU' ? 1 : 2; return;
+  }
+  const semente = Number(OPT.semente) || 7, n = Number(OPT.n) || 12, fila = OPT.so !== undefined ? [Number(OPT.so)] : Array.from({ length: n }, (_, i) => i), dir = path.resolve(OPT.saida || pastaEvid('equipe-sorteio')), F = []; let feitos = 0, lanc = 0;
+  await Promise.all(Array.from({ length: Math.min(Number(OPT.partes) || 3, fila.length) }, async () => { while (fila.length) { const i = fila.shift(), T = EQ.inventar(semente, i, OPT.velha); let R = EQ.montar(T), X = await EQ.rodar(R, base); feitos++; lanc += X.lancamentos; if (X.resultado === 'PASSOU') continue;
+    if (!OPT.inteiro) { const c = await EQ.encurtar(T, X, base, Date.now() + (Number(OPT.encurtar) || 90) * 1000); R = EQ.montar(c.T); X = c.X; } F.push({ i, R, X, f: guardar(R, X, path.join(dir, 's' + semente + '-' + i)) }); } }));
+  console.log((F.length ? 'FALHOU' : 'PASSOU') + ' — equipe (sorteio): ' + feitos + ' roteiros, ' + lanc + ' lançamentos, ' + F.length + ' com falha'); const tipos = {}; F.forEach(x => { const k = (x.X.brutos[0] || {}).t || x.X.resultado + ' ' + (x.X.erroRobo || x.X.falhas[0] || '').slice(0, 60); (tipos[k] = tipos[k] || []).push(x); });
+  Object.keys(tipos).forEach(k => { const x = tipos[k].sort((a, b) => a.R.passos.length - b.R.passos.length)[0]; console.log('  ❌ ' + tipos[k].length + '× ' + k + ' (nº ' + tipos[k].map(y => y.i).join(', ') + ')\n     ' + (x.X.problemas[0] || x.X.falhas[0] || x.X.erroRobo) + '\n     caminho curto: ' + x.R.meio.map(p => (p.juntos ? '[juntos]' : (p.pc || '') + ' ' + p.faz + (p.tipo ? ' ' + p.tipo : '') + (p.ligada !== undefined ? '=' + p.ligada : ''))).join(' › ') + '\n     ' + x.f); });
+  console.log('Repetir um: equipe sorteio --semente ' + semente + ' --so <número> --inteiro'); process.exitCode = F.length ? 1 : 0;
+}
+
 /* ---------------- principal ---------------- */
 (async () => {
   try {
@@ -601,7 +620,8 @@ async function sorteio() {
     else if (MODO === 'testes') await testes();
     else if (MODO === 'regressao') await regressao();
     else if (MODO === 'sorteio') await sorteio();
+    else if (MODO === 'equipe') await equipe();
     else if (MODO === 'vendor') await vendor();
-    else { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 19).join('\n').replace(/^ {0,3}/gm, '')); process.exitCode = 2; }
+    else { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 21).join('\n').replace(/^ {0,3}/gm, '')); process.exitCode = 2; }
   } catch (e) { console.error('Robô: ' + (e && e.stack || e)); process.exitCode = 2; }
 })();

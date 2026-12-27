@@ -37,6 +37,11 @@ O essencial das regras:
 4. Falha que depende do servidor (regras do Firestore, contas do Firebase): analise pelo texto das
    regras e escreva o teste para o dono rodar no emulador. Não teste no projeto real.
 
+5. **Entre computadores** (`robo.cjs equipe`, nuvem e Drive de mentira; `references/equipe.md`): com `nuvem.regras` `novas` e
+   `antigas`, tente apagar, trocar ou levar dados como pessoa sem ser administrador, pessoa tirada da equipe com o PC
+   ainda aberto, app desatualizado, quem conhece só o endereço, e outra conta do Google no Drive. Conte o que dá para
+   recuperar depois. Roteiro que ensina ataque fica em `.tribunal/privado/cenarios/`.
+
 ## Sua resposta final (vai para o orquestrador, não para o git)
 
 ```markdown

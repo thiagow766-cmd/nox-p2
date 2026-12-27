@@ -1,6 +1,6 @@
 ---
 name: tribunal
-description: Audita e testa o NOX P2 (app da expedição noturna deste repositório) em rodadas, com agentes de papéis fixos — Testador (usa o app só pelo teclado, como no turno), Juiz (valida e manda refazer teste mal feito), Auditor (acha o que passou batido), Inovador (ideias de teste, layout, organização e segurança), Diabo (contesta tudo e força o pior cenário) e Red Team (segurança, só na cópia local) — com memória entre rodadas em .tribunal/ e relatório final revisado. Use sempre que o usuário pedir para testar, auditar ou revisar o app ou uma tela, "rodar o tribunal", "fazer a próxima rodada", re-testar o que foi corrigido, avaliar ou melhorar a navegação por teclado (setas, Tab, Enter nas tabelas), procurar falhas de segurança, saber o que já foi testado, achado ou decidido, ou gerar o relatório — mesmo que não diga "Tribunal".
+description: Audita e testa o NOX P2 (app da expedição noturna deste repositório) em rodadas, com agentes de papéis fixos: Testador (só teclado), Juiz, Auditor, Inovador, Diabo, Red Team (segurança, só na cópia local) e o turno com a equipe (Gestor, conferentes e CEO em vários computadores ao mesmo tempo), com memória em .tribunal/ e relatório revisado. Use sempre que o usuário pedir para testar, auditar ou revisar o app ou uma tela, "rodar o tribunal", "fazer a próxima rodada", re-testar o que foi corrigido, melhorar a navegação por teclado, procurar falhas de segurança, testar nuvem, Google Drive, backup, recuperação ou app desatualizado, investigar lançamento que sumiu ou PC diferente do outro, simular um turno com a equipe, criticar a pontuação, saber o que já foi testado, achado ou decidido, ou gerar o relatório, mesmo que não diga "Tribunal".
 ---
 
 # Tribunal · auditoria do NOX P2 em rodadas, só com teclado
@@ -29,6 +29,12 @@ consequências ("o app gravou 20012 caixas no lugar de 12"), nunca com jargão.
    salve no git ao fechar a rodada. Rodada que não foi gravada não aconteceu.
 6. **Decisão do dono vale.** Não reabra decisão (D-… na memória, "Ideias recusadas por agora" em
    `claude/app_p2_decisoes.md`) nem ideia barrada (B-…) sem fato novo, e diga qual é o fato.
+
+7. **O defeito mora também entre os computadores.** Mudou ou vai publicar algo em `nuvem.js`, `drive.js`,
+   `backup.js`, `turnos.js`, gravação (`core.js`) ou login? O teste de um PC só não vale: rode os roteiros de
+   `.tribunal/cenarios/equipe/` e o `equipe sorteio`, com e sem `--velha publicada`. O F-487 passou por 40
+   rodadas porque ninguém ligava dois PCs.
+8. **"Tem backup" não é prova.** Recuperação só conta depois de feita no teste, até o dado voltar nos dois PCs.
 
 Regras comuns a todos os papéis (gravidade, tipos, como gravar, como escrever):
 [references/comum.md](references/comum.md). Leia antes da primeira rodada da sessão.
@@ -63,6 +69,7 @@ escolheu manter, ligado a uma decisão (`--decisao D-…`).
 | `tabelas '#tela' [--prep amostra]` | ↓ ↑ → ← Tab, Enter, Esc e foco depois de gravar em cada tabela (nota x/9) |
 | `sorteio [datas\|peso\|separacao\|contagem]` | sequências de ações ao acaso com regra que vale sempre (nada se perde, Ctrl+Z volta um passo, F5 guarda); acha o caminho que ninguém pensou em escrever. Sem nome, roda os quatro (cerca de 1 min) |
 | `cenario <arquivo.json>` | executa um cenário só com teclado; grava `rastro.md`, fotos e downloads |
+| `equipe <roteiro.json>` · `equipe sorteio [--velha publicada]` | vários PCs, pessoas e versões ao mesmo tempo, com nuvem e Drive de mentira; um livro confere que nenhum lançamento sumiu. Como escrever: [references/equipe.md](references/equipe.md) |
 | `vendor` | bibliotecas do app vindas do npm, quando a rede bloqueia o cdnjs (uma vez por máquina) |
 
 O robô sobe o app numa cópia local com banco vazio e separado, e grava em `.tribunal/evidencias/`
@@ -80,6 +87,10 @@ Quando usar o sorteio, como ler a saída e como criar um para outra tela: [refer
 | Inovador | `tribunal-inovador` | ideias de teste e de melhoria (layout, organização, segurança), com fonte | achados de ideia e melhoria |
 | Diabo | `tribunal-diabo` | duvida do Juiz, tenta furar o que passou, força o pior cenário | contestações, achados |
 | Red Team | `tribunal-redteam` | segurança, só na cópia local, depois das 10 rodadas | achados de segurança (detalhe no privado) |
+
+| Gestor | `tribunal-gestor` | monta e roda o turno com várias pessoas e PCs, confere se os números fecham | cenários, achados `a-validar` |
+| Equipe | `tribunal-conferente` | uma pessoa do turno, no cargo pedido: usa, erra e critica o app e a pontuação com prova | cenários, achados e melhorias |
+| CEO | `tribunal-ceo` | revê cada crítica e cada falha: custo, quem perde, o que recomendar ao dono | não grava (recomenda) |
 
 Se o tipo de agente não aparecer na sessão (agente criado durante a sessão só aparece na seguinte),
 use o `general-purpose` com: "Seu papel está em `.claude/agents/tribunal-<papel>.md`: leia esse arquivo
@@ -186,6 +197,21 @@ ou endereço publicado. Os achados vão como `tipo: seguranca` (o detalhe vai so
 Depois o Juiz confere cada achado (a prova é reproduzível na cópia local?) e o Diabo procura o que
 ficou de fora. Feche a rodada e faça o commit (só a parte pública).
 
+## O turno com a equipe
+
+Um turno inteiro com gente trabalhando junto em PCs diferentes, críticas à pontuação e revisão do CEO. Rode quando o
+dono pedir, antes de publicar mudança em nuvem, Drive, login, pontos ou Expedição, e uma vez por ciclo.
+Ordem, papéis e lista do que pode acontecer: [references/equipe.md](references/equipe.md).
+
+1. `rodada abrir --foco "turno com a equipe"`. Rode primeiro `equipe sorteio` e os roteiros de `.tribunal/cenarios/equipe/`:
+   o que falhar aí já é achado e entra no pedido dos agentes.
+2. Gestor; depois a Equipe em paralelo (até 3 por vez, funções diferentes, uma delas pessoa nova); depois o Gestor de novo
+   (SendMessage) para juntar as críticas.
+3. Juiz valida cada falha rodando o roteiro; Diabo tenta perder dado nos roteiros que passaram; Red Team tenta apagar ou
+   levar dados usando PC desatualizado, pessoa tirada da equipe e outra conta do Google (detalhe só no privado).
+4. CEO revê tudo, item por item. Mudança de pontuação ou permissão é sempre decisão do dono: leve no máximo 3 perguntas.
+5. Feche como as outras rodadas, e conte ao dono primeiro o que perde dado, depois o que a equipe tem razão.
+
 ## Relatório final
 
 `rodada abrir --tipo relatorio`. Monte o relatório único pelo modelo de
@@ -201,6 +227,8 @@ o commit. Um ciclo novo começa com `rodada abrir --novo-ciclo`.
 - **"Re-testa o que foi corrigido"** → `regressao --gravar` e o Juiz para os `corrigido`.
 - **"Corrige o F-…"** → como no passo 7, com o achado que ele pediu, mesmo que não seja de teclado.
 - **"Testa só a tela X"** → rodada com `--foco` e `--telas`, e `plano ajustar` depois.
+- **"Sumiu lançamento" / "o outro PC está diferente"** → primeiro proteger (não abrir o PC atrasado com internet, baixar as
+  cópias), depois reproduzir com `equipe`, depois recuperar no teste antes de ensinar o caminho ao dono.
 - **"Publica"** → só com o pedido explícito do dono; antes, mostre o que vai junto (versões, achados
   corrigidos, testes) e lembre do teste na cópia de teste que ele costuma fazer.
 - **"Essa ideia presta?", opinião franca, comparação com concorrentes** → skill `diabo` (mesma memória).

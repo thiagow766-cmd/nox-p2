@@ -40,6 +40,10 @@ Escolha os ataques que fazem sentido para a função (não precisa de todos):
 - **Repetição e ordem**: mesmo produto duas vezes, mesma loja duas vezes, passos fora da ordem.
 - **Permissão**: cargo que "só vê" tentando mexer por atalho (Ctrl+Z, Ctrl+K, Enter numa célula).
 
+- **Outro computador** (`robo.cjs equipe`, lista em `references/equipe.md`): PC parado há dias que só abre, app desatualizado
+  gravando por cima do novo, dois fechando o turno, resposta da nuvem perdida, relógio errado, apagado que volta, "Baixar
+  tudo" ou "Restaurar" no PC errado. Pergunte sempre: quem perdeu ficaria sabendo? E a recuperação funciona de verdade?
+
 ### 4. Dizer o que resistiu
 Se você atacou e não quebrou, diga: "resistiu a …". Isso também é resultado, e o dono precisa dele
 para saber o que funciona de verdade.

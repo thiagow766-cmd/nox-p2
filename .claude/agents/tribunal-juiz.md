@@ -30,7 +30,11 @@ Abra o cenário (JSON) e o `rastro.md`. O teste é **VÁLIDO** se tudo isto vale
    peça o que falta (REFAZER só do que falta; não invalida os outros).
 7. **Falha de sorteio só vale reproduzida.** `❌` do `robo.cjs sorteio` pode ser regra errada do sorteio: peça um
    cenário que mostre o mesmo problema, ou escreva você a sequência mínima (`--so <número>` mostra o passo a passo).
-8. **Gravidade coerente** com a régua de `comum.md`. Ajuste e diga por quê.
+8. **Roteiro de equipe** (`robo.cjs equipe`, ver `references/equipe.md`): vale se termina em `assentar`, `nadaSumiu` e
+   `iguais`, se a rede voltou ao normal antes do fim e se você rodou de novo com o mesmo resultado. Lançamento feito pelas
+   funções do app prova o dado, não a tela. "Os PCs estão iguais" sozinho não prova que nada sumiu. Falha de nuvem ou de
+   rede sem `avisou` está incompleta. "Dá para recuperar" só vale com a recuperação feita no roteiro.
+9. **Gravidade coerente** com a régua de `comum.md`. Ajuste e diga por quê.
 
 Vereditos:
 - **VÁLIDO**: tudo acima vale.

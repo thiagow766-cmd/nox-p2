@@ -1,0 +1,217 @@
+/* Equipe do Tribunal (27/12): vários computadores, várias pessoas e até versões diferentes do app ao mesmo tempo, com nuvem e
+   Google Drive de mentira (nuvem-falsa.cjs). Nada sai desta máquina: toda rede externa é cortada em dois lugares (rota e DNS).
+   Uso: node robo.cjs equipe <roteiro.json> [--velha <versão>]      um roteiro escrito
+        node robo.cjs equipe sorteio [--n 12] [--semente 7] [--so 3] [--velha publicada]     roteiros ao acaso
+   Como escrever: references/equipe.md.
+
+   O que prova: um LIVRO anota cada lançamento depois que o PC gravou (quem, onde, valor e o que aquele PC via antes). No fim, cada
+   lançamento tem de estar em todos os PCs, ou ter sido trocado por alguém que o viu, ou estar numa cópia com aviso.
+   PCs iguais não bastam: dois PCs podem concordar e os dois terem perdido o trabalho.
+   Os lançamentos (lancar, apagar, pedido, novoDia) entram pelas funções e dados do app, não pelo teclado: provam o dado, não a tela.
+   Para provar a tela, use os passos tela, tecla e digitar. */
+'use strict';
+const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process');
+const { criar } = require('./nuvem-falsa.cjs');
+const OFICIAL = 'thiagow766-cmd.github.io', PASTA = '/nox-p2/', RITMO = 40;   // 1 minuto do app = 1,5 s do teste
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml' };
+const LIB = [[/pdf\.worker/, 'pdf.worker-3.11.174.min.js'], [/\/pdf(\.min)?\.js/, 'pdf-3.11.174.min.js'], [/three/, 'three-r128.min.js'], [/autotable/, 'jspdf-autotable-3.8.2.min.js'], [/jspdf/, 'jspdf-2.5.1.umd.min.js'], [/jszip/, 'jszip-3.10.1.min.js'], [/xlsx/, 'xlsx-0.18.5.full.min.js']];
+const senhaDe = n => 'senha' + String(n).toLowerCase().replace(/[^a-z]/g, '') + '2026';
+const iso = d => d.toISOString().slice(0, 10), dorme = ms => new Promise(r => setTimeout(r, ms));
+
+/** Pasta do app numa versão: 'atual', 'publicada' (origin/main), uma pasta, 'v0.29.6' ou qualquer commit. */
+function versao(raiz, v) {
+  if (!v || v === 'atual') return raiz; if (fs.existsSync(path.join(v, 'index.html'))) return path.resolve(v);
+  const git = a => cp.execFileSync('git', a, { cwd: raiz, encoding: 'utf8', maxBuffer: 1 << 28 }).trim();
+  let ref = v === 'publicada' ? 'origin/main' : v; if (/^v\d/.test(v)) { ref = (git(['log', '--format=%h %s', 'origin/main']).split('\n').find(l => l.split(' ')[1] === v + ':') || '').split(' ')[0]; if (!ref) throw new Error('não achei a versão ' + v + ' em origin/main'); }
+  const sha = git(['rev-parse', '--short', ref + '^{commit}']), dir = path.join(os.tmpdir(), 'noxp2-versoes', sha);
+  if (!fs.existsSync(path.join(dir, 'index.html'))) { fs.mkdirSync(dir, { recursive: true }); cp.execSync('git archive ' + sha + ' | tar -x -C ' + JSON.stringify(dir), { cwd: raiz }); } return dir;
+}
+
+/* ---------------- dentro da página ---------------- */
+function naPagina(o) {
+  window.NOX_SEM_PORTAO = true; window.NOX_RESP_TESTE = 'Tobias Silva'; window.NOX_EQUIPE_TESTE = o.equipe; window.__contaGoogle = o.conta || ''; window.__desvio = o.desvio;
+  // relógio: esperas de 3 s ou mais andam RITMO vezes mais rápido; a hora do PC pode estar adiantada, atrasada ou em outro dia
+  const st = window.setTimeout.bind(window), si = window.setInterval.bind(window), r = ms => ms >= 3000 ? Math.max(60, ms / o.ritmo) : ms; window.setTimeout = (f, ms, ...a) => st(f, r(ms), ...a); window.setInterval = (f, ms, ...a) => si(f, r(ms), ...a);
+  const D = Date; function H(...a) { if (!new.target) return new D(D.now() + window.__desvio).toString(); return Reflect.construct(D, a.length ? a : [D.now() + window.__desvio], new.target); }
+  H.prototype = D.prototype; H.now = () => D.now() + window.__desvio; H.parse = D.parse; H.UTC = D.UTC; D.prototype.constructor = H; window.Date = H;
+  const F = window.fetch.bind(window); window.fetch = async (u, x) => { if (x && x.body instanceof Blob) x = Object.assign({}, x, { body: await x.body.arrayBuffer() }); return F(u, x); };   // o robô não enxerga corpo do tipo Blob
+  window.__avisos = []; document.addEventListener('DOMContentLoaded', () => { const t = document.getElementById('toast'); if (t) new MutationObserver(() => { if (!t.hidden && t.textContent.trim() !== window.__avisos[window.__avisos.length - 1]) window.__avisos.push(t.textContent.trim().slice(0, 400)); }).observe(t, { attributes: true, childList: true, characterData: true, subtree: true }); });
+  const vz = v => v === undefined || v === null || v === '' ? null : typeof v === 'object' ? JSON.stringify(v) : String(v);
+  const Q = window.__eq = {
+    /* lê um lançamento num conjunto de dados { S, M, T: turnos guardados, U: pessoas } */
+    ler: (d, chave) => { const [t, a, b, c, e] = chave.split('|'), S = d.S || {}, M = d.M || {}, dias = ((M.exp || {}).dias || {});
+      const noTurno = f => { if (S.turno === a) return vz(f(S)); const L = (d.T || []).filter(x => x.turno === a).map(x => vz(f(x.S || {}))).filter(x => x !== null); return L.length ? L[L.length - 1] : null; };
+      if (t === 'exp') return vz((((dias[a] || {}).L || {})[b] || {})[c]); if (t === 'peso') return noTurno(s => ((s.peso || {})[b] || {})[c]); if (t === 'colab') return noTurno(s => (s.colab || {})[b]);
+      if (t === 'cont') return vz(((((M.contagem || {})[a] || {}).lojas || {})[b] || {}).pal); if (t === 'div') return vz(((M.div || []).find(x => x.id === a) || {}).prod); if (t === 'tara') return vz((((M.banco || {})[a] || []).find(x => x.forn === b) || {}).cx);
+      if (t === 'pts') return vz((M.pontosCfg || {})[a]); if (t === 'pessoa') return vz(((d.U || []).find(x => x.nome === a) || {}).cargo); if (t === 'turno') { const x = (d.T || []).filter(x => x.turno === a); return x.length ? String(Math.max(...x.map(y => (((y.S || {}).recs) || []).length))) : null; } return null; },
+    aqui: async () => ({ S, M, T: typeof turnosLer === 'function' ? await turnosLer() : [], U: SEG.meta ? SEG.meta.usuarios : [] }),
+    lerTudo: async L => { const d = await Q.aqui(), o = {}; L.forEach(k => { o[k] = Q.ler(d, k); }); return o; },
+    por: async (chave, valor) => { const antes = Q.ler(await Q.aqui(), chave), [t, a, b, c] = chave.split('|'), poe = (o, k, v) => { if (v === null) delete o[k]; else o[k] = v; };
+      if (t === 'exp') { const D = expDia(a, true); D.L[b] = D.L[b] || {}; poe(D.L[b], c, valor); } else if (t === 'peso') { S.peso[b] = S.peso[b] || {}; poe(S.peso[b], c, valor); } else if (t === 'colab') { S.colab = S.colab || {}; poe(S.colab, b, valor); }
+      else if (t === 'cont') { const C = contDia(a, true); C.lojas[b] = C.lojas[b] || {}; poe(C.lojas[b], 'pal', valor); } else if (t === 'div') { const L = divM(), k = L.findIndex(x => x.id === a); if (valor === null) { if (k >= 0) L.splice(k, 1); } else if (k >= 0) L[k].prod = valor; else L.push({ id: a, dRec: isoHoje(), nf: '1', loja: '1', prod: valor, tipo: 'Falta', status: 'Aberta' }); }
+      else if (t === 'tara') { const L = M.banco[a] = M.banco[a] || [], x = L.find(y => y.forn === b); if (valor === null) M.banco[a] = L.filter(y => y.forn !== b); else if (x) x.cx = valor; else L.push({ prod: 'PRODUTO ' + a, forn: b, cx: valor, pcs: '', te: '', data: isoHoje(), lay: '', alt: '', kgcx: '' }); }
+      else if (t === 'pts') { M.pontosCfg = M.pontosCfg || {}; poe(M.pontosCfg, a, valor); } else throw new Error('tipo de lançamento desconhecido: ' + t);
+      _cache = null; salvarJa(); await _gravando; return antes; },
+    /* procura um valor nas cópias que o app guarda neste PC (cópias do navegador) */
+    copias: async L => { const o = {}; let lista = []; try { lista = await bkListar(); } catch (e) { return o; } for (const c of lista) { let d; try { const j = await segAbrirBackup((await bkPegar(c.id)).txt); d = { S: j.dia, M: j.cad, T: j.turnos || [], U: [] }; } catch (e) { continue; } L.forEach(x => { if (o[x.n]) return; if (Q.ler(d, x.chave) === x.valor) o[x.n] = c.motivo || c.id; }); } return o; },
+    /* o que a pessoa enxerga agora, sem o menu */
+    texto: () => [...document.querySelectorAll('header.topbar, main > section, #modal, #toast, #segTela')].filter(e => !e.hidden && e.getClientRects().length).map(e => e.innerText).join('\n'),
+    resumo: async () => { const o = {}, ord = v => Array.isArray(v) ? v.map(ord) : v && typeof v === 'object' ? Object.keys(v).sort().reduce((a, k) => (a[k] = ord(v[k]), a), {}) : v, h = v => { const s = JSON.stringify(ord(v)) || ''; let n = 0; for (let i = 0; i < s.length; i++) n = (n * 31 + s.charCodeAt(i)) | 0; return s.length + ':' + n; }; const d = await Q.aqui();
+      Object.keys(d.S || {}).forEach(k => { o['turno.' + k] = h(d.S[k]); }); Object.keys(d.M || {}).filter(k => k !== 'drive').forEach(k => { o['cadastros.' + k] = h(d.M[k]); }); o.turnosGuardados = d.T.map(x => x.id).sort().join(' '); o.pessoas = d.U.map(x => x.nome + ':' + x.cargo).sort().join(' '); return o; }
+  };
+}
+
+/* ---------------- a simulação ---------------- */
+class Equipe {
+  constructor(op) { this.op = op; this.repo = op.repo || op.raiz; this.raiz = op.raiz; this.pcs = {}; this.livro = []; this.folhas = {}; this.problemas = []; this.avisosNota = []; this.N = criar({ regras: op.regras }); this.n = 0; this.inicio = new Date(op.inicio || '2026-12-14T20:00:00-03:00').getTime(); this.desvio = this.inicio - Date.now(); this.pessoas = {}; this.cod = ''; }
+  async comecar(pcs) { this.b = await this.op.chromium.launch({ args: ['--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1'] }); for (const nome of Object.keys(pcs)) await this.novoPc(nome, pcs[nome]); }
+  async novoPc(nome, o) {
+    const pc = { nome, raiz: !o.versao || o.versao === 'atual' ? this.raiz : versao(this.repo, o.versao === 'velha' ? this.op.velha || 'publicada' : o.versao), torto: (o.relogio || 0) * 60000, conta: o.conta || 'dono', net: { on: o.internet !== false }, erros: [], quem: '', leu: 0, page: null };
+    pc.ctx = await this.b.newContext({ viewport: { width: 1366, height: 768 }, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block', acceptDownloads: true });
+    await pc.ctx.route('**/*', async r => { try { const u = new URL(r.request().url()); if (u.protocol === 'data:' || u.protocol === 'blob:') return r.continue(); if (await this.N.atender(r, pc)) return;
+      if (u.hostname === OFICIAL && u.pathname.startsWith(PASTA)) { const p = decodeURIComponent(u.pathname.slice(PASTA.length)) || 'index.html', f = path.join(pc.raiz, path.normalize(p)); if (p.split('/').some(s => s.startsWith('.')) || !f.startsWith(pc.raiz) || !fs.existsSync(f)) return r.fulfill({ status: 404, body: '' }); return r.fulfill({ status: 200, contentType: TIPOS[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) }); }
+      if (u.hostname === 'cdnjs.cloudflare.com') { const l = LIB.find(x => x[0].test(u.pathname)), f = l && path.join(this.repo, 'lib', l[1]); if (f && fs.existsSync(f)) return r.fulfill({ status: 200, contentType: TIPOS['.js'], headers: { 'access-control-allow-origin': '*' }, body: fs.readFileSync(f) }); }
+      return r.abort(); } catch (e) { try { await r.abort(); } catch (x) { /* página fechada */ } } });
+    await pc.ctx.addInitScript(naPagina, { equipe: this.op.equipe || ['TOBIAS', 'ROGERIO', 'KLEBER', 'ANSELMO', 'JONAS', 'CAMILO'], conta: pc.conta, desvio: this.desvio + pc.torto, ritmo: RITMO }); this.pcs[nome] = pc; return pc;
+  }
+  async abrirPagina(pc, tela) {
+    if (pc.page) return; const p = pc.page = await pc.ctx.newPage(); p.on('pageerror', e => pc.erros.push(String(e.message).slice(0, 200))); p.on('dialog', d => d.accept().catch(() => {})); if (!pc.net.on) await this.sinal(pc);
+    await p.goto('https://' + OFICIAL + PASTA + 'index.html' + (tela || '#painel')); await this.pronto(pc);
+  }
+  pronto(pc) { return pc.page.waitForFunction(() => !!document.querySelector('#segTela:not([hidden])') || (typeof M !== 'undefined' && !!M && !document.documentElement.classList.contains('ab')), null, { timeout: 30000 }); }
+  sinal(pc) { return pc.ctx.setOffline(false).then(() => pc.page.addInitScript(v => { try { Object.defineProperty(Navigator.prototype, 'onLine', { configurable: true, get: () => window.__on !== undefined ? window.__on : v }); } catch (e) { /* navegador antigo */ } }, pc.net.on)).then(() => pc.page.evaluate(v => { window.__on = v; Object.defineProperty(Navigator.prototype, 'onLine', { configurable: true, get: () => window.__on }); window.dispatchEvent(new Event(v ? 'online' : 'offline')); }, pc.net.on).catch(() => {})); }
+  naTelaDeSenha(pc) { return pc.page.evaluate(() => !!document.querySelector('#segTela:not([hidden])')); }
+  ativo(pc) { return !!pc.page && !!pc.quem && pc.net.on && !pc.net.status && pc.net.falhaDepois === undefined && !pc.net.perdeResposta; }
+
+  /* anota no livro: `antes` é o que aquele PC mostrava; quem trocou um valor que viu não perdeu nada */
+  anotar(pc, chave, valor, antes) { const e = { n: ++this.n, pc: pc.nome, quem: pc.quem || '(sem login)', chave, valor: valor === null ? null : String(valor), antes: antes === undefined ? null : antes }; this.livro.push(e); const F = (this.folhas[chave] || []).filter(x => x.valor !== e.antes); this.folhas[chave] = F.concat(e); return e; }
+
+  /** Espera todos os PCs ligados mandarem o que têm e olharem a nuvem depois da última gravação. */
+  async assentar(ms) {
+    const fim = Date.now() + (ms || 25000); let parado = [];
+    for (let calmo = 0; Date.now() < fim;) { parado = []; for (const pc of Object.values(this.pcs)) { if (!this.ativo(pc)) continue; const s = await pc.page.evaluate(() => typeof nuvemAtiva === 'function' && nuvemAtiva() ? { f: Object.keys(NUV.envio).length, o: !!(NUV.enviando || NUV.puxando), e: NUV.erro, s: !!NUV.sess } : null).catch(() => ({ o: true })); if (s && (s.f || s.o || !s.s || pc.leu < this.N.nGrava)) parado.push(pc.nome + (s.e ? ' (' + s.e + ')' : '')); }
+      if (!parado.length) { if (++calmo >= 2) return []; } else calmo = 0; await dorme(300); }
+    return parado;
+  }
+
+  /** O juízo do livro. Devolve a lista de problemas novos. */
+  async nadaSumiu(alvos) {
+    const vivos = (alvos ? alvos.map(n => this.pcs[n]) : Object.values(this.pcs).filter(pc => this.ativo(pc))).filter(pc => pc.page && pc.quem), ks = Object.keys(this.folhas), P = [], ve = {}; if (!vivos.length) return ['nenhum PC aberto para conferir'];
+    for (const pc of vivos) ve[pc.nome] = await pc.page.evaluate(L => window.__eq.lerTudo(L), ks); const abertos = Object.values(this.pcs).filter(pc => pc.page && pc.quem), avisos = {}; for (const pc of abertos) avisos[pc.nome] = await pc.page.evaluate(() => window.__avisos.join('\n') + '\n' + window.__eq.texto());
+    const perdidos = [], conta = { certos: 0, copia: 0, sumiu: 0 };
+    ks.forEach(k => { const F = this.folhas[k], vistos = [...new Set(vivos.map(pc => ve[pc.nome][k]))], fica = F.filter(f => vistos.indexOf(f.valor) >= 0);
+      F.forEach(f => { const onde = vivos.filter(pc => ve[pc.nome][k] === f.valor).map(pc => pc.nome); if (onde.length === vivos.length) { conta.certos++; return; } if (onde.length) { P.push({ g: 'alta', t: 'FALTA NO OUTRO PC', f, x: 'só em ' + onde.join(', ') + '; ' + vivos.filter(pc => onde.indexOf(pc.nome) < 0).map(pc => pc.nome + ' mostra ' + JSON.stringify(ve[pc.nome][k])).join(', ') }); return; } perdidos.push({ f, ganhou: fica.filter(x => x !== f).map(x => x.valor + ' (' + x.quem + ')').join(', '), v: vistos }); });
+      this.folhas[k] = fica.length ? fica : F.slice(-1); });
+    if (perdidos.length) { const ach = {}; for (const pc of abertos) Object.entries(await pc.page.evaluate(L => window.__eq.copias(L), perdidos.map(p => ({ n: p.f.n, chave: p.f.chave, valor: p.f.valor })))).forEach(([n, m]) => { ach[n] = ach[n] || pc.nome + ': ' + m; });
+      perdidos.forEach(p => { const f = p.f, copia = ach[f.n], avisou = Object.keys(avisos).some(n => f.valor !== null && avisos[n].indexOf(f.valor) >= 0) || Object.values(avisos).some(t => /c[óo]pia|guard(ei|ada|ado) .*antes|dois PCs|outro PC .*(diferente|mudou)/i.test(t));
+        if (f.valor === null) { P.push({ g: 'alta', t: 'APAGADO VOLTOU', f, x: 'os PCs mostram ' + JSON.stringify(p.v) }); return; }
+        if (copia) { conta.copia++; if (!avisou) P.push({ g: 'media', t: 'SÓ NA CÓPIA, SEM AVISO', f, x: 'está na cópia de ' + copia + (p.ganhou ? '; ficou ' + p.ganhou : '') }); return; }
+        conta.sumiu++; P.push({ g: 'critica', t: p.ganhou ? 'SUMIU NA DISPUTA' : 'SUMIU', f, x: 'não está em nenhum PC nem em cópia' + (p.ganhou ? '; ficou ' + p.ganhou + (avisou ? ' (com aviso)' : ' e ninguém foi avisado') : '') }); }); }
+    this.conta = conta; return P;
+  }
+  async iguais() {
+    const v = Object.values(this.pcs).filter(pc => this.ativo(pc)), R = {}; for (const pc of v) R[pc.nome] = await pc.page.evaluate(() => window.__eq.resumo()); if (v.length < 2) return [];
+    const ks = [...new Set(Object.values(R).flatMap(Object.keys))], dif = ks.filter(k => new Set(v.map(pc => R[pc.nome][k])).size > 1); return dif.length ? ['PCs diferentes em: ' + dif.join(', ')] : [];
+  }
+  async fim() { try { await this.b.close(); } catch (e) { /* já fechado */ } }
+}
+const frase = p => typeof p === 'string' ? p : '[' + p.g + '] ' + p.t + ': nº ' + p.f.n + ' ' + p.f.chave + ' = ' + JSON.stringify(p.f.valor) + ', lançado por ' + p.f.quem + ' no PC ' + p.f.pc + ' — ' + p.x;
+
+/* ---------------- os passos ---------------- */
+const FAZ = {
+  async criarLogin(E, pc, p) { const n = p.quem || 'CHEFE'; await pc.page.evaluate(async ([n, s]) => { await segAtivar(n, s); SEG.user.trein = { _ok: 1, _pulou: 1, _vistas: trNiveis() }; salvarJa(); await _gravando; segMenu(); desenhar(); }, [n, senhaDe(n)]); pc.quem = n; E.pessoas[n] = 'admin'; },
+  async criarPessoa(E, pc, p) { const n = p.nome.toUpperCase(), c = p.cargo || 'conferente'; await pc.page.evaluate(() => { location.hash = '#seguranca'; segAba = 'pessoas'; desenhar(); }); await pc.page.waitForFunction(() => !!document.getElementById('snNome'));
+    await pc.page.evaluate(([n, c, s]) => { $('snNome').value = n; $('snCargo').value = c; $('snS').value = s; $('snAdd').click(); }, [n, c, senhaDe(n)]); await pc.page.waitForFunction(n => SEG.meta.usuarios.some(u => u.nome === n), n);
+    await pc.page.evaluate(async n => { if (!$('modal').hidden) fecharJanela(); SEG.meta.usuarios.find(u => u.nome === n).trein = { _ok: 1, _pulou: 1, _vistas: trNiveis() }; if (nuvemAtiva() && NUV.sess) for (let i = 0; i < 60 && !((SEG.meta.nuvem.uids || {})[SEG.meta.usuarios.find(u => u.nome === n).id]); i++) await new Promise(r => setTimeout(r, 100)); salvarJa(); await _gravando; location.hash = '#painel'; }, n); E.pessoas[n] = c; E.anotar(pc, 'pessoa|' + n, c, null); },
+  async ligarNuvem(E, pc) { await pc.page.evaluate(s => nuvemAtivar(s), senhaDe(pc.quem)); E.cod = await pc.page.evaluate(() => nuvemCod()); },
+  async entrarPelaNuvem(E, pc, p) { const n = p.quem.toUpperCase(); await pc.page.evaluate(([n, s, c]) => nuvemPrimeiroAcesso(n, s, () => {}, c), [n, senhaDe(n), E.cod]); await pc.page.waitForSelector('#segS', { timeout: 20000 }); await FAZ.entrar(E, pc, p); },
+  async abrir(E, pc, p) { await E.abrirPagina(pc, p.tela); if (await E.naTelaDeSenha(pc)) { pc.quem = ''; if (p.quem) await FAZ.entrar(E, pc, p); } },
+  async fechar(E, pc) { if (pc.page) await pc.page.close({ runBeforeUnload: false }); pc.page = null; pc.quem = ''; },
+  async entrar(E, pc, p) { const n = p.quem.toUpperCase(), g = pc.page; await g.waitForSelector('#segS'); await g.selectOption('#segU', { label: n }); await g.focus('#segS'); await g.keyboard.type(p.senha || senhaDe(n)); await g.keyboard.press('Enter'); await g.waitForFunction(() => { const t = document.querySelector('#segTela'); return !t || t.hidden || /errada|Espere/.test(t.innerText); }, null, { timeout: 30000 });
+    if (await E.naTelaDeSenha(pc)) throw new Error(n + ' não entrou: ' + await g.evaluate(() => $('segMsg').textContent)); await E.pronto(pc); await g.waitForFunction(() => typeof S !== 'undefined' && !!S); pc.quem = n; await dorme(250); },
+  async travar(E, pc) { await pc.page.evaluate(() => segTravar()); await dorme(200); await pc.page.waitForSelector('#segS', { timeout: 20000 }); pc.quem = ''; },
+  async recarregar(E, pc, p) { const q = pc.quem; await pc.page.reload(); await E.pronto(pc); if (await E.naTelaDeSenha(pc)) { pc.quem = ''; if (q && p.entrar !== false) await FAZ.entrar(E, pc, { quem: p.quem || q }); } },
+  async internet(E, pc, p) { pc.net.on = p.ligada !== false; if (pc.page) await E.sinal(pc); },
+  async rede(E, pc, p) { ['atraso', 'perdeResposta', 'falhaDepois', 'status', 'onde'].forEach(k => { if (p.normal) delete pc.net[k]; if (p[k] !== undefined) pc.net[k] = p[k]; }); },
+  async atualizarApp(E, pc, p) { pc.raiz = !p.versao || p.versao === 'atual' ? E.raiz : versao(E.repo, p.versao === 'velha' ? E.op.velha || 'publicada' : p.versao); if (pc.page) await FAZ.recarregar(E, pc, p); },
+  async relogio(E, pc, p) { pc.torto = p.minutos * 60000; await E.acertarHora(pc); },
+  async passar(E, pc, p) { E.desvio += (p.horas || 0) * 3600e3 + (p.minutos || 0) * 60000; for (const x of Object.values(E.pcs)) await E.acertarHora(x);
+    // PC parado trava sozinho (10 min sem uso): a pessoa volta e digita a senha, como no turno
+    for (const x of Object.values(E.pcs)) { if (!x.page || !x.quem || p.entrar === false) continue; const q = x.quem, min = await x.page.evaluate(() => SEG.on ? SEG.meta.min || SEG_MIN : 1e9).catch(() => 0); if ((p.horas || 0) * 60 + (p.minutos || 0) <= min) continue;
+      await x.page.waitForSelector('#segS', { timeout: 20000 }); x.quem = ''; await dorme(150); await FAZ.entrar(E, x, { quem: q }); } },
+  async lancar(E, pc, p) { const c = E.chave(await FAZ.turno(E, pc), p), v = p.valor === undefined ? E.valorNovo(p) : p.valor, antes = await pc.page.evaluate(([c, v]) => window.__eq.por(c, v), [c, v]); E.anotar(pc, c, v, antes); return c + ' = ' + v; },
+  async apagar(E, pc, p) { const c = E.chave(await FAZ.turno(E, pc), p), antes = await pc.page.evaluate(c => window.__eq.por(c, null), c); E.anotar(pc, c, null, antes); return c; },
+  turno: (E, pc) => pc.page.evaluate(() => S.turno),
+  async pedido(E, pc, p) { return pc.page.evaluate(async d => { const b = $('exemplo'), h = b.hidden; b.hidden = false; b.click(); b.hidden = h; await new Promise(r => setTimeout(r, 400)); if (!$('modal').hidden) { const x = $('mbox').querySelector('.mbtn [data-mb="0"]'); if (x) x.click(); await new Promise(r => setTimeout(r, 300)); } if (d) { S.turno = d; S.turnoFixo = true; } mudou(); salvarJa(); await _gravando; return 'turno ' + S.turno + ' com ' + S.recs.length + ' linhas'; }, p.dia ? E.dia(p.dia) : null); },
+  async novoDia(E, pc) { const r = await pc.page.evaluate(async () => { const t = S.turno, n = S.recs.length; if (!n) return null; novoDia(); await _gravando; await _gravando; desenhar(); return { t, n }; }); if (r) E.anotar(pc, 'turno|' + r.t, String(r.n), null); return r ? 'fechou ' + r.t + ' (' + r.n + ' linhas)' : 'sem pedido: nada a fechar'; },
+  async drive(E, pc) { await pc.page.evaluate(async () => { if (typeof precisaBibliotecas === 'function') await precisaBibliotecas(); await conectarEEnviar(); }); const e = await pc.page.evaluate(() => drv.erro); return e ? 'erro: ' + e : E.N.arquivos(pc.conta).length + ' arquivo(s) no Drive de ' + pc.conta; },
+  /* restaurar um backup do Drive pela tela, como a pessoa faz (Cadastros → Backup → Restaurar) */
+  async restaurar(E, pc, p) { const L = E.N.arquivos(p.conta || pc.conta).filter(f => f.conteudo && new RegExp(p.arquivo || 'backup', 'i').test(f.name)).sort((a, b) => a.em < b.em ? 1 : -1), f = L[0]; if (!f) throw new Error('não há backup no Drive'); const t = path.join(os.tmpdir(), 'eq-' + process.pid + '-' + (++E.n) + '.json'); fs.writeFileSync(t, f.conteudo);
+    await pc.page.evaluate(() => { location.hash = '#cadastros'; cadAba = 'backup'; desenhar(); }); await pc.page.waitForSelector('#bkArq', { state: 'attached' }); await pc.page.setInputFiles('#bkArq', t); await pc.page.waitForFunction(() => !$('modal').hidden, null, { timeout: 15000 });
+    if (await pc.page.evaluate(() => !!$('sbS'))) { await pc.page.fill('#sbS', senhaDe(p.quem || 'CHEFE')); await pc.page.keyboard.press('Enter'); await pc.page.waitForFunction(() => !$('modal').hidden && !$('sbS'), null, { timeout: 20000 }); }
+    await pc.page.evaluate(() => { const b = [...$('mbox').querySelectorAll('.mbtn button')].find(x => /restaurar|substituir|trocar|juntar/i.test(x.textContent)); b.click(); }); await dorme(900); await pc.page.evaluate(() => _gravando); fs.unlinkSync(t); return f.name; },
+  /* as cópias que o app guarda sozinho no navegador (uma por dia) e a restauração por ali, pelo botão da tela */
+  async copias(E, pc) { await abaBackup(pc); return pc.page.evaluate(() => [...document.querySelectorAll('#bkLista tbody tr')].map(r => r.innerText.replace(/\s+/g, ' ').replace(/ Restaurar.*/, '')).join(' | ')); },
+  async restaurarCopia(E, pc, p) { await abaBackup(pc); const r = await pc.page.evaluate(q => { const l = [...document.querySelectorAll('#bkLista tbody tr')].filter(x => new RegExp(q, 'i').test(x.innerText)), b = l[0] && l[0].querySelector('[data-bkr]'); if (!b) return ''; b.click(); return l[0].innerText.replace(/\s+/g, ' ').slice(0, 80); }, p.quando || '.'); if (!r) throw new Error('não há cópia com "' + p.quando + '"');
+    await pc.page.waitForFunction(() => !$('modal').hidden); await pc.page.evaluate(() => [...$('mbox').querySelectorAll('.mbtn button')].find(x => /restaurar/i.test(x.textContent)).click()); await dorme(900); await pc.page.evaluate(() => _gravando); return r; },
+  async principal(E, pc) { await pc.page.evaluate(s => nuvemTornarPrincipal(s), senhaDe(pc.quem)); },
+  async baixarTudo(E, pc) { const q = pc.quem; await pc.page.evaluate(([n, s]) => nuvemBaixarTudo(n, s), [q, senhaDe(q)]); await dorme(900); await pc.page.waitForSelector('#segS', { timeout: 20000 }); pc.quem = ''; await FAZ.entrar(E, pc, { quem: q }); },
+  async tela(E, pc, p) { await pc.page.evaluate(t => { location.hash = '#' + t; }, p.tela.replace('#', '')); await dorme(300); },
+  async tecla(E, pc, p) { for (let i = 0; i < (p.vezes || 1); i++) await pc.page.keyboard.press(p.tecla); await dorme(80); return 'cursor em ' + await pc.page.evaluate(() => { const e = document.activeElement; return e ? (e.id || JSON.stringify(e.dataset) || e.tagName) + ' ' + String(e.value || e.textContent || '').slice(0, 60) : '-'; }); },
+  async digitar(E, pc, p) { await pc.page.keyboard.type(String(p.texto)); },
+  async focar(E, pc, p) { await pc.page.focus(p.em); },
+  async ver(E, pc, p) { return (await pc.page.evaluate(s => s ? [...document.querySelectorAll(s)].map(e => e.innerText).join(' | ') : window.__eq.texto(), p.em || '')).slice(0, p.letras || 600); },
+  async foto(E, pc, p) { const f = path.join(E.saida || os.tmpdir(), (p.nome || 'foto-' + pc.nome + '-' + (++E.n)) + '.png'); await pc.page.screenshot({ path: f }); return f; },
+  async conferir(E, pc, p) { let v; const fim = Date.now() + (p.espera || 0); do { v = await pc.page.evaluate(p.js); if (v) break; await dorme(200); } while (Date.now() < fim); if (!v) throw new Error('conferência falhou: ' + p.js); },
+  /* a pessoa é avisada? procura na tela de agora e nos avisos que já apareceram */
+  async avisou(E, pc, p) { const re = p.texto || 'nuvem', t = await pc.page.evaluate(() => window.__avisos.join('\n') + '\n' + window.__eq.texto()), ok = new RegExp(re, 'i').test(t); if (ok === (p.nao === true)) throw new Error(p.nao ? 'avisou sem precisar (' + re + ')' : 'ninguém foi avisado no PC ' + pc.nome + ' (procurei "' + re + '" na tela)'); },
+  async esperar(E, pc, p) { await dorme(p.ms || 1000); },
+  async assentar(E, pc, p) { const r = await E.assentar(p.ms); if (r.length) throw new Error('não assentou: ' + r.join(', ') + ' continua com envio ou recebimento parado'); },
+  async nadaSumiu(E, pc, p) { const P = await E.nadaSumiu(p.pcs); if (P.length) { E.problemas.push(...P); throw new Error(P.length + ' problema(s) no livro'); } return E.conta.certos + ' lançamento(s) em todos os PCs' + (E.conta.copia ? ', ' + E.conta.copia + ' na cópia com aviso' : ''); },
+  async iguais(E) { const P = await E.iguais(); if (P.length) throw new Error(P[0]); }
+};
+FAZ.turno = (E, pc) => pc.page.evaluate(() => S.turno);
+const abaBackup = async pc => { await pc.page.evaluate(() => { location.hash = '#cadastros'; cadAba = 'backup'; desenhar(); }); await pc.page.waitForSelector('#bkLista tbody tr', { timeout: 15000 }); };
+const SEM_PC = ['passar', 'assentar', 'nadaSumiu', 'iguais', 'esperar'];
+Equipe.prototype.acertarHora = async function (pc) { const v = this.desvio + pc.torto; await pc.ctx.addInitScript(v => { window.__desvio = v; }, v); if (pc.page) await pc.page.evaluate(v => { window.__desvio = v; }, v); };
+Equipe.prototype.dia = function (d) { return typeof d === 'string' ? d : iso(new Date(this.inicio - 3 * 3600e3)).slice(0, 8) + String(d).padStart(2, '0'); };
+Equipe.prototype.chave = function (turno, p) { const t = p.tipo || 'exp', L = String(p.loja || 1); return t === 'exp' ? 'exp|' + this.dia(p.dia || 1) + '|' + L + '|' + (p.campo || 'sep') : t === 'peso' ? 'peso|' + turno + '|' + (p.lote || 'L' + L) + '|' + (p.campo || 'H') : t === 'colab' ? 'colab|' + turno + '|' + L : t === 'cont' ? 'cont|' + this.dia(p.dia || 1) + '|' + L : t === 'div' ? 'div|' + (p.id || 'dteste' + L) : t === 'tara' ? 'tara|' + (p.cod || '9001') + '|' + (p.forn || 'FRIGO A') : 'pts|' + (p.regra || 'palSep'); };
+Equipe.prototype.valorNovo = function (p) { const n = this.n + 1, t = p.tipo || 'exp'; return t === 'exp' ? (/^(kg|lotes)$/.test(p.campo || '') ? 1000 + n : 'KLEBER ' + (100 + n)) : t === 'colab' ? 'KLEBER' + n : t === 'div' ? 'PRODUTO ' + n : t === 'tara' ? 1 + n / 1000 : t === 'pts' ? 1 + n / 100 : 100 + n; };
+async function passo(E, p) {
+  if (p.juntos) { const r = await Promise.allSettled(p.juntos.map(x => passo(E, x))), ruim = r.find(x => x.status === 'rejected'); if (ruim) throw ruim.reason; return r.map(x => x.value).filter(Boolean).join(' · '); }
+  const f = FAZ[p.faz]; if (!f) throw new Error('passo desconhecido: ' + p.faz); const pc = E.pcs[p.pc]; if (!pc && SEM_PC.indexOf(p.faz) < 0) throw new Error('PC desconhecido: ' + p.pc);
+  if (pc && !pc.page && ['abrir', 'fechar', 'internet', 'rede', 'atualizarApp', 'relogio'].indexOf(p.faz) < 0) await E.abrirPagina(pc); return f(E, pc, p);
+}
+const nome = p => p.juntos ? 'AO MESMO TEMPO: ' + p.juntos.map(nome).join(' + ') : (p.pc ? p.pc + ': ' : '') + p.faz + Object.keys(p).filter(k => ['pc', 'faz', 'nota', 'conhecido'].indexOf(k) < 0).map(k => ' ' + k + '=' + JSON.stringify(p[k])).join('');
+
+/** Roda um roteiro. Continua depois de um passo de conferência que falha; para se um passo de ação falhar. */
+async function rodar(R, op) {
+  const E = new Equipe(Object.assign({}, op, { regras: (R.nuvem || {}).regras, inicio: R.inicio, equipe: R.equipe })), linhas = [], falhas = []; E.saida = op.saida; let erroRobo = '';
+  try { await E.comecar(R.pcs); for (const p of R.passos) { const t0 = Date.now(); try { const r = await passo(E, p); linhas.push({ p: nome(p), ok: true, r: r || '', ms: Date.now() - t0 }); }
+      catch (e) { const conf = /^(conferir|avisou|assentar|nadaSumiu|iguais)$/.test(p.faz); linhas.push({ p: nome(p), ok: false, r: String(e.message).split('\n')[0], ms: Date.now() - t0 }); falhas.push(linhas.length + '. ' + nome(p).slice(0, 90) + ' → ' + String(e.message).split('\n')[0]); if (!conf) { erroRobo = String(e.message).split('\n')[0]; break; } } } }
+  catch (e) { erroRobo = String(e.stack || e).slice(0, 600); }
+  const erros = Object.values(E.pcs).flatMap(pc => pc.erros.map(e => pc.nome + ': ' + e)); await E.fim(); if (erros.length) falhas.push('erro do app: ' + [...new Set(erros)].slice(0, 3).join(' | '));
+  return { nome: R.nome, resultado: erroRobo ? 'ERRO' : falhas.length ? 'FALHOU' : 'PASSOU', erroRobo, falhas, problemas: E.problemas.map(frase), brutos: E.problemas, linhas, lancamentos: E.livro.length, livro: E.livro, recusas: E.N.recusas, diario: E.N.diario };
+}
+function rastro(R, X) { return '# ' + R.nome + '\n\n' + (R.objetivo || '') + '\n\n**' + X.resultado + '** · ' + X.lancamentos + ' lançamentos no livro\n\n' + (X.problemas.length ? '## O que se perdeu\n' + X.problemas.map(x => '- ' + x).join('\n') + '\n\n' : '') + '| # | Passo | Resultado |\n|---|---|---|\n' + X.linhas.map((l, i) => '| ' + (i + 1) + ' | ' + l.p.replace(/\|/g, '/') + ' | ' + (l.ok ? 'ok ' : '**FALHOU** ') + l.r.replace(/\|/g, '/').replace(/\n/g, ' ') + ' |').join('\n') + '\n\n## Livro\n' + X.livro.map(e => e.n + '. ' + e.quem + ' (' + e.pc + ') ' + e.chave + ' = ' + e.valor + (e.antes !== null ? ' (via ' + e.antes + ')' : '')).join('\n') + '\n\n## Gravações na nuvem\n' + X.diario.map(d => d.pc + ':' + d.k).join(' · ') + (X.recusas.length ? '\n\n## Recusas das regras\n' + X.recusas.slice(0, 20).join('\n') : '') + '\n'; }
+
+/* ---------------- sorteio: roteiros ao acaso ---------------- */
+function sorteador(s) { let x = (s * 2654435761) >>> 0 || 1; return n => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x % n; }; }
+function inventar(semente, i, velha) {
+  const r = sorteador(semente * 1000 + i + 1), um = L => L[r(L.length)], PCS = ['trabalho', 'casa', 'tablet'], gente = ['CHEFE', 'MARTA', 'JONAS'], quem = { trabalho: 'CHEFE', casa: um(gente), tablet: um(gente) }, lig = { trabalho: 1, casa: 1, tablet: 1 }, dentro = { trabalho: 1, casa: 1, tablet: 1 }, P = [];
+  const base = [{ pc: 'trabalho', faz: 'criarLogin', quem: 'CHEFE' }, { pc: 'trabalho', faz: 'criarPessoa', nome: 'MARTA', cargo: 'encarregado' }, { pc: 'trabalho', faz: 'criarPessoa', nome: 'JONAS', cargo: 'conferente' }, { pc: 'trabalho', faz: 'lancar', dia: 1 }, { pc: 'trabalho', faz: 'ligarNuvem' }, { pc: 'casa', faz: 'entrarPelaNuvem', quem: quem.casa }, { pc: 'tablet', faz: 'entrarPelaNuvem', quem: quem.tablet }, { faz: 'assentar' }];
+  const lanca = pc => { const t = um(['exp', 'exp', 'exp', 'peso', 'colab', 'cont', 'div', 'tara', 'pts']); return { pc, faz: 'lancar', tipo: t, dia: 1 + r(6), loja: 1 + r(3), campo: t === 'exp' ? um(['sep', 'kg', 'cTot']) : t === 'peso' ? um(['H', 'I']) : undefined, id: t === 'div' ? 'dt' + r(6) : undefined, forn: t === 'tara' ? um(['FRIGO A', 'FRIGO B']) : undefined }; }, limpo = o => { Object.keys(o).forEach(k => o[k] === undefined && delete o[k]); return o; };
+  for (let k = 0; k < 14 + r(8); k++) { const pc = um(PCS), a = r(100);
+    if (!dentro[pc]) { P.push({ pc, faz: 'abrir', quem: quem[pc] }); dentro[pc] = 1; continue; }
+    if (a < 46) P.push(limpo(lanca(pc))); else if (a < 54) P.push({ juntos: [limpo(lanca('trabalho')), limpo(lanca('casa'))].filter(x => dentro[x.pc]) }); else if (a < 66) { lig[pc] = !lig[pc]; P.push({ pc, faz: 'internet', ligada: !!lig[pc] }); }
+    else if (a < 74) { P.push({ pc, faz: 'fechar' }); dentro[pc] = 0; } else if (a < 80) P.push({ pc, faz: 'recarregar' }); else if (a < 85) P.push({ faz: 'assentar' }); else if (a < 89) P.push(um([{ pc, faz: 'rede', atraso: 300 }, { pc, faz: 'rede', perdeResposta: true }, { pc, faz: 'rede', falhaDepois: r(4) }, { pc, faz: 'rede', status: 503 }])); else if (a < 93) P.push({ pc, faz: 'rede', normal: true }); else if (a < 96) P.push({ pc, faz: 'relogio', minutos: um([-30, 20, 0]) }); else if (a < 98) P.push({ faz: 'passar', minutos: 20 + r(90) }); else P.push(limpo({ pc, faz: 'apagar', tipo: 'exp', dia: 1 + r(6), loja: 1 + r(3), campo: 'sep' })); }
+  const fim = PCS.flatMap(pc => [{ pc, faz: 'rede', normal: true }, { pc, faz: 'internet', ligada: true }]).concat(PCS.filter(pc => !dentro[pc]).map(pc => ({ pc, faz: 'abrir', quem: quem[pc] })), [{ faz: 'assentar', ms: 40000 }, { faz: 'nadaSumiu' }, { faz: 'iguais' }]);
+  return { nome: 'sorteio ' + semente + '/' + i, pcs: { trabalho: {}, casa: velha && r(2) ? { versao: 'velha' } : {}, tablet: {} }, base, meio: P, fim };
+}
+const montar = T => Object.assign({}, T, { passos: T.base.concat(T.meio, T.fim) });
+/** Tira passos enquanto a mesma falha continuar aparecendo: sobra o caminho curto que mostra o defeito. */
+async function encurtar(T, X, op, ate) { const tipo = x => x.resultado === 'ERRO' ? 'ERRO' : (x.brutos[0] || {}).t || x.falhas[0].replace(/^\d+\. /, '').slice(0, 24), alvo = tipo(X); let M = T.meio.slice(), melhor = X;
+  for (let tam = Math.ceil(M.length / 2); tam >= 1 && Date.now() < ate; tam = tam === 1 ? 0 : Math.ceil(tam / 2)) for (let i = 0; i < M.length && Date.now() < ate;) { const m = M.slice(0, i).concat(M.slice(i + tam)), x = await rodar(montar(Object.assign({}, T, { meio: m })), op); if (x.resultado !== 'PASSOU' && x.resultado === X.resultado && tipo(x) === alvo) { M = m; melhor = x; } else i += tam; }
+  return { T: Object.assign({}, T, { meio: M }), X: melhor }; }
+
+module.exports = { rodar, rastro, inventar, montar, encurtar, versao, frase, Equipe, FAZ };

@@ -1,6 +1,6 @@
 # Regras comuns do Tribunal
 
-Todo papel (Testador, Juiz, Auditor, Inovador, Diabo, Red Team) lê isto antes de começar.
+Todo papel (Testador, Juiz, Auditor, Inovador, Diabo, Red Team, Gestor, Equipe, CEO) lê isto antes de começar.
 Os comandos abaixo rodam na raiz do repositório. Escreva sempre o caminho inteiro do script:
 variáveis do shell não passam de um comando para o outro.
 
@@ -22,6 +22,8 @@ variáveis do shell não passam de um comando para o outro.
 - Estado na página: `S` (dados do dia) e `M` (cadastros). Números em formato brasileiro (`312,5`).
 - **Como cada coisa deveria funcionar** está em `claude/app_p2_decisoes.md`: o histórico de versões
   e as decisões do dono. É a referência do "esperado". Se o app faz diferente do que está lá, é achado.
+- **Mais de um PC usa os mesmos dados** (o do trabalho, o de casa), cada um com a sua cópia, sincronizados pela nuvem. O que
+  passa de um para o outro se testa com `robo.cjs equipe` ([equipe.md](equipe.md)), nunca com a nuvem de verdade.
 - Quem usa: o dono (supervisor, não programador) e a equipe do turno, de noite, com pressa, num PC
   dividido por várias pessoas, quase sempre com teclado.
 
@@ -34,7 +36,7 @@ variáveis do shell não passam de um comando para o outro.
    `.tribunal/privado/` (fora do git), e o `memoria.cjs` já faz isso sozinho com achados do tipo
    `seguranca`. Não escreva esse detalhe em cenário, relatório de rodada, mensagem de commit ou
    comentário de código. A saída de `memoria.cjs ver S-…` mostra o privado: não cole em arquivo versionado.
-3. **Papel de teste não corrige o app.** Testador, Juiz, Auditor, Inovador, Diabo e Red Team só leem
+3. **Papel de teste não corrige o app.** Testador, Juiz, Auditor, Inovador, Diabo, Red Team, Gestor, Equipe e CEO só leem
    o código e registram. Quem mexe no código é o orquestrador, quando o fluxo manda.
 
 ## Evidência
