@@ -203,7 +203,7 @@ svg.ch{width:100%;height:auto;display:block}.ch text{fill:var(--mute);font-size:
 .cal .vz{border:0;background:none;min-height:0}
 @media(max-width:1200px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.xsplit{grid-template-columns:minmax(0,1fr)}.pn{position:static}.quick{grid-template-columns:1fr 1fr}}
 @media(max-width:1100px){.v3,.v4,.grid2{grid-template-columns:minmax(0,1fr)}.plist{flex-direction:row;overflow:auto;max-height:none}.plist button{flex:none}}
-@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;padding:12px}.side>.tag,.nav h4,.side .foot{display:none}.nav{flex-direction:row;flex-wrap:wrap}.ih{grid-template-columns:auto minmax(0,1fr)}.tabs .in{width:100%;margin:0}main>section{padding:16px}.topbar{padding:0 16px}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.ih{grid-template-columns:auto minmax(0,1fr)}.tabs .in{width:100%;margin:0}main>section{padding:16px}}
 @media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.sheetwrap{padding:10px}.quick{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .kpi.k2{flex-direction:column;justify-content:flex-start}.kpi.k2 i{font-style:normal;font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -237,7 +237,7 @@ html.ab .app{visibility:hidden}
 #abrindo b{font:700 26px Inter,system-ui,sans-serif;letter-spacing:.6px;color:#fff}#abrindo b i{font-style:normal;color:#E0A030}
 #abrindo span{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:#E0A030;animation:abr 0.9s linear infinite}
 @keyframes abr{to{transform:rotate(360deg)}}html:not(.ab) #abrindo{display:none}
-@media(max-width:860px){.menutog{display:none}}
+.gavFone,.gavFundo{display:none}
 .lt.peso .in{width:72px;padding:3px 6px}.lt.peso td,.lt.peso th{padding-left:6px;padding-right:6px}.lt.peso th{white-space:normal;line-height:1.2;vertical-align:bottom}.lt.peso td.w{min-width:170px}
 .sheet.pdfprev{width:auto;min-height:0;padding:0;background:none;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:18px}.sheet.pdfprev .pg{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}.sheet.pdfprev canvas{background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.25);max-width:100%;height:auto!important}.sheet.pdfprev figcaption{font-size:12px;color:var(--mute)}
 .puxa{border:1px solid var(--line);border-radius:8px;background:var(--pane2);padding:10px 12px}.puxa .pxh{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:8px}.puxa .pxh b{align-self:center;margin-right:6px}.puxa .pxc{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}@media(max-width:900px){.puxa .pxc{grid-template-columns:minmax(0,1fr)}}.puxa .pxl{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:6px;background:var(--pane)}.puxa .pxl .lt td,.puxa .pxl .lt th{padding:4px 6px;font-size:12px}.puxa tr.sel td{background:var(--accSoft)}.puxa .pxp{display:flex;flex-direction:column;gap:6px;font-size:12.5px}.puxa .pxg{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.puxa .pxg .hint{width:100%}.puxa .ac{border:1px solid var(--line);background:var(--pane);border-radius:6px;padding:2px 8px;font-size:12px;color:var(--ink2)}.puxa .ac.on{background:var(--okSoft);border-color:var(--ok);color:var(--ok);font-weight:600}
@@ -426,5 +426,30 @@ input.in[aria-invalid="true"]{border-color:#c62828;box-shadow:0 0 0 2px rgba(198
 #v-peso .tw,#v-cadastros .tw{max-height:72vh;overflow:auto}
 #v-peso .tw thead th,#v-cadastros .tw thead th{position:sticky;top:0;z-index:2;background:var(--pane)}
 
-/* celular: o menu vira uma faixa que arrasta para o lado, em vez de ocupar meia tela */
-@media(max-width:600px){.nav{flex-wrap:nowrap;overflow-x:auto}.nav>*{flex:none}.topbar{flex-wrap:wrap;height:auto}}
+/* celular (pedido do dono, 27/12): todas as telas num menu que abre do lado, barra de cima numa linha só e campos do tamanho do dedo */
+@media(max-width:860px){
+.side{position:fixed;inset:0 auto 0 0;width:min(310px,86vw);height:100vh;height:100dvh;z-index:70;padding:14px 12px calc(14px + env(safe-area-inset-bottom));transform:translateX(-105%);visibility:hidden;transition:transform .18s ease,visibility 0s .18s;overscroll-behavior:contain}
+.app.gaveta .side{transform:none;visibility:visible;box-shadow:8px 0 28px rgba(0,0,0,.4);transition:transform .18s ease}
+.app.gaveta .gavFundo{display:block;position:fixed;inset:0;z-index:65;background:rgba(8,14,26,.5)}
+.nav a{min-height:44px;font-size:15px}.nav h4{font-size:12px}
+.gavFone{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 4px 4px;margin-top:10px;border-top:1px solid rgba(255,255,255,.12)}
+.gavFone button{min-height:44px;border:1px solid rgba(255,255,255,.22);border-radius:8px;background:transparent;color:var(--sideInk);font:inherit;font-size:14px;padding:6px 8px}.gavFone button[hidden]{display:none}
+.topbar{height:56px;padding:0 8px;gap:8px;flex-wrap:nowrap}.topbar .sp,.topbar .cpTog,.topbar .trAj,.topbar .temaTog,.topbar #instApp,.topbar #bkPede,.topbar .who{display:none}
+.menutog,.topbar .qkBt{width:44px;height:44px;flex:none}.topbar .qkBt{justify-content:center;padding:0;font-size:0;gap:0}.topbar .qkBt svg{width:20px;height:20px}.topbar .qkBt kbd{display:none}
+.crumb{flex:1;font-size:0}.crumb b{font-size:16px}
+.topbar .bt.pri{height:40px;max-width:42vw;overflow:hidden;text-overflow:ellipsis;font-size:13px;padding:0 10px}#nuvPede:not([hidden])~#drvPede{display:none}
+main>section{padding:14px 12px 28px}
+main input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),main select,main textarea,#modal input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),#modal select,#modal textarea{min-height:40px;font-size:16px}
+main input[type=checkbox],main input[type=radio],#modal input[type=checkbox],#modal input[type=radio]{min-width:22px;min-height:22px}
+main .bt,#modal .bt,.tabs button,.seg button{min-height:42px}
+.tw{-webkit-overflow-scrolling:touch}
+.ptDet thead{display:none}.ptDet tr{display:grid;grid-template-columns:minmax(0,1fr) 96px;border-bottom:1px solid var(--line2)}.ptDet .ptGrT{display:block}.ptDet .ptGrT td{display:block;white-space:normal}
+.ptDet tr:not(.ptGrT) td{white-space:normal;border:0;padding:6px 12px}.ptDet tr:not(.ptGrT) td:nth-child(3),.ptDet tr:not(.ptGrT) td:nth-child(4){padding-top:0}.ptDet td:nth-child(4)::before{content:"padrão "}.ptDet tr:not(.ptGrT) td:nth-child(5){grid-column:1/-1;padding-top:0}.ptDet input.in{width:72px!important}
+.lt.ex{min-width:900px}
+:where(.lt.ex,.lt.peso,.lt.sepL) :where(td){background:var(--pane)}
+.lt.ex td:first-child,.lt.ex th:first-child{position:sticky;left:0}.lt.ex td:first-child,.lt.peso td:nth-child(3):not([colspan]),.lt.sepL td:nth-child(3):not([colspan]){z-index:2}.lt.ex td:first-child{box-shadow:1px 0 0 var(--line);border-radius:0}.lt.ex th:first-child,.lt.peso th:nth-child(3),.lt.sepL th:nth-child(3){z-index:3}.lt.ex tr.al td:first-child{background:color-mix(in srgb,var(--bad) 7%,var(--pane))}
+.lt.peso td:nth-child(3):not([colspan]),.lt.peso th:nth-child(3),.lt.sepL td:nth-child(3):not([colspan]),.lt.sepL th:nth-child(3){position:sticky;left:0;min-width:0;width:132px;max-width:132px;white-space:normal;box-shadow:1px 0 0 var(--line)}
+.acTab thead{display:none}.acTab tr{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;padding:8px 12px;border-bottom:1px solid var(--line2)}.acTab .acGr{display:block;padding:0}.acTab .acGr td{display:block}
+.acTab tr:not(.acGr) td{border:0;padding:4px 0;white-space:normal}.acTab tr:not(.acGr) td:first-child{grid-column:1/-1}.acTab td[data-c]::before{content:attr(data-c);display:block;font-size:12px;color:var(--mute);margin-bottom:2px}.acTab select.in{width:100%}
+}
+@media(max-width:860px) and (prefers-reduced-motion:reduce){.side{transition:none}}

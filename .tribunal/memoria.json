@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T13:54:16.615Z",
+ "atualizado": "2026-12-27T14:02:11.763Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -25549,6 +25549,36 @@
      "nota": "registrado"
     }
    ]
+  },
+  {
+   "id": "F-494",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Turno só com anotações (sem pedido ainda) era trocado sem guardar cópia",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2026-12-27T14:00:11.047Z",
+   "atualizado": "2026-12-27T14:02:11.762Z",
+   "historico": [
+    {
+     "quando": "2026-12-27T14:00:11.047Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-27T14:02:11.762Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "turnos.js: as anotações do turno contam como dado; o turno sorteado 2003/11 passou e há teste automático novo"
+    }
+   ],
+   "evidencia": "equipe sorteio --semente 2003 --so 11 --inteiro --velha publicada (falhou 3 de 3 antes, passou depois); teste automático novo em teste/testes.js",
+   "sugestao": "Contar as anotações como dado do turno (turnos.js)"
   }
  ],
  "decisoes": [

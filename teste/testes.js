@@ -513,6 +513,10 @@
     return igual([[null, [], 'x', { banco: 5 }, { banco: { 1: {} } }, { banco: {}, exp: [] }].map(v => jtFormato('cad', v, cad)), jtFormato('cad', cop(cad), cad), jtFormato('cad', { banco: {} }, cad), jtFormato('dia', dia, dia), jtFormato('dia', { recs: null }, dia) || jtFormato('dia', { recs: [null] }, dia), jtFormato('seg', { id: 1, usuarios: U }, { id: 1 }), jtFormato('seg', { id: 1, usuarios: [{ id: 'a', dek: 'd' }] }, { id: 1 }) || jtFormato('seg', { id: 2, usuarios: U }, { id: 1 }), jtFormato('turnos-2026-12', [{ id: 1 }]), jtFormato('turnos-2026-12', {})],
       [[false, false, false, false, false, false], true, true, true, false, true, false, true, false]); });
 
+  await caso('Turno só com anotações (antes de o pedido chegar) também é guardado antes de ser trocado', async () => {
+    const antes = S; try { S = diaNovo(); const vazio = turnoTemDados(S), nada = await guardarTurno('teste vazio'); S.turno = '2026-12-08'; S.colab = { 1: '' }; const branco = turnoTemDados(S); S.colab = { 1: 'KLEBER' }; await guardarTurno('teste anotação');
+      const x = (await turnosLer()).find(t => t.motivo === 'teste anotação'); return igual([vazio, nada, branco, x && x.turno, x && x.S.colab, x && x.linhas], [false, false, false, '2026-12-08', { 1: 'KLEBER' }, 0]); } finally { S = antes; } });
+
   /* ---------- Relatório e armazenamento ---------- */
   await caso('Relatório: o PDF colorido do dia é gerado', () => { const per = { id: '2026-11-02', nome: 'Segunda-feira, 02/11/2026', datas: ['2026-11-02'] }; const doc = relatorioPdf('dia', per, null); return { ok: !!doc && doc.getNumberOfPages() >= 1, det: doc ? doc.getNumberOfPages() + ' página(s)' : 'sem PDF' }; });
   await caso('Segurança: os testes usam bancos separados e não fazem backup', () => ({ ok: DB_DADOS === 'noxp2-dados-testes' && BK_DB === 'noxp2-backup-testes' && !bkEstado.pasta, det: DB_DADOS + ' · ' + BK_DB }));

@@ -97,9 +97,12 @@ function criarCena() {
     alvo.set(0, maxH * 0.45, 0); R = Math.max(2.6, Math.hypot(sz.x, maxH, sz.z) * 1.35); th = 0.75; ph = 1.05; R0 = R; draw();
   }
   let drag = null;
-  st.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; st.setPointerCapture(e.pointerId); });
-  st.addEventListener('pointermove', e => { if (!drag) return; th -= (e.clientX - drag.x) * 0.008; ph = Math.min(1.45, Math.max(0.05, ph - (e.clientY - drag.y) * 0.006)); drag = { x: e.clientX, y: e.clientY }; draw(); });
-  st.addEventListener('pointerup', () => { drag = null; }); st.addEventListener('pointercancel', () => { drag = null; });
+  const dedos = new Map(), abre = () => { const [a, b] = [...dedos.values()]; return Math.hypot(a.x - b.x, a.y - b.y); }; let pinca = 0;   // dois dedos aproximam ou afastam
+  st.addEventListener('pointerdown', e => { dedos.set(e.pointerId, { x: e.clientX, y: e.clientY }); pinca = dedos.size === 2 ? abre() : 0; drag = { x: e.clientX, y: e.clientY }; st.setPointerCapture(e.pointerId); });
+  st.addEventListener('pointermove', e => { if (!drag) return; if (dedos.has(e.pointerId)) dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (dedos.size === 2) { const d = abre(); if (pinca && d) { R = Math.min(Math.max(120, R0 * 3), Math.max(1.2, R * pinca / d)); draw(); } pinca = d; return; }
+    th -= (e.clientX - drag.x) * 0.008; ph = Math.min(1.45, Math.max(0.05, ph - (e.clientY - drag.y) * 0.006)); drag = { x: e.clientX, y: e.clientY }; draw(); });
+  ['pointerup', 'pointercancel'].forEach(n => st.addEventListener(n, e => { dedos.delete(e.pointerId); pinca = 0; const r = [...dedos.values()][0]; drag = r ? { x: r.x, y: r.y } : null; }));
   st.addEventListener('wheel', e => { e.preventDefault(); R = Math.min(Math.max(120, R0 * 3), Math.max(1.2, R * (e.deltaY > 0 ? 1.1 : 0.9))); draw(); }, { passive: false });
   // F-132 (24/12): o mesmo pelo teclado, com o cursor no desenho — setas giram, + e − aproximam/afastam, 0 volta ao começo
   let R0 = 4; st.tabIndex = 0; st.setAttribute('role', 'application'); st.setAttribute('aria-label', 'Desenho 3D dos pallets. Setas giram, mais e menos aproximam e afastam, zero volta ao começo.'); st.title = 'Teclado: setas giram · + e − aproximam e afastam · 0 volta';

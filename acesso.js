@@ -97,7 +97,7 @@ function acCargosHtml() {
   const C = acCargos();
   return '<div class="card pad" style="margin-bottom:14px"><h3>Cargos e permissões</h3><p class="hint" style="margin:4px 0 0">Escolha, para cada cargo, o que a pessoa <b>não vê</b>, <b>só vê</b> (abre e imprime, sem mudar nada) ou <b>vê e mexe</b>. Quem tem o cargo recebe isso ao entrar. Para mudar só uma pessoa, use <b>Permissões</b> na aba Pessoas. O administrador vê e mexe em tudo.' + (SEG.on ? '' : ' <b>Vale depois de ativar o login.</b>') + '</p>' +
     '<div class="bar" style="margin:10px 0 0"><button class="bt" id="acPadrao">Voltar ao padrão do app</button></div></div>' +
-    acTabela(AC_CARGO_NOMES.map(c => '<th>' + esc(c[1]) + '</th>').join(''), f => AC_CARGO_NOMES.map(c => '<td>' + acSel('data-acc="' + c[0] + '|' + f[0] + '"', Math.min(f[3], Number(C[c[0]][f[0]]) || 0), f[3]) + '</td>').join(''));
+    acTabela(AC_CARGO_NOMES.map(c => '<th>' + esc(c[1]) + '</th>').join(''), f => AC_CARGO_NOMES.map(c => '<td data-c="' + esc(c[1]) + '">' + acSel('data-acc="' + c[0] + '|' + f[0] + '"', Math.min(f[3], Number(C[c[0]][f[0]]) || 0), f[3]) + '</td>').join(''));
 }
 /** Janela de permissões de uma pessoa: começa igual ao cargo; o que for diferente fica marcado. */
 function acPessoa(u) {
