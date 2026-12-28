@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 28/12/2026, 18:32 · app v0.29.46 · ciclo 2 · 537 achado(s), 34 decisão(ões), 727 teste(s) salvos
+Atualizada em 28/12/2026, 19:06 · app v0.29.46 · ciclo 2 · 538 achado(s), 34 decisão(ões), 727 teste(s) salvos
 
 ## Onde paramos
 
@@ -10,7 +10,7 @@ Atualizada em 28/12/2026, 18:32 · app v0.29.46 · ciclo 2 · 537 achado(s), 34 
 - **Última fechada:** C2-R01 · Reteste da v0.29.41 às cegas e dos consertos. A perda do turno ao sair na tela de entrar foi publicada na v0.29.42; as outras correções (v0.29.43 e v0.29.44) estão na branch de trabalho, à espera do dono. Bateria: 607 de 633 passam; 23 falhas já registradas no app.
 - **Rodadas do Tribunal no ciclo:** 1 de 10 · próxima: R02 (Pedidos de atacado + Empilhador + Separação das lojas)
 
-## Corrigidos aguardando re-teste (167)
+## Corrigidos aguardando re-teste (168)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -155,6 +155,7 @@ Atualizada em 28/12/2026, 18:32 · app v0.29.46 · ciclo 2 · 537 achado(s), 34 
 | F-505 | média | Controle de pedidos | não funciona como deveria | Controle de pedidos: lote pesado sem internet antes de o turno fechar em outro aparelho continua 'Falta pesar', embora Expedição e Memória já tenham o peso | corrigido | C2-R02 |
 | F-506 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Conferir (dois PCs mudaram o mesmo lugar): mostra '…' no lugar do que saiu, texto cru da nota com várias linhas e peso com ponto no lugar da vírgula | corrigido | C2-R02 |
 | F-513 | média | Folhas e PDFs | navegação por teclado | Folhas: o quadro 'Ficou de fora' entrou entre a escolha da loja e o Baixar; loja, Tab, Enter leva à Triagem em vez de baixar | corrigido | C2-R02 |
+| F-515 | média | Folhas e PDFs | navegação por teclado | Folhas: o quadro 'Ficou de fora' entrou entre 'Baixar PDF do dia' e 'Identificação do turno', e o Enter de costume levava à Triagem | corrigido | C2-R02 |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | corrigido | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | corrigido | C1-R01 |
 | F-022 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | layout / visual | Caminho no alto mostra pedaço do contador do menu: 'Turno / Empilhador 0/' e 'Turno / Pesagem 0/' | corrigido | C1-R01 |

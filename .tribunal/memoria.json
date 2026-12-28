@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-28T21:32:47.395Z",
+ "atualizado": "2026-12-28T22:06:03.485Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -26277,6 +26277,35 @@
     }
    ],
    "evidencia": "PDF da folha gerado em 28/12 com BISTECA FIXA KG: 'Qtde ALTERADA 45 un, Pedido 40 un, Un/cx 10 / 15'."
+  },
+  {
+   "id": "F-515",
+   "tipo": "teclado",
+   "tela": "folhas",
+   "titulo": "Folhas: o quadro 'Ficou de fora' entrou entre 'Baixar PDF do dia' e 'Identificação do turno', e o Enter de costume levava à Triagem",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2026-12-28T22:06:03.389Z",
+   "atualizado": "2026-12-28T22:06:03.485Z",
+   "historico": [
+    {
+     "quando": "2026-12-28T22:06:03.389Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-28T22:06:03.485Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Quadro movido para depois do botão Identificação (index.html). T-155 e T-719 passam."
+    }
+   ],
+   "evidencia": ".tribunal/cenarios/C1-R04/folhas-caminho.json (T-155): falhava, passou a passar; 58 testes que usam Folhas passaram."
   }
  ],
  "decisoes": [
