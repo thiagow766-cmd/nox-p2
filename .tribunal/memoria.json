@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-27T18:04:05.184Z",
+ "atualizado": "2026-12-28T20:39:12.976Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -25264,7 +25264,7 @@
    "origem": "usuario",
    "rodada": null,
    "criado": "2026-12-27T11:00:49.586Z",
-   "atualizado": "2026-12-27T12:02:59.708Z",
+   "atualizado": "2026-12-28T20:39:12.976Z",
    "historico": [
     {
      "quando": "2026-12-27T11:00:49.586Z",
@@ -25285,6 +25285,12 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "juntar.js + nuvem.js: os dois lados se somam, gravação só vale se a nuvem está como este PC viu; lote de dias nunca some. Cenários .tribunal/cenarios/equipe/*.json (12) e 30 turnos sorteados sem perda; publicada: 5 de 5 sorteios falham."
+    },
+    {
+     "quando": "2026-12-28T20:39:12.976Z",
+     "status": "corrigido",
+     "por": "claude",
+     "nota": "28/12: PC do trabalho recuperado pelo caminho baixar backup sem internet, ligar, restaurar. No Drive, o Controle de pedidos reenviado hoje vai até 23/12 e o backup tem o tamanho dos de 23 e 24/12. A nuvem não dá para conferir daqui."
     }
    ],
    "detalhe": "Relato do dono (27/12): no PC pessoal a Expedição vai só até o dia 14; o PC do trabalho deve ter até o turno de 23 para 24. Simulado com nuvem de mentira na v0.29.45: trabalho com 24 dias e sem acesso à nuvem; o PC pessoal baixa 14 dias e, só de abrir e entrar, já grava dia, cad e seg na nuvem com hora nova; quando o trabalho entra com a nuvem de volta, nuvemPuxar troca o cadastro inteiro e fica com 14 dias, sem aviso. Com 700 ms ou 2 s de demora na internet, o PC atrasado também apaga da nuvem os dias que o trabalho já tinha mandado.",
@@ -26105,7 +26111,7 @@
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2026-12-27T15:49:49.115Z",
-   "atualizado": "2026-12-27T18:04:05.184Z",
+   "atualizado": "2026-12-28T20:39:12.874Z",
    "historico": [
     {
      "quando": "2026-12-27T15:49:49.115Z",
@@ -26132,6 +26138,12 @@
      "status": "corrigido",
      "por": "claude",
      "nota": "Publicado em 27/12/2026 na v0.29.45.2, a pedido do dono, junto com a pasta Segurança do Drive."
+    },
+    {
+     "quando": "2026-12-28T20:39:12.874Z",
+     "status": "corrigido",
+     "por": "claude",
+     "nota": "28/12: no Drive de verdade, a v0.29.45.2 criou a pasta Segurança com duas cópias completas (17:34 e 17:37)."
     }
    ],
    "detalhe": "O registro da hora do envio chamava a gravação normal, que marca 'mudou' e agenda outro envio em 30 s; esse envio registra a hora de novo, e assim por diante enquanto o acesso ao Google vale (cerca de 1 h por clique). Está no app publicado (v0.29.45).",
