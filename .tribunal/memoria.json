@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-28T20:39:12.976Z",
+ "atualizado": "2026-12-28T21:32:47.395Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -26256,6 +26256,27 @@
    "obtido": "abre a Triagem",
    "evidencia": "T-156 passava e passou a falhar",
    "sugestao": "quadro depois dos dois botões"
+  },
+  {
+   "id": "F-514",
+   "tipo": "layout",
+   "tela": "folhas",
+   "titulo": "Folha de separação escreve 'un' no produto de peso fixo, e a Triagem escreve 'kg' para o mesmo número",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2026-12-28T21:32:47.395Z",
+   "atualizado": "2026-12-28T21:32:47.395Z",
+   "historico": [
+    {
+     "quando": "2026-12-28T21:32:47.395Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    }
+   ],
+   "evidencia": "PDF da folha gerado em 28/12 com BISTECA FIXA KG: 'Qtde ALTERADA 45 un, Pedido 40 un, Un/cx 10 / 15'."
   }
  ],
  "decisoes": [
@@ -26638,6 +26659,17 @@
    "texto": "A cada envio ao Google Drive, um backup completo novo em NOX P2 / Segurança, que o app nunca troca nem apaga (pedido do dono em 27/12/2026; detalhe em claude/app_p2_decisoes.md).",
    "por": "dono",
    "motivo": "",
+   "ref": [],
+   "rodada": "C2-R02"
+  },
+  {
+   "id": "D-034",
+   "data": "2026-12-28T21:32:47.106Z",
+   "criado": "2026-12-28T21:32:47.106Z",
+   "atualizado": "2026-12-28T21:32:47.106Z",
+   "texto": "Produto com dois fornecedores na mesma noite (Peso, Unitário e peso fixo) fica num item só, com '+ 2º fornecedor' na Triagem. Do 2º saem as caixas digitadas, que enchem lojas inteiras na ordem; o resto é do 1º. Empilhador, Pallets 3D e pontos veem uma linha por fornecedor; Separação, folha e Controle de pedidos, uma linha por produto.",
+   "por": "dono",
+   "motivo": "Pedido de 28/12: 'tem produto que tem dois fornecedores tanto para o peso, unitários e peso fixo, só arrumar um jeito de ter os dois'. A regra da divisão foi escolhida pelo Claude e está explicada ao dono.",
    "ref": [],
    "rodada": "C2-R02"
   }
@@ -68315,6 +68347,52 @@
     "obs": "4ff284e: passa; 8b94349: falha na 3. Só teclado; Enter no botão leva à Triagem."
    },
    "atualizado": "2026-12-27T11:03:00.736Z"
+  },
+  {
+   "id": "T-726",
+   "nome": "Triagem: unitário com dois fornecedores, só no teclado",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R03/dois-fornecedores-unitario.json",
+   "criado": "2026-12-28T21:32:47.203Z",
+   "historico": [
+    {
+     "quando": "2026-12-28T21:32:47.203Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Feito por quem construiu a função; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Feito por quem construiu a função; falta o Juiz."
+   },
+   "atualizado": "2026-12-28T21:32:47.203Z"
+  },
+  {
+   "id": "T-727",
+   "nome": "Triagem e Pesagem: peso com dois fornecedores, só no teclado",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R03/dois-fornecedores-peso.json",
+   "criado": "2026-12-28T21:32:47.299Z",
+   "historico": [
+    {
+     "quando": "2026-12-28T21:32:47.299Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Feito por quem construiu a função; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Feito por quem construiu a função; falta o Juiz."
+   },
+   "atualizado": "2026-12-28T21:32:47.299Z"
   }
  ],
  "teclado": {

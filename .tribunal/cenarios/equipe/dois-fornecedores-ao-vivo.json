@@ -1,0 +1,23 @@
+{
+ "nome": "Dois PCs: um lança o 2º fornecedor na Triagem enquanto o outro pesa; os dois terminam com as mesmas caixas e o mesmo líquido",
+ "porque": "Pedido do dono, 28/12: dois fornecedores no mesmo produto. A Pesagem do outro PC tem de receber as caixas e a tara do 2º sozinha, sem perder o peso já digitado.",
+ "pcs": { "trabalho": {}, "balanca": {} },
+ "passos": [
+  { "pc": "trabalho", "faz": "criarLogin", "quem": "CHEFE" },
+  { "pc": "trabalho", "faz": "pedido", "dia": 14 },
+  { "pc": "trabalho", "faz": "conferir", "js": "(()=>{importarRecs([[1,100],[2,60],[3,210]].map(x=>({pre:'99100'+x[0],orig:'5',dest:String(x[0]),cod:'7711',gtin:'7711',prod:'ALCATRA TESTE KG',qPed:x[1]})));const d=dec('7711');Object.assign(d,{tipo:'peso',kgcx:20,lay:6,alt:6,caixas:9,tara:{forn:'FRIBOI',cx:1,pcs:5,te:10}});mudou();desenhar();return true})()", "nota": "produto de peso com 1 fornecedor" },
+  { "pc": "trabalho", "faz": "ligarNuvem" },
+  { "pc": "balanca", "faz": "entrarPelaNuvem", "quem": "CHEFE" },
+  { "faz": "assentar" },
+  { "pc": "balanca", "faz": "conferir", "js": "(()=>{const x=linhasPeso().flatMap(g=>g.linhas).find(l=>l.cod==='7711'&&l.loja==='3');S.peso[x.k]={H:235,M:0};mudou();desenhar();return true})()", "nota": "a balança pesa a loja 3" },
+  { "pc": "trabalho", "faz": "conferir", "js": "(()=>{ligarF2('7711');setF2('7711','forn','MINERVA');Object.assign(S.dec['7711'].f2,{kgcx:30,lay:5,alt:8,caixas:6,tara:{forn:'MINERVA',cx:0.8,pcs:4,te:12}});mudou();desenhar();return true})()", "nota": "a Triagem lança o 2º fornecedor na mesma hora" },
+  { "faz": "assentar" },
+  { "pc": "balanca", "faz": "conferir", "js": "(()=>{const x=linhasPeso().flatMap(g=>g.linhas).find(l=>l.cod==='7711'&&l.loja==='3');return x.H==235&&x.I===9&&x.ext.length===1&&x.ext[0].cx===1&&Math.abs(x.N-224.702)<0.001})()", "nota": "na balança: 9 cx FRIBOI + 1 cx MINERVA, líquido 224,702" },
+  { "pc": "trabalho", "faz": "conferir", "js": "(()=>{const x=linhasPeso().flatMap(g=>g.linhas).find(l=>l.cod==='7711'&&l.loja==='3');return x.H==235&&Math.abs(x.N-224.702)<0.001})()", "nota": "na Triagem: o mesmo líquido" },
+  { "pc": "balanca", "faz": "conferir", "js": "(()=>{S.desceu=S.desceu||{};S.desceu['7711-F2']='DIEGO';mudou();return true})()", "nota": "a balança anota quem desceu o 2º" },
+  { "faz": "assentar" },
+  { "pc": "trabalho", "faz": "conferir", "js": "(()=>{const ok=S.desceu['7711-F2']==='DIEGO';tirarF2('7711');mudou();desenhar();return ok})()", "nota": "chegou, e a Triagem tira o 2º fornecedor" },
+  { "faz": "assentar" },
+  { "pc": "balanca", "faz": "conferir", "js": "!S.dec['7711'].f2&&!(S.desceu||{})['7711-F2']&&linhasPeso().flatMap(g=>g.linhas).find(l=>l.cod==='7711'&&l.loja==='3').ext.length===0", "nota": "sumiu também na balança, sem rastro" }
+ ]
+}

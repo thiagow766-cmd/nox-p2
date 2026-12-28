@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 28/12/2026, 17:39 · app v0.29.46 · ciclo 2 · 536 achado(s), 33 decisão(ões), 725 teste(s) salvos
+Atualizada em 28/12/2026, 18:32 · app v0.29.46 · ciclo 2 · 537 achado(s), 34 decisão(ões), 727 teste(s) salvos
 
 ## Onde paramos
 
@@ -182,7 +182,7 @@ Atualizada em 28/12/2026, 17:39 · app v0.29.46 · ciclo 2 · 536 achado(s), 33 
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
 | F-489 | baixa | Pesagem | não funciona como deveria | Pesagem: com Enter rápido ou segurado, o aviso de erro vai juntando "Agora: Loja destino 2. Agora: Loja destino 3…" e não sai da tela | corrigido | C2-R01 |
 
-## A validar pelo Juiz (10)
+## A validar pelo Juiz (11)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -196,6 +196,7 @@ Atualizada em 28/12/2026, 17:39 · app v0.29.46 · ciclo 2 · 536 achado(s), 33 
 | F-490 | média | Pesagem | acréscimo para ficar mais eficiente | Pesagem: tara do palete em branco passa como "ok", e nem o "Conferir antes de gerar" avisa que o palete entrou no líquido | a-validar | C2-R01 |
 | F-507 | média | Painel do dia | não funciona como deveria | PC desatualizado parado no Painel (só ver) faz a nuvem gravar sem parar e não mostra o que os outros lançam | a-validar | C2-R02 |
 | F-509 | média | Sistema de pontuação | não funciona como deveria | Pontos: loja sem nenhum lote pesado dá ao conferente do peso todos os lotes do pedido; ao pesar o 1º lote, os pontos dele caem | a-validar | C2-R02 |
+| F-514 | média | Folhas e PDFs | layout / visual | Folha de separação escreve 'un' no produto de peso fixo, e a Triagem escreve 'kg' para o mesmo número | a-validar | C2-R02 |
 
 ## Abertos (10)
 
@@ -620,6 +621,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | D-031 | 27/12/2026 | Skill Pandora pedida pelo dono em 27/12: bateria completa com quatro linhas, invasores, programadores, quatro tribunais e decisão do dono item por item. O Tribunal continua para uma tela só, reteste e memória; as duas usam a mesma memória. Medida de partida: a bateria automática pegou 4 de 40 defeitos plantados (semente 1, v0.29.46). | dono | pedido do dono |  |
 | D-032 | 27/12/2026 | Pedido do dono em 27/12/2026: 'unifica as duas skills'. A Pandora passa a ter dois tamanhos com as mesmas regras, robô e memória: a rodada (o antigo Tribunal) e a caixa (a bateria grande). A pasta .claude/skills/tribunal deixou de existir; os agentes tribunal-* continuam. O modo Diabo segue separado, porque é um jeito de conversar. | dono |  |  |
 | D-033 | 27/12/2026 | A cada envio ao Google Drive, um backup completo novo em NOX P2 / Segurança, que o app nunca troca nem apaga (pedido do dono em 27/12/2026; detalhe em claude/app_p2_decisoes.md). | dono |  |  |
+| D-034 | 28/12/2026 | Produto com dois fornecedores na mesma noite (Peso, Unitário e peso fixo) fica num item só, com '+ 2º fornecedor' na Triagem. Do 2º saem as caixas digitadas, que enchem lojas inteiras na ordem; o resto é do 1º. Empilhador, Pallets 3D e pontos veem uma linha por fornecedor; Separação, folha e Controle de pedidos, uma linha por produto. | dono | Pedido de 28/12: 'tem produto que tem dois fornecedores tanto para o peso, unitários e peso fixo, só arrumar um jeito de ter os dois'. A regra da divisão foi escolhida pelo Claude e está explicada ao dono. |  |
 
 ## Testes salvos (último resultado)
 
@@ -1350,6 +1352,8 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-723 | Pesagem | Pesagem: bruto certo antes da tara do palete não avisa; peso longe na última linha avisa e lembra do Kg por pacote | passou | válido | - | .tribunal/cenarios/C2-R01/peso-longe-sem-tara-do-palete.json |
 | T-724 | Folhas e PDFs | Folhas: quem não tem Triagem vê o quadro Ficou de fora sem o botão | passou | válido | - | .tribunal/cenarios/C2-R01/folhas-fora-sem-acesso-triagem.json |
 | T-725 | Pallets 3D | Pallets 3D: unitário sem Un/cx aparece com o nome do campo que falta | passou | válido | - | .tribunal/cenarios/C2-R01/pallets-fora-sem-uncx.json |
+| T-726 | Triagem | Triagem: unitário com dois fornecedores, só no teclado | passou | - | C2-R02 | .tribunal/cenarios/C2-R03/dois-fornecedores-unitario.json |
+| T-727 | Pesagem | Triagem e Pesagem: peso com dois fornecedores, só no teclado | passou | - | C2-R02 | .tribunal/cenarios/C2-R03/dois-fornecedores-peso.json |
 
 ## Teclado por tela (nota 0 a 5)
 
