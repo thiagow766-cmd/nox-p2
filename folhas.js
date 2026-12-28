@@ -13,6 +13,7 @@ function qtdSep(ped, fin) {
 const somaTudo = L => somaPedido(L.map(i => Object.assign({}, i, { total: Object.values(i.todas).reduce((a, v) => a + n_(v), 0) })));
 /** F-153: o PDF só tem as letras do Windows; seta, visto e emoji viram texto ou saem. */
 const winAnsi = t => Array.isArray(t) ? t.map(winAnsi) : String(t).replace(/→/g, '->').replace(/←/g, '<-').replace(/[✓✔✅]/g, 'OK').replace(/−/g, '-').replace(/≥/g, '>=').replace(/≤/g, '<=').replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFFŒœŠšŸŽžƒˆ˜–—‘’‚“”„†‡•…‰‹›€™]/g, '');
+const comDet = x => x.prod + (x.det ? '\n' + x.det : '');   // dois fornecedores: de quem são as caixas
 /** Bloco de uma loja na folha de separação. nfL = { nf, qs } quando é a folha com NF (problema na SEFAZ). */
 function blocoSepLoja(g, k, nfL) {
   const L = '______________________________________________', qs = (nfL && nfL.qs) || {}, q = (x, padrao) => nfL ? (vaz(qs[x.k || x.cod]) ? '' : nf(qs[x.k || x.cod])) : padrao;
@@ -20,10 +21,10 @@ function blocoSepLoja(g, k, nfL) {
   return { pag: k > 0, loja: g.loja, titulo: 'Loja destino ' + g.loja + (nfL ? ' · NF nº ' + (nfL.nf || '____________') : '') + ' · ' + tituloLoja(g),
     antes: ['Separaram (unidades e atacado): ' + (equipeSep(g.loja, 'u').join(', ') || L), 'Conf. unid.: ' + (nomesSep((S.confU || {})[g.loja]).join(', ') || '____________________') + '     Conf. total: ' + (nomesSep((S.confT || {})[g.loja]).join(', ') || '____________________')].concat(g.P.length ? ['Separaram o peso: ' + (equipeSep(g.loja, 'p').join(', ') || L)] : []),
     cols: ['Nº pré-transf.', 'GTIN', 'Produto', 'Qtde ALTERADA', 'Pedido', 'Un/cx', 'Caixas', col7, 'Conferido (conferente)'], w: [78, 84, 0, 64, 56, 40, 46, 80, 80], num: [3, 4, 5, 6], alto: 22,
-    rows: (g.extra ? [sub('Sem itens no pedido de hoje — o que puxar está embaixo (frigorífico, transferência e observação)')] : []).concat(g.U.map(x => { const t = qtdSep(x.ped, x.fin); return R([x.pre, x.gtin, x.prod, t.a, t.p, String(x.un), String(x.cx), q(x, ''), ''], x.rep ? 'pz' : '', t.cel); }))
-      .concat(g.P.length ? [sub('Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)')].concat(g.P.map(x => R([x.pre, x.gtin, x.prod, '', x.ped, '—', x.junto ? 'junto' : x.cx == null ? '—' : String(x.cx), q(x, '-'), '-'], 'pz'))) : [])
+    rows: (g.extra ? [sub('Sem itens no pedido de hoje — o que puxar está embaixo (frigorífico, transferência e observação)')] : []).concat(g.U.map(x => { const t = qtdSep(x.ped, x.fin); return R([x.pre, x.gtin, comDet(x), t.a, t.p, String(x.un), String(x.cx), q(x, ''), ''], x.rep ? 'pz' : '', t.cel); }))
+      .concat(g.P.length ? [sub('Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)')].concat(g.P.map(x => R([x.pre, x.gtin, comDet(x), '', x.ped, '—', x.junto ? 'junto' : x.cx == null ? '—' : String(x.cx), q(x, '-'), '-'], 'pz'))) : [])
       .concat(g.F && g.F.length ? [sub('Fora da pré-transferência — item forçado (sem nº de pré)')].concat(g.F.map(x => { const t = qtdSep('', x.fin); return R(['sem pré', x.gtin, x.prod, t.a, t.p, String(x.un || '—'), String(x.cx), q(x, ''), ''], '', t.cel); })) : [])
-      .concat(g.A.length ? [sub('Pedido do atacado — separação por caixa')].concat(g.A.map(x => R([x.pre, x.gtin, x.prod, '', nf(x.cx) + ' cx', '—', cxTxt(x.cx), q(x, ''), ''], '', { 4: 'cz' }))) : []),
+      .concat(g.A.length ? [sub('Pedido do atacado — separação por caixa')].concat(g.A.map(x => R([x.pre, x.gtin, comDet(x), '', nf(x.cx) + ' cx', '—', cxTxt(x.cx), q(x, ''), ''], '', { 4: 'cz' }))) : []),
     depois: obsLojaTxt(g.loja).concat(g.U.some(x => x.rep) ? ['Linha cinza = produto repetido na loja: apague as pré-transferências no sistema e lance a quantidade final numa só.'] : []).concat(nfL ? ['NF com problema no envio à SEFAZ. Conferido por: ______________________   Assinatura: ______________________'] : []) };
 }
 /* Estimativa de paletes da loja para o rodapé da Folha da balança (pedido do dono, 25/12).
@@ -31,7 +32,7 @@ function blocoSepLoja(g, k, nfL) {
    foi marcado na Separação (o mesmo da Contagem completa). O que falta é avisado pelo nome, nunca chutado. */
 function estimativaPaletes(l) {
   const soma = { uni: 0, atac: 0, peso: 0 }, tem = {}, faltam = [];
-  itens().forEach(i => {
+  itensCaixa().forEach(i => {
     if (!(n_(i.lojas[l]) > 0) || i.tipo === 'nao_separar') return;
     const c = i.calc;
     let cx = c && c.porLoja ? c.porLoja[l] : null;
@@ -83,13 +84,13 @@ const FOLHAS = {
     const porLoja = {}; linhasPeso().forEach(g => { porLoja[g.loja] = g.linhas.slice(); });
     return { titulo: 'Folha da balança', sub: 'Preencha na pesagem: peso bruto, quantidade de caixas e tara do palete · na tara marque • tara do conferente, — média (azul ' + nf(mediasPal().a, 0) + ' kg / marrom ' + nf(mediasPal().m, 0) + ' kg) ou B pesado na balança do CD', blocos: ordL(porLoja).map((l, k) => ({ loja: l, titulo: 'Loja destino ' + l + ' · ' + porLoja[l].length + ' item(ns)', antes: ['Colaboradores que ajudaram: ______________________________________________'],
       cols: ['Nº pré-transf.', 'Loja', 'Cód.', 'Produto', 'Qtde pedida', 'Caixas previstas', 'Peso bruto (kg)', 'Qtd de caixas', 'Tara do palete (kg) · • — B'], w: [80, 34, 50, 0, 62, 62, 88, 70, 110], num: [4, 5], alto: 30,
-      rows: porLoja[l].sort((a, b) => a.prod < b.prod ? -1 : 1).map(x => R([x.pre, x.loja, x.cod, x.prod, nf(x.ped), x.padrao.I === '' ? '' : String(x.padrao.I), '', '', ''])), depois: estimativaPaletes(l) })) }; } },
+      rows: porLoja[l].sort((a, b) => a.prod < b.prod ? -1 : 1).map(x => R([x.pre, x.loja, x.cod, x.prod + (x.deQuem ? '\n' + nf(n_(x.padrao.I)) + ' cx ' + (x.forn || '1º fornecedor').toUpperCase() + x.extPad.map(e => ' + ' + nf(e.cx) + ' cx ' + e.forn.toUpperCase()).join('') : ''), nf(x.ped), x.padrao.I === '' ? '' : [x.padrao.I].concat(x.extPad.map(e => e.cx)).join(' + '), '', '', ''])), depois: estimativaPaletes(l) })) }; } },
   tara: { nome: 'Folha de tara (para preencher)', ori: 'l', nota: 'Produtos de peso com a última tara do banco como referência e uma linha em branco para anotar.', fazer() {
     const P = itens().filter(i => i.tipo === 'peso' && !semTaraItem(i));
     return { titulo: 'Folha de tara', sub: 'Cx = peso da caixa (kg) · PÇ = peças por caixa · TE = tara da embalagem em gramas por peça', blocos: [{ cols: ['Cód.', 'Produto', 'Lojas (qtde pedida)', 'Última tara no banco', 'Fornecedor', 'Cx (kg)', 'PÇ / cx', 'TE (g/pç)', 'Lojas deste fornecedor'], w: [44, 150, 150, 140, 0, 46, 42, 50, 90], num: [], alto: 26,
       rows: P.flatMap(i => [R([i.cod, i.prod, ordL(i.lojas).map(l => l + ' (' + nf(i.lojas[l]) + ')').join(', '), bancoDe(i).slice(0, 2).map(taraTxt).join('\n'), '', '', '', '', ''], 'pz'), R(['', '', '', '', '', '', '', '', ''])]) }] }; } },
   emp: { nome: 'Empilhador (separação e conferência)', ori: 'l', nota: 'Caixas divididas entre as lojas e montagem dos pallets, com caixa de conferido.', fazer() {
-    const T0 = itens().filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), T = T0.map(soDividido), bl = []; let tC = 0;
+    const T0 = itensCaixa().filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), T = T0.map(soDividido), bl = []; let tC = 0;
     [['Unitário', T.filter(i => i.tipo === 'unidade')], ['Peso', T.filter(i => i.tipo === 'peso')]].forEach(g => { if (!g[1].length) return; let sP = 0, sC = 0;
       const rows = g[1].map(i => { sP += i.total; sC += i.calc.cx || 0; return R([codTela(i.cod), i.prod, nf(i.total) + ' ' + unid(i), i.calc.cx == null ? '—' : nf(i.calc.cx), i.calc.cx == null ? (i.tipo === 'peso' ? 'falta caixas que desceram ou kg/cx' : 'falta Un/cx') : palTxt(i.calc, i.lay, i.alt) || 'falta amarração', empOk(i) ? 'OK' : '']); });
       tC += sC; rows.push(R(['Subtotal ' + g[0], '', somaPedido(g[1]), nf(sC), '', ''], 'tot'));
@@ -100,7 +101,7 @@ const FOLHAS = {
     if (bl.length) bl[bl.length - 1].depois = [empTotalTxt(tC, empSobra(T0)) + ' · Conferente: ______________________'];
     return { titulo: 'Relatório de separação e conferência', sub: 'Unitário e Peso · quantidade a descer em caixas e montagem dos pallets', blocos: bl }; } },
   ep: { nome: 'Empilhador — pallets a descer', ori: 'l', nota: 'Só código, produto e quantidade de pallets (maior primeiro).', fazer() {
-    const T = itens().filter(i => i.tipo === 'unidade' || i.tipo === 'peso').map(soDividido).concat(empFora().map(o => Object.assign({}, o, { prod: o.prod + ' (fora da pré)' }))).map(i => ({ i, t: palCurto(i.calc) })).sort((a, b) => (b.t === null ? -1 : b.i.calc.cx / b.i.calc.P) - (a.t === null ? -1 : a.i.calc.cx / a.i.calc.P));
+    const T = itensCaixa().filter(i => i.tipo === 'unidade' || i.tipo === 'peso').map(soDividido).concat(empFora().map(o => Object.assign({}, o, { prod: o.prod + ' (fora da pré)' }))).map(i => ({ i, t: palCurto(i.calc) })).sort((a, b) => (b.t === null ? -1 : b.i.calc.cx / b.i.calc.P) - (a.t === null ? -1 : a.i.calc.cx / a.i.calc.P));
     const ch = T.reduce((t, x) => t + (x.t === null ? 0 : x.i.calc.n), 0), inc = T.filter(x => x.t !== null && x.i.calc.rest).length;
     return { titulo: 'Empilhador — pallets a descer', blocos: !T.length ? [] : [{ cols: ['Cód.', 'Produto', 'Pallets'], w: [70, 0, 220], num: [], fonte: 12, rows: T.map(x => R([codTela(x.i.cod), x.i.prod, x.t === null ? (x.i.calc.cx == null ? 'falta caixas ou Un/cx' : 'falta amarração/altura') : x.t])).concat([R(['TOTAL', T.length + ' produtos', ch + ' pallets' + (inc ? ' + ' + inc + ' incompletos' : '')], 'tot')]) }] }; } },
   res: { nome: 'Resumo do dia', ori: 'l', nota: 'Números do turno como estão agora: pedido, caixas a descer, kg pesado, o que ficou fora e os itens fora da pré.', fazer() {
@@ -190,7 +191,7 @@ function empFora() {
 const empSig = x => 'q' + (x.chave ? n_(x.un) + '/' + n_(x.cx) : n_(x.total) + '|' + n_((soDividido(x).calc || {}).cx)) + '|' + n_(x.lay) + 'x' + n_(x.alt);   // a quantidade que aparece na tela (dividida) e a amarração: se a montagem muda, desmarca (F-369, 26/12)
 const empOk = x => { const k = x.chave || x.cod, q = (S.empQ || {})[k]; return !!S.emp[k] && (!q || q === empSig(x).split('|').slice(0, q.split('|').length).join('|')); };   // marca de versão anterior (sem a parte de caixas ou sem a amarração) continua valendo
 /** Conferidos do Empilhador, com os itens fora da pré: o mesmo número no menu, na tela, no Painel e na conferência do fim do turno (F-370, 26/12). */
-function empConta() { const L = itens().filter(i => i.tipo === 'unidade' || i.tipo === 'peso').concat(empFora()); return { tot: L.length, ok: L.filter(empOk).length }; }
+function empConta() { const L = itensCaixa().filter(i => i.tipo === 'unidade' || i.tipo === 'peso').concat(empFora()); return { tot: L.length, ok: L.filter(empOk).length }; }
 /** Caixas que desceram e não foram divididas entre as lojas: ficam no CD (F-372, 26/12). */
 const empSobra = L => L.reduce((a, i) => a + Math.max(0, n_((i.calc || {}).cx) - n_((soDividido(i).calc || {}).cx)), 0);
 const empTotalTxt = (tC, sobra) => 'Total dividido entre as lojas: ' + nf(tC) + ' caixas' + (sobra ? ' · ficam no CD: ' + nf(sobra) : '');
@@ -257,7 +258,7 @@ function ficouDeFora(k, lj) {
   if (FORA_TRIAGEM.indexOf(k) >= 0) itens().filter(i => !i.tipo).forEach(i => por(i.cod, i.prod, ordL(i.lojas), 'sem classificar', 'triagem'));
   if (k === 'mc' || k === 'rn') { const P = {}; linhasPeso().forEach(g => g.linhas.forEach(x => { if (x.st !== 'falta') return; const o = P[x.cod] = P[x.cod] || { prod: x.prod, L: [] }; if (o.L.indexOf(g.loja) < 0) o.L.push(g.loja); })); Object.keys(P).forEach(c => por(c, P[c].prod, P[c].L, 'falta pesar', 'peso')); }
   if (k === 'p3d') {
-    itens().filter(i => (i.tipo === 'unidade' || i.tipo === 'peso') && !(i.calc.P != null && i.calc.cx > 0)).forEach(i => por(i.cod, i.prod, ordL(i.lojas), [!pos(i.lay) || !pos(i.alt) ? 'sem amarração' : '', i.calc.cx > 0 ? '' : i.tipo === 'peso' ? 'sem caixas que desceram ou kg/cx' : 'sem Un/cx'].filter(Boolean).join(' e ') || 'sem as caixas', 'triagem'));
+    itensCaixa().filter(i => (i.tipo === 'unidade' || i.tipo === 'peso') && !(i.calc.P != null && i.calc.cx > 0)).forEach(i => por(i.cod, i.prod, ordL(i.lojas), [!pos(i.lay) || !pos(i.alt) ? 'sem amarração' : '', i.calc.cx > 0 ? '' : i.tipo === 'peso' ? 'sem caixas que desceram ou kg/cx' : 'sem Un/cx'].filter(Boolean).join(' e ') || 'sem as caixas', 'triagem'));
     (S.fora || []).forEach(x => por(x.cod || '', x.prod, [x.loja], 'fora da pré', '')); }
   return out;
 }

@@ -11,7 +11,8 @@ const dataTxt = d => String(d.getDate()).padStart(2, '0') + '/' + String(d.getMo
 const somaDias = (t, n) => { const d = txtData(t); d.setDate(d.getDate() + n); return dataTxt(d); };
 const ymd = d => Number(d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'));
 function situacaoCP(ped, env, tol) { if (env === '' || env === null) return ''; if (!(env > 0)) return 'Não enviado'; if (env < ped - tol) return 'Parcial'; if (env > ped + tol) return 'Acima do pedido'; return 'Atendido'; }
-function fornCP(i, l) { const ok = v => { v = s_(v).trim(); return v && v !== '0' ? v.toUpperCase() : ''; }; return ok(i.porLoja && i.porLoja[l] && i.porLoja[l].forn) || ok(i.taraEf && i.taraEf.forn); }
+function fornCP(i, l) { const ok = v => { v = s_(v).trim(); return v && v !== '0' ? v.toUpperCase() : ''; }, D = i.calc && i.calc.dois, um = () => ok(i.porLoja && i.porLoja[l] && i.porLoja[l].forn) || ok(i.taraEf && i.taraEf.forn);
+  return !D || !(D.b[l] > 0) ? um() : [D.a[l] > 0 ? um() : '', ok(i.f2.forn)].filter(Boolean).join(' + '); }   // dois fornecedores: quem de fato foi para a loja
 /** Linhas do turno atual (o "Fora do padrão" é calculado no envio, com o histórico). */
 function linhasControleDia() {
   const t = turnoBR(), ent = somaDias(t, 1), rec = somaDias(t, 3), dia = DIAS_SEM[txtData(t).getDay()], agora = new Date().toLocaleString('pt-BR').slice(0, 16).replace(',', ''), out = [];
@@ -22,7 +23,7 @@ function linhasControleDia() {
     Object.keys(i.lojas).forEach(l => {
       let ped = n_(i.lojas[l]), env = '', sit = '', tol = 0, un;
       if (i.tipo === 'peso') { un = 'kg'; if (n_(i.kg) > 0) ped *= n_(i.kg); tol = Math.max(ped * CP_TOL_PESO, n_(i.kgcx)); const p = peso[l + '|' + i.cod]; if (p && p.pesados) env = r3(p.liq); if (!p || p.pesados < p.n) sit = 'Falta pesar'; }
-      else { un = unid(i); const cx = caixasUnit(i, l); if (cx === null) sit = 'Sem Un/cx'; else { env = cx * n_(i.uncx); tol = n_(i.uncx) - 1e-9; } }
+      else { un = unid(i); const cx = caixasUnit(i, l); if (cx === null) sit = 'Sem Un/cx'; else { const D = i.calc.dois; env = qtdFinal(i, l); tol = (D ? Math.max(D.a[l] > 0 ? D.uA : 0, D.b[l] > 0 ? D.uB : 0) : n_(i.uncx)) - 1e-9; } }
       if (!sit) sit = situacaoCP(ped, env, tol);
       out.push([t, dia, ent, rec, l, (i.pres[l] || []).join(' + '), i.cod, i.prod, tipo, fornCP(i, l), un, r3(ped), env, env === '' ? '' : r3(env - ped), env === '' || !(ped > 0) ? '' : Math.round(env / ped * 1000) / 1000, sit, '', agora]);
     });

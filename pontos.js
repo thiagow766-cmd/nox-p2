@@ -31,7 +31,7 @@ const META_INICIO = '2026-12-15';
 /** Pallets por loja pelo cálculo da amarração: Σ caixas da loja ÷ caixas por pallet de cada produto, arredondado para cima. */
 function palCalcLojas() {
   const out = {};
-  itens().forEach(i => { if (i.tipo !== 'unidade' && i.tipo !== 'peso') return; const c = i.calc; if (!c || !c.P || !c.porLoja) return;
+  itensCaixa().forEach(i => { if (i.tipo !== 'unidade' && i.tipo !== 'peso') return; const c = i.calc; if (!c || !c.P || !c.porLoja) return;
     Object.keys(c.porLoja).forEach(l => { const cx = n_(c.porLoja[l]); if (cx > 0) out[l] = (out[l] || 0) + cx / c.P; }); });
   Object.keys(out).forEach(l => { out[l] = Math.ceil(out[l] - 1e-9); });
   return out;
@@ -50,7 +50,7 @@ function divisaoDesceu(i) {
 function puxTurno() {
   const out = {};
   // fração do pallet: 1 ou 2 caixas não valem um pallet inteiro; ressuprimento vai para quem ressupriu
-  itens().forEach(i => { const D = divisaoDesceu(i).por; Object.keys(D).forEach(nm => { if (D[nm] > 0) out[nm] = Math.round(((out[nm] || 0) + D[nm]) * 100) / 100; }); });
+  itensCaixa().forEach(i => { const D = divisaoDesceu(i).por; Object.keys(D).forEach(nm => { if (D[nm] > 0) out[nm] = Math.round(((out[nm] || 0) + D[nm]) * 100) / 100; }); });
   return out;
 }
 /** Lotes de peso aceitos fora da média (autorizados) por loja. */
@@ -202,7 +202,7 @@ function detalheDescontos(nome) {
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-pdesc]'); if (b) detalheDescontos(b.dataset.pdesc); });
 /* ---------- Empilhador: quem desceu cada produto ---------- */
 function desceuTd(cod) {
-  const v = (S.desceu || {})[cod] || '', X = (S.desceuMais || {})[cod] || [], ec = esc(cod), i = itens().find(x => x.cod === cod);
+  const v = (S.desceu || {})[cod] || '', X = (S.desceuMais || {})[cod] || [], ec = esc(cod), i = itensCaixa().find(x => x.cod === cod);
   let h = '<td class="desc"><div class="dmL"><input class="in" list="dlDesceu" data-desc="' + ec + '" value="' + esc(v) + '" placeholder="nome" style="width:max(128px,' + Math.ceil((s_(v).length + 2) * 1.25) + 'ch)" title="Quem desceu os pallets deste produto (vírgula para mais de um)">' +
     '<button class="ac dmAdd" data-dmadd="' + ec + '" title="Ressuprimento: outra pessoa desceu mais pallets deste produto para completar a demanda">+</button></div>';
   X.forEach((x, k) => { const a = ec + '|' + k;
@@ -254,7 +254,7 @@ $('v-empilhador').addEventListener('click', e => {
       const n = document.querySelector('#v-empilhador [data-dmadd="' + CSS.escape(c) + '"]'); if (n) n.focus(); };
     // linha com nome ou pallets pergunta antes, com o cursor no Cancelar: Enter a mais não apaga o que foi anotado (F-058, 19/12)
     if (!o.n && vaz(o.p)) { tira(); return; }
-    const it = itens().find(i => i.cod === c);
+    const it = itensCaixa().find(i => i.cod === c);
     janela('Tirar esta linha do ressuprimento?', '<p>' + (o.n ? '<b>' + esc(o.n) + '</b>' : 'Sem nome') + ' · desceu mais <b>' + (vaz(o.p) ? '—' : nf(o.p, 2)) + '</b> pallet(s)' + (it ? ' de ' + esc(it.prod) : '') + '. A linha sai e os pontos do produto voltam a ser divididos sem ela.</p>', [['Tirar', 'dng', tira], ['Cancelar', '', null]]); }
 });
 $('v-empilhador').addEventListener('change', e => {

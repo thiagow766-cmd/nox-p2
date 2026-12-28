@@ -164,7 +164,7 @@ document.addEventListener('keydown', e => {
       if (!alvo) alvo = campoOutraTabela(t, tab, col, pos, passo);
     }
   } else {
-    const box = t.closest('.flds, .card, section, .mbox') || document.body, L = [...box.querySelectorAll('input,select')].filter(campoNav), i = L.indexOf(t);
+    const box = t.closest('.f2box') || t.closest('.flds, .card, section, .mbox') || document.body, L = [...box.querySelectorAll('input,select')].filter(campoNav), i = L.indexOf(t);
     alvo = L[i + (k === 'ArrowUp' || k === 'ArrowLeft' ? -1 : 1)] || null;
   }
   if (!alvo) {   // F-083: fim da tabela — o número fica marcado; o que se digitar troca, não gruda
@@ -274,6 +274,7 @@ function palSvg(lay, alt, n) {
   return s + '</svg>';
 }
 function palMini(i) {
+  if (i.calc.dois) return i.calc.dois.partes.map(p => '<div><span class="hint">' + esc(p.parte === 2 ? nomeF2(i) : nomeF1(i)) + '</span>' + palMini(p) + '</div>').join('');
   const c = i.calc; if (c.P == null) return '<span class="hint">Preencha amarração e camadas para ver a montagem.</span>';
   const lay = Math.min(i.lay, 24), alt = Math.min(i.alt, 22); let h = '';
   for (let k = 0; k < Math.min(c.n, 5); k++) h += palSvg(lay, alt, lay * alt); if (c.n > 5) h += '<b>+' + (c.n - 5) + '</b>';

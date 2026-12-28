@@ -260,10 +260,10 @@ function undoMarcar() { clearTimeout(UNDO.t); UNDO.t = null; if (!S || !M) retur
 /** Chegou da nuvem o que outro PC lançou: os passos daqui continuam valendo, e o que é dos outros não vira passo (Ctrl+Z não desfaz o trabalho alheio). */
 function undoSeguir() { if (typeof fechMarcarTudo === 'function') fechMarcarTudo(); try { UNDO.base = undoFoto(); } catch (e) {} }
 function undoZerar() { clearTimeout(UNDO.t); UNDO.t = null; UNDO.pilha = []; UNDO.base = null; if (typeof fechMarcarTudo === 'function') fechMarcarTudo(); try { UNDO.base = undoFoto(); } catch (e) {} }
-const UNDO_CAMPO = { H: 'peso bruto', I: 'quantidade de caixas', J: 'tara da caixa', K: 'peças por caixa', L: 'tara da embalagem', M: 'tara do palete', pal: 'tara do palete', uncx: 'unidades por caixa', lay: 'caixas por camada', alt: 'camadas', desc: 'caixas que desceram', caixas: 'caixas que desceram', tipo: 'tipo', aj: 'ajuste da loja', tara: 'tara', porLoja: 'tara da loja', ns: 'loja fora' };
+const UNDO_CAMPO = { H: 'peso bruto', I: 'quantidade de caixas', J: 'tara da caixa', K: 'peças por caixa', L: 'tara da embalagem', M: 'tara do palete', pal: 'tara do palete', uncx: 'unidades por caixa', lay: 'caixas por camada', alt: 'camadas', desc: 'caixas que desceram', caixas: 'caixas que desceram', tipo: 'tipo', aj: 'ajuste da loja', tara: 'tara', porLoja: 'tara da loja', ns: 'loja fora', f2: '2º fornecedor' };
 /** Frase curta do que o passo mexeu (para o aviso). */
 function undoDesc(difs) {
-  const nome = c => { const i = itens(true).find(x => x.cod === c); return i ? i.prod : c; }, out = [];
+  const nome = c => { c = codBase(c); const i = itens(true).find(x => x.cod === c); return i ? i.prod : c; }, out = [];
   difs.forEach(x => {
     const [r, k1, k2, k3] = x.p; let t = '';
     if (r === 'S' && k1 === 'turno') t = 'data do turno de ' + br(x.d) + ' para ' + br(x.a);
@@ -325,7 +325,7 @@ function itens(tela) {
 /* F-061 (D-001, 20/12): produto do atacado com o mesmo código de um da pré-transferência de hoje fica SEPARADO (código + '-AT'),
    sem juntar os dois nem mudar o Un/cx do outro. */
 function codsDaPre() { return new Set(S.recs.filter(r => !r.atac && n_(r.qPed) > 0).map(r => r.cod)); }
-const ehAtac = c => /-AT$/.test(c), codTela = c => s_(c).replace(/-AT$/, ' (atacado)');   // a chave interna não aparece para a pessoa (F-416)
+const ehAtac = c => /-AT$/.test(c), codTela = c => codBase(c).replace(/-AT$/, ' (atacado)');   // a chave interna não aparece para a pessoa (F-416)
 const codAT = c => /-AT$/.test(c) ? c : c + '-AT';
 const codDoAtac = (c, pre) => pre.has(c) ? c + '-AT' : c;
 function montarItens() {
@@ -353,6 +353,9 @@ function montarItens() {
       if ((vaz(d.lay) || vaz(d.alt)) && !vaz(p.lay) && !vaz(p.alt)) { if (vaz(d.lay)) i.lay = p.lay; if (vaz(d.alt)) i.alt = p.alt; i.origem.lay = 'pal'; }   // F-037: campo a campo, o digitado hoje vale
       if (vaz(d.uncx) && !vaz(p.uncx)) { i.uncx = p.uncx; i.origem.uncx = 'pal'; }
       if (vaz(i.kgcx) && !vaz(p.kgcx)) { i.kgcx = p.kgcx; i.origem.kgcx = 'pal'; }
+      // Unitário com o nome do fornecedor (28/12): valem o un/cx e a amarração guardados dele, não os do outro
+      const pf_ = i.tipo === 'unidade' && s_((d.tara || {}).forn).trim() ? palForn(i, d.tara.forn) : null;
+      if (pf_ && pf_ !== p) { if (vaz(d.lay) && vaz(d.alt) && pos(pf_.lay) && pos(pf_.alt)) { i.lay = pf_.lay; i.alt = pf_.alt; } if (vaz(d.uncx) && pos(pf_.uncx)) i.uncx = pf_.uncx; if (vaz(d.kgcx)) i.kgcx = pf_.kgcx; }
     }
     const at = d.atac && M.mem[codAT(c)]; if (at) { if (vaz(d.lay) && !vaz(at.lay)) i.lay = at.lay; if (vaz(d.alt) && !vaz(at.alt)) i.alt = at.alt; }   // a amarração lembrada do atacado vale antes da do produto
     if (d.atac && i.tipo === 'unidade') i.uncx = 1;   // o pedido de atacado já vem em caixas: a embalagem (12 UN) não entra na conta (F-354, 26/12)
@@ -366,7 +369,7 @@ function montarItens() {
     // kg médio da caixa do FORNECEDOR do dia (14/12): se hoje ninguém digitou, vale a média deste fornecedor (banco ou médias)
     if (i.tipo === 'peso' && vaz(d.kgcx) && i.taraEf && s_(i.taraEf.forn).trim()) { const fb = bancoDe(i).find(b => normForn(b.forn) === normForn(i.taraEf.forn) && pos(b.kgcx)), mf = mediaForn(i.cod, i.taraEf.forn), kf = fb ? fb.kgcx : mf && pos(mf.final) ? mf.final : ''; if (pos(kf)) { i.kgcx = Number(kf); i.origem.kgcx = 'forn'; } }
     if (i.tipo === 'peso' && (vaz(d.lay) || vaz(d.alt)) && i.taraEf && s_(i.taraEf.forn).trim()) { const bf = bancoDe(i).find(b => normForn(b.forn) === normForn(i.taraEf.forn) && pos(b.lay) && pos(b.alt)); if (bf) { if (vaz(d.lay)) i.lay = bf.lay; if (vaz(d.alt)) i.alt = bf.alt; i.origem.lay = 'forn'; } }
-    i.calc = calc(i);
+    i.f2 = f2De(i); i.calc = calc(i);
     return i;
   });
   return L.sort((a, b) => b.total - a.total);
@@ -378,6 +381,8 @@ function gravarCadastros(i) {
   // F-348 (26/12): nem o tipo, o nome, os quilos e a amarração. A do atacado fica na chave própria (código-AT) e só vale para o atacado
   if (d.atac) { if (!vaz(d.lay) || !vaz(d.alt)) M.mem[codAT(i.cod)] = { prod: i.prod, tipo: '', kg: '', kgcx: '', lay: numV(i.lay), alt: numV(i.alt), uncx: '', pf: '' }; return; }
   M.mem[i.cod] = { prod: i.prod, tipo: t, kg: t === 'peso' ? numV(d.kg) : '', kgcx: t === 'peso' ? numV(i.kgcx) : numV(M.mem[i.cod] && M.mem[i.cod].kgcx), lay: numV(i.lay), alt: numV(i.alt), uncx: numV(i.uncx), pf: d.pf ? 1 : '' };
+  const ps = t === 'unidade' && s_((d.tara || {}).forn).trim() ? palDe(i) : null;   // Unitário de outro fornecedor: os números digitados são dele, não trocam os do fornecedor do cadastro
+  if (ps && normForn(ps.forn) && normForn(ps.forn) !== normForn(d.tara.forn)) { if (!vaz(d.lay) || !vaz(d.uncx)) palGuardar(i, d.tara.forn, { uncx: d.uncx, lay: d.lay, alt: d.alt, kgcx: d.kgcx }, true); return; }
   if (!vaz(d.lay) || !vaz(d.uncx) || (t === 'peso' && !vaz(d.kgcx))) palAtualizar([{ cod: i.cod, prod: i.prod, tipo: t, forn: (d.tara || {}).forn, lay: d.lay, alt: d.alt, kgcx: t === 'peso' ? d.kgcx : '', uncx: d.uncx }]);
 }
 /** Grava no Banco de tara as taras digitadas no produto (no Novo dia ou pelo botão "Salvar no banco"). */
@@ -387,7 +392,13 @@ function bancarItem(i) {
     const lst = [], tr = d.tara || {};
     if (!vaz(tr.cx)) lst.push({ cod: i.cod, prod: i.prod, forn: tr.forn, cx: tr.cx, pcs: tr.pcs, te: tr.te, lay: i.lay, alt: i.alt, kgcx: i.kgcx });
     Object.keys(d.porLoja || {}).forEach(l => { const x = d.porLoja[l] || {}, a = d.aj[l] || {}; if (!vaz(x.cx)) lst.push({ cod: i.cod, prod: i.prod, forn: x.forn, cx: x.cx, pcs: x.pcs, te: x.te, lay: vaz(a.lay) ? i.lay : a.lay, alt: vaz(a.alt) ? i.alt : a.alt, kgcx: normForn(x.forn || '') === normForn(tr.forn || '') ? i.kgcx : '' }); });   // outro fornecedor: não leva o kg médio do principal
+    const f = i.f2; if (f && f.forn && !vaz(f.tara.cx)) lst.push({ cod: i.cod, prod: i.prod, forn: f.forn, cx: f.tara.cx, pcs: f.tara.pcs, te: f.tara.te, lay: f.lay, alt: f.alt, kgcx: i.kgcx === '' ? '' : f.kgcx });   // 2º fornecedor (média do dia já aplicada: não volta a antiga)
     if (lst.length) { bancar(lst); return true; }
+  } else if (t === 'unidade' && !d.atac) {   // Unitário e peso fixo: un/cx e amarração de cada fornecedor ficam na Paletização
+    const a = s_((d.tara || {}).forn).trim(), f = i.f2, v = (o, kg) => ({ uncx: o.uncx, lay: o.lay, alt: o.alt, kgcx: kg });
+    if (a) palGuardar(i, a, v(i, d.pf || !vaz(d.kgcx) ? i.kgcx : ''), true);
+    if (f && f.forn && normForn(f.forn) !== normForn(a)) palGuardar(i, f.forn, v(f, f.kgcx));
+    return !!a || !!(f && f.forn);
   }
   return false;
 }
@@ -428,10 +439,13 @@ function alteracoes(i) {
   if (i.tipo !== 'unidade' || (i.d && i.d.atac) || !pos(i.uncx) || !i.calc || i.calc.cx == null) return [];
   const u = Number(i.uncx), r3 = v => Math.round(v * 1000) / 1000;
   return ordL(i.lojas).map(l => {
-    const a = (i.aj && i.aj[l]) || {}, cx = i.calc.porLoja[l]; if (cx == null) return null;
-    const ped = n_(i.lojas[l]), fin = r3(cx * u), dif = r3(fin - ped); if (!dif && !a.rec) return null;
-    const ac = a.ace, st = a.rec ? 'recusada' : ac && ac.cx === cx && ac.ped === ped && ac.un === u ? 'aceita' : 'pendente';
-    return { l, ped, cx, fin, dif, un: u, st, menorQueCaixa: ped < u };
+    const a = (i.aj && i.aj[l]) || {}, cx = i.calc.porLoja[l], D = i.calc.dois; if (cx == null) return null;
+    const ped = n_(i.lojas[l]), fin = D ? qtdFinal(i, l) : r3(cx * u), dif = r3(fin - ped); if (!dif && !a.rec) return null;
+    const ac = a.ace, st = a.rec ? 'recusada' : ac && ac.cx === cx && ac.ped === ped && ac.un === u && (ac.fin === undefined || ac.fin === fin) ? 'aceita' : 'pendente';
+    if (!D) return { l, ped, cx, fin, dif, un: u, st, menorQueCaixa: ped < u };
+    // com dois fornecedores, a caixa que se tira é a do 1º (ou a do 2º, na loja que só leva a dele); loja com os dois pode ficar sem nenhuma do 1º
+    const b = n_(D.b[l]), q = n_(D.A.lojas[l]), un = q > 0 ? D.uA : D.uB, base = q > 0 ? q : ped, min = q > 0 && b > 0 ? 0 : 1;
+    return { l, ped, cx, fin, dif, un: u, st, menorQueCaixa: min === 1 && base < un, queda: Math.max(min, Math.floor(base / un + 1e-9)) - Math.ceil(base / un - 1e-9) };
   }).filter(Boolean);
 }
 /** Divisão em meias caixas: a loja que pediu caixa inteira não recebe caixa quebrada, a não ser que não haja outra saída (F-399, 26/12). */
@@ -442,7 +456,8 @@ function semQuebrar(cx, need, parte) {
   if (!imp.length) return; const l = imp[0], H = Object.keys(cx).filter(x => !inteira(x)), falta = H.find(x => cx[x] < need[x]), tem = H.find(x => cx[x] > 0);
   if (falta) { cx[l] -= 0.5; cx[falta] += 0.5; } else if (tem) { cx[l] += 0.5; cx[tem] -= 0.5; }
 }
-function calc(i) {
+const calc = i => i.f2 ? calcDois(i) : calcUm(i);   // dois fornecedores no mesmo produto: dois.js
+function calcUm(i) {
   const r = { falta: [], cx: null, porLoja: {}, aviso: null };
   if (i.tipo === 'unidade') {
     if (!pos(i.uncx)) r.falta.push('un/cx'); if (!pos(i.lay)) r.falta.push('amarração'); if (!pos(i.alt)) r.falta.push('camadas');
@@ -466,7 +481,7 @@ function calc(i) {
 }
 /** Caixas como texto: vírgula no lugar do ponto (2,5), sem ponto de milhar (F-361, 26/12: 2.5 no papel pode ser lido como 25). */
 const cxTxt = v => vaz(v) ? '' : String(v).replace('.', ',');
-function palTxt(c, lay, alt) { if (c.P == null) return ''; return (c.n ? c.n + (c.n === 1 ? ' pallet de ' : ' pallets de ') + c.P + ' cx' : '') + (c.rest ? (c.n ? ' + ' : '') + '1 com ' + cxTxt(c.rest) + ' cx' : '') + (lay ? ' (' + lay + ' × ' + alt + ')' : ''); }
+function palTxt(c, lay, alt) { if (c.dois) return c.dois.partes.map(p => palTxt(p.calc, p.lay, p.alt)).filter(Boolean).join(' + '); if (c.P == null) return ''; return (c.n ? c.n + (c.n === 1 ? ' pallet de ' : ' pallets de ') + c.P + ' cx' : '') + (c.rest ? (c.n ? ' + ' : '') + '1 com ' + cxTxt(c.rest) + ' cx' : '') + (lay ? ' (' + lay + ' × ' + alt + ')' : ''); }
 function palCurto(c) { if (c.P == null) return null; if (!c.cx) return '0'; return (c.n ? c.n + (c.n === 1 ? ' pallet' : ' pallets') : '') + (c.rest ? (c.n ? ' + ' : '') + '1 pallet incompleto' : ''); }
 /** Soma do pedido por unidade (F-091, 20/12): '40.638 un + 65 cx', nunca unidades e caixas juntas. */
 function somaPedido(L) { const o = {}; L.forEach(i => { const u = unid(i); o[u] = (o[u] || 0) + n_(i.total); }); return Object.keys(o).map(u => nf(o[u]) + ' ' + u).join(' + '); }
@@ -477,6 +492,7 @@ function faltaCadastro(i) {
   if (semL && semA) f.push('amarração e altura do pallet'); else if (semL) f.push('amarração'); else if (semA) f.push('altura do pallet');
   if (i.tipo === 'unidade' && !pesoFixo(i) && !pos(i.uncx)) f.push('itens por caixa (Un/cx)');
   if (i.tipo === 'peso' && !pos(i.kgcx)) f.push('kg médio da caixa');
+  if (i.f2) f.push(...i.f2.falta.filter(x => !/^(caixas|tara|peças|o nome)/.test(x)).map(x => x + ' fornecedor'));
   if (!f.length) return '';
   const t = f.length === 1 ? f[0] : f.slice(0, -1).join(', ') + ' e ' + f[f.length - 1]; return t.charAt(0).toUpperCase() + t.slice(1);
 }
@@ -545,22 +561,28 @@ const LONGE = { baixo: 0.5, alto: 1.5 };   // limites escolhidos pelo dono (27/1
 function linhasPeso() {
   const P = itens().filter(i => i.tipo === 'peso'), porLoja = {};
   P.forEach(i => {
-    const prev = caixasPrevistas(i);
+    // dois fornecedores (28/12): a linha é do 1º e as caixas do 2º já vêm como "+ fornecedor", com a tara dele; loja que só leva o 2º usa a tara do 2º
+    const D = !semTaraItem(i) && i.calc.dois, prev = caixasPrevistas(D ? D.A : i), prevB = D ? caixasPrevistas(Object.assign({}, D.B, { cod: i.cod })) : {}, tB = D ? D.B.tara : null;
     gruposPeso(i.cod).forEach(G => {
       const r = G.r; if (!i.lojas[r.dest]) return;
-      const pre = G.pres.join(' + '), k = pre + '|' + r.cod, temPrev = G.pres.some(p => prev[p + '|' + r.cod] !== undefined), prevL = temPrev ? G.pres.reduce((t, p) => t + n_(prev[p + '|' + r.cod]), 0) : '', sem = semTaraItem(i), tl = (!sem && ((i.porLoja[r.dest] && !vaz(i.porLoja[r.dest].cx)) ? i.porLoja[r.dest] : (taraVazia(i.taraEf) ? null : i.taraEf))) || null;
-      const dg = pesoDaLinha(G.pres, r.cod, prev), padrao = { I: sem ? '' : prevL, J: tl ? tl.cx : '', K: tl && !vaz(tl.pcs) ? tl.pcs : '', L: tl && !vaz(tl.te) ? tl.te / 1000 : '' };
+      const pre = G.pres.join(' + '), k = pre + '|' + r.cod, temPrev = G.pres.some(p => prev[p + '|' + r.cod] !== undefined), sem = semTaraItem(i); let prevL = temPrev ? G.pres.reduce((t, p) => t + n_(prev[p + '|' + r.cod]), 0) : '', tl = (!sem && ((i.porLoja[r.dest] && !vaz(i.porLoja[r.dest].cx)) ? i.porLoja[r.dest] : (taraVazia(i.taraEf) ? null : i.taraEf))) || null;
+      const cxB = D ? G.pres.reduce((t, p) => t + n_(prevB[p + '|' + r.cod]), 0) : 0, soB = cxB > 0 && !(n_(prevL) > 0), extPad = cxB > 0 && !soB ? [{ forn: i.f2.forn || '2º fornecedor', cx: cxB, pcx: n_(tB.cx), pcs: n_(tB.pcs), emb: n_(tB.te) / 1000 }] : [];
+      if (soB) { prevL = cxB; if (!(i.porLoja[r.dest] && !vaz(i.porLoja[r.dest].cx))) tl = tB; }
+      const dg = pesoDaLinha(G.pres, r.cod, D ? Object.fromEntries(G.pres.map(p => [p + '|' + r.cod, n_(prev[p + '|' + r.cod]) || (soB ? n_(prevB[p + '|' + r.cod]) : 0)])) : prev), padrao = { I: sem ? '' : prevL, J: tl ? tl.cx : '', K: tl && !vaz(tl.pcs) ? tl.pcs : '', L: tl && !vaz(tl.te) ? tl.te / 1000 : '' };
       const v = k2 => vaz(dg[k2]) ? padrao[k2] : dg[k2];
       const pal = Array.isArray(dg.pal) && dg.pal.length ? dg.pal : null;
-      const x = { k, pre, parcial: !!dg.parcial, orig: G.origs.join(' + '), loja: r.dest, cod: r.cod, gtin: r.gtin, prod: r.prod, ped: G.ped, sem, H: vaz(dg.H) ? '' : dg.H, I: v('I'), J: v('J'), K: v('K'), L: v('L'), M: pal ? somaPal(pal) : vaz(dg.M) ? '' : dg.M, pal, forn: tl && tl.forn ? s_(tl.forn).trim() : '', padrao, dg,
+      const x = { k, pre, parcial: !!dg.parcial, orig: G.origs.join(' + '), loja: r.dest, cod: r.cod, gtin: r.gtin, prod: r.prod, ped: G.ped, sem, H: vaz(dg.H) ? '' : dg.H, I: v('I'), J: v('J'), K: v('K'), L: v('L'), M: pal ? somaPal(pal) : vaz(dg.M) ? '' : dg.M, pal, forn: tl && tl.forn ? s_(tl.forn).trim() : tl && tl === tB ? '2º fornecedor' : '', padrao, dg, extPad,
         media: sem ? '' : ((tl && tl.forn && mediaForn(r.cod, tl.forn) || {}).cheia || (M.medias[cod_(r.cod)] || {}).cheia || '') };
       // outro(s) fornecedor(es) no mesmo lote (12/12): cada um com as suas caixas e a sua tara — o líquido desconta todos
-      x.ext = sem ? [] : (Array.isArray(dg.ext) ? dg.ext.filter(e => n_(e.cx) > 0) : []); x.extTara = x.ext.reduce((a, e) => a + n_(e.cx) * (n_(e.pcx) + n_(e.pcs) * n_(e.emb)), 0); x.cxTot = n_(x.I) + x.ext.reduce((a, e) => a + n_(e.cx), 0);
+      x.ext = sem ? [] : (Array.isArray(dg.ext) ? dg.ext.filter(e => n_(e.cx) > 0) : extPad); x.extTara = x.ext.reduce((a, e) => a + n_(e.cx) * (n_(e.pcx) + n_(e.pcs) * n_(e.emb)), 0); x.cxTot = n_(x.I) + x.ext.reduce((a, e) => a + n_(e.cx), 0);
+      const kgB = D ? n_(D.B.kgcx) : 0, kgRef = soB ? kgB : D && x.ext.length && x.cxTot > 0 && pos(i.kgcx) ? (n_(x.I) * n_(i.kgcx) + (x.cxTot - n_(x.I)) * kgB) / x.cxTot : i.kgcx;
+      if (pos(x.media) && x.ext.length && x.cxTot > 0) x.media = x.ext.reduce((t, e) => t + n_(e.cx) * n_((mediaForn(r.cod, e.forn) || {}).cheia || x.media), n_(x.I) * n_(x.media)) / x.cxTot;   // lote com dois fornecedores: a média de cada um, pelo número de caixas
+      x.deQuem = D && x.cxTot > 0 ? nf(n_(x.I)) + ' cx ' + (x.forn || '1º fornecedor') : '';   // de quem são as caixas desta linha (as do outro aparecem embaixo)
       x.N = vaz(x.H) ? '' : sem ? n_(x.H) : n_(x.H) - n_(x.I) * (n_(x.J) + n_(x.K) * n_(x.L)) - x.extTara - n_(x.M);
       x.st = vaz(x.H) ? 'falta' : x.N <= 0 ? 'neg' : (x.cxTot > 0 && pos(x.media) && Math.abs(n_(x.H) - n_(x.M) - x.cxTot * x.media) * 10 > x.cxTot * x.media) ? 'fora' : 'ok';
       // F-106 (pedido do dono, 25/12): sem média da caixa cheia, um peso absurdo passava como ok. Compara com o kg da caixa do
       // cadastro (folga de metade ou dobro, para não incomodar); sem nenhum dos dois, só acusa mais de 60 kg por caixa.
-      if (x.st === 'ok' && !sem && !pos(x.media) && x.cxTot > 0) { const por = (n_(x.H) - n_(x.M)) / x.cxTot, ref = pos(i.kgcx) ? Number(i.kgcx) : 0;
+      if (x.st === 'ok' && !sem && !pos(x.media) && x.cxTot > 0) { const por = (n_(x.H) - n_(x.M)) / x.cxTot, ref = pos(kgRef) ? Number(kgRef) : 0;
         if (ref ? por > ref * 2 || por < ref / 2 : por > 60) { x.st = 'fora'; x.semMedia = ref ? 'esperado perto de ' + nf(ref, 1) : 'muito para uma caixa'; } }
       if (x.st === 'fora' && dg.ok) x.st = 'aceito';
       if (x.parcial && !dg.ok && x.st !== 'falta' && x.st !== 'neg') x.st = 'fora';   // juntou transferências e só uma parte estava pesada   // fora da média, mas autorizado pelo responsável (clique na situação)
@@ -654,7 +676,7 @@ function painel() {
   [['Peso', 'peso'], ['Unitário', 'unidade'], ['Unitário · peso fixo', 'fixo'], ['Não separar', 'nao_separar'], ['Sem classificar', 'vazio']].forEach(g => {
     const l = grp[g[1]]; let cx = 0, ch = 0, kg = 0; const temKg = g[1] === 'peso' || g[1] === 'fixo';
     l.forEach(i => { if (g[1] === 'nao_separar' || g[1] === 'vazio') return; const c = i.calc; if (c.cx == null) { if (g[1] === 'peso') kg += kgPed(i); return; }
-      cx += c.cx; if (c.P) { ch += c.n; if (c.rest) tot.inc++; } if (g[1] === 'peso') kg += kgPed(i); else if (g[1] === 'fixo') kg += c.cx * Number(i.kgcx); });
+      cx += c.cx; partesDe(i).forEach(p => { if (p.calc.P) { ch += p.calc.n; if (p.calc.rest) tot.inc++; } }); if (g[1] === 'peso') kg += kgPed(i); else if (g[1] === 'fixo') kg += partesDe(i).reduce((t, p) => t + p.calc.cx * n_(p.kgcx), 0); });
     const env = g[1] === 'peso' ? pesadas.reduce((t, x) => t + n_(x.N), 0) : temKg ? kg : '';
     tot.cx += cx; tot.cheios += ch; resumo.push([g[0], l.length, cx, ch, temKg ? kg : '', env, g[1] === 'peso' && pesadas.length < pTot ? pesadas.length + ' de ' + pTot + ' pesadas' : '']);
   });
@@ -676,7 +698,7 @@ function painel() {
   LP.forEach(g => g.linhas.forEach(x => { const q = 'Loja ' + x.loja + ' · pré ' + x.pre + ' · ' + codTela(x.cod) + ' ' + x.prod;
     if (x.st === 'neg') alertas.push(['bad', 'Peso líquido negativo', q, 'Conferir tara do palete, da caixa e da embalagem']); else if (x.st === 'fora') alertas.push(['warn', x.semMedia ? 'Peso estranho por caixa' : 'Peso fora de 10%', q, 'Pesar de novo ou conferir a quantidade de caixas']); else if (x.longe === 1) alertas.push(['warn', 'Peso longe do pedido', q, 'Conferir a vírgula do peso' + (x.longePct ? ', o Kg por pacote na Triagem' : '') + ' ou aceitar na Pesagem']); }));
   grp.unidade.concat(grp.fixo).forEach(i => { const p = i.calc && i.calc.aviso ? i.calc.aviso.precisa : i.calc && i.calc.cx; const desceu = vaz(i.caixas) ? i.desc : i.caixas; if (!vaz(desceu) && p > Number(desceu)) alertas.push(['warn', 'Faltam ' + cxTxt(Math.round((p - Number(desceu)) * 100) / 100) + ' cx', i.prod, 'Conferir as caixas que desceram']); });
-  grp.peso.forEach(i => { if (vaz(i.caixas) || !pos(i.kgcx)) return; const a = alocar({ lojas: i.lojas, kg: i.kg, aj: i.aj, kgcx: i.kgcx, caixas: 0, lay: 0 }); if (a.precisa > Number(i.caixas)) alertas.push(['warn', 'Faltam ' + (a.precisa - Number(i.caixas)) + ' cx', codTela(i.cod) + ' ' + i.prod, 'Desceram ' + Number(i.caixas) + ' de ' + a.precisa + ' caixas do pedido']); });
+  grp.peso.forEach(i => { if (vaz(i.caixas) || !pos(i.kgcx)) return; const a = i.calc.aviso || {}; if (a.precisa > Number(i.caixas)) alertas.push(['warn', 'Faltam ' + (a.precisa - Number(i.caixas)) + ' cx', codTela(i.cod) + ' ' + i.prod, 'Desceram ' + Number(i.caixas) + ' de ' + a.precisa + ' caixas do pedido']); });
   const pend = []; T.forEach(i => { if (i.tipo !== 'peso' && i.tipo !== 'unidade') return; const f = faltaCadastro(i); if (f) pend.push([codTela(i.cod), i.prod, i.tipo === 'peso' ? 'Peso' : pesoFixo(i) ? 'Unitário · peso fixo' : 'Unitário', f]); });
   return { nPre, nL, nP: T.length, resumo, tot, passos, alertas, pend, grp };
 }
@@ -690,10 +712,10 @@ function mediaForn(cod, forn) { const m = M.medias[cod_(cod)], k = normForn(forn
 const chaveLote = (loja, i) => [loja, cod_(i.cod), normForn(i.forn), i.cx, i.bruto].join('|');
 /** fora: lotes que já entraram numa atualização de hoje (F-253): não contam de novo. */
 function propostaMedias(fora) {
-  const P = {}, fornDia = {};
+  const P = {}, fornDia = {}, princ = c => normForn(fornDia[c]);
   itens().forEach(i => { fornDia[cod_(i.cod)] = s_((i.taraEf || {}).forn).trim(); });
   pesoPreenchido().lojas.forEach(L => L.itens.forEach(i => {
-    if (calcVals(i).sem || !(i.cx > 0) || !(i.bruto > 0) || !(calcVals(i).liq > 0) || (i.ext && i.ext.length) || (fora && fora[chaveLote(L.loja, i)])) return;
+    if (calcVals(i).sem || !(i.cx > 0) || !(i.bruto > 0) || !(calcVals(i).liq > 0) || (i.ext && i.ext.length) || i.forn === '2º fornecedor' || (fora && fora[chaveLote(L.loja, i)])) return;
     const c = cod_(i.cod), f = s_(i.forn).trim() || fornDia[c] || '', key = c + '|' + normForn(f), v = calcVals(i);
     const p = P[key] = P[key] || { cod: c, prod: i.prod, forn: f, cx: 0, bruto: 0, liq: 0, pal: 0, lojas: [] };
     p.cx += i.cx; p.bruto += i.bruto; p.liq += v.liq; p.pal += i.pal || 0; p.lojas.push({ loja: L.loja, cx: i.cx, bruto: i.bruto, liq: v.liq });
@@ -710,7 +732,7 @@ function propostaMedias(fora) {
     p.varL = p.ant > 0 ? (p.novo - p.ant) / p.ant : ''; p.varC = p.cheiaAnt > 0 ? (p.cheiaNova - p.cheiaAnt) / p.cheiaAnt : '';
     p.alerta = (p.varL !== '' && Math.abs(p.varL) > HM_LIMITE) || (p.varC !== '' && Math.abs(p.varC) > HM_LIMITE);
   });
-  return lista;
+  return lista.sort((a, b) => (normForn(a.forn) === princ(a.cod) ? 1 : 0) - (normForn(b.forn) === princ(b.cod) ? 1 : 0));   // o principal do dia por último: a média geral do produto fica sendo a dele
 }
 function aplicarMedias(lista, trocarAlertas) {
   const hoje = turnoBR(), real = hojeBR();
@@ -784,7 +806,7 @@ function perguntarTurno() {
 /** O atacado chegou antes da pré: o que foi decidido para ele (caixas, lojas fora, Não separar, Conferido, Quem desceu, Quem fez este item) vai para a linha própria
     (código + '-AT') e o produto da pré começa limpo (F-349, 26/12). */
 function separarAtac(c) {
-  const k = codAT(c); ['dec', 'emp', 'empQ', 'desceu', 'desceuMais'].forEach(m => { const o = S[m]; if (!o || o[c] === undefined) return; if (o[k] === undefined) o[k] = o[c]; delete o[c]; });
+  const k = codAT(c); ['dec', 'emp', 'empQ', 'desceu', 'desceuMais'].forEach(m => { const o = S[m]; if (o) [[c, k], [c + F2_SUF, k + F2_SUF]].forEach(p => { if (o[p[0]] === undefined) return; if (o[p[1]] === undefined) o[p[1]] = o[p[0]]; delete o[p[0]]; }); });
   Object.values(S.sepq || {}).forEach(o => { if (o['u:' + c] === undefined) return; if (o['u:' + k] === undefined) o['u:' + k] = o['u:' + c]; delete o['u:' + c]; });   // quem fez este item
   Object.values(S.nf || {}).forEach(o => { const q = o && o.qs; if (!q || q[c] === undefined) return; if (q[k] === undefined) q[k] = q[c]; delete q[c]; });   // quantidade separada na loja com NF com problema (F-439)
   Object.keys(S.quem || {}).forEach(q => { const p = q.split('|'); if ((p[0] !== 'tipo' && p[0] !== 'ns') || p[1] !== c) return; p[1] = k; const n = p.join('|'); if (!S.quem[n]) S.quem[n] = S.quem[q]; delete S.quem[q]; });   // quem tirou do dia

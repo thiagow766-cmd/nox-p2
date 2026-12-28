@@ -1,0 +1,172 @@
+{
+  "nome": "Triagem: unitário com dois fornecedores, só no teclado",
+  "objetivo": "ligar o 2º fornecedor, preencher tudo com Enter/Tab, conferir a divisão por loja, desfazer e tirar",
+  "tela": "#triagem",
+  "prep": [
+    {
+      "nome": "um unitário já classificado, 5 lojas",
+      "js": "importarRecs([[1,48],[2,24],[3,60],[4,36],[5,12]].map(x => ({ pre: '99100' + x[0], orig: '5', dest: String(x[0]), cod: '8811', gtin: '7890000088110', prod: 'MANTEIGA TESTE 500G', qPed: x[1] }))); const d = dec('8811'); d.tipo = 'unidade'; d.uncx = 12; d.lay = 10; d.alt = 5; mudou(); desenhar();"
+    }
+  ],
+  "passos": [
+    {
+      "js": "location.hash = '#triagem'; const c = document.querySelector('article.it .sum, article.it summary, article.it [data-act=\"abrir\"]'); if (c && !document.querySelector('[data-act=\"f2\"]')) c.click();",
+      "nome": "abre o quadro do produto"
+    },
+    {
+      "foto": "antes"
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "nome": "+ 2º fornecedor"
+        }
+      },
+      "max": 80
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "foco": {
+          "seletor": "input[data-f=\"tara.forn\"]"
+        }
+      }
+    },
+    {
+      "digitar": "FRIBOI"
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "foco": {
+          "seletor": "input[data-f=\"f2.forn\"]"
+        }
+      }
+    },
+    {
+      "digitar": "MINERVA"
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "foco": {
+          "seletor": "input[data-f=\"f2.uncx\"]"
+        }
+      }
+    },
+    {
+      "digitar": "24"
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "foco": {
+          "seletor": "input[data-f=\"f2.lay\"]"
+        }
+      }
+    },
+    {
+      "digitar": "8"
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "digitar": "5"
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "foco": {
+          "seletor": "input[data-f=\"f2.caixas\"]"
+        }
+      }
+    },
+    {
+      "foto": "quase"
+    },
+    {
+      "digitar": "4"
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "js": "[1,2,3,4,5].map(l => itens()[0].calc.dois.a[l] + '+' + itens()[0].calc.dois.b[l]).join(' ') === '0+2 0+1 3+1 3+0 1+0'"
+      }
+    },
+    {
+      "js": "document.querySelectorAll('details.cxdiv').forEach(d => { d.open = true; })",
+      "nome": "abre Dividir por loja só para a foto"
+    },
+    {
+      "foto": "pronto"
+    },
+    {
+      "ir": "#empilhador"
+    },
+    {
+      "esperar": 300
+    },
+    {
+      "foto": "empilhador"
+    },
+    {
+      "ir": "#separacao"
+    },
+    {
+      "esperar": 300
+    },
+    {
+      "foto": "separacao"
+    },
+    {
+      "ir": "#pallets"
+    },
+    {
+      "esperar": 1200
+    },
+    {
+      "foto": "pallets"
+    },
+    {
+      "ir": "#triagem"
+    },
+    {
+      "esperar": 300
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "nome": "Tirar"
+        }
+      },
+      "max": 90
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "js": "!S.dec['8811'].f2 && itens()[0].calc.cx === 15"
+      }
+    },
+    {
+      "tecla": "Control+z",
+      "conferir": {
+        "js": "!!S.dec['8811'].f2 && itens()[0].calc.cx === 11"
+      }
+    },
+    {
+      "recarregar": true
+    },
+    {
+      "esperar": 600
+    },
+    {
+      "mostrar": "itens()[0].calc.cx + ' cx · ' + detForn(itens()[0], '3')",
+      "conferir": {
+        "js": "itens()[0].calc.cx === 11 && itens()[0].f2.forn === 'MINERVA'"
+      }
+    }
+  ]
+}

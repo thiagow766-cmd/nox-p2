@@ -27,7 +27,7 @@ const JT_LISTAS = [
   [/^M\/pontosCfgHist$/, jtTxt, 'soma'], [/^M\/disputas$/, r => r.id, 'soma'], [/^U\/usuarios$/, r => r.id], [/^U\/log$/, jtTxt, 'soma'], [/^T$/, r => r.id]
 ];
 /* Conjuntos que só fazem sentido inteiros: misturar a caixa de uma tara com a embalagem de outra daria uma tara que não existe. */
-const JT_INTEIRO = /^S\/dec\/[^/]+\/(tara|porLoja\/[^/]+)$|^M\/medias\/[^/]+$|^M\/memHist\/[^/]+$|^M\/hist\/|^M\/rend\/hist\/|^M\/cp\/|^M\/hm\/|^M\/banco\/[^/]+\/|^T\/|^U\/rec$|^U\/usuarios\/[^/]+\/_chaves$/;
+const JT_INTEIRO = /^S\/dec\/[^/]+\/(tara|porLoja\/[^/]+|f2\/tara)$|^M\/medias\/[^/]+$|^M\/memHist\/[^/]+$|^M\/hist\/|^M\/rend\/hist\/|^M\/cp\/|^M\/hm\/|^M\/banco\/[^/]+\/|^T\/|^U\/rec$|^U\/usuarios\/[^/]+\/_chaves$/;
 const jtLista = p => JT_LISTAS.find(x => x[0].test(p));
 /** Linhas com chave; repetida ganha um número (duas linhas iguais continuam duas). */
 function jtPorChave(L, fn) { const o = new Map(), n = {}; (L || []).forEach(x => { const k = String(fn(x)), i = n[k] = (n[k] || 0) + 1; o.set(i > 1 ? k + '#' + i : k, x); }); return o; }

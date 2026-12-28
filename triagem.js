@@ -29,10 +29,10 @@ function decidirAlteracao(c, l, op) {
   const antes = atual();
   if (op === 'ok') {
     if (antes && antes.st === 'aceita') delete o.ace;
-    else { if (o.rec) { soltar(); mudou(); } const a = atual(); if (a) o.ace = { cx: a.cx, ped: a.ped, un: a.un, por: quemAgora() }; }
+    else { if (o.rec) { soltar(); mudou(); } const a = atual(); if (a) o.ace = Object.assign({ cx: a.cx, ped: a.ped, un: a.un, por: quemAgora() }, a.queda !== undefined ? { fin: a.fin } : {}); }
   } else if (o.rec) soltar();
   else if (antes && antes.menorQueCaixa) aviso('Loja ' + l + ': o pedido é menor que uma caixa, então não dá para recusar — vai 1 caixa.');
-  else if (antes) { delete o.ace; o.cAnt = o.c || 0; o.c = Math.max(1, Math.floor(antes.ped / antes.un)) - Math.ceil(antes.ped / antes.un); o.rec = 1; }
+  else if (antes) { delete o.ace; o.cAnt = o.c || 0; o.c = antes.queda !== undefined ? antes.queda : Math.max(1, Math.floor(antes.ped / antes.un)) - Math.ceil(antes.ped / antes.un); o.rec = 1; }
   if (!o.d && !o.ex && vaz(o.fix) && !o.c && vaz(o.lay) && !o.rec && !o.ace) delete d.aj[l];
   depois(c);
 }
@@ -40,7 +40,7 @@ function cardTri(i) {
   const c = i.calc, d = i.d, ec = esc(i.cod), u = unid(i), open = !!aberto[i.cod];
   const cls = i.tipo === 'nao_separar' ? 'ns' : (!i.tipo || pend(i)) ? 'bad' : 'done';
   let h = '<article class="it ' + cls + '" data-it="' + ec + '"><div class="ih"><input type="checkbox" data-mk="' + ec + '"' + (marcados[i.cod] ? ' checked' : '') + ' aria-label="Marcar para ações em lote" title="Espaço marca · D abre os detalhes do produto">' +
-    '<div class="nm" data-act="abrir" data-c="' + ec + '" tabindex="-1" role="button" aria-expanded="' + !!aberto[i.cod] + '"><b>' + esc(i.prod) + '</b><small>Cód. <span class="cpc" title="Clique para copiar o código">' + ec + '</span>' + (i.gtin && i.gtin !== i.cod ? ' · GTIN <span class="cpc" title="Clique para copiar o GTIN">' + esc(i.gtin) + '</span>' : '') + ' · ' + nf(i.total) + ' ' + u + ' · ' + i.nLojas + ' lojas' + (i.ns.length ? ' · ' + i.ns.length + ' fora hoje' : '') + ' · ' + recsDoItem(i.cod).length + ' pré-transf.' + (semTaraItem(i) ? ' · sem tara (peso anotado já é líquido)' : '') + '</small></div>' + statusTri(i) +
+    '<div class="nm" data-act="abrir" data-c="' + ec + '" tabindex="-1" role="button" aria-expanded="' + !!aberto[i.cod] + '"><b>' + esc(i.prod) + '</b><small>Cód. <span class="cpc" title="Clique para copiar o código">' + ec + '</span>' + (i.gtin && i.gtin !== i.cod ? ' · GTIN <span class="cpc" title="Clique para copiar o GTIN">' + esc(i.gtin) + '</span>' : '') + ' · ' + nf(i.total) + ' ' + u + ' · ' + i.nLojas + ' lojas' + (i.ns.length ? ' · ' + i.ns.length + ' fora hoje' : '') + ' · ' + recsDoItem(i.cod).length + ' pré-transf.' + (i.f2 ? ' · 2 fornecedores: ' + esc(nomeF1(i)) + ' + ' + esc(nomeF2(i)) : '') + (semTaraItem(i) ? ' · sem tara (peso anotado já é líquido)' : '') + '</small></div>' + statusTri(i) +
     (i.nunca ? '<button class="bt sm" data-act="nunca" data-c="' + ec + '" title="Tira da lista fixa: o produto volta a aparecer na Triagem">Voltar a separar</button></div>' :
     '<div class="seg" role="group" aria-label="Tipo">' + [['unidade', 'Unitário'], ['peso', 'Peso'], ['nao_separar', 'Não separar']].map(t => '<button data-act="tipo" data-c="' + ec + '" data-v="' + t[0] + '" class="' + (i.tipo === t[0] ? 'on' : '') + '">' + t[1] + '</button>').join('') + '</div><button class="bt sm" data-act="nunca" data-c="' + ec + '" title="Este produto nunca é separado: some da Triagem hoje e nas próximas importações">Nunca separar</button></div>');
   const AL = alteracoes(i), np = AL.filter(a => a.st === 'pendente').length;
@@ -51,10 +51,10 @@ function cardTri(i) {
   const dg = k => !vaz(d[k]);
   if (i.tipo === 'unidade') {
     h += '<div class="flds">' + (d.atac ? '<span class="hint" style="align-self:center">Atacado: o pedido já vem em caixas</span>' : campo(i.cod, 'uncx', 'Unidades por caixa', i.uncx, { miss: !pos(i.uncx), dig: dg('uncx') })) + campo(i.cod, 'lay', 'Caixas por camada', i.lay, { miss: !pos(i.lay), dig: dg('lay') }) + campo(i.cod, 'alt', 'Camadas', i.alt, { miss: !pos(i.alt), dig: dg('alt') }) +
-      campo(i.cod, 'kgcx', 'Kg da caixa (peso fixo, opcional)', i.kgcx, { dig: dg('kgcx'), tt: 'Preencha só se o produto tem peso fixo por caixa' }) + '</div>';
-    const a = c.aviso, avU = !pos(i.uncx) ? '<span class="hint">Informe as unidades por caixa.</span>' : !a ? '<span class="hint">Pedido: ' + nf(c.cx) + ' cx' + (pesoFixo(i) ? ' (≈ ' + nf(c.cx * i.kgcx, 1) + ' kg)' : '') + '. Se descer outra quantidade, digite aqui.</span>' :
+      campo(i.cod, 'kgcx', 'Kg da caixa (peso fixo, opcional)', i.kgcx, { dig: dg('kgcx'), tt: 'Preencha só se o produto tem peso fixo por caixa' }) + (!i.f2 && usaForn1(i) ? campo(i.cod, 'tara.forn', 'Fornecedor', d.tara.forn, { cls: 'w', lista: 'dlForn', dig: !!d.tara.forn, tt: 'Traz as unidades por caixa e a amarração guardadas deste fornecedor' }) : '') + '</div>';
+    const cA = c.dois ? c.dois.A.calc : c, a = c.aviso, avU = !pos(i.uncx) ? '<span class="hint">Informe as unidades por caixa.</span>' : !a ? '<span class="hint">' + (c.dois ? 'Do ' + esc(nomeF1(i)) : 'Pedido') + ': ' + nf(cA.cx) + ' cx' + (pesoFixo(i) ? ' (≈ ' + nf(cA.cx * i.kgcx, 1) + ' kg)' : '') + '. Se descer outra quantidade, digite aqui.</span>' :
       a.dif < 0 ? '<span class="st bad">FALTAM ' + cxTxt(-a.dif) + ' cx — o pedido pede ' + cxTxt(a.precisa) + '</span>' : '<span class="st ok">' + (a.dif ? 'OK — sobram ' + cxTxt(a.dif) + ' cx ' + (a.modo === 'pedido' ? '(ficam no CD)' : a.sobraFix ? '(foram para as lojas fixas: nenhuma loja livre)' : '(divididas entre as lojas)') : 'OK — caixas exatas') + '</span>';
-    h += caixasBox(i, 'desc', avU, divisaoUni(i));
+    h += caixasBox(i, 'desc', avU, divisaoUni(i)) + f2Box(i);
   } else if (i.tipo === 'peso') {
     const t = d.tara, sug = i.taraSug && taraVazia(t), tv = sug ? i.taraSug : t, bl = bancoDe(i);
     h += '<div class="flds">' + campo(i.cod, 'tara.forn', 'Fornecedor', tv.forn, { cls: 'w', lista: 'dlForn', sug: sug, dig: !sug && !!t.forn }) +
@@ -74,7 +74,7 @@ function cardTri(i) {
       campo(i.cod, 'lay', 'Caixas por camada', i.lay, { miss: !pos(i.lay), dig: dg('lay') }) + campo(i.cod, 'alt', 'Camadas', i.alt, { miss: !pos(i.alt), dig: dg('alt') }) + '</div>';
     const a = c.aviso; let av = '<span class="hint">Informe o kg médio e as caixas que desceram.</span>';
     if (a && a.precisa != null) av = !pos(i.caixas) ? '<span class="hint">Precisa de ' + a.precisa + ' cx para o pedido.</span>' : a.dif < 0 ? '<span class="st bad">FALTAM ' + (-a.dif) + ' cx (≈ ' + nf(-a.dif * i.kgcx, 1) + ' kg) — precisa de ' + a.precisa + '</span>' : '<span class="st ok">' + (a.dif ? 'OK — sobram ' + a.dif + ' cx ' + (a.modo === 'pedido' ? '(ficam no CD)' : a.sobraFix ? '(foram para as lojas fixas: nenhuma loja livre)' : '(divididas entre as lojas)') : 'OK — caixas exatas') + '</span>';
-    h += caixasBox(i, 'caixas', av, divisaoPeso(i));
+    h += caixasBox(i, 'caixas', av, divisaoPeso(i)) + f2Box(i);
   } else if (!i.tipo) h += '<p class="hint">Escolha se o produto é Unitário (sai em caixas fechadas) ou Peso (pesado na balança por loja).</p>';
   h += '<div><div class="hint" style="margin-bottom:6px">Lojas — toque para marcar “não separar hoje para esta loja”.</div><div class="lojas">' + ordL(i.todas).map(l => {
     const x = i.ns.indexOf(l) >= 0, q = i.todas[l], cx = c.porLoja[l];
@@ -89,27 +89,27 @@ let abertoDiv = {};
 const ICON_CX = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z" fill="#c9905a"/><path d="M3 7v10l9 4V11z" fill="#a0683a"/><path d="M21 7v10l-9 4V11z" fill="#8a5a2e"/></svg>';
 /** Caixa "CAIXAS QUE DESCERAM": número grande, aviso, pallets e "Dividir por loja" recolhível (como na planilha). */
 function caixasBox(i, campoCx, aviso, divisao) {
-  const v = campoCx === 'caixas' ? i.caixas : i.desc, ec = esc(i.cod), prec = i.calc.aviso && i.calc.aviso.precisa != null ? i.calc.aviso.precisa : (i.tipo === 'unidade' ? i.calc.cx : null);
-  return '<div class="cxbox"><div class="cxh">' + ICON_CX + ' CAIXAS QUE DESCERAM</div><div class="cxrow"><input class="in big' + (campoCx === 'caixas' && !pos(v) ? ' miss' : !vaz(v) ? ' dig' : '') + '" inputmode="numeric" data-c="' + ec + '" data-f="' + campoCx + '" value="' + esc(cxTxt(v)) + '" placeholder="' + (prec != null && campoCx === 'desc' ? cxTxt(prec) : '') + '" title="Total de caixas que desceram para este produto" aria-label="Caixas que desceram">' +
-    '<div class="cxinfo">' + (prec != null ? '<span class="hint">Pedido pede <b>' + nf(prec) + ' cx</b></span>' : '') + aviso + '</div></div>' + palMini(i) +
+  const v = campoCx === 'caixas' ? i.caixas : i.desc, ec = esc(i.cod), prec = i.calc.aviso && i.calc.aviso.precisa != null ? i.calc.aviso.precisa : (i.tipo === 'unidade' ? (i.calc.dois ? i.calc.dois.A.calc : i.calc).cx : null);
+  return '<div class="cxbox"><div class="cxh">' + ICON_CX + ' CAIXAS QUE DESCERAM' + (i.f2 ? ' DO ' + esc(nomeF1(i).toUpperCase()) : '') + '</div><div class="cxrow"><input class="in big' + (campoCx === 'caixas' && !pos(v) ? ' miss' : !vaz(v) ? ' dig' : '') + '" inputmode="numeric" data-c="' + ec + '" data-f="' + campoCx + '" value="' + esc(cxTxt(v)) + '" placeholder="' + (prec != null && campoCx === 'desc' ? cxTxt(prec) : '') + '" title="Total de caixas que desceram para este produto" aria-label="Caixas que desceram">' +
+    '<div class="cxinfo">' + (prec != null ? '<span class="hint">' + (i.calc.dois ? 'Dele o pedido precisa de <b>' : 'Pedido pede <b>') + nf(prec) + ' cx</b></span>' : '') + aviso + '</div></div>' + palMini(i.calc.dois ? i.calc.dois.A : i) +
     '<details class="cxdiv"' + (abertoDiv[i.cod] ? ' open' : '') + ' data-div="' + ec + '"><summary>Dividir por loja</summary>' + divisao + '</details></div>';
 }
 function divisaoUni(i) {
-  if (!pos(i.uncx)) return ''; const ec = esc(i.cod), ls = ordL(i.lojas);
-  return '<div class="dv"><div class="dvh"><b class="gt">Caixas por loja</b><span class="hint">Use − / + para mandar uma caixa a menos ou a mais para a loja.</span>' + (pos(i.desc) ? '<button class="tg' + (i.aj._tudo ? ' on' : '') + '" data-act="tudo" data-c="' + ec + '">' + (i.aj._tudo ? 'Dividindo todas as caixas' : 'Dividir todas as caixas') + '</button>' : '') + '</div><div class="tw"><table class="lt"><thead><tr><th>Loja</th><th>Pré-transf.</th><th class="n">Pedido</th><th class="n">Pelo pedido</th><th>Ajuste</th><th class="n">Caixas</th><th class="n">Qtde final</th></tr></thead><tbody>' +
-    ls.map(l => { const a = i.aj[l] || {}, el = esc(l), aj1 = Math.round(Number(a.c) || 0), cx = i.calc.porLoja[l]; return '<tr' + (aj1 ? ' class="mx"' : '') + '><td>Loja ' + el + '</td><td>' + esc((i.pres[l] || []).join(' + ')) + '</td><td class="n">' + nf(i.lojas[l]) + ' ' + unid(i) + '</td><td class="n">' + (i.d.atac ? cxTxt(i.lojas[l]) : Math.ceil(i.lojas[l] / i.uncx)) + ' cx</td><td><button class="pm" data-act="uc" data-op="-" data-c="' + ec + '" data-l="' + el + '" aria-label="Uma caixa a menos">−</button> ' + (aj1 > 0 ? '+' : '') + aj1 + ' <button class="pm" data-act="uc" data-op="+" data-c="' + ec + '" data-l="' + el + '" aria-label="Uma caixa a mais">+</button></td><td class="n"><b class="big">' + cxTxt(cx) + '</b></td><td class="n">' + nf(cx * i.uncx) + ' ' + unid(i) + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
+  if (!pos(i.uncx)) return ''; const ec = esc(i.cod), ls = ordL(i.lojas), D = i.calc.dois;
+  return '<div class="dv"><div class="dvh"><b class="gt">Caixas por loja</b><span class="hint">Use − / + para mandar uma caixa a menos ou a mais para a loja.</span>' + (pos(i.desc) ? '<button class="tg' + (i.aj._tudo ? ' on' : '') + '" data-act="tudo" data-c="' + ec + '">' + (i.aj._tudo ? 'Dividindo todas as caixas' : 'Dividir todas as caixas') + '</button>' : '') + '</div><div class="tw"><table class="lt"><thead><tr><th>Loja</th><th>Pré-transf.</th><th class="n">Pedido</th>' + (D ? '' : '<th class="n">Pelo pedido</th>') + '<th>Ajuste</th>' + (D ? '<th class="n">' + esc(nomeF1(i)) + '</th><th>' + esc(nomeF2(i)) + ' (cx)</th>' : '') + '<th class="n">Caixas</th><th class="n">Qtde final</th></tr></thead><tbody>' +
+    ls.map(l => { const a = i.aj[l] || {}, el = esc(l), aj1 = Math.round(Number(a.c) || 0), cx = i.calc.porLoja[l]; return '<tr' + (aj1 ? ' class="mx"' : '') + '><td>Loja ' + el + '</td><td>' + esc((i.pres[l] || []).join(' + ')) + '</td><td class="n">' + nf(i.lojas[l]) + ' ' + unid(i) + '</td>' + (D ? '' : '<td class="n">' + (i.d.atac ? cxTxt(i.lojas[l]) : Math.ceil(i.lojas[l] / i.uncx)) + ' cx</td>') + '<td><button class="pm" data-act="uc" data-op="-" data-c="' + ec + '" data-l="' + el + '" aria-label="Uma caixa a menos">−</button> ' + (aj1 > 0 ? '+' : '') + aj1 + ' <button class="pm" data-act="uc" data-op="+" data-c="' + ec + '" data-l="' + el + '" aria-label="Uma caixa a mais">+</button></td>' + (D ? '<td class="n">' + cxTxt(D.a[l]) + '</td><td>' + f2LojaIn(i, l) + '</td>' : '') + '<td class="n"><b class="big">' + cxTxt(cx) + '</b></td><td class="n">' + nf(qtdFinal(i, l)) + ' ' + unid(i) + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
 }
 function divisaoPeso(i) {
-  const aj = i.aj, c = i.calc, ec = esc(i.cod), ls = ordL(i.lojas), a = c.aviso, tem = pos(i.caixas), k = Number(i.kgcx) || 0;
+  const aj = i.aj, c = i.calc, ec = esc(i.cod), ls = ordL(i.lojas), a = c.aviso, tem = pos(i.caixas), k = Number(i.kgcx) || 0, D = c.dois;
   let h = '<div class="dv"><div class="dvh"><button class="tg' + (aj._tudo ? ' on' : '') + '" data-act="tudo" data-c="' + ec + '">' + (aj._tudo ? 'Dividindo todas as caixas' : 'Dividir todas as caixas') + '</button><span class="hint">' + (aj._tudo ? 'Todas as caixas que desceram são divididas entre as lojas, proporcional ao pedido (camadas inteiras quando dá).' : 'Desligado: cada loja recebe o próprio pedido em caixas; a sobra fica no CD.') + '</span></div>' +
     '<div class="dvh"><span class="hint">Passo do − / +:</span>' + [50, 100, 200, 500].map(x => '<button class="chip' + (passo === x ? ' on' : '') + '" data-act="passo" data-v="' + x + '">' + x + ' kg</button>').join('') + '<input class="in" style="width:80px" inputmode="decimal" id="passoI" value="' + passo + '" aria-label="Passo em kg"> <span class="hint">kg</span></div>';
   if (!a) return h + '<span class="hint">Informe o kg médio da caixa para ver a divisão.</span></div>';
-  h += '<div class="tw"><table class="lt"><thead><tr><th>Loja</th><th class="n">Pedido</th><th>Ajuste (kg)</th><th class="n">Desejado</th><th>Fixar cx</th><th class="n">Caixas</th><th class="n">≈ kg</th><th>Tara / pallet da loja</th><th></th></tr></thead><tbody>' +
+  h += '<div class="tw"><table class="lt"><thead><tr><th>Loja</th><th class="n">Pedido</th><th>Ajuste (kg)</th><th class="n">Desejado</th><th>Fixar cx</th>' + (D ? '<th class="n">' + esc(nomeF1(i)) + '</th><th>' + esc(nomeF2(i)) + ' (cx)</th>' : '') + '<th class="n">Caixas</th><th class="n">≈ kg</th><th>Tara / pallet da loja</th><th></th></tr></thead><tbody>' +
     ls.map(l => { const o = aj[l] || {}, el = esc(l), mx = o.d || o.ex || !vaz(o.fix), tl = i.porLoja[l], temT = tl && !vaz(tl.cx);
       return '<tr' + (mx ? ' class="mx"' : '') + '><td>Loja ' + el + '</td><td class="n">' + nf(i.lojas[l], 1) + ' ' + unid(i) + '</td>' +
         '<td><button class="pm" data-act="aj" data-op="-" data-c="' + ec + '" data-l="' + el + '" aria-label="Menos">−</button> <input class="in" inputmode="decimal" data-c="' + ec + '" data-l="' + el + '" data-f="aj.d" value="' + (o.d ? String(o.d).replace('.', ',') : '') + '" placeholder="0"> <button class="pm" data-act="aj" data-op="+" data-c="' + ec + '" data-l="' + el + '" aria-label="Mais">+</button></td>' +
         '<td class="n">' + nf(a.desejo[l], 1) + ' kg</td><td><input class="in" inputmode="numeric" data-c="' + ec + '" data-l="' + el + '" data-f="aj.fix" value="' + (vaz(o.fix) ? '' : o.fix) + '" placeholder="auto"></td>' +
-        '<td class="n"><b class="big">' + (tem || a.modo === 'pedido' ? (a.cx[l] || 0) : '—') + '</b></td><td class="n">' + (k && (tem || a.modo === 'pedido') ? nf((a.cx[l] || 0) * k, 1) : '—') + '</td>' +
+        (D ? '<td class="n">' + (tem || a.modo === 'pedido' ? D.a[l] : '—') + '</td><td>' + f2LojaIn(i, l) + '</td>' : '') + '<td class="n"><b class="big">' + (tem || a.modo === 'pedido' ? (a.cx[l] || 0) : '—') + '</b></td><td class="n">' + (k && (tem || a.modo === 'pedido') ? nf(D ? qtdFinal(i, l) : (a.cx[l] || 0) * k, 1) : '—') + '</td>' +
         '<td><button class="ac' + (temT || !vaz(o.lay) ? ' on' : '') + '" data-act="taraLoja" data-c="' + ec + '" data-l="' + el + '">' + (temT ? esc((tl.forn || 'outra') + ' ' + f2(tl.cx)) : 'Alterar') + (!vaz(o.lay) ? ' · ' + o.lay + '×' + o.alt : '') + '</button></td>' +
         '<td><button class="ac' + (o.ex ? ' on' : '') + '" data-act="aj" data-op="ex" data-c="' + ec + '" data-l="' + el + '">' + (o.ex ? 'Mandando o pedido' : 'Mandar só o pedido') + '</button> <button class="ac" data-act="aj" data-op="0" data-c="' + ec + '" data-l="' + el + '">Limpar</button></td></tr>'; }).join('') + '</tbody></table></div>';
   return h + '<span class="hint">“Mandar só o pedido” trava a loja no pedido dela; “Fixar cx” trava a quantidade de caixas; “Alterar” troca a tara ou o pallet só daquela loja. As outras lojas se ajustam.</span></div>';
@@ -133,7 +133,7 @@ TELAS.triagem = function () {
   const F = filtraTri(L0);   // L não tem os “Nunca separar”: a aba deles saía sempre vazia
   $('list').innerHTML = S.recs.length ? (F.length ? F.map(cardTri).join('') : '<div class="empty">Nada nesta aba.</div>') : semDados('Nenhum pedido importado. Use <b>Importar PDFs do Bluesoft</b> .');
   $('sub').textContent = S.recs.length ? 'Turno de ' + turnoBR() + ' · entrega ' + br(entrega()) + ' · ' + L.length + ' produtos para ' + lojas.size + ' lojas' : 'Importe os PDFs do Bluesoft.';
-  $('dlForn').innerHTML = fornecedores().map(f => '<option value="' + esc(f) + '">').join('');
+  $('dlForn').innerHTML = fornTodos().map(f => '<option value="' + esc(f) + '">').join('');
 };
 function achar(c) { return itens(true).find(i => i.cod === c); }
 function depois(c) { mudou(); const i = achar(c); if (i) gravarCadastros(i); mudou(); desenhar(); }
@@ -149,15 +149,16 @@ function pedirPesoFixo(c) {
   const conta = () => { const kg = numV($('pfKg').value); $('pfMsg').textContent = 'Pedido de hoje: ' + nf(i.total) + ' kg' + (kg > 0 ? ' → ' + nf(Math.ceil(i.total / kg)) + ' cx de ' + nf(kg, 3) + ' kg' : '') + '.'; };
   $('pfKg').addEventListener('input', conta); conta(); setTimeout(() => $('pfKg').focus(), 30);
 }
-function setCampo(c, f, v) {
+function setCampo(c, f, v, l) {
   const d = dec(c);
+  if (f.indexOf('f2.') === 0) { const diz = setF2(c, f.slice(3), v, l); if (diz) aviso(diz); return; }
   if (f === '_kcam') { const i = achar(c), vk = numV(v); if (vk > 0 && pos(i.lay)) { const kc = Math.round(vk / Number(i.lay) * 1000) / 1000; if (kc > 100) { aviso('Peso da camada daria ' + nf(kc, 1) + ' kg por caixa (limite 100). Não gravei.', 'bad'); desenhar(); return; } d.kgcx = kc; } return; }
   // 0 em "Unidades por caixa" = produto de peso fixo: o pedido vem em kg e cada caixa tem um peso fixo
   if (f === 'uncx' && numV(v) === 0) { d.uncx = ''; setTimeout(() => pedirPesoFixo(c), 0); return; }
   if (f === 'uncx' && numV(v) > 0) delete d.pf;
   if (f.indexOf('tara.') === 0) {
     const i = achar(c); if (taraVazia(d.tara) && i && i.taraSug) d.tara = Object.assign({}, i.taraSug);   // digitar em cima da sugerida confirma o resto
-    const k = f.slice(5); d.tara[k] = k === 'forn' ? s_(v).trim() : numV(v);
+    const k = f.slice(5); if (k === 'forn' && d.tipo === 'unidade' && normForn(v) !== normForn(d.tara.forn)) { const diz = trocouForn(c, d, s_(v).trim()); if (diz) aviso(diz); soltarAlter(d); } d.tara[k] = k === 'forn' ? s_(v).trim() : numV(v);
     d.semSug = taraVazia(d.tara) && vaz(d.tara.pcs) && vaz(d.tara.te) && !d.tara.forn; return;
   }
   d[f] = ['caixas', 'desc', 'uncx', 'lay', 'alt'].indexOf(f) >= 0 ? numQ(v) : numV(v);
@@ -204,6 +205,10 @@ $('v-triagem').addEventListener('click', e => {
     d.tipo = d.tipo === t.dataset.v ? '' : t.dataset.v; marcarQuem('tipo|' + c, d.tipo === 'nao_separar'); if (d.tipo && d.tipo !== 'nao_separar') aberto[c] = true; depois(c); }
   else if (a === 'ns') { const d = dec(c), l = t.dataset.l, k = d.ns.indexOf(l); if (k >= 0) d.ns.splice(k, 1); else d.ns.push(l); marcarQuem('ns|' + c + '|' + l, k < 0); depois(c); }
   else if (a === 'tudo') { const d = dec(c); if (d.aj._tudo) delete d.aj._tudo; else d.aj._tudo = 1; depois(c); }
+  else if (a === 'f2') { const mais = t.dataset.op === '+', nm = mais ? '' : nomeF2(achar(c)); if (mais) ligarF2(c); else tirarF2(c); depois(c);
+    const un = (achar(c) || {}).tipo === 'unidade' && !s_(dec(c).tara.forn).trim(), alvo = mais ? 'input[data-f="' + (un ? 'tara.forn' : 'f2.forn') + '"]' : '[data-act="f2"]', el = document.querySelector('#v-triagem article.it[data-it="' + CSS.escape(c) + '"] ' + alvo); if (el) el.focus();
+    if (!mais) aviso(nm + ' saiu deste produto. Ctrl+Z traz de volta.'); }
+  else if (a === 'f2forn') { const d = dec(c); if (d.f2) { const diz = setF2(c, 'forn', t.dataset.v); depois(c); if (diz) aviso(diz); } }
   else if (a === 'passo') { passo = Number(t.dataset.v); desenhar(); }
   else if (a === 'aj') { aplicarAj(c, t.dataset.l, t.dataset.op); depois(c); }
   else if (a === 'alt') decidirAlteracao(c, t.dataset.l, t.dataset.op);
@@ -225,17 +230,19 @@ $('v-triagem').addEventListener('change', e => {
     if (t.value === '__nova') { d.tara = { forn: '', cx: '', pcs: '', te: '' }; d.semSug = true; }
     else { const b = bancoDe(achar(c))[Number(t.value)]; if (b) { d.tara = { forn: b.forn, cx: b.cx, pcs: b.pcs, te: b.te }; d.semSug = false; if (b.lay && vaz(d.lay)) { d.lay = b.lay; d.alt = b.alt; } if (b.kgcx && vaz(d.kgcx)) d.kgcx = b.kgcx; } }
     depois(c); return; }
+  if (t.dataset.sel === 'tara2') { const c = t.dataset.c, q = dec(c).f2, b = bancoDe(achar(c))[Number(t.value)]; if (q && b && t.value !== '') { q.forn = b.forn; q.tara = { forn: b.forn, cx: b.cx, pcs: b.pcs, te: b.te }; q.lay = b.lay; q.alt = b.alt; q.kgcx = b.kgcx; } depois(c); return; }
   if (!t.dataset.f || !t.dataset.c) return;
-  const c = t.dataset.c, f = t.dataset.f;
+  const c = t.dataset.c, f = t.dataset.f, f1 = f.replace(/^f2\./, '');
   if (f.indexOf('aj.') === 0) { const d = dec(c), l = t.dataset.l, o = d.aj[l] = d.aj[l] || { d: 0, ex: 0 }, v = numV(t.value);
     if (f === 'aj.d') { o.d = v === '' ? 0 : v; if (o.d) o.ex = 0; } else { o.fix = v === '' ? '' : Math.max(0, Math.floor(v)); if (o.fix !== '') o.ex = 0; }
     if (!o.d && !o.ex && o.fix === '' && !o.c && vaz(o.lay)) delete d.aj[l]; depois(c); return; }
-  if (f === 'lay' || f === 'alt') { const v = numV(t.value), erro = v !== '' && !(v > 0) ? 'Só número maior que zero.' : cadNumErro(f, v); if (erro) { aviso(erro, 'bad'); t.value = t.defaultValue; return; } }   // F-131
+  if (f1 === 'lay' || f1 === 'alt') { const v = numV(t.value), erro = v !== '' && !(v > 0) ? 'Só número maior que zero.' : cadNumErro(f1, v); if (erro) { aviso(erro, 'bad'); t.value = t.defaultValue; return; } }   // F-131
   // caixa que desce é inteira (meia caixa só no atacado)
-  if ((f === 'desc' || f === 'caixas') && numQ(t.value) !== '' && numQ(t.value) % 1) { const i = achar(c); const q = numQ(t.value), at = i && i.d.atac;
+  if ((f === 'f2.uncx' || f === 'f2.kgcx') && t.value.trim() && !(numV(t.value) > 0)) { aviso('Só número maior que zero.', 'bad'); t.value = t.defaultValue; return; }
+  if ((f1 === 'desc' || f1 === 'caixas' || f1 === 'loja') && numQ(t.value) !== '' && numQ(t.value) % 1) { const i = achar(c); const q = numQ(t.value), at = i && i.d.atac;
     if (i && at && !Number.isInteger(q * 2)) { aviso('Caixas: número inteiro ou meia caixa (ex.: 12 ou 1,5). O número de antes continua.', 'bad'); t.value = t.defaultValue; return; }
     else if (i && !at) { const v = Math.ceil(q); aviso('Caixa não desce quebrada: gravei ' + v + '.', 'bad'); t.value = v; } }
-  setCampo(c, f, t.value); depois(c);
+  setCampo(c, f, t.value, t.dataset.l); depois(c);
 });
 $('v-triagem').addEventListener('toggle', e => { const d = e.target.closest && e.target.closest('[data-div]'); if (d) abertoDiv[d.dataset.div] = d.open; }, true);
 $('v-triagem').addEventListener('keydown', e => { const t = e.target; if ((e.key !== 'Enter' && e.key !== ' ' && e.key.toLowerCase() !== 'd') || e.ctrlKey || e.altKey || e.metaKey || !t.classList) return;
@@ -317,7 +324,7 @@ function checklistTurno() {
     if (tem) { add(!sp, sp ? sp + ' linha(s) da pesagem sem peso bruto' : 'Pesagem completa', 'peso'); add(!!S.mcTs && !memoriaVelha(), memoriaVelha() ? 'A pesagem mudou depois da memória gerada em ' + S.mcTs + ': gere de novo' : S.mcTs ? 'Memória de cálculo gerada (' + S.mcTs + ')' : 'Memória de cálculo ainda não gerada (PDF ou Word)', 'memoria'); } } catch (e) {}
   try { const D = dadosSeparacao(), semU = D.filter(g => g.U.length && !equipeSep(g.loja, 'u').length).map(g => g.loja), semP = D.filter(g => g.P.length && !equipeSep(g.loja, 'p').length).map(g => g.loja);
     add(!semU.length && !semP.length, semU.length || semP.length ? 'Sem “quem separou”: ' + [semU.length ? 'loja ' + semU.join(', ') : '', semP.length ? 'peso da loja ' + semP.join(', ') : ''].filter(Boolean).join(' · ') : 'Quem separou cada loja anotado', 'separacao'); } catch (e) {}
-  const desc = T.filter(i => (i.tipo === 'unidade' || i.tipo === 'peso') && i.calc && i.calc.P > 0), semD = desc.filter(i => !s_((S.desceu || {})[i.cod]).trim());
+  const desc = T.flatMap(partesDe).filter(i => (i.tipo === 'unidade' || i.tipo === 'peso') && i.calc && i.calc.P > 0), semD = desc.filter(i => !s_((S.desceu || {})[i.cod]).trim());
   if (desc.length) add(!semD.length, semD.length ? semD.length + ' produto(s) sem “quem desceu” no Empilhador' : 'Quem desceu anotado em todos os produtos', 'empilhador');
   const emp = empConta(), conf = emp.ok;
   if (emp.tot) add(conf >= emp.tot, conf >= emp.tot ? 'Empilhador conferiu todos os produtos' : 'Conferência do empilhador: ' + conf + ' de ' + emp.tot, 'empilhador');

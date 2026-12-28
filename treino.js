@@ -24,6 +24,7 @@ const TREINO = {
     ['#tabs [data-act="cpCods"]', '<b>Copiar códigos</b>: copia os códigos dos produtos desta aba, um por linha, para colar em outro sistema. Clicar no código de um produto copia só ele.', '', 'n'],
     ['#v-triagem .lista,#v-triagem .tw,#v-triagem table,#list', 'Cada produto do pedido. Classifique como Unitário, Peso ou Não separar e confira a amarração (caixas por camada × camadas).', 'mexe'],
     ['#list', 'Produto de peso: o <b>kg médio da caixa</b> e a amarração vêm do <b>fornecedor do dia</b> (cada fornecedor tem a sua caixa). Se a caixa de hoje for diferente, digite o valor: o digitado vale mais.', 'mexe', 'n'],
+    ['#list', '<b>Dois fornecedores no mesmo produto</b> (Peso, Unitário e peso fixo): abra o produto e aperte <b>+ 2º fornecedor</b>. Digite o nome, a caixa e a amarração dele e quantas caixas desceram: essas caixas enchem lojas inteiras, na ordem, e o resto fica com o 1º fornecedor. Em “Dividir por loja” dá para trocar. No Empilhador e nos Pallets 3D cada fornecedor aparece na sua linha.', 'mexe', 'n4'],
     ['#novodia', 'Antes de limpar, o <b>Novo dia</b> mostra o <b>checklist do fim do turno</b>: classificação, pesagem, memória de cálculo, quem separou, quem desceu, conferência do empilhador e contagem de paletes. O que faltar tem o link para abrir a tela.', 'mexe', 'n3'],
     ['#novodia', 'No começo do próximo turno: “Novo dia”. O turno de hoje fica guardado inteiro no Histórico de dias e as <b>médias de caixa</b> de cada fornecedor atualizam sozinhas com a pesagem do dia (se alguma mudou mais de 10%, o app pergunta).', 'mexe', 'n']
   ],
@@ -135,8 +136,8 @@ const TREINO = {
 };
 /* Novidades (14/12): passos marcados com 'n' são o que mudou desde o treinamento. Quem já concluiu a tela vê só eles,
    uma vez, ao abrir a tela (ou pelo botão ? → "O que mudou"). Subir TREINO_VER quando entrar novidade nova. */
-const TREINO_VER = 3;
-const trVerP = p => p[3] === 'n' ? 2 : p[3] === 'n3' ? 3 : 0;   // em que versão do treinamento o passo entrou
+const TREINO_VER = 4;
+const trVerP = p => p[3] === 'n' ? 2 : p[3] === 'n3' ? 3 : p[3] === 'n4' ? 4 : 0;   // em que versão do treinamento o passo entrou
 const TR = { on: false, v: null, passos: [], k: 0, modo: null };
 const trVisto = (P, v) => Number((P._nv || {})[v]) || 1;
 const trNovPend = (P, v) => (TREINO[v] || []).some(p => trVerP(p) > trVisto(P, v));
