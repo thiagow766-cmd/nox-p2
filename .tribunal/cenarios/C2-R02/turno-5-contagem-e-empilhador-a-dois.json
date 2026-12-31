@@ -48,9 +48,9 @@
   {"pc": "doca", "faz": "conferir", "js": "((S.desceuMais||{})['1222732']||[]).length===2", "espera": 3000, "nota": "os 2 ressuprimentos do mesmo produto: ODAIR 1 e RAMIRO 0,5"},
   {"pc": "tablet", "faz": "conferir", "js": "((S.desceuMais||{})['1222732']||[]).length===2", "espera": 3000, "nota": "os 2 ressuprimentos do mesmo produto: ODAIR 1 e RAMIRO 0,5"},
   {"pc": "celular", "faz": "conferir", "js": "((S.desceuMais||{})['1222732']||[]).length===2", "espera": 3000, "nota": "os 2 ressuprimentos do mesmo produto: ODAIR 1 e RAMIRO 0,5"},
-  {"pc": "doca", "faz": "conferir", "js": "(P=>(P[\"IRIS\"]||0)===2&&(P[\"RAMIRO\"]||0)===1.7&&(P[\"ODAIR\"]||0)===1)(Object.fromEntries(pontosPeriodo([\"2026-12-14\"]).L.map(p=>[p.nome,p.pontos])))", "nota": "IRIS 10 rebatidos × 0,2 = 2; RAMIRO 6 × 0,2 + 0,5 = 1,7; ODAIR 1 ressuprimento"},
-  {"pc": "tablet", "faz": "conferir", "js": "(P=>(P[\"IRIS\"]||0)===2&&(P[\"RAMIRO\"]||0)===1.7&&(P[\"ODAIR\"]||0)===1)(Object.fromEntries(pontosPeriodo([\"2026-12-14\"]).L.map(p=>[p.nome,p.pontos])))", "nota": "IRIS 10 rebatidos × 0,2 = 2; RAMIRO 6 × 0,2 + 0,5 = 1,7; ODAIR 1 ressuprimento"},
-  {"pc": "celular", "faz": "conferir", "js": "(P=>(P[\"IRIS\"]||0)===2&&(P[\"RAMIRO\"]||0)===1.7&&(P[\"ODAIR\"]||0)===1)(Object.fromEntries(pontosPeriodo([\"2026-12-14\"]).L.map(p=>[p.nome,p.pontos])))", "nota": "IRIS 10 rebatidos × 0,2 = 2; RAMIRO 6 × 0,2 + 0,5 = 1,7; ODAIR 1 ressuprimento"},
+  {"pc": "doca", "faz": "conferir", "js": "(P=>(P[\"IRIS\"]||0)===0.2&&(P[\"RAMIRO\"]||0)===0.17&&(P[\"ODAIR\"]||0)===0.1)(Object.fromEntries(pontosPeriodo([\"2026-12-14\"]).L.map(p=>[p.nome,p.pontos])))", "nota": "Regra por item (D-038): IRIS 10 rebatidos × 0,02; RAMIRO 6 × 0,02 + 0,5 pallet × 0,1; ODAIR 1 pallet de ressuprimento × 0,1"},
+  {"pc": "tablet", "faz": "conferir", "js": "(P=>(P[\"IRIS\"]||0)===0.2&&(P[\"RAMIRO\"]||0)===0.17&&(P[\"ODAIR\"]||0)===0.1)(Object.fromEntries(pontosPeriodo([\"2026-12-14\"]).L.map(p=>[p.nome,p.pontos])))", "nota": "Regra por item (D-038): IRIS 10 rebatidos × 0,02; RAMIRO 6 × 0,02 + 0,5 pallet × 0,1; ODAIR 1 pallet de ressuprimento × 0,1"},
+  {"pc": "celular", "faz": "conferir", "js": "(P=>(P[\"IRIS\"]||0)===0.2&&(P[\"RAMIRO\"]||0)===0.17&&(P[\"ODAIR\"]||0)===0.1)(Object.fromEntries(pontosPeriodo([\"2026-12-14\"]).L.map(p=>[p.nome,p.pontos])))", "nota": "Regra por item (D-038): IRIS 10 rebatidos × 0,02; RAMIRO 6 × 0,02 + 0,5 pallet × 0,1; ODAIR 1 pallet de ressuprimento × 0,1"},
   {"faz": "nadaSumiu"},
   {"faz": "iguais"}
  ]
