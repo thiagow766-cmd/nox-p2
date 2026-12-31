@@ -1,0 +1,191 @@
+{
+ "nome": "SEVERO conta as teclas: lote normal, caixa branca, vírgula esquecida e Não separou",
+ "objetivo": "Quantas teclas cada tipo de lote pede, se o peso sem vírgula avisa igual nos dois tipos, e onde o cursor fica depois do Não separou. O primeiro campo é posto pelo robô.",
+ "tela": "#peso",
+ "prep": "amostra",
+ "largura": 1366,
+ "altura": 768,
+ "passos": [
+  {
+   "focar": "#v-peso [data-col='H']"
+  },
+  {
+   "anotar": "lote normal com pallet azul: do peso bruto até o próximo lote"
+  },
+  {
+   "digitar": "245,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pal!==undefined"
+   },
+   "max": 10
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.add==='a'"
+   },
+   "max": 15
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.textContent.trim()==='Salvar'"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300,
+   "conferir": {
+    "js": "Math.abs(linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').N-203.08)<0.001"
+   }
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,160)"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pk===linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').k&&document.activeElement.dataset.col==='H'"
+   },
+   "max": 10
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "js": "document.activeElement.dataset.pk===linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='529433').k&&document.activeElement.dataset.col==='H'"
+   }
+  },
+  {
+   "anotar": "caixa branca: B, Enter, número, Enter"
+  },
+  {
+   "tecla": "b",
+   "conferir": {
+    "janela": {
+     "contem": "Caixa branca em quais lojas"
+    }
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 250,
+   "conferir": {
+    "js": "document.activeElement.dataset.pk===linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='529433').k&&document.activeElement.dataset.col==='N'"
+   }
+  },
+  {
+   "digitar": "1042"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300,
+   "conferir": {
+    "js": "linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='529433').longe===1"
+   }
+  },
+  {
+   "mostrar": "$('toast').hidden+' | '+$('toast').textContent"
+  },
+  {
+   "foto": "toast-caixa-branca-1042"
+  },
+  {
+   "anotar": "patinho sem vírgula: 2005 no lugar de 200,5; tem de avisar igual"
+  },
+  {
+   "esperar": 6000
+  },
+  {
+   "js": "window.__t=[];new MutationObserver(()=>{if(!$('toast').hidden)__t.push($('toast').textContent)}).observe($('toast'),{attributes:true,childList:true,characterData:true,subtree:true})",
+   "nome": "liga um gravador de avisos"
+  },
+  {
+   "digitar": "2005"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "JSON.stringify(__t)+' st='+linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='7702').st+' longe='+linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='7702').longe+' N='+linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='7702').N+' kg da loja na Expedição='+expDia(S.turno).L['1'].kg"
+  },
+  {
+   "conferir": {
+    "js": "__t.some(x=>/kg|v[ií]rgula|confira/i.test(x))"
+   }
+  },
+  {
+   "foto": "patinho-2005-sem-aviso"
+  },
+  {
+   "anotar": "Não separou da picanha da loja 1, a partir do peso bruto dela"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.pk===linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='697892').k&&document.activeElement.dataset.col==='H'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pns==='697892'&&document.activeElement.dataset.l==='1'"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "tecla": "2"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,200)"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.col==='H'||document.activeElement.dataset.col==='N'||document.activeElement.dataset.pns!==undefined"
+   }
+  },
+  {
+   "foto": "depois-do-nao-separou"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "nome": "SEVERO confere os pontos: loja sem separador anotado",
+ "objetivo": "Regra por item (D-038): quanto o conferente do peso ganha com e sem os separadores anotados, com e sem peso; conta à mão no relatório",
+ "tela": "#separacao",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=['SEVERO','IRIS','RAMIRO','CELINA','NEUSA','ODAIR'];expM().confAuto='SEVERO';S.colab={};S.colabP={};S.sepq={};S.confT={};S.desceu={};S.peso={};expM().dias={};mudou();syncExpTurno();salvar();window.__at=()=>{mudou();syncExpTurno()};window.__q=n=>pontosPeriodo([S.turno]).L.find(p=>p.nome===n)||{pontos:0,dg:[]};window.__c=(n,c)=>+__q(n).dg.filter(x=>c.test(x.t)).reduce((a,x)=>a+x.v,0).toFixed(3);window.__res=()=>JSON.stringify(pontosPeriodo([S.turno]).L.map(p=>p.nome+' '+p.pontos+' (itens '+(p.sepIt*0.1).toFixed(2)+', pallets '+(p.sepPal*0.1).toFixed(2)+', lotes '+(p.confLotes*0.1).toFixed(2)+')'))+' perdidos '+pontosPeriodo([S.turno]).perdidos.map(x=>x.l+':'+x.pal).join(' ');window.__L=()=>linhasPeso().flatMap(g=>g.linhas);window.__pesa=x=>{S.peso[x.k]={H:+(x.pedKg+x.cxTot*(n_(x.J)+n_(x.K)*n_(x.L))).toFixed(3)}}",
+   "nome": "equipe inventada, SEVERO é o conferente automático de Pesos"
+  }
+ ],
+ "passos": [
+  {
+   "js": "0;__at()",
+   "nome": "A: ninguém anotou nada e NINGUÉM PESOU NADA"
+  },
+  {
+   "mostrar": "__res()"
+  },
+  {
+   "conferir": {
+    "js": "__q('SEVERO').pontos===13.9&&__L().every(x=>!lotePesado(x))"
+   }
+  },
+  {
+   "js": "__pesa(__L().find(x=>x.loja==='6'));__at()",
+   "nome": "B: SEVERO pesa só 1 lote da loja 6 (4 lotes): 3 lotes a menos"
+  },
+  {
+   "mostrar": "__res()"
+  },
+  {
+   "conferir": {
+    "js": "__q('SEVERO').pontos===13.6"
+   }
+  },
+  {
+   "js": "__L().forEach(__pesa);__at()",
+   "nome": "C: os 43 lotes pesados, separador sem anotar"
+  },
+  {
+   "mostrar": "__res()"
+  },
+  {
+   "conferir": {
+    "js": "__L().length===43&&__L().every(lotePesado)&&__q('SEVERO').pontos===13.9"
+   }
+  },
+  {
+   "js": "[['IRIS',1,2,3,6],['RAMIRO',7,8,12,15],['CELINA',20,21,29,31]].forEach(([n,...l])=>l.forEach(x=>{S.colab[x]=n}));__at()",
+   "nome": "D: os separadores anotados, 4 lojas cada (IRIS 1,2,3,6; RAMIRO 7,8,12,15; CELINA 20,21,29,31), peso no padrão"
+  },
+  {
+   "mostrar": "__res()"
+  },
+  {
+   "conferir": {
+    "js": "Math.abs(__q('SEVERO').pontos-10.2)<0.011"
+   }
+  },
+  {
+   "js": "S.recs.forEach(r=>{S.colabP[r.dest]='NEUSA'});__at()",
+   "nome": "E: igual a D, mas quem separou o peso foi NEUSA (anotada em Pesos)"
+  },
+  {
+   "mostrar": "__res()"
+  },
+  {
+   "conferir": {
+    "js": "__q('SEVERO').pontos===4.3"
+   }
+  },
+  {
+   "js": "S.recs.forEach(r=>{S.colabP[r.dest]='—'});__at()",
+   "nome": "F: ninguém separou o peso (SEVERO tirado de Pesos): conferiu 43 lotes"
+  },
+  {
+   "mostrar": "__res()"
+  },
+  {
+   "conferir": {
+    "js": "__q('SEVERO').pontos===4.3"
+   }
+  },
+  {
+   "js": "S.colabP={};[20,21,29,31].forEach(l=>{delete S.colab[l]});__at()",
+   "nome": "G: metade das lojas sem separador (só IRIS e RAMIRO anotados), peso no padrão"
+  },
+  {
+   "mostrar": "__res()"
+  },
+  {
+   "conferir": {
+    "js": "__c('SEVERO',/pallet/)>0"
+   }
+  },
+  {
+   "ir": "#exppainel"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "foto": "painel-g"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,507 @@
+{
+ "nome": "RAMIRO 4: a CHEFE na sala e o ODAIR na doca lançam sobre o RAMIRO ao mesmo tempo",
+ "objetivo": "Loja dividida marcada em dois PCs juntos, motivo diferente para o mesmo item, quem desceu diferente, contagem que chega depois (com o turno aberto e com ele fechado) e o que o próprio RAMIRO vê",
+ "inicio": "2026-12-14T21:00:00-03:00",
+ "equipe": [
+  "RAMIRO",
+  "IRIS",
+  "CELINA",
+  "ODAIR",
+  "SEVERO",
+  "NEUSA"
+ ],
+ "pcs": {
+  "sala": {},
+  "doca": {},
+  "tablet": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "ODAIR",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "RAMIRO",
+   "cargo": "separacao"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "ODAIR"
+  },
+  {
+   "pc": "tablet",
+   "faz": "entrarPelaNuvem",
+   "quem": "RAMIRO"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "tela",
+     "tela": "separacao"
+    },
+    {
+     "pc": "doca",
+     "faz": "tela",
+     "tela": "separacao"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "focar",
+     "em": "#v-separacao [data-sab='3|u']"
+    },
+    {
+     "pc": "doca",
+     "faz": "focar",
+     "em": "#v-separacao [data-sab='3|u']"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "tecla",
+     "tecla": "Enter"
+    },
+    {
+     "pc": "doca",
+     "faz": "tecla",
+     "tecla": "Enter"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "focar",
+     "em": "#v-separacao [data-seq='u'][data-l='3'][data-n='RAMIRO']"
+    },
+    {
+     "pc": "doca",
+     "faz": "focar",
+     "em": "#v-separacao [data-seq='u'][data-l='3'][data-n='IRIS']"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "tecla",
+     "tecla": "Enter"
+    },
+    {
+     "pc": "doca",
+     "faz": "tecla",
+     "tecla": "Enter"
+    }
+   ]
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const d=document.getElementById('olho')||document.body.appendChild(Object.assign(document.createElement('pre'),{id:'olho'}));d.textContent=String('loja 3: '+(S.colab||{})['3']+' · '+JSON.stringify(Object.fromEntries(pontosPeriodo(['2026-12-14'],{semBonus:true}).L.map(p=>[p.nome,p.pontos])))+' avisos: '+window.__avisos.slice(-4).join(' / '));return true})()",
+   "nota": "os dois marcaram ao mesmo tempo: a CHEFE pôs RAMIRO, o ODAIR pôs IRIS"
+  },
+  {
+   "pc": "sala",
+   "faz": "ver",
+   "em": "#olho",
+   "letras": 900
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const d=document.getElementById('olho')||document.body.appendChild(Object.assign(document.createElement('pre'),{id:'olho'}));d.textContent=String('loja 3: '+(S.colab||{})['3']+' · '+JSON.stringify(Object.fromEntries(pontosPeriodo(['2026-12-14'],{semBonus:true}).L.map(p=>[p.nome,p.pontos])))+' avisos: '+window.__avisos.slice(-4).join(' / '));return true})()",
+   "nota": "os dois marcaram ao mesmo tempo: a CHEFE pôs RAMIRO, o ODAIR pôs IRIS"
+  },
+  {
+   "pc": "doca",
+   "faz": "ver",
+   "em": "#olho",
+   "letras": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "/RAMIRO/.test(S.colab['3'])&&/IRIS/.test(S.colab['3'])",
+   "nota": "loja 3 dividida: tem de ficar RAMIRO e IRIS"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "colab",
+   "loja": 3,
+   "valor": "RAMIRO, IRIS",
+   "nota": "a CHEFE acerta: RAMIRO e IRIS"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "colab",
+   "loja": 1,
+   "valor": "RAMIRO"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "tela",
+     "tela": "separacao"
+    },
+    {
+     "pc": "doca",
+     "faz": "tela",
+     "tela": "separacao"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "focar",
+     "em": "#v-separacao [data-nsep='684563'][data-l='1']"
+    },
+    {
+     "pc": "doca",
+     "faz": "focar",
+     "em": "#v-separacao [data-nsep='684563'][data-l='1']"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "tecla",
+     "tecla": "Enter"
+    },
+    {
+     "pc": "doca",
+     "faz": "tecla",
+     "tecla": "Enter"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "tecla",
+     "tecla": "1"
+    },
+    {
+     "pc": "doca",
+     "faz": "tecla",
+     "tecla": "4"
+    }
+   ]
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const d=document.getElementById('olho')||document.body.appendChild(Object.assign(document.createElement('pre'),{id:'olho'}));d.textContent=String('motivo: '+JSON.stringify(S.quem['ns|684563|1'])+' '+JSON.stringify(Object.fromEntries(pontosPeriodo(['2026-12-14'],{semBonus:true}).L.map(p=>[p.nome,p.pontos])))+' avisos: '+window.__avisos.slice(-4).join(' / '));return true})()",
+   "nota": "mesmo item, a CHEFE disse decisão do coordenador e o ODAIR disse que o RAMIRO não pegou"
+  },
+  {
+   "pc": "sala",
+   "faz": "ver",
+   "em": "#olho",
+   "letras": 900
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const d=document.getElementById('olho')||document.body.appendChild(Object.assign(document.createElement('pre'),{id:'olho'}));d.textContent=String('motivo: '+JSON.stringify(S.quem['ns|684563|1'])+' '+JSON.stringify(Object.fromEntries(pontosPeriodo(['2026-12-14'],{semBonus:true}).L.map(p=>[p.nome,p.pontos])))+' avisos: '+window.__avisos.slice(-4).join(' / '));return true})()",
+   "nota": "mesmo item, a CHEFE disse decisão do coordenador e o ODAIR disse que o RAMIRO não pegou"
+  },
+  {
+   "pc": "doca",
+   "faz": "ver",
+   "em": "#olho",
+   "letras": 900
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "tela",
+     "tela": "empilhador"
+    },
+    {
+     "pc": "doca",
+     "faz": "tela",
+     "tela": "empilhador"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "focar",
+     "em": "#v-empilhador [data-desc='1222732']"
+    },
+    {
+     "pc": "doca",
+     "faz": "focar",
+     "em": "#v-empilhador [data-desc='1222732']"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "digitar",
+     "texto": "ramiro"
+    },
+    {
+     "pc": "doca",
+     "faz": "digitar",
+     "texto": "iris"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "tecla",
+     "tecla": "Tab"
+    },
+    {
+     "pc": "doca",
+     "faz": "tecla",
+     "tecla": "Tab"
+    }
+   ]
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const d=document.getElementById('olho')||document.body.appendChild(Object.assign(document.createElement('pre'),{id:'olho'}));d.textContent=String('desceu 1222732: '+S.desceu['1222732']+' '+JSON.stringify(Object.fromEntries(pontosPeriodo(['2026-12-14'],{semBonus:true}).L.map(p=>[p.nome,p.pontos])))+' avisos: '+window.__avisos.slice(-4).join(' / '));return true})()",
+   "nota": "os dois disseram quem desceu o mesmo produto"
+  },
+  {
+   "pc": "sala",
+   "faz": "ver",
+   "em": "#olho",
+   "letras": 900
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const d=document.getElementById('olho')||document.body.appendChild(Object.assign(document.createElement('pre'),{id:'olho'}));d.textContent=String('desceu 1222732: '+S.desceu['1222732']+' '+JSON.stringify(Object.fromEntries(pontosPeriodo(['2026-12-14'],{semBonus:true}).L.map(p=>[p.nome,p.pontos])))+' avisos: '+window.__avisos.slice(-4).join(' / '));return true})()",
+   "nota": "os dois disseram quem desceu o mesmo produto"
+  },
+  {
+   "pc": "doca",
+   "faz": "ver",
+   "em": "#olho",
+   "letras": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "exppainel"
+  },
+  {
+   "pc": "sala",
+   "faz": "esperar",
+   "ms": 600
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "contagem"
+  },
+  {
+   "pc": "doca",
+   "faz": "focar",
+   "em": "[data-ctp='3']"
+  },
+  {
+   "pc": "doca",
+   "faz": "digitar",
+   "texto": "9"
+  },
+  {
+   "pc": "doca",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const d=document.getElementById('olho')||document.body.appendChild(Object.assign(document.createElement('pre'),{id:'olho'}));d.textContent=String('na conta '+JSON.stringify(Object.fromEntries(pontosPeriodo(['2026-12-14'],{semBonus:true}).L.map(p=>[p.nome,p.pontos])))+' · na tela do Painel: '+((document.querySelector(\"#v-exppainel [data-pcol='RAMIRO|sep']\")||{}).textContent));return true})()",
+   "nota": "contagem da loja 3 chegou da doca com o Painel aberto na sala: 9 paletes no lugar de 5"
+  },
+  {
+   "pc": "sala",
+   "faz": "ver",
+   "em": "#olho",
+   "letras": 900
+  },
+  {
+   "pc": "tablet",
+   "faz": "tela",
+   "tela": "exppainel"
+  },
+  {
+   "pc": "tablet",
+   "faz": "ver",
+   "letras": 500
+  },
+  {
+   "pc": "tablet",
+   "faz": "tela",
+   "tela": "separacao"
+  },
+  {
+   "pc": "tablet",
+   "faz": "esperar",
+   "ms": 400
+  },
+  {
+   "pc": "tablet",
+   "faz": "conferir",
+   "js": "(()=>{const d=document.getElementById('olho')||document.body.appendChild(Object.assign(document.createElement('pre'),{id:'olho'}));d.textContent=String('RAMIRO vê pontos? '+segVePontos()+' · tela '+location.hash+' · menu: '+[...document.querySelectorAll('nav a')].filter(a=>a.offsetParent).map(a=>a.textContent.trim().replace(/\\s+/g,' ')).join(', '));return true})()",
+   "nota": "o próprio RAMIRO, no tablet"
+  },
+  {
+   "pc": "tablet",
+   "faz": "ver",
+   "em": "#olho",
+   "letras": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia",
+   "nota": "a CHEFE fecha o turno"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "contagem"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 14,
+   "loja": 1,
+   "valor": 6,
+   "nota": "o ODAIR lança a contagem da loja 1 depois do turno fechado"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const d=document.getElementById('olho')||document.body.appendChild(Object.assign(document.createElement('pre'),{id:'olho'}));d.textContent=String('depois do fechamento '+JSON.stringify(Object.fromEntries(pontosPeriodo(['2026-12-14']).L.map(p=>[p.nome,[p.pontos,'meta '+p.meta]])))+' motivo guardado '+JSON.stringify((expDia('2026-12-14').pts||{}).ns));return true})()",
+   "nota": "pontos do dia fechado com a contagem que chegou depois"
+  },
+  {
+   "pc": "sala",
+   "faz": "ver",
+   "em": "#olho",
+   "letras": 900
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const d=document.getElementById('olho')||document.body.appendChild(Object.assign(document.createElement('pre'),{id:'olho'}));d.textContent=String('depois do fechamento '+JSON.stringify(Object.fromEntries(pontosPeriodo(['2026-12-14']).L.map(p=>[p.nome,[p.pontos,'meta '+p.meta]])))+' motivo guardado '+JSON.stringify((expDia('2026-12-14').pts||{}).ns));return true})()",
+   "nota": "pontos do dia fechado com a contagem que chegou depois"
+  },
+  {
+   "pc": "doca",
+   "faz": "ver",
+   "em": "#olho",
+   "letras": 900
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

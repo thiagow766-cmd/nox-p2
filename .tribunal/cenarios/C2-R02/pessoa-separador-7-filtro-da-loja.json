@@ -1,0 +1,5 @@
+{"nome":"RAMIRO 7: digitar a loja no filtro da Separação","objetivo":"Na lista Loja da Separação, digitar 'Loja 3' tem de parar na loja 3","tela":"#separacao","prep":"amostra","passos":[
+{"tecla":"Tab","ate":{"js":"document.activeElement.id==='sepLoja'"},"max":40},
+{"digitar":"Loja 3"},
+{"esperar":900,"conferir":{"js":"sepLoja==='3'"}},
+{"mostrar":"'digitei Loja 3 e a tela mostra a loja '+sepLoja"},{"foto":"filtro"}]}

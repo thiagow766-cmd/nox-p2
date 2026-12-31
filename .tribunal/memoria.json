@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-31T20:14:43.631Z",
+ "atualizado": "2026-12-31T20:57:19.834Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -26086,13 +26086,19 @@
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-27T14:57:56.995Z",
-   "atualizado": "2026-12-27T14:57:56.995Z",
+   "atualizado": "2026-12-31T20:34:40.464Z",
    "historico": [
     {
      "quando": "2026-12-27T14:57:56.995Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-31T20:34:40.464Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "Continua na regra por item (D-038), 31/12: pedido de exemplo sem nenhum lote pesado já dá 13,90 a SEVERO (4,30 só de lotes); ao pesar 1 lote da loja 6 cai para 13,60; com os 43 pesados volta a 13,90. Pesar tudo ou nada dá o mesmo. Cenário .tribunal/cenarios/C2-R02/pessoa-conferente-peso-4-pontos.json passos 2, 5 e 8; e no turno, loja 2 sem nenhum lote pesado: 3 lotes = 0,30 (.tribunal/cenarios/C2-R02/pessoa-conferente-peso-3-sem-internet-e-troca.json passo 60)."
     }
    ],
    "detalhe": "Pedido de exemplo, loja 1 com 4 lotes de peso no nome de SEVERO. Nada pesado em loja nenhuma: SEVERO 96 pontos (53 pallets + 43 lotes). Pesados os 2 lotes da loja 1: 94 (a loja 1 passa de 4 para 2 lotes). Num turno fechado com lote por pesar isso fica: no turno 2, as lojas 12, 15, 20, 21, 29 e 31, que ninguém pesou, dão 4 pontos cada, e a loja 3, com 1 lote pesado, dá 1.",
@@ -26263,17 +26269,25 @@
    "tela": "folhas",
    "titulo": "Folha de separação escreve 'un' no produto de peso fixo, e a Triagem escreve 'kg' para o mesmo número",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2026-12-28T21:32:47.395Z",
-   "atualizado": "2026-12-28T21:32:47.395Z",
+   "atualizado": "2026-12-31T20:56:59.256Z",
    "historico": [
     {
      "quando": "2026-12-28T21:32:47.395Z",
      "status": "a-validar",
      "por": "claude",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-31T20:56:59.256Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "folha e tela usam kg no peso fixo; teste novo na bateria"
     }
    ],
    "evidencia": "PDF da folha gerado em 28/12 com BISTECA FIXA KG: 'Qtde ALTERADA 45 un, Pedido 40 un, Un/cx 10 / 15'."
@@ -26335,6 +26349,546 @@
     }
    ],
    "evidencia": "Cenário .tribunal/cenarios/mudancas-31-12/clique-depois-de-digitar.json falha na v0.29.45.2 publicada e passa na branch."
+  },
+  {
+   "id": "F-517",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Pesagem: marcar caixa branca em todas as lojas tira da conta o lote que outra pessoa pesou na mesma hora em outro PC; o turno fecha sem esses quilos e ninguém é avisado",
+   "severidade": "critica",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T20:34:39.539Z",
+   "atualizado": "2026-12-31T20:56:58.515Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:34:39.539Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-31T20:56:58.515Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "ehCaixaBranca: lote com peso bruto conta pelo bruto; roteiros pessoa-conferente-peso-6 e caixa-branca-desfazer-com-colega-pesando passam"
+    }
+   ],
+   "ref": [
+    "D-035"
+   ],
+   "detalhe": "Os dois PCs com internet. SEVERO aperta B na linguiça da loja 1 (balança) e a pergunta 'Caixa branca em quais lojas?' fica aberta. ODAIR pesa a linguiça da loja 2 na doca: 206,4 kg. SEVERO responde Enter em 'Esta e as que faltam pesar'. Depois de juntar, a loja 2 volta a 'falta pesar' nos três PCs: a marca do produto (S.dec[cod].cb) vale para todas e o lote de ODAIR não ganhou a exceção (S.peso[k].cb = 0), porque a balança não sabia dele. Os 206,4 continuam guardados em S.peso[k].H, mas fora da conta. O mesmo acontece com a balança sem internet (patinho da loja 2, 108,6 kg).",
+   "esperado": "v0.29.46, sexta parte: 'Lote já pesado não muda'. Quem já foi pesado no jeito normal continua pesado, mesmo que o peso chegue depois da marca.",
+   "obtido": "Expedição da loja 2 sem kg e 0 lote; a CHEFE fecha o turno e a Memória do dia não tem os 206,4. Nenhum aviso para ODAIR nem para SEVERO.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-conferente-peso-6-lote-do-colega-some.json passos 30, 35, 39 e 40 (rastro: .tribunal/evidencias/20261231-203324-equipe-severo-marca-caixa-branca-em-todas-as-lojas/rastro.md) e .tribunal/cenarios/C2-R02/pessoa-conferente-peso-2-dois-pcs.json passos 25 a 29 e 47 e 48; operacao.js:517 (caixaBranca) e core.js:536 (ehCaixaBranca). O nadaSumiu passa porque o peso bruto continua guardado: ele não vê que saiu da conta.",
+   "sugestao": "lote com peso bruto digitado e sem marca própria não vira caixa branca pela marca do produto (ou a junção põe cb = 0 nele); se mudar, avisar os dois PCs"
+  },
+  {
+   "id": "F-518",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Pesagem: o 2º fornecedor lançado na Triagem muda o líquido de lote já pesado sem avisar: 12 caixas contadas viram 8, e 23 contadas viram 27",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T20:34:39.631Z",
+   "atualizado": "2026-12-31T20:56:58.590Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:34:39.631Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-31T20:56:58.590Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "S.peso.cxv guarda as caixas vistas ao pesar; roteiros pessoa-conferente-peso-1 e 2 passam"
+    }
+   ],
+   "ref": [
+    "F-036",
+    "D-034"
+   ],
+   "detalhe": "Contrafilé, 2º fornecedor FRIGOL com 40 caixas lançado por ODAIR depois de SEVERO pesar. Loja 1: bruto 215,5 e 12 caixas (o app sugeria 12 e SEVERO digitou 12 para confirmar; como é o mesmo número, o app não guarda) = 203,080 kg; passa sozinha para 8 caixas FRIGOL = 206,732 kg. Loja 6: bruto 512,9 e 23 caixas contadas (o app dizia 24) = 489,095 kg; as 4 caixas FRIGOL são somadas às 23 e o lote desconta 27 caixas = 484,711 kg. À mão, 23 no total com 4 FRIGOL: 512,9 − 19 × 1,035 − 4 × 1,096 = 488,851.",
+   "esperado": "Lote pesado não muda de líquido sem a pessoa saber: manter as caixas contadas, ou marcar a linha para conferir com o antes e o depois. O F-036 já tinha tratado o mesmo efeito pela amarração.",
+   "obtido": "3,652 kg a mais na loja 1 e 4,140 kg a menos na loja 6; situação 'ok', nenhum aviso na balança. Gravidade alta e não crítica porque as caixas de cada fornecedor aparecem na linha e a diferença é de poucos quilos por lote.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-conferente-peso-1-noite.json passos 21, 76 a 78 e .tribunal/cenarios/C2-R02/pessoa-conferente-peso-2-dois-pcs.json passos 56, 78, 80 e 81 (rastros: .tribunal/evidencias/20261231-202904-equipe-severo-loja-1-e-2-pelo-teclado-caixa-branca e .tribunal/evidencias/20261231-202959-equipe-severo-caixa-branca-para-todas-as-lojas-enq); core.js:581 (padrao.I e extPad)",
+   "sugestao": "ao pesar, guardar as caixas usadas no lote; se a Triagem mudar depois, situação 'caixas mudaram: conferir' com aceitar"
+  },
+  {
+   "id": "F-519",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Pesagem: peso sem a vírgula avisa na hora na caixa branca (1.042 kg), mas não no lote normal (2005 no lugar de 200,5): só a cor da linha muda e o Enter já foi para o lote seguinte",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T20:34:39.717Z",
+   "atualizado": "2026-12-31T20:56:58.665Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:34:39.717Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-31T20:56:58.665Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "aviso na hora também quando o lote já está fora da média; roteiro pessoa-conferente-peso-5 passa"
+    }
+   ],
+   "ref": [
+    "F-110",
+    "F-486"
+   ],
+   "detalhe": "Linguiça em caixa branca, 1042 e Enter: sai 'está longe dos 100 kg pedidos. Confira a vírgula'. Patinho normal, 2005 e Enter: nenhum aviso. O lote cai em 'confira o peso: 250,6 kg/cx' (situação fora) e, por já estar acusado, o aviso de longe do pedido não sai. O texto fica na última coluna, cortado na borda numa tela de 1366 × 768, e os 1.996,6 kg entram na Expedição.",
+   "esperado": "O erro maior avisa pelo menos igual ao menor (F-110, D-026).",
+   "obtido": "avisos gravados depois do Enter: nenhum; Expedição da loja 1 com 3.241,68 kg",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-conferente-peso-5-teclas.json passos 22, 32 e 33 (rastro: .tribunal/evidencias/20261231-203247-severo-conta-as-teclas-lote-normal-caixa-branca-vi/rastro.md); foto sem-virgula-patinho em .tribunal/evidencias/20261231-202904-equipe-severo-loja-1-e-2-pelo-teclado-caixa-branca; operacao.js:555 (pesoLonge só olha longe === 1)",
+   "sugestao": "pesoLonge avisa também quando o lote ficou 'fora' por causa do peso que acabou de ser digitado"
+  },
+  {
+   "id": "F-520",
+   "tipo": "teclado",
+   "tela": "peso",
+   "titulo": "Pesagem: depois do 'Não separou' com o motivo, o cursor cai no botão '+ fornecedor' do lote seguinte, e não no peso dele",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T20:34:39.807Z",
+   "atualizado": "2026-12-31T20:56:58.752Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:34:39.807Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-31T20:56:58.752Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "cursor vai para o peso do lote seguinte; pesagem-nao-separou atualizado e passando"
+    }
+   ],
+   "ref": [
+    "F-103",
+    "F-073"
+   ],
+   "detalhe": "Do peso bruto da picanha da loja 1: 6 Tab até 'Não separou', Enter, 2. O item sai e o cursor para no '+ fornecedor' do primeiro lote da loja 2. Quem digita o peso em seguida não grava nada, e Enter abre a janela de outro fornecedor. Igual no meio da loja (patinho da loja 2 → '+ fornecedor' da picanha).",
+   "esperado": "cursor no peso do lote seguinte (mesma ideia do F-103)",
+   "obtido": "foco em button data-pext do lote seguinte",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-conferente-peso-5-teclas.json passos 40 a 43 e .tribunal/cenarios/C2-R02/pessoa-conferente-peso-3-sem-internet-e-troca.json passos 41 e 53",
+   "sugestao": "depois de tirar, pôr o cursor no Peso bruto ou Peso líquido da linha que ficou no lugar"
+  },
+  {
+   "id": "F-521",
+   "tipo": "melhoria",
+   "tela": "pontuacao",
+   "titulo": "Pontos: loja sem separador anotado dá todos os pallets dela a quem pesou; no pedido de exemplo o conferente do peso fica com 13,9 em vez de 10,2",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T20:34:40.207Z",
+   "atualizado": "2026-12-31T20:34:40.207Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:34:40.207Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "D-038",
+    "F-509"
+   ],
+   "detalhe": "Pedido de exemplo, 43 lotes. SEVERO é o conferente automático de Pesos. Ninguém anotado: 43 itens × 0,1 = 4,30, 53 pallets × 0,1 = 5,30, 43 lotes × 0,1 = 4,30; total 13,90. Com os separadores anotados, a parte dele nos pallets é por item: 48 pallets × 4/13 + 5 × 3/12 = 16,02, ou 1,60; total 10,20. A diferença, 3,70, é pallet de unidade que ele não tocou. Com metade das lojas anotada: 11,45. No D, IRIS (36 itens) faz 4,92, CELINA (36) 4,85 e RAMIRO (31) 4,34: 0,14 por linha, contra 0,24 de SEVERO, porque o mesmo lote paga como separado e como conferido.",
+   "esperado": "deixar de anotar o separador não pode render ponto para outra pessoa (decisão do dono)",
+   "obtido": "quanto menos se anota na Separação, mais ganha o conferente do peso",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-conferente-peso-4-pontos.json passos 2, 8, 11, 14 e 20 (rastro: .tribunal/evidencias/20261231-203213-severo-confere-os-pontos-loja-sem-separador-anotad/rastro.md); pontos.js, 'parte' e 'seps' em pontosPeriodo",
+   "sugestao": "1) dividir os pallets pelos itens do pedido da loja (unidades e peso): a parte das unidades sem separador vai para 'Pallets que não contaram para ninguém', com aviso para anotar; 2) dono decide se o nome automático em Pesos conta como separador ou só como conferente (seria 4,30)"
+  },
+  {
+   "id": "F-522",
+   "tipo": "melhoria",
+   "tela": "pontuacao",
+   "titulo": "Pontos: conferente do peso tirado de Pesos na Separação porque não separou perde também os lotes que conferiu: 43 lotes pesados dão 0 ponto",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T20:34:40.293Z",
+   "atualizado": "2026-12-31T20:34:40.293Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:34:40.293Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-509"
+   ],
+   "detalhe": "SEVERO pesou os 43 lotes. Se a Separação diz que NEUSA separou o peso, ele fica com 4,30 (certo). Se ele só é tirado de Pesos, sem pôr outro nome, a Expedição fica sem Pesos, o Conf. peso automático sai junto e ele fica com 0. Conferente só vê a Expedição: não consegue pôr o próprio nome de volta em Conf. peso.",
+   "esperado": "quem pesou o lote na Pesagem ganha o lote, com ou sem nome em Pesos",
+   "obtido": "0 ponto (conta à mão: 43 × 0,1 = 4,30)",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-conferente-peso-4-pontos.json passos 14, 17 e 18 (rastro: .tribunal/evidencias/20261231-203213-severo-confere-os-pontos-loja-sem-separador-anotad/rastro.md); expedicao.js:48 (syncConfPeso); acesso.js:42",
+   "sugestao": "Conf. peso automático seguir os lotes pesados, não a coluna Pesos"
+  },
+  {
+   "id": "F-523",
+   "tipo": "melhoria",
+   "tela": "peso",
+   "titulo": "Pesagem: marcar um pallet azul pelo teclado custa 22 teclas por lote, fora o peso; a caixa branca custa 1",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T20:34:40.383Z",
+   "atualizado": "2026-12-31T20:34:40.383Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:34:40.383Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-117",
+    "F-126"
+   ],
+   "detalhe": "Lote normal da loja 1, sem contar os dígitos: Tab, 4 Tab até '+ tara', Enter, 3 Tab até 'média azul' (a janela abre no Salvar), Enter, 5 Tab de volta ao Salvar, Enter, 5 Shift+Tab até o peso e Enter: 22. Caixa branca já marcada: só o Enter. Com 32 lotes normais numa noite (43 menos 11 de caixa branca), 704 teclas só nisso.",
+   "esperado": "tara do palete no mesmo ritmo do resto da linha",
+   "obtido": "22 teclas por lote",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-conferente-peso-5-teclas.json passos 4 a 16 (rastro: .tribunal/evidencias/20261231-203247-severo-conta-as-teclas-lote-normal-caixa-branca-vi/rastro.md)",
+   "sugestao": "no '+ tara', tecla A soma um pallet azul e M um marrom, sem abrir a janela (como o B da caixa branca), e o Enter desce para o lote seguinte"
+  },
+  {
+   "id": "F-524",
+   "tipo": "falha",
+   "tela": "pontuacao",
+   "titulo": "Pontos: quem aparece em mais de um grupo da mesma loja tem os itens multiplicados na divisão dos pallets; com 2 dos 9 itens leva 13,8 dos 26 pallets e passa quem fez 6",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T20:44:19.038Z",
+   "atualizado": "2026-12-31T20:56:58.841Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:44:19.038Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-31T20:56:58.841Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "divisão dos pallets usa itensDaCelula (só na regra por item); roteiro pessoa-separador-5: RAMIRO 5,78 em vez de 13,76"
+    }
+   ],
+   "detalhe": "Loja 6, 9 itens, da IRIS. Pelo + de 3 itens: RAMIRO sozinho em 1, com CELINA em 1, com NEUSA em 1. A célula fica 'RAMIRO 1 + RAMIRO 1, CELINA 1 + RAMIRO 1, NEUSA 1 + IRIS 6'. RAMIRO entra em 3 grupos e o app soma o total dele (3) uma vez por grupo: 9. O detalhe do Painel da expedição diz '9 de 17 itens da loja' numa loja de 9 itens. Contagem de 26 paletes.",
+   "esperado": "pallets da loja divididos pelos itens de cada um (cabeçalho de pontos.js; v0.29.46, sétima parte: item feito junto é dividido): RAMIRO 2/9 de 26 = 5,78; IRIS 6/9 = 17,33",
+   "obtido": "RAMIRO 13,76 pallets e 1,58 ponto; IRIS 9,18 pallets e 1,52. À mão: RAMIRO 0,78 e IRIS 2,33. Na regra antiga (1 pallet = 1 ponto) a mesma noite dá RAMIRO 13,8 e IRIS 9,2, no lugar de 5,8 e 17,3.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-separador-5-nome-em-varios-grupos.json passos 57, 60, 69, 73 e 85; pontos.js:130 (c.nomes repete o nome e soma c.creditos[n] a cada vez). A mesma linha está em origin/main (pontos.js:86); o app publicado não foi rodado.",
+   "sugestao": "dividir os pallets pela mesma conta dos itens (itensDaCelula), que já reparte o item feito junto"
+  },
+  {
+   "id": "F-525",
+   "tipo": "falha",
+   "tela": "empilhador",
+   "titulo": "Empilhador: pedido que aumenta depois de descer já soma os pontos do que falta, antes de alguém apertar 'Já desceu'",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T20:44:19.129Z",
+   "atualizado": "2026-12-31T20:56:58.924Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:44:19.129Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-31T20:56:58.924Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "divisaoDesceu conta S.empQ até o Já desceu; roteiro pessoa-separador-2: 3,06 antes e depois do aumento"
+    }
+   ],
+   "detalhe": "789043 com 1.130 cx, RAMIRO em Quem desceu. O pedido sobe para 3.988 cx: a linha avisa 'desceu 1.130 cx, agora são 3.988' e o produto volta a pendente, mas os pallets dele já passam de 22,6 para 79,76.",
+   "esperado": "produto pendente conta o que desceu (S.empQ, 1.130 cx = 22,6 pallets) até o 'Já desceu' (v0.29.46, sétima parte)",
+   "obtido": "RAMIRO vai de 3,06 para 8,78 pontos sem descer nada; se outra pessoa descer o resto e só apertarem 'Já desceu', os pontos ficam com ele",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-separador-2-empilhador.json passos 44, 45, 50, 51 e 52; pontos.js:61 (divisaoDesceu usa c.cx de agora). O aumento do pedido foi posto por código, como nos testes de pontos-item.",
+   "sugestao": "enquanto houver empFalta, contar os pallets pela quantidade anotada; no 'Já desceu', perguntar quem desceu o resto"
+  },
+  {
+   "id": "F-526",
+   "tipo": "falha",
+   "tela": "separacao",
+   "titulo": "Separação: 'O colaborador não pegou' não tira o ponto quando a loja foi lançada à mão na Expedição, e 'Faltou no estoque' conta o item duas vezes",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T20:44:19.224Z",
+   "atualizado": "2026-12-31T20:56:59.008Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:44:19.224Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-31T20:56:59.008Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "célula digitada à mão vale como está e o motivo avisa; roteiro pessoa-separador-3: 7,7 sem somar o item duas vezes"
+    }
+   ],
+   "ref": [
+    "D-039"
+   ],
+   "detalhe": "Expedição, lançar por colaborador: RAMIRO, Separador, 2:9. Depois a loja 2 é marcada com RAMIRO na Separação. A célula digitada não acompanha mais a Separação. 'Não separou' com motivo 4 e, em outro item, motivo 2.",
+   "esperado": "motivo 4 tira 0,1 (7,7 para 7,6); motivo 2 não muda nada (D-039)",
+   "obtido": "motivo 4: continua 7,7, e o detalhe diz 'sem o ponto do item' com a loja em 9 itens; motivo 2: sobe para 7,8. A célula fica RAMIRO 9 com 7 itens na loja.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-separador-3-burlar-os-pontos.json passos 67, 78, 82, 84, 88, 90 e 91; expedicao.js:133 e pontos.js (soma de pt.ns)",
+   "sugestao": "em célula digitada à mão, descontar do número os itens que saíram, ou avisar na hora do motivo que a célula da Expedição foi digitada e não vai mudar"
+  },
+  {
+   "id": "F-527",
+   "tipo": "falha",
+   "tela": "separacao",
+   "titulo": "Dois PCs dão motivos diferentes para o mesmo item: o aviso mostra o nome e um código de hora, e o motivo que ficou some em 'E mais 1'",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T20:44:19.317Z",
+   "atualizado": "2026-12-31T20:56:59.093Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:44:19.317Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-31T20:56:59.093Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "motivo é um lançamento só, com loja, produto e os dois motivos; roteiro pessoa-separador-4, passo 35"
+    }
+   ],
+   "ref": [
+    "F-506"
+   ],
+   "detalhe": "Ao mesmo tempo, CHEFE na sala aperta 1 (decisão do coordenador) e ODAIR na doca aperta 4 (o colaborador não pegou) no 684563 da loja 1. Ficou o da CHEFE. O aviso só apareceu na doca.",
+   "esperado": "'Loja 1, BATATA MCCAIN: ficou decisão do coordenador, o outro era o colaborador não pegou', porque é isso que tira ou não o ponto",
+   "obtido": "'Motivo do item que saiu da loja: ficou CHEFE, o outro era ODAIR. (...) ficou 2026-12-15T00:00:18.854Z, o outro era 2026-12-15T00:00:18.855Z. E mais 1.' Não diz a loja, o produto nem o motivo. O motivo vai para a lista Conferir como letra (d, c), pelo código.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-separador-4-dois-pcs-ao-mesmo-tempo.json passo 35 (doca) e 33 (sala, sem aviso); juntar.js:152 e nuvem.js:228",
+   "sugestao": "tratar a marca ns inteira como um lançamento só e escrever loja, produto e os dois motivos"
+  },
+  {
+   "id": "F-528",
+   "tipo": "melhoria",
+   "tela": "empilhador",
+   "titulo": "Ressuprimento sem teto: 60 pallets num produto que tem 2,57 dão 6 pontos a quem ressupriu e zeram quem desceu, só com um texto miúdo na linha",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T20:44:19.408Z",
+   "atualizado": "2026-12-31T20:44:19.408Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:44:19.408Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "1120924 (431 cx, 168 por pallet), IRIS desceu. No +, RAMIRO 'desceu mais 60'.",
+   "esperado": "a soma dos pallets pagos não passar do que o produto tem, ou perguntar antes de gravar",
+   "obtido": "RAMIRO de 1,96 para 7,96; IRIS de 0,76 para 0,50. Nenhum aviso na hora; na linha: '(ressuprimento maior que a conta: confira)'",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-separador-2-empilhador.json passos 90, 96 a 107",
+   "sugestao": "perguntar 'o produto tem 2,57 pallets; foram mesmo 60?' com o cursor em Cancelar, e pagar no máximo o total do produto"
+  },
+  {
+   "id": "F-529",
+   "tipo": "melhoria",
+   "tela": "expedicao",
+   "titulo": "Pontos por item: o app não compara os itens lançados com os do pedido; FIFO 50 numa loja de 13 itens dá 5 pontos, e o mesmo produto repetido como fora da pré dá mais 0,1 por vez",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T20:44:19.503Z",
+   "atualizado": "2026-12-31T20:44:19.503Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:44:19.503Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Loja 1 tem 9 unidades e 4 de peso. FIFO RAMIRO 1:50 entra sem aviso (só avisa acima de 500). BATATA PRE-FRITA, que já está na loja 1, entra duas vezes como item fora da pré com 1 caixa. O conferente sobe junto.",
+   "esperado": "com 0,1 por item, avisar quando a soma da loja passa dos itens do pedido e quando o fora da pré repete produto que a loja já tem",
+   "obtido": "RAMIRO 1,2 para 1,3 e 1,4 (fora da pré) e 6,4 (FIFO 50); SEVERO, conferente, 0,45 para 3,05",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-separador-3-burlar-os-pontos.json passos 8, 25, 28, 45, 57 e 60; expedicao.js:751 (limite 500)",
+   "sugestao": "aviso com os dois números na hora de lançar e uma linha 'itens acima do pedido' no quadro de pontos; sem travar"
+  },
+  {
+   "id": "F-530",
+   "tipo": "melhoria",
+   "tela": "pontuacao",
+   "titulo": "Pontos: o conferente automático do peso ganha também como separador de todo peso que ninguém marcou; é o 1º da noite com 10,2 pontos sem nenhum lote pesado e sem ninguém digitar o nome dele",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T20:44:19.597Z",
+   "atualizado": "2026-12-31T20:44:19.597Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:44:19.597Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-509",
+    "F-090"
+   ],
+   "detalhe": "Noite inteira do pedido de exemplo: 4 separadores com 3 lojas cada, um empilhador, um conferente de unidades. Ninguém marcou quem separou o peso. TOBIAS, só por ser o automático: 43 itens separados (4,30) + 16,02 pallets das lojas dos outros (1,60) + 43 lotes conferidos (4,30, assunto do F-509).",
+   "esperado": "decisão do dono: ponto de separar peso só com nome marcado, ou ficar em 'não contou para ninguém' até alguém marcar",
+   "obtido": "TOBIAS 10,2 · empilhador 6,56 · conferente 5,15 · separadores de 3,16 a 3,81. RAMIRO sobe de 3,53 para 5,10 quando marca o peso das 3 lojas dele.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-separador-6-noite-inteira-comparada.json passos 3, 4, 5 e 45",
+   "sugestao": "manter o automático na conferência e não na separação; e aviso no fim do turno com as lojas de peso sem separador marcado"
+  },
+  {
+   "id": "F-531",
+   "tipo": "melhoria",
+   "tela": "pontuacao",
+   "titulo": "Pontos: item que sai por motivo justo guarda o 0,1, mas a parte dos pallets da loja vai para o colega; e o empilhador perde os pallets que já desceu",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T20:44:19.689Z",
+   "atualizado": "2026-12-31T20:44:19.689Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:44:19.689Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "D-039"
+   ],
+   "detalhe": "Loja 3 dividida. Com os itens do RAMIRO saindo (4 por motivo justo, 1 'não pegou') e os 2 feitos juntos passados à IRIS, ele fica com 0 pallet e ela com os 3 da loja. No Empilhador, 5 lojas saem do 789043 por decisão do coordenador depois de descer: os pallets do RAMIRO caem de 22,6 para 11,6.",
+   "esperado": "'quem separava ganha como se tivesse pego' (v0.29.46, sétima parte), também na divisão dos pallets; e o que já desceu continuar valendo para quem desceu",
+   "obtido": "separador: 0,40 de item e 0 de pallet; empilhador: 3,06 para 1,96 (menos 1,10) por decisão de outra pessoa",
+   "evidencia": "cenários .tribunal/cenarios/C2-R02/pessoa-separador-1-loja-dividida-e-motivos.json passos 41 a 100 e pessoa-separador-2-empilhador.json passos 58, 89 e 90",
+   "sugestao": "contar o item de motivo justo na divisão dos pallets; guardar no Empilhador a quantidade anotada quando o pedido diminui"
+  },
+  {
+   "id": "F-532",
+   "tipo": "melhoria",
+   "tela": "separacao",
+   "titulo": "Separação: dois PCs marcam pessoas diferentes na mesma loja ao mesmo tempo e só um nome fica; o outro separador fica sem ponto até alguém abrir o Conferir",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T20:44:19.773Z",
+   "atualizado": "2026-12-31T20:44:19.773Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:44:19.773Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-500",
+    "F-501"
+   ],
+   "detalhe": "CHEFE marca RAMIRO na loja 3 e ODAIR marca IRIS no mesmo instante. Ficou RAMIRO nos dois. O aviso apareceu só na doca.",
+   "esperado": "loja dividida é o normal do turno: marcar nome é somar à lista, como já se faz com frigorífico, caminhão e ressuprimento (F-500, F-501)",
+   "obtido": "S.colab[3] = RAMIRO; IRIS sem os 4,5 itens e metade dos pallets da loja",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-separador-4-dois-pcs-ao-mesmo-tempo.json passos 18, 20 e 21 (FALHOU de propósito: espera os dois nomes)",
+   "sugestao": "juntar os nomes quando os dois PCs só acrescentaram"
+  },
+  {
+   "id": "F-533",
+   "tipo": "teclado",
+   "tela": "separacao",
+   "titulo": "Separação: digitar 'Loja 3' no filtro Loja para na loja 1; só as setas escolhem a loja certa",
+   "severidade": "baixa",
+   "status": "corrigido",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T20:44:19.862Z",
+   "atualizado": "2026-12-31T20:56:59.173Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:44:19.862Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-31T20:56:59.173Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "lista Loja espera a pessoa terminar de digitar; roteiros pessoa-separador-7 e lista-loja-digitando"
+    }
+   ],
+   "detalhe": "Tab até o filtro Loja e digitar 'Loja 3'. No L a lista já troca para a loja 1 e a tela é redesenhada; o resto do que se digita se perde.",
+   "esperado": "parar na loja 3, ou aceitar só o número",
+   "obtido": "loja 1",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-separador-7-filtro-da-loja.json passo 3 (falha de propósito)",
+   "sugestao": "trocar por campo de número, ou não redesenhar o filtro a cada letra"
   }
  ],
  "decisoes": [
@@ -68936,6 +69490,213 @@
     "obs": "Feito por quem construiu a função; falta o Juiz."
    },
    "atualizado": "2026-12-31T20:14:43.314Z"
+  },
+  {
+   "id": "T-743",
+   "nome": "Lista Loja: digitar, Tab logo depois, seta e Enter",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/C2-R02/lista-loja-digitando.json",
+   "criado": "2026-12-31T20:57:19.162Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:57:19.162Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Escrito pela pessoa do turno; conferido depois do conserto. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Escrito pela pessoa do turno; conferido depois do conserto. Falta o Juiz."
+   },
+   "atualizado": "2026-12-31T20:57:19.162Z"
+  },
+  {
+   "id": "T-744",
+   "nome": "SEVERO confere os pontos: loja sem separador anotado",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R02/pessoa-conferente-peso-4-pontos.json",
+   "criado": "2026-12-31T20:57:19.250Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:57:19.250Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": null,
+     "obs": "Falha de propósito: espera a decisão do dono em F-521 e F-522."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": null,
+    "obs": "Falha de propósito: espera a decisão do dono em F-521 e F-522."
+   },
+   "atualizado": "2026-12-31T20:57:19.250Z"
+  },
+  {
+   "id": "T-745",
+   "nome": "SEVERO conta as teclas: lote normal, caixa branca, vírgula esquecida e Não separou",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R02/pessoa-conferente-peso-5-teclas.json",
+   "criado": "2026-12-31T20:57:19.335Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:57:19.335Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Escrito pela pessoa do turno; conferido depois do conserto. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Escrito pela pessoa do turno; conferido depois do conserto. Falta o Juiz."
+   },
+   "atualizado": "2026-12-31T20:57:19.335Z"
+  },
+  {
+   "id": "T-746",
+   "nome": "RAMIRO 1: loja dividida, quatro motivos e motivo trocado depois",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/C2-R02/pessoa-separador-1-loja-dividida-e-motivos.json",
+   "criado": "2026-12-31T20:57:19.417Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:57:19.417Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Escrito pela pessoa do turno; conferido depois do conserto. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Escrito pela pessoa do turno; conferido depois do conserto. Falta o Juiz."
+   },
+   "atualizado": "2026-12-31T20:57:19.417Z"
+  },
+  {
+   "id": "T-747",
+   "nome": "RAMIRO 2: no Empilhador, nome errado, dois nomes, pedido que muda depois e ressuprimento",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/C2-R02/pessoa-separador-2-empilhador.json",
+   "criado": "2026-12-31T20:57:19.501Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:57:19.501Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Escrito pela pessoa do turno; conferido depois do conserto. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Escrito pela pessoa do turno; conferido depois do conserto. Falta o Juiz."
+   },
+   "atualizado": "2026-12-31T20:57:19.501Z"
+  },
+  {
+   "id": "T-748",
+   "nome": "RAMIRO 3: dá para ganhar mais sem trabalhar mais?",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/C2-R02/pessoa-separador-3-burlar-os-pontos.json",
+   "criado": "2026-12-31T20:57:19.585Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:57:19.585Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Escrito pela pessoa do turno; conferido depois do conserto. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Escrito pela pessoa do turno; conferido depois do conserto. Falta o Juiz."
+   },
+   "atualizado": "2026-12-31T20:57:19.585Z"
+  },
+  {
+   "id": "T-749",
+   "nome": "RAMIRO 5: nome em três grupos da mesma loja conta em dobro nos pallets",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/C2-R02/pessoa-separador-5-nome-em-varios-grupos.json",
+   "criado": "2026-12-31T20:57:19.668Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:57:19.668Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Escrito pela pessoa do turno; conferido depois do conserto. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Escrito pela pessoa do turno; conferido depois do conserto. Falta o Juiz."
+   },
+   "atualizado": "2026-12-31T20:57:19.668Z"
+  },
+  {
+   "id": "T-750",
+   "nome": "RAMIRO 6: a noite inteira, comparada com os colegas",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/C2-R02/pessoa-separador-6-noite-inteira-comparada.json",
+   "criado": "2026-12-31T20:57:19.751Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:57:19.751Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Escrito pela pessoa do turno; conferido depois do conserto. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Escrito pela pessoa do turno; conferido depois do conserto. Falta o Juiz."
+   },
+   "atualizado": "2026-12-31T20:57:19.751Z"
+  },
+  {
+   "id": "T-751",
+   "nome": "RAMIRO 7: digitar a loja no filtro da Separação",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/C2-R02/pessoa-separador-7-filtro-da-loja.json",
+   "criado": "2026-12-31T20:57:19.833Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:57:19.833Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Escrito pela pessoa do turno; conferido depois do conserto. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Escrito pela pessoa do turno; conferido depois do conserto. Falta o Juiz."
+   },
+   "atualizado": "2026-12-31T20:57:19.833Z"
   }
  ],
  "teclado": {
