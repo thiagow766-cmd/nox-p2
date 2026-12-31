@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 31/12/2026, 18:35 · app v0.29.46 · ciclo 2 · 568 achado(s), 41 decisão(ões), 751 teste(s) salvos
+Atualizada em 31/12/2026, 18:41 · app v0.29.46 · ciclo 2 · 568 achado(s), 41 decisão(ões), 763 teste(s) salvos
 
 ## Onde paramos
 
@@ -1416,6 +1416,18 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-749 | Separação das lojas | RAMIRO 5: nome em três grupos da mesma loja conta em dobro nos pallets | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/pessoa-separador-5-nome-em-varios-grupos.json |
 | T-750 | Separação das lojas | RAMIRO 6: a noite inteira, comparada com os colegas | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/pessoa-separador-6-noite-inteira-comparada.json |
 | T-751 | Separação das lojas | RAMIRO 7: digitar a loja no filtro da Separação | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/pessoa-separador-7-filtro-da-loja.json |
+| T-752 | App inteiro (menu, barra de cima, busca, login, tema) | NEUSA volta da folga: abre com internet no app velho, lança, e o app atualiza com um peso ainda no campo | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/pessoa-volta-da-folga-1-com-internet.json |
+| T-753 | App inteiro (menu, barra de cima, busca, login, tema) | NEUSA volta da folga sem internet, no app velho, lança e a internet volta | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/pessoa-volta-da-folga-2-sem-internet.json |
+| T-754 | App inteiro (menu, barra de cima, busca, login, tema) | NEUSA volta da folga no app velho, a internet está lenta, vê o turno 15 aberto e clica em Novo dia | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/pessoa-volta-da-folga-3-novo-dia-no-app-velho.json |
+| T-755 | App inteiro (menu, barra de cima, busca, login, tema) | O PC da NEUSA já recebeu o app novo antes da folga, abre sem internet e ela é a primeira a lançar no dia 21 | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/pessoa-volta-da-folga-4-app-novo-sem-internet.json |
+| T-756 | App inteiro (menu, barra de cima, busca, login, tema) | O PC da NEUSA já tem o app novo, abre sem internet com o turno 15, ela clica em Novo dia e a internet volta com a equipe no meio do turno 21 | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/pessoa-volta-da-folga-5-novo-dia-no-app-novo.json |
+| T-757 | App inteiro (menu, barra de cima, busca, login, tema) | Caminho curto: Novo dia no PC velho com internet lenta e o turno 21 da equipe some do Histórico | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/pessoa-volta-da-folga-6-novo-dia-app-velho-perde-o-turno.json |
+| T-758 | App inteiro (menu, barra de cima, busca, login, tema) | PC da NEUSA com o relógio 6 dias atrás; depois um PC adiantado 3 dias; depois o backup velho restaurado | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/pessoa-volta-da-folga-7-relogio-errado-e-backup-velho.json |
+| T-759 | App inteiro (menu, barra de cima, busca, login, tema) | O ODAIR abre o turno 21 no PC da NEUSA, parado há 6 dias; depois um PC ainda no app velho marca Conferido no Empilhador | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/pessoa-volta-da-folga-8-regra-dos-pontos-e-empilhador.json |
+| T-760 | App inteiro (menu, barra de cima, busca, login, tema) | PC no app novo abre uma vez a cópia velha e volta para o novo | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/pc-abre-copia-velha-e-volta.json |
+| T-761 | App inteiro (menu, barra de cima, busca, login, tema) | Peso digitado e a janela recarregada com o mouse antes de gravar | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/peso-no-campo-fecha-no-mouse.json |
+| T-762 | App inteiro (menu, barra de cima, busca, login, tema) | O encarregado fecha o turno às 4h num PC já atualizado; o outro PC, ainda no app velho, atualiza depois | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/fecha-antes-das-6-e-outro-pc-atualiza.json |
+| T-763 | App inteiro (menu, barra de cima, busca, login, tema) | Lançou sem internet no app velho e atualizou ANTES de digitar a senha: nada pode sumir | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/atualiza-antes-da-senha.json |
 
 ## Teclado por tela (nota 0 a 5)
 

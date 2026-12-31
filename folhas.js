@@ -187,7 +187,7 @@ function empFora() {
   return Object.values(out).map(o => { const P = pos(o.lay) && pos(o.alt) ? o.lay * o.alt : null, c = { cx: o.cx || null, P: P && o.cx ? P : null, n: 0, rest: 0 }; if (c.P) { c.n = Math.floor(o.cx / P); c.rest = o.cx % P; } return Object.assign(o, { calc: c }); });
 }
 /* Só uma pessoa desce o produto (dono, 31/12): quem está em "Quem desceu" já diz que o produto está feito, e a caixinha "Conferido" saiu.
-   (Não é o S.empQ: o app até a v0.29.45 guarda ali a marca "Conferido", e um número quebrava a tela dele; F-537.)
+   (Não é o S.empQ: o app até a v0.29.45 guarda ali a marca "Conferido", e um número quebrava a tela dele; F-539.)
    S.desceuQ[produto] = quanto havia para descer quando o nome foi anotado. Se depois o pedido AUMENTA, o produto volta a ficar pendente, com aviso. */
 const empItem = k => itensCaixa().concat(empFora()).find(i => (i.chave || i.cod) === k);
 const empQtd = x => x.chave ? n_(x.cx) || n_(x.un) : x.tipo === 'unidade' ? n_((soDividido(x).calc || {}).cx) : n_(x.total);

@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-31T21:35:39.583Z",
+ "atualizado": "2026-12-31T21:41:06.838Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -25370,13 +25370,19 @@
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T11:03:01.310Z",
-   "atualizado": "2026-12-27T11:03:01.310Z",
+   "atualizado": "2026-12-31T21:40:57.261Z",
    "historico": [
     {
      "quando": "2026-12-27T11:03:01.310Z",
      "status": "a-validar",
      "por": "juiz",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-31T21:40:57.261Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "CEO: número certo é 9.250 kg para 7.960 pedidos (43 x 30 = 1.290 kg a mais), não 9.200. Recomendação: fazer o lembrete, sem travar e sem contar caixa branca."
     }
    ],
    "ref": "F-482",
@@ -26507,13 +26513,19 @@
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:34:40.207Z",
-   "atualizado": "2026-12-31T20:34:40.207Z",
+   "atualizado": "2026-12-31T21:40:57.060Z",
    "historico": [
     {
      "quando": "2026-12-31T20:34:40.207Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-31T21:40:57.060Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "CEO: 3 lojas sem nome nas unidades = 11,03 para o conferente do peso (certo: 10,20); 8,63 é quando o separador MARCA o peso das 3 lojas dele, não quando fica sem nome. Dividir pelo maior entre pedido e lançado, porque FIFO não está no pedido. Recomendação: fazer, com aviso."
     }
    ],
    "ref": [
@@ -26781,13 +26793,19 @@
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:44:19.597Z",
-   "atualizado": "2026-12-31T20:44:19.597Z",
+   "atualizado": "2026-12-31T21:40:57.159Z",
    "historico": [
     {
      "quando": "2026-12-31T20:44:19.597Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-31T21:40:57.159Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "CEO: toca na decisão de 28/11 (Pesos com nome automático). Pergunta ao dono: quem pesa também separa o peso? A = fica 10,20; B = 4,30 e 5,90 esperam um nome. Só pode mudar junto com F-522 (sem nome em Pesos o conferente que pesou 43 lotes fica com 0)."
     }
    ],
    "ref": [
@@ -26983,13 +27001,19 @@
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:02:53.914Z",
-   "atualizado": "2026-12-31T21:02:53.914Z",
+   "atualizado": "2026-12-31T21:40:56.947Z",
    "historico": [
     {
      "quando": "2026-12-31T21:02:53.914Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-31T21:40:56.947Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "CEO/ensaio: recarregar com internet ANTES de digitar a senha salva o que foi lançado sem internet no app velho (atualiza-antes-da-senha.json, --velha publicada, PASSOU). É o passo 5 do dia da atualização."
     }
    ],
    "ref": [
@@ -70005,6 +70029,282 @@
     "obs": "Escrito pela pessoa do turno; conferido depois do conserto. Falta o Juiz."
    },
    "atualizado": "2026-12-31T20:57:19.833Z"
+  },
+  {
+   "id": "T-752",
+   "nome": "NEUSA volta da folga: abre com internet no app velho, lança, e o app atualiza com um peso ainda no campo",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/pessoa-volta-da-folga-1-com-internet.json",
+   "criado": "2026-12-31T21:41:05.568Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:41:05.568Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+   },
+   "atualizado": "2026-12-31T21:41:05.568Z"
+  },
+  {
+   "id": "T-753",
+   "nome": "NEUSA volta da folga sem internet, no app velho, lança e a internet volta",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/pessoa-volta-da-folga-2-sem-internet.json",
+   "criado": "2026-12-31T21:41:05.660Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:41:05.660Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+   },
+   "atualizado": "2026-12-31T21:41:05.660Z"
+  },
+  {
+   "id": "T-754",
+   "nome": "NEUSA volta da folga no app velho, a internet está lenta, vê o turno 15 aberto e clica em Novo dia",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/pessoa-volta-da-folga-3-novo-dia-no-app-velho.json",
+   "criado": "2026-12-31T21:41:05.760Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:41:05.760Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+   },
+   "atualizado": "2026-12-31T21:41:05.760Z"
+  },
+  {
+   "id": "T-755",
+   "nome": "O PC da NEUSA já recebeu o app novo antes da folga, abre sem internet e ela é a primeira a lançar no dia 21",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/pessoa-volta-da-folga-4-app-novo-sem-internet.json",
+   "criado": "2026-12-31T21:41:05.877Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:41:05.877Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+   },
+   "atualizado": "2026-12-31T21:41:05.877Z"
+  },
+  {
+   "id": "T-756",
+   "nome": "O PC da NEUSA já tem o app novo, abre sem internet com o turno 15, ela clica em Novo dia e a internet volta com a equipe no meio do turno 21",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/pessoa-volta-da-folga-5-novo-dia-no-app-novo.json",
+   "criado": "2026-12-31T21:41:05.984Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:41:05.984Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+   },
+   "atualizado": "2026-12-31T21:41:05.984Z"
+  },
+  {
+   "id": "T-757",
+   "nome": "Caminho curto: Novo dia no PC velho com internet lenta e o turno 21 da equipe some do Histórico",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/pessoa-volta-da-folga-6-novo-dia-app-velho-perde-o-turno.json",
+   "criado": "2026-12-31T21:41:06.128Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:41:06.128Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+   },
+   "atualizado": "2026-12-31T21:41:06.128Z"
+  },
+  {
+   "id": "T-758",
+   "nome": "PC da NEUSA com o relógio 6 dias atrás; depois um PC adiantado 3 dias; depois o backup velho restaurado",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/pessoa-volta-da-folga-7-relogio-errado-e-backup-velho.json",
+   "criado": "2026-12-31T21:41:06.259Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:41:06.259Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+   },
+   "atualizado": "2026-12-31T21:41:06.259Z"
+  },
+  {
+   "id": "T-759",
+   "nome": "O ODAIR abre o turno 21 no PC da NEUSA, parado há 6 dias; depois um PC ainda no app velho marca Conferido no Empilhador",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/pessoa-volta-da-folga-8-regra-dos-pontos-e-empilhador.json",
+   "criado": "2026-12-31T21:41:06.354Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:41:06.354Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+   },
+   "atualizado": "2026-12-31T21:41:06.354Z"
+  },
+  {
+   "id": "T-760",
+   "nome": "PC no app novo abre uma vez a cópia velha e volta para o novo",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/pc-abre-copia-velha-e-volta.json",
+   "criado": "2026-12-31T21:41:06.482Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:41:06.482Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+   },
+   "atualizado": "2026-12-31T21:41:06.482Z"
+  },
+  {
+   "id": "T-761",
+   "nome": "Peso digitado e a janela recarregada com o mouse antes de gravar",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/peso-no-campo-fecha-no-mouse.json",
+   "criado": "2026-12-31T21:41:06.595Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:41:06.595Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+   },
+   "atualizado": "2026-12-31T21:41:06.595Z"
+  },
+  {
+   "id": "T-762",
+   "nome": "O encarregado fecha o turno às 4h num PC já atualizado; o outro PC, ainda no app velho, atualiza depois",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/fecha-antes-das-6-e-outro-pc-atualiza.json",
+   "criado": "2026-12-31T21:41:06.707Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:41:06.707Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+   },
+   "atualizado": "2026-12-31T21:41:06.707Z"
+  },
+  {
+   "id": "T-763",
+   "nome": "Lançou sem internet no app velho e atualizou ANTES de digitar a senha: nada pode sumir",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/atualiza-antes-da-senha.json",
+   "criado": "2026-12-31T21:41:06.837Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:41:06.837Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
+   },
+   "atualizado": "2026-12-31T21:41:06.837Z"
   }
  ],
  "teclado": {

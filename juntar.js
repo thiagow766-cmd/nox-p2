@@ -105,7 +105,7 @@ function jtSoDados(o) { if (!o) return o; const r = jtSem(o, ['drive', 'bkIgnora
 /** Cadastros (M). x: { b, m, t, confia, antiga: gravada por app sem o registro de versões, prefere }. */
 function jtCadastros(x) {
   const f = jtSoDados, b = f(x.b), m = f(x.m), t = f(x.t), uM = jtUltimoDia(m), uT = jtUltimoDia(t), C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], perdeu: 0 };
-  C.velha = !C.confia && !!b && (uT < uM || jtFaltam(b, t) > 0); // sem registro da última troca, vale o lado que tem mais dias; o último dia só desempata. Um PC parado há 6 dias que abre o turno de hoje (ou com o relógio adiantado) tem o dia mais novo, mas não tem os do meio (F-534)
+  C.velha = !C.confia && !!b && (uT < uM || jtFaltam(b, t) > 0); // sem registro da última troca, vale o lado que tem mais dias; o último dia só desempata. Um PC parado há 6 dias que abre o turno de hoje (ou com o relógio adiantado) tem o dia mais novo, mas não tem os do meio (F-535)
   const fM = jtFaltam(t, m), fT = jtFaltam(m, t); C.prefere = fM !== fT ? (fM > fT ? 'la' : 'aqui') : uM !== uT ? (uM > uT ? 'aqui' : 'la') : x.prefere || 'la';
   const v = jtOrdem(jtCampos(b || {}, m, t, 'M', C)); let voltou = 0; if (!C.confia) jtTaras(m, t, v, C);
   // nem com a versão certa um lote de dias some: dois dias ou mais que faltam de um lado voltam
@@ -134,7 +134,7 @@ function jtTurno(x) {
     return { v: jtCampos(bb || {}, m, t, 'S', C), disputas: C.disputas, perdeu: C.perdeu, velha: C.velha };
   }
   const cB = b && b.criado; let fica = cB && cB === t.criado ? 'aqui' : cB && cB === m.criado ? (x.confia || (t.criado || 0) > (m.criado || 0) ? 'la' : 'aqui') : (m.criado || 0) > (t.criado || 0) ? 'aqui' : 'la';
-  // turno novo e vazio, aberto por quem nunca viu o turno que está cheio (app antigo, ou PC sem internet), não tira o da equipe da tela (F-535)
+  // turno novo e vazio, aberto por quem nunca viu o turno que está cheio (app antigo, ou PC sem internet), não tira o da equipe da tela (F-534, F-538)
   // quem fechou certo deixa a marca no turno novo; o app antigo não deixa, mas a data já está no Histórico. Fechado antes das 6h, o turno novo fica com a MESMA data (F-545)
   const novo = fica === 'aqui' ? m : t, cheio = fica === 'aqui' ? t : m, viu = (!!cB && (fica === 'aqui' ? cB === t.criado : !!x.confia && cB === m.criado)) || (novo.fechou || []).indexOf(cheio.criado) >= 0 || (x.hist || []).indexOf(br(cheio.turno)) >= 0;
   if (!x.tv && !jtTurnoCheio(novo) && jtTurnoCheio(cheio) && ((!viu && String(novo.turno || '') <= String(cheio.turno || '')) || (cheio === m && x.prefere === 'aqui'))) fica = fica === 'aqui' ? 'la' : 'aqui';
