@@ -181,7 +181,7 @@ function colDiaADia(nome, per) {
   return per.datas.slice().sort().map(d => { const o = colDados([d]).find(x => x.nome === nome) || {}; return { d, o }; }).filter(x => x.o.itens || x.o.totConf || x.o.pt);
 }
 /** F-248 (25/12): pontos que só existem no período inteiro (sequência, constância) — a diferença entre o total e a soma dos dias. */
-function colBonus(o, D) { const v = ((o.pt || {}).pontos || 0) - D.reduce((s, x) => s + ((x.o.pt || {}).pontos || 0), 0); return Math.abs(v) >= 0.05 ? v : 0; }
+function colBonus(o, D) { const v = ((o.pt || {}).pontos || 0) - D.reduce((s, x) => s + ((x.o.pt || {}).pontos || 0), 0); return Math.abs(v) >= 0.1 ? v : 0; }   // menos que isso é só arredondamento dos dias
 function colPessoaHtml(nome, per, vePts) {
   const o = colDados(per.datas).find(x => x.nome === nome); if (!o) return '';
   const p = o.pt || {}, D = colDiaADia(nome, per), fun = [['sep', 'Separador'], ['atac', 'Atacado'], ['fifo', 'FIFO'], ['pesos', 'Pesos'], ['cUni', 'Conf. unid.'], ['cPeso', 'Conf. peso'], ['cTot', 'Conf. total']].filter(f => o[f[0]] > 0);

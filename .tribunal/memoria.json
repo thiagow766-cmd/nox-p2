@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-31T19:25:48.204Z",
+ "atualizado": "2026-12-31T20:06:08.473Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -26761,6 +26761,50 @@
    "texto": "Paletes por loja: só quantidade de unidade, peso, atacado, frigorífico e transferência, com total e média por loja. Sem amarração, sem o que falta e sem porcentagem.",
    "por": "dono",
    "motivo": "Pedido de 31/12/2026: 'não precisa de tudo isso'.",
+   "ref": [],
+   "rodada": "C2-R02"
+  },
+  {
+   "id": "D-038",
+   "data": "2026-12-31T20:06:07.603Z",
+   "criado": "2026-12-31T20:06:07.603Z",
+   "atualizado": "2026-12-31T20:06:07.603Z",
+   "texto": "Pontuação por item + pallet (separador, quem desceu, conferentes), com data de início; dias anteriores ficam na regra antiga.",
+   "por": "dono",
+   "motivo": "31/12/2026: 'Pode seguir este sistema, conversa com a aba das contagem'. Valores que o app escolheu e o dono ainda pode mudar: organizou 0,3; aberta 0,3; gravidade 0,3.",
+   "ref": [],
+   "rodada": "C2-R02"
+  },
+  {
+   "id": "D-039",
+   "data": "2026-12-31T20:06:07.691Z",
+   "criado": "2026-12-31T20:06:07.691Z",
+   "atualizado": "2026-12-31T20:06:07.691Z",
+   "texto": "Item que sai da loja pede motivo; só 'O colaborador não pegou' tira o ponto. Contagem de paletes manda nos pallets dos pontos e dá o conferente da saída.",
+   "por": "dono",
+   "motivo": "30/12 e 31/12/2026.",
+   "ref": [],
+   "rodada": "C2-R02"
+  },
+  {
+   "id": "D-040",
+   "data": "2026-12-31T20:06:07.778Z",
+   "criado": "2026-12-31T20:06:07.778Z",
+   "atualizado": "2026-12-31T20:06:07.778Z",
+   "texto": "Empilhador sem 'Conferido': o nome em 'Quem desceu' vale como feito.",
+   "por": "dono",
+   "motivo": "31/12/2026: 'Só uma pessoa desce'.",
+   "ref": [],
+   "rodada": "C2-R02"
+  },
+  {
+   "id": "D-041",
+   "data": "2026-12-31T20:06:07.861Z",
+   "criado": "2026-12-31T20:06:07.861Z",
+   "atualizado": "2026-12-31T20:06:07.861Z",
+   "texto": "Tela de entrada com a doca viva: 07:00 abre, 07:00 às 19:00 recebimento, 19:00 às 20:00 fecha com transferências encostando, 20:00 às 07:00 fechada com luz passando.",
+   "por": "dono",
+   "motivo": "31/12/2026: gostou das duas primeiras imagens e pediu um painel dinâmico pelo horário.",
    "ref": [],
    "rodada": "C2-R02"
   }
@@ -68599,6 +68643,167 @@
     "obs": "Feito por quem construiu a função; falta o Juiz."
    },
    "atualizado": "2026-12-31T19:25:42.106Z"
+  },
+  {
+   "id": "T-733",
+   "nome": "Pontuação por item: números do turno de exemplo",
+   "tela": "exppainel",
+   "cenario": ".tribunal/cenarios/pontos-item/amostra-numeros.json",
+   "criado": "2026-12-31T20:06:07.949Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:06:07.949Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Feito por quem construiu a função; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Feito por quem construiu a função; falta o Juiz."
+   },
+   "atualizado": "2026-12-31T20:06:07.949Z"
+  },
+  {
+   "id": "T-734",
+   "nome": "Separação: tirar um item pede o motivo",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/pontos-item/motivo-na-separacao.json",
+   "criado": "2026-12-31T20:06:08.041Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:06:08.041Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Feito por quem construiu a função; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Feito por quem construiu a função; falta o Juiz."
+   },
+   "atualizado": "2026-12-31T20:06:08.041Z"
+  },
+  {
+   "id": "T-735",
+   "nome": "Pesagem: Não separou pede o motivo e Esc desiste",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/pontos-item/motivo-na-pesagem.json",
+   "criado": "2026-12-31T20:06:08.134Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:06:08.134Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Feito por quem construiu a função; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Feito por quem construiu a função; falta o Juiz."
+   },
+   "atualizado": "2026-12-31T20:06:08.134Z"
+  },
+  {
+   "id": "T-736",
+   "nome": "Empilhador: com o nome o produto está feito; pedido maior volta a pedir",
+   "tela": "empilhador",
+   "cenario": ".tribunal/cenarios/pontos-item/empilhador-nome-vale-feito.json",
+   "criado": "2026-12-31T20:06:08.217Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:06:08.217Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Feito por quem construiu a função; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Feito por quem construiu a função; falta o Juiz."
+   },
+   "atualizado": "2026-12-31T20:06:08.217Z"
+  },
+  {
+   "id": "T-737",
+   "nome": "Contagem de paletes conversa com os pontos",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/pontos-item/contagem-vira-ponto.json",
+   "criado": "2026-12-31T20:06:08.301Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:06:08.301Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Feito por quem construiu a função; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Feito por quem construiu a função; falta o Juiz."
+   },
+   "atualizado": "2026-12-31T20:06:08.301Z"
+  },
+  {
+   "id": "T-738",
+   "nome": "Sistema de pontuação: valores e data da regra por item",
+   "tela": "pontuacao",
+   "cenario": ".tribunal/cenarios/pontos-item/regra-data-e-valores.json",
+   "criado": "2026-12-31T20:06:08.385Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:06:08.385Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Feito por quem construiu a função; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Feito por quem construiu a função; falta o Juiz."
+   },
+   "atualizado": "2026-12-31T20:06:08.385Z"
+  },
+  {
+   "id": "T-739",
+   "nome": "Doca: travar, errar a senha e entrar",
+   "tela": "seguranca",
+   "cenario": ".tribunal/cenarios/doca/travar-errar-entrar.json",
+   "criado": "2026-12-31T20:06:08.472Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:06:08.472Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Feito por quem construiu a função; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Feito por quem construiu a função; falta o Juiz."
+   },
+   "atualizado": "2026-12-31T20:06:08.472Z"
   }
  ],
  "teclado": {

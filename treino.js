@@ -39,7 +39,7 @@ const TREINO = {
   ],
   separacao: [
     ['#sepLoja', 'Escolha a loja para ver os itens dela.'],
-    ['#v-separacao .tw,#v-separacao table', 'Anote quem separou cada loja. Se um item não foi separado, toque em “Não separou”: ele sai da loja em todas as telas e dá para voltar.', 'mexe'],
+    ['#v-separacao .tw,#v-separacao table', 'Anote quem separou cada loja. Se um item não foi separado, toque em “Não separou” e aperte o número do motivo: ele sai da loja em todas as telas e dá para voltar. Só o motivo “O colaborador não pegou” tira ponto.', 'mexe'],
     ['#v-separacao .tw,#v-separacao table', 'Aqui você confere quem separou cada loja e o que ficou sem separar.', 'ver'],
     ['#lojaAdd', '<b>+ Adicionar loja</b>: loja que não veio no pedido do dia, mas tem frigorífico, transferência ou algo para puxar. Ela aparece aqui e sai na folha de separação.', 'mexe', 'n'],
     ['#pesoAdd', '<b>+ Item de peso</b>: produto de peso que não veio no pedido. Entra no turno como uma linha de pedido (Triagem, Pesagem, Memória e folhas acompanham).', 'mexe', 'n'],
@@ -125,7 +125,8 @@ const TREINO = {
   pontuacao: [
     ['#v-pontuacao table', 'O valor de cada regra dos pontos. Mude o número e ele vale na hora para todos os quadros; cada mudança fica registrada.', 'mexe'],
     ['#v-pontuacao table', 'O valor de cada regra dos pontos e descontos.', 'ver'],
-    ['#v-pontuacao table', 'Regras novas: <b>Meta da equipe</b> (todos do turno ganham quando ele fecha sem divergência aceita) e <b>Bônus de constância</b> no fim do mês. Valem a partir de 15/12/2026.', '', 'n3']
+    ['#v-pontuacao table', 'Regras novas: <b>Meta da equipe</b> (todos do turno ganham quando ele fecha sem divergência aceita) e <b>Bônus de constância</b> no fim do mês. Valem a partir de 15/12/2026.', '', 'n3'],
+    ['#v-pontuacao table', '<b>Pontuação por item</b>: cada item e cada pallet valem ponto, para quem separou, desceu e conferiu. Começa na data escolhida no alto da tela; os dias antes dela não mudam.', '', 'n4']
   ],
   historico: [
     ['#hsMes', 'Escolha o mês.'],

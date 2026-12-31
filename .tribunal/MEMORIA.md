@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 31/12/2026, 16:25 · app v0.29.46 · ciclo 2 · 539 achado(s), 37 decisão(ões), 732 teste(s) salvos
+Atualizada em 31/12/2026, 17:06 · app v0.29.46 · ciclo 2 · 539 achado(s), 41 decisão(ões), 739 teste(s) salvos
 
 ## Onde paramos
 
@@ -627,6 +627,10 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | D-035 | 31/12/2026 | Pesagem: produto de caixa branca vem com tudo descontado; o botão Caixa branca (ou a tecla B) deixa só o peso líquido para preencher, por produto ou por loja, sem mexer no que já foi pesado. | dono | Pedido de 31/12/2026. |  |
 | D-036 | 31/12/2026 | Contagem de paletes: loja com crachá já impresso sai da lista de impressão. O app marca sozinho depois do PDF, e a loja volta se a contagem mudar. | dono | Pedido de 31/12/2026, para não imprimir folha repetida. A volta quando a contagem muda foi escolha do Claude, explicada ao dono. |  |
 | D-037 | 31/12/2026 | Paletes por loja: só quantidade de unidade, peso, atacado, frigorífico e transferência, com total e média por loja. Sem amarração, sem o que falta e sem porcentagem. | dono | Pedido de 31/12/2026: 'não precisa de tudo isso'. |  |
+| D-038 | 31/12/2026 | Pontuação por item + pallet (separador, quem desceu, conferentes), com data de início; dias anteriores ficam na regra antiga. | dono | 31/12/2026: 'Pode seguir este sistema, conversa com a aba das contagem'. Valores que o app escolheu e o dono ainda pode mudar: organizou 0,3; aberta 0,3; gravidade 0,3. |  |
+| D-039 | 31/12/2026 | Item que sai da loja pede motivo; só 'O colaborador não pegou' tira o ponto. Contagem de paletes manda nos pallets dos pontos e dá o conferente da saída. | dono | 30/12 e 31/12/2026. |  |
+| D-040 | 31/12/2026 | Empilhador sem 'Conferido': o nome em 'Quem desceu' vale como feito. | dono | 31/12/2026: 'Só uma pessoa desce'. |  |
+| D-041 | 31/12/2026 | Tela de entrada com a doca viva: 07:00 abre, 07:00 às 19:00 recebimento, 19:00 às 20:00 fecha com transferências encostando, 20:00 às 07:00 fechada com luz passando. | dono | 31/12/2026: gostou das duas primeiras imagens e pediu um painel dinâmico pelo horário. |  |
 
 ## Testes salvos (último resultado)
 
@@ -1364,6 +1368,13 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-730 | Pesagem | Pesagem: caixa branca com o mouse | passou | - | C2-R02 | .tribunal/cenarios/mudancas-31-12/caixa-branca-mouse.json |
 | T-731 | App inteiro (menu, barra de cima, busca, login, tema) | Clique no botão logo depois de digitar | passou | - | C2-R02 | .tribunal/cenarios/mudancas-31-12/clique-depois-de-digitar.json |
 | T-732 | Contagem de paletes | Contagem: crachá já impresso sai da lista | passou | - | C2-R02 | .tribunal/cenarios/mudancas-31-12/cracha-ja-impresso.json |
+| T-733 | Painel da expedição | Pontuação por item: números do turno de exemplo | passou | - | C2-R02 | .tribunal/cenarios/pontos-item/amostra-numeros.json |
+| T-734 | Separação das lojas | Separação: tirar um item pede o motivo | passou | - | C2-R02 | .tribunal/cenarios/pontos-item/motivo-na-separacao.json |
+| T-735 | Pesagem | Pesagem: Não separou pede o motivo e Esc desiste | passou | - | C2-R02 | .tribunal/cenarios/pontos-item/motivo-na-pesagem.json |
+| T-736 | Empilhador | Empilhador: com o nome o produto está feito; pedido maior volta a pedir | passou | - | C2-R02 | .tribunal/cenarios/pontos-item/empilhador-nome-vale-feito.json |
+| T-737 | Contagem de paletes | Contagem de paletes conversa com os pontos | passou | - | C2-R02 | .tribunal/cenarios/pontos-item/contagem-vira-ponto.json |
+| T-738 | Sistema de pontuação | Sistema de pontuação: valores e data da regra por item | passou | - | C2-R02 | .tribunal/cenarios/pontos-item/regra-data-e-valores.json |
+| T-739 | Segurança e login | Doca: travar, errar a senha e entrar | passou | - | C2-R02 | .tribunal/cenarios/doca/travar-errar-entrar.json |
 
 ## Teclado por tela (nota 0 a 5)
 
