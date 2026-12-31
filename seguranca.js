@@ -113,13 +113,8 @@ function segPedirSenhaBackup(meta) {
   });
 }
 /* ---------- tela de login / trava ---------- */
-/* Céu noturno da tela de entrar/travada (14/12): estrelas piscando de leve e a lua, só com desenho (SVG + CSS, sem imagem).
-   As estrelas são sorteadas uma vez por abertura; quem pede "menos movimento" no Windows vê o céu parado. */
-function segCeu() {
-  let st = ''; for (let k = 0; k < 90; k++) { const x = (Math.random() * 100).toFixed(2), y = (Math.random() * 100).toFixed(2), r = (Math.random() < 0.85 ? 0.5 + Math.random() * 0.8 : 1.3 + Math.random() * 0.8).toFixed(2);
-    st += '<circle cx="' + x + '%" cy="' + y + '%" r="' + r + '" style="animation-delay:' + (Math.random() * 6).toFixed(2) + 's;animation-duration:' + (3 + Math.random() * 4).toFixed(2) + 's"/>'; }
-  return '<div class="ceu" aria-hidden="true"><svg class="estrelas" width="100%" height="100%">' + st + '</svg><div class="lua"></div><div class="cadente"></div></div>';
-}
+/* O desenho ao lado da senha é a doca viva, que muda com o horário (doca.js, 31/12). */
+const segCena = () => typeof docaHtml === 'function' ? docaHtml() : '';
 /** "Boa noite, Carlos" — pela hora do PC e o primeiro nome de quem estava usando. */
 function segSaudacao(nome) {
   const h = new Date().getHours(), oi = h >= 5 && h < 12 ? 'Bom dia' : h >= 12 && h < 18 ? 'Boa tarde' : 'Boa noite';
@@ -150,12 +145,12 @@ function segTela(modo) {
     let el = $('segTela'); if (!el) { el = document.createElement('div'); el.id = 'segTela'; document.body.appendChild(el); }
     const us = SEG.meta.usuarios, ult = (() => { try { return localStorage.getItem('noxp2-ultuser'); } catch (e) { return null; } })(), sel = SEG.user ? SEG.user.id : (us.find(u => u.id === ult) || us[0]).id;
     const quem = (us.find(u => u.id === sel) || {}).nome;
-    el.innerHTML = segCeu() + '<div class="segbox"><div class="segmarca">' + (typeof svgLogo === 'function' ? svgLogo(true).replace('width="192" height="192"', 'width="56" height="56"') : '') + '<b>NOX<i> P2</i></b></div>' +
-      '<p class="segOi" id="segOi">' + esc(segSaudacao(quem)) + '</p><h2>' + (modo === 'trava' ? 'Tela travada' : 'Entrar') + '</h2><p class="hint">' + (modo === 'trava' ? (sessionStorage.getItem('noxp2-travou-uso') ? 'Ficou ' + (SEG.meta.min || SEG_MIN) + ' minutos sem uso. ' : '') + 'Digite a senha para continuar.' : 'Os dados deste PC estão protegidos.') + '</p>' +
+    el.innerHTML = segCena() + '<div class="segbox"><div class="segmarca">' + (typeof svgLogo === 'function' ? svgLogo(true).replace('width="192" height="192"', 'width="56" height="56"') : '') + '<b>NOX<i> P2</i></b></div>' +
+      '<h2 class="segOi" id="segOi">' + esc(segSaudacao(quem)) + '</h2><p class="hint">' + (modo === 'trava' ? 'Tela travada. ' + (sessionStorage.getItem('noxp2-travou-uso') ? 'Ficou ' + (SEG.meta.min || SEG_MIN) + ' minutos sem uso. ' : '') + 'Digite a senha para continuar.' : 'Os dados deste PC estão protegidos.') + '</p>' +
       '<form id="segForm" autocomplete="on"><label class="f">Usuário<select class="in" id="segU">' + us.map(u => '<option value="' + esc(u.id) + '"' + (u.id === sel ? ' selected' : '') + '>' + esc(u.nome) + '</option>'   /* tela de login: só o nome (pedido do dono, 09/12) */).join('') + '</select></label>' +
       '<label class="f">Senha<input class="in" type="password" id="segS" autocomplete="current-password" required></label><button class="bt pri" type="submit" id="segOk">Entrar</button><p class="segmsg" id="segMsg"></p></form>' +
       '<button class="lk" type="button" id="segEsq">Esqueci a senha</button></div>';
-    el.hidden = false; document.body.classList.add('segon'); segInerte(true); segErrosLer();
+    el.hidden = false; document.body.classList.add('segon'); segInerte(true); segErrosLer(); if (typeof docaLigar === 'function') docaLigar(el);
     if (typeof TV !== 'undefined' && TV.on) tvSair();
     setTimeout(() => $('segS').focus(), 30);
     $('segU').onchange = () => { const u = us.find(x => x.id === $('segU').value); $('segOi').textContent = segSaudacao(u && u.nome); };
@@ -167,6 +162,7 @@ function segTela(modo) {
       try { const r = await segAbrirComSenha(SEG.meta, $('segU').value, senhaDig); await segAtivarSessao(r); segErrosGravar(); segFalhasTrazer(); segLog(modo === 'trava' ? 'destravou' : 'entrou');
         if (typeof nuvemAoEntrar === 'function') nuvemAoEntrar(r.user, senhaDig);   /* nuvem: mesma senha, traz o que mudou em outro PC */
         try { localStorage.setItem('noxp2-ultuser', r.user.id); } catch (e) {}
+        if (typeof docaSair === 'function') docaSair(el);
         el.hidden = true; el.innerHTML = ''; document.body.classList.remove('segon'); segInerte(false); segMenu(); ok(r); }
       catch (e) { SEG.erros++; SEG.esperaAte = segEspera(SEG.erros) || SEG.esperaAte; segErrosGravar(); segFalha((SEG.meta.usuarios.find(u => u.id === $('segU').value) || {}).nome);
         msg.textContent = 'Senha errada.' + (SEG.erros >= 5 ? ' Espere um pouco para tentar de novo.' : ''); $('segOk').disabled = false; $('segS').select(); }
@@ -233,14 +229,15 @@ function portaoEntrada() {
   if (SEG.on || window.NOX_SEM_PORTAO || window.NOX_TESTE || location.hash === '#tv') return;
   try { if (sessionStorage.getItem('noxp2-portao') === '1') return; } catch (e) {}
   const el = document.createElement('div'); el.id = 'segTela';
-  el.innerHTML = segCeu() + '<div class="segbox"><div class="segmarca">' + (typeof svgLogo === 'function' ? svgLogo(true).replace('width="192" height="192"', 'width="56" height="56"') : '') + '<b>NOX<i> P2</i></b></div>' +
+  el.innerHTML = segCena() + '<div class="segbox"><div class="segmarca">' + (typeof svgLogo === 'function' ? svgLogo(true).replace('width="192" height="192"', 'width="56" height="56"') : '') + '<b>NOX<i> P2</i></b></div>' +
     '<h2>Este aparelho está sem senha</h2><p class="hint">Crie uma senha para proteger os dados, ou traga o que você já tem.</p><div style="display:grid;gap:10px;margin-top:14px">' +
     '<button class="bt pri" type="button" data-pt="senha">Criar senha</button><button class="bt" type="button" data-pt="restaurar">Restaurar backup</button><button class="bt" type="button" data-pt="nuvem">Trazer de outro PC</button></div>' +
     '<button class="lk" type="button" data-pt="sem">Continuar sem senha</button></div>';
-  document.body.appendChild(el); document.body.classList.add('segon', 'portao'); segInerte(true);
+  document.body.appendChild(el); document.body.classList.add('segon', 'portao'); segInerte(true); if (typeof docaLigar === 'function') docaLigar(el);
   el.querySelector('[data-pt="senha"]').focus();
   el.addEventListener('click', e => { const b = e.target.closest('[data-pt]'); if (!b) return; const o = b.dataset.pt;
     try { sessionStorage.setItem('noxp2-portao', '1'); } catch (x) {}
+    if (typeof docaSair === 'function') docaSair(el);
     el.remove(); document.body.classList.remove('segon', 'portao'); segInerte(false);
     if (o === 'sem') return;
     if (o === 'restaurar') cadAba = 'backup';

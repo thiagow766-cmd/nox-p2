@@ -310,6 +310,13 @@
       return igual([novo, velho, desc, Math.round(meta * 100) / 100, caro], [[1.7, 0.4, 0.3, 0.95, 0.5, 0.2, 0.22], [6, 6.5, 0, 2, 2.2], [-0.5, 1.4], 0.3, 0.5]); }
     finally { delete expM().dias[d]; delete expM().dias[v]; M.div = div0; M.contagem = ct0; if (g0) M.ptsItem = g0; else delete M.ptsItem; ptsAplicar(); }
   });
+  await caso('Doca da tela de entrada: portas abertas das 07:00 às 19:00, fechando até as 20:00 e fechadas à noite', () => {
+    const em = t => { const [h, m, s] = t.split(':').map(Number); return new Date(2026, 11, 31, h, m, s || 0); }, f = t => docaFase(em(t)), p = t => [0, 1, 2, 3, 4].map(i => Math.round(docaPorta(i, em(t)) * 100) / 100);
+    const noite = docaCena(em('22:40')), dia = docaCena(em('10:00')), fecha = docaCena(em('19:20')), n = (h, x) => h.split(x).length - 1; let dia24 = ''; for (let m = 0; m < 1440; m += 7) { const c = docaCena(new Date(2026, 0, 1, m / 60 | 0, m % 60)); if (/NaN|undefined|Infinity/.test(c)) dia24 += m + ' '; }
+    return igual([['06:59:59', '07:00', '07:04', '18:59:59', '19:00', '19:59:59', '20:00', '00:00'].map(f), p('06:59'), p('07:01:35'), p('12:00'), p('19:00:30'), p('19:30'), p('20:00'),
+      [n(noite, 'FORNECEDOR'), n(noite, 'TRANSFERÊNCIA'), n(noite, 'class="dcConf"'), n(noite, 'dcVulto')], [n(dia, 'FORNECEDOR'), n(dia, 'TRANSFERÊNCIA'), n(dia, 'class="dcConf"')], [n(fecha, 'FORNECEDOR'), n(fecha, 'TRANSFERÊNCIA')], dia24],
+      [['noite', 'abre', 'dia', 'dia', 'fecha', 'fecha', 'noite', 'noite'], [0, 0, 0, 0, 0], [1, 1, 0.5, 0, 0], [1, 1, 1, 1, 1], [1, 1, 1, 1, 0.5], [1, 0, 0, 1, 0], [0, 0, 0, 0, 0], [0, 1, 0, 1], [2, 2, 1], [0, 2], '']);
+  });
   await caso('A regra por item começa no turno aberto; turno velho esquecido e dia fechado não puxam a data para trás', () => {
     const t0 = S.turno, g0 = M.ptsItem, h0 = M.hist, em = n => { const x = new Date(); x.setDate(x.getDate() + n); return isoD(x); }, prova = (t, hist) => { delete M.ptsItem; S.turno = t; M.hist = hist || []; const r = ptsIniciar(); return r ? M.ptsItem.desde : ''; };
     try { const hoje = em(0), ontem = em(-1), velho = em(-9); const r = [prova(hoje), prova(ontem), prova(velho), prova(hoje, [{ turno: br(hoje) }])]; M.ptsItem = { desde: ontem }; S.turno = hoje; M.hist = []; r.push(ptsIniciar(), M.ptsItem.desde);

@@ -1,0 +1,68 @@
+{
+ "nome": "Doca: travar, errar a senha e entrar",
+ "objetivo": "Com o desenho novo, Alt+L trava, a senha errada avisa, Enter entra e o teclado já vale no app enquanto a tela sobe",
+ "tela": "#triagem",
+ "prep": [
+  "amostra"
+ ],
+ "passos": [
+  {
+   "js": "(async()=>{await segAtivar('TOBIAS SILVA','senha-teste1')})()",
+   "nome": "login ligado"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "js": "(()=>{fecharJanela&&($('modal').hidden=true)})()",
+   "nome": "fecha o código"
+  },
+  {
+   "tecla": "Alt+l"
+  },
+  {
+   "esperar": 1800,
+   "conferir": {
+    "js": "!!document.querySelector('#segTela .doca .dcPalco .dcPredio')&&/Tela travada/.test($('segTela').textContent)&&document.activeElement.id==='segS'&&/^\\d\\d:\\d\\d$/.test(document.querySelector('.dcHora b').textContent)"
+   }
+  },
+  {
+   "foto": "travada"
+  },
+  {
+   "digitar": "errada123"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900,
+   "conferir": {
+    "js": "/Senha errada/.test($('segMsg').textContent)&&document.activeElement.id==='segS'"
+   }
+  },
+  {
+   "digitar": "senha-teste1"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900,
+   "conferir": {
+    "js": "$('segTela').hidden&&!document.body.classList.contains('segon')&&!document.querySelector('main').inert"
+   }
+  },
+  {
+   "esperar": 900,
+   "conferir": {
+    "js": "!$('segSai')&&!document.querySelector('.doca')"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

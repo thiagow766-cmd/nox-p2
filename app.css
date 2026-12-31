@@ -285,25 +285,60 @@ html.ab .app{visibility:hidden}
 .xsplit .tw{max-height:calc(100vh - 150px);overflow:auto}
 .xsplit .lt th{z-index:2;box-shadow:0 1px 0 var(--line)}
 
-/* Login e trava */
-#segTela{position:fixed;inset:0;z-index:1000;background:radial-gradient(ellipse at 75% 15%,#1d2b4a 0%,#0e1628 45%,#070b15 100%);display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden}
-.ceu{position:absolute;inset:0;pointer-events:none}.estrelas circle{fill:#fff;opacity:.25;animation:pisca 5s ease-in-out infinite}
-@keyframes pisca{0%,100%{opacity:.2}50%{opacity:.95}}
-.lua{position:absolute;top:9%;right:11%;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fffbe9 0%,#f3e6bd 55%,#d9c88f 100%);box-shadow:0 0 40px 12px rgba(255,236,170,.22),0 0 120px 40px rgba(255,236,170,.08)}
-.lua::before{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 62% 64%,rgba(0,0,0,.08) 0 9px,transparent 10px),radial-gradient(circle at 34% 58%,rgba(0,0,0,.07) 0 6px,transparent 7px),radial-gradient(circle at 55% 30%,rgba(0,0,0,.06) 0 5px,transparent 6px)}
-.cadente{position:absolute;top:18%;left:-10%;width:120px;height:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9));transform:rotate(18deg);opacity:0;animation:cadente 14s linear 4s infinite}
-@keyframes cadente{0%{opacity:0;transform:translate(0,0) rotate(18deg)}2%{opacity:1}7%{opacity:0;transform:translate(420px,140px) rotate(18deg)}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.estrelas circle,.cadente{animation:none}}
-body.portao .toast{z-index:1100}
-[data-theme=dark] #segTela .segmarca svg{background:#fff;border-radius:10px}
-#segTela .segbox{position:relative;background:color-mix(in srgb,var(--pane) 92%,transparent);backdrop-filter:blur(6px)}
-.segOi{margin:14px 0 0;font-size:20px;font-weight:600;color:var(--ink)}
+/* Login e trava: painel da senha à esquerda e a doca viva à direita (doca.js, 31/12). No celular a doca fica em cima. */
+@font-face{font-family:'Barlow Doca';font-weight:700;src:url(lib/barlow-condensed-700-doca.woff2) format('woff2');font-display:swap}
+#segTela,#segSai{position:fixed;inset:0;z-index:1000;background:var(--pane);display:grid;grid-template-columns:clamp(340px,33vw,480px) minmax(0,1fr);overflow:hidden}
 #segTela[hidden]{display:none}
+#segSai{z-index:1200;pointer-events:none;animation:segSobe .5s cubic-bezier(.6,0,.85,.4) forwards}
+@keyframes segSobe{to{transform:translateY(-100%)}}
+body.portao .toast{z-index:1100}
 body.segon .app{filter:blur(14px);pointer-events:none;user-select:none}
-.segbox{background:var(--pane);color:var(--ink);border-radius:14px;padding:28px;width:min(400px,100%);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.segbox h2{margin:12px 0 4px}.segbox form{display:grid;gap:12px;margin-top:14px}.segbox .in{width:100%}
+.segbox{grid-area:1/1;background:var(--pane);color:var(--ink);padding:28px clamp(24px,3.2vw,56px);display:flex;flex-direction:column;justify-content:center;justify-content:safe center;overflow:auto;min-width:0}
+.segbox>*{flex:none}
+.segbox h2{margin:28px 0 6px;font-size:20px;line-height:1.25}.segbox .segOi{margin:28px 0 6px;font-size:26px;line-height:1.2;font-weight:700}.segbox .hint{font-size:14px;margin:0}
+.segbox form{display:grid;gap:14px;margin-top:22px}.segbox .in{width:100%;min-height:42px;font-size:15px}.segbox .bt{justify-content:center;min-height:42px;font-size:15px}
 .segmarca{display:flex;align-items:center;gap:10px;font-size:22px}.segmarca i{color:var(--amb);font-style:normal}
-.segmsg{min-height:18px;margin:0;color:var(--bad);font-size:13px}.segbox .lk{background:none;border:0;color:var(--acc);margin-top:10px;cursor:pointer;padding:0}
+[data-theme=dark] #segTela .segmarca svg{background:#fff;border-radius:10px}
+.segmsg{min-height:18px;margin:0;color:var(--bad);font-size:13px}.segbox .lk{background:none;border:0;color:var(--acc);margin-top:10px;cursor:pointer;padding:0;align-self:flex-start}
+.doca{grid-area:1/2;position:relative;overflow:hidden;background:#16223f;container-type:size;user-select:none}
+.dcPalco{--u:calc(max(100cqw,100cqh*980/864)/980);position:absolute;bottom:0;left:50%;width:calc(var(--u)*980);height:calc(var(--u)*864);margin-left:calc(var(--u)*-490);font-family:'Barlow Doca','Arial Narrow',sans-serif;font-weight:700}
+.dcPalco svg{display:block;width:100%;height:100%;overflow:visible}.dcPalco>*{position:absolute;left:0;top:0}
+.dcCeu{width:100%;height:calc(var(--u)*400);overflow:hidden}.dcPredio{width:100%;top:calc(var(--u)*372)!important;height:calc(var(--u)*492)}
+.dcDentro{width:100%;top:calc(var(--u)*480)!important;height:calc(var(--u)*204);overflow:hidden;background:linear-gradient(#fff3cf,#f0b95a)}
+.dcDentro>svg{opacity:.5}.doca[data-fase=noite] .dcDentro{background:linear-gradient(#1b2540,#121a2e)}.doca[data-fase=noite] .dcDentro>svg{opacity:.16}
+.dcPorta{left:calc(var(--u)*(var(--x) - 1.5))!important;top:calc(var(--u)*480)!important;width:calc(var(--u)*151);height:calc(var(--u)*204);overflow:hidden}
+.dcFolha{height:100%;transition:transform 1s linear}
+/* quem passa lá dentro */
+.dcPassa{position:absolute;left:0;top:0;width:calc(var(--u)*420);height:100%;transform:translateX(calc(var(--u)*-460));animation:dcEmpPassa 36s linear var(--at) infinite;will-change:transform}
+.dcPassa.b{animation-name:dcVultoPassa}
+@keyframes dcEmpPassa{0%{transform:translateX(calc(var(--u)*-450))}33.33%,100%{transform:translateX(calc(var(--u)*1000))}}
+@keyframes dcVultoPassa{0%,44.44%{transform:translateX(calc(var(--u)*1010))}94.44%,100%{transform:translateX(calc(var(--u)*-440))}}
+.dcEmp,.dcVulto{position:absolute;bottom:calc(var(--u)*2)}.dcEmp{left:calc(var(--u)*60);width:calc(var(--u)*190);height:calc(var(--u)*130)}.dcVulto{left:calc(var(--u)*178);width:calc(var(--u)*64);height:calc(var(--u)*137);transform:scaleX(-1)}
+.dcLuz{position:absolute;inset:0;display:none;background:radial-gradient(ellipse at 50% 55%,#ffe2a0 0,#f3b04f 26%,rgba(222,140,50,.42) 48%,rgba(222,140,50,0) 70%)}
+.doca[data-fase=noite] .dcLuz{display:block}.doca[data-fase=noite] .dcEmp,.doca[data-fase=noite] .dcVulto{filter:brightness(.16)}
+.dcRaio{left:calc(var(--u)*var(--x))!important;top:calc(var(--u)*684)!important;width:calc(var(--u)*240);height:calc(var(--u)*150);clip-path:polygon(19.2% 0,80.8% 0,96.8% 100%,3.2% 100%);background:linear-gradient(rgba(255,205,120,.6),rgba(255,205,120,0));opacity:0;animation:dcPulso 36s linear var(--at) infinite}
+@keyframes dcPulso{0%{opacity:0}5%{opacity:1}10%,100%{opacity:0}}
+/* caminhões de ré na doca: 5 s chegando, 47 s encostado, 5 s saindo */
+.dcCam{left:calc(var(--u)*var(--x))!important;top:calc(var(--u)*470)!important;width:calc(var(--u)*236);height:calc(var(--u)*304);transform-origin:50% 100%;filter:brightness(calc(1 - .38*var(--k,0)))}
+.dcCam.vai{animation:dcCam 120s var(--at) infinite;will-change:transform}.dcCam.c60{animation-name:dcCam60;animation-duration:60s}
+@keyframes dcCam{0%{transform:translateY(calc(var(--u)*610)) scale(1.5);animation-timing-function:cubic-bezier(.15,.6,.3,1)}4.2%,43.3%{transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.5)}47.5%,100%{transform:translateY(calc(var(--u)*610)) scale(1.5)}}
+@keyframes dcCam60{0%{transform:translateY(calc(var(--u)*610)) scale(1.5);animation-timing-function:cubic-bezier(.15,.6,.3,1)}8.4%,86.6%{transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.5)}95%,100%{transform:translateY(calc(var(--u)*610)) scale(1.5)}}
+/* conferente: vai até o caminhão que acabou de encostar */
+.dcConf{top:calc(var(--u)*650)!important;width:calc(var(--u)*64);height:calc(var(--u)*137);transform:translateX(calc(var(--u)*538));animation:dcAnda 60s linear var(--at) infinite;will-change:transform;filter:brightness(calc(1 - .3*var(--k,0)))}
+@keyframes dcAnda{0%,13.33%{transform:translateX(calc(var(--u)*538))}23.33%,63.33%{transform:translateX(calc(var(--u)*204))}73.33%,100%{transform:translateX(calc(var(--u)*538))}}
+.dcVira{height:100%;animation:dcVira 60s step-end var(--at) infinite}@keyframes dcVira{0%{transform:none}13.33%{transform:scaleX(-1)}63.33%,100%{transform:none}}
+.dcConf svg,.dcVulto svg,.dcAnda{position:absolute;inset:0}.dcVulto .dcParado{opacity:0}
+.dcAnda{opacity:0;animation:dcPernas 60s step-end var(--at) infinite}.dcConf .dcParado{animation:dcPes 60s step-end var(--at) infinite}
+@keyframes dcPernas{0%{opacity:0}13.33%{opacity:1}23.33%{opacity:0}63.33%{opacity:1}73.33%,100%{opacity:0}}
+@keyframes dcPes{0%{opacity:1}13.33%{opacity:0}23.33%{opacity:1}63.33%{opacity:0}73.33%,100%{opacity:1}}
+.dcVulto .dcAnda{opacity:1;animation:none}.dcP1,.dcP2{transform-origin:48.6% 58.7%;animation:dcPasso .9s ease-in-out infinite alternate}.dcP2{animation-direction:alternate-reverse}
+@keyframes dcPasso{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+.dcConf.para,.dcConf.para *{animation:none}
+.dcHora{position:absolute;left:min(5.4cqw,9cqh);top:min(4cqw,5cqh);color:#fff;font-size:clamp(13px,min(2cqw,2.8cqh),24px);line-height:1.45;text-shadow:0 1px 6px rgba(10,20,48,.45)}
+.dcHora b{display:block;font:700 min(15cqw,17cqh)/1 'Barlow Doca','Arial Narrow',sans-serif;font-variant-numeric:tabular-nums;text-shadow:none}.dcHora span{display:block}
+@media (max-width:820px){.segbox h2{margin-top:16px}#segTela,#segSai{grid-template-columns:minmax(0,1fr);grid-template-rows:38svh minmax(0,1fr)}.doca{grid-area:1/1}.segbox{grid-area:2/1;justify-content:flex-start;padding:20px 24px}.segbox .segOi{margin-top:16px;font-size:22px}.segbox form{margin-top:14px;gap:10px}}
+@media (max-width:820px) and (max-height:520px){#segTela,#segSai{grid-template-rows:0 minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.doca *{animation:none!important;transition:none!important}.dcCam.vai:not(.fica),.dcPassa.b{display:none}.dcPassa.a{transform:translateX(calc(var(--u)*320))}}
 
 /* Mapa de calor e 3D */
 .hm{overflow:auto}.hm table{border-collapse:separate;border-spacing:2px;font-size:11.5px}.hm th{font-weight:600;color:var(--mute);padding:2px 4px;text-align:center}.hm td{min-width:26px;height:24px;text-align:center;border-radius:4px;color:var(--ink);background:var(--pane2);cursor:default}.hm td[data-hm]{cursor:pointer}#v-cadastros tr:focus{outline:3px solid var(--amb);outline-offset:-3px}tr[data-dv]:focus-visible{outline:3px solid var(--amb);outline-offset:-3px}.hm td[data-hm]:hover{outline:2px solid var(--amb)}.hm td[data-hm]:focus-visible{outline:3px solid var(--amb)!important;outline-offset:0!important;box-shadow:inset 0 0 0 2px var(--ink)}
