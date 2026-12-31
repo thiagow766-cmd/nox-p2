@@ -63,7 +63,7 @@
   },
   {
    "conferir": {
-    "js": "/fora da pr/i.test(FOLHAS.bal.fazer().blocos.find(b=>b.loja==='2').depois.join(' '))"
+    "js": "/^PALETES DA LOJA \\(média/.test(FOLHAS.bal.fazer().blocos.find(b=>b.loja==='2').depois.join(' '))"
    },
    "foto": "folha"
   }

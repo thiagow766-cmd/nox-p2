@@ -125,7 +125,7 @@ function syncExpTurno() {
   if (!S || !S.recs || (!S.recs.length && !(S.fora || []).length) || !S.turno) return 0;
   let P; try { P = expDoApp(); } catch (e) { console.warn('Ligação Expedição:', e); return 0; }
   const d = S.turno, dia = expDia(d, true), A = dia.auto = dia.auto || {}, lojas = new Set(Object.keys(P).concat(Object.keys(A)));
-  let n = 0;
+  let n = typeof ptsIniciar === 'function' && ptsIniciar() ? 1 : 0;   // a pontuação por item começa neste turno (31/12)
   const fech = S.diaLiberado !== d && typeof diaFechado === 'function' && diaFechado(d);   // F-281: num dia fechado, pedido que chega depois só preenche o que estava vazio
   guardarDiaAntes(d);
   lojas.forEach(l => { const p = P[l] || {}, a = A[l] = A[l] || {}, r = dia.L[l] = dia.L[l] || {};

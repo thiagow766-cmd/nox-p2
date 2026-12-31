@@ -1,0 +1,97 @@
+{
+ "nome": "Separação: tirar um item pede o motivo",
+ "objetivo": "Enter repetido não tira; o número escolhe o motivo; só 'o colaborador não pegou' tira o ponto do item",
+ "tela": "#separacao",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=['ANA','BRUNO','CARLOS','DIEGO','EVA','FABIO','GIL'];const L=[...new Set(S.recs.map(r=>r.dest))].sort((a,b)=>a-b);S.colab={};S.colabP={};S.confT={};S.desceu={};L.forEach((l,k)=>{const n=['ANA','BRUNO','CARLOS','DIEGO'][Math.floor(k/3)];S.colab[l]=n;S.colabP[l]=n;S.confT[l]='FABIO'});itens().filter(i=>i.tipo==='unidade'||i.tipo==='peso').forEach(i=>{S.desceu[i.cod]='EVA'});mudou();syncExpTurno();const dd=expDia(S.turno);L.forEach(l=>{const r=dd.L[l]||{};if(lerCelula(r.pesos).total)r.cPeso='GIL'});salvar()",
+   "nome": "turno inteiro: 4 separadores com 3 lojas cada, EVA desceu, FABIO conferiu, GIL conferiu o peso"
+  }
+ ],
+ "passos": [
+  {
+   "mostrar": "(pontosPeriodo([S.turno]).L.find(p=>p.nome==='ANA')||{}).pontos+' | '+document.querySelectorAll(\"#v-separacao [data-nsep][data-l='1']\").length"
+  },
+  {
+   "focar": "#v-separacao [data-nsep][data-l='1']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200,
+   "conferir": {
+    "js": "!$('modal').hidden&&/Por que não separou/.test($('mbox').textContent)&&document.activeElement.textContent==='Cancelar'"
+   }
+  },
+  {
+   "foto": "pergunta"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200,
+   "conferir": {
+    "js": "$('modal').hidden&&!Object.values(S.dec).some(d=>(d.ns||[]).length)&&!!document.activeElement.dataset.nsep"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "tecla": "2"
+  },
+  {
+   "esperar": 700,
+   "conferir": {
+    "js": "$('modal').hidden&&naoSeparadosTurno().length===1&&/faltou no estoque/.test(naoSeparadosTurno()[0].motivo)&&(pontosPeriodo([S.turno]).L.find(p=>p.nome==='ANA')||{}).pontos===5.1&&Object.values(expDia(S.turno).pts.ns)[0].m==='f'"
+   }
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,120)"
+  },
+  {
+   "foto": "faltou"
+  },
+  {
+   "focar": "#v-separacao [data-nmot][data-l='1']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "tecla": "4"
+  },
+  {
+   "esperar": 700,
+   "conferir": {
+    "js": "(pontosPeriodo([S.turno]).L.find(p=>p.nome==='ANA')||{}).pontos===5&&/colaborador não pegou/.test(naoSeparadosTurno()[0].motivo)&&/Mudar motivo/.test($('v-separacao').textContent)"
+   }
+  },
+  {
+   "focar": "#v-separacao [data-nsep].on"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700,
+   "conferir": {
+    "js": "!naoSeparadosTurno().length&&(pontosPeriodo([S.turno]).L.find(p=>p.nome==='ANA')||{}).pontos===5.1&&!(expDia(S.turno).pts||{}).ns"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

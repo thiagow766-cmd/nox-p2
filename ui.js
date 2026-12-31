@@ -209,7 +209,7 @@ let janelaVolta = null;
 function janela(titulo, html, botoes, focoEm) {
   if ($('modal').hidden) { const a = document.activeElement; janelaVolta = a && a !== document.body ? { el: a, chaves: chavesAdiante(a, false) } : null; }
   $('mbox').innerHTML = '<h3>' + esc(titulo) + '</h3><div id="mcorpo">' + html + '</div><div class="mbtn">' + (botoes || [['Fechar', '', null]]).map((b, k) => '<button class="bt ' + (b[1] || '') + '" data-mb="' + k + '">' + esc(b[0]) + '</button>').join('') + '</div>';
-  $('modal').hidden = false; delete $('modal').dataset.preso; delete $('modal').dataset.diz; delete $('modal').dataset.avisado; rotulosTeclado($('mbox'));
+  $('mbox').onkeydown = null; $('modal').hidden = false; delete $('modal').dataset.preso; delete $('modal').dataset.diz; delete $('modal').dataset.avisado; rotulosTeclado($('mbox'));
   $('mbox').onclick = e => { const b = e.target.closest('[data-mb]'); if (!b) return; const f = (botoes || [])[Number(b.dataset.mb)]; const r = f && f[2] ? f[2]() : undefined; if (r !== false) fecharJanela(); };
   if (focoEm === undefined) focoEm = focoSeguro(botoes);
   const bs = $('mbox').querySelectorAll('[data-mb]'), p = bs[focoEm || 0] || bs[0]; if (p) p.focus();

@@ -324,10 +324,8 @@ function checklistTurno() {
     if (tem) { add(!sp, sp ? sp + ' linha(s) da pesagem sem peso bruto' : 'Pesagem completa', 'peso'); add(!!S.mcTs && !memoriaVelha(), memoriaVelha() ? 'A pesagem mudou depois da memória gerada em ' + S.mcTs + ': gere de novo' : S.mcTs ? 'Memória de cálculo gerada (' + S.mcTs + ')' : 'Memória de cálculo ainda não gerada (PDF ou Word)', 'memoria'); } } catch (e) {}
   try { const D = dadosSeparacao(), semU = D.filter(g => g.U.length && !equipeSep(g.loja, 'u').length).map(g => g.loja), semP = D.filter(g => g.P.length && !equipeSep(g.loja, 'p').length).map(g => g.loja);
     add(!semU.length && !semP.length, semU.length || semP.length ? 'Sem “quem separou”: ' + [semU.length ? 'loja ' + semU.join(', ') : '', semP.length ? 'peso da loja ' + semP.join(', ') : ''].filter(Boolean).join(' · ') : 'Quem separou cada loja anotado', 'separacao'); } catch (e) {}
-  const desc = T.flatMap(partesDe).filter(i => (i.tipo === 'unidade' || i.tipo === 'peso') && i.calc && i.calc.P > 0), semD = desc.filter(i => !s_((S.desceu || {})[i.cod]).trim());
-  if (desc.length) add(!semD.length, semD.length ? semD.length + ' produto(s) sem “quem desceu” no Empilhador' : 'Quem desceu anotado em todos os produtos', 'empilhador');
-  const emp = empConta(), conf = emp.ok;
-  if (emp.tot) add(conf >= emp.tot, conf >= emp.tot ? 'Empilhador conferiu todos os produtos' : 'Conferência do empilhador: ' + conf + ' de ' + emp.tot, 'empilhador');
+  const emp = empConta(), sem = emp.tot - emp.ok - emp.mais;
+  if (emp.tot) add(emp.ok >= emp.tot, emp.ok >= emp.tot ? 'Quem desceu anotado em todos os produtos' : [sem ? sem + ' produto(s) sem “quem desceu” no Empilhador' : '', emp.mais ? emp.mais + ' produto(s) com pedido maior do que o que desceu' : ''].filter(Boolean).join(' · '), 'empilhador');
   const ct = (M.contagem || {})[S.turno], temCt = !!ct && Object.values(ct.lojas || {}).some(o => n_(o.pal) > 0);
   add(temCt, temCt ? 'Contagem de paletes lançada' : 'Contagem de paletes do dia não lançada', 'contagem');
   return C;

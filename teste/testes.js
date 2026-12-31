@@ -297,6 +297,25 @@
       S = diaNovo(); const fechado = await bkTurnoFechado(c), n1 = await n(); S.criado = q - 3600e3; const deNovo = await bkTurnoFechado(c), n2 = await n();   // turno novo aberto depois (e com o relógio acertado para trás): guarda uma vez só
       await turnosGravar(turnos); const semHist = await bkTurnoFechado(c);
       return igual([sumiu, n0, fechado, n1, deNovo, n2, semHist], [false, ['MARTA'], true, ['KLEBER', 'MARTA'], true, ['KLEBER', 'MARTA'], false]); } finally { S = antes; await turnosGravar(turnos); await bkTx('copias', 'readwrite', st => st.clear()); } });
+  await caso('Pontuação por item (31/12): item + pallet, motivo do item que saiu, Conferiu a saída da Contagem e dia antigo sem mudar', () => {
+    const d = '2027-01-05', v = '2027-01-04', div0 = M.div, ct0 = M.contagem, g0 = M.ptsItem, L = { '1': { sep: 'DIEGO 8', pesos: 'FABIO 2', lotes: 2, cPeso: 'ANDRE' }, '2': { sep: 'DIEGO 4, EDUARDO 4' } };
+    [d, v].forEach(x => { expM().dias[x] = { L: JSON.parse(JSON.stringify(L)), pts: { pal: { '1': 9, '2': 4 }, pux: { OTAVIO: 6.5 }, puxIt: { OTAVIO: 3 }, ns: { '1|a': { l: '1', p: 'QUEIJO', m: 'f', q: 'DIEGO' }, '1|b': { l: '1', p: 'PRESUNTO', m: 'c', q: 'DIEGO' } } } }; });
+    M.contagem = { [d]: { lojas: { '1': { pal: 5, conf: 'BRUNO' } }, viagens: [], fech: [{ nome: 'CARLOS', reb: 4, cont: 2, pux: 5 }] } }; M.contagem[v] = JSON.parse(JSON.stringify(M.contagem[d]));
+    M.ptsItem = { desde: d }; M.div = [];
+    try { const P = (x, o) => { const R = pontosPeriodo([x], o || { semBonus: true }).L; return n => (R.find(p => p.nome === n) || {}).pontos || 0; }, a = P(d), b = P(v);
+      // DIEGO: 8 + 2 (metade dos 4 juntos) itens + 1 que faltou no estoque = 1,1 · pallets 5×8/10 + 4/2 = 6 → 0,6
+      const novo = [a('DIEGO'), a('EDUARDO'), a('FABIO'), a('OTAVIO'), a('BRUNO'), a('ANDRE'), a('CARLOS')], velho = [b('DIEGO'), b('OTAVIO'), b('BRUNO'), b('ANDRE'), b('CARLOS')];
+      M.div = [{ id: 'tn', loja: '1', turno: d, tipo: 'Quantidade', status: DIV_ACEITA, env: 10, rec: 8, un: 'un', dRec: d, sep: 'DIEGO' }]; const c = P(d), desc = [c('BRUNO'), c('DIEGO')];
+      M.div = []; const meta = P(d, {})('ANDRE') - a('ANDRE'); M.ptsItem.cfg = { itSep: 0.2 }; const caro = P(d)('FABIO');
+      return igual([novo, velho, desc, Math.round(meta * 100) / 100, caro], [[1.7, 0.4, 0.3, 0.95, 0.5, 0.2, 0.22], [6, 6.5, 0, 2, 2.2], [-0.5, 1.4], 0.3, 0.5]); }
+    finally { delete expM().dias[d]; delete expM().dias[v]; M.div = div0; M.contagem = ct0; if (g0) M.ptsItem = g0; else delete M.ptsItem; ptsAplicar(); }
+  });
+  await caso('A regra por item começa no turno aberto; turno velho esquecido e dia fechado não puxam a data para trás', () => {
+    const t0 = S.turno, g0 = M.ptsItem, h0 = M.hist, em = n => { const x = new Date(); x.setDate(x.getDate() + n); return isoD(x); }, prova = (t, hist) => { delete M.ptsItem; S.turno = t; M.hist = hist || []; const r = ptsIniciar(); return r ? M.ptsItem.desde : ''; };
+    try { const hoje = em(0), ontem = em(-1), velho = em(-9); const r = [prova(hoje), prova(ontem), prova(velho), prova(hoje, [{ turno: br(hoje) }])]; M.ptsItem = { desde: ontem }; S.turno = hoje; M.hist = []; r.push(ptsIniciar(), M.ptsItem.desde);
+      return igual(r, [hoje, ontem, '', '', false, ontem]); }
+    finally { S.turno = t0; M.hist = h0; if (g0) M.ptsItem = g0; else delete M.ptsItem; }
+  });
   await caso('Pontos por função: conferente de unidades ganha e é descontado; FIFO entra na separação, pelos itens', () => {
     const d = '2026-11-20', div0 = M.div;
     expM().dias[d] = { L: { '1': { sep: 'DIEGO 6', fifo: 'OTAVIO 2', cUni: 'EDUARDO', cTot: 'BRUNO' } }, pts: { pal: { '1': 8 } } };

@@ -25,7 +25,7 @@ const TREINO = {
     ['#v-triagem .lista,#v-triagem .tw,#v-triagem table,#list', 'Cada produto do pedido. Classifique como Unitário, Peso ou Não separar e confira a amarração (caixas por camada × camadas).', 'mexe'],
     ['#list', 'Produto de peso: o <b>kg médio da caixa</b> e a amarração vêm do <b>fornecedor do dia</b> (cada fornecedor tem a sua caixa). Se a caixa de hoje for diferente, digite o valor: o digitado vale mais.', 'mexe', 'n'],
     ['#list', '<b>Dois fornecedores no mesmo produto</b> (Peso, Unitário e peso fixo): abra o produto e aperte <b>+ 2º fornecedor</b>. Digite o nome, a caixa e a amarração dele e quantas caixas desceram: essas caixas enchem lojas inteiras, na ordem, e o resto fica com o 1º fornecedor. Em “Dividir por loja” dá para trocar. No Empilhador e nos Pallets 3D cada fornecedor aparece na sua linha.', 'mexe', 'n4'],
-    ['#novodia', 'Antes de limpar, o <b>Novo dia</b> mostra o <b>checklist do fim do turno</b>: classificação, pesagem, memória de cálculo, quem separou, quem desceu, conferência do empilhador e contagem de paletes. O que faltar tem o link para abrir a tela.', 'mexe', 'n3'],
+    ['#novodia', 'Antes de limpar, o <b>Novo dia</b> mostra o <b>checklist do fim do turno</b>: classificação, pesagem, memória de cálculo, quem separou, quem desceu e contagem de paletes. O que faltar tem o link para abrir a tela.', 'mexe', 'n3'],
     ['#novodia', 'No começo do próximo turno: “Novo dia”. O turno de hoje fica guardado inteiro no Histórico de dias e as <b>médias de caixa</b> de cada fornecedor atualizam sozinhas com a pesagem do dia (se alguma mudou mais de 10%, o app pergunta).', 'mexe', 'n']
   ],
   atacado: [
@@ -34,7 +34,8 @@ const TREINO = {
   empilhador: [
     ['#empCp', '<b>Copiar códigos</b>: copia os códigos de todos os produtos do empilhador, um por linha.', '', 'n'],
     ['#v-empilhador .tw,#v-empilhador table', 'Para o empilhador: quantas caixas descer de cada produto e como montar os pallets (cheios e o que sobra).'],
-    ['.dmAdd', 'Em “Quem desceu”, anote quem desceu os pallets do produto. Se outra pessoa precisou descer mais pallets para completar a demanda (ressuprimento), use o <b>+</b>: “NOME desceu mais N pallets”. Esses pallets contam para ela e saem da conta de quem começou.', 'mexe']
+    ['.dmAdd', 'Em “Quem desceu”, anote quem desceu os pallets do produto. Se outra pessoa precisou descer mais pallets para completar a demanda (ressuprimento), use o <b>+</b>: “NOME desceu mais N pallets”. Esses pallets contam para ela e saem da conta de quem começou.', 'mexe'],
+    ['#v-empilhador [data-desc]', 'Com o nome em <b>Quem desceu</b>, o produto já conta como feito. Se o pedido aumentar depois, aparece quanto falta e o botão <b>Já desceu</b>.', 'mexe', 'n4']
   ],
   separacao: [
     ['#sepLoja', 'Escolha a loja para ver os itens dela.'],
@@ -92,7 +93,7 @@ const TREINO = {
   contagem: [
     ['#ctDia', 'O dia da contagem.'],
     ['#v-contagem [data-g]', 'Digite quantos paletes saíram para cada loja. Enter e as setas andam entre os campos.', 'mexe'],
-    ['#ctAddF', 'Frigorífico, transferência e peso: para cada colaborador, quantos pallets rebateu do frigorífico, quantos contou (frigorífico e pallet de transferência) e quantos pallets de peso puxou. Vale 0,2 ponto por pallet.', 'mexe'],
+    ['#ctAddF', 'Frigorífico, transferência e peso: para cada colaborador, quantos pallets rebateu do frigorífico, quantos contou (frigorífico e pallet de transferência) e quantos pallets de peso puxou. Cada pallet vale ponto; o valor fica em Sistema de pontuação.', 'mexe'],
     ['#ctCracha', 'Crachá do palete: uma folha A4 por palete, com o número da loja bem grande, para colar no palete.', 'mexe'],
     ['#ctPdf', 'A folha da contagem em PDF, igual à de papel.'],
     ['#ctCam', '<b>Folha paletes por câmara</b>: loja, paletes, quem separou e uma coluna em branco para escrever à mão a câmara onde o palete ficou.', '', 'n']

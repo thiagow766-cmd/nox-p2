@@ -229,7 +229,7 @@ function mudou() { _cache = null; salvar(); }
    Desde 25/12 (pedido do dono): desfaz UM passo por vez e SÓ da tela em que se está. Cada passo guarda apenas o que mudou
    (antes e depois); o que foi mexido depois em outra tela fica como está. Só nesta sessão; Novo dia, entrar e travar zeram. */
 const UNDO = { pilha: [], base: null, t: null, parado: false, tela: '', em: null, segue: false };
-const UNDO_FORA = { hist: 1, trein: 1, pontosCfg: 1, pontosCfgHist: 1 };   // F-243: Ctrl+Z não mexe na regra dos pontos nem apaga o registro das mudanças
+const UNDO_FORA = { hist: 1, trein: 1, pontosCfg: 1, pontosCfgHist: 1, ptsItem: 1 };   // F-243: Ctrl+Z não mexe na regra dos pontos nem apaga o registro das mudanças
 function undoFoto() { const m = {}; Object.keys(M || {}).forEach(k => { if (!UNDO_FORA[k]) m[k] = M[k]; }); return JSON.stringify({ S, m }); }
 const undoObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const undoTxt = v => undoObj(v) ? '{' + Object.keys(v).sort().map(k => k + ':' + undoTxt(v[k])).join() + '}' : JSON.stringify(v);
@@ -271,7 +271,7 @@ function undoDesc(difs) {
     else if (r === 'S' && k1 === 'dec' && k2) t = nome(k2) + (UNDO_CAMPO[k3] ? ' (' + UNDO_CAMPO[k3] + ')' : '');
     else if (k1 === 'recs') t = 'itens do pedido';
     else if (k1 === 'obs' && k2) t = 'marcação da loja ' + k2;
-    else if (k1 === 'emp' && k2) t = nome(k2) + ' (conferido)';
+    else if ((k1 === 'desceu' || k1 === 'desceuMais' || k1 === 'empQ') && k2) t = nome(k2) + ' (quem desceu)';
     else if (k1 === 'contagem') t = 'contagem de paletes';
     else if (k1 === 'inv') t = 'inventário';
     if (t && out.indexOf(t) < 0) out.push(t);
@@ -622,7 +622,10 @@ function resumoTaraTurno() {
    S.quem[chave] = { por, em } no momento da decisão. Chaves: 'tipo|cod' (Não separar hoje), 'ns|cod|loja' (não separou para a loja),
    'af|pedido|k|loja' (atacado: loja desmarcada). S.excl = pedidos de atacado tirados do dia. Futuro login: trocar quemAgora(). */
 function quemAgora() { return (typeof SEG !== 'undefined' && SEG.on && SEG.user && SEG.user.nome) || (S && S.resp) || (M && M.resp) || RESP_PADRAO; }
-function marcarQuem(chave, liga) { S.quem = S.quem || {}; if (liga) S.quem[chave] = { por: quemAgora(), em: new Date().toISOString() }; else delete S.quem[chave]; }
+function marcarQuem(chave, liga, m) { S.quem = S.quem || {}; if (liga) S.quem[chave] = Object.assign({ por: quemAgora(), em: new Date().toISOString() }, m ? { m } : {}); else delete S.quem[chave]; }
+/* Por que o item saiu da loja (dono, 31/12): pergunta na Separação e na Pesagem. Na pontuação por item só "o colaborador não pegou" tira o ponto. */
+const NS_MOT = { d: ['Decisão do coordenador'], f: ['Faltou no estoque'], p: ['Produto com problema'], c: ['O colaborador não pegou'] };
+const nsMotivo = x => x && x.m && NS_MOT[x.m] ? NS_MOT[x.m][0] : '';
 /** Tudo o que foi pedido e não vai: [{ loja, cod, prod, q, motivo, por, em }] por loja e produto. */
 function naoSeparadosTurno() {
   const Q = S.quem || {}, out = [], quem = k => Q[k] || { por: quemAgora(), em: '' };
@@ -630,7 +633,7 @@ function naoSeparadosTurno() {
     const u = unid(i);
     if (i.nunca) return;
     if (i.tipo === 'nao_separar') ordL(i.todas).forEach(l => { const q = quem('tipo|' + i.cod); out.push({ loja: l, cod: i.cod, prod: i.prod, q: nf(i.todas[l]) + ' ' + u, motivo: 'Não separar hoje (produto)', por: q.por, em: q.em }); });
-    else ordL(i.lojasExcl || {}).forEach(l => { const q = quem('ns|' + i.cod + '|' + l); out.push({ loja: l, cod: i.cod, prod: i.prod, q: nf(i.lojasExcl[l]) + ' ' + u, motivo: 'Não separado para a loja', por: q.por, em: q.em }); });
+    else ordL(i.lojasExcl || {}).forEach(l => { const q = quem('ns|' + i.cod + '|' + l); out.push({ loja: l, cod: i.cod, prod: i.prod, q: nf(i.lojasExcl[l]) + ' ' + u, motivo: 'Não separado para a loja' + (nsMotivo(q) ? ': ' + nsMotivo(q).toLowerCase() : ''), por: q.por, em: q.em }); });
   });
   Object.values(S.atac || {}).forEach(A => A.itens.forEach((p, k) => ordL(p.fora || {}).forEach(l => { if (!(n_(p.cx[l]) > 0)) return; const q = quem('af|' + A.pedido + '|' + k + '|' + l);
     out.push({ loja: l, cod: p.cod, prod: p.prod, q: nf(n_(p.cx[l])) + ' cx', motivo: 'Atacado: loja desmarcada (pedido ' + A.pedido + ')', por: q.por, em: q.em }); })));
@@ -692,7 +695,7 @@ function painel() {
   const passos = [
     { t: '1. Importou pedidos', ok: S.recs.length > 0, det: S.recs.length ? nPre + ' pré-transferências de ' + nL + ' lojas · ' + T.length + ' produtos' : 'nada importado', ir: 'triagem' },
     { t: '2. Classificou', ok: T.length > 0 && cls >= T.length, and: cls > 0 && cls < T.length, det: T.length ? cls + ' de ' + T.length + ' produtos (Peso ' + grp.peso.length + ' · Unitário ' + grp.unidade.length + ' · peso fixo ' + grp.fixo.length + ' · Não separar ' + grp.nao_separar.length + ')' : '—', ir: 'triagem' },
-    { t: '3. Empilhador conferiu', ok: emp.tot > 0 && emp.ok >= emp.tot, and: emp.ok > 0 && emp.ok < emp.tot, det: emp.tot ? emp.ok + ' de ' + emp.tot + ' produtos conferidos' : '—', ir: 'empilhador' },
+    { t: '3. Empilhador desceu', ok: emp.tot > 0 && emp.ok >= emp.tot, and: emp.ok > 0 && emp.ok < emp.tot, det: emp.tot ? emp.ok + ' de ' + emp.tot + ' produtos com “quem desceu”' : '—', ir: 'empilhador' },
     { t: '4. Separação das lojas', ok: false, and: Object.keys(S.fs).length > 0, det: Object.keys(S.fs).length ? Object.keys(S.fs).length + ' linhas anotadas' : 'anote na tela Separação ou imprima a folha', ir: 'separacao' },
     { t: '5. Pesou', ok: (pTot > 0 && pOk >= pTot) || (cls > 0 && !grp.peso.length), and: pOk > 0 && pOk < pTot, det: !T.length ? '—' : pTot ? pOk + ' de ' + pTot + ' linhas da pesagem' : (grp.peso.length ? '—' : 'sem produtos de peso hoje'), ir: 'peso' },
     { t: '6. Gerou a memória', ok: !!S.mcTs && !memoriaVelha(), det: memoriaVelha() ? 'a pesagem mudou depois de ' + S.mcTs + ': gere de novo' : S.mcTs ? 'gerada em ' + S.mcTs : 'depois que a pesagem estiver completa', ir: 'memoria' }];
@@ -810,7 +813,7 @@ function perguntarTurno() {
     [['Turno novo: ' + br(novo), 'pri', () => { if (typeof limparAutoDia === 'function') limparAutoDia(S.turno); S.turno = novo; delete S.turnoPerg; mudou(); undoZerar(); desenhar(); }], ['É o mesmo turno de ' + br(atual), '', () => { delete S.turnoPerg; mudou(); undoZerar(); }]], 0);
   $('modal').dataset.preso = '1'; $('modal').dataset.diz = 'Escolha de que turno é este pedido.';
 }
-/** O atacado chegou antes da pré: o que foi decidido para ele (caixas, lojas fora, Não separar, Conferido, Quem desceu, Quem fez este item) vai para a linha própria
+/** O atacado chegou antes da pré: o que foi decidido para ele (caixas, lojas fora, Não separar, Quem desceu, Quem fez este item) vai para a linha própria
     (código + '-AT') e o produto da pré começa limpo (F-349, 26/12). */
 function separarAtac(c) {
   const k = codAT(c); ['dec', 'emp', 'empQ', 'desceu', 'desceuMais'].forEach(m => { const o = S[m]; if (o) [[c, k], [c + F2_SUF, k + F2_SUF]].forEach(p => { if (o[p[0]] === undefined) return; if (o[p[1]] === undefined) o[p[1]] = o[p[0]]; delete o[p[0]]; }); });

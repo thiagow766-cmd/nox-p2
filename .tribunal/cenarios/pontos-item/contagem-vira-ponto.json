@@ -1,0 +1,62 @@
+{
+ "nome": "Contagem de paletes conversa com os pontos",
+ "objetivo": "Os paletes contados trocam a conta da amarração; Conferiu a saída vale como Conf. total; mostra lojas do pedido sem contagem",
+ "tela": "#contagem",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=['ANA','BRUNO','CARLOS','DIEGO','EVA','FABIO','GIL'];const L=[...new Set(S.recs.map(r=>r.dest))].sort((a,b)=>a-b);S.colab={};S.colabP={};S.confT={};S.desceu={};L.forEach((l,k)=>{const n=['ANA','BRUNO','CARLOS','DIEGO'][Math.floor(k/3)];S.colab[l]=n;S.colabP[l]=n;});itens().filter(i=>i.tipo==='unidade'||i.tipo==='peso').forEach(i=>{S.desceu[i.cod]='EVA'});mudou();syncExpTurno();const dd=expDia(S.turno);L.forEach(l=>{const r=dd.L[l]||{};if(lerCelula(r.pesos).total)r.cPeso='GIL'});salvar()",
+   "nome": "turno sem Conf. total"
+  }
+ ],
+ "passos": [
+  {
+   "mostrar": "$('ctFalta').textContent+' | '+(document.querySelector('.ctFrig').closest('.card').querySelector('.sub').textContent)"
+  },
+  {
+   "conferir": {
+    "js": "/12 lojas do pedido sem contagem/.test($('ctFalta').textContent)&&/0,02 ponto por pallet/.test($('v-contagem').textContent)&&(pontosPeriodo([S.turno]).L.find(p=>p.nome==='ANA')||{}).pontos===5.1&&!pontosPeriodo([S.turno]).L.some(x=>x.nome==='FABIO')"
+   }
+  },
+  {
+   "focar": "[data-ctp='1']"
+  },
+  {
+   "digitar": "9"
+  },
+  {
+   "tecla": "ArrowRight"
+  },
+  {
+   "tecla": "ArrowRight"
+  },
+  {
+   "esperar": 100
+  },
+  {
+   "digitar": "fab"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "JSON.stringify([M.contagem[S.turno].lojas['1'],palCalcLojas()['1'],(pontosPeriodo([S.turno]).L.find(p=>p.nome==='ANA')||{}).pontos,pontosPeriodo([S.turno]).L.find(x=>x.nome==='FABIO')])"
+  },
+  {
+   "conferir": {
+    "js": "/11 lojas do pedido sem contagem/.test($('ctFalta').textContent)&&Math.abs((pontosPeriodo([S.turno]).L.find(p=>p.nome==='ANA')||{}).pontos-(5.1+(9-palCalcLojas()['1'])*0.1))<1e-9&&pontosPeriodo([S.turno]).L.find(x=>x.nome==='FABIO').confIt>0"
+   }
+  },
+  {
+   "foto": "contagem"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}
