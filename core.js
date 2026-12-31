@@ -260,7 +260,7 @@ function undoMarcar() { clearTimeout(UNDO.t); UNDO.t = null; if (!S || !M) retur
 /** Chegou da nuvem o que outro PC lançou: os passos daqui continuam valendo, e o que é dos outros não vira passo (Ctrl+Z não desfaz o trabalho alheio). */
 function undoSeguir() { if (typeof fechMarcarTudo === 'function') fechMarcarTudo(); try { UNDO.base = undoFoto(); } catch (e) {} }
 function undoZerar() { clearTimeout(UNDO.t); UNDO.t = null; UNDO.pilha = []; UNDO.base = null; if (typeof fechMarcarTudo === 'function') fechMarcarTudo(); try { UNDO.base = undoFoto(); } catch (e) {} }
-const UNDO_CAMPO = { H: 'peso bruto', I: 'quantidade de caixas', J: 'tara da caixa', K: 'peças por caixa', L: 'tara da embalagem', M: 'tara do palete', pal: 'tara do palete', uncx: 'unidades por caixa', lay: 'caixas por camada', alt: 'camadas', desc: 'caixas que desceram', caixas: 'caixas que desceram', tipo: 'tipo', aj: 'ajuste da loja', tara: 'tara', porLoja: 'tara da loja', ns: 'loja fora', f2: '2º fornecedor' };
+const UNDO_CAMPO = { cb: 'caixa branca', liq: 'peso líquido', H: 'peso bruto', I: 'quantidade de caixas', J: 'tara da caixa', K: 'peças por caixa', L: 'tara da embalagem', M: 'tara do palete', pal: 'tara do palete', uncx: 'unidades por caixa', lay: 'caixas por camada', alt: 'camadas', desc: 'caixas que desceram', caixas: 'caixas que desceram', tipo: 'tipo', aj: 'ajuste da loja', tara: 'tara', porLoja: 'tara da loja', ns: 'loja fora', f2: '2º fornecedor' };
 /** Frase curta do que o passo mexeu (para o aviso). */
 function undoDesc(difs) {
   const nome = c => { c = codBase(c); const i = itens(true).find(x => x.cod === c); return i ? i.prod : c; }, out = [];
@@ -530,16 +530,22 @@ function gruposPeso(cod) {
   });
   return g;
 }
+/** Caixa branca (dono, 31/12): o lote vem com tudo já descontado e só o peso líquido é digitado. Vale para o produto na noite
+    (S.dec[cod].cb) ou só para um lote (S.peso[k].cb: 1 = é, 0 = não é). O líquido fica em S.peso[k].liq; o bruto, as caixas e as taras
+    que já estavam digitados continuam guardados e voltam se a pessoa desfizer. */
+const ehCaixaBranca = (dg, i) => dg.cb !== undefined && dg.cb !== '' ? !!Number(dg.cb) : !!(i.d && i.d.cb);
 /** O que já foi digitado para a linha. Se estava guardado separado por transferência (ou a junção mudou), soma tudo na chave nova.
     Se só parte das transferências tinha peso, a linha fica marcada "parcial" até o peso bruto ser conferido. */
 function pesoDaLinha(pres, cod, prev) {
   const k = pres.join(' + ') + '|' + cod;
   const velhas = Object.keys(S.peso).filter(c => { const p = c.split('|'); return c !== k && p[1] === cod && p[0].split(' + ').some(x => pres.indexOf(x) >= 0); });
   if (!velhas.length) return S.peso[k] || {};
-  const partes = (S.peso[k] ? [k] : []).concat(velhas), o = {}, comPeso = [];
+  const partes = (S.peso[k] ? [k] : []).concat(velhas), o = {}, comPeso = [], comLiq = [], cb = partes.map(c => S.peso[c]).filter(d => !vaz(d.H) || !vaz(d.liq) || d.cb !== undefined);
+  if (cb.length && cb.every(d => d.cb !== undefined && d.cb === cb[0].cb)) o.cb = cb[0].cb;   // caixa branca só continua se todas as partes eram
   partes.forEach(c => {
     const d = S.peso[c], ps = c.split('|')[0].split(' + ');
     ['J', 'K', 'L'].forEach(f => { if (vaz(o[f]) && !vaz(d[f])) o[f] = d[f]; });
+    if (!vaz(d.liq)) { o.liq = n_(o.liq) + n_(d.liq); comLiq.push(...ps); }
     if (!vaz(d.H)) { o.H = n_(o.H) + n_(d.H); comPeso.push(...ps);
       const cx = vaz(d.I) ? ps.reduce((t, p) => t + n_(prev[p + '|' + cod]), 0) : n_(d.I); o.I = n_(o.I) + cx; }
     else if (!vaz(d.I)) o.I = n_(o.I) + n_(d.I);
@@ -550,7 +556,7 @@ function pesoDaLinha(pres, cod, prev) {
     delete S.peso[c];
   });
   if (o.pal) o.M = somaPal(o.pal);
-  if (comPeso.length && pres.some(p => comPeso.indexOf(p) < 0)) o.parcial = 1;
+  const feitos = o.cb || !comPeso.length ? comLiq : comPeso; if (feitos.length && pres.some(p => feitos.indexOf(p) < 0)) o.parcial = 1;
   S.peso[k] = o;
   return o;
 }
@@ -573,16 +579,17 @@ function linhasPeso() {
       const pal = Array.isArray(dg.pal) && dg.pal.length ? dg.pal : null;
       const x = { k, pre, parcial: !!dg.parcial, orig: G.origs.join(' + '), loja: r.dest, cod: r.cod, gtin: r.gtin, prod: r.prod, ped: G.ped, sem, H: vaz(dg.H) ? '' : dg.H, I: v('I'), J: v('J'), K: v('K'), L: v('L'), M: pal ? somaPal(pal) : vaz(dg.M) ? '' : dg.M, pal, forn: tl && tl.forn ? s_(tl.forn).trim() : tl && tl === tB ? '2º fornecedor' : '', padrao, dg, extPad,
         media: sem ? '' : ((tl && tl.forn && mediaForn(r.cod, tl.forn) || {}).cheia || (M.medias[cod_(r.cod)] || {}).cheia || '') };
+      if (ehCaixaBranca(dg, i)) { x.cb = x.sem = true; x.H = vaz(dg.liq) ? '' : dg.liq; x.I = x.J = x.K = x.L = x.M = x.media = ''; x.pal = null; }   // só o líquido conta
       // outro(s) fornecedor(es) no mesmo lote (12/12): cada um com as suas caixas e a sua tara — o líquido desconta todos
-      x.ext = sem ? [] : (Array.isArray(dg.ext) ? dg.ext.filter(e => n_(e.cx) > 0) : extPad); x.extTara = x.ext.reduce((a, e) => a + n_(e.cx) * (n_(e.pcx) + n_(e.pcs) * n_(e.emb)), 0); x.cxTot = n_(x.I) + x.ext.reduce((a, e) => a + n_(e.cx), 0);
+      x.ext = x.sem ? [] : (Array.isArray(dg.ext) ? dg.ext.filter(e => n_(e.cx) > 0) : extPad); x.extTara = x.ext.reduce((a, e) => a + n_(e.cx) * (n_(e.pcx) + n_(e.pcs) * n_(e.emb)), 0); x.cxTot = n_(x.I) + x.ext.reduce((a, e) => a + n_(e.cx), 0);
       const kgB = D ? n_(D.B.kgcx) : 0, kgRef = soB ? kgB : D && x.ext.length && x.cxTot > 0 && pos(i.kgcx) ? (n_(x.I) * n_(i.kgcx) + (x.cxTot - n_(x.I)) * kgB) / x.cxTot : i.kgcx;
       if (pos(x.media) && x.ext.length && x.cxTot > 0) x.media = x.ext.reduce((t, e) => t + n_(e.cx) * n_((mediaForn(r.cod, e.forn) || {}).cheia || x.media), n_(x.I) * n_(x.media)) / x.cxTot;   // lote com dois fornecedores: a média de cada um, pelo número de caixas
       x.deQuem = D && x.cxTot > 0 ? nf(n_(x.I)) + ' cx ' + (x.forn || '1º fornecedor') : '';   // de quem são as caixas desta linha (as do outro aparecem embaixo)
-      x.N = vaz(x.H) ? '' : sem ? n_(x.H) : n_(x.H) - n_(x.I) * (n_(x.J) + n_(x.K) * n_(x.L)) - x.extTara - n_(x.M);
+      x.N = vaz(x.H) ? '' : x.sem ? n_(x.H) : n_(x.H) - n_(x.I) * (n_(x.J) + n_(x.K) * n_(x.L)) - x.extTara - n_(x.M);
       x.st = vaz(x.H) ? 'falta' : x.N <= 0 ? 'neg' : (x.cxTot > 0 && pos(x.media) && Math.abs(n_(x.H) - n_(x.M) - x.cxTot * x.media) * 10 > x.cxTot * x.media) ? 'fora' : 'ok';
       // F-106 (pedido do dono, 25/12): sem média da caixa cheia, um peso absurdo passava como ok. Compara com o kg da caixa do
       // cadastro (folga de metade ou dobro, para não incomodar); sem nenhum dos dois, só acusa mais de 60 kg por caixa.
-      if (x.st === 'ok' && !sem && !pos(x.media) && x.cxTot > 0) { const por = (n_(x.H) - n_(x.M)) / x.cxTot, ref = pos(kgRef) ? Number(kgRef) : 0;
+      if (x.st === 'ok' && !x.sem && !pos(x.media) && x.cxTot > 0) { const por = (n_(x.H) - n_(x.M)) / x.cxTot, ref = pos(kgRef) ? Number(kgRef) : 0;
         if (ref ? por > ref * 2 || por < ref / 2 : por > 60) { x.st = 'fora'; x.semMedia = ref ? 'esperado perto de ' + nf(ref, 1) : 'muito para uma caixa'; } }
       if (x.st === 'fora' && dg.ok) x.st = 'aceito';
       if (x.parcial && !dg.ok && x.st !== 'falta' && x.st !== 'neg') x.st = 'fora';   // juntou transferências e só uma parte estava pesada   // fora da média, mas autorizado pelo responsável (clique na situação)
@@ -590,7 +597,7 @@ function linhasPeso() {
       // valendo. Uma caixa só não se divide: pedido menor que a caixa não acusa para cima. Quem já foi acusado ou aceito pela média não repete.
       // Sem a tara do palete marcada, o líquido ainda leva o palete: para cima, desconta dois pela média antes de comparar (F-482).
       x.pedKg = G.ped * (pos(i.kg) ? Number(i.kg) : 1); x.longe = 0;
-      if (x.st === 'ok' && x.pedKg > 0) { const mp = mediasPal(), semPal = !sem && vaz(x.M) ? 2 * Math.max(mp.a, mp.m) : 0, alto = (x.N - semPal) / x.pedKg > LONGE.alto && x.cxTot !== 1;
+      if (x.st === 'ok' && x.pedKg > 0) { const mp = mediasPal(), semPal = !x.sem && vaz(x.M) ? 2 * Math.max(mp.a, mp.m) : 0, alto = (x.N - semPal) / x.pedKg > LONGE.alto && x.cxTot !== 1;
         if (alto || x.N / x.pedKg < LONGE.baixo) { x.longe = dg.okPed && dg.okPed.ped === x.pedKg ? 2 : 1; x.longePct = alto && !pos(i.kg); } }   // 1 = conferir · 2 = aceito
       (porLoja[r.dest] = porLoja[r.dest] || []).push(x);
     });
@@ -635,7 +642,7 @@ function naoSeparadosTurno() {
 function guardarMemoriaDia() {
   if (!S || !S.turno || !S.recs || !S.recs.length) return false;
   const P = pesoPreenchido(), L = P.lojas.map(g => ({ loja: g.loja, itens: g.itens.map(i => { const v = calcVals(i), x = (S.peso[i.pre + '|' + i.cod] || {});
-    return Object.assign({}, i, { palO: Array.isArray(x.pal) ? x.pal.map(p => p.o + ':' + p.kg).join(' ') : '', tc: v.tc, te: v.te, tt: v.tt, liq: Math.round(v.liq * 1000) / 1000 }); }) }));
+    return Object.assign({}, i, { palO: !i.sem && Array.isArray(x.pal) ? x.pal.map(p => p.o + ':' + p.kg).join(' ') : '', tc: v.tc, te: v.te, tt: v.tt, liq: Math.round(v.liq * 1000) / 1000 }); }) }));
   M.memHist = M.memHist || {};
   // F-108 (D-011, 24/12): dia já fechado (sem a liberação do administrador) só ganha linhas novas; nada é apagado nem trocado
   if (M.memHist[S.turno] && S.diaLiberado !== S.turno && typeof diaFechado === 'function' && diaFechado(S.turno)) {
@@ -661,7 +668,7 @@ function calcVals(i) { if (i.sem === undefined ? SEM_TARA[i.cod] : i.sem) return
 function pesoPreenchido() {
   const semPeso = {}, lojas = [];
   linhasPeso().forEach(g => { const it = []; g.linhas.forEach(x => { if (!lotePesado(x)) semPeso[g.loja] = (semPeso[g.loja] || 0) + 1; if (vaz(x.H)) return;   // líquido zero ou negativo também falta pesar (F-407), mas continua na memória, com o aviso
-    it.push({ pre: x.pre, cod: x.cod, gtin: x.gtin, prod: x.prod, forn: x.forn || '', sem: x.sem, ped: x.ped, bruto: n_(x.H), cx: n_(x.I), pcx: n_(x.J), pcs: n_(x.K), emb: n_(x.L), pal: n_(x.M), ext: (x.ext || []).map(e => ({ forn: e.forn || '', cx: n_(e.cx), pcx: n_(e.pcx), pcs: n_(e.pcs), emb: n_(e.emb) })) }); });
+    it.push({ pre: x.pre, cod: x.cod, gtin: x.gtin, prod: x.prod, forn: x.forn || '', sem: x.sem, cb: x.cb ? 1 : undefined, ped: x.ped, bruto: n_(x.H), cx: n_(x.I), pcx: n_(x.J), pcs: n_(x.K), emb: n_(x.L), pal: n_(x.M), ext: (x.ext || []).map(e => ({ forn: e.forn || '', cx: n_(e.cx), pcx: n_(e.pcx), pcs: n_(e.pcs), emb: n_(e.emb) })) }); });
     if (it.length) lojas.push({ loja: g.loja, itens: it }); });
   return { lojas, semPeso };
 }

@@ -151,7 +151,7 @@ function jtOnde(p) {
   if (r === 'S') { if (/^(peso|dec|obs|emp)$/.test(a) && typeof undoDesc === 'function') { let t = ''; try { t = undoDesc([{ p: p.split('/') }]); } catch (er) {} return t ? (a === 'peso' ? 'Pesagem: ' : 'Separação: ') + String(t).replace(/^\s+/, '') : a === 'peso' ? 'Pesagem: ' + b : ''; }
     return { colab: 'Colaborador da loja ' + b, turno: 'Data do turno', desceu: 'Empilhador: caixas que desceram', desceuMais: 'Empilhador: ressuprimento do produto ' + b, recs: 'Pedido' }[a] || ''; }
   if (r !== 'M') return ''; if (a === 'exp' && b === 'dias' && d === 'L') return /^(arqs|nota|lotes)$/.test(p.split('/')[6] || '') ? '' : 'Expedição ' + dia(c) + ', loja ' + e + (p.split('/')[6] ? ' (' + (JT_EXP[p.split('/')[6]] || p.split('/')[6]) + ')' : '');
-  if (a === 'contagem') return 'Contagem ' + dia(b) + (c === 'viagens' ? ', ' + (Number(d) + 1) + 'ª viagem' + (e ? ', ' + (Number(e) + 1) + 'º caminhão' : '') : c === 'fech' ? ', frigorífico' : c === 'confCracha' ? ', crachá de quem conferiu' : d ? ', loja ' + d : '');
+  if (a === 'contagem') return 'Contagem ' + dia(b) + (c === 'viagens' ? ', ' + (Number(d) + 1) + 'ª viagem' + (e ? ', ' + (Number(e) + 1) + 'º caminhão' : '') : c === 'fech' ? ', frigorífico' : c === 'crImp' ? ', crachá impresso da loja ' + d : c === 'confCracha' ? ', crachá de quem conferiu' : d ? ', loja ' + d : '');
   if (a === 'rend') return b === 'hist' ? 'Rendimento, cálculo salvo' : 'Rendimento'; if (a === 'div') return 'Divergências'; if (a === 'pontosCfg') return 'Regra dos pontos'; if (a === 'pal') return 'Paletização, produto ' + b; if (a === 'medias') return 'Média de peso, produto ' + b; if (a === 'cargos') return 'Permissões do cargo ' + b; if (a === 'inv') return 'Inventário';
   return '';
 }

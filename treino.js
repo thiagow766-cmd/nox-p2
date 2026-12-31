@@ -46,7 +46,7 @@ const TREINO = {
   ],
   peso: [
     ['#pesoLoja', 'Escolha a loja (ou todas).'],
-    ['#v-peso .tw,#v-peso table', 'Digite o peso bruto, as caixas e a tara do palete. O líquido sai sozinho. Enter e as setas ↑ ↓ ← → andam entre os campos, igual planilha.', 'mexe'],
+    ['#v-peso .tw,#v-peso table', 'Digite o peso bruto, as caixas e a tara do palete. O líquido sai sozinho. Produto que vem na caixa branca, com tudo já descontado: botão Caixa branca, e só o peso líquido é digitado. Enter e as setas ↑ ↓ ← → andam entre os campos, igual planilha.', 'mexe'],
     ['#v-peso .tw,#v-peso table', 'Dica: nos campos de kg dá para fazer conta, por exemplo 512,4+498 — o app soma para você.', 'mexe'],
     ['#v-peso [data-pext]', '<b>+ fornecedor</b>: quando o mesmo lote tem caixas de outro fornecedor, lance as caixas e a tara dele aqui. O líquido desconta as duas taras.', 'mexe', 'n'],
     ['#v-peso .tw,#v-peso table', 'O alerta de 10% (peso fora da média) compara com a caixa cheia <b>do fornecedor da loja</b>.', '', 'n']

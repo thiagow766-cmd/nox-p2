@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 28/12/2026, 19:06 · app v0.29.46 · ciclo 2 · 538 achado(s), 34 decisão(ões), 727 teste(s) salvos
+Atualizada em 31/12/2026, 16:25 · app v0.29.46 · ciclo 2 · 539 achado(s), 37 decisão(ões), 732 teste(s) salvos
 
 ## Onde paramos
 
@@ -10,7 +10,7 @@ Atualizada em 28/12/2026, 19:06 · app v0.29.46 · ciclo 2 · 538 achado(s), 34 
 - **Última fechada:** C2-R01 · Reteste da v0.29.41 às cegas e dos consertos. A perda do turno ao sair na tela de entrar foi publicada na v0.29.42; as outras correções (v0.29.43 e v0.29.44) estão na branch de trabalho, à espera do dono. Bateria: 607 de 633 passam; 23 falhas já registradas no app.
 - **Rodadas do Tribunal no ciclo:** 1 de 10 · próxima: R02 (Pedidos de atacado + Empilhador + Separação das lojas)
 
-## Corrigidos aguardando re-teste (168)
+## Corrigidos aguardando re-teste (169)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -156,6 +156,7 @@ Atualizada em 28/12/2026, 19:06 · app v0.29.46 · ciclo 2 · 538 achado(s), 34 
 | F-506 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Conferir (dois PCs mudaram o mesmo lugar): mostra '…' no lugar do que saiu, texto cru da nota com várias linhas e peso com ponto no lugar da vírgula | corrigido | C2-R02 |
 | F-513 | média | Folhas e PDFs | navegação por teclado | Folhas: o quadro 'Ficou de fora' entrou entre a escolha da loja e o Baixar; loja, Tab, Enter leva à Triagem em vez de baixar | corrigido | C2-R02 |
 | F-515 | média | Folhas e PDFs | navegação por teclado | Folhas: o quadro 'Ficou de fora' entrou entre 'Baixar PDF do dia' e 'Identificação do turno', e o Enter de costume levava à Triagem | corrigido | C2-R02 |
+| F-516 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Clicar num botão logo depois de digitar num campo não fazia nada: a tela era redesenhada no meio do clique | corrigido | C2-R02 |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | corrigido | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | corrigido | C1-R01 |
 | F-022 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | layout / visual | Caminho no alto mostra pedaço do contador do menu: 'Turno / Empilhador 0/' e 'Turno / Pesagem 0/' | corrigido | C1-R01 |
@@ -623,6 +624,9 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | D-032 | 27/12/2026 | Pedido do dono em 27/12/2026: 'unifica as duas skills'. A Pandora passa a ter dois tamanhos com as mesmas regras, robô e memória: a rodada (o antigo Tribunal) e a caixa (a bateria grande). A pasta .claude/skills/tribunal deixou de existir; os agentes tribunal-* continuam. O modo Diabo segue separado, porque é um jeito de conversar. | dono |  |  |
 | D-033 | 27/12/2026 | A cada envio ao Google Drive, um backup completo novo em NOX P2 / Segurança, que o app nunca troca nem apaga (pedido do dono em 27/12/2026; detalhe em claude/app_p2_decisoes.md). | dono |  |  |
 | D-034 | 28/12/2026 | Produto com dois fornecedores na mesma noite (Peso, Unitário e peso fixo) fica num item só, com '+ 2º fornecedor' na Triagem. Do 2º saem as caixas digitadas, que enchem lojas inteiras na ordem; o resto é do 1º. Empilhador, Pallets 3D e pontos veem uma linha por fornecedor; Separação, folha e Controle de pedidos, uma linha por produto. | dono | Pedido de 28/12: 'tem produto que tem dois fornecedores tanto para o peso, unitários e peso fixo, só arrumar um jeito de ter os dois'. A regra da divisão foi escolhida pelo Claude e está explicada ao dono. |  |
+| D-035 | 31/12/2026 | Pesagem: produto de caixa branca vem com tudo descontado; o botão Caixa branca (ou a tecla B) deixa só o peso líquido para preencher, por produto ou por loja, sem mexer no que já foi pesado. | dono | Pedido de 31/12/2026. |  |
+| D-036 | 31/12/2026 | Contagem de paletes: loja com crachá já impresso sai da lista de impressão. O app marca sozinho depois do PDF, e a loja volta se a contagem mudar. | dono | Pedido de 31/12/2026, para não imprimir folha repetida. A volta quando a contagem muda foi escolha do Claude, explicada ao dono. |  |
+| D-037 | 31/12/2026 | Paletes por loja: só quantidade de unidade, peso, atacado, frigorífico e transferência, com total e média por loja. Sem amarração, sem o que falta e sem porcentagem. | dono | Pedido de 31/12/2026: 'não precisa de tudo isso'. |  |
 
 ## Testes salvos (último resultado)
 
@@ -1355,6 +1359,11 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-725 | Pallets 3D | Pallets 3D: unitário sem Un/cx aparece com o nome do campo que falta | passou | válido | - | .tribunal/cenarios/C2-R01/pallets-fora-sem-uncx.json |
 | T-726 | Triagem | Triagem: unitário com dois fornecedores, só no teclado | passou | - | C2-R02 | .tribunal/cenarios/C2-R03/dois-fornecedores-unitario.json |
 | T-727 | Pesagem | Triagem e Pesagem: peso com dois fornecedores, só no teclado | passou | - | C2-R02 | .tribunal/cenarios/C2-R03/dois-fornecedores-peso.json |
+| T-728 | Pesagem | Pesagem: caixa branca só no teclado | passou | - | C2-R02 | .tribunal/cenarios/mudancas-31-12/caixa-branca-teclado.json |
+| T-729 | Pesagem | Pesagem: caixa branca em todas as lojas | passou | - | C2-R02 | .tribunal/cenarios/mudancas-31-12/caixa-branca-todas.json |
+| T-730 | Pesagem | Pesagem: caixa branca com o mouse | passou | - | C2-R02 | .tribunal/cenarios/mudancas-31-12/caixa-branca-mouse.json |
+| T-731 | App inteiro (menu, barra de cima, busca, login, tema) | Clique no botão logo depois de digitar | passou | - | C2-R02 | .tribunal/cenarios/mudancas-31-12/clique-depois-de-digitar.json |
+| T-732 | Contagem de paletes | Contagem: crachá já impresso sai da lista | passou | - | C2-R02 | .tribunal/cenarios/mudancas-31-12/cracha-ja-impresso.json |
 
 ## Teclado por tela (nota 0 a 5)
 

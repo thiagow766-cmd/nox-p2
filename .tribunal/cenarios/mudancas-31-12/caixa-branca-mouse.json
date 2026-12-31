@@ -1,0 +1,10 @@
+{ "nome": "Caixa branca com o mouse", "objetivo": "Digitar o bruto e clicar direto no botão: o número não se perde e o clique vale; no celular o botão aparece inteiro",
+"tela": "#peso", "prep": "amostra", "soTeclado": false,
+"passos": [
+{"js": "const x=linhasPeso()[0].linhas[0]; window.__k=x.k", "nome": "anota"},
+{"focar": "#v-peso [data-col='H']"}, {"digitar": "210,5"},
+{"clicar": "#v-peso [data-pcb]"}, {"esperar": 300, "conferir": {"janela": {"contem": "Caixa branca em quais lojas"}}},
+{"clicar": "#modal button:has-text('Todas as lojas')"}, {"esperar": 300, "conferir": {"js": "S.peso[__k].H===210.5 && linhasPeso().flatMap(g=>g.linhas).filter(x=>x.cb).length===11 && document.activeElement.dataset.col==='N'"}},
+{"tecla": "Control+z"}, {"esperar": 300, "conferir": {"js": "linhasPeso().flatMap(g=>g.linhas).filter(x=>x.cb).length===0 && S.peso[__k].H===210.5"}},
+{"largura": 390, "altura": 800}, {"esperar": 300}, {"foto": "celular"}
+] }

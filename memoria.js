@@ -5,14 +5,15 @@ const fEmb = x => Math.abs(x * 1000 - Math.round(x * 1000)) < 1e-6 ? f3(x) : Str
 const ROTULOS = ['Peso Bruto', 'Qtd. de Caixas', 'Peso da Caixa', 'Tara das Caixas', 'Qtd. de Peças na Caixa', 'Peso da Embalagem', 'Tara das Embalagens', 'Tara do Palete', 'TARA TOTAL', 'PESO LÍQUIDO'];
 /** Fornecedor(es) do lote: com caixas de outro fornecedor junto (14/12), mostra os dois — na mesma ordem das contas ("6 + 4"). */
 function mcForn(i) { const X = (i.ext || []).filter(e => e.cx > 0); return X.length ? [i.forn || '—'].concat(X.map(e => e.forn || 'outro fornecedor')).join(' + ') : (i.forn || '—'); }
-function mcLegenda(i, k) { const X = (i.ext || []).filter(e => e.cx > 0); return 'Lote ' + (k + 1) + ': ' + i.prod + ' — Nº pré-transferência ' + i.pre + (X.length ? ' — fornecedores (na ordem das contas): ' + [(i.forn || '—') + ' (' + i.cx + ' cx)'].concat(X.map(e => (e.forn || 'outro fornecedor') + ' (' + e.cx + ' cx)')).join(' + ') : ''); }
+function mcLegenda(i, k) { const X = (i.ext || []).filter(e => e.cx > 0); return 'Lote ' + (k + 1) + ': ' + i.prod + ' — Nº pré-transferência ' + i.pre + (i.cb ? ' — caixa branca (peso líquido informado)' : '') + (X.length ? ' — fornecedores (na ordem das contas): ' + [(i.forn || '—') + ' (' + i.cx + ' cx)'].concat(X.map(e => (e.forn || 'outro fornecedor') + ' (' + e.cx + ' cx)')).join(' + ') : ''); }
 function fatias(l) { const o = []; for (let k = 0; k < l.length; k += MAXCOL) o.push(l.slice(k, k + MAXCOL)); return o; }
 /** Linhas da tabela de cálculo de uma fatia de lotes (texto já formatado). */
 function linhasCalculo(fat, fi) {
   const lin = [['']].concat(ROTULOS.map(t => [t]));
   fat.forEach((i, k) => { const v = calcVals(i), sem = v.sem;
     const X = i.ext || [], j = (a, f) => [a].concat(X.map(e => f(e))).join(' + ');   // outro fornecedor no mesmo lote: "15 + 8"
-    lin[0].push('Lote ' + (fi * MAXCOL + k + 1)); lin[1].push(f3(i.bruto)); lin[2].push(sem ? '—' : j(String(i.cx), e => String(e.cx))); lin[3].push(sem ? '—' : j(f3(i.pcx), e => f3(e.pcx))); lin[4].push(f3(v.tc));
+    lin[0].push('Lote ' + (fi * MAXCOL + k + 1)); if (i.cb) { for (let r = 1; r < 10; r++) lin[r].push('—'); lin[10].push(f3(v.liq)); return; }   // caixa branca: só o líquido
+    lin[1].push(f3(i.bruto)); lin[2].push(sem ? '—' : j(String(i.cx), e => String(e.cx))); lin[3].push(sem ? '—' : j(f3(i.pcx), e => f3(e.pcx))); lin[4].push(f3(v.tc));
     lin[5].push(sem ? '—' : j(String(i.pcs), e => String(e.pcs))); lin[6].push(sem ? '—' : j(fEmb(i.emb), e => fEmb(e.emb))); lin[7].push(f3(v.te)); lin[8].push(f3(v.pal)); lin[9].push(f3(v.tt)); lin[10].push(f3(v.liq)); });
   return lin;
 }
@@ -22,7 +23,7 @@ function mcProblemas(D) { const out = []; D.lojas.forEach(l => l.itens.forEach(i
   else if (!v.sem && !(v.tc > 0)) out.push('Loja ' + l.loja + ' · ' + i.prod + (i.cx > 0 ? ': sem tara de caixa (só o palete foi descontado)' : ': sem caixas, o peso bruto sai como líquido (só o palete é descontado)')); })); return out; }
 /** item 9 (dono, 25/12): lotes suspeitos, cada um com o campo da Pesagem para ir direto. */
 function mcSuspeitos() { const out = []; linhasPeso().forEach(g => g.linhas.forEach(x => { if (vaz(x.H)) return; const onde = 'Loja ' + g.loja + ' · ' + x.prod + ': ';
-  if (x.st === 'fora') out.push({ k: x.k, col: 'H', t: onde + 'peso fora do esperado' }); else if (x.longe === 1) out.push({ k: x.k, col: 'H', t: onde + 'peso longe do pedido (' + nf(x.N, 1) + ' kg de ' + nf(x.pedKg, 1) + ' pedidos)' }); else if (n_(x.N) <= 0) out.push({ k: x.k, col: 'H', t: onde + 'peso líquido ' + (n_(x.N) < 0 ? 'negativo' : 'zero') }); else if (!x.sem && n_(x.I) > 0 && !(n_(x.J) > 0)) out.push({ k: x.k, col: 'J', t: onde + 'sem tara de caixa' }); else if (!x.sem && !(n_(x.cxTot) > 0)) out.push({ k: x.k, col: 'I', t: onde + 'sem caixas: o bruto sai como líquido' }); })); return out; }
+  const H = x.cb ? 'N' : 'H'; if (x.st === 'fora') out.push({ k: x.k, col: H, t: onde + 'peso fora do esperado' }); else if (x.longe === 1) out.push({ k: x.k, col: H, t: onde + 'peso longe do pedido (' + nf(x.N, 1) + ' kg de ' + nf(x.pedKg, 1) + ' pedidos)' }); else if (n_(x.N) <= 0) out.push({ k: x.k, col: H, t: onde + 'peso líquido ' + (n_(x.N) < 0 ? 'negativo' : 'zero') }); else if (!x.sem && n_(x.I) > 0 && !(n_(x.J) > 0)) out.push({ k: x.k, col: 'J', t: onde + 'sem tara de caixa' }); else if (!x.sem && !(n_(x.cxTot) > 0)) out.push({ k: x.k, col: 'I', t: onde + 'sem caixas: o bruto sai como líquido' }); })); return out; }
 function mcIr(k, col) { fecharJanela(); location.hash = '#peso'; setTimeout(() => { const c = document.querySelector('#v-peso [data-pk="' + CSS.escape(k) + '"][data-col="' + col + '"]'); if (c) { c.scrollIntoView({ block: 'center' }); c.focus(); if (c.select) c.select(); } }, 300); }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-mcir]'); if (b) mcIr(b.dataset.mcir, b.dataset.col); });
 function mcConferir(D, fazer) { const P = mcProblemas(D), Q = mcSuspeitos(), Qt = Q.map(q => q.t), extra = P.filter(p => !Qt.some(t => p.indexOf(t.split(':')[0]) === 0)); if (!P.length && !Q.length) return fazer();

@@ -269,7 +269,7 @@ html.ab .app{visibility:hidden}
 .lt tr.fora td{background:color-mix(in srgb,var(--warnSoft) 55%,transparent)}
 
 /* Contagem de paletes */
-.ctg{display:grid;grid-template-columns:minmax(300px,520px) 1fr;gap:16px;align-items:start}@media (max-width:900px){.ctg{grid-template-columns:1fr}}.ctcam{align-items:flex-end;margin-bottom:6px}
+.ctimp{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}#ctCrLoja{min-width:200px}.ctg{display:grid;grid-template-columns:minmax(300px,600px) 1fr;gap:16px;align-items:start}@media (max-width:900px){.ctg{grid-template-columns:1fr}}.ctcam{align-items:flex-end;margin-bottom:6px}
 .ctg select.in{min-width:150px}.ctcam .in[data-ctc]{width:140px}
 
 /* Separação: equipe recolhida */
@@ -372,7 +372,7 @@ td.desc{white-space:normal;min-width:170px}.dmConta{max-width:210px}.dmL{display
 .ptCol{border:0;background:var(--accSoft);color:var(--acc);font-weight:600}
 
 .pendS{margin:0 0 14px;padding:0}.pendS summary{padding:10px 14px;cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pendS[open] summary{border-bottom:1px solid var(--line)}
-.pExt{padding:1px 6px;font-size:11px;margin-left:4px}
+.pExt{padding:1px 6px;font-size:11px;margin-left:4px}.lt.peso .pBts{display:flex;flex-wrap:nowrap;gap:4px;align-items:center;margin-top:3px;white-space:nowrap}.lt.peso .pBts .pExt{margin:0;padding:1px 5px;font-size:11px;min-height:0;line-height:1.5}.lt.peso tr[data-cb] .in{width:72px;text-align:right}
 
 .amVz .in{outline:2px solid var(--amb)}
 #amPainel{margin-top:16px}

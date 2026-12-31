@@ -1,0 +1,10 @@
+{ "nome": "Clique no botão logo depois de digitar", "objetivo": "Digitar o peso e clicar direto em '+ fornecedor' ou 'Não separou' vale no primeiro clique, uma vez só, e o número digitado fica",
+"tela": "#peso", "prep": "amostra", "soTeclado": false,
+"passos": [
+{"js": "const L=linhasPeso()[0].linhas; window.__a=L[0].k; window.__b=L[1].k; window.__n=0; const o=editarFornPeso; editarFornPeso=function(k){window.__n++; return o(k)}", "nome": "conta quantas vezes a janela abre"},
+{"focar": "#v-peso [data-col='H']"}, {"digitar": "210,5"},
+{"clicar": "#v-peso [data-pext]"}, {"esperar": 300, "conferir": {"js": "!document.getElementById('modal').hidden && __n===1 && S.peso[__a].H===210.5"}},
+{"tecla": "Escape"}, {"esperar": 200},
+{"clicar": "#v-peso [data-pext]"}, {"esperar": 300, "conferir": {"js": "!document.getElementById('modal').hidden && __n===2"}},
+{"tecla": "Escape", "conferir": {"semErros": true}}
+] }

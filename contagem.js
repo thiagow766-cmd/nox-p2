@@ -15,6 +15,10 @@ function contLojas(d) {
   const c = contDia(d); if (c) Object.keys(c.lojas).forEach(l => s.add(l));
   return [...s].sort((a, b) => Number(a) - Number(b));
 }
+/** Crachá já impresso (dono, 31/12): fica em M.contagem[dia].crImp[loja] = quantos paletes a loja tinha quando imprimiu. Se a contagem
+    mudar, o "Palete 1 de 3" colado no palete não vale mais e a loja volta para a lista de imprimir. */
+const crImpresso = (c, l) => n_((c && c.lojas[l] || {}).pal) > 0 && n_(((c && c.crImp) || {})[l]) === n_(c.lojas[l].pal);
+function crMarcar(d, ls, sim) { const c = contDia(d, true), I = c.crImp = c.crImp || {}; ls.forEach(l => { if (sim) I[l] = n_((c.lojas[l] || {}).pal); else delete I[l]; }); if (!Object.keys(I).length) delete c.crImp; }
 const lojasDoTexto = t => [...new Set(s_(t).split(/[^0-9]+/).filter(Boolean).map(x => String(Number(x))))];
 function contTotais(d) {
   const c = contDia(d) || { lojas: {}, viagens: [] }, L = Object.keys(c.lojas).filter(l => n_(c.lojas[l].pal) > 0);
@@ -34,15 +38,15 @@ TELAS.contagem = function () {
     '<label class="f">&nbsp;<button class="bt" id="ctPdf">' + (typeof ICO !== 'undefined' ? ICO.pdf : '') + 'Folha da contagem (PDF)</button></label>' +
     '<label class="f">&nbsp;<button class="bt" id="ctCam" title="Loja, paletes, quem separou e a câmara onde estão (a câmara se escreve à mão)">' + (typeof ICO !== 'undefined' ? ICO.pdf : '') + 'Folha paletes por câmara (PDF)</button></label></div>');
   // crachá do palete: uma folha A4 por palete contado (Contagem de paletes)
-  const lojasPal = contLojas(d).filter(l => n_((c.lojas[l] || {}).pal) > 0);
+  const comPal = contLojas(d).filter(l => n_((c.lojas[l] || {}).pal) > 0), lojasPal = comPal.filter(l => !crImpresso(c, l)), jaImp = comPal.length - lojasPal.length;
   h += '<div class="card pad" style="margin:0 0 14px"><div class="flds" style="align-items:flex-end"><b style="align-self:center">Crachá do palete</b>' +
     '<label class="f">Conferido por<input class="in" id="ctConf" list="dlCtEq" style="width:190px" value="' + esc(c.confCracha && c.confCracha !== 'P2' ? c.confCracha : '') + '" placeholder="nome (ou em branco para escrever à mão)"></label>' +
-    '<label class="f">Loja<select class="in" id="ctCrLoja"><option value="*">Todas com paletes (' + lojasPal.length + ')</option>' + lojasPal.map(l => '<option value="' + esc(l) + '">Loja ' + esc(l) + ' — ' + nf(n_(c.lojas[l].pal), 0) + ' palete(s)</option>').join('') + '</select></label>' +
-    '<label class="f">&nbsp;<button class="bt pri" id="ctCracha"' + (lojasPal.length ? '' : ' disabled title="Informe os paletes de cada loja na tabela abaixo"') + '>' + (typeof ICO !== 'undefined' ? ICO.pdf : '') + 'Crachás dos paletes (PDF)</button></label>' +
-    '<span class="hint" style="align-self:center">Uma folha A4 por palete: número da loja grande, data do turno, conferido por e assinatura.</span></div></div>';
+    '<label class="f">Loja<select class="in" id="ctCrLoja"><option value="*">' + (jaImp ? 'Todas que faltam (' : 'Todas com paletes (') + lojasPal.length + ')</option>' + lojasPal.map(l => '<option value="' + esc(l) + '">Loja ' + esc(l) + ' — ' + nf(n_(c.lojas[l].pal), 0) + ' palete(s)</option>').join('') + '</select></label>' +
+    '<label class="f">&nbsp;<button class="bt pri" id="ctCracha"' + (lojasPal.length ? '' : ' disabled title="' + (jaImp ? 'Todas já foram impressas. Para imprimir de novo, desmarque a loja na tabela abaixo' : 'Informe os paletes de cada loja na tabela abaixo') + '"') + '>' + (typeof ICO !== 'undefined' ? ICO.pdf : '') + 'Crachás dos paletes (PDF)</button></label>' +
+    '<span class="hint" style="align-self:center">' + (jaImp ? '<b>' + jaImp + (jaImp > 1 ? ' lojas já impressas' : ' loja já impressa') + '</b> não ' + (jaImp > 1 ? 'aparecem' : 'aparece') + ' aqui. Para imprimir de novo, desmarque na tabela.' : 'Uma folha A4 por palete: número da loja grande, data do turno, conferido por e assinatura.') + (jaImp ? ' <button class="bt sm" id="ctCrLimpa">Desmarcar todas</button>' : '') + '</span></div></div>';
   h += kpis([[T.lojas, 'lojas com paletes'], [nf(T.pal), 'paletes no total'], [T.semQuem, 'sem quem contou', T.semQuem > 0], [T.foraViagem.length, 'lojas fora das viagens', T.foraViagem.length > 0]]);
-  h += '<div class="ctg"><div class="card"><div class="hd"><h3>Lojas</h3><span class="sub">Nº de paletes, quem contou e quem conferiu a saída</span></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Loja</th><th class="n">Paletes</th><th>Contou</th><th>Conferiu a saída</th></tr></thead><tbody>' +
-    contLojas(d).map((l, r) => { const o = c.lojas[l] || {}, el = esc(l); return '<tr><td><b>' + el + '</b></td><td class="n"><input class="in" inputmode="numeric" style="width:80px" data-ctp="' + el + '"' + cel('L', r, 0) + ' value="' + esc(vaz(o.pal) ? '' : o.pal) + '"></td><td><input class="in" list="dlCtEq" autocomplete="off" style="width:140px" data-ctq="' + el + '"' + cel('L', r, 1) + ' value="' + esc(o.quem || '') + '" placeholder="nome"></td><td><input class="in" list="dlCtEq" autocomplete="off" style="width:140px" data-ctk="' + el + '"' + cel('L', r, 2) + ' value="' + esc(o.conf || '') + '" placeholder="nome"></td></tr>'; }).join('') +
+  h += '<div class="ctg"><div class="card"><div class="hd"><h3>Lojas</h3><span class="sub">Nº de paletes, quem contou, quem conferiu a saída e se o crachá já foi impresso</span></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Loja</th><th class="n">Paletes</th><th>Contou</th><th>Conferiu a saída</th><th title="Marque quando o crachá da loja já foi impresso: ela sai da lista de imprimir">Crachá<br>impresso</th></tr></thead><tbody>' +
+    contLojas(d).map((l, r) => { const o = c.lojas[l] || {}, el = esc(l); return '<tr><td><b>' + el + '</b></td><td class="n"><input class="in" inputmode="numeric" style="width:80px" data-ctp="' + el + '"' + cel('L', r, 0) + ' value="' + esc(vaz(o.pal) ? '' : o.pal) + '"></td><td><input class="in" list="dlCtEq" autocomplete="off" style="width:140px" data-ctq="' + el + '"' + cel('L', r, 1) + ' value="' + esc(o.quem || '') + '" placeholder="nome"></td><td><input class="in" list="dlCtEq" autocomplete="off" style="width:140px" data-ctk="' + el + '"' + cel('L', r, 2) + ' value="' + esc(o.conf || '') + '" placeholder="nome"></td><td>' + (n_(o.pal) > 0 ? '<label class="ctimp"><input type="checkbox" tabindex="-1" data-cti="' + el + '"' + cel('L', r, 3) + (crImpresso(c, l) ? ' checked' : '') + ' aria-label="Crachá da loja ' + el + ' já impresso">' + (!crImpresso(c, l) && n_((c.crImp || {})[l]) > 0 ? ' <span class="st w" title="A contagem mudou depois de imprimir: o crachá velho diz outro número de paletes">era ' + nf(n_(c.crImp[l]), 0) + '</span>' : '') + '</label>' : '') + '</td></tr>'; }).join('') +
     '</tbody></table></div></div><div>' +
     (() => { let r = -1; return c.viagens.map((v, k) => '<div class="card" style="margin-bottom:14px"><div class="hd"><h3>' + (k + 1) + 'ª viagem</h3><span class="sub">Caminhão (placa ou motorista) e as lojas que ele levou</span><div class="r"><button class="bt sm" data-ctaddc="' + k + '">+ Caminhão</button>' + (k >= CONT_VIAGENS && v.every(x => !x.cam && !x.lojas) ? ' <button class="bt sm" data-ctdelv="' + k + '">Tirar viagem</button>' : '') + '</div></div><div class="bd">' +
       v.map((x, j) => { const ls = lojasDoTexto(x.lojas), pal = ls.reduce((a, l) => a + n_((c.lojas[l] || {}).pal), 0); r++;
@@ -68,7 +72,7 @@ $('v-contagem').addEventListener('keydown', e => {
 // teclado: ↑ ↓ Enter mudam de linha; ← → mudam de coluna (no começo/fim do texto)
 $('v-contagem').addEventListener('keydown', e => {
   const t = e.target; if (!t.dataset || !t.dataset.g) return;
-  let r = Number(t.dataset.r), c = Number(t.dataset.c); const fim = t.selectionStart === undefined || t.selectionStart === null || t.selectionEnd === t.value.length, ini = t.selectionStart === 0 && t.selectionEnd === 0 || (t.selectionStart === 0 && t.selectionEnd === t.value.length);
+  let r = Number(t.dataset.r), c = Number(t.dataset.c); const fim = t.selectionStart === undefined || t.selectionStart === null || t.selectionEnd === t.value.length, ini = t.type === 'checkbox' || t.selectionStart === 0 && t.selectionEnd === 0 || (t.selectionStart === 0 && t.selectionEnd === t.value.length);
   if (e.key === 'ArrowDown' || e.key === 'Enter') r++; else if (e.key === 'ArrowUp') r--; else if (e.key === 'ArrowRight' && fim) c++; else if (e.key === 'ArrowLeft' && ini) c--; else return;
   const alvo = document.querySelector('#v-contagem [data-g="' + t.dataset.g + '"][data-r="' + r + '"][data-c="' + c + '"]'); if (!alvo) return;
   e.preventDefault(); ctFoco = { g: t.dataset.g, r, c }; alvo.focus(); if (alvo.select) alvo.select();
@@ -114,6 +118,7 @@ $('v-contagem').addEventListener('change', e => {
   if (!t.dataset.g) ctFoco = null;
   if (t.id === 'ctDia') { turnoEmDia(); contTurno = S.turno; contData = t.value || S.turno; desenhar(); return; }   // o dia escolhido à mão vale, mesmo se o relógio virou
   const virou = ctVirou(), c = contDia(contData, true); if (contData === S.turno) contMarcar(); if (virou && t.dataset.cff !== undefined) { desenhar(); return; }
+  if (t.dataset.cti !== undefined) { crMarcar(contData, [t.dataset.cti], t.checked); salvar(); desenhar(); return; }
   if (t.id === 'ctTodos') { if (!t.value) return; contLojas(contData).forEach(l => { const o = c.lojas[l] = c.lojas[l] || {}; if (n_(o.pal) > 0 && !o.quem) o.quem = t.value; }); salvar(); desenhar(); aviso(t.value + ' marcado nas lojas com paletes que estavam sem nome.'); return; }
   if (t.dataset.ctp !== undefined) { const v = numV(t.value); if (v !== '' && !(/^\d+$/.test(t.value.trim()) && v >= 0)) { aviso('Paletes: só número inteiro.', 'bad'); desenhar(); return; }   // F-210: "1e3" não vira 1000
     if (v > 40) aviso('Loja ' + t.dataset.ctp + ' com ' + v + ' paletes: confira, é muito.', 'bad');
@@ -146,8 +151,11 @@ $('v-contagem').addEventListener('click', async e => {
     salvar(); desenhar();
     if (b.dataset.ctdelv === undefined) { const k = b.id === 'ctAddV' ? c.viagens.length - 1 : Number(b.dataset.ctaddc), n = document.querySelector('#v-contagem [data-ctc="' + k + '.' + (b.id === 'ctAddV' ? 0 : c.viagens[k].length - 1) + '"]'); if (n) n.focus(); } return; }
   if (b.id === 'ctCracha') { const c = contDia(contData, true), nome = $('ctConf').value.trim(), lj = $('ctCrLoja').value; c.confCracha = nome; salvar();
-    const ls = contLojas(contData).filter(l => n_((c.lojas[l] || {}).pal) > 0 && (lj === '*' || l === lj)); if (!ls.length) { aviso('Nenhuma loja com paletes contados.', 'bad'); return; }
-    const doc = crachasPdf(contData, ls, nome); if (doc) await baixarArquivo('CRACHAS_PALETES_' + (lj === '*' ? '' : 'LOJA_' + lj + '_') + contData.split('-').reverse().join('-') + '.pdf', doc.output('arraybuffer')); return; }
+    const ls = contLojas(contData).filter(l => n_((c.lojas[l] || {}).pal) > 0 && (lj === '*' ? !crImpresso(c, l) : l === lj)); if (!ls.length) { aviso('Nenhuma loja com paletes contados.', 'bad'); return; }
+    const doc = crachasPdf(contData, ls, nome); if (doc && await baixarArquivo('CRACHAS_PALETES_' + (lj === '*' ? '' : 'LOJA_' + lj + '_') + contData.split('-').reverse().join('-') + '.pdf', doc.output('arraybuffer')) && !(typeof acSoVerAgora === 'function' && acSoVerAgora())) {
+      crMarcar(contData, ls, true); salvar(); desenhar(); aviso('Crachás salvos. ' + (ls.length > 1 ? 'As ' + ls.length + ' lojas ficaram marcadas como impressas' : 'A loja ' + ls[0] + ' ficou marcada como impressa') + '. Se a impressora falhar, desmarque na tabela.'); }
+    return; }
+  if (b.id === 'ctCrLimpa') { crMarcar(contData, Object.keys((contDia(contData, true).crImp) || {}), false); salvar(); desenhar(); const n = $('ctCracha'); if (n) n.focus(); aviso('Todas as lojas voltaram para a lista de imprimir.'); return; }
   if (b.id === 'ctCam') { const doc = gerarPdf([folhaCamara(contData)], 'p'); if (doc) await baixarArquivo('PALETES_POR_CAMARA_' + contData.split('-').reverse().join('-') + '.pdf', doc.output('arraybuffer')); return; }
   if (b.id !== 'ctPdf') return;
   const doc = gerarPdf([folhaContagem(contData)], 'p'); if (doc) await baixarArquivo('CONTAGEM_DE_PALETES_' + contData.split('-').reverse().join('-') + '.pdf', doc.output('arraybuffer'));

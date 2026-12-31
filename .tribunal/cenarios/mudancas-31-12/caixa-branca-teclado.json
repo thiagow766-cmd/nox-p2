@@ -1,0 +1,20 @@
+{ "nome": "Caixa branca só com teclado", "objetivo": "Na Pesagem, a tecla B deixa só o peso líquido; Enter segue a coluna, F5 não perde, Ctrl+Z e Desfazer devolvem o peso bruto guardado",
+"tela": "#peso", "prep": "amostra",
+"passos": [
+{"js": "const G=linhasPeso(); window.__k=G[0].linhas[0].k; window.__k2=G[0].linhas[1].k; window.__cod=G[0].linhas[0].cod", "nome": "anota os dois primeiros lotes"},
+{"focar": "#v-peso [data-col='H']"},
+{"digitar": "210,5"}, {"tecla": "Enter"}, {"esperar": 200},
+{"tecla": "ArrowUp", "conferir": {"js": "document.activeElement.dataset.pk===__k && S.peso[__k].H===210.5"}},
+{"tecla": "b", "conferir": {"janela": {"contem": "Caixa branca em quais lojas"}}},
+{"tecla": "Tab"}, {"tecla": "Enter"}, {"esperar": 250, "conferir": {"js": "document.activeElement.dataset.pk===__k && document.activeElement.dataset.col==='N' && document.activeElement.value===''"}},
+{"esperar": 50, "conferir": {"js": "S.peso[__k].cb===1 && S.peso[__k].H===210.5 && !dec(__cod).cb"}},
+{"digitar": "182,4x"}, {"tecla": "Enter", "conferir": {"aviso": {"contem": "peso líquido"}}},
+{"tecla": "Escape"}, {"digitar": "182,4"}, {"tecla": "Enter"}, {"esperar": 250, "conferir": {"js": "S.peso[__k].liq===182.4 && document.activeElement.dataset.pk===__k2 && document.activeElement.dataset.col==='H'"}},
+{"foto": "loja-com-caixa-branca"},
+{"tecla": "ArrowUp", "conferir": {"js": "document.activeElement.dataset.pk===__k && document.activeElement.dataset.col==='N'"}},
+{"recarregar": true}, {"esperar": 600, "conferir": {"js": "(()=>{const x=linhasPeso()[0].linhas[0]; return x.cb===true && x.N===182.4 && x.st==='ok' && x.cxTot===0})()"}},
+{"js": "window.__k=linhasPeso()[0].linhas[0].k; window.__cod=linhasPeso()[0].linhas[0].cod", "nome": "anota de novo depois do F5"},
+{"focar": "#v-peso [data-col='N']"},
+{"tecla": "b", "conferir": {"semJanela": true}}, {"esperar": 250, "conferir": {"js": "(()=>{const x=linhasPeso()[0].linhas[0]; return !x.cb && x.H===210.5 && document.activeElement.dataset.col==='H' && document.activeElement.value==='210,5'})()"}},
+{"tecla": "Control+z"}, {"esperar": 300, "conferir": {"js": "linhasPeso()[0].linhas[0].cb===true && linhasPeso()[0].linhas[0].N===182.4"}}
+] }

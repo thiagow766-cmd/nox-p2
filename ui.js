@@ -61,7 +61,8 @@ function chaveDe(el) {
 /** O mesmo, só para campo de preencher dentro da tela. */
 function chaveFoco(el) { return el && el !== document.body && el.closest && el.closest('main') && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) ? chaveDe(el) : null; }
 const campoNav = el => !!el && el.matches && el.matches('input:not([type=hidden]):not([type=date]):not([type=file]):not([type=radio]):not([type=range]), select') && !el.disabled && !el.readOnly && el.offsetParent !== null;
-function colunaDe(td) { let c = 0, x = td; while ((x = x.previousElementSibling)) c += x.colSpan || 1; return c; }
+function colunaDe(td) { if (td.closest('tr[data-cb]')) return 4;   // caixa branca: o Peso líquido faz o papel do Peso bruto na coluna
+  let c = 0, x = td; while ((x = x.previousElementSibling)) c += x.colSpan || 1; return c; }
 /* ↓ e Enter na última linha de uma tabela seguem para o mesmo campo na tabela seguinte da tela (Empilhador: do Unitário
    para o Peso); ↑ na primeira linha volta para a anterior (F-060, Tribunal 19/12). Só vai para campo do mesmo tipo (os
    mesmos atributos data-*), para não cair num campo de outro assunto que estiver na mesma coluna. Só nas telas da lista:
@@ -85,7 +86,7 @@ function campoOutraTabela(de, tab, col, pos, passo) {
   }
   return null;
 }
-function campoNaCelula(tr, col) { let c = 0; for (const td of tr.children) { const w = td.colSpan || 1; if (col >= c && col < c + w) { return [...td.querySelectorAll('input,select')].find(campoNav) || null; } c += w; } return null; }
+function campoNaCelula(tr, col) { if (tr.dataset.cb) return col >= 4 && col <= 9 ? tr.querySelector('input[data-col="N"]') : null; let c = 0; for (const td of tr.children) { const w = td.colSpan || 1; if (col >= c && col < c + w) { return [...td.querySelectorAll('input,select')].find(campoNav) || null; } c += w; } return null; }
 /* Sair de um campo grava o que foi digitado e pode redesenhar a tela antes de o cursor chegar aonde a pessoa mandou
    (Tab, Shift+Tab, clique, setas): o destino some da tela e o cursor ficava perdido — ou outro código o levava para
    outro campo, e o que se digitava a seguir ia parar no lugar errado (era o "20012 caixas" da Pesagem, 18/12).
@@ -133,6 +134,16 @@ function levarSePerder(chaves, volta, ultimo) {
     if (!focarPrimeiro(chaves, true) && volta && !focarPrimeiro(volta, true)) focarTela();
   });
 }
+/* Digitar num campo e clicar direto num botão: sair do campo grava e redesenha a tela entre apertar e soltar o mouse, o botão
+   apertado some e o navegador joga o clique fora (a pessoa tinha de clicar de novo). O botão igual da tela nova recebe o
+   clique, uma vez só, se o mouse não saiu do lugar e nenhuma janela abriu no meio (31/12). */
+let btApertado = null;
+document.addEventListener('mousedown', e => { const b = e.button === 0 && e.target.closest && e.target.closest('main button'); btApertado = b ? { b, c: chaveDe(b), x: e.clientX, y: e.clientY } : null; }, true);
+document.addEventListener('click', () => { btApertado = null; }, true);
+document.addEventListener('mouseup', e => {
+  const A = btApertado; if (!A || !A.c || A.b.isConnected || Math.abs(e.clientX - A.x) > 6 || Math.abs(e.clientY - A.y) > 6) return;
+  setTimeout(() => { if (btApertado !== A) return; btApertado = null; if (!$('modal').hidden) return; const L = document.querySelectorAll('main ' + A.c); if (L.length === 1 && !L[0].disabled && L[0].getClientRects().length) { L[0].focus({ preventScroll: true }); L[0].click(); } });
+}, true);
 document.addEventListener('keydown', e => {
   if (e.key !== 'Tab' || e.ctrlKey || e.altKey || e.metaKey) return;
   if (!e.shiftKey) { saiuComTab = true; setTimeout(() => { saiuComTab = false; }); }

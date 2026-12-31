@@ -1,0 +1,11 @@
+{ "nome": "Caixa branca em todas as lojas", "objetivo": "O Enter marca o produto nas lojas que faltam pesar; a loja já pesada não muda; a memória de cálculo sai só com o líquido",
+"tela": "#peso", "prep": "amostra",
+"passos": [
+{"js": "const L=linhasPeso().flatMap(g=>g.linhas), a=L[0]; window.__cod=a.cod; window.__I=L.filter(x=>x.cod===a.cod).map(x=>x.k); S.peso[__I[1]]={H:150,I:5,M:25}; mudou(); desenhar()", "nome": "a segunda loja já foi pesada"},
+{"focar": "#v-peso [data-col='H']"},
+{"tecla": "b", "conferir": {"janela": {"contem": "Caixa branca em quais lojas"}}}, {"foto": "pergunta"},
+{"tecla": "Enter"}, {"esperar": 250, "conferir": {"js": "(()=>{const L=linhasPeso().flatMap(g=>g.linhas).filter(x=>x.cod===__cod); return L.filter(x=>x.cb).length===L.length-1 && !L.find(x=>x.k===__I[1]).cb && L.find(x=>x.k===__I[1]).M===25})()"}},
+{"digitar": "100+82,4"}, {"tecla": "Enter"}, {"esperar": 250, "conferir": {"js": "S.peso[__I[0]].liq===182.4"}},
+{"tecla": "b"}, {"tecla": "Escape", "conferir": {"semJanela": true}},
+{"ir": "#memoria"}, {"esperar": 400, "conferir": {"texto": {"seletor": "#v-memoria", "contem": "caixa branca (peso líquido informado)"}}}, {"foto": "memoria"}
+] }

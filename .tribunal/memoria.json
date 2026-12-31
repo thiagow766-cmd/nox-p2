@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-28T22:06:03.485Z",
+ "atualizado": "2026-12-31T19:25:48.204Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -26306,6 +26306,35 @@
     }
    ],
    "evidencia": ".tribunal/cenarios/C1-R04/folhas-caminho.json (T-155): falhava, passou a passar; 58 testes que usam Folhas passaram."
+  },
+  {
+   "id": "F-516",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Clicar num botão logo depois de digitar num campo não fazia nada: a tela era redesenhada no meio do clique",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T19:25:41.678Z",
+   "atualizado": "2026-12-31T19:25:48.204Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T19:25:41.678Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2026-12-31T19:25:48.204Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "ui.js repete o clique uma vez no botão igual quando a tela foi redesenhada entre apertar e soltar; falta o Juiz."
+    }
+   ],
+   "evidencia": "Cenário .tribunal/cenarios/mudancas-31-12/clique-depois-de-digitar.json falha na v0.29.45.2 publicada e passa na branch."
   }
  ],
  "decisoes": [
@@ -26699,6 +26728,39 @@
    "texto": "Produto com dois fornecedores na mesma noite (Peso, Unitário e peso fixo) fica num item só, com '+ 2º fornecedor' na Triagem. Do 2º saem as caixas digitadas, que enchem lojas inteiras na ordem; o resto é do 1º. Empilhador, Pallets 3D e pontos veem uma linha por fornecedor; Separação, folha e Controle de pedidos, uma linha por produto.",
    "por": "dono",
    "motivo": "Pedido de 28/12: 'tem produto que tem dois fornecedores tanto para o peso, unitários e peso fixo, só arrumar um jeito de ter os dois'. A regra da divisão foi escolhida pelo Claude e está explicada ao dono.",
+   "ref": [],
+   "rodada": "C2-R02"
+  },
+  {
+   "id": "D-035",
+   "data": "2026-12-31T19:25:41.427Z",
+   "criado": "2026-12-31T19:25:41.427Z",
+   "atualizado": "2026-12-31T19:25:41.427Z",
+   "texto": "Pesagem: produto de caixa branca vem com tudo descontado; o botão Caixa branca (ou a tecla B) deixa só o peso líquido para preencher, por produto ou por loja, sem mexer no que já foi pesado.",
+   "por": "dono",
+   "motivo": "Pedido de 31/12/2026.",
+   "ref": [],
+   "rodada": "C2-R02"
+  },
+  {
+   "id": "D-036",
+   "data": "2026-12-31T19:25:41.514Z",
+   "criado": "2026-12-31T19:25:41.514Z",
+   "atualizado": "2026-12-31T19:25:41.514Z",
+   "texto": "Contagem de paletes: loja com crachá já impresso sai da lista de impressão. O app marca sozinho depois do PDF, e a loja volta se a contagem mudar.",
+   "por": "dono",
+   "motivo": "Pedido de 31/12/2026, para não imprimir folha repetida. A volta quando a contagem muda foi escolha do Claude, explicada ao dono.",
+   "ref": [],
+   "rodada": "C2-R02"
+  },
+  {
+   "id": "D-037",
+   "data": "2026-12-31T19:25:41.597Z",
+   "criado": "2026-12-31T19:25:41.597Z",
+   "atualizado": "2026-12-31T19:25:41.597Z",
+   "texto": "Paletes por loja: só quantidade de unidade, peso, atacado, frigorífico e transferência, com total e média por loja. Sem amarração, sem o que falta e sem porcentagem.",
+   "por": "dono",
+   "motivo": "Pedido de 31/12/2026: 'não precisa de tudo isso'.",
    "ref": [],
    "rodada": "C2-R02"
   }
@@ -68422,6 +68484,121 @@
     "obs": "Feito por quem construiu a função; falta o Juiz."
    },
    "atualizado": "2026-12-28T21:32:47.299Z"
+  },
+  {
+   "id": "T-728",
+   "nome": "Pesagem: caixa branca só no teclado",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/mudancas-31-12/caixa-branca-teclado.json",
+   "criado": "2026-12-31T19:25:41.765Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T19:25:41.765Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Feito por quem construiu a função; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Feito por quem construiu a função; falta o Juiz."
+   },
+   "atualizado": "2026-12-31T19:25:41.765Z"
+  },
+  {
+   "id": "T-729",
+   "nome": "Pesagem: caixa branca em todas as lojas",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/mudancas-31-12/caixa-branca-todas.json",
+   "criado": "2026-12-31T19:25:41.847Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T19:25:41.847Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Feito por quem construiu a função; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Feito por quem construiu a função; falta o Juiz."
+   },
+   "atualizado": "2026-12-31T19:25:41.847Z"
+  },
+  {
+   "id": "T-730",
+   "nome": "Pesagem: caixa branca com o mouse",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/mudancas-31-12/caixa-branca-mouse.json",
+   "criado": "2026-12-31T19:25:41.928Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T19:25:41.928Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Feito por quem construiu a função; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Feito por quem construiu a função; falta o Juiz."
+   },
+   "atualizado": "2026-12-31T19:25:41.928Z"
+  },
+  {
+   "id": "T-731",
+   "nome": "Clique no botão logo depois de digitar",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/mudancas-31-12/clique-depois-de-digitar.json",
+   "criado": "2026-12-31T19:25:42.012Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T19:25:42.012Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Feito por quem construiu a função; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Feito por quem construiu a função; falta o Juiz."
+   },
+   "atualizado": "2026-12-31T19:25:42.012Z"
+  },
+  {
+   "id": "T-732",
+   "nome": "Contagem: crachá já impresso sai da lista",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/mudancas-31-12/cracha-ja-impresso.json",
+   "criado": "2026-12-31T19:25:42.106Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T19:25:42.106Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Feito por quem construiu a função; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Feito por quem construiu a função; falta o Juiz."
+   },
+   "atualizado": "2026-12-31T19:25:42.106Z"
   }
  ],
  "teclado": {

@@ -27,40 +27,39 @@ function blocoSepLoja(g, k, nfL) {
       .concat(g.A.length ? [sub('Pedido do atacado — separação por caixa')].concat(g.A.map(x => R([x.pre, x.gtin, comDet(x), '', nf(x.cx) + ' cx', '—', cxTxt(x.cx), q(x, ''), ''], '', { 4: 'cz' }))) : []),
     depois: obsLojaTxt(g.loja).concat(g.U.some(x => x.rep) ? ['Linha cinza = produto repetido na loja: apague as pré-transferências no sistema e lance a quantidade final numa só.'] : []).concat(nfL ? ['NF com problema no envio à SEFAZ. Conferido por: ______________________   Assinatura: ______________________'] : []) };
 }
-/* Estimativa de paletes da loja para o rodapé da Folha da balança (pedido do dono, 25/12).
-   Unitária, atacado e peso: caixas da loja ÷ (amarração × camadas). Transferência e frigorífico não vêm no pedido: usa o que
-   foi marcado na Separação (o mesmo da Contagem completa). O que falta é avisado pelo nome, nunca chutado. */
-function estimativaPaletes(l) {
-  const soma = { uni: 0, atac: 0, peso: 0 }, tem = {}, faltam = [];
+/* Paletes por loja, por tipo (dono, 31/12: "só a quantidade de paletes de peso, unidade, atacado, frigorífico e transferência, e uma
+   média"). É uma média para planejar, não a contagem: caixas da loja ÷ caixas por palete. Quando falta um número no cadastro, usa a
+   média dos outros produtos do mesmo tipo, em vez de listar o que falta (antes listava produto por produto). Frigorífico e
+   transferência não vêm no pedido: é o que foi marcado na Separação. */
+const PAL_TIPOS = [['uni', 'Unidade'], ['peso', 'Peso'], ['atac', 'Atacado'], ['frig', 'Frigorífico'], ['transf', 'Transferência']];
+const palGrupo = i => i.tipo === 'peso' || (!i.tipo && /\bKG\b/i.test(i.prod)) ? 'peso' : i.d && i.d.atac ? 'atac' : 'uni';
+/** Médias do dia por tipo: caixas por palete (P), unidades por caixa e kg por caixa. Sem nenhum do tipo, a dos outros tipos; depois a do cadastro. */
+function palMedias() {
+  const V = { uni: [], peso: [], atac: [], un: [], kg: [] }, med = L => L.length ? L.reduce((a, x) => a + x, 0) / L.length : 0;
+  itensCaixa().forEach(i => { if (i.tipo === 'nao_separar') return; if (pos(i.lay) && pos(i.alt)) V[palGrupo(i)].push(i.lay * i.alt); if (i.tipo === 'peso' && pos(i.kgcx)) V.kg.push(Number(i.kgcx)); if (i.tipo === 'unidade' && !(i.d && i.d.atac) && !pesoFixo(i) && pos(i.uncx)) V.un.push(Number(i.uncx)); });
+  const cad = Object.values(M.pal || {}).filter(p => p && pos(p.lay) && pos(p.alt)).map(p => p.lay * p.alt), geral = med(V.uni.concat(V.peso, V.atac)) || med(cad) || 50;
+  return { uni: med(V.uni) || geral, peso: med(V.peso) || geral, atac: med(V.atac) || geral, un: med(V.un) || 12, kg: med(V.kg) || 20 };
+}
+/** { uni, peso, atac, frig, transf, total } em paletes; frig e transf ficam '' quando ninguém informou. */
+function paletesLoja(l, R) {
+  R = R || palMedias(); const soma = { uni: 0, atac: 0, peso: 0 }, out = {};
   itensCaixa().forEach(i => {
-    if (!(n_(i.lojas[l]) > 0) || i.tipo === 'nao_separar') return;
-    const c = i.calc;
-    let cx = c && c.porLoja ? c.porLoja[l] : null;
-    if (i.tipo !== 'unidade' && i.tipo !== 'peso') { faltam.push(i.prod + ' (a classificar na Triagem)'); return; }
-    const g = i.tipo === 'peso' ? 'peso' : i.d && i.d.atac ? 'atac' : 'uni'; tem[g] = 1;
-    // peso antes de informar o que desceu: conta as caixas que o pedido da loja precisa, não zero
-    if (i.tipo === 'peso' && !pos(i.caixas)) { const d = c && c.aviso && c.aviso.desejo ? c.aviso.desejo[l] : 0; cx = pos(i.kgcx) && d > 0 ? Math.max(1, Math.round(d / i.kgcx)) : null; }
-    if (cx === 0) return;
-    const f = [!pos(i.lay) || !pos(i.alt) ? 'amarração' : '', cx == null || cx === undefined ? (i.tipo === 'peso' ? 'caixas ou kg da caixa' : 'Un/cx') : ''].filter(Boolean);
-    if (f.length) faltam.push(i.prod + ' (falta ' + f.join(' e ') + ')'); else soma[g] += cx / (i.lay * i.alt);
+    const ped = n_(i.lojas[l]); if (!(ped > 0) || i.tipo === 'nao_separar') return; const g = palGrupo(i), c = i.calc || {}; let cx;
+    if (i.tipo === 'peso' && !pos(i.caixas)) { const d = c.aviso && c.aviso.desejo ? c.aviso.desejo[l] : 0; cx = Math.max(1, Math.round((d > 0 && pos(i.kgcx) ? d : ped * (pos(i.kg) ? Number(i.kg) : 1)) / (pos(i.kgcx) ? i.kgcx : R.kg))); }   // antes de informar o que desceu: as caixas que o pedido da loja precisa
+    else if (c.porLoja) cx = n_(c.porLoja[l]);
+    else cx = g === 'atac' ? ped : Math.ceil(ped / (g === 'peso' ? R.kg : R.un));
+    soma[g] += cx / (pos(i.lay) && pos(i.alt) ? i.lay * i.alt : R[g]);
   });
-  (S.fora || []).filter(x => String(x.loja) === String(l)).forEach(x => faltam.push(x.prod + ' (fora da pré' + (n_(x.cx) ? ', ' + nf(n_(x.cx)) + ' cx' : '') + ')'));
-  const arred = v => Math.ceil(v - 1e-9), falta = g => faltam.length && tem[g];
-  let total = 0, incompleto = faltam.length > 0;
-  const parte = (g, rot) => { if (!tem[g]) return rot + ': 0'; const n = arred(soma[g]); total += n; return rot + ': ' + n; };
-  const partes = [parte('uni', 'unitária'), parte('atac', 'atacado'), parte('peso', 'peso')];
-  const o = (S.obs || {})[l] || {};
-  [['transf', 'transferência'], ['frig', 'frigorífico']].forEach(e => {
-    const q = o.q || {}, pal = n_(q[e[0] + '.pal']), cx = n_(q[e[0] + '.cx']), marcadoPal = obsTem(o[e[0]], 'pal'), marcadoCx = obsTem(o[e[0]], 'cx');
-    if (!marcadoPal && !marcadoCx && !pal && !cx) { partes.push(e[1] + ': não informado'); incompleto = true; return; }
-    const t = []; total += pal;
-    if (pal) t.push(nf(pal, 0)); else if (marcadoPal) { t.push('palete sem quantidade'); incompleto = true; }
-    if (cx) t.push((pal ? '+ ' : '') + nf(cx, 0) + ' caixa(s) soltas'); else if (marcadoCx) t.push('caixas soltas');
-    partes.push(e[1] + ': ' + t.join(' '));
-  });
-  estimativaPaletes.ult = { total, incompleto };
-  return ['ESTIMATIVA de paletes (só para planejar a separação, não é a contagem): ' + (incompleto ? 'pelo menos ' : 'cerca de ') + total,
-    'Por tipo — ' + partes.join(' · ')].concat(faltam.length ? ['Ficou fora da conta: ' + faltam.join('; ') + '.'] : []);
+  (S.fora || []).filter(x => String(x.loja) === String(l)).forEach(x => { const g = /\bKG\b/i.test(x.prod || '') ? 'peso' : 'uni'; soma[g] += (n_(x.cx) || Math.ceil(n_(x.un) / (g === 'peso' ? R.kg : R.un))) / R[g]; });
+  ['uni', 'peso', 'atac'].forEach(g => { out[g] = Math.ceil(soma[g] - 1e-9); });
+  const o = (S.obs || {})[l] || {}, q = o.q || {};
+  ['frig', 'transf'].forEach(g => { const n = n_(q[g + '.pal']); out[g] = n > 0 ? n : obsTem(o[g], 'pal') ? 1 : n_(q[g + '.cx']) > 0 || obsTem(o[g], 'cx') ? 0 : ''; });
+  out.total = PAL_TIPOS.reduce((a, x) => a + n_(out[x[0]]), 0); return out;
+}
+/** Rodapé da Folha da balança: uma linha só. */
+function estimativaPaletes(l, R) {
+  const P = paletesLoja(l, R); estimativaPaletes.ult = { total: P.total };
+  return ['PALETES DA LOJA (média, não é a contagem) — ' + PAL_TIPOS.map(x => x[1] + ': ' + (P[x[0]] === '' ? '—' : nf(P[x[0]], 0))).join(' · ') + ' · TOTAL: ' + nf(P.total, 0)];
 }
 /** Só os blocos da loja escolhida (quando a folha tem filtro por loja). */
 function blocosDaLoja(blocos, lj) {
@@ -81,10 +80,10 @@ const FOLHAS = {
     const N = S.nf || {}, D = dadosSeparacao().filter(g => N[g.loja] && (g.U.length || g.P.length || g.A.length || g.F.length));
     return { titulo: 'Folha de separação com NF', sub: 'NF com problema no envio à SEFAZ', blocos: D.map((g, k) => blocoSepLoja(g, k, N[g.loja])) }; } },
   bal: { nome: 'Folha da balança (todas as lojas)', ori: 'l', semFiltro: true, nota: 'Todas as lojas seguidas; uma loja nunca fica cortada entre duas páginas.', fazer() {
-    const porLoja = {}; linhasPeso().forEach(g => { porLoja[g.loja] = g.linhas.slice(); });
+    const porLoja = {}, RP = palMedias(); linhasPeso().forEach(g => { porLoja[g.loja] = g.linhas.slice(); });
     return { titulo: 'Folha da balança', sub: 'Preencha na pesagem: peso bruto, quantidade de caixas e tara do palete · na tara marque • tara do conferente, — média (azul ' + nf(mediasPal().a, 0) + ' kg / marrom ' + nf(mediasPal().m, 0) + ' kg) ou B pesado na balança do CD', blocos: ordL(porLoja).map((l, k) => ({ loja: l, titulo: 'Loja destino ' + l + ' · ' + porLoja[l].length + ' item(ns)', antes: ['Colaboradores que ajudaram: ______________________________________________'],
       cols: ['Nº pré-transf.', 'Loja', 'Cód.', 'Produto', 'Qtde pedida', 'Caixas previstas', 'Peso bruto (kg)', 'Qtd de caixas', 'Tara do palete (kg) · • — B'], w: [80, 34, 50, 0, 62, 62, 88, 70, 110], num: [4, 5], alto: 30,
-      rows: porLoja[l].sort((a, b) => a.prod < b.prod ? -1 : 1).map(x => R([x.pre, x.loja, x.cod, x.prod + (x.deQuem ? '\n' + nf(n_(x.padrao.I)) + ' cx ' + (x.forn || '1º fornecedor').toUpperCase() + x.extPad.map(e => ' + ' + nf(e.cx) + ' cx ' + e.forn.toUpperCase()).join('') : ''), nf(x.ped), x.padrao.I === '' ? '' : [x.padrao.I].concat(x.extPad.map(e => e.cx)).join(' + '), '', '', ''])), depois: estimativaPaletes(l) })) }; } },
+      rows: porLoja[l].sort((a, b) => a.prod < b.prod ? -1 : 1).map(x => R([x.pre, x.loja, x.cod, x.prod + (x.cb ? '\nCAIXA BRANCA: anotar só o peso líquido' : '') + (x.deQuem ? '\n' + nf(n_(x.padrao.I)) + ' cx ' + (x.forn || '1º fornecedor').toUpperCase() + x.extPad.map(e => ' + ' + nf(e.cx) + ' cx ' + e.forn.toUpperCase()).join('') : ''), nf(x.ped), x.padrao.I === '' ? '' : [x.padrao.I].concat(x.extPad.map(e => e.cx)).join(' + '), x.cb ? 'Líquido:' : '', x.cb ? '—' : '', x.cb ? '—' : ''])), depois: estimativaPaletes(l, RP) })) }; } },
   tara: { nome: 'Folha de tara (para preencher)', ori: 'l', nota: 'Produtos de peso com a última tara do banco como referência e uma linha em branco para anotar.', fazer() {
     const P = itens().filter(i => i.tipo === 'peso' && !semTaraItem(i));
     return { titulo: 'Folha de tara', sub: 'Cx = peso da caixa (kg) · PÇ = peças por caixa · TE = tara da embalagem em gramas por peça', blocos: [{ cols: ['Cód.', 'Produto', 'Lojas (qtde pedida)', 'Última tara no banco', 'Fornecedor', 'Cx (kg)', 'PÇ / cx', 'TE (g/pç)', 'Lojas deste fornecedor'], w: [44, 150, 150, 140, 0, 46, 42, 50, 90], num: [], alto: 26,
@@ -123,7 +122,7 @@ const FOLHAS = {
       .concat(FA.length ? [{ titulo: 'Fora da pré-transferência', cols: ['Loja', 'Produto', 'Caixas', 'Unidades', 'Lançado por'], w: [50, 0, 70, 80, 110], num: [2, 3], rows: FA.map(x => R([x.loja, x.prod, vaz(x.cx) ? '' : nf(x.cx), vaz(x.un) ? '' : nf(x.un), x.por || ''])) }] : []) }; } },
   peso: { nome: 'Pesagem (aba Peso)', ori: 'l', nota: 'A pesagem com o que já foi digitado; líquido calculado.', fazer() {
     return { titulo: 'Pré-transferência — peso', blocos: linhasPeso().map((g, k) => ({ titulo: 'Loja destino ' + g.loja, loja: g.loja, cols: ['Nº pré', 'Orig.', 'Dest.', 'Cód.', 'Produto', 'Qtde ped.', 'Peso bruto', 'Cxs', 'Peso cx', 'Pç/cx', 'Peso emb', 'Tara palete', 'Peso líquido'], w: [62, 32, 32, 44, 0, 52, 58, 34, 46, 38, 48, 56, 64], num: [5, 6, 7, 8, 9, 10, 11, 12], alto: 22,
-      rows: g.linhas.map(x => R([x.pre, x.orig, x.loja, x.cod, x.prod, nf(x.ped), vaz(x.H) ? '' : f3(x.H), [s_(x.I)].concat((x.ext || []).filter(e => n_(e.cx) > 0).map(e => nf(n_(e.cx)))).join(' + '), [vaz(x.J) ? '' : f3(x.J)].concat((x.ext || []).filter(e => n_(e.cx) > 0).map(e => f3(n_(e.pcx)))).join(' + '), s_(x.K), vaz(x.L) ? '' : f3(x.L), vaz(x.M) ? '' : f3(x.M), vaz(x.H) ? '' : f3(x.N)])) })) }; } },
+      rows: g.linhas.map(x => R([x.pre, x.orig, x.loja, x.cod, x.prod, nf(x.ped), x.cb ? 'CX BRANCA' : vaz(x.H) ? '' : f3(x.H), [s_(x.I)].concat((x.ext || []).filter(e => n_(e.cx) > 0).map(e => nf(n_(e.cx)))).join(' + '), [vaz(x.J) ? '' : f3(x.J)].concat((x.ext || []).filter(e => n_(e.cx) > 0).map(e => f3(n_(e.pcx)))).join(' + '), s_(x.K), vaz(x.L) ? '' : f3(x.L), vaz(x.M) ? '' : f3(x.M), vaz(x.H) ? '' : f3(x.N)])) })) }; } },
   nao: { nome: 'Não separar hoje', ori: 'p', nota: '', fazer() { const NS = itens(true).filter(i => i.tipo === 'nao_separar' && !i.nunca); return { titulo: 'Não separar hoje', blocos: [{ cols: ['Cód.', 'Produto', 'Qtde pedida (não separar)', 'Nº lojas'], w: [60, 0, 120, 60], num: [2, 3], rows: NS.length ? NS.map(i => R([i.cod, i.prod, somaTudo([i]), String(Object.keys(i.todas).length)])) : [R(['', 'Nenhum produto.', '', ''])] }] }; } },
   mc: { nome: 'Memória de cálculo (por loja)', ori: 'l', nota: 'Uma loja por página, no padrão antigo. Use também a tela Memória de cálculo.', fazer() { return folhaMemorias(pesoPreenchido().lojas); } },
   rn: { nome: 'Resumo para nota (peso líquido)', ori: 'p', nota: 'Nº da pré-transferência, produto e peso líquido, com total por loja.', fazer() { return folhaResumoNota(pesoPreenchido().lojas); } }
