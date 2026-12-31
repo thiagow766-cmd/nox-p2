@@ -185,9 +185,8 @@ function saidaGuardar() {
   const seg = typeof SEG !== 'undefined' && SEG.on; if (!SAIDA.gravado || semGravar || janelaParada || !S || !M || ARMAZ !== 'idb' || (seg && !SAIDA.bloco)) return;
   try {
     const L = [['S', S], ['M', M]].reduce((o, [k, v]) => { const agora = JSON.stringify(v); return agora === SAIDA.gravado[k] ? o : undoDif(JSON.parse(SAIDA.gravado[k]), JSON.parse(agora), [k], o); }, []).filter(x => !x.some); if (!L.length) return;
-    const monta = l => JSON.stringify({ criado: S.criado || 0, L: l }), cabe = t => !seg || new TextEncoder().encode(t).length <= SAIDA.bloco.length; let t = monta(L);
-    if (!cabe(t)) { const T = L.map(x => [JSON.stringify(x).length, x]).sort((a, b) => a[0] - b[0]); let n = 0; t = monta(T.filter(x => (n += x[0] * 2 + 2) < SAIDA.bloco.length - 60).map(x => x[1])); }   // lista enorme não cabe: vai o que foi digitado
-    localStorage.setItem(KEY_SAIDA, JSON.stringify(seg ? { x: b64e(saidaMistura(new TextEncoder().encode(t), SAIDA.bloco)) } : { t })); SAIDA.guardou = SAIDA.vez;
+    const t = new TextEncoder().encode(JSON.stringify({ criado: S.criado || 0, L })); if (seg && t.length > SAIDA.bloco.length) return;   // mudança enorme (um backup restaurado, por exemplo): ou vai inteira ou não vai; um pedaço deixaria o turno misturado
+    localStorage.setItem(KEY_SAIDA, JSON.stringify(seg ? { x: b64e(saidaMistura(t, SAIDA.bloco)) } : { t: new TextDecoder().decode(t) })); SAIDA.guardou = SAIDA.vez;
   } catch (e) { console.warn('Saída:', e); }
 }
 /** Ao abrir: põe de volta só o que não chegou a ser gravado, no mesmo turno, e onde ninguém mexeu depois. */
