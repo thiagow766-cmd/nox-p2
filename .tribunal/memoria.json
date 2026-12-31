@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-31T20:57:19.834Z",
+ "atualizado": "2026-12-31T21:35:39.583Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -26889,6 +26889,314 @@
    "obtido": "loja 1",
    "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-separador-7-filtro-da-loja.json passo 3 (falha de propósito)",
    "sugestao": "trocar por campo de número, ou não redesenhar o filtro a cada letra"
+  },
+  {
+   "id": "F-534",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Novo dia num PC com o app velho e internet lenta: o turno em que a equipe está trabalhando sai de todas as telas e não vai para o Histórico em PC nenhum",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T21:02:53.640Z",
+   "atualizado": "2026-12-31T21:02:53.640Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:02:53.640Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-487",
+    "F-512"
+   ],
+   "detalhe": "O PC ficou 6 dias desligado, no app publicado, com o turno 15 aberto. A pessoa entra com a internet lenta e clica em Novo dia antes de o turno 21 chegar. O app velho manda o turno vazio por cima da nuvem. A sala e a doca, já no app novo, trocam o turno 21 (157 linhas, separadores de 2 lojas, 1 lote pesado) pelo vazio e não guardam o que saiu. No código, juntar.js, jtTurno: jaGuardado compara o turno que sai com a última versão igual à da nuvem e conclui que quem mandou o turno novo já tinha fechado aquele. Aqui quem mandou fechou outro turno, o 15. O cargo expedição não tem o botão Novo dia: no roteiro a administradora liberou a Triagem para ela. O encarregado tem o botão de fábrica.",
+   "esperado": "turno com pedido ou lançamento que sai da tela vai sempre para Turnos guardados por inteiro (F-512, F-494) e a pessoa é avisada",
+   "obtido": "Turnos guardados fica com 15, 15, 16, 17, 18 e 19 nos três PCs. O aviso diz só \"O turno aberto agora é o de 21/12/2026, aberto em outro PC\". Atualizar o PC velho depois não traz o turno. Sobra uma cópia do navegador na sala (\"o turno 21/12/2026 tinha mais dados (172 registros)\"). Restaurar essa cópia leva o turno ao Histórico, não à tela.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-volta-da-folga-6-novo-dia-app-velho-perde-o-turno.json passos 55, 65, 67, 69, 70, 73 e 79, com --velha publicada (rastro: .tribunal/evidencias/20261231-205146-…/rastro.md); também o 3-novo-dia-no-app-velho.json passos 64 e 65",
+   "sugestao": "No app novo, não supor que já está guardado: conferir se o turno que sai está mesmo em Turnos guardados e, se não estiver, guardar. Isso roda na sala e na doca, então não depende de atualizar o PC velho."
+  },
+  {
+   "id": "F-535",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "PC parado há dias, na primeira troca com a nuvem depois de atualizado, devolve valores velhos por cima do que foi corrigido, em todos os PCs e sem avisar quem corrigiu",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T21:02:53.733Z",
+   "atualizado": "2026-12-31T21:02:53.733Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:02:53.733Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-487"
+   ],
+   "detalhe": "O PC já tem o app novo, mas nunca trocou com a nuvem nele, então não tem a versão de comparação. Abre sem internet e a pessoa conta uma loja num dia mais novo que o último dia da nuvem (primeira a lançar no dia 21, ou relógio 3 dias adiantado). Quando a internet volta, juntar.js, jtCadastros, compara só o último dia trabalhado (C.prefere) e, onde os dois lados são diferentes, fica com o PC parado. O conferente do dia 15 volta de CAMILO para ROGERIO e os paletes de 6 para 5.",
+   "esperado": "uma contagem nova não torna mais novos os outros dados daquele PC; o que a nuvem tem fica, e o valor diferente vai para Conferir",
+   "obtido": "sala, doca e o próprio PC com os valores velhos. Na sala, nenhum aviso; na doca, só \"chegaram mudanças de outro PC\". O valor certo fica só na cópia automática do dia, no navegador da sala.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-volta-da-folga-4-app-novo-sem-internet.json passos 47, 51, 52, 55, 56, 59, 60, 63 e 66, com --velha publicada (rastro: .tribunal/evidencias/20261231-205906-equipe-o-pc-da-neusa-…/rastro.md); relógio adiantado: 7-relogio-errado-e-backup-velho.json passos 74, 80, 81 e 83 (rastro 20261231-205051-…)",
+   "sugestao": "Sem versão de comparação, ficar com o valor da nuvem e pôr o outro em Conferir. Usar o último dia só para saber se faltam dias."
+  },
+  {
+   "id": "F-536",
+   "tipo": "falha",
+   "tela": "pontuacao",
+   "titulo": "Pontos: PC parado há dias que abre o turno sem internet muda o início da pontuação por item, e os pontos de cinco dias já fechados são refeitos pela regra antiga",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T21:02:53.824Z",
+   "atualizado": "2026-12-31T21:02:53.824Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:02:53.824Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [],
+   "detalhe": "A regra por item valia desde 15/12. O encarregado senta no PC parado, já no app novo e sem internet, faz Novo dia e carrega o pedido do dia 21 antes dos outros. ptsIniciar grava desde = 21/12 naquele PC e, na junção, esse valor ganha do 15/12. Os dias 15 a 19 voltam à regra antiga (1 pallet = 1 ponto) para todos.",
+   "esperado": "dia fechado não muda (cabeçalho de pontos.js) e o início da regra não anda para a frente por causa de um PC parado",
+   "obtido": "M.ptsItem.desde passa de 2026-12-15 para 2026-12-21. Pontos dos dias 15 a 19: antes CAMILO 0,95, KLEBER 13,9 e TOBIAS 71; depois KLEBER 61, ROGERIO 6 e TOBIAS 484. Conta à mão do conferente da loja 1: 13 itens × 0,05 + 0,3 da meta = 0,95; na regra antiga, 5 paletes + 1 da meta = 6. A sala não recebe aviso sobre os pontos.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-volta-da-folga-8-regra-dos-pontos-e-empilhador.json passos 44, 52, 56, 57 e 58, com --velha publicada (rastro: .tribunal/evidencias/20261231-205303-…/rastro.md)",
+   "sugestao": "Na junção, entre duas datas de início, ficar sempre com a mais antiga, a não ser que o administrador tenha mudado a data na tela."
+  },
+  {
+   "id": "F-537",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "App publicado: o que foi lançado sem internet some quando a internet volta e a pessoa digita a senha de novo, sem aviso",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T21:02:53.914Z",
+   "atualizado": "2026-12-31T21:02:53.914Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:02:53.914Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-487"
+   ],
+   "detalhe": "PC no app publicado, aberto sem internet. A pessoa lança o Conf. total de 2 lojas e os paletes de 2 lojas. A internet volta, a tela trava e ela entra de novo: o app velho baixa a nuvem por cima e os 4 lançamentos somem.",
+   "esperado": "o que foi lançado sem internet sobe quando ela volta",
+   "obtido": "os 4 lançamentos não estão em nenhum PC. Ficam só numa cópia no navegador do próprio PC, e o cargo expedição não abre Cadastros para restaurar. A tela diz só \"Nuvem: 5 atualização(ões) de outro PC\".",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-volta-da-folga-2-sem-internet.json passos 73 e 87, lançamentos 22 a 25 do livro, com --velha publicada (rastro: .tribunal/evidencias/20261231-205906-equipe-neusa-volta-…/rastro.md). No app novo a contagem feita sem internet chegou aos outros: 4-app-novo-sem-internet.json passo 66",
+   "sugestao": "O defeito é do app publicado: só se resolve atualizando aquele PC antes de ele trabalhar sem internet."
+  },
+  {
+   "id": "F-538",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "App novo: um Novo dia feito sem internet num PC parado troca o turno cheio da equipe por um turno vazio na tela de todo mundo",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T21:02:54.006Z",
+   "atualizado": "2026-12-31T21:02:54.006Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:02:54.006Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-512"
+   ],
+   "detalhe": "O PC já está no app novo, sem internet, com o turno 15. A pessoa clica em Novo dia e a internet volta com a equipe no turno 21. Fica o turno criado por último, mesmo vazio.",
+   "esperado": "turno vazio não tira da tela um turno com pedido e lançamentos",
+   "obtido": "sala e doca com 0 linhas de pedido; o Painel mostra \"Nenhum pedido importado ainda\". O turno 21 está no Histórico (157 linhas, \"estava aberto em outro PC\"), mas o aviso da sala e da doca não diz isso.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-volta-da-folga-5-novo-dia-no-app-novo.json passos 60, 67, 68, 69, 70 e 78, com --velha publicada (rastro: .tribunal/evidencias/20261231-204703-…/rastro.md, foto chefe-5-painel.png)",
+   "sugestao": "Se um dos turnos está vazio e o outro tem pedido, fica o que tem pedido. Se trocar mesmo assim, o aviso diz onde está o turno e traz o botão Abrir."
+  },
+  {
+   "id": "F-539",
+   "tipo": "falha",
+   "tela": "empilhador",
+   "titulo": "Empilhador com app velho e novo juntos: o \"Conferido\" do velho apaga a quantidade de quem desceu, e a quantidade do novo deixa o Painel do velho em branco",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T21:02:54.110Z",
+   "atualizado": "2026-12-31T21:02:54.110Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:02:54.110Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [],
+   "detalhe": "Os dois apps usam S.empQ para coisas diferentes: o novo guarda um número, o velho guarda um texto. O velho marca Conferido e o 751 vira \"q12016|751|17x22\". Depois o novo corrige quem desceu, volta o número, e o velho para em q.split.",
+   "esperado": "o que um app grava não estraga o outro",
+   "obtido": "na sala, empFalta dá 0: se o pedido aumentar, o app não avisa que falta descer. Na doca, \"TypeError: q.split is not a function\" e o Painel do dia em branco.",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-volta-da-folga-8-regra-dos-pontos-e-empilhador.json passos 69, 71, 72, 77 e 81, com --velha publicada (rastro: .tribunal/evidencias/20261231-205303-…/rastro.md, foto odair-8-painel.png)",
+   "sugestao": "Guardar a quantidade do app novo num campo com outro nome. Resolve os dois lados sem mexer no PC velho."
+  },
+  {
+   "id": "F-540",
+   "tipo": "falha",
+   "tela": "cadastros",
+   "titulo": "Banco de tara: a tara corrigida durante a folga volta em dobro quando um PC parado há dias entra na nuvem",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T21:02:54.203Z",
+   "atualizado": "2026-12-31T21:02:54.203Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:02:54.203Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-487"
+   ],
+   "detalhe": "A tara do FRIGO A foi corrigida de 1,2 para 1,5. Quando o PC parado entra, a de 1,2 volta como segunda linha do mesmo fornecedor. juntar.js reconhece a linha de tara por fornecedor, caixa, peças e embalagem; com a caixa corrigida, parece outra linha. Alta e não média porque tara errada muda peso líquido, mas não provei qual das duas o app sugere: na Triagem vale a de data mais nova (core.js, bancoDe) e no roteiro as duas têm a mesma data.",
+   "esperado": "só a tara corrigida",
+   "obtido": "FRIGO A 1,5 e FRIGO A 1,2 em todos os PCs, com o app velho ou novo, com ou sem internet",
+   "evidencia": "cenários .tribunal/cenarios/C2-R02/pessoa-volta-da-folga-1-com-internet.json passo 81, 2-sem-internet.json passo 68, 4-app-novo-sem-internet.json passo 50 e 7-relogio-errado-e-backup-velho.json passo 66, com --velha publicada (rastro: .tribunal/evidencias/20261231-210013-…, 20261231-205906-… e 20261231-205051-…)",
+   "sugestao": "Quando a nuvem já tem outra tara do mesmo fornecedor com amarração igual, pôr a linha do PC parado em Conferir em vez de somar."
+  },
+  {
+   "id": "F-541",
+   "tipo": "melhoria",
+   "tela": "painel",
+   "titulo": "Avisar que o turno aberto é de dias atrás quando o PC volta de uma folga sem internet",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T21:02:54.309Z",
+   "atualizado": "2026-12-31T21:02:54.309Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:02:54.309Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [],
+   "detalhe": "No dia 21, sem internet, o Painel abre com \"Turno de 15/12/2026\" em letra pequena e marca 7 produtos como \"do pedido de hoje\". A Contagem também abre no dia do turno velho. Nada diz que o turno tem 6 dias. É o que leva a pessoa a clicar em Novo dia ou a contar no dia errado.",
+   "esperado": "um aviso ao abrir",
+   "obtido": "só o aviso de sem internet",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-volta-da-folga-5-novo-dia-no-app-novo.json passo 56 (foto neusa-5-painel-ao-abrir.png)",
+   "sugestao": "Ao abrir com turno de mais de 1 dia e sem ter falado com a nuvem: \"Este turno é de 15/12, há 6 dias. A equipe pode estar em outro. Espere a internet antes de fazer Novo dia.\""
+  },
+  {
+   "id": "F-542",
+   "tipo": "ideia-teste",
+   "tela": "geral",
+   "titulo": "Testar: PC que voltou do app velho para o novo ficou preso na tela \"O app foi aberto em outra janela\" com uma janela só",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "testador",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T21:02:54.416Z",
+   "atualizado": "2026-12-31T21:02:54.416Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:02:54.416Z",
+     "status": "a-validar",
+     "por": "testador",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [],
+   "detalhe": "Depois do travamento do Empilhador no app velho, a doca carrega o app novo e aparece \"O app foi aberto em outra janela\", junto da tela de senha. O robô não conseguiu entrar em 30 s. Visto no roteiro e em 2 sondagens. Não achei a causa e não sei se é do app ou do robô. Por isso nadaSumiu e iguais do fim do roteiro 8 não rodaram.",
+   "esperado": "entrar com a senha",
+   "obtido": "não entrou",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/pessoa-volta-da-folga-8-regra-dos-pontos-e-empilhador.json passo 82, com --velha publicada (rastro: .tribunal/evidencias/20261231-205303-…/rastro.md)",
+   "sugestao": "repetir num navegador de verdade com o service worker ligado"
+  },
+  {
+   "id": "F-543",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "PC no app novo que abre uma vez a cópia velha e volta para a nova fica preso em 'O app foi aberto em outra janela', com uma janela só",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T21:32:07.361Z",
+   "atualizado": "2026-12-31T21:32:07.361Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:32:07.361Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    }
+   ],
+   "evidencia": ".tribunal/cenarios/C2-R02/pc-abre-copia-velha-e-volta.json"
+  },
+  {
+   "id": "F-544",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Número ainda no campo some quando a janela é fechada no X ou recarregada com o mouse (com login)",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T21:32:07.464Z",
+   "atualizado": "2026-12-31T21:32:07.464Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:32:07.464Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    }
+   ],
+   "evidencia": ".tribunal/cenarios/C2-R02/peso-no-campo-fecha-no-mouse.json"
+  },
+  {
+   "id": "F-545",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Turno fechado antes das 6h volta para a tela de todos quando outro PC, ainda com ele aberto, atualiza depois (defeito do primeiro conserto do F-534, nunca publicado)",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T21:35:39.582Z",
+   "atualizado": "2026-12-31T21:35:39.582Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:35:39.582Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    }
+   ],
+   "evidencia": ".tribunal/cenarios/C2-R02/fecha-antes-das-6-e-outro-pc-atualiza.json"
   }
  ],
  "decisoes": [

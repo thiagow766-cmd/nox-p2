@@ -135,13 +135,14 @@ function jtTurno(x) {
   }
   const cB = b && b.criado; let fica = cB && cB === t.criado ? 'aqui' : cB && cB === m.criado ? (x.confia || (t.criado || 0) > (m.criado || 0) ? 'la' : 'aqui') : (m.criado || 0) > (t.criado || 0) ? 'aqui' : 'la';
   // turno novo e vazio, aberto por quem nunca viu o turno que está cheio (app antigo, ou PC sem internet), não tira o da equipe da tela (F-535)
-  const novo = fica === 'aqui' ? m : t, cheio = fica === 'aqui' ? t : m, viu = !!cB && (fica === 'aqui' ? cB === t.criado : !!x.confia && cB === m.criado);
-  if (!viu && !x.tv && !jtTurnoCheio(novo) && jtTurnoCheio(cheio) && (String(novo.turno || '') <= String(cheio.turno || '') || (cheio === m && x.prefere === 'aqui'))) fica = fica === 'aqui' ? 'la' : 'aqui';
+  // quem fechou certo deixa a marca no turno novo; o app antigo não deixa, mas a data já está no Histórico. Fechado antes das 6h, o turno novo fica com a MESMA data (F-545)
+  const novo = fica === 'aqui' ? m : t, cheio = fica === 'aqui' ? t : m, viu = (!!cB && (fica === 'aqui' ? cB === t.criado : !!x.confia && cB === m.criado)) || (novo.fechou || []).indexOf(cheio.criado) >= 0 || (x.hist || []).indexOf(br(cheio.turno)) >= 0;
+  if (!x.tv && !jtTurnoCheio(novo) && jtTurnoCheio(cheio) && ((!viu && String(novo.turno || '') <= String(cheio.turno || '')) || (cheio === m && x.prefere === 'aqui'))) fica = fica === 'aqui' ? 'la' : 'aqui';
   // "quem fechou já guardou" só vale se quem fechou tinha visto este turno: o app antigo fecha o que está na tela DELE
   const sai = fica === 'aqui' ? t : m, jaGuardado = b && x.confia && ((sai.recs || []).length > 0 || (sai.fora || []).length > 0) && jtIgual(jtSemHora(sai), jtSemHora(b));   // quem fechou o turno só guarda o que tem pedido
   return { v: fica === 'aqui' ? m : t, disputas: [], perdeu: 0, outroTurno: true, fica, guardar: jtTurnoCheio(sai) && !jaGuardado ? sai : null };
 }
-const jtSemHora = s => jtSem(s || {}, ['mcTs', 'resp', 'turnoPerg', 'diaTinha', 'diaAntes', 'diaSobra']);
+const jtSemHora = s => jtSem(s || {}, ['fechou', 'mcTs', 'resp', 'turnoPerg', 'diaTinha', 'diaAntes', 'diaSobra']);
 /** Login e equipe. As chaves de uma pessoa andam juntas; quem foi tirado da equipe não volta por um PC atrasado. */
 function jtPessoas(x) {
   const K = ['salt', 'iter', 'dek', 'admk', 'senha'], f = o => o && Object.assign({}, o, { usuarios: (o.usuarios || []).map(u => { const c = {}; K.forEach(k => { if (u[k] !== undefined) c[k] = u[k]; }); return Object.assign(jtSem(u, K), { _chaves: c }); }) });

@@ -206,7 +206,7 @@ async function nuvemReceber(area, novas) {
     if (!tv && B.v !== undefined && f.por === eu && f.vv && (f.vv[eu] || 0) > ((B.vv || {})[eu] || 0)) f.minha = true;
     novos.push(f); }
   if (!novos.length) return 0; await nuvemVez();
-  const vai = novos.filter(f => !nuvemMes(f.k)), x = f => ({ b: f.B.v, t: f.t, confia: f.B.v !== undefined && jtDescende(f.B.vv, f.vv), prefere: f.B.prefere, tv });
+  const vai = novos.filter(f => !nuvemMes(f.k)), x = f => ({ b: f.B.v, t: f.t, confia: f.B.v !== undefined && jtDescende(f.B.vv, f.vv), prefere: f.B.prefere, tv, hist: [M].concat(vai.filter(c => c.k === 'cad').map(c => c.t)).flatMap(c => ((c || {}).hist || []).map(h => h.turno)) });
   const junta = () => vai.map(f => f.minha ? null : f.k === 'dia' ? jtTurno(Object.assign(x(f), { m: nuvemCopiaDe(S) })) : f.k === 'cad' ? jtCadastros(Object.assign(x(f), { m: nuvemCopiaDe(M) })) : jtPessoas(Object.assign(x(f), { m: nuvemCopiaDe(SEG.meta) })));
   let R; try { R = junta(); } catch (e) { NUV.mt = ''; throw e; } const semBase = (r, i) => r && vai[i].B.v === undefined && r.perdeu > 0;
   // cópia do que ficou de fora, antes de trocar qualquer coisa

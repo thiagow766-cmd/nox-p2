@@ -93,6 +93,8 @@ let M = null;   // cadastros que ficam: memória de produtos, banco de tara, pal
 function turnoHoje() { const d = new Date(); if (d.getHours() < 6) d.setDate(d.getDate() - 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 const RESP_PADRAO = (typeof window !== 'undefined' && window.NOX_RESP_TESTE) || 'Responsável';   // responsável da expedição em todas as folhas e relatórios
 function diaNovo() { return { turno: turnoHoje(), criado: Date.now(), turnoFixo: false, resp: (S && S.resp) || RESP_PADRAO, recs: [], dec: {}, peso: {}, emp: {}, fs: {}, mcTs: '' }; }
+/** O turno novo leva a marca dos que foram fechados antes dele: é como outro PC sabe que quem abriu este tinha visto o dele (F-545). */
+const turnosFechados = () => [S.criado || 0].concat(S.fechou || []).filter(Boolean).slice(0, 5);
 function cadNovo() {
   const banco = {};
   (window.SEMENTE_TARA || []).forEach(r => { const c = cod_(r[0]); (banco[c] = banco[c] || []).push({ prod: r[1], forn: r[2], cx: r[3] === null ? '' : r[3], pcs: r[4] === null ? '' : r[4], te: r[5] === null ? '' : r[5], data: r[6], lay: '', alt: '', kgcx: '' }); });
@@ -812,7 +814,7 @@ function arquivarDia() {
   if (M.hist.length > 400) M.hist = M.hist.slice(-400);
 }
 function lembrarGtin(recs) { M.gtin = M.gtin || {}; (recs || S.recs).forEach(r => { const g = cod_(r.gtin), c = cod_(r.cod); if (g && c && g !== c) M.gtin[g] = { cod: c, prod: s_(r.prod) }; }); }
-function novoDia(med) { const msg = $('msg'); if (msg) { msg.textContent = ''; msg.className = 'msg'; } if (typeof syncExpTurno === 'function') { try { syncExpTurno(); } catch (e) { console.error(e); } } if (typeof guardarTurno === 'function') guardarTurno('Novo dia'); (((M.memHist || {})[S.turno] || {}).lojas || []).forEach(g => g.itens.forEach(i => delete i.aberto)); lembrarGtin(); itens(true).forEach(i => bancarItem(S.mediasEm ? Object.assign({}, i, { kgcx: '' }) : i)); if (med && med.L && med.L.length) { try { aplicarMedias(med.L, !!med.trocar); } catch (e) { console.error(e); } } if (S.recs.length && typeof cpEnviar === 'function') { try { cpEnviar(); } catch (e) { console.error(e); } } arquivarDia(); try { guardarMemoriaDia(); } catch (e) { console.error(e); } const r = S.resp; S = diaNovo(); S.resp = r; mudou(); salvarJa(); undoZerar(); }
+function novoDia(med) { const msg = $('msg'); if (msg) { msg.textContent = ''; msg.className = 'msg'; } if (typeof syncExpTurno === 'function') { try { syncExpTurno(); } catch (e) { console.error(e); } } if (typeof guardarTurno === 'function') guardarTurno('Novo dia'); (((M.memHist || {})[S.turno] || {}).lojas || []).forEach(g => g.itens.forEach(i => delete i.aberto)); lembrarGtin(); itens(true).forEach(i => bancarItem(S.mediasEm ? Object.assign({}, i, { kgcx: '' }) : i)); if (med && med.L && med.L.length) { try { aplicarMedias(med.L, !!med.trocar); } catch (e) { console.error(e); } } if (S.recs.length && typeof cpEnviar === 'function') { try { cpEnviar(); } catch (e) { console.error(e); } } arquivarDia(); try { guardarMemoriaDia(); } catch (e) { console.error(e); } const r = S.resp, f = turnosFechados(); S = diaNovo(); S.resp = r; S.fechou = f; mudou(); salvarJa(); undoZerar(); }
 
 /* ---------- importação ---------- */
 /* Novo dia e o pedido seguinte antes das 6h: o turno novo pegava a data do que acabou de fechar, e o Controle de pedidos
