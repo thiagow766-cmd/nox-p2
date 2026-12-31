@@ -27,7 +27,7 @@ const JT_LISTAS = [
   [/^M\/pontosCfgHist$/, jtTxt, 'soma'], [/^M\/disputas$/, r => r.id, 'soma'], [/^U\/usuarios$/, r => r.id], [/^U\/log$/, jtTxt, 'soma'], [/^T$/, r => r.id]
 ];
 /* Conjuntos que só fazem sentido inteiros: misturar a caixa de uma tara com a embalagem de outra daria uma tara que não existe. */
-const JT_INTEIRO = /^S\/dec\/[^/]+\/(tara|porLoja\/[^/]+|f2\/tara)$|^M\/medias\/[^/]+$|^M\/memHist\/[^/]+$|^M\/hist\/|^M\/rend\/hist\/|^M\/cp\/|^M\/hm\/|^M\/banco\/[^/]+\/|^T\/|^U\/rec$|^U\/usuarios\/[^/]+\/_chaves$/;
+const JT_INTEIRO = /^S\/dec\/[^/]+\/(tara|porLoja\/[^/]+|f2\/tara)$|^S\/quem\/[^/]+$|^M\/medias\/[^/]+$|^M\/memHist\/[^/]+$|^M\/hist\/|^M\/rend\/hist\/|^M\/cp\/|^M\/hm\/|^M\/banco\/[^/]+\/|^T\/|^U\/rec$|^U\/usuarios\/[^/]+\/_chaves$/;
 const jtLista = p => JT_LISTAS.find(x => x[0].test(p));
 /** Linhas com chave; repetida ganha um número (duas linhas iguais continuam duas). */
 function jtPorChave(L, fn) { const o = new Map(), n = {}; (L || []).forEach(x => { const k = String(fn(x)), i = n[k] = (n[k] || 0) + 1; o.set(i > 1 ? k + '#' + i : k, x); }); return o; }
@@ -35,6 +35,7 @@ function jtPorChave(L, fn) { const o = new Map(), n = {}; (L || []).forEach(x =>
 /** C: { confia: a versão da nuvem descende da base; temBase; velha: a da nuvem está atrasada; prefere: 'aqui' | 'la' (sem base); disputas: [], perdeu: 0 } */
 function jtUm(b, m, t, p, C) {
   if (jtIgual(m, t)) return m;
+  if (/^S\/quem\/[^/]+$/.test(p) && jtObj(m) && jtObj(t) && (m.m || '') === (t.m || '')) return t;   // os dois deram o mesmo motivo: só mudam a hora e quem marcou (F-527)
   if (C.confia) { if (jtIgual(m, b)) return t; if (jtIgual(t, b)) return m; if (m === undefined) return t; if (t === undefined) return m; }   // um apagou e o outro mudou: fica a mudança
   else { if (C.temBase && jtIgual(t, b)) return m; if (t === undefined) return m; if (m === undefined) return t; }
   if (!JT_INTEIRO.test(p)) {
@@ -145,11 +146,14 @@ const jtVersao = (a, b, eu) => { const r = Object.assign({}, a || {}); Object.ke
 
 /* ---------- a disputa em português ---------- */
 const JT_EXP = { sep: 'separador', atac: 'atacado', fifo: 'FIFO', conf: 'conferente', kg: 'peso', lotes: 'lotes', cUni: 'caixas unitário', cPeso: 'caixas de peso', cTot: 'total de caixas' };
+/** S.quem: 'ns|cod|loja' (saiu da loja) · 'tipo|cod' (não separar hoje) · 'af|pedido|k|loja' (atacado). */
+function jtOndeQuem(b) { const [t, c, l, l2] = String(b || '').split('|'), i = t !== 'af' && typeof itens === 'function' ? itens(true).find(x => x.cod === c) : null, prod = i ? i.prod : 'produto ' + codTela(c || '');
+  return t === 'ns' ? 'Loja ' + l + ', por que ' + prod + ' saiu' : t === 'af' ? 'Atacado, loja ' + l2 + ' desmarcada' : 'Não separar hoje, ' + prod; }
 /** Onde foi, em palavras. Vazio: detalhe que o app calcula sozinho e não precisa de aviso. */
 function jtOnde(p) {
   const [r, a, b, c, d, e] = p.split('/'), dia = x => String(x || '').slice(8, 10) + '/' + String(x || '').slice(5, 7);
   if (r === 'S') { if (/^(peso|dec|obs|emp)$/.test(a) && typeof undoDesc === 'function') { let t = ''; try { t = undoDesc([{ p: p.split('/') }]); } catch (er) {} return t ? (a === 'peso' ? 'Pesagem: ' : 'Separação: ') + String(t).replace(/^\s+/, '') : a === 'peso' ? 'Pesagem: ' + b : ''; }
-    return { colab: 'Colaborador da loja ' + b, turno: 'Data do turno', desceu: 'Empilhador: quem desceu o produto ' + codTela(b || ''), quem: 'Motivo do item que saiu da loja', desceuMais: 'Empilhador: ressuprimento do produto ' + b, recs: 'Pedido' }[a] || ''; }
+    return { colab: 'Colaborador da loja ' + b, turno: 'Data do turno', desceu: 'Empilhador: quem desceu o produto ' + codTela(b || ''), quem: jtOndeQuem(b), desceuMais: 'Empilhador: ressuprimento do produto ' + b, recs: 'Pedido' }[a] || ''; }
   if (r !== 'M') return ''; if (a === 'exp' && b === 'dias' && d === 'L') return /^(arqs|nota|lotes)$/.test(p.split('/')[6] || '') ? '' : 'Expedição ' + dia(c) + ', loja ' + e + (p.split('/')[6] ? ' (' + (JT_EXP[p.split('/')[6]] || p.split('/')[6]) + ')' : '');
   if (a === 'contagem') return 'Contagem ' + dia(b) + (c === 'viagens' ? ', ' + (Number(d) + 1) + 'ª viagem' + (e ? ', ' + (Number(e) + 1) + 'º caminhão' : '') : c === 'fech' ? ', frigorífico' : c === 'crImp' ? ', crachá impresso da loja ' + d : c === 'confCracha' ? ', crachá de quem conferiu' : d ? ', loja ' + d : '');
   if (a === 'rend') return b === 'hist' ? 'Rendimento, cálculo salvo' : 'Rendimento'; if (a === 'div') return 'Divergências'; if (a === 'pontosCfg' || a === 'ptsItem') return 'Regra dos pontos'; if (a === 'pal') return 'Paletização, produto ' + b; if (a === 'medias') return 'Média de peso, produto ' + b; if (a === 'cargos') return 'Permissões do cargo ' + b; if (a === 'inv') return 'Inventário';
@@ -159,6 +163,7 @@ function jtOnde(p) {
 function jtValor(v) {
   if (v === undefined || v === null || v === '') return '(vazio)'; if (typeof v === 'number') return v.toLocaleString('pt-BR', { maximumFractionDigits: 3 }); if (typeof v === 'boolean') return v ? 'marcado' : 'desmarcado';
   if (typeof v !== 'object') { const L = String(v).trim().split('\n'); return L[0].slice(0, 60) + (L.length > 1 || L[0].length > 60 ? ' (e mais)' : ''); }
+  if (v.por && v.em) return nsMotivo(v).toLowerCase() || 'marcado por ' + v.por;   // S.quem
   const t = (Array.isArray(v) ? v : Object.keys(v).filter(k => !/^(id|auto|man|em|por|k)$/.test(k)).map(k => v[k])).filter(x => jtCheio(x)); if (!t.length) return '(vazio)';
   const s = t.filter(x => typeof x !== 'object').map(jtValor).join(' · '); return s ? s.slice(0, 60) : t.length + (t.length === 1 ? ' item' : ' itens');
 }

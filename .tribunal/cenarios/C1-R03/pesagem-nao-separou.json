@@ -71,11 +71,10 @@
    }
   },
   {
-   "tecla": "Tab",
-   "ate": {
+   "conferir": {
     "js": "document.activeElement.dataset.pk==='1338794|7702'&&document.activeElement.dataset.col==='H'"
    },
-   "max": 10
+   "nota": "F-520: o cursor já cai no peso do lote seguinte"
   },
   {
    "digitar": "210,3"

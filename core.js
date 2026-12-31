@@ -532,8 +532,10 @@ function gruposPeso(cod) {
 }
 /** Caixa branca (dono, 31/12): o lote vem com tudo já descontado e só o peso líquido é digitado. Vale para o produto na noite
     (S.dec[cod].cb) ou só para um lote (S.peso[k].cb: 1 = é, 0 = não é). O líquido fica em S.peso[k].liq; o bruto, as caixas e as taras
-    que já estavam digitados continuam guardados e voltam se a pessoa desfizer. */
-const ehCaixaBranca = (dg, i) => dg.cb !== undefined && dg.cb !== '' ? !!Number(dg.cb) : !!(i.d && i.d.cb);
+    que já estavam digitados continuam guardados e voltam se a pessoa desfizer.
+    F-517 (31/12): lote sem marca própria que já tem peso conta do jeito que foi pesado, e não pela marca do produto. O colega pesava a
+    loja 2 noutro PC enquanto "todas as lojas" era marcado aqui, e o peso dele saía da conta sem ninguém ver. */
+const ehCaixaBranca = (dg, i) => dg.cb !== undefined && dg.cb !== '' ? !!Number(dg.cb) : !vaz(dg.H) && vaz(dg.liq) ? false : !vaz(dg.liq) && vaz(dg.H) ? true : !!(i.d && i.d.cb);
 /** O que já foi digitado para a linha. Se estava guardado separado por transferência (ou a junção mudou), soma tudo na chave nova.
     Se só parte das transferências tinha peso, a linha fica marcada "parcial" até o peso bruto ser conferido. */
 function pesoDaLinha(pres, cod, prev) {
@@ -576,8 +578,11 @@ function linhasPeso() {
       if (soB) { prevL = cxB; if (!(i.porLoja[r.dest] && !vaz(i.porLoja[r.dest].cx))) tl = tB; }
       const dg = pesoDaLinha(G.pres, r.cod, D ? Object.fromEntries(G.pres.map(p => [p + '|' + r.cod, n_(prev[p + '|' + r.cod]) || (soB ? n_(prevB[p + '|' + r.cod]) : 0)])) : prev), padrao = { I: sem ? '' : prevL, J: tl ? tl.cx : '', K: tl && !vaz(tl.pcs) ? tl.pcs : '', L: tl && !vaz(tl.te) ? tl.te / 1000 : '' };
       const v = k2 => vaz(dg[k2]) ? padrao[k2] : dg[k2];
+      // F-518 (31/12): S.peso[k].cxv = 'caixas|caixas do 2º fornecedor' que a pessoa via quando pesou. As caixas contadas são o total do palete:
+      // se o 2º fornecedor entra (ou sai) na Triagem depois, muda de quem elas são, e não quantas são
+      const cxv = !sem && dg.cxv ? s_(dg.cxv).split('|').map(n_) : null, cxE = extPad.reduce((t, e) => t + e.cx, 0), contou = cxv && !vaz(dg.I) && !Array.isArray(dg.ext) && cxE !== cxv[1] ? Math.max(0, n_(dg.I) - cxE + cxv[1]) : v('I');
       const pal = Array.isArray(dg.pal) && dg.pal.length ? dg.pal : null;
-      const x = { k, pre, parcial: !!dg.parcial, orig: G.origs.join(' + '), loja: r.dest, cod: r.cod, gtin: r.gtin, prod: r.prod, ped: G.ped, sem, H: vaz(dg.H) ? '' : dg.H, I: v('I'), J: v('J'), K: v('K'), L: v('L'), M: pal ? somaPal(pal) : vaz(dg.M) ? '' : dg.M, pal, forn: tl && tl.forn ? s_(tl.forn).trim() : tl && tl === tB ? '2º fornecedor' : '', padrao, dg, extPad,
+      const x = { k, pre, parcial: !!dg.parcial, orig: G.origs.join(' + '), loja: r.dest, cod: r.cod, gtin: r.gtin, prod: r.prod, ped: G.ped, sem, H: vaz(dg.H) ? '' : dg.H, I: contou, J: v('J'), K: v('K'), L: v('L'), M: pal ? somaPal(pal) : vaz(dg.M) ? '' : dg.M, pal, forn: tl && tl.forn ? s_(tl.forn).trim() : tl && tl === tB ? '2º fornecedor' : '', padrao, dg, extPad,
         media: sem ? '' : ((tl && tl.forn && mediaForn(r.cod, tl.forn) || {}).cheia || (M.medias[cod_(r.cod)] || {}).cheia || '') };
       if (ehCaixaBranca(dg, i)) { x.cb = x.sem = true; x.H = vaz(dg.liq) ? '' : dg.liq; x.I = x.J = x.K = x.L = x.M = x.media = ''; x.pal = null; }   // só o líquido conta
       // outro(s) fornecedor(es) no mesmo lote (12/12): cada um com as suas caixas e a sua tara — o líquido desconta todos
@@ -597,8 +602,10 @@ function linhasPeso() {
       // valendo. Uma caixa só não se divide: pedido menor que a caixa não acusa para cima. Quem já foi acusado ou aceito pela média não repete.
       // Sem a tara do palete marcada, o líquido ainda leva o palete: para cima, desconta dois pela média antes de comparar (F-482).
       x.pedKg = G.ped * (pos(i.kg) ? Number(i.kg) : 1); x.longe = 0;
-      if (x.st === 'ok' && x.pedKg > 0) { const mp = mediasPal(), semPal = !x.sem && vaz(x.M) ? 2 * Math.max(mp.a, mp.m) : 0, alto = (x.N - semPal) / x.pedKg > LONGE.alto && x.cxTot !== 1;
-        if (alto || x.N / x.pedKg < LONGE.baixo) { x.longe = dg.okPed && dg.okPed.ped === x.pedKg ? 2 : 1; x.longePct = alto && !pos(i.kg); } }   // 1 = conferir · 2 = aceito
+      if ((x.st === 'ok' || x.st === 'fora') && x.pedKg > 0) { const mp = mediasPal(), semPal = !x.sem && vaz(x.M) ? 2 * Math.max(mp.a, mp.m) : 0, alto = (x.N - semPal) / x.pedKg > LONGE.alto && x.cxTot !== 1;
+        if (alto || x.N / x.pedKg < LONGE.baixo) { if (x.st === 'fora') x.longeFora = 1; else { x.longe = dg.okPed && dg.okPed.ped === x.pedKg ? 2 : 1; x.longePct = alto && !pos(i.kg); } } }   // 1 = conferir · 2 = aceito · longeFora = já acusado pela média (só para o aviso na hora, F-519)
+      // caixas que vieram da Triagem e mudaram depois do peso: a linha pede para conferir (o líquido já é o das caixas de agora)
+      if (cxv && !x.cb && x.st !== 'falta' && x.st !== 'neg' && vaz(dg.I) && cxv[0] > 0 && x.cxTot !== cxv[0]) { x.cxMudou = cxv[0]; x.st = 'fora'; x.longe = 0; }
       (porLoja[r.dest] = porLoja[r.dest] || []).push(x);
     });
   });
@@ -706,7 +713,7 @@ function painel() {
   const ult = M.hm.length ? M.hm[M.hm.length - 1][0] : '', visto = {};
   M.hm.slice().reverse().forEach(r => { if (r[0] === ult && r[11] && !visto[r[1]]) { visto[r[1]] = 1; const v = r[7] !== '' && Number(r[7]) !== 0 ? Number(r[7]) : Number(r[10]); alertas.push(['bad', 'Caixa mudou ' + (v > 0 ? '+' : '') + Math.round(v * 100) + '%', r[1] + ' ' + r[2], 'Conferir com o fornecedor; se for caixa nova, trocar a média (' + ult + ')']); } });
   LP.forEach(g => g.linhas.forEach(x => { const q = 'Loja ' + x.loja + ' · pré ' + x.pre + ' · ' + codTela(x.cod) + ' ' + x.prod;
-    if (x.st === 'neg') alertas.push(['bad', 'Peso líquido negativo', q, 'Conferir tara do palete, da caixa e da embalagem']); else if (x.st === 'fora') alertas.push(['warn', x.semMedia ? 'Peso estranho por caixa' : 'Peso fora de 10%', q, 'Pesar de novo ou conferir a quantidade de caixas']); else if (x.longe === 1) alertas.push(['warn', 'Peso longe do pedido', q, 'Conferir a vírgula do peso' + (x.longePct ? ', o Kg por pacote na Triagem' : '') + ' ou aceitar na Pesagem']); }));
+    if (x.st === 'neg') alertas.push(['bad', 'Peso líquido negativo', q, 'Conferir tara do palete, da caixa e da embalagem']); else if (x.st === 'fora') alertas.push(['warn', x.cxMudou ? 'Caixas mudaram depois de pesar' : x.semMedia ? 'Peso estranho por caixa' : 'Peso fora de 10%', q, 'Pesar de novo ou conferir a quantidade de caixas']); else if (x.longe === 1) alertas.push(['warn', 'Peso longe do pedido', q, 'Conferir a vírgula do peso' + (x.longePct ? ', o Kg por pacote na Triagem' : '') + ' ou aceitar na Pesagem']); }));
   grp.unidade.concat(grp.fixo).forEach(i => { const p = i.calc && i.calc.aviso ? i.calc.aviso.precisa : i.calc && i.calc.cx; const desceu = vaz(i.caixas) ? i.desc : i.caixas; if (!vaz(desceu) && p > Number(desceu)) alertas.push(['warn', 'Faltam ' + cxTxt(Math.round((p - Number(desceu)) * 100) / 100) + ' cx', i.prod, 'Conferir as caixas que desceram']); });
   grp.peso.forEach(i => { if (vaz(i.caixas) || !pos(i.kgcx)) return; const a = i.calc.aviso || {}; if (a.precisa > Number(i.caixas)) alertas.push(['warn', 'Faltam ' + (a.precisa - Number(i.caixas)) + ' cx', codTela(i.cod) + ' ' + i.prod, 'Desceram ' + Number(i.caixas) + ' de ' + a.precisa + ' caixas do pedido']); });
   const pend = []; T.forEach(i => { if (i.tipo !== 'peso' && i.tipo !== 'unidade') return; const f = faltaCadastro(i); if (f) pend.push([codTela(i.cod), i.prod, i.tipo === 'peso' ? 'Peso' : pesoFixo(i) ? 'Unitário · peso fixo' : 'Unitário', f]); });

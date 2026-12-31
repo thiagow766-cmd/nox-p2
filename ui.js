@@ -362,6 +362,15 @@ document.addEventListener('keydown', e => {
   else if (tr) { const td = [...tr.children].find(cpCelula); if (td) cod = td.textContent.trim(); }
   if (!cod) return; e.preventDefault(); copiarTexto(cod);
 });
+/* Lista "Loja": digitar "Loja 3" escolhe na primeira letra, e a tela redesenhada no meio perdia o resto (parava na loja 1, F-533, 31/12).
+   Enquanto a pessoa digita, a escolha espera 0,7 s; Enter, Tab, seta ou sair do campo valem na hora. Só listas que mudam o que a tela mostra, nunca o que grava. */
+(function () {
+  const L = '#sepLoja,#copLoja,#pesoLoja,#fLoja,#dvLoja,#cpL,#ctCrLoja'; let el = null, t = null, tecla = 0;
+  const ja = () => { clearTimeout(t); const x = el; el = null; if (x && x.isConnected) x.dispatchEvent(new Event('change', { bubbles: true })); };
+  document.addEventListener('keydown', e => { if (!e.target.matches || !e.target.matches(L)) return; if (e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) { tecla = Date.now(); if (el) { clearTimeout(t); t = setTimeout(ja, 700); } } else { tecla = 0; if (el && e.key === 'Enter') setTimeout(ja, 0); } }, true);   // Tab: quem aplica é o sair do campo, depois que o cursor já chegou no próximo
+  document.addEventListener('change', e => { if (!e.isTrusted || !e.target.matches || !e.target.matches(L) || Date.now() - tecla > 700) { if (el && e.target === el && e.isTrusted) { clearTimeout(t); el = null; } return; } e.stopImmediatePropagation(); el = e.target; clearTimeout(t); t = setTimeout(ja, 700); }, true);
+  document.addEventListener('focusout', e => { if (el && e.target === el) { clearTimeout(t); t = setTimeout(ja, 0); } }, true);
+})();
 document.addEventListener('mouseover', e => { const td = e.target.closest && e.target.closest('td'); if (!td || td.dataset.cpv) return; td.dataset.cpv = cpCelula(td) ? '1' : '0'; if (td.dataset.cpv === '1') td.classList.add('cpTd'); });
 function cpDesenhar() { const b = $('cpTog'); if (!b) return; const on = cpLigado(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.title = on ? 'Copiar código: LIGADO. Clique num código (Cód./GTIN) ou aperte Alt+C na linha para copiar. Clique aqui para desligar.' : 'Copiar código: desligado. Clique para ligar.'; document.documentElement.classList.toggle('cpOn', on); }
 if ($('cpTog')) $('cpTog').addEventListener('click', () => { try { localStorage.setItem(CP_KEY, cpLigado() ? '0' : '1'); } catch (e) {} cpDesenhar(); aviso(cpLigado() ? 'Copiar código ligado: clique num código para copiar.' : 'Copiar código desligado.'); });

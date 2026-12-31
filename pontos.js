@@ -60,7 +60,8 @@ const desceuMais = cod => (((S.desceuMais || {})[cod]) || []).filter(x => normE(
 /** Divisão dos pallets descidos de um produto: quem ressupriu fica com o que declarou; quem desceu divide o resto. */
 function divisaoDesceu(i) {
   const k = i.chave || i.cod, c = i.calc || {}, q = nomesSep((S.desceu || {})[k]), X = desceuMais(k), out = {};   // chave = item fora da pré
-  const tot = c.P && c.cx > 0 ? c.cx / c.P : 0, extra = X.reduce((a, x) => a + n_(x.p), 0), base = Math.max(0, tot - extra);
+  // pedido que aumentou depois de descer: até alguém dizer que desceu o resto, vale o que já tinha descido (F-525, 31/12)
+  const ja = empFalta(i), tot = (c.P && c.cx > 0 ? c.cx / c.P : 0) * (ja ? ja / empQtd(i) : 1), extra = X.reduce((a, x) => a + n_(x.p), 0), base = Math.max(0, tot - extra);
   q.forEach(nm => { out[nm] = (out[nm] || 0) + base / q.length; });
   X.forEach(x => { const nm = normE(x.n); out[nm] = (out[nm] || 0) + n_(x.p); });
   return { tot, extra, base, por: out };
@@ -84,7 +85,7 @@ function itensLojas(D) { const o = {}; D.forEach(g => { const u = g.U.length + g
 function nsTurno() {
   const Q = S.quem || {}, o = {};
   itens(true).forEach(i => { if (i.tipo !== 'peso' && i.tipo !== 'unidade') return; Object.keys(i.lojasExcl || {}).forEach(l => { const x = Q['ns|' + i.cod + '|' + l]; if (!x || !x.m) return;
-    const q = quemItem(l, i.cod, i.tipo === 'peso' ? 'p' : 'u'); if (q.length) o[l + '|' + i.cod] = { l, p: i.prod, m: x.m, q: q.join(', '), por: x.por }; }); });
+    const q = quemItem(l, i.cod, i.tipo === 'peso' ? 'p' : 'u'); if (q.length) o[l + '|' + i.cod] = Object.assign({ l, p: i.prod, m: x.m, q: q.join(', '), por: x.por }, i.tipo === 'peso' ? { t: 'p' } : {}); }); });
   return o;
 }
 /** Lotes de peso aceitos fora da média (autorizados) por loja. */
@@ -127,16 +128,18 @@ function pontosPeriodo(datas, opt) {
       const r = (dia.L || {})[l] || {}, pl = pallLoja(d, l), pal = pl.n;
       if (pal) { const o = lojasPal[l] = lojasPal[l] || { loja: l, pal: 0, real: 0, calc: 0, dias: 0 }; o.pal += pal; o.dias++; if (pl.real) o.real += pal; else o.calc += pal; }
       // separação (separador, atacado, FIFO e pesos): os pallets da loja são divididos pelos itens que cada um lançou (15/12; antes era em partes iguais e sem o FIFO)
-      const fn = nova || PTS.funcao !== 0, cred = {}; (fn ? ['sep', 'atac', 'fifo', 'pesos'] : ['sep', 'atac', 'pesos']).forEach(k => { const c = lerCelula(r[k]); c.nomes.forEach(n => { cred[n] = (cred[n] || 0) + (fn ? c.creditos[n] || 0 : 0); }); });
+      const fn = nova || PTS.funcao !== 0, cred = {}; (fn ? ['sep', 'atac', 'fifo', 'pesos'] : ['sep', 'atac', 'pesos']).forEach(k => { const c = lerCelula(r[k]); if (nova) { c.nomes.forEach(n => { cred[n] = cred[n] || 0; }); itensDaCelula(r[k], cred); return; }   // a mesma conta dos itens: quem estava em 3 grupos da loja contava 3 vezes (F-524, 31/12; os dias da regra antiga ficam como estão)
+        c.nomes.forEach(n => { cred[n] = (cred[n] || 0) + (fn ? c.creditos[n] || 0 : 0); }); });
       const todos = Object.keys(cred), seps = todos.filter(ok), fora = todos.filter(n => !ok(n)), totCred = seps.reduce((a, n) => a + cred[n], 0);
-      const parte = n => totCred > 0 ? cred[n] / totCred : 1 / seps.length;
+      const nc = v => nf(v, nova ? 2 : 0), parte = n => totCred > 0 ? cred[n] / totCred : 1 / seps.length;
       // regra por item (31/12): cada item separado vale; o tirado com motivo justo continua valendo, o que a pessoa não pegou não
       if (V.itSep) { const it = {}; ['sep', 'atac', 'fifo', 'pesos'].forEach(k => itensDaCelula(r[k], it));
         Object.keys(it).filter(ok).forEach(n => { const q = it[n]; pes(n).sepIt += q; gD(n, d, V.itSep * q); pes(n).dg.push({ c: 'sep', d, t: 'Loja ' + l + ': ' + nf(q, 2) + ' item(ns) separados' + vPor(V.itSep), v: V.itSep * q }); });
-        Object.values(pt.ns || {}).filter(x => String(x.l) === l).forEach(x => { const q = nomesSep(x.q), m = (NS_MOT[x.m] || [''])[0].toLowerCase(), por = x.por ? ' (marcado por ' + x.por + ')' : ''; q.filter(ok).forEach(n => { const v = x.m === 'c' ? 0 : V.itSep / q.length; gD(n, d, v);
-          pes(n).dg.push({ c: 'sep', d, t: 'Loja ' + l + ': ' + x.p + ' saiu da loja, ' + m + por + (v ? ': o item continua valendo' : ': sem o ponto do item'), v }); }); }); }
+        Object.values(pt.ns || {}).filter(x => String(x.l) === l).forEach(x => { const q = nomesSep(x.q), m = (NS_MOT[x.m] || [''])[0].toLowerCase(), por = x.por ? ' (marcado por ' + x.por + ')' : '', cel = x.t === 'p' ? 'pesos' : 'sep', mao = !!r[cel] && !celAuto(d, l, cel);   // número digitado à mão na Expedição não acompanha a Separação: vale ele, sem somar o item de novo (F-526)
+          q.filter(ok).forEach(n => { const v = x.m === 'c' || mao ? 0 : V.itSep / q.length; gD(n, d, v);
+          pes(n).dg.push({ c: 'sep', d, t: 'Loja ' + l + ': ' + x.p + ' saiu da loja, ' + m + por + (mao ? ': vale o número digitado na Expedição' : v ? ': o item continua valendo' : ': sem o ponto do item'), v }); }); }); }
       const vSep = vF(V, 'palSep', 'pal');
-      if (pal && seps.length) seps.forEach(n => { const v = pal * parte(n); pes(n).sepPal += v; gD(n, d, vSep * v); pes(n).dg.push({ c: 'sep', d, t: 'Loja ' + l + ': ' + nf(pal, 0) + ' pallet(s) ' + (pl.real ? 'contados' : 'pela amarração') + (seps.length > 1 ? (totCred > 0 ? ' × ' + nf(cred[n], 0) + ' de ' + nf(totCred, 0) + ' itens da loja' : ' ÷ ' + seps.length + ' pessoas') + ' (' + seps.map(x => x + (totCred > 0 ? ' ' + nf(cred[x], 0) : '')).join(', ') + ')' : '') + vPor(vSep, 'por pallet'), v: vSep * v }); });
+      if (pal && seps.length) seps.forEach(n => { const v = pal * parte(n); pes(n).sepPal += v; gD(n, d, vSep * v); pes(n).dg.push({ c: 'sep', d, t: 'Loja ' + l + ': ' + nf(pal, 0) + ' pallet(s) ' + (pl.real ? 'contados' : 'pela amarração') + (seps.length > 1 ? (totCred > 0 ? ' × ' + nc(cred[n]) + ' de ' + nc(totCred) + ' itens da loja' : ' ÷ ' + seps.length + ' pessoas') + ' (' + seps.map(x => x + (totCred > 0 ? ' ' + nc(cred[x]) : '')).join(', ') + ')' : '') + vPor(vSep, 'por pallet'), v: vSep * v }); });
       if (pal && !seps.length) perdidos.push({ d, l, pal, o: 'Separação', m: fora.length ? 'nome(s) fora da lista da equipe: ' + fora.join(', ') : 'nenhum separador lançado na Expedição' });
       else if (pal && fora.length) perdidos.push({ d, l, pal: 0, o: 'Separação', m: 'não contou para ' + fora.join(', ') + ' (fora da lista da equipe); os pallets ficaram com ' + seps.join(', ') });
       // conferência da saída: conferente de unidades e conferente total dividem os pallets da loja (15/12; antes o de unidades ficava sem nada)

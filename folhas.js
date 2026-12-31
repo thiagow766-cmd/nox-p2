@@ -5,9 +5,9 @@ let LOGO_PNG = null;
 const R = (c, cls, cel) => ({ c, cls, cel });   // cel = estilo por célula: 'alt' (destaque) ou 'cz' (cinza)
 /** Quantidade na folha de separação (pedido do dono, 25/12): alterada em destaque e o pedido do sistema em cinza ao lado;
     sem alteração, só o pedido em cinza. */
-function qtdSep(ped, fin) {
+function qtdSep(ped, fin, u) { u = ' ' + (u || 'un');   // F-514: produto de peso fixo é pedido em kg
   const mudou = fin !== '' && fin != null && (ped === '' || Number(fin) !== Number(ped));
-  return { a: mudou ? nf(fin) + ' un' : '', p: ped === '' ? '—' : nf(ped) + ' un', cel: mudou ? { 3: 'alt', 4: 'cz' } : { 4: 'cz' } };
+  return { a: mudou ? nf(fin) + u : '', p: ped === '' ? '—' : nf(ped) + u, cel: mudou ? { 3: 'alt', 4: 'cz' } : { 4: 'cz' } };
 }
 /** F-144: o "não separar" do produto vale para o pedido inteiro, inclusive loja que já tinha sido tirada antes. */
 const somaTudo = L => somaPedido(L.map(i => Object.assign({}, i, { total: Object.values(i.todas).reduce((a, v) => a + n_(v), 0) })));
@@ -21,7 +21,7 @@ function blocoSepLoja(g, k, nfL) {
   return { pag: k > 0, loja: g.loja, titulo: 'Loja destino ' + g.loja + (nfL ? ' · NF nº ' + (nfL.nf || '____________') : '') + ' · ' + tituloLoja(g),
     antes: ['Separaram (unidades e atacado): ' + (equipeSep(g.loja, 'u').join(', ') || L), 'Conf. unid.: ' + (nomesSep((S.confU || {})[g.loja]).join(', ') || '____________________') + '     Conf. total: ' + (nomesSep((S.confT || {})[g.loja]).join(', ') || '____________________')].concat(g.P.length ? ['Separaram o peso: ' + (equipeSep(g.loja, 'p').join(', ') || L)] : []),
     cols: ['Nº pré-transf.', 'GTIN', 'Produto', 'Qtde ALTERADA', 'Pedido', 'Un/cx', 'Caixas', col7, 'Conferido (conferente)'], w: [78, 84, 0, 64, 56, 40, 46, 80, 80], num: [3, 4, 5, 6], alto: 22,
-    rows: (g.extra ? [sub('Sem itens no pedido de hoje — o que puxar está embaixo (frigorífico, transferência e observação)')] : []).concat(g.U.map(x => { const t = qtdSep(x.ped, x.fin); return R([x.pre, x.gtin, comDet(x), t.a, t.p, String(x.un), String(x.cx), q(x, ''), ''], x.rep ? 'pz' : '', t.cel); }))
+    rows: (g.extra ? [sub('Sem itens no pedido de hoje — o que puxar está embaixo (frigorífico, transferência e observação)')] : []).concat(g.U.map(x => { const t = qtdSep(x.ped, x.fin, x.u); return R([x.pre, x.gtin, comDet(x), t.a, t.p, String(x.un), String(x.cx), q(x, ''), ''], x.rep ? 'pz' : '', t.cel); }))
       .concat(g.P.length ? [sub('Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)')].concat(g.P.map(x => R([x.pre, x.gtin, comDet(x), '', x.ped, '—', x.junto ? 'junto' : x.cx == null ? '—' : String(x.cx), q(x, '-'), '-'], 'pz'))) : [])
       .concat(g.F && g.F.length ? [sub('Fora da pré-transferência — item forçado (sem nº de pré)')].concat(g.F.map(x => { const t = qtdSep('', x.fin); return R(['sem pré', x.gtin, x.prod, t.a, t.p, String(x.un || '—'), String(x.cx), q(x, ''), ''], '', t.cel); })) : [])
       .concat(g.A.length ? [sub('Pedido do atacado — separação por caixa')].concat(g.A.map(x => R([x.pre, x.gtin, comDet(x), '', nf(x.cx) + ' cx', '—', cxTxt(x.cx), q(x, ''), ''], '', { 4: 'cz' }))) : []),
