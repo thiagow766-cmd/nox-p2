@@ -136,7 +136,7 @@ function unCaixa(i, l) { const D = i.calc && i.calc.dois; if (!D) return pos(i.u
 /** Aceite e recusa de "Alterados" valiam para a divisão de antes: a loja volta para "a decidir". */
 function soltarAlter(d) { Object.keys(d.aj || {}).forEach(l => { const o = d.aj[l]; if (!jtObj(o)) return; if (o.rec) { o.c = o.cAnt || 0; delete o.rec; delete o.cAnt; } delete o.ace; if (!o.d && !o.ex && vaz(o.fix) && !o.c && vaz(o.lay)) delete d.aj[l]; }); }
 function ligarF2(c) { const d = dec(c); if (d.f2) return; d.f2 = f2Vazio(); soltarAlter(d); }
-function tirarF2(c) { const d = dec(c); if (!d.f2) return; delete d.f2; soltarAlter(d); ['emp', 'empQ', 'desceu', 'desceuMais'].forEach(m => { if (S[m]) delete S[m][c + F2_SUF]; }); }
+function tirarF2(c) { const d = dec(c); if (!d.f2) return; delete d.f2; soltarAlter(d); ['emp', 'empQ', 'desceuQ', 'desceu', 'desceuMais'].forEach(m => { if (S[m]) delete S[m][c + F2_SUF]; }); }
 /** Trocou o nome do fornecedor: os números digitados eram do outro. Se o app conhece o novo, entram os dele. Devolve o que dizer. */
 function trocouForn(c, o, forn) {
   const i = achar(c); if (!i || !normForn(forn)) return ''; const sabe = fornSabe(i, forn);

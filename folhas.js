@@ -187,14 +187,15 @@ function empFora() {
   return Object.values(out).map(o => { const P = pos(o.lay) && pos(o.alt) ? o.lay * o.alt : null, c = { cx: o.cx || null, P: P && o.cx ? P : null, n: 0, rest: 0 }; if (c.P) { c.n = Math.floor(o.cx / P); c.rest = o.cx % P; } return Object.assign(o, { calc: c }); });
 }
 /* Só uma pessoa desce o produto (dono, 31/12): quem está em "Quem desceu" já diz que o produto está feito, e a caixinha "Conferido" saiu.
-   S.empQ[produto] = quanto havia para descer quando o nome foi anotado. Se depois o pedido AUMENTA, o produto volta a ficar pendente, com aviso. */
+   (Não é o S.empQ: o app até a v0.29.45 guarda ali a marca "Conferido", e um número quebrava a tela dele; F-537.)
+   S.desceuQ[produto] = quanto havia para descer quando o nome foi anotado. Se depois o pedido AUMENTA, o produto volta a ficar pendente, com aviso. */
 const empItem = k => itensCaixa().concat(empFora()).find(i => (i.chave || i.cod) === k);
 const empQtd = x => x.chave ? n_(x.cx) || n_(x.un) : x.tipo === 'unidade' ? n_((soDividido(x).calc || {}).cx) : n_(x.total);
 const empUn = x => x.chave ? (n_(x.cx) ? 'cx' : 'un') : x.tipo === 'unidade' ? 'cx' : unid(x);
 const empNomes = x => { const k = x.chave || x.cod; return [...new Set(nomesSep((S.desceu || {})[k]).concat(desceuMais(k).map(r => normE(r.n))))].join(', '); };
 /** Quanto tinha descido, se o pedido aumentou depois (0 = está certo). */
-const empFalta = x => { const q = (S.empQ || {})[x.chave || x.cod]; return typeof q === 'number' && q > 0 && empQtd(x) > q + 1e-6 && empNomes(x) ? q : 0; };
-function empAnotar(k) { const x = empItem(k); S.empQ = S.empQ || {}; if (x && empNomes(x)) S.empQ[k] = empQtd(x); else delete S.empQ[k]; }
+const empFalta = x => { const q = (S.desceuQ || {})[x.chave || x.cod]; return typeof q === 'number' && q > 0 && empQtd(x) > q + 1e-6 && empNomes(x) ? q : 0; };
+function empAnotar(k) { const x = empItem(k); S.desceuQ = S.desceuQ || {}; if (x && empNomes(x)) S.desceuQ[k] = empQtd(x); else delete S.desceuQ[k]; }
 const empOk = x => !!empNomes(x) && !empFalta(x);
 /** Produtos do Empilhador com quem desceu anotado, com os itens fora da pré: o mesmo número no menu, na tela, no Painel e na conferência do fim do turno (F-370, 26/12). */
 function empConta() { const L = itensCaixa().filter(i => i.tipo === 'unidade' || i.tipo === 'peso').concat(empFora()); return { tot: L.length, ok: L.filter(empOk).length, mais: L.filter(empFalta).length }; }

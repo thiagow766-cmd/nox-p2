@@ -149,7 +149,7 @@ async function abrir(opts) {
   page.on('pageerror', e => reg.erros.push(String(e.message || e).slice(0, 300)));
   page.on('console', m => { if (m.type() === 'error') reg.console.push(m.text().slice(0, 300)); });
   page.on('requestfailed', r => { const h = (() => { try { return new URL(r.url()).hostname; } catch (e) { return ''; } })(); if (!PRODUCAO.test(h) && !r.url().startsWith(CDN)) reg.falhasRede.push(r.url().slice(0, 120) + ' — ' + ((r.failure() || {}).errorText || '')); });
-  page.on('dialog', d => { reg.dialogos.push(d.type() + ': ' + d.message().slice(0, 200)); d.dismiss().catch(() => {}); });
+  page.on('dialog', d => { reg.dialogos.push(d.type() + ': ' + d.message().slice(0, 200)); if (d.type() === 'beforeunload') { setTimeout(() => d.accept().catch(() => {}), 400); return; } d.dismiss().catch(() => {}); });
   let arquivosPendentes = null;
   page.on('filechooser', async fc => { reg.arquivos.push('abriu a escolha de arquivo' + (arquivosPendentes ? ' → ' + arquivosPendentes.map(f => path.basename(f)).join(', ') : ' (nenhum arquivo preparado)')); try { await fc.setFiles(arquivosPendentes || []); } catch (e) { /* janela já fechou */ } arquivosPendentes = null; });
   // o mouse de quem usa só o teclado fica parado de lado (ver pararMouse)

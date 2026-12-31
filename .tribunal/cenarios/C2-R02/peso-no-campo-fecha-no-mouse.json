@@ -1,0 +1,131 @@
+{
+ "nome": "Peso digitado e a janela recarregada com o mouse antes de gravar",
+ "objetivo": "F-544: com a gravação lenta (250 ms), o que está no campo não pode sumir ao fechar no X ou recarregar com o mouse. No app publicado some.",
+ "inicio": "2026-12-15T20:00:00-03:00",
+ "equipe": [
+  "TOBIAS",
+  "ROGERIO",
+  "KLEBER",
+  "CAMILO"
+ ],
+ "pcs": {
+  "sala": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 800
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const o=segFechar;segFechar=async x=>{await new Promise(r=>setTimeout(r,250));return o(x)};return true})()",
+   "nota": "PC lento para gravar"
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "[data-kg=\"10\"]"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "250,5"
+  },
+  {
+   "pc": "sala",
+   "faz": "recarregar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((M.exp.dias['2026-12-15']||{L:{}}).L['10']||{}).kg;if(v!==250.5)throw new Error('VEIO '+JSON.stringify(v));return true})()",
+   "nota": "o peso da loja 10 ficou"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 800
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const o=segFechar;segFechar=async x=>{await new Promise(r=>setTimeout(r,250));return o(x)};return true})()",
+   "nota": "PC lento para gravar"
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "[data-kg=\"11\"]"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "250,5"
+  },
+  {
+   "pc": "sala",
+   "faz": "recarregar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((M.exp.dias['2026-12-15']||{L:{}}).L['11']||{}).kg;if(v!==250.5)throw new Error('VEIO '+JSON.stringify(v));return true})()",
+   "nota": "o peso da loja 11 ficou"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 800
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const o=segFechar;segFechar=async x=>{await new Promise(r=>setTimeout(r,250));return o(x)};return true})()",
+   "nota": "PC lento para gravar"
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "[data-kg=\"14\"]"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "250,5"
+  },
+  {
+   "pc": "sala",
+   "faz": "recarregar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((M.exp.dias['2026-12-15']||{L:{}}).L['14']||{}).kg;if(v!==250.5)throw new Error('VEIO '+JSON.stringify(v));return true})()",
+   "nota": "o peso da loja 14 ficou"
+  }
+ ]
+}

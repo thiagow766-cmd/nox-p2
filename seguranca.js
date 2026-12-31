@@ -292,7 +292,7 @@ function segMostrarCodigo(codigo) {
 async function segAtivar(nome, senha) {
   const r = await segCriarMeta(nome, senha);
   SEG.meta = r.meta; await segAtivarSessao({ user: r.user, dekRaw: r.dekRaw, admkRaw: r.admkRaw }); segLog('ativou o login');
-  try { localStorage.removeItem(KEY_DIA); localStorage.removeItem(KEY_CAD); } catch (e) {}   // nada em texto puro na reserva
+  try { localStorage.removeItem(KEY_DIA); localStorage.removeItem(KEY_CAD); } catch (e) {} saidaTira(); await saidaBloco();   // nada em texto puro na reserva
   salvarJa(); await _gravando;
   if (typeof bkCifrarCopias === 'function') await bkCifrarCopias();
   if (typeof turnosLer === 'function') await turnosGravar(await turnosLer());

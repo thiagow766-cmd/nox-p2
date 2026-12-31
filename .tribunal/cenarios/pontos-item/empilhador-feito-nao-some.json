@@ -74,11 +74,11 @@
    "esperar": 400
   },
   {
-   "mostrar": "$('toast').textContent+' | '+$('nEmp').textContent+' | '+JSON.stringify([S.desceu,S.empQ])"
+   "mostrar": "$('toast').textContent+' | '+$('nEmp').textContent+' | '+JSON.stringify([S.desceu,S.desceuQ])"
   },
   {
    "conferir": {
-    "js": "$('nEmp').textContent==='1/13'&&/Já desceram: 1 de 13/.test($('v-empilhador').textContent)&&painel().passos[2].det.startsWith('1 de 13')&&!S.desceu['529433']&&!(S.empQ||{})['529433']"
+    "js": "$('nEmp').textContent==='1/13'&&/Já desceram: 1 de 13/.test($('v-empilhador').textContent)&&painel().passos[2].det.startsWith('1 de 13')&&!S.desceu['529433']&&!(S.desceuQ||{})['529433']"
    }
   },
   {
@@ -110,7 +110,7 @@
   },
   {
    "conferir": {
-    "js": "$('nEmp').textContent==='2/13'&&/Já desceram: 2 de 13/.test($('v-empilhador').textContent)&&painel().passos[2].det.startsWith('2 de 13')&&S.empQ['1120924']>0"
+    "js": "$('nEmp').textContent==='2/13'&&/Já desceram: 2 de 13/.test($('v-empilhador').textContent)&&painel().passos[2].det.startsWith('2 de 13')&&S.desceuQ['1120924']>0"
    }
   },
   {

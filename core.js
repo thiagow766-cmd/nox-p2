@@ -116,7 +116,6 @@ async function idbGravar(pares) { if (janelaPerdeu()) return; const db = _db || 
 let SALVO_EM = 0;   // quando o turno que abriu foi gravado pela última vez (vai junto com ele no banco): o vigia do backup só fala de sumiço se a cópia for mais nova (F-446, 26/12)
 async function carregar() {
   let dia = null, cad = null, veioDoLs = false;
-  janelaTomarVez();
   try { const r = await idbLer(['dia', 'cad', 'seg', 'salvo']); SALVO_EM = Number(r.salvo) || 0; dia = r.dia || null; cad = r.cad || null; ARMAZ = 'idb';
     if (r.seg && typeof segLoginInicial === 'function') { await segLoginInicial(r.seg); dia = await segAbrir(dia); cad = await segAbrir(cad); } }
   catch (e) { if (typeof SEG !== 'undefined' && SEG.on) throw e; console.warn('IndexedDB indisponível, usando localStorage:', e); ARMAZ = 'ls'; }
@@ -125,6 +124,7 @@ async function carregar() {
   if (!S || !Array.isArray(S.recs)) { S = diaNovo(); S.criado = 0; SALVO_EM = 0; }   // criado 0 = o app abriu sem turno (não foi um Novo dia): o vigia do backup confere se algo sumiu
   if (!M || !M.banco) M = cadNovo();
   ['peso', 'emp', 'fs', 'dec'].forEach(k => { if (!S[k]) S[k] = {}; });
+  await saidaVoltar();
   if (ARMAZ === 'idb' && veioDoLs) {   // migração: grava no IndexedDB e só então libera o localStorage
     try { await idbGravar({ dia: S, cad: M }); localStorage.removeItem(KEY_DIA); localStorage.removeItem(KEY_CAD); console.info('NOX P2: dados levados do localStorage para o IndexedDB.'); }
     catch (e) { console.warn('Migração para o IndexedDB falhou; fica no localStorage:', e); ARMAZ = 'ls'; }
@@ -137,6 +137,7 @@ const KEY_JANELA = 'noxp2-janela' + NS_, JANELA_ID = Date.now() + '-' + Math.ran
 let janelaParada = false, janelaTV = location.hash === '#tv';   // aberta pelo atalho do Modo TV
 const emModoTV = () => janelaTV || (typeof TV !== 'undefined' && !!TV.on);
 function janelaTomarVez() { if (janelaTV) { janelaParada = true; return; } try { localStorage.setItem(KEY_JANELA, JANELA_ID); janelaParada = false; } catch (e) {} }
+janelaTomarVez();   // já aqui, antes dos outros arquivos: a nuvem grava o selo ao carregar e, sem a vez, achava que a página anterior era outra janela e prendia o PC no aviso (F-543)
 function janelaPerdeu() {
   if (!janelaParada) { let dono = null; try { dono = localStorage.getItem(KEY_JANELA); } catch (e) {} if (!dono || dono === JANELA_ID) return false; janelaParada = true; }
   if (!emModoTV() && !document.getElementById('janelaParada')) {
@@ -157,9 +158,9 @@ function salvarJa() {
   if (!S || !M || semGravar) return;   // dados ainda não abertos (tela de entrar, app carregando): gravar aqui apagava o turno e os cadastros (26/12)
   if (janelaPerdeu()) return;
   if (ARMAZ === 'idb') {
-    let dia, cad; try { dia = JSON.parse(JSON.stringify(S)); cad = JSON.parse(JSON.stringify(M)); } catch (e) { aviso('Não consegui preparar os dados para guardar: ' + e.message, 'bad'); return; }
+    let dia, cad, foto; const vez = ++SAIDA.vez; try { foto = { S: JSON.stringify(S), M: JSON.stringify(M) }; dia = JSON.parse(foto.S); cad = JSON.parse(foto.M); } catch (e) { aviso('Não consegui preparar os dados para guardar: ' + e.message, 'bad'); return; }
     const seg = typeof SEG !== 'undefined' && SEG.on, salvo = typeof bkEspera !== 'undefined' && bkEspera ? SALVO_EM : Date.now();   // com a pergunta do turno perdido na tela, ela volta depois do F5
-    _nGravando++; _gravando = _gravando.then(async () => idbGravar(seg ? { dia: await segFechar(dia), cad: await segFechar(cad), seg: SEG.meta, salvo } : { dia, cad, salvo })).catch(e => {
+    _nGravando++; _gravando = _gravando.then(async () => idbGravar(seg ? { dia: await segFechar(dia), cad: await segFechar(cad), seg: SEG.meta, salvo } : { dia, cad, salvo })).then(() => saidaGravou(vez, foto)).catch(e => {
       console.error(e);
       if (seg) { aviso('NÃO consegui guardar no navegador (' + e.message + '). Baixe um backup em Cadastros agora.', 'bad'); return; }   // com login nada vai para a reserva em texto puro
       try { localStorage.setItem(KEY_DIA, JSON.stringify(S)); localStorage.setItem(KEY_CAD, JSON.stringify(M)); ARMAZ = 'ls'; aviso('O banco do navegador falhou (' + e.message + '); guardei na reserva. Faça um backup em Cadastros.', 'bad'); }
@@ -170,9 +171,40 @@ function salvarJa() {
   try { localStorage.setItem(KEY_DIA, JSON.stringify(S)); localStorage.setItem(KEY_CAD, JSON.stringify(M)); }
   catch (e) { aviso('NÃO consegui guardar no navegador (' + e.message + '). Baixe um backup em Cadastros agora.', 'bad'); }
 }
+/* ---------- saída às pressas (F-544, 31/12) ----------
+   Fechar no X ou recarregar com o mouse com um número ainda no campo: gravar com senha leva alguns milésimos e a página some antes.
+   O que mudou desde a última gravação vai na hora para o localStorage e volta ao abrir, depois da senha. Com login ele vai embaralhado
+   com um bloco sorteado, usado uma vez só, que fica cifrado no banco: sem a senha ninguém lê. */
+const KEY_SAIDA = 'noxp2-saida' + NS_, SAIDA = { vez: 0, guardou: 0, gravado: null, bloco: null };
+const saidaMistura = (u, b) => u.map((x, i) => x ^ b[i]);
+function saidaTira() { try { localStorage.removeItem(KEY_SAIDA); } catch (e) {} }
+function saidaGravou(vez, foto) { if (janelaParada) return; SAIDA.gravado = foto; if (vez >= SAIDA.guardou) saidaTira(); }
+function saidaGuardar() {
+  const seg = typeof SEG !== 'undefined' && SEG.on; if (!SAIDA.gravado || semGravar || janelaParada || !S || !M || ARMAZ !== 'idb' || (seg && !SAIDA.bloco)) return;
+  try {
+    const L = [['S', S], ['M', M]].reduce((o, [k, v]) => { const agora = JSON.stringify(v); return agora === SAIDA.gravado[k] ? o : undoDif(JSON.parse(SAIDA.gravado[k]), JSON.parse(agora), [k], o); }, []).filter(x => !x.some); if (!L.length) return;
+    const monta = l => JSON.stringify({ criado: S.criado || 0, L: l }), cabe = t => !seg || new TextEncoder().encode(t).length <= SAIDA.bloco.length; let t = monta(L);
+    if (!cabe(t)) { const T = L.map(x => [JSON.stringify(x).length, x]).sort((a, b) => a[0] - b[0]); let n = 0; t = monta(T.filter(x => (n += x[0] * 2 + 2) < SAIDA.bloco.length - 60).map(x => x[1])); }   // lista enorme não cabe: vai o que foi digitado
+    localStorage.setItem(KEY_SAIDA, JSON.stringify(seg ? { x: b64e(saidaMistura(new TextEncoder().encode(t), SAIDA.bloco)) } : { t })); SAIDA.guardou = SAIDA.vez;
+  } catch (e) { console.warn('Saída:', e); }
+}
+/** Ao abrir: põe de volta só o que não chegou a ser gravado, no mesmo turno, e onde ninguém mexeu depois. */
+async function saidaVoltar() {
+  if (janelaParada || ARMAZ !== 'idb') return; SAIDA.gravado = { S: JSON.stringify(S), M: JSON.stringify(M) }; let g = null, n = 0; try { g = JSON.parse(localStorage.getItem(KEY_SAIDA)); } catch (e) {}
+  if (g) { try { const b = g.x ? b64d(await segAbrir((await idbLer(['saida'])).saida)) : null, j = JSON.parse(g.x ? new TextDecoder().decode(saidaMistura(b64d(g.x), b)) : g.t);
+    if ((S.criado || 0) === j.criado) j.L.forEach(x => { const p = x.p.slice(1), k = p.pop(); const onde = x.p[0] === 'S' ? S : M; let o = p.reduce((q, c) => undoObj(q) ? q[c] : undefined, onde); const v = undoObj(o) ? o[k] : undefined; if (undoTxt(v) !== undoTxt(x.a) || undoTxt(v) === undoTxt(x.d)) return;
+      if (!undoObj(o)) { if (x.a !== undefined || x.d === undefined) return; o = p.reduce((q, c) => (q[c] = undoObj(q[c]) ? q[c] : {}), onde); } if (x.d === undefined) delete o[k]; else o[k] = x.d; n++; }); } catch (e) { console.warn('Saída:', e); } }
+  if (n) { salvarJa(); setTimeout(() => aviso('Recuperei o que estava sendo digitado quando o app fechou.'), 900); } else saidaTira();
+  _gravando.then(saidaBloco).catch(e => console.warn('Saída:', e));
+}
+/** Bloco novo a cada abertura (serve uma vez só). */
+async function saidaBloco() {
+  SAIDA.bloco = null; if (!(typeof SEG !== 'undefined' && SEG.on)) return; const b = new Uint8Array(262144); for (let i = 0; i < b.length; i += 65536) crypto.getRandomValues(b.subarray(i, i + 65536));
+  await idbGravar({ saida: await segFechar(b64e(b)) }); SAIDA.bloco = b;
+}
 // ao fechar ou trocar de aba, grava o que ainda estava esperando
-window.addEventListener('pagehide', () => { if (_tSalvar) salvarJa(); });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && _tSalvar) salvarJa(); });
+window.addEventListener('pagehide', () => { if (_tSalvar) salvarJa(); if (_nGravando > 0) saidaGuardar(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'hidden') return; if (_tSalvar) salvarJa(); if (_nGravando > 0) saidaGuardar(); });
 function entrega() { const d = new Date(S.turno + 'T12:00:00'); d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10); }
 function turnoBR() { return br(S.turno); }
 function stamp() { return S.turno.replace(/-/g, ''); }
@@ -271,7 +303,7 @@ function undoDesc(difs) {
     else if (r === 'S' && k1 === 'dec' && k2) t = nome(k2) + (UNDO_CAMPO[k3] ? ' (' + UNDO_CAMPO[k3] + ')' : '');
     else if (k1 === 'recs') t = 'itens do pedido';
     else if (k1 === 'obs' && k2) t = 'marcação da loja ' + k2;
-    else if ((k1 === 'desceu' || k1 === 'desceuMais' || k1 === 'empQ') && k2) t = nome(k2) + ' (quem desceu)';
+    else if ((k1 === 'desceu' || k1 === 'desceuMais' || k1 === 'empQ' || k1 === 'desceuQ') && k2) t = nome(k2) + ' (quem desceu)';
     else if (k1 === 'contagem') t = 'contagem de paletes';
     else if (k1 === 'inv') t = 'inventário';
     if (t && out.indexOf(t) < 0) out.push(t);
@@ -785,7 +817,7 @@ function novoDia(med) { const msg = $('msg'); if (msg) { msg.textContent = ''; m
 /* ---------- importação ---------- */
 /* Novo dia e o pedido seguinte antes das 6h: o turno novo pegava a data do que acabou de fechar, e o Controle de pedidos
    dele era substituído no próximo Novo dia (25/12). Quando a data já foi fechada, o app pergunta. */
-if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('beforeunload', () => { const a = document.activeElement, campo = a && a.matches && a.matches('input, textarea') && a.blur; if (campo) a.blur(); if (campo || _tSalvar) salvarJa(); });
+if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('beforeunload', () => { const a = document.activeElement, campo = a && a.matches && a.matches('input, textarea') && a.blur; if (campo) a.blur(); if (campo || _tSalvar) salvarJa(); if (_nGravando > 0) saidaGuardar(); });
 /* F5 com um número ainda no campo, ou logo depois de marcar um botão ou dar Ctrl+Z (F-451, 26/12): grava primeiro, recarrega depois
    (o aviso de saída não dá tempo de gravar). Gravação que trava não prende a tela: em 3 segundos recarrega assim mesmo. */
 if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('keydown', e => {
@@ -823,7 +855,7 @@ function perguntarTurno() {
 /** O atacado chegou antes da pré: o que foi decidido para ele (caixas, lojas fora, Não separar, Quem desceu, Quem fez este item) vai para a linha própria
     (código + '-AT') e o produto da pré começa limpo (F-349, 26/12). */
 function separarAtac(c) {
-  const k = codAT(c); ['dec', 'emp', 'empQ', 'desceu', 'desceuMais'].forEach(m => { const o = S[m]; if (o) [[c, k], [c + F2_SUF, k + F2_SUF]].forEach(p => { if (o[p[0]] === undefined) return; if (o[p[1]] === undefined) o[p[1]] = o[p[0]]; delete o[p[0]]; }); });
+  const k = codAT(c); ['dec', 'emp', 'empQ', 'desceuQ', 'desceu', 'desceuMais'].forEach(m => { const o = S[m]; if (o) [[c, k], [c + F2_SUF, k + F2_SUF]].forEach(p => { if (o[p[0]] === undefined) return; if (o[p[1]] === undefined) o[p[1]] = o[p[0]]; delete o[p[0]]; }); });
   Object.values(S.sepq || {}).forEach(o => { if (o['u:' + c] === undefined) return; if (o['u:' + k] === undefined) o['u:' + k] = o['u:' + c]; delete o['u:' + c]; });   // quem fez este item
   Object.values(S.nf || {}).forEach(o => { const q = o && o.qs; if (!q || q[c] === undefined) return; if (q[k] === undefined) q[k] = q[c]; delete q[c]; });   // quantidade separada na loja com NF com problema (F-439)
   Object.keys(S.quem || {}).forEach(q => { const p = q.split('|'); if ((p[0] !== 'tipo' && p[0] !== 'ns') || p[1] !== c) return; p[1] = k; const n = p.join('|'); if (!S.quem[n]) S.quem[n] = S.quem[q]; delete S.quem[q]; });   // quem tirou do dia

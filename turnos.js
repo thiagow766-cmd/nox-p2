@@ -40,7 +40,7 @@ async function turnosGravar(L) {
 }
 /* Também conta o que foi anotado antes de o pedido chegar (quem separou, quem desceu, ajudante, conferência…): sem isso, abrir um
    turno antigo ou restaurar um backup trocava o dia sem guardar cópia, e a anotação sumia (27/12). */
-const TURNO_NOTAS = ['recs', 'fora', 'atac', 'colab', 'colabP', 'sepq', 'confU', 'confT', 'desceu', 'desceuMais', 'ajuda', 'nf', 'obs', 'peso', 'emp', 'empQ', 'excl', 'lojasExtra'];
+const TURNO_NOTAS = ['recs', 'fora', 'atac', 'colab', 'colabP', 'sepq', 'confU', 'confT', 'desceu', 'desceuMais', 'ajuda', 'nf', 'obs', 'peso', 'emp', 'empQ', 'desceuQ', 'excl', 'lojasExtra'];
 const temAlgo = v => Array.isArray(v) ? v.some(temAlgo) : v && typeof v === 'object' ? Object.values(v).some(temAlgo) : v === true || typeof v === 'number' ? !!v : typeof v === 'string' && v.trim() !== '';
 const turnoTemDados = s => !!s && TURNO_NOTAS.some(k => temAlgo(s[k]));
 /** Guarda a cópia completa do turno que está na tela (antes de ele ser trocado). */

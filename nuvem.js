@@ -206,7 +206,7 @@ async function nuvemReceber(area, novas) {
     if (!tv && B.v !== undefined && f.por === eu && f.vv && (f.vv[eu] || 0) > ((B.vv || {})[eu] || 0)) f.minha = true;
     novos.push(f); }
   if (!novos.length) return 0; await nuvemVez();
-  const vai = novos.filter(f => !nuvemMes(f.k)), x = f => ({ b: f.B.v, t: f.t, confia: f.B.v !== undefined && jtDescende(f.B.vv, f.vv), prefere: f.B.prefere });
+  const vai = novos.filter(f => !nuvemMes(f.k)), x = f => ({ b: f.B.v, t: f.t, confia: f.B.v !== undefined && jtDescende(f.B.vv, f.vv), prefere: f.B.prefere, tv });
   const junta = () => vai.map(f => f.minha ? null : f.k === 'dia' ? jtTurno(Object.assign(x(f), { m: nuvemCopiaDe(S) })) : f.k === 'cad' ? jtCadastros(Object.assign(x(f), { m: nuvemCopiaDe(M) })) : jtPessoas(Object.assign(x(f), { m: nuvemCopiaDe(SEG.meta) })));
   let R; try { R = junta(); } catch (e) { NUV.mt = ''; throw e; } const semBase = (r, i) => r && vai[i].B.v === undefined && r.perdeu > 0;
   // cópia do que ficou de fora, antes de trocar qualquer coisa
@@ -247,7 +247,7 @@ async function nuvemReceberMes(f, area, tv) {
   _gravando = g.catch(() => {}); await g; return mudou;
 }
 /** Turno que não ficou aberto, mas tem lançamentos: vai para "Turnos guardados por inteiro" (o mesmo turno nunca entra duas vezes). */
-async function nuvemGuardarTurno(s) { const id = 'j' + (s.criado || 0).toString(36) + (await nuvemResumo(jtTxt(s))).slice(0, 8), e = turnoFicha(s, 'estava aberto em outro PC'); e.id = id; await turnosJuntar([e]); }
+async function nuvemGuardarTurno(s) { const id = 'j' + (s.criado || 0).toString(36) + (await nuvemResumo(jtTxt(s))).slice(0, 8), e = turnoFicha(s, 'estava aberto em outro PC'); e.id = id; const k = x => jtTxt(jtSemHora(x.S)); if ((await turnosLerMes(ymTurno(e))).some(x => x.S && x.turno === e.turno && k(x) === k(e))) return; await turnosJuntar([e]); }
 /** Guarda, nas cópias deste navegador, o que a nuvem tinha e não entrou. A mesma não entra duas vezes; ficam as 20 últimas. */
 async function nuvemGuardarCopia(f) {
   try { const id = 'nuvem-' + f.k + '-' + String(f.por || 'pc') + '-' + (await nuvemResumo(jtTxt(f.t))).slice(0, 12); if (await bkPegar(id)) return; const txt = await segEnvelope(f.k === 'dia' ? f.t : S, f.k === 'cad' ? f.t : M);

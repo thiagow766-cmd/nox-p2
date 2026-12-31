@@ -105,12 +105,22 @@ function jtSoDados(o) { if (!o) return o; const r = jtSem(o, ['drive', 'bkIgnora
 /** Cadastros (M). x: { b, m, t, confia, antiga: gravada por app sem o registro de versões, prefere }. */
 function jtCadastros(x) {
   const f = jtSoDados, b = f(x.b), m = f(x.m), t = f(x.t), uM = jtUltimoDia(m), uT = jtUltimoDia(t), C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], perdeu: 0 };
-  C.velha = !C.confia && !!b && (uT < uM || jtFaltam(b, t) > 0); C.prefere = uM !== uT ? (uM > uT ? 'aqui' : 'la') : x.prefere || 'la';
-  const v = jtOrdem(jtCampos(b || {}, m, t, 'M', C)); let voltou = 0;
+  C.velha = !C.confia && !!b && (uT < uM || jtFaltam(b, t) > 0); // sem registro da última troca, vale o lado que tem mais dias; o último dia só desempata. Um PC parado há 6 dias que abre o turno de hoje (ou com o relógio adiantado) tem o dia mais novo, mas não tem os do meio (F-534)
+  const fM = jtFaltam(t, m), fT = jtFaltam(m, t); C.prefere = fM !== fT ? (fM > fT ? 'la' : 'aqui') : uM !== uT ? (uM > uT ? 'aqui' : 'la') : x.prefere || 'la';
+  const v = jtOrdem(jtCampos(b || {}, m, t, 'M', C)); let voltou = 0; if (!C.confia) jtTaras(m, t, v, C);
   // nem com a versão certa um lote de dias some: dois dias ou mais que faltam de um lado voltam
   if (C.confia) voltou = Math.max(jtDiasDeVolta(v, m, 2), jtDiasDeVolta(v, t, 2));
   if (x.m.drive) v.drive = x.m.drive; else if (x.t.drive) v.drive = x.t.drive; if (x.m.bkIgnorar) v.bkIgnorar = x.m.bkIgnorar; if ((x.m.rend || {}).atual) v.rend = Object.assign({}, v.rend, { atual: x.m.rend.atual });
   return { v, disputas: C.disputas, perdeu: C.perdeu, velha: C.velha, voltou };
+}
+/** Banco de tara sem registro da última troca (primeira vez no app novo, ou PC no app antigo mandando por cima): o mesmo fornecedor com um número aqui e outro na nuvem é quase sempre uma correção, não duas taras. Fica a linha de data mais nova e a outra vai para "Conferir"
+    (somar as duas punha a tara errada de volta na média). Linha a mais de um dos lados continua: o mesmo fornecedor pode ter várias. */
+function jtTaras(m, t, v, C) {
+  const L = jtLista('M/banco/x')[1], nome = x => normForn(x.forn), dia = x => jtIso(x.data) || '', txt = x => 'caixa ' + jtValor(x.cx) + (vaz(x.pcs) ? '' : ', ' + jtValor(x.pcs) + ' pç') + (vaz(x.te) ? '' : ', embalagem ' + jtValor(x.te));
+  Object.keys(m.banco || {}).forEach(c => { const A = m.banco[c] || [], T = (t.banco || {})[c]; if (!Array.isArray(T) || !(v.banco || {})[c]) return;
+    const kA = new Set(A.map(L)), kT = new Set(T.map(L)), so = T.filter(y => !kA.has(L(y)));
+    A.filter(x => !kT.has(L(x))).forEach(x => { const i = so.findIndex(y => nome(y) === nome(x)); if (i < 0) return; const y = so.splice(i, 1)[0], dx = dia(x), dy = dia(y), aqui = dx !== dy ? dx > dy : C.prefere === 'aqui', sai = aqui ? y : x, fica = aqui ? x : y; if (![x, y].every(z => v.banco[c].some(w => L(w) === L(z)))) return;
+      v.banco[c] = v.banco[c].filter(z => L(z) !== L(sai)); C.disputas.push({ p: 'M/banco/' + c + '/' + s_(x.forn), ficou: txt(fica), saiu: txt(sai) }); }); });
 }
 function jtFaltam(b, t) { const B = jtDias(b), T = jtDias(t); let n = 0; Object.keys(B).forEach(k => { const s = new Set(T[k]); n += B[k].filter(d => !s.has(d)).length; }); return n; }
 const jtFolhas = v => jtObj(v) ? Object.values(v).reduce((a, x) => a + jtFolhas(x), 0) : Array.isArray(v) ? v.length : v === undefined || v === null || v === '' ? 0 : 1;
@@ -123,8 +133,12 @@ function jtTurno(x) {
     C.velha = !C.confia && !!bb && jtFolhas(t) + 3 < jtFolhas(bb); C.prefere = jtFolhas(m) > jtFolhas(t) ? 'aqui' : x.prefere || 'la';
     return { v: jtCampos(bb || {}, m, t, 'S', C), disputas: C.disputas, perdeu: C.perdeu, velha: C.velha };
   }
-  const cB = b && b.criado, fica = cB && cB === t.criado ? 'aqui' : cB && cB === m.criado ? (x.confia || (t.criado || 0) > (m.criado || 0) ? 'la' : 'aqui') : (m.criado || 0) > (t.criado || 0) ? 'aqui' : 'la';
-  const sai = fica === 'aqui' ? t : m, jaGuardado = b && ((sai.recs || []).length > 0 || (sai.fora || []).length > 0) && jtIgual(jtSemHora(sai), jtSemHora(b));   // quem fechou o turno só guarda o que tem pedido
+  const cB = b && b.criado; let fica = cB && cB === t.criado ? 'aqui' : cB && cB === m.criado ? (x.confia || (t.criado || 0) > (m.criado || 0) ? 'la' : 'aqui') : (m.criado || 0) > (t.criado || 0) ? 'aqui' : 'la';
+  // turno novo e vazio, aberto por quem nunca viu o turno que está cheio (app antigo, ou PC sem internet), não tira o da equipe da tela (F-535)
+  const novo = fica === 'aqui' ? m : t, cheio = fica === 'aqui' ? t : m, viu = !!cB && (fica === 'aqui' ? cB === t.criado : !!x.confia && cB === m.criado);
+  if (!viu && !x.tv && !jtTurnoCheio(novo) && jtTurnoCheio(cheio) && (String(novo.turno || '') <= String(cheio.turno || '') || (cheio === m && x.prefere === 'aqui'))) fica = fica === 'aqui' ? 'la' : 'aqui';
+  // "quem fechou já guardou" só vale se quem fechou tinha visto este turno: o app antigo fecha o que está na tela DELE
+  const sai = fica === 'aqui' ? t : m, jaGuardado = b && x.confia && ((sai.recs || []).length > 0 || (sai.fora || []).length > 0) && jtIgual(jtSemHora(sai), jtSemHora(b));   // quem fechou o turno só guarda o que tem pedido
   return { v: fica === 'aqui' ? m : t, disputas: [], perdeu: 0, outroTurno: true, fica, guardar: jtTurnoCheio(sai) && !jaGuardado ? sai : null };
 }
 const jtSemHora = s => jtSem(s || {}, ['mcTs', 'resp', 'turnoPerg', 'diaTinha', 'diaAntes', 'diaSobra']);
@@ -156,7 +170,7 @@ function jtOnde(p) {
     return { colab: 'Colaborador da loja ' + b, turno: 'Data do turno', desceu: 'Empilhador: quem desceu o produto ' + codTela(b || ''), quem: jtOndeQuem(b), desceuMais: 'Empilhador: ressuprimento do produto ' + b, recs: 'Pedido' }[a] || ''; }
   if (r !== 'M') return ''; if (a === 'exp' && b === 'dias' && d === 'L') return /^(arqs|nota|lotes)$/.test(p.split('/')[6] || '') ? '' : 'Expedição ' + dia(c) + ', loja ' + e + (p.split('/')[6] ? ' (' + (JT_EXP[p.split('/')[6]] || p.split('/')[6]) + ')' : '');
   if (a === 'contagem') return 'Contagem ' + dia(b) + (c === 'viagens' ? ', ' + (Number(d) + 1) + 'ª viagem' + (e ? ', ' + (Number(e) + 1) + 'º caminhão' : '') : c === 'fech' ? ', frigorífico' : c === 'crImp' ? ', crachá impresso da loja ' + d : c === 'confCracha' ? ', crachá de quem conferiu' : d ? ', loja ' + d : '');
-  if (a === 'rend') return b === 'hist' ? 'Rendimento, cálculo salvo' : 'Rendimento'; if (a === 'div') return 'Divergências'; if (a === 'pontosCfg' || a === 'ptsItem') return 'Regra dos pontos'; if (a === 'pal') return 'Paletização, produto ' + b; if (a === 'medias') return 'Média de peso, produto ' + b; if (a === 'cargos') return 'Permissões do cargo ' + b; if (a === 'inv') return 'Inventário';
+  if (a === 'rend') return b === 'hist' ? 'Rendimento, cálculo salvo' : 'Rendimento'; if (a === 'div') return 'Divergências'; if (a === 'pontosCfg' || a === 'ptsItem') return 'Regra dos pontos'; if (a === 'pal') return 'Paletização, produto ' + b; if (a === 'banco') return 'Tara do produto ' + codTela(b) + (c && !/\|/.test(c) ? ', ' + c : ''); if (a === 'medias') return 'Média de peso, produto ' + b; if (a === 'cargos') return 'Permissões do cargo ' + b; if (a === 'inv') return 'Inventário';
   return '';
 }
 /** O valor como a pessoa lê: vírgula no número, só a primeira linha do texto, sem o código de controle da linha. */
