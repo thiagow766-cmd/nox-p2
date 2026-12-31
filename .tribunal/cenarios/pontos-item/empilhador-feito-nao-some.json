@@ -1,0 +1,275 @@
+{
+ "nome": "Empilhador: quem já desceu não some nem conta errado (F5, outra tela, tirar loja, amarração, Ctrl+Z)",
+ "tela": "#empilhador",
+ "objetivo": "Regra de 31/12 (D-040): o nome em Quem desceu vale como feito. Continua feito depois de F5, de mudar a visão, de tirar uma loja e de mudar a amarração; Ctrl+Z tira o último nome e o contador acompanha; se as Caixas que desceram aumentam, o produto volta a ficar pendente com aviso. Substitui os testes da caixinha Conferido.",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.desc==='1120924'"
+   },
+   "max": 150
+  },
+  {
+   "digitar": "cri"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.desc==='529433'"
+   },
+   "max": 150
+  },
+  {
+   "digitar": "kle"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('nEmp').textContent==='2/13'&&/Já desceram: 2 de 13/.test($('v-empilhador').textContent)&&painel().passos[2].det.startsWith('2 de 13')"
+   },
+   "foto": "dois"
+  },
+  {
+   "anotar": "Ctrl+Z com o cursor fora do campo do nome (no +) desfaz o último nome"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.dmadd==='529433'"
+   }
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "$('toast').textContent+' | '+$('nEmp').textContent+' | '+JSON.stringify([S.desceu,S.empQ])"
+  },
+  {
+   "conferir": {
+    "js": "$('nEmp').textContent==='1/13'&&/Já desceram: 1 de 13/.test($('v-empilhador').textContent)&&painel().passos[2].det.startsWith('1 de 13')&&!S.desceu['529433']&&!(S.empQ||{})['529433']"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.desc==='529433'"
+   },
+   "max": 150
+  },
+  {
+   "digitar": "kle"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "conferir": {
+    "js": "$('nEmp').textContent==='2/13'&&/Já desceram: 2 de 13/.test($('v-empilhador').textContent)&&painel().passos[2].det.startsWith('2 de 13')"
+   }
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "conferir": {
+    "js": "$('nEmp').textContent==='2/13'&&/Já desceram: 2 de 13/.test($('v-empilhador').textContent)&&painel().passos[2].det.startsWith('2 de 13')&&S.empQ['1120924']>0"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "1120924"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "anotar": "Muda a amarração: os pallets mudam, mas o produto já desceu"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f==='lay'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('nEmp').textContent==='2/13'"
+   }
+  },
+  {
+   "anotar": "Tira a loja 1 do produto: desce menos do que já desceu, continua feito"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.act==='ns'&&document.activeElement.dataset.l==='1'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('nEmp').textContent==='2/13'"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('nEmp').textContent==='2/13'&&/Já desceram: 2 de 13/.test($('v-empilhador').textContent)&&painel().passos[2].det.startsWith('2 de 13')&&!document.querySelector('[data-dmok]')"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.m==='pal'"
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('nEmp').textContent==='2/13'&&/Já desceram: 2 de 13/.test($('v-empilhador').textContent)&&painel().passos[2].det.startsWith('2 de 13')"
+   },
+   "foto": "so-pallets"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "1120924"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "anotar": "Volta a loja 1: é o mesmo tanto que já tinha descido, sem aviso"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.act==='ns'&&document.activeElement.dataset.l==='1'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('nEmp').textContent==='2/13'"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

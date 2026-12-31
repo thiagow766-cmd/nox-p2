@@ -1,6 +1,6 @@
 {
  "nome": "Empilhador: teclado na tabela — chegar pelo menu, setas, ↓ depois de digitar, End para acrescentar nome, Esc, → para o Conferido, Espaço, Enter na caixinha e a passagem do Unitário para o Peso",
- "objetivo": "Prova como se anda na tabela do Empilhador só com teclado: quantos Tab do menu até o 1º campo, ↑ ↓ na mesma coluna (também logo depois de digitar), → e ← entre o nome e o Conferido, Espaço marca e desmarca com o contador acompanhando, Enter na caixinha só desce, End permite acrescentar um 2º nome sem apagar o 1º, Esc desfaz o que foi digitado (padrão de planilha; hoje F-005), e Enter/↓ na última linha do Unitário segue para o 1º campo do Peso, como numa coluna só. (Ajustado pelo Claude na C1-R02: ↓ e Enter na última linha do Unitário seguem para o Peso e ↑ volta, F-060.)",
+ "objetivo": "Prova como se anda na tabela do Empilhador só com teclado: quantos Tab do menu até o 1º campo, ↑ ↓ na mesma coluna (também logo depois de digitar), → e ← entre o nome e o Conferido, Espaço marca e desmarca com o contador acompanhando, Enter na caixinha só desce, End permite acrescentar um 2º nome sem apagar o 1º, Esc desfaz o que foi digitado (padrão de planilha; hoje F-005), e Enter/↓ na última linha do Unitário segue para o 1º campo do Peso, como numa coluna só. (Ajustado pelo Claude na C1-R02: ↓ e Enter na última linha do Unitário seguem para o Peso e ↑ volta, F-060.) Desde a v0.29.46 (D-040, 31/12) não há mais a caixinha Conferido: o nome em Quem desceu vale como feito.",
  "tela": "#painel",
  "prep": "amostra",
  "bibliotecas": false,
@@ -146,7 +146,7 @@
    "mostrar": "'PAO DE ALHO depois do Esc e da seta: ' + (S.desceu['974335'] || '(nada)')"
   },
   {
-   "anotar": "→ com o texto marcado passa para o Conferido da mesma linha; Espaço marca; Espaço de novo desmarca (o contador acompanha)"
+   "anotar": "→ com o texto marcado fica no nome (não há mais coluna depois); o contador já conta quem tem nome"
   },
   {
    "tecla": "ArrowUp",
@@ -158,11 +158,7 @@
   {
    "tecla": "ArrowRight",
    "espera": {
-    "foco": {
-     "coluna": "Conferido",
-     "linha": 3
-    },
-    "js": "document.activeElement.dataset.emp === '789043'"
+    "js": "document.activeElement.dataset.desc === '789043'"
    }
   },
   {
@@ -173,51 +169,17 @@
    }
   },
   {
-   "tecla": "Space",
-   "espera": {
-    "js": "S.emp['789043'] === 1 && document.activeElement.dataset.emp === '789043' && document.activeElement.checked",
+   "conferir": {
+    "js": "document.getElementById('nEmp').textContent === '1/13'",
     "texto": {
      "seletor": "#v-empilhador",
-     "contem": "Conferidos pelo empilhador: 1 de 13"
+     "contem": "Já desceram: 1 de 13"
     }
    }
   },
   {
-   "tecla": "Space",
+   "tecla": "ArrowDown",
    "espera": {
-    "js": "!S.emp['789043'] && document.activeElement.dataset.emp === '789043' && document.getElementById('nEmp').textContent === '0/13'",
-    "texto": {
-     "seletor": "#v-empilhador",
-     "contem": "Conferidos pelo empilhador: 0 de 13"
-    }
-   }
-  },
-  {
-   "tecla": "Space",
-   "espera": {
-    "js": "S.emp['789043'] === 1 && document.getElementById('nEmp').textContent === '1/13'"
-   }
-  },
-  {
-   "anotar": "Enter na caixinha não marca: desce para o Conferido da linha de baixo (como planilha)"
-  },
-  {
-   "tecla": "Enter",
-   "espera": {
-    "foco": {
-     "coluna": "Conferido",
-     "linha": 4
-    },
-    "js": "document.activeElement.dataset.emp === '974335' && !S.emp['974335'] && S.emp['789043'] === 1"
-   }
-  },
-  {
-   "tecla": "ArrowLeft",
-   "espera": {
-    "foco": {
-     "coluna": "Quem desceu",
-     "linha": 4
-    },
     "js": "document.activeElement.dataset.desc === '974335'"
    }
   },
@@ -264,7 +226,7 @@
    }
   },
   {
-   "anotar": "Pelo Tab também chega: volta à última linha do Unitário e o Tab passa pelo + e pelo Conferido"
+   "anotar": "Pelo Tab também chega: volta à última linha do Unitário e o Tab passa pelo +"
   },
   {
    "tecla": "ArrowUp",
@@ -282,11 +244,7 @@
   {
    "tecla": "Shift+Tab",
    "espera": {
-    "foco": {
-     "coluna": "Conferido",
-     "linha": 9
-    },
-    "js": "document.activeElement.dataset.emp === '678736'"
+    "js": "document.activeElement.dataset.dmadd === '678736'"
    }
   },
   {
@@ -327,7 +285,7 @@
   },
   {
    "conferir": {
-    "js": "S.desceu['789043'] === 'CRISTOVAO, KLEBER' && S.desceu['678736'] === 'ANSELMO' && Object.keys(S.emp).join() === '789043'",
+    "js": "S.desceu['789043'] === 'CRISTOVAO, KLEBER' && S.desceu['678736'] === 'ANSELMO' && Object.keys(S.desceu).length === 2",
     "semErros": true
    },
    "foto": "fim"

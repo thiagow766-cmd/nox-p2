@@ -1,0 +1,360 @@
+{
+ "nome": "Empilhador: item fora da pré que aumenta depois de descer volta a ficar pendente",
+ "tela": "#empilhador",
+ "objetivo": "Item fora da pré lançado pelo teclado com 5 caixas e nome em Quem desceu: salvar sem mudar nada continua feito; com 7 caixas aparece 'desceu 5, agora são 7'; com 4 volta a feito. Substitui o teste do Conferido nesse item.",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='foraAdd'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "PRESUNTO COZIDO FATIADO"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "445120"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "$('nEmp').textContent==='0/14'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.desc==='F_445120'"
+   },
+   "max": 150
+  },
+  {
+   "digitar": "cri"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('nEmp').textContent==='1/14'&&/Já desceram: 1 de 14/.test($('v-empilhador').textContent)&&painel().passos[2].det.startsWith('1 de 14')"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.fedit!==undefined"
+   },
+   "max": 200
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='fCx'"
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('nEmp').textContent==='1/14'&&/Já desceram: 1 de 14/.test($('v-empilhador').textContent)&&painel().passos[2].det.startsWith('1 de 14')"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.fedit!==undefined"
+   },
+   "max": 200
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='fCx'"
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "$('v-empilhador').querySelector('[data-desc=\"F_445120\"]').closest('tr').innerText"
+  },
+  {
+   "conferir": {
+    "js": "$('nEmp').textContent==='0/14'&&/Já desceram: 0 de 14/.test($('v-empilhador').textContent)&&painel().passos[2].det.startsWith('0 de 14')&&/desceu 5 .*agora são 7/.test($('v-empilhador').querySelector('[data-desc=\"F_445120\"]').closest('tr').innerText.replace(/\\s+/g,' '))"
+   },
+   "foto": "pendente"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.fedit!==undefined"
+   },
+   "max": 200
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='fCx'"
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('nEmp').textContent==='1/14'&&/Já desceram: 1 de 14/.test($('v-empilhador').textContent)&&painel().passos[2].det.startsWith('1 de 14')"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

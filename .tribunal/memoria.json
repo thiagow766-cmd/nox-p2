@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-31T20:06:08.473Z",
+ "atualizado": "2026-12-31T20:14:43.631Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -61910,18 +61910,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: mesmo resultado; a conferência olha o estado ou a tela no ponto que o objetivo diz."
+    },
+    {
+     "quando": "2026-12-31T20:14:43.466Z",
+     "rodada": "C2-R02",
+     "resultado": "aposentado",
+     "juiz": null,
+     "obs": "Função tirada pelo dono (D-040); substituído por T-736"
     }
    ],
    "achados": [
     "F-316"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "passou",
-    "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: mesmo resultado; a conferência olha o estado ou a tela no ponto que o objetivo diz."
+    "rodada": "C2-R02",
+    "resultado": "aposentado",
+    "juiz": null,
+    "obs": "Função tirada pelo dono (D-040); substituído por T-736"
    },
-   "atualizado": "2026-12-26T12:52:39.663Z"
+   "atualizado": "2026-12-31T20:14:43.466Z"
   },
   {
    "id": "T-491",
@@ -62815,16 +62822,23 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: mesmo resultado; a conferência olha o estado ou a tela no ponto que o objetivo diz."
+    },
+    {
+     "quando": "2026-12-31T20:14:43.630Z",
+     "rodada": "C2-R02",
+     "resultado": "aposentado",
+     "juiz": null,
+     "obs": "Função tirada pelo dono (D-040); substituído por T-742"
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "passou",
-    "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: mesmo resultado; a conferência olha o estado ou a tela no ponto que o objetivo diz."
+    "rodada": "C2-R02",
+    "resultado": "aposentado",
+    "juiz": null,
+    "obs": "Função tirada pelo dono (D-040); substituído por T-742"
    },
-   "atualizado": "2026-12-26T12:52:42.566Z"
+   "atualizado": "2026-12-31T20:14:43.630Z"
   },
   {
    "id": "T-526",
@@ -62846,18 +62860,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
+    },
+    {
+     "quando": "2026-12-31T20:14:43.389Z",
+     "rodada": "C2-R02",
+     "resultado": "aposentado",
+     "juiz": null,
+     "obs": "Função tirada pelo dono (D-040); substituído por T-740"
     }
    ],
    "achados": [
     "F-369"
    ],
    "ultimo": {
-    "rodada": null,
-    "resultado": "passou",
-    "juiz": "válido",
-    "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
+    "rodada": "C2-R02",
+    "resultado": "aposentado",
+    "juiz": null,
+    "obs": "Função tirada pelo dono (D-040); substituído por T-740"
    },
-   "atualizado": "2026-12-26T16:33:38.402Z"
+   "atualizado": "2026-12-31T20:14:43.389Z"
   },
   {
    "id": "T-527",
@@ -62879,18 +62900,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "v0.29.45: Mudança justa, ficou mais forte: saíram o Esc, o tirar-cursor por código e o segundo Ctrl+Z, que só serviam para contornar o F-371. Falha na v0.29.44."
+    },
+    {
+     "quando": "2026-12-31T20:14:43.389Z",
+     "rodada": "C2-R02",
+     "resultado": "aposentado",
+     "juiz": null,
+     "obs": "Função tirada pelo dono (D-040); substituído por T-740"
     }
    ],
    "achados": [
     "F-371"
    ],
    "ultimo": {
-    "rodada": null,
-    "resultado": "passou",
-    "juiz": "válido",
-    "obs": "v0.29.45: Mudança justa, ficou mais forte: saíram o Esc, o tirar-cursor por código e o segundo Ctrl+Z, que só serviam para contornar o F-371. Falha na v0.29.44."
+    "rodada": "C2-R02",
+    "resultado": "aposentado",
+    "juiz": null,
+    "obs": "Função tirada pelo dono (D-040); substituído por T-740"
    },
-   "atualizado": "2026-12-26T16:17:02.615Z"
+   "atualizado": "2026-12-31T20:14:43.389Z"
   },
   {
    "id": "T-528",
@@ -62905,18 +62933,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: mesmo resultado; a conferência olha o estado ou a tela no ponto que o objetivo diz."
+    },
+    {
+     "quando": "2026-12-31T20:14:43.389Z",
+     "rodada": "C2-R02",
+     "resultado": "aposentado",
+     "juiz": null,
+     "obs": "Função tirada pelo dono (D-040); substituído por T-740"
     }
    ],
    "achados": [
     "F-341"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "passou",
-    "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: mesmo resultado; a conferência olha o estado ou a tela no ponto que o objetivo diz."
+    "rodada": "C2-R02",
+    "resultado": "aposentado",
+    "juiz": null,
+    "obs": "Função tirada pelo dono (D-040); substituído por T-740"
    },
-   "atualizado": "2026-12-26T12:52:42.828Z"
+   "atualizado": "2026-12-31T20:14:43.389Z"
   },
   {
    "id": "T-529",
@@ -62931,18 +62966,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: mesmo resultado; a conferência olha o estado ou a tela no ponto que o objetivo diz."
+    },
+    {
+     "quando": "2026-12-31T20:14:43.389Z",
+     "rodada": "C2-R02",
+     "resultado": "aposentado",
+     "juiz": null,
+     "obs": "Função tirada pelo dono (D-040); substituído por T-740"
     }
    ],
    "achados": [
     "F-316"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "passou",
-    "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: mesmo resultado; a conferência olha o estado ou a tela no ponto que o objetivo diz."
+    "rodada": "C2-R02",
+    "resultado": "aposentado",
+    "juiz": null,
+    "obs": "Função tirada pelo dono (D-040); substituído por T-740"
    },
-   "atualizado": "2026-12-26T12:52:42.914Z"
+   "atualizado": "2026-12-31T20:14:43.389Z"
   },
   {
    "id": "T-530",
@@ -62957,18 +62999,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "rodado de novo na cópia da v0.29.42: mesmo resultado; a conferência olha o estado ou a tela no ponto que o objetivo diz."
+    },
+    {
+     "quando": "2026-12-31T20:14:43.389Z",
+     "rodada": "C2-R02",
+     "resultado": "aposentado",
+     "juiz": null,
+     "obs": "Função tirada pelo dono (D-040); substituído por T-740"
     }
    ],
    "achados": [
     "F-316"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
-    "resultado": "passou",
-    "juiz": "válido",
-    "obs": "rodado de novo na cópia da v0.29.42: mesmo resultado; a conferência olha o estado ou a tela no ponto que o objetivo diz."
+    "rodada": "C2-R02",
+    "resultado": "aposentado",
+    "juiz": null,
+    "obs": "Função tirada pelo dono (D-040); substituído por T-740"
    },
-   "atualizado": "2026-12-26T12:52:43.001Z"
+   "atualizado": "2026-12-31T20:14:43.389Z"
   },
   {
    "id": "T-531",
@@ -63023,18 +63072,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
+    },
+    {
+     "quando": "2026-12-31T20:14:43.389Z",
+     "rodada": "C2-R02",
+     "resultado": "aposentado",
+     "juiz": null,
+     "obs": "Função tirada pelo dono (D-040); substituído por T-740"
     }
    ],
    "achados": [
     "F-371"
    ],
    "ultimo": {
-    "rodada": null,
-    "resultado": "passou",
-    "juiz": "válido",
-    "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
+    "rodada": "C2-R02",
+    "resultado": "aposentado",
+    "juiz": null,
+    "obs": "Função tirada pelo dono (D-040); substituído por T-740"
    },
-   "atualizado": "2026-12-26T16:33:38.500Z"
+   "atualizado": "2026-12-31T20:14:43.389Z"
   },
   {
    "id": "T-533",
@@ -63056,18 +63112,25 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
+    },
+    {
+     "quando": "2026-12-31T20:14:43.543Z",
+     "rodada": "C2-R02",
+     "resultado": "aposentado",
+     "juiz": null,
+     "obs": "Função tirada pelo dono (D-040); substituído por T-741"
     }
    ],
    "achados": [
     "F-370"
    ],
    "ultimo": {
-    "rodada": null,
-    "resultado": "passou",
-    "juiz": "válido",
-    "obs": "v0.29.45 (e88a711): passa agora; falhava antes do conserto. A conferência não mudou."
+    "rodada": "C2-R02",
+    "resultado": "aposentado",
+    "juiz": null,
+    "obs": "Função tirada pelo dono (D-040); substituído por T-741"
    },
-   "atualizado": "2026-12-26T16:33:38.597Z"
+   "atualizado": "2026-12-31T20:14:43.543Z"
   },
   {
    "id": "T-534",
@@ -68804,6 +68867,75 @@
     "obs": "Feito por quem construiu a função; falta o Juiz."
    },
    "atualizado": "2026-12-31T20:06:08.472Z"
+  },
+  {
+   "id": "T-740",
+   "nome": "Empilhador: quem já desceu não some nem conta errado (F5, outra tela, tirar loja, amarração, Ctrl+Z)",
+   "tela": "empilhador",
+   "cenario": ".tribunal/cenarios/pontos-item/empilhador-feito-nao-some.json",
+   "criado": "2026-12-31T20:14:43.146Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:14:43.146Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Feito por quem construiu a função; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Feito por quem construiu a função; falta o Juiz."
+   },
+   "atualizado": "2026-12-31T20:14:43.146Z"
+  },
+  {
+   "id": "T-741",
+   "nome": "Empilhador: item fora da pré que aumenta depois de descer volta a ficar pendente",
+   "tela": "empilhador",
+   "cenario": ".tribunal/cenarios/pontos-item/empilhador-fora-da-pre-aumentou.json",
+   "criado": "2026-12-31T20:14:43.229Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:14:43.229Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Feito por quem construiu a função; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Feito por quem construiu a função; falta o Juiz."
+   },
+   "atualizado": "2026-12-31T20:14:43.229Z"
+  },
+  {
+   "id": "T-742",
+   "nome": "Empilhador: atacado que aumenta meia caixa depois de descer volta a ficar pendente",
+   "tela": "empilhador",
+   "cenario": ".tribunal/cenarios/pontos-item/empilhador-atacado-meia-aumentou.json",
+   "criado": "2026-12-31T20:14:43.314Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T20:14:43.314Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Feito por quem construiu a função; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Feito por quem construiu a função; falta o Juiz."
+   },
+   "atualizado": "2026-12-31T20:14:43.314Z"
   }
  ],
  "teclado": {

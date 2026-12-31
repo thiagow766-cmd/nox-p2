@@ -1,6 +1,6 @@
 {
  "nome": "Pontuação: valor do ponto do ajudante é editável",
- "objetivo": "muda 'pallet puxado' para 2: 3x2+1=7",
+ "objetivo": "muda 'pallet puxado' para 0,2 na regra por item (D-038): 3 x 0,2 + 0,3 = 0,9",
  "tela": "#painel",
  "prep": "amostra",
  "passos": [
@@ -89,7 +89,7 @@
    "tecla": "Control+a"
   },
   {
-   "digitar": "2"
+   "digitar": "0,2"
   },
   {
    "tecla": "Tab"
@@ -102,7 +102,7 @@
   },
   {
    "conferir": {
-    "js": "pontosPeriodo([S.turno]).L.find(p=>p.nome==='KLEBER').pontos===7"
+    "js": "pontosPeriodo([S.turno]).L.find(p=>p.nome==='KLEBER').pontos===0.9"
    }
   },
   {

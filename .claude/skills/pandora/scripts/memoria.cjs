@@ -15,6 +15,8 @@
      nota <ID> "texto" [--por quem]   acrescenta observação ao achado sem mudar o status
      decisao <<JSON                   {texto, por, motivo, ref[]} → imprime o ID
      teste <<JSON                     {id?, nome, tela, cenario, resultado, juiz, obs} → registra/atualiza
+     aposentar <T-ID> --decisao D-040 [--troca T-740] [--nota "..."]
+                                      teste de função que o dono tirou: sai da regressão, fica no registro
      teclado <tela> <nota 0-5> [--obs "..."]
      diabo nota <<JSON                {nota, falhas[], corrigido}
      diabo barrada <<JSON             {ideia, motivo, fonte}
@@ -230,6 +232,16 @@ function registrarTeste() {
   salvar(mem); console.log(t.id + ' · ' + res + (d.juiz ? ' · juiz: ' + d.juiz : ''));
 }
 
+/** Teste de uma função que o dono mandou tirar: não falhou nem ficou inválido, só não existe mais o que testar. */
+function aposentar() {
+  const mem = ler(), ids = POS.slice(1), dec = OPT.decisao, quando = agora(); if (!ids.length || !dec || dec === true) erro('uso: aposentar <T-ID> [<T-ID>…] --decisao D-040 [--troca T-740] [--nota "…"]');
+  if (!mem.decisoes.some(d => d.id === dec)) erro('decisão ' + dec + ' não existe: só o dono tira função'); const troca = typeof OPT.troca === 'string' ? OPT.troca : null; if (troca && !mem.testes.some(t => t.id === troca)) erro('teste ' + troca + ' não existe');
+  ids.forEach(id => { const t = mem.testes.find(x => x.id === id); if (!t) erro(id + ' não é um teste registrado');
+    t.ultimo = { rodada: (rodadaAberta(mem) || {}).id || null, resultado: 'aposentado', juiz: null, obs: 'Função tirada pelo dono (' + dec + ')' + (troca ? '; substituído por ' + troca : '') + (typeof OPT.nota === 'string' ? '. ' + OPT.nota : '') };
+    t.historico.push(Object.assign({ quando }, t.ultimo)); t.atualizado = quando; });
+  salvar(mem); console.log(ids.join(', ') + ' · aposentado (' + dec + ')');
+}
+
 function diabo() {
   const mem = ler(), sub = POS[1], d = lerEntrada(true), quando = agora(), rod = (rodadaAberta(mem) || {}).id || null;
   if (sub === 'nota') {
@@ -293,7 +305,7 @@ function resumo() {
   lista('A validar: o Juiz ainda não viu', a => a.status === 'a-validar', 10);
   lista('Abertos', a => a.status === 'aberto', 15);
   const dec = mem.decisoes.slice(completo ? 0 : -8); if (dec.length) { L.push('', 'Decisões (não re-discutir sem fato novo):'); dec.forEach(d => L.push('- ' + d.id + ' ' + diaBR(d.data) + ': ' + d.texto + (d.motivo ? ' — ' + d.motivo : ''))); }
-  const fal = mem.testes.filter(t => t.ultimo && t.ultimo.resultado !== 'passou'); if (fal.length) { L.push('', 'Testes que não passaram na última vez (rodar de novo):'); fal.slice(0, completo ? 999 : 10).forEach(t => L.push('- ' + t.id + ' [' + t.ultimo.resultado + '] ' + t.nome + (t.cenario ? ' → ' + t.cenario : ''))); }
+  const fal = mem.testes.filter(t => t.ultimo && ['passou', 'aposentado'].indexOf(t.ultimo.resultado) < 0); if (fal.length) { L.push('', 'Testes que não passaram na última vez (rodar de novo):'); fal.slice(0, completo ? 999 : 10).forEach(t => L.push('- ' + t.id + ' [' + t.ultimo.resultado + '] ' + t.nome + (t.cenario ? ' → ' + t.cenario : ''))); }
   const tk = Object.keys(mem.teclado); if (tk.length) L.push('', 'Teclado (nota 0–5): ' + tk.map(t => t + ' ' + mem.teclado[t].nota).join(' · '));
   const nd = mem.diabo.notas; if (nd.length) { const u = nd.slice(-10); L.push('', 'Diabo: média de sinceridade ' + (u.reduce((t, x) => t + x.nota, 0) / u.length).toFixed(1) + ' (últimas ' + u.length + ')' + (u[u.length - 1].falhas.length ? ' · última falha: ' + u[u.length - 1].falhas.join('; ') : '')); }
   if (mem.diabo.barradas.length) { L.push('Ideias barradas (não propor de novo sem fato novo): ' + mem.diabo.barradas.slice(-6).map(b => b.id + ' ' + b.ideia).join(' · ')); }
@@ -419,9 +431,9 @@ const CMD = POS[0];
 const MAPA = {
   iniciar, recuperar, resumo, render: () => { const m = ler(); salvar(m); console.log('MEMORIA.md refeito.'); },
   rodada: () => (POS[1] === 'abrir' ? abrirRodada() : POS[1] === 'fechar' ? fecharRodada() : erro('uso: rodada abrir | rodada fechar')),
-  achado: novoAchado, status: mudarStatus, nota, decisao: novaDecisao, teste: registrarTeste, teclado, diabo, plano, buscar, ver
+  achado: novoAchado, status: mudarStatus, nota, decisao: novaDecisao, teste: registrarTeste, aposentar, teclado, diabo, plano, buscar, ver
 };
-if (!MAPA[CMD]) { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 26).join('\n').replace(/^ {0,3}/gm, '')); process.exit(CMD ? 1 : 0); }
+if (!MAPA[CMD]) { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 28).join('\n').replace(/^ {0,3}/gm, '')); process.exit(CMD ? 1 : 0); }
 const SO_LEITURA = { resumo: 1, buscar: 1, ver: 1 };
 if (!SO_LEITURA[CMD] && !(CMD === 'plano' && POS[1] !== 'ajustar')) travar();
 MAPA[CMD]();

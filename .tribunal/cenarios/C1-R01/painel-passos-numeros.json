@@ -1,6 +1,6 @@
 {
  "nome": "Painel do dia: os números dos 6 passos batem com o estado e com as outras telas (sem pedido, com o pedido de exemplo e depois de conferir no Empilhador)",
- "objetivo": "Sem pedido, o Painel mostra tudo zerado e nenhum passo afirma o que ainda não se sabe. Com o pedido de exemplo, cada passo bate com S (pré-transferências, lojas, classificação, conferência, pesagem), com o menu e com o Empilhador. Depois de conferir 2 produtos no Empilhador pelo teclado (indo pelo link do passo 3) e voltar pelo Ctrl+K, o passo 3 e o menu mostram 2 de 13. O pedido de exemplo entra por código (preparo: o botão fica escondido na Triagem).",
+ "objetivo": "Sem pedido, o Painel mostra tudo zerado e nenhum passo afirma o que ainda não se sabe. Com o pedido de exemplo, cada passo bate com S (pré-transferências, lojas, classificação, conferência, pesagem), com o menu e com o Empilhador. Depois de conferir 2 produtos no Empilhador pelo teclado (indo pelo link do passo 3) e voltar pelo Ctrl+K, o passo 3 e o menu mostram 2 de 13. O pedido de exemplo entra por código (preparo: o botão fica escondido na Triagem). Desde a v0.29.46 (D-040, 31/12) não há mais a caixinha Conferido: o nome em Quem desceu vale como feito.",
  "tela": "#painel",
  "prep": "vazio",
  "bibliotecas": false,
@@ -95,9 +95,9 @@
    "conferir": {
     "texto": {
      "seletor": "#v-painel .steps a:nth-child(3)",
-     "contem": "0 de 13 produtos conferidos"
+     "contem": "0 de 13 produtos com"
     },
-    "js": "Object.keys(S.emp).length === 0 && document.getElementById('nEmp').textContent === '0/13'"
+    "js": "Object.keys(S.desceu || {}).length === 0 && document.getElementById('nEmp').textContent === '0/13'"
    }
   },
   {
@@ -136,13 +136,13 @@
    }
   },
   {
-   "anotar": "Agora como o encarregado: vai pelo link do passo 3 para o Empilhador e confere 2 produtos"
+   "anotar": "Agora como o encarregado: vai pelo link do passo 3 para o Empilhador e anota quem desceu 2 produtos"
   },
   {
    "tecla": "Tab",
    "ate": {
     "foco": {
-     "nome": "3. Empilhador conferiu",
+     "nome": "3. Empilhador desceu",
      "tela": "painel"
     }
    },
@@ -154,7 +154,7 @@
     "js": "location.hash === '#empilhador' && !document.getElementById('v-empilhador').hidden",
     "texto": {
      "seletor": "#v-empilhador",
-     "contem": "Conferidos pelo empilhador: 0 de 13 produtos"
+     "contem": "Já desceram: 0 de 13 produtos"
     }
    }
   },
@@ -171,35 +171,32 @@
    "tecla": "Tab",
    "ate": {
     "foco": {
-     "coluna": "Conferido",
+     "coluna": "Quem desceu",
      "linha": 1
     }
    },
    "max": 60
   },
   {
-   "tecla": "Space",
-   "espera": {
-    "js": "Object.keys(S.emp).length === 1",
-    "foco": {
-     "coluna": "Conferido",
-     "linha": 1
-    }
-   }
+   "digitar": "was"
   },
   {
-   "tecla": "ArrowDown",
+   "tecla": "Enter",
    "espera": {
+    "js": "Object.keys(S.desceu).length === 1",
     "foco": {
-     "coluna": "Conferido",
+     "coluna": "Quem desceu",
      "linha": 2
     }
    }
   },
   {
-   "tecla": "Space",
+   "digitar": "was"
+  },
+  {
+   "tecla": "Enter",
    "espera": {
-    "js": "Object.keys(S.emp).length === 2"
+    "js": "Object.keys(S.desceu).length === 2"
    }
   },
   {
@@ -223,7 +220,7 @@
    "conferir": {
     "texto": {
      "seletor": "#v-painel .steps a:nth-child(3)",
-     "contem": "2 de 13 produtos conferidos"
+     "contem": "2 de 13 produtos com"
     },
     "js": "document.getElementById('nEmp').textContent === '2/13'",
     "semErros": true

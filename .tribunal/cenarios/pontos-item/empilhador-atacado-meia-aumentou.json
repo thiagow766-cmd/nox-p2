@@ -1,0 +1,155 @@
+{
+ "nome": "Empilhador: atacado que aumenta meia caixa depois de descer volta a ficar pendente",
+ "objetivo": "Atacado com 7 cx já descido; a loja 3 passa de 2,5 para 3 em Pedidos de atacado: aparece 'desceu 7 cx, agora são 7,5'. Substitui o teste do Conferido no atacado.",
+ "tela": "#painel",
+ "prep": "vazio",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/Importar PDFs/.test(document.activeElement.innerText||document.activeElement.value||'')"
+   },
+   "max": 40
+  },
+  {
+   "arquivos": [
+    "../C2-R01/cego/atac.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.desc==='445566'"
+   },
+   "max": 150
+  },
+  {
+   "digitar": "cristovao"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('nEmp').textContent==='1/1'"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "atacado"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#atacado'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.af==='cx'&&document.activeElement.dataset.al==='3'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "document.querySelector('[data-desc=\"445566\"]').closest('tr').innerText.replace(/\\s+/g,' ')"
+  },
+  {
+   "conferir": {
+    "js": "$('nEmp').textContent==='0/1'&&/desceu 7 cx, agora são 7,5/.test($('v-empilhador').textContent)"
+   },
+   "foto": "meia"
+  }
+ ]
+}

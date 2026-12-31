@@ -1,6 +1,6 @@
 {
  "nome": "Empilhador: quadro 'Quem ajudou' e pontos (1 por palete + 1 por organizar)",
- "objetivo": "KLEBER 3+1=4, ANSELMO 2; F5 mantém",
+ "objetivo": "regra por item (D-038): KLEBER 3 x 0,1 + 0,3 = 0,6; ANSELMO 0,2; F5 mantém",
  "tela": "#painel",
  "prep": "amostra",
  "passos": [
@@ -159,7 +159,7 @@
   },
   {
    "conferir": {
-    "js": "(()=>{const R=pontosPeriodo([S.turno]).L, g=n=>R.find(p=>p.nome===n); return g('KLEBER').pontos===4 && g('ANSELMO').pontos===2})()"
+    "js": "(()=>{const R=pontosPeriodo([S.turno]).L, g=n=>R.find(p=>p.nome===n); return g('KLEBER').pontos===0.6 && g('ANSELMO').pontos===0.2})()"
    }
   },
   {

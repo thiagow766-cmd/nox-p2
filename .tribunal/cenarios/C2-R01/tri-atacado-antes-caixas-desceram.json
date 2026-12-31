@@ -1,6 +1,6 @@
 {
  "nome": "tri-atacado-antes-caixas-desceram",
- "objetivo": "Atacado do leite condensado (801224, 5 cx) chega antes da pré e a pessoa digita 5 em Caixas que desceram; quando a pré chega (216 un = 27 cx), as 5 caixas do atacado não podem virar as \"Caixas que desceram\" do produto da pré",
+ "objetivo": "Atacado do leite condensado (801224, 5 cx) chega antes da pré e a pessoa digita 5 em Caixas que desceram; quando a pré chega (216 un = 27 cx), as 5 caixas do atacado não podem virar as \"Caixas que desceram\" do produto da pré Desde a v0.29.46 (D-040, 31/12) não há mais a caixinha Conferido: o nome em Quem desceu vale como feito.",
  "tela": "#painel",
  "prep": {
   "js": "M.mem['801224']={prod:'LEITE COND MOCA 395G',tipo:'unidade',uncx:8,lay:10,alt:5,kg:'',kgcx:'',pf:''}",
@@ -115,8 +115,8 @@
    "max": 40
   },
   {
-   "js": "S.desceu={'801224':'ANA'};S.desceuMais={'801224':[{n:'BIA',p:1}]};S.emp['801224']=true;mudou()",
-   "nome": "Quem desceu e Conferido já marcados no atacado (preparo)"
+   "js": "S.desceu={'801224':'ANA'};S.desceuMais={'801224':[{n:'BIA',p:1}]};S.empQ={'801224':5};mudou()",
+   "nome": "Quem desceu já anotado no atacado, com 5 caixas (preparo)"
   },
   {
    "arquivos": [
@@ -179,7 +179,7 @@
   },
   {
    "conferir": {
-    "js": "!S.desceu['801224']&&S.desceu['801224-AT']==='ANA'&&!S.desceuMais['801224']&&!S.emp['801224']&&!!S.emp['801224-AT']"
+    "js": "!S.desceu['801224']&&S.desceu['801224-AT']==='ANA'&&!S.desceuMais['801224']&&S.empQ['801224']===undefined&&S.empQ['801224-AT']===5"
    }
   }
  ]

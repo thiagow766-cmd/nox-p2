@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 31/12/2026, 17:06 · app v0.29.46 · ciclo 2 · 539 achado(s), 41 decisão(ões), 739 teste(s) salvos
+Atualizada em 31/12/2026, 17:14 · app v0.29.46 · ciclo 2 · 539 achado(s), 41 decisão(ões), 742 teste(s) salvos
 
 ## Onde paramos
 
@@ -1125,7 +1125,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-487 | Divergências | A data em que foi resolvida tem que voltar da planilha | passou | válido com ressalva | C2-R01 | .tribunal/cenarios/C2-R01/cego/div-resolvido.json |
 | T-488 | Divergências | A planilha com duas divergências volta com as duas num PC sem dados | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/cego/div-importa.json |
 | T-489 | Memória de cálculo | A memória tem que permitir refazer a conta à mão com embalagem de 12,5 g | passou | válido com ressalva | C2-R01 | .tribunal/cenarios/C2-R01/cego/embalagem.json |
-| T-490 | Empilhador | Conferido vale para a quantidade conferida: se as caixas a descer mudam, desmarca | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/cego/emp-conferido-qtd.json |
+| T-490 | Empilhador | Conferido vale para a quantidade conferida: se as caixas a descer mudam, desmarca | aposentado | - | C2-R02 | .tribunal/cenarios/C2-R01/cego/emp-conferido-qtd.json |
 | T-491 | Empilhador | A copia do Empilhador tem de ter os codigos validos de todos os produtos da tela, inclusive fora da pre | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/cego/emp-copiar.json |
 | T-492 | Empilhador | Quem desceu, ajudante e F5 | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/cego/emp-fluxo.json |
 | T-493 | Triagem | Rodada às cegas: f5 meio | passou | válido com ressalva | C2-R01 | .tribunal/cenarios/C2-R01/cego/f5-meio.json |
@@ -1160,15 +1160,15 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-522 | Triagem | Rodada às cegas: total diverge | passou | válido com ressalva | C2-R01 | .tribunal/cenarios/C2-R01/cego/total-diverge.json |
 | T-523 | Triagem | Rodada às cegas: virada atacado | passou | válido com ressalva | C2-R01 | .tribunal/cenarios/C2-R01/cego/virada-atacado.json |
 | T-524 | Divergências | Trazer a mesma planilha duas vezes seguidas não duplica as reclamações | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/div-repetir.json |
-| T-525 | Empilhador | Atacado conferido com 7 cx no Empilhador; a loja 3 passa de 2,5 para 3 em Pedidos de atacado: o Conferido cai | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/emp-atacado-meia-conferido.json |
-| T-526 | Empilhador | Conferido com a amarração antiga; a amarração muda na Triagem e a montagem dos pallets na linha do Empilhador muda:… | passou | válido | - | .tribunal/cenarios/C2-R01/emp-conferido-amarracao.json |
-| T-527 | Empilhador | Empilhador: Ctrl+Z desfaz o Conferido | passou | válido | - | .tribunal/cenarios/C2-R01/emp-conferido-ctrlz.json |
-| T-528 | Empilhador | Quantidade dividida entre as lojas (desceram mais e menos caixas que o pedido): o Conferido aparece marcado, conta… | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/emp-conferido-dividido.json |
-| T-529 | Empilhador | Conferido em 2 produtos; tirar a loja 1 de um deles na Triagem desmarca só esse, e o menu, o Painel e a folha contam… | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/emp-conferido-muda-na-triagem.json |
-| T-530 | Empilhador | Conferido em 2 produtos: continua marcado depois do F5, de abrir o produto na Triagem e digitar o mesmo número, de… | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/emp-conferido-nada-mudou.json |
+| T-525 | Empilhador | Atacado conferido com 7 cx no Empilhador; a loja 3 passa de 2,5 para 3 em Pedidos de atacado: o Conferido cai | aposentado | - | C2-R02 | .tribunal/cenarios/C2-R01/emp-atacado-meia-conferido.json |
+| T-526 | Empilhador | Conferido com a amarração antiga; a amarração muda na Triagem e a montagem dos pallets na linha do Empilhador muda:… | aposentado | - | C2-R02 | .tribunal/cenarios/C2-R01/emp-conferido-amarracao.json |
+| T-527 | Empilhador | Empilhador: Ctrl+Z desfaz o Conferido | aposentado | - | C2-R02 | .tribunal/cenarios/C2-R01/emp-conferido-ctrlz.json |
+| T-528 | Empilhador | Quantidade dividida entre as lojas (desceram mais e menos caixas que o pedido): o Conferido aparece marcado, conta… | aposentado | - | C2-R02 | .tribunal/cenarios/C2-R01/emp-conferido-dividido.json |
+| T-529 | Empilhador | Conferido em 2 produtos; tirar a loja 1 de um deles na Triagem desmarca só esse, e o menu, o Painel e a folha contam… | aposentado | - | C2-R02 | .tribunal/cenarios/C2-R01/emp-conferido-muda-na-triagem.json |
+| T-530 | Empilhador | Conferido em 2 produtos: continua marcado depois do F5, de abrir o produto na Triagem e digitar o mesmo número, de… | aposentado | - | C2-R02 | .tribunal/cenarios/C2-R01/emp-conferido-nada-mudou.json |
 | T-531 | App inteiro (menu, barra de cima, busca, login, tema) | Empilhador: total dividido e o que fica no CD | passou | válido | - | .tribunal/cenarios/C2-R01/emp-contas-entre-telas.json |
-| T-532 | Empilhador | Marcou o Conferido errado com Espaço e aperta Ctrl+Z na hora, com o cursor ainda na caixinha: tem de desfazer ou… | passou | válido | - | .tribunal/cenarios/C2-R01/emp-ctrlz-na-caixinha.json |
-| T-533 | Empilhador | Item fora da pré lançado pelo teclado (5 caixas): marcar Conferido, editar para 7 caixas desmarca; salvar sem mudar… | passou | válido | - | .tribunal/cenarios/C2-R01/emp-fora-da-pre-conferido.json |
+| T-532 | Empilhador | Marcou o Conferido errado com Espaço e aperta Ctrl+Z na hora, com o cursor ainda na caixinha: tem de desfazer ou… | aposentado | - | C2-R02 | .tribunal/cenarios/C2-R01/emp-ctrlz-na-caixinha.json |
+| T-533 | Empilhador | Item fora da pré lançado pelo teclado (5 caixas): marcar Conferido, editar para 7 caixas desmarca; salvar sem mudar… | aposentado | - | C2-R02 | .tribunal/cenarios/C2-R01/emp-fora-da-pre-conferido.json |
 | T-534 | Banco de tara e paletização | Aparelho novo, sem equipe: restaurar o backup de outro PC traz a equipe, quem saiu, o conferente automático e o… | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/equipe-backup-restaurar.json |
 | T-535 | Expedição | Equipe cadastrada e conferente automático desligado (vazio): "Puxar do dia do app" não pode pôr o 1º nome da lista… | passou | válido | - | .tribunal/cenarios/C2-R01/equipe-puxar-sem-conferente.json |
 | T-536 | Sistema de pontuação | Tirar BRUNO da equipe pelo teclado: pontos, itens e conferências de 10/12 ficam iguais no Painel da expedição, em… | passou | válido | C2-R01 | .tribunal/cenarios/C2-R01/equipe-saiu-mesmos-numeros.json |
@@ -1375,6 +1375,9 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-737 | Contagem de paletes | Contagem de paletes conversa com os pontos | passou | - | C2-R02 | .tribunal/cenarios/pontos-item/contagem-vira-ponto.json |
 | T-738 | Sistema de pontuação | Sistema de pontuação: valores e data da regra por item | passou | - | C2-R02 | .tribunal/cenarios/pontos-item/regra-data-e-valores.json |
 | T-739 | Segurança e login | Doca: travar, errar a senha e entrar | passou | - | C2-R02 | .tribunal/cenarios/doca/travar-errar-entrar.json |
+| T-740 | Empilhador | Empilhador: quem já desceu não some nem conta errado (F5, outra tela, tirar loja, amarração, Ctrl+Z) | passou | - | C2-R02 | .tribunal/cenarios/pontos-item/empilhador-feito-nao-some.json |
+| T-741 | Empilhador | Empilhador: item fora da pré que aumenta depois de descer volta a ficar pendente | passou | - | C2-R02 | .tribunal/cenarios/pontos-item/empilhador-fora-da-pre-aumentou.json |
+| T-742 | Empilhador | Empilhador: atacado que aumenta meia caixa depois de descer volta a ficar pendente | passou | - | C2-R02 | .tribunal/cenarios/pontos-item/empilhador-atacado-meia-aumentou.json |
 
 ## Teclado por tela (nota 0 a 5)
 

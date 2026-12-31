@@ -31,7 +31,7 @@
   {
    "tecla": "Tab",
    "ate": {
-    "js": "document.activeElement.matches('[data-ptcfg=\"palCTot\"]')"
+    "js": "document.activeElement.matches('[data-ptn=\"itCTot\"]')"
    },
    "max": 80
   },
@@ -39,7 +39,7 @@
    "tecla": "Control+a"
   },
   {
-   "digitar": "0,5"
+   "digitar": "0,08"
   },
   {
    "tecla": "Tab",
@@ -89,7 +89,7 @@
    "esperar": 900
   },
   {
-   "mostrar": "'antes: palCTot='+PTS.palCTot+' hist='+M.pontosCfgHist.length+' peso='+JSON.stringify(Object.values(S.peso))"
+   "mostrar": "'antes: itCTot='+PTN.itCTot+' hist='+M.pontosCfgHist.length+' peso='+JSON.stringify(Object.values(S.peso))"
   },
   {
    "tecla": "Control+k",
@@ -117,11 +117,11 @@
    }
   },
   {
-   "mostrar": "'depois: palCTot='+PTS.palCTot+' hist='+(M.pontosCfgHist||[]).length+' peso='+JSON.stringify(Object.values(S.peso))"
+   "mostrar": "'depois: itCTot='+PTN.itCTot+' hist='+(M.pontosCfgHist||[]).length+' peso='+JSON.stringify(Object.values(S.peso))"
   },
   {
    "conferir": {
-    "js": "PTS.palCTot===0.5&&(M.pontosCfgHist||[]).length===1"
+    "js": "PTN.itCTot===0.08&&(M.pontosCfgHist||[]).length===1"
    },
    "fotoDepois": "ctrlz"
   }

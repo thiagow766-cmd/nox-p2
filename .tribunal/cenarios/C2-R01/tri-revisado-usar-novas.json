@@ -1,6 +1,6 @@
 {
  "nome": "tri-revisado-usar-novas",
- "objetivo": "PDF revisado (120→240 e 96→48) com 27 Caixas que desceram já digitadas e Conferido marcado: Usar as novas troca as quantidades, mantém as 27, avisa que faltam caixas e desmarca o Conferido",
+ "objetivo": "PDF revisado (120→240 e 96→48) com 27 Caixas que desceram já digitadas e o nome em Quem desceu: Usar as novas troca as quantidades, mantém as 27, avisa que faltam caixas; quem desceu as 27 continua feito, porque desceram 27 Desde a v0.29.46 (D-040, 31/12) não há mais a caixinha Conferido: o nome em Quem desceu vale como feito.",
  "tela": "#painel",
  "prep": {
   "js": "M.mem['801224']={prod:'LEITE COND MOCA 395G',tipo:'unidade',uncx:8,lay:10,alt:5,kg:'',kgcx:'',pf:''}",
@@ -109,12 +109,15 @@
   {
    "tecla": "Tab",
    "ate": {
-    "js": "document.activeElement.dataset.emp==='801224'"
+    "js": "document.activeElement.dataset.desc==='801224'"
    },
    "max": 120
   },
   {
-   "tecla": "Space"
+   "digitar": "cristovao"
+  },
+  {
+   "tecla": "Tab"
   },
   {
    "esperar": 300
@@ -259,8 +262,9 @@
   },
   {
    "conferir": {
-    "js": "!document.querySelector('[data-emp=\"801224\"]').checked"
-   }
+    "js": "empOk(itens().find(i=>i.cod==='801224'))&&$('nEmp').textContent.startsWith('1/')"
+   },
+   "foto": "empilhador"
   }
  ]
 }

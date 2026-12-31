@@ -66,7 +66,7 @@ Rode da raiz do repositório e escreva o caminho inteiro em cada comando (variá
 | `resumo [--completo]` | onde paramos: rodada aberta, contestados, corrigidos, a validar, abertos, decisões |
 | `rodada abrir [--tipo tribunal\|redteam\|relatorio] [--foco "…"] [--telas a,b]` · `rodada fechar <<JSON` | abre e fecha rodada |
 | `achado <<JSON` · `nota <ID> "…"` · `status <ID> <status> --por <papel> --nota "…" [--gravidade --tipo --tela]` | achados (F-…, S-…); o Juiz reclassifica no `status` |
-| `teste <<JSON` · `teclado <tela> <0-5> --obs "…"` · `decisao <<JSON` | testes (T-…), notas de teclado, decisões (D-…) |
+| `teste <<JSON` · `aposentar <T-ID> --decisao D-…` (função que o dono tirou: sai da regressão, fica no registro) · `teclado <tela> <0-5> --obs "…"` · `decisao <<JSON` | testes (T-…), notas de teclado, decisões (D-…) |
 | `plano [ajustar <<JSON]` · `buscar "texto"` · `ver <ID>` | plano das 10 rodadas, busca, item inteiro |
 
 Status de achado: `a-validar` → `aberto` ou `rejeitado` (Juiz) → `corrigido` (quem corrigiu) → `verificado` (Juiz, depois de

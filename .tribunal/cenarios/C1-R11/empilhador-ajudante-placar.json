@@ -110,7 +110,7 @@
   },
   {
    "conferir": {
-    "js": "pontosPeriodo([S.turno]).L.find(p=>p.nome==='KLEBER').pontos===6"
+    "js": "pontosPeriodo([S.turno]).L.find(p=>p.nome==='KLEBER').pontos===0.8"
    }
   },
   {

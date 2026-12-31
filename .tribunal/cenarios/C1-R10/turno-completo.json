@@ -1,6 +1,6 @@
 {
  "nome": "Turno inteiro só com teclado",
- "objetivo": "turno noturno de ponta a ponta: importar, triagem, empilhador, separação, pesagem, memória/pallets/folhas, divergência, expedição, contagem, relatório, Novo dia, Histórico e F5",
+ "objetivo": "turno noturno de ponta a ponta: importar, triagem, empilhador, separação, pesagem, memória/pallets/folhas, divergência, expedição, contagem, relatório, Novo dia, Histórico e F5 Desde a v0.29.46 (D-040, 31/12) não há mais a caixinha Conferido: o nome em Quem desceu vale como feito. Desde a v0.29.46 (D-039, 31/12) o Não separou pede o motivo por número.",
  "prep": "vazio",
  "relogio": "2026-12-18T22:30:00",
  "largura": 1536,
@@ -1362,187 +1362,8 @@
    "foto": "emp-nomes"
   },
   {
-   "tecla": "ArrowRight",
-   "espera": {
-    "foco": {
-     "seletor": "input[data-emp]"
-    }
-   }
-  },
-  {
-   "tecla": "Space"
-  },
-  {
-   "esperar": 100
-  },
-  {
-   "tecla": "ArrowUp"
-  },
-  {
-   "esperar": 60
-  },
-  {
-   "tecla": "Space"
-  },
-  {
-   "esperar": 100
-  },
-  {
-   "tecla": "ArrowUp"
-  },
-  {
-   "esperar": 60
-  },
-  {
-   "tecla": "Space"
-  },
-  {
-   "esperar": 100
-  },
-  {
-   "tecla": "ArrowUp"
-  },
-  {
-   "esperar": 60
-  },
-  {
-   "tecla": "Space"
-  },
-  {
-   "esperar": 100
-  },
-  {
-   "tecla": "ArrowUp"
-  },
-  {
-   "esperar": 60
-  },
-  {
-   "tecla": "Space"
-  },
-  {
-   "esperar": 100
-  },
-  {
-   "tecla": "ArrowUp"
-  },
-  {
-   "esperar": 60
-  },
-  {
-   "tecla": "Space"
-  },
-  {
-   "esperar": 100
-  },
-  {
-   "tecla": "ArrowUp"
-  },
-  {
-   "esperar": 60
-  },
-  {
-   "tecla": "Space"
-  },
-  {
-   "esperar": 100
-  },
-  {
-   "tecla": "ArrowUp"
-  },
-  {
-   "esperar": 60
-  },
-  {
-   "tecla": "Space"
-  },
-  {
-   "esperar": 100
-  },
-  {
-   "tecla": "ArrowUp"
-  },
-  {
-   "esperar": 60
-  },
-  {
-   "tecla": "Space"
-  },
-  {
-   "esperar": 100
-  },
-  {
-   "tecla": "ArrowUp"
-  },
-  {
-   "esperar": 60
-  },
-  {
-   "tecla": "Space"
-  },
-  {
-   "esperar": 100
-  },
-  {
-   "tecla": "ArrowUp"
-  },
-  {
-   "esperar": 60
-  },
-  {
-   "tecla": "Space"
-  },
-  {
-   "esperar": 100
-  },
-  {
-   "tecla": "ArrowUp"
-  },
-  {
-   "esperar": 60
-  },
-  {
-   "tecla": "Space"
-  },
-  {
-   "esperar": 100
-  },
-  {
-   "tecla": "ArrowUp"
-  },
-  {
-   "esperar": 60
-  },
-  {
-   "tecla": "Space"
-  },
-  {
-   "esperar": 100
-  },
-  {
-   "tecla": "ArrowUp"
-  },
-  {
-   "esperar": 60
-  },
-  {
-   "tecla": "Space"
-  },
-  {
-   "esperar": 100
-  },
-  {
-   "tecla": "ArrowUp"
-  },
-  {
-   "esperar": 60
-  },
-  {
-   "mostrar": "JSON.stringify(S.emp)+' / '+document.activeElement.outerHTML.slice(0,90)"
-  },
-  {
    "conferir": {
-    "js": "Object.keys(S.emp).length===14 && Object.keys(S.desceu).length===14",
+    "js": "Object.keys(S.desceu).length===14 && $('nEmp').textContent==='14/14'",
     "semErros": true
    }
   },
@@ -2352,6 +2173,19 @@
   },
   {
    "tecla": "Enter"
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "separou"
+    },
+    "foco": {
+     "nome": "Cancelar"
+    }
+   }
+  },
+  {
+   "tecla": "2"
   },
   {
    "esperar": 200

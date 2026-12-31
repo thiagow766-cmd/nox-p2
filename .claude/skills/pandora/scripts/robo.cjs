@@ -542,7 +542,7 @@ async function vendor() {
 async function regressao() {
   const arqMem = path.join(RAIZ, '.tribunal', 'memoria.json');
   let mem; try { mem = JSON.parse(fs.readFileSync(arqMem, 'utf8')); } catch (e) { console.log('Sem memória em .tribunal/memoria.json: nada para re-testar.'); return; }
-  const lista = (mem.testes || []).filter(t => t.cenario && (!t.ultimo || t.ultimo.resultado !== 'invalido') && (!ALVO || t.id === ALVO || t.tela === ALVO));
+  const lista = (mem.testes || []).filter(t => t.cenario && (!t.ultimo || ['invalido', 'aposentado'].indexOf(t.ultimo.resultado) < 0) && (!ALVO || t.id === ALVO || t.tela === ALVO));
   // --parte 2/4: só a 2ª de 4 fatias, para rodar várias ao mesmo tempo (não use com --gravar em paralelo)
   if (typeof OPT.parte === 'string') { const [k, n] = OPT.parte.split('/').map(Number); const fatia = lista.filter((t, i) => i % n === k - 1); lista.length = 0; lista.push(...fatia); }
   if (!lista.length) { console.log('Nenhum teste salvo com cenário' + (ALVO ? ' para ' + ALVO : '') + '.'); return; }

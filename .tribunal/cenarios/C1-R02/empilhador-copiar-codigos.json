@@ -14,7 +14,7 @@
    "conferir": {
     "texto": {
      "seletor": "#v-empilhador",
-     "contem": "Conferidos pelo empilhador: 0 de 16 produtos"
+     "contem": "Já desceram: 0 de 16 produtos"
     },
     "js": "document.getElementById('nEmp').textContent === '0/16' && document.querySelectorAll('#v-empilhador tbody tr:not(.tot)').length === 16"
    }

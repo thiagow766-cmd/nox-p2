@@ -1,6 +1,6 @@
 {
  "nome": "Pesagem: Nao separou pelo teclado",
- "objetivo": "Tirar a LING da loja 1; Enter no botao abre no Cancelar; confirmar com Shift+Tab; ver onde o cursor fica e continuar pesando o PATINHO",
+ "objetivo": "Tirar a LING da loja 1; Enter no botao abre no Cancelar; confirmar com Shift+Tab; ver onde o cursor fica e continuar pesando o PATINHO Desde a v0.29.46 (D-039, 31/12) o Não separou pede o motivo por número.",
  "prep": [
   "amostra"
  ],
@@ -48,17 +48,7 @@
    }
   },
   {
-   "tecla": "Shift+Tab"
-  },
-  {
-   "conferir": {
-    "foco": {
-     "nome": "Tirar da loja"
-    }
-   }
-  },
-  {
-   "tecla": "Enter",
+   "tecla": "2",
    "pausa": 400
   },
   {
