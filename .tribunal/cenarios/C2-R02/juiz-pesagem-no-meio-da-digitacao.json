@@ -1,0 +1,108 @@
+{
+ "nome": "Juiz: Pesagem com o peso no meio da digitação quando outro PC faz Novo dia",
+ "objetivo": "F-559 na Pesagem. O número que já estava no campo é do dia 14: tem de ficar no turno 14, guardado por inteiro, com aviso; e o que for digitado depois, sem olhar, não pode entrar no turno 15.",
+ "pcs": {
+  "sala": {},
+  "exp": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "ODAIR",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrarPelaNuvem",
+   "quem": "ODAIR"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "tela",
+   "tela": "peso"
+  },
+  {
+   "faz": "esperar",
+   "ms": 700
+  },
+  {
+   "pc": "exp",
+   "faz": "focar",
+   "em": "[data-pk=\"1335241|640058\"][data-col=\"H\"]"
+  },
+  {
+   "pc": "exp",
+   "faz": "digitar",
+   "texto": "222,2"
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{if(S.turno!=='2026-12-14'||document.activeElement.value!=='222,2')throw new Error('trocou no meio: '+S.turno+' '+document.activeElement.value);return true})()",
+   "nota": "com o número no campo, nada troca"
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 600
+  },
+  {
+   "pc": "exp",
+   "faz": "digitar",
+   "texto": "333,3"
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 700
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(async()=>{const T=(await turnosLer()).filter(x=>x.turno==='2026-12-14'),tem=T.some(x=>JSON.stringify(x.S.peso).includes('222.2')),a=window.__avisos.join(' // ');if(S.turno!=='2026-12-15')throw new Error('turno '+S.turno);if(/222\\.2|333\\.3/.test(JSON.stringify(S.peso)))throw new Error('ENTROU NO 15: '+JSON.stringify(S.peso));if(!tem)throw new Error('O 222,2 NÃO ESTÁ NO TURNO 14 GUARDADO. '+a);if(!/guard|Hist[oó]rico/i.test(a))throw new Error('SEM AVISO DE ONDE FICOU: '+a);return true})()",
+   "nota": "222,2 no turno 14 guardado, com aviso; 333,3 em lugar nenhum"
+  }
+ ]
+}
