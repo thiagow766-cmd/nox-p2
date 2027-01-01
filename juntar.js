@@ -32,14 +32,19 @@ const jtLista = p => JT_LISTAS.find(x => x[0].test(p));
 /** Linhas com chave; repetida ganha um número (duas linhas iguais continuam duas). */
 function jtPorChave(L, fn) { const o = new Map(), n = {}; (L || []).forEach(x => { const k = String(fn(x)), i = n[k] = (n[k] || 0) + 1; o.set(i > 1 ? k + '#' + i : k, x); }); return o; }
 
-/** Põe em `a` o conteúdo de `b` sem trocar os objetos. Uma janela aberta segura os dados de quando abriu: com objetos novos, o que ela salvasse depois cairia fora do app e sumiria sem aviso (F-584). Linha de lista é achada pela chave dela, não pela posição. `b` tem de ser uma cópia que ninguém mais usa. */
-function jtNoLugar(a, b, p) {
-  if (Array.isArray(a) && Array.isArray(b)) { const l = jtLista(p), N = [], A = l ? jtPorChave(a, l[1]) : null;
-    if (l) jtPorChave(b, l[1]).forEach((x, k) => N.push(A.has(k) ? jtNoLugar(A.get(k), x, p + '/' + k) : x)); else b.forEach((x, i) => N.push(i < a.length ? jtNoLugar(a[i], x, p + '/' + i) : x));
+/** Põe em `a` o conteúdo de `b` sem trocar os objetos. Uma janela aberta segura os dados de quando abriu: com objetos novos, o que ela salvasse depois cairia fora do app e sumiria sem aviso (F-584). Linha de lista é achada pela chave dela, não pela posição. `b` tem de ser uma cópia que ninguém mais usa; `dois` são os objetos que aparecem em mais de um lugar (`jtDivididos`): esses são trocados, senão mudar um mudaria o outro. */
+function jtNoLugar(a, b, p, dois) {
+  if (dois && dois.has(a)) return b;
+  if (Array.isArray(a) && Array.isArray(b)) { if (!b.some(x => x && typeof x === 'object')) { a.length = 0; b.forEach(x => a.push(x)); return a; }
+    const l = jtLista(p), N = [], A = l ? jtPorChave(a, l[1]) : null;
+    if (l) jtPorChave(b, l[1]).forEach((x, k) => N.push(A.has(k) ? jtNoLugar(A.get(k), x, p + '/' + k, dois) : x)); else b.forEach((x, i) => N.push(i < a.length ? jtNoLugar(a[i], x, p + '/' + i, dois) : x));
     a.length = 0; N.forEach(x => a.push(x)); return a; }
-  if (jtObj(a) && jtObj(b)) { const era = Object.assign({}, a); Object.keys(a).forEach(k => { delete a[k]; }); Object.keys(b).forEach(k => { a[k] = jtNoLugar(era[k], b[k], p + '/' + k); }); return a; }
+  if (jtObj(a) && jtObj(b)) { const K = Object.keys(b), A = Object.keys(a); let era = a; if (A.length !== K.length || A.some((k, i) => k !== K[i])) { era = Object.assign({}, a); A.forEach(k => { delete a[k]; }); }   // só refaz o objeto quando os campos mudaram
+    K.forEach(k => { const x = b[k], y = era[k]; a[k] = x && typeof x === 'object' ? jtNoLugar(y, x, p + '/' + k, dois) : x; }); return a; }
   return b;
 }
+/** Os objetos que estão em mais de um lugar dentro de L. */
+function jtDivididos(L) { const visto = new Set(), dois = new Set(), anda = o => { if (!o || typeof o !== 'object') return; if (visto.has(o)) { dois.add(o); return; } visto.add(o); if (Array.isArray(o)) o.forEach(anda); else for (const k in o) anda(o[k]); }; L.forEach(anda); return dois; }
 
 /** C: { confia: a versão da nuvem descende da base; temBase; velha: a da nuvem está atrasada; prefere: 'aqui' | 'la' (sem base); disputas: [], perdeu: 0; primeira: este PC acabou de sair do app antigo (faltam: quantos lugares da nuvem não estão aqui) } */
 function jtUm(b, m, t, p, C) {
