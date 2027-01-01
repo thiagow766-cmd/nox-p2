@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 31/12/2026, 23:36 · app v0.29.46 · ciclo 2 · 573 achado(s), 41 decisão(ões), 774 teste(s) salvos
+Atualizada em 31/12/2026, 23:39 · app v0.29.46 · ciclo 2 · 573 achado(s), 41 decisão(ões), 775 teste(s) salvos
 
 ## Onde paramos
 
@@ -79,6 +79,7 @@ Atualizada em 31/12/2026, 23:36 · app v0.29.46 · ciclo 2 · 573 achado(s), 41 
 | F-540 | alta | Banco de tara e paletização | não funciona como deveria | Banco de tara: a tara corrigida durante a folga volta em dobro quando um PC parado há dias entra na nuvem | corrigido | C2-R02 |
 | F-546 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Novo dia feito sem internet com um só nome anotado ainda tira da tela de todos o turno cheio da equipe (157 linhas e um lote pesado) | corrigido | C2-R02 |
 | F-548 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Fechar no X com o número no campo ainda perde o número, sem aviso, se antes disso chegou alguma coisa da nuvem no mesmo lugar ou na mesma lista | corrigido | C2-R02 |
+| F-550 | alta | Expedição | não funciona como deveria | Expedição aberta com o turno de ontem continua no dia velho quando a nuvem traz o turno de hoje, e o KG digitado vai para o dia errado sem aviso | corrigido | C2-R02 |
 | F-008 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: número com letra ('1o', '12 cx') é descartado sem aviso — e, se o campo já tinha número, o número gravado no Banco de tara é apagado | corrigido | C1-R01 |
 | F-009 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: a coluna 'Cx por pallet' nunca mostra número — a linha sai da lista no instante em que Cx/camada e Camadas ficam preenchidas, e quem digitou não vê o resultado | corrigido | C1-R01 |
 | F-010 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 'do pedido de hoje' não reconhece produto de hoje que está no Banco de tara com outro código — com o pedido de exemplo o bloco diz 2, mas são 7 linhas (Contra Filé da Frigotil e Picanha da Bordon ficam fora) | corrigido | C1-R01 |
@@ -180,7 +181,6 @@ Atualizada em 31/12/2026, 23:36 · app v0.29.46 · ciclo 2 · 573 achado(s), 41 
 | F-543 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | PC no app novo que abre uma vez a cópia velha e volta para a nova fica preso em 'O app foi aberto em outra janela', com uma janela só | corrigido | C2-R02 |
 | F-544 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Número ainda no campo some quando a janela é fechada no X ou recarregada com o mouse (com login) | corrigido | C2-R02 |
 | F-545 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Turno fechado antes das 6h volta para a tela de todos quando outro PC, ainda com ele aberto, atualiza depois (defeito do primeiro conserto do F-534, nunca publicado) | corrigido | C2-R02 |
-| F-550 | média | Expedição | não funciona como deveria | Expedição aberta com o turno de ontem continua no dia velho quando a nuvem traz o turno de hoje, e o KG digitado vai para o dia errado sem aviso | corrigido | C2-R02 |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | corrigido | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | corrigido | C1-R01 |
 | F-022 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | layout / visual | Caminho no alto mostra pedaço do contador do menu: 'Turno / Empilhador 0/' e 'Turno / Pesagem 0/' | corrigido | C1-R01 |
@@ -1444,6 +1444,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-772 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: primeira noite no app novo, PC desligado só desde ontem e sem internet lança antes dos outros | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/juiz-primeira-noite-sem-internet.json |
 | T-773 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: Novo dia sem internet num PC parado, com a data do turno seguinte ao da equipe | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/juiz-novo-dia-sem-internet-data-adiante.json |
 | T-774 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: roteiro 1 da volta da folga com a conferência do peso da loja 14 de volta | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/juiz-folga-1-peso-da-loja-14.json |
+| T-775 | Expedição | Turno de hoje chega da nuvem com o número ainda no campo da Expedição de ontem: o app diz em que dia o número ficou | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/expedicao-numero-no-campo-na-troca.json |
 
 ## Teclado por tela (nota 0 a 5)
 

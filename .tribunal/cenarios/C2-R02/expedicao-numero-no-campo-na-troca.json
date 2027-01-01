@@ -1,0 +1,128 @@
+{
+ "nome": "Turno de hoje chega da nuvem com o número ainda no campo da Expedição de ontem: o app diz em que dia o número ficou",
+ "objetivo": "F-550, segunda parte. Enquanto há número no campo a nuvem espera; ao sair dele o número vai para o dia que a tela mostrava (o de ontem, já fechado) e só depois o turno troca. O app não sabe de que dia era: tem de dizer onde ficou, com loja, coluna e valor.",
+ "inicio": "2026-12-15T20:00:00-03:00",
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "NEUSA",
+   "cargo": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrarPelaNuvem",
+   "quem": "NEUSA"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "fechar"
+  },
+  {
+   "faz": "passar",
+   "horas": 24
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 16
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "exp",
+   "faz": "abrir",
+   "quem": "NEUSA",
+   "nota": "sem internet: abre com o turno de ontem"
+  },
+  {
+   "pc": "exp",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "expData==='2026-12-15'||expData",
+   "nota": "a Expedição está no dia 15"
+  },
+  {
+   "pc": "exp",
+   "faz": "focar",
+   "em": "[data-kg=\"14\"]"
+  },
+  {
+   "pc": "exp",
+   "faz": "digitar",
+   "texto": "250,5"
+  },
+  {
+   "pc": "exp",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "S.turno+document.querySelector('#expDs').value+document.activeElement.value==='2026-12-152026-12-15250,5'||S.turno+' '+document.activeElement.value",
+   "nota": "com o número no campo nada troca"
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const k=d=>((((M.exp.dias[d]||{}).L||{})['14']||{}).kg),v=[S.turno,document.querySelector('#expDs').value,k('2026-12-15'),k('2026-12-16')].join();return v==='2026-12-16,2026-12-16,250.5,'||v})()",
+   "nota": "a tela foi para o dia 16; o número ficou no dia que ela mostrava"
+  },
+  {
+   "pc": "exp",
+   "faz": "avisou",
+   "texto": "ficou no dia 15/12/2026: Expedição 15/12, loja 14 \\(KG\\): 250,5\\. Se era do turno novo"
+  },
+  {
+   "faz": "iguais"
+  }
+ ],
+ "pcs": {
+  "sala": {},
+  "exp": {}
+ }
+}

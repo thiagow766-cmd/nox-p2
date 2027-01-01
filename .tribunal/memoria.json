@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T02:36:12.388Z",
+ "atualizado": "2027-01-01T02:39:48.470Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -27455,12 +27455,12 @@
    "tipo": "falha",
    "tela": "expedicao",
    "titulo": "Expedição aberta com o turno de ontem continua no dia velho quando a nuvem traz o turno de hoje, e o KG digitado vai para o dia errado sem aviso",
-   "severidade": "media",
+   "severidade": "alta",
    "status": "corrigido",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T02:36:09.999Z",
-   "atualizado": "2027-01-01T02:36:11.362Z",
+   "atualizado": "2027-01-01T02:39:48.366Z",
    "historico": [
     {
      "quando": "2027-01-01T02:36:09.999Z",
@@ -27475,6 +27475,26 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T02:37:29.538Z",
+     "de": "corrigido",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "mudou": {
+      "severidade": [
+       "media",
+       "alta"
+      ]
+     },
+     "nota": "Gravidade corrigida: número gravado no dia errado, sem aviso."
+    },
+    {
+     "quando": "2027-01-01T02:39:48.366Z",
+     "status": "corrigido",
+     "por": "claude",
+     "nota": "Segunda parte: se o turno de hoje chega com o número ainda no campo, ele fica no dia que a tela mostrava (ontem, fechado). O app não sabe de que dia era; agora o aviso da troca diz loja, coluna, valor e dia, e manda lançar de novo se era do turno novo. Roteiro expedicao-numero-no-campo-na-troca.json."
     }
    ],
    "ref": [
@@ -70818,6 +70838,29 @@
     "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
    },
    "atualizado": "2027-01-01T02:36:12.387Z"
+  },
+  {
+   "id": "T-775",
+   "nome": "Turno de hoje chega da nuvem com o número ainda no campo da Expedição de ontem: o app diz em que dia o número ficou",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/expedicao-numero-no-campo-na-troca.json",
+   "criado": "2027-01-01T02:39:48.469Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T02:39:48.469Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Antes do conserto o aviso não falava do número. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Antes do conserto o aviso não falava do número. Falta o Juiz."
+   },
+   "atualizado": "2027-01-01T02:39:48.469Z"
   }
  ],
  "teclado": {

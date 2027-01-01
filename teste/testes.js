@@ -618,7 +618,7 @@
     return igual([diasDe(r.v), r.velha, r.v.hist.length, diasDe(semBase.v), diasDe(casa.v)], [ate(24).join(), true, 24, ate(24).join(), ate(24).join()]); });
   await caso('Dois PCs: cada um lança num lugar, os dois ficam; o que um apagou some nos dois; no mesmo lugar, fica um e o outro vai para "Conferir"', () => {
     const b = mes([1, 2]), m = cop(b), t = cop(b), D = o => o.exp.dias['2026-12-01'].L[1]; D(m).conf = 'CARLOS'; D(t).fifo = 'DIEGO'; delete t.exp.dias['2026-12-02'].L[1].sep; D(m).kg = 555; D(t).kg = 777;
-    const r = jtCadastros({ b, m, t, confia: true }), L = D(r.v); return igual([L.conf, L.fifo, L.kg, r.v.exp.dias['2026-12-02'].L[1].sep || null, r.disputas.length, r.disputas[0].saiu, jtOnde(r.disputas[0].p)], ['CARLOS', 'DIEGO', 777, null, 1, 555, 'Expedição 01/12, loja 1 (peso)']); });
+    const r = jtCadastros({ b, m, t, confia: true }), L = D(r.v); return igual([L.conf, L.fifo, L.kg, r.v.exp.dias['2026-12-02'].L[1].sep || null, r.disputas.length, r.disputas[0].saiu, jtOnde(r.disputas[0].p)], ['CARLOS', 'DIEGO', 777, null, 1, 555, 'Expedição 01/12, loja 1 (KG)']); });
   await caso('Dois PCs: um lote de dias nunca some, nem com a versão certa; um dia só pode ser apagado', () => {
     const um = jtCadastros({ b: mes(ate(10)), m: mes(ate(10)), t: mes(ate(9)), confia: true }), lote = jtCadastros({ b: mes(ate(10)), m: mes(ate(10)), t: mes(ate(3)), confia: true });
     return igual([diasDe(um.v), um.voltou, diasDe(lote.v), lote.voltou], [ate(9).join(), 0, ate(10).join(), 7]); });

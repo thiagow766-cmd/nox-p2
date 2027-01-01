@@ -173,7 +173,7 @@ const jtDescende = (a, b) => !!a && !!b && Object.keys(a).every(k => (b[k] || 0)
 const jtVersao = (a, b, eu) => { const r = Object.assign({}, a || {}); Object.keys(b || {}).forEach(k => { r[k] = Math.max(r[k] || 0, b[k]); }); if (eu) r[eu] = (r[eu] || 0) + 1; return r; };
 
 /* ---------- a disputa em português ---------- */
-const JT_EXP = { sep: 'separador', atac: 'atacado', fifo: 'FIFO', conf: 'conferente', kg: 'peso', lotes: 'lotes', cUni: 'caixas unitário', cPeso: 'caixas de peso', cTot: 'total de caixas' };
+const JT_EXP = { sep: 'Separador', atac: 'Atacado', fifo: 'FIFO', pesos: 'Pesos', cUni: 'Conf. unidades', cPeso: 'Conf. peso', cTot: 'Conf. total', kg: 'KG' };   // os nomes das colunas na tela (EXP_COLS)
 /** S.quem: 'ns|cod|loja' (saiu da loja) · 'tipo|cod' (não separar hoje) · 'af|pedido|k|loja' (atacado). */
 function jtOndeQuem(b) { const [t, c, l, l2] = String(b || '').split('|'), i = t !== 'af' && typeof itens === 'function' ? itens(true).find(x => x.cod === c) : null, prod = i ? i.prod : 'produto ' + codTela(c || '');
   return t === 'ns' ? 'Loja ' + l + ', por que ' + prod + ' saiu' : t === 'af' ? 'Atacado, loja ' + l2 + ' desmarcada' : 'Não separar hoje, ' + prod; }
