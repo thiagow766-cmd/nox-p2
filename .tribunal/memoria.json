@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T12:02:13.504Z",
+ "atualizado": "2027-01-01T12:22:12.722Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -29306,11 +29306,11 @@
    "tela": "contagem",
    "titulo": "Contagem: caminhão tirado da viagem por quem está no app antigo volta em todos os PCs, sem aviso",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T11:59:47.477Z",
-   "atualizado": "2027-01-01T12:02:13.504Z",
+   "atualizado": "2027-01-01T12:22:12.545Z",
    "historico": [
     {
      "quando": "2027-01-01T11:59:47.477Z",
@@ -29331,6 +29331,14 @@
      "status": "aberto",
      "por": "juiz",
      "nota": "Na simulação o mesmo acontece quando quem tira é um PC novo: sementes 940354 e 940479, caminhão volta calado com outros PCs ligados no b64872a e sem erro no f379b7a. No robô não reproduzi: com a mesa fora ele volta com aviso (T-870, 2 de 2), e com F5 no meio, em duas ordens, também passou (1 de 1 cada)."
+    },
+    {
+     "quando": "2027-01-01T12:22:12.545Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Conferir avisa (jtApagouVelho, nuvemRetrato); F-580: loja no nome. Testes fixos e T-868/T-869 passam; simvelho: 192 de 203 apagados com aviso, antes 16 de 200."
     }
    ],
    "ref": [
@@ -29349,11 +29357,11 @@
    "tela": "peso",
    "titulo": "Pesagem: peso apagado por quem está no app antigo volta em todos os PCs, sem aviso, mesmo com todos ligados",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T11:59:47.573Z",
-   "atualizado": "2027-01-01T11:59:47.744Z",
+   "atualizado": "2027-01-01T12:22:12.637Z",
    "historico": [
     {
      "quando": "2027-01-01T11:59:47.573Z",
@@ -29368,6 +29376,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "Já era assim no f379b7a. Alta e não crítica: nada se perde, e o peso volta também na tela de quem apagou."
+    },
+    {
+     "quando": "2027-01-01T12:22:12.637Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Conferir avisa (jtApagouVelho, nuvemRetrato); F-580: loja no nome. Testes fixos e T-868/T-869 passam; simvelho: 192 de 203 apagados com aviso, antes 16 de 200."
     }
    ],
    "ref": [
@@ -29378,6 +29394,35 @@
    "obtido": "O 312,5 volta nos PCs com Conferir escondido.",
    "evidencia": ".tribunal/cenarios/C2-R02/juiz-peso-apagado-no-app-velho.json, passo 18 (2 de 2 no b64872a, 1 de 1 no f379b7a: não é regressão)",
    "sugestao": "O mesmo critério do caminhão. Enquanto isso, avisar a equipe: para apagar, usar um PC atualizado."
+  },
+  {
+   "id": "F-580",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Conferir mostra o peso sem dizer a loja",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T12:22:06.891Z",
+   "atualizado": "2027-01-01T12:22:12.722Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T12:22:06.891Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T12:22:12.722Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Conferir avisa (jtApagouVelho, nuvemRetrato); F-580: loja no nome. Testes fixos e T-868/T-869 passam; simvelho: 192 de 203 apagados com aviso, antes 16 de 200."
+    }
+   ],
+   "evidencia": "jtOnde('S/peso/3|COD/H') no robô: antes sem loja, agora 'Pesagem: loja 3, PRODUTO (peso bruto)'."
   }
  ],
  "decisoes": [

@@ -64,6 +64,11 @@
    "js": "(()=>{const v=(((M.contagem||{})['2026-12-14']||{}).viagens||[]).flat().filter(x=>x&&(x.cam||x.lojas)).map(x=>(x.cam||'SEM PLACA')+'='+x.lojas).sort().join(' ');if(v!==\"CAM1=1 e 2 CAM2=3 e 4\")throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
   },
   {
+   "faz": "esperar",
+   "ms": 80000,
+   "nota": "o número está na nuvem há mais de 75 s: o app publicado com certeza já viu"
+  },
+  {
    "pc": "doca",
    "faz": "apagar",
    "tipo": "cam",

@@ -71,6 +71,11 @@
    "js": "(()=>{const v=(S.peso.L3||{}).H;if(v!==312.5)throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
   },
   {
+   "faz": "esperar",
+   "ms": 80000,
+   "nota": "o número está na nuvem há mais de 75 s: o app publicado com certeza já viu"
+  },
+  {
    "pc": "doca",
    "faz": "apagar",
    "tipo": "peso",

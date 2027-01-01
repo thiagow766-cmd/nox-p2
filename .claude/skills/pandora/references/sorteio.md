@@ -86,4 +86,6 @@ do turno enquanto os outros lançam, apagam e trocam valores. Rode sempre que me
 `node .claude/skills/pandora/scripts/simvelho.cjs . 4000` roda 4.000 noites com dois ou três PCs no app novo e um ou dois no publicado, que
 manda o turno inteiro a cada lançamento. Confere que nada some calado, que o corrigido não volta ao velho e que o apagado que volta aparece
 em Conferir. Com uma semente no fim (`… . 1 254`) mostra a noite passo a passo. Rode sempre que mexer em `juntar.js` ou na troca de `nuvem.js`:
-leva um minuto e acha ordem que o robô leva horas para sortear.
+leva um minuto e acha ordem que o robô leva horas para sortear. Em metade das noites o PC no app publicado busca de minuto em minuto, como o
+de verdade, e às vezes apaga um número: o fim da linha diz quantos desses ficaram com aviso em Conferir e quantos avisos saíram sem ninguém
+ter apagado nada (tem que ficar perto de zero).

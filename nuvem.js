@@ -14,7 +14,7 @@ const NUVEM_DOM = 'nox-p2.app', NUVEM_PARTE = 700000, NUVEM_PUXAR = 60 * 1000;
 /* sess: acesso; envio: o que mudou aqui e falta mandar; base: última versão igual à da nuvem; anda: troca em andamento; parou/falhas: desde quando e quantas vezes
    seguidas não deu certo; cred: nome e senha, só na memória e só até conseguir entrar. */
 const NUV = { sess: null, envio: {}, base: {}, ps: {}, fichas: {}, torto: {}, t: null, anda: null, depois: null, puxando: false, enviando: false, ult: '', ultEnvio: -1e9, erro: '', parou: 0, falhas: 0, avisou: false, cred: null, entrando: false, tecla: -1e9,
-  mt: '', tv: null, vivo: -1e9, volta: 0, chegou: -1e9, mexeu: -1e9, presenca: -1e9, nPres: 0, ligados: 1, aparelhos: null, agora: '', temVelho: false, devolve: {}, avisouVelho: false };
+  mt: '', tv: null, vivo: -1e9, volta: 0, chegou: -1e9, mexeu: -1e9, presenca: -1e9, nPres: 0, ligados: 1, aparelhos: null, agora: '', temVelho: false, retratos: {}, devolve: {}, avisouVelho: false };
 const nuvemCrono = () => performance.now();   // esperas não usam a hora do PC: se alguém acerta o relógio para trás, a nuvem ficaria parada até a hora "chegar"
 /* S-006 (25/12): o projeto na nuvem é um só para todas as instalações do app. Nuvem ligada a partir de agora tem um
    "código da equipe" dentro do endereço da conta, para dois nomes iguais não caírem na mesma conta. Nuvem ligada antes
@@ -216,6 +216,13 @@ function nuvemSoAqui(d, base) {
 }
 /** Quando foi a última vez que alguém restaurou um backup neste PC (0 = nunca): o app antigo guarda uma cópia "Antes de: restaurar…" nessa hora. Restaurou de 36 horas para cá: onde o valor daqui é diferente do da nuvem, fica o da nuvem (F-558). É só um sinal a mais: com o relógio errado ele falha, e por isso o que falta aqui volta sempre (`jtPrimeira`, F-561). */
 async function nuvemRestaurou() { try { return (await bkListar()).filter(c => c.tipo === 'antes' && /^Antes de: (restaurar|recuperar)/.test(c.motivo || '')).reduce((a, c) => Math.max(a, Date.parse(c.em) || 0), 0); } catch (e) { return 0; } }
+/* O app antigo só enxerga o retrato inteiro, e busca de minuto em minuto. Cada PC novo lembra os últimos retratos (só na memória, com a hora do servidor) para saber o que ele já tinha visto quando gravou (F-578, F-579). */
+function nuvemRetrato(k, ut, v, por) {
+  const h = Date.parse(ut); let L = NUV.retratos[k] || []; if (!h || L.some(x => x.h === h)) return; L = L.concat({ h, v, por: por || '' }).sort((a, b) => a.h - b.h);
+  const i = L.map(x => L[L.length - 1].h - x.h > 75000).lastIndexOf(true); if (i > 0) L = L.slice(i); NUV.retratos[k] = L.length > 5 ? [L[0]].concat(L.slice(-4)) : L;
+}
+/** O último retrato que o PC com o app antigo com certeza viu antes desta gravação: um dele mesmo, ou um com mais de 75 s. */
+const nuvemViuVelho = f => ((NUV.retratos[f.k] || []).filter(x => x.h < Date.parse(f.ut) && (x.por === f.por || Date.parse(f.ut) - x.h > 75000)).pop() || {}).v;
 /** Recebe o que mudou na nuvem e junta com o que está aqui. Devolve quantas partes mudaram neste PC. */
 async function nuvemReceber(area, novas) {
   const L = (novas || await fsLista('areas/' + area + '/blobs', null, NUV_FICHA)).filter(b => nuvemChaveOk(b.id) && b.id !== 'turnosIdx'), novos = []; if (!novas) { NUV.fichas = {}; NUV.mt = L.reduce((a, b) => nuvemMt(b.v.mt) > nuvemMt(a) && b.v.mt ? b.v.mt : a, NUV.mt || ''); NUV.temVelho = L.some(b => nuvemMiudo(b.id) && !b.v.sid); } const eu = nuvemDisp(), tv = emModoTV();
@@ -227,6 +234,7 @@ async function nuvemReceber(area, novas) {
     // foi este PC que gravou e a resposta se perdeu no caminho: o que está aqui já veio daquilo
     if (!tv && B.v !== undefined && f.por === eu && f.vv && (f.vv[eu] || 0) > ((B.vv || {})[eu] || 0)) f.minha = true;
     novos.push(f); }
+  novos.forEach(f => { if (tv || !nuvemMiudo(f.k)) return; if (!NUV.retratos[f.k] && f.B.v !== undefined && !f.B.q) nuvemRetrato(f.k, f.B.ut, f.B.v); if (!f.sid) f.viuVelho = nuvemViuVelho(f); if (!f.sid || f.bruto || f.retrato) nuvemRetrato(f.k, f.ut, f.retrato || nuvemCopiaDe(f.t), f.por); });
   if (!novos.length) return 0; await nuvemVez(); if (!tv) nuvemTurnoDe(); const bDia = (await nuvemBase('dia')).v, bCad = (await nuvemBase('cad')).v;
   // sem base, mas o retrato da nuvem é o que este PC viu por último (o app antigo anotava a hora): ele é a base, e o que está diferente aqui é mais novo.
   // Só o retrato: as mudanças pequenas que vieram depois o app antigo não enxerga, e com elas na base o que a equipe lançou parecia apagado aqui (F-551)
@@ -234,7 +242,7 @@ async function nuvemReceber(area, novas) {
   const vista = f => !tv && f.B.v === undefined && f.B.prefere === undefined && nuvemMiudo(f.k) && !!f.em && f.em === f.vi && jtSegue(f.k, f.k === 'dia' ? S : M, f.retrato || f.t), antes = await nuvemAntes();
   if (!tv) await nuvemAnota(novos.filter(f => nuvemMiudo(f.k) && f.B.v !== undefined).map(f => { const m = f.k === 'dia' ? S : M; return [f.k, f.B.aqui || f.B.v, m, m]; }));   // o que a pessoa trocou ou apagou aqui e ainda não subiu também já é valor velho (F-572)
   const de = f => nuvemMiudo(f.k) ? jtPartida(f.B, f.vv, f.sid && Date.parse(f.ut), f.k === 'dia' ? S : M, f.k === 'dia' ? 'S' : 'M') : { b: f.B.v, confia: f.B.v !== undefined && jtDescende(f.B.cv || f.B.vv, f.vv) };
-  const vai = novos.filter(f => !nuvemMes(f.k)), x = (f, d = de(f)) => ({ b: vista(f) ? f.retrato || f.t : d.b, t: f.t, primeira: vista(f), atrasado: restaurou > Math.min(f.vi, Date.now()) - 36 * 3600e3, confia: vista(f) || d.confia, comVelho: d.comVelho, veioVelho: d.veioVelho, prefere: f.B.prefere, tv, antes, aberto: [S.turno, turnoHoje()], hist: [M].concat(vai.filter(c => c.k === 'cad').map(c => c.t)).flatMap(c => ((c || {}).hist || []).map(h => h.turno)) });
+  const vai = novos.filter(f => !nuvemMes(f.k)), x = (f, d = de(f)) => ({ b: vista(f) ? f.retrato || f.t : d.b, t: f.t, primeira: vista(f), atrasado: restaurou > Math.min(f.vi, Date.now()) - 36 * 3600e3, confia: vista(f) || d.confia, comVelho: d.comVelho, veioVelho: d.veioVelho, viuVelho: vista(f) ? null : f.viuVelho, prefere: f.B.prefere, tv, antes, aberto: [S.turno, turnoHoje()], hist: [M].concat(vai.filter(c => c.k === 'cad').map(c => c.t)).flatMap(c => ((c || {}).hist || []).map(h => h.turno)) });
   const fD = vai.find(f => f.k === 'dia' && !f.minha), turno = () => jtTurno(Object.assign(x(fD), { m: nuvemCopiaDe(S) }));
   // a data do turno foi corrigida num PC enquanto o outro lançava na antiga: cada lado que ainda está nela passa o que é deste turno para a nova (F-566, F-569). Devolve [{ de, para, daqui, tinha }]
   const data = f => { const r = fD ? turno() : null; return r && r.outroTurno ? [] : jtDatas({ S, dia: fD ? fD.t : bDia, t: f.t, b: vista(f) ? null : f.B.v, fica: r ? r.v.turno : S.turno, deOutro: nuvemDiaDeOutro }); };
@@ -315,7 +323,7 @@ async function nuvemMandar(area) {
       mais = { sid: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), q, ps: '[]', ant }; }
     if (bruto === undefined) bruto = k === 'seg' ? v : await segFechar(v); const vv = jtVersao(B.vv, null, nuvemDisp()), r = await nuvemSobe(area, k, bruto, { mais, ut: refaz ? f.ut : B.ut, vv, em: Math.max(nuvemVer(k), f ? f.em || 0 : 0) });
     if (r.mudou) { denovo = true; continue; }
-    const base = { v: bruto, ut: r.ut, vv, area, sid: mais.sid || '', q: mais.q || 0 }; await window._idbGravarLocal(Object.assign({ ['nuvbase-' + k]: base }, nuvemMes(k) ? {} : await nuvemAnota([[k, B.v, v, v], [k, B.aqui, v, v]]))); NUV.base[k] = nuvemMes(k) ? base : Object.assign({}, base, { v, aqui: nuvemMiudo(k) ? v : undefined, tinha: nuvemMiudo(k) ? jtTinha(B, null, '', v, k === 'dia' ? 'S' : 'M', true) : undefined }); if (mais.sid) NUV.ps[k] = { ut: r.ut, ps: [] }; nuvemVer(k, r.em); delete NUV.torto[k]; if (f) f.refaz = false; NUV.ultEnvio = nuvemCrono();
+    const base = { v: bruto, ut: r.ut, vv, area, sid: mais.sid || '', q: mais.q || 0 }; await window._idbGravarLocal(Object.assign({ ['nuvbase-' + k]: base }, nuvemMes(k) ? {} : await nuvemAnota([[k, B.v, v, v], [k, B.aqui, v, v]]))); NUV.base[k] = nuvemMes(k) ? base : Object.assign({}, base, { v, aqui: nuvemMiudo(k) ? v : undefined, tinha: nuvemMiudo(k) ? jtTinha(B, null, '', v, k === 'dia' ? 'S' : 'M', true) : undefined }); if (mais.sid) { NUV.ps[k] = { ut: r.ut, ps: [] }; nuvemRetrato(k, r.ut, v, nuvemDisp()); } nuvemVer(k, r.em); delete NUV.torto[k]; if (f) f.refaz = false; NUV.ultEnvio = nuvemCrono();
     if (NUV.envio[k] === marca) delete NUV.envio[k]; if (nuvemMes(k)) { mes = true; if (!NUV.envio[k]) nuvemMesPend(k, false); } }
   if (mes) await nuvemSobe(area, 'turnosIdx', await turnosIndice(), { livre: true });   // só para o app antigo: o novo conta os meses pelos próprios arquivos
   return denovo;
@@ -405,7 +413,7 @@ function nuvemFaixa() {
 function nuvemConferir() {
   const D = nuvemDispTodas().slice(-Math.max(30, nuvemDisputas().length)).reverse(), p = nuvemParada();
   janela(p ? 'A nuvem está parada' : 'Lançamentos para conferir', (p ? '<p>Este PC <b>não está mandando nem recebendo</b> da nuvem desde ' + new Date(NUV.parou).toLocaleString('pt-BR') + '. Motivo: ' + esc(navigator.onLine ? NUV.erro || 'sem acesso' : 'sem internet') + '.</p><p>O que você lança fica guardado neste PC e sobe sozinho quando ela voltar. Os outros PCs <b>não veem</b> estes lançamentos até lá.</p>' : '') +
-    (D.length ? '<p>Dois PCs mudaram o mesmo lugar ao mesmo tempo. O app ficou com um valor. Se o certo for o outro, corrija na tela. Quantidade do pedido: importe o PDF certo de novo.</p><div class="tw"><table class="lt"><thead><tr><th>Quando</th><th>Onde</th><th>Ficou</th><th>O outro era</th></tr></thead><tbody>' + D.map(d => '<tr><td>' + esc(new Date(d.em).toLocaleString('pt-BR').slice(0, 17)) + '</td><td class="w"' + (d.so ? ' colspan="3"' : '') + '>' + esc(d.onde) + (d.antigo && !(d.antigo === 3 && d.so) ? ' <span class="hint">(' + (d.antigo === 3 ? 'estava apagado e voltou, com um PC no app antigo gravando; se era para apagar, apague de novo' : 'trocado por um PC com o app antigo') + ')</span>' : '') + (d.so ? '</td></tr>' : '</td><td>' + esc(d.ficou) + '</td><td>' + esc(d.saiu) + '</td></tr>')).join('') + '</tbody></table></div>' : ''),
+    (D.length ? '<p>Dois PCs mudaram o mesmo lugar ao mesmo tempo. O app ficou com um valor. Se o certo for o outro, corrija na tela. Quantidade do pedido: importe o PDF certo de novo.</p><div class="tw"><table class="lt"><thead><tr><th>Quando</th><th>Onde</th><th>Ficou</th><th>O outro era</th></tr></thead><tbody>' + D.map(d => '<tr><td>' + esc(new Date(d.em).toLocaleString('pt-BR').slice(0, 17)) + '</td><td class="w"' + (d.so ? ' colspan="3"' : '') + '>' + esc(d.onde) + (d.antigo && !(d.antigo === 3 && d.so) ? ' <span class="hint">(' + (d.antigo === 3 ? 'estava apagado e voltou, com um PC no app antigo gravando; se era para apagar, apague de novo' : d.saiu === '(vazio)' ? 'apagado num PC com o app antigo, e ficou; se era para apagar, apague num PC atualizado' : 'trocado por um PC com o app antigo') + ')</span>' : '') + (d.so ? '</td></tr>' : '</td><td>' + esc(d.ficou) + '</td><td>' + esc(d.saiu) + '</td></tr>')).join('') + '</tbody></table></div>' : ''),
     [[p ? 'Entendi' : 'Já conferi', 'pri', () => { if (D.length) nuvemVistas(D[0].em); nuvemFaixa(); }]].concat(p ? [['Tentar agora', '', () => { if (NUV.sess) nuvemPuxar(true).then(nuvemFaixa); else nuvemReentrar(); }]] : []));
 }
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#nuvPede')) nuvemConferir(); });

@@ -99,9 +99,9 @@
   {
    "pc": "doca",
    "faz": "conferir",
-   "espera": 30000,
-   "nota": "a doca viu sair",
-   "js": "(()=>{const v=(((M.contagem||{})['2026-12-14']||{}).viagens||[]).flat().filter(x=>x&&(x.cam||x.lojas)).map(x=>(x.cam||'SEM PLACA')+'='+x.lojas).sort().join(' ');if(v!==\"CAM1=1 e 2\")throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+   "espera": 65000,
+   "nota": "a doca no app publicado busca de minuto em minuto e só enxerga a cópia inteira da nuvem: se a retirada foi como mudança pequena, ela continua vendo o caminhão e manda de volta",
+   "js": "(()=>{const v=(((M.contagem||{})['2026-12-14']||{}).viagens||[]).flat().filter(x=>x&&(x.cam||x.lojas)).map(x=>(x.cam||'SEM PLACA')+'='+x.lojas).sort().join(' ');if(v!==\"CAM1=1 e 2\"&&v!==\"CAM1=1 e 2 CAM2=3 e 4\")throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
   },
   {
    "pc": "doca",
