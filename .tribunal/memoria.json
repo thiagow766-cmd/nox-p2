@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T14:43:09.321Z",
+ "atualizado": "2027-01-01T14:49:43.325Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -29423,11 +29423,11 @@
    "tela": "peso",
    "titulo": "Conferir mostra o peso sem dizer a loja",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T12:22:06.891Z",
-   "atualizado": "2027-01-01T13:35:45.900Z",
+   "atualizado": "2027-01-01T14:49:42.942Z",
    "historico": [
     {
      "quando": "2027-01-01T12:22:06.891Z",
@@ -29458,6 +29458,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Consertado em 01/01; falta o Juiz re-testar"
+    },
+    {
+     "quando": "2027-01-01T14:49:42.942Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "7c12e01: Conferir diz a loja do pedido (T-874), e as 43 linhas da Pesagem do exemplo também."
     }
    ],
    "evidencia": "jtOnde('S/peso/3|COD/H') no robô: antes sem loja, agora 'Pesagem: loja 3, PRODUTO (peso bruto)'."
@@ -29468,11 +29476,11 @@
    "tela": "geral",
    "titulo": "Conferir diz \"apagado num PC com o app antigo\" quando ninguém apagou: aquele PC só estava sem internet",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T13:03:06.620Z",
-   "atualizado": "2027-01-01T13:35:45.986Z",
+   "atualizado": "2027-01-01T14:49:43.040Z",
    "historico": [
     {
      "quando": "2027-01-01T13:03:06.620Z",
@@ -29495,6 +29503,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Consertado em 01/01; falta o Juiz re-testar"
+    },
+    {
+     "quando": "2027-01-01T14:49:43.040Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "7c12e01: O texto não afirma mais que foi apagado e diz o que fazer. Sugestão, sem segurar: trocar \"não veio de um PC com o app antigo\" por \"faltava num PC com o app antigo\", que é como a frase de mais de 5 já diz. Como está, dá para ler que o número não veio daquele PC."
     }
    ],
    "ref": [
@@ -29517,7 +29533,7 @@
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T13:03:06.706Z",
-   "atualizado": "2027-01-01T13:35:46.256Z",
+   "atualizado": "2027-01-01T14:49:43.138Z",
    "historico": [
     {
      "quando": "2027-01-01T13:03:06.706Z",
@@ -29538,6 +29554,12 @@
      "status": "aberto",
      "por": "claude",
      "nota": "Proposta do Claude: aceitar como limite. O número fica, nada se perde; guardar a cópia inteira no banco dobraria a gravação de cada recebimento. Regra da noite da atualização: apagar só num PC atualizado."
+    },
+    {
+     "quando": "2027-01-01T14:49:43.138Z",
+     "status": "aberto",
+     "por": "juiz",
+     "nota": "Concordo em aceitar como limite. O número apagado volta e fica, e nenhum lançamento some. Com todos os PCs atualizados juntos (D-042), o caso quase não existe. T-872 e T-873 continuam falhando de propósito."
     }
    ],
    "ref": [
@@ -29556,11 +29578,11 @@
    "tela": "triagem",
    "titulo": "Pergunta 'Que turno é este?' aberta em vários PCs parava a troca com a nuvem por minutos",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T13:33:23.197Z",
-   "atualizado": "2027-01-01T13:35:46.073Z",
+   "atualizado": "2027-01-01T14:49:43.230Z",
    "historico": [
     {
      "quando": "2027-01-01T13:33:23.197Z",
@@ -29575,6 +29597,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Consertado em 01/01; falta o Juiz re-testar"
+    },
+    {
+     "quando": "2027-01-01T14:49:43.230Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "7c12e01: A pergunta aberta não segura a nuvem e fecha no outro PC. Passam o roteiro, as noites 19, 8 e 1 do sorteio 771000 e a resposta diferente num PC sem internet."
     }
    ],
    "detalhe": "Ao importar o pedido de um turno já fechado a pergunta abre, e continua abrindo em cada PC que entra. Com uma janela aberta cada troca com a nuvem esperava 90 s, até 6 vezes seguidas. E quem respondesse no segundo PC trocava a data de todos de novo. Nada se perdia: os PCs só ficavam minutos sem trocar.",
@@ -29586,11 +29616,11 @@
    "tela": "geral",
    "titulo": "Janela esquecida aberta: o que se salvava depois sumia sem aviso quando outro PC lançava no meio",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "aberto",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T13:33:23.311Z",
-   "atualizado": "2027-01-01T13:35:46.162Z",
+   "atualizado": "2027-01-01T14:49:43.325Z",
    "historico": [
     {
      "quando": "2027-01-01T13:33:23.311Z",
@@ -29611,10 +29641,153 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Consertado em 01/01; falta o Juiz re-testar"
+    },
+    {
+     "quando": "2027-01-01T14:49:43.325Z",
+     "de": "corrigido",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "7c12e01: O caso do relatório está consertado. Ainda some em duas situações: (1) o outro PC apaga o que a janela edita: + fornecedor num lote cujo peso foi apagado e média apagada, com a tela dizendo que salvou; (2) ninguém apaga nada: depois de corrigir o código do atacado, os dois códigos usam o mesmo objeto, jtDivididos manda trocar e a tara da loja se perde. Conserto: no Salvar, buscar de novo S.peso[k], M.medias[c] e dec(c), e copiar o objeto em atacado.js (S.dec[k] = vel). Menor: pedido do atacado tirado em outro PC com a janela \"não tem pedido hoje\" aberta dá erro e a janela não fecha."
     }
    ],
    "detalhe": "A janela guarda os dados de quando abriu. Ao receber da nuvem o app trocava os dados por outros novos; o Salvar gravava nos antigos, a janela fechava e o valor sumia em todos os PCs. Provado em Tara só da loja, Corrigir a média, Outro fornecedor e Apagar o pallet. Na v0.29.45.2 publicada acontece sem esperar os 90 s.",
    "evidencia": ".tribunal/cenarios/C2-R02/janela-esquecida-aberta-salva-depois.json; .tribunal/cenarios/C2-R02/janela-aberta-linha-de-cima-e-turno-trocado.json"
+  },
+  {
+   "id": "F-585",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Janela aberta salva a cópia antiga e apaga, sem aviso, o que outro PC mudou no mesmo lugar",
+   "severidade": "critica",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T14:49:41.100Z",
+   "atualizado": "2027-01-01T14:49:41.491Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T14:49:41.100Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T14:49:41.491Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido, pelo teclado e com a espera de verdade. Crítica pela régua: some sem avisar. Acontece só quando dois PCs mexem no mesmo lote ou item e a janela fica 90 s sem tecla. Pallets e divergência já eram assim. No item fora da pré mudou o que se perde."
+    }
+   ],
+   "ref": [
+    "F-584"
+   ],
+   "detalhe": "A janela mostra o que havia quando abriu. Passados 90 s sem ninguém teclar, a nuvem entra, a janela continua mostrando o antigo, e o Salvar grava tudo por cima. Visto em Pallets do lote (some o pallet de 33 kg), Item fora da pré (12 caixas voltam a 10) e Divergência (some o recebido e o status). Salvando antes dos 90 s, Conferir mostra.",
+   "esperado": "Fica o que o outro PC lançou, ou Conferir mostra.",
+   "obtido": "Some nos dois PCs, com Conferir vazio.",
+   "evidencia": ".tribunal/cenarios/C2-R02/juiz-pallets-com-janela-aberta-e-outro-pc-no-mesmo-lote.json (pelo teclado) e .tribunal/cenarios/C2-R02/juiz-janela-aberta-apaga-o-que-outro-pc-mudou.json, 2 de 2 cada",
+   "sugestao": "Ao salvar, comparar o que a janela leu ao abrir com o que está lá agora. Se mudou, gravar só o campo que a pessoa trocou, ou pôr o valor do outro em Conferir. Não testado."
+  },
+  {
+   "id": "F-586",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Pallet contado duas vezes: janela dos pallets aberta enquanto outro PC importa outra transferência do mesmo produto",
+   "severidade": "alta",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T14:49:41.201Z",
+   "atualizado": "2027-01-01T14:49:41.587Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T14:49:41.201Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T14:49:41.587Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido 2 de 2. Alta: o peso sai errado, mas o pallet a mais aparece na tela."
+    }
+   ],
+   "ref": [
+    "F-584",
+    "F-585"
+   ],
+   "detalhe": "O lote passa de \"1335241\" para \"1335241 + 1999999\". A janela grava na chave antiga, e o app soma as duas: um pallet de 20 kg vira dois, e o líquido sai 20 kg a menos.",
+   "esperado": "20 e 25, tara 45 kg.",
+   "obtido": "20, 20 e 25, tara 65 kg, sem aviso.",
+   "evidencia": ".tribunal/cenarios/C2-R02/juiz-pallets-com-janela-aberta-e-outra-transferencia.json, 2 de 2; já acontecia no d530aad",
+   "sugestao": "No Salvar, procurar o lote de agora pelas pré-transferências, e não pela chave de quando a janela abriu."
+  },
+  {
+   "id": "F-587",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Caixa branca em todas as lojas tira o peso do lote que outro PC pesou com a janela aberta",
+   "severidade": "alta",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T14:49:41.294Z",
+   "atualizado": "2027-01-01T14:49:41.685Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T14:49:41.294Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T14:49:41.685Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido 2 de 2. Alta: o lote aparece como falta pesar e o número não se perde."
+    }
+   ],
+   "ref": [
+    "F-584",
+    "F-585"
+   ],
+   "detalhe": "A lista de lotes que faltam pesar é a de quando a janela abriu. O lote pesado depois, com 77,5 kg, vira caixa branca e volta para \"falta pesar\". O número continua guardado e volta se desfizer.",
+   "esperado": "Lote já pesado não muda, como a janela diz.",
+   "obtido": "O lote fica sem peso na tela e na conta da loja.",
+   "evidencia": ".tribunal/cenarios/C2-R02/juiz-caixa-branca-com-janela-aberta-e-lote-pesado-em-outro-pc.json, 2 de 2; já acontecia no d530aad",
+   "sugestao": "Refazer a lista dos que faltam pesar na hora do clique."
+  },
+  {
+   "id": "F-588",
+   "tipo": "falha",
+   "tela": "cpedidos",
+   "titulo": "Simulação da data corrigida: linhas do Controle de pedidos faltam no dia certo em poucas noites",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T14:49:41.388Z",
+   "atualizado": "2027-01-01T14:49:41.388Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T14:49:41.388Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Só na simulação, com a gravação chegando em partes. Igual no d530aad e no 7c12e01, então não vem destes consertos.",
+   "esperado": "As 3 linhas do turno no dia certo.",
+   "obtido": "Faltam, em 4 de 6.000 noites (nenhuma em 4.000 com a gravação chegando junta).",
+   "evidencia": "simdata.cjs com as sementes a partir de 1100001: 1100341 e 1100652. Falta um roteiro no robô.",
+   "sugestao": "Aceitar semente inicial no simdata, como no simvelho, e escrever o roteiro da 1100341."
   }
  ],
  "decisoes": [
@@ -76254,6 +76427,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "34d06c3: 2 de 2 com três linhas falsas na tela."
+    },
+    {
+     "quando": "2027-01-01T14:49:42.282Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "7c12e01: Apertei a régua: a linha não pode afirmar que foi apagado e tem de dizer o que fazer. Passa aqui e falha no d530aad, 1 de 1 cada."
     }
    ],
    "achados": [
@@ -76261,11 +76441,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "34d06c3: 2 de 2 com três linhas falsas na tela."
+    "obs": "7c12e01: Apertei a régua: a linha não pode afirmar que foi apagado e tem de dizer o que fazer. Passa aqui e falha no d530aad, 1 de 1 cada."
    },
-   "atualizado": "2027-01-01T13:03:06.982Z"
+   "atualizado": "2027-01-01T14:49:42.282Z"
   },
   {
    "id": "T-872",
@@ -76332,6 +76512,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "34d06c3: 2 de 2. Peso digitado na tela: a loja do pedido é a 1, e Conferir diz loja 1335241, que é a pré-transferência."
+    },
+    {
+     "quando": "2027-01-01T14:49:42.189Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "7c12e01: 1 de 1. A régua trocada está justa: no d530aad ainda reprova \"loja 1335241\". As 43 linhas da Pesagem do exemplo dizem a loja certa."
     }
    ],
    "achados": [
@@ -76339,11 +76526,271 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "7c12e01: 1 de 1. A régua trocada está justa: no d530aad ainda reprova \"loja 1335241\". As 43 linhas da Pesagem do exemplo dizem a loja certa."
+   },
+   "atualizado": "2027-01-01T14:49:42.189Z"
+  },
+  {
+   "id": "T-875",
+   "nome": "Janela esquecida aberta enquanto outro PC lança: o que se salva depois não pode sumir",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/janela-esquecida-aberta-salva-depois.json",
+   "criado": "2027-01-01T14:49:41.812Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T14:49:41.812Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "7c12e01: 1 de 1. Falha no d530aad: some a tara, a média e o outro fornecedor."
+    }
+   ],
+   "achados": [
+    "F-584"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "7c12e01: 1 de 1. Falha no d530aad: some a tara, a média e o outro fornecedor."
+   },
+   "atualizado": "2027-01-01T14:49:41.812Z"
+  },
+  {
+   "id": "T-876",
+   "nome": "Janela de apagar aberta enquanto outro PC apaga a linha de cima, e janela do turno que foi fechado em outro PC",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/janela-aberta-linha-de-cima-e-turno-trocado.json",
+   "criado": "2027-01-01T14:49:41.909Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T14:49:41.909Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "7c12e01: 1 de 1. Falha no d530aad: saía o pallet errado e a janela do turno velho ficava aberta."
+    }
+   ],
+   "achados": [
+    "F-584"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "7c12e01: 1 de 1. Falha no d530aad: saía o pallet errado e a janela do turno velho ficava aberta."
+   },
+   "atualizado": "2027-01-01T14:49:41.909Z"
+  },
+  {
+   "id": "T-877",
+   "nome": "Pergunta 'Que turno é este?' aberta em dois PCs: a nuvem continua trocando, e a resposta num PC fecha a do outro",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/pergunta-do-turno-em-dois-pcs.json",
+   "criado": "2027-01-01T14:49:42.006Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T14:49:42.006Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "7c12e01: 1 de 1. Falha no d530aad."
+    }
+   ],
+   "achados": [
+    "F-583"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "7c12e01: 1 de 1. Falha no d530aad."
+   },
+   "atualizado": "2027-01-01T14:49:42.006Z"
+  },
+  {
+   "id": "T-878",
+   "nome": "Juiz: pergunta do turno respondida diferente em dois PCs, um deles sem internet",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-pergunta-do-turno-respondida-diferente-em-dois-pcs.json",
+   "criado": "2027-01-01T14:49:42.097Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T14:49:42.097Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "7c12e01: 1 de 1. Os dois ficam em 15/12 e nenhum peso some. Ressalva: a mesa não é avisada de que a resposta dela não valeu."
+    }
+   ],
+   "achados": [
+    "F-583"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "7c12e01: 1 de 1. Os dois ficam em 15/12 e nenhum peso some. Ressalva: a mesa não é avisada de que a resposta dela não valeu."
+   },
+   "atualizado": "2027-01-01T14:49:42.097Z"
+  },
+  {
+   "id": "T-879",
+   "nome": "Juiz: senha, permissões e Novo dia com a janela aberta enquanto outro PC mexe",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-senha-permissao-e-novo-dia-com-janela-aberta.json",
+   "criado": "2027-01-01T14:49:42.375Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T14:49:42.375Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "7c12e01: 2 de 2. Ressalva: usa um atalho para não esperar os 90 s."
+    }
+   ],
+   "achados": [
+    "F-584"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "7c12e01: 2 de 2. Ressalva: usa um atalho para não esperar os 90 s."
+   },
+   "atualizado": "2027-01-01T14:49:42.375Z"
+  },
+  {
+   "id": "T-880",
+   "nome": "Juiz: o que se salva na janela não some quando o outro PC apagou aquilo, nem quando o produto trocou de código",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-janela-aberta-e-outro-pc-apaga-o-que-ela-edita.json",
+   "criado": "2027-01-01T14:49:42.472Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T14:49:42.472Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "7c12e01: 2 de 2. As três janelas dizem que salvaram, ou nada, e o valor some."
+    }
+   ],
+   "achados": [
+    "F-584"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
     "resultado": "falhou",
     "juiz": "válido",
-    "obs": "34d06c3: 2 de 2. Peso digitado na tela: a loja do pedido é a 1, e Conferir diz loja 1335241, que é a pré-transferência."
+    "obs": "7c12e01: 2 de 2. As três janelas dizem que salvaram, ou nada, e o valor some."
    },
-   "atualizado": "2027-01-01T13:03:07.237Z"
+   "atualizado": "2027-01-01T14:49:42.472Z"
+  },
+  {
+   "id": "T-881",
+   "nome": "Juiz: o pallet que outro PC marcou no mesmo lote não some quando a janela dos pallets ficou aberta",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-pallets-com-janela-aberta-e-outro-pc-no-mesmo-lote.json",
+   "criado": "2027-01-01T14:49:42.567Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T14:49:42.567Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "7c12e01: 2 de 2, pelo teclado. O pallet de 33 kg da mesa some, Conferir 0."
+    }
+   ],
+   "achados": [
+    "F-585"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "7c12e01: 2 de 2, pelo teclado. O pallet de 33 kg da mesa some, Conferir 0."
+   },
+   "atualizado": "2027-01-01T14:49:42.567Z"
+  },
+  {
+   "id": "T-882",
+   "nome": "Juiz: janela aberta com a cópia antiga não pode apagar o que o outro PC lançou no mesmo lugar",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-janela-aberta-apaga-o-que-outro-pc-mudou.json",
+   "criado": "2027-01-01T14:49:42.662Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T14:49:42.662Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "7c12e01: 2 de 2. Somem as 12 caixas da mesa e a resposta da sala na divergência."
+    }
+   ],
+   "achados": [
+    "F-585"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "7c12e01: 2 de 2. Somem as 12 caixas da mesa e a resposta da sala na divergência."
+   },
+   "atualizado": "2027-01-01T14:49:42.662Z"
+  },
+  {
+   "id": "T-883",
+   "nome": "Juiz: pallets do lote com a janela aberta enquanto outro PC importa outra transferência do mesmo produto",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-pallets-com-janela-aberta-e-outra-transferencia.json",
+   "criado": "2027-01-01T14:49:42.757Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T14:49:42.757Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "7c12e01: 2 de 2. Ficam 20, 20 e 25 em vez de 20 e 25."
+    }
+   ],
+   "achados": [
+    "F-586"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "7c12e01: 2 de 2. Ficam 20, 20 e 25 em vez de 20 e 25."
+   },
+   "atualizado": "2027-01-01T14:49:42.757Z"
+  },
+  {
+   "id": "T-884",
+   "nome": "Juiz: caixa branca em todas as lojas não mexe no lote que outro PC pesou com a janela aberta",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-caixa-branca-com-janela-aberta-e-lote-pesado-em-outro-pc.json",
+   "criado": "2027-01-01T14:49:42.851Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T14:49:42.851Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "7c12e01: 2 de 2. O lote de 77,5 kg volta para falta pesar."
+    }
+   ],
+   "achados": [
+    "F-587"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "7c12e01: 2 de 2. O lote de 77,5 kg volta para falta pesar."
+   },
+   "atualizado": "2027-01-01T14:49:42.851Z"
   }
  ],
  "teclado": {
