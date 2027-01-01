@@ -1,0 +1,190 @@
+{
+ "nome": "Lançar por colaborador e pessoa nova pela metade, com mudança de outro PC chegando",
+ "objetivo": "F-599. Campos da tela que só gravam no botão não perdem o que foi digitado quando a nuvem redesenha a tela.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#qkT"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "1:12 2:"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{S.resp='M1';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa muda outra coisa"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "S.resp==='M1'",
+   "nota": "entrou na sala",
+   "espera": 30000
+  },
+  {
+   "faz": "esperar",
+   "ms": 500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const a=document.activeElement;return a.id==='qkT'&&a.value==='1:12 2:'&&a.selectionStart===7?true:a.id+' '+JSON.stringify(a.value)+' '+a.selectionStart})()",
+   "nota": "o que foi digitado e o cursor continuam"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "7"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{S.resp='M2';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa muda outra coisa"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "S.resp==='M2'",
+   "nota": "entrou na sala",
+   "espera": 30000
+  },
+  {
+   "faz": "esperar",
+   "ms": 500
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const L=expDia(S.turno).L,k=document.getElementById('qkK').value,a=String((L['1']||{})[k]),b=String((L['2']||{})[k]);return /12/.test(a)&&/7/.test(b)?true:k+' loja 1: '+a+' loja 2: '+b})()",
+   "nota": "lançou 12 na loja 1 e 7 na loja 2"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "seguranca"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#snNome"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "PESSOA TESTE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "senha-tes"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{S.resp='M3';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa muda outra coisa"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "S.resp==='M3'",
+   "nota": "entrou na sala",
+   "espera": 30000
+  },
+  {
+   "faz": "esperar",
+   "ms": 500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const a=document.activeElement,n=document.getElementById('snNome').value;return n==='PESSOA TESTE'&&a.id==='snS'&&a.value==='senha-tes'?true:n+' | '+a.id+' '+a.value})()",
+   "nota": "nome e senha da pessoa nova continuam"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

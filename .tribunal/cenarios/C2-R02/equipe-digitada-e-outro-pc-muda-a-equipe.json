@@ -1,0 +1,164 @@
+{
+ "nome": "Equipe digitada enquanto outro PC muda a equipe",
+ "objetivo": "F-599. A lista da equipe só grava no botão. O que a pessoa digitou não some quando chega mudança de outro PC, nem com o cursor em outro campo; e o Salvar não apaga o nome que outro PC acabou de incluir.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const E=expM();window.__tira=E.equipe[0];document.querySelector('#v-expedicao [data-ea=\"equipe\"]').click();return !!document.getElementById('expEq')&&E.equipe.length>2})()",
+   "nota": "aba Equipe e lojas"
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#expEq"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Control+End"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "PAUL"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{const E=expM();expTrocarEquipe(E,E.equipe.slice(1).concat('JOANA TESTE'));salvar();salvarJa();await _gravando;return E.equipe.includes('JOANA TESTE')})()",
+   "nota": "a mesa inclui JOANA TESTE e tira o primeiro nome"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const L=document.getElementById('expEq').value.split('\\n'),a=document.activeElement;return expM().equipe.includes('JOANA TESTE')&&L.includes('JOANA TESTE')&&L.includes('PAUL')&&!L.includes(window.__tira)&&a.id==='expEq'&&a.value.slice(0,a.selectionStart).endsWith('\\nPAUL')?true:'equipe '+expM().equipe.slice(-2)+' campo '+JSON.stringify(L.slice(-3))+' cursor '+a.id+' '+JSON.stringify((a.value||'').slice(0,a.selectionStart).slice(-8))})()",
+   "nota": "entrou sem esperar 90 s: o nome pela metade continua, com o cursor no fim dele, e a lista já tem a mudança da mesa",
+   "espera": 30000
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "INO"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{S.resp='MESA2';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "outra mudança, com o cursor da sala já em outro campo"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "S.resp==='MESA2'",
+   "nota": "entrou",
+   "espera": 30000
+  },
+  {
+   "faz": "esperar",
+   "ms": 500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.getElementById('expEq').value.split('\\n').includes('PAULINO')&&document.activeElement.id==='expLj'?true:document.activeElement.id+' '+document.getElementById('expEq').value.slice(-30)",
+   "nota": "o nome não some com o cursor em outro campo"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.activeElement.id==='expEqSalvar'?true:document.activeElement.id",
+   "nota": "cursor no Salvar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const E=expM().equipe;return E.includes('PAULINO')&&E.includes('JOANA TESTE')&&!E.includes(window.__tira)?true:E.join()})()",
+   "nota": "salvou o nome novo, sem apagar o da mesa e sem trazer de volta o que ela tirou"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const E=expM().equipe;return E.includes('PAULINO')&&E.includes('JOANA TESTE')?true:E.join()})()",
+   "nota": "e na mesa também"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

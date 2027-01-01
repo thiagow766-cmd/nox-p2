@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T18:13:45.004Z",
+ "atualizado": "2027-01-01T18:24:47.583Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -30273,11 +30273,11 @@
    "tela": "peso",
    "titulo": "Número digitado bem na hora em que a nuvem junta perde os primeiros algarismos",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T17:05:31.838Z",
-   "atualizado": "2027-01-01T18:13:45.003Z",
+   "atualizado": "2027-01-01T18:22:01.089Z",
    "historico": [
     {
      "quando": "2027-01-01T17:05:31.838Z",
@@ -30292,6 +30292,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "nuvemReceber junta de novo se há número começado; nuvemDesenhar devolve texto e cursor. Roteiro numero-digitado-enquanto-a-nuvem-junta falha no af61761 e passa no cb40ffe."
+    },
+    {
+     "quando": "2027-01-01T18:22:01.089Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido por mim no af61761: 98,45 virou 0,4598 e 87,35 virou 0,3587. No cb40ffe e no 1223500 o T-903 passa nos três casos (antes de trocar os dados, entre gravar e redesenhar, e sair com Tab sem completar). Crítica: grava peso errado, e no campo vazio pode não haver aviso. Digitação sem parar por 115 s com a mesa mudando algo a cada 3 s: 42 pesos certos. Sobra o atraso do F-601."
     }
    ],
    "evidencia": ".tribunal/cenarios/C2-R02/numero-digitado-enquanto-a-nuvem-junta.json falha no af61761",
@@ -30340,11 +30348,11 @@
    "tela": "peso",
    "titulo": "Número parado pela metade e data do turno corrigida em outro PC: o campo volta sem a vírgula e 98,45 vira 9845",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T18:07:45.197Z",
-   "atualizado": "2027-01-01T18:13:44.917Z",
+   "atualizado": "2027-01-01T18:18:07.546Z",
    "historico": [
     {
      "quando": "2027-01-01T18:07:45.197Z",
@@ -30367,6 +30375,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "nuvemDesenhar: só a data corrigida é o mesmo turno, o texto fica no campo; desenhar() devolve true quando o dia da tela trocou e o cursor solta. Roteiro do Juiz passa; novo numero-pela-metade-data-corrigida-expedicao-contagem falha no cb40ffe e passa agora."
+    },
+    {
+     "quando": "2027-01-01T18:18:07.546Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "1223500: 98,45 inteiro na data corrigida, na Pesagem, na Expedição e na Contagem (T-908 e o roteiro novo, 1 de 1 cada; o T-908 falhava 2 de 2 no cb40ffe). Turno trocado de verdade continua soltando o cursor: nada entra no dia novo, nas três telas."
     }
    ],
    "ref": [
@@ -30384,11 +30400,11 @@
    "tela": "expedicao",
    "titulo": "Lista da equipe: nome digitado e parado mais de 90 s some ao sair do campo, e o Salvar diz que salvou",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T18:07:45.282Z",
-   "atualizado": "2027-01-01T18:09:22.814Z",
+   "atualizado": "2027-01-01T18:24:47.583Z",
    "historico": [
     {
      "quando": "2027-01-01T18:07:45.282Z",
@@ -30409,6 +30425,14 @@
      "status": "aberto",
      "por": "juiz",
      "nota": "A sugestão passou numa cópia do cb40ffe: o nome foi salvo."
+    },
+    {
+     "quando": "2027-01-01T18:24:47.583Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Campos que só gravam no botão (equipe, lojas, conferente automático, lançar por colaborador, pessoa nova) não seguram a nuvem e o texto passa por cima do redesenho, com o cursor ali ou em outro campo. Lista de equipe e lojas junta linha a linha: o Salvar não apaga o nome que outro PC incluiu. Novos: equipe-digitada-e-outro-pc-muda-a-equipe e formulario-pela-metade-e-a-nuvem-chega, que falham no 1223500."
     }
    ],
    "ref": [
@@ -74408,6 +74432,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": ""
+    },
+    {
+     "quando": "2027-01-01T18:18:08.261Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "1223500: 1 de 1."
     }
    ],
    "achados": [
@@ -74416,10 +74447,10 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": ""
+    "juiz": "válido",
+    "obs": "1223500: 1 de 1."
    },
-   "atualizado": "2027-01-01T03:50:00.537Z"
+   "atualizado": "2027-01-01T18:18:08.261Z"
   },
   {
    "id": "T-789",
@@ -74512,6 +74543,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": ""
+    },
+    {
+     "quando": "2027-01-01T18:18:08.413Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "1223500: 1 de 1."
     }
    ],
    "achados": [
@@ -74520,10 +74558,10 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": ""
+    "juiz": "válido",
+    "obs": "1223500: 1 de 1."
    },
-   "atualizado": "2027-01-01T03:50:08.775Z"
+   "atualizado": "2027-01-01T18:18:08.413Z"
   },
   {
    "id": "T-793",
@@ -74903,6 +74941,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Falha em 6c3c40f (faixa convidava a voltar ao dia 14 vazio) e passa em 89e262c."
+    },
+    {
+     "quando": "2027-01-01T18:18:08.738Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "1223500: 1 de 1."
     }
    ],
    "achados": [
@@ -74911,10 +74956,10 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Falha em 6c3c40f (faixa convidava a voltar ao dia 14 vazio) e passa em 89e262c."
+    "juiz": "válido",
+    "obs": "1223500: 1 de 1."
    },
-   "atualizado": "2027-01-01T04:28:18.297Z"
+   "atualizado": "2027-01-01T18:18:08.738Z"
   },
   {
    "id": "T-804",
@@ -75047,6 +75092,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Falha em 6c3c40f, passa em 89e262c."
+    },
+    {
+     "quando": "2027-01-01T18:18:08.575Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "1223500: 1 de 1."
     }
    ],
    "achados": [
@@ -75056,9 +75108,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "Falha em 6c3c40f, passa em 89e262c."
+    "obs": "1223500: 1 de 1."
    },
-   "atualizado": "2027-01-01T04:44:15.497Z"
+   "atualizado": "2027-01-01T18:18:08.575Z"
   },
   {
    "id": "T-809",
@@ -75870,6 +75922,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "f799548: 3 de 3 pelo Juiz (falhava 1 em 5 em 0fd6710). Não tem Controle de pedidos enviado: ver T-835 e T-836."
+    },
+    {
+     "quando": "2027-01-01T18:18:08.935Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "1223500: 1 de 1."
     }
    ],
    "achados": [
@@ -75879,9 +75938,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "f799548: 3 de 3 pelo Juiz (falhava 1 em 5 em 0fd6710). Não tem Controle de pedidos enviado: ver T-835 e T-836."
+    "obs": "1223500: 1 de 1."
    },
-   "atualizado": "2027-01-01T07:07:24.720Z"
+   "atualizado": "2027-01-01T18:18:08.935Z"
   },
   {
    "id": "T-831",
@@ -78221,6 +78280,13 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "cb40ffe: 1 de 1. Ressalva: a demora de 2,5 s é posta por código, para acertar a brecha; o cursor chega por código e a digitação é por tecla."
+    },
+    {
+     "quando": "2027-01-01T18:22:01.175Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "cb40ffe e 1223500, 1 de 1 cada; falha no af61761 (1 de 1). Ressalva: a demora de 2,5 s é posta por código, para acertar a brecha."
     }
    ],
    "achados": [
@@ -78230,9 +78296,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido com ressalva",
-    "obs": "cb40ffe: 1 de 1. Ressalva: a demora de 2,5 s é posta por código, para acertar a brecha; o cursor chega por código e a digitação é por tecla."
+    "obs": "cb40ffe e 1223500, 1 de 1 cada; falha no af61761 (1 de 1). Ressalva: a demora de 2,5 s é posta por código, para acertar a brecha."
    },
-   "atualizado": "2027-01-01T18:09:23.601Z"
+   "atualizado": "2027-01-01T18:22:01.175Z"
   },
   {
    "id": "T-904",
@@ -78351,6 +78417,13 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "cb40ffe: 2 de 2 dá 9845. Ressalva: os 95 s são pulados no relógio de espera. Passa na cópia com a sugestão."
+    },
+    {
+     "quando": "2027-01-01T18:18:07.792Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "1223500: 1 de 1. Ressalva: os 95 s são pulados no relógio de espera."
     }
    ],
    "achados": [
@@ -78358,11 +78431,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido com ressalva",
-    "obs": "cb40ffe: 2 de 2 dá 9845. Ressalva: os 95 s são pulados no relógio de espera. Passa na cópia com a sugestão."
+    "obs": "1223500: 1 de 1. Ressalva: os 95 s são pulados no relógio de espera."
    },
-   "atualizado": "2027-01-01T18:09:23.999Z"
+   "atualizado": "2027-01-01T18:18:07.792Z"
   },
   {
    "id": "T-909",
@@ -78485,6 +78558,59 @@
     "obs": "af61761: Conta à mão: TOBIAS 4,3 + 16,02 x 0,2 + 0,2 = 7,70."
    },
    "atualizado": "2027-01-01T18:09:25.199Z"
+  },
+  {
+   "id": "T-914",
+   "nome": "Número pela metade na Expedição e na Contagem, e a data do turno corrigida em outro PC",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/numero-pela-metade-data-corrigida-expedicao-contagem.json",
+   "criado": "2027-01-01T18:18:07.969Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:18:07.969Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "1223500: 1 de 1. Confere o valor no dia novo e a falta dele no antigo. Mesma ressalva do relógio."
+    }
+   ],
+   "achados": [
+    "F-598"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "1223500: 1 de 1. Confere o valor no dia novo e a falta dele no antigo. Mesma ressalva do relógio."
+   },
+   "atualizado": "2027-01-01T18:18:07.969Z"
+  },
+  {
+   "id": "T-915",
+   "nome": "Número pela metade na Expedição e Novo dia em outro PC",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/numero-pela-metade-e-novo-dia-em-outro-pc.json",
+   "criado": "2027-01-01T18:18:08.103Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:18:08.103Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "1223500: 1 de 1. Mesma ressalva do relógio; o Novo dia da mesa entra pela função do app."
+    }
+   ],
+   "achados": [
+    "F-597",
+    "F-553"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "1223500: 1 de 1. Mesma ressalva do relógio; o Novo dia da mesa entra pela função do app."
+   },
+   "atualizado": "2027-01-01T18:18:08.103Z"
   }
  ],
  "teclado": {

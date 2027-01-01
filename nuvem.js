@@ -206,8 +206,22 @@ async function nuvemTrocarUma(op) {
     no que já tinha sido apagado, e ninguém era avisado (F-584 a F-587; antes segurava 90 s). Fechou, entra pela junção de sempre, que leva o mesmo lugar mudado por dois para "Conferir".
     Não seguram: a pergunta do turno (F-583) e as soltas (`data-solta`), que não guardam cópia de nada: as da própria nuvem, que esperam por ela, e a do Novo dia, para o que a equipe lança com a pergunta aberta entrar no dia que vai fechar. Esquecida aberta não segura para sempre: sem uso a tela trava, e a página recarrega. */
 const nuvemJanela = () => { const m = $('modal'); return !m.hidden && !m.dataset.perg && !m.dataset.solta && !SEG.travado && !emModoTV(); };
+/** Campos da tela que só gravam no botão (equipe e lojas, lançar por colaborador, pessoa nova). Não seguram a nuvem: o texto passa por cima do redesenho, mesmo com o cursor em outro campo (F-599). */
+const NUV_RASC = '#expEq,#expLj,#expCA,#qkT,#snNome,#snS';
+const nuvemRascunhos = () => [...document.querySelectorAll(NUV_RASC)].filter(e => e.value !== e.defaultValue).map(e => ({ id: e.id, v: e.value, d: e.defaultValue, p: e.selectionStart, e: e.selectionEnd, y: e.scrollTop, foco: e === document.activeElement }));
+/** Lista com uma linha por nome: fica o que a pessoa escreveu, entra o que outro PC incluiu e sai o que ele tirou. Devolver o texto velho inteiro apagaria, no Salvar, o nome que outro PC acabou de incluir. n = quantas letras saíram antes do cursor. */
+function nuvemLista(v, d, novo, p) {
+  const D = new Set(d.split('\n')), N = new Set(novo.split('\n')), V = v.split('\n'), T = new Set(V), fica = []; let i = 0, n = 0;
+  V.forEach(x => { if (!D.has(x) || N.has(x)) fica.push(x); else if (i < p) n += x.length + 1; i += x.length + 1; });
+  return { v: fica.concat([...N].filter(x => x && !D.has(x) && !T.has(x))).join('\n'), n };
+}
+function nuvemRascVolta(L, trocou) {
+  L.forEach(r => { const e = $(r.id); if (!e || (trocou && r.id === 'qkT')) return;   // o que era para lançar ontem não fica pronto para entrar em hoje
+    const m = /^exp(Eq|Lj)$/.test(r.id) ? nuvemLista(r.v, r.d, e.defaultValue, r.p) : { v: r.v, n: 0 }; e.value = m.v;
+    if (r.foco && $('modal').hidden) { if (document.activeElement !== e) e.focus({ preventScroll: true }); try { e.setSelectionRange(Math.max(0, r.p - m.n), Math.max(0, r.e - m.n)); } catch (er) {} } e.scrollTop = r.y; });
+}
 /** O campo com número ainda não gravado em que a pessoa está, ou null. O que o app já confirmou pela metade (`NUV.meio`) não conta: esquecido ali, seguraria a nuvem para sempre. */
-const nuvemDigita = () => { const a = document.activeElement, m = NUV.meio; if (m && a && a.value === m.v && chaveFoco(a) === m.k) return null; return a && a.closest && a.closest('main') && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !/^(checkbox|radio|file)$/.test(a.type) && a.value !== (a.id === 'turno' ? S.turno : a.id === 'resp' ? S.resp || '' : a.defaultValue) ? a : null; };   // F-562: Turno e Responsável ficam prontos na página, e o texto de partida deles é vazio
+const nuvemDigita = () => { const a = document.activeElement, m = NUV.meio; if (!a || a.matches(NUV_RASC) || (m && a && a.value === m.v && chaveFoco(a) === m.k)) return null; return a && a.closest && a.closest('main') && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !/^(checkbox|radio|file)$/.test(a.type) && a.value !== (a.id === 'turno' ? S.turno : a.id === 'resp' ? S.resp || '' : a.defaultValue) ? a : null; };   // F-562: Turno e Responsável ficam prontos na página, e o texto de partida deles é vazio
 /** Não mexe na tela enquanto a pessoa digita (espera até 90 s; depois confirma o campo como se ela tivesse saído dele) ou tem uma janela aberta. */
 async function nuvemVez() {
   const t0 = nuvemCrono(); let jan = -1e9;   // 1,2 s depois de fechar: o que o botão da janela ainda está gravando termina antes. O limite de quem digita (90 s) conta de quando a janela fechou: contado do começo, a nuvem entrava no meio do número e cortava 98,45 em 98 (F-592)
@@ -216,7 +230,7 @@ async function nuvemVez() {
   if (typeof _tSalvar !== 'undefined' && _tSalvar) salvarJa(); await _gravando;
 }
 /** O campo em que a pessoa está, com o texto do jeito que ela deixou ("98,", que gravado vira 98) e o lugar do cursor. */
-function nuvemCampo() { const a = document.activeElement, k = chaveFoco(a); return k && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !/^(checkbox|radio|file|date)$/.test(a.type) && a.id !== 'turno' && a.id !== 'resp' ? { k, v: a.value, p: a.selectionStart, e: a.selectionEnd, sujo: a.value !== a.defaultValue } : null; }
+function nuvemCampo() { const a = document.activeElement, k = chaveFoco(a); return k && !a.matches(NUV_RASC) && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !/^(checkbox|radio|file|date)$/.test(a.type) && a.id !== 'turno' && a.id !== 'resp' ? { k, v: a.value, p: a.selectionStart, e: a.selectionEnd, sujo: a.value !== a.defaultValue } : null; }
 /** Põe o cursor e o texto de volta depois que a tela foi redesenhada. Se a pessoa já foi para outro lugar, não mexe. */
 function nuvemRepoe(c) {
   if (!c) return; const m = NUV.meio, feito = !!m && m.k === c.k && m.v === c.v, poe = () => { const a = document.activeElement, n = document.querySelector(c.k); if (!n || (a && a !== document.body && a !== n && a.id !== 'v-' + telaAtual) || !$('modal').hidden) return !!n; const marca = () => { try { n.setSelectionRange(c.p, c.e); } catch (e) {} }; if (!c.sujo) { if (a === n && n.value === c.v) marca(); return true; }   // a Contagem seleciona o número inteiro ao redesenhar: quem parou no "1" e digitava o "2" ficava com 2
@@ -227,7 +241,7 @@ function nuvemRepoe(c) {
   if (!poe()) setTimeout(poe, 0);   // a Expedição monta a tabela um instante depois
 }
 /** Redesenha depois de juntar sem tirar da pessoa o número que ela está digitando. Se o turno trocou, ou o dia da tela, o cursor solta de propósito (F-553, F-556, F-559). Só a data corrigida é o mesmo turno, com os lançamentos junto: o texto fica, senão o "98," virava 98 e o resto do número dava 9845 (F-598). */
-function nuvemDesenhar(trocou) { const c = trocou ? null : nuvemCampo(); if (!desenhar()) nuvemRepoe(c); }
+function nuvemDesenhar(trocou) { const c = trocou ? null : nuvemCampo(), L = nuvemRascunhos(), soltou = desenhar(); nuvemRascVolta(L, trocou || soltou); if (!soltou) nuvemRepoe(c); }
 /** O que foi lançado neste PC no dia d e a nuvem ainda não tinha (base). Serve para dizer onde ficou quando o turno troca com a pessoa no campo (F-550). */
 function nuvemSoAqui(d, base) {
   if (!base) return []; const L = [], cel = m => ((((m || {}).exp || {}).dias || {})[d] || {}).L || {}, ct = m => (((m || {}).contagem || {})[d] || {}).lojas || {}, A = cel(M), B = cel(base), C = ct(M), E = ct(base);
