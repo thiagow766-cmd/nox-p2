@@ -1,0 +1,180 @@
+{
+ "nome": "Diabo 2: dois PCs no app novo e um no velho; a sala corrige e fecha, e o velho grava por cima: a mesa segura a correção sozinha e os novos não ficam trocando",
+ "objetivo": "O diário (F-549) é de cada PC. A mesa recebeu a correção da sala; a sala fecha; a doca velha manda tudo com os valores antigos. A mesa precisa recusar igual, a sala na volta também, e as gravações não podem virar pingue-pongue.",
+ "ritmo": 1,
+ "inicio": "2026-12-15T20:00:00-03:00",
+ "equipe": [
+  "TOBIAS",
+  "ROGERIO",
+  "KLEBER",
+  "CAMILO",
+  "ODAIR"
+ ],
+ "pcs": {
+  "sala": {},
+  "mesa": {},
+  "doca": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 104.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 1,
+   "campo": "sep",
+   "valor": "KLEBER"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 140.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 1,
+   "campo": "sep",
+   "valor": "CAMILO"
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{await nuvemPuxar();return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "S.peso.L1.H===140.5",
+   "espera": 5000
+  },
+  {
+   "pc": "sala",
+   "faz": "fechar"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 2,
+   "valor": 300.5,
+   "nota": "o velho manda tudo: 104,5 e KLEBER juntos"
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{await nuvemPuxar();return true})()"
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const v='L1='+(S.peso.L1||{}).H+' L2='+(S.peso.L2||{}).H+' sep1='+(((((M.exp||{}).dias||{})['2026-12-15']||{L:{}}).L['1']||{}).sep);if(v!=='L1=140.5 L2=300.5 sep1=CAMILO')throw new Error('VEIO '+v+' CONFERIR: '+(document.getElementById('nuvPede').hidden?'escondido':document.getElementById('nuvPede').textContent));return true})()",
+   "nota": "a mesa segura sozinha"
+  },
+  {
+   "pc": "sala",
+   "faz": "abrir",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v='L1='+(S.peso.L1||{}).H+' L2='+(S.peso.L2||{}).H+' sep1='+(((((M.exp||{}).dias||{})['2026-12-15']||{L:{}}).L['1']||{}).sep);if(v!=='L1=140.5 L2=300.5 sep1=CAMILO')throw new Error('VEIO '+v+' CONFERIR: '+(document.getElementById('nuvPede').hidden?'escondido':document.getElementById('nuvPede').textContent));return true})()",
+   "nota": "a sala volta e concorda"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(async()=>{await nuvemPuxar();return true})()"
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "String(S.peso.L1.H)==='140.5'",
+   "nota": "o velho recebe a correção"
+  },
+  {
+   "pc": "sala",
+   "faz": "gravacoes"
+  },
+  {
+   "faz": "esperar",
+   "ms": 15000
+  },
+  {
+   "pc": "sala",
+   "faz": "gravacoes",
+   "max": 4,
+   "nota": "ninguém digitando: não pode haver pingue-pongue"
+  },
+  {
+   "faz": "nadaSumiu"
+  }
+ ]
+}

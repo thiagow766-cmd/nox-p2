@@ -452,6 +452,7 @@ Início da construção: fim de semana de 27–28/11/2026. Ordem original: Triag
   **App antigo mandando por cima** (F-549): o app guarda, cifrado, o valor que cada lugar tinha antes da última mudança (`nuvantes`, 7 dias, 600 lugares). Se o app antigo manda esse valor de novo, a correção fica e o lugar aparece em "Conferir". Valor que nunca esteve ali entra, porque alguém digitou.
   **Rascunho do X** (F-548) compara com o que está no banco depois de cada troca com a nuvem; se o lugar mudou, o app diz qual número não voltou.
   **Expedição acompanha o turno** (F-550): quando o turno troca, a tela vai para o dia dele, como a Contagem. Antes, o PC que abria com o turno de ontem gravava o KG no dia velho. Se o turno troca com o número ainda no campo, ele fica no dia que a tela mostrava, e o aviso da troca diz onde ficou. Nos avisos, as colunas da Expedição passaram a ter o nome que aparece na tela (antes, "Conf. unidades" saía como "caixas unitário").
+  **Virada do mês** (F-551): o dia do turno aberto sempre aparece na Expedição, mesmo sem o mês novo aberto. Antes, a tela caía no último dia do mês velho, já fechado, e o KG ia para lá.
   **Continua sem conserto possível daqui** (F-537): dois PCs no app **antigo** ainda apagam o lançamento um do outro. Só acaba atualizando todos no mesmo dia, entre um turno e outro.
 
 - v0.29.46, sétima parte (31/12/2026, respostas do dono às propostas; só na branch até ele publicar):

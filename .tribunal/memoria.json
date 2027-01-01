@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T03:18:19.935Z",
+ "atualizado": "2027-01-01T03:37:08.106Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -27923,6 +27923,159 @@
      "nota": "(nota no relatório privado)"
     }
    ]
+  },
+  {
+   "id": "F-551",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Dia da atualização: o PC que atualiza no meio do turno apaga de TODOS os PCs o que a equipe lançou no app novo enquanto ele estava no velho (5 lançamentos somem, sem cópia e sem aviso)",
+   "severidade": "critica",
+   "status": "corrigido",
+   "origem": "diabo",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T03:23:24.973Z",
+   "atualizado": "2027-01-01T03:37:08.017Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:23:24.973Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T03:36:57.005Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "Controle: o mesmo roteiro em d1f10ed (antes do conserto) passa, nada some. É regressão da regra 'vista' do cde9f1c."
+    },
+    {
+     "quando": "2027-01-01T03:37:08.017Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Consertado na branch de trabalho. Falta o Juiz."
+    }
+   ],
+   "ref": [
+    "F-546",
+    "F-549"
+   ],
+   "detalhe": "Defeito do conserto novo (commit cde9f1c), nunca publicado. A sala já no app novo, a doca ainda no publicado, com a Expedição aberta. 1) A sala lança; a doca recebe (o app velho olha a nuvem de minuto em minuto). 2) A sala lança mais: pesos das lojas 3 e 4, separador, paletes, correção da loja 1. Isso vai em pedacinhos, que o app velho não enxerga. 3) A doca atualiza. Em nuvemReceber (nuvem.js), vista(f) decide que 'a nuvem é a mesma que este PC viu por último' quando f.em === f.vi, e usa a própria nuvem como versão de comparação. Mas nuvemSobeMudanca (nuvem.js:136) grava q, ps, vv e por e NÃO muda em: a hora continua a do retrato que a doca viu. Aí tudo o que a doca não tem é lido como 'apagado aqui' e é apagado da nuvem e dos outros PCs. Cabem até 80 mudanças pequenas entre dois retratos: é o tamanho do que pode sumir.",
+   "esperado": "Quem atualiza junta o que tem com o que a equipe lançou; nada some",
+   "obtido": "Somem dos dois PCs os pesos das lojas 1 (140,5, volta a 104,5) e 4 (91,2), o separador CAMILO, o separador ROGERIO da loja 2 e os 9 paletes da loja 5. O livro marca SUMIU: não está em nenhum PC nem em cópia. Nenhum aviso",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/diabo2-atualiza-e-apaga-o-da-equipe.json, com --velha publicada, em tempo de verdade (rastro no worktree 4b30c2a: .tribunal/evidencias/20270101-032143-equipe-diabo-2-o-pc-que-atualiza-no-meio-do-turno-/rastro.md, passos 12, 20, 23 e 24). Com o tempo acelerado passa por engano: o app velho grava de volta a cada recebimento e a hora muda",
+   "sugestao": "vista só vale se a ficha não tem mudanças pequenas depois do retrato (sem sid, ou ps vazio e q igual ao do retrato). Mais seguro: nuvemSobeMudanca gravar também em. E, sem base de verdade, nunca apagar o que falta aqui: usar a base só para decidir valor diferente, não ausência"
+  },
+  {
+   "id": "F-552",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Dia da atualização: quem ainda está no app antigo volta de propósito um peso ao valor certo e o app novo devolve o errado (o diário do F-549 toma a volta por gravação atrasada)",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "diabo",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T03:30:02.296Z",
+   "atualizado": "2027-01-01T03:30:02.296Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:30:02.296Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-549"
+   ],
+   "detalhe": "Efeito colateral do conserto do F-549 (jtUm com antigo:2, diário nuvantes). Na sala (nova) o peso da loja 1 foi mudado de 104,5 para 140,5 por engano. A doca (app publicado) RECEBE o 140,5, confere na balança e volta para 104,5. Como 104,5 está no diário, a sala recusa e devolve 140,5 para todos. O app não tem como diferenciar 'atrasado' de 'de propósito' só pelo valor. Também volta, sem aviso nenhum, tudo o que a doca apagar (peso, separador, paletes), mas isso já era assim antes do conserto (o controle no d1f10ed dá o mesmo).",
+   "esperado": "Vale o que a pessoa fez por último; se o app não tem como saber, quem digitou no app antigo fica sabendo",
+   "obtido": "L1 fica 140,5 nos PCs novos; a barra da sala mostra 'Conferir 1 lançamento' (não é calado na sala), mas quem digitou foi a doca, que só vê o número trocar. Sem o conserto (d1f10ed) a volta era aceita: L1=104,5. Os apagados voltam: L3=88,8, separador KLEBER, 9 paletes",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/diabo2-volta-ao-antigo-pelo-app-velho.json passo 23, com --velha publicada (rastro no worktree 4b30c2a: .tribunal/evidencias/20270101-032825-equipe-diabo-2-pelo-app-velho-a-pessoa-volta-ao-nu/rastro.md; controle em d1f10ed: 20270101-032848-...)",
+   "sugestao": "Não vale desfazer o F-549: a correção perdida é pior. Basta dizer no roteiro do dia 'não lançar em PC que ainda não atualizou' e, na lista Conferir, explicar que o outro valor pode ser o certo. Os apagados pelo app antigo também deveriam entrar na lista"
+  },
+  {
+   "id": "F-553",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Expedição: quem está lançando os KG de ontem é jogado para o dia de hoje quando outro PC faz Novo dia, com o cursor no mesmo campo; o KG seguinte de ontem é gravado em hoje",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "diabo",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T03:32:40.833Z",
+   "atualizado": "2027-01-01T03:32:40.833Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:32:40.833Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-550",
+    "F-205"
+   ],
+   "detalhe": "É o lado contrário do F-550, criado pelo conserto dele (expTurno em TELAS.expedicao). 15/12, 20h, turno do dia 14 ainda aberto. 1) NEUSA (cargo expedição) abre a Expedição no dia 14 e lança o KG da loja 1 com Enter; o cursor desce para a loja 2. 2) No outro PC a chefe faz Novo dia e põe o pedido do dia 15. 3) A tela da NEUSA redesenha no dia 15 e o cursor continua no KG da loja 2. 4) Ela digita 222,2 (o KG de ontem da loja 2) e Enter. nuvemVez só espera se há texto pendente no campo; entre um Enter e a próxima tecla não há. O aviso da nuvem fala do turno aberto, não diz que a tela mudou de dia, e some sozinho; a data só aparece no alto da página.",
+   "esperado": "Quem está no meio do lançamento de um dia continua nele, ou a tela deixa claro que mudou antes de aceitar número",
+   "obtido": "Dia 14: loja 1 = 111,1. Dia 15: loja 2 = 222,2. Único aviso: 'O turno aberto agora é o de 15/12/2026, aberto em outro PC.' Antes do conserto (d1f10ed) os dois ficavam no dia 14",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/diabo2-expedicao-pula-de-dia.json passo 20 (rastro e foto no worktree 4b30c2a: .tribunal/evidencias/20270101-033153-equipe-diabo-2-neusa-esta-lancando-os-kg-de-ontem-/); controle em d1f10ed: 20270101-033203-...",
+   "sugestao": "Se a pessoa já digitou algo neste dia desde que abriu a tela (ou está com o cursor num campo), não pular: manter o dia e pôr uma faixa fixa 'Esta tela é do dia 14. O turno de hoje é o 15 — Ir para ele'. Se pular, tirar o cursor do campo. Vale olhar a Contagem, que usa a mesma regra (F-205)"
+  },
+  {
+   "id": "F-554",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Dia da atualização: se a sala corrige e fecha, e outro PC atualiza DEPOIS da correção, um PC ainda no app velho desfaz a correção em todos (140,5 volta a 104,5), sem aviso e com o Conferir escondido (F-549 consertado só pela metade)",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "diabo",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T03:36:56.926Z",
+   "atualizado": "2027-01-01T03:36:56.926Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:36:56.926Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-549",
+    "F-551"
+   ],
+   "detalhe": "O diário do F-549 não protege quem acabou de atualizar. nuvemAnota([k, f.B.v, f.t]) volta sem anotar quando não há base (if (!de) return), e na 1ª troca depois de atualizar nunca há base. Ordem: 1) sala no app novo corrige L1 de 104,5 para 140,5 e o separador de KLEBER para CAMILO. 2) A mesa atualiza e recebe a correção (conferido: 140,5 na mesa), mas o diário dela fica vazio. 3) A sala fecha. 4) A doca, no app publicado, ainda com os valores velhos, pesa a loja 2 e manda o turno inteiro. 5) A mesa aceita 104,5 e KLEBER (antigo:1, que não conta no botão) e segue lançando. 6) A sala reabre e também aceita, porque agora a gravação veio de um PC novo.",
+   "esperado": "A correção fica, como no caso do F-549",
+   "obtido": "Mesa e sala: L1=104,5, separador KLEBER, botão Conferir escondido. Aviso só 'Juntei os dados deste PC...' e 'Nuvem: chegaram mudanças de outro PC.' A doca também fica com 104,5",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/diabo2-mesa-atualiza-depois-da-correcao.json passos 24, 27 e 30, com --velha publicada, em tempo de verdade (rastro no worktree 4b30c2a: .tribunal/evidencias/20270101-033539-equipe-diabo-2-a-sala-corrige-e-fecha-a-mesa-atual/rastro.md). Com a mesa já no app novo antes da correção o mesmo ataque passa (diabo2-dois-novos-e-um-antigo.json)",
+   "sugestao": "Sem base, anotar comparando com o que o próprio PC tinha antes de receber (S e M locais), em vez de f.B.v. E a disputa antigo:1 também contar no botão Conferir, para nunca ser calado"
+  },
+  {
+   "id": "F-555",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Expedição: com o mês novo ainda não aberto e o pedido fora, o dia do turno não aparece; a tela abre no último dia do mês velho, já fechado, e o KG digitado vai para lá sem aviso",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T03:37:07.925Z",
+   "atualizado": "2027-01-01T03:37:07.925Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:37:07.925Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    }
+   ],
+   "ref": [
+    "F-550"
+   ],
+   "evidencia": ".tribunal/cenarios/C2-R02/expedicao-virada-do-mes.json"
   }
  ],
  "decisoes": [
@@ -71611,6 +71764,29 @@
     "obs": "Passa no publicado e no novo: serve de guarda, não prova o F-492."
    },
    "atualizado": "2027-01-01T03:12:23.378Z"
+  },
+  {
+   "id": "T-787",
+   "nome": "Virada do mês sem abrir o mês novo: a Expedição fica no dia do turno, e o KG não cai no último dia do mês velho",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/expedicao-virada-do-mes.json",
+   "criado": "2027-01-01T03:37:08.105Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:37:08.105Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falhava antes do conserto e no app publicado. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falhava antes do conserto e no app publicado. Falta o Juiz."
+   },
+   "atualizado": "2027-01-01T03:37:08.105Z"
   }
  ],
  "teclado": {

@@ -80,7 +80,7 @@
   },
   {
    "conferir": {
-    "js": "(() => { const q = (S.quem || {})['ns|801224|1']; return !!q && q.por === S.resp && /^2026-/.test(q.em); })()",
+    "js": "(() => { const q = (S.quem || {})['ns|801224|1']; return !!q && q.por === S.resp && /^20\\d\\d-/.test(q.em); })()",
     "texto": {
      "seletor": "#v-separacao h2",
      "contem": "Loja 1 · 8 produto(s) · 140 cx"

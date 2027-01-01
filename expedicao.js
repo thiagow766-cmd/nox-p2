@@ -593,7 +593,8 @@ function mesPadrao(ym) {
 }
 const mesCfg = ym => expM().meses[ym] || null;
 function diasTrab(ym) { const c = mesCfg(ym); if (!c) return []; return Object.keys(c.dias).filter(d => c.dias[d] === 'u' || c.dias[d] === 'x').sort(); }
-function diasDisponiveis() { const s = new Set(datasExp()); Object.keys(expM().meses).forEach(ym => diasTrab(ym).forEach(d => s.add(d))); return [...s].sort(); }
+/** O dia do turno aberto entra sempre: com o mês novo ainda fechado (ou num sábado), antes do pedido ele não existia aqui, e a tela caía no último dia, já fechado (F-551, 01/01/2027). */
+function diasDisponiveis() { const s = new Set(datasExp()); Object.keys(expM().meses).forEach(ym => diasTrab(ym).forEach(d => s.add(d))); if (s.size && /^\d{4}-\d\d-\d\d$/.test(S.turno || '')) s.add(S.turno); return [...s].sort(); }
 const proxMes = () => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + 1); return isoD(d).slice(0, 7); };
 
 /* ================= edição de células ================= */
@@ -637,7 +638,7 @@ function escolherDiaPadrao() {
 }
 TELAS.expedicao = function () {
   // F-550: o turno trocou (Novo dia, ou a nuvem trouxe o de hoje num PC que abriu com o velho): a tela vai para o dia dele, como a Contagem (F-205). Antes ficava no dia antigo e o KG digitado ia para lá. Dia escolhido à mão continua enquanto o turno for o mesmo
-  if (!expData || expTurno !== S.turno || diasDisponiveis().indexOf(expData) < 0) { const d = escolherDiaPadrao(); if (d !== expData) expSel = null; expData = d; expTurno = S.turno; }
+  if (!expData || (expTurno !== null && expTurno !== S.turno) || diasDisponiveis().indexOf(expData) < 0) { const d = escolherDiaPadrao(); if (expData && d !== expData) expSel = null; expData = d; } expTurno = S.turno;
   const adm = typeof segAdmin !== 'function' || segAdmin(), abas = [['dia', 'Dia']].concat(adm ? [['mes', 'Abrir mês'], ['equipe', 'Equipe e lojas']] : []);   // encarregado: só o dia
   if (!adm) expAba = 'dia';
   let h = '<div class="tabs" style="margin-top:-4px">' + abas.map(a => '<button data-ea="' + a[0] + '" class="' + (expAba === a[0] ? 'on' : '') + '">' + a[1] + '</button>').join('') + '</div>';

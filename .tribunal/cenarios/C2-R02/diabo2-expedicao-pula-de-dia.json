@@ -1,0 +1,109 @@
+{
+ "nome": "Diabo 2: NEUSA está lançando os KG de ontem (dia 14, turno ainda aberto); a chefe faz Novo dia em outro PC e a tela pula para o dia 15 com o cursor no campo: os KG de ontem caem em hoje?",
+ "objetivo": "Conserto do F-550 (expTurno): quando o turno troca, a Expedição vai para o dia do turno novo. Entre um campo e outro não há nada pendente, então nada segura a troca, e o cursor continua no KG da mesma loja.",
+ "inicio": "2026-12-15T20:00:00-03:00",
+ "equipe": [
+  "TOBIAS",
+  "ROGERIO",
+  "KLEBER",
+  "CAMILO",
+  "ODAIR"
+ ],
+ "pcs": {
+  "sala": {},
+  "exp": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "NEUSA",
+   "cargo": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrarPelaNuvem",
+   "quem": "NEUSA"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "exp",
+   "faz": "focar",
+   "em": "[data-kg=\"1\"]"
+  },
+  {
+   "pc": "exp",
+   "faz": "digitar",
+   "texto": "111,1"
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "M.exp.dias['2026-12-14'].L['1'].kg===111.1",
+   "nota": "a 1ª loja foi para o dia 14"
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "foto",
+   "nome": "depois-da-troca"
+  },
+  {
+   "pc": "exp",
+   "faz": "digitar",
+   "texto": "222,2"
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 700
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const r=Object.keys(M.exp.dias).sort().map(x=>x+': '+Object.keys(M.exp.dias[x].L||{}).filter(l=>M.exp.dias[x].L[l].kg).map(l=>'loja '+l+'='+M.exp.dias[x].L[l].kg).join(', ')).join(' | ');const d14=Object.values((M.exp.dias['2026-12-14']||{L:{}}).L).some(c=>c.kg===222.2);if(!d14)throw new Error('O 222,2 NÃO FOI PARA O DIA 14: '+r+'. AVISOS: '+window.__avisos.slice(-3).join(' // '));return true})()",
+   "nota": "ela continua digitando a lista do dia 14"
+  }
+ ]
+}
