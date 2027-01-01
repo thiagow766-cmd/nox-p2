@@ -13,7 +13,7 @@
      node robo.cjs regressao [T-001|tela] [--gravar]          roda de novo os testes salvos na memória e compara
      node robo.cjs sorteio [datas|peso|separacao|contagem] [--n 30] [--semente 7] [--so 12]  sequências ao acaso com regra fixa
      node robo.cjs equipe <roteiro.json> [--passos] [--velha publicada]   vários PCs e pessoas ao mesmo tempo (references/equipe.md); --app publicada testa a que está no ar
-     node robo.cjs equipe sorteio [--n 12] [--semente 7] [--so 3] [--velha publicada]   o mesmo, ao acaso
+     node robo.cjs equipe sorteio [--n 12] [--semente 7] [--so 3] [--velha publicada]   o mesmo, ao acaso (--publica: sai versão nova no meio da noite)
      node robo.cjs vendor                                     baixa as bibliotecas do app para uso sem cdnjs
    Opções: --raiz DIR · --largura 1536 · --altura 864 · --tema escuro · --relogio 2026-12-18T22:30:00 · --json
 
@@ -553,6 +553,8 @@ async function regressao() {
   const arqMem = path.join(RAIZ, '.tribunal', 'memoria.json');
   let mem; try { mem = JSON.parse(fs.readFileSync(arqMem, 'utf8')); } catch (e) { console.log('Sem memória em .tribunal/memoria.json: nada para re-testar.'); return; }
   const lista = (mem.testes || []).filter(t => t.cenario && (!t.ultimo || ['invalido', 'aposentado'].indexOf(t.ultimo.resultado) < 0) && (!ALVO || t.id === ALVO || t.tela === ALVO));
+  // --um: só os roteiros de um computador (os de vários rodam na bateria de equipe)
+  if (OPT.um) { const so = lista.filter(t => { try { return !JSON.parse(fs.readFileSync(path.resolve(RAIZ, t.cenario), 'utf8')).pcs; } catch (e) { return true; } }); lista.length = 0; lista.push(...so); }
   // --parte 2/4: só a 2ª de 4 fatias, para rodar várias ao mesmo tempo (não use com --gravar em paralelo)
   if (typeof OPT.parte === 'string') { const [k, n] = OPT.parte.split('/').map(Number); const fatia = lista.filter((t, i) => i % n === k - 1); lista.length = 0; lista.push(...fatia); }
   if (!lista.length) { console.log('Nenhum teste salvo com cenário' + (ALVO ? ' para ' + ALVO : '') + '.'); return; }
@@ -610,7 +612,7 @@ async function equipe() {
     if (OPT.passos) X.linhas.forEach((l, i) => console.log('  ' + (i + 1) + '. ' + (l.ok ? 'ok' : 'FALHOU') + ' ' + l.p + (l.r ? ' → ' + l.r : '') + ' (' + l.ms + ' ms)')); console.log('Rastro: ' + f); process.exitCode = X.resultado === 'PASSOU' ? 0 : X.resultado === 'FALHOU' ? 1 : 2; return;
   }
   const semente = Number(OPT.semente) || 7, n = Number(OPT.n) || 12, fila = OPT.so !== undefined ? [Number(OPT.so)] : Array.from({ length: n }, (_, i) => i), dir = path.resolve(OPT.saida || pastaEvid('equipe-sorteio')), F = []; let feitos = 0, lanc = 0;
-  await Promise.all(Array.from({ length: Math.min(Number(OPT.partes) || 3, fila.length) }, async () => { while (fila.length) { const i = fila.shift(), T = EQ.inventar(semente, i, OPT.velha); let R = EQ.montar(T), X = await EQ.rodar(R, base); feitos++; lanc += X.lancamentos; if (X.resultado === 'PASSOU') continue;
+  await Promise.all(Array.from({ length: Math.min(Number(OPT.partes) || 3, fila.length) }, async () => { while (fila.length) { const i = fila.shift(), T = EQ.inventar(semente, i, OPT.velha, OPT.publica); let R = EQ.montar(T), X = await EQ.rodar(R, base); feitos++; lanc += X.lancamentos; if (X.resultado === 'PASSOU') continue;
     if (!OPT.inteiro) { const c = await EQ.encurtar(T, X, base, Date.now() + (Number(OPT.encurtar) || 90) * 1000); R = EQ.montar(c.T); X = c.X; } F.push({ i, R, X, f: guardar(R, X, path.join(dir, 's' + semente + '-' + i)) }); } }));
   console.log((F.length ? 'FALHOU' : 'PASSOU') + ' — equipe (sorteio): ' + feitos + ' roteiros, ' + lanc + ' lançamentos, ' + F.length + ' com falha'); const tipos = {}; F.forEach(x => { const k = (x.X.brutos[0] || {}).t || x.X.resultado + ' ' + (x.X.erroRobo || x.X.falhas[0] || '').slice(0, 60); (tipos[k] = tipos[k] || []).push(x); });
   Object.keys(tipos).forEach(k => { const x = tipos[k].sort((a, b) => a.R.passos.length - b.R.passos.length)[0]; console.log('  ❌ ' + tipos[k].length + '× ' + k + ' (nº ' + tipos[k].map(y => y.i).join(', ') + ')\n     ' + (x.X.problemas[0] || x.X.falhas[0] || x.X.erroRobo) + '\n     caminho curto: ' + x.R.meio.map(p => (p.juntos ? '[juntos]' : (p.pc || '') + ' ' + p.faz + (p.tipo ? ' ' + p.tipo : '') + (p.ligada !== undefined ? '=' + p.ligada : ''))).join(' › ') + '\n     ' + x.f); });
