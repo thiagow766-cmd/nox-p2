@@ -1,0 +1,133 @@
+{
+ "nome": "Juiz: peso apagado, e a mesa recém-entrada, única ligada, recebe o turno da doca parada com o peso de volta",
+ "objetivo": "F-574, limite 1. A doca vê o peso da loja 3 e fica sem internet. A sala apaga o peso e encerra. A mesa entra pela nuvem. A doca lança outra loja e volta: manda tudo, com o peso apagado. Ele pode voltar, mas não calado. Rodar com --velha publicada.",
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  },
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 101.5
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 3,
+   "valor": 312.5
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "espera": 20000,
+   "nota": "a doca viu o peso",
+   "js": "(()=>{const v=(S.peso.L3||{}).H;if(v!==312.5)throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": false,
+   "nota": "a doca fica parada"
+  },
+  {
+   "pc": "sala",
+   "faz": "apagar",
+   "tipo": "peso",
+   "loja": 3
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "fechar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "nota": "na mesa está apagado",
+   "js": "(()=>{const v=(S.peso.L3||{}).H;if(v!==undefined)throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 6,
+   "valor": 260.5
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": true,
+   "nota": "a doca volta e manda tudo"
+  },
+  {
+   "faz": "esperar",
+   "ms": 18000
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "espera": 15000,
+   "nota": "a mesa recebeu a doca",
+   "js": "(()=>{const v=(S.peso.L6||{}).H;if(v!==260.5)throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "nota": "o apagado não volta calado",
+   "js": "(()=>{const v=(S.peso.L3||{}).H,b=document.getElementById('nuvPede');if(v!==undefined&&b.hidden)throw new Error('VOLTOU CALADO: '+v+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  }
+ ]
+}

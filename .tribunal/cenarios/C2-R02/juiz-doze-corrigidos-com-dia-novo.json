@@ -1,0 +1,181 @@
+{
+ "nome": "Juiz: 12 KG corrigidos num PC novo, reenviados pela doca no app publicado, e um PC que já tem o dia seguinte",
+ "objetivo": "F-574. Igual ao do KG corrigido com dia novo, com 12 lojas: passa do limite de 10 avisos. As correções ficam, ou Conferir avisa. Se a frase diz que o outro valor está nas cópias, a cópia tem de existir no PC em que a pessoa lê a frase. As 12 entram por atalho. Rodar com --velha publicada.",
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  },
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 101.5
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "nota": "atalho: digitar loja por loja levaria minutos; o que se testa é a junção",
+   "js": "(()=>{const L=M.exp.dias['2026-12-14'].L;for(let l=1;l<=12;l++)(L[l]=L[l]||{}).kg=100.5+l;mudou();return true})()"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "internet",
+   "ligada": false,
+   "nota": "a mesa cai"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 88.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "sala",
+   "faz": "internet",
+   "ligada": false,
+   "nota": "a sala já mandou e cai"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 14,
+   "loja": 5,
+   "valor": 4
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "nota": "atalho: digitar loja por loja levaria minutos; o que se testa é a junção",
+   "js": "(()=>{const L=M.exp.dias['2026-12-14'].L;for(let l=1;l<=12;l++)(L[l]=L[l]||{}).kg=200.5+l;mudou();return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "internet",
+   "ligada": true,
+   "nota": "a mesa volta e manda as correções"
+  },
+  {
+   "faz": "esperar",
+   "ms": 8000
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "espera": 20000,
+   "nota": "a doca viu as correções",
+   "js": "(()=>{const v=((((M.exp||{}).dias||{})['2026-12-14']||{}).L||{})[12]?.kg;if(v!==212.5)throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 14,
+   "loja": 6,
+   "valor": 7
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "sala",
+   "faz": "internet",
+   "ligada": true,
+   "nota": "a sala volta"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 9000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 12000,
+   "nota": "as correções ficaram, ou Conferir avisa",
+   "js": "(()=>{const L=M.exp.dias['2026-12-14'].L,v=[];for(let l=1;l<=12;l++)if(L[l].kg!==200.5+l)v.push(l);const b=document.getElementById('nuvPede');window.__velhas=v.length;if(v.length&&(b.hidden||!(M.disputas||[]).some(d=>/Expedição 14\\/12/.test(d.onde))))throw new Error(v.length+' de 12 voltaram ao velho CALADAS'+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "espera": 12000,
+   "nota": "as correções ficaram, ou Conferir avisa",
+   "js": "(()=>{const L=M.exp.dias['2026-12-14'].L,v=[];for(let l=1;l<=12;l++)if(L[l].kg!==200.5+l)v.push(l);const b=document.getElementById('nuvPede');window.__velhas=v.length;if(v.length&&(b.hidden||!(M.disputas||[]).some(d=>/Expedição 14\\/12/.test(d.onde))))throw new Error(v.length+' de 12 voltaram ao velho CALADAS'+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "nota": "se a frase diz que o outro valor está nas cópias, este PC tem de ter a cópia",
+   "js": "(async()=>{const L=M.exp.dias['2026-12-14'].L,v=[];for(let l=1;l<=12;l++)if(L[l].kg!==200.5+l)v.push(l);const f=(M.disputas||[]).find(d=>/está nas cópias/.test(d.onde)),c=(await bkListar()).filter(x=>x.tipo==='nuvem');if(v.length&&f&&!c.length)throw new Error(v.length+' de 12 voltaram ao velho; a frase diz: '+f.onde+' | cópias neste PC: '+c.length);return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "nota": "se a frase diz que o outro valor está nas cópias, este PC tem de ter a cópia",
+   "js": "(async()=>{const L=M.exp.dias['2026-12-14'].L,v=[];for(let l=1;l<=12;l++)if(L[l].kg!==200.5+l)v.push(l);const f=(M.disputas||[]).find(d=>/está nas cópias/.test(d.onde)),c=(await bkListar()).filter(x=>x.tipo==='nuvem');if(v.length&&f&&!c.length)throw new Error(v.length+' de 12 voltaram ao velho; a frase diz: '+f.onde+' | cópias neste PC: '+c.length);return true})()"
+  }
+ ]
+}

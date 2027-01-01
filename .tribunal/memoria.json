@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T11:14:43.097Z",
+ "atualizado": "2027-01-01T11:37:25.128Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -29085,11 +29085,11 @@
    "tela": "geral",
    "titulo": "Caminhão da viagem e linha do frigorífico somem ou voltam ao valor velho quando um PC no app antigo grava no meio",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T09:31:14.725Z",
-   "atualizado": "2027-01-01T11:14:43.097Z",
+   "atualizado": "2027-01-01T11:37:25.128Z",
    "historico": [
     {
      "quando": "2027-01-01T09:31:14.725Z",
@@ -29142,6 +29142,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Regra invertida como o Juiz sugeriu: lugar vazio entra o que veio; lugar com número fica o daqui e Conferir mostra os dois; acima de 10, uma frase por assunto. Conferir mostra todos os não lidos (cortava em 30). T-860 a T-863 passam. simvelho.cjs ganhou PC recém-entrado, PC velho parado e os outros desligados: 1.400 noites novas, 0 lançamento sumido calado; 18 apagados voltaram calados no PC recém-entrado sozinho (limite). Datas: 0 em 7.500."
+    },
+    {
+     "quando": "2027-01-01T11:37:25.128Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "f379b7a: o PC parado no app antigo não troca mais números corrigidos (T-860, T-861, T-862 e T-863, 2 de 2 cada); o caminhão fica (T-852) e a correção de KG fica ou aparece em Conferir (T-853). Limite aceito: sem faltar dia, um PC sem memória ainda fica com o valor velho que veio, e Conferir lista todos (40 de 40). A frase para mais de 10 lugares virou achado próprio (F-576), e o apagado que volta no PC recém-entrado também (F-577)."
     }
    ],
    "evidencia": "simvelho.cjs com listas: 18 noites com erro em 2.500 antes, 1 em 2.500 depois (com aviso); testes F-574 em teste/testes.js. Nasceu do conserto do F-572, na branch de trabalho; não foi publicado. Dois pontos já existiam com todos os PCs novos: um PC limpa o caminhão e o outro troca a loja ao mesmo tempo, sobrava a loja sem placa."
@@ -29196,6 +29204,79 @@
     }
    ],
    "evidencia": "juiz-doca-velha-com-obra-propria.json quando a doca não recebe o último envio antes de cair (3 de 5 voltas com a máquina cheia). Nenhum dado some. Sem versão em comum, não dá para separar o que foi apagado aqui do que a equipe lançou e este PC nunca viu: avisar listaria todo lançamento novo. Só acontece no dia da atualização. Proposta: aceitar como está."
+  },
+  {
+   "id": "F-576",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Conferir diz \"Ficou o valor deste PC; o outro está nas cópias\" num PC em que ficou o valor do outro e não há cópia",
+   "severidade": "alta",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T11:37:23.575Z",
+   "atualizado": "2027-01-01T11:37:23.761Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T11:37:23.575Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T11:37:23.761Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido 2 de 2 no f379b7a. Nasceu com a frase por assunto do F-574. Alta: há aviso, mas ele diz o contrário do que aconteceu a quem fez as correções."
+    }
+   ],
+   "ref": [
+    "F-574"
+   ],
+   "detalhe": "A sala abre o dia 15, a doca no app antigo cobre com a versão sem esse dia, a mesa corrige 12 KG do dia 14 e a doca reenvia tudo. A sala volta e fica com os 12 velhos. Passa de 10, então Conferir mostra uma frase só. A frase vai pela nuvem para a mesa, que também passou para os 12 velhos.",
+   "esperado": "A frase vale no PC em que é lida: diz em que PC ficou o valor, em que PC está a cópia, e quais lugares são.",
+   "obtido": "Na mesa, que fez as correções, os 12 KG voltaram ao velho, a frase diz que ficou o valor deste PC, e não há nenhuma cópia nela. A cópia só existe na sala.",
+   "evidencia": ".tribunal/cenarios/C2-R02/juiz-doze-corrigidos-com-dia-novo.json, passo 31 (2 de 2 no f379b7a)",
+   "sugestao": "Dizer o nome do aparelho que juntou e onde está a cópia, e listar os lugares: Conferir já mostra todos os não lidos."
+  },
+  {
+   "id": "F-577",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Peso apagado volta sem aviso num PC que acabou de entrar pela nuvem, quando um PC parado no app antigo manda tudo",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T11:37:23.673Z",
+   "atualizado": "2027-01-01T11:37:23.850Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T11:37:23.673Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T11:37:23.850Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido 2 de 2 no f379b7a e 1 de 1 no 3c7982b: não é regressão. Média, como o F-575: nada some, falta aviso, e exige PC recém-entrado sozinho com outro parado no app antigo. Não precisa segurar a versão."
+    }
+   ],
+   "ref": [
+    "F-574",
+    "F-575"
+   ],
+   "detalhe": "A sala apaga o peso e encerra. A mesa entra pela nuvem e é a única ligada. A doca, parada no app antigo com o peso na tela, volta e manda tudo. A mesa não tem como saber que o número tinha sido apagado.",
+   "esperado": "O número pode voltar, mas Conferir pede para olhar.",
+   "obtido": "O 312,5 volta na mesa com Conferir escondido.",
+   "evidencia": ".tribunal/cenarios/C2-R02/juiz-apagado-volta-na-mesa-recem-entrada.json, passo 23 (2 de 2 no f379b7a; 1 de 1 igual no 3c7982b)",
+   "sugestao": "Uma frase por assunto, como no F-575, quando o PC não tem memória e o app antigo traz lugares que não estavam aqui."
   }
  ],
  "decisoes": [
@@ -72575,15 +72656,22 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Passa em cde9f1c. Ressalva: ela escolhe o dia 21 à mão, porque o app publicado fica no dia velho."
+    },
+    {
+     "quando": "2027-01-01T11:37:24.776Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "f379b7a: 1 de 1. Aceito as esperas de 15 s: a conferência é a mesma e só tenta por mais tempo."
     }
    ],
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Passa em cde9f1c. Ressalva: ela escolhe o dia 21 à mão, porque o app publicado fica no dia velho."
+    "juiz": "válido",
+    "obs": "f379b7a: 1 de 1. Aceito as esperas de 15 s: a conferência é a mesma e só tenta por mais tempo."
    },
-   "atualizado": "2027-01-01T03:12:22.405Z",
+   "atualizado": "2027-01-01T11:37:24.776Z",
    "achados": [
     "F-550"
    ]
@@ -74918,6 +75006,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "7199d30: 1 de 1. Já conferi no meio: a ressalva caiu."
+    },
+    {
+     "quando": "2027-01-01T11:37:24.687Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "f379b7a: 1 de 1. Mudança aceita: marca como lido o aviso mais novo, como o botão."
     }
    ],
    "achados": [
@@ -74927,9 +75022,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "7199d30: 1 de 1. Já conferi no meio: a ressalva caiu."
+    "obs": "f379b7a: 1 de 1. Mudança aceita: marca como lido o aviso mais novo, como o botão."
    },
-   "atualizado": "2027-01-01T10:59:45.059Z"
+   "atualizado": "2027-01-01T11:37:24.687Z"
   },
   {
    "id": "T-847",
@@ -75083,6 +75178,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "7199d30: 2 de 2. A hora da gravação é adiantada em 31 min na leitura."
+    },
+    {
+     "quando": "2027-01-01T11:37:24.507Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "f379b7a: 1 de 1."
     }
    ],
    "achados": [
@@ -75092,9 +75194,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "7199d30: 2 de 2. A hora da gravação é adiantada em 31 min na leitura."
+    "obs": "f379b7a: 1 de 1."
    },
-   "atualizado": "2027-01-01T10:59:44.793Z"
+   "atualizado": "2027-01-01T11:37:24.507Z"
   },
   {
    "id": "T-852",
@@ -75116,6 +75218,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "7199d30: 2 de 2. Uma terceira eu cortei pelo prazo e não conta."
+    },
+    {
+     "quando": "2027-01-01T11:37:24.416Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "f379b7a: 1 de 1."
     }
    ],
    "achados": [
@@ -75125,9 +75234,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "7199d30: 2 de 2. Uma terceira eu cortei pelo prazo e não conta."
+    "obs": "f379b7a: 1 de 1."
    },
-   "atualizado": "2027-01-01T10:59:44.611Z"
+   "atualizado": "2027-01-01T11:37:24.416Z"
   },
   {
    "id": "T-853",
@@ -75149,6 +75258,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "7199d30: 2 de 2. Outras duas eu cortei pelo prazo e não contam."
+    },
+    {
+     "quando": "2027-01-01T11:37:24.328Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "f379b7a: 1 de 1. Mudança aceita: a correção fica, ou Conferir à vista mostra os dois valores."
     }
    ],
    "achados": [
@@ -75158,9 +75274,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "7199d30: 2 de 2. Outras duas eu cortei pelo prazo e não contam."
+    "obs": "f379b7a: 1 de 1. Mudança aceita: a correção fica, ou Conferir à vista mostra os dois valores."
    },
-   "atualizado": "2027-01-01T10:59:44.704Z"
+   "atualizado": "2027-01-01T11:37:24.328Z"
   },
   {
    "id": "T-854",
@@ -75353,6 +75469,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "7199d30: 2 de 2 os três KG corrigidos viram os velhos, com aviso. 3c7982b: passou 1 de 1. Regressão da regra nova do F-574."
+    },
+    {
+     "quando": "2027-01-01T11:37:23.968Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "f379b7a: 2 de 2."
     }
    ],
    "achados": [
@@ -75360,11 +75483,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "7199d30: 2 de 2 os três KG corrigidos viram os velhos, com aviso. 3c7982b: passou 1 de 1. Regressão da regra nova do F-574."
+    "obs": "f379b7a: 2 de 2."
    },
-   "atualizado": "2027-01-01T10:59:44.160Z"
+   "atualizado": "2027-01-01T11:37:23.968Z"
   },
   {
    "id": "T-861",
@@ -75379,6 +75502,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "7199d30: 2 de 2 o PC que corrigiu e atualizou aceita os valores velhos, com aviso. 3c7982b: passou 1 de 1."
+    },
+    {
+     "quando": "2027-01-01T11:37:24.058Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "f379b7a: 2 de 2."
     }
    ],
    "achados": [
@@ -75386,11 +75516,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "7199d30: 2 de 2 o PC que corrigiu e atualizou aceita os valores velhos, com aviso. 3c7982b: passou 1 de 1."
+    "obs": "f379b7a: 2 de 2."
    },
-   "atualizado": "2027-01-01T10:59:44.251Z"
+   "atualizado": "2027-01-01T11:37:24.058Z"
   },
   {
    "id": "T-862",
@@ -75405,6 +75535,13 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "7199d30: 1 de 1, 40 de 40 KG ficam velhos e 10 não aparecem em Conferir, que mostra 30. Ressalva: os 40 valores entram por atalho, não digitados."
+    },
+    {
+     "quando": "2027-01-01T11:37:24.148Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "f379b7a: 2 de 2, nenhum KG ficou velho. Os 40 valores entram por atalho."
     }
    ],
    "achados": [
@@ -75412,11 +75549,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido com ressalva",
-    "obs": "7199d30: 1 de 1, 40 de 40 KG ficam velhos e 10 não aparecem em Conferir, que mostra 30. Ressalva: os 40 valores entram por atalho, não digitados."
+    "obs": "f379b7a: 2 de 2, nenhum KG ficou velho. Os 40 valores entram por atalho."
    },
-   "atualizado": "2027-01-01T10:59:44.340Z"
+   "atualizado": "2027-01-01T11:37:24.148Z"
   },
   {
    "id": "T-863",
@@ -75431,6 +75568,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "7199d30: 1 de 1. Quando o PC que corrigiu abre de novo, a correção volta nos dois."
+    },
+    {
+     "quando": "2027-01-01T11:37:24.237Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "f379b7a: 2 de 2."
     }
    ],
    "achados": [
@@ -75440,9 +75584,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "7199d30: 1 de 1. Quando o PC que corrigiu abre de novo, a correção volta nos dois."
+    "obs": "f379b7a: 2 de 2."
    },
-   "atualizado": "2027-01-01T10:59:44.434Z"
+   "atualizado": "2027-01-01T11:37:24.237Z"
   },
   {
    "id": "T-864",
@@ -75457,6 +75601,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "7199d30: 2 de 2. Falha no 3c7982b (volta calado). PC vazio não recebe a frase."
+    },
+    {
+     "quando": "2027-01-01T11:37:24.598Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "f379b7a: 1 de 1."
     }
    ],
    "achados": [
@@ -75466,9 +75617,88 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "7199d30: 2 de 2. Falha no 3c7982b (volta calado). PC vazio não recebe a frase."
+    "obs": "f379b7a: 1 de 1."
    },
-   "atualizado": "2027-01-01T10:59:44.523Z"
+   "atualizado": "2027-01-01T11:37:24.598Z"
+  },
+  {
+   "id": "T-865",
+   "nome": "Juiz: 12 KG corrigidos num PC novo, reenviados pela doca no app publicado, e um PC que já tem o dia seguinte",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-doze-corrigidos-com-dia-novo.json",
+   "criado": "2027-01-01T11:37:24.863Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T11:37:24.863Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "f379b7a: 2 de 2 a mesa fica com os 12 velhos e lê uma frase que não vale para ela. Os 12 valores entram por atalho."
+    }
+   ],
+   "achados": [
+    "F-574",
+    "F-576"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "f379b7a: 2 de 2 a mesa fica com os 12 velhos e lê uma frase que não vale para ela. Os 12 valores entram por atalho."
+   },
+   "atualizado": "2027-01-01T11:37:24.863Z"
+  },
+  {
+   "id": "T-866",
+   "nome": "Juiz: peso apagado, e a mesa recém-entrada, única ligada, recebe o turno da doca parada com o peso de volta",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-apagado-volta-na-mesa-recem-entrada.json",
+   "criado": "2027-01-01T11:37:24.953Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T11:37:24.953Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "f379b7a: 2 de 2 volta calado. 3c7982b: 1 de 1 igual."
+    }
+   ],
+   "achados": [
+    "F-577"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "f379b7a: 2 de 2 volta calado. 3c7982b: 1 de 1 igual."
+   },
+   "atualizado": "2027-01-01T11:37:24.953Z"
+  },
+  {
+   "id": "T-867",
+   "nome": "Juiz: doca parada no mesmo turno manda 40 KG velhos, sem faltar dia, e a mesa recém-entrada recebe",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-doca-parada-mesmo-turno-40-lojas.json",
+   "criado": "2027-01-01T11:37:25.039Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T11:37:25.039Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "f379b7a: 2 de 2. Limite aceito: os 40 KG ficam velhos, mas Conferir mostra as 40 linhas. No 3c7982b faltavam 10. Os 40 valores entram por atalho."
+    }
+   ],
+   "achados": [
+    "F-574"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "f379b7a: 2 de 2. Limite aceito: os 40 KG ficam velhos, mas Conferir mostra as 40 linhas. No 3c7982b faltavam 10. Os 40 valores entram por atalho."
+   },
+   "atualizado": "2027-01-01T11:37:25.039Z"
   }
  ],
  "teclado": {
