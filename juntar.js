@@ -32,21 +32,30 @@ const jtLista = p => JT_LISTAS.find(x => x[0].test(p));
 /** Linhas com chave; repetida ganha um número (duas linhas iguais continuam duas). */
 function jtPorChave(L, fn) { const o = new Map(), n = {}; (L || []).forEach(x => { const k = String(fn(x)), i = n[k] = (n[k] || 0) + 1; o.set(i > 1 ? k + '#' + i : k, x); }); return o; }
 
-/** C: { confia: a versão da nuvem descende da base; temBase; velha: a da nuvem está atrasada; prefere: 'aqui' | 'la' (sem base); disputas: [], perdeu: 0 } */
+/** C: { confia: a versão da nuvem descende da base; temBase; velha: a da nuvem está atrasada; prefere: 'aqui' | 'la' (sem base); disputas: [], perdeu: 0; primeira: este PC acabou de sair do app antigo (faltam: quantos lugares da nuvem não estão aqui) } */
 function jtUm(b, m, t, p, C) {
   if (jtIgual(m, t)) return m;
   if (/^S\/quem\/[^/]+$/.test(p) && jtObj(m) && jtObj(t) && (m.m || '') === (t.m || '')) return t;   // os dois deram o mesmo motivo: só mudam a hora e quem marcou (F-527)
-  if (C.confia) { if (jtIgual(m, b)) return t; if (jtIgual(t, b)) return m; if (m === undefined) return t; if (t === undefined) return m; }   // um apagou e o outro mudou: fica a mudança
-  else { if (C.temBase && jtIgual(t, b)) return m; if (t === undefined) return m; if (m === undefined) return t; }
+  if (C.primeira) { const r = jtPrimeira(b, m, t, p, C); if (r) return r.v; }
+  if (C.confia && !C.primeira) { if (jtIgual(m, b)) return t; if (jtIgual(t, b)) return m; if (m === undefined) return t; if (t === undefined) return m; }   // um apagou e o outro mudou: fica a mudança
+  else if (!C.primeira) { if (C.temBase && jtIgual(t, b)) return m; if (t === undefined) return m; if (m === undefined) return t; }
   if (!JT_INTEIRO.test(p)) {
     if (jtObj(m) && jtObj(t)) return jtCampos(jtObj(b) ? b : {}, m, t, p, C);
     if (Array.isArray(m) && Array.isArray(t)) { if (JT_CAMINHOES.test(p)) return jtCaminhoes(Array.isArray(b) ? b : [], m, t, p, C); if (JT_VIAGENS.test(p)) return jtViagens(Array.isArray(b) ? b : [], m, t, p, C); const L = jtLista(p); if (L) return jtLinhas(Array.isArray(b) ? b : [], m, t, p, L, C); }
   }
   // o mesmo lugar com dois valores
+  if (C.primeira) { const la = !jtIgual(t, b) || C.prefere === 'la'; C.disputas.push(la ? { p, ficou: t, saiu: m } : { p, ficou: m, saiu: t }); return la ? t : m; }   // não dá para saber qual é o mais novo: os dois valores vão para "Conferir"
   if (!C.confia && C.temBase && jtIgual(m, b)) { if (C.velha) { C.perdeu++; return m; } if (C.antes && C.antes(p, t)) { C.disputas.push({ p, ficou: m, saiu: t, antigo: 2 }); return m; }   // o app antigo manda o turno inteiro a cada lançamento: o valor que já foi trocado não volta por cima da correção (F-549)
     C.disputas.push({ p, ficou: t, saiu: m, antigo: 1 }); return t; }   // app antigo gravou por cima: não dá para saber se a pessoa viu o valor de antes, então ele fica na lista
   const aqui = C.temBase ? C.velha && !C.confia : C.prefere === 'aqui'; if (C.temBase && !aqui) C.disputas.push({ p, ficou: t, saiu: m }); else C.perdeu++;
   return aqui ? m : t;
+}
+/** Este PC acabou de sair do app antigo, que não diz o que foi apagado de propósito: um backup de hoje cedo, ou um Ctrl+Z sem internet, deixa aqui os mesmos buracos (F-561, F-564). Então nada conta como apagado: o que falta aqui volta da nuvem.
+    Com poucos buracos, cada um vai para "Conferir", para quem apagou de propósito poder apagar de novo. Devolve { v } quando já decidiu. */
+function jtPrimeira(b, m, t, p, C) {
+  if (jtIgual(m, b)) return { v: t }; if (t === undefined) return { v: m }; if (jtCheio(m)) return jtCheio(t) ? null : { v: m };
+  if (!jtCheio(t) || C.faltam > 3 || !jtIgual(t, b)) return { v: t }; if (jtObj(t) && !JT_INTEIRO.test(p)) return { v: jtCampos(b, {}, t, p, C) };
+  C.disputas.push({ p, ficou: t, saiu: m }); return { v: t };
 }
 /** Cada lugar em que `d` ficou diferente de `a`, com o valor de antes. Os mesmos caminhos do jtUm. */
 function jtDifs(a, d, p, fn) {
@@ -118,7 +127,8 @@ function jtCadastros(x) {
   C.velha = !C.confia && !!b && (jtUltimoDia(t) < jtUltimoDia(m) || jtFaltam(b, t) > 0); // sem registro da última troca, vale o lado que tem mais dias; o último dia só desempata. Um PC parado há 6 dias que abre o turno de hoje (ou com o relógio adiantado) tem o dia mais novo, mas não tem os do meio (F-535)
   // o dia que está aberto não conta: a primeira loja lançada hoje num PC parado não o deixa mais adiantado que quem corrigiu os dias de trás
   const fM = jtFaltam(t, m, x.aberto), fT = jtFaltam(m, t, x.aberto), uM = jtUltimoDia(m, x.aberto), uT = jtUltimoDia(t, x.aberto); C.prefere = fM !== fT ? (fM > fT ? 'la' : 'aqui') : uM !== uT ? (uM > uT ? 'aqui' : 'la') : x.prefere || 'la';
-  const v = jtOrdem(jtCampos(b || {}, m, t, 'M', C)); let voltou = 0; if (!C.confia) jtTaras(m, t, v, C);
+  if (x.primeira && b) { C.primeira = true; C.faltam = jtFaltam(b, m) + jtSomem(jtSem(b, ['memHist', 'hist', 'hm', 'disputas', 'pontosCfgHist', 'banco']), m, 'M') + Object.keys(b.banco || {}).reduce((n, c) => n + (b.banco[c] || []).filter(y => !((m.banco || {})[c] || []).some(z => normForn(z.forn) === normForn(y.forn))).length, 0); C.prefere = x.atrasado || C.faltam ? 'la' : 'aqui'; }   // tara trocada não é tara que falta
+  const v = jtOrdem(jtCampos(b || {}, m, t, 'M', C)); let voltou = 0; if (!C.confia || C.primeira) jtTaras(m, t, v, C);
   // nem com a versão certa um lote de dias some: dois dias ou mais que faltam de um lado voltam
   if (C.confia) voltou = Math.max(jtDiasDeVolta(v, m, 2), jtDiasDeVolta(v, t, 2));
   if (x.m.drive) v.drive = x.m.drive; else if (x.t.drive) v.drive = x.t.drive; if (x.m.bkIgnorar) v.bkIgnorar = x.m.bkIgnorar; if ((x.m.rend || {}).atual) v.rend = Object.assign({}, v.rend, { atual: x.m.rend.atual });
@@ -142,10 +152,9 @@ function jtSomem(b, m, p) {
   if (JT_CAMINHOES.test(p) || JT_VIAGENS.test(p)) return b.reduce((a, x, i) => a + jtSomem(x, m[i], p + '/' + i), 0);
   const L = jtLista(p); if (!L) return 0; const A = jtPorChave(m, L[1]); let n = 0; jtPorChave(b, L[1]).forEach((x, k) => { if (!A.has(k)) n++; }); return n;
 }
-/** O que está neste PC (m) veio mesmo de b? Se faltam mais de 3 lugares de b, não foi a pessoa que apagou um a um: é um backup antigo restaurado no app velho, e então os dois lados somam (F-551, F-558). */
+/** O retrato b serve de comparação para o que está neste PC (m)? Turno aberto antes do da nuvem não é a continuação dele (F-557). */
 function jtSegue(k, m, b) {
-  if (!jtObj(m) || !jtObj(b)) return false; if (k === 'dia') { const cM = m.criado || 0, cB = b.criado || 0; return cM !== cB ? cM > cB : jtSomem(jtSemHora(b), m, 'S') <= 3; }   // turno aberto antes do da nuvem não é a continuação dele
-  return !jtFaltam(b, m) && jtSomem(jtSem(jtSoDados(b), ['memHist', 'hist', 'hm', 'disputas', 'pontosCfgHist']), m, 'M') <= 3;
+  return jtObj(m) && jtObj(b) && (k !== 'dia' || (m.criado || 0) >= (b.criado || 0));
 }
 const jtFolhas = v => jtObj(v) ? Object.values(v).reduce((a, x) => a + jtFolhas(x), 0) : Array.isArray(v) ? v.length : v === undefined || v === null || v === '' ? 0 : 1;
 const jtTurnoCheio = s => !!s && (typeof TURNO_NOTAS !== 'undefined' ? TURNO_NOTAS : ['recs', 'fora', 'peso', 'emp', 'colab', 'obs', 'atac', 'desceu', 'desceuMais']).concat('dec').some(k => jtCheio(s[k]));   // a mesma lista do Histórico: faltava o ressuprimento, e o turno sem pedido saía sem cópia (F-512)
@@ -155,6 +164,7 @@ function jtTurno(x) {
   if ((m.criado || 0) === (t.criado || 0) && (m.criado || m.turno === t.turno)) {
     const bb = b && (b.criado || 0) === (m.criado || 0) ? b : null; if (!bb) { C.confia = false; C.temBase = false; }
     C.velha = !C.confia && !!bb && jtFolhas(t) + 3 < jtFolhas(bb); C.prefere = jtFolhas(m) > jtFolhas(t) ? 'aqui' : x.prefere || 'la';
+    if (x.primeira && bb) { C.primeira = true; C.faltam = jtSomem(jtSemHora(bb), m, 'S'); C.prefere = x.atrasado || C.faltam ? 'la' : 'aqui'; }
     return { v: jtCampos(bb || {}, m, t, 'S', C), disputas: C.disputas, perdeu: C.perdeu, velha: C.velha };
   }
   const cB = b && b.criado; let fica = cB && cB === t.criado ? 'aqui' : cB && cB === m.criado ? (x.confia || (t.criado || 0) > (m.criado || 0) ? 'la' : 'aqui') : (m.criado || 0) > (t.criado || 0) ? 'aqui' : 'la';

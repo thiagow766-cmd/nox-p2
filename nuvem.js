@@ -209,7 +209,7 @@ function nuvemSoAqui(d, base) {
   Object.keys(A).forEach(l => Object.keys(JT_EXP).forEach(k => { const v = (A[l] || {})[k]; if (jtCheio(v) && !jtIgual(v, (B[l] || {})[k]) && !celAuto(d, l, k)) L.push(jtOnde('M/exp/dias/' + d + '/L/' + l + '/' + k) + ': ' + jtValor(v)); }));
   Object.keys(C).forEach(l => { if (jtCheio(C[l]) && !jtIgual(C[l], E[l])) L.push(jtOnde('M/contagem/' + d + '/lojas/' + l)); }); return L;
 }
-/** Quando foi a última vez que alguém restaurou um backup neste PC (0 = nunca): o app antigo guarda uma cópia "Antes de: restaurar…" nessa hora. Restaurou de 36 horas para cá: o que falta aqui é antigo, não apagado (F-558). A folga é grande porque a hora da nuvem é a do PC que gravou, e o relógio de um dos dois pode estar errado (F-561). */
+/** Quando foi a última vez que alguém restaurou um backup neste PC (0 = nunca): o app antigo guarda uma cópia "Antes de: restaurar…" nessa hora. Restaurou de 36 horas para cá: onde o valor daqui é diferente do da nuvem, fica o da nuvem (F-558). É só um sinal a mais: com o relógio errado ele falha, e por isso o que falta aqui volta sempre (`jtPrimeira`, F-561). */
 async function nuvemRestaurou() { try { return (await bkListar()).filter(c => c.tipo === 'antes' && /^Antes de: (restaurar|recuperar)/.test(c.motivo || '')).reduce((a, c) => Math.max(a, Date.parse(c.em) || 0), 0); } catch (e) { return 0; } }
 /** Recebe o que mudou na nuvem e junta com o que está aqui. Devolve quantas partes mudaram neste PC. */
 async function nuvemReceber(area, novas) {
@@ -226,8 +226,8 @@ async function nuvemReceber(area, novas) {
   // sem base, mas o retrato da nuvem é o que este PC viu por último (o app antigo anotava a hora): ele é a base, e o que está diferente aqui é mais novo.
   // Só o retrato: as mudanças pequenas que vieram depois o app antigo não enxerga, e com elas na base o que a equipe lançou parecia apagado aqui (F-551)
   const restaurou = novos.some(f => f.B.v === undefined && nuvemMiudo(f.k) && f.em && f.em === f.vi) ? await nuvemRestaurou() : 0;
-  const vista = f => !tv && f.B.v === undefined && f.B.prefere === undefined && nuvemMiudo(f.k) && !!f.em && f.em === f.vi && !(restaurou > Math.min(f.vi, Date.now()) - 36 * 3600e3) && jtSegue(f.k, f.k === 'dia' ? S : M, f.retrato || f.t), antes = await nuvemAntes();
-  const vai = novos.filter(f => !nuvemMes(f.k)), x = f => ({ b: vista(f) ? f.retrato || f.t : f.B.v, t: f.t, confia: vista(f) || (f.B.v !== undefined && jtDescende(f.B.vv, f.vv)), prefere: f.B.prefere, tv, antes, aberto: [S.turno, turnoHoje()], hist: [M].concat(vai.filter(c => c.k === 'cad').map(c => c.t)).flatMap(c => ((c || {}).hist || []).map(h => h.turno)) });
+  const vista = f => !tv && f.B.v === undefined && f.B.prefere === undefined && nuvemMiudo(f.k) && !!f.em && f.em === f.vi && jtSegue(f.k, f.k === 'dia' ? S : M, f.retrato || f.t), antes = await nuvemAntes();
+  const vai = novos.filter(f => !nuvemMes(f.k)), x = f => ({ b: vista(f) ? f.retrato || f.t : f.B.v, t: f.t, primeira: vista(f), atrasado: restaurou > Math.min(f.vi, Date.now()) - 36 * 3600e3, confia: vista(f) || (f.B.v !== undefined && jtDescende(f.B.vv, f.vv)), prefere: f.B.prefere, tv, antes, aberto: [S.turno, turnoHoje()], hist: [M].concat(vai.filter(c => c.k === 'cad').map(c => c.t)).flatMap(c => ((c || {}).hist || []).map(h => h.turno)) });
   const junta = () => vai.map(f => f.minha ? null : f.k === 'dia' ? jtTurno(Object.assign(x(f), { m: nuvemCopiaDe(S) })) : f.k === 'cad' ? jtCadastros(Object.assign(x(f), { m: nuvemCopiaDe(M) })) : jtPessoas(Object.assign(x(f), { m: nuvemCopiaDe(SEG.meta) })));
   let R; try { R = junta(); } catch (e) { NUV.mt = ''; throw e; } const semBase = (r, i) => r && vai[i].B.v === undefined && r.perdeu > 0;
   // cópia do que ficou de fora, antes de trocar qualquer coisa

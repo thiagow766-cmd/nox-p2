@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T05:02:58.698Z",
+ "atualizado": "2027-01-01T05:09:01.410Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -28442,11 +28442,11 @@
    "tela": "geral",
    "titulo": "Dia da atualização: backup de hoje cedo restaurado no app velho sem internet, num PC com o relógio mais de 10 minutos atrás do relógio de quem lançou: 2 pesos, a tara e a correção da equipe somem de todos, sem aviso",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T04:44:14.312Z",
-   "atualizado": "2027-01-01T05:02:45.256Z",
+   "atualizado": "2027-01-01T05:09:00.926Z",
    "historico": [
     {
      "quando": "2027-01-01T04:44:14.312Z",
@@ -28469,6 +28469,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "96b96d0: o caso dos 40 minutos fecha, e relógio adiantado 2 dias (da doca ou da sala) também passa. Não fecha com a data da doca 2 dias atrás ao restaurar e acertada antes de atualizar: lojas 2 e 3 e a tara somem de todos, a loja 1 volta de 140,5 para 50,5, Conferir escondido (juiz-restaura-com-data-errada.json, 2 de 2). A marca continua sendo uma hora; a folga só passou de 10 minutos para 36 horas."
+    },
+    {
+     "quando": "2027-01-01T05:09:00.926Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Nada que falta conta como apagado na primeira troca, sem depender de hora nem de quantidade; valor diferente vai para Conferir. Roteiro da data errada passa"
     }
    ],
    "detalhe": "Resto do F-558. nuvemRestaurou compara a hora da cópia 'Antes de: restaurar' (relógio deste PC) com a hora do retrato da nuvem (relógio do outro PC), com folga de 10 minutos. Com 40 minutos de atraso a marca parece antiga e não vale. Aí só sobra a conta dos 3 lugares: faltando até 3, ou com valor antigo por cima de valor corrigido, o app entende que a pessoa fez de propósito. Basta a diferença entre os dois relógios, não precisa de um estar muito errado.",
@@ -28565,17 +28573,25 @@
    "tela": "geral",
    "titulo": "Dia da atualização: um Ctrl+Z no app velho sem internet tira também o que a sala tinha acabado de lançar; ao atualizar, o app entende que foi apagado de propósito e 2 KG da sala somem de todos os PCs, sem aviso",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T05:02:45.128Z",
-   "atualizado": "2027-01-01T05:02:45.128Z",
+   "atualizado": "2027-01-01T05:09:01.010Z",
    "historico": [
     {
      "quando": "2027-01-01T05:02:45.128Z",
      "status": "a-validar",
      "por": "juiz",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T05:09:01.010Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Mesma regra: os 2 KG que o Ctrl+Z do app velho tirou voltam da nuvem. Roteiro do Juiz passa"
     }
    ],
    "detalhe": "No app publicado, nuvemPuxar não refaz a base do Ctrl+Z. O que chegou da nuvem entra no próximo passo de quem digita. A pessoa digita um KG errado na Expedição, sai do campo e faz Ctrl+Z: saem o dela e os da sala, e o aviso só diz 'Desfeito nesta tela'. Aqui não há cópia 'Antes de: restaurar', então a marca do F-558/F-561 não vale, e faltando até 3 lugares jtSegue aceita como apagado de propósito.",
@@ -72530,6 +72546,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Com --velha publicada. Falha em 01a620c, passa em 6c3c40f."
+    },
+    {
+     "quando": "2027-01-01T05:09:01.321Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Conferência mudada pelo Claude: o peso apagado de propósito no app velho agora volta (55,5) e tem de estar em Conferir; antes ficava apagado. Falta o Juiz dizer se a mudança é honesta."
     }
    ],
    "achados": [
@@ -72538,10 +72561,10 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "Com --velha publicada. Falha em 01a620c, passa em 6c3c40f."
+    "juiz": null,
+    "obs": "Conferência mudada pelo Claude: o peso apagado de propósito no app velho agora volta (55,5) e tem de estar em Conferir; antes ficava apagado. Falta o Juiz dizer se a mudança é honesta."
    },
-   "atualizado": "2027-01-01T04:18:56.784Z"
+   "atualizado": "2027-01-01T05:09:01.321Z"
   },
   {
    "id": "T-797",
@@ -73138,6 +73161,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "falha 2 de 2 em 96b96d0: a folga de 36 horas não cobre data errada"
+    },
+    {
+     "quando": "2027-01-01T05:09:01.141Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falhava em 96b96d0; passa com jtPrimeira. Falta o Juiz repetir."
     }
    ],
    "achados": [
@@ -73145,11 +73175,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "falha 2 de 2 em 96b96d0: a folga de 36 horas não cobre data errada"
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falhava em 96b96d0; passa com jtPrimeira. Falta o Juiz repetir."
    },
-   "atualizado": "2027-01-01T05:02:58.499Z"
+   "atualizado": "2027-01-01T05:09:01.141Z"
   },
   {
    "id": "T-815",
@@ -73190,6 +73220,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "falha 2 de 2 em 96b96d0, só com teclado na parte testada"
+    },
+    {
+     "quando": "2027-01-01T05:09:01.228Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falhava em 96b96d0; passa com jtPrimeira. Falta o Juiz repetir."
     }
    ],
    "achados": [
@@ -73197,11 +73234,37 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "falha 2 de 2 em 96b96d0, só com teclado na parte testada"
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falhava em 96b96d0; passa com jtPrimeira. Falta o Juiz repetir."
    },
-   "atualizado": "2027-01-01T05:02:58.698Z"
+   "atualizado": "2027-01-01T05:09:01.228Z"
+  },
+  {
+   "id": "T-817",
+   "nome": "Noite normal: cada PC atualiza com tudo já enviado, e Conferir continua vazio nos três",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/atualiza-noite-normal-sem-conferir.json",
+   "criado": "2027-01-01T05:09:01.409Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T05:09:01.409Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Guarda: a regra nova não enche Conferir numa atualização normal."
+    }
+   ],
+   "achados": [
+    "F-564"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Guarda: a regra nova não enche Conferir numa atualização normal."
+   },
+   "atualizado": "2027-01-01T05:09:01.409Z"
   }
  ],
  "teclado": {

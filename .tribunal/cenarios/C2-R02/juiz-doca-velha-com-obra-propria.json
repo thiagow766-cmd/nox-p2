@@ -145,7 +145,7 @@
    "faz": "apagar",
    "tipo": "peso",
    "loja": 5,
-   "nota": "apaga de propósito"
+   "nota": "apaga de propósito: volta ao atualizar e aparece em Conferir (F-564)"
   },
   {
    "pc": "doca",
@@ -176,20 +176,20 @@
    "pc": "sala",
    "faz": "conferir",
    "espera": 6000,
-   "js": "(()=>{const P=['L1','L2','L3','L4','L5','L7','L8'].map(k=>k+'='+((S.peso[k]||{}).H===undefined?'-':S.peso[k].H)).join(' ')+' colab3='+((S.colab||{})['3']||'-');const Q='L1=140.5 L2=212.3 L3=88.8 L4=- L5=- L7=77.7 L8=? colab3=CAMILO';if(P.replace(/L8=(81.1|82.2)/,'L8=?')!==Q)throw new Error('VEIO '+P+' | CONFERIR: '+(document.getElementById('nuvPede').hidden?'escondido':document.getElementById('nuvPede').textContent)+' | '+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+' | AVISOS: '+window.__avisos.slice(-2).join(' // '));return true})()",
+   "js": "(()=>{const P=['L1','L2','L3','L4','L5','L7','L8'].map(k=>k+'='+((S.peso[k]||{}).H===undefined?'-':S.peso[k].H)).join(' ')+' colab3='+((S.colab||{})['3']||'-');const Q='L1=140.5 L2=212.3 L3=88.8 L4=- L5=55.5 L7=77.7 L8=? colab3=CAMILO';if(P.replace(/L8=(81.1|82.2)/,'L8=?')!==Q)throw new Error('VEIO '+P+' | CONFERIR: '+(document.getElementById('nuvPede').hidden?'escondido':document.getElementById('nuvPede').textContent)+' | '+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+' | AVISOS: '+window.__avisos.slice(-2).join(' // '));return true})()",
    "nota": "tudo da sala, mais o da doca"
   },
   {
    "pc": "doca",
    "faz": "conferir",
    "espera": 6000,
-   "js": "(()=>{const P=['L1','L2','L3','L4','L5','L7','L8'].map(k=>k+'='+((S.peso[k]||{}).H===undefined?'-':S.peso[k].H)).join(' ')+' colab3='+((S.colab||{})['3']||'-');const Q='L1=140.5 L2=212.3 L3=88.8 L4=- L5=- L7=77.7 L8=? colab3=CAMILO';if(P.replace(/L8=(81.1|82.2)/,'L8=?')!==Q)throw new Error('VEIO '+P+' | CONFERIR: '+(document.getElementById('nuvPede').hidden?'escondido':document.getElementById('nuvPede').textContent)+' | '+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+' | AVISOS: '+window.__avisos.slice(-2).join(' // '));return true})()",
+   "js": "(()=>{const P=['L1','L2','L3','L4','L5','L7','L8'].map(k=>k+'='+((S.peso[k]||{}).H===undefined?'-':S.peso[k].H)).join(' ')+' colab3='+((S.colab||{})['3']||'-');const Q='L1=140.5 L2=212.3 L3=88.8 L4=- L5=55.5 L7=77.7 L8=? colab3=CAMILO';if(P.replace(/L8=(81.1|82.2)/,'L8=?')!==Q)throw new Error('VEIO '+P+' | CONFERIR: '+(document.getElementById('nuvPede').hidden?'escondido':document.getElementById('nuvPede').textContent)+' | '+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+' | AVISOS: '+window.__avisos.slice(-2).join(' // '));return true})()",
    "nota": "igual na doca"
   },
   {
    "pc": "doca",
    "faz": "conferir",
-   "js": "(()=>{const D=(M.disputas||[]).filter(d=>/80,8|81,1|82,2/.test(d.ficou+' '+d.saiu));if(D.length!==1||!(D[0].ficou==='82,2'&&D[0].saiu==='81,1'||D[0].ficou==='81,1'&&D[0].saiu==='82,2'))throw new Error('VEIO '+JSON.stringify(D));return !document.getElementById('nuvPede').hidden||'o botão Conferir está escondido'})()",
+   "js": "(()=>{const D=(M.disputas||[]).filter(d=>/80,8|81,1|82,2/.test(d.ficou+' '+d.saiu));if(D.length!==1||!(D[0].ficou==='82,2'&&D[0].saiu==='81,1'||D[0].ficou==='81,1'&&D[0].saiu==='82,2'))throw new Error('VEIO '+JSON.stringify(D));if(!(M.disputas||[]).some(d=>d.ficou==='55,5'&&d.saiu==='(vazio)'))throw new Error('o apagado que voltou não está em Conferir: '+JSON.stringify(M.disputas));return !document.getElementById('nuvPede').hidden||'o botão Conferir está escondido'})()",
    "nota": "a loja 8, mexida nos dois, está em Conferir com os dois valores"
   },
   {

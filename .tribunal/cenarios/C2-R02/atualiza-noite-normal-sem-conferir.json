@@ -1,0 +1,165 @@
+{
+ "nome": "Noite normal: cada PC atualiza com tudo já enviado, e Conferir continua vazio nos três",
+ "pcs": {
+  "sala": {
+   "versao": "velha"
+  },
+  "doca": {
+   "versao": "velha"
+  },
+  "mesa": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 50.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "tara",
+   "dia": 15,
+   "loja": 1,
+   "valor": 1.5,
+   "cod": "9001",
+   "forn": "FRIGO A"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 15,
+   "loja": 2,
+   "valor": 4
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 2,
+   "campo": "sep",
+   "valor": "KLEBER"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "colab",
+   "loja": 3,
+   "valor": "CAMILO"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 6,
+   "valor": 106.5
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 7,
+   "campo": "kg",
+   "valor": 77.7
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "atualizarApp"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const D=(M.disputas||[]);if(D.length||!document.getElementById('nuvPede').hidden)throw new Error(D.length+' em Conferir: '+D.slice(0,6).map(d=>d.onde+' ficou '+d.ficou+' saiu '+d.saiu).join(' ; '));return true})()",
+   "nota": "a doca atualizou: nada a conferir"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 8,
+   "valor": 108.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 60.5,
+   "nota": "a sala, no app velho, corrige o dela"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "atualizarApp"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "atualizarApp"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const D=(M.disputas||[]).filter(d=>!/50,5|60,5/.test(d.ficou+d.saiu));if(D.length)throw new Error(D.length+' em Conferir: '+D.slice(0,6).map(d=>d.onde+' ficou '+d.ficou+' saiu '+d.saiu).join(' ; '));return true})()",
+   "nota": "fora a correção feita no app velho, nada a conferir"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}
