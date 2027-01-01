@@ -1,0 +1,276 @@
+{
+ "nome": "Tara corrigida no app novo continua corrigida quando o PC no app publicado manda a antiga de novo (sorteio 1305/3)",
+ "pcs": {
+  "trabalho": {},
+  "casa": {
+   "versao": "velha"
+  },
+  "tablet": {}
+ },
+ "nuvem": {
+  "regras": "novas"
+ },
+ "base": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "criarPessoa",
+   "nome": "MARTA",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "criarPessoa",
+   "nome": "JONAS",
+   "cargo": "conferente"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 1
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "MARTA"
+  },
+  {
+   "pc": "tablet",
+   "faz": "entrarPelaNuvem",
+   "quem": "MARTA"
+  },
+  {
+   "faz": "assentar"
+  }
+ ],
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "criarPessoa",
+   "nome": "MARTA",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "criarPessoa",
+   "nome": "JONAS",
+   "cargo": "conferente"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 1
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "MARTA"
+  },
+  {
+   "pc": "tablet",
+   "faz": "entrarPelaNuvem",
+   "quem": "MARTA"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "tipo": "tara",
+   "dia": 5,
+   "loja": 3,
+   "forn": "FRIGO A"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "tipo": "cam",
+   "dia": 2,
+   "loja": 2,
+   "id": "TR-0"
+  },
+  {
+   "pc": "tablet",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "tablet",
+   "faz": "lancar",
+   "tipo": "fech",
+   "dia": 1,
+   "loja": 1,
+   "id": "fq2"
+  },
+  {
+   "pc": "tablet",
+   "faz": "recarregar"
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "dia": 5,
+   "loja": 3,
+   "campo": "I"
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "tipo": "tara",
+   "dia": 1,
+   "loja": 2,
+   "forn": "FRIGO B"
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 1,
+   "loja": 2,
+   "campo": "cTot"
+  },
+  {
+   "pc": "tablet",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 1,
+   "loja": 1,
+   "campo": "kg"
+  },
+  {
+   "juntos": [
+    {
+     "pc": "trabalho",
+     "faz": "lancar",
+     "tipo": "pts",
+     "dia": 3,
+     "loja": 1
+    },
+    {
+     "pc": "casa",
+     "faz": "lancar",
+     "tipo": "exp",
+     "dia": 2,
+     "loja": 2,
+     "campo": "sep"
+    }
+   ]
+  },
+  {
+   "pc": "casa",
+   "faz": "rede",
+   "status": 503
+  },
+  {
+   "pc": "trabalho",
+   "faz": "relogio",
+   "minutos": -30
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "tipo": "tara",
+   "dia": 5,
+   "loja": 3,
+   "forn": "FRIGO B"
+  },
+  {
+   "pc": "casa",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 4,
+   "loja": 3,
+   "campo": "cTot"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "tipo": "tara",
+   "dia": 4,
+   "loja": 3,
+   "forn": "FRIGO A"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "rede",
+   "normal": true
+  },
+  {
+   "pc": "trabalho",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "pc": "casa",
+   "faz": "rede",
+   "normal": true
+  },
+  {
+   "pc": "casa",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "pc": "tablet",
+   "faz": "rede",
+   "normal": true
+  },
+  {
+   "pc": "tablet",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "casa",
+   "faz": "atualizarApp"
+  },
+  {
+   "faz": "assentar",
+   "ms": 40000
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

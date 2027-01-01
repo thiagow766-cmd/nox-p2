@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T07:40:46.472Z",
+ "atualizado": "2027-01-01T07:54:39.796Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -28960,6 +28960,35 @@
     }
    ],
    "evidencia": ".tribunal/cenarios/C2-R02/pedido-importar-de-novo-resolve.json"
+  },
+  {
+   "id": "F-572",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Valor apagado ou tara corrigida no app novo voltava quando um PC no app antigo, que estava sem internet, mandava tudo de novo",
+   "severidade": "critica",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T07:54:39.491Z",
+   "atualizado": "2027-01-01T07:54:39.609Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T07:54:39.491Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T07:54:39.609Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Guarda também o que foi apagado (jtTirados, nuvemAnota); o app antigo mandando de volta o mesmo valor não o traz, e Conferir mostra (jtSemApagado, jtVelhosAvisa). Roteiros passam 3 de 3."
+    }
+   ],
+   "evidencia": ".tribunal/cenarios/C2-R02/apagado-nao-volta-com-pc-velho.json"
   }
  ],
  "decisoes": [
@@ -74428,6 +74457,58 @@
     "obs": "f799548: 2 de 2 inteiro (numa 3ª os dados também saíram certos, só a espera falhou). Tudo no 15, uma vez só, também depois de a doca atualizar."
    },
    "atualizado": "2027-01-01T07:07:15.642Z"
+  },
+  {
+   "id": "T-840",
+   "nome": "Separador apagado no app novo não volta quando o PC no app publicado, que estava sem internet, manda tudo de novo (sorteio 1305/18)",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/apagado-nao-volta-com-pc-velho.json",
+   "criado": "2027-01-01T07:54:39.702Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T07:54:39.702Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-572"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": ""
+   },
+   "atualizado": "2027-01-01T07:54:39.702Z"
+  },
+  {
+   "id": "T-841",
+   "nome": "Tara corrigida no app novo continua corrigida quando o PC no app publicado manda a antiga de novo (sorteio 1305/3)",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/tara-corrigida-com-pc-velho.json",
+   "criado": "2027-01-01T07:54:39.795Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T07:54:39.795Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-572"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": ""
+   },
+   "atualizado": "2027-01-01T07:54:39.795Z"
   }
  ],
  "teclado": {

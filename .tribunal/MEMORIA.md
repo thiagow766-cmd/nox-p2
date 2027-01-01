@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 04:40 · app v0.29.46 · ciclo 2 · 595 achado(s), 41 decisão(ões), 839 teste(s) salvos
+Atualizada em 01/01/2027, 04:54 · app v0.29.46 · ciclo 2 · 596 achado(s), 41 decisão(ões), 841 teste(s) salvos
 
 ## Onde paramos
 
@@ -10,7 +10,7 @@ Atualizada em 01/01/2027, 04:40 · app v0.29.46 · ciclo 2 · 595 achado(s), 41 
 - **Última fechada:** C2-R01 · Reteste da v0.29.41 às cegas e dos consertos. A perda do turno ao sair na tela de entrar foi publicada na v0.29.42; as outras correções (v0.29.43 e v0.29.44) estão na branch de trabalho, à espera do dono. Bateria: 607 de 633 passam; 23 falhas já registradas no app.
 - **Rodadas do Tribunal no ciclo:** 1 de 10 · próxima: R02 (Pedidos de atacado + Empilhador + Separação das lojas)
 
-## Corrigidos aguardando re-teste (155)
+## Corrigidos aguardando re-teste (156)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -36,6 +36,7 @@ Atualizada em 01/01/2027, 04:40 · app v0.29.46 · ciclo 2 · 595 achado(s), 41 
 | F-235 | crítica | Banco de tara e paletização | não funciona como deveria | Cadastros: importar a planilha substitui o banco de tara inteiro na hora, sem perguntar — uma aba só com cabeçalho deixa o banco com 0 produtos | corrigido | C1-R08 |
 | F-254 | crítica | Histórico de dias | não funciona como deveria | Backup: Ctrl+Z depois de restaurar uma cópia volta o turno mas não o Histórico de dias — o dia fechado some do resumo e deixa de ser protegido | corrigido | C1-R09 |
 | F-569 | crítica | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Data do turno corrigida num PC enquanto outro, sem internet, lança no dia antigo: o lançamento fica no dia antigo com o turno no novo; com os dois no app novo, a Contagem do dia fica nos dois dias, sem aviso | corrigido | C2-R02 |
+| F-572 | crítica | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Valor apagado ou tara corrigida no app novo voltava quando um PC no app antigo, que estava sem internet, mandava tudo de novo | corrigido | C2-R02 |
 | F-007 | alta | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 6,5 caixas por camada e 77 camadas são gravados sem aviso, a linha some da lista na hora e o número errado passa a valer na Triagem | corrigido | C1-R01 |
 | F-023 | alta | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | Ctrl+Z não tem volta e não diz o que desfez: um Ctrl+Z a mais apagou o pedido importado inteiro (157 linhas) e o Ctrl+Y não traz de volta | corrigido | C1-R01 |
 | F-037 | alta | Triagem | não funciona como deveria | Triagem: mudar só as Camadas (ou só as Cx por camada) de um produto que já tem amarração não vale — o campo volta ao número antigo e os pallets seguem com a amarração velha | corrigido | C1-R01 |
@@ -1531,6 +1532,8 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-837 | App inteiro (menu, barra de cima, busca, login, tema) | Equipe: turno aberto por engano num dia já fechado e data corrigida com a internet lenta | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-dia-fechado-data-corrigida-lenta.json |
 | T-838 | App inteiro (menu, barra de cima, busca, login, tema) | Equipe: app publicado corrige a data com a internet lenta (cadastros por último) e os novos lançam no meio | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-app-velho-corrige-data-cadastros-lentos.json |
 | T-839 | App inteiro (menu, barra de cima, busca, login, tema) | Equipe: app publicado corrige a data com a internet lenta (turno por último) e os novos lançam no meio | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-app-velho-corrige-data-turno-lento.json |
+| T-840 | App inteiro (menu, barra de cima, busca, login, tema) | Separador apagado no app novo não volta quando o PC no app publicado, que estava sem internet, manda tudo de novo (sorteio 1305/18) | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/apagado-nao-volta-com-pc-velho.json |
+| T-841 | App inteiro (menu, barra de cima, busca, login, tema) | Tara corrigida no app novo continua corrigida quando o PC no app publicado manda a antiga de novo (sorteio 1305/3) | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/tara-corrigida-com-pc-velho.json |
 
 ## Teclado por tela (nota 0 a 5)
 
