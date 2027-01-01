@@ -112,6 +112,11 @@ function pallLoja(d, l) { const c = ((M.contagem || {})[d] || { lojas: {} }).loj
 function itensDaCelula(txt, out) {
   s_(txt).split('+').forEach(g => { const c = lerCelula(g), t = Object.values(c.creditos).reduce((a, v) => a + v, 0); if (t > 0) Object.keys(c.creditos).forEach(n => { out[n] = (out[n] || 0) + c.total * c.creditos[n] / t; }); }); return out;
 }
+/** Quantos dos `tot` itens da loja ninguém anotou nessas colunas. Um item com nome não vale pela loja toda (F-595). Nome sem número: não dá para saber quantos são dele, e conta como tudo anotado. */
+function itensSemNome(r, K, tot) {
+  const C = K.map(k => lerCelula(r[k])); if (!C.some(c => c.nomes.length)) return n_(tot); if (C.some(c => c.nomes.some(n => c.creditos[n] === undefined))) return 0;
+  return Math.max(0, n_(tot) - C.reduce((a, c) => a + c.total, 0));
+}
 /** Conf. total da loja no dia. Na regra por item, com a coluna vazia vale quem está em "Conferiu a saída" na Contagem de paletes. */
 function confTotal(d, l) { const L = lerConf(expLinha(expDia(d), l).cTot); return L.length || !ptsNova(d) ? L : lerConf((((M.contagem || {})[d] || { lojas: {} }).lojas[l] || {}).conf); }
 const vF = (V, k, velho) => V === PTS ? ptsF(k, velho) : V[k];
@@ -132,7 +137,7 @@ function pontosPeriodo(datas, opt) {
         c.nomes.forEach(n => { cred[n] = (cred[n] || 0) + (fn ? c.creditos[n] || 0 : 0); }); });
       const todos = Object.keys(cred), seps = todos.filter(ok), fora = todos.filter(n => !ok(n)), totCred = seps.reduce((a, n) => a + cred[n], 0);
       // dono, 01/01/2027 (F-521): a parte de quem não foi anotado (unidades ou peso) ou está fora da equipe não vai para quem sobrou: fica sem dono, à vista
-      const itP = (pt.it || {})[l] || [0, 0], semU = nova && !['sep', 'atac', 'fifo'].some(k => lerCelula(r[k]).nomes.length) ? n_(itP[0]) : 0, semP = nova && !lerCelula(r.pesos).nomes.length ? n_(itP[1]) : 0;
+      const itP = (pt.it || {})[l] || [0, 0], semU = nova ? itensSemNome(r, ['sep', 'atac', 'fifo'], itP[0]) : 0, semP = nova ? itensSemNome(r, ['pesos'], itP[1]) : 0;
       const credFora = nova ? fora.reduce((a, n) => a + cred[n], 0) : 0, totIt = totCred + credFora + semU + semP;
       const nc = v => nf(v, nova ? 2 : 0), parte = n => totCred > 0 ? cred[n] / totIt : (semU + semP ? 1 - (semU + semP) / (n_(itP[0]) + n_(itP[1])) : 1) / seps.length, semDono = seps.length ? 1 - seps.reduce((a, n) => a + parte(n), 0) : 0;
       // regra por item (31/12): cada item separado vale; o tirado com motivo justo continua valendo, o que a pessoa não pegou não

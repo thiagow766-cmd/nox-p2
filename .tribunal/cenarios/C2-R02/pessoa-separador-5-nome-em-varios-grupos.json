@@ -75,7 +75,7 @@
   },
   {
    "conferir": {
-    "js": "((pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='IRIS')||{}).pontos||0)===1.6"
+    "js": "((pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='IRIS')||{}).pontos||0)===1.38"
    }
   },
   {

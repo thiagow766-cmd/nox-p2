@@ -362,11 +362,11 @@ function jtMesmaChave(b, m, t) {
   [...new Set([].concat(Object.keys(B), Object.keys(A), Object.keys(T)))].forEach(k => { const c = k.split('|'); if (c.length === 2 && jtObj(A[k] || T[k] || B[k])) (por[c[1]] = por[c[1]] || []).push(k); });
   Object.values(por).forEach(K => { if (K.length < 2) return; let G = [];   // chaves do mesmo produto com transferência em comum: é o mesmo lote
     K.forEach(k => { const p = new Set(pr(k)), liga = G.filter(g => g.some(y => pr(y).some(q => p.has(q)))); G = G.filter(g => liga.indexOf(g) < 0).concat([[k].concat(...liga)]); });
-    G.forEach(g => { if (g.length < 2) return; const de = o => g.filter(k => o[k] !== undefined), kb = de(B), ka = de(A), kt = de(T), igual = (x, y) => x.length === y.length && x.every(k => y.indexOf(k) >= 0); if (!ka.length || !kt.length) return;
+    G.forEach(g => { if (g.length < 2) return; const de = o => g.filter(k => o[k] !== undefined), kb = de(B), ka = de(A), kt = de(T), igual = (x, y) => x.length === y.length && x.every(k => y.indexOf(k) >= 0); if (!ka.length || !kt.length) { const k = ka.length ? ka : kt; if (k.length === 1 && kb.length && !igual(k, kb)) troca.push([k[0], kb, ka, kt, A[k[0]] || T[k[0]]]); return; }   // um lado apagou o lote e o outro só mudou a chave: a versão em comum muda junto, senão o peso apagado voltava (F-593)
       const alvo = igual(ka, kt) ? (igual(ka, kb) ? null : ka) : igual(ka, kb) ? kt : igual(kt, kb) ? ka : Math.max(...ka.map(k => pr(k).length)) > Math.max(...kt.map(k => pr(k).length)) ? ka : kt; if (alvo && alvo.length === 1) troca.push([alvo[0], kb, ka, kt]); }); });
   if (!troca.length) return [b, m, t];
   return [b, m, t].map((x, i) => { if (!x || !jtObj(P[i])) return x; const o = Object.assign({}, P[i]); let foi = false;
-    troca.forEach(z => { const q = z[i + 1]; if (!q.length || (q.length === 1 && q[0] === z[0])) return; const v = jtPesoJunto(q.map(k => [k, o[k]])).o; q.forEach(k => { delete o[k]; }); o[z[0]] = v; foi = true; }); return foi ? Object.assign({}, x, { peso: o }) : x; });
+    troca.forEach(z => { const q = z[i + 1]; if (!q.length || (q.length === 1 && q[0] === z[0])) return; const v = jtPesoJunto(q.map(k => [k, o[k]])).o; q.forEach(k => { delete o[k]; }); if (!i && z[4] && z[4].parcial) { v.parcial = 1; if (vaz(v.I) && !vaz(z[4].I)) v.I = z[4].I; }   /* a Pesagem põe sozinha, ao juntar: a marca "parcial" e as caixas previstas de quem pesou sem contar */ o[z[0]] = v; foi = true; }); return foi ? Object.assign({}, x, { peso: o }) : x; });
 }
 /** Turno aberto (S). O mesmo turno (aberto na mesma hora) se junta; turnos diferentes nunca se misturam: fica o mais novo e o outro vai para o Histórico. */
 function jtTurno(x) {

@@ -84,7 +84,7 @@ function naPagina(o) {
 /* ---------------- a simulação ---------------- */
 class Equipe {
   constructor(op) { this.op = op; this.repo = op.repo || op.raiz; this.raiz = op.raiz; this.pcs = {}; this.barrados = 0; this.livro = []; this.folhas = {}; this.problemas = []; this.avisosNota = []; this.N = criar({ regras: op.regras }); this.n = 0; this.inicio = new Date(op.inicio || '2026-12-14T20:00:00-03:00').getTime(); this.desvio = this.inicio - Date.now(); this.pessoas = {}; this.cod = ''; }
-  async comecar(pcs) { this.b = await this.op.chromium.launch({ args: ['--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1'] }); for (const nome of Object.keys(pcs)) await this.novoPc(nome, pcs[nome]); }
+  async comecar(pcs) { this.b = await this.op.chromium.launch({ args: ['--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1 , EXCLUDE localhost'] }); for (const nome of Object.keys(pcs)) await this.novoPc(nome, pcs[nome]); }
   async novoPc(nome, o) {
     const pc = { nome, raiz: !o.versao || o.versao === 'atual' ? this.raiz : versao(this.repo, o.versao === 'velha' ? this.op.velha || 'publicada' : o.versao), torto: (o.relogio || 0) * 60000, conta: o.conta || 'dono', net: { on: o.internet !== false }, erros: [], quem: '', leu: 0, page: null }; pc.velho = pc.raiz !== this.raiz;
     pc.ctx = await this.b.newContext({ ...(o.celular ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } : { viewport: { width: 1366, height: 768 } }), locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block', acceptDownloads: true });

@@ -316,16 +316,17 @@ $('exemplo').addEventListener('click', () => {
   };
   if (S.recs.length) janela('Trocar pelo pedido de exemplo?', '<p>O dia atual (' + S.recs.length + ' linhas de pedido) vai ser substituído pelo exemplo, sem ir para o histórico. Os cadastros (banco de tara, paletização, médias) continuam.</p>', [['Usar o exemplo', 'pri', r], ['Cancelar', '', null]], 1); else r();
 });
-/** Lojas do turno sem quem separou: { u: unidades, p: peso }. Olha a Expedição, que junta o marcado na Separação e o digitado lá (dono, 01/01/2027). */
+/** Lojas do turno com item sem quem separou: { u: unidades, p: peso, n: quantos itens, quando a loja tem só parte anotada }. Olha a Expedição, que junta o marcado na Separação e o digitado lá (dono, 01/01/2027). */
 function semSeparador() {
-  const o = { u: [], p: [] }; if (!S.turno) return o; syncExpTurno(); const dia = expDia(S.turno), tem = (l, K) => K.some(k => lerCelula(expLinha(dia, l)[k]).nomes.length);
-  dadosSeparacao().forEach(g => { if (g.U.length + g.A.length + g.F.length && !tem(g.loja, ['sep', 'atac', 'fifo'])) o.u.push(g.loja); if (g.nP && !tem(g.loja, ['pesos'])) o.p.push(g.loja); }); return o;
+  const o = { u: [], p: [], n: { u: {}, p: {} } }; if (!S.turno) return o; syncExpTurno(); const dia = expDia(S.turno), I = itensLojas(dadosSeparacao());
+  const ve = (q, l, K, tot) => { const f = itensSemNome(expLinha(dia, l), K, tot); if (!(f > 0)) return; o[q].push(l); if (f < tot) o.n[q][l] = f; };
+  dadosSeparacao().forEach(g => { const l = g.loja, t = I[l] || [0, 0]; ve('u', l, ['sep', 'atac', 'fifo'], t[0]); ve('p', l, ['pesos'], t[1]); }); return o;
 }
 /** Aviso na hora de fechar o turno: a parte sem nome não dá ponto a ninguém (dono, 01/01/2027; F-521). */
 function semSeparadorHtml() {
   let F; try { F = semSeparador(); } catch (e) { console.error(e); return ''; } if (!F.u.length && !F.p.length) return '';
-  const lj = L => (L.length > 1 ? 'lojas ' : 'loja ') + L.join(', ');
-  return '<p class="msg bad" id="ndSemSep"><b>Falta anotar quem separou:</b> ' + esc([F.u.length ? lj(F.u) : '', F.p.length ? 'peso: ' + lj(F.p) : ''].filter(Boolean).join(' · ')) + '.' + (ptsNova(S.turno) ? ' Os pontos dessa parte não vão para ninguém.' : '') + ' <a href="#separacao" data-ckir="1">Anotar agora</a></p>';
+  const lj = (L, N) => (L.length > 1 ? 'lojas ' : 'loja ') + L.map(l => l + (N[l] ? ' (' + N[l] + (N[l] === 1 ? ' item' : ' itens') + ')' : '')).join(', ');
+  return '<p class="msg bad" id="ndSemSep"><b>Falta anotar quem separou:</b> ' + esc([F.u.length ? lj(F.u, F.n.u) : '', F.p.length ? 'peso: ' + lj(F.p, F.n.p) : ''].filter(Boolean).join(' · ')) + '.' + (ptsNova(S.turno) ? ' Os pontos dessa parte não vão para ninguém.' : '') + ' <a href="#separacao" data-ckir="1">Anotar agora</a></p>';
 }
 /** Checklist do fim do turno (14/12): o que ainda falta antes do Novo dia. [{ok, txt, v (tela)}] */
 function checklistTurno() {

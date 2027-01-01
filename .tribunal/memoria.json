@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T15:19:05.646Z",
+ "atualizado": "2027-01-01T16:09:36.327Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -25382,11 +25382,11 @@
    "tela": "peso",
    "titulo": "Pesagem: tara do palete em branco passa como \"ok\", e nem o \"Conferir antes de gerar\" avisa que o palete entrou no líquido",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T11:03:01.310Z",
-   "atualizado": "2027-01-01T15:10:30.735Z",
+   "atualizado": "2027-01-01T15:51:27.298Z",
    "historico": [
     {
      "quando": "2026-12-27T11:03:01.310Z",
@@ -25407,6 +25407,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "D-046, commit 0996039: lembrete da tara do palete, sem travar."
+    },
+    {
+     "quando": "2027-01-01T15:51:27.298Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "0591756: O lembrete abre com o cursor em Gerar, Enter continua, e Tab + Enter leva ao campo da tara na Pesagem."
     }
    ],
    "ref": "F-482",
@@ -26246,11 +26254,11 @@
    "tela": "pontuacao",
    "titulo": "Pontos: loja sem nenhum lote pesado dá ao conferente do peso todos os lotes do pedido; ao pesar o 1º lote, os pontos dele caem",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-27T14:57:56.995Z",
-   "atualizado": "2027-01-01T15:10:30.372Z",
+   "atualizado": "2027-01-01T15:51:27.106Z",
    "historico": [
     {
      "quando": "2026-12-27T14:57:56.995Z",
@@ -26277,6 +26285,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Pacote dos pontos, commit 0996039 (D-043 a D-045)."
+    },
+    {
+     "quando": "2027-01-01T15:51:27.106Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "0591756: Conferente ganha só pelo lote pesado: 43 lotes = 8,60, um lote = 0,20, nenhum = 0. O desconto também dobrou: 3,20 para falta de 17 kg."
     }
    ],
    "detalhe": "Pedido de exemplo, loja 1 com 4 lotes de peso no nome de SEVERO. Nada pesado em loja nenhuma: SEVERO 96 pontos (53 pallets + 43 lotes). Pesados os 2 lotes da loja 1: 94 (a loja 1 passa de 4 para 2 lotes). Num turno fechado com lote por pesar isso fica: no turno 2, as lojas 12, 15, 20, 21, 29 e 31, que ninguém pesou, dão 4 pontos cada, e a loja 3, com 1 lote pesado, dá 1.",
@@ -26745,11 +26761,11 @@
    "tela": "pontuacao",
    "titulo": "Pontos: loja sem separador anotado dá todos os pallets dela a quem pesou; no pedido de exemplo o conferente do peso fica com 13,9 em vez de 10,2",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:34:40.207Z",
-   "atualizado": "2027-01-01T15:10:30.197Z",
+   "atualizado": "2027-01-01T15:51:27.005Z",
    "historico": [
     {
      "quando": "2026-12-31T20:34:40.207Z",
@@ -26770,6 +26786,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "D-044, commit 0996039: loja sem separador anotado não dá ponto a outra pessoa, e o fechamento do turno avisa."
+    },
+    {
+     "quando": "2027-01-01T15:51:27.005Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "0591756: Loja sem ninguém anotado não dá ponto a outro, a parte aparece em Pallets que não contaram, e o Novo dia avisa. Conta refeita à mão. Loja com só um item anotado ainda escapa: F-595."
     }
    ],
    "ref": [
@@ -26788,11 +26812,11 @@
    "tela": "pontuacao",
    "titulo": "Pontos: conferente do peso tirado de Pesos na Separação porque não separou perde também os lotes que conferiu: 43 lotes pesados dão 0 ponto",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:34:40.293Z",
-   "atualizado": "2027-01-01T15:10:30.532Z",
+   "atualizado": "2027-01-01T15:51:27.202Z",
    "historico": [
     {
      "quando": "2026-12-31T20:34:40.293Z",
@@ -26807,6 +26831,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "D-045, commit 0996039: o conferente do peso ganha só pelos lotes que pesou, e perde na mesma proporção."
+    },
+    {
+     "quando": "2027-01-01T15:51:27.202Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "0591756: Tirado de Pesos, quem pesou continua em Conf. peso nos três PCs, e ninguém fica regravando."
     }
    ],
    "ref": [
@@ -29661,7 +29693,7 @@
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T13:33:23.311Z",
-   "atualizado": "2027-01-01T15:09:26.466Z",
+   "atualizado": "2027-01-01T16:09:36.246Z",
    "historico": [
     {
      "quando": "2027-01-01T13:33:23.311Z",
@@ -29698,6 +29730,22 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Janela aberta segura o que vem dos outros PCs até fechar, sem limite de tempo (nuvemJanela/nuvemVez). Os 8 roteiros de janela passam; neles só mudou o passo de espera."
+    },
+    {
+     "quando": "2027-01-01T15:51:26.297Z",
+     "de": "corrigido",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "0591756: O caso do relatório passa: o que se salva na janela não some mais (T-875, T-876, T-879, T-880). Volta a aberto porque o conserto abriu o F-592: o peso digitado logo depois de fechar uma janela demorada é cortado. Consertado o F-592, pode fechar."
+    },
+    {
+     "quando": "2027-01-01T16:09:36.246Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "o único motivo de reabrir era o F-592, corrigido"
     }
    ],
    "detalhe": "A janela guarda os dados de quando abriu. Ao receber da nuvem o app trocava os dados por outros novos; o Salvar gravava nos antigos, a janela fechava e o valor sumia em todos os PCs. Provado em Tara só da loja, Corrigir a média, Outro fornecedor e Apagar o pallet. Na v0.29.45.2 publicada acontece sem esperar os 90 s.",
@@ -29709,11 +29757,11 @@
    "tela": "geral",
    "titulo": "Janela aberta salva a cópia antiga e apaga, sem aviso, o que outro PC mudou no mesmo lugar",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T14:49:41.100Z",
-   "atualizado": "2027-01-01T15:09:26.557Z",
+   "atualizado": "2027-01-01T15:51:26.411Z",
    "historico": [
     {
      "quando": "2027-01-01T14:49:41.100Z",
@@ -29736,6 +29784,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Janela aberta segura o que vem dos outros PCs até fechar, sem limite de tempo (nuvemJanela/nuvemVez). Os 8 roteiros de janela passam; neles só mudou o passo de espera."
+    },
+    {
+     "quando": "2027-01-01T15:51:26.411Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "0591756: T-881, pelo teclado, e T-882 passam. O que o outro PC lançou fica ou aparece em Conferir."
     }
    ],
    "ref": [
@@ -29753,11 +29809,11 @@
    "tela": "peso",
    "titulo": "Pallet contado duas vezes: janela dos pallets aberta enquanto outro PC importa outra transferência do mesmo produto",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T14:49:41.201Z",
-   "atualizado": "2027-01-01T15:09:26.648Z",
+   "atualizado": "2027-01-01T15:51:26.506Z",
    "historico": [
     {
      "quando": "2027-01-01T14:49:41.201Z",
@@ -29780,6 +29836,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Janela aberta segura o que vem dos outros PCs até fechar, sem limite de tempo (nuvemJanela/nuvemVez). Os 8 roteiros de janela passam; neles só mudou o passo de espera."
+    },
+    {
+     "quando": "2027-01-01T15:51:26.506Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "0591756: T-883 passa: 20 e 25, tara 45."
     }
    ],
    "ref": [
@@ -29798,11 +29862,11 @@
    "tela": "peso",
    "titulo": "Caixa branca em todas as lojas tira o peso do lote que outro PC pesou com a janela aberta",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T14:49:41.294Z",
-   "atualizado": "2027-01-01T15:09:26.744Z",
+   "atualizado": "2027-01-01T15:51:26.604Z",
    "historico": [
     {
      "quando": "2027-01-01T14:49:41.294Z",
@@ -29825,6 +29889,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Janela aberta segura o que vem dos outros PCs até fechar, sem limite de tempo (nuvemJanela/nuvemVez). Os 8 roteiros de janela passam; neles só mudou o passo de espera."
+    },
+    {
+     "quando": "2027-01-01T15:51:26.604Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "0591756: T-884 passa: o lote de 77,5 kg continua pesado."
     }
    ],
    "ref": [
@@ -29842,12 +29914,12 @@
    "tipo": "falha",
    "tela": "cpedidos",
    "titulo": "Simulação da data corrigida: linhas do Controle de pedidos faltam no dia certo em poucas noites",
-   "severidade": "media",
-   "status": "a-validar",
+   "severidade": "baixa",
+   "status": "aberto",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T14:49:41.388Z",
-   "atualizado": "2027-01-01T14:57:05.601Z",
+   "atualizado": "2027-01-01T15:51:26.803Z",
    "historico": [
     {
      "quando": "2027-01-01T14:49:41.388Z",
@@ -29860,6 +29932,20 @@
      "status": "a-validar",
      "por": "claude",
      "nota": "Lido passo a passo na semente 1100341 (simdata agora aceita semente inicial): três PCs reenviam o Controle no mesmo instante em que a data muda, um deles só com metade da troca. As linhas saem do pedido, que não se perde, e o Novo dia (core.js, novoDia → cpEnviar) refaz todas; gerar a memória também. Proposta: aceitar, gravidade baixa. Mexer na junção por isso traz mais risco que ganho."
+    },
+    {
+     "quando": "2027-01-01T15:51:26.803Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "mudou": {
+      "severidade": [
+       "media",
+       "baixa"
+      ]
+     },
+     "nota": "Concordo em aceitar, baixa. Provei que o Novo dia refaz as linhas: de 146, tirei 17, e depois do Novo dia voltaram a 146. Até lá, quem copiar o Controle para a planilha leva as linhas a menos; enviar de novo resolve."
     }
    ],
    "detalhe": "Só na simulação, com a gravação chegando em partes. Igual no d530aad e no 7c12e01, então não vem destes consertos.",
@@ -29874,11 +29960,11 @@
    "tela": "peso",
    "titulo": "Peso do lote dobrava (500 kg viravam 1.000 kg) quando um PC mexia nele e outro importava mais uma transferência do mesmo produto",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T15:01:43.556Z",
-   "atualizado": "2027-01-01T15:09:26.837Z",
+   "atualizado": "2027-01-01T15:51:26.702Z",
    "historico": [
     {
      "quando": "2027-01-01T15:01:43.556Z",
@@ -29893,6 +29979,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "jtMesmaChave: as chaves que têm transferência em comum viram um lote só antes de comparar. Teste novo no app (150) e dois roteiros, que falhavam e passam."
+    },
+    {
+     "quando": "2027-01-01T15:51:26.702Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "0591756: Os dois roteiros passam e falham no 7c12e01. Três PCs com três transferências: 530 kg, um lote só. Simulação minha do lote com as funções do app: 0 erro em 63.000 casos; no 7c12e01, 82% de 3.000 casos com importação davam peso ou pallet em dobro. Com um PC no app antigo no meio, 6 de 6 sem peso em dobro. Fica de fora o peso apagado que volta (F-593)."
     }
    ],
    "detalhe": "O lote é guardado pelo número da transferência. Com a segunda, ele passa de \"1335241\" para \"1335241 + 1999999\" no PC que importou. Quem mexeu no mesmo lote antes de receber isso grava na chave antiga. A junção via dois lotes, ficava com os dois, e a Pesagem somava: bruto 1.000, pallets 20+20+25, Conferir vazio. Não precisa de janela aberta. Achado ao consertar o F-586.",
@@ -29905,17 +29999,25 @@
    "tela": "contagem",
    "titulo": "Contagem: dois caminhões no mesmo lugar da viagem, um deles de um PC no app antigo: fica um só na tela e o outro vai para Conferir",
    "severidade": "baixa",
-   "status": "a-validar",
+   "status": "aberto",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T15:09:26.363Z",
-   "atualizado": "2027-01-01T15:09:26.363Z",
+   "atualizado": "2027-01-01T15:51:26.901Z",
    "historico": [
     {
      "quando": "2027-01-01T15:09:26.363Z",
      "status": "a-validar",
      "por": "claude",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T15:51:26.901Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido na semente 1103065: o caminhão que sai da tela aparece em Conferir, não some calado. Concordo em aceitar até todos atualizarem (D-042). Nota do mesmo limite: enquanto um PC novo espera para devolver o que o app antigo desfez, os dois PCs novos regravam os cadastros um por cima do outro sem parar (cerca de 300 gravações no robô acelerado, igual no 7c12e01). Nada se perde, mas gasta a nuvem."
     }
    ],
    "detalhe": "Simulação com PC no app antigo, semente 1103065 (e uma entre 1000001 e 1000700). Um PC põe o caminhão A no 1º lugar, outro PC que não tinha recebido isso põe o B no mesmo lugar, e o app antigo grava no meio. Fica o B, e Conferir diz: ficou B, saiu A. Com todos os PCs atualizados os dois ficam.",
@@ -29944,6 +30046,180 @@
    "detalhe": "Pergunta do dono em 01/01/2027: como ter vários PCs sem conflito, como a Bluesoft. Os piores casos da rodada vêm de PC no app antigo (F-537, F-573, F-590). Depois que todos atualizarem, a regra da nuvem pode exigir um campo que só o app novo manda. Não entra junto com a atualização de 04/01. O dono pediu para revisar tudo junto depois dos testes: ainda não aprovou.",
    "evidencia": "nuvem.js: o app publicado não manda a hora do servidor nem a sessão",
    "sugestao": "Testar antes o que acontece com os lançamentos presos no PC recusado."
+  },
+  {
+   "id": "F-592",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Peso digitado logo depois de fechar uma janela demorada é cortado: 98,45 vira 98, sem aviso",
+   "severidade": "critica",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T15:51:08.410Z",
+   "atualizado": "2027-01-01T16:09:36.002Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T15:51:08.410Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T15:51:23.210Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido 5 de 5 no 0591756 e 0 de 2 no 7c12e01. Crítica pela régua: grava peso errado sem avisar. Deve segurar a versão."
+    },
+    {
+     "quando": "2027-01-01T16:09:36.002Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "nuvemVez: o limite de 90 s da digitação conta do fechamento da janela"
+    }
+   ],
+   "ref": [
+    "F-584"
+   ],
+   "detalhe": "Nasceu no conserto da janela (F-584). Com a janela aberta por 90 s ou mais e mudança de outro PC esperando, a nuvem entra 1,2 s depois de fechar, mesmo com a pessoa digitando: o campo é gravado pela metade e o cursor some. Em nuvemVez, o limite de 90 s conta desde que a mudança chegou, e não desde que a janela fechou.",
+   "esperado": "O número inteiro fica. A nuvem espera a pessoa parar de digitar.",
+   "obtido": "98,45 ficou 98, sem aviso (2 de 2). 312,5 ficou 31, com o aviso de longe do pedido (3 de 3).",
+   "evidencia": ".tribunal/cenarios/C2-R02/juiz-peso-digitado-depois-de-fechar-janela-demorada.json, pelo teclado, uma tecla a cada 0,35 s. Passa no 7c12e01 (2 de 2) e com a janela aberta só 20 s.",
+   "sugestao": "nuvem.js, nuvemVez: trocar \"t - t0 >= 90000\" por \"t - Math.max(t0, jan) >= 90000\". Provado numa cópia: o roteiro passa e o T-881 também."
+  },
+  {
+   "id": "F-593",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Peso apagado volta sem aviso quando outro PC importa mais uma transferência do mesmo lote",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T15:51:22.893Z",
+   "atualizado": "2027-01-01T16:09:36.081Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T15:51:22.893Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T15:51:23.324Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido 2 de 2. Média: o valor volta sem aviso, mas o lote fica marcado como parcial. Não é regressão e não precisa segurar a versão."
+    },
+    {
+     "quando": "2027-01-01T16:09:36.081Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "jtMesmaChave renomeia a versão em comum quando um lado apagou; marca parcial e caixas previstas não contam como mudança"
+    }
+   ],
+   "ref": [
+    "F-589"
+   ],
+   "detalhe": "Um PC apaga o peso do lote (só tinha o bruto) enquanto outro importa mais uma transferência dele. Um lado apagou a chave antiga e o outro criou a nova: a junção não vê que é o mesmo lote, porque jtMesmaChave sai quando um dos lados não tem nenhuma chave. Lote com caixas ou pallet digitados não tem o problema.",
+   "esperado": "O peso continua apagado, ou Conferir mostra.",
+   "obtido": "91,5 kg voltam nos dois PCs, com Conferir vazio. O lote aparece como parcial, para conferir o bruto.",
+   "evidencia": ".tribunal/cenarios/C2-R02/juiz-peso-apagado-volta-quando-outro-pc-importa.json, 2 de 2. Já era assim no 7c12e01 (simulação do lote: 1.678 de 3.000 casos nos dois).",
+   "sugestao": "Em jtMesmaChave, quando um lado não tem chave e a base tem, passar a base para a chave do outro lado, para a junção enxergar que foi apagado. Não testado."
+  },
+  {
+   "id": "F-594",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Enquanto a janela está aberta com mudança esperando, o que este PC já tinha lançado também não sobe",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T15:51:22.998Z",
+   "atualizado": "2027-01-01T16:09:36.326Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T15:51:22.998Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T15:51:23.438Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido 2 de 2. Média: nada se perde, falta aviso. Antes o atraso era de até 90 s."
+    },
+    {
+     "quando": "2027-01-01T16:09:36.326Z",
+     "status": "aberto",
+     "por": "claude",
+     "nota": "A faixa aparece em 20 s (era 60) e diz que o que este PC lançou também espera a janela fechar. Mandar com a janela aberta fica como limite: seria preciso juntar sem mexer na tela, mudança grande para a véspera da atualização."
+    }
+   ],
+   "ref": [
+    "F-584"
+   ],
+   "detalhe": "A sala pesa um lote e abre uma janela na hora em que chega mudança da mesa. O recebimento espera a janela, e o envio espera o recebimento. A mesa fica sem o lote até a janela fechar ou a tela travar (15 min). Se a mesa fizer o Novo dia antes disso, o lote não se perde: vai para uma segunda versão do turno no Histórico, com aviso.",
+   "esperado": "O que já foi lançado chega nos outros PCs, ou a faixa diz que também está esperando.",
+   "obtido": "A mesa não recebeu o lote em 100 s. A faixa fala só do que os outros mandaram.",
+   "evidencia": ".tribunal/cenarios/C2-R02/juiz-lancado-antes-da-janela-chega-nos-outros.json, 2 de 2. No 7c12e01 chega em até 90 s.",
+   "sugestao": "Pôr na faixa: \"O que você lançou também sobe só depois.\" Não testado."
+  },
+  {
+   "id": "F-595",
+   "tipo": "falha",
+   "tela": "separacao",
+   "titulo": "Pontos: um item anotado faz a loja contar como anotada, e os itens sem nome dão pallet a quem sobrou",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T15:51:23.105Z",
+   "atualizado": "2027-01-01T16:09:36.165Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T15:51:23.105Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T15:51:23.550Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido pelo teclado na janela Quem fez este item. Média: pontuação errada sem aviso, mas pequena. Já era assim antes."
+    },
+    {
+     "quando": "2027-01-01T16:09:36.165Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "itensSemNome: item sem nome da loja meio anotada fica sem dono, e o Novo dia avisa quantos"
+    }
+   ],
+   "ref": [
+    "F-521"
+   ],
+   "detalhe": "Loja 6, com 9 itens de unidades e 4 de peso, 7 pallets. Com 1 item marcado para CELINA em \"Quem fez este item\" e os outros 8 sem nome, o conferente do peso sobe de 16,02 para 19,47 pallets, CELINA leva 1,40 (certo: 0,54), nada aparece em \"Pallets que não contaram\" e o Novo dia não avisa a loja.",
+   "esperado": "D-044: a parte sem nome não dá ponto a ninguém, e o Novo dia avisa.",
+   "obtido": "Cerca de 0,3 ponto a mais para um e 0,1 para o outro, por loja, sem aviso.",
+   "evidencia": ".tribunal/cenarios/C2-R02/juiz-item-anotado-nao-vale-a-loja-toda.json, 1 de 1; a conta à mão fecha com a da tela.",
+   "sugestao": "Em pontos.js, contar como sem dono os itens do pedido que passam dos anotados, e em semSeparador avisar a loja com item sem nome. Não testado."
   }
  ],
  "decisoes": [
@@ -72442,15 +72718,25 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Feito por quem construiu a função; falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T15:51:26.197Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "0591756: 1 de 1. 43 lotes x 0,2 = 8,60. Os outros 8 roteiros da pasta também passam."
     }
    ],
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Feito por quem construiu a função; falta o Juiz."
+    "juiz": "válido",
+    "obs": "0591756: 1 de 1. 43 lotes x 0,2 = 8,60. Os outros 8 roteiros da pasta também passam."
    },
-   "atualizado": "2026-12-31T20:06:07.949Z"
+   "atualizado": "2027-01-01T15:51:26.197Z",
+   "achados": [
+    "F-509"
+   ]
   },
   {
    "id": "T-734",
@@ -72695,15 +72981,26 @@
      "resultado": "falhou",
      "juiz": null,
      "obs": "Falha de propósito: espera a decisão do dono em F-521 e F-522."
+    },
+    {
+     "quando": "2027-01-01T15:51:25.386Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "0591756: 1 de 1, e falha no 7c12e01. Refiz as contas à mão: 43 itens x 0,1 + 16,02 pallets x 0,1 + 43 lotes x 0,2 = 14,50; só conferindo, 8,60; um lote, 0,20."
     }
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
-    "juiz": null,
-    "obs": "Falha de propósito: espera a decisão do dono em F-521 e F-522."
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "0591756: 1 de 1, e falha no 7c12e01. Refiz as contas à mão: 43 itens x 0,1 + 16,02 pallets x 0,1 + 43 lotes x 0,2 = 14,50; só conferindo, 8,60; um lote, 0,20."
    },
-   "atualizado": "2026-12-31T20:57:19.250Z"
+   "atualizado": "2027-01-01T15:51:25.386Z",
+   "achados": [
+    "F-521",
+    "F-509"
+   ]
   },
   {
    "id": "T-745",
@@ -76732,6 +77029,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "7c12e01: 1 de 1. Falha no d530aad: some a tara, a média e o outro fornecedor."
+    },
+    {
+     "quando": "2027-01-01T15:51:24.447Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "0591756: 1 de 1."
     }
    ],
    "achados": [
@@ -76741,9 +77045,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "7c12e01: 1 de 1. Falha no d530aad: some a tara, a média e o outro fornecedor."
+    "obs": "0591756: 1 de 1."
    },
-   "atualizado": "2027-01-01T14:49:41.812Z"
+   "atualizado": "2027-01-01T15:51:24.447Z"
   },
   {
    "id": "T-876",
@@ -76758,6 +77062,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "7c12e01: 1 de 1. Falha no d530aad: saía o pallet errado e a janela do turno velho ficava aberta."
+    },
+    {
+     "quando": "2027-01-01T15:51:24.551Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "0591756: 1 de 1. Concordo com a expectativa nova: a tara salva na janela do turno 14 fica no 14, no Histórico, com aviso, e não entra no 15. É melhor que fechar a janela sem guardar."
     }
    ],
    "achados": [
@@ -76767,9 +77078,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "7c12e01: 1 de 1. Falha no d530aad: saía o pallet errado e a janela do turno velho ficava aberta."
+    "obs": "0591756: 1 de 1. Concordo com a expectativa nova: a tara salva na janela do turno 14 fica no 14, no Histórico, com aviso, e não entra no 15. É melhor que fechar a janela sem guardar."
    },
-   "atualizado": "2027-01-01T14:49:41.909Z"
+   "atualizado": "2027-01-01T15:51:24.551Z"
   },
   {
    "id": "T-877",
@@ -76784,6 +77095,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "7c12e01: 1 de 1. Falha no d530aad."
+    },
+    {
+     "quando": "2027-01-01T15:51:24.336Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "0591756: 1 de 1."
     }
    ],
    "achados": [
@@ -76793,9 +77111,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "7c12e01: 1 de 1. Falha no d530aad."
+    "obs": "0591756: 1 de 1."
    },
-   "atualizado": "2027-01-01T14:49:42.006Z"
+   "atualizado": "2027-01-01T15:51:24.336Z"
   },
   {
    "id": "T-878",
@@ -76836,6 +77154,13 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "7c12e01: 2 de 2. Ressalva: usa um atalho para não esperar os 90 s."
+    },
+    {
+     "quando": "2027-01-01T15:51:24.233Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "0591756: 1 de 1."
     }
    ],
    "achados": [
@@ -76844,10 +77169,10 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "7c12e01: 2 de 2. Ressalva: usa um atalho para não esperar os 90 s."
+    "juiz": "válido",
+    "obs": "0591756: 1 de 1."
    },
-   "atualizado": "2027-01-01T14:49:42.375Z"
+   "atualizado": "2027-01-01T15:51:24.233Z"
   },
   {
    "id": "T-880",
@@ -76862,6 +77187,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "7c12e01: 2 de 2. As três janelas dizem que salvaram, ou nada, e o valor some."
+    },
+    {
+     "quando": "2027-01-01T15:51:23.693Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "0591756: 1 de 1. Só a espera mudou (95 s com a janela aberta); as conferências são as minhas."
     }
    ],
    "achados": [
@@ -76869,11 +77201,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "7c12e01: 2 de 2. As três janelas dizem que salvaram, ou nada, e o valor some."
+    "obs": "0591756: 1 de 1. Só a espera mudou (95 s com a janela aberta); as conferências são as minhas."
    },
-   "atualizado": "2027-01-01T14:49:42.472Z"
+   "atualizado": "2027-01-01T15:51:23.693Z"
   },
   {
    "id": "T-881",
@@ -76888,6 +77220,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "7c12e01: 2 de 2, pelo teclado. O pallet de 33 kg da mesa some, Conferir 0."
+    },
+    {
+     "quando": "2027-01-01T15:51:23.794Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "0591756: 1 de 1, pelo teclado. Só a espera mudou."
     }
    ],
    "achados": [
@@ -76895,11 +77234,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "7c12e01: 2 de 2, pelo teclado. O pallet de 33 kg da mesa some, Conferir 0."
+    "obs": "0591756: 1 de 1, pelo teclado. Só a espera mudou."
    },
-   "atualizado": "2027-01-01T14:49:42.567Z"
+   "atualizado": "2027-01-01T15:51:23.794Z"
   },
   {
    "id": "T-882",
@@ -76914,6 +77253,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "7c12e01: 2 de 2. Somem as 12 caixas da mesa e a resposta da sala na divergência."
+    },
+    {
+     "quando": "2027-01-01T15:51:23.900Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "0591756: 1 de 1. Só a espera mudou."
     }
    ],
    "achados": [
@@ -76921,11 +77267,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "7c12e01: 2 de 2. Somem as 12 caixas da mesa e a resposta da sala na divergência."
+    "obs": "0591756: 1 de 1. Só a espera mudou."
    },
-   "atualizado": "2027-01-01T14:49:42.662Z"
+   "atualizado": "2027-01-01T15:51:23.900Z"
   },
   {
    "id": "T-883",
@@ -76940,18 +77286,26 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "7c12e01: 2 de 2. Ficam 20, 20 e 25 em vez de 20 e 25."
+    },
+    {
+     "quando": "2027-01-01T15:51:24.006Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "0591756: 1 de 1. Só a espera mudou."
     }
    ],
    "achados": [
-    "F-586"
+    "F-586",
+    "F-589"
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "7c12e01: 2 de 2. Ficam 20, 20 e 25 em vez de 20 e 25."
+    "obs": "0591756: 1 de 1. Só a espera mudou."
    },
-   "atualizado": "2027-01-01T14:49:42.757Z"
+   "atualizado": "2027-01-01T15:51:24.006Z"
   },
   {
    "id": "T-884",
@@ -76966,6 +77320,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "7c12e01: 2 de 2. O lote de 77,5 kg volta para falta pesar."
+    },
+    {
+     "quando": "2027-01-01T15:51:24.119Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "0591756: 1 de 1. Só a espera mudou."
     }
    ],
    "achados": [
@@ -76973,11 +77334,375 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "0591756: 1 de 1. Só a espera mudou."
+   },
+   "atualizado": "2027-01-01T15:51:24.119Z"
+  },
+  {
+   "id": "T-885",
+   "nome": "Janela “Usar este PC” não fica presa esperando a nuvem",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/janela-da-nuvem-nao-espera-por-ela-mesma.json",
+   "criado": "2027-01-01T15:51:24.668Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T15:51:24.668Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "0591756: 1 de 1."
+    }
+   ],
+   "achados": [
+    "F-584"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "0591756: 1 de 1."
+   },
+   "atualizado": "2027-01-01T15:51:24.668Z"
+  },
+  {
+   "id": "T-886",
+   "nome": "A tela trava com uma janela esquecida aberta, e nada se perde",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/tela-trava-com-janela-esquecida.json",
+   "criado": "2027-01-01T15:51:24.773Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T15:51:24.773Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "0591756: 1 de 1. Trava pelo passo do robô, e não pelos 15 min sem uso."
+    }
+   ],
+   "achados": [
+    "F-584"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "0591756: 1 de 1. Trava pelo passo do robô, e não pelos 15 min sem uso."
+   },
+   "atualizado": "2027-01-01T15:51:24.773Z"
+  },
+  {
+   "id": "T-887",
+   "nome": "Lote muda de chave num PC enquanto o outro muda os pallets",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R02/lote-muda-de-chave-e-outro-pc-muda-os-pallets.json",
+   "criado": "2027-01-01T15:51:24.874Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T15:51:24.874Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "0591756: 1 de 1. No 7c12e01 dá 1.000 kg e tara 65, com Conferir vazio. A outra transferência entra por atalho, e não pelo PDF: prova o dado, não a tela."
+    }
+   ],
+   "achados": [
+    "F-589"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "0591756: 1 de 1. No 7c12e01 dá 1.000 kg e tara 65, com Conferir vazio. A outra transferência entra por atalho, e não pelo PDF: prova o dado, não a tela."
+   },
+   "atualizado": "2027-01-01T15:51:24.874Z"
+  },
+  {
+   "id": "T-888",
+   "nome": "Lote muda de chave num PC enquanto o outro corrige o peso",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R02/lote-muda-de-chave-e-outro-pc-corrige-o-peso.json",
+   "criado": "2027-01-01T15:51:24.975Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T15:51:24.975Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "0591756: 1 de 1. No 7c12e01 dá 1.012,5 kg, com Conferir vazio. Transferência por atalho."
+    }
+   ],
+   "achados": [
+    "F-589"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "0591756: 1 de 1. No 7c12e01 dá 1.012,5 kg, com Conferir vazio. Transferência por atalho."
+   },
+   "atualizado": "2027-01-01T15:51:24.975Z"
+  },
+  {
+   "id": "T-889",
+   "nome": "Novo dia avisa as lojas sem quem separou e leva para anotar",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R02/novo-dia-avisa-loja-sem-separador.json",
+   "criado": "2027-01-01T15:51:25.077Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T15:51:25.077Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "0591756: 1 de 1, e falha no 7c12e01. Ressalva: as conferências dos passos 4, 10 e 16 devolvem texto quando erram, e no robô de um PC texto conta como acerto. Nesta rodada as três deram true; na regressão não pegariam um erro. Trocar o \"||t\" e o \"||document.activeElement.textContent\" por \"||false\" (e \"?true:\" por \"?true:false\")."
+    }
+   ],
+   "achados": [
+    "F-521"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "0591756: 1 de 1, e falha no 7c12e01. Ressalva: as conferências dos passos 4, 10 e 16 devolvem texto quando erram, e no robô de um PC texto conta como acerto. Nesta rodada as três deram true; na regressão não pegariam um erro. Trocar o \"||t\" e o \"||document.activeElement.textContent\" por \"||false\" (e \"?true:\" por \"?true:false\")."
+   },
+   "atualizado": "2027-01-01T15:51:25.077Z"
+  },
+  {
+   "id": "T-890",
+   "nome": "Lembrete da tara do palete ao gerar a memória, sem travar",
+   "tela": "memoria",
+   "cenario": ".tribunal/cenarios/C2-R02/lembrete-da-tara-do-palete.json",
+   "criado": "2027-01-01T15:51:25.175Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T15:51:25.175Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "0591756: 1 de 1, e falha no 7c12e01. Os 43 pesos entram por atalho; o lembrete é todo pelo teclado."
+    }
+   ],
+   "achados": [
+    "F-490"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "0591756: 1 de 1, e falha no 7c12e01. Os 43 pesos entram por atalho; o lembrete é todo pelo teclado."
+   },
+   "atualizado": "2027-01-01T15:51:25.175Z"
+  },
+  {
+   "id": "T-891",
+   "nome": "Conf. peso de quem pesou fica nos outros PCs",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/conf-peso-de-quem-pesou-em-tres-pcs.json",
+   "criado": "2027-01-01T15:51:25.281Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T15:51:25.281Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "0591756: 1 de 1, e falha no 7c12e01: o nome sumia nos três PCs."
+    }
+   ],
+   "achados": [
+    "F-522"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "0591756: 1 de 1, e falha no 7c12e01: o nome sumia nos três PCs."
+   },
+   "atualizado": "2027-01-01T15:51:25.281Z"
+  },
+  {
+   "id": "T-892",
+   "nome": "Juiz: peso digitado logo depois de fechar uma janela que ficou aberta 95 s",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-peso-digitado-depois-de-fechar-janela-demorada.json",
+   "criado": "2027-01-01T15:51:25.486Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T15:51:25.486Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "0591756: 98,45 vira 98 (2 de 2); 312,5 vira 31 (3 de 3). Passa no 7c12e01 (2 de 2) e na cópia com a sugestão (1 de 1)."
+    }
+   ],
+   "achados": [
+    "F-592"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
     "resultado": "falhou",
     "juiz": "válido",
-    "obs": "7c12e01: 2 de 2. O lote de 77,5 kg volta para falta pesar."
+    "obs": "0591756: 98,45 vira 98 (2 de 2); 312,5 vira 31 (3 de 3). Passa no 7c12e01 (2 de 2) e na cópia com a sugestão (1 de 1)."
    },
-   "atualizado": "2027-01-01T14:49:42.851Z"
+   "atualizado": "2027-01-01T15:51:25.486Z"
+  },
+  {
+   "id": "T-893",
+   "nome": "Juiz: peso apagado volta quando outro PC importa outra transferência do lote",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-peso-apagado-volta-quando-outro-pc-importa.json",
+   "criado": "2027-01-01T15:51:25.598Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T15:51:25.598Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "0591756: 2 de 2. Apagado pelo teclado; a transferência entra por atalho."
+    }
+   ],
+   "achados": [
+    "F-593"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "0591756: 2 de 2. Apagado pelo teclado; a transferência entra por atalho."
+   },
+   "atualizado": "2027-01-01T15:51:25.598Z"
+  },
+  {
+   "id": "T-894",
+   "nome": "Juiz: o que a sala lançou antes de abrir a janela chega na mesa",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-lancado-antes-da-janela-chega-nos-outros.json",
+   "criado": "2027-01-01T15:51:25.698Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T15:51:25.698Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "0591756: 2 de 2. Passa no 7c12e01, em até 90 s."
+    }
+   ],
+   "achados": [
+    "F-594"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "0591756: 2 de 2. Passa no 7c12e01, em até 90 s."
+   },
+   "atualizado": "2027-01-01T15:51:25.698Z"
+  },
+  {
+   "id": "T-895",
+   "nome": "Juiz: um item anotado não faz a loja contar como anotada",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-item-anotado-nao-vale-a-loja-toda.json",
+   "criado": "2027-01-01T15:51:25.796Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T15:51:25.796Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "0591756: 1 de 1. Marcado pelo teclado."
+    }
+   ],
+   "achados": [
+    "F-595"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "0591756: 1 de 1. Marcado pelo teclado."
+   },
+   "atualizado": "2027-01-01T15:51:25.796Z"
+  },
+  {
+   "id": "T-896",
+   "nome": "Juiz: três PCs, três transferências no mesmo lote",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-tres-pcs-tres-transferencias-no-mesmo-lote.json",
+   "criado": "2027-01-01T15:51:25.898Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T15:51:25.898Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "0591756: 1 de 1: um lote, 530 kg, 20 + 25. No 7c12e01 dá 1.530 kg."
+    }
+   ],
+   "achados": [
+    "F-589"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "0591756: 1 de 1: um lote, 530 kg, 20 + 25. No 7c12e01 dá 1.530 kg."
+   },
+   "atualizado": "2027-01-01T15:51:25.898Z"
+  },
+  {
+   "id": "T-897",
+   "nome": "Juiz: pergunta do Novo dia aberta nos dois PCs",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-pergunta-do-novo-dia-aberta-nos-dois-pcs.json",
+   "criado": "2027-01-01T15:51:25.997Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T15:51:25.997Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "0591756: 1 de 1. Ressalva: os botões do Novo dia são clicados por atalho."
+    }
+   ],
+   "achados": [
+    "F-584"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "0591756: 1 de 1. Ressalva: os botões do Novo dia são clicados por atalho."
+   },
+   "atualizado": "2027-01-01T15:51:25.997Z"
+  },
+  {
+   "id": "T-898",
+   "nome": "Juiz: conta do desconto do conferente de peso",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-desconto-do-conferente-de-peso.json",
+   "criado": "2027-01-01T15:51:26.097Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T15:51:26.097Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "0591756: 1 de 1. Falta de 17 kg tira 2 + 2 x 0,6 = 3,20; falta de 4 kg, dentro da tolerância, não tira."
+    }
+   ],
+   "achados": [
+    "F-509"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "0591756: 1 de 1. Falta de 17 kg tira 2 + 2 x 0,6 = 3,20; falta de 4 kg, dentro da tolerância, não tira."
+   },
+   "atualizado": "2027-01-01T15:51:26.097Z"
   }
  ],
  "teclado": {

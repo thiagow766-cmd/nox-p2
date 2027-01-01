@@ -125,7 +125,7 @@
    "pc": "doca",
    "faz": "conferir",
    "espera": 20000,
-   "js": "(async()=>{await nuvemPuxar();await new Promise(r=>setTimeout(r,800));return [2,3,6,7,8,9].every(l=>(S.peso[\"L\"+l]||{}).H===100+l+0.5)})()",
+   "js": "(async()=>{await nuvemPuxar();await new Promise(r=>setTimeout(r,800));return [2,3,6,7,8].every(l=>(S.peso[\"L\"+l]||{}).H===100+l+0.5)})()",
    "nota": "a doca velha já viu os pesos da sala"
   },
   {

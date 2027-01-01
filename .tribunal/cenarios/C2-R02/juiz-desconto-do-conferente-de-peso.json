@@ -1,0 +1,55 @@
+{
+ "nome": "Juiz: conta do desconto do conferente de peso",
+ "objetivo": "D-045: lote 0,2; divergência de peso aceita 2; gravidade 0,6 a cada 5 kg além da tolerância de 5. Conta à mão com falta de 17 kg: 2 + 2 x 0,6 = 3,2. Falta de 4 kg, dentro da tolerância, não tira.",
+ "tela": "#exppainel",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=['SEVERO','IRIS','RAMIRO','CELINA','NEUSA','ODAIR'];expM().confAuto='SEVERO';S.colab={};S.colabP={};S.sepq={};S.confT={};S.desceu={};S.peso={};expM().dias={};mudou();syncExpTurno();salvar();window.__at=()=>{mudou();syncExpTurno()};window.__q=n=>pontosPeriodo([S.turno]).L.find(p=>p.nome===n)||{pontos:0,dg:[]};window.__c=(n,c)=>+__q(n).dg.filter(x=>c.test(x.t)).reduce((a,x)=>a+x.v,0).toFixed(3);window.__res=()=>JSON.stringify(pontosPeriodo([S.turno]).L.map(p=>p.nome+' '+p.pontos+' (itens '+(p.sepIt*0.1).toFixed(2)+', pallets '+(p.sepPal*0.1).toFixed(2)+', lotes '+(p.confLotes*0.2).toFixed(2)+')'))+' perdidos '+pontosPeriodo([S.turno]).perdidos.map(x=>x.l+':'+x.pal).join(' ');window.__L=()=>linhasPeso().flatMap(g=>g.linhas);window.__pesa=x=>{S.peso[x.k]={H:+(x.pedKg+x.cxTot*(n_(x.J)+n_(x.K)*n_(x.L))).toFixed(3)}}",
+   "nome": "equipe inventada, SEVERO é o conferente automático de Pesos"
+  }
+ ],
+ "passos": [
+  {
+   "js": "__L().forEach(__pesa);S.recs.forEach(r=>{S.colabP[r.dest]='—'});__at()",
+   "nome": "43 lotes pesados, sem separador do peso"
+  },
+  {
+   "mostrar": "__res()"
+  },
+  {
+   "conferir": {
+    "js": "__q('SEVERO').pontos===8.6"
+   }
+  },
+  {
+   "js": "const r=__L().find(x=>x.loja==='6');M.div=[{id:'d1',turno:S.turno,dRec:S.turno,nf:'900',loja:'6',cod:r.cod,prod:r.prod,tipo:'Peso',env:'100',rec:'83',status:'Procedente'}];__at()",
+   "nome": "divergência de peso aceita: faltaram 17 kg na loja 6"
+  },
+  {
+   "mostrar": "JSON.stringify([__q('SEVERO').dAceita,__q('SEVERO').dGrav,__q('SEVERO').pontos,__q('SEVERO').det.map(x=>x.t+' = '+x.v)])"
+  },
+  {
+   "conferir": {
+    "js": "__q('SEVERO').dAceita===2&&Math.abs(__q('SEVERO').dGrav-1.2)<1e-9&&Math.abs(__q('SEVERO').pontos-5.4)<0.011"
+   }
+  },
+  {
+   "js": "M.div[0].rec='96';__at()",
+   "nome": "falta de 4 kg, dentro da tolerância"
+  },
+  {
+   "mostrar": "__res()"
+  },
+  {
+   "conferir": {
+    "js": "__q('SEVERO').pontos===8.6"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

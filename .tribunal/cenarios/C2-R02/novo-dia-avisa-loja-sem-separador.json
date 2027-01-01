@@ -22,7 +22,7 @@
   },
   {
    "conferir": {
-    "js": "(()=>{const t=($('ndSemSep')||{}).innerText||'';return /Falta anotar quem separou:/.test(t)&&/lojas 29, 31 · peso: loja 3\\./.test(t)&&/não vão para ninguém/.test(t)&&!/21/.test(t)||t})()"
+    "js": "(()=>{const t=($('ndSemSep')||{}).innerText||'';return /Falta anotar quem separou:/.test(t)&&/lojas 29, 31 · peso: loja 3\\./.test(t)&&/não vão para ninguém/.test(t)&&!/21/.test(t)||false})()"
    }
   },
   {
@@ -44,7 +44,7 @@
   },
   {
    "conferir": {
-    "js": "[...document.querySelectorAll('#mbox a[data-ckir]')].some(a=>a===document.activeElement)||document.activeElement.textContent"
+    "js": "[...document.querySelectorAll('#mbox a[data-ckir]')].some(a=>a===document.activeElement)||false"
    }
   },
   {
@@ -65,7 +65,7 @@
   },
   {
    "conferir": {
-    "js": "document.activeElement.closest('#ndSemSep')?true:document.activeElement.textContent"
+    "js": "document.activeElement.closest('#ndSemSep')?true:false"
    }
   },
   {

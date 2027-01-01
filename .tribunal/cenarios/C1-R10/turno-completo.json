@@ -3023,7 +3023,7 @@
   },
   {
    "tecla": "Enter"
-  },
+  }, {"esperar": 400, "conferir": {"janela": {"contem": "tara do palete"}}}, {"tecla": "Enter"},
   {
    "esperar": 2500
   },

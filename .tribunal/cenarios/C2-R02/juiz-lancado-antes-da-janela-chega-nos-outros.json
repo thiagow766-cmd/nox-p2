@@ -1,0 +1,73 @@
+{
+ "nome": "Juiz: o que a sala lançou antes de abrir a janela chega na mesa",
+ "objetivo": "F-584 (conserto da janela). A sala pesa um lote e abre uma janela na mesma hora em que chega uma mudança da mesa. Enquanto a janela está aberta, a sala também não manda: o lote não aparece na mesa. Antes demorava até 90 s; agora, até fechar a janela ou a tela travar (15 min).",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const L=linhasPeso().flatMap(g=>g.linhas);const k0=L[0].k,k1=L[1].k;S.peso[k0]={H:500,I:10,pal:[{o:'c',kg:20}],M:20};S.peso[k1]={H:91.5};S.fora=[{id:9001,loja:'3',prod:'QUEIJO',cod:'55',uncx:'',cx:10,un:'',dono:'cx'}];M.div=[{id:'dx1',dRec:'2026-12-13',nf:'123',loja:'3',cod:'77',prod:'ALCATRA',tipo:'Peso',status:'Aberta'}];M.medias={'555':{prod:'PICANHA',cheia:20,final:18,f:{}}};rendM();mudou();salvarJa();await _gravando;return L.length>3})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{S.resp='MESA';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa muda outra coisa"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{S.peso[linhasPeso().flatMap(g=>g.linhas)[2].k]={H:77.5,I:3};mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a sala pesa um lote"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{editarPal(linhasPeso().flatMap(g=>g.linhas)[0].k);return !document.getElementById('modal').hidden})()",
+   "nota": "e abre a janela dos pallets em seguida"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const t=window.__t0=window.__t0||performance.now();return (S.peso[linhasPeso().flatMap(g=>g.linhas)[2].k]||{}).H===77.5?true:'a mesa não recebeu o lote da sala em '+Math.round((performance.now()-t)/1000)+' s'})()",
+   "espera": 100000,
+   "nota": "o que já estava lançado chega na mesa, com a janela da sala aberta"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{fecharJanela();return true})()"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

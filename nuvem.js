@@ -209,8 +209,8 @@ const nuvemJanela = () => { const m = $('modal'); return !m.hidden && !m.dataset
 /** Não mexe na tela enquanto a pessoa digita (espera até 90 s; depois confirma o campo como se ela tivesse saído dele) ou tem uma janela aberta. */
 async function nuvemVez() {
   const sujo = () => { const a = document.activeElement; return a && a.closest && a.closest('main') && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !/^(checkbox|radio|file)$/.test(a.type) && a.value !== (a.id === 'turno' ? S.turno : a.id === 'resp' ? S.resp || '' : a.defaultValue) ? a : null; };   // F-562: Turno e Responsável ficam prontos na página, e o texto de partida deles é vazio
-  const t0 = nuvemCrono(); let jan = -1e9;   // 1,2 s depois de fechar: o que o botão da janela ainda está gravando termina antes
-  for (;;) { const t = nuvemCrono(); if (nuvemJanela()) { jan = t; if (t - t0 > 60000) $('modal').dataset.espera = '1'; } else if (t - jan >= 1200 && (t - t0 >= 90000 || !(sujo() || t - NUV.tecla < 1200))) break; await new Promise(r => setTimeout(r, 250)); }
+  const t0 = nuvemCrono(); let jan = -1e9;   // 1,2 s depois de fechar: o que o botão da janela ainda está gravando termina antes. O limite de quem digita (90 s) conta de quando a janela fechou: contado do começo, a nuvem entrava no meio do número e cortava 98,45 em 98 (F-592)
+  for (;;) { const t = nuvemCrono(); if (nuvemJanela()) { jan = t; if (t - t0 > 20000) $('modal').dataset.espera = '1'; } else if (t - jan >= 1200 && (t - Math.max(t0, jan) >= 90000 || !(sujo() || t - NUV.tecla < 1200))) break; await new Promise(r => setTimeout(r, 250)); }
   const a = sujo(); if (a) a.blur(); if (typeof _tSalvar !== 'undefined' && _tSalvar) salvarJa(); await _gravando;
 }
 /** O que foi lançado neste PC no dia d e a nuvem ainda não tinha (base). Serve para dizer onde ficou quando o turno troca com a pessoa no campo (F-550). */

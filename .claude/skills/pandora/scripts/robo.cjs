@@ -105,11 +105,14 @@ function marcarCdnBloqueado() { try { fs.mkdirSync(CACHE, { recursive: true }); 
 const PRODUCAO = /(^|\.)((identitytoolkit|securetoken|firestore|firebase[a-z0-9-]*|oauth2|www|content)\.googleapis\.com|accounts\.google\.com|apis\.google\.com|firebaseio\.com|firebaseapp\.com|web\.app)$/i;
 
 /* ---------------- navegador ---------------- */
+// Segunda trava, no próprio Chromium: ele só alcança esta máquina. O bloqueio por rota morre junto com o robô (um `timeout` no meio do cenário), e o navegador que sobrava
+// ainda tentava a nuvem de verdade. Com proxy na máquina, só o --host-resolver-rules não basta: quem resolve o nome é o proxy. As bibliotecas do CDN são baixadas pelo Node, não por aqui.
+const SEM_REDE = ['--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1 , EXCLUDE localhost'];
 async function abrir(opts) {
   const { chromium } = carregarPlaywright();
   if (!RAIZ) throw new Error('Não achei a pasta do app (index.html + core.js). Rode dentro do repositório ou passe --raiz.');
   const srv = await servidor(RAIZ), base = 'http://127.0.0.1:' + srv.address().port + '/';
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: SEM_REDE });
   const ctx = await browser.newContext({
     viewport: { width: Number(opts.largura) || 1536, height: Number(opts.altura) || 864 },
     locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', serviceWorkers: 'block', acceptDownloads: true
@@ -254,7 +257,8 @@ async function conferir(ses, c, avisosNovos) {
   if (c.existe) anota(await page.$(c.existe).then(Boolean), 'existe ' + c.existe);
   if (c.naoExiste) anota(!(await page.$(c.naoExiste)), 'não existe ' + c.naoExiste);
   if (c.visivel) anota(await page.isVisible(c.visivel).catch(() => false), 'visível ' + c.visivel);
-  if (c.js) { let r; try { r = await page.evaluate(c.js); } catch (e) { r = 'erro: ' + e.message; } anota(r === true || (r && r !== 'erro' && !(typeof r === 'string' && r.startsWith('erro:'))), 'js: ' + c.js.slice(0, 90) + ' → ' + JSON.stringify(r).slice(0, 80)); }
+  // texto não é "certo": é o que veio no lugar (o mesmo no robô de equipe)
+  if (c.js) { let r; try { r = await page.evaluate(c.js); } catch (e) { r = 'erro: ' + e.message; } anota(!!r && typeof r !== 'string', 'js: ' + c.js.slice(0, 90) + ' → ' + JSON.stringify(r).slice(0, 80)); }
   if (c.aviso) { const a = (avisosNovos || []).map(x => x.texto).join(' | '); anota(semAcento(a).includes(semAcento(c.aviso.contem)), 'aviso com "' + c.aviso.contem + '" (avisos: ' + (a || 'nenhum') + ')'); }
   if (c.janela) { const t = await page.evaluate(() => { const m = document.getElementById('modal'); return m && !m.hidden ? (document.querySelector('#mbox h3') || {}).textContent || '' : null; }); anota(t != null && semAcento(t).includes(semAcento(c.janela.contem || '')), 'janela "' + (c.janela.contem || '') + '" aberta (está: ' + (t == null ? 'nenhuma' : '"' + t + '"') + ')'); }
   if (c.semJanela) anota(await page.evaluate(() => { const m = document.getElementById('modal'); return !m || m.hidden; }), 'nenhuma janela aberta');

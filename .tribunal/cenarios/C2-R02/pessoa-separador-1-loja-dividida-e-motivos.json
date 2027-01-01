@@ -91,7 +91,7 @@
   },
   {
    "conferir": {
-    "js": "((pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='RAMIRO')||{}).pontos||0)===0.7&&((pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='IRIS')||{}).pontos||0)===0.7"
+    "js": "((pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='RAMIRO')||{}).pontos||0)===0.62&&((pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='IRIS')||{}).pontos||0)===0.62"
    }
   },
   {

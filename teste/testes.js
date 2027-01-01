@@ -320,6 +320,13 @@
       const antes = a('ANDRE').pontos; M.div = [{ id: 'tp', loja: '1', turno: d, tipo: 'Peso', status: DIV_ACEITA, env: 30, rec: 14, dRec: d, sep: '' }]; const k = pontosPeriodo([d], { semBonus: true }).L.find(p => p.nome === 'ANDRE') || {};
       return igual([pal, soma, velho, q(a('ANDRE').dg.filter(x => x.c === 'lotes').reduce((s, x) => s + x.v, 0)), q(antes - k.pontos)], [[8, 10.5, 6, '1:9 2:2 4:4.5'], 34, [18.2, 8], 1.2, 3.2]); }   // 16 kg a menos: 2 + 2 passos de 0,6
     finally { delete expM().dias[d]; delete expM().dias[v]; M.div = div0; M.contagem = ct0; if (g0) M.ptsItem = g0; else delete M.ptsItem; ptsAplicar(); } });
+  await caso('Pontos: um item com nome não vale pela loja toda (F-595)', () => {
+    const d = '2027-01-05', ct0 = M.contagem, g0 = M.ptsItem, div0 = M.div; M.contagem = {}; M.div = []; M.ptsItem = { desde: d };
+    expM().dias[d] = { L: { '6': { sep: 'DIEGO 1', pesos: 'ANDRE 4' }, '7': { sep: 'DIEGO 5, FABIO 5 + FABIO 4', pesos: 'ANDRE 4' }, '8': { sep: 'DIEGO', pesos: 'ANDRE 1' } }, pts: { pal: { '6': 13, '7': 13, '8': 4 }, it: { '6': [9, 4], '7': [9, 4], '8': [9, 4] } } };
+    try { const R = pontosPeriodo([d], { semBonus: true }), q = x => Math.round(x * 100) / 100, p = n => q((R.L.find(x => x.nome === n) || {}).sepPal || 0), e = expM().dias[d].L, f = (l, K, t) => itensSemNome(e[l], K, t), U = ['sep', 'atac', 'fifo'];
+      // loja 6: DIEGO 1 e ANDRE 4 de 13, e 8 sem nome · 7: tudo anotado · 8: DIEGO sem número (conta como tudo anotado), e no peso 3 dos 4 sem nome: 3/4 dos pallets sem dono
+      return igual([R.perdidos.map(x => x.l + ':' + q(x.pal)).join(' '), f('6', U, 9), f('7', U, 9), f('8', U, 9), f('8', ['pesos'], 4), f('6', ['pesos'], 4), itensSemNome({}, U, 9), q(p('DIEGO') + p('ANDRE') + p('FABIO') + R.perdidos.reduce((s, x) => s + x.pal, 0))], ['6:8 8:3', 8, 0, 0, 3, 0, 9, 30]); }
+    finally { delete expM().dias[d]; M.contagem = ct0; M.div = div0; if (g0) M.ptsItem = g0; else delete M.ptsItem; } });
   await caso('Conf. peso automático: quem pesou fica na loja mesmo saindo de Pesos (F-522); no dia da regra antiga sai, como antes', () => {
     const g0 = M.ptsItem, a0 = expM().confAuto; M.ptsItem = { desde: '2027-01-05' }; expM().confAuto = 'ANDRE';
     try { const f = (r, d) => { syncConfPeso(r, d); return r.cPeso || ''; };
@@ -850,6 +857,11 @@
       j({ [A]: base, [B]: { H: 300, I: 6 } }, { [A]: base, [B]: { H: 310, I: 6 } }, { [K]: { H: 800, I: 16, pal: [c], M: 20 } }), j({ [K]: novo }, { [K]: mais }, { [A]: base }),   // duas pesadas viram uma; a 2ª transferência foi tirada
       j(null, { [A]: { H: 500 } }, { [K]: { H: 700 } }), j({}, { [A]: { H: 500 } }, { 'C|7': { H: 90 }, 'A|8': { H: 80 } })],   // sem versão em comum; lotes de outra loja ou de outro produto não se misturam
       [[K + ' 500 45', 0], [K + ' 500 45', 0], [K + ' 500 45', 0], [K + ' 500 20', 0], [K + ' 530 20', 1], [K + ' 810 20', 0], [A + ' 500 45', 0], [K + ' 700 ', 1], ['A|7 500  ; A|8 80  ; C|7 90 ', 0]]); });
+  await caso('Juntar: lote apagado num PC enquanto outro importa mais uma transferência dele continua apagado (F-593)', () => {
+    const A = 'A|7', K = 'A + B|7', T = peso => ({ criado: 5, turno: '2026-12-14', peso }), base = { [A]: { H: 91.5 } }, novo = { [K]: { H: 91.5, I: 3, parcial: 1 } };
+    const j = (b, m, t, c) => JSON.stringify(jtTurno({ b: T(b), m: T(m), t: T(t), confia: c !== false }).v.peso);
+    return igual([j(base, {}, novo), j(base, novo, {}), j(base, {}, base), j(base, {}, { [K]: { H: 95, parcial: 1 } }), j(base, novo, {}, false)],   // quem apagou e quem importou, nos dois sentidos; a mesma chave; quem trocou o peso ganha de quem apagou; do app antigo, o que falta fica
+      ['{}', '{}', '{}', '{"A + B|7":{"H":95,"parcial":1}}', '{"A + B|7":{"H":91.5,"I":3,"parcial":1}}']); });
   await caso('Ao vivo: a lista de mudanças leva sempre à mesma versão (1.500 sorteios) e recusa o que não encaixa', () => {
     let x = 11, ruim = 0; const r = n => { x = (x * 1103515245 + 12345) % 2147483648; return Math.floor(x / 65536) % n; };
     const gera = f => { const t = r(f > 2 ? 3 : 6); return t < 2 ? r(50) : t === 2 ? 's' + r(9) : t === 3 ? Array.from({ length: r(5) }, () => gera(f + 1)) : Object.fromEntries(Array.from({ length: r(5) }, () => ['k' + r(7), gera(f + 1)])); };
