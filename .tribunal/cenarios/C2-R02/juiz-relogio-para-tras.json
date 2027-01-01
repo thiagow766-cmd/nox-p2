@@ -1,0 +1,24 @@
+{
+ "nome": "Juiz: relógio do PC acertado 30 minutos para trás e a nuvem continua mandando e recebendo",
+ "objetivo": "F-493, o mínimo: nada de internet fora nem de Novo dia, só o relógio de um PC andando 30 minutos para trás. O que ele lança tem de chegar ao outro, e o que o outro lança tem de chegar a ele.",
+ "pcs": {"sala": {}, "casa": {}},
+ "passos": [
+  {"pc":"sala","faz":"criarLogin","quem":"CHEFE"},
+  {"pc":"sala","faz":"pedido","dia":14},
+  {"pc":"sala","faz":"ligarNuvem"},
+  {"pc":"casa","faz":"entrarPelaNuvem","quem":"CHEFE"},
+  {"pc":"casa","faz":"tela","tela":"expedicao"},
+  {"pc":"sala","faz":"tela","tela":"expedicao"},
+  {"pc":"casa","faz":"lancar","tipo":"exp","dia":14,"loja":2,"campo":"sep","valor":"KLEBER"},
+  {"faz":"assentar"},
+  {"pc":"casa","faz":"relogio","minutos":-30},
+  {"pc":"casa","faz":"lancar","tipo":"exp","dia":14,"loja":5,"campo":"sep","valor":"RAMIRO"},
+  {"pc":"sala","faz":"lancar","tipo":"exp","dia":14,"loja":6,"campo":"sep","valor":"IRIS"},
+  {"faz":"esperar","ms":300000},
+  {"pc":"sala","faz":"conferir","js":"(()=>{const v=((M.exp.dias['2026-12-14'].L['5']||{}).sep);if(v!=='RAMIRO')throw new Error('VEIO '+v);return true})()","nota":"o que o PC do relógio atrasado lançou chegou"},
+  {"pc":"casa","faz":"conferir","js":"(()=>{const v=((M.exp.dias['2026-12-14'].L['6']||{}).sep);if(v!=='IRIS')throw new Error('VEIO '+v);return true})()","nota":"e ele recebeu o do outro"},
+  {"faz":"assentar"},
+  {"faz":"nadaSumiu"},
+  {"faz":"iguais"}
+ ]
+}
