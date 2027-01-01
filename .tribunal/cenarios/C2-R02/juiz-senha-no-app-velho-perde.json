@@ -1,0 +1,33 @@
+{
+ "nome": "Juiz: no app publicado, digitar a senha depois que a internet volta apaga o que foi lançado sem internet",
+ "objetivo": "F-537, o mínimo. Com --velha publicada FALHA enquanto o PC da NEUSA estiver no app publicado (é a prova do defeito). Com --velha cde9f1c (os dois PCs no app novo) tem de PASSAR.",
+ "pcs": {"sala": {"versao": "velha"}, "exp": {"versao": "velha"}},
+ "passos": [
+  {"pc":"sala","faz":"criarLogin","quem":"CHEFE"},
+  {"pc":"sala","faz":"criarPessoa","nome":"NEUSA","cargo":"expedicao"},
+  {"pc":"sala","faz":"pedido","dia":15},
+  {"pc":"sala","faz":"ligarNuvem"},
+  {"pc":"exp","faz":"entrarPelaNuvem","quem":"NEUSA"},
+  {"pc":"exp","faz":"tela","tela":"expedicao"},
+  {"faz":"esperar","ms":6000},
+  {"pc":"exp","faz":"fechar"},
+  {"pc":"sala","faz":"atualizarApp"},
+  {"pc":"sala","faz":"tela","tela":"expedicao"},
+  {"pc":"sala","faz":"lancar","tipo":"cont","dia":15,"loja":12,"valor":9},
+  {"faz":"esperar","ms":6000},
+  {"pc":"exp","faz":"internet","ligada":false},
+  {"pc":"exp","faz":"abrir","quem":"NEUSA"},
+  {"pc":"exp","faz":"tela","tela":"expedicao"},
+  {"pc":"exp","faz":"lancar","tipo":"exp","dia":15,"loja":10,"valor":"ROGERIO","campo":"cTot"},
+  {"pc":"exp","faz":"lancar","tipo":"cont","dia":15,"loja":10,"valor":7},
+  {"pc":"exp","faz":"conferir","js":"M.exp.dias['2026-12-15'].L['10'].cTot==='ROGERIO'&&String(M.contagem['2026-12-15'].lojas['10'].pal)==='7'","nota":"está no PC dela antes de a internet voltar"},
+  {"pc":"exp","faz":"internet","ligada":true},
+  {"faz":"esperar","ms":3000},
+  {"pc":"exp","faz":"travar"},
+  {"pc":"exp","faz":"entrar","quem":"NEUSA"},
+  {"faz":"esperar","ms":8000},
+  {"pc":"exp","faz":"conferir","js":"(()=>{const a=((M.exp.dias['2026-12-15']||{L:{}}).L['10']||{}).cTot,b=(((M.contagem||{})['2026-12-15']||{lojas:{}}).lojas['10']||{}).pal;if(a!=='ROGERIO'||String(b)!=='7')throw new Error('VEIO conf. total='+a+' paletes='+b+'. AVISOS: '+window.__avisos.slice(-3).join(' // '));return true})()","nota":"os 2 lançamentos dela continuam no PC dela"},
+  {"pc":"sala","faz":"conferir","js":"(()=>{const a=((M.exp.dias['2026-12-15']||{L:{}}).L['10']||{}).cTot,b=(((M.contagem||{})['2026-12-15']||{lojas:{}}).lojas['10']||{}).pal;if(a!=='ROGERIO'||String(b)!=='7')throw new Error('VEIO conf. total='+a+' paletes='+b);return true})()","nota":"e chegaram à sala"},
+  {"faz":"nadaSumiu"}
+ ]
+}

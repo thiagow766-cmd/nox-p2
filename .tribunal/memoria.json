@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T02:39:48.470Z",
+ "atualizado": "2027-01-01T02:49:55.922Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -26914,11 +26914,11 @@
    "tela": "geral",
    "titulo": "Novo dia num PC com o app velho e internet lenta: o turno em que a equipe está trabalhando sai de todas as telas e não vai para o Histórico em PC nenhum",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:02:53.640Z",
-   "atualizado": "2027-01-01T02:36:10.096Z",
+   "atualizado": "2027-01-01T02:49:54.727Z",
    "historico": [
     {
      "quando": "2026-12-31T21:02:53.640Z",
@@ -26933,6 +26933,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T02:49:54.727Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido em 2832a4b (roteiro 6: turno 21 fora da tela e de Turnos guardados nos 3 PCs). Em cde9f1c os roteiros 3 e 6 passam, com nadaSumiu e iguais."
     }
    ],
    "ref": [
@@ -26951,11 +26959,11 @@
    "tela": "geral",
    "titulo": "PC parado há dias, na primeira troca com a nuvem depois de atualizado, devolve valores velhos por cima do que foi corrigido, em todos os PCs e sem avisar quem corrigiu",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:02:53.733Z",
-   "atualizado": "2027-01-01T02:36:10.185Z",
+   "atualizado": "2027-01-01T02:49:54.815Z",
    "historico": [
     {
      "quando": "2026-12-31T21:02:53.733Z",
@@ -26970,6 +26978,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T02:49:54.815Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido em 2832a4b (roteiro 4). Meu roteiro com 1 dia de folga (juiz-primeira-noite-sem-internet) ainda falhava em 452cba2; em cde9f1c passa, junto com o roteiro 4 e o diabo-parado-sexta-corrigido-sabado."
     }
    ],
    "ref": [
@@ -26987,11 +27003,11 @@
    "tela": "pontuacao",
    "titulo": "Pontos: PC parado há dias que abre o turno sem internet muda o início da pontuação por item, e os pontos de cinco dias já fechados são refeitos pela regra antiga",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:02:53.824Z",
-   "atualizado": "2027-01-01T02:36:10.276Z",
+   "atualizado": "2027-01-01T02:49:54.903Z",
    "historico": [
     {
      "quando": "2026-12-31T21:02:53.824Z",
@@ -27006,6 +27022,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T02:49:54.903Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido em 2832a4b (roteiro 8 e juiz-primeira-noite-comeco-dos-pontos: pontos do dia 15 mudavam de CAMILO para ROGERIO). Conta à mão do roteiro 8: 13 x 0,05 + 0,3 = 0,95. Em cde9f1c os dois passam."
     }
    ],
    "ref": [],
@@ -27055,11 +27079,11 @@
    "tela": "geral",
    "titulo": "App novo: um Novo dia feito sem internet num PC parado troca o turno cheio da equipe por um turno vazio na tela de todo mundo",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:02:54.006Z",
-   "atualizado": "2027-01-01T02:36:10.367Z",
+   "atualizado": "2027-01-01T02:49:54.988Z",
    "historico": [
     {
      "quando": "2026-12-31T21:02:54.006Z",
@@ -27074,6 +27098,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T02:49:54.988Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido em 2832a4b (roteiro 5 e juiz-novo-dia-sem-internet-data-adiante: sala com 0 linhas). Em cde9f1c os dois passam. Aceito a troca de cargo que o coordenador fez no meu roteiro: a permissão do Novo dia não chegava ao PC sem internet, erro meu."
     }
    ],
    "ref": [
@@ -27091,11 +27123,11 @@
    "tela": "empilhador",
    "titulo": "Empilhador com app velho e novo juntos: o \"Conferido\" do velho apaga a quantidade de quem desceu, e a quantidade do novo deixa o Painel do velho em branco",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:02:54.110Z",
-   "atualizado": "2027-01-01T02:36:10.459Z",
+   "atualizado": "2027-01-01T02:49:55.074Z",
    "historico": [
     {
      "quando": "2026-12-31T21:02:54.110Z",
@@ -27110,6 +27142,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T02:49:55.074Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido em 2832a4b (roteiro 8: q.split is not a function). Em cde9f1c o roteiro 8 passa até o fim."
     }
    ],
    "ref": [],
@@ -27125,11 +27165,11 @@
    "tela": "cadastros",
    "titulo": "Banco de tara: a tara corrigida durante a folga volta em dobro quando um PC parado há dias entra na nuvem",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:02:54.203Z",
-   "atualizado": "2027-01-01T02:36:10.548Z",
+   "atualizado": "2027-01-01T02:49:55.165Z",
    "historico": [
     {
      "quando": "2026-12-31T21:02:54.203Z",
@@ -27144,6 +27184,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T02:49:55.165Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido em 2832a4b (roteiros 1, 2 e 4: duas taras do mesmo fornecedor). Em cde9f1c os três passam, com uma tara só."
     }
    ],
    "ref": [
@@ -27187,11 +27235,11 @@
    "tela": "geral",
    "titulo": "Testar: PC que voltou do app velho para o novo ficou preso na tela \"O app foi aberto em outra janela\" com uma janela só",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:02:54.416Z",
-   "atualizado": "2027-01-01T02:36:10.638Z",
+   "atualizado": "2027-01-01T02:49:55.253Z",
    "historico": [
     {
      "quando": "2026-12-31T21:02:54.416Z",
@@ -27206,6 +27254,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T02:49:55.253Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "A causa era do app: é o F-543, reproduzido à parte. Em cde9f1c o roteiro 8 entra e termina."
     }
    ],
    "ref": [],
@@ -27221,11 +27277,11 @@
    "tela": "geral",
    "titulo": "PC no app novo que abre uma vez a cópia velha e volta para a nova fica preso em 'O app foi aberto em outra janela', com uma janela só",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:32:07.361Z",
-   "atualizado": "2027-01-01T02:36:10.725Z",
+   "atualizado": "2027-01-01T02:49:55.336Z",
    "historico": [
     {
      "quando": "2026-12-31T21:32:07.361Z",
@@ -27240,6 +27296,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T02:49:55.336Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido em 2832a4b (preso em 'O app foi aberto em outra janela'). Em cde9f1c pc-abre-copia-velha-e-volta passa."
     }
    ],
    "evidencia": ".tribunal/cenarios/C2-R02/pc-abre-copia-velha-e-volta.json"
@@ -27250,11 +27314,11 @@
    "tela": "geral",
    "titulo": "Número ainda no campo some quando a janela é fechada no X ou recarregada com o mouse (com login)",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:32:07.464Z",
-   "atualizado": "2027-01-01T02:36:10.816Z",
+   "atualizado": "2027-01-01T02:49:55.420Z",
    "historico": [
     {
      "quando": "2026-12-31T21:32:07.464Z",
@@ -27269,6 +27333,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T02:49:55.420Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido em 2832a4b (recarregar com o mouse e, na minha prova à parte, fechar no X com PC lento: 3 de 3 perdidos). Em cde9f1c: 6 casos de X passam, inclusive X duas vezes e outro PC lançando com a janela fechada. Ressalva: o roteiro gravado só testa recarregar."
     }
    ],
    "evidencia": ".tribunal/cenarios/C2-R02/peso-no-campo-fecha-no-mouse.json"
@@ -27279,11 +27351,11 @@
    "tela": "geral",
    "titulo": "Turno fechado antes das 6h volta para a tela de todos quando outro PC, ainda com ele aberto, atualiza depois (defeito do primeiro conserto do F-534, nunca publicado)",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:35:39.582Z",
-   "atualizado": "2027-01-01T02:36:10.906Z",
+   "atualizado": "2027-01-01T02:49:55.504Z",
    "historico": [
     {
      "quando": "2026-12-31T21:35:39.582Z",
@@ -27298,6 +27370,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T02:49:55.504Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido em 0788a84 (157 linhas de volta à tela). Em cde9f1c passa."
     }
    ],
    "evidencia": ".tribunal/cenarios/C2-R02/fecha-antes-das-6-e-outro-pc-atualiza.json"
@@ -27308,11 +27388,11 @@
    "tela": "geral",
    "titulo": "Novo dia feito sem internet com um só nome anotado ainda tira da tela de todos o turno cheio da equipe (157 linhas e um lote pesado)",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "diabo",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:43:47.266Z",
-   "atualizado": "2027-01-01T02:36:10.999Z",
+   "atualizado": "2027-01-01T02:49:55.587Z",
    "historico": [
     {
      "quando": "2026-12-31T21:43:47.266Z",
@@ -27327,6 +27407,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T02:49:55.587Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido em 452cba2 (sala e doca com 0 linhas). Em cde9f1c o roteiro do Diabo passa, com nadaSumiu e iguais."
     }
    ],
    "ref": [
@@ -27345,11 +27433,11 @@
    "tela": "geral",
    "titulo": "Um PC sem internet com o turno vazio, que volta depois das 6h da manhã, tira da tela de todos o turno que a equipe ainda está fechando (157 linhas e 2 lotes), sem ninguém ter digitado nada nele",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "diabo",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:44:24.925Z",
-   "atualizado": "2027-01-01T02:36:11.093Z",
+   "atualizado": "2027-01-01T02:49:55.671Z",
    "historico": [
     {
      "quando": "2026-12-31T21:44:24.925Z",
@@ -27364,6 +27452,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T02:49:55.671Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido em 452cba2 (turno 22 com 0 linhas na sala e na doca). Em cde9f1c passa, com nadaSumiu e iguais."
     }
    ],
    "ref": [
@@ -27382,11 +27478,11 @@
    "tela": "geral",
    "titulo": "Fechar no X com o número no campo ainda perde o número, sem aviso, se antes disso chegou alguma coisa da nuvem no mesmo lugar ou na mesma lista",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "diabo",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:45:06.735Z",
-   "atualizado": "2027-01-01T02:36:11.182Z",
+   "atualizado": "2027-01-01T02:49:55.754Z",
    "historico": [
     {
      "quando": "2026-12-31T21:45:06.735Z",
@@ -27401,6 +27497,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T02:49:55.754Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido em 452cba2 (veio 100, sem aviso). Em cde9f1c volta 250,5."
     }
    ],
    "ref": [
@@ -27418,11 +27522,11 @@
    "tela": "geral",
    "titulo": "Dia da atualização: um PC ainda no app velho desfaz em todos os PCs a correção de peso feita no app novo (140,5 volta a 104,5), e o aviso fica escondido",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "diabo",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:48:40.474Z",
-   "atualizado": "2027-01-01T02:36:11.273Z",
+   "atualizado": "2027-01-01T02:49:55.838Z",
    "historico": [
     {
      "quando": "2026-12-31T21:48:40.474Z",
@@ -27437,6 +27541,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T02:49:55.838Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido em 452cba2 (104,5 e KLEBER de volta, botão Conferir escondido). Em cde9f1c a correção fica nos dois PCs. Só protege quem já está no app novo: no dia, atualizar todos os PCs antes de lançar."
     }
    ],
    "ref": [
@@ -27456,11 +27568,11 @@
    "tela": "expedicao",
    "titulo": "Expedição aberta com o turno de ontem continua no dia velho quando a nuvem traz o turno de hoje, e o KG digitado vai para o dia errado sem aviso",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T02:36:09.999Z",
-   "atualizado": "2027-01-01T02:39:48.366Z",
+   "atualizado": "2027-01-01T02:49:55.922Z",
    "historico": [
     {
      "quando": "2027-01-01T02:36:09.999Z",
@@ -27495,6 +27607,14 @@
      "status": "corrigido",
      "por": "claude",
      "nota": "Segunda parte: se o turno de hoje chega com o número ainda no campo, ele fica no dia que a tela mostrava (ontem, fechado). O app não sabe de que dia era; agora o aviso da troca diz loja, coluna, valor e dia, e manda lançar de novo se era do turno novo. Roteiro expedicao-numero-no-campo-na-troca.json."
+    },
+    {
+     "quando": "2027-01-01T02:49:55.922Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido em 452cba2 (250,5 foi para o dia 15). Em cde9f1c cai no dia 16, nos dois PCs."
     }
    ],
    "ref": [
