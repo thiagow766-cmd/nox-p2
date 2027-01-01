@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T22:31:18.894Z",
+ "atualizado": "2027-01-01T22:54:29.099Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -31133,11 +31133,11 @@
    "tela": "geral",
    "titulo": "Depois de atualizar, o cursor não volta ao campo em que a pessoa estava",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2027-01-01T22:20:40.087Z",
-   "atualizado": "2027-01-01T22:31:18.654Z",
+   "atualizado": "2027-01-01T22:54:28.167Z",
    "historico": [
     {
      "quando": "2027-01-01T22:20:40.087Z",
@@ -31160,6 +31160,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "O lugar do cursor é guardado uma vez por saída. T-931 passa; com o defeito de volta, falha. Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T22:54:28.167Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "b5490cb: T-931 passa (falhava na 88b3a8f) e o T-924 continua passando."
     }
    ],
    "evidencia": "versao.js, versForaDoAr: com a versão já baixada, guarda() roda duas vezes antes de a tela de fora do ar existir; a segunda guarda o lugar com o cursor já fora do campo e apaga o lugar certo.",
@@ -31171,11 +31179,11 @@
    "tela": "geral",
    "titulo": "Cópia do app que entrou com um arquivo velho fica assim até a próxima versão",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2027-01-01T22:20:40.189Z",
-   "atualizado": "2027-01-01T22:31:18.732Z",
+   "atualizado": "2027-01-01T22:54:28.245Z",
    "historico": [
     {
      "quando": "2027-01-01T22:20:40.189Z",
@@ -31198,6 +31206,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "O sw.js leva a marca (sha-256) de cada arquivo e não instala misturado; depois de 30 minutos aceita, para ninguém ficar preso. Dois casos novos no trava.cjs, defeitos plantados acusados. Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T22:54:28.245Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "b5490cb: com um arquivo velho em qualquer endereço a versão não entra, o PC trabalha, e ela entra inteira quando o site acerta. Passados 30 minutos aceita. Com a conferência desligada o caso falha. As marcas do commit batem com os arquivos."
     }
    ],
    "evidencia": "sw.js, install. Não sei se o site publicado entrega arquivo velho num endereço com ?v= que nunca foi pedido: só testei no servidor de teste.",
@@ -31209,11 +31225,11 @@
    "tela": "geral",
    "titulo": "Da versão publicada hoje para esta, com internet lenta, dois F5 seguidos ainda deixam versões misturadas",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2027-01-01T22:20:40.334Z",
-   "atualizado": "2027-01-01T22:31:18.814Z",
+   "atualizado": "2027-01-01T22:54:28.333Z",
    "historico": [
     {
      "quando": "2027-01-01T22:20:40.334Z",
@@ -31236,6 +31252,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "A página passa sozinha para a versão inteira quando a cópia do PC troca. Com 3 arquivos demorando 5 s e o app publicado instalado: um F5, 77 s; dois F5 seguidos, 82 s; lançado intacto. Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T22:54:28.333Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "b5490cb: app publicado instalado e 3 arquivos demorando 5 s: um F5, 77 s até ficar inteira; dois seguidos, 82 s; pelo ícone, 78 s, e o peso digitado na página misturada ficou. Sem laço: uma recarga por troca, também com o mesmo número no sw.js, com duas janelas e com a TV. PC novo não recarrega."
     }
    ],
    "evidencia": "O app publicado busca na rede e, se um arquivo passa de 3,5 s, usa o guardado. Vale para qualquer versão que for publicada agora, com trava ou sem.",
@@ -31247,11 +31271,11 @@
    "tela": "cadastros",
    "titulo": "Restaurar uma cópia da lista pode ser cortado pela saída do ar, sem aviso",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2027-01-01T22:20:40.416Z",
-   "atualizado": "2027-01-01T22:31:18.894Z",
+   "atualizado": "2027-01-01T22:54:28.417Z",
    "historico": [
     {
      "quando": "2027-01-01T22:20:40.416Z",
@@ -31280,6 +31304,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Restaurar, recuperar turno, abrir turno guardado e zerar passam por lendo(): a trava espera. Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T22:54:28.417Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "b5490cb: a restauração termina antes de o app sair do ar, e a volta mostra a cópia. Passam 11 roteiros de restaurar, abrir turno guardado, Novo dia, zerar e recuperar."
     }
    ],
    "evidencia": "backup.js, botão Restaurar da lista: não passa por lendo(), que já cobre o arquivo de backup (F-607).",
@@ -31291,21 +31323,95 @@
    "tela": "Cadastros",
    "titulo": "Fechar com Esc a senha da cópia, em Recuperar o turno, para as cópias automáticas até recarregar",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "verificado",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T22:31:18.573Z",
-   "atualizado": "2027-01-01T22:31:18.573Z",
+   "atualizado": "2027-01-01T22:54:28.501Z",
    "historico": [
     {
      "quando": "2027-01-01T22:31:18.573Z",
      "status": "a-validar",
      "por": "claude",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T22:54:28.501Z",
+     "de": "a-validar",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "b5490cb: Esc vale como Cancelar e as cópias automáticas continuam. Li os caminhos que esperam a senha da cópia: não achei outra espera sem fim. Senha errada mantém a janela aberta, e o limite de 5 minutos da trava vale do mesmo jeito."
     }
    ],
    "esperado": "Vale como Cancelar e as cópias automáticas continuam.",
    "evidencia": "trava.cjs, caso 'Esc na senha da cópia'; defeito plantado acusado"
+  },
+  {
+   "id": "F-617",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "A faixa de versão nova pode mostrar o número da versão que o PC já tem",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T22:54:27.825Z",
+   "atualizado": "2027-01-01T22:54:28.001Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T22:54:27.825Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T22:54:28.001Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "b5490cb: reproduzido. Só texto errado, e raro: o app costuma perguntar ao site antes."
+    }
+   ],
+   "detalhe": "Quando a cópia do PC troca com a página aberta antes de o app perguntar a versão ao site, a faixa diz \"Saiu a versão 0.29.46\" num PC que está na 0.29.46. Nesse instante as duas cópias ainda existem e o código pega a primeira da lista, que é a velha. O app atualiza certo para a 0.29.47: só o número da frase está errado.",
+   "esperado": "A faixa diz o número da versão que entrou.",
+   "obtido": "A faixa diz o número da versão antiga.",
+   "evidencia": "versao.js, controllerchange: .filter(...)[0]. Servidor de teste, com a pergunta ao site desligada por código para a troca chegar primeiro: 1 de 1.",
+   "sugestao": "Ordenar e pegar a maior versão. Provado numa cópia: a faixa passa a dizer 0.29.47."
+  },
+  {
+   "id": "F-618",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "A espera de 30 minutos das marcas não acaba se o relógio do PC voltar",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T22:54:27.917Z",
+   "atualizado": "2027-01-01T22:54:28.087Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T22:54:27.917Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T22:54:28.087Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "b5490cb: reproduzido. Precisa de relógio errado e de arquivo que nunca bate, juntos."
+    }
+   ],
+   "detalhe": "A hora da primeira recusa fica guardada no PC. Se o relógio estava adiantado e foi acertado, os 30 minutos só começam a contar quando a hora chegar na que foi guardada: com 1 dia de diferença, 24,5 horas sem atualizar e sem nuvem. Só acontece se, além disso, um arquivo continuar sem bater neste PC.",
+   "esperado": "Passados 30 minutos, a versão entra.",
+   "obtido": "Com a hora guardada 24 h à frente, faltavam 24,5 h.",
+   "evidencia": "sw.js, jaEsperou: Date.now() - j.desde. A hora adiantada foi posta por código: 1 de 1.",
+   "sugestao": "Math.abs(Date.now() - j.desde). Numa cópia a versão entrou na tentativa seguinte."
   }
  ],
  "decisoes": [
@@ -79668,15 +79774,22 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "88b3a8f: 1 de 1."
+    },
+    {
+     "quando": "2027-01-01T22:54:28.938Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "b5490cb: 1 de 1."
     }
    ],
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "88b3a8f: 1 de 1."
+    "obs": "b5490cb: 1 de 1."
    },
-   "atualizado": "2027-01-01T22:20:41.897Z",
+   "atualizado": "2027-01-01T22:54:28.938Z",
    "achados": [
     "F-591"
    ]
@@ -79708,15 +79821,22 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "88b3a8f: 1 de 1."
+    },
+    {
+     "quando": "2027-01-01T22:54:29.018Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "b5490cb: 1 de 1."
     }
    ],
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "88b3a8f: 1 de 1."
+    "obs": "b5490cb: 1 de 1."
    },
-   "atualizado": "2027-01-01T22:20:41.817Z",
+   "atualizado": "2027-01-01T22:54:29.018Z",
    "achados": [
     "F-591"
    ]
@@ -79788,15 +79908,22 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "88b3a8f: 1 de 1."
+    },
+    {
+     "quando": "2027-01-01T22:54:29.099Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "b5490cb: 1 de 1."
     }
    ],
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "88b3a8f: 1 de 1."
+    "obs": "b5490cb: 1 de 1."
    },
-   "atualizado": "2027-01-01T22:20:42.062Z",
+   "atualizado": "2027-01-01T22:54:29.099Z",
    "achados": [
     "F-591"
    ]
@@ -79854,6 +79981,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "88b3a8f: 1 de 1. Falhava no c126bab."
+    },
+    {
+     "quando": "2027-01-01T22:54:28.856Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "b5490cb: 1 de 1."
     }
    ],
    "achados": [
@@ -79863,9 +79997,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "88b3a8f: 1 de 1. Falhava no c126bab."
+    "obs": "b5490cb: 1 de 1."
    },
-   "atualizado": "2027-01-01T22:20:41.583Z"
+   "atualizado": "2027-01-01T22:54:28.856Z"
   },
   {
    "id": "T-929",
@@ -79946,6 +80080,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "88b3a8f: 1 de 1 falha; passa numa cópia com a sugestão. O cursor chega ao primeiro campo com focar; número e Tab pelo teclado."
+    },
+    {
+     "quando": "2027-01-01T22:54:28.612Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "b5490cb: 1 de 1. Falhava na 88b3a8f."
     }
    ],
    "achados": [
@@ -79953,11 +80094,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "88b3a8f: 1 de 1 falha; passa numa cópia com a sugestão. O cursor chega ao primeiro campo com focar; número e Tab pelo teclado."
+    "obs": "b5490cb: 1 de 1. Falhava na 88b3a8f."
    },
-   "atualizado": "2027-01-01T22:20:41.232Z"
+   "atualizado": "2027-01-01T22:54:28.612Z"
   },
   {
    "id": "T-932",
@@ -79972,6 +80113,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "88b3a8f: 1 de 1."
+    },
+    {
+     "quando": "2027-01-01T22:54:28.691Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "b5490cb: 1 de 1."
     }
    ],
    "achados": [
@@ -79981,9 +80129,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "88b3a8f: 1 de 1."
+    "obs": "b5490cb: 1 de 1."
    },
-   "atualizado": "2027-01-01T22:20:41.317Z"
+   "atualizado": "2027-01-01T22:54:28.691Z"
   },
   {
    "id": "T-933",
@@ -79998,6 +80146,13 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "88b3a8f: 1 de 1; com a trava da nuvem desligada, falha em 2 conferências. Ressalva: o arquivo que não chega é simulado na página, e os lançamentos entram pelas funções do app: prova o dado, não a tela."
+    },
+    {
+     "quando": "2027-01-01T22:54:28.771Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "b5490cb: 1 de 1. Ressalva: o arquivo que não chega é simulado na página, e os lançamentos entram pelas funções do app."
     }
    ],
    "achados": [
@@ -80007,9 +80162,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido com ressalva",
-    "obs": "88b3a8f: 1 de 1; com a trava da nuvem desligada, falha em 2 conferências. Ressalva: o arquivo que não chega é simulado na página, e os lançamentos entram pelas funções do app: prova o dado, não a tela."
+    "obs": "b5490cb: 1 de 1. Ressalva: o arquivo que não chega é simulado na página, e os lançamentos entram pelas funções do app."
    },
-   "atualizado": "2027-01-01T22:20:41.416Z"
+   "atualizado": "2027-01-01T22:54:28.771Z"
   }
  ],
  "teclado": {
