@@ -94,6 +94,12 @@
    "nota": "era para limpar: limpa de novo"
   },
   {
+   "pc": "sala",
+   "faz": "conferir",
+   "nota": "a sala aperta Já conferi: o aviso do fim tem de ser novo",
+   "js": "(()=>{nuvemVistas((M.disputas||[])[0].em);nuvemFaixa();return document.getElementById('nuvPede').hidden||'Conferir não sumiu depois de Já conferi'})()"
+  },
+  {
    "faz": "assentar"
   },
   {

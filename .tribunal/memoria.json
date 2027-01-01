@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T10:21:23.300Z",
+ "atualizado": "2027-01-01T10:34:09.244Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -28975,11 +28975,11 @@
    "tela": "geral",
    "titulo": "Valor apagado ou tara corrigida no app novo voltava quando um PC no app antigo, que estava sem internet, mandava tudo de novo",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T07:54:39.491Z",
-   "atualizado": "2027-01-01T10:21:23.035Z",
+   "atualizado": "2027-01-01T10:34:09.070Z",
    "historico": [
     {
      "quando": "2027-01-01T07:54:39.491Z",
@@ -29030,6 +29030,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "No 3c7982b a perda calada do relançamento acabou (T-845, T-846, T-855), e noite só com app novo não avisa à toa (T-857). Falta um caso: o apagado volta sem Conferir quando o PC que apagou recarregou (F5) e outro PC novo, que estava fora, grava mais de 30 minutos depois da última gravação do app antigo (T-851: 2 de 2 no 3c7982b, 2 de 2 no 9dd0cae). Sem os 31 min avisa; sem o F5 avisa. A janela de 30 min está no comVelho, em jtPartida. A troca tripla 104/140/104 fica aceita: pode terminar errada com todos ligados, sempre com aviso (T-856)."
+    },
+    {
+     "quando": "2027-01-01T10:34:09.070Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "T-851: o aviso valia só 30 min depois da gravação do app antigo; agora 24 h. Achado junto: a tara trocada voltava ao lado da nova quando quem trazia era outro PC novo (T-841 falhava 1 em 6 no 3c7982b; 6 de 6 agora). Limite: apagar e F5 nos segundos antes da troca volta sem aviso (semente 401439)."
     }
    ],
    "evidencia": ".tribunal/cenarios/C2-R02/apagado-nao-volta-com-pc-velho.json"
@@ -29069,11 +29077,11 @@
    "tela": "geral",
    "titulo": "Caminhão da viagem e linha do frigorífico somem ou voltam ao valor velho quando um PC no app antigo grava no meio",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T09:31:14.725Z",
-   "atualizado": "2027-01-01T10:21:23.125Z",
+   "atualizado": "2027-01-01T10:34:09.160Z",
    "historico": [
     {
      "quando": "2027-01-01T09:31:14.725Z",
@@ -29102,6 +29110,14 @@
       ]
      },
      "nota": "O caso do caminhão limpo está consertado (T-858). Ainda some calado: quando a sala já tem um dia que o app antigo não viu e recebe direto a gravação dele, o 2º caminhão some de todos os PCs (T-852, 2 de 2) e o KG corrigido volta ao velho (T-853, 2 de 2), com Conferir escondido. Causa: gravação do app antigo chega sem sid, e jtPartida dá comVelho falso; a regra nova do jtUm exige comVelho, então cai no perdeu++. O T-852 falha igual no 9dd0cae: não nasceu neste conserto."
+    },
+    {
+     "quando": "2027-01-01T10:34:09.160Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "T-852 e T-853: a versão que vinha direto do app antigo era tratada como atrasada e o valor novo do outro PC caía calado; agora fica, com aviso, se nunca passou por este PC. A simulação ganhou dia novo, intervalos de até 40 min e F5: via 19 noites com erro em 1.500 antes, 1 em 1.500 depois (sementes novas)."
     }
    ],
    "evidencia": "simvelho.cjs com listas: 18 noites com erro em 2.500 antes, 1 em 2.500 depois (com aviso); testes F-574 em teste/testes.js. Nasceu do conserto do F-572, na branch de trabalho; não foi publicado. Dois pontos já existiam com todos os PCs novos: um PC limpa o caminhão e o outro troca a loja ao mesmo tempo, sobrava a loja sem placa."
@@ -29112,11 +29128,11 @@
    "tela": "geral",
    "titulo": "PC que atualiza sem ter visto a última versão da nuvem: o que foi apagado nele volta sem aparecer em Conferir",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T10:04:57.136Z",
-   "atualizado": "2027-01-01T10:21:23.300Z",
+   "atualizado": "2027-01-01T10:34:09.243Z",
    "historico": [
     {
      "quando": "2027-01-01T10:04:57.136Z",
@@ -29137,6 +29153,14 @@
       ]
      },
      "nota": "Reproduzido 1 vez: a doca que atualiza sem ver a última versão mostra de volta o 55,5 apagado, e Conferir lista as lojas 1 e 8, mas não essa. Nada some e só ocorre no dia da atualização. Média, e não baixa: falta aviso de um peso que a pessoa tirou. Não precisa segurar a versão; basta uma frase geral na primeira troca pedindo para conferir o que foi apagado."
+    },
+    {
+     "quando": "2027-01-01T10:34:09.243Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Uma frase em Conferir por assunto quando o PC atualiza sem versão em comum com a nuvem. PC vazio não avisa."
     }
    ],
    "evidencia": "juiz-doca-velha-com-obra-propria.json quando a doca não recebe o último envio antes de cair (3 de 5 voltas com a máquina cheia). Nenhum dado some. Sem versão em comum, não dá para separar o que foi apagado aqui do que a equipe lançou e este PC nunca viu: avisar listaria todo lançamento novo. Só acontece no dia da atualização. Proposta: aceitar como está."

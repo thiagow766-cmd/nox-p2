@@ -568,13 +568,13 @@
   {
    "pc": "sala",
    "faz": "conferir",
-   "nota": "apagado que volta aparece em Conferir, nada repetido",
+   "nota": "apagado que volta aparece em Conferir; nada repetido na lista que a pessoa vê",
    "js": "(()=>{const L=nuvemDispTodas().map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu),u=new Set(L),avisa=v=>(M.disputas||[]).some(d=>d.antigo===3&&d.ficou===jtValor(v)),kgD=l=>(((expDia('2026-12-14')||{}).L||{})[l]||{}).kg,F=[11,13,15,17].filter(l=>kgD(l)!==undefined&&!avisa(kgD(l))).map(l=>'KG da loja '+l+', apagado na mesa, voltou calado');if((S.peso.L12||{}).H!==undefined&&!avisa(S.peso.L12.H))F.push('peso da loja 12, apagado na sala, voltou calado');[[11,402.5],[13,404.5],[14,405.5],[16,407.5],[17,408.5]].forEach(([l,v])=>{if((S.peso['L'+l]||{}).H!==v)F.push('peso da loja '+l+' '+(S.peso['L'+l]||{}).H+' (era '+v+')')});if(L.length!==u.size)F.push('linhas repetidas em Conferir');if(L.length>12)F.push(L.length+' linhas em Conferir');if(F.length)throw new Error(F.join(' ; ')+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
   },
   {
    "pc": "mesa",
    "faz": "conferir",
-   "nota": "apagado que volta aparece em Conferir, nada repetido",
+   "nota": "apagado que volta aparece em Conferir; nada repetido na lista que a pessoa vê",
    "js": "(()=>{const L=nuvemDispTodas().map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu),u=new Set(L),avisa=v=>(M.disputas||[]).some(d=>d.antigo===3&&d.ficou===jtValor(v)),kgD=l=>(((expDia('2026-12-14')||{}).L||{})[l]||{}).kg,F=[11,13,15,17].filter(l=>kgD(l)!==undefined&&!avisa(kgD(l))).map(l=>'KG da loja '+l+', apagado na mesa, voltou calado');if((S.peso.L12||{}).H!==undefined&&!avisa(S.peso.L12.H))F.push('peso da loja 12, apagado na sala, voltou calado');[[11,402.5],[13,404.5],[14,405.5],[16,407.5],[17,408.5]].forEach(([l,v])=>{if((S.peso['L'+l]||{}).H!==v)F.push('peso da loja '+l+' '+(S.peso['L'+l]||{}).H+' (era '+v+')')});if(L.length!==u.size)F.push('linhas repetidas em Conferir');if(L.length>12)F.push(L.length+' linhas em Conferir');if(F.length)throw new Error(F.join(' ; ')+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
   }
  ]

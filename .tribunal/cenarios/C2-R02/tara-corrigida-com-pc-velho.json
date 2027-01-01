@@ -275,9 +275,9 @@
   {
    "pc": "trabalho",
    "faz": "conferir",
-   "nota": "só a tara corrigida ficou; se a antiga chegou, Conferir mostra",
-   "js": "(()=>{const L=Object.values(M.banco||{}).flat(),v=L.filter(x=>x.cx===1.004),n=L.filter(x=>x.cx===1.014);return n.length>0&&!v.some(x=>n.some(y=>normForn(y.forn)===normForn(x.forn)))||'taras: '+JSON.stringify(L.slice(-4))})()"
+   "nota": "só a tara corrigida ficou",
+   "js": "(()=>{const L=Object.values(M.banco||{}).flat(),v=L.filter(x=>x.cx===1.004),n=L.filter(x=>x.cx===1.014);return n.length>0&&!v.some(x=>n.some(y=>normForn(y.forn)===normForn(x.forn)))||'taras lançadas: '+JSON.stringify(Object.entries(M.banco||{}).flatMap(([c,l])=>l.filter(x=>x.cx>1&&x.cx<1.1).map(x=>c+' '+x.forn+' '+x.cx+' '+x.data)))+' | '+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')})()"
   }
  ],
- "objetivo": "F-572. Tara corrigida num PC novo; o PC no app publicado manda a antiga de novo. Fica a corrigida, e Conferir mostra a que saiu. Rodar com --velha publicada."
+ "objetivo": "F-572. Tara corrigida num PC novo; o PC no app publicado pode mandar a antiga de novo. Fica só a corrigida, nunca as duas. Não prova o aviso: a antiga nem sempre chega. Rodar com --velha publicada."
 }

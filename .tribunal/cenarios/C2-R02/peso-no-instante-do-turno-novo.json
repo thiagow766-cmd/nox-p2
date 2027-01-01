@@ -197,6 +197,12 @@
    "js": "window.__puxa===2?true:'o peso não caiu no meio do recebimento: '+window.__puxa"
   },
   {
+   "pc": "casa",
+   "faz": "avisou",
+   "texto": "Histórico",
+   "nota": "a pessoa foi avisada de que o peso foi para o Histórico"
+  },
+  {
    "pc": "trabalho",
    "faz": "abrir",
    "quem": "CHEFE"
@@ -285,5 +291,6 @@
   {
    "faz": "iguais"
   }
- ]
+ ],
+ "objetivo": "F-573, no app novo. O turno novo de outro PC chega enquanto a pessoa digita um peso. O peso vai para o turno certo no Histórico, com aviso. Não roda no app publicado; lá a prova é juiz-peso-no-turno-novo-app-publicado."
 }
