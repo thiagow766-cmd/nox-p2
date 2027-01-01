@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T12:22:12.722Z",
+ "atualizado": "2027-01-01T13:03:08.010Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -29164,7 +29164,7 @@
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T10:04:57.136Z",
-   "atualizado": "2027-01-01T10:59:45.592Z",
+   "atualizado": "2027-01-01T13:03:08.009Z",
    "historico": [
     {
      "quando": "2027-01-01T10:04:57.136Z",
@@ -29201,6 +29201,12 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "7199d30: a doca que atualiza sem versão em comum mostra a frase em Conferir, e um PC vazio não recebe a frase (roteiro novo, 2 de 2; falha no 3c7982b)."
+    },
+    {
+     "quando": "2027-01-01T13:03:08.009Z",
+     "status": "verificado",
+     "por": "juiz",
+     "nota": "Cinco PCs atualizando um atrás do outro dão 12 linhas em Conferir, todas com o mesmo pedido e sem dizer qual PC. Aceito, porque é uma noite só. Uma linha por PC, com o nome do aparelho e os assuntos juntos, daria 5."
     }
    ],
    "evidencia": "juiz-doca-velha-com-obra-propria.json quando a doca não recebe o último envio antes de cair (3 de 5 voltas com a máquina cheia). Nenhum dado some. Sem versão em comum, não dá para separar o que foi apagado aqui do que a equipe lançou e este PC nunca viu: avisar listaria todo lançamento novo. Só acontece no dia da atualização. Proposta: aceitar como está."
@@ -29306,11 +29312,11 @@
    "tela": "contagem",
    "titulo": "Contagem: caminhão tirado da viagem por quem está no app antigo volta em todos os PCs, sem aviso",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T11:59:47.477Z",
-   "atualizado": "2027-01-01T12:22:12.545Z",
+   "atualizado": "2027-01-01T13:03:07.753Z",
    "historico": [
     {
      "quando": "2027-01-01T11:59:47.477Z",
@@ -29339,6 +29345,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Conferir avisa (jtApagouVelho, nuvemRetrato); F-580: loja no nome. Testes fixos e T-868/T-869 passam; simvelho: 192 de 203 apagados com aviso, antes 16 de 200."
+    },
+    {
+     "quando": "2027-01-01T13:03:07.753Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "34d06c3: o caminhão tirado no app antigo fica e Conferir mostra (T-868). Comparei 25.304 junções com e sem o sinal novo: nenhum valor muda. Limites: apagado antes de 75 s, e F-582. O texto falso é o F-581."
     }
    ],
    "ref": [
@@ -29357,11 +29371,11 @@
    "tela": "peso",
    "titulo": "Pesagem: peso apagado por quem está no app antigo volta em todos os PCs, sem aviso, mesmo com todos ligados",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T11:59:47.573Z",
-   "atualizado": "2027-01-01T12:22:12.637Z",
+   "atualizado": "2027-01-01T13:03:07.840Z",
    "historico": [
     {
      "quando": "2027-01-01T11:59:47.573Z",
@@ -29384,6 +29398,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Conferir avisa (jtApagouVelho, nuvemRetrato); F-580: loja no nome. Testes fixos e T-868/T-869 passam; simvelho: 192 de 203 apagados com aviso, antes 16 de 200."
+    },
+    {
+     "quando": "2027-01-01T13:03:07.840Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "34d06c3: o peso apagado no app antigo fica e Conferir mostra (T-869). Na simulação, 199 de 209 com mais de 2 minutos ali têm aviso; antes 13 de 211. Mesmos limites do F-578."
     }
    ],
    "ref": [
@@ -29401,11 +29423,11 @@
    "tela": "peso",
    "titulo": "Conferir mostra o peso sem dizer a loja",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "aberto",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T12:22:06.891Z",
-   "atualizado": "2027-01-01T12:22:12.722Z",
+   "atualizado": "2027-01-01T13:03:07.925Z",
    "historico": [
     {
      "quando": "2027-01-01T12:22:06.891Z",
@@ -29420,9 +29442,91 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Conferir avisa (jtApagouVelho, nuvemRetrato); F-580: loja no nome. Testes fixos e T-868/T-869 passam; simvelho: 192 de 203 apagados com aviso, antes 16 de 200."
+    },
+    {
+     "quando": "2027-01-01T13:03:07.925Z",
+     "de": "corrigido",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "O número posto depois de \"loja\" é a pré-transferência, e não a loja: na tela saiu \"Pesagem: loja 1335241\" para a loja 1 (2 de 2). Nas 157 linhas do pedido de exemplo a pré nunca é igual à loja. O teste de unidade usa a chave 3|9001, que não existe num pedido de verdade. Conserto: achar em S.recs a loja (dest) daquela pré; se não achar, dizer \"pré 1335241\". Peso lançado à mão tem pré PESO-…."
     }
    ],
    "evidencia": "jtOnde('S/peso/3|COD/H') no robô: antes sem loja, agora 'Pesagem: loja 3, PRODUTO (peso bruto)'."
+  },
+  {
+   "id": "F-581",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Conferir diz \"apagado num PC com o app antigo\" quando ninguém apagou: aquele PC só estava sem internet",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T13:03:06.620Z",
+   "atualizado": "2027-01-01T13:03:06.789Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T13:03:06.620Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T13:03:06.789Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Média: nenhum valor muda, mas o texto afirma o que não houve. Na simulação, com o PC antigo parado um tempo, 126 de 282 linhas desse tipo são falsas; com ele ligado e buscando, 36 de 320."
+    }
+   ],
+   "ref": [
+    "F-578",
+    "F-579"
+   ],
+   "detalhe": "A doca, no app publicado, fica mais de 75 segundos sem internet. A sala lança três KG. A doca lança um e volta: a gravação dela não tem os três, porque ela não os viu. O conserto do F-578 supõe que toda cópia com mais de 75 segundos foi vista.",
+   "esperado": "Não afirmar que alguém apagou.",
+   "obtido": "Três linhas com \"apagado num PC com o app antigo, e ficou; se era para apagar, apague num PC atualizado\".",
+   "evidencia": ".tribunal/cenarios/C2-R02/juiz-doca-sem-internet-nao-apagou-nada.json, último passo (3 KG, falhou em todas as rodadas no 34d06c3)",
+   "sugestao": "Texto neutro, como já é a frase de mais de 5 lugares: \"faltava num PC com o app antigo, e ficou; se alguém apagou, apague num PC atualizado\". Para reduzir as linhas: só tratar a cópia como vista se a gravação do PC antigo traz algo que apareceu primeiro nela. Não testado."
+  },
+  {
+   "id": "F-582",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Apagado no app antigo volta sem aviso quando os PCs novos ligados acabaram de recarregar (F5) ou de entrar pela nuvem",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T13:03:06.706Z",
+   "atualizado": "2027-01-01T13:03:06.870Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T13:03:06.706Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T13:03:06.870Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Limite que o coordenador já previa, agora provado no robô. Não precisa segurar a versão: nada some, e basta um PC novo com memória para avisar todos."
+    }
+   ],
+   "ref": [
+    "F-577",
+    "F-579"
+   ],
+   "detalhe": "As cópias da nuvem usadas para notar o apagado ficam só na memória. Depois de F5 em todos os PCs novos, ou com um só PC recém-entrado ligado, não há com o que comparar.",
+   "esperado": "O valor pode ficar, mas Conferir mostra.",
+   "obtido": "O 312,5 fica com Conferir escondido.",
+   "evidencia": ".tribunal/cenarios/C2-R02/juiz-f5-e-apagado-no-app-velho.json (2 de 2) e .tribunal/cenarios/C2-R02/juiz-mesa-recem-entrada-e-apagado-no-app-velho.json (2 de 2), no 34d06c3",
+   "sugestao": "Guardar no banco a última cópia inteira vista, junto com a base."
   }
  ],
  "decisoes": [
@@ -73464,6 +73568,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Com --velha publicada. Falha em 6c3c40f, passa em 89e262c."
+    },
+    {
+     "quando": "2027-01-01T13:03:07.668Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "34d06c3: 2 de 2. A preparação ficou certa em vez de tolerante: a doca grava antes, e a sala responde com a cópia inteira. Continua falhando no 6c3c40f, 2 de 2."
     }
    ],
    "achados": [
@@ -73473,9 +73584,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "Com --velha publicada. Falha em 6c3c40f, passa em 89e262c."
+    "obs": "34d06c3: 2 de 2. A preparação ficou certa em vez de tolerante: a doca grava antes, e a sala responde com a cópia inteira. Continua falhando no 6c3c40f, 2 de 2."
    },
-   "atualizado": "2027-01-01T04:44:15.862Z"
+   "atualizado": "2027-01-01T13:03:07.668Z"
   },
   {
    "id": "T-799",
@@ -74329,18 +74440,26 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Conferir não enche à toa: peso, colaborador, contagem, separador e tara em lojas diferentes, três PCs"
+    },
+    {
+     "quando": "2027-01-01T13:03:07.582Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "34d06c3: 2 de 2. Ajustado: aceita só a frase geral do F-575, no máximo uma por assunto em cada PC que atualizou, e reprova disputa de valor (conferi com uma versão mexida, que falhou)."
     }
    ],
    "achados": [
-    "F-565"
+    "F-565",
+    "F-575"
    ],
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "Conferir não enche à toa: peso, colaborador, contagem, separador e tara em lojas diferentes, três PCs"
+    "obs": "34d06c3: 2 de 2. Ajustado: aceita só a frase geral do F-575, no máximo uma por assunto em cada PC que atualizou, e reprova disputa de valor (conferi com uma versão mexida, que falhou)."
    },
-   "atualizado": "2027-01-01T05:50:45.073Z"
+   "atualizado": "2027-01-01T13:03:07.582Z"
   },
   {
    "id": "T-824",
@@ -75880,6 +75999,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "b64872a: 3 de 3 o caminhão volta calado. f379b7a: saía com aviso, 1 de 1."
+    },
+    {
+     "quando": "2027-01-01T13:03:07.324Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "34d06c3: 1 de 1. Aceito os 80 s de espera: apagado antes de 75 s fica sem aviso, limite conhecido."
     }
    ],
    "achados": [
@@ -75887,11 +76013,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "b64872a: 3 de 3 o caminhão volta calado. f379b7a: saía com aviso, 1 de 1."
+    "obs": "34d06c3: 1 de 1. Aceito os 80 s de espera: apagado antes de 75 s fica sem aviso, limite conhecido."
    },
-   "atualizado": "2027-01-01T11:59:48.118Z"
+   "atualizado": "2027-01-01T13:03:07.324Z"
   },
   {
    "id": "T-869",
@@ -75906,6 +76032,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "b64872a: 2 de 2 o peso volta calado. f379b7a: igual, 1 de 1."
+    },
+    {
+     "quando": "2027-01-01T13:03:07.411Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "34d06c3: 1 de 1. Aceito os 80 s de espera, mesmo limite."
     }
    ],
    "achados": [
@@ -75913,11 +76046,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "b64872a: 2 de 2 o peso volta calado. f379b7a: igual, 1 de 1."
+    "obs": "34d06c3: 1 de 1. Aceito os 80 s de espera, mesmo limite."
    },
-   "atualizado": "2027-01-01T11:59:48.202Z"
+   "atualizado": "2027-01-01T13:03:07.411Z"
   },
   {
    "id": "T-870",
@@ -75932,6 +76065,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "b64872a: 2 de 2. O caminhão volta, com aviso na sala e na mesa. No f379b7a ele continuava fora, também com aviso."
+    },
+    {
+     "quando": "2027-01-01T13:03:07.497Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "34d06c3: 1 de 1. Aceito o passo 17 com as duas visões. Ressalva: quando a doca não vê a retirada, o roteiro testa outro caminho; a conferência final vale nos dois."
     }
    ],
    "achados": [
@@ -75940,10 +76080,114 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": "válido",
-    "obs": "b64872a: 2 de 2. O caminhão volta, com aviso na sala e na mesa. No f379b7a ele continuava fora, também com aviso."
+    "juiz": "válido com ressalva",
+    "obs": "34d06c3: 1 de 1. Aceito o passo 17 com as duas visões. Ressalva: quando a doca não vê a retirada, o roteiro testa outro caminho; a conferência final vale nos dois."
    },
-   "atualizado": "2027-01-01T11:59:48.295Z"
+   "atualizado": "2027-01-01T13:03:07.497Z"
+  },
+  {
+   "id": "T-871",
+   "nome": "Juiz: a doca, no app publicado, fica sem internet enquanto a equipe lança, e ninguém apaga nada",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-doca-sem-internet-nao-apagou-nada.json",
+   "criado": "2027-01-01T13:03:06.982Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T13:03:06.982Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "34d06c3: 2 de 2 com três linhas falsas na tela."
+    }
+   ],
+   "achados": [
+    "F-581"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "34d06c3: 2 de 2 com três linhas falsas na tela."
+   },
+   "atualizado": "2027-01-01T13:03:06.982Z"
+  },
+  {
+   "id": "T-872",
+   "nome": "Juiz: os PCs novos recarregam (F5) e logo depois a doca, no app publicado, apaga um KG",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-f5-e-apagado-no-app-velho.json",
+   "criado": "2027-01-01T13:03:07.068Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T13:03:07.068Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "34d06c3: 2 de 2 o KG apagado fica sem aviso depois do F5 nos dois PCs novos."
+    }
+   ],
+   "achados": [
+    "F-582"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "34d06c3: 2 de 2 o KG apagado fica sem aviso depois do F5 nos dois PCs novos."
+   },
+   "atualizado": "2027-01-01T13:03:07.068Z"
+  },
+  {
+   "id": "T-873",
+   "nome": "Juiz: a mesa entra pela nuvem, a sala encerra, e a doca, no app publicado, apaga um KG",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-mesa-recem-entrada-e-apagado-no-app-velho.json",
+   "criado": "2027-01-01T13:03:07.152Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T13:03:07.152Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "34d06c3: 2 de 2 o KG apagado fica sem aviso com só a mesa recém-entrada ligada."
+    }
+   ],
+   "achados": [
+    "F-582"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "34d06c3: 2 de 2 o KG apagado fica sem aviso com só a mesa recém-entrada ligada."
+   },
+   "atualizado": "2027-01-01T13:03:07.152Z"
+  },
+  {
+   "id": "T-874",
+   "nome": "Juiz: dois PCs pesam o mesmo item, e Conferir diz a loja certa",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-conferir-diz-a-loja-do-peso.json",
+   "criado": "2027-01-01T13:03:07.237Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T13:03:07.237Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "34d06c3: 2 de 2. Peso digitado na tela: a loja do pedido é a 1, e Conferir diz loja 1335241, que é a pré-transferência."
+    }
+   ],
+   "achados": [
+    "F-580"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "34d06c3: 2 de 2. Peso digitado na tela: a loja do pedido é a 1, e Conferir diz loja 1335241, que é a pré-transferência."
+   },
+   "atualizado": "2027-01-01T13:03:07.237Z"
   }
  ],
  "teclado": {

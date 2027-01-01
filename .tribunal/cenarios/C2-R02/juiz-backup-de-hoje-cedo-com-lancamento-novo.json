@@ -1,6 +1,6 @@
 {
  "nome": "Juiz: backup de HOJE mais cedo, restaurado no app velho sem internet, com lançamentos novos por cima",
- "objetivo": "Limite do jtSegue: ele compara a quantidade, e lançamento novo cobre a falta. Rodar com --velha publicada.",
+ "objetivo": "F-558. Limite do jtSegue: ele compara a quantidade, e lançamento novo cobre a falta. A doca precisa ter visto os pesos da sala antes de restaurar: por isso ela grava um peso antes, e a sala responde com a cópia inteira, que é o que o app publicado enxerga. Rodar com --velha publicada.",
  "inicio": "2026-12-14T20:00:00-03:00",
  "ritmo": 1,
  "pcs": {
@@ -92,10 +92,41 @@
   },
   {
    "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 20,
+   "valor": 220.5,
+   "nota": "a doca grava: depois disso a sala manda a cópia inteira, que é o que o app publicado enxerga"
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "sala",
    "faz": "conferir",
-   "espera": 8000,
-   "js": "(async()=>{await nuvemPuxar();await new Promise(r=>setTimeout(r,800));return [2,3,6,7,8].every(l=>(S.peso[\"L\"+l]||{}).H===100+l+0.5)})()",
-   "nota": "a doca velha já viu os 5 pesos da sala"
+   "espera": 15000,
+   "js": "(async()=>{await nuvemPuxar(true);return (S.peso.L20||{}).H===220.5})()",
+   "nota": "a sala busca na hora: em tempo real ela só olharia a lista inteira de 3 em 3 minutos"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 9,
+   "valor": 109.5,
+   "nota": "um lançamento faz a sala mandar já, e manda a cópia inteira"
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "espera": 20000,
+   "js": "(async()=>{await nuvemPuxar();await new Promise(r=>setTimeout(r,800));return [2,3,6,7,8,9].every(l=>(S.peso[\"L\"+l]||{}).H===100+l+0.5)})()",
+   "nota": "a doca velha já viu os pesos da sala"
   },
   {
    "pc": "doca",
@@ -130,6 +161,21 @@
    "valor": 223.5
   },
   {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 24,
+   "valor": 224.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 25,
+   "valor": 225.5,
+   "nota": "faltam 7 e entram 5: a diferença fica pequena, que é o que engana a conta por quantidade"
+  },
+  {
    "faz": "esperar",
    "ms": 1200
   },
@@ -157,8 +203,8 @@
   {
    "pc": "sala",
    "faz": "conferir",
-   "js": "(()=>{const v=[1,2,3,6,7,8,21,22,23].filter(l=>!(S.peso[\"L\"+l]||{}).H);if(v.length)throw new Error(\"SUMIRAM DA SALA as lojas \"+v.join()+\" | AVISOS: \"+window.__avisos.slice(-3).join(\" // \"));return true})()",
-   "nota": "os 5 pesos da equipe continuam e os 3 da doca entraram"
+   "js": "(()=>{const v=[1,2,3,6,7,8,9,20,21,22,23,24,25].filter(l=>!(S.peso[\"L\"+l]||{}).H);if(v.length)throw new Error(\"SUMIRAM DA SALA as lojas \"+v.join()+\" | AVISOS: \"+window.__avisos.slice(-3).join(\" // \"));return true})()",
+   "nota": "os pesos da equipe continuam e os da doca entraram"
   },
   {
    "faz": "nadaSumiu"

@@ -1,6 +1,6 @@
 {
  "nome": "Juiz: sem versão em comum e sem ninguém discordar, Conferir continua vazio",
- "objetivo": "A mesa, no app publicado, grava depois que a doca saiu, então a doca atualiza sem base. Cada PC lançou em loja diferente. Conferir tem de ficar vazio. Rodar com --velha publicada.",
+ "objetivo": "F-565, F-575. A mesa, no app publicado, grava depois que a doca saiu, então a doca atualiza sem base. Cada PC lançou em loja diferente: ninguém discorda. Conferir não pode mostrar disputa de valor. A única linha aceita é a frase geral do F-575 (\"lugares que faltavam num PC vieram da nuvem quando ele atualizou\"), no máximo uma por assunto em cada PC que atualizou. Rodar com --velha publicada.",
  "pcs": {
   "sala": {},
   "doca": {
@@ -199,12 +199,14 @@
   {
    "pc": "doca",
    "faz": "conferir",
-   "js": "(()=>{const D=(M.disputas||[]);if(D.length||!document.getElementById('nuvPede').hidden)throw new Error(D.length+' em Conferir: '+D.slice(0,8).map(d=>d.onde+' ficou '+d.ficou+' saiu '+d.saiu).join(' ; ')+' | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+   "js": "(()=>{const T=(M.disputas||[]),geral=d=>d.so&&/^[^:]+: \\d+ (lugar que faltava num PC veio|lugares que faltavam num PC vieram) da nuvem quando ele atualizou\\. /.test(d.onde),D=T.filter(d=>!geral(d)),G=T.filter(geral);if(D.length||G.length>4)throw new Error(D.length+' disputa(s) de valor e '+G.length+' frase(s) gerais: '+D.concat(G).slice(0,10).map(d=>d.onde+' ficou '+d.ficou+' saiu '+d.saiu).join(' ; ')+' | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()",
+   "nota": "nenhuma disputa de valor; só a frase geral do F-575, no máximo uma por assunto em cada PC que atualizou"
   },
   {
    "pc": "sala",
    "faz": "conferir",
-   "js": "(()=>{const D=(M.disputas||[]);if(D.length||!document.getElementById('nuvPede').hidden)throw new Error(D.length+' em Conferir: '+D.slice(0,8).map(d=>d.onde+' ficou '+d.ficou+' saiu '+d.saiu).join(' ; ')+' | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+   "js": "(()=>{const T=(M.disputas||[]),geral=d=>d.so&&/^[^:]+: \\d+ (lugar que faltava num PC veio|lugares que faltavam num PC vieram) da nuvem quando ele atualizou\\. /.test(d.onde),D=T.filter(d=>!geral(d)),G=T.filter(geral);if(D.length||G.length>4)throw new Error(D.length+' disputa(s) de valor e '+G.length+' frase(s) gerais: '+D.concat(G).slice(0,10).map(d=>d.onde+' ficou '+d.ficou+' saiu '+d.saiu).join(' ; ')+' | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()",
+   "nota": "nenhuma disputa de valor; só a frase geral do F-575, no máximo uma por assunto em cada PC que atualizou"
   },
   {
    "pc": "mesa",
@@ -216,8 +218,8 @@
   {
    "pc": "sala",
    "faz": "conferir",
-   "js": "(()=>{const D=(M.disputas||[]);if(D.length||!document.getElementById('nuvPede').hidden)throw new Error(D.length+' em Conferir: '+D.slice(0,8).map(d=>d.onde+' ficou '+d.ficou+' saiu '+d.saiu).join(' ; ')+' | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()",
-   "nota": "depois de a mesa atualizar"
+   "js": "(()=>{const T=(M.disputas||[]),geral=d=>d.so&&/^[^:]+: \\d+ (lugar que faltava num PC veio|lugares que faltavam num PC vieram) da nuvem quando ele atualizou\\. /.test(d.onde),D=T.filter(d=>!geral(d)),G=T.filter(geral);if(D.length||G.length>8)throw new Error(D.length+' disputa(s) de valor e '+G.length+' frase(s) gerais: '+D.concat(G).slice(0,10).map(d=>d.onde+' ficou '+d.ficou+' saiu '+d.saiu).join(' ; ')+' | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()",
+   "nota": "depois de a mesa atualizar; nenhuma disputa de valor; só a frase geral do F-575, no máximo uma por assunto em cada PC que atualizou"
   },
   {
    "faz": "nadaSumiu"

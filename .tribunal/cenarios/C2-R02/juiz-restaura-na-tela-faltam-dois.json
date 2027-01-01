@@ -86,6 +86,13 @@
    "ms": 4000
   },
   {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 20000,
+   "js": "(async()=>{if(typeof nuvemSobeMudanca!=='function')return true;const q=((await nuvemBase('dia'))||{}).sid;NUV.fichas=NUV.fichas||{};const f=NUV.fichas.dia=NUV.fichas.dia||{};f.refaz=true;f.ut=(await nuvemBase('dia')).ut;NUV.envio.dia=(NUV.envio.dia||0)+1;await nuvemEnviar();return ((await nuvemBase('dia'))||{}).sid!==q})()",
+   "nota": "a sala manda a cópia inteira: o app publicado só enxerga essa"
+  },
+  {
    "pc": "doca",
    "faz": "conferir",
    "espera": 8000,
