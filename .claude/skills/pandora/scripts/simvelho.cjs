@@ -12,19 +12,19 @@ vm.runInContext(corte('async function nuvemAntes()', '/** Restaurou um backup'),
 const { jtPartida, jtTinha, jtTurno, jtCadastros, jtDescende, jtVersao, jtIgual, jtOnde, jtValor, jtOrdem, nuvemAnota, nuvemAntes } = vm.runInContext('({jtPartida,jtTinha,jtTurno,jtCadastros,jtDescende,jtVersao,jtIgual,jtOnde,jtValor,jtOrdem,nuvemAnota,nuvemAntes})', ctx);
 const cop = v => v === undefined ? undefined : JSON.parse(JSON.stringify(v)), DIA = '2026-12-14';
 (async () => {
-  const tipos = {}, mostra = {}; let ruim = 0, voltas = 0, apagados = 0, avisos = 0, cegos = 0;
+  const tipos = {}, mostra = {}; let ruim = 0, voltas = 0, apagados = 0, avisos = 0, cegos = 0, doVelho = 0;
   for (let s = SO || 1; s <= (SO || N); s++) {
     let x = s * 7919 + 13, ut = 10, idn = 0; const r = n => { x = (x * 1103515245 + 12345) & 0x7fffffff; return (x >> 8) % n; }, log = [];
     const S0 = { criado: 9, turno: DIA, recs: [], peso: {} }, M0 = { exp: { dias: { [DIA]: { L: {} } } }, contagem: {}, cp: [], banco: {}, disputas: [], turnoDe: '9|' + DIA }, KS = ['dia', 'cad'];
     const nuv = {}; KS.forEach(k => { const v = k === 'dia' ? S0 : M0; nuv[k] = { v: cop(v), ret: cop(v), em: 1, vv: { A: 1 }, ut, sid: 's0' }; });
     const novos = (r(3) ? ['A', 'B'] : ['A', 'B', 'C']).map(id => ({ id, v: { dia: cop(S0), cad: cop(M0) }, b: { dia: { v: cop(S0), vv: { A: 1 }, cv: { A: 1 }, ut, sid: 's0' }, cad: { v: cop(M0), vv: { A: 1 }, cv: { A: 1 }, ut, sid: 's0' } }, env: {}, antes: {}, dev: { dia: 0, cad: 0 }, deve: {} }));
-    const V = { id: 'V', v: { dia: cop(S0), cad: cop(M0) }, vi: { dia: 1, cad: 1 }, env: {} };
+    const VS = (r(4) ? ['V'] : ['V', 'W']).map(id => ({ id, v: { dia: cop(S0), cad: cop(M0) }, vi: { dia: 1, cad: 1 }, env: {} })), viu = new Set();   // W: um segundo PC no app publicado
     const vvDe = f => f.vv || { velho: f.ut };
     const recebe = async (p, fim) => {
       const vai = KS.filter(k => p.b[k].ut !== nuv[k].ut && (fim || r(6))).map(k => ({ k, t: cop(nuv[k].v), vv: vvDe(nuv[k]), ut: nuv[k].ut, sid: nuv[k].sid, B: p.b[k] })); if (!vai.length) return;
       ctx.NUV.antes = p.antes; await nuvemAnota(vai.map(f => [f.k, cop(f.B.aqui || f.B.v), cop(p.v[f.k]), cop(p.v[f.k])])); const antes = await nuvemAntes(), de = f => jtPartida(f.B, f.vv, f.sid && f.ut, p.v[f.k], f.k === 'dia' ? 'S' : 'M'), xx = f => ({ b: cop(de(f).b), t: cop(f.t), antes, confia: de(f).confia, comVelho: de(f).comVelho, veioVelho: de(f).veioVelho, aberto: [DIA], hist: [] });
       const Q = vai.map(f => f.k === 'dia' ? jtTurno(Object.assign(xx(f), { m: cop(p.v.dia) })) : jtCadastros(Object.assign(xx(f), { m: cop(p.v.cad), data: [] }))), D = [], ch = d => d.p + '|' + jtValor(d.ficou) + '|' + jtValor(d.saiu);
-      vai.forEach((f, i) => { p.v[f.k] = cop(Q[i].v); });
+      vai.forEach((f, i) => { p.v[f.k] = cop(Q[i].v); if (f.k === 'dia') Object.keys(f.t.peso).forEach(l => viu.add('P' + l.slice(1))); });
       vai.forEach((f, i) => Q[i].disputas.forEach(d => { let id = d.antigo > 1 ? 'v' + ch(d) : p.id + (++idn); if (d.antigo > 1 && (p.v.cad.disputas || []).concat(D).some(y => y.id === id)) return; const o = jtOnde(d.p); if (o) D.push({ id, em: String(100000 + ++idn), onde: o, ficou: jtValor(d.ficou), saiu: jtValor(d.saiu), antigo: d.antigo, lugar: d.p }); }));
       if (D.length) { p.v.cad.disputas = jtOrdem({ disputas: (p.v.cad.disputas || []).concat(D) }).disputas; p.env.cad = 1; }
       if (SO) vai.forEach((f, i) => { const g = o => o ? Object.keys(f.k === 'dia' ? o.peso : ((o.exp.dias[DIA] || {}).L || {})).map(l => l.replace('L', '') + ':' + Object.values((f.k === 'dia' ? o.peso : o.exp.dias[DIA].L)[l])[0]).filter(t => !/^1\d\d:/.test(t)).join(' ') : '-'; log.push('      ' + f.k + ' base[' + g(f.B.v) + '] da nuvem[' + g(f.t) + '] ficou[' + g(Q[i].v) + '] confia ' + jtDescende(f.B.cv || f.B.vv, f.vv)); });
@@ -34,25 +34,26 @@ const cop = v => v === undefined ? undefined : JSON.parse(JSON.stringify(v)), DI
     };
     const manda = async (p, fim) => { for (const k of KS) { if (!p.env[k]) continue; for (let i = 0; i < 4; i++) { if (nuv[k].ut !== p.b[k].ut) { await recebe(p, true); continue; } const B = p.b[k], v = p.v[k]; delete p.env[k]; if (jtIgual(v, B.v)) break;
       const vv = jtVersao(B.vv, null, p.id), miudo = B.sid && r(8); nuv[k] = { v: cop(v), ret: miudo ? nuv[k].ret : cop(v), em: miudo ? nuv[k].em : ++ut, vv, ut: ++ut, sid: miudo ? B.sid : 's' + ut }; ctx.NUV.antes = p.antes; await nuvemAnota([[k, B.v, cop(v), cop(v)], [k, B.aqui, cop(v), cop(v)]]); p.b[k] = { v: cop(v), aqui: cop(v), vv, cv: undefined, ut: nuv[k].ut, sid: nuv[k].sid, tinha: cop(jtTinha(B, null, '', v, k === 'dia' ? 'S' : 'M', true)) }; log.push(p.id + ' manda ' + k + (miudo ? '' : ' inteiro')); break; } } };
-    const vRecebe = () => KS.forEach(k => { if (V.env[k] || nuv[k].em <= V.vi[k]) return; V.v[k] = cop(nuv[k].ret); V.vi[k] = nuv[k].em; log.push('V recebe ' + k); });
-    const vManda = () => KS.forEach(k => { if (!V.env[k]) return; nuv[k] = { v: cop(V.env[k]), ret: cop(V.env[k]), em: ++ut, vv: null, ut: ++ut, sid: '' }; V.vi[k] = nuv[k].em; delete V.env[k]; log.push('V manda ' + k); });
+    const vRecebe = V => KS.forEach(k => { if (V.env[k] || nuv[k].em <= V.vi[k]) return; V.v[k] = cop(nuv[k].ret); V.vi[k] = nuv[k].em; log.push(V.id + ' recebe ' + k); });
+    const vManda = V => KS.forEach(k => { if (!V.env[k]) return; nuv[k] = { v: cop(V.env[k]), ret: cop(V.env[k]), em: ++ut, vv: null, ut: ++ut, sid: '' }; V.vi[k] = nuv[k].em; delete V.env[k]; log.push(V.id + ' manda ' + k); });
     const H = {}, cel = (p, c, cria) => { const l = c.slice(1); if (c[0] === 'P') { const o = p.v.dia.peso; if (cria) return o['L' + l] = o['L' + l] || {}; return o['L' + l] || {}; } const e = p.v.cad.exp.dias, d = e[DIA] = e[DIA] || { L: {} }; if (cria) return d.L[l] = d.L[l] || {}; return d.L[l] || {}; }, cp = c => c[0] === 'P' ? 'H' : 'kg', le = (p, c) => cel(p, c)[cp(c)];
-    const poe = (p, c, v) => { const o = cel(p, c, true), era = o[cp(c)]; if (v === undefined) { delete o[cp(c)]; if (c[0] === 'K' && !Object.keys(o).length) delete p.v.cad.exp.dias[DIA].L[c.slice(1)]; } else o[cp(c)] = v; const k = c[0] === 'P' ? 'dia' : 'cad'; if (p === V) KS.forEach(q => { V.env[q] = cop(V.v[q]); }); else p.env[k] = 1; H[c] = H[c] || []; H[c].push({ p: p.id, v, era }); log.push(p.id + ' ' + (v === undefined ? 'APAGA ' : 'LANÇA ') + c + ' ' + (v === undefined ? '(era ' + era + ')' : v)); };
-    const passo = async n => { for (let i = 0; i < n; i++) { const q = r(novos.length + 1); if (q === novos.length) { if (r(2)) vRecebe(); else vManda(); } else if (r(2)) await recebe(novos[q]); else await manda(novos[q]); } };
+    const poe = (p, c, v) => { const o = cel(p, c, true), era = o[cp(c)]; if (v === undefined) { delete o[cp(c)]; if (c[0] === 'K' && !Object.keys(o).length) delete p.v.cad.exp.dias[DIA].L[c.slice(1)]; } else o[cp(c)] = v; const k = c[0] === 'P' ? 'dia' : 'cad'; if (VS.includes(p)) KS.forEach(q => { p.env[q] = cop(p.v[q]); }); else p.env[k] = 1; H[c] = H[c] || []; H[c].push({ p: p.id, v, era }); log.push(p.id + ' ' + (v === undefined ? 'APAGA ' : 'LANÇA ') + c + ' ' + (v === undefined ? '(era ' + era + ')' : v)); };
+    const passo = async n => { for (let i = 0; i < n; i++) { const q = r(novos.length + 1); if (q === novos.length) { const V = VS[r(VS.length)]; if (r(2)) vRecebe(V); else vManda(V); } else if (r(2)) await recebe(novos[q]); else await manda(novos[q]); } };
     let n = 10;
-    for (let i = 0; i < 9; i++) { const c = (r(2) ? 'P' : 'K') + (n++), a = novos[r(novos.length)], b = novos[r(novos.length)], t = r(5); poe(a, c, n + 300.5); await passo(1 + r(7)); if (r(2)) { poe(V, 'P' + (100 + n), n + 100.5); await passo(1 + r(4)); }
+    for (let i = 0; i < 9; i++) { const c = (r(2) ? 'P' : 'K') + (n++), a = novos[r(novos.length)], b = novos[r(novos.length)], t = r(5); poe(a, c, n + 300.5); await passo(1 + r(7)); if (r(2)) { const V = VS[r(VS.length)]; poe(V, 'P' + (100 + n), n + 100.5); await passo(1 + r(4)); }
       if (t === 0) { if (le(a, c) !== undefined) poe(a, c, undefined); } else if (t === 1) { if (le(b, c) !== undefined) poe(b, c, n + 400.5); } else if (t === 2) { if (le(a, c) !== undefined) poe(a, c, undefined); if (a !== b) { poe(b, c, n + 400.5); } } else if (t === 3) { if (le(a, c) !== undefined) poe(a, c, undefined); await passo(1 + r(5)); if (r(2) && le(a, c) === undefined) poe(a, c, n + 300.5); }
       await passo(1 + r(6)); }
-    vRecebe(); vManda(); for (let i = 0; i < 8; i++) { for (const p of novos) { await recebe(p, true); Object.assign(p.env, p.deve); p.deve = {}; await manda(p, true); } vRecebe(); }
+    VS.forEach(V => { vRecebe(V); vManda(V); }); for (let i = 0; i < 8; i++) { for (const p of novos) { await recebe(p, true); Object.assign(p.env, p.deve); p.deve = {}; await manda(p, true); } VS.forEach(vRecebe); }
     const E = [], A = novos[0], L = (A.v.cad.disputas || []), visto = (c, v) => L.some(d => d.lugar && d.lugar.endsWith((c[0] === 'P' ? '/L' : '/') + c.slice(1) + '/' + cp(c)) && (d.ficou === jtValor(v) || d.saiu === jtValor(v)));
     novos.slice(1).forEach(p => { if (!jtIgual(p.v.dia, A.v.dia) || !jtIgual(p.v.cad, A.v.cad)) E.push('PCs diferentes'); });
     avisos += L.length;
     for (const c in H) { const h = H[c], u = h[h.length - 1], f = le(A, c), vel = h.slice(0, -1).map(y => y.v).filter(y => y !== undefined); if (u.v === undefined) apagados++; if (jtIgual(f, u.v)) continue;
+      if (VS.some(V => V.id === u.p) && !viu.has(c)) { doVelho++; continue; }   // um PC velho gravou por cima do outro antes de alguém ler: perda do app publicado
       const cego = u.v !== undefined && u.era === undefined && h.length > 1 && h[h.length - 2].p !== u.p; let e;   // lançou sem ter visto o que o outro já tinha lançado: dois valores ao mesmo tempo, os dois vão para Conferir (F-552)
       if (cego && visto(c, u.v)) { cegos++; continue; }
       if (u.v === undefined) { voltas++; e = visto(c, f) ? '' : 'apagado voltou calado'; } else if (f === undefined) e = 'LANÇAMENTO SUMIU' + (visto(c, u.v) ? '' : ' CALADO') ; else e = 'corrigido voltou ao velho' + (visto(c, u.v) ? '' : ' CALADO') ;
       if (e) E.push(e + ' ' + c); }
     const u = [...new Set(E.map(e => e.replace(/ [PK]\d+$/, '')))]; if (u.length) ruim++; u.forEach(t => { tipos[t] = (tipos[t] || 0) + 1; if (!mostra[t] || SO) { mostra[t] = 1; console.log('semente', s, '[' + E.join(' + ') + ']' + (SO ? '\n   ' + log.join('\n   ') : '')); } });
   }
-  console.log('noites', SO ? 1 : N, '| erradas', ruim, JSON.stringify(tipos), '| apagados', apagados, 'dos quais voltaram', voltas, '| dois ao mesmo tempo, com aviso', cegos, '| avisos por noite', (avisos / (SO ? 1 : N)).toFixed(1)); process.exit(ruim ? 1 : 0);
+  console.log('noites', SO ? 1 : N, '| erradas', ruim, JSON.stringify(tipos), '| apagados', apagados, 'dos quais voltaram', voltas, '| dois ao mesmo tempo, com aviso', cegos, '| perdidos entre dois PCs velhos', doVelho, '| avisos por noite', (avisos / (SO ? 1 : N)).toFixed(1)); process.exit(ruim ? 1 : 0);
 })();
