@@ -1,0 +1,318 @@
+{
+ "nome": "Juiz: ajuste em lote com uma loja escolhida, no meio de outras ações",
+ "objetivo": "Pelo teclado. Com a loja 2 escolhida, o + passo só pode mexer na loja 2: depois de mudança de outro PC, de Ctrl+Z, de trocar de aba e de trocar o produto marcado. Sem nada marcado, o lote seguinte começa em todas, e a barra mostra.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "triagem"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{window.__aj=c=>Object.entries(dec(c).aj||{}).map(([l,o])=>l+':'+o.d).join(' ');const L=itens(true).filter(x=>x.tipo==='peso'&&x.lojas['2']&&Object.keys(x.lojas).length>2);if(L.length<2)return 'só '+L.length+' produto(s) de peso para a loja 2';window.__A=L[0].cod;window.__B=L[1].cod;return true})()",
+   "nota": "dois produtos de peso que vão para a loja 2 e outras"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.querySelector('[data-mk=\"'+window.__A+'\"]');e.focus();return document.activeElement===e})()",
+   "nota": "cursor na caixa do produto A (chegar a ela não é o que se testa)"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Space"
+  },
+  {
+   "faz": "esperar",
+   "ms": 400
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#ltLoja"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "2"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.getElementById('ltLoja').value==='2'?true:document.getElementById('ltLoja').value",
+   "nota": "loja 2 escolhida pelo teclado"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.querySelector('#lote [data-lt][data-v=\"+\"]');e.focus();return document.activeElement===e})()",
+   "nota": "cursor no + passo"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 700
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const r=[document.getElementById('lote').hidden?'sem barra':document.getElementById('ltLoja').value,window.__aj(window.__A),window.__aj(window.__B)].join(' | ');return r==='2 | 2:100 | '?true:r})()",
+   "nota": "primeiro ajuste só na loja 2"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{S.resp='MESA1';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa muda outra coisa entre um ajuste e outro"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "S.resp==='MESA1'",
+   "espera": 30000,
+   "nota": "a mudança da mesa entrou na sala"
+  },
+  {
+   "faz": "esperar",
+   "ms": 600
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.querySelector('#lote [data-lt][data-v=\"+\"]');e.focus();return document.activeElement===e})()",
+   "nota": "cursor no + passo"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 700
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const r=[document.getElementById('lote').hidden?'sem barra':document.getElementById('ltLoja').value,window.__aj(window.__A),window.__aj(window.__B)].join(' | ');return r==='2 | 2:200 | '?true:r})()",
+   "nota": "mudança da mesa no meio: o segundo ajuste também só na loja 2"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Control+z"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const r=[document.getElementById('lote').hidden?'sem barra':document.getElementById('ltLoja').value,window.__aj(window.__A),window.__aj(window.__B)].join(' | ');return r==='2 | 2:100 | '?true:r})()",
+   "nota": "Ctrl+Z tira só o último ajuste, e a loja continua escolhida"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.querySelector('#lote [data-lt][data-v=\"+\"]');e.focus();return document.activeElement===e})()",
+   "nota": "cursor no + passo"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 700
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const r=[document.getElementById('lote').hidden?'sem barra':document.getElementById('ltLoja').value,window.__aj(window.__A),window.__aj(window.__B)].join(' | ');return r==='2 | 2:200 | '?true:r})()",
+   "nota": "depois do Ctrl+Z, só na loja 2"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.querySelector('#tabs [data-tab=\"peso\"]');e.focus();return document.activeElement===e})()",
+   "nota": "aba Peso"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 600
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.querySelector('#lote [data-lt][data-v=\"+\"]');e.focus();return document.activeElement===e})()",
+   "nota": "cursor no + passo"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 700
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const r=[document.getElementById('lote').hidden?'sem barra':document.getElementById('ltLoja').value,window.__aj(window.__A),window.__aj(window.__B)].join(' | ');return r==='2 | 2:300 | '?true:r})()",
+   "nota": "depois de trocar de aba, só na loja 2"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.querySelector('[data-mk=\"'+window.__B+'\"]');e.focus();return document.activeElement===e})()",
+   "nota": "cursor na caixa do produto B (chegar a ela não é o que se testa)"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Space"
+  },
+  {
+   "faz": "esperar",
+   "ms": 400
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.querySelector('[data-mk=\"'+window.__A+'\"]');e.focus();return document.activeElement===e})()",
+   "nota": "cursor na caixa do produto A (chegar a ela não é o que se testa)"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Space"
+  },
+  {
+   "faz": "esperar",
+   "ms": 400
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.querySelector('#lote [data-lt][data-v=\"+\"]');e.focus();return document.activeElement===e})()",
+   "nota": "cursor no + passo"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 700
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const r=[document.getElementById('lote').hidden?'sem barra':document.getElementById('ltLoja').value,window.__aj(window.__A),window.__aj(window.__B)].join(' | ');return r==='2 | 2:300 | 2:100'?true:r})()",
+   "nota": "marca o segundo e desmarca o primeiro: a loja continua, e só o segundo muda"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.querySelector('[data-mk=\"'+window.__B+'\"]');e.focus();return document.activeElement===e})()",
+   "nota": "cursor na caixa do produto B (chegar a ela não é o que se testa)"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Space"
+  },
+  {
+   "faz": "esperar",
+   "ms": 400
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.getElementById('lote').hidden",
+   "nota": "nada marcado: a barra some"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.querySelector('[data-mk=\"'+window.__A+'\"]');e.focus();return document.activeElement===e})()",
+   "nota": "cursor na caixa do produto A (chegar a ela não é o que se testa)"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Space"
+  },
+  {
+   "faz": "esperar",
+   "ms": 400
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const r=[document.getElementById('lote').hidden?'sem barra':document.getElementById('ltLoja').value,window.__aj(window.__A),window.__aj(window.__B)].join(' | ');return r==='* | 2:300 | 2:100'?true:r})()",
+   "nota": "lote novo começa em todas, e a barra mostra isso"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{window.__aj=c=>Object.entries(dec(c).aj||{}).map(([l,o])=>l+':'+o.d).join(' ');const L=itens(true).filter(x=>x.tipo==='peso'&&x.lojas['2']&&Object.keys(x.lojas).length>2),r=window.__aj(L[0].cod)+' | '+window.__aj(L[1].cod);return r==='2:300 | 2:100'?true:r})()",
+   "nota": "na mesa também, só a loja 2"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

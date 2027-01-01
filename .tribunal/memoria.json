@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T18:57:58.156Z",
+ "atualizado": "2027-01-01T19:02:45.766Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -30530,11 +30530,11 @@
    "tela": "expedicao",
    "titulo": "Lançar por colaborador: a mudança de outro PC troca a pessoa escolhida e deixa o texto pronto, e os itens vão para o nome errado",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T18:43:17.695Z",
-   "atualizado": "2027-01-01T18:57:58.156Z",
+   "atualizado": "2027-01-01T19:02:45.111Z",
    "historico": [
     {
      "quando": "2027-01-01T18:43:17.695Z",
@@ -30569,6 +30569,14 @@
      "status": "corrigido",
      "por": "claude",
      "nota": "A parte da segurança é o S-025, corrigida junto."
+    },
+    {
+     "quando": "2027-01-01T19:02:45.111Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "a0faac7: T-918 passa (falhava no eaa6594): fica a pessoa escolhida; se ela saiu da equipe, nada é lançado e o aviso pede para escolher. T-917 refeito também passa."
     }
    ],
    "ref": [
@@ -30586,11 +30594,11 @@
    "tela": "seguranca",
    "titulo": "Segurança e login: ponto achado e corrigido antes de publicar (detalhe no privado)",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T18:43:17.779Z",
-   "atualizado": "2027-01-01T18:57:34.240Z",
+   "atualizado": "2027-01-01T19:02:45.189Z",
    "historico": [
     {
      "quando": "2027-01-01T18:43:17.779Z",
@@ -30613,6 +30621,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2027-01-01T19:02:45.189Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "(nota no relatório privado)"
     }
    ],
    "ref": [
@@ -30625,11 +30641,11 @@
    "tela": "triagem",
    "titulo": "Triagem: ajuste em lote com uma loja escolhida volta para 'todas' depois do primeiro ajuste, e o segundo vai para todas as lojas",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T18:57:34.016Z",
-   "atualizado": "2027-01-01T18:57:34.092Z",
+   "atualizado": "2027-01-01T19:02:45.270Z",
    "historico": [
     {
      "quando": "2027-01-01T18:57:34.016Z",
@@ -30644,6 +30660,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "loteLj guarda a loja enquanto houver produto marcado; desmarcou tudo, volta para todas. Roteiro triagem-ajuste-em-lote-so-na-loja falha no eaa6594 e passa agora."
+    },
+    {
+     "quando": "2027-01-01T19:02:45.270Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "a0faac7: T-920 passa, e falha no eaa6594 por mim também. Tentativas de furar, todas certas, em roteiro próprio: mudança de outro PC entre dois ajustes, Ctrl+Z, troca de aba, marcar outro produto e desmarcar o primeiro. Só a loja 2 muda, nos dois PCs. Sem nada marcado, o lote seguinte começa em todas e a barra mostra isso: aceito."
     }
    ],
    "evidencia": ".tribunal/cenarios/C2-R02/triagem-ajuste-em-lote-so-na-loja.json falha no eaa6594",
@@ -78791,18 +78815,26 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "eaa6594: 1 de 1. Ressalva: confere os textos, mas não as escolhas ao lado deles (colaborador e a da pessoa nova); foi por aí que passaram o F-602 e o S-025."
+    },
+    {
+     "quando": "2027-01-01T19:02:45.356Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "a0faac7: 1 de 1. Refeito: agora confere o colaborador escolhido; a escolha da pessoa nova fica no roteiro privado."
     }
    ],
    "achados": [
-    "F-599"
+    "F-599",
+    "F-602"
    ],
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "eaa6594: 1 de 1. Ressalva: confere os textos, mas não as escolhas ao lado deles (colaborador e a da pessoa nova); foi por aí que passaram o F-602 e o S-025."
+    "juiz": "válido",
+    "obs": "a0faac7: 1 de 1. Refeito: agora confere o colaborador escolhido; a escolha da pessoa nova fica no roteiro privado."
    },
-   "atualizado": "2027-01-01T18:48:11.452Z"
+   "atualizado": "2027-01-01T19:02:45.356Z"
   },
   {
    "id": "T-918",
@@ -78817,6 +78849,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "eaa6594: falha 1 de 1, nos dois jeitos."
+    },
+    {
+     "quando": "2027-01-01T19:02:45.607Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "a0faac7: 1 de 1; falhava no eaa6594."
     }
    ],
    "achados": [
@@ -78824,11 +78863,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "eaa6594: falha 1 de 1, nos dois jeitos."
+    "obs": "a0faac7: 1 de 1; falhava no eaa6594."
    },
-   "atualizado": "2027-01-01T18:48:11.657Z"
+   "atualizado": "2027-01-01T19:02:45.607Z"
   },
   {
    "id": "T-919",
@@ -78843,6 +78882,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "eaa6594: 1 de 1. As duas primeiras falhas eram do roteiro (o nome comprido quebra em duas linhas e a seta parava antes); acertei a ordem das teclas, não a conferência."
+    },
+    {
+     "quando": "2027-01-01T19:02:45.685Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "eaa6594 e a0faac7, 1 de 1 cada."
     }
    ],
    "achados": [
@@ -78852,9 +78898,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "eaa6594: 1 de 1. As duas primeiras falhas eram do roteiro (o nome comprido quebra em duas linhas e a seta parava antes); acertei a ordem das teclas, não a conferência."
+    "obs": "eaa6594 e a0faac7, 1 de 1 cada."
    },
-   "atualizado": "2027-01-01T18:53:35.809Z"
+   "atualizado": "2027-01-01T19:02:45.685Z"
   },
   {
    "id": "T-920",
@@ -78869,15 +78915,25 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Falha no eaa6594. Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T19:02:45.439Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "a0faac7: 1 de 1; falha no eaa6594 (100 kg em 10 lojas a mais). Escolha e ajuste pelo teclado."
     }
    ],
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Falha no eaa6594. Falta o Juiz."
+    "juiz": "válido",
+    "obs": "a0faac7: 1 de 1; falha no eaa6594 (100 kg em 10 lojas a mais). Escolha e ajuste pelo teclado."
    },
-   "atualizado": "2027-01-01T18:57:34.317Z"
+   "atualizado": "2027-01-01T19:02:45.439Z",
+   "achados": [
+    "F-603"
+   ]
   },
   {
    "id": "T-921",
@@ -78892,15 +78948,51 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Falha no eaa6594. Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T19:02:45.521Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "a0faac7: 1 de 1; falha no eaa6594 (marcou crachás de 2 lojas que ninguém pediu). Chega aos campos com focar: prova a escolha, não a navegação."
     }
    ],
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Falha no eaa6594. Falta o Juiz."
+    "juiz": "válido",
+    "obs": "a0faac7: 1 de 1; falha no eaa6594 (marcou crachás de 2 lojas que ninguém pediu). Chega aos campos com focar: prova a escolha, não a navegação."
    },
-   "atualizado": "2027-01-01T18:57:34.398Z"
+   "atualizado": "2027-01-01T19:02:45.521Z",
+   "achados": [
+    "F-602"
+   ]
+  },
+  {
+   "id": "T-922",
+   "nome": "Juiz: ajuste em lote com uma loja escolhida, no meio de outras ações",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-ajuste-em-lote-a-loja-continua-escolhida.json",
+   "criado": "2027-01-01T19:02:45.766Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T19:02:45.766Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "a0faac7: 1 de 1; falha no eaa6594. Ajustes, Ctrl+Z e aba pelo teclado; chega às caixas com focar."
+    }
+   ],
+   "achados": [
+    "F-603"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "a0faac7: 1 de 1; falha no eaa6594. Ajustes, Ctrl+Z e aba pelo teclado; chega às caixas com focar."
+   },
+   "atualizado": "2027-01-01T19:02:45.766Z"
   }
  ],
  "teclado": {
