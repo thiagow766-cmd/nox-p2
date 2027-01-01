@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T02:57:46.236Z",
+ "atualizado": "2027-01-01T03:16:26.206Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -25474,17 +25474,25 @@
    "tela": "seguranca",
    "titulo": "Nuvem fica parada quando o relógio do PC é acertado para trás ou quando uma conexão nunca responde",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "verificado",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2026-12-27T12:02:59.581Z",
-   "atualizado": "2026-12-27T12:02:59.581Z",
+   "atualizado": "2027-01-01T03:04:32.581Z",
    "historico": [
     {
      "quando": "2026-12-27T12:02:59.581Z",
      "status": "a-validar",
      "por": "claude",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T03:04:32.581Z",
+     "de": "a-validar",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido no publicado com roteiro meu e curto, só com o relógio 30 min para trás (juiz-relogio-para-tras): o lançamento não sai do PC. O sorteio 101 nº 11 também perde 1 lançamento no publicado. Os dois passam em 4b30c2a. Ressalva: o prazo de 90 s para conexão que nunca responde foi lido no código, não rodado."
     }
    ],
    "evidencia": "Turno sorteado (semente 101, nº 11). As esperas usavam a hora do PC e os pedidos não tinham prazo. Consertado na branch em 27/12.",
@@ -25496,11 +25504,11 @@
    "tela": "seguranca",
    "titulo": "Nuvem: acesso (1)",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "aberto",
    "origem": "redteam",
    "rodada": "C2-R02",
    "criado": "2026-12-27T12:13:41.791Z",
-   "atualizado": "2026-12-27T14:13:42.346Z",
+   "atualizado": "2027-01-01T03:12:21.695Z",
    "historico": [
     {
      "quando": "2026-12-27T12:13:41.791Z",
@@ -25513,6 +25521,14 @@
      "status": "a-validar",
      "por": "claude",
      "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2027-01-01T03:12:21.695Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "(nota no relatório privado)"
     }
    ]
   },
@@ -25522,11 +25538,11 @@
    "tela": "seguranca",
    "titulo": "Nuvem: acesso (2)",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "redteam",
    "rodada": "C2-R02",
    "criado": "2026-12-27T12:14:04.775Z",
-   "atualizado": "2026-12-27T13:54:16.613Z",
+   "atualizado": "2027-01-01T03:12:21.780Z",
    "historico": [
     {
      "quando": "2026-12-27T12:14:04.775Z",
@@ -25541,6 +25557,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2027-01-01T03:12:21.780Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "(nota no relatório privado)"
     }
    ]
   },
@@ -25550,11 +25574,11 @@
    "tela": "geral",
    "titulo": "Nuvem: formato dos dados",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "redteam",
    "rodada": "C2-R02",
    "criado": "2026-12-27T12:14:22.859Z",
-   "atualizado": "2026-12-27T13:54:16.450Z",
+   "atualizado": "2027-01-01T03:12:21.867Z",
    "historico": [
     {
      "quando": "2026-12-27T12:14:22.859Z",
@@ -25567,6 +25591,14 @@
      "de": "a-validar",
      "status": "corrigido",
      "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2027-01-01T03:12:21.867Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
      "rodada": "C2-R02",
      "nota": "(nota no relatório privado)"
     }
@@ -25582,7 +25614,7 @@
    "origem": "redteam",
    "rodada": "C2-R02",
    "criado": "2026-12-27T12:14:47.378Z",
-   "atualizado": "2026-12-27T14:13:42.454Z",
+   "atualizado": "2027-01-01T03:12:21.952Z",
    "historico": [
     {
      "quando": "2026-12-27T12:14:47.378Z",
@@ -25594,6 +25626,12 @@
      "quando": "2026-12-27T14:13:42.454Z",
      "status": "a-validar",
      "por": "claude",
+     "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2027-01-01T03:12:21.952Z",
+     "status": "a-validar",
+     "por": "juiz",
      "nota": "(nota no relatório privado)"
     }
    ]
@@ -26073,11 +26111,11 @@
    "tela": "geral",
    "titulo": "Conferir (dois PCs mudaram o mesmo lugar): mostra '…' no lugar do que saiu, texto cru da nota com várias linhas e peso com ponto no lugar da vírgula",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-27T14:57:19.895Z",
-   "atualizado": "2026-12-27T15:30:06.919Z",
+   "atualizado": "2027-01-01T03:10:42.256Z",
    "historico": [
     {
      "quando": "2026-12-27T14:57:19.895Z",
@@ -26092,6 +26130,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "lista Conferir com virgula, lugar certo e sem codigo da linha; teste automatico"
+    },
+    {
+     "quando": "2027-01-01T03:10:42.256Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "O teste automático novo da lista Conferir falha no código c288e3a (206.4 com ponto, texto cru de várias linhas) e passa em 4b30c2a (206,4; lugar certo). Ressalva: não vi a lista na tela; conferi as funções que escrevem o texto."
     }
    ],
    "detalhe": "'Contagem 14/12: ficou …, o outro era …' não diz o que se perdeu. 'Expedição 14/12, loja 1 (nota): ficou Memória do app 14/12/2026 Lote 1: LING TOSCANA…' é texto que o app escreveu, ninguém digitou. 'ficou 104.2, o outro era 203.08': ponto no lugar da vírgula, e nenhum dos dois é o certo (era a soma). Duas pessoas pesando duas lojas deixam 'Conferir 4 lançamentos', nenhum deles uma disputa de verdade.",
@@ -26145,11 +26191,11 @@
    "tela": "geral",
    "titulo": "Nuvem: com cinco aparelhos em uso as leituras passam do que cabe num turno de 8 horas do plano grátis (128 por minuto; cabem 104)",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-27T14:57:20.092Z",
-   "atualizado": "2026-12-27T17:48:45.865Z",
+   "atualizado": "2027-01-01T03:10:42.341Z",
    "historico": [
     {
      "quando": "2026-12-27T14:57:20.092Z",
@@ -26170,6 +26216,14 @@
      "status": "corrigido",
      "por": "claude",
      "nota": "Correção da nota anterior: a lista inteira continua de 3 em 3 minutos. Com 5 minutos os outros aparelhos demoravam a ver o que um PC com o app antigo lançou (turno 2 falhava 5 de 9; com 3 minutos, 17 de 18 e depois 11 de 12 sem perda). Medida final: 65 leituras por minuto com 5 aparelhos."
+    },
+    {
+     "quando": "2027-01-01T03:10:42.341Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Turno 12 medido de novo: 65 leituras no minuto em 452cba2, contra o teto de 104; passa em cde9f1c (b3). Ressalvas: no código c288e3a minha medição deu 91 e não os 128 do achado, então não reproduzi o estouro; é 1 minuto estendido para 8 horas por conta. Olhar o painel de uso do Google na 1ª noite."
     }
    ],
    "detalhe": "Medido em tempo de verdade, 1 minuto, 5 aparelhos, um lançamento a cada 20 s: 128 leituras, 3 gravações (duas medições iguais). Parados, no 1º minuto: 100 leituras. 3 aparelhos parados: 70. Conta: 50.000 leituras por dia ÷ 128 = cerca de 6 h 30 de uso seguido. O minuto foi estendido para o turno inteiro por conta: não rodei 8 horas, e não medi a parte em que o app fica mais lento sem uso (depois de 3 minutos). O robô conta 1 leitura a mais por pedido, a da regra de acesso; falta comparar com o painel do Google.",
@@ -26188,7 +26242,7 @@
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-27T14:57:56.995Z",
-   "atualizado": "2026-12-31T20:34:40.464Z",
+   "atualizado": "2027-01-01T03:12:22.037Z",
    "historico": [
     {
      "quando": "2026-12-27T14:57:56.995Z",
@@ -26201,6 +26255,12 @@
      "status": "a-validar",
      "por": "testador",
      "nota": "Continua na regra por item (D-038), 31/12: pedido de exemplo sem nenhum lote pesado já dá 13,90 a SEVERO (4,30 só de lotes); ao pesar 1 lote da loja 6 cai para 13,60; com os 43 pesados volta a 13,90. Pesar tudo ou nada dá o mesmo. Cenário .tribunal/cenarios/C2-R02/pessoa-conferente-peso-4-pontos.json passos 2, 5 e 8; e no turno, loja 2 sem nenhum lote pesado: 3 lotes = 0,30 (.tribunal/cenarios/C2-R02/pessoa-conferente-peso-3-sem-internet-e-troca.json passo 60)."
+    },
+    {
+     "quando": "2027-01-01T03:12:22.037Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "Não é caso de conserto sem o dono: as duas contas são possíveis (contar só lote pesado, ou o pedido inteiro). Continua a-validar até ele decidir."
     }
    ],
    "detalhe": "Pedido de exemplo, loja 1 com 4 lotes de peso no nome de SEVERO. Nada pesado em loja nenhuma: SEVERO 96 pontos (53 pallets + 43 lotes). Pesados os 2 lotes da loja 1: 94 (a loja 1 passa de 4 para 2 lotes). Num turno fechado com lote por pesar isso fica: no turno 2, as lojas 12, 15, 20, 21, 29 e 31, que ninguém pesou, dão 4 pontos cada, e a loja 3, com 1 lote pesado, dá 1.",
@@ -26315,11 +26375,11 @@
    "tela": "geral",
    "titulo": "Dois PCs fazem Novo dia: o que já foi lançado no turno novo que sai, antes de o pedido entrar, some sem cópia se for ressuprimento, conferente ou ajudante",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2026-12-27T17:33:46.486Z",
-   "atualizado": "2026-12-27T17:48:45.958Z",
+   "atualizado": "2027-01-01T03:10:42.423Z",
    "historico": [
     {
      "quando": "2026-12-27T17:33:46.486Z",
@@ -26340,6 +26400,14 @@
      "status": "corrigido",
      "por": "claude",
      "nota": "60 turnos ao acaso com o processador lotado de propósito (sementes 9001 a 9004): 716 lançamentos, nenhum perdido. Em 3 turnos com um PC no app publicado, ele demorou mais que o limite para mandar o que tinha; não se repetiu em 12 tentativas e nada se perdeu."
+    },
+    {
+     "quando": "2027-01-01T03:10:42.423Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido na regra: no código anterior a 5d66252, turno sem pedido só com ressuprimento, conferente ou ajuda sai sem cópia; em 4b30c2a os cinco casos são guardados. O teste automático também falha em c288e3a e passa agora."
     }
    ],
    "detalhe": "jtTurnoCheio olhava 8 dos 18 lugares onde o turno guarda lançamento (faltavam ressuprimento, conferentes, ajuda, notas, loja extra). Turno sem pedido e só com um desses era tratado como vazio e não ia para o Histórico.",
@@ -26387,11 +26455,11 @@
    "tela": "folhas",
    "titulo": "Folha de separação escreve 'un' no produto de peso fixo, e a Triagem escreve 'kg' para o mesmo número",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2026-12-28T21:32:47.395Z",
-   "atualizado": "2026-12-31T20:56:59.256Z",
+   "atualizado": "2027-01-01T03:10:42.505Z",
    "historico": [
     {
      "quando": "2026-12-28T21:32:47.395Z",
@@ -26406,6 +26474,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "folha e tela usam kg no peso fixo; teste novo na bateria"
+    },
+    {
+     "quando": "2027-01-01T03:10:42.505Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Teste automático falha em 6215183 (45 un) e passa em 4b30c2a (45 kg, 40 kg; unitário continua em un). Ressalva: o PDF da folha não foi aberto por mim."
     }
    ],
    "evidencia": "PDF da folha gerado em 28/12 com BISTECA FIXA KG: 'Qtde ALTERADA 45 un, Pedido 40 un, Un/cx 10 / 15'."
@@ -26474,11 +26550,11 @@
    "tela": "peso",
    "titulo": "Pesagem: marcar caixa branca em todas as lojas tira da conta o lote que outra pessoa pesou na mesma hora em outro PC; o turno fecha sem esses quilos e ninguém é avisado",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:34:39.539Z",
-   "atualizado": "2026-12-31T20:56:58.515Z",
+   "atualizado": "2027-01-01T03:10:42.591Z",
    "historico": [
     {
      "quando": "2026-12-31T20:34:39.539Z",
@@ -26493,6 +26569,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "ehCaixaBranca: lote com peso bruto conta pelo bruto; roteiros pessoa-conferente-peso-6 e caixa-branca-desfazer-com-colega-pesando passam"
+    },
+    {
+     "quando": "2027-01-01T03:10:42.591Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido em 6215183 (pessoa-conferente-peso-6: loja 2 sem os 206,4 kg e fora da Memória do dia). Passa em 4b30c2a, com o teste automático."
     }
    ],
    "ref": [
@@ -26510,11 +26594,11 @@
    "tela": "peso",
    "titulo": "Pesagem: o 2º fornecedor lançado na Triagem muda o líquido de lote já pesado sem avisar: 12 caixas contadas viram 8, e 23 contadas viram 27",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:34:39.631Z",
-   "atualizado": "2026-12-31T20:56:58.590Z",
+   "atualizado": "2027-01-01T03:10:42.678Z",
    "historico": [
     {
      "quando": "2026-12-31T20:34:39.631Z",
@@ -26529,6 +26613,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "S.peso.cxv guarda as caixas vistas ao pesar; roteiros pessoa-conferente-peso-1 e 2 passam"
+    },
+    {
+     "quando": "2027-01-01T03:10:42.678Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido em 6215183 com juiz-segundo-fornecedor-depois-de-pesar: 23 caixas viram 27 e o líquido cai para 484,711. Em 4b30c2a a contagem fica em 23 e o líquido é o da conta à mão (488,851) ou a linha pede para conferir."
     }
    ],
    "ref": [
@@ -26547,11 +26639,11 @@
    "tela": "peso",
    "titulo": "Pesagem: peso sem a vírgula avisa na hora na caixa branca (1.042 kg), mas não no lote normal (2005 no lugar de 200,5): só a cor da linha muda e o Enter já foi para o lote seguinte",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:34:39.717Z",
-   "atualizado": "2026-12-31T20:56:58.665Z",
+   "atualizado": "2027-01-01T03:10:42.763Z",
    "historico": [
     {
      "quando": "2026-12-31T20:34:39.717Z",
@@ -26566,6 +26658,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "aviso na hora também quando o lote já está fora da média; roteiro pessoa-conferente-peso-5 passa"
+    },
+    {
+     "quando": "2027-01-01T03:10:42.763Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido em 6215183: nenhum aviso com 2005. Em 4b30c2a aparece '1.996,6 kg está longe dos 200 kg pedidos. Confira a vírgula.' Li o texto no rastro, porque a conferência do passo 33 aceita qualquer aviso com kg."
     }
    ],
    "ref": [
@@ -26584,11 +26684,11 @@
    "tela": "peso",
    "titulo": "Pesagem: depois do 'Não separou' com o motivo, o cursor cai no botão '+ fornecedor' do lote seguinte, e não no peso dele",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:34:39.807Z",
-   "atualizado": "2026-12-31T20:56:58.752Z",
+   "atualizado": "2027-01-01T03:10:42.849Z",
    "historico": [
     {
      "quando": "2026-12-31T20:34:39.807Z",
@@ -26603,6 +26703,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "cursor vai para o peso do lote seguinte; pesagem-nao-separou atualizado e passando"
+    },
+    {
+     "quando": "2027-01-01T03:10:42.849Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido em 6215183 (cursor em '+ fornecedor'). Em 4b30c2a cai no campo de peso do lote seguinte (juiz-cursor-depois-do-nao-separou, só teclado)."
     }
    ],
    "ref": [
@@ -26713,11 +26821,11 @@
    "tela": "pontuacao",
    "titulo": "Pontos: quem aparece em mais de um grupo da mesma loja tem os itens multiplicados na divisão dos pallets; com 2 dos 9 itens leva 13,8 dos 26 pallets e passa quem fez 6",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:44:19.038Z",
-   "atualizado": "2026-12-31T20:56:58.841Z",
+   "atualizado": "2027-01-01T03:10:42.934Z",
    "historico": [
     {
      "quando": "2026-12-31T20:44:19.038Z",
@@ -26732,6 +26840,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "divisão dos pallets usa itensDaCelula (só na regra por item); roteiro pessoa-separador-5: RAMIRO 5,78 em vez de 13,76"
+    },
+    {
+     "quando": "2027-01-01T03:10:42.934Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Conta à mão: RAMIRO 2/9 de 26 = 5,78 pallets, IRIS 6/9 = 17,33. juiz-nome-em-varios-grupos-pallets falha em 6215183 e dá esses números em 4b30c2a. Vale só na regra por item; a regra antiga continua dividindo como antes."
     }
    ],
    "detalhe": "Loja 6, 9 itens, da IRIS. Pelo + de 3 itens: RAMIRO sozinho em 1, com CELINA em 1, com NEUSA em 1. A célula fica 'RAMIRO 1 + RAMIRO 1, CELINA 1 + RAMIRO 1, NEUSA 1 + IRIS 6'. RAMIRO entra em 3 grupos e o app soma o total dele (3) uma vez por grupo: 9. O detalhe do Painel da expedição diz '9 de 17 itens da loja' numa loja de 9 itens. Contagem de 26 paletes.",
@@ -26746,11 +26862,11 @@
    "tela": "empilhador",
    "titulo": "Empilhador: pedido que aumenta depois de descer já soma os pontos do que falta, antes de alguém apertar 'Já desceu'",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:44:19.129Z",
-   "atualizado": "2026-12-31T20:56:58.924Z",
+   "atualizado": "2027-01-01T03:10:43.019Z",
    "historico": [
     {
      "quando": "2026-12-31T20:44:19.129Z",
@@ -26765,6 +26881,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "divisaoDesceu conta S.empQ até o Já desceu; roteiro pessoa-separador-2: 3,06 antes e depois do aumento"
+    },
+    {
+     "quando": "2027-01-01T03:10:43.019Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "juiz-pedido-aumenta-depois-de-descer, só teclado: em 6215183 os pontos sobem antes do Já desceu; em 4b30c2a ficam em 3,06 e vão a 8,78 só depois dele."
     }
    ],
    "detalhe": "789043 com 1.130 cx, RAMIRO em Quem desceu. O pedido sobe para 3.988 cx: a linha avisa 'desceu 1.130 cx, agora são 3.988' e o produto volta a pendente, mas os pallets dele já passam de 22,6 para 79,76.",
@@ -26779,11 +26903,11 @@
    "tela": "separacao",
    "titulo": "Separação: 'O colaborador não pegou' não tira o ponto quando a loja foi lançada à mão na Expedição, e 'Faltou no estoque' conta o item duas vezes",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:44:19.224Z",
-   "atualizado": "2026-12-31T20:56:59.008Z",
+   "atualizado": "2027-01-01T03:10:43.105Z",
    "historico": [
     {
      "quando": "2026-12-31T20:44:19.224Z",
@@ -26798,6 +26922,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "célula digitada à mão vale como está e o motivo avisa; roteiro pessoa-separador-3: 7,7 sem somar o item duas vezes"
+    },
+    {
+     "quando": "2027-01-01T03:10:43.105Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "juiz-motivo-com-celula-digitada falha em 6215183 e passa em 4b30c2a: fica 7,7 nos dois motivos, sem contar o item duas vezes, e o motivo avisa. Atenção: o achado pedia 7,6 no motivo 4; o conserto escolheu que a célula digitada à mão vale como está. O dono precisa saber dessa escolha."
     }
    ],
    "ref": [
@@ -26815,11 +26947,11 @@
    "tela": "separacao",
    "titulo": "Dois PCs dão motivos diferentes para o mesmo item: o aviso mostra o nome e um código de hora, e o motivo que ficou some em 'E mais 1'",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:44:19.317Z",
-   "atualizado": "2026-12-31T20:56:59.093Z",
+   "atualizado": "2027-01-01T03:10:43.196Z",
    "historico": [
     {
      "quando": "2026-12-31T20:44:19.317Z",
@@ -26834,6 +26966,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "motivo é um lançamento só, com loja, produto e os dois motivos; roteiro pessoa-separador-4, passo 35"
+    },
+    {
+     "quando": "2027-01-01T03:10:43.196Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido em 6215183 com juiz-motivo-em-disputa (duas linhas, com CHEFE/ODAIR e d/c). Em 4b30c2a é uma linha só, com a loja e os dois motivos por extenso, nos dois PCs."
     }
    ],
    "ref": [
@@ -26993,11 +27133,11 @@
    "tela": "separacao",
    "titulo": "Separação: digitar 'Loja 3' no filtro Loja para na loja 1; só as setas escolhem a loja certa",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:44:19.862Z",
-   "atualizado": "2026-12-31T20:56:59.173Z",
+   "atualizado": "2027-01-01T03:10:43.286Z",
    "historico": [
     {
      "quando": "2026-12-31T20:44:19.862Z",
@@ -27012,6 +27152,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "lista Loja espera a pessoa terminar de digitar; roteiros pessoa-separador-7 e lista-loja-digitando"
+    },
+    {
+     "quando": "2027-01-01T03:10:43.286Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido em 6215183 (pessoa-separador-7 e lista-loja-digitando param na loja 1). Os dois passam em 4b30c2a, só com teclado."
     }
    ],
    "detalhe": "Tab até o filtro Loja e digitar 'Loja 3'. No L a lista já troca para a loja 1 e a tela é redesenhada; o resto do que se digita se perde.",
@@ -27747,6 +27895,26 @@
     "F-205"
    ],
    "evidencia": ".tribunal/cenarios/C2-R02/expedicao-acompanha-o-turno.json"
+  },
+  {
+   "id": "S-024",
+   "tipo": "seguranca",
+   "tela": "geral",
+   "titulo": "Achado de segurança (detalhes no relatório privado)",
+   "severidade": "baixa",
+   "status": "a-validar",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T03:16:26.205Z",
+   "atualizado": "2027-01-01T03:16:26.205Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:16:26.205Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    }
+   ]
   }
  ],
  "decisoes": [
@@ -70996,7 +71164,7 @@
   {
    "id": "T-771",
    "nome": "Juiz: primeira noite, PC sem internet abre o turno 16 antes dos outros e mexe no começo da pontuação",
-   "tela": "geral",
+   "tela": "pontuacao",
    "cenario": ".tribunal/cenarios/C2-R02/juiz-primeira-noite-comeco-dos-pontos.json",
    "criado": "2027-01-01T02:36:12.123Z",
    "historico": [
@@ -71006,15 +71174,25 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T03:12:22.238Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Falha em 2832a4b, passa em cde9f1c."
     }
    ],
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+    "juiz": "válido",
+    "obs": "Falha em 2832a4b, passa em cde9f1c."
    },
-   "atualizado": "2027-01-01T02:36:12.123Z"
+   "atualizado": "2027-01-01T03:12:22.238Z",
+   "achados": [
+    "F-536"
+   ]
   },
   {
    "id": "T-772",
@@ -71029,15 +71207,25 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T03:12:22.151Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Falha em 452cba2, passa em cde9f1c."
     }
    ],
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+    "juiz": "válido",
+    "obs": "Falha em 452cba2, passa em cde9f1c."
    },
-   "atualizado": "2027-01-01T02:36:12.212Z"
+   "atualizado": "2027-01-01T03:12:22.151Z",
+   "achados": [
+    "F-535"
+   ]
   },
   {
    "id": "T-773",
@@ -71052,20 +71240,30 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T03:12:22.321Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Falha em 2832a4b, passa em cde9f1c. Cargo trocado para encarregado pelo coordenador, com razão."
     }
    ],
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+    "juiz": "válido",
+    "obs": "Falha em 2832a4b, passa em cde9f1c. Cargo trocado para encarregado pelo coordenador, com razão."
    },
-   "atualizado": "2027-01-01T02:36:12.300Z"
+   "atualizado": "2027-01-01T03:12:22.321Z",
+   "achados": [
+    "F-538"
+   ]
   },
   {
    "id": "T-774",
    "nome": "Juiz: roteiro 1 da volta da folga com a conferência do peso da loja 14 de volta",
-   "tela": "geral",
+   "tela": "expedicao",
    "cenario": ".tribunal/cenarios/C2-R02/juiz-folga-1-peso-da-loja-14.json",
    "criado": "2027-01-01T02:36:12.387Z",
    "historico": [
@@ -71075,15 +71273,25 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T03:12:22.405Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Passa em cde9f1c. Ressalva: ela escolhe o dia 21 à mão, porque o app publicado fica no dia velho."
     }
    ],
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+    "juiz": "válido com ressalva",
+    "obs": "Passa em cde9f1c. Ressalva: ela escolhe o dia 21 à mão, porque o app publicado fica no dia velho."
    },
-   "atualizado": "2027-01-01T02:36:12.387Z"
+   "atualizado": "2027-01-01T03:12:22.405Z",
+   "achados": [
+    "F-550"
+   ]
   },
   {
    "id": "T-775",
@@ -71107,6 +71315,294 @@
     "obs": "Antes do conserto o aviso não falava do número. Falta o Juiz."
    },
    "atualizado": "2027-01-01T02:39:48.469Z"
+  },
+  {
+   "id": "T-776",
+   "nome": "Juiz: turno 9 com a linha do Controle conferida de verdade",
+   "tela": "cpedidos",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-turno-9-linha-do-controle.json",
+   "criado": "2027-01-01T03:12:22.487Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:12:22.487Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Falha em c288e3a, passa em 452cba2. Conta a linha, que o turno-9 não conta."
+    }
+   ],
+   "achados": [
+    "F-505"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Falha em c288e3a, passa em 452cba2. Conta a linha, que o turno-9 não conta."
+   },
+   "atualizado": "2027-01-01T03:12:22.487Z"
+  },
+  {
+   "id": "T-777",
+   "nome": "Juiz: turno 6 com os pesos dos pallets e dos cálculos conferidos",
+   "tela": "inventario",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-turno-6-pesos-somados.json",
+   "criado": "2027-01-01T03:12:22.578Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:12:22.578Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Falha em c288e3a, passa em 452cba2. Pesos somados à mão."
+    }
+   ],
+   "achados": [
+    "F-502",
+    "F-503"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Falha em c288e3a, passa em 452cba2. Pesos somados à mão."
+   },
+   "atualizado": "2027-01-01T03:12:22.578Z"
+  },
+  {
+   "id": "T-778",
+   "nome": "Juiz: nome em três grupos da mesma loja, com a divisão dos pallets conferida",
+   "tela": "pontuacao",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-nome-em-varios-grupos-pallets.json",
+   "criado": "2027-01-01T03:12:22.662Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:12:22.662Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Só teclado. Falha em 6215183, passa em 4b30c2a. Conta à mão."
+    }
+   ],
+   "achados": [
+    "F-524"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Só teclado. Falha em 6215183, passa em 4b30c2a. Conta à mão."
+   },
+   "atualizado": "2027-01-01T03:12:22.662Z"
+  },
+  {
+   "id": "T-779",
+   "nome": "Juiz: pedido que aumenta depois de descer não soma ponto antes do Já desceu",
+   "tela": "empilhador",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-pedido-aumenta-depois-de-descer.json",
+   "criado": "2027-01-01T03:12:22.749Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:12:22.749Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Falha em 6215183, passa em 4b30c2a. Ressalva: o aumento do pedido é posto por código."
+    }
+   ],
+   "achados": [
+    "F-525"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Falha em 6215183, passa em 4b30c2a. Ressalva: o aumento do pedido é posto por código."
+   },
+   "atualizado": "2027-01-01T03:12:22.749Z"
+  },
+  {
+   "id": "T-780",
+   "nome": "Juiz: motivo do item com a célula da Expedição digitada à mão",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-motivo-com-celula-digitada.json",
+   "criado": "2027-01-01T03:12:22.837Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:12:22.837Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Só teclado. Falha em 6215183, passa em 4b30c2a."
+    }
+   ],
+   "achados": [
+    "F-526"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Só teclado. Falha em 6215183, passa em 4b30c2a."
+   },
+   "atualizado": "2027-01-01T03:12:22.837Z"
+  },
+  {
+   "id": "T-781",
+   "nome": "Juiz: depois do Não separou, o cursor tem de estar no PESO do lote seguinte",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-cursor-depois-do-nao-separou.json",
+   "criado": "2027-01-01T03:12:22.924Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:12:22.924Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Só teclado. Falha em 6215183, passa em 4b30c2a. Só aceita o campo de peso."
+    }
+   ],
+   "achados": [
+    "F-520",
+    "F-519"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Só teclado. Falha em 6215183, passa em 4b30c2a. Só aceita o campo de peso."
+   },
+   "atualizado": "2027-01-01T03:12:22.924Z"
+  },
+  {
+   "id": "T-782",
+   "nome": "Juiz: lote de 23 caixas contadas com 2º fornecedor lançado depois, líquido conferido",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-segundo-fornecedor-depois-de-pesar.json",
+   "criado": "2027-01-01T03:12:23.011Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:12:23.011Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Falha em 6215183, passa em 4b30c2a. Líquido feito à mão."
+    }
+   ],
+   "achados": [
+    "F-518"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Falha em 6215183, passa em 4b30c2a. Líquido feito à mão."
+   },
+   "atualizado": "2027-01-01T03:12:23.011Z"
+  },
+  {
+   "id": "T-783",
+   "nome": "Juiz: dois PCs dão motivos diferentes para o mesmo item",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-motivo-em-disputa.json",
+   "criado": "2027-01-01T03:12:23.106Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:12:23.106Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Falha em 6215183, passa em 4b30c2a."
+    }
+   ],
+   "achados": [
+    "F-527"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Falha em 6215183, passa em 4b30c2a."
+   },
+   "atualizado": "2027-01-01T03:12:23.106Z"
+  },
+  {
+   "id": "T-784",
+   "nome": "Juiz: relógio do PC acertado 30 minutos para trás e a nuvem continua mandando e recebendo",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-relogio-para-tras.json",
+   "criado": "2027-01-01T03:12:23.198Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:12:23.198Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Falha no publicado, passa em 4b30c2a."
+    }
+   ],
+   "achados": [
+    "F-493"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Falha no publicado, passa em 4b30c2a."
+   },
+   "atualizado": "2027-01-01T03:12:23.198Z"
+  },
+  {
+   "id": "T-785",
+   "nome": "Juiz: no app publicado, digitar a senha depois que a internet volta apaga o que foi lançado sem internet",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-senha-no-app-velho-perde.json",
+   "criado": "2027-01-01T03:12:23.286Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:12:23.286Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "Com --velha publicada falha (prova o defeito do publicado); com os dois PCs no app novo passa. Não entra na regressão com --velha publicada."
+    }
+   ],
+   "achados": [
+    "F-537"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "Com --velha publicada falha (prova o defeito do publicado); com os dois PCs no app novo passa. Não entra na regressão com --velha publicada."
+   },
+   "atualizado": "2027-01-01T03:12:23.286Z"
+  },
+  {
+   "id": "T-786",
+   "nome": "Juiz: travar e voltar em menos de 15 segundos, em tempo real",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-travar-e-voltar-tempo-real.json",
+   "criado": "2027-01-01T03:12:23.378Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:12:23.378Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "Passa no publicado e no novo: serve de guarda, não prova o F-492."
+    }
+   ],
+   "achados": [
+    "F-492"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "Passa no publicado e no novo: serve de guarda, não prova o F-492."
+   },
+   "atualizado": "2027-01-01T03:12:23.378Z"
   }
  ],
  "teclado": {

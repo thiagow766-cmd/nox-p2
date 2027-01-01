@@ -14,7 +14,7 @@
   {"pc":"casa","faz":"relogio","minutos":-30},
   {"pc":"casa","faz":"lancar","tipo":"exp","dia":14,"loja":5,"campo":"sep","valor":"RAMIRO"},
   {"pc":"sala","faz":"lancar","tipo":"exp","dia":14,"loja":6,"campo":"sep","valor":"IRIS"},
-  {"faz":"esperar","ms":300000},
+  {"faz":"esperar","ms":15000},
   {"pc":"sala","faz":"conferir","js":"(()=>{const v=((M.exp.dias['2026-12-14'].L['5']||{}).sep);if(v!=='RAMIRO')throw new Error('VEIO '+v);return true})()","nota":"o que o PC do relógio atrasado lançou chegou"},
   {"pc":"casa","faz":"conferir","js":"(()=>{const v=((M.exp.dias['2026-12-14'].L['6']||{}).sep);if(v!=='IRIS')throw new Error('VEIO '+v);return true})()","nota":"e ele recebeu o do outro"},
   {"faz":"assentar"},
