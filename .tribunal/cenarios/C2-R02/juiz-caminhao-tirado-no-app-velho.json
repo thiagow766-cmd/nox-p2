@@ -1,0 +1,103 @@
+{
+ "nome": "Juiz: a doca, no app publicado, tira um caminhão da viagem",
+ "objetivo": "F-576, F-574. Todos ligados. A doca, no app publicado, limpa o 2º caminhão. Ou ele sai em todos os PCs, ou Conferir mostra que ficou. Rodar com --velha publicada.",
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  },
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cam",
+   "dia": 14,
+   "id": "CAM1",
+   "valor": "1 e 2"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cam",
+   "dia": 14,
+   "id": "CAM2",
+   "valor": "3 e 4"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "espera": 15000,
+   "nota": "a doca vê os dois",
+   "js": "(()=>{const v=(((M.contagem||{})['2026-12-14']||{}).viagens||[]).flat().filter(x=>x&&(x.cam||x.lojas)).map(x=>(x.cam||'SEM PLACA')+'='+x.lojas).sort().join(' ');if(v!==\"CAM1=1 e 2 CAM2=3 e 4\")throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "apagar",
+   "tipo": "cam",
+   "dia": 14,
+   "id": "CAM2",
+   "nota": "a doca tira o 2º caminhão"
+  },
+  {
+   "faz": "esperar",
+   "ms": 9000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 12000,
+   "nota": "o caminhão tirado saiu, ou Conferir mostra que ele ficou",
+   "js": "(()=>{const v=(((M.contagem||{})['2026-12-14']||{}).viagens||[]).flat().filter(x=>x&&(x.cam||x.lojas)).map(x=>(x.cam||'SEM PLACA')+'='+x.lojas).sort().join(' '),b=document.getElementById('nuvPede');if(v!=='CAM1=1 e 2'&&(b.hidden||!(M.disputas||[]).some(d=>/caminhão/.test(d.onde)&&/CAM2|3 e 4/.test(d.ficou+' '+d.saiu))))throw new Error('FICOU CALADO: '+v+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "espera": 12000,
+   "nota": "o caminhão tirado saiu, ou Conferir mostra que ele ficou",
+   "js": "(()=>{const v=(((M.contagem||{})['2026-12-14']||{}).viagens||[]).flat().filter(x=>x&&(x.cam||x.lojas)).map(x=>(x.cam||'SEM PLACA')+'='+x.lojas).sort().join(' '),b=document.getElementById('nuvPede');if(v!=='CAM1=1 e 2'&&(b.hidden||!(M.disputas||[]).some(d=>/caminhão/.test(d.onde)&&/CAM2|3 e 4/.test(d.ficou+' '+d.saiu))))throw new Error('FICOU CALADO: '+v+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  }
+ ]
+}

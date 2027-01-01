@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 08:43 · app v0.29.46 · ciclo 2 · 601 achado(s), 41 decisão(ões), 867 teste(s) salvos
+Atualizada em 01/01/2027, 09:02 · app v0.29.46 · ciclo 2 · 603 achado(s), 41 decisão(ões), 870 teste(s) salvos
 
 ## Onde paramos
 
@@ -10,7 +10,7 @@ Atualizada em 01/01/2027, 08:43 · app v0.29.46 · ciclo 2 · 601 achado(s), 41 
 - **Última fechada:** C2-R01 · Reteste da v0.29.41 às cegas e dos consertos. A perda do turno ao sair na tela de entrar foi publicada na v0.29.42; as outras correções (v0.29.43 e v0.29.44) estão na branch de trabalho, à espera do dono. Bateria: 607 de 633 passam; 23 falhas já registradas no app.
 - **Rodadas do Tribunal no ciclo:** 1 de 10 · próxima: R02 (Pedidos de atacado + Empilhador + Separação das lojas)
 
-## Corrigidos aguardando re-teste (155)
+## Corrigidos aguardando re-teste (154)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -54,7 +54,6 @@ Atualizada em 01/01/2027, 08:43 · app v0.29.46 · ciclo 2 · 601 achado(s), 41 
 | F-281 | alta | Triagem | não funciona como deveria | Pedido que chega depois do Novo dia na mesma data apaga os pontos do dia fechado (ajudante, quem desceu, pallets) | corrigido | C1-R11 |
 | F-285 | alta | Médias de caixa | não funciona como deveria | Médias: Corrigir aceita valor absurdo (2540 kg) ou líquido maior que a caixa cheia (250 > 23) e grava sem avisar | corrigido | C1-R11 |
 | F-293 | alta | Pesagem | não funciona como deveria | Memória: o atalho do lote suspeito leva ao Peso bruto sem selecionar o valor, e o número certo digitado por cima se junta ao errado | corrigido | C1-R11 |
-| F-576 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Conferir diz "Ficou o valor deste PC; o outro está nas cópias" num PC em que ficou o valor do outro e não há cópia | corrigido | C2-R02 |
 | F-008 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: número com letra ('1o', '12 cx') é descartado sem aviso — e, se o campo já tinha número, o número gravado no Banco de tara é apagado | corrigido | C1-R01 |
 | F-009 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: a coluna 'Cx por pallet' nunca mostra número — a linha sai da lista no instante em que Cx/camada e Camadas ficam preenchidas, e quem digitou não vê o resultado | corrigido | C1-R01 |
 | F-010 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 'do pedido de hoje' não reconhece produto de hoje que está no Banco de tara com outro código — com o pedido de exemplo o bloco diz 2, mas são 7 linhas (Contra Filé da Frigotil e Picanha da Bordon ficam fora) | corrigido | C1-R01 |
@@ -191,12 +190,14 @@ Atualizada em 01/01/2027, 08:43 · app v0.29.46 · ciclo 2 · 601 achado(s), 41 
 | F-532 | média | Separação das lojas | acréscimo para ficar mais eficiente | Separação: dois PCs marcam pessoas diferentes na mesma loja ao mesmo tempo e só um nome fica; o outro separador fica sem ponto até alguém abrir o Conferir | a-validar | C2-R02 |
 | F-541 | média | Painel do dia | acréscimo para ficar mais eficiente | Avisar que o turno aberto é de dias atrás quando o PC volta de uma folga sem internet | a-validar | C2-R02 |
 
-## Abertos (14)
+## Abertos (16)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
 | F-537 | crítica | Expedição | não funciona como deveria | App publicado: o que foi lançado sem internet some quando a internet volta e a pessoa digita a senha de novo, sem aviso | aberto | C2-R02 |
 | F-573 | crítica | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | App publicado: o que a pessoa digita enquanto o turno novo de outro PC está chegando some, sem aviso | aberto | C2-R02 |
+| F-578 | alta | Contagem de paletes | não funciona como deveria | Contagem: caminhão tirado da viagem por quem está no app antigo volta em todos os PCs, sem aviso | aberto | C2-R02 |
+| F-579 | alta | Pesagem | não funciona como deveria | Pesagem: peso apagado por quem está no app antigo volta em todos os PCs, sem aviso, mesmo com todos ligados | aberto | C2-R02 |
 | F-044 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Testar junto com os consertos do F-003 e do F-004: o cursor nunca pode pousar sozinho no Turno da Triagem (um número digitado ali troca o dia do turno, como no F-032); a busca de produto tem que pousar dentro do cartão do produto | aberto | C1-R01 |
 | F-050 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Teste fixo para todas as telas: nada que o app esconde (atributo hidden) pode aparecer; o mesmo erro já apareceu no menu (v0.22.0) e em dois botões (F-016) | aberto | C1-R01 |
 | F-051 | média | Triagem | ideia de teste | Testar 'Dividir por loja' só com teclado e conferir que a soma das caixas das lojas fecha com as Caixas que desceram (Fixar cx, Mandar só o pedido, − / + repetido): nenhum teste cobre a divisão que decide quanto cada loja recebe | aberto | C1-R01 |
@@ -210,7 +211,7 @@ Atualizada em 01/01/2027, 08:43 · app v0.29.46 · ciclo 2 · 601 achado(s), 41 
 | F-127 | baixa | Memória de cálculo | ideia de teste | Memória em Word: conferir no Word de verdade loja com mais de 10 lotes (quebra de página e legenda) | aberto | C1-R03 |
 | F-174 | baixa | Expedição | ideia de teste | Testar: trazer de volta pelo app a planilha que o próprio app gerou | aberto | C1-R05 |
 
-## Verificados (corrigidos e re-testados) (376)
+## Verificados (corrigidos e re-testados) (377)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -396,6 +397,7 @@ Atualizada em 01/01/2027, 08:43 · app v0.29.46 · ciclo 2 · 601 achado(s), 41 
 | F-556 | alta | Contagem de paletes | não funciona como deveria | Contagem: no Novo dia feito em outro PC, o palete de ontem é gravado em hoje (o cursor continuava na mesma loja) | verificado | C2-R02 |
 | F-559 | alta | Empilhador | não funciona como deveria | Empilhador: no Novo dia feito em outro PC, o nome de quem desceu ontem entra no produto de hoje | verificado | C2-R02 |
 | F-570 | alta | Expedição | não funciona como deveria | Dia da atualização: KG de um dia anterior corrigido sem internet no app velho volta ao valor antigo se outro PC gravou depois, e o aviso não diz qual lugar | verificado | C2-R02 |
+| F-576 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Conferir diz "Ficou o valor deste PC; o outro está nas cópias" num PC em que ficou o valor do outro e não há cópia | verificado | C2-R02 |
 | F-002 | média | Pesagem | não funciona como deveria | Pesagem: número inválido em Qtd cxs é descartado em silêncio (sem aviso) e o app volta ao valor da Triagem | verificado | - |
 | F-004 | média | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Depois de abrir uma tela pela busca rápida (Ctrl+K → Enter) o foco volta para o começo da página; o Tab seguinte cai no menu e um Enter ali abre outra tela | verificado | - |
 | F-006 | média | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Painel do dia, Empilhador (Unitário) e Expedição: depois de editar um campo e apertar Tab, o cursor se perde e o próximo Tab começa do menu | verificado | - |
@@ -1562,9 +1564,12 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-862 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: doca parada no app publicado manda 40 KG velhos, a mesa recém-entrada recebe | passou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/juiz-doca-parada-40-lojas.json |
 | T-863 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: doca parada no app publicado manda valores velhos, a mesa recém-entrada recebe e a sala volta depois | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-doca-parada-e-sala-volta-depois.json |
 | T-864 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a doca atualiza sem ter visto a última versão da nuvem, e o apagado dela volta com uma frase em Conferir | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-atualiza-sem-versao-em-comum.json |
-| T-865 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: 12 KG corrigidos num PC novo, reenviados pela doca no app publicado, e um PC que já tem o dia seguinte | falhou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/juiz-doze-corrigidos-com-dia-novo.json |
+| T-865 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: 12 KG corrigidos num PC novo, reenviados pela doca no app publicado, e um PC que já tem o dia seguinte | passou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/juiz-doze-corrigidos-com-dia-novo.json |
 | T-866 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: peso apagado, e a mesa recém-entrada, única ligada, recebe o turno da doca parada com o peso de volta | falhou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-apagado-volta-na-mesa-recem-entrada.json |
 | T-867 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: doca parada no mesmo turno manda 40 KG velhos, sem faltar dia, e a mesa recém-entrada recebe | passou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/juiz-doca-parada-mesmo-turno-40-lojas.json |
+| T-868 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a doca, no app publicado, tira um caminhão da viagem | falhou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-caminhao-tirado-no-app-velho.json |
+| T-869 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a doca, no app publicado, apaga um peso | falhou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-peso-apagado-no-app-velho.json |
+| T-870 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a sala tira um caminhão no app novo, a doca no app publicado manda tudo, e a mesa estava fora | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-caminhao-tirado-no-app-novo-mesa-fora.json |
 
 ## Teclado por tela (nota 0 a 5)
 

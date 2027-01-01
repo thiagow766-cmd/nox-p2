@@ -1,6 +1,6 @@
 {
  "nome": "Juiz: 12 KG corrigidos num PC novo, reenviados pela doca no app publicado, e um PC que já tem o dia seguinte",
- "objetivo": "F-574. Igual ao do KG corrigido com dia novo, com 12 lojas: passa do limite de 10 avisos. As correções ficam, ou Conferir avisa. Se a frase diz que o outro valor está nas cópias, a cópia tem de existir no PC em que a pessoa lê a frase. As 12 entram por atalho. Rodar com --velha publicada.",
+ "objetivo": "F-574, F-576. Igual ao do KG corrigido com dia novo, com 12 lojas. As correções ficam, ou a tela de Conferir mostra, na sala e na mesa, uma linha para cada loja com os dois valores. Nenhum texto fala em \"deste PC\", porque a lista é lida em todos. As 12 entram por atalho. Rodar com --velha publicada.",
  "pcs": {
   "sala": {},
   "doca": {
@@ -167,15 +167,45 @@
   },
   {
    "pc": "sala",
+   "faz": "focar",
+   "em": "#nuvPede",
+   "nota": "chegar ao aviso não é o que se testa"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "sala",
    "faz": "conferir",
-   "nota": "se a frase diz que o outro valor está nas cópias, este PC tem de ter a cópia",
-   "js": "(async()=>{const L=M.exp.dias['2026-12-14'].L,v=[];for(let l=1;l<=12;l++)if(L[l].kg!==200.5+l)v.push(l);const f=(M.disputas||[]).find(d=>/está nas cópias/.test(d.onde)),c=(await bkListar()).filter(x=>x.tipo==='nuvem');if(v.length&&f&&!c.length)throw new Error(v.length+' de 12 voltaram ao velho; a frase diz: '+f.onde+' | cópias neste PC: '+c.length);return true})()"
+   "nota": "cada KG que voltou ao velho aparece na tela com os dois valores, e nada fala em \"deste PC\"",
+   "js": "(()=>{const c=document.getElementById('mbox'),R=c?[...c.querySelectorAll('tbody tr')].map(r=>[...r.cells].map(x=>x.textContent)):[],L=M.exp.dias['2026-12-14'].L,f=[];let v=0;for(let l=1;l<=12;l++)if(L[l].kg!==200.5+l){v++;const a=(100+l)+',5',b=(200+l)+',5';if(!R.some(r=>r.some(x=>x.includes('loja '+l+' (KG)'))&&r.includes(a)&&r.includes(b)))f.push(l)}if(f.length)throw new Error(v+' de 12 voltaram ao velho; sem linha com os dois valores: '+f.join(',')+' | linhas '+R.length+' '+JSON.stringify(R.slice(0,2)));if(/(deste|neste) PC/.test(R.flat().join(' ')))throw new Error('texto fala em deste PC');return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "focar",
+   "em": "#nuvPede",
+   "nota": "chegar ao aviso não é o que se testa"
+  },
+  {
+   "pc": "mesa",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
   },
   {
    "pc": "mesa",
    "faz": "conferir",
-   "nota": "se a frase diz que o outro valor está nas cópias, este PC tem de ter a cópia",
-   "js": "(async()=>{const L=M.exp.dias['2026-12-14'].L,v=[];for(let l=1;l<=12;l++)if(L[l].kg!==200.5+l)v.push(l);const f=(M.disputas||[]).find(d=>/está nas cópias/.test(d.onde)),c=(await bkListar()).filter(x=>x.tipo==='nuvem');if(v.length&&f&&!c.length)throw new Error(v.length+' de 12 voltaram ao velho; a frase diz: '+f.onde+' | cópias neste PC: '+c.length);return true})()"
+   "nota": "cada KG que voltou ao velho aparece na tela com os dois valores, e nada fala em \"deste PC\"",
+   "js": "(()=>{const c=document.getElementById('mbox'),R=c?[...c.querySelectorAll('tbody tr')].map(r=>[...r.cells].map(x=>x.textContent)):[],L=M.exp.dias['2026-12-14'].L,f=[];let v=0;for(let l=1;l<=12;l++)if(L[l].kg!==200.5+l){v++;const a=(100+l)+',5',b=(200+l)+',5';if(!R.some(r=>r.some(x=>x.includes('loja '+l+' (KG)'))&&r.includes(a)&&r.includes(b)))f.push(l)}if(f.length)throw new Error(v+' de 12 voltaram ao velho; sem linha com os dois valores: '+f.join(',')+' | linhas '+R.length+' '+JSON.stringify(R.slice(0,2)));if(/(deste|neste) PC/.test(R.flat().join(' ')))throw new Error('texto fala em deste PC');return true})()"
   }
  ]
 }
