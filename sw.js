@@ -1,7 +1,10 @@
 /* NOX P2 — service worker: o app abre e funciona sem internet.
-   - Arquivos do app (mesmo endereço): busca na rede com limite de tempo; se a
-     internet cair ou demorar, usa a cópia guardada. Com internet, sempre pega a
-     versão mais nova do GitHub, sem precisar mexer neste arquivo.
+   - Arquivos do app (lista abaixo): usa sempre a cópia guardada, que entra inteira
+     de uma vez, uma por versão. Assim nunca roda arquivo de uma versão com arquivo
+     de outra, nem com internet ruim nem logo depois de publicar (F-606).
+     Mudou qualquer arquivo? Só chega aos PCs se o número da versão mudar aqui e no
+     rodapé do index.html. Quem avisa e troca é a trava de versão (versao.js).
+   - Outros arquivos do mesmo endereço: busca na rede; sem internet, a cópia guardada.
    - Bibliotecas (pasta lib/, com a versão no nome, nunca mudam): usa a cópia guardada.
    - Fonte Inter (Google Fonts): usa a cópia guardada e atualiza por trás.
    Os dados do turno e dos cadastros NÃO passam por aqui: ficam no IndexedDB do navegador. */
@@ -29,16 +32,20 @@ const BIBLIOTECAS = [
   'lib/xlsx-0.18.5.full.min.js',
   'lib/barlow-condensed-700-doca.woff2'
 ];
+const DO_APP = new Map(ARQUIVOS.map(u => [new URL(u, self.location).pathname, u === './' ? 'index.html' : u]));
 const PASTA_LIB = new URL('lib/', self.location).href;
 const FONTE_CSS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
 
 self.addEventListener('install', ev => {
   ev.waitUntil((async () => {
+    // o número da versão no endereço faz o site mandar o arquivo de agora, e não o que ficou guardado no caminho. Só guarda quando chegou tudo
+    const veio = await Promise.all(ARQUIVOS.map(async u => { const r = await fetch(new Request(u + '?v=' + VERSAO, { cache: 'reload' })); if (!r.ok) throw new Error(u + ': ' + r.status);
+      if (u === 'index.html' && ((await r.clone().text()).match(/class="foot">\s*v([\d.]+)/) || [])[1] !== VERSAO.slice(6)) throw new Error('o index.html do site é de outra versão'); return r; }));
     const app = await caches.open(APP);
-    await app.addAll(ARQUIVOS.map(u => new Request(u, { cache: 'reload' })));
+    await Promise.all(veio.map((r, i) => app.put(ARQUIVOS[i], r)));
     const libs = await caches.open(LIBS);
     await Promise.all(BIBLIOTECAS.map(async u => { if (!(await libs.match(u))) await libs.add(new Request(u, { cache: 'reload' })); }));
-    try { await guardarFonte(FONTE_CSS); } catch (e) { /* sem internet para a fonte: o app usa a fonte do sistema */ }
+    try { await comLimite(guardarFonte(FONTE_CSS), 5000); } catch (e) { /* fonte bloqueada ou lenta: o app usa a do sistema, e a versão nova não espera por ela */ }
     await self.skipWaiting();
   })());
 });
@@ -59,13 +66,18 @@ self.addEventListener('fetch', ev => {
   const url = new URL(req.url);
   if (req.url.startsWith(PASTA_LIB)) { ev.respondWith(guardadoPrimeiro(req, LIBS)); return; }
   if (url.search === '?ver') return;   // "qual é a versão no ar?" (versao.js): só vale a resposta do site, nunca a cópia guardada
-  if (url.origin === self.location.origin) { ev.respondWith(redePrimeiro(req)); return; }
+  if (url.origin === self.location.origin) { ev.respondWith(DO_APP.has(url.pathname) ? doApp(DO_APP.get(url.pathname)) : redePrimeiro(req)); return; }
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') { ev.respondWith(guardadoEAtualiza(req, FONTES)); return; }
 });
 
+async function doApp(nome) {
+  const guardado = await caches.match(nome, { cacheName: APP });
+  return guardado || fetch(nome, { cache: 'no-cache' });   // o navegador apagou a cópia: vale a do site
+}
+
 async function redePrimeiro(req) {
   const cache = await caches.open(APP);
-  const chave = req.mode === 'navigate' ? 'index.html' : req;
+  const chave = req;
   try {
     // no-cache: sempre confere com o GitHub (sem isso o navegador usa a cópia de até 10 min e mistura arquivo novo com antigo)
     const resp = await comLimite(fetch(req, { cache: 'no-cache' }), TEMPO_REDE);
@@ -74,7 +86,6 @@ async function redePrimeiro(req) {
   } catch (e) {
     const guardado = await cache.match(chave, { ignoreSearch: true });
     if (guardado) return guardado;
-    if (req.mode === 'navigate') { const ini = await cache.match('index.html'); if (ini) return ini; }
     return new Response('Sem internet e sem cópia guardada deste arquivo.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   }
 }

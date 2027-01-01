@@ -224,7 +224,7 @@ function planilhaCp() {
 $('v-cpedidos').addEventListener('change', async e => {
   const t = e.target;
   if (t.id === 'cpT') cpTurno = t.value; else if (t.id === 'cpL') cpLoja = t.value; else if (t.id === 'cpS') cpSit = t.value;
-  else if (t.id === 'cpXl' && t.files[0]) { try { const wb = XLSX.read(await t.files[0].arrayBuffer(), { type: 'array' }), nome = wb.SheetNames.find(n => normForn(n) === normForn('Pedido x Enviado'));
+  else if (t.id === 'cpXl' && t.files[0]) { try { const wb = XLSX.read(await lendo(t.files[0].arrayBuffer()), { type: 'array' }), nome = wb.SheetNames.find(n => normForn(n) === normForn('Pedido x Enviado'));
       if (!nome) throw new Error('não achei a aba "Pedido x Enviado"');
       const dt = v => typeof v === 'number' ? (() => { const d = XLSX.SSF.parse_date_code(v); return String(d.d).padStart(2, '0') + '/' + String(d.m).padStart(2, '0') + '/' + d.y; })() : s_(v);
       const rows = XLSX.utils.sheet_to_json(wb.Sheets[nome], { header: 1, raw: true, defval: '' }).slice(1).filter(r => dnum(dt(r[0]))).map(r => { const x = r.slice(0, 18); while (x.length < 18) x.push(''); x[0] = dt(x[0]); x[2] = dt(x[2]); x[3] = dt(x[3]); [4, 5, 6].forEach(k => { x[k] = s_(x[k]); }); x[6] = x[6].replace(/ \(atacado\)$/, '-AT');

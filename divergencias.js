@@ -313,7 +313,7 @@ $('v-divergencias').addEventListener('change', e => {
   const t = e.target, mp = { dvTipo: 'tipo', dvLoja: 'loja', dvMes: 'mes' };
   if (mp[t.id]) { divF[mp[t.id]] = t.value; desenhar(); return; }
   if (t.id === 'dvPer') { divPer = t.value; desenhar(); return; }
-  if (t.id === 'dvXl' && t.files.length) { const f = t.files[0]; t.value = ''; f.arrayBuffer().then(b => { const r = importarDivXlsx(b); desenhar(); divBadge(); aviso(r.n + ' divergência(s) trazida(s)' + (r.rep ? ' · ' + r.rep + ' já existiam' : '') + '.'); }).catch(er => aviso('Não consegui ler: ' + er.message, 'bad')); }
+  if (t.id === 'dvXl' && t.files.length) { const f = t.files[0]; t.value = ''; lendo(f.arrayBuffer()).then(b => { const r = importarDivXlsx(b); desenhar(); divBadge(); aviso(r.n + ' divergência(s) trazida(s)' + (r.rep ? ' · ' + r.rep + ' já existiam' : '') + '.'); }).catch(er => aviso('Não consegui ler: ' + er.message, 'bad')); }
 });
 let _dvQ = null;
 $('v-divergencias').addEventListener('input', e => { if (e.target.id !== 'dvQ') return; divF.q = e.target.value; clearTimeout(_dvQ); _dvQ = setTimeout(() => { const p = e.target.selectionStart, tinha = document.activeElement === e.target; desenhar(); const q = $('dvQ'); if (q && tinha) { q.focus(); q.setSelectionRange(p, p); } }, 250); });
@@ -341,7 +341,7 @@ function lerEml(raw) {
   return { dRec, loja, nf: nfN, gtin: gtins[0] || '', outros: gtins.slice(1), tipo, obs, link: 'E-mail: ' + assunto };
 }
 function importarEml(f) {
-  f.arrayBuffer().then(b => { let s = ''; const u = new Uint8Array(b); for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192));
+  lendo(f.arrayBuffer()).then(b => { let s = ''; const u = new Uint8Array(b); for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192));
     const e = lerEml(s); if (!e.loja && !e.nf && !e.gtin) { aviso('Não achei loja, NF nem GTIN nesse e-mail.', 'bad'); return; }
     abrirDiv(null, { dRec: e.dRec, loja: e.loja, nf: e.nf, gtin: e.gtin, tipo: e.tipo, obs: e.obs + (e.outros.length ? ' · outros códigos no e-mail: ' + e.outros.join(', ') : ''), link: e.link });
     if (e.gtin) { resolverGtin(); puxarDiv('cod'); } prevDiv();

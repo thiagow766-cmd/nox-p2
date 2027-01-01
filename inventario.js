@@ -139,7 +139,7 @@ $('v-inventario').addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'ivData') { invAtual().data = t.value; salvar(); return; }
   if (t.id === 'ivResp') { invAtual().resp = s_(t.value).trim(); salvar(); return; }
-  if (t.id === 'ivXl' && t.files[0]) { const f = t.files[0]; t.value = ''; f.arrayBuffer().then(b => importarInvXlsx(b)).catch(err => aviso('Não consegui ler a planilha: ' + err.message, 'bad')); return; }
+  if (t.id === 'ivXl' && t.files[0]) { const f = t.files[0]; t.value = ''; lendo(f.arrayBuffer().then(b => importarInvXlsx(b))).catch(err => aviso('Não consegui ler a planilha: ' + err.message, 'bad')); return; }
   if (t.dataset.ik) { const r = invAtual().linhas[Number(t.dataset.ii)], er = r && invErro(r); if (er) aviso('Linha ' + (Number(t.dataset.ii) + 1) + ': ' + er + '.', 'bad'); desenharKpisInv(); }
 });
 /** Depois de sair de um campo, atualiza só os indicadores (a tabela fica como está, o cursor não sai do lugar). */

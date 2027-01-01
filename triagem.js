@@ -367,7 +367,8 @@ $('novodia').addEventListener('click', () => {
 });
 const mudTxt = mud => '<p>' + mud.slice(0, 8).map(m => 'Loja ' + esc(m.r.dest) + ' · ' + esc(m.r.prod) + ': ' + nf(m.r.qPed) + ' → <b>' + nf(m.para) + '</b>').join('<br>') + (mud.length > 8 ? '<br>…' : '') + '</p>';
 /** Importa PDFs: pré-transferência do Bluesoft ou pedido de compra de atacado (reconhece sozinho). */
-async function importarArquivos(fs) {
+const importarArquivos = fs => lendo(importarPdfs(fs));
+async function importarPdfs(fs) {
   if (typeof precisaBibliotecas === 'function' && !window.pdfjsLib) { msgT('Preparando o leitor de PDF…'); await precisaBibliotecas(); }
   if (!fs.length) return;
   if (!window.pdfjsLib) { msgT(semLib('o leitor de PDF'), 'bad'); return; }

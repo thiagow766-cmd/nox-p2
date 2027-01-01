@@ -218,6 +218,9 @@ function contadores() {
 }
 let _tToast = null;
 let _avisoMau = 0, _avisoMauTxt = '';   // hora e texto do último aviso de erro (só o erro, sem a loja que entra no fim: F-489)
+/** Leitura de arquivo em andamento (PDF, planilha, backup): o app não sai do ar para atualizar no meio dela, senão o pedido entra pela metade (F-607). */
+let lendoArquivo = 0;
+function lendo(p) { lendoArquivo++; const f = () => { lendoArquivo--; }; p.then(f, f); return p; }
 function aviso(t, cls) { if (cls === 'bad') { _avisoMau = Date.now(); _avisoMauTxt = String(t); } const el = $('toast'); el.className = 'toast ' + (cls || ''); el.textContent = t; el.hidden = false; clearTimeout(_tToast); _tToast = setTimeout(() => { el.hidden = true; }, (cls === 'bad' ? 9000 : 5000) + Math.max(0, String(t).split(' ').length - 25) * 350); }   // aviso comprido fica mais tempo (F-478, 27/12)
 /** Janela dentro da página (o navegador do artefato não deixa usar confirm/alert). botoes: [[rótulo, classe, função]] */
 /* Janela: o cursor volta para onde estava quando ela fecha (Esc, Fechar, Cancelar) e o Tab não sai dela para a tela

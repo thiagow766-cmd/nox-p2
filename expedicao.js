@@ -560,7 +560,7 @@ function escolherModo(titulo, txt, fazer, lojas) {
 }
 function importarDocxExp(fs) {
   if (!window.JSZip) { aviso('Não consegui carregar o leitor de .docx.', 'bad'); return; }
-  Promise.all(fs.map(f => f.arrayBuffer().then(b => JSZip.loadAsync(b)).then(z => { const x = z.file('word/document.xml'); if (!x) throw new Error(f.name + ' não é um .docx válido'); return x.async('string'); }).then(xml => ({ nome: f.name, m: lerMemoriaXml(xml) }))))
+  lendo(Promise.all(fs.map(f => f.arrayBuffer().then(b => JSZip.loadAsync(b)).then(z => { const x = z.file('word/document.xml'); if (!x) throw new Error(f.name + ' não é um .docx válido'); return x.async('string'); }).then(xml => ({ nome: f.name, m: lerMemoriaXml(xml) })))))
     .then(lst => { const por = {}, datas = [];
       lst.forEach(a => { if (a.m.data) datas.push(a.nome + ': ' + a.m.data); Object.keys(a.m.lojas).forEach(l => { const lt = a.m.lojas[l]; if (!lt.length) return; const k = l + '|' + a.nome;
         por[k] = { loja: l, kg: lt.reduce((s, x) => s + x.peso, 0), lotes: lt.length, arq: a.nome, linhas: lt.map(x => 'Lote ' + x.lote + ': ' + (x.produto || 'produto') + ' — ' + f3(x.peso) + ' kg') }; }); });
@@ -872,13 +872,13 @@ $('v-expedicao').addEventListener('change', e => {
 /** Botão "Trazer mês da planilha" (planilha CONTROLE DE EXPEDIÇÃO do mês, baixada do Drive em .xlsx). */
 function botaoTrazerMes(id) { return '<label class="bt" for="' + id + '" title="A planilha CONTROLE DE EXPEDIÇÃO de um mês (no Drive: Arquivo → Fazer download → Microsoft Excel)">' + ICO.xls + 'Trazer mês da planilha (.xlsx)</label><input type="file" id="' + id + '" accept=".xlsx" hidden>'; }
 function trazerMesArquivo(f) {
-  f.arrayBuffer().then(async b => { if (!window.XLSX) throw new Error('sem gerador'); if (typeof copiaAntes === 'function') await copiaAntes('trazer planilha do mês (' + f.name + ')'); const r = importarPlanilhaExp(b);
+  lendo(f.arrayBuffer().then(async b => { if (!window.XLSX) throw new Error('sem gerador'); if (typeof copiaAntes === 'function') await copiaAntes('trazer planilha do mês (' + f.name + ')'); const r = importarPlanilhaExp(b);
     if (syncExpTurno()) salvar();
     if (!r.nd) { aviso('Não achei abas “DIA nn” nessa planilha. É a CONTROLE DE EXPEDIÇÃO do mês?', 'bad'); return; }
     const ds = Object.keys(expM().dias).filter(d => r.datas.indexOf(d) >= 0).sort(), lanc = ds.filter(d => datasExp().indexOf(d) >= 0);
     expData = ds.find(d => lanc.indexOf(d) < 0) || ds[ds.length - 1]; expMes = expData.slice(0, 7); expAba = 'dia'; expSel = null;
     if (location.hash !== '#expedicao') location.hash = '#expedicao'; else desenhar();
-    aviso(nomeMes(expMes) + ': ' + r.nd + ' dia(s) e ' + r.nl + ' linha(s) de loja trazidos' + (r.eq ? ' · equipe com ' + r.eq + ' nomes' : '') + '. Aberto no dia ' + br(expData) + (lanc.indexOf(expData) < 0 ? ' (ainda sem lançamento)' : '') + '. Relatórios em Painel da expedição.'); })
+    aviso(nomeMes(expMes) + ': ' + r.nd + ' dia(s) e ' + r.nl + ' linha(s) de loja trazidos' + (r.eq ? ' · equipe com ' + r.eq + ' nomes' : '') + '. Aberto no dia ' + br(expData) + (lanc.indexOf(expData) < 0 ? ' (ainda sem lançamento)' : '') + '. Relatórios em Painel da expedição.'); }))
     .catch(er => aviso('Não consegui ler a planilha: ' + er.message, 'bad'));
 }
 $('v-expedicao').addEventListener('input', e => { if (e.target.dataset.pq !== undefined && expSel) { if (/\D/.test(e.target.value)) { aviso('Itens: só número inteiro (ex.: 15).', 'bad'); e.target.setAttribute('aria-invalid', 'true'); return; }   // F-162: "1,5" não vira 15

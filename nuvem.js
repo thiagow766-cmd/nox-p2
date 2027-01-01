@@ -199,7 +199,7 @@ async function nuvemTrocarUma(op) {
   const area = SEG.meta.nuvem.area; let n = 0; NUV.enviando = !!op.soEnvia; NUV.puxando = !op.soEnvia;
   try {
     let so = op.soEnvia; for (let i = 0; i < 6; i++) { if (!so) n += await nuvemReceber(area, i ? null : op.novas); if (emModoTV()) break; if (!await nuvemMandar(area)) { so = 1; break; } so = 0; }   // outro PC gravou no meio: olha de novo e junta
-    NUV.ult = new Date().toLocaleTimeString('pt-BR').slice(0, 5); NUV.erro = ''; NUV.parou = 0; NUV.falhas = 0; if (!so && !emModoTV()) nuvemAgendar(5000);
+    NUV.ult = new Date().toLocaleTimeString('pt-BR').slice(0, 5); NUV.erro = ''; NUV.parou = 0; NUV.falhas = 0; if (typeof VERS !== 'undefined') VERS.falhou = false; if (!so && !emModoTV()) nuvemAgendar(5000);
   } catch (e) { console.warn('Nuvem:', e); NUV.mt = ''; NUV.erro = e.message; NUV.parou = NUV.parou || Date.now(); nuvemAgendar(e.cota ? 300000 : 30000); }
   return n;
 }
@@ -397,7 +397,7 @@ async function nuvemMudou(area) {
   const N = []; for (const b of L) if (nuvemChaveOk(b.id) && b.id !== 'turnosIdx' && (await nuvemBase(b.id)).ut !== b.ut) N.push(b);
   if (NUV.mt !== era || N.length) NUV.mtEm = nuvemCrono(); else if (nuvemCrono() - (NUV.mtEm || 0) > 6000) NUV.mtCerto = era; return N;
 }
-const nuvemPode = () => !!nuvemAtiva() && !(typeof VERS !== 'undefined' && VERS.nova) && !SEG.travado && !!SEG.user && !!S && !!M && !!NUV.sess && navigator.onLine && !(NUV.contaArea && NUV.contaArea !== SEG.meta.nuvem.area);
+const nuvemPode = () => !!nuvemAtiva() && !(typeof VERS !== 'undefined' && (VERS.nova || VERS.alvo)) && !SEG.travado && !!SEG.user && !!S && !!M && !!NUV.sess && navigator.onLine && !(NUV.contaArea && NUV.contaArea !== SEG.meta.nuvem.area);
 /** Com uma janela aberta a troca espera ela fechar; este PC não espera junto, para continuar aparecendo como ligado. */
 async function nuvemVivo() {
   clearTimeout(NUV.tv); NUV.tv = null;

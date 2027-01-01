@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T21:21:25.450Z",
+ "atualizado": "2027-01-01T21:38:07.339Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -30038,11 +30038,11 @@
    "tela": "geral",
    "titulo": "Trava de versão: a nuvem recusa gravação de PC com o app desatualizado, e ele avisa para atualizar",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T15:19:05.646Z",
-   "atualizado": "2027-01-01T21:21:25.450Z",
+   "atualizado": "2027-01-01T21:38:07.339Z",
    "historico": [
     {
      "quando": "2027-01-01T15:19:05.646Z",
@@ -30071,6 +30071,14 @@
      "status": "aberto",
      "por": "juiz",
      "nota": "No celular a faixa cobre o menu e a busca enquanto está na tela (até 60 s, ou 5 min com número ou janela). Baixa."
+    },
+    {
+     "quando": "2027-01-01T21:38:07.339Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Trava refeita: F-604 a F-611 consertados. No celular a faixa fica embaixo da barra. Falta o Juiz."
     }
    ],
    "detalhe": "Pergunta do dono em 01/01/2027: como ter vários PCs sem conflito, como a Bluesoft. Os piores casos da rodada vêm de PC no app antigo (F-537, F-573, F-590). Depois que todos atualizarem, a regra da nuvem pode exigir um campo que só o app novo manda. Não entra junto com a atualização de 04/01. O dono pediu para revisar tudo junto depois dos testes: ainda não aprovou.",
@@ -30701,11 +30709,11 @@
    "tela": "geral",
    "titulo": "Trava de versão: a internet cai com o Wi-Fi ligado, e o PC fica fora do ar até ela voltar",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T21:10:04.720Z",
-   "atualizado": "2027-01-01T21:10:05.438Z",
+   "atualizado": "2027-01-01T21:38:06.690Z",
    "historico": [
     {
      "quando": "2027-01-01T21:10:04.720Z",
@@ -30720,6 +30728,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "Reproduzido 2 vezes no c126bab, com e sem o app instalado."
+    },
+    {
+     "quando": "2027-01-01T21:38:06.690Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "A versão baixa por trás, e o app só sai do ar com ela inteira no PC. Sem internet ou com arquivo que não chega, a pessoa trabalha sem nuvem. No máximo 35 s fora do ar. Falta o Juiz."
     }
    ],
    "ref": [
@@ -30737,11 +30753,11 @@
    "tela": "geral",
    "titulo": "Trava de versão: a internet volta sem o navegador avisar, e o PC desatualizado manda para a nuvem antes de conferir a versão",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T21:10:04.811Z",
-   "atualizado": "2027-01-01T21:10:05.523Z",
+   "atualizado": "2027-01-01T21:38:06.769Z",
    "historico": [
     {
      "quando": "2027-01-01T21:10:04.811Z",
@@ -30756,6 +30772,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "Reproduzido 1 de 1. Alta: é o que a trava existe para impedir. Os dados não se perderam neste caso."
+    },
+    {
+     "quando": "2027-01-01T21:38:06.769Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Pergunta que falhou não conta: a próxima troca pergunta de novo. A versão nova já vista segura a nuvem até atualizar. Falta o Juiz."
     }
    ],
    "ref": [
@@ -30773,11 +30797,11 @@
    "tela": "geral",
    "titulo": "Trava de versão: site com o index.html novo e outros arquivos ainda velhos deixa o PC com versões misturadas, dizendo que atualizou",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T21:10:04.892Z",
-   "atualizado": "2027-01-01T21:10:05.612Z",
+   "atualizado": "2027-01-01T21:38:06.854Z",
    "historico": [
     {
      "quando": "2027-01-01T21:10:04.892Z",
@@ -30792,6 +30816,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "Reproduzido em teste. Alta pelo estrago se acontecer; a chance no site de verdade eu não sei."
+    },
+    {
+     "quando": "2027-01-01T21:38:06.854Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Só avisa quando o sw.js do site já é da versão nova. A cópia do app entra inteira, com o número da versão no endereço, e é sempre ela que roda. Falta o Juiz."
     }
    ],
    "ref": [
@@ -30809,11 +30841,11 @@
    "tela": "triagem",
    "titulo": "Trava de versão: o app sai do ar no meio da importação dos PDFs, e o pedido fica incompleto sem aviso",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T21:10:04.978Z",
-   "atualizado": "2027-01-01T21:10:05.696Z",
+   "atualizado": "2027-01-01T21:38:06.931Z",
    "historico": [
     {
      "quando": "2027-01-01T21:10:04.978Z",
@@ -30828,6 +30860,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "Reproduzido com atraso posto por mim. Alta: pedido incompleto sem aviso, mas só se a hora cair no meio da importação."
+    },
+    {
+     "quando": "2027-01-01T21:38:06.931Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Leitura de arquivo passa por lendo(): a trava espera ela terminar. Falta o Juiz."
     }
    ],
    "ref": [
@@ -30845,11 +30885,11 @@
    "tela": "expedicao",
    "titulo": "Trava de versão: o texto que só grava no botão some aos 60 segundos, sem os 5 minutos",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T21:10:05.064Z",
-   "atualizado": "2027-01-01T21:10:05.778Z",
+   "atualizado": "2027-01-01T21:38:07.009Z",
    "historico": [
     {
      "quando": "2027-01-01T21:10:05.064Z",
@@ -30864,6 +30904,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "Reproduzido 2 vezes."
+    },
+    {
+     "quando": "2027-01-01T21:38:07.009Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Texto que só grava no botão ganha os 5 minutos. Falta o Juiz."
     }
    ],
    "ref": [
@@ -30881,11 +30929,11 @@
    "tela": "seguranca",
    "titulo": "Trava de versão: recarrega no meio do código de recuperação, sem faixa nem espera",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T21:10:05.149Z",
-   "atualizado": "2027-01-01T21:10:05.865Z",
+   "atualizado": "2027-01-01T21:38:07.097Z",
    "historico": [
     {
      "quando": "2027-01-01T21:10:05.149Z",
@@ -30900,6 +30948,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "Reproduzido 2 vezes."
+    },
+    {
+     "quando": "2027-01-01T21:38:07.097Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Olha todos os campos da tela de senha. Falta o Juiz."
     }
    ],
    "ref": [
@@ -30917,11 +30973,11 @@
    "tela": "geral",
    "titulo": "Trava de versão: janela fechada pelo limite de 5 minutos não deixa aviso do que se perdeu",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T21:10:05.243Z",
-   "atualizado": "2027-01-01T21:10:05.948Z",
+   "atualizado": "2027-01-01T21:38:07.176Z",
    "historico": [
     {
      "quando": "2027-01-01T21:10:05.243Z",
@@ -30936,6 +30992,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "Reproduzido 1 de 1, com o limite encurtado."
+    },
+    {
+     "quando": "2027-01-01T21:38:07.176Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Na volta uma janela diz o que não foi salvo. Tela que dormiu: 1 minuto para quem volta. Falta o Juiz."
     }
    ],
    "ref": [
@@ -30953,11 +31017,11 @@
    "tela": "geral",
    "titulo": "Trava de versão: gravação lenta vira \"não está conseguindo guardar\", e o PC não tenta atualizar de novo sozinho",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T21:10:05.350Z",
-   "atualizado": "2027-01-01T21:10:06.032Z",
+   "atualizado": "2027-01-01T21:38:07.255Z",
    "historico": [
     {
      "quando": "2027-01-01T21:10:05.350Z",
@@ -30972,6 +31036,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "Reproduzido 1 de 1."
+    },
+    {
+     "quando": "2027-01-01T21:38:07.255Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Tenta guardar de 15 em 15 s e atualiza quando conseguir. Falta o Juiz."
     }
    ],
    "ref": [
