@@ -73,18 +73,41 @@ function jtSemVersao(C, aberto) {
   if (fora.length <= 10) { fora.forEach(poe); return; } fora.forEach(x => { const g = jtAssunto(x.p); G[g] = (G[g] || 0) + 1; });
   Object.keys(G).forEach(g => jtFrase(C, g + ': ' + jtN(G[g], 'lugar', 'lugares') + ' com valor diferente em dois PCs. O valor que saiu está na cópia “juntar com a nuvem” (Cadastros → Backup).'));
 }
-/** A data do turno foi corrigida só num dos lados (F-566, F-569). L: o lado que ainda estava na data antiga (dl); W: o lado que já está na nova (dw); b: a versão em comum (null: não há); tinha: o que o dia antigo já tinha antes deste turno (S.diaTinha).
-    Passa de dl para dw, em L: o que W já levou (sem isto os mesmos KG e paletes ficavam nos dois dias) e o que L lançou depois, sem saber da troca (sem isto ficava preso no dia antigo). Onde o dia novo já tem valor, fica o dele, o outro continua no dia antigo e C avisa. Mexe em L. */
+/** A data do turno foi corrigida num PC (F-566, F-569). L: um lado que ainda está na data antiga (dl); W: o lado que já está na nova (dw); b: a versão em comum (null: não há); tinha: o que o dia antigo já tinha antes deste turno (S.diaTinha).
+    Passa de dl para dw, em L: o que W já levou (sem isto os mesmos KG e paletes ficavam nos dois dias) e o que L lançou depois, sem saber da troca (sem isto ficava preso no dia antigo).
+    Com W = {} e b = null ninguém levou nada ainda: vai tudo o que é deste turno. Onde o dia novo já tem valor, fica o dele, o outro continua no dia antigo e C avisa. Mexe em L. */
 function jtNaData(L, W, dl, dw, b, tinha, C) {
-  const passa = (a, b0, w0, w1, z, T, p) => Object.keys(a).forEach(k => { const v = a[k], s = o => jtObj(o) ? o[k] : undefined, bv = s(b0), y0 = s(w0), y1 = s(w1); if (!jtCheio(v)) return;
-    if (jtObj(v)) { const o = jtObj(z[k]) ? z[k] : {}; passa(v, bv, y0, y1, o, s(T), p + '/' + k); if (jtCheio(o)) z[k] = o; if (!jtCheio(v)) delete a[k]; return; }
-    const levou = !jtCheio(y0) && jtCheio(y1), novo = b ? !jtIgual(v, bv) && (!jtCheio(y0) || jtIgual(y0, bv)) : !jtCheio(y0) && !jtIgual(v, s(T)); if (!levou && !novo) return;
-    if (jtCheio(z[k])) { if (jtIgual(z[k], v)) { if (levou) delete a[k]; } else if (novo && C) C.disputas.push({ p: p + '/' + k, ficou: z[k], saiu: v }); return; }
-    z[k] = v; if (b && jtCheio(bv) && jtCheio(y0)) a[k] = bv; else delete a[k]; });
-  const T = tinha || {}; [[o => jtExp(o), { L: T.L, rend: T.rend }, 'M/exp/dias/'], [o => (o || {}).contagem || {}, T.cont, 'M/contagem/']].forEach(([fn, t, p]) => { const D = fn(L); if (!jtObj(D[dl])) return; const z = D[dw] || {}; passa(D[dl], fn(b)[dl], fn(W)[dl], fn(W)[dw], z, t, p + dw); if (jtCheio(z)) D[dw] = z; if (!jtCheio(D[dl])) delete D[dl]; });
-  const k = r => [r[4], r[5], r[6]].join('|'), no = (o, d) => new Set(((o || {}).cp || []).filter(r => jtIso(r[0]) === d).map(k)), A = no(W, dl), B = no(W, dw), E = no(b, dl); ((L || {}).cp || []).forEach(r => { if (jtIso(r[0]) === dl && !A.has(k(r)) && (B.has(k(r)) || !E.has(k(r)))) r[0] = br(dw); });
+  const s = (o, k) => jtObj(o) ? o[k] : undefined, tem = jtTem, T = tinha || {}, decide = (v, bv, y0, y1, tv) => ({ levou: !tem(y0) && tem(y1), novo: b ? !jtIgual(v, bv) && (!tem(y0) || jtIgual(y0, bv)) : !tem(y0) && !jtIgual(v, tv) });
+  const passa = (a, b0, w0, w1, z, t, p) => Object.keys(a).forEach(k => { const v = a[k], bv = s(b0, k), y0 = s(w0, k), y1 = s(w1, k), tv = s(t, k), q = p + '/' + k; if (!tem(v)) return;
+    if (jtObj(v)) { const o = jtObj(z[k]) ? z[k] : {}; passa(v, bv, y0, y1, o, tv, q); if (tem(o)) z[k] = o; if (!tem(v)) delete a[k]; return; }
+    const li = Array.isArray(v) && jtLista(q); if (li) { const M_ = x => jtPorChave(Array.isArray(x) ? x : [], li[1]), B = M_(bv), A0 = M_(y0), A1 = M_(y1), T_ = M_(tv), Z = M_(z[k]), fica = [], vai = [];   // linha a linha (Frigorífico)
+      M_(v).forEach((x, c) => { const d = decide(x, B.get(c), A0.get(c), A1.get(c), T_.get(c)); if (!d.levou && !d.novo) fica.push(x); else if (!Z.has(c)) { vai.push(x); if (b && B.has(c) && A0.has(c)) fica.push(B.get(c)); } else if (!(d.levou && jtIgual(Z.get(c), x))) fica.push(x); }); if (vai.length) z[k] = (z[k] || []).concat(vai); if (fica.length) a[k] = fica; else delete a[k]; return; }
+    const d = decide(v, bv, y0, y1, tv); if (!d.levou && !d.novo) return;
+    if (tem(z[k])) { if (jtIgual(z[k], v)) { if (d.levou) delete a[k]; } else if (d.novo && C) C.disputas.push({ p: q, ficou: z[k], saiu: v }); return; }
+    z[k] = v; if (b && tem(bv) && tem(y0)) a[k] = bv; else delete a[k]; });
+  const dia = (fn, t, p) => { const D = fn(L), a = D[dl]; if (!jtObj(a)) return; const z = D[dw] || {}, auto = a.auto, tinhaL = s(t, 'L'), era = {}; Object.keys(a.L || {}).forEach(l => { era[l] = jtTxt(a.L[l]); }); if (auto) delete a.auto;
+    passa(a, fn(b)[dl], fn(W)[dl], fn(W)[dw], z, t, p + dw);
+    // o que a Expedição calculou sozinha acompanha a loja: sem isto o KG calculado passava por digitado no dia novo
+    if (jtObj(auto)) { Object.keys(auto).forEach(l => { if (s(tinhaL, l) !== undefined && jtTxt(s(a.L, l)) === era[l]) return; if (b && s(s(fn(W)[dl], 'auto'), l) && jtTxt(s(a.L, l)) === era[l]) return; z.auto = z.auto || {}; if (!z.auto[l]) z.auto[l] = auto[l]; delete auto[l]; }); if (Object.keys(auto).length) a.auto = auto; }
+    if (tem(z)) D[dw] = z; if (!tem(a)) delete D[dl]; };
+  dia(o => jtExp(o), { L: T.L, rend: T.rend }, 'M/exp/dias/'); dia(o => (o || {}).contagem || {}, T.cont, 'M/contagem/');
+  const k = r => [r[4], r[5], r[6]].join('|'), no = (o, d) => new Set(((o || {}).cp || []).filter(r => jtIso(r[0]) === d).map(k)), A = no(W, dl), B = no(W, dw), E = no(b, dl), so = b || B.size; if (so) ((L || {}).cp || []).forEach(r => { if (jtIso(r[0]) === dl && !A.has(k(r)) && (B.has(k(r)) || !E.has(k(r)))) r[0] = br(dw); });   // Controle: só dá para saber de quem é a linha comparando com o outro lado; sem ele, o próprio Controle é refeito ao mandar
   return L;
 }
+/** Em que data está cada lado dos cadastros: [{ de, para, daqui, tinha, fechado }], um por lado que ainda não está em `fica`; { base: true } quando só a versão em comum ficou para trás.
+    S: o turno deste PC; dia: o turno da nuvem; t, b: os cadastros da nuvem e a versão em comum (turnoDe diz de que turno e data são; o app antigo não diz, e vale a data do turno da nuvem). */
+function jtDatas({ S, dia, t, b, fica, deOutro }) {
+  const meu = S.criado || 0, data = o => { const [c, d] = String((o || {}).turnoDe || '').split('|'); return d ? (Number(c) === meu ? d : '') : null; }, tinha = (s, x) => ((s || {}).diaTinha || {})[x], L = [];
+  const la = data(t) === null ? (dia && (dia.criado || 0) === meu ? dia.turno : '') : data(t), db = data(b);
+  if (la && la !== fica) L.push({ de: la, para: fica, daqui: false, tinha: tinha(dia, la), fechado: deOutro(la) });
+  if (S.turno !== fica) L.push({ de: S.turno, para: fica, daqui: true, tinha: tinha(S, S.turno), fechado: deOutro(S.turno) });
+  if (db && db !== fica && !L.some(o => o.de === db)) L.push({ de: db, para: fica, base: true });
+  return L;
+}
+/** A data nova do turno chegou antes dos lançamentos de quem a corrigiu: passa para ela, em M, tudo o que é deste turno. B: os últimos cadastros vindos da nuvem; se já eram da data nova, eles dizem o que fica no dia antigo. */
+function jtDataChega(M, B, S, para, deOutro, C) { B = B || {}; const so = deOutro || String(B.turnoDe || '') === (S.criado || 0) + '|' + para; return jtNaData(M, so ? B : {}, S.turno, para, so ? B : null, (S.diaTinha || {})[S.turno], C); }
+/** Tem alguma coisa de verdade? Viagem com os caminhões em branco não conta. */
+const jtTem = v => jtObj(v) ? Object.values(v).some(jtTem) : Array.isArray(v) ? v.some(jtTem) : v !== undefined && v !== null && v !== '';
 /** Cada lugar em que `d` ficou diferente de `a`, com o valor de antes. Os mesmos caminhos do jtUm. */
 function jtDifs(a, d, p, fn) {
   if (jtIgual(a, d)) return;
@@ -155,7 +178,12 @@ function jtSoDados(o) { if (!o) return o; const r = jtSem(o, ['drive', 'bkIgnora
 function jtCadastros(x) {
   const f = jtSoDados, m = f(x.m); let b = f(x.b), t = f(x.t); const C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], buracos: [], perdeu: 0, antes: x.antes };
   const solta = o => o && Object.assign(jtSem(o, []), JSON.parse(JSON.stringify({ exp: o.exp, contagem: o.contagem, cp: o.cp })));
-  (x.data || []).forEach(({ de, para, daqui, tinha }) => { const vb = x.primeira ? null : b, W = daqui ? t : m, nb = b && jtNaData(solta(b), W, de, para, vb, tinha); if (daqui) jtNaData(m, W, de, para, vb, tinha, C); else t = jtNaData(solta(t), W, de, para, vb, tinha, C); b = nb; });
+  // os dois lados ainda na data antiga (a data nova chegou antes dos lançamentos de quem a corrigiu): ninguém levou nada, e vai tudo o que é do turno
+  const dt = (x.data || []).filter(o => !o.base), soB = (x.data || []).find(o => o.base), tudo = dt.length === 2 && dt[0].de === dt[1].de && !dt[0].fechado;
+  if (tudo) { const { de, para } = dt[0], la = dt.find(o => !o.daqui), aqui = dt.find(o => o.daqui), tinha = aqui.tinha || la.tinha; if (b) b = jtNaData(solta(b), {}, de, para, null, tinha); t = jtNaData(solta(t), {}, de, para, null, tinha, C); jtNaData(m, {}, de, para, null, tinha, C); }
+  else dt.forEach(({ de, para, daqui, tinha }) => { const vb = x.primeira ? null : b, W = daqui ? t : m, nb = b && jtNaData(solta(b), W, de, para, vb, tinha); if (daqui) jtNaData(m, W, de, para, vb, tinha, C); else t = jtNaData(solta(t), W, de, para, vb, tinha, C); b = nb; });
+  // só a versão em comum está na data antiga: sem passar também, o que foi apagado ou trocado no dia novo parecia lançado do outro lado, e voltava
+  if (soB && b) [m, t].forEach(W => { b = jtNaData(solta(b), W, soB.de, soB.para, b, undefined); });
   if (!x.tv && !x.prefere) C.sem = [];
   C.velha = !C.confia && !!b && (jtUltimoDia(t) < jtUltimoDia(m) || jtFaltam(b, t) > 0); // sem registro da última troca, vale o lado que tem mais dias; o último dia só desempata. Um PC parado há 6 dias que abre o turno de hoje (ou com o relógio adiantado) tem o dia mais novo, mas não tem os do meio (F-535)
   // o dia que está aberto não conta: a primeira loja lançada hoje num PC parado não o deixa mais adiantado que quem corrigiu os dias de trás

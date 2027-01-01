@@ -1,0 +1,35 @@
+#!/usr/bin/env node
+/* Simula N noites com três PCs ao vivo: um corrige a data do turno enquanto os outros lançam, apagam e trocam valores, com as gravações chegando em qualquer ordem.
+   Usa as funções de verdade de juntar.js (jtTurno, jtCadastros, jtDatas, jtDataChega); só a fila da nuvem é de mentira, copiada de nuvemReceber: se ela mudar, mude aqui.
+   Uso: node .claude/skills/pandora/scripts/simdata.cjs <pasta do app> [noites] [datas: 15 | 15,14 | 15,14,15] [juntos] */
+const vm=require("vm"),fs=require("fs"),R=process.argv[2]+"/",N=+process.argv[3]||3000,VAI=(process.argv[4]||'15').split(','),PARC=process.argv[5]!=='juntos';
+const ctx=vm.createContext({console});for(const l of fs.readFileSync(R+"core.js","utf8").split("\n"))if(/^const (br|s_|vaz|normForn|cod_) ?=/.test(l))vm.runInContext(l,ctx);vm.runInContext("var codTela=String",ctx);vm.runInContext(fs.readFileSync(R+"juntar.js","utf8"),ctx);
+const {jtDatas,jtDataChega,jtTurno,jtCadastros,jtNaData,jtDescende,jtVersao,jtIgual}=vm.runInContext("({jtDatas,jtDataChega,jtTurno,jtCadastros,jtNaData,jtDescende,jtVersao,jtIgual})",ctx);const cop=v=>JSON.parse(JSON.stringify(v)),D=d=>'2026-12-'+d;
+const vz=()=>({lojas:{},viagens:[[{cam:'',lojas:''}]]});let ruim=0,tipos={},conv=0;
+for(let s=1;s<=N;s++){let x=s*7919+13;const r=n=>{x=(x*1103515245+12345)&0x7fffffff;return (x>>8)%n};
+ const S0={criado:9,turno:D(14),recs:[],peso:{},diaTinha:{[D(14)]:{L:{30:{kg:9}},rend:{},cont:{lojas:{30:{pal:9}}}}}},M0={exp:{dias:{[D(14)]:{L:{1:{kg:101.5},2:{kg:102.5},3:{kg:103.5},30:{kg:9}}}}},contagem:{[D(14)]:Object.assign(vz(),{lojas:{2:{pal:7},30:{pal:9}}})},cp:[],banco:{},turnoDe:'9|'+D(14)};
+ let ut=10;const nuv={dia:{v:cop(S0),vv:{A:1},ut},cad:{v:cop(M0),vv:{A:1},ut}},log=[];
+ const P=['A','B','C'].map(id=>({id,S:cop(S0),M:cop(M0),b:{dia:{v:cop(S0),vv:{A:1},cv:{A:1},ut},cad:{v:cop(M0),vv:{A:1},cv:{A:1},ut}},env:{},disp:0}));
+ const tde=(p,so)=>{const v=p.S.criado+'|'+p.S.turno;if(p.M.turnoDe===v)return;p.M.turnoDe=v;if(!so)p.env.cad=1};
+ const recebe=(p,ks)=>{const vai=['cad','dia'].filter(k=>(!ks||ks.includes(k))&&p.b[k].ut!==nuv[k].ut).map(k=>({k,t:cop(nuv[k].v),vv:nuv[k].vv,ut:nuv[k].ut,B:p.b[k]}));if(!vai.length)return 0;tde(p);const bDia=p.b.dia.v,bCad=p.b.cad.v,S=p.S;
+  const xx=f=>({b:cop(f.B.v),t:cop(f.t),confia:jtDescende(f.B.cv||f.B.vv,f.vv),aberto:[S.turno,D(15)],hist:[]}),fD=vai.find(f=>f.k==='dia'),turno=()=>jtTurno(Object.assign(xx(fD),{m:cop(p.S)})),tinha=(s,y)=>((s||{}).diaTinha||{})[y];
+  const data=f=>{const q=fD?turno():null;return q&&q.outroTurno?[]:jtDatas({S,dia:fD?fD.t:bDia,t:f.t,b:f.B.v,fica:q?q.v.turno:S.turno,deOutro:()=>false})};
+  const Q=vai.map(f=>f.k==='dia'?turno():jtCadastros(Object.assign(xx(f),{m:cop(p.M),data:data(f)})));
+  vai.forEach((f,i)=>{const q=Q[i];if(f.k==='dia'&&!q.outroTurno&&q.v.turno!==p.S.turno&&!vai.some(g=>g.k==='cad')){jtDataChega(p.M,bCad,p.S,q.v.turno,false,{disputas:[]});p.env.cad=1}
+   p.disp+=q.disputas.length;if(f.k==='dia')p.S=cop(q.v);else p.M=cop(q.v)});tde(p,true);
+  vai.forEach((f,i)=>{p.b[f.k]={v:cop(f.t),vv:jtVersao(f.B.vv,f.vv),cv:f.vv,ut:f.ut};if(!jtIgual(Q[i].v,f.t))p.env[f.k]=1});return 1};
+ const manda=(p,k)=>{if(!p.env[k])return;if(Object.keys(p.env).length)tde(p);if(k==='cad'&&p.env.dia)k='dia';const v=k==='dia'?p.S:p.M;if(jtIgual(v,p.b[k].v)){delete p.env[k];return}if(nuv[k].ut!==p.b[k].ut){recebe(p);return}const vv=jtVersao(p.b[k].vv,null,p.id);nuv[k]={v:cop(v),vv,ut:++ut};p.b[k]={v:cop(v),vv,ut};delete p.env[k]};
+ const quer={},apag={};let mudei=0;const datas=VAI.slice();let n=20;const total=18;
+ const muda=(p,d)=>{const de=p.S.turno;if(de===D(d))return;const e=p.M.exp.dias,c=p.M.contagem;const T=(p.S.diaTinha||{})[de]||{L:{},cont:{lojas:{}}},nv=D(d),foto=()=>cop({L:(e[nv]||{}).L||{},rend:{},cont:{lojas:(c[nv]||{}).lojas||{}}}),F=foto();const leva=(o,tt,z)=>Object.keys(o||{}).forEach(l=>{if(JSON.stringify(o[l])===JSON.stringify((tt||{})[l]))return;if(z[l])return;z[l]=o[l];delete o[l]});if(e[de]){e[nv]=e[nv]||{L:{}};leva(e[de].L,T.L,e[nv].L)}if(c[de]){c[nv]=c[nv]||vz();leva(c[de].lojas,T.cont.lojas,c[nv].lojas)}const DT=Object.assign({},p.S.diaTinha);delete DT[de];DT[nv]=F;p.S.diaTinha=DT;p.S.turno=nv;p.env.dia=p.env.cad=1;log.push(p.id+' muda para '+d)};
+ for(let i=0;i<total;i++){const p=P[r(3)],a=r(10);if(a<3&&p.id!=='A'){const l=n++,d=p.S.turno;if(r(2)){const e=p.M.exp.dias;e[d]=e[d]||{L:{}};e[d].L[l]={kg:l+0.5};quer['k'+l]=l+0.5;log.push(p.id+' KG loja '+l+' em '+d.slice(8))}else{const c=p.M.contagem;c[d]=c[d]||vz();c[d].lojas[l]={pal:l};quer['p'+l]=l;log.push(p.id+' paletes loja '+l+' em '+d.slice(8))}p.env.cad=1}
+  else if(a===9&&p.id==='B'&&!apag.k1&&r(2)){const o=((p.M.exp.dias[p.S.turno]||{}).L||{});if(o[1]){delete o[1];apag.k1=1;p.env.cad=1;log.push('B apaga loja 1 em '+p.S.turno.slice(8))}}else if(a===9&&p.id==='C'&&!mudei&&r(2)){const o=((p.M.exp.dias[p.S.turno]||{}).L||{});if(o[2]){o[2]={kg:222.5};mudei=1;quer.k2=222.5;p.env.cad=1;log.push('C troca loja 2 em '+p.S.turno.slice(8))}}
+  else if(a<4&&p.id==='A'&&datas.length)muda(p,datas.shift());else if(a<7){const q=PARC?[null,['dia'],['cad']][r(3)]:null;if(recebe(p,q))log.push(p.id+' recebe '+(q||'tudo'))}else{const k=['dia','cad'][r(2)];if(p.env[k]){manda(p,k);log.push(p.id+' manda '+k)}}}
+ for(let i=0;i<12;i++)P.forEach(p=>{recebe(p);manda(p,'dia');manda(p,'cad')});P.forEach(p=>recebe(p));while(datas.length)datas.shift();
+ const fim=P[0].S.turno,E=[];for(const p of P){const e=p.M.exp.dias,c=p.M.contagem;if(p.S.turno!==fim)E.push('data diferente');for(const d of [D(14),D(15)]){const certo=d===fim,L=(e[d]||{}).L||{},C=(c[d]||{}).lojas||{};
+   const K=Object.assign({k1:101.5,k2:102.5,k3:103.5,p2:7},quer);if(((e[D(14)]||{}).L||{})[30]===undefined||((c[D(14)]||{}).lojas||{})[30]===undefined)E.push('o do outro turno saiu do dia 14');if(((e[D(15)]||{}).L||{})[30]||((c[D(15)]||{}).lojas||{})[30])E.push('o do outro turno foi para o 15');if(apag.k1){delete K.k1;if(L[1])E.push('apagado voltou')}if(certo&&K.k2!==(L[2]||{}).kg)E.push('troca perdida');for(const k in K){const v=k[0]==='k'?(L[k.slice(1)]||{}).kg:(C[k.slice(1)]||{}).pal;if(certo&&v===undefined)E.push(k[0]==='k'?'KG falta no dia certo':'paletes faltam no dia certo');if(!certo&&v!==undefined)E.push((k[0]==='k'?'KG':'paletes')+(((k[0]==='k'?((((e[fim]||{}).L||{})[k.slice(1)])||{}).kg:((((c[fim]||{}).lojas||{})[k.slice(1)])||{}).pal)!==undefined)?' nos dois dias':' presos no dia errado'))}}}
+ if(new Set(P.map(p=>JSON.stringify(Object.entries(p.M.exp.dias).sort())+JSON.stringify(Object.entries(p.M.contagem).sort()))).size>1)conv++;
+ const u=[...new Set(E)];if(u.length){ruim++;u.forEach(t=>tipos[t]=(tipos[t]||0)+1);const t=u.join(' + ');if(!globalThis['_'+t]){globalThis['_'+t]=1;if(Object.keys(globalThis).filter(k=>k[0]==='_'&&k[1]!=='_').length<=4)console.log('semente',s,'['+t+'] disputas',P.map(p=>p.disp).join(),'\n   '+log.join(' | '))}}
+}
+console.log('datas',VAI.join('->'),PARC?'chega em partes':'chega junto','| rodadas',N,'| erradas',ruim,JSON.stringify(tipos));
+
+process.exit(ruim ? 1 : 0);

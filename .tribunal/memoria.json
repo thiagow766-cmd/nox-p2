@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T06:28:35.886Z",
+ "atualizado": "2027-01-01T06:38:31.234Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -28818,11 +28818,11 @@
    "tela": "geral",
    "titulo": "Data do turno corrigida num PC enquanto outro, sem internet, lança no dia antigo: o lançamento fica no dia antigo com o turno no novo; com os dois no app novo, a Contagem do dia fica nos dois dias, sem aviso",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T05:50:44.447Z",
-   "atualizado": "2027-01-01T06:28:34.955Z",
+   "atualizado": "2027-01-01T06:38:31.044Z",
    "historico": [
     {
      "quando": "2027-01-01T05:50:44.447Z",
@@ -28845,6 +28845,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "0fd6710: T-825, T-826 e T-827 passam, e a data que vai e volta também. Não fecha ao vivo: T-830 falhou 1 de 5 aqui, e com a internet da sala lenta 6 de 10. Fica 14: loja 8 e loja 4, 15: o resto, e os 7 paletes da loja 2 nos dois dias, com Conferir escondido, os três PCs no app novo e ligados. Causa: entre a gravação do turno e a dos cadastros da sala, a nuvem tem data 15 com lançamentos do 14. Quem recebe nessa hora muda a data, deixa no 14 o que é igual à base e marca turnoDe=15; a sala lê a marca e não passa nada. Sugestão testada no modelo: quem adota a data nova passa tudo o que é do turno (tudo menos diaTinha), sem comparar com a base: de 182 e 252 rodadas erradas em 3000 para 0"
+    },
+    {
+     "quando": "2027-01-01T06:38:31.044Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Cada lado dos cadastros, inclusive a versão em comum, passa para a data nova pela mesma regra (jtDatas); quem recebe só a data passa tudo o que é do turno (jtDataChega). O que foi apagado ou trocado no dia novo não volta mais. simdata.cjs: 0 erro em 18 mil noites com dado de outro turno, apagado e trocado no meio (antes, 914 em 6 mil). Internet lenta 7 de 7."
     }
    ],
    "detalhe": "Não é só da atualização. 1) Dois PCs no app novo: a sala corrige de 14 para 15, a doca sem internet lança KG na loja 8 e 3 paletes na loja 4 no dia 14. Junta: a loja 8 e a loja 4 ficam no 14, e os 7 paletes da loja 2 ficam no 14 E no 15, com Conferir escondido. A Contagem do dia 14 foi apagada na sala e mudada na doca, e fica a mudança inteira. data() devolve null quando há versão em comum, então jtNaData não roda. 2) Na atualização, pelos dois lados (a doca corrige e a sala lança, ou o contrário): não dobra, mas o lançamento novo fica no 14; jtNaData só passa o que já está no dia novo. Conferir mostra só 'Data do turno'.",
@@ -74088,6 +74096,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "0fd6710: falhou 1 de 5 rodadas minhas; o roteiro é bom, a ordem das gravações é que varia. Falha certa só com juiz-data-corrigida-internet-lenta ou teste de função"
+    },
+    {
+     "quando": "2027-01-01T06:38:31.152Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Passou 4 de 4 no conserto novo. Falta o Juiz repetir."
     }
    ],
    "achados": [
@@ -74095,11 +74110,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "0fd6710: falhou 1 de 5 rodadas minhas; o roteiro é bom, a ordem das gravações é que varia. Falha certa só com juiz-data-corrigida-internet-lenta ou teste de função"
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Passou 4 de 4 no conserto novo. Falta o Juiz repetir."
    },
-   "atualizado": "2027-01-01T06:28:35.505Z"
+   "atualizado": "2027-01-01T06:38:31.152Z"
   },
   {
    "id": "T-831",
@@ -74148,6 +74163,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "0fd6710: 2 de 3. A lentidão da sala é forçada. Sem nadaSumiu, porque o lançamento muda de dia"
+    },
+    {
+     "quando": "2027-01-01T06:38:31.234Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Passou 7 de 7 no conserto novo. Falta o Juiz repetir."
     }
    ],
    "achados": [
@@ -74155,11 +74177,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "0fd6710: 2 de 3. A lentidão da sala é forçada. Sem nadaSumiu, porque o lançamento muda de dia"
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Passou 7 de 7 no conserto novo. Falta o Juiz repetir."
    },
-   "atualizado": "2027-01-01T06:28:35.704Z"
+   "atualizado": "2027-01-01T06:38:31.234Z"
   },
   {
    "id": "T-833",

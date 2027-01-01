@@ -76,3 +76,9 @@ Antes de confiar nele, **prove que ele pega defeito**: copie o app para uma past
 de propósito (gravar na loja errada, não marcar o número, aceitar letra) e rode com `--raiz`. Se passar, o sorteio é
 fraco: falta uma ação ou uma regra. Foi assim que se viu que ele nunca saía de um campo com PageDown.
 Na C2-R01 o Juiz plantou dez defeitos que passavam (F-458); as regras acima foram apertadas até os dez caírem.
+
+## Simulação da data do turno (sem navegador)
+
+`node .claude/skills/pandora/scripts/simdata.cjs . 6000 15,14,15` roda 6.000 noites com três PCs em que um corrige a data
+do turno enquanto os outros lançam, apagam e trocam valores. Rode sempre que mexer em `jtCadastros`, `jtDatas`, `jtNaData` ou
+`nuvemReceber`: o defeito F-569 dependia da ordem de chegada, e o roteiro no navegador passava 4 vezes em 5.
