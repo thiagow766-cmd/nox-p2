@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 10:35 · app v0.29.46 · ciclo 2 · 608 achado(s), 41 decisão(ões), 874 teste(s) salvos
+Atualizada em 01/01/2027, 11:13 · app v0.29.46 · ciclo 2 · 608 achado(s), 42 decisão(ões), 874 teste(s) salvos
 
 ## Onde paramos
 
@@ -700,6 +700,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | D-039 | 31/12/2026 | Item que sai da loja pede motivo; só 'O colaborador não pegou' tira o ponto. Contagem de paletes manda nos pallets dos pontos e dá o conferente da saída. | dono | 30/12 e 31/12/2026. |  |
 | D-040 | 31/12/2026 | Empilhador sem 'Conferido': o nome em 'Quem desceu' vale como feito. | dono | 31/12/2026: 'Só uma pessoa desce'. |  |
 | D-041 | 31/12/2026 | Tela de entrada com a doca viva: 07:00 abre, 07:00 às 19:00 recebimento, 19:00 às 20:00 fecha com transferências encostando, 20:00 às 07:00 fechada com luz passando. | dono | 31/12/2026: gostou das duas primeiras imagens e pediu um painel dinâmico pelo horário. |  |
+| D-042 | 01/01/2027 | Janela para atualizar todos os PCs juntos: qualquer dia às 10:00 (hora de Brasília), entre turnos. A versão nova é publicada pouco antes das 10:00 desse dia, e não antes: com internet, PC que abre ou recarrega já pega a versão nova sozinho, e publicar de véspera deixaria metade dos PCs em cada versão durante a noite. | dono | Resposta do dono em 01/01/2027 à pergunta 4 da rodada C2-R02 (F-537). O pedido de publicar ainda não foi feito. | F-537, F-573, F-584 |
 
 ## Testes salvos (último resultado)
 
