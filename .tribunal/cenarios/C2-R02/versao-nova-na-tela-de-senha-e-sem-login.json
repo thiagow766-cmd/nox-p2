@@ -1,0 +1,85 @@
+{
+ "nome": "Sai versão nova com um PC na tela de senha e outro sem senha",
+ "objetivo": "D-049. Na tela de senha não há o que esperar: atualiza antes de entrar.",
+ "pcs": {
+  "sala": {},
+  "solto": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "travar"
+  },
+  {
+   "pc": "solto",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "solto",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 3
+  },
+  {
+   "pc": "solto",
+   "faz": "conferir",
+   "js": "(window.__n=S.recs.length,sessionStorage.setItem('n',S.recs.length),true)",
+   "nota": "PC sem senha e sem nuvem"
+  },
+  {
+   "faz": "publicar"
+  },
+  {
+   "pc": "sala",
+   "faz": "voltarAtualizado",
+   "entrar": false,
+   "nota": "na tela de senha atualiza sozinho, sem esperar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "/App atualizado para a versão/.test(document.getElementById('segTela').innerText)&&document.activeElement.id==='segS'?true:document.activeElement.id+' '+document.getElementById('segTela').innerText.slice(0,120)",
+   "nota": "diz que atualizou, com o cursor na senha",
+   "espera": 3000
+  },
+  {
+   "pc": "sala",
+   "faz": "entrar",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "S.recs.length>0",
+   "nota": "o pedido está lá"
+  },
+  {
+   "pc": "solto",
+   "faz": "voltarAtualizado"
+  },
+  {
+   "pc": "solto",
+   "faz": "conferir",
+   "js": "String(S.recs.length)===sessionStorage.getItem('n')&&window.__avisos.some(a=>/App atualizado/.test(a))?true:S.recs.length+' '+JSON.stringify(window.__avisos)",
+   "nota": "o PC sem senha voltou com tudo e avisou",
+   "espera": 8000
+  },
+  {
+   "pc": "solto",
+   "faz": "conferir",
+   "js": "Object.values(S.peso).some(r=>Number(r.H)===102||Number(r.H)===101)?true:JSON.stringify(S.peso).slice(0,200)",
+   "nota": "o peso lançado continua"
+  }
+ ]
+}

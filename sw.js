@@ -14,7 +14,7 @@ const ARQUIVOS = [
   './', 'index.html', 'app.css', 'manifest.webmanifest',
   'seeds.js', 'parser.js', 'core.js', 'ui.js', 'doca.js', 'seguranca.js', 'acesso.js', 'treino.js', 'turnos.js', 'triagem.js', 'atacado.js', 'operacao.js',
   'memoria.js', 'cadastros.js', 'folhas.js', 'amarracao.js', 'pallet3d.js', 'cpedidos.js', 'expedicao.js',
-  'divergencias.js', 'inventario.js', 'contagem.js', 'rendimento.js', 'relatorios.js', 'pontos.js', 'registros.js', 'colab.js', 'tv.js', 'backup.js', 'juntar.js', 'dois.js', 'nuvem.js', 'busca.js', 'inicio.js', 'drive.js',
+  'divergencias.js', 'inventario.js', 'contagem.js', 'rendimento.js', 'relatorios.js', 'pontos.js', 'registros.js', 'colab.js', 'tv.js', 'backup.js', 'juntar.js', 'dois.js', 'nuvem.js', 'versao.js', 'busca.js', 'inicio.js', 'drive.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'icons/apple-touch-icon.png', 'icons/favicon-32.png'
 ];
@@ -58,6 +58,7 @@ self.addEventListener('fetch', ev => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (req.url.startsWith(PASTA_LIB)) { ev.respondWith(guardadoPrimeiro(req, LIBS)); return; }
+  if (url.search === '?ver') return;   // "qual é a versão no ar?" (versao.js): só vale a resposta do site, nunca a cópia guardada
   if (url.origin === self.location.origin) { ev.respondWith(redePrimeiro(req)); return; }
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') { ev.respondWith(guardadoEAtualiza(req, FONTES)); return; }
 });

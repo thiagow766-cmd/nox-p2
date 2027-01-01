@@ -20,11 +20,17 @@ const iso = d => d.toISOString().slice(0, 10), dorme = ms => new Promise(r => se
 
 /** Pasta do app numa versão: 'atual', 'publicada' (origin/main), uma pasta, 'v0.29.6' ou qualquer commit. */
 function versao(raiz, v) {
-  if (!v || v === 'atual') return raiz; if (fs.existsSync(path.join(v, 'index.html'))) return path.resolve(v);
+  if (!v || v === 'atual') return raiz; if (v === 'proxima') return proxima(raiz); if (fs.existsSync(path.join(v, 'index.html'))) return path.resolve(v);
   const git = a => cp.execFileSync('git', a, { cwd: raiz, encoding: 'utf8', maxBuffer: 1 << 28 }).trim();
   let ref = v === 'publicada' ? 'origin/main' : v; if (/^v\d/.test(v)) { ref = (git(['log', '--format=%h %s', 'origin/main']).split('\n').find(l => l.split(' ')[1] === v + ':') || '').split(' ')[0]; if (!ref) throw new Error('não achei a versão ' + v + ' em origin/main'); }
   const sha = git(['rev-parse', '--short', ref + '^{commit}']), dir = path.join(os.tmpdir(), 'noxp2-versoes', sha);
   if (!fs.existsSync(path.join(dir, 'index.html'))) { fs.mkdirSync(dir, { recursive: true }); cp.execSync('git archive ' + sha + ' | tar -x -C ' + JSON.stringify(dir), { cwd: raiz }); } return dir;
+}
+
+/** Cópia do app com o número da versão seguinte, para testar a publicação com os PCs abertos. */
+function proxima(raiz) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'noxp2-proxima-')); fs.readdirSync(raiz).filter(f => !/^(\.|node_modules|claude$|teste$)/.test(f)).forEach(f => fs.cpSync(path.join(raiz, f), path.join(dir, f), { recursive: true }));
+  const ve = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8').match(/class="foot">\s*v([\d.]+)/)[1], n = ve.split('.').slice(0, 3).map(Number); n[2]++; ['index.html', 'sw.js'].forEach(f => fs.writeFileSync(path.join(dir, f), fs.readFileSync(path.join(dir, f), 'utf8').split(ve).join(n.join('.')))); return dir;
 }
 
 /* ---------------- dentro da página ---------------- */
@@ -161,6 +167,10 @@ const FAZ = {
   async internet(E, pc, p) { pc.net.on = p.ligada !== false; if (pc.page) await E.sinal(pc); },
   async rede(E, pc, p) { ['atraso', 'perdeResposta', 'falhaDepois', 'status', 'onde'].forEach(k => { if (p.normal) delete pc.net[k]; if (p[k] !== undefined) pc.net[k] = p[k]; }); },
   async atualizarApp(E, pc, p) { pc.raiz = !p.versao || p.versao === 'atual' ? E.raiz : versao(E.repo, p.versao === 'velha' ? E.op.velha || 'publicada' : p.versao); if (pc.page) await FAZ.recarregar(E, pc, p); },
+  /** Sai uma versão nova no site, com os PCs abertos: ninguém recarrega nada. `pcs`: só estes enxergam (os outros ainda estão com a cópia antiga do site). */
+  async publicar(E, pc, p) { const dir = E.seguinte = E.seguinte || versao(E.raiz, p.versao || 'proxima'); for (const x of Object.values(E.pcs)) if (!p.pcs || p.pcs.indexOf(x.nome) >= 0) x.raiz = dir; },
+  /** Espera o app sair do ar, recarregar e voltar; quem estava dentro digita a senha de novo. */
+  async voltarAtualizado(E, pc, p) { const q = pc.quem; await pc.page.waitForFunction(() => typeof VERS !== 'undefined' && !!VERS.veio && (!!document.querySelector('#segTela:not([hidden])') || !!S), null, { timeout: p.espera || 90000 }); await E.pronto(pc); if (await E.naTelaDeSenha(pc)) { pc.quem = ''; if (q && p.entrar !== false) await FAZ.entrar(E, pc, { quem: p.quem || q }); } },
   async relogio(E, pc, p) { const q = pc.quem, salto = p.minutos - pc.torto / 60000; pc.torto = p.minutos * 60000; await E.acertarHora(pc);   // relógio adiantado parece tempo parado: a tela trava e a pessoa digita a senha
     if (salto >= 10 && pc.page && q && await pc.page.waitForSelector('#segS', { timeout: 3000 }).catch(() => null)) { pc.quem = ''; await dorme(150); await FAZ.entrar(E, pc, { quem: q }); } },
   async passar(E, pc, p) { E.desvio += (p.horas || 0) * 3600e3 + (p.minutos || 0) * 60000; for (const x of Object.values(E.pcs)) await E.acertarHora(x);
@@ -215,8 +225,8 @@ const FAZ = {
 };
 FAZ.turno = (E, pc) => pc.page.evaluate(() => S.turno);
 const abaBackup = async pc => { await pc.page.evaluate(() => { location.hash = '#cadastros'; cadAba = 'backup'; desenhar(); }); await pc.page.waitForSelector('#bkLista tbody tr', { timeout: 15000 }); };
-const SEM_LOGIN = ['abrir', 'fechar', 'entrar', 'entrarPelaNuvem', 'criarLogin', 'travar', 'recarregar', 'atualizarApp', 'internet', 'rede', 'relogio', 'tela', 'tecla', 'digitar', 'focar', 'ver', 'foto', 'conferir', 'avisou'];
-const SEM_PC = ['gravacoes', 'trafego', 'passar', 'assentar', 'nadaSumiu', 'iguais', 'esperar'];
+const SEM_LOGIN = ['abrir', 'fechar', 'entrar', 'entrarPelaNuvem', 'criarLogin', 'travar', 'recarregar', 'atualizarApp', 'internet', 'rede', 'relogio', 'publicar', 'voltarAtualizado', 'tela', 'tecla', 'digitar', 'focar', 'ver', 'foto', 'conferir', 'avisou'];
+const SEM_PC = ['publicar', 'gravacoes', 'trafego', 'passar', 'assentar', 'nadaSumiu', 'iguais', 'esperar'];
 Equipe.prototype.acertarHora = async function (pc) { const v = this.desvio + pc.torto; await pc.ctx.addInitScript(v => { window.__desvio = v; }, v); if (pc.page) await pc.page.evaluate(v => { window.__desvio = v; }, v); };
 Equipe.prototype.dia = function (d) { return typeof d === 'string' ? d : iso(new Date(this.inicio - 3 * 3600e3)).slice(0, 8) + String(d).padStart(2, '0'); };
 Equipe.prototype.chave = function (turno, p) { const t = p.tipo || 'exp', L = String(p.loja || 1); return t === 'exp' ? 'exp|' + this.dia(p.dia || 1) + '|' + L + '|' + (p.campo || 'sep') : t === 'peso' ? 'peso|' + turno + '|' + (p.lote || 'L' + L) + '|' + (p.campo || 'H') : t === 'colab' ? 'colab|' + turno + '|' + L : t === 'cont' ? 'cont|' + this.dia(p.dia || 1) + '|' + L : t === 'div' ? 'div|' + (p.id || 'dteste' + L) : t === 'tara' ? 'tara|' + (p.cod || '9001') + '|' + (p.forn || 'FRIGO A') : t === 'fech' || t === 'cam' ? t + '|' + this.dia(p.dia || 1) + '|' + p.id : t === 'desce' ? 'desce|' + turno + '|' + (p.cod || '7702') + '|' + p.id : t === 'rendh' || t === 'inv' ? t + '|' + p.id : (t === 'ptn' ? 'ptn|' : 'pts|') + (p.regra || 'palSep'); };
@@ -224,7 +234,7 @@ Equipe.prototype.valorNovo = function (p) { const n = this.n + 1, t = p.tipo || 
 async function passo(E, p) {
   if (p.juntos) { const r = await Promise.allSettled(p.juntos.map(x => passo(E, x))), ruim = r.find(x => x.status === 'rejected'); if (ruim) throw ruim.reason; return r.map(x => x.value).filter(Boolean).join(' · '); }
   const f = FAZ[p.faz]; if (!f) throw new Error('passo desconhecido: ' + p.faz); const pc = E.pcs[p.pc]; if (!pc && SEM_PC.indexOf(p.faz) < 0) throw new Error('PC desconhecido: ' + p.pc);
-  if (pc && !pc.page && ['abrir', 'fechar', 'internet', 'rede', 'atualizarApp', 'relogio'].indexOf(p.faz) < 0) await E.abrirPagina(pc);
+  if (pc && !pc.page && ['abrir', 'fechar', 'internet', 'rede', 'atualizarApp', 'relogio', 'publicar'].indexOf(p.faz) < 0) await E.abrirPagina(pc);
   // tela travada (parou sozinha ou a página recarregou): a pessoa digita a senha e segue, como no turno
   if (pc && pc.page && SEM_LOGIN.indexOf(p.faz) < 0 && (pc.ult = pc.ult || pc.quem) && await E.naTelaDeSenha(pc).catch(() => false)) { pc.quem = ''; await FAZ.entrar(E, pc, { quem: pc.ult }); }
   try { return await f(E, pc, p); }

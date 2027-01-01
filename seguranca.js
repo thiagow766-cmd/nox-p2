@@ -147,7 +147,7 @@ function segTela(modo) {
     const us = SEG.meta.usuarios, ult = (() => { try { return localStorage.getItem('noxp2-ultuser'); } catch (e) { return null; } })(), sel = SEG.user ? SEG.user.id : (us.find(u => u.id === ult) || us[0]).id;
     const quem = (us.find(u => u.id === sel) || {}).nome;
     el.innerHTML = segCena() + '<div class="segbox"><div class="segmarca">' + (typeof svgLogo === 'function' ? svgLogo(true).replace('width="192" height="192"', 'width="56" height="56"') : '') + '<b>NOX<i> P2</i></b></div>' +
-      '<h2 class="segOi" id="segOi">' + esc(segSaudacao(quem)) + '</h2><p class="hint">' + (modo === 'trava' ? 'Tela travada. ' + (sessionStorage.getItem('noxp2-travou-uso') ? 'Ficou ' + (SEG.meta.min || SEG_MIN) + ' minutos sem uso. ' : '') + 'Digite a senha para continuar.' : 'Os dados deste PC estão protegidos.') + '</p>' +
+      '<h2 class="segOi" id="segOi">' + esc(segSaudacao(quem)) + '</h2><p class="hint">' + (typeof VERS !== 'undefined' && VERS.veio ? 'App atualizado para a versão ' + esc(VERS.veio) + '. Digite a senha para continuar.' : modo === 'trava' ? 'Tela travada. ' + (sessionStorage.getItem('noxp2-travou-uso') ? 'Ficou ' + (SEG.meta.min || SEG_MIN) + ' minutos sem uso. ' : '') + 'Digite a senha para continuar.' : 'Os dados deste PC estão protegidos.') + '</p>' +
       '<form id="segForm" autocomplete="on"><label class="f">Usuário<select class="in" id="segU">' + us.map(u => '<option value="' + esc(u.id) + '"' + (u.id === sel ? ' selected' : '') + '>' + esc(u.nome) + '</option>'   /* tela de login: só o nome (pedido do dono, 09/12) */).join('') + '</select></label>' +
       '<label class="f">Senha<input class="in" type="password" id="segS" autocomplete="current-password" required></label><button class="bt pri" type="submit" id="segOk">Entrar</button><p class="segmsg" id="segMsg"></p></form>' +
       '<button class="lk" type="button" id="segEsq">Esqueci a senha</button></div>';
@@ -199,11 +199,12 @@ function segFocoVolta() {
   const [tela, i, n] = v.split(':'), L = segCampos(), t = tela === telaAtual && L.length === Number(n) ? L[Number(i)] : null;
   if (!t) { focarTela(); return; } t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'center' }); try { if (t.select) t.select(); } catch (e) {}
 }
+/** O que estava digitado no campo é gravado antes. Fica só a posição do campo na tela (um número), para o cursor voltar a ele depois da senha (F-263). */
+function segGuardaLugar() { const a = document.activeElement, k = a && a.closest && a.closest('main') ? chaveDe(a) : null; if (a && a.blur && a !== document.body) a.blur();
+  try { const L = segCampos(), i = k ? L.indexOf(document.querySelector(k)) : -1; sessionStorage.setItem('noxp2-travou-campo', i >= 0 ? telaAtual + ':' + i + ':' + L.length : ''); } catch (e) {} }
 function segTravar(semUso) { if (!SEG.on || SEG.travado || document.body.classList.contains('segon')) return;   // já está na tela de senha: travar de novo recarregava a página e perdia o lugar (F-263)
   try { sessionStorage.setItem('noxp2-travou-uso', semUso === true ? '1' : ''); } catch (e) {}
-  const a = document.activeElement, k = a && a.closest && a.closest('main') ? chaveDe(a) : null; if (a && a.blur && a !== document.body) a.blur();   // o que estava digitado no campo é gravado antes
-  // F-263: guarda só a posição do campo na tela (um número), para o cursor voltar a ele depois da senha.
-  try { const L = segCampos(), i = k ? L.indexOf(document.querySelector(k)) : -1; sessionStorage.setItem('noxp2-travou-campo', i >= 0 ? telaAtual + ':' + i + ':' + L.length : ''); } catch (e) {}
+  segGuardaLugar();
   SEG.travado = true; if (typeof driveEsquecerAcesso === 'function') driveEsquecerAcesso();   /* travou: o acesso ao Google deste PC é desfeito */
   const envio = typeof nuvemSair === 'function' ? nuvemSair() : null; segLog('travou');
   segInerte(true); document.body.classList.add('segon');

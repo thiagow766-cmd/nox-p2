@@ -1,0 +1,186 @@
+{
+ "nome": "Sai versão nova com a pessoa no meio de um número",
+ "objetivo": "D-049. O app avisa, não troca nada com a nuvem na versão velha, espera o número terminar, sai do ar, atualiza sozinho e volta com tudo.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "peso"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#v-peso [data-pk][data-col=\"H\"]"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(window.__v0=nuvemVersao(),true)",
+   "nota": "versão de antes"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "9"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "8"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": ","
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "faz": "publicar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const f=document.getElementById('verFaixa');return f?true:'sem faixa; nova='+VERS.nova})()",
+   "nota": "a faixa avisa que saiu versão nova",
+   "espera": 70000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const r=document.getElementById('verFaixa').getBoundingClientRect(),a=document.activeElement.getBoundingClientRect();return r.bottom<=a.top&&document.activeElement.value==='98,'?true:'faixa até '+r.bottom+', campo em '+a.top+', '+document.activeElement.value})()",
+   "nota": "a faixa não cobre o campo nem tira o cursor"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const f=document.getElementById('verFaixa');return f||VERS.veio?true:'sem aviso'})()",
+   "nota": "a mesa também foi avisada",
+   "espera": 70000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(window.__envios=NUV.ultEnvio,S.resp='SALA',mudou(),salvarJa(),true)",
+   "nota": "a sala muda uma coisa com a faixa na tela"
+  },
+  {
+   "pc": "mesa",
+   "faz": "voltarAtualizado"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "/^(?!SALA)/.test(S.resp)&&nuvemVersao()!==''?true:'recebeu do PC desatualizado: '+S.resp",
+   "nota": "a mesa voltou na versão nova e nada veio do PC desatualizado"
+  },
+  {
+   "faz": "esperar",
+   "ms": 8000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.activeElement;return !VERS.fora&&e.value==='98,'&&/Termine o número/.test(document.getElementById('verFaixa').textContent)?true:'fora='+VERS.fora+' campo='+e.value+' faixa='+(document.getElementById('verFaixa')||{}).textContent})()",
+   "nota": "passou o prazo e a sala espera a pessoa terminar o número",
+   "espera": 70000
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "4"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "5"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "pc": "sala",
+   "faz": "voltarAtualizado"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(S.peso[linhasPeso().flatMap(g=>g.linhas)[0].k]||{}).H;return Number(v)===98.45?true:JSON.stringify(v)})()",
+   "nota": "o número inteiro ficou"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "nuvemVersao()!=='0.29.46'&&VERS.veio===nuvemVersao()&&!document.getElementById('verFaixa')?true:nuvemVersao()",
+   "nota": "a sala está na versão nova"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const v=(S.peso[linhasPeso().flatMap(g=>g.linhas)[0].k]||{}).H;return Number(v)===98.45?true:JSON.stringify(v)})()",
+   "nota": "o peso chegou na mesa"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "S.resp==='SALA'?true:S.resp",
+   "nota": "e o que a sala mudou com a faixa na tela também"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

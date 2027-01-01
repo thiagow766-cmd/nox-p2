@@ -195,6 +195,7 @@ async function nuvemTrocarUma(op) {
   if (!nuvemAtiva() || !S || !M || (typeof janelaParada !== 'undefined' && janelaParada && !emModoTV())) return 0;
   if (!NUV.sess || !navigator.onLine) { if (Object.keys(NUV.envio).length) nuvemAgendar(30000); return 0; }
   if (NUV.contaArea && NUV.contaArea !== SEG.meta.nuvem.area) return 0;   // não mistura duas nuvens
+  if (typeof versParada === 'function' && await versParada()) return 0;   // PC desatualizado não troca nada: o que falta mandar sobe depois de atualizar (D-049)
   const area = SEG.meta.nuvem.area; let n = 0; NUV.enviando = !!op.soEnvia; NUV.puxando = !op.soEnvia;
   try {
     let so = op.soEnvia; for (let i = 0; i < 6; i++) { if (!so) n += await nuvemReceber(area, i ? null : op.novas); if (emModoTV()) break; if (!await nuvemMandar(area)) { so = 1; break; } so = 0; }   // outro PC gravou no meio: olha de novo e junta
@@ -396,7 +397,7 @@ async function nuvemMudou(area) {
   const N = []; for (const b of L) if (nuvemChaveOk(b.id) && b.id !== 'turnosIdx' && (await nuvemBase(b.id)).ut !== b.ut) N.push(b);
   if (NUV.mt !== era || N.length) NUV.mtEm = nuvemCrono(); else if (nuvemCrono() - (NUV.mtEm || 0) > 6000) NUV.mtCerto = era; return N;
 }
-const nuvemPode = () => !!nuvemAtiva() && !SEG.travado && !!SEG.user && !!S && !!M && !!NUV.sess && navigator.onLine && !(NUV.contaArea && NUV.contaArea !== SEG.meta.nuvem.area);
+const nuvemPode = () => !!nuvemAtiva() && !(typeof VERS !== 'undefined' && VERS.nova) && !SEG.travado && !!SEG.user && !!S && !!M && !!NUV.sess && navigator.onLine && !(NUV.contaArea && NUV.contaArea !== SEG.meta.nuvem.area);
 /** Com uma janela aberta a troca espera ela fechar; este PC não espera junto, para continuar aparecendo como ligado. */
 async function nuvemVivo() {
   clearTimeout(NUV.tv); NUV.tv = null;

@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T19:02:45.766Z",
+ "atualizado": "2027-01-01T20:31:41.400Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -30038,17 +30038,25 @@
    "tela": "geral",
    "titulo": "Trava de versão: a nuvem recusa gravação de PC com o app desatualizado, e ele avisa para atualizar",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T15:19:05.646Z",
-   "atualizado": "2027-01-01T15:19:05.646Z",
+   "atualizado": "2027-01-01T20:31:41.037Z",
    "historico": [
     {
      "quando": "2027-01-01T15:19:05.646Z",
      "status": "a-validar",
      "por": "claude",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T20:31:41.037Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Aprovado pelo dono (D-049). versao.js: pergunta ao site a versão no ar a cada minuto, ao voltar a internet e antes de cada troca com a nuvem. Falta o Juiz."
     }
    ],
    "detalhe": "Pergunta do dono em 01/01/2027: como ter vários PCs sem conflito, como a Bluesoft. Os piores casos da rodada vêm de PC no app antigo (F-537, F-573, F-590). Depois que todos atualizarem, a regra da nuvem pode exigir um campo que só o app novo manda. Não entra junto com a atualização de 04/01. O dono pediu para revisar tudo junto depois dos testes: ainda não aprovou.",
@@ -31241,6 +31249,19 @@
     "F-509",
     "F-522",
     "D-045"
+   ],
+   "rodada": "C2-R02"
+  },
+  {
+   "id": "D-049",
+   "data": "2027-01-01T20:31:40.942Z",
+   "criado": "2027-01-01T20:31:40.942Z",
+   "atualizado": "2027-01-01T20:31:40.942Z",
+   "texto": "Trava de versão: PC com o app desatualizado não trabalha nem troca nada com a nuvem até atualizar. Quando sai versão nova, o app avisa; enquanto atualiza, fica fora do ar, e volta sozinho. Pedido do dono em 01/01/2027, para não acontecer falha de PC em versão diferente.",
+   "por": "usuario",
+   "motivo": "",
+   "ref": [
+    "F-591"
    ],
    "rodada": "C2-R02"
   }
@@ -78993,6 +79014,98 @@
     "obs": "a0faac7: 1 de 1; falha no eaa6594. Ajustes, Ctrl+Z e aba pelo teclado; chega às caixas com focar."
    },
    "atualizado": "2027-01-01T19:02:45.766Z"
+  },
+  {
+   "id": "T-923",
+   "nome": "Sai versão nova com a pessoa no meio de um número",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R02/versao-nova-com-numero-pela-metade.json",
+   "criado": "2027-01-01T20:31:41.128Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T20:31:41.128Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falta o Juiz."
+   },
+   "atualizado": "2027-01-01T20:31:41.128Z"
+  },
+  {
+   "id": "T-924",
+   "nome": "Sai versão nova com uma janela aberta",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R02/versao-nova-com-janela-aberta.json",
+   "criado": "2027-01-01T20:31:41.220Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T20:31:41.220Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falta o Juiz."
+   },
+   "atualizado": "2027-01-01T20:31:41.220Z"
+  },
+  {
+   "id": "T-925",
+   "nome": "Sai versão nova com um PC sem internet",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/versao-nova-e-um-pc-sem-internet.json",
+   "criado": "2027-01-01T20:31:41.307Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T20:31:41.307Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falta o Juiz."
+   },
+   "atualizado": "2027-01-01T20:31:41.307Z"
+  },
+  {
+   "id": "T-926",
+   "nome": "Sai versão nova com um PC na tela de senha e outro sem senha",
+   "tela": "seguranca",
+   "cenario": ".tribunal/cenarios/C2-R02/versao-nova-na-tela-de-senha-e-sem-login.json",
+   "criado": "2027-01-01T20:31:41.399Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T20:31:41.399Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falta o Juiz."
+   },
+   "atualizado": "2027-01-01T20:31:41.399Z"
   }
  ],
  "teclado": {
