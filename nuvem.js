@@ -212,7 +212,7 @@ const nuvemDigita = () => { const a = document.activeElement, m = NUV.meio; if (
 async function nuvemVez() {
   const t0 = nuvemCrono(); let jan = -1e9;   // 1,2 s depois de fechar: o que o botão da janela ainda está gravando termina antes. O limite de quem digita (90 s) conta de quando a janela fechou: contado do começo, a nuvem entrava no meio do número e cortava 98,45 em 98 (F-592)
   for (;;) { const t = nuvemCrono(); if (nuvemJanela()) { jan = t; if (t - t0 > 20000) $('modal').dataset.espera = '1'; } else if (t - jan >= 1200 && (t - Math.max(t0, jan) >= 90000 || !(nuvemDigita() || t - NUV.tecla < 1200))) break; await new Promise(r => setTimeout(r, 250)); }
-  const a = nuvemDigita(); if (a) { const c = nuvemCampo(); a.blur(); NUV.meio = c; nuvemRepoe(c); }   // o que já foi digitado fica gravado, e o cursor volta para a pessoa terminar o número: sem isso, quem parou no "98," para ler a balança perdia o "45" (F-596)
+  const a = nuvemDigita(); if (a) { const c = nuvemCampo(); a.blur(); NUV.meio = c; nuvemRepoe(c); }   // o que já foi digitado fica gravado, e o cursor volta para a pessoa terminar o número: sem isso, quem parou no "98," para ler a balança perdia o "45" (F-597)
   if (typeof _tSalvar !== 'undefined' && _tSalvar) salvarJa(); await _gravando;
 }
 /** O campo em que a pessoa está, com o texto do jeito que ela deixou ("98,", que gravado vira 98) e o lugar do cursor. */
@@ -226,8 +226,8 @@ function nuvemRepoe(c) {
     n.addEventListener('blur', () => { if (foi || !n.isConnected || n.value === n.defaultValue) return; if (feito) { if (n.value === c.v) n.value = n.defaultValue; } else n.dispatchEvent(new Event('change', { bubbles: true })); }, { once: true }); return true; };
   if (!poe()) setTimeout(poe, 0);   // a Expedição monta a tabela um instante depois
 }
-/** Redesenha depois de juntar sem tirar da pessoa o número que ela está digitando. Se o turno ou a data trocou, o cursor solta de propósito (F-553, F-556, F-559). */
-function nuvemDesenhar(trocou) { const c = trocou ? null : nuvemCampo(); desenhar(); nuvemRepoe(c); }
+/** Redesenha depois de juntar sem tirar da pessoa o número que ela está digitando. Se o turno trocou, ou o dia da tela, o cursor solta de propósito (F-553, F-556, F-559). Só a data corrigida é o mesmo turno, com os lançamentos junto: o texto fica, senão o "98," virava 98 e o resto do número dava 9845 (F-598). */
+function nuvemDesenhar(trocou) { const c = trocou ? null : nuvemCampo(); if (!desenhar()) nuvemRepoe(c); }
 /** O que foi lançado neste PC no dia d e a nuvem ainda não tinha (base). Serve para dizer onde ficou quando o turno troca com a pessoa no campo (F-550). */
 function nuvemSoAqui(d, base) {
   if (!base) return []; const L = [], cel = m => ((((m || {}).exp || {}).dias || {})[d] || {}).L || {}, ct = m => (((m || {}).contagem || {})[d] || {}).lojas || {}, A = cel(M), B = cel(base), C = ct(M), E = ct(base);
@@ -308,7 +308,7 @@ async function nuvemReceber(area, novas) {
   if (!tv) for (const s of extra) await nuvemGuardarTurno(s);
   if (!tv && R.some(r => r && r.outroTurno && r.fica === 'la')) soltarCursor = CURSOR_DO_TURNO.test(telaAtual);   // F-559: o cursor não continua no mesmo lugar de um turno que não é mais o que a pessoa estava lançando
   if (!tv && typeof turnoPergChegou === 'function') turnoPergChegou();
-  if (n) { if (typeof undoZerar === 'function') { if (typeof undoSeguir === 'function' && (S.criado || 0) === turnoAntes) undoSeguir(); else undoZerar(); } if (typeof bkAgendar === 'function' && !tv) bkAgendar(); try { segMenu(); nuvemDesenhar((S.criado || 0) !== turnoAntes || S.turno !== diaVelho); } catch (e) { console.error(e); } }
+  if (n) { if (typeof undoZerar === 'function') { if (typeof undoSeguir === 'function' && (S.criado || 0) === turnoAntes) undoSeguir(); else undoZerar(); } if (typeof bkAgendar === 'function' && !tv) bkAgendar(); try { segMenu(); nuvemDesenhar((S.criado || 0) !== turnoAntes); } catch (e) { console.error(e); } }
   if (avisos.length && !tv) aviso(avisos.join(' '), 'bad'); else if (n && !tv && !novas) aviso('Nuvem: chegaram mudanças de outro PC.'); return n;
 }
 async function nuvemReceberMes(f, area, tv) {

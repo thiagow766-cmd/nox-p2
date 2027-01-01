@@ -1,6 +1,6 @@
 {
  "nome": "Parou no \"98,\" por mais de 90 s, na Pesagem",
- "objetivo": "F-596. Pelo teclado. A vírgula não pode sumir: 98, e depois 45 tem de dar 98,45, e não 9845. Depois, no lote seguinte, a pessoa para no 7 e sai sem completar: fica 7 nos dois PCs.",
+ "objetivo": "F-597. Pelo teclado. A vírgula não pode sumir: 98, e depois 45 tem de dar 98,45, e não 9845. Depois, no lote seguinte, a pessoa para no 7 e sai sem completar: fica 7 nos dois PCs.",
  "pcs": {
   "sala": {},
   "mesa": {}

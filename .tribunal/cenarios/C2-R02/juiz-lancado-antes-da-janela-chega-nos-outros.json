@@ -59,7 +59,7 @@
   {
    "pc": "sala",
    "faz": "conferir",
-   "js": "(()=>{const m=document.getElementById('modal'),t=getComputedStyle(m,'::after').content;return !m.hidden&&m.dataset.espera==='1'&&/o que você lançou vai para os outros PCs, quando você fechar esta janela/.test(t)?true:'faixa: '+t})()",
+   "js": "(()=>{const m=document.getElementById('modal'),t=getComputedStyle(document.getElementById('mbox'),'::after').content;return !m.hidden&&m.dataset.espera==='1'&&/o que você lançou vai para os outros PCs, quando você fechar esta janela/.test(t)?true:'faixa: '+t})()",
    "nota": "a faixa avisa que o lançado neste PC também espera"
   },
   {

@@ -40,7 +40,7 @@ function desenhar() {
   try { if (TELAS[telaAtual]) TELAS[telaAtual](); } catch (e) { console.error(e); aviso('Erro ao desenhar a tela: ' + e.message, 'bad'); }
   if (typeof acTravarTela === 'function') acTravarTela(telaAtual);   // "só vê": trava o que muda dados
   contadores(); rotulosTeclado();
-  if (soltarCursor) { soltarCursor = false; if (typeof janelaVolta !== 'undefined') janelaVolta = null; if (document.querySelector('#v-' + telaAtual + ' .trocaDia')) window.scrollTo(0, 0); if (ativo && ativo.closest && ativo.closest('main')) focarTela(); return; }
+  if (soltarCursor) { soltarCursor = false; if (typeof janelaVolta !== 'undefined') janelaVolta = null; if (document.querySelector('#v-' + telaAtual + ' .trocaDia')) window.scrollTo(0, 0); if (ativo && ativo.closest && ativo.closest('main')) focarTela(); return true; }   // true = o dia desta tela trocou, e o cursor foi solto de propósito
   // o cursor continua no mesmo campo depois de redesenhar (para andar com as setas e o Enter sem se perder)
   const agora = document.activeElement; if (agora && agora !== document.body && agora.isConnected) { aVista(agora, viaAntes); return; }
   const n = foco && document.querySelector(foco);

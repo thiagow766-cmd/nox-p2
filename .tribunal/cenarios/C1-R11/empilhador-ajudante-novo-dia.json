@@ -54,7 +54,7 @@
   },
   {
    "conferir": {
-    "js": "window.__t=S.turno"
+    "js": "window.__t=S.turno;true"
    }
   },
   {

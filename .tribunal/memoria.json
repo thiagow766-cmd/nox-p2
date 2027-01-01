@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T17:05:31.838Z",
+ "atualizado": "2027-01-01T18:13:45.004Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -29689,11 +29689,11 @@
    "tela": "geral",
    "titulo": "Janela esquecida aberta: o que se salvava depois sumia sem aviso quando outro PC lançava no meio",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T13:33:23.311Z",
-   "atualizado": "2027-01-01T16:09:36.246Z",
+   "atualizado": "2027-01-01T18:07:45.950Z",
    "historico": [
     {
      "quando": "2027-01-01T13:33:23.311Z",
@@ -29746,6 +29746,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "o único motivo de reabrir era o F-592, corrigido"
+    },
+    {
+     "quando": "2027-01-01T18:07:45.950Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "O único motivo de reabrir era o F-592. T-876, T-880 e T-881 passam no af61761, e o T-881 no cb40ffe."
     }
    ],
    "detalhe": "A janela guarda os dados de quando abriu. Ao receber da nuvem o app trocava os dados por outros novos; o Salvar gravava nos antigos, a janela fechava e o valor sumia em todos os PCs. Provado em Tara só da loja, Corrigir a média, Outro fornecedor e Apagar o pallet. Na v0.29.45.2 publicada acontece sem esperar os 90 s.",
@@ -30053,11 +30061,11 @@
    "tela": "peso",
    "titulo": "Peso digitado logo depois de fechar uma janela demorada é cortado: 98,45 vira 98, sem aviso",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T15:51:08.410Z",
-   "atualizado": "2027-01-01T16:09:36.002Z",
+   "atualizado": "2027-01-01T18:07:45.697Z",
    "historico": [
     {
      "quando": "2027-01-01T15:51:08.410Z",
@@ -30080,6 +30088,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "nuvemVez: o limite de 90 s da digitação conta do fechamento da janela"
+    },
+    {
+     "quando": "2027-01-01T18:07:45.697Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "cb40ffe: 98,45 inteiro depois de 95 s de janela (T-892, 2 de 2 no af61761 e 1 de 1 no cb40ffe; falhava 5 de 5 no 0591756). Duas janelas seguidas de 50 s, a segunda aberta em menos de 1,2 s: o peso fica inteiro e as mudanças entram."
     }
    ],
    "ref": [
@@ -30097,11 +30113,11 @@
    "tela": "peso",
    "titulo": "Peso apagado volta sem aviso quando outro PC importa mais uma transferência do mesmo lote",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T15:51:22.893Z",
-   "atualizado": "2027-01-01T16:09:36.081Z",
+   "atualizado": "2027-01-01T18:07:45.786Z",
    "historico": [
     {
      "quando": "2027-01-01T15:51:22.893Z",
@@ -30124,6 +30140,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "jtMesmaChave renomeia a versão em comum quando um lado apagou; marca parcial e caixas previstas não contam como mudança"
+    },
+    {
+     "quando": "2027-01-01T18:07:45.786Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "cb40ffe: T-893 passa (2 de 2 no af61761, 1 no cb40ffe) e o lado contrário também: um apaga, o outro importa e pesa de novo, e fica o peso novo. Simulação minha: 10.000 casos com outro valor, 0 erro (no 0591756, 353). Repesar com o mesmo valor: o app não tem como saber, e o lote fica apagado, à vista como falta pesar. Nota: se o outro só contou as caixas, a contagem some junto com o peso apagado."
     }
    ],
    "ref": [
@@ -30140,12 +30164,12 @@
    "tipo": "falha",
    "tela": "geral",
    "titulo": "Enquanto a janela está aberta com mudança esperando, o que este PC já tinha lançado também não sobe",
-   "severidade": "media",
-   "status": "aberto",
+   "severidade": "baixa",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T15:51:22.998Z",
-   "atualizado": "2027-01-01T16:09:36.326Z",
+   "atualizado": "2027-01-01T18:09:22.734Z",
    "historico": [
     {
      "quando": "2027-01-01T15:51:22.998Z",
@@ -30166,6 +30190,20 @@
      "status": "aberto",
      "por": "claude",
      "nota": "A faixa aparece em 20 s (era 60) e diz que o que este PC lançou também espera a janela fechar. Mandar com a janela aberta fica como limite: seria preciso juntar sem mexer na tela, mudança grande para a véspera da atualização."
+    },
+    {
+     "quando": "2027-01-01T18:09:22.734Z",
+     "de": "aberto",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "mudou": {
+      "severidade": [
+       "media",
+       "baixa"
+      ]
+     },
+     "nota": "cb40ffe: Limite aceito: com a janela aberta e mudança esperando, o PC não manda nem recebe. Em 20 s a faixa diz que o lançado ali também espera, e em até 10 s depois de fechar o lote chega nos outros (T-894 refeito). Não segura a segunda. A faixa do af61761 cobria o Salvar no celular, e o toque fechava a janela sem salvar (4 pallets perdidos sem aviso); no cb40ffe ela fica dentro da janela e o botão está livre."
     }
    ],
    "ref": [
@@ -30183,11 +30221,11 @@
    "tela": "separacao",
    "titulo": "Pontos: um item anotado faz a loja contar como anotada, e os itens sem nome dão pallet a quem sobrou",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T15:51:23.105Z",
-   "atualizado": "2027-01-01T16:09:36.165Z",
+   "atualizado": "2027-01-01T18:07:45.871Z",
    "historico": [
     {
      "quando": "2027-01-01T15:51:23.105Z",
@@ -30210,6 +30248,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "itensSemNome: item sem nome da loja meio anotada fica sem dono, e o Novo dia avisa quantos"
+    },
+    {
+     "quando": "2027-01-01T18:07:45.871Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "cb40ffe: T-895 e T-899 passam. Célula menor que os itens: RAMIRO 5 leva 5/13 dos 7 pallets, 4,31 ficam sem dono e o Novo dia avisa \"6 (4 itens)\". Loja só de atacado e loja só de item fora da pré: avisadas até lançar, e saem depois. Loja vazia não aparece. Contas refeitas à mão."
     }
    ],
    "ref": [
@@ -30227,21 +30273,224 @@
    "tela": "peso",
    "titulo": "Número digitado bem na hora em que a nuvem junta perde os primeiros algarismos",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T17:05:31.838Z",
-   "atualizado": "2027-01-01T17:05:31.838Z",
+   "atualizado": "2027-01-01T18:13:45.003Z",
    "historico": [
     {
      "quando": "2027-01-01T17:05:31.838Z",
      "status": "a-validar",
      "por": "claude",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T18:13:45.003Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "nuvemReceber junta de novo se há número começado; nuvemDesenhar devolve texto e cursor. Roteiro numero-digitado-enquanto-a-nuvem-junta falha no af61761 e passa no cb40ffe."
     }
    ],
    "evidencia": ".tribunal/cenarios/C2-R02/numero-digitado-enquanto-a-nuvem-junta.json falha no af61761",
    "sugestao": "Não trocar os dados com número começado (junta de novo) e, ao redesenhar, devolver o texto e o cursor."
+  },
+  {
+   "id": "F-597",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Número parado pela metade por mais de 90 s: a nuvem grava a metade, tira o cursor e o resto some (98,45 vira 98)",
+   "severidade": "alta",
+   "status": "verificado",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T18:07:45.037Z",
+   "atualizado": "2027-01-01T18:07:45.117Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:07:45.037Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T18:07:45.117Z",
+     "de": "a-validar",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "cb40ffe: 98,45 inteiro na Pesagem, na vírgula, na Expedição e na Contagem (4 roteiros). Turno trocado: o cursor solta e nada entra no dia novo. Mesmo lote nos dois PCs: aparece em Conferir. Apagar tudo, busca e observação da loja: certos. Limites: Esc depois dos 90 s volta para a metade já gravada, e não para o valor de antes; se o outro PC corrigir o lote depois disso, completar o número vale por cima, sem Conferir. Data corrigida e lista da equipe viraram achados próprios."
+    }
+   ],
+   "ref": [
+    "F-592",
+    "F-596"
+   ],
+   "detalhe": "A pessoa digita 98, para mais de 90 s com mudança de outro PC esperando, e termina com ,45. Aos 90 s o app confirma o campo como estava e tira o cursor dele.",
+   "esperado": "O número inteiro fica.",
+   "obtido": "af61761: ficou 98, 2 de 2. App publicado hoje: o redesenho vem em segundos, e fica 0,45.",
+   "evidencia": ".tribunal/cenarios/C2-R02/juiz-numero-pela-metade-por-mais-de-90-s.json",
+   "sugestao": "Gravar o que há e devolver o texto e o cursor."
+  },
+  {
+   "id": "F-598",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Número parado pela metade e data do turno corrigida em outro PC: o campo volta sem a vírgula e 98,45 vira 9845",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T18:07:45.197Z",
+   "atualizado": "2027-01-01T18:13:44.917Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:07:45.197Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T18:07:45.448Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido 2 de 2 no cb40ffe. Alta: peso errado, mas com aviso, e pede três coisas juntas."
+    },
+    {
+     "quando": "2027-01-01T18:13:44.917Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "nuvemDesenhar: só a data corrigida é o mesmo turno, o texto fica no campo; desenhar() devolve true quando o dia da tela trocou e o cursor solta. Roteiro do Juiz passa; novo numero-pela-metade-data-corrigida-expedicao-contagem falha no cb40ffe e passa agora."
+    }
+   ],
+   "ref": [
+    "F-597"
+   ],
+   "detalhe": "nuvemDesenhar não devolve o texto quando a data mudou, mas o desenhar devolve o cursor: o campo fica com 98, e o 45 entra colado.",
+   "esperado": "98,45, ou o cursor solta.",
+   "obtido": "9845, com o aviso de longe do pedido.",
+   "evidencia": ".tribunal/cenarios/C2-R02/juiz-numero-pela-metade-e-data-corrigida.json",
+   "sugestao": "Em nuvemReceber, chamar nuvemDesenhar só com \"(S.criado || 0) !== turnoAntes\". Provado numa cópia: o roteiro passa, e data-corrigida-sem-faixa e data-corrigida-ao-vivo também."
+  },
+  {
+   "id": "F-599",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Lista da equipe: nome digitado e parado mais de 90 s some ao sair do campo, e o Salvar diz que salvou",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T18:07:45.282Z",
+   "atualizado": "2027-01-01T18:09:22.814Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:07:45.282Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T18:07:45.528Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido no cb40ffe. Média: a pessoa vê a lista sem o nome depois de salvar; o app publicado também perde, e antes. Não segura a versão."
+    },
+    {
+     "quando": "2027-01-01T18:09:22.814Z",
+     "status": "aberto",
+     "por": "juiz",
+     "nota": "A sugestão passou numa cópia do cb40ffe: o nome foi salvo."
+    }
+   ],
+   "ref": [
+    "F-597"
+   ],
+   "detalhe": "O campo não grava ao sair, só pelo botão. nuvemRepoe trata o texto como já gravado e, ao sair, devolve o valor antigo. Vale também para \"Lojas e itens\" em Lançar por colaborador. Antes o nome sumia à vista quando a tela redesenhava; agora fica à vista até a hora de salvar.",
+   "esperado": "O nome é salvo.",
+   "obtido": "\"Equipe e lojas salvas.\", sem o nome.",
+   "evidencia": ".tribunal/cenarios/C2-R02/juiz-nome-na-equipe-parado-antes-de-salvar.json",
+   "sugestao": "Em nuvemVez, comparar o defaultValue do campo antes e depois do blur: se não mudou, o app não gravou, e o texto não pode ser trocado na saída."
+  },
+  {
+   "id": "F-600",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Pontos: loja com parte dos itens anotada dá ao conferente de unidades só os itens anotados",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T18:07:45.367Z",
+   "atualizado": "2027-01-01T18:07:45.611Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:07:45.367Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T18:07:45.611Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Visto na sonda da célula menor. Média, não segura a versão."
+    }
+   ],
+   "ref": [
+    "F-595"
+   ],
+   "detalhe": "Loja 6, com 9 itens de unidades: sem separador anotado, quem conferiu leva 9 itens; com RAMIRO 5 lançado, leva 5. Ele conferiu os 9. É o outro lado do F-595 e já era assim.",
+   "esperado": "Quem conferiu a loja leva os itens da loja.",
+   "obtido": "5 no lugar de 9: 0,20 ponto a menos. O Novo dia avisa que faltam 4 itens; completando, acerta.",
+   "evidencia": ".tribunal/cenarios/C2-R02/juiz-celula-menor-atacado-e-fora-da-pre.json, passo que mostra NEUSA",
+   "sugestao": "Em pontosPeriodo, usar o maior entre o lançado e os itens do pedido. Pergunta ao dono; não testado."
+  },
+  {
+   "id": "F-601",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Máquina lenta e digitação sem pausa: a nuvem pode não entrar nem mandar enquanto a pessoa digita, porque o limite de 90 s recomeça",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T18:12:14.372Z",
+   "atualizado": "2027-01-01T18:12:14.457Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:12:14.372Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T18:12:14.457Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Baixa: só atrasa, e a pessoa não costuma digitar minutos sem pausa de 1,2 s. Não segura a versão."
+    }
+   ],
+   "ref": [
+    "F-596"
+   ],
+   "detalhe": "No cb40ffe, número começado durante a junção faz juntar de novo, e a espera de 90 s começa outra vez. Com a junção levando 1 s e digitação sem pausa de 1,2 s, em 120 s nada entrou. Com 0 e com 0,4 s, entrou aos 92 s. A junção medida aqui leva de 25 a 46 ms. Nenhum número se perdeu nos três casos.",
+   "esperado": "Depois do limite, entra de qualquer jeito: o texto já volta ao campo.",
+   "obtido": "Atraso sem prazo nesse caso extremo.",
+   "evidencia": "Sonda do Juiz: 42 pesos seguidos, uma tecla a cada 0,3 s, e a mesa mudando algo a cada 3 s.",
+   "sugestao": "Contar as voltas em nuvemReceber e, na segunda, não esperar mais o campo. Não provado."
   }
  ],
  "decisoes": [
@@ -60567,16 +60816,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": "v0.29.41"
+    },
+    {
+     "quando": "2027-01-01T18:09:25.280Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "af61761: 1 de 1. O Enter novo responde ao lembrete da tara, e o passo confere que é ele."
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C2-R01",
+    "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": "robô (regressão)",
-    "obs": "v0.29.41"
+    "juiz": "válido",
+    "obs": "af61761: 1 de 1. O Enter novo responde ao lembrete da tara, e o passo confere que é ele."
    },
-   "atualizado": "2026-12-26T11:05:55.207Z"
+   "atualizado": "2027-01-01T18:09:25.280Z"
   },
   {
    "id": "T-368",
@@ -73060,15 +73316,25 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Escrito pela pessoa do turno; conferido depois do conserto. Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T18:09:24.481Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "af61761: Conta à mão: 4,5 itens x 0,1 + 5 pallets x 4,5/13 x 0,1 = 0,62. As notas \"conta à mão\" do roteiro ainda trazem a conta antiga (0,70): corrigir o texto."
     }
    ],
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Escrito pela pessoa do turno; conferido depois do conserto. Falta o Juiz."
+    "juiz": "válido",
+    "obs": "af61761: Conta à mão: 4,5 itens x 0,1 + 5 pallets x 4,5/13 x 0,1 = 0,62. As notas \"conta à mão\" do roteiro ainda trazem a conta antiga (0,70): corrigir o texto."
    },
-   "atualizado": "2026-12-31T20:57:19.417Z"
+   "atualizado": "2027-01-01T18:09:24.481Z",
+   "achados": [
+    "F-521"
+   ]
   },
   {
    "id": "T-747",
@@ -73106,15 +73372,25 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Escrito pela pessoa do turno; conferido depois do conserto. Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T18:09:24.561Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "af61761: Conta à mão: 0,9 + 3 x 9/13 x 0,1 = 1,11. Texto da nota com a conta antiga (1,2)."
     }
    ],
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Escrito pela pessoa do turno; conferido depois do conserto. Falta o Juiz."
+    "juiz": "válido",
+    "obs": "af61761: Conta à mão: 0,9 + 3 x 9/13 x 0,1 = 1,11. Texto da nota com a conta antiga (1,2)."
    },
-   "atualizado": "2026-12-31T20:57:19.585Z"
+   "atualizado": "2027-01-01T18:09:24.561Z",
+   "achados": [
+    "F-521"
+   ]
   },
   {
    "id": "T-749",
@@ -73129,15 +73405,25 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Escrito pela pessoa do turno; conferido depois do conserto. Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T18:09:24.639Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "af61761: Conta à mão: 0,9 + 7 x 9/13 x 0,1 = 1,38."
     }
    ],
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Escrito pela pessoa do turno; conferido depois do conserto. Falta o Juiz."
+    "juiz": "válido",
+    "obs": "af61761: Conta à mão: 0,9 + 7 x 9/13 x 0,1 = 1,38."
    },
-   "atualizado": "2026-12-31T20:57:19.668Z"
+   "atualizado": "2027-01-01T18:09:24.639Z",
+   "achados": [
+    "F-524"
+   ]
   },
   {
    "id": "T-750",
@@ -73850,6 +74136,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Só teclado. Falha em 6215183, passa em 4b30c2a. Conta à mão."
+    },
+    {
+     "quando": "2027-01-01T18:09:24.719Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "af61761: Conta à mão: 7 x 2/13 = 1,077 e 7 x 6/13 = 3,231; com 26 paletes, 4, 12 e 1, soma 18."
     }
    ],
    "achados": [
@@ -73859,9 +74152,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "Só teclado. Falha em 6215183, passa em 4b30c2a. Conta à mão."
+    "obs": "af61761: Conta à mão: 7 x 2/13 = 1,077 e 7 x 6/13 = 3,231; com 26 paletes, 4, 12 e 1, soma 18."
    },
-   "atualizado": "2027-01-01T03:12:22.662Z"
+   "atualizado": "2027-01-01T18:09:24.719Z"
   },
   {
    "id": "T-779",
@@ -73902,6 +74195,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Só teclado. Falha em 6215183, passa em 4b30c2a."
+    },
+    {
+     "quando": "2027-01-01T18:09:24.797Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "af61761: Conta à mão: 1,11; depois 6,1 + 3 x 61/65 x 0,1 + 0,9 + 4 x 9/13 x 0,1 = 7,56."
     }
    ],
    "achados": [
@@ -73911,9 +74211,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "Só teclado. Falha em 6215183, passa em 4b30c2a."
+    "obs": "af61761: Conta à mão: 1,11; depois 6,1 + 3 x 61/65 x 0,1 + 0,9 + 4 x 9/13 x 0,1 = 7,56."
    },
-   "atualizado": "2027-01-01T03:12:22.837Z"
+   "atualizado": "2027-01-01T18:09:24.797Z"
   },
   {
    "id": "T-781",
@@ -74410,6 +74710,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "34d06c3: 2 de 2. A preparação ficou certa em vez de tolerante: a doca grava antes, e a sala responde com a cópia inteira. Continua falhando no 6c3c40f, 2 de 2."
+    },
+    {
+     "quando": "2027-01-01T18:09:24.875Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "af61761: 1 de 1. Aceito tirar a loja 9 do passo 20: ela vai num remendo que o app publicado não lê, e a conferência final continua cobrando a loja 9."
     }
    ],
    "achados": [
@@ -74419,9 +74726,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "34d06c3: 2 de 2. A preparação ficou certa em vez de tolerante: a doca grava antes, e a sala responde com a cópia inteira. Continua falhando no 6c3c40f, 2 de 2."
+    "obs": "af61761: 1 de 1. Aceito tirar a loja 9 do passo 20: ela vai num remendo que o app publicado não lê, e a conferência final continua cobrando a loja 9."
    },
-   "atualizado": "2027-01-01T13:03:07.668Z"
+   "atualizado": "2027-01-01T18:09:24.875Z"
   },
   {
    "id": "T-799",
@@ -77091,6 +77398,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "0591756: 1 de 1. Concordo com a expectativa nova: a tara salva na janela do turno 14 fica no 14, no Histórico, com aviso, e não entra no 15. É melhor que fechar a janela sem guardar."
+    },
+    {
+     "quando": "2027-01-01T18:09:24.242Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "af61761: 1 de 1."
     }
    ],
    "achados": [
@@ -77100,9 +77414,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "0591756: 1 de 1. Concordo com a expectativa nova: a tara salva na janela do turno 14 fica no 14, no Histórico, com aviso, e não entra no 15. É melhor que fechar a janela sem guardar."
+    "obs": "af61761: 1 de 1."
    },
-   "atualizado": "2027-01-01T15:51:24.551Z"
+   "atualizado": "2027-01-01T18:09:24.242Z"
   },
   {
    "id": "T-877",
@@ -77216,6 +77530,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "0591756: 1 de 1. Só a espera mudou (95 s com a janela aberta); as conferências são as minhas."
+    },
+    {
+     "quando": "2027-01-01T18:09:24.320Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "af61761: 1 de 1."
     }
    ],
    "achados": [
@@ -77225,9 +77546,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "0591756: 1 de 1. Só a espera mudou (95 s com a janela aberta); as conferências são as minhas."
+    "obs": "af61761: 1 de 1."
    },
-   "atualizado": "2027-01-01T15:51:23.693Z"
+   "atualizado": "2027-01-01T18:09:24.320Z"
   },
   {
    "id": "T-881",
@@ -77249,6 +77570,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "0591756: 1 de 1, pelo teclado. Só a espera mudou."
+    },
+    {
+     "quando": "2027-01-01T18:09:24.165Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "cb40ffe: 1 de 1."
     }
    ],
    "achados": [
@@ -77258,9 +77586,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "0591756: 1 de 1, pelo teclado. Só a espera mudou."
+    "obs": "cb40ffe: 1 de 1."
    },
-   "atualizado": "2027-01-01T15:51:23.794Z"
+   "atualizado": "2027-01-01T18:09:24.165Z"
   },
   {
    "id": "T-882",
@@ -77479,6 +77807,13 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "0591756: 1 de 1, e falha no 7c12e01. Ressalva: as conferências dos passos 4, 10 e 16 devolvem texto quando erram, e no robô de um PC texto conta como acerto. Nesta rodada as três deram true; na regressão não pegariam um erro. Trocar o \"||t\" e o \"||document.activeElement.textContent\" por \"||false\" (e \"?true:\" por \"?true:false\")."
+    },
+    {
+     "quando": "2027-01-01T18:09:23.527Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "cb40ffe: 1 de 1. A ressalva anterior foi corrigida."
     }
    ],
    "achados": [
@@ -77487,10 +77822,10 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "0591756: 1 de 1, e falha no 7c12e01. Ressalva: as conferências dos passos 4, 10 e 16 devolvem texto quando erram, e no robô de um PC texto conta como acerto. Nesta rodada as três deram true; na regressão não pegariam um erro. Trocar o \"||t\" e o \"||document.activeElement.textContent\" por \"||false\" (e \"?true:\" por \"?true:false\")."
+    "juiz": "válido",
+    "obs": "cb40ffe: 1 de 1. A ressalva anterior foi corrigida."
    },
-   "atualizado": "2027-01-01T15:51:25.077Z"
+   "atualizado": "2027-01-01T18:09:23.527Z"
   },
   {
    "id": "T-890",
@@ -77557,6 +77892,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "0591756: 98,45 vira 98 (2 de 2); 312,5 vira 31 (3 de 3). Passa no 7c12e01 (2 de 2) e na cópia com a sugestão (1 de 1)."
+    },
+    {
+     "quando": "2027-01-01T18:09:22.889Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "af61761 2 de 2, cb40ffe 1 de 1. Falhava no 0591756."
     }
    ],
    "achados": [
@@ -77564,11 +77906,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "0591756: 98,45 vira 98 (2 de 2); 312,5 vira 31 (3 de 3). Passa no 7c12e01 (2 de 2) e na cópia com a sugestão (1 de 1)."
+    "obs": "af61761 2 de 2, cb40ffe 1 de 1. Falhava no 0591756."
    },
-   "atualizado": "2027-01-01T15:51:25.486Z"
+   "atualizado": "2027-01-01T18:09:22.889Z"
   },
   {
    "id": "T-893",
@@ -77583,6 +77925,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "0591756: 2 de 2. Apagado pelo teclado; a transferência entra por atalho."
+    },
+    {
+     "quando": "2027-01-01T18:09:22.969Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "af61761 2 de 2, cb40ffe 1 de 1. A transferência entra por atalho."
     }
    ],
    "achados": [
@@ -77590,15 +77939,15 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "0591756: 2 de 2. Apagado pelo teclado; a transferência entra por atalho."
+    "obs": "af61761 2 de 2, cb40ffe 1 de 1. A transferência entra por atalho."
    },
-   "atualizado": "2027-01-01T15:51:25.598Z"
+   "atualizado": "2027-01-01T18:09:22.969Z"
   },
   {
    "id": "T-894",
-   "nome": "Juiz: o que a sala lançou antes de abrir a janela chega na mesa",
+   "nome": "Juiz: o que a sala lançou antes de abrir a janela chega na mesa quando ela fecha",
    "tela": "geral",
    "cenario": ".tribunal/cenarios/C2-R02/juiz-lancado-antes-da-janela-chega-nos-outros.json",
    "criado": "2027-01-01T15:51:25.698Z",
@@ -77609,6 +77958,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "0591756: 2 de 2. Passa no 7c12e01, em até 90 s."
+    },
+    {
+     "quando": "2027-01-01T18:09:23.129Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "cb40ffe: 1 de 1. Refeito: agora prova o aviso em 20 s e a chegada em até 10 s depois de fechar."
     }
    ],
    "achados": [
@@ -77616,11 +77972,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "0591756: 2 de 2. Passa no 7c12e01, em até 90 s."
+    "obs": "cb40ffe: 1 de 1. Refeito: agora prova o aviso em 20 s e a chegada em até 10 s depois de fechar."
    },
-   "atualizado": "2027-01-01T15:51:25.698Z"
+   "atualizado": "2027-01-01T18:09:23.129Z"
   },
   {
    "id": "T-895",
@@ -77635,6 +77991,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "0591756: 1 de 1. Marcado pelo teclado."
+    },
+    {
+     "quando": "2027-01-01T18:09:23.289Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "cb40ffe: 1 de 1."
     }
    ],
    "achados": [
@@ -77642,11 +78005,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "0591756: 1 de 1. Marcado pelo teclado."
+    "obs": "cb40ffe: 1 de 1."
    },
-   "atualizado": "2027-01-01T15:51:25.796Z"
+   "atualizado": "2027-01-01T18:09:23.289Z"
   },
   {
    "id": "T-896",
@@ -77661,6 +78024,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "0591756: 1 de 1: um lote, 530 kg, 20 + 25. No 7c12e01 dá 1.530 kg."
+    },
+    {
+     "quando": "2027-01-01T18:09:24.402Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "af61761: 1 de 1."
     }
    ],
    "achados": [
@@ -77670,9 +78040,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "0591756: 1 de 1: um lote, 530 kg, 20 + 25. No 7c12e01 dá 1.530 kg."
+    "obs": "af61761: 1 de 1."
    },
-   "atualizado": "2027-01-01T15:51:25.898Z"
+   "atualizado": "2027-01-01T18:09:24.402Z"
   },
   {
    "id": "T-897",
@@ -77739,15 +78109,382 @@
      "resultado": "passou",
      "juiz": null,
      "obs": ""
+    },
+    {
+     "quando": "2027-01-01T18:09:23.368Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "cb40ffe: 1 de 1. Bom lado contrário do F-595. Chega aos botões com focar: prova a conta, não a navegação."
     }
    ],
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": ""
+    "juiz": "válido",
+    "obs": "cb40ffe: 1 de 1. Bom lado contrário do F-595. Chega aos botões com focar: prova a conta, não a navegação."
    },
-   "atualizado": "2027-01-01T16:10:49.861Z"
+   "atualizado": "2027-01-01T18:09:23.368Z",
+   "achados": [
+    "F-595"
+   ]
+  },
+  {
+   "id": "T-900",
+   "nome": "Juiz: um PC apaga o peso e outro importa e pesa de novo: fica o peso novo",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-apaga-num-pc-e-outro-importa-e-pesa-de-novo.json",
+   "criado": "2027-01-01T18:09:23.047Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:09:23.047Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "af61761 e cb40ffe, 1 de 1 cada. Peso pelo teclado nos dois PCs; a transferência entra por atalho."
+    }
+   ],
+   "achados": [
+    "F-593"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "af61761 e cb40ffe, 1 de 1 cada. Peso pelo teclado nos dois PCs; a transferência entra por atalho."
+   },
+   "atualizado": "2027-01-01T18:09:23.047Z"
+  },
+  {
+   "id": "T-901",
+   "nome": "Juiz: a faixa de espera não pode cobrir o Salvar no celular",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-faixa-cobre-o-salvar-no-celular.json",
+   "criado": "2027-01-01T18:09:23.207Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:09:23.207Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "cb40ffe: 1 de 1; falha no af61761. Ressalva: o toque é conferido pelo que está embaixo do dedo (elementFromPoint), e os pallets entram por atalho."
+    }
+   ],
+   "achados": [
+    "F-594"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "cb40ffe: 1 de 1; falha no af61761. Ressalva: o toque é conferido pelo que está embaixo do dedo (elementFromPoint), e os pallets entram por atalho."
+   },
+   "atualizado": "2027-01-01T18:09:23.207Z"
+  },
+  {
+   "id": "T-902",
+   "nome": "Juiz: número da Expedição menor que o de itens, loja só de atacado e loja só de item fora da pré",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-celula-menor-atacado-e-fora-da-pre.json",
+   "criado": "2027-01-01T18:09:23.448Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:09:23.448Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "cb40ffe: 1 de 1, pelo teclado em Lançar por colaborador. Conta à mão: 7 x 5/13 = 2,69 e 7 x 8/13 = 4,31."
+    }
+   ],
+   "achados": [
+    "F-595",
+    "F-600"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "cb40ffe: 1 de 1, pelo teclado em Lançar por colaborador. Conta à mão: 7 x 5/13 = 2,69 e 7 x 8/13 = 4,31."
+   },
+   "atualizado": "2027-01-01T18:09:23.448Z"
+  },
+  {
+   "id": "T-903",
+   "nome": "Número digitado bem na hora em que a nuvem junta ou redesenha",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R02/numero-digitado-enquanto-a-nuvem-junta.json",
+   "criado": "2027-01-01T18:09:23.601Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:09:23.601Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "cb40ffe: 1 de 1. Ressalva: a demora de 2,5 s é posta por código, para acertar a brecha; o cursor chega por código e a digitação é por tecla."
+    }
+   ],
+   "achados": [
+    "F-596"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "cb40ffe: 1 de 1. Ressalva: a demora de 2,5 s é posta por código, para acertar a brecha; o cursor chega por código e a digitação é por tecla."
+   },
+   "atualizado": "2027-01-01T18:09:23.601Z"
+  },
+  {
+   "id": "T-904",
+   "nome": "Juiz: número digitado pela metade, com mudança de outro PC esperando",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-numero-pela-metade-por-mais-de-90-s.json",
+   "criado": "2027-01-01T18:09:23.680Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:09:23.680Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "cb40ffe: 1 de 1. Falha no af61761 (2 de 2)."
+    }
+   ],
+   "achados": [
+    "F-597"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "cb40ffe: 1 de 1. Falha no af61761 (2 de 2)."
+   },
+   "atualizado": "2027-01-01T18:09:23.680Z"
+  },
+  {
+   "id": "T-905",
+   "nome": "Parou no \"98,\" por mais de 90 s, na Pesagem",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R02/numero-parado-na-virgula.json",
+   "criado": "2027-01-01T18:09:23.758Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:09:23.758Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "cb40ffe: 1 de 1. Confere também quem sai sem completar."
+    }
+   ],
+   "achados": [
+    "F-597"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "cb40ffe: 1 de 1. Confere também quem sai sem completar."
+   },
+   "atualizado": "2027-01-01T18:09:23.758Z"
+  },
+  {
+   "id": "T-906",
+   "nome": "Parou no meio do KG da Expedição por mais de 90 s",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/numero-parado-na-expedicao.json",
+   "criado": "2027-01-01T18:09:23.838Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:09:23.838Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "cb40ffe: 1 de 1."
+    }
+   ],
+   "achados": [
+    "F-597"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "cb40ffe: 1 de 1."
+   },
+   "atualizado": "2027-01-01T18:09:23.838Z"
+  },
+  {
+   "id": "T-907",
+   "nome": "Parou no \"1\" dos paletes por mais de 90 s e terminou 12",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C2-R02/numero-parado-na-contagem.json",
+   "criado": "2027-01-01T18:09:23.919Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:09:23.919Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "cb40ffe: 1 de 1."
+    }
+   ],
+   "achados": [
+    "F-597"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "cb40ffe: 1 de 1."
+   },
+   "atualizado": "2027-01-01T18:09:23.919Z"
+  },
+  {
+   "id": "T-908",
+   "nome": "Juiz: número pela metade e a data do turno corrigida em outro PC",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-numero-pela-metade-e-data-corrigida.json",
+   "criado": "2027-01-01T18:09:23.999Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:09:23.999Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "cb40ffe: 2 de 2 dá 9845. Ressalva: os 95 s são pulados no relógio de espera. Passa na cópia com a sugestão."
+    }
+   ],
+   "achados": [
+    "F-598"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "cb40ffe: 2 de 2 dá 9845. Ressalva: os 95 s são pulados no relógio de espera. Passa na cópia com a sugestão."
+   },
+   "atualizado": "2027-01-01T18:09:23.999Z"
+  },
+  {
+   "id": "T-909",
+   "nome": "Juiz: nome novo na lista da equipe, parado mais de 90 s antes de Salvar",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-nome-na-equipe-parado-antes-de-salvar.json",
+   "criado": "2027-01-01T18:09:24.076Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:09:24.076Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "cb40ffe: 2 de 2 perde o nome. Ressalva: os 95 s são pulados no relógio de espera. Passa na cópia com a sugestão."
+    }
+   ],
+   "achados": [
+    "F-599"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "cb40ffe: 2 de 2 perde o nome. Ressalva: os 95 s são pulados no relógio de espera. Passa na cópia com a sugestão."
+   },
+   "atualizado": "2027-01-01T18:09:24.076Z"
+  },
+  {
+   "id": "T-910",
+   "nome": "Turno 1: abertura com 4 pessoas em 4 PCs, um deles desatualizado e atualizado no meio",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/turno-1-abertura.json",
+   "criado": "2027-01-01T18:09:24.955Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:09:24.955Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "af61761: Conta à mão: TOBIAS 43 x 0,1 + 16,02 x 0,1 = 5,90."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "af61761: Conta à mão: TOBIAS 43 x 0,1 + 16,02 x 0,1 = 5,90."
+   },
+   "atualizado": "2027-01-01T18:09:24.955Z"
+  },
+  {
+   "id": "T-911",
+   "nome": "Turno 2: a noite inteira com 5 pessoas em 5 aparelhos, a chefe fechando pelo celular com a balança ainda pesando",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/turno-2-noite-inteira.json",
+   "criado": "2027-01-01T18:09:25.033Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:09:25.033Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "af61761: Conta à mão: SEVERO 4,3 + 1,6 + 6 lotes x 0,2 = 7,10."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "af61761: Conta à mão: SEVERO 4,3 + 1,6 + 6 lotes x 0,2 = 7,10."
+   },
+   "atualizado": "2027-01-01T18:09:25.033Z"
+  },
+  {
+   "id": "T-912",
+   "nome": "Turno 3: fecha na sala com o celular guardado e a balança sem internet; dois PCs abrem o turno seguinte na mesma hora; a divergência do turno anterior tira ponto",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/turno-3-passagem-para-o-turno-seguinte.json",
+   "criado": "2027-01-01T18:09:25.120Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:09:25.120Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "af61761: Conta à mão: SEVERO 5,9 + 1 lote x 0,2 = 6,10; no dia 15, 5,9 + 0,3 da meta = 6,20."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "af61761: Conta à mão: SEVERO 5,9 + 1 lote x 0,2 = 6,10; no dia 15, 5,9 + 0,3 da meta = 6,20."
+   },
+   "atualizado": "2027-01-01T18:09:25.120Z"
+  },
+  {
+   "id": "T-913",
+   "nome": "Turno 7: troca de pessoa no mesmo PC sem internet, cargo mudado com a tela aberta e regra de pontos trocada no meio",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/turno-7-troca-de-pessoa-cargo-e-regra.json",
+   "criado": "2027-01-01T18:09:25.199Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:09:25.199Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "af61761: Conta à mão: TOBIAS 4,3 + 16,02 x 0,2 + 0,2 = 7,70."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "af61761: Conta à mão: TOBIAS 4,3 + 16,02 x 0,2 + 0,2 = 7,70."
+   },
+   "atualizado": "2027-01-01T18:09:25.199Z"
   }
  ],
  "teclado": {
