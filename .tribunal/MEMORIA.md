@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 06:39 · app v0.29.46 · ciclo 2 · 598 achado(s), 41 decisão(ões), 850 teste(s) salvos
+Atualizada em 01/01/2027, 07:04 · app v0.29.46 · ciclo 2 · 599 achado(s), 41 decisão(ões), 850 teste(s) salvos
 
 ## Onde paramos
 
@@ -171,7 +171,7 @@ Atualizada em 01/01/2027, 06:39 · app v0.29.46 · ciclo 2 · 598 achado(s), 41 
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
 | F-489 | baixa | Pesagem | não funciona como deveria | Pesagem: com Enter rápido ou segurado, o aviso de erro vai juntando "Agora: Loja destino 2. Agora: Loja destino 3…" e não sai da tela | corrigido | C2-R01 |
 
-## A validar pelo Juiz (17)
+## A validar pelo Juiz (18)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -192,6 +192,7 @@ Atualizada em 01/01/2027, 06:39 · app v0.29.46 · ciclo 2 · 598 achado(s), 41 
 | F-531 | média | Sistema de pontuação | acréscimo para ficar mais eficiente | Pontos: item que sai por motivo justo guarda o 0,1, mas a parte dos pallets da loja vai para o colega; e o empilhador perde os pallets que já desceu | a-validar | C2-R02 |
 | F-532 | média | Separação das lojas | acréscimo para ficar mais eficiente | Separação: dois PCs marcam pessoas diferentes na mesma loja ao mesmo tempo e só um nome fica; o outro separador fica sem ponto até alguém abrir o Conferir | a-validar | C2-R02 |
 | F-541 | média | Painel do dia | acréscimo para ficar mais eficiente | Avisar que o turno aberto é de dias atrás quando o PC volta de uma folga sem internet | a-validar | C2-R02 |
+| F-575 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | PC que atualiza sem ter visto a última versão da nuvem: o que foi apagado nele volta sem aparecer em Conferir | a-validar | C2-R02 |
 
 ## Abertos (12)
 

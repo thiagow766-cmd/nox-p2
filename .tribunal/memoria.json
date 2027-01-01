@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T09:39:15.694Z",
+ "atualizado": "2027-01-01T10:04:57.137Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -29075,6 +29075,27 @@
     }
    ],
    "evidencia": "simvelho.cjs com listas: 18 noites com erro em 2.500 antes, 1 em 2.500 depois (com aviso); testes F-574 em teste/testes.js. Nasceu do conserto do F-572, na branch de trabalho; não foi publicado. Dois pontos já existiam com todos os PCs novos: um PC limpa o caminhão e o outro troca a loja ao mesmo tempo, sobrava a loja sem placa."
+  },
+  {
+   "id": "F-575",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "PC que atualiza sem ter visto a última versão da nuvem: o que foi apagado nele volta sem aparecer em Conferir",
+   "severidade": "baixa",
+   "status": "a-validar",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T10:04:57.136Z",
+   "atualizado": "2027-01-01T10:04:57.136Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T10:04:57.136Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    }
+   ],
+   "evidencia": "juiz-doca-velha-com-obra-propria.json quando a doca não recebe o último envio antes de cair (3 de 5 voltas com a máquina cheia). Nenhum dado some. Sem versão em comum, não dá para separar o que foi apagado aqui do que a equipe lançou e este PC nunca viu: avisar listaria todo lançamento novo. Só acontece no dia da atualização. Proposta: aceitar como está."
   }
  ],
  "decisoes": [

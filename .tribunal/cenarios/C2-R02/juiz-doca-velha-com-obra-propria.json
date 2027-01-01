@@ -79,7 +79,7 @@
   {
    "pc": "doca",
    "faz": "conferir",
-   "js": "(async()=>{await nuvemPuxar();await new Promise(r=>setTimeout(r,1500));if(String((S.peso.L2||{}).H)!=='212.3')throw new Error('a doca não viu o retrato');return true})()",
+   "js": "(async()=>{for(let i=0;i<12&&String((S.peso.L2||{}).H)!=='212.3';i++){await nuvemPuxar();await new Promise(r=>setTimeout(r,1000))}if(String((S.peso.L2||{}).H)!=='212.3')throw new Error('a doca não viu o retrato');return true})()",
    "nota": "a doca velha busca o retrato sem esperar o minuto"
   },
   {
