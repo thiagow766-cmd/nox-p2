@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T15:16:28.889Z",
+ "atualizado": "2027-01-01T15:19:05.646Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -29921,6 +29921,29 @@
    "detalhe": "Simulação com PC no app antigo, semente 1103065 (e uma entre 1000001 e 1000700). Um PC põe o caminhão A no 1º lugar, outro PC que não tinha recebido isso põe o B no mesmo lugar, e o app antigo grava no meio. Fica o B, e Conferir diz: ficou B, saiu A. Com todos os PCs atualizados os dois ficam.",
    "evidencia": "node .claude/skills/pandora/scripts/simvelho.cjs . 1 1103065",
    "sugestao": "Aceitar até a atualização de todos os PCs."
+  },
+  {
+   "id": "F-591",
+   "tipo": "melhoria",
+   "tela": "geral",
+   "titulo": "Trava de versão: a nuvem recusa gravação de PC com o app desatualizado, e ele avisa para atualizar",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T15:19:05.646Z",
+   "atualizado": "2027-01-01T15:19:05.646Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T15:19:05.646Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Pergunta do dono em 01/01/2027: como ter vários PCs sem conflito, como a Bluesoft. Os piores casos da rodada vêm de PC no app antigo (F-537, F-573, F-590). Depois que todos atualizarem, a regra da nuvem pode exigir um campo que só o app novo manda. Não entra junto com a atualização de 04/01. O dono pediu para revisar tudo junto depois dos testes: ainda não aprovou.",
+   "evidencia": "nuvem.js: o app publicado não manda a hora do servidor nem a sessão",
+   "sugestao": "Testar antes o que acontece com os lançamentos presos no PC recusado."
   }
  ],
  "decisoes": [
