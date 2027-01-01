@@ -1,6 +1,6 @@
 {
  "nome": "Virada do mês sem abrir o mês novo: a Expedição fica no dia do turno, e o KG não cai no último dia do mês velho",
- "objetivo": "F-551. Turno de 31/12 fechado às 7h de 01/01, janeiro não aberto e pedido ainda não carregado. A tela abria em 31/12, já fechado, e o KG digitado ia para lá, sem aviso. Vale para qualquer virada de mês e para turno de sábado, domingo ou feriado.",
+ "objetivo": "F-555. Turno de 31/12 fechado às 7h de 01/01, janeiro não aberto e pedido ainda não carregado. A tela abria em 31/12, já fechado, e o KG digitado ia para lá, sem aviso. Vale para qualquer virada de mês e para turno de sábado, domingo ou feriado.",
  "inicio": "2026-12-31T20:00:00-03:00",
  "pcs": {
   "sala": {}

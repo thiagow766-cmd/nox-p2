@@ -14,6 +14,15 @@ function rota() {
   desenhar();
   if (typeof treinoAoAbrir === 'function') treinoAoAbrir(v);
 }
+/* F-553 (01/01/2027): o turno trocou em outro PC enquanto a pessoa lançava o dia anterior. A tela vai para o dia do turno, mas o cursor é solto:
+   antes ele continuava na mesma loja e o próximo número da lista de ontem entrava em hoje. A faixa diz o que houve e leva de volta. */
+let soltarCursor = false;
+const diaMes = d => br(d).slice(0, 5);
+function faixaTrocaDia(de, para) {
+  return !de || de === para ? '' : '<div class="trocaDia" role="status"><span>O turno passou para <b>' + br(para) + '</b> e esta tela foi junto. Você estava no dia <b>' + br(de) + '</b>.</span><button class="bt" data-trocavolta="' + esc(de) + '">Voltar para ' + diaMes(de) + '</button><button class="bt" data-trocafica="1">Ficar em ' + diaMes(para) + '</button></div>';
+}
+/** Novo dia feito neste PC: a pessoa sabe que o turno trocou. Expedição e Contagem abrem no dia dele, sem a faixa. */
+function telasNoTurno() { if (typeof expData !== 'undefined') { expData = expSel = expVolta = null; } if (typeof contData !== 'undefined') { contData = contVolta = ctFoco = null; } }
 function desenhar() {
   if (typeof turnoEmDia === 'function' && turnoEmDia() && $('turno')) $('turno').value = S.turno;
   if (!S || !M) return;   // ainda carregando os dados
@@ -24,6 +33,7 @@ function desenhar() {
   try { if (TELAS[telaAtual]) TELAS[telaAtual](); } catch (e) { console.error(e); aviso('Erro ao desenhar a tela: ' + e.message, 'bad'); }
   if (typeof acTravarTela === 'function') acTravarTela(telaAtual);   // "só vê": trava o que muda dados
   contadores(); rotulosTeclado();
+  if (soltarCursor) { soltarCursor = false; if (ativo && ativo.closest && ativo.closest('main')) focarTela(); return; }
   // o cursor continua no mesmo campo depois de redesenhar (para andar com as setas e o Enter sem se perder)
   const agora = document.activeElement; if (agora && agora !== document.body && agora.isConnected) { aVista(agora, viaAntes); return; }
   const n = foco && document.querySelector(foco);

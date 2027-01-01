@@ -133,7 +133,7 @@ const AC_LIVRES = '#ctDia,#ctCrLoja,#cpT,#cpL,#cpS,#cpB,#pxTurno,#pxDia,#dvTipo,
 // botões que só mostram, filtram, navegam ou imprimem
 const AC_BT_LIVRE = /^\s*(pdf|imprimir|baixar a folha|baixar o pdf|modo tv|tela cheia|anterior|próxim|abrir \/ fechar todos|fechar|cancelar|copiar)/i;
 function acBotaoLivre(b) {
-  if (b.closest('.tabs') || b.closest('#plist') || b.closest('#modo3d') || b.closest('#temaSeg') || b.closest('#empModo') || b.closest('#ppK') || b.dataset.tab || b.dataset.ver != null) return true;
+  if (b.closest('.tabs') || b.closest('#plist') || b.closest('#modo3d') || b.closest('#temaSeg') || b.closest('#empModo') || b.closest('#ppK') || b.dataset.tab || b.dataset.ver != null || b.closest('.trocaDia')) return true;
   if (b.closest('#mbox')) return /^\s*(fechar|cancelar|copiar|imprimir|já guardei|ok)\s*$/i.test(b.textContent);   // nas janelas: só fechar/copiar/imprimir
   const t = b.textContent.trim(); return /pdf|\.xlsx|planilha \(/i.test(t) || AC_BT_LIVRE.test(t) || ['ppTv', 'ppPdf', 'ppXls', 'ctPdf', 'ctCracha', 'baixar', 'baixarId', 'baixarDia', 'trAjuda'].indexOf(b.id) >= 0;
 }

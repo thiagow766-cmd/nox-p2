@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T03:37:08.106Z",
+ "atualizado": "2027-01-01T03:50:08.946Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -27934,7 +27934,7 @@
    "origem": "diabo",
    "rodada": "C2-R02",
    "criado": "2027-01-01T03:23:24.973Z",
-   "atualizado": "2027-01-01T03:37:08.017Z",
+   "atualizado": "2027-01-01T03:48:23.834Z",
    "historico": [
     {
      "quando": "2027-01-01T03:23:24.973Z",
@@ -27955,6 +27955,28 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Consertado na branch de trabalho. Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T03:37:20.428Z",
+     "de": "corrigido",
+     "status": "a-validar",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Marquei corrigido por engano (o meu achado é o F-555). Volta para a-validar."
+    },
+    {
+     "quando": "2027-01-01T03:40:11.543Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "Reproduzido de novo com a versão final do roteiro (rastro 20270101-033706-... no worktree 4b30c2a). São 6 lançamentos que saem das duas telas: lojas 1, 3 e 4, CAMILO, ROGERIO e os 9 paletes. O livro do robô marca 5 como SUMIU; a loja 3 (88,8) também não está na tela de nenhum PC. nuvem.js e juntar.js do 6ab1f76 são iguais aos do 4b30c2a: vale para o commit novo."
+    },
+    {
+     "quando": "2027-01-01T03:48:23.834Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "A base do PC que acabou de atualizar é só o retrato que o app antigo viu (nuvem.js nuvemLeValor retrato, vista). Se falta muita coisa de uma vez (backup antigo), soma os dois lados (juntar.js jtSegue). Roteiro do Diabo passa; teste de conta novo."
     }
    ],
    "ref": [
@@ -27973,17 +27995,25 @@
    "tela": "geral",
    "titulo": "Dia da atualização: quem ainda está no app antigo volta de propósito um peso ao valor certo e o app novo devolve o errado (o diário do F-549 toma a volta por gravação atrasada)",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "aberto",
    "origem": "diabo",
    "rodada": "C2-R02",
    "criado": "2027-01-01T03:30:02.296Z",
-   "atualizado": "2027-01-01T03:30:02.296Z",
+   "atualizado": "2027-01-01T03:48:24.220Z",
    "historico": [
     {
      "quando": "2027-01-01T03:30:02.296Z",
      "status": "a-validar",
      "por": "diabo",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T03:48:24.220Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Fica: é o preço do F-549. O app novo mantém 140,5 e mostra 'Conferir 1 lançamento' com os dois valores. Na atualização, ninguém lança em PC que ainda não atualizou."
     }
    ],
    "ref": [
@@ -28001,17 +28031,25 @@
    "tela": "expedicao",
    "titulo": "Expedição: quem está lançando os KG de ontem é jogado para o dia de hoje quando outro PC faz Novo dia, com o cursor no mesmo campo; o KG seguinte de ontem é gravado em hoje",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C2-R02",
    "criado": "2027-01-01T03:32:40.833Z",
-   "atualizado": "2027-01-01T03:32:40.833Z",
+   "atualizado": "2027-01-01T03:48:24.081Z",
    "historico": [
     {
      "quando": "2027-01-01T03:32:40.833Z",
      "status": "a-validar",
      "por": "diabo",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T03:48:24.081Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "A tela vai para o dia do turno, mas solta o cursor e mostra a faixa 'Voltar para 14/12' (ui.js soltarCursor, faixaTrocaDia). Número digitado sem olhar não entra em dia nenhum. Roteiro do Diabo ajustado para o novo jeito."
     }
    ],
    "ref": [
@@ -28030,17 +28068,25 @@
    "tela": "geral",
    "titulo": "Dia da atualização: se a sala corrige e fecha, e outro PC atualiza DEPOIS da correção, um PC ainda no app velho desfaz a correção em todos (140,5 volta a 104,5), sem aviso e com o Conferir escondido (F-549 consertado só pela metade)",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "diabo",
    "rodada": "C2-R02",
    "criado": "2027-01-01T03:36:56.926Z",
-   "atualizado": "2027-01-01T03:36:56.926Z",
+   "atualizado": "2027-01-01T03:48:23.950Z",
    "historico": [
     {
      "quando": "2027-01-01T03:36:56.926Z",
      "status": "a-validar",
      "por": "diabo",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T03:48:23.950Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Sem base, o PC anota o valor que ele tinha e o do retrato (nuvemAnota). A troca feita por app antigo passa a contar em Conferir. Roteiro do Diabo passa; no fim a doca atualiza, porque o app velho não enxerga mudança pequena."
     }
    ],
    "ref": [
@@ -28059,23 +28105,61 @@
    "tela": "expedicao",
    "titulo": "Expedição: com o mês novo ainda não aberto e o pedido fora, o dia do turno não aparece; a tela abre no último dia do mês velho, já fechado, e o KG digitado vai para lá sem aviso",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T03:37:07.925Z",
-   "atualizado": "2027-01-01T03:37:07.925Z",
+   "atualizado": "2027-01-01T03:37:20.512Z",
    "historico": [
     {
      "quando": "2027-01-01T03:37:07.925Z",
      "status": "a-validar",
      "por": "claude",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T03:37:20.512Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Consertado na branch de trabalho (diasDisponiveis). Falta o Juiz."
     }
    ],
    "ref": [
     "F-550"
    ],
    "evidencia": ".tribunal/cenarios/C2-R02/expedicao-virada-do-mes.json"
+  },
+  {
+   "id": "F-556",
+   "tipo": "falha",
+   "tela": "contagem",
+   "titulo": "Contagem: no Novo dia feito em outro PC, o palete de ontem é gravado em hoje (o cursor continuava na mesma loja)",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T03:48:24.318Z",
+   "atualizado": "2027-01-01T03:50:00.432Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:48:24.318Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T03:50:00.432Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Mesmo conserto do F-553 (ui.js soltarCursor, faixaTrocaDia; contagem.js contVolta). Roteiro contagem-pula-de-dia falha no 01a620c e passa agora."
+    }
+   ],
+   "detalhe": "Mesma causa do F-553, e já existe no app publicado (F-205). A pessoa conta os paletes do dia 14, outro PC faz Novo dia, a tela pula para o dia 15 com o cursor na mesma loja e o próximo número entra no dia 15.",
+   "evidencia": ".tribunal/cenarios/C2-R02/contagem-pula-de-dia.json falha no 01a620c: dia 15 loja 2 = 7"
   }
  ],
  "decisoes": [
@@ -71787,6 +71871,188 @@
     "obs": "Falhava antes do conserto e no app publicado. Falta o Juiz."
    },
    "atualizado": "2027-01-01T03:37:08.105Z"
+  },
+  {
+   "id": "T-788",
+   "nome": "Contagem: Novo dia em outro PC não leva o palete de ontem para hoje; a faixa volta ao dia",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C2-R02/contagem-pula-de-dia.json",
+   "criado": "2027-01-01T03:50:00.537Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:50:00.537Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-556"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": ""
+   },
+   "atualizado": "2027-01-01T03:50:00.537Z"
+  },
+  {
+   "id": "T-789",
+   "nome": "Novo dia no próprio PC: Expedição e Contagem abrem no dia novo, sem a faixa",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/novo-dia-sem-faixa.json",
+   "criado": "2027-01-01T03:50:00.620Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:50:00.620Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-553"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": ""
+   },
+   "atualizado": "2027-01-01T03:50:00.620Z"
+  },
+  {
+   "id": "T-790",
+   "nome": "Diabo 2: PC que atualiza no meio do turno não apaga o que a equipe lançou (tempo real)",
+   "tela": "nuvem",
+   "cenario": ".tribunal/cenarios/C2-R02/diabo2-atualiza-e-apaga-o-da-equipe.json",
+   "criado": "2027-01-01T03:50:08.594Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:50:08.594Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-551"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": ""
+   },
+   "atualizado": "2027-01-01T03:50:08.594Z"
+  },
+  {
+   "id": "T-791",
+   "nome": "Diabo 2: PC que atualizou depois da correção também segura o valor novo (tempo real)",
+   "tela": "nuvem",
+   "cenario": ".tribunal/cenarios/C2-R02/diabo2-mesa-atualiza-depois-da-correcao.json",
+   "criado": "2027-01-01T03:50:08.683Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:50:08.683Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-554"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": ""
+   },
+   "atualizado": "2027-01-01T03:50:08.683Z"
+  },
+  {
+   "id": "T-792",
+   "nome": "Diabo 2: o KG de ontem não cai em hoje quando o turno troca em outro PC",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/diabo2-expedicao-pula-de-dia.json",
+   "criado": "2027-01-01T03:50:08.775Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:50:08.775Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-553"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": ""
+   },
+   "atualizado": "2027-01-01T03:50:08.775Z"
+  },
+  {
+   "id": "T-793",
+   "nome": "Diabo 2: volta ao valor antigo pelo app velho aparece em Conferir",
+   "tela": "nuvem",
+   "cenario": ".tribunal/cenarios/C2-R02/diabo2-volta-ao-antigo-pelo-app-velho.json",
+   "criado": "2027-01-01T03:50:08.860Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:50:08.860Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-552"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": ""
+   },
+   "atualizado": "2027-01-01T03:50:08.860Z"
+  },
+  {
+   "id": "T-794",
+   "nome": "Diabo 2: dois PCs novos e um antigo, a correção fica e não há vai e volta",
+   "tela": "nuvem",
+   "cenario": ".tribunal/cenarios/C2-R02/diabo2-dois-novos-e-um-antigo.json",
+   "criado": "2027-01-01T03:50:08.945Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:50:08.945Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-549"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": ""
+   },
+   "atualizado": "2027-01-01T03:50:08.945Z"
   }
  ],
  "teclado": {

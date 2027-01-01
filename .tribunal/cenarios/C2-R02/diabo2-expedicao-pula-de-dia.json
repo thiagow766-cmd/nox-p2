@@ -1,6 +1,6 @@
 {
- "nome": "Diabo 2: NEUSA está lançando os KG de ontem (dia 14, turno ainda aberto); a chefe faz Novo dia em outro PC e a tela pula para o dia 15 com o cursor no campo: os KG de ontem caem em hoje?",
- "objetivo": "Conserto do F-550 (expTurno): quando o turno troca, a Expedição vai para o dia do turno novo. Entre um campo e outro não há nada pendente, então nada segura a troca, e o cursor continua no KG da mesma loja.",
+ "nome": "Diabo 2: a pessoa da Expedição lança os KG de ontem (dia 14, turno ainda aberto), a chefe faz Novo dia em outro PC: o KG de ontem não cai em hoje e a faixa leva de volta ao dia 14",
+ "objetivo": "Conserto do F-550 (expTurno): quando o turno troca, a Expedição vai para o dia do turno novo. Entre um campo e outro não há nada pendente, então nada segura a troca, e o cursor continua no KG da mesma loja. Conserto F-553 (01/01/2027): a tela vai para o dia do turno, solta o cursor e mostra a faixa com Voltar.",
  "inicio": "2026-12-15T20:00:00-03:00",
  "equipe": [
   "TOBIAS",
@@ -82,13 +82,21 @@
   },
   {
    "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const f=document.querySelector('#v-expedicao .trocaDia'),a=document.activeElement;if(S.turno!=='2026-12-15'||expData!=='2026-12-15')throw new Error('turno '+S.turno+', tela '+expData);if(!f||!/14\\/12\\/2026/.test(f.textContent))throw new Error('SEM FAIXA: '+(f&&f.textContent));if(/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))throw new Error('O CURSOR CONTINUOU EM '+a.outerHTML.slice(0,120));return true})()",
+   "espera": 5000,
+   "nota": "a tela foi para o dia 15, avisou e soltou o cursor"
+  },
+  {
+   "pc": "exp",
    "faz": "foto",
    "nome": "depois-da-troca"
   },
   {
    "pc": "exp",
    "faz": "digitar",
-   "texto": "222,2"
+   "texto": "222,2",
+   "nota": "ela digita sem olhar a tela"
   },
   {
    "pc": "exp",
@@ -102,8 +110,73 @@
   {
    "pc": "exp",
    "faz": "conferir",
-   "js": "(()=>{const r=Object.keys(M.exp.dias).sort().map(x=>x+': '+Object.keys(M.exp.dias[x].L||{}).filter(l=>M.exp.dias[x].L[l].kg).map(l=>'loja '+l+'='+M.exp.dias[x].L[l].kg).join(', ')).join(' | ');const d14=Object.values((M.exp.dias['2026-12-14']||{L:{}}).L).some(c=>c.kg===222.2);if(!d14)throw new Error('O 222,2 NÃO FOI PARA O DIA 14: '+r+'. AVISOS: '+window.__avisos.slice(-3).join(' // '));return true})()",
-   "nota": "ela continua digitando a lista do dia 14"
+   "js": "(()=>{const k=(d,l)=>((((M.exp.dias[d]||{}).L||{})[l]||{}).kg);const tudo=()=>Object.keys(M.exp.dias).sort().map(x=>x+': '+Object.keys(M.exp.dias[x].L||{}).filter(l=>M.exp.dias[x].L[l].kg).map(l=>'loja '+l+'='+M.exp.dias[x].L[l].kg).join(', ')).join(' | ');if(tudo().indexOf('222')>=0)throw new Error('O 222,2 CAIU EM ALGUM DIA: '+tudo());return true})()",
+   "nota": "o número digitado sem olhar não entrou em dia nenhum"
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const a=document.activeElement;if(!a.dataset.trocavolta&&!a.dataset.ea)throw new Error('o Tab foi para '+a.outerHTML.slice(0,120));return true})()"
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "document.activeElement.dataset.trocavolta==='2026-12-14'",
+   "nota": "o segundo Tab está em Voltar para 14/12"
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "expData==='2026-12-14'&&document.querySelector('#expDs').value==='2026-12-14'&&!document.querySelector('#v-expedicao .trocaDia')",
+   "espera": 3000
+  },
+  {
+   "pc": "exp",
+   "faz": "focar",
+   "em": "[data-kg=\"2\"]"
+  },
+  {
+   "pc": "exp",
+   "faz": "digitar",
+   "texto": "222,2"
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const k=(d,l)=>((((M.exp.dias[d]||{}).L||{})[l]||{}).kg);const tudo=()=>Object.keys(M.exp.dias).sort().map(x=>x+': '+Object.keys(M.exp.dias[x].L||{}).filter(l=>M.exp.dias[x].L[l].kg).map(l=>'loja '+l+'='+M.exp.dias[x].L[l].kg).join(', ')).join(' | ');if(k('2026-12-14','2')!==222.2||k('2026-12-15','2')!==undefined)throw new Error(tudo());return true})()",
+   "nota": "de volta ao dia 14, o KG entrou nele"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const k=(d,l)=>((((M.exp.dias[d]||{}).L||{})[l]||{}).kg);const tudo=()=>Object.keys(M.exp.dias).sort().map(x=>x+': '+Object.keys(M.exp.dias[x].L||{}).filter(l=>M.exp.dias[x].L[l].kg).map(l=>'loja '+l+'='+M.exp.dias[x].L[l].kg).join(', ')).join(' | ');if(k('2026-12-14','1')!==111.1||k('2026-12-14','2')!==222.2||k('2026-12-15','2')!==undefined)throw new Error(tudo());return true})()",
+   "nota": "e a sala vê igual"
+  },
+  {
+   "faz": "iguais"
   }
  ]
 }

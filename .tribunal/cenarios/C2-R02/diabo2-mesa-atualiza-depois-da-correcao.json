@@ -183,7 +183,19 @@
    "nota": "o velho recebe a correção"
   },
   {
+   "pc": "doca",
+   "faz": "atualizarApp",
+   "nota": "o app velho não enxerga a mudança pequena da loja 3; depois de atualizar, vê tudo"
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
    "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
   }
  ]
 }

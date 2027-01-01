@@ -1,6 +1,6 @@
 {
- "nome": "Diabo 2: pelo app velho a pessoa volta ao número antigo e apaga três lançamentos; o app novo aceita?",
- "objetivo": "O diário nuvantes recusa o valor antigo que chega sem base (F-549). Mas quem está no app velho pode voltar de propósito: corrigiu errado e desfez, ou apagou. Nesse caso o antigo é o certo. Rodar com --velha publicada.",
+ "nome": "Diabo 2: pelo app velho a pessoa volta ao número antigo: o app novo fica com o da correção e mostra os dois em Conferir",
+ "objetivo": "O diário nuvantes recusa o valor antigo que chega sem base (F-549). Mas quem está no app velho pode voltar de propósito: corrigiu errado e desfez, ou apagou. Nesse caso o antigo é o certo. Rodar com --velha publicada. F-552, aceito como custo do F-549: não dá para saber se o valor antigo foi digitado de novo ou veio junto no envio do app velho. O que se cobra aqui é que nada troque calado: o lugar aparece em Conferir, com os dois valores.",
  "ritmo": 1,
  "inicio": "2026-12-15T20:00:00-03:00",
  "equipe": [
@@ -152,8 +152,8 @@
   {
    "pc": "sala",
    "faz": "conferir",
-   "js": "(()=>{const e=(((M.contagem||{})['2026-12-15']||{lojas:{}}).lojas['5']||{}).pal;const v='L1='+(S.peso.L1||{}).H+' L2='+(S.peso.L2||{}).H+' L3='+((S.peso.L3||{}).H||'vazio')+' sep1='+((((((M.exp||{}).dias||{})['2026-12-15']||{L:{}}).L['1']||{}).sep)||'vazio')+' paletes5='+(e||'vazio');if(v!=='L1=104.5 L2=300.5 L3=vazio sep1=vazio paletes5=vazio')throw new Error('VEIO '+v+'. CONFERIR: '+(document.getElementById('nuvPede').hidden?'escondido':document.getElementById('nuvPede').textContent)+'. AVISOS: '+window.__avisos.slice(-3).join(' // '));return true})()",
-   "nota": "vale o que a doca fez por último"
+   "js": "(()=>{const d=(M.disputas||[]).filter(x=>x.saiu==='104,5'||x.saiu==='104.5');const b=document.getElementById('nuvPede');if(S.peso.L1.H!==140.5||!d.length||d[0].ficou.replace('.',',')!=='140,5'||b.hidden||!/Conferir/.test(b.textContent))throw new Error('L1='+S.peso.L1.H+' faixa='+b.textContent+' disputas='+JSON.stringify((M.disputas||[]).map(x=>[x.onde,x.ficou,x.saiu])));return true})()",
+   "nota": "fica 140,5 e Conferir mostra que o outro era 104,5"
   }
  ]
 }

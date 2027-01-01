@@ -1,0 +1,171 @@
+{
+ "nome": "Contagem: a pessoa conta os paletes de ontem, a chefe faz Novo dia em outro PC: o número de ontem não cai em hoje e a faixa leva de volta",
+ "objetivo": "F-553 na Contagem de paletes: mesma regra da Expedição.",
+ "inicio": "2026-12-15T20:00:00-03:00",
+ "equipe": [
+  "TOBIAS",
+  "ROGERIO",
+  "KLEBER",
+  "CAMILO",
+  "ODAIR"
+ ],
+ "pcs": {
+  "sala": {},
+  "exp": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "NEUSA",
+   "cargo": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrarPelaNuvem",
+   "quem": "NEUSA"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "tela",
+   "tela": "contagem"
+  },
+  {
+   "pc": "exp",
+   "faz": "focar",
+   "em": "[data-ctp=\"1\"]"
+  },
+  {
+   "pc": "exp",
+   "faz": "digitar",
+   "texto": "3"
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const k=(d,l)=>((((M.contagem||{})[d]||{}).lojas||{})[l]||{}).pal;const tudo=()=>JSON.stringify(Object.keys(M.contagem||{}).map(d=>[d,Object.keys(M.contagem[d].lojas||{}).map(l=>l+'='+k(d,l)).join(',')]));if(Number(k('2026-12-14','1'))!==3)throw new Error(tudo());return true})()",
+   "nota": "a 1ª loja foi para o dia 14"
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const f=document.querySelector('#v-contagem .trocaDia'),a=document.activeElement;if(S.turno!=='2026-12-15'||contData!=='2026-12-15')throw new Error('turno '+S.turno+', tela '+contData);if(!f||!/14\\/12\\/2026/.test(f.textContent))throw new Error('SEM FAIXA: '+(f&&f.textContent));if(/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))throw new Error('O CURSOR CONTINUOU EM '+a.outerHTML.slice(0,120));return true})()",
+   "espera": 5000,
+   "nota": "a tela foi para o dia 15, avisou e soltou o cursor"
+  },
+  {
+   "pc": "exp",
+   "faz": "foto",
+   "nome": "depois-da-troca"
+  },
+  {
+   "pc": "exp",
+   "faz": "digitar",
+   "texto": "7",
+   "nota": "ela digita sem olhar a tela"
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 700
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const k=(d,l)=>((((M.contagem||{})[d]||{}).lojas||{})[l]||{}).pal;const tudo=()=>JSON.stringify(Object.keys(M.contagem||{}).map(d=>[d,Object.keys(M.contagem[d].lojas||{}).map(l=>l+'='+k(d,l)).join(',')]));if(tudo().indexOf('7')>=0)throw new Error('O 7 CAIU EM ALGUM DIA: '+tudo());return true})()",
+   "nota": "o número digitado sem olhar não entrou em dia nenhum"
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "document.activeElement.dataset.trocavolta==='2026-12-14'"
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "contData==='2026-12-14'&&document.querySelector('#ctDia').value==='2026-12-14'&&!document.querySelector('#v-contagem .trocaDia')",
+   "espera": 3000
+  },
+  {
+   "pc": "exp",
+   "faz": "focar",
+   "em": "[data-ctp=\"2\"]"
+  },
+  {
+   "pc": "exp",
+   "faz": "digitar",
+   "texto": "7"
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const k=(d,l)=>((((M.contagem||{})[d]||{}).lojas||{})[l]||{}).pal;const tudo=()=>JSON.stringify(Object.keys(M.contagem||{}).map(d=>[d,Object.keys(M.contagem[d].lojas||{}).map(l=>l+'='+k(d,l)).join(',')]));if(Number(k('2026-12-14','1'))!==3||Number(k('2026-12-14','2'))!==7||k('2026-12-15','2'))throw new Error(tudo());return true})()",
+   "nota": "no dia 14 nos dois PCs"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const k=(d,l)=>((((M.contagem||{})[d]||{}).lojas||{})[l]||{}).pal;const tudo=()=>JSON.stringify(Object.keys(M.contagem||{}).map(d=>[d,Object.keys(M.contagem[d].lojas||{}).map(l=>l+'='+k(d,l)).join(',')]));if(Number(k('2026-12-14','1'))!==3||Number(k('2026-12-14','2'))!==7||k('2026-12-15','2'))throw new Error(tudo());return true})()",
+   "nota": "no dia 14 nos dois PCs"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

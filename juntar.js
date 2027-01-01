@@ -134,6 +134,11 @@ function jtTaras(m, t, v, C) {
       v.banco[c] = v.banco[c].filter(z => L(z) !== L(sai)); C.disputas.push({ p: 'M/banco/' + c + '/' + s_(x.forn), ficou: txt(fica), saiu: txt(sai) }); }); });
 }
 function jtFaltam(b, t, menos) { const B = jtDias(b), T = jtDias(t); let n = 0; Object.keys(B).forEach(k => { const s = new Set(T[k]); n += B[k].filter(d => !s.has(d) && (menos || []).indexOf(jtIso(d)) < 0).length; }); return n; }
+/** O que está neste PC (m) veio mesmo de b? Se falta muita coisa de b, não foi a pessoa que apagou uma a uma: é um backup antigo restaurado no app velho, e então os dois lados somam (F-551). */
+function jtSegue(k, m, b) {
+  if (!jtObj(m) || !jtObj(b)) return false; if (k === 'dia') return (m.criado || 0) !== (b.criado || 0) || jtFolhas(m) + 3 >= jtFolhas(b);
+  return !jtFaltam(b, m) && jtFolhas(m) + 10 >= jtFolhas(b);
+}
 const jtFolhas = v => jtObj(v) ? Object.values(v).reduce((a, x) => a + jtFolhas(x), 0) : Array.isArray(v) ? v.length : v === undefined || v === null || v === '' ? 0 : 1;
 const jtTurnoCheio = s => !!s && (typeof TURNO_NOTAS !== 'undefined' ? TURNO_NOTAS : ['recs', 'fora', 'peso', 'emp', 'colab', 'obs', 'atac', 'desceu', 'desceuMais']).concat('dec').some(k => jtCheio(s[k]));   // a mesma lista do Histórico: faltava o ressuprimento, e o turno sem pedido saía sem cópia (F-512)
 /** Turno aberto (S). O mesmo turno (aberto na mesma hora) se junta; turnos diferentes nunca se misturam: fica o mais novo e o outro vai para o Histórico. */
