@@ -91,8 +91,20 @@ function jtNaData(L, W, dl, dw, b, tinha, C) {
     if (jtObj(auto)) { Object.keys(auto).forEach(l => { if (s(tinhaL, l) !== undefined && jtTxt(s(a.L, l)) === era[l]) return; if (b && s(s(fn(W)[dl], 'auto'), l) && jtTxt(s(a.L, l)) === era[l]) return; z.auto = z.auto || {}; if (!z.auto[l]) z.auto[l] = auto[l]; delete auto[l]; }); if (Object.keys(auto).length) a.auto = auto; }
     if (tem(z)) D[dw] = z; if (!tem(a)) delete D[dl]; };
   dia(o => jtExp(o), { L: T.L, rend: T.rend }, 'M/exp/dias/'); dia(o => (o || {}).contagem || {}, T.cont, 'M/contagem/');
-  const k = r => [r[4], r[5], r[6]].join('|'), no = (o, d) => new Set(((o || {}).cp || []).filter(r => jtIso(r[0]) === d).map(k)), A = no(W, dl), B = no(W, dw), E = no(b, dl), so = b || B.size; if (so) ((L || {}).cp || []).forEach(r => { if (jtIso(r[0]) === dl && !A.has(k(r)) && (B.has(k(r)) || !E.has(k(r)))) r[0] = br(dw); });   // Controle: só dá para saber de quem é a linha comparando com o outro lado; sem ele, o próprio Controle é refeito ao mandar
   return L;
+}
+/** O Controle de pedidos tem outra regra: o dia é de quem enviou, e quem corrige a data já troca as linhas dele. Aqui passa de dl para dw a linha que W já tirou de dl e pôs em dw, e a que L enviou depois da versão em comum. */
+function jtCpNaData(L, W, dl, dw, b) {
+  const k = r => [r[4], r[5], r[6]].join('|'), no = (o, d) => new Set(((o || {}).cp || []).filter(r => jtIso(r[0]) === d).map(k)), A = no(W, dl), B = no(W, dw), E = no(b, dl), ja = no(L, dw); if (!(L || {}).cp) return;
+  L.cp = L.cp.filter(r => { if (jtIso(r[0]) !== dl || A.has(k(r)) || !(B.has(k(r)) || (b && !E.has(k(r))))) return true; if (ja.has(k(r))) return false; r[0] = br(dw); return true; });
+}
+/** A linha do Controle que W tirou de um dia e pôs em outro foi mudada de data, não apagada: muda também em cada um dos outros. Sem isto, se alguém reenviasse o Controle no dia antigo, o pedido inteiro ficava nos dois dias (F-569).
+    Enviado pela primeira vez nos dois lados, cada um numa data: vale a do turno (fica). Só com número de pré, que é de um pedido só; o item “sem pré” pode ser mesmo de dois dias. */
+function jtCpMudou(b, W, outros, fica) {
+  const k = r => [r[4], r[5], r[6]].join('|'), por = o => { const X = new Map(); ((o || {}).cp || []).forEach(r => { const c = k(r); if (!X.has(c)) X.set(c, new Set()); X.get(c).add(r[0]); }); return X; }, B = por(b), N = por(W), foi = new Map();
+  B.forEach((D, c) => { const w = N.get(c); if (!w) return; const novo = [...w].find(d => !D.has(d)); if (novo) D.forEach(d => { if (!w.has(d)) foi.set(d + '|' + c, novo); }); });
+  const f = fica && br(fica), nos2 = (r, c) => f && r[0] !== f && /\d/.test(s_(r[5])) && !B.has(c) && N.has(c) && N.get(c).has(f) && !N.get(c).has(r[0]) ? f : '';
+  outros.forEach(o => { const ja = por(o); o.cp = (o.cp || []).filter(r => { const c = k(r), d = foi.get(r[0] + '|' + c) || nos2(r, c); if (!d) return true; if (ja.get(c).has(d)) return false; r[0] = d; return true; }); });
 }
 /** Em que data está cada lado dos cadastros: [{ de, para, daqui, tinha, fechado }], um por lado que ainda não está em `fica`; { base: true } quando só a versão em comum ficou para trás.
     S: o turno deste PC; dia: o turno da nuvem; t, b: os cadastros da nuvem e a versão em comum (turnoDe diz de que turno e data são; o app antigo não diz, e vale a data do turno da nuvem). */
@@ -105,7 +117,7 @@ function jtDatas({ S, dia, t, b, fica, deOutro }) {
   return L;
 }
 /** A data nova do turno chegou antes dos lançamentos de quem a corrigiu: passa para ela, em M, tudo o que é deste turno. B: os últimos cadastros vindos da nuvem; se já eram da data nova, eles dizem o que fica no dia antigo. */
-function jtDataChega(M, B, S, para, deOutro, C) { B = B || {}; const so = deOutro || String(B.turnoDe || '') === (S.criado || 0) + '|' + para; return jtNaData(M, so ? B : {}, S.turno, para, so ? B : null, (S.diaTinha || {})[S.turno], C); }
+function jtDataChega(M, B, S, para, deOutro, C) { B = B || {}; const so = deOutro || String(B.turnoDe || '') === (S.criado || 0) + '|' + para; jtCpNaData(M, so ? B : {}, S.turno, para, B); return jtNaData(M, so ? B : {}, S.turno, para, so ? B : null, (S.diaTinha || {})[S.turno], C); }
 /** Tem alguma coisa de verdade? Viagem com os caminhões em branco não conta. */
 const jtTem = v => jtObj(v) ? Object.values(v).some(jtTem) : Array.isArray(v) ? v.some(jtTem) : v !== undefined && v !== null && v !== '';
 /** Cada lugar em que `d` ficou diferente de `a`, com o valor de antes. Os mesmos caminhos do jtUm. */
@@ -180,10 +192,11 @@ function jtCadastros(x) {
   const solta = o => o && Object.assign(jtSem(o, []), JSON.parse(JSON.stringify({ exp: o.exp, contagem: o.contagem, cp: o.cp })));
   // os dois lados ainda na data antiga (a data nova chegou antes dos lançamentos de quem a corrigiu): ninguém levou nada, e vai tudo o que é do turno
   const dt = (x.data || []).filter(o => !o.base), soB = (x.data || []).find(o => o.base), tudo = dt.length === 2 && dt[0].de === dt[1].de && !dt[0].fechado;
-  if (tudo) { const { de, para } = dt[0], la = dt.find(o => !o.daqui), aqui = dt.find(o => o.daqui), tinha = aqui.tinha || la.tinha; if (b) b = jtNaData(solta(b), {}, de, para, null, tinha); t = jtNaData(solta(t), {}, de, para, null, tinha, C); jtNaData(m, {}, de, para, null, tinha, C); }
-  else dt.forEach(({ de, para, daqui, tinha }) => { const vb = x.primeira ? null : b, W = daqui ? t : m, nb = b && jtNaData(solta(b), W, de, para, vb, tinha); if (daqui) jtNaData(m, W, de, para, vb, tinha, C); else t = jtNaData(solta(t), W, de, para, vb, tinha, C); b = nb; });
+  if (tudo) { const { de, para } = dt[0], la = dt.find(o => !o.daqui), aqui = dt.find(o => o.daqui), tinha = aqui.tinha || la.tinha, b0 = b; if (b) b = jtNaData(solta(b), {}, de, para, null, tinha); t = jtNaData(solta(t), {}, de, para, null, tinha, C); jtNaData(m, {}, de, para, null, tinha, C); if (b0) [m, t].forEach(o => jtCpNaData(o, {}, de, para, b0)); }
+  else dt.forEach(({ de, para, daqui, tinha }) => { const vb = x.primeira ? null : b, W = daqui ? t : m, nb = b && jtNaData(solta(b), W, de, para, vb, tinha); if (daqui) { jtNaData(m, W, de, para, vb, tinha, C); jtCpNaData(m, W, de, para, vb); } else { t = jtNaData(solta(t), W, de, para, vb, tinha, C); jtCpNaData(t, W, de, para, vb); } b = nb; });
   // só a versão em comum está na data antiga: sem passar também, o que foi apagado ou trocado no dia novo parecia lançado do outro lado, e voltava
   if (soB && b) [m, t].forEach(W => { b = jtNaData(solta(b), W, soB.de, soB.para, b, undefined); });
+  if (b && x.data) { b = solta(b); t = solta(t); const fica = (x.data[0] || {}).para || (x.aberto || [])[0], b1 = { cp: (b.cp || []).map(r => r.slice()) }; jtCpMudou(b1, m, [t, b], fica); jtCpMudou(b1, t, [m, b], fica); }
   if (!x.tv && !x.prefere) C.sem = [];
   C.velha = !C.confia && !!b && (jtUltimoDia(t) < jtUltimoDia(m) || jtFaltam(b, t) > 0); // sem registro da última troca, vale o lado que tem mais dias; o último dia só desempata. Um PC parado há 6 dias que abre o turno de hoje (ou com o relógio adiantado) tem o dia mais novo, mas não tem os do meio (F-535)
   // o dia que está aberto não conta: a primeira loja lançada hoje num PC parado não o deixa mais adiantado que quem corrigiu os dias de trás

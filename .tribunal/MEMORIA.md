@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 03:38 · app v0.29.46 · ciclo 2 · 595 achado(s), 41 decisão(ões), 834 teste(s) salvos
+Atualizada em 01/01/2027, 04:40 · app v0.29.46 · ciclo 2 · 595 achado(s), 41 decisão(ões), 839 teste(s) salvos
 
 ## Onde paramos
 
@@ -1521,11 +1521,16 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-827 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a sala corrige a data, a doca sem internet no app velho lança no dia antigo, e a doca atualiza | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-sala-corrige-data-e-doca-velha-lanca.json |
 | T-828 | Expedição | Juiz: KG de um dia anterior corrigido sem internet no app velho, outro PC velho grava, e a doca atualiza | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-dia-anterior-corrigido-sem-retrato-igual.json |
 | T-829 | Triagem | Juiz: PDF revisado importado no app velho sem internet, outro PC velho grava na nuvem, e a doca atualiza | passou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/juiz-pedido-revisado-sem-retrato-igual.json |
-| T-830 | App inteiro (menu, barra de cima, busca, login, tema) | Ao vivo: a sala corrige a data do turno e, no mesmo instante, a doca e a mesa lançam no dia antigo; tudo vai para o dia certo | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/data-corrigida-ao-vivo.json |
+| T-830 | App inteiro (menu, barra de cima, busca, login, tema) | Ao vivo: a sala corrige a data do turno e, no mesmo instante, a doca e a mesa lançam no dia antigo; tudo vai para o dia certo | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/data-corrigida-ao-vivo.json |
 | T-831 | Triagem | Pedido velho voltou depois da atualização: importar o PDF novo outra vez acerta o pedido em todos os PCs, com um deles ainda no app velho | passou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/pedido-importar-de-novo-resolve.json |
-| T-832 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a sala, com internet lenta, corrige a data logo depois de a doca e a mesa lançarem no dia antigo | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/juiz-data-corrigida-internet-lenta.json |
+| T-832 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a sala, com internet lenta, corrige a data logo depois de a doca e a mesa lançarem no dia antigo | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-data-corrigida-internet-lenta.json |
 | T-833 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a data vai de 14 para 15 e volta para 14, com dois PCs lançando no meio | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-data-vai-e-volta.json |
 | T-834 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: dois PCs no app velho gravando um por cima do outro, com dois atualizados no meio | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-dois-velhos-um-por-cima-do-outro.json |
+| T-835 | App inteiro (menu, barra de cima, busca, login, tema) | Equipe: data corrigida com a internet lenta e o Controle de pedidos já enviado | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/juiz-data-lenta-com-controle-enviado.json |
+| T-836 | App inteiro (menu, barra de cima, busca, login, tema) | Equipe: data corrigida com a internet normal e o Controle de pedidos já enviado | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/juiz-data-corrigida-controle-internet-normal.json |
+| T-837 | App inteiro (menu, barra de cima, busca, login, tema) | Equipe: turno aberto por engano num dia já fechado e data corrigida com a internet lenta | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-dia-fechado-data-corrigida-lenta.json |
+| T-838 | App inteiro (menu, barra de cima, busca, login, tema) | Equipe: app publicado corrige a data com a internet lenta (cadastros por último) e os novos lançam no meio | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-app-velho-corrige-data-cadastros-lentos.json |
+| T-839 | App inteiro (menu, barra de cima, busca, login, tema) | Equipe: app publicado corrige a data com a internet lenta (turno por último) e os novos lançam no meio | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-app-velho-corrige-data-turno-lento.json |
 
 ## Teclado por tela (nota 0 a 5)
 

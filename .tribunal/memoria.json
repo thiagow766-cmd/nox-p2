@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T06:38:31.234Z",
+ "atualizado": "2027-01-01T07:40:46.472Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -28822,7 +28822,7 @@
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T05:50:44.447Z",
-   "atualizado": "2027-01-01T06:38:31.044Z",
+   "atualizado": "2027-01-01T07:40:46.278Z",
    "historico": [
     {
      "quando": "2027-01-01T05:50:44.447Z",
@@ -28853,6 +28853,28 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Cada lado dos cadastros, inclusive a versão em comum, passa para a data nova pela mesma regra (jtDatas); quem recebe só a data passa tudo o que é do turno (jtDataChega). O que foi apagado ou trocado no dia novo não volta mais. simdata.cjs: 0 erro em 18 mil noites com dado de outro turno, apagado e trocado no meio (antes, 914 em 6 mil). Internet lenta 7 de 7."
+    },
+    {
+     "quando": "2027-01-01T07:07:15.726Z",
+     "de": "corrigido",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "KG, paletes, Frigorífico e caminhão: consertado (T-832 5 de 5, T-830 3 de 3, app publicado 4 de 4, dia fechado 2 de 2, simulação 0 em 8 mil). Reaberto só pelo Controle de pedidos, e isso veio no f799548: com o Controle do dia 14 já enviado, corrigir a data para 15 deixa as 146 linhas nos dois dias, nos três PCs, com Conferir escondido. Internet lenta 4 de 4 (T-835), normal 3 de 4 (T-836); em 0fd6710 os mesmos roteiros saíam certos (2 de 2 e 4 de 4). Causa: o passo só da versão em comum (soB, em jtCadastros) também muda o Controle de data; as linhas do 14 que o outro PC ainda tem passam por novas. Numa cópia, com o Controle fora desse passo: 4 de 4, 1 de 1 e simulação com Controle 0 em 6 mil (antes 774, 139 e 415 em 2 mil cada)."
+    },
+    {
+     "quando": "2027-01-01T07:07:15.810Z",
+     "status": "aberto",
+     "por": "claude",
+     "nota": "Para a simulação (simdata.cjs): falta Controle, Frigorífico, dia fechado, caminhão e loja calculada sozinha (auto). Sem diaTinha ela não acusa no fim, porque o PC que corrigiu desfaz o engano; só olhando no meio do caminho aparece (721 de 2 mil noites com a loja de outro turno no dia 15; no f799548, 0). Ideia: conferir também antes de assentar."
+    },
+    {
+     "quando": "2027-01-01T07:40:46.278Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "O Controle de pedidos agora muda de dia linha a linha: a linha que saiu de um dia e apareceu em outro foi mudada, não apagada (jtCpMudou, jtCpNaData). simdata.cjs com Controle, reenvio no meio, Frigorífico e conferência no meio da noite: 0 em 42 mil noites; o f799548 acusa 981 em 4 mil. T-835 e T-836 passaram 4 de 4."
     }
    ],
    "detalhe": "Não é só da atualização. 1) Dois PCs no app novo: a sala corrige de 14 para 15, a doca sem internet lança KG na loja 8 e 3 paletes na loja 4 no dia 14. Junta: a loja 8 e a loja 4 ficam no 14, e os 7 paletes da loja 2 ficam no 14 E no 15, com Conferir escondido. A Contagem do dia 14 foi apagada na sala e mudada na doca, e fica a mudança inteira. data() devolve null quando há versão em comum, então jtNaData não roda. 2) Na atualização, pelos dois lados (a doca corrige e a sala lança, ou o contrário): não dobra, mas o lançamento novo fica no 14; jtNaData só passa o que já está no dia novo. Conferir mostra só 'Data do turno'.",
@@ -74103,6 +74125,20 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Passou 4 de 4 no conserto novo. Falta o Juiz repetir."
+    },
+    {
+     "quando": "2027-01-01T07:05:46.442Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "f799548: 3 de 3 pelo Juiz (falhava 1 em 5 em 0fd6710). Não tem Controle de pedidos enviado: ver o roteiro do Controle."
+    },
+    {
+     "quando": "2027-01-01T07:07:24.720Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "f799548: 3 de 3 pelo Juiz (falhava 1 em 5 em 0fd6710). Não tem Controle de pedidos enviado: ver T-835 e T-836."
     }
    ],
    "achados": [
@@ -74111,10 +74147,10 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Passou 4 de 4 no conserto novo. Falta o Juiz repetir."
+    "juiz": "válido",
+    "obs": "f799548: 3 de 3 pelo Juiz (falhava 1 em 5 em 0fd6710). Não tem Controle de pedidos enviado: ver T-835 e T-836."
    },
-   "atualizado": "2027-01-01T06:38:31.152Z"
+   "atualizado": "2027-01-01T07:07:24.720Z"
   },
   {
    "id": "T-831",
@@ -74170,6 +74206,20 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Passou 7 de 7 no conserto novo. Falta o Juiz repetir."
+    },
+    {
+     "quando": "2027-01-01T07:05:46.343Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "f799548: 5 de 5 pelo Juiz (era 4 de 10 em 0fd6710). KG e paletes num dia só."
+    },
+    {
+     "quando": "2027-01-01T07:07:24.634Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "f799548: 5 de 5 pelo Juiz. KG e paletes num dia só."
     }
    ],
    "achados": [
@@ -74178,10 +74228,10 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Passou 7 de 7 no conserto novo. Falta o Juiz repetir."
+    "juiz": "válido",
+    "obs": "f799548: 5 de 5 pelo Juiz. KG e paletes num dia só."
    },
-   "atualizado": "2027-01-01T06:38:31.234Z"
+   "atualizado": "2027-01-01T07:07:24.634Z"
   },
   {
    "id": "T-833",
@@ -74234,6 +74284,150 @@
     "obs": "0fd6710: 2 de 2. Sem nadaSumiu de propósito: o que um velho derruba antes de um PC novo ver é o F-537"
    },
    "atualizado": "2027-01-01T06:28:35.885Z"
+  },
+  {
+   "id": "T-835",
+   "nome": "Equipe: data corrigida com a internet lenta e o Controle de pedidos já enviado",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-data-lenta-com-controle-enviado.json",
+   "criado": "2027-01-01T07:05:46.534Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T07:05:46.534Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "f799548: falha 4 de 4. As 146 linhas do Controle ficam no dia 14 e no 15, nos três PCs, com Conferir escondido. Em 0fd6710 os dados saíam certos (2 de 2). KG, paletes, Frigorífico e caminhão vão certos."
+    },
+    {
+     "quando": "2027-01-01T07:40:46.387Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Passou 4 de 4 com o conserto do Controle. Falta o Juiz repetir."
+    }
+   ],
+   "achados": [
+    "F-569"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Passou 4 de 4 com o conserto do Controle. Falta o Juiz repetir."
+   },
+   "atualizado": "2027-01-01T07:40:46.387Z"
+  },
+  {
+   "id": "T-836",
+   "nome": "Equipe: data corrigida com a internet normal e o Controle de pedidos já enviado",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-data-corrigida-controle-internet-normal.json",
+   "criado": "2027-01-01T07:05:46.619Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T07:05:46.619Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "f799548: Controle nos dois dias em 3 de 4. Em 0fd6710 passou 4 de 4. Como depende da ordem de chegada, repetir pelo menos 4 vezes."
+    },
+    {
+     "quando": "2027-01-01T07:40:46.471Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Passou 4 de 4 com o conserto do Controle. Falta o Juiz repetir."
+    }
+   ],
+   "achados": [
+    "F-569"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Passou 4 de 4 com o conserto do Controle. Falta o Juiz repetir."
+   },
+   "atualizado": "2027-01-01T07:40:46.471Z"
+  },
+  {
+   "id": "T-837",
+   "nome": "Equipe: turno aberto por engano num dia já fechado e data corrigida com a internet lenta",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-dia-fechado-data-corrigida-lenta.json",
+   "criado": "2027-01-01T07:05:46.706Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T07:05:46.706Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "f799548: 2 de 2. O que é do turno fechado fica no 14 (KG, paletes, Frigorífico, Controle) e o do turno novo vai para o 15. O Controle do turno novo não tinha sido enviado."
+    }
+   ],
+   "achados": [
+    "F-569"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "f799548: 2 de 2. O que é do turno fechado fica no 14 (KG, paletes, Frigorífico, Controle) e o do turno novo vai para o 15. O Controle do turno novo não tinha sido enviado."
+   },
+   "atualizado": "2027-01-01T07:05:46.706Z"
+  },
+  {
+   "id": "T-838",
+   "nome": "Equipe: app publicado corrige a data com a internet lenta (cadastros por último) e os novos lançam no meio",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-app-velho-corrige-data-cadastros-lentos.json",
+   "criado": "2027-01-01T07:07:15.556Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T07:07:15.556Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "f799548: 2 de 2 inteiro (numa 3ª os dados também saíram certos, só a espera falhou). Sala e mesa lançaram no 14 sem ter visto a troca; tudo foi para o 15, uma vez só, também depois de a doca atualizar."
+    }
+   ],
+   "achados": [
+    "F-569"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "f799548: 2 de 2 inteiro (numa 3ª os dados também saíram certos, só a espera falhou). Sala e mesa lançaram no 14 sem ter visto a troca; tudo foi para o 15, uma vez só, também depois de a doca atualizar."
+   },
+   "atualizado": "2027-01-01T07:07:15.556Z"
+  },
+  {
+   "id": "T-839",
+   "nome": "Equipe: app publicado corrige a data com a internet lenta (turno por último) e os novos lançam no meio",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-app-velho-corrige-data-turno-lento.json",
+   "criado": "2027-01-01T07:07:15.642Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T07:07:15.642Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "f799548: 2 de 2 inteiro (numa 3ª os dados também saíram certos, só a espera falhou). Tudo no 15, uma vez só, também depois de a doca atualizar."
+    }
+   ],
+   "achados": [
+    "F-569"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "f799548: 2 de 2 inteiro (numa 3ª os dados também saíram certos, só a espera falhou). Tudo no 15, uma vez só, também depois de a doca atualizar."
+   },
+   "atualizado": "2027-01-01T07:07:15.642Z"
   }
  ],
  "teclado": {
