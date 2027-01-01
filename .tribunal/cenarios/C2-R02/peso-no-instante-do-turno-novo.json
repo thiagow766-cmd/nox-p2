@@ -1,0 +1,289 @@
+{
+ "nome": "Peso digitado no instante em que o turno novo está chegando: vai para o turno certo no Histórico, com aviso",
+ "pcs": {
+  "trabalho": {},
+  "casa": {},
+  "tablet": {}
+ },
+ "nuvem": {
+  "regras": "novas"
+ },
+ "base": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "criarPessoa",
+   "nome": "MARTA",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "criarPessoa",
+   "nome": "JONAS",
+   "cargo": "conferente"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 1
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "JONAS"
+  },
+  {
+   "pc": "tablet",
+   "faz": "entrarPelaNuvem",
+   "quem": "MARTA"
+  },
+  {
+   "faz": "assentar"
+  }
+ ],
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "criarPessoa",
+   "nome": "MARTA",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "criarPessoa",
+   "nome": "JONAS",
+   "cargo": "conferente"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 1
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "JONAS"
+  },
+  {
+   "pc": "tablet",
+   "faz": "entrarPelaNuvem",
+   "quem": "MARTA"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "tablet",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 5,
+   "loja": 2,
+   "campo": "sep"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "fechar"
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "tipo": "cam",
+   "dia": 1,
+   "loja": 3,
+   "id": "CA-2"
+  },
+  {
+   "pc": "tablet",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 3,
+   "loja": 2,
+   "campo": "sep"
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "dia": 3,
+   "loja": 3,
+   "campo": "H"
+  },
+  {
+   "juntos": [
+    {
+     "pc": "casa",
+     "faz": "lancar",
+     "tipo": "div",
+     "dia": 1,
+     "loja": 2,
+     "id": "dt3"
+    }
+   ]
+  },
+  {
+   "pc": "tablet",
+   "faz": "rede",
+   "normal": true
+  },
+  {
+   "pc": "casa",
+   "faz": "fechar"
+  },
+  {
+   "pc": "casa",
+   "faz": "abrir",
+   "quem": "JONAS"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "(()=>{const a=nuvemLeValor;window.nuvemLeValor=async function(ar,b){const r=await a.apply(this,arguments);if(b.id==='dia'&&r.t.criado!==S.criado&&!window.__puxa){window.__puxa=1;await new Promise(z=>setTimeout(z,120000));window.__puxa=((S.peso||{}).L3||{}).I===109?2:3}return r};return true})()"
+  },
+  {
+   "pc": "tablet",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "(async()=>{for(let i=0;i<150&&!window.__puxa;i++)await new Promise(r=>setTimeout(r,100));return window.__puxa?true:'casa não recebeu o turno novo'})()"
+  },
+  {
+   "juntos": [
+    {
+     "pc": "casa",
+     "faz": "lancar",
+     "tipo": "peso",
+     "dia": 4,
+     "loja": 3,
+     "campo": "I"
+    }
+   ]
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "window.__puxa===2?true:'o peso não caiu no meio do recebimento: '+window.__puxa"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "abrir",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "tipo": "inv",
+   "dia": 4,
+   "loja": 1,
+   "id": "iq3"
+  },
+  {
+   "pc": "tablet",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 3,
+   "loja": 1,
+   "campo": "kg"
+  },
+  {
+   "juntos": [
+    {
+     "pc": "trabalho",
+     "faz": "lancar",
+     "tipo": "exp",
+     "dia": 1,
+     "loja": 3,
+     "campo": "sep"
+    },
+    {
+     "pc": "casa",
+     "faz": "lancar",
+     "tipo": "cont",
+     "dia": 4,
+     "loja": 3
+    }
+   ]
+  },
+  {
+   "pc": "tablet",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "trabalho",
+   "faz": "rede",
+   "normal": true
+  },
+  {
+   "pc": "trabalho",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "pc": "casa",
+   "faz": "rede",
+   "normal": true
+  },
+  {
+   "pc": "casa",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "pc": "tablet",
+   "faz": "rede",
+   "normal": true
+  },
+  {
+   "pc": "tablet",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "faz": "assentar",
+   "ms": 40000
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

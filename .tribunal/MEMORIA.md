@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 04:54 · app v0.29.46 · ciclo 2 · 596 achado(s), 41 decisão(ões), 841 teste(s) salvos
+Atualizada em 01/01/2027, 05:21 · app v0.29.46 · ciclo 2 · 597 achado(s), 41 decisão(ões), 842 teste(s) salvos
 
 ## Onde paramos
 
@@ -171,10 +171,11 @@ Atualizada em 01/01/2027, 04:54 · app v0.29.46 · ciclo 2 · 596 achado(s), 41 
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
 | F-489 | baixa | Pesagem | não funciona como deveria | Pesagem: com Enter rápido ou segurado, o aviso de erro vai juntando "Agora: Loja destino 2. Agora: Loja destino 3…" e não sai da tela | corrigido | C2-R01 |
 
-## A validar pelo Juiz (16)
+## A validar pelo Juiz (17)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
+| F-573 | crítica | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | App publicado: o que a pessoa digita enquanto o turno novo de outro PC está chegando some, sem aviso | a-validar | C2-R02 |
 | F-521 | alta | Sistema de pontuação | acréscimo para ficar mais eficiente | Pontos: loja sem separador anotado dá todos os pallets dela a quem pesou; no pedido de exemplo o conferente do peso fica com 13,9 em vez de 10,2 | a-validar | C2-R02 |
 | F-530 | alta | Sistema de pontuação | acréscimo para ficar mais eficiente | Pontos: o conferente automático do peso ganha também como separador de todo peso que ninguém marcou; é o 1º da noite com 10,2 pontos sem nenhum lote pesado e sem ninguém digitar o nome dele | a-validar | C2-R02 |
 | F-400 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Robô: reprovar sozinho, em todo teste, quando o cursor se perde, quando o app esconde um erro ou quando as telas mostram pesos diferentes | a-validar | C2-R01 |
@@ -1534,6 +1535,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-839 | App inteiro (menu, barra de cima, busca, login, tema) | Equipe: app publicado corrige a data com a internet lenta (turno por último) e os novos lançam no meio | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-app-velho-corrige-data-turno-lento.json |
 | T-840 | App inteiro (menu, barra de cima, busca, login, tema) | Separador apagado no app novo não volta quando o PC no app publicado, que estava sem internet, manda tudo de novo (sorteio 1305/18) | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/apagado-nao-volta-com-pc-velho.json |
 | T-841 | App inteiro (menu, barra de cima, busca, login, tema) | Tara corrigida no app novo continua corrigida quando o PC no app publicado manda a antiga de novo (sorteio 1305/3) | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/tara-corrigida-com-pc-velho.json |
+| T-842 | App inteiro (menu, barra de cima, busca, login, tema) | Peso digitado no instante em que o turno novo está chegando: vai para o turno certo no Histórico, com aviso | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/peso-no-instante-do-turno-novo.json |
 
 ## Teclado por tela (nota 0 a 5)
 

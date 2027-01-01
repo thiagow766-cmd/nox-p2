@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T07:54:39.796Z",
+ "atualizado": "2027-01-01T08:21:05.671Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -28989,6 +28989,27 @@
     }
    ],
    "evidencia": ".tribunal/cenarios/C2-R02/apagado-nao-volta-com-pc-velho.json"
+  },
+  {
+   "id": "F-573",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "App publicado: o que a pessoa digita enquanto o turno novo de outro PC está chegando some, sem aviso",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T08:21:05.559Z",
+   "atualizado": "2027-01-01T08:21:05.559Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T08:21:05.559Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    }
+   ],
+   "evidencia": ".tribunal/cenarios/C2-R02/peso-no-instante-do-turno-novo.json"
   }
  ],
  "decisoes": [
@@ -74509,6 +74530,32 @@
     "obs": ""
    },
    "atualizado": "2027-01-01T07:54:39.795Z"
+  },
+  {
+   "id": "T-842",
+   "nome": "Peso digitado no instante em que o turno novo está chegando: vai para o turno certo no Histórico, com aviso",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/peso-no-instante-do-turno-novo.json",
+   "criado": "2027-01-01T08:21:05.671Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T08:21:05.671Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-573"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": ""
+   },
+   "atualizado": "2027-01-01T08:21:05.671Z"
   }
  ],
  "teclado": {

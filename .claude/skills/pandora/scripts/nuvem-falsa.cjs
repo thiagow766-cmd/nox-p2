@@ -32,10 +32,10 @@ exports.criar = (op) => {
   const precond = (c, d) => { if (!c) return true; if (c.exists !== undefined && String(c.exists) !== String(!!d)) return false; if (c.updateTime !== undefined && (!d || d.updateTime !== c.updateTime)) return false; return true; };
   const doc = p => ({ name: 'projects/x/databases/(default)/documents/' + p, fields: N.docs[p].fields, createTime: N.docs[p].createTime, updateTime: N.docs[p].updateTime });
   function gravar(p, campos, mascara, pc, t) { const v = N.docs[p]; N.docs[p] = { fields: mascara ? Object.assign({}, v && v.fields, campos) : campos, createTime: v ? v.createTime : t, updateTime: t };
-    if (/\/(blobs|partes)\//.test(p)) { N.nGrava++; if (/\/partes\/ap~/.test(p)) return; if (/\/blobs\//.test(p)) { const k = p.split('/').pop(), f = plano(campos), base = p.replace('/blobs/', '/partes/'); N.diario.push({ n: N.nGrava, pc: pc.nome, k, em: f.em });
+    if (/\/(blobs|partes)\//.test(p)) { N.nGrava++; if (/\/partes\/ap~/.test(p)) return; if (/\/blobs\//.test(p)) { const k = p.split('/').pop(), f = plano(campos), base = p.replace('/blobs/', '/partes/'); N.diario.push({ n: N.nGrava, pc: pc.nome, k, em: f.em }); const ult = N.ult = N.ult || {}; if (ult[k]) { ult[k].sub = pc.nome; ult[k] = null; }
       // tudo o que já esteve na nuvem (cifrado): serve para provar se um lançamento chegou lá ou sumiu antes, dentro do PC
       const L = Array.from({ length: Number(f.n) || 0 }, (_, i) => N.docs[base + '~' + i] ? plano(N.docs[base + '~' + i].fields).d || '' : ''), txt = L.join(''); if (/^(dia|cad)$/.test(k) && mascara && f.ps) { const m = JSON.parse(f.ps).pop(); if (m && N.passou.length < 900) N.passou.push({ pc: pc.nome, k, mud: 1, txt: JSON.stringify(m.c) }); }
-      else if (/^(dia|cad)$/.test(k) && txt.length === Number(f.tam) && N.passou.length < 400) N.passou.push({ pc: pc.nome, k, txt }); } } }
+      else if (/^(dia|cad)$/.test(k) && txt.length === Number(f.tam) && N.passou.length < 400) N.passou.push(ult[k] = { pc: pc.nome, velho: !!pc.velho, k, txt }); } } }
 
   async function firestore(q, u, pc) {
     const uid = ((q.headers().authorization || '').match(/^Bearer T(.+)$/) || [])[1], err = (s, m) => J(s, { error: { code: s, message: m, status: m } });
@@ -56,7 +56,7 @@ exports.criar = (op) => {
       const c = {}; if (B.has('currentDocument.exists')) c.exists = B.get('currentDocument.exists'); if (B.has('currentDocument.updateTime')) c.updateTime = B.get('currentDocument.updateTime');
       if (!precond(c, N.docs[p])) return err(c.exists === 'false' ? 409 : 400, c.exists === 'false' ? 'ALREADY_EXISTS' : 'FAILED_PRECONDITION'); gravar(p, f, m, pc, agora()); return J(200, doc(p)); }
     if (q.method() === 'DELETE') return recusa(p);
-    if (ehDoc) { if (!pode('ler', p, uid)) return recusa(p); le(pc, 'arquivo ' + p.split('/').slice(2).join('/').replace(/~.*/, '~'), 2); return N.docs[p] ? J(200, doc(p)) : err(404, 'NOT_FOUND'); }
+    if (ehDoc) { if (!pode('ler', p, uid)) return recusa(p); le(pc, 'arquivo ' + p.split('/').slice(2).join('/').replace(/~.*/, '~'), 2); { const m = /\/partes\/(dia|cad)~\d+$/.exec(p), x = m && (N.ult || {})[m[1]]; if (x && x.pc !== pc.nome) x.lido = true; } return N.docs[p] ? J(200, doc(p)) : err(404, 'NOT_FOUND'); }
     if (!pode('ler', p + '/x', uid)) return recusa(p); pc.leu = N.nGrava; { const L = Object.keys(N.docs).filter(k => k.startsWith(p + '/')).map(k => so(doc(k), B.getAll('mask.fieldPaths'))); le(pc, 'lista ' + p.split('/').pop(), 1 + L.length); return J(200, { documents: L }); }
   }
   function contas(q, u) {
