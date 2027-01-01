@@ -1,6 +1,6 @@
 {
  "nome": "Janela de apagar aberta enquanto outro PC apaga a linha de cima, e janela do turno que foi fechado em outro PC",
- "objetivo": "F-584. (1) A janela 'Apagar o pallet' apagava pela posição: se outro PC tirasse a linha de cima, saía o pallet errado. (2) Com a tara da loja aberta e o turno trocado em outro PC, a janela fecha com aviso, e nada do turno velho entra no novo.",
+ "objetivo": "F-584. (1) A janela 'Apagar o pallet' apagava pela posição: se outro PC tirasse a linha de cima, saía o pallet errado. (2) Com a tara da loja aberta e o turno trocado em outro PC, o que se salva fica no turno velho, guardado no Histórico com aviso, e nada dele entra no novo.",
  "inicio": "2026-12-14T20:00:00-03:00",
  "ritmo": 1,
  "pcs": {
@@ -73,14 +73,21 @@
   {
    "pc": "mesa",
    "faz": "conferir",
-   "js": "invAtual().linhas.some(x=>x.id==='iva')?'ainda não recebeu':true",
+   "js": "(()=>{const k='__esp13',t=window[k]=window[k]||performance.now();if(performance.now()-t>95000)return true;const r=invAtual().linhas.some(x=>x.id==='iva')?'ainda não recebeu':true;return r===true?true:'ainda não recebeu'})()",
    "espera": 130000
   },
   {
    "pc": "mesa",
    "faz": "conferir",
-   "js": "(()=>{document.querySelector('#mbox [data-mb=\"0\"]').click();const t=invAtual().linhas.filter(x=>/^iv[a-d]$/.test(x.id)).map(x=>x.prod).join(', ');return t==='PALLET B, PALLET D'?true:'ficaram: '+t})()",
-   "nota": "sai o pallet que a janela mostrava"
+   "js": "(()=>{document.querySelector('#mbox [data-mb=\"0\"]').click();return !invAtual().linhas.some(x=>x.id==='ivc')})()",
+   "nota": "sai o pallet que a janela mostrava, o C"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "espera": 8000,
+   "js": "(()=>{const t=invAtual().linhas.filter(x=>/^iv[a-d]$/.test(x.id)).map(x=>x.prod).join(', ');return t==='PALLET B, PALLET D'?true:'ficaram: '+t})()",
+   "nota": "fechou a janela: entra o que a sala tirou, o A"
   },
   {
    "pc": "sala",
@@ -94,19 +101,31 @@
   {
    "pc": "doca",
    "faz": "conferir",
-   "js": "S.turno==='2026-12-15'?true:'turno '+S.turno",
-   "espera": 130000
+   "js": "(()=>{const t=window.__esp17=window.__esp17||performance.now();if(S.turno!=='2026-12-14'||document.getElementById('modal').hidden)throw new Error('o turno trocou por baixo da janela: '+S.turno);return performance.now()-t>12000?true:'esperando'})()",
+   "espera": 30000,
+   "nota": "o turno 15 já está na nuvem, e a janela da tara do 14 continua como estava"
   },
   {
    "pc": "doca",
    "faz": "conferir",
-   "js": "document.getElementById('modal').hidden?true:'a janela do turno velho continua aberta'",
-   "espera": 3000
+   "js": "(()=>{document.getElementById('tlF').value='FORN TURNO 14';document.getElementById('tlC').value='1,5';document.querySelector('#mbox [data-mb=\"0\"]').click();return document.getElementById('modal').hidden})()",
+   "nota": "doca salva a tara da loja"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "espera": 30000,
+   "js": "(async()=>{if(S.turno!=='2026-12-15')return 'turno '+S.turno;if(JSON.stringify(S.dec).includes('FORN TURNO 14'))throw new Error('a tara do 14 entrou no turno 15');const T=await turnosLer();return T.some(t=>t.turno==='2026-12-14'&&JSON.stringify(t.S.dec).includes('FORN TURNO 14'))?true:'a tara não está no Histórico'})()",
+   "nota": "entra o turno 15, e a tara salva está no turno 14, no Histórico"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
   },
   {
    "pc": "doca",
    "faz": "avisou",
-   "texto": "fechou sem guardar"
+   "texto": "Histórico"
   },
   {
    "faz": "assentar"

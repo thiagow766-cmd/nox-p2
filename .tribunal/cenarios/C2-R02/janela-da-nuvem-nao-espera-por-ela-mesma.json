@@ -1,0 +1,101 @@
+{
+ "nome": "Janela “Usar este PC” não fica presa esperando a nuvem",
+ "objetivo": "F-584 a F-587. Janela aberta segura o que vem dos outros PCs, mas as janelas da própria nuvem esperam por ela: se segurassem, uma esperava a outra para sempre. Outro PC lança com a janela aberta e a pessoa confirma a senha.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "seguranca"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{segAba='protecao';desenhar();const b=document.getElementById('nuvPrinc');if(!b)throw new Error('sem o botão; aba '+segAba+': '+document.getElementById('v-seguranca').innerText.slice(0,300));b.click();return !document.getElementById('modal').hidden})()",
+   "nota": "sala abre “Usar os dados deste PC como principais”"
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 4,
+   "valor": 404.5
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 25000,
+   "js": "(S.peso.L4||{}).H===404.5?true:'ainda não recebeu'",
+   "nota": "o que a mesa lançou entra com esta janela aberta"
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 5,
+   "valor": 505.5
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#nvPS"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "senhachefe2026"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter",
+   "nota": "Usar este PC"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 25000,
+   "js": "document.getElementById('modal').hidden?true:'a janela continua: '+document.getElementById('nvPMsg').textContent",
+   "nota": "terminou e fechou sozinha"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

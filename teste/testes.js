@@ -842,6 +842,14 @@
       if (!erro && !ab.disputas.length && !jtIgual(ab.v.exp, ba.v.exp)) erro = k + ': cada PC ficou com um resultado'; }
     return { ok: !erro, det: erro || '300 sorteios' }; });
 
+  await caso('Juntar: lote que mudou de chave num PC (mais uma transferência) é o mesmo lote, e o peso não dobra (F-586, F-589)', () => {
+    const A = 'A|7', B = 'B|7', K = 'A + B|7', c = { o: 'c', kg: 20 }, m2 = { o: 'm', kg: 25 }, T = peso => ({ criado: 5, turno: '2026-12-14', peso }), base = { H: 500, I: 10, pal: [c], M: 20 }, novo = Object.assign({ parcial: 1 }, base);
+    const j = (b, m, t) => { const r = jtTurno({ b: b && T(b), m: T(m), t: T(t), confia: !!b }); return [Object.keys(r.v.peso).sort().map(k => k + ' ' + r.v.peso[k].H + ' ' + s_(r.v.peso[k].M)).join(' ; '), r.disputas.length]; }, mais = Object.assign({}, base, { pal: [c, m2], M: 45 }), P = x => Object.assign({}, x, { parcial: 1 });
+    return igual([j({ [A]: base }, { [A]: mais }, { [K]: novo }), j({ [A]: base }, { [K]: novo }, { [A]: mais }),   // um mexeu na chave antiga, o outro já está na nova
+      j({ [A]: base }, { [K]: P(mais) }, { [K]: novo }), j({ [A]: base }, { [K]: novo }, { [A]: base }), j({ [A]: base }, { [A]: Object.assign({}, base, { H: 512.5 }) }, { [K]: Object.assign({}, novo, { H: 530 }) }),   // os dois na nova; só a chave mudou; os dois trocaram o bruto
+      j({ [A]: base, [B]: { H: 300, I: 6 } }, { [A]: base, [B]: { H: 310, I: 6 } }, { [K]: { H: 800, I: 16, pal: [c], M: 20 } }), j({ [K]: novo }, { [K]: mais }, { [A]: base }),   // duas pesadas viram uma; a 2ª transferência foi tirada
+      j(null, { [A]: { H: 500 } }, { [K]: { H: 700 } }), j({}, { [A]: { H: 500 } }, { 'C|7': { H: 90 }, 'A|8': { H: 80 } })],   // sem versão em comum; lotes de outra loja ou de outro produto não se misturam
+      [[K + ' 500 45', 0], [K + ' 500 45', 0], [K + ' 500 45', 0], [K + ' 500 20', 0], [K + ' 530 20', 1], [K + ' 810 20', 0], [A + ' 500 45', 0], [K + ' 700 ', 1], ['A|7 500  ; A|8 80  ; C|7 90 ', 0]]); });
   await caso('Ao vivo: a lista de mudanças leva sempre à mesma versão (1.500 sorteios) e recusa o que não encaixa', () => {
     let x = 11, ruim = 0; const r = n => { x = (x * 1103515245 + 12345) % 2147483648; return Math.floor(x / 65536) % n; };
     const gera = f => { const t = r(f > 2 ? 3 : 6); return t < 2 ? r(50) : t === 2 ? 's' + r(9) : t === 3 ? Array.from({ length: r(5) }, () => gera(f + 1)) : Object.fromEntries(Array.from({ length: r(5) }, () => ['k' + r(7), gera(f + 1)])); };

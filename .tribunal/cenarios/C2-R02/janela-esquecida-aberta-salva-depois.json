@@ -84,21 +84,41 @@
   {
    "pc": "mesa",
    "faz": "conferir",
-   "js": "(S.peso['L3']||{}).H===333.5?true:'ainda não recebeu'",
-   "espera": 130000,
-   "nota": "a janela ficou aberta e, passado o tempo, a nuvem entrou"
+   "js": "(()=>{window['__esp14']=performance.now();return !document.getElementById('modal').hidden})()",
+   "nota": "começa a contar os 95 s com a janela aberta"
   },
   {
    "pc": "doca",
    "faz": "conferir",
-   "js": "Object.values(M.contagem||{}).some(d=>((d.lojas||{})[6]||{}).pal==7)?true:'ainda não recebeu'",
-   "espera": 130000
+   "js": "(()=>{window['__esp15']=performance.now();return !document.getElementById('modal').hidden})()",
+   "nota": "começa a contar os 95 s com a janela aberta"
   },
   {
    "pc": "sala",
    "faz": "conferir",
-   "js": "(S.peso['L3']||{}).H===333.5?true:'ainda não recebeu'",
-   "espera": 130000
+   "js": "(()=>{window['__esp16']=performance.now();return !document.getElementById('modal').hidden})()",
+   "nota": "começa a contar os 95 s com a janela aberta"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const k='__esp14',t=window[k]=window[k]||performance.now();if(performance.now()-t>95000)return true;const r=(S.peso['L3']||{}).H===333.5?true:'ainda não recebeu';return r===true?true:'ainda não recebeu'})()",
+   "espera": 130000,
+   "nota": "a janela fica aberta 95 s sem ninguém teclar (ou até a nuvem entrar, no app de antes)"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const k='__esp15',t=window[k]=window[k]||performance.now();if(performance.now()-t>95000)return true;const r=Object.values(M.contagem||{}).some(d=>((d.lojas||{})[6]||{}).pal==7)?true:'ainda não recebeu';return r===true?true:'ainda não recebeu'})()",
+   "espera": 130000,
+   "nota": "a janela fica aberta 95 s sem ninguém teclar (ou até a nuvem entrar, no app de antes)"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const k='__esp16',t=window[k]=window[k]||performance.now();if(performance.now()-t>95000)return true;const r=(S.peso['L3']||{}).H===333.5?true:'ainda não recebeu';return r===true?true:'ainda não recebeu'})()",
+   "espera": 130000,
+   "nota": "a janela fica aberta 95 s sem ninguém teclar (ou até a nuvem entrar, no app de antes)"
   },
   {
    "pc": "mesa",

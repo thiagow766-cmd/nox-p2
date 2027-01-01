@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 11:49 · app v0.29.46 · ciclo 2 · 612 achado(s), 46 decisão(ões), 884 teste(s) salvos
+Atualizada em 01/01/2027, 12:09 · app v0.29.46 · ciclo 2 · 614 achado(s), 46 decisão(ões), 884 teste(s) salvos
 
 ## Onde paramos
 
@@ -10,7 +10,7 @@ Atualizada em 01/01/2027, 11:49 · app v0.29.46 · ciclo 2 · 612 achado(s), 46 
 - **Última fechada:** C2-R01 · Reteste da v0.29.41 às cegas e dos consertos. A perda do turno ao sair na tela de entrar foi publicada na v0.29.42; as outras correções (v0.29.43 e v0.29.44) estão na branch de trabalho, à espera do dono. Bateria: 607 de 633 passam; 23 falhas já registradas no app.
 - **Rodadas do Tribunal no ciclo:** 1 de 10 · próxima: R02 (Pedidos de atacado + Empilhador + Separação das lojas)
 
-## Corrigidos aguardando re-teste (154)
+## Corrigidos aguardando re-teste (159)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -35,6 +35,9 @@ Atualizada em 01/01/2027, 11:49 · app v0.29.46 · ciclo 2 · 612 achado(s), 46 
 | F-233 | crítica | Banco de tara e paletização | não funciona como deveria | Cadastros: letra ou ponto de milhar num número do Banco de tara ou da Paletização apaga o valor gravado sem aviso | corrigido | C1-R08 |
 | F-235 | crítica | Banco de tara e paletização | não funciona como deveria | Cadastros: importar a planilha substitui o banco de tara inteiro na hora, sem perguntar — uma aba só com cabeçalho deixa o banco com 0 produtos | corrigido | C1-R08 |
 | F-254 | crítica | Histórico de dias | não funciona como deveria | Backup: Ctrl+Z depois de restaurar uma cópia volta o turno mas não o Histórico de dias — o dia fechado some do resumo e deixa de ser protegido | corrigido | C1-R09 |
+| F-584 | crítica | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Janela esquecida aberta: o que se salvava depois sumia sem aviso quando outro PC lançava no meio | corrigido | C2-R02 |
+| F-585 | crítica | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Janela aberta salva a cópia antiga e apaga, sem aviso, o que outro PC mudou no mesmo lugar | corrigido | C2-R02 |
+| F-589 | crítica | Pesagem | não funciona como deveria | Peso do lote dobrava (500 kg viravam 1.000 kg) quando um PC mexia nele e outro importava mais uma transferência do mesmo produto | corrigido | C2-R02 |
 | F-007 | alta | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 6,5 caixas por camada e 77 camadas são gravados sem aviso, a linha some da lista na hora e o número errado passa a valer na Triagem | corrigido | C1-R01 |
 | F-023 | alta | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | Ctrl+Z não tem volta e não diz o que desfez: um Ctrl+Z a mais apagou o pedido importado inteiro (157 linhas) e o Ctrl+Y não traz de volta | corrigido | C1-R01 |
 | F-037 | alta | Triagem | não funciona como deveria | Triagem: mudar só as Camadas (ou só as Cx por camada) de um produto que já tem amarração não vale — o campo volta ao número antigo e os pallets seguem com a amarração velha | corrigido | C1-R01 |
@@ -54,6 +57,8 @@ Atualizada em 01/01/2027, 11:49 · app v0.29.46 · ciclo 2 · 612 achado(s), 46 
 | F-281 | alta | Triagem | não funciona como deveria | Pedido que chega depois do Novo dia na mesma data apaga os pontos do dia fechado (ajudante, quem desceu, pallets) | corrigido | C1-R11 |
 | F-285 | alta | Médias de caixa | não funciona como deveria | Médias: Corrigir aceita valor absurdo (2540 kg) ou líquido maior que a caixa cheia (250 > 23) e grava sem avisar | corrigido | C1-R11 |
 | F-293 | alta | Pesagem | não funciona como deveria | Memória: o atalho do lote suspeito leva ao Peso bruto sem selecionar o valor, e o número certo digitado por cima se junta ao errado | corrigido | C1-R11 |
+| F-586 | alta | Pesagem | não funciona como deveria | Pallet contado duas vezes: janela dos pallets aberta enquanto outro PC importa outra transferência do mesmo produto | corrigido | C2-R02 |
+| F-587 | alta | Pesagem | não funciona como deveria | Caixa branca em todas as lojas tira o peso do lote que outro PC pesou com a janela aberta | corrigido | C2-R02 |
 | F-008 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: número com letra ('1o', '12 cx') é descartado sem aviso — e, se o campo já tinha número, o número gravado no Banco de tara é apagado | corrigido | C1-R01 |
 | F-009 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: a coluna 'Cx por pallet' nunca mostra número — a linha sai da lista no instante em que Cx/camada e Camadas ficam preenchidas, e quem digitou não vê o resultado | corrigido | C1-R01 |
 | F-010 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 'do pedido de hoje' não reconhece produto de hoje que está no Banco de tara com outro código — com o pedido de exemplo o bloco diz 2, mas são 7 linhas (Contra Filé da Frigotil e Picanha da Bordon ficam fora) | corrigido | C1-R01 |
@@ -169,7 +174,7 @@ Atualizada em 01/01/2027, 11:49 · app v0.29.46 · ciclo 2 · 612 achado(s), 46 
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
 | F-489 | baixa | Pesagem | não funciona como deveria | Pesagem: com Enter rápido ou segurado, o aviso de erro vai juntando "Agora: Loja destino 2. Agora: Loja destino 3…" e não sai da tela | corrigido | C2-R01 |
 
-## A validar pelo Juiz (17)
+## A validar pelo Juiz (18)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -190,17 +195,14 @@ Atualizada em 01/01/2027, 11:49 · app v0.29.46 · ciclo 2 · 612 achado(s), 46 
 | F-532 | média | Separação das lojas | acréscimo para ficar mais eficiente | Separação: dois PCs marcam pessoas diferentes na mesma loja ao mesmo tempo e só um nome fica; o outro separador fica sem ponto até alguém abrir o Conferir | a-validar | C2-R02 |
 | F-541 | média | Painel do dia | acréscimo para ficar mais eficiente | Avisar que o turno aberto é de dias atrás quando o PC volta de uma folga sem internet | a-validar | C2-R02 |
 | F-588 | média | Controle de pedidos | não funciona como deveria | Simulação da data corrigida: linhas do Controle de pedidos faltam no dia certo em poucas noites | a-validar | C2-R02 |
+| F-590 | baixa | Contagem de paletes | não funciona como deveria | Contagem: dois caminhões no mesmo lugar da viagem, um deles de um PC no app antigo: fica um só na tela e o outro vai para Conferir | a-validar | C2-R02 |
 
-## Abertos (19)
+## Abertos (15)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
 | F-537 | crítica | Expedição | não funciona como deveria | App publicado: o que foi lançado sem internet some quando a internet volta e a pessoa digita a senha de novo, sem aviso | aberto | C2-R02 |
 | F-573 | crítica | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | App publicado: o que a pessoa digita enquanto o turno novo de outro PC está chegando some, sem aviso | aberto | C2-R02 |
-| F-584 | crítica | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Janela esquecida aberta: o que se salvava depois sumia sem aviso quando outro PC lançava no meio | aberto | C2-R02 |
-| F-585 | crítica | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Janela aberta salva a cópia antiga e apaga, sem aviso, o que outro PC mudou no mesmo lugar | aberto | C2-R02 |
-| F-586 | alta | Pesagem | não funciona como deveria | Pallet contado duas vezes: janela dos pallets aberta enquanto outro PC importa outra transferência do mesmo produto | aberto | C2-R02 |
-| F-587 | alta | Pesagem | não funciona como deveria | Caixa branca em todas as lojas tira o peso do lote que outro PC pesou com a janela aberta | aberto | C2-R02 |
 | F-044 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Testar junto com os consertos do F-003 e do F-004: o cursor nunca pode pousar sozinho no Turno da Triagem (um número digitado ali troca o dia do turno, como no F-032); a busca de produto tem que pousar dentro do cartão do produto | aberto | C1-R01 |
 | F-050 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Teste fixo para todas as telas: nada que o app esconde (atributo hidden) pode aparecer; o mesmo erro já apareceu no menu (v0.22.0) e em dois botões (F-016) | aberto | C1-R01 |
 | F-051 | média | Triagem | ideia de teste | Testar 'Dividir por loja' só com teclado e conferir que a soma das caixas das lojas fecha com as Caixas que desceram (Fixar cx, Mandar só o pedido, − / + repetido): nenhum teste cobre a divisão que decide quanto cada loja recebe | aberto | C1-R01 |

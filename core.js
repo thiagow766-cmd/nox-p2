@@ -577,23 +577,8 @@ function pesoDaLinha(pres, cod, prev) {
   const k = pres.join(' + ') + '|' + cod;
   const velhas = Object.keys(S.peso).filter(c => { const p = c.split('|'); return c !== k && p[1] === cod && p[0].split(' + ').some(x => pres.indexOf(x) >= 0); });
   if (!velhas.length) return S.peso[k] || {};
-  const partes = (S.peso[k] ? [k] : []).concat(velhas), o = {}, comPeso = [], comLiq = [], cb = partes.map(c => S.peso[c]).filter(d => !vaz(d.H) || !vaz(d.liq) || d.cb !== undefined);
-  if (cb.length && cb.every(d => d.cb !== undefined && d.cb === cb[0].cb)) o.cb = cb[0].cb;   // caixa branca só continua se todas as partes eram
-  partes.forEach(c => {
-    const d = S.peso[c], ps = c.split('|')[0].split(' + ');
-    ['J', 'K', 'L'].forEach(f => { if (vaz(o[f]) && !vaz(d[f])) o[f] = d[f]; });
-    if (!vaz(d.liq)) { o.liq = n_(o.liq) + n_(d.liq); comLiq.push(...ps); }
-    if (!vaz(d.H)) { o.H = n_(o.H) + n_(d.H); comPeso.push(...ps);
-      const cx = vaz(d.I) ? ps.reduce((t, p) => t + n_(prev[p + '|' + cod]), 0) : n_(d.I); o.I = n_(o.I) + cx; }
-    else if (!vaz(d.I)) o.I = n_(o.I) + n_(d.I);
-    if (d.pal && d.pal.length) o.pal = (o.pal || []).concat(d.pal);
-    if (!vaz(d.M)) o.M = n_(o.M) + n_(d.M);
-    if (d.ext) o.ext = (o.ext || []).concat(d.ext);
-    if (d.parcial) o.parcial = 1;
-    delete S.peso[c];
-  });
-  if (o.pal) o.M = somaPal(o.pal);
-  const feitos = o.cb || !comPeso.length ? comLiq : comPeso; if (feitos.length && pres.some(p => feitos.indexOf(p) < 0)) o.parcial = 1;
+  const partes = (S.peso[k] ? [k] : []).concat(velhas), J = jtPesoJunto(partes.map(c => [c, S.peso[c]]), p => n_(prev[p + '|' + cod])), o = J.o; partes.forEach(c => { delete S.peso[c]; });
+  const feitos = o.cb || !J.comPeso.length ? J.comLiq : J.comPeso; if (feitos.length && pres.some(p => feitos.indexOf(p) < 0)) o.parcial = 1;
   S.peso[k] = o;
   return o;
 }

@@ -72,9 +72,9 @@
   {
    "pc": "sala",
    "faz": "conferir",
-   "js": "(()=>{const k=(linhasPeso().flatMap(g=>g.linhas))[0].k;return (S.peso[k].pal||[]).length===2?true:'ainda não recebeu'})()",
+   "js": "(()=>{const k='__esp13',t=window[k]=window[k]||performance.now();if(performance.now()-t>95000)return true;const r=(()=>{const k=(linhasPeso().flatMap(g=>g.linhas))[0].k;return (S.peso[k].pal||[]).length===2?true:'ainda não recebeu'})();return r===true?true:'ainda não recebeu'})()",
    "espera": 130000,
-   "nota": "a janela ficou aberta 90 s sem ninguém teclar, e a nuvem entrou"
+   "nota": "a janela fica aberta 95 s sem ninguém teclar (ou até a nuvem entrar, no app de antes)"
   },
   {
    "pc": "sala",

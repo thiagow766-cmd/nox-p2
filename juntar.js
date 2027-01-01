@@ -34,7 +34,7 @@ function jtPorChave(L, fn) { const o = new Map(), n = {}; (L || []).forEach(x =>
 
 /** Põe em `a` o conteúdo de `b` sem trocar os objetos. Uma janela aberta segura os dados de quando abriu: com objetos novos, o que ela salvasse depois cairia fora do app e sumiria sem aviso (F-584). Linha de lista é achada pela chave dela, não pela posição. `b` tem de ser uma cópia que ninguém mais usa; `dois` são os objetos que aparecem em mais de um lugar (`jtDivididos`): esses são trocados, senão mudar um mudaria o outro. */
 function jtNoLugar(a, b, p, dois) {
-  if (dois && dois.has(a)) return b;
+  if (a === b || (dois && dois.has(a))) return b;   // o mesmo objeto dos dois lados: esvaziar um esvaziaria o outro
   if (Array.isArray(a) && Array.isArray(b)) { if (!b.some(x => x && typeof x === 'object')) { a.length = 0; b.forEach(x => a.push(x)); return a; }
     const l = jtLista(p), N = [], A = l ? jtPorChave(a, l[1]) : null;
     if (l) jtPorChave(b, l[1]).forEach((x, k) => N.push(A.has(k) ? jtNoLugar(A.get(k), x, p + '/' + k, dois) : x)); else b.forEach((x, i) => N.push(i < a.length ? jtNoLugar(a[i], x, p + '/' + i, dois) : x));
@@ -343,6 +343,31 @@ function jtSegue(k, m, b) {
 }
 const jtFolhas = v => jtObj(v) ? Object.values(v).reduce((a, x) => a + jtFolhas(x), 0) : Array.isArray(v) ? v.length : v === undefined || v === null || v === '' ? 0 : 1;
 const jtTurnoCheio = s => !!s && (typeof TURNO_NOTAS !== 'undefined' ? TURNO_NOTAS : ['recs', 'fora', 'peso', 'emp', 'colab', 'obs', 'atac', 'desceu', 'desceuMais']).concat('dec').some(k => jtCheio(s[k]));   // a mesma lista do Histórico: faltava o ressuprimento, e o turno sem pedido saía sem cópia (F-512)
+/** Soma num lote só o que está em mais de uma chave de S.peso: [[chave, lote]…]. cx(p): as caixas previstas da transferência p, para quem pesou sem contar. A Pesagem e a junção dos PCs usam a mesma conta. */
+function jtPesoJunto(L, cx) {
+  const o = {}, comPeso = [], comLiq = [], cb = L.map(x => x[1]).filter(d => !vaz(d.H) || !vaz(d.liq) || d.cb !== undefined);
+  if (cb.length && cb.every(d => d.cb !== undefined && d.cb === cb[0].cb)) o.cb = cb[0].cb;   // caixa branca só continua se todas as partes eram
+  L.forEach(([c, d]) => { const ps = c.split('|')[0].split(' + ');
+    ['J', 'K', 'L'].forEach(f => { if (vaz(o[f]) && !vaz(d[f])) o[f] = d[f]; });
+    if (!vaz(d.liq)) { o.liq = n_(o.liq) + n_(d.liq); comLiq.push(...ps); }
+    if (!vaz(d.H)) { o.H = n_(o.H) + n_(d.H); comPeso.push(...ps); const q = vaz(d.I) ? (cx ? ps.reduce((t, p) => t + cx(p), 0) : '') : n_(d.I); if (q !== '') o.I = n_(o.I) + q; }
+    else if (!vaz(d.I)) o.I = n_(o.I) + n_(d.I);
+    if (d.pal && d.pal.length) o.pal = (o.pal || []).concat(d.pal); if (!vaz(d.M)) o.M = n_(o.M) + n_(d.M); if (d.ext) o.ext = (o.ext || []).concat(d.ext); if (d.parcial) o.parcial = 1; });
+  if (o.pal) o.M = somaPal(o.pal); return { o, comPeso, comLiq };
+}
+/** O lote é guardado pelos números das transferências ("1335241|cod"). Quando um PC importa mais uma do mesmo produto para a mesma loja, a chave dele muda para "1335241 + 1999999|cod", e quem mexeu no lote sem ter recebido isso ainda grava na antiga.
+    Para a junção eram dois lotes: ficavam os dois, a Pesagem somava, e 500 kg viravam 1.000 sem aviso (F-589). Aqui os dois lados e a versão em comum passam para a chave de quem mudou, e a comparação volta a ser campo a campo. Devolve [b, m, t] prontos. */
+function jtMesmaChave(b, m, t) {
+  const P = [b, m, t].map(x => (x || {}).peso), [B, A, T] = P.map(x => x || {}), pr = k => k.split('|')[0].split(' + '), por = Object.create(null), troca = []; if (!jtObj(A) || !jtObj(T)) return [b, m, t];
+  [...new Set([].concat(Object.keys(B), Object.keys(A), Object.keys(T)))].forEach(k => { const c = k.split('|'); if (c.length === 2 && jtObj(A[k] || T[k] || B[k])) (por[c[1]] = por[c[1]] || []).push(k); });
+  Object.values(por).forEach(K => { if (K.length < 2) return; let G = [];   // chaves do mesmo produto com transferência em comum: é o mesmo lote
+    K.forEach(k => { const p = new Set(pr(k)), liga = G.filter(g => g.some(y => pr(y).some(q => p.has(q)))); G = G.filter(g => liga.indexOf(g) < 0).concat([[k].concat(...liga)]); });
+    G.forEach(g => { if (g.length < 2) return; const de = o => g.filter(k => o[k] !== undefined), kb = de(B), ka = de(A), kt = de(T), igual = (x, y) => x.length === y.length && x.every(k => y.indexOf(k) >= 0); if (!ka.length || !kt.length) return;
+      const alvo = igual(ka, kt) ? (igual(ka, kb) ? null : ka) : igual(ka, kb) ? kt : igual(kt, kb) ? ka : Math.max(...ka.map(k => pr(k).length)) > Math.max(...kt.map(k => pr(k).length)) ? ka : kt; if (alvo && alvo.length === 1) troca.push([alvo[0], kb, ka, kt]); }); });
+  if (!troca.length) return [b, m, t];
+  return [b, m, t].map((x, i) => { if (!x || !jtObj(P[i])) return x; const o = Object.assign({}, P[i]); let foi = false;
+    troca.forEach(z => { const q = z[i + 1]; if (!q.length || (q.length === 1 && q[0] === z[0])) return; const v = jtPesoJunto(q.map(k => [k, o[k]])).o; q.forEach(k => { delete o[k]; }); o[z[0]] = v; foi = true; }); return foi ? Object.assign({}, x, { peso: o }) : x; });
+}
 /** Turno aberto (S). O mesmo turno (aberto na mesma hora) se junta; turnos diferentes nunca se misturam: fica o mais novo e o outro vai para o Histórico. */
 function jtTurno(x) {
   const { b, m, t } = x, C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], buracos: [], duvida: [], voltaram: [], perdeu: 0, antes: x.antes, comVelho: x.comVelho, veioVelho: x.veioVelho, sem: !x.tv && !x.prefere ? [] : null };
@@ -350,7 +375,7 @@ function jtTurno(x) {
     const bb = b && (b.criado || 0) === (m.criado || 0) ? b : null; if (!bb) { C.confia = false; C.temBase = false; }
     C.velha = !C.confia && !!bb && jtFolhas(t) + 3 < jtFolhas(bb); C.prefere = jtFolhas(m) > jtFolhas(t) ? 'aqui' : x.prefere || 'la';
     if (x.primeira && bb) { C.primeira = true; C.faltam = jtSomem(jtSemHora(bb), m, 'S'); C.prefere = x.atrasado || C.faltam ? 'la' : 'aqui'; }
-    const v = jtCampos(bb || {}, m, t, 'S', C); jtBuracos(C); jtDuvida(C); jtApagouVelho(C, x.viuVelho, t, v, 'S'); jtVoltaramAvisa(C, v); ['peso', 'colab', 'atac', 'dec'].forEach(k => jtVieram(C, m[k], t[k], 'S/' + k, k === 'peso' ? 'Pesagem' : k === 'colab' ? 'Separação' : k === 'atac' ? 'Atacado' : 'Decisões da Triagem')); jtSemVersao(C); return { v, disputas: C.disputas, perdeu: C.perdeu, velha: C.velha };
+    const [kb, km, kt] = jtMesmaChave(bb, m, t), v = jtCampos(kb || {}, km, kt, 'S', C); jtBuracos(C); jtDuvida(C); jtApagouVelho(C, x.viuVelho, kt, v, 'S'); jtVoltaramAvisa(C, v); ['peso', 'colab', 'atac', 'dec'].forEach(k => jtVieram(C, km[k], kt[k], 'S/' + k, k === 'peso' ? 'Pesagem' : k === 'colab' ? 'Separação' : k === 'atac' ? 'Atacado' : 'Decisões da Triagem')); jtSemVersao(C); return { v, disputas: C.disputas, perdeu: C.perdeu, velha: C.velha };
   }
   const cB = b && b.criado; let fica = cB && cB === t.criado ? 'aqui' : cB && cB === m.criado ? (x.confia || (t.criado || 0) > (m.criado || 0) ? 'la' : 'aqui') : (m.criado || 0) > (t.criado || 0) ? 'aqui' : 'la';
   // turno novo e vazio (ou sem pedido, F-546), aberto por quem nunca viu o turno que está cheio (app antigo, ou PC sem internet), não tira o da equipe da tela (F-534, F-538)

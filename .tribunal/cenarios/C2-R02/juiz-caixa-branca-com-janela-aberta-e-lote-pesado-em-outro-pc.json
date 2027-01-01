@@ -59,9 +59,9 @@
   {
    "pc": "sala",
    "faz": "conferir",
-   "js": "(S.peso[window.__g[1]]||{}).H===77.5?true:'ainda não recebeu'",
+   "js": "(()=>{const k='__esp11',t=window[k]=window[k]||performance.now();if(performance.now()-t>95000)return true;const r=(S.peso[window.__g[1]]||{}).H===77.5?true:'ainda não recebeu';return r===true?true:'ainda não recebeu'})()",
    "espera": 130000,
-   "nota": "a janela ficou aberta 90 s sem ninguém teclar, e a nuvem entrou"
+   "nota": "a janela fica aberta 95 s sem ninguém teclar (ou até a nuvem entrar, no app de antes)"
   },
   {
    "pc": "sala",

@@ -1,0 +1,86 @@
+{
+ "nome": "A tela trava com uma janela esquecida aberta, e nada se perde",
+ "objetivo": "F-584. A sala lança um peso, abre a tara da loja e vai embora. A mesa lança outro peso, que fica esperando. Sem uso, a tela trava: o que a sala lançou e o que a mesa lançou estão nos dois PCs depois da senha.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 4,
+   "valor": 404.5
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const i=itens()[0],r=S.recs.find(x=>x.cod===i.cod);taraDaLoja(i.cod,String(r.dest));return !document.getElementById('modal').hidden})()",
+   "nota": "sala abre a tara da loja no mesmo instante"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 3,
+   "valor": 303.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 8000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "!document.getElementById('modal').hidden&&!(S.peso.L4||{}).H",
+   "nota": "o peso da mesa espera a janela"
+  },
+  {
+   "pc": "sala",
+   "faz": "travar"
+  },
+  {
+   "pc": "sala",
+   "faz": "entrar",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(S.peso.L4||{}).H===404.5&&(S.peso.L3||{}).H===303.5&&document.getElementById('modal').hidden",
+   "espera": 10000
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

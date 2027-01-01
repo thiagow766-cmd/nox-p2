@@ -325,7 +325,7 @@ function semSeparador() {
 function semSeparadorHtml() {
   let F; try { F = semSeparador(); } catch (e) { console.error(e); return ''; } if (!F.u.length && !F.p.length) return '';
   const lj = L => (L.length > 1 ? 'lojas ' : 'loja ') + L.join(', ');
-  return '<p class="msg bad" id="ndSemSep"><b>Falta anotar quem separou:</b> ' + esc([F.u.length ? lj(F.u) : '', F.p.length ? 'peso: ' + lj(F.p) : ''].filter(Boolean).join(' · ')) + '. Os pontos dessa parte não vão para ninguém. <a href="#separacao" data-ckir="1">Anotar agora</a></p>';
+  return '<p class="msg bad" id="ndSemSep"><b>Falta anotar quem separou:</b> ' + esc([F.u.length ? lj(F.u) : '', F.p.length ? 'peso: ' + lj(F.p) : ''].filter(Boolean).join(' · ')) + '.' + (ptsNova(S.turno) ? ' Os pontos dessa parte não vão para ninguém.' : '') + ' <a href="#separacao" data-ckir="1">Anotar agora</a></p>';
 }
 /** Checklist do fim do turno (14/12): o que ainda falta antes do Novo dia. [{ok, txt, v (tela)}] */
 function checklistTurno() {
@@ -350,17 +350,18 @@ document.addEventListener('click', e => { if (e.target.closest && e.target.close
 $('novodia').addEventListener('click', () => {
   if (!S.recs.length) { aviso('O dia já está vazio.'); return; }
   // médias de caixa (14/12): atualizam sozinhas no Novo dia, por fornecedor; as que mudaram >10% pedem decisão aqui
-  let L = []; try { L = S.mediasEm ? (S.mediasLotes ? propostaMedias(S.mediasLotes) : []) : propostaMedias(); } catch (e) { console.error(e); }   // F-253: o que foi pesado depois de atualizar entra agora
+  const conta = () => { try { return S.mediasEm ? (S.mediasLotes ? propostaMedias(S.mediasLotes) : []) : propostaMedias(); } catch (e) { console.error(e); return []; } }; let L = conta();   // F-253: o que foi pesado depois de atualizar entra agora
   const al = L.filter(p => p.alerta), pc = v => v === '' ? '—' : (v > 0 ? '+' : '') + nf(v * 100, 1) + '%';
   const med = !L.length ? '' : '<p>Médias de caixa: <b>' + L.length + '</b> produto(s)/fornecedor(es) pesados hoje vão atualizar a média sozinhos.</p>' +
     (al.length ? '<p class="msg bad"><b>' + al.length + ' mudaram mais de ' + Math.round(HM_LIMITE * 100) + '%</b> (o fornecedor pode ter trocado a caixa). Escolha abaixo se ficam na média normal ou se trocam pelo valor de hoje.</p><div class="tw"><table class="lt"><thead><tr><th>Produto</th><th>Fornecedor</th><th class="n">Guardada</th><th class="n">Hoje</th><th class="n">Var.</th><th class="n">Cx cheia var.</th></tr></thead><tbody>' +
       al.map(p => '<tr class="neg"><td class="w">' + esc(p.cod + ' ' + p.prod) + '</td><td>' + esc(p.forn || '—') + '</td><td class="n">' + (p.ant > 0 ? f3(p.ant) : '—') + '</td><td class="n">' + f3(p.novo) + '</td><td class="n">' + pc(p.varL) + '</td><td class="n">' + pc(p.varC) + '</td></tr>').join('') + '</tbody></table></div>' : '');
-  const fim = trocar => { novoDia(L.length ? { L, trocar } : null); aberto = {}; marcados = {}; desenhar(); aviso('Novo dia pronto. O turno anterior foi guardado por inteiro no Histórico de dias.' + (L.length ? ' Médias de caixa atualizadas: ' + L.length + (trocar && al.length ? ' (' + al.length + ' trocadas pelo valor de hoje)' : '') + '.' : '')); };
+  const fim = trocar => { L = conta(); L.forEach(p => { if (p.alerta && !al.some(q => q.cod === p.cod && q.forn === p.forn)) p.alerta = false; });   // o que outro PC pesou com a janela aberta entra; só troca a média que a pessoa viu na lista
+    novoDia(L.length ? { L, trocar } : null); aberto = {}; marcados = {}; desenhar(); aviso('Novo dia pronto. O turno anterior foi guardado por inteiro no Histórico de dias.' + (L.length ? ' Médias de caixa atualizadas: ' + L.length + (trocar && al.length ? ' (' + al.length + ' trocadas pelo valor de hoje)' : '') + '.' : '')); };
   const bts = [[al.length ? 'Novo dia (média normal em todas)' : 'Novo dia', 'pri', () => fim(false)]];
   if (al.length) bts.push(['Novo dia e trocar as ' + al.length + ' que mudaram', '', () => fim(true)]);
   bts.push(['Cancelar', '', null]);
   const CK = checklistTurno(), pend = CK.filter(c => !c.ok).length; if (pend) bts[0][0] = bts[0][0].replace('Novo dia', 'Novo dia mesmo assim');
-  janela('Começar um novo dia?', semSeparadorHtml() + checklistHtml(CK) + '<p>O resumo do dia ' + turnoBR() + ' vai para o <b>Histórico de dias</b>, e pedidos, triagem, pesagem e conferências são limpos.</p><p>Ficam guardados: tipo de cada produto, amarração, Un/cx, kg/cx, banco de tara, paletização e médias.</p>' + med + '<p class="hint">Dica: antes, baixe os PDFs que ainda precisar.</p>', bts, bts.length - 1);   // cursor no Cancelar (18/12): Enter duas vezes não começa o dia novo sem querer
+  janela('Começar um novo dia?', semSeparadorHtml() + checklistHtml(CK) + '<p>O resumo do dia ' + turnoBR() + ' vai para o <b>Histórico de dias</b>, e pedidos, triagem, pesagem e conferências são limpos.</p><p>Ficam guardados: tipo de cada produto, amarração, Un/cx, kg/cx, banco de tara, paletização e médias.</p>' + med + '<p class="hint">Dica: antes, baixe os PDFs que ainda precisar.</p>', bts, bts.length - 1); $('modal').dataset.solta = '1';   // cursor no Cancelar (18/12): Enter duas vezes não começa o dia novo sem querer
 });
 const mudTxt = mud => '<p>' + mud.slice(0, 8).map(m => 'Loja ' + esc(m.r.dest) + ' · ' + esc(m.r.prod) + ': ' + nf(m.r.qPed) + ' → <b>' + nf(m.para) + '</b>').join('<br>') + (mud.length > 8 ? '<br>…' : '') + '</p>';
 /** Importa PDFs: pré-transferência do Bluesoft ou pedido de compra de atacado (reconhece sozinho). */

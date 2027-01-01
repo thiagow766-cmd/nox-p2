@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T14:49:43.325Z",
+ "atualizado": "2027-01-01T15:09:26.837Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -29616,11 +29616,11 @@
    "tela": "geral",
    "titulo": "Janela esquecida aberta: o que se salvava depois sumia sem aviso quando outro PC lançava no meio",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T13:33:23.311Z",
-   "atualizado": "2027-01-01T14:49:43.325Z",
+   "atualizado": "2027-01-01T15:09:26.466Z",
    "historico": [
     {
      "quando": "2027-01-01T13:33:23.311Z",
@@ -29649,6 +29649,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "7c12e01: O caso do relatório está consertado. Ainda some em duas situações: (1) o outro PC apaga o que a janela edita: + fornecedor num lote cujo peso foi apagado e média apagada, com a tela dizendo que salvou; (2) ninguém apaga nada: depois de corrigir o código do atacado, os dois códigos usam o mesmo objeto, jtDivididos manda trocar e a tara da loja se perde. Conserto: no Salvar, buscar de novo S.peso[k], M.medias[c] e dec(c), e copiar o objeto em atacado.js (S.dec[k] = vel). Menor: pedido do atacado tirado em outro PC com a janela \"não tem pedido hoje\" aberta dá erro e a janela não fecha."
+    },
+    {
+     "quando": "2027-01-01T15:09:26.466Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Janela aberta segura o que vem dos outros PCs até fechar, sem limite de tempo (nuvemJanela/nuvemVez). Os 8 roteiros de janela passam; neles só mudou o passo de espera."
     }
    ],
    "detalhe": "A janela guarda os dados de quando abriu. Ao receber da nuvem o app trocava os dados por outros novos; o Salvar gravava nos antigos, a janela fechava e o valor sumia em todos os PCs. Provado em Tara só da loja, Corrigir a média, Outro fornecedor e Apagar o pallet. Na v0.29.45.2 publicada acontece sem esperar os 90 s.",
@@ -29660,11 +29668,11 @@
    "tela": "geral",
    "titulo": "Janela aberta salva a cópia antiga e apaga, sem aviso, o que outro PC mudou no mesmo lugar",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T14:49:41.100Z",
-   "atualizado": "2027-01-01T14:49:41.491Z",
+   "atualizado": "2027-01-01T15:09:26.557Z",
    "historico": [
     {
      "quando": "2027-01-01T14:49:41.100Z",
@@ -29679,6 +29687,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "Reproduzido, pelo teclado e com a espera de verdade. Crítica pela régua: some sem avisar. Acontece só quando dois PCs mexem no mesmo lote ou item e a janela fica 90 s sem tecla. Pallets e divergência já eram assim. No item fora da pré mudou o que se perde."
+    },
+    {
+     "quando": "2027-01-01T15:09:26.557Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Janela aberta segura o que vem dos outros PCs até fechar, sem limite de tempo (nuvemJanela/nuvemVez). Os 8 roteiros de janela passam; neles só mudou o passo de espera."
     }
    ],
    "ref": [
@@ -29696,11 +29712,11 @@
    "tela": "peso",
    "titulo": "Pallet contado duas vezes: janela dos pallets aberta enquanto outro PC importa outra transferência do mesmo produto",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T14:49:41.201Z",
-   "atualizado": "2027-01-01T14:49:41.587Z",
+   "atualizado": "2027-01-01T15:09:26.648Z",
    "historico": [
     {
      "quando": "2027-01-01T14:49:41.201Z",
@@ -29715,6 +29731,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "Reproduzido 2 de 2. Alta: o peso sai errado, mas o pallet a mais aparece na tela."
+    },
+    {
+     "quando": "2027-01-01T15:09:26.648Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Janela aberta segura o que vem dos outros PCs até fechar, sem limite de tempo (nuvemJanela/nuvemVez). Os 8 roteiros de janela passam; neles só mudou o passo de espera."
     }
    ],
    "ref": [
@@ -29733,11 +29757,11 @@
    "tela": "peso",
    "titulo": "Caixa branca em todas as lojas tira o peso do lote que outro PC pesou com a janela aberta",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T14:49:41.294Z",
-   "atualizado": "2027-01-01T14:49:41.685Z",
+   "atualizado": "2027-01-01T15:09:26.744Z",
    "historico": [
     {
      "quando": "2027-01-01T14:49:41.294Z",
@@ -29752,6 +29776,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "Reproduzido 2 de 2. Alta: o lote aparece como falta pesar e o número não se perde."
+    },
+    {
+     "quando": "2027-01-01T15:09:26.744Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Janela aberta segura o que vem dos outros PCs até fechar, sem limite de tempo (nuvemJanela/nuvemVez). Os 8 roteiros de janela passam; neles só mudou o passo de espera."
     }
    ],
    "ref": [
@@ -29774,13 +29806,19 @@
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T14:49:41.388Z",
-   "atualizado": "2027-01-01T14:49:41.388Z",
+   "atualizado": "2027-01-01T14:57:05.601Z",
    "historico": [
     {
      "quando": "2027-01-01T14:49:41.388Z",
      "status": "a-validar",
      "por": "juiz",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T14:57:05.601Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "Lido passo a passo na semente 1100341 (simdata agora aceita semente inicial): três PCs reenviam o Controle no mesmo instante em que a data muda, um deles só com metade da troca. As linhas saem do pedido, que não se perde, e o Novo dia (core.js, novoDia → cpEnviar) refaz todas; gerar a memória também. Proposta: aceitar, gravidade baixa. Mexer na junção por isso traz mais risco que ganho."
     }
    ],
    "detalhe": "Só na simulação, com a gravação chegando em partes. Igual no d530aad e no 7c12e01, então não vem destes consertos.",
@@ -29788,6 +29826,60 @@
    "obtido": "Faltam, em 4 de 6.000 noites (nenhuma em 4.000 com a gravação chegando junta).",
    "evidencia": "simdata.cjs com as sementes a partir de 1100001: 1100341 e 1100652. Falta um roteiro no robô.",
    "sugestao": "Aceitar semente inicial no simdata, como no simvelho, e escrever o roteiro da 1100341."
+  },
+  {
+   "id": "F-589",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Peso do lote dobrava (500 kg viravam 1.000 kg) quando um PC mexia nele e outro importava mais uma transferência do mesmo produto",
+   "severidade": "critica",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T15:01:43.556Z",
+   "atualizado": "2027-01-01T15:09:26.837Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T15:01:43.556Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T15:09:26.837Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "jtMesmaChave: as chaves que têm transferência em comum viram um lote só antes de comparar. Teste novo no app (150) e dois roteiros, que falhavam e passam."
+    }
+   ],
+   "detalhe": "O lote é guardado pelo número da transferência. Com a segunda, ele passa de \"1335241\" para \"1335241 + 1999999\" no PC que importou. Quem mexeu no mesmo lote antes de receber isso grava na chave antiga. A junção via dois lotes, ficava com os dois, e a Pesagem somava: bruto 1.000, pallets 20+20+25, Conferir vazio. Não precisa de janela aberta. Achado ao consertar o F-586.",
+   "evidencia": "Roteiros lote-muda-de-chave-e-outro-pc-muda-os-pallets e lote-muda-de-chave-e-outro-pc-corrige-o-peso: falham 2 de 2",
+   "sugestao": "Na junção, passar os dois lados e a versão em comum para a mesma chave antes de comparar."
+  },
+  {
+   "id": "F-590",
+   "tipo": "falha",
+   "tela": "contagem",
+   "titulo": "Contagem: dois caminhões no mesmo lugar da viagem, um deles de um PC no app antigo: fica um só na tela e o outro vai para Conferir",
+   "severidade": "baixa",
+   "status": "a-validar",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T15:09:26.363Z",
+   "atualizado": "2027-01-01T15:09:26.363Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T15:09:26.363Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Simulação com PC no app antigo, semente 1103065 (e uma entre 1000001 e 1000700). Um PC põe o caminhão A no 1º lugar, outro PC que não tinha recebido isso põe o B no mesmo lugar, e o app antigo grava no meio. Fica o B, e Conferir diz: ficou B, saiu A. Com todos os PCs atualizados os dois ficam.",
+   "evidencia": "node .claude/skills/pandora/scripts/simvelho.cjs . 1 1103065",
+   "sugestao": "Aceitar até a atualização de todos os PCs."
   }
  ],
  "decisoes": [

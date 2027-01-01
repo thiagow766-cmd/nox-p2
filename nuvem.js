@@ -202,12 +202,15 @@ async function nuvemTrocarUma(op) {
   } catch (e) { console.warn('Nuvem:', e); NUV.mt = ''; NUV.erro = e.message; NUV.parou = NUV.parou || Date.now(); nuvemAgendar(e.cota ? 300000 : 30000); }
   return n;
 }
-/** Não mexe na tela enquanto a pessoa digita ou responde a uma janela (espera até 90 s; depois confirma o campo como se ela tivesse saído dele). */
+/** Janela aberta segura o que vem dos outros PCs até fechar, sem limite de tempo. Ela mostra e grava o que havia quando abriu: com os dados trocados por baixo, o Salvar punha o velho por cima do que o outro lançou, ou gravava
+    no que já tinha sido apagado, e ninguém era avisado (F-584 a F-587; antes segurava 90 s). Fechou, entra pela junção de sempre, que leva o mesmo lugar mudado por dois para "Conferir".
+    Não seguram: a pergunta do turno (F-583) e as soltas (`data-solta`), que não guardam cópia de nada: as da própria nuvem, que esperam por ela, e a do Novo dia, para o que a equipe lança com a pergunta aberta entrar no dia que vai fechar. Esquecida aberta não segura para sempre: sem uso a tela trava, e a página recarrega. */
+const nuvemJanela = () => { const m = $('modal'); return !m.hidden && !m.dataset.perg && !m.dataset.solta && !SEG.travado && !emModoTV(); };
+/** Não mexe na tela enquanto a pessoa digita (espera até 90 s; depois confirma o campo como se ela tivesse saído dele) ou tem uma janela aberta. */
 async function nuvemVez() {
   const sujo = () => { const a = document.activeElement; return a && a.closest && a.closest('main') && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !/^(checkbox|radio|file)$/.test(a.type) && a.value !== (a.id === 'turno' ? S.turno : a.id === 'resp' ? S.resp || '' : a.defaultValue) ? a : null; };   // F-562: Turno e Responsável ficam prontos na página, e o texto de partida deles é vazio
-  // F-583: a pergunta "Que turno é este?" não guarda nada e não segura a nuvem; outra janela esquecida aberta, sem ninguém teclar, segura uma vez só (90 s), e não a cada troca
-  const janelaViva = () => { const m = $('modal'); if (m.hidden || m.dataset.perg) return false; const f = $('mbox').firstChild; if (NUV.janela !== f) { NUV.janela = f; NUV.janelaEm = nuvemCrono(); } return nuvemCrono() - Math.max(NUV.janelaEm, NUV.tecla) < 90000; };
-  const t0 = nuvemCrono(); while ((sujo() || janelaViva() || nuvemCrono() - NUV.tecla < 1200) && nuvemCrono() - t0 < 90000) await new Promise(r => setTimeout(r, 250));
+  const t0 = nuvemCrono(); let jan = -1e9;   // 1,2 s depois de fechar: o que o botão da janela ainda está gravando termina antes
+  for (;;) { const t = nuvemCrono(); if (nuvemJanela()) { jan = t; if (t - t0 > 60000) $('modal').dataset.espera = '1'; } else if (t - jan >= 1200 && (t - t0 >= 90000 || !(sujo() || t - NUV.tecla < 1200))) break; await new Promise(r => setTimeout(r, 250)); }
   const a = sujo(); if (a) a.blur(); if (typeof _tSalvar !== 'undefined' && _tSalvar) salvarJa(); await _gravando;
 }
 /** O que foi lançado neste PC no dia d e a nuvem ainda não tinha (base). Serve para dizer onde ficou quando o turno troca com a pessoa no campo (F-550). */
@@ -256,9 +259,11 @@ async function nuvemReceber(area, novas) {
   // o turno que sai da tela vai para o Histórico ANTES de o outro entrar: se o PC desligar no meio, ele já está guardado. Se a pessoa lançou enquanto gravava, guarda de novo
   if (!tv) for (let i = 0; i < 3; i++) { const sai = R.filter(r => r && r.guardar).map(r => r.guardar); if (!sai.length) break; for (const s of sai) await nuvemGuardarTurno(s); const N = junta(), igual = N.every((r, j) => jtIgual(r && r.guardar, R[j] && R[j].guardar)); R = N; if (igual) break; }
   const iDia = vai.findIndex(f => f.k === 'dia'), fCad = vai.find(f => f.k === 'cad'), noVelho = !tv && R[iDia] && R[iDia].outroTurno && R[iDia].fica === 'la' ? nuvemSoAqui(S.turno, fCad ? x(fCad).b : (await nuvemBase('cad')).v) : [], diaVelho = S.turno;
+  if (nuvemJanela()) return nuvemReceber(area, novas);   // abriu uma janela enquanto isto juntava: espera ela fechar e junta de novo. Daqui até trocar os dados não há mais espera
   const velho = vai.some(f => nuvemMiudo(f.k) && f.B.v === undefined) ? { dia: nuvemCopiaDe(S), cad: nuvemCopiaDe(M) } : {}, avisos = [];
-  // janela do turno que está saindo da tela (tara da loja, outro fornecedor…): o que ela salvasse iria para o turno errado
-  if (!tv && R[iDia] && R[iDia].outroTurno && R[iDia].fica === 'la' && !$('modal').hidden && !$('modal').dataset.preso && /^(painel|triagem|atacado|empilhador|separacao|peso|memoria|pallets|folhas)$/.test(telaAtual)) { fecharJanela(); avisos.push('A janela que estava aberta era do turno de ' + br(S.turno) + ' e fechou sem guardar.'); } let D = [], n = 0, equipe = false; const extra = [], turnoAntes = S.criado || 0; if (typeof UNDO !== 'undefined' && UNDO.t) undoMarcar();   // o passo que estava aberto fecha antes de entrar o que é dos outros
+  // pergunta do Novo dia aberta, e outro PC já trocou o turno: responder agora fecharia o turno novo
+  if (!tv && R[iDia] && R[iDia].outroTurno && R[iDia].fica === 'la' && !$('modal').hidden && $('modal').dataset.solta && telaAtual === 'triagem') { fecharJanela(); avisos.push('A janela que estava aberta era do turno de ' + br(S.turno) + ' e fechou sem guardar.'); }
+  let D = [], n = 0, equipe = false; const extra = [], turnoAntes = S.criado || 0; if (typeof UNDO !== 'undefined' && UNDO.t) undoMarcar();   // o passo que estava aberto fecha antes de entrar o que é dos outros
   const dois = jtDivididos([S, M, SEG.meta]);
   vai.forEach((f, i) => { const r = R[i]; if (!r) return; const antes = f.k === 'dia' ? S : f.k === 'cad' ? M : SEG.meta; r.disputas.forEach(d => { const o = jtOnde(d.p); let id = d.antigo > 1 ? 'v' + Math.abs(Array.from(d.p + jtTxt(d.ficou) + jtTxt(d.saiu)).reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)).toString(36) : 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); if (d.antigo > 1) { const u = (M.disputas || []).concat(D).filter(y => y.id === id || String(y.id).indexOf(id + '~') === 0).pop();   // o mesmo aviso não se repete enquanto ninguém leu; já lido, e aconteceu de novo, aparece outra vez (F-572)
       if (u) { if (u.em > nuvemVistas() || (d.antigo === 2 && Date.now() - Date.parse(u.em) < 600000)) return; id += '~' + Date.now().toString(36); } }
@@ -321,7 +326,7 @@ async function nuvemMandar(area) {
     else v = nuvemCopiaDe(k === 'dia' ? S : k === 'cad' ? M : SEG.meta);
     const limpo = o => nuvemSoDados(k, o), igual = nuvemMes(k) ? !!B.bruto && B.bruto.iv === bruto.iv : B.v !== undefined && jtIgual(limpo(v), limpo(B.v));
     if (igual && !refaz) { if (NUV.envio[k] === marca) delete NUV.envio[k]; if (nuvemMes(k)) nuvemMesPend(k, false); continue; }
-    if (k === 'cad' && B.v !== undefined && jtDiasDeVolta(v, B.v, 2)) { M = Object.assign(v, { drive: M.drive, bkIgnorar: M.bkIgnorar }); if (!M.bkIgnorar) delete M.bkIgnorar; _cache = null; salvarJa(); await _gravando; v = nuvemCopiaDe(M); aviso('Faltavam dias inteiros neste PC. Eles voltaram da última versão da nuvem.', 'bad'); }
+    if (k === 'cad' && B.v !== undefined && jtDiasDeVolta(v, B.v, 2)) { M = jtNoLugar(M, Object.assign(v, { drive: M.drive, bkIgnorar: M.bkIgnorar }), 'M', jtDivididos([S, M])); if (!M.bkIgnorar) delete M.bkIgnorar; _cache = null; salvarJa(); await _gravando; v = nuvemCopiaDe(M); aviso('Faltavam dias inteiros neste PC. Eles voltaram da última versão da nuvem.', 'bad'); }
     let mais = {}; if (nuvemMiudo(k)) { let ant = '', q = (B.q || 0) + 1;
       if (B.sid && B.v !== undefined && !refaz) { const r = await nuvemSobeMudanca(area, k, B, v); if (r.mudou) { denovo = true; continue; }
         if (!r.inteiro) { const base = { ut: r.ut, vv: r.vv, area, sid: B.sid, q: r.q }; await window._idbGravarLocal(Object.assign({ ['nuvbase-' + k]: Object.assign({ v: await segFechar(r.t) }, base) }, await nuvemAnota([[k, B.v, r.t, r.t], [k, B.aqui, r.t, r.t]]))); NUV.base[k] = Object.assign({ v: r.t, aqui: r.t, tinha: jtTinha(B, null, '', r.t, k === 'dia' ? 'S' : 'M', true) }, base); NUV.ultEnvio = nuvemCrono(); if (NUV.envio[k] === marca) delete NUV.envio[k]; continue; }
@@ -361,9 +366,10 @@ async function nuvemMudou(area) {
   if (NUV.mt !== era || N.length) NUV.mtEm = nuvemCrono(); else if (nuvemCrono() - (NUV.mtEm || 0) > 6000) NUV.mtCerto = era; return N;
 }
 const nuvemPode = () => !!nuvemAtiva() && !SEG.travado && !!SEG.user && !!S && !!M && !!NUV.sess && navigator.onLine && !(NUV.contaArea && NUV.contaArea !== SEG.meta.nuvem.area);
+/** Com uma janela aberta a troca espera ela fechar; este PC não espera junto, para continuar aparecendo como ligado. */
 async function nuvemVivo() {
   clearTimeout(NUV.tv); NUV.tv = null;
-  try { if (nuvemPode() && !NUV.anda && !NUV.erro) { const L = await nuvemMudou(SEG.meta.nuvem.area); NUV.vivo = nuvemCrono(); if (L.length) { NUV.chegou = nuvemCrono(); await nuvemTrocar({ novas: L }); } await nuvemPresenca(); } } catch (e) { console.warn('Nuvem (ao vivo):', e); }
+  try { if (nuvemPode() && !NUV.erro) { if (!NUV.anda) { const L = await nuvemMudou(SEG.meta.nuvem.area); NUV.vivo = nuvemCrono(); if (L.length) { NUV.chegou = nuvemCrono(); await Promise.race([nuvemTrocar({ novas: L }), new Promise(r => setTimeout(r, 4000))]); } } await nuvemPresenca(); } } catch (e) { console.warn('Nuvem (ao vivo):', e); }
   nuvemFaixa(); clearTimeout(NUV.tv); NUV.tv = setTimeout(nuvemVivo, document.hidden ? 60000 : nuvemCrono() - Math.max(NUV.mexeu, NUV.chegou) > 180000 ? 20000 : nuvemPasso());   // ninguém mexe há 3 minutos: mais devagar
 }
 setTimeout(nuvemVivo, 5000);
@@ -387,7 +393,7 @@ async function nuvemAparelhos() {
 }
 setInterval(nuvemTique, NUVEM_PUXAR);
 window.addEventListener('online', () => { if (nuvemAtiva()) { if (NUV.sess) nuvemPuxar(); else nuvemReentrar(); } });
-document.addEventListener('keydown', () => { NUV.tecla = NUV.mexeu = nuvemCrono(); }, true);
+document.addEventListener('keydown', () => { NUV.tecla = NUV.mexeu = nuvemCrono(); }, true); document.addEventListener('click', () => { NUV.tecla = nuvemCrono(); }, true);
 
 /** Depois do login neste PC: entra na nuvem com a mesma senha e junta o que mudou em outro PC. Não trava o app se falhar.
     Sem internet nessa hora, a senha fica só na memória, até entrar (antes, a nuvem ficava desligada o turno inteiro sem avisar — F-488). */
@@ -419,7 +425,7 @@ function nuvemFaixa() {
 function nuvemConferir() {
   const D = nuvemDispTodas().slice(-Math.max(30, nuvemDisputas().length)).reverse(), p = nuvemParada();
   janela(p ? 'A nuvem está parada' : 'Lançamentos para conferir', (p ? '<p>Este PC <b>não está mandando nem recebendo</b> da nuvem desde ' + new Date(NUV.parou).toLocaleString('pt-BR') + '. Motivo: ' + esc(navigator.onLine ? NUV.erro || 'sem acesso' : 'sem internet') + '.</p><p>O que você lança fica guardado neste PC e sobe sozinho quando ela voltar. Os outros PCs <b>não veem</b> estes lançamentos até lá.</p>' : '') +
-    (D.length ? '<p>Dois PCs mudaram o mesmo lugar ao mesmo tempo. O app ficou com um valor. Se o certo for o outro, corrija na tela. Quantidade do pedido: importe o PDF certo de novo.</p><div class="tw"><table class="lt"><thead><tr><th>Quando</th><th>Onde</th><th>Ficou</th><th>O outro era</th></tr></thead><tbody>' + D.map(d => '<tr><td>' + esc(new Date(d.em).toLocaleString('pt-BR').slice(0, 17)) + '</td><td class="w"' + (d.so ? ' colspan="3"' : '') + '>' + esc(d.onde) + (d.antigo && !(d.antigo === 3 && d.so) ? ' <span class="hint">(' + (d.antigo === 3 ? 'estava apagado e voltou, com um PC no app antigo gravando; se era para apagar, apague de novo' : d.saiu === '(vazio)' ? 'não veio de um PC com o app antigo, e ficou; se alguém apagou ali, apague num PC atualizado' : 'trocado por um PC com o app antigo') + ')</span>' : '') + (d.so ? '</td></tr>' : '</td><td>' + esc(d.ficou) + '</td><td>' + esc(d.saiu) + '</td></tr>')).join('') + '</tbody></table></div>' : ''),
+    (D.length ? '<p>Dois PCs mudaram o mesmo lugar ao mesmo tempo. O app ficou com um valor. Se o certo for o outro, corrija na tela. Quantidade do pedido: importe o PDF certo de novo.</p><div class="tw"><table class="lt"><thead><tr><th>Quando</th><th>Onde</th><th>Ficou</th><th>O outro era</th></tr></thead><tbody>' + D.map(d => '<tr><td>' + esc(new Date(d.em).toLocaleString('pt-BR').slice(0, 17)) + '</td><td class="w"' + (d.so ? ' colspan="3"' : '') + '>' + esc(d.onde) + (d.antigo && !(d.antigo === 3 && d.so) ? ' <span class="hint">(' + (d.antigo === 3 ? 'estava apagado e voltou, com um PC no app antigo gravando; se era para apagar, apague de novo' : d.saiu === '(vazio)' ? 'faltava num PC com o app antigo, e ficou; se alguém apagou ali, apague num PC atualizado' : 'trocado por um PC com o app antigo') + ')</span>' : '') + (d.so ? '</td></tr>' : '</td><td>' + esc(d.ficou) + '</td><td>' + esc(d.saiu) + '</td></tr>')).join('') + '</tbody></table></div>' : ''),
     [[p ? 'Entendi' : 'Já conferi', 'pri', () => { if (D.length) nuvemVistas(D[0].em); nuvemFaixa(); }]].concat(p ? [['Tentar agora', '', () => { if (NUV.sess) nuvemPuxar(true).then(nuvemFaixa); else nuvemReentrar(); }]] : []));
 }
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#nuvPede')) nuvemConferir(); });
@@ -561,11 +567,11 @@ document.addEventListener('click', async e => {
   if (t.id === 'nuvPrinc') {
     janela('Usar os dados deste PC como principais', '<p>Onde este PC e a nuvem têm valores diferentes, passa a valer o <b>deste PC</b>, e a conta de todo mundo aponta para esta nuvem. Faça isto <b>no PC que tem os lançamentos certos</b>.</p><p class="hint">Dias inteiros que só a nuvem tem não são apagados. O que a nuvem tinha antes fica nas cópias deste PC (Cadastros → Backup). Os outros PCs recebem sozinhos; o que está ligado a outra nuvem precisa de “Baixar tudo da nuvem”.</p><label class="f">Sua senha de administrador<input class="in" type="password" id="nvPS" autocomplete="off"></label><p class="hint" id="nvPMsg"></p>',
       [['Usar este PC', 'pri', () => { $('nvPMsg').textContent = 'Enviando os dados deste PC (pode levar um minuto)…'; nuvemTornarPrincipal($('nvPS').value).then(() => { fecharJanela(); aviso('Pronto: a nuvem tem os dados deste PC. Nos outros PCs, use “Baixar tudo da nuvem”.'); desenhar(); }).catch(er => { $('nvPMsg').textContent = 'Não deu: ' + er.message; }); return false; }], ['Cancelar', '', null]]);
-    if (typeof acJanelaLivre === 'function') acJanelaLivre(); return; }
+    $('modal').dataset.solta = '1'; if (typeof acJanelaLivre === 'function') acJanelaLivre(); return; }
   if (t.id === 'nuvBaixa') {
     janela('Baixar tudo da nuvem para este PC', '<p>Os dados <b>deste PC</b> são trocados pelos da nuvem. Antes, o app guarda uma cópia daqui (Cadastros → Backup e importação → cópias do navegador).</p><p class="hint">Faça isto no PC que <b>não</b> tem os lançamentos certos.</p><div class="flds"><label class="f">Seu nome<input class="in" id="nvBN" value="' + esc(SEG.user ? SEG.user.nome : '') + '" autocomplete="off"></label><label class="f">Senha<input class="in" type="password" id="nvBS" autocomplete="off"></label></div><p class="hint" id="nvBMsg"></p>',
       [['Baixar e trocar', 'dng', () => { const m = x => { $('nvBMsg').textContent = x; }; nuvemBaixarTudo($('nvBN').value.trim(), $('nvBS').value, m).catch(er => m('Não deu: ' + er.message)); return false; }], ['Cancelar', '', null]]);
-    if (typeof acJanelaLivre === 'function') acJanelaLivre(); return; }
+    $('modal').dataset.solta = '1'; if (typeof acJanelaLivre === 'function') acJanelaLivre(); return; }
   if (t.id === 'nvEntrar') { const m = x => { $('nvMsg').textContent = x; }; t.disabled = true; try { await nuvemPrimeiroAcesso($('nvNome').value.trim(), $('nvSenha').value, m, $('nvCod').value); } catch (er) { m('Não deu: ' + er.message); t.disabled = false; } return; }
   if (t.id === 'nuvLiga') {
     janela('Ligar a nuvem', '<p>O app cria a sua conta na nuvem e a de cada pessoa da equipe (com as senhas que já existem) e envia os dados criptografados.</p><p class="hint">Antes, cole as regras de segurança no Firestore (arquivo de regras que te passei).</p><label class="f">Sua senha de administrador<input class="in" type="password" id="nvAdmS" autocomplete="off"></label><p class="hint" id="nvAdmMsg"></p>',
@@ -573,7 +579,7 @@ document.addEventListener('click', async e => {
         segConferirReg(SEG.user.id, sn, 'ligar a nuvem recusado').then(() => { $('nvAdmMsg').textContent = 'Ligando a nuvem e enviando os dados (pode levar um minuto)…'; return nuvemAtivar(sn); })
           .then(() => { fecharJanela(); aviso('Nuvem ligada: os dados estão na nuvem, criptografados.'); desenhar(); })
           .catch(er => { $('nvAdmMsg').innerHTML = er.jaTem ? 'A sua conta <b>já tem uma nuvem</b>, ligada em outro PC. Para não separar os dados, feche esta janela e use, logo abaixo, <b>Usar os dados deste PC como principais</b> (se este PC tem os lançamentos certos) ou <b>Baixar tudo da nuvem</b> (se o outro PC tem).' : 'Não deu: ' + esc(er.message); }); return false; }], ['Cancelar', '', null]]);
-    if (typeof acJanelaLivre === 'function') acJanelaLivre(); return; }
+    $('modal').dataset.solta = '1'; if (typeof acJanelaLivre === 'function') acJanelaLivre(); return; }
   if (t.id === 'nuvEnvia') { t.disabled = true; try { await nuvemEnviarTudo(); aviso(NUV.erro ? 'Nuvem: ' + NUV.erro : 'Tudo enviado para a nuvem.', NUV.erro ? 'bad' : ''); } finally { t.disabled = false; } return; }
   if (t.id === 'nuvPuxa') { t.disabled = true; try { const n = await nuvemPuxar(true); if (!n && !NUV.erro) aviso('Nada novo na nuvem.'); } finally { t.disabled = false; } }
 });

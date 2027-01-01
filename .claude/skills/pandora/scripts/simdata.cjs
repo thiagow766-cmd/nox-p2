@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /* Simula N noites com três PCs ao vivo: um corrige a data do turno enquanto os outros lançam, apagam e trocam valores, com as gravações chegando em qualquer ordem.
    Usa as funções de verdade de juntar.js (jtTurno, jtCadastros, jtDatas, jtDataChega); só a fila da nuvem é de mentira, copiada de nuvemReceber: se ela mudar, mude aqui.
-   Uso: node .claude/skills/pandora/scripts/simdata.cjs <pasta do app> [noites] [datas: 15 | 15,14 | 15,14,15] [juntos] */
-const vm=require("vm"),fs=require("fs"),R=process.argv[2]+"/",N=+process.argv[3]||3000,VAI=(process.argv[4]||'15').split(','),PARC=process.argv[5]!=='juntos';
+   Uso: node .claude/skills/pandora/scripts/simdata.cjs <pasta do app> [noites] [datas: 15 | 15,14 | 15,14,15] [juntos | partes] [a partir da semente] */
+const vm=require("vm"),fs=require("fs"),R=process.argv[2]+"/",N=+process.argv[3]||3000,VAI=(process.argv[4]||'15').split(','),PARC=process.argv[5]!=='juntos',DE=+process.argv[6]||1;
 const ctx=vm.createContext({console});for(const l of fs.readFileSync(R+"core.js","utf8").split("\n"))if(/^const (br|s_|vaz|normForn|cod_) ?=/.test(l))vm.runInContext(l,ctx);vm.runInContext("var codTela=String",ctx);vm.runInContext(fs.readFileSync(R+"juntar.js","utf8"),ctx);
 const {jtPartida,jtTinha,jtDatas,jtDataChega,jtTurno,jtCadastros,jtNaData,jtDescende,jtVersao,jtIgual}=vm.runInContext("({jtPartida,jtTinha,jtDatas,jtDataChega,jtTurno,jtCadastros,jtNaData,jtDescende,jtVersao,jtIgual})",ctx);const cop=v=>JSON.parse(JSON.stringify(v)),cop1=v=>v===undefined?v:cop(v),D=d=>'2026-12-'+d;
 const vz=()=>({lojas:{},viagens:[[{cam:'',lojas:''}]]});const CP=(d,h)=>[1,2,3].map(l=>[d+'/12/2026','','','',String(l),'501','770'+l,'X','','','KG',10,'','','','','',h||0]),CP0=d=>[1,2].map(l=>[d+'/12/2026','','','',String(l),'500','880'+l,'X','','','KG',10,'','','','','','ontem']);let hora=1;let ruim=0,tipos={},conv=0;
-for(let s=1;s<=N;s++){let x=s*7919+13;const r=n=>{x=(x*1103515245+12345)&0x7fffffff;return (x>>8)%n};
+for(let s=DE;s<DE+N;s++){let x=s*7919+13;const r=n=>{x=(x*1103515245+12345)&0x7fffffff;return (x>>8)%n};
  const S0={criado:9,turno:D(14),recs:[],peso:{},diaTinha:{[D(14)]:{L:{99:{kg:9}},rend:{},cont:{lojas:{99:{pal:9}},fech:[{id:'T30',reb:9}]}}}},M0={exp:{dias:{[D(14)]:{L:{1:{kg:101.5},2:{kg:102.5},3:{kg:103.5},99:{kg:9}}}}},contagem:{[D(14)]:Object.assign(vz(),{lojas:{2:{pal:7},99:{pal:9}},fech:[{id:'T30',reb:9},{id:'F0',reb:5}]})},cp:[CP(14),CP0(14).concat(CP(14)),[],CP0(14)][s%4],banco:{},turnoDe:'9|'+D(14)};
  let ut=10;const nuv={dia:{v:cop(S0),vv:{A:1},ut},cad:{v:cop(M0),vv:{A:1},ut}},log=[];
  const P=['A','B','C'].map(id=>({id,S:cop(S0),M:cop(M0),b:{dia:{v:cop(S0),vv:{A:1},cv:{A:1},ut,sid:'s'},cad:{v:cop(M0),vv:{A:1},cv:{A:1},ut,sid:'s'}},env:{},disp:0}));

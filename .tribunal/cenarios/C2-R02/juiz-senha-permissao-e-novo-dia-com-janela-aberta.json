@@ -55,8 +55,9 @@
   {
    "pc": "sala",
    "faz": "conferir",
-   "js": "(SEG.meta.usuarios.find(x=>x.nome==='JOAO').ajuste||{}).peso===1?true:'ainda não recebeu'",
-   "espera": 60000
+   "js": "(()=>{const k='__esp10',t=window[k]=window[k]||performance.now();if(performance.now()-t>12000)return true;const r=(SEG.meta.usuarios.find(x=>x.nome==='JOAO').ajuste||{}).peso===1?true:'ainda não recebeu';return r===true?true:'ainda não recebeu'})()",
+   "espera": 60000,
+   "nota": "12 s com a janela aberta: o que chega espera ela fechar"
   },
   {
    "pc": "sala",
@@ -87,8 +88,9 @@
   {
    "pc": "sala",
    "faz": "conferir",
-   "js": "(SEG.meta.usuarios.find(x=>x.nome==='JOAO').ajuste||{}).exppainel===0?true:'ainda não recebeu'",
-   "espera": 60000
+   "js": "(()=>{const k='__esp16',t=window[k]=window[k]||performance.now();if(performance.now()-t>12000)return true;const r=(SEG.meta.usuarios.find(x=>x.nome==='JOAO').ajuste||{}).exppainel===0?true:'ainda não recebeu';return r===true?true:'ainda não recebeu'})()",
+   "espera": 60000,
+   "nota": "12 s com a janela aberta: o que chega espera ela fechar"
   },
   {
    "pc": "sala",
