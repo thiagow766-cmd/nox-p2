@@ -1,5 +1,6 @@
 {
  "nome": "PC desatualizado numa tela de só consultar: o lançamento fica e os PCs não mandam sem parar",
+ "objetivo": "F-497 e F-498: com um PC no app antigo parado numa tela de só consultar, o que o outro lança tem de ficar e os PCs não podem mandar para a nuvem sem parar.",
  "nuvem": {
   "regras": "novas"
  },

@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T03:16:26.206Z",
+ "atualizado": "2027-01-01T03:18:19.935Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -27902,17 +27902,25 @@
    "tela": "geral",
    "titulo": "Achado de segurança (detalhes no relatório privado)",
    "severidade": "baixa",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T03:16:26.205Z",
-   "atualizado": "2027-01-01T03:16:26.205Z",
+   "atualizado": "2027-01-01T03:18:19.934Z",
    "historico": [
     {
      "quando": "2027-01-01T03:16:26.205Z",
      "status": "a-validar",
      "por": "juiz",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T03:18:19.934Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "(nota no relatório privado)"
     }
    ]
   }

@@ -56,6 +56,9 @@ teclado, ou com `tela`, `tecla` e `digitar` no roteiro.
 | `assentar` `nadaSumiu` `iguais` `avisou` (`texto`) `conferir` (`js`) | o juízo; no `conferir` só vale `true` (ou número, lista, objeto): texto é falha e aparece como "VEIO …" |
 | `aoVivo` (`max` s, `kb`, `em`) · `trafego` (`leituras`, `gravacoes`, `kb`) | a mudança chegou aos outros no tempo e no tamanho; o gasto da nuvem no trecho |
 
+Roteiro de um computador usa `cenario`; com a lista `pcs`, usa `equipe`. A `regressao` reconhece os dois e roda os de vários
+PCs com `--velha publicada`. Roteiro que prova defeito do app publicado fica gravado como `falhou`: falhar de novo é o esperado.
+
 Todo roteiro termina com `assentar`, `nadaSumiu` e `iguais`. Se a perda é **esperada** no roteiro
 (por exemplo, restaurar um backup velho de propósito), diga isso no `objetivo` e confira o que tem de ficar.
 

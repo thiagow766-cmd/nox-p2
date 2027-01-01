@@ -539,6 +539,12 @@ async function vendor() {
 }
 
 /* ---------------- regressão: roda de novo os testes guardados na memória ---------------- */
+/** Roteiro com vários computadores (lista `pcs`): roda no modo equipe, com os PCs "velha" no app publicado. */
+function rodarEquipe(f) {
+  const r = require('child_process').spawnSync(process.execPath, [__filename, 'equipe', f, '--velha', 'publicada'], { cwd: RAIZ, encoding: 'utf8', timeout: 420000, maxBuffer: 1 << 26 }), txt = (r.stdout || '') + (r.stderr || '');
+  const m = /^(PASSOU|FALHOU)/m.exec(txt), g = /^Rastro: (.+)$/m.exec(txt); if (!m) throw new Error((/erro: .*/.exec(txt) || ['o roteiro da equipe não terminou'])[0]);
+  return { resultado: m[1], problemas: txt.split('\n').filter(x => x.includes('❌')).map(x => x.trim().slice(0, 300)), pasta: g ? path.dirname(g[1].trim()) : '' };
+}
 async function regressao() {
   const arqMem = path.join(RAIZ, '.tribunal', 'memoria.json');
   let mem; try { mem = JSON.parse(fs.readFileSync(arqMem, 'utf8')); } catch (e) { console.log('Sem memória em .tribunal/memoria.json: nada para re-testar.'); return; }
@@ -551,7 +557,7 @@ async function regressao() {
   for (const t of lista) {
     const f = path.resolve(RAIZ, t.cenario), antes = (t.ultimo || {}).resultado || '-';
     if (!fs.existsSync(f)) { linhas.push([t.id, antes, 'SEM ARQUIVO', t.nome, t.cenario]); continue; }
-    let R; try { R = await rodarCenario(f); } catch (e) { R = { resultado: 'ERRO DO ROBÔ', problemas: [e.message], pasta: '' }; }
+    let R; try { R = JSON.parse(fs.readFileSync(f, 'utf8')).pcs ? rodarEquipe(f) : await rodarCenario(f); } catch (e) { R = { resultado: 'ERRO DO ROBÔ', problemas: [e.message], pasta: '' }; }
     const agora = R.resultado === 'PASSOU' ? 'passou' : R.resultado === 'FALHOU' ? 'falhou' : 'erro do robô';
     const marca = antes === agora ? 'igual' : antes === 'passou' ? 'PIOROU' : agora === 'passou' ? 'melhorou' : 'mudou';
     if (marca === 'PIOROU') piorou++; if (marca === 'melhorou') melhorou++;

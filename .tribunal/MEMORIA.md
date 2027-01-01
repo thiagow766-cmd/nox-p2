@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 00:16 · app v0.29.46 · ciclo 2 · 574 achado(s), 41 decisão(ões), 786 teste(s) salvos
+Atualizada em 01/01/2027, 00:18 · app v0.29.46 · ciclo 2 · 574 achado(s), 41 decisão(ões), 786 teste(s) salvos
 
 ## Onde paramos
 
@@ -619,7 +619,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | S-017 | baixa | seguranca | verificado | C2-R01 |
 | S-018 | baixa | seguranca | verificado | C2-R01 |
 | S-019 | baixa | seguranca | verificado | C2-R01 |
-| S-024 | baixa | geral | a-validar | C2-R02 |
+| S-024 | baixa | geral | corrigido | C2-R02 |
 
 ## Decisões
 

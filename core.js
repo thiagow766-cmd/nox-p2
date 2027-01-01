@@ -176,23 +176,23 @@ function salvarJa() {
 /* ---------- saída às pressas (F-544, 31/12) ----------
    Fechar no X ou recarregar com o mouse com um número ainda no campo: gravar com senha leva alguns milésimos e a página some antes.
    O que mudou desde a última gravação vai na hora para o localStorage e volta ao abrir, depois da senha. Com login ele vai embaralhado
-   com um bloco sorteado, usado uma vez só, que fica cifrado no banco: sem a senha ninguém lê. */
-const KEY_SAIDA = 'noxp2-saida' + NS_, SAIDA = { vez: 0, guardou: 0, gravado: null, bloco: null };
+   com um bloco sorteado, que fica cifrado no banco: sem a senha ninguém lê. Cada rascunho usa um pedaço novo do bloco, nunca o mesmo duas vezes. */
+const KEY_SAIDA = 'noxp2-saida' + NS_, SAIDA = { vez: 0, guardou: 0, gravado: null, bloco: null, usou: 0, ult: '' };
 const saidaMistura = (u, b) => u.map((x, i) => x ^ b[i]);
-function saidaTira() { try { localStorage.removeItem(KEY_SAIDA); } catch (e) {} }
-function saidaGravou(vez, foto) { if (janelaParada) return; SAIDA.gravado = foto; if (vez >= SAIDA.guardou) saidaTira(); }
+function saidaTira() { SAIDA.ult = ''; try { localStorage.removeItem(KEY_SAIDA); } catch (e) {} }
+function saidaGravou(vez, foto) { if (janelaParada) return; SAIDA.gravado = foto; if (vez < SAIDA.guardou) return; saidaTira(); if (SAIDA.bloco && SAIDA.usou > SAIDA.bloco.length / 2) _gravando.then(saidaBloco).catch(e => console.warn('Saída:', e)); }
 function saidaGuardar() {
   const seg = typeof SEG !== 'undefined' && SEG.on; if (!SAIDA.gravado || semGravar || janelaParada || !S || !M || ARMAZ !== 'idb' || (seg && !SAIDA.bloco)) return;
   try {
     const L = [['S', S], ['M', M]].reduce((o, [k, v]) => { const agora = JSON.stringify(v); return agora === SAIDA.gravado[k] ? o : undoDif(JSON.parse(SAIDA.gravado[k]), JSON.parse(agora), [k], o); }, []).filter(x => !x.some); if (!L.length) return;
-    const t = new TextEncoder().encode(JSON.stringify({ criado: S.criado || 0, L })); if (seg && t.length > SAIDA.bloco.length) return;   // mudança enorme (um backup restaurado, por exemplo): ou vai inteira ou não vai; um pedaço deixaria o turno misturado
-    localStorage.setItem(KEY_SAIDA, JSON.stringify(seg ? { x: b64e(saidaMistura(t, SAIDA.bloco)) } : { t: new TextDecoder().decode(t) })); SAIDA.guardou = SAIDA.vez;
+    const txt = JSON.stringify({ criado: S.criado || 0, L }); if (txt === SAIDA.ult) { SAIDA.guardou = SAIDA.vez; return; } const t = new TextEncoder().encode(txt), de = SAIDA.usou; if (seg && t.length > SAIDA.bloco.length - de) return;   // mudança enorme (um backup restaurado, por exemplo): ou vai inteira ou não vai; um pedaço deixaria o turno misturado
+    localStorage.setItem(KEY_SAIDA, JSON.stringify(seg ? { x: b64e(saidaMistura(t, SAIDA.bloco.subarray(de))), de } : { t: txt })); SAIDA.guardou = SAIDA.vez; SAIDA.ult = txt; if (seg) SAIDA.usou = de + t.length;
   } catch (e) { console.warn('Saída:', e); }
 }
 /** Ao abrir: põe de volta só o que não chegou a ser gravado, no mesmo turno, e onde ninguém mexeu depois. */
 async function saidaVoltar() {
   if (janelaParada || ARMAZ !== 'idb') return; SAIDA.gravado = { S: JSON.stringify(S), M: JSON.stringify(M) }; let g = null, n = 0; const fora = []; try { g = JSON.parse(localStorage.getItem(KEY_SAIDA)); } catch (e) {}
-  if (g) { try { const b = g.x ? b64d(await segAbrir((await idbLer(['saida'])).saida)) : null, j = JSON.parse(g.x ? new TextDecoder().decode(saidaMistura(b64d(g.x), b)) : g.t);
+  if (g) { try { const b = g.x ? b64d(await segAbrir((await idbLer(['saida'])).saida)) : null, j = JSON.parse(g.x ? new TextDecoder().decode(saidaMistura(b64d(g.x), b.subarray(g.de || 0))) : g.t);
     if ((S.criado || 0) === j.criado) j.L.forEach(x => { const p = x.p.slice(1), k = p.pop(); const onde = x.p[0] === 'S' ? S : M; let o = p.reduce((q, c) => undoObj(q) ? q[c] : undefined, onde); const v = undoObj(o) ? o[k] : undefined; if (undoTxt(v) === undoTxt(x.d)) return;
       if (undoTxt(v) !== undoTxt(x.a)) { const t = typeof jtOnde === 'function' && !undoObj(x.d) ? jtOnde(x.p.join('/')) : ''; if (t) fora.push(t + ': ' + jtValor(x.d) + ' (agora está ' + jtValor(v) + ')'); return; }
       if (!undoObj(o)) { if (x.a !== undefined || x.d === undefined) return; o = p.reduce((q, c) => (q[c] = undoObj(q[c]) ? q[c] : {}), onde); } if (x.d === undefined) delete o[k]; else o[k] = x.d; n++; }); } catch (e) { console.warn('Saída:', e); } }
@@ -200,9 +200,9 @@ async function saidaVoltar() {
   const diz = (n ? 'Recuperei o que estava sendo digitado quando o app fechou. ' : '') + (fora.length ? 'O app fechou antes de gravar ' + fora.slice(0, 3).join('; ') + '. Não pus de volta porque o lugar mudou depois. Confira.' : ''); if (diz) setTimeout(() => aviso(diz.trim(), fora.length ? 'bad' : undefined), 900);
   _gravando.then(saidaBloco).catch(e => console.warn('Saída:', e));
 }
-/** Bloco novo a cada abertura (serve uma vez só). */
+/** Bloco novo a cada abertura, e quando passa da metade. Com um rascunho ainda guardado, fica o bloco que o abre. */
 async function saidaBloco() {
-  SAIDA.bloco = null; if (!(typeof SEG !== 'undefined' && SEG.on)) return; const b = new Uint8Array(262144); for (let i = 0; i < b.length; i += 65536) crypto.getRandomValues(b.subarray(i, i + 65536));
+  try { if (localStorage.getItem(KEY_SAIDA)) return; } catch (e) {} SAIDA.bloco = null; SAIDA.usou = 0; if (!(typeof SEG !== 'undefined' && SEG.on)) return; const b = new Uint8Array(262144); for (let i = 0; i < b.length; i += 65536) crypto.getRandomValues(b.subarray(i, i + 65536));
   await idbGravar({ saida: await segFechar(b64e(b)) }); SAIDA.bloco = b;
 }
 // ao fechar ou trocar de aba, grava o que ainda estava esperando

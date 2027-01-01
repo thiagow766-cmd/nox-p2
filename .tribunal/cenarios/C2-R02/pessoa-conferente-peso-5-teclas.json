@@ -138,7 +138,7 @@
   },
   {
    "conferir": {
-    "js": "__t.some(x=>/kg|v[ií]rgula|confira/i.test(x))"
+    "js": "__t.some(x=>/confira a v[ií]rgula/i.test(x))"
    }
   },
   {
@@ -176,7 +176,7 @@
   },
   {
    "conferir": {
-    "js": "document.activeElement.dataset.col==='H'||document.activeElement.dataset.col==='N'||document.activeElement.dataset.pns!==undefined"
+    "js": "/^[HN]$/.test(document.activeElement.dataset.col||'')"
    }
   },
   {
