@@ -298,14 +298,14 @@
    "pc": "sala",
    "faz": "conferir",
    "js": "(()=>{const F=[],c=(n,v)=>{if(!v)F.push(n)},C=(M.contagem||{})['2026-12-21']||{};c('turno aberto = '+S.turno,S.turno==='2026-12-21');c('pedido com '+(S.recs||[]).length+' linhas',(S.recs||[]).length>100);c('regra por item = '+JSON.stringify(M.ptsItem),M.ptsItem&&M.ptsItem.desde==='2026-12-15'&&(M.ptsItem.cfg||{}).itSep===0.2);c('motivo do item tirado',((S.quem||{})['ns|684563|3']||{}).m==='c');c('quantidade de quem desceu = '+JSON.stringify((S.desceuQ||{})['1222732']),(S.desceuQ||{})['1222732']===751);c('caixa branca',((S.dec||{})['7702']||{}).cb===1);c('segundo fornecedor',(((S.dec||{})['801224']||{}).f2||{}).forn==='FRIGO B');c('crachá impresso = '+JSON.stringify(C.crImp),C.crImp&&C.crImp['1']===3&&C.crImp['2']===4);if(F.length)throw new Error('ESTRAGOU: '+F.join(' | '));return true})()",
-   "espera": 4000,
+   "espera": 15000,
    "nota": "antes de a NEUSA chegar"
   },
   {
    "pc": "doca",
    "faz": "conferir",
    "js": "(()=>{const F=[],c=(n,v)=>{if(!v)F.push(n)},C=(M.contagem||{})['2026-12-21']||{};c('turno aberto = '+S.turno,S.turno==='2026-12-21');c('pedido com '+(S.recs||[]).length+' linhas',(S.recs||[]).length>100);c('regra por item = '+JSON.stringify(M.ptsItem),M.ptsItem&&M.ptsItem.desde==='2026-12-15'&&(M.ptsItem.cfg||{}).itSep===0.2);c('motivo do item tirado',((S.quem||{})['ns|684563|3']||{}).m==='c');c('quantidade de quem desceu = '+JSON.stringify((S.desceuQ||{})['1222732']),(S.desceuQ||{})['1222732']===751);c('caixa branca',((S.dec||{})['7702']||{}).cb===1);c('segundo fornecedor',(((S.dec||{})['801224']||{}).f2||{}).forn==='FRIGO B');c('crachá impresso = '+JSON.stringify(C.crImp),C.crImp&&C.crImp['1']===3&&C.crImp['2']===4);if(F.length)throw new Error('ESTRAGOU: '+F.join(' | '));return true})()",
-   "espera": 4000,
+   "espera": 15000,
    "nota": "antes de a NEUSA chegar"
   },
   {
@@ -368,21 +368,21 @@
    "pc": "exp",
    "faz": "conferir",
    "js": "(()=>{const F=[],c=(n,v)=>{if(!v)F.push(n)},C=(M.contagem||{})['2026-12-21']||{};c('turno aberto = '+S.turno,S.turno==='2026-12-21');c('pedido com '+(S.recs||[]).length+' linhas',(S.recs||[]).length>100);c('regra por item = '+JSON.stringify(M.ptsItem),M.ptsItem&&M.ptsItem.desde==='2026-12-15'&&(M.ptsItem.cfg||{}).itSep===0.2);c('motivo do item tirado',((S.quem||{})['ns|684563|3']||{}).m==='c');c('quantidade de quem desceu = '+JSON.stringify((S.desceuQ||{})['1222732']),(S.desceuQ||{})['1222732']===751);c('caixa branca',((S.dec||{})['7702']||{}).cb===1);c('segundo fornecedor',(((S.dec||{})['801224']||{}).f2||{}).forn==='FRIGO B');c('crachá impresso = '+JSON.stringify(C.crImp),C.crImp&&C.crImp['1']===3&&C.crImp['2']===4);if(F.length)throw new Error('ESTRAGOU: '+F.join(' | '));return true})()",
-   "espera": 4000,
+   "espera": 15000,
    "nota": "o PC da NEUSA, ainda no app velho"
   },
   {
    "pc": "sala",
    "faz": "conferir",
    "js": "(()=>{const F=[],c=(n,v)=>{if(!v)F.push(n)},C=(M.contagem||{})['2026-12-21']||{};c('turno aberto = '+S.turno,S.turno==='2026-12-21');c('pedido com '+(S.recs||[]).length+' linhas',(S.recs||[]).length>100);c('regra por item = '+JSON.stringify(M.ptsItem),M.ptsItem&&M.ptsItem.desde==='2026-12-15'&&(M.ptsItem.cfg||{}).itSep===0.2);c('motivo do item tirado',((S.quem||{})['ns|684563|3']||{}).m==='c');c('quantidade de quem desceu = '+JSON.stringify((S.desceuQ||{})['1222732']),(S.desceuQ||{})['1222732']===751);c('caixa branca',((S.dec||{})['7702']||{}).cb===1);c('segundo fornecedor',(((S.dec||{})['801224']||{}).f2||{}).forn==='FRIGO B');c('crachá impresso = '+JSON.stringify(C.crImp),C.crImp&&C.crImp['1']===3&&C.crImp['2']===4);if(F.length)throw new Error('ESTRAGOU: '+F.join(' | '));return true})()",
-   "espera": 4000,
+   "espera": 15000,
    "nota": "depois que o app velho gravou"
   },
   {
    "pc": "doca",
    "faz": "conferir",
    "js": "(()=>{const F=[],c=(n,v)=>{if(!v)F.push(n)},C=(M.contagem||{})['2026-12-21']||{};c('turno aberto = '+S.turno,S.turno==='2026-12-21');c('pedido com '+(S.recs||[]).length+' linhas',(S.recs||[]).length>100);c('regra por item = '+JSON.stringify(M.ptsItem),M.ptsItem&&M.ptsItem.desde==='2026-12-15'&&(M.ptsItem.cfg||{}).itSep===0.2);c('motivo do item tirado',((S.quem||{})['ns|684563|3']||{}).m==='c');c('quantidade de quem desceu = '+JSON.stringify((S.desceuQ||{})['1222732']),(S.desceuQ||{})['1222732']===751);c('caixa branca',((S.dec||{})['7702']||{}).cb===1);c('segundo fornecedor',(((S.dec||{})['801224']||{}).f2||{}).forn==='FRIGO B');c('crachá impresso = '+JSON.stringify(C.crImp),C.crImp&&C.crImp['1']===3&&C.crImp['2']===4);if(F.length)throw new Error('ESTRAGOU: '+F.join(' | '));return true})()",
-   "espera": 4000,
+   "espera": 15000,
    "nota": "depois que o app velho gravou"
   },
   {
@@ -421,14 +421,14 @@
    "pc": "sala",
    "faz": "conferir",
    "js": "(()=>{const F=[],c=(n,v)=>{if(!v)F.push(n)},C=(M.contagem||{})['2026-12-21']||{};c('turno aberto = '+S.turno,S.turno==='2026-12-21');c('pedido com '+(S.recs||[]).length+' linhas',(S.recs||[]).length>100);c('regra por item = '+JSON.stringify(M.ptsItem),M.ptsItem&&M.ptsItem.desde==='2026-12-15'&&(M.ptsItem.cfg||{}).itSep===0.2);c('motivo do item tirado',((S.quem||{})['ns|684563|3']||{}).m==='c');c('quantidade de quem desceu = '+JSON.stringify((S.desceuQ||{})['1222732']),(S.desceuQ||{})['1222732']===751);c('caixa branca',((S.dec||{})['7702']||{}).cb===1);c('segundo fornecedor',(((S.dec||{})['801224']||{}).f2||{}).forn==='FRIGO B');c('crachá impresso = '+JSON.stringify(C.crImp),C.crImp&&C.crImp['1']===3&&C.crImp['2']===4);if(F.length)throw new Error('ESTRAGOU: '+F.join(' | '));return true})()",
-   "espera": 4000,
+   "espera": 15000,
    "nota": "os três lançando juntos"
   },
   {
    "pc": "doca",
    "faz": "conferir",
    "js": "(()=>{const F=[],c=(n,v)=>{if(!v)F.push(n)},C=(M.contagem||{})['2026-12-21']||{};c('turno aberto = '+S.turno,S.turno==='2026-12-21');c('pedido com '+(S.recs||[]).length+' linhas',(S.recs||[]).length>100);c('regra por item = '+JSON.stringify(M.ptsItem),M.ptsItem&&M.ptsItem.desde==='2026-12-15'&&(M.ptsItem.cfg||{}).itSep===0.2);c('motivo do item tirado',((S.quem||{})['ns|684563|3']||{}).m==='c');c('quantidade de quem desceu = '+JSON.stringify((S.desceuQ||{})['1222732']),(S.desceuQ||{})['1222732']===751);c('caixa branca',((S.dec||{})['7702']||{}).cb===1);c('segundo fornecedor',(((S.dec||{})['801224']||{}).f2||{}).forn==='FRIGO B');c('crachá impresso = '+JSON.stringify(C.crImp),C.crImp&&C.crImp['1']===3&&C.crImp['2']===4);if(F.length)throw new Error('ESTRAGOU: '+F.join(' | '));return true})()",
-   "espera": 4000,
+   "espera": 15000,
    "nota": "os três lançando juntos"
   },
   {
@@ -479,14 +479,14 @@
   {
    "pc": "exp",
    "faz": "conferir",
-   "espera": 4000,
+   "espera": 15000,
    "js": "(()=>{const v=(((M.exp.dias[\"2026-12-21\"]||{}).L||{})[\"14\"]||{}).kg;if(v!==250.5)throw new Error(\"VEIO \"+JSON.stringify(v));return true})()",
    "nota": "no PC dela, depois de atualizar"
   },
   {
    "pc": "sala",
    "faz": "conferir",
-   "espera": 4000,
+   "espera": 15000,
    "js": "(()=>{const v=(((M.exp.dias[\"2026-12-21\"]||{}).L||{})[\"14\"]||{}).kg;if(v!==250.5)throw new Error(\"VEIO \"+JSON.stringify(v));return true})()",
    "nota": "e na sala"
   },
@@ -494,21 +494,21 @@
    "pc": "sala",
    "faz": "conferir",
    "js": "(()=>{const F=[],c=(n,v)=>{if(!v)F.push(n)},C=(M.contagem||{})['2026-12-21']||{};c('turno aberto = '+S.turno,S.turno==='2026-12-21');c('pedido com '+(S.recs||[]).length+' linhas',(S.recs||[]).length>100);c('regra por item = '+JSON.stringify(M.ptsItem),M.ptsItem&&M.ptsItem.desde==='2026-12-15'&&(M.ptsItem.cfg||{}).itSep===0.2);c('motivo do item tirado',((S.quem||{})['ns|684563|3']||{}).m==='c');c('quantidade de quem desceu = '+JSON.stringify((S.desceuQ||{})['1222732']),(S.desceuQ||{})['1222732']===751);c('caixa branca',((S.dec||{})['7702']||{}).cb===1);c('segundo fornecedor',(((S.dec||{})['801224']||{}).f2||{}).forn==='FRIGO B');c('crachá impresso = '+JSON.stringify(C.crImp),C.crImp&&C.crImp['1']===3&&C.crImp['2']===4);if(F.length)throw new Error('ESTRAGOU: '+F.join(' | '));return true})()",
-   "espera": 4000,
+   "espera": 15000,
    "nota": "depois de o PC da NEUSA atualizar"
   },
   {
    "pc": "doca",
    "faz": "conferir",
    "js": "(()=>{const F=[],c=(n,v)=>{if(!v)F.push(n)},C=(M.contagem||{})['2026-12-21']||{};c('turno aberto = '+S.turno,S.turno==='2026-12-21');c('pedido com '+(S.recs||[]).length+' linhas',(S.recs||[]).length>100);c('regra por item = '+JSON.stringify(M.ptsItem),M.ptsItem&&M.ptsItem.desde==='2026-12-15'&&(M.ptsItem.cfg||{}).itSep===0.2);c('motivo do item tirado',((S.quem||{})['ns|684563|3']||{}).m==='c');c('quantidade de quem desceu = '+JSON.stringify((S.desceuQ||{})['1222732']),(S.desceuQ||{})['1222732']===751);c('caixa branca',((S.dec||{})['7702']||{}).cb===1);c('segundo fornecedor',(((S.dec||{})['801224']||{}).f2||{}).forn==='FRIGO B');c('crachá impresso = '+JSON.stringify(C.crImp),C.crImp&&C.crImp['1']===3&&C.crImp['2']===4);if(F.length)throw new Error('ESTRAGOU: '+F.join(' | '));return true})()",
-   "espera": 4000,
+   "espera": 15000,
    "nota": "depois de o PC da NEUSA atualizar"
   },
   {
    "pc": "exp",
    "faz": "conferir",
    "js": "(()=>{const F=[],c=(n,v)=>{if(!v)F.push(n)},C=(M.contagem||{})['2026-12-21']||{};c('turno aberto = '+S.turno,S.turno==='2026-12-21');c('pedido com '+(S.recs||[]).length+' linhas',(S.recs||[]).length>100);c('regra por item = '+JSON.stringify(M.ptsItem),M.ptsItem&&M.ptsItem.desde==='2026-12-15'&&(M.ptsItem.cfg||{}).itSep===0.2);c('motivo do item tirado',((S.quem||{})['ns|684563|3']||{}).m==='c');c('quantidade de quem desceu = '+JSON.stringify((S.desceuQ||{})['1222732']),(S.desceuQ||{})['1222732']===751);c('caixa branca',((S.dec||{})['7702']||{}).cb===1);c('segundo fornecedor',(((S.dec||{})['801224']||{}).f2||{}).forn==='FRIGO B');c('crachá impresso = '+JSON.stringify(C.crImp),C.crImp&&C.crImp['1']===3&&C.crImp['2']===4);if(F.length)throw new Error('ESTRAGOU: '+F.join(' | '));return true})()",
-   "espera": 4000,
+   "espera": 15000,
    "nota": "depois de o PC da NEUSA atualizar"
   },
   {

@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T10:59:45.592Z",
+ "atualizado": "2027-01-01T11:14:43.097Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -29085,11 +29085,11 @@
    "tela": "geral",
    "titulo": "Caminhão da viagem e linha do frigorífico somem ou voltam ao valor velho quando um PC no app antigo grava no meio",
    "severidade": "critica",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T09:31:14.725Z",
-   "atualizado": "2027-01-01T10:59:45.504Z",
+   "atualizado": "2027-01-01T11:14:43.097Z",
    "historico": [
     {
      "quando": "2027-01-01T09:31:14.725Z",
@@ -29134,6 +29134,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "T-852 e T-853 passam no 7199d30 (2 de 2 cada), mas a regra nova deixa o valor velho vencer quando este PC nunca o viu. Doca parada no app antigo, sem os dias novos, manda tudo: a mesa recém-entrada troca os KG corrigidos pelos velhos (2 de 2), e no dia da atualização até o PC que corrigiu troca (2 de 2). O 3c7982b passa nos dois: é regressão. Com 40 lojas, as 40 ficam velhas e 10 não aparecem em Conferir, que mostra 30."
+    },
+    {
+     "quando": "2027-01-01T11:14:43.097Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Regra invertida como o Juiz sugeriu: lugar vazio entra o que veio; lugar com número fica o daqui e Conferir mostra os dois; acima de 10, uma frase por assunto. Conferir mostra todos os não lidos (cortava em 30). T-860 a T-863 passam. simvelho.cjs ganhou PC recém-entrado, PC velho parado e os outros desligados: 1.400 noites novas, 0 lançamento sumido calado; 18 apagados voltaram calados no PC recém-entrado sozinho (limite). Datas: 0 em 7.500."
     }
    ],
    "evidencia": "simvelho.cjs com listas: 18 noites com erro em 2.500 antes, 1 em 2.500 depois (com aviso); testes F-574 em teste/testes.js. Nasceu do conserto do F-572, na branch de trabalho; não foi publicado. Dois pontos já existiam com todos os PCs novos: um PC limpa o caminhão e o outro troca a loja ao mesmo tempo, sobrava a loja sem placa."

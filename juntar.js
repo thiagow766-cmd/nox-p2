@@ -49,11 +49,11 @@ function jtUm(b, m, t, p, C) {
   }
   // o mesmo lugar com dois valores
   if (C.primeira) { const la = !jtIgual(t, b) || C.prefere === 'la'; C.disputas.push(la ? { p, ficou: t, saiu: m } : { p, ficou: m, saiu: t }); return la ? t : m; }   // não dá para saber qual é o mais novo: os dois valores vão para "Conferir"
-  if (!C.confia && C.temBase && jtIgual(m, b)) { if (C.velha && jtCheio(t) && C.antes && !C.antes(p, t)) { C.disputas.push({ p, ficou: t, saiu: m }); return t; }   // a versão é atrasada porque o app antigo gravou por cima, mas este valor nunca passou por aqui: alguém lançou ou corrigiu depois (F-574)
+  if (!C.confia && C.temBase && jtIgual(m, b)) { if (C.velha && jtCheio(t) && C.antes && !C.antes(p, t)) { if (jtCheio(m)) { C.perdeu++; C.duvida.push({ p, ficou: m, saiu: t, antigo: 2 }); return m; } C.disputas.push({ p, ficou: t, saiu: m }); return t; }   // a versão é atrasada porque o app antigo gravou por cima, mas este valor nunca passou por aqui (F-574). Lugar vazio: alguém lançou depois, e fica. Lugar com número: pode ser correção nova ou número de um PC parado há dias; fica o daqui e Conferir mostra os dois
     if (C.velha) { C.perdeu++; return m; } if (C.antes && C.antes(p, t)) { C.disputas.push({ p, ficou: m, saiu: t, antigo: 2 }); return m; }   // o app antigo manda o turno inteiro a cada lançamento: o valor que já foi trocado não volta por cima da correção (F-549)
     C.disputas.push({ p, ficou: t, saiu: m, antigo: 1 }); return t; }   // app antigo gravou por cima: não dá para saber se a pessoa viu o valor de antes, então ele fica na lista
   if (C.temBase && C.antes && C.antes(p, t) && !C.antes(p, m)) { C.disputas.push({ p, ficou: m, saiu: t, antigo: 2 }); return m; }   // o da nuvem já foi trocado ou apagado antes, e o daqui é novo: o velho que voltou não vence a correção (F-572)
-  const aqui = C.temBase ? C.velha && !C.confia : C.prefere === 'aqui'; if (C.temBase && !aqui) C.disputas.push({ p, ficou: t, saiu: m }); else { C.perdeu++; if (!C.temBase && C.sem) C.sem.push(aqui ? { p, ficou: m, saiu: t } : { p, ficou: t, saiu: m }); }   // F-565, F-570: sem base, nenhum dos dois some calado
+  const aqui = C.temBase ? C.velha && !C.confia : C.prefere === 'aqui'; if (C.temBase && !aqui) C.disputas.push({ p, ficou: t, saiu: m }); else { C.perdeu++; if (C.temBase && jtCheio(m) && jtCheio(t) && C.antes && !C.antes(p, t)) C.duvida.push({ p, ficou: m, saiu: t, antigo: 2 }); if (!C.temBase && C.sem) C.sem.push(aqui ? { p, ficou: m, saiu: t } : { p, ficou: t, saiu: m }); }   // F-565, F-570: sem base, nenhum dos dois some calado
   return aqui ? m : t;
 }
 /** O app antigo manda o turno inteiro a cada lançamento, com o que já foi apagado num PC novo. Não dá para saber se é envio velho ou se a pessoa lançou de novo o mesmo valor: o valor fica, e "Conferir" diz que ele estava apagado e voltou (F-572).
@@ -80,6 +80,11 @@ function jtBuracos(C) {
   const L = (C.buracos || []).filter(x => jtOnde(x.p)), G = {}; if (L.length <= 3) { L.forEach(x => C.disputas.push({ p: x.p, ficou: x.v, saiu: undefined })); return; }
   L.forEach(x => { const g = jtAssunto(x.p); G[g] = (G[g] || 0) + (x.n || 1); });
   Object.keys(G).forEach(g => jtFrase(C, g === 'Pedido' ? 'Pedido: ' + jtN(G[g], 'linha que um PC tinha tirado voltou', 'linhas que um PC tinha tirado voltaram') + '. Se saiu um PDF novo, importe de novo.' : g + ': ' + jtN(G[g], 'lugar que um PC não tinha voltou', 'lugares que um PC não tinha voltaram') + ' da nuvem. Se alguém apagou de propósito, apague de novo.'));
+}
+/** Número que ficou contra o de uma versão atrasada do app antigo: até 10, um por um; mais que isso, uma linha por assunto (um PC parado há dias manda tudo de uma vez). */
+function jtDuvida(C) {
+  const L = C.duvida.filter(x => jtOnde(x.p)), G = {}; if (L.length <= 10) { L.forEach(x => C.disputas.push(x)); return; } L.forEach(x => { const g = jtAssunto(x.p); G[g] = (G[g] || 0) + 1; });
+  Object.keys(G).forEach(g => jtFrase(C, g + ': ' + jtN(G[g], 'lugar veio', 'lugares vieram') + ' com outro valor de um PC com o app desatualizado. Ficou o valor deste PC; o outro está nas cópias (Cadastros → Backup).'));
 }
 const jtN = (n, um, mais) => n + ' ' + (n === 1 ? um : mais), jtFrase = (C, t) => C.disputas.push({ p: 'N/' + t, so: true });
 const jtAssunto = p => { const [r, a, b, c] = p.split('/'), dia = d => jtIso(d) ? ' ' + br(d).slice(0, 5) : ''; return r === 'S' ? { recs: 'Pedido', peso: 'Pesagem' }[a] || 'Separação e nomes do turno' : a === 'exp' ? 'Expedição' + dia(c) : a === 'contagem' ? 'Contagem' + dia(b) : a === 'banco' ? 'Tara' : 'Cadastros'; };
@@ -262,7 +267,7 @@ const jtSem = (o, k) => { const r = Object.assign({}, o); k.forEach(x => delete 
 function jtSoDados(o) { if (!o) return o; const r = jtSem(o, ['drive', 'bkIgnorar']); if (r.rend && r.rend.atual !== undefined) r.rend = jtSem(r.rend, ['atual']); return r; }
 /** Cadastros (M). x: { b, m, t, confia, antiga: gravada por app sem o registro de versões, prefere }. */
 function jtCadastros(x) {
-  const f = jtSoDados, m = f(x.m); let b = f(x.b), t = f(x.t); const C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], buracos: [], voltaram: [], perdeu: 0, antes: x.antes, comVelho: x.comVelho, veioVelho: x.veioVelho };
+  const f = jtSoDados, m = f(x.m); let b = f(x.b), t = f(x.t); const C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], buracos: [], duvida: [], voltaram: [], perdeu: 0, antes: x.antes, comVelho: x.comVelho, veioVelho: x.veioVelho };
   const solta = o => o && Object.assign(jtSem(o, []), JSON.parse(JSON.stringify({ exp: o.exp, contagem: o.contagem, cp: o.cp })));
   // os dois lados ainda na data antiga (a data nova chegou antes dos lançamentos de quem a corrigiu): ninguém levou nada, e vai tudo o que é do turno
   const dt = (x.data || []).filter(o => !o.base), soB = (x.data || []).find(o => o.base), tudo = dt.length === 2 && dt[0].de === dt[1].de && !dt[0].fechado;
@@ -276,7 +281,7 @@ function jtCadastros(x) {
   // o dia que está aberto não conta: a primeira loja lançada hoje num PC parado não o deixa mais adiantado que quem corrigiu os dias de trás
   const fM = jtFaltam(t, m, x.aberto), fT = jtFaltam(m, t, x.aberto), uM = jtUltimoDia(m, x.aberto), uT = jtUltimoDia(t, x.aberto); C.prefere = fM !== fT ? (fM > fT ? 'la' : 'aqui') : uM !== uT ? (uM > uT ? 'aqui' : 'la') : x.prefere || 'la';
   if (x.primeira && b) { C.primeira = true; C.faltam = jtFaltam(b, m) + jtSomem(jtSem(b, ['memHist', 'hist', 'hm', 'disputas', 'pontosCfgHist', 'banco']), m, 'M') + Object.keys(b.banco || {}).reduce((n, c) => n + (b.banco[c] || []).filter(y => !((m.banco || {})[c] || []).some(z => normForn(z.forn) === normForn(y.forn))).length, 0); C.prefere = x.atrasado || C.faltam ? 'la' : 'aqui'; }   // tara trocada não é tara que falta
-  const v = jtOrdem(jtCampos(b || {}, m, t, 'M', C)); let voltou = 0; if (!C.confia || C.primeira) jtTaras(m, t, v, C); if (jtVeDeNovo(C)) jtTarasDeVolta(m, t, v, C); C.buracos = C.buracos.filter(y => { const q = /^M\/banco\/([^/]+)\/(.*)$/.exec(y.p); return !q || ((v.banco || {})[q[1]] || []).some(z => jtLista('M/banco/x')[1](z) === q[2]); }); jtBuracos(C); jtVoltaramAvisa(C, v); new Set(x.aberto || []).forEach(d => { const e = o => (((o.exp || {}).dias || {})[d] || {}).L, c = o => (o.contagem || {})[d], q = br(d).slice(0, 5); jtVieram(C, e(m), e(t), 'M/exp/dias/' + d + '/L', 'Expedição ' + q); jtVieram(C, c(m), c(t), 'M/contagem/' + d, 'Contagem ' + q); }); jtSemVersao(C, x.aberto);
+  const v = jtOrdem(jtCampos(b || {}, m, t, 'M', C)); let voltou = 0; if (!C.confia || C.primeira) jtTaras(m, t, v, C); if (jtVeDeNovo(C)) jtTarasDeVolta(m, t, v, C); C.buracos = C.buracos.filter(y => { const q = /^M\/banco\/([^/]+)\/(.*)$/.exec(y.p); return !q || ((v.banco || {})[q[1]] || []).some(z => jtLista('M/banco/x')[1](z) === q[2]); }); jtBuracos(C); jtDuvida(C); jtVoltaramAvisa(C, v); new Set(x.aberto || []).forEach(d => { const e = o => (((o.exp || {}).dias || {})[d] || {}).L, c = o => (o.contagem || {})[d], q = br(d).slice(0, 5); jtVieram(C, e(m), e(t), 'M/exp/dias/' + d + '/L', 'Expedição ' + q); jtVieram(C, c(m), c(t), 'M/contagem/' + d, 'Contagem ' + q); }); jtSemVersao(C, x.aberto);
   // nem com a versão certa um lote de dias some: dois dias ou mais que faltam de um lado voltam
   if (C.confia) voltou = Math.max(jtDiasDeVolta(v, m, 2), jtDiasDeVolta(v, t, 2));
   if (x.m.drive) v.drive = x.m.drive; else if (x.t.drive) v.drive = x.t.drive; if (x.m.bkIgnorar) v.bkIgnorar = x.m.bkIgnorar; if ((x.m.rend || {}).atual) v.rend = Object.assign({}, v.rend, { atual: x.m.rend.atual });
@@ -316,12 +321,12 @@ const jtFolhas = v => jtObj(v) ? Object.values(v).reduce((a, x) => a + jtFolhas(
 const jtTurnoCheio = s => !!s && (typeof TURNO_NOTAS !== 'undefined' ? TURNO_NOTAS : ['recs', 'fora', 'peso', 'emp', 'colab', 'obs', 'atac', 'desceu', 'desceuMais']).concat('dec').some(k => jtCheio(s[k]));   // a mesma lista do Histórico: faltava o ressuprimento, e o turno sem pedido saía sem cópia (F-512)
 /** Turno aberto (S). O mesmo turno (aberto na mesma hora) se junta; turnos diferentes nunca se misturam: fica o mais novo e o outro vai para o Histórico. */
 function jtTurno(x) {
-  const { b, m, t } = x, C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], buracos: [], voltaram: [], perdeu: 0, antes: x.antes, comVelho: x.comVelho, veioVelho: x.veioVelho, sem: !x.tv && !x.prefere ? [] : null };
+  const { b, m, t } = x, C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], buracos: [], duvida: [], voltaram: [], perdeu: 0, antes: x.antes, comVelho: x.comVelho, veioVelho: x.veioVelho, sem: !x.tv && !x.prefere ? [] : null };
   if ((m.criado || 0) === (t.criado || 0) && (m.criado || m.turno === t.turno)) {
     const bb = b && (b.criado || 0) === (m.criado || 0) ? b : null; if (!bb) { C.confia = false; C.temBase = false; }
     C.velha = !C.confia && !!bb && jtFolhas(t) + 3 < jtFolhas(bb); C.prefere = jtFolhas(m) > jtFolhas(t) ? 'aqui' : x.prefere || 'la';
     if (x.primeira && bb) { C.primeira = true; C.faltam = jtSomem(jtSemHora(bb), m, 'S'); C.prefere = x.atrasado || C.faltam ? 'la' : 'aqui'; }
-    const v = jtCampos(bb || {}, m, t, 'S', C); jtBuracos(C); jtVoltaramAvisa(C, v); ['peso', 'colab', 'atac', 'dec'].forEach(k => jtVieram(C, m[k], t[k], 'S/' + k, k === 'peso' ? 'Pesagem' : k === 'colab' ? 'Separação' : k === 'atac' ? 'Atacado' : 'Decisões da Triagem')); jtSemVersao(C); return { v, disputas: C.disputas, perdeu: C.perdeu, velha: C.velha };
+    const v = jtCampos(bb || {}, m, t, 'S', C); jtBuracos(C); jtDuvida(C); jtVoltaramAvisa(C, v); ['peso', 'colab', 'atac', 'dec'].forEach(k => jtVieram(C, m[k], t[k], 'S/' + k, k === 'peso' ? 'Pesagem' : k === 'colab' ? 'Separação' : k === 'atac' ? 'Atacado' : 'Decisões da Triagem')); jtSemVersao(C); return { v, disputas: C.disputas, perdeu: C.perdeu, velha: C.velha };
   }
   const cB = b && b.criado; let fica = cB && cB === t.criado ? 'aqui' : cB && cB === m.criado ? (x.confia || (t.criado || 0) > (m.criado || 0) ? 'la' : 'aqui') : (m.criado || 0) > (t.criado || 0) ? 'aqui' : 'la';
   // turno novo e vazio (ou sem pedido, F-546), aberto por quem nunca viu o turno que está cheio (app antigo, ou PC sem internet), não tira o da equipe da tela (F-534, F-538)

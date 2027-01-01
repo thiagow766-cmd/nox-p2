@@ -149,15 +149,15 @@
    "pc": "mesa",
    "faz": "conferir",
    "espera": 12000,
-   "nota": "a correção ficou",
-   "js": "(()=>{const v=((((M.exp||{}).dias||{})['2026-12-14']||{}).L||{})[1].kg;if(v!==111.5)throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+   "nota": "a correção ficou, ou Conferir mostra os dois valores",
+   "js": "(()=>{const v=((((M.exp||{}).dias||{})['2026-12-14']||{}).L||{})[1].kg;const c=document.getElementById('nuvPede'),mostra=c&&!c.hidden&&(M.disputas||[]).some(d=>/111,5/.test(d.ficou+' '+d.saiu)&&/101,5/.test(d.ficou+' '+d.saiu));if(v!==111.5&&!mostra)throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
   },
   {
    "pc": "sala",
    "faz": "conferir",
    "espera": 12000,
-   "nota": "a correção ficou",
-   "js": "(()=>{const v=((((M.exp||{}).dias||{})['2026-12-14']||{}).L||{})[1].kg;if(v!==111.5)throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+   "nota": "a correção ficou, ou Conferir mostra os dois valores",
+   "js": "(()=>{const v=((((M.exp||{}).dias||{})['2026-12-14']||{}).L||{})[1].kg;const c=document.getElementById('nuvPede'),mostra=c&&!c.hidden&&(M.disputas||[]).some(d=>/111,5/.test(d.ficou+' '+d.saiu)&&/101,5/.test(d.ficou+' '+d.saiu));if(v!==111.5&&!mostra)throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
   }
  ]
 }

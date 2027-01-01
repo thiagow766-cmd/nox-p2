@@ -97,7 +97,7 @@
    "pc": "sala",
    "faz": "conferir",
    "nota": "a sala aperta Já conferi: o aviso do fim tem de ser novo",
-   "js": "(()=>{nuvemVistas((M.disputas||[])[0].em);nuvemFaixa();return document.getElementById('nuvPede').hidden||'Conferir não sumiu depois de Já conferi'})()"
+   "js": "(()=>{const antes=nuvemDispTodas().map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0));nuvemVistas(nuvemDispTodas().slice(-1)[0].em);nuvemFaixa();return antes.length>2?'avisos demais: '+antes.join(' ; '):document.getElementById('nuvPede').hidden||'Conferir não sumiu depois de Já conferi: '+antes.join(' ; ')})()"
   },
   {
    "faz": "assentar"
