@@ -82,3 +82,8 @@ Na C2-R01 o Juiz plantou dez defeitos que passavam (F-458); as regras acima fora
 `node .claude/skills/pandora/scripts/simdata.cjs . 6000 15,14,15` roda 6.000 noites com três PCs em que um corrige a data
 do turno enquanto os outros lançam, apagam e trocam valores. Rode sempre que mexer em `jtCadastros`, `jtDatas`, `jtNaData` ou
 `nuvemReceber`: o defeito F-569 dependia da ordem de chegada, e o roteiro no navegador passava 4 vezes em 5.
+
+`node .claude/skills/pandora/scripts/simvelho.cjs . 4000` roda 4.000 noites com dois ou três PCs no app novo e um no publicado, que
+manda o turno inteiro a cada lançamento. Confere que nada some calado, que o corrigido não volta ao velho e que o apagado que volta aparece
+em Conferir. Com uma semente no fim (`… . 1 254`) mostra a noite passo a passo. Rode sempre que mexer em `juntar.js` ou na troca de `nuvem.js`:
+leva um minuto e acha ordem que o robô leva horas para sortear.

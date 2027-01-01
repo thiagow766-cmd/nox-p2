@@ -1,0 +1,119 @@
+{
+ "nome": "Juiz: pedido com 5 linhas a menos no PC novo, e o pedido completo importado de novo no app publicado",
+ "objetivo": "F-572. A sala fica com o pedido sem 5 linhas. A doca, no app publicado, vê as 5 sumirem e importa o pedido completo. As linhas têm de voltar nos três PCs. Rodar com --velha publicada.",
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  },
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 101.5
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 12000,
+   "nota": "o pedido cheio chegou",
+   "js": "S.recs.length>0&&!!(window.__cheio=S.recs.length)"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "espera": 12000,
+   "nota": "o pedido cheio chegou",
+   "js": "S.recs.length>0&&!!(window.__cheio=S.recs.length)"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "espera": 12000,
+   "nota": "o pedido cheio chegou",
+   "js": "S.recs.length>0&&!!(window.__cheio=S.recs.length)"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "nota": "a sala fica com o pedido sem 5 linhas (como importar um PDF com linhas a menos)",
+   "js": "(()=>{S.recs=S.recs.slice(0,-5);mudou();salvarJa();return true})()"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "espera": 15000,
+   "nota": "a doca viu as linhas sumirem",
+   "js": "S.recs.length<window.__cheio"
+  },
+  {
+   "pc": "doca",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 12000,
+   "nota": "o pedido completo ficou",
+   "js": "(()=>{if(S.recs.length!==window.__cheio)throw new Error('linhas '+S.recs.length+' de '+window.__cheio+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "espera": 12000,
+   "nota": "o pedido completo ficou",
+   "js": "(()=>{if(S.recs.length!==window.__cheio)throw new Error('linhas '+S.recs.length+' de '+window.__cheio+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "espera": 12000,
+   "nota": "o pedido completo ficou",
+   "js": "(()=>{if(S.recs.length!==window.__cheio)throw new Error('linhas '+S.recs.length+' de '+window.__cheio+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "nome": "Separador apagado no app novo não volta quando o PC no app publicado, que estava sem internet, manda tudo de novo (sorteio 1305/18)",
+ "nome": "Separador apagado no app novo não volta calado quando o PC no app publicado, que estava sem internet, manda tudo de novo (sorteio 1305/18)",
  "pcs": {
   "trabalho": {},
   "casa": {
@@ -292,6 +292,13 @@
   },
   {
    "faz": "iguais"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "nota": "não voltou calado",
+   "js": "(()=>{const v=((((M.exp||{}).dias||{})['2026-12-06']||{}).L||{})['1'],s=v&&v.sep;return !s||(M.disputas||[]).some(d=>d.antigo===3&&d.ficou===s)||'voltou calado: '+s})()"
   }
- ]
+ ],
+ "objetivo": "F-572. Separador apagado num PC novo; o PC no app publicado, que estava sem internet, manda tudo de novo. Nada volta calado: ou continua apagado, ou Conferir diz que voltou. Rodar com --velha publicada."
 }

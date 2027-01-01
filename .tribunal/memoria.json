@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T08:21:05.671Z",
+ "atualizado": "2027-01-01T09:24:52.085Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -28818,11 +28818,11 @@
    "tela": "geral",
    "titulo": "Data do turno corrigida num PC enquanto outro, sem internet, lança no dia antigo: o lançamento fica no dia antigo com o turno no novo; com os dois no app novo, a Contagem do dia fica nos dois dias, sem aviso",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T05:50:44.447Z",
-   "atualizado": "2027-01-01T07:40:46.278Z",
+   "atualizado": "2027-01-01T08:34:12.528Z",
    "historico": [
     {
      "quando": "2027-01-01T05:50:44.447Z",
@@ -28875,6 +28875,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "O Controle de pedidos agora muda de dia linha a linha: a linha que saiu de um dia e apareceu em outro foi mudada, não apagada (jtCpMudou, jtCpNaData). simdata.cjs com Controle, reenvio no meio, Frigorífico e conferência no meio da noite: 0 em 42 mil noites; o f799548 acusa 981 em 4 mil. T-835 e T-836 passaram 4 de 4."
+    },
+    {
+     "quando": "2027-01-01T08:34:12.528Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "fdb1955: Controle num dia só. T-835 4 de 4, T-836 4 de 4, app publicado corrigindo a data com o Controle já enviado 2 de 2 em cada ordem, T-832 e T-830 1 de 1. Simulação 0 em 6 mil; sem jtCpMudou ela acusa 133 e 73 em 2 mil."
     }
    ],
    "detalhe": "Não é só da atualização. 1) Dois PCs no app novo: a sala corrige de 14 para 15, a doca sem internet lança KG na loja 8 e 3 paletes na loja 4 no dia 14. Junta: a loja 8 e a loja 4 ficam no 14, e os 7 paletes da loja 2 ficam no 14 E no 15, com Conferir escondido. A Contagem do dia 14 foi apagada na sala e mudada na doca, e fica a mudança inteira. data() devolve null quando há versão em comum, então jtNaData não roda. 2) Na atualização, pelos dois lados (a doca corrige e a sala lança, ou o contrário): não dobra, mas o lançamento novo fica no 14; jtNaData só passa o que já está no dia novo. Conferir mostra só 'Data do turno'.",
@@ -28971,7 +28979,7 @@
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T07:54:39.491Z",
-   "atualizado": "2027-01-01T07:54:39.609Z",
+   "atualizado": "2027-01-01T09:24:52.085Z",
    "historico": [
     {
      "quando": "2027-01-01T07:54:39.491Z",
@@ -28986,6 +28994,28 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Guarda também o que foi apagado (jtTirados, nuvemAnota); o app antigo mandando de volta o mesmo valor não o traz, e Conferir mostra (jtSemApagado, jtVelhosAvisa). Roteiros passam 3 de 3."
+    },
+    {
+     "quando": "2027-01-01T08:34:12.615Z",
+     "de": "corrigido",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "O caso original está consertado (T-840 e T-841), mas em fdb1955 o conserto joga fora lançamento de verdade. 1) Calado: o aviso tem código fixo (lugar + valor) e “Já conferi” não o tira da lista; o mesmo valor lançado de novo no app publicado fica fora outra vez e Conferir continua escondido. 2) Calado já na primeira vez, onde jtOnde não tem nome: quantidade e número da NF da loja (provado em roteiro); pela função, também responsável, nota do KG, Rendimento na Expedição, pendência resolvida, justificativa, texto do relatório, paletes do caminhão, média do palete e equipe. 3) Com aviso: a sala apaga e põe de volta (ou Ctrl+Z) com outro PC novo sem internet; ele volta, acha que é reenvio velho, tira, e o valor some de todos. Em f799548 este caso passava. Numa cópia: aviso lido volta a aparecer, e lugar sem nome não é jogado fora: resolvem 1 e 2. O 3 não resolvi."
+    },
+    {
+     "quando": "2027-01-01T08:34:12.702Z",
+     "status": "aberto",
+     "por": "claude",
+     "nota": "Numa noite com 53 lançamentos, em 1 de 5 rodadas o KG apagado na mesa voltou, e Conferir dizia “ficou (vazio)”. Não achei a causa. Conferir não enche: 6 ou 7 linhas, sem repetir. Acima de 3 lugares o aviso só diz quantos, não quais."
+    },
+    {
+     "quando": "2027-01-01T09:24:52.085Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Regra invertida depois do veredito do Juiz: o apagado que volta do app antigo FICA e Conferir avisa (nada mais some calado); apagar de novo resolve. Consertados também, achados pela simulação nova (simvelho.cjs): peso corrigido voltava ao velho pelas mãos de outro PC novo; apagado voltava sem aviso quando outro PC novo devolvia; valor recusado ficava marcado como velho. Antes do conserto: 646 noites com erro em 2.000; agora 0 em 13.000. T-840, T-841 e T-845 a T-850 passam."
     }
    ],
    "evidencia": ".tribunal/cenarios/C2-R02/apagado-nao-volta-com-pc-velho.json"
@@ -74355,6 +74385,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Passou 4 de 4 com o conserto do Controle. Falta o Juiz repetir."
+    },
+    {
+     "quando": "2027-01-01T08:34:11.176Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "fdb1955: 4 de 4. Em f799548 falhava 4 de 4."
     }
    ],
    "achados": [
@@ -74363,10 +74400,10 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Passou 4 de 4 com o conserto do Controle. Falta o Juiz repetir."
+    "juiz": "válido",
+    "obs": "fdb1955: 4 de 4. Em f799548 falhava 4 de 4."
    },
-   "atualizado": "2027-01-01T07:40:46.387Z"
+   "atualizado": "2027-01-01T08:34:11.176Z"
   },
   {
    "id": "T-836",
@@ -74388,6 +74425,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Passou 4 de 4 com o conserto do Controle. Falta o Juiz repetir."
+    },
+    {
+     "quando": "2027-01-01T08:34:11.265Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "fdb1955: 4 de 4. Em f799548 falhava 3 de 4."
     }
    ],
    "achados": [
@@ -74396,10 +74440,10 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Passou 4 de 4 com o conserto do Controle. Falta o Juiz repetir."
+    "juiz": "válido",
+    "obs": "fdb1955: 4 de 4. Em f799548 falhava 3 de 4."
    },
-   "atualizado": "2027-01-01T07:40:46.471Z"
+   "atualizado": "2027-01-01T08:34:11.265Z"
   },
   {
    "id": "T-837",
@@ -74492,6 +74536,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": ""
+    },
+    {
+     "quando": "2027-01-01T08:34:11.520Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "fdb1955: 1 de 1 pelo Juiz. Ressalva: falta o objetivo no arquivo e falta conferir que Conferir mostra o valor que ficou fora."
     }
    ],
    "achados": [
@@ -74500,10 +74551,10 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": ""
+    "juiz": "válido com ressalva",
+    "obs": "fdb1955: 1 de 1 pelo Juiz. Ressalva: falta o objetivo no arquivo e falta conferir que Conferir mostra o valor que ficou fora."
    },
-   "atualizado": "2027-01-01T07:54:39.702Z"
+   "atualizado": "2027-01-01T08:34:11.520Z"
   },
   {
    "id": "T-841",
@@ -74518,6 +74569,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": ""
+    },
+    {
+     "quando": "2027-01-01T08:34:11.605Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "fdb1955: 1 de 1 pelo Juiz. Ressalva: falta o objetivo no arquivo e falta conferir que Conferir mostra a tara que ficou fora."
     }
    ],
    "achados": [
@@ -74526,10 +74584,10 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": ""
+    "juiz": "válido com ressalva",
+    "obs": "fdb1955: 1 de 1 pelo Juiz. Ressalva: falta o objetivo no arquivo e falta conferir que Conferir mostra a tara que ficou fora."
    },
-   "atualizado": "2027-01-01T07:54:39.795Z"
+   "atualizado": "2027-01-01T08:34:11.605Z"
   },
   {
    "id": "T-842",
@@ -74556,6 +74614,214 @@
     "obs": ""
    },
    "atualizado": "2027-01-01T08:21:05.671Z"
+  },
+  {
+   "id": "T-843",
+   "nome": "Juiz: a doca no app publicado corrige a data com a internet lenta (dos cadastros por último), e os novos lançam no meio, com o Controle de pedidos já enviado",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-app-velho-data-com-controle-cadastros-lentos.json",
+   "criado": "2027-01-01T08:34:11.350Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T08:34:11.350Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "fdb1955: 2 de 2. O Controle já enviado vai para o 15, uma vez só, também depois de a doca atualizar."
+    }
+   ],
+   "achados": [
+    "F-569"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "fdb1955: 2 de 2. O Controle já enviado vai para o 15, uma vez só, também depois de a doca atualizar."
+   },
+   "atualizado": "2027-01-01T08:34:11.350Z"
+  },
+  {
+   "id": "T-844",
+   "nome": "Juiz: a doca no app publicado corrige a data com a internet lenta (do turno por último), e os novos lançam no meio, com o Controle de pedidos já enviado",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-app-velho-data-com-controle-turno-lento.json",
+   "criado": "2027-01-01T08:34:11.434Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T08:34:11.434Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "fdb1955: 2 de 2. O Controle já enviado vai para o 15, uma vez só, também depois de a doca atualizar."
+    }
+   ],
+   "achados": [
+    "F-569"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "fdb1955: 2 de 2. O Controle já enviado vai para o 15, uma vez só, também depois de a doca atualizar."
+   },
+   "atualizado": "2027-01-01T08:34:11.434Z"
+  },
+  {
+   "id": "T-845",
+   "nome": "Juiz: peso apagado no PC novo, “Já conferi”, e o mesmo peso lançado de verdade no app publicado",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-apagado-relancado-no-app-velho.json",
+   "criado": "2027-01-01T08:34:11.689Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T08:34:11.689Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "fdb1955: 3 de 3 (2 numa primeira versão do roteiro). Depois de “Já conferi”, o mesmo peso lançado de verdade no app publicado some dos PCs novos com Conferir escondido."
+    }
+   ],
+   "achados": [
+    "F-572"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "fdb1955: 3 de 3 (2 numa primeira versão do roteiro). Depois de “Já conferi”, o mesmo peso lançado de verdade no app publicado some dos PCs novos com Conferir escondido."
+   },
+   "atualizado": "2027-01-01T08:34:11.689Z"
+  },
+  {
+   "id": "T-846",
+   "nome": "Juiz: quantidade separada com NF limpa no PC novo e lançada de verdade, de novo, no app publicado",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-nf-relancada-no-app-velho.json",
+   "criado": "2027-01-01T08:34:11.775Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T08:34:11.775Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "fdb1955: 2 de 2. A quantidade separada com NF some sem nenhuma linha em Conferir, já na primeira vez."
+    }
+   ],
+   "achados": [
+    "F-572"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "fdb1955: 2 de 2. A quantidade separada com NF some sem nenhuma linha em Conferir, já na primeira vez."
+   },
+   "atualizado": "2027-01-01T08:34:11.775Z"
+  },
+  {
+   "id": "T-847",
+   "nome": "Juiz: a sala apaga e põe de volta o mesmo peso enquanto a mesa está sem internet, e a doca no app publicado manda tudo",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-apaga-e-poe-de-volta-com-pc-velho.json",
+   "criado": "2027-01-01T08:34:11.863Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T08:34:11.863Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "fdb1955: 2 de 2. O peso posto de volta na sala some de todos os PCs, com aviso. Em f799548 passa."
+    }
+   ],
+   "achados": [
+    "F-572"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "fdb1955: 2 de 2. O peso posto de volta na sala some de todos os PCs, com aviso. Em f799548 passa."
+   },
+   "atualizado": "2027-01-01T08:34:11.863Z"
+  },
+  {
+   "id": "T-848",
+   "nome": "Juiz: a sala apaga um peso e desfaz com Ctrl+Z enquanto a mesa está sem internet, e a doca no app publicado manda tudo",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-ctrlz-com-pc-velho.json",
+   "criado": "2027-01-01T08:34:11.950Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T08:34:11.950Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "fdb1955: 2 de 2. O peso desfeito com Ctrl+Z some de todos os PCs, com aviso. Em f799548 passa."
+    }
+   ],
+   "achados": [
+    "F-572"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "fdb1955: 2 de 2. O peso desfeito com Ctrl+Z some de todos os PCs, com aviso. Em f799548 passa."
+   },
+   "atualizado": "2027-01-01T08:34:11.950Z"
+  },
+  {
+   "id": "T-849",
+   "nome": "Juiz: pedido com 5 linhas a menos no PC novo, e o pedido completo importado de novo no app publicado",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-pedido-de-novo-no-app-velho.json",
+   "criado": "2027-01-01T08:34:12.039Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T08:34:12.039Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "fdb1955: 1 de 1. Importar de novo vira outro turno e as 157 linhas ficam nos três PCs. Ressalva: as 5 linhas a menos foram tiradas por js, não por um PDF."
+    }
+   ],
+   "achados": [
+    "F-572"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "fdb1955: 1 de 1. Importar de novo vira outro turno e as 157 linhas ficam nos três PCs. Ressalva: as 5 linhas a menos foram tiradas por js, não por um PDF."
+   },
+   "atualizado": "2027-01-01T08:34:12.039Z"
+  },
+  {
+   "id": "T-850",
+   "nome": "Juiz: noite normal com a doca no app publicado, e sala e mesa apagando e trocando valores",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-noite-normal-com-pc-velho.json",
+   "criado": "2027-01-01T08:34:12.132Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T08:34:12.132Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "fdb1955: 3 de 3, 6 ou 7 linhas em Conferir, nenhuma repetida. Ressalva: depende da ordem de chegada; nas 2 rodadas anteriores com o mesmo passo a passo, 1 teve um KG apagado de volta."
+    }
+   ],
+   "achados": [
+    "F-572"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "fdb1955: 3 de 3, 6 ou 7 linhas em Conferir, nenhuma repetida. Ressalva: depende da ordem de chegada; nas 2 rodadas anteriores com o mesmo passo a passo, 1 teve um KG apagado de volta."
+   },
+   "atualizado": "2027-01-01T08:34:12.132Z"
   }
  ],
  "teclado": {

@@ -1,0 +1,128 @@
+{
+ "nome": "Juiz: quantidade separada com NF limpa no PC novo e lançada de verdade, de novo, no app publicado",
+ "objetivo": "F-572. A sala limpa a quantidade da NF da loja 3; a doca, no app publicado, manda o turno inteiro: a quantidade volta e Conferir diz onde. A sala limpa de novo, a doca vê sumir e lança de verdade: entra. Rodar com --velha publicada.",
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  },
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 101.5
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{S.nf=S.nf||{};const o=S.nf['3']=S.nf['3']||{nf:'1234',qs:{},por:quemAgora(),em:new Date().toISOString()};o.qs['7702']=8;mudou();salvarJa();return true})()",
+   "nota": "põe a quantidade 8 da NF da loja 3"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "espera": 12000,
+   "nota": "a doca viu a quantidade",
+   "js": "(()=>{const v=(((S.nf||{})['3']||{}).qs||{})['7702'];if(v!==8)throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{S.nf=S.nf||{};const o=S.nf['3']=S.nf['3']||{nf:'1234',qs:{},por:quemAgora(),em:new Date().toISOString()};delete o.qs['7702'];mudou();salvarJa();return true})()",
+   "nota": "limpa a quantidade da NF da loja 3"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 5,
+   "valor": 250.5
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "nota": "a quantidade voltou e Conferir diz onde",
+   "js": "(((S.nf||{})['3']||{}).qs||{})['7702']===8&&!document.getElementById('nuvPede').hidden&&(M.disputas||[]).some(d=>d.antigo===3&&/^NF da loja 3/.test(d.onde))"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{S.nf=S.nf||{};const o=S.nf['3']=S.nf['3']||{nf:'1234',qs:{},por:quemAgora(),em:new Date().toISOString()};delete o.qs['7702'];mudou();salvarJa();return true})()",
+   "nota": "era para limpar: limpa de novo"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "espera": 15000,
+   "nota": "a doca viu sumir",
+   "js": "(()=>{const v=(((S.nf||{})['3']||{}).qs||{})['7702'];if(v!==undefined)throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{S.nf=S.nf||{};const o=S.nf['3']=S.nf['3']||{nf:'1234',qs:{},por:quemAgora(),em:new Date().toISOString()};o.qs['7702']=8;mudou();salvarJa();return true})()",
+   "nota": "põe a quantidade 8 da NF da loja 3"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "nota": "o relançamento entrou, e Conferir mostra",
+   "js": "(()=>{const v=(((S.nf||{})['3']||{}).qs||{})['7702'],b=document.getElementById('nuvPede');if(v!==8||b.hidden)throw new Error('SUMIU CALADO: veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "nota": "o relançamento entrou, e Conferir mostra",
+   "js": "(()=>{const v=(((S.nf||{})['3']||{}).qs||{})['7702'],b=document.getElementById('nuvPede');if(v!==8||b.hidden)throw new Error('SUMIU CALADO: veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  }
+ ]
+}
