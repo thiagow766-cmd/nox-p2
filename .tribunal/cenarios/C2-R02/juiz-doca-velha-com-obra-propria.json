@@ -1,6 +1,6 @@
 {
  "nome": "Juiz: a doca atualiza com lançamento próprio não enviado, um apagado de propósito e um mexido nos dois PCs",
- "objetivo": "F-551 pelo outro lado. Sem internet e ainda no app publicado, a doca lança a loja 7, apaga a loja 5 e muda a loja 8; a sala, no app novo, lança a loja 3, corrige a 1 e muda a 8 em pedacinhos. Depois de atualizar: nada da sala some, o da doca sobe, o apagado continua apagado e a loja 8 vai para Conferir. Rodar com --velha publicada.",
+ "objetivo": "F-551 pelo outro lado. Sem internet e ainda no app publicado, a doca lança a loja 7, apaga a loja 5 e muda a loja 8; a sala, no app novo, lança a loja 3, corrige a 1 e muda a 8 em pedacinhos. Depois de atualizar: nada da sala some, o da doca sobe, o apagado volta e aparece em Conferir (regra do F-564) e a loja 8 vai para Conferir. Rodar com --velha publicada.",
  "ritmo": 1,
  "pcs": {
   "sala": {

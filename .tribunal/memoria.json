@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T05:36:44.714Z",
+ "atualizado": "2027-01-01T05:50:45.608Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -28622,11 +28622,11 @@
    "tela": "geral",
    "titulo": "Dia da atualização: a correção feita sem internet no app velho some ao atualizar, sem aviso e fora de Conferir, se a nuvem ganhou um retrato novo enquanto o PC estava fora",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T05:27:58.419Z",
-   "atualizado": "2027-01-01T05:36:44.128Z",
+   "atualizado": "2027-01-01T05:50:44.111Z",
    "historico": [
     {
      "quando": "2027-01-01T05:27:58.419Z",
@@ -28641,6 +28641,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Sem versão em comum, no turno aberto, o valor que perde vai para Conferir. Os dois roteiros do Juiz (retrato novo; 80 mudanças) passam."
+    },
+    {
+     "quando": "2027-01-01T05:50:44.111Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "2c12e63: T-818 e T-819 passam (falhavam em c7f4d88): os dois valores aparecem em Conferir. Sem ninguém discordar, Conferir continua vazio (juiz-sem-versao-ninguem-discorda). O dia que não é o do turno nem o de hoje ficou de fora: F-570"
     }
    ],
    "detalhe": "A doca corrige a loja 1 de 104,5 para 140,5 sem internet. A nuvem ganha retrato novo: basta outro PC no app velho gravar, ou a equipe passar de 80 mudanças no app novo (NUV_PSQ). Aí f.em é diferente de f.vi, não há base, jtPrimeira não roda, e em jtUm o mesmo lugar com dois valores sem base só soma em perdeu, não vai para disputas. Fica o lado com mais lançamentos. Já era assim em 96b96d0.",
@@ -28655,11 +28663,11 @@
    "tela": "geral",
    "titulo": "Dia da atualização: a data do turno corrigida no app velho sem internet faz os KG e os paletes ficarem contados nos dois dias depois de atualizar",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T05:27:58.516Z",
-   "atualizado": "2027-01-01T05:36:44.211Z",
+   "atualizado": "2027-01-01T05:50:44.195Z",
    "historico": [
     {
      "quando": "2027-01-01T05:27:58.516Z",
@@ -28674,6 +28682,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "jtNaData: o que já está na data nova sai da antiga, nos KG, paletes e Controle. Roteiro do Juiz passa."
+    },
+    {
+     "quando": "2027-01-01T05:50:44.195Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "2c12e63: T-821 passa: KG e paletes só no dia 15. Dia 15 que já tinha valor também fica como o app publicado deixou. O que foi lançado depois da correção é outro caso: F-569"
     }
    ],
    "detalhe": "Corrigir a data na Triagem leva os KG e a contagem do dia 14 para o 15. Ao atualizar, o dia 14 parece faltar neste PC e volta da nuvem. Com mais de 3 lugares volta calado. Já era assim em 96b96d0 com 6 lugares. Nada se perde: conta em dobro no mês.",
@@ -28688,11 +28704,11 @@
    "tela": "triagem",
    "titulo": "Dia da atualização: pedido revisado importado no app velho sem internet é desfeito ao atualizar: as linhas canceladas voltam sem aviso e as quantidades voltam às antigas",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "aberto",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T05:27:58.603Z",
-   "atualizado": "2027-01-01T05:36:44.294Z",
+   "atualizado": "2027-01-01T05:50:44.278Z",
    "historico": [
     {
      "quando": "2027-01-01T05:27:58.603Z",
@@ -28707,6 +28723,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "As linhas e quantidades do pedido da nuvem ficam, mas Conferir mostra cada quantidade com loja e produto e quantas linhas voltaram. Não dá para saber qual pedido é o mais novo sem adivinhar; a pessoa importa o PDF de novo."
+    },
+    {
+     "quando": "2027-01-01T05:50:44.278Z",
+     "de": "corrigido",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "2c12e63: com retrato igual fecha (T-822 passa: quantidades com loja e produto, e as 5 linhas). Não fecha quando outro PC gravou depois que a doca saiu: as 5 linhas canceladas voltam e Conferir não fala delas (juiz-pedido-revisado-sem-retrato-igual, 2 de 2). jtBuracos só roda em 'primeira'; sem base, o que falta aqui volta calado. Sugestão: só para recs, quando a pré também existe neste PC, avisar 'Pedido: N linhas que não estavam neste PC entraram. Se você importou um PDF novo, importe de novo'"
     }
    ],
    "detalhe": "A pessoa importou o PDF novo e escolheu trocar as quantidades e tirar o que não veio. Linha tirada conta como buraco, então ela volta, e por haver buraco as quantidades novas perdem para a nuvem. Com 5 linhas tiradas a volta é calada. Conferir diz só 'Pedido: ficou 60, saiu 777', sem produto nem loja. Em 96b96d0, com 2 linhas tiradas, as quantidades novas valiam; agora não.",
@@ -28721,11 +28745,11 @@
    "tela": "geral",
    "titulo": "Conferir depois de atualizar: linha confusa ou repetida para pedido, tara e data do turno, e alguns campos do turno ficam de fora",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "aberto",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T05:27:58.691Z",
-   "atualizado": "2027-01-01T05:36:44.376Z",
+   "atualizado": "2027-01-01T05:50:44.358Z",
    "historico": [
     {
      "quando": "2027-01-01T05:27:58.691Z",
@@ -28740,6 +28764,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Nomes para confU, confT, sepq, colabP, atac e outros; tara corrigida aparece uma vez; muitas linhas viram uma por assunto."
+    },
+    {
+     "quando": "2027-01-01T05:50:44.358Z",
+     "de": "corrigido",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "2c12e63: fechou pedido campo por campo, tara em dobro e campos sem nome (tara e nomes: só na função). Falta: 'Data do turno' sai duas vezes e como 2026-12-15; 'faltavam neste PC' aparece também na sala, onde não faltava nada; e a janela manda 'corrija na tela', que não serve para pedido: não diz para importar o PDF de novo"
     }
    ],
    "detalhe": "Linha de pedido que volta vira uma entrada por campo ('Pedido: ficou 1367268, saiu (vazio)', 'ficou 5', 'ficou 6'...). Tara corrigida de 1,5 para 1,8 aparece duas vezes, e a primeira diz que ficou 1,5 quando ficou 1,8. Data do turno aparece duas vezes e no formato 2026-12-15. Campo sem nome em jtOnde (confU, confT, sepq, colabP, atac) não entra em Conferir: com um buraco no turno, o nome trocado aqui perde para a nuvem calado.",
@@ -28747,6 +28779,56 @@
    "obtido": "o descrito acima",
    "evidencia": "pedido e data: meus roteiros em c7f4d88. Tara e campos sem nome: só na conta direta de jtCadastros, jtTurno e jtOnde, não em roteiro",
    "sugestao": "jtPrimeira tratar linha de lista (recs, banco) como uma coisa só; não registrar a tara que jtTaras vai resolver; dar nome aos campos que faltam em jtOnde"
+  },
+  {
+   "id": "F-569",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Data do turno corrigida num PC enquanto outro, sem internet, lança no dia antigo: o lançamento fica no dia antigo com o turno no novo; com os dois no app novo, a Contagem do dia fica nos dois dias, sem aviso",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T05:50:44.447Z",
+   "atualizado": "2027-01-01T05:50:44.447Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T05:50:44.447Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Não é só da atualização. 1) Dois PCs no app novo: a sala corrige de 14 para 15, a doca sem internet lança KG na loja 8 e 3 paletes na loja 4 no dia 14. Junta: a loja 8 e a loja 4 ficam no 14, e os 7 paletes da loja 2 ficam no 14 E no 15, com Conferir escondido. A Contagem do dia 14 foi apagada na sala e mudada na doca, e fica a mudança inteira. data() devolve null quando há versão em comum, então jtNaData não roda. 2) Na atualização, pelos dois lados (a doca corrige e a sala lança, ou o contrário): não dobra, mas o lançamento novo fica no 14; jtNaData só passa o que já está no dia novo. Conferir mostra só 'Data do turno'.",
+   "esperado": "tudo do mesmo turno no dia 15, ou Conferir dizendo o que ficou no dia 14",
+   "obtido": "loja 8 com 108,5 kg e loja 4 com 3 paletes no dia 14; com os dois PCs novos, 7 paletes contados em dobro",
+   "evidencia": "cenários em .tribunal/cenarios/C2-R02/: juiz-data-corrigida-dois-pcs-novos.json (3 de 3), juiz-data-corrigida-e-equipe-lanca-depois.json (2 de 2) e juiz-sala-corrige-data-e-doca-velha-lanca.json (2 de 2), em 2c12e63",
+   "sugestao": "com versão em comum ou retrato, o que é novo no dia antigo em relação à base foi lançado neste turno: vai para o dia que ficou, se lá estiver vazio; se não, vai para Conferir. Rodar jtNaData também quando há versão em comum"
+  },
+  {
+   "id": "F-570",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Dia da atualização: KG de um dia anterior corrigido sem internet no app velho volta ao valor antigo se outro PC gravou depois, e o aviso não diz qual lugar",
+   "severidade": "alta",
+   "status": "a-validar",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T05:50:44.531Z",
+   "atualizado": "2027-01-01T05:50:44.531Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T05:50:44.531Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Resto do F-565. Conferir só registra os dias de 'aberto' (o do turno e o de hoje). KG do dia 13 corrigido de 101,5 para 140,5 com o turno no dia 15: fica 101,5, Conferir escondido. A doca recebe só 'Juntei os dados deste PC com os da nuvem... o outro lado está nas cópias'; a sala não recebe nada sobre isso.",
+   "esperado": "o lugar em Conferir",
+   "obtido": "101,5 em todos, sem dizer o lugar",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/juiz-dia-anterior-corrigido-sem-retrato-igual.json, com --velha publicada, 2 de 2 em 2c12e63",
+   "sugestao": "nos dias antigos, até uns 10 lugares diferentes, um por um em Conferir; acima disso, uma linha por dia ('Expedição 13/12: 14 lugares diferentes')"
   }
  ],
  "decisoes": [
@@ -72708,6 +72790,13 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "c7f4d88: conferência da loja 5 mudou com a regra nova (apagado volta e está em Conferir), e aceitei. Falta acertar o objetivo, que ainda diz que o apagado continua apagado. Uma rodada falhou na preparação (a doca não viu o retrato); repetida, passou"
+    },
+    {
+     "quando": "2027-01-01T05:50:44.990Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "objetivo acertado: o apagado volta e aparece em Conferir. Passa em 2c12e63"
     }
    ],
    "achados": [
@@ -72716,10 +72805,10 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "c7f4d88: conferência da loja 5 mudou com a regra nova (apagado volta e está em Conferir), e aceitei. Falta acertar o objetivo, que ainda diz que o apagado continua apagado. Uma rodada falhou na preparação (a doca não viu o retrato); repetida, passou"
+    "juiz": "válido",
+    "obs": "objetivo acertado: o apagado volta e aparece em Conferir. Passa em 2c12e63"
    },
-   "atualizado": "2027-01-01T05:28:08.932Z"
+   "atualizado": "2027-01-01T05:50:44.990Z"
   },
   {
    "id": "T-797",
@@ -73460,6 +73549,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Falhava em c7f4d88; passa com o conserto de F-565 a F-568. Falta o Juiz repetir."
+    },
+    {
+     "quando": "2027-01-01T05:50:44.636Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "falhava em c7f4d88, passa em 2c12e63"
     }
    ],
    "achados": [
@@ -73468,10 +73564,10 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Falhava em c7f4d88; passa com o conserto de F-565 a F-568. Falta o Juiz repetir."
+    "juiz": "válido",
+    "obs": "falhava em c7f4d88, passa em 2c12e63"
    },
-   "atualizado": "2027-01-01T05:36:44.461Z"
+   "atualizado": "2027-01-01T05:50:44.636Z"
   },
   {
    "id": "T-819",
@@ -73493,6 +73589,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Falhava em c7f4d88; passa com o conserto de F-565 a F-568. Falta o Juiz repetir."
+    },
+    {
+     "quando": "2027-01-01T05:50:44.719Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "falhava em c7f4d88, passa em 2c12e63"
     }
    ],
    "achados": [
@@ -73501,10 +73604,10 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Falhava em c7f4d88; passa com o conserto de F-565 a F-568. Falta o Juiz repetir."
+    "juiz": "válido",
+    "obs": "falhava em c7f4d88, passa em 2c12e63"
    },
-   "atualizado": "2027-01-01T05:36:44.544Z"
+   "atualizado": "2027-01-01T05:50:44.719Z"
   },
   {
    "id": "T-820",
@@ -73552,6 +73655,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Falhava em c7f4d88; passa com o conserto de F-565 a F-568. Falta o Juiz repetir."
+    },
+    {
+     "quando": "2027-01-01T05:50:44.824Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "falhava em c7f4d88, passa em 2c12e63"
     }
    ],
    "achados": [
@@ -73560,10 +73670,10 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Falhava em c7f4d88; passa com o conserto de F-565 a F-568. Falta o Juiz repetir."
+    "juiz": "válido",
+    "obs": "falhava em c7f4d88, passa em 2c12e63"
    },
-   "atualizado": "2027-01-01T05:36:44.627Z"
+   "atualizado": "2027-01-01T05:50:44.824Z"
   },
   {
    "id": "T-822",
@@ -73585,6 +73695,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Falhava em c7f4d88; passa com o conserto de F-565 a F-568. Falta o Juiz repetir. Conferência mudada pelo Claude: aceita o pedido certo ou o aviso completo em Conferir."
+    },
+    {
+     "quando": "2027-01-01T05:50:44.908Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "2c12e63: a conferência nova é honesta (pedido certo, ou quantidades com loja e produto mais as 5 linhas). Não prova a recuperação: importar o PDF de novo não foi feito no roteiro"
     }
    ],
    "achados": [
@@ -73593,10 +73710,192 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Falhava em c7f4d88; passa com o conserto de F-565 a F-568. Falta o Juiz repetir. Conferência mudada pelo Claude: aceita o pedido certo ou o aviso completo em Conferir."
+    "juiz": "válido com ressalva",
+    "obs": "2c12e63: a conferência nova é honesta (pedido certo, ou quantidades com loja e produto mais as 5 linhas). Não prova a recuperação: importar o PDF de novo não foi feito no roteiro"
    },
-   "atualizado": "2027-01-01T05:36:44.714Z"
+   "atualizado": "2027-01-01T05:50:44.908Z"
+  },
+  {
+   "id": "T-823",
+   "nome": "Juiz: sem versão em comum e sem ninguém discordar, Conferir continua vazio",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-sem-versao-ninguem-discorda.json",
+   "criado": "2027-01-01T05:50:45.073Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T05:50:45.073Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Conferir não enche à toa: peso, colaborador, contagem, separador e tara em lojas diferentes, três PCs"
+    }
+   ],
+   "achados": [
+    "F-565"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Conferir não enche à toa: peso, colaborador, contagem, separador e tara em lojas diferentes, três PCs"
+   },
+   "atualizado": "2027-01-01T05:50:45.073Z"
+  },
+  {
+   "id": "T-824",
+   "nome": "Juiz: a data é corrigida no app velho para um dia que já tinha valor, e o PC atualiza",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-data-corrigida-para-dia-com-valor.json",
+   "criado": "2027-01-01T05:50:45.157Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T05:50:45.157Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "controle do F-566: o dia novo já tinha valor. Sem nadaSumiu, porque o lançamento muda de dia"
+    }
+   ],
+   "achados": [
+    "F-566"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "controle do F-566: o dia novo já tinha valor. Sem nadaSumiu, porque o lançamento muda de dia"
+   },
+   "atualizado": "2027-01-01T05:50:45.157Z"
+  },
+  {
+   "id": "T-825",
+   "nome": "Juiz: os dois no app novo, a doca lança sem internet no dia antigo e a sala corrige a data",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-data-corrigida-dois-pcs-novos.json",
+   "criado": "2027-01-01T05:50:45.249Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T05:50:45.249Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "2c12e63: paletes nos dois dias e KG no dia antigo, calado. Não depende do app publicado. Sem nadaSumiu, porque o lançamento muda de dia"
+    }
+   ],
+   "achados": [
+    "F-569"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "2c12e63: paletes nos dois dias e KG no dia antigo, calado. Não depende do app publicado. Sem nadaSumiu, porque o lançamento muda de dia"
+   },
+   "atualizado": "2027-01-01T05:50:45.249Z"
+  },
+  {
+   "id": "T-826",
+   "nome": "Juiz: a doca corrige a data sem internet no app velho, a sala lança mais no dia antigo, e a doca atualiza",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-data-corrigida-e-equipe-lanca-depois.json",
+   "criado": "2027-01-01T05:50:45.338Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T05:50:45.338Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "2c12e63: o lançamento novo fica no dia antigo. Sem nadaSumiu, porque o lançamento muda de dia"
+    }
+   ],
+   "achados": [
+    "F-569"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "2c12e63: o lançamento novo fica no dia antigo. Sem nadaSumiu, porque o lançamento muda de dia"
+   },
+   "atualizado": "2027-01-01T05:50:45.338Z"
+  },
+  {
+   "id": "T-827",
+   "nome": "Juiz: a sala corrige a data, a doca sem internet no app velho lança no dia antigo, e a doca atualiza",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-sala-corrige-data-e-doca-velha-lanca.json",
+   "criado": "2027-01-01T05:50:45.432Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T05:50:45.432Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "2c12e63: o mesmo, pelo outro lado. Sem nadaSumiu, porque o lançamento muda de dia"
+    }
+   ],
+   "achados": [
+    "F-569"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "2c12e63: o mesmo, pelo outro lado. Sem nadaSumiu, porque o lançamento muda de dia"
+   },
+   "atualizado": "2027-01-01T05:50:45.432Z"
+  },
+  {
+   "id": "T-828",
+   "nome": "Juiz: KG de um dia anterior corrigido sem internet no app velho, outro PC velho grava, e a doca atualiza",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-dia-anterior-corrigido-sem-retrato-igual.json",
+   "criado": "2027-01-01T05:50:45.521Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T05:50:45.521Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "2c12e63: a correção do dia 13 perde sem dizer o lugar"
+    }
+   ],
+   "achados": [
+    "F-570"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "2c12e63: a correção do dia 13 perde sem dizer o lugar"
+   },
+   "atualizado": "2027-01-01T05:50:45.521Z"
+  },
+  {
+   "id": "T-829",
+   "nome": "Juiz: PDF revisado importado no app velho sem internet, outro PC velho grava na nuvem, e a doca atualiza",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-pedido-revisado-sem-retrato-igual.json",
+   "criado": "2027-01-01T05:50:45.607Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T05:50:45.607Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "2c12e63: as 5 linhas voltam caladas. As linhas são tiradas por código, igual ao botão"
+    }
+   ],
+   "achados": [
+    "F-567"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "2c12e63: as 5 linhas voltam caladas. As linhas são tiradas por código, igual ao botão"
+   },
+   "atualizado": "2027-01-01T05:50:45.607Z"
   }
  ],
  "teclado": {
