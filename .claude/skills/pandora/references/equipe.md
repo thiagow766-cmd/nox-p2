@@ -49,11 +49,11 @@ teclado, ou com `tela`, `tecla` e `digitar` no roteiro.
 | `pedido` `novoDia` | turno com pedido de exemplo; fecha o turno (também vai para o livro) |
 | `internet` (`ligada`) · `rede` (`atraso`, `perdeResposta`, `falhaDepois`, `status` 403/429/503, `normal`) | defeitos de rede |
 | `relogio` (`minutos`) · `passar` (`horas`, `minutos`) | hora errada num PC; o tempo passa em todos (o PC parado trava, como no turno) |
-| `atualizarApp` (`versao`) | troca a versão com os dados que estão lá |
+| `atualizarApp` (`versao`, `tecla`) | troca a versão com os dados que estão lá; com `"tecla": "F5"` recarrega pelo teclado, sem ela é como o botão do mouse |
 | `drive` `restaurar` `copias` `restaurarCopia` `principal` `baixarTudo` | cópias e recuperação, pelos botões da tela |
 | `tela` `focar` `tecla` `digitar` `ver` `foto` | mexer e olhar como pessoa |
 | `juntos: […]` | ao mesmo tempo |
-| `assentar` `nadaSumiu` `iguais` `avisou` (`texto`) `conferir` (`js`) | o juízo |
+| `assentar` `nadaSumiu` `iguais` `avisou` (`texto`) `conferir` (`js`) | o juízo; no `conferir` só vale `true` (ou número, lista, objeto): texto é falha e aparece como "VEIO …" |
 | `aoVivo` (`max` s, `kb`, `em`) · `trafego` (`leituras`, `gravacoes`, `kb`) | a mudança chegou aos outros no tempo e no tamanho; o gasto da nuvem no trecho |
 
 Todo roteiro termina com `assentar`, `nadaSumiu` e `iguais`. Se a perda é **esperada** no roteiro

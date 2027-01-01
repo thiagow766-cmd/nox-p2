@@ -626,7 +626,7 @@ function tagsCel(k, txt) {
 }
 
 /* ================= tela: Expedição ================= */
-let expData = null, expAba = 'dia', expSel = null, expMes = null, expPn = { modo: 'junto' }, expQk = (() => { try { const q = JSON.parse(sessionStorage.getItem('noxp2-expQk')); if (q && q.k) return q; } catch (e) {} return { n: '', k: 'sep', modo: 'junto', q: '' }; })();   // F-166: o F5 mantém quem e qual coluna
+let expData = null, expTurno = null, expAba = 'dia', expSel = null, expMes = null, expPn = { modo: 'junto' }, expQk = (() => { try { const q = JSON.parse(sessionStorage.getItem('noxp2-expQk')); if (q && q.k) return q; } catch (e) {} return { n: '', k: 'sep', modo: 'junto', q: '' }; })();   // F-166: o F5 mantém quem e qual coluna
 window.addEventListener('beforeunload', () => { try { sessionStorage.setItem('noxp2-expQk', JSON.stringify(expQk)); } catch (e) {} });
 const EXP_CURTO = { sep: 'Separador', atac: 'Atacado', fifo: 'FIFO', pesos: 'Pesos', cUni: 'Conf. unid.', cPeso: 'Conf. peso', cTot: 'Conf. total' };
 const ICO = { down: '<svg viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>', doc: '<svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4"/></svg>', rep: '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg>', pdf: '<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>', xls: '<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M10 4v16"/></svg>', mail: '<svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>', cal: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>' };
@@ -636,7 +636,8 @@ function escolherDiaPadrao() {
   const prox = ds.find(d => d >= hoje); return prox || ds[ds.length - 1];
 }
 TELAS.expedicao = function () {
-  if (!expData || diasDisponiveis().indexOf(expData) < 0) expData = escolherDiaPadrao();
+  // F-550: o turno trocou (Novo dia, ou a nuvem trouxe o de hoje num PC que abriu com o velho): a tela vai para o dia dele, como a Contagem (F-205). Antes ficava no dia antigo e o KG digitado ia para lá. Dia escolhido à mão continua enquanto o turno for o mesmo
+  if (!expData || expTurno !== S.turno || diasDisponiveis().indexOf(expData) < 0) { const d = escolherDiaPadrao(); if (d !== expData) expSel = null; expData = d; expTurno = S.turno; }
   const adm = typeof segAdmin !== 'function' || segAdmin(), abas = [['dia', 'Dia']].concat(adm ? [['mes', 'Abrir mês'], ['equipe', 'Equipe e lojas']] : []);   // encarregado: só o dia
   if (!adm) expAba = 'dia';
   let h = '<div class="tabs" style="margin-top:-4px">' + abas.map(a => '<button data-ea="' + a[0] + '" class="' + (expAba === a[0] ? 'on' : '') + '">' + a[1] + '</button>').join('') + '</div>';

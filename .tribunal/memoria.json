@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2026-12-31T21:41:06.838Z",
+ "atualizado": "2027-01-01T02:36:12.388Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -26914,17 +26914,25 @@
    "tela": "geral",
    "titulo": "Novo dia num PC com o app velho e internet lenta: o turno em que a equipe está trabalhando sai de todas as telas e não vai para o Histórico em PC nenhum",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:02:53.640Z",
-   "atualizado": "2026-12-31T21:02:53.640Z",
+   "atualizado": "2027-01-01T02:36:10.096Z",
    "historico": [
     {
      "quando": "2026-12-31T21:02:53.640Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T02:36:10.096Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
     }
    ],
    "ref": [
@@ -26943,17 +26951,25 @@
    "tela": "geral",
    "titulo": "PC parado há dias, na primeira troca com a nuvem depois de atualizado, devolve valores velhos por cima do que foi corrigido, em todos os PCs e sem avisar quem corrigiu",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:02:53.733Z",
-   "atualizado": "2026-12-31T21:02:53.733Z",
+   "atualizado": "2027-01-01T02:36:10.185Z",
    "historico": [
     {
      "quando": "2026-12-31T21:02:53.733Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T02:36:10.185Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
     }
    ],
    "ref": [
@@ -26971,17 +26987,25 @@
    "tela": "pontuacao",
    "titulo": "Pontos: PC parado há dias que abre o turno sem internet muda o início da pontuação por item, e os pontos de cinco dias já fechados são refeitos pela regra antiga",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:02:53.824Z",
-   "atualizado": "2026-12-31T21:02:53.824Z",
+   "atualizado": "2027-01-01T02:36:10.276Z",
    "historico": [
     {
      "quando": "2026-12-31T21:02:53.824Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T02:36:10.276Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
     }
    ],
    "ref": [],
@@ -27031,17 +27055,25 @@
    "tela": "geral",
    "titulo": "App novo: um Novo dia feito sem internet num PC parado troca o turno cheio da equipe por um turno vazio na tela de todo mundo",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:02:54.006Z",
-   "atualizado": "2026-12-31T21:02:54.006Z",
+   "atualizado": "2027-01-01T02:36:10.367Z",
    "historico": [
     {
      "quando": "2026-12-31T21:02:54.006Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T02:36:10.367Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
     }
    ],
    "ref": [
@@ -27059,17 +27091,25 @@
    "tela": "empilhador",
    "titulo": "Empilhador com app velho e novo juntos: o \"Conferido\" do velho apaga a quantidade de quem desceu, e a quantidade do novo deixa o Painel do velho em branco",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:02:54.110Z",
-   "atualizado": "2026-12-31T21:02:54.110Z",
+   "atualizado": "2027-01-01T02:36:10.459Z",
    "historico": [
     {
      "quando": "2026-12-31T21:02:54.110Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T02:36:10.459Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
     }
    ],
    "ref": [],
@@ -27085,17 +27125,25 @@
    "tela": "cadastros",
    "titulo": "Banco de tara: a tara corrigida durante a folga volta em dobro quando um PC parado há dias entra na nuvem",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:02:54.203Z",
-   "atualizado": "2026-12-31T21:02:54.203Z",
+   "atualizado": "2027-01-01T02:36:10.548Z",
    "historico": [
     {
      "quando": "2026-12-31T21:02:54.203Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T02:36:10.548Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
     }
    ],
    "ref": [
@@ -27139,17 +27187,25 @@
    "tela": "geral",
    "titulo": "Testar: PC que voltou do app velho para o novo ficou preso na tela \"O app foi aberto em outra janela\" com uma janela só",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:02:54.416Z",
-   "atualizado": "2026-12-31T21:02:54.416Z",
+   "atualizado": "2027-01-01T02:36:10.638Z",
    "historico": [
     {
      "quando": "2026-12-31T21:02:54.416Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T02:36:10.638Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
     }
    ],
    "ref": [],
@@ -27165,17 +27221,25 @@
    "tela": "geral",
    "titulo": "PC no app novo que abre uma vez a cópia velha e volta para a nova fica preso em 'O app foi aberto em outra janela', com uma janela só",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:32:07.361Z",
-   "atualizado": "2026-12-31T21:32:07.361Z",
+   "atualizado": "2027-01-01T02:36:10.725Z",
    "historico": [
     {
      "quando": "2026-12-31T21:32:07.361Z",
      "status": "a-validar",
      "por": "claude",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T02:36:10.725Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
     }
    ],
    "evidencia": ".tribunal/cenarios/C2-R02/pc-abre-copia-velha-e-volta.json"
@@ -27186,17 +27250,25 @@
    "tela": "geral",
    "titulo": "Número ainda no campo some quando a janela é fechada no X ou recarregada com o mouse (com login)",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:32:07.464Z",
-   "atualizado": "2026-12-31T21:32:07.464Z",
+   "atualizado": "2027-01-01T02:36:10.816Z",
    "historico": [
     {
      "quando": "2026-12-31T21:32:07.464Z",
      "status": "a-validar",
      "por": "claude",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T02:36:10.816Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
     }
    ],
    "evidencia": ".tribunal/cenarios/C2-R02/peso-no-campo-fecha-no-mouse.json"
@@ -27207,20 +27279,208 @@
    "tela": "geral",
    "titulo": "Turno fechado antes das 6h volta para a tela de todos quando outro PC, ainda com ele aberto, atualiza depois (defeito do primeiro conserto do F-534, nunca publicado)",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:35:39.582Z",
-   "atualizado": "2026-12-31T21:35:39.582Z",
+   "atualizado": "2027-01-01T02:36:10.906Z",
    "historico": [
     {
      "quando": "2026-12-31T21:35:39.582Z",
      "status": "a-validar",
      "por": "claude",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T02:36:10.906Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
     }
    ],
    "evidencia": ".tribunal/cenarios/C2-R02/fecha-antes-das-6-e-outro-pc-atualiza.json"
+  },
+  {
+   "id": "F-546",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Novo dia feito sem internet com um só nome anotado ainda tira da tela de todos o turno cheio da equipe (157 linhas e um lote pesado)",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "diabo",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T21:43:47.266Z",
+   "atualizado": "2027-01-01T02:36:10.999Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:43:47.266Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T02:36:10.999Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
+    }
+   ],
+   "ref": [
+    "F-538",
+    "F-534"
+   ],
+   "detalhe": "Os dois PCs no app novo. A doca fica sem internet às 20h. A sala faz Novo dia, põe o pedido do dia 21, anota um separador e pesa um lote. A doca, sem internet, também faz Novo dia (Triagem) e anota um separador na loja 3. A internet volta. O conserto do F-538 só segura o turno novo TOTALMENTE vazio (juntar.js, jtTurno: !jtTurnoCheio(novo)); com uma anotação só, vale de novo a regra do 'turno aberto por último' e o turno com pedido perde. Se a doca não anota nada, a sala não perde o turno.",
+   "esperado": "Entre um turno com pedido e outro, da mesma noite, sem pedido nenhum, fica na tela o que tem o pedido; o que a doca anotou vai para o Histórico ou se junta",
+   "obtido": "Sala e doca ficam com o turno 21 com 0 linhas e 0 lotes. O turno verdadeiro vai para Turnos guardados por inteiro e dá para abrir de lá (não some). O aviso na sala não diz isso: 'O turno aberto agora é o de 21/12/2026, aberto em outro PC'. O da doca diz que o turno 'recebeu lançamentos depois de fechado', e ninguém fechou",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/diabo-novo-dia-sem-internet-com-um-nome.json, passos 21 e 22 (rastro .tribunal/evidencias/20261231-214311-equipe-diabo-novo-dia-sem-internet-e-um-nome-anota/rastro.md); juntar.js:140",
+   "sugestao": "Em jtTurno, para turno que quem abriu nunca viu, comparar o pedido (recs/fora) e não 'tem qualquer coisa': sem pedido não tira da tela o que tem pedido da mesma data; o aviso deve dizer que o turno de antes está em Histórico, Turnos guardados"
+  },
+  {
+   "id": "F-547",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Um PC sem internet com o turno vazio, que volta depois das 6h da manhã, tira da tela de todos o turno que a equipe ainda está fechando (157 linhas e 2 lotes), sem ninguém ter digitado nada nele",
+   "severidade": "critica",
+   "status": "corrigido",
+   "origem": "diabo",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T21:44:24.925Z",
+   "atualizado": "2027-01-01T02:36:11.093Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:44:24.925Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T02:36:11.093Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
+    }
+   ],
+   "ref": [
+    "F-538",
+    "F-546"
+   ],
+   "detalhe": "Os dois PCs no app novo. A doca fica sem internet; às 20h faz Novo dia e não anota nada. A sala trabalha no turno 21 (pedido e 2 lotes). Às 6h o app muda sozinho a data do turno vazio da doca para 22 (turnoEmDia). A internet volta às 6h17: o conserto do F-538 só segura o turno vazio se a data dele for igual ou menor que a do turno cheio (juntar.js:140, novo.turno <= cheio.turno); 22 é maior que 21, então o vazio ganha. Junto com o F-546.",
+   "esperado": "Turno sem nada nunca tira da tela um turno com pedido que quem abriu o vazio não viu, seja qual for a data (a data do vazio é do relógio, não de alguém)",
+   "obtido": "Sala e doca ficam com o turno 22, 0 linhas. O 21 fica só em Turnos guardados por inteiro, em DUAS versões (uma com 1 lote, outra com 2): quem abrir a errada perde o lote de 212,3 kg. Como ninguém fez o Novo dia do 21, ele também não entra no Histórico de dias, no Controle de pedidos nem nas médias até alguém reabrir. Aviso na sala: 'O turno aberto agora é o de 22/12/2026, aberto em outro PC'",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/diabo-turno-vazio-passa-das-6h.json, passos 18, 21 e 22 (rastro .tribunal/evidencias/20261231-214347-equipe-diabo-turno-vazio-aberto-sem-internet-a-int/rastro.md)",
+   "sugestao": "Tirar a comparação de data quando o turno novo está vazio e não viu o cheio, ou só aceitar a data maior se turnoFixo (alguém escolheu ou pôs pedido). O caso 'app antigo fechou e abriu o dia seguinte' já é coberto pela marca S.fechou e pelo Histórico"
+  },
+  {
+   "id": "F-548",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Fechar no X com o número no campo ainda perde o número, sem aviso, se antes disso chegou alguma coisa da nuvem no mesmo lugar ou na mesma lista",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "diabo",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T21:45:06.735Z",
+   "atualizado": "2027-01-01T02:36:11.182Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:45:06.735Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T02:36:11.182Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
+    }
+   ],
+   "ref": [
+    "F-544"
+   ],
+   "detalhe": "O rascunho de saída (F-544) guarda a diferença entre a tela e SAIDA.gravado, e só devolve onde o banco ainda tem o valor de antes. Mas o que chega da nuvem é gravado por window._idbGravarLocal (nuvem.js, nuvemReceber) e não atualiza SAIDA.gravado. Na primeira digitação depois de receber algo, o 'valor de antes' do rascunho é velho, não bate com o banco, e o número é descartado em silêncio. Vale para campo que o outro PC mudou e para lista inteira (o app compara a lista como um valor só: caminhões, divergências, linhas do Inventário, pedido). Outro efeito da mesma causa, lido no código e não testado: PC parado que recebeu muitos dias leva todos esses dias no rascunho, passa do limite de 256 KB e nada é guardado.",
+   "esperado": "O que está no campo ao fechar no X volta ao abrir (F-544), com ou sem nuvem",
+   "obtido": "Outro PC põe 100 kg na loja 10. A sala vê 100, digita 250,5 e recarrega com o mouse: volta 100, sem aviso nenhum. Na mesma corrida, loja 11 (em que o outro PC não mexeu): volta 250,5, certo",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/diabo-fecha-no-x-depois-de-chegar-da-nuvem.json, passo 15 (falha) e 22 (controle passa), com a mesma lentidão de 250 ms do cenário do F-544 (rastro .tribunal/evidencias/20261231-214425-equipe-diabo-numero-no-campo-some-ao-fechar-no-x-q/rastro.md)",
+   "sugestao": "Em nuvemReceber, logo depois de gravar dia e cad com _idbGravarLocal, pôr SAIDA.gravado = { S, M } do que foi gravado (o mesmo dia/cad da gravação). E, quando o rascunho não puder ser aplicado, avisar em vez de calar"
+  },
+  {
+   "id": "F-549",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Dia da atualização: um PC ainda no app velho desfaz em todos os PCs a correção de peso feita no app novo (140,5 volta a 104,5), e o aviso fica escondido",
+   "severidade": "critica",
+   "status": "corrigido",
+   "origem": "diabo",
+   "rodada": "C2-R02",
+   "criado": "2026-12-31T21:48:40.474Z",
+   "atualizado": "2027-01-01T02:36:11.273Z",
+   "historico": [
+    {
+     "quando": "2026-12-31T21:48:40.474Z",
+     "status": "a-validar",
+     "por": "diabo",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T02:36:11.273Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
+    }
+   ],
+   "ref": [
+    "F-487",
+    "F-537",
+    "F-498"
+   ],
+   "detalhe": "A sala já no app novo; a doca ainda no publicado (v0.29.45.2). O app velho só olha a nuvem de minuto em minuto e manda o turno INTEIRO a cada lançamento. A CHEFE corrige na sala o peso da loja 1 (104,5 para 140,5) e o separador (KLEBER para CAMILO). Dez segundos depois a doca, que ainda mostra os valores velhos, pesa a loja 2. O turno inteiro da doca vai por cima e a sala aceita os valores velhos (juntar.js, jtUm: 'app antigo gravou por cima', guarda a disputa com antigo:1). Os antigos não contam em nuvemDisputas(), e o botão 'Conferir' da barra de cima, único jeito de abrir a lista, fica escondido.",
+   "esperado": "Correção feita agora não volta ao valor velho; se o app não tem como saber, a pessoa que corrigiu é avisada e consegue abrir a lista",
+   "obtido": "Os dois PCs ficam com 104,5 e KLEBER, mesmo depois de a doca atualizar. A lista Conferir tem as duas linhas ('ficou 104,5, saiu 140,5'), mas o botão está escondido e o único aviso é 'Nuvem: chegaram mudanças de outro PC.'",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/diabo-app-velho-desfaz-correcao.json passo 22, com --velha publicada, em tempo de verdade (rastro .tribunal/evidencias/20261231-214655-equipe-diabo-no-dia-da-atualizacao-um-pc-ainda-no-/rastro.md); juntar.js:51, nuvem.js nuvemDisputas",
+   "sugestao": "(1) o botão Conferir contar também as disputas antigas de hoje, com texto próprio; (2) quando o que o app velho mandou é igual a uma versão que este PC já teve (a base de antes da correção), ficar com a correção; (3) no roteiro do dia: atualizar todos os PCs antes de lançar"
+  },
+  {
+   "id": "F-550",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Expedição aberta com o turno de ontem continua no dia velho quando a nuvem traz o turno de hoje, e o KG digitado vai para o dia errado sem aviso",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T02:36:09.999Z",
+   "atualizado": "2027-01-01T02:36:11.362Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T02:36:09.999Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T02:36:11.362Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Consertado na v0.29.46 (branch de trabalho). Falta o Juiz."
+    }
+   ],
+   "ref": [
+    "F-205"
+   ],
+   "evidencia": ".tribunal/cenarios/C2-R02/expedicao-acompanha-o-turno.json"
   }
  ],
  "decisoes": [
@@ -70305,6 +70565,259 @@
     "obs": "Vários PCs: rodar com 'equipe ... --velha publicada'. Falta o Juiz."
    },
    "atualizado": "2026-12-31T21:41:06.837Z"
+  },
+  {
+   "id": "T-764",
+   "nome": "Diabo: no dia da atualização, um PC ainda no app velho desfaz a correção de peso feita no app novo, e ninguém é avisado",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/diabo-app-velho-desfaz-correcao.json",
+   "criado": "2027-01-01T02:36:11.501Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T02:36:11.501Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+   },
+   "atualizado": "2027-01-01T02:36:11.501Z"
+  },
+  {
+   "id": "T-765",
+   "nome": "Diabo: atualizou, corrigiu um peso antes da primeira troca com a nuvem, e o peso volta sozinho ao valor velho",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/diabo-corrige-logo-depois-de-atualizar.json",
+   "criado": "2027-01-01T02:36:11.593Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T02:36:11.593Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+   },
+   "atualizado": "2027-01-01T02:36:11.593Z"
+  },
+  {
+   "id": "T-766",
+   "nome": "Diabo: número no campo some ao fechar no X quando o outro PC tinha acabado de mandar alguma coisa",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/diabo-fecha-no-x-depois-de-chegar-da-nuvem.json",
+   "criado": "2027-01-01T02:36:11.686Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T02:36:11.686Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+   },
+   "atualizado": "2027-01-01T02:36:11.686Z"
+  },
+  {
+   "id": "T-767",
+   "nome": "Diabo: Novo dia sem internet e um nome anotado tira da tela o turno cheio da equipe",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/diabo-novo-dia-sem-internet-com-um-nome.json",
+   "criado": "2027-01-01T02:36:11.773Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T02:36:11.773Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+   },
+   "atualizado": "2027-01-01T02:36:11.773Z"
+  },
+  {
+   "id": "T-768",
+   "nome": "Diabo: PC parado na sexta, a chefe corrige no sábado, e o PC é o primeiro a lançar na segunda, sem internet",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/diabo-parado-sexta-corrigido-sabado.json",
+   "criado": "2027-01-01T02:36:11.859Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T02:36:11.859Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+   },
+   "atualizado": "2027-01-01T02:36:11.859Z"
+  },
+  {
+   "id": "T-769",
+   "nome": "Diabo: turno vazio aberto sem internet, a internet volta depois das 6h e o turno da equipe sai da tela",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/diabo-turno-vazio-passa-das-6h.json",
+   "criado": "2027-01-01T02:36:11.948Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T02:36:11.948Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+   },
+   "atualizado": "2027-01-01T02:36:11.948Z"
+  },
+  {
+   "id": "T-770",
+   "nome": "Expedição aberta no turno de ontem: quando a nuvem traz o de hoje, a tela vai para o dia de hoje e o KG não cai no dia velho",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/expedicao-acompanha-o-turno.json",
+   "criado": "2027-01-01T02:36:12.034Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T02:36:12.034Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+   },
+   "atualizado": "2027-01-01T02:36:12.034Z"
+  },
+  {
+   "id": "T-771",
+   "nome": "Juiz: primeira noite, PC sem internet abre o turno 16 antes dos outros e mexe no começo da pontuação",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-primeira-noite-comeco-dos-pontos.json",
+   "criado": "2027-01-01T02:36:12.123Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T02:36:12.123Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+   },
+   "atualizado": "2027-01-01T02:36:12.123Z"
+  },
+  {
+   "id": "T-772",
+   "nome": "Juiz: primeira noite no app novo, PC desligado só desde ontem e sem internet lança antes dos outros",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-primeira-noite-sem-internet.json",
+   "criado": "2027-01-01T02:36:12.212Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T02:36:12.212Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+   },
+   "atualizado": "2027-01-01T02:36:12.212Z"
+  },
+  {
+   "id": "T-773",
+   "nome": "Juiz: Novo dia sem internet num PC parado, com a data do turno seguinte ao da equipe",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-novo-dia-sem-internet-data-adiante.json",
+   "criado": "2027-01-01T02:36:12.300Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T02:36:12.300Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+   },
+   "atualizado": "2027-01-01T02:36:12.300Z"
+  },
+  {
+   "id": "T-774",
+   "nome": "Juiz: roteiro 1 da volta da folga com a conferência do peso da loja 14 de volta",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-folga-1-peso-da-loja-14.json",
+   "criado": "2027-01-01T02:36:12.387Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T02:36:12.387Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Vários PCs: 'equipe ... --velha publicada'. Falhava antes do conserto de 01/01; falta o Juiz."
+   },
+   "atualizado": "2027-01-01T02:36:12.387Z"
   }
  ],
  "teclado": {

@@ -43,9 +43,19 @@ function jtUm(b, m, t, p, C) {
     if (Array.isArray(m) && Array.isArray(t)) { if (JT_CAMINHOES.test(p)) return jtCaminhoes(Array.isArray(b) ? b : [], m, t, p, C); if (JT_VIAGENS.test(p)) return jtViagens(Array.isArray(b) ? b : [], m, t, p, C); const L = jtLista(p); if (L) return jtLinhas(Array.isArray(b) ? b : [], m, t, p, L, C); }
   }
   // o mesmo lugar com dois valores
-  if (!C.confia && C.temBase && jtIgual(m, b)) { if (C.velha) { C.perdeu++; return m; } C.disputas.push({ p, ficou: t, saiu: m, antigo: 1 }); return t; }   // app antigo gravou por cima: não dá para saber se a pessoa viu o valor de antes, então ele fica na lista
+  if (!C.confia && C.temBase && jtIgual(m, b)) { if (C.velha) { C.perdeu++; return m; } if (C.antes && C.antes(p, t)) { C.disputas.push({ p, ficou: m, saiu: t, antigo: 2 }); return m; }   // o app antigo manda o turno inteiro a cada lançamento: o valor que já foi trocado não volta por cima da correção (F-549)
+    C.disputas.push({ p, ficou: t, saiu: m, antigo: 1 }); return t; }   // app antigo gravou por cima: não dá para saber se a pessoa viu o valor de antes, então ele fica na lista
   const aqui = C.temBase ? C.velha && !C.confia : C.prefere === 'aqui'; if (C.temBase && !aqui) C.disputas.push({ p, ficou: t, saiu: m }); else C.perdeu++;
   return aqui ? m : t;
+}
+/** Cada lugar em que `d` ficou diferente de `a`, com o valor de antes. Os mesmos caminhos do jtUm. */
+function jtDifs(a, d, p, fn) {
+  if (jtIgual(a, d)) return;
+  if (!JT_INTEIRO.test(p)) {
+    if (jtObj(a) && jtObj(d)) { Object.keys(a).forEach(k => { if (k !== '__proto__') jtDifs(a[k], d[k], p + '/' + k, fn); }); return; }
+    if (Array.isArray(a) && Array.isArray(d)) { const L = jtLista(p); if (JT_CAMINHOES.test(p) || JT_VIAGENS.test(p)) { a.forEach((x, i) => jtDifs(x, d[i], p + '/' + i, fn)); return; } if (L) { const D = jtPorChave(d, L[1]); jtPorChave(a, L[1]).forEach((x, k) => jtDifs(x, D.get(k), p + '/' + k, fn)); return; } }
+  }
+  if (a !== undefined && d !== undefined) fn(p, a);
 }
 function jtCampos(b, m, t, p, C) {
   const r = {}; Object.keys(m).concat(Object.keys(t).filter(k => m[k] === undefined)).forEach(k => { if (k === '__proto__') return; const v = jtUm(b[k], m[k], t[k], p + '/' + k, C); if (v !== undefined) r[k] = v; }); return r;
@@ -76,7 +86,7 @@ function jtDias(M) {
   return { exp: Object.keys(jtExp(M)).filter(d => jtCheio((jtExp(M)[d] || {}).L)), contagem: c(M.contagem), hist: (M.hist || []).map(h => h.turno), cp: [...new Set((M.cp || []).map(r => r[0]))] };
 }
 /** O dia mais novo já trabalhado (fechado ou contado na Expedição). Serve para saber qual lado está mais adiantado. */
-function jtUltimoDia(M) { const D = jtDias(M); return D.exp.concat(D.contagem, D.hist.map(jtIso), D.cp.map(jtIso)).filter(Boolean).sort().pop() || ''; }
+function jtUltimoDia(M, menos) { const D = jtDias(M); return D.exp.concat(D.contagem, D.hist.map(jtIso), D.cp.map(jtIso)).filter(d => d && (menos || []).indexOf(d) < 0).sort().pop() || ''; }
 /** Devolve a `r` os dias inteiros que estão em `de` e faltam nele, se forem `min` ou mais. Devolve quantos dias voltaram. */
 function jtDiasDeVolta(r, de, min) {
   const cop = v => v === undefined ? v : JSON.parse(JSON.stringify(v));
@@ -104,9 +114,10 @@ const jtSem = (o, k) => { const r = Object.assign({}, o); k.forEach(x => delete 
 function jtSoDados(o) { if (!o) return o; const r = jtSem(o, ['drive', 'bkIgnorar']); if (r.rend && r.rend.atual !== undefined) r.rend = jtSem(r.rend, ['atual']); return r; }
 /** Cadastros (M). x: { b, m, t, confia, antiga: gravada por app sem o registro de versões, prefere }. */
 function jtCadastros(x) {
-  const f = jtSoDados, b = f(x.b), m = f(x.m), t = f(x.t), uM = jtUltimoDia(m), uT = jtUltimoDia(t), C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], perdeu: 0 };
-  C.velha = !C.confia && !!b && (uT < uM || jtFaltam(b, t) > 0); // sem registro da última troca, vale o lado que tem mais dias; o último dia só desempata. Um PC parado há 6 dias que abre o turno de hoje (ou com o relógio adiantado) tem o dia mais novo, mas não tem os do meio (F-535)
-  const fM = jtFaltam(t, m), fT = jtFaltam(m, t); C.prefere = fM !== fT ? (fM > fT ? 'la' : 'aqui') : uM !== uT ? (uM > uT ? 'aqui' : 'la') : x.prefere || 'la';
+  const f = jtSoDados, b = f(x.b), m = f(x.m), t = f(x.t), C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], perdeu: 0, antes: x.antes };
+  C.velha = !C.confia && !!b && (jtUltimoDia(t) < jtUltimoDia(m) || jtFaltam(b, t) > 0); // sem registro da última troca, vale o lado que tem mais dias; o último dia só desempata. Um PC parado há 6 dias que abre o turno de hoje (ou com o relógio adiantado) tem o dia mais novo, mas não tem os do meio (F-535)
+  // o dia que está aberto não conta: a primeira loja lançada hoje num PC parado não o deixa mais adiantado que quem corrigiu os dias de trás
+  const fM = jtFaltam(t, m, x.aberto), fT = jtFaltam(m, t, x.aberto), uM = jtUltimoDia(m, x.aberto), uT = jtUltimoDia(t, x.aberto); C.prefere = fM !== fT ? (fM > fT ? 'la' : 'aqui') : uM !== uT ? (uM > uT ? 'aqui' : 'la') : x.prefere || 'la';
   const v = jtOrdem(jtCampos(b || {}, m, t, 'M', C)); let voltou = 0; if (!C.confia) jtTaras(m, t, v, C);
   // nem com a versão certa um lote de dias some: dois dias ou mais que faltam de um lado voltam
   if (C.confia) voltou = Math.max(jtDiasDeVolta(v, m, 2), jtDiasDeVolta(v, t, 2));
@@ -122,22 +133,24 @@ function jtTaras(m, t, v, C) {
     A.filter(x => !kT.has(L(x))).forEach(x => { const i = so.findIndex(y => nome(y) === nome(x)); if (i < 0) return; const y = so.splice(i, 1)[0], dx = dia(x), dy = dia(y), aqui = dx !== dy ? dx > dy : C.prefere === 'aqui', sai = aqui ? y : x, fica = aqui ? x : y; if (![x, y].every(z => v.banco[c].some(w => L(w) === L(z)))) return;
       v.banco[c] = v.banco[c].filter(z => L(z) !== L(sai)); C.disputas.push({ p: 'M/banco/' + c + '/' + s_(x.forn), ficou: txt(fica), saiu: txt(sai) }); }); });
 }
-function jtFaltam(b, t) { const B = jtDias(b), T = jtDias(t); let n = 0; Object.keys(B).forEach(k => { const s = new Set(T[k]); n += B[k].filter(d => !s.has(d)).length; }); return n; }
+function jtFaltam(b, t, menos) { const B = jtDias(b), T = jtDias(t); let n = 0; Object.keys(B).forEach(k => { const s = new Set(T[k]); n += B[k].filter(d => !s.has(d) && (menos || []).indexOf(jtIso(d)) < 0).length; }); return n; }
 const jtFolhas = v => jtObj(v) ? Object.values(v).reduce((a, x) => a + jtFolhas(x), 0) : Array.isArray(v) ? v.length : v === undefined || v === null || v === '' ? 0 : 1;
 const jtTurnoCheio = s => !!s && (typeof TURNO_NOTAS !== 'undefined' ? TURNO_NOTAS : ['recs', 'fora', 'peso', 'emp', 'colab', 'obs', 'atac', 'desceu', 'desceuMais']).concat('dec').some(k => jtCheio(s[k]));   // a mesma lista do Histórico: faltava o ressuprimento, e o turno sem pedido saía sem cópia (F-512)
 /** Turno aberto (S). O mesmo turno (aberto na mesma hora) se junta; turnos diferentes nunca se misturam: fica o mais novo e o outro vai para o Histórico. */
 function jtTurno(x) {
-  const { b, m, t } = x, C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], perdeu: 0 };
+  const { b, m, t } = x, C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], perdeu: 0, antes: x.antes };
   if ((m.criado || 0) === (t.criado || 0) && (m.criado || m.turno === t.turno)) {
     const bb = b && (b.criado || 0) === (m.criado || 0) ? b : null; if (!bb) { C.confia = false; C.temBase = false; }
     C.velha = !C.confia && !!bb && jtFolhas(t) + 3 < jtFolhas(bb); C.prefere = jtFolhas(m) > jtFolhas(t) ? 'aqui' : x.prefere || 'la';
     return { v: jtCampos(bb || {}, m, t, 'S', C), disputas: C.disputas, perdeu: C.perdeu, velha: C.velha };
   }
   const cB = b && b.criado; let fica = cB && cB === t.criado ? 'aqui' : cB && cB === m.criado ? (x.confia || (t.criado || 0) > (m.criado || 0) ? 'la' : 'aqui') : (m.criado || 0) > (t.criado || 0) ? 'aqui' : 'la';
-  // turno novo e vazio, aberto por quem nunca viu o turno que está cheio (app antigo, ou PC sem internet), não tira o da equipe da tela (F-534, F-538)
+  // turno novo e vazio (ou sem pedido, F-546), aberto por quem nunca viu o turno que está cheio (app antigo, ou PC sem internet), não tira o da equipe da tela (F-534, F-538)
+  // a data do vazio anda sozinha às 6h (F-547): com a marca de quem fechou o quê, um dia à frente ainda é a mesma noite; do app antigo, que não deixa marca, só a mesma data ou uma anterior
   // quem fechou certo deixa a marca no turno novo; o app antigo não deixa, mas a data já está no Histórico. Fechado antes das 6h, o turno novo fica com a MESMA data (F-545)
   const novo = fica === 'aqui' ? m : t, cheio = fica === 'aqui' ? t : m, viu = (!!cB && (fica === 'aqui' ? cB === t.criado : !!x.confia && cB === m.criado)) || (novo.fechou || []).indexOf(cheio.criado) >= 0 || (x.hist || []).indexOf(br(cheio.turno)) >= 0;
-  if (!x.tv && !jtTurnoCheio(novo) && jtTurnoCheio(cheio) && ((!viu && String(novo.turno || '') <= String(cheio.turno || '')) || (cheio === m && x.prefere === 'aqui'))) fica = fica === 'aqui' ? 'la' : 'aqui';
+  const ped = s => (s.recs || []).length + (s.fora || []).length > 0, menos = jtTurnoCheio(cheio) && (!jtTurnoCheio(novo) || (ped(cheio) && !ped(novo))), frente = Math.round((Date.parse(novo.turno + 'T12:00:00Z') - Date.parse(cheio.turno + 'T12:00:00Z')) / 864e5);
+  if (!x.tv && menos && ((!viu && frente <= (novo.fechou ? 1 : 0)) || (cheio === m && x.prefere === 'aqui'))) fica = fica === 'aqui' ? 'la' : 'aqui';
   // "quem fechou já guardou" só vale se quem fechou tinha visto este turno: o app antigo fecha o que está na tela DELE
   const sai = fica === 'aqui' ? t : m, jaGuardado = b && x.confia && ((sai.recs || []).length > 0 || (sai.fora || []).length > 0) && jtIgual(jtSemHora(sai), jtSemHora(b));   // quem fechou o turno só guarda o que tem pedido
   return { v: fica === 'aqui' ? m : t, disputas: [], perdeu: 0, outroTurno: true, fica, guardar: jtTurnoCheio(sai) && !jaGuardado ? sai : null };

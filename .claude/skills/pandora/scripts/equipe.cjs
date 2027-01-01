@@ -155,7 +155,8 @@ const FAZ = {
     if (await E.naTelaDeSenha(pc)) throw new Error(n + ' não entrou: ' + await g.evaluate(() => $('segMsg').textContent)); await E.pronto(pc); await g.waitForFunction(() => typeof S !== 'undefined' && !!S); pc.quem = pc.ult = n; await dorme(250); },
   async travar(E, pc) { await pc.page.evaluate(() => { if (typeof segTravar === 'function') segTravar(); }).catch(() => {}); await dorme(200);   // a tela pode já estar travando sozinha
     await pc.page.waitForSelector('#segS', { timeout: 20000 }); pc.quem = ''; },
-  async recarregar(E, pc, p) { const q = pc.quem; await pc.page.reload(); await E.pronto(pc); if (await E.naTelaDeSenha(pc)) { pc.quem = ''; if (q && p.entrar !== false) await FAZ.entrar(E, pc, { quem: p.quem || q }); } },
+  async recarregar(E, pc, p) { const q = pc.quem; if (p.tecla) { const foi = pc.page.waitForNavigation({ timeout: 15000 }); await pc.page.keyboard.press(p.tecla); await foi; } else await pc.page.reload(); await E.pronto(pc);   // sem tecla: como recarregar com o mouse
+    if (await E.naTelaDeSenha(pc)) { pc.quem = ''; if (q && p.entrar !== false) await FAZ.entrar(E, pc, { quem: p.quem || q }); } },
   async internet(E, pc, p) { pc.net.on = p.ligada !== false; if (pc.page) await E.sinal(pc); },
   async rede(E, pc, p) { ['atraso', 'perdeResposta', 'falhaDepois', 'status', 'onde'].forEach(k => { if (p.normal) delete pc.net[k]; if (p[k] !== undefined) pc.net[k] = p[k]; }); },
   async atualizarApp(E, pc, p) { pc.raiz = !p.versao || p.versao === 'atual' ? E.raiz : versao(E.repo, p.versao === 'velha' ? E.op.velha || 'publicada' : p.versao); if (pc.page) await FAZ.recarregar(E, pc, p); },
@@ -202,7 +203,7 @@ const FAZ = {
   async focar(E, pc, p) { await pc.page.focus(p.em); },
   async ver(E, pc, p) { return (await pc.page.evaluate(s => s ? [...document.querySelectorAll(s)].map(e => e.innerText).join(' | ') : window.__eq.texto(), p.em || '')).slice(0, p.letras || 600); },
   async foto(E, pc, p) { const f = path.join(E.saida || os.tmpdir(), (p.nome || 'foto-' + pc.nome + '-' + (++E.n)) + '.png'); await pc.page.screenshot({ path: f }); return f; },
-  async conferir(E, pc, p) { let v; const fim = Date.now() + (p.espera || 0); do { v = await pc.page.evaluate(p.js); if (v) break; await dorme(200); } while (Date.now() < fim); if (!v) throw new Error('conferência falhou: ' + p.js); },
+  async conferir(E, pc, p) { let v; const fim = Date.now() + (p.espera || 0); do { v = await pc.page.evaluate(p.js); if (v && typeof v !== 'string') break; await dorme(200); } while (Date.now() < fim); if (typeof v === 'string' && v) throw new Error('VEIO ' + v); if (!v) throw new Error('conferência falhou: ' + p.js); },   // texto não é "certo": é o que veio no lugar
   /* a pessoa é avisada? procura na tela de agora e nos avisos que já apareceram */
   async avisou(E, pc, p) { const re = p.texto || 'nuvem', t = await pc.page.evaluate(() => window.__avisos.join('\n') + '\n' + window.__eq.texto()), ok = new RegExp(re, 'i').test(t); if (ok === (p.nao === true)) throw new Error(p.nao ? 'avisou sem precisar (' + re + ')' : 'ninguém foi avisado no PC ' + pc.nome + ' (procurei "' + re + '" na tela)'); },
   async esperar(E, pc, p) { await dorme(p.ms || 1000); },

@@ -1,0 +1,136 @@
+{
+ "nome": "Diabo: atualizou, corrigiu um peso antes da primeira troca com a nuvem, e o peso volta sozinho ao valor velho",
+ "objetivo": "O app publicado não guarda a versão de comparação (nuvbase). Na 1ª troca depois de atualizar, no mesmo lugar com dois valores a nuvem ganha. Um PC só, internet lenta: a pessoa entra, corrige e a correção some. Rodar com --velha publicada. (Sem nadaSumiu: o KG 250,5 é digitado no teclado, e o livro do robô só conhece o 100 que foi corrigido.)",
+ "inicio": "2026-12-15T20:00:00-03:00",
+ "equipe": [
+  "TOBIAS",
+  "ROGERIO",
+  "KLEBER",
+  "CAMILO"
+ ],
+ "pcs": {
+  "sala": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 104.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 10,
+   "campo": "kg",
+   "valor": 100
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 15,
+   "loja": 1,
+   "valor": 5
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "sala",
+   "faz": "rede",
+   "atraso": 2500,
+   "nota": "internet lenta: 2,5 s por pedido"
+  },
+  {
+   "pc": "sala",
+   "faz": "atualizarApp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 140.5,
+   "nota": "corrige o peso"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 15,
+   "loja": 1,
+   "valor": 8,
+   "nota": "corrige os paletes"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.querySelector('[data-kg=\"10\"]');e.focus();e.select();return true})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "250,5",
+   "nota": "corrige o KG da loja 10 pelo teclado"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "String(S.peso.L1.H)==='140.5'&&M.exp.dias['2026-12-15'].L['10'].kg===250.5&&!NUV.base.dia||'a troca já tinha acontecido'",
+   "nota": "as três correções estão na tela"
+  },
+  {
+   "faz": "esperar",
+   "ms": 12000
+  },
+  {
+   "pc": "sala",
+   "faz": "rede",
+   "normal": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const v=[S.peso.L1.H,M.exp.dias['2026-12-15'].L['10'].kg,M.contagem['2026-12-15'].lojas['1'].pal].join(' / ');if(v!=='140.5 / 250.5 / 8')throw new Error('VOLTOU PARA '+v+'. BOTÃO CONFERIR: '+(document.getElementById('nuvPede').hidden?'escondido':'na tela')+'. AVISOS: '+window.__avisos.join(' // ')+'. CÓPIAS: '+(await bkListar()).map(c=>c.motivo).join(' | '));return true})()",
+   "nota": "peso / KG da loja 10 / paletes"
+  }
+ ]
+}

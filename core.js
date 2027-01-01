@@ -94,7 +94,7 @@ function turnoHoje() { const d = new Date(); if (d.getHours() < 6) d.setDate(d.g
 const RESP_PADRAO = (typeof window !== 'undefined' && window.NOX_RESP_TESTE) || 'Responsável';   // responsável da expedição em todas as folhas e relatórios
 function diaNovo() { return { turno: turnoHoje(), criado: Date.now(), turnoFixo: false, resp: (S && S.resp) || RESP_PADRAO, recs: [], dec: {}, peso: {}, emp: {}, fs: {}, mcTs: '' }; }
 /** O turno novo leva a marca dos que foram fechados antes dele: é como outro PC sabe que quem abriu este tinha visto o dele (F-545). */
-const turnosFechados = () => [S.criado || 0].concat(S.fechou || []).filter(Boolean).slice(0, 5);
+const turnosFechados = () => [S.criado || 0].concat(S.fechou || []).filter(Boolean).slice(0, 60);
 function cadNovo() {
   const banco = {};
   (window.SEMENTE_TARA || []).forEach(r => { const c = cod_(r[0]); (banco[c] = banco[c] || []).push({ prod: r[1], forn: r[2], cx: r[3] === null ? '' : r[3], pcs: r[4] === null ? '' : r[4], te: r[5] === null ? '' : r[5], data: r[6], lay: '', alt: '', kgcx: '' }); });
@@ -191,11 +191,13 @@ function saidaGuardar() {
 }
 /** Ao abrir: põe de volta só o que não chegou a ser gravado, no mesmo turno, e onde ninguém mexeu depois. */
 async function saidaVoltar() {
-  if (janelaParada || ARMAZ !== 'idb') return; SAIDA.gravado = { S: JSON.stringify(S), M: JSON.stringify(M) }; let g = null, n = 0; try { g = JSON.parse(localStorage.getItem(KEY_SAIDA)); } catch (e) {}
+  if (janelaParada || ARMAZ !== 'idb') return; SAIDA.gravado = { S: JSON.stringify(S), M: JSON.stringify(M) }; let g = null, n = 0; const fora = []; try { g = JSON.parse(localStorage.getItem(KEY_SAIDA)); } catch (e) {}
   if (g) { try { const b = g.x ? b64d(await segAbrir((await idbLer(['saida'])).saida)) : null, j = JSON.parse(g.x ? new TextDecoder().decode(saidaMistura(b64d(g.x), b)) : g.t);
-    if ((S.criado || 0) === j.criado) j.L.forEach(x => { const p = x.p.slice(1), k = p.pop(); const onde = x.p[0] === 'S' ? S : M; let o = p.reduce((q, c) => undoObj(q) ? q[c] : undefined, onde); const v = undoObj(o) ? o[k] : undefined; if (undoTxt(v) !== undoTxt(x.a) || undoTxt(v) === undoTxt(x.d)) return;
+    if ((S.criado || 0) === j.criado) j.L.forEach(x => { const p = x.p.slice(1), k = p.pop(); const onde = x.p[0] === 'S' ? S : M; let o = p.reduce((q, c) => undoObj(q) ? q[c] : undefined, onde); const v = undoObj(o) ? o[k] : undefined; if (undoTxt(v) === undoTxt(x.d)) return;
+      if (undoTxt(v) !== undoTxt(x.a)) { const t = typeof jtOnde === 'function' && !undoObj(x.d) ? jtOnde(x.p.join('/')) : ''; if (t) fora.push(t + ': ' + jtValor(x.d) + ' (agora está ' + jtValor(v) + ')'); return; }
       if (!undoObj(o)) { if (x.a !== undefined || x.d === undefined) return; o = p.reduce((q, c) => (q[c] = undoObj(q[c]) ? q[c] : {}), onde); } if (x.d === undefined) delete o[k]; else o[k] = x.d; n++; }); } catch (e) { console.warn('Saída:', e); } }
-  if (n) { salvarJa(); setTimeout(() => aviso('Recuperei o que estava sendo digitado quando o app fechou.'), 900); } else saidaTira();
+  if (n) salvarJa(); else saidaTira();
+  const diz = (n ? 'Recuperei o que estava sendo digitado quando o app fechou. ' : '') + (fora.length ? 'O app fechou antes de gravar ' + fora.slice(0, 3).join('; ') + '. Não pus de volta porque o lugar mudou depois. Confira.' : ''); if (diz) setTimeout(() => aviso(diz.trim(), fora.length ? 'bad' : undefined), 900);
   _gravando.then(saidaBloco).catch(e => console.warn('Saída:', e));
 }
 /** Bloco novo a cada abertura (serve uma vez só). */

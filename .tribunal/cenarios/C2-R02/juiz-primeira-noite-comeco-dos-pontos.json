@@ -1,0 +1,217 @@
+{
+ "nome": "Juiz: primeira noite, PC sem internet abre o turno 16 antes dos outros e mexe no começo da pontuação",
+ "objetivo": "F-536 com UM dia de folga. A sala atualizou no turno 15, e a pontuação por item vale desde 15/12. O ODAIR, num PC desligado desde ontem, já no app novo e sem internet, faz Novo dia e carrega o pedido do 16 antes dos outros. O começo da regra e os pontos do dia 15 não podem mudar. Rodar com --velha publicada.",
+ "inicio": "2026-12-15T20:00:00-03:00",
+ "equipe": [
+  "TOBIAS",
+  "ROGERIO",
+  "KLEBER",
+  "CAMILO",
+  "NEUSA",
+  "ODAIR"
+ ],
+ "pcs": {
+  "sala": {
+   "versao": "velha"
+  },
+  "exp": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "NEUSA",
+   "cargo": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "ODAIR",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrarPelaNuvem",
+   "quem": "NEUSA"
+  },
+  {
+   "pc": "exp",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3500
+  },
+  {
+   "pc": "exp",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 1,
+   "valor": "ROGERIO",
+   "campo": "cTot"
+  },
+  {
+   "pc": "exp",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 15,
+   "loja": 1,
+   "valor": 5
+  },
+  {
+   "faz": "esperar",
+   "ms": 3500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{for(let i=0;i<50;i++){const e=(((M.exp.dias['2026-12-15']||{}).L||{})['1']||{}).cTot,c=(((M.contagem||{})['2026-12-15']||{}).lojas||{})['1'];if(e==='ROGERIO'&&c&&String(c.pal)==='5')return true;await new Promise(r=>setTimeout(r,200))}return false})()",
+   "nota": "o que a NEUSA lançou no dia 15 chegou à sala"
+  },
+  {
+   "pc": "exp",
+   "faz": "fechar",
+   "nota": "NEUSA desliga o PC"
+  },
+  {
+   "pc": "sala",
+   "faz": "atualizarApp",
+   "nota": "publicada a versão nova; a sala atualiza primeiro"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 1,
+   "valor": "CAMILO",
+   "campo": "cTot",
+   "nota": "a CHEFE corrige o conferente"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 15,
+   "loja": 1,
+   "valor": 6,
+   "nota": "e os paletes"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "colab",
+   "loja": 1,
+   "valor": "KLEBER"
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{window.__p=JSON.stringify(pontosPeriodo([\"2026-12-15\"],{semBonus:true}).L.map(p=>p.nome+\" \"+p.pontos).sort());if(M.ptsItem.desde!==\"2026-12-15\")throw new Error(\"VEIO \"+JSON.stringify(M.ptsItem));return true})()",
+   "nota": "a regra por item vale desde 15/12"
+  },
+  {
+   "faz": "passar",
+   "horas": 24
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{window.__p=JSON.stringify(pontosPeriodo([\"2026-12-15\"],{semBonus:true}).L.map(p=>p.nome+\" \"+p.pontos).sort());return true})()",
+   "nota": "guarda os pontos do dia 15"
+  },
+  {
+   "pc": "exp",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "exp",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "exp",
+   "faz": "abrir",
+   "quem": "ODAIR"
+  },
+  {
+   "pc": "exp",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "exp",
+   "faz": "pedido",
+   "dia": 16
+  },
+  {
+   "pc": "exp",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 16,
+   "loja": 2,
+   "valor": "KLEBER 16"
+  },
+  {
+   "pc": "exp",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{if(M.ptsItem.desde!==\"2026-12-15\")throw new Error(\"VEIO \"+JSON.stringify(M.ptsItem));return true})()",
+   "nota": "o começo da pontuação por item continua 15/12"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=JSON.stringify(pontosPeriodo([\"2026-12-15\"],{semBonus:true}).L.map(p=>p.nome+\" \"+p.pontos).sort());if(v!==window.__p)throw new Error(\"antes \"+window.__p+\" agora \"+v);return true})()",
+   "nota": "os pontos do dia 15, já fechado"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "M.exp.dias[\"2026-12-15\"].L[\"1\"].cTot===\"CAMILO\"",
+   "nota": "conferente do dia 15 corrigido"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}
