@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T03:50:08.946Z",
+ "atualizado": "2027-01-01T03:54:46.804Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -28160,6 +28160,36 @@
    ],
    "detalhe": "Mesma causa do F-553, e já existe no app publicado (F-205). A pessoa conta os paletes do dia 14, outro PC faz Novo dia, a tela pula para o dia 15 com o cursor na mesma loja e o próximo número entra no dia 15.",
    "evidencia": ".tribunal/cenarios/C2-R02/contagem-pula-de-dia.json falha no 01a620c: dia 15 loja 2 = 7"
+  },
+  {
+   "id": "F-557",
+   "tipo": "falha",
+   "tela": "nuvem",
+   "titulo": "Backup de ontem restaurado no app velho sem internet: ao atualizar, o PC troca o turno aberto de toda a equipe pelo de ontem",
+   "severidade": "critica",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T03:54:46.632Z",
+   "atualizado": "2027-01-01T03:54:46.717Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:54:46.632Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T03:54:46.717Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "juntar.js jtSegue: turno aberto antes do da nuvem não é continuação dele; vai para a soma dos dois lados e o turno da equipe fica. Roteiro passa; teste de conta novo."
+    }
+   ],
+   "detalhe": "Nasceu da regra vista (base = retrato visto por último): turno mais antigo que o da nuvem era lido como turno novo aberto neste PC. O turno 15 saía da tela da sala e entrava o 14, com 157 linhas.",
+   "evidencia": ".tribunal/cenarios/C2-R02/backup-de-ontem-no-app-velho.json falha no 239d7fe"
   }
  ],
  "decisoes": [
@@ -72053,6 +72083,32 @@
     "obs": ""
    },
    "atualizado": "2027-01-01T03:50:08.945Z"
+  },
+  {
+   "id": "T-795",
+   "nome": "Backup de ontem restaurado no app velho sem internet não troca o turno aberto da equipe",
+   "tela": "nuvem",
+   "cenario": ".tribunal/cenarios/C2-R02/backup-de-ontem-no-app-velho.json",
+   "criado": "2027-01-01T03:54:46.803Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T03:54:46.803Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": ""
+    }
+   ],
+   "achados": [
+    "F-557"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": ""
+   },
+   "atualizado": "2027-01-01T03:54:46.803Z"
   }
  ],
  "teclado": {

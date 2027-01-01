@@ -136,7 +136,7 @@ function jtTaras(m, t, v, C) {
 function jtFaltam(b, t, menos) { const B = jtDias(b), T = jtDias(t); let n = 0; Object.keys(B).forEach(k => { const s = new Set(T[k]); n += B[k].filter(d => !s.has(d) && (menos || []).indexOf(jtIso(d)) < 0).length; }); return n; }
 /** O que está neste PC (m) veio mesmo de b? Se falta muita coisa de b, não foi a pessoa que apagou uma a uma: é um backup antigo restaurado no app velho, e então os dois lados somam (F-551). */
 function jtSegue(k, m, b) {
-  if (!jtObj(m) || !jtObj(b)) return false; if (k === 'dia') return (m.criado || 0) !== (b.criado || 0) || jtFolhas(m) + 3 >= jtFolhas(b);
+  if (!jtObj(m) || !jtObj(b)) return false; if (k === 'dia') { const cM = m.criado || 0, cB = b.criado || 0; return cM !== cB ? cM > cB : jtFolhas(m) + 3 >= jtFolhas(b); }   // turno aberto antes do da nuvem não é a continuação dele
   return !jtFaltam(b, m) && jtFolhas(m) + 10 >= jtFolhas(b);
 }
 const jtFolhas = v => jtObj(v) ? Object.values(v).reduce((a, x) => a + jtFolhas(x), 0) : Array.isArray(v) ? v.length : v === undefined || v === null || v === '' ? 0 : 1;

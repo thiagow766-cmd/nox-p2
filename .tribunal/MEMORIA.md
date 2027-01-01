@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 00:50 · app v0.29.46 · ciclo 2 · 580 achado(s), 41 decisão(ões), 794 teste(s) salvos
+Atualizada em 01/01/2027, 00:54 · app v0.29.46 · ciclo 2 · 581 achado(s), 41 decisão(ões), 795 teste(s) salvos
 
 ## Onde paramos
 
@@ -10,7 +10,7 @@ Atualizada em 01/01/2027, 00:50 · app v0.29.46 · ciclo 2 · 580 achado(s), 41 
 - **Última fechada:** C2-R01 · Reteste da v0.29.41 às cegas e dos consertos. A perda do turno ao sair na tela de entrar foi publicada na v0.29.42; as outras correções (v0.29.43 e v0.29.44) estão na branch de trabalho, à espera do dono. Bateria: 607 de 633 passam; 23 falhas já registradas no app.
 - **Rodadas do Tribunal no ciclo:** 1 de 10 · próxima: R02 (Pedidos de atacado + Empilhador + Separação das lojas)
 
-## Corrigidos aguardando re-teste (159)
+## Corrigidos aguardando re-teste (160)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -37,6 +37,7 @@ Atualizada em 01/01/2027, 00:50 · app v0.29.46 · ciclo 2 · 580 achado(s), 41 
 | F-254 | crítica | Histórico de dias | não funciona como deveria | Backup: Ctrl+Z depois de restaurar uma cópia volta o turno mas não o Histórico de dias — o dia fechado some do resumo e deixa de ser protegido | corrigido | C1-R09 |
 | F-551 | crítica | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Dia da atualização: o PC que atualiza no meio do turno apaga de TODOS os PCs o que a equipe lançou no app novo enquanto ele estava no velho (5 lançamentos somem, sem cópia e sem aviso) | corrigido | C2-R02 |
 | F-554 | crítica | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Dia da atualização: se a sala corrige e fecha, e outro PC atualiza DEPOIS da correção, um PC ainda no app velho desfaz a correção em todos (140,5 volta a 104,5), sem aviso e com o Conferir escondido (F-549 consertado só pela metade) | corrigido | C2-R02 |
+| F-557 | crítica | nuvem | não funciona como deveria | Backup de ontem restaurado no app velho sem internet: ao atualizar, o PC troca o turno aberto de toda a equipe pelo de ontem | corrigido | C2-R02 |
 | F-007 | alta | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 6,5 caixas por camada e 77 camadas são gravados sem aviso, a linha some da lista na hora e o número errado passa a valer na Triagem | corrigido | C1-R01 |
 | F-023 | alta | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | Ctrl+Z não tem volta e não diz o que desfez: um Ctrl+Z a mais apagou o pedido importado inteiro (157 linhas) e o Ctrl+Y não traz de volta | corrigido | C1-R01 |
 | F-037 | alta | Triagem | não funciona como deveria | Triagem: mudar só as Camadas (ou só as Cx por camada) de um produto que já tem amarração não vale — o campo volta ao número antigo e os pallets seguem com a amarração velha | corrigido | C1-R01 |
@@ -1471,6 +1472,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-792 | Expedição | Diabo 2: o KG de ontem não cai em hoje quando o turno troca em outro PC | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/diabo2-expedicao-pula-de-dia.json |
 | T-793 | nuvem | Diabo 2: volta ao valor antigo pelo app velho aparece em Conferir | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/diabo2-volta-ao-antigo-pelo-app-velho.json |
 | T-794 | nuvem | Diabo 2: dois PCs novos e um antigo, a correção fica e não há vai e volta | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/diabo2-dois-novos-e-um-antigo.json |
+| T-795 | nuvem | Backup de ontem restaurado no app velho sem internet não troca o turno aberto da equipe | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/backup-de-ontem-no-app-velho.json |
 
 ## Teclado por tela (nota 0 a 5)
 
