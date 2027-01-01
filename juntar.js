@@ -81,10 +81,11 @@ function jtBuracos(C) {
   L.forEach(x => { const g = jtAssunto(x.p); G[g] = (G[g] || 0) + (x.n || 1); });
   Object.keys(G).forEach(g => jtFrase(C, g === 'Pedido' ? 'Pedido: ' + jtN(G[g], 'linha que um PC tinha tirado voltou', 'linhas que um PC tinha tirado voltaram') + '. Se saiu um PDF novo, importe de novo.' : g + ': ' + jtN(G[g], 'lugar que um PC não tinha voltou', 'lugares que um PC não tinha voltaram') + ' da nuvem. Se alguém apagou de propósito, apague de novo.'));
 }
-/** Número que ficou contra o de uma versão atrasada do app antigo: até 10, um por um; mais que isso, uma linha por assunto (um PC parado há dias manda tudo de uma vez). */
+/** Número que ficou contra o de uma versão atrasada do app antigo: uma linha para cada, com os dois valores. A lista vai pela nuvem e é lida em todos os PCs: nada de "deste PC" no texto (F-576).
+    O que passa de 150 (a lista guarda 200) vira uma frase por assunto. */
 function jtDuvida(C) {
-  const L = C.duvida.filter(x => jtOnde(x.p)), G = {}; if (L.length <= 10) { L.forEach(x => C.disputas.push(x)); return; } L.forEach(x => { const g = jtAssunto(x.p); G[g] = (G[g] || 0) + 1; });
-  Object.keys(G).forEach(g => jtFrase(C, g + ': ' + jtN(G[g], 'lugar veio', 'lugares vieram') + ' com outro valor de um PC com o app desatualizado. Ficou o valor deste PC; o outro está nas cópias (Cadastros → Backup).'));
+  const L = C.duvida.filter(x => jtOnde(x.p)), G = {}; L.slice(0, 150).forEach(x => C.disputas.push(x)); L.slice(150).forEach(x => { const g = jtAssunto(x.p); G[g] = (G[g] || 0) + 1; });
+  Object.keys(G).forEach(g => jtFrase(C, g + ': mais ' + jtN(G[g], 'lugar tinha', 'lugares tinham') + ' outro valor num PC com o app desatualizado, que não entrou. Ele está nas cópias do PC que juntou os dois (Cadastros → Backup).'));
 }
 const jtN = (n, um, mais) => n + ' ' + (n === 1 ? um : mais), jtFrase = (C, t) => C.disputas.push({ p: 'N/' + t, so: true });
 const jtAssunto = p => { const [r, a, b, c] = p.split('/'), dia = d => jtIso(d) ? ' ' + br(d).slice(0, 5) : ''; return r === 'S' ? { recs: 'Pedido', peso: 'Pesagem' }[a] || 'Separação e nomes do turno' : a === 'exp' ? 'Expedição' + dia(c) : a === 'contagem' ? 'Contagem' + dia(b) : a === 'banco' ? 'Tara' : 'Cadastros'; };
@@ -218,7 +219,8 @@ function jtCaminhoes(b, m, t, p, C) {
   const semVer = i => !C.confia && C.temBase && C.comVelho && !(C.antes && C.antes(p + '/' + i + '/cam', t[i].cam));
   const mudou = (x, y) => tem(x) && tem(y) && cam(x) !== cam(y) && String(x.lojas || '') !== String(y.lojas || ''), outro = i => tem(m[i]) && tem(t[i]) && !jtIgual(m[i], t[i]) && ((mudou(m[i], b[i]) && !jtIgual(t[i], b[i])) || (mudou(t[i], b[i]) && (!jtIgual(m[i], b[i]) || semVer(i))));   // um tirou o caminhão e pôs outro no lugar, o outro mexeu no que estava: são dois caminhões. Só a placa corrigida continua o mesmo
   // um limpou o lugar e o outro mexeu no caminhão: fica o caminhão inteiro, não só o campo mexido (F-574)
-  const inteiro = i => { if (tem(m[i]) === tem(t[i])) return null; const x = tem(m[i]) ? m[i] : t[i], ja = k => !!C.antes && C.antes(p + '/' + i + '/' + k, x[k]); if (x === t[i] && x.cam && x.lojas && ja('cam') !== ja('lojas')) return x; if (!tem(b[i])) return tem(m[i]) ? x : null; if (jtIgual(x, b[i]) || (x === t[i] && !C.confia)) return null; C.disputas.push({ p: p + '/' + i + '/lojas', ficou: x.lojas, saiu: '' }); return x; };
+  const inteiro = i => { if (tem(m[i]) === tem(t[i])) return null; const x = tem(m[i]) ? m[i] : t[i], ja = k => !!C.antes && C.antes(p + '/' + i + '/' + k, x[k]); if (x === t[i] && x.cam && x.lojas && ja('cam') !== ja('lojas')) return x; if (!tem(b[i])) return tem(m[i]) ? x : null; if (x === m[i] && !C.confia && !C.primeira) return x;   // linha em branco que o app antigo mandou não tira o caminhão: como o peso que falta lá, fica o daqui
+    if (jtIgual(x, b[i]) || (x === t[i] && !C.confia)) return null; C.disputas.push({ p: p + '/' + i + '/lojas', ficou: x.lojas, saiu: '' }); return x; };
   const r = [], sobra = [], tem = x => !!x && [x.cam, x.lojas].some(y => String(y || '').trim()), cam = x => String(x.cam || '').replace(/\W/g, '').toUpperCase();
   for (let i = 0; i < Math.max(m.length, t.length); i++) { const novo = !tem(b[i]) && tem(m[i]) && tem(t[i]) && !jtIgual(m[i], t[i]) && !(cam(m[i]) && cam(m[i]) === cam(t[i])) || outro(i); if (novo) { sobra.push(m[i]); if (tem(b[i]) && jtIgual(m[i], b[i])) C.disputas.push({ p: p + '/' + i + '/lojas', ficou: t[i].cam + ' e ' + m[i].cam, saiu: '' }); } if (novo && jtVeDeNovo(C)) jtVoltou(t[i], p + '/' + i, C); const v = novo ? t[i] : inteiro(i) || jtUm(b[i], m[i], t[i], p + '/' + i, C); if (v !== undefined) r.push(v); }
   sobra.filter(x => !r.some(y => jtIgual(x, y))).forEach(x => { const k = r.findIndex(y => !tem(y)); if (k >= 0) r[k] = x; else r.push(x); });

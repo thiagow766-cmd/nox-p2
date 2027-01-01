@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T11:37:25.128Z",
+ "atualizado": "2027-01-01T11:43:37.438Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -29211,11 +29211,11 @@
    "tela": "geral",
    "titulo": "Conferir diz \"Ficou o valor deste PC; o outro está nas cópias\" num PC em que ficou o valor do outro e não há cópia",
    "severidade": "alta",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T11:37:23.575Z",
-   "atualizado": "2027-01-01T11:37:23.761Z",
+   "atualizado": "2027-01-01T11:43:37.347Z",
    "historico": [
     {
      "quando": "2027-01-01T11:37:23.575Z",
@@ -29230,6 +29230,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "Reproduzido 2 de 2 no f379b7a. Nasceu com a frase por assunto do F-574. Alta: há aviso, mas ele diz o contrário do que aconteceu a quem fez as correções."
+    },
+    {
+     "quando": "2027-01-01T11:43:37.347Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Conferir lista um por um, com os dois valores, que valem em qualquer PC (até 150; o resto vira uma frase que não fala em 'este PC'). T-865 passa 1 de 1. Achado junto pela simulação: linha de caminhão em branco do app antigo tirava o caminhão da viagem, com aviso; agora não tira. 2.000 noites novas: 26 com erro, 0 lançamento sumido calado."
     }
    ],
    "ref": [
@@ -29251,7 +29259,7 @@
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T11:37:23.673Z",
-   "atualizado": "2027-01-01T11:37:23.850Z",
+   "atualizado": "2027-01-01T11:43:37.437Z",
    "historico": [
     {
      "quando": "2027-01-01T11:37:23.673Z",
@@ -29266,6 +29274,12 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "Reproduzido 2 de 2 no f379b7a e 1 de 1 no 3c7982b: não é regressão. Média, como o F-575: nada some, falta aviso, e exige PC recém-entrado sozinho com outro parado no app antigo. Não precisa segurar a versão."
+    },
+    {
+     "quando": "2027-01-01T11:43:37.437Z",
+     "status": "aberto",
+     "por": "claude",
+     "nota": "Limite conhecido, aceito pelo Juiz para não segurar a versão: só acontece com PC no app antigo ligado e um PC recém-entrado sozinho. Uma frase como a do F-575 avisaria a cada lançamento do PC antigo naquele dia, e aviso demais ensina a ignorar. Acaba quando todos atualizarem."
     }
    ],
    "ref": [
