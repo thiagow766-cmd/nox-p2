@@ -1,0 +1,65 @@
+{
+ "nome": "Juiz: versão nova sai com a senha pela metade",
+ "objetivo": "Na tela de senha vazia o app atualiza na hora. Com letras já digitadas tem de esperar e não apagar nada. O cursor já começa na senha; focar só garante.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "travar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 800
+  },
+  {
+   "faz": "publicar",
+   "prazo": 0
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#segS",
+   "nota": "o cursor já começa na senha; focar só garante"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "senh"
+  },
+  {
+   "faz": "esperar",
+   "ms": 9000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.getElementById('segS');return !VERS.fora&&e&&e.value==='senh'&&document.activeElement===e?true:'fora='+VERS.fora+' senha com '+(e?e.value.length:'sem campo')+' letras'})()",
+   "nota": "quem está digitando a senha não perde o que digitou"
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "nome": "Juiz: depois de atualizar, o cursor volta ao campo em que a pessoa estava",
+ "objetivo": "A pessoa lança um peso, aperta Tab e para. O app atualiza nessa hora. Depois da senha o cursor tem de estar no mesmo campo, como acontece quando a tela trava (F-263). focar leva ao primeiro campo: a navegação até lá não é o que se testa.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "peso"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#v-peso [data-pk][data-col=\"H\"]",
+   "nota": "chegar ao campo não é o que se testa"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "9"
+  },
+  {
+   "faz": "esperar",
+   "ms": 150
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "8"
+  },
+  {
+   "faz": "esperar",
+   "ms": 150
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": ","
+  },
+  {
+   "faz": "esperar",
+   "ms": 150
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "4"
+  },
+  {
+   "faz": "esperar",
+   "ms": 150
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "5"
+  },
+  {
+   "faz": "esperar",
+   "ms": 150
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "faz": "esperar",
+   "ms": 400
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const a=document.activeElement;if(!a.closest('#v-peso'))return 'cursor em '+a.tagName;sessionStorage.setItem('__onde',chaveDe(a));return true})()",
+   "nota": "o cursor está no campo seguinte"
+  },
+  {
+   "faz": "publicar",
+   "prazo": 4000
+  },
+  {
+   "pc": "sala",
+   "faz": "voltarAtualizado"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "Object.values(S.peso).some(r=>Number(r.H)===98.45)?true:JSON.stringify(S.peso).slice(0,200)",
+   "espera": 4000,
+   "nota": "o peso ficou"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const a=document.activeElement,o=sessionStorage.getItem('__onde');return a.matches(o)?true:'era '+o+'; ficou em '+a.tagName+'#'+a.id+' '+(a.className||'')})()",
+   "espera": 3000,
+   "nota": "depois da senha, o cursor volta ao campo em que a pessoa estava (F-263)"
+  }
+ ]
+}

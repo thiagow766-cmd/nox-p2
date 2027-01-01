@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 18:38 · app v0.29.46 · ciclo 2 · 636 achado(s), 49 decisão(ões), 930 teste(s) salvos
+Atualizada em 01/01/2027, 19:21 · app v0.29.46 · ciclo 2 · 640 achado(s), 49 decisão(ões), 933 teste(s) salvos
 
 ## Onde paramos
 
@@ -10,7 +10,7 @@ Atualizada em 01/01/2027, 18:38 · app v0.29.46 · ciclo 2 · 636 achado(s), 49 
 - **Última fechada:** C2-R01 · Reteste da v0.29.41 às cegas e dos consertos. A perda do turno ao sair na tela de entrar foi publicada na v0.29.42; as outras correções (v0.29.43 e v0.29.44) estão na branch de trabalho, à espera do dono. Bateria: 607 de 633 passam; 23 falhas já registradas no app.
 - **Rodadas do Tribunal no ciclo:** 1 de 10 · próxima: R02 (Pedidos de atacado + Empilhador + Separação das lojas)
 
-## Corrigidos aguardando re-teste (163)
+## Corrigidos aguardando re-teste (154)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -54,11 +54,6 @@ Atualizada em 01/01/2027, 18:38 · app v0.29.46 · ciclo 2 · 636 achado(s), 49 
 | F-281 | alta | Triagem | não funciona como deveria | Pedido que chega depois do Novo dia na mesma data apaga os pontos do dia fechado (ajudante, quem desceu, pallets) | corrigido | C1-R11 |
 | F-285 | alta | Médias de caixa | não funciona como deveria | Médias: Corrigir aceita valor absurdo (2540 kg) ou líquido maior que a caixa cheia (250 > 23) e grava sem avisar | corrigido | C1-R11 |
 | F-293 | alta | Pesagem | não funciona como deveria | Memória: o atalho do lote suspeito leva ao Peso bruto sem selecionar o valor, e o número certo digitado por cima se junta ao errado | corrigido | C1-R11 |
-| F-591 | alta | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | Trava de versão: a nuvem recusa gravação de PC com o app desatualizado, e ele avisa para atualizar | corrigido | C2-R02 |
-| F-604 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Trava de versão: a internet cai com o Wi-Fi ligado, e o PC fica fora do ar até ela voltar | corrigido | C2-R02 |
-| F-605 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Trava de versão: a internet volta sem o navegador avisar, e o PC desatualizado manda para a nuvem antes de conferir a versão | corrigido | C2-R02 |
-| F-606 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Trava de versão: site com o index.html novo e outros arquivos ainda velhos deixa o PC com versões misturadas, dizendo que atualizou | corrigido | C2-R02 |
-| F-607 | alta | Triagem | não funciona como deveria | Trava de versão: o app sai do ar no meio da importação dos PDFs, e o pedido fica incompleto sem aviso | corrigido | C2-R02 |
 | F-008 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: número com letra ('1o', '12 cx') é descartado sem aviso — e, se o campo já tinha número, o número gravado no Banco de tara é apagado | corrigido | C1-R01 |
 | F-009 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: a coluna 'Cx por pallet' nunca mostra número — a linha sai da lista no instante em que Cx/camada e Camadas ficam preenchidas, e quem digitou não vê o resultado | corrigido | C1-R01 |
 | F-010 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 'do pedido de hoje' não reconhece produto de hoje que está no Banco de tara com outro código — com o pedido de exemplo o bloco diz 2, mas são 7 linhas (Contra Filé da Frigotil e Picanha da Bordon ficam fora) | corrigido | C1-R01 |
@@ -147,9 +142,6 @@ Atualizada em 01/01/2027, 18:38 · app v0.29.46 · ciclo 2 · 636 achado(s), 49 
 | F-513 | média | Folhas e PDFs | navegação por teclado | Folhas: o quadro 'Ficou de fora' entrou entre a escolha da loja e o Baixar; loja, Tab, Enter leva à Triagem em vez de baixar | corrigido | C2-R02 |
 | F-515 | média | Folhas e PDFs | navegação por teclado | Folhas: o quadro 'Ficou de fora' entrou entre 'Baixar PDF do dia' e 'Identificação do turno', e o Enter de costume levava à Triagem | corrigido | C2-R02 |
 | F-516 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Clicar num botão logo depois de digitar num campo não fazia nada: a tela era redesenhada no meio do clique | corrigido | C2-R02 |
-| F-608 | média | Expedição | não funciona como deveria | Trava de versão: o texto que só grava no botão some aos 60 segundos, sem os 5 minutos | corrigido | C2-R02 |
-| F-609 | média | Segurança e login | não funciona como deveria | Trava de versão: recarrega no meio do código de recuperação, sem faixa nem espera | corrigido | C2-R02 |
-| F-610 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Trava de versão: janela fechada pelo limite de 5 minutos não deixa aviso do que se perdeu | corrigido | C2-R02 |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | corrigido | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | corrigido | C1-R01 |
 | F-022 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | layout / visual | Caminho no alto mostra pedaço do contador do menu: 'Turno / Empilhador 0/' e 'Turno / Pesagem 0/' | corrigido | C1-R01 |
@@ -176,7 +168,6 @@ Atualizada em 01/01/2027, 18:38 · app v0.29.46 · ciclo 2 · 636 achado(s), 49 
 | F-299 | baixa | Segurança e login | não funciona como deveria | Tela travada pelo Alt+L diz 'Ficou 15 minutos sem uso', mesmo tendo sido travada na hora | corrigido | C1-R11 |
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
 | F-489 | baixa | Pesagem | não funciona como deveria | Pesagem: com Enter rápido ou segurado, o aviso de erro vai juntando "Agora: Loja destino 2. Agora: Loja destino 3…" e não sai da tela | corrigido | C2-R01 |
-| F-611 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Trava de versão: gravação lenta vira "não está conseguindo guardar", e o PC não tenta atualizar de novo sozinho | corrigido | C2-R02 |
 
 ## A validar pelo Juiz (11)
 
@@ -194,7 +185,7 @@ Atualizada em 01/01/2027, 18:38 · app v0.29.46 · ciclo 2 · 636 achado(s), 49 
 | F-532 | média | Separação das lojas | acréscimo para ficar mais eficiente | Separação: dois PCs marcam pessoas diferentes na mesma loja ao mesmo tempo e só um nome fica; o outro separador fica sem ponto até alguém abrir o Conferir | a-validar | C2-R02 |
 | F-541 | média | Painel do dia | acréscimo para ficar mais eficiente | Avisar que o turno aberto é de dias atrás quando o PC volta de uma folga sem internet | a-validar | C2-R02 |
 
-## Abertos (19)
+## Abertos (23)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -212,13 +203,17 @@ Atualizada em 01/01/2027, 18:38 · app v0.29.46 · ciclo 2 · 636 achado(s), 49 
 | F-577 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Peso apagado volta sem aviso num PC que acabou de entrar pela nuvem, quando um PC parado no app antigo manda tudo | aberto | C2-R02 |
 | F-582 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Apagado no app antigo volta sem aviso quando os PCs novos ligados acabaram de recarregar (F5) ou de entrar pela nuvem | aberto | C2-R02 |
 | F-600 | média | Expedição | não funciona como deveria | Pontos: loja com parte dos itens anotada dá ao conferente de unidades só os itens anotados | aberto | C2-R02 |
+| F-612 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Depois de atualizar, o cursor não volta ao campo em que a pessoa estava | aberto | C2-R02 |
+| F-613 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Cópia do app que entrou com um arquivo velho fica assim até a próxima versão | aberto | C2-R02 |
+| F-614 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Da versão publicada hoje para esta, com internet lenta, dois F5 seguidos ainda deixam versões misturadas | aberto | C2-R02 |
 | F-127 | baixa | Memória de cálculo | ideia de teste | Memória em Word: conferir no Word de verdade loja com mais de 10 lotes (quebra de página e legenda) | aberto | C1-R03 |
 | F-174 | baixa | Expedição | ideia de teste | Testar: trazer de volta pelo app a planilha que o próprio app gerou | aberto | C1-R05 |
 | F-588 | baixa | Controle de pedidos | não funciona como deveria | Simulação da data corrigida: linhas do Controle de pedidos faltam no dia certo em poucas noites | aberto | C2-R02 |
 | F-590 | baixa | Contagem de paletes | não funciona como deveria | Contagem: dois caminhões no mesmo lugar da viagem, um deles de um PC no app antigo: fica um só na tela e o outro vai para Conferir | aberto | C2-R02 |
 | F-601 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Máquina lenta e digitação sem pausa: a nuvem pode não entrar nem mandar enquanto a pessoa digita, porque o limite de 90 s recomeça | aberto | C2-R02 |
+| F-615 | baixa | Banco de tara e paletização | não funciona como deveria | Restaurar uma cópia da lista pode ser cortado pela saída do ar, sem aviso | aberto | C2-R02 |
 
-## Verificados (corrigidos e re-testados) (401)
+## Verificados (corrigidos e re-testados) (410)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -415,10 +410,15 @@ Atualizada em 01/01/2027, 18:38 · app v0.29.46 · ciclo 2 · 636 achado(s), 49 
 | F-579 | alta | Pesagem | não funciona como deveria | Pesagem: peso apagado por quem está no app antigo volta em todos os PCs, sem aviso, mesmo com todos ligados | verificado | C2-R02 |
 | F-586 | alta | Pesagem | não funciona como deveria | Pallet contado duas vezes: janela dos pallets aberta enquanto outro PC importa outra transferência do mesmo produto | verificado | C2-R02 |
 | F-587 | alta | Pesagem | não funciona como deveria | Caixa branca em todas as lojas tira o peso do lote que outro PC pesou com a janela aberta | verificado | C2-R02 |
+| F-591 | alta | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | Trava de versão: a nuvem recusa gravação de PC com o app desatualizado, e ele avisa para atualizar | verificado | C2-R02 |
 | F-597 | alta | Pesagem | não funciona como deveria | Número parado pela metade por mais de 90 s: a nuvem grava a metade, tira o cursor e o resto some (98,45 vira 98) | verificado | C2-R02 |
 | F-598 | alta | Pesagem | não funciona como deveria | Número parado pela metade e data do turno corrigida em outro PC: o campo volta sem a vírgula e 98,45 vira 9845 | verificado | C2-R02 |
 | F-602 | alta | Expedição | não funciona como deveria | Lançar por colaborador: a mudança de outro PC troca a pessoa escolhida e deixa o texto pronto, e os itens vão para o nome errado | verificado | C2-R02 |
 | F-603 | alta | Triagem | não funciona como deveria | Triagem: ajuste em lote com uma loja escolhida volta para 'todas' depois do primeiro ajuste, e o segundo vai para todas as lojas | verificado | C2-R02 |
+| F-604 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Trava de versão: a internet cai com o Wi-Fi ligado, e o PC fica fora do ar até ela voltar | verificado | C2-R02 |
+| F-605 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Trava de versão: a internet volta sem o navegador avisar, e o PC desatualizado manda para a nuvem antes de conferir a versão | verificado | C2-R02 |
+| F-606 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Trava de versão: site com o index.html novo e outros arquivos ainda velhos deixa o PC com versões misturadas, dizendo que atualizou | verificado | C2-R02 |
+| F-607 | alta | Triagem | não funciona como deveria | Trava de versão: o app sai do ar no meio da importação dos PDFs, e o pedido fica incompleto sem aviso | verificado | C2-R02 |
 | F-002 | média | Pesagem | não funciona como deveria | Pesagem: número inválido em Qtd cxs é descartado em silêncio (sem aviso) e o app volta ao valor da Triagem | verificado | - |
 | F-004 | média | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Depois de abrir uma tela pela busca rápida (Ctrl+K → Enter) o foco volta para o começo da página; o Tab seguinte cai no menu e um Enter ali abre outra tela | verificado | - |
 | F-006 | média | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Painel do dia, Empilhador (Unitário) e Expedição: depois de editar um campo e apertar Tab, o cursor se perde e o próximo Tab começa do menu | verificado | - |
@@ -567,6 +567,9 @@ Atualizada em 01/01/2027, 18:38 · app v0.29.46 · ciclo 2 · 636 achado(s), 49 
 | F-593 | média | Pesagem | não funciona como deveria | Peso apagado volta sem aviso quando outro PC importa mais uma transferência do mesmo lote | verificado | C2-R02 |
 | F-595 | média | Separação das lojas | não funciona como deveria | Pontos: um item anotado faz a loja contar como anotada, e os itens sem nome dão pallet a quem sobrou | verificado | C2-R02 |
 | F-599 | média | Expedição | não funciona como deveria | Lista da equipe: nome digitado e parado mais de 90 s some ao sair do campo, e o Salvar diz que salvou | verificado | C2-R02 |
+| F-608 | média | Expedição | não funciona como deveria | Trava de versão: o texto que só grava no botão some aos 60 segundos, sem os 5 minutos | verificado | C2-R02 |
+| F-609 | média | Segurança e login | não funciona como deveria | Trava de versão: recarrega no meio do código de recuperação, sem faixa nem espera | verificado | C2-R02 |
+| F-610 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Trava de versão: janela fechada pelo limite de 5 minutos não deixa aviso do que se perdeu | verificado | C2-R02 |
 | F-005 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Esc não desfaz o que foi digitado no campo (Pesagem) | verificado | - |
 | F-052 | baixa | Triagem | layout / visual | Triagem: o botão 'Nunca separar' de cada cartão cai numa linha sozinho, embaixo da caixinha de marcar e com o visual padrão do navegador; cada cartão fica uns 40 px mais alto | verificado | C1-R01 |
 | F-069 | baixa | Pedidos de atacado | layout / visual | Pedidos de atacado: o campo Cód. interno é estreito e corta o código de 13 dígitos ('78900000000…') — para conferir o código é preciso entrar no campo e andar com as setas | verificado | C1-R02 |
@@ -623,6 +626,7 @@ Atualizada em 01/01/2027, 18:38 · app v0.29.46 · ciclo 2 · 636 achado(s), 49 
 | F-533 | baixa | Separação das lojas | navegação por teclado | Separação: digitar 'Loja 3' no filtro Loja para na loja 1; só as setas escolhem a loja certa | verificado | C2-R02 |
 | F-563 | baixa | Expedição | não funciona como deveria | Faixa 'O turno passou para': aparece para outra pessoa que entrou no mesmo PC, e presa no alto cobre o campo ao subir com a seta | verificado | C2-R02 |
 | F-594 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Enquanto a janela está aberta com mudança esperando, o que este PC já tinha lançado também não sobe | verificado | C2-R02 |
+| F-611 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Trava de versão: gravação lenta vira "não está conseguindo guardar", e o PC não tenta atualizar de novo sozinho | verificado | C2-R02 |
 
 ## Decididos (o usuário escolheu manter) (6)
 
@@ -1664,13 +1668,16 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-921 | Contagem de paletes | Loja do crachá e dia da memória escolhidos, com mudança de outro PC chegando | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/escolha-lida-no-botao-e-a-nuvem-chega.json |
 | T-922 | Triagem | Juiz: ajuste em lote com uma loja escolhida, no meio de outras ações | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-ajuste-em-lote-a-loja-continua-escolhida.json |
 | T-923 | Pesagem | Sai versão nova com a pessoa no meio de um número | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/versao-nova-com-numero-pela-metade.json |
-| T-924 | Pesagem | Sai versão nova com uma janela aberta | passou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/versao-nova-com-janela-aberta.json |
-| T-925 | App inteiro (menu, barra de cima, busca, login, tema) | Sai versão nova com um PC sem internet | passou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/versao-nova-e-um-pc-sem-internet.json |
-| T-926 | Segurança e login | Sai versão nova com um PC na tela de senha e outro sem senha | passou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/versao-nova-na-tela-de-senha-e-sem-login.json |
-| T-927 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a internet cai com o Wi-Fi ligado logo depois do aviso de versão nova | falhou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/juiz-trava-internet-cai-com-o-wifi-ligado.json |
-| T-928 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a internet volta sem o navegador avisar, e o PC está na versão velha | falhou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/juiz-trava-wifi-sem-internet-que-volta.json |
-| T-929 | Expedição | Juiz: versão nova sai com um nome escrito na lista da equipe e ainda não salvo | falhou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-trava-e-a-lista-da-equipe-sem-salvar.json |
-| T-930 | Segurança e login | Juiz: versão nova sai com a pessoa digitando o código de recuperação | falhou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-trava-no-meio-do-codigo-de-recuperacao.json |
+| T-924 | Pesagem | Sai versão nova com uma janela aberta | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/versao-nova-com-janela-aberta.json |
+| T-925 | App inteiro (menu, barra de cima, busca, login, tema) | Sai versão nova com um PC sem internet | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/versao-nova-e-um-pc-sem-internet.json |
+| T-926 | Segurança e login | Sai versão nova com um PC na tela de senha e outro sem senha | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/versao-nova-na-tela-de-senha-e-sem-login.json |
+| T-927 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a internet cai com o Wi-Fi ligado logo depois do aviso de versão nova | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-trava-internet-cai-com-o-wifi-ligado.json |
+| T-928 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a internet volta sem o navegador avisar, e o PC está na versão velha | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-trava-wifi-sem-internet-que-volta.json |
+| T-929 | Expedição | Juiz: versão nova sai com um nome escrito na lista da equipe e ainda não salvo | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-trava-e-a-lista-da-equipe-sem-salvar.json |
+| T-930 | Segurança e login | Juiz: versão nova sai com a pessoa digitando o código de recuperação | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-trava-no-meio-do-codigo-de-recuperacao.json |
+| T-931 | Pesagem | Juiz: depois de atualizar, o cursor volta ao campo em que a pessoa estava | falhou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-trava-cursor-volta-ao-campo.json |
+| T-932 | Segurança e login | Juiz: versão nova sai com a senha pela metade | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-trava-senha-pela-metade.json |
+| T-933 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a versão nova não chega, os dois PCs lançam sem nuvem e depois atualizam | passou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/juiz-trava-versao-que-nao-chega.json |
 
 ## Teclado por tela (nota 0 a 5)
 
