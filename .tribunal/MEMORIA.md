@@ -2,13 +2,12 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 19:54 · app v0.29.46 · ciclo 2 · 643 achado(s), 49 decisão(ões), 933 teste(s) salvos
+Atualizada em 01/01/2027, 20:51 · app v0.29.46 · ciclo 2 · 643 achado(s), 49 decisão(ões), 933 teste(s) salvos
 
 ## Onde paramos
 
-- **Rodada aberta:** C2-R02 · turno com a equipe: vários computadores, nuvem, Drive, app desatualizado e pontuação (começou 27/12/2026, 09:02)
-- **Última fechada:** C2-R01 · Reteste da v0.29.41 às cegas e dos consertos. A perda do turno ao sair na tela de entrar foi publicada na v0.29.42; as outras correções (v0.29.43 e v0.29.44) estão na branch de trabalho, à espera do dono. Bateria: 607 de 633 passam; 23 falhas já registradas no app.
-- **Rodadas do Tribunal no ciclo:** 1 de 10 · próxima: R02 (Pedidos de atacado + Empilhador + Separação das lojas)
+- **Última fechada:** C2-R02 · Turno com a equipe em vários PCs, nuvem, Drive e app desatualizado. Consertadas as perdas de dados achadas, feita a pontuação por item e a trava de versão (F-534 a F-616). O Juiz aprovou a b5490cb para segunda, 04/01/2027, às 10:00; bateria, regressão e sorteio rodaram nela sem piora. Falta o 'pode publicar' do dono.
+- **Rodadas do Tribunal no ciclo:** 2 de 10 · próxima: R03 (Pesagem + Memória de cálculo)
 
 ## Corrigidos aguardando re-teste (154)
 
@@ -1731,12 +1730,12 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | C1-REL1 | relatorio |  | - |  | 25/12/2026, 03:09 | - |
 | C1-R11 | tribunal | Verificar as mudanças v0.29.29 e v0.29.30 pedidas pelo dono; criticar o Modo TV; procurar erros novos | - | F-277, F-278, F-279, F-280, F-281, F-282, F-283, F-284, F-285, F-286, F-287, F-288, F-289, F-290, F-291, F-292, F-293, F-294, F-295, F-296, F-297, F-298, F-299, F-300 | 26/12/2026, 07:49 | - |
 | C2-R01 | tribunal | Re-teste do que mudou na v0.29.41 (rodada às cegas) e primeira tela, senha, Separação, Empilhador, atacado, Expedição e F5; procurar o que as correções quebraram | 216 (215 / 1) | F-301, F-302, F-303, F-304, F-305, F-306, F-307, F-308, F-309, F-310, F-311, F-312, F-313, F-314, F-315, F-316, F-317, F-318, F-319, F-320, F-321, F-322, F-323, F-324, F-325, F-326, F-327, F-328, F-329, F-330, F-331, F-332, F-333, F-334, F-335, F-336, F-337, F-338, F-339, F-340, F-341, F-342, F-343, S-010, S-011, S-012, S-013, S-014, S-015, F-344, F-345, S-016, F-346, F-347, F-348, F-349, F-350, F-351, F-352, F-353, F-354, F-355, F-356, F-357, F-358, F-359, F-360, F-361, F-362, F-363, F-364, F-365, F-366, F-367, F-368, F-369, F-370, F-371, F-372, F-373, F-374, F-375, F-376, F-377, F-378, S-017, S-018, F-379, F-380, F-381, F-382, F-383, F-384, F-385, F-386, F-387, F-388, F-389, F-390, F-391, F-392, F-393, F-394, F-395, F-396, F-397, F-398, F-399, F-400, F-401, F-402, F-403, F-404, F-405, F-406, F-407, F-408, F-409, F-410, F-411, F-412, F-413, F-414, F-415, F-416, F-417, F-418, F-419, F-420, F-421, F-422, F-423, F-424, F-425, F-426, F-427, F-428, F-429, F-430, F-431, F-432, F-433, F-434, F-435, F-436, F-437, F-438, F-439, F-440, F-441, F-442, F-443, F-444 | 26/12/2026, 12:23 | [C2-R01](rodadas/C2-R01.md) |
-| C2-R02 | tribunal | turno com a equipe: vários computadores, nuvem, Drive, app desatualizado e pontuação | - |  | aberta | - |
+| C2-R02 | tribunal | turno com a equipe: vários computadores, nuvem, Drive, app desatualizado e pontuação | 220 (159 / 0) | F-492, F-493, S-020, S-021, S-022, S-023, F-494, F-495, F-496, F-497, F-498, F-499, F-500, F-501, F-502, F-503, F-504, F-505, F-506, F-507, F-508, F-509, F-510, F-511, F-512, F-513, F-514, F-515, F-516, F-517, F-518, F-519, F-520, F-521, F-522, F-523, F-524, F-525, F-526, F-527, F-528, F-529, F-530, F-531, F-532, F-533, F-534, F-535, F-536, F-537, F-538, F-539, F-540, F-541, F-542, F-543, F-544, F-545, F-546, F-547, F-548, F-549, F-550, S-024, F-551, F-552, F-553, F-554, F-555, F-556, F-557, F-558, F-559, F-560, F-561, F-562, F-563, F-564, F-565, F-566, F-567, F-568, F-569, F-570, F-571, F-572, F-573, F-574, F-575, F-576, F-577, F-578, F-579, F-580, F-581, F-582, F-583, F-584, F-585, F-586, F-587, F-588, F-589, F-590, F-591, F-592, F-593, F-594, F-595, F-596, F-597, F-598, F-599, F-600, F-601, F-602, S-025, F-603, F-604, F-605, F-606, F-607, F-608, F-609, F-610, F-611, F-612, F-613, F-614, F-615, F-616, F-617, F-618 | 01/01/2027, 20:51 | [C2-R02](rodadas/C2-R02.md) |
 
 ## Plano do ciclo 2
 
 - ✅ R01: Abertura e navegação geral + Painel do dia + Triagem
-- ⏳ R02: Pedidos de atacado + Empilhador + Separação das lojas
+- ✅ R02: Pedidos de atacado + Empilhador + Separação das lojas
 - ⬜ R03: Pesagem + Memória de cálculo
 - ⬜ R04: Pallets 3D + Folhas e PDFs
 - ⬜ R05: Expedição (grade) + Painel da expedição + Modo TV
