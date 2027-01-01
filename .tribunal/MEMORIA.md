@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 01:24 · app v0.29.46 · ciclo 2 · 584 achado(s), 41 decisão(ões), 802 teste(s) salvos
+Atualizada em 01/01/2027, 01:28 · app v0.29.46 · ciclo 2 · 584 achado(s), 41 decisão(ões), 805 teste(s) salvos
 
 ## Onde paramos
 
@@ -1478,11 +1478,14 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-795 | nuvem | Backup de ontem restaurado no app velho sem internet não troca o turno aberto da equipe | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/backup-de-ontem-no-app-velho.json |
 | T-796 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a doca atualiza com lançamento próprio não enviado, um apagado de propósito e um mexido nos dois PCs | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-doca-velha-com-obra-propria.json |
 | T-797 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: PC com o relógio 30 horas atrasado faz Novo dia no app velho, lança e atualiza | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-relogio-atrasado-novo-dia.json |
-| T-798 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: backup de HOJE mais cedo, restaurado no app velho sem internet, com lançamentos novos por cima | falhou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-backup-de-hoje-cedo-com-lancamento-novo.json |
-| T-799 | Contagem de paletes | Juiz: Contagem na loja 28, a chefe faz Novo dia em outro PC: a faixa tem de aparecer onde a pessoa está | falhou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-contagem-rolada-sem-faixa.json |
-| T-800 | Expedição | Juiz: Expedição no celular, a chefe faz Novo dia em outro PC: a faixa tem de aparecer onde a pessoa está | falhou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-celular-expedicao-sem-faixa.json |
-| T-801 | Expedição | Juiz: duas trocas de turno seguidas: a faixa leva ao dia em que a pessoa estava | falhou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-duas-trocas-de-turno.json |
-| T-802 | Empilhador | Juiz: Empilhador, a chefe faz Novo dia em outro PC: o nome de quem desceu ontem não pode entrar em hoje | falhou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-empilhador-pula-de-dia.json |
+| T-798 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: backup de HOJE mais cedo, restaurado no app velho sem internet, com lançamentos novos por cima | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-backup-de-hoje-cedo-com-lancamento-novo.json |
+| T-799 | Contagem de paletes | Juiz: Contagem na loja 28, a chefe faz Novo dia em outro PC: a faixa tem de aparecer onde a pessoa está | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-contagem-rolada-sem-faixa.json |
+| T-800 | Expedição | Juiz: Expedição no celular, a chefe faz Novo dia em outro PC: a faixa tem de aparecer onde a pessoa está | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-celular-expedicao-sem-faixa.json |
+| T-801 | Expedição | Juiz: duas trocas de turno seguidas: a faixa leva ao dia em que a pessoa estava | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-duas-trocas-de-turno.json |
+| T-802 | Empilhador | Juiz: Empilhador, a chefe faz Novo dia em outro PC: o nome de quem desceu ontem não pode entrar em hoje | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-empilhador-pula-de-dia.json |
+| T-803 | Expedição | A data do turno é corrigida na Triagem de 14 para 15 com a pessoa na Expedição: os KG vão junto e nenhuma faixa convida a voltar ao dia 14, que ficou vazio | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/data-corrigida-sem-faixa.json |
+| T-804 | Expedição | O turno troca em outro PC e a pessoa da Expedição aperta F5 antes de responder: a faixa com o dia em que ela estava continua | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/faixa-continua-no-f5.json |
+| T-805 | App inteiro (menu, barra de cima, busca, login, tema) | Com internet: a doca, no app velho, restaura um backup de hoje cedo e lança 3 pesos; os 5 da equipe não podem sumir da sala, que está no app novo | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/backup-de-hoje-cedo-com-internet.json |
 
 ## Teclado por tela (nota 0 a 5)
 

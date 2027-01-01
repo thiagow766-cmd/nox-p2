@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T04:24:32.466Z",
+ "atualizado": "2027-01-01T04:28:18.496Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -72364,6 +72364,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Com --velha publicada. Falha em 6c3c40f, passa em d1f10ed."
+    },
+    {
+     "quando": "2027-01-01T04:28:17.825Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Passa em 89e262c; falhava em 6c3c40f. Falta o Juiz repetir."
     }
    ],
    "achados": [
@@ -72371,11 +72378,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "Com --velha publicada. Falha em 6c3c40f, passa em d1f10ed."
+    "obs": "Passa em 89e262c; falhava em 6c3c40f. Falta o Juiz repetir."
    },
-   "atualizado": "2027-01-01T04:18:56.958Z"
+   "atualizado": "2027-01-01T04:28:17.825Z"
   },
   {
    "id": "T-799",
@@ -72390,6 +72397,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Falha em 6c3c40f."
+    },
+    {
+     "quando": "2027-01-01T04:28:17.918Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Passa em 89e262c; falhava em 6c3c40f. Falta o Juiz repetir."
     }
    ],
    "achados": [
@@ -72397,11 +72411,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "Falha em 6c3c40f."
+    "obs": "Passa em 89e262c; falhava em 6c3c40f. Falta o Juiz repetir."
    },
-   "atualizado": "2027-01-01T04:18:57.043Z"
+   "atualizado": "2027-01-01T04:28:17.918Z"
   },
   {
    "id": "T-800",
@@ -72416,6 +72430,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Falha em 6c3c40f."
+    },
+    {
+     "quando": "2027-01-01T04:28:18.011Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Passa em 89e262c; falhava em 6c3c40f. Falta o Juiz repetir."
     }
    ],
    "achados": [
@@ -72423,11 +72444,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "Falha em 6c3c40f."
+    "obs": "Passa em 89e262c; falhava em 6c3c40f. Falta o Juiz repetir."
    },
-   "atualizado": "2027-01-01T04:18:57.130Z"
+   "atualizado": "2027-01-01T04:28:18.011Z"
   },
   {
    "id": "T-801",
@@ -72442,6 +72463,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Falha em 6c3c40f."
+    },
+    {
+     "quando": "2027-01-01T04:28:18.097Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Passa em 89e262c; falhava em 6c3c40f. Falta o Juiz repetir."
     }
    ],
    "achados": [
@@ -72449,11 +72477,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "Falha em 6c3c40f."
+    "obs": "Passa em 89e262c; falhava em 6c3c40f. Falta o Juiz repetir."
    },
-   "atualizado": "2027-01-01T04:18:57.218Z"
+   "atualizado": "2027-01-01T04:28:18.097Z"
   },
   {
    "id": "T-802",
@@ -72468,6 +72496,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Falha em 6c3c40f e no publicado."
+    },
+    {
+     "quando": "2027-01-01T04:28:18.187Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Passa em 89e262c; falhava em 6c3c40f. Falta o Juiz repetir."
     }
    ],
    "achados": [
@@ -72475,11 +72510,89 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "Falha em 6c3c40f e no publicado."
+    "obs": "Passa em 89e262c; falhava em 6c3c40f. Falta o Juiz repetir."
    },
-   "atualizado": "2027-01-01T04:18:57.304Z"
+   "atualizado": "2027-01-01T04:28:18.187Z"
+  },
+  {
+   "id": "T-803",
+   "nome": "A data do turno é corrigida na Triagem de 14 para 15 com a pessoa na Expedição: os KG vão junto e nenhuma faixa convida a voltar ao dia 14, que ficou vazio",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/data-corrigida-sem-faixa.json",
+   "criado": "2027-01-01T04:28:18.297Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:28:18.297Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falha em 6c3c40f (faixa convidava a voltar ao dia 14 vazio) e passa em 89e262c."
+    }
+   ],
+   "achados": [
+    "F-560"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falha em 6c3c40f (faixa convidava a voltar ao dia 14 vazio) e passa em 89e262c."
+   },
+   "atualizado": "2027-01-01T04:28:18.297Z"
+  },
+  {
+   "id": "T-804",
+   "nome": "O turno troca em outro PC e a pessoa da Expedição aperta F5 antes de responder: a faixa com o dia em que ela estava continua",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/faixa-continua-no-f5.json",
+   "criado": "2027-01-01T04:28:18.398Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:28:18.398Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falha em 6c3c40f (sem faixa depois do F5) e passa em 89e262c."
+    }
+   ],
+   "achados": [
+    "F-553"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falha em 6c3c40f (sem faixa depois do F5) e passa em 89e262c."
+   },
+   "atualizado": "2027-01-01T04:28:18.398Z"
+  },
+  {
+   "id": "T-805",
+   "nome": "Com internet: a doca, no app velho, restaura um backup de hoje cedo e lança 3 pesos; os 5 da equipe não podem sumir da sala, que está no app novo",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/backup-de-hoje-cedo-com-internet.json",
+   "criado": "2027-01-01T04:28:18.495Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:28:18.495Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Passa em 89e262c; guarda do caminho com internet, sem prova de que falhava antes."
+    }
+   ],
+   "achados": [
+    "F-558"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Passa em 89e262c; guarda do caminho com internet, sem prova de que falhava antes."
+   },
+   "atualizado": "2027-01-01T04:28:18.495Z"
   }
  ],
  "teclado": {
