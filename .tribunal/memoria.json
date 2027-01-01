@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T22:21:22.502Z",
+ "atualizado": "2027-01-01T22:31:18.894Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -31133,11 +31133,11 @@
    "tela": "geral",
    "titulo": "Depois de atualizar, o cursor não volta ao campo em que a pessoa estava",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2027-01-01T22:20:40.087Z",
-   "atualizado": "2027-01-01T22:21:22.204Z",
+   "atualizado": "2027-01-01T22:31:18.654Z",
    "historico": [
     {
      "quando": "2027-01-01T22:20:40.087Z",
@@ -31152,6 +31152,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "88b3a8f: reproduzido, T-931. Pesagem: 98,45 no primeiro H, Tab e a pessoa para. O app atualiza; depois da senha o cursor fica na seção da tela, e não no campo seguinte. Quando a tela só trava, ele volta (F-263). Média: atrapalha quem usa só teclado, não perde número."
+    },
+    {
+     "quando": "2027-01-01T22:31:18.654Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "O lugar do cursor é guardado uma vez por saída. T-931 passa; com o defeito de volta, falha. Falta o Juiz."
     }
    ],
    "evidencia": "versao.js, versForaDoAr: com a versão já baixada, guarda() roda duas vezes antes de a tela de fora do ar existir; a segunda guarda o lugar com o cursor já fora do campo e apaga o lugar certo.",
@@ -31163,11 +31171,11 @@
    "tela": "geral",
    "titulo": "Cópia do app que entrou com um arquivo velho fica assim até a próxima versão",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2027-01-01T22:20:40.189Z",
-   "atualizado": "2027-01-01T22:21:22.280Z",
+   "atualizado": "2027-01-01T22:31:18.732Z",
    "historico": [
     {
      "quando": "2027-01-01T22:20:40.189Z",
@@ -31182,6 +31190,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "88b3a8f: reproduzido em servidor de teste: index.html e sw.js novos e busca.js velho, mesmo com ?v=. Entram 35 de 36 arquivos novos; depois de o site acertar, 3 F5 não mudam nada, porque a cópia do PC é sempre a que roda. A instalação confere só a versão do index.html. Não sei se o site publicado faz isso num endereço com ?v= nunca pedido. Média por essa dúvida; se ele fizer, é alta."
+    },
+    {
+     "quando": "2027-01-01T22:31:18.732Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "O sw.js leva a marca (sha-256) de cada arquivo e não instala misturado; depois de 30 minutos aceita, para ninguém ficar preso. Dois casos novos no trava.cjs, defeitos plantados acusados. Falta o Juiz."
     }
    ],
    "evidencia": "sw.js, install. Não sei se o site publicado entrega arquivo velho num endereço com ?v= que nunca foi pedido: só testei no servidor de teste.",
@@ -31193,11 +31209,11 @@
    "tela": "geral",
    "titulo": "Da versão publicada hoje para esta, com internet lenta, dois F5 seguidos ainda deixam versões misturadas",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2027-01-01T22:20:40.334Z",
-   "atualizado": "2027-01-01T22:21:22.351Z",
+   "atualizado": "2027-01-01T22:31:18.814Z",
    "historico": [
     {
      "quando": "2027-01-01T22:20:40.334Z",
@@ -31212,6 +31228,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "88b3a8f: reproduzido com 3 arquivos demorando 5 s. F5 e outro F5 logo depois: 33 de 36 arquivos novos e erro na tela; o terceiro passou de 25 s sem abrir, e outra aba abriu na hora. Com 45 s entre os dois F5: versão inteira, lançado intacto. Pelo ícone: a primeira abertura mistura, e fechar e abrir depois de 12 s deixa inteira. É do app publicado hoje: acontece com a versão com trava e com a sem trava."
+    },
+    {
+     "quando": "2027-01-01T22:31:18.814Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "A página passa sozinha para a versão inteira quando a cópia do PC troca. Com 3 arquivos demorando 5 s e o app publicado instalado: um F5, 77 s; dois F5 seguidos, 82 s; lançado intacto. Falta o Juiz."
     }
    ],
    "evidencia": "O app publicado busca na rede e, se um arquivo passa de 3,5 s, usa o guardado. Vale para qualquer versão que for publicada agora, com trava ou sem.",
@@ -31223,11 +31247,11 @@
    "tela": "cadastros",
    "titulo": "Restaurar uma cópia da lista pode ser cortado pela saída do ar, sem aviso",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2027-01-01T22:20:40.416Z",
-   "atualizado": "2027-01-01T22:21:22.423Z",
+   "atualizado": "2027-01-01T22:31:18.894Z",
    "historico": [
     {
      "quando": "2027-01-01T22:20:40.416Z",
@@ -31248,10 +31272,40 @@
       ]
      },
      "nota": "88b3a8f: reproduzido com a cópia de segurança demorando 4 s, posta por código: a restauração confirmada não acontece e a volta não avisa. Baixa: precisa de mais de 1,5 s de demora na hora exata da saída, e os dados de antes continuam lá."
+    },
+    {
+     "quando": "2027-01-01T22:31:18.894Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Restaurar, recuperar turno, abrir turno guardado e zerar passam por lendo(): a trava espera. Falta o Juiz."
     }
    ],
    "evidencia": "backup.js, botão Restaurar da lista: não passa por lendo(), que já cobre o arquivo de backup (F-607).",
    "sugestao": "Passar a função do botão Restaurar por lendo(), e conferir o mesmo na recuperação do turno em backup.js."
+  },
+  {
+   "id": "F-616",
+   "tipo": "falha",
+   "tela": "Cadastros",
+   "titulo": "Fechar com Esc a senha da cópia, em Recuperar o turno, para as cópias automáticas até recarregar",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T22:31:18.573Z",
+   "atualizado": "2027-01-01T22:31:18.573Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T22:31:18.573Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    }
+   ],
+   "esperado": "Vale como Cancelar e as cópias automáticas continuam.",
+   "evidencia": "trava.cjs, caso 'Esc na senha da cópia'; defeito plantado acusado"
   }
  ],
  "decisoes": [

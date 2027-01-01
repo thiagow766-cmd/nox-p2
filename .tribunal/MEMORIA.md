@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 19:21 · app v0.29.46 · ciclo 2 · 640 achado(s), 49 decisão(ões), 933 teste(s) salvos
+Atualizada em 01/01/2027, 19:31 · app v0.29.46 · ciclo 2 · 641 achado(s), 49 decisão(ões), 933 teste(s) salvos
 
 ## Onde paramos
 
@@ -10,7 +10,7 @@ Atualizada em 01/01/2027, 19:21 · app v0.29.46 · ciclo 2 · 640 achado(s), 49 
 - **Última fechada:** C2-R01 · Reteste da v0.29.41 às cegas e dos consertos. A perda do turno ao sair na tela de entrar foi publicada na v0.29.42; as outras correções (v0.29.43 e v0.29.44) estão na branch de trabalho, à espera do dono. Bateria: 607 de 633 passam; 23 falhas já registradas no app.
 - **Rodadas do Tribunal no ciclo:** 1 de 10 · próxima: R02 (Pedidos de atacado + Empilhador + Separação das lojas)
 
-## Corrigidos aguardando re-teste (154)
+## Corrigidos aguardando re-teste (158)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -142,6 +142,9 @@ Atualizada em 01/01/2027, 19:21 · app v0.29.46 · ciclo 2 · 640 achado(s), 49 
 | F-513 | média | Folhas e PDFs | navegação por teclado | Folhas: o quadro 'Ficou de fora' entrou entre a escolha da loja e o Baixar; loja, Tab, Enter leva à Triagem em vez de baixar | corrigido | C2-R02 |
 | F-515 | média | Folhas e PDFs | navegação por teclado | Folhas: o quadro 'Ficou de fora' entrou entre 'Baixar PDF do dia' e 'Identificação do turno', e o Enter de costume levava à Triagem | corrigido | C2-R02 |
 | F-516 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Clicar num botão logo depois de digitar num campo não fazia nada: a tela era redesenhada no meio do clique | corrigido | C2-R02 |
+| F-612 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Depois de atualizar, o cursor não volta ao campo em que a pessoa estava | corrigido | C2-R02 |
+| F-613 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Cópia do app que entrou com um arquivo velho fica assim até a próxima versão | corrigido | C2-R02 |
+| F-614 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Da versão publicada hoje para esta, com internet lenta, dois F5 seguidos ainda deixam versões misturadas | corrigido | C2-R02 |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | corrigido | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | corrigido | C1-R01 |
 | F-022 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | layout / visual | Caminho no alto mostra pedaço do contador do menu: 'Turno / Empilhador 0/' e 'Turno / Pesagem 0/' | corrigido | C1-R01 |
@@ -168,8 +171,9 @@ Atualizada em 01/01/2027, 19:21 · app v0.29.46 · ciclo 2 · 640 achado(s), 49 
 | F-299 | baixa | Segurança e login | não funciona como deveria | Tela travada pelo Alt+L diz 'Ficou 15 minutos sem uso', mesmo tendo sido travada na hora | corrigido | C1-R11 |
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
 | F-489 | baixa | Pesagem | não funciona como deveria | Pesagem: com Enter rápido ou segurado, o aviso de erro vai juntando "Agora: Loja destino 2. Agora: Loja destino 3…" e não sai da tela | corrigido | C2-R01 |
+| F-615 | baixa | Banco de tara e paletização | não funciona como deveria | Restaurar uma cópia da lista pode ser cortado pela saída do ar, sem aviso | corrigido | C2-R02 |
 
-## A validar pelo Juiz (11)
+## A validar pelo Juiz (12)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -184,8 +188,9 @@ Atualizada em 01/01/2027, 19:21 · app v0.29.46 · ciclo 2 · 640 achado(s), 49 
 | F-531 | média | Sistema de pontuação | acréscimo para ficar mais eficiente | Pontos: item que sai por motivo justo guarda o 0,1, mas a parte dos pallets da loja vai para o colega; e o empilhador perde os pallets que já desceu | a-validar | C2-R02 |
 | F-532 | média | Separação das lojas | acréscimo para ficar mais eficiente | Separação: dois PCs marcam pessoas diferentes na mesma loja ao mesmo tempo e só um nome fica; o outro separador fica sem ponto até alguém abrir o Conferir | a-validar | C2-R02 |
 | F-541 | média | Painel do dia | acréscimo para ficar mais eficiente | Avisar que o turno aberto é de dias atrás quando o PC volta de uma folga sem internet | a-validar | C2-R02 |
+| F-616 | média | Cadastros | não funciona como deveria | Fechar com Esc a senha da cópia, em Recuperar o turno, para as cópias automáticas até recarregar | a-validar | C2-R02 |
 
-## Abertos (23)
+## Abertos (19)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -203,15 +208,11 @@ Atualizada em 01/01/2027, 19:21 · app v0.29.46 · ciclo 2 · 640 achado(s), 49 
 | F-577 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Peso apagado volta sem aviso num PC que acabou de entrar pela nuvem, quando um PC parado no app antigo manda tudo | aberto | C2-R02 |
 | F-582 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Apagado no app antigo volta sem aviso quando os PCs novos ligados acabaram de recarregar (F5) ou de entrar pela nuvem | aberto | C2-R02 |
 | F-600 | média | Expedição | não funciona como deveria | Pontos: loja com parte dos itens anotada dá ao conferente de unidades só os itens anotados | aberto | C2-R02 |
-| F-612 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Depois de atualizar, o cursor não volta ao campo em que a pessoa estava | aberto | C2-R02 |
-| F-613 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Cópia do app que entrou com um arquivo velho fica assim até a próxima versão | aberto | C2-R02 |
-| F-614 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Da versão publicada hoje para esta, com internet lenta, dois F5 seguidos ainda deixam versões misturadas | aberto | C2-R02 |
 | F-127 | baixa | Memória de cálculo | ideia de teste | Memória em Word: conferir no Word de verdade loja com mais de 10 lotes (quebra de página e legenda) | aberto | C1-R03 |
 | F-174 | baixa | Expedição | ideia de teste | Testar: trazer de volta pelo app a planilha que o próprio app gerou | aberto | C1-R05 |
 | F-588 | baixa | Controle de pedidos | não funciona como deveria | Simulação da data corrigida: linhas do Controle de pedidos faltam no dia certo em poucas noites | aberto | C2-R02 |
 | F-590 | baixa | Contagem de paletes | não funciona como deveria | Contagem: dois caminhões no mesmo lugar da viagem, um deles de um PC no app antigo: fica um só na tela e o outro vai para Conferir | aberto | C2-R02 |
 | F-601 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Máquina lenta e digitação sem pausa: a nuvem pode não entrar nem mandar enquanto a pessoa digita, porque o limite de 90 s recomeça | aberto | C2-R02 |
-| F-615 | baixa | Banco de tara e paletização | não funciona como deveria | Restaurar uma cópia da lista pode ser cortado pela saída do ar, sem aviso | aberto | C2-R02 |
 
 ## Verificados (corrigidos e re-testados) (410)
 

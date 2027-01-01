@@ -6,7 +6,7 @@
 const VERS = { on: /^https?:$/.test(location.protocol) && !window.claude && !window.NOX_NS, cada: 60000, prazo: 60000, limite: 300000,
   nova: '', alvo: '', olhou: -1e9, tentou: -1e9, falhou: false, anda: null,      // nova: versão que está travando agora; alvo: versão mais nova já vista, que continua segurando a nuvem se a internet cair
   pronta: '', baixa: null, falhas: 0, proxima: 0,                                // pronta: 'pc' (inteira na cópia deste PC) ou 'rede'
-  saiu: 0, passou: 0, voltou: -1e9, fora: false, disco: 0, t: null, veio: '', perdeu: '', vezes: 0 };
+  saiu: 0, passou: 0, voltou: -1e9, fora: false, lugar: false, disco: 0, t: null, veio: '', perdeu: '', vezes: 0 };
 const versMinha = () => nuvemVersao();
 /** a é mais nova que b? Compara número por número: 0.29.46 vem depois de 0.29.45.2. */
 function versMaior(a, b) { const x = String(a || '').split('.').map(Number), y = String(b || '').split('.').map(Number); if (!a || !b || x.concat(y).some(isNaN)) return false; for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0; } return false; }
@@ -23,8 +23,8 @@ function versOlhar(max) {
     catch (e) { VERS.falhou = true; }
     clearTimeout(fim); VERS.anda = null; return VERS.nova; })());
 }
-function versAchou(v) { if (VERS.nova) return; const t = nuvemCrono(), presa = VERS.vezes >= 2;   // duas recargas e continua na velha: para de recarregar e tenta de novo daqui a meia hora
-  Object.assign(VERS, { nova: v, alvo: v, saiu: t, passou: 0, pronta: '', falhas: presa ? 1 : 0, proxima: presa ? t + 1800000 : 0, vezes: presa ? 0 : VERS.vezes }); versPasso(); }
+function versAchou(v, pronta) { if (VERS.nova) return; const t = nuvemCrono(), presa = VERS.vezes >= 2;   // duas recargas e continua na velha: para de recarregar e tenta de novo daqui a meia hora
+  Object.assign(VERS, { nova: v, alvo: v, saiu: t, passou: 0, pronta: pronta || '', falhas: presa ? 1 : 0, proxima: presa ? t + 1800000 : 0, vezes: presa ? 0 : VERS.vezes }); versPasso(); }
 /** A nuvem pergunta antes de cada troca. Site lento não prende a troca por mais de 4 segundos. */
 const versParada = async () => { await versEspera(versOlhar(VERS.cada), 4000); return !!(VERS.nova || VERS.alvo); };
 
@@ -74,7 +74,7 @@ function versPasso() {
   const min = Math.max(1, Math.ceil((VERS.limite - foi) / 60000)), ate = VERS.pronta ? ' Em até ' + min + ' min o app atualiza de qualquer jeito.' : '';
   versFaixa(VERS.falhas ? 'Ela ainda não chegou inteira neste PC. Pode continuar: o que você lança fica guardado aqui e sobe para a nuvem depois de atualizar.'
     : falta > 0 ? 'Termine de digitar: em ' + falta + ' s o app sai do ar, atualiza e volta sozinho.' : !VERS.pronta && !ocupada ? 'Baixando. O app atualiza assim que ela chegar.'
-    : f.senha ? 'O app atualiza antes de entrar.' : f.lendo ? 'O app atualiza quando a importação terminar.' : f.jan ? 'Salve e feche a janela para atualizar.' + ate : f.rasc ? 'Salve o que você escreveu para atualizar.' + ate : 'Termine o número para atualizar.' + ate);
+    : f.senha ? 'O app atualiza antes de entrar.' : f.lendo ? 'O app atualiza quando a importação ou a restauração terminar.' : f.jan ? 'Salve e feche a janela para atualizar.' + ate : f.rasc ? 'Salve o que você escreveu para atualizar.' + ate : 'Termine o número para atualizar.' + ate);
 }
 
 /* ---------- 3. sai do ar e recarrega ---------- */
@@ -87,11 +87,11 @@ function versTela(txt) {
 function versVolta() { const d = $('verFora'); if (d) d.remove(); document.querySelectorAll('[data-ver-inert]').forEach(x => { x.inert = false; delete x.dataset.verInert; }); VERS.fora = false; VERS.passou = 0; versPasso(); }
 const versGuardou = () => !S || !M || ARMAZ !== 'idb' || (!!SAIDA.gravado && SAIDA.gravado.S === JSON.stringify(S) && SAIDA.gravado.M === JSON.stringify(M));
 /** O que se perde ao sair do ar agora: vai escrito no aviso da volta (F-610). */
-function versPerde() { const f = versFazendo(), h = $('modal').querySelector('h2, h3'); return f.lendo ? 'A importação de arquivo não tinha terminado. Confira o pedido e importe de novo.' : f.jan ? 'A janela “' + ((h && h.textContent.trim()) || 'aberta') + '” estava aberta e não foi salva. Confira e faça de novo.' : f.rasc ? 'Havia um texto escrito na tela e ainda não salvo no botão. Confira e escreva de novo.' : ''; }
+function versPerde() { const f = versFazendo(), h = $('modal').querySelector('h2, h3'); return f.lendo ? 'Uma importação ou restauração não tinha terminado. Confira e faça de novo.' : f.jan ? 'A janela “' + ((h && h.textContent.trim()) || 'aberta') + '” estava aberta e não foi salva. Confira e faça de novo.' : f.rasc ? 'Havia um texto escrito na tela e ainda não salvo no botão. Confira e escreva de novo.' : ''; }
 /** `pediu`: a pessoa apertou F5 ou o botão. Ninguém fica preso aqui: são no máximo 20 s para baixar e 15 s para guardar. */
 async function versForaDoAr(pediu) {
-  if (VERS.fora || !VERS.nova) return; if (pediu && lendoArquivo > 0) { aviso('Espere a importação terminar. Depois o app atualiza.', 'bad'); return; }
-  VERS.fora = true; clearTimeout(VERS.t); versFaixa(''); const so = typeof janelaParada !== 'undefined' && janelaParada, foco = document.activeElement, campo = nuvemCampo(), perdeu = so ? '' : versPerde(), guarda = () => { if (so || !S || !M) return; if (!$('verFora')) segGuardaLugar(); salvarJa(); };
+  if (VERS.fora || !VERS.nova) return; if (pediu && lendoArquivo > 0) { aviso('Espere a importação ou a restauração terminar. Depois o app atualiza.', 'bad'); return; }
+  VERS.fora = true; VERS.lugar = false; clearTimeout(VERS.t); versFaixa(''); const so = typeof janelaParada !== 'undefined' && janelaParada, foco = document.activeElement, campo = nuvemCampo(), perdeu = so ? '' : versPerde(), guarda = () => { if (so || !S || !M) return; if (!VERS.lugar) { VERS.lugar = true; segGuardaLugar(); } salvarJa(); };   // o lugar do cursor é guardado uma vez só: na segunda o campo já perdeu o foco (F-612)
   guarda();   // o número que está no campo é gravado antes
   const naoDeu = () => { VERS.pronta = ''; VERS.falhas = VERS.falhas || 1; VERS.proxima = Math.max(VERS.proxima, nuvemCrono() + 30000); versVolta(); if (campo) { NUV.meio = campo; nuvemRepoe(campo); } else if (foco && foco.isConnected && foco.focus) foco.focus();
     if (pediu) aviso('A versão ' + VERS.alvo + ' ainda não chegou inteira neste PC. Pode continuar: o app atualiza quando ela chegar.', 'bad'); };
@@ -110,6 +110,10 @@ async function versForaDoAr(pediu) {
 (function () {
   if (!VERS.on) return; let j = null; try { j = JSON.parse(sessionStorage.getItem('noxp2-atualizou')); sessionStorage.removeItem('noxp2-atualizou'); } catch (e) {}
   if (j && j.para) { VERS.perdeu = j.perdeu || ''; if (versMaior(j.para, versMinha())) VERS.vezes = j.n || 1; else VERS.veio = versMinha(); }
+  // A cópia do app neste PC trocou com a página aberta (outra janela atualizou, ou o PC veio de uma versão sem a trava e abriu com arquivos das duas): esta página passa para ela pelo mesmo caminho (F-614)
+  const S_ = navigator.serviceWorker; if (S_ && S_.controller) S_.addEventListener('controllerchange', async () => {
+    try { const v = (await caches.keys()).map(k => (k.match(/^noxp2-([\d.]+)-app$/) || [])[1]).filter(v => v && !versMaior(versMinha(), v))[0]; if (v && !VERS.nova && !VERS.fora) versAchou(v, 'pc'); }
+    catch (e) { console.warn('Atualizar:', e); if (![...document.querySelectorAll('input')].some(x => x.type !== 'checkbox' && x.type !== 'radio' && x.value !== x.defaultValue)) location.reload(); } });   // a página misturada pode estar sem uma função: recarrega, se ninguém digitou nada
   const sempre = () => { versOlhar(); }, zera = () => { VERS.olhou = VERS.tentou = -1e9; };
   window.addEventListener('offline', zera); window.addEventListener('online', () => { zera(); versOlhar(); }); window.addEventListener('focus', () => versOlhar(15000)); document.addEventListener('visibilitychange', () => { if (!document.hidden) versOlhar(15000); });
   // fora do ar nenhuma tecla chega ao app; com a versão nova avisada, F5 já atualiza do jeito certo. Se ela não está chegando, F5 é o de sempre

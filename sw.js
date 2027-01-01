@@ -32,6 +32,53 @@ const BIBLIOTECAS = [
   'lib/xlsx-0.18.5.full.min.js',
   'lib/barlow-condensed-700-doca.woff2'
 ];
+// Marca (sha-256) de cada arquivo desta versão, gravada por teste/carimbo.cjs. O index.html fica de fora porque antivírus costuma mexer em página; dele vale o número da versão.
+const MARCAS = /*marcas*/{
+  'app.css': 'c425aa3854b0c903c308ae510783524d7a3da910738a4356db5c73333113488b',
+  'manifest.webmanifest': 'b339feea3c9a2cbc6fee1e9e5b4f9eb6a1feedcac2983642b65378568471e4bc',
+  'seeds.js': '5afed8ce7c9a0d267000e7b6775a880a10a6724f36ca8652ff3622d0448e158c',
+  'parser.js': '724fc7cc27fc7e87bae52fed51342aa01a1e083932a66d422518c533e7feef0a',
+  'core.js': 'ed4eeeaa1d8646fe12becae21f11623febde8e6d2e97663f18b2351e26b087eb',
+  'ui.js': '4ceec16b9759c9bc706ef67fa2ffc9516ddce9eba666ee26c29553338ac2b23c',
+  'doca.js': '129efd46f838c1c394759d36065a1191f299c394499a94b1ff8f6d9daadffbb9',
+  'seguranca.js': '7fe39cc46b97e150989bf228f1745e65c865ded88db82e2460d5a88dacc16c4b',
+  'acesso.js': 'eec317cda0fb3fa1165f6ba45c92a7accccb31f8f783d704425d141ee5086ad6',
+  'treino.js': '2e219d52edf2cccec92ccb27c9df1b4eca4016862714c7cbbeb7bed9b2b3033c',
+  'turnos.js': '9468cea9ffc5c73d20160748040fc3f71c3d48cc6b72abcbcc411f79926fb17e',
+  'triagem.js': '86a85aaef28550f65170495bcd02a9dfeedcb66a88d79de5c686efeefdd2adf4',
+  'atacado.js': 'cc6018160cb55b6a011363e59e465236d33ee39fd27e829c7f97bb071c1fb90c',
+  'operacao.js': 'dd4a6eadd6618ee8d1b1a74137ac237985aff2d8d7f6f8232ca0a9d5e979cdb6',
+  'memoria.js': '1bce9969e18b248f031e56376e796ed55af5947b5164d80adc5e4ac40636d27d',
+  'cadastros.js': '6d48ea22b693f1d27915bdb02728d20b0f9280c69b089742f9f2beb772921c9e',
+  'folhas.js': '7b854e65eea2b4343ea3a8b31a8ce8ac591d3a97261326f786b4e31224381bc7',
+  'amarracao.js': 'ef8e10e97f1bca1e4e96aae6208ed913b02e300e297ae99c33cf407bea193f09',
+  'pallet3d.js': '25c2063a64e421d71c53e6699685a8047d77f4f6bdbba35de930e505c961cfbc',
+  'cpedidos.js': 'aa699cb86072d73dd8b009fcfb2e3a5a534bc277b2d6794d8cff0f33a8404c42',
+  'expedicao.js': '32e170e40014d80e80f41eeb479c9861acd8ed2d43c7ec0b91323b2b58ea71a0',
+  'divergencias.js': '02f8da37ddbfbd90c4aa4fcf841e3364de70fb866048ffae7a76a79f6007f508',
+  'inventario.js': 'a521008efbc7f6fd6ba7a1c884f1dfaa2fe3281c43226fff146cf2bac7c53824',
+  'contagem.js': 'd5d18a90d5fa704fe31759b49c3b2f858247c059f9b63fd89e2837999f88a1ae',
+  'rendimento.js': '0acb9915405af2b75633ceb6050fbda7f41eb8d185cdb1ed369700a2ea360689',
+  'relatorios.js': 'a4a376dc728318127af6878456d2c7de17e97bb022eee48d8665cec3ab8335b4',
+  'pontos.js': '300692cd8186828ce6c4a7de51bb1555278067ef1ca69183ae6796cdbadaf1f4',
+  'registros.js': 'a9b86d5531d8e9502b1ce2644160b825eb68a1d1cd59ffa5e625394373001058',
+  'colab.js': '14382bd33ab5f7c076860211eef84cd1f9cec79d36221c0c8a4e6ccb391b1045',
+  'tv.js': '3f5c30ead5d3cf36bf21b31cd4fb8914d82b09607b5332b4042b0dfaf95cee46',
+  'backup.js': '7b4737ae27665080c0851f84d6a1e93c00b7157b6e05d3d779364d13885ab610',
+  'juntar.js': 'acfbe746fac317c47d844509c055cf2e962324a5c7dfb242a072aa5ef19051f4',
+  'dois.js': '23c473b91cd242c85ce8391244335696af9875da51c71adb319794d5000967ee',
+  'nuvem.js': '95d51bcc602f96394f64d39dc5dd9a99003f20ddfb8e88c9ac0c291863633d8f',
+  'versao.js': '9609dd242659748db6f6125a4b885d081ddac526f3bd1cb8d6ef44ff421bfa5d',
+  'busca.js': 'fdd8491366717ebce0a168abce3f21af7aba5a288998e402a5f145682e466cab',
+  'inicio.js': '089691553e8132d1f71dd05612a42ec9c032c3797fbb1c507213f86499fbd573',
+  'drive.js': 'd1641d6862bf42738eb06b5810a2eb070121cf90a8df48ede6ee1dee17a56c95',
+  'icons/icon-192.png': '1cbe6ae890a942faf0bf007dd43d32820e2789ef4c2d80983c24785c27765724',
+  'icons/icon-512.png': '9fae9ad02382f3441fcb0fb6230a4ad1cf4e5d457480c27973e15c5df31bf95e',
+  'icons/icon-maskable-512.png': 'f8876ba503b946928e7b548690e1ed8264d9b9c25501424e9649e22b37d64ca4',
+  'icons/apple-touch-icon.png': '3ebf932680e5de7cf559effe5c1cba5b981582877d148ee7e438ede0e9dde85f',
+  'icons/favicon-32.png': '57a74ad2ddb70da36dd567b5a436eb22251368f0ffc0c0b5f4f8d8502f5a7731'
+}/*fim*/;
+const ESPERA_MARCA = 1800000;   // 30 min: o site guarda arquivo velho por uns 10. Passou disso e continua diferente, aceita, para nenhum PC ficar preso na versão velha
 const DO_APP = new Map(ARQUIVOS.map(u => [new URL(u, self.location).pathname, u === './' ? 'index.html' : u]));
 const PASTA_LIB = new URL('lib/', self.location).href;
 const FONTE_CSS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
@@ -40,12 +87,15 @@ self.addEventListener('install', ev => {
   ev.waitUntil((async () => {
     // o número da versão no endereço faz o site mandar o arquivo de agora, e não o que ficou guardado no caminho. Só guarda quando chegou tudo
     const veio = await Promise.all(ARQUIVOS.map(async u => { const r = await fetch(new Request(u + '?v=' + VERSAO, { cache: 'reload' })); if (!r.ok) throw new Error(u + ': ' + r.status);
-      if (u === 'index.html' && ((await r.clone().text()).match(/class="foot">\s*v([\d.]+)/) || [])[1] !== VERSAO.slice(6)) throw new Error('o index.html do site é de outra versão'); return r; }));
+      if ((u === 'index.html' || u === './') && ((await r.clone().text()).match(/class="foot">\s*v([\d.]+)/) || [])[1] !== VERSAO.slice(6)) throw new Error('o index.html do site é de outra versão'); return r; }));
+    const outro = (await Promise.all(veio.map(async (r, i) => MARCAS[ARQUIVOS[i]] && await marca(r.clone()) !== MARCAS[ARQUIVOS[i]] ? ARQUIVOS[i] : ''))).filter(Boolean);
+    if (outro.length && !await jaEsperou()) throw new Error('o site ainda entrega arquivo de outra versão: ' + outro.join(', '));   // F-613: não entra misturada; a trava tenta de novo sozinha
     const app = await caches.open(APP);
     await Promise.all(veio.map((r, i) => app.put(ARQUIVOS[i], r)));
     const libs = await caches.open(LIBS);
     await Promise.all(BIBLIOTECAS.map(async u => { if (!(await libs.match(u))) await libs.add(new Request(u, { cache: 'reload' })); }));
     try { await comLimite(guardarFonte(FONTE_CSS), 5000); } catch (e) { /* fonte bloqueada ou lenta: o app usa a do sistema, e a versão nova não espera por ela */ }
+    await caches.delete('noxp2-espera');
     await self.skipWaiting();
   })());
 });
@@ -69,6 +119,14 @@ self.addEventListener('fetch', ev => {
   if (url.origin === self.location.origin) { ev.respondWith(DO_APP.has(url.pathname) ? doApp(DO_APP.get(url.pathname)) : redePrimeiro(req)); return; }
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') { ev.respondWith(guardadoEAtualiza(req, FONTES)); return; }
 });
+
+const marca = async r => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', await r.arrayBuffer())), b => b.toString(16).padStart(2, '0')).join('');
+/** Já faz 30 minutos que esta versão não entra porque um arquivo não bate? */
+async function jaEsperou() {
+  const c = await caches.open('noxp2-espera'), g = await c.match('marca'), j = g ? await g.json() : null;
+  if (j && j.v === VERSAO) return Date.now() - j.desde > ESPERA_MARCA;
+  await c.put('marca', new Response(JSON.stringify({ v: VERSAO, desde: Date.now() }))); return false;
+}
 
 async function doApp(nome) {
   const guardado = await caches.match(nome, { cacheName: APP });

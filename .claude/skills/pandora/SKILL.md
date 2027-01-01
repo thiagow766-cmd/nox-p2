@@ -117,7 +117,7 @@ dos arquivos e as pendências dele. **No máximo 3 por vez**: a máquina é uma 
 - **"O que já foi testado/achado?"** → `resumo` (ou `.tribunal/MEMORIA.md`), em linguagem simples.
 - **"Re-testa o que foi corrigido"** → `regressao --gravar` e o Juiz para os `corrigido`.
 - **"Corrige o F-…"** → na branch de trabalho: cenário ou teste que falha antes e passa depois, `robo.cjs testes` e `sorteio` sem falha
-  nova, versão nova (`index.html` e `sw.js`), linha em `claude/app_p2_decisoes.md`, `status F-… corrigido`.
+  nova, versão nova (`index.html` e `sw.js`), `node teste/carimbo.cjs`, linha em `claude/app_p2_decisoes.md`, `status F-… corrigido`.
 - **"Testa só a tela X"** → rodada com `--foco` e `--telas`, e `plano ajustar` depois.
 - **"Sumiu lançamento" / "o outro PC está diferente"** → primeiro proteger (não abrir o PC atrasado com internet, baixar as cópias),
   depois reproduzir com `equipe`, depois recuperar no teste antes de ensinar o caminho ao dono.
