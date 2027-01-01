@@ -671,6 +671,20 @@
     return igual([junta(so), junta(falta), bc[9001].length, (bc[9002] || []).length, [10, 9, 8].map(criado => jtSegue('dia', { criado }, viu))],
       [[{ L1: { H: 140.5 }, L2: { H: 20 }, L5: { H: 55 }, L9: { H: 12 }, L3: { H: 88.8 } }, [['S/peso/L5/H', 55, 50]]], [{ L1: { H: 140.5 }, L5: { H: 50 }, L2: { H: 20 }, L3: { H: 88.8 } }, [['S/peso/L5/H', 50, 55], ['S/peso/L2/H', 20, '-']]], 1, 1, [true, true, false]]); });
 
+  await caso('Nuvem: sem versão em comum, o valor que perde no turno aberto vai para "Conferir"; dia antigo não (F-565)', () => {
+    const t = { criado: 9, turno: '2026-12-15', recs: [], peso: { L1: { H: 104.5 } }, confU: { 3: 'IRIS' } }, m = cop(t); m.peso.L1.H = 140.5; m.confU[3] = 'KLEBER';
+    const r = jtTurno({ b: null, m, t, confia: false }), c = (a, b) => ({ exp: { dias: { '2026-12-10': { L: { 1: { kg: a } } }, '2026-12-15': { L: { 1: { kg: a } } } } }, banco: {} }), k = jtCadastros({ b: null, m: c(7), t: c(9), confia: false, aberto: ['2026-12-15'] });
+    return igual([r.disputas.map(d => [d.p, [d.ficou, d.saiu].sort(), !!jtOnde(d.p)]), k.disputas.map(d => d.p)], [[['S/peso/L1/H', [104.5, 140.5], true], ['S/confU/3', ['IRIS', 'KLEBER'], true]], ['M/exp/dias/2026-12-15/L/1/kg']]); });
+  await caso('Nuvem: data do turno corrigida no app antigo: o que foi junto não fica nos dois dias, e o que já era do outro dia não se mexe (F-566)', () => {
+    const d = (x, l) => ({ exp: { dias: x }, contagem: l, cp: [], banco: {} }), e14 = { L: { 1: { kg: 101.5 }, 2: { kg: 102.5 } } }, c14 = { lojas: { 2: { pal: 7 } } };
+    const la = d({ '2026-12-14': cop(e14), '2026-12-15': { L: { 9: { kg: 5 } } } }, { '2026-12-14': cop(c14) }), m = d({ '2026-12-15': { L: { 1: { kg: 101.5 }, 2: { kg: 102.5 }, 9: { kg: 5 } } } }, { '2026-12-15': cop(c14) });
+    const so = v => [Object.keys(v.exp.dias).filter(k => jtCheio(v.exp.dias[k])).map(k => [k.slice(8), v.exp.dias[k].L]), Object.keys(v.contagem).filter(k => jtCheio(v.contagem[k])).map(k => k.slice(8))], fim = [[['15', { 1: { kg: 101.5 }, 2: { kg: 102.5 }, 9: { kg: 5 } }]], ['15']];
+    const corrigiuAqui = jtCadastros({ b: cop(la), m: cop(m), t: cop(la), confia: true, primeira: true, aberto: ['2026-12-15'], data: { meu: '2026-12-15', la: '2026-12-14', fica: '2026-12-15' } }), corrigiuLa = jtCadastros({ b: null, m: cop(la), t: cop(m), confia: false, aberto: ['2026-12-14'], data: { meu: '2026-12-14', la: '2026-12-15', fica: '2026-12-15' } });
+    return igual([so(corrigiuAqui.v), corrigiuAqui.disputas.length, so(corrigiuLa.v), corrigiuLa.disputas.length], [fim, 0, fim, 0]); });
+  await caso('Nuvem: linhas do pedido que voltam para o PC que saiu do app antigo: até 3, uma por uma; mais que isso, uma linha por assunto, sempre com aviso (F-567, F-568)', () => {
+    const t = { criado: 9, turno: '2026-12-15', recs: Array.from({ length: 12 }, (_, i) => ({ pre: '77', dest: String(i + 1), cod: '9001', qPed: 10 })), peso: {} }, j = tira => { const m = cop(t); m.recs = m.recs.slice(0, 12 - tira); const r = jtTurno({ b: cop(t), m, t: cop(t), confia: true, primeira: true }); return [r.v.recs.length, r.disputas.map(d => jtOnde(d.p))]; };
+    const muitos = j(5), um = j(1); return igual([muitos, um[0], um[1].length, /loja 12/.test(um[1][0])], [[12, ['Pedido: 5 lugares que faltavam neste PC']], 12, 1, true]); });
+
   await caso('Nuvem: o app antigo mandando por cima o valor que já foi corrigido não desfaz a correção; valor que nunca esteve ali entra (F-549)', () => {
     const A = { criado: 5, turno: '2026-12-15', recs: [], peso: { L1: { H: 104.5 }, L2: { H: 7 } }, colab: { 1: 'KLEBER' } }, B = cop(A); B.peso.L1.H = 140.5; B.colab[1] = 'CAMILO'; const antes = {}; jtDifs(A, B, 'S', (p, v) => { antes[p] = jtTxt(v); });
     const t = cop(A); t.peso.L2.H = 9; t.peso.L3 = { H: 212.3 }; const r = jtTurno({ b: cop(B), m: cop(B), t, confia: false, antes: (p, v) => antes[p] === jtTxt(v) });

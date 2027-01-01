@@ -228,7 +228,10 @@ async function nuvemReceber(area, novas) {
   const restaurou = novos.some(f => f.B.v === undefined && nuvemMiudo(f.k) && f.em && f.em === f.vi) ? await nuvemRestaurou() : 0;
   const vista = f => !tv && f.B.v === undefined && f.B.prefere === undefined && nuvemMiudo(f.k) && !!f.em && f.em === f.vi && jtSegue(f.k, f.k === 'dia' ? S : M, f.retrato || f.t), antes = await nuvemAntes();
   const vai = novos.filter(f => !nuvemMes(f.k)), x = f => ({ b: vista(f) ? f.retrato || f.t : f.B.v, t: f.t, primeira: vista(f), atrasado: restaurou > Math.min(f.vi, Date.now()) - 36 * 3600e3, confia: vista(f) || (f.B.v !== undefined && jtDescende(f.B.vv, f.vv)), prefere: f.B.prefere, tv, antes, aberto: [S.turno, turnoHoje()], hist: [M].concat(vai.filter(c => c.k === 'cad').map(c => c.t)).flatMap(c => ((c || {}).hist || []).map(h => h.turno)) });
-  const junta = () => vai.map(f => f.minha ? null : f.k === 'dia' ? jtTurno(Object.assign(x(f), { m: nuvemCopiaDe(S) })) : f.k === 'cad' ? jtCadastros(Object.assign(x(f), { m: nuvemCopiaDe(M) })) : jtPessoas(Object.assign(x(f), { m: nuvemCopiaDe(SEG.meta) })));
+  const fD = vai.find(f => f.k === 'dia' && !f.minha), turno = () => jtTurno(Object.assign(x(fD), { m: nuvemCopiaDe(S) }));
+  // a data do turno está diferente nos dois lados, e não dá para saber pela versão quem a corrigiu (PC no app antigo, ou que acabou de sair dele)
+  const data = () => { if (!fD || S.turno === fD.t.turno || (!vista(fD) && x(fD).confia)) return null; const r = turno(); return r.outroTurno ? null : { meu: S.turno, la: fD.t.turno, fica: r.v.turno }; };
+  const junta = () => vai.map(f => f.minha ? null : f.k === 'dia' ? turno() : f.k === 'cad' ? jtCadastros(Object.assign(x(f), { m: nuvemCopiaDe(M), data: data() })) : jtPessoas(Object.assign(x(f), { m: nuvemCopiaDe(SEG.meta) })));
   let R; try { R = junta(); } catch (e) { NUV.mt = ''; throw e; } const semBase = (r, i) => r && vai[i].B.v === undefined && r.perdeu > 0;
   // cópia do que ficou de fora, antes de trocar qualquer coisa
   if (!tv) { if (R.some((r, i) => r && (semBase(r, i) || (r.voltou > 0)))) await copiaAntes('juntar com a nuvem'); for (let i = 0; i < R.length; i++) { const r = R[i], f = vai[i]; if (r && r.perdeu > 0 && f.k !== 'seg') await nuvemGuardarCopia(f); } }

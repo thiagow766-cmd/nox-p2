@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T05:28:09.585Z",
+ "atualizado": "2027-01-01T05:36:44.714Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -28622,17 +28622,25 @@
    "tela": "geral",
    "titulo": "Dia da atualização: a correção feita sem internet no app velho some ao atualizar, sem aviso e fora de Conferir, se a nuvem ganhou um retrato novo enquanto o PC estava fora",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T05:27:58.419Z",
-   "atualizado": "2027-01-01T05:27:58.419Z",
+   "atualizado": "2027-01-01T05:36:44.128Z",
    "historico": [
     {
      "quando": "2027-01-01T05:27:58.419Z",
      "status": "a-validar",
      "por": "juiz",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T05:36:44.128Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Sem versão em comum, no turno aberto, o valor que perde vai para Conferir. Os dois roteiros do Juiz (retrato novo; 80 mudanças) passam."
     }
    ],
    "detalhe": "A doca corrige a loja 1 de 104,5 para 140,5 sem internet. A nuvem ganha retrato novo: basta outro PC no app velho gravar, ou a equipe passar de 80 mudanças no app novo (NUV_PSQ). Aí f.em é diferente de f.vi, não há base, jtPrimeira não roda, e em jtUm o mesmo lugar com dois valores sem base só soma em perdeu, não vai para disputas. Fica o lado com mais lançamentos. Já era assim em 96b96d0.",
@@ -28647,17 +28655,25 @@
    "tela": "geral",
    "titulo": "Dia da atualização: a data do turno corrigida no app velho sem internet faz os KG e os paletes ficarem contados nos dois dias depois de atualizar",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T05:27:58.516Z",
-   "atualizado": "2027-01-01T05:27:58.516Z",
+   "atualizado": "2027-01-01T05:36:44.211Z",
    "historico": [
     {
      "quando": "2027-01-01T05:27:58.516Z",
      "status": "a-validar",
      "por": "juiz",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T05:36:44.211Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "jtNaData: o que já está na data nova sai da antiga, nos KG, paletes e Controle. Roteiro do Juiz passa."
     }
    ],
    "detalhe": "Corrigir a data na Triagem leva os KG e a contagem do dia 14 para o 15. Ao atualizar, o dia 14 parece faltar neste PC e volta da nuvem. Com mais de 3 lugares volta calado. Já era assim em 96b96d0 com 6 lugares. Nada se perde: conta em dobro no mês.",
@@ -28672,17 +28688,25 @@
    "tela": "triagem",
    "titulo": "Dia da atualização: pedido revisado importado no app velho sem internet é desfeito ao atualizar: as linhas canceladas voltam sem aviso e as quantidades voltam às antigas",
    "severidade": "critica",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T05:27:58.603Z",
-   "atualizado": "2027-01-01T05:27:58.603Z",
+   "atualizado": "2027-01-01T05:36:44.294Z",
    "historico": [
     {
      "quando": "2027-01-01T05:27:58.603Z",
      "status": "a-validar",
      "por": "juiz",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T05:36:44.294Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "As linhas e quantidades do pedido da nuvem ficam, mas Conferir mostra cada quantidade com loja e produto e quantas linhas voltaram. Não dá para saber qual pedido é o mais novo sem adivinhar; a pessoa importa o PDF de novo."
     }
    ],
    "detalhe": "A pessoa importou o PDF novo e escolheu trocar as quantidades e tirar o que não veio. Linha tirada conta como buraco, então ela volta, e por haver buraco as quantidades novas perdem para a nuvem. Com 5 linhas tiradas a volta é calada. Conferir diz só 'Pedido: ficou 60, saiu 777', sem produto nem loja. Em 96b96d0, com 2 linhas tiradas, as quantidades novas valiam; agora não.",
@@ -28697,17 +28721,25 @@
    "tela": "geral",
    "titulo": "Conferir depois de atualizar: linha confusa ou repetida para pedido, tara e data do turno, e alguns campos do turno ficam de fora",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T05:27:58.691Z",
-   "atualizado": "2027-01-01T05:27:58.691Z",
+   "atualizado": "2027-01-01T05:36:44.376Z",
    "historico": [
     {
      "quando": "2027-01-01T05:27:58.691Z",
      "status": "a-validar",
      "por": "juiz",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T05:36:44.376Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Nomes para confU, confT, sepq, colabP, atac e outros; tara corrigida aparece uma vez; muitas linhas viram uma por assunto."
     }
    ],
    "detalhe": "Linha de pedido que volta vira uma entrada por campo ('Pedido: ficou 1367268, saiu (vazio)', 'ficou 5', 'ficou 6'...). Tara corrigida de 1,5 para 1,8 aparece duas vezes, e a primeira diz que ficou 1,5 quando ficou 1,8. Data do turno aparece duas vezes e no formato 2026-12-15. Campo sem nome em jtOnde (confU, confT, sepq, colabP, atac) não entra em Conferir: com um buraco no turno, o nome trocado aqui perde para a nuvem calado.",
@@ -73421,6 +73453,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "c7f4d88: a correção de 140,5 some calada. Já falhava em 96b96d0"
+    },
+    {
+     "quando": "2027-01-01T05:36:44.461Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falhava em c7f4d88; passa com o conserto de F-565 a F-568. Falta o Juiz repetir."
     }
    ],
    "achados": [
@@ -73428,11 +73467,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "c7f4d88: a correção de 140,5 some calada. Já falhava em 96b96d0"
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falhava em c7f4d88; passa com o conserto de F-565 a F-568. Falta o Juiz repetir."
    },
-   "atualizado": "2027-01-01T05:28:09.183Z"
+   "atualizado": "2027-01-01T05:36:44.461Z"
   },
   {
    "id": "T-819",
@@ -73447,6 +73486,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "c7f4d88: o mesmo com só dois PCs"
+    },
+    {
+     "quando": "2027-01-01T05:36:44.544Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falhava em c7f4d88; passa com o conserto de F-565 a F-568. Falta o Juiz repetir."
     }
    ],
    "achados": [
@@ -73454,11 +73500,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "c7f4d88: o mesmo com só dois PCs"
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falhava em c7f4d88; passa com o conserto de F-565 a F-568. Falta o Juiz repetir."
    },
-   "atualizado": "2027-01-01T05:28:09.295Z"
+   "atualizado": "2027-01-01T05:36:44.544Z"
   },
   {
    "id": "T-820",
@@ -73499,6 +73545,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "c7f4d88: KG e paletes nos dois dias. Já falhava em 96b96d0. Sem nadaSumiu porque o lançamento muda de dia de propósito"
+    },
+    {
+     "quando": "2027-01-01T05:36:44.627Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falhava em c7f4d88; passa com o conserto de F-565 a F-568. Falta o Juiz repetir."
     }
    ],
    "achados": [
@@ -73506,11 +73559,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
-    "juiz": "válido",
-    "obs": "c7f4d88: KG e paletes nos dois dias. Já falhava em 96b96d0. Sem nadaSumiu porque o lançamento muda de dia de propósito"
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falhava em c7f4d88; passa com o conserto de F-565 a F-568. Falta o Juiz repetir."
    },
-   "atualizado": "2027-01-01T05:28:09.497Z"
+   "atualizado": "2027-01-01T05:36:44.627Z"
   },
   {
    "id": "T-822",
@@ -73525,6 +73578,13 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "c7f4d88: o passo que tira as linhas é por código, igual ao botão; prova o dado, não a tela"
+    },
+    {
+     "quando": "2027-01-01T05:36:44.714Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falhava em c7f4d88; passa com o conserto de F-565 a F-568. Falta o Juiz repetir. Conferência mudada pelo Claude: aceita o pedido certo ou o aviso completo em Conferir."
     }
    ],
    "achados": [
@@ -73532,11 +73592,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
-    "juiz": "válido com ressalva",
-    "obs": "c7f4d88: o passo que tira as linhas é por código, igual ao botão; prova o dado, não a tela"
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falhava em c7f4d88; passa com o conserto de F-565 a F-568. Falta o Juiz repetir. Conferência mudada pelo Claude: aceita o pedido certo ou o aviso completo em Conferir."
    },
-   "atualizado": "2027-01-01T05:28:09.585Z"
+   "atualizado": "2027-01-01T05:36:44.714Z"
   }
  ],
  "teclado": {

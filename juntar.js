@@ -47,15 +47,30 @@ function jtUm(b, m, t, p, C) {
   if (C.primeira) { const la = !jtIgual(t, b) || C.prefere === 'la'; C.disputas.push(la ? { p, ficou: t, saiu: m } : { p, ficou: m, saiu: t }); return la ? t : m; }   // não dá para saber qual é o mais novo: os dois valores vão para "Conferir"
   if (!C.confia && C.temBase && jtIgual(m, b)) { if (C.velha) { C.perdeu++; return m; } if (C.antes && C.antes(p, t)) { C.disputas.push({ p, ficou: m, saiu: t, antigo: 2 }); return m; }   // o app antigo manda o turno inteiro a cada lançamento: o valor que já foi trocado não volta por cima da correção (F-549)
     C.disputas.push({ p, ficou: t, saiu: m, antigo: 1 }); return t; }   // app antigo gravou por cima: não dá para saber se a pessoa viu o valor de antes, então ele fica na lista
-  const aqui = C.temBase ? C.velha && !C.confia : C.prefere === 'aqui'; if (C.temBase && !aqui) C.disputas.push({ p, ficou: t, saiu: m }); else C.perdeu++;
+  const aqui = C.temBase ? C.velha && !C.confia : C.prefere === 'aqui'; if (C.temBase && !aqui) C.disputas.push({ p, ficou: t, saiu: m }); else { C.perdeu++; if (!C.temBase && C.conta && C.conta(p)) C.disputas.push(aqui ? { p, ficou: m, saiu: t } : { p, ficou: t, saiu: m }); }   // F-565: sem base, no turno aberto, nenhum dos dois some calado
   return aqui ? m : t;
 }
 /** Este PC acabou de sair do app antigo, que não diz o que foi apagado de propósito: um backup de hoje cedo, ou um Ctrl+Z sem internet, deixa aqui os mesmos buracos (F-561, F-564). Então nada conta como apagado: o que falta aqui volta da nuvem.
-    Com poucos buracos, cada um vai para "Conferir", para quem apagou de propósito poder apagar de novo. Devolve { v } quando já decidiu. */
+    O que voltou vai para "Conferir" (`jtBuracos`), para quem apagou de propósito poder apagar de novo. Devolve { v } quando já decidiu. */
 function jtPrimeira(b, m, t, p, C) {
   if (jtIgual(m, b)) return { v: t }; if (t === undefined) return { v: m }; if (jtCheio(m)) return jtCheio(t) ? null : { v: m };
-  if (!jtCheio(t) || C.faltam > 3 || !jtIgual(t, b)) return { v: t }; if (jtObj(t) && !JT_INTEIRO.test(p)) return { v: jtCampos(b, {}, t, p, C) };
-  C.disputas.push({ p, ficou: t, saiu: m }); return { v: t };
+  if (!jtCheio(t) || !jtIgual(t, b)) return { v: t }; if (jtObj(t) && !JT_INTEIRO.test(p)) return { v: jtCampos(b, {}, t, p, C) };
+  C.buracos.push({ p, v: typeof t === 'object' ? 'o da nuvem' : t, n: Array.isArray(t) ? t.length : 1 }); return { v: t };
+}
+/** O que faltava neste PC e voltou da nuvem: até 3 lugares, um por um; mais que isso, uma linha por assunto (F-567). */
+function jtBuracos(C) {
+  const L = (C.buracos || []).filter(x => jtOnde(x.p)), G = {}; if (L.length <= 3) { L.forEach(x => C.disputas.push({ p: x.p, ficou: x.v, saiu: undefined })); return; }
+  L.forEach(x => { const [r, a] = x.p.split('/'), g = (r === 'S' ? { recs: 'Pedido', peso: 'Pesagem' }[a] || 'Separação e nomes do turno' : { exp: 'Expedição', contagem: 'Contagem', banco: 'Tara' }[a] || 'Cadastros'); G[g] = (G[g] || 0) + (x.n || 1); });
+  Object.keys(G).forEach(g => C.disputas.push({ p: 'N/' + g + '/' + G[g], ficou: 'o da nuvem', saiu: undefined }));
+}
+/** A data do turno foi corrigida só num dos lados: o que o outro lado (L) tem no dia dl passa para dw, onde o lado que ficou (W) já o tem. Sem isto os mesmos KG e paletes ficavam nos dois dias (F-566). Mexe em L. */
+function jtNaData(L, W, dl, dw) {
+  const passa = (a, w0, w1, z) => Object.keys(a).forEach(k => { const v = a[k], y = (w1 || {})[k]; if (!jtCheio(v) || !jtCheio(y)) return;
+    if (jtObj(v)) { if (!jtObj(y)) return; const o = jtObj(z[k]) ? z[k] : {}; passa(v, (w0 || {})[k], y, o); if (jtCheio(o)) z[k] = o; if (!jtCheio(v)) delete a[k]; return; }
+    if (!jtCheio((w0 || {})[k]) && !jtCheio(z[k])) { z[k] = v; delete a[k]; } });
+  [o => jtExp(o), o => (o || {}).contagem || {}].forEach(fn => { const D = fn(L), E = fn(W); if (!D[dl] || !E[dw]) return; const z = D[dw] || {}; passa(D[dl], E[dl], E[dw], z); if (jtCheio(z)) D[dw] = z; if (!jtCheio(D[dl])) delete D[dl]; });
+  const k = r => [r[4], r[5], r[6]].join('|'), no = d => new Set(((W || {}).cp || []).filter(r => jtIso(r[0]) === d).map(k)), A = no(dl), B = no(dw); ((L || {}).cp || []).forEach(r => { if (jtIso(r[0]) === dl && B.has(k(r)) && !A.has(k(r))) r[0] = br(dw); });
+  return L;
 }
 /** Cada lugar em que `d` ficou diferente de `a`, com o valor de antes. Os mesmos caminhos do jtUm. */
 function jtDifs(a, d, p, fn) {
@@ -71,7 +86,8 @@ function jtCampos(b, m, t, p, C) {
 }
 function jtLinhas(b, m, t, p, L, C) {
   const B = jtPorChave(b, L[1]), A = jtPorChave(m, L[1]), T = jtPorChave(t, L[1]), r = [], soma = L[2] === 'soma';
-  const um = k => { const v = soma ? (A.has(k) ? A.get(k) : T.get(k)) : jtUm(B.get(k), A.get(k), T.get(k), p + '/' + k, C); if (v !== undefined) r.push(v); };
+  const um = k => { if (C.primeira && !soma && !A.has(k) && T.has(k) && jtIgual(T.get(k), B.get(k))) { C.buracos.push({ p: p + '/' + k, v: 'o da nuvem' }); r.push(T.get(k)); return; }
+    const v = soma ? (A.has(k) ? A.get(k) : T.get(k)) : jtUm(B.get(k), A.get(k), T.get(k), p + '/' + k, C); if (v !== undefined) r.push(v); };
   T.forEach((x, k) => um(k)); A.forEach((x, k) => { if (!T.has(k)) um(k); }); return r;
 }
 
@@ -123,12 +139,14 @@ const jtSem = (o, k) => { const r = Object.assign({}, o); k.forEach(x => delete 
 function jtSoDados(o) { if (!o) return o; const r = jtSem(o, ['drive', 'bkIgnorar']); if (r.rend && r.rend.atual !== undefined) r.rend = jtSem(r.rend, ['atual']); return r; }
 /** Cadastros (M). x: { b, m, t, confia, antiga: gravada por app sem o registro de versões, prefere }. */
 function jtCadastros(x) {
-  const f = jtSoDados, b = f(x.b), m = f(x.m), t = f(x.t), C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], perdeu: 0, antes: x.antes };
+  const f = jtSoDados, m = f(x.m); let b = f(x.b), t = f(x.t); const C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], buracos: [], perdeu: 0, antes: x.antes };
+  if (x.data) { const { meu, la, fica } = x.data, solta = o => o && Object.assign(o, JSON.parse(JSON.stringify({ exp: o.exp, contagem: o.contagem, cp: o.cp }))); if (fica === la) jtNaData(m, t, meu, la); else if (fica === meu) { b = jtNaData(solta(b), m, la, meu); t = jtNaData(solta(t), m, la, meu); } }
+  if (!x.tv && !x.prefere) C.conta = p => { const d = /^M\/(?:exp\/dias|contagem)\/(\d{4}-\d\d-\d\d)\//.exec(p); return !!d && (x.aberto || []).indexOf(d[1]) >= 0; };
   C.velha = !C.confia && !!b && (jtUltimoDia(t) < jtUltimoDia(m) || jtFaltam(b, t) > 0); // sem registro da última troca, vale o lado que tem mais dias; o último dia só desempata. Um PC parado há 6 dias que abre o turno de hoje (ou com o relógio adiantado) tem o dia mais novo, mas não tem os do meio (F-535)
   // o dia que está aberto não conta: a primeira loja lançada hoje num PC parado não o deixa mais adiantado que quem corrigiu os dias de trás
   const fM = jtFaltam(t, m, x.aberto), fT = jtFaltam(m, t, x.aberto), uM = jtUltimoDia(m, x.aberto), uT = jtUltimoDia(t, x.aberto); C.prefere = fM !== fT ? (fM > fT ? 'la' : 'aqui') : uM !== uT ? (uM > uT ? 'aqui' : 'la') : x.prefere || 'la';
   if (x.primeira && b) { C.primeira = true; C.faltam = jtFaltam(b, m) + jtSomem(jtSem(b, ['memHist', 'hist', 'hm', 'disputas', 'pontosCfgHist', 'banco']), m, 'M') + Object.keys(b.banco || {}).reduce((n, c) => n + (b.banco[c] || []).filter(y => !((m.banco || {})[c] || []).some(z => normForn(z.forn) === normForn(y.forn))).length, 0); C.prefere = x.atrasado || C.faltam ? 'la' : 'aqui'; }   // tara trocada não é tara que falta
-  const v = jtOrdem(jtCampos(b || {}, m, t, 'M', C)); let voltou = 0; if (!C.confia || C.primeira) jtTaras(m, t, v, C);
+  const v = jtOrdem(jtCampos(b || {}, m, t, 'M', C)); let voltou = 0; if (!C.confia || C.primeira) jtTaras(m, t, v, C); C.buracos = C.buracos.filter(y => { const q = /^M\/banco\/([^/]+)\/(.*)$/.exec(y.p); return !q || ((v.banco || {})[q[1]] || []).some(z => jtLista('M/banco/x')[1](z) === q[2]); }); jtBuracos(C);
   // nem com a versão certa um lote de dias some: dois dias ou mais que faltam de um lado voltam
   if (C.confia) voltou = Math.max(jtDiasDeVolta(v, m, 2), jtDiasDeVolta(v, t, 2));
   if (x.m.drive) v.drive = x.m.drive; else if (x.t.drive) v.drive = x.t.drive; if (x.m.bkIgnorar) v.bkIgnorar = x.m.bkIgnorar; if ((x.m.rend || {}).atual) v.rend = Object.assign({}, v.rend, { atual: x.m.rend.atual });
@@ -160,12 +178,12 @@ const jtFolhas = v => jtObj(v) ? Object.values(v).reduce((a, x) => a + jtFolhas(
 const jtTurnoCheio = s => !!s && (typeof TURNO_NOTAS !== 'undefined' ? TURNO_NOTAS : ['recs', 'fora', 'peso', 'emp', 'colab', 'obs', 'atac', 'desceu', 'desceuMais']).concat('dec').some(k => jtCheio(s[k]));   // a mesma lista do Histórico: faltava o ressuprimento, e o turno sem pedido saía sem cópia (F-512)
 /** Turno aberto (S). O mesmo turno (aberto na mesma hora) se junta; turnos diferentes nunca se misturam: fica o mais novo e o outro vai para o Histórico. */
 function jtTurno(x) {
-  const { b, m, t } = x, C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], perdeu: 0, antes: x.antes };
+  const { b, m, t } = x, C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], buracos: [], perdeu: 0, antes: x.antes, conta: !x.tv && !x.prefere ? () => true : null };
   if ((m.criado || 0) === (t.criado || 0) && (m.criado || m.turno === t.turno)) {
     const bb = b && (b.criado || 0) === (m.criado || 0) ? b : null; if (!bb) { C.confia = false; C.temBase = false; }
     C.velha = !C.confia && !!bb && jtFolhas(t) + 3 < jtFolhas(bb); C.prefere = jtFolhas(m) > jtFolhas(t) ? 'aqui' : x.prefere || 'la';
     if (x.primeira && bb) { C.primeira = true; C.faltam = jtSomem(jtSemHora(bb), m, 'S'); C.prefere = x.atrasado || C.faltam ? 'la' : 'aqui'; }
-    return { v: jtCampos(bb || {}, m, t, 'S', C), disputas: C.disputas, perdeu: C.perdeu, velha: C.velha };
+    const v = jtCampos(bb || {}, m, t, 'S', C); jtBuracos(C); return { v, disputas: C.disputas, perdeu: C.perdeu, velha: C.velha };
   }
   const cB = b && b.criado; let fica = cB && cB === t.criado ? 'aqui' : cB && cB === m.criado ? (x.confia || (t.criado || 0) > (m.criado || 0) ? 'la' : 'aqui') : (m.criado || 0) > (t.criado || 0) ? 'aqui' : 'la';
   // turno novo e vazio (ou sem pedido, F-546), aberto por quem nunca viu o turno que está cheio (app antigo, ou PC sem internet), não tira o da equipe da tela (F-534, F-538)
@@ -202,9 +220,10 @@ function jtOndeQuem(b) { const [t, c, l, l2] = String(b || '').split('|'), i = t
   return t === 'ns' ? 'Loja ' + l + ', por que ' + prod + ' saiu' : t === 'af' ? 'Atacado, loja ' + l2 + ' desmarcada' : 'Não separar hoje, ' + prod; }
 /** Onde foi, em palavras. Vazio: detalhe que o app calcula sozinho e não precisa de aviso. */
 function jtOnde(p) {
-  const [r, a, b, c, d, e] = p.split('/'), dia = x => String(x || '').slice(8, 10) + '/' + String(x || '').slice(5, 7);
+  const [r, a, b, c, d, e] = p.split('/'); if (r === 'N') return a + ': ' + b + (b === '1' ? ' lugar que faltava' : ' lugares que faltavam') + ' neste PC'; const dia = x => String(x || '').slice(8, 10) + '/' + String(x || '').slice(5, 7);
   if (r === 'S') { if (/^(peso|dec|obs|emp)$/.test(a) && typeof undoDesc === 'function') { let t = ''; try { t = undoDesc([{ p: p.split('/') }]); } catch (er) {} return t ? (a === 'peso' ? 'Pesagem: ' : 'Separação: ') + String(t).replace(/^\s+/, '') : a === 'peso' ? 'Pesagem: ' + b : ''; }
-    return { colab: 'Colaborador da loja ' + b, turno: 'Data do turno', desceu: 'Empilhador: quem desceu o produto ' + codTela(b || ''), quem: jtOndeQuem(b), desceuMais: 'Empilhador: ressuprimento do produto ' + b, recs: 'Pedido' }[a] || ''; }
+    return { colab: 'Colaborador da loja ' + b, turno: 'Data do turno', desceu: 'Empilhador: quem desceu o produto ' + codTela(b || ''), quem: jtOndeQuem(b), desceuMais: 'Empilhador: ressuprimento do produto ' + b, recs: 'Pedido' + (/\|/.test(b || '') ? ', loja ' + b.split('|')[1] + ', produto ' + codTela(b.split('|')[2]) : ''),
+      colabP: 'Colaborador do peso da loja ' + b, confU: 'Conferente das unidades da loja ' + b, confT: 'Conferente total da loja ' + b, sepq: 'Quantidade separada na loja ' + b, atac: 'Atacado, pedido ' + b, excl: 'Atacado, pedido tirado do dia', ajuda: 'Ajudante do empilhador', lojasExtra: 'Loja incluída à mão', fora: 'Produto fora da pré' }[a] || ''; }
   if (r !== 'M') return ''; if (a === 'exp' && b === 'dias' && d === 'L') return /^(arqs|nota|lotes)$/.test(p.split('/')[6] || '') ? '' : 'Expedição ' + dia(c) + ', loja ' + e + (p.split('/')[6] ? ' (' + (JT_EXP[p.split('/')[6]] || p.split('/')[6]) + ')' : '');
   if (a === 'contagem') return 'Contagem ' + dia(b) + (c === 'viagens' ? ', ' + (Number(d) + 1) + 'ª viagem' + (e ? ', ' + (Number(e) + 1) + 'º caminhão' : '') : c === 'fech' ? ', frigorífico' : c === 'crImp' ? ', crachá impresso da loja ' + d : c === 'confCracha' ? ', crachá de quem conferiu' : d ? ', loja ' + d : '');
   if (a === 'rend') return b === 'hist' ? 'Rendimento, cálculo salvo' : 'Rendimento'; if (a === 'div') return 'Divergências'; if (a === 'pontosCfg' || a === 'ptsItem') return 'Regra dos pontos'; if (a === 'pal') return 'Paletização, produto ' + b; if (a === 'banco') return 'Tara do produto ' + codTela(b) + (c && !/\|/.test(c) ? ', ' + c : ''); if (a === 'medias') return 'Média de peso, produto ' + b; if (a === 'cargos') return 'Permissões do cargo ' + b; if (a === 'inv') return 'Inventário';
