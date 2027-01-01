@@ -290,7 +290,7 @@ function undoMarcar() { clearTimeout(UNDO.t); UNDO.t = null; if (!S || !M) retur
   if (UNDO.base === null) { UNDO.base = f; return; } if (f === UNDO.base) return;
   // o que o app calcula sozinho não vira passo: memória de cálculo guardada e, fora da Expedição, a cópia que ela faz da Pesagem
   const antes = JSON.parse(UNDO.base), agora = JSON.parse(f), mx = x => Object.keys((((x.S || {}).diaTinha || {})[S.turno] || {}).mexeu || {}), ja = mx(antes), mexeu = mx(agora).filter(q => ja.indexOf(q) < 0);   // mexeu: lugares em que se mexeu pela 1ª vez neste passo (F-468)
-  const difs = undoDif(antes, agora, [], []).filter(x => !(x.p[0] === 'm' && (x.p[1] === 'memHist' || x.p[1] === 'drive' || (x.p[1] === 'exp' && !/^exp/.test(UNDO.tela) && !(UNDO.tela === 'rendimento' && x.p[4] === 'rend')))) && !(x.p[0] === 'S' && (x.p[1] === 'diaAntes' || x.p[1] === 'diaTinha' || x.p[1] === 'diaSobra'))); UNDO.base = f; if (!difs.length) return;
+  const difs = undoDif(antes, agora, [], []).filter(x => !(x.p[0] === 'm' && (x.p[1] === 'memHist' || x.p[1] === 'turnoDe' || x.p[1] === 'drive' || (x.p[1] === 'exp' && !/^exp/.test(UNDO.tela) && !(UNDO.tela === 'rendimento' && x.p[4] === 'rend')))) && !(x.p[0] === 'S' && (x.p[1] === 'diaAntes' || x.p[1] === 'diaTinha' || x.p[1] === 'diaSobra'))); UNDO.base = f; if (!difs.length) return;
   UNDO.pilha.push({ tela: UNDO.tela, difs, mexeu, dia: S.turno }); if (UNDO.pilha.length > 100) UNDO.pilha.shift(); }
 /** Chegou da nuvem o que outro PC lançou: os passos daqui continuam valendo, e o que é dos outros não vira passo (Ctrl+Z não desfaz o trabalho alheio). */
 function undoSeguir() { if (typeof fechMarcarTudo === 'function') fechMarcarTudo(); try { UNDO.base = undoFoto(); } catch (e) {} }

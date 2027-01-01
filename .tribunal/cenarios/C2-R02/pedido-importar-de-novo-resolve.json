@@ -1,0 +1,136 @@
+{
+ "nome": "Pedido velho voltou depois da atualização: importar o PDF novo outra vez acerta o pedido em todos os PCs, com um deles ainda no app velho",
+ "objetivo": "F-567: é o que Conferir manda fazer. O leitor do PDF é trocado por um que devolve o pedido novo (5 linhas a menos e 2 quantidades trocadas); daí em diante é o caminho de verdade do botão Importar PDFs. As 5 linhas têm de ser de produto que saiu inteiro da pré.",
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  },
+  "mesa": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{S.recs.forEach(r=>{if(!r.atac)r.pre='50120'+String(r.dest).padStart(3,'0')});mudou();undoZerar();desenhar();const g={};S.recs.forEach(r=>{const k=r.pre+r.cod;g[k]=(g[k]||0)+1});return Object.values(g).every(n=>n===1)||'linha repetida na pré'})()",
+   "nota": "uma pré por loja, como no PDF de verdade (o exemplo põe um número por linha)"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const R=S.recs.filter(r=>!r.atac);if(R.length!==157)throw new Error('linhas '+R.length);R[0].qPed=777;R[1].qPed=888;const sai=R.slice(-5);S.recs=S.recs.filter(r=>sai.indexOf(r)<0);mudou();undoZerar();desenhar();return S.recs.length})()",
+   "nota": "o mesmo que o botão faz: troca 2 quantidades e tira 5 linhas"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 6,
+   "valor": 106.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "doca",
+   "faz": "fechar"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "pc": "doca",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "doca",
+   "faz": "abrir",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(async()=>{const quer=S.recs.filter(r=>!r.atac).map(r=>({pre:r.pre,orig:r.orig,dest:r.dest,cod:r.cod,gtin:r.gtin,prod:r.prod,qPed:r.qPed}));quer[0].qPed=777;quer[1].qPed=888;const novo=quer.slice(0,-5),lib=window.pdfjsLib,ex=extrairRegistros,at=ehAtacado;window.pdfjsLib={getDocument:()=>({promise:Promise.resolve({numPages:0})})};extrairRegistros=()=>({ok:true,recs:novo,regsEsperados:novo.length,problemas:[],soma:0,totalRodape:null});ehAtacado=()=>false;try{await importarArquivos([{name:'pedido-novo.pdf',arrayBuffer:async()=>new ArrayBuffer(1)}])}finally{window.pdfjsLib=lib;extrairRegistros=ex;ehAtacado=at}const b=[...document.querySelectorAll('#mbox .mbtn button')].find(x=>/tirar o que não veio|Tirar do dia/.test(x.textContent));if(!b)return 'janela: '+document.getElementById('mbox').innerText.slice(0,300);b.click();return S.recs.filter(r=>!r.atac).length===novo.length||'linhas '+S.recs.length})()",
+   "nota": "a pessoa importa o PDF novo de novo e escolhe trocar e tirar"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const R=S.recs.filter(r=>!r.atac),q=R.slice(0,2).map(r=>r.qPed).join(',');return R.length===152&&q==='777,888'||'linhas '+R.length+', quantidades '+q})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const R=S.recs.filter(r=>!r.atac),q=R.slice(0,2).map(r=>r.qPed).join(',');return R.length===152&&q==='777,888'||'linhas '+R.length+', quantidades '+q})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "atualizarApp"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const R=S.recs.filter(r=>!r.atac),q=R.slice(0,2).map(r=>r.qPed).join(',');return R.length===152&&q==='777,888'||'linhas '+R.length+', quantidades '+q})()",
+   "nota": "o último PC atualiza e recebe o pedido certo, sem trazer o velho de volta"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const R=S.recs.filter(r=>!r.atac),q=R.slice(0,2).map(r=>r.qPed).join(',');return R.length===152&&q==='777,888'||'linhas '+R.length+', quantidades '+q})()"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

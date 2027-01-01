@@ -47,7 +47,7 @@ function jtUm(b, m, t, p, C) {
   if (C.primeira) { const la = !jtIgual(t, b) || C.prefere === 'la'; C.disputas.push(la ? { p, ficou: t, saiu: m } : { p, ficou: m, saiu: t }); return la ? t : m; }   // não dá para saber qual é o mais novo: os dois valores vão para "Conferir"
   if (!C.confia && C.temBase && jtIgual(m, b)) { if (C.velha) { C.perdeu++; return m; } if (C.antes && C.antes(p, t)) { C.disputas.push({ p, ficou: m, saiu: t, antigo: 2 }); return m; }   // o app antigo manda o turno inteiro a cada lançamento: o valor que já foi trocado não volta por cima da correção (F-549)
     C.disputas.push({ p, ficou: t, saiu: m, antigo: 1 }); return t; }   // app antigo gravou por cima: não dá para saber se a pessoa viu o valor de antes, então ele fica na lista
-  const aqui = C.temBase ? C.velha && !C.confia : C.prefere === 'aqui'; if (C.temBase && !aqui) C.disputas.push({ p, ficou: t, saiu: m }); else { C.perdeu++; if (!C.temBase && C.conta && C.conta(p)) C.disputas.push(aqui ? { p, ficou: m, saiu: t } : { p, ficou: t, saiu: m }); }   // F-565: sem base, no turno aberto, nenhum dos dois some calado
+  const aqui = C.temBase ? C.velha && !C.confia : C.prefere === 'aqui'; if (C.temBase && !aqui) C.disputas.push({ p, ficou: t, saiu: m }); else { C.perdeu++; if (!C.temBase && C.sem) C.sem.push(aqui ? { p, ficou: m, saiu: t } : { p, ficou: t, saiu: m }); }   // F-565, F-570: sem base, nenhum dos dois some calado
   return aqui ? m : t;
 }
 /** Este PC acabou de sair do app antigo, que não diz o que foi apagado de propósito: um backup de hoje cedo, ou um Ctrl+Z sem internet, deixa aqui os mesmos buracos (F-561, F-564). Então nada conta como apagado: o que falta aqui volta da nuvem.
@@ -57,19 +57,32 @@ function jtPrimeira(b, m, t, p, C) {
   if (!jtCheio(t) || !jtIgual(t, b)) return { v: t }; if (jtObj(t) && !JT_INTEIRO.test(p)) return { v: jtCampos(b, {}, t, p, C) };
   C.buracos.push({ p, v: typeof t === 'object' ? 'o da nuvem' : t, n: Array.isArray(t) ? t.length : 1 }); return { v: t };
 }
-/** O que faltava neste PC e voltou da nuvem: até 3 lugares, um por um; mais que isso, uma linha por assunto (F-567). */
+/** O que faltava neste PC e voltou da nuvem: até 3 lugares, um por um; mais que isso, uma linha por assunto (F-567). `so`: a linha já é a frase inteira. */
 function jtBuracos(C) {
   const L = (C.buracos || []).filter(x => jtOnde(x.p)), G = {}; if (L.length <= 3) { L.forEach(x => C.disputas.push({ p: x.p, ficou: x.v, saiu: undefined })); return; }
-  L.forEach(x => { const [r, a] = x.p.split('/'), g = (r === 'S' ? { recs: 'Pedido', peso: 'Pesagem' }[a] || 'Separação e nomes do turno' : { exp: 'Expedição', contagem: 'Contagem', banco: 'Tara' }[a] || 'Cadastros'); G[g] = (G[g] || 0) + (x.n || 1); });
-  Object.keys(G).forEach(g => C.disputas.push({ p: 'N/' + g + '/' + G[g], ficou: 'o da nuvem', saiu: undefined }));
+  L.forEach(x => { const g = jtAssunto(x.p); G[g] = (G[g] || 0) + (x.n || 1); });
+  Object.keys(G).forEach(g => jtFrase(C, g === 'Pedido' ? 'Pedido: ' + jtN(G[g], 'linha que um PC tinha tirado voltou', 'linhas que um PC tinha tirado voltaram') + '. Se saiu um PDF novo, importe de novo.' : g + ': ' + jtN(G[g], 'lugar que um PC não tinha voltou', 'lugares que um PC não tinha voltaram') + ' da nuvem. Se alguém apagou de propósito, apague de novo.'));
 }
-/** A data do turno foi corrigida só num dos lados: o que o outro lado (L) tem no dia dl passa para dw, onde o lado que ficou (W) já o tem. Sem isto os mesmos KG e paletes ficavam nos dois dias (F-566). Mexe em L. */
-function jtNaData(L, W, dl, dw) {
-  const passa = (a, w0, w1, z) => Object.keys(a).forEach(k => { const v = a[k], y = (w1 || {})[k]; if (!jtCheio(v) || !jtCheio(y)) return;
-    if (jtObj(v)) { if (!jtObj(y)) return; const o = jtObj(z[k]) ? z[k] : {}; passa(v, (w0 || {})[k], y, o); if (jtCheio(o)) z[k] = o; if (!jtCheio(v)) delete a[k]; return; }
-    if (!jtCheio((w0 || {})[k]) && !jtCheio(z[k])) { z[k] = v; delete a[k]; } });
-  [o => jtExp(o), o => (o || {}).contagem || {}].forEach(fn => { const D = fn(L), E = fn(W); if (!D[dl] || !E[dw]) return; const z = D[dw] || {}; passa(D[dl], E[dl], E[dw], z); if (jtCheio(z)) D[dw] = z; if (!jtCheio(D[dl])) delete D[dl]; });
-  const k = r => [r[4], r[5], r[6]].join('|'), no = d => new Set(((W || {}).cp || []).filter(r => jtIso(r[0]) === d).map(k)), A = no(dl), B = no(dw); ((L || {}).cp || []).forEach(r => { if (jtIso(r[0]) === dl && B.has(k(r)) && !A.has(k(r))) r[0] = br(dw); });
+const jtN = (n, um, mais) => n + ' ' + (n === 1 ? um : mais), jtFrase = (C, t) => C.disputas.push({ p: 'N/' + t, so: true });
+const jtAssunto = p => { const [r, a, b, c] = p.split('/'), dia = d => jtIso(d) ? ' ' + br(d).slice(0, 5) : ''; return r === 'S' ? { recs: 'Pedido', peso: 'Pesagem' }[a] || 'Separação e nomes do turno' : a === 'exp' ? 'Expedição' + dia(c) : a === 'contagem' ? 'Contagem' + dia(b) : a === 'banco' ? 'Tara' : 'Cadastros'; };
+/** Sem versão em comum, o que era diferente nos dois lados (C.sem). No turno aberto, um por um. Dia anterior e cadastro: até 10, um por um; mais que isso, uma linha por dia ou assunto (F-570). Pedido diferente não se corrige na tela: pede o PDF. */
+function jtSemVersao(C, aberto) {
+  const L = (C.sem || []).filter(x => jtOnde(x.p)), R = L.filter(x => /^S\/recs\//.test(x.p)), G = {}, vivo = p => { const d = /^M\/(?:exp\/dias|contagem)\/(\d{4}-\d\d-\d\d)\//.exec(p); return /^S\//.test(p) || (!!d && (aberto || []).indexOf(d[1]) >= 0); };
+  const poe = x => C.disputas.push(x), fora = L.filter(x => !vivo(x.p)); L.filter(x => vivo(x.p) && (R.length <= 10 || R.indexOf(x) < 0)).forEach(poe);
+  if (C.soUm || R.length > 10) jtFrase(C, 'Pedido: ' + [C.soUm ? jtN(C.soUm, 'linha estava', 'linhas estavam') + ' só num dos PCs (' + (C.soUm === 1 ? 'ficou' : 'ficaram todas') + ')' : '', R.length > 10 ? R.length + ' quantidades eram diferentes (ficou uma delas)' : ''].filter(Boolean).join(' e ') + '. Se saiu um PDF novo, importe de novo.');
+  if (fora.length <= 10) { fora.forEach(poe); return; } fora.forEach(x => { const g = jtAssunto(x.p); G[g] = (G[g] || 0) + 1; });
+  Object.keys(G).forEach(g => jtFrase(C, g + ': ' + jtN(G[g], 'lugar', 'lugares') + ' com valor diferente em dois PCs. O valor que saiu está na cópia “juntar com a nuvem” (Cadastros → Backup).'));
+}
+/** A data do turno foi corrigida só num dos lados (F-566, F-569). L: o lado que ainda estava na data antiga (dl); W: o lado que já está na nova (dw); b: a versão em comum (null: não há); tinha: o que o dia antigo já tinha antes deste turno (S.diaTinha).
+    Passa de dl para dw, em L: o que W já levou (sem isto os mesmos KG e paletes ficavam nos dois dias) e o que L lançou depois, sem saber da troca (sem isto ficava preso no dia antigo). Onde o dia novo já tem valor, fica o dele, o outro continua no dia antigo e C avisa. Mexe em L. */
+function jtNaData(L, W, dl, dw, b, tinha, C) {
+  const passa = (a, b0, w0, w1, z, T, p) => Object.keys(a).forEach(k => { const v = a[k], s = o => jtObj(o) ? o[k] : undefined, bv = s(b0), y0 = s(w0), y1 = s(w1); if (!jtCheio(v)) return;
+    if (jtObj(v)) { const o = jtObj(z[k]) ? z[k] : {}; passa(v, bv, y0, y1, o, s(T), p + '/' + k); if (jtCheio(o)) z[k] = o; if (!jtCheio(v)) delete a[k]; return; }
+    const levou = !jtCheio(y0) && jtCheio(y1), novo = b ? !jtIgual(v, bv) && (!jtCheio(y0) || jtIgual(y0, bv)) : !jtCheio(y0) && !jtIgual(v, s(T)); if (!levou && !novo) return;
+    if (jtCheio(z[k])) { if (jtIgual(z[k], v)) { if (levou) delete a[k]; } else if (novo && C) C.disputas.push({ p: p + '/' + k, ficou: z[k], saiu: v }); return; }
+    z[k] = v; if (b && jtCheio(bv) && jtCheio(y0)) a[k] = bv; else delete a[k]; });
+  const T = tinha || {}; [[o => jtExp(o), { L: T.L, rend: T.rend }, 'M/exp/dias/'], [o => (o || {}).contagem || {}, T.cont, 'M/contagem/']].forEach(([fn, t, p]) => { const D = fn(L); if (!jtObj(D[dl])) return; const z = D[dw] || {}; passa(D[dl], fn(b)[dl], fn(W)[dl], fn(W)[dw], z, t, p + dw); if (jtCheio(z)) D[dw] = z; if (!jtCheio(D[dl])) delete D[dl]; });
+  const k = r => [r[4], r[5], r[6]].join('|'), no = (o, d) => new Set(((o || {}).cp || []).filter(r => jtIso(r[0]) === d).map(k)), A = no(W, dl), B = no(W, dw), E = no(b, dl); ((L || {}).cp || []).forEach(r => { if (jtIso(r[0]) === dl && !A.has(k(r)) && (B.has(k(r)) || !E.has(k(r)))) r[0] = br(dw); });
   return L;
 }
 /** Cada lugar em que `d` ficou diferente de `a`, com o valor de antes. Os mesmos caminhos do jtUm. */
@@ -86,7 +99,8 @@ function jtCampos(b, m, t, p, C) {
 }
 function jtLinhas(b, m, t, p, L, C) {
   const B = jtPorChave(b, L[1]), A = jtPorChave(m, L[1]), T = jtPorChave(t, L[1]), r = [], soma = L[2] === 'soma';
-  const um = k => { if (C.primeira && !soma && !A.has(k) && T.has(k) && jtIgual(T.get(k), B.get(k))) { C.buracos.push({ p: p + '/' + k, v: 'o da nuvem' }); r.push(T.get(k)); return; }
+  if (C.sem && !C.temBase && p === 'S/recs' && A.size && T.size) C.soUm = [...T.keys()].filter(k => !A.has(k)).length + [...A.keys()].filter(k => !T.has(k)).length;   // F-567: um dos dois pedidos é o velho, e não dá para saber qual
+  const um = k => { if (C.primeira && !soma && !A.has(k) && T.has(k) && jtIgual(T.get(k), B.get(k))) { C.buracos.push({ p: p + '/' + k, v: p === 'S/recs' ? T.get(k).qPed : T.get(k) }); r.push(T.get(k)); return; }
     const v = soma ? (A.has(k) ? A.get(k) : T.get(k)) : jtUm(B.get(k), A.get(k), T.get(k), p + '/' + k, C); if (v !== undefined) r.push(v); };
   T.forEach((x, k) => um(k)); A.forEach((x, k) => { if (!T.has(k)) um(k); }); return r;
 }
@@ -140,13 +154,14 @@ function jtSoDados(o) { if (!o) return o; const r = jtSem(o, ['drive', 'bkIgnora
 /** Cadastros (M). x: { b, m, t, confia, antiga: gravada por app sem o registro de versões, prefere }. */
 function jtCadastros(x) {
   const f = jtSoDados, m = f(x.m); let b = f(x.b), t = f(x.t); const C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], buracos: [], perdeu: 0, antes: x.antes };
-  if (x.data) { const { meu, la, fica } = x.data, solta = o => o && Object.assign(o, JSON.parse(JSON.stringify({ exp: o.exp, contagem: o.contagem, cp: o.cp }))); if (fica === la) jtNaData(m, t, meu, la); else if (fica === meu) { b = jtNaData(solta(b), m, la, meu); t = jtNaData(solta(t), m, la, meu); } }
-  if (!x.tv && !x.prefere) C.conta = p => { const d = /^M\/(?:exp\/dias|contagem)\/(\d{4}-\d\d-\d\d)\//.exec(p); return !!d && (x.aberto || []).indexOf(d[1]) >= 0; };
+  const solta = o => o && Object.assign(jtSem(o, []), JSON.parse(JSON.stringify({ exp: o.exp, contagem: o.contagem, cp: o.cp })));
+  (x.data || []).forEach(({ de, para, daqui, tinha }) => { const vb = x.primeira ? null : b, W = daqui ? t : m, nb = b && jtNaData(solta(b), W, de, para, vb, tinha); if (daqui) jtNaData(m, W, de, para, vb, tinha, C); else t = jtNaData(solta(t), W, de, para, vb, tinha, C); b = nb; });
+  if (!x.tv && !x.prefere) C.sem = [];
   C.velha = !C.confia && !!b && (jtUltimoDia(t) < jtUltimoDia(m) || jtFaltam(b, t) > 0); // sem registro da última troca, vale o lado que tem mais dias; o último dia só desempata. Um PC parado há 6 dias que abre o turno de hoje (ou com o relógio adiantado) tem o dia mais novo, mas não tem os do meio (F-535)
   // o dia que está aberto não conta: a primeira loja lançada hoje num PC parado não o deixa mais adiantado que quem corrigiu os dias de trás
   const fM = jtFaltam(t, m, x.aberto), fT = jtFaltam(m, t, x.aberto), uM = jtUltimoDia(m, x.aberto), uT = jtUltimoDia(t, x.aberto); C.prefere = fM !== fT ? (fM > fT ? 'la' : 'aqui') : uM !== uT ? (uM > uT ? 'aqui' : 'la') : x.prefere || 'la';
   if (x.primeira && b) { C.primeira = true; C.faltam = jtFaltam(b, m) + jtSomem(jtSem(b, ['memHist', 'hist', 'hm', 'disputas', 'pontosCfgHist', 'banco']), m, 'M') + Object.keys(b.banco || {}).reduce((n, c) => n + (b.banco[c] || []).filter(y => !((m.banco || {})[c] || []).some(z => normForn(z.forn) === normForn(y.forn))).length, 0); C.prefere = x.atrasado || C.faltam ? 'la' : 'aqui'; }   // tara trocada não é tara que falta
-  const v = jtOrdem(jtCampos(b || {}, m, t, 'M', C)); let voltou = 0; if (!C.confia || C.primeira) jtTaras(m, t, v, C); C.buracos = C.buracos.filter(y => { const q = /^M\/banco\/([^/]+)\/(.*)$/.exec(y.p); return !q || ((v.banco || {})[q[1]] || []).some(z => jtLista('M/banco/x')[1](z) === q[2]); }); jtBuracos(C);
+  const v = jtOrdem(jtCampos(b || {}, m, t, 'M', C)); let voltou = 0; if (!C.confia || C.primeira) jtTaras(m, t, v, C); C.buracos = C.buracos.filter(y => { const q = /^M\/banco\/([^/]+)\/(.*)$/.exec(y.p); return !q || ((v.banco || {})[q[1]] || []).some(z => jtLista('M/banco/x')[1](z) === q[2]); }); jtBuracos(C); jtSemVersao(C, x.aberto);
   // nem com a versão certa um lote de dias some: dois dias ou mais que faltam de um lado voltam
   if (C.confia) voltou = Math.max(jtDiasDeVolta(v, m, 2), jtDiasDeVolta(v, t, 2));
   if (x.m.drive) v.drive = x.m.drive; else if (x.t.drive) v.drive = x.t.drive; if (x.m.bkIgnorar) v.bkIgnorar = x.m.bkIgnorar; if ((x.m.rend || {}).atual) v.rend = Object.assign({}, v.rend, { atual: x.m.rend.atual });
@@ -178,12 +193,12 @@ const jtFolhas = v => jtObj(v) ? Object.values(v).reduce((a, x) => a + jtFolhas(
 const jtTurnoCheio = s => !!s && (typeof TURNO_NOTAS !== 'undefined' ? TURNO_NOTAS : ['recs', 'fora', 'peso', 'emp', 'colab', 'obs', 'atac', 'desceu', 'desceuMais']).concat('dec').some(k => jtCheio(s[k]));   // a mesma lista do Histórico: faltava o ressuprimento, e o turno sem pedido saía sem cópia (F-512)
 /** Turno aberto (S). O mesmo turno (aberto na mesma hora) se junta; turnos diferentes nunca se misturam: fica o mais novo e o outro vai para o Histórico. */
 function jtTurno(x) {
-  const { b, m, t } = x, C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], buracos: [], perdeu: 0, antes: x.antes, conta: !x.tv && !x.prefere ? () => true : null };
+  const { b, m, t } = x, C = { confia: !!(x.confia && b), temBase: !!b, disputas: [], buracos: [], perdeu: 0, antes: x.antes, sem: !x.tv && !x.prefere ? [] : null };
   if ((m.criado || 0) === (t.criado || 0) && (m.criado || m.turno === t.turno)) {
     const bb = b && (b.criado || 0) === (m.criado || 0) ? b : null; if (!bb) { C.confia = false; C.temBase = false; }
     C.velha = !C.confia && !!bb && jtFolhas(t) + 3 < jtFolhas(bb); C.prefere = jtFolhas(m) > jtFolhas(t) ? 'aqui' : x.prefere || 'la';
     if (x.primeira && bb) { C.primeira = true; C.faltam = jtSomem(jtSemHora(bb), m, 'S'); C.prefere = x.atrasado || C.faltam ? 'la' : 'aqui'; }
-    const v = jtCampos(bb || {}, m, t, 'S', C); jtBuracos(C); return { v, disputas: C.disputas, perdeu: C.perdeu, velha: C.velha };
+    const v = jtCampos(bb || {}, m, t, 'S', C); jtBuracos(C); jtSemVersao(C); return { v, disputas: C.disputas, perdeu: C.perdeu, velha: C.velha };
   }
   const cB = b && b.criado; let fica = cB && cB === t.criado ? 'aqui' : cB && cB === m.criado ? (x.confia || (t.criado || 0) > (m.criado || 0) ? 'la' : 'aqui') : (m.criado || 0) > (t.criado || 0) ? 'aqui' : 'la';
   // turno novo e vazio (ou sem pedido, F-546), aberto por quem nunca viu o turno que está cheio (app antigo, ou PC sem internet), não tira o da equipe da tela (F-534, F-538)
@@ -209,8 +224,9 @@ function jtPessoas(x) {
 function jtGuardados(x) { const C = { confia: !!(x.confia && x.b), temBase: !!x.b, disputas: [], perdeu: 0, prefere: 'la' }; return { v: jtLinhas(x.b || [], x.m || [], x.t || [], 'T', jtLista('T'), C), disputas: [], perdeu: 0 }; }
 
 /* ---------- quem descende de quem: um contador por PC ---------- */
-/** true se tudo o que está em `a` já estava em `b` (b foi feita a partir de a). */
-const jtDescende = (a, b) => !!a && !!b && Object.keys(a).every(k => (b[k] || 0) >= a[k]);
+/** true se quem gravou `b` já tinha juntado a versão `a` da nuvem. O app antigo não deixa contador: a gravação dele é reconhecida pela hora do servidor (`velho`), e só quem juntou justamente essa a leva adiante (F-571).
+    Antes valia a soma de tudo o que este PC já viu: depois de um PC no app antigo gravar por cima, essa soma nunca mais aparecia na nuvem, e a linha de pedido tirada num PC atualizado voltava pelo outro. */
+const jtDescende = (a, b) => { if (!a || !b) return false; const n = Object.keys(a).filter(k => k !== 'velho'); return n.length ? n.every(k => (b[k] || 0) >= a[k]) : !!a.velho && a.velho === b.velho; };
 const jtVersao = (a, b, eu) => { const r = Object.assign({}, a || {}); Object.keys(b || {}).forEach(k => { r[k] = Math.max(r[k] || 0, b[k]); }); if (eu) r[eu] = (r[eu] || 0) + 1; return r; };
 
 /* ---------- a disputa em português ---------- */
@@ -220,7 +236,7 @@ function jtOndeQuem(b) { const [t, c, l, l2] = String(b || '').split('|'), i = t
   return t === 'ns' ? 'Loja ' + l + ', por que ' + prod + ' saiu' : t === 'af' ? 'Atacado, loja ' + l2 + ' desmarcada' : 'Não separar hoje, ' + prod; }
 /** Onde foi, em palavras. Vazio: detalhe que o app calcula sozinho e não precisa de aviso. */
 function jtOnde(p) {
-  const [r, a, b, c, d, e] = p.split('/'); if (r === 'N') return a + ': ' + b + (b === '1' ? ' lugar que faltava' : ' lugares que faltavam') + ' neste PC'; const dia = x => String(x || '').slice(8, 10) + '/' + String(x || '').slice(5, 7);
+  if (/^N\//.test(p)) return p.slice(2); const [r, a, b, c, d, e] = p.split('/'), dia = x => String(x || '').slice(8, 10) + '/' + String(x || '').slice(5, 7);
   if (r === 'S') { if (/^(peso|dec|obs|emp)$/.test(a) && typeof undoDesc === 'function') { let t = ''; try { t = undoDesc([{ p: p.split('/') }]); } catch (er) {} return t ? (a === 'peso' ? 'Pesagem: ' : 'Separação: ') + String(t).replace(/^\s+/, '') : a === 'peso' ? 'Pesagem: ' + b : ''; }
     return { colab: 'Colaborador da loja ' + b, turno: 'Data do turno', desceu: 'Empilhador: quem desceu o produto ' + codTela(b || ''), quem: jtOndeQuem(b), desceuMais: 'Empilhador: ressuprimento do produto ' + b, recs: 'Pedido' + (/\|/.test(b || '') ? ', loja ' + b.split('|')[1] + ', produto ' + codTela(b.split('|')[2]) : ''),
       colabP: 'Colaborador do peso da loja ' + b, confU: 'Conferente das unidades da loja ' + b, confT: 'Conferente total da loja ' + b, sepq: 'Quantidade separada na loja ' + b, atac: 'Atacado, pedido ' + b, excl: 'Atacado, pedido tirado do dia', ajuda: 'Ajudante do empilhador', lojasExtra: 'Loja incluída à mão', fora: 'Produto fora da pré' }[a] || ''; }
@@ -232,7 +248,7 @@ function jtOnde(p) {
 /** O valor como a pessoa lê: vírgula no número, só a primeira linha do texto, sem o código de controle da linha. */
 function jtValor(v) {
   if (v === undefined || v === null || v === '') return '(vazio)'; if (typeof v === 'number') return v.toLocaleString('pt-BR', { maximumFractionDigits: 3 }); if (typeof v === 'boolean') return v ? 'marcado' : 'desmarcado';
-  if (typeof v !== 'object') { const L = String(v).trim().split('\n'); return L[0].slice(0, 60) + (L.length > 1 || L[0].length > 60 ? ' (e mais)' : ''); }
+  if (jtIso(v) && /-/.test(v)) return br(v); if (typeof v !== 'object') { const L = String(v).trim().split('\n'); return L[0].slice(0, 60) + (L.length > 1 || L[0].length > 60 ? ' (e mais)' : ''); }
   if (v.por && v.em) return nsMotivo(v).toLowerCase() || 'marcado por ' + v.por;   // S.quem
   const t = (Array.isArray(v) ? v : Object.keys(v).filter(k => !/^(id|auto|man|em|por|k)$/.test(k)).map(k => v[k])).filter(x => jtCheio(x)); if (!t.length) return '(vazio)';
   const s = t.filter(x => typeof x !== 'object').map(jtValor).join(' · '); return s ? s.slice(0, 60) : t.length + (t.length === 1 ? ' item' : ' itens');
