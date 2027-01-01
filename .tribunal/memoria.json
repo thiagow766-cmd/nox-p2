@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T16:10:49.861Z",
+ "atualizado": "2027-01-01T17:05:31.838Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -30220,6 +30220,28 @@
    "obtido": "Cerca de 0,3 ponto a mais para um e 0,1 para o outro, por loja, sem aviso.",
    "evidencia": ".tribunal/cenarios/C2-R02/juiz-item-anotado-nao-vale-a-loja-toda.json, 1 de 1; a conta à mão fecha com a da tela.",
    "sugestao": "Em pontos.js, contar como sem dono os itens do pedido que passam dos anotados, e em semSeparador avisar a loja com item sem nome. Não testado."
+  },
+  {
+   "id": "F-596",
+   "tipo": "falha",
+   "tela": "peso",
+   "titulo": "Número digitado bem na hora em que a nuvem junta perde os primeiros algarismos",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T17:05:31.838Z",
+   "atualizado": "2027-01-01T17:05:31.838Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T17:05:31.838Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    }
+   ],
+   "evidencia": ".tribunal/cenarios/C2-R02/numero-digitado-enquanto-a-nuvem-junta.json falha no af61761",
+   "sugestao": "Não trocar os dados com número começado (junta de novo) e, ao redesenhar, devolver o texto e o cursor."
   }
  ],
  "decisoes": [

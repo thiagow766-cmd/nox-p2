@@ -1,6 +1,6 @@
 {
- "nome": "Juiz: o que a sala lançou antes de abrir a janela chega na mesa",
- "objetivo": "F-584 (conserto da janela). A sala pesa um lote e abre uma janela na mesma hora em que chega uma mudança da mesa. Enquanto a janela está aberta, a sala também não manda: o lote não aparece na mesa. Antes demorava até 90 s; agora, até fechar a janela ou a tela travar (15 min).",
+ "nome": "Juiz: o que a sala lançou antes de abrir a janela chega na mesa quando ela fecha",
+ "objetivo": "F-594. A sala pesa um lote e abre uma janela na mesma hora em que chega uma mudança da mesa. Com a janela aberta, a sala não recebe nem manda: é limite aceito. O que não pode é ficar sem aviso ou se perder: em 20 s a faixa diz que o lançado neste PC também espera, e em até 10 s depois de fechar o lote chega na mesa e a mudança da mesa entra na sala.",
  "pcs": {
   "sala": {},
   "mesa": {}
@@ -52,16 +52,45 @@
    "nota": "e abre a janela dos pallets em seguida"
   },
   {
-   "pc": "mesa",
-   "faz": "conferir",
-   "js": "(()=>{const t=window.__t0=window.__t0||performance.now();return (S.peso[linhasPeso().flatMap(g=>g.linhas)[2].k]||{}).H===77.5?true:'a mesa não recebeu o lote da sala em '+Math.round((performance.now()-t)/1000)+' s'})()",
-   "espera": 100000,
-   "nota": "o que já estava lançado chega na mesa, com a janela da sala aberta"
+   "faz": "esperar",
+   "ms": 25000,
+   "nota": "a janela fica aberta 25 s"
   },
   {
    "pc": "sala",
    "faz": "conferir",
-   "js": "(()=>{fecharJanela();return true})()"
+   "js": "(()=>{const m=document.getElementById('modal'),t=getComputedStyle(m,'::after').content;return !m.hidden&&m.dataset.espera==='1'&&/o que você lançou vai para os outros PCs, quando você fechar esta janela/.test(t)?true:'faixa: '+t})()",
+   "nota": "a faixa avisa que o lançado neste PC também espera"
+  },
+  {
+   "pc": "sala",
+   "faz": "foto",
+   "nome": "faixa"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Escape",
+   "nota": "fecha a janela"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.getElementById('modal').hidden"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(S.peso[linhasPeso().flatMap(g=>g.linhas)[2].k]||{}).H===77.5?true:'a mesa ainda não recebeu o lote da sala'",
+   "espera": 10000,
+   "nota": "em até 10 s depois de fechar, o lote chega na mesa"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "S.resp==='MESA'?true:'a mudança da mesa não entrou: '+S.resp",
+   "espera": 10000,
+   "nota": "e a mudança da mesa entra na sala"
   },
   {
    "faz": "assentar"

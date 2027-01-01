@@ -1,0 +1,256 @@
+{
+ "nome": "Juiz: número da Expedição menor que o de itens, loja só de atacado e loja só de item fora da pré",
+ "objetivo": "F-595. Pelo teclado, em Lançar por colaborador. Loja 6, com 9 itens de unidades, 4 de peso e 7 pallets: RAMIRO lançado com 5. Ele leva 5 de 13 partes dos pallets (2,69), o resto (4,31) fica sem dono, e o Novo dia avisa \"6 (4 itens)\". Loja 90, só de atacado, e loja 91, só com item fora da pré: avisadas enquanto ninguém foi lançado, e saem do aviso depois de lançadas. Loja 92, sem item, nunca aparece no aviso.",
+ "tela": "#separacao",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=['SEVERO','IRIS','RAMIRO','CELINA','NEUSA','ODAIR'];expM().confAuto='';S.colab={};S.colabP={};S.sepq={};S.peso={};expM().dias={};expM().lojas=expM().lojas.concat(['90','91','92']);const r=S.recs.find(x=>x.cod==='684563');S.recs.push(Object.assign({},r,{pre:'AT9001',dest:'90',atac:1,qPed:12}));S.fora=(S.fora||[]).concat([{id:9101,loja:'91',prod:'QUEIJO COALHO',cod:'5511',uncx:'',cx:3,un:'',dono:'cx'}]);S.lojasExtra=(S.lojasExtra||[]).concat(['92']);S.confU={'6':'NEUSA'};_cache=null;mudou();syncExpTurno();salvar();desenhar();window.__v=(n,k)=>((pontosPeriodo([S.turno],{semBonus:true}).L.find(p=>p.nome===n)||{})[k]||0)",
+   "nome": "ninguém anotado como separador; NEUSA confere as unidades da loja 6; loja 90 só com atacado, 91 só com item fora da pré, 92 vazia"
+  }
+ ],
+ "passos": [
+  {
+   "conferir": {
+    "js": "(F=>F.u.indexOf('6')>=0&&!F.n.u['6']&&F.u.indexOf('90')>=0&&F.u.indexOf('91')>=0&&F.u.indexOf('92')<0&&F.p.indexOf('90')<0&&F.p.indexOf('91')<0)(semSeparador())"
+   },
+   "nome": "sem ninguém: avisa 6, 90 e 91; não avisa a 92"
+  },
+  {
+   "js": "window.__n0=__v('NEUSA','confIt')",
+   "nome": "guarda os itens do conferente da loja 6"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedicao"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "focar": "#qkN",
+   "nome": "até o lançamento por colaborador"
+  },
+  {
+   "tecla": "R",
+   "ate": {
+    "js": "document.activeElement.id==='qkN'&&document.activeElement.value==='RAMIRO'"
+   },
+   "max": 4
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Home"
+  },
+  {
+   "tecla": "Home",
+   "ate": {
+    "js": "document.activeElement.id==='qkK'&&document.activeElement.value==='sep'"
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='qkT'"
+   },
+   "max": 6
+  },
+  {
+   "digitar": "6:5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "($('toast')||{}).textContent"
+  },
+  {
+   "mostrar": "JSON.stringify({sem:semSeparador(),it:(ptsTurno()||{}).it,L:Object.fromEntries(Object.entries(expDia(S.turno).L).map(([l,r])=>[l,[r.sep,r.atac,r.fifo,r.pesos]])),pal:pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,p.sepIt,+p.sepPal.toFixed(3),p.confIt]),perd:pontosPeriodo([S.turno]).perdidos.map(x=>[x.l,+x.pal.toFixed(3),x.m]),cel:palCalcLojas()})"
+  },
+  {
+   "mostrar": "'NEUSA conferiu a loja 6: antes '+__n0+', agora '+__v('NEUSA','confIt')"
+  },
+  {
+   "conferir": {
+    "js": "expLinha(expDia(S.turno),'6').sep==='RAMIRO 5'"
+   },
+   "nome": "a célula ficou com 5"
+  },
+  {
+   "conferir": {
+    "js": "Math.abs(__v('RAMIRO','sepPal')-7*5/13)<0.001"
+   },
+   "nome": "RAMIRO leva 5 de 13 partes dos 7 pallets"
+  },
+  {
+   "conferir": {
+    "js": "(x=>x.length===1&&Math.abs(x[0].pal-7*8/13)<0.001&&/4 itens/.test(x[0].m))(pontosPeriodo([S.turno]).perdidos.filter(x=>x.l==='6'))"
+   },
+   "nome": "o resto fica sem dono, à vista"
+  },
+  {
+   "conferir": {
+    "js": "(F=>F.u.indexOf('6')>=0&&F.n.u['6']===4)(semSeparador())"
+   },
+   "nome": "o Novo dia sabe que faltam 4 itens"
+  },
+  {
+   "focar": "#qkN",
+   "nome": "até o lançamento por colaborador"
+  },
+  {
+   "tecla": "I",
+   "ate": {
+    "js": "document.activeElement.id==='qkN'&&document.activeElement.value==='IRIS'"
+   },
+   "max": 4
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Home"
+  },
+  {
+   "tecla": "ArrowDown",
+   "ate": {
+    "js": "document.activeElement.id==='qkK'&&document.activeElement.value==='atac'"
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='qkT'"
+   },
+   "max": 6
+  },
+  {
+   "digitar": "90:1"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "($('toast')||{}).textContent"
+  },
+  {
+   "focar": "#qkN",
+   "nome": "até o lançamento por colaborador"
+  },
+  {
+   "tecla": "C",
+   "ate": {
+    "js": "document.activeElement.id==='qkN'&&document.activeElement.value==='CELINA'"
+   },
+   "max": 4
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Home"
+  },
+  {
+   "tecla": "ArrowDown",
+   "ate": {
+    "js": "document.activeElement.id==='qkK'&&document.activeElement.value==='fifo'"
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='qkT'"
+   },
+   "max": 6
+  },
+  {
+   "digitar": "91:1"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "($('toast')||{}).textContent"
+  },
+  {
+   "conferir": {
+    "js": "(F=>F.u.indexOf('90')<0&&F.u.indexOf('91')<0&&F.p.indexOf('90')<0)(semSeparador())"
+   },
+   "nome": "lançadas, a 90 e a 91 saem do aviso"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "focar": "#novodia",
+   "nome": "até o botão Novo dia"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "($('ndSemSep')||{}).textContent"
+  },
+  {
+   "conferir": {
+    "js": "/\\b6 \\(4 itens\\)/.test(($('ndSemSep')||{}).textContent||'')&&!/\\b9[012]\\b/.test($('ndSemSep').textContent)"
+   },
+   "nome": "a pergunta do Novo dia mostra \"6 (4 itens)\" e não fala das lojas 90, 91 e 92"
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

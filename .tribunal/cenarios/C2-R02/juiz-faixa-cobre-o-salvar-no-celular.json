@@ -1,0 +1,78 @@
+{
+ "nome": "Juiz: a faixa de espera não pode cobrir o Salvar no celular",
+ "objetivo": "F-594. Celular de 390 x 844, janela dos pallets com 5 pallets, mudança de outro PC esperando. A faixa fica presa no rodapé da tela: o botão Salvar da janela tem de continuar livre para o toque.",
+ "pcs": {
+  "sala": {},
+  "celular": {
+   "celular": true
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const L=linhasPeso().flatMap(g=>g.linhas);const k0=L[0].k,k1=L[1].k;S.peso[k0]={H:500,I:10,pal:[{o:'c',kg:20}],M:20};S.peso[k1]={H:91.5};S.fora=[{id:9001,loja:'3',prod:'QUEIJO',cod:'55',uncx:'',cx:10,un:'',dono:'cx'}];M.div=[{id:'dx1',dRec:'2026-12-13',nf:'123',loja:'3',cod:'77',prod:'ALCATRA',tipo:'Peso',status:'Aberta'}];M.medias={'555':{prod:'PICANHA',cheia:20,final:18,f:{}}};rendM();mudou();salvarJa();await _gravando;return L.length>3})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "celular",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "celular",
+   "faz": "tela",
+   "tela": "peso"
+  },
+  {
+   "pc": "celular",
+   "faz": "conferir",
+   "js": "(()=>{window.__k=linhasPeso().flatMap(g=>g.linhas)[0].k;editarPal(window.__k);const b=()=>[...document.querySelectorAll('#mbox button')].find(x=>/m\\u00e9dia azul/.test(x.textContent));for(let i=0;i<4;i++)b().click();return !document.getElementById('modal').hidden})()",
+   "nota": "preparação: no celular, abre os pallets do lote e põe mais 4"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{S.resp='SALA';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a sala muda outra coisa"
+  },
+  {
+   "faz": "esperar",
+   "ms": 25000,
+   "nota": "a janela fica aberta 25 s"
+  },
+  {
+   "pc": "celular",
+   "faz": "conferir",
+   "js": "document.getElementById('modal').dataset.espera==='1'",
+   "nota": "a faixa apareceu"
+  },
+  {
+   "pc": "celular",
+   "faz": "foto",
+   "nome": "faixa"
+  },
+  {
+   "pc": "celular",
+   "faz": "conferir",
+   "js": "(()=>{const b=[...document.querySelectorAll('#mbox [data-mb]')].find(b=>b.textContent==='Salvar');b.scrollIntoView({block:'end'});const r=b.getBoundingClientRect(),e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2),m=document.getElementById('modal');return e===b?true:'o toque no Salvar cai em '+(e&&(e.id||e.className))+'; botão de '+Math.round(r.top)+' a '+Math.round(r.bottom)+' px, tela de '+innerHeight})()",
+   "nota": "dá para tocar no Salvar"
+  }
+ ]
+}

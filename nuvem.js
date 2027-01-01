@@ -206,13 +206,28 @@ async function nuvemTrocarUma(op) {
     no que já tinha sido apagado, e ninguém era avisado (F-584 a F-587; antes segurava 90 s). Fechou, entra pela junção de sempre, que leva o mesmo lugar mudado por dois para "Conferir".
     Não seguram: a pergunta do turno (F-583) e as soltas (`data-solta`), que não guardam cópia de nada: as da própria nuvem, que esperam por ela, e a do Novo dia, para o que a equipe lança com a pergunta aberta entrar no dia que vai fechar. Esquecida aberta não segura para sempre: sem uso a tela trava, e a página recarrega. */
 const nuvemJanela = () => { const m = $('modal'); return !m.hidden && !m.dataset.perg && !m.dataset.solta && !SEG.travado && !emModoTV(); };
+/** O campo com número ainda não gravado em que a pessoa está, ou null. O que o app já confirmou pela metade (`NUV.meio`) não conta: esquecido ali, seguraria a nuvem para sempre. */
+const nuvemDigita = () => { const a = document.activeElement, m = NUV.meio; if (m && a && a.value === m.v && chaveFoco(a) === m.k) return null; return a && a.closest && a.closest('main') && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !/^(checkbox|radio|file)$/.test(a.type) && a.value !== (a.id === 'turno' ? S.turno : a.id === 'resp' ? S.resp || '' : a.defaultValue) ? a : null; };   // F-562: Turno e Responsável ficam prontos na página, e o texto de partida deles é vazio
 /** Não mexe na tela enquanto a pessoa digita (espera até 90 s; depois confirma o campo como se ela tivesse saído dele) ou tem uma janela aberta. */
 async function nuvemVez() {
-  const sujo = () => { const a = document.activeElement; return a && a.closest && a.closest('main') && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !/^(checkbox|radio|file)$/.test(a.type) && a.value !== (a.id === 'turno' ? S.turno : a.id === 'resp' ? S.resp || '' : a.defaultValue) ? a : null; };   // F-562: Turno e Responsável ficam prontos na página, e o texto de partida deles é vazio
   const t0 = nuvemCrono(); let jan = -1e9;   // 1,2 s depois de fechar: o que o botão da janela ainda está gravando termina antes. O limite de quem digita (90 s) conta de quando a janela fechou: contado do começo, a nuvem entrava no meio do número e cortava 98,45 em 98 (F-592)
-  for (;;) { const t = nuvemCrono(); if (nuvemJanela()) { jan = t; if (t - t0 > 20000) $('modal').dataset.espera = '1'; } else if (t - jan >= 1200 && (t - Math.max(t0, jan) >= 90000 || !(sujo() || t - NUV.tecla < 1200))) break; await new Promise(r => setTimeout(r, 250)); }
-  const a = sujo(); if (a) a.blur(); if (typeof _tSalvar !== 'undefined' && _tSalvar) salvarJa(); await _gravando;
+  for (;;) { const t = nuvemCrono(); if (nuvemJanela()) { jan = t; if (t - t0 > 20000) $('modal').dataset.espera = '1'; } else if (t - jan >= 1200 && (t - Math.max(t0, jan) >= 90000 || !(nuvemDigita() || t - NUV.tecla < 1200))) break; await new Promise(r => setTimeout(r, 250)); }
+  const a = nuvemDigita(); if (a) { const c = nuvemCampo(); a.blur(); NUV.meio = c; nuvemRepoe(c); }   // o que já foi digitado fica gravado, e o cursor volta para a pessoa terminar o número: sem isso, quem parou no "98," para ler a balança perdia o "45" (F-596)
+  if (typeof _tSalvar !== 'undefined' && _tSalvar) salvarJa(); await _gravando;
 }
+/** O campo em que a pessoa está, com o texto do jeito que ela deixou ("98,", que gravado vira 98) e o lugar do cursor. */
+function nuvemCampo() { const a = document.activeElement, k = chaveFoco(a); return k && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !/^(checkbox|radio|file|date)$/.test(a.type) && a.id !== 'turno' && a.id !== 'resp' ? { k, v: a.value, p: a.selectionStart, e: a.selectionEnd, sujo: a.value !== a.defaultValue } : null; }
+/** Põe o cursor e o texto de volta depois que a tela foi redesenhada. Se a pessoa já foi para outro lugar, não mexe. */
+function nuvemRepoe(c) {
+  if (!c) return; const m = NUV.meio, feito = !!m && m.k === c.k && m.v === c.v, poe = () => { const a = document.activeElement, n = document.querySelector(c.k); if (!n || (a && a !== document.body && a !== n && a.id !== 'v-' + telaAtual) || !$('modal').hidden) return !!n; const marca = () => { try { n.setSelectionRange(c.p, c.e); } catch (e) {} }; if (!c.sujo) { if (a === n && n.value === c.v) marca(); return true; }   // a Contagem seleciona o número inteiro ao redesenhar: quem parou no "1" e digitava o "2" ficava com 2
+    if (a !== n) n.focus({ preventScroll: true }); if (n.value !== c.v) n.value = c.v; marca();
+    // o texto posto pelo app não conta como digitado: se a pessoa sair sem completar, o navegador não avisa ninguém. O que ainda não foi gravado grava agora; o que já foi volta a mostrar o que está guardado
+    let foi = 0; n.addEventListener('change', () => { foi = 1; }, { once: true });
+    n.addEventListener('blur', () => { if (foi || !n.isConnected || n.value === n.defaultValue) return; if (feito) { if (n.value === c.v) n.value = n.defaultValue; } else n.dispatchEvent(new Event('change', { bubbles: true })); }, { once: true }); return true; };
+  if (!poe()) setTimeout(poe, 0);   // a Expedição monta a tabela um instante depois
+}
+/** Redesenha depois de juntar sem tirar da pessoa o número que ela está digitando. Se o turno ou a data trocou, o cursor solta de propósito (F-553, F-556, F-559). */
+function nuvemDesenhar(trocou) { const c = trocou ? null : nuvemCampo(); desenhar(); nuvemRepoe(c); }
 /** O que foi lançado neste PC no dia d e a nuvem ainda não tinha (base). Serve para dizer onde ficou quando o turno troca com a pessoa no campo (F-550). */
 function nuvemSoAqui(d, base) {
   if (!base) return []; const L = [], cel = m => ((((m || {}).exp || {}).dias || {})[d] || {}).L || {}, ct = m => (((m || {}).contagem || {})[d] || {}).lojas || {}, A = cel(M), B = cel(base), C = ct(M), E = ct(base);
@@ -259,7 +274,7 @@ async function nuvemReceber(area, novas) {
   // o turno que sai da tela vai para o Histórico ANTES de o outro entrar: se o PC desligar no meio, ele já está guardado. Se a pessoa lançou enquanto gravava, guarda de novo
   if (!tv) for (let i = 0; i < 3; i++) { const sai = R.filter(r => r && r.guardar).map(r => r.guardar); if (!sai.length) break; for (const s of sai) await nuvemGuardarTurno(s); const N = junta(), igual = N.every((r, j) => jtIgual(r && r.guardar, R[j] && R[j].guardar)); R = N; if (igual) break; }
   const iDia = vai.findIndex(f => f.k === 'dia'), fCad = vai.find(f => f.k === 'cad'), noVelho = !tv && R[iDia] && R[iDia].outroTurno && R[iDia].fica === 'la' ? nuvemSoAqui(S.turno, fCad ? x(fCad).b : (await nuvemBase('cad')).v) : [], diaVelho = S.turno;
-  if (nuvemJanela()) return nuvemReceber(area, novas);   // abriu uma janela enquanto isto juntava: espera ela fechar e junta de novo. Daqui até trocar os dados não há mais espera
+  if (nuvemJanela() || nuvemDigita()) return nuvemReceber(area, novas);   // abriu uma janela enquanto isto juntava: espera ela fechar e junta de novo. Daqui até trocar os dados não há mais espera
   const velho = vai.some(f => nuvemMiudo(f.k) && f.B.v === undefined) ? { dia: nuvemCopiaDe(S), cad: nuvemCopiaDe(M) } : {}, avisos = [];
   // pergunta do Novo dia aberta, e outro PC já trocou o turno: responder agora fecharia o turno novo
   if (!tv && R[iDia] && R[iDia].outroTurno && R[iDia].fica === 'la' && !$('modal').hidden && $('modal').dataset.solta && telaAtual === 'triagem') { fecharJanela(); avisos.push('A janela que estava aberta era do turno de ' + br(S.turno) + ' e fechou sem guardar.'); }
@@ -293,7 +308,7 @@ async function nuvemReceber(area, novas) {
   if (!tv) for (const s of extra) await nuvemGuardarTurno(s);
   if (!tv && R.some(r => r && r.outroTurno && r.fica === 'la')) soltarCursor = CURSOR_DO_TURNO.test(telaAtual);   // F-559: o cursor não continua no mesmo lugar de um turno que não é mais o que a pessoa estava lançando
   if (!tv && typeof turnoPergChegou === 'function') turnoPergChegou();
-  if (n) { if (typeof undoZerar === 'function') { if (typeof undoSeguir === 'function' && (S.criado || 0) === turnoAntes) undoSeguir(); else undoZerar(); } if (typeof bkAgendar === 'function' && !tv) bkAgendar(); try { segMenu(); desenhar(); } catch (e) { console.error(e); } }
+  if (n) { if (typeof undoZerar === 'function') { if (typeof undoSeguir === 'function' && (S.criado || 0) === turnoAntes) undoSeguir(); else undoZerar(); } if (typeof bkAgendar === 'function' && !tv) bkAgendar(); try { segMenu(); nuvemDesenhar((S.criado || 0) !== turnoAntes || S.turno !== diaVelho); } catch (e) { console.error(e); } }
   if (avisos.length && !tv) aviso(avisos.join(' '), 'bad'); else if (n && !tv && !novas) aviso('Nuvem: chegaram mudanças de outro PC.'); return n;
 }
 async function nuvemReceberMes(f, area, tv) {
@@ -393,7 +408,7 @@ async function nuvemAparelhos() {
 }
 setInterval(nuvemTique, NUVEM_PUXAR);
 window.addEventListener('online', () => { if (nuvemAtiva()) { if (NUV.sess) nuvemPuxar(); else nuvemReentrar(); } });
-document.addEventListener('keydown', () => { NUV.tecla = NUV.mexeu = nuvemCrono(); }, true); document.addEventListener('click', () => { NUV.tecla = nuvemCrono(); }, true);
+document.addEventListener('keydown', () => { NUV.tecla = NUV.mexeu = nuvemCrono(); NUV.meio = null; }, true); document.addEventListener('click', () => { NUV.tecla = nuvemCrono(); }, true);
 
 /** Depois do login neste PC: entra na nuvem com a mesma senha e junta o que mudou em outro PC. Não trava o app se falhar.
     Sem internet nessa hora, a senha fica só na memória, até entrar (antes, a nuvem ficava desligada o turno inteiro sem avisar — F-488). */
