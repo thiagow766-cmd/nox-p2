@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T04:40:30.760Z",
+ "atualizado": "2027-01-01T04:47:12.706Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -28065,11 +28065,11 @@
    "tela": "expedicao",
    "titulo": "Expedição: quem está lançando os KG de ontem é jogado para o dia de hoje quando outro PC faz Novo dia, com o cursor no mesmo campo; o KG seguinte de ontem é gravado em hoje",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "diabo",
    "rodada": "C2-R02",
    "criado": "2027-01-01T03:32:40.833Z",
-   "atualizado": "2027-01-01T04:24:32.123Z",
+   "atualizado": "2027-01-01T04:44:14.563Z",
    "historico": [
     {
      "quando": "2027-01-01T03:32:40.833Z",
@@ -28100,6 +28100,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Faixa presa no alto, a tela sobe até ela; roteiro do celular passa"
+    },
+    {
+     "quando": "2027-01-01T04:44:14.563Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Em 89e262c a faixa aparece no celular na loja 28 (juiz-celular-expedicao-sem-faixa falhava em 6c3c40f) e continua depois do F5 (faixa-continua-no-f5 também falhava). O roteiro do Diabo no computador segue passando."
     }
    ],
    "ref": [
@@ -28203,11 +28211,11 @@
    "tela": "contagem",
    "titulo": "Contagem: no Novo dia feito em outro PC, o palete de ontem é gravado em hoje (o cursor continuava na mesma loja)",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T03:48:24.318Z",
-   "atualizado": "2027-01-01T04:24:32.209Z",
+   "atualizado": "2027-01-01T04:44:14.644Z",
    "historico": [
     {
      "quando": "2027-01-01T03:48:24.318Z",
@@ -28238,6 +28246,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Idem na Contagem; o roteiro rolado até a loja 28 passa"
+    },
+    {
+     "quando": "2027-01-01T04:44:14.644Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "juiz-contagem-rolada-sem-faixa falhava em 6c3c40f e passa em 89e262c: a tela sobe até a faixa e o palete vai para o dia 14. contagem-pula-de-dia segue passando."
     }
    ],
    "detalhe": "Mesma causa do F-553, e já existe no app publicado (F-205). A pessoa conta os paletes do dia 14, outro PC faz Novo dia, a tela pula para o dia 15 com o cursor na mesma loja e o próximo número entra no dia 15.",
@@ -28287,11 +28303,11 @@
    "tela": "geral",
    "titulo": "Dia da atualização: backup de hoje mais cedo restaurado no app velho sem internet, com 3 lançamentos novos por cima: ao atualizar, 5 pesos da equipe somem de todos os PCs, sem cópia e sem aviso",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T04:18:55.421Z",
-   "atualizado": "2027-01-01T04:24:32.295Z",
+   "atualizado": "2027-01-01T04:44:14.727Z",
    "historico": [
     {
      "quando": "2027-01-01T04:18:55.421Z",
@@ -28306,6 +28322,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Conta lugar por lugar o que falta do retrato e reconhece backup restaurado no app velho; roteiro do Juiz passa"
+    },
+    {
+     "quando": "2027-01-01T04:44:14.727Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "O caso do achado fecha em 89e262c. Abaixo do limite de 3 também: juiz-restaura-na-tela-faltam-dois, restaurando pela tela do app publicado, falha em 6c3c40f (somem 2 pesos, a tara e a correção) e passa. Com internet também passa. Sobra um caminho de perda com relógios diferentes, registrado à parte como crítica."
     }
    ],
    "detalhe": "Resto do F-551, no conserto dele. jtSegue (juntar.js) compara a quantidade total: jtFolhas(m) + 3 >= jtFolhas(b). Lançamento novo cobre o que falta. A doca viu os 5 pesos da sala, restaurou o backup de cedo (sem eles), lançou 3 pesos novos e atualizou. O app entende que os 5 foram apagados de propósito e apaga nos outros PCs. Nunca publicado.",
@@ -28320,11 +28344,11 @@
    "tela": "empilhador",
    "titulo": "Empilhador: no Novo dia feito em outro PC, o nome de quem desceu ontem entra no produto de hoje",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T04:18:55.518Z",
-   "atualizado": "2027-01-01T04:24:32.379Z",
+   "atualizado": "2027-01-01T04:44:14.811Z",
    "historico": [
     {
      "quando": "2027-01-01T04:18:55.518Z",
@@ -28339,6 +28363,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "O cursor solta em toda tela do turno quando o turno troca em outro PC; roteiro do Juiz passa"
+    },
+    {
+     "quando": "2027-01-01T04:44:14.811Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "juiz-empilhador-pula-de-dia falha em 6c3c40f e passa em 89e262c. Pesagem também, no meio da digitação: o 222,2 fica no turno 14 guardado, com aviso, e o 333,3 digitado sem olhar não entra (antes entrava no 15). Expedição e Contagem iguais. Separação e Atacado não tinham campo de digitar à vista na sonda."
     }
    ],
    "detalhe": "Mesma causa do F-553 e do F-556, que foram consertados só na Expedição e na Contagem. O cursor fica no mesmo produto, que existe nos dois pedidos, e o próximo nome digitado entra no turno novo. Muda os pontos de descida dos dois dias. Já acontece no app publicado.",
@@ -28357,7 +28389,7 @@
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T04:18:55.617Z",
-   "atualizado": "2027-01-01T04:24:32.465Z",
+   "atualizado": "2027-01-01T04:47:09.597Z",
    "historico": [
     {
      "quando": "2027-01-01T04:18:55.617Z",
@@ -28372,6 +28404,22 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Duas trocas: fica o dia em que a pessoa lançou; data corrigida: sem faixa; 2 roteiros passam"
+    },
+    {
+     "quando": "2027-01-01T04:44:14.894Z",
+     "de": "corrigido",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Duas trocas: fecha. Data corrigida sozinha: fecha. As duas juntas, não: ela está no 14, a chefe faz Novo dia e, antes do pedido, corrige a data; a faixa do dia 14 some e a tela fica no 16 (juiz-novo-dia-e-data-corrigida). trocaDia devolve null e apaga a faixa que ainda não foi respondida; deve manter a anterior."
+    },
+    {
+     "quando": "2027-01-01T04:47:09.597Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Novo dia e depois data corrigida: a faixa anterior continua; roteiro do Juiz passa"
     }
    ],
    "detalhe": "1) Ela estava no dia 14; o turno passa para 15 e depois para 16 antes de ela olhar: a faixa diz 'Você estava no dia 15' e oferece o 15 (expVolta é trocado a cada mudança). 2) A chefe corrige a data do turno de 14 para 15 na Triagem: os KG vão junto para o dia 15, e a faixa oferece 'Voltar para 14/12', onde não há mais nada; quem volta passa a lançar no dia errado.",
@@ -28379,6 +28427,105 @@
    "obtido": "ver detalhe",
    "evidencia": "cenário .tribunal/cenarios/C2-R02/juiz-duas-trocas-de-turno.json falha em 6c3c40f. O caso da Triagem foi visto em sonda do Juiz: dia 15 loja 1 = 111,1, dia 14 vazio, faixa 'Voltar para 14/12'",
    "sugestao": "expVolta = expVolta || expData; o mesmo em contVolta; comparar S.criado para separar troca de turno de correção de data"
+  },
+  {
+   "id": "F-561",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Dia da atualização: backup de hoje cedo restaurado no app velho sem internet, num PC com o relógio mais de 10 minutos atrás do relógio de quem lançou: 2 pesos, a tara e a correção da equipe somem de todos, sem aviso",
+   "severidade": "critica",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T04:44:14.312Z",
+   "atualizado": "2027-01-01T04:47:09.685Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:44:14.312Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T04:47:09.685Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Restauração de 36 h para cá soma os dois lados, sem depender da hora do outro PC; roteiro do Juiz passa"
+    }
+   ],
+   "detalhe": "Resto do F-558. nuvemRestaurou compara a hora da cópia 'Antes de: restaurar' (relógio deste PC) com a hora do retrato da nuvem (relógio do outro PC), com folga de 10 minutos. Com 40 minutos de atraso a marca parece antiga e não vale. Aí só sobra a conta dos 3 lugares: faltando até 3, ou com valor antigo por cima de valor corrigido, o app entende que a pessoa fez de propósito. Basta a diferença entre os dois relógios, não precisa de um estar muito errado.",
+   "esperado": "somar os dois lados, como acontece com os relógios iguais",
+   "obtido": "lojas 2 e 3 e a tara somem da sala e da doca; a loja 1 volta de 140,5 para 50,5; Conferir escondido",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/juiz-restaura-com-relogio-atrasado.json, com --velha publicada, falha em 89e262c. Controle com os relógios iguais: juiz-restaura-na-tela-faltam-dois.json passa.",
+   "sugestao": "não comparar com a hora do outro PC: se há cópia 'Antes de: restaurar/recuperar' feita neste PC no último dia, somar os dois lados. O preço é um apagado de propósito voltar, que não perde nada"
+  },
+  {
+   "id": "F-562",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Triagem: com o cursor parado em Responsável ou Turno, sem ninguém digitar, o PC deixa de mandar e de receber por até 90 segundos",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T04:44:14.398Z",
+   "atualizado": "2027-01-01T04:47:09.774Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:44:14.398Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T04:47:09.774Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Turno e Responsável só seguram a nuvem se o texto mudou; roteiro do Juiz passa"
+    }
+   ],
+   "detalhe": "nuvemVez espera enquanto há texto pendente, e compara value com defaultValue. Responsável e Turno são preenchidos por código, então são sempre diferentes. Depois de corrigir a data com Enter o cursor fica no Turno. Nada se perde: é atraso, sem aviso, e ao fim o cursor sai do campo sozinho.",
+   "esperado": "receber em segundos",
+   "obtido": "o lançamento da sala não chega em 15 s; sem o cursor ali, chega",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/juiz-cursor-na-triagem-segura-a-nuvem.json falha em 89e262c. É também o que faz data-corrigida-sem-faixa falhar às vezes em 'assentar' (1 de 2 rodadas minhas).",
+   "sugestao": "ao preencher por código, pôr também o defaultValue; ou guardar o valor no foco e comparar com ele"
+  },
+  {
+   "id": "F-563",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Faixa 'O turno passou para': aparece para outra pessoa que entrou no mesmo PC, e presa no alto cobre o campo ao subir com a seta",
+   "severidade": "baixa",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T04:44:14.482Z",
+   "atualizado": "2027-01-01T04:47:09.860Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:44:14.482Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T04:47:09.860Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "A faixa some quando outra pessoa entra; a tela reserva a altura da faixa; 3 roteiros passam"
+    }
+   ],
+   "detalhe": "1) NEUSA estava no dia 14, travou a tela e o ODAIR entrou: a faixa diz a ele 'Você estava no dia 14'. TROCA fica na aba e não sabe de quem é. 2) Com a faixa aberta, subir com a seta deixa o campo do cursor atrás dela em 1 de 14 lojas no computador (loja 21) e 3 de 14 na tela de celular.",
+   "esperado": "faixa só para quem estava no dia; campo com cursor sempre à vista",
+   "obtido": "ver detalhe",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/juiz-faixa-de-outra-pessoa.json falha em 89e262c; o campo coberto foi visto em sonda",
+   "sugestao": "guardar o nome junto em TROCA e limpar quando entra outra pessoa; aVista descontar a altura da faixa"
   }
  ],
  "decisoes": [
@@ -72385,6 +72532,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Passa em 89e262c; falhava em 6c3c40f. Falta o Juiz repetir."
+    },
+    {
+     "quando": "2027-01-01T04:44:15.862Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Com --velha publicada. Falha em 6c3c40f, passa em 89e262c."
     }
    ],
    "achados": [
@@ -72394,9 +72548,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "Passa em 89e262c; falhava em 6c3c40f. Falta o Juiz repetir."
+    "obs": "Com --velha publicada. Falha em 6c3c40f, passa em 89e262c."
    },
-   "atualizado": "2027-01-01T04:28:17.825Z"
+   "atualizado": "2027-01-01T04:44:15.862Z"
   },
   {
    "id": "T-799",
@@ -72418,6 +72572,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Passa em 89e262c; falhava em 6c3c40f. Falta o Juiz repetir."
+    },
+    {
+     "quando": "2027-01-01T04:44:15.965Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Falha em 6c3c40f, passa em 89e262c."
     }
    ],
    "achados": [
@@ -72427,9 +72588,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "Passa em 89e262c; falhava em 6c3c40f. Falta o Juiz repetir."
+    "obs": "Falha em 6c3c40f, passa em 89e262c."
    },
-   "atualizado": "2027-01-01T04:28:17.918Z"
+   "atualizado": "2027-01-01T04:44:15.965Z"
   },
   {
    "id": "T-800",
@@ -72451,6 +72612,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Passa em 89e262c; falhava em 6c3c40f. Falta o Juiz repetir."
+    },
+    {
+     "quando": "2027-01-01T04:44:16.070Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Falha em 6c3c40f, passa em 89e262c."
     }
    ],
    "achados": [
@@ -72460,9 +72628,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "Passa em 89e262c; falhava em 6c3c40f. Falta o Juiz repetir."
+    "obs": "Falha em 6c3c40f, passa em 89e262c."
    },
-   "atualizado": "2027-01-01T04:28:18.011Z"
+   "atualizado": "2027-01-01T04:44:16.070Z"
   },
   {
    "id": "T-801",
@@ -72484,6 +72652,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Passa em 89e262c; falhava em 6c3c40f. Falta o Juiz repetir."
+    },
+    {
+     "quando": "2027-01-01T04:44:16.163Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Falha em 6c3c40f, passa em 89e262c."
     }
    ],
    "achados": [
@@ -72493,9 +72668,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "Passa em 89e262c; falhava em 6c3c40f. Falta o Juiz repetir."
+    "obs": "Falha em 6c3c40f, passa em 89e262c."
    },
-   "atualizado": "2027-01-01T04:28:18.097Z"
+   "atualizado": "2027-01-01T04:44:16.163Z"
   },
   {
    "id": "T-802",
@@ -72517,6 +72692,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "Passa em 89e262c; falhava em 6c3c40f. Falta o Juiz repetir."
+    },
+    {
+     "quando": "2027-01-01T04:44:16.260Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Falha em 6c3c40f, passa em 89e262c."
     }
    ],
    "achados": [
@@ -72526,9 +72708,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "Passa em 89e262c; falhava em 6c3c40f. Falta o Juiz repetir."
+    "obs": "Falha em 6c3c40f, passa em 89e262c."
    },
-   "atualizado": "2027-01-01T04:28:18.187Z"
+   "atualizado": "2027-01-01T04:44:16.260Z"
   },
   {
    "id": "T-803",
@@ -72607,6 +72789,242 @@
     "obs": "Passa em 89e262c; guarda do caminho com internet, sem prova de que falhava antes."
    },
    "atualizado": "2027-01-01T04:28:18.495Z"
+  },
+  {
+   "id": "T-806",
+   "nome": "Juiz: backup de hoje cedo restaurado pela tela do app velho, sem internet, com só 2 pesos faltando e 1 correção",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-restaura-na-tela-faltam-dois.json",
+   "criado": "2027-01-01T04:44:15.321Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:44:15.321Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Com --velha publicada. Falha em 6c3c40f, passa em 89e262c."
+    }
+   ],
+   "achados": [
+    "F-558"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Com --velha publicada. Falha em 6c3c40f, passa em 89e262c."
+   },
+   "atualizado": "2027-01-01T04:44:15.321Z"
+  },
+  {
+   "id": "T-807",
+   "nome": "Juiz: o mesmo backup restaurado pela tela, com o relógio da doca 40 minutos atrasado",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-restaura-com-relogio-atrasado.json",
+   "criado": "2027-01-01T04:44:15.409Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:44:15.409Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Com --velha publicada. Falha em 89e262c."
+    },
+    {
+     "quando": "2027-01-01T04:47:12.256Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falhava em 89e262c; passa com o conserto. Falta o Juiz repetir."
+    }
+   ],
+   "achados": [
+    "F-561"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falhava em 89e262c; passa com o conserto. Falta o Juiz repetir."
+   },
+   "atualizado": "2027-01-01T04:47:12.256Z"
+  },
+  {
+   "id": "T-808",
+   "nome": "Juiz: Pesagem com o peso no meio da digitação quando outro PC faz Novo dia",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-pesagem-no-meio-da-digitacao.json",
+   "criado": "2027-01-01T04:44:15.497Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:44:15.497Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Falha em 6c3c40f, passa em 89e262c."
+    }
+   ],
+   "achados": [
+    "F-559"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Falha em 6c3c40f, passa em 89e262c."
+   },
+   "atualizado": "2027-01-01T04:44:15.497Z"
+  },
+  {
+   "id": "T-809",
+   "nome": "Juiz: Novo dia e, antes do pedido, a data do turno novo é corrigida: a faixa do dia 14 não pode sumir",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-novo-dia-e-data-corrigida.json",
+   "criado": "2027-01-01T04:44:15.584Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:44:15.584Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Falha em 89e262c."
+    },
+    {
+     "quando": "2027-01-01T04:47:12.340Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falhava em 89e262c; passa com o conserto. Falta o Juiz repetir."
+    }
+   ],
+   "achados": [
+    "F-560"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falhava em 89e262c; passa com o conserto. Falta o Juiz repetir."
+   },
+   "atualizado": "2027-01-01T04:47:12.340Z"
+  },
+  {
+   "id": "T-810",
+   "nome": "Juiz: com o cursor parado em Responsável ou Turno, na Triagem, o PC continua recebendo",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-cursor-na-triagem-segura-a-nuvem.json",
+   "criado": "2027-01-01T04:44:15.670Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:44:15.670Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Falha em 89e262c; sem o cursor no campo, passa."
+    },
+    {
+     "quando": "2027-01-01T04:47:12.430Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falhava em 89e262c; passa com o conserto. Falta o Juiz repetir."
+    }
+   ],
+   "achados": [
+    "F-562"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falhava em 89e262c; passa com o conserto. Falta o Juiz repetir."
+   },
+   "atualizado": "2027-01-01T04:47:12.430Z"
+  },
+  {
+   "id": "T-811",
+   "nome": "Juiz: outra pessoa entra no mesmo PC: a faixa 'Você estava no dia' não é dela",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-faixa-de-outra-pessoa.json",
+   "criado": "2027-01-01T04:44:15.756Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:44:15.756Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Falha em 89e262c."
+    },
+    {
+     "quando": "2027-01-01T04:47:12.520Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falhava em 89e262c; passa com o conserto. Falta o Juiz repetir."
+    }
+   ],
+   "achados": [
+    "F-563"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falhava em 89e262c; passa com o conserto. Falta o Juiz repetir."
+   },
+   "atualizado": "2027-01-01T04:47:12.520Z"
+  },
+  {
+   "id": "T-812",
+   "nome": "Com a faixa da troca de dia na tela, subir pelas lojas com a seta não deixa o campo do cursor embaixo dela",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/faixa-nao-cobre-o-campo.json",
+   "criado": "2027-01-01T04:47:12.619Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:47:12.619Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falhava antes de reservar a altura da faixa (4 lojas no PC, 8 no celular) e passa."
+    }
+   ],
+   "achados": [
+    "F-563"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falhava antes de reservar a altura da faixa (4 lojas no PC, 8 no celular) e passa."
+   },
+   "atualizado": "2027-01-01T04:47:12.619Z"
+  },
+  {
+   "id": "T-813",
+   "nome": "No celular: com a faixa da troca de dia na tela, subir pelas lojas não deixa o campo do cursor embaixo dela",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/faixa-nao-cobre-o-campo-celular.json",
+   "criado": "2027-01-01T04:47:12.706Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:47:12.706Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falhava antes de reservar a altura da faixa (4 lojas no PC, 8 no celular) e passa."
+    }
+   ],
+   "achados": [
+    "F-563"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falhava antes de reservar a altura da faixa (4 lojas no PC, 8 no celular) e passa."
+   },
+   "atualizado": "2027-01-01T04:47:12.706Z"
   }
  ],
  "teclado": {

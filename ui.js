@@ -22,8 +22,8 @@ const TROCA = (() => { try { return JSON.parse(sessionStorage.getItem('noxp2-tro
 function trocaGuardar(k, v) { if ((TROCA[k] || null) === (v || null)) return; TROCA[k] = v || null; try { sessionStorage.setItem('noxp2-troca', JSON.stringify(TROCA)); } catch (e) {} }
 const CURSOR_DO_TURNO = /^(painel|triagem|atacado|empilhador|separacao|peso|memoria|pallets|folhas|cpedidos|expedicao|contagem)$/;
 /** De que dia a faixa fala: o que a pessoa estava lançando (se o turno trocou duas vezes, o primeiro). criado = a hora do turno que a tela mostrava; tem = ainda há algo naquele dia.
-    Só a data do turno foi corrigida (F-560): o turno é o mesmo e os lançamentos foram junto, então não há para onde voltar. */
-function trocaDia(volta, de, criado, tem) { if (criado === S.criado && !tem) return null; soltarCursor = true; return volta && volta !== S.turno && TROCA.mex !== de ? volta : de; }
+    Só a data do turno foi corrigida (F-560): o turno é o mesmo e os lançamentos foram junto, então não há para onde voltar; a faixa que já estava na tela, de uma troca anterior, continua. */
+function trocaDia(volta, de, criado, tem) { if (criado === S.criado && !tem) return volta && volta !== S.turno ? volta : null; soltarCursor = true; return volta && volta !== S.turno && TROCA.mex !== de ? volta : de; }
 const diaMes = d => br(d).slice(0, 5);
 function faixaTrocaDia(de, para) {
   return !de || de === para ? '' : '<div class="trocaDia" role="status"><span>O turno passou para <b>' + br(para) + '</b> e esta tela foi junto. Você estava no dia <b>' + br(de) + '</b>.</span><button class="bt" data-trocavolta="' + esc(de) + '">Voltar para ' + diaMes(de) + '</button><button class="bt" data-trocafica="1">Ficar em ' + diaMes(para) + '</button></div>';

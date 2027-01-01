@@ -199,7 +199,7 @@ async function nuvemTrocarUma(op) {
 }
 /** Não mexe na tela enquanto a pessoa digita ou responde a uma janela (espera até 90 s; depois confirma o campo como se ela tivesse saído dele). */
 async function nuvemVez() {
-  const sujo = () => { const a = document.activeElement; return a && a.closest && a.closest('main') && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !/^(checkbox|radio|file)$/.test(a.type) && a.value !== a.defaultValue ? a : null; };
+  const sujo = () => { const a = document.activeElement; return a && a.closest && a.closest('main') && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !/^(checkbox|radio|file)$/.test(a.type) && a.value !== (a.id === 'turno' ? S.turno : a.id === 'resp' ? S.resp || '' : a.defaultValue) ? a : null; };   // F-562: Turno e Responsável ficam prontos na página, e o texto de partida deles é vazio
   const t0 = nuvemCrono(); while ((sujo() || !$('modal').hidden || nuvemCrono() - NUV.tecla < 1200) && nuvemCrono() - t0 < 90000) await new Promise(r => setTimeout(r, 250));
   const a = sujo(); if (a) a.blur(); if (typeof _tSalvar !== 'undefined' && _tSalvar) salvarJa(); await _gravando;
 }
@@ -209,7 +209,7 @@ function nuvemSoAqui(d, base) {
   Object.keys(A).forEach(l => Object.keys(JT_EXP).forEach(k => { const v = (A[l] || {})[k]; if (jtCheio(v) && !jtIgual(v, (B[l] || {})[k]) && !celAuto(d, l, k)) L.push(jtOnde('M/exp/dias/' + d + '/L/' + l + '/' + k) + ': ' + jtValor(v)); }));
   Object.keys(C).forEach(l => { if (jtCheio(C[l]) && !jtIgual(C[l], E[l])) L.push(jtOnde('M/contagem/' + d + '/lojas/' + l)); }); return L;
 }
-/** Quando foi a última vez que alguém restaurou um backup neste PC (0 = nunca): o app antigo guarda uma cópia "Antes de: restaurar…" nessa hora. Depois disso o que falta aqui é antigo, não apagado (F-558). */
+/** Quando foi a última vez que alguém restaurou um backup neste PC (0 = nunca): o app antigo guarda uma cópia "Antes de: restaurar…" nessa hora. Restaurou de 36 horas para cá: o que falta aqui é antigo, não apagado (F-558). A folga é grande porque a hora da nuvem é a do PC que gravou, e o relógio de um dos dois pode estar errado (F-561). */
 async function nuvemRestaurou() { try { return (await bkListar()).filter(c => c.tipo === 'antes' && /^Antes de: (restaurar|recuperar)/.test(c.motivo || '')).reduce((a, c) => Math.max(a, Date.parse(c.em) || 0), 0); } catch (e) { return 0; } }
 /** Recebe o que mudou na nuvem e junta com o que está aqui. Devolve quantas partes mudaram neste PC. */
 async function nuvemReceber(area, novas) {
@@ -226,7 +226,7 @@ async function nuvemReceber(area, novas) {
   // sem base, mas o retrato da nuvem é o que este PC viu por último (o app antigo anotava a hora): ele é a base, e o que está diferente aqui é mais novo.
   // Só o retrato: as mudanças pequenas que vieram depois o app antigo não enxerga, e com elas na base o que a equipe lançou parecia apagado aqui (F-551)
   const restaurou = novos.some(f => f.B.v === undefined && nuvemMiudo(f.k) && f.em && f.em === f.vi) ? await nuvemRestaurou() : 0;
-  const vista = f => !tv && f.B.v === undefined && f.B.prefere === undefined && nuvemMiudo(f.k) && !!f.em && f.em === f.vi && !(restaurou > f.vi - (f.por === eu ? 0 : 600000)) && jtSegue(f.k, f.k === 'dia' ? S : M, f.retrato || f.t), antes = await nuvemAntes();
+  const vista = f => !tv && f.B.v === undefined && f.B.prefere === undefined && nuvemMiudo(f.k) && !!f.em && f.em === f.vi && !(restaurou > Math.min(f.vi, Date.now()) - 36 * 3600e3) && jtSegue(f.k, f.k === 'dia' ? S : M, f.retrato || f.t), antes = await nuvemAntes();
   const vai = novos.filter(f => !nuvemMes(f.k)), x = f => ({ b: vista(f) ? f.retrato || f.t : f.B.v, t: f.t, confia: vista(f) || (f.B.v !== undefined && jtDescende(f.B.vv, f.vv)), prefere: f.B.prefere, tv, antes, aberto: [S.turno, turnoHoje()], hist: [M].concat(vai.filter(c => c.k === 'cad').map(c => c.t)).flatMap(c => ((c || {}).hist || []).map(h => h.turno)) });
   const junta = () => vai.map(f => f.minha ? null : f.k === 'dia' ? jtTurno(Object.assign(x(f), { m: nuvemCopiaDe(S) })) : f.k === 'cad' ? jtCadastros(Object.assign(x(f), { m: nuvemCopiaDe(M) })) : jtPessoas(Object.assign(x(f), { m: nuvemCopiaDe(SEG.meta) })));
   let R; try { R = junta(); } catch (e) { NUV.mt = ''; throw e; } const semBase = (r, i) => r && vai[i].B.v === undefined && r.perdeu > 0;

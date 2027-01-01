@@ -1,0 +1,107 @@
+{
+ "nome": "Juiz: outra pessoa entra no mesmo PC: a faixa 'Você estava no dia' não é dela",
+ "objetivo": "F-553. A faixa fica guardada na aba. NEUSA estava no dia 14, travou, e o ODAIR entrou: ele não estava no dia 14.",
+ "pcs": {
+  "sala": {},
+  "exp": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "NEUSA",
+   "cargo": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "ODAIR",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrarPelaNuvem",
+   "quem": "NEUSA"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "exp",
+   "faz": "focar",
+   "em": "[data-kg=\"1\"]"
+  },
+  {
+   "pc": "exp",
+   "faz": "digitar",
+   "texto": "111,1"
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 800
+  },
+  {
+   "pc": "exp",
+   "faz": "travar"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrar",
+   "quem": "ODAIR"
+  },
+  {
+   "pc": "exp",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1000
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const f=document.querySelector('.trocaDia');if(f)throw new Error('ODAIR VÊ: '+f.textContent);return true})()",
+   "nota": "quem acabou de entrar não vê a faixa da outra pessoa"
+  }
+ ]
+}

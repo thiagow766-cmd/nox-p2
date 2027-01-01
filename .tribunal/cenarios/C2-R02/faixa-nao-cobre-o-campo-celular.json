@@ -1,0 +1,298 @@
+{
+ "nome": "No celular: com a faixa da troca de dia na tela, subir pelas lojas não deixa o campo do cursor embaixo dela",
+ "pcs": {
+  "sala": {},
+  "exp": {
+   "celular": true
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "NEUSA",
+   "cargo": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrarPelaNuvem",
+   "quem": "NEUSA"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "exp",
+   "faz": "focar",
+   "em": "[data-kg=\"1\"]"
+  },
+  {
+   "pc": "exp",
+   "faz": "digitar",
+   "texto": "111,1"
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 800
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{window.__cob=[];window.__n=0;document.addEventListener('keyup',()=>setTimeout(()=>{const a=document.activeElement,f=document.querySelector('main .trocaDia');if(!a||!a.dataset||!a.dataset.kg||!f)return;window.__n++;const r=a.getBoundingClientRect(),b=f.getBoundingClientRect();if(r.top<b.bottom-1||r.bottom>innerHeight+1)window.__cob.push('loja '+a.dataset.kg+' '+Math.round(r.top)+' faixa '+Math.round(b.bottom))},60));return !!document.querySelector('main .trocaDia')})()",
+   "nota": "a faixa está na tela"
+  },
+  {
+   "pc": "exp",
+   "faz": "focar",
+   "em": "[data-kg=\"29\"]"
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "ArrowUp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 90
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "ArrowUp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 90
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "ArrowUp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 90
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "ArrowUp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 90
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "ArrowUp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 90
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "ArrowUp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 90
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "ArrowUp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 90
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "ArrowUp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 90
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "ArrowUp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 90
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "ArrowUp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 90
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "ArrowUp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 90
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "ArrowUp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 90
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "ArrowUp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 90
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "ArrowUp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 90
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "ArrowUp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 90
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "ArrowUp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 90
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "ArrowUp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 90
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "ArrowUp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 90
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "ArrowUp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 90
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "ArrowUp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 90
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "ArrowUp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 90
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "ArrowUp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 90
+  },
+  {
+   "pc": "exp",
+   "faz": "foto",
+   "nome": "subindo"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{if(window.__n<15)throw new Error('só '+window.__n+' campos vistos');if(window.__cob.length)throw new Error('COBERTO: '+window.__cob.slice(0,5).join(' // ')+' ('+window.__cob.length+')');return true})()",
+   "nota": "a faixa não cobre o campo do cursor em nenhuma loja"
+  }
+ ]
+}
