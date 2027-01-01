@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T05:27:58.692Z",
+ "atualizado": "2027-01-01T05:28:09.585Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -72669,6 +72669,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Conferência mudada pelo Claude: o peso apagado de propósito no app velho agora volta (55,5) e tem de estar em Conferir; antes ficava apagado. Falta o Juiz dizer se a mudança é honesta."
+    },
+    {
+     "quando": "2027-01-01T05:28:08.932Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "c7f4d88: conferência da loja 5 mudou com a regra nova (apagado volta e está em Conferir), e aceitei. Falta acertar o objetivo, que ainda diz que o apagado continua apagado. Uma rodada falhou na preparação (a doca não viu o retrato); repetida, passou"
     }
    ],
    "achados": [
@@ -72677,10 +72684,10 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Conferência mudada pelo Claude: o peso apagado de propósito no app velho agora volta (55,5) e tem de estar em Conferir; antes ficava apagado. Falta o Juiz dizer se a mudança é honesta."
+    "juiz": "válido com ressalva",
+    "obs": "c7f4d88: conferência da loja 5 mudou com a regra nova (apagado volta e está em Conferir), e aceitei. Falta acertar o objetivo, que ainda diz que o apagado continua apagado. Uma rodada falhou na preparação (a doca não viu o retrato); repetida, passou"
    },
-   "atualizado": "2027-01-01T05:09:01.321Z"
+   "atualizado": "2027-01-01T05:28:08.932Z"
   },
   {
    "id": "T-797",
@@ -73284,6 +73291,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Falhava em 96b96d0; passa com jtPrimeira. Falta o Juiz repetir."
+    },
+    {
+     "quando": "2027-01-01T05:28:08.752Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "falhava em 96b96d0, passa em c7f4d88"
     }
    ],
    "achados": [
@@ -73292,10 +73306,10 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Falhava em 96b96d0; passa com jtPrimeira. Falta o Juiz repetir."
+    "juiz": "válido",
+    "obs": "falhava em 96b96d0, passa em c7f4d88"
    },
-   "atualizado": "2027-01-01T05:09:01.141Z"
+   "atualizado": "2027-01-01T05:28:08.752Z"
   },
   {
    "id": "T-815",
@@ -73343,6 +73357,13 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Falhava em 96b96d0; passa com jtPrimeira. Falta o Juiz repetir."
+    },
+    {
+     "quando": "2027-01-01T05:28:08.842Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "falhava em 96b96d0, passa em c7f4d88"
     }
    ],
    "achados": [
@@ -73351,10 +73372,10 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Falhava em 96b96d0; passa com jtPrimeira. Falta o Juiz repetir."
+    "juiz": "válido",
+    "obs": "falhava em 96b96d0, passa em c7f4d88"
    },
-   "atualizado": "2027-01-01T05:09:01.228Z"
+   "atualizado": "2027-01-01T05:28:08.842Z"
   },
   {
    "id": "T-817",
@@ -73369,18 +73390,153 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Guarda: a regra nova não enche Conferir numa atualização normal."
+    },
+    {
+     "quando": "2027-01-01T05:28:09.025Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "rodei em c7f4d88: Conferir vazio com tudo já enviado. Não cobre PC com coisa por enviar"
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "rodei em c7f4d88: Conferir vazio com tudo já enviado. Não cobre PC com coisa por enviar"
+   },
+   "atualizado": "2027-01-01T05:28:09.025Z"
+  },
+  {
+   "id": "T-818",
+   "nome": "Juiz: a doca corrige um peso sem internet, outro PC velho grava na nuvem, e a doca atualiza",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-doca-corrigiu-sem-retrato-igual.json",
+   "criado": "2027-01-01T05:28:09.183Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T05:28:09.183Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "c7f4d88: a correção de 140,5 some calada. Já falhava em 96b96d0"
     }
    ],
    "achados": [
-    "F-564"
+    "F-565"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "c7f4d88: a correção de 140,5 some calada. Já falhava em 96b96d0"
+   },
+   "atualizado": "2027-01-01T05:28:09.183Z"
+  },
+  {
+   "id": "T-819",
+   "nome": "Juiz: a doca corrige um peso sem internet, a sala (app novo) manda mais de 80 mudanças, e a doca atualiza",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-doca-corrigiu-depois-de-80-mudancas.json",
+   "criado": "2027-01-01T05:28:09.295Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T05:28:09.295Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "c7f4d88: o mesmo com só dois PCs"
+    }
+   ],
+   "achados": [
+    "F-565"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "c7f4d88: o mesmo com só dois PCs"
+   },
+   "atualizado": "2027-01-01T05:28:09.295Z"
+  },
+  {
+   "id": "T-820",
+   "nome": "Juiz: a equipe corrige um peso, outro PC velho grava na nuvem, e a doca atualiza com mais lançamentos",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-equipe-corrigiu-sem-retrato-igual.json",
+   "criado": "2027-01-01T05:28:09.399Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T05:28:09.399Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "controle pelo outro lado: a correção da equipe resiste"
+    }
+   ],
+   "achados": [
+    "F-565"
    ],
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Guarda: a regra nova não enche Conferir numa atualização normal."
+    "juiz": "válido",
+    "obs": "controle pelo outro lado: a correção da equipe resiste"
    },
-   "atualizado": "2027-01-01T05:09:01.409Z"
+   "atualizado": "2027-01-01T05:28:09.399Z"
+  },
+  {
+   "id": "T-821",
+   "nome": "Juiz: a data do turno é corrigida no app velho sem internet, e o PC atualiza",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-data-corrigida-no-app-velho.json",
+   "criado": "2027-01-01T05:28:09.497Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T05:28:09.497Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "c7f4d88: KG e paletes nos dois dias. Já falhava em 96b96d0. Sem nadaSumiu porque o lançamento muda de dia de propósito"
+    }
+   ],
+   "achados": [
+    "F-566"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "c7f4d88: KG e paletes nos dois dias. Já falhava em 96b96d0. Sem nadaSumiu porque o lançamento muda de dia de propósito"
+   },
+   "atualizado": "2027-01-01T05:28:09.497Z"
+  },
+  {
+   "id": "T-822",
+   "nome": "Juiz: PDF revisado importado no app velho sem internet (5 linhas tiradas e 2 quantidades trocadas), e o PC atualiza",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-pedido-revisado-no-app-velho.json",
+   "criado": "2027-01-01T05:28:09.585Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T05:28:09.585Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "c7f4d88: o passo que tira as linhas é por código, igual ao botão; prova o dado, não a tela"
+    }
+   ],
+   "achados": [
+    "F-567"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "c7f4d88: o passo que tira as linhas é por código, igual ao botão; prova o dado, não a tela"
+   },
+   "atualizado": "2027-01-01T05:28:09.585Z"
   }
  ],
  "teclado": {

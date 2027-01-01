@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 02:27 · app v0.29.46 · ciclo 2 · 592 achado(s), 41 decisão(ões), 817 teste(s) salvos
+Atualizada em 01/01/2027, 02:28 · app v0.29.46 · ciclo 2 · 592 achado(s), 41 decisão(ões), 822 teste(s) salvos
 
 ## Onde paramos
 
@@ -1484,7 +1484,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-793 | nuvem | Diabo 2: volta ao valor antigo pelo app velho aparece em Conferir | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/diabo2-volta-ao-antigo-pelo-app-velho.json |
 | T-794 | nuvem | Diabo 2: dois PCs novos e um antigo, a correção fica e não há vai e volta | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/diabo2-dois-novos-e-um-antigo.json |
 | T-795 | nuvem | Backup de ontem restaurado no app velho sem internet não troca o turno aberto da equipe | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/backup-de-ontem-no-app-velho.json |
-| T-796 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a doca atualiza com lançamento próprio não enviado, um apagado de propósito e um mexido nos dois PCs | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/juiz-doca-velha-com-obra-propria.json |
+| T-796 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a doca atualiza com lançamento próprio não enviado, um apagado de propósito e um mexido nos dois PCs | passou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/juiz-doca-velha-com-obra-propria.json |
 | T-797 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: PC com o relógio 30 horas atrasado faz Novo dia no app velho, lança e atualiza | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-relogio-atrasado-novo-dia.json |
 | T-798 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: backup de HOJE mais cedo, restaurado no app velho sem internet, com lançamentos novos por cima | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-backup-de-hoje-cedo-com-lancamento-novo.json |
 | T-799 | Contagem de paletes | Juiz: Contagem na loja 28, a chefe faz Novo dia em outro PC: a faixa tem de aparecer onde a pessoa está | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-contagem-rolada-sem-faixa.json |
@@ -1502,10 +1502,15 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-811 | Expedição | Juiz: a faixa de uma pessoa não aparece para outra no mesmo PC | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-faixa-de-outra-pessoa.json |
 | T-812 | Expedição | Com a faixa da troca de dia na tela, subir pelas lojas com a seta não deixa o campo do cursor embaixo dela | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/faixa-nao-cobre-o-campo.json |
 | T-813 | Expedição | Com a faixa da troca de dia na tela, subir pelas lojas com a seta não deixa o campo do cursor embaixo dela (celular) | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/faixa-nao-cobre-o-campo-celular.json |
-| T-814 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: backup restaurado com a data do PC 2 dias atrás, e acertada antes de atualizar | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/juiz-restaura-com-data-errada.json |
+| T-814 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: backup restaurado com a data do PC 2 dias atrás, e acertada antes de atualizar | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-restaura-com-data-errada.json |
 | T-815 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: backup restaurado com a data adiantada, acertada antes de atualizar | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-restaura-com-relogio-adiantado.json |
-| T-816 | Expedição | Juiz: Ctrl+Z no app velho leva junto o que a sala lançou, e o PC atualiza | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/juiz-ctrlz-no-app-velho-e-atualiza.json |
-| T-817 | App inteiro (menu, barra de cima, busca, login, tema) | Noite normal: cada PC atualiza com tudo já enviado, e Conferir continua vazio nos três | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/atualiza-noite-normal-sem-conferir.json |
+| T-816 | Expedição | Juiz: Ctrl+Z no app velho leva junto o que a sala lançou, e o PC atualiza | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-ctrlz-no-app-velho-e-atualiza.json |
+| T-817 | App inteiro (menu, barra de cima, busca, login, tema) | Noite normal: cada PC atualiza com tudo já enviado, e Conferir continua vazio nos três | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/atualiza-noite-normal-sem-conferir.json |
+| T-818 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a doca corrige um peso sem internet, outro PC velho grava na nuvem, e a doca atualiza | falhou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-doca-corrigiu-sem-retrato-igual.json |
+| T-819 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a doca corrige um peso sem internet, a sala (app novo) manda mais de 80 mudanças, e a doca atualiza | falhou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-doca-corrigiu-depois-de-80-mudancas.json |
+| T-820 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a equipe corrige um peso, outro PC velho grava na nuvem, e a doca atualiza com mais lançamentos | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-equipe-corrigiu-sem-retrato-igual.json |
+| T-821 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a data do turno é corrigida no app velho sem internet, e o PC atualiza | falhou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-data-corrigida-no-app-velho.json |
+| T-822 | Triagem | Juiz: PDF revisado importado no app velho sem internet (5 linhas tiradas e 2 quantidades trocadas), e o PC atualiza | falhou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/juiz-pedido-revisado-no-app-velho.json |
 
 ## Teclado por tela (nota 0 a 5)
 
