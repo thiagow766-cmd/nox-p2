@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T15:09:26.837Z",
+ "atualizado": "2027-01-01T15:10:30.899Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -25382,11 +25382,11 @@
    "tela": "peso",
    "titulo": "Pesagem: tara do palete em branco passa como \"ok\", e nem o \"Conferir antes de gerar\" avisa que o palete entrou no líquido",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R01",
    "criado": "2026-12-27T11:03:01.310Z",
-   "atualizado": "2026-12-31T21:40:57.261Z",
+   "atualizado": "2027-01-01T15:10:30.735Z",
    "historico": [
     {
      "quando": "2026-12-27T11:03:01.310Z",
@@ -25399,6 +25399,14 @@
      "status": "a-validar",
      "por": "claude",
      "nota": "CEO: número certo é 9.250 kg para 7.960 pedidos (43 x 30 = 1.290 kg a mais), não 9.200. Recomendação: fazer o lembrete, sem travar e sem contar caixa branca."
+    },
+    {
+     "quando": "2027-01-01T15:10:30.735Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "D-046, commit 0996039: lembrete da tara do palete, sem travar."
     }
    ],
    "ref": "F-482",
@@ -26238,11 +26246,11 @@
    "tela": "pontuacao",
    "titulo": "Pontos: loja sem nenhum lote pesado dá ao conferente do peso todos os lotes do pedido; ao pesar o 1º lote, os pontos dele caem",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-27T14:57:56.995Z",
-   "atualizado": "2027-01-01T03:12:22.037Z",
+   "atualizado": "2027-01-01T15:10:30.372Z",
    "historico": [
     {
      "quando": "2026-12-27T14:57:56.995Z",
@@ -26261,6 +26269,14 @@
      "status": "a-validar",
      "por": "juiz",
      "nota": "Não é caso de conserto sem o dono: as duas contas são possíveis (contar só lote pesado, ou o pedido inteiro). Continua a-validar até ele decidir."
+    },
+    {
+     "quando": "2027-01-01T15:10:30.372Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Pacote dos pontos, commit 0996039 (D-043 a D-045)."
     }
    ],
    "detalhe": "Pedido de exemplo, loja 1 com 4 lotes de peso no nome de SEVERO. Nada pesado em loja nenhuma: SEVERO 96 pontos (53 pallets + 43 lotes). Pesados os 2 lotes da loja 1: 94 (a loja 1 passa de 4 para 2 lotes). Num turno fechado com lote por pesar isso fica: no turno 2, as lojas 12, 15, 20, 21, 29 e 31, que ninguém pesou, dão 4 pontos cada, e a loja 3, com 1 lote pesado, dá 1.",
@@ -26729,11 +26745,11 @@
    "tela": "pontuacao",
    "titulo": "Pontos: loja sem separador anotado dá todos os pallets dela a quem pesou; no pedido de exemplo o conferente do peso fica com 13,9 em vez de 10,2",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:34:40.207Z",
-   "atualizado": "2026-12-31T21:40:57.060Z",
+   "atualizado": "2027-01-01T15:10:30.197Z",
    "historico": [
     {
      "quando": "2026-12-31T20:34:40.207Z",
@@ -26746,6 +26762,14 @@
      "status": "a-validar",
      "por": "claude",
      "nota": "CEO: 3 lojas sem nome nas unidades = 11,03 para o conferente do peso (certo: 10,20); 8,63 é quando o separador MARCA o peso das 3 lojas dele, não quando fica sem nome. Dividir pelo maior entre pedido e lançado, porque FIFO não está no pedido. Recomendação: fazer, com aviso."
+    },
+    {
+     "quando": "2027-01-01T15:10:30.197Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "D-044, commit 0996039: loja sem separador anotado não dá ponto a outra pessoa, e o fechamento do turno avisa."
     }
    ],
    "ref": [
@@ -26764,17 +26788,25 @@
    "tela": "pontuacao",
    "titulo": "Pontos: conferente do peso tirado de Pesos na Separação porque não separou perde também os lotes que conferiu: 43 lotes pesados dão 0 ponto",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:34:40.293Z",
-   "atualizado": "2026-12-31T20:34:40.293Z",
+   "atualizado": "2027-01-01T15:10:30.532Z",
    "historico": [
     {
      "quando": "2026-12-31T20:34:40.293Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T15:10:30.532Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "D-045, commit 0996039: o conferente do peso ganha só pelos lotes que pesou, e perde na mesma proporção."
     }
    ],
    "ref": [
@@ -27041,11 +27073,11 @@
    "tela": "pontuacao",
    "titulo": "Pontos: o conferente automático do peso ganha também como separador de todo peso que ninguém marcou; é o 1º da noite com 10,2 pontos sem nenhum lote pesado e sem ninguém digitar o nome dele",
    "severidade": "alta",
-   "status": "a-validar",
+   "status": "decidido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:44:19.597Z",
-   "atualizado": "2026-12-31T21:40:57.159Z",
+   "atualizado": "2027-01-01T15:10:30.899Z",
    "historico": [
     {
      "quando": "2026-12-31T20:44:19.597Z",
@@ -27058,6 +27090,15 @@
      "status": "a-validar",
      "por": "claude",
      "nota": "CEO: toca na decisão de 28/11 (Pesos com nome automático). Pergunta ao dono: quem pesa também separa o peso? A = fica 10,20; B = 4,30 e 5,90 esperam um nome. Só pode mudar junto com F-522 (sem nome em Pesos o conferente que pesou 43 lotes fica com 0)."
+    },
+    {
+     "quando": "2027-01-01T15:10:30.899Z",
+     "de": "a-validar",
+     "status": "decidido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "decisao": "D-043",
+     "nota": "O dono manteve: quem pesa também separa o peso."
     }
    ],
    "ref": [
