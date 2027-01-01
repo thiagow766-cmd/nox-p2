@@ -1,0 +1,96 @@
+{
+ "nome": "Juiz: app publicado, peso digitado enquanto o turno novo de outro PC está descendo",
+ "objetivo": "F-573. Os dois PCs no app publicado. A sala abre o turno seguinte. No instante em que ele está descendo no PC de casa, a pessoa digita um peso da loja 3. Para acertar o instante, o recebimento do turno é segurado na função nuvemDesce, que é do app publicado. O peso tem de estar em algum turno, ou o app tem de avisar. Rodar com --app publicada.",
+ "pcs": {
+  "sala": {},
+  "casa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 2,
+   "valor": 250.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "nota": "segura a descida do turno novo",
+   "js": "(()=>{const a=nuvemDesce;window.nuvemDesce=async function(ar,k,v){const r=await a.apply(this,arguments);if(k==='dia'&&!window.__puxa&&((await segAbrir(r))||{}).criado!==S.criado){window.__criado=S.criado;window.__puxa=1;for(let i=0;i<1500&&((S.peso||{}).L3||{}).H!==612.5;i++)await new Promise(z=>setTimeout(z,10));window.__puxa=((S.peso||{}).L3||{}).H===612.5?2:3}return r};return true})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15,
+   "nota": "a sala abre o turno seguinte"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "(async()=>{for(let i=0;i<200&&!window.__puxa;i++)await new Promise(r=>setTimeout(r,100));return window.__puxa?true:'casa não recebeu o turno novo'})()"
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 3,
+   "valor": 612.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 9000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "nota": "o peso caiu no meio do recebimento",
+   "js": "(()=>window.__puxa===2&&S.criado!==window.__criado?true:'o instante não foi acertado: '+window.__puxa+' '+S.turno+' '+window.__criado+' '+S.criado)()"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "nota": "o peso está em algum lugar, ou houve aviso",
+   "js": "(async()=>{const ms=await turnosMeses(),v=await idbLer(ms.map(m=>'turnos-'+m).concat('dia')),t=[];for(const k of Object.keys(v))t.push(JSON.stringify(v[k]==null?null:await segAbrir(v[k])));const tem=(JSON.stringify(S)+t.join('')).includes('612.5');return tem?true:'O PESO SUMIU deste PC. AVISOS: '+window.__avisos.slice(-3).join(' // ')})()"
+  },
+  {
+   "faz": "nadaSumiu"
+  }
+ ]
+}
