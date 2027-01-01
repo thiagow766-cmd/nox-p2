@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 01:28 · app v0.29.46 · ciclo 2 · 584 achado(s), 41 decisão(ões), 805 teste(s) salvos
+Atualizada em 01/01/2027, 01:40 · app v0.29.46 · ciclo 2 · 584 achado(s), 41 decisão(ões), 805 teste(s) salvos
 
 ## Onde paramos
 
@@ -1100,9 +1100,9 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-417 | Pesagem | Pesagem e Memória: lista para conferir e atalho até o campo | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R11/peso-lista-antes-da-memoria.json |
 | T-418 | Pesagem | Pesagem: aceitar e desfazer o peso estranho pelo teclado | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R11/peso-sem-media-aceitar.json |
 | T-419 | Pesagem | Pesagem sem média: metade e dobro do kg da caixa do cadastro | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R11/peso-sem-media-limites.json |
-| T-420 | Relatórios | relatorios-aviso-velho | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R11/relatorios-aviso-velho.json |
+| T-420 | Relatórios | relatorios-aviso-velho | passou | - | C2-R02 | .tribunal/cenarios/C1-R11/relatorios-aviso-velho.json |
 | T-421 | Relatórios | relatorios-sem-parenteses | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R11/relatorios-sem-parenteses.json |
-| T-422 | Relatórios | relatorios-voltar-auto | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R11/relatorios-voltar-auto.json |
+| T-422 | Relatórios | relatorios-voltar-auto | passou | - | C2-R02 | .tribunal/cenarios/C1-R11/relatorios-voltar-auto.json |
 | T-423 | Rendimento carne | rendimento-largura-1280 | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R11/rendimento-largura-1280.json |
 | T-424 | Rendimento carne | rendimento-largura-1536 | passou | robô (regressão) | C2-R01 | .tribunal/cenarios/C1-R11/rendimento-largura-1536.json |
 | T-425 | Segurança e login | travar-alt-l | passou | válido | C2-R01 | .tribunal/cenarios/C1-R11/travar-alt-l.json |

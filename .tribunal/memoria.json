@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T04:28:18.496Z",
+ "atualizado": "2027-01-01T04:40:30.760Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -61497,18 +61497,25 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": "v0.29.41"
+    },
+    {
+     "quando": "2027-01-01T04:40:30.672Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Roteiro atualizado: a Expedição agora abre no dia do turno (23/12, F-555); a pessoa volta ao 22 pelo botão do dia anterior, no teclado. Conferências iguais."
     }
    ],
    "achados": [
     "F-289"
    ],
    "ultimo": {
-    "rodada": "C2-R01",
+    "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": "robô (regressão)",
-    "obs": "v0.29.41"
+    "juiz": null,
+    "obs": "Roteiro atualizado: a Expedição agora abre no dia do turno (23/12, F-555); a pessoa volta ao 22 pelo botão do dia anterior, no teclado. Conferências iguais."
    },
-   "atualizado": "2026-12-26T11:05:33.370Z"
+   "atualizado": "2027-01-01T04:40:30.672Z"
   },
   {
    "id": "T-421",
@@ -61603,16 +61610,23 @@
      "resultado": "passou",
      "juiz": "robô (regressão)",
      "obs": "v0.29.41"
+    },
+    {
+     "quando": "2027-01-01T04:40:30.759Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Roteiro atualizado: a Expedição agora abre no dia do turno (23/12, F-555); a pessoa volta ao 22 pelo botão do dia anterior, no teclado. Conferências iguais."
     }
    ],
    "achados": [],
    "ultimo": {
-    "rodada": "C2-R01",
+    "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": "robô (regressão)",
-    "obs": "v0.29.41"
+    "juiz": null,
+    "obs": "Roteiro atualizado: a Expedição agora abre no dia do turno (23/12, F-555); a pessoa volta ao 22 pelo botão do dia anterior, no teclado. Conferências iguais."
    },
-   "atualizado": "2026-12-26T11:05:48.561Z"
+   "atualizado": "2027-01-01T04:40:30.759Z"
   },
   {
    "id": "T-423",
