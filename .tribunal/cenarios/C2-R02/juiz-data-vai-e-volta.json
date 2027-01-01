@@ -1,0 +1,239 @@
+{
+ "nome": "Juiz: a data vai de 14 para 15 e volta para 14, com dois PCs lançando no meio",
+ "objetivo": "F-569. A mesa, sem internet, lança no 14 e nunca vê o 15. A doca vê o 15, fica sem internet e lança no 15. A sala volta para 14. Tudo é do mesmo turno: no fim está no 14, uma vez só, e o 15 fica vazio.",
+ "pcs": {
+  "sala": {},
+  "doca": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 101.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 2,
+   "campo": "kg",
+   "valor": 102.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 3,
+   "campo": "kg",
+   "valor": 103.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 14,
+   "loja": 2,
+   "valor": 7
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 9,
+   "campo": "kg",
+   "valor": 109.5
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 14,
+   "loja": 5,
+   "valor": 5
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "triagem"
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#turno",
+   "nota": "chegar ao campo não é o que se testa"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "12152026"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.getElementById('modal').hidden||(()=>{throw new Error('janela: '+document.getElementById('mbox').innerText.slice(0,300))})()"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "espera": 8000,
+   "js": "S.turno==='2026-12-15'&&(((expDia('2026-12-15')||{}).L||{})[1]||{}).kg===101.5",
+   "nota": "a doca já está no dia 15"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 8,
+   "campo": "kg",
+   "valor": 108.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 15,
+   "loja": 4,
+   "valor": 3
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "triagem"
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#turno",
+   "nota": "chegar ao campo não é o que se testa"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "12142026"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.getElementById('modal').hidden||(()=>{throw new Error('janela: '+document.getElementById('mbox').innerText.slice(0,300))})()"
+  },
+  {
+   "faz": "esperar",
+   "ms": 2000
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const k=(d,l)=>(((expDia('2026-12-'+d)||{}).L||{})[l]||{}).kg||'-',c=(d,l)=>((((M.contagem||{})['2026-12-'+d]||{}).lojas||{})[l]||{}).pal||'-',D=(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu),x=[S.turno.slice(8),...['14','15'].map(d=>d+': '+[1,2,3,8,9].map(l=>k(d,l)).join(' ')+' pal '+[2,4,5].map(l=>c(d,l)).join(' '))].join(' | ');if(x!=='14 | 14: 101.5 102.5 103.5 108.5 109.5 pal 7 3 5 | 15: - - - - - pal - - -')throw new Error(x+' | Conferir '+(document.getElementById('nuvPede').hidden?'escondido':'à vista')+' ['+D.join(' ; ')+'] | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const k=(d,l)=>(((expDia('2026-12-'+d)||{}).L||{})[l]||{}).kg||'-',c=(d,l)=>((((M.contagem||{})['2026-12-'+d]||{}).lojas||{})[l]||{}).pal||'-',D=(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu),x=[S.turno.slice(8),...['14','15'].map(d=>d+': '+[1,2,3,8,9].map(l=>k(d,l)).join(' ')+' pal '+[2,4,5].map(l=>c(d,l)).join(' '))].join(' | ');if(x!=='14 | 14: 101.5 102.5 103.5 108.5 109.5 pal 7 3 5 | 15: - - - - - pal - - -')throw new Error(x+' | Conferir '+(document.getElementById('nuvPede').hidden?'escondido':'à vista')+' ['+D.join(' ; ')+'] | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const k=(d,l)=>(((expDia('2026-12-'+d)||{}).L||{})[l]||{}).kg||'-',c=(d,l)=>((((M.contagem||{})['2026-12-'+d]||{}).lojas||{})[l]||{}).pal||'-',D=(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu),x=[S.turno.slice(8),...['14','15'].map(d=>d+': '+[1,2,3,8,9].map(l=>k(d,l)).join(' ')+' pal '+[2,4,5].map(l=>c(d,l)).join(' '))].join(' | ');if(x!=='14 | 14: 101.5 102.5 103.5 108.5 109.5 pal 7 3 5 | 15: - - - - - pal - - -')throw new Error(x+' | Conferir '+(document.getElementById('nuvPede').hidden?'escondido':'à vista')+' ['+D.join(' ; ')+'] | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

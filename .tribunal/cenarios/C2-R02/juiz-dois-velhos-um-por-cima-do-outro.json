@@ -1,0 +1,247 @@
+{
+ "nome": "Juiz: dois PCs no app velho gravando um por cima do outro, com dois atualizados no meio",
+ "objetivo": "F-571. O que um lançou e o outro velho derrubou da nuvem não pode ser lido como apagado de propósito depois que um PC novo já viu. Cada peso dos velhos só conta depois de visto por um PC novo; antes disso é o F-537. Rodar com --velha publicada.",
+ "pcs": {
+  "sala": {},
+  "mesa": {},
+  "doca": {
+   "versao": "velha"
+  },
+  "exp": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 101.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 2,
+   "valor": 102.5
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "exp",
+   "faz": "internet",
+   "ligada": false,
+   "nota": "a expedição velha fica com o retrato antigo"
+  },
+  {
+   "pc": "exp",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 12,
+   "valor": 112.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 11,
+   "valor": 111.5
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 15000,
+   "js": "(S.peso['L11']||{}).H===111.5"
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 21,
+   "valor": 121.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "exp",
+   "faz": "internet",
+   "ligada": true,
+   "nota": "volta e grava por cima, sem o 11 nem o 21"
+  },
+  {
+   "pc": "exp",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 13,
+   "valor": 113.5
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 15000,
+   "js": "(S.peso['L12']||{}).H===112.5"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "espera": 15000,
+   "js": "(S.peso['L13']||{}).H===113.5"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 31,
+   "valor": 131.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "juntos": [
+    {
+     "pc": "doca",
+     "faz": "lancar",
+     "tipo": "peso",
+     "loja": 14,
+     "valor": 114.5
+    },
+    {
+     "pc": "mesa",
+     "faz": "lancar",
+     "tipo": "peso",
+     "loja": 22,
+     "valor": 122.5
+    },
+    {
+     "pc": "exp",
+     "faz": "lancar",
+     "tipo": "peso",
+     "loja": 15,
+     "valor": 115.5
+    }
+   ]
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 32,
+   "valor": 132.5
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 23,
+   "valor": 123.5
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const F=[[1,101.5],[2,102.5],[11,111.5],[12,112.5],[13,113.5],[21,121.5],[22,122.5],[23,123.5],[31,131.5],[32,132.5]].filter(([l,v])=>(S.peso['L'+l]||{}).H!==v).map(([l,v])=>'loja '+l+' '+(S.peso['L'+l]||{}).H+' (era '+v+')');if(S.peso.L3)F.push('a loja 3, apagada na sala, voltou');if(F.length)throw new Error(F.join(' ; ')+' | ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const F=[[1,101.5],[2,102.5],[11,111.5],[12,112.5],[13,113.5],[21,121.5],[22,122.5],[23,123.5],[31,131.5],[32,132.5]].filter(([l,v])=>(S.peso['L'+l]||{}).H!==v).map(([l,v])=>'loja '+l+' '+(S.peso['L'+l]||{}).H+' (era '+v+')');if(S.peso.L3)F.push('a loja 3, apagada na sala, voltou');if(F.length)throw new Error(F.join(' ; ')+' | ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "fechar"
+  },
+  {
+   "pc": "doca",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "doca",
+   "faz": "abrir",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "fechar"
+  },
+  {
+   "pc": "exp",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "exp",
+   "faz": "abrir",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const F=[[1,101.5],[2,102.5],[11,111.5],[12,112.5],[13,113.5],[21,121.5],[22,122.5],[23,123.5],[31,131.5],[32,132.5]].filter(([l,v])=>(S.peso['L'+l]||{}).H!==v).map(([l,v])=>'loja '+l+' '+(S.peso['L'+l]||{}).H+' (era '+v+')');if(S.peso.L3)F.push('a loja 3, apagada na sala, voltou');if(F.length)throw new Error(F.join(' ; ')+' | ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const F=[[1,101.5],[2,102.5],[11,111.5],[12,112.5],[13,113.5],[21,121.5],[22,122.5],[23,123.5],[31,131.5],[32,132.5]].filter(([l,v])=>(S.peso['L'+l]||{}).H!==v).map(([l,v])=>'loja '+l+' '+(S.peso['L'+l]||{}).H+' (era '+v+')');if(S.peso.L3)F.push('a loja 3, apagada na sala, voltou');if(F.length)throw new Error(F.join(' ; ')+' | ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const F=[[1,101.5],[2,102.5],[11,111.5],[12,112.5],[13,113.5],[21,121.5],[22,122.5],[23,123.5],[31,131.5],[32,132.5]].filter(([l,v])=>(S.peso['L'+l]||{}).H!==v).map(([l,v])=>'loja '+l+' '+(S.peso['L'+l]||{}).H+' (era '+v+')');if(S.peso.L3)F.push('a loja 3, apagada na sala, voltou');if(F.length)throw new Error(F.join(' ; ')+' | ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const F=[[1,101.5],[2,102.5],[11,111.5],[12,112.5],[13,113.5],[21,121.5],[22,122.5],[23,123.5],[31,131.5],[32,132.5]].filter(([l,v])=>(S.peso['L'+l]||{}).H!==v).map(([l,v])=>'loja '+l+' '+(S.peso['L'+l]||{}).H+' (era '+v+')');if(S.peso.L3)F.push('a loja 3, apagada na sala, voltou');if(F.length)throw new Error(F.join(' ; ')+' | ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

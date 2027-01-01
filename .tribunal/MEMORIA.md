@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 03:07 · app v0.29.46 · ciclo 2 · 595 achado(s), 41 decisão(ões), 831 teste(s) salvos
+Atualizada em 01/01/2027, 03:28 · app v0.29.46 · ciclo 2 · 595 achado(s), 41 decisão(ões), 834 teste(s) salvos
 
 ## Onde paramos
 
@@ -10,7 +10,7 @@ Atualizada em 01/01/2027, 03:07 · app v0.29.46 · ciclo 2 · 595 achado(s), 41 
 - **Última fechada:** C2-R01 · Reteste da v0.29.41 às cegas e dos consertos. A perda do turno ao sair na tela de entrar foi publicada na v0.29.42; as outras correções (v0.29.43 e v0.29.44) estão na branch de trabalho, à espera do dono. Bateria: 607 de 633 passam; 23 falhas já registradas no app.
 - **Rodadas do Tribunal no ciclo:** 1 de 10 · próxima: R02 (Pedidos de atacado + Empilhador + Separação das lojas)
 
-## Corrigidos aguardando re-teste (159)
+## Corrigidos aguardando re-teste (154)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -35,9 +35,6 @@ Atualizada em 01/01/2027, 03:07 · app v0.29.46 · ciclo 2 · 595 achado(s), 41 
 | F-233 | crítica | Banco de tara e paletização | não funciona como deveria | Cadastros: letra ou ponto de milhar num número do Banco de tara ou da Paletização apaga o valor gravado sem aviso | corrigido | C1-R08 |
 | F-235 | crítica | Banco de tara e paletização | não funciona como deveria | Cadastros: importar a planilha substitui o banco de tara inteiro na hora, sem perguntar — uma aba só com cabeçalho deixa o banco com 0 produtos | corrigido | C1-R08 |
 | F-254 | crítica | Histórico de dias | não funciona como deveria | Backup: Ctrl+Z depois de restaurar uma cópia volta o turno mas não o Histórico de dias — o dia fechado some do resumo e deixa de ser protegido | corrigido | C1-R09 |
-| F-567 | crítica | Triagem | não funciona como deveria | Dia da atualização: pedido revisado importado no app velho sem internet é desfeito ao atualizar: as linhas canceladas voltam sem aviso e as quantidades voltam às antigas | corrigido | C2-R02 |
-| F-569 | crítica | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Data do turno corrigida num PC enquanto outro, sem internet, lança no dia antigo: o lançamento fica no dia antigo com o turno no novo; com os dois no app novo, a Contagem do dia fica nos dois dias, sem aviso | corrigido | C2-R02 |
-| F-571 | crítica | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Com um PC no app antigo gravando por cima, o pedido acertado num PC atualizado era desfeito por outro PC atualizado | corrigido | C2-R02 |
 | F-007 | alta | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 6,5 caixas por camada e 77 camadas são gravados sem aviso, a linha some da lista na hora e o número errado passa a valer na Triagem | corrigido | C1-R01 |
 | F-023 | alta | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | Ctrl+Z não tem volta e não diz o que desfez: um Ctrl+Z a mais apagou o pedido importado inteiro (157 linhas) e o Ctrl+Y não traz de volta | corrigido | C1-R01 |
 | F-037 | alta | Triagem | não funciona como deveria | Triagem: mudar só as Camadas (ou só as Cx por camada) de um produto que já tem amarração não vale — o campo volta ao número antigo e os pallets seguem com a amarração velha | corrigido | C1-R01 |
@@ -57,7 +54,6 @@ Atualizada em 01/01/2027, 03:07 · app v0.29.46 · ciclo 2 · 595 achado(s), 41 
 | F-281 | alta | Triagem | não funciona como deveria | Pedido que chega depois do Novo dia na mesma data apaga os pontos do dia fechado (ajudante, quem desceu, pallets) | corrigido | C1-R11 |
 | F-285 | alta | Médias de caixa | não funciona como deveria | Médias: Corrigir aceita valor absurdo (2540 kg) ou líquido maior que a caixa cheia (250 > 23) e grava sem avisar | corrigido | C1-R11 |
 | F-293 | alta | Pesagem | não funciona como deveria | Memória: o atalho do lote suspeito leva ao Peso bruto sem selecionar o valor, e o número certo digitado por cima se junta ao errado | corrigido | C1-R11 |
-| F-570 | alta | Expedição | não funciona como deveria | Dia da atualização: KG de um dia anterior corrigido sem internet no app velho volta ao valor antigo se outro PC gravou depois, e o aviso não diz qual lugar | corrigido | C2-R02 |
 | F-008 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: número com letra ('1o', '12 cx') é descartado sem aviso — e, se o campo já tinha número, o número gravado no Banco de tara é apagado | corrigido | C1-R01 |
 | F-009 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: a coluna 'Cx por pallet' nunca mostra número — a linha sai da lista no instante em que Cx/camada e Camadas ficam preenchidas, e quem digitou não vê o resultado | corrigido | C1-R01 |
 | F-010 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 'do pedido de hoje' não reconhece produto de hoje que está no Banco de tara com outro código — com o pedido de exemplo o bloco diz 2, mas são 7 linhas (Contra Filé da Frigotil e Picanha da Bordon ficam fora) | corrigido | C1-R01 |
@@ -146,7 +142,6 @@ Atualizada em 01/01/2027, 03:07 · app v0.29.46 · ciclo 2 · 595 achado(s), 41 
 | F-513 | média | Folhas e PDFs | navegação por teclado | Folhas: o quadro 'Ficou de fora' entrou entre a escolha da loja e o Baixar; loja, Tab, Enter leva à Triagem em vez de baixar | corrigido | C2-R02 |
 | F-515 | média | Folhas e PDFs | navegação por teclado | Folhas: o quadro 'Ficou de fora' entrou entre 'Baixar PDF do dia' e 'Identificação do turno', e o Enter de costume levava à Triagem | corrigido | C2-R02 |
 | F-516 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Clicar num botão logo depois de digitar num campo não fazia nada: a tela era redesenhada no meio do clique | corrigido | C2-R02 |
-| F-568 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Conferir depois de atualizar: linha confusa ou repetida para pedido, tara e data do turno, e alguns campos do turno ficam de fora | corrigido | C2-R02 |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | corrigido | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | corrigido | C1-R01 |
 | F-022 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | layout / visual | Caminho no alto mostra pedaço do contador do menu: 'Turno / Empilhador 0/' e 'Turno / Pesagem 0/' | corrigido | C1-R01 |
@@ -195,11 +190,12 @@ Atualizada em 01/01/2027, 03:07 · app v0.29.46 · ciclo 2 · 595 achado(s), 41 
 | F-532 | média | Separação das lojas | acréscimo para ficar mais eficiente | Separação: dois PCs marcam pessoas diferentes na mesma loja ao mesmo tempo e só um nome fica; o outro separador fica sem ponto até alguém abrir o Conferir | a-validar | C2-R02 |
 | F-541 | média | Painel do dia | acréscimo para ficar mais eficiente | Avisar que o turno aberto é de dias atrás quando o PC volta de uma folga sem internet | a-validar | C2-R02 |
 
-## Abertos (12)
+## Abertos (13)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
 | F-537 | crítica | Expedição | não funciona como deveria | App publicado: o que foi lançado sem internet some quando a internet volta e a pessoa digita a senha de novo, sem aviso | aberto | C2-R02 |
+| F-569 | crítica | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Data do turno corrigida num PC enquanto outro, sem internet, lança no dia antigo: o lançamento fica no dia antigo com o turno no novo; com os dois no app novo, a Contagem do dia fica nos dois dias, sem aviso | aberto | C2-R02 |
 | F-044 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Testar junto com os consertos do F-003 e do F-004: o cursor nunca pode pousar sozinho no Turno da Triagem (um número digitado ali troca o dia do turno, como no F-032); a busca de produto tem que pousar dentro do cartão do produto | aberto | C1-R01 |
 | F-050 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | Teste fixo para todas as telas: nada que o app esconde (atributo hidden) pode aparecer; o mesmo erro já apareceu no menu (v0.22.0) e em dois botões (F-016) | aberto | C1-R01 |
 | F-051 | média | Triagem | ideia de teste | Testar 'Dividir por loja' só com teclado e conferir que a soma das caixas das lojas fecha com as Caixas que desceram (Fixar cx, Mandar só o pedido, − / + repetido): nenhum teste cobre a divisão que decide quanto cada loja recebe | aberto | C1-R01 |
@@ -212,7 +208,7 @@ Atualizada em 01/01/2027, 03:07 · app v0.29.46 · ciclo 2 · 595 achado(s), 41 
 | F-127 | baixa | Memória de cálculo | ideia de teste | Memória em Word: conferir no Word de verdade loja com mais de 10 lotes (quebra de página e legenda) | aberto | C1-R03 |
 | F-174 | baixa | Expedição | ideia de teste | Testar: trazer de volta pelo app a planilha que o próprio app gerou | aberto | C1-R05 |
 
-## Verificados (corrigidos e re-testados) (368)
+## Verificados (corrigidos e re-testados) (372)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -277,6 +273,8 @@ Atualizada em 01/01/2027, 03:07 · app v0.29.46 · ciclo 2 · 595 achado(s), 41 
 | F-564 | crítica | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Dia da atualização: um Ctrl+Z no app velho sem internet tira também o que a sala tinha acabado de lançar; ao atualizar, o app entende que foi apagado de propósito e 2 KG da sala somem de todos os PCs, sem aviso | verificado | C2-R02 |
 | F-565 | crítica | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Dia da atualização: a correção feita sem internet no app velho some ao atualizar, sem aviso e fora de Conferir, se a nuvem ganhou um retrato novo enquanto o PC estava fora | verificado | C2-R02 |
 | F-566 | crítica | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Dia da atualização: a data do turno corrigida no app velho sem internet faz os KG e os paletes ficarem contados nos dois dias depois de atualizar | verificado | C2-R02 |
+| F-567 | crítica | Triagem | não funciona como deveria | Dia da atualização: pedido revisado importado no app velho sem internet é desfeito ao atualizar: as linhas canceladas voltam sem aviso e as quantidades voltam às antigas | verificado | C2-R02 |
+| F-571 | crítica | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Com um PC no app antigo gravando por cima, o pedido acertado num PC atualizado era desfeito por outro PC atualizado | verificado | C2-R02 |
 | F-003 | alta | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Falta 'Pular para o conteúdo': na Pesagem o primeiro campo só chega no 35º Tab (antes passam 23 itens do menu e 6 botões da barra de cima) | verificado | - |
 | F-015 | alta | Triagem | navegação por teclado | Triagem: o botão 'Importar PDFs (Bluesoft ou atacado)' não recebe foco — com o banco vazio não dá para começar o turno só com teclado | verificado | C1-R01 |
 | F-016 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Botões que o app esconde continuam na tela: 'Usar pedido de exemplo' (tirado na v0.25.0) segue na Triagem logo depois do Responsável, e 'Atalho do app' não some no app instalado | verificado | C1-R01 |
@@ -392,6 +390,7 @@ Atualizada em 01/01/2027, 03:07 · app v0.29.46 · ciclo 2 · 595 achado(s), 41 
 | F-555 | alta | Expedição | não funciona como deveria | Expedição: com o mês novo ainda não aberto e o pedido fora, o dia do turno não aparece; a tela abre no último dia do mês velho, já fechado, e o KG digitado vai para lá sem aviso | verificado | C2-R02 |
 | F-556 | alta | Contagem de paletes | não funciona como deveria | Contagem: no Novo dia feito em outro PC, o palete de ontem é gravado em hoje (o cursor continuava na mesma loja) | verificado | C2-R02 |
 | F-559 | alta | Empilhador | não funciona como deveria | Empilhador: no Novo dia feito em outro PC, o nome de quem desceu ontem entra no produto de hoje | verificado | C2-R02 |
+| F-570 | alta | Expedição | não funciona como deveria | Dia da atualização: KG de um dia anterior corrigido sem internet no app velho volta ao valor antigo se outro PC gravou depois, e o aviso não diz qual lugar | verificado | C2-R02 |
 | F-002 | média | Pesagem | não funciona como deveria | Pesagem: número inválido em Qtd cxs é descartado em silêncio (sem aviso) e o app volta ao valor da Triagem | verificado | - |
 | F-004 | média | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Depois de abrir uma tela pela busca rápida (Ctrl+K → Enter) o foco volta para o começo da página; o Tab seguinte cai no menu e um Enter ali abre outra tela | verificado | - |
 | F-006 | média | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Painel do dia, Empilhador (Unitário) e Expedição: depois de editar um campo e apertar Tab, o cursor se perde e o próximo Tab começa do menu | verificado | - |
@@ -529,6 +528,7 @@ Atualizada em 01/01/2027, 03:07 · app v0.29.46 · ciclo 2 · 595 achado(s), 41 
 | F-545 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Turno fechado antes das 6h volta para a tela de todos quando outro PC, ainda com ele aberto, atualiza depois (defeito do primeiro conserto do F-534, nunca publicado) | verificado | C2-R02 |
 | F-560 | média | Expedição | não funciona como deveria | Faixa 'O turno passou para': oferece voltar ao dia errado em duas trocas seguidas e quando a data do turno é corrigida na Triagem | verificado | C2-R02 |
 | F-562 | média | Triagem | não funciona como deveria | Triagem: com o cursor parado em Responsável ou Turno, sem ninguém digitar, o PC deixa de mandar e de receber por até 90 segundos | verificado | C2-R02 |
+| F-568 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Conferir depois de atualizar: linha confusa ou repetida para pedido, tara e data do turno, e alguns campos do turno ficam de fora | verificado | C2-R02 |
 | F-005 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Esc não desfaz o que foi digitado no campo (Pesagem) | verificado | - |
 | F-052 | baixa | Triagem | layout / visual | Triagem: o botão 'Nunca separar' de cada cartão cai numa linha sozinho, embaixo da caixinha de marcar e com o visual padrão do navegador; cada cartão fica uns 40 px mais alto | verificado | C1-R01 |
 | F-069 | baixa | Pedidos de atacado | layout / visual | Pedidos de atacado: o campo Cód. interno é estreito e corta o código de 13 dígitos ('78900000000…') — para conferir o código é preciso entrar no campo e andar com as setas | verificado | C1-R02 |
@@ -1516,13 +1516,16 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-822 | Triagem | Juiz: PDF revisado importado no app velho sem internet (5 linhas tiradas e 2 quantidades trocadas), e o PC atualiza | passou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/juiz-pedido-revisado-no-app-velho.json |
 | T-823 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: sem versão em comum e sem ninguém discordar, Conferir continua vazio | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-sem-versao-ninguem-discorda.json |
 | T-824 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a data é corrigida no app velho para um dia que já tinha valor, e o PC atualiza | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-data-corrigida-para-dia-com-valor.json |
-| T-825 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: os dois no app novo, a doca lança sem internet no dia antigo e a sala corrige a data | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/juiz-data-corrigida-dois-pcs-novos.json |
-| T-826 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a doca corrige a data sem internet no app velho, a sala lança mais no dia antigo, e a doca atualiza | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/juiz-data-corrigida-e-equipe-lanca-depois.json |
-| T-827 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a sala corrige a data, a doca sem internet no app velho lança no dia antigo, e a doca atualiza | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/juiz-sala-corrige-data-e-doca-velha-lanca.json |
-| T-828 | Expedição | Juiz: KG de um dia anterior corrigido sem internet no app velho, outro PC velho grava, e a doca atualiza | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/juiz-dia-anterior-corrigido-sem-retrato-igual.json |
-| T-829 | Triagem | Juiz: PDF revisado importado no app velho sem internet, outro PC velho grava na nuvem, e a doca atualiza | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/juiz-pedido-revisado-sem-retrato-igual.json |
-| T-830 | App inteiro (menu, barra de cima, busca, login, tema) | Ao vivo: a sala corrige a data do turno e, no mesmo instante, a doca e a mesa lançam no dia antigo; tudo vai para o dia certo | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/data-corrigida-ao-vivo.json |
-| T-831 | App inteiro (menu, barra de cima, busca, login, tema) | Pedido velho voltou depois da atualização: importar o PDF novo outra vez acerta o pedido em todos os PCs, com um deles ainda no app velho | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/pedido-importar-de-novo-resolve.json |
+| T-825 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: os dois no app novo, a doca lança sem internet no dia antigo e a sala corrige a data | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-data-corrigida-dois-pcs-novos.json |
+| T-826 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a doca corrige a data sem internet no app velho, a sala lança mais no dia antigo, e a doca atualiza | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-data-corrigida-e-equipe-lanca-depois.json |
+| T-827 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a sala corrige a data, a doca sem internet no app velho lança no dia antigo, e a doca atualiza | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-sala-corrige-data-e-doca-velha-lanca.json |
+| T-828 | Expedição | Juiz: KG de um dia anterior corrigido sem internet no app velho, outro PC velho grava, e a doca atualiza | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-dia-anterior-corrigido-sem-retrato-igual.json |
+| T-829 | Triagem | Juiz: PDF revisado importado no app velho sem internet, outro PC velho grava na nuvem, e a doca atualiza | passou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/juiz-pedido-revisado-sem-retrato-igual.json |
+| T-830 | App inteiro (menu, barra de cima, busca, login, tema) | Ao vivo: a sala corrige a data do turno e, no mesmo instante, a doca e a mesa lançam no dia antigo; tudo vai para o dia certo | falhou | válido | C2-R02 | .tribunal/cenarios/C2-R02/data-corrigida-ao-vivo.json |
+| T-831 | Triagem | Pedido velho voltou depois da atualização: importar o PDF novo outra vez acerta o pedido em todos os PCs, com um deles ainda no app velho | passou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/pedido-importar-de-novo-resolve.json |
+| T-832 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a sala, com internet lenta, corrige a data logo depois de a doca e a mesa lançarem no dia antigo | falhou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-data-corrigida-internet-lenta.json |
+| T-833 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a data vai de 14 para 15 e volta para 14, com dois PCs lançando no meio | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-data-vai-e-volta.json |
+| T-834 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: dois PCs no app velho gravando um por cima do outro, com dois atualizados no meio | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-dois-velhos-um-por-cima-do-outro.json |
 
 ## Teclado por tela (nota 0 a 5)
 
