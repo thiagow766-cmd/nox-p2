@@ -1,0 +1,144 @@
+{
+ "nome": "Juiz: PC com o relógio 30 horas atrasado faz Novo dia no app velho, lança e atualiza",
+ "objetivo": "O contrário do F-557: pelo relógio, o turno novo da doca é mais antigo que o da equipe. O que ela lançou nele não pode se perder: continua na tela ou vai inteiro para Turnos guardados, e quem lançou é avisado. Rodar com --velha publicada.",
+ "ritmo": 1,
+ "inicio": "2026-12-14T20:00:00-03:00",
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 50.5
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 2500
+  },
+  {
+   "faz": "passar",
+   "horas": 24
+  },
+  {
+   "pc": "doca",
+   "faz": "relogio",
+   "minutos": -1800,
+   "nota": "a doca acha que ainda é a tarde do dia 14"
+  },
+  {
+   "faz": "esperar",
+   "ms": 2000
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{localStorage.setItem(\"juiz-c0\",S.criado);return true})()",
+   "nota": "guarda a hora em que o turno da equipe foi aberto"
+  },
+  {
+   "pc": "doca",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "doca",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 9,
+   "valor": 99.9
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const c0=Number(localStorage.getItem(\"juiz-c0\"));if(!(S.criado<c0))throw new Error(\"o turno novo não ficou mais antigo: \"+S.criado+\" / \"+c0);if(S.turno!==\"2026-12-15\"||S.peso.L9.H!==99.9)throw new Error(\"turno \"+S.turno);return true})()",
+   "nota": "o turno novo dela é mais antigo que o da equipe, pelo relógio"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 3,
+   "valor": 77.7,
+   "nota": "a sala ainda está no 14"
+  },
+  {
+   "pc": "doca",
+   "faz": "atualizarApp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(async()=>{const T=await turnosLer(),n=x=>x.turno+' L9='+((x.S.peso||{}).L9||{}).H+' linhas='+x.S.recs.length,ok=(S.peso.L9||{}).H===99.9||T.some(x=>((x.S.peso||{}).L9||{}).H===99.9&&x.S.recs.length>100);if(!ok)throw new Error('PERDEU. TELA '+S.turno+' GUARDADOS '+T.map(n).join(' | '));return true})()",
+   "nota": "o turno da doca está na tela ou guardado inteiro"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const T=await turnosLer(),ok=(S.peso.L9||{}).H===99.9||T.some(x=>((x.S.peso||{}).L9||{}).H===99.9);const t14=(S.peso.L3||{}).H===77.7||T.some(x=>((x.S.peso||{}).L3||{}).H===77.7);if(!t14)throw new Error('O 14 DA SALA PERDEU A LOJA 3');return true})()",
+   "nota": "o turno 14 da sala, com a loja 3, está na tela ou guardado"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const a=window.__avisos.join(' // ');if(S.turno!=='2026-12-15'&&!/guard|Hist[oó]rico/i.test(a))throw new Error('TELA '+S.turno+' SEM AVISO DE ONDE FOI: '+a);return true})()",
+   "nota": "se o turno dela saiu da tela, o aviso diz onde está"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

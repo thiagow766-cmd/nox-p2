@@ -668,8 +668,8 @@
     const viu = { criado: 9, turno: '2026-12-15', recs: [], peso: { L1: { H: 104.5 }, L2: { H: 20 } } }, nuvem = cop(viu), aqui = cop(viu); nuvem.peso.L1.H = 140.5; nuvem.peso.L3 = { H: 88.8 }; nuvem.peso.L4 = { H: 7 }; aqui.peso.L9 = { H: 12 }; delete aqui.peso.L2;
     const r = jtTurno({ b: viu, m: cop(aqui), t: nuvem, confia: true }).v.peso, cheio = { criado: 9, peso: {} }, velho = { criado: 9, peso: { 1: 1 } }; for (let l = 1; l < 9; l++) cheio.peso[l] = l;
     const dias = n => ({ hist: Array.from({ length: n }, (_, i) => ({ turno: '0' + (i + 1) + '/12/2026' })) });
-    return igual([r, jtSegue('dia', aqui, viu), jtSegue('dia', velho, cheio), jtSegue('dia', { criado: 10 }, cheio), jtSegue('dia', cop(Object.assign({}, cheio, { criado: 8 })), cheio), jtSegue('cad', dias(5), dias(4)), jtSegue('cad', dias(3), dias(4))],
-      [{ L1: { H: 140.5 }, L9: { H: 12 }, L3: { H: 88.8 }, L4: { H: 7 } }, true, false, true, false, true, false]); });
+    return igual([r, jtSegue('dia', aqui, viu), jtSegue('dia', velho, cheio), jtSegue('dia', { criado: 9, peso: { 1: 1, 11: 1, 12: 1, 13: 1, 14: 1, 15: 1, 16: 1, 17: 1, 18: 1 } }, cheio), jtSegue('dia', { criado: 10 }, cheio), jtSegue('dia', cop(Object.assign({}, cheio, { criado: 8 })), cheio), jtSegue('cad', dias(5), dias(4)), jtSegue('cad', dias(3), dias(4))],
+      [{ L1: { H: 140.5 }, L9: { H: 12 }, L3: { H: 88.8 }, L4: { H: 7 } }, true, false, false, true, false, true, false]); });
 
   await caso('Nuvem: o app antigo mandando por cima o valor que já foi corrigido não desfaz a correção; valor que nunca esteve ali entra (F-549)', () => {
     const A = { criado: 5, turno: '2026-12-15', recs: [], peso: { L1: { H: 104.5 }, L2: { H: 7 } }, colab: { 1: 'KLEBER' } }, B = cop(A); B.peso.L1.H = 140.5; B.colab[1] = 'CAMILO'; const antes = {}; jtDifs(A, B, 'S', (p, v) => { antes[p] = jtTxt(v); });

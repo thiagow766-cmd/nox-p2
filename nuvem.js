@@ -209,6 +209,8 @@ function nuvemSoAqui(d, base) {
   Object.keys(A).forEach(l => Object.keys(JT_EXP).forEach(k => { const v = (A[l] || {})[k]; if (jtCheio(v) && !jtIgual(v, (B[l] || {})[k]) && !celAuto(d, l, k)) L.push(jtOnde('M/exp/dias/' + d + '/L/' + l + '/' + k) + ': ' + jtValor(v)); }));
   Object.keys(C).forEach(l => { if (jtCheio(C[l]) && !jtIgual(C[l], E[l])) L.push(jtOnde('M/contagem/' + d + '/lojas/' + l)); }); return L;
 }
+/** Quando foi a última vez que alguém restaurou um backup neste PC (0 = nunca): o app antigo guarda uma cópia "Antes de: restaurar…" nessa hora. Depois disso o que falta aqui é antigo, não apagado (F-558). */
+async function nuvemRestaurou() { try { return (await bkListar()).filter(c => c.tipo === 'antes' && /^Antes de: (restaurar|recuperar)/.test(c.motivo || '')).reduce((a, c) => Math.max(a, Date.parse(c.em) || 0), 0); } catch (e) { return 0; } }
 /** Recebe o que mudou na nuvem e junta com o que está aqui. Devolve quantas partes mudaram neste PC. */
 async function nuvemReceber(area, novas) {
   const L = (novas || await fsLista('areas/' + area + '/blobs', null, NUV_FICHA)).filter(b => nuvemChaveOk(b.id) && b.id !== 'turnosIdx'), novos = []; if (!novas) { NUV.fichas = {}; NUV.mt = L.reduce((a, b) => nuvemMt(b.v.mt) > nuvemMt(a) && b.v.mt ? b.v.mt : a, NUV.mt || ''); NUV.temVelho = L.some(b => nuvemMiudo(b.id) && !b.v.sid); } const eu = nuvemDisp(), tv = emModoTV();
@@ -223,7 +225,8 @@ async function nuvemReceber(area, novas) {
   if (!novos.length) return 0; await nuvemVez();
   // sem base, mas o retrato da nuvem é o que este PC viu por último (o app antigo anotava a hora): ele é a base, e o que está diferente aqui é mais novo.
   // Só o retrato: as mudanças pequenas que vieram depois o app antigo não enxerga, e com elas na base o que a equipe lançou parecia apagado aqui (F-551)
-  const vista = f => !tv && f.B.v === undefined && f.B.prefere === undefined && nuvemMiudo(f.k) && !!f.em && f.em === f.vi && jtSegue(f.k, f.k === 'dia' ? S : M, f.retrato || f.t), antes = await nuvemAntes();
+  const restaurou = novos.some(f => f.B.v === undefined && nuvemMiudo(f.k) && f.em && f.em === f.vi) ? await nuvemRestaurou() : 0;
+  const vista = f => !tv && f.B.v === undefined && f.B.prefere === undefined && nuvemMiudo(f.k) && !!f.em && f.em === f.vi && !(restaurou > f.vi - (f.por === eu ? 0 : 600000)) && jtSegue(f.k, f.k === 'dia' ? S : M, f.retrato || f.t), antes = await nuvemAntes();
   const vai = novos.filter(f => !nuvemMes(f.k)), x = f => ({ b: vista(f) ? f.retrato || f.t : f.B.v, t: f.t, confia: vista(f) || (f.B.v !== undefined && jtDescende(f.B.vv, f.vv)), prefere: f.B.prefere, tv, antes, aberto: [S.turno, turnoHoje()], hist: [M].concat(vai.filter(c => c.k === 'cad').map(c => c.t)).flatMap(c => ((c || {}).hist || []).map(h => h.turno)) });
   const junta = () => vai.map(f => f.minha ? null : f.k === 'dia' ? jtTurno(Object.assign(x(f), { m: nuvemCopiaDe(S) })) : f.k === 'cad' ? jtCadastros(Object.assign(x(f), { m: nuvemCopiaDe(M) })) : jtPessoas(Object.assign(x(f), { m: nuvemCopiaDe(SEG.meta) })));
   let R; try { R = junta(); } catch (e) { NUV.mt = ''; throw e; } const semBase = (r, i) => r && vai[i].B.v === undefined && r.perdeu > 0;
@@ -257,6 +260,7 @@ async function nuvemReceber(area, novas) {
     if (!f.sid && !tv && nuvemMiudo(k) && f.por === eu) { f.refaz = true; NUV.envio[k] = NUV.envio[k] || 1; } });   // este PC acabou de sair do app antigo: grava no formato novo, e os outros devolvem na hora o que ele tinha desfeito
   for (const f of novos.filter(y => nuvemMes(y.k))) n += await nuvemReceberMes(f, area, tv);
   if (!tv) for (const s of extra) await nuvemGuardarTurno(s);
+  if (!tv && R.some(r => r && r.outroTurno && r.fica === 'la')) soltarCursor = CURSOR_DO_TURNO.test(telaAtual);   // F-559: o cursor não continua no mesmo lugar de um turno que não é mais o que a pessoa estava lançando
   if (n) { if (typeof undoZerar === 'function') { if (typeof undoSeguir === 'function' && (S.criado || 0) === turnoAntes) undoSeguir(); else undoZerar(); } if (typeof bkAgendar === 'function' && !tv) bkAgendar(); try { segMenu(); desenhar(); } catch (e) { console.error(e); } }
   if (avisos.length && !tv) aviso(avisos.join(' '), 'bad'); else if (n && !tv && !novas) aviso('Nuvem: chegaram mudanças de outro PC.'); return n;
 }

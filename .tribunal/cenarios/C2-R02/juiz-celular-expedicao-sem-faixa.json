@@ -1,0 +1,92 @@
+{
+ "nome": "Juiz: Expedição no celular, a chefe faz Novo dia em outro PC: a faixa tem de aparecer onde a pessoa está",
+ "objetivo": "F-553 no celular, na loja 28.",
+ "pcs": {
+  "sala": {},
+  "exp": {
+   "celular": true
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "NEUSA",
+   "cargo": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrarPelaNuvem",
+   "quem": "NEUSA"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "exp",
+   "faz": "focar",
+   "em": "[data-kg=\"28\"]"
+  },
+  {
+   "pc": "exp",
+   "faz": "digitar",
+   "texto": "111,1"
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 600
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 800
+  },
+  {
+   "pc": "exp",
+   "faz": "foto",
+   "nome": "celular"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "espera": 2000,
+   "js": "(()=>{const f=document.querySelector('main .trocaDia'),r=f&&f.getBoundingClientRect();if(!f)throw new Error('SEM FAIXA');if(r.top<0||r.bottom>innerHeight)throw new Error('FAIXA FORA DA VISTA: está em '+Math.round(r.top)+' px, a janela tem '+innerHeight);return true})()",
+   "nota": "a faixa está à vista, sem rolar"
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T03:54:46.804Z",
+ "atualizado": "2027-01-01T04:24:32.466Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -27794,7 +27794,7 @@
    "origem": "diabo",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:48:40.474Z",
-   "atualizado": "2027-01-01T02:49:55.838Z",
+   "atualizado": "2027-01-01T03:59:09.858Z",
    "historico": [
     {
      "quando": "2026-12-31T21:48:40.474Z",
@@ -27817,6 +27817,12 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "Reproduzido em 452cba2 (104,5 e KLEBER de volta, botão Conferir escondido). Em cde9f1c a correção fica nos dois PCs. Só protege quem já está no app novo: no dia, atualizar todos os PCs antes de lançar."
+    },
+    {
+     "quando": "2027-01-01T03:59:09.858Z",
+     "status": "verificado",
+     "por": "juiz",
+     "nota": "Continua verificado, agora junto com o F-554: com o PC já no app novo antes da correção (F-549) ou atualizado depois dela (F-554), a correção fica. Rodei as duas ordens em 6c3c40f."
     }
    ],
    "ref": [
@@ -27840,7 +27846,7 @@
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T02:36:09.999Z",
-   "atualizado": "2027-01-01T02:51:36.459Z",
+   "atualizado": "2027-01-01T04:18:56.337Z",
    "historico": [
     {
      "quando": "2027-01-01T02:36:09.999Z",
@@ -27889,6 +27895,12 @@
      "status": "verificado",
      "por": "juiz",
      "nota": "O verificado vale também para a segunda parte (16997f6), conferida em 4b30c2a: expedicao-numero-no-campo-na-troca falha no cde9f1c (ninguém é avisado de que os 250,5 ficaram no dia 15) e passa no 4b30c2a, com dia, loja, coluna e valor no aviso."
+    },
+    {
+     "quando": "2027-01-01T04:18:56.337Z",
+     "status": "verificado",
+     "por": "juiz",
+     "nota": "Continua verificado: os dois roteiros passam em 6c3c40f. O efeito contrário que ele criou está no F-553, que ficou aberto pelo celular."
     }
    ],
    "ref": [
@@ -27902,11 +27914,11 @@
    "tela": "geral",
    "titulo": "Achado de segurança (detalhes no relatório privado)",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T03:16:26.205Z",
-   "atualizado": "2027-01-01T03:18:19.934Z",
+   "atualizado": "2027-01-01T04:18:56.167Z",
    "historico": [
     {
      "quando": "2027-01-01T03:16:26.205Z",
@@ -27921,6 +27933,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2027-01-01T04:18:56.167Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "(nota no relatório privado)"
     }
    ]
   },
@@ -27930,11 +27950,11 @@
    "tela": "geral",
    "titulo": "Dia da atualização: o PC que atualiza no meio do turno apaga de TODOS os PCs o que a equipe lançou no app novo enquanto ele estava no velho (5 lançamentos somem, sem cópia e sem aviso)",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "diabo",
    "rodada": "C2-R02",
    "criado": "2027-01-01T03:23:24.973Z",
-   "atualizado": "2027-01-01T03:48:23.834Z",
+   "atualizado": "2027-01-01T04:18:55.713Z",
    "historico": [
     {
      "quando": "2027-01-01T03:23:24.973Z",
@@ -27977,6 +27997,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "A base do PC que acabou de atualizar é só o retrato que o app antigo viu (nuvem.js nuvemLeValor retrato, vista). Se falta muita coisa de uma vez (backup antigo), soma os dois lados (juntar.js jtSegue). Roteiro do Diabo passa; teste de conta novo."
+    },
+    {
+     "quando": "2027-01-01T04:18:55.713Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "O caso do achado fecha. diabo2-atualiza-e-apaga-o-da-equipe passa em 6c3c40f. Meu roteiro, diferente (juiz-doca-velha-com-obra-propria: a doca com um lançamento não enviado, um apagado e um mexido nos dois), falha em 01a620c e passa: tudo da sala fica, o dela sobe, o apagado continua apagado e a disputa vai para Conferir. Sobra um buraco na regra jtSegue, registrado à parte como crítica."
     }
    ],
    "ref": [
@@ -27999,7 +28027,7 @@
    "origem": "diabo",
    "rodada": "C2-R02",
    "criado": "2027-01-01T03:30:02.296Z",
-   "atualizado": "2027-01-01T03:48:24.220Z",
+   "atualizado": "2027-01-01T04:18:56.254Z",
    "historico": [
     {
      "quando": "2027-01-01T03:30:02.296Z",
@@ -28014,6 +28042,12 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Fica: é o preço do F-549. O app novo mantém 140,5 e mostra 'Conferir 1 lançamento' com os dois valores. Na atualização, ninguém lança em PC que ainda não atualizou."
+    },
+    {
+     "quando": "2027-01-01T04:18:56.254Z",
+     "status": "aberto",
+     "por": "juiz",
+     "nota": "Concordo com aberto, média. O roteiro confirma em 6c3c40f: fica o valor da correção e os dois aparecem em Conferir. Nada se perde, e só se resolve com todos os PCs atualizados. Mesma família: cinco pesos apagados de propósito no app velho, sem internet, voltam ao atualizar, sem aviso (até três, continuam apagados)."
     }
    ],
    "ref": [
@@ -28035,7 +28069,7 @@
    "origem": "diabo",
    "rodada": "C2-R02",
    "criado": "2027-01-01T03:32:40.833Z",
-   "atualizado": "2027-01-01T03:48:24.081Z",
+   "atualizado": "2027-01-01T04:24:32.123Z",
    "historico": [
     {
      "quando": "2027-01-01T03:32:40.833Z",
@@ -28050,6 +28084,22 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "A tela vai para o dia do turno, mas solta o cursor e mostra a faixa 'Voltar para 14/12' (ui.js soltarCursor, faixaTrocaDia). Número digitado sem olhar não entra em dia nenhum. Roteiro do Diabo ajustado para o novo jeito."
+    },
+    {
+     "quando": "2027-01-01T04:18:55.900Z",
+     "de": "corrigido",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "No computador fecha: falha em 01a620c (222,2 no dia 15) e passa em 6c3c40f; quem só pode ver também usa a faixa. No celular, não: na loja 28 a faixa fica 1.159 px acima da tela e nada avisa que o dia mudou (juiz-celular-expedicao-sem-faixa). Falta pôr a faixa à vista."
+    },
+    {
+     "quando": "2027-01-01T04:24:32.123Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Faixa presa no alto, a tela sobe até ela; roteiro do celular passa"
     }
    ],
    "ref": [
@@ -28068,11 +28118,11 @@
    "tela": "geral",
    "titulo": "Dia da atualização: se a sala corrige e fecha, e outro PC atualiza DEPOIS da correção, um PC ainda no app velho desfaz a correção em todos (140,5 volta a 104,5), sem aviso e com o Conferir escondido (F-549 consertado só pela metade)",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "diabo",
    "rodada": "C2-R02",
    "criado": "2027-01-01T03:36:56.926Z",
-   "atualizado": "2027-01-01T03:48:23.950Z",
+   "atualizado": "2027-01-01T03:59:09.775Z",
    "historico": [
     {
      "quando": "2027-01-01T03:36:56.926Z",
@@ -28087,6 +28137,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Sem base, o PC anota o valor que ele tinha e o do retrato (nuvemAnota). A troca feita por app antigo passa a contar em Conferir. Roteiro do Diabo passa; no fim a doca atualiza, porque o app velho não enxerga mudança pequena."
+    },
+    {
+     "quando": "2027-01-01T03:59:09.775Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido em 01a620c (mesa, sala e doca com 104,5 e KLEBER, Conferir escondido). Em 6c3c40f a correção fica nos três. A mudança no fim do roteiro é honesta: as três conferências da correção continuam antes dela e iguais; rodei com o fim antigo e só falta, na doca velha, o lançamento novo da loja 3, que o app publicado não enxerga."
     }
    ],
    "ref": [
@@ -28105,11 +28163,11 @@
    "tela": "expedicao",
    "titulo": "Expedição: com o mês novo ainda não aberto e o pedido fora, o dia do turno não aparece; a tela abre no último dia do mês velho, já fechado, e o KG digitado vai para lá sem aviso",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T03:37:07.925Z",
-   "atualizado": "2027-01-01T03:37:20.512Z",
+   "atualizado": "2027-01-01T04:18:56.081Z",
    "historico": [
     {
      "quando": "2027-01-01T03:37:07.925Z",
@@ -28124,6 +28182,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Consertado na branch de trabalho (diasDisponiveis). Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T04:18:56.081Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "expedicao-virada-do-mes falha em 6ab1f76 (250,5 em 31/12) e passa em 6c3c40f (01/01)."
     }
    ],
    "ref": [
@@ -28141,7 +28207,7 @@
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T03:48:24.318Z",
-   "atualizado": "2027-01-01T03:50:00.432Z",
+   "atualizado": "2027-01-01T04:24:32.209Z",
    "historico": [
     {
      "quando": "2027-01-01T03:48:24.318Z",
@@ -28156,6 +28222,22 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Mesmo conserto do F-553 (ui.js soltarCursor, faixaTrocaDia; contagem.js contVolta). Roteiro contagem-pula-de-dia falha no 01a620c e passa agora."
+    },
+    {
+     "quando": "2027-01-01T04:18:55.996Z",
+     "de": "corrigido",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "No alto da lista fecha: contagem-pula-de-dia falha em 01a620c e passa em 6c3c40f. Com a tela rolada, não, nem no computador de 1366 x 768: na loja 28 a faixa fica 1.079 px acima, ela clica na loja 29 e o 7 de ontem entra em hoje (juiz-contagem-rolada-sem-faixa). Falta pôr a faixa à vista."
+    },
+    {
+     "quando": "2027-01-01T04:24:32.209Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Idem na Contagem; o roteiro rolado até a loja 28 passa"
     }
    ],
    "detalhe": "Mesma causa do F-553, e já existe no app publicado (F-205). A pessoa conta os paletes do dia 14, outro PC faz Novo dia, a tela pula para o dia 15 com o cursor na mesma loja e o próximo número entra no dia 15.",
@@ -28167,11 +28249,11 @@
    "tela": "nuvem",
    "titulo": "Backup de ontem restaurado no app velho sem internet: ao atualizar, o PC troca o turno aberto de toda a equipe pelo de ontem",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T03:54:46.632Z",
-   "atualizado": "2027-01-01T03:54:46.717Z",
+   "atualizado": "2027-01-01T04:18:55.812Z",
    "historico": [
     {
      "quando": "2027-01-01T03:54:46.632Z",
@@ -28186,10 +28268,117 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "juntar.js jtSegue: turno aberto antes do da nuvem não é continuação dele; vai para a soma dos dois lados e o turno da equipe fica. Roteiro passa; teste de conta novo."
+    },
+    {
+     "quando": "2027-01-01T04:18:55.812Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "backup-de-ontem-no-app-velho falha em 239d7fe (sala volta ao turno 14) e passa em 6c3c40f. O contrário também está certo: juiz-relogio-atrasado-novo-dia, com o relógio 30 h atrás, guarda o turno da doca inteiro em Turnos guardados e avisa; nada se perde."
     }
    ],
    "detalhe": "Nasceu da regra vista (base = retrato visto por último): turno mais antigo que o da nuvem era lido como turno novo aberto neste PC. O turno 15 saía da tela da sala e entrava o 14, com 157 linhas.",
    "evidencia": ".tribunal/cenarios/C2-R02/backup-de-ontem-no-app-velho.json falha no 239d7fe"
+  },
+  {
+   "id": "F-558",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Dia da atualização: backup de hoje mais cedo restaurado no app velho sem internet, com 3 lançamentos novos por cima: ao atualizar, 5 pesos da equipe somem de todos os PCs, sem cópia e sem aviso",
+   "severidade": "critica",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T04:18:55.421Z",
+   "atualizado": "2027-01-01T04:24:32.295Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:18:55.421Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T04:24:32.295Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Conta lugar por lugar o que falta do retrato e reconhece backup restaurado no app velho; roteiro do Juiz passa"
+    }
+   ],
+   "detalhe": "Resto do F-551, no conserto dele. jtSegue (juntar.js) compara a quantidade total: jtFolhas(m) + 3 >= jtFolhas(b). Lançamento novo cobre o que falta. A doca viu os 5 pesos da sala, restaurou o backup de cedo (sem eles), lançou 3 pesos novos e atualizou. O app entende que os 5 foram apagados de propósito e apaga nos outros PCs. Nunca publicado.",
+   "esperado": "falta muita coisa do retrato: soma os dois lados, como no backup sem lançamento novo",
+   "obtido": "lojas 2, 3, 6, 7 e 8 fora da sala e da doca; o livro marca 5 SUMIU; único aviso: 'Nuvem: chegaram mudanças de outro PC.'",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/juiz-backup-de-hoje-cedo-com-lancamento-novo.json, com --velha publicada: falha em 6c3c40f, passa em d1f10ed (antes da regra vista)",
+   "sugestao": "contar o que falta (lugares do retrato que não existem neste PC), e não a diferença dos totais; a mesma conta no turno e nos cadastros"
+  },
+  {
+   "id": "F-559",
+   "tipo": "falha",
+   "tela": "empilhador",
+   "titulo": "Empilhador: no Novo dia feito em outro PC, o nome de quem desceu ontem entra no produto de hoje",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T04:18:55.518Z",
+   "atualizado": "2027-01-01T04:24:32.379Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:18:55.518Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T04:24:32.379Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "O cursor solta em toda tela do turno quando o turno troca em outro PC; roteiro do Juiz passa"
+    }
+   ],
+   "detalhe": "Mesma causa do F-553 e do F-556, que foram consertados só na Expedição e na Contagem. O cursor fica no mesmo produto, que existe nos dois pedidos, e o próximo nome digitado entra no turno novo. Muda os pontos de descida dos dois dias. Já acontece no app publicado.",
+   "esperado": "soltar o cursor quando o turno troca por baixo, como na Expedição",
+   "obtido": "KLEBER lançado no dia 14; depois da troca, RAMIRO digitado para ontem entra no produto 1120924 do dia 15",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/juiz-empilhador-pula-de-dia.json, falha em 6c3c40f e no publicado. Separação e Pesagem não foram provadas.",
+   "sugestao": "ligar soltarCursor onde o turno troca (nuvem.js, outroTurno), para valer em todas as telas do turno"
+  },
+  {
+   "id": "F-560",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Faixa 'O turno passou para': oferece voltar ao dia errado em duas trocas seguidas e quando a data do turno é corrigida na Triagem",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T04:18:55.617Z",
+   "atualizado": "2027-01-01T04:24:32.465Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:18:55.617Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T04:24:32.465Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Duas trocas: fica o dia em que a pessoa lançou; data corrigida: sem faixa; 2 roteiros passam"
+    }
+   ],
+   "detalhe": "1) Ela estava no dia 14; o turno passa para 15 e depois para 16 antes de ela olhar: a faixa diz 'Você estava no dia 15' e oferece o 15 (expVolta é trocado a cada mudança). 2) A chefe corrige a data do turno de 14 para 15 na Triagem: os KG vão junto para o dia 15, e a faixa oferece 'Voltar para 14/12', onde não há mais nada; quem volta passa a lançar no dia errado.",
+   "esperado": "guardar o primeiro dia até a pessoa responder; na correção de data (mesmo turno, mesma hora de abertura) não oferecer a volta",
+   "obtido": "ver detalhe",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/juiz-duas-trocas-de-turno.json falha em 6c3c40f. O caso da Triagem foi visto em sonda do Juiz: dia 15 loja 1 = 111,1, dia 14 vazio, faixa 'Voltar para 14/12'",
+   "sugestao": "expVolta = expVolta || expData; o mesmo em contVolta; comparar S.criado para separar troca de turno de correção de data"
   }
  ],
  "decisoes": [
@@ -72109,6 +72298,188 @@
     "obs": ""
    },
    "atualizado": "2027-01-01T03:54:46.803Z"
+  },
+  {
+   "id": "T-796",
+   "nome": "Juiz: a doca atualiza com lançamento próprio não enviado, um apagado de propósito e um mexido nos dois PCs",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-doca-velha-com-obra-propria.json",
+   "criado": "2027-01-01T04:18:56.784Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:18:56.784Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Com --velha publicada. Falha em 01a620c, passa em 6c3c40f."
+    }
+   ],
+   "achados": [
+    "F-551"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Com --velha publicada. Falha em 01a620c, passa em 6c3c40f."
+   },
+   "atualizado": "2027-01-01T04:18:56.784Z"
+  },
+  {
+   "id": "T-797",
+   "nome": "Juiz: PC com o relógio 30 horas atrasado faz Novo dia no app velho, lança e atualiza",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-relogio-atrasado-novo-dia.json",
+   "criado": "2027-01-01T04:18:56.870Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:18:56.870Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "Com --velha publicada. Guarda contra perda: passa em 6c3c40f; não rodei no código anterior."
+    }
+   ],
+   "achados": [
+    "F-557"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "Com --velha publicada. Guarda contra perda: passa em 6c3c40f; não rodei no código anterior."
+   },
+   "atualizado": "2027-01-01T04:18:56.870Z"
+  },
+  {
+   "id": "T-798",
+   "nome": "Juiz: backup de HOJE mais cedo, restaurado no app velho sem internet, com lançamentos novos por cima",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-backup-de-hoje-cedo-com-lancamento-novo.json",
+   "criado": "2027-01-01T04:18:56.958Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:18:56.958Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Com --velha publicada. Falha em 6c3c40f, passa em d1f10ed."
+    }
+   ],
+   "achados": [
+    "F-558"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Com --velha publicada. Falha em 6c3c40f, passa em d1f10ed."
+   },
+   "atualizado": "2027-01-01T04:18:56.958Z"
+  },
+  {
+   "id": "T-799",
+   "nome": "Juiz: Contagem na loja 28, a chefe faz Novo dia em outro PC: a faixa tem de aparecer onde a pessoa está",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-contagem-rolada-sem-faixa.json",
+   "criado": "2027-01-01T04:18:57.043Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:18:57.043Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Falha em 6c3c40f."
+    }
+   ],
+   "achados": [
+    "F-556"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Falha em 6c3c40f."
+   },
+   "atualizado": "2027-01-01T04:18:57.043Z"
+  },
+  {
+   "id": "T-800",
+   "nome": "Juiz: Expedição no celular, a chefe faz Novo dia em outro PC: a faixa tem de aparecer onde a pessoa está",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-celular-expedicao-sem-faixa.json",
+   "criado": "2027-01-01T04:18:57.130Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:18:57.130Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Falha em 6c3c40f."
+    }
+   ],
+   "achados": [
+    "F-553"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Falha em 6c3c40f."
+   },
+   "atualizado": "2027-01-01T04:18:57.130Z"
+  },
+  {
+   "id": "T-801",
+   "nome": "Juiz: duas trocas de turno seguidas: a faixa leva ao dia em que a pessoa estava",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-duas-trocas-de-turno.json",
+   "criado": "2027-01-01T04:18:57.218Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:18:57.218Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Falha em 6c3c40f."
+    }
+   ],
+   "achados": [
+    "F-560"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Falha em 6c3c40f."
+   },
+   "atualizado": "2027-01-01T04:18:57.218Z"
+  },
+  {
+   "id": "T-802",
+   "nome": "Juiz: Empilhador, a chefe faz Novo dia em outro PC: o nome de quem desceu ontem não pode entrar em hoje",
+   "tela": "empilhador",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-empilhador-pula-de-dia.json",
+   "criado": "2027-01-01T04:18:57.304Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T04:18:57.304Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "Falha em 6c3c40f e no publicado."
+    }
+   ],
+   "achados": [
+    "F-559"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "Falha em 6c3c40f e no publicado."
+   },
+   "atualizado": "2027-01-01T04:18:57.304Z"
   }
  ],
  "teclado": {

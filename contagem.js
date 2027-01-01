@@ -2,7 +2,7 @@
    quantos paletes saíram para cada loja, quem contou e quem conferiu a saída (duas colunas, 09/12), e as viagens (1ª e 2ª, até 5 caminhões cada).
    Fica guardada por dia em M.contagem[turno] (não some no Novo dia). */
 'use strict';
-let contData = null, contTurno = null, contVolta = null, ctFoco = null;   // célula com o foco (para continuar nela depois de redesenhar)
+let contData = null, contTurno = null, contCriado = null, ctFoco = null;   // célula com o foco (para continuar nela depois de redesenhar)
 const CONT_VIAGENS = 2, CONT_CAMINHOES = 5;
 function contDia(d, criar) {
   M.contagem = M.contagem || {};
@@ -33,12 +33,12 @@ function contFalta(d) {
 }
 const fechVale = d => { ptsAplicar(); return nf(ptsDe(d).fech, 2) + ' ponto por pallet'; };
 TELAS.contagem = function () {
-  if (!contData || contTurno !== S.turno) { const d = S.turno || isoHoje(); if (contData && contTurno && contData !== d) { contVolta = contData; soltarCursor = true; } contData = d; contTurno = S.turno; ctFoco = null; }   // F-205: depois do Novo dia a contagem vai para o turno novo
+  if (!contData || contTurno !== S.turno) { const d = S.turno || isoHoje(); if (contData && contTurno && contData !== d) trocaGuardar('cont', trocaDia(TROCA.cont, contData, contCriado, jtCheio((contDia(contData) || {}).lojas))); contData = d; contTurno = S.turno; ctFoco = null; } contCriado = S.criado;   // F-205: depois do Novo dia a contagem vai para o turno novo
   const d = contData, c = contDia(d) || { lojas: {}, viagens: Array.from({ length: CONT_VIAGENS }, () => Array.from({ length: CONT_CAMINHOES }, () => ({ cam: '', lojas: '' }))) };
   const eq = typeof expM === 'function' ? expM().equipe : [], T = contTotais(d), falta = contFalta(d);
   const opt = v => '<option value=""></option>' + eq.map(n => '<option' + (normE(n) === normE(v) ? ' selected' : '') + '>' + esc(n) + '</option>').join('');
   const cel = (g, r, c) => ' data-g="' + g + '" data-r="' + r + '" data-c="' + c + '"';
-  let h = faixaTrocaDia(contVolta, d) + topo('Contagem de paletes', 'Quantos paletes saíram para cada loja, quem contou e conferiu a saída, e em qual caminhão de cada viagem. Fica guardada por dia.',
+  let h = faixaTrocaDia(TROCA.cont, d) + topo('Contagem de paletes', 'Quantos paletes saíram para cada loja, quem contou e conferiu a saída, e em qual caminhão de cada viagem. Fica guardada por dia.',
     '<div class="bar" style="margin:0"><label class="f">Dia do turno<input class="in" type="date" id="ctDia" value="' + esc(d) + '"></label>' +
     '<label class="f">Quem contou (todas)<select class="in" id="ctTodos">' + opt('') + '</select></label>' +
     '<label class="f">&nbsp;<button class="bt" id="ctPdf">' + (typeof ICO !== 'undefined' ? ICO.pdf : '') + 'Folha da contagem (PDF)</button></label>' +
@@ -122,7 +122,7 @@ $('v-contagem').addEventListener('change', e => {
   const t = e.target;
   if (ctAdiado(t) && t.dataset.tecla && e.detail !== 'ja') { ctPendente = t; return; }
   if (!t.dataset.g) ctFoco = null;
-  if (t.id === 'ctDia') { turnoEmDia(); contVolta = null; contTurno = S.turno; contData = t.value || S.turno; desenhar(); return; }   // o dia escolhido à mão vale, mesmo se o relógio virou
+  if (t.id === 'ctDia') { turnoEmDia(); trocaGuardar('cont'); contTurno = S.turno; contData = t.value || S.turno; desenhar(); return; }   // o dia escolhido à mão vale, mesmo se o relógio virou
   const virou = ctVirou(), c = contDia(contData, true); if (contData === S.turno) contMarcar(); if (virou && t.dataset.cff !== undefined) { desenhar(); return; }
   if (t.dataset.cti !== undefined) { crMarcar(contData, [t.dataset.cti], t.checked); salvar(); desenhar(); return; }
   if (t.id === 'ctTodos') { if (!t.value) return; contLojas(contData).forEach(l => { const o = c.lojas[l] = c.lojas[l] || {}; if (n_(o.pal) > 0 && !o.quem) o.quem = t.value; }); salvar(); desenhar(); aviso(t.value + ' marcado nas lojas com paletes que estavam sem nome.'); return; }
@@ -145,7 +145,7 @@ $('v-contagem').addEventListener('change', e => {
 $('v-contagem').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
   ctFoco = null;
-  if (b.dataset.trocavolta || b.dataset.trocafica) { contVolta = null; if (b.dataset.trocavolta) contData = b.dataset.trocavolta; desenhar(); return; }
+  if (b.dataset.trocavolta || b.dataset.trocafica) { trocaGuardar('cont'); if (b.dataset.trocavolta) contData = b.dataset.trocavolta; desenhar(); return; }
   if ((b.id === 'ctAddF' || b.id === 'ctAddV' || b.dataset.cfx !== undefined || b.dataset.ctaddc !== undefined || b.dataset.ctdelv !== undefined) && ctVirou()) { desenhar(); return; }
   if (b.id === 'ctAddF' || b.dataset.cfx !== undefined) { const c = contDia(contData, true); c.fech = c.fech || []; if (b.id === 'ctAddF') c.fech.push(fechNova()); else { fechMarcar(contData); mexiNoDia(contData, 'F|' + (c.fech[Number(b.dataset.cfx)] || {}).id); c.fech.splice(Number(b.dataset.cfx), 1); } salvar(); desenhar();
     if (b.id === 'ctAddF') { const n = document.querySelector('#v-contagem [data-cff="' + (c.fech.length - 1) + '.nome"]'); if (n) n.focus(); } return; }

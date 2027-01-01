@@ -134,10 +134,18 @@ function jtTaras(m, t, v, C) {
       v.banco[c] = v.banco[c].filter(z => L(z) !== L(sai)); C.disputas.push({ p: 'M/banco/' + c + '/' + s_(x.forn), ficou: txt(fica), saiu: txt(sai) }); }); });
 }
 function jtFaltam(b, t, menos) { const B = jtDias(b), T = jtDias(t); let n = 0; Object.keys(B).forEach(k => { const s = new Set(T[k]); n += B[k].filter(d => !s.has(d) && (menos || []).indexOf(jtIso(d)) < 0).length; }); return n; }
-/** O que está neste PC (m) veio mesmo de b? Se falta muita coisa de b, não foi a pessoa que apagou uma a uma: é um backup antigo restaurado no app velho, e então os dois lados somam (F-551). */
+/** Quantos lugares preenchidos de b não existem em m (linha de lista inteira conta um). Conta lugar por lugar: o total enganava, porque o que foi lançado depois cobria o que faltava (F-558). */
+function jtSomem(b, m, p) {
+  if (!jtCheio(b)) return 0;
+  if (jtObj(b)) return jtObj(m) || !jtCheio(m) ? Object.keys(b).reduce((a, k) => a + jtSomem(b[k], (m || {})[k], p + '/' + k), 0) : 0;
+  if (!jtCheio(m)) return Array.isArray(b) ? b.length : 1; if (!Array.isArray(b) || !Array.isArray(m)) return 0;
+  if (JT_CAMINHOES.test(p) || JT_VIAGENS.test(p)) return b.reduce((a, x, i) => a + jtSomem(x, m[i], p + '/' + i), 0);
+  const L = jtLista(p); if (!L) return 0; const A = jtPorChave(m, L[1]); let n = 0; jtPorChave(b, L[1]).forEach((x, k) => { if (!A.has(k)) n++; }); return n;
+}
+/** O que está neste PC (m) veio mesmo de b? Se faltam mais de 3 lugares de b, não foi a pessoa que apagou um a um: é um backup antigo restaurado no app velho, e então os dois lados somam (F-551, F-558). */
 function jtSegue(k, m, b) {
-  if (!jtObj(m) || !jtObj(b)) return false; if (k === 'dia') { const cM = m.criado || 0, cB = b.criado || 0; return cM !== cB ? cM > cB : jtFolhas(m) + 3 >= jtFolhas(b); }   // turno aberto antes do da nuvem não é a continuação dele
-  return !jtFaltam(b, m) && jtFolhas(m) + 10 >= jtFolhas(b);
+  if (!jtObj(m) || !jtObj(b)) return false; if (k === 'dia') { const cM = m.criado || 0, cB = b.criado || 0; return cM !== cB ? cM > cB : jtSomem(jtSemHora(b), m, 'S') <= 3; }   // turno aberto antes do da nuvem não é a continuação dele
+  return !jtFaltam(b, m) && jtSomem(jtSem(jtSoDados(b), ['memHist', 'hist', 'hm', 'disputas', 'pontosCfgHist']), m, 'M') <= 3;
 }
 const jtFolhas = v => jtObj(v) ? Object.values(v).reduce((a, x) => a + jtFolhas(x), 0) : Array.isArray(v) ? v.length : v === undefined || v === null || v === '' ? 0 : 1;
 const jtTurnoCheio = s => !!s && (typeof TURNO_NOTAS !== 'undefined' ? TURNO_NOTAS : ['recs', 'fora', 'peso', 'emp', 'colab', 'obs', 'atac', 'desceu', 'desceuMais']).concat('dec').some(k => jtCheio(s[k]));   // a mesma lista do Histórico: faltava o ressuprimento, e o turno sem pedido saía sem cópia (F-512)

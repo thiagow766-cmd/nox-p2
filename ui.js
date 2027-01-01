@@ -17,12 +17,19 @@ function rota() {
 /* F-553 (01/01/2027): o turno trocou em outro PC enquanto a pessoa lançava o dia anterior. A tela vai para o dia do turno, mas o cursor é solto:
    antes ele continuava na mesma loja e o próximo número da lista de ontem entrava em hoje. A faixa diz o que houve e leva de volta. */
 let soltarCursor = false;
+/* De que dia a faixa de cada tela fala (exp, cont) e o último dia em que a pessoa lançou (mex). Fica na aba: um F5, ou travar e voltar, não pode sumir com a faixa. */
+const TROCA = (() => { try { return JSON.parse(sessionStorage.getItem('noxp2-troca')) || {}; } catch (e) { return {}; } })();
+function trocaGuardar(k, v) { if ((TROCA[k] || null) === (v || null)) return; TROCA[k] = v || null; try { sessionStorage.setItem('noxp2-troca', JSON.stringify(TROCA)); } catch (e) {} }
+const CURSOR_DO_TURNO = /^(painel|triagem|atacado|empilhador|separacao|peso|memoria|pallets|folhas|cpedidos|expedicao|contagem)$/;
+/** De que dia a faixa fala: o que a pessoa estava lançando (se o turno trocou duas vezes, o primeiro). criado = a hora do turno que a tela mostrava; tem = ainda há algo naquele dia.
+    Só a data do turno foi corrigida (F-560): o turno é o mesmo e os lançamentos foram junto, então não há para onde voltar. */
+function trocaDia(volta, de, criado, tem) { if (criado === S.criado && !tem) return null; soltarCursor = true; return volta && volta !== S.turno && TROCA.mex !== de ? volta : de; }
 const diaMes = d => br(d).slice(0, 5);
 function faixaTrocaDia(de, para) {
   return !de || de === para ? '' : '<div class="trocaDia" role="status"><span>O turno passou para <b>' + br(para) + '</b> e esta tela foi junto. Você estava no dia <b>' + br(de) + '</b>.</span><button class="bt" data-trocavolta="' + esc(de) + '">Voltar para ' + diaMes(de) + '</button><button class="bt" data-trocafica="1">Ficar em ' + diaMes(para) + '</button></div>';
 }
 /** Novo dia feito neste PC: a pessoa sabe que o turno trocou. Expedição e Contagem abrem no dia dele, sem a faixa. */
-function telasNoTurno() { if (typeof expData !== 'undefined') { expData = expSel = expVolta = null; } if (typeof contData !== 'undefined') { contData = contVolta = ctFoco = null; } }
+function telasNoTurno() { if (typeof expData !== 'undefined') { expData = expSel = null; trocaGuardar('exp'); } if (typeof contData !== 'undefined') { contData = ctFoco = null; trocaGuardar('cont'); } }
 function desenhar() {
   if (typeof turnoEmDia === 'function' && turnoEmDia() && $('turno')) $('turno').value = S.turno;
   if (!S || !M) return;   // ainda carregando os dados
@@ -33,7 +40,7 @@ function desenhar() {
   try { if (TELAS[telaAtual]) TELAS[telaAtual](); } catch (e) { console.error(e); aviso('Erro ao desenhar a tela: ' + e.message, 'bad'); }
   if (typeof acTravarTela === 'function') acTravarTela(telaAtual);   // "só vê": trava o que muda dados
   contadores(); rotulosTeclado();
-  if (soltarCursor) { soltarCursor = false; if (ativo && ativo.closest && ativo.closest('main')) focarTela(); return; }
+  if (soltarCursor) { soltarCursor = false; if (typeof janelaVolta !== 'undefined') janelaVolta = null; if (document.querySelector('#v-' + telaAtual + ' .trocaDia')) window.scrollTo(0, 0); if (ativo && ativo.closest && ativo.closest('main')) focarTela(); return; }
   // o cursor continua no mesmo campo depois de redesenhar (para andar com as setas e o Enter sem se perder)
   const agora = document.activeElement; if (agora && agora !== document.body && agora.isConnected) { aVista(agora, viaAntes); return; }
   const n = foco && document.querySelector(foco);

@@ -284,7 +284,7 @@ function levarDoTurno(era, v, X, tinha, volta, R) {
   return ficou;
 }
 /** A pessoa mexeu num lugar do dia do turno (F-463, 26/12). Só interessa se o dia já tinha coisa de outro turno quando este entrou nele. */
-function mexiNoDia(d, q) { const T = d === S.turno && (S.diaTinha || {})[d]; if (T) (T.mexeu = T.mexeu || {})[q] = 1; }
+function mexiNoDia(d, q) { trocaGuardar('mex', d); const T = d === S.turno && (S.diaTinha || {})[d]; if (T) (T.mexeu = T.mexeu || {})[q] = 1; }
 /** Nome do lugar q, com o que ele tem no retrato F, para os avisos. a = o que tinha sobrado nele. */
 function lugarNome(q, F, a) {
   const [p, x, y] = q.split('|'), v = lugaresDe(F)[q]; if (p === 'F') { const f = fechDe((F.cont || {}).fech, x) || {}; return 'linha do Frigorífico' + (f.nome ? ' de ' + f.nome : ''); }
@@ -627,7 +627,7 @@ function tagsCel(k, txt) {
 }
 
 /* ================= tela: Expedição ================= */
-let expData = null, expTurno = null, expVolta = null, expAba = 'dia', expSel = null, expMes = null, expPn = { modo: 'junto' }, expQk = (() => { try { const q = JSON.parse(sessionStorage.getItem('noxp2-expQk')); if (q && q.k) return q; } catch (e) {} return { n: '', k: 'sep', modo: 'junto', q: '' }; })();   // F-166: o F5 mantém quem e qual coluna
+let expData = null, expTurno = null, expCriado = null, expAba = 'dia', expSel = null, expMes = null, expPn = { modo: 'junto' }, expQk = (() => { try { const q = JSON.parse(sessionStorage.getItem('noxp2-expQk')); if (q && q.k) return q; } catch (e) {} return { n: '', k: 'sep', modo: 'junto', q: '' }; })();   // F-166: o F5 mantém quem e qual coluna
 window.addEventListener('beforeunload', () => { try { sessionStorage.setItem('noxp2-expQk', JSON.stringify(expQk)); } catch (e) {} });
 const EXP_CURTO = { sep: 'Separador', atac: 'Atacado', fifo: 'FIFO', pesos: 'Pesos', cUni: 'Conf. unid.', cPeso: 'Conf. peso', cTot: 'Conf. total' };
 const ICO = { down: '<svg viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>', doc: '<svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4"/></svg>', rep: '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg>', pdf: '<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>', xls: '<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M10 4v16"/></svg>', mail: '<svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>', cal: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>' };
@@ -638,7 +638,7 @@ function escolherDiaPadrao() {
 }
 TELAS.expedicao = function () {
   // F-550: o turno trocou (Novo dia, ou a nuvem trouxe o de hoje num PC que abriu com o velho): a tela vai para o dia dele, como a Contagem (F-205). Antes ficava no dia antigo e o KG digitado ia para lá. Dia escolhido à mão continua enquanto o turno for o mesmo
-  if (!expData || (expTurno !== null && expTurno !== S.turno) || diasDisponiveis().indexOf(expData) < 0) { const d = escolherDiaPadrao(); if (expData && d !== expData) { expSel = null; if (expTurno !== S.turno) { expVolta = expData; soltarCursor = true; } } expData = d; } expTurno = S.turno;   // F-553: solta o cursor e mostra a faixa "Voltar para"
+  if (!expData || (expTurno !== null && expTurno !== S.turno) || diasDisponiveis().indexOf(expData) < 0) { const d = escolherDiaPadrao(); if (expData && d !== expData) { expSel = null; if (expTurno !== null && expTurno !== S.turno) trocaGuardar('exp', trocaDia(TROCA.exp, expData, expCriado, jtCheio((expDia(expData) || {}).L))); } expData = d; } expTurno = S.turno; expCriado = S.criado;   // F-553: solta o cursor e mostra a faixa "Voltar para"
   const adm = typeof segAdmin !== 'function' || segAdmin(), abas = [['dia', 'Dia']].concat(adm ? [['mes', 'Abrir mês'], ['equipe', 'Equipe e lojas']] : []);   // encarregado: só o dia
   if (!adm) expAba = 'dia';
   let h = '<div class="tabs" style="margin-top:-4px">' + abas.map(a => '<button data-ea="' + a[0] + '" class="' + (expAba === a[0] ? 'on' : '') + '">' + a[1] + '</button>').join('') + '</div>';
@@ -649,7 +649,7 @@ function telaExpDia() {
   if (!expData) { const ym = proxMes();
     return topo('Expedição do dia', 'Nenhum mês aberto ainda.') + '<div class="empty"><p style="margin:0 0 12px">Abra o mês para criar os dias de trabalho (segunda a sexta, com feriados marcados).</p><button class="bt pri" data-abrir="' + ym + '">' + ICO.cal + ' Abrir ' + esc(nomeMes(ym).toLowerCase()) + '</button></div>'; }
   const ds = diasDisponiveis(), ymD = expData.slice(0, 7), c = mesCfg(ymD), tipo = c && c.dias[expData];
-  let h = faixaTrocaDia(expVolta, expData) + topo('Expedição do dia', esc(dataLonga(expData)) + (tipo === 'x' ? ' · dia extra' : tipo === 'f' ? ' · ' + esc(c.nomes[expData] || 'feriado') : '') + ' · turno noturno' + (S.recs.length && S.turno === expData ? ' · <span class="liga">ligado à Separação e à Pesagem do turno: células com borda azul atualizam sozinhas; o que você digitar aqui fica</span>' : ''),
+  let h = faixaTrocaDia(TROCA.exp, expData) + topo('Expedição do dia', esc(dataLonga(expData)) + (tipo === 'x' ? ' · dia extra' : tipo === 'f' ? ' · ' + esc(c.nomes[expData] || 'feriado') : '') + ' · turno noturno' + (S.recs.length && S.turno === expData ? ' · <span class="liga">ligado à Separação e à Pesagem do turno: células com borda azul atualizam sozinhas; o que você digitar aqui fica</span>' : ''),
     '<div class="bar" style="margin:0"><select class="in" id="expDs" title="Dia">' + ds.map(d => '<option value="' + d + '"' + (d === expData ? ' selected' : '') + '>' + esc(dataLonga(d).replace('-feira', '')) + '</option>').join('') + '</select>' +
     '<button class="bt" id="expPrevD" title="Dia anterior">‹</button><button class="bt" id="expProxD" title="Próximo dia">›</button>' +
     '<button class="bt" id="expApp"' + (S.recs.length ? '' : ' disabled title="Sem turno importado na Triagem"') + '>' + ICO.down + 'Puxar do dia do app</button>' +
@@ -811,7 +811,7 @@ $('v-expedicao').addEventListener('click', async e => {
     ls.forEach(l => gravarCel(expData, l, expSel.k, addNomes(expLinha(expDia(expData), l)[expSel.k] || '', v)));
     atualizarDia(); aviso(EXP_CURTO[expSel.k] + ' aplicado em ' + ls.length + ' loja(s).'); return; }
   if (t.id === 'expPrevD' || t.id === 'expProxD') { const ds = diasDisponiveis(), i = ds.indexOf(expData) + (t.id === 'expPrevD' ? -1 : 1); if (ds[i]) { expData = ds[i]; expSel = null; desenhar(); } return; }
-  const tv = t.closest('[data-trocavolta],[data-trocafica]'); if (tv) { expVolta = null; if (tv.dataset.trocavolta) { expData = tv.dataset.trocavolta; expSel = null; } desenhar(); return; }
+  const tv = t.closest('[data-trocavolta],[data-trocafica]'); if (tv) { trocaGuardar('exp'); if (tv.dataset.trocavolta) { expData = tv.dataset.trocavolta; expSel = null; } desenhar(); return; }
   if (t.id === 'expRep') { repetirConferentes(); return; }
   // F-168 (25/12): o peso do app é do turno aberto; vai para o dia dele, não para o dia que está na tela
   if (t.id === 'expApp') { if (S.turno && expData !== S.turno) { expData = S.turno; expSel = null; desenhar(); aviso('Mostrando o dia ' + br(S.turno) + ', que é o do turno aberto no app.'); }
@@ -856,7 +856,7 @@ $('v-expedicao').addEventListener('change', e => {
     mexiNoDia(expData, 'K|' + l); if (v > 0) r.kg = Math.round(v * 1000) / 1000; else { delete r.kg; delete r.lotes; delete r.arqs; delete r.nota; } if (!Object.keys(r).length) delete dia.L[l];
     if (!(v > 0) && au && !eraAuto && !au.apagado && !vaz(au.kg) && expData === S.turno && syncExpTurno()) aviso('Loja ' + l + ': voltou o peso da Pesagem, ' + f3(n_(au.kg)) + ' kg. Para deixar vazio, apague de novo.');
     salvar(); atualizarDia(); return; }
-  if (t.id === 'expDs') { expData = t.value; expSel = null; expVolta = null; desenhar(); return; }
+  if (t.id === 'expDs') { expData = t.value; expSel = null; trocaGuardar('exp'); desenhar(); return; }
   if (t.id === 'mesSel') { expMes = t.value; desenhar(); return; }
   if (t.id === 'qkN') { expQk.n = t.value; return; }
   // F-270 (25/12): muda no lugar, sem redesenhar — redesenhar a cada letra digitada na lista zerava a busca ("conf. total" parava em "Conf. unidades")
