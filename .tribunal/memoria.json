@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T15:10:30.899Z",
+ "atualizado": "2027-01-01T15:16:28.889Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -30459,6 +30459,37 @@
    "motivo": "01/01/2027, pergunta 3 da rodada C2-R02: sim.",
    "ref": [
     "F-490"
+   ],
+   "rodada": "C2-R02"
+  },
+  {
+   "id": "D-047",
+   "data": "2027-01-01T15:16:28.780Z",
+   "criado": "2027-01-01T15:16:28.780Z",
+   "atualizado": "2027-01-01T15:16:28.780Z",
+   "texto": "Todos os PCs atualizam juntos na segunda-feira, 04/01/2027, às 10:00 (hora de Brasília). A publicação é pouco antes, só depois do 'pode publicar' do dono nessa manhã.",
+   "por": "dono",
+   "motivo": "Resposta do dono em 01/01/2027: 'segunda, dobro'. Completa a D-042. Não é ainda o pedido de publicar.",
+   "ref": [
+    "F-537",
+    "F-573",
+    "F-584",
+    "D-042"
+   ],
+   "rodada": "C2-R02"
+  },
+  {
+   "id": "D-048",
+   "data": "2027-01-01T15:16:28.889Z",
+   "criado": "2027-01-01T15:16:28.889Z",
+   "atualizado": "2027-01-01T15:16:28.889Z",
+   "texto": "Conferente do peso vale o dobro: 0,20 por lote pesado e perde 2 por divergência aceita (era 0,10 e 1).",
+   "por": "dono",
+   "motivo": "Resposta do dono em 01/01/2027: 'segunda, dobro'. Fecha o número que faltava na D-045. Já era o que estava no código (0996039).",
+   "ref": [
+    "F-509",
+    "F-522",
+    "D-045"
    ],
    "rodada": "C2-R02"
   }

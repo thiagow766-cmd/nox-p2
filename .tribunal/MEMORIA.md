@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 12:10 · app v0.29.46 · ciclo 2 · 614 achado(s), 46 decisão(ões), 884 teste(s) salvos
+Atualizada em 01/01/2027, 12:16 · app v0.29.46 · ciclo 2 · 614 achado(s), 48 decisão(ões), 884 teste(s) salvos
 
 ## Onde paramos
 
@@ -711,6 +711,8 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | D-044 | 01/01/2027 | Regra por item: loja (ou peso da loja) sem separador anotado não dá ponto a outra pessoa; a parte fica em 'Pallets que não contaram para ninguém' e o Novo dia avisa quais lojas faltam. | dono | 01/01/2027: 'Loja sem separador anotado não dá ponto a outra pessoa. Aparecendo um aviso na hora de fechar o turno'. | F-521 |
 | D-045 | 01/01/2027 | Regra por item: conferente do peso ganha só pelos lotes que pesou, com ponto maior pela responsabilidade, e perde na mesma proporção se tiver divergência. Número escolhido pelo app, à espera do dono: o dobro (lote 0,2; divergência de peso aceita 2; gravidade 0,6 a cada 5 kg). | dono | 01/01/2027: 'ganha só pelos lotes que pesou. Sim, ganha uma pontuação maior por conta da responsabilidade e também perde da mesma proporção se tiver divergência'. O dono não disse quanto maior. | F-509, F-522 |
 | D-046 | 01/01/2027 | Lote pesado sem a tara do palete: o app lembra ao gerar a memória e o resumo para nota, sem travar. | dono | 01/01/2027, pergunta 3 da rodada C2-R02: sim. | F-490 |
+| D-047 | 01/01/2027 | Todos os PCs atualizam juntos na segunda-feira, 04/01/2027, às 10:00 (hora de Brasília). A publicação é pouco antes, só depois do 'pode publicar' do dono nessa manhã. | dono | Resposta do dono em 01/01/2027: 'segunda, dobro'. Completa a D-042. Não é ainda o pedido de publicar. | F-537, F-573, F-584, D-042 |
+| D-048 | 01/01/2027 | Conferente do peso vale o dobro: 0,20 por lote pesado e perde 2 por divergência aceita (era 0,10 e 1). | dono | Resposta do dono em 01/01/2027: 'segunda, dobro'. Fecha o número que faltava na D-045. Já era o que estava no código (0996039). | F-509, F-522, D-045 |
 
 ## Testes salvos (último resultado)
 
