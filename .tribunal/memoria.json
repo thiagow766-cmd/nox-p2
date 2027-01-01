@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T10:34:09.244Z",
+ "atualizado": "2027-01-01T10:59:45.592Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -28975,11 +28975,11 @@
    "tela": "geral",
    "titulo": "Valor apagado ou tara corrigida no app novo voltava quando um PC no app antigo, que estava sem internet, mandava tudo de novo",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T07:54:39.491Z",
-   "atualizado": "2027-01-01T10:34:09.070Z",
+   "atualizado": "2027-01-01T10:59:45.418Z",
    "historico": [
     {
      "quando": "2027-01-01T07:54:39.491Z",
@@ -29038,6 +29038,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "T-851: o aviso valia só 30 min depois da gravação do app antigo; agora 24 h. Achado junto: a tara trocada voltava ao lado da nova quando quem trazia era outro PC novo (T-841 falhava 1 em 6 no 3c7982b; 6 de 6 agora). Limite: apagar e F5 nos segundos antes da troca volta sem aviso (semente 401439)."
+    },
+    {
+     "quando": "2027-01-01T10:59:45.418Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "7199d30: o apagado que volta mais de 30 minutos depois agora avisa (T-851, 2 de 2); tara corrigida 2 de 2; relançamentos, noite normal e noite só com app novo passam. Limite aceito: apagar e recarregar (F5) segundos antes da troca, com um PC no app antigo, pode voltar sem aviso; na simulação foram 2 noites em 2.000 (sementes 601068 e 601540), não provado no robô."
     }
    ],
    "evidencia": ".tribunal/cenarios/C2-R02/apagado-nao-volta-com-pc-velho.json"
@@ -29077,11 +29085,11 @@
    "tela": "geral",
    "titulo": "Caminhão da viagem e linha do frigorífico somem ou voltam ao valor velho quando um PC no app antigo grava no meio",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "aberto",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T09:31:14.725Z",
-   "atualizado": "2027-01-01T10:34:09.160Z",
+   "atualizado": "2027-01-01T10:59:45.504Z",
    "historico": [
     {
      "quando": "2027-01-01T09:31:14.725Z",
@@ -29118,6 +29126,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "T-852 e T-853: a versão que vinha direto do app antigo era tratada como atrasada e o valor novo do outro PC caía calado; agora fica, com aviso, se nunca passou por este PC. A simulação ganhou dia novo, intervalos de até 40 min e F5: via 19 noites com erro em 1.500 antes, 1 em 1.500 depois (sementes novas)."
+    },
+    {
+     "quando": "2027-01-01T10:59:45.504Z",
+     "de": "corrigido",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "T-852 e T-853 passam no 7199d30 (2 de 2 cada), mas a regra nova deixa o valor velho vencer quando este PC nunca o viu. Doca parada no app antigo, sem os dias novos, manda tudo: a mesa recém-entrada troca os KG corrigidos pelos velhos (2 de 2), e no dia da atualização até o PC que corrigiu troca (2 de 2). O 3c7982b passa nos dois: é regressão. Com 40 lojas, as 40 ficam velhas e 10 não aparecem em Conferir, que mostra 30."
     }
    ],
    "evidencia": "simvelho.cjs com listas: 18 noites com erro em 2.500 antes, 1 em 2.500 depois (com aviso); testes F-574 em teste/testes.js. Nasceu do conserto do F-572, na branch de trabalho; não foi publicado. Dois pontos já existiam com todos os PCs novos: um PC limpa o caminhão e o outro troca a loja ao mesmo tempo, sobrava a loja sem placa."
@@ -29128,11 +29144,11 @@
    "tela": "geral",
    "titulo": "PC que atualiza sem ter visto a última versão da nuvem: o que foi apagado nele volta sem aparecer em Conferir",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T10:04:57.136Z",
-   "atualizado": "2027-01-01T10:34:09.243Z",
+   "atualizado": "2027-01-01T10:59:45.592Z",
    "historico": [
     {
      "quando": "2027-01-01T10:04:57.136Z",
@@ -29161,6 +29177,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Uma frase em Conferir por assunto quando o PC atualiza sem versão em comum com a nuvem. PC vazio não avisa."
+    },
+    {
+     "quando": "2027-01-01T10:59:45.592Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "7199d30: a doca que atualiza sem versão em comum mostra a frase em Conferir, e um PC vazio não recebe a frase (roteiro novo, 2 de 2; falha no 3c7982b)."
     }
    ],
    "evidencia": "juiz-doca-velha-com-obra-propria.json quando a doca não recebe o último envio antes de cair (3 de 5 voltas com a máquina cheia). Nenhum dado some. Sem versão em comum, não dá para separar o que foi apagado aqui do que a equipe lançou e este PC nunca viu: avisar listaria todo lançamento novo. Só acontece no dia da atualização. Proposta: aceitar como está."
@@ -74714,6 +74738,13 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Passou 1 vez. O objetivo diz que Conferir mostra a que saiu, mas o passo não confere M.disputas: acrescentar."
+    },
+    {
+     "quando": "2027-01-01T10:59:44.879Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "7199d30: 2 de 2. O objetivo novo combina com o que é conferido."
     }
    ],
    "achados": [
@@ -74722,10 +74753,10 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Passou 1 vez. O objetivo diz que Conferir mostra a que saiu, mas o passo não confere M.disputas: acrescentar."
+    "juiz": "válido",
+    "obs": "7199d30: 2 de 2. O objetivo novo combina com o que é conferido."
    },
-   "atualizado": "2027-01-01T10:20:30.255Z"
+   "atualizado": "2027-01-01T10:59:44.879Z"
   },
   {
    "id": "T-842",
@@ -74747,6 +74778,13 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "App novo: 3 de 3, os dois pesos foram para o Histórico. Não roda no publicado (nuvemLeValor não existe lá): a prova do F-573 é o juiz-peso-no-turno-novo-app-publicado. Falta objetivo, e o nome promete aviso sem passo avisou."
+    },
+    {
+     "quando": "2027-01-01T10:59:44.971Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "7199d30: 1 de 1. Com objetivo e avisou, a ressalva caiu."
     }
    ],
    "achados": [
@@ -74755,10 +74793,10 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "App novo: 3 de 3, os dois pesos foram para o Histórico. Não roda no publicado (nuvemLeValor não existe lá): a prova do F-573 é o juiz-peso-no-turno-novo-app-publicado. Falta objetivo, e o nome promete aviso sem passo avisou."
+    "juiz": "válido",
+    "obs": "7199d30: 1 de 1. Com objetivo e avisou, a ressalva caiu."
    },
-   "atualizado": "2027-01-01T10:20:29.889Z"
+   "atualizado": "2027-01-01T10:59:44.971Z"
   },
   {
    "id": "T-843",
@@ -74865,6 +74903,13 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Passou 1 vez. Sem “Já conferi” no meio, o aviso do fim pode ser o da primeira vez: pôr a leitura entre as duas."
+    },
+    {
+     "quando": "2027-01-01T10:59:45.059Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "7199d30: 1 de 1. Já conferi no meio: a ressalva caiu."
     }
    ],
    "achados": [
@@ -74873,10 +74918,10 @@
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "Passou 1 vez. Sem “Já conferi” no meio, o aviso do fim pode ser o da primeira vez: pôr a leitura entre as duas."
+    "juiz": "válido",
+    "obs": "7199d30: 1 de 1. Já conferi no meio: a ressalva caiu."
    },
-   "atualizado": "2027-01-01T10:20:30.425Z"
+   "atualizado": "2027-01-01T10:59:45.059Z"
   },
   {
    "id": "T-847",
@@ -74990,6 +75035,13 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "Passou 1 vez no 3c7982b. A conferência de linha repetida usa nuvemDispTodas, que já tira as repetidas: contar em M.disputas."
+    },
+    {
+     "quando": "2027-01-01T10:59:45.145Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "7199d30: 1 de 1. A lista da tela já tira as repetidas antes de mostrar, então a parte “nada repetido” nunca falha; o resto prova."
     }
    ],
    "achados": [
@@ -74999,9 +75051,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido com ressalva",
-    "obs": "Passou 1 vez no 3c7982b. A conferência de linha repetida usa nuvemDispTodas, que já tira as repetidas: contar em M.disputas."
+    "obs": "7199d30: 1 de 1. A lista da tela já tira as repetidas antes de mostrar, então a parte “nada repetido” nunca falha; o resto prova."
    },
-   "atualizado": "2027-01-01T10:20:30.721Z"
+   "atualizado": "2027-01-01T10:59:45.145Z"
   },
   {
    "id": "T-851",
@@ -75016,6 +75068,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "Peso apagado volta sem Conferir: 2 de 2 no 9dd0cae e 2 de 2 no 3c7982b. Sem os 31 min avisa; sem o F5 avisa. A hora da gravação da mesa é adiantada em 31 min na leitura (o servidor de teste não pula o tempo)."
+    },
+    {
+     "quando": "2027-01-01T10:59:44.793Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "7199d30: 2 de 2. A hora da gravação é adiantada em 31 min na leitura."
     }
    ],
    "achados": [
@@ -75023,11 +75082,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "Peso apagado volta sem Conferir: 2 de 2 no 9dd0cae e 2 de 2 no 3c7982b. Sem os 31 min avisa; sem o F5 avisa. A hora da gravação da mesa é adiantada em 31 min na leitura (o servidor de teste não pula o tempo)."
+    "obs": "7199d30: 2 de 2. A hora da gravação é adiantada em 31 min na leitura."
    },
-   "atualizado": "2027-01-01T10:20:29.272Z"
+   "atualizado": "2027-01-01T10:59:44.793Z"
   },
   {
    "id": "T-852",
@@ -75042,6 +75101,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "3c7982b: 2 de 2 o 2º caminhão some dos dois PCs, Conferir escondido. 9dd0cae: 1 de 1 igual."
+    },
+    {
+     "quando": "2027-01-01T10:59:44.611Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "7199d30: 2 de 2. Uma terceira eu cortei pelo prazo e não conta."
     }
    ],
    "achados": [
@@ -75049,11 +75115,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "3c7982b: 2 de 2 o 2º caminhão some dos dois PCs, Conferir escondido. 9dd0cae: 1 de 1 igual."
+    "obs": "7199d30: 2 de 2. Uma terceira eu cortei pelo prazo e não conta."
    },
-   "atualizado": "2027-01-01T10:20:29.361Z"
+   "atualizado": "2027-01-01T10:59:44.611Z"
   },
   {
    "id": "T-853",
@@ -75068,6 +75134,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "3c7982b: 2 de 2 o KG corrigido volta ao velho nos dois PCs, Conferir escondido."
+    },
+    {
+     "quando": "2027-01-01T10:59:44.704Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "7199d30: 2 de 2. Outras duas eu cortei pelo prazo e não contam."
     }
    ],
    "achados": [
@@ -75075,11 +75148,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "3c7982b: 2 de 2 o KG corrigido volta ao velho nos dois PCs, Conferir escondido."
+    "obs": "7199d30: 2 de 2. Outras duas eu cortei pelo prazo e não contam."
    },
-   "atualizado": "2027-01-01T10:20:29.449Z"
+   "atualizado": "2027-01-01T10:59:44.704Z"
   },
   {
    "id": "T-854",
@@ -75120,6 +75193,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "1 no 9dd0cae e 1 no 3c7982b. O último lançamento ficou nos dois relançamentos, com a doca velha gravando no mesmo instante."
+    },
+    {
+     "quando": "2027-01-01T10:59:45.320Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "7199d30: 1 de 1. Outra eu cortei pelo prazo e não conta."
     }
    ],
    "achados": [
@@ -75129,9 +75209,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "1 no 9dd0cae e 1 no 3c7982b. O último lançamento ficou nos dois relançamentos, com a doca velha gravando no mesmo instante."
+    "obs": "7199d30: 1 de 1. Outra eu cortei pelo prazo e não conta."
    },
-   "atualizado": "2027-01-01T10:20:29.621Z"
+   "atualizado": "2027-01-01T10:59:45.320Z"
   },
   {
    "id": "T-856",
@@ -75173,6 +75253,13 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "2 de 2 no 3c7982b: nada apagado voltou e nenhum aviso de app antigo, com F5 e um PC fora no meio."
+    },
+    {
+     "quando": "2027-01-01T10:59:45.234Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "7199d30: 1 de 1."
     }
    ],
    "achados": [
@@ -75182,9 +75269,9 @@
     "rodada": "C2-R02",
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "2 de 2 no 3c7982b: nada apagado voltou e nenhum aviso de app antigo, com F5 e um PC fora no meio."
+    "obs": "7199d30: 1 de 1."
    },
-   "atualizado": "2027-01-01T10:20:29.797Z"
+   "atualizado": "2027-01-01T10:59:45.234Z"
   },
   {
    "id": "T-858",
@@ -75244,6 +75331,136 @@
     "obs": "Passou 1 vez no 3c7982b. Só regressão, não prova o defeito: o coordenador informou que também passa no 9dd0cae (não rodei lá)."
    },
    "atualizado": "2027-01-01T10:21:22.945Z"
+  },
+  {
+   "id": "T-860",
+   "nome": "Juiz: doca parada no app publicado manda valores velhos e a mesa, que acabou de entrar, recebe",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-doca-parada-e-mesa-recem-entrada.json",
+   "criado": "2027-01-01T10:59:44.160Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T10:59:44.160Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "7199d30: 2 de 2 os três KG corrigidos viram os velhos, com aviso. 3c7982b: passou 1 de 1. Regressão da regra nova do F-574."
+    }
+   ],
+   "achados": [
+    "F-574"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "7199d30: 2 de 2 os três KG corrigidos viram os velhos, com aviso. 3c7982b: passou 1 de 1. Regressão da regra nova do F-574."
+   },
+   "atualizado": "2027-01-01T10:59:44.160Z"
+  },
+  {
+   "id": "T-861",
+   "nome": "Juiz: dia da atualização, a sala já corrigiu e atualizou, e a doca parada no app publicado manda os valores velhos",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-doca-parada-no-dia-da-atualizacao.json",
+   "criado": "2027-01-01T10:59:44.251Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T10:59:44.251Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "7199d30: 2 de 2 o PC que corrigiu e atualizou aceita os valores velhos, com aviso. 3c7982b: passou 1 de 1."
+    }
+   ],
+   "achados": [
+    "F-574"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "7199d30: 2 de 2 o PC que corrigiu e atualizou aceita os valores velhos, com aviso. 3c7982b: passou 1 de 1."
+   },
+   "atualizado": "2027-01-01T10:59:44.251Z"
+  },
+  {
+   "id": "T-862",
+   "nome": "Juiz: doca parada no app publicado manda 40 KG velhos, a mesa recém-entrada recebe",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-doca-parada-40-lojas.json",
+   "criado": "2027-01-01T10:59:44.340Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T10:59:44.340Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "7199d30: 1 de 1, 40 de 40 KG ficam velhos e 10 não aparecem em Conferir, que mostra 30. Ressalva: os 40 valores entram por atalho, não digitados."
+    }
+   ],
+   "achados": [
+    "F-574"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "7199d30: 1 de 1, 40 de 40 KG ficam velhos e 10 não aparecem em Conferir, que mostra 30. Ressalva: os 40 valores entram por atalho, não digitados."
+   },
+   "atualizado": "2027-01-01T10:59:44.340Z"
+  },
+  {
+   "id": "T-863",
+   "nome": "Juiz: doca parada no app publicado manda valores velhos, a mesa recém-entrada recebe e a sala volta depois",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-doca-parada-e-sala-volta-depois.json",
+   "criado": "2027-01-01T10:59:44.434Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T10:59:44.434Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "7199d30: 1 de 1. Quando o PC que corrigiu abre de novo, a correção volta nos dois."
+    }
+   ],
+   "achados": [
+    "F-574"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "7199d30: 1 de 1. Quando o PC que corrigiu abre de novo, a correção volta nos dois."
+   },
+   "atualizado": "2027-01-01T10:59:44.434Z"
+  },
+  {
+   "id": "T-864",
+   "nome": "Juiz: a doca atualiza sem ter visto a última versão da nuvem, e o apagado dela volta com uma frase em Conferir",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-atualiza-sem-versao-em-comum.json",
+   "criado": "2027-01-01T10:59:44.523Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T10:59:44.523Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "7199d30: 2 de 2. Falha no 3c7982b (volta calado). PC vazio não recebe a frase."
+    }
+   ],
+   "achados": [
+    "F-575"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "7199d30: 2 de 2. Falha no 3c7982b (volta calado). PC vazio não recebe a frase."
+   },
+   "atualizado": "2027-01-01T10:59:44.523Z"
   }
  ],
  "teclado": {

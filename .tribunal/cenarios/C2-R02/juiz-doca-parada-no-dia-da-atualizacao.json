@@ -1,0 +1,199 @@
+{
+ "nome": "Juiz: dia da atualização, a sala já corrigiu e atualizou, e a doca parada no app publicado manda os valores velhos",
+ "objetivo": "F-574, F-535. Todos no app publicado. A doca vê três KG e fica sem internet. A sala corrige os três, lança os dias 15 e 16 e só então atualiza o app. A doca lança uma loja sem internet e volta: manda tudo, com os três KG velhos e sem os dias 15 e 16. Os KG corrigidos têm de ficar na sala, que foi quem corrigiu, e o lançamento da doca também. Rodar com --velha publicada.",
+ "pcs": {
+  "sala": {
+   "versao": "velha"
+  },
+  "doca": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 101.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 2,
+   "campo": "kg",
+   "valor": 102.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 3,
+   "campo": "kg",
+   "valor": 103.5
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "espera": 15000,
+   "nota": "a doca viu os valores de antes",
+   "js": "(()=>{const v=((((M.exp||{}).dias||{})['2026-12-14']||{}).L||{})[1]?.kg;if(v!==101.5)throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": false,
+   "nota": "a doca fica parada"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 111.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 2,
+   "campo": "kg",
+   "valor": 112.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 3,
+   "campo": "kg",
+   "valor": 113.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 88.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 16,
+   "loja": 2,
+   "campo": "kg",
+   "valor": 89.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 7000
+  },
+  {
+   "pc": "sala",
+   "faz": "atualizarApp",
+   "nota": "a sala atualiza depois de corrigir"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 2,
+   "valor": 212.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "nota": "a correção está na sala depois de atualizar",
+   "js": "(()=>{const v=((((M.exp||{}).dias||{})['2026-12-14']||{}).L||{})[1]?.kg;if(v!==111.5)throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 9,
+   "campo": "kg",
+   "valor": 77.5
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": true,
+   "nota": "a doca volta e manda tudo o que tem"
+  },
+  {
+   "faz": "esperar",
+   "ms": 18000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 15000,
+   "nota": "a sala recebeu o que a doca mandou",
+   "js": "(()=>{if(((((M.exp||{}).dias||{})['2026-12-14']||{}).L||{})[9]?.kg!==77.5)throw new Error('a sala não recebeu a loja 9');return true})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "nota": "a correção da loja 1 ficou",
+   "js": "(()=>{const v=((((M.exp||{}).dias||{})['2026-12-14']||{}).L||{})[1]?.kg;if(v!==111.5)throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "nota": "a correção da loja 2 ficou",
+   "js": "(()=>{const v=((((M.exp||{}).dias||{})['2026-12-14']||{}).L||{})[2]?.kg;if(v!==112.5)throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "nota": "a correção da loja 3 ficou",
+   "js": "(()=>{const v=((((M.exp||{}).dias||{})['2026-12-14']||{}).L||{})[3]?.kg;if(v!==113.5)throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  }
+ ]
+}
