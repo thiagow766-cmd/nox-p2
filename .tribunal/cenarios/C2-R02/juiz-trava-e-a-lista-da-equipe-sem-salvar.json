@@ -1,0 +1,80 @@
+{
+ "nome": "Juiz: versão nova sai com um nome escrito na lista da equipe e ainda não salvo",
+ "objetivo": "Pelo teclado. Número no campo e janela aberta têm até 5 minutos. O texto que só grava no botão também precisa: senão some aos 60 segundos, sem aviso.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{document.querySelector('#v-expedicao [data-ea=\"equipe\"]').click();return !!document.getElementById('expEq')})()",
+   "nota": "aba Equipe e lojas"
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#expEq"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Control+End"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "PAULINO TESTE"
+  },
+  {
+   "faz": "publicar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "VERS.nova?(window.__eu=1,true):'ainda não soube'",
+   "espera": 70000,
+   "nota": "avisou que saiu versão nova"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": " DA SILVA"
+  },
+  {
+   "faz": "esperar",
+   "ms": 66000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.getElementById('expEq');return window.__eu===1&&!VERS.fora&&e&&/PAULINO TESTE DA SILVA$/.test(e.value)?true:window.__eu===1?'fora do ar='+VERS.fora:'o app recarregou no prazo de 60 s, com o nome escrito e sem salvar'})()",
+   "nota": "o que só grava no botão tem o mesmo tempo que o número e a janela: a pessoa ainda pode salvar"
+  }
+ ]
+}

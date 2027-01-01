@@ -1,0 +1,76 @@
+{
+ "nome": "Juiz: versão nova sai com a pessoa digitando o código de recuperação",
+ "objetivo": "Pelo teclado. Na tela de senha vazia o app pode atualizar na hora, mas quem está digitando o código de recuperação e a senha nova precisa do mesmo tempo que os outros campos têm.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "travar"
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#segEsq",
+   "nota": "chegar ao link não é o que se testa"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.activeElement.id==='srC'?true:document.activeElement.id",
+   "nota": "cursor no código de recuperação"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "ABCD-1234"
+  },
+  {
+   "faz": "publicar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(window.__eu=1,true)",
+   "nota": "marca desta página"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "typeof VERS==='undefined'||VERS.nova||VERS.fora||window.__eu!==1?true:'ainda não soube'",
+   "espera": 70000,
+   "nota": "o PC soube da versão nova"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.getElementById('srC');return e&&e.value==='ABCD-1234'?true:window.__eu===1?'a página é a mesma, campo: '+(e?e.value:'sumiu'):'a página recarregou no meio do código, sem espera'})()",
+   "nota": "3 segundos depois, quem digitava o código continua nele"
+  }
+ ]
+}

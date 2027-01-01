@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T20:31:41.400Z",
+ "atualizado": "2027-01-01T21:21:25.450Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -30038,11 +30038,11 @@
    "tela": "geral",
    "titulo": "Trava de versão: a nuvem recusa gravação de PC com o app desatualizado, e ele avisa para atualizar",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "aberto",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T15:19:05.646Z",
-   "atualizado": "2027-01-01T20:31:41.037Z",
+   "atualizado": "2027-01-01T21:21:25.450Z",
    "historico": [
     {
      "quando": "2027-01-01T15:19:05.646Z",
@@ -30057,6 +30057,20 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Aprovado pelo dono (D-049). versao.js: pergunta ao site a versão no ar a cada minuto, ao voltar a internet e antes de cada troca com a nuvem. Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T21:21:25.371Z",
+     "de": "corrigido",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "c126bab: a ideia está certa e o caminho normal funciona (número, janela, senha, TV, duas janelas, disco cheio, celular). Reaberto por F-604 a F-607 (altas) e F-608 a F-611. Defeitos plantados: 13, e 9 foram acusados. Não acusados: teclado e inert, um de cada vez (um cobre o outro), ?ver passando pelo sw.js, e nuvemPode."
+    },
+    {
+     "quando": "2027-01-01T21:21:25.450Z",
+     "status": "aberto",
+     "por": "juiz",
+     "nota": "No celular a faixa cobre o menu e a busca enquanto está na tela (até 60 s, ou 5 min com número ou janela). Baixa."
     }
    ],
    "detalhe": "Pergunta do dono em 01/01/2027: como ter vários PCs sem conflito, como a Bluesoft. Os piores casos da rodada vêm de PC no app antigo (F-537, F-573, F-590). Depois que todos atualizarem, a regra da nuvem pode exigir um campo que só o app novo manda. Não entra junto com a atualização de 04/01. O dono pediu para revisar tudo junto depois dos testes: ainda não aprovou.",
@@ -30680,6 +30694,294 @@
    ],
    "evidencia": ".tribunal/cenarios/C2-R02/triagem-ajuste-em-lote-so-na-loja.json falha no eaa6594",
    "sugestao": "Guardar a loja escolhida enquanto houver produto marcado."
+  },
+  {
+   "id": "F-604",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Trava de versão: a internet cai com o Wi-Fi ligado, e o PC fica fora do ar até ela voltar",
+   "severidade": "alta",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T21:10:04.720Z",
+   "atualizado": "2027-01-01T21:10:05.438Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T21:10:04.720Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T21:10:05.438Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido 2 vezes no c126bab, com e sem o app instalado."
+    }
+   ],
+   "ref": [
+    "F-591"
+   ],
+   "detalhe": "Entre o aviso e a atualização a internet para, mas o navegador acha que está conectado. versBaixar só devolve o app se navigator.onLine for falso. Sem isso, tenta de 30 em 30 s para sempre, e F5 não passa. A única saída é fechar e abrir o app, e a tela não diz. Um arquivo que falte no site depois de publicar faz o mesmo em todos os PCs.",
+   "esperado": "Sem internet o PC continua trabalhando na versão que tem (limite aceito no D-049).",
+   "obtido": "Fora do ar 45 s depois da queda, sem conseguir lançar.",
+   "evidencia": ".tribunal/cenarios/C2-R02/juiz-trava-internet-cai-com-o-wifi-ligado.json",
+   "sugestao": "Quando não baixar, perguntar de novo ao site; se ele não responde, tratar como sem internet (versVolta). Provado numa cópia do c126bab. Para arquivo que falta no site: depois de algumas tentativas, deixar trabalhar sem nuvem, com a faixa."
+  },
+  {
+   "id": "F-605",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Trava de versão: a internet volta sem o navegador avisar, e o PC desatualizado manda para a nuvem antes de conferir a versão",
+   "severidade": "alta",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T21:10:04.811Z",
+   "atualizado": "2027-01-01T21:10:05.523Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T21:10:04.811Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T21:10:05.523Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido 1 de 1. Alta: é o que a trava existe para impedir. Os dados não se perderam neste caso."
+    }
+   ],
+   "ref": [
+    "F-591"
+   ],
+   "detalhe": "versOlhar não pergunta de novo se a última tentativa tem menos de 15 s, mesmo que ela tenha falhado na hora. Nesse intervalo devolve \"em dia\", e nuvemTrocarUma manda e recebe.",
+   "esperado": "A conferência vem antes da primeira troca.",
+   "obtido": "A mesa, já na versão nova, recebeu o lançamento do PC na versão velha, 0,7 s depois da última pergunta sem resposta.",
+   "evidencia": ".tribunal/cenarios/C2-R02/juiz-trava-wifi-sem-internet-que-volta.json, passos 18 e 19",
+   "sugestao": "Pergunta que falhou na hora (erro que não é demora) não conta: zerar VERS.tentou."
+  },
+  {
+   "id": "F-606",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Trava de versão: site com o index.html novo e outros arquivos ainda velhos deixa o PC com versões misturadas, dizendo que atualizou",
+   "severidade": "alta",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T21:10:04.892Z",
+   "atualizado": "2027-01-01T21:10:05.612Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T21:10:04.892Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T21:10:05.612Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido em teste. Alta pelo estrago se acontecer; a chance no site de verdade eu não sei."
+    }
+   ],
+   "ref": [
+    "F-591"
+   ],
+   "detalhe": "versBaixar só espera o sw.js se ele mudou. Se o site ainda entrega o sw.js antigo, recarrega assim mesmo, e cada arquivo vem como o site mandar. Depois o rodapé é o novo, e o app não confere mais. A trava faz todos os PCs recarregarem logo depois da publicação.",
+   "esperado": "A versão entra inteira, ou o app espera.",
+   "obtido": "Rodapé 0.29.47, busca.js da 0.29.46 e a cópia guardada ainda noxp2-0.29.46-app.",
+   "evidencia": "Sonda do Juiz, com o servidor de teste entregando sw.js e busca.js antigos. Não sei se o GitHub Pages chega a fazer isso: não testei no site de verdade.",
+   "sugestao": "Só avisar versão nova quando o sw.js do site também for dela (buscar sw.js?ver). Provado numa cópia do c126bab."
+  },
+  {
+   "id": "F-607",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Trava de versão: o app sai do ar no meio da importação dos PDFs, e o pedido fica incompleto sem aviso",
+   "severidade": "alta",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T21:10:04.978Z",
+   "atualizado": "2027-01-01T21:10:05.696Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T21:10:04.978Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T21:10:05.696Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido com atraso posto por mim. Alta: pedido incompleto sem aviso, mas só se a hora cair no meio da importação."
+    }
+   ],
+   "ref": [
+    "F-591"
+   ],
+   "detalhe": "A importação não conta como pessoa ocupada: não há janela aberta nem campo digitado. O que já entrou é gravado, o resto se perde, e a mensagem com os alertas do PDF some.",
+   "esperado": "Espera a importação acabar, ou avisa que ela parou.",
+   "obtido": "Três PDFs: entraram 5 linhas de 6, sem mensagem, e a tela dizia \"O que você lançou está guardado neste PC\".",
+   "evidencia": "Sonda do Juiz com PDFs de .tribunal/cenarios/C2-R01/cego e leitura atrasada em 4 s por arquivo, para acertar a hora. Com a leitura normal destes arquivos pequenos (menos de 1 s) a pergunta do fim segura o app.",
+   "sugestao": "Marcar importação em andamento (PDF e planilhas) e tratar como janela aberta em versPasso. Não provado."
+  },
+  {
+   "id": "F-608",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Trava de versão: o texto que só grava no botão some aos 60 segundos, sem os 5 minutos",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T21:10:05.064Z",
+   "atualizado": "2027-01-01T21:10:05.778Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T21:10:05.064Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T21:10:05.778Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido 2 vezes."
+    }
+   ],
+   "ref": [
+    "F-591"
+   ],
+   "detalhe": "versPasso usa nuvemDigita, que deixa de fora os campos do F-599 (lista da equipe, lojas, lançar por colaborador, pessoa nova). Basta 1,5 s sem digitar.",
+   "esperado": "O mesmo tempo do número no campo e da janela.",
+   "obtido": "PAULINO TESTE escrito e não salvo: recarregou no prazo, e o nome sumiu.",
+   "evidencia": ".tribunal/cenarios/C2-R02/juiz-trava-e-a-lista-da-equipe-sem-salvar.json",
+   "sugestao": "Contar como digitando se nuvemRascunhos() tiver texto em campo à vista, fora os SELECT."
+  },
+  {
+   "id": "F-609",
+   "tipo": "falha",
+   "tela": "seguranca",
+   "titulo": "Trava de versão: recarrega no meio do código de recuperação, sem faixa nem espera",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T21:10:05.149Z",
+   "atualizado": "2027-01-01T21:10:05.865Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T21:10:05.149Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T21:10:05.865Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido 2 vezes."
+    }
+   ],
+   "ref": [
+    "F-591"
+   ],
+   "detalhe": "Na tela de senha o app só olha o campo segS. Em \"Esqueci a senha\" ele não existe, e a página recarrega na hora.",
+   "esperado": "Espera, como na senha pela metade.",
+   "obtido": "O código digitado sumiu em menos de 1 segundo depois da conferência.",
+   "evidencia": ".tribunal/cenarios/C2-R02/juiz-trava-no-meio-do-codigo-de-recuperacao.json",
+   "sugestao": "Olhar todos os campos dentro de #segTela. Provado numa cópia do c126bab."
+  },
+  {
+   "id": "F-610",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Trava de versão: janela fechada pelo limite de 5 minutos não deixa aviso do que se perdeu",
+   "severidade": "media",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T21:10:05.243Z",
+   "atualizado": "2027-01-01T21:10:05.948Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T21:10:05.243Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T21:10:05.948Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido 1 de 1, com o limite encurtado."
+    }
+   ],
+   "ref": [
+    "F-591"
+   ],
+   "detalhe": "A faixa avisa antes (\"Em até 1 min o app atualiza de qualquer jeito\"). Quem estava longe do PC volta e só vê \"App atualizado\". No celular em segundo plano, pela leitura do código, a janela pode fechar em cerca de 1 segundo depois de voltar.",
+   "esperado": "Dizer que havia uma janela aberta, qual, e que ela não foi salva.",
+   "obtido": "\"App atualizado para a versão 0.29.47.\" e mais nada.",
+   "evidencia": "Sonda do Juiz: janela com \"12 pallets\" digitado e limite encurtado para 4 s.",
+   "sugestao": "Guardar o título da janela em noxp2-atualizou e mostrar na volta. Não provado."
+  },
+  {
+   "id": "F-611",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Trava de versão: gravação lenta vira \"não está conseguindo guardar\", e o PC não tenta atualizar de novo sozinho",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T21:10:05.350Z",
+   "atualizado": "2027-01-01T21:10:06.032Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T21:10:05.350Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T21:10:06.032Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido 1 de 1."
+    }
+   ],
+   "ref": [
+    "F-591"
+   ],
+   "detalhe": "Com a gravação levando 30 s, o app volta sem perder nada e pede backup. Depois disso a faixa fica, a nuvem continua parada, e só o botão ou o F5 atualizam.",
+   "esperado": "Tentar de novo quando a gravação terminar.",
+   "obtido": "45 s depois, ainda na versão velha, sem nuvem.",
+   "evidencia": "Sonda do Juiz, com idbGravar atrasado.",
+   "sugestao": "Chamar versPasso de novo depois de 1 minuto. Não provado."
   }
  ],
  "decisoes": [
@@ -79028,15 +79330,25 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T21:21:24.723Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "c126bab: 1 de 1. Acusa quando planto o defeito de não esperar o número. Não acusa se só nuvemPode deixar de parar (fica a trava de nuvemTrocarUma)."
     }
    ],
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Falta o Juiz."
+    "juiz": "válido",
+    "obs": "c126bab: 1 de 1. Acusa quando planto o defeito de não esperar o número. Não acusa se só nuvemPode deixar de parar (fica a trava de nuvemTrocarUma)."
    },
-   "atualizado": "2027-01-01T20:31:41.128Z"
+   "atualizado": "2027-01-01T21:21:24.723Z",
+   "achados": [
+    "F-591"
+   ]
   },
   {
    "id": "T-924",
@@ -79051,15 +79363,25 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T21:21:24.804Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "c126bab: 1 de 1. Acusa quando planto o defeito de não esperar a janela. Ressalva: a janela é criada por código, não é uma do app."
     }
    ],
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Falta o Juiz."
+    "juiz": "válido com ressalva",
+    "obs": "c126bab: 1 de 1. Acusa quando planto o defeito de não esperar a janela. Ressalva: a janela é criada por código, não é uma do app."
    },
-   "atualizado": "2027-01-01T20:31:41.220Z"
+   "atualizado": "2027-01-01T21:21:24.804Z",
+   "achados": [
+    "F-591"
+   ]
   },
   {
    "id": "T-925",
@@ -79074,15 +79396,25 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T21:21:24.881Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "c126bab: 1 de 1. Acusa quando tiro a parada de nuvemTrocarUma. Ressalva: só cobre o navegador que sabe que está sem internet; com o Wi-Fi ligado falha (F-604, F-605)."
     }
    ],
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Falta o Juiz."
+    "juiz": "válido com ressalva",
+    "obs": "c126bab: 1 de 1. Acusa quando tiro a parada de nuvemTrocarUma. Ressalva: só cobre o navegador que sabe que está sem internet; com o Wi-Fi ligado falha (F-604, F-605)."
    },
-   "atualizado": "2027-01-01T20:31:41.307Z"
+   "atualizado": "2027-01-01T21:21:24.881Z",
+   "achados": [
+    "F-591"
+   ]
   },
   {
    "id": "T-926",
@@ -79097,15 +79429,129 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "Falta o Juiz."
+    },
+    {
+     "quando": "2027-01-01T21:21:24.964Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "c126bab: 1 de 1. Ressalva: só a senha vazia; não cobre o código de recuperação (F-609)."
     }
    ],
    "ultimo": {
     "rodada": "C2-R02",
     "resultado": "passou",
-    "juiz": null,
-    "obs": "Falta o Juiz."
+    "juiz": "válido com ressalva",
+    "obs": "c126bab: 1 de 1. Ressalva: só a senha vazia; não cobre o código de recuperação (F-609)."
    },
-   "atualizado": "2027-01-01T20:31:41.399Z"
+   "atualizado": "2027-01-01T21:21:24.964Z",
+   "achados": [
+    "F-591"
+   ]
+  },
+  {
+   "id": "T-927",
+   "nome": "Juiz: a internet cai com o Wi-Fi ligado logo depois do aviso de versão nova",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-trava-internet-cai-com-o-wifi-ligado.json",
+   "criado": "2027-01-01T21:21:25.048Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T21:21:25.048Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "c126bab: falha 1 de 1: 45 s depois continua fora do ar. Ressalva: a queda é simulada no fetch da página. Na cópia com a sugestão o PC voltou a trabalhar e gravou o peso."
+    }
+   ],
+   "achados": [
+    "F-604"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "c126bab: falha 1 de 1: 45 s depois continua fora do ar. Ressalva: a queda é simulada no fetch da página. Na cópia com a sugestão o PC voltou a trabalhar e gravou o peso."
+   },
+   "atualizado": "2027-01-01T21:21:25.048Z"
+  },
+  {
+   "id": "T-928",
+   "nome": "Juiz: a internet volta sem o navegador avisar, e o PC está na versão velha",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-trava-wifi-sem-internet-que-volta.json",
+   "criado": "2027-01-01T21:21:25.128Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T21:21:25.128Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "c126bab: falha 1 de 1. Ressalva: a queda é simulada no fetch da página. Passa numa cópia do c126bab com a sugestão."
+    }
+   ],
+   "achados": [
+    "F-605"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "c126bab: falha 1 de 1. Ressalva: a queda é simulada no fetch da página. Passa numa cópia do c126bab com a sugestão."
+   },
+   "atualizado": "2027-01-01T21:21:25.128Z"
+  },
+  {
+   "id": "T-929",
+   "nome": "Juiz: versão nova sai com um nome escrito na lista da equipe e ainda não salvo",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-trava-e-a-lista-da-equipe-sem-salvar.json",
+   "criado": "2027-01-01T21:21:25.212Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T21:21:25.212Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "c126bab: falha 1 de 1, no prazo de verdade (60 s). Passa numa cópia do c126bab com a sugestão."
+    }
+   ],
+   "achados": [
+    "F-608"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "c126bab: falha 1 de 1, no prazo de verdade (60 s). Passa numa cópia do c126bab com a sugestão."
+   },
+   "atualizado": "2027-01-01T21:21:25.212Z"
+  },
+  {
+   "id": "T-930",
+   "nome": "Juiz: versão nova sai com a pessoa digitando o código de recuperação",
+   "tela": "seguranca",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-trava-no-meio-do-codigo-de-recuperacao.json",
+   "criado": "2027-01-01T21:21:25.292Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T21:21:25.292Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "c126bab: falha 2 de 2. Passa numa cópia do c126bab com a sugestão."
+    }
+   ],
+   "achados": [
+    "F-609"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "c126bab: falha 2 de 2. Passa numa cópia do c126bab com a sugestão."
+   },
+   "atualizado": "2027-01-01T21:21:25.292Z"
   }
  ],
  "teclado": {

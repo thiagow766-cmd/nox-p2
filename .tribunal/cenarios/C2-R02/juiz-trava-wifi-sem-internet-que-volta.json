@@ -1,0 +1,108 @@
+{
+ "nome": "Juiz: a internet volta sem o navegador avisar, e o PC está na versão velha",
+ "objetivo": "O Wi-Fi fica ligado, sem internet: o navegador acha que está conectado. Sai versão nova. Quando a internet volta, a conferência da versão tem de vir antes da primeira troca com a nuvem.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{S.resp='ANTES';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "tudo em dia"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "S.resp==='ANTES'",
+   "espera": 30000,
+   "nota": "a mudança da mesa entrou na sala"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const f=window.fetch.bind(window);window.__morto=1;window.fetch=(...a)=>window.__morto?Promise.reject(new TypeError('Failed to fetch')):f(...a);return navigator.onLine})()",
+   "nota": "Wi-Fi ligado, mas sem internet: o navegador acha que está conectado"
+  },
+  {
+   "faz": "publicar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "voltarAtualizado"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(S.resp='DA VELHA',mudou(),salvarJa(),true)",
+   "nota": "a sala lança na versão velha"
+  },
+  {
+   "faz": "esperar",
+   "ms": 20000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "!VERS.nova&&!VERS.fora&&Object.keys(NUV.envio).length>0?true:'nova='+VERS.nova+' fila='+Object.keys(NUV.envio)",
+   "nota": "não sabe da versão nova, e o lançamento está na fila"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{window.__env=[];window.__si=setInterval(()=>{if(!VERS.nova&&NUV.ultEnvio>performance.now()-400&&!Object.keys(NUV.envio).length)window.__env.push(1)},20);return true})()",
+   "nota": "vigia: a fila esvaziou antes de saber da versão?"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const t=Date.now();while(Date.now()-t<16000&&!(NUV.anda===null&&nuvemCrono()-VERS.tentou<1500))await new Promise(r=>setTimeout(r,40));window.__quando=Math.round(nuvemCrono()-VERS.tentou);return true})()",
+   "nota": "logo depois de uma pergunta sem resposta"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(window.__morto=0,mudou(),salvarJa(),nuvemTrocar({}),true)",
+   "nota": "a internet volta, sem o navegador avisar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "window.__env.length||(!VERS.nova&&!Object.keys(NUV.envio).length)?'mandou para a nuvem na versão '+nuvemVersao()+', '+window.__quando+' ms depois da última pergunta; nova='+VERS.nova:true",
+   "nota": "nada sobe antes de conferir a versão"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "S.resp!=='DA VELHA'||nuvemVersao()===''?true:'a mesa, na '+nuvemVersao()+', recebeu do PC desatualizado: '+S.resp",
+   "nota": "a mesa não recebe do PC desatualizado"
+  }
+ ]
+}
