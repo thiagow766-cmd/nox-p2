@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T05:09:01.410Z",
+ "atualizado": "2027-01-01T05:27:58.692Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -28442,11 +28442,11 @@
    "tela": "geral",
    "titulo": "Dia da atualização: backup de hoje cedo restaurado no app velho sem internet, num PC com o relógio mais de 10 minutos atrás do relógio de quem lançou: 2 pesos, a tara e a correção da equipe somem de todos, sem aviso",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T04:44:14.312Z",
-   "atualizado": "2027-01-01T05:09:00.926Z",
+   "atualizado": "2027-01-01T05:27:58.237Z",
    "historico": [
     {
      "quando": "2027-01-01T04:44:14.312Z",
@@ -28477,6 +28477,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Nada que falta conta como apagado na primeira troca, sem depender de hora nem de quantidade; valor diferente vai para Conferir. Roteiro da data errada passa"
+    },
+    {
+     "quando": "2027-01-01T05:27:58.237Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "c7f4d88: juiz-restaura-com-data-errada passa (falhava em 96b96d0); relógio 40 minutos atrás, relógio adiantado e backup com 2 pesos faltando também passam. O que falta volta sem depender de hora"
     }
    ],
    "detalhe": "Resto do F-558. nuvemRestaurou compara a hora da cópia 'Antes de: restaurar' (relógio deste PC) com a hora do retrato da nuvem (relógio do outro PC), com folga de 10 minutos. Com 40 minutos de atraso a marca parece antiga e não vale. Aí só sobra a conta dos 3 lugares: faltando até 3, ou com valor antigo por cima de valor corrigido, o app entende que a pessoa fez de propósito. Basta a diferença entre os dois relógios, não precisa de um estar muito errado.",
@@ -28573,11 +28581,11 @@
    "tela": "geral",
    "titulo": "Dia da atualização: um Ctrl+Z no app velho sem internet tira também o que a sala tinha acabado de lançar; ao atualizar, o app entende que foi apagado de propósito e 2 KG da sala somem de todos os PCs, sem aviso",
    "severidade": "critica",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T05:02:45.128Z",
-   "atualizado": "2027-01-01T05:09:01.010Z",
+   "atualizado": "2027-01-01T05:27:58.322Z",
    "historico": [
     {
      "quando": "2027-01-01T05:02:45.128Z",
@@ -28592,6 +28600,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Mesma regra: os 2 KG que o Ctrl+Z do app velho tirou voltam da nuvem. Roteiro do Juiz passa"
+    },
+    {
+     "quando": "2027-01-01T05:27:58.322Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "c7f4d88: juiz-ctrlz-no-app-velho-e-atualiza passa (falhava em 96b96d0): os 2 KG da sala continuam nos dois PCs"
     }
    ],
    "detalhe": "No app publicado, nuvemPuxar não refaz a base do Ctrl+Z. O que chegou da nuvem entra no próximo passo de quem digita. A pessoa digita um KG errado na Expedição, sai do campo e faz Ctrl+Z: saem o dela e os da sala, e o aviso só diz 'Desfeito nesta tela'. Aqui não há cópia 'Antes de: restaurar', então a marca do F-558/F-561 não vale, e faltando até 3 lugares jtSegue aceita como apagado de propósito.",
@@ -28599,6 +28615,106 @@
    "obtido": "lojas 2 e 3 (102,5 e 103,5) somem da sala e da doca; nadaSumiu falha",
    "evidencia": "cenário .tribunal/cenarios/C2-R02/juiz-ctrlz-no-app-velho-e-atualiza.json, com --velha publicada, falha em 96b96d0 (2 de 2, só teclado). Com a internet ligada o mesmo caso passa: o app novo devolve. Numa rodada em que o Ctrl+Z não agiu, nada sumiu.",
    "sugestao": "ao receber sem base, logo depois de sair do app velho, não aceitar nenhum lugar faltando como apagado (limite 0 no lugar de 3) e mandar valor diferente para Conferir. Fecha este e o resto do F-561, sem depender de marca nem de relógio. Preço: apagado de propósito no app velho volta, o mesmo já aceito no F-561"
+  },
+  {
+   "id": "F-565",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Dia da atualização: a correção feita sem internet no app velho some ao atualizar, sem aviso e fora de Conferir, se a nuvem ganhou um retrato novo enquanto o PC estava fora",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T05:27:58.419Z",
+   "atualizado": "2027-01-01T05:27:58.419Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T05:27:58.419Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "A doca corrige a loja 1 de 104,5 para 140,5 sem internet. A nuvem ganha retrato novo: basta outro PC no app velho gravar, ou a equipe passar de 80 mudanças no app novo (NUV_PSQ). Aí f.em é diferente de f.vi, não há base, jtPrimeira não roda, e em jtUm o mesmo lugar com dois valores sem base só soma em perdeu, não vai para disputas. Fica o lado com mais lançamentos. Já era assim em 96b96d0.",
+   "esperado": "140,5 vale, ou aparece em Conferir",
+   "obtido": "loja 1 volta a 104,5 em todos; Conferir escondido; o único aviso é 'chegaram mudanças de outro PC'. O 140,5 fica só na cópia 'Antes de: juntar com a nuvem' da doca",
+   "evidencia": "cenários .tribunal/cenarios/C2-R02/juiz-doca-corrigiu-sem-retrato-igual.json e juiz-doca-corrigiu-depois-de-80-mudancas.json (só dois PCs), com --velha publicada, em c7f4d88",
+   "sugestao": "sem base, o mesmo lugar com dois valores também vai para disputas, não só para perdeu. Se encher Conferir nos cadastros de um PC parado há dias, limitar ao turno aberto e ao dia dele"
+  },
+  {
+   "id": "F-566",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Dia da atualização: a data do turno corrigida no app velho sem internet faz os KG e os paletes ficarem contados nos dois dias depois de atualizar",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T05:27:58.516Z",
+   "atualizado": "2027-01-01T05:27:58.516Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T05:27:58.516Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Corrigir a data na Triagem leva os KG e a contagem do dia 14 para o 15. Ao atualizar, o dia 14 parece faltar neste PC e volta da nuvem. Com mais de 3 lugares volta calado. Já era assim em 96b96d0 com 6 lugares. Nada se perde: conta em dobro no mês.",
+   "esperado": "só no dia 15, como estava no app velho",
+   "obtido": "5 KG e 7 paletes no dia 14 e no dia 15, em todos os PCs; Conferir mostra só 'Data do turno', duas vezes, e não fala do dobro",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/juiz-data-corrigida-no-app-velho.json, com --velha publicada, 2 de 2 em c7f4d88",
+   "sugestao": "na primeira troca, se a data do turno daqui é diferente da do retrato e o turno é o mesmo, não devolver ao dia antigo o que está igual no dia novo"
+  },
+  {
+   "id": "F-567",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Dia da atualização: pedido revisado importado no app velho sem internet é desfeito ao atualizar: as linhas canceladas voltam sem aviso e as quantidades voltam às antigas",
+   "severidade": "critica",
+   "status": "a-validar",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T05:27:58.603Z",
+   "atualizado": "2027-01-01T05:27:58.603Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T05:27:58.603Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "A pessoa importou o PDF novo e escolheu trocar as quantidades e tirar o que não veio. Linha tirada conta como buraco, então ela volta, e por haver buraco as quantidades novas perdem para a nuvem. Com 5 linhas tiradas a volta é calada. Conferir diz só 'Pedido: ficou 60, saiu 777', sem produto nem loja. Em 96b96d0, com 2 linhas tiradas, as quantidades novas valiam; agora não.",
+   "esperado": "o pedido revisado vale, ou a pessoa é avisada para importar o PDF de novo",
+   "obtido": "157 linhas no lugar de 152, quantidades 60 e 36 no lugar de 777 e 888",
+   "evidencia": "cenário .tribunal/cenarios/C2-R02/juiz-pedido-revisado-no-app-velho.json, com --velha publicada, 2 de 2 em c7f4d88. O passo que tira as linhas faz por código o mesmo que o botão da Triagem",
+   "sugestao": "no aviso e em Conferir, uma linha só: 'O pedido deste PC era diferente do da equipe: N linhas e M quantidades. Importe o PDF de novo.'"
+  },
+  {
+   "id": "F-568",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Conferir depois de atualizar: linha confusa ou repetida para pedido, tara e data do turno, e alguns campos do turno ficam de fora",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T05:27:58.691Z",
+   "atualizado": "2027-01-01T05:27:58.691Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T05:27:58.691Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    }
+   ],
+   "detalhe": "Linha de pedido que volta vira uma entrada por campo ('Pedido: ficou 1367268, saiu (vazio)', 'ficou 5', 'ficou 6'...). Tara corrigida de 1,5 para 1,8 aparece duas vezes, e a primeira diz que ficou 1,5 quando ficou 1,8. Data do turno aparece duas vezes e no formato 2026-12-15. Campo sem nome em jtOnde (confU, confT, sepq, colabP, atac) não entra em Conferir: com um buraco no turno, o nome trocado aqui perde para a nuvem calado.",
+   "esperado": "uma entrada por coisa, com produto e loja, dizendo o que ficou de verdade",
+   "obtido": "o descrito acima",
+   "evidencia": "pedido e data: meus roteiros em c7f4d88. Tara e campos sem nome: só na conta direta de jtCadastros, jtTurno e jtOnde, não em roteiro",
+   "sugestao": "jtPrimeira tratar linha de lista (recs, banco) como uma coisa só; não registrar a tara que jtTaras vai resolver; dar nome aos campos que faltam em jtOnde"
   }
  ],
  "decisoes": [

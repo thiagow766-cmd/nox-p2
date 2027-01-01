@@ -1,0 +1,162 @@
+{
+ "nome": "Juiz: a data do turno é corrigida no app velho sem internet, e o PC atualiza",
+ "objetivo": "No app publicado, corrigir a data na Triagem leva os KG e a contagem do dia 14 para o dia 15. Ao atualizar, os do dia 14 não podem voltar e ficar contados nos dois dias. Rodar com --velha publicada.",
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 101.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 2,
+   "campo": "kg",
+   "valor": 102.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 3,
+   "campo": "kg",
+   "valor": 103.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 4,
+   "campo": "kg",
+   "valor": 104.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 5,
+   "campo": "kg",
+   "valor": 105.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 14,
+   "loja": 2,
+   "valor": 7
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "triagem"
+  },
+  {
+   "pc": "doca",
+   "faz": "focar",
+   "em": "#turno",
+   "nota": "chegar ao campo não é o que se testa"
+  },
+  {
+   "pc": "doca",
+   "faz": "digitar",
+   "texto": "12152026"
+  },
+  {
+   "pc": "doca",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const k=(d,l)=>(((expDia(d)||{}).L||{})[l]||{}).kg,c=d=>((((M.contagem||{})[d]||{}).lojas||{})['2']||{}).pal,x=[S.turno,...['14','15'].map(d=>d+': '+[1,2,3,4,5].map(l=>k('2026-12-'+d,l)||'-').join(' ')+' pal '+(c('2026-12-'+d)||'-'))].join(' | ');if(x!=='2026-12-15 | 14: - - - - - pal - | 15: 101.5 102.5 103.5 104.5 105.5 pal 7')throw new Error(x+' | Conferir '+(document.getElementById('nuvPede').hidden?'escondido':'à vista')+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+'] | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()",
+   "nota": "no app publicado tudo foi para o dia 15"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "doca",
+   "faz": "fechar"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "pc": "doca",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "doca",
+   "faz": "abrir",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const k=(d,l)=>(((expDia(d)||{}).L||{})[l]||{}).kg,c=d=>((((M.contagem||{})[d]||{}).lojas||{})['2']||{}).pal,x=[S.turno,...['14','15'].map(d=>d+': '+[1,2,3,4,5].map(l=>k('2026-12-'+d,l)||'-').join(' ')+' pal '+(c('2026-12-'+d)||'-'))].join(' | ');if(x!=='2026-12-15 | 14: - - - - - pal - | 15: 101.5 102.5 103.5 104.5 105.5 pal 7')throw new Error(x+' | Conferir '+(document.getElementById('nuvPede').hidden?'escondido':'à vista')+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+'] | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const k=(d,l)=>(((expDia(d)||{}).L||{})[l]||{}).kg,c=d=>((((M.contagem||{})[d]||{}).lojas||{})['2']||{}).pal,x=[S.turno,...['14','15'].map(d=>d+': '+[1,2,3,4,5].map(l=>k('2026-12-'+d,l)||'-').join(' ')+' pal '+(c('2026-12-'+d)||'-'))].join(' | ');if(x!=='2026-12-15 | 14: - - - - - pal - | 15: 101.5 102.5 103.5 104.5 105.5 pal 7')throw new Error(x+' | Conferir '+(document.getElementById('nuvPede').hidden?'escondido':'à vista')+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+'] | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}
