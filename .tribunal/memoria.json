@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T09:24:52.085Z",
+ "atualizado": "2027-01-01T09:39:15.694Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -28979,7 +28979,7 @@
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T07:54:39.491Z",
-   "atualizado": "2027-01-01T09:24:52.085Z",
+   "atualizado": "2027-01-01T09:38:12.016Z",
    "historico": [
     {
      "quando": "2027-01-01T07:54:39.491Z",
@@ -29016,6 +29016,12 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Regra invertida depois do veredito do Juiz: o apagado que volta do app antigo FICA e Conferir avisa (nada mais some calado); apagar de novo resolve. Consertados também, achados pela simulação nova (simvelho.cjs): peso corrigido voltava ao velho pelas mãos de outro PC novo; apagado voltava sem aviso quando outro PC novo devolvia; valor recusado ficava marcado como velho. Antes do conserto: 646 noites com erro em 2.000; agora 0 em 13.000. T-840, T-841 e T-845 a T-850 passam."
+    },
+    {
+     "quando": "2027-01-01T09:38:12.016Z",
+     "status": "corrigido",
+     "por": "claude",
+     "nota": "Correção da nota anterior: as noites simuladas sem erro eram 5.500 diferentes, não 13.000 (as sementes se repetiam de uma rodada para outra). A simulação não cobria listas; ver F-574."
     }
    ],
    "evidencia": ".tribunal/cenarios/C2-R02/apagado-nao-volta-com-pc-velho.json"
@@ -29040,6 +29046,35 @@
     }
    ],
    "evidencia": ".tribunal/cenarios/C2-R02/peso-no-instante-do-turno-novo.json"
+  },
+  {
+   "id": "F-574",
+   "tipo": "falha",
+   "tela": "contagem",
+   "titulo": "Caminhão da viagem e linha do frigorífico somem ou voltam ao valor velho quando um PC no app antigo grava no meio",
+   "severidade": "critica",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T09:31:14.725Z",
+   "atualizado": "2027-01-01T09:39:15.694Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T09:31:14.725Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T09:39:15.694Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Viagens e caminhões comparados por lugar; caminhão é uma peça só; correção feita depois de o app antigo gravar por cima vence o valor de antes. Roteiros: caminhao-limpo-e-mexido-ao-mesmo-tempo (falhava no 9dd0cae, passa agora) e caminhoes-com-pc-velho (passa nos dois: só regressão). Simulação em 5.200 noites novas: 1 com erro, com aviso."
+    }
+   ],
+   "evidencia": "simvelho.cjs com listas: 18 noites com erro em 2.500 antes, 1 em 2.500 depois (com aviso); testes F-574 em teste/testes.js. Nasceu do conserto do F-572, na branch de trabalho; não foi publicado. Dois pontos já existiam com todos os PCs novos: um PC limpa o caminhão e o outro troca a loja ao mesmo tempo, sobrava a loja sem placa."
   }
  ],
  "decisoes": [

@@ -1,0 +1,178 @@
+{
+ "nome": "Caminhões e frigorífico da Contagem com um PC no app publicado mandando tudo no meio",
+ "objetivo": "F-574. A sala manda o 2º caminhão e cai. A doca, no app publicado, não viu esse caminhão e manda o turno inteiro por cima. A mesa, no app novo, recebe do antigo e grava. A sala lança o 3º caminhão sem internet e volta. Nenhum caminhão pode sumir, e o recebido do frigorífico corrigido não volta ao valor velho. Rodar com --velha publicada.",
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  },
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cam",
+   "dia": 14,
+   "id": "CAM1",
+   "valor": "1 e 2"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "fech",
+   "dia": 14,
+   "id": "F1",
+   "valor": 11
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": false,
+   "nota": "a doca e a mesa param de ver o que os outros lançam"
+  },
+  {
+   "pc": "mesa",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cam",
+   "dia": 14,
+   "id": "CAM2",
+   "valor": "3 e 4"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "fech",
+   "dia": 14,
+   "id": "F1",
+   "valor": 12
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "sala",
+   "faz": "internet",
+   "ligada": false,
+   "nota": "a sala já mandou o CAM2 e agora cai também"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cam",
+   "dia": 14,
+   "id": "CAM3",
+   "valor": "5"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 14,
+   "loja": 5,
+   "valor": 4
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": true,
+   "nota": "o app antigo manda tudo, sem o CAM2"
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "pc": "mesa",
+   "faz": "internet",
+   "ligada": true,
+   "nota": "a mesa, no app novo, recebe do antigo"
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "fech",
+   "dia": 14,
+   "id": "F2",
+   "valor": 22
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "sala",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 9000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 12000,
+   "nota": "os três caminhões e a linha corrigida do frigorífico",
+   "js": "(()=>{const c=(M.contagem||{})['2026-12-14']||{},x='frig '+(c.fech||[]).filter(x=>x.reb).map(x=>x.id+'='+x.reb).sort().join(' ')+' cam '+(c.viagens||[]).flat().filter(x=>x&&(x.cam||x.lojas)).map(x=>(x.cam||'SEM PLACA')+'='+x.lojas).sort().join(' ');if(x!==\"frig F1=12 F2=22 cam CAM1=1 e 2 CAM2=3 e 4 CAM3=5\")throw new Error(x+' | '+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; '));return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "espera": 12000,
+   "nota": "os três caminhões e a linha corrigida do frigorífico",
+   "js": "(()=>{const c=(M.contagem||{})['2026-12-14']||{},x='frig '+(c.fech||[]).filter(x=>x.reb).map(x=>x.id+'='+x.reb).sort().join(' ')+' cam '+(c.viagens||[]).flat().filter(x=>x&&(x.cam||x.lojas)).map(x=>(x.cam||'SEM PLACA')+'='+x.lojas).sort().join(' ');if(x!==\"frig F1=12 F2=22 cam CAM1=1 e 2 CAM2=3 e 4 CAM3=5\")throw new Error(x+' | '+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; '));return true})()"
+  }
+ ]
+}

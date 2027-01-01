@@ -49,7 +49,8 @@ function jtUm(b, m, t, p, C) {
   }
   // o mesmo lugar com dois valores
   if (C.primeira) { const la = !jtIgual(t, b) || C.prefere === 'la'; C.disputas.push(la ? { p, ficou: t, saiu: m } : { p, ficou: m, saiu: t }); return la ? t : m; }   // não dá para saber qual é o mais novo: os dois valores vão para "Conferir"
-  if (!C.confia && C.temBase && jtIgual(m, b)) { if (C.velha) { C.perdeu++; return m; } if (C.antes && C.antes(p, t)) { C.disputas.push({ p, ficou: m, saiu: t, antigo: 2 }); return m; }   // o app antigo manda o turno inteiro a cada lançamento: o valor que já foi trocado não volta por cima da correção (F-549)
+  if (!C.confia && C.temBase && jtIgual(m, b)) { if (C.velha && C.comVelho && t !== undefined && C.antes && !C.antes(p, t) && !jtTemDentro(m, t, p)) { C.disputas.push({ p, ficou: t, saiu: m }); return t; }   // a versão é atrasada porque o app antigo gravou por cima, mas este valor é novo: alguém corrigiu depois (F-574)
+    if (C.velha) { C.perdeu++; return m; } if (C.antes && C.antes(p, t)) { C.disputas.push({ p, ficou: m, saiu: t, antigo: 2 }); return m; }   // o app antigo manda o turno inteiro a cada lançamento: o valor que já foi trocado não volta por cima da correção (F-549)
     C.disputas.push({ p, ficou: t, saiu: m, antigo: 1 }); return t; }   // app antigo gravou por cima: não dá para saber se a pessoa viu o valor de antes, então ele fica na lista
   if (C.temBase && C.antes && C.antes(p, t) && !C.antes(p, m)) { C.disputas.push({ p, ficou: m, saiu: t, antigo: 2 }); return m; }   // o da nuvem já foi trocado ou apagado antes, e o daqui é novo: o velho que voltou não vence a correção (F-572)
   const aqui = C.temBase ? C.velha && !C.confia : C.prefere === 'aqui'; if (C.temBase && !aqui) C.disputas.push({ p, ficou: t, saiu: m }); else { C.perdeu++; if (!C.temBase && C.sem) C.sem.push(aqui ? { p, ficou: m, saiu: t } : { p, ficou: t, saiu: m }); }   // F-565, F-570: sem base, nenhum dos dois some calado
@@ -157,23 +158,24 @@ function jtTirados(a, d, p, fn) {
 /** O app antigo gravou por cima, e a base passou a ser a versão dele. Onde o daqui é igual ao que a nuvem tinha antes dele (`a`), ninguém mexeu aqui: a base volta a ser aquele valor (F-572). Sem isso, este PC achava que tinha lançado de novo o que outro PC apagou. */
 function jtBaseDe(b, a, m, p) {
   if (a === undefined || m === undefined || m === b) return b;
-  if (!jtTemDentro(m, a, p)) return b === undefined && jtIgual(m, a) ? a : b;   // só onde a versão do velho não tem nada: o valor diferente dele este PC já viu e recusou
-  if (jtObj(m)) { const B = jtObj(b) ? b : {}; let r = B; for (const k of Object.keys(a)) { const x = B[k]; if (k === '__proto__' || m[k] === undefined || (x !== undefined && typeof x !== 'object')) continue; const v = jtBaseDe(x, a[k], m[k], p + '/' + k); if (v === x) continue; if (r === B) r = Object.assign({}, B); r[k] = v; } return r === B && b === undefined ? b : r; }
-  if (Array.isArray(b) && b.length === m.length && b.every((x, i) => jtIgual(x, m[i]))) return b; const L = jtLista(p); if (!L) return b;
+  if (!jtTemDentro(m, a, p)) return (b === undefined || b === '') && jtIgual(m, a) ? a : b;   // só onde a versão do velho não tem nada: o valor diferente dele este PC já viu e recusou
+  if (jtObj(m)) { const B = jtObj(b) ? b : {}; let r = B; for (const k of Object.keys(a)) { const x = B[k]; if (k === '__proto__' || m[k] === undefined || (x !== undefined && x !== '' && typeof x !== 'object')) continue; const v = jtBaseDe(x, a[k], m[k], p + '/' + k); if (v === x) continue; if (r === B) r = Object.assign({}, B); r[k] = v; } return r === B && b === undefined ? b : r; }
+  if (Array.isArray(b) && b.length === m.length && b.every((x, i) => jtIgual(x, m[i]))) return b; const L = jtLista(p); if (!L) { const Z = Array.isArray(b) ? b : []; return Array.from({ length: Math.max(Z.length, m.length) }, (_, i) => { const v = jtBaseDe(Z[i], a[i], m[i], p + '/' + i); return v === undefined ? (JT_VIAGENS.test(p) ? [] : {}) : v; }); }   // viagens e caminhões valem pelo lugar (F-574)
   const B = jtPorChave(Array.isArray(b) ? b : [], L[1]), D = jtPorChave(m, L[1]); jtPorChave(a, L[1]).forEach((x, k) => { const v = jtBaseDe(B.get(k), x, D.get(k), p + '/' + k); if (v !== undefined) B.set(k, v); }); return [...B.values()];
 }
 /** A versão que chegou não viu a última deste PC (`b`), só uma de antes (`a`). O que ninguém mexeu aqui desde `b` parte de `a`; o que foi trocado ou apagado aqui depois parte de `b`. */
 function jtBaseFora(b, a, m, p) {
   if (jtIgual(m, b)) return a; if (m === undefined || b === undefined || !jtTemDentro(m, b, p)) return b;
   if (jtObj(m)) { const A = jtObj(a) ? a : {}, r = {}; Object.keys(Object.assign({}, A, b)).forEach(k => { const v = k === '__proto__' ? undefined : jtBaseFora(b[k], A[k], m[k], p + '/' + k); if (v !== undefined) r[k] = v; }); return r; }
-  const L = jtLista(p); if (!L) return b; const A = jtPorChave(Array.isArray(a) ? a : [], L[1]), B = jtPorChave(b, L[1]), D = jtPorChave(m, L[1]), r = [];
+  const L = jtLista(p); if (!L) return m.map((x, i) => jtBaseFora(b[i], (Array.isArray(a) ? a : [])[i], x, p + '/' + i)).concat(b.slice(m.length));   // viagens e caminhões valem pelo lugar (F-574)
+  const A = jtPorChave(Array.isArray(a) ? a : [], L[1]), B = jtPorChave(b, L[1]), D = jtPorChave(m, L[1]), r = [];
   new Set([...A.keys(), ...B.keys()]).forEach(k => { const v = jtBaseFora(B.get(k), A.get(k), D.get(k), p + '/' + k); if (v !== undefined) r.push(v); }); return r;
 }
 /** De `a`, só o que continua igual ao que está neste PC (`m`). O que foi trocado, apagado ou lançado de novo aqui sai. */
 function jtSoIgual(a, m, p) {   // passa por tudo uma vez só e devolve o próprio `a` quando nada mudou: roda a cada envio
   if (a === m) return a; if (a === undefined || m === undefined || !jtTemDentro(m, a, p)) return jtIgual(a, m) ? a : undefined;
   if (jtObj(a)) { let r = a; for (const k of Object.keys(a)) { const x = a[k], y = m[k]; if (x === y) continue; const v = typeof x !== 'object' || x === null || k === '__proto__' ? undefined : jtSoIgual(x, y, p + '/' + k); if (v === x) continue; if (r === a) r = Object.assign({}, a); if (v === undefined) delete r[k]; else r[k] = v; } return r; }
-  if (a.length === m.length && a.every((x, i) => jtIgual(x, m[i]))) return a; const L = jtLista(p); if (!L) return undefined;
+  if (a.length === m.length && a.every((x, i) => jtIgual(x, m[i]))) return a; const L = jtLista(p); if (!L) return a.map((x, i) => jtSoIgual(x, m[i], p + '/' + i));
   const D = jtPorChave(m, L[1]), r = []; jtPorChave(a, L[1]).forEach((x, k) => { const v = jtSoIgual(x, D.get(k), p + '/' + k); if (v !== undefined) r.push(v); }); return r;
 }
 /** De que versão parte a junção, e se dá para confiar nela. B.tinha: o que este PC tinha igual a uma versão que os outros também viram, antes de mandar a dele ou de o app antigo gravar por cima. */
@@ -205,9 +207,19 @@ function jtLinhas(b, m, t, p, L, C) {
 const JT_VIAGENS = /^M\/contagem\/[^/]+\/viagens$/, JT_CAMINHOES = /^M\/contagem\/[^/]+\/viagens\/\d+$/;
 function jtViagens(b, m, t, p, C) { const r = []; for (let i = 0; i < Math.max(m.length, t.length); i++) { const v = jtUm(b[i], m[i], t[i], p + '/' + i, C); if (v !== undefined) r.push(v); } return r; }
 function jtCaminhoes(b, m, t, p, C) {
+  // quem pôs outro caminhão aqui pode não ter visto o deste PC, porque o app antigo gravou por cima: ficam os dois, e Conferir mostra
+  const semVer = i => !C.confia && C.temBase && C.comVelho && !(C.antes && C.antes(p + '/' + i + '/cam', t[i].cam));
+  const mudou = (x, y) => tem(x) && tem(y) && cam(x) !== cam(y) && String(x.lojas || '') !== String(y.lojas || ''), outro = i => tem(m[i]) && tem(t[i]) && !jtIgual(m[i], t[i]) && ((mudou(m[i], b[i]) && !jtIgual(t[i], b[i])) || (mudou(t[i], b[i]) && (!jtIgual(m[i], b[i]) || semVer(i))));   // um tirou o caminhão e pôs outro no lugar, o outro mexeu no que estava: são dois caminhões. Só a placa corrigida continua o mesmo
+  // um limpou o lugar e o outro mexeu no caminhão: fica o caminhão inteiro, não só o campo mexido (F-574)
+  const inteiro = i => { if (tem(m[i]) === tem(t[i])) return null; const x = tem(m[i]) ? m[i] : t[i], ja = k => !!C.antes && C.antes(p + '/' + i + '/' + k, x[k]); if (x === t[i] && x.cam && x.lojas && ja('cam') !== ja('lojas')) return x; if (!tem(b[i])) return tem(m[i]) ? x : null; if (jtIgual(x, b[i]) || (x === t[i] && !C.confia)) return null; C.disputas.push({ p: p + '/' + i + '/lojas', ficou: x.lojas, saiu: '' }); return x; };
   const r = [], sobra = [], tem = x => !!x && [x.cam, x.lojas].some(y => String(y || '').trim()), cam = x => String(x.cam || '').replace(/\W/g, '').toUpperCase();
-  for (let i = 0; i < Math.max(m.length, t.length); i++) { const novo = !tem(b[i]) && tem(m[i]) && tem(t[i]) && !jtIgual(m[i], t[i]) && !(cam(m[i]) && cam(m[i]) === cam(t[i])); if (novo) sobra.push(m[i]); const v = novo ? t[i] : jtUm(b[i], m[i], t[i], p + '/' + i, C); if (v !== undefined) r.push(v); }
-  sobra.filter(x => !r.some(y => jtIgual(x, y))).forEach(x => { const k = r.findIndex(y => !tem(y)); if (k >= 0) r[k] = x; else r.push(x); }); return r;
+  for (let i = 0; i < Math.max(m.length, t.length); i++) { const novo = !tem(b[i]) && tem(m[i]) && tem(t[i]) && !jtIgual(m[i], t[i]) && !(cam(m[i]) && cam(m[i]) === cam(t[i])) || outro(i); if (novo) { sobra.push(m[i]); if (tem(b[i]) && jtIgual(m[i], b[i])) C.disputas.push({ p: p + '/' + i + '/lojas', ficou: t[i].cam + ' e ' + m[i].cam, saiu: '' }); } if (novo && jtVeDeNovo(C)) jtVoltou(t[i], p + '/' + i, C); const v = novo ? t[i] : inteiro(i) || jtUm(b[i], m[i], t[i], p + '/' + i, C); if (v !== undefined) r.push(v); }
+  sobra.filter(x => !r.some(y => jtIgual(x, y))).forEach(x => { const k = r.findIndex(y => !tem(y)); if (k >= 0) r[k] = x; else r.push(x); });
+  // a junção não põe o mesmo caminhão duas vezes na viagem: fica o que mudou
+  const reps = L => { const n = {}; L.forEach(x => { if (tem(x) && cam(x)) n[cam(x)] = (n[cam(x)] || 0) + 1; }); return n; }, M = reps(m), T = reps(t), R = reps(r);
+  Object.keys(R).filter(k => R[k] > Math.max(M[k] || 0, T[k] || 0)).forEach(k => { const is = r.map((x, i) => i).filter(i => tem(r[i]) && cam(r[i]) === k), velho = x => b.some(y => jtIgual(x, y)) || (C.antes && is.some(i => C.antes(p + '/' + i + '/lojas', x.lojas))), sai = is.find(i => velho(r[i])), q = sai === undefined ? is[is.length - 1] : sai, fica = is.find(i => i !== q);
+    if (!jtIgual(r[q], r[fica])) C.disputas.push({ p: p + '/' + fica + '/lojas', ficou: r[fica].lojas, saiu: r[q].lojas }); r[q] = { cam: '', lojas: '' }; });
+  return r;
 }
 
 /* ---------- dias inteiros: o que nunca some em lote ---------- */
