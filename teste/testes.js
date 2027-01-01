@@ -307,9 +307,24 @@
       const novo = [a('DIEGO'), a('EDUARDO'), a('FABIO'), a('OTAVIO'), a('BRUNO'), a('ANDRE'), a('CARLOS')], velho = [b('DIEGO'), b('OTAVIO'), b('BRUNO'), b('ANDRE'), b('CARLOS')];
       M.div = [{ id: 'tn', loja: '1', turno: d, tipo: 'Quantidade', status: DIV_ACEITA, env: 10, rec: 8, un: 'un', dRec: d, sep: 'DIEGO' }]; const c = P(d), desc = [c('BRUNO'), c('DIEGO')];
       M.div = []; const meta = P(d, {})('ANDRE') - a('ANDRE'); M.ptsItem.cfg = { itSep: 0.2 }; const caro = P(d)('FABIO');
-      return igual([novo, velho, desc, Math.round(meta * 100) / 100, caro], [[1.7, 0.4, 0.3, 0.95, 0.5, 0.2, 0.22], [6, 6.5, 0, 2, 2.2], [-0.5, 1.4], 0.3, 0.5]); }
+      return igual([novo, velho, desc, Math.round(meta * 100) / 100, caro], [[1.7, 0.4, 0.3, 0.95, 0.5, 0.4, 0.22], [6, 6.5, 0, 2, 2.2], [-0.5, 1.4], 0.3, 0.5]); }
     finally { delete expM().dias[d]; delete expM().dias[v]; M.div = div0; M.contagem = ct0; if (g0) M.ptsItem = g0; else delete M.ptsItem; ptsAplicar(); }
   });
+  await caso('Pontos (01/01/2027): loja sem separador não dá ponto a outro, conferente do peso ganha só pelo lote pesado e perde na mesma proporção', () => {
+    const d = '2027-01-05', v = '2027-01-04', div0 = M.div, ct0 = M.contagem, g0 = M.ptsItem; M.contagem = {}; M.div = []; M.ptsItem = { desde: d };
+    const L = { '1': { pesos: 'ANDRE 4', cPeso: 'ANDRE', lotes: 4, kg: 80 }, '2': { sep: 'DIEGO 6', cPeso: 'ANDRE' }, '3': { sep: 'DIEGO 3', pesos: 'ANDRE 2', cPeso: 'ANDRE' }, '4': { sep: 'DIEGO 3, FULANO 3 + FULANO 3', pesos: 'ANDRE 2', cPeso: 'ANDRE', kg: 30 } };
+    [d, v].forEach(x => { expM().dias[x] = { L: JSON.parse(JSON.stringify(L)), pts: { pal: { '1': 13, '2': 8, '3': 5, '4': 8 }, it: { '1': [9, 4], '2': [6, 2], '3': [3, 2], '4': [6, 2] } } }; });
+    try { const q = x => Math.round(x * 100) / 100, R = pontosPeriodo([d], { semBonus: true }), a = n => R.L.find(p => p.nome === n) || {}, A = pontosPeriodo([v], { semBonus: true }), b = n => A.L.find(p => p.nome === n) || {};
+      // loja 1: só os 4 itens de peso são do ANDRE (4 de 13 pallets) · 2: o peso sem nome (2 de 8) não é do DIEGO · 3: nada pesado, 0 lote · 4: KG à mão vale os 2 de Pesos, e DIEGO tem 1,5 item (metade dos 3 juntos), e os 4,5 de quem é de fora da equipe não passam para ninguém
+      const pal = [q(a('ANDRE').sepPal), q(a('DIEGO').sepPal), a('ANDRE').confLotes, R.perdidos.map(x => x.l + ':' + q(x.pal)).join(' ')], soma = q(a('ANDRE').sepPal + a('DIEGO').sepPal + R.perdidos.reduce((s, x) => s + x.pal, 0)), velho = [q(b('ANDRE').sepPal), b('ANDRE').confLotes];
+      const antes = a('ANDRE').pontos; M.div = [{ id: 'tp', loja: '1', turno: d, tipo: 'Peso', status: DIV_ACEITA, env: 30, rec: 14, dRec: d, sep: '' }]; const k = pontosPeriodo([d], { semBonus: true }).L.find(p => p.nome === 'ANDRE') || {};
+      return igual([pal, soma, velho, q(a('ANDRE').dg.filter(x => x.c === 'lotes').reduce((s, x) => s + x.v, 0)), q(antes - k.pontos)], [[8, 10.5, 6, '1:9 2:2 4:4.5'], 34, [18.2, 8], 1.2, 3.2]); }   // 16 kg a menos: 2 + 2 passos de 0,6
+    finally { delete expM().dias[d]; delete expM().dias[v]; M.div = div0; M.contagem = ct0; if (g0) M.ptsItem = g0; else delete M.ptsItem; ptsAplicar(); } });
+  await caso('Conf. peso automático: quem pesou fica na loja mesmo saindo de Pesos (F-522); no dia da regra antiga sai, como antes', () => {
+    const g0 = M.ptsItem, a0 = expM().confAuto; M.ptsItem = { desde: '2027-01-05' }; expM().confAuto = 'ANDRE';
+    try { const f = (r, d) => { syncConfPeso(r, d); return r.cPeso || ''; };
+      return igual([f({ lotes: 3, kg: 50 }, '2027-01-05'), f({ lotes: 3, kg: 50, cPeso: 'ANDRE' }, '2027-01-04'), f({ cPeso: 'ANDRE' }, '2027-01-05'), f({ lotes: 3, cPeso: 'FABIO' }, '2027-01-05'), f({ pesos: 'FABIO 2' }, '2027-01-04')], ['ANDRE', '', '', 'FABIO', 'ANDRE']); }
+    finally { if (g0) M.ptsItem = g0; else delete M.ptsItem; expM().confAuto = a0; } });
   await caso('Pontos: quem está em vários grupos da mesma loja não multiplica os pallets (F-524), e o dia da regra antiga fica como estava', () => {
     const d = '2027-01-05', v = '2027-01-04', ct0 = M.contagem, g0 = M.ptsItem, div0 = M.div; M.contagem = {}; M.div = []; M.ptsItem = { desde: d };
     [d, v].forEach(x => { expM().dias[x] = { L: { '6': { sep: 'DIEGO 1 + DIEGO 1, EDUARDO 1 + DIEGO 1, BRUNO 1 + FABIO 6' } }, pts: { pal: { '6': 26 } } }; });

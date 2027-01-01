@@ -1,0 +1,102 @@
+{
+ "nome": "Lembrete da tara do palete ao gerar a memória, sem travar",
+ "objetivo": "F-490, resposta do dono de 01/01/2027: lembra quando falta a tara do palete; Enter continua, e dá para ir direto ao campo",
+ "tela": "#memoria",
+ "prep": [
+  "amostra",
+  {
+   "js": "S.peso={};const L=linhasPeso().flatMap(g=>g.linhas);window.__L=L;L.forEach((x,k)=>{S.peso[x.k]={H:+(x.pedKg+x.cxTot*(n_(x.J)+n_(x.K)*n_(x.L))+(k<3?0:30)).toFixed(3)};if(k>=3){S.peso[x.k].pal=[{o:'a',kg:30}];S.peso[x.k].M=30}});L.forEach(x=>{if(!(n_(x.J)>0)){S.peso[x.k].J=0.4;S.peso[x.k].H+=+(x.cxTot*0.4).toFixed(3)}});window.__g=0;const b0=baixarArquivo;baixarArquivo=async(...a)=>{window.__g++;return b0(...a)};mudou();desenhar()",
+   "nome": "43 lotes pesados, 3 sem a tara do palete"
+  }
+ ],
+ "passos": [
+  {
+   "js": "document.querySelector('[data-mc=pdf]').focus()",
+   "nome": "cursor no PDF das memórias"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "$('mbox').innerText"
+  },
+  {
+   "conferir": {
+    "js": "/Lembrete: tara do palete/.test($('mbox').innerText)&&/3 lotes estão sem a tara do palete/.test($('mbox').innerText)&&document.activeElement.textContent==='Gerar'&&__g===0"
+   }
+  },
+  {
+   "foto": "lembrete"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "conferir": {
+    "js": "__g===1&&$('modal').hidden&&!!S.mcTs"
+   }
+  },
+  {
+   "js": "document.querySelector('[data-mc=nota]').focus()",
+   "nome": "cursor no resumo para nota"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.textContent==='Voltar e marcar a tara'"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "conferir": {
+    "js": "location.hash==='#peso'&&$('modal').hidden&&document.activeElement.dataset.col==='M'&&document.activeElement.dataset.pk===__L[0].k&&__g===1"
+   }
+  },
+  {
+   "js": "__L.slice(0,3).forEach(x=>{S.peso[x.k].pal=[{o:'a',kg:30}];S.peso[x.k].M=30;S.peso[x.k].H+=30});mudou();location.hash='#memoria'",
+   "nome": "tara marcada nos 3"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "js": "document.querySelector('[data-mc=nota]').focus()",
+   "nome": "gerar de novo"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&__g===2"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

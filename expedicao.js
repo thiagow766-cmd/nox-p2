@@ -44,10 +44,11 @@ function normLanc(v, conf) {
 function expDia(d, criar) { const E = expM(); if (!E.dias[d] && criar) E.dias[d] = { L: {} }; return E.dias[d]; }
 function expLinha(dia, l) { return (dia && dia.L[l]) || {}; }
 /** CONF. PESO confere a coluna PESOS (quem separou o peso é outra coisa). O conferente automático (CONFIG) entra
-    quando PESOS tem alguém e CONF. PESO está vazio; sai se PESOS ficou vazio e ele era o único. */
-function syncConfPeso(r) {
+    quando PESOS tem alguém e CONF. PESO está vazio; sai se PESOS ficou vazio e ele era o único.
+    Na regra por item, loja com lote pesado conta como PESOS preenchido: quem conferiu não perde os lotes porque não separou (F-522, 01/01/2027). */
+function syncConfPeso(r, d) {
   const auto = normE(expM().confAuto); if (!auto) return;
-  const tem = lerCelula(r.pesos).nomes.length > 0, lista = lerConf(r.cPeso);
+  const tem = lerCelula(r.pesos).nomes.length > 0 || (!!d && ptsNova(d) && n_(r.lotes) > 0), lista = lerConf(r.cPeso);
   if (tem && !lista.length) r.cPeso = auto;
   if (!tem && lista.length === 1 && lista[0] === auto) r.cPeso = '';
 }
@@ -132,7 +133,7 @@ function syncExpTurno() {
     const novo = { sep: p.sepTxt || '', atac: p.atacTxt || '', pesos: p.pesosTxt || '', cUni: p.cUniTxt || '', cTot: p.cTotTxt || '', kg: p.kg ? Math.round(p.kg * 1000) / 1000 : '' };
     ['sep', 'atac', 'pesos', 'cUni', 'cTot'].forEach(k => { const atual = normE(r[k] || ''); if (!atual || (!fech && atual === normE(a[k] || ''))) { if (normE(novo[k]) !== atual) { if (novo[k]) r[k] = novo[k]; else delete r[k]; n++; } a[k] = novo[k]; } });
     if (!a.apagado && (vaz(r.kg) || (!fech && r.kg === a.kg))) { if (r.kg !== novo.kg) { if (novo.kg !== '') { r.kg = novo.kg; r.lotes = p.lotes || 0; r.arqs = [p.arq]; r.nota = p.arq + '\n' + (p.linhas || []).join('\n'); } else { delete r.kg; delete r.lotes; delete r.arqs; delete r.nota; } n++; } a.kg = novo.kg; }
-    syncConfPeso(r);
+    syncConfPeso(r, d);
     if (!Object.keys(r).length) delete dia.L[l]; if (!Object.values(a).some(v => v !== '' && v !== undefined)) delete A[l]; });
   if (!Object.keys(A).length) delete dia.auto;
   // pallets por loja (amarração), quem desceu e pesos autorizados — base dos pontos
@@ -170,7 +171,7 @@ function limparAutoDia(d) {
     [...new Set(Object.keys(dia.auto || {}).concat(Object.keys(X.auto || {})))].forEach(l => { const a = (dia.auto || {})[l] || {}, r = dia.L[l] = dia.L[l] || {}, x = X.L[l] || {};
       CEL_AUTO.forEach(k => { if (normE(r[k] || '') === normE(a[k] || '')) volta(r, x, k); });
       if (vaz(r.kg) ? !a.apagado : r.kg === a.kg) KG_AUTO.forEach(k => volta(r, x, k));
-      syncConfPeso(r); if (!r.cPeso) volta(r, x, 'cPeso'); if (!Object.keys(r).length) delete dia.L[l]; });
+      syncConfPeso(r, d); if (!r.cPeso) volta(r, x, 'cPeso'); if (!Object.keys(r).length) delete dia.L[l]; });
     DIA_AUTO.forEach(k => volta(dia, X, k)); if (X.mem) { M.memHist = M.memHist || {}; M.memHist[d] = JSON.parse(JSON.stringify(X.mem)); } else if (M.memHist) delete M.memHist[d];
     return;
   }
@@ -178,7 +179,7 @@ function limparAutoDia(d) {
   Object.keys(dia.auto || {}).forEach(l => { const a = dia.auto[l], r = dia.L[l]; if (!r) return;
     CEL_AUTO.forEach(k => { if (r[k] && normE(r[k]) === normE(a[k] || '')) delete r[k]; });
     if (!vaz(r.kg) && r.kg === a.kg) KG_AUTO.forEach(k => { delete r[k]; });
-    syncConfPeso(r); if (!r.cPeso) delete r.cPeso; if (!Object.keys(r).length) delete dia.L[l]; });
+    syncConfPeso(r, d); if (!r.cPeso) delete r.cPeso; if (!Object.keys(r).length) delete dia.L[l]; });
   DIA_AUTO.forEach(k => { delete dia[k]; });
 }
 /* ---------- corrigir a data do Turno leva junto o que a equipe lançou no dia errado (pedido do dono, 26/12: F-387, F-410, F-426) ----------
@@ -267,7 +268,7 @@ function levarDoTurno(era, v, X, tinha, volta, R) {
     const sai = k => { if (x[k] === undefined) delete r[k]; else r[k] = JSON.parse(JSON.stringify(x[k])); };
     Object.keys(o).forEach(k => { if (KG_AUTO.indexOf(k) >= 0) { kg = true; return; } if (!vaz(p[k])) { if (normE(p[k]) !== normE(o[k])) ficou++; else sai(k); return; } p[k] = o[k]; sai(k); });
     if (kg) { if (!vaz(p.kg)) { if (p.kg !== o.kg) ficou++; else KG_AUTO.forEach(sai); } else KG_AUTO.forEach(k => { if (o[k] !== undefined) p[k] = o[k]; else delete p[k]; sai(k); }); }
-    [r, p].forEach(y => { syncConfPeso(y); if (!y.cPeso) delete y.cPeso; }); if (!Object.keys(r).length) delete de.L[l]; if (!Object.keys(p).length) delete para.L[l]; });
+    [[r, era], [p, v]].forEach(([y, dy]) => { syncConfPeso(y, dy); if (!y.cPeso) delete y.cPeso; }); if (!Object.keys(r).length) delete de.L[l]; if (!Object.keys(p).length) delete para.L[l]; });
   X.apagado.forEach(l => { if (!vaz((para.L[l] || {}).kg)) return; para.auto = para.auto || {}; para.auto[l] = Object.assign({}, para.auto[l], { apagado: true }); });   // o KG apagado à mão continua apagado
   Object.keys(X.rend).forEach(id => { para.rend = para.rend || {}; para.rend[id] = X.rend[id]; delete de.rend[id]; });
   if (de.rend && !Object.keys(de.rend).length) delete de.rend;
@@ -298,7 +299,7 @@ function iguaisQueFicam(d) {
 /** Deixa o lugar q do dia d como o retrato T tinha (tira = esvazia o lugar). */
 function porLugar(d, q, T, tira) {
   const [p, x, y] = q.split('|'), tc = (T || {}).cont || {}, poe = (o, k, v) => { if (tira || v === undefined) delete o[k]; else o[k] = copia(v); };
-  if (p === 'L' || p === 'K') { const dia = expDia(d, true), r = dia.L[x] = dia.L[x] || {}, de = ((T || {}).L || {})[x] || {}; (p === 'K' ? KG_AUTO : [y]).forEach(k => poe(r, k, de[k])); syncConfPeso(r); if (!r.cPeso) delete r.cPeso; if (!Object.keys(r).length) delete dia.L[x]; return; }
+  if (p === 'L' || p === 'K') { const dia = expDia(d, true), r = dia.L[x] = dia.L[x] || {}, de = ((T || {}).L || {})[x] || {}; (p === 'K' ? KG_AUTO : [y]).forEach(k => poe(r, k, de[k])); syncConfPeso(r, d); if (!r.cPeso) delete r.cPeso; if (!Object.keys(r).length) delete dia.L[x]; return; }
   const c = contDia(d, true); if (p === 'P') poe(c.lojas, x, (tc.lojas || {})[x]); else if (p === 'C') poe(c, 'confCracha', tc.confCracha);
   else if (p === 'V') { while (c.viagens.length <= x) c.viagens.push([]); while (c.viagens[x].length <= y) c.viagens[x].push(VAZIO_CAM()); c.viagens[x][y] = (!tira && copia(camEm(tc, x, y))) || VAZIO_CAM(); }
   else if (p === 'F') { const L = c.fech = c.fech || [], k = L.findIndex(f => f.id === x), e = fechDe(tc.fech, x); if (tira) { if (k >= 0) L.splice(k, 1); } else if (k >= 0) fechPoe(L[k], e); else L.splice(Math.min(tc.fech.indexOf(e), L.length), 0, fechPoe({ id: x }, e)); if (!L.length) delete c.fech; }
@@ -613,7 +614,7 @@ function gravarCel(d, l, k, v) {
   const dia = expDia(d, true), r = dia.L[l] = dia.L[l] || {};
   v = normLanc(v, EXP_CONF.indexOf(k) >= 0);
   if (v) r[k] = v; else delete r[k]; mexiNoDia(d, 'L|' + l + '|' + k);
-  if (k === 'pesos') syncConfPeso(r);
+  if (k === 'pesos') syncConfPeso(r, d);
   if (!Object.keys(r).length) delete dia.L[l];
   salvar();
 }
@@ -822,7 +823,7 @@ $('v-expedicao').addEventListener('click', async e => {
       const antes = {}; Object.keys(kgL).forEach(l => { const r0 = expLinha(expDia(expData), l); antes[l] = { pesos: normE(r0.pesos), lotes: r0.lotes || 0 }; });
       const res = lancarKg(expData, kgL, modo), dia = expDia(expData, true); let ns = 0, np = 0;
       if (quemPesa) Object.keys(kgL).forEach(l => { const r = dia.L[l]; if (!r || !r.lotes) return; const a = antes[l];
-        if (!a.pesos || a.pesos === quemPesa + ' ' + a.lotes) { const novo = quemPesa + ' ' + r.lotes; if (normE(r.pesos) !== novo) { r.pesos = novo; syncConfPeso(r); np++; } } });
+        if (!a.pesos || a.pesos === quemPesa + ' ' + a.lotes) { const novo = quemPesa + ' ' + r.lotes; if (normE(r.pesos) !== novo) { r.pesos = novo; syncConfPeso(r, expData); np++; } } });
       ordL(P).forEach(l => { const p = P[l]; if (!p.colab) return; const nomes = lerConf(normLanc(p.colab, true)); if (!nomes.length) return; const r = dia.L[l] = dia.L[l] || {};
         if (!r.sep && p.nU) { r.sep = nomes.map(n => n + ' ' + p.nU).join(', '); ns++; } if (!r.atac && p.nA) r.atac = nomes.map(n => n + ' ' + p.nA).join(', '); });
       salvar(); desenhar(); aviso(resumoLanc(res) + (np ? ' Pesos preenchido em ' + np + ' loja(s).' : '') + (ns ? ' Separador preenchido em ' + ns + ' loja(s).' : '')); }, Object.keys(kgL)); return; }

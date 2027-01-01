@@ -316,13 +316,24 @@ $('exemplo').addEventListener('click', () => {
   };
   if (S.recs.length) janela('Trocar pelo pedido de exemplo?', '<p>O dia atual (' + S.recs.length + ' linhas de pedido) vai ser substituído pelo exemplo, sem ir para o histórico. Os cadastros (banco de tara, paletização, médias) continuam.</p>', [['Usar o exemplo', 'pri', r], ['Cancelar', '', null]], 1); else r();
 });
+/** Lojas do turno sem quem separou: { u: unidades, p: peso }. Olha a Expedição, que junta o marcado na Separação e o digitado lá (dono, 01/01/2027). */
+function semSeparador() {
+  const o = { u: [], p: [] }; if (!S.turno) return o; syncExpTurno(); const dia = expDia(S.turno), tem = (l, K) => K.some(k => lerCelula(expLinha(dia, l)[k]).nomes.length);
+  dadosSeparacao().forEach(g => { if (g.U.length + g.A.length + g.F.length && !tem(g.loja, ['sep', 'atac', 'fifo'])) o.u.push(g.loja); if (g.nP && !tem(g.loja, ['pesos'])) o.p.push(g.loja); }); return o;
+}
+/** Aviso na hora de fechar o turno: a parte sem nome não dá ponto a ninguém (dono, 01/01/2027; F-521). */
+function semSeparadorHtml() {
+  let F; try { F = semSeparador(); } catch (e) { console.error(e); return ''; } if (!F.u.length && !F.p.length) return '';
+  const lj = L => (L.length > 1 ? 'lojas ' : 'loja ') + L.join(', ');
+  return '<p class="msg bad" id="ndSemSep"><b>Falta anotar quem separou:</b> ' + esc([F.u.length ? lj(F.u) : '', F.p.length ? 'peso: ' + lj(F.p) : ''].filter(Boolean).join(' · ')) + '. Os pontos dessa parte não vão para ninguém. <a href="#separacao" data-ckir="1">Anotar agora</a></p>';
+}
 /** Checklist do fim do turno (14/12): o que ainda falta antes do Novo dia. [{ok, txt, v (tela)}] */
 function checklistTurno() {
   const C = [], add = (ok, txt, v) => C.push({ ok, txt, v }); let T = []; try { T = itens(); } catch (e) {}
   const sc = T.filter(i => !i.tipo), cl = sc.length; add(!cl, cl ? cl + ' produto(s) ainda a classificar — ficaram de fora da Folha de separação: ' + sc.slice(0, 6).map(i => i.prod).join(', ') + (cl > 6 ? ' e mais ' + (cl - 6) : '') : 'Todos os produtos classificados', 'triagem');
   try { const P = pesoPreenchido(), sp = Object.values(P.semPeso).reduce((a, b) => a + b, 0), tem = P.lojas.length || sp;
     if (tem) { add(!sp, sp ? sp + ' linha(s) da pesagem sem peso bruto' : 'Pesagem completa', 'peso'); add(!!S.mcTs && !memoriaVelha(), memoriaVelha() ? 'A pesagem mudou depois da memória gerada em ' + S.mcTs + ': gere de novo' : S.mcTs ? 'Memória de cálculo gerada (' + S.mcTs + ')' : 'Memória de cálculo ainda não gerada (PDF ou Word)', 'memoria'); } } catch (e) {}
-  try { const D = dadosSeparacao(), semU = D.filter(g => g.U.length && !equipeSep(g.loja, 'u').length).map(g => g.loja), semP = D.filter(g => g.P.length && !equipeSep(g.loja, 'p').length).map(g => g.loja);
+  try { const F = semSeparador(), semU = F.u, semP = F.p;
     add(!semU.length && !semP.length, semU.length || semP.length ? 'Sem “quem separou”: ' + [semU.length ? 'loja ' + semU.join(', ') : '', semP.length ? 'peso da loja ' + semP.join(', ') : ''].filter(Boolean).join(' · ') : 'Quem separou cada loja anotado', 'separacao'); } catch (e) {}
   const emp = empConta(), sem = emp.tot - emp.ok - emp.mais;
   if (emp.tot) add(emp.ok >= emp.tot, emp.ok >= emp.tot ? 'Quem desceu anotado em todos os produtos' : [sem ? sem + ' produto(s) sem “quem desceu” no Empilhador' : '', emp.mais ? emp.mais + ' produto(s) com pedido maior do que o que desceu' : ''].filter(Boolean).join(' · '), 'empilhador');
@@ -349,7 +360,7 @@ $('novodia').addEventListener('click', () => {
   if (al.length) bts.push(['Novo dia e trocar as ' + al.length + ' que mudaram', '', () => fim(true)]);
   bts.push(['Cancelar', '', null]);
   const CK = checklistTurno(), pend = CK.filter(c => !c.ok).length; if (pend) bts[0][0] = bts[0][0].replace('Novo dia', 'Novo dia mesmo assim');
-  janela('Começar um novo dia?', checklistHtml(CK) + '<p>O resumo do dia ' + turnoBR() + ' vai para o <b>Histórico de dias</b>, e pedidos, triagem, pesagem e conferências são limpos.</p><p>Ficam guardados: tipo de cada produto, amarração, Un/cx, kg/cx, banco de tara, paletização e médias.</p>' + med + '<p class="hint">Dica: antes, baixe os PDFs que ainda precisar.</p>', bts, bts.length - 1);   // cursor no Cancelar (18/12): Enter duas vezes não começa o dia novo sem querer
+  janela('Começar um novo dia?', semSeparadorHtml() + checklistHtml(CK) + '<p>O resumo do dia ' + turnoBR() + ' vai para o <b>Histórico de dias</b>, e pedidos, triagem, pesagem e conferências são limpos.</p><p>Ficam guardados: tipo de cada produto, amarração, Un/cx, kg/cx, banco de tara, paletização e médias.</p>' + med + '<p class="hint">Dica: antes, baixe os PDFs que ainda precisar.</p>', bts, bts.length - 1);   // cursor no Cancelar (18/12): Enter duas vezes não começa o dia novo sem querer
 });
 const mudTxt = mud => '<p>' + mud.slice(0, 8).map(m => 'Loja ' + esc(m.r.dest) + ' · ' + esc(m.r.prod) + ': ' + nf(m.r.qPed) + ' → <b>' + nf(m.para) + '</b>').join('<br>') + (mud.length > 8 ? '<br>…' : '') + '</p>';
 /** Importa PDFs: pré-transferência do Bluesoft ou pedido de compra de atacado (reconhece sozinho). */

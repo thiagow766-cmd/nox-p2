@@ -1,11 +1,11 @@
 {
  "nome": "SEVERO confere os pontos: loja sem separador anotado",
- "objetivo": "Regra por item (D-038): quanto o conferente do peso ganha com e sem os separadores anotados, com e sem peso; conta à mão no relatório",
+ "objetivo": "Regra por item (D-038): quanto o conferente do peso ganha com e sem os separadores anotados, com e sem peso; conta à mão no relatório. Números novos desde 01/01/2027 (F-521, F-509, F-522 e lote em dobro)",
  "tela": "#separacao",
  "prep": [
   "amostra",
   {
-   "js": "expM().equipe=['SEVERO','IRIS','RAMIRO','CELINA','NEUSA','ODAIR'];expM().confAuto='SEVERO';S.colab={};S.colabP={};S.sepq={};S.confT={};S.desceu={};S.peso={};expM().dias={};mudou();syncExpTurno();salvar();window.__at=()=>{mudou();syncExpTurno()};window.__q=n=>pontosPeriodo([S.turno]).L.find(p=>p.nome===n)||{pontos:0,dg:[]};window.__c=(n,c)=>+__q(n).dg.filter(x=>c.test(x.t)).reduce((a,x)=>a+x.v,0).toFixed(3);window.__res=()=>JSON.stringify(pontosPeriodo([S.turno]).L.map(p=>p.nome+' '+p.pontos+' (itens '+(p.sepIt*0.1).toFixed(2)+', pallets '+(p.sepPal*0.1).toFixed(2)+', lotes '+(p.confLotes*0.1).toFixed(2)+')'))+' perdidos '+pontosPeriodo([S.turno]).perdidos.map(x=>x.l+':'+x.pal).join(' ');window.__L=()=>linhasPeso().flatMap(g=>g.linhas);window.__pesa=x=>{S.peso[x.k]={H:+(x.pedKg+x.cxTot*(n_(x.J)+n_(x.K)*n_(x.L))).toFixed(3)}}",
+   "js": "expM().equipe=['SEVERO','IRIS','RAMIRO','CELINA','NEUSA','ODAIR'];expM().confAuto='SEVERO';S.colab={};S.colabP={};S.sepq={};S.confT={};S.desceu={};S.peso={};expM().dias={};mudou();syncExpTurno();salvar();window.__at=()=>{mudou();syncExpTurno()};window.__q=n=>pontosPeriodo([S.turno]).L.find(p=>p.nome===n)||{pontos:0,dg:[]};window.__c=(n,c)=>+__q(n).dg.filter(x=>c.test(x.t)).reduce((a,x)=>a+x.v,0).toFixed(3);window.__res=()=>JSON.stringify(pontosPeriodo([S.turno]).L.map(p=>p.nome+' '+p.pontos+' (itens '+(p.sepIt*0.1).toFixed(2)+', pallets '+(p.sepPal*0.1).toFixed(2)+', lotes '+(p.confLotes*0.2).toFixed(2)+')'))+' perdidos '+pontosPeriodo([S.turno]).perdidos.map(x=>x.l+':'+x.pal).join(' ');window.__L=()=>linhasPeso().flatMap(g=>g.linhas);window.__pesa=x=>{S.peso[x.k]={H:+(x.pedKg+x.cxTot*(n_(x.J)+n_(x.K)*n_(x.L))).toFixed(3)}}",
    "nome": "equipe inventada, SEVERO é o conferente automático de Pesos"
   }
  ],
@@ -19,19 +19,19 @@
   },
   {
    "conferir": {
-    "js": "__q('SEVERO').pontos===13.9&&__L().every(x=>!lotePesado(x))"
+    "js": "__q('SEVERO').pontos===5.9&&__L().every(x=>!lotePesado(x))"
    }
   },
   {
    "js": "__pesa(__L().find(x=>x.loja==='6'));__at()",
-   "nome": "B: SEVERO pesa só 1 lote da loja 6 (4 lotes): 3 lotes a menos"
+   "nome": "B: SEVERO pesa só 1 lote da loja 6: ganha 1 lote"
   },
   {
    "mostrar": "__res()"
   },
   {
    "conferir": {
-    "js": "__q('SEVERO').pontos===13.6"
+    "js": "__q('SEVERO').pontos===6.1"
    }
   },
   {
@@ -43,7 +43,7 @@
   },
   {
    "conferir": {
-    "js": "__L().length===43&&__L().every(lotePesado)&&__q('SEVERO').pontos===13.9"
+    "js": "__L().length===43&&__L().every(lotePesado)&&__q('SEVERO').pontos===14.5"
    }
   },
   {
@@ -55,7 +55,7 @@
   },
   {
    "conferir": {
-    "js": "Math.abs(__q('SEVERO').pontos-10.2)<0.011"
+    "js": "__q('SEVERO').pontos===14.5&&!pontosPeriodo([S.turno]).perdidos.length"
    }
   },
   {
@@ -67,7 +67,7 @@
   },
   {
    "conferir": {
-    "js": "__q('SEVERO').pontos===4.3"
+    "js": "__q('SEVERO').pontos===8.6"
    }
   },
   {
@@ -79,7 +79,7 @@
   },
   {
    "conferir": {
-    "js": "__q('SEVERO').pontos===4.3"
+    "js": "__q('SEVERO').pontos===8.6"
    }
   },
   {
@@ -91,7 +91,7 @@
   },
   {
    "conferir": {
-    "js": "__c('SEVERO',/pallet/)>0"
+    "js": "__q('SEVERO').pontos===14.5&&pontosPeriodo([S.turno]).perdidos.map(x=>x.l).sort().join()==='20,21,29,31'"
    }
   },
   {

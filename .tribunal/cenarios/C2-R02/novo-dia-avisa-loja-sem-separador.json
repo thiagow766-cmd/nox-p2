@@ -1,0 +1,110 @@
+{
+ "nome": "Novo dia avisa as lojas sem quem separou e leva para anotar",
+ "objetivo": "Resposta do dono de 01/01/2027: a loja sem separador anotado não dá ponto a outra pessoa, e o aviso aparece na hora de fechar o turno",
+ "tela": "#triagem",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=['SEVERO','IRIS','RAMIRO','CELINA','NEUSA','ODAIR'];expM().confAuto='SEVERO';S.colab={};S.colabP={};S.sepq={};S.peso={};expM().dias={};['1','2','3','6','7','8','12','15','20'].forEach(l=>{S.colab[l]='IRIS'});S.colabP['3']='—';mudou();syncExpTurno();expM().dias[S.turno].L['21']=Object.assign(expM().dias[S.turno].L['21']||{},{sep:'RAMIRO 9'});salvar();desenhar();document.activeElement.blur()",
+   "nome": "9 lojas anotadas na Separação, a 21 digitada na Expedição, 29 e 31 sem ninguém, e o peso da loja 3 sem ninguém"
+  }
+ ],
+ "passos": [
+  {
+   "js": "$('novodia').focus()",
+   "nome": "cursor no Novo dia"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const t=($('ndSemSep')||{}).innerText||'';return /Falta anotar quem separou:/.test(t)&&/lojas 29, 31 · peso: loja 3\\./.test(t)&&/não vão para ninguém/.test(t)&&!/21/.test(t)||t})()"
+   }
+  },
+  {
+   "foto": "novo-dia"
+  },
+  {
+   "conferir": {
+    "js": "/Cancelar/.test(document.activeElement.textContent)"
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "conferir": {
+    "js": "[...document.querySelectorAll('#mbox a[data-ckir]')].some(a=>a===document.activeElement)||document.activeElement.textContent"
+   }
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "js": "$('novodia').focus()",
+   "nome": "de novo no Novo dia"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.closest('#ndSemSep')?true:document.activeElement.textContent"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "location.hash==='#separacao'&&$('modal').hidden&&S.recs.length>0"
+   }
+  },
+  {
+   "js": "['29','31'].forEach(l=>{S.colab[l]='CELINA'});S.colabP['3']='NEUSA';mudou();syncExpTurno();location.hash='#triagem'",
+   "nome": "anotado: o aviso some"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "js": "$('novodia').focus()",
+   "nome": "cursor no Novo dia"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "conferir": {
+    "js": "!$('ndSemSep')&&/Quem separou cada loja anotado/.test($('mbox').innerText)"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

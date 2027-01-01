@@ -1,0 +1,99 @@
+{
+ "nome": "Conf. peso de quem pesou fica nos outros PCs",
+ "objetivo": "F-522: loja pesada, com o nome automático tirado de Pesos. Quem pesou continua em Conf. peso em todos os PCs, e eles não ficam regravando um por cima do outro",
+ "pcs": {
+  "sala": {},
+  "doca": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "nota": "loja 3 pesada, e o nome automático tirado de Pesos",
+   "js": "(()=>{const L=linhasPeso().flatMap(g=>g.linhas).filter(x=>x.loja==='3');if(!L.length)throw new Error('sem peso na loja 3');expM().confAuto=expM().equipe[0];L.forEach(x=>{S.peso[x.k]={H:+(x.pedKg+x.cxTot*(n_(x.J)+n_(x.K)*n_(x.L))+30).toFixed(3),pal:[{o:'a',kg:30}],M:30}});S.colabP=Object.assign({},S.colabP,{3:'—'});mudou();syncExpTurno();salvarJa();return expLinha(expDia(S.turno),'3').lotes>0})()"
+  },
+  {
+   "faz": "esperar",
+   "ms": 9000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 15000,
+   "nota": "quem pesou continua em Conf. peso",
+   "js": "(()=>{const r=expLinha(expDia(S.turno),'3');if(!(r.lotes>0)||r.pesos||r.cPeso!==normE(expM().confAuto))return JSON.stringify([r.lotes,r.pesos,r.cPeso]);return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "espera": 20000,
+   "js": "(()=>{const r=expLinha(expDia(S.turno),'3');if(!(r.lotes>0)||r.pesos||r.cPeso!==normE(expM().confAuto))return JSON.stringify([r.lotes,r.pesos,r.cPeso]);return true})()"
+  },
+  {
+   "faz": "trafego"
+  },
+  {
+   "faz": "esperar",
+   "ms": 30000
+  },
+  {
+   "faz": "trafego"
+  },
+  {
+   "faz": "gravacoes"
+  },
+  {
+   "faz": "esperar",
+   "ms": 12000
+  },
+  {
+   "faz": "gravacoes",
+   "max": 1,
+   "nota": "parado, ninguém fica regravando"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "espera": 5000,
+   "js": "(()=>{const r=expLinha(expDia(S.turno),'3');if(!(r.lotes>0)||r.pesos||r.cPeso!==normE(expM().confAuto))return JSON.stringify([r.lotes,r.pesos,r.cPeso]);return true})()"
+  },
+  {
+   "faz": "nadaSumiu"
+  }
+ ]
+}
