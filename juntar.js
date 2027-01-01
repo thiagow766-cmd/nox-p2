@@ -32,6 +32,15 @@ const jtLista = p => JT_LISTAS.find(x => x[0].test(p));
 /** Linhas com chave; repetida ganha um número (duas linhas iguais continuam duas). */
 function jtPorChave(L, fn) { const o = new Map(), n = {}; (L || []).forEach(x => { const k = String(fn(x)), i = n[k] = (n[k] || 0) + 1; o.set(i > 1 ? k + '#' + i : k, x); }); return o; }
 
+/** Põe em `a` o conteúdo de `b` sem trocar os objetos. Uma janela aberta segura os dados de quando abriu: com objetos novos, o que ela salvasse depois cairia fora do app e sumiria sem aviso (F-584). Linha de lista é achada pela chave dela, não pela posição. `b` tem de ser uma cópia que ninguém mais usa. */
+function jtNoLugar(a, b, p) {
+  if (Array.isArray(a) && Array.isArray(b)) { const l = jtLista(p), N = [], A = l ? jtPorChave(a, l[1]) : null;
+    if (l) jtPorChave(b, l[1]).forEach((x, k) => N.push(A.has(k) ? jtNoLugar(A.get(k), x, p + '/' + k) : x)); else b.forEach((x, i) => N.push(i < a.length ? jtNoLugar(a[i], x, p + '/' + i) : x));
+    a.length = 0; N.forEach(x => a.push(x)); return a; }
+  if (jtObj(a) && jtObj(b)) { const era = Object.assign({}, a); Object.keys(a).forEach(k => { delete a[k]; }); Object.keys(b).forEach(k => { a[k] = jtNoLugar(era[k], b[k], p + '/' + k); }); return a; }
+  return b;
+}
+
 /** C: { confia: a versão da nuvem descende da base; temBase; velha: a da nuvem está atrasada; prefere: 'aqui' | 'la' (sem base); disputas: [], perdeu: 0; primeira: este PC acabou de sair do app antigo (faltam: quantos lugares da nuvem não estão aqui) } */
 function jtUm(b, m, t, p, C) {
   if (jtIgual(m, t)) return m;
@@ -372,10 +381,16 @@ const JT_EXP = { sep: 'Separador', atac: 'Atacado', fifo: 'FIFO', pesos: 'Pesos'
 /** S.quem: 'ns|cod|loja' (saiu da loja) · 'tipo|cod' (não separar hoje) · 'af|pedido|k|loja' (atacado). */
 function jtOndeQuem(b) { const [t, c, l, l2] = String(b || '').split('|'), i = t !== 'af' && typeof itens === 'function' ? itens(true).find(x => x.cod === c) : null, prod = i ? i.prod : 'produto ' + codTela(c || '');
   return t === 'ns' ? 'Loja ' + l + ', por que ' + prod + ' saiu' : t === 'af' ? 'Atacado, loja ' + l2 + ' desmarcada' : 'Não separar hoje, ' + prod; }
+/** De que loja é o lote: a chave do peso guarda o número da pré ("1335241|9001", ou várias com " + "), e a loja está no pedido (F-580). */
+function jtLojaPeso(b) {
+  const [pres, cod] = String(b || '').split('|'), R = (typeof S !== 'undefined' && S && S.recs) || [], L = []; if (!cod) return '';
+  pres.split(' + ').forEach(p => { const d = R.filter(x => s_(x.pre) === p), e = d.filter(x => s_(x.cod) === cod); (e.length ? e : d).forEach(x => { const l = s_(x.dest); if (l && L.indexOf(l) < 0) L.push(l); }); });
+  return L.length ? (L.length > 1 ? 'lojas ' : 'loja ') + L.join(' + ') : 'pré ' + pres;
+}
 /** Onde foi, em palavras. Vazio: detalhe que o app calcula sozinho e não precisa de aviso. */
 function jtOnde(p) {
   if (/^N\//.test(p)) return p.slice(2); const [r, a, b, c, d, e] = p.split('/'), dia = x => String(x || '').slice(8, 10) + '/' + String(x || '').slice(5, 7);
-  if (r === 'S') { if (/^(peso|dec|obs|emp)$/.test(a) && typeof undoDesc === 'function') { let t = ''; try { t = undoDesc([{ p: p.split('/') }]); } catch (er) {} t = String(t).replace(/^[\s:]+/, ''); const lj = a === 'peso' && /\|/.test(b || '') ? b.split('|')[0] : ''; return a === 'peso' ? 'Pesagem: ' + (lj ? (/\+/.test(lj) ? 'lojas ' : 'loja ') + lj + ', ' : '') + (t || b) : t ? 'Separação: ' + t : ''; }   // a loja vai no nome: o mesmo produto é pesado para 40 (F-580)
+  if (r === 'S') { if (/^(peso|dec|obs|emp)$/.test(a) && typeof undoDesc === 'function') { let t = ''; try { t = undoDesc([{ p: p.split('/') }]); } catch (er) {} t = String(t).replace(/^[\s:]+/, ''); const lj = a === 'peso' ? jtLojaPeso(b) : ''; return a === 'peso' ? 'Pesagem: ' + (lj ? lj + ', ' : '') + (t || b) : t ? 'Separação: ' + t : ''; }   // a loja vai no nome: o mesmo produto é pesado para 40 (F-580)
     return { colab: 'Colaborador da loja ' + b, turno: 'Data do turno', desceu: 'Empilhador: quem desceu o produto ' + codTela(b || ''), quem: jtOndeQuem(b), desceuMais: 'Empilhador: ressuprimento do produto ' + b, recs: 'Pedido' + (/\|/.test(b || '') ? ', loja ' + b.split('|')[1] + ', produto ' + codTela(b.split('|')[2]) : ''),
       colabP: 'Colaborador do peso da loja ' + b, confU: 'Conferente das unidades da loja ' + b, confT: 'Conferente total da loja ' + b, sepq: 'Quantidade separada na loja ' + b, atac: 'Atacado, pedido ' + b, excl: 'Atacado, pedido tirado do dia', resp: 'Responsável do turno', nf: 'NF da loja ' + b + (c === 'qs' ? ', quantidade separada do produto ' + codTela(d || '') : ''), ajuda: 'Ajudante do empilhador', lojasExtra: 'Loja incluída à mão', fora: 'Produto fora da pré' }[a] || ''; }
   if (r !== 'M') return ''; if (a === 'exp' && b === 'dias' && d === 'L') return /^(arqs|nota|lotes)$/.test(p.split('/')[6] || '') ? '' : 'Expedição ' + dia(c) + ', loja ' + e + (p.split('/')[6] ? ' (' + (JT_EXP[p.split('/')[6]] || p.split('/')[6]) + ')' : '');

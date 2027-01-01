@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 10:03 · app v0.29.46 · ciclo 2 · 606 achado(s), 41 decisão(ões), 874 teste(s) salvos
+Atualizada em 01/01/2027, 10:35 · app v0.29.46 · ciclo 2 · 608 achado(s), 41 decisão(ões), 874 teste(s) salvos
 
 ## Onde paramos
 
@@ -10,7 +10,7 @@ Atualizada em 01/01/2027, 10:03 · app v0.29.46 · ciclo 2 · 606 achado(s), 41 
 - **Última fechada:** C2-R01 · Reteste da v0.29.41 às cegas e dos consertos. A perda do turno ao sair na tela de entrar foi publicada na v0.29.42; as outras correções (v0.29.43 e v0.29.44) estão na branch de trabalho, à espera do dono. Bateria: 607 de 633 passam; 23 falhas já registradas no app.
 - **Rodadas do Tribunal no ciclo:** 1 de 10 · próxima: R02 (Pedidos de atacado + Empilhador + Separação das lojas)
 
-## Corrigidos aguardando re-teste (154)
+## Corrigidos aguardando re-teste (158)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -35,6 +35,7 @@ Atualizada em 01/01/2027, 10:03 · app v0.29.46 · ciclo 2 · 606 achado(s), 41 
 | F-233 | crítica | Banco de tara e paletização | não funciona como deveria | Cadastros: letra ou ponto de milhar num número do Banco de tara ou da Paletização apaga o valor gravado sem aviso | corrigido | C1-R08 |
 | F-235 | crítica | Banco de tara e paletização | não funciona como deveria | Cadastros: importar a planilha substitui o banco de tara inteiro na hora, sem perguntar — uma aba só com cabeçalho deixa o banco com 0 produtos | corrigido | C1-R08 |
 | F-254 | crítica | Histórico de dias | não funciona como deveria | Backup: Ctrl+Z depois de restaurar uma cópia volta o turno mas não o Histórico de dias — o dia fechado some do resumo e deixa de ser protegido | corrigido | C1-R09 |
+| F-584 | crítica | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Janela esquecida aberta: o que se salvava depois sumia sem aviso quando outro PC lançava no meio | corrigido | C2-R02 |
 | F-007 | alta | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 6,5 caixas por camada e 77 camadas são gravados sem aviso, a linha some da lista na hora e o número errado passa a valer na Triagem | corrigido | C1-R01 |
 | F-023 | alta | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | Ctrl+Z não tem volta e não diz o que desfez: um Ctrl+Z a mais apagou o pedido importado inteiro (157 linhas) e o Ctrl+Y não traz de volta | corrigido | C1-R01 |
 | F-037 | alta | Triagem | não funciona como deveria | Triagem: mudar só as Camadas (ou só as Cx por camada) de um produto que já tem amarração não vale — o campo volta ao número antigo e os pallets seguem com a amarração velha | corrigido | C1-R01 |
@@ -142,6 +143,9 @@ Atualizada em 01/01/2027, 10:03 · app v0.29.46 · ciclo 2 · 606 achado(s), 41 
 | F-513 | média | Folhas e PDFs | navegação por teclado | Folhas: o quadro 'Ficou de fora' entrou entre a escolha da loja e o Baixar; loja, Tab, Enter leva à Triagem em vez de baixar | corrigido | C2-R02 |
 | F-515 | média | Folhas e PDFs | navegação por teclado | Folhas: o quadro 'Ficou de fora' entrou entre 'Baixar PDF do dia' e 'Identificação do turno', e o Enter de costume levava à Triagem | corrigido | C2-R02 |
 | F-516 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Clicar num botão logo depois de digitar num campo não fazia nada: a tela era redesenhada no meio do clique | corrigido | C2-R02 |
+| F-580 | média | Pesagem | não funciona como deveria | Conferir mostra o peso sem dizer a loja | corrigido | C2-R02 |
+| F-581 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Conferir diz "apagado num PC com o app antigo" quando ninguém apagou: aquele PC só estava sem internet | corrigido | C2-R02 |
+| F-583 | média | Triagem | não funciona como deveria | Pergunta 'Que turno é este?' aberta em vários PCs parava a troca com a nuvem por minutos | corrigido | C2-R02 |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | corrigido | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | corrigido | C1-R01 |
 | F-022 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | layout / visual | Caminho no alto mostra pedaço do contador do menu: 'Turno / Empilhador 0/' e 'Turno / Pesagem 0/' | corrigido | C1-R01 |
@@ -190,7 +194,7 @@ Atualizada em 01/01/2027, 10:03 · app v0.29.46 · ciclo 2 · 606 achado(s), 41 
 | F-532 | média | Separação das lojas | acréscimo para ficar mais eficiente | Separação: dois PCs marcam pessoas diferentes na mesma loja ao mesmo tempo e só um nome fica; o outro separador fica sem ponto até alguém abrir o Conferir | a-validar | C2-R02 |
 | F-541 | média | Painel do dia | acréscimo para ficar mais eficiente | Avisar que o turno aberto é de dias atrás quando o PC volta de uma folga sem internet | a-validar | C2-R02 |
 
-## Abertos (17)
+## Abertos (15)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -206,8 +210,6 @@ Atualizada em 01/01/2027, 10:03 · app v0.29.46 · ciclo 2 · 606 achado(s), 41 
 | F-274 | média | App inteiro (menu, barra de cima, busca, login, tema) | ideia de teste | T-367 passou mas não prova que o turno grava os números certos: confere presença e somas, não os valores digitados | aberto | C1-R10 |
 | F-552 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Dia da atualização: quem ainda está no app antigo volta de propósito um peso ao valor certo e o app novo devolve o errado (o diário do F-549 toma a volta por gravação atrasada) | aberto | C2-R02 |
 | F-577 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Peso apagado volta sem aviso num PC que acabou de entrar pela nuvem, quando um PC parado no app antigo manda tudo | aberto | C2-R02 |
-| F-580 | média | Pesagem | não funciona como deveria | Conferir mostra o peso sem dizer a loja | aberto | C2-R02 |
-| F-581 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Conferir diz "apagado num PC com o app antigo" quando ninguém apagou: aquele PC só estava sem internet | aberto | C2-R02 |
 | F-582 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Apagado no app antigo volta sem aviso quando os PCs novos ligados acabaram de recarregar (F5) ou de entrar pela nuvem | aberto | C2-R02 |
 | F-127 | baixa | Memória de cálculo | ideia de teste | Memória em Word: conferir no Word de verdade loja com mais de 10 lotes (quebra de página e legenda) | aberto | C1-R03 |
 | F-174 | baixa | Expedição | ideia de teste | Testar: trazer de volta pelo app a planilha que o próprio app gerou | aberto | C1-R05 |

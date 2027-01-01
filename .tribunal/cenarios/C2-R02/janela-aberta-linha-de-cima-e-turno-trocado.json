@@ -1,0 +1,127 @@
+{
+ "nome": "Janela de apagar aberta enquanto outro PC apaga a linha de cima, e janela do turno que foi fechado em outro PC",
+ "objetivo": "F-584. (1) A janela 'Apagar o pallet' apagava pela posição: se outro PC tirasse a linha de cima, saía o pallet errado. (2) Com a tara da loja aberta e o turno trocado em outro PC, a janela fecha com aviso, e nada do turno velho entra no novo.",
+ "inicio": "2026-12-14T20:00:00-03:00",
+ "ritmo": 1,
+ "pcs": {
+  "sala": {},
+  "mesa": {},
+  "doca": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const A=invAtual();['a','b','c','d'].forEach((x,i)=>A.linhas.push(Object.assign(JSON.parse(JSON.stringify(A.linhas[0]||{})),{id:'iv'+x,cod:'77'+i,prod:'PALLET '+x.toUpperCase(),forn:'F',bruto:100+i,cx:1})));mudou();salvarJa();await _gravando;return true})()",
+   "nota": "quatro pallets no inventário"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "tela",
+   "tela": "inventario"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const k=invAtual().linhas.findIndex(x=>x.id==='ivc');document.querySelector('#v-inventario [data-idel=\"'+k+'\"]').click();return /Apagar o pallet/.test(document.getElementById('modal').textContent)&&/PALLET C/.test(document.getElementById('modal').textContent)?true:document.getElementById('modal').textContent})()",
+   "nota": "mesa: pergunta se apaga o PALLET C"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "separacao"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const i=itens()[0],r=S.recs.find(x=>x.cod===i.cod);window.__c=i.cod;window.__l=String(r.dest);taraDaLoja(i.cod,window.__l);return !document.getElementById('modal').hidden})()",
+   "nota": "doca: tara só da loja"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const L=invAtual().linhas;L.splice(L.findIndex(x=>x.id==='iva'),1);mudou();salvarJa();await _gravando;return true})()",
+   "nota": "sala tira o PALLET A, que fica acima"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "invAtual().linhas.some(x=>x.id==='iva')?'ainda não recebeu':true",
+   "espera": 130000
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{document.querySelector('#mbox [data-mb=\"0\"]').click();const t=invAtual().linhas.filter(x=>/^iv[a-d]$/.test(x.id)).map(x=>x.prod).join(', ');return t==='PALLET B, PALLET D'?true:'ficaram: '+t})()",
+   "nota": "sai o pallet que a janela mostrava"
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "S.turno==='2026-12-15'?true:'turno '+S.turno",
+   "espera": 130000
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "document.getElementById('modal').hidden?true:'a janela do turno velho continua aberta'",
+   "espera": 3000
+  },
+  {
+   "pc": "doca",
+   "faz": "avisou",
+   "texto": "fechou sem guardar"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const t=invAtual().linhas.filter(x=>/^iv[a-d]$/.test(x.id)).map(x=>x.prod).join(', ');return t==='PALLET B, PALLET D'?true:'ficaram: '+t})()",
+   "espera": 8000
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

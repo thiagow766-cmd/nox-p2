@@ -137,7 +137,7 @@
    "faz": "conferir",
    "espera": 12000,
    "nota": "Conferir diz a loja do pedido",
-   "js": "(()=>{const k=window.__k||document.querySelector('#v-peso [data-pk][data-col=\"H\"]').dataset.pk,pre=k.split('|')[0],r=S.recs.find(x=>String(x.pre)===pre.split(' + ')[0]),L=(M.disputas||[]).filter(d=>/^Pesagem/.test(d.onde));if(!L.length)throw new Error('sem linha em Conferir | '+JSON.stringify(S.peso[k]));const o=L[0].onde;if(!new RegExp('lojas? '+r.dest+'\\b').test(o))throw new Error('chave '+k+', loja do pedido '+r.dest+', Conferir diz: '+o);return true})()"
+   "js": "(()=>{const k=window.__k||document.querySelector('#v-peso [data-pk][data-col=\"H\"]').dataset.pk,pre=k.split('|')[0],r=S.recs.find(x=>String(x.pre)===pre.split(' + ')[0]),L=(M.disputas||[]).filter(d=>/^Pesagem/.test(d.onde));if(!L.length)throw new Error('sem linha em Conferir | '+JSON.stringify(S.peso[k]));const o=L[0].onde;if(!new RegExp('lojas? '+r.dest+'(?![0-9])').test(o))throw new Error('chave '+k+', loja do pedido '+r.dest+', Conferir diz: '+o);return true})()"
   }
  ]
 }

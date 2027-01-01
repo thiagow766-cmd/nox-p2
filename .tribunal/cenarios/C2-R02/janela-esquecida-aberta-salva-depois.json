@@ -1,0 +1,140 @@
+{
+ "nome": "Janela esquecida aberta enquanto outro PC lança: o que se salva depois não pode sumir",
+ "objetivo": "F-584. A janela guarda os dados de quando abriu. Depois de 90 s sem ninguém teclar, o app recebe da nuvem com ela aberta e troca os dados: o Salvar gravava nos antigos, a janela fechava e o valor sumia sem aviso.",
+ "inicio": "2026-12-14T20:00:00-03:00",
+ "ritmo": 1,
+ "pcs": {
+  "sala": {},
+  "mesa": {},
+  "doca": {},
+  "balanca": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const i=itens().find(x=>x.tipo==='peso')||itens()[0];M.medias[i.cod]={prod:i.prod,cheia:20,final:18,f:{}};const A=invAtual();A.linhas.push({id:'iva',cod:'111',prod:'PALLET UM',bruto:100},{id:'ivb',cod:'222',prod:'PALLET DOIS',bruto:200});mudou();salvarJa();await _gravando;return true})()",
+   "nota": "uma média e dois pallets de inventário para mexer"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "balanca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const i=itens().find(x=>x.tipo==='peso'),r=S.recs.find(x=>x.cod===i.cod);window.__c=i.cod;window.__l=String(r.dest);dec(i.cod);taraDaLoja(i.cod,window.__l);return !document.getElementById('modal').hidden})()",
+   "nota": "mesa: tara só da loja"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const c=Object.keys(M.medias)[0];window.__c=c;mediaCorrigir(c,'');return !document.getElementById('modal').hidden})()",
+   "nota": "doca: corrigir a média"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const g=linhasPeso().flatMap(x=>x.linhas)[0];window.__k=g.k;S.peso[g.k]=S.peso[g.k]||{};editarFornPeso(g.k);return !document.getElementById('modal').hidden})()",
+   "nota": "sala: outro fornecedor no lote"
+  },
+  {
+   "pc": "balanca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 3,
+   "valor": 333.5
+  },
+  {
+   "pc": "balanca",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 14,
+   "loja": 6,
+   "valor": 7
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(S.peso['L3']||{}).H===333.5?true:'ainda não recebeu'",
+   "espera": 130000,
+   "nota": "a janela ficou aberta e, passado o tempo, a nuvem entrou"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "Object.values(M.contagem||{}).some(d=>((d.lojas||{})[6]||{}).pal==7)?true:'ainda não recebeu'",
+   "espera": 130000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(S.peso['L3']||{}).H===333.5?true:'ainda não recebeu'",
+   "espera": 130000
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{document.getElementById('tlF').value='FORN JANELA';document.getElementById('tlC').value='1,5';document.querySelector('#mbox [data-mb=\"0\"]').click();return document.getElementById('modal').hidden})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const t=(S.dec[window.__c].porLoja||{})[window.__l];return t&&t.cx===1.5?true:'a tara da loja sumiu: '+JSON.stringify(t)})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{document.getElementById('mcxCheia').value='22';document.getElementById('mcxFinal').value='21';document.querySelector('#mbox [data-mb=\"0\"]').click();const m=M.medias[window.__c];return m.final===21?true:'a média corrigida sumiu: '+JSON.stringify(m)})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const B=document.getElementById('pfCorpo'),p=(n,v)=>{const e=B.querySelector('[data-pf=\"0.'+n+'\"]');e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))};p('forn','FORN DOIS');p('cx','2');p('pcx','1');document.querySelector('#mbox [data-mb=\"0\"]').click();const o=S.peso[window.__k];return o&&o.ext&&o.ext.length===1?true:'o outro fornecedor sumiu: '+JSON.stringify(o)})()"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "balanca",
+   "faz": "conferir",
+   "js": "(()=>{const t=Object.values(S.dec).some(d=>Object.values(d.porLoja||{}).some(x=>x.forn==='FORN JANELA')),m=Object.values(M.medias).some(x=>x.final===21),e=Object.values(S.peso).some(x=>(x.ext||[]).length===1);return t&&m&&e?true:'no outro PC: tara '+t+', média '+m+', fornecedor '+e})()",
+   "espera": 8000,
+   "nota": "chegou aos outros PCs"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

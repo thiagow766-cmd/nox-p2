@@ -313,7 +313,7 @@ $('v-empilhador').addEventListener('click', e => {
     const L = document.querySelectorAll('[data-dmn^="' + CSS.escape(a.dataset.dmadd) + '|"]'); if (L.length) L[L.length - 1].focus(); return; }
   if (x) { const [c, k] = x.dataset.dmx.split('|'), L = (S.desceuMais || {})[c], o = L && L[Number(k)]; if (!o) return;
     // depois de tirar, o cursor vai para o nome de quem desceu o mesmo produto: Enter a mais ali só desce de linha (antes caía na caixinha ao lado e marcava)
-    const tira = () => { L.splice(L.indexOf(o), 1); if (!L.length) delete S.desceuMais[c]; if (!empNomes({ cod: c })) delete (S.desceuQ || {})[c]; mudou(); desenhar();
+    const tira = () => { const j = L.indexOf(o); if (j >= 0) L.splice(j, 1); if (!L.length) delete S.desceuMais[c]; if (!empNomes({ cod: c })) delete (S.desceuQ || {})[c]; mudou(); desenhar();
       // F-109 (24/12): o cursor vai para o + do mesmo produto — ali o que se digita não troca o nome de quem começou
       const n = document.querySelector('#v-empilhador [data-dmadd="' + CSS.escape(c) + '"]'); if (n) n.focus(); };
     // linha com nome ou pallets pergunta antes, com o cursor no Cancelar: Enter a mais não apaga o que foi anotado (F-058, 19/12)

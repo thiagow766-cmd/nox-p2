@@ -763,7 +763,14 @@
     const g = NUV.retratos, h = s => new Date(1.8e12 + s * 1000).toISOString(), viu = (s, por) => nuvemViuVelho({ k: 'dia', ut: h(s), por }); NUV.retratos = {};
     try { nuvemRetrato('dia', h(0), 'r0', 'A'); nuvemRetrato('dia', h(50), 'r50', 'V'); nuvemRetrato('dia', h(60), 'r60', 'A'); const a = [viu(70, 'V'), viu(70, 'W'), viu(80, 'W'), viu(140, 'W'), viu(0, 'V')];
       for (let i = 1; i < 12; i++) nuvemRetrato('dia', h(60 + i), 'x' + i, 'A'); return igual(a.concat(NUV.retratos.dia.length, viu(90, 'W')), ['r50', undefined, 'r0', 'r60', undefined, 5, 'r0']); } finally { NUV.retratos = g; } });
-  await caso('Nuvem: Conferir diz a loja do peso, e não só o produto (F-580)', () => igual([jtOnde('S/peso/3|9001/H'), jtOnde('S/peso/3 + 5|9001/H')].map(t => t.replace(/, .* \(/, ', X (')), ['Pesagem: loja 3, X (peso bruto)', 'Pesagem: lojas 3 + 5, X (peso bruto)']));
+  await caso('Nuvem: o que chega entra nos mesmos objetos, e a janela aberta continua valendo (F-584)', () => {
+    const a = { dec: { A: { tara: { cx: 1 }, porLoja: {} } }, recs: [{ pre: '1', dest: '3', cod: '9', qPed: 5 }, { pre: '2', dest: '4', cod: '9', qPed: 6 }], fora: [{ id: 7, prod: 'X' }], sai: 1 };
+    const d = a.dec.A, r2 = a.recs[1], f = a.fora[0], L = a.recs;
+    const b = { novo: 2, dec: { B: { q: 1 }, A: { tara: { cx: 2 }, porLoja: {} } }, recs: [{ pre: '0', dest: '1', cod: '9', qPed: 1 }, { pre: '2', dest: '4', cod: '9', qPed: 60 }], fora: [{ id: 8, prod: 'Y' }, { id: 7, prod: 'X2' }] }, txt = JSON.stringify(b);
+    const v = jtNoLugar(a, JSON.parse(txt), 'S'); d.porLoja['3'] = { cx: 9 };
+    return igual([v === a, JSON.stringify(Object.assign({}, v, { dec: b.dec })) === txt, v.dec.A.porLoja['3'].cx, v.recs === L, v.recs[1] === r2, r2.qPed, v.fora[1] === f, f.prod, 'sai' in v], [true, true, 9, true, true, 60, true, 'X2', false]); });
+  await caso('Nuvem: Conferir diz a loja do peso, que não está na chave: lá fica o número da pré (F-580)', () => { const g = S.recs; S.recs = [['1335241', '9001', '3'], ['1335242', '9001', '5'], ['1335243', '9002', '7'], ['PESO-AB1', '9001', '8']].map(([pre, cod, dest]) => ({ pre, cod, dest, qPed: 1 }));
+    try { return igual(['1335241|9001', '1335241 + 1335242|9001', '1335243|9001', 'PESO-AB1|9001', '999|9001'].map(k => jtOnde('S/peso/' + k + '/H').replace(/, .*/, '')), ['Pesagem: loja 3', 'Pesagem: lojas 3 + 5', 'Pesagem: loja 7', 'Pesagem: loja 8', 'Pesagem: pré 999']); } finally { S.recs = g; } });
   await caso('Nuvem: linha em branco do app antigo não tira o caminhão da viagem (F-574)', () => {
     const v = (cam, lojas) => ({ turnoDe: '5|2026-12-15', exp: { dias: {} }, cp: [], banco: {}, contagem: { '2026-12-15': { lojas: {}, fech: [], viagens: [[{ cam, lojas }]] } } }), A = v('ABC1D23', '4 e 9');
     const J = (m, t, confia) => { const r = jtCadastros({ b: A, m, t, confia, antes: () => false, aberto: ['2026-12-15'], hist: [], data: [] }), x = r.v.contagem['2026-12-15'].viagens[0][0]; return [x.cam, x.lojas, r.disputas.filter(d => d.ficou === 'ABC1D23').length]; };

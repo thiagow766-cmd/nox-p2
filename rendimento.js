@@ -167,7 +167,7 @@ $('v-rendimento').addEventListener('click', async e => {
   if (t.dataset.rhab !== undefined) { const abrir = () => { R.atual = JSON.parse(JSON.stringify(R.hist[Number(t.dataset.rhab)])); salvar(); desenhar(); window.scrollTo(0, 0); };
     if (rendSalvo(A)) { abrir(); return; }
     janela('Abrir outro cálculo?', '<p>O cálculo que está na tela não foi salvo e será descartado.</p>', [['Abrir', 'dng', abrir], ['Cancelar', '', null]], 1); return; }
-  if (t.dataset.rhx !== undefined) { const h = R.hist[Number(t.dataset.rhx)]; janela('Apagar este cálculo salvo?', rendLancado(h) ? '<p>Os cortes dele também saem da Expedição de ' + br(rendLancado(h)) + '.</p>' : '', [['Apagar', 'dng', () => { rendTirar(h); if (R.atual.id === h.id) delete R.atual.lancado; R.hist.splice(Number(t.dataset.rhx), 1); salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
+  if (t.dataset.rhx !== undefined) { const h = R.hist[Number(t.dataset.rhx)]; janela('Apagar este cálculo salvo?', rendLancado(h) ? '<p>Os cortes dele também saem da Expedição de ' + br(rendLancado(h)) + '.</p>' : '', [['Apagar', 'dng', () => { rendTirar(h); if (R.atual.id === h.id) delete R.atual.lancado; const j = R.hist.indexOf(h); if (j >= 0) R.hist.splice(j, 1); salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
   if (t.id === 'rdPdf') { const doc = gerarPdf([folhaRendimento(A)], 'l'); if (doc) await baixarArquivo('RENDIMENTO_' + A.tipo.toUpperCase() + '_' + A.data.split('-').reverse().join('-') + '.pdf', doc.output('arraybuffer')); }
 });
 function folhaRendimento(A) {

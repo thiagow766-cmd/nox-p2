@@ -853,7 +853,12 @@ function perguntarTurno() {
   const atual = S.turno; let novo = diaSeguinte(atual); for (let k = 0; k < 7 && turnoJaFechado(novo); k++) novo = diaSeguinte(novo);
   janela('Que turno é este?', '<p>O turno de <b>' + br(atual) + '</b> já foi fechado com o Novo dia.</p><p class="hint">Se este pedido é da próxima noite, escolha o turno novo. Se for o mesmo turno sendo refeito, a memória guardada no fechamento não muda sem a senha do administrador.</p>',
     [['Turno novo: ' + br(novo), 'pri', () => { if (typeof limparAutoDia === 'function') limparAutoDia(S.turno); S.turno = novo; delete S.turnoPerg; mudou(); undoZerar(); desenhar(); }], ['É o mesmo turno de ' + br(atual), '', () => { delete S.turnoPerg; mudou(); undoZerar(); }]], 0);
-  $('modal').dataset.preso = '1'; $('modal').dataset.diz = 'Escolha de que turno é este pedido.';
+  $('modal').dataset.preso = '1'; $('modal').dataset.diz = 'Escolha de que turno é este pedido.'; $('modal').dataset.perg = atual;
+}
+/** A pergunta abre em cada PC que entra. Quando alguém responde num deles, ela fecha nos outros: uma segunda resposta trocaria a data de todos de novo (F-583). */
+function turnoPergChegou() {
+  const t = $('modal').dataset.perg; if ($('modal').hidden || !t || (S.turnoPerg === t && S.turno === t)) return;
+  fecharJanela(); if (S.turnoPerg) quandoLivre(perguntarTurno); else aviso('A pergunta do turno já foi respondida em outro PC: é o turno de ' + br(S.turno) + '.');
 }
 /** O atacado chegou antes da pré: o que foi decidido para ele (caixas, lojas fora, Não separar, Quem desceu, Quem fez este item) vai para a linha própria
     (código + '-AT') e o produto da pré começa limpo (F-349, 26/12). */

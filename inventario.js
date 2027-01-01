@@ -166,7 +166,7 @@ $('v-inventario').addEventListener('click', async e => {
   if (t.dataset.idup !== undefined) { const i = Number(t.dataset.idup), n = novaLinhaInv(A.linhas[i]); A.linhas.splice(i + 1, 0, A.linhas.pop()); salvar(); desenhar(); focoInv(i + 1, 'bruto'); return; }
   if (t.dataset.idel !== undefined) { const i = Number(t.dataset.idel), r = A.linhas[i];
     if (!linhaUsada(r)) { A.linhas.splice(i, 1); salvar(); desenhar(); return; }
-    janela('Apagar o pallet ' + (i + 1) + '?', '<p>' + esc((r.prod || r.cod || '') + (r.bruto !== '' ? ' · ' + fmtN(r.bruto, 3) + ' kg' : '')) + '</p>', [['Apagar', 'dng', () => { A.linhas.splice(i, 1); salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
+    janela('Apagar o pallet ' + (i + 1) + '?', '<p>' + esc((r.prod || r.cod || '') + (r.bruto !== '' ? ' · ' + fmtN(r.bruto, 3) + ' kg' : '')) + '</p>', [['Apagar', 'dng', () => { const k = A.linhas.indexOf(r); if (k >= 0) A.linhas.splice(k, 1); salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
   if (t.id === 'ivBranco') { escolherFolhaBranco(); return; }
   if ((t.id === 'ivPdf' || t.id === 'ivXls') && invSemCod(A)) aviso(invSemCod(A) + ' pallet(s) com peso e sem código ficaram FORA deste arquivo.', 'bad');
   if (t.id === 'ivPdf' || t.id === 'ivXls') { const ng = A.linhas.filter(r => r.cod && calcInv(r).liq !== null && !(calcInv(r).liq > 0)).length; if (ng) aviso(ng + ' pallet(s) com peso líquido zero ou negativo ficaram FORA do total deste arquivo. Confira o peso bruto.', 'bad'); }
@@ -178,11 +178,11 @@ $('v-inventario').addEventListener('click', async e => {
   const H = invM().hist;
   if (t.dataset.ihab !== undefined) { const x = H[Number(t.dataset.ihab)];
     janela('Abrir o inventário de ' + esc(br(x.data)) + '?', '<p>Ele volta para a tela de lançamento para conferir ou corrigir.' + (A.linhas.some(linhaUsada) ? ' O inventário que está na tela agora é guardado antes.' : '') + '</p>',
-      [['Abrir', 'pri', () => { const I = invM(), k = Number(t.dataset.ihab); const atual = I.atual; I.atual = JSON.parse(JSON.stringify(I.hist[k])); I.hist.splice(k, 1); if (atual.linhas.some(linhaUsada)) I.hist.unshift(Object.assign({}, atual, { linhas: atual.linhas.filter(linhaUsada) })); invAba = 'lanc'; salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
+      [['Abrir', 'pri', () => { const I = invM(), k = I.hist.indexOf(x); if (k < 0) { aviso('Este inventário já foi aberto ou tirado em outro PC.', 'bad'); return; } const atual = I.atual; I.atual = JSON.parse(JSON.stringify(I.hist[k])); I.hist.splice(k, 1); if (atual.linhas.some(linhaUsada)) I.hist.unshift(Object.assign({}, atual, { linhas: atual.linhas.filter(linhaUsada) })); invAba = 'lanc'; salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
   if (t.dataset.ihpdf !== undefined) { const x = H[Number(t.dataset.ihpdf)], doc = gerarPdf([folhaInv(x), folhaInvResumo(x)], 'l'); if (doc) await baixarArquivo('INVENTARIO_' + s_(x.data).replace(/-/g, '') + '.pdf', doc.output('arraybuffer')); return; }
   if (t.dataset.ihxls !== undefined) { const x = H[Number(t.dataset.ihxls)]; await baixarArquivo('INVENTARIO_' + s_(x.data).replace(/-/g, '') + '.xlsx', planilhaInv(x)); return; }
-  if (t.dataset.ihdel !== undefined) { const k = Number(t.dataset.ihdel), x = H[k];
-    janela('Excluir o inventário de ' + esc(br(x.data)) + '?', '<p>Não tem volta (a não ser por um backup).</p>', [['Excluir', 'dng', () => { H.splice(k, 1); salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
+  if (t.dataset.ihdel !== undefined) { const x = H[Number(t.dataset.ihdel)];
+    janela('Excluir o inventário de ' + esc(br(x.data)) + '?', '<p>Não tem volta (a não ser por um backup).</p>', [['Excluir', 'dng', () => { const j = H.indexOf(x); if (j >= 0) H.splice(j, 1); salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
 });
 
 /* ================= folhas, planilha e importação ================= */

@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T13:03:08.010Z",
+ "atualizado": "2027-01-01T13:35:46.256Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -29423,11 +29423,11 @@
    "tela": "peso",
    "titulo": "Conferir mostra o peso sem dizer a loja",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "claude",
    "rodada": "C2-R02",
    "criado": "2027-01-01T12:22:06.891Z",
-   "atualizado": "2027-01-01T13:03:07.925Z",
+   "atualizado": "2027-01-01T13:35:45.900Z",
    "historico": [
     {
      "quando": "2027-01-01T12:22:06.891Z",
@@ -29450,6 +29450,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "O número posto depois de \"loja\" é a pré-transferência, e não a loja: na tela saiu \"Pesagem: loja 1335241\" para a loja 1 (2 de 2). Nas 157 linhas do pedido de exemplo a pré nunca é igual à loja. O teste de unidade usa a chave 3|9001, que não existe num pedido de verdade. Conserto: achar em S.recs a loja (dest) daquela pré; se não achar, dizer \"pré 1335241\". Peso lançado à mão tem pré PESO-…."
+    },
+    {
+     "quando": "2027-01-01T13:35:45.900Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Consertado em 01/01; falta o Juiz re-testar"
     }
    ],
    "evidencia": "jtOnde('S/peso/3|COD/H') no robô: antes sem loja, agora 'Pesagem: loja 3, PRODUTO (peso bruto)'."
@@ -29460,11 +29468,11 @@
    "tela": "geral",
    "titulo": "Conferir diz \"apagado num PC com o app antigo\" quando ninguém apagou: aquele PC só estava sem internet",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T13:03:06.620Z",
-   "atualizado": "2027-01-01T13:03:06.789Z",
+   "atualizado": "2027-01-01T13:35:45.986Z",
    "historico": [
     {
      "quando": "2027-01-01T13:03:06.620Z",
@@ -29479,6 +29487,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "Média: nenhum valor muda, mas o texto afirma o que não houve. Na simulação, com o PC antigo parado um tempo, 126 de 282 linhas desse tipo são falsas; com ele ligado e buscando, 36 de 320."
+    },
+    {
+     "quando": "2027-01-01T13:35:45.986Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Consertado em 01/01; falta o Juiz re-testar"
     }
    ],
    "ref": [
@@ -29501,7 +29517,7 @@
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T13:03:06.706Z",
-   "atualizado": "2027-01-01T13:03:06.870Z",
+   "atualizado": "2027-01-01T13:35:46.256Z",
    "historico": [
     {
      "quando": "2027-01-01T13:03:06.706Z",
@@ -29516,6 +29532,12 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "Limite que o coordenador já previa, agora provado no robô. Não precisa segurar a versão: nada some, e basta um PC novo com memória para avisar todos."
+    },
+    {
+     "quando": "2027-01-01T13:35:46.256Z",
+     "status": "aberto",
+     "por": "claude",
+     "nota": "Proposta do Claude: aceitar como limite. O número fica, nada se perde; guardar a cópia inteira no banco dobraria a gravação de cada recebimento. Regra da noite da atualização: apagar só num PC atualizado."
     }
    ],
    "ref": [
@@ -29527,6 +29549,72 @@
    "obtido": "O 312,5 fica com Conferir escondido.",
    "evidencia": ".tribunal/cenarios/C2-R02/juiz-f5-e-apagado-no-app-velho.json (2 de 2) e .tribunal/cenarios/C2-R02/juiz-mesa-recem-entrada-e-apagado-no-app-velho.json (2 de 2), no 34d06c3",
    "sugestao": "Guardar no banco a última cópia inteira vista, junto com a base."
+  },
+  {
+   "id": "F-583",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Pergunta 'Que turno é este?' aberta em vários PCs parava a troca com a nuvem por minutos",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T13:33:23.197Z",
+   "atualizado": "2027-01-01T13:35:46.073Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T13:33:23.197Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T13:35:46.073Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Consertado em 01/01; falta o Juiz re-testar"
+    }
+   ],
+   "detalhe": "Ao importar o pedido de um turno já fechado a pergunta abre, e continua abrindo em cada PC que entra. Com uma janela aberta cada troca com a nuvem esperava 90 s, até 6 vezes seguidas. E quem respondesse no segundo PC trocava a data de todos de novo. Nada se perdia: os PCs só ficavam minutos sem trocar.",
+   "evidencia": ".tribunal/cenarios/C2-R02/pergunta-do-turno-em-dois-pcs.json; sorteio 771000 noite 19"
+  },
+  {
+   "id": "F-584",
+   "tipo": "falha",
+   "tela": "geral",
+   "titulo": "Janela esquecida aberta: o que se salvava depois sumia sem aviso quando outro PC lançava no meio",
+   "severidade": "critica",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T13:33:23.311Z",
+   "atualizado": "2027-01-01T13:35:46.162Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T13:33:23.311Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T13:35:45.792Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "Provado no robô com a v0.29.45.2 publicada nos 4 PCs: a janela ficou aberta 16 a 18 s, outro PC lançou, e tara da loja, média corrigida e outro fornecedor sumiram depois do Salvar."
+    },
+    {
+     "quando": "2027-01-01T13:35:46.162Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "Consertado em 01/01; falta o Juiz re-testar"
+    }
+   ],
+   "detalhe": "A janela guarda os dados de quando abriu. Ao receber da nuvem o app trocava os dados por outros novos; o Salvar gravava nos antigos, a janela fechava e o valor sumia em todos os PCs. Provado em Tara só da loja, Corrigir a média, Outro fornecedor e Apagar o pallet. Na v0.29.45.2 publicada acontece sem esperar os 90 s.",
+   "evidencia": ".tribunal/cenarios/C2-R02/janela-esquecida-aberta-salva-depois.json; .tribunal/cenarios/C2-R02/janela-aberta-linha-de-cima-e-turno-trocado.json"
   }
  ],
  "decisoes": [
