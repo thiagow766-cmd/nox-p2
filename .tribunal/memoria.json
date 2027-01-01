@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T16:09:36.327Z",
+ "atualizado": "2027-01-01T16:10:49.861Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -77703,6 +77703,29 @@
     "obs": "0591756: 1 de 1. Falta de 17 kg tira 2 + 2 x 0,6 = 3,20; falta de 4 kg, dentro da tolerância, não tira."
    },
    "atualizado": "2027-01-01T15:51:26.097Z"
+  },
+  {
+   "id": "T-899",
+   "nome": "Loja toda anotada não vira meio anotada, nem com item tirado (F-595, lado contrário)",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/C2-R02/loja-anotada-nao-vira-meio-anotada.json",
+   "criado": "2027-01-01T16:10:49.861Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T16:10:49.861Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": ""
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": ""
+   },
+   "atualizado": "2027-01-01T16:10:49.861Z"
   }
  ],
  "teclado": {

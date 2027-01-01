@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 13:09 · app v0.29.46 · ciclo 2 · 619 achado(s), 48 decisão(ões), 898 teste(s) salvos
+Atualizada em 01/01/2027, 13:10 · app v0.29.46 · ciclo 2 · 619 achado(s), 48 decisão(ões), 899 teste(s) salvos
 
 ## Onde paramos
 
@@ -1621,6 +1621,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-896 | Pesagem | Juiz: três PCs, três transferências no mesmo lote | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-tres-pcs-tres-transferencias-no-mesmo-lote.json |
 | T-897 | Triagem | Juiz: pergunta do Novo dia aberta nos dois PCs | passou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/juiz-pergunta-do-novo-dia-aberta-nos-dois-pcs.json |
 | T-898 | Separação das lojas | Juiz: conta do desconto do conferente de peso | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-desconto-do-conferente-de-peso.json |
+| T-899 | Separação das lojas | Loja toda anotada não vira meio anotada, nem com item tirado (F-595, lado contrário) | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/loja-anotada-nao-vira-meio-anotada.json |
 
 ## Teclado por tela (nota 0 a 5)
 
