@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T14:13:06.635Z",
+ "atualizado": "2027-01-01T14:43:09.321Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -30100,6 +30100,59 @@
     "F-537",
     "F-573",
     "F-584"
+   ],
+   "rodada": "C2-R02"
+  },
+  {
+   "id": "D-043",
+   "data": "2027-01-01T14:43:09.039Z",
+   "criado": "2027-01-01T14:43:09.039Z",
+   "atualizado": "2027-01-01T14:43:09.039Z",
+   "texto": "Quem pesa também separa o peso: o nome automático de Pesos continua ganhando como separador do peso e como conferente do peso.",
+   "por": "dono",
+   "motivo": "01/01/2027, pergunta 1 da rodada C2-R02: resposta A.",
+   "ref": [
+    "F-530"
+   ],
+   "rodada": "C2-R02"
+  },
+  {
+   "id": "D-044",
+   "data": "2027-01-01T14:43:09.134Z",
+   "criado": "2027-01-01T14:43:09.134Z",
+   "atualizado": "2027-01-01T14:43:09.134Z",
+   "texto": "Regra por item: loja (ou peso da loja) sem separador anotado não dá ponto a outra pessoa; a parte fica em 'Pallets que não contaram para ninguém' e o Novo dia avisa quais lojas faltam.",
+   "por": "dono",
+   "motivo": "01/01/2027: 'Loja sem separador anotado não dá ponto a outra pessoa. Aparecendo um aviso na hora de fechar o turno'.",
+   "ref": [
+    "F-521"
+   ],
+   "rodada": "C2-R02"
+  },
+  {
+   "id": "D-045",
+   "data": "2027-01-01T14:43:09.224Z",
+   "criado": "2027-01-01T14:43:09.224Z",
+   "atualizado": "2027-01-01T14:43:09.224Z",
+   "texto": "Regra por item: conferente do peso ganha só pelos lotes que pesou, com ponto maior pela responsabilidade, e perde na mesma proporção se tiver divergência. Número escolhido pelo app, à espera do dono: o dobro (lote 0,2; divergência de peso aceita 2; gravidade 0,6 a cada 5 kg).",
+   "por": "dono",
+   "motivo": "01/01/2027: 'ganha só pelos lotes que pesou. Sim, ganha uma pontuação maior por conta da responsabilidade e também perde da mesma proporção se tiver divergência'. O dono não disse quanto maior.",
+   "ref": [
+    "F-509",
+    "F-522"
+   ],
+   "rodada": "C2-R02"
+  },
+  {
+   "id": "D-046",
+   "data": "2027-01-01T14:43:09.320Z",
+   "criado": "2027-01-01T14:43:09.320Z",
+   "atualizado": "2027-01-01T14:43:09.320Z",
+   "texto": "Lote pesado sem a tara do palete: o app lembra ao gerar a memória e o resumo para nota, sem travar.",
+   "por": "dono",
+   "motivo": "01/01/2027, pergunta 3 da rodada C2-R02: sim.",
+   "ref": [
+    "F-490"
    ],
    "rodada": "C2-R02"
   }

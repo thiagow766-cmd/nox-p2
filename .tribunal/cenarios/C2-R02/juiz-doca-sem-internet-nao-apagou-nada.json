@@ -167,8 +167,8 @@
   {
    "pc": "sala",
    "faz": "conferir",
-   "nota": "ninguém apagou nada: a tela não pode dizer que foi apagado",
-   "js": "(()=>{nuvemConferir();const c=document.getElementById('mbox'),R=[...c.querySelectorAll('tbody tr')].map(r=>r.textContent).filter(t=>/apagado num PC com o app antigo/.test(t)&&/loja (20|21|22) /.test(t));const b=c.querySelector('.mbtn button');if(R.length)throw new Error(R.length+' linha(s) falsa(s): '+R.join(' ; '));return true})()"
+   "nota": "ninguém apagou nada: se aparecer linha, ela não afirma que foi apagado e diz o que fazer se alguém apagou",
+   "js": "(()=>{nuvemConferir();const c=document.getElementById('mbox'),T=[...c.querySelectorAll('tbody tr')].map(r=>r.textContent).filter(t=>/loja (20|21|22) /.test(t)),R=T.filter(t=>/(foi |\\()apagado num PC/.test(t)||!/se alguém apagou/.test(t));if(R.length)throw new Error(R.length+' linha(s) afirmam que foi apagado, ou não dizem o que fazer: '+R.join(' ; '));return true})()"
   }
  ]
 }

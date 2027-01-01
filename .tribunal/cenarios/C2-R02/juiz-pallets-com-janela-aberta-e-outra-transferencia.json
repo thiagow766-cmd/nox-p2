@@ -1,0 +1,75 @@
+{
+ "nome": "Juiz: pallets do lote com a janela aberta enquanto outro PC importa outra transferência do mesmo produto",
+ "objetivo": "F-586. O lote muda de chave (\"1335241\" passa a \"1335241 + 1999999\"). A janela aberta grava na chave antiga e o app junta as duas: o pallet de 20 kg não pode contar duas vezes.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const L=linhasPeso().flatMap(g=>g.linhas);S.peso[L[0].k]={H:500,I:10,pal:[{o:'c',kg:20}],M:20};mudou();salvarJa();await _gravando;return L.length>3})()",
+   "nota": "o que já estava lançado no turno"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{window.__x=linhasPeso().flatMap(g=>g.linhas)[0];editarPal(window.__x.k);return !document.getElementById('modal').hidden})()",
+   "nota": "sala abre os pallets do lote: 1 pallet, 20 kg"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{const x=linhasPeso().flatMap(g=>g.linhas)[0];S.recs.push({pre:'1999999',orig:'5',dest:x.loja,cod:x.cod,gtin:'',prod:x.prod,qPed:30});mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa importa outra transferência do mesmo produto para a mesma loja"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "S.recs.some(r=>r.pre==='1999999')?true:'ainda não recebeu'",
+   "espera": 130000,
+   "nota": "a janela ficou aberta 90 s sem ninguém teclar, e a nuvem entrou"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{document.querySelector('#mcorpo [data-add=\"m\"]').click();document.querySelector('#mbox [data-mb=\"0\"]').click();return document.getElementById('modal').hidden})()",
+   "nota": "sala põe mais um pallet, o marrom, e salva"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const o=window.__x,y=linhasPeso().flatMap(g=>g.linhas).find(z=>z.cod===o.cod&&z.loja===o.loja),p=(y.pal||[]).map(z=>z.kg);if(p.filter(z=>z===20).length===1&&p.length===2)return true;throw new Error('pallets do lote: '+p.join(', ')+' = tara '+y.M+' kg; são 2 pallets')})()",
+   "nota": "o pallet de 20 kg conta uma vez só"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

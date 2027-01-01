@@ -1,0 +1,85 @@
+{
+ "nome": "Juiz: caixa branca em todas as lojas não mexe no lote que outro PC pesou com a janela aberta",
+ "objetivo": "F-587. A janela diz que lote já pesado não muda. Outro PC pesa uma das lojas com ela aberta: esse lote tem de continuar pesado.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const L=linhasPeso().flatMap(g=>g.linhas);mudou();salvarJa();await _gravando;return L.length>3})()",
+   "nota": "o que já estava lançado no turno"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const G=Object.entries(linhasPeso().flatMap(g=>g.linhas).reduce((a,x)=>{if(vaz((S.peso[x.k]||{}).H))(a[x.cod]=a[x.cod]||[]).push(x);return a},{})).sort((a,b)=>b[1].length-a[1].length)[0][1];window.__g=G.map(x=>x.k);return G.length>=3})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const G=Object.entries(linhasPeso().flatMap(g=>g.linhas).reduce((a,x)=>{if(vaz((S.peso[x.k]||{}).H))(a[x.cod]=a[x.cod]||[]).push(x);return a},{})).sort((a,b)=>b[1].length-a[1].length)[0][1];window.__g=G.map(x=>x.k);return G.length>=3})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{caixaBranca(window.__g[0]);return !document.getElementById('modal').hidden})()",
+   "nota": "sala: caixa branca em quais lojas?"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{S.peso[window.__g[1]]={H:77.5,I:3};mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa pesa o mesmo produto em outra loja: 77,5 kg"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(S.peso[window.__g[1]]||{}).H===77.5?true:'ainda não recebeu'",
+   "espera": 130000,
+   "nota": "a janela ficou aberta 90 s sem ninguém teclar, e a nuvem entrou"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{document.querySelector('#mbox [data-mb=\"0\"]').click();return document.getElementById('modal').hidden})()",
+   "nota": "sala escolhe todas as que faltam pesar"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const x=linhasPeso().flatMap(g=>g.linhas).find(y=>y.k===window.__g[1]);if(x.H===77.5&&!x.cb)return true;throw new Error('o lote pesado virou caixa branca e voltou para \"'+x.st+'\": bruto na tela '+JSON.stringify(x.H)+', guardado '+S.peso[x.k].H)})()",
+   "nota": "lote já pesado não muda"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

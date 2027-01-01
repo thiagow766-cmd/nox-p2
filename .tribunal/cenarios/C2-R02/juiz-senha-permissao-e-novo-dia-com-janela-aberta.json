@@ -1,0 +1,193 @@
+{
+ "nome": "Juiz: senha, permissões e Novo dia com a janela aberta enquanto outro PC mexe",
+ "objetivo": "F-584. O que passou: a senha nova e as permissões ficam com as do outro PC, o Novo dia leva o peso que chegou, e a pergunta do Novo dia fecha quando o outro PC já fechou o dia. Usa um atalho para não esperar os 90 s.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "JOAO",
+   "cargo": "conferente"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "MARIA",
+   "cargo": "conferente"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{segTrocarSenha(SEG.meta.usuarios.find(x=>x.nome==='JOAO'));const ok=!document.getElementById('modal').hidden;NUV.janela=document.getElementById('mbox').firstChild;NUV.janelaEm=-1e9;NUV.tecla=-1e9;return ok})()",
+   "nota": "sala: trocar a senha do JOAO (atalho: conta como aberta há 90 s)"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{SEG.meta.usuarios.find(x=>x.nome==='JOAO').ajuste={peso:1};salvarJa();await _gravando;return true})()",
+   "nota": "mesa muda uma permissão dele"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(SEG.meta.usuarios.find(x=>x.nome==='JOAO').ajuste||{}).peso===1?true:'ainda não recebeu'",
+   "espera": 60000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{document.getElementById('stS').value='senhanova99';document.getElementById('stS2').value='senhanova99';document.querySelector('#mbox [data-mb=\"0\"]').click();await new Promise(r=>setTimeout(r,2500));return true})()"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{const u=SEG.meta.usuarios.find(x=>x.nome==='JOAO');if((u.ajuste||{}).peso!==1)throw new Error('a permissão sumiu');if(segBTxt(await segDecifra(SEG.admk,u.senha))!=='senhanova99')throw new Error('a mesa vê outra senha');await segConferirReg(u.id,'senhanova99','x');return true})()",
+   "nota": "a senha nova vale na mesa, e a permissão ficou"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{acPessoa(SEG.meta.usuarios.find(x=>x.nome==='MARIA'));const ok=!document.getElementById('modal').hidden;NUV.janela=document.getElementById('mbox').firstChild;NUV.janelaEm=-1e9;NUV.tecla=-1e9;return ok})()",
+   "nota": "sala: permissões da MARIA (atalho: conta como aberta há 90 s)"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{SEG.meta.usuarios.find(x=>x.nome==='JOAO').ajuste={peso:1,exppainel:0};salvarJa();await _gravando;return true})()",
+   "nota": "mesa mexe no JOAO"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(SEG.meta.usuarios.find(x=>x.nome==='JOAO').ajuste||{}).exppainel===0?true:'ainda não recebeu'",
+   "espera": 60000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.querySelector('#acPCorpo [data-apu=\"painel\"]');e.value='0';e.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('#mbox [data-mb=\"0\"]').click();return true})()"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const a=SEG.meta.usuarios.find(x=>x.nome==='JOAO').ajuste||{},b=SEG.meta.usuarios.find(x=>x.nome==='MARIA').ajuste||{};if(a.peso===1&&a.exppainel===0&&b.painel===0)return true;throw new Error(JSON.stringify([a,b]))})()",
+   "nota": "as duas mudanças ficaram"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "triagem"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{document.getElementById('novodia').click();const ok=!document.getElementById('modal').hidden;NUV.janela=document.getElementById('mbox').firstChild;NUV.janelaEm=-1e9;NUV.tecla=-1e9;return ok})()",
+   "nota": "sala: pergunta do Novo dia (atalho: conta como aberta há 90 s)"
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 4,
+   "valor": 404.5
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(S.peso.L4||{}).H===404.5?true:'ainda não recebeu'",
+   "espera": 60000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{document.querySelector('#mbox [data-mb=\"0\"]').click();return S.recs.length===0})()",
+   "nota": "sala fecha o dia: o peso da mesa vai junto"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "triagem"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{document.getElementById('novodia').click();const ok=!document.getElementById('modal').hidden;NUV.janela=document.getElementById('mbox').firstChild;NUV.janelaEm=-1e9;NUV.tecla=-1e9;return ok})()",
+   "nota": "sala: pergunta do Novo dia, no 15/12 (atalho: conta como aberta há 90 s)"
+  },
+  {
+   "pc": "mesa",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "mesa",
+   "faz": "pedido",
+   "dia": 16
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "S.turno==='2026-12-16'&&document.getElementById('modal').hidden&&S.recs.length>0?true:'turno '+S.turno+', janela '+(document.getElementById('modal').hidden?'fechada':'aberta')",
+   "espera": 60000,
+   "nota": "a pergunta do 15/12 fechou, e o pedido do 16/12 está inteiro"
+  },
+  {
+   "pc": "sala",
+   "faz": "avisou",
+   "texto": "fechou sem guardar"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

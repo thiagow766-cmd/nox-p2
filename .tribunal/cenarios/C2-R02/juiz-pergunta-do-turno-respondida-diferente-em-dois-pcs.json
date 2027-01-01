@@ -1,0 +1,130 @@
+{
+ "nome": "Juiz: pergunta do turno respondida diferente em dois PCs, um deles sem internet",
+ "objetivo": "F-583. A sala responde turno novo e a mesa, sem internet, responde que é o mesmo. No fim os dois ficam na mesma data, a pergunta não volta e os pesos dos dois continuam.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{S.turnoPerg=S.turno;mudou();salvarJa();await _gravando;return true})()",
+   "nota": "pedido de um turno já fechado, e ninguém respondeu"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "recarregar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "recarregar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const m=document.getElementById('modal');return !m.hidden&&/Que turno é este/.test(m.textContent)?true:'não está aberta'})()",
+   "espera": 9000
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const m=document.getElementById('modal');return !m.hidden&&/Que turno é este/.test(m.textContent)?true:'não está aberta'})()",
+   "espera": 9000
+  },
+  {
+   "pc": "mesa",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 6,
+   "valor": 606.5
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter",
+   "nota": "sala: turno novo, 15/12"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 5,
+   "valor": 505.5
+  },
+  {
+   "pc": "mesa",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "pc": "mesa",
+   "faz": "tecla",
+   "tecla": "Enter",
+   "nota": "mesa, sem internet: é o mesmo turno, 14/12"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "S.turno==='2026-12-14'&&!S.turnoPerg&&document.getElementById('modal').hidden"
+  },
+  {
+   "pc": "mesa",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "S.turno==='2026-12-15'&&!S.turnoPerg&&document.getElementById('modal').hidden&&(S.peso.L5||{}).H===505.5&&(S.peso.L6||{}).H===606.5?true:'turno '+S.turno+', peso '+JSON.stringify(S.peso)"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "nome": "Juiz: janela aberta com a cópia antiga não pode apagar o que o outro PC lançou no mesmo lugar",
+ "objetivo": "F-585. A janela mostra o que havia quando abriu. Outro PC muda o mesmo item, a nuvem entra com a janela aberta e a pessoa salva outra coisa. O que o outro lançou tem de ficar, ou aparecer em Conferir.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const L=linhasPeso().flatMap(g=>g.linhas);S.fora=[{id:9001,loja:'3',prod:'QUEIJO',cod:'55',uncx:'',cx:10,un:'',dono:'cx'}];M.div=[{id:'dx1',dRec:'2026-12-13',nf:'123',loja:'3',cod:'77',prod:'ALCATRA',tipo:'Peso',status:'Aberta'}];mudou();salvarJa();await _gravando;return L.length>3})()",
+   "nota": "o que já estava lançado no turno"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{editarFora(9001);return !document.getElementById('modal').hidden})()",
+   "nota": "sala abre o item fora da pré: 10 caixas, loja 3"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{abrirDiv(M.div[0]);return !document.getElementById('modal').hidden})()",
+   "nota": "mesa abre a divergência da NF 123"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{S.fora=S.fora.map(x=>x.id===9001?Object.assign({},x,{cx:12}):x);mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa corrige o item para 12 caixas"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{M.div[0]=Object.assign({},M.div[0],{rec:12.5,status:'Procedente'});mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a sala responde a divergência: recebido 12,5 e procedente"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "S.fora[0].cx===12?true:'ainda não recebeu'",
+   "espera": 130000,
+   "nota": "a janela ficou aberta 90 s sem ninguém teclar, e a nuvem entrou"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "M.div[0].rec===12.5?true:'ainda não recebeu'",
+   "espera": 130000,
+   "nota": "a janela ficou aberta 90 s sem ninguém teclar, e a nuvem entrou"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{document.getElementById('fLj').value='5';document.querySelector('#mbox [data-mb=\"0\"]').click();return document.getElementById('modal').hidden})()",
+   "nota": "sala só troca a loja e salva"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{document.querySelector('[data-df=\"obs\"]').value='LIGUEI PARA A LOJA';document.querySelector('#mbox [data-mb=\"0\"]').click();if(!document.getElementById('modal').hidden){document.querySelector('#mbox [data-mb=\"0\"]').click();}return document.getElementById('modal').hidden})()",
+   "nota": "mesa só escreve a observação e salva"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const x=S.fora[0],RE=/fora da pr/i;if(S.fora.length===1&&x.loja==='5'&&(x.cx===12||(M.disputas||[]).some(d=>RE.test(d.onde))))return true;throw new Error('as 12 caixas da mesa sumiram sem aviso: loja '+x.loja+', '+x.cx+' caixas, Conferir '+(M.disputas||[]).length)})()",
+   "nota": "as 12 caixas continuam, ou Conferir mostra"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const x=M.div[0],RE=/Diverg/;if(/LIGUEI/.test(x.obs||'')&&((x.rec===12.5&&x.status!=='Aberta')||(M.disputas||[]).some(d=>RE.test(d.onde))))return true;throw new Error('a resposta da sala sumiu sem aviso: recebido '+JSON.stringify(x.rec)+', status '+x.status+', obs '+x.obs+', Conferir '+(M.disputas||[]).length)})()",
+   "nota": "a resposta da divergência continua, ou Conferir mostra"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

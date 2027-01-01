@@ -1,0 +1,121 @@
+{
+ "nome": "Juiz: o pallet que outro PC marcou no mesmo lote não some quando a janela dos pallets ficou aberta",
+ "objetivo": "F-585. Pelo teclado. A sala abre os pallets do lote (20 kg) e deixa a janela aberta. A mesa marca mais um, de 33 kg. Passados 90 s a nuvem entra, mas a janela continua mostrando um pallet só. A sala põe o azul e salva. O de 33 kg tem de ficar, ou aparecer em Conferir. Salvando antes dos 90 s, Conferir mostra.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const L=linhasPeso().flatMap(g=>g.linhas);const k0=L[0].k;S.peso[k0]={H:500,I:10,pal:[{o:'c',kg:20}],M:20};mudou();salvarJa();await _gravando;return L.length>3})()",
+   "nota": "o que já estava lançado no turno"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "peso"
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#v-peso [data-pk][data-col=\"H\"]",
+   "nota": "preparação: o cursor no primeiro Peso bruto"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab",
+   "vezes": 5,
+   "nota": "até a Tara palete"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter",
+   "nota": "sala abre os pallets do lote: 1 pallet, 20 kg"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.querySelectorAll('#palLista [data-i]').length===1"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{const k=(linhasPeso().flatMap(g=>g.linhas))[0].k;S.peso[k].pal=[{o:'c',kg:20},{o:'p',kg:33}];S.peso[k].M=53;mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa marca o 2º pallet no mesmo lote: 33 kg"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const k=(linhasPeso().flatMap(g=>g.linhas))[0].k;return (S.peso[k].pal||[]).length===2?true:'ainda não recebeu'})()",
+   "espera": 130000,
+   "nota": "a janela ficou aberta 90 s sem ninguém teclar, e a nuvem entrou"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Shift+Tab",
+   "vezes": 6
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter",
+   "nota": "sala põe o pallet azul"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab",
+   "vezes": 8
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter",
+   "nota": "Salvar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.getElementById('modal').hidden&&!document.querySelector('#palLista')"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const k=(linhasPeso().flatMap(g=>g.linhas))[0].k;const p=S.peso[k].pal||[],RE=/tara do palete/;if(p.some(x=>x.kg===33)||(M.disputas||[]).some(d=>RE.test(d.onde)))return true;throw new Error('o pallet de 33 kg da mesa sumiu sem aviso: ficaram '+p.map(x=>x.kg).join(' e ')+', tara '+S.peso[k].M+', Conferir '+(M.disputas||[]).length)})()",
+   "nota": "o pallet da mesa continua, ou Conferir mostra"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}
