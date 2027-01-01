@@ -1,0 +1,182 @@
+{
+ "nome": "Loja do crachá e dia da memória escolhidos, com mudança de outro PC chegando",
+ "objetivo": "F-602. A escolha lida só no botão não volta ao começo da lista quando a nuvem redesenha: sairiam os crachás de todas as lojas, ou a memória de outro dia.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const C=contDia(S.turno,true);['1','2','3'].forEach((l,i)=>{C.lojas[l]=Object.assign(C.lojas[l]||{},{pal:i+2})});M.memHist={'2026-12-10':{resp:'A',lojas:[{loja:'1',itens:[]}]},'2026-12-11':{resp:'B',lojas:[{loja:'2',itens:[]}]}};mudou();salvarJa();await _gravando;return true})()",
+   "nota": "preparação: paletes em 3 lojas e duas memórias antigas"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "contagem"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#ctCrLoja"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "ArrowDown"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "ArrowDown"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.getElementById('ctCrLoja').value==='2'?true:document.getElementById('ctCrLoja').value",
+   "nota": "loja 2 escolhida para o crachá"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{S.resp='C1';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa muda"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "S.resp==='C1'",
+   "nota": "entrou na sala",
+   "espera": 30000
+  },
+  {
+   "faz": "esperar",
+   "ms": 500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.getElementById('ctCrLoja').value==='2'&&document.activeElement.id==='ctCrLoja'?true:document.getElementById('ctCrLoja').value+' '+document.activeElement.id",
+   "nota": "a loja continua escolhida"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{crMarcar(S.turno,['2'],true);S.resp='C2';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa muda"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "S.resp==='C2'",
+   "nota": "entrou na sala",
+   "espera": 30000
+  },
+  {
+   "faz": "esperar",
+   "ms": 500
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#ctCracha"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const C=contDia(S.turno);return !crImpresso(C,'1')&&!crImpresso(C,'3')&&/Escolha de novo a loja/.test(window.__avisos.slice(-1)[0]||'')?true:JSON.stringify([C.crImp,window.__avisos.slice(-2)])})()",
+   "nota": "a mesa já imprimiu a loja 2: aqui o botão pede para escolher, e não imprime as outras"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "memoria"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#mcDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "ArrowDown"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.getElementById('mcDia').value==='2026-12-10'?true:document.getElementById('mcDia').value",
+   "nota": "dia 10 escolhido"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{S.resp='C3';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa muda"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "S.resp==='C3'",
+   "nota": "entrou na sala",
+   "espera": 30000
+  },
+  {
+   "faz": "esperar",
+   "ms": 500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.getElementById('mcDia').value==='2026-12-10'?true:document.getElementById('mcDia').value",
+   "nota": "o dia continua escolhido"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

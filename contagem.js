@@ -157,7 +157,7 @@ $('v-contagem').addEventListener('click', async e => {
       c.viagens.splice(k, 1); }
     salvar(); desenhar();
     if (b.dataset.ctdelv === undefined) { const k = b.id === 'ctAddV' ? c.viagens.length - 1 : Number(b.dataset.ctaddc), n = document.querySelector('#v-contagem [data-ctc="' + k + '.' + (b.id === 'ctAddV' ? 0 : c.viagens[k].length - 1) + '"]'); if (n) n.focus(); } return; }
-  if (b.id === 'ctCracha') { const c = contDia(contData, true), nome = $('ctConf').value.trim(), lj = $('ctCrLoja').value; c.confCracha = nome; salvar();
+  if (b.id === 'ctCracha') { const c = contDia(contData, true), nome = $('ctConf').value.trim(), lj = $('ctCrLoja').value; if (!lj) { aviso('A loja escolhida mudou em outro PC. Escolha de novo a loja do crachá.', 'bad'); $('ctCrLoja').focus(); return; } c.confCracha = nome; salvar();
     const ls = contLojas(contData).filter(l => n_((c.lojas[l] || {}).pal) > 0 && (lj === '*' ? !crImpresso(c, l) : l === lj)); if (!ls.length) { aviso('Nenhuma loja com paletes contados.', 'bad'); return; }
     const doc = crachasPdf(contData, ls, nome); if (doc && await baixarArquivo('CRACHAS_PALETES_' + (lj === '*' ? '' : 'LOJA_' + lj + '_') + contData.split('-').reverse().join('-') + '.pdf', doc.output('arraybuffer')) && !(typeof acSoVerAgora === 'function' && acSoVerAgora())) {
       crMarcar(contData, ls, true); salvar(); desenhar(); aviso('Crachás salvos. ' + (ls.length > 1 ? 'As ' + ls.length + ' lojas ficaram marcadas como impressas' : 'A loja ' + ls[0] + ' ficou marcada como impressa') + '. Se a impressora falhar, desmarque na tabela.'); }

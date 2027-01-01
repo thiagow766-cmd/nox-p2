@@ -87,7 +87,7 @@
    "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*1000)/1000,'pal '+Math.round(p.sepPal*1000)/1000,'desc '+Math.round(p.puxIt*1000)/1000+'/'+Math.round(p.puxPal*1000)/1000]])))+' cel3='+((expDia(S.turno).L['3']||{}).sep||'')"
   },
   {
-   "anotar": "conta à mão: 9 itens juntos = 4,5 cada (0,45) + 5 pallets / 2 (0,25) = 0,70 cada"
+   "anotar": "conta à mão: 9 dos 13 itens da loja, juntos: 4,5 itens x 0,1 (0,45) + 5 pallets x 4,5/13 x 0,1 (0,17) = 0,62 cada; os itens sem nome ficam sem dono (F-595)"
   },
   {
    "conferir": {

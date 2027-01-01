@@ -1,6 +1,6 @@
 /* NOX P2 — tela da Triagem: classificar, taras, caixas, amarração, divisão por loja, "não separar". */
 'use strict';
-let aba = 'todos', busca = '', aberto = {}, passo = 100, marcados = {};
+let aba = 'todos', busca = '', aberto = {}, passo = 100, marcados = {}, loteLj = '*';   // loteLj: a loja do ajuste em lote. Fica guardada: a barra é refeita a cada ajuste, e voltando para "todas" o segundo "+ passo" ia para todas as lojas (F-603)
 const TABS = [['todos', 'Todos'], ['', 'A classificar'], ['unidade', 'Unitário'], ['peso', 'Peso'], ['nao_separar', 'Não separar'], ['pend', 'Com pendência'], ['alt', 'Alterados'], ['nunca', 'Nunca separar']];
 function pend(i) { return i.tipo && i.tipo !== 'nao_separar' && (i.calc.falta.length || (i.calc.aviso && i.calc.aviso.dif < 0)); }
 function campo(c, f, rot, v, o) {
@@ -126,9 +126,9 @@ TELAS.triagem = function () {
   $('tabs').innerHTML = TABS.map(t => { const n = t[0] === 'todos' ? L.length : t[0] === 'pend' ? pd : t[0] === 'nunca' ? nNunca : t[0] === 'alt' ? L.filter(i => alteracoes(i).length).length : L.filter(i => i.tipo === t[0]).length; if (t[0] === 'nunca' && !n && aba !== 'nunca') return ''; return '<button data-tab="' + t[0] + '" class="' + (aba === t[0] ? 'on' : '') + '">' + t[1] + ' · ' + n + '</button>'; }).join('') +
     '<button data-act="abrirTodos">Abrir / fechar todos</button><button data-act="cpCods" title="Copia os códigos dos produtos desta aba (um por linha)">Copiar códigos</button><input class="in" id="busca" type="search" placeholder="Buscar produto, código ou GTIN" value="' + esc(busca) + '">';
   const nm = Object.keys(marcados).filter(c => marcados[c]).length;
-  $('lote').hidden = !nm;
+  $('lote').hidden = !nm; if (!nm) loteLj = '*';
   if (nm) $('lote').innerHTML = '<div class="dvh"><b>' + nm + ' marcado(s)</b><span class="hint">Tipo:</span><button class="chip" data-lt="tipo" data-v="unidade">Unitário</button><button class="chip" data-lt="tipo" data-v="peso">Peso</button><button class="chip" data-lt="tipo" data-v="nao_separar">Não separar</button>' +
-    '<span class="hint">Peso — loja</span><select class="in" id="ltLoja"><option value="*">todas</option>' + [...lojas].sort((a, b) => a - b).map(l => '<option>' + esc(l) + '</option>').join('') + '</select><span class="hint">passo ' + passo + ' kg</span>' +
+    '<span class="hint">Peso — loja</span><select class="in" id="ltLoja"><option value="*">todas</option>' + [...new Set(loteLj === '*' ? lojas : [...lojas, loteLj])].sort((a, b) => a - b).map(l => '<option' + (l === loteLj ? ' selected' : '') + '>' + esc(l) + '</option>').join('') + '</select><span class="hint">passo ' + passo + ' kg</span>' +
     '<button class="chip" data-lt="aj" data-v="-">− passo</button><button class="chip" data-lt="aj" data-v="+">+ passo</button><button class="chip" data-lt="aj" data-v="ex">Mandar o pedido</button><button class="chip" data-lt="aj" data-v="0">Limpar ajustes</button><button class="chip" data-lt="nada">Desmarcar</button></div>';
   const F = filtraTri(L0);   // L não tem os “Nunca separar”: a aba deles saía sempre vazia
   $('list').innerHTML = S.recs.length ? (F.length ? F.map(cardTri).join('') : '<div class="empty">Nada nesta aba.</div>') : semDados('Nenhum pedido importado. Use <b>Importar PDFs do Bluesoft</b> .');
@@ -185,6 +185,7 @@ function taraDaLoja(c, l) {
   ver();
   $('tlSel').onchange = e => { const b = bl[Number(e.target.value)]; if (!b) return; $('tlF').value = b.forn || ''; $('tlC').value = b.cx; $('tlP').value = b.pcs; $('tlT').value = b.te; if (b.lay) { $('tlL').value = b.lay; $('tlA').value = b.alt; } };
 }
+$('v-triagem').addEventListener('change', e => { if (e.target.id === 'ltLoja') loteLj = e.target.value; });
 $('v-triagem').addEventListener('click', e => {
   const mk = e.target.closest('[data-mk]'); if (mk) { marcados[mk.dataset.mk] = mk.checked; desenhar(); return; }
   const lt = e.target.closest('[data-lt]');

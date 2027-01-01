@@ -52,10 +52,16 @@
    "ms": 200
   },
   {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(window.__q=document.getElementById('qkN').value,!!window.__q)",
+   "nota": "quem está escolhido"
+  },
+  {
    "pc": "mesa",
    "faz": "conferir",
-   "js": "(async()=>{S.resp='M1';mudou();salvarJa();await _gravando;return true})()",
-   "nota": "a mesa muda outra coisa"
+   "js": "(async()=>{const E=expM();expTrocarEquipe(E,['AARAO TESTE'].concat(E.equipe));S.resp='M1';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa inclui um nome que fica antes na lista"
   },
   {
    "pc": "sala",
@@ -71,8 +77,8 @@
   {
    "pc": "sala",
    "faz": "conferir",
-   "js": "(()=>{const a=document.activeElement;return a.id==='qkT'&&a.value==='1:12 2:'&&a.selectionStart===7?true:a.id+' '+JSON.stringify(a.value)+' '+a.selectionStart})()",
-   "nota": "o que foi digitado e o cursor continuam"
+   "js": "(()=>{const a=document.activeElement,q=document.getElementById('qkN').value;return a.id==='qkT'&&a.value==='1:12 2:'&&a.selectionStart===7&&q===window.__q?true:a.id+' '+JSON.stringify(a.value)+' '+a.selectionStart+'; escolhido '+q+', era '+window.__q})()",
+   "nota": "o que foi digitado, o cursor e o colaborador escolhido continuam"
   },
   {
    "pc": "sala",
@@ -112,7 +118,7 @@
   {
    "pc": "sala",
    "faz": "conferir",
-   "js": "(()=>{const L=expDia(S.turno).L,k=document.getElementById('qkK').value,a=String((L['1']||{})[k]),b=String((L['2']||{})[k]);return /12/.test(a)&&/7/.test(b)?true:k+' loja 1: '+a+' loja 2: '+b})()",
+   "js": "(()=>{const L=expDia(S.turno).L,k=document.getElementById('qkK').value,a=String((L['1']||{})[k]),b=String((L['2']||{})[k]);return a===window.__q+' 12'&&b===window.__q+' 7'?true:k+' loja 1: '+a+' loja 2: '+b})()",
    "nota": "lançou 12 na loja 1 e 7 na loja 2"
   },
   {

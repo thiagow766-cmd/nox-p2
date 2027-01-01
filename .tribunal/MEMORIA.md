@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 15:24 · app v0.29.46 · ciclo 2 · 625 achado(s), 48 decisão(ões), 915 teste(s) salvos
+Atualizada em 01/01/2027, 15:57 · app v0.29.46 · ciclo 2 · 628 achado(s), 48 decisão(ões), 921 teste(s) salvos
 
 ## Onde paramos
 
@@ -10,7 +10,7 @@ Atualizada em 01/01/2027, 15:24 · app v0.29.46 · ciclo 2 · 625 achado(s), 48 
 - **Última fechada:** C2-R01 · Reteste da v0.29.41 às cegas e dos consertos. A perda do turno ao sair na tela de entrar foi publicada na v0.29.42; as outras correções (v0.29.43 e v0.29.44) estão na branch de trabalho, à espera do dono. Bateria: 607 de 633 passam; 23 falhas já registradas no app.
 - **Rodadas do Tribunal no ciclo:** 1 de 10 · próxima: R02 (Pedidos de atacado + Empilhador + Separação das lojas)
 
-## Corrigidos aguardando re-teste (155)
+## Corrigidos aguardando re-teste (156)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -54,6 +54,8 @@ Atualizada em 01/01/2027, 15:24 · app v0.29.46 · ciclo 2 · 625 achado(s), 48 
 | F-281 | alta | Triagem | não funciona como deveria | Pedido que chega depois do Novo dia na mesma data apaga os pontos do dia fechado (ajudante, quem desceu, pallets) | corrigido | C1-R11 |
 | F-285 | alta | Médias de caixa | não funciona como deveria | Médias: Corrigir aceita valor absurdo (2540 kg) ou líquido maior que a caixa cheia (250 > 23) e grava sem avisar | corrigido | C1-R11 |
 | F-293 | alta | Pesagem | não funciona como deveria | Memória: o atalho do lote suspeito leva ao Peso bruto sem selecionar o valor, e o número certo digitado por cima se junta ao errado | corrigido | C1-R11 |
+| F-602 | alta | Expedição | não funciona como deveria | Lançar por colaborador: a mudança de outro PC troca a pessoa escolhida e deixa o texto pronto, e os itens vão para o nome errado | corrigido | C2-R02 |
+| F-603 | alta | Triagem | não funciona como deveria | Triagem: ajuste em lote com uma loja escolhida volta para 'todas' depois do primeiro ajuste, e o segundo vai para todas as lojas | corrigido | C2-R02 |
 | F-008 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: número com letra ('1o', '12 cx') é descartado sem aviso — e, se o campo já tinha número, o número gravado no Banco de tara é apagado | corrigido | C1-R01 |
 | F-009 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: a coluna 'Cx por pallet' nunca mostra número — a linha sai da lista no instante em que Cx/camada e Camadas ficam preenchidas, e quem digitou não vê o resultado | corrigido | C1-R01 |
 | F-010 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 'do pedido de hoje' não reconhece produto de hoje que está no Banco de tara com outro código — com o pedido de exemplo o bloco diz 2, mas são 7 linhas (Contra Filé da Frigotil e Picanha da Bordon ficam fora) | corrigido | C1-R01 |
@@ -142,7 +144,6 @@ Atualizada em 01/01/2027, 15:24 · app v0.29.46 · ciclo 2 · 625 achado(s), 48 
 | F-513 | média | Folhas e PDFs | navegação por teclado | Folhas: o quadro 'Ficou de fora' entrou entre a escolha da loja e o Baixar; loja, Tab, Enter leva à Triagem em vez de baixar | corrigido | C2-R02 |
 | F-515 | média | Folhas e PDFs | navegação por teclado | Folhas: o quadro 'Ficou de fora' entrou entre 'Baixar PDF do dia' e 'Identificação do turno', e o Enter de costume levava à Triagem | corrigido | C2-R02 |
 | F-516 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Clicar num botão logo depois de digitar num campo não fazia nada: a tela era redesenhada no meio do clique | corrigido | C2-R02 |
-| F-599 | média | Expedição | não funciona como deveria | Lista da equipe: nome digitado e parado mais de 90 s some ao sair do campo, e o Salvar diz que salvou | corrigido | C2-R02 |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | corrigido | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | corrigido | C1-R01 |
 | F-022 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | layout / visual | Caminho no alto mostra pedaço do contador do menu: 'Turno / Empilhador 0/' e 'Turno / Pesagem 0/' | corrigido | C1-R01 |
@@ -211,7 +212,7 @@ Atualizada em 01/01/2027, 15:24 · app v0.29.46 · ciclo 2 · 625 achado(s), 48 
 | F-590 | baixa | Contagem de paletes | não funciona como deveria | Contagem: dois caminhões no mesmo lugar da viagem, um deles de um PC no app antigo: fica um só na tela e o outro vai para Conferir | aberto | C2-R02 |
 | F-601 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Máquina lenta e digitação sem pausa: a nuvem pode não entrar nem mandar enquanto a pessoa digita, porque o limite de 90 s recomeça | aberto | C2-R02 |
 
-## Verificados (corrigidos e re-testados) (398)
+## Verificados (corrigidos e re-testados) (399)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -557,6 +558,7 @@ Atualizada em 01/01/2027, 15:24 · app v0.29.46 · ciclo 2 · 625 achado(s), 48 
 | F-583 | média | Triagem | não funciona como deveria | Pergunta 'Que turno é este?' aberta em vários PCs parava a troca com a nuvem por minutos | verificado | C2-R02 |
 | F-593 | média | Pesagem | não funciona como deveria | Peso apagado volta sem aviso quando outro PC importa mais uma transferência do mesmo lote | verificado | C2-R02 |
 | F-595 | média | Separação das lojas | não funciona como deveria | Pontos: um item anotado faz a loja contar como anotada, e os itens sem nome dão pallet a quem sobrou | verificado | C2-R02 |
+| F-599 | média | Expedição | não funciona como deveria | Lista da equipe: nome digitado e parado mais de 90 s some ao sair do campo, e o Salvar diz que salvou | verificado | C2-R02 |
 | F-005 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | navegação por teclado | Esc não desfaz o que foi digitado no campo (Pesagem) | verificado | - |
 | F-052 | baixa | Triagem | layout / visual | Triagem: o botão 'Nunca separar' de cada cartão cai numa linha sozinho, embaixo da caixinha de marcar e com o visual padrão do navegador; cada cartão fica uns 40 px mais alto | verificado | C1-R01 |
 | F-069 | baixa | Pedidos de atacado | layout / visual | Pedidos de atacado: o campo Cód. interno é estreito e corta o código de 13 dígitos ('78900000000…') — para conferir o código é preciso entrar no campo e andar com as setas | verificado | C1-R02 |
@@ -641,7 +643,7 @@ Atualizada em 01/01/2027, 15:24 · app v0.29.46 · ciclo 2 · 625 achado(s), 48 
 | F-213 | baixa | Contagem de paletes | não funciona como deveria | Contagem: F5 com número digitado e ainda sem Enter perde esse número | rejeitado | C1-R07 |
 | F-292 | baixa | Modo TV | layout / visual | Modo TV: nomes completos saem cortados com reticências nos rankings, e em "Quem mais fez" some o número de funções | rejeitado | C1-R11 |
 
-## Segurança (24)
+## Segurança (25)
 
 Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e correção ficam em `.tribunal/privado/` (fora do git) e no relatório entregue ao dono do app.
 
@@ -659,6 +661,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | S-016 | alta | seguranca | verificado | C2-R01 |
 | S-021 | alta | seguranca | verificado | C2-R02 |
 | S-022 | alta | geral | verificado | C2-R02 |
+| S-025 | alta | seguranca | corrigido | C2-R02 |
 | S-003 | média | seguranca | corrigido | C1-R09 |
 | S-004 | média | seguranca | corrigido | C1-R09 |
 | S-009 | média | divergencias | corrigido | C1-RT1 |
@@ -1637,13 +1640,19 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-906 | Expedição | Parou no meio do KG da Expedição por mais de 90 s | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/numero-parado-na-expedicao.json |
 | T-907 | Contagem de paletes | Parou no "1" dos paletes por mais de 90 s e terminou 12 | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/numero-parado-na-contagem.json |
 | T-908 | Pesagem | Juiz: número pela metade e a data do turno corrigida em outro PC | passou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/juiz-numero-pela-metade-e-data-corrigida.json |
-| T-909 | Expedição | Juiz: nome novo na lista da equipe, parado mais de 90 s antes de Salvar | falhou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/juiz-nome-na-equipe-parado-antes-de-salvar.json |
+| T-909 | Expedição | Juiz: nome novo na lista da equipe, parado mais de 90 s antes de Salvar | passou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/juiz-nome-na-equipe-parado-antes-de-salvar.json |
 | T-910 | App inteiro (menu, barra de cima, busca, login, tema) | Turno 1: abertura com 4 pessoas em 4 PCs, um deles desatualizado e atualizado no meio | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/turno-1-abertura.json |
 | T-911 | App inteiro (menu, barra de cima, busca, login, tema) | Turno 2: a noite inteira com 5 pessoas em 5 aparelhos, a chefe fechando pelo celular com a balança ainda pesando | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/turno-2-noite-inteira.json |
 | T-912 | App inteiro (menu, barra de cima, busca, login, tema) | Turno 3: fecha na sala com o celular guardado e a balança sem internet; dois PCs abrem o turno seguinte na mesma hora; a divergência do turno anterior tira ponto | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/turno-3-passagem-para-o-turno-seguinte.json |
 | T-913 | App inteiro (menu, barra de cima, busca, login, tema) | Turno 7: troca de pessoa no mesmo PC sem internet, cargo mudado com a tela aberta e regra de pontos trocada no meio | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/turno-7-troca-de-pessoa-cargo-e-regra.json |
 | T-914 | Expedição | Número pela metade na Expedição e na Contagem, e a data do turno corrigida em outro PC | passou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/numero-pela-metade-data-corrigida-expedicao-contagem.json |
 | T-915 | Expedição | Número pela metade na Expedição e Novo dia em outro PC | passou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/numero-pela-metade-e-novo-dia-em-outro-pc.json |
+| T-916 | Expedição | Equipe digitada enquanto outro PC muda a equipe | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/equipe-digitada-e-outro-pc-muda-a-equipe.json |
+| T-917 | App inteiro (menu, barra de cima, busca, login, tema) | Lançar por colaborador e pessoa nova pela metade, com mudança de outro PC chegando | passou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/formulario-pela-metade-e-a-nuvem-chega.json |
+| T-918 | Expedição | Juiz: texto pela metade em Lançar por colaborador e outro PC muda a equipe | falhou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-lancar-por-colaborador-e-a-equipe-muda.json |
+| T-919 | Expedição | Juiz: a lista da equipe mexida nos dois PCs, com nome repetido e linha em branco | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-equipe-os-dois-pcs-mexem-nos-mesmos-nomes.json |
+| T-920 | Triagem | Triagem: dois ajustes em lote seguidos na mesma loja | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/triagem-ajuste-em-lote-so-na-loja.json |
+| T-921 | Contagem de paletes | Loja do crachá e dia da memória escolhidos, com mudança de outro PC chegando | passou | - | C2-R02 | .tribunal/cenarios/C2-R02/escolha-lida-no-botao-e-a-nuvem-chega.json |
 
 ## Teclado por tela (nota 0 a 5)
 

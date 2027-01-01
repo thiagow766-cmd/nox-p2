@@ -70,7 +70,7 @@ function mcAnteriores() {
   return '<div class="bar" id="mcAnt"><label class="f">Reimprimir a memória de outro dia<select class="in" id="mcDia">' + dias.map(d => '<option value="' + esc(d) + '">' + esc(br(d)) + '</option>').join('') + '</select></label><button class="bt" data-mcant="pdf">PDF da memória</button><button class="bt" data-mcant="nota">PDF do resumo para nota</button></div>';
 }
 $('v-memoria').addEventListener('click', async e => {
-  const b = e.target.closest('[data-mcant]'); if (!b) return; const d = $('mcDia').value, H = ((M && M.memHist) || {})[d]; if (!H) return;
+  const b = e.target.closest('[data-mcant]'); if (!b) return; const d = $('mcDia').value, H = ((M && M.memHist) || {})[d]; if (!H) { aviso('Escolha o dia da memória.', 'bad'); $('mcDia').focus(); return; }
   const t0 = S.turno, r0 = S.resp; let doc = null; try { S.turno = d; S.resp = H.resp || ''; doc = b.dataset.mcant === 'pdf' ? pdfMemorias(H.lojas) : pdfResumoNota(H.lojas); } finally { S.turno = t0; S.resp = r0; }
   if (doc) await baixarArquivo((b.dataset.mcant === 'pdf' ? 'MEMORIA_CALCULO_' : 'RESUMO_PARA_NOTA_') + d.split('-').reverse().join('') + '.pdf', doc.output('arraybuffer'));
 });

@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T18:24:47.583Z",
+ "atualizado": "2027-01-01T18:57:58.156Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -30400,11 +30400,11 @@
    "tela": "expedicao",
    "titulo": "Lista da equipe: nome digitado e parado mais de 90 s some ao sair do campo, e o Salvar diz que salvou",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T18:07:45.282Z",
-   "atualizado": "2027-01-01T18:24:47.583Z",
+   "atualizado": "2027-01-01T18:48:11.265Z",
    "historico": [
     {
      "quando": "2027-01-01T18:07:45.282Z",
@@ -30433,6 +30433,14 @@
      "por": "claude",
      "rodada": "C2-R02",
      "nota": "Campos que só gravam no botão (equipe, lojas, conferente automático, lançar por colaborador, pessoa nova) não seguram a nuvem e o texto passa por cima do redesenho, com o cursor ali ou em outro campo. Lista de equipe e lojas junta linha a linha: o Salvar não apaga o nome que outro PC incluiu. Novos: equipe-digitada-e-outro-pc-muda-a-equipe e formulario-pela-metade-e-a-nuvem-chega, que falham no 1223500."
+    },
+    {
+     "quando": "2027-01-01T18:48:11.265Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "eaa6594: O nome não some mais: T-909 (falhava 2 de 2 no cb40ffe), a equipe mexida nos dois PCs e os formulários pela metade passam, 1 de 1 cada. Juntar linha a linha é melhor que a minha sugestão. Junção testada também fora da tela, em 18 casos (nome corrigido nos dois PCs, tirado por um e corrigido pelo outro, repetido, linha em branco, tudo apagado): nada some. O conserto abriu dois problemas novos, F-602 e S-025, no seletor que fica ao lado do texto."
     }
    ],
    "ref": [
@@ -30515,6 +30523,131 @@
    "obtido": "Atraso sem prazo nesse caso extremo.",
    "evidencia": "Sonda do Juiz: 42 pesos seguidos, uma tecla a cada 0,3 s, e a mesa mudando algo a cada 3 s.",
    "sugestao": "Contar as voltas em nuvemReceber e, na segunda, não esperar mais o campo. Não provado."
+  },
+  {
+   "id": "F-602",
+   "tipo": "falha",
+   "tela": "expedicao",
+   "titulo": "Lançar por colaborador: a mudança de outro PC troca a pessoa escolhida e deixa o texto pronto, e os itens vão para o nome errado",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T18:43:17.695Z",
+   "atualizado": "2027-01-01T18:57:58.156Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:43:17.695Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T18:44:24.982Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "Reproduzido 3 vezes no eaa6594, de três jeitos. Alta: pontos no nome errado, e só o aviso do fim mostra. Regressão do conserto do F-599: consertar antes de publicar. Até o 1223500 o texto sumia e a pessoa via."
+    },
+    {
+     "quando": "2027-01-01T18:53:35.928Z",
+     "status": "aberto",
+     "por": "juiz",
+     "nota": "Com #qkN em NUV_RASC (cópia do eaa6594) o T-918 passa, 1 de 1."
+    },
+    {
+     "quando": "2027-01-01T18:57:34.165Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "NUV_RASC leva também as escolhas lidas só no botão: colaborador, cargo, loja do crachá e dia da memória. Se o escolhido não existe mais, fica sem escolha e o botão pede para escolher. T-918 passa; formulario-pela-metade refeito confere o colaborador; novo escolha-lida-no-botao-e-a-nuvem-chega."
+    },
+    {
+     "quando": "2027-01-01T18:57:58.156Z",
+     "status": "corrigido",
+     "por": "claude",
+     "nota": "A parte da segurança é o S-025, corrigida junto."
+    }
+   ],
+   "ref": [
+    "F-599"
+   ],
+   "detalhe": "No eaa6594 o texto de \"Lojas e itens\" volta depois do redesenho, mas a lista de colaboradores (qkN) é montada de novo. Se a pessoa não mexeu na lista e outro PC incluiu um nome que fica antes, ou se outro PC tirou o escolhido, passa a valer o primeiro da lista.",
+   "esperado": "Continua a pessoa escolhida; se ela saiu da equipe, nada é lançado.",
+   "obtido": "Com TOBIAS escolhido, \"1:12 2:7\" foi para AARAO TESTE. Com KLEBER tirado pela mesa, foi para TOBIAS. Só o aviso do fim diz o nome. Até o 1223500 isso não acontecia porque o texto sumia junto.",
+   "evidencia": ".tribunal/cenarios/C2-R02/juiz-lancar-por-colaborador-e-a-equipe-muda.json",
+   "sugestao": "Pôr #qkN em NUV_RASC. Provado numa cópia: fica a pessoa escolhida; se ela saiu, a lista fica vazia e o app não lança. O aviso desse caso diz \"não há colaborador na lista\" e merece outro texto."
+  },
+  {
+   "id": "S-025",
+   "tipo": "seguranca",
+   "tela": "seguranca",
+   "titulo": "Segurança e login: ponto achado e corrigido antes de publicar (detalhe no privado)",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T18:43:17.779Z",
+   "atualizado": "2027-01-01T18:57:34.240Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:43:17.779Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T18:44:25.054Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": "C2-R02",
+     "nota": "(nota no relatório privado)"
+    },
+    {
+     "quando": "2027-01-01T18:57:34.240Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "(nota no relatório privado)"
+    }
+   ],
+   "ref": [
+    "F-599"
+   ]
+  },
+  {
+   "id": "F-603",
+   "tipo": "falha",
+   "tela": "triagem",
+   "titulo": "Triagem: ajuste em lote com uma loja escolhida volta para 'todas' depois do primeiro ajuste, e o segundo vai para todas as lojas",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "claude",
+   "rodada": "C2-R02",
+   "criado": "2027-01-01T18:57:34.016Z",
+   "atualizado": "2027-01-01T18:57:34.092Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:57:34.016Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-01T18:57:34.092Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": "C2-R02",
+     "nota": "loteLj guarda a loja enquanto houver produto marcado; desmarcou tudo, volta para todas. Roteiro triagem-ajuste-em-lote-so-na-loja falha no eaa6594 e passa agora."
+    }
+   ],
+   "evidencia": ".tribunal/cenarios/C2-R02/triagem-ajuste-em-lote-so-na-loja.json falha no eaa6594",
+   "sugestao": "Guardar a loja escolhida enquanto houver produto marcado."
   }
  ],
  "decisoes": [
@@ -78450,6 +78583,13 @@
      "resultado": "falhou",
      "juiz": "válido com ressalva",
      "obs": "cb40ffe: 2 de 2 perde o nome. Ressalva: os 95 s são pulados no relógio de espera. Passa na cópia com a sugestão."
+    },
+    {
+     "quando": "2027-01-01T18:48:11.556Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "eaa6594: 1 de 1. Ressalva: os 95 s são pulados no relógio de espera."
     }
    ],
    "achados": [
@@ -78457,11 +78597,11 @@
    ],
    "ultimo": {
     "rodada": "C2-R02",
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido com ressalva",
-    "obs": "cb40ffe: 2 de 2 perde o nome. Ressalva: os 95 s são pulados no relógio de espera. Passa na cópia com a sugestão."
+    "obs": "eaa6594: 1 de 1. Ressalva: os 95 s são pulados no relógio de espera."
    },
-   "atualizado": "2027-01-01T18:09:24.076Z"
+   "atualizado": "2027-01-01T18:48:11.556Z"
   },
   {
    "id": "T-910",
@@ -78611,6 +78751,156 @@
     "obs": "1223500: 1 de 1. Mesma ressalva do relógio; o Novo dia da mesa entra pela função do app."
    },
    "atualizado": "2027-01-01T18:18:08.103Z"
+  },
+  {
+   "id": "T-916",
+   "nome": "Equipe digitada enquanto outro PC muda a equipe",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/equipe-digitada-e-outro-pc-muda-a-equipe.json",
+   "criado": "2027-01-01T18:48:11.366Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:48:11.366Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "eaa6594: 1 de 1. Confere o cursor, o nome que a mesa incluiu e o que ela tirou, nos dois PCs."
+    }
+   ],
+   "achados": [
+    "F-599"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "eaa6594: 1 de 1. Confere o cursor, o nome que a mesa incluiu e o que ela tirou, nos dois PCs."
+   },
+   "atualizado": "2027-01-01T18:48:11.366Z"
+  },
+  {
+   "id": "T-917",
+   "nome": "Lançar por colaborador e pessoa nova pela metade, com mudança de outro PC chegando",
+   "tela": "geral",
+   "cenario": ".tribunal/cenarios/C2-R02/formulario-pela-metade-e-a-nuvem-chega.json",
+   "criado": "2027-01-01T18:48:11.452Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:48:11.452Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "eaa6594: 1 de 1. Ressalva: confere os textos, mas não as escolhas ao lado deles (colaborador e a da pessoa nova); foi por aí que passaram o F-602 e o S-025."
+    }
+   ],
+   "achados": [
+    "F-599"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "eaa6594: 1 de 1. Ressalva: confere os textos, mas não as escolhas ao lado deles (colaborador e a da pessoa nova); foi por aí que passaram o F-602 e o S-025."
+   },
+   "atualizado": "2027-01-01T18:48:11.452Z"
+  },
+  {
+   "id": "T-918",
+   "nome": "Juiz: texto pela metade em Lançar por colaborador e outro PC muda a equipe",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-lancar-por-colaborador-e-a-equipe-muda.json",
+   "criado": "2027-01-01T18:48:11.657Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:48:11.657Z",
+     "rodada": "C2-R02",
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "eaa6594: falha 1 de 1, nos dois jeitos."
+    }
+   ],
+   "achados": [
+    "F-602"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "eaa6594: falha 1 de 1, nos dois jeitos."
+   },
+   "atualizado": "2027-01-01T18:48:11.657Z"
+  },
+  {
+   "id": "T-919",
+   "nome": "Juiz: a lista da equipe mexida nos dois PCs, com nome repetido e linha em branco",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/C2-R02/juiz-equipe-os-dois-pcs-mexem-nos-mesmos-nomes.json",
+   "criado": "2027-01-01T18:53:35.809Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:53:35.809Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "eaa6594: 1 de 1. As duas primeiras falhas eram do roteiro (o nome comprido quebra em duas linhas e a seta parava antes); acertei a ordem das teclas, não a conferência."
+    }
+   ],
+   "achados": [
+    "F-599"
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "eaa6594: 1 de 1. As duas primeiras falhas eram do roteiro (o nome comprido quebra em duas linhas e a seta parava antes); acertei a ordem das teclas, não a conferência."
+   },
+   "atualizado": "2027-01-01T18:53:35.809Z"
+  },
+  {
+   "id": "T-920",
+   "nome": "Triagem: dois ajustes em lote seguidos na mesma loja",
+   "tela": "triagem",
+   "cenario": ".tribunal/cenarios/C2-R02/triagem-ajuste-em-lote-so-na-loja.json",
+   "criado": "2027-01-01T18:57:34.317Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:57:34.317Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falha no eaa6594. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falha no eaa6594. Falta o Juiz."
+   },
+   "atualizado": "2027-01-01T18:57:34.317Z"
+  },
+  {
+   "id": "T-921",
+   "nome": "Loja do crachá e dia da memória escolhidos, com mudança de outro PC chegando",
+   "tela": "contagem",
+   "cenario": ".tribunal/cenarios/C2-R02/escolha-lida-no-botao-e-a-nuvem-chega.json",
+   "criado": "2027-01-01T18:57:34.398Z",
+   "historico": [
+    {
+     "quando": "2027-01-01T18:57:34.398Z",
+     "rodada": "C2-R02",
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "Falha no eaa6594. Falta o Juiz."
+    }
+   ],
+   "ultimo": {
+    "rodada": "C2-R02",
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "Falha no eaa6594. Falta o Juiz."
+   },
+   "atualizado": "2027-01-01T18:57:34.398Z"
   }
  ],
  "teclado": {

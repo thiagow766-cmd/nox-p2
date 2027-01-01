@@ -206,8 +206,9 @@ async function nuvemTrocarUma(op) {
     no que já tinha sido apagado, e ninguém era avisado (F-584 a F-587; antes segurava 90 s). Fechou, entra pela junção de sempre, que leva o mesmo lugar mudado por dois para "Conferir".
     Não seguram: a pergunta do turno (F-583) e as soltas (`data-solta`), que não guardam cópia de nada: as da própria nuvem, que esperam por ela, e a do Novo dia, para o que a equipe lança com a pergunta aberta entrar no dia que vai fechar. Esquecida aberta não segura para sempre: sem uso a tela trava, e a página recarrega. */
 const nuvemJanela = () => { const m = $('modal'); return !m.hidden && !m.dataset.perg && !m.dataset.solta && !SEG.travado && !emModoTV(); };
-/** Campos da tela que só gravam no botão (equipe e lojas, lançar por colaborador, pessoa nova). Não seguram a nuvem: o texto passa por cima do redesenho, mesmo com o cursor em outro campo (F-599). */
-const NUV_RASC = '#expEq,#expLj,#expCA,#qkT,#snNome,#snS';
+/** Campos e escolhas da tela que só valem no botão (equipe e lojas, lançar por colaborador, pessoa nova, loja do crachá, dia da memória). Não seguram a nuvem: passam por cima do redesenho, mesmo com o cursor em outro campo (F-599).
+    A escolha vai junto com o texto: sem ela a lista voltava ao primeiro nome, e os itens iam para outra pessoa (F-602). Se o escolhido não existe mais, fica sem escolha, e o botão pede para escolher. Campo novo lido só no botão entra aqui. */
+const NUV_RASC = '#expEq,#expLj,#expCA,#qkN,#qkT,#snNome,#snCargo,#snS,#ctCrLoja,#mcDia';
 const nuvemRascunhos = () => [...document.querySelectorAll(NUV_RASC)].filter(e => e.value !== e.defaultValue).map(e => ({ id: e.id, v: e.value, d: e.defaultValue, p: e.selectionStart, e: e.selectionEnd, y: e.scrollTop, foco: e === document.activeElement }));
 /** Lista com uma linha por nome: fica o que a pessoa escreveu, entra o que outro PC incluiu e sai o que ele tirou. Devolver o texto velho inteiro apagaria, no Salvar, o nome que outro PC acabou de incluir. n = quantas letras saíram antes do cursor. */
 function nuvemLista(v, d, novo, p) {
@@ -217,6 +218,7 @@ function nuvemLista(v, d, novo, p) {
 }
 function nuvemRascVolta(L, trocou) {
   L.forEach(r => { const e = $(r.id); if (!e || (trocou && r.id === 'qkT')) return;   // o que era para lançar ontem não fica pronto para entrar em hoje
+    if (e.tagName === 'SELECT') { if (trocou && r.id === 'ctCrLoja') return; e.value = r.v; if (r.foco && $('modal').hidden && document.activeElement !== e) e.focus({ preventScroll: true }); return; }
     const m = /^exp(Eq|Lj)$/.test(r.id) ? nuvemLista(r.v, r.d, e.defaultValue, r.p) : { v: r.v, n: 0 }; e.value = m.v;
     if (r.foco && $('modal').hidden) { if (document.activeElement !== e) e.focus({ preventScroll: true }); try { e.setSelectionRange(Math.max(0, r.p - m.n), Math.max(0, r.e - m.n)); } catch (er) {} } e.scrollTop = r.y; });
 }

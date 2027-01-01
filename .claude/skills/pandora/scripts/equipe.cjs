@@ -161,8 +161,8 @@ const FAZ = {
   async internet(E, pc, p) { pc.net.on = p.ligada !== false; if (pc.page) await E.sinal(pc); },
   async rede(E, pc, p) { ['atraso', 'perdeResposta', 'falhaDepois', 'status', 'onde'].forEach(k => { if (p.normal) delete pc.net[k]; if (p[k] !== undefined) pc.net[k] = p[k]; }); },
   async atualizarApp(E, pc, p) { pc.raiz = !p.versao || p.versao === 'atual' ? E.raiz : versao(E.repo, p.versao === 'velha' ? E.op.velha || 'publicada' : p.versao); if (pc.page) await FAZ.recarregar(E, pc, p); },
-  async relogio(E, pc, p) { const q = pc.quem; pc.torto = p.minutos * 60000; await E.acertarHora(pc);   // relógio adiantado parece tempo parado: a tela trava e a pessoa digita a senha
-    if (p.minutos >= 10 && pc.page && q && await pc.page.waitForSelector('#segS', { timeout: 3000 }).catch(() => null)) { pc.quem = ''; await dorme(150); await FAZ.entrar(E, pc, { quem: q }); } },
+  async relogio(E, pc, p) { const q = pc.quem, salto = p.minutos - pc.torto / 60000; pc.torto = p.minutos * 60000; await E.acertarHora(pc);   // relógio adiantado parece tempo parado: a tela trava e a pessoa digita a senha
+    if (salto >= 10 && pc.page && q && await pc.page.waitForSelector('#segS', { timeout: 3000 }).catch(() => null)) { pc.quem = ''; await dorme(150); await FAZ.entrar(E, pc, { quem: q }); } },
   async passar(E, pc, p) { E.desvio += (p.horas || 0) * 3600e3 + (p.minutos || 0) * 60000; for (const x of Object.values(E.pcs)) await E.acertarHora(x);
     // PC parado trava sozinho (10 min sem uso): a pessoa volta e digita a senha, como no turno
     for (const x of Object.values(E.pcs)) { if (!x.page || !x.quem || p.entrar === false) continue; const q = x.quem, min = await x.page.evaluate(() => SEG.on ? SEG.meta.min || SEG_MIN : 1e9).catch(() => 0); if ((p.horas || 0) * 60 + (p.minutos || 0) <= min) continue;

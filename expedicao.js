@@ -739,6 +739,7 @@ function moverSel(dl, dk) {
 function ondeEquipe() { return typeof segAdmin !== 'function' || segAdmin() ? 'Cadastre os nomes em Expedição → Equipe e lojas.' : 'Peça ao administrador para cadastrar os nomes em Expedição → Equipe e lojas.'; }
 function lancarRapido() {
   const nome = $('qkN').value, k = $('qkK').value, conf = EXP_CONF.indexOf(k) >= 0, txt = $('qkT').value.trim(), qp = Number(($('qkQ') ? $('qkQ').value : '').replace(/\D/g, '')) || null;
+  if (!nome && $('qkN').options.length) { aviso('Nada foi lançado: quem estava escolhido saiu da equipe em outro PC. Escolha o colaborador de novo.', 'bad'); $('qkN').focus(); return; }   // F-602
   if (!nome) { aviso('Nada foi lançado: não há colaborador na lista. ' + ondeEquipe(), 'bad'); return; }   // F-390 (26/12)
   if (!txt) { aviso('Digite as lojas.', 'bad'); return; }
   const quebrado = !conf && txt.match(/\d+[:=x\-]\d+[.,]\d+(?![\d:=x\-])/i);   // "2:15,5" gravava 15 na loja 2 e lia o "5" como outra loja

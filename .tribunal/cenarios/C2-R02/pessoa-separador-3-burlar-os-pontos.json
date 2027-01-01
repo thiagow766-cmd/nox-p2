@@ -45,7 +45,7 @@
    "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*1000)/1000,'pal '+Math.round(p.sepPal*1000)/1000,'desc '+Math.round(p.puxIt*1000)/1000+'/'+Math.round(p.puxPal*1000)/1000,'conf '+p.confIt]])))+' L1='+JSON.stringify(expDia(S.turno).L['1']||{})+' L2='+((expDia(S.turno).L['2']||{}).sep||'')+' L6='+((expDia(S.turno).L['6']||{}).sep||'')"
   },
   {
-   "anotar": "à mão: RAMIRO 9 itens 0,9 + 3 pallets 0,3 = 1,2; SEVERO 9 x 0,05 = 0,45"
+   "anotar": "à mão: RAMIRO 9 dos 13 itens: 0,9 + 3 pallets x 9/13 x 0,1 (0,21) = 1,11; SEVERO 9 x 0,05 = 0,45"
   },
   {
    "conferir": {
