@@ -2,14 +2,14 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 21:19 · app v0.29.46 · ciclo 2 · 643 achado(s), 58 decisão(ões), 933 teste(s) salvos
+Atualizada em 01/01/2027, 21:39 · app v0.29.46 · ciclo 2 · 644 achado(s), 58 decisão(ões), 933 teste(s) salvos
 
 ## Onde paramos
 
 - **Última fechada:** C2-R02 · Turno com a equipe em vários PCs, nuvem, Drive e app desatualizado. Consertadas as perdas de dados achadas, feita a pontuação por item e a trava de versão (F-534 a F-616). O Juiz aprovou a b5490cb para segunda, 04/01/2027, às 10:00; bateria, regressão e sorteio rodaram nela sem piora. Falta o 'pode publicar' do dono.
 - **Rodadas do Tribunal no ciclo:** 2 de 10 · próxima: R03 (Pesagem + Memória de cálculo)
 
-## Corrigidos aguardando re-teste (154)
+## Corrigidos aguardando re-teste (163)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -141,6 +141,13 @@ Atualizada em 01/01/2027, 21:19 · app v0.29.46 · ciclo 2 · 643 achado(s), 58 
 | F-513 | média | Folhas e PDFs | navegação por teclado | Folhas: o quadro 'Ficou de fora' entrou entre a escolha da loja e o Baixar; loja, Tab, Enter leva à Triagem em vez de baixar | corrigido | C2-R02 |
 | F-515 | média | Folhas e PDFs | navegação por teclado | Folhas: o quadro 'Ficou de fora' entrou entre 'Baixar PDF do dia' e 'Identificação do turno', e o Enter de costume levava à Triagem | corrigido | C2-R02 |
 | F-516 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Clicar num botão logo depois de digitar num campo não fazia nada: a tela era redesenhada no meio do clique | corrigido | C2-R02 |
+| F-523 | média | Pesagem | acréscimo para ficar mais eficiente | Pesagem: marcar um pallet azul pelo teclado custa 22 teclas por lote, fora o peso; a caixa branca custa 1 | corrigido | C2-R02 |
+| F-528 | média | Empilhador | acréscimo para ficar mais eficiente | Ressuprimento sem teto: 60 pallets num produto que tem 2,57 dão 6 pontos a quem ressupriu e zeram quem desceu, só com um texto miúdo na linha | corrigido | C2-R02 |
+| F-529 | média | Expedição | acréscimo para ficar mais eficiente | Pontos por item: o app não compara os itens lançados com os do pedido; FIFO 50 numa loja de 13 itens dá 5 pontos, e o mesmo produto repetido como fora da pré dá mais 0,1 por vez | corrigido | C2-R02 |
+| F-531 | média | Sistema de pontuação | acréscimo para ficar mais eficiente | Pontos: item que sai por motivo justo guarda o 0,1, mas a parte dos pallets da loja vai para o colega; e o empilhador perde os pallets que já desceu | corrigido | C2-R02 |
+| F-532 | média | Separação das lojas | acréscimo para ficar mais eficiente | Separação: dois PCs marcam pessoas diferentes na mesma loja ao mesmo tempo e só um nome fica; o outro separador fica sem ponto até alguém abrir o Conferir | corrigido | C2-R02 |
+| F-541 | média | Painel do dia | acréscimo para ficar mais eficiente | Avisar que o turno aberto é de dias atrás quando o PC volta de uma folga sem internet | corrigido | C2-R02 |
+| F-600 | média | Expedição | não funciona como deveria | Pontos: loja com parte dos itens anotada dá ao conferente de unidades só os itens anotados | corrigido | C2-R02 |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | corrigido | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | corrigido | C1-R01 |
 | F-022 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | layout / visual | Caminho no alto mostra pedaço do contador do menu: 'Turno / Empilhador 0/' e 'Turno / Pesagem 0/' | corrigido | C1-R01 |
@@ -167,8 +174,10 @@ Atualizada em 01/01/2027, 21:19 · app v0.29.46 · ciclo 2 · 643 achado(s), 58 
 | F-299 | baixa | Segurança e login | não funciona como deveria | Tela travada pelo Alt+L diz 'Ficou 15 minutos sem uso', mesmo tendo sido travada na hora | corrigido | C1-R11 |
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
 | F-489 | baixa | Pesagem | não funciona como deveria | Pesagem: com Enter rápido ou segurado, o aviso de erro vai juntando "Agora: Loja destino 2. Agora: Loja destino 3…" e não sai da tela | corrigido | C2-R01 |
+| F-617 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | A faixa de versão nova pode mostrar o número da versão que o PC já tem | corrigido | C2-R02 |
+| F-618 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | A espera de 30 minutos das marcas não acaba se o relógio do PC voltar | corrigido | C2-R02 |
 
-## A validar pelo Juiz (11)
+## A validar pelo Juiz (6)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -177,14 +186,9 @@ Atualizada em 01/01/2027, 21:19 · app v0.29.46 · ciclo 2 · 643 achado(s), 58 
 | F-402 | média | App inteiro (menu, barra de cima, busca, login, tema) | acréscimo para ficar mais eficiente | Dia fechado: guardar os números do fechamento e avisar em vermelho se algum deles mudar sozinho depois | a-validar | C2-R01 |
 | F-403 | média | Segurança e login | acréscimo para ficar mais eficiente | Tela de início e tela de entrar: dizer o que está guardado neste aparelho (turno, hora da última gravação, cópia) e, se o turno sumiu, oferecer a cópia ali | a-validar | C2-R01 |
 | F-404 | média | Segurança e login | acréscimo para ficar mais eficiente | Tela de entrar: voltar ao campo em que a pessoa estava, avisar Caps Lock, ter 'Mostrar senha' e dizer quantos segundos faltam na espera | a-validar | C2-R01 |
-| F-523 | média | Pesagem | acréscimo para ficar mais eficiente | Pesagem: marcar um pallet azul pelo teclado custa 22 teclas por lote, fora o peso; a caixa branca custa 1 | a-validar | C2-R02 |
-| F-528 | média | Empilhador | acréscimo para ficar mais eficiente | Ressuprimento sem teto: 60 pallets num produto que tem 2,57 dão 6 pontos a quem ressupriu e zeram quem desceu, só com um texto miúdo na linha | a-validar | C2-R02 |
-| F-529 | média | Expedição | acréscimo para ficar mais eficiente | Pontos por item: o app não compara os itens lançados com os do pedido; FIFO 50 numa loja de 13 itens dá 5 pontos, e o mesmo produto repetido como fora da pré dá mais 0,1 por vez | a-validar | C2-R02 |
-| F-531 | média | Sistema de pontuação | acréscimo para ficar mais eficiente | Pontos: item que sai por motivo justo guarda o 0,1, mas a parte dos pallets da loja vai para o colega; e o empilhador perde os pallets que já desceu | a-validar | C2-R02 |
-| F-532 | média | Separação das lojas | acréscimo para ficar mais eficiente | Separação: dois PCs marcam pessoas diferentes na mesma loja ao mesmo tempo e só um nome fica; o outro separador fica sem ponto até alguém abrir o Conferir | a-validar | C2-R02 |
-| F-541 | média | Painel do dia | acréscimo para ficar mais eficiente | Avisar que o turno aberto é de dias atrás quando o PC volta de uma folga sem internet | a-validar | C2-R02 |
+| F-619 | média | Colaboradores | não funciona como deveria | Colaboradores para quem só vê: não dava para trocar o período nem abrir uma pessoa | a-validar | - |
 
-## Abertos (21)
+## Abertos (18)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -201,14 +205,11 @@ Atualizada em 01/01/2027, 21:19 · app v0.29.46 · ciclo 2 · 643 achado(s), 58 
 | F-552 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Dia da atualização: quem ainda está no app antigo volta de propósito um peso ao valor certo e o app novo devolve o errado (o diário do F-549 toma a volta por gravação atrasada) | aberto | C2-R02 |
 | F-577 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Peso apagado volta sem aviso num PC que acabou de entrar pela nuvem, quando um PC parado no app antigo manda tudo | aberto | C2-R02 |
 | F-582 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Apagado no app antigo volta sem aviso quando os PCs novos ligados acabaram de recarregar (F5) ou de entrar pela nuvem | aberto | C2-R02 |
-| F-600 | média | Expedição | não funciona como deveria | Pontos: loja com parte dos itens anotada dá ao conferente de unidades só os itens anotados | aberto | C2-R02 |
 | F-127 | baixa | Memória de cálculo | ideia de teste | Memória em Word: conferir no Word de verdade loja com mais de 10 lotes (quebra de página e legenda) | aberto | C1-R03 |
 | F-174 | baixa | Expedição | ideia de teste | Testar: trazer de volta pelo app a planilha que o próprio app gerou | aberto | C1-R05 |
 | F-588 | baixa | Controle de pedidos | não funciona como deveria | Simulação da data corrigida: linhas do Controle de pedidos faltam no dia certo em poucas noites | aberto | C2-R02 |
 | F-590 | baixa | Contagem de paletes | não funciona como deveria | Contagem: dois caminhões no mesmo lugar da viagem, um deles de um PC no app antigo: fica um só na tela e o outro vai para Conferir | aberto | C2-R02 |
 | F-601 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Máquina lenta e digitação sem pausa: a nuvem pode não entrar nem mandar enquanto a pessoa digita, porque o limite de 90 s recomeça | aberto | C2-R02 |
-| F-617 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | A faixa de versão nova pode mostrar o número da versão que o PC já tem | aberto | C2-R02 |
-| F-618 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | A espera de 30 minutos das marcas não acaba se o relógio do PC voltar | aberto | C2-R02 |
 
 ## Verificados (corrigidos e re-testados) (415)
 

@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-02T00:19:47.889Z",
+ "atualizado": "2027-01-02T00:39:42.443Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -27008,17 +27008,25 @@
    "tela": "peso",
    "titulo": "Pesagem: marcar um pallet azul pelo teclado custa 22 teclas por lote, fora o peso; a caixa branca custa 1",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:34:40.383Z",
-   "atualizado": "2026-12-31T20:34:40.383Z",
+   "atualizado": "2027-01-02T00:39:36.682Z",
    "historico": [
     {
      "quando": "2026-12-31T20:34:40.383Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-02T00:39:36.682Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.47 (branch): Teclas A e M na Pesagem; cenário v0.29.47/pesagem-teclas-a-e-m"
     }
    ],
    "ref": [
@@ -27207,17 +27215,25 @@
    "tela": "empilhador",
    "titulo": "Ressuprimento sem teto: 60 pallets num produto que tem 2,57 dão 6 pontos a quem ressupriu e zeram quem desceu, só com um texto miúdo na linha",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:44:19.408Z",
-   "atualizado": "2026-12-31T20:44:19.408Z",
+   "atualizado": "2027-01-02T00:39:36.760Z",
    "historico": [
     {
      "quando": "2026-12-31T20:44:19.408Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-02T00:39:36.760Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.47 (branch): Pergunta acima dos pallets do produto; cenário v0.29.47/empilhador-60-pallets"
     }
    ],
    "detalhe": "1120924 (431 cx, 168 por pallet), IRIS desceu. No +, RAMIRO 'desceu mais 60'.",
@@ -27232,17 +27248,25 @@
    "tela": "expedicao",
    "titulo": "Pontos por item: o app não compara os itens lançados com os do pedido; FIFO 50 numa loja de 13 itens dá 5 pontos, e o mesmo produto repetido como fora da pré dá mais 0,1 por vez",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:44:19.503Z",
-   "atualizado": "2026-12-31T20:44:19.503Z",
+   "atualizado": "2027-01-02T00:39:36.843Z",
    "historico": [
     {
      "quando": "2026-12-31T20:44:19.503Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-02T00:39:36.843Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.47 (branch): Pergunta acima do pedido, na Expedição e no item fora da pré; cenários v0.29.47/expedicao-mais-que-o-pedido e fora-da-pre-repetido"
     }
    ],
    "detalhe": "Loja 1 tem 9 unidades e 4 de peso. FIFO RAMIRO 1:50 entra sem aviso (só avisa acima de 500). BATATA PRE-FRITA, que já está na loja 1, entra duas vezes como item fora da pré com 1 caixa. O conferente sobe junto.",
@@ -27301,17 +27325,25 @@
    "tela": "pontuacao",
    "titulo": "Pontos: item que sai por motivo justo guarda o 0,1, mas a parte dos pallets da loja vai para o colega; e o empilhador perde os pallets que já desceu",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:44:19.689Z",
-   "atualizado": "2026-12-31T20:44:19.689Z",
+   "atualizado": "2027-01-02T00:39:36.922Z",
    "historico": [
     {
      "quando": "2026-12-31T20:44:19.689Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-02T00:39:36.922Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.47 (branch): Item justo conta nos pallets do separador e o que desceu fica; teste do app Pontos (v0.29.47)"
     }
    ],
    "ref": [
@@ -27329,17 +27361,25 @@
    "tela": "separacao",
    "titulo": "Separação: dois PCs marcam pessoas diferentes na mesma loja ao mesmo tempo e só um nome fica; o outro separador fica sem ponto até alguém abrir o Conferir",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:44:19.773Z",
-   "atualizado": "2026-12-31T20:44:19.773Z",
+   "atualizado": "2027-01-02T00:39:37.003Z",
    "historico": [
     {
      "quando": "2026-12-31T20:44:19.773Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-02T00:39:37.003Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.47 (branch): Ficam os dois nomes; C2-R02/pessoa-separador-4 passa"
     }
    ],
    "ref": [
@@ -27702,17 +27742,25 @@
    "tela": "painel",
    "titulo": "Avisar que o turno aberto é de dias atrás quando o PC volta de uma folga sem internet",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:02:54.309Z",
-   "atualizado": "2026-12-31T21:02:54.309Z",
+   "atualizado": "2027-01-02T00:39:37.083Z",
    "historico": [
     {
      "quando": "2026-12-31T21:02:54.309Z",
      "status": "a-validar",
      "por": "testador",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-02T00:39:37.083Z",
+     "de": "a-validar",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.47 (branch): Faixa 10 s depois de abrir e aviso no Novo dia; cenário v0.29.47/turno-de-dias-atras-avisa"
     }
    ],
    "ref": [],
@@ -30648,11 +30696,11 @@
    "tela": "expedicao",
    "titulo": "Pontos: loja com parte dos itens anotada dá ao conferente de unidades só os itens anotados",
    "severidade": "media",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T18:07:45.367Z",
-   "atualizado": "2027-01-01T18:07:45.611Z",
+   "atualizado": "2027-01-02T00:39:37.166Z",
    "historico": [
     {
      "quando": "2027-01-01T18:07:45.367Z",
@@ -30667,6 +30715,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "Visto na sonda da célula menor. Média, não segura a versão."
+    },
+    {
+     "quando": "2027-01-02T00:39:37.166Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.47 (branch): Conferente de unidades ganha pela loja toda; teste do app Pontos (v0.29.47)"
     }
    ],
    "ref": [
@@ -31505,11 +31561,11 @@
    "tela": "geral",
    "titulo": "A faixa de versão nova pode mostrar o número da versão que o PC já tem",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T22:54:27.825Z",
-   "atualizado": "2027-01-01T22:54:28.001Z",
+   "atualizado": "2027-01-02T00:39:37.247Z",
    "historico": [
     {
      "quando": "2027-01-01T22:54:27.825Z",
@@ -31524,6 +31580,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "b5490cb: reproduzido. Só texto errado, e raro: o app costuma perguntar ao site antes."
+    },
+    {
+     "quando": "2027-01-02T00:39:37.247Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.47 (branch): Página vai para a cópia mais nova do PC"
     }
    ],
    "detalhe": "Quando a cópia do PC troca com a página aberta antes de o app perguntar a versão ao site, a faixa diz \"Saiu a versão 0.29.46\" num PC que está na 0.29.46. Nesse instante as duas cópias ainda existem e o código pega a primeira da lista, que é a velha. O app atualiza certo para a 0.29.47: só o número da frase está errado.",
@@ -31538,11 +31602,11 @@
    "tela": "geral",
    "titulo": "A espera de 30 minutos das marcas não acaba se o relógio do PC voltar",
    "severidade": "baixa",
-   "status": "aberto",
+   "status": "corrigido",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T22:54:27.917Z",
-   "atualizado": "2027-01-01T22:54:28.087Z",
+   "atualizado": "2027-01-02T00:39:37.328Z",
    "historico": [
     {
      "quando": "2027-01-01T22:54:27.917Z",
@@ -31557,6 +31621,14 @@
      "por": "juiz",
      "rodada": "C2-R02",
      "nota": "b5490cb: reproduzido. Precisa de relógio errado e de arquivo que nunca bate, juntos."
+    },
+    {
+     "quando": "2027-01-02T00:39:37.328Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.47 (branch): Relógio atrasado não prende a instalação"
     }
    ],
    "detalhe": "A hora da primeira recusa fica guardada no PC. Se o relógio estava adiantado e foi acertado, os 30 minutos só começam a contar quando a hora chegar na que foi guardada: com 1 dia de diferença, 24,5 horas sem atualizar e sem nuvem. Só acontece se, além disso, um arquivo continuar sem bater neste PC.",
@@ -31564,6 +31636,27 @@
    "obtido": "Com a hora guardada 24 h à frente, faltavam 24,5 h.",
    "evidencia": "sw.js, jaEsperou: Date.now() - j.desde. A hora adiantada foi posta por código: 1 de 1.",
    "sugestao": "Math.abs(Date.now() - j.desde). Numa cópia a versão entrou na tentativa seguinte."
+  },
+  {
+   "id": "F-619",
+   "tipo": "falha",
+   "tela": "colaboradores",
+   "titulo": "Colaboradores para quem só vê: não dava para trocar o período nem abrir uma pessoa",
+   "severidade": "media",
+   "status": "a-validar",
+   "origem": "claude",
+   "rodada": null,
+   "criado": "2027-01-02T00:39:42.442Z",
+   "atualizado": "2027-01-02T00:39:42.442Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T00:39:42.442Z",
+     "status": "a-validar",
+     "por": "claude",
+     "nota": "registrado"
+    }
+   ],
+   "evidencia": "cenário v0.29.47/colaboradores-so-ve falha na v0.29.46 e passa na v0.29.47"
   }
  ],
  "decisoes": [

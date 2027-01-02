@@ -185,6 +185,7 @@ function mpDetalhe(d) {
   const O = opcoesPainel(mpKind), per = O.find(o => o.id === mpId), p = per && pontosPeriodo(per.datas).L.find(x => x.nome === normE(mpQuem())); if (!p) return;
   const L = p.dg.filter(x => x.d === d).map(x => [x.eu || x.t, x.v]).concat((p.det || []).filter(x => x.d === d).map(x => [x.t, -x.v])), v = mpPt;
   janela('De onde vêm os pontos de ' + br(d), '<div class="tw"><table class="lt ptDet"><thead><tr><th>De onde vem</th><th class="n">Pontos</th></tr></thead><tbody>' + L.map(x => '<tr><td>' + esc(x[0]) + '</td><td class="n"><b>' + v(x[1]) + '</b></td></tr>').join('') + '<tr class="tot"><td>TOTAL</td><td class="n">' + v(L.reduce((a, x) => a + x[1], 0)) + '</td></tr></tbody></table></div>');
+  $('mbox').scrollTop = $('modal').scrollTop = 0;   // lista comprida abre pelo começo; o cursor fica no Fechar
 }
 $('v-meuspontos').addEventListener('click', e => { const k = e.target.closest('[data-mpk]'), b = e.target.closest('[data-ver]'); if (k) { mpKind = k.dataset.mpk; mpId = null; desenhar(); } else if (b) mpDetalhe(b.dataset.ver); });
 $('v-meuspontos').addEventListener('change', e => { if (e.target.id === 'mpSel') { mpId = e.target.value; desenhar(); } else if (e.target.id === 'mpQuem') { mpVer = e.target.value; desenhar(); } });

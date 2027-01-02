@@ -1,0 +1,130 @@
+{
+ "nome": "Colaboradores para quem só vê: o período e a pessoa se escolhem",
+ "objetivo": "Com Só vê em Colaboradores, trocar Dia/Mês, o período e abrir uma pessoa funciona pelo teclado; nada muda nos dados",
+ "inicio": "2027-01-05T20:00:00-03:00",
+ "equipe": [
+  "RAMIRO",
+  "IRIS"
+ ],
+ "pcs": {
+  "sala": {
+   "versao": "atual"
+  },
+  "doca": {
+   "versao": "atual"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "ODAIR",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const u=SEG.meta.usuarios.find(x=>x.nome==='ODAIR');acUsuario(u);u.ajuste=Object.assign(u.ajuste||{},{colaboradores:1});salvarJa();return true})()",
+   "nota": "ODAIR pode ver Colaboradores"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "colab",
+   "dia": 5,
+   "loja": 1,
+   "valor": "RAMIRO"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "ODAIR"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "colaboradores"
+  },
+  {
+   "faz": "esperar",
+   "ms": 700
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=(acSoVerAgora()===true&&colKind==='mes');if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "só vê, no mês"
+  },
+  {
+   "pc": "doca",
+   "faz": "focar",
+   "em": "#colK [data-colk='dia']"
+  },
+  {
+   "pc": "doca",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 500
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=(colKind==='dia'&&!$('colSel').disabled||colKind+' '+$('colSel').disabled);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "trocou para o dia"
+  },
+  {
+   "pc": "doca",
+   "faz": "focar",
+   "em": "#v-colaboradores [data-colp='RAMIRO']"
+  },
+  {
+   "pc": "doca",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 500
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=(colPessoa==='RAMIRO'||colPessoa);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "abriu a pessoa"
+  },
+  {
+   "pc": "doca",
+   "faz": "foto",
+   "nome": "so-ve"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

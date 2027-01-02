@@ -113,6 +113,12 @@
   },
   {
    "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=($('mbox').querySelector('h3').getBoundingClientRect().top>=0&&document.activeElement.textContent==='Fechar');if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "lista comprida abre pelo começo, com o cursor no Fechar"
+  },
+  {
+   "pc": "doca",
    "faz": "foto",
    "nome": "de-onde-vem"
   },
