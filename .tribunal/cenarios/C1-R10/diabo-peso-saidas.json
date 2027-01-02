@@ -71,7 +71,10 @@
    "foto": "esc"
   },
   {
-   "digitar": "abc"
+   "anotar": "era 'abc': desde a v0.29.47 a tecla A soma um pallet (F-523), e a letra não entra no campo"
+  },
+  {
+   "digitar": "xyz"
   },
   {
    "tecla": "Control+z"

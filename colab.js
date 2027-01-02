@@ -150,9 +150,10 @@ document.addEventListener('click', e => { if (!(e.target.closest && e.target.clo
 
 /* ---------- meus pontos (dono, 01/01/2027: o separador vê os próprios pontos, e só os dele) ---------- */
 let mpKind = 'semana', mpId = null, mpVer = '';
-/** Nome na equipe de quem entrou: o que o administrador ligou em Pessoas ou, sem isso, o nome igual ao do login. '' = nenhum. */
+/** Nome na equipe de quem entrou: o que o administrador ligou em Pessoas ou, sem isso, o nome igual ao do login ('-' = de ninguém). '' = nenhum. */
 function mpNomeDe(u) {
   const eq = (expM().equipe || []).concat(expM().saiu || []); if (!u) return '';
+  if (u.eq === '-') return '';   // o administrador disse que este login não é de ninguém da equipe
   return (u.eq && eq.find(n => normE(n) === normE(u.eq))) || eq.find(n => normE(n) === normE(u.nome)) || '';
 }
 const mpLivre = () => typeof SEG === 'undefined' || !SEG.on || !SEG.user || SEG.user.papel === 'admin';   // administrador (ou sem login): escolhe de quem ver

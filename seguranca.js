@@ -287,7 +287,7 @@ TELAS.seguranca = function () {
 /** A quem da equipe este login corresponde (tela Meus pontos). O nome igual liga sozinho. */
 function segEquipeSel(u) {
   const E = typeof expM === 'function' ? expM().equipe || [] : [], igual = E.find(n => normE(n) === normE(u.nome)), fixo = E.find(n => normE(n) === normE(u.eq || ''));
-  return '<select class="in" style="width:120px" data-seq="' + esc(u.id) + '" aria-label="Nome na equipe de ' + esc(u.nome) + '"><option value="">' + (igual ? esc(igual) : 'sem ligação') + '</option>' + E.filter(n => n !== igual).map(n => '<option value="' + esc(n) + '"' + (n === fixo ? ' selected' : '') + '>' + esc(n) + '</option>').join('') + '</select>';
+  return '<select class="in" style="width:120px" data-seq="' + esc(u.id) + '" aria-label="Nome na equipe de ' + esc(u.nome) + '"><option value="">' + (igual ? esc(igual) : 'sem ligação') + '</option>' + (igual ? '<option value="-"' + (u.eq === '-' ? ' selected' : '') + '>ninguém</option>' : '') + E.filter(n => n !== igual).map(n => '<option value="' + esc(n) + '"' + (n === fixo ? ' selected' : '') + '>' + esc(n) + '</option>').join('') + '</select>';
 }
 async function segCodigoNovo() { const cod = segCodigo(), salt = segRnd(16), K = await segKek(segNormCod(cod), salt, SEG_ITER); SEG.meta.rec = { salt: b64e(salt), iter: SEG_ITER, dek: await segCifra(K, SEG.dekRaw), admk: await segCifra(K, SEG.admkRaw) }; segLog('gerou novo código de recuperação'); salvarJa(); segMostrarCodigo(cod); }   // F-262: só depois de confirmar
 function segMostrarCodigo(codigo) {
@@ -309,7 +309,7 @@ async function segAtivar(nome, senha) {
 }
 $('v-seguranca').addEventListener('change', e => {
   const t = e.target;
-  if (t.dataset && t.dataset.seq && segAdmin()) { const u = SEG.meta.usuarios.find(x => x.id === t.dataset.seq); if (!u) return; if (t.value) u.eq = t.value; else delete u.eq; segLog(u.nome + (t.value ? ' ligado a ' + t.value + ' na equipe' : ' sem ligação na equipe')); salvarJa(); desenhar(); return; }
+  if (t.dataset && t.dataset.seq && segAdmin()) { const u = SEG.meta.usuarios.find(x => x.id === t.dataset.seq); if (!u) return; if (t.value) u.eq = t.value; else delete u.eq; const nm = mpNomeDe(u); segLog(u.nome + (nm ? ' ligado a ' + nm + ' na equipe' : ' sem ligação na equipe')); salvarJa(); desenhar(); return; }
   if (t.dataset && t.dataset.scargo && segAdmin()) { const u = SEG.meta.usuarios.find(x => x.id === t.dataset.scargo); if (!u) return; u.cargo = t.value; u.ajuste = {}; segLog(u.nome + ' passou para o cargo ' + acNomeCargo(u.cargo)); salvarJa(); desenhar(); return; }
   if (!t.dataset || !t.dataset.sperm || !segAdmin()) return;
   const [id, k] = t.dataset.sperm.split('|'), u = SEG.meta.usuarios.find(x => x.id === id); if (!u) return;

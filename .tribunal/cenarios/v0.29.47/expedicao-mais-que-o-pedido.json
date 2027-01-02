@@ -201,6 +201,42 @@
   },
   {
    "conferir": {
+    "js": "!!$('pnTxt')&&$('pnTxt').value==='RAMIRO 9'&&document.activeElement.id==='pnTxt'"
+   }
+  },
+  {
+   "focar": "#pnTxt"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "RAMIRO 90"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&(((expDia(S.turno)||{L:{}}).L['3']||{}).sep||'')==='RAMIRO 9'"
+   }
+  },
+  {
+   "conferir": {
     "semErros": true
    }
   }

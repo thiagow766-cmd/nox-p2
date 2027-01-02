@@ -229,7 +229,7 @@ let janelaVolta = null;
 function janela(titulo, html, botoes, focoEm) {
   if ($('modal').hidden) { const a = document.activeElement; janelaVolta = a && a !== document.body ? { el: a, chaves: chavesAdiante(a, false) } : null; }
   $('mbox').innerHTML = '<h3>' + esc(titulo) + '</h3><div id="mcorpo">' + html + '</div><div class="mbtn">' + (botoes || [['Fechar', '', null]]).map((b, k) => '<button class="bt ' + (b[1] || '') + '" data-mb="' + k + '">' + esc(b[0]) + '</button>').join('') + '</div>';
-  $('mbox').onkeydown = null; $('modal').hidden = false; ['perg', 'solta', 'espera', 'preso', 'diz'].forEach(d => { delete $('modal').dataset[d]; }); delete $('modal').dataset.avisado; rotulosTeclado($('mbox'));
+  $('mbox').onkeydown = null; $('modal').hidden = false; ['perg', 'solta', 'espera', 'preso', 'diz', 'esc'].forEach(d => { delete $('modal').dataset[d]; }); delete $('modal').dataset.avisado; rotulosTeclado($('mbox'));
   $('mbox').onclick = e => { const b = e.target.closest('[data-mb]'); if (!b) return; const f = (botoes || [])[Number(b.dataset.mb)]; const r = f && f[2] ? f[2]() : undefined; if (r !== false) fecharJanela(); };
   if (focoEm === undefined) focoEm = focoSeguro(botoes);
   const bs = $('mbox').querySelectorAll('[data-mb]'), p = bs[focoEm || 0] || bs[0]; if (p) p.focus();
@@ -241,8 +241,12 @@ function focoSeguro(botoes) {
   const L = botoes || []; if (!L[0] || L[0][1] !== 'dng') return 0;
   const k = L.findIndex(b => !b[2]); return k >= 0 ? k : L.length - 1;
 }
+/** Pergunta em que Esc (ou clicar fora) vale como o botão Cancelar, com tudo o que ele devolve: o número de antes, o texto digitado (F-529 e F-620, 02/01). Chamar logo depois de abrir a janela. */
+function escCancela() { const L = [...$('mbox').querySelectorAll('[data-mb]')], b = L.find(x => x.textContent === 'Cancelar'); if (b) $('modal').dataset.esc = b.dataset.mb; }
+/** Esc ou clique fora: aperta o Cancelar quando a janela pediu; nas outras, só fecha. */
+function janelaDesiste() { const k = $('modal').dataset.esc, b = k !== undefined && $('mbox').querySelector('[data-mb="' + k + '"]'); if (b) b.click(); else fecharJanela(); }
 function fecharJanela() {
-  $('modal').hidden = true; ['perg', 'solta', 'espera', 'preso'].forEach(d => { delete $('modal').dataset[d]; }); $('mbox').innerHTML = '';
+  $('modal').hidden = true; ['perg', 'solta', 'espera', 'preso', 'esc'].forEach(d => { delete $('modal').dataset[d]; }); $('mbox').innerHTML = '';
   const v = janelaVolta; janelaVolta = null; if (!v || !$('modal').hidden) return;
   devolverCursor(v);   // se quem fechou já pôs o cursor em outro lugar, ele fica lá
 }
@@ -262,8 +266,8 @@ function podeFechar() {
   if (Date.now() - Number(m.dataset.avisado || 0) < 5000) return true;
   m.dataset.avisado = Date.now(); aviso('O que você digitou será perdido. Aperte Esc de novo para descartar.', 'bad'); return false;
 }
-$('modal').addEventListener('click', e => { if (e.target.id === 'modal' && podeFechar()) fecharJanela(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').hidden && podeFechar()) fecharJanela(); });
+$('modal').addEventListener('click', e => { if (e.target.id === 'modal' && podeFechar()) janelaDesiste(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').hidden && podeFechar()) { if ($('modal').dataset.esc !== undefined) { e.preventDefault(); e.stopImmediatePropagation(); } janelaDesiste(); } });   // o Esc da pergunta não fecha também o painel da célula, atrás dela
 document.addEventListener('keydown', e => {   // Tab e Shift+Tab giram dentro da janela aberta
   if (e.key !== 'Tab' || $('modal').hidden || e.ctrlKey || e.altKey || e.metaKey) return;
   if ($('qk') && !$('qk').hidden) return;   // a busca rápida por cima cuida do próprio Tab

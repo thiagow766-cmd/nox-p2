@@ -1,0 +1,124 @@
+{
+ "nome": "Juiz: quem só vê Colaboradores e Pesagem não muda nada",
+ "objetivo": "F-619 e F-523",
+ "pcs": {
+  "sala": {},
+  "doca": {},
+  "fone": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "NEUSA",
+   "cargo": "conferente"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "DOCA 2",
+   "cargo": "separacao"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((()=>{const u=SEG.meta.usuarios.find(x=>x.nome==='NEUSA');acUsuario(u);u.ajuste=Object.assign(u.ajuste||{},{colaboradores:1,peso:1});salvarJa();return true})());if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "NEUSA só vê Colaboradores e Pesagem"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "colab",
+   "loja": 1,
+   "valor": "RAMIRO"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "colab",
+   "loja": 2,
+   "valor": "IRIS"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "NEUSA"
+  },
+  {
+   "pc": "fone",
+   "faz": "entrarPelaNuvem",
+   "quem": "DOCA 2"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "colaboradores"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(async()=>{const solto=()=>[...document.querySelectorAll('#v-colaboradores button,#v-colaboradores input,#v-colaboradores select,#v-colaboradores textarea')].filter(e=>!e.disabled&&e.offsetParent).map(e=>(e.id||Object.keys(e.dataset)[0]||e.tagName)+':'+(e.textContent||e.value).trim().slice(0,14)),j0=JSON.stringify(S)+JSON.stringify(M.exp);const a=solto();document.querySelector(\"#v-colaboradores [data-colp='RAMIRO']\").click();await new Promise(r=>setTimeout(r,500));const b=solto();window.__sol='lista '+[...new Set(a)].slice(0,20).join(', ')+' || pessoa '+[...new Set(b)].slice(0,20).join(', ');return JSON.stringify(S)+JSON.stringify(M.exp)===j0?true:'mudou dado'})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "peso"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(async()=>{const j0=JSON.stringify(S.peso),H=document.querySelector(\"#v-peso [data-col='H']\"),B=document.querySelector('#v-peso [data-pal]');for(const e of [H,B]){e.focus();e.dispatchEvent(new KeyboardEvent('keydown',{key:'a',bubbles:true,cancelable:true}))}await new Promise(r=>setTimeout(r,500));return JSON.stringify(S.peso)===j0?true:'gravou: '+JSON.stringify(S.peso).slice(0,200)+' travados '+H.disabled+B.disabled})()",
+   "nota": "quem só vê a Pesagem não soma pallet pela tecla"
+  },
+  {
+   "pc": "fone",
+   "faz": "conferir",
+   "js": "(async()=>{location.hash='#meuspontos';await new Promise(r=>setTimeout(r,600));trAbrir('meuspontos');await new Promise(r=>setTimeout(r,500));const t=TR.on?$('trBox').innerText.slice(0,120):'não abriu';if(TR.on)trFechar();return telaAtual==='meuspontos'&&/ainda não está ligado/.test($('v-meuspontos').textContent)?true:telaAtual+' '+t})()",
+   "nota": "treinamento sem nada para mostrar não quebra"
+  },
+  {
+   "pc": "fone",
+   "faz": "conferir",
+   "js": "(()=>{const E=SEG.meta.usuarios.map(u=>u.nome);return true})()"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "iguais"
+  }
+ ],
+ "equipe": [
+  "RAMIRO",
+  "IRIS",
+  "CELINA",
+  "ODAIR",
+  "SEVERO",
+  "KLEBER"
+ ]
+}

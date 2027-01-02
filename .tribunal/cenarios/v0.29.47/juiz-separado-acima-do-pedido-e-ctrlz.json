@@ -1,0 +1,136 @@
+{
+ "nome": "Juiz: no Separado (+) a soma passa do pedido, e Ctrl+Z desfaz o lançamento num passo",
+ "objetivo": "F-529: RAMIRO já tem os 9 da loja 3; IRIS 5 em Separado dá 14 e pergunta. Lançar assim mesmo grava os dois. Com o cursor fora do campo de texto, um Ctrl+Z volta só a RAMIRO 9. Número dentro do pedido não pergunta. focar leva ao primeiro campo: a navegação até lá não é o que se testa.",
+ "tela": "expedicao",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=[\"RAMIRO\", \"IRIS\", \"CELINA\", \"ODAIR\", \"SEVERO\", \"KLEBER\"];expM().confAuto='';salvar();desenhar()",
+   "nome": "equipe inventada"
+  }
+ ],
+ "passos": [
+  {
+   "js": "gravarCel(S.turno,'3','sep','RAMIRO 9');atualizarDia();desenharPainel()",
+   "nome": "loja 3: RAMIRO já tem os 9 do pedido"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "focar": "#qkN"
+  },
+  {
+   "tecla": "ArrowDown",
+   "ate": {
+    "js": "document.activeElement.value==='IRIS'"
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.id==='qkK'&&document.activeElement.value==='sep'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.m==='sep'"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "js": "document.activeElement.id==='qkT'"
+   },
+   "max": 20
+  },
+  {
+   "digitar": "3:5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&/14/.test($('mbox').textContent)&&document.activeElement.textContent==='Cancelar'&&(((expDia(S.turno)||{L:{}}).L['3']||{}).sep||'')==='RAMIRO 9'"
+   }
+  },
+  {
+   "foto": "separado"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "(((expDia(S.turno)||{L:{}}).L['3']||{}).sep||'')"
+  },
+  {
+   "conferir": {
+    "js": "(((expDia(S.turno)||{L:{}}).L['3']||{}).sep||'')==='RAMIRO 9 + IRIS 5'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.tagName==='BUTTON'"
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "'Ctrl+Z: '+(((expDia(S.turno)||{L:{}}).L['3']||{}).sep||'')+' '+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "(((expDia(S.turno)||{L:{}}).L['3']||{}).sep||'')==='RAMIRO 9'"
+   }
+  },
+  {
+   "focar": "#qkT"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "3:0 6:2 99:1"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&(((expDia(S.turno)||{L:{}}).L['6']||{}).sep||'')==='IRIS 2'&&/loja 99/.test($('toast').textContent)"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

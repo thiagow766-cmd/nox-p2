@@ -345,7 +345,7 @@ $('v-empilhador').addEventListener('change', e => {
     if (tot > 0 && soma > Math.ceil(tot - 1e-9) && n_(v) > n_(era)) { const volta = () => { const f = document.querySelector('#v-empilhador [data-dmp="' + CSS.escape(an) + '"]'); if (f) { f.focus(); try { f.select(); } catch (er) {} } }; desenhar();
       janela('Foram mesmo ' + nf(v, 2) + ' pallets?', '<p><b>' + esc(it.prod) + '</b> tem <b>' + nf(tot, 2) + '</b> pallet(s) hoje pela amarração' + (soma > n_(v) ? ', e o ressuprimento somaria <b>' + nf(soma, 2) + '</b>' : '') + '. Cada pallet vale ponto para quem desceu.</p>', [
         ['Gravar ' + nf(v, 2), 'dng', () => { const L = (S.desceuMais || {})[c] || [], x = L.indexOf(o) >= 0 ? o : L.find(y => y.id && y.id === o.id); if (!x) { aviso('Esta linha saiu em outro PC: nada foi gravado.', 'bad'); return; } x.p = v; empAnotar(c); mudou(); desenhar(); setTimeout(volta, 0); }],
-        ['Cancelar', '', () => { setTimeout(volta, 0); }]], 1); return; }
+        ['Cancelar', '', () => { setTimeout(volta, 0); }]], 1); escCancela(); return; }
     o.p = v; }
   empAnotar(c); mudou(); desenhar();
 });

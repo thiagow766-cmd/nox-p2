@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-02T00:50:40.943Z",
+ "atualizado": "2027-01-02T01:05:59.281Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -27008,11 +27008,11 @@
    "tela": "peso",
    "titulo": "Pesagem: marcar um pallet azul pelo teclado custa 22 teclas por lote, fora o peso; a caixa branca custa 1",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:34:40.383Z",
-   "atualizado": "2027-01-02T00:39:36.682Z",
+   "atualizado": "2027-01-02T01:00:54.935Z",
    "historico": [
     {
      "quando": "2026-12-31T20:34:40.383Z",
@@ -27027,6 +27027,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.47 (branch): Teclas A e M na Pesagem; cenário v0.29.47/pesagem-teclas-a-e-m"
+    },
+    {
+     "quando": "2027-01-02T01:00:54.935Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "v0.29.47 (365e5b6): o cenário falha na v0.29.46 e passa agora. Prova minha: num lote aceito, A põe a tara e derruba o aceite, igual à janela, e um Ctrl+Z traz os dois de volta; A, A e M seguidos somam os três; tara maior que o bruto avisa; caixa branca não ganha pallet."
     }
    ],
    "ref": [
@@ -27215,11 +27223,11 @@
    "tela": "empilhador",
    "titulo": "Ressuprimento sem teto: 60 pallets num produto que tem 2,57 dão 6 pontos a quem ressupriu e zeram quem desceu, só com um texto miúdo na linha",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:44:19.408Z",
-   "atualizado": "2027-01-02T00:39:36.760Z",
+   "atualizado": "2027-01-02T01:00:55.023Z",
    "historico": [
     {
      "quando": "2026-12-31T20:44:19.408Z",
@@ -27234,6 +27242,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.47 (branch): Pergunta acima dos pallets do produto; cenário v0.29.47/empilhador-60-pallets"
+    },
+    {
+     "quando": "2027-01-02T01:00:55.023Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "v0.29.47 (365e5b6): o cenário falha na v0.29.46 e passa agora. Prova minha: com a pergunta aberta, outro PC tirou a linha; quem confirmou Gravar 60 ficou com a linha de volta nos dois PCs, iguais. Quem tirou só recebe \"chegaram mudanças de outro PC\". Não chega à frase \"Esta linha saiu em outro PC\", porque com a janela aberta nada entra."
     }
    ],
    "detalhe": "1120924 (431 cx, 168 por pallet), IRIS desceu. No +, RAMIRO 'desceu mais 60'.",
@@ -27247,12 +27263,12 @@
    "tipo": "melhoria",
    "tela": "expedicao",
    "titulo": "Pontos por item: o app não compara os itens lançados com os do pedido; FIFO 50 numa loja de 13 itens dá 5 pontos, e o mesmo produto repetido como fora da pré dá mais 0,1 por vez",
-   "severidade": "media",
+   "severidade": "alta",
    "status": "corrigido",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:44:19.503Z",
-   "atualizado": "2027-01-02T00:39:36.843Z",
+   "atualizado": "2027-01-02T01:05:59.200Z",
    "historico": [
     {
      "quando": "2026-12-31T20:44:19.503Z",
@@ -27267,6 +27283,28 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.47 (branch): Pergunta acima do pedido, na Expedição e no item fora da pré; cenários v0.29.47/expedicao-mais-que-o-pedido e fora-da-pre-repetido"
+    },
+    {
+     "quando": "2027-01-02T01:00:55.099Z",
+     "de": "corrigido",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "mudou": {
+      "severidade": [
+       "media",
+       "alta"
+      ]
+     },
+     "nota": "v0.29.47 (365e5b6): a pergunta aparece e os dois cenários passam, mas sair dela com Esc grava um número que ninguém confirmou. Célula com RAMIRO 9, certa: marcar o campo, digitar 50, Tab, Esc. Fica RAMIRO 5, sem aviso. F5 com a pergunta aberta também deixa o 5. Na v0.29.46 ficava o 50 digitado. Causa: o 5 é gravado enquanto digita, e só o botão Cancelar chama a volta. Alta, e não média: troca um número certo por outro sem avisar; não é crítica porque exige passar do pedido e sair por Esc, e o número fica à vista na célula. Conserto provado numa cópia: no input, se o número passa do pedido, gravar de novo expEra.v. Roteiro juiz-esc-na-pergunta-dos-itens. O resto do F-529 está certo: Separado (+) soma, dia fechado pergunta, Ctrl+Z fora do campo de texto desfaz num passo."
+    },
+    {
+     "quando": "2027-01-02T01:05:59.200Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.47: o pedaço gravado (5 de 50) sai na hora em que o número passa do pedido; Esc e clique fora valem como Cancelar e não fecham o painel; cancelar no texto livre não apaga mais o que estava certo. Cenários: juiz-esc-na-pergunta-dos-itens e expedicao-mais-que-o-pedido"
     }
    ],
    "detalhe": "Loja 1 tem 9 unidades e 4 de peso. FIFO RAMIRO 1:50 entra sem aviso (só avisa acima de 500). BATATA PRE-FRITA, que já está na loja 1, entra duas vezes como item fora da pré com 1 caixa. O conferente sobe junto.",
@@ -27325,11 +27363,11 @@
    "tela": "pontuacao",
    "titulo": "Pontos: item que sai por motivo justo guarda o 0,1, mas a parte dos pallets da loja vai para o colega; e o empilhador perde os pallets que já desceu",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:44:19.689Z",
-   "atualizado": "2027-01-02T00:39:36.922Z",
+   "atualizado": "2027-01-02T01:00:55.178Z",
    "historico": [
     {
      "quando": "2026-12-31T20:44:19.689Z",
@@ -27344,6 +27382,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.47 (branch): Item justo conta nos pallets do separador e o que desceu fica; teste do app Pontos (v0.29.47)"
+    },
+    {
+     "quando": "2027-01-02T01:00:55.178Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "v0.29.47 (365e5b6): conta à parte: RAMIRO com 4 itens justos de 12 fica com 1 dos 3 pallets (era 0); loja digitada à mão não muda. Dois fornecedores: 2,54 e 2,50 pallets continuam com 3 lojas saindo, com todas saindo e no dia fechado (na v0.29.46 caíam para 1,83 e depois 0)."
     }
    ],
    "ref": [
@@ -27361,11 +27407,11 @@
    "tela": "separacao",
    "titulo": "Separação: dois PCs marcam pessoas diferentes na mesma loja ao mesmo tempo e só um nome fica; o outro separador fica sem ponto até alguém abrir o Conferir",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:44:19.773Z",
-   "atualizado": "2027-01-02T00:39:37.003Z",
+   "atualizado": "2027-01-02T01:00:55.258Z",
    "historico": [
     {
      "quando": "2026-12-31T20:44:19.773Z",
@@ -27380,6 +27426,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.47 (branch): Ficam os dois nomes; C2-R02/pessoa-separador-4 passa"
+    },
+    {
+     "quando": "2027-01-02T01:00:55.258Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "v0.29.47 (365e5b6): o roteiro falha na v0.29.46 e passa agora. Prova minha: 3 PCs acrescentam ao mesmo tempo e ficam os 4 nomes; um troca e outro acrescenta, fica um dos dois, com aviso e em Conferir; PC sem internet também soma ao voltar. PCs iguais no fim."
     }
    ],
    "ref": [
@@ -27742,11 +27796,11 @@
    "tela": "painel",
    "titulo": "Avisar que o turno aberto é de dias atrás quando o PC volta de uma folga sem internet",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T21:02:54.309Z",
-   "atualizado": "2027-01-02T00:39:37.083Z",
+   "atualizado": "2027-01-02T01:00:55.335Z",
    "historico": [
     {
      "quando": "2026-12-31T21:02:54.309Z",
@@ -27761,6 +27815,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.47 (branch): Faixa 10 s depois de abrir e aviso no Novo dia; cenário v0.29.47/turno-de-dias-atras-avisa"
+    },
+    {
+     "quando": "2027-01-02T01:00:55.335Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "v0.29.47 (365e5b6): o cenário falha na v0.29.46 e passa agora. Prova minha: o PC que ficou ligado 6 dias sem internet também avisa, Entendi não deixa a faixa voltar, e o turno da equipe chega com a internet."
     }
    ],
    "ref": [],
@@ -30696,11 +30758,11 @@
    "tela": "expedicao",
    "titulo": "Pontos: loja com parte dos itens anotada dá ao conferente de unidades só os itens anotados",
    "severidade": "media",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T18:07:45.367Z",
-   "atualizado": "2027-01-02T00:39:37.166Z",
+   "atualizado": "2027-01-02T01:00:55.414Z",
    "historico": [
     {
      "quando": "2027-01-01T18:07:45.367Z",
@@ -30723,6 +30785,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.47 (branch): Conferente de unidades ganha pela loja toda; teste do app Pontos (v0.29.47)"
+    },
+    {
+     "quando": "2027-01-02T01:00:55.414Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "v0.29.47 (365e5b6): conta à parte: SEVERO conferiu a loja 6, com 5 de 9 itens anotados, e a 7, sem ninguém: 18 itens (na v0.29.46, 14). Vale também para os dias já fechados na regra por item, porque a conta é refeita ao abrir."
     }
    ],
    "ref": [
@@ -31561,11 +31631,11 @@
    "tela": "geral",
    "titulo": "A faixa de versão nova pode mostrar o número da versão que o PC já tem",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T22:54:27.825Z",
-   "atualizado": "2027-01-02T00:39:37.247Z",
+   "atualizado": "2027-01-02T01:00:55.493Z",
    "historico": [
     {
      "quando": "2027-01-01T22:54:27.825Z",
@@ -31588,6 +31658,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.47 (branch): Página vai para a cópia mais nova do PC"
+    },
+    {
+     "quando": "2027-01-02T01:00:55.493Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "v0.29.47 (365e5b6): com a cópia trocando antes da pergunta ao site, a faixa diz o número da versão nova. Na v0.29.46 o mesmo caso mostra o número da que o PC já tem."
     }
    ],
    "detalhe": "Quando a cópia do PC troca com a página aberta antes de o app perguntar a versão ao site, a faixa diz \"Saiu a versão 0.29.46\" num PC que está na 0.29.46. Nesse instante as duas cópias ainda existem e o código pega a primeira da lista, que é a velha. O app atualiza certo para a 0.29.47: só o número da frase está errado.",
@@ -31602,11 +31680,11 @@
    "tela": "geral",
    "titulo": "A espera de 30 minutos das marcas não acaba se o relógio do PC voltar",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": "C2-R02",
    "criado": "2027-01-01T22:54:27.917Z",
-   "atualizado": "2027-01-02T00:39:37.328Z",
+   "atualizado": "2027-01-02T01:00:55.571Z",
    "historico": [
     {
      "quando": "2027-01-01T22:54:27.917Z",
@@ -31629,6 +31707,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.47 (branch): Relógio atrasado não prende a instalação"
+    },
+    {
+     "quando": "2027-01-02T01:00:55.571Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "v0.29.47 (365e5b6): com a hora guardada 24 h à frente a versão entra. Na v0.29.46 o mesmo caso não entra."
     }
    ],
    "detalhe": "A hora da primeira recusa fica guardada no PC. Se o relógio estava adiantado e foi acertado, os 30 minutos só começam a contar quando a hora chegar na que foi guardada: com 1 dia de diferença, 24,5 horas sem atualizar e sem nuvem. Só acontece se, além disso, um arquivo continuar sem bater neste PC.",
@@ -31643,20 +31729,69 @@
    "tela": "colaboradores",
    "titulo": "Colaboradores para quem só vê: não dava para trocar o período nem abrir uma pessoa",
    "severidade": "media",
-   "status": "a-validar",
+   "status": "verificado",
    "origem": "claude",
    "rodada": null,
    "criado": "2027-01-02T00:39:42.442Z",
-   "atualizado": "2027-01-02T00:39:42.442Z",
+   "atualizado": "2027-01-02T01:00:55.652Z",
    "historico": [
     {
      "quando": "2027-01-02T00:39:42.442Z",
      "status": "a-validar",
      "por": "claude",
      "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-02T01:00:55.652Z",
+     "de": "a-validar",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "v0.29.47 (365e5b6): o cenário falha na v0.29.46 e passa agora. Prova minha: para quem só vê, o que fica solto é período, PDF, abrir e fechar a pessoa, e nada muda nos dados."
     }
    ],
    "evidencia": "cenário v0.29.47/colaboradores-so-ve falha na v0.29.46 e passa na v0.29.47"
+  },
+  {
+   "id": "F-620",
+   "tipo": "falha",
+   "tela": "separacao",
+   "titulo": "Esc na pergunta do item fora da pré repetido fecha tudo e perde o que foi digitado",
+   "severidade": "baixa",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": null,
+   "criado": "2027-01-02T01:00:55.732Z",
+   "atualizado": "2027-01-02T01:05:59.281Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:00:55.732Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-02T01:00:55.813Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "v0.29.47 (365e5b6): reproduzido 1 de 1. Nada é gravado errado: a pessoa digita de novo."
+    },
+    {
+     "quando": "2027-01-02T01:05:59.281Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "v0.29.47: Esc vale como Cancelar na pergunta do item fora da pré e na dos pallets do ressuprimento. Cenários fora-da-pre-repetido e empilhador-60-pallets"
+    }
+   ],
+   "detalhe": "Fora da pré: loja 1, um produto que a loja já tem, 4 caixas, Salvar. Na pergunta, Cancelar volta à janela com o que foi digitado; Esc fecha as duas e não diz nada.",
+   "esperado": "Esc vale como Cancelar.",
+   "obtido": "Sem janela, sem item e sem aviso.",
+   "evidencia": "1 de 1 na v0.29.47. Mesma causa do F-529: o Esc da janela não chama a função do botão Cancelar.",
+   "sugestao": "Nas perguntas que têm o que devolver, Esc chama a função do Cancelar. Não testado."
   }
  ],
  "decisoes": [
@@ -80558,8 +80693,8 @@
   },
   {
    "id": "T-936",
-   "nome": "Fora da pré: item que a loja já tem pergunta antes",
-   "tela": null,
+   "nome": "Item fora da pré que a loja já tem: pergunta antes de contar duas vezes",
+   "tela": "separacao",
    "cenario": ".tribunal/cenarios/v0.29.47/fora-da-pre-repetido.json",
    "criado": "2027-01-02T00:50:40.858Z",
    "historico": [
@@ -80569,20 +80704,30 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "escrito com o conserto (v0.29.47); falta o Juiz"
+    },
+    {
+     "quando": "2027-01-02T01:00:56.147Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "v0.29.47 (365e5b6): 1 de 1; falha na v0.29.46. Ressalva: não testa o Esc."
     }
    ],
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": null,
-    "obs": "escrito com o conserto (v0.29.47); falta o Juiz"
+    "juiz": "válido com ressalva",
+    "obs": "v0.29.47 (365e5b6): 1 de 1; falha na v0.29.46. Ressalva: não testa o Esc."
    },
-   "atualizado": "2027-01-02T00:50:40.858Z"
+   "atualizado": "2027-01-02T01:00:56.147Z",
+   "achados": [
+    "F-529"
+   ]
   },
   {
    "id": "T-937",
-   "nome": "Meus pontos: o separador vê só os dele",
-   "tela": null,
+   "nome": "Meus pontos: o separador vê só os dele; o administrador liga o login ao nome da equipe",
+   "tela": "meuspontos",
    "cenario": ".tribunal/cenarios/v0.29.47/meus-pontos-so-os-dele.json",
    "criado": "2027-01-02T00:50:40.942Z",
    "historico": [
@@ -80592,15 +80737,387 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "escrito com o conserto (v0.29.47); falta o Juiz"
+    },
+    {
+     "quando": "2027-01-02T01:00:56.321Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "v0.29.47 (365e5b6): 1 de 1; a tela não existe na v0.29.46. Ressalva: a ligação do login ao nome é feita por código."
     }
    ],
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": null,
-    "obs": "escrito com o conserto (v0.29.47); falta o Juiz"
+    "juiz": "válido com ressalva",
+    "obs": "v0.29.47 (365e5b6): 1 de 1; a tela não existe na v0.29.46. Ressalva: a ligação do login ao nome é feita por código."
    },
-   "atualizado": "2027-01-02T00:50:40.942Z"
+   "atualizado": "2027-01-02T01:00:56.321Z",
+   "achados": []
+  },
+  {
+   "id": "T-938",
+   "nome": "Pesagem: A soma um pallet azul e M um marrom, no peso e na tara",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/v0.29.47/pesagem-teclas-a-e-m.json",
+   "criado": "2027-01-02T01:00:55.896Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:00:55.896Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.47 (365e5b6): 1 de 1; falha na v0.29.46."
+    }
+   ],
+   "achados": [
+    "F-523"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.47 (365e5b6): 1 de 1; falha na v0.29.46."
+   },
+   "atualizado": "2027-01-02T01:00:55.896Z"
+  },
+  {
+   "id": "T-939",
+   "nome": "Empilhador: 60 pallets num produto que tem menos pergunta antes",
+   "tela": "empilhador",
+   "cenario": ".tribunal/cenarios/v0.29.47/empilhador-60-pallets.json",
+   "criado": "2027-01-02T01:00:55.984Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:00:55.984Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.47 (365e5b6): 1 de 1; falha na v0.29.46."
+    }
+   ],
+   "achados": [
+    "F-528"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.47 (365e5b6): 1 de 1; falha na v0.29.46."
+   },
+   "atualizado": "2027-01-02T01:00:55.984Z"
+  },
+  {
+   "id": "T-940",
+   "nome": "Expedição: 50 itens numa loja que pediu 13 pergunta antes de lançar",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/v0.29.47/expedicao-mais-que-o-pedido.json",
+   "criado": "2027-01-02T01:00:56.066Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:00:56.066Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "v0.29.47 (365e5b6): 1 de 1; falha na v0.29.46. Ressalva: o Esc só é testado na caixa de texto, onde não há número pela metade."
+    }
+   ],
+   "achados": [
+    "F-529"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "v0.29.47 (365e5b6): 1 de 1; falha na v0.29.46. Ressalva: o Esc só é testado na caixa de texto, onde não há número pela metade."
+   },
+   "atualizado": "2027-01-02T01:00:56.066Z"
+  },
+  {
+   "id": "T-941",
+   "nome": "Colaboradores para quem só vê: o período e a pessoa se escolhem",
+   "tela": "colaboradores",
+   "cenario": ".tribunal/cenarios/v0.29.47/colaboradores-so-ve.json",
+   "criado": "2027-01-02T01:00:56.231Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:00:56.231Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.47 (365e5b6): 1 de 1; falha na v0.29.46. Chega a alguns campos com focar: prova a regra, não a navegação."
+    }
+   ],
+   "achados": [
+    "F-619"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.47 (365e5b6): 1 de 1; falha na v0.29.46. Chega a alguns campos com focar: prova a regra, não a navegação."
+   },
+   "atualizado": "2027-01-02T01:00:56.231Z"
+  },
+  {
+   "id": "T-942",
+   "nome": "PC que abre sem internet com um turno de 6 dias atrás avisa antes do Novo dia",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/v0.29.47/turno-de-dias-atras-avisa.json",
+   "criado": "2027-01-02T01:00:56.401Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:00:56.401Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.47 (365e5b6): 1 de 1; falha na v0.29.46."
+    }
+   ],
+   "achados": [
+    "F-541"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.47 (365e5b6): 1 de 1; falha na v0.29.46."
+   },
+   "atualizado": "2027-01-02T01:00:56.401Z"
+  },
+  {
+   "id": "T-943",
+   "nome": "RAMIRO 4: a CHEFE na sala e o ODAIR na doca lançam sobre o RAMIRO ao mesmo tempo",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/C2-R02/pessoa-separador-4-dois-pcs-ao-mesmo-tempo.json",
+   "criado": "2027-01-02T01:00:56.492Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:00:56.492Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.47 (365e5b6): 1 de 1; falha na v0.29.46."
+    }
+   ],
+   "achados": [
+    "F-532"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.47 (365e5b6): 1 de 1; falha na v0.29.46."
+   },
+   "atualizado": "2027-01-02T01:00:56.492Z"
+  },
+  {
+   "id": "T-944",
+   "nome": "Juiz: 50 digitado na célula, e a pessoa sai da pergunta com Esc ou F5",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/v0.29.47/juiz-esc-na-pergunta-dos-itens.json",
+   "criado": "2027-01-02T01:00:56.582Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:00:56.582Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "v0.29.47 (365e5b6): 2 de 2 falha; passa numa cópia com a sugestão. Chega a alguns campos com focar: prova a regra, não a navegação."
+    }
+   ],
+   "achados": [
+    "F-529"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "v0.29.47 (365e5b6): 2 de 2 falha; passa numa cópia com a sugestão. Chega a alguns campos com focar: prova a regra, não a navegação."
+   },
+   "atualizado": "2027-01-02T01:00:56.582Z"
+  },
+  {
+   "id": "T-945",
+   "nome": "Juiz: três PCs acrescentam nomes na loja, um troca enquanto outro acrescenta, e um estava sem internet",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/v0.29.47/juiz-tres-pcs-na-mesma-loja-e-um-troca.json",
+   "criado": "2027-01-02T01:00:56.669Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:00:56.669Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "v0.29.47 (365e5b6): 2 de 2; falha na v0.29.46. Ressalva: os nomes entram pelas funções do app."
+    }
+   ],
+   "achados": [
+    "F-532"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "v0.29.47 (365e5b6): 2 de 2; falha na v0.29.46. Ressalva: os nomes entram pelas funções do app."
+   },
+   "atualizado": "2027-01-02T01:00:56.669Z"
+  },
+  {
+   "id": "T-946",
+   "nome": "Juiz: no Separado (+) a soma passa do pedido, e Ctrl+Z desfaz o lançamento num passo",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/v0.29.47/juiz-separado-acima-do-pedido-e-ctrlz.json",
+   "criado": "2027-01-02T01:00:56.776Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:00:56.776Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.47 (365e5b6): 2 de 2. Chega a alguns campos com focar: prova a regra, não a navegação."
+    }
+   ],
+   "achados": [
+    "F-529"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.47 (365e5b6): 2 de 2. Chega a alguns campos com focar: prova a regra, não a navegação."
+   },
+   "atualizado": "2027-01-02T01:00:56.776Z"
+  },
+  {
+   "id": "T-947",
+   "nome": "Juiz: tecla A em lote aceito, em caixa branca, três vezes seguidas e com tara maior que o bruto",
+   "tela": "peso",
+   "cenario": ".tribunal/cenarios/v0.29.47/juiz-tecla-a-em-lote-aceito-e-caixa-branca.json",
+   "criado": "2027-01-02T01:00:56.864Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:00:56.864Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "v0.29.47 (365e5b6): 2 de 2. Ressalva: o aceite é clicado por código."
+    }
+   ],
+   "achados": [
+    "F-523"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "v0.29.47 (365e5b6): 2 de 2. Ressalva: o aceite é clicado por código."
+   },
+   "atualizado": "2027-01-02T01:00:56.864Z"
+  },
+  {
+   "id": "T-948",
+   "nome": "Juiz: contas do item que sai por motivo justo, do produto de dois fornecedores e do conferente de unidades",
+   "tela": "pontuacao",
+   "cenario": ".tribunal/cenarios/v0.29.47/juiz-contas-item-justo-dois-fornecedores-conferente.json",
+   "criado": "2027-01-02T01:00:56.956Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:00:56.956Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "v0.29.47 (365e5b6): 2 de 2; falha na v0.29.46. Ressalva: prova a conta, com os dados postos por código."
+    }
+   ],
+   "achados": [
+    "F-531",
+    "F-600"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "v0.29.47 (365e5b6): 2 de 2; falha na v0.29.46. Ressalva: prova a conta, com os dados postos por código."
+   },
+   "atualizado": "2027-01-02T01:00:56.956Z"
+  },
+  {
+   "id": "T-949",
+   "nome": "Juiz: nome ou número de outra pessoa em Meus pontos",
+   "tela": "meuspontos",
+   "cenario": ".tribunal/cenarios/v0.29.47/juiz-meus-pontos-nome-dos-outros.json",
+   "criado": "2027-01-02T01:00:57.051Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:00:57.051Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "v0.29.47 (365e5b6): 2 de 2: 8 períodos e 12 detalhes abertos. Ressalva: os dados entram por código."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "v0.29.47 (365e5b6): 2 de 2: 8 períodos e 12 detalhes abertos. Ressalva: os dados entram por código."
+   },
+   "atualizado": "2027-01-02T01:00:57.051Z"
+  },
+  {
+   "id": "T-950",
+   "nome": "Juiz: quem só vê Colaboradores e Pesagem não muda nada",
+   "tela": "colaboradores",
+   "cenario": ".tribunal/cenarios/v0.29.47/juiz-so-ve-nao-muda-nada.json",
+   "criado": "2027-01-02T01:00:57.134Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:00:57.134Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.47 (365e5b6): 2 de 2."
+    }
+   ],
+   "achados": [
+    "F-619",
+    "F-523"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.47 (365e5b6): 2 de 2."
+   },
+   "atualizado": "2027-01-02T01:00:57.134Z"
+  },
+  {
+   "id": "T-951",
+   "nome": "Juiz: o PC ficou ligado 6 dias sem internet",
+   "tela": "painel",
+   "cenario": ".tribunal/cenarios/v0.29.47/juiz-turno-antigo-em-pc-que-ficou-ligado.json",
+   "criado": "2027-01-02T01:00:57.214Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:00:57.214Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.47 (365e5b6): 2 de 2."
+    }
+   ],
+   "achados": [
+    "F-541"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.47 (365e5b6): 2 de 2."
+   },
+   "atualizado": "2027-01-02T01:00:57.214Z"
   }
  ],
  "teclado": {

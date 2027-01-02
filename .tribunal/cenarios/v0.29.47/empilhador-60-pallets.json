@@ -68,6 +68,31 @@
    }
   },
   {
+   "digitar": "60"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 350
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden"
+   }
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 350
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&!S.desceuMais['1120924'][0].p&&document.activeElement.dataset.dmp!==undefined&&document.activeElement.value===''"
+   }
+  },
+  {
    "js": "window._t=Math.ceil(divisaoDesceu(empItem('1120924')).tot)",
    "nome": "pallets inteiros do produto"
   },

@@ -1,0 +1,141 @@
+{
+ "nome": "Juiz: contas do item que sai por motivo justo, do produto de dois fornecedores e do conferente de unidades",
+ "objetivo": "F-531 e F-600, conferidos com conta feita à parte: RAMIRO 4 itens justos sobre o total da loja; loja digitada à mão; produto de dois fornecedores com 3 lojas saindo e depois todas; SEVERO ganha os itens das duas lojas.",
+ "tela": "expedicao",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=[\"RAMIRO\", \"IRIS\", \"CELINA\", \"ODAIR\", \"SEVERO\", \"KLEBER\"];expM().confAuto='';salvar();desenhar()",
+   "nome": "equipe inventada"
+  }
+ ],
+ "passos": [
+  {
+   "js": "(()=>{const g=dadosSeparacao().find(g=>g.loja==='3');window.__u=g.U.map(x=>x.cod);S.colab={'3':'RAMIRO, IRIS'};S.colabP={'3':'IRIS'};__u.forEach((c,i)=>gravarQuemItem('3',c,'u',[i<5?'RAMIRO':'IRIS']));mudou();desenhar()})()",
+   "nome": "loja 3: os 5 primeiros itens do RAMIRO, os outros e o peso da IRIS"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "js": "window.__r=window.__r||{};(()=>{expSyncJa();const d=S.turno,R=pontosPeriodo([d],{semBonus:true}).L,g=n=>R.find(p=>p.nome===n)||{sepIt:0,sepPal:0,confIt:0};__r['antes']={ram:[g('RAMIRO').sepIt,g('RAMIRO').sepPal].map(x=>Math.round(x*1000)/1000),iris:[g('IRIS').sepIt,g('IRIS').sepPal].map(x=>Math.round(x*1000)/1000),pal:pallLoja(d,'3').n,it:(expDia(d).pts.it||{})['3'],sep:expLinha(expDia(d),'3').sep,pesos:expLinha(expDia(d),'3').pesos}})()",
+   "nome": "foto das contas: antes"
+  },
+  {
+   "mostrar": "JSON.stringify(__r.antes)+' itens '+__u.length"
+  },
+  {
+   "js": "['f','d','p','f','c'].forEach((m,i)=>{const c=__u[i];dec(c).ns.push('3');marcarQuem('ns|'+c+'|3',true,m);Object.assign(S.quem['ns|'+c+'|3'],{})});mudou();desenhar()",
+   "nome": "os 5 do RAMIRO saem da loja: 4 por motivo justo, 1 que ele não pegou"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "js": "window.__r=window.__r||{};(()=>{expSyncJa();const d=S.turno,R=pontosPeriodo([d],{semBonus:true}).L,g=n=>R.find(p=>p.nome===n)||{sepIt:0,sepPal:0,confIt:0};__r['depois']={ram:[g('RAMIRO').sepIt,g('RAMIRO').sepPal].map(x=>Math.round(x*1000)/1000),iris:[g('IRIS').sepIt,g('IRIS').sepPal].map(x=>Math.round(x*1000)/1000),pal:pallLoja(d,'3').n,it:(expDia(d).pts.it||{})['3'],sep:expLinha(expDia(d),'3').sep,pesos:expLinha(expDia(d),'3').pesos}})()",
+   "nome": "foto das contas: depois"
+  },
+  {
+   "mostrar": "JSON.stringify(__r.depois)+' ns '+JSON.stringify(Object.values(expDia(S.turno).pts.ns||{})).slice(0,300)"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const r=__r.depois,t=4+r.iris[0],quer=Math.round(r.pal*4/t*1000)/1000;return r.ram[1]>0&&Math.abs(r.ram[1]-quer)<0.002&&Math.abs(r.ram[1]+r.iris[1]-r.pal)<0.005})()"
+   }
+  },
+  {
+   "js": "gravarCel(S.turno,'3','sep','IRIS 4, RAMIRO 1');atualizarDia()",
+   "nome": "loja digitada à mão na Expedição"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "js": "window.__r=window.__r||{};(()=>{expSyncJa();const d=S.turno,R=pontosPeriodo([d],{semBonus:true}).L,g=n=>R.find(p=>p.nome===n)||{sepIt:0,sepPal:0,confIt:0};__r['mao']={ram:[g('RAMIRO').sepIt,g('RAMIRO').sepPal].map(x=>Math.round(x*1000)/1000),iris:[g('IRIS').sepIt,g('IRIS').sepPal].map(x=>Math.round(x*1000)/1000),pal:pallLoja(d,'3').n,it:(expDia(d).pts.it||{})['3'],sep:expLinha(expDia(d),'3').sep,pesos:expLinha(expDia(d),'3').pesos}})()",
+   "nome": "foto das contas: mao"
+  },
+  {
+   "mostrar": "JSON.stringify(__r.mao)"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const r=__r.mao;return Math.abs(r.ram[1]+r.iris[1]-r.pal)<0.005&&r.ram[1]<r.pal/2})()"
+   }
+  },
+  {
+   "js": "gravarCel(S.turno,'6','sep','RAMIRO 5');gravarCel(S.turno,'6','cUni','SEVERO');gravarCel(S.turno,'7','sep','');gravarCel(S.turno,'7','cUni','SEVERO')",
+   "nome": "loja 6 com 5 itens anotados, loja 7 sem ninguém, SEVERO conferiu as duas"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "(()=>{const d=S.turno,p=pontosPeriodo([d],{semBonus:true}).L.find(x=>x.nome==='SEVERO');return 'SEVERO '+p.confIt+' de '+JSON.stringify([expDia(d).pts.it['6'],expDia(d).pts.it['7']])+' RAMIRO loja 7? '+/Loja 7/.test(JSON.stringify(pontosPeriodo([d],{semBonus:true}).L.find(x=>x.nome==='RAMIRO').dg))})()"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const d=S.turno,p=pontosPeriodo([d],{semBonus:true}).L.find(x=>x.nome==='SEVERO');return p.confIt===expDia(d).pts.it['6'][0]+expDia(d).pts.it['7'][0]})()"
+   }
+  },
+  {
+   "js": "(()=>{const c='1120924';ligarF2(c);Object.assign(dec(c).f2,{forn:'FRIGO B',uncx:dec(c).uncx||1,lay:5,alt:8,caixas:100});S.desceu={};S.desceu[c]='RAMIRO';S.desceu[c+'-F2']='IRIS';S.desceu['789043']='CELINA';mudou();desenhar();[c,c+'-F2','789043'].forEach(empAnotar);mudou();window.__ord=o=>JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k]]));window.__px=()=>__ord(puxTurno())+' '+__ord(puxItens());window.__p0=__px();window.__lj=Object.keys(itens(true).find(i=>i.cod===c).todas)})()",
+   "nome": "produto de dois fornecedores: RAMIRO desceu um, IRIS o outro; CELINA outro produto"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "'desceram '+__p0+' lojas '+__lj.length+' partes '+itensCaixa().filter(i=>/^1120924/.test(i.cod)).map(i=>i.cod+':'+empQtd(i)).join(' ')+' guardado '+JSON.stringify(S.desceuQ)"
+  },
+  {
+   "js": "(()=>{const c='1120924';__lj.slice(0,3).forEach(l=>{dec(c).ns.push(l);marcarQuem('ns|'+c+'|'+l,true,'d')});mudou();desenhar();window.__p1=__px()})()",
+   "nome": "3 lojas saem depois de descer"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "'3 saíram '+__p1+' partes '+itensCaixa().filter(i=>/^1120924/.test(i.cod)).map(i=>i.cod+':'+empQtd(i)).join(' ')"
+  },
+  {
+   "conferir": {
+    "js": "__p1===__p0"
+   }
+  },
+  {
+   "js": "(()=>{const c='1120924';__lj.slice(3).forEach(l=>{dec(c).ns.push(l);marcarQuem('ns|'+c+'|'+l,true,'d')});mudou();desenhar();window.__p2=__px()})()",
+   "nome": "todas as lojas saem"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "'todas saíram '+__p2"
+  },
+  {
+   "conferir": {
+    "js": "__p2===__p0"
+   }
+  },
+  {
+   "js": "(()=>{const d=S.turno;novoDia();window.__p3=__ord(expDia(d).pts.pux)+' '+__ord(expDia(d).pts.puxIt)})()",
+   "nome": "fecha o turno"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "'no dia fechado '+__p3"
+  },
+  {
+   "conferir": {
+    "js": "__p3===__p0"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

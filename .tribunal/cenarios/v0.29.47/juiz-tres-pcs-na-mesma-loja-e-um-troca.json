@@ -1,0 +1,234 @@
+{
+ "nome": "Juiz: três PCs acrescentam nomes na loja, um troca enquanto outro acrescenta, e um estava sem internet",
+ "objetivo": "F-532: só quem acrescentou é somado; troca continua em Conferir; sem internet também soma.",
+ "pcs": {
+  "sala": {},
+  "doca": {},
+  "tablet": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "ODAIR",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "NEUSA",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "colab",
+   "loja": 5,
+   "valor": "RAMIRO"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "colab",
+   "loja": 6,
+   "valor": "RAMIRO"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "ODAIR"
+  },
+  {
+   "pc": "tablet",
+   "faz": "entrarPelaNuvem",
+   "quem": "NEUSA"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "lancar",
+     "tipo": "colab",
+     "loja": 5,
+     "valor": "RAMIRO, IRIS"
+    },
+    {
+     "pc": "doca",
+     "faz": "lancar",
+     "tipo": "colab",
+     "loja": 5,
+     "valor": "RAMIRO, CELINA"
+    },
+    {
+     "pc": "tablet",
+     "faz": "lancar",
+     "tipo": "colab",
+     "loja": 5,
+     "valor": "RAMIRO, KLEBER"
+    }
+   ]
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((S.colab['5']||'').split(/,\\s*/).sort().join()==='CELINA,IRIS,KLEBER,RAMIRO'||S.colab['5']);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "três PCs acrescentam: ficam os quatro nomes"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=((S.colab['5']||'').split(/,\\s*/).sort().join()==='CELINA,IRIS,KLEBER,RAMIRO'||S.colab['5']);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "três PCs acrescentam: ficam os quatro nomes"
+  },
+  {
+   "pc": "tablet",
+   "faz": "conferir",
+   "js": "(()=>{const v=((S.colab['5']||'').split(/,\\s*/).sort().join()==='CELINA,IRIS,KLEBER,RAMIRO'||S.colab['5']);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "três PCs acrescentam: ficam os quatro nomes"
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "lancar",
+     "tipo": "colab",
+     "loja": 6,
+     "valor": "CELINA"
+    },
+    {
+     "pc": "doca",
+     "faz": "lancar",
+     "tipo": "colab",
+     "loja": 6,
+     "valor": "RAMIRO, IRIS"
+    }
+   ]
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((S.colab['6']==='CELINA'||S.colab['6']==='RAMIRO, IRIS')||S.colab['6']);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "um trocou e o outro acrescentou: fica um dos dois, não a soma"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=((S.colab['6']==='CELINA'||S.colab['6']==='RAMIRO, IRIS')||S.colab['6']);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "um trocou e o outro acrescentou: fica um dos dois, não a soma"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((window.__l6=S.colab['6'],true));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": ""
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "colab",
+   "loja": 7,
+   "valor": "IRIS"
+  },
+  {
+   "faz": "esperar",
+   "ms": 500
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "colab",
+   "loja": 7,
+   "valor": "RAMIRO"
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((S.colab['7']||'').split(/,\\s*/).sort().join()==='IRIS,RAMIRO'||S.colab['7']);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "um estava sem internet: ficam os dois"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=((S.colab['7']||'').split(/,\\s*/).sort().join()==='IRIS,RAMIRO'||S.colab['7']);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "um estava sem internet: ficam os dois"
+  },
+  {
+   "pc": "tablet",
+   "faz": "conferir",
+   "js": "(()=>{const v=((S.colab['7']||'').split(/,\\s*/).sort().join()==='IRIS,RAMIRO'||S.colab['7']);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "um estava sem internet: ficam os dois"
+  },
+  {
+   "faz": "iguais"
+  }
+ ],
+ "equipe": [
+  "RAMIRO",
+  "IRIS",
+  "CELINA",
+  "ODAIR",
+  "SEVERO",
+  "KLEBER"
+ ]
+}

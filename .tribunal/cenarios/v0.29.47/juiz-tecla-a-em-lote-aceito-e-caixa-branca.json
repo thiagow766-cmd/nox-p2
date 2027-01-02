@@ -1,0 +1,171 @@
+{
+ "nome": "Juiz: tecla A em lote aceito, em caixa branca, três vezes seguidas e com tara maior que o bruto",
+ "objetivo": "F-523: a tara nova derruba o aceite e o Ctrl+Z traz os dois de volta; caixa branca não ganha pallet.",
+ "tela": "peso",
+ "prep": "amostra",
+ "passos": [
+  {
+   "focar": "#v-peso [data-col='H']"
+  },
+  {
+   "digitar": "900"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "'900 kg sem tara: '+JSON.stringify(S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').k])+' sit '+linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').st+' | janela '+(!$('modal').hidden?$('mbox').textContent.slice(0,80):'não')+' | foco '+(document.activeElement.dataset.col||document.activeElement.tagName)+' | '+$('toast').textContent"
+  },
+  {
+   "js": "(()=>{const b=document.querySelector('#v-peso [data-pok]');if(b)b.click()})()",
+   "nome": "aceita o peso fora (o botão Aceitar não é o que se testa)"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "'depois do aceite: '+JSON.stringify(S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').k])+' sit '+linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').st+' | janela '+(!$('modal').hidden?$('mbox').textContent.slice(0,80):'não')+' | foco '+(document.activeElement.dataset.col||document.activeElement.tagName)+' | '+$('toast').textContent"
+  },
+  {
+   "mostrar": "'aceite: ok='+JSON.stringify((S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').k]||{}).ok)+' okPed='+JSON.stringify((S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').k]||{}).okPed)"
+  },
+  {
+   "focar": "#v-peso [data-col='H']"
+  },
+  {
+   "tecla": "a"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "'A num lote aceito: '+JSON.stringify(S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').k])+' sit '+linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').st+' | janela '+(!$('modal').hidden?$('mbox').textContent.slice(0,80):'não')+' | foco '+(document.activeElement.dataset.col||document.activeElement.tagName)+' | '+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const d=S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').k];return d.M===30&&d.ok===undefined&&d.okPed===undefined})()"
+   }
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "'Ctrl+Z: '+JSON.stringify(S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').k])+' sit '+linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').st+' | janela '+(!$('modal').hidden?$('mbox').textContent.slice(0,80):'não')+' | foco '+(document.activeElement.dataset.col||document.activeElement.tagName)+' | '+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const d=S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').k];return !d.M&&(d.ok!==undefined||d.okPed!==undefined)})()"
+   }
+  },
+  {
+   "focar": "#v-peso [data-col='H']"
+  },
+  {
+   "tecla": "a"
+  },
+  {
+   "tecla": "a"
+  },
+  {
+   "tecla": "m"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "'A A M sem esperar: '+JSON.stringify(S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').k])+' sit '+linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').st+' | janela '+(!$('modal').hidden?$('mbox').textContent.slice(0,80):'não')+' | foco '+(document.activeElement.dataset.col||document.activeElement.tagName)+' | '+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const d=S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').k];return d.pal.map(p=>p.o).join('')==='aam'&&d.M===85})()"
+   }
+  },
+  {
+   "focar": "#v-peso [data-col='H']"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "50"
+  },
+  {
+   "tecla": "a"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "'tara maior que o bruto: '+JSON.stringify(S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').k])+' sit '+linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').st+' | janela '+(!$('modal').hidden?$('mbox').textContent.slice(0,80):'não')+' | foco '+(document.activeElement.dataset.col||document.activeElement.tagName)+' | '+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "/maior que o peso bruto/.test($('toast').textContent)"
+   }
+  },
+  {
+   "focar": "#v-peso [data-col='H']"
+  },
+  {
+   "tecla": "b"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "'caixa branca: '+JSON.stringify(S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').k])+' sit '+linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').st+' | janela '+(!$('modal').hidden?$('mbox').textContent.slice(0,80):'não')+' | foco '+(document.activeElement.dataset.col||document.activeElement.tagName)+' | '+$('toast').textContent"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/Só a loja/.test(document.activeElement.textContent)"
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "'caixa branca só nesta loja: '+JSON.stringify(S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').k])+' sit '+linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').st+' | janela '+(!$('modal').hidden?$('mbox').textContent.slice(0,80):'não')+' | foco '+(document.activeElement.dataset.col||document.activeElement.tagName)+' | '+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').cb&&document.activeElement.dataset.col==='N'"
+   }
+  },
+  {
+   "digitar": "44"
+  },
+  {
+   "tecla": "a"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "'A no líquido da caixa branca: '+JSON.stringify(S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').k])+' sit '+linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').st+' | janela '+(!$('modal').hidden?$('mbox').textContent.slice(0,80):'não')+' | foco '+(document.activeElement.dataset.col||document.activeElement.tagName)+' | '+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "(S.peso[linhasPeso().flatMap(g=>g.linhas).find(x=>x.loja==='1'&&x.cod==='640058').k].pal||[]).length===4"
+   }
+  },
+  {
+   "mostrar": "'campo do líquido ficou com '+document.activeElement.value"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

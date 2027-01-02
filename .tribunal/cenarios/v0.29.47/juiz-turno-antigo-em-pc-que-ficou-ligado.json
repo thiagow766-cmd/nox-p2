@@ -1,0 +1,128 @@
+{
+ "nome": "Juiz: o PC ficou ligado 6 dias sem internet",
+ "objetivo": "F-541: o aviso também aparece em quem não fechou o app.",
+ "pcs": {
+  "sala": {},
+  "exp": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "NEUSA",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 5
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrarPelaNuvem",
+   "quem": "NEUSA"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "faz": "esperar",
+   "ms": 500
+  },
+  {
+   "faz": "passar",
+   "horas": 144
+  },
+  {
+   "faz": "esperar",
+   "ms": 1000
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 11
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "exp",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(async()=>{for(let i=0;i<90&&$('tuAntigo').hidden;i++)await new Promise(r=>setTimeout(r,250));const t=$('tuAntigo').textContent;return /6 dias/.test(t)?true:'sem faixa: ult='+NUV.ult+' turno '+S.turno+' hoje '+isoHoje()})()",
+   "nota": "PC que ficou ligado os 6 dias sem internet também avisa"
+  },
+  {
+   "pc": "exp",
+   "faz": "focar",
+   "em": "#tuOk"
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const v=($('tuAntigo').hidden||$('tuAntigo').textContent);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "Entendi some com a faixa e ela não volta"
+  },
+  {
+   "pc": "exp",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const v=(S.turno==='2027-01-11'||S.turno);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "com a internet de volta vem o turno da equipe"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ],
+ "inicio": "2027-01-05T20:00:00-03:00",
+ "equipe": [
+  "RAMIRO",
+  "IRIS",
+  "CELINA",
+  "ODAIR",
+  "SEVERO",
+  "KLEBER"
+ ]
+}

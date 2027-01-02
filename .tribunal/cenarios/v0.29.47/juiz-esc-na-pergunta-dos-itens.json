@@ -1,0 +1,159 @@
+{
+ "nome": "Juiz: 50 digitado na célula, e a pessoa sai da pergunta com Esc ou F5",
+ "objetivo": "F-529: sair da pergunta sem confirmar não pode deixar o 5 de 50 gravado, nem trocar por 5 os 9 que já estavam certos. focar leva ao campo: a navegação até lá não é o que se testa.",
+ "tela": "expedicao",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=[\"RAMIRO\", \"IRIS\", \"CELINA\", \"ODAIR\", \"SEVERO\", \"KLEBER\"];expM().confAuto='';salvar();desenhar()",
+   "nome": "equipe inventada"
+  }
+ ],
+ "passos": [
+  {
+   "js": "gravarCel(S.turno,'6','sep','RAMIRO 9');atualizarDia();desenharPainel()",
+   "nome": "loja 6: RAMIRO já tem os 9 certos"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "js": "expSel={l:'6',k:'sep'};atualizarDia();desenharPainel()",
+   "nome": "célula do Separador da loja 6 aberta"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "focar": "#pnL [data-pq='RAMIRO']"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "50"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "'digitou 50: gravado '+(((expDia(S.turno)||{L:{}}).L['6']||{}).sep||'')"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&/50/.test($('mbox').textContent)"
+   }
+  },
+  {
+   "foto": "pergunta"
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "'loja 6 depois do Esc: '+(((expDia(S.turno)||{L:{}}).L['6']||{}).sep||'')+' | '+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "(((expDia(S.turno)||{L:{}}).L['6']||{}).sep||'')==='RAMIRO 9'"
+   }
+  },
+  {
+   "js": "expSel={l:'3',k:'sep'};atualizarDia();desenharPainel()",
+   "nome": "célula do Separador da loja 3 aberta"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "focar": "#pnL [data-pq='RAMIRO']"
+  },
+  {
+   "digitar": "50"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "'digitou 50: gravado '+(((expDia(S.turno)||{L:{}}).L['3']||{}).sep||'')"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&/50/.test($('mbox').textContent)"
+   }
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "'depois do Esc: '+(((expDia(S.turno)||{L:{}}).L['3']||{}).sep||'')+' | campo '+((document.querySelector(\"#pnL [data-pq='RAMIRO']\")||{}).value)+' | foco '+(document.activeElement.dataset.pq||document.activeElement.tagName+'#'+document.activeElement.id)+' | '+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "(((expDia(S.turno)||{L:{}}).L['3']||{}).sep||'')===''"
+   }
+  },
+  {
+   "js": "expSel={l:'7',k:'sep'};atualizarDia();desenharPainel()",
+   "nome": "célula do Separador da loja 7 aberta"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "focar": "#pnL [data-pq='RAMIRO']"
+  },
+  {
+   "digitar": "50"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "'digitou 50: gravado '+(((expDia(S.turno)||{L:{}}).L['7']||{}).sep||'')"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "F5"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "'loja 7 depois do F5 com a pergunta aberta: '+(((expDia(S.turno)||{L:{}}).L['7']||{}).sep||'')"
+  },
+  {
+   "conferir": {
+    "js": "(((expDia(S.turno)||{L:{}}).L['7']||{}).sep||'')===''"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

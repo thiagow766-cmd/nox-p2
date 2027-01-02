@@ -93,6 +93,35 @@
    "esperar": 300
   },
   {
+   "conferir": {
+    "js": "/já está na loja 1/.test($('mbox').textContent)"
+   }
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&$('fPr').value==='BATATA PRE-FRITA PUBLIC 2KG (789043)'&&$('fCx').value==='4'&&$('fLj').value==='1'&&document.activeElement.id==='fPr'&&!(S.fora||[]).length"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.textContent==='Salvar'"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
    "tecla": "Shift+Tab"
   },
   {

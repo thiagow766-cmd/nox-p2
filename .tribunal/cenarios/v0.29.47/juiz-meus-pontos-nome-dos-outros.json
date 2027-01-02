@@ -1,0 +1,168 @@
+{
+ "nome": "Juiz: nome ou número de outra pessoa em Meus pontos",
+ "objetivo": "D-058: RAMIRO divide loja, FIFO, conferência, produto do Empilhador e divergência com outras pessoas, com dois dias na regra antiga. Em nenhum período, detalhe, busca, F5, treinamento ou endereço digitado aparece outro nome.",
+ "pcs": {
+  "sala": {},
+  "doca": {},
+  "fone": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "RAMIRO",
+   "cargo": "separacao"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "DOCA 2",
+   "cargo": "conferente"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((()=>{const d=S.turno,ant=diaAntes(d),velho='2026-12-02';S.colab={'1':'RAMIRO, IRIS','2':'IRIS','3':'RAMIRO','5':'RAMIRO, CELINA'};dec('684563').ns=['3'];marcarQuem('ns|684563|3',true,'f');\n S.desceu={'1120924':'RAMIRO, IRIS'};empAnotar('1120924');S.desceuMais={'1120924':[{id:'r1',n:'CELINA',p:1}]};\n const E=expM();gravarCel(d,'1','fifo','IRIS 2, RAMIRO 2');gravarCel(d,'2','cUni','RAMIRO, SEVERO');gravarCel(d,'2','cTot','SEVERO, RAMIRO');gravarCel(d,'2','cPeso','RAMIRO, KLEBER');\n M.ptsItem={desde:d};[ant,velho].forEach(x=>{E.dias[x]={L:{'1':{sep:'RAMIRO 5, IRIS 4 + CELINA 3',pesos:'IRIS 2',cUni:'RAMIRO, SEVERO',cPeso:'KLEBER, RAMIRO',lotes:3},'3':{sep:'IRIS 7',cTot:'RAMIRO'}},pts:{pal:{'1':6,'3':4},it:{'1':[12,2],'3':[7,0]},pux:{RAMIRO:3.5,IRIS:2},puxIt:{RAMIRO:2,IRIS:1},aju:{RAMIRO:{p:2,org:1},CELINA:{p:1}},aut:{'1':1}}}});\n M.div=(M.div||[]).concat([{id:'dj1',turno:d,loja:'1',tipo:'Falta',prod:'PRODUTO TESTE',cod:'684563',nf:'123',status:'Procedente',sep:'RAMIRO, IRIS',dRec:d,obs:'conversado com SEVERO'},{id:'dj2',turno:ant,loja:'1',tipo:'Peso',prod:'CARNE TESTE',cod:'640058',nf:'124',status:'Procedente',sep:'IRIS',dRec:ant}]);\n M.contagem=M.contagem||{};mudou();desenhar();return true})());if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "duas pessoas em tudo: separação, FIFO, conferência, empilhador, ajuda, divergência, e dois dias na regra antiga"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "RAMIRO"
+  },
+  {
+   "pc": "fone",
+   "faz": "entrarPelaNuvem",
+   "quem": "DOCA 2"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=(SEG.user.nome==='RAMIRO'&&expDia('2026-12-02')&&pontosPeriodo(['2026-12-02','2026-12-13','2026-12-14']).L.length>4||JSON.stringify([SEG.user.nome,pontosPeriodo(['2026-12-02','2026-12-13','2026-12-14']).L.map(p=>p.nome)]));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "os pontos dos outros existem neste PC: há o que vazar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(async()=>{const fora=/IRIS|CELINA|SEVERO|KLEBER|ODAIR|CHEFE|NEUSA|DOCA/,R=[];let n=0,det=0;location.hash='#meuspontos';await new Promise(r=>setTimeout(r,500));\n const olha=(onde,t)=>{const m=String(t).match(fora);if(m)R.push(onde+': '+m[0]+' em ...'+String(t).slice(Math.max(0,m.index-60),m.index+40));};\n for(const k of ['dia','semana','mes','ano']){document.querySelector('[data-mpk=\"'+k+'\"]').click();await new Promise(r=>setTimeout(r,120));for(const id of [...$('mpSel').options].map(o=>o.value)){$('mpSel').value=id;$('mpSel').dispatchEvent(new Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,80));n++;olha(k+' '+id,$('v-meuspontos').innerHTML);\n  const B=[...document.querySelectorAll('#v-meuspontos [data-ver]')].map(b=>b.dataset.ver);for(const d of B){document.querySelector('#v-meuspontos [data-ver=\"'+d+'\"]').click();await new Promise(r=>setTimeout(r,60));det++;olha('detalhe '+d,$('mbox').innerHTML);window.__linhas=(window.__linhas||[]).concat([...$('mbox').querySelectorAll('tbody tr')].map(t=>d+' '+t.textContent));fecharJanela();}}}\n window.__n=[n,det];return R.length?R.slice(0,6).join(' || '):n>6&&det>6?true:'olhou pouco: '+n+' '+det})()",
+   "nota": "nenhum nome dos outros em nenhum período nem no detalhe"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=((()=>{const P=opcoesPainel('ano')[0].datas,x=pontosPeriodo(P).L.find(p=>p.nome==='RAMIRO'),D=mpDias(x),s=D.reduce((a,o)=>a+o.sep+o.out+o.bon-o.desc,0),T=pontosPeriodo(P).L.filter(p=>{const q=mpDias(p).reduce((a,o)=>a+o.sep+o.out+o.bon-o.desc,0);return Math.abs(q-p.pontos)>0.011}).map(p=>p.nome);return Math.abs(s-x.pontos)<0.011&&!T.length||[s,x.pontos,T]})());if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "a soma dos dias é o total da Pontuação, para todos"
+  },
+  {
+   "pc": "doca",
+   "faz": "tecla",
+   "tecla": "Control+k"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "doca",
+   "faz": "digitar",
+   "texto": "iris"
+  },
+  {
+   "faz": "esperar",
+   "ms": 500
+  },
+  {
+   "pc": "doca",
+   "faz": "tecla",
+   "tecla": "Escape"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "doca",
+   "faz": "recarregar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=(telaAtual==='meuspontos'&&!/IRIS|CELINA|SEVERO|KLEBER/.test($('v-meuspontos').innerHTML)||telaAtual);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "depois do F5 e da senha volta à mesma tela, sem os outros"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(async()=>{location.hash='#colaboradores';await new Promise(r=>setTimeout(r,500));const v=document.querySelector('main>section:not([hidden])');(window.__t=window.__t||[]).push('colaboradores->'+telaAtual+(/IRIS|CELINA|SEVERO/.test(v.innerHTML)?' mostra nomes':''));return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(async()=>{location.hash='#pontuacao';await new Promise(r=>setTimeout(r,500));const v=document.querySelector('main>section:not([hidden])');(window.__t=window.__t||[]).push('pontuacao->'+telaAtual+(/IRIS|CELINA|SEVERO/.test(v.innerHTML)?' mostra nomes':''));return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(async()=>{location.hash='#exppainel';await new Promise(r=>setTimeout(r,500));const v=document.querySelector('main>section:not([hidden])');(window.__t=window.__t||[]).push('exppainel->'+telaAtual+(/IRIS|CELINA|SEVERO/.test(v.innerHTML)?' mostra nomes':''));return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(async()=>{location.hash='#relatorios';await new Promise(r=>setTimeout(r,500));const v=document.querySelector('main>section:not([hidden])');(window.__t=window.__t||[]).push('relatorios->'+telaAtual+(/IRIS|CELINA|SEVERO/.test(v.innerHTML)?' mostra nomes':''));return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(async()=>{location.hash='#expedicao';await new Promise(r=>setTimeout(r,500));const v=document.querySelector('main>section:not([hidden])');(window.__t=window.__t||[]).push('expedicao->'+telaAtual+(/IRIS|CELINA|SEVERO/.test(v.innerHTML)?' mostra nomes':''));return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(async()=>{location.hash='#seguranca';await new Promise(r=>setTimeout(r,500));const v=document.querySelector('main>section:not([hidden])');(window.__t=window.__t||[]).push('seguranca->'+telaAtual+(/IRIS|CELINA|SEVERO/.test(v.innerHTML)?' mostra nomes':''));return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(async()=>{location.hash='#meuspontos';await new Promise(r=>setTimeout(r,600));trAbrir('meuspontos');const R=[];for(let i=0;i<5&&TR.on;i++){await new Promise(r=>setTimeout(r,300));R.push($('trBox').innerText.slice(0,90));const b=[...$('trBox').querySelectorAll('button')].filter(x=>/róximo|ontinuar|ntendi|oncluir/.test(x.textContent))[0];if(!b)break;b.click()}const mau=R.some(t=>/IRIS|CELINA|SEVERO/.test(t));if(TR.on)trFechar();return mau||!R.length?'treino: '+JSON.stringify(R):true})()",
+   "nota": "treinamento"
+  },
+  {
+   "pc": "fone",
+   "faz": "conferir",
+   "js": "(async()=>{location.hash='#meuspontos';await new Promise(r=>setTimeout(r,500));return telaAtual!=='meuspontos'&&![...document.querySelectorAll('nav a[data-v=meuspontos]')].some(a=>a.offsetParent)?true:telaAtual})()",
+   "nota": "conferente, sem permissão: nem menu nem endereço digitado"
+  },
+  {
+   "faz": "iguais"
+  }
+ ],
+ "equipe": [
+  "RAMIRO",
+  "IRIS",
+  "CELINA",
+  "ODAIR",
+  "SEVERO",
+  "KLEBER"
+ ]
+}

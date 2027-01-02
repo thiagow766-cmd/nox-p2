@@ -113,6 +113,26 @@
   },
   {
    "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "!$('modal').hidden&&document.activeElement.textContent==='Cancelar'",
+   "nota": "v0.29.47 (F-529): passa do que a loja pediu, o app pergunta; aqui a pessoa confirma"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Shift+Tab"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
    "ms": 1200
   },
   {

@@ -611,14 +611,16 @@ function expPassa(d, l, k, novo) {
   const r = expLinha(expDia(d), l), t = x => lerCelula(normLanc(x || '', false)).total, soma = v => t(v) + (k === 'sep' ? t(r.atac) : k === 'atac' ? t(r.sep) : 0), tem = k === 'pesos' ? it[1] : k === 'fifo' ? it[0] + it[1] : it[0], fica = soma(novo);
   return fica > tem && fica > soma(r[k]) ? '<b>Loja ' + esc(l) + '</b>: ' + nf(fica, 0) + ' em ' + EXP_CURTO[k] + ', e o pedido tem ' + (tem ? nf(tem, 0) : 'nenhum') : '';
 }
-/** A célula como estava quando o cursor entrou no campo de itens: cancelar a pergunta volta a ela, e não ao número pela metade (o 5 de 50). */
+/** A célula como estava quando o cursor entrou no campo de itens: número acima do pedido devolve ela na hora, e o que fica não é o número pela metade (o 5 de 50). */
 let expEra = null;
+/** Devolve a célula ao que era antes de digitar. Se outro PC mudou a célula nesse meio tempo, não mexe. */
+function expVolta() { const E = expEra; if (!E || E.ult === E.v || (expLinha(expDia(E.d), E.l)[E.k] || '') !== E.ult) return; gravarCel(E.d, E.l, E.k, E.v); E.ult = E.v; atualizarDia(); }
 function perguntarItens(frases, grava, volta) {
-  janela('Mais itens do que a loja pediu?', frases.slice(0, 12).map(f => '<p>' + f + '.</p>').join('') + (frases.length > 12 ? '<p>E mais ' + (frases.length - 12) + ' loja(s).</p>' : '') + '<p class="hint">Cada item vale ponto. Confira o número antes de lançar.</p>', [['Lançar assim mesmo', 'dng', grava], ['Cancelar', '', volta || null]], 1);
+  janela('Mais itens do que a loja pediu?', frases.slice(0, 12).map(f => '<p>' + f + '.</p>').join('') + (frases.length > 12 ? '<p>E mais ' + (frases.length - 12) + ' loja(s).</p>' : '') + '<p class="hint">Cada item vale ponto. Confira o número antes de lançar.</p>', [['Lançar assim mesmo', 'dng', grava], ['Cancelar', '', volta || null]], 1); escCancela();
 }
 /** Grava a célula; se ela passa do pedido, pergunta antes. foco = para onde o cursor volta. */
 function gravarCelPergunta(d, l, k, v, depois, foco) {
-  const p = expPassa(d, l, k, v), faz = () => { gravarCel(d, l, k, v); depois(); }, volta = () => { const E = expEra; if (E && E.d === d && E.l === l && E.k === k && E.ult !== E.v && (expLinha(expDia(d), l)[k] || '') === E.ult) { gravarCel(d, l, k, E.v); E.ult = E.v; atualizarDia(); } desenharPainel(); setTimeout(() => { const f = document.querySelector(foco); if (f) { f.focus(); try { f.select(); } catch (e) {} } }, 0); };
+  const p = expPassa(d, l, k, v), faz = () => { gravarCel(d, l, k, v); depois(); }, volta = () => { desenharPainel(); setTimeout(() => { const f = document.querySelector(foco); if (f) { f.focus(); try { f.select(); } catch (e) {} } }, 0); };
   if (p) perguntarItens([p], faz, volta); else faz();
 }
 function addNome(txt, nome, q, modo, conf) {
@@ -906,8 +908,8 @@ function trazerMesArquivo(f) {
 }
 $('v-expedicao').addEventListener('input', e => { if (e.target.dataset.pq !== undefined && expSel) { if (/\D/.test(e.target.value)) { aviso('Itens: só número inteiro (ex.: 15).', 'bad'); e.target.setAttribute('aria-invalid', 'true'); return; }   // F-162: "1,5" não vira 15
     e.target.removeAttribute('aria-invalid'); const cb = e.target.closest('label').querySelector('[data-pn]'); if (e.target.value && !cb.checked) { cb.checked = true; cb.closest('label').classList.add('on'); }
-    // enquanto digita vai gravando; número que passa do pedido espera a pessoa sair do campo, e aí pergunta (F-529)
-    if (!expPassa(expData, expSel.l, expSel.k, lerPainel())) { salvarPainel(); if (expEra) expEra.ult = expLinha(expDia(expData), expSel.l)[expSel.k] || ''; } } });
+    // enquanto digita vai gravando; número que passa do pedido espera a pessoa sair do campo, e aí pergunta. O pedaço já gravado (o 5 de 50) sai na hora: nem Esc, nem F5, nem a tela de senha deixam ele para trás (F-529)
+    if (!expPassa(expData, expSel.l, expSel.k, lerPainel())) { salvarPainel(); if (expEra) expEra.ult = expLinha(expDia(expData), expSel.l)[expSel.k] || ''; } else if (expEra && expEra.d === expData && expEra.l === expSel.l && expEra.k === expSel.k) expVolta(); } });
 $('v-expedicao').addEventListener('focusin', e => { if (e.target.dataset && e.target.dataset.pq !== undefined && expSel) { const v = expLinha(expDia(expData), expSel.l)[expSel.k] || ''; expEra = { d: expData, l: expSel.l, k: expSel.k, v, ult: v }; } });
 $('v-expedicao').addEventListener('keydown', e => { if (e.target.id === 'qkT' && e.key === 'Enter') { e.preventDefault(); lancarRapido(); } if (e.target.dataset && e.target.dataset.pq !== undefined && e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
 document.addEventListener('keydown', e => {

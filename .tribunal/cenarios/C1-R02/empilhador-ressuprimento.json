@@ -187,17 +187,30 @@
    "digitar": "30"
   },
   {
+   "anotar": "v0.29.47 (F-528): 30 passa dos pallets do produto, o app pergunta antes; aqui a pessoa confirma, e a linha continua avisando"
+  },
+  {
    "tecla": "Tab",
    "espera": {
-    "texto": {
-     "seletor": "#v-empilhador .dmConta",
-     "contem": "ressuprimento maior que a conta: confira"
+    "janela": {
+     "contem": "Foram mesmo 30 pallets"
+    },
+    "foco": {
+     "tela": "janela",
+     "nome": "Cancelar"
     }
    }
   },
   {
-   "tecla": "Shift+Tab",
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Enter",
    "espera": {
+    "texto": {
+     "seletor": "#v-empilhador .dmConta",
+     "contem": "ressuprimento maior que a conta: confira"
+    },
     "js": "!!document.activeElement.dataset.dmp"
    }
   },
