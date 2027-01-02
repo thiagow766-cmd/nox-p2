@@ -119,9 +119,10 @@ function atualizarLinhaInv(i) {
   tr.querySelector('[data-iliq="' + i + '"]').innerHTML = '<b>' + (c.liq === null ? '—' : nf(c.liq, 3)) + '</b>';
   tr.querySelector('[data-ikg="' + i + '"]').textContent = c.kgcx === null ? '—' : nf(c.kgcx, 3);
 }
+const invId = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);   // F-503: cada pallet é um
 function novaLinhaInv(base) {
   const A = invAtual(), r = base ? { cod: base.cod, prod: base.prod, forn: base.forn, bruto: '', cx: base.cx, taraCx: base.taraCx, pcs: base.pcs, te: base.te, taraPal: base.taraPal, obs: '', fornAuto: base.fornAuto || 0, man: Object.assign({}, base.man || {}) } : { cod: '', prod: '', forn: '', bruto: '', cx: '', taraCx: '', pcs: '', te: '', taraPal: '', obs: '', man: {} };
-  if (r.man.prod) r.nomeCopia = 1;
+  r.id = invId(); if (r.man.prod) r.nomeCopia = 1;
   A.linhas.push(r); salvar(); return A.linhas.length - 1;
 }
 function focoInv(i, k) { setTimeout(() => { const el = document.querySelector('#v-inventario [data-ii="' + i + '"][data-ik="' + k + '"]'); if (el) { el.focus(); el.select && el.select(); } }, 20); }
@@ -138,7 +139,7 @@ $('v-inventario').addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'ivData') { invAtual().data = t.value; salvar(); return; }
   if (t.id === 'ivResp') { invAtual().resp = s_(t.value).trim(); salvar(); return; }
-  if (t.id === 'ivXl' && t.files[0]) { const f = t.files[0]; t.value = ''; f.arrayBuffer().then(b => importarInvXlsx(b)).catch(err => aviso('Não consegui ler a planilha: ' + err.message, 'bad')); return; }
+  if (t.id === 'ivXl' && t.files[0]) { const f = t.files[0]; t.value = ''; lendo(f.arrayBuffer().then(b => importarInvXlsx(b))).catch(err => aviso('Não consegui ler a planilha: ' + err.message, 'bad')); return; }
   if (t.dataset.ik) { const r = invAtual().linhas[Number(t.dataset.ii)], er = r && invErro(r); if (er) aviso('Linha ' + (Number(t.dataset.ii) + 1) + ': ' + er + '.', 'bad'); desenharKpisInv(); }
 });
 /** Depois de sair de um campo, atualiza só os indicadores (a tabela fica como está, o cursor não sai do lugar). */
@@ -165,7 +166,7 @@ $('v-inventario').addEventListener('click', async e => {
   if (t.dataset.idup !== undefined) { const i = Number(t.dataset.idup), n = novaLinhaInv(A.linhas[i]); A.linhas.splice(i + 1, 0, A.linhas.pop()); salvar(); desenhar(); focoInv(i + 1, 'bruto'); return; }
   if (t.dataset.idel !== undefined) { const i = Number(t.dataset.idel), r = A.linhas[i];
     if (!linhaUsada(r)) { A.linhas.splice(i, 1); salvar(); desenhar(); return; }
-    janela('Apagar o pallet ' + (i + 1) + '?', '<p>' + esc((r.prod || r.cod || '') + (r.bruto !== '' ? ' · ' + fmtN(r.bruto, 3) + ' kg' : '')) + '</p>', [['Apagar', 'dng', () => { A.linhas.splice(i, 1); salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
+    janela('Apagar o pallet ' + (i + 1) + '?', '<p>' + esc((r.prod || r.cod || '') + (r.bruto !== '' ? ' · ' + fmtN(r.bruto, 3) + ' kg' : '')) + '</p>', [['Apagar', 'dng', () => { const k = A.linhas.indexOf(r); if (k >= 0) A.linhas.splice(k, 1); salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
   if (t.id === 'ivBranco') { escolherFolhaBranco(); return; }
   if ((t.id === 'ivPdf' || t.id === 'ivXls') && invSemCod(A)) aviso(invSemCod(A) + ' pallet(s) com peso e sem código ficaram FORA deste arquivo.', 'bad');
   if (t.id === 'ivPdf' || t.id === 'ivXls') { const ng = A.linhas.filter(r => r.cod && calcInv(r).liq !== null && !(calcInv(r).liq > 0)).length; if (ng) aviso(ng + ' pallet(s) com peso líquido zero ou negativo ficaram FORA do total deste arquivo. Confira o peso bruto.', 'bad'); }
@@ -177,11 +178,11 @@ $('v-inventario').addEventListener('click', async e => {
   const H = invM().hist;
   if (t.dataset.ihab !== undefined) { const x = H[Number(t.dataset.ihab)];
     janela('Abrir o inventário de ' + esc(br(x.data)) + '?', '<p>Ele volta para a tela de lançamento para conferir ou corrigir.' + (A.linhas.some(linhaUsada) ? ' O inventário que está na tela agora é guardado antes.' : '') + '</p>',
-      [['Abrir', 'pri', () => { const I = invM(), k = Number(t.dataset.ihab); const atual = I.atual; I.atual = JSON.parse(JSON.stringify(I.hist[k])); I.hist.splice(k, 1); if (atual.linhas.some(linhaUsada)) I.hist.unshift(Object.assign({}, atual, { linhas: atual.linhas.filter(linhaUsada) })); invAba = 'lanc'; salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
+      [['Abrir', 'pri', () => { const I = invM(), k = I.hist.indexOf(x); if (k < 0) { aviso('Este inventário já foi aberto ou tirado em outro PC.', 'bad'); return; } const atual = I.atual; I.atual = JSON.parse(JSON.stringify(I.hist[k])); I.hist.splice(k, 1); if (atual.linhas.some(linhaUsada)) I.hist.unshift(Object.assign({}, atual, { linhas: atual.linhas.filter(linhaUsada) })); invAba = 'lanc'; salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
   if (t.dataset.ihpdf !== undefined) { const x = H[Number(t.dataset.ihpdf)], doc = gerarPdf([folhaInv(x), folhaInvResumo(x)], 'l'); if (doc) await baixarArquivo('INVENTARIO_' + s_(x.data).replace(/-/g, '') + '.pdf', doc.output('arraybuffer')); return; }
   if (t.dataset.ihxls !== undefined) { const x = H[Number(t.dataset.ihxls)]; await baixarArquivo('INVENTARIO_' + s_(x.data).replace(/-/g, '') + '.xlsx', planilhaInv(x)); return; }
-  if (t.dataset.ihdel !== undefined) { const k = Number(t.dataset.ihdel), x = H[k];
-    janela('Excluir o inventário de ' + esc(br(x.data)) + '?', '<p>Não tem volta (a não ser por um backup).</p>', [['Excluir', 'dng', () => { H.splice(k, 1); salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
+  if (t.dataset.ihdel !== undefined) { const x = H[Number(t.dataset.ihdel)];
+    janela('Excluir o inventário de ' + esc(br(x.data)) + '?', '<p>Não tem volta (a não ser por um backup).</p>', [['Excluir', 'dng', () => { const j = H.indexOf(x); if (j >= 0) H.splice(j, 1); salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
 });
 
 /* ================= folhas, planilha e importação ================= */
@@ -230,7 +231,7 @@ function importarInvXlsx(buf) {
   const resp = s_((rows[1] || [])[2]).replace(/^Respons[aá]vel:\s*/i, '').trim() || s_((rows[1] || [])[3]).trim();
   const num = v => v === '' || v === null ? '' : (typeof v === 'number' ? v : numInv(v));
   const linhas = rows.slice(ic + 1).filter(r => s_(r[1]).trim() || s_(r[4]).trim()).map(r => {
-    const x = { cod: cod_(s_(r[1]).replace(/\.0$/, '')), prod: s_(r[2]).trim(), forn: s_(r[3]).trim(), bruto: num(r[4]), cx: num(r[5]), taraCx: num(r[6]), pcs: num(r[7]), te: num(r[8]), taraPal: num(r[9]), obs: s_(r[12]).trim(), man: {} };
+    const x = { id: invId(), cod: cod_(s_(r[1]).replace(/\.0$/, '')), prod: s_(r[2]).trim(), forn: s_(r[3]).trim(), bruto: num(r[4]), cx: num(r[5]), taraCx: num(r[6]), pcs: num(r[7]), te: num(r[8]), taraPal: num(r[9]), obs: s_(r[12]).trim(), man: {} };
     // valores que vieram da planilha ficam como digitados (não são trocados pelo banco)
     INV_AUTO.forEach(k => { if (x[k] !== '') x.man[k] = true; });
     return x; });

@@ -44,8 +44,13 @@ const AC_PADRAO = {
 const acNomeCargo = k => (AC_CARGO_NOMES.find(c => c[0] === k) || [k, 'Encarregado'])[1];
 const acFun = k => AC_FUN.find(f => f[0] === k);
 /** Permissões de cada cargo (guardadas nos cadastros; o que não foi mexido vem do padrão). */
+/* Valem as que estão junto do login: na nuvem só o administrador grava essa parte. A cópia em M.cargos fica para quem usa sem login e para o app antigo. */
+const acGuardados = () => (typeof SEG !== 'undefined' && SEG.on && SEG.meta && SEG.meta.cargos) || (M && M.cargos) || {};
+function acGuardar(g) { M.cargos = g; if (typeof SEG !== 'undefined' && SEG.on && SEG.meta) SEG.meta.cargos = JSON.parse(JSON.stringify(g)); }
+/** Login feito antes de 27/12: o administrador leva as permissões que já existiam para junto do login. */
+function acMigrar() { if (typeof SEG !== 'undefined' && SEG.on && SEG.meta && !SEG.meta.cargos && SEG.user && SEG.user.papel === 'admin' && M) SEG.meta.cargos = JSON.parse(JSON.stringify(M.cargos || {})); }
 function acCargos() {
-  const g = (M && M.cargos) || {}, r = {};
+  const g = acGuardados(), r = {};
   AC_CARGO_NOMES.forEach(c => { r[c[0]] = Object.assign({}, AC_PADRAO[c[0]], g[c[0]] || {}); });
   return r;
 }
@@ -92,7 +97,7 @@ function acCargosHtml() {
   const C = acCargos();
   return '<div class="card pad" style="margin-bottom:14px"><h3>Cargos e permissões</h3><p class="hint" style="margin:4px 0 0">Escolha, para cada cargo, o que a pessoa <b>não vê</b>, <b>só vê</b> (abre e imprime, sem mudar nada) ou <b>vê e mexe</b>. Quem tem o cargo recebe isso ao entrar. Para mudar só uma pessoa, use <b>Permissões</b> na aba Pessoas. O administrador vê e mexe em tudo.' + (SEG.on ? '' : ' <b>Vale depois de ativar o login.</b>') + '</p>' +
     '<div class="bar" style="margin:10px 0 0"><button class="bt" id="acPadrao">Voltar ao padrão do app</button></div></div>' +
-    acTabela(AC_CARGO_NOMES.map(c => '<th>' + esc(c[1]) + '</th>').join(''), f => AC_CARGO_NOMES.map(c => '<td>' + acSel('data-acc="' + c[0] + '|' + f[0] + '"', Math.min(f[3], Number(C[c[0]][f[0]]) || 0), f[3]) + '</td>').join(''));
+    acTabela(AC_CARGO_NOMES.map(c => '<th>' + esc(c[1]) + '</th>').join(''), f => AC_CARGO_NOMES.map(c => '<td data-c="' + esc(c[1]) + '">' + acSel('data-acc="' + c[0] + '|' + f[0] + '"', Math.min(f[3], Number(C[c[0]][f[0]]) || 0), f[3]) + '</td>').join(''));
 }
 /** Janela de permissões de uma pessoa: começa igual ao cargo; o que for diferente fica marcado. */
 function acPessoa(u) {
@@ -111,12 +116,12 @@ function acPessoa(u) {
 }
 document.addEventListener('change', e => {
   const t = e.target; if (!t.dataset || !t.dataset.acc || !segAdmin()) return;
-  const [c, k] = t.dataset.acc.split('|'); M.cargos = M.cargos || {}; M.cargos[c] = M.cargos[c] || {}; M.cargos[c][k] = Number(t.value);
+  const [c, k] = t.dataset.acc.split('|'); const g = JSON.parse(JSON.stringify(acGuardados())); g[c] = g[c] || {}; g[c][k] = Number(t.value); acGuardar(g);
   t.className = 'in acN' + t.value; if (typeof segLog === 'function') segLog('cargo ' + acNomeCargo(c) + ': ' + acFun(k)[1] + ' → ' + AC_NIV[t.value]); salvar();
 });
 document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('#acPadrao'); if (!t || !segAdmin()) return;
-  janela('Voltar ao padrão?', '<p>As permissões dos 4 cargos voltam a ser as que vieram com o app. Os ajustes feitos pessoa a pessoa continuam.</p>', [['Voltar ao padrão', 'dng', () => { M.cargos = {}; if (typeof segLog === 'function') segLog('voltou os cargos ao padrão'); salvarJa(); desenhar(); }], ['Cancelar', '', null]]);
+  janela('Voltar ao padrão?', '<p>As permissões dos 4 cargos voltam a ser as que vieram com o app. Os ajustes feitos pessoa a pessoa continuam.</p>', [['Voltar ao padrão', 'dng', () => { acGuardar({}); if (typeof segLog === 'function') segLog('voltou os cargos ao padrão'); salvarJa(); desenhar(); }], ['Cancelar', '', null]]);
 });
 /* ---------- "Só vê": nada muda, de verdade (3 camadas) ----------
    1) campos e botões que mudam dados ficam travados — na tela e nas janelas que ela abrir;
@@ -128,7 +133,7 @@ const AC_LIVRES = '#ctDia,#ctCrLoja,#cpT,#cpL,#cpS,#cpB,#pxTurno,#pxDia,#dvTipo,
 // botões que só mostram, filtram, navegam ou imprimem
 const AC_BT_LIVRE = /^\s*(pdf|imprimir|baixar a folha|baixar o pdf|modo tv|tela cheia|anterior|próxim|abrir \/ fechar todos|fechar|cancelar|copiar)/i;
 function acBotaoLivre(b) {
-  if (b.closest('.tabs') || b.closest('#plist') || b.closest('#modo3d') || b.closest('#temaSeg') || b.closest('#empModo') || b.closest('#ppK') || b.dataset.tab || b.dataset.ver != null) return true;
+  if (b.closest('.tabs') || b.closest('#plist') || b.closest('#modo3d') || b.closest('#temaSeg') || b.closest('#empModo') || b.closest('#ppK') || b.dataset.tab || b.dataset.ver != null || b.closest('.trocaDia')) return true;
   if (b.closest('#mbox')) return /^\s*(fechar|cancelar|copiar|imprimir|já guardei|ok)\s*$/i.test(b.textContent);   // nas janelas: só fechar/copiar/imprimir
   const t = b.textContent.trim(); return /pdf|\.xlsx|planilha \(/i.test(t) || AC_BT_LIVRE.test(t) || ['ppTv', 'ppPdf', 'ppXls', 'ctPdf', 'ctCracha', 'baixar', 'baixarId', 'baixarDia', 'trAjuda'].indexOf(b.id) >= 0;
 }
@@ -169,7 +174,7 @@ function acTravarTela(v) {
   let fx = el.querySelector('.acSoVer'); if (fx && !so) fx.remove();
   if (!so) { AC_FOTO = null; return; }
   if (AC_FOTO && acFotoConferir()) { _acVoltando = true; try { if (TELAS[v]) TELAS[v](); } finally { _acVoltando = false; } acDestravarEm(el); AC_FOTO = null; }   // mudou: volta e redesenha (o que a própria tela cria ao abrir entra na foto nova)
-  if (!AC_FOTO) acFotoTirar();
+  if (!AC_FOTO) { if (typeof expSyncJa === 'function') expSyncJa(); acFotoTirar(); }   // F-504: o que a tela de antes ainda ia atualizar entra na foto; senão parecia que esta pessoa mexeu
   acTravarEm(el);
   const f = acFun(v); if (f && f[3] < 2) { if (fx) fx.remove(); return; }   // tela que já é só de ver (painel, folhas…): sem aviso
   if (!fx) { fx = document.createElement('div'); fx.className = 'acSoVer'; fx.innerHTML = '<b>Somente consulta</b> Você pode olhar, filtrar e imprimir esta tela. Para alterar algo, fale com o administrador.'; const top = el.querySelector('.top'); if (top) top.after(fx); else el.prepend(fx); }

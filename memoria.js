@@ -5,14 +5,15 @@ const fEmb = x => Math.abs(x * 1000 - Math.round(x * 1000)) < 1e-6 ? f3(x) : Str
 const ROTULOS = ['Peso Bruto', 'Qtd. de Caixas', 'Peso da Caixa', 'Tara das Caixas', 'Qtd. de Peças na Caixa', 'Peso da Embalagem', 'Tara das Embalagens', 'Tara do Palete', 'TARA TOTAL', 'PESO LÍQUIDO'];
 /** Fornecedor(es) do lote: com caixas de outro fornecedor junto (14/12), mostra os dois — na mesma ordem das contas ("6 + 4"). */
 function mcForn(i) { const X = (i.ext || []).filter(e => e.cx > 0); return X.length ? [i.forn || '—'].concat(X.map(e => e.forn || 'outro fornecedor')).join(' + ') : (i.forn || '—'); }
-function mcLegenda(i, k) { const X = (i.ext || []).filter(e => e.cx > 0); return 'Lote ' + (k + 1) + ': ' + i.prod + ' — Nº pré-transferência ' + i.pre + (X.length ? ' — fornecedores (na ordem das contas): ' + [(i.forn || '—') + ' (' + i.cx + ' cx)'].concat(X.map(e => (e.forn || 'outro fornecedor') + ' (' + e.cx + ' cx)')).join(' + ') : ''); }
+function mcLegenda(i, k) { const X = (i.ext || []).filter(e => e.cx > 0); return 'Lote ' + (k + 1) + ': ' + i.prod + ' — Nº pré-transferência ' + i.pre + (i.cb ? ' — caixa branca (peso líquido informado)' : '') + (X.length ? ' — fornecedores (na ordem das contas): ' + [(i.forn || '—') + ' (' + i.cx + ' cx)'].concat(X.map(e => (e.forn || 'outro fornecedor') + ' (' + e.cx + ' cx)')).join(' + ') : ''); }
 function fatias(l) { const o = []; for (let k = 0; k < l.length; k += MAXCOL) o.push(l.slice(k, k + MAXCOL)); return o; }
 /** Linhas da tabela de cálculo de uma fatia de lotes (texto já formatado). */
 function linhasCalculo(fat, fi) {
   const lin = [['']].concat(ROTULOS.map(t => [t]));
   fat.forEach((i, k) => { const v = calcVals(i), sem = v.sem;
     const X = i.ext || [], j = (a, f) => [a].concat(X.map(e => f(e))).join(' + ');   // outro fornecedor no mesmo lote: "15 + 8"
-    lin[0].push('Lote ' + (fi * MAXCOL + k + 1)); lin[1].push(f3(i.bruto)); lin[2].push(sem ? '—' : j(String(i.cx), e => String(e.cx))); lin[3].push(sem ? '—' : j(f3(i.pcx), e => f3(e.pcx))); lin[4].push(f3(v.tc));
+    lin[0].push('Lote ' + (fi * MAXCOL + k + 1)); if (i.cb) { for (let r = 1; r < 10; r++) lin[r].push('—'); lin[10].push(f3(v.liq)); return; }   // caixa branca: só o líquido
+    lin[1].push(f3(i.bruto)); lin[2].push(sem ? '—' : j(String(i.cx), e => String(e.cx))); lin[3].push(sem ? '—' : j(f3(i.pcx), e => f3(e.pcx))); lin[4].push(f3(v.tc));
     lin[5].push(sem ? '—' : j(String(i.pcs), e => String(e.pcs))); lin[6].push(sem ? '—' : j(fEmb(i.emb), e => fEmb(e.emb))); lin[7].push(f3(v.te)); lin[8].push(f3(v.pal)); lin[9].push(f3(v.tt)); lin[10].push(f3(v.liq)); });
   return lin;
 }
@@ -22,11 +23,19 @@ function mcProblemas(D) { const out = []; D.lojas.forEach(l => l.itens.forEach(i
   else if (!v.sem && !(v.tc > 0)) out.push('Loja ' + l.loja + ' · ' + i.prod + (i.cx > 0 ? ': sem tara de caixa (só o palete foi descontado)' : ': sem caixas, o peso bruto sai como líquido (só o palete é descontado)')); })); return out; }
 /** item 9 (dono, 25/12): lotes suspeitos, cada um com o campo da Pesagem para ir direto. */
 function mcSuspeitos() { const out = []; linhasPeso().forEach(g => g.linhas.forEach(x => { if (vaz(x.H)) return; const onde = 'Loja ' + g.loja + ' · ' + x.prod + ': ';
-  if (x.st === 'fora') out.push({ k: x.k, col: 'H', t: onde + 'peso fora do esperado' }); else if (n_(x.N) <= 0) out.push({ k: x.k, col: 'H', t: onde + 'peso líquido ' + (n_(x.N) < 0 ? 'negativo' : 'zero') }); else if (!x.sem && n_(x.I) > 0 && !(n_(x.J) > 0)) out.push({ k: x.k, col: 'J', t: onde + 'sem tara de caixa' }); else if (!x.sem && !(n_(x.cxTot) > 0)) out.push({ k: x.k, col: 'I', t: onde + 'sem caixas: o bruto sai como líquido' }); })); return out; }
+  const H = x.cb ? 'N' : 'H'; if (x.cxMudou) out.push({ k: x.k, col: 'I', t: onde + 'pesado com ' + nf(x.cxMudou) + ' caixas, agora são ' + nf(x.cxTot) }); else if (x.st === 'fora') out.push({ k: x.k, col: H, t: onde + 'peso fora do esperado' }); else if (x.longe === 1) out.push({ k: x.k, col: H, t: onde + 'peso longe do pedido (' + nf(x.N, 1) + ' kg de ' + nf(x.pedKg, 1) + ' pedidos)' }); else if (n_(x.N) <= 0) out.push({ k: x.k, col: H, t: onde + 'peso líquido ' + (n_(x.N) < 0 ? 'negativo' : 'zero') }); else if (!x.sem && n_(x.I) > 0 && !(n_(x.J) > 0)) out.push({ k: x.k, col: 'J', t: onde + 'sem tara de caixa' }); else if (!x.sem && !(n_(x.cxTot) > 0)) out.push({ k: x.k, col: 'I', t: onde + 'sem caixas: o bruto sai como líquido' }); })); return out; }
 function mcIr(k, col) { fecharJanela(); location.hash = '#peso'; setTimeout(() => { const c = document.querySelector('#v-peso [data-pk="' + CSS.escape(k) + '"][data-col="' + col + '"]'); if (c) { c.scrollIntoView({ block: 'center' }); c.focus(); if (c.select) c.select(); } }, 300); }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-mcir]'); if (b) mcIr(b.dataset.mcir, b.dataset.col); });
-function mcConferir(D, fazer) { const P = mcProblemas(D), Q = mcSuspeitos(), Qt = Q.map(q => q.t), extra = P.filter(p => !Qt.some(t => p.indexOf(t.split(':')[0]) === 0)); if (!P.length && !Q.length) return fazer();
-  janela('Conferir antes de gerar', '<p class="hint">Aperte Enter num lote para ir direto ao campo dele na Pesagem.</p>' + Q.slice(0, 12).map(q => '<p><button class="bt sm" data-mcir="' + esc(q.k) + '" data-col="' + q.col + '">' + esc(q.t) + '</button></p>').join('') + (Q.length > 12 ? '<p>e mais ' + (Q.length - 12) + '.</p>' : '') + (extra.length ? '<p>' + extra.slice(0, 6).map(esc).join('<br>') + '</p>' : ''), [['Gerar mesmo assim', 'dng', () => { fazer(); }], ['Cancelar', '', null]], 1); }
+/** F-490 (dono, 01/01/2027): lote pesado sem a tara do palete só lembra, não trava. Sem ela, o palete vai junto no peso líquido. */
+function mcSemPalete() { return linhasPeso().flatMap(g => g.linhas.filter(x => !vaz(x.H) && !x.sem && !x.pal && vaz(x.M)).map(x => ({ k: x.k, t: 'Loja ' + g.loja + ' · ' + x.prod }))); }
+function mcLembreteHtml(T) { const mp = mediasPal();
+  return '<p id="mcSemPal"><b>' + (T.length > 1 ? T.length + ' lotes estão' : '1 lote está') + ' sem a tara do palete</b>: o palete vai junto no peso líquido (de ' + nf(Math.min(mp.a, mp.m), 0) + ' a ' + nf(Math.max(mp.a, mp.m), 0) + ' kg cada). Se foi sem palete, está certo.</p>' +
+    T.slice(0, 6).map(q => '<p><button class="bt sm" data-mcir="' + esc(q.k) + '" data-col="M">' + esc(q.t) + '</button></p>').join('') + (T.length > 6 ? '<p>e mais ' + (T.length - 6) + '.</p>' : ''); }
+/** Só o lembrete da tara: o cursor já abre em Gerar. */
+function mcLembrar(fazer) { const T = mcSemPalete(); if (!T.length) return fazer();
+  janela('Lembrete: tara do palete', mcLembreteHtml(T), [['Gerar', 'pri', () => { fazer(); }], ['Voltar e marcar a tara', '', () => { mcIr(T[0].k, 'M'); return false; }]], 0); }
+function mcConferir(D, fazer) { const P = mcProblemas(D), Q = mcSuspeitos(), Qt = Q.map(q => q.t), extra = P.filter(p => !Qt.some(t => p.indexOf(t.split(':')[0]) === 0)); if (!P.length && !Q.length) return mcLembrar(fazer);
+  const T = mcSemPalete(); janela('Conferir antes de gerar', '<p class="hint">Aperte Enter num lote para ir direto ao campo dele na Pesagem.</p>' + Q.slice(0, 12).map(q => '<p><button class="bt sm" data-mcir="' + esc(q.k) + '" data-col="' + q.col + '">' + esc(q.t) + '</button></p>').join('') + (Q.length > 12 ? '<p>e mais ' + (Q.length - 12) + '.</p>' : '') + (extra.length ? '<p>' + extra.slice(0, 6).map(esc).join('<br>') + '</p>' : '') + (T.length ? mcLembreteHtml(T) : ''), [['Gerar mesmo assim', 'dng', () => { fazer(); }], ['Cancelar', '', null]], 1); }
 /** Refazer um dia já fechado não troca a memória guardada (de propósito); o erro era o silêncio (bateria às cegas, 25/12). */
 function memoriaGuardadaDifere() {
   const h = (M.memHist || {})[S.turno]; if (!h || S.diaLiberado === S.turno || !diaFechado(S.turno)) return false;
@@ -61,7 +70,7 @@ function mcAnteriores() {
   return '<div class="bar" id="mcAnt"><label class="f">Reimprimir a memória de outro dia<select class="in" id="mcDia">' + dias.map(d => '<option value="' + esc(d) + '">' + esc(br(d)) + '</option>').join('') + '</select></label><button class="bt" data-mcant="pdf">PDF da memória</button><button class="bt" data-mcant="nota">PDF do resumo para nota</button></div>';
 }
 $('v-memoria').addEventListener('click', async e => {
-  const b = e.target.closest('[data-mcant]'); if (!b) return; const d = $('mcDia').value, H = ((M && M.memHist) || {})[d]; if (!H) return;
+  const b = e.target.closest('[data-mcant]'); if (!b) return; const d = $('mcDia').value, H = ((M && M.memHist) || {})[d]; if (!H) { aviso('Escolha o dia da memória.', 'bad'); $('mcDia').focus(); return; }
   const t0 = S.turno, r0 = S.resp; let doc = null; try { S.turno = d; S.resp = H.resp || ''; doc = b.dataset.mcant === 'pdf' ? pdfMemorias(H.lojas) : pdfResumoNota(H.lojas); } finally { S.turno = t0; S.resp = r0; }
   if (doc) await baixarArquivo((b.dataset.mcant === 'pdf' ? 'MEMORIA_CALCULO_' : 'RESUMO_PARA_NOTA_') + d.split('-').reverse().join('') + '.pdf', doc.output('arraybuffer'));
 });

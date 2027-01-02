@@ -44,10 +44,11 @@ function normLanc(v, conf) {
 function expDia(d, criar) { const E = expM(); if (!E.dias[d] && criar) E.dias[d] = { L: {} }; return E.dias[d]; }
 function expLinha(dia, l) { return (dia && dia.L[l]) || {}; }
 /** CONF. PESO confere a coluna PESOS (quem separou o peso é outra coisa). O conferente automático (CONFIG) entra
-    quando PESOS tem alguém e CONF. PESO está vazio; sai se PESOS ficou vazio e ele era o único. */
-function syncConfPeso(r) {
+    quando PESOS tem alguém e CONF. PESO está vazio; sai se PESOS ficou vazio e ele era o único.
+    Na regra por item, loja com lote pesado conta como PESOS preenchido: quem conferiu não perde os lotes porque não separou (F-522, 01/01/2027). */
+function syncConfPeso(r, d) {
   const auto = normE(expM().confAuto); if (!auto) return;
-  const tem = lerCelula(r.pesos).nomes.length > 0, lista = lerConf(r.cPeso);
+  const tem = lerCelula(r.pesos).nomes.length > 0 || (!!d && ptsNova(d) && n_(r.lotes) > 0), lista = lerConf(r.cPeso);
   if (tem && !lista.length) r.cPeso = auto;
   if (!tem && lista.length === 1 && lista[0] === auto) r.cPeso = '';
 }
@@ -125,14 +126,14 @@ function syncExpTurno() {
   if (!S || !S.recs || (!S.recs.length && !(S.fora || []).length) || !S.turno) return 0;
   let P; try { P = expDoApp(); } catch (e) { console.warn('Ligação Expedição:', e); return 0; }
   const d = S.turno, dia = expDia(d, true), A = dia.auto = dia.auto || {}, lojas = new Set(Object.keys(P).concat(Object.keys(A)));
-  let n = 0;
+  let n = typeof ptsIniciar === 'function' && ptsIniciar() ? 1 : 0;   // a pontuação por item começa neste turno (31/12)
   const fech = S.diaLiberado !== d && typeof diaFechado === 'function' && diaFechado(d);   // F-281: num dia fechado, pedido que chega depois só preenche o que estava vazio
   guardarDiaAntes(d);
   lojas.forEach(l => { const p = P[l] || {}, a = A[l] = A[l] || {}, r = dia.L[l] = dia.L[l] || {};
     const novo = { sep: p.sepTxt || '', atac: p.atacTxt || '', pesos: p.pesosTxt || '', cUni: p.cUniTxt || '', cTot: p.cTotTxt || '', kg: p.kg ? Math.round(p.kg * 1000) / 1000 : '' };
     ['sep', 'atac', 'pesos', 'cUni', 'cTot'].forEach(k => { const atual = normE(r[k] || ''); if (!atual || (!fech && atual === normE(a[k] || ''))) { if (normE(novo[k]) !== atual) { if (novo[k]) r[k] = novo[k]; else delete r[k]; n++; } a[k] = novo[k]; } });
     if (!a.apagado && (vaz(r.kg) || (!fech && r.kg === a.kg))) { if (r.kg !== novo.kg) { if (novo.kg !== '') { r.kg = novo.kg; r.lotes = p.lotes || 0; r.arqs = [p.arq]; r.nota = p.arq + '\n' + (p.linhas || []).join('\n'); } else { delete r.kg; delete r.lotes; delete r.arqs; delete r.nota; } n++; } a.kg = novo.kg; }
-    syncConfPeso(r);
+    syncConfPeso(r, d);
     if (!Object.keys(r).length) delete dia.L[l]; if (!Object.values(a).some(v => v !== '' && v !== undefined)) delete A[l]; });
   if (!Object.keys(A).length) delete dia.auto;
   // pallets por loja (amarração), quem desceu e pesos autorizados — base dos pontos
@@ -170,7 +171,7 @@ function limparAutoDia(d) {
     [...new Set(Object.keys(dia.auto || {}).concat(Object.keys(X.auto || {})))].forEach(l => { const a = (dia.auto || {})[l] || {}, r = dia.L[l] = dia.L[l] || {}, x = X.L[l] || {};
       CEL_AUTO.forEach(k => { if (normE(r[k] || '') === normE(a[k] || '')) volta(r, x, k); });
       if (vaz(r.kg) ? !a.apagado : r.kg === a.kg) KG_AUTO.forEach(k => volta(r, x, k));
-      syncConfPeso(r); if (!r.cPeso) volta(r, x, 'cPeso'); if (!Object.keys(r).length) delete dia.L[l]; });
+      syncConfPeso(r, d); if (!r.cPeso) volta(r, x, 'cPeso'); if (!Object.keys(r).length) delete dia.L[l]; });
     DIA_AUTO.forEach(k => volta(dia, X, k)); if (X.mem) { M.memHist = M.memHist || {}; M.memHist[d] = JSON.parse(JSON.stringify(X.mem)); } else if (M.memHist) delete M.memHist[d];
     return;
   }
@@ -178,7 +179,7 @@ function limparAutoDia(d) {
   Object.keys(dia.auto || {}).forEach(l => { const a = dia.auto[l], r = dia.L[l]; if (!r) return;
     CEL_AUTO.forEach(k => { if (r[k] && normE(r[k]) === normE(a[k] || '')) delete r[k]; });
     if (!vaz(r.kg) && r.kg === a.kg) KG_AUTO.forEach(k => { delete r[k]; });
-    syncConfPeso(r); if (!r.cPeso) delete r.cPeso; if (!Object.keys(r).length) delete dia.L[l]; });
+    syncConfPeso(r, d); if (!r.cPeso) delete r.cPeso; if (!Object.keys(r).length) delete dia.L[l]; });
   DIA_AUTO.forEach(k => { delete dia[k]; });
 }
 /* ---------- corrigir a data do Turno leva junto o que a equipe lançou no dia errado (pedido do dono, 26/12: F-387, F-410, F-426) ----------
@@ -267,7 +268,7 @@ function levarDoTurno(era, v, X, tinha, volta, R) {
     const sai = k => { if (x[k] === undefined) delete r[k]; else r[k] = JSON.parse(JSON.stringify(x[k])); };
     Object.keys(o).forEach(k => { if (KG_AUTO.indexOf(k) >= 0) { kg = true; return; } if (!vaz(p[k])) { if (normE(p[k]) !== normE(o[k])) ficou++; else sai(k); return; } p[k] = o[k]; sai(k); });
     if (kg) { if (!vaz(p.kg)) { if (p.kg !== o.kg) ficou++; else KG_AUTO.forEach(sai); } else KG_AUTO.forEach(k => { if (o[k] !== undefined) p[k] = o[k]; else delete p[k]; sai(k); }); }
-    [r, p].forEach(y => { syncConfPeso(y); if (!y.cPeso) delete y.cPeso; }); if (!Object.keys(r).length) delete de.L[l]; if (!Object.keys(p).length) delete para.L[l]; });
+    [[r, era], [p, v]].forEach(([y, dy]) => { syncConfPeso(y, dy); if (!y.cPeso) delete y.cPeso; }); if (!Object.keys(r).length) delete de.L[l]; if (!Object.keys(p).length) delete para.L[l]; });
   X.apagado.forEach(l => { if (!vaz((para.L[l] || {}).kg)) return; para.auto = para.auto || {}; para.auto[l] = Object.assign({}, para.auto[l], { apagado: true }); });   // o KG apagado à mão continua apagado
   Object.keys(X.rend).forEach(id => { para.rend = para.rend || {}; para.rend[id] = X.rend[id]; delete de.rend[id]; });
   if (de.rend && !Object.keys(de.rend).length) delete de.rend;
@@ -284,7 +285,7 @@ function levarDoTurno(era, v, X, tinha, volta, R) {
   return ficou;
 }
 /** A pessoa mexeu num lugar do dia do turno (F-463, 26/12). Só interessa se o dia já tinha coisa de outro turno quando este entrou nele. */
-function mexiNoDia(d, q) { const T = d === S.turno && (S.diaTinha || {})[d]; if (T) (T.mexeu = T.mexeu || {})[q] = 1; }
+function mexiNoDia(d, q) { trocaGuardar('mex', d); const T = d === S.turno && (S.diaTinha || {})[d]; if (T) (T.mexeu = T.mexeu || {})[q] = 1; }
 /** Nome do lugar q, com o que ele tem no retrato F, para os avisos. a = o que tinha sobrado nele. */
 function lugarNome(q, F, a) {
   const [p, x, y] = q.split('|'), v = lugaresDe(F)[q]; if (p === 'F') { const f = fechDe((F.cont || {}).fech, x) || {}; return 'linha do Frigorífico' + (f.nome ? ' de ' + f.nome : ''); }
@@ -298,7 +299,7 @@ function iguaisQueFicam(d) {
 /** Deixa o lugar q do dia d como o retrato T tinha (tira = esvazia o lugar). */
 function porLugar(d, q, T, tira) {
   const [p, x, y] = q.split('|'), tc = (T || {}).cont || {}, poe = (o, k, v) => { if (tira || v === undefined) delete o[k]; else o[k] = copia(v); };
-  if (p === 'L' || p === 'K') { const dia = expDia(d, true), r = dia.L[x] = dia.L[x] || {}, de = ((T || {}).L || {})[x] || {}; (p === 'K' ? KG_AUTO : [y]).forEach(k => poe(r, k, de[k])); syncConfPeso(r); if (!r.cPeso) delete r.cPeso; if (!Object.keys(r).length) delete dia.L[x]; return; }
+  if (p === 'L' || p === 'K') { const dia = expDia(d, true), r = dia.L[x] = dia.L[x] || {}, de = ((T || {}).L || {})[x] || {}; (p === 'K' ? KG_AUTO : [y]).forEach(k => poe(r, k, de[k])); syncConfPeso(r, d); if (!r.cPeso) delete r.cPeso; if (!Object.keys(r).length) delete dia.L[x]; return; }
   const c = contDia(d, true); if (p === 'P') poe(c.lojas, x, (tc.lojas || {})[x]); else if (p === 'C') poe(c, 'confCracha', tc.confCracha);
   else if (p === 'V') { while (c.viagens.length <= x) c.viagens.push([]); while (c.viagens[x].length <= y) c.viagens[x].push(VAZIO_CAM()); c.viagens[x][y] = (!tira && copia(camEm(tc, x, y))) || VAZIO_CAM(); }
   else if (p === 'F') { const L = c.fech = c.fech || [], k = L.findIndex(f => f.id === x), e = fechDe(tc.fech, x); if (tira) { if (k >= 0) L.splice(k, 1); } else if (k >= 0) fechPoe(L[k], e); else L.splice(Math.min(tc.fech.indexOf(e), L.length), 0, fechPoe({ id: x }, e)); if (!L.length) delete c.fech; }
@@ -396,9 +397,10 @@ function somarSemTrocar(antigo, novo) {
 }
 /** Célula ainda ligada à Separação (valor automático). */
 function celAuto(d, l, k) { const a = ((expDia(d) || {}).auto || {})[l]; if (!a) return false; const r = expLinha(expDia(d), l); return k === 'kg' ? !vaz(r.kg) && r.kg === a.kg : !!r[k] && normE(r[k]) === normE(a[k] || ''); }
+let expSyncJa = () => {};   // faz agora a atualização que estava esperando (F-504: antes da foto da tela "só ver"; F-499: antes do Novo dia)
 (function () { // toda mudança no turno (Triagem, Separação, Pesagem…) atualiza a Expedição do dia
-  const m0 = mudou; let t = null;
-  mudou = function () { m0.apply(this, arguments); clearTimeout(t); t = setTimeout(() => { if (syncExpTurno()) salvar(); }, 400); };
+  const m0 = mudou; let t = null; const roda = () => { t = null; if (syncExpTurno()) salvar(); };
+  mudou = function () { m0.apply(this, arguments); clearTimeout(t); t = setTimeout(roda, 400); }; expSyncJa = () => { if (t) { clearTimeout(t); roda(); } };
 })();
 /** O Word da memória escreve o ponto como decimal ("1520.080"); arquivos à mão podem vir com vírgula ("1.520,080"). */
 function pesoDoWord(v) {
@@ -558,7 +560,7 @@ function escolherModo(titulo, txt, fazer, lojas) {
 }
 function importarDocxExp(fs) {
   if (!window.JSZip) { aviso('Não consegui carregar o leitor de .docx.', 'bad'); return; }
-  Promise.all(fs.map(f => f.arrayBuffer().then(b => JSZip.loadAsync(b)).then(z => { const x = z.file('word/document.xml'); if (!x) throw new Error(f.name + ' não é um .docx válido'); return x.async('string'); }).then(xml => ({ nome: f.name, m: lerMemoriaXml(xml) }))))
+  lendo(Promise.all(fs.map(f => f.arrayBuffer().then(b => JSZip.loadAsync(b)).then(z => { const x = z.file('word/document.xml'); if (!x) throw new Error(f.name + ' não é um .docx válido'); return x.async('string'); }).then(xml => ({ nome: f.name, m: lerMemoriaXml(xml) })))))
     .then(lst => { const por = {}, datas = [];
       lst.forEach(a => { if (a.m.data) datas.push(a.nome + ': ' + a.m.data); Object.keys(a.m.lojas).forEach(l => { const lt = a.m.lojas[l]; if (!lt.length) return; const k = l + '|' + a.nome;
         por[k] = { loja: l, kg: lt.reduce((s, x) => s + x.peso, 0), lotes: lt.length, arq: a.nome, linhas: lt.map(x => 'Lote ' + x.lote + ': ' + (x.produto || 'produto') + ' — ' + f3(x.peso) + ' kg') }; }); });
@@ -592,7 +594,8 @@ function mesPadrao(ym) {
 }
 const mesCfg = ym => expM().meses[ym] || null;
 function diasTrab(ym) { const c = mesCfg(ym); if (!c) return []; return Object.keys(c.dias).filter(d => c.dias[d] === 'u' || c.dias[d] === 'x').sort(); }
-function diasDisponiveis() { const s = new Set(datasExp()); Object.keys(expM().meses).forEach(ym => diasTrab(ym).forEach(d => s.add(d))); return [...s].sort(); }
+/** O dia do turno aberto entra sempre: com o mês novo ainda fechado (ou num sábado), antes do pedido ele não existia aqui, e a tela caía no último dia, já fechado (F-555, 01/01/2027). */
+function diasDisponiveis() { const s = new Set(datasExp()); Object.keys(expM().meses).forEach(ym => diasTrab(ym).forEach(d => s.add(d))); if (s.size && /^\d{4}-\d\d-\d\d$/.test(S.turno || '')) s.add(S.turno); return [...s].sort(); }
 const proxMes = () => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + 1); return isoD(d).slice(0, 7); };
 
 /* ================= edição de células ================= */
@@ -611,7 +614,7 @@ function gravarCel(d, l, k, v) {
   const dia = expDia(d, true), r = dia.L[l] = dia.L[l] || {};
   v = normLanc(v, EXP_CONF.indexOf(k) >= 0);
   if (v) r[k] = v; else delete r[k]; mexiNoDia(d, 'L|' + l + '|' + k);
-  if (k === 'pesos') syncConfPeso(r);
+  if (k === 'pesos') syncConfPeso(r, d);
   if (!Object.keys(r).length) delete dia.L[l];
   salvar();
 }
@@ -625,7 +628,7 @@ function tagsCel(k, txt) {
 }
 
 /* ================= tela: Expedição ================= */
-let expData = null, expAba = 'dia', expSel = null, expMes = null, expPn = { modo: 'junto' }, expQk = (() => { try { const q = JSON.parse(sessionStorage.getItem('noxp2-expQk')); if (q && q.k) return q; } catch (e) {} return { n: '', k: 'sep', modo: 'junto', q: '' }; })();   // F-166: o F5 mantém quem e qual coluna
+let expData = null, expTurno = null, expCriado = null, expAba = 'dia', expSel = null, expMes = null, expPn = { modo: 'junto' }, expQk = (() => { try { const q = JSON.parse(sessionStorage.getItem('noxp2-expQk')); if (q && q.k) return q; } catch (e) {} return { n: '', k: 'sep', modo: 'junto', q: '' }; })();   // F-166: o F5 mantém quem e qual coluna
 window.addEventListener('beforeunload', () => { try { sessionStorage.setItem('noxp2-expQk', JSON.stringify(expQk)); } catch (e) {} });
 const EXP_CURTO = { sep: 'Separador', atac: 'Atacado', fifo: 'FIFO', pesos: 'Pesos', cUni: 'Conf. unid.', cPeso: 'Conf. peso', cTot: 'Conf. total' };
 const ICO = { down: '<svg viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>', doc: '<svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4"/></svg>', rep: '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg>', pdf: '<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>', xls: '<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M10 4v16"/></svg>', mail: '<svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>', cal: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>' };
@@ -635,7 +638,8 @@ function escolherDiaPadrao() {
   const prox = ds.find(d => d >= hoje); return prox || ds[ds.length - 1];
 }
 TELAS.expedicao = function () {
-  if (!expData || diasDisponiveis().indexOf(expData) < 0) expData = escolherDiaPadrao();
+  // F-550: o turno trocou (Novo dia, ou a nuvem trouxe o de hoje num PC que abriu com o velho): a tela vai para o dia dele, como a Contagem (F-205). Antes ficava no dia antigo e o KG digitado ia para lá. Dia escolhido à mão continua enquanto o turno for o mesmo
+  if (!expData || (expTurno !== null && expTurno !== S.turno) || diasDisponiveis().indexOf(expData) < 0) { const d = escolherDiaPadrao(); if (expData && d !== expData) { expSel = null; if (expTurno !== null && expTurno !== S.turno) trocaGuardar('exp', trocaDia(TROCA.exp, expData, expCriado, jtCheio((expDia(expData) || {}).L))); } expData = d; } expTurno = S.turno; expCriado = S.criado;   // F-553: solta o cursor e mostra a faixa "Voltar para"
   const adm = typeof segAdmin !== 'function' || segAdmin(), abas = [['dia', 'Dia']].concat(adm ? [['mes', 'Abrir mês'], ['equipe', 'Equipe e lojas']] : []);   // encarregado: só o dia
   if (!adm) expAba = 'dia';
   let h = '<div class="tabs" style="margin-top:-4px">' + abas.map(a => '<button data-ea="' + a[0] + '" class="' + (expAba === a[0] ? 'on' : '') + '">' + a[1] + '</button>').join('') + '</div>';
@@ -646,7 +650,7 @@ function telaExpDia() {
   if (!expData) { const ym = proxMes();
     return topo('Expedição do dia', 'Nenhum mês aberto ainda.') + '<div class="empty"><p style="margin:0 0 12px">Abra o mês para criar os dias de trabalho (segunda a sexta, com feriados marcados).</p><button class="bt pri" data-abrir="' + ym + '">' + ICO.cal + ' Abrir ' + esc(nomeMes(ym).toLowerCase()) + '</button></div>'; }
   const ds = diasDisponiveis(), ymD = expData.slice(0, 7), c = mesCfg(ymD), tipo = c && c.dias[expData];
-  let h = topo('Expedição do dia', esc(dataLonga(expData)) + (tipo === 'x' ? ' · dia extra' : tipo === 'f' ? ' · ' + esc(c.nomes[expData] || 'feriado') : '') + ' · turno noturno' + (S.recs.length && S.turno === expData ? ' · <span class="liga">ligado à Separação e à Pesagem do turno: células com borda azul atualizam sozinhas; o que você digitar aqui fica</span>' : ''),
+  let h = faixaTrocaDia(TROCA.exp, expData) + topo('Expedição do dia', esc(dataLonga(expData)) + (tipo === 'x' ? ' · dia extra' : tipo === 'f' ? ' · ' + esc(c.nomes[expData] || 'feriado') : '') + ' · turno noturno' + (S.recs.length && S.turno === expData ? ' · <span class="liga">ligado à Separação e à Pesagem do turno: células com borda azul atualizam sozinhas; o que você digitar aqui fica</span>' : ''),
     '<div class="bar" style="margin:0"><select class="in" id="expDs" title="Dia">' + ds.map(d => '<option value="' + d + '"' + (d === expData ? ' selected' : '') + '>' + esc(dataLonga(d).replace('-feira', '')) + '</option>').join('') + '</select>' +
     '<button class="bt" id="expPrevD" title="Dia anterior">‹</button><button class="bt" id="expProxD" title="Próximo dia">›</button>' +
     '<button class="bt" id="expApp"' + (S.recs.length ? '' : ' disabled title="Sem turno importado na Triagem"') + '>' + ICO.down + 'Puxar do dia do app</button>' +
@@ -735,6 +739,7 @@ function moverSel(dl, dk) {
 function ondeEquipe() { return typeof segAdmin !== 'function' || segAdmin() ? 'Cadastre os nomes em Expedição → Equipe e lojas.' : 'Peça ao administrador para cadastrar os nomes em Expedição → Equipe e lojas.'; }
 function lancarRapido() {
   const nome = $('qkN').value, k = $('qkK').value, conf = EXP_CONF.indexOf(k) >= 0, txt = $('qkT').value.trim(), qp = Number(($('qkQ') ? $('qkQ').value : '').replace(/\D/g, '')) || null;
+  if (!nome && $('qkN').options.length) { aviso('Nada foi lançado: quem estava escolhido saiu da equipe em outro PC. Escolha o colaborador de novo.', 'bad'); $('qkN').focus(); return; }   // F-602
   if (!nome) { aviso('Nada foi lançado: não há colaborador na lista. ' + ondeEquipe(), 'bad'); return; }   // F-390 (26/12)
   if (!txt) { aviso('Digite as lojas.', 'bad'); return; }
   const quebrado = !conf && txt.match(/\d+[:=x\-]\d+[.,]\d+(?![\d:=x\-])/i);   // "2:15,5" gravava 15 na loja 2 e lia o "5" como outra loja
@@ -808,6 +813,7 @@ $('v-expedicao').addEventListener('click', async e => {
     ls.forEach(l => gravarCel(expData, l, expSel.k, addNomes(expLinha(expDia(expData), l)[expSel.k] || '', v)));
     atualizarDia(); aviso(EXP_CURTO[expSel.k] + ' aplicado em ' + ls.length + ' loja(s).'); return; }
   if (t.id === 'expPrevD' || t.id === 'expProxD') { const ds = diasDisponiveis(), i = ds.indexOf(expData) + (t.id === 'expPrevD' ? -1 : 1); if (ds[i]) { expData = ds[i]; expSel = null; desenhar(); } return; }
+  const tv = t.closest('[data-trocavolta],[data-trocafica]'); if (tv) { trocaGuardar('exp'); if (tv.dataset.trocavolta) { expData = tv.dataset.trocavolta; expSel = null; } desenhar(); return; }
   if (t.id === 'expRep') { repetirConferentes(); return; }
   // F-168 (25/12): o peso do app é do turno aberto; vai para o dia dele, não para o dia que está na tela
   if (t.id === 'expApp') { if (S.turno && expData !== S.turno) { expData = S.turno; expSel = null; desenhar(); aviso('Mostrando o dia ' + br(S.turno) + ', que é o do turno aberto no app.'); }
@@ -818,7 +824,7 @@ $('v-expedicao').addEventListener('click', async e => {
       const antes = {}; Object.keys(kgL).forEach(l => { const r0 = expLinha(expDia(expData), l); antes[l] = { pesos: normE(r0.pesos), lotes: r0.lotes || 0 }; });
       const res = lancarKg(expData, kgL, modo), dia = expDia(expData, true); let ns = 0, np = 0;
       if (quemPesa) Object.keys(kgL).forEach(l => { const r = dia.L[l]; if (!r || !r.lotes) return; const a = antes[l];
-        if (!a.pesos || a.pesos === quemPesa + ' ' + a.lotes) { const novo = quemPesa + ' ' + r.lotes; if (normE(r.pesos) !== novo) { r.pesos = novo; syncConfPeso(r); np++; } } });
+        if (!a.pesos || a.pesos === quemPesa + ' ' + a.lotes) { const novo = quemPesa + ' ' + r.lotes; if (normE(r.pesos) !== novo) { r.pesos = novo; syncConfPeso(r, expData); np++; } } });
       ordL(P).forEach(l => { const p = P[l]; if (!p.colab) return; const nomes = lerConf(normLanc(p.colab, true)); if (!nomes.length) return; const r = dia.L[l] = dia.L[l] || {};
         if (!r.sep && p.nU) { r.sep = nomes.map(n => n + ' ' + p.nU).join(', '); ns++; } if (!r.atac && p.nA) r.atac = nomes.map(n => n + ' ' + p.nA).join(', '); });
       salvar(); desenhar(); aviso(resumoLanc(res) + (np ? ' Pesos preenchido em ' + np + ' loja(s).' : '') + (ns ? ' Separador preenchido em ' + ns + ' loja(s).' : '')); }, Object.keys(kgL)); return; }
@@ -852,7 +858,7 @@ $('v-expedicao').addEventListener('change', e => {
     mexiNoDia(expData, 'K|' + l); if (v > 0) r.kg = Math.round(v * 1000) / 1000; else { delete r.kg; delete r.lotes; delete r.arqs; delete r.nota; } if (!Object.keys(r).length) delete dia.L[l];
     if (!(v > 0) && au && !eraAuto && !au.apagado && !vaz(au.kg) && expData === S.turno && syncExpTurno()) aviso('Loja ' + l + ': voltou o peso da Pesagem, ' + f3(n_(au.kg)) + ' kg. Para deixar vazio, apague de novo.');
     salvar(); atualizarDia(); return; }
-  if (t.id === 'expDs') { expData = t.value; expSel = null; desenhar(); return; }
+  if (t.id === 'expDs') { expData = t.value; expSel = null; trocaGuardar('exp'); desenhar(); return; }
   if (t.id === 'mesSel') { expMes = t.value; desenhar(); return; }
   if (t.id === 'qkN') { expQk.n = t.value; return; }
   // F-270 (25/12): muda no lugar, sem redesenhar — redesenhar a cada letra digitada na lista zerava a busca ("conf. total" parava em "Conf. unidades")
@@ -866,13 +872,13 @@ $('v-expedicao').addEventListener('change', e => {
 /** Botão "Trazer mês da planilha" (planilha CONTROLE DE EXPEDIÇÃO do mês, baixada do Drive em .xlsx). */
 function botaoTrazerMes(id) { return '<label class="bt" for="' + id + '" title="A planilha CONTROLE DE EXPEDIÇÃO de um mês (no Drive: Arquivo → Fazer download → Microsoft Excel)">' + ICO.xls + 'Trazer mês da planilha (.xlsx)</label><input type="file" id="' + id + '" accept=".xlsx" hidden>'; }
 function trazerMesArquivo(f) {
-  f.arrayBuffer().then(async b => { if (!window.XLSX) throw new Error('sem gerador'); if (typeof copiaAntes === 'function') await copiaAntes('trazer planilha do mês (' + f.name + ')'); const r = importarPlanilhaExp(b);
+  lendo(f.arrayBuffer().then(async b => { if (!window.XLSX) throw new Error('sem gerador'); if (typeof copiaAntes === 'function') await copiaAntes('trazer planilha do mês (' + f.name + ')'); const r = importarPlanilhaExp(b);
     if (syncExpTurno()) salvar();
     if (!r.nd) { aviso('Não achei abas “DIA nn” nessa planilha. É a CONTROLE DE EXPEDIÇÃO do mês?', 'bad'); return; }
     const ds = Object.keys(expM().dias).filter(d => r.datas.indexOf(d) >= 0).sort(), lanc = ds.filter(d => datasExp().indexOf(d) >= 0);
     expData = ds.find(d => lanc.indexOf(d) < 0) || ds[ds.length - 1]; expMes = expData.slice(0, 7); expAba = 'dia'; expSel = null;
     if (location.hash !== '#expedicao') location.hash = '#expedicao'; else desenhar();
-    aviso(nomeMes(expMes) + ': ' + r.nd + ' dia(s) e ' + r.nl + ' linha(s) de loja trazidos' + (r.eq ? ' · equipe com ' + r.eq + ' nomes' : '') + '. Aberto no dia ' + br(expData) + (lanc.indexOf(expData) < 0 ? ' (ainda sem lançamento)' : '') + '. Relatórios em Painel da expedição.'); })
+    aviso(nomeMes(expMes) + ': ' + r.nd + ' dia(s) e ' + r.nl + ' linha(s) de loja trazidos' + (r.eq ? ' · equipe com ' + r.eq + ' nomes' : '') + '. Aberto no dia ' + br(expData) + (lanc.indexOf(expData) < 0 ? ' (ainda sem lançamento)' : '') + '. Relatórios em Painel da expedição.'); }))
     .catch(er => aviso('Não consegui ler a planilha: ' + er.message, 'bad'));
 }
 $('v-expedicao').addEventListener('input', e => { if (e.target.dataset.pq !== undefined && expSel) { if (/\D/.test(e.target.value)) { aviso('Itens: só número inteiro (ex.: 15).', 'bad'); e.target.setAttribute('aria-invalid', 'true'); return; }   // F-162: "1,5" não vira 15

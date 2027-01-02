@@ -38,15 +38,23 @@ async function turnosGravar(L) {
   const g = {}; (L || []).forEach(x => { (g[ymTurno(x)] = g[ymTurno(x)] || []).push(x); });
   for (const ym of new Set((await turnosMeses()).concat(Object.keys(g)))) await turnosGravarMes(ym, g[ym] || []);
 }
-const turnoTemDados = s => !!(s && ((s.recs && s.recs.length) || (s.fora && s.fora.length)));
+/* Também conta o que foi anotado antes de o pedido chegar (quem separou, quem desceu, ajudante, conferência…): sem isso, abrir um
+   turno antigo ou restaurar um backup trocava o dia sem guardar cópia, e a anotação sumia (27/12). */
+const TURNO_NOTAS = ['recs', 'fora', 'atac', 'colab', 'colabP', 'sepq', 'confU', 'confT', 'desceu', 'desceuMais', 'ajuda', 'nf', 'obs', 'peso', 'emp', 'empQ', 'desceuQ', 'excl', 'lojasExtra'];
+const temAlgo = v => Array.isArray(v) ? v.some(temAlgo) : v && typeof v === 'object' ? Object.values(v).some(temAlgo) : v === true || typeof v === 'number' ? !!v : typeof v === 'string' && v.trim() !== '';
+const turnoTemDados = s => !!s && TURNO_NOTAS.some(k => temAlgo(s[k]));
 /** Guarda a cópia completa do turno que está na tela (antes de ele ser trocado). */
 function guardarTurno(motivo) {
   if (!turnoTemDados(S)) return Promise.resolve(false);
-  const snap = JSON.parse(JSON.stringify(S));
-  const e = { id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), turno: snap.turno, em: new Date().toISOString(), por: quemAgora(), motivo: motivo || '',
-    linhas: snap.recs.length, produtos: new Set(snap.recs.map(r => r.cod)).size, lojas: new Set(snap.recs.filter(r => n_(r.qPed) > 0).map(r => r.dest)).size, S: snap };
+  const e = turnoFicha(S, motivo);
   _gravando = _gravando.then(async () => { const ym = ymTurno(e), L = await turnosLerMes(ym); L.push(e); await turnosGravarMes(ym, L); }).catch(er => { console.error(er); aviso('Não consegui guardar o turno completo: ' + er.message, 'bad'); });
   return _gravando.then(() => true);
+}
+/** Ficha de um turno inteiro, como fica guardada no Histórico. */
+function turnoFicha(s, motivo) {
+  const snap = JSON.parse(JSON.stringify(s));
+  return { id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), turno: snap.turno, em: new Date().toISOString(), por: quemAgora(), motivo: motivo || '',
+    linhas: snap.recs.length, produtos: new Set(snap.recs.map(r => r.cod)).size, lojas: new Set(snap.recs.filter(r => n_(r.qPed) > 0).map(r => r.dest)).size, S: snap };
 }
 /** Junta turnos vindos de um backup (sem repetir), cada um no seu mês. */
 async function turnosJuntar(lista) {
@@ -116,7 +124,7 @@ document.addEventListener('click', async e => {
   const ym = _tMesSel, L = await turnosLerMes(ym), x = L.find(t => t.id === (a ? a.dataset.tabre : d.dataset.tdx)); if (!x) return;
   if (a) { const pediuSenha = diaFechado(x.turno); if (!await autorizarDiaFechado(x.turno)) return;   // F-038 (D-011): reabrir um dia fechado pede o administrador
     janela('Abrir o turno de ' + br(x.turno) + '?', '<p>O turno de ' + br(x.turno) + ' volta para a tela (Triagem, Separação, Pesagem…).' + (turnoTemDados(S) ? ' O turno que está aberto agora (' + esc(br(S.turno)) + ') é guardado antes, aqui no Histórico.' : '') + '</p>',
-      [['Abrir', 'pri', async () => { await guardarTurno('antes de abrir o turno de ' + br(x.turno)); S = JSON.parse(JSON.stringify(x.S)); ['peso', 'emp', 'fs', 'dec'].forEach(k => { if (!S[k]) S[k] = {}; }); S.turnoFixo = true; delete S.diaAntes; S.reaberto = x.turno; if (diaFechado(x.turno)) S.diaLiberado = x.turno; if (M.mediasDias && M.mediasDias[x.turno]) S.mediasEm = M.mediasDias[x.turno]; mudou(); undoZerar(); location.hash = '#triagem'; setTimeout(() => { const v = $('v-triagem'), a = document.activeElement; if (v && (!a || a === document.body || !a.getClientRects().length)) { v.tabIndex = -1; v.focus(); } }, 50); aviso('Turno de ' + br(x.turno) + ' aberto.'); }], ['Cancelar', '', null]], 1); if (pediuSenha) janelaCalma(); return; }
+      [['Abrir', 'pri', () => lendo((async () => { await guardarTurno('antes de abrir o turno de ' + br(x.turno)); S = JSON.parse(JSON.stringify(x.S)); ['peso', 'emp', 'fs', 'dec'].forEach(k => { if (!S[k]) S[k] = {}; }); S.turnoFixo = true; delete S.diaAntes; S.reaberto = x.turno; if (diaFechado(x.turno)) S.diaLiberado = x.turno; if (M.mediasDias && M.mediasDias[x.turno]) S.mediasEm = M.mediasDias[x.turno]; mudou(); undoZerar(); location.hash = '#triagem'; setTimeout(() => { const v = $('v-triagem'), a = document.activeElement; if (v && (!a || a === document.body || !a.getClientRects().length)) { v.tabIndex = -1; v.focus(); } }, 50); aviso('Turno de ' + br(x.turno) + ' aberto.'); })())], ['Cancelar', '', null]], 1); if (pediuSenha) janelaCalma(); return; }
   autorizarDescarte('o turno de ' + br(x.turno) + ' (guardado em ' + new Date(x.em).toLocaleString('pt-BR') + ')').then(async () => {
     const k = [...document.querySelectorAll('#hsTurnos [data-tdx]')].indexOf(d); await turnosGravarMes(ym, L.filter(t => t !== x)); if (typeof segLog === 'function' && SEG.on) { segLog('descartou o turno guardado de ' + br(x.turno)); salvarJa(); }
     await desenharTurnosGuardados(); aviso('Turno de ' + br(x.turno) + ' descartado.');

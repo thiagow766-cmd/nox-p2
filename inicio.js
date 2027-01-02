@@ -9,7 +9,13 @@ let temaIni = 'light'; try { temaIni = localStorage.getItem('noxp2-tema') === 'd
   aplicar();
   // ao clicar numa tela com o menu escondido / só ícones, o link perde o foco: o menu fecha assim que o mouse sai
   document.querySelector('.side').addEventListener('click', e => { if (m && e.target.closest('.nav a')) setTimeout(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }, 0); });
-  $('menuTog').addEventListener('click', () => { m = MODOS[(MODOS.indexOf(m) + 1) % 3]; aplicar(); try { localStorage.setItem('noxp2-menu', m); } catch (e) {} if (typeof aviso === 'function') aviso('Menu ' + NOME[m] + '.'); window.dispatchEvent(new Event('resize')); }); })();
+  // no celular o ☰ abre o menu por cima da tela; escolher uma tela, tocar fora ou Esc fecha
+  const fone = () => window.matchMedia('(max-width:860px)').matches, bt = $('menuTog');
+  const gaveta = v => { app.classList.toggle('gaveta', v); bt.setAttribute('aria-expanded', v ? 'true' : 'false'); if (!v) return; $('gavFone').querySelectorAll('[data-gv]').forEach(b => { const o = $(b.dataset.gv); b.hidden = !o || o.hidden; }); const a = document.querySelector('.nav a.on') || document.querySelector('.nav a:not([hidden])'); if (a) { a.scrollIntoView({ block: 'center' }); a.focus({ preventScroll: true }); } };
+  $('gavFundo').addEventListener('click', () => gaveta(false)); window.addEventListener('hashchange', () => gaveta(false)); window.addEventListener('resize', () => { if (!fone()) gaveta(false); });
+  document.querySelector('.side').addEventListener('click', e => { const b = e.target.closest('[data-gv]'); if (b) { gaveta(false); const o = $(b.dataset.gv); if (o) o.click(); } else if (e.target.closest('.nav a')) gaveta(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && app.classList.contains('gaveta')) { e.stopPropagation(); e.preventDefault(); gaveta(false); bt.focus(); } }, true);
+  bt.addEventListener('click', () => { if (fone()) { gaveta(!app.classList.contains('gaveta')); return; } m = MODOS[(MODOS.indexOf(m) + 1) % 3]; aplicar(); try { localStorage.setItem('noxp2-menu', m); } catch (e) {} if (typeof aviso === 'function') aviso('Menu ' + NOME[m] + '.'); window.dispatchEvent(new Event('resize')); }); })();
 // os dados vêm do banco do navegador (assíncrono): a tela só é desenhada depois
 window.NOX_PRONTO = carregar().then(() => { if (typeof undoZerar === "function") undoZerar();
   if (typeof portaoEntrada === 'function') portaoEntrada();

@@ -3,7 +3,7 @@
    descontos, acerto e o dia a dia, com PDF. Pontuação: o administrador muda o valor de cada regra (fica o histórico). */
 'use strict';
 /* ---------- sistema de pontuação ---------- */
-const PTS_PADRAO = Object.assign({ lote: 1 }, PTS), TOL_PADRAO = DIV_TOL_KG;
+const PTS_PADRAO = Object.assign({ lote: 1 }, PTS), PTN_PADRAO = Object.assign({}, PTN), TOL_PADRAO = DIV_TOL_KG;
 // [chave, regra, unidade, explicação]
 const PTS_REGRAS = [
   ['palSep', 'Pallet separado', 'ponto(s) por pallet', 'Os pallets da loja divididos pelos itens que cada um lançou (separador, atacado, FIFO e pesos).'],
@@ -40,28 +40,82 @@ const PTS_GRUPOS = [
   ['Contagem', 'frigorífico, transferência e peso', ['fech']],
   ['Equipe e bônus', 'todos os conferentes e a equipe do turno', ['aberta', 'seqBonus', 'seqDias', 'metaEq', 'constBonus', 'constMin', 'constDias']]
 ];
+/** Regra por item (31/12): [título, quem, [chave, regra, unidade, explicação]…]. Os valores ficam em M.ptsItem.cfg. */
+const PTN_GRUPOS = [
+  ['Separação', 'separador, atacado, FIFO e pesos', [['itSep', 'Item separado', 'ponto por item', '10 itens separados = 1 ponto. Feito por duas pessoas juntas, o item é dividido.'], ['palSep', 'Pallet da loja', 'ponto por pallet', 'Os pallets da Contagem de paletes (sem contagem, a conta da amarração), divididos pelos itens de cada um. A parte que ninguém anotou quem separou não vai para ninguém.'], ['sep', 'Separou o item da divergência aceita', 'ponto a menos', 'Quem separou o item.']]],
+  ['Empilhador', 'quem está em “Quem desceu”', [['itPux', 'Produto que desceu', 'ponto por produto', 'Com mais de um nome, o produto é dividido.'], ['palPux', 'Pallet que desceu', 'ponto por pallet', 'Caixas ÷ caixas por pallet, com ressuprimento.']]],
+  ['Ajudante do empilhador', 'quem ajudou a puxar pallets ou organizar o setor', [['ajPal', 'Pallet puxado', 'ponto por pallet', 'Quadro no fim da tela Empilhador.'], ['ajOrg', 'Organizou o setor', 'ponto por turno', 'Uma vez por turno para cada pessoa.']]],
+  ['Conferente de unidades', 'coluna Conf. unidades', [['itCUni', 'Item das lojas que conferiu', 'ponto por item', 'Separador, atacado e FIFO da loja.'], ['palCUni', 'Pallet da loja', 'ponto por pallet', 'Começa em 0: o conferente ganha por item.'], ['aceitaUni', 'Divergência aceita (erro do CD)', 'ponto a menos', 'Divergência que não é de peso, quando há conferente de unidades na loja.']]],
+  ['Conferente de peso', 'coluna Conf. peso', [['lote', 'Lote de peso conferido', 'ponto por lote', 'Só os lotes que foram pesados. Vale o dobro do item pela responsabilidade.'], ['aceitaPeso', 'Divergência de peso aceita (erro do CD)', 'ponto a menos', 'Fora da tolerância. Também é o dobro da divergência das unidades.'], ['grav', 'Gravidade no peso', 'ponto a menos', 'A cada “passo” de kg além da tolerância.'], ['kgPasso', 'Passo da gravidade', 'kg', 'De quantos em quantos kg a gravidade conta.'], ['aut', 'Peso autorizado fora da média', 'ponto a menos por lote', 'Começa em 0.']]],
+  ['Conferente total', 'coluna Conf. total ou “Conferiu a saída” na Contagem de paletes', [['itCTot', 'Item das lojas que conferiu', 'ponto por item', 'Todos os itens da loja, com os de peso.'], ['palCTot', 'Pallet da loja', 'ponto por pallet', 'Começa em 0: o conferente ganha por item.'], ['aceitaTot', 'Divergência aceita (erro do CD)', 'ponto a menos', 'Divergência que não é de peso, quando NÃO há conferente de unidades na loja.']]],
+  ['Contagem', 'frigorífico, transferência e peso', [['fech', 'Pallet rebatido, contado ou puxado', 'ponto por pallet', '5 pallets = 0,1 ponto.']]],
+  ['Equipe e bônus', 'todos os conferentes e a equipe do turno', [['aberta', 'Divergência aberta há mais de 48 h', 'ponto a menos', 'Conferente do dia, enquanto não for respondida.'], ['seqBonus', 'Bônus da sequência limpa', 'ponto', 'Conferente que fica vários turnos sem divergência aceita.'], ['seqDias', 'Sequência limpa: a cada', 'turnos', 'Quantos turnos seguidos para ganhar o bônus.'], ['metaEq', 'Meta da equipe (turno sem divergência)', 'ponto por pessoa', 'Todos que trabalharam no turno.'], ['constBonus', 'Bônus de constância no mês', 'ponto', 'No fim do mês, para quem manteve os pontos do dia parecidos.'], ['constMin', 'Constância mínima para o bônus', '%', '100% = todo dia igual.'], ['constDias', 'Dias mínimos no mês para a constância', 'dias', 'Quem trabalhou menos dias no mês não entra.']]]
+];
 /** Chaves novas por função: enquanto não forem mudadas, seguem o valor antigo único (pallet ou divergência aceita), se ele tinha sido mudado. */
 const PTS_HERDA = { palSep: 'pal', palPux: 'pal', palCUni: 'pal', palCTot: 'pal', aceitaUni: 'aceita', aceitaPeso: 'aceita', aceitaTot: 'aceita' };
 /** Aplica os valores guardados (ou os padrões) antes de qualquer conta. */
 function ptsAplicar() {
   const c = (M && M.pontosCfg) || {}; Object.keys(PTS_PADRAO).forEach(k => { PTS[k] = c[k] !== undefined ? c[k] : PTS_HERDA[k] && c[PTS_HERDA[k]] !== undefined ? c[PTS_HERDA[k]] : PTS_PADRAO[k]; });
   DIV_TOL_KG = c.tol !== undefined ? c.tol : TOL_PADRAO;
+  const n = (M && M.ptsItem && M.ptsItem.cfg) || {}; Object.keys(PTN_PADRAO).forEach(k => { PTN[k] = n[k] !== undefined ? n[k] : PTN_PADRAO[k]; });
 }
 const ptsValor = k => k === 'tol' ? DIV_TOL_KG : PTS[k], ptsPadrao = k => k === 'tol' ? TOL_PADRAO : PTS_PADRAO[k];
 { const _pp = pontosPeriodo; pontosPeriodo = function () { ptsAplicar(); return _pp.apply(this, arguments); }; }
 if (typeof calcDiv === 'function') { const _cd = calcDiv; calcDiv = function () { ptsAplicar(); return _cd.apply(this, arguments); }; }
 TELAS.pontuacao = function () {
   ptsAplicar(); const H = ((M && M.pontosCfgHist) || []).slice(-30).reverse();
-  let h = topo('Sistema de pontuação', 'O valor de cada regra dos pontos. Ao mudar, todos os quadros (Painel da expedição, Relatórios, Colaboradores) passam a contar com o valor novo, inclusive os dias anteriores.');
+  let h = topo('Sistema de pontuação', 'O valor de cada regra dos pontos. Ao mudar, todos os quadros (Painel da expedição, Relatórios, Colaboradores) passam a contar com o valor novo, em todos os dias daquela regra.') + ptsItemCard();
+  const desde = (M.ptsItem || {}).desde; h += '<details class="card" id="ptAntiga" style="margin-top:16px"' + (ptAntAb === null ? (desde ? '' : ' open') : ptAntAb ? ' open' : '') + '><summary style="padding:12px 14px;cursor:pointer"><b>Regra antiga (1 pallet = 1 ponto)</b> <span class="hint">· ' + (desde ? 'vale para os dias até ' + br(diaAntes(desde)) : 'vale até a regra por item começar') + '</span></summary>';
   const linha = r => { const v = ptsValor(r[0]), p = ptsPadrao(r[0]); return '<tr><td><b>' + esc(r[1]) + '</b></td><td class="n"><input class="in" inputmode="decimal" data-ptcfg="' + r[0] + '" value="' + esc(String(v).replace('.', ',')) + '" style="width:80px' + (v !== p ? ';outline:2px solid var(--amb)' : '') + '"></td><td class="hint">' + esc(r[2]) + '</td><td class="n hint">' + esc(String(p).replace('.', ',')) + '</td><td class="hint">' + esc(r[3]) + '</td></tr>'; };
-  h += '<div class="card"><div class="tw" style="border:0;box-shadow:none"><table class="lt ptDet"><thead><tr><th>Regra</th><th class="n">Valor</th><th>Unidade</th><th class="n">Padrão</th><th>Para quem / quando</th></tr></thead>' +
+  h += '<div class="tw" style="border:0;box-shadow:none"><table class="lt ptDet"><thead><tr><th>Regra</th><th class="n">Valor</th><th>Unidade</th><th class="n">Padrão</th><th>Para quem / quando</th></tr></thead>' +
     PTS_GRUPOS.map(g => '<tbody class="ptGr"><tr class="ptGrT"><td colspan="5"><b>' + esc(g[0]) + '</b> <span class="hint">· ' + esc(g[1]) + '</span></td></tr>' + g[2].map(k => linha(PTS_REGRAS.find(r => r[0] === k))).join('') + '</tbody>').join('') +
-    '</table></div><div class="bd"><div class="bar" style="margin:0"><button class="bt" id="ptPadrao">Voltar tudo ao padrão</button><span class="hint">Valor com contorno = diferente do padrão. Cada mudança fica registrada abaixo.</span></div></div></div>';
+    '</table></div><div class="bd"><div class="bar" style="margin:0"><button class="bt" id="ptPadrao">Voltar tudo ao padrão</button><span class="hint">Valor com contorno = diferente do padrão. Cada mudança fica registrada abaixo.</span></div>' + ptsFuncaoCard() + '</div></details>';
   h += '<div class="card" style="margin-top:16px"><div class="hd"><h3>Mudanças</h3></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Quando</th><th>Quem</th><th>Regra</th><th class="n">De</th><th class="n">Para</th></tr></thead><tbody>' +
     (H.length ? H.map(x => '<tr><td>' + esc(new Date(x.em).toLocaleString('pt-BR')) + '</td><td>' + esc(x.por) + '</td><td>' + esc(x.regra) + '</td><td class="n">' + esc(String(x.de)) + '</td><td class="n"><b>' + esc(String(x.para)) + '</b></td></tr>').join('') : '<tr><td colspan="5" class="hint">Nenhuma mudança ainda: valem os padrões.</td></tr>') + '</tbody></table></div></div>';
-  h += ptsFuncaoCard();
   $('v-pontuacao').innerHTML = h;
 };
+let ptAntAb = null;   // null = a pessoa não mexeu: aberta só enquanto a regra por item não começou
+document.addEventListener('toggle', e => { if (e.target.id === 'ptAntiga') ptAntAb = e.target.open; }, true);
+/* Regra por item (dono, 31/12/2026): data de começo, valores e a comparação com a regra antiga no mês. */
+function ptsItemCard() {
+  const I = M.ptsItem || {}, v = k => String(PTN[k]).replace('.', ','), p = k => String(PTN_PADRAO[k]).replace('.', ',');
+  const linha = r => '<tr><td><b>' + esc(r[1]) + '</b></td><td class="n"><input class="in" inputmode="decimal" data-ptn="' + r[0] + '" value="' + esc(v(r[0])) + '" style="width:80px' + (PTN[r[0]] !== PTN_PADRAO[r[0]] ? ';outline:2px solid var(--amb)' : '') + '"></td><td class="hint">' + esc(r[2]) + '</td><td class="n hint">' + esc(p(r[0])) + '</td><td class="hint">' + esc(r[3]) + '</td></tr>';
+  return '<div class="card" id="ptItem"><div class="hd"><h3>Pontuação por item</h3><span class="sub">' + (I.desde ? 'vale desde ' + br(I.desde) : 'começa sozinha no próximo turno com pedido') + '</span></div><div class="bd"><div class="bar" style="margin:0"><label class="f">Vale a partir de<input class="in" type="date" id="ptDesde" value="' + esc(I.desde || '') + '"></label>' +
+    '<span class="hint">Os dias antes desta data continuam com a regra antiga e não mudam.' + (I.desde && I.desde.slice(8) !== '01' ? ' Para o mês não ficar com as duas regras, comece no dia 1º.' : '') + '</span></div>' +
+    '<ul class="hint" style="margin:10px 0 0 18px"><li><b>Item que saiu da loja</b> (Separação ou Pesagem) pede o motivo. Decisão do coordenador, falta no estoque e produto com problema não tiram o ponto do separador; “o colaborador não pegou” tira.</li><li><b>Contagem de paletes</b>: dá os pallets de cada loja, os do frigorífico, transferência e peso, e quem conferiu a saída.</li></ul></div>' +
+    '<div class="tw" style="border:0;box-shadow:none"><table class="lt ptDet"><thead><tr><th>Regra</th><th class="n">Valor</th><th>Unidade</th><th class="n">Padrão</th><th>Para quem / quando</th></tr></thead>' +
+    PTN_GRUPOS.map(g => '<tbody class="ptGr"><tr class="ptGrT"><td colspan="5"><b>' + esc(g[0]) + '</b> <span class="hint">· ' + esc(g[1]) + '</span></td></tr>' + g[2].map(linha).join('') + '</tbody>').join('') + '</table></div></div>' + ptsCompara();
+}
+/** O mês nas duas regras, lado a lado (o tamanho do ponto mudou: o que se compara é a posição de cada um). */
+function ptsCompara() {
+  const per = typeof periodosExp === 'function' ? periodosExp().find(p => p.id[0] === 'm') : null; if (!per || !per.datas.length) return '';
+  const g = M.ptsItem, conta = d => { M.ptsItem = Object.assign({}, g, { desde: d }); return pontosPeriodo(per.datas).L; }; let A, B;
+  try { A = conta('9999-12-31'); B = conta('0000-01-01'); } finally { if (g) M.ptsItem = g; else delete M.ptsItem; }
+  const N = [...new Set(B.concat(A).map(p => p.nome))], de = (L, n) => { const k = L.findIndex(p => p.nome === n); return k < 0 ? '<td class="n">—</td><td class="n">—</td>' : '<td class="n">' + fPt(L[k].pontos) + '</td><td class="n">' + (k + 1) + 'º</td>'; };
+  if (!N.length) return '';
+  return '<div class="card" style="margin-top:16px" id="ptComp"><div class="hd"><h3>As duas regras em ' + esc(per.nome.trim().replace(/^M/, 'm')) + '</h3><span class="sub">só para comparar; os produtos descidos só existem nos dias feitos com a versão nova</span></div><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Colaborador</th><th class="n">Regra antiga</th><th class="n">Posição</th><th class="n">Por item</th><th class="n">Posição</th></tr></thead><tbody>' +
+    N.map(n => '<tr><td><b>' + esc(n) + '</b></td>' + de(A, n) + de(B, n) + '</tr>').join('') + '</tbody></table></div></div>';
+}
+/** Grava uma mudança da regra por item e deixa registrada. */
+function ptnMudar(k, v) {
+  const g = PTN_GRUPOS.find(x => x[2].some(r => r[0] === k)), r = g[2].find(x => x[0] === k), de = PTN[k]; if (v === de) return;
+  M.ptsItem = M.ptsItem || {}; const c = M.ptsItem.cfg = M.ptsItem.cfg || {}; if (v === PTN_PADRAO[k]) delete c[k]; else c[k] = v; if (!Object.keys(c).length) delete M.ptsItem.cfg;
+  ptnReg('Por item, ' + g[0] + ': ' + r[1], de, v); aviso('Pontuação por item atualizada.');
+}
+function ptnReg(regra, de, para) {
+  M.pontosCfgHist = (M.pontosCfgHist || []).concat({ em: new Date().toISOString(), por: quemAgora(), regra, de, para }).slice(-200);
+  if (typeof segLog === 'function') segLog('pontuação: ' + regra + ' ' + de + ' → ' + para); ptsAplicar(); salvar(); desenhar();
+}
+$('v-pontuacao').addEventListener('change', e => { const t = e.target, k = t.dataset && t.dataset.ptn;
+  if (k) { const v = numV(t.value); if (v === '' || v < 0) { aviso('Valor: só número (0 ou mais).', 'bad'); desenhar(); return; } if ((k === 'seqDias' || k === 'kgPasso' || k === 'constDias') && !(v > 0)) { aviso('Esse valor precisa ser maior que zero.', 'bad'); desenhar(); return; }
+    if (v > 10 * (PTN_PADRAO[k] || 0.1)) { t.value = String(PTN[k]).replace('.', ','); janela('Valor muito alto?', '<p><b>' + esc(String(v).replace('.', ',')) + '</b> é muito acima do padrão (' + esc(String(PTN_PADRAO[k]).replace('.', ',')) + '). Muda os pontos de todos os dias da regra por item.</p>', [['Usar mesmo assim', 'dng', () => ptnMudar(k, v)], ['Cancelar', '', () => desenhar()]], 1); return; }
+    ptnMudar(k, v); return; }
+  if (t.id !== 'ptDesde') return; const de = (M.ptsItem || {}).desde || '', para = t.value; if (para === de) return;
+  if (!para || para < META_INICIO) { aviso('A regra por item precisa de uma data a partir de ' + br(META_INICIO) + '.', 'bad'); desenhar(); return; }
+  const aplica = () => { M.ptsItem = Object.assign({}, M.ptsItem, { desde: para }); ptnReg('Por item: vale a partir de', de ? br(de) : '—', br(para)); aviso('A pontuação por item vale a partir de ' + br(para) + '.'); };
+  const fech = Object.keys(expM().dias).filter(d => diaFechado(d) && (de && de < para ? d >= de && d < para : d >= para && (!de || d < de)));
+  t.value = de; if (!fech.length) { aplica(); return; }
+  janela('Mudar os pontos de dias fechados?', '<p>' + fech.length + ' dia(s) já fechado(s) passam para a ' + (de && de < para ? 'regra antiga' : 'regra por item') + ', e os pontos da equipe nesses dias mudam.</p>', [['Mudar mesmo assim', 'dng', aplica], ['Cancelar', '', null]]); });
 /* Regras por função (15/12/2026) ficam separadas, para controle: dá para ver a diferença por pessoa e voltar ao jeito antigo. */
 function ptsFuncaoCard() {
   const on = PTS.funcao !== 0, per = typeof periodosExp === 'function' ? periodosExp().find(p => p.id[0] === 'm') : null;
@@ -114,7 +168,7 @@ TELAS.colaboradores = function () {
   if (colPessoa !== '*' && !L.some(o => o.nome === colPessoa)) { aviso(colPessoa + ' não tem lançamento neste período: mostrando todos.'); colPessoa = '*'; }
   h += '<div class="card"><div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Colaborador</th><th class="n">Dias</th><th class="n">Itens separados</th><th class="n">Conferências</th><th class="n">Pallets separados</th><th class="n">Pallets descidos</th><th class="n">Pallets conferidos</th><th class="n" title="Divergências aceitas (erro do CD) em itens que a pessoa separou, a cada 1.000 itens separados. Quanto menor, melhor.">Diverg. por 1.000 itens</th>' + (vePts ? '<th class="n" title="100% = pontos do dia iguais todo dia. Precisa de pelo menos 3 dias no período.">Constância</th><th class="n">Descontos</th><th class="n">Pontos</th><th class="n">Acerto</th>' : '') + '</tr></thead><tbody>' +
     L.map(o => { const p = o.pt || {}; return '<tr' + (colPessoa === o.nome ? ' class="sel"' : '') + '><td><button class="ac" data-colp="' + esc(o.nome) + '"><b>' + esc(o.nome) + '</b></button></td><td class="n">' + (o.dias || '—') + '</td><td class="n">' + nf(o.itens || 0, 0) + '</td><td class="n">' + nf(o.totConf || 0, 0) + '</td><td class="n">' + f1(p.sepPal || 0) + '</td><td class="n">' + f1(p.puxPal || 0) + '</td><td class="n">' + f1(p.confPal || 0) + '</td><td class="n">' + colPrecHtml(o) + '</td>' + (vePts ? '<td class="n">' + colConstHtml(p) + '</td>' : '') +
-      (vePts ? '<td class="n">' + (p.desc ? '<span class="bd">−' + f1(p.desc) + '</span>' : '—') + '</td><td class="n"><b>' + f1(p.pontos || 0) + '</b></td><td class="n">' + (p.indice === null || p.indice === undefined ? '—' : nf(p.indice, 1) + '%') + '</td>' : '') + '</tr>'; }).join('') + '</tbody></table></div></div>';
+      (vePts ? '<td class="n">' + (p.desc ? '<span class="bd">−' + fPt(p.desc) + '</span>' : '—') + '</td><td class="n"><b>' + fPt(p.pontos || 0) + '</b></td><td class="n">' + (p.indice === null || p.indice === undefined ? '—' : nf(p.indice, 1) + '%') + '</td>' : '') + '</tr>'; }).join('') + '</tbody></table></div></div>';
   if (colPessoa !== '*') h += colPessoaHtml(colPessoa, per, vePts);
   $('v-colaboradores').innerHTML = h;
 };
@@ -127,16 +181,16 @@ function colDiaADia(nome, per) {
   return per.datas.slice().sort().map(d => { const o = colDados([d]).find(x => x.nome === nome) || {}; return { d, o }; }).filter(x => x.o.itens || x.o.totConf || x.o.pt);
 }
 /** F-248 (25/12): pontos que só existem no período inteiro (sequência, constância) — a diferença entre o total e a soma dos dias. */
-function colBonus(o, D) { const v = ((o.pt || {}).pontos || 0) - D.reduce((s, x) => s + ((x.o.pt || {}).pontos || 0), 0); return Math.abs(v) >= 0.05 ? v : 0; }
+function colBonus(o, D) { const v = ((o.pt || {}).pontos || 0) - D.reduce((s, x) => s + ((x.o.pt || {}).pontos || 0), 0); return Math.abs(v) >= 0.1 ? v : 0; }   // menos que isso é só arredondamento dos dias
 function colPessoaHtml(nome, per, vePts) {
   const o = colDados(per.datas).find(x => x.nome === nome); if (!o) return '';
   const p = o.pt || {}, D = colDiaADia(nome, per), fun = [['sep', 'Separador'], ['atac', 'Atacado'], ['fifo', 'FIFO'], ['pesos', 'Pesos'], ['cUni', 'Conf. unid.'], ['cPeso', 'Conf. peso'], ['cTot', 'Conf. total']].filter(f => o[f[0]] > 0);
   return '<div class="card" style="margin-top:16px"><div class="hd"><h3>' + esc(nome) + '</h3><span class="sub">' + esc(per.nome.trim()) + ' · ' + (o.dias || D.length) + ' dia(s) · funções: ' + (fun.map(f => f[1] + ' ' + nf(o[f[0]], 0)).join(', ') || '—') + '</span><div class="r"><button class="bt sm" data-colp="*">Fechar</button></div></div>' +
-    '<div class="bd">' + kpis([[nf(o.itens || 0, 0), 'itens separados'], [nf(o.totConf || 0, 0), 'conferências'], [f1((p.sepPal || 0) + (p.puxPal || 0) + (p.confPal || 0)), 'pallets (sep. + desc. + conf.)']].concat(vePts ? [[f1(p.pontos || 0), 'pontos'], [p.desc ? '−' + f1(p.desc) : '0', 'descontos', !!p.desc], [p.indice === null || p.indice === undefined ? '—' : nf(p.indice, 1) + '%', 'acerto']] : [])) + '</div>' +
-    (vePts && colBonus(o, D) ? '<p class="hint" style="margin:0 14px 8px">Os dias somam ' + f1((p.pontos || 0) - colBonus(o, D)) + ' pontos; os outros <b>' + f1(colBonus(o, D)) + '</b> são bônus do período (sequência limpa e constância), que não caem num dia só.</p>' : '') +
+    '<div class="bd">' + kpis([[nf(o.itens || 0, 0), 'itens separados'], [nf(o.totConf || 0, 0), 'conferências'], [f1((p.sepPal || 0) + (p.puxPal || 0) + (p.confPal || 0)), 'pallets (sep. + desc. + conf.)']].concat(vePts ? [[fPt(p.pontos || 0), 'pontos'], [p.desc ? '−' + fPt(p.desc) : '0', 'descontos', !!p.desc], [p.indice === null || p.indice === undefined ? '—' : nf(p.indice, 1) + '%', 'acerto']] : [])) + '</div>' +
+    (vePts && colBonus(o, D) ? '<p class="hint" style="margin:0 14px 8px">Os dias somam ' + fPt((p.pontos || 0) - colBonus(o, D)) + ' pontos; os outros <b>' + fPt(colBonus(o, D)) + '</b> são bônus do período (sequência limpa e constância), que não caem num dia só.</p>' : '') +
     '<div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Dia</th><th class="n">Itens</th><th class="n">Conferências</th><th class="n">Pallets sep.</th><th class="n">Pallets desc.</th><th class="n">Pallets conf.</th>' + (vePts ? '<th class="n">Descontos</th><th class="n">Pontos</th>' : '') + '</tr></thead><tbody>' +
-    D.map(x => { const q = x.o.pt || {}; return '<tr><td>' + esc(dataLonga(x.d)) + '</td><td class="n">' + nf(x.o.itens || 0, 0) + '</td><td class="n">' + nf(x.o.totConf || 0, 0) + '</td><td class="n">' + f1(q.sepPal || 0) + '</td><td class="n">' + f1(q.puxPal || 0) + '</td><td class="n">' + f1(q.confPal || 0) + '</td>' + (vePts ? '<td class="n">' + (q.desc ? '−' + f1(q.desc) : '—') + '</td><td class="n"><b>' + f1(q.pontos || 0) + '</b></td>' : '') + '</tr>'; }).join('') +
-    '</tbody></table></div>' + (vePts && p.det && p.det.length ? '<div class="bd hint">Descontos: ' + p.det.map(x => br(x.d).slice(0, 5) + ' ' + esc(x.t) + ' (−' + f1(x.v) + ')').join(' · ') + '</div>' : '') + '</div>';
+    D.map(x => { const q = x.o.pt || {}; return '<tr><td>' + esc(dataLonga(x.d)) + '</td><td class="n">' + nf(x.o.itens || 0, 0) + '</td><td class="n">' + nf(x.o.totConf || 0, 0) + '</td><td class="n">' + f1(q.sepPal || 0) + '</td><td class="n">' + f1(q.puxPal || 0) + '</td><td class="n">' + f1(q.confPal || 0) + '</td>' + (vePts ? '<td class="n">' + (q.desc ? '−' + fPt(q.desc) : '—') + '</td><td class="n"><b>' + fPt(q.pontos || 0) + '</b></td>' : '') + '</tr>'; }).join('') +
+    '</tbody></table></div>' + (vePts && p.det && p.det.length ? '<div class="bd hint">Descontos: ' + p.det.map(x => br(x.d).slice(0, 5) + ' ' + esc(x.t) + ' (−' + fPt(x.v) + ')').join(' · ') + '</div>' : '') + '</div>';
 }
 let colSemLanc = '';   // o aviso vem depois de salvar, senão o “Arquivo salvo” cobre
 function colPdf() {
@@ -146,10 +200,10 @@ function colPdf() {
   if (colPessoa !== '*' && !colDados(per.datas).some(o => o.nome === colPessoa)) { colSemLanc = colPessoa; colPessoa = '*'; }   // F-247
   const vePts = typeof segVePontos !== 'function' || segVePontos(), L = colDados(per.datas).filter(o => colPessoa === '*' || o.nome === colPessoa);
   const bl = [{ titulo: 'Resumo por colaborador', cols: ['Colaborador', 'Dias', 'Itens', 'Conferências', 'Pallets sep.', 'Pallets desc.', 'Pallets conf.', 'Div./1.000 itens'].concat(vePts ? ['Constância', 'Descontos', 'Pontos', 'Acerto'] : []), w: [0, 36, 46, 62, 52, 52, 52, 56].concat(vePts ? [52, 54, 46, 46] : []), num: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], fonte: 8.5,
-    rows: L.map(o => { const p = o.pt || {}; return R([o.nome, String(o.dias || ''), nf(o.itens || 0, 0), nf(o.totConf || 0, 0), f1(p.sepPal || 0), f1(p.puxPal || 0), f1(p.confPal || 0), colPrec(o) === null ? '' : nf(colPrec(o), 1)].concat(vePts ? [p.constancia === null || p.constancia === undefined ? '' : nf(p.constancia, 0) + '%', p.desc ? '−' + f1(p.desc) : '', f1(p.pontos || 0), p.indice === null || p.indice === undefined ? '' : nf(p.indice, 1) + '%'] : [])); }) }];
+    rows: L.map(o => { const p = o.pt || {}; return R([o.nome, String(o.dias || ''), nf(o.itens || 0, 0), nf(o.totConf || 0, 0), f1(p.sepPal || 0), f1(p.puxPal || 0), f1(p.confPal || 0), colPrec(o) === null ? '' : nf(colPrec(o), 1)].concat(vePts ? [p.constancia === null || p.constancia === undefined ? '' : nf(p.constancia, 0) + '%', p.desc ? '−' + fPt(p.desc) : '', fPt(p.pontos || 0), p.indice === null || p.indice === undefined ? '' : nf(p.indice, 1) + '%'] : [])); }) }];
   if (colPessoa !== '*') { const D = colDiaADia(colPessoa, per); bl.push({ titulo: 'Dia a dia — ' + colPessoa, cols: ['Dia', 'Itens', 'Conferências', 'Pallets sep.', 'Pallets desc.', 'Pallets conf.'].concat(vePts ? ['Descontos', 'Pontos'] : []), w: [0, 50, 70, 60, 60, 60].concat(vePts ? [60, 50] : []), num: [1, 2, 3, 4, 5, 6, 7], fonte: 8.5,
-    rows: D.map(x => { const q = x.o.pt || {}; return R([dataLonga(x.d), nf(x.o.itens || 0, 0), nf(x.o.totConf || 0, 0), f1(q.sepPal || 0), f1(q.puxPal || 0), f1(q.confPal || 0)].concat(vePts ? [q.desc ? '−' + f1(q.desc) : '', f1(q.pontos || 0)] : [])); }) });
-    const o = L.find(x => x.nome === colPessoa), b = o && vePts ? colBonus(o, D) : 0; if (b) bl[bl.length - 1].rows.push(R(['Bônus do período (sequência e constância)', '', '', '', '', '', '', f1(b)])); }
+    rows: D.map(x => { const q = x.o.pt || {}; return R([dataLonga(x.d), nf(x.o.itens || 0, 0), nf(x.o.totConf || 0, 0), f1(q.sepPal || 0), f1(q.puxPal || 0), f1(q.confPal || 0)].concat(vePts ? [q.desc ? '−' + fPt(q.desc) : '', fPt(q.pontos || 0)] : [])); }) });
+    const o = L.find(x => x.nome === colPessoa), b = o && vePts ? colBonus(o, D) : 0; if (b) bl[bl.length - 1].rows.push(R(['Bônus do período (sequência e constância)', '', '', '', '', '', '', fPt(b)])); }
   return gerarPdf([{ titulo: 'Relatório de colaboradores' + (colPessoa !== '*' ? ' — ' + colPessoa : ''), sub: per.nome.trim(), blocos: bl }], 'l');
 }
 $('v-colaboradores').addEventListener('click', async e => {

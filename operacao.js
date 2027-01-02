@@ -25,34 +25,33 @@ TELAS.painel = function () {
 /* ---------- Empilhador ---------- */
 let empModo = 'det';
 TELAS.empilhador = function () {
-  const T = itens(), U = T.filter(i => i.tipo === 'unidade'), P = T.filter(i => i.tipo === 'peso'), todos = U.concat(P), F = empFora(), cta = empConta();
-  let h = topo('Empilhador', 'Relatório de separação e conferência: quantidade a descer em caixas e montagem dos pallets.',
+  const T = itensCaixa(), U = T.filter(i => i.tipo === 'unidade'), P = T.filter(i => i.tipo === 'peso'), todos = U.concat(P), F = empFora(), cta = empConta();   // dois fornecedores: uma linha para cada um
+  let h = topo('Empilhador', 'Quantidade a descer em caixas, montagem dos pallets e quem desceu cada produto.',
     '<div class="bar" style="margin:0"><button class="bt" id="empCp" title="Copia os códigos de todos os produtos do empilhador (um por linha)">Copiar códigos</button><button class="bt" id="ajTopo">+ Ajudante do empilhador</button><div class="seg" id="empModo"><button data-m="det" class="' + (empModo === 'det' ? 'on' : '') + '">Detalhado</button><button data-m="pal" class="' + (empModo === 'pal' ? 'on' : '') + '">Só pallets</button></div></div>');
   if (!todos.length && !F.length) { $('v-empilhador').innerHTML = h + semDados(S.recs.length ? 'Classifique os produtos como Unitário ou Peso na Triagem.' : undefined); return; }
-  h += '<p><b>Conferidos pelo empilhador: ' + cta.ok + ' de ' + cta.tot + ' produtos</b></p>';
+  h += '<p><b>Já desceram: ' + cta.ok + ' de ' + cta.tot + ' produtos</b></p>';
   if (empModo === 'pal') {
     const lin = todos.map(soDividido).concat(F.map(o => Object.assign({}, o, { prod: o.prod + ' (fora da pré)' }))).map(i => { const t = palCurto(i.calc); return { i, t, o: t === null ? -1 : i.calc.cx / i.calc.P }; }).sort((a, b) => b.o - a.o);
     const ch = lin.reduce((t, x) => t + (x.i.calc.P ? x.i.calc.n : 0), 0), inc = lin.filter(x => x.i.calc.P && x.i.calc.rest).length;
-    h += '<div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th>Pallets</th><th>Quem desceu</th><th>Conferido</th></tr></thead><tbody>' + lin.map(x => '<tr><td>' + esc(codTela(x.i.cod)) + '</td><td class="w">' + esc(x.i.prod) + '</td><td' + (x.t === null ? ' class="bd"' : '') + '><b>' + esc(x.t === null ? (x.i.calc.cx == null ? (x.i.tipo === 'peso' ? 'falta caixas ou kg/cx' : 'falta Un/cx') : 'falta amarração/altura') : x.t) + '</b></td>' + (x.i.chave ? '<td>—</td>' : desceuTd(x.i.cod)) + '<td><input type="checkbox" data-emp="' + esc(x.i.chave || x.i.cod) + '"' + (empOk(x.i) ? ' checked' : '') + ' aria-label="Conferido"></td></tr>').join('') +
-      '<tr class="tot"><td>TOTAL</td><td>' + lin.length + ' produtos</td><td>' + ch + ' pallets' + (inc ? ' + ' + inc + ' incompletos' : '') + '</td><td></td><td></td></tr></tbody></table></div>';
+    h += '<div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th>Pallets</th><th>Quem desceu</th></tr></thead><tbody>' + lin.map(x => '<tr><td>' + esc(codTela(x.i.cod)) + '</td><td class="w">' + esc(x.i.prod) + '</td><td' + (x.t === null ? ' class="bd"' : '') + '><b>' + esc(x.t === null ? (x.i.calc.cx == null ? (x.i.tipo === 'peso' ? 'falta caixas ou kg/cx' : 'falta Un/cx') : 'falta amarração/altura') : x.t) + '</b></td>' + desceuTd(x.i.chave || x.i.cod) + '</tr>').join('') +
+      '<tr class="tot"><td>TOTAL</td><td>' + lin.length + ' produtos</td><td>' + ch + ' pallets' + (inc ? ' + ' + inc + ' incompletos' : '') + '</td><td></td></tr></tbody></table></div>';
   } else {
     let tP = 0, tC = 0;
     [['Unitário', U], ['Peso', P]].forEach(g => {
       if (!g[1].length) return; let sP = 0, sC = 0;
-      h += '<h2>' + g[0] + '</h2><div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th class="n">Pedido</th><th class="n">Caixas a descer</th><th>Pallets (amarração)</th><th>Quem desceu</th><th>Conferido</th></tr></thead><tbody>' +
-        g[1].map(soDividido).map(i => { sP += i.total; sC += i.calc.cx || 0; return '<tr><td>' + esc(codTela(i.cod)) + '</td><td class="w">' + esc(i.prod) + '</td><td class="n">' + nf(i.total) + ' ' + unid(i) + '</td><td class="n"><b class="big">' + (i.calc.cx == null ? '—' : nf(i.calc.cx)) + '</b></td><td class="palAm">' + esc(i.calc.cx == null ? (i.tipo === 'peso' ? 'falta caixas que desceram ou kg/cx' : 'falta Un/cx') : palTxt(i.calc, i.lay, i.alt) || 'falta amarração') + '</td>' + desceuTd(i.cod) + '<td><input type="checkbox" data-emp="' + esc(i.cod) + '"' + (empOk(i) ? ' checked' : '') + ' aria-label="Conferido"></td></tr>'; }).join('') +
-        '<tr class="tot"><td>Subtotal ' + g[0] + '</td><td></td><td class="n">' + somaPedido(g[1]) + '</td><td class="n">' + nf(sC) + '</td><td></td><td></td><td></td></tr></tbody></table></div>';
+      h += '<h2>' + g[0] + '</h2><div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th class="n">Pedido</th><th class="n">Caixas a descer</th><th>Pallets (amarração)</th><th>Quem desceu</th></tr></thead><tbody>' +
+        g[1].map(soDividido).map(i => { sP += i.total; sC += i.calc.cx || 0; return '<tr><td>' + esc(codTela(i.cod)) + '</td><td class="w">' + esc(i.prod) + '</td><td class="n">' + nf(i.total) + ' ' + unid(i) + '</td><td class="n"><b class="big">' + (i.calc.cx == null ? '—' : nf(i.calc.cx)) + '</b></td><td class="palAm">' + esc(i.calc.cx == null ? (i.tipo === 'peso' ? 'falta caixas que desceram ou kg/cx' : 'falta Un/cx') : palTxt(i.calc, i.lay, i.alt) || 'falta amarração') + '</td>' + desceuTd(i.cod) + '</tr>'; }).join('') +
+        '<tr class="tot"><td>Subtotal ' + g[0] + '</td><td></td><td class="n">' + somaPedido(g[1]) + '</td><td class="n">' + nf(sC) + '</td><td></td><td></td></tr></tbody></table></div>';
       tP += sP; tC += sC;
     });
     if (F.length) { const sf = F.reduce((a, o) => a + (o.calc.cx || 0), 0); tC += sf;
-      h += '<h2>Fora da pré</h2><div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th>Pedido</th><th class="n">Caixas a descer</th><th>Pallets (amarração)</th><th>Conferido</th></tr></thead><tbody>' + F.map(o => '<tr><td>' + esc(o.cod) + '</td><td class="w">' + esc(o.prod) + '</td><td>' + esc(foraPedido(o)) + '</td><td class="n"><b class="big">' + (o.calc.cx == null ? '—' : nf(o.calc.cx)) + '</b></td><td class="palAm">' + esc(foraPallets(o)) + '</td><td><input type="checkbox" data-emp="' + esc(o.chave) + '"' + (empOk(o) ? ' checked' : '') + ' aria-label="Conferido"></td></tr>').join('') +
+      h += '<h2>Fora da pré</h2><div class="tw"><table class="lt"><thead><tr><th>Cód.</th><th>Produto</th><th>Pedido</th><th class="n">Caixas a descer</th><th>Pallets (amarração)</th><th>Quem desceu</th></tr></thead><tbody>' + F.map(o => '<tr><td>' + esc(o.cod) + '</td><td class="w">' + esc(o.prod) + '</td><td>' + esc(foraPedido(o)) + '</td><td class="n"><b class="big">' + (o.calc.cx == null ? '—' : nf(o.calc.cx)) + '</b></td><td class="palAm">' + esc(foraPallets(o)) + '</td>' + desceuTd(o.chave) + '</tr>').join('') +
         '<tr class="tot"><td>Subtotal Fora da pré</td><td></td><td></td><td class="n">' + nf(sf) + '</td><td></td><td></td></tr></tbody></table></div>'; }
     h += '<p><b>' + empTotalTxt(tC, empSobra(todos)) + '</b></p>';
   }
-  $('v-empilhador').innerHTML = h + ajudaHtml() + dlDesceu() + '<p class="hint">Quem desceu: digite o nome (o começo basta; vírgula para mais de um). Os pallets do produto contam ponto para quem desceu. <b>+</b> = ressuprimento: quando outra pessoa precisou descer mais pallets para completar a demanda, anote “NOME desceu mais N pallets” — esses pallets vão para ela e saem da conta de quem começou.</p>';
+  $('v-empilhador').innerHTML = h + ajudaHtml() + dlDesceu() + '<p class="hint">Quem desceu: digite o nome (o começo basta; vírgula para mais de um). Com o nome anotado, o produto conta como feito, e os pontos vão para quem desceu. <b>+</b> = ressuprimento: quando outra pessoa precisou descer mais pallets para completar a demanda, anote “NOME desceu mais N pallets” — esses pallets vão para ela e saem da conta de quem começou.</p>';
 };
 $('v-empilhador').addEventListener('click', e => { if (e.target.closest('#empCp')) { const T = itens(), L = T.filter(i => i.tipo === 'unidade').concat(T.filter(i => i.tipo === 'peso'), S.fora || []); copiarCodigos(codigosValidos(L), 'empilhador', semCodigo(L)); return; } const b = e.target.closest('#empModo [data-m]'); if (b) { empModo = b.dataset.m; desenhar(); } });
-$('v-empilhador').addEventListener('change', e => { const c = e.target.dataset.emp; if (!c) return; const x = empFora().find(o => o.chave === c) || itens().find(i => i.cod === c); S.empQ = S.empQ || {}; if (e.target.checked) { S.emp[c] = 1; if (x) S.empQ[c] = empSig(x); } else { delete S.emp[c]; delete S.empQ[c]; } mudou(); desenhar(); });
 
 /* Ajudante do empilhador (pedido do dono, 25/12): quadro separado de "Quem desceu", com pontuação própria. */
 function ajudaHtml() {
@@ -70,6 +69,7 @@ $('v-empilhador').addEventListener('change', e => { const t = e.target, D = t.da
   mudou(); });
 
 /* ---------- Separação das lojas ---------- */
+const detHtml = x => x.det ? '<br><span class="f2det">' + esc(x.det) + '</span>' : '';   // produto com dois fornecedores: de quem são as caixas desta loja
 let sepLoja = (() => { try { return sessionStorage.getItem('noxp2-sepLoja') || '*'; } catch (e) { return '*'; } })(), sepAberto = {};   // F-080 (20/12): o F5 mantém a loja escolhida   // seletores de equipe abertos (loja|tipo); fechados por padrão
 function dadosSeparacao() {
   const porLoja = {}, fora = {};
@@ -78,13 +78,13 @@ function dadosSeparacao() {
     Object.keys(i.lojasExcl).forEach(l => { (fora[l] = fora[l] || []).push({ cod: i.cod, prod: i.prod, ped: nf(i.lojasExcl[l]) + ' ' + unid(i) }); });
     if (i.tipo === 'peso') { const a = i.calc.aviso, ok = a && (pos(i.caixas) || a.modo === 'pedido');
       // F-094 (D-013, 20/12): o que foi lançado à mão ('+ Item de peso') fica em linha própria, com 'Tirar'; as caixas ficam na linha do pedido
-      Object.keys(i.lojas).forEach(l => { const pr = i.pres[l] || [], L = porLoja[l] = porLoja[l] || [], base = { peso: true, cod: i.cod, gtin: i.gtin || i.cod, prod: i.prod }, cx = ok ? (a.cx[l] || 0) : null;
+      Object.keys(i.lojas).forEach(l => { const pr = i.pres[l] || [], L = porLoja[l] = porLoja[l] || [], base = { peso: true, cod: i.cod, gtin: i.gtin || i.cod, prod: i.prod, det: ok ? detForn(i, l) : '' }, cx = ok ? (a.cx[l] || 0) : null;
         const mao = pr.filter(x => /^PESO-/.test(x)).map(x => ({ pre: x, kg: S.recs.reduce((t, r) => t + (r.manual && r.pre === x && r.dest === l && r.cod === i.cod ? n_(r.qPed) : 0), 0) })), ped = pr.filter(x => !/^PESO-/.test(x));
         if (ped.length || !mao.length) L.push(Object.assign({ pre: ped.join(' + '), ped: nf(i.lojas[l] - mao.reduce((t, m) => t + m.kg, 0)) + ' ' + unid(i), cx }, base));
         mao.forEach((m, k) => { const junto = ped.length > 0 || k > 0; L.push(Object.assign({ pre: m.pre, ped: nf(m.kg) + ' ' + unid(i), cx: junto ? null : cx, junto, k: junto ? m.pre : i.cod }, base)); }); }); return; }
-    if (i.d.atac) { Object.keys(i.lojas).forEach(l => { const cx = caixasUnit(i, l); (porLoja[l] = porLoja[l] || []).push({ atac: true, pre: (i.pres[l] || []).join(' + '), cod: i.cod, gtin: i.gtin || i.cod, prod: i.prod, cx: cx === null ? 0 : cx }); }); return; }
+    if (i.d.atac) { Object.keys(i.lojas).forEach(l => { const cx = caixasUnit(i, l); (porLoja[l] = porLoja[l] || []).push({ atac: true, pre: (i.pres[l] || []).join(' + '), cod: i.cod, gtin: i.gtin || i.cod, prod: i.prod, det: detForn(i, l), cx: cx === null ? 0 : cx }); }); return; }
     Object.keys(i.lojas).forEach(l => { const cx = caixasUnit(i, l), pr = i.pres[l] || [];
-      (porLoja[l] = porLoja[l] || []).push({ pre: pr.join(' + '), rep: pr.length > 1, cod: i.cod, gtin: i.gtin || i.cod, prod: i.prod, ped: i.lojas[l], un: pos(i.uncx) ? Number(i.uncx) : '', cx: cx === null ? '—' : cx, fin: cx === null ? '' : cx * Number(i.uncx) }); });
+      (porLoja[l] = porLoja[l] || []).push({ pre: pr.join(' + '), rep: pr.length > 1, cod: i.cod, gtin: i.gtin || i.cod, prod: i.prod, det: detForn(i, l), ped: i.lojas[l], u: unid(i), un: unCaixa(i, l), cx: cx === null ? '—' : cx, fin: cx === null ? '' : qtdFinal(i, l) }); });
   });
   const ord = (a, b) => a.prod < b.prod ? -1 : a.prod > b.prod ? 1 : 0;
   // itens fora da pré-transferência (forçados à mão na Separação)
@@ -132,6 +132,7 @@ TELAS.separacao = function () {
   h += pendentesHtml();
   if (!D.length) { $('v-separacao').innerHTML = h + semDados(S.recs.length ? 'Nenhum produto classificado como Unitário ou Peso.' : undefined); return; }
   h += barraCodigos(D);
+  const motTd = (cod, l) => { const q = (S.quem || {})['ns|' + cod + '|' + l], m = nsMotivo(q); return (m ? '<div class="hint">' + esc(m) + (q.por ? ' · ' + esc(q.por) : '') + '</div>' : '') + (!m || typeof segAdmin !== 'function' || segAdmin() ? '<button class="ac" data-nmot="' + esc(cod) + '" data-l="' + esc(l) + '">' + (m ? 'Mudar motivo' : 'Dizer o motivo') + '</button>' : ''); };
   const bt = (cod, l, volta) => '<button class="ac' + (volta ? ' on' : '') + '" data-nsep="' + esc(cod) + '" data-l="' + esc(l) + '">' + (volta ? 'Voltar a separar' : 'Não separou') + '</button>';
   D.filter(g => sepLoja === '*' || g.loja === sepLoja).forEach(g => {
     const eqU = equipeSep(g.loja, 'u'), eqP = equipeSep(g.loja, 'p'), todos = typeof expM === 'function' ? expM().equipe : [];
@@ -156,12 +157,12 @@ TELAS.separacao = function () {
       (nfL ? '<div class="nfbox"><label class="f">Nº da NF<input class="in" data-nfn="' + el + '" inputmode="numeric" value="' + esc(nfL.nf || '') + '" placeholder="número da nota"></label><span class="hint">' + (nfL.nf ? 'Digite a <b>quantidade separada</b> de cada item. A loja sai em Folhas e PDFs → <b>Folha de separação com NF</b>.' : 'Digite o número da NF para liberar a quantidade separada.') + '</span></div>' : '') +
       ((g.U.length || g.A.length || g.F.length) ? seletor('u', eqU, 'Separaram (unidades e atacado):') + seletorConf('U', 'Conf. unid. (separação, atacado e FIFO):') + seletorConf('T', 'Conf. total (só depois da conferência de saída):') : '') + (g.P.length ? seletor('p', eqP, 'Separaram o peso:') : '') +
       ((eqU.length || eqP.length) ? '<p class="hint" style="margin:2px 0 6px">Num nome, <b>Ctrl+Enter</b> marca, fecha a lista e vai para a próxima. Em cada item, quem separou a loja começa marcado. Toque no nome para tirar daquele item; use o <b>+</b> para marcar outra pessoa (ex.: quem fez o item antes de começar a separação).</p>' : '') +
-      '<div class="tw"><table class="lt"><thead><tr><th>Nº pré-transf.</th><th>GTIN</th><th>Produto</th><th class="n">Pedido</th><th class="n">Un/cx</th><th class="n">Caixas</th><th class="n">Qtde final</th>' + (nfL ? '<th class="n">Qtde separada</th>' : '') + '<th>Quem separou</th><th></th></tr></thead><tbody>' +
-      g.U.map(x => '<tr' + (x.rep ? ' class="mx"' : '') + '><td>' + esc(x.pre) + '</td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + '</td><td class="n">' + nf(x.ped) + ' un</td><td class="n">' + esc(x.un) + '</td><td class="n"><b class="big">' + esc(x.cx) + '</b></td><td class="n">' + (x.fin === '' ? '—' : nf(x.fin)) + '</td>' + nfTd(x) + quem(x, 'u') + '<td>' + bt(x.cod, g.loja) + '</td></tr>').join('') +
-      (g.P.length ? '<tr class="ban"><td colspan="' + nc + '">Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)</td></tr>' + g.P.map(x => '<tr><td>' + esc(x.pre) + '</td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + '</td><td class="n">' + esc(x.ped) + '</td><td class="n">—</td><td class="n"><b class="big">' + (x.junto ? '<span class="hint">junto</span>' : x.cx == null ? '—' : nf(x.cx)) + '</b></td><td class="n">—</td>' + nfTd(x) + quem(x, 'p') + '<td>' + (/^PESO-/.test(x.pre) ? '<button class="ac" data-mtira="' + esc(x.pre + '|' + g.loja) + '" title="Item de peso adicionado à mão">Tirar</button>' : bt(x.cod, g.loja)) + '</td></tr>').join('') : '') +
-      (g.A.length ? '<tr class="ban"><td colspan="' + nc + '">Pedido do atacado — separação por caixa</td></tr>' + g.A.map(x => '<tr><td>' + esc(x.pre) + '</td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + '</td><td class="n">' + nf(x.cx) + ' cx</td><td class="n">—</td><td class="n"><b class="big">' + nf(x.cx) + '</b></td><td class="n">' + nf(x.cx) + ' cx</td>' + nfTd(x) + quem(x, 'u') + '<td>' + bt(x.cod, g.loja) + '</td></tr>').join('') : '') +
+      '<div class="tw"><table class="lt sepL"><thead><tr><th>Nº pré-transf.</th><th>GTIN</th><th>Produto</th><th class="n">Pedido</th><th class="n">Un/cx</th><th class="n">Caixas</th><th class="n">Qtde final</th>' + (nfL ? '<th class="n">Qtde separada</th>' : '') + '<th>Quem separou</th><th></th></tr></thead><tbody>' +
+      g.U.map(x => '<tr' + (x.rep ? ' class="mx"' : '') + '><td>' + esc(x.pre) + '</td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + detHtml(x) + '</td><td class="n">' + nf(x.ped) + ' ' + x.u + '</td><td class="n">' + esc(x.un) + '</td><td class="n"><b class="big">' + esc(x.cx) + '</b></td><td class="n">' + (x.fin === '' ? '—' : nf(x.fin)) + '</td>' + nfTd(x) + quem(x, 'u') + '<td>' + bt(x.cod, g.loja) + '</td></tr>').join('') +
+      (g.P.length ? '<tr class="ban"><td colspan="' + nc + '">Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)</td></tr>' + g.P.map(x => '<tr><td>' + esc(x.pre) + '</td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + detHtml(x) + '</td><td class="n">' + esc(x.ped) + '</td><td class="n">—</td><td class="n"><b class="big">' + (x.junto ? '<span class="hint">junto</span>' : x.cx == null ? '—' : nf(x.cx)) + '</b></td><td class="n">—</td>' + nfTd(x) + quem(x, 'p') + '<td>' + (/^PESO-/.test(x.pre) ? '<button class="ac" data-mtira="' + esc(x.pre + '|' + g.loja) + '" title="Item de peso adicionado à mão">Tirar</button>' : bt(x.cod, g.loja)) + '</td></tr>').join('') : '') +
+      (g.A.length ? '<tr class="ban"><td colspan="' + nc + '">Pedido do atacado — separação por caixa</td></tr>' + g.A.map(x => '<tr><td>' + esc(x.pre) + '</td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + detHtml(x) + '</td><td class="n">' + nf(x.cx) + ' cx</td><td class="n">—</td><td class="n"><b class="big">' + nf(x.cx) + '</b></td><td class="n">' + nf(x.cx) + ' cx</td>' + nfTd(x) + quem(x, 'u') + '<td>' + bt(x.cod, g.loja) + '</td></tr>').join('') : '') +
       (g.F.length ? '<tr class="ban"><td colspan="' + nc + '">Fora da pré-transferência — item forçado (sem nº de pré)</td></tr>' + g.F.map(x => '<tr class="fora"><td><span class="st w">sem pré</span></td><td>' + esc(x.gtin) + '</td><td class="w">' + esc(x.prod) + '</td><td class="n">' + (x.ped === '' ? '—' : nf(x.ped) + ' un') + '</td><td class="n">' + esc(x.un) + '</td><td class="n"><b class="big">' + esc(x.cx) + '</b></td><td class="n">' + (x.fin === '' ? '—' : nf(x.fin)) + '</td>' + nfTd(x) + quem(x, 'u') + '<td><button class="ac" data-fedit="' + esc(x.id) + '">Editar</button> <button class="ac" data-ftira="' + esc(x.id) + '">Tirar</button></td></tr>').join('') : '') +
-      (g.X.length ? '<tr class="ban"><td colspan="' + nc + '">Não separados nesta loja</td></tr>' + g.X.map(x => '<tr style="opacity:.6"><td></td><td></td><td class="w"><s>' + esc(x.prod) + '</s></td><td class="n">' + esc(x.ped) + '</td><td></td><td></td><td></td><td></td>' + (nfL ? '<td></td>' : '') + '<td>' + bt(x.cod, g.loja, true) + '</td></tr>').join('') : '') + '</tbody></table></div>' +
+      (g.X.length ? '<tr class="ban"><td colspan="' + nc + '">Não separados nesta loja</td></tr>' + g.X.map(x => '<tr style="opacity:.6"><td></td><td></td><td class="w"><s>' + esc(x.prod) + '</s></td><td class="n">' + esc(x.ped) + '</td><td></td><td></td><td></td>' + (nfL ? '<td></td>' : '') + '<td>' + motTd(x.cod, g.loja) + '</td><td>' + bt(x.cod, g.loja, true) + '</td></tr>').join('') : '') + '</tbody></table></div>' +
       (g.U.some(x => x.rep) ? '<p class="hint">Linha destacada = produto repetido na loja: apague as pré-transferências no sistema e lance a quantidade final numa só.</p>' : '') +
       obsLojaHtml(g.loja);
   });
@@ -226,7 +227,7 @@ function adicionarItemPeso() {
     [['Adicionar', 'pri', () => {
       const loja = String(Number(s_($('ipL').value).replace(/\D/g, '')) || ''), ach = acharProduto($('ipP').value), prod = ach ? ach.prod : normE($('ipP').value), kg = contaV($('ipK').value), cod = s_($('ipC').value).trim() || (ach ? ach.cod : '') || ('M' + Date.now().toString(36).toUpperCase());
       if (!loja || loja === '0') { aviso('Informe a loja.', 'bad'); return false; } if (!lojaExiste(loja)) { aviso('A loja ' + loja + ' não está na lista nem no pedido de hoje. Confira o número (ou cadastre em Expedição → Equipe e lojas).', 'bad'); return false; } if (!prod) { aviso('Informe o produto.', 'bad'); return false; } if (!(kg > 0)) { aviso('Informe o pedido em kg.', 'bad'); return false; }
-      const pre = 'PESO-' + Date.now().toString(36).slice(-5).toUpperCase();
+      const pre = 'PESO-' + Date.now().toString(36).slice(-5).toUpperCase() + Math.random().toString(36).slice(2, 4).toUpperCase();
       if ((S.dec[cod] || {}).atac && !S.recs.some(r => r.cod === cod && !r.atac)) separarAtac(cod);   // o código só tinha vindo no atacado: o item de peso começa limpo (F-349)
       S.recs.push({ pre, orig: '5', dest: loja, cod, gtin: ach ? (ach.gtin || cod) : cod, prod, qPed: kg, manual: true, por: quemAgora(), em: new Date().toISOString() });
       const d = dec(cod); if (!d.tipo) d.tipo = 'peso'; mudou(); sepLoja = loja; desenhar(); aviso(prod + ' (' + nf(kg, 1) + ' kg) entrou na loja ' + loja + '. Confira caixas e tara na Triagem.'); }], ['Cancelar', '', null]]);
@@ -279,7 +280,7 @@ function editarFora(id) {
       if (!achado && !/[A-ZÀ-Ú]{3}/i.test(prod)) { aviso('"' + prod + '" não é um nome de produto. Escreva o nome ou escolha da lista.', 'bad'); return false; }
       if ((un > 0 && !Number.isInteger(un)) || (cx > 0 && !Number.isInteger(cx))) { aviso('Caixas e unidades: só número inteiro.', 'bad'); return false; }
       if (!(cx > 0) && !(un > 0)) { aviso('Informe as caixas ou as unidades.', 'bad'); return false; }
-      const o = { id: a0 ? a0.id : Date.now(), loja, prod, cod: v('fCd') || (achado ? achado.cod : ''), gtin: achado ? achado.gtin : '', uncx: uc > 0 ? uc : '', cx: cx > 0 ? cx : (un > 0 && uc > 0 ? Math.ceil(un / uc) : ''), un: un > 0 ? un : (cx > 0 && uc > 0 ? cx * uc : ''), dono, por: quemAgora(), em: new Date().toISOString() };
+      const o = { id: a0 ? a0.id : Date.now() * 10 + Math.floor(Math.random() * 10), loja, prod, cod: v('fCd') || (achado ? achado.cod : ''), gtin: achado ? achado.gtin : '', uncx: uc > 0 ? uc : '', cx: cx > 0 ? cx : (un > 0 && uc > 0 ? Math.ceil(un / uc) : ''), un: un > 0 ? un : (cx > 0 && uc > 0 ? cx * uc : ''), dono, por: quemAgora(), em: new Date().toISOString() };
       S.fora = (S.fora || []).filter(x => x !== a0).concat(o); sepLoja = loja; mudou(); desenhar(); aviso(prod + ' entrou na loja ' + loja + ' como item fora da pré.'); }], ['Cancelar', '', null]]);   // a tela vai para a loja do item, como no item de peso (F-076, 19/12)
   const prenche = () => { const p = acharProduto($('fPr').value); $('fMsg').textContent = p ? 'Produto conhecido: ' + p.prod + (p.cod ? ' · cód. ' + p.cod : '') + (p.uncx ? ' · ' + p.uncx + ' un/cx' : '') : ($('fPr').value.trim() ? 'Produto novo (não está no cadastro): entra com o nome digitado.' : 'Basta saber as caixas ou as unidades; com as unidades por caixa o app calcula a outra.');
     if (p) { if (!$('fCd').value) $('fCd').value = p.cod; if (!$('fUc').value && p.uncx) $('fUc').value = p.uncx; } };
@@ -377,13 +378,14 @@ function focarBotao(id) {
    "Copiar códigos" da Triagem e do Empilhador. O fora da pré vai com o unitário; o que não vai ser separado fica de fora. */
 let copLoja = '';
 /** Só códigos do sistema: tira o "-AT" do atacado e deixa de fora os itens sem código (o app inventa um para eles). */
-const codigosValidos = L => { const ref = codsDeRef(); return [...new Set(L.filter(x => !ref(x.cod)).map(x => s_(x.cod).replace(/-AT$/, '')).filter(c => /^\d+$/.test(c)))]; };
+const semF2 = L => L.map(x => codBase(x.cod) === s_(x.cod) ? x : Object.assign({}, x, { cod: codBase(x.cod) }));   // dois fornecedores: o código é um só
+const codigosValidos = L => { const ref = codsDeRef(); L = semF2(L); return [...new Set(L.filter(x => !ref(x.cod)).map(x => s_(x.cod).replace(/-AT$/, '')).filter(c => /^\d+$/.test(c)))]; };
 /** Atacado sem PLU no PDF: o código que está na linha é a referência do fornecedor, não o Cód. interno (F-363, 26/12). */
 function codsDeRef() {
   const R = new Set(Object.values(S.atac || {}).flatMap(A => A.itens.filter(p => !p.plu && (!p.ref || p.cod === p.ref)).map(p => p.cod))); if (!R.size) return () => false;
   const pre = codsDaPre(); return c => { c = s_(c); return ehAtac(c) ? R.has(c.replace(/-AT$/, '')) : R.has(c) && !pre.has(c); };
 }
-const semCodigo = L => { const ref = codsDeRef(); return new Set(L.filter(x => ref(x.cod) || !/^\d+$/.test(s_(x.cod).replace(/-AT$/, ''))).map(x => s_(x.cod) || s_(x.prod))).size; };
+const semCodigo = L => { const ref = codsDeRef(); L = semF2(L); return new Set(L.filter(x => ref(x.cod) || !/^\d+$/.test(s_(x.cod).replace(/-AT$/, ''))).map(x => s_(x.cod) || s_(x.prod))).size; };
 const itensCopia = (g, tipo) => tipo === 'p' ? g.P : g.U.concat(g.A, g.F);   // o atacado vai com o unitário
 const codigosLoja = (g, tipo) => codigosValidos(itensCopia(g, tipo));
 function barraCodigos(D) {
@@ -445,15 +447,28 @@ $('v-separacao').addEventListener('click', e => {
     if (k >= 0) q.splice(k, 1); else q.push(n); gravarQuemItem(l, c, tipo, q); mudou(); desenhar();
     if (!q.length) aviso('Ninguém marcado neste item: ele não conta para ninguém. Use o + para marcar quem fez.'); return; }
   const so = e.target.closest('[data-sqo]'); if (so) { escolherQuemItem(so.dataset.l, so.dataset.c, so.dataset.sqo); return; }
-  const b = e.target.closest('[data-nsep]'); if (!b) return; const d = dec(b.dataset.nsep), l = b.dataset.l, k = d.ns.indexOf(l);
-  if (k >= 0) d.ns.splice(k, 1); else d.ns.push(l); marcarQuem('ns|' + b.dataset.nsep + '|' + l, k < 0); mudou(); desenhar();
+  const nm = e.target.closest('[data-nmot]'); if (nm) { const l = nm.dataset.l, c = nm.dataset.nmot, q = (S.quem || {})['ns|' + c + '|' + l];
+    perguntarMotivo(c, l, m => { const de = nsMotivo(q); S.quem = S.quem || {}; S.quem['ns|' + c + '|' + l] = Object.assign({ por: quemAgora(), em: new Date().toISOString() }, q, { m }); if (de && typeof segLog === 'function') segLog('motivo do item não separado (loja ' + l + '): ' + de + ' → ' + NS_MOT[m][0]); mudou(); desenhar(); }); return; }
+  const b = e.target.closest('[data-nsep]'); if (!b) return; const c = b.dataset.nsep, l = b.dataset.l, k = dec(c).ns.indexOf(l);
+  if (k >= 0) { dec(c).ns.splice(k, 1); marcarQuem('ns|' + c + '|' + l, false); mudou(); desenhar(); return; }
+  perguntarMotivo(c, l, m => { tirarDaLoja(c, l, m); });
 });
+/** Pergunta por que o item não foi separado (dono, 31/12). Teclas 1 a 4 escolhem; o cursor abre no Cancelar para o Enter repetido não tirar nada (F-055). */
+function perguntarMotivo(cod, l, fn, nota) {
+  const i = itens(true).find(x => x.cod === cod), K = Object.keys(NS_MOT);
+  janela('Por que não separou para a loja ' + l + '?', '<p><b>' + esc(i ? i.prod : cod) + '</b></p>' + (nota || '') + '<p class="hint">Aperte o número do motivo.</p>', K.map((m, n) => [(n + 1) + ' · ' + NS_MOT[m][0], '', () => fn(m)]).concat([['Cancelar', '', null]]), K.length);
+  $('mbox').onkeydown = e => { if (e.ctrlKey || e.altKey || e.metaKey || e.repeat) return; const m = K[Number(e.key) - 1]; if (!m) return; e.preventDefault(); $('mbox').onkeydown = null; $('mbox').querySelector('[data-mb="' + (Number(e.key) - 1) + '"]').click(); };
+}
+function tirarDaLoja(cod, l, m) {
+  const d = dec(cod), i = itens(true).find(x => x.cod === cod); if (d.ns.indexOf(l) < 0) d.ns.push(l); marcarQuem('ns|' + cod + '|' + l, true, m); mudou(); desenhar(); const cel = i && i.tipo === 'peso' ? 'pesos' : 'sep', mao = m === 'c' && ptsNova(S.turno) && expLinha(expDia(S.turno), l)[cel] && !celAuto(S.turno, l, cel);   // F-526
+  aviso((i ? i.prod : cod) + ' saiu da loja ' + l + ': ' + NS_MOT[m][0].toLowerCase() + '.' + (mao ? ' O número desta loja na Expedição foi digitado à mão: para tirar o ponto, acerte lá.' : ''), mao ? 'bad' : undefined);
+}
 
 /* ---------- Pesagem (aba Peso) ---------- */
 let pesoLoja = (() => { try { return sessionStorage.getItem('noxp2-pesoLoja') || '*'; } catch (e) { return '*'; } })(), pesoSoFalta = false, pesoManter = '';
 TELAS.peso = function () {
   const LP = linhasPeso(), tot = LP.reduce((t, g) => t + g.linhas.length, 0), ok = LP.reduce((t, g) => t + g.linhas.filter(lotePesado).length, 0);
-  const neg = LP.reduce((t, g) => t + g.linhas.filter(x => x.st === 'neg').length, 0), fora = LP.reduce((t, g) => t + g.linhas.filter(x => x.st === 'fora').length, 0), aceitos = LP.reduce((t, g) => t + g.linhas.filter(x => x.st === 'aceito').length, 0);
+  const neg = LP.reduce((t, g) => t + g.linhas.filter(x => x.st === 'neg').length, 0), fora = LP.reduce((t, g) => t + g.linhas.filter(x => x.st === 'fora').length, 0), aceitos = LP.reduce((t, g) => t + g.linhas.filter(x => x.st === 'aceito').length, 0), longe = LP.reduce((t, g) => t + g.linhas.filter(x => x.longe === 1).length, 0);
   if (pesoLoja !== '*' && LP.length && !LP.some(g => g.loja === pesoLoja)) pesoLoja = '*';
   let h = topo('Pesagem', 'Digite o peso bruto, as caixas e a tara do palete de cada pré-transferência. Líquido = Bruto − Caixas × (Peso da caixa + Peças × Peso da embalagem) − Tara do palete.',
     '<div class="bar" style="margin:0"><label class="f">Loja<select class="in" id="pesoLoja"><option value="*">Todas</option>' + LP.map(g => '<option value="' + esc(g.loja) + '"' + (pesoLoja === g.loja ? ' selected' : '') + '>Loja ' + esc(g.loja) + '</option>').join('') + '</select></label>' +
@@ -461,9 +476,9 @@ TELAS.peso = function () {
     '<label class="f" title="Tara usada quando o pallet chega sem a tara do conferente">Média pallet azul (kg)<input class="in" id="mpA" inputmode="decimal" style="width:80px" value="' + nf(mediasPal().a, 1) + '"></label>' +
     '<label class="f" title="Pallet marrom / PBR (quebrado, mais fino)">Média pallet marrom (kg)<input class="in" id="mpM" inputmode="decimal" style="width:80px" value="' + nf(mediasPal().m, 1) + '"></label></div>');
   if (!tot) { $('v-peso').innerHTML = h + semDados(S.recs.length ? 'Nenhum produto de Peso hoje (ou ainda não classificado).' : undefined); return; }
-  h += kpis([[ok + ' de ' + tot, 'linhas pesadas'], [tot - ok, 'faltam pesar', tot - ok > 0], [neg, 'líquido negativo', neg > 0], [fora, 'fora de 10% da média' + (aceitos ? ' · ' + aceitos + ' aceito(s)' : ''), fora > 0],
-    [(() => { const RT = resumoTaraTurno(), ls = Object.keys(RT); return ls.filter(l => RT[l].a || RT[l].m).length + ' de ' + ls.length; })(), 'lojas com tara por média'], [fkg(LP.reduce((t, g) => t + g.linhas.reduce((a, x) => a + (lotePesado(x) ? x.N : 0), 0), 0)), 'peso líquido do dia'], [LP.length, 'lojas']]);
-  h += '<p class="hint leg-peso"><span class="lp falta">Falta pesar</span><span class="lp fora">Fora da média (o kg por caixa passou 10% da média da caixa cheia — confira caixas e peso)</span><span class="lp neg">Líquido negativo</span> · Valor em cinza tracejado = veio da Triagem (pode trocar).<br>Tara palete: <b>•</b> tara do conferente · <b>Az</b> / <b>Mr</b> média do pallet azul / marrom · <b>B</b> pesado na balança do CD · clique na tara para marcar os pallets.</p>';
+  h += kpis([[ok + ' de ' + tot, 'linhas pesadas'], [tot - ok, 'faltam pesar', tot - ok > 0], [neg, 'líquido negativo', neg > 0], [fora, 'fora de 10% da média' + (aceitos ? ' · ' + aceitos + ' aceito(s)' : ''), fora > 0]].concat(longe ? [[longe, 'longe do pedido', true]] : [], [
+    [(() => { const RT = resumoTaraTurno(), ls = Object.keys(RT); return ls.filter(l => RT[l].a || RT[l].m).length + ' de ' + ls.length; })(), 'lojas com tara por média'], [fkg(LP.reduce((t, g) => t + g.linhas.reduce((a, x) => a + (lotePesado(x) ? x.N : 0), 0), 0)), 'peso líquido do dia'], [LP.length, 'lojas']]));
+  h += '<p class="hint leg-peso"><span class="lp falta">Falta pesar</span><span class="lp fora">Fora da média (o kg por caixa passou 10% da média da caixa cheia — confira caixas e peso) ou longe do pedido (menos da metade ou mais de uma vez e meia do que a loja pediu)</span><span class="lp neg">Líquido negativo</span> · Valor em cinza tracejado = veio da Triagem (pode trocar).<br>Tara palete: <b>•</b> tara do conferente · <b>Az</b> / <b>Mr</b> média do pallet azul / marrom · <b>B</b> pesado na balança do CD · clique na tara para marcar os pallets.</p>';
   try { sessionStorage.setItem('noxp2-pesoLoja', pesoLoja); } catch (e) {}   // F-107: o F5 mantém a loja
   LP.filter(g => pesoLoja === '*' || g.loja === pesoLoja).forEach(g => {
     // F-103: a linha em uso não some no meio do Tab
@@ -471,8 +486,8 @@ TELAS.peso = function () {
     const liq = g.linhas.reduce((a, x) => a + (lotePesado(x) ? x.N : 0), 0), rt = resumoTaraTurno()[g.loja];
     const rtTxt = rt ? ' · pallets: ' + ['c', 'a', 'm', 'p'].filter(o => rt[o]).map(o => rt[o] + ' ' + ORIG_PAL[o].marca).join(' + ') + (rt.s ? (rt.c + rt.a + rt.m + rt.p ? ' + ' : '') + rt.s + ' sem marca' : '') : '';
     h += '<h2>Loja destino ' + esc(g.loja) + ' <span class="hint">· ' + g.linhas.filter(lotePesado).length + '/' + g.linhas.length + ' pesadas · líquido ' + fkg(liq) + esc(rtTxt) + '</span></h2><div class="tw"><table class="lt peso"><thead><tr><th>Nº pré</th><th>Cód.</th><th>Produto</th><th class="n">Pedido</th><th>Peso bruto</th><th>Qtd cxs</th><th>Peso da cx</th><th>Peças/cx</th><th>Peso emb (kg)</th><th>Tara palete</th><th class="n">Peso líquido</th><th>Situação</th><th></th></tr></thead><tbody>' +
-      L.map(x => { const inp = (c, ph) => { const dg = !vaz(x.dg[c]), v = c === 'H' || c === 'M' ? x[c] : (dg ? x.dg[c] : x.padrao[c]); return '<input class="in' + (dg || c === 'H' || c === 'M' ? '' : ' sug') + '" inputmode="decimal" data-pk="' + esc(x.k) + '" data-col="' + c + '" value="' + esc(vaz(v) ? '' : String(v).replace('.', ',')) + '" placeholder="' + (ph || '') + '"' + (x.sem && c !== 'H' ? ' disabled' : '') + '>'; };
-        return '<tr class="' + (x.st === 'falta' ? 'falta' : x.st === 'neg' ? 'neg' : x.st === 'fora' ? 'fora' : x.st === 'aceito' ? 'aceito' : '') + '"><td>' + esc(x.pre) + '</td><td>' + esc(x.cod) + '</td><td class="w">' + esc(x.prod) + (x.parcial ? ' <span class="hint"><b>Juntei as transferências e só uma parte estava pesada: confira o peso bruto e as caixas.</b></span>' : '') + (x.sem ? ' <span class="hint">(sem tara)</span>' : ' <button class="ac pExt" data-pext="' + esc(x.k) + '" title="Caixas de outro fornecedor neste mesmo lote (cada fornecedor com a sua tara)">+ fornecedor</button>' + (x.ext.length ? '<br><span class="hint">' + x.ext.map(e => '+ ' + esc(e.forn || 'outro') + ': ' + nf(n_(e.cx), 0) + ' cx × (' + nf(n_(e.pcx), 3) + ' + ' + nf(n_(e.pcs), 0) + ' × ' + nf(n_(e.emb), 3) + ')').join(' · ') + '</span>' : '')) + '</td><td class="n">' + nf(x.ped) + '</td><td>' + inp('H', 'kg') + '</td><td>' + inp('I') + '</td><td>' + inp('J') + '</td><td>' + inp('K') + '</td><td>' + inp('L') + '</td><td>' + palCel(x) + '</td><td class="n ' + (x.st === 'neg' ? 'bd' : '') + '"><b class="big">' + (vaz(x.H) ? '—' : f3(x.N)) + '</b></td><td class="sit">' + sitPeso(x) + '</td><td><button class="ac" data-pns="' + esc(x.cod) + '" data-l="' + esc(g.loja) + '" title="Tira este produto da loja (não separou / não tinha para mandar). Volta pela Separação das lojas.">Não separou</button></td></tr>'; }).join('') + '</tbody></table></div>';
+      L.map(x => { const inp = (c, ph) => { const dg = !vaz(x.dg[c]), v = c === 'H' || c === 'M' || c === 'I' ? x[c] : (dg ? x.dg[c] : x.padrao[c]); return '<input class="in' + (dg || c === 'H' || c === 'M' ? '' : ' sug') + '" inputmode="decimal" data-pk="' + esc(x.k) + '" data-col="' + c + '" value="' + esc(vaz(v) ? '' : String(v).replace('.', ',')) + '" placeholder="' + (ph || '') + '"' + (x.sem && c !== 'H' ? ' disabled' : '') + '>'; };
+        return '<tr' + (x.cb ? ' data-cb="1"' : '') + ' class="' + (x.st === 'falta' ? 'falta' : x.st === 'neg' ? 'neg' : x.st === 'fora' || x.longe === 1 ? 'fora' : x.st === 'aceito' || x.longe === 2 ? 'aceito' : '') + '"><td>' + esc(x.pre) + '</td><td>' + esc(x.cod) + '</td><td class="w">' + esc(x.prod) + (x.parcial ? ' <span class="hint"><b>Juntei as transferências e só uma parte estava pesada: confira o peso bruto e as caixas.</b></span>' : '') + (x.cb ? '<div class="pBts"><span class="st ok">caixa branca</span><button class="ac pExt" tabindex="-1" data-pcb="' + esc(x.k) + '" title="Volta a pedir peso bruto, caixas e taras (tecla B no Peso líquido)">Desfazer</button></div>' : x.sem ? ' <span class="hint">(sem tara)</span>' : '<div class="pBts"><button class="ac pExt" tabindex="-1" data-pcb="' + esc(x.k) + '" title="O produto veio na caixa branca, com tudo já descontado: fica só o peso líquido para digitar (tecla B no Peso bruto)">Caixa branca</button><button class="ac pExt" data-pext="' + esc(x.k) + '" title="Caixas de outro fornecedor neste mesmo lote (cada fornecedor com a sua tara)">+ fornecedor</button></div>' + (x.deQuem ? '<span class="f2det">' + esc(x.deQuem) + '</span>' : '') + (x.ext.length ? (x.deQuem ? '<br>' : '') + '<span class="hint">' + x.ext.map(e => '+ ' + esc(e.forn || 'outro') + ': ' + nf(n_(e.cx), 0) + ' cx × (' + nf(n_(e.pcx), 3) + ' + ' + nf(n_(e.pcs), 0) + ' × ' + nf(n_(e.emb), 3) + ')').join(' · ') + '</span>' : '')) + '</td><td class="n">' + nf(x.ped) + (x.cb ? '</td>' + '<td class="hint">—</td>'.repeat(6) + '<td class="n">' + '<input class="in" inputmode="decimal" data-pk="' + esc(x.k) + '" data-col="N" aria-label="Peso líquido" value="' + esc(vaz(x.H) ? '' : String(x.H).replace('.', ',')) + '" placeholder="líquido"></td>' : '</td><td>' + inp('H', 'kg') + '</td><td>' + inp('I') + '</td><td>' + inp('J') + '</td><td>' + inp('K') + '</td><td>' + inp('L') + '</td><td>' + palCel(x) + '</td><td class="n ' + (x.st === 'neg' ? 'bd' : '') + '"><b class="big">' + (vaz(x.H) ? '—' : f3(x.N)) + '</b></td>') + '<td class="sit">' + sitPeso(x) + '</td><td><button class="ac" data-pns="' + esc(x.cod) + '" data-l="' + esc(g.loja) + '" title="Tira este produto da loja (não separou / não tinha para mandar). Volta pela Separação das lojas.">Não separou</button></td></tr>'; }).join('') + '</tbody></table></div>';
   });
   $('v-peso').innerHTML = h;
 };
@@ -480,15 +495,16 @@ TELAS.peso = function () {
 function editarFornPeso(k) {
   const x = linhasPeso().flatMap(g => g.linhas).find(y => y.k === k); if (!x) return;
   const it = itens().find(i => i.cod === x.cod), bl = it && typeof bancoDe === 'function' ? bancoDe(it) : [], o = S.peso[k] = S.peso[k] || {};
-  let L = (o.ext || []).map(e => Object.assign({}, e)); if (!L.length) L.push({ forn: '', cx: '', pcx: '', pcs: '', emb: '' });
+  let L = x.ext.map(e => Object.assign({}, e)); if (!L.length) L.push({ forn: '', cx: '', pcx: '', pcs: '', emb: '' });
   const corpo = () => '<p class="hint">Lote <b>' + esc(x.pre) + '</b> · ' + esc(x.prod) + ' · loja ' + esc(x.loja) + '. A linha da pesagem continua com o fornecedor principal (' + esc(x.forn || 'tara da Triagem') + ', ' + nf(n_(x.I), 0) + ' cx). Aqui entram as caixas dos <b>outros</b> fornecedores que vieram no mesmo palete.</p>' +
     '<datalist id="pfDl">' + bl.map(b => '<option value="' + esc(b.forn) + '">').join('') + '</datalist>' +
     L.map((e, j) => '<div class="flds"><label class="f">Fornecedor<input class="in" list="pfDl" data-pf="' + j + '.forn" value="' + esc(e.forn || '') + '" style="width:150px"></label><label class="f">Caixas<input class="in" inputmode="numeric" data-pf="' + j + '.cx" value="' + esc(vaz(e.cx) ? '' : e.cx) + '" style="width:70px"></label><label class="f">Peso da cx (kg)<input class="in" inputmode="decimal" data-pf="' + j + '.pcx" value="' + esc(vaz(e.pcx) ? '' : String(e.pcx).replace('.', ',')) + '" style="width:80px"></label><label class="f">Peças/cx<input class="in" inputmode="numeric" data-pf="' + j + '.pcs" value="' + esc(vaz(e.pcs) ? '' : e.pcs) + '" style="width:70px"></label><label class="f">Peso emb (kg)<input class="in" inputmode="decimal" data-pf="' + j + '.emb" value="' + esc(vaz(e.emb) ? '' : String(e.emb).replace('.', ',')) + '" style="width:80px"></label><button class="ac" data-pfx="' + j + '" style="align-self:flex-end">×</button></div>').join('') +
     '<div class="bar"><button class="ac" id="pfMais">+ outro fornecedor</button></div><p class="hint">Escolha o fornecedor da lista e a tara do banco vem sozinha (dá para trocar).</p>';
   janela('Outro fornecedor no mesmo lote', '<div id="pfCorpo">' + corpo() + '</div>', [['Salvar', 'pri', () => { if (L.some(e => !vaz(e.cx) && !(Number.isInteger(n_(e.cx)) && n_(e.cx) >= 0))) { aviso('Caixas: só número inteiro.', 'bad'); return false; }   // F-122
       const v = L.filter(e => n_(e.cx) > 0).map(e => ({ forn: s_(e.forn).trim(), cx: n_(e.cx), pcx: n_(e.pcx), pcs: n_(e.pcs), emb: n_(e.emb) }));
-    if (JSON.stringify(o.ext || []) !== JSON.stringify(v)) delete o.ok;   // F-121: mudou caixas/fornecedor, o aceite não vale mais
-      if (v.length) o.ext = v; else delete o.ext; mudou(); desenhar(); aviso(v.length ? 'Lote ' + x.pre + ': ' + v.length + ' fornecedor(es) a mais.' : 'Lote ' + x.pre + ' só com o fornecedor principal.'); }], ['Cancelar', '', null]]);
+    if (JSON.stringify(x.ext) !== JSON.stringify(v)) { delete o.ok; delete o.okPed; }   // F-121: mudou caixas/fornecedor, o aceite não vale mais
+      // com 2º fornecedor na Triagem, tirar tudo aqui fica anotado (lista vazia); igual ao da Triagem continua acompanhando a Triagem
+      if (JSON.stringify(v) === JSON.stringify(x.extPad)) delete o.ext; else o.ext = v; pesoVisto(k); mudou(); desenhar(); aviso(v.length ? 'Lote ' + x.pre + ': ' + v.length + ' fornecedor(es) a mais.' : 'Lote ' + x.pre + ' só com o fornecedor principal.'); }], ['Cancelar', '', null]]);
   const box = $('pfCorpo');
   enterGrava(); setTimeout(() => { const f = box.querySelector('[data-pf="0.forn"]'); if (f) f.focus(); }, 30);
   box.addEventListener('change', ev => { const t = ev.target, p = t.dataset.pf; if (!p) return; const [j, c] = p.split('.'); L[j][c] = c === 'forn' ? t.value : numV(t.value);
@@ -497,14 +513,37 @@ function editarFornPeso(k) {
 }
 /* F-267 (25/12): conta inválida no peso não deixa o Enter, as setas e o Tab saírem do campo (antes o cursor já estava no lote de
    baixo quando o aviso aparecia); Esc volta ao que estava gravado. Mesmo jeito da quantidade na Separação (F-072). */
+/** Botão "Caixa branca" (dono, 31/12): o lote passa a pedir só o peso líquido. Com o mesmo produto em outras lojas, pergunta se vale
+    para todas; lote que já foi pesado fica como está. Desfazer é pelo mesmo caminho. */
+function caixaBranca(k) {
+  const L = linhasPeso().flatMap(g => g.linhas), x = L.find(y => y.k === k); if (!x) return; const liga = !x.cb, d = dec(x.cod);
+  const irm = L.filter(y => y.cod === x.cod && y.k !== k && !!y.cb !== liga), ja = irm.filter(y => !vaz(y.H)), livres = irm.filter(y => vaz(y.H));
+  const marca = (q, v) => { const o = S.peso[q] = S.peso[q] || {}; if (!!d.cb === !!v && vaz(o.H) && vaz(o.liq)) delete o.cb; else o.cb = v; delete o.ok; delete o.okPed; if (Object.keys(o).every(c => vaz(o[c]))) delete S.peso[q]; };
+  const fazer = todas => {
+    if (todas) { const era = L.filter(y => y.cod === x.cod).map(y => [y.k, !!y.cb]); if (liga) d.cb = 1; else delete d.cb; era.forEach(([q, v]) => marca(q, q === k || livres.some(y => y.k === q) ? (liga ? 1 : 0) : (v ? 1 : 0))); }
+    else marca(k, liga ? 1 : 0);
+    pesoManter = k; mudou(); desenhar();
+    const tinha = S.peso[k] || {}; aviso(liga ? 'Caixa branca: digite só o peso líquido.' + (!vaz(tinha.H) ? ' O peso bruto que estava (' + nf(n_(tinha.H), 3) + ' kg) fica guardado e volta se desfizer.' : '') : 'Voltou ao normal: peso bruto, caixas e taras.' + (!vaz(tinha.liq) ? ' O líquido que estava (' + nf(n_(tinha.liq), 3) + ' kg) fica guardado.' : ''));
+    setTimeout(() => { const c = document.querySelector('#v-peso [data-pk="' + CSS.escape(k) + '"][data-col="' + (liga ? 'N' : 'H') + '"]'); if (c) { c.focus(); try { c.select(); } catch (e) {} } UNDO.segue = true; }, 0);   // quem pôs o cursor no campo foi o botão: o Ctrl+Z logo em seguida desfaz a caixa branca
+  };
+  if (!livres.length) return fazer(false);
+  janela(liga ? 'Caixa branca em quais lojas?' : 'Tirar a caixa branca de quais lojas?', '<p><b>' + esc(x.prod) + '</b></p><p class="hint">' + (liga ? 'Fica só o peso líquido para digitar: sem peso bruto, caixas, tara da caixa, embalagem e palete.' : 'Volta a pedir peso bruto, caixas e taras.') + (ja.length ? ' ' + (ja.length > 1 ? 'As lojas ' + esc(ja.map(y => y.loja).join(', ')) + ', já pesadas, não mudam.' : 'A loja ' + esc(ja[0].loja) + ', já pesada, não muda.') : '') + '</p>',
+    [[ja.length ? 'Esta e as que faltam pesar (' + (livres.length + 1) + ')' : 'Todas as lojas (' + (livres.length + 1) + ')', 'pri', () => { fecharJanela(); fazer(true); return false; }], ['Só a loja ' + x.loja, '', () => { fecharJanela(); fazer(false); return false; }], ['Cancelar', '', null]]);
+}
 function pesoErro(t) {
   const col = t.dataset && t.dataset.col; if (!t.dataset.pk || vaz(s_(t.value).trim())) return '';
   if (col !== 'I' && MILHAR.test(t.value.trim())) return milharTxt(t.value.trim()) + ' Corrija ou aperte Esc.';
-  if (col === 'H') { const v = contaV(t.value); return v === '' ? 'Conta inválida no peso bruto: use números com + − * / (ex.: 120,5+98,3). Corrija ou aperte Esc.' : v > 0 ? '' : 'Peso bruto: só número maior que zero. Corrija ou aperte Esc.'; }
+  if (col === 'H' || col === 'N') { const v = contaV(t.value), q = col === 'N' ? 'líquido' : 'bruto'; return v === '' ? 'Conta inválida no peso ' + q + ': use números com + − * / (ex.: 120,5+98,3). Corrija ou aperte Esc.' : v > 0 ? '' : 'Peso ' + q + ': só número maior que zero. Corrija ou aperte Esc.'; }
   const v = numV(t.value);
   if (col === 'I') return v !== '' && v >= 0 && Number.isInteger(v) ? '' : 'Qtd de caixas: só número inteiro. Corrija ou aperte Esc.';
   return v !== '' && v >= 0 ? '' : 'Só número (ex.: 1,2). Corrija ou aperte Esc.';   // F-272: peso da cx, peças e embalagem
 }
+$('v-peso').addEventListener('keydown', e => {   // tecla B no peso: liga ou desliga a caixa branca (o botão fica fora do Tab, para não custar uma tecla por linha)
+  const t = e.target, col = t.dataset && t.dataset.col; if (!/^b$/i.test(e.key) || e.ctrlKey || e.altKey || e.metaKey || e.repeat || !t.dataset.pk || (col !== 'H' && col !== 'N')) return;
+  const k = t.dataset.pk, x = linhasPeso().flatMap(g => g.linhas).find(y => y.k === k); e.preventDefault(); e.stopPropagation(); if (!x || (x.sem && !x.cb)) return;
+  const erro = pesoErro(t); if (erro) { t.setAttribute('aria-invalid', 'true'); aviso(erro, 'bad'); return; }
+  t.blur(); caixaBranca(k);
+}, true);
 $('v-peso').addEventListener('keydown', e => {
   const t = e.target; if (!t.dataset || !t.dataset.pk || e.ctrlKey || e.altKey || e.metaKey) return; const erro = pesoErro(t); if (!erro) return;
   if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); t.value = t.defaultValue; t.removeAttribute('aria-invalid'); try { t.select(); } catch (er) {} return; }
@@ -512,22 +551,35 @@ $('v-peso').addEventListener('keydown', e => {
   const tudo = t.selectionStart === 0 && t.selectionEnd === t.value.length, sai = (e.key === 'ArrowLeft' && (tudo || t.selectionStart === 0)) || (e.key === 'ArrowRight' && (tudo || t.selectionEnd === t.value.length));
   if (sai || /^(Enter|ArrowUp|ArrowDown|Tab)$/.test(e.key)) { e.preventDefault(); e.stopPropagation(); t.setAttribute('aria-invalid', 'true'); aviso(erro, 'bad'); try { t.select(); } catch (er) {} }
 }, true);
-$('v-peso').addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-pext]'); if (b) editarFornPeso(b.dataset.pext); });
+$('v-peso').addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-pext]'); if (b) editarFornPeso(b.dataset.pext); const c = e.target.closest && e.target.closest('[data-pcb]'); if (c) caixaBranca(c.dataset.pcb); });
+/** Guarda as caixas que a pessoa está vendo no lote (F-518). Ao trocar só o peso, as caixas digitadas antes continuam sendo as contadas naquela hora. */
+function pesoVisto(k, soPeso) {
+  const o = S.peso[k]; if (!o) return; const era = soPeso && !vaz(o.I) && o.cxv ? s_(o.cxv).split('|')[1] : null; delete o.cxv; if (vaz(o.H) && vaz(o.I)) return;
+  const y = linhasPeso().flatMap(g => g.linhas).find(z => z.k === k); if (y && !y.sem) o.cxv = n_(y.cxTot) + '|' + (era !== null ? era : y.extPad.reduce((t, e) => t + e.cx, 0));
+}
+/** F-110: avisa quando o líquido que ficou está longe do pedido da loja. */
+function pesoLonge(k, v) { if (vaz(v)) return; const y = linhasPeso().flatMap(g => g.linhas).find(z => z.k === k); if (y && (y.longe === 1 || y.longeFora)) aviso('Loja ' + y.loja + ' · ' + y.prod + ': ' + nf(y.N, 1) + ' kg está longe dos ' + nf(y.pedKg, 1) + ' kg pedidos. Confira a vírgula' + (y.longePct ? ' ou, se o pedido é em pacote, o Kg por pacote na Triagem' : '') + '.', 'bad'); }
 $('v-peso').addEventListener('change', e => {
   const t = e.target; if (t.id === 'pesoLoja') { pesoLoja = t.value; desenhar(); return; }
   if (t.id === 'mpA' || t.id === 'mpM') { const v = numV(t.value); if (!(v > 0)) { aviso('Média do pallet: só número maior que zero.', 'bad'); desenhar(); return; }
     M.taraPal = Object.assign({}, M.taraPal, { [t.id === 'mpA' ? 'a' : 'm']: v }); salvar(); desenhar(); aviso('Média guardada. Vale para os próximos pallets; os já marcados ficam com o valor de quando foram marcados.'); return; }
-  const k = t.dataset.pk; if (!k) return; const col = t.dataset.col, v = col === 'H' ? contaV(t.value) : numV(t.value), o = S.peso[k] = S.peso[k] || {};
+  const k = t.dataset.pk; if (!k) return; const col = t.dataset.col, v = col === 'H' || col === 'N' ? contaV(t.value) : numV(t.value), o = S.peso[k] = S.peso[k] || {};
+  if (col === 'N') {   // caixa branca: o líquido digitado
+    if ((!vaz(t.value) && v === '') || (v !== '' && !(v > 0))) { if (!Object.keys(o).length) delete S.peso[k]; aviso('Peso líquido: só número maior que zero (ou uma conta, ex.: 120,5+98,3).', 'bad'); desenhar(); return; }
+    o.liq = v; delete o.ok; delete o.okPed; delete o.parcial; if (Object.keys(o).every(c => vaz(o[c]))) delete S.peso[k];
+    pesoManter = k; mudou(); desenhar(); pesoLonge(k, v); return; }
   if (col === 'H' && !vaz(t.value) && v === '') { aviso('Conta inválida no peso bruto: use números com + − * / (ex.: 120,5+98,3).', 'bad'); desenhar(); return; }
   if (col === 'H' && v !== '' && !(v > 0)) { aviso('Peso bruto: só número maior que zero.', 'bad'); desenhar(); return; }
   if (col === 'I' && v !== '' && (v < 0 || Math.floor(v) !== v)) { aviso('Qtd de caixas: só número inteiro.', 'bad'); desenhar(); return; }
   if ((col === 'M' && v !== '' && v < 0)) { aviso('Tara do palete: só número positivo.', 'bad'); desenhar(); return; }
-  o[col] = v; if (col === 'H' || col === 'I' || col === 'M') delete o.ok; if (col === 'H') delete o.parcial; if (Object.keys(o).every(c => vaz(o[c]))) delete S.peso[k];
+  o[col] = v; if (col === 'H' || col === 'I' || col === 'M') { delete o.ok; delete o.okPed; } if (col === 'H') delete o.parcial; if (Object.keys(o).every(c => vaz(o[c]))) delete S.peso[k];
+  if (col === 'H' || col === 'I') { pesoVisto(k, col === 'H'); if (S.peso[k] && Object.keys(S.peso[k]).every(c => vaz(S.peso[k][c]))) delete S.peso[k]; }
   const x = (S.peso[k] || {}); if (!vaz(x.H) && !vaz(x.M) && n_(x.M) > n_(x.H)) aviso('A tara do palete está maior que o peso bruto — confira.', 'bad');
   // pula sozinho para a próxima coluna só quando saiu com Tab; com setas, Enter, Shift+Tab ou clique o cursor vai para
   // onde a pessoa mandou (o ui.js cuida disso) — antes ia para a Qtd cxs e o próximo número grudava nela (20012 caixas)
   const pula = typeof saiuComTab !== 'undefined' && saiuComTab;
   pesoManter = k; mudou(); desenhar();
+  if (col === 'H') pesoLonge(k, v);
   // F-100 (24/12): só do Peso bruto e da Qtd cxs o Tab pula; do Peso da cx, Peças e Emb ele segue a ordem normal (antes voltava
   // ao Peso bruto marcado e o número seguinte trocava o peso)
   const dest = { H: 'I', I: 'M' }[col], prox = dest && document.querySelector('[data-pk="' + CSS.escape(k) + '"][data-col="' + dest + '"]');
@@ -564,7 +616,7 @@ function editarPal(k) {
     if (lista.some(p => !(n_(p.kg) > 0))) { aviso('Digite a tara (kg) de cada pallet do conferente ou pesado por você.', 'bad'); return false; }
     const d = S.peso[k] = S.peso[k] || {};
     if (lista.length) { d.pal = lista.map(p => ({ o: p.o, kg: n_(p.kg) })); d.M = somaPal(d.pal); } else { delete d.pal; d.M = ''; }
-    delete d.ok; if (Object.keys(d).every(c => vaz(d[c]))) delete S.peso[k];
+    delete d.ok; delete d.okPed; if (Object.keys(d).every(c => vaz(d[c]))) delete S.peso[k];
     if (!vaz(d.H) && n_(d.M) > n_(d.H)) aviso('A tara do palete está maior que o peso bruto — confira.', 'bad');
     mudou(); desenhar();
   };
@@ -587,20 +639,27 @@ function editarPal(k) {
 function sitPeso(x) {
   if (x.st === 'falta') return '<span class="st w">falta pesar</span>';
   if (x.st === 'neg') return '<span class="st bad">líquido negativo</span>';
+  if (x.sem && x.parcial && (x.st === 'fora' || x.st === 'aceito')) { const ac = x.st === 'aceito'; return '<button type="button" class="st ' + (ac ? 'ok' : 'fora') + ' sitbt" data-pok="' + esc(x.k) + '"' + (ac ? ' data-des="1"' : '') + '>' + (ac ? 'aceito' : 'só uma parte pesada, confira') + ' · <u>' + (ac ? 'desfazer' : 'aceitar') + '</u></button>'; }
+  if (x.cxMudou) return '<button type="button" class="st fora sitbt" data-pok="' + esc(x.k) + '" data-cxm="1" title="As caixas deste lote vêm da Triagem e mudaram depois do peso. Se as de agora estão certas, aceite; se não, digite na Qtd cxs quantas o palete tem.">pesado com ' + nf(x.cxMudou) + ' cx, agora ' + nf(x.cxTot) + ': confira · <u>aceitar</u></button>';
   const cxs = n_(x.cxTot) || n_(x.I), kgcx = cxs > 0 ? (n_(x.H) - n_(x.M)) / cxs : 0;   // F-120: conta as caixas de todos os fornecedores
   if (x.semMedia && (x.st === 'fora' || x.st === 'aceito')) { const ac = x.st === 'aceito'; return '<button type="button" class="st ' + (ac ? 'ok' : 'fora') + ' sitbt" data-pok="' + esc(x.k) + '"' + (ac ? ' data-des="1"' : '') + ' title="Sem média de caixa cheia: compara o bruto ÷ caixas com o kg da caixa do cadastro.">' + (ac ? 'aceito: ' : 'confira o peso: ') + nf(kgcx, 1) + ' kg/cx, ' + x.semMedia + ' · <u>' + (ac ? 'desfazer' : 'aceitar') + '</u></button>'; }
   if (x.st === 'fora') return '<button type="button" class="st fora sitbt" data-pok="' + esc(x.k) + '" title="Bruto ÷ caixas (sem a tara do palete) comparado com a média da caixa cheia. Clique para aceitar: você autoriza mandar assim.">fora da média: ' + nf(kgcx, 1) + ' kg/cx × média ' + nf(x.media, 1) + ' · <u>aceitar</u></button>';
   if (x.st === 'aceito') return '<button type="button" class="st ok sitbt" data-pok="' + esc(x.k) + '" data-des="1" title="Você autorizou mandar fora da média. Clique para desfazer.">aceito: ' + nf(kgcx, 1) + ' kg/cx × média ' + nf(x.media, 1) + ' · <u>desfazer</u></button>';
-  if (!x.sem && !(n_(x.cxTot) > 0)) return '<span class="st fora">sem caixas: conta o bruto</span>';
-  if (!x.sem && !(n_(x.J) > 0) && !x.extTara) return '<span class="st fora">sem tara de caixa</span>';
-  return '<span class="st ok">ok</span>';
+  const falta = !x.sem && !(n_(x.cxTot) > 0) ? '<span class="st fora">sem caixas: conta o bruto</span>' : !x.sem && !(n_(x.J) > 0) && !x.extTara ? '<span class="st fora">sem tara de caixa</span>' : '';
+  if (x.longe) { const ac = x.longe === 2; return '<button type="button" class="st ' + (ac ? 'ok' : 'fora') + ' sitbt" data-pok="' + esc(x.k) + '" data-ped="' + x.pedKg + '"' + (ac ? ' data-des="1"' : '') + ' title="Peso líquido do lote comparado com o que a loja pediu: menos da metade ou mais de uma vez e meia.' + (x.longePct ? ' Se o pedido é em pacote, preencha o Kg por pacote na Triagem.' : '') + '">' + (ac ? 'aceito: ' : 'longe do pedido: ') + nf(x.N, 1) + ' kg de ' + nf(x.pedKg, 1) + ' pedidos · <u>' + (ac ? 'desfazer' : 'aceitar') + '</u></button>' + (falta ? ' ' + falta : ''); }
+  return falta || '<span class="st ok">ok</span>';
 }
 $('v-peso').addEventListener('click', e => {
   if (e.target.id === 'soFalta') { pesoSoFalta = !pesoSoFalta; pesoManter = ''; desenhar(); return; }
   const pb = e.target.closest('[data-pal]'); if (pb) { editarPal(pb.dataset.pal); return; }
   const ok = e.target.closest('[data-pok]');
-  if (ok) { const k = ok.dataset.pok, o = S.peso[k] = S.peso[k] || {}; if (ok.dataset.des) delete o.ok; else o.ok = { em: new Date().toISOString(), por: S.resp || RESP_PADRAO }; mudou(); desenhar(); aviso(ok.dataset.des ? 'Aceitação desfeita: a linha volta a ficar fora da média.' : 'Aceito: esta linha vai fora da média, autorizada por você.'); return; }
-  const b = e.target.closest('[data-pns]'); if (!b) return; const cod = b.dataset.pns, l = b.dataset.l, i = itens().find(x => x.cod === cod);
-  janela('Não separou para a loja ' + esc(l) + '?', '<p><b>' + esc(i ? i.prod : cod) + '</b> sai da loja ' + esc(l) + ' (pesagem, memória de cálculo, separação e folhas acompanham). Use quando não deu para separar ou não tinha para mandar.</p><p class="hint">Para voltar: Separação das lojas → “Não separados nesta loja” → Voltar a separar.</p>',
-    [['Tirar da loja', 'dng', () => { const d = dec(cod); if (d.ns.indexOf(l) < 0) d.ns.push(l); marcarQuem('ns|' + cod + '|' + l, true); mudou(); desenhar(); aviso((i ? i.prod : cod) + ' tirado da loja ' + l + '.'); }], ['Cancelar', '', null]]);
+  if (ok) { const k = ok.dataset.pok, o = S.peso[k] = S.peso[k] || {};
+    if (ok.dataset.ped) { if (ok.dataset.des) delete o.okPed; else o.okPed = { em: new Date().toISOString(), por: S.resp || RESP_PADRAO, ped: Number(ok.dataset.ped) }; mudou(); desenhar(); aviso(ok.dataset.des ? 'Aceitação desfeita: o peso volta a aparecer longe do pedido.' : 'Aceito: este lote vai com o peso que está, mesmo longe do pedido.'); return; }   // F-110
+    if (ok.dataset.cxm) { pesoVisto(k); mudou(); desenhar(); aviso('Caixas confirmadas neste lote.'); return; }   // F-518
+    if (ok.dataset.des) delete o.ok; else o.ok = { em: new Date().toISOString(), por: S.resp || RESP_PADRAO }; mudou(); desenhar(); aviso(ok.dataset.des ? 'Aceitação desfeita: a linha volta a ficar fora da média.' : 'Aceito: esta linha vai fora da média, autorizada por você.'); return; }
+  const b = e.target.closest('[data-pns]'); if (!b) return; const cod = b.dataset.pns, l = b.dataset.l;
+  // F-520 (31/12): o cursor vai para o peso do lote que ficou no lugar (antes caía no "+ fornecedor" dele, e o número digitado se perdia)
+  const linhas = [...document.querySelectorAll('#v-peso table.peso tbody tr')], n = linhas.indexOf(b.closest('tr')), pk = t => { const c = t && t.querySelector('[data-pk]'); return c ? c.dataset.pk : ''; }, meu = t => { const p = t.querySelector('[data-pns]'); return p && p.dataset.pns === cod && p.dataset.l === l; };
+  const vai = linhas.slice(n + 1).concat(linhas.slice(0, n).reverse()).filter(t => !meu(t)).map(pk).find(Boolean);
+  perguntarMotivo(cod, l, m => { tirarDaLoja(cod, l, m); if (vai) setTimeout(() => { const s = '#v-peso [data-pk="' + CSS.escape(vai) + '"]', c = document.querySelector(s + '[data-col="H"],' + s + '[data-col="N"]'); if (c) { c.focus(); try { c.select(); } catch (er) {} } }, 0); }, '<p>Sai da pesagem, da memória de cálculo, da separação e das folhas. Para voltar: Separação das lojas → “Não separados nesta loja” → Voltar a separar.</p>');
 });

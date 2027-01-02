@@ -4,13 +4,12 @@
 'use strict';
 let modo3d = 'prod', sel3d = null, cena3d = null;
 const CORES3D = ['#F2A93B', '#E8ECF5', '#7FB2FF', '#4FD1A1', '#FF9F7A', '#C9A2FF', '#FFD36E', '#8FE3F0'];
-function paraPallet() { return itens().filter(i => (i.tipo === 'unidade' || i.tipo === 'peso') && i.calc.P != null && i.calc.cx > 0); }
+function paraPallet() { return itensCaixa().filter(i => (i.tipo === 'unidade' || i.tipo === 'peso') && i.calc.P != null && i.calc.cx > 0); }
 TELAS.pallets = function () {
   const L = paraPallet(); if (!sel3d || !L.find(i => i.cod === sel3d)) sel3d = L[0] ? L[0].cod : null;
   $('plist').innerHTML = L.length ? L.map((i, k) => { const a = amarracao(i.lay); return '<button data-p="' + esc(i.cod) + '" class="' + (i.cod === sel3d && modo3d === 'prod' ? 'on' : '') + '"><span class="sw" style="background:' + CORES3D[k % CORES3D.length] + '"></span><span><b>' + esc(i.prod) + '</b><br><small class="hint">' + nf(i.calc.cx) + ' cx · ' + esc(palTxt(i.calc)) + ' · ' + (a.amarrada ? 'amarrada' : 'colunar') + '</small></span></button>'; }).join('') : '<div class="empty">Nenhum produto com amarração e caixas. Complete a Triagem primeiro.</div>';
   palGeral();
-  { const fora = itens().filter(i => (i.tipo === 'unidade' || i.tipo === 'peso') && !L.some(x => x.cod === i.cod));   // F-130: dizer o que não entrou na conta
-    if (fora.length) $('plist').innerHTML += '<div class="hint" style="padding:10px"><b>' + fora.length + ' produto(s) fora da conta</b> (falta amarração ou caixas; complete na <a href="#triagem">Triagem</a>): ' + fora.map(i => esc(i.prod)).join(', ') + '</div>'; }
+  { const FO = foraHtml(ficouDeFora('p3d'), 'dos pallets'); if (FO) $('plist').innerHTML += '<div class="fora-box" role="status">' + FO + '</div>'; }   // F-130, F-148: o que não entrou na conta e por quê
   document.querySelectorAll('#modo3d button').forEach(b => b.classList.toggle('on', b.dataset.m === modo3d));
   let leg = $('amarrLeg'); if (!leg) { leg = document.createElement('div'); leg.id = 'amarrLeg'; leg.className = 'amarr'; $('stage').appendChild(leg); }
   if (!window.THREE) { $('cap1').textContent = semLib('o 3D'); return; }
@@ -38,12 +37,13 @@ const camCap = () => (M && M.caminhao && M.caminhao.max > 0) ? M.caminhao.max : 
 function palGeral() {
   let box = $('palGeral'); if (!box) { box = document.createElement('div'); box.id = 'palGeral'; $('v-pallets').appendChild(box); }
   const lojas = ordL(Object.fromEntries(itens().flatMap(i => Object.keys(i.lojas)).map(l => [l, 1]))); if (!lojas.length) { box.innerHTML = ''; return; }
-  const cap = camCap(); let tot = 0, inc = false;
-  const L = lojas.map(l => { estimativaPaletes(l); const e = estimativaPaletes.ult; tot += e.total; inc = inc || e.incompleto; return { l, n: e.total, inc: e.incompleto }; });
-  const cam = n => Math.ceil(n / cap), grande = L.filter(x => x.n > cap);
-  box.innerHTML = '<div class="card" style="margin-top:16px"><div class="hd"><h3>Visão geral: paletes por loja e carregamento</h3><span class="sub">estimativa pela amarração, não é a contagem · palete PBR 1,20 × 1,00 m</span></div><div class="bd"><div class="bar" style="margin:0"><label class="f">Paletes que cabem no caminhão<input class="in" id="camCap" inputmode="numeric" value="' + cap + '" style="width:90px"></label><span>Total: <b>' + (inc ? 'pelo menos ' : 'cerca de ') + tot + ' paletes</b> · ' + cam(tot) + ' caminhão(ões)</span></div>' +
-    (grande.length ? '<p class="msg bad">Risco no carregamento: ' + grande.map(x => 'a loja ' + esc(x.l) + ' tem ' + x.n + ' paletes e não cabe em um caminhão só').join('; ') + '.</p>' : '') + (inc ? '<p class="hint">“Pelo menos” = falta amarração, caixas, transferência ou frigorífico em alguma loja; os nomes estão no rodapé da Folha da balança.</p>' : '') + ((S.fora || []).length ? '<p class="msg bad">Há ' + S.fora.length + ' item(ns) <b>fora da pré</b> que não entram nesta estimativa: ' + S.fora.map(x => 'loja ' + esc(x.loja) + ' — ' + esc(x.prod) + ' (' + esc(x.cx || x.un || '?') + (x.cx ? ' cx' : ' un') + ')').join('; ') + '.</p>' : '') + '</div>' +
-    '<div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Loja</th><th class="n">Paletes</th><th class="n">Ocupa do caminhão</th></tr></thead><tbody>' + L.map(x => '<tr><td>' + esc(x.l) + '</td><td class="n">' + (x.inc ? '≥ ' : '') + x.n + '</td><td class="n">' + nf(x.n / cap * 100, 0) + '%</td></tr>').join('') + '</tbody></table></div></div>';
+  // dono, 31/12: só a quantidade por tipo e a média; sem amarração, sem lista do que falta e sem a coluna de % do caminhão
+  const cap = camCap(), R = palMedias(), L = lojas.map(l => Object.assign({ l }, paletesLoja(l, R))), soma = k => L.reduce((a, x) => a + n_(x[k]), 0), tot = soma('total'), grande = L.filter(x => x.total > cap);
+  const lin = (rot, f, cls) => '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + rot + '</td>' + PAL_TIPOS.map(x => '<td class="n">' + f(x[0]) + '</td>').join('') + '<td class="n"><b>' + f('total') + '</b></td></tr>';
+  box.innerHTML = '<div class="card" style="margin-top:16px"><div class="hd"><h3>Paletes por loja</h3><span class="sub">média para planejar, não é a contagem</span></div><div class="bd"><div class="bar" style="margin:0"><span>Total: <b>cerca de ' + tot + ' paletes</b> · ' + Math.ceil(tot / cap) + ' caminhão(ões)</span><label class="f">Paletes que cabem no caminhão<input class="in" id="camCap" inputmode="numeric" value="' + cap + '" style="width:90px"></label></div>' +
+    (grande.length ? '<p class="msg bad">Risco no carregamento: ' + grande.map(x => 'a loja ' + esc(x.l) + ' tem ' + x.total + ' paletes e não cabe em um caminhão só').join('; ') + '.</p>' : '') + '</div>' +
+    '<div class="tw" style="border:0;box-shadow:none"><table class="lt"><thead><tr><th>Loja</th>' + PAL_TIPOS.map(x => '<th class="n">' + x[1] + '</th>').join('') + '<th class="n">Total</th></tr></thead><tbody>' + L.map(x => lin(esc(x.l), k => x[k] === '' ? '—' : nf(x[k], 0))).join('') + '</tbody><tfoot>' +
+    lin('Total', k => nf(soma(k), 0), 'tot') + lin('Média por loja', k => nf(soma(k) / L.length, 1), 'tot') + '</tfoot></table></div></div>';
 }
 $('v-pallets').addEventListener('change', e => { if (e.target.id !== 'camCap') return; const v = numV(e.target.value);
   if (Number.isInteger(v) && v >= 1 && v <= 60) { (M.caminhao = M.caminhao || {}).max = v; mudou(); } else aviso('Paletes que cabem no caminhão: um número inteiro de 1 a 60.', 'bad');
@@ -98,9 +98,12 @@ function criarCena() {
     alvo.set(0, maxH * 0.45, 0); R = Math.max(2.6, Math.hypot(sz.x, maxH, sz.z) * 1.35); th = 0.75; ph = 1.05; R0 = R; draw();
   }
   let drag = null;
-  st.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; st.setPointerCapture(e.pointerId); });
-  st.addEventListener('pointermove', e => { if (!drag) return; th -= (e.clientX - drag.x) * 0.008; ph = Math.min(1.45, Math.max(0.05, ph - (e.clientY - drag.y) * 0.006)); drag = { x: e.clientX, y: e.clientY }; draw(); });
-  st.addEventListener('pointerup', () => { drag = null; }); st.addEventListener('pointercancel', () => { drag = null; });
+  const dedos = new Map(), abre = () => { const [a, b] = [...dedos.values()]; return Math.hypot(a.x - b.x, a.y - b.y); }; let pinca = 0;   // dois dedos aproximam ou afastam
+  st.addEventListener('pointerdown', e => { dedos.set(e.pointerId, { x: e.clientX, y: e.clientY }); pinca = dedos.size === 2 ? abre() : 0; drag = { x: e.clientX, y: e.clientY }; st.setPointerCapture(e.pointerId); });
+  st.addEventListener('pointermove', e => { if (!drag) return; if (dedos.has(e.pointerId)) dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (dedos.size === 2) { const d = abre(); if (pinca && d) { R = Math.min(Math.max(120, R0 * 3), Math.max(1.2, R * pinca / d)); draw(); } pinca = d; return; }
+    th -= (e.clientX - drag.x) * 0.008; ph = Math.min(1.45, Math.max(0.05, ph - (e.clientY - drag.y) * 0.006)); drag = { x: e.clientX, y: e.clientY }; draw(); });
+  ['pointerup', 'pointercancel'].forEach(n => st.addEventListener(n, e => { dedos.delete(e.pointerId); pinca = 0; const r = [...dedos.values()][0]; drag = r ? { x: r.x, y: r.y } : null; }));
   st.addEventListener('wheel', e => { e.preventDefault(); R = Math.min(Math.max(120, R0 * 3), Math.max(1.2, R * (e.deltaY > 0 ? 1.1 : 0.9))); draw(); }, { passive: false });
   // F-132 (24/12): o mesmo pelo teclado, com o cursor no desenho — setas giram, + e − aproximam/afastam, 0 volta ao começo
   let R0 = 4; st.tabIndex = 0; st.setAttribute('role', 'application'); st.setAttribute('aria-label', 'Desenho 3D dos pallets. Setas giram, mais e menos aproximam e afastam, zero volta ao começo.'); st.title = 'Teclado: setas giram · + e − aproximam e afastam · 0 volta';

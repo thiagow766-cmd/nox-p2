@@ -52,7 +52,8 @@ function rendCalc(A) {
 function rendLancado(A) { const d = A.lancado; return d && A.id && ((expDia(d) || {}).rend || {})[A.id] ? d : null; }
 function rendTirar(A) { const d = rendLancado(A); if (!d) return false; delete expDia(d).rend[A.id]; if (!Object.keys(expDia(d).rend).length) delete expDia(d).rend; delete A.lancado; return true; }
 /** Guarda (ou atualiza) o cálculo na lista de salvos — o vínculo com a Expedição não se perde ao trocar de peça. */
-function rendGuardar(A) { const R = rendM(); A.id = A.id || Date.now(); const cp = Object.assign(JSON.parse(JSON.stringify(A)), { em: new Date().toISOString(), por: quemAgora() }), ix = R.hist.findIndex(h => h.id === A.id); if (ix >= 0) R.hist[ix] = cp; else R.hist.push(cp); if (R.hist.length > 300) R.hist.shift(); }
+const rendId = () => Date.now() * 1000 + Math.floor(Math.random() * 1000);   // F-502: dois PCs podem salvar no mesmo instante
+function rendGuardar(A) { const R = rendM(); A.id = A.id || rendId(); const cp = Object.assign(JSON.parse(JSON.stringify(A)), { em: new Date().toISOString(), por: quemAgora() }), ix = R.hist.findIndex(h => h.id === A.id); if (ix >= 0) R.hist[ix] = cp; else R.hist.push(cp); if (R.hist.length > 300) R.hist.shift(); }
 let rendFora = [];
 function rendLancar(A) {
   const C = rendCalc(A), lojas = {}; let n = 0;
@@ -62,7 +63,7 @@ function rendLancar(A) {
     if (conhecidas.length && !conhecidas.includes(l)) { rendFora.push(x.n + ' (a loja ' + l + ' não existe)'); return; }
     const o = lojas[l] = lojas[l] || { itens: {}, kg: 0 }; o.itens[q] = (o.itens[q] || 0) + 1; o.kg = Math.round((o.kg + x.kg) * 1000) / 1000; n++; });
   if (!n) return 0;
-  rendTirar(A); delete A.zerado; A.id = A.id || Date.now(); A.lancado = A.data;
+  rendTirar(A); delete A.zerado; A.id = A.id || rendId(); A.lancado = A.data;
   const dia = expDia(A.data, true); dia.rend = dia.rend || {};
   dia.rend[A.id] = { em: new Date().toISOString(), por: quemAgora(), tipo: A.tipo, lojas };
   return n;
@@ -80,7 +81,7 @@ function rendOutraPeca(A, segue) {
   janela('É outra peça?', '<p>Já está na Expedição de ' + br(d) + ': ' + desc(h) + '.<br>Agora na tela: ' + desc(A) + '.</p>',
     // só o peso mudou: o mais provável é correção, e o Enter corrige; no resto, e na peça de um dia já fechado (a tela ficou da noite anterior), o Enter guarda as duas
     ((duas, mesma) => (peso && !loja && !data && !A.zerado && !(diaFechado(d) && d !== S.turno) ? [mesma, duas] : [duas, mesma]).map((b, k) => [b[0], k ? '' : 'pri', b[1]]).concat([['Cancelar', '', null]]))(
-      ['Outra peça: ficam as duas', () => { A.id = Date.now(); delete A.lancado; delete A.zerado; return segue(); }], ['É a mesma: corrigir', () => { delete A.zerado; return segue(); }]));
+      ['Outra peça: ficam as duas', () => { A.id = rendId(); delete A.lancado; delete A.zerado; return segue(); }], ['É a mesma: corrigir', () => { delete A.zerado; return segue(); }]));
 }
 /** A data da peça é de um dia já fechado (a tela ficou aberta da noite anterior)? Pergunta antes de lançar nele (F-409, 26/12). */
 function rendDiaFechado(A, segue) {   // devolve false quando abriu a janela (a pergunta de antes não a fecha)
@@ -160,13 +161,13 @@ $('v-rendimento').addEventListener('click', async e => {
   if (t.dataset.rcx !== undefined) { const k = Number(t.dataset.rcx); janela('Apagar este corte?', '<p>' + esc((A.cortes[k] || {}).n || 'Corte') + '</p>', [['Apagar', 'dng', () => { A.cortes.splice(k, 1); salvar(); desenhar(); }], ['Cancelar', '', null]], 1); return; }   // F-223
   if (t.id === 'rdPadrao') { janela('Voltar ao padrão da planilha?', '<p>Os % e coeficientes de ' + esc(REND_MODELOS[A.tipo].nome) + ' voltam aos da planilha (o peso, o custo e a data ficam).</p>', [['Voltar', 'pri', () => { const n = rendNovo(A.tipo); ['data', 'peso', 'custo', 'tabela', 'id', 'lancado'].forEach(k => { if (A[k] !== undefined) n[k] = A[k]; }); if (rendLancado(A)) n.zerado = 1; R.atual = n; salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
   if (t.id === 'rdAddLj') { const l = String(Number($('rdNovaLj').value) || ''); if (!l || l === '0') { aviso('Informe o número da loja.', 'bad'); return; } if (!R.precos[l]) R.precos[l] = {}; salvar(); desenhar(); aviso('Tabela da loja ' + l + ' criada: preencha os preços.'); return; }
-  if (t.id === 'rdSalvar') { rendOutraPeca(A, () => { A.id = A.id || Date.now(); const ix = R.hist.findIndex(h => h.id === A.id); if (ix >= 0) R.hist.splice(ix, 1); R.hist.push(Object.assign(JSON.parse(JSON.stringify(A)), { em: new Date().toISOString(), por: quemAgora() })); if (R.hist.length > 300) R.hist.shift(); salvar(); desenhar(); aviso('Cálculo salvo.'); }); return; }
+  if (t.id === 'rdSalvar') { rendOutraPeca(A, () => { A.id = A.id || rendId(); const ix = R.hist.findIndex(h => h.id === A.id); if (ix >= 0) R.hist.splice(ix, 1); R.hist.push(Object.assign(JSON.parse(JSON.stringify(A)), { em: new Date().toISOString(), por: quemAgora() })); if (R.hist.length > 300) R.hist.shift(); salvar(); desenhar(); aviso('Cálculo salvo.'); }); return; }
   if (t.id === 'rdNova') { const nova = () => { const n = rendNovo(A.tipo); ['custo', 'tabela'].forEach(k => { if (A[k] !== undefined) n[k] = A[k]; }); n.data = rendDataNova(A); n.peso = ''; R.atual = n; salvar(); desenhar(); const p = document.querySelector('#v-rendimento [data-rd="peso"]'); if (p) { p.focus(); p.select(); } aviso('Nova peça: digite o peso, as lojas e quem separou.'); };
     if (rendSalvo(A)) { nova(); return; } janela('Começar outra peça?', '<p>O cálculo que está na tela não foi salvo nem lançado e será descartado.</p>', [['Começar', 'dng', nova], ['Cancelar', '', null]], 1); return; }
   if (t.dataset.rhab !== undefined) { const abrir = () => { R.atual = JSON.parse(JSON.stringify(R.hist[Number(t.dataset.rhab)])); salvar(); desenhar(); window.scrollTo(0, 0); };
     if (rendSalvo(A)) { abrir(); return; }
     janela('Abrir outro cálculo?', '<p>O cálculo que está na tela não foi salvo e será descartado.</p>', [['Abrir', 'dng', abrir], ['Cancelar', '', null]], 1); return; }
-  if (t.dataset.rhx !== undefined) { const h = R.hist[Number(t.dataset.rhx)]; janela('Apagar este cálculo salvo?', rendLancado(h) ? '<p>Os cortes dele também saem da Expedição de ' + br(rendLancado(h)) + '.</p>' : '', [['Apagar', 'dng', () => { rendTirar(h); if (R.atual.id === h.id) delete R.atual.lancado; R.hist.splice(Number(t.dataset.rhx), 1); salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
+  if (t.dataset.rhx !== undefined) { const h = R.hist[Number(t.dataset.rhx)]; janela('Apagar este cálculo salvo?', rendLancado(h) ? '<p>Os cortes dele também saem da Expedição de ' + br(rendLancado(h)) + '.</p>' : '', [['Apagar', 'dng', () => { rendTirar(h); if (R.atual.id === h.id) delete R.atual.lancado; const j = R.hist.indexOf(h); if (j >= 0) R.hist.splice(j, 1); salvar(); desenhar(); }], ['Cancelar', '', null]]); return; }
   if (t.id === 'rdPdf') { const doc = gerarPdf([folhaRendimento(A)], 'l'); if (doc) await baixarArquivo('RENDIMENTO_' + A.tipo.toUpperCase() + '_' + A.data.split('-').reverse().join('-') + '.pdf', doc.output('arraybuffer')); }
 });
 function folhaRendimento(A) {

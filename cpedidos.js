@@ -11,7 +11,8 @@ const dataTxt = d => String(d.getDate()).padStart(2, '0') + '/' + String(d.getMo
 const somaDias = (t, n) => { const d = txtData(t); d.setDate(d.getDate() + n); return dataTxt(d); };
 const ymd = d => Number(d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'));
 function situacaoCP(ped, env, tol) { if (env === '' || env === null) return ''; if (!(env > 0)) return 'Não enviado'; if (env < ped - tol) return 'Parcial'; if (env > ped + tol) return 'Acima do pedido'; return 'Atendido'; }
-function fornCP(i, l) { const ok = v => { v = s_(v).trim(); return v && v !== '0' ? v.toUpperCase() : ''; }; return ok(i.porLoja && i.porLoja[l] && i.porLoja[l].forn) || ok(i.taraEf && i.taraEf.forn); }
+function fornCP(i, l) { const ok = v => { v = s_(v).trim(); return v && v !== '0' ? v.toUpperCase() : ''; }, D = i.calc && i.calc.dois, um = () => ok(i.porLoja && i.porLoja[l] && i.porLoja[l].forn) || ok(i.taraEf && i.taraEf.forn);
+  return !D || !(D.b[l] > 0) ? um() : [D.a[l] > 0 ? um() : '', ok(i.f2.forn)].filter(Boolean).join(' + '); }   // dois fornecedores: quem de fato foi para a loja
 /** Linhas do turno atual (o "Fora do padrão" é calculado no envio, com o histórico). */
 function linhasControleDia() {
   const t = turnoBR(), ent = somaDias(t, 1), rec = somaDias(t, 3), dia = DIAS_SEM[txtData(t).getDay()], agora = new Date().toLocaleString('pt-BR').slice(0, 16).replace(',', ''), out = [];
@@ -22,7 +23,7 @@ function linhasControleDia() {
     Object.keys(i.lojas).forEach(l => {
       let ped = n_(i.lojas[l]), env = '', sit = '', tol = 0, un;
       if (i.tipo === 'peso') { un = 'kg'; if (n_(i.kg) > 0) ped *= n_(i.kg); tol = Math.max(ped * CP_TOL_PESO, n_(i.kgcx)); const p = peso[l + '|' + i.cod]; if (p && p.pesados) env = r3(p.liq); if (!p || p.pesados < p.n) sit = 'Falta pesar'; }
-      else { un = unid(i); const cx = caixasUnit(i, l); if (cx === null) sit = 'Sem Un/cx'; else { env = cx * n_(i.uncx); tol = n_(i.uncx) - 1e-9; } }
+      else { un = unid(i); const cx = caixasUnit(i, l); if (cx === null) sit = 'Sem Un/cx'; else { const D = i.calc.dois; env = qtdFinal(i, l); tol = (D ? Math.max(D.a[l] > 0 ? D.uA : 0, D.b[l] > 0 ? D.uB : 0) : n_(i.uncx)) - 1e-9; } }
       if (!sit) sit = situacaoCP(ped, env, tol);
       out.push([t, dia, ent, rec, l, (i.pres[l] || []).join(' + '), i.cod, i.prod, tipo, fornCP(i, l), un, r3(ped), env, env === '' ? '' : r3(env - ped), env === '' || !(ped > 0) ? '' : Math.round(env / ped * 1000) / 1000, sit, '', agora]);
     });
@@ -60,6 +61,14 @@ function cpEnviar() {
   S.cpEnviado = new Date().toLocaleString('pt-BR'); mudou();
   const sem = novas.filter(r => r[15] === 'Falta pesar' || r[15] === 'Sem Un/cx').length;
   return { msg: 'Turno ' + t + ' enviado ao Controle de Pedidos (' + novas.length + ' linhas' + (sem ? '; ' + sem + ' ainda sem o enviado — falta pesar ou Un/cx' : '') + (nFora ? '; ' + nFora + ' fora do padrão' : '') + ').', n: novas.length };
+}
+/** Um turno já fechado voltou com lote pesado a mais (o PC estava sem internet): completa as linhas "Falta pesar" daquele dia (F-505, 27/12).
+    Devolve quantas mudaram, ou null se o dia ainda não chegou ao Controle deste PC. Não toca em linha que já tinha o enviado. */
+function cpCompletar(s) {
+  const t = br(s.turno), L = (M.cp || []).filter(r => r[0] === t); if (!L.length) return null; if (!L.some(r => r[15] === 'Falta pesar')) return 0;
+  const antes = S; let N = [], n = 0; try { S = JSON.parse(JSON.stringify(s)); _cache = null; N = linhasControleDia(); } finally { S = antes; _cache = null; }
+  const k = r => [r[4], r[5], r[6], r[7], r[8]].join('|'), novo = new Map(N.filter(r => r[15] !== 'Falta pesar').map(r => [k(r), r]));
+  M.cp = M.cp.map(r => { const x = r[0] === t && r[15] === 'Falta pesar' && novo.get(k(r)); if (!x) return r; n++; return x; }); return n;
 }
 /** A data do turno foi corrigida: as linhas dele saem do dia antigo, e o que outro turno tinha enviado para lá volta (F-381, 26/12). */
 function cpTirarTurno(iso) {
@@ -215,7 +224,7 @@ function planilhaCp() {
 $('v-cpedidos').addEventListener('change', async e => {
   const t = e.target;
   if (t.id === 'cpT') cpTurno = t.value; else if (t.id === 'cpL') cpLoja = t.value; else if (t.id === 'cpS') cpSit = t.value;
-  else if (t.id === 'cpXl' && t.files[0]) { try { const wb = XLSX.read(await t.files[0].arrayBuffer(), { type: 'array' }), nome = wb.SheetNames.find(n => normForn(n) === normForn('Pedido x Enviado'));
+  else if (t.id === 'cpXl' && t.files[0]) { try { const wb = XLSX.read(await lendo(t.files[0].arrayBuffer()), { type: 'array' }), nome = wb.SheetNames.find(n => normForn(n) === normForn('Pedido x Enviado'));
       if (!nome) throw new Error('não achei a aba "Pedido x Enviado"');
       const dt = v => typeof v === 'number' ? (() => { const d = XLSX.SSF.parse_date_code(v); return String(d.d).padStart(2, '0') + '/' + String(d.m).padStart(2, '0') + '/' + d.y; })() : s_(v);
       const rows = XLSX.utils.sheet_to_json(wb.Sheets[nome], { header: 1, raw: true, defval: '' }).slice(1).filter(r => dnum(dt(r[0]))).map(r => { const x = r.slice(0, 18); while (x.length < 18) x.push(''); x[0] = dt(x[0]); x[2] = dt(x[2]); x[3] = dt(x[3]); [4, 5, 6].forEach(k => { x[k] = s_(x[k]); }); x[6] = x[6].replace(/ \(atacado\)$/, '-AT');

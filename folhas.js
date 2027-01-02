@@ -5,14 +5,15 @@ let LOGO_PNG = null;
 const R = (c, cls, cel) => ({ c, cls, cel });   // cel = estilo por célula: 'alt' (destaque) ou 'cz' (cinza)
 /** Quantidade na folha de separação (pedido do dono, 25/12): alterada em destaque e o pedido do sistema em cinza ao lado;
     sem alteração, só o pedido em cinza. */
-function qtdSep(ped, fin) {
+function qtdSep(ped, fin, u) { u = ' ' + (u || 'un');   // F-514: produto de peso fixo é pedido em kg
   const mudou = fin !== '' && fin != null && (ped === '' || Number(fin) !== Number(ped));
-  return { a: mudou ? nf(fin) + ' un' : '', p: ped === '' ? '—' : nf(ped) + ' un', cel: mudou ? { 3: 'alt', 4: 'cz' } : { 4: 'cz' } };
+  return { a: mudou ? nf(fin) + u : '', p: ped === '' ? '—' : nf(ped) + u, cel: mudou ? { 3: 'alt', 4: 'cz' } : { 4: 'cz' } };
 }
 /** F-144: o "não separar" do produto vale para o pedido inteiro, inclusive loja que já tinha sido tirada antes. */
 const somaTudo = L => somaPedido(L.map(i => Object.assign({}, i, { total: Object.values(i.todas).reduce((a, v) => a + n_(v), 0) })));
 /** F-153: o PDF só tem as letras do Windows; seta, visto e emoji viram texto ou saem. */
 const winAnsi = t => Array.isArray(t) ? t.map(winAnsi) : String(t).replace(/→/g, '->').replace(/←/g, '<-').replace(/[✓✔✅]/g, 'OK').replace(/−/g, '-').replace(/≥/g, '>=').replace(/≤/g, '<=').replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFFŒœŠšŸŽžƒˆ˜–—‘’‚“”„†‡•…‰‹›€™]/g, '');
+const comDet = x => x.prod + (x.det ? '\n' + x.det : '');   // dois fornecedores: de quem são as caixas
 /** Bloco de uma loja na folha de separação. nfL = { nf, qs } quando é a folha com NF (problema na SEFAZ). */
 function blocoSepLoja(g, k, nfL) {
   const L = '______________________________________________', qs = (nfL && nfL.qs) || {}, q = (x, padrao) => nfL ? (vaz(qs[x.k || x.cod]) ? '' : nf(qs[x.k || x.cod])) : padrao;
@@ -20,46 +21,45 @@ function blocoSepLoja(g, k, nfL) {
   return { pag: k > 0, loja: g.loja, titulo: 'Loja destino ' + g.loja + (nfL ? ' · NF nº ' + (nfL.nf || '____________') : '') + ' · ' + tituloLoja(g),
     antes: ['Separaram (unidades e atacado): ' + (equipeSep(g.loja, 'u').join(', ') || L), 'Conf. unid.: ' + (nomesSep((S.confU || {})[g.loja]).join(', ') || '____________________') + '     Conf. total: ' + (nomesSep((S.confT || {})[g.loja]).join(', ') || '____________________')].concat(g.P.length ? ['Separaram o peso: ' + (equipeSep(g.loja, 'p').join(', ') || L)] : []),
     cols: ['Nº pré-transf.', 'GTIN', 'Produto', 'Qtde ALTERADA', 'Pedido', 'Un/cx', 'Caixas', col7, 'Conferido (conferente)'], w: [78, 84, 0, 64, 56, 40, 46, 80, 80], num: [3, 4, 5, 6], alto: 22,
-    rows: (g.extra ? [sub('Sem itens no pedido de hoje — o que puxar está embaixo (frigorífico, transferência e observação)')] : []).concat(g.U.map(x => { const t = qtdSep(x.ped, x.fin); return R([x.pre, x.gtin, x.prod, t.a, t.p, String(x.un), String(x.cx), q(x, ''), ''], x.rep ? 'pz' : '', t.cel); }))
-      .concat(g.P.length ? [sub('Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)')].concat(g.P.map(x => R([x.pre, x.gtin, x.prod, '', x.ped, '—', x.junto ? 'junto' : x.cx == null ? '—' : String(x.cx), q(x, '-'), '-'], 'pz'))) : [])
+    rows: (g.extra ? [sub('Sem itens no pedido de hoje — o que puxar está embaixo (frigorífico, transferência e observação)')] : []).concat(g.U.map(x => { const t = qtdSep(x.ped, x.fin, x.u); return R([x.pre, x.gtin, comDet(x), t.a, t.p, String(x.un), String(x.cx), q(x, ''), ''], x.rep ? 'pz' : '', t.cel); }))
+      .concat(g.P.length ? [sub('Produtos de peso — pedido e caixas a descer (a pesagem vai na Folha da balança)')].concat(g.P.map(x => R([x.pre, x.gtin, comDet(x), '', x.ped, '—', x.junto ? 'junto' : x.cx == null ? '—' : String(x.cx), q(x, '-'), '-'], 'pz'))) : [])
       .concat(g.F && g.F.length ? [sub('Fora da pré-transferência — item forçado (sem nº de pré)')].concat(g.F.map(x => { const t = qtdSep('', x.fin); return R(['sem pré', x.gtin, x.prod, t.a, t.p, String(x.un || '—'), String(x.cx), q(x, ''), ''], '', t.cel); })) : [])
-      .concat(g.A.length ? [sub('Pedido do atacado — separação por caixa')].concat(g.A.map(x => R([x.pre, x.gtin, x.prod, '', nf(x.cx) + ' cx', '—', cxTxt(x.cx), q(x, ''), ''], '', { 4: 'cz' }))) : []),
+      .concat(g.A.length ? [sub('Pedido do atacado — separação por caixa')].concat(g.A.map(x => R([x.pre, x.gtin, comDet(x), '', nf(x.cx) + ' cx', '—', cxTxt(x.cx), q(x, ''), ''], '', { 4: 'cz' }))) : []),
     depois: obsLojaTxt(g.loja).concat(g.U.some(x => x.rep) ? ['Linha cinza = produto repetido na loja: apague as pré-transferências no sistema e lance a quantidade final numa só.'] : []).concat(nfL ? ['NF com problema no envio à SEFAZ. Conferido por: ______________________   Assinatura: ______________________'] : []) };
 }
-/* Estimativa de paletes da loja para o rodapé da Folha da balança (pedido do dono, 25/12).
-   Unitária, atacado e peso: caixas da loja ÷ (amarração × camadas). Transferência e frigorífico não vêm no pedido: usa o que
-   foi marcado na Separação (o mesmo da Contagem completa). O que falta é avisado pelo nome, nunca chutado. */
-function estimativaPaletes(l) {
-  const soma = { uni: 0, atac: 0, peso: 0 }, tem = {}, faltam = [];
-  itens().forEach(i => {
-    if (!(n_(i.lojas[l]) > 0) || i.tipo === 'nao_separar') return;
-    const c = i.calc;
-    let cx = c && c.porLoja ? c.porLoja[l] : null;
-    if (i.tipo !== 'unidade' && i.tipo !== 'peso') { faltam.push(i.prod + ' (a classificar na Triagem)'); return; }
-    const g = i.tipo === 'peso' ? 'peso' : i.d && i.d.atac ? 'atac' : 'uni'; tem[g] = 1;
-    // peso antes de informar o que desceu: conta as caixas que o pedido da loja precisa, não zero
-    if (i.tipo === 'peso' && !pos(i.caixas)) { const d = c && c.aviso && c.aviso.desejo ? c.aviso.desejo[l] : 0; cx = pos(i.kgcx) && d > 0 ? Math.max(1, Math.round(d / i.kgcx)) : null; }
-    if (cx === 0) return;
-    const f = [!pos(i.lay) || !pos(i.alt) ? 'amarração' : '', cx == null || cx === undefined ? (i.tipo === 'peso' ? 'caixas ou kg da caixa' : 'Un/cx') : ''].filter(Boolean);
-    if (f.length) faltam.push(i.prod + ' (falta ' + f.join(' e ') + ')'); else soma[g] += cx / (i.lay * i.alt);
+/* Paletes por loja, por tipo (dono, 31/12: "só a quantidade de paletes de peso, unidade, atacado, frigorífico e transferência, e uma
+   média"). É uma média para planejar, não a contagem: caixas da loja ÷ caixas por palete. Quando falta um número no cadastro, usa a
+   média dos outros produtos do mesmo tipo, em vez de listar o que falta (antes listava produto por produto). Frigorífico e
+   transferência não vêm no pedido: é o que foi marcado na Separação. */
+const PAL_TIPOS = [['uni', 'Unidade'], ['peso', 'Peso'], ['atac', 'Atacado'], ['frig', 'Frigorífico'], ['transf', 'Transferência']];
+const palGrupo = i => i.tipo === 'peso' || (!i.tipo && /\bKG\b/i.test(i.prod)) ? 'peso' : i.d && i.d.atac ? 'atac' : 'uni';
+/** Médias do dia por tipo: caixas por palete (P), unidades por caixa e kg por caixa. Sem nenhum do tipo, a dos outros tipos; depois a do cadastro. */
+function palMedias() {
+  const V = { uni: [], peso: [], atac: [], un: [], kg: [] }, med = L => L.length ? L.reduce((a, x) => a + x, 0) / L.length : 0;
+  itensCaixa().forEach(i => { if (i.tipo === 'nao_separar') return; if (pos(i.lay) && pos(i.alt)) V[palGrupo(i)].push(i.lay * i.alt); if (i.tipo === 'peso' && pos(i.kgcx)) V.kg.push(Number(i.kgcx)); if (i.tipo === 'unidade' && !(i.d && i.d.atac) && !pesoFixo(i) && pos(i.uncx)) V.un.push(Number(i.uncx)); });
+  const cad = Object.values(M.pal || {}).filter(p => p && pos(p.lay) && pos(p.alt)).map(p => p.lay * p.alt), geral = med(V.uni.concat(V.peso, V.atac)) || med(cad) || 50;
+  return { uni: med(V.uni) || geral, peso: med(V.peso) || geral, atac: med(V.atac) || geral, un: med(V.un) || 12, kg: med(V.kg) || 20 };
+}
+/** { uni, peso, atac, frig, transf, total } em paletes; frig e transf ficam '' quando ninguém informou. */
+function paletesLoja(l, R) {
+  R = R || palMedias(); const soma = { uni: 0, atac: 0, peso: 0 }, out = {};
+  itensCaixa().forEach(i => {
+    const ped = n_(i.lojas[l]); if (!(ped > 0) || i.tipo === 'nao_separar') return; const g = palGrupo(i), c = i.calc || {}; let cx;
+    if (i.tipo === 'peso' && !pos(i.caixas)) { const d = c.aviso && c.aviso.desejo ? c.aviso.desejo[l] : 0; cx = Math.max(1, Math.round((d > 0 && pos(i.kgcx) ? d : ped * (pos(i.kg) ? Number(i.kg) : 1)) / (pos(i.kgcx) ? i.kgcx : R.kg))); }   // antes de informar o que desceu: as caixas que o pedido da loja precisa
+    else if (c.porLoja) cx = n_(c.porLoja[l]);
+    else cx = g === 'atac' ? ped : Math.ceil(ped / (g === 'peso' ? R.kg : R.un));
+    soma[g] += cx / (pos(i.lay) && pos(i.alt) ? i.lay * i.alt : R[g]);
   });
-  (S.fora || []).filter(x => String(x.loja) === String(l)).forEach(x => faltam.push(x.prod + ' (fora da pré' + (n_(x.cx) ? ', ' + nf(n_(x.cx)) + ' cx' : '') + ')'));
-  const arred = v => Math.ceil(v - 1e-9), falta = g => faltam.length && tem[g];
-  let total = 0, incompleto = faltam.length > 0;
-  const parte = (g, rot) => { if (!tem[g]) return rot + ': 0'; const n = arred(soma[g]); total += n; return rot + ': ' + n; };
-  const partes = [parte('uni', 'unitária'), parte('atac', 'atacado'), parte('peso', 'peso')];
-  const o = (S.obs || {})[l] || {};
-  [['transf', 'transferência'], ['frig', 'frigorífico']].forEach(e => {
-    const q = o.q || {}, pal = n_(q[e[0] + '.pal']), cx = n_(q[e[0] + '.cx']), marcadoPal = obsTem(o[e[0]], 'pal'), marcadoCx = obsTem(o[e[0]], 'cx');
-    if (!marcadoPal && !marcadoCx && !pal && !cx) { partes.push(e[1] + ': não informado'); incompleto = true; return; }
-    const t = []; total += pal;
-    if (pal) t.push(nf(pal, 0)); else if (marcadoPal) { t.push('palete sem quantidade'); incompleto = true; }
-    if (cx) t.push((pal ? '+ ' : '') + nf(cx, 0) + ' caixa(s) soltas'); else if (marcadoCx) t.push('caixas soltas');
-    partes.push(e[1] + ': ' + t.join(' '));
-  });
-  estimativaPaletes.ult = { total, incompleto };
-  return ['ESTIMATIVA de paletes (só para planejar a separação, não é a contagem): ' + (incompleto ? 'pelo menos ' : 'cerca de ') + total,
-    'Por tipo — ' + partes.join(' · ')].concat(faltam.length ? ['Ficou fora da conta: ' + faltam.join('; ') + '.'] : []);
+  (S.fora || []).filter(x => String(x.loja) === String(l)).forEach(x => { const g = /\bKG\b/i.test(x.prod || '') ? 'peso' : 'uni'; soma[g] += (n_(x.cx) || Math.ceil(n_(x.un) / (g === 'peso' ? R.kg : R.un))) / R[g]; });
+  ['uni', 'peso', 'atac'].forEach(g => { out[g] = Math.ceil(soma[g] - 1e-9); });
+  const o = (S.obs || {})[l] || {}, q = o.q || {};
+  ['frig', 'transf'].forEach(g => { const n = n_(q[g + '.pal']); out[g] = n > 0 ? n : obsTem(o[g], 'pal') ? 1 : n_(q[g + '.cx']) > 0 || obsTem(o[g], 'cx') ? 0 : ''; });
+  out.total = PAL_TIPOS.reduce((a, x) => a + n_(out[x[0]]), 0); return out;
+}
+/** Rodapé da Folha da balança: uma linha só. */
+function estimativaPaletes(l, R) {
+  const P = paletesLoja(l, R); estimativaPaletes.ult = { total: P.total };
+  return ['PALETES DA LOJA (média, não é a contagem) — ' + PAL_TIPOS.map(x => x[1] + ': ' + (P[x[0]] === '' ? '—' : nf(P[x[0]], 0))).join(' · ') + ' · TOTAL: ' + nf(P.total, 0)];
 }
 /** Só os blocos da loja escolhida (quando a folha tem filtro por loja). */
 function blocosDaLoja(blocos, lj) {
@@ -80,27 +80,27 @@ const FOLHAS = {
     const N = S.nf || {}, D = dadosSeparacao().filter(g => N[g.loja] && (g.U.length || g.P.length || g.A.length || g.F.length));
     return { titulo: 'Folha de separação com NF', sub: 'NF com problema no envio à SEFAZ', blocos: D.map((g, k) => blocoSepLoja(g, k, N[g.loja])) }; } },
   bal: { nome: 'Folha da balança (todas as lojas)', ori: 'l', semFiltro: true, nota: 'Todas as lojas seguidas; uma loja nunca fica cortada entre duas páginas.', fazer() {
-    const porLoja = {}; linhasPeso().forEach(g => { porLoja[g.loja] = g.linhas.slice(); });
+    const porLoja = {}, RP = palMedias(); linhasPeso().forEach(g => { porLoja[g.loja] = g.linhas.slice(); });
     return { titulo: 'Folha da balança', sub: 'Preencha na pesagem: peso bruto, quantidade de caixas e tara do palete · na tara marque • tara do conferente, — média (azul ' + nf(mediasPal().a, 0) + ' kg / marrom ' + nf(mediasPal().m, 0) + ' kg) ou B pesado na balança do CD', blocos: ordL(porLoja).map((l, k) => ({ loja: l, titulo: 'Loja destino ' + l + ' · ' + porLoja[l].length + ' item(ns)', antes: ['Colaboradores que ajudaram: ______________________________________________'],
       cols: ['Nº pré-transf.', 'Loja', 'Cód.', 'Produto', 'Qtde pedida', 'Caixas previstas', 'Peso bruto (kg)', 'Qtd de caixas', 'Tara do palete (kg) · • — B'], w: [80, 34, 50, 0, 62, 62, 88, 70, 110], num: [4, 5], alto: 30,
-      rows: porLoja[l].sort((a, b) => a.prod < b.prod ? -1 : 1).map(x => R([x.pre, x.loja, x.cod, x.prod, nf(x.ped), x.padrao.I === '' ? '' : String(x.padrao.I), '', '', ''])), depois: estimativaPaletes(l) })) }; } },
+      rows: porLoja[l].sort((a, b) => a.prod < b.prod ? -1 : 1).map(x => R([x.pre, x.loja, x.cod, x.prod + (x.cb ? '\nCAIXA BRANCA: anotar só o peso líquido' : '') + (x.deQuem ? '\n' + nf(n_(x.padrao.I)) + ' cx ' + (x.forn || '1º fornecedor').toUpperCase() + x.extPad.map(e => ' + ' + nf(e.cx) + ' cx ' + e.forn.toUpperCase()).join('') : ''), nf(x.ped), x.padrao.I === '' ? '' : [x.padrao.I].concat(x.extPad.map(e => e.cx)).join(' + '), x.cb ? 'Líquido:' : '', x.cb ? '—' : '', x.cb ? '—' : ''])), depois: estimativaPaletes(l, RP) })) }; } },
   tara: { nome: 'Folha de tara (para preencher)', ori: 'l', nota: 'Produtos de peso com a última tara do banco como referência e uma linha em branco para anotar.', fazer() {
     const P = itens().filter(i => i.tipo === 'peso' && !semTaraItem(i));
     return { titulo: 'Folha de tara', sub: 'Cx = peso da caixa (kg) · PÇ = peças por caixa · TE = tara da embalagem em gramas por peça', blocos: [{ cols: ['Cód.', 'Produto', 'Lojas (qtde pedida)', 'Última tara no banco', 'Fornecedor', 'Cx (kg)', 'PÇ / cx', 'TE (g/pç)', 'Lojas deste fornecedor'], w: [44, 150, 150, 140, 0, 46, 42, 50, 90], num: [], alto: 26,
       rows: P.flatMap(i => [R([i.cod, i.prod, ordL(i.lojas).map(l => l + ' (' + nf(i.lojas[l]) + ')').join(', '), bancoDe(i).slice(0, 2).map(taraTxt).join('\n'), '', '', '', '', ''], 'pz'), R(['', '', '', '', '', '', '', '', ''])]) }] }; } },
-  emp: { nome: 'Empilhador (separação e conferência)', ori: 'l', nota: 'Caixas divididas entre as lojas e montagem dos pallets, com caixa de conferido.', fazer() {
-    const T0 = itens().filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), T = T0.map(soDividido), bl = []; let tC = 0;
+  emp: { nome: 'Empilhador (separação e conferência)', ori: 'l', nota: 'Caixas divididas entre as lojas e montagem dos pallets, com o espaço de quem desceu.', fazer() {
+    const T0 = itensCaixa().filter(i => i.tipo === 'unidade' || i.tipo === 'peso'), T = T0.map(soDividido), bl = []; let tC = 0;
     [['Unitário', T.filter(i => i.tipo === 'unidade')], ['Peso', T.filter(i => i.tipo === 'peso')]].forEach(g => { if (!g[1].length) return; let sP = 0, sC = 0;
-      const rows = g[1].map(i => { sP += i.total; sC += i.calc.cx || 0; return R([codTela(i.cod), i.prod, nf(i.total) + ' ' + unid(i), i.calc.cx == null ? '—' : nf(i.calc.cx), i.calc.cx == null ? (i.tipo === 'peso' ? 'falta caixas que desceram ou kg/cx' : 'falta Un/cx') : palTxt(i.calc, i.lay, i.alt) || 'falta amarração', empOk(i) ? 'OK' : '']); });
+      const rows = g[1].map(i => { sP += i.total; sC += i.calc.cx || 0; return R([codTela(i.cod), i.prod, nf(i.total) + ' ' + unid(i), i.calc.cx == null ? '—' : nf(i.calc.cx), i.calc.cx == null ? (i.tipo === 'peso' ? 'falta caixas que desceram ou kg/cx' : 'falta Un/cx') : palTxt(i.calc, i.lay, i.alt) || 'falta amarração', empNomes(i)]); });
       tC += sC; rows.push(R(['Subtotal ' + g[0], '', somaPedido(g[1]), nf(sC), '', ''], 'tot'));
-      bl.push({ titulo: g[0], cols: ['Cód.', 'Produto', 'Pedido', 'Caixas a descer', 'Pallets (amarração)', 'Conferido'], w: [50, 0, 70, 70, 190, 60], num: [2, 3], rows }); });
+      bl.push({ titulo: g[0], cols: ['Cód.', 'Produto', 'Pedido', 'Caixas a descer', 'Pallets (amarração)', 'Quem desceu'], w: [50, 0, 70, 70, 180, 90], num: [2, 3], rows }); });
     const F = empFora();
     if (F.length) { const sc = F.reduce((a, o) => a + (o.calc.cx || 0), 0); tC += sc;
-      bl.push({ titulo: 'Fora da pré', cols: ['Cód.', 'Produto', 'Pedido', 'Caixas a descer', 'Pallets (amarração)', 'Conferido'], w: [50, 0, 70, 70, 190, 60], num: [3], rows: F.map(o => R([o.cod, o.prod, foraPedido(o), o.calc.cx == null ? '—' : nf(o.calc.cx), foraPallets(o), empOk(o) ? 'OK' : ''])).concat([R(['Subtotal Fora da pré', '', '', nf(sc), '', ''], 'tot')]) }); }
+      bl.push({ titulo: 'Fora da pré', cols: ['Cód.', 'Produto', 'Pedido', 'Caixas a descer', 'Pallets (amarração)', 'Quem desceu'], w: [50, 0, 70, 70, 180, 90], num: [3], rows: F.map(o => R([o.cod, o.prod, foraPedido(o), o.calc.cx == null ? '—' : nf(o.calc.cx), foraPallets(o), empNomes(o)])).concat([R(['Subtotal Fora da pré', '', '', nf(sc), '', ''], 'tot')]) }); }
     if (bl.length) bl[bl.length - 1].depois = [empTotalTxt(tC, empSobra(T0)) + ' · Conferente: ______________________'];
     return { titulo: 'Relatório de separação e conferência', sub: 'Unitário e Peso · quantidade a descer em caixas e montagem dos pallets', blocos: bl }; } },
   ep: { nome: 'Empilhador — pallets a descer', ori: 'l', nota: 'Só código, produto e quantidade de pallets (maior primeiro).', fazer() {
-    const T = itens().filter(i => i.tipo === 'unidade' || i.tipo === 'peso').map(soDividido).concat(empFora().map(o => Object.assign({}, o, { prod: o.prod + ' (fora da pré)' }))).map(i => ({ i, t: palCurto(i.calc) })).sort((a, b) => (b.t === null ? -1 : b.i.calc.cx / b.i.calc.P) - (a.t === null ? -1 : a.i.calc.cx / a.i.calc.P));
+    const T = itensCaixa().filter(i => i.tipo === 'unidade' || i.tipo === 'peso').map(soDividido).concat(empFora().map(o => Object.assign({}, o, { prod: o.prod + ' (fora da pré)' }))).map(i => ({ i, t: palCurto(i.calc) })).sort((a, b) => (b.t === null ? -1 : b.i.calc.cx / b.i.calc.P) - (a.t === null ? -1 : a.i.calc.cx / a.i.calc.P));
     const ch = T.reduce((t, x) => t + (x.t === null ? 0 : x.i.calc.n), 0), inc = T.filter(x => x.t !== null && x.i.calc.rest).length;
     return { titulo: 'Empilhador — pallets a descer', blocos: !T.length ? [] : [{ cols: ['Cód.', 'Produto', 'Pallets'], w: [70, 0, 220], num: [], fonte: 12, rows: T.map(x => R([codTela(x.i.cod), x.i.prod, x.t === null ? (x.i.calc.cx == null ? 'falta caixas ou Un/cx' : 'falta amarração/altura') : x.t])).concat([R(['TOTAL', T.length + ' produtos', ch + ' pallets' + (inc ? ' + ' + inc + ' incompletos' : '')], 'tot')]) }] }; } },
   res: { nome: 'Resumo do dia', ori: 'l', nota: 'Números do turno como estão agora: pedido, caixas a descer, kg pesado, o que ficou fora e os itens fora da pré.', fazer() {
@@ -122,7 +122,7 @@ const FOLHAS = {
       .concat(FA.length ? [{ titulo: 'Fora da pré-transferência', cols: ['Loja', 'Produto', 'Caixas', 'Unidades', 'Lançado por'], w: [50, 0, 70, 80, 110], num: [2, 3], rows: FA.map(x => R([x.loja, x.prod, vaz(x.cx) ? '' : nf(x.cx), vaz(x.un) ? '' : nf(x.un), x.por || ''])) }] : []) }; } },
   peso: { nome: 'Pesagem (aba Peso)', ori: 'l', nota: 'A pesagem com o que já foi digitado; líquido calculado.', fazer() {
     return { titulo: 'Pré-transferência — peso', blocos: linhasPeso().map((g, k) => ({ titulo: 'Loja destino ' + g.loja, loja: g.loja, cols: ['Nº pré', 'Orig.', 'Dest.', 'Cód.', 'Produto', 'Qtde ped.', 'Peso bruto', 'Cxs', 'Peso cx', 'Pç/cx', 'Peso emb', 'Tara palete', 'Peso líquido'], w: [62, 32, 32, 44, 0, 52, 58, 34, 46, 38, 48, 56, 64], num: [5, 6, 7, 8, 9, 10, 11, 12], alto: 22,
-      rows: g.linhas.map(x => R([x.pre, x.orig, x.loja, x.cod, x.prod, nf(x.ped), vaz(x.H) ? '' : f3(x.H), [s_(x.I)].concat((x.ext || []).filter(e => n_(e.cx) > 0).map(e => nf(n_(e.cx)))).join(' + '), [vaz(x.J) ? '' : f3(x.J)].concat((x.ext || []).filter(e => n_(e.cx) > 0).map(e => f3(n_(e.pcx)))).join(' + '), s_(x.K), vaz(x.L) ? '' : f3(x.L), vaz(x.M) ? '' : f3(x.M), vaz(x.H) ? '' : f3(x.N)])) })) }; } },
+      rows: g.linhas.map(x => R([x.pre, x.orig, x.loja, x.cod, x.prod, nf(x.ped), x.cb ? 'CX BRANCA' : vaz(x.H) ? '' : f3(x.H), [s_(x.I)].concat((x.ext || []).filter(e => n_(e.cx) > 0).map(e => nf(n_(e.cx)))).join(' + '), [vaz(x.J) ? '' : f3(x.J)].concat((x.ext || []).filter(e => n_(e.cx) > 0).map(e => f3(n_(e.pcx)))).join(' + '), s_(x.K), vaz(x.L) ? '' : f3(x.L), vaz(x.M) ? '' : f3(x.M), vaz(x.H) ? '' : f3(x.N)])) })) }; } },
   nao: { nome: 'Não separar hoje', ori: 'p', nota: '', fazer() { const NS = itens(true).filter(i => i.tipo === 'nao_separar' && !i.nunca); return { titulo: 'Não separar hoje', blocos: [{ cols: ['Cód.', 'Produto', 'Qtde pedida (não separar)', 'Nº lojas'], w: [60, 0, 120, 60], num: [2, 3], rows: NS.length ? NS.map(i => R([i.cod, i.prod, somaTudo([i]), String(Object.keys(i.todas).length)])) : [R(['', 'Nenhum produto.', '', ''])] }] }; } },
   mc: { nome: 'Memória de cálculo (por loja)', ori: 'l', nota: 'Uma loja por página, no padrão antigo. Use também a tela Memória de cálculo.', fazer() { return folhaMemorias(pesoPreenchido().lojas); } },
   rn: { nome: 'Resumo para nota (peso líquido)', ori: 'p', nota: 'Nº da pré-transferência, produto e peso líquido, com total por loja.', fazer() { return folhaResumoNota(pesoPreenchido().lojas); } }
@@ -186,11 +186,19 @@ function empFora() {
     const u = n_(a.uncx) || n_(p.uncx); o.lojas.push(a.loja); o.un += n_(a.un); o.cx += n_(a.cx) || (u > 0 ? Math.ceil(n_(a.un) / u) : 0); });
   return Object.values(out).map(o => { const P = pos(o.lay) && pos(o.alt) ? o.lay * o.alt : null, c = { cx: o.cx || null, P: P && o.cx ? P : null, n: 0, rest: 0 }; if (c.P) { c.n = Math.floor(o.cx / P); c.rest = o.cx % P; } return Object.assign(o, { calc: c }); });
 }
-/* "Conferido" vale para a quantidade que foi conferida: se o pedido mudar, desmarca sozinho (bateria às cegas, 25/12). Marca antiga (sem a quantidade) continua valendo. */
-const empSig = x => 'q' + (x.chave ? n_(x.un) + '/' + n_(x.cx) : n_(x.total) + '|' + n_((soDividido(x).calc || {}).cx)) + '|' + n_(x.lay) + 'x' + n_(x.alt);   // a quantidade que aparece na tela (dividida) e a amarração: se a montagem muda, desmarca (F-369, 26/12)
-const empOk = x => { const k = x.chave || x.cod, q = (S.empQ || {})[k]; return !!S.emp[k] && (!q || q === empSig(x).split('|').slice(0, q.split('|').length).join('|')); };   // marca de versão anterior (sem a parte de caixas ou sem a amarração) continua valendo
-/** Conferidos do Empilhador, com os itens fora da pré: o mesmo número no menu, na tela, no Painel e na conferência do fim do turno (F-370, 26/12). */
-function empConta() { const L = itens().filter(i => i.tipo === 'unidade' || i.tipo === 'peso').concat(empFora()); return { tot: L.length, ok: L.filter(empOk).length }; }
+/* Só uma pessoa desce o produto (dono, 31/12): quem está em "Quem desceu" já diz que o produto está feito, e a caixinha "Conferido" saiu.
+   (Não é o S.empQ: o app até a v0.29.45 guarda ali a marca "Conferido", e um número quebrava a tela dele; F-539.)
+   S.desceuQ[produto] = quanto havia para descer quando o nome foi anotado. Se depois o pedido AUMENTA, o produto volta a ficar pendente, com aviso. */
+const empItem = k => itensCaixa().concat(empFora()).find(i => (i.chave || i.cod) === k);
+const empQtd = x => x.chave ? n_(x.cx) || n_(x.un) : x.tipo === 'unidade' ? n_((soDividido(x).calc || {}).cx) : n_(x.total);
+const empUn = x => x.chave ? (n_(x.cx) ? 'cx' : 'un') : x.tipo === 'unidade' ? 'cx' : unid(x);
+const empNomes = x => { const k = x.chave || x.cod; return [...new Set(nomesSep((S.desceu || {})[k]).concat(desceuMais(k).map(r => normE(r.n))))].join(', '); };
+/** Quanto tinha descido, se o pedido aumentou depois (0 = está certo). */
+const empFalta = x => { const q = (S.desceuQ || {})[x.chave || x.cod]; return typeof q === 'number' && q > 0 && empQtd(x) > q + 1e-6 && empNomes(x) ? q : 0; };
+function empAnotar(k) { const x = empItem(k); S.desceuQ = S.desceuQ || {}; if (x && empNomes(x)) S.desceuQ[k] = empQtd(x); else delete S.desceuQ[k]; }
+const empOk = x => !!empNomes(x) && !empFalta(x);
+/** Produtos do Empilhador com quem desceu anotado, com os itens fora da pré: o mesmo número no menu, na tela, no Painel e na conferência do fim do turno (F-370, 26/12). */
+function empConta() { const L = itensCaixa().filter(i => i.tipo === 'unidade' || i.tipo === 'peso').concat(empFora()); return { tot: L.length, ok: L.filter(empOk).length, mais: L.filter(empFalta).length }; }
 /** Caixas que desceram e não foram divididas entre as lojas: ficam no CD (F-372, 26/12). */
 const empSobra = L => L.reduce((a, i) => a + Math.max(0, n_((i.calc || {}).cx) - n_((soDividido(i).calc || {}).cx)), 0);
 const empTotalTxt = (tC, sobra) => 'Total dividido entre as lojas: ' + nf(tC) + ' caixas' + (sobra ? ' · ficam no CD: ' + nf(sobra) : '');
@@ -248,6 +256,27 @@ function gerarPdf(lista, ori) {
 }
 function pdfMemorias(lojas) { return gerarPdf([folhaMemorias(lojas)], 'l'); }
 function pdfResumoNota(lojas) { return gerarPdf([folhaResumoNota(lojas)], 'p'); }
+/* ---------- F-148 (dono, 27/12): o que não entrou na folha escolhida (ou nos Pallets 3D), e por quê ----------
+   Só aparece quando falta algo e não trava a impressão. O que o CD decidiu não separar não entra aqui: tem folha própria. */
+const FORA_TRIAGEM = ['sep', 'nf', 'bal', 'tara', 'emp', 'ep', 'peso', 'mc', 'rn', 'p3d'];   // folhas montadas com o que foi classificado
+function ficouDeFora(k, lj) {
+  const out = [], da = l => (!lj || lj === '*' || String(l) === String(lj)) && (k !== 'nf' || !!(S.nf || {})[l]);
+  const por = (cod, prod, lojas, m, ir) => { const L = lojas.filter(da); if (L.length) out.push({ cod: codTela(cod), prod, lojas: L, m, ir }); };
+  if (FORA_TRIAGEM.indexOf(k) >= 0) itens().filter(i => !i.tipo).forEach(i => por(i.cod, i.prod, ordL(i.lojas), 'sem classificar', 'triagem'));
+  if (k === 'mc' || k === 'rn') { const P = {}; linhasPeso().forEach(g => g.linhas.forEach(x => { if (x.st !== 'falta') return; const o = P[x.cod] = P[x.cod] || { prod: x.prod, L: [] }; if (o.L.indexOf(g.loja) < 0) o.L.push(g.loja); })); Object.keys(P).forEach(c => por(c, P[c].prod, P[c].L, 'falta pesar', 'peso')); }
+  if (k === 'p3d') {
+    itensCaixa().filter(i => (i.tipo === 'unidade' || i.tipo === 'peso') && !(i.calc.P != null && i.calc.cx > 0)).forEach(i => por(i.cod, i.prod, ordL(i.lojas), [!pos(i.lay) || !pos(i.alt) ? 'sem amarração' : '', i.calc.cx > 0 ? '' : i.tipo === 'peso' ? 'sem caixas que desceram ou kg/cx' : 'sem Un/cx'].filter(Boolean).join(' e ') || 'sem as caixas', 'triagem'));
+    (S.fora || []).forEach(x => por(x.cod || '', x.prod, [x.loja], 'fora da pré', '')); }
+  return out;
+}
+/** Quadro "Ficou de fora" (vazio quando entrou tudo). */
+function foraHtml(L, onde) {
+  if (!L.length) return '';
+  const MAX = 6, ir = [...new Set(L.map(x => x.ir).filter(t => t && (typeof acNivel !== 'function' || acNivel(t) >= 1)))], nome = { triagem: 'Resolver na Triagem', peso: 'Ir para a Pesagem' };
+  return '<b>Ficou de fora ' + onde + ': ' + L.length + (L.length > 1 ? ' itens' : ' item') + '</b><ul>' + L.slice(0, MAX).map(x => '<li>' + esc(x.prod) + (x.cod ? ' (' + esc(x.cod) + ')' : '') + ' · loja' + (x.lojas.length > 1 ? 's ' : ' ') + esc(x.lojas.join(', ')) + ' — <b>' + esc(x.m) + '</b></li>').join('') + '</ul>' +
+    (L.length > MAX ? '<p>e mais ' + (L.length - MAX) + ' ' + (L.length - MAX > 1 ? 'itens' : 'item') + ': ' + esc(foraMotivos(L.slice(MAX))) + '.</p>' : '') + ir.map(t => '<a class="bt sm" href="#' + t + '">' + nome[t] + '</a>').join(' ');
+}
+const foraMotivos = L => { const c = {}; L.forEach(x => { c[x.m] = (c[x.m] || 0) + 1; }); return Object.keys(c).map(m => c[m] + ' ' + m).join(', '); };
 /* ---------- tela ---------- */
 function oriFolha(k) { try { return localStorage.getItem('noxp2-ori-' + k) || FOLHAS[k].ori; } catch (e) { return FOLHAS[k].ori; } }
 TELAS.folhas = function () {
@@ -258,6 +287,7 @@ TELAS.folhas = function () {
   const lojas = F && !FOLHAS[atual].semFiltro ? [...new Set(F.blocos.map(b => b.loja).filter(Boolean))] : [];
   $('fLojaL').hidden = !lojas.length;
   if (lojas.length) { const v = $('fLoja').value; $('fLoja').innerHTML = '<option value="*">Todas</option>' + lojas.map(l => '<option value="' + esc(l) + '"' + (l === v ? ' selected' : '') + '>Loja ' + esc(l) + '</option>').join(''); $('fLoja').value = v && lojas.indexOf(v) >= 0 ? v : '*'; }
+  { const FO = S.recs.length ? foraHtml(ficouDeFora(atual, lojas.length ? $('fLoja').value : '*'), 'desta folha') : ''; $('fFora').innerHTML = FO; $('fFora').hidden = !FO; }
   const lj = lojas.length ? $('fLoja').value : '*', vazio = !F || !F.blocos.length || F.blocos.every(b => !b.rows.length);
   let blocos = F ? F.blocos : [];
   if (lojas.length) blocos = blocosDaLoja(blocos, lj);
@@ -325,7 +355,7 @@ function imprimirFolha() {
     const st = document.createElement('style'); st.textContent = '@page{size:A4 ' + (deitada ? 'landscape' : 'portrait') + ';margin:0}'; box.appendChild(st); document.body.appendChild(box);
     window.addEventListener('afterprint', () => box.remove(), { once: true }); window.print();
   } catch (e) { console.error(e); aviso('Não consegui abrir a impressão: use Baixar PDF.', 'bad'); } };
-  if (k === 'mc' || (k === 'rn' && temNegativo())) mcConferir(pesoPreenchido(), ir); else ir();
+  if (k === 'mc' || (k === 'rn' && temNegativo())) mcConferir(pesoPreenchido(), ir); else if (k === 'rn') mcLembrar(ir); else ir();
 }
 window.addEventListener('keydown', e => { if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || (e.key || '').toLowerCase() !== 'p' || telaAtual !== 'folhas' || !$('modal').hidden || !window.jspdf) return; e.preventDefault(); imprimirFolha(); }, true);
 function nomeArq(base) { return base + '_' + stamp() + '.pdf'; }
@@ -336,11 +366,12 @@ $('baixar').addEventListener('click', async () => {
   const doc = gerarPdf([F], $('fOri').value); if (!doc) return;
   const nomes = { nf: 'FOLHA_SEPARACAO_COM_NF', id: 'IDENTIFICACAO_TURNO_' + (S.turno || '').split('-').reverse().join('-'), sep: 'FOLHA_DE_SEPARACAO', bal: 'FOLHA_DA_BALANCA', tara: 'FOLHA_DE_TARA', emp: 'EMPILHADOR', ep: 'EMPILHADOR_PALLETS', res: 'RESUMO_DO_DIA', peso: 'PESAGEM', nao: 'NAO_SEPARAR', mc: 'MEMORIA_CALCULO', rn: 'RESUMO_PARA_NOTA' };
   const baixar = async () => { if (await baixarArquivo(nomeArq((nomes[k] || FOLHAS[k].nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\W+/g, '_').replace(/_+$/, '').toUpperCase()) + (lj !== '*' ? '_LOJA_' + lj : '') + ($('fOri').value === 'l' && FOLHAS[k].ori !== 'l' ? '_paisagem' : $('fOri').value === 'p' && FOLHAS[k].ori !== 'p' ? '_retrato' : '')), doc.output('arraybuffer')) && k === 'mc' && lj === '*') { marcarMemoria(); } };
-  if (k === 'mc' || (k === 'rn' && temNegativo())) mcConferir(pesoPreenchido(), baixar); else await baixar();
+  if (k === 'mc' || (k === 'rn' && temNegativo())) mcConferir(pesoPreenchido(), baixar); else if (k === 'rn') mcLembrar(baixar); else await baixar();
 });
 $('baixarId').addEventListener('click', async () => { const doc = gerarPdf([FOLHAS.id.fazer()], oriFolha('id')); if (doc) await baixarArquivo(nomeArq('IDENTIFICACAO_TURNO_' + (S.turno || '').split('-').reverse().join('-')), doc.output('arraybuffer')); });
 $('baixarDia').addEventListener('click', async () => {
   if (!S.recs.length) { aviso('Nada para gerar ainda.', 'bad'); return; }
   const L = ['res', 'peso', 'emp', 'ep', 'nao'].map(k => FOLHAS[k].fazer()).filter(F => F.blocos.length && !F.blocos.every(b => !b.rows.length));
-  const doc = gerarPdf(L, 'l'); if (doc) await baixarArquivo(nomeArq('SEPARACAO_DO_DIA'), doc.output('arraybuffer'));
+  const doc = gerarPdf(L, 'l'); if (!doc) return;
+  const FO = ficouDeFora('emp'); if (await baixarArquivo(nomeArq('SEPARACAO_DO_DIA'), doc.output('arraybuffer')) && FO.length) aviso('PDF do dia salvo. Ficou de fora: ' + foraMotivos(FO) + '. Veja na Triagem.', 'bad');   // F-148
 });

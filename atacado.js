@@ -126,7 +126,8 @@ $('v-atacado').addEventListener('change', async e => {
   if (!t.dataset.af || !t.dataset.p) return; const { A, p } = atacItem(t), l = t.dataset.al;
   if (t.dataset.af === 'cx') { const v = numQ(t.value); if (!vaz(s_(t.value).trim()) && !(v !== '' && v >= 0 && Number.isInteger(v * 2))) { aviso('Caixas: número inteiro ou meia caixa (ex.: 12 ou 1,5). O número de antes continua.', 'bad'); desenhar(); return; } p.cx[l] = v === '' ? 0 : v; }   // F-062 (20/12)
   else if (t.dataset.af === 'sel') { if (t.checked) delete p.fora[l]; else p.fora[l] = 1; marcarQuem('af|' + t.dataset.p + '|' + t.dataset.k + '|' + l, !t.checked); }
-  else if (t.dataset.af === 'cod') { const novo = cod_(t.value); if (!novo) { desenhar(); return; } const daPre = codsDaPre(), vel = S.dec[codDoAtac(p.cod, daPre)], k = codDoAtac(novo, daPre); if (vel && !S.dec[k]) S.dec[k] = vel; p.cod = novo;
+  else if (t.dataset.af === 'cod') { const novo = cod_(t.value); if (!novo) { desenhar(); return; } const daPre = codsDaPre(), vel = S.dec[codDoAtac(p.cod, daPre)], k = codDoAtac(novo, daPre); if (vel && !S.dec[k]) S.dec[k] = JSON.parse(JSON.stringify(vel));   // cópia: no mesmo objeto, mudar um código mudava o outro (F-584)
+    p.cod = novo;
     if (daPre.has(novo)) aviso('Já existe um produto com o código ' + novo + ' na pré de hoje (' + naPre(novo) + '). O do atacado fica separado: confira se o código está certo.', 'bad'); }
   atacAplicar(A.pedido); desenhar();
 });

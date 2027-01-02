@@ -52,8 +52,8 @@ async function bkCopiaDia() {
   return txt;
 }
 /** Cópia antes de uma mudança grande. Chamar ANTES de mexer em S/M. */
-async function copiaAntes(motivo) {
-  try { salvarJa(); const txt = await bkConteudoA(); await bkTx('copias', 'readwrite', st => st.put({ id: 'antes-' + Date.now(), tipo: 'antes', em: new Date().toISOString(), motivo: 'Antes de: ' + motivo, tam: txt.length, txt, n: bkPesoTurno(), turno: S.turno })); }
+async function copiaAntes(motivo, comTurnos) {
+  try { salvarJa(); const txt = comTurnos && typeof turnosLer === 'function' ? await segEnvelope(S, M, await turnosLer()) : await bkConteudoA(); await bkTx('copias', 'readwrite', st => st.put({ id: 'antes-' + Date.now(), tipo: 'antes', em: new Date().toISOString(), motivo: 'Antes de: ' + motivo, tam: txt.length, txt, n: bkPesoTurno(), turno: S.turno })); }
   catch (e) { console.warn('Cópia antes de ' + motivo + ' falhou:', e); }
 }
 /** Lista sem o conteúdo (mais recente primeiro). */
@@ -160,7 +160,7 @@ async function bkEspaco() {
 async function bkRestaurar(id) {
   const c = await bkPegar(id); if (!c) { aviso('Cópia não encontrada.', 'bad'); return; }
   janela('Restaurar a cópia de ' + bkQuando(c.em) + '?', '<p>Substitui o dia e os cadastros deste navegador por essa cópia (' + esc(c.motivo) + ').</p><p class="hint">Antes, o app guarda uma cópia do estado atual — dá para voltar.</p>',
-    [['Restaurar', 'pri', async () => { let j; try { j = await segAbrirBackup(c.txt); await segUsarLogin(j); } catch (er) { if (er.message !== 'cancelado') aviso('Não consegui abrir a cópia: ' + er.message, 'bad'); return; } await copiaAntes('restaurar cópia de ' + bkQuando(c.em)); S = j.dia; M = j.cad; M.bkIgnorar = new Date().toISOString(); mudou(); undoZerar(); desenhar(); aviso('Cópia restaurada.'); }], ['Cancelar', '', null]], 1);   // F-093: abre no Cancelar
+    [['Restaurar', 'pri', () => lendo((async () => { let j; try { j = await segAbrirBackup(c.txt); await segUsarLogin(j); } catch (er) { if (er.message !== 'cancelado') aviso('Não consegui abrir a cópia: ' + er.message, 'bad'); return; } await copiaAntes('restaurar cópia de ' + bkQuando(c.em)); if (typeof nuvemSoltar === 'function') await nuvemSoltar('aqui'); S = j.dia; M = j.cad; if (j.turnos && typeof turnosJuntar === 'function') await turnosJuntar(j.turnos); M.bkIgnorar = new Date().toISOString(); mudou(); undoZerar(); desenhar(); aviso('Cópia restaurada.'); })())], ['Cancelar', '', null]], 1);   // F-093: abre no Cancelar
 }
 
 document.addEventListener('click', async e => {
@@ -176,21 +176,32 @@ document.addEventListener('click', async e => {
 /* ---------- vigia ao abrir: o turno sumiu? (PC desligou, navegador limpou, banco corrompido) ---------- */
 let bkVigiaOk = false, bkLimpo = 0, bkEspera = false;   // bkEspera: a pergunta "O turno anterior não está no app" está na fila ou na tela
 /** Acha a cópia mais nova que tem mais do turno do que o app abriu. Só olha as últimas 36 h. */
-async function bkTurnoPerdido() {
+async function bkTurnoPerdido(pula) {
   const L = await bkListar(), agora = Date.now(), n = bkPesoTurno();
   const ign = Date.parse((M && M.bkIgnorar) || '') || 0, criado = Number(S && S.criado) || 0;
-  return L.find(c => { const em = Date.parse(c.em);
+  return L.find(c => { const em = Date.parse(c.em); if (pula && pula.includes(c.id)) return false;
     if (!(c.n > 0) || agora - em > 36 * 3600e3 || em <= ign || /^Antes de: (Novo dia|restaurar|recuperar|começar)/.test(c.motivo || '')) return false;
     if (SALVO_EM > em) return false;   // o que abriu é mais novo que a cópia: se tem menos coisa, foi a pessoa que tirou (F-446, 26/12)
     if (criado > em) return false;   // o turno de agora foi aberto (Novo dia) depois dessa cópia, mesmo que seja na mesma data: não sumiu nada
     return n === 0 || (SALVO_EM > 0 && c.turno === S.turno && n < c.n * 0.6); }) || null;
+}
+/** A cópia é de um turno que já foi fechado (em outro PC, com a nuvem) e está no Histórico? Então ele não sumiu, e recuperar traria de volta
+    um turno fechado por cima do novo (27/12). O que este PC tinha a mais do que a versão do Histórico é guardado lá também. */
+async function bkTurnoFechado(c) {
+  if (!c.turno || typeof turnosLer !== 'function' || typeof nuvemGuardarTurno !== 'function') return false;
+  const L = (await turnosLer()).filter(x => x.turno === c.turno && x.S); if (!L.length) return false;
+  const o = JSON.parse((await bkPegar(c.id)).txt); if (o.enc && !(SEG.on && SEG.meta && o.seg && o.seg.id === SEG.meta.id)) return false;   // cópia de outro login: abriria um pedido de senha
+  const d = (await segAbrirBackup(o)).dia, q = Number(d && d.criado) || 0;
+  const eu = Number(S && S.criado) || 0; if (!q || !eu || eu === q || !L.some(x => Number(x.S.criado) === q)) return false;   // 0 = o app abriu sem turno: aí pergunta. Não compara horas: o relógio do PC pode ter sido acertado para trás
+  if (!L.some(x => jtIgual(x.S, d))) { await nuvemGuardarTurno(d); aviso('O turno de ' + br(c.turno) + ' foi fechado em outro PC. Guardei a versão deste PC no Histórico de dias.', 'bad'); }
+  return true;
 }
 /** Chamado pelo início do app, com os dados já carregados (F-345, 26/12: antes rodava cedo demais e nunca achava nada).
     Só termina quando a pessoa responde: a pergunta do turno vem depois. */
 async function bkVigia() {
   if (window.NOX_NS || (typeof emModoTV === 'function' && emModoTV())) { bkVigiaOk = true; return; }
   bkEspera = true;
-  let c = null; try { c = await bkTurnoPerdido(); } catch (e) { console.warn('Vigia do backup:', e); }
+  let c = null; const vistos = []; try { while ((c = await bkTurnoPerdido(vistos)) && await bkTurnoFechado(c).catch(e => { console.warn('Vigia do backup:', e); return false; })) vistos.push(c.id); } catch (e) { console.warn('Vigia do backup:', e); }
   if (c) { bkVigiaOk = false; await new Promise(ok => quandoLivre(() => bkOferecer(c, ok))); return; }
   bkVigiaOk = true; bkEspera = false; bkAgendar();
 }
@@ -199,8 +210,8 @@ function bkOferecer(c, pronto) {
   const olho = setInterval(() => { if (andando || !bkEspera) clearInterval(olho); else if ($('modal').hidden) { clearInterval(olho); fim(); } }, 400);   // fechou com Esc: segue sem recuperar, e a cópia antiga fica guardada
   janela('O turno anterior não está no app', '<p>Achei uma cópia de <b>' + bkQuando(c.em) + '</b>' + (c.turno ? ' do turno <b>' + br(c.turno) + '</b>' : '') + ' com <b>' + c.n + ' registros</b> (pedidos, pesagem, conferências). O app abriu com ' + (bkPesoTurno() ? bkPesoTurno() + ' registros' : 'o turno vazio') + '.</p>' +
     '<p class="hint">Isso acontece quando o PC desliga de repente ou o navegador apaga os dados. Recuperar traz o turno e os cadastros dessa cópia (antes, o app guarda o estado de agora — dá para voltar em Cadastros → Backup). Esc só fecha por agora: se nada mudar no turno, o app pergunta de novo ao abrir.</p>',
-    [['Recuperar o turno', 'pri', async () => { andando = true; fecharJanela(); let j; try { j = await segAbrirBackup((await bkPegar(c.id)).txt); await segUsarLogin(j); } catch (er) { if (er.message !== 'cancelado') aviso('Não consegui abrir a cópia: ' + er.message, 'bad'); fim(); return; }
-        await copiaAntes('recuperar o turno de ' + bkQuando(c.em)); S = j.dia; M = j.cad; ['peso', 'emp', 'fs', 'dec'].forEach(k => { if (!S[k]) S[k] = {}; }); mudou(); undoZerar(); salvarJa(); desenhar(); aviso('Turno recuperado da cópia de ' + bkQuando(c.em) + '.'); fim(); }],
+    [['Recuperar o turno', 'pri', () => lendo((async () => { andando = true; fecharJanela(); let j; try { j = await segAbrirBackup((await bkPegar(c.id)).txt); await segUsarLogin(j); } catch (er) { if (er.message !== 'cancelado') aviso('Não consegui abrir a cópia: ' + er.message, 'bad'); fim(); return; }
+        await copiaAntes('recuperar o turno de ' + bkQuando(c.em)); if (typeof nuvemSoltar === 'function') await nuvemSoltar('aqui'); S = j.dia; M = j.cad; ['peso', 'emp', 'fs', 'dec'].forEach(k => { if (!S[k]) S[k] = {}; }); mudou(); undoZerar(); salvarJa(); desenhar(); aviso('Turno recuperado da cópia de ' + bkQuando(c.em) + '.'); fim(); })())],
      ['Começar sem recuperar', '', () => { andando = true; fecharJanela(); M.bkIgnorar = c.em; salvar(); copiaAntes('começar sem recuperar (a cópia de ' + bkQuando(c.em) + ' continua na lista)').then(fim); }]]);
 }
 
