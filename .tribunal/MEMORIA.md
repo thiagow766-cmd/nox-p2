@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 21:39 · app v0.29.46 · ciclo 2 · 644 achado(s), 58 decisão(ões), 933 teste(s) salvos
+Atualizada em 01/01/2027, 21:50 · app v0.29.46 · ciclo 2 · 644 achado(s), 58 decisão(ões), 937 teste(s) salvos
 
 ## Onde paramos
 
@@ -1690,6 +1690,10 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-931 | Pesagem | Juiz: depois de atualizar, o cursor volta ao campo em que a pessoa estava | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-trava-cursor-volta-ao-campo.json |
 | T-932 | Segurança e login | Juiz: versão nova sai com a senha pela metade | passou | válido | C2-R02 | .tribunal/cenarios/C2-R02/juiz-trava-senha-pela-metade.json |
 | T-933 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a versão nova não chega, os dois PCs lançam sem nuvem e depois atualizam | passou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/juiz-trava-versao-que-nao-chega.json |
+| T-934 | - | Backup de ontem pelo botão Restaurar, com internet: o turno da equipe não volta | passou | - | - | .tribunal/cenarios/v0.29.47/backup-de-ontem-restaurar-com-internet.json |
+| T-935 | - | Backup de ontem pelo botão Restaurar, sem internet: o turno da equipe não volta | passou | - | - | .tribunal/cenarios/v0.29.47/backup-de-ontem-restaurar-sem-internet.json |
+| T-936 | - | Fora da pré: item que a loja já tem pergunta antes | passou | - | - | .tribunal/cenarios/v0.29.47/fora-da-pre-repetido.json |
+| T-937 | - | Meus pontos: o separador vê só os dele | passou | - | - | .tribunal/cenarios/v0.29.47/meus-pontos-so-os-dele.json |
 
 ## Teclado por tela (nota 0 a 5)
 

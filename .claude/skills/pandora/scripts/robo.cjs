@@ -543,9 +543,9 @@ async function vendor() {
 }
 
 /* ---------------- regressão: roda de novo os testes guardados na memória ---------------- */
-/** Roteiro com vários computadores (lista `pcs`): roda no modo equipe, com os PCs "velha" no app publicado. */
+/** Roteiro com vários computadores (lista `pcs`): roda no modo equipe. Os PCs "velha" usam a v0.29.45.2, a última sem junção nem trava de versão: é para ela que esses roteiros foram escritos. --velha publicada troca. */
 function rodarEquipe(f) {
-  const r = require('child_process').spawnSync(process.execPath, [__filename, 'equipe', f, '--velha', 'publicada'], { cwd: RAIZ, encoding: 'utf8', timeout: 420000, maxBuffer: 1 << 26 }), txt = (r.stdout || '') + (r.stderr || '');
+  const r = require('child_process').spawnSync(process.execPath, [__filename, 'equipe', f, '--velha', OPT.velha || 'v0.29.45.2'], { cwd: RAIZ, encoding: 'utf8', timeout: 420000, maxBuffer: 1 << 26 }), txt = (r.stdout || '') + (r.stderr || '');
   const m = /^(PASSOU|FALHOU)/m.exec(txt), g = /^Rastro: (.+)$/m.exec(txt); if (!m) throw new Error((/erro: .*/.exec(txt) || ['o roteiro da equipe não terminou'])[0]);
   return { resultado: m[1], problemas: txt.split('\n').filter(x => x.includes('❌')).map(x => x.trim().slice(0, 300)), pasta: g ? path.dirname(g[1].trim()) : '' };
 }

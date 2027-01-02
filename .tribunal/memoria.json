@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-02T00:39:42.443Z",
+ "atualizado": "2027-01-02T00:50:40.943Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -80509,6 +80509,98 @@
     "obs": "b5490cb: 1 de 1. Ressalva: o arquivo que não chega é simulado na página, e os lançamentos entram pelas funções do app."
    },
    "atualizado": "2027-01-01T22:54:28.771Z"
+  },
+  {
+   "id": "T-934",
+   "nome": "Backup de ontem pelo botão Restaurar, com internet: o turno da equipe não volta",
+   "tela": null,
+   "cenario": ".tribunal/cenarios/v0.29.47/backup-de-ontem-restaurar-com-internet.json",
+   "criado": "2027-01-02T00:50:40.684Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T00:50:40.684Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "escrito com o conserto (v0.29.47); falta o Juiz"
+    }
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "escrito com o conserto (v0.29.47); falta o Juiz"
+   },
+   "atualizado": "2027-01-02T00:50:40.684Z"
+  },
+  {
+   "id": "T-935",
+   "nome": "Backup de ontem pelo botão Restaurar, sem internet: o turno da equipe não volta",
+   "tela": null,
+   "cenario": ".tribunal/cenarios/v0.29.47/backup-de-ontem-restaurar-sem-internet.json",
+   "criado": "2027-01-02T00:50:40.768Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T00:50:40.768Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "escrito com o conserto (v0.29.47); falta o Juiz"
+    }
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "escrito com o conserto (v0.29.47); falta o Juiz"
+   },
+   "atualizado": "2027-01-02T00:50:40.768Z"
+  },
+  {
+   "id": "T-936",
+   "nome": "Fora da pré: item que a loja já tem pergunta antes",
+   "tela": null,
+   "cenario": ".tribunal/cenarios/v0.29.47/fora-da-pre-repetido.json",
+   "criado": "2027-01-02T00:50:40.858Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T00:50:40.858Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "escrito com o conserto (v0.29.47); falta o Juiz"
+    }
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "escrito com o conserto (v0.29.47); falta o Juiz"
+   },
+   "atualizado": "2027-01-02T00:50:40.858Z"
+  },
+  {
+   "id": "T-937",
+   "nome": "Meus pontos: o separador vê só os dele",
+   "tela": null,
+   "cenario": ".tribunal/cenarios/v0.29.47/meus-pontos-so-os-dele.json",
+   "criado": "2027-01-02T00:50:40.942Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T00:50:40.942Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": null,
+     "obs": "escrito com o conserto (v0.29.47); falta o Juiz"
+    }
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": null,
+    "obs": "escrito com o conserto (v0.29.47); falta o Juiz"
+   },
+   "atualizado": "2027-01-02T00:50:40.942Z"
   }
  ],
  "teclado": {

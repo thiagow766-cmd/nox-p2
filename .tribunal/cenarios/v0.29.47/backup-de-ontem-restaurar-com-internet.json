@@ -1,0 +1,141 @@
+{
+ "nome": "Backup de ontem pelo botão Restaurar, com internet",
+ "objetivo": "Restaurar o backup de ontem num PC, pelo botão, com a equipe no turno de hoje: o turno aberto da equipe não volta para ontem e nada some",
+ "inicio": "2026-12-14T20:00:00-03:00",
+ "ritmo": 1,
+ "pcs": {
+  "sala": {},
+  "doca": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 50.5
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "doca",
+   "faz": "baixarBackup",
+   "nota": "o backup de ontem, no pendrive"
+  },
+  {
+   "faz": "passar",
+   "horas": 24
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 140.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(async()=>{await nuvemPuxar();return S.turno==='2026-12-15'})()",
+   "espera": 8000,
+   "nota": "a doca (velha) já viu o turno 15"
+  },
+  {
+   "pc": "doca",
+   "faz": "recarregar",
+   "quem": "CHEFE",
+   "nota": "passou um dia: a pessoa entra de novo"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "doca",
+   "faz": "restaurar",
+   "baixado": "doca",
+   "quem": "CHEFE",
+   "nota": "Cadastros, Backup, Restaurar: o de ontem"
+  },
+  {
+   "faz": "esperar",
+   "ms": 2500
+  },
+  {
+   "pc": "doca",
+   "faz": "foto",
+   "nome": "restaurou"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 3,
+   "valor": 77.7
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "faz": "esperar",
+   "ms": 9000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v='turno='+S.turno+' linhas='+S.recs.length+' L1='+(S.peso.L1||{}).H+' L3='+(S.peso.L3||{}).H;if(S.turno!=='2026-12-15'||(S.peso.L1||{}).H!==140.5||(S.peso.L3||{}).H!==77.7)throw new Error('VEIO '+v+' AVISOS: '+window.__avisos.slice(-3).join(' // '));return true})()",
+   "nota": "o turno 15 continua na tela da sala"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v='turno='+S.turno+' linhas='+S.recs.length+' L1='+(S.peso.L1||{}).H+' L3='+(S.peso.L3||{}).H;if(S.turno!=='2026-12-15'||(S.peso.L1||{}).H!==140.5||(S.peso.L3||{}).H!==77.7)throw new Error('VEIO '+v+' AVISOS: '+window.__avisos.slice(-3).join(' // '));return true})()",
+   "nota": "e a doca fica nele"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}
