@@ -1,0 +1,491 @@
+{
+ "nome": "Juiz: login com nome igual ao da equipe marcado como ninguém",
+ "objetivo": "D-058: o login RAMIRO é de outra pessoa. O administrador escolhe ninguém pelo teclado; sem recarregar, nos quatro períodos, na busca e depois do F5, ele não vê nome nem número. A escolha chega aos outros PCs, não se perde quando outro administrador mexe junto e pode ser desfeita.",
+ "pcs": {
+  "sala": {},
+  "doca": {},
+  "fone": {},
+  "casa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "RAMIRO",
+   "cargo": "separacao"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "DOCA 2",
+   "cargo": "separacao"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((S.colab={'1':'RAMIRO, IRIS','2':'IRIS','3':'RAMIRO'},mudou(),desenhar(),true));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "RAMIRO e IRIS separam"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "RAMIRO"
+  },
+  {
+   "pc": "fone",
+   "faz": "entrarPelaNuvem",
+   "quem": "DOCA 2"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "meuspontos"
+  },
+  {
+   "pc": "fone",
+   "faz": "tela",
+   "tela": "meuspontos"
+  },
+  {
+   "faz": "esperar",
+   "ms": 800
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=(telaAtual==='meuspontos'&&!!$('mpTab')&&/<h2[^>]*>RAMIRO</.test($('v-meuspontos').innerHTML)||$('v-meuspontos').textContent.replace(/\\s+/g,' ').slice(0,260));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "o login RAMIRO é ligado sozinho pelo nome igual"
+  },
+  {
+   "pc": "fone",
+   "faz": "conferir",
+   "js": "(()=>{const v=(telaAtual==='meuspontos'&&!$('mpTab')&&!document.querySelector('#v-meuspontos .kpi')&&/não está ligado a um nome da equipe/.test($('v-meuspontos').textContent)&&!/IRIS|SEVERO|CHEFE/.test($('v-meuspontos').textContent)||$('v-meuspontos').textContent.replace(/\\s+/g,' ').slice(0,260));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "DOCA 2 ainda não é ninguém"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "seguranca"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((segAba='pessoas',desenhar(),true));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "aba Pessoas"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(JSON.stringify([...document.querySelector('#v-seguranca [data-seq=\"'+SEG.meta.usuarios.find(u=>u.nome==='RAMIRO').id+'\"]').options].map(o=>o.textContent))===JSON.stringify(['RAMIRO','ninguém','IRIS','CELINA','ODAIR','SEVERO','KLEBER'])||JSON.stringify([...document.querySelector('#v-seguranca [data-seq=\"'+SEG.meta.usuarios.find(u=>u.nome==='RAMIRO').id+'\"]').options].map(o=>o.textContent)));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "a lista de quem tem nome igual traz ninguém"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(![...document.querySelector('#v-seguranca [data-seq=\"'+SEG.meta.usuarios.find(u=>u.nome==='DOCA 2').id+'\"]').options].some(o=>o.textContent==='ninguém')&&document.querySelector('#v-seguranca [data-seq=\"'+SEG.meta.usuarios.find(u=>u.nome==='DOCA 2').id+'\"]').options[0].textContent==='sem ligação');if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "quem não tem nome igual já tem sem ligação"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "seguranca"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((segAba='pessoas',desenhar(),true));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "aba Pessoas"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((document.querySelector('#v-seguranca [data-seq=\"'+SEG.meta.usuarios.find(u=>u.nome==='RAMIRO').id+'\"]').focus(),true));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "cursor em Na equipe de RAMIRO"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "nin"
+  },
+  {
+   "faz": "esperar",
+   "ms": 400
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "faz": "esperar",
+   "ms": 500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(SEG.meta.usuarios.find(u=>u.nome==='RAMIRO').eq==='-'||'eq '+SEG.meta.usuarios.find(u=>u.nome==='RAMIRO').eq);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "escolhido pelo teclado"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(document.querySelector('#v-seguranca [data-seq=\"'+SEG.meta.usuarios.find(u=>u.nome==='RAMIRO').id+'\"]').selectedOptions[0].textContent==='ninguém');if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "a lista mostra ninguém"
+  },
+  {
+   "pc": "sala",
+   "faz": "foto",
+   "nome": "sala-na-equipe"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "seguranca"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((segAba='pessoas',desenhar(),true));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "aba Pessoas"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((document.querySelector('#v-seguranca [data-seq=\"'+SEG.meta.usuarios.find(u=>u.nome==='DOCA 2').id+'\"]').focus(),true));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "cursor em Na equipe de DOCA 2"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "ram"
+  },
+  {
+   "faz": "esperar",
+   "ms": 400
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "faz": "esperar",
+   "ms": 500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(SEG.meta.usuarios.find(u=>u.nome==='DOCA 2').eq==='RAMIRO'||'eq '+SEG.meta.usuarios.find(u=>u.nome==='DOCA 2').eq);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "o RAMIRO de verdade usa o login DOCA 2"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=(telaAtual==='meuspontos'&&!$('mpTab')&&!document.querySelector('#v-meuspontos .kpi')&&/não está ligado a um nome da equipe/.test($('v-meuspontos').textContent)&&!/IRIS|SEVERO|CHEFE/.test($('v-meuspontos').textContent)||$('v-meuspontos').textContent.replace(/\\s+/g,' ').slice(0,260));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "sem recarregar: o login RAMIRO não vê mais ninguém"
+  },
+  {
+   "pc": "doca",
+   "faz": "foto",
+   "nome": "doca-ninguem"
+  },
+  {
+   "pc": "fone",
+   "faz": "conferir",
+   "js": "(()=>{const v=(telaAtual==='meuspontos'&&!!$('mpTab')&&/<h2[^>]*>RAMIRO</.test($('v-meuspontos').innerHTML)||$('v-meuspontos').textContent.replace(/\\s+/g,' ').slice(0,260));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "DOCA 2 vê o RAMIRO"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=((()=>{const r=[];['dia','semana','mes','ano'].forEach(x=>{document.querySelector('[data-mpk=\"'+x+'\"]').click();r.push(telaAtual==='meuspontos'&&!$('mpTab')&&!document.querySelector('#v-meuspontos .kpi')&&/não está ligado a um nome da equipe/.test($('v-meuspontos').textContent)&&!/IRIS|SEVERO|CHEFE/.test($('v-meuspontos').textContent))});mpDetalhe(S.turno);return r.every(Boolean)&&$('modal').hidden||JSON.stringify(r)})());if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "nos quatro períodos, e o detalhe não abre"
+  },
+  {
+   "pc": "doca",
+   "faz": "tecla",
+   "tecla": "Control+k"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "doca",
+   "faz": "digitar",
+   "texto": "ramiro"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=(/Nada encontrado/.test($('qkLista').textContent)||$('qkLista').textContent.slice(0,200));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "a busca não acha a pessoa"
+  },
+  {
+   "pc": "doca",
+   "faz": "tecla",
+   "tecla": "Escape"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "doca",
+   "faz": "recarregar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 600
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "meuspontos"
+  },
+  {
+   "faz": "esperar",
+   "ms": 500
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=(telaAtual==='meuspontos'&&!$('mpTab')&&!document.querySelector('#v-meuspontos .kpi')&&/não está ligado a um nome da equipe/.test($('v-meuspontos').textContent)&&!/IRIS|SEVERO|CHEFE/.test($('v-meuspontos').textContent)||$('v-meuspontos').textContent.replace(/\\s+/g,' ').slice(0,260));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "depois do F5"
+  },
+  {
+   "pc": "casa",
+   "faz": "tela",
+   "tela": "seguranca"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "(()=>{const v=((segAba='pessoas',desenhar(),true));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "aba Pessoas"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "(()=>{const v=(document.querySelector('#v-seguranca [data-seq=\"'+SEG.meta.usuarios.find(u=>u.nome==='RAMIRO').id+'\"]').selectedOptions[0].textContent==='ninguém'&&document.querySelector('#v-seguranca [data-seq=\"'+SEG.meta.usuarios.find(u=>u.nome==='DOCA 2').id+'\"]').selectedOptions[0].textContent==='RAMIRO');if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "o outro PC do administrador mostra a escolha"
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "criarPessoa",
+     "nome": "NEUSA",
+     "cargo": "conferente"
+    },
+    {
+     "pc": "casa",
+     "faz": "conferir",
+     "js": "(()=>{const v=((()=>{const e=document.querySelector('#v-seguranca [data-seq=\"'+SEG.meta.usuarios.find(u=>u.nome==='DOCA 2').id+'\"]');e.value='IRIS';e.dispatchEvent(new Event('change',{bubbles:true}));return true})());if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+     "nota": "a casa troca DOCA 2 para IRIS"
+    }
+   ]
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(SEG.meta.usuarios.find(u=>u.nome==='RAMIRO').eq==='-'&&SEG.meta.usuarios.find(u=>u.nome==='DOCA 2').eq==='IRIS'&&!!SEG.meta.usuarios.find(u=>u.nome==='NEUSA')||JSON.stringify(SEG.meta.usuarios.map(u=>[u.nome,u.eq])));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "as três mudanças ficaram"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "(()=>{const v=(SEG.meta.usuarios.find(u=>u.nome==='RAMIRO').eq==='-'&&SEG.meta.usuarios.find(u=>u.nome==='DOCA 2').eq==='IRIS'&&!!SEG.meta.usuarios.find(u=>u.nome==='NEUSA')||JSON.stringify(SEG.meta.usuarios.map(u=>[u.nome,u.eq])));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "as três mudanças ficaram"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=(SEG.meta.usuarios.find(u=>u.nome==='RAMIRO').eq==='-'&&SEG.meta.usuarios.find(u=>u.nome==='DOCA 2').eq==='IRIS'&&!!SEG.meta.usuarios.find(u=>u.nome==='NEUSA')||JSON.stringify(SEG.meta.usuarios.map(u=>[u.nome,u.eq])));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "as três mudanças ficaram"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "seguranca"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((segAba='pessoas',desenhar(),true));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "aba Pessoas"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((document.querySelector('#v-seguranca [data-seq=\"'+SEG.meta.usuarios.find(u=>u.nome==='RAMIRO').id+'\"]').focus(),true));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "cursor em Na equipe de RAMIRO"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "ram"
+  },
+  {
+   "faz": "esperar",
+   "ms": 400
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "faz": "esperar",
+   "ms": 500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(!(SEG.meta.usuarios.find(u=>u.nome==='RAMIRO').eq)||'eq '+SEG.meta.usuarios.find(u=>u.nome==='RAMIRO').eq);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "de volta ao nome igual"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=(telaAtual==='meuspontos'&&!$('mpTab')&&!document.querySelector('#v-meuspontos .kpi')&&/não está ligado a um nome da equipe/.test($('v-meuspontos').textContent)&&!/IRIS|SEVERO|CHEFE/.test($('v-meuspontos').textContent)||$('v-meuspontos').textContent.replace(/\\s+/g,' ').slice(0,260));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "sem internet ainda não chegou"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=(telaAtual==='meuspontos'&&!!$('mpTab')&&/<h2[^>]*>RAMIRO</.test($('v-meuspontos').innerHTML)||$('v-meuspontos').textContent.replace(/\\s+/g,' ').slice(0,260));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "com a internet, volta a ver os pontos dele"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(/ligado a RAMIRO na equipe/.test(JSON.stringify(SEG.meta.log||SEG.log||''))&&/RAMIRO sem ligação na equipe/.test(JSON.stringify(SEG.meta.log||SEG.log||''))||JSON.stringify(SEG.meta.log||SEG.log||'').slice(-300));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "o registro diz o que foi feito"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ],
+ "equipe": [
+  "RAMIRO",
+  "IRIS",
+  "CELINA",
+  "ODAIR",
+  "SEVERO",
+  "KLEBER"
+ ]
+}

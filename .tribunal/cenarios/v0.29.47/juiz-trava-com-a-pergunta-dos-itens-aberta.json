@@ -1,0 +1,368 @@
+{
+ "nome": "Juiz: a tela trava (sozinha e com Alt+L) com 50 digitado na célula",
+ "objetivo": "F-529: com a pergunta aberta, ou com o 50 ainda no campo, travar não pode deixar o 5 de 50 nem trocar os 9 certos. Depois da senha e no outro PC a célula é a de antes. focar leva ao campo: a navegação até lá não é o que se testa.",
+ "pcs": {
+  "sala": {},
+  "doca": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "ODAIR",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 6,
+   "campo": "sep",
+   "valor": "RAMIRO 9"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "ODAIR"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 400
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((expData=S.turno,expAba='dia',desenhar(),true));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": ""
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((expSel={l:'6',k:'sep'},atualizarDia(),desenharPainel(),true));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "célula do Separador da loja 6 aberta"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#pnL [data-pq='RAMIRO']"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Control+a"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "50"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(!$('modal').hidden&&/Mais itens do que a loja pediu/.test($('mbox').textContent)&&/50/.test($('mbox').textContent)||('janela '+$('modal').hidden+' '+$('mbox').textContent.slice(0,80)));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "a pergunta está aberta"
+  },
+  {
+   "faz": "passar",
+   "minutos": 31,
+   "entrar": false
+  },
+  {
+   "faz": "esperar",
+   "ms": 2500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(!!document.querySelector('#segTela:not([hidden])')||'não travou');if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "sem uso: travou sozinha com a pergunta aberta"
+  },
+  {
+   "pc": "sala",
+   "faz": "entrar",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrar",
+   "quem": "ODAIR"
+  },
+  {
+   "faz": "esperar",
+   "ms": 600
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((((expDia(S.turno)||{L:{}}).L['6']||{}).sep||'')==='RAMIRO 9'||(((expDia(S.turno)||{L:{}}).L['6']||{}).sep||''));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "travou sozinha: continua 9"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=($('modal').hidden);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "sem janela sobrando"
+  },
+  {
+   "pc": "sala",
+   "faz": "foto",
+   "nome": "sala-depois-da-senha"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 400
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((expData=S.turno,expAba='dia',desenhar(),true));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": ""
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((expSel={l:'6',k:'sep'},atualizarDia(),desenharPainel(),true));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "célula do Separador da loja 6 aberta"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#pnL [data-pq='RAMIRO']"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Control+a"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "50"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(!$('modal').hidden&&/Mais itens do que a loja pediu/.test($('mbox').textContent)&&/50/.test($('mbox').textContent)||('janela '+$('modal').hidden+' '+$('mbox').textContent.slice(0,80)));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "a pergunta está aberta"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Alt+l"
+  },
+  {
+   "faz": "esperar",
+   "ms": 2500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(!!document.querySelector('#segTela:not([hidden])')||'não travou');if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "Alt+L com a pergunta aberta"
+  },
+  {
+   "pc": "sala",
+   "faz": "entrar",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 600
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((((expDia(S.turno)||{L:{}}).L['6']||{}).sep||'')==='RAMIRO 9'||(((expDia(S.turno)||{L:{}}).L['6']||{}).sep||''));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "Alt+L: continua 9"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 400
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((expData=S.turno,expAba='dia',desenhar(),true));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": ""
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((expSel={l:'7',k:'sep'},atualizarDia(),desenharPainel(),true));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "célula do Separador da loja 7 aberta"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#pnL [data-pq='RAMIRO']"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Control+a"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "50"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "faz": "passar",
+   "minutos": 31,
+   "entrar": false
+  },
+  {
+   "faz": "esperar",
+   "ms": 2500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(!!document.querySelector('#segTela:not([hidden])')||'não travou');if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "travou com o cursor ainda no campo"
+  },
+  {
+   "pc": "sala",
+   "faz": "entrar",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrar",
+   "quem": "ODAIR"
+  },
+  {
+   "faz": "esperar",
+   "ms": 600
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((((expDia(S.turno)||{L:{}}).L['7']||{}).sep||'')===''||(((expDia(S.turno)||{L:{}}).L['7']||{}).sep||''));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "loja vazia continua vazia"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 500
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=((((expDia(S.turno)||{L:{}}).L['6']||{}).sep||'')==='RAMIRO 9'||(((expDia(S.turno)||{L:{}}).L['6']||{}).sep||''));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "no outro PC também"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=((((expDia(S.turno)||{L:{}}).L['7']||{}).sep||'')===''||(((expDia(S.turno)||{L:{}}).L['7']||{}).sep||''));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": ""
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ],
+ "equipe": [
+  "RAMIRO",
+  "IRIS",
+  "CELINA",
+  "ODAIR",
+  "SEVERO",
+  "KLEBER"
+ ]
+}

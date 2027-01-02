@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-02T01:05:59.281Z",
+ "atualizado": "2027-01-02T01:30:06.592Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -27264,11 +27264,11 @@
    "tela": "expedicao",
    "titulo": "Pontos por item: o app não compara os itens lançados com os do pedido; FIFO 50 numa loja de 13 itens dá 5 pontos, e o mesmo produto repetido como fora da pré dá mais 0,1 por vez",
    "severidade": "alta",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:44:19.503Z",
-   "atualizado": "2027-01-02T01:05:59.200Z",
+   "atualizado": "2027-01-02T01:30:05.243Z",
    "historico": [
     {
      "quando": "2026-12-31T20:44:19.503Z",
@@ -27305,6 +27305,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.47: o pedaço gravado (5 de 50) sai na hora em que o número passa do pedido; Esc e clique fora valem como Cancelar e não fecham o painel; cancelar no texto livre não apaga mais o que estava certo. Cenários: juiz-esc-na-pergunta-dos-itens e expedicao-mais-que-o-pedido"
+    },
+    {
+     "quando": "2027-01-02T01:30:05.243Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "v0.29.47 (436d460): com 9 certos na célula e 50 digitado, a célula continua em 9 depois de Esc, clique fora, F5, tela que trava sozinha e Alt+L, no PC e no outro (na 365e5b6 ficava 5 em todos). O que o colega grava na mesma célula não é desfeito: com o 50 no campo, com a pergunta aberta, com o campo parado 90 s e com o 5 já na nuvem. Confirmar por cima do colega: fica um dos dois, com aviso e em Conferir. Trocar para Grupos separados e sair com Esc também volta. Não cobre: o 5 chegou ao colega, ele gravou em cima dele e só depois a pessoa completou 50: fica RAMIRO 5 com o nome do colega, e o valor de antes vai para Conferir, como já era na v0.29.46."
     }
    ],
    "detalhe": "Loja 1 tem 9 unidades e 4 de peso. FIFO RAMIRO 1:50 entra sem aviso (só avisa acima de 500). BATATA PRE-FRITA, que já está na loja 1, entra duas vezes como item fora da pré com 1 caixa. O conferente sobe junto.",
@@ -31758,11 +31766,11 @@
    "tela": "separacao",
    "titulo": "Esc na pergunta do item fora da pré repetido fecha tudo e perde o que foi digitado",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": null,
    "criado": "2027-01-02T01:00:55.732Z",
-   "atualizado": "2027-01-02T01:05:59.281Z",
+   "atualizado": "2027-01-02T01:30:05.335Z",
    "historico": [
     {
      "quando": "2027-01-02T01:00:55.732Z",
@@ -31785,6 +31793,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.47: Esc vale como Cancelar na pergunta do item fora da pré e na dos pallets do ressuprimento. Cenários fora-da-pre-repetido e empilhador-60-pallets"
+    },
+    {
+     "quando": "2027-01-02T01:30:05.335Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "v0.29.47 (436d460): Esc e clique fora, com mouse de verdade, devolvem a janela com o que foi digitado, e a pergunta dos pallets devolve o número de antes. As outras janelas continuam como na v0.29.46, com o mesmo roteiro passando nas duas: Tirar linha do ressuprimento, divergência com texto (dois Esc ou dois cliques), formulário fora da pré e KG. A janela aberta logo depois não herda o Cancelar."
     }
    ],
    "detalhe": "Fora da pré: loja 1, um produto que a loja já tem, 4 caixas, Salvar. Na pergunta, Cancelar volta à janela com o que foi digitado; Esc fecha as duas e não diz nada.",
@@ -31792,6 +31808,72 @@
    "obtido": "Sem janela, sem item e sem aviso.",
    "evidencia": "1 de 1 na v0.29.47. Mesma causa do F-529: o Esc da janela não chama a função do botão Cancelar.",
    "sugestao": "Nas perguntas que têm o que devolver, Esc chama a função do Cancelar. Não testado."
+  },
+  {
+   "id": "F-621",
+   "tipo": "melhoria",
+   "tela": "expedicao",
+   "titulo": "Número acima do pedido, ainda não confirmado, some sem aviso quando a tela trava ou recarrega",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": null,
+   "criado": "2027-01-02T01:30:05.434Z",
+   "atualizado": "2027-01-02T01:30:05.539Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:30:05.434Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-02T01:30:05.539Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "v0.29.47 (436d460): reproduzido. Baixa: o número não tinha sido confirmado, a célula mostra o valor de antes e só acontece acima do pedido."
+    }
+   ],
+   "detalhe": "Loja 7 vazia: digitar 50 no campo do RAMIRO e deixar o PC parado até travar. Depois da senha a célula está vazia e nada é dito. Igual com F5 ou Alt+L, com a pergunta aberta ou com o cursor no campo.",
+   "esperado": "Dizer que o número não foi lançado.",
+   "obtido": "Célula como estava antes, sem aviso.",
+   "evidencia": ".tribunal/cenarios/v0.29.47/juiz-trava-com-a-pergunta-dos-itens-aberta.json: 1 de 1 em cada caminho, avisos vazios depois da senha.",
+   "sugestao": "Depois da senha ou do F5, um aviso curto: Loja 7: 50 em Separador não foi lançado, passa do pedido. Não testado."
+  },
+  {
+   "id": "F-622",
+   "tipo": "falha",
+   "tela": "separacao",
+   "titulo": "Item fora da pré: Esc com o cursor em Caixas ou Unidades dá erro de JavaScript",
+   "severidade": "baixa",
+   "status": "aberto",
+   "origem": "juiz",
+   "rodada": null,
+   "criado": "2027-01-02T01:30:05.635Z",
+   "atualizado": "2027-01-02T01:30:05.720Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:30:05.635Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-02T01:30:05.720Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "v0.29.47 (436d460): reproduzido 1 de 1 nas duas versões. Sem efeito para quem usa."
+    }
+   ],
+   "detalhe": "Separação, Item fora da pré, digitar 4 em Caixas e apertar Esc. A janela fecha certo, mas a conta das caixas roda com a janela já fechada.",
+   "esperado": "Fechar sem erro.",
+   "obtido": "Cannot read properties of null (reading 'value') em conta(), operacao.js. Nada é gravado e a pessoa não vê nada.",
+   "evidencia": "1 de 1 na v0.29.46 e na v0.29.47: já existia.",
+   "sugestao": "Em conta(), sair se $('fUc') não existe. Não testado."
   }
  ],
  "decisoes": [
@@ -80711,17 +80793,25 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "v0.29.47 (365e5b6): 1 de 1; falha na v0.29.46. Ressalva: não testa o Esc."
+    },
+    {
+     "quando": "2027-01-02T01:30:06.007Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.47 (436d460): 1 de 1; o Esc agora é testado."
     }
    ],
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "v0.29.47 (365e5b6): 1 de 1; falha na v0.29.46. Ressalva: não testa o Esc."
+    "juiz": "válido",
+    "obs": "v0.29.47 (436d460): 1 de 1; o Esc agora é testado."
    },
-   "atualizado": "2027-01-02T01:00:56.147Z",
+   "atualizado": "2027-01-02T01:30:06.007Z",
    "achados": [
-    "F-529"
+    "F-529",
+    "F-620"
    ]
   },
   {
@@ -80794,18 +80884,26 @@
      "resultado": "passou",
      "juiz": "válido",
      "obs": "v0.29.47 (365e5b6): 1 de 1; falha na v0.29.46."
+    },
+    {
+     "quando": "2027-01-02T01:30:06.088Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.47 (436d460): 1 de 1; o Esc agora é testado."
     }
    ],
    "achados": [
-    "F-528"
+    "F-528",
+    "F-620"
    ],
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
     "juiz": "válido",
-    "obs": "v0.29.47 (365e5b6): 1 de 1; falha na v0.29.46."
+    "obs": "v0.29.47 (436d460): 1 de 1; o Esc agora é testado."
    },
-   "atualizado": "2027-01-02T01:00:55.984Z"
+   "atualizado": "2027-01-02T01:30:06.088Z"
   },
   {
    "id": "T-940",
@@ -80820,6 +80918,13 @@
      "resultado": "passou",
      "juiz": "válido com ressalva",
      "obs": "v0.29.47 (365e5b6): 1 de 1; falha na v0.29.46. Ressalva: o Esc só é testado na caixa de texto, onde não há número pela metade."
+    },
+    {
+     "quando": "2027-01-02T01:30:05.911Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.47 (436d460): 1 de 1; o Esc agora é testado também no texto livre, e o 50 sem número pela metade."
     }
    ],
    "achados": [
@@ -80828,10 +80933,10 @@
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": "válido com ressalva",
-    "obs": "v0.29.47 (365e5b6): 1 de 1; falha na v0.29.46. Ressalva: o Esc só é testado na caixa de texto, onde não há número pela metade."
+    "juiz": "válido",
+    "obs": "v0.29.47 (436d460): 1 de 1; o Esc agora é testado também no texto livre, e o 50 sem número pela metade."
    },
-   "atualizado": "2027-01-02T01:00:56.066Z"
+   "atualizado": "2027-01-02T01:30:05.911Z"
   },
   {
    "id": "T-941",
@@ -80924,6 +81029,13 @@
      "resultado": "falhou",
      "juiz": "válido",
      "obs": "v0.29.47 (365e5b6): 2 de 2 falha; passa numa cópia com a sugestão. Chega a alguns campos com focar: prova a regra, não a navegação."
+    },
+    {
+     "quando": "2027-01-02T01:30:05.807Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.47 (436d460): 1 de 1; falhava na 365e5b6. Chega a alguns campos com focar: prova a regra, não a navegação."
     }
    ],
    "achados": [
@@ -80931,11 +81043,11 @@
    ],
    "ultimo": {
     "rodada": null,
-    "resultado": "falhou",
+    "resultado": "passou",
     "juiz": "válido",
-    "obs": "v0.29.47 (365e5b6): 2 de 2 falha; passa numa cópia com a sugestão. Chega a alguns campos com focar: prova a regra, não a navegação."
+    "obs": "v0.29.47 (436d460): 1 de 1; falhava na 365e5b6. Chega a alguns campos com focar: prova a regra, não a navegação."
    },
-   "atualizado": "2027-01-02T01:00:56.582Z"
+   "atualizado": "2027-01-02T01:30:05.807Z"
   },
   {
    "id": "T-945",
@@ -81118,6 +81230,161 @@
     "obs": "v0.29.47 (365e5b6): 2 de 2."
    },
    "atualizado": "2027-01-02T01:00:57.214Z"
+  },
+  {
+   "id": "T-952",
+   "nome": "Juiz: a tela trava (sozinha e com Alt+L) com 50 digitado na célula",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/v0.29.47/juiz-trava-com-a-pergunta-dos-itens-aberta.json",
+   "criado": "2027-01-02T01:30:06.173Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:30:06.173Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.47 (436d460): 2 de 2; falha na 365e5b6 (fica 5). Chega a alguns campos com focar: prova a regra, não a navegação."
+    }
+   ],
+   "achados": [
+    "F-529"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.47 (436d460): 2 de 2; falha na 365e5b6 (fica 5). Chega a alguns campos com focar: prova a regra, não a navegação."
+   },
+   "atualizado": "2027-01-02T01:30:06.173Z"
+  },
+  {
+   "id": "T-953",
+   "nome": "Juiz: outro PC muda a mesma célula enquanto aqui há número acima do pedido",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/v0.29.47/juiz-colega-muda-a-celula-acima-do-pedido.json",
+   "criado": "2027-01-02T01:30:06.260Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:30:06.260Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "v0.29.47 (436d460): 2 de 2. Ressalva: o colega lança pelas funções do app, e sem nadaSumiu, porque as trocas são de propósito."
+    }
+   ],
+   "achados": [
+    "F-529"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "v0.29.47 (436d460): 2 de 2. Ressalva: o colega lança pelas funções do app, e sem nadaSumiu, porque as trocas são de propósito."
+   },
+   "atualizado": "2027-01-02T01:30:06.260Z"
+  },
+  {
+   "id": "T-954",
+   "nome": "Juiz: 90 s parado no campo com a nuvem entrando, e o 5 de 50 que já tinha subido",
+   "tela": "expedicao",
+   "cenario": ".tribunal/cenarios/v0.29.47/juiz-parado-no-campo-e-o-5-que-ja-subiu.json",
+   "criado": "2027-01-02T01:30:06.342Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:30:06.342Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "v0.29.47 (436d460): 1 de 1, e as duas partes separadas passaram antes; falha na 365e5b6. Ressalva: os 90 s são adiantados no relógio da página."
+    }
+   ],
+   "achados": [
+    "F-529"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "v0.29.47 (436d460): 1 de 1, e as duas partes separadas passaram antes; falha na 365e5b6. Ressalva: os 90 s são adiantados no relógio da página."
+   },
+   "atualizado": "2027-01-02T01:30:06.342Z"
+  },
+  {
+   "id": "T-955",
+   "nome": "Juiz: clicar fora das três perguntas novas vale como Cancelar",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/v0.29.47/juiz-clique-fora-vale-como-cancelar.json",
+   "criado": "2027-01-02T01:30:06.423Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:30:06.423Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "v0.29.47 (436d460): 1 de 1, e 1 de 1 com mouse de verdade; falha na 365e5b6. Ressalva: aqui o clique fora é disparado por código, porque o robô só clica no meio dos elementos."
+    }
+   ],
+   "achados": [
+    "F-529",
+    "F-620"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "v0.29.47 (436d460): 1 de 1, e 1 de 1 com mouse de verdade; falha na 365e5b6. Ressalva: aqui o clique fora é disparado por código, porque o robô só clica no meio dos elementos."
+   },
+   "atualizado": "2027-01-02T01:30:06.423Z"
+  },
+  {
+   "id": "T-956",
+   "nome": "Juiz: as outras janelas continuam iguais com Esc e clique fora",
+   "tela": "empilhador",
+   "cenario": ".tribunal/cenarios/v0.29.47/juiz-outras-janelas-iguais-com-esc-e-clique-fora.json",
+   "criado": "2027-01-02T01:30:06.506Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:30:06.506Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "v0.29.47 (436d460): passa igual na v0.29.46 e na v0.29.47. Ressalva: clique fora por código; com mouse de verdade o resultado foi o mesmo."
+    }
+   ],
+   "achados": [
+    "F-620"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "v0.29.47 (436d460): passa igual na v0.29.46 e na v0.29.47. Ressalva: clique fora por código; com mouse de verdade o resultado foi o mesmo."
+   },
+   "atualizado": "2027-01-02T01:30:06.506Z"
+  },
+  {
+   "id": "T-957",
+   "nome": "Juiz: login com nome igual ao da equipe marcado como ninguém",
+   "tela": "seguranca",
+   "cenario": ".tribunal/cenarios/v0.29.47/juiz-login-com-nome-igual-marcado-ninguem.json",
+   "criado": "2027-01-02T01:30:06.591Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T01:30:06.591Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.47 (436d460): 1 de 1, com 4 PCs; falha na 365e5b6, que não tem a opção. A escolha é feita pelo teclado."
+    }
+   ],
+   "achados": [],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.47 (436d460): 1 de 1, com 4 PCs; falha na 365e5b6, que não tem a opção. A escolha é feita pelo teclado."
+   },
+   "atualizado": "2027-01-02T01:30:06.591Z"
   }
  ],
  "teclado": {

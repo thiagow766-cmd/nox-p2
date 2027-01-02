@@ -2,14 +2,14 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 22:05 · app v0.29.46 · ciclo 2 · 645 achado(s), 58 decisão(ões), 951 teste(s) salvos
+Atualizada em 01/01/2027, 22:30 · app v0.29.46 · ciclo 2 · 647 achado(s), 58 decisão(ões), 957 teste(s) salvos
 
 ## Onde paramos
 
 - **Última fechada:** C2-R02 · Turno com a equipe em vários PCs, nuvem, Drive e app desatualizado. Consertadas as perdas de dados achadas, feita a pontuação por item e a trava de versão (F-534 a F-616). O Juiz aprovou a b5490cb para segunda, 04/01/2027, às 10:00; bateria, regressão e sorteio rodaram nela sem piora. Falta o 'pode publicar' do dono.
 - **Rodadas do Tribunal no ciclo:** 2 de 10 · próxima: R03 (Pesagem + Memória de cálculo)
 
-## Corrigidos aguardando re-teste (156)
+## Corrigidos aguardando re-teste (154)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -53,7 +53,6 @@ Atualizada em 01/01/2027, 22:05 · app v0.29.46 · ciclo 2 · 645 achado(s), 58 
 | F-281 | alta | Triagem | não funciona como deveria | Pedido que chega depois do Novo dia na mesma data apaga os pontos do dia fechado (ajudante, quem desceu, pallets) | corrigido | C1-R11 |
 | F-285 | alta | Médias de caixa | não funciona como deveria | Médias: Corrigir aceita valor absurdo (2540 kg) ou líquido maior que a caixa cheia (250 > 23) e grava sem avisar | corrigido | C1-R11 |
 | F-293 | alta | Pesagem | não funciona como deveria | Memória: o atalho do lote suspeito leva ao Peso bruto sem selecionar o valor, e o número certo digitado por cima se junta ao errado | corrigido | C1-R11 |
-| F-529 | alta | Expedição | acréscimo para ficar mais eficiente | Pontos por item: o app não compara os itens lançados com os do pedido; FIFO 50 numa loja de 13 itens dá 5 pontos, e o mesmo produto repetido como fora da pré dá mais 0,1 por vez | corrigido | C2-R02 |
 | F-008 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: número com letra ('1o', '12 cx') é descartado sem aviso — e, se o campo já tinha número, o número gravado no Banco de tara é apagado | corrigido | C1-R01 |
 | F-009 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: a coluna 'Cx por pallet' nunca mostra número — a linha sai da lista no instante em que Cx/camada e Camadas ficam preenchidas, e quem digitou não vê o resultado | corrigido | C1-R01 |
 | F-010 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 'do pedido de hoje' não reconhece produto de hoje que está no Banco de tara com outro código — com o pedido de exemplo o bloco diz 2, mas são 7 linhas (Contra Filé da Frigotil e Picanha da Bordon ficam fora) | corrigido | C1-R01 |
@@ -168,7 +167,6 @@ Atualizada em 01/01/2027, 22:05 · app v0.29.46 · ciclo 2 · 645 achado(s), 58 
 | F-299 | baixa | Segurança e login | não funciona como deveria | Tela travada pelo Alt+L diz 'Ficou 15 minutos sem uso', mesmo tendo sido travada na hora | corrigido | C1-R11 |
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
 | F-489 | baixa | Pesagem | não funciona como deveria | Pesagem: com Enter rápido ou segurado, o aviso de erro vai juntando "Agora: Loja destino 2. Agora: Loja destino 3…" e não sai da tela | corrigido | C2-R01 |
-| F-620 | baixa | Separação das lojas | não funciona como deveria | Esc na pergunta do item fora da pré repetido fecha tudo e perde o que foi digitado | corrigido | - |
 
 ## A validar pelo Juiz (5)
 
@@ -180,7 +178,7 @@ Atualizada em 01/01/2027, 22:05 · app v0.29.46 · ciclo 2 · 645 achado(s), 58 
 | F-403 | média | Segurança e login | acréscimo para ficar mais eficiente | Tela de início e tela de entrar: dizer o que está guardado neste aparelho (turno, hora da última gravação, cópia) e, se o turno sumiu, oferecer a cópia ali | a-validar | C2-R01 |
 | F-404 | média | Segurança e login | acréscimo para ficar mais eficiente | Tela de entrar: voltar ao campo em que a pessoa estava, avisar Caps Lock, ter 'Mostrar senha' e dizer quantos segundos faltam na espera | a-validar | C2-R01 |
 
-## Abertos (18)
+## Abertos (20)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -202,8 +200,10 @@ Atualizada em 01/01/2027, 22:05 · app v0.29.46 · ciclo 2 · 645 achado(s), 58 
 | F-588 | baixa | Controle de pedidos | não funciona como deveria | Simulação da data corrigida: linhas do Controle de pedidos faltam no dia certo em poucas noites | aberto | C2-R02 |
 | F-590 | baixa | Contagem de paletes | não funciona como deveria | Contagem: dois caminhões no mesmo lugar da viagem, um deles de um PC no app antigo: fica um só na tela e o outro vai para Conferir | aberto | C2-R02 |
 | F-601 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Máquina lenta e digitação sem pausa: a nuvem pode não entrar nem mandar enquanto a pessoa digita, porque o limite de 90 s recomeça | aberto | C2-R02 |
+| F-621 | baixa | Expedição | acréscimo para ficar mais eficiente | Número acima do pedido, ainda não confirmado, some sem aviso quando a tela trava ou recarrega | aberto | - |
+| F-622 | baixa | Separação das lojas | não funciona como deveria | Item fora da pré: Esc com o cursor em Caixas ou Unidades dá erro de JavaScript | aberto | - |
 
-## Verificados (corrigidos e re-testados) (424)
+## Verificados (corrigidos e re-testados) (426)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -384,6 +384,7 @@ Atualizada em 01/01/2027, 22:05 · app v0.29.46 · ciclo 2 · 645 achado(s), 58 
 | F-518 | alta | Pesagem | não funciona como deveria | Pesagem: o 2º fornecedor lançado na Triagem muda o líquido de lote já pesado sem avisar: 12 caixas contadas viram 8, e 23 contadas viram 27 | verificado | C2-R02 |
 | F-521 | alta | Sistema de pontuação | acréscimo para ficar mais eficiente | Pontos: loja sem separador anotado dá todos os pallets dela a quem pesou; no pedido de exemplo o conferente do peso fica com 13,9 em vez de 10,2 | verificado | C2-R02 |
 | F-524 | alta | Sistema de pontuação | não funciona como deveria | Pontos: quem aparece em mais de um grupo da mesma loja tem os itens multiplicados na divisão dos pallets; com 2 dos 9 itens leva 13,8 dos 26 pallets e passa quem fez 6 | verificado | C2-R02 |
+| F-529 | alta | Expedição | acréscimo para ficar mais eficiente | Pontos por item: o app não compara os itens lançados com os do pedido; FIFO 50 numa loja de 13 itens dá 5 pontos, e o mesmo produto repetido como fora da pré dá mais 0,1 por vez | verificado | C2-R02 |
 | F-538 | alta | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | App novo: um Novo dia feito sem internet num PC parado troca o turno cheio da equipe por um turno vazio na tela de todo mundo | verificado | C2-R02 |
 | F-539 | alta | Empilhador | não funciona como deveria | Empilhador com app velho e novo juntos: o "Conferido" do velho apaga a quantidade de quem desceu, e a quantidade do novo deixa o Painel do velho em branco | verificado | C2-R02 |
 | F-540 | alta | Banco de tara e paletização | não funciona como deveria | Banco de tara: a tara corrigida durante a folga volta em dobro quando um PC parado há dias entra na nuvem | verificado | C2-R02 |
@@ -631,6 +632,7 @@ Atualizada em 01/01/2027, 22:05 · app v0.29.46 · ciclo 2 · 645 achado(s), 58 
 | F-615 | baixa | Banco de tara e paletização | não funciona como deveria | Restaurar uma cópia da lista pode ser cortado pela saída do ar, sem aviso | verificado | C2-R02 |
 | F-617 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | A faixa de versão nova pode mostrar o número da versão que o PC já tem | verificado | C2-R02 |
 | F-618 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | A espera de 30 minutos das marcas não acaba se o relógio do PC voltar | verificado | C2-R02 |
+| F-620 | baixa | Separação das lojas | não funciona como deveria | Esc na pergunta do item fora da pré repetido fecha tudo e perde o que foi digitado | verificado | - |
 
 ## Decididos (o usuário escolheu manter) (6)
 
@@ -1693,15 +1695,15 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-933 | App inteiro (menu, barra de cima, busca, login, tema) | Juiz: a versão nova não chega, os dois PCs lançam sem nuvem e depois atualizam | passou | válido com ressalva | C2-R02 | .tribunal/cenarios/C2-R02/juiz-trava-versao-que-nao-chega.json |
 | T-934 | - | Backup de ontem pelo botão Restaurar, com internet: o turno da equipe não volta | passou | - | - | .tribunal/cenarios/v0.29.47/backup-de-ontem-restaurar-com-internet.json |
 | T-935 | - | Backup de ontem pelo botão Restaurar, sem internet: o turno da equipe não volta | passou | - | - | .tribunal/cenarios/v0.29.47/backup-de-ontem-restaurar-sem-internet.json |
-| T-936 | Separação das lojas | Item fora da pré que a loja já tem: pergunta antes de contar duas vezes | passou | válido com ressalva | - | .tribunal/cenarios/v0.29.47/fora-da-pre-repetido.json |
+| T-936 | Separação das lojas | Item fora da pré que a loja já tem: pergunta antes de contar duas vezes | passou | válido | - | .tribunal/cenarios/v0.29.47/fora-da-pre-repetido.json |
 | T-937 | meuspontos | Meus pontos: o separador vê só os dele; o administrador liga o login ao nome da equipe | passou | válido com ressalva | - | .tribunal/cenarios/v0.29.47/meus-pontos-so-os-dele.json |
 | T-938 | Pesagem | Pesagem: A soma um pallet azul e M um marrom, no peso e na tara | passou | válido | - | .tribunal/cenarios/v0.29.47/pesagem-teclas-a-e-m.json |
 | T-939 | Empilhador | Empilhador: 60 pallets num produto que tem menos pergunta antes | passou | válido | - | .tribunal/cenarios/v0.29.47/empilhador-60-pallets.json |
-| T-940 | Expedição | Expedição: 50 itens numa loja que pediu 13 pergunta antes de lançar | passou | válido com ressalva | - | .tribunal/cenarios/v0.29.47/expedicao-mais-que-o-pedido.json |
+| T-940 | Expedição | Expedição: 50 itens numa loja que pediu 13 pergunta antes de lançar | passou | válido | - | .tribunal/cenarios/v0.29.47/expedicao-mais-que-o-pedido.json |
 | T-941 | Colaboradores | Colaboradores para quem só vê: o período e a pessoa se escolhem | passou | válido | - | .tribunal/cenarios/v0.29.47/colaboradores-so-ve.json |
 | T-942 | Painel do dia | PC que abre sem internet com um turno de 6 dias atrás avisa antes do Novo dia | passou | válido | - | .tribunal/cenarios/v0.29.47/turno-de-dias-atras-avisa.json |
 | T-943 | Separação das lojas | RAMIRO 4: a CHEFE na sala e o ODAIR na doca lançam sobre o RAMIRO ao mesmo tempo | passou | válido | - | .tribunal/cenarios/C2-R02/pessoa-separador-4-dois-pcs-ao-mesmo-tempo.json |
-| T-944 | Expedição | Juiz: 50 digitado na célula, e a pessoa sai da pergunta com Esc ou F5 | falhou | válido | - | .tribunal/cenarios/v0.29.47/juiz-esc-na-pergunta-dos-itens.json |
+| T-944 | Expedição | Juiz: 50 digitado na célula, e a pessoa sai da pergunta com Esc ou F5 | passou | válido | - | .tribunal/cenarios/v0.29.47/juiz-esc-na-pergunta-dos-itens.json |
 | T-945 | Separação das lojas | Juiz: três PCs acrescentam nomes na loja, um troca enquanto outro acrescenta, e um estava sem internet | passou | válido com ressalva | - | .tribunal/cenarios/v0.29.47/juiz-tres-pcs-na-mesma-loja-e-um-troca.json |
 | T-946 | Expedição | Juiz: no Separado (+) a soma passa do pedido, e Ctrl+Z desfaz o lançamento num passo | passou | válido | - | .tribunal/cenarios/v0.29.47/juiz-separado-acima-do-pedido-e-ctrlz.json |
 | T-947 | Pesagem | Juiz: tecla A em lote aceito, em caixa branca, três vezes seguidas e com tara maior que o bruto | passou | válido com ressalva | - | .tribunal/cenarios/v0.29.47/juiz-tecla-a-em-lote-aceito-e-caixa-branca.json |
@@ -1709,6 +1711,12 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-949 | meuspontos | Juiz: nome ou número de outra pessoa em Meus pontos | passou | válido com ressalva | - | .tribunal/cenarios/v0.29.47/juiz-meus-pontos-nome-dos-outros.json |
 | T-950 | Colaboradores | Juiz: quem só vê Colaboradores e Pesagem não muda nada | passou | válido | - | .tribunal/cenarios/v0.29.47/juiz-so-ve-nao-muda-nada.json |
 | T-951 | Painel do dia | Juiz: o PC ficou ligado 6 dias sem internet | passou | válido | - | .tribunal/cenarios/v0.29.47/juiz-turno-antigo-em-pc-que-ficou-ligado.json |
+| T-952 | Expedição | Juiz: a tela trava (sozinha e com Alt+L) com 50 digitado na célula | passou | válido | - | .tribunal/cenarios/v0.29.47/juiz-trava-com-a-pergunta-dos-itens-aberta.json |
+| T-953 | Expedição | Juiz: outro PC muda a mesma célula enquanto aqui há número acima do pedido | passou | válido com ressalva | - | .tribunal/cenarios/v0.29.47/juiz-colega-muda-a-celula-acima-do-pedido.json |
+| T-954 | Expedição | Juiz: 90 s parado no campo com a nuvem entrando, e o 5 de 50 que já tinha subido | passou | válido com ressalva | - | .tribunal/cenarios/v0.29.47/juiz-parado-no-campo-e-o-5-que-ja-subiu.json |
+| T-955 | Separação das lojas | Juiz: clicar fora das três perguntas novas vale como Cancelar | passou | válido com ressalva | - | .tribunal/cenarios/v0.29.47/juiz-clique-fora-vale-como-cancelar.json |
+| T-956 | Empilhador | Juiz: as outras janelas continuam iguais com Esc e clique fora | passou | válido com ressalva | - | .tribunal/cenarios/v0.29.47/juiz-outras-janelas-iguais-com-esc-e-clique-fora.json |
+| T-957 | Segurança e login | Juiz: login com nome igual ao da equipe marcado como ninguém | passou | válido | - | .tribunal/cenarios/v0.29.47/juiz-login-com-nome-igual-marcado-ninguem.json |
 
 ## Teclado por tela (nota 0 a 5)
 

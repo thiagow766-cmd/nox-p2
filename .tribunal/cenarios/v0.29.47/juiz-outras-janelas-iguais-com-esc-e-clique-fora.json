@@ -1,0 +1,345 @@
+{
+ "nome": "Juiz: as outras janelas continuam iguais com Esc e clique fora",
+ "objetivo": "F-620: Tirar linha do ressuprimento fecha sem tirar e o cursor volta ao ×; a divergência com texto pede dois Esc ou dois cliques; o formulário fora da pré e a pergunta do KG fecham com um. Mesmo resultado na v0.29.46 e na v0.29.47.",
+ "tela": "#expedicao",
+ "soTeclado": false,
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=[\"RAMIRO\", \"IRIS\", \"CELINA\", \"ODAIR\", \"SEVERO\", \"KLEBER\"];expM().confAuto='';salvar();desenhar()",
+   "nome": "equipe inventada"
+  }
+ ],
+ "passos": [
+  {
+   "ir": "#empilhador"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "js": "S.desceu={'1120924':'RAMIRO'};empAnotar('1120924');S.desceuMais={'1120924':[{id:'rj',n:'IRIS',p:2}]};mudou();desenhar()",
+   "nome": "RAMIRO desceu; IRIS tem 2 pallets"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "focar": "[data-dmx='1120924|0']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&/Tirar esta linha/.test($('mbox').textContent)"
+   }
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "'linha '+JSON.stringify(S.desceuMais['1120924'])+' foco '+JSON.stringify(document.activeElement.dataset)"
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&S.desceuMais['1120924'].length===1&&S.desceuMais['1120924'][0].p===2&&document.activeElement.dataset.dmx==='1120924|0'"
+   }
+  },
+  {
+   "focar": "[data-dmx='1120924|0']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&/Tirar esta linha/.test($('mbox').textContent)"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.elementFromPoint(12,400).id==='modal'"
+   }
+  },
+  {
+   "js": "document.elementFromPoint(12,400).dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:12,clientY:400}))",
+   "nome": "clica no fundo escuro, fora da janela"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "'linha '+JSON.stringify(S.desceuMais['1120924'])+' foco '+JSON.stringify(document.activeElement.dataset)"
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&S.desceuMais['1120924'].length===1&&S.desceuMais['1120924'][0].p===2&&document.activeElement.dataset.dmx==='1120924|0'"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&!(S.desceuMais||{})['1120924']"
+   }
+  },
+  {
+   "ir": "#divergencias"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "focar": "#dvNova"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "focar": "[data-df='nf']"
+  },
+  {
+   "digitar": "12345"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "'divergência, Esc, 1ª vez: NF '+(($('mcorpo')&&document.querySelector(\"[data-df='nf']\")||{}).value)+' | janela '+(!$('modal').hidden?$('mbox').textContent.slice(0,50):'não')+' | foco '+(document.activeElement.dataset.pq||document.activeElement.tagName+'#'+document.activeElement.id)+' | '+($('toast').hidden?'':$('toast').textContent)"
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&document.querySelector(\"[data-df='nf']\").value==='12345'&&/será perdido/.test($('toast').textContent)"
+   }
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&!(M.div||[]).length"
+   }
+  },
+  {
+   "ir": "#divergencias"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "focar": "#dvNova"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "focar": "[data-df='nf']"
+  },
+  {
+   "digitar": "12345"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "conferir": {
+    "js": "document.elementFromPoint(12,400).id==='modal'"
+   }
+  },
+  {
+   "js": "document.elementFromPoint(12,400).dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:12,clientY:400}))",
+   "nome": "clica no fundo escuro, fora da janela"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "'divergência, clique fora, 1ª vez: NF '+(($('mcorpo')&&document.querySelector(\"[data-df='nf']\")||{}).value)+' | janela '+(!$('modal').hidden?$('mbox').textContent.slice(0,50):'não')+' | foco '+(document.activeElement.dataset.pq||document.activeElement.tagName+'#'+document.activeElement.id)+' | '+($('toast').hidden?'':$('toast').textContent)"
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&document.querySelector(\"[data-df='nf']\").value==='12345'&&/será perdido/.test($('toast').textContent)"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.elementFromPoint(12,400).id==='modal'"
+   }
+  },
+  {
+   "js": "document.elementFromPoint(12,400).dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:12,clientY:400}))",
+   "nome": "clica no fundo escuro, fora da janela"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&!(M.div||[]).length"
+   }
+  },
+  {
+   "ir": "#separacao"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "focar": "#foraAdd"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "focar": "#fLj"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "BATATA PRE-FRITA PUBLIC 2KG (789043)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='fCx'"
+   },
+   "max": 20
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.textContent==='Salvar'"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "'formulário fora da pré, um Esc: '+(!$('modal').hidden)+' itens '+(S.fora||[]).length"
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&!(S.fora||[]).length"
+   }
+  },
+  {
+   "ir": "#expedicao"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "js": "expSel={l:'6',k:'sep'};atualizarDia();desenharPainel()",
+   "nome": "célula do Separador da loja 6 aberta"
+  },
+  {
+   "esperar": 250
+  },
+  {
+   "focar": "#expTb input[data-kg='6']"
+  },
+  {
+   "digitar": "24.925"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&/KG da loja 6/.test($('mbox').textContent)"
+   }
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "'KG, Esc: '+JSON.stringify((expLinha(expDia(S.turno),'6')||{}).kg||'')+' célula aberta '+JSON.stringify(expSel)+' | janela '+(!$('modal').hidden?$('mbox').textContent.slice(0,50):'não')+' | foco '+(document.activeElement.dataset.pq||document.activeElement.tagName+'#'+document.activeElement.id)+' | '+($('toast').hidden?'':$('toast').textContent)"
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&!expLinha(expDia(S.turno),'6').kg&&expSel===null"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

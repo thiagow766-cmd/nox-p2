@@ -1,0 +1,362 @@
+{
+ "nome": "Juiz: clicar fora das três perguntas novas vale como Cancelar",
+ "objetivo": "F-529 e F-620: clique fora devolve o número de antes e o que foi digitado, nas perguntas dos itens, dos pallets e do item fora da pré. Trocar para Grupos separados e sair com Esc também volta. A janela aberta logo depois não herda o Cancelar. Clique e navegação não são teclado de propósito.",
+ "tela": "#expedicao",
+ "soTeclado": false,
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=[\"RAMIRO\", \"IRIS\", \"CELINA\", \"ODAIR\", \"SEVERO\", \"KLEBER\"];expM().confAuto='';salvar();desenhar()",
+   "nome": "equipe inventada"
+  }
+ ],
+ "passos": [
+  {
+   "js": "gravarCel(S.turno,'6','sep','RAMIRO 9');gravarCel(S.turno,'1','sep','RAMIRO 9, IRIS 9');atualizarDia();desenharPainel()",
+   "nome": "loja 6: RAMIRO 9; loja 1: os dois juntos, 9 cada"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "js": "expSel={l:'6',k:'sep'};atualizarDia();desenharPainel()",
+   "nome": "célula do Separador da loja 6 aberta"
+  },
+  {
+   "esperar": 250
+  },
+  {
+   "focar": "#pnL [data-pq='RAMIRO']"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "50"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&/Mais itens do que a loja pediu/.test($('mbox').textContent)"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.elementFromPoint(12,400).id==='modal'"
+   }
+  },
+  {
+   "js": "document.elementFromPoint(12,400).dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:12,clientY:400}))",
+   "nome": "clica no fundo escuro, fora da janela"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "'itens, clique fora: '+(((expDia(S.turno)||{L:{}}).L['6']||{}).sep||'')+' | janela '+(!$('modal').hidden?$('mbox').textContent.slice(0,50):'não')+' | foco '+(document.activeElement.dataset.pq||document.activeElement.tagName+'#'+document.activeElement.id)+' | '+($('toast').hidden?'':$('toast').textContent)"
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&(((expDia(S.turno)||{L:{}}).L['6']||{}).sep||'')==='RAMIRO 9'&&!!document.querySelector(\"#pnL [data-pq='RAMIRO']\")&&document.activeElement.dataset.pq==='RAMIRO'&&document.activeElement.value==='9'"
+   },
+   "fotoDepois": "itens-depois-do-clique-fora"
+  },
+  {
+   "js": "expSel={l:'1',k:'sep'};atualizarDia();desenharPainel()",
+   "nome": "célula do Separador da loja 1 aberta"
+  },
+  {
+   "esperar": 250
+  },
+  {
+   "focar": "#pnR [data-r='sep']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&/Mais itens do que a loja pediu/.test($('mbox').textContent)&&/18/.test($('mbox').textContent)&&(((expDia(S.turno)||{L:{}}).L['1']||{}).sep||'')==='RAMIRO 9, IRIS 9'"
+   }
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "'grupos separados, Esc: '+(((expDia(S.turno)||{L:{}}).L['1']||{}).sep||'')+' botão '+(document.querySelector('#pnR .on')||{dataset:{}}).dataset.r+' | janela '+(!$('modal').hidden?$('mbox').textContent.slice(0,50):'não')+' | foco '+(document.activeElement.dataset.pq||document.activeElement.tagName+'#'+document.activeElement.id)+' | '+($('toast').hidden?'':$('toast').textContent)"
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&(((expDia(S.turno)||{L:{}}).L['1']||{}).sep||'')==='RAMIRO 9, IRIS 9'&&document.querySelector('#pnR .on').dataset.r==='junto'"
+   }
+  },
+  {
+   "ir": "#empilhador"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "js": "S.desceu={'1120924':'RAMIRO'};empAnotar('1120924');S.desceuMais={'1120924':[{id:'rj',n:'IRIS',p:1}]};mudou();desenhar()",
+   "nome": "RAMIRO desceu; IRIS já tem 1 pallet"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "focar": "#v-empilhador [data-dmp='1120924|0']"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "60"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 350
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&/Foram mesmo 60/.test($('mbox').textContent)"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.elementFromPoint(12,400).id==='modal'"
+   }
+  },
+  {
+   "js": "document.elementFromPoint(12,400).dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:12,clientY:400}))",
+   "nome": "clica no fundo escuro, fora da janela"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "'pallets, clique fora: '+JSON.stringify(S.desceuMais)+' campo '+document.activeElement.value"
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&S.desceuMais['1120924'][0].p===1&&document.activeElement.dataset.dmp==='1120924|0'&&document.activeElement.value==='1'"
+   }
+  },
+  {
+   "ir": "#separacao"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "focar": "#foraAdd"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "focar": "#fLj"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "BATATA PRE-FRITA PUBLIC 2KG (789043)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='fCx'"
+   },
+   "max": 20
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.textContent==='Salvar'"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "/já está na loja 1/.test($('mbox').textContent)"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.elementFromPoint(12,400).id==='modal'"
+   }
+  },
+  {
+   "js": "document.elementFromPoint(12,400).dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:12,clientY:400}))",
+   "nome": "clica no fundo escuro, fora da janela"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "'fora da pré, clique fora: '+'janela '+(!$('modal').hidden?$('mbox').textContent.slice(0,50):'não')+' | foco '+(document.activeElement.dataset.pq||document.activeElement.tagName+'#'+document.activeElement.id)+' | '+($('toast').hidden?'':$('toast').textContent)"
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&$('fPr').value==='BATATA PRE-FRITA PUBLIC 2KG (789043)'&&$('fCx').value==='4'&&$('fLj').value==='1'&&document.activeElement.id==='fPr'&&!(S.fora||[]).length"
+   },
+   "fotoDepois": "fora-da-pre-depois-do-clique-fora"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.textContent==='Salvar'"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "/já está na loja 1/.test($('mbox').textContent)"
+   }
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&$('fPr').value==='BATATA PRE-FRITA PUBLIC 2KG (789043)'&&$('fCx').value==='4'&&$('fLj').value==='1'&&document.activeElement.id==='fPr'&&!(S.fora||[]).length"
+   },
+   "fotoDepois": "fora-da-pre-depois-do-clique-fora"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.textContent==='Salvar'"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "/já está na loja 1/.test($('mbox').textContent)"
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&S.fora.length===1"
+   }
+  },
+  {
+   "ir": "#divergencias"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "focar": "#dvNova"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "focar": "[data-df='nf']"
+  },
+  {
+   "digitar": "12345"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "'divergência logo depois de uma pergunta, Esc, 1ª vez: NF '+(($('mcorpo')&&document.querySelector(\"[data-df='nf']\")||{}).value)+' | janela '+(!$('modal').hidden?$('mbox').textContent.slice(0,50):'não')+' | foco '+(document.activeElement.dataset.pq||document.activeElement.tagName+'#'+document.activeElement.id)+' | '+($('toast').hidden?'':$('toast').textContent)"
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&document.querySelector(\"[data-df='nf']\").value==='12345'&&/será perdido/.test($('toast').textContent)"
+   }
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&!(M.div||[]).length"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}
