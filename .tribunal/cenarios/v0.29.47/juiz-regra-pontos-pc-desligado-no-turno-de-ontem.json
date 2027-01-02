@@ -1,0 +1,163 @@
+{
+ "nome": "Juiz: PC que estava desligado no turno de ontem atualiza, e a regra por item não pode começar antes",
+ "objetivo": "F-623: o PC marca sozinho o turno 14, que nos outros já fechou pela regra antiga. Vale a data que já estava na nuvem, e os pontos do dia fechado não mudam.",
+ "pcs": {
+  "sala": {
+   "versao": "v0.29.45.2"
+  },
+  "exp": {
+   "versao": "v0.29.45.2"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "ODAIR",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "colab",
+   "loja": 1,
+   "valor": "RAMIRO"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "colab",
+   "loja": 2,
+   "valor": "IRIS"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrarPelaNuvem",
+   "quem": "ODAIR"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3500
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const v=(S.turno==='2026-12-14'&&S.recs.length>0);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": ""
+  },
+  {
+   "pc": "exp",
+   "faz": "fechar",
+   "nota": "o PC da expedição fica desligado com o turno 14 aberto, no app antigo"
+  },
+  {
+   "faz": "passar",
+   "horas": 22
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia",
+   "nota": "o dia 14 fecha pela regra antiga"
+  },
+  {
+   "pc": "sala",
+   "faz": "atualizarApp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((M.ptsItem||{}).desde==='2026-12-15'||JSON.stringify(M.ptsItem));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "a regra por item começa no turno 15"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((window.__p14=JSON.stringify(pontosPeriodo(['2026-12-14']).L.map(x=>x.nome+' '+x.pontos.toFixed(2))),localStorage.setItem('juizp14',window.__p14),true));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": ""
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "exp",
+   "faz": "abrir",
+   "quem": "ODAIR",
+   "nota": "na mesma noite o outro PC é ligado e já abre na versão nova, com o turno 14"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((M.ptsItem||{}).desde==='2026-12-15'||JSON.stringify(M.ptsItem));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "a regra continua começando no 15"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const v=((M.ptsItem||{}).desde==='2026-12-15'||JSON.stringify(M.ptsItem));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": ""
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(JSON.stringify(pontosPeriodo(['2026-12-14']).L.map(x=>x.nome+' '+x.pontos.toFixed(2)))===localStorage.getItem('juizp14')||JSON.stringify(pontosPeriodo(['2026-12-14']).L.map(x=>x.nome+' '+x.pontos.toFixed(2))));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "os pontos do dia 14, já fechado, não mudam"
+  },
+  {
+   "faz": "iguais"
+  }
+ ],
+ "equipe": [
+  "RAMIRO",
+  "IRIS",
+  "CELINA",
+  "ODAIR",
+  "SEVERO",
+  "KLEBER"
+ ],
+ "inicio": "2026-12-14T20:00:00-03:00"
+}

@@ -1,0 +1,50 @@
+{
+ "nome": "Juiz: digitar o dia em Vale a partir de não pode gravar a data pela metade",
+ "objetivo": "Sistema de pontuação, com a regra valendo desde 01/01/2027: digitar 20 no dia tem de dar 20/01/2027, com uma linha só no histórico. O cursor chega ao campo por preparo; a seta leva ao dia porque o navegador do robô mostra o mês primeiro.",
+ "tela": "#pontuacao",
+ "prep": [
+  "amostra",
+  {
+   "js": "M.ptsItem={desde:'2027-01-01'};salvar();desenhar()",
+   "nome": "a regra vale desde 01/01/2027"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 300
+  },
+  {
+   "focar": "#ptDesde"
+  },
+  {
+   "tecla": "ArrowRight"
+  },
+  {
+   "digitar": "20"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "foto": "data"
+  },
+  {
+   "tecla": "Enter",
+   "nota": "Tab só passa do dia para o ano, sem sair do campo; a data digitada vale no Enter ou ao sair"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "M.ptsItem.desde==='2027-01-20'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "(M.pontosCfgHist||[]).length===1",
+    "semErros": true
+   }
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-02T02:27:36.757Z",
+ "atualizado": "2027-01-02T03:14:26.483Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -27419,7 +27419,7 @@
    "origem": "testador",
    "rodada": "C2-R02",
    "criado": "2026-12-31T20:44:19.773Z",
-   "atualizado": "2027-01-02T01:00:55.258Z",
+   "atualizado": "2027-01-02T03:02:34.203Z",
    "historico": [
     {
      "quando": "2026-12-31T20:44:19.773Z",
@@ -27442,6 +27442,12 @@
      "por": "juiz",
      "rodada": null,
      "nota": "v0.29.47 (365e5b6): o roteiro falha na v0.29.46 e passa agora. Prova minha: 3 PCs acrescentam ao mesmo tempo e ficam os 4 nomes; um troca e outro acrescenta, fica um dos dois, com aviso e em Conferir; PC sem internet também soma ao voltar. PCs iguais no fim."
+    },
+    {
+     "quando": "2027-01-02T03:02:34.203Z",
+     "status": "verificado",
+     "por": "juiz",
+     "nota": "A conferência nadaSumiu que aceita dois nomes juntos tira os números do nome. Por isso deixa passar perda: KLEBER3 trocado por KLEBER2, e RAMIRO 50 trocado por RAMIRO 5, são dados como certos (com o robô de antes o primeiro era acusado). Nos sorteios todo separador automático é KLEBER + número."
     }
    ],
    "ref": [
@@ -31848,11 +31854,11 @@
    "tela": "separacao",
    "titulo": "Item fora da pré: Esc com o cursor em Caixas ou Unidades dá erro de JavaScript",
    "severidade": "baixa",
-   "status": "corrigido",
+   "status": "verificado",
    "origem": "juiz",
    "rodada": null,
    "criado": "2027-01-02T01:30:05.635Z",
-   "atualizado": "2027-01-02T01:36:51.569Z",
+   "atualizado": "2027-01-02T03:02:33.822Z",
    "historico": [
     {
      "quando": "2027-01-02T01:30:05.635Z",
@@ -31875,6 +31881,14 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.47: a conta das caixas não roda mais com a janela fechada. Cenário fora-da-pre-esc-no-campo: 3 erros na v0.29.46, nenhum agora"
+    },
+    {
+     "quando": "2027-01-02T03:02:33.822Z",
+     "de": "corrigido",
+     "status": "verificado",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "v0.29.47 (8e56ab8): Esc nos seis campos (Loja, Produto, Código, Un. por caixa, Caixas e Unidades), no item novo e no já lançado: fecha, nada muda, sem erro. Na 436d460 o mesmo roteiro dá 6 erros."
     }
    ],
    "detalhe": "Separação, Item fora da pré, digitar 4 em Caixas e apertar Esc. A janela fecha certo, mas a conta das caixas roda com a janela já fechada.",
@@ -31893,7 +31907,7 @@
    "origem": "claude",
    "rodada": null,
    "criado": "2027-01-02T02:27:36.374Z",
-   "atualizado": "2027-01-02T02:27:36.591Z",
+   "atualizado": "2027-01-02T03:14:15.716Z",
    "historico": [
     {
      "quando": "2027-01-02T02:27:36.374Z",
@@ -31916,9 +31930,107 @@
      "por": "claude",
      "rodada": null,
      "nota": "v0.29.47: jtRegraDesde (juntar.js). A data nunca some; só muda por mudança feita na tela (pontosCfgHist); entre duas marcadas sozinhas vale a mais antiga; lado sem mudança escrita não tira valor do outro"
+    },
+    {
+     "quando": "2027-01-02T03:02:33.744Z",
+     "de": "corrigido",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "v0.29.47 (8e56ab8): o caso original está consertado (falha na v0.29.46, passa aqui), mas o conserto abriu outro: entre duas datas marcadas sozinhas vale a mais antiga, e um PC que ficou desligado com o turno de ontem aberto leva a data de todos para ontem. Regra no 15, PC com o turno 14: vira 14, e os pontos do dia 14, já fechado, mudam nos dois PCs (de 93,20 para 7,01). Na v0.29.46 ficava 15. Conferir ainda diz que ficou 15. Também: (2) correção da data feita depois de ver a anterior perde se o PC anterior tinha o relógio 3 h adiantado; na v0.29.46 a correção valia; (3) restaurar na mesma noite um backup de antes da regra leva a data para o dia do backup, como já era na v0.29.46; (4) chamando a junção direto: um lado sem data e com valor mudado na tela perde o valor. Três PCs com um sem internet e outro saindo do app antigo: certo. Backup seis dias depois: certo."
+    },
+    {
+     "quando": "2027-01-02T03:14:15.716Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "Juiz reabriu (data andava para trás com PC no turno de ontem). Agora: vale a mudança que o outro lado não viu, depois a mudada na tela, depois a marcada primeiro (M.ptsItem.em). Mesmo resultado em qualquer PC. Teste do app novo (162) e os roteiros do Juiz passam."
     }
    ],
    "detalhe": "Publicado na v0.29.46. O app antigo grava o cadastro sem a data da regra; quando esse mesmo PC atualiza, ptsIniciar marca a de hoje e os outros aceitam como mudança de pessoa. Os valores mudados da regra (cfg) somem pelo mesmo caminho. Apareceu por acaso em pessoa-volta-da-folga-3 (regra de 15/12 virou 21/12 nos três PCs). Prova: v0.29.47/regra-dos-pontos-data-marcada-sozinha falha na v0.29.46."
+  },
+  {
+   "id": "F-624",
+   "tipo": "falha",
+   "tela": "pontuacao",
+   "titulo": "Dois administradores: voltar um valor da pontuação ao padrão é desfeito quando o outro muda outro valor ao mesmo tempo",
+   "severidade": "alta",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": null,
+   "criado": "2027-01-02T03:02:33.903Z",
+   "atualizado": "2027-01-02T03:14:15.793Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T03:02:33.903Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-02T03:02:33.976Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "v0.29.47 (8e56ab8): reproduzido. Alta: muda ponto de todo mundo sem avisar; precisa de dois administradores mexendo na mesma hora."
+    },
+    {
+     "quando": "2027-01-02T03:14:15.793Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "Valores mudados dos dois lados juntam valor por valor com a base; voltar ao padrão é mudança. Roteiro do Juiz passa."
+    }
+   ],
+   "detalhe": "Separador por item em 0,3. Um PC volta para 0,1 (o padrão). Outro PC, sem internet, muda o pallet para 0,2. Quando a internet volta, o item está em 0,3 nos três PCs. O histórico da tela diz 0,3 > 0,1, e Conferir não diz nada.",
+   "esperado": "Item em 0,1 e pallet em 0,2.",
+   "obtido": "Item em 0,3 e pallet em 0,2, sem aviso.",
+   "evidencia": ".tribunal/cenarios/v0.29.47/juiz-regra-pontos-volta-ao-padrao-e-outro-administrador.json: 2 de 2 na 8e56ab8 e 2 de 2 na v0.29.46. Só acontece quando o valor que voltou era o único diferente do padrão.",
+   "sugestao": "Em jtRegraDesde, com mudança dos dois lados, juntar os valores campo a campo a partir de vazio (jtCampos), e não o bloco inteiro. Passou numa cópia."
+  },
+  {
+   "id": "F-625",
+   "tipo": "teclado",
+   "tela": "pontuacao",
+   "titulo": "Sistema de pontuação: digitar o dia em \"Vale a partir de\" grava a data pela metade",
+   "severidade": "media",
+   "status": "corrigido",
+   "origem": "juiz",
+   "rodada": null,
+   "criado": "2027-01-02T03:02:34.052Z",
+   "atualizado": "2027-01-02T03:14:15.870Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T03:02:34.052Z",
+     "status": "a-validar",
+     "por": "juiz",
+     "nota": "registrado"
+    },
+    {
+     "quando": "2027-01-02T03:02:34.126Z",
+     "de": "a-validar",
+     "status": "aberto",
+     "por": "juiz",
+     "rodada": null,
+     "nota": "v0.29.47 (8e56ab8): reproduzido. Média: dá para contornar pelo calendário do campo, e o aviso mostra a data gravada."
+    },
+    {
+     "quando": "2027-01-02T03:14:15.870Z",
+     "de": "aberto",
+     "status": "corrigido",
+     "por": "claude",
+     "rodada": null,
+     "nota": "Digitada, a data só vale no Enter ou ao sair do campo; no calendário vale na hora. Roteiro regra-dos-pontos-data-digitada."
+    }
+   ],
+   "detalhe": "Com a regra valendo desde 01/01/2027, digitar 20 no dia. No 2 o app já grava 02/01/2027 e redesenha o campo; o 0 cai em outro lugar e é recusado.",
+   "esperado": "20/01/2027.",
+   "obtido": "02/01/2027 gravado, com linha no histórico.",
+   "evidencia": ".tribunal/cenarios/v0.29.47/juiz-regra-pontos-data-digitada-pela-metade.json: 2 de 2 na 8e56ab8 e 1 de 1 na v0.29.46.",
+   "sugestao": "Gravar só no Enter ou ao sair do campo, como foi feito no F-433."
   }
  ],
  "decisoes": [
@@ -81434,7 +81546,7 @@
   {
    "id": "T-958",
    "nome": "Item fora da pré: Esc com o cursor no campo que acabou de ser digitado",
-   "tela": null,
+   "tela": "separacao",
    "cenario": ".tribunal/cenarios/v0.29.47/fora-da-pre-esc-no-campo.json",
    "criado": "2027-01-02T01:36:51.647Z",
    "historico": [
@@ -81444,20 +81556,30 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "F-622; na v0.29.46 falha com 3 erros de JavaScript"
+    },
+    {
+     "quando": "2027-01-02T03:02:35.113Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.47 (8e56ab8): 1 de 1."
     }
    ],
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": null,
-    "obs": "F-622; na v0.29.46 falha com 3 erros de JavaScript"
+    "juiz": "válido",
+    "obs": "v0.29.47 (8e56ab8): 1 de 1."
    },
-   "atualizado": "2027-01-02T01:36:51.647Z"
+   "atualizado": "2027-01-02T03:02:35.113Z",
+   "achados": [
+    "F-622"
+   ]
   },
   {
    "id": "T-959",
    "nome": "A data em que a regra por item começou só muda quando uma pessoa muda",
-   "tela": null,
+   "tela": "pontuacao",
    "cenario": ".tribunal/cenarios/v0.29.47/regra-dos-pontos-data-marcada-sozinha.json",
    "criado": "2027-01-02T02:27:36.678Z",
    "historico": [
@@ -81467,20 +81589,30 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "F-623; falha na v0.29.46. Mudança feita na tela continua valendo nos dois PCs"
+    },
+    {
+     "quando": "2027-01-02T03:02:34.878Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "v0.29.47 (8e56ab8): 1 de 1; falha na v0.29.46. Ressalva: a regra é apagada e a data é mudada por código."
     }
    ],
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": null,
-    "obs": "F-623; falha na v0.29.46. Mudança feita na tela continua valendo nos dois PCs"
+    "juiz": "válido com ressalva",
+    "obs": "v0.29.47 (8e56ab8): 1 de 1; falha na v0.29.46. Ressalva: a regra é apagada e a data é mudada por código."
    },
-   "atualizado": "2027-01-02T02:27:36.678Z"
+   "atualizado": "2027-01-02T03:02:34.878Z",
+   "achados": [
+    "F-623"
+   ]
   },
   {
    "id": "T-960",
-   "nome": "PC que estava desligado no app velho atualiza dias depois: a data da regra não muda",
-   "tela": null,
+   "nome": "PC que estava desligado no app velho atualiza dias depois: a data em que a regra por item começou não muda",
+   "tela": "pontuacao",
    "cenario": ".tribunal/cenarios/v0.29.47/regra-dos-pontos-nao-muda-de-data.json",
    "criado": "2027-01-02T02:27:36.757Z",
    "historico": [
@@ -81490,15 +81622,330 @@
      "resultado": "passou",
      "juiz": null,
      "obs": "F-623, caminho natural; rodar com --velha v0.29.45.2. Passa também na v0.29.46, que se recupera neste caminho"
+    },
+    {
+     "quando": "2027-01-02T03:02:34.957Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.47 (8e56ab8): 1 de 1."
     }
    ],
    "ultimo": {
     "rodada": null,
     "resultado": "passou",
-    "juiz": null,
-    "obs": "F-623, caminho natural; rodar com --velha v0.29.45.2. Passa também na v0.29.46, que se recupera neste caminho"
+    "juiz": "válido",
+    "obs": "v0.29.47 (8e56ab8): 1 de 1."
    },
-   "atualizado": "2027-01-02T02:27:36.757Z"
+   "atualizado": "2027-01-02T03:02:34.957Z",
+   "achados": [
+    "F-536",
+    "F-623"
+   ]
+  },
+  {
+   "id": "T-961",
+   "nome": "Juiz: PC que estava desligado no turno de ontem atualiza, e a regra por item não pode começar antes",
+   "tela": "pontuacao",
+   "cenario": ".tribunal/cenarios/v0.29.47/juiz-regra-pontos-pc-desligado-no-turno-de-ontem.json",
+   "criado": "2027-01-02T03:02:34.282Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T03:02:34.282Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "v0.29.47 (8e56ab8): 2 de 2 falha; passa na v0.29.46. O PC vai de verdade do app antigo para o novo."
+    }
+   ],
+   "achados": [
+    "F-623"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "v0.29.47 (8e56ab8): 2 de 2 falha; passa na v0.29.46. O PC vai de verdade do app antigo para o novo."
+   },
+   "atualizado": "2027-01-02T03:02:34.282Z"
+  },
+  {
+   "id": "T-962",
+   "nome": "Juiz: a data mudada num PC com o relógio adiantado é corrigida em outro",
+   "tela": "pontuacao",
+   "cenario": ".tribunal/cenarios/v0.29.47/juiz-regra-pontos-data-com-relogio-adiantado.json",
+   "criado": "2027-01-02T03:02:34.356Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T03:02:34.356Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "v0.29.47 (8e56ab8): 2 de 2 falha; passa na v0.29.46. Ressalva: a data é escolhida por código, como no calendário."
+    }
+   ],
+   "achados": [
+    "F-623"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "v0.29.47 (8e56ab8): 2 de 2 falha; passa na v0.29.46. Ressalva: a data é escolhida por código, como no calendário."
+   },
+   "atualizado": "2027-01-02T03:02:34.356Z"
+  },
+  {
+   "id": "T-963",
+   "nome": "Juiz: restaurar na mesma noite um backup de antes da regra por item",
+   "tela": "pontuacao",
+   "cenario": ".tribunal/cenarios/v0.29.47/juiz-regra-pontos-backup-de-antes-na-mesma-noite.json",
+   "criado": "2027-01-02T03:02:34.444Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T03:02:34.444Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "v0.29.47 (8e56ab8): 2 de 2 falha; igual na v0.29.46. Ressalva: o robô põe o cursor no campo; prova o dado, não a navegação."
+    }
+   ],
+   "achados": [
+    "F-623"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "v0.29.47 (8e56ab8): 2 de 2 falha; igual na v0.29.46. Ressalva: o robô põe o cursor no campo; prova o dado, não a navegação."
+   },
+   "atualizado": "2027-01-02T03:02:34.444Z"
+  },
+  {
+   "id": "T-964",
+   "nome": "Juiz: restaurar seis dias depois um backup de antes da regra por item",
+   "tela": "pontuacao",
+   "cenario": ".tribunal/cenarios/v0.29.47/juiz-regra-pontos-backup-de-antes-seis-dias-depois.json",
+   "criado": "2027-01-02T03:02:34.530Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T03:02:34.530Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "v0.29.47 (8e56ab8): 1 de 1. Ressalva: o robô põe o cursor no campo; prova o dado, não a navegação."
+    }
+   ],
+   "achados": [
+    "F-623"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "v0.29.47 (8e56ab8): 1 de 1. Ressalva: o robô põe o cursor no campo; prova o dado, não a navegação."
+   },
+   "atualizado": "2027-01-02T03:02:34.530Z"
+  },
+  {
+   "id": "T-965",
+   "nome": "Juiz: data e valor mudados na tela com um PC sem internet e outro saindo do app antigo",
+   "tela": "pontuacao",
+   "cenario": ".tribunal/cenarios/v0.29.47/juiz-regra-pontos-tres-pcs-sem-internet-e-app-antigo.json",
+   "criado": "2027-01-02T03:02:34.618Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T03:02:34.618Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido com ressalva",
+     "obs": "v0.29.47 (8e56ab8): 2 de 2. Ressalva: o robô põe o cursor no campo; prova o dado, não a navegação."
+    }
+   ],
+   "achados": [
+    "F-623"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido com ressalva",
+    "obs": "v0.29.47 (8e56ab8): 2 de 2. Ressalva: o robô põe o cursor no campo; prova o dado, não a navegação."
+   },
+   "atualizado": "2027-01-02T03:02:34.618Z"
+  },
+  {
+   "id": "T-966",
+   "nome": "Juiz: um administrador volta um valor ao padrão enquanto outro, sem internet, muda outro valor",
+   "tela": "pontuacao",
+   "cenario": ".tribunal/cenarios/v0.29.47/juiz-regra-pontos-volta-ao-padrao-e-outro-administrador.json",
+   "criado": "2027-01-02T03:02:34.698Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T03:02:34.698Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "válido com ressalva",
+     "obs": "v0.29.47 (8e56ab8): 2 de 2 falha; igual na v0.29.46. Ressalva: o robô põe o cursor no campo; prova o dado, não a navegação."
+    }
+   ],
+   "achados": [
+    "F-624"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "falhou",
+    "juiz": "válido com ressalva",
+    "obs": "v0.29.47 (8e56ab8): 2 de 2 falha; igual na v0.29.46. Ressalva: o robô põe o cursor no campo; prova o dado, não a navegação."
+   },
+   "atualizado": "2027-01-02T03:02:34.698Z"
+  },
+  {
+   "id": "T-967",
+   "nome": "Juiz: digitar o dia em Vale a partir de não pode gravar a data pela metade",
+   "tela": "pontuacao",
+   "cenario": ".tribunal/cenarios/v0.29.47/juiz-regra-pontos-data-digitada-pela-metade.json",
+   "criado": "2027-01-02T03:02:34.774Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T03:02:34.774Z",
+     "rodada": null,
+     "resultado": "falhou",
+     "juiz": "válido",
+     "obs": "v0.29.47 (8e56ab8): 2 de 2 falha; igual na v0.29.46."
+    }
+   ],
+   "achados": [
+    "F-625"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "falhou",
+    "juiz": "válido",
+    "obs": "v0.29.47 (8e56ab8): 2 de 2 falha; igual na v0.29.46."
+   },
+   "atualizado": "2027-01-02T03:02:34.774Z"
+  },
+  {
+   "id": "T-968",
+   "nome": "Juiz: Esc em cada campo do item fora da pré, no item novo e no já lançado",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/v0.29.47/juiz-esc-em-cada-campo-do-item-fora-da-pre.json",
+   "criado": "2027-01-02T03:02:35.035Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T03:02:35.035Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.47 (8e56ab8): 1 de 1; na 436d460 dá 6 erros."
+    }
+   ],
+   "achados": [
+    "F-622"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.47 (8e56ab8): 1 de 1; na 436d460 dá 6 erros."
+   },
+   "atualizado": "2027-01-02T03:02:35.035Z"
+  },
+  {
+   "id": "T-969",
+   "nome": "Juiz: Enter repetido nas três perguntas novas não responde, e ninguém fica preso no teclado",
+   "tela": "separacao",
+   "cenario": ".tribunal/cenarios/v0.29.47/juiz-enter-repetido-nas-tres-perguntas.json",
+   "criado": "2027-01-02T03:02:35.186Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T03:02:35.186Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "válido",
+     "obs": "v0.29.47 (8e56ab8): 1 de 1; falha na 436d460. Enter 2 e 3 vezes não responde; Esc, Tab e Shift+Tab valem na hora; o Enter depois de 0,65 s vale."
+    }
+   ],
+   "achados": [
+    "F-529",
+    "F-620"
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "válido",
+    "obs": "v0.29.47 (8e56ab8): 1 de 1; falha na 436d460. Enter 2 e 3 vezes não responde; Esc, Tab e Shift+Tab valem na hora; o Enter depois de 0,65 s vale."
+   },
+   "atualizado": "2027-01-02T03:02:35.186Z"
+  },
+  {
+   "id": "T-970",
+   "nome": "Regra dos pontos: a data digitada só vale no Enter ou ao sair do campo",
+   "tela": "pontuacao",
+   "cenario": ".tribunal/cenarios/v0.29.47/regra-dos-pontos-data-digitada.json",
+   "criado": "2027-01-02T03:14:26.319Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T03:14:26.319Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "pendente",
+     "obs": "F-625. O Tab dentro do campo só passa do dia para o mês."
+    }
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "pendente",
+    "obs": "F-625. O Tab dentro do campo só passa do dia para o mês."
+   },
+   "atualizado": "2027-01-02T03:14:26.319Z"
+  },
+  {
+   "id": "T-971",
+   "nome": "Backup de hoje cedo restaurado pelo botão, com internet, num PC na v0.29.46",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/v0.29.47/backup-de-hoje-cedo-pelo-botao-com-internet.json",
+   "criado": "2027-01-02T03:14:26.403Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T03:14:26.403Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "pendente",
+     "obs": "Roda com --velha publicada. Passou também com a versão nova nos dois PCs."
+    }
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "pendente",
+    "obs": "Roda com --velha publicada. Passou também com a versão nova nos dois PCs."
+   },
+   "atualizado": "2027-01-02T03:14:26.403Z"
+  },
+  {
+   "id": "T-972",
+   "nome": "Backup de hoje cedo restaurado pelo botão, sem internet, num PC na v0.29.46",
+   "tela": "cadastros",
+   "cenario": ".tribunal/cenarios/v0.29.47/backup-de-hoje-cedo-pelo-botao-sem-internet.json",
+   "criado": "2027-01-02T03:14:26.482Z",
+   "historico": [
+    {
+     "quando": "2027-01-02T03:14:26.482Z",
+     "rodada": null,
+     "resultado": "passou",
+     "juiz": "pendente",
+     "obs": "Roda com --velha publicada. Passou também com a versão nova nos dois PCs."
+    }
+   ],
+   "ultimo": {
+    "rodada": null,
+    "resultado": "passou",
+    "juiz": "pendente",
+    "obs": "Roda com --velha publicada. Passou também com a versão nova nos dois PCs."
+   },
+   "atualizado": "2027-01-02T03:14:26.482Z"
   }
  ],
  "teclado": {

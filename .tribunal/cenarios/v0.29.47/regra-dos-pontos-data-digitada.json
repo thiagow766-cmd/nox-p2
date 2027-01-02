@@ -1,0 +1,125 @@
+{
+ "nome": "Regra dos pontos: a data digitada em Vale a partir de só vale no Enter ou ao sair do campo",
+ "objetivo": "O navegador do robô mostra o mês primeiro: 01202027 é 20/01/2027.",
+ "tela": "#pontuacao",
+ "prep": [
+  "amostra",
+  {
+   "js": "M.ptsItem={desde:'2027-01-01'};salvar();desenhar()",
+   "nome": "a regra vale desde 01/01/2027"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 300
+  },
+  {
+   "focar": "#ptDesde"
+  },
+  {
+   "tecla": "ArrowRight"
+  },
+  {
+   "digitar": "20"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "M.ptsItem.desde==='2027-01-01'&&!(M.pontosCfgHist||[]).length"
+   }
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.id==='ptDesde'&&M.ptsItem.desde==='2027-01-01'"
+   }
+  },
+  {
+   "anotar": "Esc devolve a data de antes"
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "conferir": {
+    "js": "$('ptDesde').value==='2027-01-01'&&!(M.pontosCfgHist||[]).length"
+   }
+  },
+  {
+   "anotar": "Enter vale, uma vez só"
+  },
+  {
+   "focar": "#ptDesde"
+  },
+  {
+   "digitar": "01202027"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "foto": "enter"
+  },
+  {
+   "mostrar": "M.ptsItem.desde+' | '+(M.pontosCfgHist||[]).length+' | foco '+document.activeElement.id+' | '+document.querySelector('#toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "M.ptsItem.desde==='2027-01-20'&&M.ptsItem.mao===1&&M.pontosCfgHist.length===1",
+    "semErros": true
+   }
+  },
+  {
+   "anotar": "sair do campo com Tab também vale"
+  },
+  {
+   "focar": "#v-pontuacao [data-ptn='itSep']"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "mostrar": "document.activeElement.id"
+  },
+  {
+   "focar": "#ptDesde"
+  },
+  {
+   "digitar": "01252027"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "M.ptsItem.desde+' | foco '+(document.activeElement.id||document.activeElement.dataset.ptn||document.activeElement.tagName)"
+  },
+  {
+   "conferir": {
+    "js": "M.ptsItem.desde==='2027-01-25'&&M.pontosCfgHist.length===2&&document.activeElement.id!=='ptDesde'",
+    "semErros": true
+   }
+  }
+ ]
+}

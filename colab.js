@@ -110,12 +110,19 @@ $('v-pontuacao').addEventListener('change', e => { const t = e.target, k = t.dat
   if (k) { const v = numV(t.value); if (v === '' || v < 0) { aviso('Valor: só número (0 ou mais).', 'bad'); desenhar(); return; } if ((k === 'seqDias' || k === 'kgPasso' || k === 'constDias') && !(v > 0)) { aviso('Esse valor precisa ser maior que zero.', 'bad'); desenhar(); return; }
     if (v > 10 * (PTN_PADRAO[k] || 0.1)) { t.value = String(PTN[k]).replace('.', ','); janela('Valor muito alto?', '<p><b>' + esc(String(v).replace('.', ',')) + '</b> é muito acima do padrão (' + esc(String(PTN_PADRAO[k]).replace('.', ',')) + '). Muda os pontos de todos os dias da regra por item.</p>', [['Usar mesmo assim', 'dng', () => ptnMudar(k, v)], ['Cancelar', '', () => desenhar()]], 1); return; }
     ptnMudar(k, v); return; }
-  if (t.id !== 'ptDesde') return; const de = (M.ptsItem || {}).desde || '', para = t.value; if (para === de) return;
+  if (t.id === 'ptDesde' && Date.now() - ptTecla > 1500) ptDesdeVale(t); });
+/* "Vale a partir de" (F-625, 02/01): digitando, o navegador monta datas no meio do caminho (o 2 do 20 já era dia 02), e cada uma mudava a regra de todos. Digitada, só vale no Enter ou ao sair do campo; escolhida no calendário, vale na hora. */
+let ptTecla = 0;
+$('v-pontuacao').addEventListener('keydown', e => { if (e.target.id !== 'ptDesde') return; if (e.key === 'Enter') { e.preventDefault(); ptDesdeVale(e.target); } else if (!/^(Tab|Shift|Control|Alt|Meta)$/.test(e.key)) ptTecla = Date.now(); });
+$('v-pontuacao').addEventListener('focusout', e => { const t = e.target; if (t.id === 'ptDesde') setTimeout(() => { if (t.isConnected && document.activeElement !== t) ptDesdeVale(t); }); });   // trocar de janela não é sair do campo
+function ptDesdeVale(t) {
+  ptTecla = 0; const de = (M.ptsItem || {}).desde || '', para = t.value; if (para === de) return;
   if (!para || para < META_INICIO) { aviso('A regra por item precisa de uma data a partir de ' + br(META_INICIO) + '.', 'bad'); desenhar(); return; }
-  const aplica = () => { M.ptsItem = Object.assign({}, M.ptsItem, { desde: para }); ptnReg('Por item: vale a partir de', de ? br(de) : '—', br(para)); aviso('A pontuação por item vale a partir de ' + br(para) + '.'); };
+  const aplica = () => { M.ptsItem = Object.assign({}, M.ptsItem, { desde: para, em: new Date().toISOString(), mao: 1 }); ptnReg('Por item: vale a partir de', de ? br(de) : '—', br(para)); aviso('A pontuação por item vale a partir de ' + br(para) + '.'); };
   const fech = Object.keys(expM().dias).filter(d => diaFechado(d) && (de && de < para ? d >= de && d < para : d >= para && (!de || d < de)));
   t.value = de; if (!fech.length) { aplica(); return; }
-  janela('Mudar os pontos de dias fechados?', '<p>' + fech.length + ' dia(s) já fechado(s) passam para a ' + (de && de < para ? 'regra antiga' : 'regra por item') + ', e os pontos da equipe nesses dias mudam.</p>', [['Mudar mesmo assim', 'dng', aplica], ['Cancelar', '', null]]); });
+  janela('Mudar os pontos de dias fechados?', '<p>' + fech.length + ' dia(s) já fechado(s) passam para a ' + (de && de < para ? 'regra antiga' : 'regra por item') + ', e os pontos da equipe nesses dias mudam.</p>', [['Mudar mesmo assim', 'dng', aplica], ['Cancelar', '', null]]);
+}
 /* Regras por função (15/12/2026) ficam separadas, para controle: dá para ver a diferença por pessoa e voltar ao jeito antigo. */
 function ptsFuncaoCard() {
   const on = PTS.funcao !== 0, per = typeof periodosExp === 'function' ? periodosExp().find(p => p.id[0] === 'm') : null;

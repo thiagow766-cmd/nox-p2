@@ -2,14 +2,14 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 23:27 · app v0.29.46 · ciclo 2 · 648 achado(s), 58 decisão(ões), 960 teste(s) salvos
+Atualizada em 02/01/2027, 00:14 · app v0.29.46 · ciclo 2 · 650 achado(s), 58 decisão(ões), 972 teste(s) salvos
 
 ## Onde paramos
 
 - **Última fechada:** C2-R02 · Turno com a equipe em vários PCs, nuvem, Drive e app desatualizado. Consertadas as perdas de dados achadas, feita a pontuação por item e a trava de versão (F-534 a F-616). O Juiz aprovou a b5490cb para segunda, 04/01/2027, às 10:00; bateria, regressão e sorteio rodaram nela sem piora. Falta o 'pode publicar' do dono.
 - **Rodadas do Tribunal no ciclo:** 2 de 10 · próxima: R03 (Pesagem + Memória de cálculo)
 
-## Corrigidos aguardando re-teste (156)
+## Corrigidos aguardando re-teste (157)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -54,6 +54,7 @@ Atualizada em 01/01/2027, 23:27 · app v0.29.46 · ciclo 2 · 648 achado(s), 58 
 | F-285 | alta | Médias de caixa | não funciona como deveria | Médias: Corrigir aceita valor absurdo (2540 kg) ou líquido maior que a caixa cheia (250 > 23) e grava sem avisar | corrigido | C1-R11 |
 | F-293 | alta | Pesagem | não funciona como deveria | Memória: o atalho do lote suspeito leva ao Peso bruto sem selecionar o valor, e o número certo digitado por cima se junta ao errado | corrigido | C1-R11 |
 | F-623 | alta | Sistema de pontuação | não funciona como deveria | Vários PCs: a data em que a regra por item começou podia andar para a frente sozinha, e os dias do meio voltavam para a regra antiga | corrigido | - |
+| F-624 | alta | Sistema de pontuação | não funciona como deveria | Dois administradores: voltar um valor da pontuação ao padrão é desfeito quando o outro muda outro valor ao mesmo tempo | corrigido | - |
 | F-008 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: número com letra ('1o', '12 cx') é descartado sem aviso — e, se o campo já tinha número, o número gravado no Banco de tara é apagado | corrigido | C1-R01 |
 | F-009 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: a coluna 'Cx por pallet' nunca mostra número — a linha sai da lista no instante em que Cx/camada e Camadas ficam preenchidas, e quem digitou não vê o resultado | corrigido | C1-R01 |
 | F-010 | média | Painel do dia | não funciona como deveria | Painel do dia, Amarração por fornecedor: 'do pedido de hoje' não reconhece produto de hoje que está no Banco de tara com outro código — com o pedido de exemplo o bloco diz 2, mas são 7 linhas (Contra Filé da Frigotil e Picanha da Bordon ficam fora) | corrigido | C1-R01 |
@@ -142,6 +143,7 @@ Atualizada em 01/01/2027, 23:27 · app v0.29.46 · ciclo 2 · 648 achado(s), 58 
 | F-513 | média | Folhas e PDFs | navegação por teclado | Folhas: o quadro 'Ficou de fora' entrou entre a escolha da loja e o Baixar; loja, Tab, Enter leva à Triagem em vez de baixar | corrigido | C2-R02 |
 | F-515 | média | Folhas e PDFs | navegação por teclado | Folhas: o quadro 'Ficou de fora' entrou entre 'Baixar PDF do dia' e 'Identificação do turno', e o Enter de costume levava à Triagem | corrigido | C2-R02 |
 | F-516 | média | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Clicar num botão logo depois de digitar num campo não fazia nada: a tela era redesenhada no meio do clique | corrigido | C2-R02 |
+| F-625 | média | Sistema de pontuação | navegação por teclado | Sistema de pontuação: digitar o dia em "Vale a partir de" grava a data pela metade | corrigido | - |
 | F-012 | baixa | Painel do dia | não funciona como deveria | Painel do dia sem pedido importado: o passo '5. Pesou' diz 'sem produtos de peso hoje' antes de se saber o que veio no pedido | corrigido | C1-R01 |
 | F-021 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Busca rápida não acha a tela 'Segurança e login': 'seguranca' dá 'Nada encontrado' | corrigido | C1-R01 |
 | F-022 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | layout / visual | Caminho no alto mostra pedaço do contador do menu: 'Turno / Empilhador 0/' e 'Turno / Pesagem 0/' | corrigido | C1-R01 |
@@ -168,7 +170,6 @@ Atualizada em 01/01/2027, 23:27 · app v0.29.46 · ciclo 2 · 648 achado(s), 58 
 | F-299 | baixa | Segurança e login | não funciona como deveria | Tela travada pelo Alt+L diz 'Ficou 15 minutos sem uso', mesmo tendo sido travada na hora | corrigido | C1-R11 |
 | F-300 | baixa | Folhas e PDFs | layout / visual | Resumo para nota: páginas de continuação de uma loja grande não dizem de qual loja são | corrigido | C1-R11 |
 | F-489 | baixa | Pesagem | não funciona como deveria | Pesagem: com Enter rápido ou segurado, o aviso de erro vai juntando "Agora: Loja destino 2. Agora: Loja destino 3…" e não sai da tela | corrigido | C2-R01 |
-| F-622 | baixa | Separação das lojas | não funciona como deveria | Item fora da pré: Esc com o cursor em Caixas ou Unidades dá erro de JavaScript | corrigido | - |
 
 ## A validar pelo Juiz (5)
 
@@ -204,7 +205,7 @@ Atualizada em 01/01/2027, 23:27 · app v0.29.46 · ciclo 2 · 648 achado(s), 58 
 | F-601 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | Máquina lenta e digitação sem pausa: a nuvem pode não entrar nem mandar enquanto a pessoa digita, porque o limite de 90 s recomeça | aberto | C2-R02 |
 | F-621 | baixa | Expedição | acréscimo para ficar mais eficiente | Número acima do pedido, ainda não confirmado, some sem aviso quando a tela trava ou recarrega | aberto | - |
 
-## Verificados (corrigidos e re-testados) (426)
+## Verificados (corrigidos e re-testados) (427)
 
 | ID | Gravidade | Tela | Tipo | Achado | Status | Rodada |
 |---|---|---|---|---|---|---|
@@ -634,6 +635,7 @@ Atualizada em 01/01/2027, 23:27 · app v0.29.46 · ciclo 2 · 648 achado(s), 58 
 | F-617 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | A faixa de versão nova pode mostrar o número da versão que o PC já tem | verificado | C2-R02 |
 | F-618 | baixa | App inteiro (menu, barra de cima, busca, login, tema) | não funciona como deveria | A espera de 30 minutos das marcas não acaba se o relógio do PC voltar | verificado | C2-R02 |
 | F-620 | baixa | Separação das lojas | não funciona como deveria | Esc na pergunta do item fora da pré repetido fecha tudo e perde o que foi digitado | verificado | - |
+| F-622 | baixa | Separação das lojas | não funciona como deveria | Item fora da pré: Esc com o cursor em Caixas ou Unidades dá erro de JavaScript | verificado | - |
 
 ## Decididos (o usuário escolheu manter) (6)
 
@@ -1718,9 +1720,21 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | T-955 | Separação das lojas | Juiz: clicar fora das três perguntas novas vale como Cancelar | passou | válido com ressalva | - | .tribunal/cenarios/v0.29.47/juiz-clique-fora-vale-como-cancelar.json |
 | T-956 | Empilhador | Juiz: as outras janelas continuam iguais com Esc e clique fora | passou | válido com ressalva | - | .tribunal/cenarios/v0.29.47/juiz-outras-janelas-iguais-com-esc-e-clique-fora.json |
 | T-957 | Segurança e login | Juiz: login com nome igual ao da equipe marcado como ninguém | passou | válido | - | .tribunal/cenarios/v0.29.47/juiz-login-com-nome-igual-marcado-ninguem.json |
-| T-958 | - | Item fora da pré: Esc com o cursor no campo que acabou de ser digitado | passou | - | - | .tribunal/cenarios/v0.29.47/fora-da-pre-esc-no-campo.json |
-| T-959 | - | A data em que a regra por item começou só muda quando uma pessoa muda | passou | - | - | .tribunal/cenarios/v0.29.47/regra-dos-pontos-data-marcada-sozinha.json |
-| T-960 | - | PC que estava desligado no app velho atualiza dias depois: a data da regra não muda | passou | - | - | .tribunal/cenarios/v0.29.47/regra-dos-pontos-nao-muda-de-data.json |
+| T-958 | Separação das lojas | Item fora da pré: Esc com o cursor no campo que acabou de ser digitado | passou | válido | - | .tribunal/cenarios/v0.29.47/fora-da-pre-esc-no-campo.json |
+| T-959 | Sistema de pontuação | A data em que a regra por item começou só muda quando uma pessoa muda | passou | válido com ressalva | - | .tribunal/cenarios/v0.29.47/regra-dos-pontos-data-marcada-sozinha.json |
+| T-960 | Sistema de pontuação | PC que estava desligado no app velho atualiza dias depois: a data em que a regra por item começou não muda | passou | válido | - | .tribunal/cenarios/v0.29.47/regra-dos-pontos-nao-muda-de-data.json |
+| T-961 | Sistema de pontuação | Juiz: PC que estava desligado no turno de ontem atualiza, e a regra por item não pode começar antes | falhou | válido | - | .tribunal/cenarios/v0.29.47/juiz-regra-pontos-pc-desligado-no-turno-de-ontem.json |
+| T-962 | Sistema de pontuação | Juiz: a data mudada num PC com o relógio adiantado é corrigida em outro | falhou | válido com ressalva | - | .tribunal/cenarios/v0.29.47/juiz-regra-pontos-data-com-relogio-adiantado.json |
+| T-963 | Sistema de pontuação | Juiz: restaurar na mesma noite um backup de antes da regra por item | falhou | válido com ressalva | - | .tribunal/cenarios/v0.29.47/juiz-regra-pontos-backup-de-antes-na-mesma-noite.json |
+| T-964 | Sistema de pontuação | Juiz: restaurar seis dias depois um backup de antes da regra por item | passou | válido com ressalva | - | .tribunal/cenarios/v0.29.47/juiz-regra-pontos-backup-de-antes-seis-dias-depois.json |
+| T-965 | Sistema de pontuação | Juiz: data e valor mudados na tela com um PC sem internet e outro saindo do app antigo | passou | válido com ressalva | - | .tribunal/cenarios/v0.29.47/juiz-regra-pontos-tres-pcs-sem-internet-e-app-antigo.json |
+| T-966 | Sistema de pontuação | Juiz: um administrador volta um valor ao padrão enquanto outro, sem internet, muda outro valor | falhou | válido com ressalva | - | .tribunal/cenarios/v0.29.47/juiz-regra-pontos-volta-ao-padrao-e-outro-administrador.json |
+| T-967 | Sistema de pontuação | Juiz: digitar o dia em Vale a partir de não pode gravar a data pela metade | falhou | válido | - | .tribunal/cenarios/v0.29.47/juiz-regra-pontos-data-digitada-pela-metade.json |
+| T-968 | Separação das lojas | Juiz: Esc em cada campo do item fora da pré, no item novo e no já lançado | passou | válido | - | .tribunal/cenarios/v0.29.47/juiz-esc-em-cada-campo-do-item-fora-da-pre.json |
+| T-969 | Separação das lojas | Juiz: Enter repetido nas três perguntas novas não responde, e ninguém fica preso no teclado | passou | válido | - | .tribunal/cenarios/v0.29.47/juiz-enter-repetido-nas-tres-perguntas.json |
+| T-970 | Sistema de pontuação | Regra dos pontos: a data digitada só vale no Enter ou ao sair do campo | passou | pendente | - | .tribunal/cenarios/v0.29.47/regra-dos-pontos-data-digitada.json |
+| T-971 | Banco de tara e paletização | Backup de hoje cedo restaurado pelo botão, com internet, num PC na v0.29.46 | passou | pendente | - | .tribunal/cenarios/v0.29.47/backup-de-hoje-cedo-pelo-botao-com-internet.json |
+| T-972 | Banco de tara e paletização | Backup de hoje cedo restaurado pelo botão, sem internet, num PC na v0.29.46 | passou | pendente | - | .tribunal/cenarios/v0.29.47/backup-de-hoje-cedo-pelo-botao-sem-internet.json |
 
 ## Teclado por tela (nota 0 a 5)
 

@@ -1,0 +1,173 @@
+{
+ "nome": "Juiz: a data mudada num PC com o relógio adiantado é corrigida em outro",
+ "objetivo": "F-623: quem corrigiu viu a data de antes; a correção vale, mesmo com a hora do primeiro PC errada. A data é escolhida no campo por código, como faz o calendário, porque digitar o dia grava pela metade.",
+ "pcs": {
+  "sala": {},
+  "casa": {},
+  "exp": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "ODAIR",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrarPelaNuvem",
+   "quem": "ODAIR"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "relogio",
+   "minutos": 180
+  },
+  {
+   "faz": "esperar",
+   "ms": 500
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "pontuacao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((()=>{const e=$('ptDesde');e.focus();e.value='2026-12-21';e.dispatchEvent(new Event('change',{bubbles:true}));return true})());if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "escolhe 21/12 em Vale a partir de, como no calendário do campo"
+  },
+  {
+   "faz": "esperar",
+   "ms": 400
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(($('modal').hidden||([...document.querySelectorAll('#mbox [data-mb]')].find(b=>/Mudar mesmo/.test(b.textContent)).click(),true)));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "se perguntar dos dias fechados, confirma"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "(()=>{const v=(M.ptsItem.desde==='2026-12-21'||JSON.stringify(M.ptsItem));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "a data da sala chega"
+  },
+  {
+   "pc": "casa",
+   "faz": "tela",
+   "tela": "pontuacao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "(()=>{const v=((()=>{const e=$('ptDesde');e.focus();e.value='2026-12-18';e.dispatchEvent(new Event('change',{bubbles:true}));return true})());if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "escolhe 18/12 em Vale a partir de, como no calendário do campo"
+  },
+  {
+   "faz": "esperar",
+   "ms": 400
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "(()=>{const v=(($('modal').hidden||([...document.querySelectorAll('#mbox [data-mb]')].find(b=>/Mudar mesmo/.test(b.textContent)).click(),true)));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "se perguntar dos dias fechados, confirma"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "(()=>{const v=(M.ptsItem.desde==='2026-12-18'||JSON.stringify(M.ptsItem));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "a casa corrige para 18"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(M.ptsItem.desde==='2026-12-18'||JSON.stringify(M.ptsItem));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "vale a última mudança"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "(()=>{const v=(M.ptsItem.desde==='2026-12-18'||JSON.stringify(M.ptsItem));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "vale a última mudança"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const v=(M.ptsItem.desde==='2026-12-18'||JSON.stringify(M.ptsItem));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "vale a última mudança"
+  },
+  {
+   "faz": "iguais"
+  }
+ ],
+ "equipe": [
+  "RAMIRO",
+  "IRIS",
+  "CELINA",
+  "ODAIR",
+  "SEVERO",
+  "KLEBER"
+ ],
+ "inicio": "2026-12-15T20:00:00-03:00"
+}

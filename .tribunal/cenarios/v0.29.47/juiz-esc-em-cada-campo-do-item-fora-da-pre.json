@@ -1,0 +1,438 @@
+{
+ "nome": "Juiz: Esc em cada campo do item fora da pré, no item novo e no já lançado",
+ "objetivo": "F-622: sair com Esc de qualquer um dos seis campos não dá erro, não grava item novo e não muda o que já estava lançado. A chegada ao botão e a abertura do lápis são preparo; o teste é o campo e o Esc.",
+ "tela": "#separacao",
+ "prep": [
+  "amostra"
+ ],
+ "passos": [
+  {
+   "focar": "#foraAdd"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "focar": "#fLj"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Escape",
+   "ate": {
+    "js": "$('modal').hidden"
+   },
+   "max": 2
+  },
+  {
+   "esperar": 250
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&!(S.fora||[]).length",
+    "semErros": true
+   }
+  },
+  {
+   "focar": "#foraAdd"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "focar": "#fLj"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "BAT"
+  },
+  {
+   "tecla": "Escape",
+   "ate": {
+    "js": "$('modal').hidden"
+   },
+   "max": 2
+  },
+  {
+   "esperar": 250
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&!(S.fora||[]).length",
+    "semErros": true
+   }
+  },
+  {
+   "focar": "#foraAdd"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "focar": "#fLj"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "BATATA PRE-FRITA PUBLIC 2KG (789043)"
+  },
+  {
+   "tecla": "Escape",
+   "ate": {
+    "js": "$('modal').hidden"
+   },
+   "max": 2
+  },
+  {
+   "esperar": 250
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&!(S.fora||[]).length",
+    "semErros": true
+   }
+  },
+  {
+   "focar": "#foraAdd"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "focar": "#fLj"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "BATATA PRE-FRITA PUBLIC 2KG (789043)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='fCd'"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "789"
+  },
+  {
+   "tecla": "Escape",
+   "ate": {
+    "js": "$('modal').hidden"
+   },
+   "max": 2
+  },
+  {
+   "esperar": 250
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&!(S.fora||[]).length",
+    "semErros": true
+   }
+  },
+  {
+   "focar": "#foraAdd"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "focar": "#fLj"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "BATATA PRE-FRITA PUBLIC 2KG (789043)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='fUc'"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Escape",
+   "ate": {
+    "js": "$('modal').hidden"
+   },
+   "max": 2
+  },
+  {
+   "esperar": 250
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&!(S.fora||[]).length",
+    "semErros": true
+   }
+  },
+  {
+   "focar": "#foraAdd"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "focar": "#fLj"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "BATATA PRE-FRITA PUBLIC 2KG (789043)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='fCx'"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Escape",
+   "ate": {
+    "js": "$('modal').hidden"
+   },
+   "max": 2
+  },
+  {
+   "esperar": 250
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&!(S.fora||[]).length",
+    "semErros": true
+   }
+  },
+  {
+   "focar": "#foraAdd"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "focar": "#fLj"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "BATATA PRE-FRITA PUBLIC 2KG (789043)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='fUn'"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "30"
+  },
+  {
+   "tecla": "Escape",
+   "ate": {
+    "js": "$('modal').hidden"
+   },
+   "max": 2
+  },
+  {
+   "esperar": 250
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&!(S.fora||[]).length",
+    "semErros": true
+   }
+  },
+  {
+   "focar": "#foraAdd"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "focar": "#fLj"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "PRODUTO QUE NINGUEM PEDIU"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='fUc'"
+   },
+   "max": 20
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='fCx'"
+   },
+   "max": 20
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&S.fora.length===1&&String(S.fora[0].cx)==='4'&&String(S.fora[0].un)==='48'"
+   }
+  },
+  {
+   "js": "editarFora(S.fora[0].id)",
+   "nome": "abre o lápis do item lançado"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='fCx'"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "9"
+  },
+  {
+   "conferir": {
+    "js": "$('fUn').value==='108'"
+   }
+  },
+  {
+   "tecla": "Escape",
+   "ate": {
+    "js": "$('modal').hidden"
+   },
+   "max": 2
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&S.fora.length===1&&String(S.fora[0].cx)==='4'&&String(S.fora[0].un)==='48'",
+    "semErros": true
+   }
+  }
+ ]
+}

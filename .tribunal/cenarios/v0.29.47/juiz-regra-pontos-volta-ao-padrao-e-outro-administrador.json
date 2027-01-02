@@ -1,0 +1,228 @@
+{
+ "nome": "Juiz: um administrador volta um valor ao padrão enquanto outro, sem internet, muda outro valor",
+ "objetivo": "F-623: voltar ao padrão é uma mudança e tem de valer em todos, junto com a do outro. O robô põe o cursor no campo e digita: prova o dado, não a navegação da tela.",
+ "pcs": {
+  "sala": {},
+  "casa": {},
+  "exp": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "ODAIR",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrarPelaNuvem",
+   "quem": "ODAIR"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "pontuacao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#v-pontuacao [data-ptn='itSep']"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Control+a"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "0,3"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(JSON.stringify((M.ptsItem||{}).cfg||{})==='{\"itSep\":0.3}'||JSON.stringify((M.ptsItem||{}).cfg||{}));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "o valor mudado na tela chega"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "(()=>{const v=(JSON.stringify((M.ptsItem||{}).cfg||{})==='{\"itSep\":0.3}'||JSON.stringify((M.ptsItem||{}).cfg||{}));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "o valor mudado na tela chega"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const v=(JSON.stringify((M.ptsItem||{}).cfg||{})==='{\"itSep\":0.3}'||JSON.stringify((M.ptsItem||{}).cfg||{}));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "o valor mudado na tela chega"
+  },
+  {
+   "pc": "casa",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "casa",
+   "faz": "tela",
+   "tela": "pontuacao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "casa",
+   "faz": "focar",
+   "em": "#v-pontuacao [data-ptn='palSep']"
+  },
+  {
+   "pc": "casa",
+   "faz": "tecla",
+   "tecla": "Control+a"
+  },
+  {
+   "pc": "casa",
+   "faz": "digitar",
+   "texto": "0,2"
+  },
+  {
+   "pc": "casa",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "pontuacao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#v-pontuacao [data-ptn='itSep']"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Control+a"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "0,1"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(JSON.stringify((M.ptsItem||{}).cfg||{})==='{}'||JSON.stringify((M.ptsItem||{}).cfg||{}));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "a sala voltou o item ao padrão"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "faz": "esperar",
+   "ms": 2500
+  },
+  {
+   "pc": "casa",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(JSON.stringify((M.ptsItem||{}).cfg||{})==='{\"palSep\":0.2}'||JSON.stringify((M.ptsItem||{}).cfg||{}));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "item no padrão, pallet 0,2"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "(()=>{const v=(JSON.stringify((M.ptsItem||{}).cfg||{})==='{\"palSep\":0.2}'||JSON.stringify((M.ptsItem||{}).cfg||{}));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "item no padrão, pallet 0,2"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const v=(JSON.stringify((M.ptsItem||{}).cfg||{})==='{\"palSep\":0.2}'||JSON.stringify((M.ptsItem||{}).cfg||{}));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "item no padrão, pallet 0,2"
+  },
+  {
+   "faz": "iguais"
+  }
+ ],
+ "equipe": [
+  "RAMIRO",
+  "IRIS",
+  "CELINA",
+  "ODAIR",
+  "SEVERO",
+  "KLEBER"
+ ],
+ "inicio": "2026-12-15T20:00:00-03:00"
+}

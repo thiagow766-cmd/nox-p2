@@ -1,0 +1,317 @@
+{
+ "nome": "Juiz: Enter repetido nas três perguntas novas não responde, e ninguém fica preso no teclado",
+ "objetivo": "Enter duas ou três vezes seguidas deixa a pergunta aberta e nada gravado; Esc, Tab e Shift+Tab respondem na hora, e o Enter sozinho depois do tempo volta a valer. A troca de tela é preparo.",
+ "tela": "#separacao",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=['RAMIRO','IRIS','CELINA','ODAIR','SEVERO'];expM().confAuto='';salvar();desenhar()",
+   "nome": "equipe inventada"
+  }
+ ],
+ "passos": [
+  {
+   "focar": "#foraAdd"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "focar": "#fLj"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "BATATA PRE-FRITA PUBLIC 2KG (789043)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='fCx'"
+   },
+   "max": 20
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.textContent==='Salvar'"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&document.activeElement.textContent==='Cancelar'&&/já está na loja 1/.test($('mbox').textContent)&&!(S.fora||[]).length"
+   }
+  },
+  {
+   "esperar": 650
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&document.activeElement.textContent==='Cancelar'&&/já está na loja 1/.test($('mbox').textContent)"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&$('fPr')&&$('fPr').value==='BATATA PRE-FRITA PUBLIC 2KG (789043)'&&$('fCx').value==='4'&&document.activeElement.id==='fPr'&&!(S.fora||[]).length"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.textContent==='Salvar'"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&$('fCx')&&$('fCx').value==='4'&&!(S.fora||[]).length"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.textContent==='Salvar'"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&document.activeElement.textContent==='Lançar mais um'"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&S.fora.length===1&&String(S.fora[0].cx)==='4'"
+   }
+  },
+  {
+   "js": "S.colab={'1':'RAMIRO'};mudou();location.hash='#expedicao';desenhar()",
+   "nome": "vai para a Expedição, com RAMIRO na loja 1"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "focar": "#qkN"
+  },
+  {
+   "tecla": "Home"
+  },
+  {
+   "tecla": "ArrowDown",
+   "ate": {
+    "js": "document.activeElement.value==='IRIS'"
+   },
+   "max": 30
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "ArrowDown",
+   "ate": {
+    "js": "document.activeElement.id==='qkK'&&document.activeElement.value==='fifo'"
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='qkT'"
+   },
+   "max": 20
+  },
+  {
+   "digitar": "1:50"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&document.activeElement.textContent==='Cancelar'&&/Mais itens/.test($('mbox').textContent)&&(((expDia(S.turno)||{L:{}}).L['1']||{}).fifo||'')===''"
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.textContent==='Lançar assim mesmo'"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&(((expDia(S.turno)||{L:{}}).L['1']||{}).fifo||'')==='IRIS 50'"
+   }
+  },
+  {
+   "js": "S.desceu={'1120924':'RAMIRO'};empAnotar('1120924');mudou();location.hash='#empilhador';desenhar()",
+   "nome": "vai para Empilhadores, com RAMIRO no produto"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "focar": "[data-dmadd='1120924']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "digitar": "IRIS"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.dmp!==undefined"
+   },
+   "max": 6
+  },
+  {
+   "digitar": "60"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden&&document.activeElement.textContent==='Cancelar'&&/60/.test($('mbox').textContent)&&!S.desceuMais['1120924'][0].p"
+   }
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 250
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&!S.desceuMais['1120924'][0].p&&document.activeElement.dataset.dmp!==undefined"
+   }
+  },
+  {
+   "digitar": "60"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 650
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 250
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&!S.desceuMais['1120924'][0].p"
+   }
+  },
+  {
+   "digitar": "60"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "conferir": {
+    "js": "/^Gravar 60/.test(document.activeElement.textContent)"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&S.desceuMais['1120924'][0].p===60",
+    "semErros": true
+   }
+  }
+ ]
+}

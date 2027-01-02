@@ -37,7 +37,7 @@ const ptsDe = d => ptsNova(d) ? PTN : PTS;
 function ptsIniciar() {
   if (!M || !S || !S.turno || (M.ptsItem && M.ptsItem.desde)) return false;
   const ha = diasEntre(S.turno, isoHoje()); if (!(ha >= -1 && ha <= 2) || diaFechado(S.turno)) return false;
-  M.ptsItem = Object.assign({}, M.ptsItem, { desde: S.turno }); return true;
+  M.ptsItem = Object.assign({}, M.ptsItem, { desde: S.turno, em: new Date().toISOString() }); return true;   // a hora separa quem marcou primeiro (F-623)
 }
 /** Valor de uma regra por função (se a chave nova não existir, usa a antiga). */
 const ptsF = (k, velho) => PTS[k] !== undefined ? PTS[k] : PTS[velho] !== undefined ? PTS[velho] : 1;   // funcao 1 = regras por função de 15/12 (FIFO, conf. unidades, divisão pelos itens); 0 = como era até 14/12

@@ -1,0 +1,200 @@
+{
+ "nome": "Juiz: restaurar seis dias depois um backup de antes da regra por item",
+ "objetivo": "F-623: o backup não tem a regra por item. Restaurar não muda a data nem os valores que já valem na equipe. O robô põe o cursor no campo e digita: prova o dado, não a navegação da tela.",
+ "pcs": {
+  "sala": {
+   "versao": "v0.29.45.2"
+  },
+  "exp": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "ODAIR",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "colab",
+   "loja": 1,
+   "valor": "RAMIRO"
+  },
+  {
+   "pc": "sala",
+   "faz": "baixarBackup",
+   "nota": "backup de antes da regra por item, no app antigo"
+  },
+  {
+   "faz": "passar",
+   "horas": 22
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "faz": "esperar",
+   "ms": 600
+  },
+  {
+   "pc": "sala",
+   "faz": "atualizarApp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "faz": "esperar",
+   "ms": 800
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((M.ptsItem||{}).desde==='2026-12-15'||JSON.stringify(M.ptsItem));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "a regra começa no 15"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrarPelaNuvem",
+   "quem": "ODAIR"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "pontuacao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#v-pontuacao [data-ptn='itSep']"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Control+a"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "0,3"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const v=(JSON.stringify((M.ptsItem||{}).cfg||{})==='{\"itSep\":0.3}'||JSON.stringify((M.ptsItem||{}).cfg||{}));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "o valor mudado chega"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const v=((localStorage.setItem('juizp14',JSON.stringify(pontosPeriodo(['2026-12-14']).L.map(x=>x.nome+' '+x.pontos.toFixed(2)))),true));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": ""
+  },
+  {
+   "faz": "passar",
+   "horas": 144
+  },
+  {
+   "pc": "sala",
+   "faz": "restaurar",
+   "baixado": "sala"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=((M.ptsItem||{}).desde==='2026-12-15'||JSON.stringify(M.ptsItem));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "a data continua a que já valia"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const v=((M.ptsItem||{}).desde==='2026-12-15'||JSON.stringify(M.ptsItem));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "a data continua a que já valia"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(JSON.stringify((M.ptsItem||{}).cfg||{})==='{\"itSep\":0.3}'||JSON.stringify((M.ptsItem||{}).cfg||{}));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "o valor mudado na tela continua"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const v=(JSON.stringify((M.ptsItem||{}).cfg||{})==='{\"itSep\":0.3}'||JSON.stringify((M.ptsItem||{}).cfg||{}));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "o valor mudado na tela continua"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const v=(JSON.stringify(pontosPeriodo(['2026-12-14']).L.map(x=>x.nome+' '+x.pontos.toFixed(2)))===localStorage.getItem('juizp14')||JSON.stringify(pontosPeriodo(['2026-12-14']).L.map(x=>x.nome+' '+x.pontos.toFixed(2))));if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "os pontos do dia 14 não mudam no outro PC"
+  },
+  {
+   "faz": "iguais"
+  }
+ ],
+ "equipe": [
+  "RAMIRO",
+  "IRIS",
+  "CELINA",
+  "ODAIR",
+  "SEVERO",
+  "KLEBER"
+ ],
+ "inicio": "2026-12-14T20:00:00-03:00"
+}

@@ -1,0 +1,173 @@
+{
+ "nome": "Backup de hoje cedo restaurado pelo botão, com internet, num PC na v0.29.46: o que a equipe lançou não some",
+ "objetivo": "Limite do jtSegue: ele compara a quantidade, e lançamento novo cobre a falta. Rodar com --velha publicada.",
+ "inicio": "2026-12-14T20:00:00-03:00",
+ "ritmo": 1,
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 50.5
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "doca",
+   "faz": "baixarBackup",
+   "nota": "o backup de hoje cedo: só a loja 1"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 2,
+   "valor": 102.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 3,
+   "valor": 103.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 6,
+   "valor": 106.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 7,
+   "valor": 107.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 8,
+   "valor": 108.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 20000,
+   "js": "(async()=>{if(typeof nuvemSobeMudanca!=='function')return true;const q=((await nuvemBase('dia'))||{}).sid;NUV.fichas=NUV.fichas||{};const f=NUV.fichas.dia=NUV.fichas.dia||{};f.refaz=true;f.ut=(await nuvemBase('dia')).ut;NUV.envio.dia=(NUV.envio.dia||0)+1;await nuvemEnviar();return ((await nuvemBase('dia'))||{}).sid!==q})()",
+   "nota": "a sala manda a cópia inteira: o app publicado só enxerga essa"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "espera": 8000,
+   "js": "(async()=>{await nuvemPuxar();await new Promise(r=>setTimeout(r,800));return [2,3,6,7,8].every(l=>(S.peso[\"L\"+l]||{}).H===100+l+0.5)})()",
+   "nota": "a doca velha já viu os 5 pesos da sala"
+  },
+  {
+   "pc": "doca",
+   "faz": "restaurar",
+   "baixado": "doca",
+   "nota": "restaura pelo botão Restaurar backup, como a pessoa faz"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 21,
+   "valor": 221.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 22,
+   "valor": 222.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 23,
+   "valor": 223.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "faz": "esperar",
+   "ms": 7000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=[1,2,3,6,7,8].filter(l=>!(S.peso[\"L\"+l]||{}).H);if(v.length)throw new Error(\"SUMIRAM DA SALA as lojas \"+v.join()+\" | AVISOS: \"+window.__avisos.slice(-3).join(\" // \"));return true})()",
+   "nota": "antes de a doca atualizar: os 5 continuam na sala"
+  },
+  {
+   "pc": "doca",
+   "faz": "fechar"
+  },
+  {
+   "pc": "doca",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "doca",
+   "faz": "abrir",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=[1,2,3,6,7,8,21,22,23].filter(l=>!(S.peso[\"L\"+l]||{}).H);if(v.length)throw new Error(\"SUMIRAM DA SALA as lojas \"+v.join()+\" | AVISOS: \"+window.__avisos.slice(-3).join(\" // \"));return true})()",
+   "nota": "os 5 pesos da equipe continuam e os 3 da doca entraram"
+  },
+  {
+   "faz": "nadaSumiu"
+  }
+ ]
+}
