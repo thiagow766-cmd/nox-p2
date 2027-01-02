@@ -1,0 +1,333 @@
+{
+ "nome": "Juiz: nome em três grupos da mesma loja, com a divisão dos pallets conferida",
+ "objetivo": "F-524. O cenário original só mostrava os pontos. Conta à mão, loja 6 com 9 itens: RAMIRO 1 + 1/2 + 1/2 = 2 itens, IRIS 6, CELINA e NEUSA 1/2 cada. Com 7 pallets: RAMIRO 1,556 e IRIS 4,667. Com a contagem de 26: 5,778 e 17,333 (0,78 e 2,33 ponto), e a soma dos pallets é 26. focar só escolhe a célula do + de cada item: o assunto é a conta.",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=['RAMIRO','IRIS','CELINA','ODAIR','SEVERO','NEUSA','RAMON'];expM().confAuto='';salvar();desenhar()",
+   "nome": "equipe inventada"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separacao"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='sepLoja'"
+   },
+   "max": 60
+  },
+  {
+   "tecla": "ArrowDown",
+   "ate": {
+    "js": "sepLoja==='6'"
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.sab==='6|u'"
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.n==='IRIS'"
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*1000)/1000,'pal '+Math.round(p.sepPal*1000)/1000,'desc '+Math.round(p.puxIt*1000)/1000+'/'+Math.round(p.puxPal*1000)/1000,'conf '+p.confIt]])))+' L1='+JSON.stringify(expDia(S.turno).L['1']||{})+' L2='+((expDia(S.turno).L['2']||{}).sep||'')+' L6='+((expDia(S.turno).L['6']||{}).sep||'')"
+  },
+  {
+   "anotar": "a loja 6 toda é da IRIS: 9 itens 0,9 + 7 pallets 0,7 = 1,6"
+  },
+  {
+   "conferir": {
+    "js": "((pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='IRIS')||{}).pontos||0)===1.38"
+   }
+  },
+  {
+   "anotar": "no + de 3 itens: 684563 só RAMIRO; 789043 RAMIRO e CELINA; 678736 RAMIRO e NEUSA (a IRIS sai dos três)"
+  },
+  {
+   "focar": "#v-separacao [data-sqo='u'][data-c='684563'][data-l='6']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "focar": "#qeCorpo [data-qe='IRIS']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "focar": "#qeCorpo [data-qe='RAMIRO']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "focar": "#v-separacao [data-sqo='u'][data-c='789043'][data-l='6']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "focar": "#qeCorpo [data-qe='IRIS']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "focar": "#qeCorpo [data-qe='RAMIRO']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "focar": "#qeCorpo [data-qe='CELINA']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "focar": "#v-separacao [data-sqo='u'][data-c='678736'][data-l='6']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "focar": "#qeCorpo [data-qe='IRIS']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "focar": "#qeCorpo [data-qe='RAMIRO']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "focar": "#qeCorpo [data-qe='NEUSA']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "foto": "tres-grupos"
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*1000)/1000,'pal '+Math.round(p.sepPal*1000)/1000,'desc '+Math.round(p.puxIt*1000)/1000+'/'+Math.round(p.puxPal*1000)/1000,'conf '+p.confIt]])))+' L1='+JSON.stringify(expDia(S.turno).L['1']||{})+' L2='+((expDia(S.turno).L['2']||{}).sep||'')+' L6='+((expDia(S.turno).L['6']||{}).sep||'')"
+  },
+  {
+   "conferir": {
+    "js": "Math.abs(((pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='RAMIRO')||{}).sepIt||0)-2)<0.001&&Math.abs(((pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='RAMIRO')||{}).sepPal||0)-1.0769230769)<0.001&&Math.abs(((pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='IRIS')||{}).sepPal||0)-3.2307692308)<0.001&&Math.abs(((pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='RAMIRO')||{}).pontos||0)-0.31)<0.006"
+   }
+  },
+  {
+   "anotar": "à mão: RAMIRO 1 + 1/2 + 1/2 = 2 itens de 9; pallets 7 x 2/9 = 1,56. IRIS 6 de 9 = 4,67 pallets"
+  },
+  {
+   "conferir": {
+    "js": "expDia(S.turno).L['6'].sep==='RAMIRO 1 + RAMIRO 1, CELINA 1 + RAMIRO 1, NEUSA 1 + IRIS 6'"
+   }
+  },
+  {
+   "mostrar": "pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='RAMIRO').dg.map(x=>x.t+' = '+Math.round(x.v*1000)/1000).join(' // ')"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "contagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#contagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "focar": "[data-ctp='6']"
+  },
+  {
+   "digitar": "26"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*1000)/1000,'pal '+Math.round(p.sepPal*1000)/1000,'desc '+Math.round(p.puxIt*1000)/1000+'/'+Math.round(p.puxPal*1000)/1000,'conf '+p.confIt]])))+' L1='+JSON.stringify(expDia(S.turno).L['1']||{})+' L2='+((expDia(S.turno).L['2']||{}).sep||'')+' L6='+((expDia(S.turno).L['6']||{}).sep||'')"
+  },
+  {
+   "conferir": {
+    "js": "Math.abs(((pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='RAMIRO')||{}).sepPal||0)-4)<0.001&&Math.abs(((pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='IRIS')||{}).sepPal||0)-12)<0.001&&Math.abs(((pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='RAMIRO')||{}).pontos||0)-0.6)<0.006&&Math.abs(((pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='IRIS')||{}).pontos||0)-1.8)<0.006&&Math.abs(((pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='CELINA')||{}).sepPal||0)-1)<0.001&&Math.abs(pontosPeriodo([S.turno],{semBonus:true}).L.reduce((a,x)=>a+(x.sepPal||0),0)-18)<0.001"
+   }
+  },
+  {
+   "anotar": "contagem 26: à mão RAMIRO 5,78 pallets e IRIS 17,33"
+  },
+  {
+   "anotar": "a mesma noite na regra antiga (1 pallet = 1 ponto), que é a que está publicada: a data da regra nova vai para amanhã"
+  },
+  {
+   "js": "window._d=M.ptsItem.desde;M.ptsItem.desde='2099-01-01'",
+   "nome": "mesma noite na regra antiga"
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*1000)/1000,'pal '+Math.round(p.sepPal*1000)/1000,'desc '+Math.round(p.puxIt*1000)/1000+'/'+Math.round(p.puxPal*1000)/1000,'conf '+p.confIt]])))+' L1='+JSON.stringify(expDia(S.turno).L['1']||{})+' L2='+((expDia(S.turno).L['2']||{}).sep||'')+' L6='+((expDia(S.turno).L['6']||{}).sep||'')"
+  },
+  {
+   "mostrar": "pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='RAMIRO').dg.map(x=>x.t+' = '+Math.round(x.v*1000)/1000).join(' // ')"
+  },
+  {
+   "js": "M.ptsItem.desde=window._d",
+   "nome": "volta a regra nova"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "exppainel"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#exppainel'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "(document.querySelector('#v-exppainel [data-pcol=\"RAMIRO|sep\"]')||{}).textContent"
+  },
+  {
+   "focar": "#v-exppainel [data-pcol='RAMIRO|sep']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "$('mbox').innerText.replace(/\\s+/g,' ')"
+  },
+  {
+   "foto": "detalhe-no-painel"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

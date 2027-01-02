@@ -1,0 +1,84 @@
+{
+ "nome": "Controle de pedidos: filtro-teclado",
+ "objetivo": "Escolher turno, loja e situação só com o teclado: depois de cada escolha o cursor continua na lista escolhida",
+ "prep": [
+  "amostra",
+  {
+   "js": "const G=linhasPeso(); G[0].linhas.forEach(x=>{S.peso[x.k]={H:Math.round(x.ped+Number(x.I)*2+25)}}); mudou(); desenhar()",
+   "nome": "preparo: pesa só os lotes da 1ª loja"
+  },
+  {
+   "js": "const t=S.turno; ['2026-12-15','2026-12-16','2026-12-17'].forEach(d=>{S.turno=d; cpEnviar();}); S.turno=t; S.cpEnviado=''; mudou(); desenhar()",
+   "nome": "preparo: 3 turnos anteriores no controle"
+  }
+ ],
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#cpT"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "ArrowDown",
+   "conferir": {
+    "foco": {
+     "seletor": "#cpT"
+    }
+   }
+  },
+  {
+   "mostrar": "JSON.stringify([cpTurno, document.activeElement.id||document.activeElement.tagName])"
+  },
+  {
+   "tecla": "ArrowDown",
+   "conferir": {
+    "foco": {
+     "seletor": "#cpT"
+    },
+    "js": "cpTurno===[...new Set(M.cp.map(r=>r[0]))].sort((a,b)=>dnum(b)-dnum(a))[2]"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "conferir": {
+    "foco": {
+     "seletor": "#cpL"
+    }
+   }
+  },
+  {
+   "tecla": "ArrowDown",
+   "vezes": 3,
+   "conferir": {
+    "foco": {
+     "seletor": "#cpL"
+    },
+    "js": "cpLoja!=='*' && [...document.querySelectorAll('#v-cpedidos tbody tr')].every(t=>t.cells[1].textContent===cpLoja)"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "conferir": {
+    "foco": {
+     "seletor": "#cpS"
+    }
+   }
+  },
+  {
+   "tecla": "ArrowDown",
+   "conferir": {
+    "foco": {
+     "seletor": "#cpS"
+    },
+    "semErros": true
+   },
+   "fotoDepois": "sit"
+  }
+ ],
+ "tela": "#cpedidos"
+}

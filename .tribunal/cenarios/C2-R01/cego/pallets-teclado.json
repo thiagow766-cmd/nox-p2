@@ -1,0 +1,59 @@
+{
+ "nome": "T2 pallets 3d teclado",
+ "objetivo": "Escolher produto e capacidade do caminhao pelo teclado",
+ "tela": "#pallets",
+ "prep": [
+  "amostra"
+ ],
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#plist button[data-p='789043']"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "$('cap1').innerText+' | '+$('cap2').innerText+' | '+document.activeElement.outerHTML.slice(0,80)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#camCap"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "$('palGeral').innerText.slice(0,500)"
+  },
+  {
+   "conferir": {
+    "js": "M.caminhao.max===4",
+    "semErros": true
+   },
+   "foto": "pal"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "nome": "Pesagem: virgula esquecida (31250 no lugar de 312,50)",
+ "objetivo": "Sem media cadastrada, um peso 100 vezes maior deve ter algum aviso ou marca",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "31250"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "mostrar": "JSON.stringify([S.peso,(k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1335241|640058').N,(k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1335241|640058').st,document.getElementById('toast').hidden])"
+  },
+  {
+   "foto": "absurdo"
+  },
+  {
+   "conferir": {
+    "js": "(k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1335241|640058').st!=='ok' || !document.getElementById('toast').hidden"
+   }
+  }
+ ],
+ "tela": "#peso"
+}

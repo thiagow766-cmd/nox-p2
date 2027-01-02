@@ -1,0 +1,136 @@
+{
+ "nome": "tri-caixa-quebrada-erros",
+ "objetivo": "Caixas que desceram: 12,2 vira 13 no Peso com aviso; -3,5 e \"12a\" são recusados e o número de antes continua; 1.068,5 vira 1069",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "529433"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f==='caixas'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "12,2"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "S.dec['529433'].caixas+' | '+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "S.dec['529433'].caixas===13"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f==='caixas'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "-3,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "S.dec['529433'].caixas+' | '+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "S.dec['529433'].caixas===13"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f==='caixas'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "12a"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "S.dec['529433'].caixas+' | '+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "S.dec['529433'].caixas===13"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f==='caixas'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1.068,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "S.dec['529433'].caixas+' | '+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "S.dec['529433'].caixas===1069"
+   }
+  }
+ ]
+}

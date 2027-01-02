@@ -1,0 +1,151 @@
+{
+ "nome": "exppainel-filtros",
+ "objetivo": "Trocar Dia/Semana/Mês/Ano e o período pelo teclado, com o foco ficando no controle usado e os números certos",
+ "tela": "#exppainel",
+ "prep": {
+  "js": "(async()=>{const E=expM(); Object.assign(E.dias, {\"2026-11-30\": {\"L\": {\"1\": {\"sep\": \"TOBIAS 10\"}}}, \"2026-12-21\": {\"L\": {\"1\": {\"sep\": \"ROGERIO 12\", \"pesos\": \"TOBIAS 3\", \"kg\": 150.5, \"cUni\": \"KLEBER\", \"cPeso\": \"TOBIAS\", \"cTot\": \"JONAS\"}, \"2\": {\"sep\": \"KLEBER 8, ANSELMO 6\", \"atac\": \"PAULO 2\", \"cUni\": \"ROGERIO\"}}}, \"2026-12-22\": {\"L\": {\"1\": {\"sep\": \"ROGERIO 20\"}, \"3\": {\"fifo\": \"RAMIRO 5\", \"pesos\": \"TOBIAS 4\", \"kg\": 1068.5, \"cPeso\": \"TOBIAS\"}}}, \"2026-12-23\": {\"L\": {\"2\": {\"sep\": \"KLEBER 7 + JONAS 3\", \"cUni\": \"ROGERIO, JONAS\", \"cTot\": \"CAMILO\"}, \"10\": {\"pesos\": \"TOBIAS 2\", \"kg\": 312.25, \"cPeso\": \"TOBIAS\"}}}}); await salvar(); desenhar();})()",
+  "nome": "lança na Expedição os dias 30/11, 21, 22 e 23/12 (dados de partida)"
+ },
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-pk=dia]"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "ppKind==='dia'"
+   }
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-exppainel .kpi b')].map(b=>b.textContent).join('|')"
+  },
+  {
+   "conferir": {
+    "js": "document.querySelector('#v-exppainel .kpi b').textContent==='12'"
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "[data-pk=dia]",
+     "visivel": true
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "nome": "Semana"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "ppKind==='semana'"
+   }
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-exppainel .kpi b')].map(b=>b.textContent).join('|')"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "nome": "Semana"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.querySelector('#v-exppainel .kpi b').textContent==='66'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Ano"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "ppKind==='ano'"
+   }
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-exppainel .kpi b')].map(b=>b.textContent).join('|')"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "nome": "Ano"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.querySelector('#v-exppainel .kpi b').textContent==='76'"
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "ppKind==='mes'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ppSel"
+    }
+   },
+   "max": 10
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-exppainel .kpi b')].map(b=>b.textContent).join('|')"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#ppSel"
+    },
+    "js": "ppId==='2026-11' && document.querySelector('#v-exppainel .kpi b').textContent==='10'"
+   }
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#ppSel"
+    },
+    "js": "ppId==='2026-12'"
+   }
+  }
+ ]
+}

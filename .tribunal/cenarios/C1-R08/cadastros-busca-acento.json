@@ -1,0 +1,41 @@
+{
+ "nome": "Cadastros: busca sem acento",
+ "objetivo": "Digitar figado (sem acento, como no turno) e achar Fígado",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "banco"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#cadBusca"
+    }
+   },
+   "max": 90
+  },
+  {
+   "digitar": "figado",
+   "atraso": 40
+  },
+  {
+   "mostrar": "JSON.stringify([document.querySelectorAll('#v-cadastros tbody tr').length, Object.values(M.banco).flat().filter(b=>/f[ií]gado/i.test(b.prod)).map(b=>b.prod)])"
+  },
+  {
+   "conferir": {
+    "js": "document.querySelectorAll('#v-cadastros tbody tr').length>0"
+   }
+  }
+ ]
+}

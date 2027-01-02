@@ -1,0 +1,117 @@
+{
+ "nome": "Um PC limpa o caminhão da viagem e o outro troca as lojas dele ao mesmo tempo",
+ "objetivo": "F-574. Dois PCs no app novo, sem internet por um instante: a sala limpa o 1º caminhão e a mesa acrescenta uma loja nele. O caminhão tem de ficar inteiro, com a placa, nos dois PCs; antes sobravam as lojas sem placa.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cam",
+   "dia": 14,
+   "id": "CAM1",
+   "valor": "1 e 2"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cam",
+   "dia": 14,
+   "id": "CAM2",
+   "valor": "3"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "mesa",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "sala",
+   "faz": "apagar",
+   "tipo": "cam",
+   "dia": 14,
+   "id": "CAM1",
+   "nota": "a sala limpa o 1º caminhão"
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "cam",
+   "dia": 14,
+   "id": "CAM1",
+   "valor": "1, 2 e 9"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "mesa",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "sala",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 12000,
+   "nota": "o caminhão mexido fica inteiro, com a placa",
+   "js": "(()=>{const c=(M.contagem||{})['2026-12-14']||{},x='frig '+(c.fech||[]).filter(x=>x.reb).map(x=>x.id+'='+x.reb).sort().join(' ')+' cam '+(c.viagens||[]).flat().filter(x=>x&&(x.cam||x.lojas)).map(x=>(x.cam||'SEM PLACA')+'='+x.lojas).sort().join(' ');if(x!==\"frig  cam CAM1=1, 2 e 9 CAM2=3\")throw new Error(x+' | '+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; '));return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "espera": 12000,
+   "nota": "o caminhão mexido fica inteiro, com a placa",
+   "js": "(()=>{const c=(M.contagem||{})['2026-12-14']||{},x='frig '+(c.fech||[]).filter(x=>x.reb).map(x=>x.id+'='+x.reb).sort().join(' ')+' cam '+(c.viagens||[]).flat().filter(x=>x&&(x.cam||x.lojas)).map(x=>(x.cam||'SEM PLACA')+'='+x.lojas).sort().join(' ');if(x!==\"frig  cam CAM1=1, 2 e 9 CAM2=3\")throw new Error(x+' | '+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; '));return true})()"
+  }
+ ]
+}

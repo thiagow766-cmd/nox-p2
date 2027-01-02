@@ -1,0 +1,389 @@
+{
+ "nome": "Empilhador: turno completo só com teclado — quem desceu e conferido nos 13 produtos, menu, Painel do dia e pontos",
+ "objetivo": "O empilhador abre a tela pelo Ctrl+K a partir do Painel do dia e, só com teclado, anota quem desceu (começo do nome, vírgula para dois) e marca Conferido nos 13 produtos (9 do Unitário e 4 do Peso), linha por linha com Tab e Espaço. Tudo tem que ficar gravado em S.desceu e S.emp com o nome completo da equipe, o cursor não pode se perder depois de cada Tab, o contador do menu e o passo 3 do Painel têm que dizer 13 de 13, e os pallets descidos têm que bater com a conta à mão nos pontos (estado do dia e tela Colaboradores). Desde a v0.29.46 (D-040, 31/12) não há mais a caixinha Conferido: o nome em Quem desceu vale como feito.",
+ "tela": "#painel",
+ "prep": "amostra",
+ "bibliotecas": false,
+ "passos": [
+  {
+   "anotar": "Começo do turno no Painel do dia: o empilhador abre a tela pela busca (Ctrl+K)"
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#v-painel .steps a:nth-child(3)",
+     "contem": "0 de 13 produtos com"
+    },
+    "js": "document.getElementById('nEmp').textContent === '0/13'"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#empilhador' && !document.getElementById('v-empilhador').hidden",
+    "texto": {
+     "seletor": "#v-empilhador",
+     "contem": "Já desceram: 0 de 13 produtos"
+    }
+   },
+   "foto": "empilhador-aberto"
+  },
+  {
+   "anotar": "Conta quantos Tab da tela aberta até o 1º 'Quem desceu' (IOG POLPA, 1ª linha do Unitário)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Quem desceu",
+     "linha": 1
+    },
+    "js": "document.activeElement.dataset.desc === '1222732'"
+   },
+   "max": 15
+  },
+  {
+   "anotar": "Cada linha como no turno: nome (o começo basta, vírgula para dois), Tab (vai ao +), Tab (próxima linha). Os 9 do Unitário e depois os 4 do Peso, sem sair do teclado."
+  },
+  {
+   "digitar": "was"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement.dataset.dmadd === '1222732' && (S.desceu || {})['1222732'] === 'WASHINGTON'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu"
+    },
+    "js": "document.activeElement.dataset.desc === '1120924'"
+   }
+  },
+  {
+   "digitar": "was"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement.dataset.dmadd === '1120924' && (S.desceu || {})['1120924'] === 'WASHINGTON'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu"
+    },
+    "js": "document.activeElement.dataset.desc === '789043'"
+   }
+  },
+  {
+   "digitar": "cri, kle"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement.dataset.dmadd === '789043' && (S.desceu || {})['789043'] === 'CRISTOVAO, KLEBER'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu"
+    },
+    "js": "document.activeElement.dataset.desc === '974335'"
+   }
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#v-empilhador input[data-desc=\"789043\"]",
+     "igual": "CRISTOVAO, KLEBER"
+    }
+   },
+   "foto": "tres-linhas"
+  },
+  {
+   "digitar": "kleber"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement.dataset.dmadd === '974335' && (S.desceu || {})['974335'] === 'KLEBER'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu"
+    },
+    "js": "document.activeElement.dataset.desc === '801224'"
+   }
+  },
+  {
+   "digitar": "Jonas"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement.dataset.dmadd === '801224' && (S.desceu || {})['801224'] === 'JONAS'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu"
+    },
+    "js": "document.activeElement.dataset.desc === '684563'"
+   }
+  },
+  {
+   "digitar": "jon"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement.dataset.dmadd === '684563' && (S.desceu || {})['684563'] === 'JONAS'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu"
+    },
+    "js": "document.activeElement.dataset.desc === '691093'"
+   }
+  },
+  {
+   "digitar": "was"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement.dataset.dmadd === '691093' && (S.desceu || {})['691093'] === 'WASHINGTON'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu"
+    },
+    "js": "document.activeElement.dataset.desc === '915231'"
+   }
+  },
+  {
+   "digitar": "ANSELMO"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement.dataset.dmadd === '915231' && (S.desceu || {})['915231'] === 'ANSELMO'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu"
+    },
+    "js": "document.activeElement.dataset.desc === '678736'"
+   }
+  },
+  {
+   "digitar": "ans"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement.dataset.dmadd === '678736' && (S.desceu || {})['678736'] === 'ANSELMO'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu"
+    },
+    "js": "document.activeElement.dataset.desc === '640058' && document.activeElement.closest('table') !== document.querySelector('[data-desc=\"678736\"]').closest('table')"
+   }
+  },
+  {
+   "digitar": "cri"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement.dataset.dmadd === '640058' && (S.desceu || {})['640058'] === 'CRISTOVAO'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu"
+    },
+    "js": "document.activeElement.dataset.desc === '529433'"
+   }
+  },
+  {
+   "digitar": "cri"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement.dataset.dmadd === '529433' && (S.desceu || {})['529433'] === 'CRISTOVAO'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu"
+    },
+    "js": "document.activeElement.dataset.desc === '7702'"
+   }
+  },
+  {
+   "digitar": "marcelo"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement.dataset.dmadd === '7702' && (S.desceu || {})['7702'] === 'MARCELO LIMA'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "coluna": "Quem desceu"
+    },
+    "js": "document.activeElement.dataset.desc === '697892'"
+   }
+  },
+  {
+   "digitar": "marc"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "js": "document.activeElement.dataset.dmadd === '697892' && (S.desceu || {})['697892'] === 'MARCELO LIMA'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "conferir": {
+    "js": "(() => { const E = {\"1222732\": \"WASHINGTON\", \"1120924\": \"WASHINGTON\", \"789043\": \"CRISTOVAO, KLEBER\", \"974335\": \"KLEBER\", \"801224\": \"JONAS\", \"684563\": \"JONAS\", \"691093\": \"WASHINGTON\", \"915231\": \"ANSELMO\", \"678736\": \"ANSELMO\", \"640058\": \"CRISTOVAO\", \"529433\": \"CRISTOVAO\", \"7702\": \"MARCELO LIMA\", \"697892\": \"MARCELO LIMA\"}; return Object.keys(S.desceu).length === 13 && Object.keys(E).every(c => S.desceu[c] === E[c]); })()",
+    "semErros": true
+   }
+  },
+  {
+   "conferir": {
+    "js": "[...document.querySelectorAll('#v-empilhador input[data-desc]')].map(i => i.value).join('|') === \"WASHINGTON|WASHINGTON|CRISTOVAO, KLEBER|KLEBER|JONAS|JONAS|WASHINGTON|ANSELMO|ANSELMO|CRISTOVAO|CRISTOVAO|MARCELO LIMA|MARCELO LIMA\""
+   }
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#v-empilhador",
+     "contem": "Já desceram: 13 de 13 produtos"
+    },
+    "js": "document.getElementById('nEmp').textContent === '13/13'"
+   },
+   "foto": "tudo-conferido"
+  },
+  {
+   "anotar": "Pontos de quem desceu (caixas a descer ÷ caixas por pallet), conta à mão: KLEBER = 1130/50 ÷ 2 (BATATA PRE-FRITA com CRISTOVAO) + 351/50 (PAO DE ALHO) = 11,3 + 7,02 = 18,32; CRISTOVAO = 11,3 + 180/42 + 100/49 = 17,63; JONAS = 330/176 + 120/40 = 4,88"
+  },
+  {
+   "mostrar": "JSON.stringify(expDia(S.turno).pts.pux)"
+  },
+  {
+   "conferir": {
+    "js": "(() => { const p = expDia(S.turno).pts.pux; return p.KLEBER === 18.32 && p.CRISTOVAO === 17.63 && p.JONAS === 4.88 && Object.keys(p).length === 6; })()"
+   }
+  },
+  {
+   "anotar": "Volta ao Painel do dia pela busca: o passo 3 tem que dizer 13 de 13 e feito"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "painel do dia"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#painel'"
+   }
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#v-painel .steps a:nth-child(3)",
+     "contem": "3. Empilhador desceu — feito"
+    },
+    "js": "document.querySelector('#v-painel .steps a:nth-child(3)').textContent.includes('13 de 13 produtos com') && document.querySelector('#v-painel .steps a:nth-child(3)').classList.contains('ok') && document.getElementById('nEmp').textContent === '13/13'"
+   },
+   "foto": "painel-depois"
+  },
+  {
+   "anotar": "Pontos na tela Colaboradores (o período que abre é o mês): KLEBER com 18,3 pallets descidos"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "colaboradores"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#colaboradores'"
+   }
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-colaboradores tbody tr')].map(r => [...r.children].slice(0, 7).map(t => t.textContent.trim()).join(' ; ')).join(' || ')"
+  },
+  {
+   "conferir": {
+    "js": "(() => { const r = [...document.querySelectorAll('#v-colaboradores tbody tr')].find(r => r.children[0].textContent.trim() === 'KLEBER'); return !!r && r.children[5].textContent.trim() === '18,3'; })()",
+    "semErros": true
+   },
+   "foto": "colaboradores"
+  }
+ ]
+}

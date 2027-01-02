@@ -1,0 +1,69 @@
+{
+  "nome": "Geral: Esc na busca rápida devolve o cursor ao campo com o número marcado (digitar troca o número, não emenda)",
+  "objetivo": "Furo achado pelo Diabo na correção do F-019: a busca devolvia o cursor ao Peso bruto sem marcar o texto, e 298 digitado por cima de 312,5 virava 298312,5 kg gravados. Agora o campo volta marcado, como no Tab.",
+  "tela": "#peso",
+  "prep": "amostra",
+  "bibliotecas": false,
+  "passos": [
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "coluna": "Peso bruto",
+          "linha": 1
+        }
+      },
+      "max": 60
+    },
+    {
+      "digitar": "312,5"
+    },
+    {
+      "tecla": "Control+k",
+      "conferir": {
+        "foco": {
+          "seletor": "#qkIn"
+        }
+      }
+    },
+    {
+      "digitar": "picanha"
+    },
+    {
+      "tecla": "Escape",
+      "pausa": 300,
+      "conferir": {
+        "foco": {
+          "coluna": "Peso bruto",
+          "linha": 1
+        }
+      }
+    },
+    {
+      "conferir": {
+        "js": "document.activeElement.value === '312,5' && document.activeElement.selectionStart === 0 && document.activeElement.selectionEnd === 5"
+      }
+    },
+    {
+      "digitar": "298"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "foco": {
+          "coluna": "Peso bruto",
+          "linha": 2
+        }
+      }
+    },
+    {
+      "mostrar": "'gravado: ' + JSON.stringify(Object.values(S.peso).map(x => x.H).filter(x => x !== undefined))"
+    },
+    {
+      "conferir": {
+        "js": "Object.values(S.peso).some(x => x.H === 298) && !Object.values(S.peso).some(x => x.H !== undefined && x.H !== '' && x.H !== 298)",
+        "semErros": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+ "nome": "PCs conversando ao vivo: segundos, mudanças pequenas e Ctrl+Z de cada um",
+ "objetivo": "Pedido do dono (27/12): um PC atualiza, os outros recebem sozinhos, mesmo longe. Em tempo de verdade: até 13 s para aparecer em todos, sem mandar os cadastros inteiros a cada lançamento, e o Ctrl+Z desfaz só o que a própria pessoa fez.",
+ "inicio": "2026-12-14T21:00:00-03:00",
+ "ritmo": 1,
+ "pcs": {
+  "trabalho": {},
+  "casa": {},
+  "celular": {}
+ },
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "criarPessoa",
+   "nome": "JONAS",
+   "cargo": "expedicao"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "js": "(()=>{const d=M.exp=M.exp||{};d.dias=d.dias||{};for(let i=1;i<=60;i++){const k='2026-'+(i<=30?'10':'11')+'-'+String((i-1)%30+1).padStart(2,'0');d.dias[k]=d.dias[k]||{L:{}};for(let l=1;l<=90;l++)d.dias[k].L[l]={sep:'KLEBER '+l,conf:'JONAS '+i,kg:1000+l*i,lotes:l,cUni:l*3,cPeso:l*2,cTot:l*5,fifo:'ANSELMO',atac:l%7,obs:'loja '+l+' dia '+i}}salvarJa();return JSON.stringify(M).length>400000})()",
+   "nota": "60 dias de Expedição: cadastro do tamanho de verdade"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "celular",
+   "faz": "entrarPelaNuvem",
+   "quem": "JONAS"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "trafego"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "aoVivo",
+   "dia": 1,
+   "loja": 3,
+   "max": 13,
+   "kb": 60
+  },
+  {
+   "pc": "casa",
+   "faz": "aoVivo",
+   "dia": 2,
+   "loja": 4,
+   "max": 13,
+   "kb": 60
+  },
+  {
+   "pc": "celular",
+   "faz": "aoVivo",
+   "dia": 2,
+   "loja": 5,
+   "max": 13,
+   "kb": 60
+  },
+  {
+   "pc": "casa",
+   "faz": "aoVivo",
+   "tipo": "peso",
+   "max": 13,
+   "kb": 60
+  },
+  {
+   "faz": "trafego",
+   "kb": 250,
+   "nota": "4 lançamentos em 3 aparelhos; antes desta versão eram mais de 10 MB"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "tela",
+   "tela": "#expedicao"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "js": "(expData='2026-12-14',desenhar(),true)"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "js": "!!document.querySelector('#v-expedicao input[data-kg=\"3\"]')",
+   "espera": 4000
+  },
+  {
+   "pc": "trabalho",
+   "faz": "focar",
+   "em": "#v-expedicao input[data-kg=\"3\"]"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "digitar",
+   "texto": "555"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "Number(((M.exp.dias['2026-12-14']||{L:{}}).L[3]||{}).kg)===555",
+   "espera": 13000,
+   "nota": "o KG digitado chega na casa"
+  },
+  {
+   "pc": "casa",
+   "faz": "aoVivo",
+   "dia": 14,
+   "loja": 6,
+   "campo": "fifo",
+   "max": 13,
+   "nota": "a casa mexe no mesmo dia depois"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "js": "document.activeElement&&document.activeElement.dataset.kg==='6'",
+   "espera": 1500,
+   "nota": "chegou mudança da casa e a tela foi refeita: o cursor continua no campo em que a pessoa estava (F-511)"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "tecla",
+   "tecla": "Escape"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "js": "(document.activeElement.blur(),true)",
+   "nota": "sai do campo: dentro dele o Ctrl+Z é o do próprio campo"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "tecla",
+   "tecla": "Control+z"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "js": "Number(((M.exp.dias['2026-12-14']||{L:{}}).L[3]||{}).kg||0)!==555&&!!M.exp.dias['2026-12-14'].L[6].fifo&&!!M.exp.dias['2026-12-02'].L[4].sep",
+   "espera": 1500,
+   "nota": "Ctrl+Z desfez o KG daqui e deixou o que a casa lançou"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "Number(((M.exp.dias['2026-12-14']||{L:{}}).L[3]||{}).kg||0)!==555&&!!M.exp.dias['2026-12-14'].L[6].fifo",
+   "espera": 13000,
+   "nota": "o desfazer também chega"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

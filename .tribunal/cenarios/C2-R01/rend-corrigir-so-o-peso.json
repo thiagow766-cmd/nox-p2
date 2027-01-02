@@ -1,0 +1,218 @@
+{
+ "nome": "rend-corrigir-so-o-peso",
+ "objetivo": "Peça de 80 kg da loja 7 já lançada; a pessoa vê que o peso estava errado, digita 95 e aperta Atualizar: o app pergunta se é outra peça e o Enter corrige a mesma (95 kg, uma peça só); com a outra opção ficam as duas (175 kg)",
+ "relogio": "2026-12-19T21:30:00",
+ "tela": "#rendimento",
+ "prep": [
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  },
+  {
+   "js": "expM().equipe=['CAIO','LUAN'];salvar();desenhar()",
+   "nome": "equipe com 2 nomes"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=\"peso\"]"
+    }
+   },
+   "max": 260
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "80"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=\"loja\"]"
+    }
+   },
+   "max": 260
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=\"quem\"]"
+    }
+   },
+   "max": 260
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "CAIO"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#rdLancar"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "(()=>{const d=expDia('2026-12-19')||{L:{}};return 'Expedição 19/12: '+calcExp(d).T.kg+' kg, '+Object.keys(d.rend||{}).length+' peça(s) | salvos: '+rendM().hist.length+' | na tela: '+rendM().atual.peso+' kg id='+(rendM().atual.id?'sim':'não')+' lançado='+(rendM().atual.lancado||'não')+' | aviso: '+$('toast').textContent})()"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=\"peso\"]"
+    }
+   },
+   "max": 260
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "95"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#rdLancar"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "outra peça"
+    }
+   }
+  },
+  {
+   "mostrar": "$('mbox').innerText+' | foco: '+document.activeElement.textContent"
+  },
+  {
+   "foto": "pergunta"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "Math.round(calcExp(expDia('2026-12-19')).T.kg)===95&&Object.keys(expDia('2026-12-19').rend).length===1"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-rendimento [data-rd=\"peso\"]"
+    }
+   },
+   "max": 260
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "80"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#rdLancar"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "outra peça"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "ficam as duas"
+    }
+   },
+   "max": 3
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "Math.round(calcExp(expDia('2026-12-19')).T.kg)===175&&Object.keys(expDia('2026-12-19').rend).length===2"
+   }
+  }
+ ]
+}

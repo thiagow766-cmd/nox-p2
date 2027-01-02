@@ -1,0 +1,100 @@
+{
+ "nome": "Sistema de pontuação: valores e data da regra por item",
+ "objetivo": "Mudar um valor vale na hora e fica registrado; mudar a data com dias fechados pergunta antes; dia antigo não muda sozinho",
+ "tela": "#pontuacao",
+ "prep": [
+  {
+   "js": "expM().equipe=['ANA','BRUNO','CARLOS','DIEGO','EVA','FABIO','GIL'];expM().dias['2026-12-28']={L:{'1':{sep:'ANA 10'}},pts:{pal:{'1':5}}};expM().dias['2026-12-29']={L:{'1':{sep:'ANA 10'}},pts:{pal:{'1':5}}};M.hist=[{turno:'28/12/2026'},{turno:'29/12/2026'}];M.ptsItem={desde:'2026-12-29'};salvar();desenhar()",
+   "nome": "dois dias fechados iguais, a regra começa no segundo"
+  }
+ ],
+ "passos": [
+  {
+   "conferir": {
+    "js": "pontosPeriodo(['2026-12-28'],{semBonus:true}).L[0].pontos===5&&pontosPeriodo(['2026-12-29'],{semBonus:true}).L[0].pontos===1.5&&!$('ptAntiga').open"
+   }
+  },
+  {
+   "foto": "tela"
+  },
+  {
+   "focar": "[data-ptn='itSep']"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "0,2"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300,
+   "conferir": {
+    "js": "PTN.itSep===0.2&&pontosPeriodo(['2026-12-29'],{semBonus:true}).L[0].pontos===2.5&&pontosPeriodo(['2026-12-28'],{semBonus:true}).L[0].pontos===5&&M.pontosCfgHist.slice(-1)[0].para===0.2"
+   }
+  },
+  {
+   "focar": "[data-ptn='itSep']"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "abc"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 200,
+   "conferir": {
+    "js": "PTN.itSep===0.2"
+   }
+  },
+  {
+   "js": "const t=$('ptDesde');t.value='2026-12-28';t.dispatchEvent(new Event('change',{bubbles:true}))",
+   "nome": "data trocada para um dia fechado"
+  },
+  {
+   "esperar": 200,
+   "conferir": {
+    "js": "/dias fechados/.test($('mbox').textContent)&&document.activeElement.textContent==='Cancelar'&&M.ptsItem.desde==='2026-12-29'"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200,
+   "conferir": {
+    "js": "$('modal').hidden&&M.ptsItem.desde==='2026-12-29'"
+   }
+  },
+  {
+   "js": "const t=$('ptDesde');t.value='2027-01-01';t.dispatchEvent(new Event('change',{bubbles:true}))",
+   "nome": "data trocada para 1º de janeiro"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300,
+   "conferir": {
+    "js": "M.ptsItem.desde==='2027-01-01'&&pontosPeriodo(['2026-12-29'],{semBonus:true}).L[0].pontos===5"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

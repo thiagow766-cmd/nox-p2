@@ -1,0 +1,46 @@
+{
+ "nome": "Diabo: ArrowDown no último campo e digitar sem pausa",
+ "objetivo": "F-083: o número novo troca o anterior e não perde o 1º dígito",
+ "tela": "#peso",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "focar": "#v-peso .tw:last-child tbody tr:last-child [data-col=\"I\"]"
+  },
+  {
+   "digitar": "298",
+   "atraso": 0
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "digitar": "15",
+   "atraso": 0
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "digitar": "7",
+   "atraso": 0
+  },
+  {
+   "tecla": "Tab",
+   "pausa": 300
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso)"
+  },
+  {
+   "conferir": {
+    "js": "Object.values(S.peso).some(x=>x.I===7)"
+   }
+  }
+ ]
+}

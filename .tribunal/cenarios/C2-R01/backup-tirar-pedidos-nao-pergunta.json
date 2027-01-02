@@ -1,0 +1,174 @@
+{
+ "tela": "#triagem",
+ "prep": "vazio",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Importar PDFs"
+    }
+   },
+   "max": 400
+  },
+  {
+   "arquivos": [
+    "cego/pre1.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Importar PDFs"
+    }
+   },
+   "max": 400
+  },
+  {
+   "arquivos": [
+    "cego/atac.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Importar PDFs"
+    }
+   },
+   "max": 400
+  },
+  {
+   "arquivos": [
+    "cego/atac-ling.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "js": "(async()=>{bkVigiaOk=true;await bkCopiaDia()})()",
+   "nome": "cópia do dia (a mesma que o app faz sozinho)"
+  },
+  {
+   "esperar": 1000
+  },
+  {
+   "mostrar": "'turno '+S.turno+' linhas '+S.recs.length+' registros '+bkPesoTurno()+' atacado '+Object.keys(S.atac||{}).join()+' janela='+($('modal').hidden?'nenhuma':$('mbox').innerText.replace(/\\s+/g,' ').slice(0,260))+' foco='+(document.activeElement.innerText||'').slice(0,30)"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pedidos de atacado"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#atacado'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Tirar este pedido do dia"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "mostrar": "document.activeElement.innerText"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Tirar este pedido do dia"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "'turno '+S.turno+' linhas '+S.recs.length+' registros '+bkPesoTurno()+' atacado '+Object.keys(S.atac||{}).join()+' janela='+($('modal').hidden?'nenhuma':$('mbox').innerText.replace(/\\s+/g,' ').slice(0,260))+' foco='+(document.activeElement.innerText||'').slice(0,30)"
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 3500
+  },
+  {
+   "mostrar": "'turno '+S.turno+' linhas '+S.recs.length+' registros '+bkPesoTurno()+' atacado '+Object.keys(S.atac||{}).join()+' janela='+($('modal').hidden?'nenhuma':$('mbox').innerText.replace(/\\s+/g,' ').slice(0,260))+' foco='+(document.activeElement.innerText||'').slice(0,30)"
+  },
+  {
+   "foto": "alarme"
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden"
+   }
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length===3&&!Object.keys(S.atac||{}).length"
+   }
+  }
+ ],
+ "objetivo": "Tirar 2 pedidos de atacado do dia de propósito (mais de 40% dos registros) e apertar F5: o app não pode dizer que o turno sumiu nem trazer os pedidos de volta (F-446)",
+ "nome": "backup-tirar-pedidos-nao-pergunta"
+}

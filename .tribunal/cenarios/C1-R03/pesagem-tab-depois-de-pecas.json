@@ -1,0 +1,48 @@
+{
+ "nome": "Pesagem: Tab depois de corrigir pecas",
+ "objetivo": "Depois de mudar pecas e Tab, o cursor segue para a frente (nao volta ao Peso bruto)",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "ArrowRight",
+   "vezes": 3,
+   "conferir": {
+    "js": "document.activeElement.dataset.pk==='1335241|640058'&&document.activeElement.dataset.col==='K'"
+   }
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Tab",
+   "pausa": 300
+  },
+  {
+   "mostrar": "(document.activeElement.tagName+' '+(document.activeElement.dataset.pk||document.activeElement.dataset.pext||document.activeElement.dataset.pns||document.activeElement.id||'')+' '+(document.activeElement.dataset.col||'')+' \"'+(document.activeElement.value||document.activeElement.textContent||'').trim().slice(0,40)+'\"')"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.col!=='H'"
+   }
+  }
+ ],
+ "tela": "#peso"
+}

@@ -1,0 +1,84 @@
+{
+ "nome": "Dois PCs trocam o separador da mesma loja: a lista \"Conferir\" chega nos dois, mesmo sem mudança no cadastro",
+ "porque": "F-496 (27/12). Saiu do sorteio 3002/11: a disputa nascia no turno e ficava só no PC que recebeu, porque a lista mora no cadastro e ele não era marcado para subir.",
+ "pcs": {
+  "trabalho": {},
+  "casa": {}
+ },
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "(async()=>{while(NUV.anda)await NUV.anda;clearTimeout(NUV.t);NUV.anda=new Promise(()=>{});return true})()",
+   "nota": "segura a troca deste PC: o outro grava primeiro"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "tipo": "colab",
+   "dia": 14,
+   "loja": 2,
+   "valor": "KLEBER"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "tipo": "colab",
+   "dia": 14,
+   "loja": 2,
+   "valor": "TOBIAS"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "(async()=>{NUV.anda=null;NUV.depois=null;await nuvemTrocar({soEnvia:true});return true})()",
+   "nota": "solta: ele tenta mandar, descobre que o outro gravou antes, recebe só o turno e a disputa nasce aqui"
+  },
+  {
+   "faz": "assentar",
+   "ms": 40000
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "js": "(M.disputas || []).length === 1"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "(M.disputas || []).length === 1"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

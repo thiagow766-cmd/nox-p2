@@ -1,0 +1,14 @@
+{
+ "nome": "Primeira tela: continuar sem senha só com teclado",
+ "objetivo": "A primeira tela abre com o cursor em Criar senha, o Tab passa pelos 4 caminhos e Continuar sem senha abre o Painel",
+ "portao": true,
+ "prep": "vazio",
+ "focoInicial": "manter",
+ "passos": [
+  { "conferir": { "js": "!!document.querySelector('#segTela') && document.activeElement.dataset.pt === 'senha'" } },
+  { "tecla": "Tab", "vezes": 3, "conferir": { "js": "document.activeElement.dataset.pt === 'sem'" } },
+  { "tecla": "Enter" },
+  { "esperar": 600 },
+  { "conferir": { "js": "!document.querySelector('#segTela') && !document.querySelector('#v-painel').hidden", "semErros": true } }
+ ]
+}

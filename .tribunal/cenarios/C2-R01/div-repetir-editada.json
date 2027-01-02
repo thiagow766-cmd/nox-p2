@@ -1,0 +1,126 @@
+{
+ "nome": "div-repetir-editada",
+ "objetivo": "Uma reclamação trazida da planilha sem GTIN é aberta e salva (o app completa o GTIN sozinho); trazer a mesma planilha de novo não pode duplicá-la (só teclado; preparo: pedido de exemplo, que ensina o GTIN ao app)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  "amostra"
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "divergências"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#divergencias'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Trazer da planilha"
+    }
+   },
+   "max": 80
+  },
+  {
+   "arquivos": [
+    "div-5-reclamacoes.xlsx"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "mostrar": "$('toast').textContent+' | total='+M.div.length+' '+JSON.stringify(M.div.map(x=>[x.cod,x.gtin,x.prod,x.tipo,x.status,x.resolvido||'']))"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "(document.activeElement.textContent||'').includes('CONTRA FILE')&&document.activeElement.matches('tr')"
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Divergência"
+    }
+   }
+  },
+  {
+   "mostrar": "'GTIN na janela: '+document.querySelector('[data-df=\"gtin\"]').value"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Salvar"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "conferir": {
+    "semJanela": true
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(M.div.filter(x=>x.cod==='640058').map(x=>[x.gtin,x.prod]))"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Trazer da planilha"
+    }
+   },
+   "max": 80
+  },
+  {
+   "arquivos": [
+    "div-5-reclamacoes.xlsx"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "mostrar": "$('toast').textContent+' | total='+M.div.length+' '+JSON.stringify(M.div.map(x=>[x.cod,x.gtin,x.prod,x.tipo,x.status,x.resolvido||'']))"
+  },
+  {
+   "foto": "de-novo"
+  },
+  {
+   "conferir": {
+    "js": "M.div.filter(x=>x.cod==='640058').length===1"
+   }
+  }
+ ]
+}

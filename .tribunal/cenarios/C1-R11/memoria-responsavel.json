@@ -1,0 +1,105 @@
+{
+ "nome": "memoria-responsavel",
+ "objetivo": "O PDF reimpresso do dia 18 não pode sair com o responsável do turno de hoje (conferir o texto do PDF baixado)",
+ "tela": "#triagem",
+ "prep": [
+  "amostra",
+  {
+   "js": "(async()=>{S.turno='2026-12-18';S.turnoFixo=false;S.resp='MARCOS';const P=S.peso;P['1335241|640058']={H:'312,5',M:30};P['1338794|7702']={H:'200,4',pal:[{o:'a',kg:30},{o:'m',kg:25}]};P['1348743|640058']={H:'160,25',M:30};mudou();desenhar();await salvar();})()",
+   "nome": "turno de 18/12 (responsável MARCOS) com 3 lotes pesados"
+  }
+ ],
+ "relogio": "2026-12-19T22:30:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Novo dia"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Novo dia mesmo assim"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "JSON.stringify([S.turno,S.resp,Object.keys(M.memHist||{})])"
+  },
+  {
+   "js": "(async()=>{S.turno='2026-12-19';S.resp='JOANA';await salvar();desenhar();})()",
+   "nome": "o turno atual é 19/12 com outra responsável (JOANA)"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "memoria"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#memoria'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "foto": "memoria"
+  },
+  {
+   "js": "window.__t=[];const o=window.gerarPdf;const f=window.pdfMemorias;window.pdfMemorias=l=>{const n=window.novoPdf;window.novoPdf=x=>{const d=n(x),t=d.text;d.text=(tx,...r)=>{__t.push(String(tx));return t(tx,...r)};return d};try{return f(l)}finally{window.novoPdf=n}}",
+   "nome": "anota o texto escrito no PDF (só observa)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#mcDia"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "__t.filter(x=>/Turno|Respons|Reimpr/i.test(x)).slice(0,3).join(' / ')"
+  },
+  {
+   "conferir": {
+    "js": "!__t.some(x=>x.includes('JOANA'))"
+   }
+  }
+ ]
+}

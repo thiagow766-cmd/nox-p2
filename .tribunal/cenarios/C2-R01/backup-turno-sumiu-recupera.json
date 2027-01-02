@@ -1,0 +1,64 @@
+{
+ "nome": "backup-turno-sumiu-recupera",
+ "objetivo": "O PC desligou e o app abriu vazio: a pergunta \"O turno anterior não está no app\" aparece sozinha e o Enter traz o turno de volta; depois do F5 ele continua e nada é perguntado",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "js": "(async()=>{bkVigiaOk=true;await bkCopiaDia();window._n=S.recs.length;sessionStorage.setItem('t_n',S.recs.length);clearTimeout(_tSalvar);await idbGravar({dia:null,cad:null});salvarJa=function(){};})()",
+   "nome": "o app fez a cópia do dia e depois o banco do navegador perdeu o turno"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "O turno anterior não está no app"
+    },
+    "foco": {
+     "nome": "Recuperar o turno"
+    }
+   }
+  },
+  {
+   "foto": "pergunta"
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length===0"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&S.recs.length===Number(sessionStorage.getItem('t_n'))&&S.recs.length>0&&/Turno recuperado/.test($('toast').textContent)"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&S.recs.length===Number(sessionStorage.getItem('t_n'))"
+   }
+  }
+ ]
+}

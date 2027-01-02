@@ -1,0 +1,114 @@
+{
+ "nome": "emp-conferido-amarracao",
+ "objetivo": "Conferido com a amarração antiga; a amarração muda na Triagem e a montagem dos pallets na linha do Empilhador muda: a marca não pode continuar valendo para uma montagem que ninguém conferiu",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.emp==='1120924'"
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "(document.querySelector('[data-emp=\"1120924\"]').closest('tr').innerText.replace(/\\s+/g,' ')+' ['+(document.querySelector('[data-emp=\"1120924\"]').checked?'CONFERIDO':'sem marca')+']')"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "1120924"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f==='lay'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "foto": "depois"
+  },
+  {
+   "mostrar": "(document.querySelector('[data-emp=\"1120924\"]').closest('tr').innerText.replace(/\\s+/g,' ')+' ['+(document.querySelector('[data-emp=\"1120924\"]').checked?'CONFERIDO':'sem marca')+']')"
+  },
+  {
+   "conferir": {
+    "js": "!document.querySelector('[data-emp=\"1120924\"]').checked"
+   }
+  }
+ ]
+}

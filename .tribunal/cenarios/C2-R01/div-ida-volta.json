@@ -1,0 +1,71 @@
+{
+ "nome": "div-ida-volta",
+ "objetivo": "A planilha de Divergências exportada pelo app volta num PC sem dados com as 5 reclamações iguais, inclusive as duas do mesmo produto na mesma NF (Peso e Avaria) e as duas sem código (só teclado)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "divergências"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#divergencias'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Trazer da planilha"
+    }
+   },
+   "max": 80
+  },
+  {
+   "arquivos": [
+    "div-5-reclamacoes.xlsx"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "mostrar": "$('toast').textContent+' | total='+M.div.length+' '+JSON.stringify(M.div.map(x=>[x.cod,x.gtin,x.prod,x.tipo,x.status,x.resolvido||'']))"
+  },
+  {
+   "foto": "voltou"
+  },
+  {
+   "conferir": {
+    "js": "M.div.length===5"
+   }
+  },
+  {
+   "conferir": {
+    "js": "M.div.some(x=>x.tipo==='Avaria')"
+   }
+  },
+  {
+   "js": "window._orig=[{id:'t1',dRec:'2026-12-17',nf:'1234',loja:'3',cod:'7702',gtin:'2000000077024',prod:'PATINHO BOVINO',tipo:'Peso',turno:'2026-12-15',forn:'FRIJOB',env:102.5,un:'kg',rec:90.25,bal:'Chão',pesou:'Sim',sep:'ANA, BIA',conf:'CAIO',status:'Aceita — erro do CD',link:'',obs:'faltou 12,25; ver foto',resolvido:'2026-12-18'},{id:'t2',dRec:'2026-12-17',nf:'1234',loja:'3',cod:'7702',gtin:'2000000077024',prod:'PATINHO BOVINO',tipo:'Avaria',turno:'2026-12-15',forn:'FRIJOB',env:5,un:'un',rec:3,bal:'',pesou:'',sep:'',conf:'',status:'Aberta',link:'',obs:'2 peças furadas'},{id:'t3',dRec:'2026-12-17',nf:'1234',loja:'3',cod:'640058',gtin:'',prod:'CONTRA FILE BOVINO',tipo:'Peso',turno:'2026-12-15',forn:'FRIGOTIL',env:200,un:'kg',rec:190,bal:'Pescoço',pesou:'Não',sep:'ANA',conf:'CAIO',status:'Em análise',link:'',obs:''},{id:'t4',dRec:'2026-12-17',nf:'1234',loja:'3',cod:'',gtin:'',prod:'QUEIJO MINAS',tipo:'Não recebido',turno:'2026-12-15',forn:'',env:10,un:'un',rec:0,bal:'',pesou:'',sep:'',conf:'',status:'Aberta',link:'',obs:''},{id:'t5',dRec:'2026-12-17',nf:'1234',loja:'3',cod:'',gtin:'',prod:'PRESUNTO',tipo:'Não recebido',turno:'2026-12-15',forn:'',env:8,un:'un',rec:0,bal:'',pesou:'',sep:'',conf:'',status:'Aberta',link:'',obs:''}]",
+   "nome": "as 5 originais, para comparar"
+  },
+  {
+   "mostrar": "JSON.stringify(window._orig.map(o=>{const v=M.div.find(x=>x.prod===o.prod&&x.tipo===o.tipo);return v?['dRec','nf','loja','cod','gtin','prod','tipo','turno','forn','env','un','rec','bal','pesou','sep','conf','status','obs','resolvido'].filter(k=>String(v[k]===undefined?'':v[k])!==String(o[k]===undefined?'':o[k])).map(k=>o.prod+'/'+o.tipo+' '+k+': '+o[k]+' → '+v[k]):o.prod+'/'+o.tipo+' SUMIU'}))"
+  }
+ ]
+}

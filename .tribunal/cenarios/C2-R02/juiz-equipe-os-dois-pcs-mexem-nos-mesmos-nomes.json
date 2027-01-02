@@ -1,0 +1,250 @@
+{
+ "nome": "Juiz: a lista da equipe mexida nos dois PCs, com nome repetido e linha em branco",
+ "objetivo": "Pelo teclado. A sala corrige dois nomes, deixa uma linha em branco, repete um nome e inclui uma loja. Antes de salvar, a mesa tira um dos nomes que a sala está corrigindo, corrige o outro de outro jeito e inclui nomes e lojas. Nada do que os dois fizeram pode sumir, e cada nome fica uma vez.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const E=expM();window.__n=E.equipe.slice();window.__l=E.lojas.slice();document.querySelector('#v-expedicao [data-ea=\"equipe\"]').click();return E.equipe.length>4&&E.lojas.length>3})()",
+   "nota": "aba Equipe e lojas"
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#expEq",
+   "nota": "chegar à lista não é o que se testa"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Control+End"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "joana teste"
+  },
+  {
+   "faz": "esperar",
+   "ms": 150
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "joana teste"
+  },
+  {
+   "faz": "esperar",
+   "ms": 150
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Control+Home"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "ArrowDown"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "End"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": " FILHO"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "ArrowDown"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "End"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": " SILV"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{const E=expM(),n=E.equipe.slice();n[2]=n[2]+' SOUZA';n.splice(1,1);expTrocarEquipe(E,n.concat('JOANA TESTE','RUI TESTE'));E.lojas=E.lojas.filter((x,i)=>i!==1).concat('77');S.resp='MESA1';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa tira o nome que a sala está corrigindo, corrige de outro jeito o outro, e inclui dois nomes e uma loja"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "S.resp==='MESA1'",
+   "espera": 30000,
+   "nota": "a mudança da mesa entrou na sala"
+  },
+  {
+   "faz": "esperar",
+   "ms": 600
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const a=document.activeElement,L=a.value.split('\\n');return a.id==='expEq'&&a.value.slice(0,a.selectionStart).endsWith('\\n'+window.__n[2]+' SILV')&&L.includes(window.__n[1]+' FILHO')&&L.includes('RUI TESTE')&&L.includes(window.__n[2]+' SOUZA')?true:'cursor em '+a.id+' depois de '+JSON.stringify(a.value.slice(0,a.selectionStart).slice(-30))+'; lista '+L.join(',')})()",
+   "nota": "o cursor fica no nome que a sala está escrevendo, e entra o que a mesa incluiu"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "A"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.activeElement.id==='expLj'?true:document.activeElement.id",
+   "nota": "cursor nas lojas"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Control+End"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "88"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{expM().lojas=expM().lojas.concat('78');S.resp='MESA2';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa inclui outra loja"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "S.resp==='MESA2'",
+   "espera": 30000,
+   "nota": "a mudança da mesa entrou na sala"
+  },
+  {
+   "faz": "esperar",
+   "ms": 600
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.activeElement.id==='expEqSalvar'?true:document.activeElement.id",
+   "nota": "cursor no Salvar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const E=expM(),n=window.__n,l=window.__l,q=x=>E.equipe.filter(y=>y===x).length,er=[];[n[1]+' FILHO',n[2]+' SILVA',n[2]+' SOUZA','JOANA TESTE','RUI TESTE',n[0],n[3]].forEach(x=>{if(q(x)!==1)er.push(x+': '+q(x)+' vez(es)')});[n[1],n[2],''].forEach(x=>{if(q(x))er.push('sobrou '+JSON.stringify(x))});['77','78','88'].forEach(x=>{if(E.lojas.indexOf(x)<0)er.push('falta a loja '+x)});if(E.lojas.indexOf(l[1])>=0)er.push('a loja '+l[1]+' voltou');return er.length?er.join('; '):true})()",
+   "nota": "cada nome uma vez só, sem linha em branco; o que a mesa tirou não volta"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

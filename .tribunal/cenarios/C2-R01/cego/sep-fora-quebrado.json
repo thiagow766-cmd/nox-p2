@@ -1,0 +1,65 @@
+{
+ "nome": "T2 fora da pre unidades nao multiplas",
+ "objetivo": "244 un com 8 por caixa: Separacao e Empilhador tem de mostrar o mesmo numero de caixas",
+ "tela": "#separacao",
+ "prep": [
+  "amostra"
+ ],
+ "passos": [
+  {
+   "focar": "#foraAdd"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "PRESUNTO COZIDO SADIA"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "445120"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "244"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "JSON.stringify([S.fora, dadosSeparacao().find(g=>g.loja==='2').F.map(x=>x.cx), empFora().map(o=>o.calc.cx)])"
+  },
+  {
+   "conferir": {
+    "js": "S.fora[0].cx*S.fora[0].uncx>=S.fora[0].un",
+    "semErros": true
+   },
+   "foto": "fora"
+  }
+ ]
+}

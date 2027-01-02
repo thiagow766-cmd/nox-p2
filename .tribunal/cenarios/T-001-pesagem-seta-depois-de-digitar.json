@@ -1,0 +1,17 @@
+{
+  "nome": "T-001 Pesagem: ↓ depois de digitar o Peso bruto desce para o próximo lote e não mexe nas caixas",
+  "objetivo": "Regra da v0.20.0: ↑ ↓ e Enter vão para o campo da mesma coluna na linha de baixo; a Pesagem não pula sozinha se a pessoa já andou com as setas. Quem pesa lote atrás de lote digita o peso, aperta ↓ e digita o próximo peso.",
+  "tela": "#peso",
+  "prep": "amostra",
+  "soTeclado": true,
+  "passos": [
+    { "tecla": "Tab", "ate": { "foco": { "coluna": "Peso bruto", "linha": 1 } }, "max": 60 },
+    { "digitar": "312,5" },
+    { "tecla": "ArrowDown", "espera": { "foco": { "coluna": "Peso bruto", "linha": 2 } } },
+    { "digitar": "200" },
+    { "tecla": "Tab" },
+    { "mostrar": "JSON.stringify(Object.entries(S.peso))" },
+    { "conferir": { "js": "Object.values(S.peso).every(x => x.I === undefined || x.I === '' || Number(x.I) < 1000)" }, "foto": "caixas-intactas" },
+    { "conferir": { "js": "Object.values(S.peso).filter(x => x.H === 312.5 || x.H === 200).length === 2", "semErros": true } }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+ "nome": "aud-rendimento-corrigir-data-turno",
+ "objetivo": "Turno com a data errada (17/12) e um traseiro de 124,3 kg lançado na Expedição pelo Rendimento. A data é corrigida para 18/12 no campo Turno: o KG da peça vai junto para 18/12, ou o app avisa que ficou em 17/12",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#triagem",
+ "prep": ["amostra", {"nome": "turno em 17/12 com a peça lançada pelo app", "js": "const E=expM();E.equipe=['ANA'];E.lojas=['1','2'];S.turno='2026-12-17';S.turnoFixo=true;const A=rendM().atual=rendNovo('traseiro');A.loja='1';A.quem='ANA';rendLancar(A);rendGuardar(A);mudou();desenhar();$('turno').value=S.turno"}],
+ "passos": [
+  {"conferir": {"js": "Math.abs(calcExp(expDia('2026-12-17')).T.kg-124.3)<0.5"}},
+  {"tecla": "Tab", "ate": {"foco": {"seletor": "#turno"}}, "max": 80},
+  {"digitar": "12182026"},
+  {"tecla": "Enter"},
+  {"esperar": 800},
+  {"conferir": {"js": "S.turno==='2026-12-18'"}},
+  {"foto": "depois"},
+  {"mostrar": "'janela: '+($('modal').hidden?'nenhuma':$('mbox').innerText.slice(0,200))+' · avisos: '+[...document.querySelectorAll('.toast,#toast,.aviso')].map(x=>x.textContent).join(' | ')+' · 17/12 = '+(expDia('2026-12-17')?calcExp(expDia('2026-12-17')).T.kg:0)+' · 18/12 = '+(expDia('2026-12-18')?calcExp(expDia('2026-12-18')).T.kg:0)+' · data no Rendimento '+rendM().atual.data"},
+  {"conferir": {"js": "(!!expDia('2026-12-18')&&Math.abs(calcExp(expDia('2026-12-18')).T.kg-124.3)<0.5)||/17\\/12/.test($('mbox').innerText+[...document.querySelectorAll('.toast,#toast,.aviso')].map(x=>x.textContent).join())"}}
+ ]
+}

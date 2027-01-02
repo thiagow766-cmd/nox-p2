@@ -1,0 +1,231 @@
+{
+ "nome": "Juiz: sem versão em comum e sem ninguém discordar, Conferir continua vazio",
+ "objetivo": "F-565, F-575. A mesa, no app publicado, grava depois que a doca saiu, então a doca atualiza sem base. Cada PC lançou em loja diferente: ninguém discorda. Conferir não pode mostrar disputa de valor. A única linha aceita é a frase geral do F-575 (\"lugares que faltavam num PC vieram da nuvem quando ele atualizou\"), no máximo uma por assunto em cada PC que atualizou. Rodar com --velha publicada.",
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  },
+  "mesa": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 101.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "colab",
+   "loja": 1,
+   "valor": "KLEBER"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 15,
+   "loja": 1,
+   "valor": 4
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 1,
+   "campo": "sep",
+   "valor": "KLEBER"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "tara",
+   "dia": 15,
+   "loja": 1,
+   "valor": 1.5,
+   "cod": "901",
+   "forn": "FRIGO A"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 5,
+   "valor": 105.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "colab",
+   "loja": 5,
+   "valor": "CAMILO"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 15,
+   "loja": 5,
+   "valor": 4
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 5,
+   "campo": "sep",
+   "valor": "CAMILO"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "tara",
+   "dia": 15,
+   "loja": 5,
+   "valor": 1.5,
+   "cod": "905",
+   "forn": "FRIGO A"
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 6,
+   "valor": 106.5
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "colab",
+   "loja": 6,
+   "valor": "KLEBER"
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 15,
+   "loja": 6,
+   "valor": 4
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 6,
+   "campo": "sep",
+   "valor": "KLEBER"
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "tara",
+   "dia": 15,
+   "loja": 6,
+   "valor": 1.5,
+   "cod": "906",
+   "forn": "FRIGO A"
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "doca",
+   "faz": "fechar"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "pc": "doca",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "doca",
+   "faz": "abrir",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const T=(M.disputas||[]),geral=d=>d.so&&/^[^:]+: \\d+ (lugar que faltava num PC veio|lugares que faltavam num PC vieram) da nuvem quando ele atualizou\\. /.test(d.onde),D=T.filter(d=>!geral(d)),G=T.filter(geral);if(D.length||G.length>4)throw new Error(D.length+' disputa(s) de valor e '+G.length+' frase(s) gerais: '+D.concat(G).slice(0,10).map(d=>d.onde+' ficou '+d.ficou+' saiu '+d.saiu).join(' ; ')+' | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()",
+   "nota": "nenhuma disputa de valor; só a frase geral do F-575, no máximo uma por assunto em cada PC que atualizou"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const T=(M.disputas||[]),geral=d=>d.so&&/^[^:]+: \\d+ (lugar que faltava num PC veio|lugares que faltavam num PC vieram) da nuvem quando ele atualizou\\. /.test(d.onde),D=T.filter(d=>!geral(d)),G=T.filter(geral);if(D.length||G.length>4)throw new Error(D.length+' disputa(s) de valor e '+G.length+' frase(s) gerais: '+D.concat(G).slice(0,10).map(d=>d.onde+' ficou '+d.ficou+' saiu '+d.saiu).join(' ; ')+' | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()",
+   "nota": "nenhuma disputa de valor; só a frase geral do F-575, no máximo uma por assunto em cada PC que atualizou"
+  },
+  {
+   "pc": "mesa",
+   "faz": "atualizarApp"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const T=(M.disputas||[]),geral=d=>d.so&&/^[^:]+: \\d+ (lugar que faltava num PC veio|lugares que faltavam num PC vieram) da nuvem quando ele atualizou\\. /.test(d.onde),D=T.filter(d=>!geral(d)),G=T.filter(geral);if(D.length||G.length>8)throw new Error(D.length+' disputa(s) de valor e '+G.length+' frase(s) gerais: '+D.concat(G).slice(0,10).map(d=>d.onde+' ficou '+d.ficou+' saiu '+d.saiu).join(' ; ')+' | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()",
+   "nota": "depois de a mesa atualizar; nenhuma disputa de valor; só a frase geral do F-575, no máximo uma por assunto em cada PC que atualizou"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

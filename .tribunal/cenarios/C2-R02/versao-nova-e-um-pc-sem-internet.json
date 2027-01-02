@@ -1,0 +1,120 @@
+{
+ "nome": "Sai versão nova com um PC sem internet",
+ "objetivo": "D-049. Sem internet não há como atualizar: o PC continua. Quando ela volta, atualiza antes de mandar, e o que lançou sozinho sobe na versão nova.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "faz": "publicar"
+  },
+  {
+   "pc": "sala",
+   "faz": "voltarAtualizado"
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "dia": 14,
+   "loja": 2
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 3
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "dia": 14,
+   "loja": 5
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "!VERS.nova&&!VERS.fora&&!document.getElementById('verFora')?true:'travou sem internet'",
+   "nota": "sem internet a mesa continua trabalhando"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(window.__viu=[],window.__si=setInterval(()=>{window.__viu.push((VERS.nova?'N':'')+(NUV.enviando||NUV.puxando?'T':''))},15),true)",
+   "nota": "vigia: trocou com a nuvem antes de saber da versão?"
+  },
+  {
+   "pc": "mesa",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const f=document.getElementById('verFaixa');return f?true:'sem faixa; nova='+VERS.nova})()",
+   "nota": "a internet voltou: avisa na hora",
+   "espera": 15000
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "window.__viu.indexOf('T')<0?true:'trocou com a nuvem ainda na versão velha'",
+   "nota": "nada subiu na versão velha"
+  },
+  {
+   "pc": "mesa",
+   "faz": "tecla",
+   "tecla": "F5"
+  },
+  {
+   "pc": "mesa",
+   "faz": "voltarAtualizado"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "VERS.veio===nuvemVersao()&&nuvemVersao()!=='0.29.46'?true:nuvemVersao()",
+   "nota": "F5 com a faixa na tela atualiza na hora"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

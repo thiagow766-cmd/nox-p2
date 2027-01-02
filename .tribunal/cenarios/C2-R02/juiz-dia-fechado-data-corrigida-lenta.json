@@ -1,0 +1,232 @@
+{
+ "nome": "Juiz: turno novo aberto por engano num dia já fechado, e a data corrigida com a internet lenta",
+ "objetivo": "F-569. O dia 14 está fechado, com KG, paletes e Frigorífico do turno dele. O turno novo foi aberto com a data 14 por engano; a doca e a mesa lançam nele e a sala corrige para 15 com a internet lenta. O que é do turno novo vai para o 15 e o do turno fechado fica no 14.",
+ "pcs": {
+  "sala": {},
+  "doca": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 101.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 14,
+   "loja": 2,
+   "valor": 7
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "fech",
+   "dia": 14,
+   "id": "F1",
+   "valor": 11
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 16
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "triagem"
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#turno",
+   "nota": "chegar ao campo não é o que se testa"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "12142026"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "senhachefe2026"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 2500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const m=document.getElementById('modal');if(!m.hidden)throw new Error('janela: '+document.getElementById('mbox').innerText.slice(0,400));return S.turno==='2026-12-14'})()",
+   "nota": "a data errada, 14, foi aceita"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 5,
+   "campo": "kg",
+   "valor": 105.5
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "triagem"
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#turno",
+   "nota": "chegar ao campo não é o que se testa"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "12152026"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const f=window.nuvemSobeMudanca;window.nuvemSobeMudanca=async function(a,k){if(k==='cad')await new Promise(r=>setTimeout(r,5000));return f.apply(this,arguments)};return true})()",
+   "nota": "a gravação dos cadastros da sala demora 5 segundos a mais"
+  },
+  {
+   "pc": "sala",
+   "faz": "rede",
+   "atraso": 3000,
+   "nota": "a internet da sala está lenta"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 8,
+   "campo": "kg",
+   "valor": 108.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "fech",
+   "dia": 14,
+   "id": "F2",
+   "valor": 22
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 14,
+   "loja": 4,
+   "valor": 3
+  },
+  {
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 12000
+  },
+  {
+   "pc": "sala",
+   "faz": "rede",
+   "normal": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const d=['14','15'].map(d=>{const D='2026-12-'+d,c=(M.contagem||{})[D]||{},L=(expDia(D)||{}).L||{};return d+': KG '+Object.keys(L).filter(l=>(L[l]||{}).kg).map(l=>l+'='+L[l].kg).sort().join(' ')+' pal '+Object.keys(c.lojas||{}).filter(l=>(c.lojas[l]||{}).pal).map(l=>l+'='+c.lojas[l].pal).join(' ')+' frig '+(c.fech||[]).filter(x=>x.reb).map(x=>x.id+'='+x.reb).sort().join(' ')+' cam '+(c.viagens||[]).flat().filter(x=>x&&x.cam).map(x=>x.cam+'='+x.lojas).sort().join(' ')+' cp '+(M.cp||[]).filter(r=>r[0]===d+'/12/2026').length}),x=S.turno.slice(8)+' | '+d.join(' | ');if(x!==\"15 | 14: KG 1=101.5 pal 2=7 frig F1=11 cam  cp 146 | 15: KG 5=105.5 8=108.5 pal 4=3 frig F2=22 cam  cp 0\")throw new Error(x+' | Conferir '+(document.getElementById('nuvPede').hidden?'escondido':'à vista')+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+'] | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const d=['14','15'].map(d=>{const D='2026-12-'+d,c=(M.contagem||{})[D]||{},L=(expDia(D)||{}).L||{};return d+': KG '+Object.keys(L).filter(l=>(L[l]||{}).kg).map(l=>l+'='+L[l].kg).sort().join(' ')+' pal '+Object.keys(c.lojas||{}).filter(l=>(c.lojas[l]||{}).pal).map(l=>l+'='+c.lojas[l].pal).join(' ')+' frig '+(c.fech||[]).filter(x=>x.reb).map(x=>x.id+'='+x.reb).sort().join(' ')+' cam '+(c.viagens||[]).flat().filter(x=>x&&x.cam).map(x=>x.cam+'='+x.lojas).sort().join(' ')+' cp '+(M.cp||[]).filter(r=>r[0]===d+'/12/2026').length}),x=S.turno.slice(8)+' | '+d.join(' | ');if(x!==\"15 | 14: KG 1=101.5 pal 2=7 frig F1=11 cam  cp 146 | 15: KG 5=105.5 8=108.5 pal 4=3 frig F2=22 cam  cp 0\")throw new Error(x+' | Conferir '+(document.getElementById('nuvPede').hidden?'escondido':'à vista')+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+'] | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const d=['14','15'].map(d=>{const D='2026-12-'+d,c=(M.contagem||{})[D]||{},L=(expDia(D)||{}).L||{};return d+': KG '+Object.keys(L).filter(l=>(L[l]||{}).kg).map(l=>l+'='+L[l].kg).sort().join(' ')+' pal '+Object.keys(c.lojas||{}).filter(l=>(c.lojas[l]||{}).pal).map(l=>l+'='+c.lojas[l].pal).join(' ')+' frig '+(c.fech||[]).filter(x=>x.reb).map(x=>x.id+'='+x.reb).sort().join(' ')+' cam '+(c.viagens||[]).flat().filter(x=>x&&x.cam).map(x=>x.cam+'='+x.lojas).sort().join(' ')+' cp '+(M.cp||[]).filter(r=>r[0]===d+'/12/2026').length}),x=S.turno.slice(8)+' | '+d.join(' | ');if(x!==\"15 | 14: KG 1=101.5 pal 2=7 frig F1=11 cam  cp 146 | 15: KG 5=105.5 8=108.5 pal 4=3 frig F2=22 cam  cp 0\")throw new Error(x+' | Conferir '+(document.getElementById('nuvPede').hidden?'escondido':'à vista')+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+'] | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

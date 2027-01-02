@@ -1,0 +1,201 @@
+{
+ "nome": "Turno fechado em outro PC: o app atualizado não diz que ele sumiu e não segura a nuvem",
+ "porque": "F-495 (27/12). Saiu do sorteio 2004/2. O PC que estava no app antigo recebia o Novo dia de outro PC, guardava a cópia do turno fechado e, ao atualizar, oferecia recuperar esse turno por cima do novo.",
+ "nuvem": {
+  "regras": "antigas"
+ },
+ "pcs": {
+  "trabalho": {},
+  "casa": {
+   "versao": "velha"
+  },
+  "tablet": {}
+ },
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "criarPessoa",
+   "nome": "MARTA",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "criarPessoa",
+   "nome": "JONAS",
+   "cargo": "conferente"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 1
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "tablet",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "tipo": "tara",
+   "dia": 5,
+   "loja": 1,
+   "forn": "FRIGO B"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "fechar"
+  },
+  {
+   "pc": "tablet",
+   "faz": "lancar",
+   "tipo": "colab",
+   "dia": 2,
+   "loja": 3
+  },
+  {
+   "pc": "trabalho",
+   "faz": "abrir",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "tipo": "tara",
+   "dia": 3,
+   "loja": 2,
+   "forn": "FRIGO A"
+  },
+  {
+   "pc": "tablet",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 2,
+   "loja": 1
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "rede",
+   "perdeResposta": true
+  },
+  {
+   "pc": "trabalho",
+   "faz": "recarregar"
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "tipo": "tara",
+   "dia": 1,
+   "loja": 1,
+   "forn": "FRIGO A"
+  },
+  {
+   "juntos": [
+    {
+     "pc": "trabalho",
+     "faz": "lancar",
+     "tipo": "div",
+     "dia": 4,
+     "loja": 1,
+     "id": "dt2"
+    },
+    {
+     "pc": "casa",
+     "faz": "lancar",
+     "tipo": "cont",
+     "dia": 6,
+     "loja": 3
+    }
+   ]
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "tipo": "colab",
+   "dia": 5,
+   "loja": 3
+  },
+  {
+   "pc": "tablet",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "tablet",
+   "faz": "recarregar"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "rede",
+   "normal": true
+  },
+  {
+   "pc": "trabalho",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "pc": "casa",
+   "faz": "rede",
+   "normal": true
+  },
+  {
+   "pc": "casa",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "pc": "tablet",
+   "faz": "rede",
+   "normal": true
+  },
+  {
+   "pc": "tablet",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "casa",
+   "faz": "atualizarApp"
+  },
+  {
+   "faz": "assentar",
+   "ms": 40000
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

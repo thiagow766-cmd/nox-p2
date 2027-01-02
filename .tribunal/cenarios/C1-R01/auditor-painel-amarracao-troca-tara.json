@@ -1,0 +1,27 @@
+{
+  "nome": "Auditor: Painel do dia — preencher a amarração de outro fornecedor troca a tara do produto de hoje e muda o líquido do lote já pesado",
+  "objetivo": "O CONTRA FILE de hoje (cód. 640058, Banco de tara 7473) está com a tara sugerida pela Triagem (a mais recente do banco, não confirmada) e já tem um lote pesado (250 kg bruto). O encarregado preenche no Painel do dia, só com teclado, a amarração da linha 'Contra Filé · Plena' (5 × 8), como o bloco pede. Confere que isso não mexe na tara do produto de hoje nem no líquido do lote já pesado (Pesagem). Preparo por código: tira a tara digitada do Contra Filé (fica a sugerida, como quando ninguém clica em 'Confirmar tara sugerida') e grava 250 kg no 1º lote dele; guarda a tara e o líquido de antes em window._antes.",
+  "tela": "#painel",
+  "prep": ["amostra", { "js": "(() => { const d = dec('640058'); d.tara = { forn: '', cx: '', pcs: '', te: '' }; delete d.semSug; mudou(); const x = linhasPeso().flatMap(g => g.linhas).find(x => x.cod === '640058'); S.peso[x.k] = { H: 250 }; mudou(); const y = linhasPeso().flatMap(g => g.linhas).find(z => z.k === x.k), t = itens().find(i => i.cod === '640058').taraEf; window._antes = { k: x.k, loja: x.loja, N: y.N, I: y.I, J: y.J, K: y.K, L: y.L, forn: t.forn, cx: t.cx, pcs: t.pcs, te: t.te }; desenhar(); })()", "nome": "Contra Filé com a tara sugerida (não confirmada) e o 1º lote pesado com 250 kg" }],
+  "bibliotecas": false,
+  "passos": [
+    { "mostrar": "'ANTES · tara usada no Contra Filé: ' + JSON.stringify(itens().find(i => i.cod === '640058').taraEf) + ' · lote ' + window._antes.k + ' (loja ' + window._antes.loja + '): bruto 250, caixas ' + window._antes.I + ', tara cx ' + window._antes.J + ', peças ' + window._antes.K + ', emb ' + window._antes.L + ' → líquido ' + window._antes.N + ' · Banco 7473 Plena: ' + JSON.stringify(M.banco['7473'][4])" },
+    { "conferir": { "js": "M.banco['7473'][4].forn === 'Plena' && M.banco['7473'][4].data === '24/07/2026' && window._antes.cx === 0.8 && window._antes.pcs === 8 && window._antes.te === 19", "texto": { "seletor": "#amPainel", "contem": "Plena" } }, "foto": "antes" },
+    { "tecla": "Tab", "ate": { "js": "document.activeElement && document.activeElement.dataset.amb === '7473|4|lay'" }, "max": 90 },
+    { "digitar": "5" },
+    { "tecla": "Tab", "espera": { "js": "document.activeElement && document.activeElement.dataset.amb === '7473|4|alt' && M.banco['7473'][4].lay === 5" } },
+    { "digitar": "8" },
+    { "tecla": "Tab" },
+    { "esperar": 900 },
+    { "mostrar": "'DEPOIS · Banco 7473 Plena: ' + JSON.stringify(M.banco['7473'][4]) + ' · tara usada no Contra Filé: ' + JSON.stringify(itens().find(i => i.cod === '640058').taraEf) + ' · lote ' + window._antes.k + ': ' + (y => 'caixas ' + y.I + ', tara cx ' + y.J + ', peças ' + y.K + ', emb ' + y.L + ' → líquido ' + y.N)(linhasPeso().flatMap(g => g.linhas).find(z => z.k === window._antes.k))" },
+    { "conferir": { "js": "M.banco['7473'][4].lay === 5 && M.banco['7473'][4].alt === 8" }, "foto": "depois" },
+    { "anotar": "Esperado: a amarração do Plena não mexe na tara do Contra Filé de hoje (continua 0,8 kg · 8 pç · 19 g) nem no líquido do lote já pesado." },
+    { "conferir": { "js": "(t => t.cx === 0.8 && t.pcs === 8 && t.te === 19)(itens().find(i => i.cod === '640058').taraEf)" } },
+    { "conferir": { "js": "linhasPeso().flatMap(g => g.linhas).find(z => z.k === window._antes.k).N === window._antes.N" } },
+    { "ir": "#peso" },
+    { "esperar": 600 },
+    { "mostrar": "(x => 'Pesagem, linha do lote: ' + x.innerText.replace(/\\s+/g, ' ').slice(0, 300))([...document.querySelectorAll('#v-peso tr')].find(tr => tr.textContent.indexOf('CONTRA') >= 0 && /250/.test([...tr.querySelectorAll('input')].map(i => i.value).join(' '))) || document.body)", "fotoDepois": "pesagem-depois" },
+    { "foto": "pesagem-depois" },
+    { "conferir": { "semErros": true } }
+  ]
+}

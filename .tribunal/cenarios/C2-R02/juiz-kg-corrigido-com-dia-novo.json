@@ -1,0 +1,163 @@
+{
+ "nome": "Juiz: KG corrigido num PC novo, reenviado pela doca no app publicado, e um PC que já tem o dia seguinte",
+ "objetivo": "F-574. A sala lança o primeiro KG do dia 15, manda e cai. A doca, no app publicado, não viu o dia 15 e manda o turno inteiro por cima. A mesa, ainda sem internet, corrige o KG da loja 1 do dia 14 de 101,5 para 111,5 e volta. A doca recebe a correção e lança outra loja. A sala volta. A correção não pode voltar ao valor velho; se voltar, Conferir tem de mostrar. Rodar com --velha publicada.",
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  },
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 101.5
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "internet",
+   "ligada": false,
+   "nota": "a mesa cai"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 88.5,
+   "nota": "primeiro KG do dia 15"
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "sala",
+   "faz": "internet",
+   "ligada": false,
+   "nota": "a sala já mandou e cai"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 14,
+   "loja": 5,
+   "valor": 4
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 111.5
+  },
+  {
+   "pc": "mesa",
+   "faz": "internet",
+   "ligada": true,
+   "nota": "a mesa volta, recebe da doca e manda a correção"
+  },
+  {
+   "faz": "esperar",
+   "ms": 8000
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "espera": 20000,
+   "nota": "a doca viu a correção",
+   "js": "(()=>{const v=((((M.exp||{}).dias||{})['2026-12-14']||{}).L||{})[1].kg;if(v!==111.5)throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 14,
+   "loja": 6,
+   "valor": 7
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "sala",
+   "faz": "internet",
+   "ligada": true,
+   "nota": "a sala volta"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 9000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "espera": 12000,
+   "nota": "a correção ficou, ou Conferir mostra os dois valores",
+   "js": "(()=>{const v=((((M.exp||{}).dias||{})['2026-12-14']||{}).L||{})[1].kg;const c=document.getElementById('nuvPede'),mostra=c&&!c.hidden&&(M.disputas||[]).some(d=>/111,5/.test(d.ficou+' '+d.saiu)&&/101,5/.test(d.ficou+' '+d.saiu));if(v!==111.5&&!mostra)throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 12000,
+   "nota": "a correção ficou, ou Conferir mostra os dois valores",
+   "js": "(()=>{const v=((((M.exp||{}).dias||{})['2026-12-14']||{}).L||{})[1].kg;const c=document.getElementById('nuvPede'),mostra=c&&!c.hidden&&(M.disputas||[]).some(d=>/111,5/.test(d.ficou+' '+d.saiu)&&/101,5/.test(d.ficou+' '+d.saiu));if(v!==111.5&&!mostra)throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  }
+ ]
+}

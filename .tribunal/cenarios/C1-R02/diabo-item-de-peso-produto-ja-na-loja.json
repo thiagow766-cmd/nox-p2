@@ -1,0 +1,83 @@
+{
+ "nome": "Diabo: Separação, '+ Item de peso' de um produto que a loja já tem no pedido (PATINHO na Loja 31) — a linha se junta à do pedido e não tem 'Tirar'",
+ "tela": "#painel",
+ "relogio": "2026-12-18T22:30:00",
+ "prep": "amostra",
+ "passos": [
+  {
+   "mostrar": "'pedido tem 7702 na 31? ' + JSON.stringify(S.recs.filter(r=>r.cod==='7702' && r.dest==='31').map(r=>[r.pre,r.qPed]))"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "loja 31"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pesoAdd"
+    }
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "seletor": "#ipL"
+    }
+   }
+  },
+  {
+   "digitar": "31"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "7702"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ipK"
+    }
+   },
+   "max": 3
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "mostrar": "'recs 7702/31: ' + JSON.stringify(S.recs.filter(r=>r.cod==='7702' && r.dest==='31').map(r=>[r.pre,r.qPed,!!r.manual])) + ' · Tirar: ' + document.querySelectorAll('[data-mtira]').length + ' · linhas PATINHO: ' + [...document.querySelectorAll('#v-separacao tr')].filter(t=>/PATINHO/.test(t.textContent)).map(t=>t.textContent.replace(/\\s+/g,' ').slice(0,90)).join(' || ') + ' · pesagem: ' + document.getElementById('nPeso').textContent"
+  },
+  {
+   "conferir": {
+    "js": "document.querySelectorAll('#v-separacao button[data-mtira]').length === 1",
+    "semErros": true
+   },
+   "fotoDepois": "linha-juntada"
+  }
+ ],
+ "objetivo": "Contra-cenário do F-079/T-080 (que usam a Loja 8, onde o PATINHO não está no pedido). Só teclado: Ctrl+K 'loja 31', '+ Item de peso', Loja 31, PATINHO 7702, 12 kg, Enter. Esperado: o item a mais pode ser tirado pelo teclado como na Loja 8 (botão 'Tirar' da linha PESO-), sem mexer nos 60 kg do pedido. Obtido: a tela junta 1352188 + PESO-… numa linha de 72 kg cujo único botão é 'Não separou' (que tira os 72 kg)."
+}

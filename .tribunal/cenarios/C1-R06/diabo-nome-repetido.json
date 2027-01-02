@@ -1,0 +1,112 @@
+{
+ "nome": "diabo-nome-repetido",
+ "objetivo": "Com a mesma pessoa em Separador e Pesos, o cursor fica no botão apertado. Começa como o lancar.",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "nome": "mesmo nome separando e nos pesos",
+   "js": "const l=(t,lj,c,p,f,u,e)=>[t,'','','',lj,'',c,p,'',f,u,'',e];M.cp=(M.cp||[]).concat([l('22/12/2026','21','1001','PATINHO BOVINO KG','Friboi','kg',312.5),l('23/12/2026','21','1001','PATINHO BOVINO KG','Friboi','kg',298.4),l('23/12/2026','21','2002','ARROZ EMPORIO SAO JOAO 2KG','Camil','un',120),l('23/12/2026','8','3003','PETIT SUISSE 320G','Danone','un',48)]);salvarJa();desenhar();M.exp=M.exp||{};const dd=expDia('2026-12-23',true),ll=dd.L['21']=dd.L['21']||{};ll.sep='MARCOS';ll.pesos='MARCOS';salvarJa();"
+  }
+ ],
+ "relogio": "2026-12-24T23:40:00",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "diverg"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#divergencias'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#dvNova"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Nova divergência"
+    }
+   }
+  },
+  {
+   "digitar": "632104"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "[data-df=\"loja\"]"
+    }
+   }
+  },
+  {
+   "digitar": "21"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#dvPuxa [data-pxi=\"0\"], #dvPuxa [data-pxi=\"1\"]"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#dvPuxa [data-pxn]"
+    }
+   },
+   "max": 90
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#dvPuxa [data-pxn]')].map((b,i)=>(b===document.activeElement?'*':'')+b.dataset.pxn+'/'+b.dataset.pxc+'/'+b.closest('.pxg').firstChild.textContent).join(' ; ')"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#dvPuxa [data-pxn]')].map((b,i)=>(b===document.activeElement?'*':'')+b.dataset.pxn+'/'+b.dataset.pxc+'/'+b.closest('.pxg').firstChild.textContent).join(' ; ')",
+   "conferir": {
+    "semErros": true
+   }
+  },
+  {
+   "tecla": "Tab",
+   "mostrar": "(()=>{const a=document.activeElement;return a.dataset.pxn+' '+a.closest('.pxg').firstChild.textContent})()"
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a.dataset.pxn+' '+a.closest('.pxg').firstChild.textContent})()"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a.dataset.pxn+' '+a.closest('.pxg').firstChild.textContent})()",
+   "conferir": {
+    "js": "(()=>{const a=document.activeElement;return a.dataset.pxn+' '+a.closest('.pxg').firstChild.textContent})().includes('Pesos')"
+   }
+  }
+ ]
+}

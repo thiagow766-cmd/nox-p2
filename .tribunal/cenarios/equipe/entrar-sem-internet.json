@@ -1,0 +1,92 @@
+{
+ "nome": "Entrar sem internet: quando ela volta, a nuvem liga sozinha",
+ "objetivo": "F-488: antes, o PC ficava o turno inteiro sem mandar nem receber, sem avisar.",
+ "inicio": "2026-12-14T21:00:00-03:00",
+ "pcs": {
+  "trabalho": {},
+  "casa": {}
+ },
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 1
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "casa",
+   "faz": "fechar"
+  },
+  {
+   "pc": "casa",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "casa",
+   "faz": "abrir",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "dia": 3
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 4
+  },
+  {
+   "pc": "casa",
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "casa",
+   "faz": "avisou",
+   "texto": "nuvem (está )?parada"
+  },
+  {
+   "pc": "casa",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "$('nuvPede').hidden",
+   "espera": 6000
+  }
+ ]
+}

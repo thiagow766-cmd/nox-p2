@@ -1,0 +1,42 @@
+{
+ "nome": "Contagem: letra digitada por engano sobre um número já lançado",
+ "objetivo": "Errar '1o' por cima de 12 tem que avisar e manter o 12.",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "digitar": "1o"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "JSON.stringify(M.contagem['2026-12-23'].lojas)"
+  },
+  {
+   "conferir": {
+    "js": "(((M.contagem['2026-12-23']).lojas['1'])||{}).pal===12"
+   }
+  }
+ ]
+}

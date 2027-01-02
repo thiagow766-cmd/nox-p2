@@ -1,0 +1,183 @@
+{
+ "nome": "Juiz: texto pela metade em Lançar por colaborador e outro PC muda a equipe",
+ "objetivo": "Pelo teclado. A pessoa está escrevendo lojas e itens para o colaborador escolhido. Outro PC inclui um nome que fica antes na lista, e depois tira o escolhido. O texto não pode ser lançado no nome de outra pessoa.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#qkN",
+   "nota": "chegar ao cartão Lançar por colaborador não é o que se testa"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(window.__q=document.getElementById('qkN').value,!!window.__q)",
+   "nota": "quem está escolhido: o primeiro da lista"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.activeElement.id==='qkT'?true:document.activeElement.id",
+   "nota": "cursor em Lojas e itens"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "1:12 2:"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{const E=expM();expTrocarEquipe(E,['AARAO TESTE'].concat(E.equipe));S.resp='MESA1';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa inclui um nome que fica antes na lista"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "S.resp==='MESA1'",
+   "espera": 30000,
+   "nota": "a mudança da mesa entrou na sala"
+  },
+  {
+   "faz": "esperar",
+   "ms": 600
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const a=document.activeElement,q=document.getElementById('qkN').value;return a.id==='qkT'&&a.value==='1:12 2:'&&q===window.__q?true:'campo '+a.id+' '+JSON.stringify(a.value)+'; escolhido era '+window.__q+', agora '+q})()",
+   "nota": "o texto continua, e a pessoa escolhida também"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "7"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const L=expDia(S.turno).L,k=document.getElementById('qkK').value,a=(L['1']||{})[k],b=(L['2']||{})[k];return a===window.__q+' 12'&&b===window.__q+' 7'?true:'lançou '+a+' e '+b+', e o escolhido era '+window.__q})()",
+   "nota": "os itens vão para quem foi escolhido"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const E=expM();expTrocarEquipe(E,E.equipe.filter(n=>n!=='TOBIAS'));return E.equipe.length>2})()",
+   "nota": "a mesa prepara a saída de quem está escolhido na sala"
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#qkT"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "3:5"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{S.resp='MESA2';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa grava a equipe sem ele"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "S.resp==='MESA2'",
+   "espera": 30000,
+   "nota": "a mudança da mesa entrou na sala"
+  },
+  {
+   "faz": "esperar",
+   "ms": 600
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const k=document.getElementById('qkK').value,v=(expDia(S.turno).L['3']||{})[k]||'';return !v||v===window.__q+' 5'?true:'lançou '+v+', e o escolhido era '+window.__q})()",
+   "nota": "com o escolhido fora da equipe, não lança no nome de outro"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "nome": "Auditor: + fornecedor aceita meia caixa",
+ "objetivo": "Na linha principal 2,5 cx é recusado; na janela + fornecedor tem de ser recusado também",
+ "tela": "#peso",
+ "prep": [
+  "amostra",
+  {
+   "js": "S.peso['1335241|640058']={H:312.5,M:30};mudou();desenhar();",
+   "nome": "preparo"
+  }
+ ],
+ "bibliotecas": false,
+ "passos": [
+  {
+   "focar": "[data-pext=\"1335241|640058\"]"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "digitar": "Minerva"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "2,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 400
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso['1335241|640058'])"
+  },
+  {
+   "conferir": {
+    "js": "!(S.peso['1335241|640058'].ext||[]).some(e=>e.cx%1)"
+   }
+  }
+ ]
+}

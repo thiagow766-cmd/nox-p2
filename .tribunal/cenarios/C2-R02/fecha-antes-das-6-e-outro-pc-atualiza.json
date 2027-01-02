@@ -1,0 +1,121 @@
+{
+ "nome": "O encarregado fecha o turno às 4h num PC já atualizado; o outro PC, ainda no app velho, atualiza depois",
+ "objetivo": "F-545: antes das 6h o turno novo tem a mesma data do que fechou. O PC que atualiza depois não pode trazer o turno fechado de volta para a tela, e ele tem de estar inteiro em Turnos guardados. Rodar com --velha publicada.",
+ "inicio": "2026-12-15T20:00:00-03:00",
+ "equipe": [
+  "TOBIAS",
+  "ROGERIO",
+  "KLEBER",
+  "CAMILO",
+  "ODAIR"
+ ],
+ "pcs": {
+  "sala": {
+   "versao": "velha"
+  },
+  "doca": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "ODAIR",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "ODAIR"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 1,
+   "valor": "CAMILO",
+   "campo": "cTot"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "doca",
+   "faz": "fechar"
+  },
+  {
+   "pc": "sala",
+   "faz": "atualizarApp"
+  },
+  {
+   "faz": "passar",
+   "horas": 8
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "S.turno==='2026-12-15'&&S.recs.length===0&&S.fechou.length===1",
+   "nota": "4h da manhã: turno novo, vazio e com a mesma data"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "doca",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "doca",
+   "faz": "abrir",
+   "quem": "ODAIR"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const T=(await turnosLer()).filter(x=>x.turno==='2026-12-15'&&x.S.recs.length===157).length;if(S.recs.length||T<1)throw new Error('VEIO '+S.recs.length+' linhas na tela e '+T+' guardado(s)');return true})()",
+   "nota": "o turno fechado não volta e está no Histórico"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(async()=>{const T=(await turnosLer()).filter(x=>x.turno==='2026-12-15'&&x.S.recs.length===157).length;if(S.recs.length||T<1)throw new Error('VEIO '+S.recs.length+' linhas na tela e '+T+' guardado(s)');return true})()",
+   "nota": "o turno fechado não volta e está no Histórico"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

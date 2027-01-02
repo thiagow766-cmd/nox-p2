@@ -1,0 +1,7 @@
+{"nome":"Lista Loja: digitar, Tab logo depois, seta e Enter","objetivo":"digitar a loja nas listas da Separação e da Pesagem","tela":"#separacao","prep":"amostra","passos":[
+{"tecla":"Tab","ate":{"js":"document.activeElement.id==='sepLoja'"},"max":40},
+{"digitar":"Loja 6"},{"tecla":"Tab"},{"esperar":80,"conferir":{"js":"sepLoja==='6' && document.activeElement.id!=='sepLoja'"}},
+{"tecla":"Shift+Tab"},{"conferir":{"js":"document.activeElement.id==='sepLoja'"}},
+{"tecla":"ArrowDown"},{"esperar":80,"mostrar":"sepLoja+' '+document.activeElement.id"},{"conferir":{"js":"sepLoja!=='6'"}},
+{"ir":"#peso"},{"tecla":"Tab","ate":{"js":"document.activeElement.id==='pesoLoja'"},"max":60},
+{"digitar":"Loja 3"},{"esperar":900,"conferir":{"js":"pesoLoja==='3' && document.activeElement.id==='pesoLoja'"}},{"conferir":{"semErros":true}}]}

@@ -1,0 +1,353 @@
+{
+ "nome": "Número digitado bem na hora em que a nuvem junta ou redesenha",
+ "objetivo": "F-596, a brecha: entre a nuvem decidir juntar e a tela ser redesenhada, com máquina lenta, o que a pessoa digita não pode sumir. Um caso antes de trocar os dados, outro entre gravar e redesenhar. O terceiro: digita 77 nessa hora e sai com Tab, sem completar.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "peso"
+  },
+  {
+   "faz": "esperar",
+   "ms": 800
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const o=window.nuvemAntes;window.__na=0;window.nuvemAntes=async function(...a){if(!NUV.puxando||!window.__lento)return o.apply(this,a);window.__lento=0;window.__na=1;await new Promise(r=>setTimeout(r,2500));return o.apply(this,a)};window.__lento=1;return true})()",
+   "nota": "internet e disco lentos: a junção demora 2500 ms neste ponto"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.querySelector('[data-pk=\"'+CSS.escape(linhasPeso().flatMap(g=>g.linhas)[0].k)+'\"][data-col=\"H\"]');e.focus();return document.activeElement===e})()",
+   "nota": "cursor no lote"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{S.resp='MESA1';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa muda outra coisa"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 30000,
+   "js": "window.__na===1",
+   "nota": "a junção está no meio"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "9"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "8"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 20000,
+   "js": "S.resp===\"MESA1\"||(document.activeElement.value===\"98\")"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.activeElement.value===\"98\"?true:'no campo: '+document.activeElement.tagName+' '+JSON.stringify(document.activeElement.value)",
+   "nota": "o que foi digitado continua no campo"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": ","
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "4"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "5"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "faz": "esperar",
+   "ms": 2500
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(S.peso[linhasPeso().flatMap(g=>g.linhas)[0].k]||{}).H;return v===98.45&&S.resp===\"MESA1\"?true:'ficou '+JSON.stringify(v)+' resp '+S.resp})()",
+   "nota": "o peso inteiro, e a mudança da mesa também"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const o=window._idbGravarLocal;window.__na=0;window._idbGravarLocal=async function(...a){if(!NUV.puxando||!window.__lento)return o.apply(this,a);window.__lento=0;window.__na=1;await new Promise(r=>setTimeout(r,2500));return o.apply(this,a)};window.__lento=1;return true})()",
+   "nota": "internet e disco lentos: a junção demora 2500 ms neste ponto"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.querySelector('[data-pk=\"'+CSS.escape(linhasPeso().flatMap(g=>g.linhas)[1].k)+'\"][data-col=\"H\"]');e.focus();return document.activeElement===e})()",
+   "nota": "cursor no lote"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{S.resp='MESA2';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa muda outra coisa"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 30000,
+   "js": "window.__na===1",
+   "nota": "a junção está no meio"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "8"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "7"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 20000,
+   "js": "S.resp===\"MESA2\"||(document.activeElement.value===\"87\")"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.activeElement.value===\"87\"?true:'no campo: '+document.activeElement.tagName+' '+JSON.stringify(document.activeElement.value)",
+   "nota": "o que foi digitado continua no campo"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": ","
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "3"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "5"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "faz": "esperar",
+   "ms": 2500
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(S.peso[linhasPeso().flatMap(g=>g.linhas)[1].k]||{}).H;return v===87.35&&S.resp===\"MESA2\"?true:'ficou '+JSON.stringify(v)+' resp '+S.resp})()",
+   "nota": "o peso inteiro, e a mudança da mesa também"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const o=window._idbGravarLocal;window.__na=0;window._idbGravarLocal=async function(...a){if(!NUV.puxando||!window.__lento)return o.apply(this,a);window.__lento=0;window.__na=1;await new Promise(r=>setTimeout(r,2500));return o.apply(this,a)};window.__lento=1;return true})()",
+   "nota": "internet e disco lentos: a junção demora 2500 ms neste ponto"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.querySelector('[data-pk=\"'+CSS.escape(linhasPeso().flatMap(g=>g.linhas)[2].k)+'\"][data-col=\"H\"]');e.focus();return document.activeElement===e})()",
+   "nota": "cursor no lote"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{S.resp='MESA3';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa muda outra coisa"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 30000,
+   "js": "window.__na===1",
+   "nota": "a junção está no meio"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "7"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "7"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 20000,
+   "js": "S.resp===\"MESA3\"||(document.activeElement.value===\"77\")"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.activeElement.value===\"77\"?true:'no campo: '+document.activeElement.tagName+' '+JSON.stringify(document.activeElement.value)",
+   "nota": "o que foi digitado continua no campo"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "faz": "esperar",
+   "ms": 2500
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(S.peso[linhasPeso().flatMap(g=>g.linhas)[2].k]||{}).H;return v===77&&S.resp===\"MESA3\"?true:'ficou '+JSON.stringify(v)+' resp '+S.resp})()",
+   "nota": "o peso inteiro, e a mudança da mesa também"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

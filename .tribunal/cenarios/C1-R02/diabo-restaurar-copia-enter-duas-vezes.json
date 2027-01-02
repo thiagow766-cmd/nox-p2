@@ -1,0 +1,106 @@
+{
+ "nome": "Diabo: Cadastros, cópias do navegador — Enter duas vezes em 'Restaurar' troca o dia por uma cópia antiga (janela de trocar dados que o F-055 não cobriu)",
+ "objetivo": "Furar o F-055 (v0.29.9): só a janela cujo 1º botão é vermelho (dng) abre no Cancelar. 'Restaurar a cópia de …?' (backup.js) substitui o dia e os cadastros, mas o botão é azul (pri) e a janela abre nele. Só teclado: Ctrl+K 'cadastros', aba 'Backup' (Tab e Enter), Tab até 'Fazer cópia agora', Enter; o preparo (js) muda o Responsável para 'TESTE DIABO' só para o dia ficar diferente da cópia; Tab até o 'Restaurar' da cópia e Enter duas vezes. Esperado (regra do F-055: janela que apaga ou troca dados começa no Cancelar): nada muda e S.resp continua 'TESTE DIABO'.",
+ "tela": "#painel",
+ "relogio": "2026-12-18T22:30:00",
+ "bibliotecas": false,
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "cadastros"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#cadastros'"
+   }
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "button[data-ca='backup']"
+    }
+   },
+   "max": 30
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 800
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#bkAgora"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 1500
+  },
+  {
+   "mostrar": "'cópias na tela: ' + document.querySelectorAll('[data-bkr]').length + ' · cursor: ' + document.activeElement.textContent.trim().slice(0,30)"
+  },
+  {
+   "js": "S.resp = 'TESTE DIABO'; mudou();",
+   "nome": "muda o dia depois da cópia (preparo, só para o dia ser diferente da cópia)"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "!!document.activeElement.dataset.bkr"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Restaurar a cópia"
+    }
+   }
+  },
+  {
+   "mostrar": "'cursor na janela: ' + document.activeElement.textContent.trim()"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "tela": "janela",
+     "nome": "Cancelar"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 1500
+  },
+  {
+   "mostrar": "'S.resp depois: ' + S.resp + ' · janela aberta: ' + !document.getElementById('modal').hidden"
+  },
+  {
+   "conferir": {
+    "js": "S.resp === 'TESTE DIABO'",
+    "semErros": true
+   },
+   "fotoDepois": "depois-de-dois-enter"
+  }
+ ]
+}

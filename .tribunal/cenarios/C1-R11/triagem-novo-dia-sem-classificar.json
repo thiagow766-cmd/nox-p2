@@ -1,0 +1,106 @@
+{
+ "nome": "Triagem: Novo dia avisa os produtos sem classificar",
+ "objetivo": "janela lista os nomes; Esc e Enter duas vezes não zeram o turno",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='novodia'"
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "novo dia"
+    }
+   }
+  },
+  {
+   "mostrar": "document.querySelector('#modal').innerText.slice(0,500)"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const t=document.querySelector('#modal').innerText, n=itens().filter(i=>!i.tipo); return n.length>0 && t.includes(n.length+' produto(s) ainda a classificar') && n.slice(0,6).every(i=>t.includes(i.prod))})()"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.textContent.trim()==='Cancelar'"
+   }
+  },
+  {
+   "foto": "aviso-novo-dia"
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "conferir": {
+    "semJanela": true
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.id==='novodia'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length>0"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length>0"
+   }
+  },
+  {
+   "conferir": {
+    "semJanela": true
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

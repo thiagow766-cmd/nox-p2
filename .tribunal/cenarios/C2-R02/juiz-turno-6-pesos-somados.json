@@ -1,0 +1,433 @@
+{
+ "nome": "Juiz: turno 6 com os pesos dos pallets e dos cálculos conferidos",
+ "objetivo": "F-502 e F-503 com número: os dois pallets do 640058 têm de somar 1.011,1 kg brutos e 39 caixas, e os dois cálculos de rendimento 80 e 95,5 kg uma vez cada.",
+ "inicio": "2026-12-14T21:00:00-03:00",
+ "equipe": [
+  "SEVERO",
+  "IRIS",
+  "ODAIR",
+  "NEUSA",
+  "RAMIRO",
+  "CELINA"
+ ],
+ "pcs": {
+  "sala": {},
+  "celular": {
+   "celular": true
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "celular",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "rendimento"
+  },
+  {
+   "pc": "celular",
+   "faz": "tela",
+   "tela": "rendimento"
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "focar",
+     "em": "#rdNova"
+    },
+    {
+     "pc": "celular",
+     "faz": "focar",
+     "em": "#rdNova"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "tecla",
+     "tecla": "Enter",
+     "nota": "Nova peça: cada um faz o seu cálculo"
+    },
+    {
+     "pc": "celular",
+     "faz": "tecla",
+     "tecla": "Enter",
+     "nota": "Nova peça: cada um faz o seu cálculo"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "esperar",
+     "ms": 200
+    },
+    {
+     "pc": "celular",
+     "faz": "esperar",
+     "ms": 200
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "focar",
+     "em": "#v-rendimento [data-rd=\"peso\"]"
+    },
+    {
+     "pc": "celular",
+     "faz": "focar",
+     "em": "#v-rendimento [data-rd=\"peso\"]"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "tecla",
+     "tecla": "Control+a"
+    },
+    {
+     "pc": "celular",
+     "faz": "tecla",
+     "tecla": "Control+a"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "digitar",
+     "texto": "80"
+    },
+    {
+     "pc": "celular",
+     "faz": "digitar",
+     "texto": "95,5"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "tecla",
+     "tecla": "Tab"
+    },
+    {
+     "pc": "celular",
+     "faz": "tecla",
+     "tecla": "Tab"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "focar",
+     "em": "#rdSalvar"
+    },
+    {
+     "pc": "celular",
+     "faz": "focar",
+     "em": "#rdSalvar"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "tecla",
+     "tecla": "Enter"
+    },
+    {
+     "pc": "celular",
+     "faz": "tecla",
+     "tecla": "Enter"
+    }
+   ]
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "painel"
+  },
+  {
+   "pc": "celular",
+   "faz": "tela",
+   "tela": "painel"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const L=(M.rend.hist||[]).map(h=>h.peso).sort((a,b)=>a-b);if(JSON.stringify(L)!==\"[80,95.5]\")throw new Error(\"VEIO \"+JSON.stringify(L));return true})()",
+   "espera": 3000,
+   "nota": "os 2 cálculos de rendimento guardados: 80 kg e 95,5 kg"
+  },
+  {
+   "pc": "celular",
+   "faz": "conferir",
+   "js": "(()=>{const L=(M.rend.hist||[]).map(h=>h.peso).sort((a,b)=>a-b);if(JSON.stringify(L)!==\"[80,95.5]\")throw new Error(\"VEIO \"+JSON.stringify(L));return true})()",
+   "espera": 3000,
+   "nota": "os 2 cálculos de rendimento guardados: 80 kg e 95,5 kg"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "inventario"
+  },
+  {
+   "pc": "celular",
+   "faz": "tela",
+   "tela": "inventario"
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "focar",
+     "em": "#ivNovo"
+    },
+    {
+     "pc": "celular",
+     "faz": "focar",
+     "em": "#ivNovo"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "tecla",
+     "tecla": "Enter"
+    },
+    {
+     "pc": "celular",
+     "faz": "tecla",
+     "tecla": "Enter"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "esperar",
+     "ms": 150
+    },
+    {
+     "pc": "celular",
+     "faz": "esperar",
+     "ms": 150
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "digitar",
+     "texto": "640058"
+    },
+    {
+     "pc": "celular",
+     "faz": "digitar",
+     "texto": "640058"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "tecla",
+     "tecla": "Tab"
+    },
+    {
+     "pc": "celular",
+     "faz": "tecla",
+     "tecla": "Tab"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "focar",
+     "em": "#v-inventario [data-ii=\"0\"][data-ik=\"bruto\"]"
+    },
+    {
+     "pc": "celular",
+     "faz": "focar",
+     "em": "#v-inventario [data-ii=\"0\"][data-ik=\"bruto\"]"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "tecla",
+     "tecla": "Control+a"
+    },
+    {
+     "pc": "celular",
+     "faz": "tecla",
+     "tecla": "Control+a"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "digitar",
+     "texto": "512,4"
+    },
+    {
+     "pc": "celular",
+     "faz": "digitar",
+     "texto": "498,7"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "tecla",
+     "tecla": "Tab"
+    },
+    {
+     "pc": "celular",
+     "faz": "tecla",
+     "tecla": "Tab"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "focar",
+     "em": "#v-inventario [data-ii=\"0\"][data-ik=\"cx\"]"
+    },
+    {
+     "pc": "celular",
+     "faz": "focar",
+     "em": "#v-inventario [data-ii=\"0\"][data-ik=\"cx\"]"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "tecla",
+     "tecla": "Control+a"
+    },
+    {
+     "pc": "celular",
+     "faz": "tecla",
+     "tecla": "Control+a"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "digitar",
+     "texto": "20"
+    },
+    {
+     "pc": "celular",
+     "faz": "digitar",
+     "texto": "19"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "tecla",
+     "tecla": "Tab"
+    },
+    {
+     "pc": "celular",
+     "faz": "tecla",
+     "tecla": "Tab"
+    }
+   ]
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "painel"
+  },
+  {
+   "pc": "celular",
+   "faz": "tela",
+   "tela": "painel"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const L=M.inv.atual.linhas.filter(r=>r.cod===\"640058\"),s=k=>Math.round(L.reduce((a,r)=>a+Number(String(r[k]).replace(\",\",\".\")),0)*10)/10;if(L.length!==2||s(\"bruto\")!==1011.1||s(\"cx\")!==39)throw new Error(\"VEIO \"+JSON.stringify(L));return true})()",
+   "espera": 3000,
+   "nota": "2 pallets, 1.011,1 kg e 39 caixas"
+  },
+  {
+   "pc": "celular",
+   "faz": "conferir",
+   "js": "(()=>{const L=M.inv.atual.linhas.filter(r=>r.cod===\"640058\"),s=k=>Math.round(L.reduce((a,r)=>a+Number(String(r[k]).replace(\",\",\".\")),0)*10)/10;if(L.length!==2||s(\"bruto\")!==1011.1||s(\"cx\")!==39)throw new Error(\"VEIO \"+JSON.stringify(L));return true})()",
+   "espera": 3000,
+   "nota": "2 pallets, 1.011,1 kg e 39 caixas"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

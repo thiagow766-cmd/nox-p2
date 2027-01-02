@@ -1,0 +1,82 @@
+{
+ "nome": "Diabo: Ctrl+Z depois de escolher Turno novo",
+ "objetivo": "18/12 fechado; entra o pedido da próxima noite e a pessoa escolhe 'Turno novo: 19/12'; um Ctrl+Z na Triagem não pode levar o turno de volta para o dia fechado sem senha e sem aviso (D-011)",
+ "relogio": "2026-12-19T06:30:00",
+ "tela": "#triagem",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  },
+  {
+   "js": "(async()=>{delete M.exp.dias[S.turno];S.turno='2026-12-18';S.turnoFixo=true;linhasPeso().flatMap(g=>g.linhas).forEach(x=>{S.peso[x.k]=Object.assign(S.peso[x.k]||{},{H:100+n_(x.ped)});});mudou();syncExpTurno();cpEnviar();novoDia(null);await _gravando;window._cp18=JSON.stringify(M.cp.filter(r=>r[0]==='18/12/2026'));window._antes=JSON.stringify(M.exp.dias['2026-12-18'].L);window._mem=JSON.stringify(M.memHist['2026-12-18']);window._kg=calcExp(expDia('2026-12-18')).T.kg;})()",
+   "nome": "18/12 pesado e fechado"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "label[for=\"arq\"], #pnImportar"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "../cego/pre1.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "Que turno"
+    }
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "'turno '+S.turno+' | 18/12: '+calcExp(expDia('2026-12-18')||{L:{}}).T.kg+' kg, lojas '+Object.keys((expDia('2026-12-18')||{L:{}}).L)+' | 19/12: '+calcExp(expDia('2026-12-19')||{L:{}}).T.kg+' kg, lojas '+Object.keys((expDia('2026-12-19')||{L:{}}).L)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement!==document.body"
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "mostrar": "'turno '+S.turno+' | 18/12: '+calcExp(expDia('2026-12-18')||{L:{}}).T.kg+' kg, lojas '+Object.keys((expDia('2026-12-18')||{L:{}}).L)+' | 19/12: '+calcExp(expDia('2026-12-19')||{L:{}}).T.kg+' kg, lojas '+Object.keys((expDia('2026-12-19')||{L:{}}).L)+' | aviso: '+$('toast').textContent+' | janela: '+($('modal').hidden?'nenhuma':'sim')"
+  },
+  {
+   "foto": "depois"
+  },
+  {
+   "conferir": {
+    "js": "S.turno==='2026-12-19' || !$('modal').hidden"
+   }
+  }
+ ]
+}

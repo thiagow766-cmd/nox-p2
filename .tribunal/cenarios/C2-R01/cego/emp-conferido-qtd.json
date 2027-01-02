@@ -1,0 +1,47 @@
+{
+ "nome": "T2 conferido continua apos mudar caixas",
+ "objetivo": "Conferido vale para a quantidade conferida: se as caixas a descer mudam, desmarca",
+ "tela": "#empilhador",
+ "prep": [
+  "amostra"
+ ],
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Conferido"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify([S.emp,S.empQ,document.activeElement.tagName,document.activeElement.dataset.emp])"
+  },
+  {
+   "mostrar": "document.querySelector('#v-empilhador tbody tr').innerText"
+  },
+  {
+   "js": "const c=Object.keys(S.emp)[0];dec(c).aj=dec(c).aj||{};dec(c).aj['1']={c:40};mudou();desenhar()",
+   "nome": "depois: +40 caixas na loja 1 (ajuste da Triagem)"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "document.querySelector('#v-empilhador tbody tr').innerText"
+  },
+  {
+   "conferir": {
+    "js": "!document.querySelector('#v-empilhador [data-emp]').checked"
+   },
+   "foto": "conf"
+  }
+ ]
+}

@@ -1,0 +1,171 @@
+{
+ "nome": "Recuperar pelo backup do Google Drive, com o PC do trabalho já apagado",
+ "objetivo": "O PC do trabalho já entrou e perdeu os dias novos. O backup do Drive feito antes traz tudo de volta e o outro PC recebe.",
+ "inicio": "2026-12-14T20:00:00-03:00",
+ "pcs": {
+  "trabalho": {},
+  "casa": {}
+ },
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 11
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "pc": "casa",
+   "faz": "fechar"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "rede",
+   "status": 403,
+   "nota": "a nuvem passa a recusar"
+  },
+  {
+   "faz": "passar",
+   "horas": 24
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 15
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 18
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 18
+  },
+  {
+   "pc": "trabalho",
+   "faz": "novoDia"
+  },
+  {
+   "faz": "passar",
+   "horas": 120
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 22
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 23
+  },
+  {
+   "pc": "trabalho",
+   "faz": "tela",
+   "tela": "painel"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "drive"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "pc": "trabalho",
+   "faz": "fechar"
+  },
+  {
+   "faz": "passar",
+   "horas": 96
+  },
+  {
+   "pc": "casa",
+   "faz": "abrir",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "casa",
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "trabalho",
+   "faz": "rede",
+   "normal": true
+  },
+  {
+   "pc": "trabalho",
+   "faz": "abrir",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "esperar",
+   "ms": 2500
+  },
+  {
+   "pc": "trabalho",
+   "faz": "restaurar"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "recarregar"
+  },
+  {
+   "pc": "casa",
+   "faz": "recarregar"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "nadaSumiu"
+  }
+ ]
+}

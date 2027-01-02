@@ -1,0 +1,29 @@
+{
+ "nome": "Auditor: memória de cálculo dentro da Divergência fecha com dois fornecedores",
+ "objetivo": "Lote 4 cx Bordon + 2 cx Minerva: o quadro da memória na Divergência tem de mostrar as duas parcelas de caixas (como a Memória, v0.26.0/v0.28.1)",
+ "tela": "#peso",
+ "prep": [
+  "amostra",
+  {
+   "js": "S.peso['1335241|640058']={H:312.5,I:4,J:0.9,K:0,L:0,M:30,ext:[{forn:'Minerva',cx:2,pcx:1.1,pcs:0,emb:0}]};mudou();desenhar();",
+   "nome": "preparo"
+  }
+ ],
+ "bibliotecas": false,
+ "passos": [
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "(()=>{const l=linhasPeso()[0].linhas.find(x=>x.k==='1335241|640058');const d=document.createElement('div');d.innerHTML=memoriaDivHtml(S.turno,l.loja,l.cod);return d.querySelector('table').innerText||d.querySelector('table').textContent})()"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const d=document.createElement('div');d.innerHTML=memoriaDivHtml(S.turno,'1','640058');const c=d.querySelector('tbody tr').cells;return c[2].textContent.includes('2 ×')})()"
+   }
+  },
+  {
+   "mostrar": "JSON.stringify((()=>{const F=FOLHAS.peso.fazer();const b=F.blocos[0];return [b.cols,b.rows.find(r=>r.c[0]==='1335241').c]})())"
+  }
+ ]
+}

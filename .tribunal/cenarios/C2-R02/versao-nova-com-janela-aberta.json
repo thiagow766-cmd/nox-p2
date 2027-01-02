@@ -1,0 +1,113 @@
+{
+ "nome": "Sai versão nova com uma janela aberta",
+ "objetivo": "D-049. A janela não é fechada na cara da pessoa: o app espera ela salvar e só então sai do ar.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "peso"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#v-peso [data-pk][data-col=\"H\"]"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(janela('Janela de teste','<input class=\"in\" id=\"jt\">',[['Salvar','pri',()=>{S.resp='DA JANELA';mudou();salvarJa();fecharJanela();}],['Cancelar','',null]]),document.getElementById('jt').focus(),true)",
+   "nota": "uma janela aberta com a pessoa preenchendo"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "abc"
+  },
+  {
+   "faz": "publicar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const f=document.getElementById('verFaixa');return f?true:'sem faixa; nova='+VERS.nova})()",
+   "nota": "avisa por cima da janela",
+   "espera": 70000
+  },
+  {
+   "pc": "mesa",
+   "faz": "voltarAtualizado"
+  },
+  {
+   "faz": "esperar",
+   "ms": 70000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const f=document.getElementById('verFaixa');return !document.getElementById('modal').hidden&&document.getElementById('jt').value==='abc'&&f&&/feche a janela/.test(f.textContent)?true:'janela aberta='+!document.getElementById('modal').hidden+' faixa='+(f||{}).textContent})()",
+   "nota": "70 segundos depois a janela continua aberta, com o que foi digitado"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "pc": "sala",
+   "faz": "voltarAtualizado"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "S.resp==='DA JANELA'?true:S.resp",
+   "nota": "o que a janela salvou ficou"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "S.resp==='DA JANELA'?true:S.resp",
+   "nota": "e chegou na mesa"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

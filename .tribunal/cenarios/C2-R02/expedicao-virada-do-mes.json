@@ -1,0 +1,89 @@
+{
+ "nome": "Virada do mês sem abrir o mês novo: a Expedição fica no dia do turno, e o KG não cai no último dia do mês velho",
+ "objetivo": "F-555. Turno de 31/12 fechado às 7h de 01/01, janeiro não aberto e pedido ainda não carregado. A tela abria em 31/12, já fechado, e o KG digitado ia para lá, sem aviso. Vale para qualquer virada de mês e para turno de sábado, domingo ou feriado.",
+ "inicio": "2026-12-31T20:00:00-03:00",
+ "pcs": {
+  "sala": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(M.exp.meses['2026-12']=Object.assign(mesPadrao('2026-12'),{aberto:'2026-12-01'}),salvarJa(),true)"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 31
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "dia": 31
+  },
+  {
+   "faz": "passar",
+   "horas": 11
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const s=document.querySelector('#expDs'),v=[S.turno,s&&s.value,Object.keys(M.exp.dias).filter(d=>((M.exp.dias[d].L||{})['14']||{}).kg!==undefined).map(d=>d+'='+M.exp.dias[d].L['14'].kg).join()].join(' | ');return v==='2027-01-01 | 2027-01-01 | '||v})()",
+   "nota": "turno 01/01, janeiro não foi aberto e o pedido não entrou: a tela está no dia 01/01"
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "[data-kg=\"14\"]"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "250,5"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 800
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const s=document.querySelector('#expDs'),v=[S.turno,s&&s.value,Object.keys(M.exp.dias).filter(d=>((M.exp.dias[d].L||{})['14']||{}).kg!==undefined).map(d=>d+'='+M.exp.dias[d].L['14'].kg).join()].join(' | ');return v==='2027-01-01 | 2027-01-01 | 2027-01-01=250.5'||v})()",
+   "nota": "o KG foi para o dia do turno, e 31/12 não mudou"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "painel"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const s=document.querySelector('#expDs'),v=[S.turno,s&&s.value,Object.keys(M.exp.dias).filter(d=>((M.exp.dias[d].L||{})['14']||{}).kg!==undefined).map(d=>d+'='+M.exp.dias[d].L['14'].kg).join()].join(' | ');return v==='2027-01-01 | 2027-01-01 | 2027-01-01=250.5'||v})()"
+  }
+ ]
+}

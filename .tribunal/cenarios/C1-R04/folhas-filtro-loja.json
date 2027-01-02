@@ -1,0 +1,134 @@
+{
+ "nome": "Folhas: baixar só a loja 3, Enter duas vezes, sair, voltar e F5",
+ "objetivo": "Filtro de loja pelo teclado (tela aberta por endereço): PDF sai só com a loja 3; filtro ao voltar e depois do F5",
+ "prep": "amostra",
+ "largura": 1536,
+ "altura": 864,
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fLoja"
+    }
+   },
+   "max": 5
+  },
+  {
+   "tecla": "ArrowDown",
+   "vezes": 3,
+   "pausa": 200,
+   "espera": {
+    "valor": {
+     "seletor": "#fLoja",
+     "igual": "3"
+    }
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "foto": "loja3"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "LOJA_3"
+    }
+   }
+  },
+  {
+   "esperar": 3500
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "anotar": "o robô não conta o 2º aviso igual; o 2º download aparece em rastro.json > registro.downloads"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#baixar"
+    },
+    "semErros": true
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "painel"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#painel'"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "folhas"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#folhas'"
+   }
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#fLoja",
+     "igual": "3"
+    }
+   },
+   "foto": "voltou"
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "$('fTipo').value+' / '+$('fLoja').value"
+  }
+ ],
+ "tela": "#folhas"
+}

@@ -1,0 +1,34 @@
+{
+ "nome": "Pontuação por item: números do turno de exemplo",
+ "objetivo": "0,1 por item + 0,1 por pallet (separador e quem desceu), 0,05 por item do conferente, 0,2 por lote (01/01/2027)",
+ "tela": "#exppainel",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=['ANA','BRUNO','CARLOS','DIEGO','EVA','FABIO','GIL'];const L=[...new Set(S.recs.map(r=>r.dest))].sort((a,b)=>a-b);S.colab={};S.colabP={};S.confT={};S.desceu={};L.forEach((l,k)=>{const n=['ANA','BRUNO','CARLOS','DIEGO'][Math.floor(k/3)];S.colab[l]=n;S.colabP[l]=n;S.confT[l]='FABIO'});itens().filter(i=>i.tipo==='unidade'||i.tipo==='peso').forEach(i=>{S.desceu[i.cod]='EVA'});mudou();syncExpTurno();const dd=expDia(S.turno);L.forEach(l=>{const r=dd.L[l]||{};if(lerCelula(r.pesos).total)r.cPeso='GIL'});salvar()",
+   "nome": "turno inteiro: 4 separadores com 3 lojas cada, EVA desceu, FABIO conferiu, GIL conferiu o peso"
+  },
+  {
+   "js": "linhasPeso().flatMap(g=>g.linhas).forEach(x=>{S.peso[x.k]={H:+(x.pedKg+x.cxTot*(n_(x.J)+n_(x.K)*n_(x.L))).toFixed(3)}});mudou();syncExpTurno();salvar()",
+   "nome": "os 43 lotes pesados (o conferente do peso ganha só pelo que pesou)"
+  }
+ ],
+ "passos": [
+  {
+   "mostrar": "JSON.stringify(pontosPeriodo([S.turno]).L.map(p=>[p.nome,p.pontos,p.sepIt,p.sepPal,p.puxIt,p.puxPal,p.confIt,p.confLotes]))+' desde '+(M.ptsItem||{}).desde"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const R=pontosPeriodo([S.turno]).L,q=n=>(R.find(p=>p.nome===n)||{}).pontos;return M.ptsItem.desde===S.turno&&JSON.stringify(['ANA','BRUNO','CARLOS','DIEGO','EVA','FABIO','GIL'].map(q))==='[5.1,4.2,5.5,5.2,6.46,7.3,8.6]'})()"
+   }
+  },
+  {
+   "foto": "painel"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

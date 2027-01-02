@@ -1,0 +1,71 @@
+{
+ "nome": "Pesagem: Só o que falta pesar + Tab depois do peso",
+ "objetivo": "Com o botao ligado, digitar o peso e Tab: o cursor tem de ir para um campo (caixas do lote ou o proximo peso), nao se perder",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Só o que falta"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "conferir": {
+    "js": "pesoSoFalta===true"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 12
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab",
+   "pausa": 400
+  },
+  {
+   "mostrar": "(document.activeElement.tagName+' '+(document.activeElement.dataset.pk||document.activeElement.dataset.pext||document.activeElement.dataset.pns||document.activeElement.id||'')+' '+(document.activeElement.dataset.col||'')+' \"'+(document.activeElement.value||document.activeElement.textContent||'').trim().slice(0,40)+'\"')"
+  },
+  {
+   "foto": "depois-do-tab"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.col==='I' && document.activeElement.dataset.pk==='1335241|640058'"
+   }
+  },
+  {
+   "anotar": "Ajuste (24/12): depois do peso, o Tab vai para as caixas do mesmo lote (como sem o filtro). A linha pesada fica na tela."
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "conferir": {
+    "js": "(S.peso['1335241|640058']||{}).H===312.5 && document.activeElement.dataset.col==='I'"
+   }
+  }
+ ],
+ "tela": "#peso"
+}

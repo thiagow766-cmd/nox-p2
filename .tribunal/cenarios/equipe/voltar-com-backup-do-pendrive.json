@@ -1,0 +1,168 @@
+{
+ "nome": "Voltar da internet com o backup baixado antes: o PC adiantado e o atrasado ficam com todos os dias",
+ "objetivo": "Caso real de 28/12: o PC do trabalho ficou sem nuvem e está adiantado; a nuvem tem os dados atrasados do PC de casa. Baixar o backup sem internet, ligar, entrar e restaurar tem de devolver tudo aos dois.",
+ "inicio": "2026-12-14T21:00:00-03:00",
+ "pcs": {
+  "trabalho": {},
+  "casa": {}
+ },
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 1
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "casa",
+   "faz": "fechar"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "trabalho",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 15
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 16
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 23
+  },
+  {
+   "pc": "trabalho",
+   "faz": "fechar"
+  },
+  {
+   "pc": "casa",
+   "faz": "abrir",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "dia": 2,
+   "nota": "o PC de casa grava na nuvem depois: a nuvem fica com os dados atrasados"
+  },
+  {
+   "pc": "casa",
+   "faz": "assentar"
+  },
+  {
+   "pc": "casa",
+   "faz": "fechar"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "abrir",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "baixarBackup"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "pc": "trabalho",
+   "faz": "recarregar",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "restaurar",
+   "baixado": "trabalho",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "js": "[15,16,23].every(d=>!!(M.exp&&M.exp.dias['2026-12-'+d]))"
+  },
+  {
+   "pc": "casa",
+   "faz": "abrir",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "[15,16,23].every(d=>!!(M.exp&&M.exp.dias['2026-12-'+d]))"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "nadaSumiu"
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "dia": 24
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "js": "[15,16,23].every(d=>!!(M.exp&&M.exp.dias['2026-12-'+d]))"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "[15,16,23].every(d=>!!(M.exp&&M.exp.dias['2026-12-'+d]))"
+  }
+ ]
+}

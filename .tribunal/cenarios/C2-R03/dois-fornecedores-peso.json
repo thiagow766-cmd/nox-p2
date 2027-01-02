@@ -1,0 +1,212 @@
+{
+  "nome": "Triagem e Pesagem: peso com dois fornecedores, só no teclado",
+  "objetivo": "2º fornecedor vindo do banco de tara, caixas divididas pelo kg de cada um e a Pesagem já com as caixas e a tara dos dois",
+  "tela": "#triagem",
+  "prep": [
+    {
+      "nome": "um produto de peso com o 1º fornecedor pronto e o 2º no banco de tara",
+      "js": "importarRecs([[1,100],[2,60],[3,210]].map(x => ({ pre: '99100' + x[0], orig: '5', dest: String(x[0]), cod: '7711', gtin: '7711', prod: 'ALCATRA TESTE KG', qPed: x[1] }))); bancar([{ cod: '7711', prod: 'ALCATRA TESTE KG', forn: 'MINERVA', cx: 0.8, pcs: 4, te: 12, lay: 5, alt: 8, kgcx: 30 }, { cod: '7711', prod: 'ALCATRA TESTE KG', forn: 'FRIBOI', cx: 1, pcs: 5, te: 10, lay: 6, alt: 6, kgcx: 20 }]); const d = dec('7711'); d.tipo = 'peso'; d.tara = { forn: 'FRIBOI', cx: 1, pcs: 5, te: 10 }; d.kgcx = 20; d.lay = 6; d.alt = 6; d.caixas = 9; mudou(); desenhar();"
+    }
+  ],
+  "passos": [
+    {
+      "js": "if (!document.querySelector('[data-act=\"f2\"]')) document.querySelector('article.it .sum, article.it summary, article.it [data-act=\"abrir\"]').click();",
+      "nome": "abre o quadro"
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "nome": "+ 2º fornecedor"
+        }
+      },
+      "max": 80
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "foco": {
+          "seletor": "input[data-f=\"f2.forn\"]"
+        }
+      }
+    },
+    {
+      "digitar": "minerva"
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "js": "(f => f.tara.cx === 0.8 && f.kgcx === 30 && f.lay === 5 && f.alt === 8 && f.falta.join() === 'caixas do 2º')(itens()[0].f2)"
+      }
+    },
+    {
+      "foto": "nome"
+    },
+    {
+      "tecla": "Enter",
+      "ate": {
+        "foco": {
+          "seletor": "input[data-f=\"f2.caixas\"]"
+        }
+      },
+      "max": 10
+    },
+    {
+      "digitar": "6"
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "js": "(D => [1,2,3].map(l => D.a[l] + '+' + D.b[l]).join(' ') === '0+3 0+2 9+1')(itens()[0].calc.dois)"
+      }
+    },
+    {
+      "js": "document.querySelectorAll('details.cxdiv').forEach(d => { d.open = true; })",
+      "nome": "abre Dividir por loja para a foto"
+    },
+    {
+      "foto": "pronto"
+    },
+    {
+      "ir": "#peso"
+    },
+    {
+      "esperar": 300
+    },
+    {
+      "foto": "pesagem"
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "coluna": "Peso bruto",
+          "linha": 1
+        }
+      },
+      "max": 60
+    },
+    {
+      "digitar": "110"
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "digitar": "70"
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "digitar": "235"
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "esperar": 300
+    },
+    {
+      "foto": "pesada"
+    },
+    {
+      "mostrar": "JSON.stringify(linhasPeso().map(g => [g.loja, g.linhas[0].forn, g.linhas[0].I, g.linhas[0].ext, g.linhas[0].N]))"
+    },
+    {
+      "js": "document.activeElement.blur()",
+      "nome": "sai do campo"
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "js": "document.activeElement.dataset.pext === '991003|7711'"
+      },
+      "max": 120
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "esperar": 200
+    },
+    {
+      "foto": "janela",
+      "conferir": {
+        "js": "document.querySelector('[data-pf=\"0.forn\"]').value === 'MINERVA' && document.querySelector('[data-pf=\"0.cx\"]').value === '1'"
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "nome": "×"
+        }
+      },
+      "max": 12
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "nome": "Salvar"
+        }
+      },
+      "max": 20
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "js": "JSON.stringify(S.peso['991003|7711'].ext) === '[]' && linhasPeso()[2].linhas[0].ext.length === 0"
+      }
+    },
+    {
+      "tecla": "Control+z",
+      "conferir": {
+        "js": "S.peso['991003|7711'].ext === undefined && linhasPeso()[2].linhas[0].ext.length === 1"
+      }
+    },
+    {
+      "ir": "#memoria"
+    },
+    {
+      "esperar": 400
+    },
+    {
+      "foto": "memoria"
+    },
+    {
+      "ir": "#empilhador"
+    },
+    {
+      "esperar": 300
+    },
+    {
+      "foto": "empilhador"
+    },
+    {
+      "ir": "#painel"
+    },
+    {
+      "esperar": 300
+    },
+    {
+      "foto": "painel"
+    },
+    {
+      "ir": "#cpedidos"
+    },
+    {
+      "esperar": 300
+    },
+    {
+      "foto": "controle"
+    },
+    {
+      "mostrar": "JSON.stringify(linhasControleDia())"
+    }
+  ]
+}

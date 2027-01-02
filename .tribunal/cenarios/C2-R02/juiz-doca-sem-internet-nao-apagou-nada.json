@@ -1,0 +1,174 @@
+{
+ "nome": "Juiz: a doca, no app publicado, fica sem internet enquanto a equipe lança, e ninguém apaga nada",
+ "objetivo": "F-581. A doca, no app publicado, fica mais de 75 segundos sem internet. A sala lança três KG. O tablet, também no app publicado, lança um: depois disso a sala manda a cópia inteira. A doca lança um e volta, sem ter visto os três. Ninguém apagou nada, então Conferir não pode dizer que foi apagado num PC com o app antigo. Rodar com --velha publicada.",
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  },
+  "tablet": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 101.5
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "tablet",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 9,
+   "campo": "kg",
+   "valor": 209.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": false,
+   "nota": "a doca fica sem internet"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 20,
+   "campo": "kg",
+   "valor": 320.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 21,
+   "campo": "kg",
+   "valor": 321.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 22,
+   "campo": "kg",
+   "valor": 322.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "tablet",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 30,
+   "campo": "kg",
+   "valor": 330.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "tablet",
+   "faz": "conferir",
+   "espera": 30000,
+   "nota": "a cópia inteira da nuvem já tem os três",
+   "js": "(()=>{const v=(((((M.exp||{}).dias||{})['2026-12-14']||{}).L||{})[22]||{}).kg;if(v!==322.5)throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "faz": "esperar",
+   "ms": 80000,
+   "nota": "mais de 75 segundos"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 10,
+   "campo": "kg",
+   "valor": 210.5
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": true,
+   "nota": "a doca volta e manda tudo"
+  },
+  {
+   "faz": "esperar",
+   "ms": 9000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "nota": "ninguém apagou nada: se aparecer linha, ela não afirma que foi apagado e diz o que fazer se alguém apagou",
+   "js": "(()=>{nuvemConferir();const c=document.getElementById('mbox'),T=[...c.querySelectorAll('tbody tr')].map(r=>r.textContent).filter(t=>/loja (20|21|22) /.test(t)),R=T.filter(t=>/(foi |\\()apagado num PC/.test(t)||!/se alguém apagou/.test(t));if(R.length)throw new Error(R.length+' linha(s) afirmam que foi apagado, ou não dizem o que fazer: '+R.join(' ; '));return true})()"
+  }
+ ]
+}

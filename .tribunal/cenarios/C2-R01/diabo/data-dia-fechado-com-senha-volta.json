@@ -1,0 +1,171 @@
+{
+ "nome": "Diabo: data corrigida para um dia fechado (com a senha) e corrigida de volta",
+ "objetivo": "Dia 18/12 fechado com 4 produtos de Peso pesados. À noite, com o pedido novo aberto em 19/12, a pessoa põe a data 18/12 por engano (senha do administrador) e corrige de volta para 19/12: o dia 18 fechado tem de voltar igual (preparo por código: dia 18 pesado, fechado e login ligado)",
+ "relogio": "2026-12-19T20:30:00",
+ "tela": "#triagem",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  },
+  {
+   "js": "(async()=>{delete M.exp.dias[S.turno];S.turno='2026-12-18';S.turnoFixo=true;linhasPeso().flatMap(g=>g.linhas).forEach(x=>{S.peso[x.k]=Object.assign(S.peso[x.k]||{},{H:100+n_(x.ped)});});mudou();syncExpTurno();cpEnviar();novoDia(null);await _gravando;window._cp18=JSON.stringify(M.cp.filter(r=>r[0]==='18/12/2026'));window._antes=JSON.stringify(M.exp.dias['2026-12-18'].L);window._mem=JSON.stringify(M.memHist['2026-12-18']);window._kg=calcExp(expDia('2026-12-18')).T.kg;const r=await segCriarMeta('CHEFE','senha-certa-1');SEG.meta=r.meta;await segAtivarSessao(r);mudou();salvarJa();})()",
+   "nome": "18/12 pesado e fechado; login ligado"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "'turno '+S.turno+' | 18/12: '+calcExp(expDia('2026-12-18')||{L:{}}).T.kg+' kg, lojas '+Object.keys((expDia('2026-12-18')||{L:{}}).L)+' | 19/12: '+calcExp(expDia('2026-12-19')||{L:{}}).T.kg+' kg, lojas '+Object.keys((expDia('2026-12-19')||{L:{}}).L)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "label[for=\"arq\"], #pnImportar"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "../cego/pre1.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "S.turno+' recs='+S.recs.length+' lojas='+[...new Set(S.recs.map(r=>r.dest))]+' janela='+($('modal').hidden?'':$('mbox').innerText.slice(0,80))"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "ArrowLeft",
+   "vezes": 3
+  },
+  {
+   "digitar": "12182026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "já fechado"
+    }
+   }
+  },
+  {
+   "digitar": "senha-certa-1"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2000
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "'turno '+S.turno+' | 18/12: '+calcExp(expDia('2026-12-18')||{L:{}}).T.kg+' kg, lojas '+Object.keys((expDia('2026-12-18')||{L:{}}).L)+' | 19/12: '+calcExp(expDia('2026-12-19')||{L:{}}).T.kg+' kg, lojas '+Object.keys((expDia('2026-12-19')||{L:{}}).L)"
+  },
+  {
+   "foto": "no-dia-fechado"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "ArrowLeft",
+   "vezes": 3
+  },
+  {
+   "digitar": "12192026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "'turno '+S.turno+' | 18/12: '+calcExp(expDia('2026-12-18')||{L:{}}).T.kg+' kg, lojas '+Object.keys((expDia('2026-12-18')||{L:{}}).L)+' | 19/12: '+calcExp(expDia('2026-12-19')||{L:{}}).T.kg+' kg, lojas '+Object.keys((expDia('2026-12-19')||{L:{}}).L)"
+  },
+  {
+   "conferir": {
+    "js": "S.turno==='2026-12-19'"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "foto": "expedicao"
+  },
+  {
+   "conferir": {
+    "js": "calcExp(expDia('2026-12-18')).T.kg===window._kg"
+   }
+  },
+  {
+   "conferir": {
+    "js": "(N=>N(M.exp.dias['2026-12-18'].L)===N(JSON.parse(window._antes)))(L=>JSON.stringify(Object.keys(L).sort().map(l=>[l,Object.keys(L[l]).sort().map(k=>[k,L[l][k]])])))"
+   }
+  },
+  {
+   "conferir": {
+    "js": "JSON.stringify(M.memHist['2026-12-18'])===window._mem"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

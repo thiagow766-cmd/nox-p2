@@ -1,0 +1,270 @@
+{
+  "nome": "Separação das lojas: depois de tirar o item de peso (ou o item fora da pré) o cursor vai para '+ Item de peso' (ou '+ Item fora da pré'), não para o 'Palete fechado' — o Enter a mais só abre a janela de lançar, não marca nada (F-079)",
+  "objetivo": "Correção do F-079, como o Juiz definiu. Na Loja 8 (Ctrl+K 'loja 8'), o encarregado lança pelo '+ Item de peso' o PATINHO 7702 com 12 kg e tira com Enter no 'Tirar' da linha (esse Tirar não tem janela). O cursor tem que ir para o '+ Item de peso', à vista: o 2º Enter só abre a janela de lançar (Esc fecha) e não marca 'Frigorífico: palete fechado' (antes o cursor caía nesse botão e S.obs['8'] virava {frig:'pal'} sem aviso). Depois o mesmo com um item fora da pré (LASANHA 801224, 4 caixas, gravado com Enter no campo Caixas — F-078): Enter no 'Tirar', Shift+Tab até o botão vermelho da janela, Enter; o cursor vai para o '+ Item fora da pré' e um Enter a mais só abre a janela de lançar.",
+  "tela": "#painel",
+  "prep": "amostra",
+  "bibliotecas": false,
+  "passos": [
+    {
+      "tecla": "Control+k",
+      "espera": {
+        "foco": {
+          "seletor": "#qkIn"
+        }
+      }
+    },
+    {
+      "digitar": "loja 8"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#separacao' && document.getElementById('sepLoja').value === '8'"
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#pesoAdd"
+        }
+      },
+      "max": 10
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "janela": {
+          "contem": "Adicionar item de peso"
+        },
+        "foco": {
+          "seletor": "#ipL"
+        },
+        "valor": {
+          "seletor": "#ipL",
+          "igual": "8"
+        }
+      }
+    },
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "seletor": "#ipP"
+        }
+      }
+    },
+    {
+      "digitar": "7702"
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#ipK"
+        }
+      },
+      "max": 3
+    },
+    {
+      "digitar": "12"
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "tela": "janela",
+          "nome": "Adicionar"
+        }
+      },
+      "max": 4
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "semJanela": true,
+        "aviso": {
+          "contem": "PATINHO BOVINO KG 7702 (12 kg) entrou na loja 8"
+        }
+      }
+    },
+    {
+      "mostrar": "'antes: S.obs[8] = ' + JSON.stringify((S.obs || {})['8'] || null) + ' · itens de peso manuais: ' + S.recs.filter(r => r.manual).length"
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#v-separacao button[data-mtira]"
+        }
+      },
+      "max": 40
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "aviso": {
+          "contem": "Item de peso tirado da loja 8"
+        },
+        "js": "!S.recs.some(r => r.manual)",
+        "foco": {
+          "seletor": "#pesoAdd",
+          "visivel": true
+        }
+      },
+      "fotoDepois": "cursor-no-mais-item-de-peso"
+    },
+    {
+      "anotar": "Enter a mais: só abre a janela de lançar"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "janela": {
+          "contem": "Adicionar item de peso"
+        }
+      }
+    },
+    {
+      "conferir": {
+        "js": "!(S.obs || {})['8'] && !S.recs.some(r => r.manual)"
+      }
+    },
+    {
+      "tecla": "Escape",
+      "espera": {
+        "semJanela": true,
+        "foco": {
+          "seletor": "#pesoAdd"
+        }
+      }
+    },
+    {
+      "anotar": "Item fora da pré: lançar (Enter no campo Caixas grava, F-078), tirar pela janela e um Enter a mais"
+    },
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "seletor": "#foraAdd"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "janela": {
+          "contem": "Item fora da pré"
+        },
+        "foco": {
+          "seletor": "#fPr"
+        }
+      }
+    },
+    {
+      "digitar": "801224"
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#fCx"
+        }
+      },
+      "max": 4
+    },
+    {
+      "digitar": "4"
+    },
+    {
+      "conferir": {
+        "valor": {
+          "seletor": "#fUn",
+          "igual": "24"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "semJanela": true,
+        "aviso": {
+          "contem": "entrou na loja 8 como item fora da pré"
+        },
+        "foco": {
+          "seletor": "#foraAdd"
+        },
+        "js": "(S.fora || []).length === 1 && S.fora[0].cx === 4 && S.fora[0].un === 24 && S.fora[0].loja === '8'"
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#v-separacao tr.fora button[data-ftira]"
+        }
+      },
+      "max": 80
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "janela": {
+          "contem": "Tirar LASANHA"
+        },
+        "foco": {
+          "tela": "janela",
+          "nome": "Cancelar"
+        }
+      }
+    },
+    {
+      "tecla": "Shift+Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#mbox [data-mb=\"0\"]"
+        }
+      },
+      "max": 4
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "semJanela": true,
+        "js": "(S.fora || []).length === 0",
+        "foco": {
+          "seletor": "#foraAdd",
+          "visivel": true
+        }
+      },
+      "fotoDepois": "cursor-no-mais-item-fora"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "janela": {
+          "contem": "Item fora da pré"
+        }
+      }
+    },
+    {
+      "conferir": {
+        "js": "!(S.obs || {})['8'] && (S.fora || []).length === 0"
+      }
+    },
+    {
+      "tecla": "Escape",
+      "espera": {
+        "semJanela": true,
+        "foco": {
+          "seletor": "#foraAdd"
+        }
+      }
+    },
+    {
+      "conferir": {
+        "semErros": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+ "nome": "Pesagem sem média cadastrada avisa peso absurdo",
+ "objetivo": "31250 no lugar de 312,50 não pode ficar ok; peso normal continua ok; aceitar continua funcionando",
+ "tela": "#peso",
+ "prep": ["amostra"],
+ "passos": [
+  {"esperar": 600},
+  {"conferir": {"js": "(()=>{ M.medias={}; Object.values(M.banco).forEach(l=>l.forEach(b=>{ delete b.medias; })); const x=()=>linhasPeso().flatMap(g=>g.linhas).find(v=>v.cod==='640058'); const a=x(); const cx=Number(a.I), kg=achar('640058').kgcx, M0=Number(a.M)||0; const poe=v=>{ (S.peso[a.k]=S.peso[a.k]||{}).H=v; delete S.peso[a.k].ok; mudou(); return x().st; }; const normal=poe(Math.round(cx*kg+M0)), absurdo=poe(31250), txt=sitPeso(x()); S.peso[a.k].ok={em:'',por:'T'}; const aceito=x().st; return normal==='ok' && absurdo==='fora' && txt.includes('confira o peso') && aceito==='aceito'; })()"}},
+  {"conferir": {"semErros": true}}
+ ]
+}

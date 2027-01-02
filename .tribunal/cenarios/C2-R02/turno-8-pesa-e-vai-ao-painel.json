@@ -1,0 +1,32 @@
+{
+ "nome": "Turno 8: o encarregado pesa e vai logo para o Painel, que ele só pode ver",
+ "objetivo": "ODAIR (encarregado, doca) digita um peso na Pesagem e troca de tela em menos de meio segundo; a CHEFE fecha pelo celular. O KG não pode sumir da Expedição nem o app acusar ODAIR de mexer onde não pode.",
+ "inicio": "2026-12-14T21:00:00-03:00",
+ "equipe": ["SEVERO", "IRIS", "ODAIR", "NEUSA", "RAMIRO", "CELINA"],
+ "pcs": {"sala": {}, "doca": {}, "celular": {"celular": true}},
+ "passos": [
+  {"pc": "sala", "faz": "criarLogin", "quem": "CHEFE"},
+  {"pc": "sala", "faz": "criarPessoa", "nome": "ODAIR", "cargo": "encarregado"},
+  {"pc": "sala", "faz": "pedido", "dia": 14},
+  {"pc": "sala", "faz": "ligarNuvem"},
+  {"pc": "doca", "faz": "entrarPelaNuvem", "quem": "ODAIR"},
+  {"pc": "celular", "faz": "entrarPelaNuvem", "quem": "CHEFE"},
+  {"faz": "assentar"},
+  {"pc": "doca", "faz": "tela", "tela": "peso"},
+  {"pc": "doca", "faz": "focar", "em": "[data-pk=\"1335241|640058\"][data-col=\"H\"]"},
+  {"pc": "doca", "faz": "tecla", "tecla": "Control+a"},
+  {"pc": "doca", "faz": "digitar", "texto": "215,5"},
+  {"pc": "doca", "faz": "tecla", "tecla": "Tab"},
+  {"pc": "doca", "faz": "tela", "tela": "painel", "nota": "ODAIR pesa e vai logo ao Painel, que o cargo só vê"},
+  {"pc": "doca", "faz": "esperar", "ms": 1200},
+  {"faz": "assentar"},
+  {"pc": "doca", "faz": "conferir", "js": "M.exp.dias['2026-12-14'].L['1'].kg===203.08", "espera": 3000, "nota": "o KG da loja 1 (215,5 menos a tara) tem de estar na Expedição"},
+  {"pc": "celular", "faz": "conferir", "js": "M.exp.dias['2026-12-14'].L['1'].kg===203.08", "espera": 3000, "nota": "o KG da loja 1 (215,5 menos a tara) tem de estar na Expedição"},
+  {"pc": "doca", "faz": "conferir", "js": "!window.__avisos.join(' ').includes('somente consulta')", "nota": "ODAIR não mexeu no Painel: não pode ser avisado de que tentou"},
+  {"pc": "celular", "faz": "novoDia", "nota": "a CHEFE fecha pelo celular"},
+  {"faz": "assentar"},
+  {"pc": "sala", "faz": "conferir", "js": "M.exp.dias['2026-12-14'].L['1'].kg===203.08", "espera": 3000, "nota": "depois de fechar, o KG da loja 1 continua lá"},
+  {"faz": "nadaSumiu"},
+  {"faz": "iguais"}
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "nome": "exp-kg-coluna-tab",
+ "objetivo": "Digitar o KG de 4 lojas seguidas descendo a coluna com Tab: cada número fica na sua loja (atalho: foco no KG da loja 1)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "focar": "#v-expedicao input[data-kg=\"1\"]"
+  },
+  {
+   "digitar": "101"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "digitar": "202"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "digitar": "303,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "606"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "JSON.stringify(M.exp.dias['2026-12-18'].L)"
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "conferir": {
+    "js": "[1,2,3,6].map(l=>(M.exp.dias['2026-12-18'].L[l]||{}).kg).join()==='101,202,303.5,606'"
+   }
+  }
+ ]
+}

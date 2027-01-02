@@ -1,0 +1,123 @@
+{
+  "nome": "Pedidos de atacado: a janela 'Tirar o pedido' abre no Cancelar (F-055) — dois Enter não tiram o pedido; tirar de propósito continua funcionando",
+  "objetivo": "Com um pedido de atacado no dia (estado salvo: pedido 4518832, 3 produtos, 13 linhas), chegar só com teclado ao botão 'Tirar este pedido do dia' e apertar Enter duas vezes, como quem confirma no automático. A janela tem que abrir com o cursor no Cancelar, o 2º Enter fecha sem tirar nada e o cursor volta ao botão. Depois, tirar de propósito (Shift+Tab até 'Tirar' e Enter) tem que funcionar.",
+  "tela": "#atacado",
+  "prep": "estado:../C1-R02/arquivos/estado-atacado.json",
+  "passos": [
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "nome": "Pular para a tela"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "foco": {
+          "tela": "atacado"
+        }
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "nome": "Tirar este pedido do dia"
+        }
+      },
+      "max": 8
+    },
+    {
+      "conferir": {
+        "js": "!!(S.atac || {})['4518832'] && S.recs.filter(r => r.atac).length === 13"
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "janela": {
+          "contem": "Tirar o pedido"
+        }
+      }
+    },
+    {
+      "conferir": {
+        "foco": {
+          "nome": "Cancelar"
+        }
+      },
+      "foto": "janela-abre-no-cancelar"
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "esperar": 400
+    },
+    {
+      "conferir": {
+        "semJanela": true
+      }
+    },
+    {
+      "conferir": {
+        "js": "!!(S.atac || {})['4518832'] && S.recs.filter(r => r.atac).length === 13"
+      }
+    },
+    {
+      "conferir": {
+        "foco": {
+          "nome": "Tirar este pedido do dia"
+        }
+      }
+    },
+    {
+      "anotar": "Agora de propósito: Enter, Shift+Tab até o botão vermelho e Enter."
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "janela": {
+          "contem": "Tirar o pedido"
+        }
+      }
+    },
+    {
+      "tecla": "Shift+Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#mbox [data-mb=\"0\"]"
+        }
+      },
+      "max": 4
+    },
+    {
+      "conferir": {
+        "js": "document.activeElement.classList.contains('dng')"
+      }
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "esperar": 500
+    },
+    {
+      "conferir": {
+        "semJanela": true
+      }
+    },
+    {
+      "conferir": {
+        "js": "!(S.atac || {})['4518832'] && S.recs.filter(r => r.atac).length === 0"
+      }
+    },
+    {
+      "conferir": {
+        "semErros": true
+      }
+    }
+  ]
+}

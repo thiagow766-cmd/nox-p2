@@ -1,0 +1,121 @@
+{
+ "nome": "Cadastros: adicionar tara só com teclado",
+ "objetivo": "Abrir pelo Ctrl+K, chegar em Adicionar tara por Tab, preencher a janela, Salvar, conferir M, foco e F5",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "banco"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Adicionar tara"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Adicionar tara"
+    }
+   }
+  },
+  {
+   "mostrar": "document.activeElement.id||document.activeElement.textContent"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#nC"
+    }
+   },
+   "max": 10
+  },
+  {
+   "digitar": "7999"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "COXAO MOLE TESTE"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "Frigol"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "0,82"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "JSON.stringify([!$('modal').hidden, M.banco['7999']||null, document.activeElement.tagName+' '+document.activeElement.textContent.slice(0,30)])"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "nome": "Salvar"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "conferir": {
+    "js": "M.banco['7999'][0].cx===0.82 && M.banco['7999'][0].pcs===6 && M.banco['7999'][0].te===12 && M.banco['7999'][0].forn==='Frigol'"
+   },
+   "fotoDepois": "salvo"
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+(document.activeElement.id||document.activeElement.textContent.slice(0,30))"
+  },
+  {
+   "esperar": 1000
+  },
+  {
+   "recarregar": true,
+   "conferir": {
+    "js": "!!M.banco['7999'] && M.banco['7999'][0].cx===0.82",
+    "semErros": true
+   }
+  }
+ ]
+}

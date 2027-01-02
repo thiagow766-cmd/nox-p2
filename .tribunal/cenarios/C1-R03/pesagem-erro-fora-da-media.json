@@ -1,0 +1,57 @@
+{
+ "nome": "Pesagem: com media de caixa cadastrada, peso errado fica fora da media",
+ "objetivo": "Preparo grava media cheia de 26 kg no CONTRA FILE; 3125 em 12 caixas tem de marcar fora da media e aceitar so com Enter no botao",
+ "prep": [
+  "amostra",
+  {
+   "js": "M.medias['640058']=Object.assign({},M.medias['640058'],{cheia:26});mudou();desenhar();",
+   "nome": "media cheia 26 kg do CONTRA FILE"
+  }
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "3125"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "conferir": {
+    "js": "(k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1335241|640058').st==='fora'"
+   }
+  },
+  {
+   "foto": "fora"
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "conferir": {
+    "js": "(k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1335241|640058').st==='ok'&&Math.abs((k=>linhasPeso().flatMap(g=>g.linhas).find(x=>x.k===k))('1335241|640058').N-300.08)<0.0005"
+   }
+  }
+ ],
+ "tela": "#peso"
+}

@@ -1,0 +1,136 @@
+{
+  "nome": "Triagem: classificar errado e corrigir só com teclado — foco depois do Enter, Enter de novo e Ctrl+Z",
+  "objetivo": "Na aba Todos, marcar por engano a LASANHA (8º cartão, Unitário) como Peso e corrigir para Unitário pelo teclado, conferindo em S.dec cada passo, onde o foco fica depois do Enter (tem que continuar no mesmo cartão), que Enter de novo logo depois não estraga nada, o que acontece ao apertar de novo o tipo que já está marcado, e o Ctrl+Z fora de campo: desfazer passo a passo até voltar ao que era, e um Ctrl+Z a mais (o pedido importado não pode sumir).",
+  "tela": "#triagem",
+  "prep": "amostra",
+  "bibliotecas": false,
+  "passos": [
+    {
+      "esperar": 800
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#list article[data-it='801224'] button[data-act='tipo'][data-v='peso']"
+        }
+      },
+      "max": 100
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "S.dec['801224'].tipo === 'peso'"
+      },
+      "fotoDepois": "lasanha-como-peso"
+    },
+    {
+      "esperar": 800
+    },
+    {
+      "anotar": "O foco depois do Enter está na coluna 'foco depois' do passo 3. O Tab seguinte tem que continuar no cartão da LASANHA."
+    },
+    {
+      "tecla": "Tab",
+      "conferir": {
+        "foco": {
+          "seletor": "#list article[data-it='801224'] *"
+        }
+      }
+    },
+    {
+      "tecla": "Shift+Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#list article[data-it='801224'] button[data-act='tipo'][data-v='unidade']"
+        }
+      },
+      "max": 100
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "S.dec['801224'].tipo === 'unidade'"
+      }
+    },
+    {
+      "esperar": 800
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "js": "S.dec['801224'].tipo === 'unidade'"
+      }
+    },
+    {
+      "anotar": "Desde a v0.29.8 o cursor continua no botão 'Unitário' da LASANHA depois do Enter (F-029). Ele já está marcado: aperta Enter de novo, como quem confere ou não viu que já tinha pegado."
+    },
+    {
+      "conferir": {
+        "foco": {
+          "seletor": "#list article[data-it='801224'] button[data-act='tipo'][data-v='unidade']"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "fotoDepois": "enter-no-tipo-ja-marcado"
+    },
+    {
+      "esperar": 800
+    },
+    {
+      "mostrar": "'tipo da LASANHA: ' + JSON.stringify(S.dec['801224'].tipo) + ' · contador do menu Triagem: ' + JSON.stringify(document.getElementById('nTri').textContent) + ' · S.quem: ' + JSON.stringify(S.quem || {})"
+    },
+    {
+      "conferir": {
+        "js": "S.dec['801224'].tipo === 'unidade'"
+      }
+    },
+    {
+      "anotar": "Ctrl+Z com o foco fora de campo: cada aperto volta um passo. Desde a v0.29.8 o Enter no tipo já marcado não muda nada (F-034), então são 2 passos para voltar ao que era (Unitário → Peso → Unitário), não 3."
+    },
+    {
+      "tecla": "Control+z",
+      "espera": {
+        "aviso": {
+          "contem": "Desfeito"
+        },
+        "js": "S.dec['801224'].tipo === 'peso'"
+      }
+    },
+    {
+      "tecla": "Control+z",
+      "espera": {
+        "js": "S.dec['801224'].tipo === 'unidade' && S.recs.length === 157"
+      },
+      "fotoDepois": "voltou-ao-que-era"
+    },
+    {
+      "anotar": "Um Ctrl+Z a mais (quem não contou quantos já apertou)."
+    },
+    {
+      "tecla": "Control+z",
+      "fotoDepois": "um-ctrl-z-a-mais"
+    },
+    {
+      "conferir": {
+        "js": "S.recs.length === 157"
+      }
+    },
+    {
+      "tecla": "Control+y"
+    },
+    {
+      "tecla": "Control+Shift+z"
+    },
+    {
+      "mostrar": "'depois de Ctrl+Y e Ctrl+Shift+Z: linhas do pedido = ' + S.recs.length + ' · produtos na tela = ' + document.querySelectorAll('#list article').length"
+    },
+    {
+      "conferir": {
+        "semErros": true
+      }
+    }
+  ]
+}

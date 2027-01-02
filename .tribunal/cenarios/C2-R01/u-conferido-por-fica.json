@@ -1,0 +1,74 @@
+{
+ "nome": "u-conferido-por-fica",
+ "objetivo": "Conferido por diferente nos dois dias: Ctrl+Z da troca de data devolve o nome do turno",
+ "tela": "#triagem",
+ "relogio": "2026-12-19T02:40:00Z",
+ "prep": [
+  "amostra",
+  {
+   "nome": "estado de partida",
+   "js": "const E=expM();E.equipe=['ANA','BIA'];E.lojas=['1','2'];S.recs=[];S.dec={};S.turno='2026-12-17';S.turnoFixo=true;M.exp.dias={};M.contagem={};const c=contDia('2026-12-17',true),e=contDia('2026-12-18',true);c.lojas['2']={pal:3,quem:'ANA'};c.confCracha='ANA';e.lojas['1']={pal:9,quem:'ANA'};e.confCracha='BIA';mudou();desenhar();$('turno').value=S.turno"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id!=='turno'"
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 250
+  },
+  {
+   "digitar": "12182026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "'em 18: '+['17','18','19'].map(d=>d+': '+(((M.contagem||{})['2026-12-'+d]||{}).confCracha||'-')).join(' | ')+' · aviso='+$('toast').textContent"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.tagName!=='INPUT'"
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "'Ctrl+Z: '+['17','18','19'].map(d=>d+': '+(((M.contagem||{})['2026-12-'+d]||{}).confCracha||'-')).join(' | ')+' · aviso='+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "S.turno==='2026-12-17'&&(M.contagem['2026-12-17']||{}).confCracha==='ANA'",
+    "nome": "o Conferido por de 17/12 volta"
+   }
+  }
+ ]
+}

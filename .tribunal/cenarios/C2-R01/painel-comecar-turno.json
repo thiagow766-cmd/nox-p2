@@ -1,0 +1,204 @@
+{
+ "nome": "painel-comecar-turno",
+ "objetivo": "Painel sem pedido: \"Começar o turno\" → Importar PDFs com Enter abre a escolha de arquivo e importa; com pedido o quadro some; depois do Novo dia ele volta e funciona de novo (só teclado, desde o Painel)",
+ "relogio": "2026-12-18T21:40:00",
+ "tela": "#painel",
+ "passos": [
+  {
+   "foto": "vazio"
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#v-painel",
+     "contem": "Começar o turno"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pnImportar"
+    }
+   },
+   "max": 80
+  },
+  {
+   "conferir": {
+    "foco": {
+     "visivel": true
+    }
+   }
+  },
+  {
+   "arquivos": [
+    "cego/pre1.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "location.hash+' '+$('msg').textContent+' recs='+S.recs.length"
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length===3"
+   }
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "painel do dia"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#painel'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "conferir": {
+    "naoExiste": "#pnImportar"
+   }
+  },
+  {
+   "foto": "com-pedido"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#novodia"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Novo dia"
+    }
+   }
+  },
+  {
+   "mostrar": "$('mbox').textContent.slice(0,300)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Novo dia"
+    }
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length===0"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "painel do dia"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#painel'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "conferir": {
+    "existe": "#pnImportar"
+   }
+  },
+  {
+   "mostrar": "'msg da Triagem: '+$('msg').textContent"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pnImportar"
+    }
+   },
+   "max": 80
+  },
+  {
+   "arquivos": [
+    "cego/pre-total.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "location.hash+' '+$('msg').textContent+' recs='+S.recs.length+' turno='+S.turno+' janela='+($('modal').hidden?'':$('mbox').textContent.slice(0,80))"
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length===2"
+   }
+  },
+  {
+   "foto": "segundo"
+  }
+ ]
+}

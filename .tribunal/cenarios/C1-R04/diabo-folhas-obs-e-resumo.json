@@ -1,0 +1,134 @@
+{
+ "nome": "Diabo: folhas com atacado e observacao colada com seta e emoji",
+ "objetivo": "A Folha de separacao imprime a observacao legivel e o Resumo do dia nao soma unidades, caixas e kg num numero so (preparo: atacado de 65 cx e observacoes nas lojas 3 e 4; tela aberta por endereco)",
+ "tela": "#folhas",
+ "prep": [
+  "amostra",
+  {
+   "nome": "atacado 65 cx loja 3",
+   "js": "(()=>{const d=dec('999001');d.tipo='unidade';d.uncx=1;d.atac=1;S.recs.push({pre:'4518832',orig:'AT',dest:'3',cod:'999001',gtin:'',prod:'ARROZ ATACADO 5KG',qPed:65,atac:1});mudou();desenhar();})()"
+  },
+  {
+   "nome": "observacoes",
+   "js": "(()=>{S.obs=S.obs||{};S.obs['3']={txt:'Levar 2 caixas → câmara fria ✔ 👍'};S.obs['4']={txt:'Levar 2 caixas para a câmara fria'};mudou();desenhar();})()"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 1500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Home"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "ArrowDown",
+   "ate": {
+    "valor": {
+     "seletor": "#fTipo",
+     "igual": "sep"
+    }
+   },
+   "max": 20
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "foto": "previa-sep"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "FOLHA_DE_SEPARACAO"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Home"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "ArrowDown",
+   "ate": {
+    "valor": {
+     "seletor": "#fTipo",
+     "igual": "res"
+    }
+   },
+   "max": 20
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "foto": "previa-res"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "RESUMO"
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 8
+  },
+  {
+   "mostrar": "JSON.stringify(itens().filter(i=>i.tipo).map(i=>[i.tipo,unid(i),i.total]))"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

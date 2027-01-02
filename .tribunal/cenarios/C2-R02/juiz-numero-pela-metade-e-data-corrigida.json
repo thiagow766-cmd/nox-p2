@@ -1,0 +1,162 @@
+{
+ "nome": "Juiz: número pela metade e a data do turno corrigida em outro PC",
+ "objetivo": "F-597. Pelo teclado. A sala digita 98, e para mais de 90 s (o relógio de espera pula 95 s). Nesse tempo a mesa corrige a data do turno. O campo volta com 98, sem a vírgula e com o cursor: o 45 que falta vira 9845.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "peso"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const o=performance.now.bind(performance);window.__sal=0;performance.now=()=>o()+window.__sal;window.__k=linhasPeso().flatMap(g=>g.linhas)[0].k;return true})()",
+   "nota": "o relógio de espera pode pular para a frente"
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#v-peso [data-pk][data-col=\"H\"]",
+   "nota": "cursor no primeiro Peso bruto"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "9"
+  },
+  {
+   "faz": "esperar",
+   "ms": 250
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "8"
+  },
+  {
+   "faz": "esperar",
+   "ms": 250
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": ","
+  },
+  {
+   "faz": "esperar",
+   "ms": 250
+  },
+  {
+   "pc": "mesa",
+   "faz": "tela",
+   "tela": "triagem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "focar",
+   "em": "#turno",
+   "nota": "chegar ao campo não é o que se testa"
+  },
+  {
+   "pc": "mesa",
+   "faz": "digitar",
+   "texto": "12152026"
+  },
+  {
+   "pc": "mesa",
+   "faz": "tecla",
+   "tecla": "Enter",
+   "nota": "a mesa corrige a data do turno para 15/12"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{window.__sal+=95000;return true})()",
+   "nota": "passam 95 s com a pessoa parada no meio do número"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "S.turno==='2026-12-15'?true:S.turno",
+   "espera": 10000,
+   "nota": "a data nova entrou na sala"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "4"
+  },
+  {
+   "faz": "esperar",
+   "ms": 250
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "5"
+  },
+  {
+   "faz": "esperar",
+   "ms": 250
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "faz": "esperar",
+   "ms": 2500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const h=(S.peso[window.__k]||{}).H;return S.turno==='2026-12-15'&&(h===98.45||h===98)?true:'turno '+S.turno+', lote com '+JSON.stringify(h)+'; avisos: '+JSON.stringify(window.__avisos.slice(-2))})()",
+   "nota": "fica 98,45 (ou 98, se o cursor soltar), e nunca 9845"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

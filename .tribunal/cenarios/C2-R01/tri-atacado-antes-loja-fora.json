@@ -1,0 +1,141 @@
+{
+ "nome": "tri-atacado-antes-loja-fora",
+ "objetivo": "Atacado importado antes da pré, com a loja 7 do atacado posta \"fora hoje\": quando a pré chega com o mesmo código (linguiça de peso, loja 7, 140 kg), a linguiça da pré não pode ficar fora sem ninguém pedir",
+ "tela": "#painel",
+ "prep": {
+  "js": "M.mem['529433']={prod:'LINGUICA TOSCANA KG',tipo:'peso',kg:'',kgcx:20,lay:7,alt:7,uncx:'',pf:''}",
+  "nome": "memória: linguiça 529433 é Peso"
+ },
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/Importar PDFs/.test(document.activeElement.innerText||document.activeElement.value||'')"
+   },
+   "max": 40
+  },
+  {
+   "arquivos": [
+    "cego/atac-ling.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "529433"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.act==='ns'&&document.activeElement.dataset.l==='7'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "conferir": {
+    "js": "S.dec['529433'].ns.join()==='7'"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/Importar PDFs/.test(document.activeElement.innerText||document.activeElement.value||'')"
+   },
+   "max": 40
+  },
+  {
+   "arquivos": [
+    "cego/pre1.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "foto": "triagem"
+  },
+  {
+   "mostrar": "$('msg').textContent"
+  },
+  {
+   "mostrar": "JSON.stringify(itens(true).map(i=>[i.cod,i.tipo,i.lojas,'fora:',i.lojasExcl]))"
+  },
+  {
+   "conferir": {
+    "js": "(itens(true).find(i=>i.cod==='529433').lojas['7']||0)===140"
+   }
+  },
+  {
+   "conferir": {
+    "js": "!(itens(true).find(i=>i.cod==='529433-AT').lojas['7']>0)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "nome": "Memória: o atalho leva ao campo errado; digitar o certo substitui o valor",
+ "objetivo": "o campo tem que chegar selecionado, como quando se chega por Tab",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pesagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#peso'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pk==='1335241|640058' && document.activeElement.dataset.col==='H'"
+   },
+   "max": 60
+  },
+  {
+   "digitar": "31250"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "mem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#memoria'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.mc==='pdf'"
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.mcir!==undefined"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.col==='H'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.selectionStart===0 && document.activeElement.selectionEnd===document.activeElement.value.length"
+   }
+  },
+  {
+   "digitar": "312"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "JSON.stringify([S.peso['1335241|640058'].H, linhasPeso()[0].linhas[0].st])"
+  },
+  {
+   "conferir": {
+    "js": "S.peso['1335241|640058'].H===312"
+   }
+  }
+ ]
+}

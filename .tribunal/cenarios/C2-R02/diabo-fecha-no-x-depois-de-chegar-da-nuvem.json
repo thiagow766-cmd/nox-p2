@@ -1,0 +1,31 @@
+{
+ "nome": "Diabo: número no campo some ao fechar no X quando o outro PC tinha acabado de mandar alguma coisa",
+ "objetivo": "F-544 guarda na saída o que mudou desde a última gravação DESTE PC, mas o que chega da nuvem é gravado por outro caminho e não atualiza essa referência (SAIDA.gravado). Se o outro PC corrigiu o KG e eu corrijo de novo e fecho, o meu número não volta. Controle: loja 11, sem nada do outro PC.",
+ "inicio": "2026-12-15T20:00:00-03:00",
+ "equipe": ["TOBIAS", "ROGERIO", "KLEBER", "CAMILO"],
+ "pcs": { "sala": {}, "casa": {} },
+ "passos": [
+  { "pc": "sala", "faz": "criarLogin", "quem": "CHEFE" },
+  { "pc": "sala", "faz": "pedido", "dia": 15 },
+  { "pc": "sala", "faz": "ligarNuvem" },
+  { "pc": "casa", "faz": "entrarPelaNuvem", "quem": "CHEFE" },
+  { "faz": "assentar" },
+  { "pc": "sala", "faz": "tela", "tela": "expedicao" },
+  { "pc": "casa", "faz": "lancar", "tipo": "exp", "dia": 15, "loja": 10, "campo": "kg", "valor": 100 },
+  { "faz": "assentar" },
+  { "pc": "sala", "faz": "conferir", "js": "M.exp.dias['2026-12-15'].L['10'].kg===100", "espera": 6000, "nota": "a sala vê os 100 kg do outro PC" },
+  { "faz": "esperar", "ms": 1500 },
+  { "pc": "sala", "faz": "conferir", "js": "(()=>{const o=segFechar;segFechar=async x=>{await new Promise(r=>setTimeout(r,250));return o(x)};return true})()", "nota": "PC lento para gravar, como no cenário do F-544" },
+  { "pc": "sala", "faz": "conferir", "js": "(()=>{const e=document.querySelector('[data-kg=\"10\"]');e.focus();e.select();return true})()" },
+  { "pc": "sala", "faz": "digitar", "texto": "250,5" },
+  { "pc": "sala", "faz": "recarregar" },
+  { "pc": "sala", "faz": "conferir", "js": "(()=>{const v=((M.exp.dias['2026-12-15']||{L:{}}).L['10']||{}).kg;if(v!==250.5)throw new Error('VEIO '+JSON.stringify(v)+'. AVISOS: '+window.__avisos.join(' // '));return true})()", "nota": "os 250,5 kg que a sala digitou por cima dos 100" },
+  { "pc": "sala", "faz": "tela", "tela": "expedicao" },
+  { "faz": "esperar", "ms": 1500 },
+  { "pc": "sala", "faz": "conferir", "js": "(()=>{const o=segFechar;segFechar=async x=>{await new Promise(r=>setTimeout(r,250));return o(x)};return true})()" },
+  { "pc": "sala", "faz": "focar", "em": "[data-kg=\"11\"]" },
+  { "pc": "sala", "faz": "digitar", "texto": "250,5" },
+  { "pc": "sala", "faz": "recarregar" },
+  { "pc": "sala", "faz": "conferir", "js": "(()=>{const v=((M.exp.dias['2026-12-15']||{L:{}}).L['11']||{}).kg;if(v!==250.5)throw new Error('VEIO '+JSON.stringify(v));return true})()", "nota": "controle: loja em que o outro PC não mexeu" }
+ ]
+}

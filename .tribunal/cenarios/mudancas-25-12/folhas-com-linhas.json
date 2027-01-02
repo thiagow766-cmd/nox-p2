@@ -1,0 +1,10 @@
+{
+  "nome": "Folhas PDF saem com as linhas dos produtos",
+  "objetivo": "Separação, balança, empilhador e resumo não podem sair só com o cabeçalho da tabela",
+  "tela": "#folhas",
+  "prep": ["amostra"],
+  "passos": [
+    {"esperar": 600},
+    {"conferir": {"js": "(()=>{ const P=linhasPeso()[0].linhas[0].prod.slice(0,8), U=itens().find(i=>i.tipo==='unidade').prod.slice(0,8); const t=k=>gerarPdf([FOLHAS[k].fazer()],'l').output(); return t('sep').includes(U) && t('bal').includes(P) && t('emp').includes(U) && t('res').includes('separar hoje'); })()"}}
+  ]
+}

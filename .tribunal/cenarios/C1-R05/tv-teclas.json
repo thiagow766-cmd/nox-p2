@@ -1,0 +1,93 @@
+{
+ "nome": "tv-teclas",
+ "objetivo": "Setas trocam de quadro, espaço pausa e continua, a troca sozinha acontece em 20 s",
+ "tela": "#exppainel",
+ "prep": {
+  "js": "(async()=>{const E=expM(); Object.assign(E.dias, {\"2026-11-30\": {\"L\": {\"1\": {\"sep\": \"TOBIAS 10\"}}}, \"2026-12-21\": {\"L\": {\"1\": {\"sep\": \"ROGERIO 12\", \"pesos\": \"TOBIAS 3\", \"kg\": 150.5, \"cUni\": \"KLEBER\", \"cPeso\": \"TOBIAS\", \"cTot\": \"JONAS\"}, \"2\": {\"sep\": \"KLEBER 8, ANSELMO 6\", \"atac\": \"PAULO 2\", \"cUni\": \"ROGERIO\"}}}, \"2026-12-22\": {\"L\": {\"1\": {\"sep\": \"ROGERIO 20\"}, \"3\": {\"fifo\": \"RAMIRO 5\", \"pesos\": \"TOBIAS 4\", \"kg\": 1068.5, \"cPeso\": \"TOBIAS\"}}}, \"2026-12-23\": {\"L\": {\"2\": {\"sep\": \"KLEBER 7 + JONAS 3\", \"cUni\": \"ROGERIO, JONAS\", \"cTot\": \"CAMILO\"}, \"10\": {\"pesos\": \"TOBIAS 2\", \"kg\": 312.25, \"cPeso\": \"TOBIAS\"}}}}); await salvar(); desenhar();})()",
+  "nome": "lança na Expedição os dias 30/11, 21, 22 e 23/12 (dados de partida)"
+ },
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Modo TV"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "TV.on && TV.i===0"
+   }
+  },
+  {
+   "tecla": "ArrowRight",
+   "espera": {
+    "js": "TV.i===1"
+   }
+  },
+  {
+   "tecla": "ArrowLeft",
+   "espera": {
+    "js": "TV.i===0"
+   }
+  },
+  {
+   "tecla": "ArrowLeft"
+  },
+  {
+   "mostrar": "TV.i+' '+document.querySelector('.tvt').textContent"
+  },
+  {
+   "tecla": "ArrowRight",
+   "espera": {
+    "js": "TV.i===0"
+   }
+  },
+  {
+   "tecla": "Space",
+   "espera": {
+    "js": "TV.pausa===true && document.getElementById('tvPausa').textContent==='Continuar'"
+   }
+  },
+  {
+   "esperar": 21000
+  },
+  {
+   "conferir": {
+    "js": "TV.i===0"
+   }
+  },
+  {
+   "tecla": "Space",
+   "espera": {
+    "js": "TV.pausa===false"
+   }
+  },
+  {
+   "esperar": 20800
+  },
+  {
+   "conferir": {
+    "js": "TV.i===1"
+   }
+  },
+  {
+   "mostrar": "(()=>{const r=[];const n=tvQuadros().length;for(let k=0;k<n;k++){TV.i=k;tvDesenhar();const e=document.querySelector('.tvc');r.push(k+': '+document.querySelector('.tvt').textContent+' => '+e.innerText.replace(/\\s+/g,' ').slice(0,300)+' [rola:'+(document.getElementById('tvTela').scrollHeight>innerHeight)+']')}return r.join(' ## ')})()"
+  },
+  {
+   "tecla": "Escape",
+   "espera": {
+    "js": "!TV.on"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

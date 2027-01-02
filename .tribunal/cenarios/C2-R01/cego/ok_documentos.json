@@ -1,0 +1,78 @@
+{
+ "prep": "amostra",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#peso",
+ "nome": "ok_documentos",
+ "objetivo": "PDF, resumo e Word saem pelo teclado; F5 mantém o peso; resumo confere com 250-10,8-1,62",
+ "passos": [
+  {
+   "focar": "#v-peso input[data-pk=\"1335241|640058\"][data-col=\"H\"]"
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "conferir": {
+    "js": "S.peso['1335241|640058'].H===312.5"
+   }
+  },
+  {
+   "ir": "#memoria"
+  },
+  {
+   "esperar": 500,
+   "conferir": {
+    "texto": {
+     "seletor": "#v-memoria",
+     "contem": "300,080"
+    }
+   }
+  },
+  {
+   "focar": "[data-mc=\"pdf\"]"
+  },
+  {
+   "tecla": "Enter",
+   "esperar": 1000
+  },
+  {
+   "tecla": "Enter",
+   "esperar": 500
+  },
+  {
+   "focar": "[data-mc=\"nota\"]"
+  },
+  {
+   "tecla": "Enter",
+   "esperar": 1500
+  },
+  {
+   "focar": "[data-mc=\"docx\"]"
+  },
+  {
+   "tecla": "Enter",
+   "esperar": 1500
+  },
+  {
+   "conferir": {
+    "js": "!!S.mcTs && !memoriaVelha()",
+    "semErros": true
+   }
+  }
+ ]
+}

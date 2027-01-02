@@ -1,0 +1,35 @@
+{
+ "nome": "tv-sem-lancamento",
+ "objetivo": "Sem nenhum dia lançado: o atalho #tv abre a TV com aviso e o Esc sai",
+ "tela": "#painel",
+ "prep": "vazio",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "ir": "#tv"
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#tvTela",
+     "contem": "Ainda não há dias lançados"
+    }
+   },
+   "fotoDepois": "vazio"
+  },
+  {
+   "tecla": "Escape",
+   "espera": {
+    "js": "!TV.on && location.hash==='#exppainel'"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

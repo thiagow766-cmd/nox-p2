@@ -1,0 +1,77 @@
+{
+ "nome": "Cadastros: restaurar o backup baixado",
+ "objetivo": "Restaurar um .json pelo teclado: janela começa no Cancelar e restaura depois de Shift+Tab",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "banco"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Backup e importação"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Restaurar backup"
+    }
+   },
+   "max": 90
+  },
+  {
+   "arquivos": [
+    "cadastros-backup.json"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "JSON.stringify([!$('modal').hidden, document.activeElement.textContent])"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.textContent==='Cancelar'"
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "conferir": {
+    "js": "!!M.banco['7999']"
+   }
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+document.activeElement.textContent.slice(0,30)"
+  }
+ ]
+}

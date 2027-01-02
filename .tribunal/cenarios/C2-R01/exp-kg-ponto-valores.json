@@ -1,0 +1,134 @@
+{
+ "nome": "exp-kg-ponto-valores",
+ "objetivo": "KG na Expedição: 9.999 e 1.130 valem milhar (D-015), 24,925 vale vinte e quatro, 10.000 pergunta; digitados em sequência com Tab (atalho: foco no KG da loja 1)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "focar": "#v-expedicao input[data-kg=\"1\"]"
+  },
+  {
+   "digitar": "1.130"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "M.exp.dias['2026-12-18'].L['1'].kg===1130"
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#v-expedicao input[data-kg=\"2\"]"
+    }
+   }
+  },
+  {
+   "digitar": "9.999"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "M.exp.dias['2026-12-18'].L['2'].kg===9999"
+   }
+  },
+  {
+   "digitar": "24,925"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "M.exp.dias['2026-12-18'].L['3'].kg===24.925"
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#v-expedicao input[data-kg=\"6\"]"
+    }
+   }
+  },
+  {
+   "digitar": "10.000"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "janela": {
+     "contem": "KG da loja 6"
+    }
+   }
+  },
+  {
+   "mostrar": "$('modal').hidden?'sem janela':$('mbox').textContent"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "M.exp.dias['2026-12-18'].L['6'].kg===10000"
+   }
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "anotar": "Quem está digitando a coluna em sequência: depois da pergunta o cursor tem que ir para a próxima loja (7)"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#v-expedicao input[data-kg=\"7\"]"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "nome": "Juiz: Ctrl+Z no app velho leva junto o que a sala lançou, e o PC atualiza",
+ "objetivo": "No app publicado o que chega da nuvem entra no passo seguinte do Ctrl+Z. A doca sem internet digita um KG errado, desfaz, e os KG da sala saem junto. Ao atualizar, o app não pode entender que foi apagado de propósito. Rodar com --velha publicada.",
+ "ritmo": 1,
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "NEUSA",
+   "cargo": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "NEUSA"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 7000
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 2,
+   "campo": "kg",
+   "valor": 102.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 3,
+   "campo": "kg",
+   "valor": 103.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 20000,
+   "js": "(async()=>{if(typeof nuvemSobeMudanca!=='function')return true;const q=((await nuvemBase('dia'))||{}).sid;NUV.fichas=NUV.fichas||{};const f=NUV.fichas.dia=NUV.fichas.dia||{};f.refaz=true;f.ut=(await nuvemBase('dia')).ut;NUV.envio.dia=(NUV.envio.dia||0)+1;await nuvemEnviar();return ((await nuvemBase('dia'))||{}).sid!==q})()",
+   "nota": "a sala manda a cópia inteira: o app publicado só enxerga essa"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "espera": 8000,
+   "js": "(async()=>{await nuvemPuxar();await new Promise(r=>setTimeout(r,800));const L=((M.exp.dias||{})['2026-12-15']||{}).L||{};return !!(L[2]&&L[2].kg===102.5&&L[3]&&L[3].kg===103.5)})()",
+   "nota": "a doca velha já viu os dois KG da sala"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "doca",
+   "faz": "focar",
+   "em": "[data-kg=\"37\"]",
+   "nota": "chegar ao campo não é o que se testa"
+  },
+  {
+   "pc": "doca",
+   "faz": "digitar",
+   "texto": "999,9"
+  },
+  {
+   "pc": "doca",
+   "faz": "tecla",
+   "tecla": "Tab",
+   "nota": "confirma e sai da tabela (última loja): dentro do campo o Ctrl+Z é o do próprio campo"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "doca",
+   "faz": "tecla",
+   "tecla": "Control+z",
+   "nota": "digitou na loja errada: desfaz"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const L=(M.exp.dias['2026-12-15']||{}).L||{},k=l=>L[l]&&L[l].kg;if(k(2)||k(3)||k(37))throw new Error('o Ctrl+Z não levou os da sala: 2='+k(2)+' 3='+k(3)+' 37='+k(37)+' AVISOS '+window.__avisos.slice(-2).join(' // '));return true})()",
+   "nota": "no app publicado o Ctrl+Z tirou também os KG da sala"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1000
+  },
+  {
+   "pc": "doca",
+   "faz": "fechar"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "pc": "doca",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "doca",
+   "faz": "abrir",
+   "quem": "NEUSA"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const F=[],K=l=>{const v=((((M.exp||{}).dias||{})['2026-12-15']||{}).L||{})[l];return v&&v.kg};[2,3].forEach(l=>{if(K(l)!==100+l+0.5)F.push('loja '+l+' '+K(l))});if(F.length)throw new Error(F.join(' ; ')+' | AVISOS: '+window.__avisos.slice(-3).join(' // '));return true})()",
+   "nota": "os dois KG da sala continuam"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const F=[],K=l=>{const v=((((M.exp||{}).dias||{})['2026-12-15']||{}).L||{})[l];return v&&v.kg};[2,3].forEach(l=>{if(K(l)!==100+l+0.5)F.push('loja '+l+' '+K(l))});if(F.length)throw new Error(F.join(' ; ')+' | AVISOS: '+window.__avisos.slice(-3).join(' // '));return true})()"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "nome": "Auditor: Empilhador — a coluna Pedido do 'Subtotal Unitário' soma unidades com as caixas do atacado (e a folha do Empilhador repete)",
+ "objetivo": "Com o pedido de exemplo e o pedido de atacado 4518832 (65 cx), chega ao Empilhador pelo Ctrl+K e lê a linha 'Subtotal Unitário': a coluna Pedido mostra um número só, que é a soma das unidades dos 9 produtos de unidade com as 65 caixas do atacado. Esperado: não somar unidades diferentes (ou mostrar 'un' e 'cx' separados). Só leitura; chegar à tela pelo teclado.",
+ "tela": "#painel",
+ "relogio": "2026-12-18T22:30:00",
+ "prep": ["estado:arquivos/estado-atacado.json"],
+ "bibliotecas": false,
+ "passos": [
+  { "tecla": "Control+k", "espera": { "foco": { "seletor": "#qkIn" } } },
+  { "digitar": "empilhador" },
+  { "tecla": "Enter", "espera": { "js": "location.hash === '#empilhador'" } },
+  { "esperar": 400 },
+  { "mostrar": "(U => 'unidades: ' + U.filter(i => unid(i) === 'un').reduce((t, i) => t + i.total, 0) + ' un · atacado: ' + U.filter(i => unid(i) === 'cx').reduce((t, i) => t + i.total, 0) + ' cx · linha: ' + [...document.querySelectorAll('#v-empilhador tr.tot')][0].innerText.replace(/\\s+/g, ' '))(itens().filter(i => i.tipo === 'unidade'))", "fotoDepois": "subtotal" },
+  { "anotar": "Esperado: o Pedido do subtotal não pode ser a soma de 'un' com 'cx'." },
+  { "conferir": { "js": "(U => { const tot = [...document.querySelectorAll('#v-empilhador tr.tot')][0].cells[2].textContent.trim(); return tot !== nf(U.reduce((t, i) => t + i.total, 0)); })(itens().filter(i => i.tipo === 'unidade'))", "semErros": true } }
+ ]
+}

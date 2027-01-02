@@ -1,0 +1,162 @@
+{
+ "nome": "meia-caixa",
+ "objetivo": "meia-caixa",
+ "prep": "vazio",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Importar PDFs"
+    }
+   },
+   "max": 40
+  },
+  {
+   "arquivos": [
+    "atac.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2000
+  },
+  {
+   "mostrar": "document.querySelector('#msg').textContent+' | '+JSON.stringify(S.recs.map(r=>[r.pre,r.dest,r.cod,r.qPed]))"
+  },
+  {
+   "mostrar": "JSON.stringify(itens(true).map(i=>[i.cod,i.tipo,i.total,i.calc.cx,i.calc.porLoja]))"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "atacado"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#atacado'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "foto": "atacado"
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#v-atacado",
+     "contem": "Vai separar: 7 cx"
+    }
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "foto": "triagem",
+   "conferir": {
+    "js": "itens()[0].calc.cx===7"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "foto": "emp"
+  },
+  {
+   "mostrar": "document.querySelector('#v-empilhador table tbody').innerText"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "foto": "sep"
+  },
+  {
+   "mostrar": "document.querySelector('#v-separacao').innerText.slice(0,900)"
+  }
+ ]
+}

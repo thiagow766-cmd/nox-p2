@@ -1,0 +1,71 @@
+{
+ "nome": "Médias: Ctrl+Z depois de atualizar",
+ "objetivo": "Desfazer a atualização deve voltar médias e histórico juntos",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "js": "const L=linhasPeso().flatMap(g=>g.linhas).filter(x=>!x.sem&&x.I>0); window._ks=[]; L.slice(0,3).forEach((x,i)=>{S.peso[x.k]={H:Math.round(x.I*25.4*10)/10};_ks.push(x.k)}); mudou(); desenhar()",
+   "nome": "pesar 3 lotes (25,4 kg brutos por caixa)"
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "medias"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#medias'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Atualizar média"
+    }
+   },
+   "max": 90
+  },
+  {
+   "js": "window._g=JSON.stringify(M.medias); window._h=M.hm.length",
+   "nome": "guardar médias e histórico"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "M.hm.length>_h"
+   }
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "JSON.stringify([Object.keys(M.medias).length, _h, M.hm.length, !!S.mediasEm])"
+  },
+  {
+   "conferir": {
+    "js": "JSON.stringify(M.medias)===_g"
+   }
+  },
+  {
+   "conferir": {
+    "js": "M.hm.length===_h"
+   },
+   "fotoDepois": "depois-do-desfazer"
+  }
+ ]
+}

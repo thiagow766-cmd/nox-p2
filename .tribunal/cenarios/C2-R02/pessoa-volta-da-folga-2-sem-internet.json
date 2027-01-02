@@ -1,0 +1,528 @@
+{
+ "nome": "NEUSA volta da folga sem internet, no app velho, lança e a internet volta",
+ "objetivo": "(b): o app velho manda tudo o que tem por cima da nuvem. O trabalho dos dias 16 a 21 e o que só o app novo conhece têm de continuar na sala e na doca. Rodar com --velha publicada.",
+ "inicio": "2026-12-15T20:00:00-03:00",
+ "equipe": [
+  "TOBIAS",
+  "ROGERIO",
+  "KLEBER",
+  "CAMILO",
+  "ODAIR",
+  "NEUSA"
+ ],
+ "pcs": {
+  "sala": {
+   "versao": "velha"
+  },
+  "doca": {
+   "versao": "velha"
+  },
+  "exp": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "ODAIR",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "NEUSA",
+   "cargo": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "tara",
+   "dia": 15,
+   "loja": 1,
+   "valor": 1.2,
+   "cod": "9001",
+   "forn": "FRIGO A",
+   "nota": "tara que a CHEFE vai corrigir no dia 18"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrarPelaNuvem",
+   "quem": "NEUSA"
+  },
+  {
+   "pc": "exp",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3500,
+   "nota": "os tres ainda no app velho: parados no Painel eles mandam sem parar (F-507), por isso nao se espera assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 1,
+   "valor": "ROGERIO",
+   "campo": "cTot"
+  },
+  {
+   "pc": "exp",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 15,
+   "loja": 1,
+   "valor": 5
+  },
+  {
+   "faz": "esperar",
+   "ms": 3500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{for(let i=0;i<50;i++){const e=(((M.exp.dias['2026-12-15']||{}).L||{})['1']||{}).cTot,c=(((M.contagem||{})['2026-12-15']||{}).lojas||{})['1'];if(e==='ROGERIO'&&c&&String(c.pal)==='5')return true;await new Promise(r=>setTimeout(r,200))}return false})()",
+   "nota": "os dois valores do dia 15 chegaram à sala (se falhar aqui, a perda foi entre apps antigos, F-537, e não na versão nova)"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "ODAIR",
+   "nota": "a doca entra depois: com outro app velho mandando ao mesmo tempo, o que a NEUSA lançou às vezes some (F-537)"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "expedicao",
+   "nota": "fora do Painel: no app publicado, tela so de ver desfaz o que chega (F-497)"
+  },
+  {
+   "pc": "exp",
+   "faz": "fechar",
+   "nota": "NEUSA sai de folga com o turno 15 aberto"
+  },
+  {
+   "pc": "sala",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "doca",
+   "faz": "atualizarApp"
+  },
+  {
+   "faz": "passar",
+   "horas": 24
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 16
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 16,
+   "loja": 2,
+   "valor": "KLEBER 16"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 16,
+   "loja": 2,
+   "valor": 16
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "passar",
+   "horas": 96,
+   "nota": "os dias 17 a 19 são lançados em seguida, para o roteiro caber em 2 minutos"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 17
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 17,
+   "loja": 2,
+   "valor": "KLEBER 17"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 17,
+   "loja": 2,
+   "valor": 17
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 18
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 18,
+   "loja": 2,
+   "valor": "KLEBER 18"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 18,
+   "loja": 2,
+   "valor": 18
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "tara",
+   "dia": 18,
+   "loja": 1,
+   "valor": 1.5,
+   "cod": "9001",
+   "forn": "FRIGO A",
+   "nota": "CHEFE corrige a tara e o conferente do dia 15"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 1,
+   "valor": "CAMILO",
+   "campo": "cTot"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 15,
+   "loja": 1,
+   "valor": 6
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 19
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 19,
+   "loja": 2,
+   "valor": "KLEBER 19"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 19,
+   "loja": 2,
+   "valor": 19
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "passar",
+   "horas": 24
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 21
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const d=S.turno;dec('684563').ns.push('3');marcarQuem('ns|684563|3',true,'c');S.desceu=S.desceu||{};S.desceu['1222732']='KLEBER';empAnotar('1222732');dec('7702').cb=1;ligarF2('801224');Object.assign(dec('801224').f2,{forn:'FRIGO B',caixas:30});const C=contDia(d,true);C.lojas['1']={pal:3};C.lojas['2']={pal:4};crMarcar(d,['1','2'],true);M.ptsItem.cfg={itSep:0.2};_cache=null;mudou();salvarJa();return true})()",
+   "nota": "a CHEFE usa tudo o que é novo: motivo, quem desceu, caixa branca, 2º fornecedor, crachá, valor da regra"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const F=[],c=(n,v)=>{if(!v)F.push(n)},C=(M.contagem||{})['2026-12-21']||{};c('turno aberto = '+S.turno,S.turno==='2026-12-21');c('pedido com '+(S.recs||[]).length+' linhas',(S.recs||[]).length>100);c('regra por item = '+JSON.stringify(M.ptsItem),M.ptsItem&&M.ptsItem.desde==='2026-12-15'&&(M.ptsItem.cfg||{}).itSep===0.2);c('motivo do item tirado',((S.quem||{})['ns|684563|3']||{}).m==='c');c('quantidade de quem desceu = '+JSON.stringify((S.desceuQ||{})['1222732']),(S.desceuQ||{})['1222732']===751);c('caixa branca',((S.dec||{})['7702']||{}).cb===1);c('segundo fornecedor',(((S.dec||{})['801224']||{}).f2||{}).forn==='FRIGO B');c('crachá impresso = '+JSON.stringify(C.crImp),C.crImp&&C.crImp['1']===3&&C.crImp['2']===4);if(F.length)throw new Error('ESTRAGOU: '+F.join(' | '));return true})()",
+   "espera": 4000,
+   "nota": "antes de a NEUSA chegar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const F=[],c=(n,v)=>{if(!v)F.push(n)},C=(M.contagem||{})['2026-12-21']||{};c('turno aberto = '+S.turno,S.turno==='2026-12-21');c('pedido com '+(S.recs||[]).length+' linhas',(S.recs||[]).length>100);c('regra por item = '+JSON.stringify(M.ptsItem),M.ptsItem&&M.ptsItem.desde==='2026-12-15'&&(M.ptsItem.cfg||{}).itSep===0.2);c('motivo do item tirado',((S.quem||{})['ns|684563|3']||{}).m==='c');c('quantidade de quem desceu = '+JSON.stringify((S.desceuQ||{})['1222732']),(S.desceuQ||{})['1222732']===751);c('caixa branca',((S.dec||{})['7702']||{}).cb===1);c('segundo fornecedor',(((S.dec||{})['801224']||{}).f2||{}).forn==='FRIGO B');c('crachá impresso = '+JSON.stringify(C.crImp),C.crImp&&C.crImp['1']===3&&C.crImp['2']===4);if(F.length)throw new Error('ESTRAGOU: '+F.join(' | '));return true})()",
+   "espera": 4000,
+   "nota": "antes de a NEUSA chegar"
+  },
+  {
+   "pc": "exp",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "exp",
+   "faz": "abrir",
+   "quem": "NEUSA",
+   "nota": "sem internet, abre a cópia velha do app com o turno 15"
+  },
+  {
+   "pc": "exp",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "exp",
+   "faz": "foto",
+   "nome": "neusa-2-sem-internet"
+  },
+  {
+   "pc": "exp",
+   "faz": "tela",
+   "tela": "contagem"
+  },
+  {
+   "pc": "exp",
+   "faz": "foto",
+   "nome": "neusa-2-contagem"
+  },
+  {
+   "pc": "exp",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 21,
+   "loja": 10,
+   "valor": "ROGERIO",
+   "campo": "cTot"
+  },
+  {
+   "pc": "exp",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 21,
+   "loja": 11,
+   "valor": "ROGERIO",
+   "campo": "cTot"
+  },
+  {
+   "pc": "exp",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 21,
+   "loja": 10,
+   "valor": 7
+  },
+  {
+   "pc": "exp",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 15,
+   "loja": 3,
+   "valor": 8,
+   "nota": "a Contagem abriu no dia 15 e ela nem viu"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 21,
+   "loja": 12,
+   "valor": 9
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "internet",
+   "ligada": true,
+   "nota": "a internet volta com o app velho aberto"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "pc": "exp",
+   "faz": "travar",
+   "nota": "a tela trava; no app velho a nuvem só volta quando a senha é digitada de novo"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrar",
+   "quem": "NEUSA"
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const F=[],c=(n,v)=>{if(!v)F.push(n)},C=(M.contagem||{})['2026-12-21']||{};c('turno aberto = '+S.turno,S.turno==='2026-12-21');c('pedido com '+(S.recs||[]).length+' linhas',(S.recs||[]).length>100);c('regra por item = '+JSON.stringify(M.ptsItem),M.ptsItem&&M.ptsItem.desde==='2026-12-15'&&(M.ptsItem.cfg||{}).itSep===0.2);c('motivo do item tirado',((S.quem||{})['ns|684563|3']||{}).m==='c');c('quantidade de quem desceu = '+JSON.stringify((S.desceuQ||{})['1222732']),(S.desceuQ||{})['1222732']===751);c('caixa branca',((S.dec||{})['7702']||{}).cb===1);c('segundo fornecedor',(((S.dec||{})['801224']||{}).f2||{}).forn==='FRIGO B');c('crachá impresso = '+JSON.stringify(C.crImp),C.crImp&&C.crImp['1']===3&&C.crImp['2']===4);if(F.length)throw new Error('ESTRAGOU: '+F.join(' | '));return true})()",
+   "espera": 4000,
+   "nota": "logo depois que o app velho mandou tudo"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const F=[],c=(n,v)=>{if(!v)F.push(n)},C=(M.contagem||{})['2026-12-21']||{};c('turno aberto = '+S.turno,S.turno==='2026-12-21');c('pedido com '+(S.recs||[]).length+' linhas',(S.recs||[]).length>100);c('regra por item = '+JSON.stringify(M.ptsItem),M.ptsItem&&M.ptsItem.desde==='2026-12-15'&&(M.ptsItem.cfg||{}).itSep===0.2);c('motivo do item tirado',((S.quem||{})['ns|684563|3']||{}).m==='c');c('quantidade de quem desceu = '+JSON.stringify((S.desceuQ||{})['1222732']),(S.desceuQ||{})['1222732']===751);c('caixa branca',((S.dec||{})['7702']||{}).cb===1);c('segundo fornecedor',(((S.dec||{})['801224']||{}).f2||{}).forn==='FRIGO B');c('crachá impresso = '+JSON.stringify(C.crImp),C.crImp&&C.crImp['1']===3&&C.crImp['2']===4);if(F.length)throw new Error('ESTRAGOU: '+F.join(' | '));return true})()",
+   "espera": 4000,
+   "nota": "logo depois que o app velho mandou tudo"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(M.banco['9001']||[]).filter(x=>x.forn==='FRIGO A').map(x=>x.cx).join()==='1.5'||M.banco['9001'].map(x=>x.forn+' '+x.cx);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "tara corrigida pela CHEFE no dia 18 (era 1,2)"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=M.exp.dias['2026-12-15'].L['1'].cTot==='CAMILO'||M.exp.dias['2026-12-15'].L['1'].cTot;if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "conferente do dia 15 corrigido (era ROGERIO)"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=String(M.contagem['2026-12-15'].lojas['1'].pal)==='6'||M.contagem['2026-12-15'].lojas['1'];if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "paletes do dia 15 corrigidos (eram 5)"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(M.hist||[])  .length>=5||(M.hist||[]).map(h=>h.turno);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "os 5 turnos fechados no Histórico"
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const F=[],c=(n,v)=>{if(!v)F.push(n)},C=(M.contagem||{})['2026-12-21']||{};c('turno aberto = '+S.turno,S.turno==='2026-12-21');c('pedido com '+(S.recs||[]).length+' linhas',(S.recs||[]).length>100);c('regra por item = '+JSON.stringify(M.ptsItem),M.ptsItem&&M.ptsItem.desde==='2026-12-15'&&(M.ptsItem.cfg||{}).itSep===0.2);c('motivo do item tirado',((S.quem||{})['ns|684563|3']||{}).m==='c');c('quantidade de quem desceu = '+JSON.stringify((S.desceuQ||{})['1222732']),(S.desceuQ||{})['1222732']===751);c('caixa branca',((S.dec||{})['7702']||{}).cb===1);c('segundo fornecedor',(((S.dec||{})['801224']||{}).f2||{}).forn==='FRIGO B');c('crachá impresso = '+JSON.stringify(C.crImp),C.crImp&&C.crImp['1']===3&&C.crImp['2']===4);if(F.length)throw new Error('ESTRAGOU: '+F.join(' | '));return true})()",
+   "espera": 4000,
+   "nota": "a NEUSA, ainda no app velho, já vê o de hoje?"
+  },
+  {
+   "pc": "exp",
+   "faz": "foto",
+   "nome": "neusa-2-depois"
+  },
+  {
+   "pc": "exp",
+   "faz": "atualizarApp"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const F=[],c=(n,v)=>{if(!v)F.push(n)},C=(M.contagem||{})['2026-12-21']||{};c('turno aberto = '+S.turno,S.turno==='2026-12-21');c('pedido com '+(S.recs||[]).length+' linhas',(S.recs||[]).length>100);c('regra por item = '+JSON.stringify(M.ptsItem),M.ptsItem&&M.ptsItem.desde==='2026-12-15'&&(M.ptsItem.cfg||{}).itSep===0.2);c('motivo do item tirado',((S.quem||{})['ns|684563|3']||{}).m==='c');c('quantidade de quem desceu = '+JSON.stringify((S.desceuQ||{})['1222732']),(S.desceuQ||{})['1222732']===751);c('caixa branca',((S.dec||{})['7702']||{}).cb===1);c('segundo fornecedor',(((S.dec||{})['801224']||{}).f2||{}).forn==='FRIGO B');c('crachá impresso = '+JSON.stringify(C.crImp),C.crImp&&C.crImp['1']===3&&C.crImp['2']===4);if(F.length)throw new Error('ESTRAGOU: '+F.join(' | '));return true})()",
+   "espera": 4000,
+   "nota": "depois de atualizar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const F=[],c=(n,v)=>{if(!v)F.push(n)},C=(M.contagem||{})['2026-12-21']||{};c('turno aberto = '+S.turno,S.turno==='2026-12-21');c('pedido com '+(S.recs||[]).length+' linhas',(S.recs||[]).length>100);c('regra por item = '+JSON.stringify(M.ptsItem),M.ptsItem&&M.ptsItem.desde==='2026-12-15'&&(M.ptsItem.cfg||{}).itSep===0.2);c('motivo do item tirado',((S.quem||{})['ns|684563|3']||{}).m==='c');c('quantidade de quem desceu = '+JSON.stringify((S.desceuQ||{})['1222732']),(S.desceuQ||{})['1222732']===751);c('caixa branca',((S.dec||{})['7702']||{}).cb===1);c('segundo fornecedor',(((S.dec||{})['801224']||{}).f2||{}).forn==='FRIGO B');c('crachá impresso = '+JSON.stringify(C.crImp),C.crImp&&C.crImp['1']===3&&C.crImp['2']===4);if(F.length)throw new Error('ESTRAGOU: '+F.join(' | '));return true})()",
+   "espera": 4000,
+   "nota": "depois de atualizar"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const F=[],c=(n,v)=>{if(!v)F.push(n)},C=(M.contagem||{})['2026-12-21']||{};c('turno aberto = '+S.turno,S.turno==='2026-12-21');c('pedido com '+(S.recs||[]).length+' linhas',(S.recs||[]).length>100);c('regra por item = '+JSON.stringify(M.ptsItem),M.ptsItem&&M.ptsItem.desde==='2026-12-15'&&(M.ptsItem.cfg||{}).itSep===0.2);c('motivo do item tirado',((S.quem||{})['ns|684563|3']||{}).m==='c');c('quantidade de quem desceu = '+JSON.stringify((S.desceuQ||{})['1222732']),(S.desceuQ||{})['1222732']===751);c('caixa branca',((S.dec||{})['7702']||{}).cb===1);c('segundo fornecedor',(((S.dec||{})['801224']||{}).f2||{}).forn==='FRIGO B');c('crachá impresso = '+JSON.stringify(C.crImp),C.crImp&&C.crImp['1']===3&&C.crImp['2']===4);if(F.length)throw new Error('ESTRAGOU: '+F.join(' | '));return true})()",
+   "espera": 4000,
+   "nota": "depois de atualizar"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const v=(M.banco['9001']||[]).filter(x=>x.forn==='FRIGO A').map(x=>x.cx).join()==='1.5'||M.banco['9001'].map(x=>x.forn+' '+x.cx);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "tara corrigida pela CHEFE no dia 18 (era 1,2)"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const v=M.exp.dias['2026-12-15'].L['1'].cTot==='CAMILO'||M.exp.dias['2026-12-15'].L['1'].cTot;if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "conferente do dia 15 corrigido (era ROGERIO)"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const v=String(M.contagem['2026-12-15'].lojas['1'].pal)==='6'||M.contagem['2026-12-15'].lojas['1'];if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "paletes do dia 15 corrigidos (eram 5)"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const v=(M.hist||[])  .length>=5||(M.hist||[]).map(h=>h.turno);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "os 5 turnos fechados no Histórico"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

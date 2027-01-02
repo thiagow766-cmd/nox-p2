@@ -1,0 +1,109 @@
+{
+ "nome": "peso-longe-do-pedido-virgula",
+ "objetivo": "F-110: 20,5 kg num lote de 200 kg pedidos (vírgula errada, sem média e sem kg da caixa) tem de avisar na hora e na Situação; aceitar e desfazer com Enter; o peso certo limpa o aviso",
+ "relogio": "2026-12-27T23:40:00",
+ "tela": "#peso",
+ "soTeclado": true,
+ "prep": [
+  "amostra",
+  {
+   "js": "dec('640058').kgcx='';_cache=null;salvar();desenhar()",
+   "nome": "contra filé sem kg da caixa no cadastro e sem média: antes, nada conferia esse peso"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-peso input[data-pk=\"1335241|640058\"][data-col=\"H\"]"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "20,5"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "longe dos 200"
+    }
+   }
+  },
+  {
+   "foto": "aviso"
+  },
+  {
+   "conferir": {
+    "js": "linhasPeso().flatMap(g=>g.linhas).find(z=>z.k==='1335241|640058').longe===1 && linhasPeso().flatMap(g=>g.linhas).find(z=>z.k==='1335241|640058').st==='ok' && $('v-peso').innerText.includes('longe do pedido')"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-peso button[data-pok=\"1335241|640058\"]"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "mesmo longe do pedido"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "linhasPeso().flatMap(g=>g.linhas).find(z=>z.k==='1335241|640058').longe===2 && !!S.peso['1335241|640058'].okPed",
+    "foco": {
+     "seletor": "#v-peso button[data-pok=\"1335241|640058\"]"
+    }
+   }
+  },
+  {
+   "foto": "aceito"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "volta a aparecer longe"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "linhasPeso().flatMap(g=>g.linhas).find(z=>z.k==='1335241|640058').longe===1"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-peso input[data-pk=\"1335241|640058\"][data-col=\"H\"]"
+    }
+   },
+   "max": 40
+  },
+  {
+   "digitar": "205"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 400
+  },
+  {
+   "conferir": {
+    "js": "linhasPeso().flatMap(g=>g.linhas).find(z=>z.k==='1335241|640058').longe===0 && linhasPeso().flatMap(g=>g.linhas).find(z=>z.k==='1335241|640058').H===205 && !$('v-peso').innerText.includes('longe do pedido:')"
+   }
+  },
+  {
+   "foto": "certo"
+  }
+ ]
+}

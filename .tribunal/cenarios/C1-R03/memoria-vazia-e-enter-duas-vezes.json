@@ -1,0 +1,86 @@
+{
+ "nome": "Memoria: sem peso e Enter duas vezes",
+ "objetivo": "Sem pesagem, o botão avisa e nada é marcado; com um peso (preparo), Enter duas vezes não quebra nada e o cursor fica no botão.",
+ "tela": "#painel",
+ "prep": "amostra",
+ "relogio": "2026-12-18T22:30:00",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "memoria"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#memoria'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "PDF das memórias"
+    }
+   },
+   "max": 5
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "Nenhum peso bruto"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "!S.mcTs"
+   },
+   "foto": "vazia"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Pesagem",
+     "tela": "memoria"
+    }
+   },
+   "max": 6
+  },
+  {
+   "js": "S.peso['1335241|640058']={H:'312,5',M:30};mudou();desenhar();",
+   "nome": "um peso (preparo)"
+  },
+  {
+   "focar": "#v-memoria [data-mc=pdf]"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "conferir": {
+    "foco": {
+     "nome": "PDF das memórias",
+     "visivel": true
+    },
+    "js": "!!S.mcTs",
+    "semErros": true,
+    "semJanela": true
+   }
+  }
+ ]
+}

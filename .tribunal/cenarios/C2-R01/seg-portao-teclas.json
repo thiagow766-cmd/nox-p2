@@ -1,0 +1,134 @@
+{
+ "nome": "Primeira tela: Esc, Shift+Tab, Ctrl+K, Alt+L, F5 com ela aberta",
+ "objetivo": "Nenhuma tecla leva para trás da primeira tela, nada abre escondido e o F5 mantém a escolha pendente.",
+ "portao": true,
+ "prep": "vazio",
+ "focoInicial": "manter",
+ "passos": [
+  {
+   "tecla": "Escape"
+  },
+  {
+   "conferir": {
+    "js": "!!document.querySelector('[data-pt]') && document.activeElement.dataset.pt === 'senha'"
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "mostrar": "document.activeElement.tagName + '#' + document.activeElement.id + ' ' + document.activeElement.textContent.slice(0,40)"
+  },
+  {
+   "tecla": "Tab",
+   "vezes": 6,
+   "pausa": 60
+  },
+  {
+   "mostrar": "document.activeElement.tagName + '#' + document.activeElement.id + ' ' + document.activeElement.textContent.slice(0,40)"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement === document.body || !!document.activeElement.closest('#segTela')"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.pt === 'senha'"
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "'busca aberta: ' + !!document.querySelector('#qkIn') + ' · foco: ' + (document.activeElement.tagName + '#' + document.activeElement.id + ' ' + document.activeElement.textContent.slice(0,40))"
+  },
+  {
+   "foto": "ctrl-k"
+  },
+  {
+   "conferir": {
+    "js": "!document.querySelector('#qkIn') || !document.querySelector('#qkIn').getClientRects().length"
+   }
+  },
+  {
+   "digitar": "pesagem"
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "conferir": {
+    "js": "!!document.querySelector('[data-pt]') && location.hash !== '#peso'"
+   }
+  },
+  {
+   "tecla": "Alt+l"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "foto": "alt-l"
+  },
+  {
+   "mostrar": "'aviso: ' + document.getElementById('toast').textContent + ' · visível: ' + !document.getElementById('toast').hidden"
+  },
+  {
+   "conferir": {
+    "js": "!!document.querySelector('[data-pt]') && SEG.on === false"
+   }
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "tecla": "PageDown"
+  },
+  {
+   "conferir": {
+    "js": "!!document.querySelector('[data-pt]')"
+   }
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "conferir": {
+    "js": "!!document.querySelector('[data-pt]') && document.activeElement.dataset.pt === 'senha'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "vezes": 3
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "!document.querySelector('#segTela') && !document.querySelector('main').inert && !document.querySelector('#v-painel').hidden"
+   }
+  },
+  {
+   "mostrar": "document.activeElement.tagName + '#' + document.activeElement.id + ' ' + document.activeElement.textContent.slice(0,40)"
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "conferir": {
+    "js": "!document.querySelector('[data-pt]')",
+    "semErros": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "nome": "peso-camada",
+ "objetivo": "peso-camada",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "529433"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f==='_kcam'"
+   },
+   "max": 80
+  },
+  {
+   "mostrar": "document.activeElement.value"
+  },
+  {
+   "digitar": "1800"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "JSON.stringify([S.dec['529433'].kgcx,M.mem['529433']&&M.mem['529433'].kgcx,M.pal['529433']&&M.pal['529433'].kgcx])"
+  },
+  {
+   "foto": "k",
+   "conferir": {
+    "js": "!(S.dec['529433'].kgcx>100)"
+   }
+  }
+ ],
+ "tela": "#painel"
+}

@@ -1,0 +1,154 @@
+{
+ "nome": "Juiz: dois PCs dão motivos diferentes para o mesmo item",
+ "objetivo": "F-527. A CHEFE aperta 1 (decisão do coordenador) e o ODAIR aperta 4 (o colaborador não pegou) ao mesmo tempo. Alguém tem de ler UM aviso com loja, produto e os dois motivos, sem código de hora, e a lista Conferir tem de ganhar uma linha só com isso.",
+ "inicio": "2026-12-14T21:00:00-03:00",
+ "equipe": [
+  "RAMIRO",
+  "IRIS",
+  "CELINA",
+  "ODAIR",
+  "SEVERO",
+  "NEUSA"
+ ],
+ "pcs": {
+  "sala": {},
+  "doca": {},
+  "tablet": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "ODAIR",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "RAMIRO",
+   "cargo": "separacao"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "ODAIR"
+  },
+  {
+   "pc": "tablet",
+   "faz": "entrarPelaNuvem",
+   "quem": "RAMIRO"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "tela",
+     "tela": "separacao"
+    },
+    {
+     "pc": "doca",
+     "faz": "tela",
+     "tela": "separacao"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "focar",
+     "em": "#v-separacao [data-nsep='684563'][data-l='1']"
+    },
+    {
+     "pc": "doca",
+     "faz": "focar",
+     "em": "#v-separacao [data-nsep='684563'][data-l='1']"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "tecla",
+     "tecla": "Enter"
+    },
+    {
+     "pc": "doca",
+     "faz": "tecla",
+     "tecla": "Enter"
+    }
+   ]
+  },
+  {
+   "juntos": [
+    {
+     "pc": "sala",
+     "faz": "tecla",
+     "tecla": "1"
+    },
+    {
+     "pc": "doca",
+     "faz": "tecla",
+     "tecla": "4"
+    }
+   ]
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const D=(M.disputas||[]).filter(d=>/motivo/i.test(d.onde)||/loja 1/i.test(d.onde)),t=JSON.stringify(D);if(D.length!==1||!/loja 1/i.test(t)||!/coordenador/i.test(t)||!/n[ãa]o pegou/i.test(t)||/T\\d\\d:\\d\\d/.test(D[0].ficou+D[0].saiu))throw new Error('VEIO '+t);return true})()",
+   "nota": "uma linha em Conferir com loja e os dois motivos"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const D=(M.disputas||[]).filter(d=>/motivo/i.test(d.onde)||/loja 1/i.test(d.onde));if(D.length!==1)throw new Error('VEIO '+JSON.stringify(M.disputas));window.__a=window.__avisos.filter(a=>/Dois PCs/.test(a));return true})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{window.__a=window.__avisos.filter(a=>/Dois PCs/.test(a));return true})()"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

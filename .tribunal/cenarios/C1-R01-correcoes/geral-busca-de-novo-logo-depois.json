@@ -1,0 +1,61 @@
+{
+  "nome": "Geral: abrir a busca de novo logo depois de escolher uma tela não tira o cursor da caixa de busca",
+  "objetivo": "Furo achado na correção do F-004: o cursor era levado para a tela aberta até 0,4 s depois do Enter; se a pessoa abria a busca de novo nesse tempo, o cursor saía da caixa no meio da digitação. Agora a busca aberta e o cursor já colocado pela pessoa são respeitados.",
+  "tela": "#painel",
+  "prep": "amostra",
+  "passos": [
+    {
+      "tecla": "Control+k",
+      "conferir": {
+        "foco": {
+          "seletor": "#qkIn"
+        }
+      }
+    },
+    {
+      "digitar": "expedi"
+    },
+    {
+      "tecla": "ArrowDown"
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "js": "location.hash === '#exppainel'"
+      }
+    },
+    {
+      "tecla": "Control+k"
+    },
+    {
+      "digitar": "pesagem",
+      "atraso": 80
+    },
+    {
+      "esperar": 500
+    },
+    {
+      "conferir": {
+        "foco": {
+          "seletor": "#qkIn"
+        },
+        "valor": {
+          "seletor": "#qkIn",
+          "igual": "pesagem"
+        },
+        "js": "document.getElementById('qk').hidden === false"
+      }
+    },
+    {
+      "tecla": "Escape",
+      "pausa": 300,
+      "conferir": {
+        "js": "document.getElementById('qk').hidden === true && location.hash === '#exppainel'",
+        "foco": {
+          "tela": "exppainel"
+        },
+        "semErros": true
+      }
+    }
+  ]
+}

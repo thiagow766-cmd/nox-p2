@@ -1,0 +1,17 @@
+{
+  "nome": "Geral: a janela de Ajuda segura o Tab e, ao fechar, devolve o cursor ao botão '?' (também no treinamento)",
+  "objetivo": "F-017 e F-018: com a janela aberta, Tab e Shift+Tab giram dentro dela (não vão para o menu atrás); Esc fecha e o cursor volta ao '?' que abriu; o treinamento aberto pela janela e fechado com Esc também devolve o cursor ao '?'.",
+  "tela": "#painel",
+  "prep": "amostra",
+  "passos": [
+    { "tecla": "Tab", "ate": { "foco": { "seletor": "#trAjuda" } }, "max": 40 },
+    { "tecla": "Enter", "conferir": { "janela": { "contem": "Ajuda" }, "foco": { "tela": "janela" } } },
+    { "tecla": "Tab", "vezes": 7, "conferir": { "janela": { "contem": "Ajuda" }, "foco": { "tela": "janela" } } },
+    { "tecla": "Shift+Tab", "vezes": 8, "conferir": { "janela": { "contem": "Ajuda" }, "foco": { "tela": "janela" } }, "fotoDepois": "ajuda-com-cursor-dentro" },
+    { "tecla": "Escape", "conferir": { "semJanela": true, "foco": { "seletor": "#trAjuda" } } },
+    { "tecla": "Enter", "conferir": { "janela": { "contem": "Ajuda" }, "foco": { "nome": "Explicar esta tela" } } },
+    { "tecla": "Enter", "pausa": 600, "conferir": { "existe": "#trOv", "js": "TR.on === true" } },
+    { "tecla": "Escape", "conferir": { "naoExiste": "#trOv", "foco": { "seletor": "#trAjuda" } } },
+    { "conferir": { "semErros": true } }
+  ]
+}

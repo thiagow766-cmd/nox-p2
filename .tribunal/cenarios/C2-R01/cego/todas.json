@@ -1,0 +1,48 @@
+{
+ "prep": [
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês aberto, nada lançado"
+  }
+ ],
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "nome": "todas",
+ "objetivo": "Conf. total em “todas” num dia sem nenhuma loja atendida não pode lançar nas 32 lojas",
+ "passos": [
+  {
+   "ir": "#expedicao"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "focar": "#qkK"
+  },
+  {
+   "digitar": "Conf. total"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "todas"
+  },
+  {
+   "tecla": "Enter",
+   "esperar": 600
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "calcExp(expDia(expData)).T.conf+' conferidas; atendidas='+calcExp(expDia(expData)).T.atend",
+   "fotoDepois": "todas"
+  },
+  {
+   "conferir": {
+    "js": "calcExp(expDia(expData)).T.conf===0"
+   }
+  }
+ ]
+}

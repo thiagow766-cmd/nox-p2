@@ -1,0 +1,129 @@
+{
+ "nome": "equipe-vazia-lancar",
+ "objetivo": "Aparelho novo, sem equipe: em Lançar por colaborador não há nome para escolher; digitar as lojas e apertar Enter não pode gravar item sem dono nem dizer que lançou (preparo: equipe vazia, mês aberto)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  },
+  {
+   "js": "expM().equipe=[];expM().saiu=[];expM().confAuto='';mudou();desenhar()",
+   "nome": "aparelho novo: sem equipe e sem conferente automático"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "foto": "tela"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkN"
+    }
+   },
+   "max": 40
+  },
+  {
+   "mostrar": "$('qkN').options.length+' nomes na lista'"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "$('qkK').value"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#qkT"
+    }
+   }
+  },
+  {
+   "digitar": "1:5 2:3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "$('toast').hidden?'':$('toast').textContent"
+  },
+  {
+   "mostrar": "JSON.stringify((M.exp.dias['2026-12-18']||{}).L||null)"
+  },
+  {
+   "foto": "lancou"
+  },
+  {
+   "conferir": {
+    "js": "!Object.values((M.exp.dias['2026-12-18']||{L:{}}).L).some(r=>/^\\s*\\d/.test(r.sep||''))"
+   }
+  },
+  {
+   "conferir": {
+    "js": "!/lançado em/.test($('toast').textContent)"
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "digitar": "Conf. unidades"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1 2 3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "$('toast').hidden?'':$('toast').textContent"
+  },
+  {
+   "mostrar": "JSON.stringify((M.exp.dias['2026-12-18']||{}).L||null)"
+  },
+  {
+   "conferir": {
+    "js": "!/lançado em/.test($('toast').textContent)"
+   }
+  }
+ ]
+}

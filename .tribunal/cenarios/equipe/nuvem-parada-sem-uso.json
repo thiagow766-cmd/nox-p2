@@ -1,0 +1,81 @@
+{
+ "nome": "PCs abertos sem ninguém mexer não gastam a nuvem",
+ "objetivo": "O plano grátis tem limite de gravações por dia: dois PCs abertos, ou um deles com o app antigo, não podem ficar mandando sem parar.",
+ "inicio": "2026-12-14T21:00:00-03:00",
+ "pcs": {
+  "trabalho": {},
+  "casa": {},
+  "tablet": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 1
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 2
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "tablet",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "tablet",
+   "faz": "lancar",
+   "dia": 3
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "faz": "gravacoes"
+  },
+  {
+   "faz": "esperar",
+   "ms": 20000
+  },
+  {
+   "faz": "gravacoes",
+   "max": 4,
+   "nota": "20 s aqui valem uns 13 minutos"
+  },
+  {
+   "faz": "nadaSumiu"
+  }
+ ]
+}

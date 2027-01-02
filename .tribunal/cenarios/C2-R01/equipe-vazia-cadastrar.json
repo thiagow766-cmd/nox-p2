@@ -1,0 +1,183 @@
+{
+ "nome": "equipe-vazia-cadastrar",
+ "objetivo": "Aparelho novo, sem equipe: cadastrar 3 nomes em Equipe e lojas só com teclado e lançar um item em seguida (preparo: equipe vazia, mês aberto)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  },
+  {
+   "js": "expM().equipe=[];expM().saiu=[];expM().confAuto='';mudou();desenhar()",
+   "nome": "aparelho novo: sem equipe e sem conferente automático"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Equipe e lojas"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#expEq"
+    }
+   },
+   "max": 60
+  },
+  {
+   "mostrar": "$('expEq').value+'|'+$('expCA').value"
+  },
+  {
+   "digitar": "andre"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "Bruna Lima"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "carlos"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Salvar equipe"
+    }
+   },
+   "max": 10
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "Equipe e lojas salvas"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "expM().equipe.join()==='ANDRE,BRUNA LIMA,CARLOS'"
+   }
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedição"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "'aba '+expAba"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Dia"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkN"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "bruna"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "1:5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "JSON.stringify((M.exp.dias['2026-12-18']||{}).L||null)"
+  },
+  {
+   "conferir": {
+    "js": "M.exp.dias['2026-12-18'].L['1'].sep==='BRUNA LIMA 5'"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

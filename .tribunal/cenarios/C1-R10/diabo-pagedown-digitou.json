@@ -1,0 +1,56 @@
+{
+ "nome": "Diabo: PageDown logo depois de digitar os paletes",
+ "objetivo": "Digitar o número de paletes e apertar PageDown leva o cursor ao 1º caminhão; o que se digita em seguida cai na placa. Ajuste (25/12): a contagem fica em M.contagem, não em S.",
+ "prep": "amostra",
+ "tela": "#contagem",
+ "relogio": "2026-12-18T22:30:00",
+ "largura": 1536,
+ "altura": 864,
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-contagem [data-ctp]"
+    }
+   },
+   "max": 150,
+   "pausa": 10
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "PageDown"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,120)"
+  },
+  {
+   "foto": "pagedown"
+  },
+  {
+   "conferir": {
+    "js": "!!document.activeElement.dataset.ctc"
+   }
+  },
+  {
+   "digitar": "ABC1D23"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "(t=>t.includes('ABC1D23') && /\"pal\":\"?12\\b/.test(t))(JSON.stringify(M.contagem))"
+   }
+  }
+ ]
+}

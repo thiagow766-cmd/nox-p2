@@ -1,0 +1,54 @@
+{
+ "nome": "Juiz: um item anotado não faz a loja contar como anotada",
+ "objetivo": "F-521, D-044. Na loja 6, com 9 itens de unidades e 4 de peso, só 1 item tem nome (Quem fez este item). Os 8 sem nome não podem dar pallet a ninguém, e o Novo dia tem de avisar a loja 6. Pela regra, cada um leva a parte dos seus itens: CELINA 1/13 e SEVERO 4/13 dos 7 pallets.",
+ "tela": "#separacao",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=['SEVERO','IRIS','RAMIRO','CELINA','NEUSA','ODAIR'];expM().confAuto='SEVERO';S.colab={};S.colabP={};S.sepq={};S.peso={};expM().dias={};mudou();syncExpTurno();salvar();desenhar();window.__p=(n)=>+((pontosPeriodo([S.turno]).L.find(p=>p.nome===n)||{}).sepPal||0).toFixed(2);window.__a=[__p('SEVERO')]",
+   "nome": "ninguém anotado; SEVERO é o automático do peso"
+  }
+ ],
+ "passos": [
+  {
+   "js": "(()=>{const g=dadosSeparacao().find(x=>x.loja==='6');window.__n=[g.U.length,g.nP];escolherQuemItem('6',g.U[0].cod,'u');const b=document.querySelector('#qeCorpo [data-qe=\"CELINA\"]');b.focus()})()",
+   "nome": "abre Quem fez este item, loja 6, cursor em CELINA"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "js": "mudou();syncExpTurno()",
+   "nome": "a Expedição acompanha"
+  },
+  {
+   "mostrar": "JSON.stringify([__n,expLinha(expDia(S.turno),'6').sep,'antes',__a,'agora SEVERO',__p('SEVERO'),'CELINA',__p('CELINA'),semSeparador(),pontosPeriodo([S.turno]).perdidos.filter(x=>x.l==='6')])"
+  },
+  {
+   "conferir": {
+    "js": "expLinha(expDia(S.turno),'6').sep==='CELINA 1'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "(()=>{if(Math.abs(__p('SEVERO')-__a[0])<0.02)return true;throw new Error('SEVERO tinha '+__a[0]+' pallets e foi para '+__p('SEVERO')+' porque a CELINA anotou 1 item dela')})()"
+   }
+  },
+  {
+   "conferir": {
+    "js": "(()=>{if(semSeparador().u.indexOf('6')>=0)return true;throw new Error('o Novo dia nao avisa a loja 6, com 8 de 9 itens sem nome')})()"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

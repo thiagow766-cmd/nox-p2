@@ -1,0 +1,43 @@
+{
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês aberto"
+  }
+ ],
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#peso",
+ "nome": "kgponto",
+ "objetivo": "KG 24.925 digitado na Expedição não pode virar 24925 sem pergunta (atalho: foco no campo KG)",
+ "passos": [
+  {
+   "ir": "#expedicao"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "focar": "#v-expedicao input[data-kg=\"20\"]"
+  },
+  {
+   "digitar": "24.925"
+  },
+  {
+   "tecla": "Tab",
+   "esperar": 500
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "JSON.stringify(M.exp.dias[expData].L['20'])",
+   "fotoDepois": "kg"
+  },
+  {
+   "conferir": {
+    "js": "M.exp.dias[expData].L['20'].kg!==24925"
+   }
+  }
+ ]
+}

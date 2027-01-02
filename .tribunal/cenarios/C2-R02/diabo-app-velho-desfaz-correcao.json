@@ -1,0 +1,149 @@
+{
+ "nome": "Diabo: no dia da atualização, um PC ainda no app velho desfaz a correção de peso feita no app novo, e ninguém é avisado",
+ "objetivo": "Em tempo de verdade. O app velho só olha a nuvem de minuto em minuto e manda o turno INTEIRO a cada lançamento. A sala (nova) corrige o peso da loja 1 de 104,5 para 140,5; 10 s depois a doca (velha), que ainda mostra 104,5, pesa a loja 2. A correção tem de ficar, ou alguém tem de ser avisado. Rodar com --velha publicada.",
+ "inicio": "2026-12-15T20:00:00-03:00",
+ "equipe": [
+  "TOBIAS",
+  "ROGERIO",
+  "KLEBER",
+  "CAMILO",
+  "ODAIR"
+ ],
+ "pcs": {
+  "sala": {
+   "versao": "velha"
+  },
+  "doca": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "ODAIR",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 104.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 1,
+   "campo": "sep",
+   "valor": "KLEBER"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "ODAIR"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "peso"
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "sala",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "peso"
+  },
+  {
+   "faz": "esperar",
+   "ms": 8000
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=(S.peso.L1||{}).H;if(String(v)!=='104.5')throw new Error('a doca vê '+v);return true})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 140.5,
+   "nota": "CHEFE corrige o peso da loja 1"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 1,
+   "campo": "sep",
+   "valor": "CAMILO",
+   "nota": "e o separador"
+  },
+  {
+   "faz": "esperar",
+   "ms": 10000
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 2,
+   "valor": 212.3,
+   "nota": "a doca, que ainda não olhou a nuvem, pesa OUTRA loja"
+  },
+  {
+   "faz": "esperar",
+   "ms": 14000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const p=(S.peso.L1||{}).H,s=M.exp.dias['2026-12-15'].L['1'].sep,D=(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+(d.antigo?' [antigo]':''));if(String(p)!=='140.5'||s!=='CAMILO')throw new Error('A CORREÇÃO SUMIU: peso '+p+', separador '+s+'. LISTA CONFERIR: '+D.join(' | ')+'. BOTÃO NA BARRA: '+(document.getElementById('nuvPede').hidden?'escondido':document.getElementById('nuvPede').textContent)+'. AVISOS: '+window.__avisos.slice(-3).join(' // '));return true})()",
+   "nota": "a correção continua na sala"
+  },
+  {
+   "pc": "doca",
+   "faz": "atualizarApp"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const p=(S.peso.L1||{}).H,s=M.exp.dias['2026-12-15'].L['1'].sep,D=(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+(d.antigo?' [antigo]':''));if(String(p)!=='140.5'||s!=='CAMILO')throw new Error('A CORREÇÃO SUMIU: peso '+p+', separador '+s+'. LISTA CONFERIR: '+D.join(' | ')+'. BOTÃO NA BARRA: '+(document.getElementById('nuvPede').hidden?'escondido':document.getElementById('nuvPede').textContent)+'. AVISOS: '+window.__avisos.slice(-3).join(' // '));return true})()"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ],
+ "ritmo": 1
+}

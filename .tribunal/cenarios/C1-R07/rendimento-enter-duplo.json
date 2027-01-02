@@ -1,0 +1,72 @@
+{
+ "nome": "Rendimento: Enter duas vezes no × do corte",
+ "objetivo": "Um Enter a mais não pode apagar o corte seguinte Ajuste (25/12): o × pergunta antes; o segundo Enter cai no Cancelar e nada é apagado (F-223).",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "rendimento"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#rendimento'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Peso total"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-rcx='0']"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,100)"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "JSON.stringify(M.rend.atual.cortes.map(c=>c.n))"
+  },
+  {
+   "foto": "apos"
+  },
+  {
+   "conferir": {
+    "js": "M.rend.atual.cortes.length===14"
+   }
+  }
+ ]
+}

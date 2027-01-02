@@ -1,0 +1,24 @@
+{
+  "nome": "Geral: a busca rápida leva o cursor para a tela aberta e, fechada sem escolher, devolve o cursor ao campo",
+  "objetivo": "F-004, F-019 e F-020: Ctrl+K → Enter abre a Pesagem com o cursor nela (o Tab seguinte entra na tela, não no menu); Esc sem escolher devolve o cursor ao Peso bruto onde ele estava; com o cursor num resultado, o Tab não sai da caixa e o Esc fecha e devolve o cursor. No fim o peso digitado no campo devolvido é gravado.",
+  "tela": "#painel",
+  "prep": "amostra",
+  "passos": [
+    { "tecla": "Control+k", "conferir": { "foco": { "seletor": "#qkIn" } } },
+    { "digitar": "pesagem" },
+    { "tecla": "Enter", "pausa": 500, "conferir": { "js": "location.hash === '#peso' && document.getElementById('qk').hidden === true", "foco": { "tela": "peso" } } },
+    { "tecla": "Tab", "conferir": { "foco": { "tela": "peso" } } },
+    { "tecla": "Tab", "ate": { "foco": { "coluna": "Peso bruto", "linha": 1 } }, "max": 10 },
+    { "tecla": "Control+k", "conferir": { "foco": { "seletor": "#qkIn" } } },
+    { "digitar": "tri" },
+    { "tecla": "Escape", "conferir": { "js": "document.getElementById('qk').hidden === true && location.hash === '#peso'", "foco": { "coluna": "Peso bruto", "linha": 1 } } },
+    { "tecla": "Control+k" },
+    { "digitar": "expedi" },
+    { "tecla": "Tab", "vezes": 4, "conferir": { "js": "document.getElementById('qk').hidden === false", "foco": { "seletor": "#qk *" } } },
+    { "tecla": "Shift+Tab", "vezes": 5, "conferir": { "foco": { "seletor": "#qk *" } } },
+    { "tecla": "Escape", "conferir": { "js": "document.getElementById('qk').hidden === true && location.hash === '#peso'", "foco": { "coluna": "Peso bruto", "linha": 1 } } },
+    { "digitar": "298" },
+    { "tecla": "Enter", "espera": { "foco": { "coluna": "Peso bruto", "linha": 2 } } },
+    { "conferir": { "js": "Object.values(S.peso).some(x => x.H === 298)", "semErros": true } }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+ "nome": "u-tirar-viagem-com-caminhao-do-outro",
+ "objetivo": "Tirar a viagem vazia não leva o caminhão da viagem de baixo, que é de outro turno",
+ "tela": "#triagem",
+ "relogio": "2026-12-19T02:40:00Z",
+ "prep": [
+  "amostra",
+  {
+   "nome": "estado de partida",
+   "js": "const E=expM();E.equipe=['ANA','BIA'];E.lojas=['1','2'];S.recs=[];S.dec={};S.turno='2026-12-17';S.turnoFixo=true;M.exp.dias={};M.contagem={};const c=contDia('2026-12-17',true),e=contDia('2026-12-18',true);c.lojas['2']={pal:3,quem:'ANA'};while(e.viagens.length<4)e.viagens.push([{cam:'',lojas:''},{cam:'',lojas:''}]);e.viagens[0][0]={cam:'ABC1D23',lojas:'1'};e.viagens[3][0]={cam:'XYZ9K88',lojas:'2'};mudou();desenhar();$('turno').value=S.turno"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id!=='turno'"
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 250
+  },
+  {
+   "digitar": "12182026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "'em 18: turno '+S.turno.slice(8)+' · '+['17','18','19'].map(d=>{const c=(M.contagem||{})['2026-12-'+d]||{};return d+': '+[(c.viagens||[]).map((v,k)=>v.filter(z=>z.cam).map(z=>(k+1)+'ª='+z.cam).join(' ')).filter(Boolean).join(' '),(c.fech||[]).filter(f=>f.nome).map(f=>f.nome+' '+f.reb).join(' + '),Object.entries(c.lojas||{}).filter(([l,o])=>o.pal).map(([l,o])=>'loja '+l+'='+o.pal).join(' ')].filter(Boolean).join(', ')}).join(' | ')+' · janela='+($('modal').hidden?'nenhuma':$('mbox').innerText.replace(/\\s+/g,' ').slice(0,200))+' · aviso='+($('toast').hidden?'':$('toast').textContent.slice(0,220))"
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "contagem"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "telaAtual==='contagem'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "(document.activeElement.dataset||{}).ctdelv!==undefined"
+   },
+   "max": 260
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "'tirou a viagem vazia: turno '+S.turno.slice(8)+' · '+['17','18','19'].map(d=>{const c=(M.contagem||{})['2026-12-'+d]||{};return d+': '+[(c.viagens||[]).map((v,k)=>v.filter(z=>z.cam).map(z=>(k+1)+'ª='+z.cam).join(' ')).filter(Boolean).join(' '),(c.fech||[]).filter(f=>f.nome).map(f=>f.nome+' '+f.reb).join(' + '),Object.entries(c.lojas||{}).filter(([l,o])=>o.pal).map(([l,o])=>'loja '+l+'='+o.pal).join(' ')].filter(Boolean).join(', ')}).join(' | ')+' · janela='+($('modal').hidden?'nenhuma':$('mbox').innerText.replace(/\\s+/g,' ').slice(0,200))+' · aviso='+($('toast').hidden?'':$('toast').textContent.slice(0,220))"
+  },
+  {
+   "conferir": {
+    "js": "M.contagem['2026-12-18'].viagens.length===4&&/Não tirei a 3ª viagem/.test($('toast').textContent)",
+    "nome": "a viagem não sai e o app diz por quê"
+   }
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "telaAtual==='triagem'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id!=='turno'"
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 250
+  },
+  {
+   "digitar": "12192026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "'em 19: turno '+S.turno.slice(8)+' · '+['17','18','19'].map(d=>{const c=(M.contagem||{})['2026-12-'+d]||{};return d+': '+[(c.viagens||[]).map((v,k)=>v.filter(z=>z.cam).map(z=>(k+1)+'ª='+z.cam).join(' ')).filter(Boolean).join(' '),(c.fech||[]).filter(f=>f.nome).map(f=>f.nome+' '+f.reb).join(' + '),Object.entries(c.lojas||{}).filter(([l,o])=>o.pal).map(([l,o])=>'loja '+l+'='+o.pal).join(' ')].filter(Boolean).join(', ')}).join(' | ')+' · janela='+($('modal').hidden?'nenhuma':$('mbox').innerText.replace(/\\s+/g,' ').slice(0,200))+' · aviso='+($('toast').hidden?'':$('toast').textContent.slice(0,220))"
+  },
+  {
+   "conferir": {
+    "js": "(((M.contagem||{})['2026-12-18']||{}).viagens||[]).flat().some(z=>z.cam==='XYZ9K88')&&!(((M.contagem||{})['2026-12-19']||{}).viagens||[]).flat().some(z=>z.cam==='XYZ9K88')",
+    "nome": "o caminhão XYZ9K88, de outro turno, continua em 18/12 e não vai para 19/12"
+   }
+  }
+ ]
+}

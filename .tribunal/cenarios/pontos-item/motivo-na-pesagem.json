@@ -1,0 +1,79 @@
+{
+ "nome": "Pesagem: Não separou pede o motivo e Esc desiste",
+ "objetivo": "Mesma pergunta da Separação; Esc não tira; a tecla do número não vale depois que a pergunta fechou",
+ "tela": "#peso",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=['ANA','BRUNO','CARLOS','DIEGO','EVA','FABIO','GIL'];const L=[...new Set(S.recs.map(r=>r.dest))].sort((a,b)=>a-b);S.colab={};S.colabP={};S.confT={};S.desceu={};L.forEach((l,k)=>{const n=['ANA','BRUNO','CARLOS','DIEGO'][Math.floor(k/3)];S.colab[l]=n;S.colabP[l]=n;S.confT[l]='FABIO'});itens().filter(i=>i.tipo==='unidade'||i.tipo==='peso').forEach(i=>{S.desceu[i.cod]='EVA'});mudou();syncExpTurno();const dd=expDia(S.turno);L.forEach(l=>{const r=dd.L[l]||{};if(lerCelula(r.pesos).total)r.cPeso='GIL'});salvar()",
+   "nome": "turno inteiro: 4 separadores com 3 lojas cada, EVA desceu, FABIO conferiu, GIL conferiu o peso"
+  }
+ ],
+ "passos": [
+  {
+   "focar": "#v-peso [data-pns]"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 150,
+   "conferir": {
+    "js": "/Aperte o número do motivo/.test($('mbox').textContent)"
+   }
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "tecla": "1"
+  },
+  {
+   "esperar": 200,
+   "conferir": {
+    "js": "$('modal').hidden&&!naoSeparadosTurno().length"
+   }
+  },
+  {
+   "focar": "#v-peso [data-pns]"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 80,
+   "conferir": {
+    "js": "/^2 · Faltou/.test(document.activeElement.textContent)"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700,
+   "conferir": {
+    "js": "naoSeparadosTurno().length===1&&/faltou no estoque/.test(naoSeparadosTurno()[0].motivo)"
+   }
+  },
+  {
+   "foto": "tirado"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

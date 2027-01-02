@@ -1,0 +1,221 @@
+{
+ "nome": "Juiz: um PC apaga o peso e outro importa e pesa de novo: fica o peso novo",
+ "objetivo": "F-593, o lado contrário. Pelo teclado. A sala, sem internet, apaga o 91,5 do lote. A mesa importa outra transferência dele e pesa o lote inteiro: 124,35. Quem apagou não sabia do peso novo: o 124,35 tem de ficar nos dois PCs, num lote só.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const L=linhasPeso().flatMap(g=>g.linhas);const k0=L[0].k,k1=L[1].k;S.peso[k0]={H:500,I:10,pal:[{o:'c',kg:20}],M:20};S.peso[k1]={H:91.5};S.fora=[{id:9001,loja:'3',prod:'QUEIJO',cod:'55',uncx:'',cx:10,un:'',dono:'cx'}];M.div=[{id:'dx1',dRec:'2026-12-13',nf:'123',loja:'3',cod:'77',prod:'ALCATRA',tipo:'Peso',status:'Aberta'}];M.medias={'555':{prod:'PICANHA',cheia:20,final:18,f:{}}};rendM();mudou();salvarJa();await _gravando;return L.length>3})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{window.__x=linhasPeso().flatMap(g=>g.linhas)[1];return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{window.__x=linhasPeso().flatMap(g=>g.linhas)[1];return true})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "peso"
+  },
+  {
+   "pc": "sala",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#v-peso [data-pk][data-col=\"H\"]",
+   "nota": "preparação: cursor no primeiro Peso bruto"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab",
+   "vezes": 9,
+   "nota": "até o Peso bruto do lote seguinte, com 91,5"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.activeElement;return e.dataset.col==='H'&&e.dataset.pk===window.__x.k&&e.value==='91,5'?true:JSON.stringify(e.dataset)+' '+e.value})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Delete",
+   "nota": "sala, sem internet, apaga o 91,5, que era de outro lote"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "!S.peso[window.__x.k]"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{const x=linhasPeso().flatMap(g=>g.linhas).find(z=>z.cod===window.__x.cod&&z.loja===window.__x.loja);S.recs.push({pre:'1999999',orig:'5',dest:x.loja,cod:x.cod,gtin:'',prod:x.prod,qPed:30});_cache=null;location.hash='#peso';desenhar();mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa importa outra transferência do mesmo produto para a mesma loja"
+  },
+  {
+   "pc": "mesa",
+   "faz": "tela",
+   "tela": "peso"
+  },
+  {
+   "pc": "mesa",
+   "faz": "focar",
+   "em": "#v-peso [data-pk][data-col=\"H\"]",
+   "nota": "preparação: cursor no primeiro Peso bruto"
+  },
+  {
+   "pc": "mesa",
+   "faz": "tecla",
+   "tecla": "Tab",
+   "vezes": 9,
+   "nota": "até o Peso bruto do mesmo lote, agora com as duas transferências"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.activeElement;return e.dataset.col==='H'&&/1999999/.test(e.dataset.pk)?true:JSON.stringify(e.dataset)+' '+e.value})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "tecla",
+   "tecla": "1"
+  },
+  {
+   "faz": "esperar",
+   "ms": 120
+  },
+  {
+   "pc": "mesa",
+   "faz": "tecla",
+   "tecla": "2"
+  },
+  {
+   "faz": "esperar",
+   "ms": 120
+  },
+  {
+   "pc": "mesa",
+   "faz": "tecla",
+   "tecla": "4"
+  },
+  {
+   "faz": "esperar",
+   "ms": 120
+  },
+  {
+   "pc": "mesa",
+   "faz": "tecla",
+   "tecla": ","
+  },
+  {
+   "faz": "esperar",
+   "ms": 120
+  },
+  {
+   "pc": "mesa",
+   "faz": "tecla",
+   "tecla": "3"
+  },
+  {
+   "faz": "esperar",
+   "ms": 120
+  },
+  {
+   "pc": "mesa",
+   "faz": "tecla",
+   "tecla": "5"
+  },
+  {
+   "faz": "esperar",
+   "ms": 120
+  },
+  {
+   "pc": "mesa",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "Object.entries(S.peso).some(([k,o])=>/1999999/.test(k)&&o.H===124.35&&!o.parcial)",
+   "nota": "a mesa pesou o lote inteiro: 124,35"
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "pc": "sala",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const o=window.__x,y=linhasPeso().flatMap(g=>g.linhas).find(z=>z.cod===o.cod&&z.loja===o.loja),K=Object.keys(S.peso).filter(k=>k.endsWith('|'+o.cod)&&/1999999/.test(k));return y.H===124.35&&K.length===1?true:'bruto '+y.H+', chaves '+K.join(' ; ')})()",
+   "espera": 8000,
+   "nota": "fica o peso que a mesa acabou de pesar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const o=window.__x,y=linhasPeso().flatMap(g=>g.linhas).find(z=>z.cod===o.cod&&z.loja===o.loja),K=Object.keys(S.peso).filter(k=>k.endsWith('|'+o.cod)&&/1999999/.test(k));return y.H===124.35&&K.length===1?true:'bruto '+y.H+', chaves '+K.join(' ; ')})()",
+   "espera": 8000
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

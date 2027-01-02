@@ -1,0 +1,71 @@
+{
+ "nome": "Travou a tela e voltou em menos de 15 segundos: a nuvem continua ligada",
+ "objetivo": "F-488: o adeus da saída derrubava o acesso novo e a nuvem parava pelo resto do turno.",
+ "inicio": "2026-12-14T21:00:00-03:00",
+ "pcs": {
+  "trabalho": {},
+  "casa": {}
+ },
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 1
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "casa",
+   "faz": "travar"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrar",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "casa",
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "dia": 3
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 4
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

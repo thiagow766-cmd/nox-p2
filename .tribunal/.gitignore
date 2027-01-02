@@ -1,0 +1,5 @@
+# repositório público: segurança em detalhe e evidências brutas ficam fora do git
+privado/
+evidencias/
+.trava/
+*.tmp

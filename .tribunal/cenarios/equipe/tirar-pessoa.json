@@ -1,0 +1,79 @@
+{
+ "nome": "Pessoa tirada da equipe não volta por um PC atrasado",
+ "objetivo": "O PC que estava sem internet ainda tem a pessoa; quando ele volta, ela continua fora.",
+ "inicio": "2026-12-14T21:00:00-03:00",
+ "pcs": {
+  "trabalho": {},
+  "casa": {}
+ },
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "criarPessoa",
+   "nome": "JONAS",
+   "cargo": "conferente"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 1
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "casa",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "dia": 2
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "js": "(async()=>{const u=SEG.meta.usuarios.find(x=>x.nome==='JONAS');SEG.meta.usuarios=SEG.meta.usuarios.filter(x=>x!==u);segLog('tirou o usuário JONAS');salvarJa();await _gravando;return true})()"
+  },
+  {
+   "faz": "esperar",
+   "ms": 2500
+  },
+  {
+   "pc": "casa",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "!SEG.meta.usuarios.some(x=>x.nome==='JONAS')"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "js": "!SEG.meta.usuarios.some(x=>x.nome==='JONAS')"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

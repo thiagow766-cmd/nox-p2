@@ -1,0 +1,86 @@
+{
+ "nome": "aud-divergencia-email",
+ "objetivo": "Importar o e-mail da loja 3 (.eml) preenche loja, NF, GTIN, tipo e o enviado do turno",
+ "relogio": "2026-12-19T09:40:00",
+ "tela": "#painel",
+ "prep": {
+  "nome": "produto conhecido e turno de 17/12 enviado com 40 un para a loja 3",
+  "js": "expM().equipe=['ANA'];M.mem['801224']={prod:'LEITE COND MOCA 395G',tipo:'unidade',kg:'',kgcx:'',lay:'',alt:'',uncx:10,pf:''};S.turno='2026-12-17';S.turnoFixo=true;importarRecs([{pre:'1',orig:'5',dest:'3',cod:'801224',gtin:'7891000100103',prod:'LEITE COND MOCA 395G',qPed:40}]);mudou();cpEnviar();novoDia(null);desenhar()"
+ },
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "divergências"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#divergencias'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/e-mail da loja/.test(document.activeElement.innerText||'')"
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "email-loja.eml"
+   ]
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "divergência"
+    }
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "foto": "janela"
+  },
+  {
+   "mostrar": "['nf','loja','dRec','gtin','cod','tipo','turno','env','rec','obs'].map(k=>k+'='+((document.querySelector('[data-df=\"'+k+'\"]')||{}).value)).join(' · ')"
+  },
+  {
+   "conferir": {
+    "js": "document.querySelector('[data-df=\"nf\"]').value==='4455'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.querySelector('[data-df=\"loja\"]').value==='3'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.querySelector('[data-df=\"gtin\"]').value==='7891000100103'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.querySelector('[data-df=\"tipo\"]').value==='Quantidade'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.querySelector('[data-df=\"env\"]').value==='40'"
+   }
+  }
+ ]
+}

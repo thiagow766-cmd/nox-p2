@@ -1,0 +1,47 @@
+{
+ "nome": "historico-mes",
+ "relogio": "2026-12-18T22:30:00",
+ "bibliotecas": false,
+ "objetivo": "Trocar o mês dos turnos guardados pelas setas sem perder o lugar",
+ "tela": "#historico",
+ "prep": [
+  "amostra",
+  {
+   "js": "(async()=>{const s=JSON.parse(JSON.stringify(S)); for(const t of ['2026-11-25','2026-12-16']){S.turno=t; await guardarTurno('antes de restaurar backup');} S=s; mudou(); desenhar();})()",
+   "nome": "turnos guardados (sem Novo dia) em nov e dez"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 800
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#hsMes"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "$('hsMes').value+' '+(document.activeElement===document.body?'PAGINA':document.activeElement.tagName+'#'+document.activeElement.id+' '+(document.activeElement.textContent||document.activeElement.value||'').trim().slice(0,30))"
+  },
+  {
+   "conferir": {
+    "js": "$('hsMes').value==='2026-11'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.id==='hsMes'"
+   }
+  }
+ ]
+}

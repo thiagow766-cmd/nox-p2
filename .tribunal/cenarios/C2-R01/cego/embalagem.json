@@ -1,0 +1,54 @@
+{
+ "prep": "amostra",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#peso",
+ "nome": "embalagem",
+ "objetivo": "A memória tem que permitir refazer a conta à mão com embalagem de 12,5 g",
+ "passos": [
+  {
+   "focar": "#v-peso input[data-pk=\"1335241|640058\"][data-col=\"H\"]"
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "focar": "#v-peso input[data-pk=\"1335241|640058\"][data-col=\"L\"]"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "0,0125"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "(()=>{const i=pesoPreenchido().lojas[0].itens[0],v=calcVals(i);return JSON.stringify([linhasCalculo([i],0).map(r=>r.join(' = ')),v.te,v.liq])})()"
+  },
+  {
+   "ir": "#memoria"
+  },
+  {
+   "esperar": 500,
+   "fotoDepois": "mem"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const i=pesoPreenchido().lojas[0].itens[0],L=linhasCalculo([i],0).map(r=>n_(r[1]));return Math.abs(L[2]*L[5]*L[6]-L[7])<0.0015})()"
+   }
+  }
+ ]
+}

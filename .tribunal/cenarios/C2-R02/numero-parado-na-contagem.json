@@ -1,0 +1,115 @@
+{
+ "nome": "Parou no \"1\" dos paletes por mais de 90 s e terminou 12",
+ "objetivo": "F-597 na Contagem, que seleciona o número inteiro ao redesenhar: quem digita o 2 depois ficava com 2.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "contagem"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "[data-ctp=\"1\"]"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.activeElement.matches(\"[data-ctp=\\\"1\\\"]\")&&document.activeElement.value===''",
+   "nota": "campo vazio, com o cursor"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "1"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{S.resp='MESA';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa muda outra coisa"
+  },
+  {
+   "faz": "esperar",
+   "ms": 97000,
+   "nota": "a pessoa para no meio do número"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.activeElement;return S.resp===\"MESA\"&&e.value===\"1\"&&e.selectionStart===1&&e.selectionEnd===1?true:'da mesa: '+S.resp+'; no campo: '+e.tagName+' '+JSON.stringify(e.value)+' cursor '+e.selectionStart+'-'+e.selectionEnd})()",
+   "nota": "a mudança da mesa entrou, e o cursor continua no fim do que foi digitado"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "espera": 15000,
+   "js": "(()=>{const v=(((M.contagem||{})[S.turno]||{lojas:{}}).lojas[\"1\"]||{}).pal;return Number(v)===1?true:'na mesa: '+JSON.stringify(v)})()",
+   "nota": "o que já foi digitado chegou na mesa"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "2"
+  },
+  {
+   "faz": "esperar",
+   "ms": 200
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "faz": "esperar",
+   "ms": 2500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(((M.contagem||{})[S.turno]||{lojas:{}}).lojas[\"1\"]||{}).pal;return Number(v)===12?true:'ficou '+JSON.stringify(v)+'; avisos: '+JSON.stringify(window.__avisos.slice(-3))})()",
+   "nota": "o número inteiro ficou"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{"nome":"C1-R11 folha do empilhador antes das caixas que desceram","objetivo":"a folha impressa do Empilhador traz as mesmas caixas e pallets de Peso que a tela mostra quando ainda não foi informado o que desceu","tela":"#empilhador",
+"prep":["amostra",{"js":"itens().filter(i=>i.tipo==='peso').forEach(i=>delete dec(i.cod).caixas); mudou(); desenhar();","nome":"pesos sem 'caixas que desceram' (antes de descer)"}],
+"passos":[
+{"mostrar":"JSON.stringify(itens().filter(i=>i.tipo==='peso').map(i=>[i.cod,i.calc.cx,Object.values(i.calc.porLoja).reduce((a,b)=>a+b,0),palCurto(i.calc)]))"},
+{"mostrar":"JSON.stringify(FOLHAS.emp.fazer().blocos.map(b=>[b.titulo,b.rows.map(r=>[r.c[0],r.c[3],r.c[4]])]))"},
+{"mostrar":"JSON.stringify(FOLHAS.ep.fazer().blocos[0].rows.map(r=>[r.c[0],r.c[2]]))"},
+{"foto":"tela"},
+{"mostrar":"(()=>{const o=[];ordL(Object.fromEntries(itens().flatMap(i=>Object.keys(i.lojas)).map(l=>[l,1]))).forEach(l=>{estimativaPaletes(l);o.push([l,estimativaPaletes.ult.total,estimativaPaletes.ult.incompleto])});return JSON.stringify(o)})()"},
+{"ir":"#pallets"},{"esperar":1500},{"foto":"pallets-sem-divisao"},
+{"js":"document.querySelector('#palGeral').scrollIntoView()"},{"foto":"palgeral-sem"},
+{"ir":"#folhas"},{"esperar":800},{"js":"const s=document.querySelector('#fTipo');s.value='emp';s.dispatchEvent(new Event('change',{bubbles:true}))"},{"esperar":1500},{"focar":"#baixar"},{"tecla":"Enter"},{"esperar":2500},{"foto":"folha-emp"},
+{"ir":"#empilhador"},
+{"conferir":{"js":"FOLHAS.emp.fazer().blocos.find(b=>b.titulo==='Peso').rows.filter(r=>r.cls!=='tot').every(r=>r.c[3]!=='0')"}}
+]}

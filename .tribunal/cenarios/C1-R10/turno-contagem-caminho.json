@@ -1,0 +1,61 @@
+{
+ "nome": "Turno: Tabs da Contagem até o 1º caminhão",
+ "objetivo": "Abrir a Contagem pelo Ctrl+K, chegar ao 1º campo de paletes e ir às Viagens com PageDown (antes eram 108 Tab); PageUp volta. Ajuste (25/12, F-269).",
+ "prep": "amostra",
+ "relogio": "2026-12-18T22:30:00",
+ "largura": 1536,
+ "altura": 864,
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "contagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#contagem'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-contagem [data-g=\"L\"][data-r=\"0\"][data-c=\"0\"]"
+    }
+   },
+   "max": 40,
+   "pausa": 15
+  },
+  {
+   "tecla": "PageDown"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#v-contagem [data-ctc=\"0.0\"]"
+    }
+   }
+  },
+  {
+   "tecla": "PageUp"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#v-contagem [data-g=\"L\"][data-r=\"0\"][data-c=\"0\"]"
+    }
+   }
+  }
+ ]
+}

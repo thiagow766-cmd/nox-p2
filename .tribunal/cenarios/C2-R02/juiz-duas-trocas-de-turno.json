@@ -1,0 +1,100 @@
+{
+ "nome": "Juiz: duas trocas de turno seguidas: a faixa leva ao dia em que a pessoa estava",
+ "objetivo": "F-553. Ela estava no dia 14; o turno passa para 15 e para 16 antes de ela olhar. A faixa tem de oferecer o 14.",
+ "pcs": {
+  "sala": {},
+  "exp": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "NEUSA",
+   "cargo": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrarPelaNuvem",
+   "quem": "NEUSA"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "exp",
+   "faz": "focar",
+   "em": "[data-kg=\"1\"]"
+  },
+  {
+   "pc": "exp",
+   "faz": "digitar",
+   "texto": "111,1"
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 800
+  },
+  {
+   "faz": "passar",
+   "horas": 24
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 16
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 800
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const f=document.querySelector('.trocaDia');if(!f||f.textContent.indexOf('14/12/2026')<0)throw new Error('FAIXA: '+(f&&f.textContent)+' | tela '+expData);return true})()",
+   "nota": "a faixa fala do dia 14"
+  }
+ ]
+}

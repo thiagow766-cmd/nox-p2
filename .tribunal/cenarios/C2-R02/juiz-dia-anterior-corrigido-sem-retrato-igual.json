@@ -1,0 +1,148 @@
+{
+ "nome": "Juiz: KG de um dia anterior corrigido sem internet no app velho, outro PC velho grava, e a doca atualiza",
+ "objetivo": "F-565 num dia que não é o do turno nem o de hoje. A correção tem de valer ou aparecer em Conferir. Rodar com --velha publicada.",
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  },
+  "mesa": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 13,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 101.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 13,
+   "loja": 2,
+   "campo": "kg",
+   "valor": 102.5
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "espera": 12000,
+   "js": "(async()=>{await nuvemPuxar();await new Promise(r=>setTimeout(r,600));return (((expDia('2026-12-13')||{}).L||{})[1]||{}).kg===101.5})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 13,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 140.5,
+   "nota": "corrige o KG de ontem, sem internet"
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 6,
+   "campo": "kg",
+   "valor": 106.5
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 7,
+   "campo": "kg",
+   "valor": 107.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "doca",
+   "faz": "fechar"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "pc": "doca",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "doca",
+   "faz": "abrir",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(((expDia('2026-12-13')||{}).L||{})[1]||{}).kg,D=(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu),b=!document.getElementById('nuvPede').hidden;if(v!==140.5&&!(b&&D.some(x=>/140,5/.test(x))))throw new Error('dia 13 loja 1 '+v+' | Conferir '+(b?'à vista':'escondido')+' ['+D.join(' ; ')+'] | AVISOS: '+window.__avisos.slice(-5).join(' // '));return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v=(((expDia('2026-12-13')||{}).L||{})[1]||{}).kg,D=(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu),b=!document.getElementById('nuvPede').hidden;if(v!==140.5&&!(b&&D.some(x=>/140,5/.test(x))))throw new Error('dia 13 loja 1 '+v+' | Conferir '+(b?'à vista':'escondido')+' ['+D.join(' ; ')+'] | AVISOS: '+window.__avisos.slice(-5).join(' // '));return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "atualizarApp"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

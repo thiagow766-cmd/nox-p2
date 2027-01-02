@@ -1,0 +1,111 @@
+{
+ "nome": "seg-senha-devolve-o-campo",
+ "objetivo": "No 3º lote da Pesagem, Alt+L trava; depois da senha o cursor tem que voltar ao mesmo lote, e o peso digitado em seguida entra nele (F-263)",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "(async()=>{await segAtivar('TOBIAS','senhaAdm2026');SEG.user.trein={_ok:1,_pulou:1,_vistas:trNiveis()};salvarJa();await _gravando;segMenu();desenhar();})()",
+   "nome": "login ligado, admin entrado (preparo)"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 1500
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pesagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#peso'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 3
+    }
+   }
+  },
+  {
+   "tecla": "Alt+l"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "conferir": {
+    "js": "document.body.classList.contains('segon')",
+    "visivel": "#segTela"
+   }
+  },
+  {
+   "digitar": "senhaAdm2026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 3500
+  },
+  {
+   "conferir": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 3
+    },
+    "js": "!document.body.classList.contains('segon')&&location.hash==='#peso'"
+   },
+   "nome": "o cursor voltou ao 3º lote",
+   "foto": "voltou"
+  },
+  {
+   "digitar": "298"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "JSON.stringify(Object.values(S.peso).map(x=>x.H).filter(x=>x).map(Number).sort())==='[298,312.5]'",
+    "semErros": true
+   }
+  }
+ ]
+}

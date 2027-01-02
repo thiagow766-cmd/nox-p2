@@ -1,0 +1,54 @@
+{
+ "nome": "diabo expedicao tab ultima loja",
+ "objetivo": "Na grade da Expedição, Tab depois do KG da última loja não pode voltar para a loja anterior (o que se digita a seguir apaga o KG dela). Foco direto só até o primeiro campo.",
+ "tela": "#expedicao",
+ "prep": "amostra",
+ "passos": [
+  {
+   "focar": "[data-kg=\"36\"]"
+  },
+  {
+   "digitar": "850"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-kg=\"37\"]"
+    }
+   },
+   "max": 20
+  },
+  {
+   "digitar": "123"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "[35,36,37].map(k=>k+'='+JSON.stringify(document.querySelector('[data-kg=\"'+k+'\"]').value)).join(' ')"
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "[35,36,37].map(k=>k+'='+JSON.stringify(document.querySelector('[data-kg=\"'+k+'\"]').value)).join(' ')",
+   "conferir": {
+    "js": "document.querySelector('[data-kg=\"36\"]').value==='850,000'",
+    "semErros": true
+   }
+  },
+  {
+   "mostrar": "[36,37].map(k=>k+'='+document.querySelector('[data-kg=\"'+k+'\"]').value).join(' ')"
+  }
+ ]
+}

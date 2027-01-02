@@ -1,0 +1,284 @@
+{
+ "nome": "Inventário: repetir, excluir e desfazer",
+ "objetivo": "Repetir um pallet, apagar pelo teclado (foco e confirmação) e desfazer com Ctrl+Z",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "inventario"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#inventario'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "+ Adicionar pallet"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "coluna": "Cód. interno",
+     "linha": 1
+    }
+   }
+  },
+  {
+   "digitar": "151"
+  },
+  {
+   "tecla": "Tab",
+   "vezes": 3
+  },
+  {
+   "digitar": "1.068,5",
+   "conferir": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   }
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "40"
+  },
+  {
+   "tecla": "Tab",
+   "vezes": 4
+  },
+  {
+   "digitar": "20",
+   "conferir": {
+    "foco": {
+     "coluna": "Tara do palete",
+     "linha": 1
+    }
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(M.inv.atual.linhas.map(r=>[r.cod,r.forn,r.bruto,r.cx,r.taraCx,r.pcs,r.te,r.taraPal,calcInv(r).liq,calcInv(r).kgcx]))"
+  },
+  {
+   "conferir": {
+    "js": "M.inv.atual.linhas[0].bruto===1068.5 && M.inv.atual.linhas[0].forn==='Friboi' && calcInv(M.inv.atual.linhas[0]).liq===1015.86"
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "vezes": 5,
+   "espera": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 2
+    }
+   }
+  },
+  {
+   "digitar": "998,4"
+  },
+  {
+   "conferir": {
+    "js": "M.inv.atual.linhas[1].cod==='151' && M.inv.atual.linhas[1].taraPal===20 && calcInv(M.inv.atual.linhas[1]).liq===945.76"
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 3
+    }
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "vezes": 3,
+   "espera": {
+    "foco": {
+     "coluna": "Cód. interno",
+     "linha": 3
+    }
+   }
+  },
+  {
+   "digitar": "462"
+  },
+  {
+   "tecla": "Tab",
+   "vezes": 3
+  },
+  {
+   "digitar": "512"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "24"
+  },
+  {
+   "tecla": "Tab",
+   "vezes": 4
+  },
+  {
+   "digitar": "18,5"
+  },
+  {
+   "mostrar": "JSON.stringify(M.inv.atual.linhas.map(r=>[r.cod,r.forn,r.bruto,r.cx,r.taraCx,r.pcs,r.te,r.taraPal,calcInv(r).liq,calcInv(r).kgcx]))"
+  },
+  {
+   "conferir": {
+    "js": "M.inv.atual.linhas.length===3 && M.inv.atual.linhas[2].forn==='Friboi' && calcInv(M.inv.atual.linhas[2]).liq===469.476"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-idup='2']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "mostrar": "document.activeElement.closest('tr').dataset.ir"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "document.activeElement.dataset.ik+' '+document.activeElement.dataset.ii"
+  },
+  {
+   "mostrar": "JSON.stringify(M.inv.atual.linhas.map(r=>[r.cod,r.forn,r.bruto,r.cx,r.taraCx,r.pcs,r.te,r.taraPal,calcInv(r).liq,calcInv(r).kgcx]))"
+  },
+  {
+   "digitar": "700"
+  },
+  {
+   "conferir": {
+    "js": "M.inv.atual.linhas.length===4"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-idel='3']"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Apagar o pallet"
+    }
+   }
+  },
+  {
+   "mostrar": "document.activeElement.textContent"
+  },
+  {
+   "tecla": "Escape",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "conferir": {
+    "js": "M.inv.atual.linhas.length===4"
+   }
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,120)"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "mostrar": "document.activeElement.textContent"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "conferir": {
+    "js": "M.inv.atual.linhas.length===3"
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(M.inv.atual.linhas.map(r=>[r.cod,r.forn,r.bruto,r.cx,r.taraCx,r.pcs,r.te,r.taraPal,calcInv(r).liq,calcInv(r).kgcx]))"
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+document.activeElement.outerHTML.slice(0,120)"
+  },
+  {
+   "anotar": "tenta desfazer a exclusão com Ctrl+Z"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "JSON.stringify(M.inv.atual.linhas.map(r=>[r.cod,r.forn,r.bruto,r.cx,r.taraCx,r.pcs,r.te,r.taraPal,calcInv(r).liq,calcInv(r).kgcx]))"
+  },
+  {
+   "foto": "desfez"
+  },
+  {
+   "conferir": {
+    "js": "M.inv.atual.linhas.length===4"
+   }
+  }
+ ]
+}

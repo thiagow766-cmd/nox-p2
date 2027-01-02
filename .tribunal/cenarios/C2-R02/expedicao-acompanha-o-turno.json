@@ -1,0 +1,128 @@
+{
+ "nome": "Expedição aberta no turno de ontem: quando a nuvem traz o de hoje, a tela vai para o dia de hoje e o KG não cai no dia velho",
+ "objetivo": "F-550: um PC abre com o turno de ontem, a pessoa entra na Expedição e a nuvem traz o turno de hoje. A tela ficava no dia velho (a data está só no alto da página) e o KG digitado ia para lá.",
+ "inicio": "2026-12-15T20:00:00-03:00",
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "NEUSA",
+   "cargo": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrarPelaNuvem",
+   "quem": "NEUSA"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "fechar"
+  },
+  {
+   "faz": "passar",
+   "horas": 24
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 16
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "exp",
+   "faz": "abrir",
+   "quem": "NEUSA",
+   "nota": "sem internet: abre com o turno de ontem"
+  },
+  {
+   "pc": "exp",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "expData==='2026-12-15'||expData",
+   "nota": "a Expedição está no dia 15"
+  },
+  {
+   "pc": "exp",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "S.turno==='2026-12-16'&&document.querySelector('#expDs').value==='2026-12-16'||S.turno+' / '+document.querySelector('#expDs').value",
+   "nota": "a nuvem trouxe o turno 16: a tela foi junto"
+  },
+  {
+   "pc": "exp",
+   "faz": "focar",
+   "em": "[data-kg=\"14\"]"
+  },
+  {
+   "pc": "exp",
+   "faz": "digitar",
+   "texto": "250,5"
+  },
+  {
+   "pc": "exp",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const k=d=>((((M.exp.dias[d]||{}).L||{})['14']||{}).kg),v=[k('2026-12-15'),k('2026-12-16')];if(v[0]!==undefined||v[1]!==250.5)throw new Error('VEIO dia 15='+v[0]+' dia 16='+v[1]);return true})()",
+   "nota": "o KG foi para o dia do turno"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const k=d=>((((M.exp.dias[d]||{}).L||{})['14']||{}).kg),v=[k('2026-12-15'),k('2026-12-16')];if(v[0]!==undefined||v[1]!==250.5)throw new Error('VEIO dia 15='+v[0]+' dia 16='+v[1]);return true})()",
+   "nota": "o KG foi para o dia do turno"
+  },
+  {
+   "faz": "iguais"
+  }
+ ],
+ "pcs": {
+  "sala": {},
+  "exp": {}
+ }
+}

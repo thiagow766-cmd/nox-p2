@@ -1,0 +1,29 @@
+{
+ "nome": "Pallets 3D ignora fora da pre",
+ "objetivo": "A estimativa de paletes da loja 2 tem de contar ou avisar os itens fora da pre",
+ "tela": "#pallets",
+ "prep": [
+  "amostra"
+ ],
+ "passos": [
+  {
+   "mostrar": "JSON.stringify([...document.querySelectorAll('#palGeral tbody tr')].map(t=>t.innerText))"
+  },
+  {
+   "js": "S.fora=[{id:2,loja:'2',prod:'QUEIJO COALHO TIROLEZ',cod:'',uncx:'',cx:500,un:'',por:'T'}];mudou();desenhar()",
+   "nome": "500 caixas fora da pre na loja 2"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify([...document.querySelectorAll('#palGeral tbody tr')].map(t=>t.innerText))"
+  },
+  {
+   "conferir": {
+    "js": "/fora da pr/i.test($('v-pallets').innerText)"
+   },
+   "foto": "pal"
+  }
+ ]
+}

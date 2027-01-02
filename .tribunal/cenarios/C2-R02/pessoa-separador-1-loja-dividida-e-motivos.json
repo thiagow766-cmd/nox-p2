@@ -1,0 +1,352 @@
+{
+ "nome": "RAMIRO 1: loja dividida, quatro motivos e motivo trocado depois",
+ "objetivo": "Loja 3 dividida entre RAMIRO e IRIS pelo teclado; tirar itens com os 4 motivos, trocar motivo, e comparar os pontos com a conta à mão em cada passo",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=['RAMIRO','IRIS','CELINA','ODAIR','SEVERO','NEUSA','RAMON'];expM().confAuto='';salvar();desenhar()",
+   "nome": "equipe inventada"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separacao"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='sepLoja'"
+   },
+   "max": 60
+  },
+  {
+   "tecla": "ArrowDown",
+   "ate": {
+    "js": "sepLoja==='3'"
+   },
+   "max": 60
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.sab==='3|u'"
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.n==='RAMIRO'"
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.n==='IRIS'"
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Control+Enter"
+  },
+  {
+   "esperar": 700,
+   "conferir": {
+    "js": "S.colab['3']==='RAMIRO, IRIS'"
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*1000)/1000,'pal '+Math.round(p.sepPal*1000)/1000,'desc '+Math.round(p.puxIt*1000)/1000+'/'+Math.round(p.puxPal*1000)/1000]])))+' cel3='+((expDia(S.turno).L['3']||{}).sep||'')"
+  },
+  {
+   "anotar": "conta à mão: 9 dos 13 itens da loja, juntos: 4,5 itens x 0,1 (0,45) + 5 pallets x 4,5/13 x 0,1 (0,17) = 0,62 cada; os itens sem nome ficam sem dono (F-595)"
+  },
+  {
+   "conferir": {
+    "js": "((pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='RAMIRO')||{}).pontos||0)===0.62&&((pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='IRIS')||{}).pontos||0)===0.62"
+   }
+  },
+  {
+   "anotar": "agora cada um fica com os seus: RAMIRO 5 sozinho (tira IRIS de 684563, 789043, 678736, 691093, 1222732), IRIS 2 sozinha (tira RAMIRO de 801224, 915231), 2 juntos (974335, 1120924)"
+  },
+  {
+   "focar": "#v-separacao [data-sqi='u'][data-c='684563'][data-l='3'][data-n='IRIS']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "focar": "#v-separacao [data-sqi='u'][data-c='789043'][data-l='3'][data-n='IRIS']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "focar": "#v-separacao [data-sqi='u'][data-c='678736'][data-l='3'][data-n='IRIS']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "focar": "#v-separacao [data-sqi='u'][data-c='691093'][data-l='3'][data-n='IRIS']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "focar": "#v-separacao [data-sqi='u'][data-c='1222732'][data-l='3'][data-n='IRIS']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "focar": "#v-separacao [data-sqi='u'][data-c='801224'][data-l='3'][data-n='RAMIRO']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "focar": "#v-separacao [data-sqi='u'][data-c='915231'][data-l='3'][data-n='RAMIRO']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 120
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*1000)/1000,'pal '+Math.round(p.sepPal*1000)/1000,'desc '+Math.round(p.puxIt*1000)/1000+'/'+Math.round(p.puxPal*1000)/1000]])))+' cel3='+((expDia(S.turno).L['3']||{}).sep||'')"
+  },
+  {
+   "anotar": "à mão: RAMIRO 5+1+1... itens 5 + 2/2 = 6 (0,60); IRIS 2 + 1 = 3 (0,30); pallets pela parte dos itens: 5 x 6/9 = 3,33 e 5 x 3/9 = 1,67"
+  },
+  {
+   "foto": "dividida"
+  },
+  {
+   "mostrar": "pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='RAMIRO').dg.map(x=>x.t+' = '+x.v).join(' || ')"
+  },
+  {
+   "anotar": "motivo 1 no item 684563"
+  },
+  {
+   "focar": "#v-separacao [data-nsep='684563'][data-l='3']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "tecla": "1"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*1000)/1000,'pal '+Math.round(p.sepPal*1000)/1000,'desc '+Math.round(p.puxIt*1000)/1000+'/'+Math.round(p.puxPal*1000)/1000]])))+' cel3='+((expDia(S.turno).L['3']||{}).sep||'')"
+  },
+  {
+   "anotar": "motivo 2 no item 789043"
+  },
+  {
+   "focar": "#v-separacao [data-nsep='789043'][data-l='3']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "tecla": "2"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*1000)/1000,'pal '+Math.round(p.sepPal*1000)/1000,'desc '+Math.round(p.puxIt*1000)/1000+'/'+Math.round(p.puxPal*1000)/1000]])))+' cel3='+((expDia(S.turno).L['3']||{}).sep||'')"
+  },
+  {
+   "anotar": "motivo 3 no item 678736"
+  },
+  {
+   "focar": "#v-separacao [data-nsep='678736'][data-l='3']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "tecla": "3"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*1000)/1000,'pal '+Math.round(p.sepPal*1000)/1000,'desc '+Math.round(p.puxIt*1000)/1000+'/'+Math.round(p.puxPal*1000)/1000]])))+' cel3='+((expDia(S.turno).L['3']||{}).sep||'')"
+  },
+  {
+   "anotar": "motivo 4 no item 691093"
+  },
+  {
+   "focar": "#v-separacao [data-nsep='691093'][data-l='3']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "tecla": "4"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*1000)/1000,'pal '+Math.round(p.sepPal*1000)/1000,'desc '+Math.round(p.puxIt*1000)/1000+'/'+Math.round(p.puxPal*1000)/1000]])))+' cel3='+((expDia(S.turno).L['3']||{}).sep||'')"
+  },
+  {
+   "foto": "quatro-motivos"
+  },
+  {
+   "anotar": "trocar o motivo depois: o 4 (colaborador não pegou) vira 1; o 1 vira 4"
+  },
+  {
+   "focar": "#v-separacao [data-nmot='691093'][data-l='3']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "tecla": "1"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*1000)/1000,'pal '+Math.round(p.sepPal*1000)/1000,'desc '+Math.round(p.puxIt*1000)/1000+'/'+Math.round(p.puxPal*1000)/1000]])))+' cel3='+((expDia(S.turno).L['3']||{}).sep||'')"
+  },
+  {
+   "focar": "#v-separacao [data-nmot='684563'][data-l='3']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "tecla": "4"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*1000)/1000,'pal '+Math.round(p.sepPal*1000)/1000,'desc '+Math.round(p.puxIt*1000)/1000+'/'+Math.round(p.puxPal*1000)/1000]])))+' cel3='+((expDia(S.turno).L['3']||{}).sep||'')"
+  },
+  {
+   "mostrar": "pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='RAMIRO').dg.map(x=>x.t+' = '+Math.round(x.v*1000)/1000).join(' || ')"
+  },
+  {
+   "anotar": "RAMIRO sem nenhum item sobrando na loja: 1222732 sai por falta e os juntos ficam só com a IRIS"
+  },
+  {
+   "focar": "#v-separacao [data-nsep='1222732'][data-l='3']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "tecla": "2"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "focar": "#v-separacao [data-sqi='u'][data-c='974335'][data-l='3'][data-n='RAMIRO']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "focar": "#v-separacao [data-sqi='u'][data-c='1120924'][data-l='3'][data-n='RAMIRO']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*1000)/1000,'pal '+Math.round(p.sepPal*1000)/1000,'desc '+Math.round(p.puxIt*1000)/1000+'/'+Math.round(p.puxPal*1000)/1000]])))+' cel3='+((expDia(S.turno).L['3']||{}).sep||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

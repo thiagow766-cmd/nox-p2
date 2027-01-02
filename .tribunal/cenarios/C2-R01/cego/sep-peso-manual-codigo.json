@@ -1,0 +1,73 @@
+{
+ "nome": "Item de peso novo entra nos codigos copiados",
+ "objetivo": "Item de peso sem codigo, lancado pelo teclado, nao pode virar codigo inventado na copia",
+ "tela": "#separacao",
+ "prep": [
+  "amostra"
+ ],
+ "passos": [
+  {
+   "focar": "#pesoAdd"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "BACON DEFUMADO PEDACO"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "40"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "JSON.stringify({filtro:$('sepLoja').value,barra:$('copLoja')&&$('copLoja').value,opcoes:[...($('copLoja')||{options:[]}).options].map(o=>o.value)})"
+  },
+  {
+   "focar": "#copLoja"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Copiar peso"
+    }
+   },
+   "max": 30
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "navigator.clipboard.readText()"
+  },
+  {
+   "conferir": {
+    "js": "(async()=>(await navigator.clipboard.readText()).split('\\n').every(c=>/^[0-9]+$/.test(c)))()"
+   },
+   "foto": "copiado"
+  }
+ ]
+}

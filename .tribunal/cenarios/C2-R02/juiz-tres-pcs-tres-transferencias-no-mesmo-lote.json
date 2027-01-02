@@ -1,0 +1,145 @@
+{
+ "nome": "Juiz: três PCs, três transferências no mesmo lote",
+ "objetivo": "F-589. Três PCs sem internet: um importa uma transferência e corrige o peso, outro importa outra, e o terceiro marca um pallet na chave antiga. Fica um lote só, com 530 kg e os dois pallets.",
+ "pcs": {
+  "sala": {},
+  "mesa": {},
+  "doca": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const L=linhasPeso().flatMap(g=>g.linhas);const k0=L[0].k,k1=L[1].k;S.peso[k0]={H:500,I:10,pal:[{o:'c',kg:20}],M:20};S.peso[k1]={H:91.5};S.fora=[{id:9001,loja:'3',prod:'QUEIJO',cod:'55',uncx:'',cx:10,un:'',dono:'cx'}];M.div=[{id:'dx1',dRec:'2026-12-13',nf:'123',loja:'3',cod:'77',prod:'ALCATRA',tipo:'Peso',status:'Aberta'}];M.medias={'555':{prod:'PICANHA',cheia:20,final:18,f:{}}};rendM();mudou();salvarJa();await _gravando;return L.length>3})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{window.__x=linhasPeso().flatMap(g=>g.linhas)[0];return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{window.__x=linhasPeso().flatMap(g=>g.linhas)[0];return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{window.__x=linhasPeso().flatMap(g=>g.linhas)[0];return true})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "mesa",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const x=linhasPeso().flatMap(g=>g.linhas).find(z=>z.cod===window.__x.cod&&z.loja===window.__x.loja);S.recs.push({pre:'1999999',orig:'5',dest:x.loja,cod:x.cod,gtin:'',prod:x.prod,qPed:30});_cache=null;location.hash='#peso';desenhar();mudou();const k=Object.keys(S.peso).find(k=>/1999999/.test(k));S.peso[k].H=530;mudou();salvarJa();await _gravando;return true})()",
+   "nota": "sala importa a 1999999 e corrige o bruto para 530"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{const x=linhasPeso().flatMap(g=>g.linhas).find(z=>z.cod===window.__x.cod&&z.loja===window.__x.loja);S.recs.push({pre:'1888888',orig:'5',dest:x.loja,cod:x.cod,gtin:'',prod:x.prod,qPed:30});_cache=null;location.hash='#peso';desenhar();mudou();salvarJa();await _gravando;return true})()",
+   "nota": "mesa importa a 1888888"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(async()=>{const o=S.peso[window.__x.k];o.pal=[{o:'c',kg:20},{o:'m',kg:25}];o.M=45;mudou();salvarJa();await _gravando;return true})()",
+   "nota": "doca marca mais um pallet"
+  },
+  {
+   "pc": "sala",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "mesa",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const o=window.__x,y=linhasPeso().flatMap(g=>g.linhas).find(z=>z.cod===o.cod&&z.loja===o.loja),K=Object.keys(S.peso).filter(k=>k.endsWith('|'+o.cod)&&/1335241|1999999|1888888/.test(k)),p=(y.pal||[]).map(z=>z.kg).join('+');return y.H===530&&y.M===45&&p==='20+25'&&K.length===1?true:'bruto '+y.H+', pallets '+p+', chaves '+K.join(' ; ')})()",
+   "espera": 8000
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const o=window.__x,y=linhasPeso().flatMap(g=>g.linhas).find(z=>z.cod===o.cod&&z.loja===o.loja),K=Object.keys(S.peso).filter(k=>k.endsWith('|'+o.cod)&&/1335241|1999999|1888888/.test(k)),p=(y.pal||[]).map(z=>z.kg).join('+');return y.H===530&&y.M===45&&p==='20+25'&&K.length===1?true:'bruto '+y.H+', pallets '+p+', chaves '+K.join(' ; ')})()",
+   "espera": 8000
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const o=window.__x,y=linhasPeso().flatMap(g=>g.linhas).find(z=>z.cod===o.cod&&z.loja===o.loja),K=Object.keys(S.peso).filter(k=>k.endsWith('|'+o.cod)&&/1335241|1999999|1888888/.test(k)),p=(y.pal||[]).map(z=>z.kg).join('+');return y.H===530&&y.M===45&&p==='20+25'&&K.length===1?true:'bruto '+y.H+', pallets '+p+', chaves '+K.join(' ; ')})()",
+   "espera": 8000
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

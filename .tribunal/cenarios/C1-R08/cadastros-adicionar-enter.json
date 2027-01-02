@@ -1,0 +1,63 @@
+{
+ "nome": "Cadastros: janela Adicionar tara, digitar direto e Enter duplo",
+ "objetivo": "A janela deveria abrir pronta para digitar o código",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "banco"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Adicionar tara"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "7998"
+  },
+  {
+   "mostrar": "JSON.stringify([document.activeElement.textContent, $('nC').value])"
+  },
+  {
+   "conferir": {
+    "js": "$('nC').value==='7998'"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "JSON.stringify([!$('modal').hidden])"
+  },
+  {
+   "tecla": "Escape",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "conferir": {
+    "js": "!M.banco['7998']"
+   }
+  },
+  {
+   "mostrar": "document.activeElement.id"
+  }
+ ]
+}

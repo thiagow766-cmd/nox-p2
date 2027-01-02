@@ -1,0 +1,149 @@
+{
+ "nome": "atac-painel-faltam-meia",
+ "objetivo": "Atacado de 6,5 cx com 6 que desceram: o alerta do Painel diz \"Faltam 0,5 cx\", com vírgula",
+ "tela": "#painel",
+ "prep": "vazio",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/Importar PDFs/.test(document.activeElement.innerText||document.activeElement.value||'')"
+   },
+   "max": 40
+  },
+  {
+   "arquivos": [
+    "cego/atac.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "445566"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.act==='ns'&&document.activeElement.dataset.l==='12'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "445566"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f==='desc'"
+   },
+   "max": 120
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify({desc:S.dec['445566'].desc,cx:itens(true).find(i=>i.cod==='445566').calc.cx,porLoja:itens(true).find(i=>i.cod==='445566').calc.porLoja,dif:(itens(true).find(i=>i.cod==='445566').calc.aviso||{}).dif})"
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-triagem article.it')].find(a=>/445566/.test(a.textContent)).innerText.replace(/\\s+/g,' ')"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "painel"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#painel'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "foto": "painel"
+  },
+  {
+   "mostrar": "$('v-painel').innerText.match(/Alertas[\\s\\S]{0,160}/)[0]"
+  },
+  {
+   "conferir": {
+    "js": "/Faltam 0,5 cx/.test($('v-painel').innerText)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "nome": "data-deixar-e-cancelar",
+ "objetivo": "Na pergunta, Esc não muda a data; Deixar em 17/12 muda a data e não leva nada (D-024; atalho: lançamentos feitos por código)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#triagem",
+ "prep": [
+  "amostra",
+  {
+   "nome": "turno em 17/12 com contagem, corte e Expedição digitada",
+   "js": "const E=expM();E.equipe=['ANA'];E.lojas=['1','2'];S.recs=[];S.dec={};S.turno='2026-12-17';S.turnoFixo=true;M.exp.dias={};const A=rendM().atual=rendNovo('traseiro');A.loja='1';A.quem='ANA';rendLancar(A);rendGuardar(A);const c=contDia('2026-12-17',true);c.lojas['1']={pal:5,quem:'ANA'};c.lojas['2']={pal:3};c.viagens[0][0]={cam:'ABC1D23',lojas:'1, 2'};expDia('2026-12-17',true).L['2']={fifo:'ANA 3',kg:500};c&&(M.contagem['2026-12-18']=JSON.parse(JSON.stringify(c)),M.contagem['2026-12-18'].lojas={'1':{pal:9,quem:'ANA'}},M.contagem['2026-12-18'].viagens[0][0]={cam:'',lojas:''});expDia('2026-12-18',true).L['2']={fifo:'ANA 7'};mudou();desenhar();$('turno').value=S.turno"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 150
+  },
+  {
+   "digitar": "12182026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#mbox",
+     "contem": "já tem: 9 paletes"
+    }
+   }
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "semJanela": true,
+    "js": "S.turno==='2026-12-17' && $('turno').value==='2026-12-17' && contTotais('2026-12-17').pal===8"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id!=='turno'"
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 150
+  },
+  {
+   "digitar": "12182026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Deixar em 17/12/2026"
+    }
+   },
+   "max": 3
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "JSON.stringify(['2026-12-17','2026-12-18'].map(d=>[d,contTotais(d).pal,Math.round(calcExp(expDia(d)||{L:{}}).T.kg*10)/10,((expDia(d)||{L:{}}).L['2']||{}).fifo||'',Object.keys((expDia(d)||{}).rend||{}).length]))"
+  },
+  {
+   "conferir": {
+    "js": "S.turno==='2026-12-18' && contTotais('2026-12-17').pal===8 && contTotais('2026-12-18').pal===9 && expDia('2026-12-17').L['2'].kg===500",
+    "semErros": true
+   }
+  }
+ ]
+}

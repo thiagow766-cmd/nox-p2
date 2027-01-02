@@ -1,0 +1,229 @@
+{
+ "nome": "Juiz: a doca no app publicado corrige a data com a internet lenta (dos cadastros por último), e os novos lançam no meio",
+ "objetivo": "F-569. A doca ainda está no app publicado e corrige a data de 14 para 15 com a internet lenta. A sala e a mesa, no app novo, lançam KG e paletes no meio. Tudo é do mesmo turno: tem de ficar no dia 15, uma vez só, também depois de a doca atualizar. A lentidão é forçada: 2 segundos por pedido e 5 a mais na gravação dos cadastros. Rodar com --velha publicada.",
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  },
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 101.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 2,
+   "campo": "kg",
+   "valor": 102.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 3,
+   "campo": "kg",
+   "valor": 103.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 14,
+   "loja": 2,
+   "valor": 7
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(((expDia('2026-12-14')||{}).L||{})[3]||{}).kg===103.5",
+   "nota": "a doca, no app publicado, viu os KG do dia 14"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "triagem"
+  },
+  {
+   "pc": "doca",
+   "faz": "focar",
+   "em": "#turno",
+   "nota": "chegar ao campo não é o que se testa"
+  },
+  {
+   "pc": "doca",
+   "faz": "digitar",
+   "texto": "12152026"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const f=window.nuvemSobe;if(typeof f!=='function')throw new Error('sem nuvemSobe');window.nuvemSobe=async function(a,k){if(k==='cad')await new Promise(r=>setTimeout(r,5000));return f.apply(this,arguments)};return true})()",
+   "nota": "a gravação dos cadastros da doca demora 5 segundos a mais"
+  },
+  {
+   "pc": "doca",
+   "faz": "rede",
+   "atraso": 2000,
+   "nota": "a internet da doca está lenta"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 8,
+   "campo": "kg",
+   "valor": 108.5
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 14,
+   "loja": 4,
+   "valor": 3
+  },
+  {
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "pc": "doca",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "S.turno==='2026-12-15'",
+   "nota": "a data foi corrigida no app publicado"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3500
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{const x=await window.__eq.por('exp|'+S.turno+'|9|kg',109.5);window.__lancei=S.turno;if(String(x.ficou)!=='109.5')throw new Error('não deixou lançar: '+JSON.stringify(x));return true})()",
+   "nota": "lança no meio, na data que está aberta nele"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const x=await window.__eq.por('cont|'+S.turno+'|5',5);window.__lancei=S.turno;if(String(x.ficou)!=='5')throw new Error('não deixou lançar: '+JSON.stringify(x));return true})()",
+   "nota": "lança no meio, na data que está aberta nele"
+  },
+  {
+   "faz": "esperar",
+   "ms": 13000
+  },
+  {
+   "pc": "doca",
+   "faz": "rede",
+   "normal": true
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "pc": "sala",
+   "espera": 12000,
+   "faz": "conferir",
+   "nota": "tudo num dia só, uma vez",
+   "js": "(()=>{const k=(d,l)=>(((expDia('2026-12-'+d)||{}).L||{})[l]||{}).kg||'-',c=(d,l)=>((((M.contagem||{})['2026-12-'+d]||{}).lojas||{})[l]||{}).pal||'-',D=(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu),x=[S.turno.slice(8),...['14','15'].map(d=>d+': '+[1,2,3,8,9].map(l=>k(d,l)).join(' ')+' pal '+[2,4,5].map(l=>c(d,l)).join(' '))].join(' | ');if(x!=='15 | 14: - - - - - pal - - - | 15: 101.5 102.5 103.5 108.5 109.5 pal 7 3 5')throw new Error(x+' | lançou no meio em '+window.__lancei+' | Conferir '+(document.getElementById('nuvPede').hidden?'escondido':'à vista')+' ['+D.join(' ; ')+'] | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+  },
+  {
+   "pc": "mesa",
+   "espera": 12000,
+   "faz": "conferir",
+   "nota": "tudo num dia só, uma vez",
+   "js": "(()=>{const k=(d,l)=>(((expDia('2026-12-'+d)||{}).L||{})[l]||{}).kg||'-',c=(d,l)=>((((M.contagem||{})['2026-12-'+d]||{}).lojas||{})[l]||{}).pal||'-',D=(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu),x=[S.turno.slice(8),...['14','15'].map(d=>d+': '+[1,2,3,8,9].map(l=>k(d,l)).join(' ')+' pal '+[2,4,5].map(l=>c(d,l)).join(' '))].join(' | ');if(x!=='15 | 14: - - - - - pal - - - | 15: 101.5 102.5 103.5 108.5 109.5 pal 7 3 5')throw new Error(x+' | lançou no meio em '+window.__lancei+' | Conferir '+(document.getElementById('nuvPede').hidden?'escondido':'à vista')+' ['+D.join(' ; ')+'] | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "fechar"
+  },
+  {
+   "pc": "doca",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "doca",
+   "faz": "abrir",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "nota": "depois de a doca atualizar",
+   "js": "(()=>{const k=(d,l)=>(((expDia('2026-12-'+d)||{}).L||{})[l]||{}).kg||'-',c=(d,l)=>((((M.contagem||{})['2026-12-'+d]||{}).lojas||{})[l]||{}).pal||'-',D=(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu),x=[S.turno.slice(8),...['14','15'].map(d=>d+': '+[1,2,3,8,9].map(l=>k(d,l)).join(' ')+' pal '+[2,4,5].map(l=>c(d,l)).join(' '))].join(' | ');if(x!=='15 | 14: - - - - - pal - - - | 15: 101.5 102.5 103.5 108.5 109.5 pal 7 3 5')throw new Error(x+' | lançou no meio em '+window.__lancei+' | Conferir '+(document.getElementById('nuvPede').hidden?'escondido':'à vista')+' ['+D.join(' ; ')+'] | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "nota": "depois de a doca atualizar",
+   "js": "(()=>{const k=(d,l)=>(((expDia('2026-12-'+d)||{}).L||{})[l]||{}).kg||'-',c=(d,l)=>((((M.contagem||{})['2026-12-'+d]||{}).lojas||{})[l]||{}).pal||'-',D=(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu),x=[S.turno.slice(8),...['14','15'].map(d=>d+': '+[1,2,3,8,9].map(l=>k(d,l)).join(' ')+' pal '+[2,4,5].map(l=>c(d,l)).join(' '))].join(' | ');if(x!=='15 | 14: - - - - - pal - - - | 15: 101.5 102.5 103.5 108.5 109.5 pal 7 3 5')throw new Error(x+' | lançou no meio em '+window.__lancei+' | Conferir '+(document.getElementById('nuvPede').hidden?'escondido':'à vista')+' ['+D.join(' ; ')+'] | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "nota": "depois de a doca atualizar",
+   "js": "(()=>{const k=(d,l)=>(((expDia('2026-12-'+d)||{}).L||{})[l]||{}).kg||'-',c=(d,l)=>((((M.contagem||{})['2026-12-'+d]||{}).lojas||{})[l]||{}).pal||'-',D=(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu),x=[S.turno.slice(8),...['14','15'].map(d=>d+': '+[1,2,3,8,9].map(l=>k(d,l)).join(' ')+' pal '+[2,4,5].map(l=>c(d,l)).join(' '))].join(' | ');if(x!=='15 | 14: - - - - - pal - - - | 15: 101.5 102.5 103.5 108.5 109.5 pal 7 3 5')throw new Error(x+' | lançou no meio em '+window.__lancei+' | Conferir '+(document.getElementById('nuvPede').hidden?'escondido':'à vista')+' ['+D.join(' ; ')+'] | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

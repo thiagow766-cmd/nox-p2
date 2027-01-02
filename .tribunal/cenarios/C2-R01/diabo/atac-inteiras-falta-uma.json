@@ -1,0 +1,132 @@
+{
+ "nome": "Diabo: atacado só com caixas inteiras e uma caixa a menos",
+ "objetivo": "Pedido de atacado de 2 cx (loja 3) e 3 cx (loja 7), ninguém pediu meia caixa; desceram 4: a divisão não pode mandar meia caixa para loja nenhuma",
+ "tela": "#painel",
+ "prep": "vazio",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "label[for=\"arq\"]"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "../cego/atac-ling.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2000
+  },
+  {
+   "mostrar": "JSON.stringify(itens(true).map(i=>[i.cod,i.prod.slice(0,18),i.total,i.lojas,i.calc.porLoja]))"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "529433"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f==='desc'"
+   },
+   "max": 120
+  },
+  {
+   "digitar": "4"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "foto": "triagem"
+  },
+  {
+   "mostrar": "JSON.stringify(itens(true).find(i=>i.cod==='529433').calc.porLoja)"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "foto": "separacao"
+  },
+  {
+   "mostrar": "$('v-separacao').innerText.match(/Atacado[\\s\\S]{0,300}/i)?.[0].replace(/\\s+/g,' ')"
+  },
+  {
+   "mostrar": "JSON.stringify(dadosSeparacao().map(g=>[g.loja,g.totAt]))"
+  },
+  {
+   "conferir": {
+    "js": "Object.values(itens(true).find(i=>i.cod==='529433').calc.porLoja).every(Number.isInteger)"
+   }
+  },
+  {
+   "conferir": {
+    "js": "Object.values(itens(true).find(i=>i.cod==='529433').calc.porLoja).reduce((a,b)=>a+b,0)===4"
+   }
+  }
+ ]
+}

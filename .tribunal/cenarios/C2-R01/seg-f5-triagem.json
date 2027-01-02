@@ -1,0 +1,62 @@
+{
+ "nome": "F5 com as caixas que desceram ainda no campo",
+ "objetivo": "Triagem: 100 digitado nas caixas que desceram, sem Tab, e F5: fica gravado.",
+ "tela": "#triagem",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#tabs button[data-tab='pend']"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#tabs button[data-act='abrirTodos']"
+    }
+   },
+   "max": 12
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#list article[data-it='529433'] input[data-f='caixas']"
+    }
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "100"
+  },
+  {
+   "tecla": "F5"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "JSON.stringify(S.dec['529433'])"
+  },
+  {
+   "conferir": {
+    "js": "S.dec['529433'].caixas === 100",
+    "semErros": true
+   }
+  }
+ ]
+}

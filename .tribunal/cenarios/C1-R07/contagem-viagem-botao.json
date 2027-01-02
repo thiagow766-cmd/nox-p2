@@ -1,0 +1,41 @@
+{
+ "nome": "Contagem: + Caminhão pelo teclado leva ao caminhão novo",
+ "objetivo": "Enter em + Caminhão põe o foco no campo novo.",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-ctaddc=\"0\"]"
+    }
+   },
+   "max": 140
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,140)"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "[data-ctc=\"0.5\"]"
+    }
+   }
+  }
+ ]
+}

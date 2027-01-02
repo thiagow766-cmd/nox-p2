@@ -1,0 +1,74 @@
+{
+ "nome": "Outro PC corrige a data do turno enquanto este lança peso",
+ "objetivo": "O peso vai junto para o dia certo, nos dois PCs (D-024). Não é perda.",
+ "inicio": "2026-12-14T21:00:00-03:00",
+ "pcs": {
+  "trabalho": {},
+  "casa": {}
+ },
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "casa",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 2
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "js": "(S.turno='2026-12-15',S.turnoFixo=true,mudou(),salvarJa(),true)"
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 3
+  },
+  {
+   "pc": "casa",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "js": "S.turno==='2026-12-15' && !!(S.peso.L2||{}).H && !!(S.peso.L3||{}).H"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

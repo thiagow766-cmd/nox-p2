@@ -1,0 +1,54 @@
+{
+ "nome": "Pesagem: Enter no ultimo lote da ultima loja e continuar digitando",
+ "objetivo": "No ultimo lote do dia, depois de Enter, o numero digitado a seguir nao pode grudar no peso gravado",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pesoLoja"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "(()=>{const L=[...document.querySelectorAll('#v-peso input[data-col=\"H\"]')];return document.activeElement===L[L.length-1]})()"
+   },
+   "max": 400
+  },
+  {
+   "digitar": "298"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "mostrar": "(document.activeElement.tagName+' '+(document.activeElement.dataset.pk||document.activeElement.dataset.pext||document.activeElement.dataset.pns||document.activeElement.id||'')+' '+(document.activeElement.dataset.col||'')+' \"'+(document.activeElement.value||document.activeElement.textContent||'').trim().slice(0,40)+'\"')"
+  },
+  {
+   "digitar": "15"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso)"
+  },
+  {
+   "conferir": {
+    "js": "Object.values(S.peso).every(o=>o.H===298||o.H===15)"
+   }
+  }
+ ],
+ "tela": "#peso"
+}

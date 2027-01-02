@@ -1,0 +1,290 @@
+{
+ "nome": "emp-fora-da-pre-conferido",
+ "objetivo": "Item fora da pré lançado pelo teclado (5 caixas): marcar Conferido, editar para 7 caixas desmarca; salvar sem mudar nada não desmarca; e o \"Conferidos: x de y\", o menu e o Painel não podem dizer tudo conferido com ele sem marca",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='foraAdd'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "PRESUNTO COZIDO FATIADO"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "445120"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.emp==='F_445120'"
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "(document.querySelector('[data-emp=\"F_445120\"]').closest('tr').innerText.replace(/\\s+/g,' ')+' ['+(document.querySelector('[data-emp=\"F_445120\"]').checked?'CONFERIDO':'sem marca')+']')"
+  },
+  {
+   "conferir": {
+    "js": "document.querySelector('[data-emp=\"F_445120\"]').checked"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.fedit!==undefined"
+   },
+   "max": 200
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='fUn'"
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "(document.querySelector('[data-emp=\"F_445120\"]').closest('tr').innerText.replace(/\\s+/g,' ')+' ['+(document.querySelector('[data-emp=\"F_445120\"]').checked?'CONFERIDO':'sem marca')+']')"
+  },
+  {
+   "conferir": {
+    "js": "document.querySelector('[data-emp=\"F_445120\"]').checked"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.fedit!==undefined"
+   },
+   "max": 200
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='fCx'"
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "(document.querySelector('[data-emp=\"F_445120\"]').closest('tr').innerText.replace(/\\s+/g,' ')+' ['+(document.querySelector('[data-emp=\"F_445120\"]').checked?'CONFERIDO':'sem marca')+']')"
+  },
+  {
+   "conferir": {
+    "js": "!document.querySelector('[data-emp=\"F_445120\"]').checked"
+   }
+  },
+  {
+   "js": "itens().forEach(i=>{if(i.tipo==='unidade'||i.tipo==='peso'){S.emp[i.cod]=1;S.empQ[i.cod]=empSig(i)}});mudou();desenhar()",
+   "nome": "preparo: marca os 13 produtos da pré"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "foto": "13-de-13"
+  },
+  {
+   "mostrar": "JSON.stringify({menu:$('nEmp').textContent,tela:($('v-empilhador').innerText.match(/Conferidos[^\\n]*/)||[''])[0],painel:painel().passos[2].det,folha:FOLHAS.emp.fazer().blocos.flatMap(b=>b.rows).filter(r=>(r.c||r).some(x=>x==='OK')).length,caixinhas:[...document.querySelectorAll('#v-empilhador [data-emp]')].filter(c=>c.checked).length})"
+  },
+  {
+   "mostrar": "JSON.stringify(painel().passos[2])"
+  },
+  {
+   "conferir": {
+    "js": "!(painel().passos[2].ok&&!document.querySelector('[data-emp=\"F_445120\"]').checked)"
+   }
+  }
+ ]
+}

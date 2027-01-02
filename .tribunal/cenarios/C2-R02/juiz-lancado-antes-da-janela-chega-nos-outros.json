@@ -1,0 +1,102 @@
+{
+ "nome": "Juiz: o que a sala lançou antes de abrir a janela chega na mesa quando ela fecha",
+ "objetivo": "F-594. A sala pesa um lote e abre uma janela na mesma hora em que chega uma mudança da mesa. Com a janela aberta, a sala não recebe nem manda: é limite aceito. O que não pode é ficar sem aviso ou se perder: em 20 s a faixa diz que o lançado neste PC também espera, e em até 10 s depois de fechar o lote chega na mesa e a mudança da mesa entra na sala.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const L=linhasPeso().flatMap(g=>g.linhas);const k0=L[0].k,k1=L[1].k;S.peso[k0]={H:500,I:10,pal:[{o:'c',kg:20}],M:20};S.peso[k1]={H:91.5};S.fora=[{id:9001,loja:'3',prod:'QUEIJO',cod:'55',uncx:'',cx:10,un:'',dono:'cx'}];M.div=[{id:'dx1',dRec:'2026-12-13',nf:'123',loja:'3',cod:'77',prod:'ALCATRA',tipo:'Peso',status:'Aberta'}];M.medias={'555':{prod:'PICANHA',cheia:20,final:18,f:{}}};rendM();mudou();salvarJa();await _gravando;return L.length>3})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{S.resp='MESA';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa muda outra coisa"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{S.peso[linhasPeso().flatMap(g=>g.linhas)[2].k]={H:77.5,I:3};mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a sala pesa um lote"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{editarPal(linhasPeso().flatMap(g=>g.linhas)[0].k);return !document.getElementById('modal').hidden})()",
+   "nota": "e abre a janela dos pallets em seguida"
+  },
+  {
+   "faz": "esperar",
+   "ms": 25000,
+   "nota": "a janela fica aberta 25 s"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const m=document.getElementById('modal'),t=getComputedStyle(document.getElementById('mbox'),'::after').content;return !m.hidden&&m.dataset.espera==='1'&&/o que você lançou vai para os outros PCs, quando você fechar esta janela/.test(t)?true:'faixa: '+t})()",
+   "nota": "a faixa avisa que o lançado neste PC também espera"
+  },
+  {
+   "pc": "sala",
+   "faz": "foto",
+   "nome": "faixa"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Escape",
+   "nota": "fecha a janela"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.getElementById('modal').hidden"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(S.peso[linhasPeso().flatMap(g=>g.linhas)[2].k]||{}).H===77.5?true:'a mesa ainda não recebeu o lote da sala'",
+   "espera": 10000,
+   "nota": "em até 10 s depois de fechar, o lote chega na mesa"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "S.resp==='MESA'?true:'a mudança da mesa não entrou: '+S.resp",
+   "espera": 10000,
+   "nota": "e a mudança da mesa entra na sala"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

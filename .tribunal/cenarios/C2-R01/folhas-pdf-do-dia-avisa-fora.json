@@ -1,0 +1,40 @@
+{
+ "nome": "folhas-pdf-do-dia-avisa-fora",
+ "objetivo": "F-148: o PDF do dia baixa normalmente e o aviso diz o que ficou de fora",
+ "relogio": "2026-12-27T23:40:00",
+ "tela": "#folhas",
+ "soTeclado": true,
+ "prep": [
+  "amostra"
+ ],
+ "passos": [
+  {
+   "esperar": 800
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixarDia"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "Ficou de fora: 1 sem classificar"
+    }
+   }
+  },
+  {
+   "foto": "dia"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

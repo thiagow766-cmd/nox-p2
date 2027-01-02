@@ -1,0 +1,74 @@
+{
+ "nome": "Cadastros: importar planilha com a aba Banco de tara só com cabeçalho",
+ "objetivo": "Não pode zerar o banco de tara sem perguntar",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "banco"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Backup e importação"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Escolher a planilha"
+    }
+   },
+   "max": 90
+  },
+  {
+   "js": "window._n=Object.keys(M.banco).length",
+   "nome": "contar produtos"
+  },
+  {
+   "arquivos": [
+    "cadastros-planilha-vazia.xlsx"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "JSON.stringify([!$('modal').hidden, _n, Object.keys(M.banco).length, document.activeElement.textContent.slice(0,30)])"
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden || Object.keys(M.banco).length>0"
+   },
+   "fotoDepois": "vazio"
+  },
+  {
+   "esperar": 1000
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "mostrar": "Object.keys(M.banco).length"
+  }
+ ]
+}

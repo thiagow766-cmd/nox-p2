@@ -1,0 +1,74 @@
+{
+ "nome": "diabo-usar-em-edicao",
+ "objetivo": "Editando uma divergência, Usar e digitar o Recebido troca o valor (não gruda no antigo).",
+ "tela": "#divergencias",
+ "prep": [
+  "amostra",
+  {
+   "js": "const l=(t,lj,c,p,f,u,e)=>[t,'','','',lj,'',c,p,'',f,u,'',e];M.cp=(M.cp||[]).concat([l('22/12/2026','21','1001','PATINHO BOVINO KG','Friboi','kg',312.5),l('23/12/2026','21','1001','PATINHO BOVINO KG','Friboi','kg',298.4),l('23/12/2026','21','2002','ARROZ EMPORIO SAO JOAO 2KG','Camil','un',120),l('23/12/2026','8','3003','PETIT SUISSE 320G','Danone','un',48)]);salvarJa();desenhar();M.div=[{\"id\": \"d1\", \"dRec\": \"2026-12-24\", \"nf\": \"632104\", \"loja\": \"21\", \"cod\": \"1001\", \"prod\": \"PATINHO BOVINO KG\", \"tipo\": \"Peso\", \"env\": 298.4, \"rec\": 290, \"status\": \"Aberta\", \"turno\": \"2026-12-23\", \"un\": \"kg\", \"forn\": \"Friboi\"}, {\"id\": \"d2\", \"dRec\": \"2026-12-24\", \"nf\": \"632200\", \"loja\": \"8\", \"cod\": \"3003\", \"prod\": \"PETIT SUISSE 320G\", \"tipo\": \"Não recebido\", \"env\": 48, \"rec\": \"\", \"status\": \"Aberta\", \"turno\": \"2026-12-23\", \"un\": \"un\", \"forn\": \"Danone\"}, {\"id\": \"d3\", \"dRec\": \"2026-11-30\", \"nf\": \"631900\", \"loja\": \"21\", \"cod\": \"2002\", \"prod\": \"ARROZ EMPORIO 2KG\", \"tipo\": \"Avaria\", \"env\": 120, \"rec\": 118, \"status\": \"Aceita — erro do CD\", \"turno\": \"2026-11-28\", \"un\": \"un\", \"forn\": \"Camil\"}];salvarJa();desenhar();divBadge();",
+   "nome": "dados de partida"
+  }
+ ],
+ "relogio": "2026-12-24T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "tr[data-dv=\"d1\"]"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Divergência"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#dvPuxa [data-pxi=\"0\"]"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "document.activeElement.dataset.df+' val='+document.activeElement.value+' sel '+document.activeElement.selectionStart+'-'+document.activeElement.selectionEnd"
+  },
+  {
+   "digitar": "285"
+  },
+  {
+   "mostrar": "document.querySelector('[data-df=\"rec\"]').value"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#mbox [data-mb=\"0\"]"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "JSON.stringify(M.div.map(x=>[x.id,x.rec,x.env,x.status,x.sep,x.conf,x.resolvido,x.turno,x.forn]))"
+  },
+  {
+   "conferir": {
+    "js": "M.div.find(x=>x.id==='d1').rec===285",
+    "semErros": true
+   }
+  }
+ ]
+}

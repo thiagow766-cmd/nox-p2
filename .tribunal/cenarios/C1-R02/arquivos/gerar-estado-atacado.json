@@ -1,0 +1,9 @@
+{
+  "nome": "preparo: pedido de exemplo + 1 pedido de atacado (para o reconhecimento da C1-R02)",
+  "prep": ["amostra", { "js": "(() => { atacImportar({ pedido: '4518832', forn: 'DISTRIBUIDORA TESTE ATACADO LTDA', emissao: '17/12/2026', nomes: { '1': 'LOJA 1', '2': 'LOJA 2', '3': 'LOJA 3', '6': 'LOJA 6', '12': 'LOJA 12', '20': 'LOJA 20' }, problemas: [], prods: [ { prod: 'ACHOCOLATADO EM PO 400G', emb: '12 UN', ref: 'AC400', plu: '7890000000011', totalPdf: 23, pdf: { '1': 5, '2': 3, '3': 4, '6': 2, '12': 6, '20': 3 } }, { prod: 'OLEO DE SOJA 900ML', emb: '20 UN', ref: 'OS900', plu: '7890000000028', totalPdf: 30, pdf: { '1': 10, '3': 8, '12': 7, '20': 5 } }, { prod: 'LEITE CONDENSADO 395G', emb: '27 UN', ref: 'LC395', plu: '7890000000035', totalPdf: 12, pdf: { '2': 4, '6': 4, '20': 4 } } ] }, 'pedido-atacado-4518832.pdf'); desenhar(); })()", "nome": "pedido de atacado 4518832 com 3 produtos e 6 lojas" }],
+  "bibliotecas": false,
+  "passos": [
+    { "mostrar": "Object.keys(S.atac).join(',') + ' · linhas de atacado: ' + S.recs.filter(r => r.atac).length + ' · total de linhas: ' + S.recs.length" },
+    { "salvarEstado": "estado-atacado" }
+  ]
+}

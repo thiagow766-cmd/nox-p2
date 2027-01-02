@@ -1,0 +1,52 @@
+{
+ "nome": "Pallets 3D: legenda ao lado sem tampar o desenho",
+ "objetivo": "",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pallets"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#pallets'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.p!==undefined"
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "foto": "legenda"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const c=document.querySelector('#stage canvas').getBoundingClientRect(), s=document.getElementById('stage').getBoundingClientRect(); return document.getElementById('stage').classList.contains('comLeg') && c.width<s.width-280})()"
+   }
+  }
+ ]
+}

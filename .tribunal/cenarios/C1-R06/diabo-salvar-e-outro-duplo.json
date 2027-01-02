@@ -1,0 +1,79 @@
+{
+ "nome": "diabo-salvar-e-outro-duplo",
+ "objetivo": "Enter duas vezes em Salvar e lançar outro produto (o botão que o T-217 diz testar e não aperta) não grava duas.",
+ "tela": "#divergencias",
+ "prep": [
+  "amostra",
+  {
+   "js": "const l=(t,lj,c,p,f,u,e)=>[t,'','','',lj,'',c,p,'',f,u,'',e];M.cp=(M.cp||[]).concat([l('22/12/2026','21','1001','PATINHO BOVINO KG','Friboi','kg',312.5),l('23/12/2026','21','1001','PATINHO BOVINO KG','Friboi','kg',298.4),l('23/12/2026','21','2002','ARROZ EMPORIO SAO JOAO 2KG','Camil','un',120),l('23/12/2026','8','3003','PETIT SUISSE 320G','Danone','un',48)]);salvarJa();desenhar();",
+   "nome": "dados de partida"
+  }
+ ],
+ "relogio": "2026-12-24T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#dvNova"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "700100"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "21"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-df=\"prod\"]"
+    }
+   },
+   "max": 80
+  },
+  {
+   "digitar": "PATINHO"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "'janela aberta: '+!document.getElementById('modal').hidden+' registros '+(M.div||[]).length"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#mbox [data-mb=\"1\"]"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "mostrar": "'janela aberta: '+!document.getElementById('modal').hidden+' registros '+(M.div||[]).length"
+  },
+  {
+   "mostrar": "JSON.stringify(M.div.map(x=>[x.nf,x.loja,x.prod,x.env,x.rec]))+' foco '+(document.activeElement.dataset.df||document.activeElement.textContent.slice(0,30))",
+   "conferir": {
+    "js": "M.div.length===1",
+    "semErros": true
+   }
+  }
+ ]
+}

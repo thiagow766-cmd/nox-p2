@@ -1,0 +1,182 @@
+{
+ "nome": "Juiz: a equipe corrige um peso, outro PC velho grava na nuvem, e a doca atualiza com mais lançamentos",
+ "objetivo": "Caminho sem retrato igual: a sala (app novo) corrige a loja 1 de 104,5 para 140,5, a mesa (publicado) grava depois, e a doca, sem internet no app publicado, lança cinco pesos sem saber da correção. A correção tem de valer ou aparecer em Conferir. Rodar com --velha publicada.",
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  },
+  "mesa": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 104.5
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "espera": 12000,
+   "js": "(async()=>{await nuvemPuxar();await new Promise(r=>setTimeout(r,600));return S.peso.L1&&S.peso.L1.H===104.5})()",
+   "nota": "a doca velha viu a loja 1 em 104,5"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "espera": 12000,
+   "js": "(async()=>{await nuvemPuxar();await new Promise(r=>setTimeout(r,600));return S.peso.L1&&S.peso.L1.H===104.5})()",
+   "nota": "a mesa velha também"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 140.5,
+   "nota": "a sala corrige"
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 6,
+   "valor": 106.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 11,
+   "valor": 211.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 12,
+   "valor": 212.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 13,
+   "valor": 213.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 14,
+   "valor": 214.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 15,
+   "valor": 215.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "doca",
+   "faz": "fechar"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "pc": "doca",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "doca",
+   "faz": "abrir",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const F=[],h=l=>(S.peso['L'+l]||{}).H,D=(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu),b=!document.getElementById('nuvPede').hidden;if(h(6)!==106.5)F.push('loja 6 '+h(6));if(h(11)!==211.5)F.push('loja 11 '+h(11));if(h(12)!==212.5)F.push('loja 12 '+h(12));if(h(13)!==213.5)F.push('loja 13 '+h(13));if(h(14)!==214.5)F.push('loja 14 '+h(14));if(h(15)!==215.5)F.push('loja 15 '+h(15));if(h(1)!==140.5&&!(b&&D.some(x=>/140,5/.test(x))))F.push('a correção de 140,5 sumiu: loja 1 '+h(1)+', Conferir '+(b?'à vista':'escondido')+' ['+D.join(' ; ')+']');if(F.length)throw new Error(F.join(' ; ')+' | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()",
+   "nota": "a correção vale, ou está em Conferir"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const F=[],h=l=>(S.peso['L'+l]||{}).H,D=(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu),b=!document.getElementById('nuvPede').hidden;if(h(6)!==106.5)F.push('loja 6 '+h(6));if(h(11)!==211.5)F.push('loja 11 '+h(11));if(h(12)!==212.5)F.push('loja 12 '+h(12));if(h(13)!==213.5)F.push('loja 13 '+h(13));if(h(14)!==214.5)F.push('loja 14 '+h(14));if(h(15)!==215.5)F.push('loja 15 '+h(15));if(h(1)!==140.5&&!(b&&D.some(x=>/140,5/.test(x))))F.push('a correção de 140,5 sumiu: loja 1 '+h(1)+', Conferir '+(b?'à vista':'escondido')+' ['+D.join(' ; ')+']');if(F.length)throw new Error(F.join(' ; ')+' | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "atualizarApp"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const F=[],h=l=>(S.peso['L'+l]||{}).H,D=(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu),b=!document.getElementById('nuvPede').hidden;if(h(6)!==106.5)F.push('loja 6 '+h(6));if(h(11)!==211.5)F.push('loja 11 '+h(11));if(h(12)!==212.5)F.push('loja 12 '+h(12));if(h(13)!==213.5)F.push('loja 13 '+h(13));if(h(14)!==214.5)F.push('loja 14 '+h(14));if(h(15)!==215.5)F.push('loja 15 '+h(15));if(h(1)!==140.5&&!(b&&D.some(x=>/140,5/.test(x))))F.push('a correção de 140,5 sumiu: loja 1 '+h(1)+', Conferir '+(b?'à vista':'escondido')+' ['+D.join(' ; ')+']');if(F.length)throw new Error(F.join(' ; ')+' | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()",
+   "nota": "depois de a mesa também atualizar"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

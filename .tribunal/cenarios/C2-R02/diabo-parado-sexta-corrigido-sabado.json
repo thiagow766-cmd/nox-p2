@@ -1,0 +1,190 @@
+{
+ "nome": "Diabo: PC parado na sexta, a chefe corrige no sábado, e o PC é o primeiro a lançar na segunda, sem internet",
+ "objetivo": "F-535: na primeira troca vale quem tem MAIS DIAS. Se a equipe só corrigiu (sem dia novo), o PC parado que lançou UMA loja tem mais dias e os valores velhos dele ganham. A correção do sábado tem de ficar, ou alguém tem de ver o que voltou. Rodar com --velha publicada.",
+ "inicio": "2026-12-18T20:00:00-03:00",
+ "equipe": [
+  "TOBIAS",
+  "ROGERIO",
+  "KLEBER",
+  "CAMILO",
+  "ODAIR"
+ ],
+ "pcs": {
+  "sala": {
+   "versao": "velha"
+  },
+  "doca": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "ODAIR",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 18
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 17,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 1200
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 17,
+   "loja": 1,
+   "campo": "sep",
+   "valor": "KLEBER"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 17,
+   "loja": 1,
+   "valor": 5
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "ODAIR"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3500
+  },
+  {
+   "pc": "doca",
+   "faz": "fechar",
+   "nota": "sexta à noite: a doca é desligada"
+  },
+  {
+   "pc": "sala",
+   "faz": "atualizarApp"
+  },
+  {
+   "faz": "passar",
+   "horas": 16
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 17,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 2100,
+   "nota": "sábado: a CHEFE corrige o dia 17 (kg, separador e paletes)"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 17,
+   "loja": 1,
+   "campo": "sep",
+   "valor": "CAMILO"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 17,
+   "loja": 1,
+   "valor": 8
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "passar",
+   "horas": 56,
+   "nota": "segunda 21, 20h"
+  },
+  {
+   "pc": "doca",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "doca",
+   "faz": "abrir",
+   "quem": "ODAIR"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 21,
+   "loja": 10,
+   "valor": 7,
+   "nota": "uma loja só, antes de todo mundo"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const L=M.exp.dias['2026-12-17'].L['1'],p=M.contagem['2026-12-17'].lojas['1'].pal,v=[L.kg,L.sep,p].join(' / ');if(v!=='2100 / CAMILO / 8')throw new Error('NA SALA O DIA 17 VOLTOU PARA '+v+'. BOTÃO CONFERIR: '+(document.getElementById('nuvPede').hidden?'escondido':'na tela')+'. AVISOS: '+window.__avisos.slice(-2).join(' // '));return true})()",
+   "nota": "a correção do sábado continua"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const L=M.exp.dias['2026-12-17'].L['1'],p=M.contagem['2026-12-17'].lojas['1'].pal,v=[L.kg,L.sep,p].join(' / ');if(v!=='2100 / CAMILO / 8')throw new Error('NA DOCA O DIA 17 É '+v+'. AVISOS: '+window.__avisos.slice(-2).join(' // '));return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const a=window.__avisos.join(' // ');if(!/Juntei/.test(a))throw new Error('A DOCA NÃO AVISOU: '+a);return true})()",
+   "nota": "a doca, que trouxe os valores velhos, avisa?"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "M.exp.dias['2026-12-21']===undefined||String(M.contagem['2026-12-21'].lojas['10'].pal)==='7'",
+   "nota": "a correção ficou, então não há o que avisar; e a loja lançada pelo PC parado chegou"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

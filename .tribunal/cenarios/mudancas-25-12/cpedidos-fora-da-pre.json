@@ -1,0 +1,11 @@
+{
+  "nome": "Controle de pedidos: item fora da pré em linha própria",
+  "objetivo": "O item forçado aparece com 'Fora da pré', sem somar no produto, sem contar nas análises nem no fora do padrão",
+  "tela": "#cpedidos",
+  "prep": ["amostra", {"js": "(()=>{ const i=itens().find(x=>x.tipo==='unidade'); window.__c=i.cod; window.__l=ordL(i.lojas)[0]; S.fora=[{id:1,loja:__l,cod:i.cod,gtin:i.gtin,prod:i.prod,uncx:12,cx:1,un:12}]; mudou(); })()", "nome": "força 12 unidades fora da pré"}],
+  "passos": [
+    {"esperar": 500},
+    {"conferir": {"js": "(()=>{ const L=linhasControleDia(), f=L.filter(r=>r[8]==='Fora da pré'), n=L.filter(r=>r[4]===__l&&r[6]===__c&&r[8]!=='Fora da pré'); return f.length===1 && f[0][4]===__l && f[0][12]===12 && f[0][11]==='' && n.length===1; })()"}},
+    {"conferir": {"js": "(()=>{ const r=cpEnviar(); const A=cpAnalises(M.cp); const f=M.cp.find(r=>r[8]==='Fora da pré'); return !!f && f[16]==='' && !!A; })()"}}
+  ]
+}

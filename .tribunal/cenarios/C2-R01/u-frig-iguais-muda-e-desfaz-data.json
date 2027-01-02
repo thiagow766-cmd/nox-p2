@@ -1,0 +1,290 @@
+{
+ "nome": "u-frig-iguais-muda-e-desfaz-data",
+ "objetivo": "Duas linhas iguais do próprio turno juntadas, uma corrigida, e a data desfeita: nenhuma linha some",
+ "tela": "#triagem",
+ "relogio": "2026-12-19T02:40:00Z",
+ "prep": [
+  "amostra",
+  {
+   "nome": "estado de partida",
+   "js": "const E=expM();E.equipe=['ANA','BIA'];E.lojas=['1','2'];S.recs=[];S.dec={};S.turno='2026-12-17';S.turnoFixo=true;M.exp.dias={};M.contagem={};const c=contDia('2026-12-17',true),e=contDia('2026-12-18',true);c.fech=[{\"nome\":\"BIA\",\"reb\":5,\"cont\":\"\",\"pux\":\"\"}];contDia('2026-12-19',true).fech=[{\"nome\":\"ANA\",\"reb\":2,\"cont\":\"\",\"pux\":\"\"}];M.contagem['2026-12-18']={lojas:{},viagens:[],fech:[]};contDia('2026-12-18',true);mudou();desenhar();$('turno').value=S.turno"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id!=='turno'"
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 250
+  },
+  {
+   "digitar": "12192026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden"
+   }
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "conferir": {
+    "js": "/Deixar/.test(document.activeElement.textContent)"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "contagem"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "telaAtual==='contagem'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ctAddF"
+    }
+   },
+   "max": 220
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.matches('[data-cff=\"1.nome\"]')"
+   }
+  },
+  {
+   "digitar": "BIA"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "((M.contagem['2026-12-19']||{}).fech||[]).map(f=>f.nome+' '+f.reb).join()==='ANA 2,BIA 5'"
+   }
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "telaAtual==='triagem'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id!=='turno'"
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 250
+  },
+  {
+   "digitar": "12172026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "'levou a BIA 5 de 19 para 17: turno '+S.turno.slice(8)+' · '+['17','18','19'].map(d=>{const c=(M.contagem||{})['2026-12-'+d]||{};return d+': '+[(c.viagens||[]).map((v,k)=>v.filter(z=>z.cam).map(z=>(k+1)+'ª='+z.cam).join(' ')).filter(Boolean).join(' '),(c.fech||[]).filter(f=>f.nome).map(f=>f.nome+' '+f.reb).join(' + '),Object.entries(c.lojas||{}).filter(([l,o])=>o.pal).map(([l,o])=>'loja '+l+'='+o.pal).join(' ')].filter(Boolean).join(', ')}).join(' | ')+' · janela='+($('modal').hidden?'nenhuma':$('mbox').innerText.replace(/\\s+/g,' ').slice(0,200))+' · aviso='+($('toast').hidden?'':$('toast').textContent.slice(0,220))"
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "contagem"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "telaAtual==='contagem'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-contagem [data-cff=\"0.reb\"]"
+    }
+   },
+   "max": 220
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "((M.contagem['2026-12-17']||{}).fech||[]).map(f=>f.nome+' '+f.reb).join()==='BIA 6'"
+   }
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "telaAtual==='triagem'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "!/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)"
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "'Ctrl+Z da data: turno '+S.turno.slice(8)+' · '+['17','18','19'].map(d=>{const c=(M.contagem||{})['2026-12-'+d]||{};return d+': '+[(c.viagens||[]).map((v,k)=>v.filter(z=>z.cam).map(z=>(k+1)+'ª='+z.cam).join(' ')).filter(Boolean).join(' '),(c.fech||[]).filter(f=>f.nome).map(f=>f.nome+' '+f.reb).join(' + '),Object.entries(c.lojas||{}).filter(([l,o])=>o.pal).map(([l,o])=>'loja '+l+'='+o.pal).join(' ')].filter(Boolean).join(', ')}).join(' | ')+' · janela='+($('modal').hidden?'nenhuma':$('mbox').innerText.replace(/\\s+/g,' ').slice(0,200))+' · aviso='+($('toast').hidden?'':$('toast').textContent.slice(0,220))"
+  },
+  {
+   "conferir": {
+    "js": "S.turno==='2026-12-19'&&['17','19'].reduce((n,d)=>n+((M.contagem['2026-12-'+d]||{}).fech||[]).filter(f=>f.nome==='BIA').length,0)===2",
+    "nome": "eram duas linhas da BIA: continuam duas"
+   }
+  },
+  {
+   "conferir": {
+    "js": "((M.contagem['2026-12-17']||{}).fech||[]).map(f=>f.nome+' '+f.reb).join()==='BIA 6'&&((M.contagem['2026-12-19']||{}).fech||[]).map(f=>f.nome+' '+f.reb).join()==='ANA 2,BIA 5'",
+    "nome": "17/12 fica com a corrigida (6) e 19/12 volta a ser como era (5)"
+   }
+  }
+ ]
+}

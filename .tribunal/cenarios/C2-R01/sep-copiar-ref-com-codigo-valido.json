@@ -1,0 +1,100 @@
+{
+ "nome": "sep-copiar-ref-com-codigo-valido",
+ "objetivo": "A loja tem um item com Cód. interno e outro só com a referência do fornecedor: a cópia leva só o que tem código e diz quantos ficaram fora (F-363)",
+ "tela": "#triagem",
+ "prep": "vazio",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "label[for=\"arq\"]"
+    }
+   },
+   "max": 120
+  },
+  {
+   "arquivos": [
+    "atac-leite.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "label[for=\"arq\"]"
+    }
+   },
+   "max": 120
+  },
+  {
+   "arquivos": [
+    "atac-sem-plu.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "js": "window._cp='';navigator.clipboard.writeText=t=>{window._cp=t;return Promise.resolve()}",
+   "nome": "guarda o que foi copiado"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Copiar unitário (1)"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "window._cp+' | '+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "window._cp.trim()==='801224'&&/sem Cód\\. interno/.test($('toast').textContent)"
+   }
+  },
+  {
+   "conferir": {
+    "js": "/1 item desta loja sem Cód. interno fica fora da cópia/.test(document.querySelector('[data-cpcod=u]').closest('.bd').textContent)"
+   }
+  }
+ ]
+}

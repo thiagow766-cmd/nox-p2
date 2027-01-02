@@ -1,0 +1,55 @@
+{
+ "nome": "travar-desligada",
+ "objetivo": "Sem login, a busca não oferece 'Travar a tela agora' (nem por 'travar' nem 'bloquear') e Alt+L só avisa, sem travar",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "travar"
+  },
+  {
+   "mostrar": "document.querySelector('#qk').innerText",
+   "foto": "travar"
+  },
+  {
+   "conferir": {
+    "js": "!/Travar a tela agora/.test(document.querySelector('#qk').innerText)"
+   }
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "bloquear"
+  },
+  {
+   "conferir": {
+    "js": "!/Travar a tela agora/.test(document.querySelector('#qk').innerText)"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "tecla": "Alt+l",
+   "conferir": {
+    "aviso": {
+     "contem": "ligar a senha"
+    }
+   },
+   "fotoDepois": "alt-l"
+  },
+  {
+   "conferir": {
+    "js": "!document.body.classList.contains('segon')",
+    "semErros": true
+   }
+  }
+ ]
+}

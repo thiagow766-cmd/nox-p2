@@ -1,0 +1,177 @@
+{
+ "nome": "PC no app novo abre uma vez a cópia velha e volta para o novo",
+ "objetivo": "F-543: o PC não pode ficar preso em \"O app foi aberto em outra janela\" (havia uma janela só), e nada pode sumir. Rodar com --velha publicada.",
+ "inicio": "2026-12-15T20:00:00-03:00",
+ "equipe": [
+  "TOBIAS",
+  "ROGERIO",
+  "KLEBER",
+  "CAMILO",
+  "ODAIR",
+  "NEUSA"
+ ],
+ "pcs": {
+  "sala": {
+   "versao": "velha"
+  },
+  "doca": {
+   "versao": "velha"
+  },
+  "exp": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "ODAIR",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "NEUSA",
+   "cargo": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "tara",
+   "dia": 15,
+   "loja": 1,
+   "valor": 1.2,
+   "cod": "9001",
+   "forn": "FRIGO A",
+   "nota": "tara que a CHEFE vai corrigir no dia 18"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "ODAIR"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "expedicao",
+   "nota": "fora do Painel: no app publicado, tela so de ver desfaz o que chega (F-497)"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrarPelaNuvem",
+   "quem": "NEUSA"
+  },
+  {
+   "faz": "esperar",
+   "ms": 2500
+  },
+  {
+   "pc": "sala",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "doca",
+   "faz": "atualizarApp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 2500
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "empilhador"
+  },
+  {
+   "pc": "doca",
+   "faz": "atualizarApp",
+   "versao": "velha"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "painel"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{S.desceu=S.desceu||{};S.desceu['1222732']='KLEBER';empAnotar('1222732');mudou();salvarJa();return true})()"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "empilhador"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "painel"
+  },
+  {
+   "pc": "doca",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "!document.getElementById('janelaParada')&&S.recs.length>100",
+   "nota": "abriu sem o aviso de outra janela, com o turno"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 15,
+   "loja": 3,
+   "valor": 4
+  },
+  {
+   "pc": "doca",
+   "faz": "recarregar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "!document.getElementById('janelaParada')&&S.recs.length>100",
+   "nota": "abriu sem o aviso de outra janela, com o turno"
+  },
+  {
+   "pc": "exp",
+   "faz": "atualizarApp",
+   "nota": "o último PC sai do app velho"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(S.desceu||{})['1222732']==='KLEBER'&&S.desceuQ['1222732']===751",
+   "nota": "o que a chefe lançou enquanto a doca estava na cópia velha"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

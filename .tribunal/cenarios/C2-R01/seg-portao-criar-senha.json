@@ -1,0 +1,139 @@
+{
+ "nome": "Primeira tela: Criar senha até o login ligado, só com teclado",
+ "objetivo": "Enter em Criar senha leva ao campo do administrador; Enter na senha passa para Repita, Enter ali ativa (F-343); o código aparece; Já guardei fecha; ao recarregar o app pede a senha e a primeira tela não volta.",
+ "portao": true,
+ "prep": "vazio",
+ "focoInicial": "manter",
+ "passos": [
+  {
+   "conferir": {
+    "js": "!!document.querySelector('#segTela') && document.activeElement.dataset.pt === 'senha'"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "conferir": {
+    "js": "!document.querySelector('#segTela') && location.hash === '#seguranca' && document.activeElement.id === 'saNome'",
+    "foco": {
+     "visivel": true
+    }
+   }
+  },
+  {
+   "foto": "criar-senha"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "CHEFE"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#saS"
+    }
+   }
+  },
+  {
+   "digitar": "senha-ficticia-1"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "foco": {
+     "seletor": "#saS2"
+    }
+   }
+  },
+  {
+   "digitar": "senha-ficticia-1"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 4000
+  },
+  {
+   "conferir": {
+    "js": "SEG.on === true && SEG.user.nome === 'CHEFE'",
+    "janela": {
+     "contem": "Código de recuperação"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "nome": "Imprimir"
+    }
+   },
+   "foto": "codigo"
+  },
+  {
+   "tecla": "Escape",
+   "espera": {
+    "janela": {
+     "contem": "Código de recuperação"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "nome": "Já guardei"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "document.activeElement.tagName + '#' + document.activeElement.id + ' ' + document.activeElement.textContent.slice(0,40)"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement !== document.body"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "tela": "seguranca"
+    }
+   }
+  },
+  {
+   "js": "location.reload()",
+   "nome": "recarrega a página (o F5 do robô não espera a tela de entrar)"
+  },
+  {
+   "esperar": 3000
+  },
+  {
+   "conferir": {
+    "js": "!!document.querySelector('#segS') && !document.querySelector('[data-pt]')"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

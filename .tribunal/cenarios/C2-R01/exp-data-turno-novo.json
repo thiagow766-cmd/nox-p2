@@ -1,0 +1,109 @@
+{
+ "nome": "exp-data-turno-novo",
+ "objetivo": "Depois do Novo dia, entra o pedido da próxima noite e a pessoa escolhe \"Turno novo\" na pergunta: o dia 18 fechado não muda e o turno fica em 19/12 (preparo: turno de 18/12 pesado e fechado por código)",
+ "relogio": "2026-12-19T03:30:00",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  }
+ ],
+ "passos": [
+  {
+   "ir": "#peso"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "focar": "#v-peso input[data-pk=\"1335241|640058\"][data-col=\"H\"]"
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "js": "window._antes=JSON.stringify(M.exp.dias['2026-12-18'].L); novoDia(); desenhar(); window._antes=JSON.stringify(M.exp.dias['2026-12-18'].L); window._hist=JSON.stringify(M.memHist['2026-12-18']); M.mem['529433']=Object.assign(M.mem['529433']||{},{tipo:'peso'})",
+   "nome": "Novo dia (e o app já sabe que a linguiça é de peso): fecha o turno de 18/12 e guarda como ele ficou"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "ir": "#painel"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pnImportar"
+    }
+   },
+   "max": 80
+  },
+  {
+   "arquivos": [
+    "cego/pre1.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "S.turno+' recs='+S.recs.length+' tela='+location.hash+' msg='+$('msg').textContent+' janela='+($('modal').hidden?'':$('mbox').textContent.slice(0,120))"
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "Que turno"
+    }
+   }
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "conferir": {
+    "js": "S.turno==='2026-12-19'"
+   }
+  },
+  {
+   "mostrar": "'turno='+S.turno+' total app='+pesoPreenchido().lojas.reduce((t,g)=>t+g.itens.reduce((a,i)=>a+Math.max(0,calcVals(i).liq),0),0)+' total Expedição='+agregarExp(datasExp()).T.kg+' por dia='+JSON.stringify(agregarExp(datasExp()).porDia.map(x=>[x.d,x.kg,x.itens]))+' memHist='+Object.keys(M.memHist||{})"
+  },
+  {
+   "mostrar": "JSON.stringify(M.exp.dias['2026-12-18'].L)"
+  },
+  {
+   "mostrar": "window._antes"
+  },
+  {
+   "conferir": {
+    "js": "JSON.stringify(M.exp.dias['2026-12-18'].L)===window._antes"
+   }
+  },
+  {
+   "conferir": {
+    "js": "JSON.stringify(M.memHist['2026-12-18'])===window._hist"
+   }
+  }
+ ]
+}

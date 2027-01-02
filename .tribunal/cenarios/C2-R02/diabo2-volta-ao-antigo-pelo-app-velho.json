@@ -1,0 +1,159 @@
+{
+ "nome": "Diabo 2: pelo app velho a pessoa volta ao número antigo: o app novo fica com o da correção e mostra os dois em Conferir",
+ "objetivo": "O diário nuvantes recusa o valor antigo que chega sem base (F-549). Mas quem está no app velho pode voltar de propósito: corrigiu errado e desfez, ou apagou. Nesse caso o antigo é o certo. Rodar com --velha publicada. F-552, aceito como custo do F-549: não dá para saber se o valor antigo foi digitado de novo ou veio junto no envio do app velho. O que se cobra aqui é que nada troque calado: o lugar aparece em Conferir, com os dois valores.",
+ "ritmo": 1,
+ "inicio": "2026-12-15T20:00:00-03:00",
+ "equipe": [
+  "TOBIAS",
+  "ROGERIO",
+  "KLEBER",
+  "CAMILO",
+  "ODAIR"
+ ],
+ "pcs": {
+  "sala": {
+   "versao": "velha"
+  },
+  "doca": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 104.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 3,
+   "valor": 88.8
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 1,
+   "campo": "sep",
+   "valor": "KLEBER"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 15,
+   "loja": 5,
+   "valor": 9
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "atualizarApp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 140.5,
+   "nota": "na sala (nova) alguém corrige errado"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4500
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(async()=>{await nuvemPuxar();return true})()",
+   "nota": "o minuto do app velho"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "String((S.peso.L1||{}).H)==='140.5'",
+   "espera": 5000,
+   "nota": "a doca (velha) recebe o 140,5"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 104.5,
+   "nota": "a doca olha a balança e volta para 104,5: é o certo"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{delete S.peso.L3;delete M.exp.dias['2026-12-15'].L['1'].sep;delete M.contagem['2026-12-15'].lojas['5'];salvarJa();return true})()",
+   "nota": "e apaga o peso da loja 3, o separador da loja 1 e os paletes da loja 5, que eram de outra loja"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 2,
+   "valor": 300.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{await nuvemPuxar();return true})()",
+   "nota": "o minuto do app novo"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "String((S.peso.L2||{}).H)==='300.5'",
+   "espera": 8000,
+   "nota": "a sala recebe a gravação da doca"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const d=(M.disputas||[]).filter(x=>x.saiu==='104,5'||x.saiu==='104.5');const b=document.getElementById('nuvPede');if(S.peso.L1.H!==140.5||!d.length||d[0].ficou.replace('.',',')!=='140,5'||b.hidden||!/Conferir/.test(b.textContent))throw new Error('L1='+S.peso.L1.H+' faixa='+b.textContent+' disputas='+JSON.stringify((M.disputas||[]).map(x=>[x.onde,x.ficou,x.saiu])));return true})()",
+   "nota": "fica 140,5 e Conferir mostra que o outro era 104,5"
+  }
+ ]
+}

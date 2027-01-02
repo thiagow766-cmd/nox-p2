@@ -1,0 +1,167 @@
+{
+ "nome": "Juiz: peso digitado logo depois de fechar uma janela que ficou aberta 95 s",
+ "objetivo": "F-592. Pelo teclado, uma tecla a cada 0,35 s. A sala fecha a janela dos pallets, que ficou aberta 95 s com mudança de outro PC esperando, e digita 98,45 no lote seguinte (pedido de 100 kg). O que chega não pode entrar no meio da digitação: ficava 98, sem aviso. Com a janela aberta 20 s, passa; no 7c12e01 também.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const L=linhasPeso().flatMap(g=>g.linhas);const k0=L[0].k,k1=L[1].k;S.peso[k0]={H:500,I:10,pal:[{o:'c',kg:20}],M:20};S.peso[k1]={H:91.5};S.fora=[{id:9001,loja:'3',prod:'QUEIJO',cod:'55',uncx:'',cx:10,un:'',dono:'cx'}];M.div=[{id:'dx1',dRec:'2026-12-13',nf:'123',loja:'3',cod:'77',prod:'ALCATRA',tipo:'Peso',status:'Aberta'}];M.medias={'555':{prod:'PICANHA',cheia:20,final:18,f:{}}};rendM();mudou();salvarJa();await _gravando;return L.length>3})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "peso"
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#v-peso [data-pk][data-col=\"H\"]",
+   "nota": "preparação: cursor no primeiro Peso bruto"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab",
+   "vezes": 5,
+   "nota": "até a Tara palete"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter",
+   "nota": "abre os pallets do lote"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "!document.getElementById('modal').hidden"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{S.resp='MESA';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa muda outra coisa, que fica esperando a janela"
+  },
+  {
+   "faz": "esperar",
+   "ms": 95000,
+   "nota": "a pessoa vai até a balança e volta"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter",
+   "nota": "Salvar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.getElementById('modal').hidden"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab",
+   "vezes": 4,
+   "nota": "até o Peso bruto do lote seguinte"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.activeElement;window.__k=e.dataset.pk;return e.dataset.col==='H'&&e.dataset.pk!==(linhasPeso().flatMap(g=>g.linhas))[0].k?true:JSON.stringify(e.dataset)})()",
+   "nota": "o cursor está no Peso bruto do lote seguinte"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "9"
+  },
+  {
+   "faz": "esperar",
+   "ms": 350
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "8"
+  },
+  {
+   "faz": "esperar",
+   "ms": 350
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": ","
+  },
+  {
+   "faz": "esperar",
+   "ms": 350
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "4"
+  },
+  {
+   "faz": "esperar",
+   "ms": 350
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "5"
+  },
+  {
+   "faz": "esperar",
+   "ms": 350
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const o=S.peso[window.__k]||{};return o.H===98.45?true:'digitei 98,45 e ficou '+JSON.stringify(o.H)+'; avisos: '+JSON.stringify(window.__avisos.slice(-3))})()",
+   "nota": "o peso inteiro ficou"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

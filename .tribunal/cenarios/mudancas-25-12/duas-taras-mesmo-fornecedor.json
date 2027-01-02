@@ -1,0 +1,42 @@
+{
+ "nome": "Tara nova do mesmo fornecedor vira mais uma linha, com média",
+ "objetivo": "F-232, decisão: guardar as duas",
+ "prep": "amostra",
+ "passos": [
+  {
+   "js": "(()=>{M.banco['999']=[{prod:'TESTE',forn:'Frigo X',cx:0.8,pcs:10,te:5,data:'01/12/2026',lay:5,alt:6,kgcx:''}]; bancar([{cod:'999',prod:'TESTE',forn:'Frigo X',cx:'1,2',pcs:'',te:''}]); })()",
+   "nome": "guarda outra tara"
+  },
+  {
+   "conferir": {
+    "js": "M.banco['999'].length===2 && M.banco['999'][0].cx===1.2 && M.banco['999'][1].cx===0.8 && M.banco['999'][0].lay===5 && taraInv('999','Frigo X').cx===1.2",
+    "nome": "as duas guardadas, a nova em uso"
+   }
+  },
+  {
+   "js": "bancar([{cod:'999',prod:'TESTE',forn:'Frigo X',cx:0.8,pcs:'',te:''}])",
+   "nome": "repete a antiga"
+  },
+  {
+   "conferir": {
+    "js": "M.banco['999'].length===2 && M.banco['999'].every(b=>b.pcs===10||b.cx===1.2)",
+    "nome": "não duplica nem apaga"
+   }
+  },
+  {
+   "ir": "#cadastros"
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "mostrar": "JSON.stringify([location.hash,cadAba,[...document.querySelectorAll('#v-cadastros tbody tr')].filter(t=>/999|TESTE/.test(t.textContent)).map(t=>t.innerText.slice(0,80)),document.querySelectorAll('#v-cadastros tbody tr').length, M.banco['999']])"
+  },
+  {
+   "conferir": {
+    "js": "document.querySelector('#v-cadastros').textContent.includes('2 taras · média 1 kg')",
+    "nome": "média na tela"
+   }
+  }
+ ]
+}

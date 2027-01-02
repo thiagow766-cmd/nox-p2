@@ -1,0 +1,83 @@
+{
+ "nome": "Diabo: rend-trocar-enter",
+ "objetivo": "Janela Trocar a peça: Enter cancela e o cursor volta; Trocar mantém o cursor na tela",
+ "tela": "#rendimento",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-rd='peso']"
+    }
+   },
+   "max": 90
+  },
+  {
+   "digitar": "128,4"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#rdTipo"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify([M.rend.atual.tipo,M.rend.atual.peso,M.rend.atual.loja,M.rend.atual.quem,M.rend.atual.cortes.length,M.rend.atual.cortes[0].loja,M.rend.atual.cortes[0].quem])"
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+(document.activeElement.id||'')+' '+Object.entries(document.activeElement.dataset||{}).join(';')+' '+(document.activeElement.textContent||'').slice(0,20)"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#rdTipo"
+    }
+   }
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify([M.rend.atual.tipo,M.rend.atual.peso,M.rend.atual.loja,M.rend.atual.quem,M.rend.atual.cortes.length,M.rend.atual.cortes[0].loja,M.rend.atual.cortes[0].quem])"
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+(document.activeElement.id||'')+' '+Object.entries(document.activeElement.dataset||{}).join(';')+' '+(document.activeElement.textContent||'').slice(0,20)"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#rdTipo"
+    }
+   }
+  }
+ ]
+}

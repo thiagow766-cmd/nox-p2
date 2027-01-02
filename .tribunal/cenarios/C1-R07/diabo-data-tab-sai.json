@@ -1,0 +1,53 @@
+{
+ "nome": "Diabo: data-tab-sai",
+ "objetivo": "Data digitada e Tab para fora sem Enter: o cursor não se perde. Refeito (25/12): foco em \"Quem contou\" e contData 2026-02-01 (no campo mm/dd/aaaa do robô, \"2\" vira o mês e \"0\" o dia, que o Chrome ajusta para 01).",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ctDia"
+    }
+   },
+   "max": 90
+  },
+  {
+   "digitar": "20"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+(document.activeElement.id||'')+' '+Object.entries(document.activeElement.dataset||{}).join(';')+' '+(document.activeElement.textContent||'').slice(0,20)"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+(document.activeElement.id||'')+' '+Object.entries(document.activeElement.dataset||{}).join(';')+' '+(document.activeElement.textContent||'').slice(0,20)"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+(document.activeElement.id||'')+' '+Object.entries(document.activeElement.dataset||{}).join(';')+' '+(document.activeElement.textContent||'').slice(0,20)"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "document.activeElement.tagName+' '+(document.activeElement.id||'')+' '+Object.entries(document.activeElement.dataset||{}).join(';')+' '+(document.activeElement.textContent||'').slice(0,20)"
+  },
+  {
+   "mostrar": "contData"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.id==='ctTodos'&&contData==='2026-02-01'"
+   }
+  }
+ ]
+}

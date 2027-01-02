@@ -1,0 +1,120 @@
+{
+ "nome": "Diabo: tipo da reclamação corrigido no app e a mesma planilha trazida de novo",
+ "objetivo": "Reclamação trazida da planilha; a pessoa abre e corrige o Tipo (de Não recebido para Avaria) e salva; trazer a mesma planilha de novo (ou a do dia seguinte, com as linhas antigas) não pode duplicar a reclamação",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#divergencias",
+ "prep": [
+  "amostra"
+ ],
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Trazer da planilha"
+    }
+   },
+   "max": 80
+  },
+  {
+   "arquivos": [
+    "../div-5-reclamacoes.xlsx"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "mostrar": "$('toast').textContent+' | total='+M.div.length+' '+JSON.stringify(M.div.map(x=>[x.nf,x.loja,x.cod,x.prod.slice(0,14),x.tipo,x.env,x.rec,x.status]))"
+  },
+  {
+   "js": "window._n=M.div.length",
+   "nome": "total antes"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "(document.activeElement.textContent||'').includes('QUEIJO MINAS')&&document.activeElement.matches('tr')"
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Divergência"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.df==='tipo'"
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "Avaria"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Salvar"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "conferir": {
+    "semJanela": true
+   }
+  },
+  {
+   "mostrar": "$('toast').textContent+' | total='+M.div.length+' '+JSON.stringify(M.div.map(x=>[x.nf,x.loja,x.cod,x.prod.slice(0,14),x.tipo,x.env,x.rec,x.status]))"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Trazer da planilha"
+    }
+   },
+   "max": 80
+  },
+  {
+   "arquivos": [
+    "../div-5-reclamacoes.xlsx"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "mostrar": "$('toast').textContent+' | total='+M.div.length+' '+JSON.stringify(M.div.map(x=>[x.nf,x.loja,x.cod,x.prod.slice(0,14),x.tipo,x.env,x.rec,x.status]))"
+  },
+  {
+   "foto": "de-novo"
+  },
+  {
+   "conferir": {
+    "js": "M.div.length===window._n"
+   }
+  }
+ ]
+}

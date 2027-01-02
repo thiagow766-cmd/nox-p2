@@ -1,0 +1,18 @@
+{
+  "nome": "Triagem: 'Novo dia' abre com o cursor no Cancelar — Enter duas vezes não zera o turno",
+  "objetivo": "F-028 (e F-017 na janela do Novo dia): quem aperta Enter duas vezes no 'Novo dia' (botão + janela) não perde o turno, e o cursor volta ao 'Novo dia'; Esc também fecha e devolve o cursor; para começar o dia novo é preciso ir até o botão de propósito.",
+  "tela": "#triagem",
+  "prep": "amostra",
+  "passos": [
+    { "tecla": "Tab", "ate": { "foco": { "seletor": "#novodia" } }, "max": 60 },
+    { "tecla": "Enter", "conferir": { "janela": { "contem": "Começar um novo dia" }, "foco": { "nome": "Cancelar" } }, "fotoDepois": "janela-novo-dia" },
+    { "tecla": "Enter", "pausa": 400, "conferir": { "semJanela": true, "js": "S.recs.length === 157", "foco": { "seletor": "#novodia" } } },
+    { "tecla": "Enter", "conferir": { "janela": { "contem": "Começar um novo dia" } } },
+    { "tecla": "Escape", "conferir": { "semJanela": true, "js": "S.recs.length === 157", "foco": { "seletor": "#novodia" } } },
+    { "anotar": "Começar o dia novo de propósito: Enter, Shift+Tab até o botão 'Novo dia…' e Enter." },
+    { "tecla": "Enter" },
+    { "tecla": "Shift+Tab", "ate": { "foco": { "nome": "Novo dia" } }, "max": 8 },
+    { "tecla": "Enter", "pausa": 800, "conferir": { "semJanela": true, "js": "S.recs.length === 0" } },
+    { "conferir": { "foco": { "seletor": "#novodia" }, "semErros": true } }
+  ]
+}

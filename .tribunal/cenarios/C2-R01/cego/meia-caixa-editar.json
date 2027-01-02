@@ -1,0 +1,51 @@
+{
+ "nome": "meia-caixa-editar",
+ "objetivo": "meia-caixa-editar",
+ "prep": {
+  "js": "atacImportar({pedido:'778812',forn:'X',emissao:'',nomes:{},prods:[{prod:'OLEO SOJA 900ML',plu:'445566',totalPdf:7,pdf:{'3':2.5,'7':4,'12':0.5}}]})",
+  "nome": "pedido de atacado já importado"
+ },
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "atacado"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#atacado'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.af==='cx'&&document.activeElement.dataset.al==='3'"
+   },
+   "max": 40
+  },
+  {
+   "digitar": "1,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "JSON.stringify(S.atac['778812'].itens[0].cx)"
+  },
+  {
+   "conferir": {
+    "js": "S.atac['778812'].itens[0].cx['3']===1.5"
+   }
+  }
+ ]
+}

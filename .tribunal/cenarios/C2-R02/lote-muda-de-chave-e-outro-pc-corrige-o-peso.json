@@ -1,0 +1,86 @@
+{
+ "nome": "Lote muda de chave num PC enquanto o outro corrige o peso",
+ "objetivo": "F-586. O lote “1335241” passa a “1335241 + 1999999” quando outro PC importa outra transferência do mesmo produto para a mesma loja. Quem estava sem internet mexeu no lote pela chave antiga. É um lote só: o peso conta uma vez e a mudança fica.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const L=linhasPeso().flatMap(g=>g.linhas);S.peso[L[0].k]={H:500,I:10,pal:[{o:'c',kg:20}],M:20};mudou();salvarJa();await _gravando;return L.length>3})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{window.__x=linhasPeso().flatMap(g=>g.linhas)[0];return true})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const o=S.peso[window.__x.k];o.H=512.5;mudou();salvarJa();await _gravando;return true})()",
+   "nota": "sala, sem internet, corrige o bruto de 500 para 512,5"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{const x=linhasPeso().flatMap(g=>g.linhas)[0];S.recs.push({pre:'1999999',orig:'5',dest:x.loja,cod:x.cod,gtin:'',prod:x.prod,qPed:30});_cache=null;location.hash='#peso';desenhar();mudou();salvarJa();await _gravando;return Object.keys(S.peso).some(k=>/1999999/.test(k))})()",
+   "nota": "a mesa importa outra transferência do mesmo produto, e a Pesagem já mostra o lote novo"
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "pc": "sala",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 8000,
+   "js": "(()=>{const o=window.__x||linhasPeso().flatMap(g=>g.linhas)[0],y=linhasPeso().flatMap(g=>g.linhas).find(z=>z.cod===o.cod&&z.loja===o.loja),t='bruto '+y.H+', pallets '+(y.pal||[]).map(z=>z.kg).join('+')+', tara '+y.M+', Conferir '+(M.disputas||[]).length;return y.H===512.5&&y.M===20&&!(M.disputas||[]).length?true:t})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "espera": 8000,
+   "js": "(()=>{const o=window.__x||linhasPeso().flatMap(g=>g.linhas)[0],y=linhasPeso().flatMap(g=>g.linhas).find(z=>z.cod===o.cod&&z.loja===o.loja),t='bruto '+y.H+', pallets '+(y.pal||[]).map(z=>z.kg).join('+')+', tara '+y.M+', Conferir '+(M.disputas||[]).length;return y.H===512.5&&y.M===20&&!(M.disputas||[]).length?true:t})()"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

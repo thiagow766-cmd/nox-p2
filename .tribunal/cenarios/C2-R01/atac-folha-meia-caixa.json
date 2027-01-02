@@ -1,0 +1,151 @@
+{
+ "nome": "atac-folha-meia-caixa",
+ "objetivo": "Folha de separação e folha do Empilhador em PDF com meia caixa: gerar pelo teclado; no papel tem de sair 2,5 e 0,5 com vírgula",
+ "tela": "#painel",
+ "prep": "vazio",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/Importar PDFs/.test(document.activeElement.innerText||document.activeElement.value||'')"
+   },
+   "max": 40
+  },
+  {
+   "arquivos": [
+    "cego/atac.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "445566"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f==='lay'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f==='alt'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "folhas"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#folhas'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "(b=>b.tagName==='BUTTON'&&/Folha de separa/i.test((b.closest('.card,article,li,div')||b).innerText)&&/PDF|Baixar/i.test(b.innerText))(document.activeElement)"
+   },
+   "max": 80
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,160)"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 4000
+  },
+  {
+   "mostrar": "JSON.stringify([...document.querySelectorAll('#v-folhas button')].slice(0,14).map(b=>b.innerText+'|'+JSON.stringify(b.dataset)))"
+  },
+  {
+   "mostrar": "JSON.stringify(FOLHAS.emp.fazer().blocos[0].rows)"
+  },
+  {
+   "conferir": {
+    "js": "FOLHAS.sep.fazer().blocos.every(b=>b.rows.every(r=>!/\\d\\.5/.test(String((r.c||r)[6]))))"
+   }
+  }
+ ]
+}

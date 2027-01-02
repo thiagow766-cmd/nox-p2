@@ -1,0 +1,182 @@
+{
+ "nome": "Juiz: dia reaberto com a senha e fechado de novo conta a pesagem duas vezes na média",
+ "objetivo": "Reabrir pelo Histórico com a senha do administrador e fazer o Novo dia outra vez não pode contar o mesmo dia de novo. Login, média anterior e pesos são preparo por código.",
+ "tela": "#triagem",
+ "relogio": "2026-12-18T22:30:00",
+ "prep": [
+  "amostra",
+  {
+   "js": "(() => { M.banco['7702'][1].kgcx = 24; linhasPeso().flatMap(g => g.linhas).filter(x => x.cod === '7702').forEach(x => { S.peso[x.k] = { H: Math.round(n_(x.I) * 27 * 10) / 10 }; }); mudou(); desenhar(); })()",
+   "nome": "Patinho Frijob com média anterior 24 kg/cx e todos os lotes pesados"
+  },
+  {
+   "js": "segCriarMeta('CHEFE','senha-certa-1').then(r=>{SEG.meta=r.meta;return segAtivarSessao(r).then(()=>{mudou();salvarJa();});});",
+   "nome": "login"
+  }
+ ],
+ "bibliotecas": false,
+ "passos": [
+  {
+   "mostrar": "(L => 'proposta de média: ' + JSON.stringify(L.map(p => [p.cod, p.forn, p.cx, p.novo, p.ant, p.final, p.alerta])))(propostaMedias())"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#novodia"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Começar um novo dia"
+    }
+   }
+  },
+  {
+   "mostrar": "'janela: ' + document.querySelector('#mbox').innerText.replace(/\\s+/g, ' ').slice(0, 300)"
+  },
+  {
+   "anotar": "Desde a v0.29.8 (F-028) a janela do Novo dia abre com o cursor no Cancelar: Shift+Tab até o primeiro botão (Novo dia) e Enter."
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#mbox [data-mb=\"0\"]"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "'depois do 1º Novo dia · Frijob kgcx no banco: ' + M.banco['7702'][1].kgcx + ' · M.medias 7702 frijob: ' + JSON.stringify(((M.medias['7702'] || {}).f || {}).frijob) + ' · linhas em M.hm de 18/12 do 7702: ' + M.hm.filter(r => r[0] === '18/12/2026' && r[1] === '7702').length"
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length === 0 && Math.abs(M.banco['7702'][1].kgcx - window.eval('(24 + ' + JSON.stringify(M.hm.filter(r => r[1] === \"7702\").slice(-1)[0][5]) + ') / 2')) < 0.002 && M.hm.filter(r => r[0] === '18/12/2026' && r[1] === '7702').length === 1"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "historico"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash === '#historico'"
+   }
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#hsTurnos [data-tabre]"
+    }
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "já fechado"
+    }
+   }
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "senha-certa-1"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "$('mbox').innerText.slice(0,100)"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "nome": "Abrir"
+    }
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "JSON.stringify([S.turno,S.recs.length,S.mediasEm||null])"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#novodia"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Começar um novo dia"
+    }
+   }
+  },
+  {
+   "mostrar": "$('mbox').innerText.replace(/\\s+/g,' ').slice(-600)"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#mbox [data-mb=\"0\"]"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "M.banco['7702'][1].kgcx+' hm='+M.hm.filter(r=>r[0]==='18/12/2026'&&r[1]==='7702').length+' hist='+M.hist.filter(h=>h.turno==='18/12/2026').length"
+  },
+  {
+   "conferir": {
+    "js": "M.banco['7702'][1].kgcx===24.975 && M.hm.filter(r=>r[0]==='18/12/2026'&&r[1]==='7702').length===1"
+   }
+  }
+ ]
+}

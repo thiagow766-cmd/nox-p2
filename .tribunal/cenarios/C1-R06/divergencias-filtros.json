@@ -1,0 +1,126 @@
+{
+ "nome": "Divergências: filtros",
+ "objetivo": "Filtros e busca pelo teclado e contas dos quadros contra o estado. Começa já na tela.",
+ "tela": "#divergencias",
+ "prep": [
+  "amostra",
+  {
+   "js": "const l=(t,lj,c,p,f,u,e)=>[t,'','','',lj,'',c,p,'',f,u,'',e];M.cp=(M.cp||[]).concat([l('22/12/2026','21','1001','PATINHO BOVINO KG','Friboi','kg',312.5),l('23/12/2026','21','1001','PATINHO BOVINO KG','Friboi','kg',298.4),l('23/12/2026','21','2002','ARROZ EMPORIO SAO JOAO 2KG','Camil','un',120),l('23/12/2026','8','3003','PETIT SUISSE 320G','Danone','un',48)]);salvarJa();desenhar();M.div=[{\"id\": \"d1\", \"dRec\": \"2026-12-24\", \"nf\": \"632104\", \"loja\": \"21\", \"cod\": \"1001\", \"prod\": \"PATINHO BOVINO KG\", \"tipo\": \"Peso\", \"env\": 298.4, \"rec\": 290, \"status\": \"Aberta\", \"turno\": \"2026-12-23\", \"un\": \"kg\", \"forn\": \"Friboi\"}, {\"id\": \"d2\", \"dRec\": \"2026-12-24\", \"nf\": \"632200\", \"loja\": \"8\", \"cod\": \"3003\", \"prod\": \"PETIT SUISSE 320G\", \"tipo\": \"Não recebido\", \"env\": 48, \"rec\": \"\", \"status\": \"Aberta\", \"turno\": \"2026-12-23\", \"un\": \"un\", \"forn\": \"Danone\"}, {\"id\": \"d3\", \"dRec\": \"2026-11-30\", \"nf\": \"631900\", \"loja\": \"21\", \"cod\": \"2002\", \"prod\": \"ARROZ EMPORIO 2KG\", \"tipo\": \"Avaria\", \"env\": 120, \"rec\": 118, \"status\": \"Aceita — erro do CD\", \"turno\": \"2026-11-28\", \"un\": \"un\", \"forn\": \"Camil\"}];salvarJa();desenhar();divBadge();",
+   "nome": "dados de partida"
+  }
+ ],
+ "relogio": "2026-12-24T23:40:00",
+ "passos": [
+  {
+   "mostrar": "[...document.querySelectorAll('#v-divergencias .kpis > *, #v-divergencias .kpi')].map(e=>e.innerText.replace(/\\s+/g,' ')).join(' | ')+' || linhas '+document.querySelectorAll('#v-divergencias tr[data-dv]').length"
+  },
+  {
+   "foto": "lista"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-divergencias [data-ds=\"todas\"]"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "conferir": {
+    "js": "document.querySelectorAll('tr[data-dv]').length===3"
+   }
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-divergencias .kpis > *, #v-divergencias .kpi')].map(e=>e.innerText.replace(/\\s+/g,' ')).join(' | ')+' || linhas '+document.querySelectorAll('#v-divergencias tr[data-dv]').length"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#dvLoja"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "mostrar": "document.activeElement.id+' '+document.getElementById('dvLoja').value+' linhas '+document.querySelectorAll('tr[data-dv]').length"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#dvLoja"
+    }
+   }
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#dvQ"
+    }
+   },
+   "max": 80
+  },
+  {
+   "digitar": "petit"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#dvQ"
+    },
+    "js": "document.querySelectorAll('tr[data-dv]').length===1"
+   }
+  },
+  {
+   "digitar": "zzz"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#v-divergencias",
+     "contem": "Nada com esses filtros"
+    }
+   }
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "document.activeElement.tagName+'#'+document.activeElement.id"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "document.activeElement.tagName+'#'+document.activeElement.id"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "document.activeElement.tagName+'#'+document.activeElement.id"
+  },
+  {
+   "conferir": {
+    "js": "!['dvMes','dvQ'].includes(document.activeElement.id)"
+   }
+  }
+ ]
+}

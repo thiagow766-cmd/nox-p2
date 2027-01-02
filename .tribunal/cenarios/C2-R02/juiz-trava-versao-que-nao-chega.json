@@ -1,0 +1,140 @@
+{
+ "nome": "Juiz: a versão nova não chega, os dois PCs lançam sem nuvem e depois atualizam",
+ "objetivo": "Um arquivo da versão nova não chega em nenhum PC. Os dois continuam lançando, sem trocar com a nuvem. Quando ele chega, os dois atualizam, tudo sobe e nada some.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(window.__v0=nuvemVersao(),true)"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(window.__v0=nuvemVersao(),true)"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const f=window.fetch;window.__falta=true;window.fetch=(u,o)=>window.__falta&&/busca\\.js/.test(String(u&&u.url||u))?Promise.reject(new TypeError('um arquivo não chega')):f(u,o);return true})()",
+   "nota": "prepara: um arquivo da versão nova não chega neste PC"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const f=window.fetch;window.__falta=true;window.fetch=(u,o)=>window.__falta&&/busca\\.js/.test(String(u&&u.url||u))?Promise.reject(new TypeError('um arquivo não chega')):f(u,o);return true})()",
+   "nota": "o mesmo na mesa"
+  },
+  {
+   "faz": "publicar",
+   "prazo": 3000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "VERS.falhas>0&&!VERS.fora&&nuvemVersao()===window.__v0?true:'nova='+VERS.nova+' falhas='+VERS.falhas+' fora='+VERS.fora",
+   "espera": 90000,
+   "nota": "a versão não chega inteira: o PC segue trabalhando na que tem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "VERS.falhas>0&&!VERS.fora&&nuvemVersao()===window.__v0?true:'nova='+VERS.nova+' falhas='+VERS.falhas+' fora='+VERS.fora",
+   "espera": 90000,
+   "nota": "a versão não chega inteira: o PC segue trabalhando na que tem"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 3
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "dia": 14,
+   "loja": 2
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "dia": 14,
+   "loja": 5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "dia": 14,
+   "loja": 6
+  },
+  {
+   "faz": "esperar",
+   "ms": 8000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "Object.keys(NUV.envio).length>0&&nuvemVersao()===window.__v0?true:nuvemVersao()+' fila '+Object.keys(NUV.envio)",
+   "nota": "o que foi lançado espera neste PC"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const e=expDia('2026-12-14').L;return (e['2']||{}).sep||(e['6']||{}).sep?'recebeu de um PC desatualizado':(e['5']||{}).sep?true:'sumiu o que a mesa lançou'})()",
+   "nota": "nada passa de um PC para o outro na versão velha"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(window.__falta=false,VERS.proxima=0,true)",
+   "nota": "o arquivo que faltava chega"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(window.__falta=false,VERS.proxima=0,true)"
+  },
+  {
+   "pc": "sala",
+   "faz": "voltarAtualizado"
+  },
+  {
+   "pc": "mesa",
+   "faz": "voltarAtualizado"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

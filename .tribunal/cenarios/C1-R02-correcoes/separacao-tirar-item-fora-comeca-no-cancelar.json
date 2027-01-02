@@ -1,0 +1,125 @@
+{
+  "nome": "Separação das lojas: a janela 'Tirar <item> da loja' (item fora da pré) abre no Cancelar (F-055) — dois Enter não tiram o item",
+  "objetivo": "Com o pedido de exemplo e um item fora da pré já lançado na loja 3 (preparo por código: o assunto é a janela de tirar, não o lançamento, que outro cenário cobre), chegar só com teclado ao 'Tirar' do item e apertar Enter duas vezes. A janela tem que abrir no Cancelar, o 2º Enter fecha sem tirar o item e o cursor volta ao botão. Depois, tirar de propósito tem que funcionar.",
+  "tela": "#separacao",
+  "prep": [
+    "amostra",
+    {
+      "js": "S.fora = [{ id: 777001, loja: '3', prod: 'LEITE CONDENSADO TESTE 395G', cod: '', gtin: '', uncx: 27, cx: 2, un: 54, por: 'TESTE', em: new Date().toISOString() }]; mudou(); desenhar();",
+      "nome": "item fora da pré na loja 3"
+    }
+  ],
+  "passos": [
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "nome": "Pular para a tela"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "foco": {
+          "tela": "separacao"
+        }
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "js": "!!document.activeElement && !!document.activeElement.dataset && document.activeElement.dataset.ftira === '777001'"
+      },
+      "max": 200
+    },
+    {
+      "conferir": {
+        "js": "(S.fora || []).length === 1"
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "janela": {
+          "contem": "LEITE CONDENSADO TESTE"
+        }
+      }
+    },
+    {
+      "conferir": {
+        "foco": {
+          "nome": "Cancelar"
+        }
+      },
+      "foto": "janela-abre-no-cancelar"
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "esperar": 400
+    },
+    {
+      "conferir": {
+        "semJanela": true
+      }
+    },
+    {
+      "conferir": {
+        "js": "(S.fora || []).length === 1"
+      }
+    },
+    {
+      "conferir": {
+        "js": "!!document.activeElement && !!document.activeElement.dataset && document.activeElement.dataset.ftira === '777001'"
+      }
+    },
+    {
+      "anotar": "Agora de propósito: Enter, Shift+Tab até o botão vermelho e Enter."
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "janela": {
+          "contem": "LEITE CONDENSADO TESTE"
+        }
+      }
+    },
+    {
+      "tecla": "Shift+Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#mbox [data-mb=\"0\"]"
+        }
+      },
+      "max": 4
+    },
+    {
+      "conferir": {
+        "js": "document.activeElement.classList.contains('dng')"
+      }
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "esperar": 500
+    },
+    {
+      "conferir": {
+        "semJanela": true
+      }
+    },
+    {
+      "conferir": {
+        "js": "(S.fora || []).length === 0"
+      }
+    },
+    {
+      "conferir": {
+        "semErros": true
+      }
+    }
+  ]
+}

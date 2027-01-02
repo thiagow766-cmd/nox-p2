@@ -1,0 +1,168 @@
+{
+ "nome": "Juiz: a sala corrige a data, a doca sem internet no app velho lança no dia antigo, e a doca atualiza",
+ "objetivo": "O outro lado: a sala, no app novo, corrige a data de 14 para 15, e a doca, sem internet no app publicado, lança um KG e paletes no dia 14 do mesmo turno. Têm de ir para o dia 15, ou a pessoa tem de ser avisada. Rodar com --velha publicada.",
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 101.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 2,
+   "campo": "kg",
+   "valor": 102.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 3,
+   "campo": "kg",
+   "valor": 103.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 14,
+   "loja": 2,
+   "valor": 7
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "espera": 12000,
+   "js": "(async()=>{await nuvemPuxar();await new Promise(r=>setTimeout(r,600));const k=l=>(((expDia('2026-12-14')||{}).L||{})[l]||{}).kg;return k(1)===101.5&&k(3)===103.5})()",
+   "nota": "a doca velha viu os KG do dia 14"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 8,
+   "campo": "kg",
+   "valor": 108.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 14,
+   "loja": 4,
+   "valor": 3
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "triagem"
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#turno",
+   "nota": "chegar ao campo não é o que se testa"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "12152026"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "doca",
+   "faz": "fechar"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "pc": "doca",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "doca",
+   "faz": "abrir",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const k=(d,l)=>(((expDia('2026-12-'+d)||{}).L||{})[l]||{}).kg||'-',c=(d,l)=>((((M.contagem||{})['2026-12-'+d]||{}).lojas||{})[l]||{}).pal||'-',D=(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu),x=[S.turno.slice(8),...['14','15'].map(d=>d+': '+[1,2,3,8].map(l=>k(d,l)).join(' ')+' pal '+[2,4].map(l=>c(d,l)).join(' '))].join(' | '),fim=' | Conferir '+((document.getElementById('nuvPede')||{hidden:1}).hidden?'escondido':'à vista')+' JANELA '+(document.getElementById('modal').hidden?'-':document.getElementById('mbox').innerText.slice(0,500))+' ['+D.join(' ; ')+'] | AVISOS: '+window.__avisos.slice(-5).join(' // ');if(x!=='15 | 14: - - - - pal - - | 15: 101.5 102.5 103.5 108.5 pal 7 3'&&!(!document.getElementById('nuvPede').hidden&&D.some(t=>/loja 8/.test(t))&&D.some(t=>/loja 4/.test(t))&&!(c('14',2)!=='-'&&c('15',2)!=='-')))throw new Error(x+fim);return true})()",
+   "nota": "tudo no dia 15, ou Conferir fala da loja 8 e da loja 4; e a loja 2 nunca nos dois dias"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const k=(d,l)=>(((expDia('2026-12-'+d)||{}).L||{})[l]||{}).kg||'-',c=(d,l)=>((((M.contagem||{})['2026-12-'+d]||{}).lojas||{})[l]||{}).pal||'-',D=(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu),x=[S.turno.slice(8),...['14','15'].map(d=>d+': '+[1,2,3,8].map(l=>k(d,l)).join(' ')+' pal '+[2,4].map(l=>c(d,l)).join(' '))].join(' | '),fim=' | Conferir '+((document.getElementById('nuvPede')||{hidden:1}).hidden?'escondido':'à vista')+' JANELA '+(document.getElementById('modal').hidden?'-':document.getElementById('mbox').innerText.slice(0,500))+' ['+D.join(' ; ')+'] | AVISOS: '+window.__avisos.slice(-5).join(' // ');if(x!=='15 | 14: - - - - pal - - | 15: 101.5 102.5 103.5 108.5 pal 7 3'&&!(!document.getElementById('nuvPede').hidden&&D.some(t=>/loja 8/.test(t))&&D.some(t=>/loja 4/.test(t))&&!(c('14',2)!=='-'&&c('15',2)!=='-')))throw new Error(x+fim);return true})()",
+   "nota": "tudo no dia 15, ou Conferir fala da loja 8 e da loja 4; e a loja 2 nunca nos dois dias"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

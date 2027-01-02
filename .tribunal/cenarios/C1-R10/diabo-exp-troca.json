@@ -1,0 +1,98 @@
+{
+ "nome": "Diabo: trocar a Coluna várias vezes e Lançar",
+ "objetivo": "Depois de várias trocas de coluna o lançamento vai para a coluna mostrada, com os itens certos.",
+ "prep": "amostra",
+ "tela": "#expedicao",
+ "relogio": "2026-12-18T22:30:00",
+ "largura": 1536,
+ "altura": 864,
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#qkK"
+    }
+   },
+   "max": 150,
+   "pausa": 10
+  },
+  {
+   "digitar": "conf. total"
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "tecla": "ArrowUp",
+   "vezes": 6
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "tecla": "ArrowDown",
+   "vezes": 6
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "mostrar": "document.getElementById('qkK').value"
+  },
+  {
+   "conferir": {
+    "js": "document.getElementById('qkK').value==='cTot' && document.getElementById('qkExtra').style.display==='none'"
+   }
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "1 2"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Home"
+  },
+  {
+   "esperar": 1200
+  },
+  {
+   "mostrar": "document.getElementById('qkK').value"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "3:5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify(Object.values(M.exp.dias||{})[0])+' | '+JSON.stringify(S.exp||'')"
+  },
+  {
+   "mostrar": "JSON.stringify(expDia(expData).L)"
+  },
+  {
+   "conferir": {
+    "js": "(L=>!!L['1'].cTot&&!!L['2'].cTot&&!!L['3'].sep&&!L['3'].cTot)(expDia(expData).L)",
+    "semErros": true
+   }
+  }
+ ]
+}

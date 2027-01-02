@@ -1,0 +1,213 @@
+{
+ "nome": "data-por-cima-volta-digitada",
+ "objetivo": "Voltar a data digitando também devolve o que o turno tinha digitado por cima do valor de outro turno",
+ "tela": "#triagem",
+ "relogio": "2026-12-19T02:40:00Z",
+ "prep": [
+  "amostra",
+  {
+   "nome": "17/12 do turno; 18/12 já tem 9 paletes de outro turno na loja 1",
+   "js": "const E=expM();E.equipe=['ANA'];E.lojas=['1','2'];S.recs=[];S.dec={};S.turno='2026-12-17';S.turnoFixo=true;M.exp.dias={};M.contagem={};const c=contDia('2026-12-17',true);c.lojas['2']={pal:3,quem:'ANA'};contDia('2026-12-18',true).lojas['1']={pal:9,quem:'ANA'};mudou();desenhar();$('turno').value=S.turno"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id!=='turno'"
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 250
+  },
+  {
+   "digitar": "12182026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "'em 18: turno '+S.turno+' · '+['17','18','19'].map(d=>{const D='2026-12-'+d;return d+': '+JSON.stringify(Object.entries(((M.contagem||{})[D]||{}).lojas||{}).filter(([l,o])=>o.pal).map(([l,o])=>l+'='+o.pal))}).join(' | ')+' · janela='+($('modal').hidden?'nenhuma':$('mbox').innerText.replace(/\\s+/g,' ').slice(0,120))+' · aviso='+($('toast').hidden?'':$('toast').textContent)"
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "contagem"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "telaAtual==='contagem'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-contagem [data-ctp=\"1\"]"
+    }
+   },
+   "max": 200
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "66"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "'digitou 66: turno '+S.turno+' · '+['17','18','19'].map(d=>{const D='2026-12-'+d;return d+': '+JSON.stringify(Object.entries(((M.contagem||{})[D]||{}).lojas||{}).filter(([l,o])=>o.pal).map(([l,o])=>l+'='+o.pal))}).join(' | ')+' · janela='+($('modal').hidden?'nenhuma':$('mbox').innerText.replace(/\\s+/g,' ').slice(0,120))+' · aviso='+($('toast').hidden?'':$('toast').textContent)"
+  },
+  {
+   "conferir": {
+    "js": "((d,l)=>((((M.contagem||{})['2026-12-'+d]||{}).lojas||{})[l]||{}).pal||0)('18','1')===66"
+   }
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "telaAtual==='triagem'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id!=='turno'"
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 250
+  },
+  {
+   "digitar": "12192026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "'em 19: turno '+S.turno+' · '+['17','18','19'].map(d=>{const D='2026-12-'+d;return d+': '+JSON.stringify(Object.entries(((M.contagem||{})[D]||{}).lojas||{}).filter(([l,o])=>o.pal).map(([l,o])=>l+'='+o.pal))}).join(' | ')+' · janela='+($('modal').hidden?'nenhuma':$('mbox').innerText.replace(/\\s+/g,' ').slice(0,120))+' · aviso='+($('toast').hidden?'':$('toast').textContent)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.tagName!=='INPUT'"
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id!=='turno'"
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 250
+  },
+  {
+   "digitar": "12182026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "conferir": {
+    "js": "!$('modal').hidden"
+   },
+   "nome": "pergunta porque 18/12 já tem o do outro turno"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "'Ctrl+Z: turno '+S.turno+' · '+['17','18','19'].map(d=>{const D='2026-12-'+d;return d+': '+JSON.stringify(Object.entries(((M.contagem||{})[D]||{}).lojas||{}).filter(([l,o])=>o.pal).map(([l,o])=>l+'='+o.pal))}).join(' | ')+' · janela='+($('modal').hidden?'nenhuma':$('mbox').innerText.replace(/\\s+/g,' ').slice(0,120))+' · aviso='+($('toast').hidden?'':$('toast').textContent)"
+  },
+  {
+   "conferir": {
+    "js": "S.turno==='2026-12-18'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "((d,l)=>((((M.contagem||{})['2026-12-'+d]||{}).lojas||{})[l]||{}).pal||0)('18','1')===66&&((d,l)=>((((M.contagem||{})['2026-12-'+d]||{}).lojas||{})[l]||{}).pal||0)('19','1')===0",
+    "nome": "os 66 voltam para 18/12 e nada fica em 19/12"
+   }
+  }
+ ]
+}

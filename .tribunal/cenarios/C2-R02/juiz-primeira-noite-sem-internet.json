@@ -1,0 +1,210 @@
+{
+ "nome": "Juiz: primeira noite no app novo, PC desligado só desde ontem e sem internet lança antes dos outros",
+ "objetivo": "F-535 com UM dia de folga, e não seis: a sala só fechou o 15 (1 dia no Histórico e no Controle) e a NEUSA lançou 1 loja e 1 contagem do 16. Os dois lados têm o mesmo número de dias a mais. As correções da CHEFE no dia 15 (conferente e paletes) têm de ficar, ou ir para Conferir. Rodar com --velha publicada.",
+ "inicio": "2026-12-15T20:00:00-03:00",
+ "equipe": [
+  "TOBIAS",
+  "ROGERIO",
+  "KLEBER",
+  "CAMILO",
+  "NEUSA"
+ ],
+ "pcs": {
+  "sala": {
+   "versao": "velha"
+  },
+  "exp": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "NEUSA",
+   "cargo": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrarPelaNuvem",
+   "quem": "NEUSA"
+  },
+  {
+   "pc": "exp",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3500
+  },
+  {
+   "pc": "exp",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 1,
+   "valor": "ROGERIO",
+   "campo": "cTot"
+  },
+  {
+   "pc": "exp",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 15,
+   "loja": 1,
+   "valor": 5
+  },
+  {
+   "faz": "esperar",
+   "ms": 3500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{for(let i=0;i<50;i++){const e=(((M.exp.dias['2026-12-15']||{}).L||{})['1']||{}).cTot,c=(((M.contagem||{})['2026-12-15']||{}).lojas||{})['1'];if(e==='ROGERIO'&&c&&String(c.pal)==='5')return true;await new Promise(r=>setTimeout(r,200))}return false})()",
+   "nota": "o que a NEUSA lançou no dia 15 chegou à sala"
+  },
+  {
+   "pc": "exp",
+   "faz": "fechar",
+   "nota": "NEUSA desliga o PC"
+  },
+  {
+   "pc": "sala",
+   "faz": "atualizarApp",
+   "nota": "publicada a versão nova; a sala atualiza primeiro"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 1,
+   "valor": "CAMILO",
+   "campo": "cTot",
+   "nota": "a CHEFE corrige o conferente"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 15,
+   "loja": 1,
+   "valor": 6,
+   "nota": "e os paletes"
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia",
+   "nota": "fecha o 15"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "faz": "passar",
+   "horas": 24
+  },
+  {
+   "pc": "exp",
+   "faz": "atualizarApp",
+   "nota": "o app novo já estava guardado no PC"
+  },
+  {
+   "pc": "exp",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "exp",
+   "faz": "abrir",
+   "quem": "NEUSA"
+  },
+  {
+   "pc": "exp",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 16,
+   "loja": 10,
+   "valor": "KLEBER 16"
+  },
+  {
+   "pc": "exp",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 16,
+   "loja": 10,
+   "valor": 7
+  },
+  {
+   "pc": "exp",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const d=document.createElement(\"div\");d.id=\"__x\";d.style.cssText=\"position:fixed;bottom:0;left:0;font-size:1px\";document.body.appendChild(d);d.textContent=JSON.stringify({avisos:window.__avisos.slice(-3),conferir:(M.disputas||[]).map(x=>x.onde+\": \"+x.ficou+\" / \"+x.saiu)});return true})()",
+   "nota": "o que a CHEFE ficou sabendo"
+  },
+  {
+   "pc": "sala",
+   "faz": "ver",
+   "em": "#__x",
+   "letras": 1500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=M.exp.dias['2026-12-15'].L['1'].cTot==='CAMILO'||M.exp.dias['2026-12-15'].L['1'].cTot;if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "conferente do dia 15 corrigido pela CHEFE (era ROGERIO)"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=String(M.contagem['2026-12-15'].lojas['1'].pal)==='6'||M.contagem['2026-12-15'].lojas['1'];if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "paletes do dia 15 corrigidos (eram 5)"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const v=M.exp.dias['2026-12-15'].L['1'].cTot==='CAMILO'||M.exp.dias['2026-12-15'].L['1'].cTot;if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "no PC da NEUSA"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const v=String(M.contagem['2026-12-15'].lojas['1'].pal)==='6'||M.contagem['2026-12-15'].lojas['1'];if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "no PC da NEUSA"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

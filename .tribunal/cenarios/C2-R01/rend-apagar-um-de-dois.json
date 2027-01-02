@@ -1,0 +1,90 @@
+{
+ "nome": "rend-apagar-um-de-dois",
+ "objetivo": "Dois cálculos lançados na Expedição (124,3 kg na loja 1 e 130 kg na loja 2): apagar um dos salvos tira só o dele da Expedição (só teclado; preparo: os 2 cálculos lançados por código)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "const E=expM();E.equipe=['ANA','BIA'];E.saiu=[];E.meses['2026-12']=mesPadrao('2026-12');mudou();salvarJa();desenhar()",
+   "nome": "equipe fictícia, mês aberto"
+  },
+  {
+   "js": "const R=rendM();const a=rendNovo('traseiro');a.peso=124.3;a.loja='1';a.quem='ANA';R.atual=a;rendLancar(a);a.id=101;const D=expDia(a.data);D.rend={101:Object.values(D.rend)[0]};rendGuardar(a);const b=rendNovo('traseiro');b.peso=130;b.loja='2';b.quem='BIA';b.id=102;rendLancar(b);rendGuardar(b);R.atual=b;mudou();salvarJa();desenhar()",
+   "nome": "2 traseiros lançados"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "rendimento"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#rendimento'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "'Expedição: '+JSON.stringify(Object.values((expDia('2026-12-18')||{}).rend||{}).map(r=>Object.entries(r.lojas).map(([l,x])=>'loja '+l+' '+x.kg+' kg')))+' total='+calcExp(expDia('2026-12-18')).T.kg+' salvos='+JSON.stringify(rendM().hist.map(h=>h.peso))+' tela='+rendM().atual.peso+' '+document.querySelector('#v-rendimento .bar').textContent.slice(0,130)"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-rhx=\"0\"]"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Apagar este cálculo"
+    }
+   }
+  },
+  {
+   "mostrar": "$('mbox').textContent"
+  },
+  {
+   "foto": "janela"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Apagar"
+    }
+   },
+   "max": 4
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "'Expedição: '+JSON.stringify(Object.values((expDia('2026-12-18')||{}).rend||{}).map(r=>Object.entries(r.lojas).map(([l,x])=>'loja '+l+' '+x.kg+' kg')))+' total='+calcExp(expDia('2026-12-18')).T.kg+' salvos='+JSON.stringify(rendM().hist.map(h=>h.peso))+' tela='+rendM().atual.peso+' '+document.querySelector('#v-rendimento .bar').textContent.slice(0,130)"
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "conferir": {
+    "js": "Math.abs(calcExp(expDia('2026-12-18')).T.kg-130)<0.01 && rendM().hist.length===1"
+   }
+  }
+ ]
+}

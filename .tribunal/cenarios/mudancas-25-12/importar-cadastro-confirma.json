@@ -1,0 +1,32 @@
+{
+ "nome": "Importar cadastros pergunta antes de substituir",
+ "objetivo": "F-235",
+ "prep": "amostra",
+ "passos": [
+  {
+   "js": "(()=>{M.banco={'1':[{prod:'A',forn:'F',cx:1,pcs:1,te:1,data:'01/12/2026'}],'2':[{prod:'B',forn:'F',cx:1,pcs:1,te:1,data:'01/12/2026'}]}; const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['cod','prod']]),'Banco de tara'); importarPlanilha(wb);})()",
+   "nome": "planilha só com cabeçalho"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "Object.keys(M.banco).length===2 && document.querySelector('#mbox').textContent.includes('2 → 0') && document.activeElement.textContent==='Cancelar'",
+    "nome": "pergunta, foco em Cancelar"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "Object.keys(M.banco).length===2",
+    "nome": "cancelar mantém"
+   }
+  }
+ ]
+}

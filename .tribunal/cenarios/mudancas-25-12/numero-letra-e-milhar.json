@@ -1,0 +1,132 @@
+{
+ "nome": "Número com letra ou ponto de milhar: avisa, não grava e fica o anterior",
+ "objetivo": "decisões de 25/12: 1.068 perguntar; letra avisar e manter",
+ "prep": "amostra",
+ "passos": [
+  {
+   "ir": "#rendimento"
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "js": "(()=>{const e=document.querySelector('#v-rendimento [data-rd=\"peso\"]'); e.focus(); e.select();})()",
+   "nome": "campo"
+  },
+  {
+   "digitar": "250,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "rendM().atual.peso===250.5"
+   }
+  },
+  {
+   "js": "(()=>{const e=document.querySelector('#v-rendimento [data-rd=\"peso\"]'); e.focus(); e.select();})()",
+   "nome": "campo"
+  },
+  {
+   "digitar": "1.284"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "rendM().atual.peso===250.5 && document.querySelector('#v-rendimento [data-rd=\"peso\"]').value.startsWith('250,5') && document.body.textContent.includes('Ficou em dúvida')"
+   }
+  },
+  {
+   "js": "(()=>{const e=document.querySelector('#v-rendimento [data-rd=\"peso\"]'); e.focus(); e.select();})()",
+   "nome": "campo"
+  },
+  {
+   "digitar": "29O,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "rendM().atual.peso===250.5 && document.body.textContent.includes('tem letra')"
+   }
+  },
+  {
+   "js": "(()=>{const e=document.querySelector('#v-rendimento [data-rd=\"peso\"]'); e.focus(); e.select();})()",
+   "nome": "campo"
+  },
+  {
+   "digitar": "1284,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "js": "rendM().atual.peso===1284.5"
+   }
+  },
+  {
+   "ir": "#inventario"
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "js": "(()=>{const b=[...document.querySelectorAll('#v-inventario button')].find(b=>/linha|adicionar|\\+/i.test(b.textContent)); b && b.click();})()",
+   "nome": "linha"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "js": "(()=>{const e=document.querySelector('#v-inventario [data-ik=\"bruto\"]'); e.focus(); e.select();})()",
+   "nome": "bruto"
+  },
+  {
+   "digitar": "500"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "js": "(()=>{const e=document.querySelector('#v-inventario [data-ik=\"bruto\"]'); e.focus(); e.select();})()",
+   "nome": "bruto"
+  },
+  {
+   "digitar": "1.068"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "JSON.stringify([invAtual().linhas[0].bruto, document.querySelector('#v-inventario [data-ik=\"bruto\"]').value])"
+  },
+  {
+   "conferir": {
+    "js": "invAtual().linhas[0].bruto===500 && document.body.textContent.includes('Ficou em dúvida')"
+   }
+  }
+ ]
+}

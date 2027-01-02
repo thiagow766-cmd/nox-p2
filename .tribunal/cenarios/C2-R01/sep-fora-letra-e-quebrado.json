@@ -1,0 +1,135 @@
+{
+ "nome": "sep-fora-letra-e-quebrado",
+ "objetivo": "Item fora da pré: 12x nas caixas e 2,5 nas unidades são recusados com aviso; 1.200 unidades valem mil e duzentas",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='foraAdd'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "fora da pré"
+    }
+   }
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "PRESUNTO COZIDO FATIADO"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "445120"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "12x"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "(S.fora||[]).length+' '+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "!(S.fora||[]).length"
+   }
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "2,5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "(S.fora||[]).length+' '+$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "!(S.fora||[]).length"
+   }
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1.200"
+  },
+  {
+   "mostrar": "JSON.stringify({campos:['fUc','fCx','fUn'].map(k=>$(k)&&$(k).value),msg:$('fMsg')&&$('fMsg').textContent})"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "JSON.stringify(S.fora.map(x=>({loja:x.loja,prod:x.prod,uncx:x.uncx,cx:x.cx,un:x.un})))"
+  },
+  {
+   "conferir": {
+    "js": "S.fora[0].un===1200&&S.fora[0].cx===150"
+   }
+  }
+ ]
+}

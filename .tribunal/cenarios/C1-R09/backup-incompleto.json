@@ -1,0 +1,99 @@
+{
+ "nome": "backup-incompleto",
+ "relogio": "2026-12-18T22:30:00",
+ "bibliotecas": false,
+ "objetivo": "Arquivo com o cabeçalho certo mas sem dados (dia e cadastros vazios) não pode ser restaurado",
+ "tela": "#painel",
+ "prep": [
+  "amostra"
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "banco de tara"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Backup e importação"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Restaurar backup"
+    }
+   },
+   "max": 120
+  },
+  {
+   "arquivos": [
+    "backup-dados-sem-conteudo.json"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "JSON.stringify([!$('modal').hidden,S.recs.length,(document.querySelector('#toast,.toast,#aviso')||{}).textContent])+' '+(document.activeElement===document.body?'PAGINA':document.activeElement.tagName+'#'+document.activeElement.id+' '+(document.activeElement.textContent||document.activeElement.value||'').trim().slice(0,30))"
+  },
+  {
+   "foto": "janela"
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 2000
+  },
+  {
+   "mostrar": "JSON.stringify({recs:S.recs&&S.recs.length,banco:M.banco&&Object.keys(M.banco).length})"
+  },
+  {
+   "foto": "depois"
+  },
+  {
+   "conferir": {
+    "js": "!!(M.banco && Object.keys(M.banco).length>0)"
+   }
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length>0"
+   },
+   "foto": "f5"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

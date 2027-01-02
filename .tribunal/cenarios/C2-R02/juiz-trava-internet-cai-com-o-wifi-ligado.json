@@ -1,0 +1,86 @@
+{
+ "nome": "Juiz: a internet cai com o Wi-Fi ligado logo depois do aviso de versão nova",
+ "objetivo": "O dono aceitou que sem internet o PC continua na versão que tem. Aqui o Wi-Fi fica ligado e só a internet cai, no minuto entre o aviso e a atualização. O PC não pode ficar fora do ar até a internet voltar.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "peso"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "faz": "publicar",
+   "prazo": 4000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "VERS.nova?true:'ainda não soube'",
+   "espera": 70000,
+   "nota": "avisou que saiu versão nova"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const f=window.fetch.bind(window);window.__morto=1;window.fetch=(...a)=>window.__morto?Promise.reject(new TypeError('Failed to fetch')):f(...a);return navigator.onLine})()",
+   "nota": "a internet cai, e o Wi-Fi continua ligado: o navegador acha que está conectado"
+  },
+  {
+   "faz": "esperar",
+   "ms": 12000
+  },
+  {
+   "faz": "esperar",
+   "ms": 45000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const d=document.getElementById('verFora');return !d?true:'continua fora do ar sem internet, 45 s depois: '+d.innerText.replace(/\\n/g,' ')})()",
+   "espera": 20000,
+   "nota": "sem internet não há como atualizar: o PC volta a trabalhar"
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#v-peso [data-pk][data-col=\"H\"]"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "98,45"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "faz": "esperar",
+   "ms": 800
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "Object.values(S.peso).some(o=>Number(o.H)===98.45)?true:'nada gravado'",
+   "nota": "e grava o que a pessoa lança"
+  }
+ ]
+}

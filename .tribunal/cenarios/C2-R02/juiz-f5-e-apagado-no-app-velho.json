@@ -1,0 +1,158 @@
+{
+ "nome": "Juiz: os PCs novos recarregam (F5) e logo depois a doca, no app publicado, apaga um KG",
+ "objetivo": "F-579. A doca viu o KG. A sala e a mesa recarregam. A doca apaga o KG. Ele pode ficar, mas não calado. Rodar com --velha publicada.",
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  },
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 101.5
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 9,
+   "campo": "kg",
+   "valor": 209.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 3,
+   "campo": "kg",
+   "valor": 312.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "espera": 60000,
+   "nota": "a doca viu o peso",
+   "js": "(()=>{const v=(((((M.exp||{}).dias||{})['2026-12-14']||{}).L||{})[3]||{}).kg;if(v!==312.5)throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 4,
+   "campo": "kg",
+   "valor": 401.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 80000,
+   "nota": "mais de 75 segundos"
+  },
+  {
+   "pc": "sala",
+   "faz": "recarregar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "recarregar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "apagar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 3,
+   "campo": "kg",
+   "nota": "a doca apaga"
+  },
+  {
+   "faz": "esperar",
+   "ms": 9000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 12000,
+   "nota": "o apagado saiu, ou Conferir mostra que ficou",
+   "js": "(()=>{const v=(((((M.exp||{}).dias||{})['2026-12-14']||{}).L||{})[3]||{}).kg,b=document.getElementById('nuvPede');if(v!==undefined&&(b.hidden||!(M.disputas||[]).some(d=>/312,5/.test(d.ficou+' '+d.saiu))))throw new Error('FICOU CALADO: '+v+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  }
+ ]
+}

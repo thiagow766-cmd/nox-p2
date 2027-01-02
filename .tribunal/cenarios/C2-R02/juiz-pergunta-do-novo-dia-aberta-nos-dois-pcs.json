@@ -1,0 +1,102 @@
+{
+ "nome": "Juiz: pergunta do Novo dia aberta nos dois PCs",
+ "objetivo": "F-584 (janela do Novo dia não segura a nuvem). O lote pesado na mesa com a pergunta aberta na sala entra no dia que fecha; quando a mesa fecha o dia, a pergunta da sala fecha com aviso e não fecha o turno novo.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const L=linhasPeso().flatMap(g=>g.linhas);const k0=L[0].k,k1=L[1].k;S.peso[k0]={H:500,I:10,pal:[{o:'c',kg:20}],M:20};S.peso[k1]={H:91.5};S.fora=[{id:9001,loja:'3',prod:'QUEIJO',cod:'55',uncx:'',cx:10,un:'',dono:'cx'}];M.div=[{id:'dx1',dRec:'2026-12-13',nf:'123',loja:'3',cod:'77',prod:'ALCATRA',tipo:'Peso',status:'Aberta'}];M.medias={'555':{prod:'PICANHA',cheia:20,final:18,f:{}}};rendM();mudou();salvarJa();await _gravando;return L.length>3})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "triagem"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{document.getElementById('novodia').click();return !document.getElementById('modal').hidden&&/novo dia/i.test(document.getElementById('mbox').textContent)})()",
+   "nota": "sala abre a pergunta do Novo dia"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{S.peso[linhasPeso().flatMap(g=>g.linhas)[3].k]={H:88.5,I:4};mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa pesa mais um lote"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(S.peso[linhasPeso().flatMap(g=>g.linhas)[3].k]||{}).H===88.5?true:'ainda não recebeu'",
+   "espera": 20000,
+   "nota": "entra com a pergunta aberta"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "!document.getElementById('modal').hidden"
+  },
+  {
+   "pc": "mesa",
+   "faz": "tela",
+   "tela": "triagem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{document.getElementById('novodia').click();const b=[...document.querySelectorAll('#mbox .mbtn button')].find(x=>/^Novo dia/.test(x.textContent));b.click();return S.recs.length===0})()",
+   "nota": "a mesa faz o Novo dia"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "S.recs.length===0&&document.getElementById('modal').hidden?true:'a pergunta continua, pedido com '+S.recs.length",
+   "espera": 30000,
+   "nota": "a pergunta da sala fecha"
+  },
+  {
+   "pc": "sala",
+   "faz": "avisou",
+   "texto": "fechou sem guardar"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const T=(await turnosLer()).filter(t=>t.turno==='2026-12-14');return T.length===1&&Object.values(T[0].S.peso).some(o=>o.H===88.5)?true:JSON.stringify(T.map(t=>[t.turno,t.S.recs.length,Object.values(t.S.peso).map(o=>o.H)]))})()",
+   "espera": 15000,
+   "nota": "o turno 14 está uma vez no Histórico, com o lote de 88,5"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

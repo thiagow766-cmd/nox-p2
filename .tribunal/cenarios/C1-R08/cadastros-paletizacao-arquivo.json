@@ -1,0 +1,68 @@
+{
+ "nome": "Cadastros: Carregar amarração do arquivo e Juntar",
+ "objetivo": "Os botões da Paletização pelo teclado; a janela de conflito; Ctrl+Z desfaz",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "banco"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Paletização"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Carregar amarração"
+    }
+   },
+   "max": 90
+  },
+  {
+   "js": "window._a=JSON.stringify(M.pal); window._n=Object.keys(M.pal).length",
+   "nome": "ref"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "JSON.stringify([!$('modal').hidden, $('mbox').textContent.slice(0,200), _n, Object.keys(M.pal).length, document.activeElement.textContent.slice(0,40)])"
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify([Object.keys(M.pal).length, JSON.stringify(M.pal)===_a])"
+  },
+  {
+   "conferir": {
+    "js": "JSON.stringify(M.pal)===_a"
+   }
+  }
+ ]
+}

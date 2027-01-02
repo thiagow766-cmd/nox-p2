@@ -1,0 +1,150 @@
+{
+ "nome": "Juiz: doca parada no mesmo turno manda 40 KG velhos, sem faltar dia, e a mesa recém-entrada recebe",
+ "objetivo": "F-574, limite 2. Como o da doca parada, mas ninguém abriu o dia seguinte. A mesa não sabe qual valor é o velho: pode ficar com o que veio, e Conferir tem de mostrar todas as lojas em que isso aconteceu, e não só 30. Os 40 valores entram por atalho. Rodar com --velha publicada.",
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  },
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 101.5
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "nota": "atalho: digitar loja por loja levaria minutos; o que se testa é a junção",
+   "js": "(()=>{const L=M.exp.dias['2026-12-14'].L;for(let l=1;l<=40;l++)(L[l]=L[l]||{}).kg=100.5+l;mudou();return true})()"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "espera": 15000,
+   "nota": "a doca viu os valores de antes",
+   "js": "(()=>{const v=((((M.exp||{}).dias||{})['2026-12-14']||{}).L||{})[40]?.kg;if(v!==140.5)throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": false,
+   "nota": "a doca fica parada"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "nota": "atalho: digitar loja por loja levaria minutos; o que se testa é a junção",
+   "js": "(()=>{const L=M.exp.dias['2026-12-14'].L;for(let l=1;l<=40;l++)(L[l]=L[l]||{}).kg=300.5+l;mudou();return true})()"
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "fechar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "espera": 15000,
+   "nota": "a mesa recebeu as correções",
+   "js": "(()=>{const v=((((M.exp||{}).dias||{})['2026-12-14']||{}).L||{})[40]?.kg;if(v!==340.5)throw new Error('veio '+JSON.stringify(v)+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu+' #'+(d.antigo||0)).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 50,
+   "campo": "kg",
+   "valor": 77.5
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": true,
+   "nota": "a doca volta e manda tudo o que tem"
+  },
+  {
+   "faz": "esperar",
+   "ms": 18000
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "espera": 15000,
+   "js": "(()=>{if(((((M.exp||{}).dias||{})['2026-12-14']||{}).L||{})[50]?.kg!==77.5)throw new Error('a mesa não recebeu a loja 50');return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "focar",
+   "em": "#nuvPede",
+   "nota": "chegar ao aviso não é o que se testa"
+  },
+  {
+   "pc": "mesa",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "nota": "cada valor velho que ficou aparece na lista",
+   "js": "(()=>{const c=document.getElementById('mbox'),t=c?c.textContent:'',L=M.exp.dias['2026-12-14'].L,v=[];for(let l=1;l<=40;l++)if(L[l].kg!==300.5+l)v.push(l);const fora=v.filter(l=>!t.includes('loja '+l+' (KG)'));if(fora.length)throw new Error(v.length+' de 40 ficaram velhas; fora da lista: '+fora.join(','));return true})()"
+  }
+ ]
+}

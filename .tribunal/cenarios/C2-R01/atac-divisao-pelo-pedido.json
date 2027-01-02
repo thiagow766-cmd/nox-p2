@@ -1,0 +1,90 @@
+{
+ "nome": "atac-divisao-pelo-pedido",
+ "objetivo": "Triagem, Dividir por loja do atacado com meia caixa: a coluna \"Pelo pedido\" + ajuste tem de dar a coluna \"Caixas\"",
+ "tela": "#painel",
+ "prep": "vazio",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/Importar PDFs/.test(document.activeElement.innerText||document.activeElement.value||'')"
+   },
+   "max": 40
+  },
+  {
+   "arquivos": [
+    "cego/atac.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "445566"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.tagName==='SUMMARY'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "foto": "divisao"
+  },
+  {
+   "mostrar": "document.querySelector('#v-triagem .cxdiv tbody').innerText"
+  },
+  {
+   "conferir": {
+    "js": "[...document.querySelectorAll('#v-triagem .cxdiv tbody tr')].every(r=>{const n=k=>Number(r.cells[k].innerText.replace(/[^\\d,.-]/g,'').replace(',','.'));return n(3)===n(5)})"
+   }
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "nome": "sep-copiar-loja-toda-nao-separou",
+ "objetivo": "Loja em que todos os itens foram marcados \"Não separou\": a barra mostra a loja, os dois botões com (0) e desligados, e não oferece outra loja",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='sepLoja'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Home"
+  },
+  {
+   "esperar": 250
+  },
+  {
+   "tecla": "ArrowDown",
+   "ate": {
+    "js": "$('sepLoja').value==='12'"
+   },
+   "max": 20,
+   "pausa": 200
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "conferir": {
+    "js": "$('sepLoja').value==='12'&&$('copLoja').value==='12'"
+   }
+  },
+  {
+   "anotar": "marca Não separou em todos os itens da loja 12"
+  },
+  {
+   "js": "itens(true).forEach(i=>{if(i.todas['12'])dec(i.cod).ns.push('12')});mudou();desenhar()",
+   "nome": "preparo: todos os itens da loja 12 em Não separou"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "$('sepLoja').value+' '+$('copLoja').value+' '+[...document.querySelectorAll('[data-cpcod]')].map(b=>b.innerText+(b.disabled?' desligado':'')).join(' | ')"
+  },
+  {
+   "foto": "loja12"
+  },
+  {
+   "conferir": {
+    "js": "$('copLoja').value==='12'&&[...document.querySelectorAll('[data-cpcod]')].every(b=>b.disabled&&/\\(0\\)/.test(b.innerText))"
+   }
+  }
+ ]
+}

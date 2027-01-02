@@ -1,0 +1,144 @@
+{
+ "nome": "Diabo: Novo dia sem internet e um nome anotado tira da tela o turno cheio da equipe",
+ "objetivo": "F-538 só foi consertado para o turno novo TOTALMENTE vazio. A doca, sem internet, faz Novo dia e anota um separador; a sala já está no turno 21 com o pedido e um lote pesado. Quando a internet volta, o turno com o pedido tem de continuar na tela dos dois. Os dois PCs no app novo.",
+ "inicio": "2026-12-20T20:00:00-03:00",
+ "equipe": [
+  "TOBIAS",
+  "ROGERIO",
+  "KLEBER",
+  "CAMILO",
+  "ODAIR"
+ ],
+ "pcs": {
+  "sala": {},
+  "doca": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "ODAIR",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 20
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "ODAIR"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "faz": "passar",
+   "horas": 24
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 21
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "colab",
+   "loja": 1,
+   "valor": "KLEBER"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 104.5
+  },
+  {
+   "faz": "passar",
+   "minutos": 5
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "triagem",
+   "nota": "o Novo dia fica na Triagem; no Painel o encarregado só vê, e o app desfaz"
+  },
+  {
+   "pc": "doca",
+   "faz": "novoDia",
+   "nota": "sem internet, fecha o turno 20 que está na tela dela"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "S.recs.length===0&&S.turno==='2026-12-21'",
+   "nota": "turno novo aberto na doca"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(async()=>{const V=['painel','triagem','atacado','empilhador','separacao','peso','memoria','pallets','folhas','expedicao','contagem','rendimento','inventario'],R=[];for(const v of V){location.hash='#'+v;await new Promise(r=>setTimeout(r,150));if(jtTurnoCheio(S)){R.push(v+': '+TURNO_NOTAS.concat('dec').filter(k=>jtCheio(S[k])).join());break}}if(R.length)throw new Error('SÓ DE PASSEAR FICOU CHEIO em '+R.join());return S.recs.length===0})()",
+   "nota": "só passear pelas telas não pode contar como lançamento"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "colab",
+   "loja": 3,
+   "valor": "CAMILO",
+   "nota": "anota UM separador"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const T=(await turnosLer()).map(x=>x.turno+' '+x.S.recs.length+' linhas '+Object.keys(x.S.peso||{}).length+' lotes');if(S.recs.length<100)throw new Error('NA TELA: turno '+S.turno+' com '+S.recs.length+' linhas, '+Object.keys(S.peso).length+' lotes. GUARDADOS: '+T.join(' | ')+'. AVISOS: '+window.__avisos.slice(-2).join(' // '));return true})()",
+   "nota": "o turno com o pedido continua na tela da sala"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(async()=>{if(S.recs.length<100)throw new Error('NA TELA: turno '+S.turno+' com '+S.recs.length+' linhas. AVISOS: '+window.__avisos.slice(-3).join(' // '));return true})()",
+   "nota": "e na doca"
+  },
+  {
+   "pc": "sala",
+   "faz": "foto",
+   "nome": "sala-depois"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

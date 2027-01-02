@@ -1,0 +1,19 @@
+{
+ "nome": "aud-rendimento-tirar-da-expedicao",
+ "objetivo": "Traseiro de 124,3 kg lançado na loja 1; o botão Tirar da Expedição devolve o KG e os itens de PESOS ao que eram antes",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": {"nome": "peça lançada pelo app", "js": "const E=expM();E.equipe=['ANA'];E.lojas=['1','2'];S.turno='2026-12-18';S.turnoFixo=true;const A=rendM().atual=rendNovo('traseiro');A.loja='1';A.quem='ANA';rendLancar(A);rendGuardar(A);mudou();desenhar()"},
+ "passos": [
+  {"conferir": {"js": "Math.abs(calcExp(expDia('2026-12-18')).T.kg-124.3)<0.5&&calcExp(expDia('2026-12-18')).T.itens>0"}},
+  {"tecla": "Control+k", "espera": {"foco": {"seletor": "#qkIn"}}},
+  {"digitar": "rendimento"},
+  {"tecla": "Enter", "espera": {"js": "location.hash==='#rendimento'"}},
+  {"esperar": 700},
+  {"tecla": "Tab", "ate": {"foco": {"seletor": "#rdTirarExp"}}, "max": 120},
+  {"tecla": "Enter", "espera": {"aviso": {"contem": "tirados da Expedição"}}},
+  {"esperar": 400},
+  {"conferir": {"js": "calcExp(expDia('2026-12-18')).T.kg===0&&calcExp(expDia('2026-12-18')).T.itens===0"}},
+  {"conferir": {"js": "!$('rdTirarExp')&&!!$('rdLancar')"}}
+ ]
+}

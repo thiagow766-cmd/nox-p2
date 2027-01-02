@@ -1,0 +1,106 @@
+{
+ "nome": "rel-peso-fixo-separado",
+ "objetivo": "F-425: o Relatório mostra separado o que passou na balança e o peso fixo (caixas × kg da caixa); a soma continua a mesma do Controle de pedidos",
+ "relogio": "2026-12-27T23:40:00",
+ "tela": "#peso",
+ "soTeclado": true,
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');S.recs=S.recs.filter(r=>r.cod==='7702'||r.cod==='640058');_cache=null;const d=dec('7702');d.tipo='unidade';d.pf=1;d.kgcx=25;d.uncx=25;d.caixas='';S.fora=[];_cache=null;mudou();salvarJa();desenhar()",
+   "nome": "patinho vira produto de peso fixo (25 kg por caixa) e o contra filé continua de peso"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-peso input[data-pk=\"1335241|640058\"][data-col=\"H\"]"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "205"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 400
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "controle"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cpedidos'"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#cpEnviar"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "enviado"
+    }
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "relatórios"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#relatorios'"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "$('rlTxt').value.split('\\n').filter(l=>/peso|balan|kg/i.test(l)).join(' // ')"
+  },
+  {
+   "foto": "relatorio"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const K=M.cp.filter(r=>r[10]==='kg'&&+r[11]>0&&!/Falta pesar|Não separado|Sem Un/.test(r[15])),so=(f,c)=>K.filter(f).reduce((t,r)=>t+ +r[c],0),b=r=>r[8]==='Peso',x=r=>r[8]!=='Peso',c=dadosRel('dia',{id:'2026-12-27',datas:['2026-12-27']}).cp,t=$('rlTxt').value;return so(x,12)>0&&so(b,12)>0&&Math.abs(c.fixEnv-so(x,12))<.01&&Math.abs(c.fixPed-so(x,11))<.01&&Math.abs(c.envKg-c.fixEnv-so(b,12))<.01&&t.includes('na balança: '+nf(so(b,12),0)+' de '+nf(so(b,11),0)+' kg · peso fixo (caixas × kg da caixa): '+nf(so(x,12),0)+' de '+nf(so(x,11),0)+' kg')})()"
+   }
+  }
+ ]
+}

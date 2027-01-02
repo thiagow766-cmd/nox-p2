@@ -1,0 +1,50 @@
+{
+ "nome": "Contagem: Esc desfaz o que está sendo digitado",
+ "objetivo": "Esc num campo alterado volta ao valor gravado.",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "ArrowUp"
+  },
+  {
+   "digitar": "99"
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "[data-ctp=\"1\"]",
+     "igual": "12"
+    }
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "conferir": {
+    "js": "M.contagem['2026-12-23'].lojas['1'].pal===12"
+   }
+  }
+ ]
+}

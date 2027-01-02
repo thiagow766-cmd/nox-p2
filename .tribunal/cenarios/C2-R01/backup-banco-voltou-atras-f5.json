@@ -1,0 +1,58 @@
+{
+ "nome": "backup-banco-voltou-atras-f5",
+ "objetivo": "O banco voltou atrás, a pergunta de recuperar está na tela e a pessoa aperta F5 sem responder: a pergunta volta (F-447)",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "js": "(async()=>{bkVigiaOk=true;clearTimeout(_tSalvar);await _gravando;const v=JSON.parse(JSON.stringify(S));v.recs=v.recs.slice(0,10);v.peso={};v.emp={};v.dec={};const t=Date.now();await new Promise(r=>setTimeout(r,50));await bkCopiaDia();sessionStorage.setItem('t_n',S.recs.length);salvarJa=function(){};await idbGravar({dia:v,cad:M,salvo:t});})()",
+   "nome": "cópia do dia completa; o banco ficou com 10 linhas gravadas antes dela"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "O turno anterior não está no app"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "S.recs.length===10"
+   }
+  },
+  {
+   "mostrar": "'linhas '+S.recs.length+' SALVO_EM '+(SALVO_EM?'sim':0)+' janela='+($('modal').hidden?'nenhuma':$('mbox').innerText.replace(/\\s+/g,' ').slice(0,200))+' foco='+(document.activeElement.innerText||'').slice(0,30)"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "'linhas '+S.recs.length+' SALVO_EM '+(SALVO_EM?'sim':0)+' janela='+($('modal').hidden?'nenhuma':$('mbox').innerText.replace(/\\s+/g,' ').slice(0,200))+' foco='+(document.activeElement.innerText||'').slice(0,30)"
+  },
+  {
+   "foto": "depois"
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "O turno anterior não está no app"
+    }
+   }
+  }
+ ]
+}

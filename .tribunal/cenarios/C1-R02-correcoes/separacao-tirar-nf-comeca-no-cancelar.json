@@ -1,0 +1,138 @@
+{
+  "nome": "Separação das lojas: a janela 'Tirar a NF' abre no Cancelar (F-055) — dois Enter não apagam a NF anotada",
+  "objetivo": "Com o pedido de exemplo, anotar só com teclado a NF 458213 de uma loja ('NF com problema (SEFAZ)', Enter, digitar, voltar ao botão) e apertar Enter duas vezes no botão. A janela 'Tirar a NF' tem que abrir no Cancelar, o 2º Enter fecha sem apagar a NF e o cursor volta ao botão. Depois, tirar de propósito tem que funcionar.",
+  "tela": "#separacao",
+  "prep": "amostra",
+  "passos": [
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "nome": "Pular para a tela"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "foco": {
+          "tela": "separacao"
+        }
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "js": "!!document.activeElement && !!document.activeElement.dataset && document.activeElement.dataset.nfon !== undefined"
+      },
+      "max": 150
+    },
+    {
+      "mostrar": "'cursor no botão NF da loja ' + document.activeElement.dataset.nfon"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "!!document.activeElement && !!document.activeElement.dataset && document.activeElement.dataset.nfn !== undefined"
+      }
+    },
+    {
+      "digitar": "458213"
+    },
+    {
+      "tecla": "Shift+Tab",
+      "ate": {
+        "js": "!!document.activeElement && !!document.activeElement.dataset && document.activeElement.dataset.nfon !== undefined"
+      },
+      "max": 10
+    },
+    {
+      "conferir": {
+        "js": "Object.values(S.nf || {}).some(o => String(o.nf) === '458213')"
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "janela": {
+          "contem": "Tirar a NF"
+        }
+      }
+    },
+    {
+      "conferir": {
+        "foco": {
+          "nome": "Cancelar"
+        }
+      },
+      "foto": "janela-abre-no-cancelar"
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "esperar": 400
+    },
+    {
+      "conferir": {
+        "semJanela": true
+      }
+    },
+    {
+      "conferir": {
+        "js": "Object.values(S.nf || {}).some(o => String(o.nf) === '458213')"
+      }
+    },
+    {
+      "conferir": {
+        "js": "!!document.activeElement && !!document.activeElement.dataset && document.activeElement.dataset.nfon !== undefined"
+      }
+    },
+    {
+      "anotar": "Agora de propósito: Enter, Shift+Tab até o botão vermelho e Enter."
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "janela": {
+          "contem": "Tirar a NF"
+        }
+      }
+    },
+    {
+      "tecla": "Shift+Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#mbox [data-mb=\"0\"]"
+        }
+      },
+      "max": 4
+    },
+    {
+      "conferir": {
+        "js": "document.activeElement.classList.contains('dng')"
+      }
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "esperar": 500
+    },
+    {
+      "conferir": {
+        "semJanela": true
+      }
+    },
+    {
+      "conferir": {
+        "js": "!Object.values(S.nf || {}).some(o => String(o.nf) === '458213')"
+      }
+    },
+    {
+      "conferir": {
+        "semErros": true
+      }
+    }
+  ]
+}

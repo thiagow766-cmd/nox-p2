@@ -1,0 +1,389 @@
+{
+ "nome": "RAMIRO 2: no Empilhador, nome errado, dois nomes, pedido que muda depois e ressuprimento",
+ "objetivo": "Conferir os pontos de quem desceu quando o pedido aumenta, diminui ou o produto sai das lojas depois, e se o ressuprimento tem limite",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=['RAMIRO','IRIS','CELINA','ODAIR','SEVERO','NEUSA','RAMON'];expM().confAuto='';salvar();desenhar()",
+   "nome": "equipe inventada, com RAMIRO e RAMON"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.desc!==undefined"
+   },
+   "max": 80
+  },
+  {
+   "mostrar": "document.activeElement.dataset.desc"
+  },
+  {
+   "mostrar": "JSON.stringify(['1222732','789043','974335','1120924'].map(c=>{const i=itensCaixa().find(x=>x.cod===c);return i?c+': cx '+i.calc.cx+' P '+i.calc.P+' = '+Math.round(i.calc.cx/i.calc.P*100)/100+' · '+(S.desceu[c]||'')+' falta '+empFalta(i):c+' saiu'}))"
+  },
+  {
+   "anotar": "nome errado, começo que serve para dois, gente de fora, dois nomes"
+  },
+  {
+   "focar": "#v-empilhador [data-desc='1222732']"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "ram"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "($('toast')||{}).textContent+' | '+S.desceu['1222732']"
+  },
+  {
+   "focar": "#v-empilhador [data-desc='1222732']"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "ramiru"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "($('toast')||{}).textContent+' | '+S.desceu['1222732']"
+  },
+  {
+   "focar": "#v-empilhador [data-desc='974335']"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "raphael"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "($('toast')||{}).textContent+' | '+S.desceu['974335']"
+  },
+  {
+   "foto": "fora-da-equipe"
+  },
+  {
+   "mostrar": "JSON.stringify(pontosPeriodo([S.turno]).perdidos)"
+  },
+  {
+   "focar": "#v-empilhador [data-desc='974335']"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "ramiro, iris"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "focar": "#v-empilhador [data-desc='1120924']"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "iris"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "focar": "#v-empilhador [data-desc='789043']"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "ramiro"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "JSON.stringify(['1222732','789043','974335','1120924'].map(c=>{const i=itensCaixa().find(x=>x.cod===c);return i?c+': cx '+i.calc.cx+' P '+i.calc.P+' = '+Math.round(i.calc.cx/i.calc.P*100)/100+' · '+(S.desceu[c]||'')+' falta '+empFalta(i):c+' saiu'}))"
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*1000)/1000,'pal '+Math.round(p.sepPal*1000)/1000,'desc '+Math.round(p.puxIt*1000)/1000+'/'+Math.round(p.puxPal*1000)/1000]])))+' cel3='+((expDia(S.turno).L['3']||{}).sep||'')"
+  },
+  {
+   "anotar": "à mão RAMIRO: 1222732 (1 + 751/374=2,01) + 974335 meio (0,5 + 351/50/2=3,51) + 789043 (1 + 1130/50=22,6): 2,5 produtos 0,25 + 28,12 pallets 2,81 = 3,06"
+  },
+  {
+   "anotar": "o pedido do 789043 aumenta 1.000 caixas DEPOIS de descer: os pontos devem esperar o Já desceu?"
+  },
+  {
+   "js": "window._r=S.recs.find(x=>x.cod==='789043');window._q=_r.qPed;_r.qPed=Number(_r.qPed)+20000;mudou();desenhar()",
+   "nome": "pedido da loja aumenta (como PDF novo)"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "JSON.stringify(['1222732','789043','974335','1120924'].map(c=>{const i=itensCaixa().find(x=>x.cod===c);return i?c+': cx '+i.calc.cx+' P '+i.calc.P+' = '+Math.round(i.calc.cx/i.calc.P*100)/100+' · '+(S.desceu[c]||'')+' falta '+empFalta(i):c+' saiu'}))"
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*1000)/1000,'pal '+Math.round(p.sepPal*1000)/1000,'desc '+Math.round(p.puxIt*1000)/1000+'/'+Math.round(p.puxPal*1000)/1000]])))+' cel3='+((expDia(S.turno).L['3']||{}).sep||'')"
+  },
+  {
+   "mostrar": "document.querySelector(\"[data-desc='789043']\").closest('td').innerText.replace(/\\s+/g,' ')"
+  },
+  {
+   "foto": "aumentou"
+  },
+  {
+   "anotar": "CELINA desce o resto: ODAIR lança o resto dela no + com a quantidade que falta"
+  },
+  {
+   "js": "_r.qPed=_q;mudou();desenhar()",
+   "nome": "pedido volta ao que era"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "JSON.stringify(['1222732','789043','974335','1120924'].map(c=>{const i=itensCaixa().find(x=>x.cod===c);return i?c+': cx '+i.calc.cx+' P '+i.calc.P+' = '+Math.round(i.calc.cx/i.calc.P*100)/100+' · '+(S.desceu[c]||'')+' falta '+empFalta(i):c+' saiu'}))"
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*1000)/1000,'pal '+Math.round(p.sepPal*1000)/1000,'desc '+Math.round(p.puxIt*1000)/1000+'/'+Math.round(p.puxPal*1000)/1000]])))+' cel3='+((expDia(S.turno).L['3']||{}).sep||'')"
+  },
+  {
+   "anotar": "o pedido DIMINUI depois de descer (loja 6 cancelada pelo coordenador): os pallets que ele já desceu"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separacao"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "focar": "#v-separacao [data-nsep='789043'][data-l='2']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "tecla": "1"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "focar": "#v-separacao [data-nsep='789043'][data-l='3']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "tecla": "1"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "focar": "#v-separacao [data-nsep='789043'][data-l='6']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "tecla": "1"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "focar": "#v-separacao [data-nsep='789043'][data-l='7']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "tecla": "1"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "focar": "#v-separacao [data-nsep='789043'][data-l='12']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "tecla": "1"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "JSON.stringify(['1222732','789043','974335','1120924'].map(c=>{const i=itensCaixa().find(x=>x.cod===c);return i?c+': cx '+i.calc.cx+' P '+i.calc.P+' = '+Math.round(i.calc.cx/i.calc.P*100)/100+' · '+(S.desceu[c]||'')+' falta '+empFalta(i):c+' saiu'}))"
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*1000)/1000,'pal '+Math.round(p.sepPal*1000)/1000,'desc '+Math.round(p.puxIt*1000)/1000+'/'+Math.round(p.puxPal*1000)/1000]])))+' cel3='+((expDia(S.turno).L['3']||{}).sep||'')"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "anotar": "ressuprimento maior que a conta: 1120924 (IRIS, 2,57 pallets) recebe RAMIRO desceu mais 60"
+  },
+  {
+   "focar": "[data-dmadd='1120924']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "ramiro"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "60"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "($('toast')||{}).textContent"
+  },
+  {
+   "mostrar": "document.querySelector(\"[data-desc='1120924']\").closest('td').innerText.replace(/\\s+/g,' ')"
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*1000)/1000,'pal '+Math.round(p.sepPal*1000)/1000,'desc '+Math.round(p.puxIt*1000)/1000+'/'+Math.round(p.puxPal*1000)/1000]])))+' cel3='+((expDia(S.turno).L['3']||{}).sep||'')"
+  },
+  {
+   "foto": "ressuprimento-60"
+  },
+  {
+   "anotar": "produto que sai de TODAS as lojas depois de descer"
+  },
+  {
+   "js": "['1','2','3','6','7','8','12','15','20','21','29','31'].forEach(l=>tirarDaLoja('974335',l,'d'));desenhar()",
+   "nome": "974335 sai de todas as lojas por decisão do coordenador"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "JSON.stringify(['1222732','789043','974335','1120924'].map(c=>{const i=itensCaixa().find(x=>x.cod===c);return i?c+': cx '+i.calc.cx+' P '+i.calc.P+' = '+Math.round(i.calc.cx/i.calc.P*100)/100+' · '+(S.desceu[c]||'')+' falta '+empFalta(i):c+' saiu'}))"
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*1000)/1000,'pal '+Math.round(p.sepPal*1000)/1000,'desc '+Math.round(p.puxIt*1000)/1000+'/'+Math.round(p.puxPal*1000)/1000]])))+' cel3='+((expDia(S.turno).L['3']||{}).sep||'')"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

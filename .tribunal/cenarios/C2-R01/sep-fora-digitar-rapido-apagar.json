@@ -1,0 +1,144 @@
+{
+ "nome": "sep-fora-digitar-rapido-apagar",
+ "objetivo": "Item fora da pré, 8 por caixa: 244 digitado sem pausa dá 31 caixas; apagar e digitar 16 dá 2; apagar as unidades limpa as caixas; digitar 5 caixas dá 40 unidades",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='foraAdd'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "fora da pré"
+    }
+   }
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "PRESUNTO COZIDO FATIADO"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "445120"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "244",
+   "atraso": 0
+  },
+  {
+   "mostrar": "JSON.stringify({campos:['fUc','fCx','fUn'].map(k=>$(k)&&$(k).value),msg:$('fMsg')&&$('fMsg').textContent})"
+  },
+  {
+   "conferir": {
+    "js": "$('fCx').value==='31'"
+   }
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "16",
+   "atraso": 0
+  },
+  {
+   "mostrar": "JSON.stringify({campos:['fUc','fCx','fUn'].map(k=>$(k)&&$(k).value),msg:$('fMsg')&&$('fMsg').textContent})"
+  },
+  {
+   "conferir": {
+    "js": "$('fCx').value==='2'"
+   }
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "tecla": "Backspace"
+  },
+  {
+   "mostrar": "JSON.stringify({campos:['fUc','fCx','fUn'].map(k=>$(k)&&$(k).value),msg:$('fMsg')&&$('fMsg').textContent})"
+  },
+  {
+   "conferir": {
+    "js": "$('fCx').value===''"
+   }
+  },
+  {
+   "tecla": "Shift+Tab"
+  },
+  {
+   "digitar": "5"
+  },
+  {
+   "mostrar": "JSON.stringify({campos:['fUc','fCx','fUn'].map(k=>$(k)&&$(k).value),msg:$('fMsg')&&$('fMsg').textContent})"
+  },
+  {
+   "conferir": {
+    "js": "$('fUn').value==='40'"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "JSON.stringify(S.fora.map(x=>({loja:x.loja,prod:x.prod,uncx:x.uncx,cx:x.cx,un:x.un})))"
+  },
+  {
+   "conferir": {
+    "js": "S.fora[0].cx===5&&S.fora[0].un===40"
+   }
+  }
+ ]
+}

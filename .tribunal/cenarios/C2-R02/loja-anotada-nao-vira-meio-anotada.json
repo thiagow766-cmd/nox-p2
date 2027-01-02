@@ -1,0 +1,156 @@
+{
+ "nome": "Loja toda anotada não vira meio anotada, nem com item tirado",
+ "objetivo": "F-595, o lado contrário: com nome em todos os itens, o aviso do Novo dia fica vazio e nenhum pallet fica sem dono, antes e depois de tirar 4 itens com os 4 motivos e de pesar.",
+ "tela": "separacao",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=['SEVERO','IRIS','RAMIRO','CELINA'];expM().confAuto='';expM().dias={};S.colab={};S.colabP={};S.sepq={};S.peso={};dadosSeparacao().forEach((g,i)=>{S.colab[g.loja]=i%2?'RAMIRO':'IRIS, CELINA';S.colabP[g.loja]='SEVERO'});mudou();syncExpTurno();salvar();desenhar()",
+   "nome": "todas as lojas com nome"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separacao"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='sepLoja'"
+   },
+   "max": 60
+  },
+  {
+   "tecla": "ArrowDown",
+   "ate": {
+    "js": "sepLoja==='3'"
+   },
+   "max": 60
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify([semSeparador(),expDia(S.turno).L['3'],(ptsTurno()||{}).it['3'],itens(true).filter(i=>i.lojasExcl&&i.lojasExcl['3']).map(i=>i.cod)])"
+  },
+  {
+   "conferir": {
+    "js": "(o=>!o.u.length&&!o.p.length)(semSeparador())&&!pontosPeriodo([S.turno]).perdidos.length"
+   }
+  },
+  {
+   "focar": "#v-separacao [data-nsep='684563'][data-l='3']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "tecla": "1"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "conferir": {
+    "js": "(o=>!o.u.length&&!o.p.length)(semSeparador())&&!pontosPeriodo([S.turno]).perdidos.length"
+   }
+  },
+  {
+   "focar": "#v-separacao [data-nsep='789043'][data-l='3']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "tecla": "2"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "conferir": {
+    "js": "(o=>!o.u.length&&!o.p.length)(semSeparador())&&!pontosPeriodo([S.turno]).perdidos.length"
+   }
+  },
+  {
+   "focar": "#v-separacao [data-nsep='678736'][data-l='3']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "tecla": "3"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "conferir": {
+    "js": "(o=>!o.u.length&&!o.p.length)(semSeparador())&&!pontosPeriodo([S.turno]).perdidos.length"
+   }
+  },
+  {
+   "focar": "#v-separacao [data-nsep='691093'][data-l='3']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "tecla": "4"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "conferir": {
+    "js": "(o=>!o.u.length&&!o.p.length)(semSeparador())&&!pontosPeriodo([S.turno]).perdidos.length"
+   }
+  },
+  {
+   "mostrar": "JSON.stringify([semSeparador(),expDia(S.turno).L['3'],(ptsTurno()||{}).it['3'],itens(true).filter(i=>i.lojasExcl&&i.lojasExcl['3']).map(i=>i.cod)])"
+  },
+  {
+   "conferir": {
+    "js": "itens(true).filter(i=>i.lojasExcl&&i.lojasExcl['3']).length===4"
+   }
+  },
+  {
+   "js": "linhasPeso().flatMap(g=>g.linhas).slice(0,20).forEach(x=>{S.peso[x.k]=Object.assign(S.peso[x.k]||{},{H:80,M:'sem'})});mudou();syncExpTurno();desenhar()",
+   "nome": "20 lotes pesados"
+  },
+  {
+   "conferir": {
+    "js": "(o=>!o.u.length&&!o.p.length)(semSeparador())&&!pontosPeriodo([S.turno]).perdidos.length"
+   }
+  }
+ ]
+}

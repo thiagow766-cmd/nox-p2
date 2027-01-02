@@ -1,0 +1,62 @@
+{
+ "nome": "peso-liquido-do-dia-negativo",
+ "objetivo": "Lote com peso líquido negativo (0,5 kg no lugar de 150): na própria Pesagem, o peso líquido do dia no alto não desconta o lote errado (atalho: foco no Peso bruto)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  }
+ ],
+ "passos": [
+  {
+   "ir": "#peso"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "focar": "#v-peso input[data-pk=\"1335241|640058\"][data-col=\"H\"]"
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "ir": "#peso"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "focar": "#v-peso input[data-pk=\"1348743|640058\"][data-col=\"H\"]"
+  },
+  {
+   "digitar": "0,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-peso *')].filter(e=>/peso líquido do dia/.test(e.textContent)&&e.children.length<=3).map(e=>e.textContent).pop()"
+  },
+  {
+   "foto": "pesagem"
+  },
+  {
+   "conferir": {
+    "js": "/300,08/.test([...document.querySelectorAll('#v-peso *')].filter(e=>/peso líquido do dia/.test(e.textContent)&&e.textContent.length<60).map(e=>e.textContent).join(' '))"
+   }
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "nome": "Empilhador: com o nome, o produto está feito; pedido maior volta a pedir",
+ "objetivo": "Sem Conferido: o contador do menu, da tela e do Painel seguem Quem desceu; se o pedido aumenta aparece quanto falta e o botão Já desceu",
+ "tela": "#empilhador",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=['ANA','BRUNO','CARLOS','DIEGO','EVA','FABIO','GIL'];salvar();desenhar()",
+   "nome": "equipe"
+  }
+ ],
+ "passos": [
+  {
+   "conferir": {
+    "js": "!document.querySelector('#v-empilhador th:last-child').textContent.includes('Conferido')&&!document.querySelector('[data-emp]')&&/Já desceram: 0 de 13/.test($('v-empilhador').textContent)"
+   }
+  },
+  {
+   "focar": "#v-empilhador [data-desc]"
+  },
+  {
+   "digitar": "ev"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200,
+   "conferir": {
+    "js": "/Já desceram: 1 de 13/.test($('v-empilhador').textContent)&&$('nEmp').textContent==='1/13'&&!!document.activeElement.dataset.desc"
+   }
+  },
+  {
+   "digitar": "eva"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200,
+   "conferir": {
+    "js": "$('nEmp').textContent==='2/13'"
+   }
+  },
+  {
+   "foto": "dois-feitos"
+  },
+  {
+   "js": "const c=Object.keys(S.desceu)[0],r=S.recs.find(x=>x.cod===c);r.qPed=Number(r.qPed)+500;mudou();desenhar()",
+   "nome": "o pedido do 1º produto aumentou 500"
+  },
+  {
+   "esperar": 200,
+   "conferir": {
+    "js": "$('nEmp').textContent==='1/13'&&/desceu .* agora são/.test($('v-empilhador').textContent)"
+   }
+  },
+  {
+   "foto": "aumentou"
+  },
+  {
+   "focar": "[data-dmok]"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200,
+   "conferir": {
+    "js": "$('nEmp').textContent==='2/13'&&!document.querySelector('[data-dmok]')&&!!document.activeElement.dataset.dmadd"
+   }
+  },
+  {
+   "js": "const c=Object.keys(S.desceu)[0],r=S.recs.find(x=>x.cod===c);r.qPed=Number(r.qPed)-300;mudou();desenhar()",
+   "nome": "o pedido diminuiu"
+  },
+  {
+   "esperar": 200,
+   "conferir": {
+    "js": "$('nEmp').textContent==='2/13'&&!document.querySelector('[data-dmok]')"
+   }
+  },
+  {
+   "js": "S.fora=[{id:1,loja:'2',prod:'PRESUNTO',cod:'445120',gtin:'445120',uncx:8,cx:30,un:'',por:'x'}];M.pal['445120']={cod:'445120',prod:'PRESUNTO',lay:5,alt:3};mudou();desenhar()",
+   "nome": "item fora da pré com 30 caixas (2 pallets)"
+  },
+  {
+   "focar": "[data-desc='F_445120']"
+  },
+  {
+   "digitar": "gil"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 600,
+   "conferir": {
+    "js": "$('nEmp').textContent==='3/14'&&S.desceu.F_445120==='GIL'&&puxTurno().GIL===2&&puxItens().GIL===1"
+   }
+  },
+  {
+   "foto": "fora-da-pre"
+  },
+  {
+   "ir": "#painel"
+  },
+  {
+   "esperar": 300,
+   "conferir": {
+    "js": "/Empilhador desceu/.test($('v-painel').textContent)&&/3 de 14 produtos com/.test($('v-painel').textContent)"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

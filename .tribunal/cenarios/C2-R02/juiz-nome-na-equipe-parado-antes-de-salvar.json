@@ -1,0 +1,205 @@
+{
+ "nome": "Juiz: nome novo na lista da equipe, parado mais de 90 s antes de Salvar",
+ "objetivo": "Pelo teclado. A sala escreve um nome no fim da lista da equipe e para mais de 90 s (o relógio de espera pula 95 s), com mudança de outro PC esperando. O nome continua à vista; ao sair do campo ele some, e o Salvar grava a lista velha e diz que salvou.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const o=performance.now.bind(performance);window.__sal=0;performance.now=()=>o()+window.__sal;window.__k=linhasPeso().flatMap(g=>g.linhas)[0].k;return true})()",
+   "nota": "o relógio de espera pode pular para a frente"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{document.querySelector('#v-expedicao [data-ea=\"equipe\"]').click();return !!document.getElementById('expEq')})()",
+   "nota": "aba Equipe e lojas"
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#expEq"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Control+End",
+   "nota": "fim da lista"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "P"
+  },
+  {
+   "faz": "esperar",
+   "ms": 150
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "A"
+  },
+  {
+   "faz": "esperar",
+   "ms": 150
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "U"
+  },
+  {
+   "faz": "esperar",
+   "ms": 150
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "L"
+  },
+  {
+   "faz": "esperar",
+   "ms": 150
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "I"
+  },
+  {
+   "faz": "esperar",
+   "ms": 150
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "N"
+  },
+  {
+   "faz": "esperar",
+   "ms": 150
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "O"
+  },
+  {
+   "faz": "esperar",
+   "ms": 150
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{S.resp='MESA';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa muda outra coisa"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{window.__sal+=95000;return true})()",
+   "nota": "passam 95 s com a pessoa parada no meio do número"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "/PAULINO$/.test(document.getElementById('expEq').value)&&S.resp==='MESA'",
+   "espera": 5000,
+   "nota": "a mudança da mesa entrou e o nome continua no campo"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.activeElement.id==='expEqSalvar'?true:document.activeElement.id",
+   "nota": "cursor no botão Salvar equipe e lojas"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "expM().equipe.indexOf('PAULINO')>=0?true:'a equipe ficou sem o nome: '+expM().equipe.slice(-3).join(', ')+'; avisos: '+JSON.stringify(window.__avisos.slice(-1))",
+   "nota": "o nome digitado foi salvo"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

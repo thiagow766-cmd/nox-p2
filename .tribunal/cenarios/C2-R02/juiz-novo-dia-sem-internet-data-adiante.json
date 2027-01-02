@@ -1,0 +1,236 @@
+{
+ "nome": "Juiz: Novo dia sem internet num PC parado, com a data do turno seguinte ao da equipe",
+ "objetivo": "F-538 com a data adiante: a regra do conserto só segura o turno da equipe quando o turno vazio tem data igual ou anterior. Aqui a NEUSA, sem internet, faz Novo dia às 7h (o turno dela nasce com a data 17) e a equipe ainda está no turno 16, cheio. O turno 16 tem de ficar na tela, ou estar inteiro no Histórico com aviso que diga onde ele está. Rodar com --velha publicada.",
+ "inicio": "2026-12-15T20:00:00-03:00",
+ "equipe": [
+  "TOBIAS",
+  "ROGERIO",
+  "KLEBER",
+  "CAMILO",
+  "NEUSA"
+ ],
+ "pcs": {
+  "sala": {
+   "versao": "velha"
+  },
+  "exp": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "criarPessoa",
+   "nome": "NEUSA",
+   "cargo": "encarregado"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "exp",
+   "faz": "entrarPelaNuvem",
+   "quem": "NEUSA"
+  },
+  {
+   "pc": "exp",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3500
+  },
+  {
+   "pc": "exp",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 1,
+   "valor": "ROGERIO",
+   "campo": "cTot"
+  },
+  {
+   "pc": "exp",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 15,
+   "loja": 1,
+   "valor": 5
+  },
+  {
+   "faz": "esperar",
+   "ms": 3500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{for(let i=0;i<50;i++){const e=(((M.exp.dias['2026-12-15']||{}).L||{})['1']||{}).cTot,c=(((M.contagem||{})['2026-12-15']||{}).lojas||{})['1'];if(e==='ROGERIO'&&c&&String(c.pal)==='5')return true;await new Promise(r=>setTimeout(r,200))}return false})()",
+   "nota": "o que a NEUSA lançou no dia 15 chegou à sala"
+  },
+  {
+   "pc": "exp",
+   "faz": "fechar",
+   "nota": "NEUSA desliga o PC"
+  },
+  {
+   "pc": "sala",
+   "faz": "atualizarApp",
+   "nota": "publicada a versão nova; a sala atualiza primeiro"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 15,
+   "loja": 1,
+   "valor": "CAMILO",
+   "campo": "cTot",
+   "nota": "a CHEFE corrige o conferente"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "cont",
+   "dia": 15,
+   "loja": 1,
+   "valor": 6,
+   "nota": "e os paletes"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const u=SEG.meta.usuarios.find(x=>x.nome==='NEUSA');acUsuario(u);u.ajuste.triagem=2;salvarJa();return true})()",
+   "nota": "a CHEFE liberou a Triagem para a NEUSA"
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "faz": "passar",
+   "horas": 24
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 16
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "colab",
+   "dia": 16,
+   "loja": 5,
+   "valor": "RAMIRO"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "dia": 16,
+   "loja": 1,
+   "valor": 206.4,
+   "lote": "1331584|529433"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "pc": "exp",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "exp",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "faz": "passar",
+   "horas": 11,
+   "nota": "7h da manhã do dia 17"
+  },
+  {
+   "pc": "exp",
+   "faz": "abrir",
+   "quem": "NEUSA"
+  },
+  {
+   "pc": "exp",
+   "faz": "tela",
+   "tela": "triagem"
+  },
+  {
+   "pc": "exp",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "exp",
+   "faz": "conferir",
+   "js": "(()=>{const v=(S.turno==='2026-12-17'&&S.recs.length===0)||(S.turno+' '+S.recs.length);if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "turno dela: 17, vazio"
+  },
+  {
+   "pc": "exp",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const T=(await turnosLer()).filter(x=>x.turno==='2026-12-16'&&x.S.recs.length===157).length,o={tela:S.turno+' com '+S.recs.length+' linhas',guardado:T,avisos:window.__avisos.filter(a=>/turno|Hist/i.test(a)).slice(-3)};window.__sit=o;return true})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=(window.__sit.tela.indexOf('157')>=0||window.__sit.guardado>=1)||window.__sit;if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "o turno 16 está na tela ou no Histórico"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=window.__sit.tela.indexOf('157')>=0||window.__sit;if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "o turno 16 continua na tela da CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "foto",
+   "nome": "juiz-chefe"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v=window.__sit.tela.indexOf('157')>=0||window.__avisos.some(a=>/Hist[óo]rico|guardad/i.test(a))||window.__sit;if(v!==true)throw new Error('VEIO: '+JSON.stringify(v));return true})()",
+   "nota": "se saiu da tela, o aviso diz onde está"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

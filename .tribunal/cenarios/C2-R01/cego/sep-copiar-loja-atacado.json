@@ -1,0 +1,58 @@
+{
+ "nome": "T2 copiar loja so atacado",
+ "objetivo": "Com o filtro na Loja 30 (so atacado) os codigos copiados tem de ser os dela",
+ "tela": "#separacao",
+ "prep": [
+  "amostra",
+  {
+   "js": "atacImportar({pedido:'884512',forn:'FRIMESA',emissao:'26/12/2026',nomes:{},prods:[\n {prod:'LINGUICA CALABRESA CX 18KG',emb:'18 KG',ref:'55021',plu:'731204',totalPdf:14,pdf:{'30':8,'1':6}},\n {prod:'SALSICHA HOT DOG CX 15KG',emb:'15 KG',ref:'55044',plu:'801224',totalPdf:5,pdf:{'30':5}}]},'ped884512.pdf'); desenhar();",
+   "nome": "pedido de atacado 884512 (lojas 30 e 1)"
+  }
+ ],
+ "passos": [
+  {
+   "focar": "#sepLoja"
+  },
+  {
+   "tecla": "ArrowDown",
+   "vezes": 12,
+   "pausa": 250
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify({filtro:$('sepLoja').value,barra:$('copLoja')&&$('copLoja').value,opcoes:[...($('copLoja')||{options:[]}).options].map(o=>o.value)})"
+  },
+  {
+   "foto": "filtro30"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Copiar unitário"
+    }
+   },
+   "max": 30
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "navigator.clipboard.readText()"
+  },
+  {
+   "mostrar": "$('v-separacao').innerText.slice(0,900)"
+  },
+  {
+   "conferir": {
+    "js": "$('sepLoja').value==='30' && $('copLoja') && $('copLoja').value==='30'"
+   },
+   "foto": "loja30"
+  }
+ ]
+}

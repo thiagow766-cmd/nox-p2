@@ -1,0 +1,79 @@
+{
+ "nome": "div-repetir",
+ "objetivo": "Trazer a mesma planilha duas vezes seguidas não duplica as reclamações (só teclado)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "divergências"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#divergencias'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Trazer da planilha"
+    }
+   },
+   "max": 80
+  },
+  {
+   "arquivos": [
+    "div-5-reclamacoes.xlsx"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "mostrar": "$('toast').textContent+' | total='+M.div.length+' '+JSON.stringify(M.div.map(x=>[x.cod,x.gtin,x.prod,x.tipo,x.status,x.resolvido||'']))"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Trazer da planilha"
+    }
+   },
+   "max": 80
+  },
+  {
+   "arquivos": [
+    "div-5-reclamacoes.xlsx"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "mostrar": "$('toast').textContent+' | total='+M.div.length+' '+JSON.stringify(M.div.map(x=>[x.cod,x.gtin,x.prod,x.tipo,x.status,x.resolvido||'']))"
+  },
+  {
+   "conferir": {
+    "js": "new Set(M.div.map(x=>x.prod+x.tipo)).size===M.div.length"
+   }
+  }
+ ]
+}

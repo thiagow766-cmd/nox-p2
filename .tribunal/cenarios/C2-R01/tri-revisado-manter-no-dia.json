@@ -1,0 +1,114 @@
+{
+ "nome": "tri-revisado-manter-no-dia",
+ "objetivo": "O PDF revisado veio sem a linguiça e a pessoa aperta Enter (Manter): a linha continua, a mensagem não fica verde, e importar o PDF completo de novo não pergunta nada",
+ "tela": "#painel",
+ "prep": "vazio",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Importar PDFs"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "cego/pre1.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "js": "window._r=JSON.stringify(S.recs)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Importar PDFs"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "tri-pre1-sem-linguica.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "sem um produto"
+    }
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&JSON.stringify(S.recs)===window._r&&$('msg').classList.contains('bad')"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Importar PDFs"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "cego/pre1.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "conferir": {
+    "js": "$('modal').hidden&&JSON.stringify(S.recs)===window._r&&$('msg').classList.contains('ok')&&/Nada novo/.test($('msg').textContent)"
+   }
+  }
+ ]
+}

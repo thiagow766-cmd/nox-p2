@@ -1,0 +1,148 @@
+{
+ "nome": "Backup de ontem restaurado no app velho sem internet, e o PC atualiza: o turno da equipe continua na tela de todos",
+ "objetivo": "Ponto que o Diabo deixou sem testar na 2ª volta (F-551): o turno do backup é mais antigo que o da nuvem; não é um turno novo aberto aqui. Nada sai da tela da equipe e nada se perde. Rodar com --velha publicada.",
+ "inicio": "2026-12-14T20:00:00-03:00",
+ "ritmo": 1,
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 50.5
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{window.__bk=1;localStorage.setItem('teste-bk',JSON.stringify({S,M}));return S.turno==='2026-12-14'})()",
+   "nota": "o backup de ontem"
+  },
+  {
+   "faz": "passar",
+   "horas": 24
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 140.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(async()=>{await nuvemPuxar();return S.turno==='2026-12-15'})()",
+   "espera": 8000,
+   "nota": "a doca (velha) já viu o turno 15"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const b=JSON.parse(localStorage.getItem('teste-bk'));S=b.S;M=b.M;salvarJa();return S.turno==='2026-12-14'})()",
+   "nota": "restaura o de ontem, sem internet"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "doca",
+   "faz": "fechar"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 3,
+   "valor": 77.7
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "doca",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "doca",
+   "faz": "abrir",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 9000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const v='turno='+S.turno+' linhas='+S.recs.length+' L1='+(S.peso.L1||{}).H+' L3='+(S.peso.L3||{}).H;if(S.turno!=='2026-12-15'||S.peso.L1.H!==140.5||S.peso.L3.H!==77.7||S.recs.length<100)throw new Error('VEIO '+v+' AVISOS: '+window.__avisos.slice(-3).join(' // '));return true})()",
+   "nota": "o turno 15 continua na tela da sala"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const v='turno='+S.turno+' linhas='+S.recs.length+' L1='+(S.peso.L1||{}).H+' L3='+(S.peso.L3||{}).H;if(S.turno!=='2026-12-15'||S.peso.L1.H!==140.5||S.peso.L3.H!==77.7)throw new Error('VEIO '+v+' AVISOS: '+window.__avisos.slice(-3).join(' // '));return true})()",
+   "nota": "e a doca volta para ele"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

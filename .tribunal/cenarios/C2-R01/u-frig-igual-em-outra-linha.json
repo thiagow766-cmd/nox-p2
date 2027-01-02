@@ -1,0 +1,173 @@
+{
+ "nome": "u-frig-igual-em-outra-linha",
+ "objetivo": "Frigorífico: a linha igual nos dois turnos vira uma só; trocada pelo turno, a troca vai com ele e a do outro volta",
+ "tela": "#triagem",
+ "relogio": "2026-12-19T02:40:00Z",
+ "prep": [
+  "amostra",
+  {
+   "nome": "estado de partida",
+   "js": "const E=expM();E.equipe=['ANA','BIA'];E.lojas=['1','2'];S.recs=[];S.dec={};S.turno='2026-12-17';S.turnoFixo=true;M.exp.dias={};M.contagem={};const c=contDia('2026-12-17',true),e=contDia('2026-12-18',true);c.fech=[{\"nome\":\"CARLA\",\"reb\":5,\"cont\":\"\",\"pux\":\"\"},{\"nome\":\"ANA\",\"reb\":1,\"cont\":\"\",\"pux\":\"\"}];e.fech=[{\"nome\":\"ANA\",\"reb\":1,\"cont\":\"\",\"pux\":\"\"}];mudou();desenhar();$('turno').value=S.turno"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id!=='turno'"
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 250
+  },
+  {
+   "digitar": "12182026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "'em 18: turno '+S.turno.slice(8)+' · '+['17','18','19'].map(d=>d+': '+((((M.contagem||{})['2026-12-'+d]||{}).fech||[]).map(f=>f.nome?f.nome+' '+f.reb:'(vazia)').join(' + ')||'-')).join(' | ')+' · aviso='+($('toast').hidden?'':$('toast').textContent.slice(0,220))"
+  },
+  {
+   "conferir": {
+    "js": "M.contagem['2026-12-18'].fech.map(f=>f.nome+' '+f.reb).join()==='ANA 1,CARLA 5'",
+    "nome": "em 18/12: uma ANA 1, dos dois turnos, e a CARLA 5 embaixo"
+   }
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "contagem"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "telaAtual==='contagem'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-contagem [data-cff=\"0.reb\"]"
+    }
+   },
+   "max": 200
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "'trocou a 1ª linha para ANA 2: turno '+S.turno.slice(8)+' · '+['17','18','19'].map(d=>d+': '+((((M.contagem||{})['2026-12-'+d]||{}).fech||[]).map(f=>f.nome?f.nome+' '+f.reb:'(vazia)').join(' + ')||'-')).join(' | ')+' · aviso='+($('toast').hidden?'':$('toast').textContent.slice(0,220))"
+  },
+  {
+   "conferir": {
+    "js": "M.contagem['2026-12-18'].fech[0].reb===2"
+   }
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "telaAtual==='triagem'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id!=='turno'"
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#turno"
+    }
+   },
+   "max": 250
+  },
+  {
+   "digitar": "12192026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "'em 19: turno '+S.turno.slice(8)+' · '+['17','18','19'].map(d=>d+': '+((((M.contagem||{})['2026-12-'+d]||{}).fech||[]).map(f=>f.nome?f.nome+' '+f.reb:'(vazia)').join(' + ')||'-')).join(' | ')+' · aviso='+($('toast').hidden?'':$('toast').textContent.slice(0,220))"
+  },
+  {
+   "conferir": {
+    "js": "((M.contagem['2026-12-19']||{}).fech||[]).map(f=>f.nome+' '+f.reb).join()==='ANA 2,CARLA 5'",
+    "nome": "o que o turno trocou e a CARLA 5 vão para 19/12"
+   }
+  },
+  {
+   "conferir": {
+    "js": "((M.contagem['2026-12-18']||{}).fech||[]).map(f=>f.nome+' '+f.reb).join()==='ANA 1'",
+    "nome": "a ANA 1 do outro turno volta em 18/12, sozinha"
+   }
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "nome": "atac-caixas-desceram-menos",
+ "objetivo": "Atacado de 7 cx (2,5 + 4 + 0,5): desceram 6; a divisão entre as lojas soma 6, o Painel diz \"Faltam 1 cx\" e a tela, o Empilhador e a Separação dão o mesmo número",
+ "tela": "#painel",
+ "prep": "vazio",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/Importar PDFs/.test(document.activeElement.innerText||document.activeElement.value||'')"
+   },
+   "max": 40
+  },
+  {
+   "arquivos": [
+    "cego/atac.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "445566"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f==='desc'"
+   },
+   "max": 120
+  },
+  {
+   "digitar": "6"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "foto": "desceram"
+  },
+  {
+   "mostrar": "JSON.stringify({desc:S.dec['445566'].desc,cx:itens(true).find(i=>i.cod==='445566').calc.cx,porLoja:itens(true).find(i=>i.cod==='445566').calc.porLoja,dif:(itens(true).find(i=>i.cod==='445566').calc.aviso||{}).dif})"
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-triagem article.it')].find(a=>/445566/.test(a.textContent)).innerText.replace(/\\s+/g,' ')"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "painel"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#painel'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "$('v-painel').innerText.match(/Alertas[\\s\\S]{0,200}/)[0]"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "document.querySelector('#v-empilhador tbody').innerText"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "JSON.stringify(dadosSeparacao().map(g=>[g.loja,g.totAt]))"
+  },
+  {
+   "conferir": {
+    "js": "dadosSeparacao().reduce((t,g)=>t+g.totAt,0)===6"
+   }
+  },
+  {
+   "conferir": {
+    "js": "/Faltam 1 cx/.test(painel().alertas.map(a=>a[1]).join())"
+   }
+  }
+ ]
+}

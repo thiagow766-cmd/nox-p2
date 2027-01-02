@@ -1,0 +1,107 @@
+{
+ "nome": "sep-fora-apagar-caixas",
+ "objetivo": "Item fora da pré, 8 por caixa: digita 50 caixas por engano, apaga o campo Caixas e salva sem mais nada: não pode gravar as 400 unidades calculadas do número apagado",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='foraAdd'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "fora da pré"
+    }
+   }
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "PRESUNTO COZIDO FATIADO"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "445120"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "50"
+  },
+  {
+   "mostrar": "JSON.stringify({campos:['fUc','fCx','fUn'].map(k=>$(k)&&$(k).value),msg:$('fMsg')&&$('fMsg').textContent})"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "tecla": "Backspace"
+  },
+  {
+   "mostrar": "JSON.stringify({campos:['fUc','fCx','fUn'].map(k=>$(k)&&$(k).value),msg:$('fMsg')&&$('fMsg').textContent})"
+  },
+  {
+   "foto": "janela"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "(S.fora||[]).length?JSON.stringify(S.fora.map(x=>({loja:x.loja,prod:x.prod,uncx:x.uncx,cx:x.cx,un:x.un}))):'nada gravado'"
+  },
+  {
+   "mostrar": "$('toast').textContent"
+  },
+  {
+   "conferir": {
+    "js": "!(S.fora||[]).length"
+   }
+  }
+ ]
+}

@@ -1,0 +1,281 @@
+{
+ "nome": "Número pela metade na Expedição e na Contagem, e a data do turno corrigida em outro PC",
+ "objetivo": "F-598. Corrigir a data não troca o turno: os lançamentos vão juntos e o que a pessoa estava digitando continua no campo, com a vírgula. Depois do Tab, o número inteiro está no dia corrigido, e não sobra nada no dia antigo.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const o=performance.now.bind(performance);window.__sal=0;performance.now=()=>o()+window.__sal;return true})()",
+   "nota": "o relógio de espera pode pular para a frente"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "[data-kg=\"1\"]"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "9"
+  },
+  {
+   "faz": "esperar",
+   "ms": 220
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "8"
+  },
+  {
+   "faz": "esperar",
+   "ms": 220
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": ","
+  },
+  {
+   "faz": "esperar",
+   "ms": 220
+  },
+  {
+   "pc": "mesa",
+   "faz": "tela",
+   "tela": "painel"
+  },
+  {
+   "pc": "mesa",
+   "faz": "tela",
+   "tela": "triagem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "focar",
+   "em": "#turno",
+   "nota": "chegar ao campo não é o que se testa"
+  },
+  {
+   "pc": "mesa",
+   "faz": "digitar",
+   "texto": "12152026"
+  },
+  {
+   "pc": "mesa",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 30000,
+   "js": "NUV.puxando===true",
+   "nota": "a mudança do outro PC chegou e está esperando a pessoa"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{window.__sal+=95000;return true})()",
+   "nota": "passam 95 s com a pessoa parada no meio do número"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 10000,
+   "js": "(()=>{const e=document.activeElement;return S.turno==='2026-12-15'&&e.value===\"98,\"?true:S.turno+' '+e.tagName+' '+JSON.stringify(e.value)})()",
+   "nota": "a data nova entrou, e o texto continua no campo como estava"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "4"
+  },
+  {
+   "faz": "esperar",
+   "ms": 220
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "5"
+  },
+  {
+   "faz": "esperar",
+   "ms": 220
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "faz": "esperar",
+   "ms": 2500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const a=((((M.exp||{}).dias||{})['2026-12-15']||{L:{}}).L['1']||{}).kg,b=((((M.exp||{}).dias||{})['2026-12-14']||{L:{}}).L['1']||{}).kg;return Number(a)===98.45&&b==null?true:'no dia novo '+JSON.stringify(a)+', no antigo '+JSON.stringify(b)})()",
+   "nota": "o número inteiro, no dia corrigido e só nele"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "contagem"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "[data-ctp=\"1\"]"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "1"
+  },
+  {
+   "faz": "esperar",
+   "ms": 220
+  },
+  {
+   "pc": "mesa",
+   "faz": "tela",
+   "tela": "painel"
+  },
+  {
+   "pc": "mesa",
+   "faz": "tela",
+   "tela": "triagem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "focar",
+   "em": "#turno",
+   "nota": "chegar ao campo não é o que se testa"
+  },
+  {
+   "pc": "mesa",
+   "faz": "digitar",
+   "texto": "12162026"
+  },
+  {
+   "pc": "mesa",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 30000,
+   "js": "NUV.puxando===true",
+   "nota": "a mudança do outro PC chegou e está esperando a pessoa"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{window.__sal+=95000;return true})()",
+   "nota": "passam 95 s com a pessoa parada no meio do número"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 10000,
+   "js": "(()=>{const e=document.activeElement;return S.turno==='2026-12-16'&&e.value===\"1\"?true:S.turno+' '+e.tagName+' '+JSON.stringify(e.value)})()",
+   "nota": "a data nova entrou, e o texto continua no campo como estava"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "2"
+  },
+  {
+   "faz": "esperar",
+   "ms": 220
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "faz": "esperar",
+   "ms": 2500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const a=(((M.contagem||{})['2026-12-16']||{lojas:{}}).lojas['1']||{}).pal,b=(((M.contagem||{})['2026-12-15']||{lojas:{}}).lojas['1']||{}).pal;return Number(a)===12&&b==null?true:'no dia novo '+JSON.stringify(a)+', no antigo '+JSON.stringify(b)})()",
+   "nota": "o número inteiro, no dia corrigido e só nele"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

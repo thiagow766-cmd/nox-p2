@@ -1,0 +1,79 @@
+{
+ "nome": "painel-falta-unit",
+ "objetivo": "painel-falta-unit",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "1120924"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.f==='desc'"
+   },
+   "max": 80
+  },
+  {
+   "digitar": "400"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "mostrar": "(()=>{const i=itens().find(i=>i.cod==='1120924');return i.calc.cx+' dif='+i.calc.aviso.dif+' | '+document.querySelector('[data-it=\"1120924\"] .ih .st').textContent})()"
+  },
+  {
+   "foto": "tri"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "painel"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#painel'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "[...document.querySelectorAll('#v-painel .al')].map(e=>e.innerText).join(' || ')"
+  },
+  {
+   "foto": "painel",
+   "conferir": {
+    "texto": {
+     "seletor": "#v-painel",
+     "contem": "Faltam 31"
+    }
+   }
+  }
+ ],
+ "tela": "#painel"
+}

@@ -1,0 +1,221 @@
+{
+ "nome": "Juiz: pedido que aumenta depois de descer não soma ponto antes do Já desceu",
+ "objetivo": "F-525. Conta à mão de RAMIRO: 2,5 produtos × 0,1 = 0,25 mais (751/374 + 351/50/2 + 1130/50) pallets × 0,1 = 2,812 → 3,06. O pedido do 789043 vai a 3.988 caixas: continua 3,06 até alguém apertar Já desceu; depois 0,25 + (2,008 + 3,51 + 79,76) × 0,1 = 8,78. O aumento do pedido é posto por código (preparo).",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=['RAMIRO','IRIS','CELINA','ODAIR','SEVERO','NEUSA','RAMON'];expM().confAuto='';salvar();desenhar()",
+   "nome": "equipe inventada, com RAMIRO e RAMON"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.desc!==undefined"
+   },
+   "max": 80
+  },
+  {
+   "mostrar": "document.activeElement.dataset.desc"
+  },
+  {
+   "mostrar": "JSON.stringify(['1222732','789043','974335','1120924'].map(c=>{const i=itensCaixa().find(x=>x.cod===c);return i?c+': cx '+i.calc.cx+' P '+i.calc.P+' = '+Math.round(i.calc.cx/i.calc.P*100)/100+' · '+(S.desceu[c]||'')+' falta '+empFalta(i):c+' saiu'}))"
+  },
+  {
+   "anotar": "nome errado, começo que serve para dois, gente de fora, dois nomes"
+  },
+  {
+   "focar": "#v-empilhador [data-desc='1222732']"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "ram"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "($('toast')||{}).textContent+' | '+S.desceu['1222732']"
+  },
+  {
+   "focar": "#v-empilhador [data-desc='1222732']"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "ramiru"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "($('toast')||{}).textContent+' | '+S.desceu['1222732']"
+  },
+  {
+   "focar": "#v-empilhador [data-desc='974335']"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "raphael"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "($('toast')||{}).textContent+' | '+S.desceu['974335']"
+  },
+  {
+   "foto": "fora-da-equipe"
+  },
+  {
+   "mostrar": "JSON.stringify(pontosPeriodo([S.turno]).perdidos)"
+  },
+  {
+   "focar": "#v-empilhador [data-desc='974335']"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "ramiro, iris"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "focar": "#v-empilhador [data-desc='1120924']"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "iris"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "focar": "#v-empilhador [data-desc='789043']"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "ramiro"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "JSON.stringify(['1222732','789043','974335','1120924'].map(c=>{const i=itensCaixa().find(x=>x.cod===c);return i?c+': cx '+i.calc.cx+' P '+i.calc.P+' = '+Math.round(i.calc.cx/i.calc.P*100)/100+' · '+(S.desceu[c]||'')+' falta '+empFalta(i):c+' saiu'}))"
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*1000)/1000,'pal '+Math.round(p.sepPal*1000)/1000,'desc '+Math.round(p.puxIt*1000)/1000+'/'+Math.round(p.puxPal*1000)/1000]])))+' cel3='+((expDia(S.turno).L['3']||{}).sep||'')"
+  },
+  {
+   "conferir": {
+    "js": "Math.abs(((pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='RAMIRO')||{}).pontos||0)-3.06)<0.006"
+   }
+  },
+  {
+   "anotar": "à mão RAMIRO: 1222732 (1 + 751/374=2,01) + 974335 meio (0,5 + 351/50/2=3,51) + 789043 (1 + 1130/50=22,6): 2,5 produtos 0,25 + 28,12 pallets 2,81 = 3,06"
+  },
+  {
+   "anotar": "o pedido do 789043 aumenta 1.000 caixas DEPOIS de descer: os pontos devem esperar o Já desceu?"
+  },
+  {
+   "js": "window._r=S.recs.find(x=>x.cod==='789043');window._q=_r.qPed;_r.qPed=Number(_r.qPed)+20000;mudou();desenhar()",
+   "nome": "pedido da loja aumenta (como PDF novo)"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "JSON.stringify(['1222732','789043','974335','1120924'].map(c=>{const i=itensCaixa().find(x=>x.cod===c);return i?c+': cx '+i.calc.cx+' P '+i.calc.P+' = '+Math.round(i.calc.cx/i.calc.P*100)/100+' · '+(S.desceu[c]||'')+' falta '+empFalta(i):c+' saiu'}))"
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([S.turno],{semBonus:true}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*1000)/1000,'pal '+Math.round(p.sepPal*1000)/1000,'desc '+Math.round(p.puxIt*1000)/1000+'/'+Math.round(p.puxPal*1000)/1000]])))+' cel3='+((expDia(S.turno).L['3']||{}).sep||'')"
+  },
+  {
+   "conferir": {
+    "js": "Math.abs(((pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='RAMIRO')||{}).pontos||0)-3.06)<0.006&&empFalta(empItem('789043'))===1130"
+   }
+  },
+  {
+   "focar": "#v-empilhador [data-dmok='789043']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "document.querySelector(\"[data-desc='789043']\").closest('td').innerText.replace(/\\s+/g,' ')+' | '+($('mbox')||{}).innerText"
+  },
+  {
+   "conferir": {
+    "js": "Math.abs(((pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='RAMIRO')||{}).pontos||0)-8.78)<0.006&&empFalta(empItem('789043'))===0"
+   }
+  },
+  {
+   "mostrar": "document.querySelector(\"[data-desc='789043']\").closest('td').innerText.replace(/\\s+/g,' ')"
+  },
+  {
+   "foto": "aumentou"
+  },
+  {
+   "anotar": "CELINA desce o resto: ODAIR lança o resto dela no + com a quantidade que falta"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

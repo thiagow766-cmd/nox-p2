@@ -1,0 +1,51 @@
+{
+ "nome": "Separação (D-003): PageDown vai para a próxima loja e PageUp volta, com o cursor no 'escolher ▾' e o título à vista",
+ "objetivo": "Atravessar lojas sem dezenas de Tab; no filtro Loja e na observação as teclas não mexem",
+ "tela": "#separacao",
+ "relogio": "2026-12-18T22:30:00",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#lojaAdd"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "PageDown",
+   "conferir": {
+    "js": "(() => { const h=document.querySelectorAll('#v-separacao h2'); const a=document.activeElement; return a.dataset.sab === h[0].textContent.match(/Loja (\\d+)/)[1] + '|u' || a.dataset.sab === h[0].textContent.match(/Loja (\\d+)/)[1] + '|p'; })()"
+   }
+  },
+  {
+   "tecla": "PageDown",
+   "conferir": {
+    "js": "(() => { const h=document.querySelectorAll('#v-separacao h2'); const n=h[1].textContent.match(/Loja (\\d+)/)[1]; const r=h[1].getBoundingClientRect(); return document.activeElement.dataset.sab.indexOf(n + '|') === 0 && r.top >= 0 && r.top < 200; })()"
+   },
+   "fotoDepois": "loja-2"
+  },
+  {
+   "tecla": "Enter",
+   "conferir": {
+    "js": "document.activeElement.textContent.indexOf('fechar') === 0"
+   }
+  },
+  {
+   "tecla": "PageUp",
+   "conferir": {
+    "js": "(() => { const h=document.querySelectorAll('#v-separacao h2'); return document.activeElement.dataset.sab.indexOf(h[0].textContent.match(/Loja (\\d+)/)[1] + '|') === 0; })()"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

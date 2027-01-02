@@ -1,0 +1,78 @@
+{
+ "nome": "Triagem: Novo dia com mais de 6 sem classificar",
+ "objetivo": "lista 6 e conta o resto; 'abrir' leva à Triagem (o preparo desmarca 9 produtos)",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "(()=>{S.recs.length; const L=itens(); L.forEach((i,k)=>{if(k<9) dec(i.cod).tipo=''}); _cache=null; mudou(); desenhar(); return true})()"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='novodia'"
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "document.querySelector('#modal li').innerText"
+  },
+  {
+   "conferir": {
+    "js": "/e mais \\d+/.test(document.querySelector('#modal').innerText)"
+   }
+  },
+  {
+   "foto": "mais-de-6"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.textContent.trim()==='abrir'"
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "conferir": {
+    "semJanela": true
+   }
+  },
+  {
+   "mostrar": "JSON.stringify([location.hash,document.activeElement.tagName,document.activeElement.id])"
+  }
+ ]
+}

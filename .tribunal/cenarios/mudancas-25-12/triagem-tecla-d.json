@@ -1,0 +1,47 @@
+{
+ "nome": "Triagem: D na caixinha abre o cartão e Enter continua descendo",
+ "objetivo": "F-035 sem um Tab a mais por produto",
+ "tela": "#triagem",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.mk!==undefined"
+   },
+   "max": 80
+  },
+  {
+   "js": "window.__c=document.activeElement.dataset.mk"
+  },
+  {
+   "tecla": "d"
+  },
+  {
+   "conferir": {
+    "js": "aberto[window.__c]===true && document.activeElement.dataset.mk===window.__c"
+   }
+  },
+  {
+   "tecla": "d"
+  },
+  {
+   "conferir": {
+    "js": "!aberto[window.__c]"
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement.dataset.mk!==undefined && document.activeElement.dataset.mk!==window.__c && !aberto[window.__c]"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

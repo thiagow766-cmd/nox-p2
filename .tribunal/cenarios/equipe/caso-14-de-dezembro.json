@@ -1,0 +1,25 @@
+{
+ "nome": "O caso de dezembro: PC parado no dia 14 abre e o do trabalho entra depois",
+ "objetivo": "F-487 e F-488: o PC do trabalho fica sem acesso à nuvem e lança até o dia 24; o PC de casa, parado no dia 14, só abre; na segunda o do trabalho entra. Nenhum dia pode sumir e alguém precisa ser avisado.",
+ "inicio": "2026-12-14T20:00:00-03:00",
+ "pcs": { "trabalho": {}, "casa": {} },
+ "passos": [
+  { "pc": "trabalho", "faz": "criarLogin", "quem": "CHEFE" },
+  { "pc": "trabalho", "faz": "lancar", "dia": 11 }, { "pc": "trabalho", "faz": "lancar", "dia": 14 },
+  { "pc": "trabalho", "faz": "pedido", "dia": 14 }, { "pc": "trabalho", "faz": "novoDia" },
+  { "pc": "trabalho", "faz": "ligarNuvem" },
+  { "pc": "casa", "faz": "entrarPelaNuvem", "quem": "CHEFE" }, { "faz": "assentar" }, { "faz": "nadaSumiu" }, { "pc": "casa", "faz": "fechar" },
+  { "pc": "trabalho", "faz": "rede", "status": 403, "nota": "a nuvem passa a recusar" },
+  { "faz": "passar", "horas": 24 },
+  { "pc": "trabalho", "faz": "lancar", "dia": 15 }, { "pc": "trabalho", "faz": "lancar", "dia": 18 }, { "pc": "trabalho", "faz": "pedido", "dia": 18 }, { "pc": "trabalho", "faz": "novoDia" },
+  { "faz": "passar", "horas": 120 },
+  { "pc": "trabalho", "faz": "lancar", "dia": 22 }, { "pc": "trabalho", "faz": "lancar", "dia": 23 },
+  { "pc": "trabalho", "faz": "tela", "tela": "painel" }, { "pc": "trabalho", "faz": "esperar", "ms": 2500 },
+  { "pc": "trabalho", "faz": "avisou", "texto": "nuvem" },
+  { "pc": "trabalho", "faz": "fechar" },
+  { "pc": "casa", "faz": "abrir", "quem": "CHEFE" }, { "pc": "casa", "faz": "esperar", "ms": 1500 },
+  { "pc": "trabalho", "faz": "rede", "normal": true },
+  { "pc": "trabalho", "faz": "abrir", "quem": "CHEFE" },
+  { "faz": "assentar" }, { "faz": "nadaSumiu" }, { "faz": "iguais" }
+ ]
+}

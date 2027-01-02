@@ -1,0 +1,39 @@
+{
+ "nome": "Médias: botão sem nada pesado",
+ "objetivo": "Avisar e não gravar",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "medias"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Atualizar média"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "Nenhum item"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "M.hm.length===0 && Object.keys(M.medias).length===0"
+   }
+  }
+ ]
+}

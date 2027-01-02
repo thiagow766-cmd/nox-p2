@@ -1,0 +1,143 @@
+{
+ "nome": "Juiz: dois PCs pesam o mesmo item, e Conferir diz a loja certa",
+ "objetivo": "F-580. A sala e a mesa, sem internet, digitam pesos diferentes no mesmo campo da Pesagem. Conferir tem de dizer a loja que está no pedido, e não o número da pré-transferência. O peso é digitado na tela.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 101.5
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "mesa",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "peso"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "nota": "leva o cursor ao primeiro peso: chegar lá não é o que se testa",
+   "js": "(()=>{const c=document.querySelector('#v-peso [data-pk][data-col=\"H\"]');if(!c)throw new Error('sem campo de peso');window.__k=c.dataset.pk;c.focus();try{c.select()}catch(e){}return true})()"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "250,5"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter",
+   "nota": "a sala pesa"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "mesa",
+   "faz": "tela",
+   "tela": "peso"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "nota": "leva o cursor ao primeiro peso: chegar lá não é o que se testa",
+   "js": "(()=>{const c=document.querySelector('#v-peso [data-pk][data-col=\"H\"]');if(!c)throw new Error('sem campo de peso');window.__k=c.dataset.pk;c.focus();try{c.select()}catch(e){}return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "digitar",
+   "texto": "260,5"
+  },
+  {
+   "pc": "mesa",
+   "faz": "tecla",
+   "tecla": "Enter",
+   "nota": "a mesa pesa o mesmo item"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "mesa",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "esperar",
+   "ms": 5000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "espera": 12000,
+   "nota": "Conferir diz a loja do pedido",
+   "js": "(()=>{const k=window.__k||document.querySelector('#v-peso [data-pk][data-col=\"H\"]').dataset.pk,pre=k.split('|')[0],r=S.recs.find(x=>String(x.pre)===pre.split(' + ')[0]),L=(M.disputas||[]).filter(d=>/^Pesagem/.test(d.onde));if(!L.length)throw new Error('sem linha em Conferir | '+JSON.stringify(S.peso[k]));const o=L[0].onde;if(!new RegExp('lojas? '+r.dest+'(?![0-9])').test(o))throw new Error('chave '+k+', loja do pedido '+r.dest+', Conferir diz: '+o);return true})()"
+  }
+ ]
+}

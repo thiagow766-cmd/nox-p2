@@ -1,0 +1,84 @@
+{
+ "nome": "Juiz: PDF revisado importado no app velho sem internet (5 linhas tiradas e 2 quantidades trocadas), e o PC atualiza",
+ "objetivo": "A loja cancelou linhas: no app publicado a pessoa importou o PDF novo e escolheu \"Trocar as quantidades e tirar o que não veio\". O passo que troca S.recs faz o mesmo que esse botão. Depois de atualizar, o pedido certo tem de valer ou a pessoa tem de ser avisada. Rodar com --velha publicada. (01/01: a conferência aceita o pedido certo OU Conferir à vista com as duas quantidades, por loja e produto, e as 5 linhas que voltaram.)",
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const R=S.recs.filter(r=>!r.atac);if(R.length!==157)throw new Error('linhas '+R.length);R[0].qPed=777;R[1].qPed=888;const sai=R.slice(-5);S.recs=S.recs.filter(r=>sai.indexOf(r)<0);mudou();undoZerar();desenhar();return S.recs.length})()",
+   "nota": "o mesmo que o botão faz: troca 2 quantidades e tira 5 linhas"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "doca",
+   "faz": "fechar"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "pc": "doca",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "doca",
+   "faz": "abrir",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const R=S.recs.filter(r=>!r.atac),q=R.slice(0,2).map(r=>r.qPed).join(','),D=(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu),b=!document.getElementById('nuvPede').hidden,x='linhas '+R.length+', quantidades '+q,certo=R.length===152&&q==='777,888',avisa=R.length===157&&q==='60,36'&&b&&D.some(t=>/loja .*produto .*777/.test(t))&&D.some(t=>/loja .*produto .*888/.test(t))&&D.some(t=>/Pedido: 5 /.test(t));if(!certo&&!avisa)throw new Error(x+' | Conferir '+(b?'à vista':'escondido')+' ['+D.join(' ; ')+'] | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const R=S.recs.filter(r=>!r.atac),q=R.slice(0,2).map(r=>r.qPed).join(','),D=(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu),b=!document.getElementById('nuvPede').hidden,x='linhas '+R.length+', quantidades '+q,certo=R.length===152&&q==='777,888',avisa=R.length===157&&q==='60,36'&&b&&D.some(t=>/loja .*produto .*777/.test(t))&&D.some(t=>/loja .*produto .*888/.test(t))&&D.some(t=>/Pedido: 5 /.test(t));if(!certo&&!avisa)throw new Error(x+' | Conferir '+(b?'à vista':'escondido')+' ['+D.join(' ; ')+'] | AVISOS: '+window.__avisos.slice(-4).join(' // '));return true})()"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

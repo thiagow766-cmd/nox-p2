@@ -1,0 +1,57 @@
+{
+ "relogio": "2026-12-18T22:30:00",
+ "bibliotecas": false,
+ "objetivo": "Setas sem pausa no mês: cursor fica no seletor e a tabela é do mês mostrado",
+ "tela": "#historico",
+ "prep": [
+  "amostra",
+  {
+   "js": "(async()=>{const s=JSON.parse(JSON.stringify(S)); for(const t of ['2026-10-10','2026-11-25','2026-12-15','2026-12-16']){S.turno=t; await guardarTurno('antes de restaurar backup');} S=s; mudou(); desenhar();})()",
+   "nome": "turnos guardados em out, nov e dez"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 800
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#hsMes"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "ArrowDown",
+   "vezes": 2,
+   "pausa": 0
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "mostrar": "$('hsMes').value"
+  },
+  {
+   "conferir": {
+    "js": "$('hsMes').value===_tMesSel && [...document.querySelectorAll('#hsTurnos tbody tr td b')].every(b=>b.textContent.includes('/'+$('hsMes').value.slice(5))) && document.activeElement.id==='hsMes'"
+   }
+  },
+  {
+   "tecla": "ArrowUp",
+   "vezes": 2,
+   "pausa": 0
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "conferir": {
+    "js": "$('hsMes').value===_tMesSel && [...document.querySelectorAll('#hsTurnos tbody tr td b')].every(b=>b.textContent.includes('/'+$('hsMes').value.slice(5))) && document.activeElement.id==='hsMes' && $('hsMes').value==='2026-12'"
+   }
+  }
+ ],
+ "nome": "diabo-historico-mes-rapido"
+}

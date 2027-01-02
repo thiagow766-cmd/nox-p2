@@ -1,0 +1,95 @@
+{
+  "nome": "Cadastros: a janela 'Zerar cadastros?' abre no Cancelar (F-055) — dois Enter não apagam banco de tara, paletização e médias",
+  "objetivo": "Com o pedido de exemplo (o banco de tara tem produtos), abrir só com teclado a aba 'Backup e importação' dos Cadastros, chegar ao botão 'Zerar cadastros' e apertar Enter duas vezes. A janela tem que abrir no Cancelar e o 2º Enter fecha sem apagar nada; o cursor volta ao botão. (Zerar de propósito não é testado: o código do Zerar não mudou.)",
+  "tela": "#cadastros",
+  "prep": "amostra",
+  "passos": [
+    {
+      "conferir": {
+        "js": "Object.keys(M.banco || {}).length > 0"
+      }
+    },
+    {
+      "tecla": "Tab",
+      "espera": {
+        "foco": {
+          "nome": "Pular para a tela"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "foco": {
+          "tela": "cadastros"
+        }
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "js": "!!document.activeElement && !!document.activeElement.dataset && document.activeElement.dataset.ca === 'backup'"
+      },
+      "max": 30
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#cadZerar"
+        }
+      },
+      "max": 120
+    },
+    {
+      "mostrar": "'banco de tara antes: ' + Object.keys(M.banco || {}).length + ' produtos'"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "janela": {
+          "contem": "Zerar cadastros"
+        }
+      }
+    },
+    {
+      "conferir": {
+        "foco": {
+          "nome": "Cancelar"
+        }
+      },
+      "foto": "janela-abre-no-cancelar"
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "esperar": 400
+    },
+    {
+      "conferir": {
+        "semJanela": true
+      }
+    },
+    {
+      "conferir": {
+        "js": "Object.keys(M.banco || {}).length > 0"
+      }
+    },
+    {
+      "conferir": {
+        "foco": {
+          "seletor": "#cadZerar"
+        }
+      }
+    },
+    {
+      "conferir": {
+        "semErros": true
+      }
+    }
+  ]
+}

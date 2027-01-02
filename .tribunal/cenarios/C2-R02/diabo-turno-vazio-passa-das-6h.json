@@ -1,0 +1,33 @@
+{
+ "nome": "Diabo: turno vazio aberto sem internet, a internet volta depois das 6h e o turno da equipe sai da tela",
+ "objetivo": "F-538 só segura o turno vazio se a data dele for igual ou menor. Às 6h o app muda sozinho a data do turno vazio para o dia novo. A equipe ainda está no turno 21, aberto; a doca não anotou NADA.",
+ "inicio": "2026-12-20T20:00:00-03:00",
+ "equipe": ["TOBIAS", "ROGERIO", "KLEBER", "CAMILO", "ODAIR"],
+ "pcs": { "sala": {}, "doca": {} },
+ "passos": [
+  { "pc": "sala", "faz": "criarLogin", "quem": "CHEFE" },
+  { "pc": "sala", "faz": "criarPessoa", "nome": "ODAIR", "cargo": "encarregado" },
+  { "pc": "sala", "faz": "pedido", "dia": 20 },
+  { "pc": "sala", "faz": "ligarNuvem" },
+  { "pc": "doca", "faz": "entrarPelaNuvem", "quem": "ODAIR" },
+  { "faz": "assentar" },
+  { "pc": "doca", "faz": "internet", "ligada": false },
+  { "faz": "passar", "horas": 24 },
+  { "pc": "sala", "faz": "novoDia" },
+  { "pc": "sala", "faz": "pedido", "dia": 21 },
+  { "pc": "sala", "faz": "lancar", "tipo": "peso", "loja": 1, "valor": 104.5 },
+  { "faz": "passar", "minutos": 5 },
+  { "pc": "doca", "faz": "tela", "tela": "triagem" },
+  { "pc": "doca", "faz": "novoDia", "nota": "sem internet, e não anota nada" },
+  { "faz": "passar", "horas": 10.2, "nota": "6h17 da manhã; a equipe ainda carrega o último caminhão, o turno 21 está aberto" },
+  { "pc": "sala", "faz": "lancar", "tipo": "peso", "loja": 2, "valor": 212.3 },
+  { "pc": "doca", "faz": "tela", "tela": "triagem" },
+  { "pc": "doca", "faz": "conferir", "js": "(()=>{if(jtTurnoCheio(S))throw new Error('a doca não está vazia');if(S.turno!=='2026-12-22')throw new Error('turno da doca: '+S.turno);return true})()", "nota": "o turno vazio da doca já virou 22 sozinho" },
+  { "pc": "doca", "faz": "internet", "ligada": true },
+  { "faz": "assentar" },
+  { "pc": "sala", "faz": "conferir", "js": "(async()=>{const T=(await turnosLer()).map(x=>x.turno+' '+x.S.recs.length+' linhas '+Object.keys(x.S.peso||{}).length+' lotes');if(S.recs.length<100)throw new Error('NA TELA: turno '+S.turno+' com '+S.recs.length+' linhas. GUARDADOS: '+T.join(' | ')+'. AVISOS: '+window.__avisos.slice(-2).join(' // '));return true})()", "nota": "o turno com o pedido continua na tela da sala" },
+  { "pc": "doca", "faz": "conferir", "js": "(async()=>{if(S.recs.length<100)throw new Error('NA TELA: turno '+S.turno+' com '+S.recs.length+' linhas. AVISOS: '+window.__avisos.slice(-3).join(' // '));return true})()", "nota": "e na doca" },
+  { "faz": "nadaSumiu" },
+  { "faz": "iguais" }
+ ]
+}

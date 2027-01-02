@@ -1,0 +1,176 @@
+{
+  "nome": "Pedidos de atacado: importar o PDF do pedido de compra só com teclado, pelo menu, e importar o mesmo PDF de novo",
+  "objetivo": "Com o pedido 4518832 já no dia, a pessoa chega à tela pelo menu (Tab até 'Pedidos de atacado' e Enter), vai com Tab até 'Importar PDF de atacado' e abre a escolha de arquivo com Enter. O app tem que ler o PDF inventado arquivos/pedido-atacado-teste-4519001.pdf (gerado por arquivos/gerar-pdf-atacado.py: pedido 4519001, ATACADISTA FICTICIO DE TESTE LTDA, CAFE TORRADO TESTE 500G com 5/3/12/1 cx nas lojas 1/2/7/15 = 21 e ARROZ TIPO 1 TESTE 5KG com 4/8/2/6 cx nas lojas 2/7/15/21 = 20), avisar que leu, criar as 8 linhas em S.recs sem mexer no pedido 4518832, e o cursor ficar no botão 'Importar PDF de atacado' (como a v0.29.8 promete para os botões). Depois a pessoa vai com Tab até a Loja 7 do CAFE (o pedido novo fica embaixo do 4518832; o número de teclas fica no rastro), corrige para 10 e importa o mesmo PDF de novo (Espaço no botão): o pedido é substituído, como foi decidido, e a tela do atacado tem que dizer isso (o aviso não pode ser só 'Há avisos.'). Por fim, a pessoa quer importar outro PDF e aperta Enter duas vezes: o pedido 4518832, que já estava no dia, não pode sumir.",
+  "tela": "#painel",
+  "relogio": "2026-12-18T22:30:00",
+  "prep": [
+    "estado:arquivos/estado-atacado.json"
+  ],
+  "passos": [
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "nome": "Pedidos de atacado",
+          "tela": "menu"
+        }
+      },
+      "max": 10
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "location.hash === '#atacado'"
+      }
+    },
+    {
+      "mostrar": "(a => a === document.body ? 'página (body)' : a.tagName + ' ' + (a.id || a.textContent.trim().slice(0, 40)))(document.activeElement)"
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "nome": "Importar PDF de atacado"
+        }
+      },
+      "max": 40
+    },
+    {
+      "arquivos": [
+        "arquivos/pedido-atacado-teste-4519001.pdf"
+      ]
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "esperar": 3000
+    },
+    {
+      "mostrar": "JSON.stringify((S.atac['4519001'] || {}).itens) + ' · avisos: ' + JSON.stringify(window.__avisos.map(a => a.texto))",
+      "fotoDepois": "pdf-importado"
+    },
+    {
+      "conferir": {
+        "js": "(A => !!A && A.forn === 'ATACADISTA FICTICIO DE TESTE LTDA' && A.emissao === '18/12/2026' && A.itens.length === 2)(S.atac['4519001'])"
+      }
+    },
+    {
+      "conferir": {
+        "js": "(p => p.prod === 'CAFE TORRADO TESTE 500G' && p.cod === '7890000000042' && p.emb === '10 UN' && p.totalPdf === 21 && JSON.stringify(p.pdf) === JSON.stringify({ 1: 5, 2: 3, 7: 12, 15: 1 }))(S.atac['4519001'].itens[0])"
+      }
+    },
+    {
+      "conferir": {
+        "js": "(p => p.prod === 'ARROZ TIPO 1 TESTE 5KG' && p.cod === '7890000000059' && p.emb === '6 UN' && p.totalPdf === 20 && JSON.stringify(p.pdf) === JSON.stringify({ 2: 4, 7: 8, 15: 2, 21: 6 }))(S.atac['4519001'].itens[1])"
+      }
+    },
+    {
+      "conferir": {
+        "js": "S.recs.filter(r => r.atac && r.pre === '4519001').map(r => r.cod.slice(-2) + '>' + r.dest + ':' + r.qPed).join(' ') === '42>1:5 42>2:3 42>7:12 42>15:1 59>2:4 59>7:8 59>15:2 59>21:6' && S.recs.filter(r => r.atac && r.pre === '4518832').length === 13"
+      }
+    },
+    {
+      "conferir": {
+        "js": "window.__avisos.some(a => a.texto.includes('1 pedido(s) de atacado lido(s)'))",
+        "texto": {
+          "seletor": "#v-atacado",
+          "contem": "Leitura confere com o total do PDF: 21 cx"
+        }
+      }
+    },
+    {
+      "anotar": "Onde ficou o cursor depois de importar?"
+    },
+    {
+      "mostrar": "(a => a === document.body ? 'página (body)' : a.tagName + ' ' + (a.dataset.p ? '[pedido ' + a.dataset.p + '] ' : '') + (a.id || a.textContent.trim().slice(0, 40)))(document.activeElement)"
+    },
+    {
+      "conferir": {
+        "foco": {
+          "nome": "Importar PDF de atacado"
+        }
+      }
+    },
+    {
+      "anotar": "Corrige a Loja 7 do CAFE para 10"
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "js": "(e => e.dataset.p === '4519001' && e.dataset.k === '0' && e.dataset.al === '7' && e.dataset.af === 'cx')(document.activeElement)"
+      },
+      "max": 120
+    },
+    {
+      "digitar": "10"
+    },
+    {
+      "tecla": "Enter",
+      "espera": {
+        "js": "S.atac['4519001'].itens[0].cx['7'] === 10"
+      }
+    },
+    {
+      "anotar": "Importa o mesmo PDF de novo (Espaço no botão)"
+    },
+    {
+      "tecla": "Shift+Tab",
+      "ate": {
+        "foco": {
+          "nome": "Importar PDF de atacado"
+        }
+      },
+      "max": 120
+    },
+    {
+      "arquivos": [
+        "arquivos/pedido-atacado-teste-4519001.pdf"
+      ]
+    },
+    {
+      "tecla": "Space"
+    },
+    {
+      "esperar": 3000
+    },
+    {
+      "mostrar": "'Loja 7 do CAFE: ' + S.atac['4519001'].itens[0].cx['7'] + ' · avisos: ' + JSON.stringify(window.__avisos.map(a => a.texto)) + ' · mensagem da Triagem (#msg, escondida nesta tela): ' + document.getElementById('msg').textContent + ' · #msg visível: ' + !!document.getElementById('msg').offsetParent",
+      "fotoDepois": "pdf-importado-de-novo"
+    },
+    {
+      "conferir": {
+        "js": "S.atac['4519001'].itens[0].cx['7'] === 12 && Object.keys(S.atac).length === 2 && S.recs.filter(r => r.atac && r.pre === '4519001').length === 8"
+      }
+    },
+    {
+      "conferir": {
+        "js": "window.__avisos.some(a => a.texto.includes('substitu'))"
+      }
+    },
+    {
+      "anotar": "Quer importar mais um PDF e aperta Enter duas vezes (achando que o cursor continua no 'Importar PDF de atacado')"
+    },
+    {
+      "mostrar": "(a => a.tagName + ' ' + (a.dataset.p ? '[pedido ' + a.dataset.p + '] ' : '') + (a.id || a.textContent.trim().slice(0, 40)))(document.activeElement)"
+    },
+    {
+      "tecla": "Enter",
+      "pausa": 250
+    },
+    {
+      "tecla": "Enter",
+      "pausa": 250,
+      "fotoDepois": "dois-enter-depois-de-importar"
+    },
+    {
+      "mostrar": "'pedidos no dia: ' + Object.keys(S.atac).join(', ') + ' · linhas do 4518832: ' + S.recs.filter(r => r.atac && r.pre === '4518832').length + ' · janela: ' + !document.getElementById('modal').hidden"
+    },
+    {
+      "conferir": {
+        "js": "!!S.atac['4518832'] && S.recs.filter(r => r.atac && r.pre === '4518832').length === 13",
+        "semErros": true
+      }
+    }
+  ]
+}

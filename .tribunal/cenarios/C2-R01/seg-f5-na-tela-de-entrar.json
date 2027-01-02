@@ -1,0 +1,31 @@
+{
+ "nome": "Tela de entrar: F5 com o cursor na senha mantém o turno e os cadastros",
+ "objetivo": "Com login ligado e o turno pesado, abrir o app, apertar F5 na tela de entrar e entrar: o pedido, o peso e os cadastros têm que continuar lá. Ligar o login é preparo por código.",
+ "tela": "#peso",
+ "prep": [
+  "amostra",
+  { "js": "(async()=>{await segAtivar('CHEFE','senhaAdm2026');SEG.user.trein={_ok:1,_pulou:1,_vistas:trNiveis()};M.obsTeste='cadastro-guardado';salvarJa();await _gravando;segMenu();desenhar();})()", "nome": "login ligado, administrador entrado" }
+ ],
+ "passos": [
+  { "esperar": 1500 },
+  { "tecla": "Tab", "ate": { "foco": { "coluna": "Peso bruto", "linha": 1 } }, "max": 60 },
+  { "digitar": "312,5" },
+  { "tecla": "Enter" },
+  { "esperar": 800, "conferir": { "js": "S.recs.length > 0 && Object.values(S.peso).some(x => x.H === 312.5) && M.obsTeste === 'cadastro-guardado'" } },
+  { "mostrar": "'linhas do pedido: ' + S.recs.length + ' · pesos: ' + JSON.stringify(Object.values(S.peso)) + ' · memória de produtos: ' + Object.keys(M.mem||{}).length" },
+  { "tecla": "Alt+l" },
+  { "esperar": 3000 },
+  { "conferir": { "visivel": "#segTela", "foco": { "seletor": "#segS" } }, "foto": "tela-de-entrar" },
+  { "tecla": "F5" },
+  { "esperar": 3000 },
+  { "conferir": { "visivel": "#segTela", "foco": { "seletor": "#segS" } } },
+  { "digitar": "senhaAdm2026" },
+  { "tecla": "Enter" },
+  { "esperar": 3500 },
+  { "conferir": { "js": "!document.body.classList.contains('segon')" }, "foto": "depois-de-entrar" },
+  { "mostrar": "'linhas do pedido: ' + S.recs.length + ' · pesos: ' + JSON.stringify(Object.values(S.peso)) + ' · memória de produtos: ' + Object.keys(M.mem||{}).length" },
+  { "conferir": { "js": "S.recs.length > 0" } },
+  { "conferir": { "js": "Object.values(S.peso).some(x => x.H === 312.5)" } },
+  { "conferir": { "js": "M.obsTeste === 'cadastro-guardado'", "semErros": true } }
+ ]
+}

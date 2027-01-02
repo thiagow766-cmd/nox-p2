@@ -1,0 +1,106 @@
+{
+ "nome": "Muitas mudanças seguidas: a lista enche, vai um retrato novo e ninguém perde nada",
+ "objetivo": "A nuvem guarda até 80 mudanças pequenas; depois manda um retrato inteiro novo. Quem está em dia não baixa tudo de novo, e quem ficou horas sem internet recebe o retrato mais o que veio depois.",
+ "inicio": "2026-12-14T21:00:00-03:00",
+ "pcs": {
+  "trabalho": {},
+  "casa": {},
+  "tablet": {}
+ },
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "tablet",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "tablet",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "tablet",
+   "faz": "lancar",
+   "dia": 12,
+   "loja": 9,
+   "nota": "sem internet"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "js": "!!(window.__sid=NUV.base.cad.sid)"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "js": "(async()=>{for(let i=0;i<95;i++){const d=M.exp=M.exp||{};d.dias=d.dias||{};const k='2026-12-0'+(1+i%9);d.dias[k]=d.dias[k]||{L:{}};d.dias[k].L[1]={sep:'KLEBER '+i,kg:1000+i};_cache=null;salvarJa();await _gravando;await nuvemEnviar()}return !NUV.erro})()",
+   "nota": "95 envios seguidos"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "js": "window.__sid!==NUV.base.cad.sid&&NUV.base.cad.q>90",
+   "nota": "saiu um retrato novo"
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "dia": 13,
+   "loja": 5
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "(async()=>{for(let i=0;i<6;i++){const d=M.exp=M.exp||{};d.dias=d.dias||{};const k='2026-12-0'+(1+i%9);d.dias[k]=d.dias[k]||{L:{}};d.dias[k].L[2]={sep:'KLEBER '+i,kg:1000+i};_cache=null;salvarJa();await _gravando;await nuvemEnviar()}return !NUV.erro})()"
+  },
+  {
+   "pc": "tablet",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "tablet",
+   "faz": "conferir",
+   "js": "M.exp.dias['2026-12-05'].L[1].sep==='KLEBER 94'&&M.exp.dias['2026-12-06'].L[2].sep==='KLEBER 5'&&!!M.exp.dias['2026-12-12'].L[9].sep",
+   "espera": 4000,
+   "nota": "ficou fora, voltou e tem tudo"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "js": "!!M.exp.dias['2026-12-12'].L[9].sep&&M.exp.dias['2026-12-06'].L[2].sep==='KLEBER 5'",
+   "espera": 4000
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

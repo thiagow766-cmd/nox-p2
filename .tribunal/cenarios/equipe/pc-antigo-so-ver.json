@@ -1,0 +1,99 @@
+{
+ "nome": "PC desatualizado numa tela de só consultar: o lançamento fica e os PCs não mandam sem parar",
+ "objetivo": "F-497 e F-498: com um PC no app antigo parado numa tela de só consultar, o que o outro lança tem de ficar e os PCs não podem mandar para a nuvem sem parar.",
+ "nuvem": {
+  "regras": "novas"
+ },
+ "pcs": {
+  "trabalho": {},
+  "casa": {
+   "versao": "velha"
+  },
+  "tablet": {}
+ },
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "criarPessoa",
+   "nome": "JONAS",
+   "cargo": "conferente"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "JONAS"
+  },
+  {
+   "pc": "tablet",
+   "faz": "entrarPelaNuvem",
+   "quem": "JONAS"
+  },
+  {
+   "faz": "esperar",
+   "ms": 6000
+  },
+  {
+   "pc": "tablet",
+   "faz": "lancar",
+   "tipo": "div",
+   "dia": 4,
+   "loja": 3,
+   "id": "dt1",
+   "valor": "PRODUTO 5"
+  },
+  {
+   "faz": "esperar",
+   "ms": 12000
+  },
+  {
+   "faz": "trafego"
+  },
+  {
+   "faz": "esperar",
+   "ms": 12000
+  },
+  {
+   "faz": "trafego",
+   "gravacoes": 16
+  },
+  {
+   "pc": "tablet",
+   "faz": "conferir",
+   "js": "M.div.some(x=>x.id==='dt1'&&x.prod==='PRODUTO 5')"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "js": "M.div.some(x=>x.id==='dt1'&&x.prod==='PRODUTO 5')"
+  },
+  {
+   "pc": "casa",
+   "faz": "atualizarApp"
+  },
+  {
+   "faz": "assentar",
+   "ms": 40000
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ],
+ "porque": "F-498 (27/12). O app antigo desfaz e regrava; o novo devolve, mas com espera que cresce, para não gastar a nuvem."
+}

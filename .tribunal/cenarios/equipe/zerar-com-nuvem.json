@@ -1,0 +1,67 @@
+{
+ "nome": "Zerar cadastros com a nuvem ligada não apaga os outros PCs",
+ "objetivo": "O botão avisa e não faz nada enquanto a nuvem estiver ligada.",
+ "inicio": "2026-12-14T21:00:00-03:00",
+ "pcs": {
+  "trabalho": {},
+  "casa": {}
+ },
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 1
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 2
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "js": "(location.hash='#cadastros', cadAba='backup', desenhar(), true)"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "js": "($('cadZerar').click(), true)"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "avisou",
+   "texto": "não dá para zerar"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

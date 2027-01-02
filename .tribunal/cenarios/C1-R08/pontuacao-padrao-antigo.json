@@ -1,0 +1,106 @@
+{
+ "nome": "pontuacao-padrao-antigo",
+ "objetivo": "Com o valor antigo de pallet (2) guardado, digitar 1 ou 'Voltar tudo ao padrão' tem que deixar Pallet separado = 1",
+ "tela": "#painel",
+ "prep": {
+  "js": "(async()=>{M.pontosCfg={pal:2};await salvar();ptsAplicar();desenhar();})()",
+  "nome": "quem mudou 'pallet = 2' antes de 16/12 (chave antiga 'pal' guardada)"
+ },
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pontua"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#pontuacao'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.matches('[data-ptcfg=\"palSep\"]')"
+   },
+   "max": 80
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "input[data-ptcfg=\"palSep\"]",
+     "igual": "2"
+    }
+   }
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "aviso": {
+     "contem": "atualizada"
+    }
+   }
+  },
+  {
+   "mostrar": "PTS.palSep+' '+JSON.stringify(M.pontosCfg)"
+  },
+  {
+   "conferir": {
+    "js": "PTS.palSep===1"
+   },
+   "fotoDepois": "digitou1"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.matches('#ptPadrao')"
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "padrão"
+    }
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Voltar ao padrão"
+    }
+   },
+   "max": 5
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "mostrar": "PTS.palSep+' '+PTS.palCTot+' '+JSON.stringify(M.pontosCfg)"
+  },
+  {
+   "conferir": {
+    "js": "PTS.palSep===1&&PTS.palCTot===1"
+   },
+   "fotoDepois": "padrao"
+  }
+ ]
+}

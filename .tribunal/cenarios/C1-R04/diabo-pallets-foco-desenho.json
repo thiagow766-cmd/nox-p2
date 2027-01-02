@@ -1,0 +1,21 @@
+{"nome":"Diabo: foco, rolagem, Tab e legenda no desenho 3D (F-132)",
+"objetivo":"Com o cursor no desenho: marca de foco não coberta pela dica/legenda, setas e PageDown não prendem, Tab e Shift+Tab saem e voltam (preparo: tela aberta por endereço)",
+"tela":"#pallets","prep":"amostra","altura":600,"largura":1280,
+"passos":[
+{"esperar":1500},
+{"tecla":"Tab","ate":{"foco":{"seletor":"#stage"}},"max":80},
+{"foto":"foco-no-desenho"},
+{"mostrar":"(()=>{const d=$('stage').querySelector('.dica3d').getBoundingClientRect(),l=$('amarrLeg').getBoundingClientRect();return JSON.stringify({dica:[d.left,d.top,d.right,d.bottom],legenda:[l.left,l.top,l.right,l.bottom],scrollY,h:document.scrollingElement.scrollHeight})})()"},
+{"tecla":"ArrowDown","vezes":4},
+{"tecla":"ArrowUp","vezes":2},
+{"mostrar":"'scrollY '+scrollY"},
+{"tecla":"PageDown"},{"esperar":500},
+{"mostrar":"'scrollY depois do PageDown '+scrollY"},
+{"tecla":"Tab"},
+{"conferir":{"js":"document.activeElement!==$('stage')"}},
+{"tecla":"Shift+Tab","conferir":{"foco":{"seletor":"#stage"}}},
+{"foto":"voltou"},
+{"tecla":"Control+k","conferir":{"foco":{"seletor":"#qkIn"}}},
+{"tecla":"Escape"},
+{"conferir":{"js":"(()=>{const d=$('stage').querySelector('.dica3d').getBoundingClientRect(),l=$('amarrLeg').getBoundingClientRect();return d.bottom<=l.top||d.left>=l.right||d.right<=l.left})()","semErros":true}}
+]}

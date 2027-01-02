@@ -1,0 +1,142 @@
+{
+ "nome": "Juiz: o que se salva na janela não some quando o outro PC apagou aquilo, nem quando o produto trocou de código",
+ "objetivo": "F-584. Três janelas abertas enquanto outro PC mexe. (1) Outro fornecedor num lote cujo peso o outro PC apagou. (2) Média que o outro PC apagou. (3) Tara da loja logo depois de corrigir o código do atacado, sem ninguém apagar nada. O que foi salvo tem de ficar, ou a tela tem de dizer que não guardou.",
+ "pcs": {
+  "sala": {},
+  "mesa": {},
+  "doca": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const L=linhasPeso().flatMap(g=>g.linhas);S.peso[L[1].k]={H:91.5};M.medias={'555':{prod:'PICANHA',cheia:20,final:18,f:{}}};atacImportar({pedido:'AT9',forn:'F',emissao:'',nomes:{},problemas:[],prods:[{prod:'CX TESTE',plu:'7001',totalPdf:5,pdf:{'3':5}}]},'x.pdf');mudou();salvarJa();await _gravando;return L.length>3})()",
+   "nota": "o que já estava lançado no turno"
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const k=(linhasPeso().flatMap(g=>g.linhas))[1].k;editarFornPeso(k);return !document.getElementById('modal').hidden})()",
+   "nota": "sala: outro fornecedor no lote"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{mediaCorrigir('555','');return !document.getElementById('modal').hidden})()",
+   "nota": "mesa: corrigir a média"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "atacado"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const e=document.querySelector('#v-atacado [data-af=\"cod\"]');e.value='7002';e.dispatchEvent(new Event('change',{bubbles:true}));taraDaLoja('7002','3');return !document.getElementById('modal').hidden})()",
+   "nota": "doca: corrige o código do atacado e abre a tara da loja 3"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(async()=>{const k=(linhasPeso().flatMap(g=>g.linhas))[1].k;delete S.peso[k];S.resp='MESA';mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a mesa apaga o peso do lote que a sala está mexendo"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{delete M.medias['555'];mudou();salvarJa();await _gravando;return true})()",
+   "nota": "a sala apaga a média que a mesa está corrigindo"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const k='__esp14',t=window[k]=window[k]||performance.now();if(performance.now()-t>95000)return true;const r=(()=>{const k=(linhasPeso().flatMap(g=>g.linhas))[1].k;return !S.peso[k]?true:'ainda não recebeu'})();return r===true?true:'ainda não recebeu'})()",
+   "espera": 130000,
+   "nota": "a janela fica aberta 95 s sem ninguém teclar (ou até a nuvem entrar, no app de antes)"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const k='__esp15',t=window[k]=window[k]||performance.now();if(performance.now()-t>95000)return true;const r=!M.medias['555']?true:'ainda não recebeu';return r===true?true:'ainda não recebeu'})()",
+   "espera": 130000,
+   "nota": "a janela fica aberta 95 s sem ninguém teclar (ou até a nuvem entrar, no app de antes)"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const k='__esp16',t=window[k]=window[k]||performance.now();if(performance.now()-t>95000)return true;const r=S.resp==='MESA'?true:'ainda não recebeu';return r===true?true:'ainda não recebeu'})()",
+   "espera": 130000,
+   "nota": "a janela fica aberta 95 s sem ninguém teclar (ou até a nuvem entrar, no app de antes)"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const B=document.getElementById('pfCorpo'),p=(n,v)=>{const e=B.querySelector('[data-pf=\"0.'+n+'\"]');e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))};p('forn','FORN DOIS');p('cx','2');p('pcx','1');document.querySelector('#mbox [data-mb=\"0\"]').click();return true})()",
+   "nota": "sala salva o outro fornecedor"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{document.getElementById('mcxCheia').value='22';document.getElementById('mcxFinal').value='21';document.querySelector('#mbox [data-mb=\"0\"]').click();return true})()",
+   "nota": "mesa guarda a média"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{document.getElementById('tlF').value='FORN X';document.getElementById('tlC').value='1,7';document.querySelector('#mbox [data-mb=\"0\"]').click();return true})()",
+   "nota": "doca salva a tara da loja"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const k=(linhasPeso().flatMap(g=>g.linhas))[1].k;const o=S.peso[k];if(o&&(o.ext||[]).length===1)return true;const a=window.__avisos.slice(-1)[0]||'';if(/apagado|apagou|não guardei/i.test(a))return true;throw new Error('o outro fornecedor sumiu, e a tela disse: '+a)})()",
+   "nota": "ficou, ou a tela disse que não guardou"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "js": "(()=>{const m=M.medias['555'];if(m&&m.final===21)return true;const a=window.__avisos.slice(-1)[0]||'';if(/apagad|apagou|não guardei/i.test(a))return true;throw new Error('a média sumiu, e a tela disse: '+a)})()",
+   "nota": "ficou, ou a tela disse que não guardou"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const x=((S.dec['7002']||{}).porLoja||{})['3'];if(x&&x.cx===1.7)return true;throw new Error('a tara da loja sumiu, e a tela disse: '+(window.__avisos.slice(-1)[0]||'nada'))})()",
+   "nota": "a tara da loja ficou"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

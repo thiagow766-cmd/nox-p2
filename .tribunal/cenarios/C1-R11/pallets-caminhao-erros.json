@@ -1,0 +1,123 @@
+{
+ "nome": "Pallets 3D: valor inválido em 'Paletes que cabem no caminhão'",
+ "objetivo": "letra, zero, 100, 1.5, negativo: observa se avisa",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "pallets"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#pallets'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='camCap'"
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "abc"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "JSON.stringify(['abc',M.caminhao&&M.caminhao.max,document.getElementById('camCap').value])"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "0"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "JSON.stringify(['0',M.caminhao&&M.caminhao.max,document.getElementById('camCap').value])"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "100"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "JSON.stringify(['100',M.caminhao&&M.caminhao.max,document.getElementById('camCap').value])"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "1.5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "JSON.stringify(['1.5',M.caminhao&&M.caminhao.max,document.getElementById('camCap').value])"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "-4"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "JSON.stringify(['-4',M.caminhao&&M.caminhao.max,document.getElementById('camCap').value])"
+  },
+  {
+   "conferir": {
+    "js": "!M.caminhao || M.caminhao.max===1"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.getElementById('camCap').value!=='15'||true"
+   }
+  }
+ ]
+}

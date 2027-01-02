@@ -1,0 +1,27 @@
+{
+ "nome": "exp-mem-gerar-arquivos",
+ "objetivo": "PREPARO, não é teste: gera pelo próprio app os Word de Memória de cálculo usados nos cenários exp-importar-*",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "passos": [
+  {
+   "js": "montarDocx(montarDocxXml([{loja:'20',itens:[{pre:'1',cod:'7702',gtin:'7702',prod:'PATINHO',forn:'',ped:300,sem:true,bruto:300,cx:0,pcx:0,pcs:0,emb:0,pal:0,ext:[]}]}],'18/12/2026')).then(async b=>baixarArquivo('exp-memoria-parte1.docx',await b.arrayBuffer()))",
+   "nome": "Word parte 1: loja 20, 300 kg"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "js": "montarDocx(montarDocxXml([{loja:'20',itens:[{pre:'1',cod:'7702',gtin:'7702',prod:'PATINHO',forn:'',ped:120,sem:true,bruto:120,cx:0,pcx:0,pcs:0,emb:0,pal:0,ext:[]},{pre:'1',cod:'7702',gtin:'7702',prod:'PATINHO',forn:'',ped:80,sem:true,bruto:80,cx:0,pcx:0,pcs:0,emb:0,pal:0,ext:[]}]},{loja:'21',itens:[{pre:'1',cod:'7702',gtin:'7702',prod:'PATINHO',forn:'',ped:100,sem:true,bruto:100,cx:0,pcx:0,pcs:0,emb:0,pal:0,ext:[]}]}],'18/12/2026')).then(async b=>baixarArquivo('exp-memoria-parte2.docx',await b.arrayBuffer()))",
+   "nome": "Word parte 2: loja 20, 200 kg em 2 lotes; loja 21, 100 kg"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "conferir": {
+    "js": "typeof montarDocx==='function'"
+   }
+  }
+ ]
+}

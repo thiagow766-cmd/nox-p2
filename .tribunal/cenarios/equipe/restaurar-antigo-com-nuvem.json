@@ -1,0 +1,89 @@
+{
+ "nome": "Restaurar um backup antigo com a nuvem ligada não apaga o que veio depois",
+ "objetivo": "F-487: o backup não tem os dias 12 e 13; eles estão na nuvem e no outro PC e têm de continuar nos dois.",
+ "inicio": "2026-12-14T21:00:00-03:00",
+ "pcs": {
+  "trabalho": {},
+  "casa": {}
+ },
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 1
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 11
+  },
+  {
+   "pc": "trabalho",
+   "faz": "drive"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 12
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "dia": 13
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "restaurar",
+   "quem": "CHEFE",
+   "arquivo": "_backup_"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "dia": 9
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

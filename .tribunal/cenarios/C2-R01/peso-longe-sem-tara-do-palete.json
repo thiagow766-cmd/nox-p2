@@ -1,0 +1,72 @@
+{
+ "nome": "peso-longe-sem-tara-do-palete",
+ "objetivo": "F-482 e F-485: picanha com 50 kg pedidos, bruto certo de 84,3 (palete de 30 kg ainda não marcado): não pode mandar conferir a vírgula; 230 kg em 4 caixas avisa e lembra do Kg por pacote",
+ "relogio": "2026-12-27T23:40:00",
+ "tela": "#peso",
+ "soTeclado": true,
+ "prep": [
+  "amostra",
+  {
+   "js": "dec('697892').kgcx='';_cache=null;salvar();desenhar()",
+   "nome": "picanha sem kg da caixa: só a comparação com o pedido confere o peso"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-peso input[data-pk=\"1337105|697892\"][data-col=\"H\"]"
+    }
+   },
+   "max": 90
+  },
+  {
+   "digitar": "84,3"
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 500
+  },
+  {
+   "mostrar": "JSON.stringify([linhasPeso().flatMap(g=>g.linhas).find(z=>z.k==='1337105|697892').N,linhasPeso().flatMap(g=>g.linhas).find(z=>z.k==='1337105|697892').st,linhasPeso().flatMap(g=>g.linhas).find(z=>z.k==='1337105|697892').longe,$('toast').hidden?'':$('toast').innerText])"
+  },
+  {
+   "conferir": {
+    "js": "linhasPeso().flatMap(g=>g.linhas).find(z=>z.k==='1337105|697892').H===84.3 && linhasPeso().flatMap(g=>g.linhas).find(z=>z.k==='1337105|697892').st==='ok' && linhasPeso().flatMap(g=>g.linhas).find(z=>z.k==='1337105|697892').longe===0 && !/longe/.test($('toast').hidden?'':$('toast').innerText)"
+   }
+  },
+  {
+   "foto": "sem-tara"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#v-peso input[data-pk=\"1337105|697892\"][data-col=\"H\"]"
+    }
+   },
+   "max": 30
+  },
+  {
+   "digitar": "230"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "o Kg por pacote na Triagem"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "js": "linhasPeso().flatMap(g=>g.linhas).find(z=>z.k==='1337105|697892').st==='ok' && linhasPeso().flatMap(g=>g.linhas).find(z=>z.k==='1337105|697892').longe===1 && linhasPeso().flatMap(g=>g.linhas).find(z=>z.k==='1337105|697892').longePct===true",
+    "semErros": true
+   }
+  },
+  {
+   "foto": "virgula-errada"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{"nome":"T4 divergencias importar a planilha exportada pelo app","objetivo":"A planilha com duas divergências volta com as duas num PC sem dados","tela":"#divergencias",
+"passos":[
+{"arquivos":["divergencias-exportadas.xlsx"]},
+{"tecla":"Tab","ate":{"foco":{"nome":"Trazer da planilha"}},"max":60},{"tecla":"Enter"},{"esperar":1500,"foto":"importou"},
+{"mostrar":"JSON.stringify(M.div.map(x=>[x.nf,x.loja,x.cod,x.prod,x.tipo]))+' aviso='+$('toast').innerText"},
+{"conferir":{"js":"M.div.length===2"}}
+]}

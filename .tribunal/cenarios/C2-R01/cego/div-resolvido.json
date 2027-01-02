@@ -1,0 +1,19 @@
+{
+ "nome": "T4 divergencia resolvida ida e volta",
+ "objetivo": "A data em que foi resolvida tem que voltar da planilha",
+ "prep": {
+  "js": "M.div=[{id:'d1',dRec:'2026-12-20',nf:'10',loja:'1',cod:'7702',prod:'PATINHO',tipo:'Peso',turno:'2026-12-19',env:100,rec:80,status:'Aceita — erro do CD',resolvido:'2026-12-23'}];window.__b=planilhaDiv();M.div=[];importarDivXlsx(__b);mudou();",
+  "nome": "resolvida em 23/12, exportada e importada"
+ },
+ "tela": "#divergencias",
+ "passos": [
+  {
+   "mostrar": "JSON.stringify(M.div[0])"
+  },
+  {
+   "conferir": {
+    "js": "M.div[0].resolvido==='2026-12-23'"
+   }
+  }
+ ]
+}

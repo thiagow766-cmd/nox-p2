@@ -1,0 +1,101 @@
+{
+ "nome": "medias-geral",
+ "objetivo": "Corrigir a média do fornecedor da última pesagem (Minerva, igual ao valor geral do produto) atualiza também o valor geral usado quando o fornecedor não é conhecido",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "(async()=>{M.medias={'1335241':{prod:'PRODUTO A (teste)',cheia:26,final:24,cx:10,data:'20/12/2026',f:{friboi:{nome:'Friboi',cheia:25,final:23,cx:8,data:'19/12/2026'},minerva:{nome:'Minerva',cheia:26,final:24,cx:10,data:'20/12/2026'}}},'7702':{prod:'PRODUTO B (teste)',cheia:18,final:17,cx:5,data:'20/12/2026'}};await salvar();desenhar();})()",
+   "nome": "duas médias guardadas: produto com 2 fornecedores e produto geral"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "medias"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#medias'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-mcor='1335241|minerva']"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Corrigir a média"
+    }
+   }
+  },
+  {
+   "mostrar": "(document.activeElement.id||document.activeElement.textContent)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#mcxCheia"
+    }
+   },
+   "max": 5
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "27,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "25,4"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Guardar"
+    }
+   },
+   "max": 6
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(M.medias['1335241'])"
+  },
+  {
+   "conferir": {
+    "js": "M.medias['1335241'].cheia===27.5 && M.medias['1335241'].final===25.4"
+   }
+  }
+ ]
+}

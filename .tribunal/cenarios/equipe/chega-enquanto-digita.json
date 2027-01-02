@@ -1,0 +1,87 @@
+{
+ "nome": "Chega mudança da nuvem enquanto a pessoa digita",
+ "objetivo": "O que está sendo digitado não some nem perde o lugar.",
+ "inicio": "2026-12-14T21:00:00-03:00",
+ "pcs": {
+  "trabalho": {},
+  "casa": {}
+ },
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 1
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "casa",
+   "faz": "tela",
+   "tela": "peso"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "(()=>{const e=[...document.querySelectorAll('#v-peso input')].find(x=>x.getClientRects().length&&!x.disabled&&!x.readOnly&&x.dataset&&/H|bruto|kg/i.test(JSON.stringify(x.dataset)+x.className));if(!e)return false;e.focus();window.__campo=e;return true})()"
+  },
+  {
+   "pc": "casa",
+   "faz": "digitar",
+   "texto": "123"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "lancar",
+   "dia": 5
+  },
+  {
+   "pc": "casa",
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "document.activeElement && document.activeElement.value === '123'"
+  },
+  {
+   "pc": "casa",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "nadaSumiu"
+  },
+  {
+   "faz": "iguais"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "conferir",
+   "js": "JSON.stringify(S.peso).indexOf('123') > 0"
+  }
+ ]
+}

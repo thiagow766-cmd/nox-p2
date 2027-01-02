@@ -1,0 +1,62 @@
+{
+ "nome": "T4 item fora da pre no atendimento do Relatorios",
+ "objetivo": "Um item forçado fora da pré não pode aumentar o % atendido do pedido",
+ "prep": [
+  "amostra",
+  {
+   "js": "S.recs=S.recs.filter(r=>r.cod==='1222732');_cache=null;const d=dec('1222732');d.tipo='unidade';d.uncx=1;d.lay=10;d.alt=10;d.desc=6000;S.fora=[{id:1,loja:'6',prod:'ITEM AVULSO',cod:'999',gtin:'',uncx:1,cx:5000,un:5000}];_cache=null;const E=expM();E.equipe=['ANA'];E.lojas=['1'];E.dias[S.turno]={L:{'1':{sep:'ANA 1'}}};mudou();salvarJa();",
+   "nome": "1 produto: descem 6000 de 12016; item fora da pré de 5000 un"
+  }
+ ],
+ "tela": "#cpedidos",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#cpEnviar"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "enviado"
+    }
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(M.cp.map(r=>[r[4],r[11],r[12],r[15]]))"
+  },
+  {
+   "mostrar": "document.querySelector('#v-cpedidos .kpis').innerText.replace(/\\n/g,' | ')",
+   "foto": "controle"
+  },
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "relatórios"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#relatorios'"
+   }
+  },
+  {
+   "esperar": 1500,
+   "foto": "relatorio"
+  },
+  {
+   "mostrar": "$('rlTxt').value"
+  },
+  {
+   "conferir": {
+    "js": "!/Unidades\\/caixas: 9\\d,\\d% atendido|Unidades\\/caixas: 100% atendido/.test($('rlTxt').value)"
+   }
+  }
+ ]
+}

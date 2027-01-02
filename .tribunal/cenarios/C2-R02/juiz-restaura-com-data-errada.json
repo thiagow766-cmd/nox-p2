@@ -1,0 +1,185 @@
+{
+ "nome": "Juiz: backup restaurado com a data do PC 2 dias atrás, e acertada antes de atualizar",
+ "objetivo": "F-561: a doca ligou com a data 2 dias atrás (bateria da placa), por isso ficou sem nuvem; restaura o backup de hoje cedo, o relógio é acertado e o app atualiza. Rodar com --velha publicada.",
+ "ritmo": 1,
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  }
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 50.5
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 2000
+  },
+  {
+   "pc": "doca",
+   "faz": "relogio",
+   "minutos": -2880,
+   "nota": "relógio da doca -2880 minutos"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "doca",
+   "faz": "baixarBackup",
+   "nota": "backup de hoje cedo, com a loja 1 em 50,5"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 2,
+   "valor": 102.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 3,
+   "valor": 103.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 140.5,
+   "nota": "correção"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "tara",
+   "dia": 15,
+   "loja": 1,
+   "valor": 1.5,
+   "cod": "9001",
+   "forn": "FRIGO A"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 20000,
+   "js": "(async()=>{if(typeof nuvemSobeMudanca!=='function')return true;const q=((await nuvemBase('dia'))||{}).sid;NUV.fichas=NUV.fichas||{};const f=NUV.fichas.dia=NUV.fichas.dia||{};f.refaz=true;f.ut=(await nuvemBase('dia')).ut;NUV.envio.dia=(NUV.envio.dia||0)+1;await nuvemEnviar();return ((await nuvemBase('dia'))||{}).sid!==q})()",
+   "nota": "a sala manda a cópia inteira: o app publicado só enxerga essa"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "espera": 8000,
+   "js": "(async()=>{await nuvemPuxar();await new Promise(r=>setTimeout(r,800));return S.peso.L1.H===140.5&&!!S.peso.L2&&!!(M.banco['9001']||[]).length})()",
+   "nota": "a doca velha já viu tudo"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": false
+  },
+  {
+   "pc": "doca",
+   "faz": "restaurar",
+   "baixado": "doca",
+   "nota": "restaura pela tela, no app publicado"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{if(S.peso.L2||S.peso.L1.H!==50.5)throw new Error('não restaurou: '+JSON.stringify(S.peso));return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 21,
+   "valor": 221.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "doca",
+   "faz": "fechar"
+  },
+  {
+   "pc": "doca",
+   "faz": "relogio",
+   "minutos": 0,
+   "nota": "o relógio da doca é acertado antes de atualizar"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "pc": "doca",
+   "faz": "atualizarApp"
+  },
+  {
+   "pc": "doca",
+   "faz": "abrir",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const F=[],h=l=>(S.peso['L'+l]||{}).H;[2, 3].forEach(l=>{if(h(l)!==100+l+0.5)F.push('loja '+l+' '+h(l))});if(h(21)!==221.5)F.push('loja 21 '+h(21));if(!(M.banco['9001']||[]).some(x=>String(x.cx)==='1.5'))F.push('tara sumiu');const c=h(1),D=(M.disputas||[]).some(d=>/140,5/.test(d.ficou+' '+d.saiu)),b=!document.getElementById('nuvPede').hidden;if(c!==140.5&&!(D&&b))F.push('correção desfeita ('+c+'), Conferir '+(b?'à vista':'escondido'));if(F.length)throw new Error(F.join(' ; ')+' | AVISOS: '+window.__avisos.slice(-3).join(' // '));return true})()",
+   "nota": "os pesos da equipe, a correção (ou Conferir), a tara e o da doca"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "js": "(()=>{const F=[],h=l=>(S.peso['L'+l]||{}).H;[2, 3].forEach(l=>{if(h(l)!==100+l+0.5)F.push('loja '+l+' '+h(l))});if(h(21)!==221.5)F.push('loja 21 '+h(21));if(!(M.banco['9001']||[]).some(x=>String(x.cx)==='1.5'))F.push('tara sumiu');const c=h(1),D=(M.disputas||[]).some(d=>/140,5/.test(d.ficou+' '+d.saiu)),b=!document.getElementById('nuvPede').hidden;if(c!==140.5&&!(D&&b))F.push('correção desfeita ('+c+'), Conferir '+(b?'à vista':'escondido'));if(F.length)throw new Error(F.join(' ; ')+' | AVISOS: '+window.__avisos.slice(-3).join(' // '));return true})()"
+  },
+  {
+   "faz": "nadaSumiu"
+  }
+ ]
+}

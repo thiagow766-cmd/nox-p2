@@ -1,0 +1,33 @@
+{
+ "nome": "aud-pesagem-atacado-mesmo-codigo",
+ "objetivo": "Pré com 140 kg de linguiça (Peso) para a loja 7 e atacado de 5 caixas com o mesmo código para a mesma loja, os dois PDFs juntos pelo botão do Painel: na Pesagem, na Folha da balança, na Memória de cálculo e no Resumo para nota a linha da linguiça tem de dizer 140 e só o nº da pré",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": {
+  "nome": "memória: linguiça 529433 é Peso, 20 kg por caixa",
+  "js": "M.mem['529433']={prod:'LINGUICA TOSCANA KG',tipo:'peso',kg:'',kgcx:20,lay:7,alt:7,uncx:'',pf:''}"
+ },
+ "passos": [
+  {"tecla": "Tab", "ate": {"foco": {"seletor": "#pnImportar"}}, "max": 60},
+  {"arquivos": ["../cego/pre1.pdf", "../cego/atac-ling.pdf"]},
+  {"tecla": "Enter"},
+  {"esperar": 2500},
+  {"mostrar": "JSON.stringify(S.recs.filter(r=>r.cod==='529433').map(r=>[r.pre,'loja '+r.dest,r.qPed,r.atac?'atacado cx':'pré kg']))"},
+  {"tecla": "Control+k", "espera": {"foco": {"seletor": "#qkIn"}}},
+  {"digitar": "pesagem"},
+  {"tecla": "Enter", "espera": {"js": "location.hash==='#peso'"}},
+  {"esperar": 600},
+  {"foto": "pesagem"},
+  {"mostrar": "[...document.querySelectorAll('#v-peso tr')].filter(t=>/LINGUI/i.test(t.textContent)).map(t=>t.innerText.replace(/\\s+/g,' ').slice(0,160)).join(' || ')"},
+  {"mostrar": "'balança: '+JSON.stringify(FOLHAS.bal.fazer().blocos.flatMap(b=>b.rows.map(r=>r.c)).filter(c=>c[2]==='529433').map(c=>c.slice(0,6)))"},
+  {"tecla": "Tab", "ate": {"js": "document.activeElement.dataset.col==='H'&&/529433/.test(document.activeElement.dataset.pk||'')"}, "max": 80},
+  {"digitar": "165"},
+  {"tecla": "Enter"},
+  {"esperar": 500},
+  {"mostrar": "'memória: '+JSON.stringify(folhaMemorias(pesoPreenchido().lojas).blocos[0].rows.map(r=>r.c))+' nota: '+JSON.stringify(folhaResumoNota(pesoPreenchido().lojas).blocos[0].rows.map(r=>r.c))"},
+  {"conferir": {"js": "linhasPeso().flatMap(g=>g.linhas).filter(x=>x.cod==='529433').length===1"}},
+  {"conferir": {"js": "linhasPeso().flatMap(g=>g.linhas).find(x=>x.cod==='529433').ped===140"}},
+  {"conferir": {"js": "!/\\+/.test(FOLHAS.bal.fazer().blocos.flatMap(b=>b.rows.map(r=>r.c)).find(c=>c[2]==='529433')[0])"}},
+  {"conferir": {"js": "!/\\+/.test(folhaResumoNota(pesoPreenchido().lojas).blocos[0].rows[0].c[0])"}}
+ ]
+}

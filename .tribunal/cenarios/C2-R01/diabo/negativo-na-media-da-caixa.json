@@ -1,0 +1,123 @@
+{
+ "nome": "Diabo: lote com líquido negativo entra na média da caixa",
+ "objetivo": "Contra filé: loja 2 com 150 kg (6 cx, certo) e loja 1 com o bruto digitado errado (3): a média da caixa proposta no Novo dia tem de sair só do lote certo (23,965 kg por caixa)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#peso",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().meses['2026-12']=mesPadrao('2026-12');salvar()",
+   "nome": "mês de dezembro aberto"
+  }
+ ],
+ "passos": [
+  {
+   "focar": "#v-peso input[data-pk=\"1348743|640058\"][data-col=\"H\"]"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "150"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "'só o lote certo: '+JSON.stringify(propostaMedias().map(p=>[p.cod,p.cx,p.liq,p.novo,p.final]))"
+  },
+  {
+   "focar": "#v-peso input[data-pk=\"1335241|640058\"][data-col=\"H\"]"
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "mostrar": "JSON.stringify(linhasPeso().flatMap(g=>g.linhas).filter(x=>!vaz(x.H)).map(x=>[x.loja,x.H,x.I,x.N,x.st]))"
+  },
+  {
+   "mostrar": "'com o lote errado: '+JSON.stringify(propostaMedias().map(p=>[p.cod,p.cx,p.liq,p.novo,p.final]))"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#novodia"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Começar um novo dia"
+    }
+   }
+  },
+  {
+   "foto": "novo-dia"
+  },
+  {
+   "mostrar": "$('mbox').innerText.replace(/\\s+/g,' ').slice(0,900)"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#mbox [data-mb=\"0\"]"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "'gravado: '+JSON.stringify([(M.medias['640058']||{}).final,(M.mem['640058']||{}).kgcx])"
+  },
+  {
+   "conferir": {
+    "js": "Math.abs((M.medias['640058']||{}).final-23.965)<0.01"
+   }
+  }
+ ]
+}

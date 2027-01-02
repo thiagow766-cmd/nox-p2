@@ -1,0 +1,198 @@
+{
+ "nome": "emp-conferido-muda-na-triagem",
+ "objetivo": "Conferido em 2 produtos; tirar a loja 1 de um deles na Triagem desmarca só esse, e o menu, o Painel e a folha contam 1 de 13; voltar a loja traz a marca de volta",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.emp==='1120924'"
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.emp==='529433'"
+   },
+   "max": 150
+  },
+  {
+   "tecla": "Space"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "js": "$('nEmp').textContent==='2/13'&&FOLHAS.emp.fazer().blocos.flatMap(b=>b.rows).filter(r=>(r.c||r).some(x=>x==='OK')).length===2&&painel().passos[2].det.indexOf('2 de 13')===0&&(location.hash!=='#empilhador'||[...document.querySelectorAll('#v-empilhador [data-emp]')].filter(c=>c.checked).length===2)"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "1120924"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.act==='ns'&&document.activeElement.dataset.l==='1'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "foto": "depois"
+  },
+  {
+   "mostrar": "(document.querySelector('[data-emp=\"1120924\"]').closest('tr').innerText.replace(/\\s+/g,' ')+' ['+(document.querySelector('[data-emp=\"1120924\"]').checked?'CONFERIDO':'sem marca')+']')"
+  },
+  {
+   "mostrar": "(document.querySelector('[data-emp=\"529433\"]').closest('tr').innerText.replace(/\\s+/g,' ')+' ['+(document.querySelector('[data-emp=\"529433\"]').checked?'CONFERIDO':'sem marca')+']')"
+  },
+  {
+   "mostrar": "JSON.stringify({menu:$('nEmp').textContent,tela:($('v-empilhador').innerText.match(/Conferidos[^\\n]*/)||[''])[0],painel:painel().passos[2].det,folha:FOLHAS.emp.fazer().blocos.flatMap(b=>b.rows).filter(r=>(r.c||r).some(x=>x==='OK')).length,caixinhas:[...document.querySelectorAll('#v-empilhador [data-emp]')].filter(c=>c.checked).length})"
+  },
+  {
+   "conferir": {
+    "js": "!document.querySelector('[data-emp=\"1120924\"]').checked&&document.querySelector('[data-emp=\"529433\"]').checked"
+   }
+  },
+  {
+   "conferir": {
+    "js": "$('nEmp').textContent==='1/13'&&FOLHAS.emp.fazer().blocos.flatMap(b=>b.rows).filter(r=>(r.c||r).some(x=>x==='OK')).length===1&&painel().passos[2].det.indexOf('1 de 13')===0&&(location.hash!=='#empilhador'||[...document.querySelectorAll('#v-empilhador [data-emp]')].filter(c=>c.checked).length===1)"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "1120924"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.act==='ns'&&document.activeElement.dataset.l==='1'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "empilhador"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#empilhador'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "(document.querySelector('[data-emp=\"1120924\"]').closest('tr').innerText.replace(/\\s+/g,' ')+' ['+(document.querySelector('[data-emp=\"1120924\"]').checked?'CONFERIDO':'sem marca')+']')"
+  },
+  {
+   "mostrar": "JSON.stringify({menu:$('nEmp').textContent,tela:($('v-empilhador').innerText.match(/Conferidos[^\\n]*/)||[''])[0],painel:painel().passos[2].det,folha:FOLHAS.emp.fazer().blocos.flatMap(b=>b.rows).filter(r=>(r.c||r).some(x=>x==='OK')).length,caixinhas:[...document.querySelectorAll('#v-empilhador [data-emp]')].filter(c=>c.checked).length})"
+  },
+  {
+   "conferir": {
+    "js": "$('nEmp').textContent==='2/13'&&FOLHAS.emp.fazer().blocos.flatMap(b=>b.rows).filter(r=>(r.c||r).some(x=>x==='OK')).length===2&&painel().passos[2].det.indexOf('2 de 13')===0&&(location.hash!=='#empilhador'||[...document.querySelectorAll('#v-empilhador [data-emp]')].filter(c=>c.checked).length===2)"
+   }
+  }
+ ]
+}

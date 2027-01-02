@@ -1,0 +1,581 @@
+{
+ "nome": "Juiz: noite normal com a doca no app publicado, e sala e mesa apagando e trocando valores",
+ "objetivo": "F-572. Mais de 50 lançamentos em 8 rodadas; a doca, no app publicado, lança depois de cada troca e manda tudo de novo. O apagado que volta aparece em Conferir, o valor novo fica, e Conferir não repete linha nem enche (até 12). Depende da ordem de chegada: repetir. Rodar com --velha publicada.",
+ "pcs": {
+  "sala": {},
+  "doca": {
+   "versao": "velha"
+  },
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 1,
+   "campo": "kg",
+   "valor": 101.5
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 11,
+   "valor": 301.5
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 11,
+   "campo": "kg",
+   "valor": 71.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 31,
+   "valor": 201.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 51,
+   "valor": 151.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 51,
+   "campo": "kg",
+   "valor": 41.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 12,
+   "valor": 302.5
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 12,
+   "campo": "kg",
+   "valor": 72.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 32,
+   "valor": 202.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "pc": "mesa",
+   "faz": "apagar",
+   "tipo": "exp",
+   "loja": 11,
+   "campo": "kg",
+   "dia": 14
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 11,
+   "valor": 402.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 52,
+   "valor": 152.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 52,
+   "campo": "kg",
+   "valor": 42.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 13,
+   "valor": 303.5
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 13,
+   "campo": "kg",
+   "valor": 73.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 33,
+   "valor": 203.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "pc": "sala",
+   "faz": "apagar",
+   "tipo": "peso",
+   "loja": 12
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 53,
+   "valor": 153.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 53,
+   "campo": "kg",
+   "valor": 43.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 14,
+   "valor": 304.5
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 14,
+   "campo": "kg",
+   "valor": 74.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 34,
+   "valor": 204.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "pc": "mesa",
+   "faz": "apagar",
+   "tipo": "exp",
+   "loja": 13,
+   "campo": "kg",
+   "dia": 14
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 13,
+   "valor": 404.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 54,
+   "valor": 154.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 54,
+   "campo": "kg",
+   "valor": 44.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 15,
+   "valor": 305.5
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 15,
+   "campo": "kg",
+   "valor": 75.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 35,
+   "valor": 205.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "pc": "sala",
+   "faz": "apagar",
+   "tipo": "peso",
+   "loja": 14
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 14,
+   "valor": 405.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 55,
+   "valor": 155.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 55,
+   "campo": "kg",
+   "valor": 45.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 16,
+   "valor": 306.5
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 16,
+   "campo": "kg",
+   "valor": 76.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 36,
+   "valor": 206.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "pc": "mesa",
+   "faz": "apagar",
+   "tipo": "exp",
+   "loja": 15,
+   "campo": "kg",
+   "dia": 14
+  },
+  {
+   "faz": "esperar",
+   "ms": 300
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 56,
+   "valor": 156.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 56,
+   "campo": "kg",
+   "valor": 46.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 17,
+   "valor": 307.5
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 17,
+   "campo": "kg",
+   "valor": 77.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 37,
+   "valor": 207.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "pc": "sala",
+   "faz": "apagar",
+   "tipo": "peso",
+   "loja": 16
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 16,
+   "valor": 407.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 57,
+   "valor": 157.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 57,
+   "campo": "kg",
+   "valor": 47.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 18,
+   "valor": 308.5
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 18,
+   "campo": "kg",
+   "valor": 78.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 38,
+   "valor": 208.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 1200
+  },
+  {
+   "pc": "mesa",
+   "faz": "apagar",
+   "tipo": "exp",
+   "loja": 17,
+   "campo": "kg",
+   "dia": 14
+  },
+  {
+   "pc": "mesa",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 17,
+   "valor": 408.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 58,
+   "valor": 158.5
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "exp",
+   "dia": 14,
+   "loja": 58,
+   "campo": "kg",
+   "valor": 48.5
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "faz": "esperar",
+   "ms": 9000,
+   "nota": "quem tem o valor certo devolve em até 5 minutos do app"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "nota": "apagado que volta aparece em Conferir; nada repetido na lista que a pessoa vê",
+   "js": "(()=>{const L=nuvemDispTodas().map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu),u=new Set(L),avisa=v=>(M.disputas||[]).some(d=>d.antigo===3&&d.ficou===jtValor(v)),kgD=l=>(((expDia('2026-12-14')||{}).L||{})[l]||{}).kg,F=[11,13,15,17].filter(l=>kgD(l)!==undefined&&!avisa(kgD(l))).map(l=>'KG da loja '+l+', apagado na mesa, voltou calado');if((S.peso.L12||{}).H!==undefined&&!avisa(S.peso.L12.H))F.push('peso da loja 12, apagado na sala, voltou calado');[[11,402.5],[13,404.5],[14,405.5],[16,407.5],[17,408.5]].forEach(([l,v])=>{if((S.peso['L'+l]||{}).H!==v)F.push('peso da loja '+l+' '+(S.peso['L'+l]||{}).H+' (era '+v+')')});if(L.length!==u.size)F.push('linhas repetidas em Conferir');if(L.length>12)F.push(L.length+' linhas em Conferir');if(F.length)throw new Error(F.join(' ; ')+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "nota": "apagado que volta aparece em Conferir; nada repetido na lista que a pessoa vê",
+   "js": "(()=>{const L=nuvemDispTodas().map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu),u=new Set(L),avisa=v=>(M.disputas||[]).some(d=>d.antigo===3&&d.ficou===jtValor(v)),kgD=l=>(((expDia('2026-12-14')||{}).L||{})[l]||{}).kg,F=[11,13,15,17].filter(l=>kgD(l)!==undefined&&!avisa(kgD(l))).map(l=>'KG da loja '+l+', apagado na mesa, voltou calado');if((S.peso.L12||{}).H!==undefined&&!avisa(S.peso.L12.H))F.push('peso da loja 12, apagado na sala, voltou calado');[[11,402.5],[13,404.5],[14,405.5],[16,407.5],[17,408.5]].forEach(([l,v])=>{if((S.peso['L'+l]||{}).H!==v)F.push('peso da loja '+l+' '+(S.peso['L'+l]||{}).H+' (era '+v+')')});if(L.length!==u.size)F.push('linhas repetidas em Conferir');if(L.length>12)F.push(L.length+' linhas em Conferir');if(F.length)throw new Error(F.join(' ; ')+(()=>{const b=document.getElementById('nuvPede');return ' | Conferir '+(!b?'não existe neste app':b.hidden?'escondido':'à vista: '+b.textContent)+' ['+(M.disputas||[]).map(d=>d.onde+': ficou '+d.ficou+', saiu '+d.saiu).join(' ; ')+'] AVISOS: '+window.__avisos.slice(-3).join(' // ')})());return true})()"
+  }
+ ]
+}

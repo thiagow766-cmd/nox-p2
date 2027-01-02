@@ -1,0 +1,303 @@
+{
+  "nome": "Geral: botões da barra de cima pelo teclado — menu (☰), Copiar cód., Ajuda (?) e tema",
+  "objetivo": "Com o pedido de exemplo carregado, usa cada botão da barra de cima só com Tab e Enter: ☰ passa por só ícones, escondido e aberto (e o menu continua usável pelo teclado em cada jeito); Copiar cód. liga e desliga; ? abre a ajuda e o treinamento da tela e fecha com Esc; tema troca para escuro e volta. Confere se cada um faz o que diz e se o foco volta para um lugar que faz sentido. No fim, um preparo por código simula o app instalado (o código esconde o botão Atalho do app) para ver se o botão some.",
+  "prep": "amostra",
+  "passos": [
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#menuTog"
+        }
+      },
+      "max": 40
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "aviso": {
+          "contem": "Menu só ícones"
+        },
+        "js": "document.querySelector('.app').classList.contains('icones') && localStorage.getItem('noxp2-menu') === 'icones'",
+        "foco": {
+          "seletor": "#menuTog"
+        }
+      }
+    },
+    {
+      "tecla": "Shift+Tab",
+      "pausa": 300,
+      "conferir": {
+        "foco": {
+          "nome": "Histórico de dias",
+          "tela": "menu",
+          "visivel": true
+        },
+        "js": "parseFloat(getComputedStyle(document.activeElement).fontSize) > 0"
+      },
+      "fotoDepois": "menu-so-icones-com-foco"
+    },
+    {
+      "mostrar": "'menu .side com :hover (mouse virtual do robô em cima do menu)? ' + document.querySelector('.side').matches(':hover') + ' · largura do menu: ' + Math.round(document.querySelector('.side').getBoundingClientRect().width) + ' px · tamanho da letra do link com foco: ' + getComputedStyle(document.activeElement).fontSize"
+    },
+    {
+      "anotar": "Se o menu está com :hover, a conferência do passo 3 (nome visível) não prova nada para quem só usa teclado: no app.css o modo só ícones só abre com :hover (não com o foco), diferente do modo escondido, que abre com :has(:focus-visible)."
+    },
+    {
+      "tecla": "Tab",
+      "conferir": {
+        "foco": {
+          "seletor": "#menuTog"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "aviso": {
+          "contem": "Menu escondido"
+        },
+        "js": "document.querySelector('.app').classList.contains('mini')",
+        "foco": {
+          "seletor": "#menuTog"
+        }
+      }
+    },
+    {
+      "tecla": "Shift+Tab",
+      "pausa": 400,
+      "conferir": {
+        "foco": {
+          "nome": "Histórico de dias",
+          "tela": "menu",
+          "visivel": true
+        }
+      },
+      "fotoDepois": "menu-escondido-com-foco"
+    },
+    {
+      "tecla": "Enter",
+      "pausa": 400,
+      "conferir": {
+        "js": "location.hash === '#historico'",
+        "texto": {
+          "seletor": "#crumb",
+          "igual": "Cadastros / Histórico de dias"
+        }
+      }
+    },
+    {
+      "tecla": "Tab",
+      "pausa": 400
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#menuTog"
+        }
+      },
+      "max": 40
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "aviso": {
+          "contem": "Menu aberto"
+        },
+        "js": "!document.querySelector('.app').classList.contains('mini') && !document.querySelector('.app').classList.contains('icones') && localStorage.getItem('noxp2-menu') === ''",
+        "foco": {
+          "seletor": "#menuTog"
+        }
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#cpTog"
+        }
+      },
+      "max": 5
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "aviso": {
+          "contem": "Copiar código desligado"
+        },
+        "js": "document.getElementById('cpTog').getAttribute('aria-pressed') === 'false' && localStorage.getItem('noxp2-copiar') === '0'",
+        "foco": {
+          "seletor": "#cpTog"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "aviso": {
+          "contem": "Copiar código ligado"
+        },
+        "js": "document.getElementById('cpTog').getAttribute('aria-pressed') === 'true'",
+        "foco": {
+          "seletor": "#cpTog"
+        }
+      }
+    },
+    {
+      "tecla": "Tab",
+      "conferir": {
+        "foco": {
+          "seletor": "#trAjuda"
+        }
+      }
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "janela": {
+          "contem": "Ajuda — Histórico de dias"
+        },
+        "foco": {
+          "nome": "Explicar esta tela",
+          "tela": "janela"
+        }
+      },
+      "fotoDepois": "ajuda-aberta"
+    },
+    {
+      "tecla": "Escape",
+      "conferir": {
+        "semJanela": true,
+        "foco": {
+          "seletor": "#trAjuda"
+        }
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#trAjuda"
+        }
+      },
+      "max": 50
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "janela": {
+          "contem": "Ajuda"
+        }
+      }
+    },
+    {
+      "anotar": "Com a janela de ajuda aberta, o Tab deveria ficar dentro dela (Explicar, Meu treinamento, Fechar…)"
+    },
+    {
+      "tecla": "Tab",
+      "vezes": 5,
+      "conferir": {
+        "janela": {
+          "contem": "Ajuda"
+        },
+        "foco": {
+          "tela": "janela"
+        }
+      }
+    },
+    {
+      "tecla": "Escape",
+      "conferir": {
+        "semJanela": true
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#trAjuda"
+        }
+      },
+      "max": 50
+    },
+    {
+      "tecla": "Enter"
+    },
+    {
+      "tecla": "Enter",
+      "pausa": 500,
+      "conferir": {
+        "existe": "#trOv",
+        "foco": {
+          "nome": "Próximo"
+        },
+        "js": "TR.on === true && TR.k === 0"
+      },
+      "fotoDepois": "treinamento-passo-1"
+    },
+    {
+      "tecla": "ArrowRight",
+      "conferir": {
+        "js": "TR.k === 1"
+      }
+    },
+    {
+      "tecla": "ArrowLeft",
+      "conferir": {
+        "js": "TR.k === 0"
+      }
+    },
+    {
+      "tecla": "Escape",
+      "conferir": {
+        "naoExiste": "#trOv",
+        "aviso": {
+          "contem": "Treinamento pausado"
+        },
+        "foco": {
+          "seletor": "#trAjuda"
+        }
+      }
+    },
+    {
+      "tecla": "Tab",
+      "ate": {
+        "foco": {
+          "seletor": "#temaSeg"
+        }
+      },
+      "max": 50
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "js": "document.documentElement.dataset.theme === 'dark' && localStorage.getItem('noxp2-tema') === 'dark' && document.getElementById('temaSeg').getAttribute('aria-label') === 'Trocar para o tema claro'",
+        "foco": {
+          "seletor": "#temaSeg"
+        }
+      },
+      "fotoDepois": "tema-escuro"
+    },
+    {
+      "tecla": "Enter",
+      "conferir": {
+        "js": "document.documentElement.dataset.theme === 'light' && document.getElementById('temaSeg').getAttribute('aria-label') === 'Trocar para o tema escuro'",
+        "foco": {
+          "seletor": "#temaSeg"
+        }
+      }
+    },
+    {
+      "js": "document.getElementById('instApp').hidden = true",
+      "nome": "preparo: o que tv.js mostrarBotaoApp faz quando o NOX P2 está aberto como app instalado (esconde o botão)"
+    },
+    {
+      "conferir": {
+        "js": "getComputedStyle(document.getElementById('instApp')).display === 'none'",
+        "semErros": true
+      },
+      "foto": "atalho-do-app-depois-de-esconder"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+ "nome": "Contagem: três PDFs pelo teclado",
+ "objetivo": "Os três PDFs baixam com os totais digitados (3 e 2 paletes). Refeito (25/12): folha de contagem com \"5 paletes em 2 lojas\"; na folha de câmaras só as 2 lojas contadas saem sem \"~\" (3 e 2). O subtítulo dela soma também as estimativas (52 em 12 lojas), por isso não se exige 5 ali.",
+ "tela": "#contagem",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Paletes",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ctPdf"
+    }
+   },
+   "max": 20
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,100)"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ctCam"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ctCracha"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,100)"
+  },
+  {
+   "mostrar": "JSON.stringify([folhaContagem('2026-12-23').sub,folhaCamara('2026-12-23').sub])"
+  },
+  {
+   "conferir": {
+    "js": "folhaContagem('2026-12-23').sub.includes('5 paletes em 2 lojas')&&JSON.stringify(folhaCamara('2026-12-23').blocos[0].rows.map(r=>r.c).filter(c=>c[1]&&!c[1].startsWith('~')).map(c=>c[1]))==='[\"3\",\"2\"]'",
+    "semErros": true
+   }
+  }
+ ]
+}

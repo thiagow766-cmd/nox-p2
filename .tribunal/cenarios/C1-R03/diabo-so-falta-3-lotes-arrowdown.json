@@ -1,0 +1,77 @@
+{
+ "nome": "Diabo: Só falta, 3 pesos seguidos com ArrowDown",
+ "objetivo": "Cada peso no lote certo, sem pular lote",
+ "tela": "#peso",
+ "prep": [
+  "amostra"
+ ],
+ "bibliotecas": false,
+ "relogio": "2026-12-18T22:30:00",
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Só o que falta"
+    }
+   },
+   "max": 80
+  },
+  {
+   "tecla": "Enter",
+   "pausa": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 12
+  },
+  {
+   "mostrar": "linhasPeso()[0].linhas.map(x=>x.k).join(' ')"
+  },
+  {
+   "digitar": "101"
+  },
+  {
+   "tecla": "ArrowDown",
+   "pausa": 400
+  },
+  {
+   "mostrar": "(a=>a.tagName+' pk='+(a.dataset.pk||a.dataset.pext||a.dataset.pf||a.id||'')+' col='+(a.dataset.col||'')+' v='+(a.value||a.textContent||'').trim().slice(0,30))(document.activeElement)"
+  },
+  {
+   "digitar": "102"
+  },
+  {
+   "tecla": "ArrowDown",
+   "pausa": 400
+  },
+  {
+   "mostrar": "(a=>a.tagName+' pk='+(a.dataset.pk||a.dataset.pext||a.dataset.pf||a.id||'')+' col='+(a.dataset.col||'')+' v='+(a.value||a.textContent||'').trim().slice(0,30))(document.activeElement)"
+  },
+  {
+   "digitar": "103"
+  },
+  {
+   "tecla": "ArrowDown",
+   "pausa": 400
+  },
+  {
+   "mostrar": "(a=>a.tagName+' pk='+(a.dataset.pk||a.dataset.pext||a.dataset.pf||a.id||'')+' col='+(a.dataset.col||'')+' v='+(a.value||a.textContent||'').trim().slice(0,30))(document.activeElement)"
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso)"
+  },
+  {
+   "conferir": {
+    "js": "(()=>{const L=linhasPeso().flatMap(g=>g.linhas);return L[0].H===101&&L[1].H===102&&L[2].H===103})()"
+   }
+  }
+ ]
+}

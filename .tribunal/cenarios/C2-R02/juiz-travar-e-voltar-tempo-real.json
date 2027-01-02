@@ -1,0 +1,84 @@
+{
+ "nome": "Juiz: travar e voltar em menos de 15 segundos, em tempo real",
+ "objetivo": "F-492. O roteiro travar-e-voltar-rapido passa também no app publicado, porque nele as esperas de 15 s correm 40 vezes mais rápido e o adeus termina antes de a pessoa digitar a senha: não prova nada. Aqui o tempo é o de verdade (ritmo 1): volta em cerca de 1 segundo, espera passar dos 15 s, e a nuvem tem de continuar ligada e mandar o que foi lançado.",
+ "ritmo": 1,
+ "pcs": {
+  "trabalho": {},
+  "casa": {}
+ },
+ "passos": [
+  {
+   "pc": "trabalho",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "trabalho",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "trabalho",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "!!NUV.sess",
+   "espera": 8000,
+   "nota": "antes de travar, a nuvem está ligada"
+  },
+  {
+   "pc": "casa",
+   "faz": "travar"
+  },
+  {
+   "pc": "casa",
+   "faz": "entrar",
+   "quem": "CHEFE",
+   "nota": "volta em cerca de 1 segundo"
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "!!NUV.sess",
+   "espera": 8000,
+   "nota": "entrou: a nuvem ligou de novo"
+  },
+  {
+   "faz": "esperar",
+   "ms": 17000
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "!!NUV.sess",
+   "nota": "passados os 15 s da saída, a nuvem continua ligada"
+  },
+  {
+   "pc": "casa",
+   "faz": "lancar",
+   "dia": 3
+  },
+  {
+   "faz": "esperar",
+   "ms": 12000
+  },
+  {
+   "pc": "casa",
+   "faz": "conferir",
+   "js": "!!NUV.sess&&!Object.keys(NUV.envio).length",
+   "espera": 15000,
+   "nota": "o lançamento saiu daqui"
+  }
+ ]
+}

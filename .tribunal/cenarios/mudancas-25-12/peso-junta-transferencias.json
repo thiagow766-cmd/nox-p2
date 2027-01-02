@@ -1,0 +1,12 @@
+{
+  "nome": "Pesagem: mesmo código em 2 transferências vira uma linha só",
+  "objetivo": "Uma linha com os dois números e o pedido somado, na tela, na folha da balança e na memória; peso já digitado numa transferência não se perde",
+  "tela": "#peso",
+  "prep": ["amostra", {"js": "(()=>{ const i=itens().find(x=>x.tipo==='peso'); const r=S.recs.find(y=>y.cod===i.cod&&i.lojas[y.dest]); window.__c=i.cod; window.__l=r.dest; window.__p1=r.pre; S.peso[r.pre+'|'+r.cod]={H:100,I:2}; S.recs.push(Object.assign({},r,{pre:'999888',qPed:10})); mudou(); desenhar(); })()", "nome": "segunda transferência do mesmo código depois de pesar a primeira"}],
+  "passos": [
+    {"esperar": 600},
+    {"conferir": {"js": "(()=>{ const L=linhasPeso().find(g=>g.loja===__l).linhas.filter(x=>x.cod===__c); return L.length===1 && L[0].pre===__p1+' + 999888' && L[0].H===100 && L[0].I===2 && L[0].parcial && L[0].st==='fora'; })()"}},
+    {"conferir": {"js": "(()=>{ const x=linhasPeso().find(g=>g.loja===__l).linhas.find(x=>x.cod===__c); const t=FOLHAS.bal.fazer(); const R=t.blocos.find(b=>b.loja===__l).rows.filter(r=>r.c[2]===__c); return R.length===1 && R[0].c[0]===x.pre && R[0].c[4]===nf(x.ped); })()"}},
+    {"conferir": {"js": "(()=>{ const m=pesoPreenchido().lojas.find(g=>g.loja===__l).itens.filter(i=>i.cod===__c); return m.length===1 && m[0].bruto===100 && document.querySelector('#v-peso').textContent.includes(__p1+' + 999888'); })()"}}
+  ]
+}

@@ -1,0 +1,100 @@
+{
+ "nome": "Triagem: dois ajustes em lote seguidos na mesma loja",
+ "objetivo": "F-603. Com uma loja escolhida no ajuste em lote, a barra é refeita a cada ajuste e a escolha voltava para todas: o segundo + passo somava 100 kg em todas as lojas, sem aviso.",
+ "pcs": {
+  "sala": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "triagem"
+  },
+  {
+   "faz": "esperar",
+   "ms": 800
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const i=itens(true).find(x=>x.tipo==='peso'&&x.lojas['2']&&Object.keys(x.lojas).length>2);if(!i)return 'sem produto de peso para a loja 2';marcados[i.cod]=true;desenhar();window.__aj=()=>JSON.stringify(Object.entries(dec(i.cod).aj).map(([l,o])=>l+':'+o.d));return !document.getElementById('lote').hidden})()",
+   "nota": "preparação: um produto de peso marcado, que vai para várias lojas"
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "#ltLoja"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "2"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.activeElement.id==='ltLoja'&&document.activeElement.value==='2'?true:document.activeElement.id+' '+document.getElementById('ltLoja').value",
+   "nota": "loja 2 escolhida pelo teclado"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.activeElement.dataset.v==='+'?true:document.activeElement.outerHTML.slice(0,80)",
+   "nota": "cursor no + passo"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 600
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "esperar",
+   "ms": 600
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "document.getElementById('ltLoja').value==='2'&&window.__aj()==='[\"2:200\"]'?true:'loja '+document.getElementById('ltLoja').value+' ajustes '+window.__aj()",
+   "nota": "dois ajustes, os dois só na loja 2"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{marcados={};desenhar();const h=document.getElementById('lote').hidden;const i=itens(true).find(x=>x.tipo==='peso');marcados[i.cod]=true;desenhar();return h&&document.getElementById('ltLoja').value==='*'})()",
+   "nota": "desmarcou tudo: o próximo lote começa em todas"
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "nome": "sep-fora-editar-un-por-caixa",
+ "objetivo": "Item fora da pré lançado com 244 unidades e 8 por caixa; ao corrigir para 12 por caixa em Editar, as 244 unidades pedidas têm de continuar (21 caixas)",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separa"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='foraAdd'"
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "fora da pré"
+    }
+   }
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "PRESUNTO COZIDO FATIADO"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "445120"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "8"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "244"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "JSON.stringify(S.fora.map(x=>({loja:x.loja,prod:x.prod,uncx:x.uncx,cx:x.cx,un:x.un})))"
+  },
+  {
+   "conferir": {
+    "js": "S.fora[0].un===244&&S.fora[0].cx===31"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.dataset.fedit!==undefined"
+   },
+   "max": 200
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "conferir": {
+    "janela": {
+     "contem": "Editar item fora da pré"
+    }
+   }
+  },
+  {
+   "mostrar": "JSON.stringify({campos:['fUc','fCx','fUn'].map(k=>$(k)&&$(k).value),msg:$('fMsg')&&$('fMsg').textContent})"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "document.activeElement.id==='fUc'"
+   },
+   "max": 8
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "12"
+  },
+  {
+   "mostrar": "JSON.stringify({campos:['fUc','fCx','fUn'].map(k=>$(k)&&$(k).value),msg:$('fMsg')&&$('fMsg').textContent})"
+  },
+  {
+   "foto": "janela"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 400
+  },
+  {
+   "mostrar": "JSON.stringify(S.fora.map(x=>({loja:x.loja,prod:x.prod,uncx:x.uncx,cx:x.cx,un:x.un})))"
+  },
+  {
+   "mostrar": "empFora().map(o=>foraPedido(o)+' → '+(o.calc.cx==null?'—':o.calc.cx)+' cx').join(' | ')"
+  },
+  {
+   "conferir": {
+    "js": "S.fora[0].un===244"
+   }
+  },
+  {
+   "conferir": {
+    "js": "S.fora[0].cx===21"
+   }
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "nome": "pallets-fora-sem-uncx",
+ "objetivo": "F-483: nos Pallets 3D, unitário sem Un/cx diz \"sem Un/cx\" (o campo que falta), não \"sem as caixas\"",
+ "relogio": "2026-12-27T23:40:00",
+ "tela": "#pallets",
+ "soTeclado": true,
+ "prep": [
+  "amostra",
+  {
+   "js": "const d=dec('1120924');d.uncx='';d.semSug=1;const p=M.pal['1120924'];if(p)p.uncx='';_cache=null;mudou();salvarJa();desenhar()",
+   "nome": "sobremesa sem Unidades por caixa"
+  }
+ ],
+ "passos": [
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "document.querySelector('#plist .fora-box').innerText"
+  },
+  {
+   "conferir": {
+    "js": "(t=>/SOBREMESA[^\\n]*sem Un\\/cx/.test(t)&&!t.includes('sem as caixas'))(document.querySelector('#plist .fora-box').innerText)"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#plist .fora-box a"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

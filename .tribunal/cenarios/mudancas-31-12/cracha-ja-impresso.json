@@ -1,0 +1,14 @@
+{ "nome": "Crachá já impresso sai da lista", "objetivo": "Marcar a loja com → e Espaço tira do crachá; imprimir marca sozinho; mudar a contagem traz de volta",
+"tela": "#contagem", "prep": ["amostra", {"js": "S.turno='2026-12-31'; S.turnoFixo=true; const c=contDia(S.turno,true); [['1',2],['2',3],['3',4]].forEach(([l,n])=>{c.lojas[l]={pal:n,quem:'ANA'}}); salvar()", "nome": "tres lojas contadas"}],
+"passos": [
+{"focar": "[data-ctp='1']"},
+{"tecla": "ArrowRight", "ate": {"js": "document.activeElement.dataset.cti==='1'"}, "max": 8},
+{"tecla": "Space"}, {"esperar": 250, "conferir": {"js": "document.querySelector('[data-cti=\"1\"]').checked && ![...document.querySelectorAll('#ctCrLoja option')].some(o=>o.value==='1') && document.activeElement.dataset.cti==='1'"}},
+{"tecla": "ArrowDown", "conferir": {"js": "document.activeElement.dataset.cti==='2'"}},
+{"tecla": "ArrowLeft"}, {"tecla": "ArrowLeft"}, {"esperar": 100}, {"foto": "marcada"},
+{"focar": "#ctCracha"}, {"tecla": "Enter"}, {"esperar": 1500, "conferir": {"js": "JSON.stringify(M.contagem[contData].crImp)===JSON.stringify({1:2,2:3,3:4}) && document.querySelector('#ctCracha').disabled"}},
+{"foto": "todas-impressas"},
+{"focar": "[data-ctp='3']"}, {"digitar": "6"}, {"tecla": "Enter"}, {"esperar": 300, "conferir": {"js": "[...document.querySelectorAll('#ctCrLoja option')].map(o=>o.value).join()==='*,3' && !document.querySelector('#ctCracha').disabled"}},
+{"recarregar": true}, {"esperar": 700, "conferir": {"js": "[...document.querySelectorAll('#ctCrLoja option')].map(o=>o.value).join()==='*,3'"}},
+{"focar": "#ctCrLimpa"}, {"tecla": "Enter"}, {"esperar": 300, "conferir": {"js": "document.querySelectorAll('#ctCrLoja option').length===4 && !M.contagem[contData].crImp"}}
+] }

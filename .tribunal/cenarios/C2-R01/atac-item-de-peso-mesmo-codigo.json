@@ -1,0 +1,133 @@
+{
+ "objetivo": "O código 529433 só veio no atacado; a pessoa usa + Item de peso para a loja 7 com 30 kg: ele entra como Peso e aparece na Pesagem, e o atacado continua em caixas na linha dele",
+ "tela": "#triagem",
+ "prep": {
+  "js": "M.mem['529433']={prod:'LINGUICA TOSCANA KG',tipo:'peso',kg:'',kgcx:20,lay:7,alt:7,uncx:'',pf:''};M.pal['529433']={cod:'529433',prod:'LINGUICA TOSCANA KG',tipo:'peso',forn:'',lay:7,alt:7,kgcx:20,uncx:'',data:''}",
+  "nome": "memória da linguiça"
+ },
+ "passos": [
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "label[for=\"arq\"]"
+    }
+   },
+   "max": 60
+  },
+  {
+   "arquivos": [
+    "cego/atac-ling.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "mostrar": "JSON.stringify(itens(true).map(i=>[i.cod,i.tipo,i.lojas,i.calc.cx]))"
+  },
+  {
+   "conferir": {
+    "js": "itens(true).length>0"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separação"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#pesoAdd"
+    }
+   },
+   "max": 120
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "item de peso"
+    }
+   }
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "529433"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#ipK"
+    }
+   },
+   "max": 4
+  },
+  {
+   "digitar": "30"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "foto": "separacao"
+  },
+  {
+   "mostrar": "JSON.stringify(itens(true).map(i=>[i.cod,i.tipo,i.lojas,'cx='+i.calc.cx]))"
+  },
+  {
+   "conferir": {
+    "js": "itens(true).find(i=>i.cod==='529433').tipo==='peso'"
+   }
+  },
+  {
+   "conferir": {
+    "js": "linhasPeso().some(g=>g.loja==='7'&&g.linhas.some(x=>x.cod==='529433'&&n_(x.ped)===30))"
+   }
+  },
+  {
+   "conferir": {
+    "js": "(i=>i&&i.tipo==='unidade'&&i.d.atac)(itens(true).find(i=>i.cod==='529433-AT'))"
+   }
+  }
+ ],
+ "nome": "atac-item-de-peso-mesmo-codigo"
+}

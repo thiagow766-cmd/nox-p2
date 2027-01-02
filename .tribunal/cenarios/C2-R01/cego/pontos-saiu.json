@@ -1,0 +1,17 @@
+{"nome":"T4 pontos de quem saiu da equipe","objetivo":"Tirar um nome da equipe pelo teclado não deve mudar os pontos de um dia já lançado","prep":{"js":"const E=expM();E.equipe=['ANA','BRUNO'];E.lojas=['1'];E.dias={'2026-12-10':{L:{'1':{sep:'ANA 10, BRUNO 10',cTot:'ANA'}},pts:{pal:{'1':4}}}};mudou();salvarJa();","nome":"um dia lançado em 10/12"},"tela":"#colaboradores",
+"passos":[
+{"esperar":500},
+{"mostrar":"JSON.stringify([...document.querySelectorAll('#v-colaboradores tbody tr')].map(r=>[...r.cells].map(c=>c.innerText)))","foto":"antes"},
+{"tecla":"Control+k"},{"digitar":"expedição"},{"tecla":"Enter","espera":{"js":"location.hash==='#expedicao'"}},
+{"tecla":"Tab","ate":{"foco":{"nome":"Equipe e lojas"}},"max":60},
+{"tecla":"Enter"},
+{"tecla":"Tab","ate":{"foco":{"seletor":"#expEq"}},"max":30},
+{"tecla":"Control+a"},{"digitar":"ANA"},
+{"tecla":"Tab","ate":{"foco":{"seletor":"#expEqSalvar"}},"max":10},
+{"tecla":"Enter","espera":{"aviso":{"contem":"salvas"}}},
+{"mostrar":"JSON.stringify({eq:M.exp.equipe,saiu:M.exp.saiu})"},
+{"tecla":"Control+k"},{"digitar":"colaboradores"},{"tecla":"Enter","espera":{"js":"location.hash==='#colaboradores'"}},
+{"mostrar":"JSON.stringify([...document.querySelectorAll('#v-colaboradores tbody tr')].map(r=>[...r.cells].map(c=>c.innerText)))","foto":"depois"},
+{"conferir":{"js":"pontosPeriodo(['2026-12-10']).L.some(p=>p.nome==='BRUNO'&&p.sepPal===2)"}},
+{"conferir":{"js":"pontosPeriodo(['2026-12-10']).L.find(p=>p.nome==='ANA').sepPal===2"}}
+]}

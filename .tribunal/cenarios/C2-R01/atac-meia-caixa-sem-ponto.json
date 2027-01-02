@@ -1,0 +1,61 @@
+{
+ "nome": "atac-meia-caixa-sem-ponto",
+ "objetivo": "Com meia caixa no atacado, nenhuma tela nem folha escreve 2.5 com ponto: sempre vírgula (F-361). Varredura por código de todas as telas e folhas",
+ "tela": "#painel",
+ "prep": "vazio",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "js": "/Importar PDFs/.test(document.activeElement.innerText||document.activeElement.value||'')"
+   },
+   "max": 40
+  },
+  {
+   "arquivos": [
+    "cego/atac.pdf"
+   ]
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1800
+  },
+  {
+   "js": "(async()=>{const dorme=m=>new Promise(r=>setTimeout(r,m)),R=[],pega=(o,t)=>{(String(t).match(/.{0,25}\\d\\.5(?!\\d).{0,12}/g)||[]).forEach(x=>R.push(o+': '+x.replace(/\\s+/g,' ')))};S.dec['445566'].lay=2;S.dec['445566'].alt=1;mudou();aberto['445566']=true;for(const v of VIEWS){location.hash='#'+v;await dorme(250);const el=$('v-'+v);el.querySelectorAll('details').forEach(x=>x.open=true);pega(v,el.innerText);el.querySelectorAll('input').forEach(i=>{if(i.type!=='date')pega(v+' campo',i.value)})}for(const f in FOLHAS){try{const r=await FOLHAS[f].fazer();pega('folha '+f,JSON.stringify(r).replace(/\"(w|fonte|h|alt|larg)\":[^,}\\]]*(\\[[^\\]]*\\])?/g,''))}catch(e){}}window._pontos=[...new Set(R)]})()",
+   "nome": "abre todas as telas e folhas com meia caixa no atacado (4 + 2,5) e junta todo número escrito com ponto"
+  },
+  {
+   "esperar": 7000
+  },
+  {
+   "mostrar": "JSON.stringify(window._pontos)"
+  },
+  {
+   "conferir": {
+    "js": "Array.isArray(window._pontos)&&window._pontos.length===0"
+   }
+  }
+ ]
+}

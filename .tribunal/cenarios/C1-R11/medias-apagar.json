@@ -1,0 +1,140 @@
+{
+ "nome": "medias-apagar",
+ "objetivo": "Apagar uma média: janela abre no Cancelar, Enter duplo não apaga, apagar de verdade, foco depois, Ctrl+Z",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "(async()=>{M.medias={'1335241':{prod:'PRODUTO A (teste)',cheia:26,final:24,cx:10,data:'20/12/2026',f:{friboi:{nome:'Friboi',cheia:25,final:23,cx:8,data:'19/12/2026'},minerva:{nome:'Minerva',cheia:26,final:24,cx:10,data:'20/12/2026'}}},'7702':{prod:'PRODUTO B (teste)',cheia:18,final:17,cx:5,data:'20/12/2026'}};await salvar();desenhar();})()",
+   "nome": "duas médias guardadas: produto com 2 fornecedores e produto geral"
+  }
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "medias"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#medias'"
+   }
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "[data-mapa='1335241|minerva']"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "Apagar esta média"
+    }
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "nome": "Cancelar"
+    }
+   },
+   "foto": "janela"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "conferir": {
+    "js": "!!M.medias['1335241'].f.minerva",
+    "foco": {
+     "seletor": "[data-mapa='1335241|minerva']"
+    }
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Escape"
+  },
+  {
+   "conferir": {
+    "semJanela": true,
+    "foco": {
+     "seletor": "[data-mapa='1335241|minerva']"
+    }
+   }
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Apagar a média"
+    }
+   },
+   "max": 4
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "mostrar": "JSON.stringify(M.medias['1335241'])"
+  },
+  {
+   "mostrar": "document.activeElement.outerHTML.slice(0,120)"
+  },
+  {
+   "conferir": {
+    "js": "!M.medias['1335241'].f.minerva && M.medias['1335241'].cheia===25"
+   }
+  },
+  {
+   "conferir": {
+    "js": "document.activeElement!==document.body"
+   },
+   "foto": "depois"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Control+z"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "JSON.stringify(M.medias['1335241'])"
+  },
+  {
+   "conferir": {
+    "js": "!!M.medias['1335241'].f.minerva",
+    "semErros": true
+   }
+  }
+ ]
+}

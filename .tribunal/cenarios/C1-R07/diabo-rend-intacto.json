@@ -1,0 +1,35 @@
+{
+ "nome": "Diabo: rend-intacto",
+ "objetivo": "Sem digitar nada, a seta na Peça troca sem perguntar",
+ "tela": "#rendimento",
+ "prep": "amostra",
+ "relogio": "2026-12-23T23:40:00",
+ "passos": [
+  {
+   "esperar": 300
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#rdTipo"
+    }
+   },
+   "max": 90
+  },
+  {
+   "tecla": "ArrowDown"
+  },
+  {
+   "esperar": 300
+  },
+  {
+   "mostrar": "JSON.stringify([M.rend.atual.tipo,M.rend.atual.peso,M.rend.atual.loja,M.rend.atual.quem,M.rend.atual.cortes.length,M.rend.atual.cortes[0].loja,M.rend.atual.cortes[0].quem])"
+  },
+  {
+   "conferir": {
+    "semJanela": true
+   }
+  }
+ ]
+}

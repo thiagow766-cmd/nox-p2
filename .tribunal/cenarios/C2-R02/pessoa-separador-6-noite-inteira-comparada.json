@@ -1,0 +1,204 @@
+{
+ "nome": "RAMIRO 6: a noite inteira, comparada com os colegas",
+ "objetivo": "4 separadores com 3 lojas cada, um empilhador, um conferente e o conferente automático do peso, sem ninguém marcar o peso: quem ganha quanto",
+ "tela": "#painel",
+ "prep": [
+  "amostra",
+  {
+   "js": "expM().equipe=['TOBIAS','RAMIRO','IRIS','CELINA','ODAIR','SEVERO','NEUSA','RAMON'];expM().confAuto='TOBIAS';salvar();desenhar()",
+   "nome": "equipe inventada; TOBIAS é o conferente automático"
+  }
+ ],
+ "passos": [
+  {
+   "js": "window._dia='';const D=[['RAMIRO',['1','2','3']],['IRIS',['6','7','8']],['NEUSA',['12','15','20']],['CELINA',['21','29','31']]];S.colab={};S.confU={};S.desceu={};D.forEach(([n,L])=>L.forEach(l=>{S.colab[l]=n;S.confU[l]='SEVERO'}));gravarQuemItem('31','684563','u',['RAMON']);itensCaixa().forEach(i=>{S.desceu[i.cod]='ODAIR'});mudou();desenhar()",
+   "nome": "noite inteira: 4 separadores com 3 lojas cada, RAMON com 1 item, ODAIR desceu tudo, SEVERO conferiu as unidades; ninguém marcou o peso"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([_dia||S.turno],{}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*100)/100,'pal '+Math.round(p.sepPal*100)/100,'desc '+Math.round(p.puxIt*100)/100+'/'+Math.round(p.puxPal*100)/100,'conf '+p.confIt,'lotes '+p.confLotes,'meta '+p.meta]])))"
+  },
+  {
+   "mostrar": "pontosPeriodo([S.turno]).L.find(x=>x.nome==='TOBIAS').dg.slice(0,8).map(x=>x.t+' = '+Math.round(x.v*100)/100).join(' // ')"
+  },
+  {
+   "mostrar": "'lotes pesados: '+linhasPeso().reduce((a,g)=>a+g.linhas.filter(x=>x.H!==''&&x.H!=null).length,0)+' · colabP '+JSON.stringify(S.colabP||{})"
+  },
+  {
+   "anotar": "à mão RAMIRO: 27 itens 2,7 + lojas 1, 2 e 3 (3+4+5 = 12 pallets) x 9 de 13 itens = 8,31 pallets 0,83 = 3,53"
+  },
+  {
+   "conferir": {
+    "js": "((pontosPeriodo([S.turno],{semBonus:true}).L.find(x=>x.nome==='RAMIRO')||{}).pontos||0)===3.53"
+   }
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separacao"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "anotar": "agora o RAMIRO marca que o peso das 3 lojas dele também foi ele que separou"
+  },
+  {
+   "focar": "#v-separacao [data-sab='1|p']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "focar": "#v-separacao [data-seq='p'][data-l='1'][data-n='RAMIRO']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "S.colabP['1']"
+  },
+  {
+   "focar": "#v-separacao [data-seq='p'][data-l='1'][data-n='TOBIAS']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "S.colabP['1']"
+  },
+  {
+   "focar": "#v-separacao [data-sab='2|p']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "focar": "#v-separacao [data-seq='p'][data-l='2'][data-n='RAMIRO']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "S.colabP['2']"
+  },
+  {
+   "focar": "#v-separacao [data-seq='p'][data-l='2'][data-n='TOBIAS']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "S.colabP['2']"
+  },
+  {
+   "focar": "#v-separacao [data-sab='3|p']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "focar": "#v-separacao [data-seq='p'][data-l='3'][data-n='RAMIRO']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "S.colabP['3']"
+  },
+  {
+   "focar": "#v-separacao [data-seq='p'][data-l='3'][data-n='TOBIAS']"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "S.colabP['3']"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "foto": "peso-marcado"
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([_dia||S.turno],{}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*100)/100,'pal '+Math.round(p.sepPal*100)/100,'desc '+Math.round(p.puxIt*100)/100+'/'+Math.round(p.puxPal*100)/100,'conf '+p.confIt,'lotes '+p.confLotes,'meta '+p.meta]])))"
+  },
+  {
+   "anotar": "fecha o turno sem divergência: meta da equipe 0,3 para todos que têm ponto, até para o RAMON com 1 item"
+  },
+  {
+   "js": "window._dia=S.turno;novoDia();",
+   "nome": "Novo dia"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "mostrar": "JSON.stringify(Object.fromEntries(pontosPeriodo([_dia||S.turno],{}).L.map(p=>[p.nome,[p.pontos,'it '+Math.round(p.sepIt*100)/100,'pal '+Math.round(p.sepPal*100)/100,'desc '+Math.round(p.puxIt*100)/100+'/'+Math.round(p.puxPal*100)/100,'conf '+p.confIt,'lotes '+p.confLotes,'meta '+p.meta]])))"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "exppainel"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#exppainel'"
+   }
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "foto": "placar"
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ]
+}

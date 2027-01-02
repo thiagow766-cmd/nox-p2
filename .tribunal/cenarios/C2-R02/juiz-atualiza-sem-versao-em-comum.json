@@ -1,0 +1,194 @@
+{
+ "nome": "Juiz: a doca atualiza sem ter visto a última versão da nuvem, e o apagado dela volta com uma frase em Conferir",
+ "objetivo": "F-575. A doca, no app publicado, cai antes de ver o último envio da sala, apaga o peso da loja 5 e atualiza. Sem versão em comum, o 55,5 volta; Conferir tem de pedir para olhar o que foi apagado naquele PC. Um PC vazio que entra pela nuvem não pode receber essa frase. Rodar com --velha publicada.",
+ "ritmo": 1,
+ "pcs": {
+  "sala": {
+   "versao": "velha"
+  },
+  "doca": {
+   "versao": "velha"
+  },
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 104.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 5,
+   "valor": 55.5
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 8,
+   "valor": 80.8
+  },
+  {
+   "pc": "sala",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "doca",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "doca",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": false,
+   "nota": "cai a internet da doca: daqui em diante nada dela sobe"
+  },
+  {
+   "pc": "sala",
+   "faz": "atualizarApp"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 2,
+   "valor": 212.3,
+   "nota": "1ª gravação no app novo: retrato inteiro"
+  },
+  {
+   "faz": "esperar",
+   "ms": 3000
+  },
+  {
+   "faz": "esperar",
+   "ms": 2500
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 3,
+   "valor": 88.8
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 1,
+   "valor": 140.5,
+   "nota": "correção"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 8,
+   "valor": 81.1,
+   "nota": "a sala muda a loja 8"
+  },
+  {
+   "pc": "sala",
+   "faz": "lancar",
+   "tipo": "colab",
+   "loja": 3,
+   "valor": "CAMILO"
+  },
+  {
+   "faz": "esperar",
+   "ms": 2500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(async()=>{const b=(await fsLista('areas/'+SEG.meta.nuvem.area+'/blobs',null,NUV_FICHA)).find(x=>x.id==='dia');return b.v.por===nuvemDisp()&&!!b.v.sid})()",
+   "nota": "foi em pedacinhos: a hora da ficha é a que a doca viu"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 7,
+   "valor": 77.7,
+   "nota": "lançamento próprio, não enviado"
+  },
+  {
+   "pc": "doca",
+   "faz": "apagar",
+   "tipo": "peso",
+   "loja": 5,
+   "nota": "apaga de propósito: volta ao atualizar e aparece em Conferir (F-564)"
+  },
+  {
+   "pc": "doca",
+   "faz": "lancar",
+   "tipo": "peso",
+   "loja": 8,
+   "valor": 82.2,
+   "nota": "e muda a loja 8 também"
+  },
+  {
+   "pc": "doca",
+   "faz": "atualizarApp",
+   "nota": "atualiza ainda sem internet"
+  },
+  {
+   "faz": "esperar",
+   "ms": 1500
+  },
+  {
+   "pc": "mesa",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE",
+   "nota": "PC vazio"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "mesa",
+   "faz": "conferir",
+   "nota": "PC vazio não recebe a frase",
+   "js": "(()=>{const a=(M.disputas||[]).filter(d=>/faltavam? num PC/.test(d.onde));if((S.peso.L5||{}).H!==55.5)throw new Error('a mesa não recebeu o turno');if(a.length)throw new Error('frase à toa: '+a[0].onde);return true})()"
+  },
+  {
+   "pc": "doca",
+   "faz": "internet",
+   "ligada": true
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "doca",
+   "faz": "conferir",
+   "espera": 6000,
+   "nota": "o apagado que voltou não volta calado",
+   "js": "(()=>{const v=(S.peso.L5||{}).H,b=document.getElementById('nuvPede'),f=(M.disputas||[]).some(d=>/^Pesagem/.test(d.onde)&&/faltavam? num PC/.test(d.onde));if(v!==undefined&&(b.hidden||!f))throw new Error('VOLTOU CALADO '+v+' | '+JSON.stringify((M.disputas||[]).map(d=>d.onde)));return true})()"
+  }
+ ]
+}

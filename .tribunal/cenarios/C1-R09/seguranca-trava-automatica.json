@@ -1,0 +1,74 @@
+{
+ "nome": "Segurança: trava por inatividade no meio da digitação",
+ "objetivo": "O relógio de uso é envelhecido por código (preparo); número digitado e não confirmado tem de continuar após destravar, com o cursor no lugar",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 80
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "js": "SEG.ultAcao=Date.now()-16*60000",
+   "nome": "16 minutos parado"
+  },
+  {
+   "esperar": 21500,
+   "espera": {
+    "visivel": "#segTela"
+   }
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#segS"
+    }
+   }
+  },
+  {
+   "digitar": "senhaAdm2026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 3000
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a.tagName+'#'+a.id+' '+(a.textContent||'').trim().slice(0,30)})()"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "nome": "F-263: depois da senha o cursor volta ao lote que estava sendo pesado"
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso)"
+  },
+  {
+   "conferir": {
+    "js": "Object.values(S.peso).some(x=>x.H===312.5)"
+   },
+   "foto": "depois"
+  }
+ ],
+ "prep": [
+  "amostra",
+  {
+   "js": "(async()=>{await segAtivar('TOBIAS','senhaAdm2026');const add=async(nome,s,cargo,id)=>{const u={id,nome,papel:'turno',cargo,ajuste:{},criado:new Date().toISOString(),por:'TOBIAS'};await segEmbrulhar(u,s,SEG.dekRaw,null);u.senha=await segCifra(SEG.admk,segTxtB(s));SEG.meta.usuarios.push(u);};await add('KLEBER','kleber12','encarregado','uk');await add('WASHINGTON','well1234','separacao','uw');await add('ANSELMO','adri1234','conferente','ua');salvarJa();await _gravando;segMenu();})()",
+   "nome": "login ativado com admin e 3 pessoas fictícias"
+  }
+ ],
+ "tela": "#peso"
+}

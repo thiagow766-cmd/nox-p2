@@ -1,0 +1,54 @@
+{
+ "nome": "F5 com valor inválido no campo",
+ "objetivo": "Pesagem: peso 312,5 gravado; a pessoa troca por 31o,5 (letra) e aperta F5: o peso antigo não some nem vira outro número. Mostra o aviso que aparece antes de recarregar.",
+ "tela": "#peso",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "tecla": "ArrowUp",
+   "espera": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   }
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "31o,5"
+  },
+  {
+   "tecla": "F5"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso) + ' · aviso na tela depois do F5: ' + (document.getElementById('toast').hidden ? 'nenhum' : document.getElementById('toast').textContent)"
+  },
+  {
+   "conferir": {
+    "js": "Object.values(S.peso)[0].H === 312.5 && Object.values(S.peso).length === 1",
+    "semErros": true
+   }
+  }
+ ]
+}

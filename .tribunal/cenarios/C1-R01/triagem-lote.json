@@ -1,0 +1,26 @@
+{
+  "nome": "Triagem: ações em lote só com teclado — marcar 3 produtos com Espaço e mandar para 'Não separar'",
+  "objetivo": "Marcar com Espaço as caixas de 3 produtos (PAO DE ALHO, BATATA MCCAIN, MANTEIGA), voltar até a barra de lote e escolher 'Não separar', conferindo em S.dec que os 3 mudaram, o contador 'Não separar · 3' e se ficou registrado quem decidiu e a hora (S.quem), como acontece no botão 'Não separar' de um produto só (SOBREMESA PUDIM, feito em seguida para comparar). No fim, 'Desmarcar' limpa a seleção.",
+  "tela": "#triagem",
+  "prep": "amostra",
+  "bibliotecas": false,
+  "passos": [
+    { "tecla": "Tab", "ate": { "foco": { "seletor": "#list input[data-mk='974335']" } }, "max": 80 },
+    { "tecla": "Space", "espera": { "js": "marcados['974335'] === true", "visivel": "#lote", "foco": { "seletor": "#list input[data-mk='974335']" } } },
+    { "tecla": "Tab", "ate": { "foco": { "seletor": "#list input[data-mk='684563']" } }, "max": 30 },
+    { "tecla": "Space", "espera": { "js": "marcados['684563'] === true" } },
+    { "tecla": "Tab", "ate": { "foco": { "seletor": "#list input[data-mk='915231']" } }, "max": 30 },
+    { "tecla": "Space", "espera": { "texto": { "seletor": "#lote", "contem": "3 marcado(s)" } }, "fotoDepois": "tres-marcados" },
+    { "anotar": "A barra de lote fica em cima da lista: volta com Shift+Tab até o 'Não separar' dela." },
+    { "tecla": "Shift+Tab", "ate": { "foco": { "seletor": "#lote button[data-lt='tipo'][data-v='nao_separar']" } }, "max": 80 },
+    { "tecla": "Enter", "fotoDepois": "lote-nao-separar" },
+    { "conferir": { "js": "['974335','684563','915231'].every(c => S.dec[c].tipo === 'nao_separar')", "texto": { "seletor": "#tabs", "contem": "Não separar · 3" } } },
+    { "mostrar": "'S.quem = ' + JSON.stringify(S.quem || {})" },
+    { "anotar": "A decisão (v0.14) diz que todo 'Não separar hoje' da Triagem fica registrado com quem decidiu e a hora." },
+    { "conferir": { "js": "['974335','684563','915231'].every(c => !!(S.quem && S.quem['tipo|' + c] && S.quem['tipo|' + c].por))" } },
+    { "tecla": "Tab", "ate": { "foco": { "seletor": "#list article[data-it='1120924'] button[data-act='tipo'][data-v='nao_separar']" } }, "max": 60 },
+    { "tecla": "Enter", "espera": { "js": "S.dec['1120924'].tipo === 'nao_separar' && !!(S.quem && S.quem['tipo|1120924'] && S.quem['tipo|1120924'].por)" } },
+    { "tecla": "Shift+Tab", "ate": { "foco": { "seletor": "#lote button[data-lt='nada']" } }, "max": 80 },
+    { "tecla": "Enter", "espera": { "js": "!Object.values(marcados).some(Boolean) && document.getElementById('lote').hidden", "semErros": true } }
+  ]
+}

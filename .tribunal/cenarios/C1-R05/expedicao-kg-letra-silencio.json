@@ -1,0 +1,82 @@
+{
+ "nome": "Expedição: letra no KG apaga o peso e não avisa",
+ "objetivo": "Digitar 312,5 e depois 31o (letra) no mesmo campo: o peso antigo tem que ficar ou haver aviso.",
+ "tela": "#painel",
+ "prep": "amostra",
+ "relogio": "2026-12-18T23:40:00",
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "expedi"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#expedicao'"
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "KG",
+     "linha": 1
+    }
+   },
+   "max": 70
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "conferir": {
+    "js": "M.exp.dias[S.turno].L['1'].kg===312.5",
+    "semErros": true
+   }
+  },
+  {
+   "tecla": "Shift+Tab",
+   "espera": {
+    "foco": {
+     "coluna": "KG",
+     "linha": 1
+    }
+   }
+  },
+  {
+   "digitar": "31o,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900,
+   "fotoDepois": "apagou"
+  },
+  {
+   "mostrar": "String((M.exp.dias[S.turno].L['1']||{}).kg)+' | aviso: '+(document.querySelector('#toast').hidden?'nenhum':document.querySelector('#toast').textContent)"
+  },
+  {
+   "conferir": {
+    "js": "(M.exp.dias[S.turno].L['1']||{}).kg===312.5 || !document.querySelector('#toast').hidden",
+    "semErros": true
+   }
+  }
+ ]
+}

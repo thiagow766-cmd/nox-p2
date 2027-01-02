@@ -1,0 +1,147 @@
+{
+ "nome": "Número pela metade na Expedição e Novo dia em outro PC",
+ "objetivo": "F-597 com F-553: quando o turno troca de verdade, o que já foi digitado fica gravado no dia de ontem e o cursor solta. O resto do número não pode cair no dia novo.",
+ "pcs": {
+  "sala": {},
+  "mesa": {}
+ },
+ "passos": [
+  {
+   "pc": "mesa",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "mesa",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "mesa",
+   "faz": "ligarNuvem"
+  },
+  {
+   "pc": "sala",
+   "faz": "entrarPelaNuvem",
+   "quem": "CHEFE"
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const o=performance.now.bind(performance);window.__sal=0;performance.now=()=>o()+window.__sal;return true})()",
+   "nota": "o relógio de espera pode pular para a frente"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "faz": "esperar",
+   "ms": 900
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "[data-kg=\"1\"]"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "9"
+  },
+  {
+   "faz": "esperar",
+   "ms": 220
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "8"
+  },
+  {
+   "faz": "esperar",
+   "ms": 220
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": ","
+  },
+  {
+   "faz": "esperar",
+   "ms": 220
+  },
+  {
+   "faz": "passar",
+   "horas": 24
+  },
+  {
+   "pc": "mesa",
+   "faz": "novoDia"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4500
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{window.__sal+=95000;return true})()",
+   "nota": "passam 95 s com a pessoa parada no meio do número"
+  },
+  {
+   "faz": "esperar",
+   "ms": 4000
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "espera": 15000,
+   "js": "(()=>{const k=Object.keys(M.exp.dias).sort(),v=k.map(d=>d+':'+((M.exp.dias[d].L['1']||{}).kg??'')).join(' ');window.__d=k;return S.turno>'2026-12-14'&&!document.activeElement.matches('input')&&((((M.exp||{}).dias||{})['2026-12-14']||{L:{}}).L['1']||{}).kg===98?true:'turno '+S.turno+' foco '+document.activeElement.tagName+' dias '+v})()",
+   "nota": "o turno trocou: o 98 ficou no dia em que foi digitado e o cursor soltou"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "4"
+  },
+  {
+   "faz": "esperar",
+   "ms": 220
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "5"
+  },
+  {
+   "faz": "esperar",
+   "ms": 220
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Tab"
+  },
+  {
+   "faz": "esperar",
+   "ms": 2500
+  },
+  {
+   "faz": "assentar"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "(()=>{const n=(((M.exp.dias[S.turno]||{L:{}}).L['1'])||{}).kg;return !n&&((((M.exp||{}).dias||{})['2026-12-14']||{L:{}}).L['1']||{}).kg===98?true:'no dia novo '+JSON.stringify(n)+', ontem '+JSON.stringify(((((M.exp||{}).dias||{})['2026-12-14']||{L:{}}).L['1']||{}).kg)})()",
+   "nota": "nada digitado para ontem entra no dia novo"
+  },
+  {
+   "faz": "iguais"
+  }
+ ]
+}

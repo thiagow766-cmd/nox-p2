@@ -1,0 +1,96 @@
+{
+ "nome": "Novo dia no próprio PC: Expedição e Contagem abrem no dia novo, sem a faixa de troca",
+ "objetivo": "F-553: a faixa 'O turno passou para…' é para quem não sabe que o turno trocou. Quem fez o Novo dia não precisa dela.",
+ "inicio": "2026-12-14T20:00:00-03:00",
+ "pcs": {
+  "sala": {}
+ },
+ "passos": [
+  {
+   "pc": "sala",
+   "faz": "criarLogin",
+   "quem": "CHEFE"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 14
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "[data-kg=\"1\"]"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "111,1"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "contagem"
+  },
+  {
+   "pc": "sala",
+   "faz": "focar",
+   "em": "[data-ctp=\"1\"]"
+  },
+  {
+   "pc": "sala",
+   "faz": "digitar",
+   "texto": "3"
+  },
+  {
+   "pc": "sala",
+   "faz": "tecla",
+   "tecla": "Enter"
+  },
+  {
+   "faz": "passar",
+   "horas": 24
+  },
+  {
+   "pc": "sala",
+   "faz": "novoDia"
+  },
+  {
+   "pc": "sala",
+   "faz": "pedido",
+   "dia": 15
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "expedicao"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "expData==='2026-12-15'&&!document.querySelector('.trocaDia')"
+  },
+  {
+   "pc": "sala",
+   "faz": "tela",
+   "tela": "contagem"
+  },
+  {
+   "pc": "sala",
+   "faz": "conferir",
+   "js": "contData==='2026-12-15'&&!document.querySelector('.trocaDia')&&M.contagem['2026-12-14'].lojas['1'].pal==3&&M.exp.dias['2026-12-14'].L['1'].kg===111.1"
+  },
+  {
+   "faz": "nadaSumiu"
+  }
+ ]
+}

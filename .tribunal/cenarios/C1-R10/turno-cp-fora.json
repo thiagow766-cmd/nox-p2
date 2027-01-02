@@ -1,0 +1,160 @@
+{
+ "nome": "Turno: item fora da pré no Controle de pedidos",
+ "objetivo": "Pedido de exemplo (preparo). Lançar 2 caixas de lasanha fora da pré na loja 3, fazer o Novo dia e conferir se as unidades aparecem no Controle de pedidos como enviadas à loja 3.",
+ "prep": "amostra",
+ "relogio": "2026-12-18T22:30:00",
+ "largura": 1536,
+ "altura": 864,
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separacao"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#foraAdd"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "fora"
+    }
+   }
+  },
+  {
+   "esperar": 150
+  },
+  {
+   "digitar": "3"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "digitar": "LASANHA FORNO MINAS 600G BOLONHESA"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fCx"
+    }
+   },
+   "max": 20,
+   "pausa": 15
+  },
+  {
+   "digitar": "2"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "mostrar": "JSON.stringify(S.fora)"
+  },
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "triagem"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#triagem'"
+   }
+  },
+  {
+   "esperar": 600
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#novodia"
+    }
+   },
+   "max": 60,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "janela": {
+     "contem": "novo dia"
+    }
+   }
+  },
+  {
+   "esperar": 200
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#mbox .mbtn .pri"
+    }
+   },
+   "max": 10,
+   "pausa": 15
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "mostrar": "JSON.stringify((M.cp||[]).filter(r=>r[4]==='3'&&r[6]==='801224').map(r=>[r[5],r[11],r[12]]))"
+  },
+  {
+   "mostrar": "(M.cp||[]).filter(r=>r[4]==='3'&&r[6]==='801224').reduce((a,r)=>a+Number(r[12]||0),0)"
+  },
+  {
+   "conferir": {
+    "js": "(M.cp||[]).filter(r=>r[4]==='3'&&r[6]==='801224').length>1"
+   }
+  }
+ ]
+}

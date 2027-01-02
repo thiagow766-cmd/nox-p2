@@ -1,0 +1,98 @@
+{
+ "prep": "amostra",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#peso",
+ "nome": "ok_ctrlz_tv",
+ "objetivo": "Ctrl+Z desfaz lançamento rápido da Expedição; Modo TV mostra o total do dia e Esc sai",
+ "passos": [
+  {
+   "focar": "#v-peso input[data-pk=\"1335241|640058\"][data-col=\"H\"]"
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "ir": "#expedicao"
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "mostrar": "'antes '+JSON.stringify([expDia(expData).L['1'],expDia(expData).L['2']])"
+  },
+  {
+   "focar": "#qkT"
+  },
+  {
+   "digitar": "1:3 2:2"
+  },
+  {
+   "tecla": "Enter",
+   "esperar": 900
+  },
+  {
+   "mostrar": "JSON.stringify([expDia(expData).L['1'].sep,expDia(expData).L['2']])"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "focar": "#expPdf"
+  },
+  {
+   "tecla": "Control+z",
+   "esperar": 900
+  },
+  {
+   "mostrar": "JSON.stringify([expDia(expData).L['1'],expDia(expData).L['2']])"
+  },
+  {
+   "conferir": {
+    "js": "!expDia(expData).L['1'].sep && !expDia(expData).L['2'].sep"
+   }
+  },
+  {
+   "ir": "#exppainel"
+  },
+  {
+   "esperar": 800
+  },
+  {
+   "focar": "#ppTv"
+  },
+  {
+   "tecla": "Enter",
+   "esperar": 900,
+   "fotoDepois": "tv"
+  },
+  {
+   "conferir": {
+    "texto": {
+     "seletor": "#tvTela",
+     "contem": "300 kg"
+    }
+   }
+  },
+  {
+   "tecla": "Escape",
+   "esperar": 500
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#ppTv"
+    },
+    "semErros": true
+   }
+  }
+ ]
+}

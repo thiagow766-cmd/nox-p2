@@ -1,0 +1,75 @@
+{
+ "nome": "Folhas: orientação retrato fica guardada depois do F5",
+ "objetivo": "Mudar a orientação da folha de separação pelo teclado, baixar e recarregar",
+ "prep": "amostra",
+ "largura": 1536,
+ "altura": 864,
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#fOri"
+    }
+   }
+  },
+  {
+   "tecla": "ArrowUp",
+   "espera": {
+    "valor": {
+     "seletor": "#fOri",
+     "igual": "p"
+    }
+   }
+  },
+  {
+   "esperar": 900
+  },
+  {
+   "foto": "retrato"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 5
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "_retrato"
+    }
+   }
+  },
+  {
+   "recarregar": true
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#fOri",
+     "igual": "p"
+    },
+    "semErros": true
+   }
+  }
+ ],
+ "tela": "#folhas"
+}

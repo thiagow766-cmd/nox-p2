@@ -1,0 +1,166 @@
+{
+ "nome": "Segurança: ativar o login só com teclado",
+ "objetivo": "Do Painel, chegar a Segurança pelo menu, errar a repetição da senha, corrigir, ativar, guardar o código e conferir que ficou criptografado e sobrevive ao F5",
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Segurança e login"
+    }
+   },
+   "max": 40
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#seguranca'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#saS"
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "turnoNoite2026"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#saS2"
+    }
+   }
+  },
+  {
+   "digitar": "turnoNoite2025"
+  },
+  {
+   "tecla": "Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#saAtivar"
+    }
+   }
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "não são iguais"
+    }
+   }
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a.tagName+'#'+a.id+' '+(a.textContent||'').trim().slice(0,30)})()"
+  },
+  {
+   "tecla": "Shift+Tab",
+   "espera": {
+    "foco": {
+     "seletor": "#saS2"
+    }
+   }
+  },
+  {
+   "tecla": "Control+a"
+  },
+  {
+   "digitar": "turnoNoite2026"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 4000,
+   "espera": {
+    "janela": {
+     "contem": "recupera"
+    }
+   },
+   "fotoDepois": "codigo"
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a.tagName+'#'+a.id+' '+(a.textContent||'').trim().slice(0,30)})()"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "Já guardei"
+    }
+   },
+   "max": 4
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "semJanela": true
+   }
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a.tagName+'#'+a.id+' '+(a.textContent||'').trim().slice(0,30)})()"
+  },
+  {
+   "conferir": {
+    "js": "SEG.on===true && SEG.meta.usuarios.length===1"
+   }
+  },
+  {
+   "esperar": 1500,
+   "conferir": {
+    "js": "idbLer(['dia','cad']).then(r=>r.dia.enc===1&&r.cad.enc===1)"
+   }
+  },
+  {
+   "js": "setTimeout(()=>location.reload(),50)",
+   "nome": "recarregar a página (o F5 do robô não volta com a tela de login)"
+  },
+  {
+   "esperar": 4000
+  },
+  {
+   "esperar": 1500
+  },
+  {
+   "conferir": {
+    "visivel": "#segTela"
+   }
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a.tagName+'#'+a.id+' '+(a.textContent||'').trim().slice(0,30)})()"
+  },
+  {
+   "conferir": {
+    "foco": {
+     "seletor": "#segS"
+    }
+   },
+   "foto": "entrar"
+  },
+  {
+   "digitar": "turnoNoite2026"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 3000,
+   "espera": {
+    "js": "SEG.on&&!!SEG.user&&!document.body.classList.contains('segon')"
+   }
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a.tagName+'#'+a.id+' '+(a.textContent||'').trim().slice(0,30)})()"
+  }
+ ],
+ "tela": "#painel"
+}

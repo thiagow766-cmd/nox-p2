@@ -1,0 +1,33 @@
+{
+ "nome": "diabo tab ultimo expedicao",
+ "objetivo": "Tab no último campo da página não volta ao anterior; foco direto só para chegar. Refeito (25/12): confere que o foco não voltou ao campo e que o valor não ganhou o \"7\". O KG aparece formatado como 123,000.",
+ "tela": "#expedicao",
+ "prep": "amostra",
+ "passos": [
+  {
+   "focar": "[data-kg=\"37\"]"
+  },
+  {
+   "digitar": "123"
+  },
+  {
+   "tecla": "Tab"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a.tagName+' '+[...a.attributes].map(x=>x.name+'='+x.value.slice(0,20)).filter(x=>/^(id|data-)/.test(x)).join(' ')+' val='+(a.value||'')})()"
+  },
+  {
+   "digitar": "7"
+  },
+  {
+   "mostrar": "(()=>{const a=document.activeElement;return a.tagName+' '+[...a.attributes].map(x=>x.name+'='+x.value.slice(0,20)).filter(x=>/^(id|data-)/.test(x)).join(' ')+' val='+(a.value||'')})()",
+   "conferir": {
+    "js": "!document.activeElement.matches('[data-kg=\"37\"]')&&document.querySelector('[data-kg=\"37\"]').value==='123,000'",
+    "semErros": true
+   }
+  }
+ ]
+}

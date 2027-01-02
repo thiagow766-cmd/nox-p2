@@ -1,0 +1,50 @@
+{
+ "nome": "Cadastros: busca com duas palavras",
+ "objetivo": "Digitar no campo Buscar um nome de produto com espaço, como se lê no pedido; o campo deve manter o que foi digitado e achar o produto",
+ "tela": "#painel",
+ "prep": "amostra",
+ "passos": [
+  {
+   "tecla": "Control+k"
+  },
+  {
+   "digitar": "banco"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#cadastros'"
+   }
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#cadBusca"
+    }
+   },
+   "max": 90
+  },
+  {
+   "digitar": "contra file",
+   "atraso": 40
+  },
+  {
+   "mostrar": "JSON.stringify([$('cadBusca').value, document.querySelectorAll('#v-cadastros tbody tr').length, Object.values(M.banco).flat().filter(b=>/contra/i.test(b.prod)).map(b=>b.prod).slice(0,4)])"
+  },
+  {
+   "conferir": {
+    "valor": {
+     "seletor": "#cadBusca",
+     "igual": "contra file"
+    }
+   },
+   "fotoDepois": "busca"
+  },
+  {
+   "conferir": {
+    "js": "document.querySelectorAll('#v-cadastros tbody tr').length>0"
+   }
+  }
+ ]
+}

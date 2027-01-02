@@ -1,0 +1,67 @@
+{
+ "nome": "equipe-vazia-separacao",
+ "objetivo": "Aparelho novo, sem equipe: em Separação, \"escolher\" quem separou a loja tem que dizer o que fazer quando não há nome cadastrado (preparo: equipe vazia)",
+ "relogio": "2026-12-18T23:40:00",
+ "tela": "#painel",
+ "prep": [
+  {
+   "js": "expM().equipe=[];expM().saiu=[];expM().confAuto='';mudou();desenhar()",
+   "nome": "aparelho novo: sem equipe e sem conferente automático"
+  },
+  "amostra"
+ ],
+ "passos": [
+  {
+   "tecla": "Control+k",
+   "espera": {
+    "foco": {
+     "seletor": "#qkIn"
+    }
+   }
+  },
+  {
+   "digitar": "separação"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "js": "location.hash==='#separacao'"
+   }
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "nome": "escolher"
+    }
+   },
+   "max": 60
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 500
+  },
+  {
+   "mostrar": "'foco: '+(document.activeElement===document.body?'NENHUM':document.activeElement.tagName+' '+JSON.stringify(document.activeElement.dataset)+' '+(document.activeElement.textContent||document.activeElement.value||'').slice(0,40))"
+  },
+  {
+   "foto": "escolher"
+  },
+  {
+   "mostrar": "document.activeElement.closest('div')&&document.activeElement.parentElement.textContent"
+  },
+  {
+   "anotar": "Sem equipe a lista abre vazia: existe texto que leve a pessoa a Expedição → Equipe e lojas?"
+  },
+  {
+   "conferir": {
+    "js": "/equipe e lojas|cadastr|nenhum nome|sem equipe/i.test($('v-separacao').textContent)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "nome": "F5 com o peso ainda no campo",
+ "objetivo": "Pesagem: 312,5 digitado, sem Tab nem Enter, e F5: o peso fica gravado.",
+ "tela": "#peso",
+ "prep": "amostra",
+ "passos": [
+  {
+   "esperar": 800
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "coluna": "Peso bruto",
+     "linha": 1
+    }
+   },
+   "max": 60
+  },
+  {
+   "digitar": "312,5"
+  },
+  {
+   "tecla": "F5"
+  },
+  {
+   "esperar": 2500
+  },
+  {
+   "mostrar": "JSON.stringify(S.peso)"
+  },
+  {
+   "conferir": {
+    "js": "Object.values(S.peso).some(x => x.H === 312.5) && S.recs.length === 157 && location.hash === '#peso'",
+    "semErros": true
+   }
+  }
+ ]
+}

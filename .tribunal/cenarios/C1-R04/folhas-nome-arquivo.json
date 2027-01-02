@@ -1,0 +1,178 @@
+{
+ "nome": "Folhas: o PDF de Contagem e de Inventário tem nome que diz qual folha é",
+ "objetivo": "Escolher pelo teclado Inventário — folha em branco, Contagem de paletes e Contagem completa e baixar; o nome do arquivo deve dizer qual folha é",
+ "prep": "amostra",
+ "largura": 1536,
+ "altura": 864,
+ "soTeclado": true,
+ "passos": [
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 60
+  },
+  {
+   "mostrar": "[...document.querySelector('#fTipo').options].map(o=>o.value).join()"
+  },
+  {
+   "tecla": "Home"
+  },
+  {
+   "tecla": "ArrowDown",
+   "ate": {
+    "valor": {
+     "seletor": "#fTipo",
+     "igual": "invBranco"
+    }
+   },
+   "max": 20
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "foto": "invBranco"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 8
+  },
+  {
+   "js": "window.__avisos.push({texto:'(separador)'})",
+   "nome": "marca no registro de avisos do robô (ele não conta aviso repetido)"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "INVENTARIO"
+    }
+   }
+  },
+  {
+   "esperar": 3500
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "ArrowDown",
+   "ate": {
+    "valor": {
+     "seletor": "#fTipo",
+     "igual": "contDet"
+    }
+   },
+   "max": 20
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "foto": "contDet"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 8
+  },
+  {
+   "js": "window.__avisos.push({texto:'(separador)'})",
+   "nome": "marca no registro de avisos do robô (ele não conta aviso repetido)"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "CONTAGEM"
+    }
+   }
+  },
+  {
+   "esperar": 3500
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 8
+  },
+  {
+   "tecla": "ArrowDown",
+   "ate": {
+    "valor": {
+     "seletor": "#fTipo",
+     "igual": "cont"
+    }
+   },
+   "max": 20
+  },
+  {
+   "esperar": 700
+  },
+  {
+   "foto": "cont"
+  },
+  {
+   "tecla": "Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#baixar"
+    }
+   },
+   "max": 8
+  },
+  {
+   "js": "window.__avisos.push({texto:'(separador)'})",
+   "nome": "marca no registro de avisos do robô (ele não conta aviso repetido)"
+  },
+  {
+   "tecla": "Enter",
+   "espera": {
+    "aviso": {
+     "contem": "CONTAGEM"
+    }
+   }
+  },
+  {
+   "esperar": 3500
+  },
+  {
+   "tecla": "Shift+Tab",
+   "ate": {
+    "foco": {
+     "seletor": "#fTipo"
+    }
+   },
+   "max": 8
+  },
+  {
+   "conferir": {
+    "semErros": true
+   }
+  }
+ ],
+ "tela": "#folhas"
+}
