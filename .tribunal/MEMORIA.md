@@ -2,7 +2,7 @@
 
 > Refeito sozinho por `.claude/skills/pandora/scripts/memoria.cjs`. **Não edite à mão**: a fonte é `memoria.json`.
 
-Atualizada em 01/01/2027, 20:51 · app v0.29.46 · ciclo 2 · 643 achado(s), 49 decisão(ões), 933 teste(s) salvos
+Atualizada em 01/01/2027, 21:16 · app v0.29.46 · ciclo 2 · 643 achado(s), 50 decisão(ões), 933 teste(s) salvos
 
 ## Onde paramos
 
@@ -742,6 +742,7 @@ Só o mínimo aqui, porque o repositório é público. Detalhes, reprodução e 
 | D-047 | 01/01/2027 | Todos os PCs atualizam juntos na segunda-feira, 04/01/2027, às 10:00 (hora de Brasília). A publicação é pouco antes, só depois do 'pode publicar' do dono nessa manhã. | dono | Resposta do dono em 01/01/2027: 'segunda, dobro'. Completa a D-042. Não é ainda o pedido de publicar. | F-537, F-573, F-584, D-042 |
 | D-048 | 01/01/2027 | Conferente do peso vale o dobro: 0,20 por lote pesado e perde 2 por divergência aceita (era 0,10 e 1). | dono | Resposta do dono em 01/01/2027: 'segunda, dobro'. Fecha o número que faltava na D-045. Já era o que estava no código (0996039). | F-509, F-522, D-045 |
 | D-049 | 01/01/2027 | Trava de versão: PC com o app desatualizado não trabalha nem troca nada com a nuvem até atualizar. Quando sai versão nova, o app avisa; enquanto atualiza, fica fora do ar, e volta sozinho. Pedido do dono em 01/01/2027, para não acontecer falha de PC em versão diferente. | usuario |  | F-591 |
+| D-050 | 01/01/2027 | v0.29.46 publicada em 01/01/2027, à noite (21:16 de Brasília), antes da segunda combinada: não havia turno acontecendo. Cada aparelho atualiza antes de ser usado de novo; segunda às 10:00 vira a conferência de todos os PCs. | usuario | Dono, por escrito, em 01/01/2027: 'Pode publicar então.' Muda a data da D-047. |  |
 
 ## Testes salvos (último resultado)
 

@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "criado": "2026-12-18T04:52:24.447Z",
- "atualizado": "2027-01-01T23:51:14.688Z",
+ "atualizado": "2027-01-02T00:16:42.374Z",
  "app": {
   "nome": "NOX P2",
   "versao": "v0.29.46",
@@ -32142,6 +32142,17 @@
     "F-591"
    ],
    "rodada": "C2-R02"
+  },
+  {
+   "id": "D-050",
+   "data": "2027-01-02T00:16:42.374Z",
+   "criado": "2027-01-02T00:16:42.374Z",
+   "atualizado": "2027-01-02T00:16:42.374Z",
+   "texto": "v0.29.46 publicada em 01/01/2027, à noite (21:16 de Brasília), antes da segunda combinada: não havia turno acontecendo. Cada aparelho atualiza antes de ser usado de novo; segunda às 10:00 vira a conferência de todos os PCs.",
+   "por": "usuario",
+   "motivo": "Dono, por escrito, em 01/01/2027: 'Pode publicar então.' Muda a data da D-047.",
+   "ref": [],
+   "rodada": null
   }
  ],
  "testes": [
